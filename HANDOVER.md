@@ -20,7 +20,6 @@ decisions is Section 6 of the plan and, from Checkpoint 0 on, `DECISIONS.md`.
 | `mensch72/-claude-sandbox` | private | private storage across sessions: unpublished literature, agents' raw reports | push |
 | `mensch72/responsibility_theory` | private | the existing responsibility library (Lean `v4.35.0-rc3`), to be reused | read |
 | `elazarg/GameTheory` | public | external game-theory library (Lean `v4.36.0`), to stay compatible with | read (anonymous clone) |
-| `mensch72/responsibility-lean` | private | anonymised export of the responsibility library; attached by mistake, not used | none |
 | `mensch72/chatlog` | — | passive chat log, written by a hook; ignore it | none |
 
 Working branch of this repository: `claude/sweet-gates-o2r9qv`. A new session may be assigned
