@@ -4,3 +4,6 @@
 /literature/steerability/
 /literature/empo-paper/
 /literature/nested-ambiguous-mdps/
+
+# Lake build output
+/.lake/
