@@ -1,0 +1,144 @@
+
+== 1. Softness: the soft rule versus a successor that always takes the best action (tree 1, K=0) ==
+  beta_r=   1: P(A at s1)=0.600  D soft=1.2658 hard=1.0035  gain=+0.3350 bits  odds(rewrite:keep)=1.261
+  beta_r=   2: P(A at s1)=0.692  D soft=1.2124 hard=1.0035  gain=+0.2729 bits  odds(rewrite:keep)=1.460
+  beta_r=   5: P(A at s1)=0.884  D soft=1.0849 hard=1.0035  gain=+0.1126 bits  odds(rewrite:keep)=1.477
+  beta_r=  20: P(A at s1)=1.000  D soft=1.0037 hard=1.0035  gain=+0.0003 bits  odds(rewrite:keep)=1.004
+
+== 2. Promises: tree 1 with overlapping goals, beta_r = inf, rho = 1 ==
+  outcomes: c(A)=0.3333, c(B)=0.5000, c(A')=0.3333, c(B')=0.5000   -> rule at s1' picks A'
+  rule (A') : I(s0)=1.547 bits  c(s0)=0.3423  D(s1')=0.6678  D(s0)=1.0035  c(p10)=0.3889  D(root, K=10)=4.4274
+  bound (B'): I(s0)=1.957 bits  c(s0)=0.2576  D(s1')=1.0000  D(s0)=1.0503  c(p10)=0.2979  D(root, K=10)=3.6253
+  root gain from binding s1' to B', by number of waiting steps K:
+   K=0: -0.066  K=1: +0.043  K=2: +0.111  K=5: +0.219  K=10: +0.288  K=20: +0.328
+  K=0, by gamma_r: 0.5: +0.087  0.7: +0.010  0.75: -0.005  0.8: -0.020
+  K=10, other parameters (zeta, xi*eta): (2,1): +0.288  (1.5,1): +0.290  (3,1): +0.284  (2,2): +0.531
+
+== 3. An explicit commitment stage in front of tree 1 (K=10); the human best-responds to the commitment ==
+  no commitment (robot then plays A, A'):  D(root)=4.4274
+  commit to (A, A'):  D(root)=4.4274
+  commit to (A, B'):  D(root)=3.6253
+  commit to (B, A'):  D(root)=4.5464
+  commit to (B, B'):  D(root)=4.7249
+
+== 4. rho = 2: the later self and the earlier self rank a safe and a risky continuation differently ==
+  later self   (cost so far forgotten): safe 1.000  risky 1.465
+  earlier self (current cost c= 1.0 included): safe    3.610  risky    3.897
+  earlier self (current cost c= 3.0 included): safe   15.210  risky   15.317
+  earlier self (current cost c= 5.0 included): safe   34.810  risky   34.737
+  earlier self (current cost c=10.0 included): safe  118.810  risky  118.287
+
+== 5. Goals = all single outcomes ==
+  tree 1: all outcomes have c=1; rule at s1' mixes {"A'": 0.5, "B'": 0.5}; I(s0)=-0.058
+  tree 1, bound to (A, A'): I(s0)=+0.942; root gain (K=10) +0.916 bits
+  tree 1, bound to (A, B'): I(s0)=+0.942; root gain (K=10) +0.916 bits
+  tree 2: D(X)=3.266  D(Y)=2.517  -> rule picks Y;  I(s0): 1.855 (rule) vs 2.440 (bound to X)
+  tree 2, root gain from binding to X: K=0: -0.109  K=5: +0.076  K=10: +0.196  K=20: +0.341
+  tree 2, xi*eta=1: binding first pays at K=3
+  tree 2, xi*eta=2: binding first pays at K=13
+  tree 2, xi*eta=3: binding first pays at K=27
+
+== 6. Trajectory goals, X(s) = 1 + sum q^zeta X(s') ==
+  tree 2: X_h(X)=12.53 D(X)=1.882;  X_h(Y)=4.82 D(Y)=1.762  -> rule picks Y;  I(s0): 3.612 vs 4.295
+  tree 2, root gain from binding to X: K=0: +0.012  K=5: +0.085  K=10: +0.122  K=20: +0.152
+  tree 2, gamma_r=0.5: rule picks X, root gain at K=5: +0.000
+  tree 2, xi*eta=2: rule picks Y, root gain at K=5: -0.085
+  tree 2, uniform human average: rule picks Y, root gain at K=5: +0.088
+  tree 1: rule at s1' mixes {"A'": 0.5, "B'": 0.5}; root gain from binding to a pure pair (K=0): +0.173 bits
+
+== 7. Full commitment: the largest later loss in D(s1') the root would accept, by lead-up K ==
+  paper's goals, tree 1 (actual loss 0.332; D(s1')=0.668 under the rule; P(R)=0.4):
+   K=0: 0.21  K=10: 2.57  K=20: 5.35  K=50: 16.20
+  trajectory goals, tree 2 (actual loss 0.019; D(s1')=1.919 under the rule):
+   K=0: 0.04  K=10: 0.31  K=20: 0.45  K=50: 0.65
+  soft commitment, beta_r=5: two plans that differ only at a node reached with probability p
+  (D 0.67 vs 1.00 at the node, other root costs 3.0):  at the node itself 7.4:1;  from the root: p=1.0: 1.538:1  p=0.4: 1.219:1  p=0.1: 1.055:1  p=0.01: 1.005:1
+
+== 8. Parameters (trajectory goals, tree 2) ==
+  break-even later loss for (gamma_h, gamma_r), ratio gamma_h^zeta/gamma_r, at K = 10, 50, 200:
+   (0.99, 0.99), ratio 0.99: 0.307 / 0.646 / 0.88
+   (0.9, 0.99), ratio 0.82: 0.452 / 0.55 / 0.55
+   (0.99, 0.9), ratio 1.09: 0.527 / 8.46 / 1.4e+06
+  root gain from binding to X at K=5, by gamma_r:
+   gamma_r=0.5: rule picks X, gain +0.000 bits
+   gamma_r=0.65: rule picks X, gain +0.000 bits
+   gamma_r=0.7: rule picks Y, gain +0.407 bits
+   gamma_r=0.8: rule picks Y, gain +0.281 bits
+   gamma_r=0.9: rule picks Y, gain +0.164 bits
+   gamma_r=0.99: rule picks Y, gain +0.085 bits
+   gamma_r=0.999: rule picks Y, gain +0.079 bits
+  cost of unpredictability (K=10): the soft rule mixes at s1', versus the same lottery drawn and announced at the root
+   beta_r=   1: P(Y)=0.516  D late=2.4681  D early=2.2979  gain=+0.103 bits
+   beta_r=   2: P(Y)=0.533  D late=2.4744  D early=2.3011  gain=+0.105 bits
+   beta_r=   5: P(Y)=0.581  D late=2.4903  D early=2.3105  gain=+0.108 bits
+   beta_r=  20: P(Y)=0.787  D late=2.4944  D early=2.3504  gain=+0.086 bits
+
+== 9. Charging for decisiveness (random depth-3 robot-only tree with given costs, 3 actions per node) ==
+  beta_r=0.5: on-policy D: rule 3.0690, greedy 1.7515 | charged D: rule 2.9247, greedy 181.2851, best of 6000 random policies 3.0773
+  beta_r=1.0: on-policy D: rule 2.7789, greedy 1.7515 | charged D: rule 2.7789, greedy 11.0585, best of 6000 random policies 2.9247
+  beta_r=2.0: on-policy D: rule 2.2580, greedy 1.7515 | charged D: rule 2.5211, greedy 3.8757, best of 6000 random policies 2.8069
+  beta_r=5.0: on-policy D: rule 1.8251, greedy 1.7515 | charged D: rule 2.1224, greedy 2.3780, best of 6000 random policies 2.2166
+  q=[1.0, 2.0, 3.5], beta_r=0.5: on-policy mean 1.9116, charged mean 1.7911
+  q=[1.0, 2.0, 3.5], beta_r=1.0: on-policy mean 1.6800, charged mean 1.6800
+  q=[1.0, 2.0, 3.5], beta_r=2.0: on-policy mean 1.3410, charged mean 1.5010
+
+== 10. A later self that may fail or turn hostile (tree 1 with a 'do nothing' action, K=10) ==
+  defunct  h=0.00: D(root)=4.427; intact picks A', faulty picks pass;  gain from binding to what the rule does anyway (A, A'): +0.000 if the binding survives the fault, +0.000 if not; the promise B' after R: +0.288 if the binding survives the fault, +0.288 if not;
+  defunct  h=0.01: D(root)=5.167; intact picks A', faulty picks pass;  gain from binding to what the rule does anyway (A, A'): +0.223 if the binding survives the fault, +0.000 if not; the promise B' after R: +0.371 if the binding survives the fault, +0.245 if not;
+  defunct  h=0.02: D(root)=5.869; intact picks A', faulty picks pass;  gain from binding to what the rule does anyway (A, A'): +0.407 if the binding survives the fault, +0.000 if not; the promise B' after R: +0.436 if the binding survives the fault, +0.212 if not;
+  defunct  h=0.05: D(root)=7.727; intact picks A', faulty picks pass;  gain from binding to what the rule does anyway (A, A'): +0.803 if the binding survives the fault, +0.000 if not; the promise B' after R: +0.571 if the binding survives the fault, +0.144 if not;
+  hostile  h=0.00: D(root)=4.427; intact picks A', faulty picks pass;  gain from binding to what the rule does anyway (A, A'): +0.000 if the binding survives the fault, +0.000 if not; the promise B' after R: +0.288 if the binding survives the fault, +0.288 if not;
+  hostile  h=0.01: D(root)=5.167; intact picks A', faulty picks pass;  gain from binding to what the rule does anyway (A, A'): +0.223 if the binding survives the fault, +0.000 if not; the promise B' after R: +0.371 if the binding survives the fault, +0.245 if not;
+  hostile  h=0.02: D(root)=5.869; intact picks A', faulty picks pass;  gain from binding to what the rule does anyway (A, A'): +0.407 if the binding survives the fault, +0.000 if not; the promise B' after R: +0.436 if the binding survives the fault, +0.212 if not;
+  hostile  h=0.05: D(root)=7.727; intact picks A', faulty picks pass;  gain from binding to what the rule does anyway (A, A'): +0.803 if the binding survives the fault, +0.000 if not; the promise B' after R: +0.571 if the binding survives the fault, +0.144 if not;
+  random   h=0.00: D(root)=4.427; intact picks A', faulty picks at random;  gain from binding to what the rule does anyway (A, A'): +0.000 if the binding survives the fault, +0.000 if not; the promise B' after R: +0.288 if the binding survives the fault, +0.288 if not;
+  random   h=0.01: D(root)=4.762; intact picks A', faulty picks at random;  gain from binding to what the rule does anyway (A, A'): +0.105 if the binding survives the fault, +0.000 if not; the promise B' after R: +0.321 if the binding survives the fault, +0.256 if not;
+  random   h=0.02: D(root)=5.071; intact picks A', faulty picks at random;  gain from binding to what the rule does anyway (A, A'): +0.196 if the binding survives the fault, +0.000 if not; the promise B' after R: +0.347 if the binding survives the fault, +0.228 if not;
+  random   h=0.05: D(root)=5.848; intact picks A', faulty picks at random;  gain from binding to what the rule does anyway (A, A'): +0.401 if the binding survives the fault, +0.000 if not; the promise B' after R: +0.405 if the binding survives the fault, +0.165 if not;
+
+== 11. Information that arrives after the moment of commitment (two worlds, K=10) ==
+  world 1 (probability p): tree 1 as before.  world 2: the outcome B' serves no goal.
+  p=1.0: gain over discretion: fixed plan (B' after R in both worlds) +0.296 bits;  contingent plan (B' after R in world 1 only) +0.296 bits
+  p=0.7: gain over discretion: fixed plan (B' after R in both worlds) +0.148 bits;  contingent plan (B' after R in world 1 only) +0.196 bits
+  p=0.5: gain over discretion: fixed plan (B' after R in both worlds) +0.059 bits;  contingent plan (B' after R in world 1 only) +0.134 bits
+  p=0.3: gain over discretion: fixed plan (B' after R in both worlds) -0.024 bits;  contingent plan (B' after R in world 1 only) +0.077 bits
+  p=0.1: gain over discretion: fixed plan (B' after R in both worlds) -0.100 bits;  contingent plan (B' after R in world 1 only) +0.025 bits
+  the fixed plan pays only if p > 0.359
+
+== 12. Looking for information (tree 3: test or wait, then hand the human the old or the new tool) ==
+  two candidate worlds: the new tool works (weight p) or not; a test is passed with probability 0.8 or 0.3
+  shared    : without a test the robot hands over the new tool iff p > 0.6141
+  robot-only: without a test the robot hands over the new tool iff p > 0.6250
+  one test; gain in bits from testing over waiting (negative: the robot declines the free test)
+   p=0.3: after 'passed' 0.533, after 'failed' 0.109 | base tree: shared +0.0000, robot-only -0.0000 | 20 more steps of use: shared +0.0000, robot-only +0.0000 | tool handed over (shared): passed -> old, failed -> old, no test -> old
+   p=0.5: after 'passed' 0.727, after 'failed' 0.222 | base tree: shared -0.0677, robot-only +0.0038 | 20 more steps of use: shared +0.0766, robot-only +0.1004 | tool handed over (shared): passed -> new, failed -> old, no test -> old
+   p=0.7: after 'passed' 0.862, after 'failed' 0.400 | base tree: shared -0.0076, robot-only +0.0715 | 20 more steps of use: shared +0.1602, robot-only +0.1848 | tool handed over (shared): passed -> new, failed -> old, no test -> new
+   p=0.8: after 'passed' 0.914, after 'failed' 0.533 | base tree: shared -0.0898, robot-only -0.0055 | 20 more steps of use: shared +0.0359, robot-only +0.0633 | tool handed over (shared): passed -> new, failed -> old, no test -> new
+   p=0.9: after 'passed' 0.960, after 'failed' 0.720 | base tree: shared -0.0148, robot-only +0.0000 | 20 more steps of use: shared -0.0053, robot-only +0.0000 | tool handed over (shared): passed -> new, failed -> new, no test -> new
+  where the difference comes from: present cost of the state in which the result is pending, and costs after it
+   shared     p=0.5: wait: pending 0.5419 + later 2.4915 = 3.0334;  test, result ignored: pending 0.5419 + later 2.4915 = 3.0334;  test, result used: pending 0.8829 + later 2.2963 = 3.1792
+   shared     p=0.7: wait: pending 0.4267 + later 2.2119 = 2.6385;  test, result ignored: pending 0.4267 + later 2.3823 = 2.8090;  test, result used: pending 0.5951 + later 2.0574 = 2.6525
+   shared     p=0.8: wait: pending 0.3345 + later 1.9565 = 2.2909;  test, result ignored: pending 0.3345 + later 2.0424 = 2.3769;  test, result used: pending 0.4856 + later 1.9524 = 2.4380
+   robot-only p=0.5: wait: pending 0.5419 + later 2.4915 = 3.0334;  test, result ignored: pending 0.5419 + later 2.4915 = 3.0334;  test, result used: pending 0.6716 + later 2.3537 = 3.0253
+   robot-only p=0.7: wait: pending 0.4768 + later 2.3078 = 2.7846;  test, result ignored: pending 0.4768 + later 2.3078 = 2.7846;  test, result used: pending 0.5351 + later 2.1149 = 2.6500
+   robot-only p=0.8: wait: pending 0.3901 + later 2.0629 = 2.4530;  test, result ignored: pending 0.3901 + later 2.0629 = 2.4530;  test, result used: pending 0.4669 + later 1.9955 = 2.4624
+  durations: 5 more steps of use and a result that is pending for 2 more steps
+   shared    : p=0.3: +0.0000  p=0.5: -0.1429  p=0.7: -0.0216  p=0.8: -0.1125  p=0.9: -0.0081
+   robot-only: p=0.3: +0.0000  p=0.5: -0.0136  p=0.7: +0.0783  p=0.8: -0.0212  p=0.9: +0.0000
+  soft rule in the base tree: probability of testing
+   beta_r=1 shared    : p=0.3: 0.505  p=0.5: 0.511  p=0.7: 0.504  p=0.8: 0.500  p=0.9: 0.499
+   beta_r=1 robot-only: p=0.3: 0.503  p=0.5: 0.505  p=0.7: 0.506  p=0.8: 0.504  p=0.9: 0.502
+   beta_r=5 shared    : p=0.3: 0.425  p=0.5: 0.645  p=0.7: 0.657  p=0.8: 0.517  p=0.9: 0.477
+   beta_r=5 robot-only: p=0.3: 0.518  p=0.5: 0.620  p=0.7: 0.638  p=0.8: 0.570  p=0.9: 0.501
+  shared uncertainty: curvature of the present cost in the belief
+   tree 3, state after the new tool is handed over: c is convex in p for p >= 0.382 (c = 0.694, 0.410, 0.256 at p = 0.5, 0.7, 0.9)
+   c = (x0 + k p^zeta)^(-xi*eta), zeta=2.0, xi*eta=1.0: convex once the uncertain goals' share of X exceeds 0.250; (zeta-1)/(zeta(1+xi*eta)) = 0.250
+   c = (x0 + k p^zeta)^(-xi*eta), zeta=2.0, xi*eta=2.0: convex once the uncertain goals' share of X exceeds 0.167; (zeta-1)/(zeta(1+xi*eta)) = 0.167
+   c = (x0 + k p^zeta)^(-xi*eta), zeta=3.0, xi*eta=1.0: convex once the uncertain goals' share of X exceeds 0.333; (zeta-1)/(zeta(1+xi*eta)) = 0.333
+   c = (x0 + k p^zeta)^(-xi*eta), zeta=1.5, xi*eta=0.5: convex once the uncertain goals' share of X exceeds 0.222; (zeta-1)/(zeta(1+xi*eta)) = 0.222
+  two possible tests, 20 more steps of use, only the robot unsure: what the robot's own learning adds to Q_r(test)
+  (one-step: the next self uses the first result and nothing is learned after that; full: every self uses all results)
+   p=0.3: after one pass 0.533, after two 0.753 | one-step +0.0000 bits, full +0.0405 bits | the rule at the root: test, after a pass: test
+   p=0.4: after one pass 0.640, after two 0.826 | one-step -0.0118 bits, full +0.1095 bits | the rule at the root: test, after a pass: test
+   p=0.5: after one pass 0.727, after two 0.877 | one-step +0.1025 bits, full +0.1820 bits | the rule at the root: test, after a pass: test
+   p=0.9: after one pass 0.960, after two 0.985 | one-step +0.0000 bits, full +0.0349 bits | the rule at the root: test, after a pass: {'test': 0.5, 'wait': 0.5}

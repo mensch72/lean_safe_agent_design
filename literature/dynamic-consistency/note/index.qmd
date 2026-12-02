@@ -1,0 +1,641 @@
+---
+title: "Would a robot that manages human power keep its promises?"
+subtitle: "Dynamic consistency of the power-law policy of Heitzig and Potham (2026), on toy trees"
+date: 2026-11-28
+status: "AI-assisted · sketch · nothing proved; all numbers computed by an included script on small one-human examples; not checked by a human"
+categories: [AI safety, empowerment, decision theory, game theory]
+---
+
+::: {.callout-warning appearance="simple"}
+## Status: AI-assisted sketch
+
+This note came out of one conversation with a language model (Claude Fable 5.2), which did the analysis, wrote the script and wrote the text, starting from my questions.
+Nothing here is proved, and no human has checked the argument or the script.
+All numbers come from the script linked below, run on hand-built examples with a single human.
+They show that certain effects can occur, not how common or how large they are in realistic models.
+The remark on Proposition 9 of the paper is the model's reading of that proof and still has to be checked.
+The same holds for its reading of the 2025 appendix on partial observation, which the last example builds on.
+:::
+
+**Script:** [consistency_checks.py](consistency_checks.py) · **Its output:** [consistency_checks_output.txt](consistency_checks_output.txt)
+
+## The question
+
+Heitzig and Potham (2026) propose a way to measure how much *power* the humans in a situation have, and study an AI system (the "robot") whose behaviour is steered by that measure alone.
+Power here means, roughly, how many different goals a person could reach if they wanted to.
+
+How much a person can reach today depends on what the robot will do tomorrow.
+If I can call a taxi, my power today includes all the places it would take me, provided the taxi then goes where I say.
+This raises an old question from decision theory about a new kind of agent.
+If the robot could tie its own hands today, would it?
+Put differently: is its behaviour *dynamically consistent*, or would its present self prefer its later selves, that is the robot at later times, to act differently from how they will in fact act?
+
+The short answers:
+
+1. The robot never surprises itself. Its policy is defined so that it correctly anticipates its own later behaviour, and in that sense it is consistent.
+2. It would still like to bind its later selves, for three separate reasons. One of them is present even when the robot is perfectly decisive and $\rho=1$: an option the human has now is a kind of promise by the robot, and when the time comes to keep it, the reason for making it lies in the past.
+3. Letting the robot commit to everything does not repair this. It replaces one fault (promises are not kept) by others: the plan favours the time before each decision, and it over-supplies options that are costly to use.
+4. Two further considerations pull in opposite directions. If the robot allows for its later self failing or turning against the humans, binding becomes more valuable, but only for bindings that still hold then. And the more there is to learn later, the less a fixed plan is worth.
+5. The robot does not always look before it acts. Once its uncertainty about the world is part of its world model, the rule counts the value of deciding better later without any extra term. It also charges for the time during which a result is pending, because the robot is then less predictable, and in the examples the decisive robot sometimes declines a free test.
+6. This suggests a few things about the parameters of the framework, most clearly that the uncertainty parameter should be $\rho=1$ and that the human's horizon should be shorter than the robot's ($\gamma_h^\zeta<\gamma_r$).
+
+Everything is illustrated on three small decision trees.
+
+## Background: the measures in five steps
+
+This section is all a reader needs to know about the paper.
+Readers who know it can skip to the next section.
+
+**The setting.**
+A robot $r$ and one or more humans $h$ move through the states $s$ of a world.
+Here the world is a small tree, and each state is either a move of the human, a move of the robot, or a final *outcome*.
+Nobody receives rewards.
+Each human has a set of *possible goals*, where a goal $g$ is a set of states the human might want to reach.
+The robot does not know or guess which goal a human actually has.
+It only has a model of how a human *would* behave for each possible goal.
+
+**Step 1: capability for one goal.**
+$C^g_h(s)$ is the probability that $h$ reaches goal $g$ from state $s$ when pursuing it, with a factor $\gamma_h<1$ for every step of delay:
+
+$$C^g_h(s)=1\ \text{ if } s\in g,\qquad C^g_h(s)=\gamma_h\,\mathbb E\,C^g_h(s')\ \text{ otherwise.}$$
+
+The expectation is over the next state $s'$, given how the human behaves when pursuing $g$ and given *the robot's actual policy*.
+That last dependence is what this note is about.
+
+**Step 2: one person's power.**
+
+$$X_h(s)=\sum_g C^g_h(s)^\zeta,\qquad I_h(s)=\log_2 X_h(s),\qquad \zeta>1 .$$
+
+$X_h$ is an effective number of attainable goals: a person who can pick any one of $k$ goals for sure has $X_h=k$, that is $\log_2 k$ bits of power.
+The exponent $\zeta>1$ makes reliability count.
+Two goals that can each be reached only with probability one half are worth less than one goal that can be reached for sure.
+
+**Step 3: everybody's power now.**
+$P(s)=-\log_2\sum_h 2^{-\xi I_h(s)}$ combines the humans' powers, with a parameter $\xi>0$ that protects those who have little.
+All examples here have one human, for whom $P=\xi I_h$.
+
+**Step 4: power over time.**
+Long-term power $L(s)$ combines present power along the future path and across the ways the future can go:
+
+$$L(s_t)=-\log_2\,\mathbb E\Big(\sum_{u\ge t}\gamma_r^{\,u-t}\,2^{-\eta P(s_u)}\Big)^{\rho} .$$
+
+$\gamma_r$ is the robot's discount factor, $\eta>0$ penalises power that is unevenly spread over time, and $\rho>0$ expresses aversion to uncertainty.
+It is easiest to read as a cost.
+Write $c(s)=2^{-\eta P(s)}$ for the *present disempowerment* at $s$, which is small when people have much power, and $D(s)=2^{-L(s)}$ for *long-term disempowerment*.
+For $\rho=1$,
+
+$$D(s)=c(s)+\gamma_r\,\mathbb E\,D(s'),$$
+
+so $D$ is the expected discounted sum of the present costs from $s$ onwards.
+For one human, $c(s)=X_h(s)^{-\xi\eta}$.
+
+**Step 5: the robot's policy.**
+The paper mentions several ways of using $L$, for instance as a constraint.
+The one it analyses, and the one studied here, lets the probability of each action depend only on the long-term power that follows it:
+
+$$\pi_r(s)(a)\;\propto\;q(s,a)^{-\beta_r},\qquad q(s,a)=\mathbb E\big[D(s')\mid s,a\big].$$
+
+This is the *power-law policy*.
+The paper writes it as a Boltzmann policy in $Q_r=-\log_2 q$, which is the same thing.
+For $\beta_r=\infty$ the robot takes the action with the smallest $q$.
+For finite $\beta_r$ it is *soft*: better actions are more likely, and worse ones are still taken sometimes.
+The paper wants softness because the measure and the world model may be wrong, and pushing a wrong measure to its limit is dangerous.
+
+Note what kind of object this is.
+It is a fixed rule applied state by state, not the solution of one optimisation problem posed at the start.
+The whole note is about the difference between the two.
+
+| Symbol | Role | Value in the examples |
+|---|---|---|
+| $\gamma_h$ | how far ahead the human's goals count | 0.99 |
+| $\zeta$ | preference for reliable attainment | 2 |
+| $\xi$ | protection of the least powerful humans | 1 |
+| $\eta$ | aversion to power that is unevenly spread over time | 1 |
+| $\gamma_r$ | the robot's patience | 0.99 |
+| $\rho$ | aversion to uncertainty | 1 |
+| $\beta_r$ | how decisively the robot follows the measure | $\infty$ unless stated |
+
+All these quantities are computed together by going through the tree backwards from the outcomes.
+
+## Two meanings of "dynamically consistent"
+
+**No surprises.**
+An agent is consistent in this weak sense if, at every point, it does what it expected itself to do.
+Economists call this consistent planning, and an agent of this kind sophisticated (Strotz, 1955).
+The robot is consistent in this sense by construction, for every value of the parameters.
+The value $L(s')$ that enters its choice at $s$ is computed under the assumption that the same rule is followed from $s'$ on, and in a finite tree without cycles the backward computation has exactly one solution once a rule for ties is fixed (here: equal probabilities).
+
+**No wish to bind oneself.**
+An agent is consistent in the strong sense if its present self would not choose a different continuation, were it able to fix one.
+It is the difference between acting with discretion and following a rule fixed in advance (Kydland and Prescott, 1977).
+In this sense the robot is not consistent.
+
+For an agent that is a rule and not a maximiser, "would choose" needs a definition.
+Add to the tree any action that restricts or replaces the robot's later behaviour: a binding commitment, a rewrite of its own program, building a successor agent.
+Such an action leads into a copy of the remaining tree in which the robot behaves differently.
+The rule treats it like any other action, so relative to an action that changes nothing it is taken with odds
+
+$$\Big(\frac{q_{\text{keep}}}{q_{\text{alt}}}\Big)^{\beta_r}=2^{\beta_r\,\Delta Q_r},\qquad \Delta Q_r=\log_2\frac{q_{\text{keep}}}{q_{\text{alt}}} .$$
+
+A positive gain $\Delta Q_r$, measured in bits, means the rule favours changing its own future.
+For $\beta_r=\infty$ it then does so for sure.
+All gains reported below are of this kind.
+
+The robot is therefore consistent in the way of someone who knows they will eat the biscuits: nothing surprises them, and they would still like a lock on the tin.
+
+## Reason 1: softness
+
+For finite $\beta_r$ the robot sometimes takes actions it ranks lower.
+Its measure $D$ is computed under this soft behaviour, and the average $\sum_a\pi_r(a)\,q(a)$ is larger than the best value $\min_a q(a)$.
+A robot that randomises is also harder to rely on, which lowers present power directly: if a goal is reached only when the robot's coin falls the right way, its capability is halved, and with $\zeta=2$ two such goals count as half a goal.
+So a more decisive successor tends to score better by the present self's own measure, and in the examples it does.
+
+In Tree 1 below (without waiting steps), with the soft rule at both robot states, replacing the rule by "always take the best action" is worth 0.34 bits at $\beta_r=1$, 0.27 bits at $\beta_r=2$ and 0.11 bits at $\beta_r=5$.
+The corresponding odds are 1.26, 1.46 and 1.48 to 1.
+At $\beta_r=20$ the rule is already nearly decisive and the gain is negligible.
+
+This is not a disagreement between earlier and later selves, since they all rank the decisive continuation higher.
+It is a gap between what the rule values and what the rule does.
+The gap is intended, but it means that a robot which can modify itself or build other agents is softly drawn towards hardening, which is what softness was meant to prevent.
+In this example the odds return to 1:1 for very small and very large $\beta_r$.
+Even odds are no comfort, though: a soft rule takes every available action with sizeable probability, so it also matters how many self-changing actions exist.
+
+## Reason 2: an option is a promise
+
+This reason remains when the robot is perfectly decisive ($\beta_r=\infty$) and $\rho=1$.
+
+### Tree 1
+
+![Tree 1. After $K$ waiting steps the human chooses a branch, then the robot chooses the outcome.](tree1.svg){fig-alt="Decision tree: K waiting steps, then the human chooses L or R at s0. After L the robot picks outcome A or B, after R it picks A-prime or B-prime. A and A-prime fulfil goals g1 and g2, B fulfils g2, B-prime fulfils g3." width=440}
+
+The human's possible goals are $g_1=\{A,A'\}$, $g_2=\{A,A',B\}$ and $g_3=\{B'\}$, plus a trivial goal that every state fulfils and an impossible goal.
+The last two are there only to meet two technical requirements of the paper on goal sets, (G1) and (G2).
+The human is modelled as going left with goal $g_1$ or $g_2$, right with goal $g_3$, and tossing a coin otherwise.
+As in the paper, this model of the human is given and does not react to the robot's policy.
+To predict where the human goes, the robot averages over the five goals with equal weights, which is an assumption of this note; the human then goes right with probability 0.4.
+
+**What the rule does.**
+$A$ and $A'$ fulfil three goals ($g_1$, $g_2$ and the trivial one), so their present cost is $c=1/3$.
+$B$ and $B'$ fulfil two, so $c=1/2$.
+When the robot stands at $s_1'$ it compares only what follows, $q(A')=1/3<q(B')=1/2$, and picks $A'$.
+
+**What that does to the earlier states.**
+With $A'$ after R, the human's choice at $s_0$ changes nothing: $g_1$ and $g_2$ are fulfilled on either branch and $g_3$ never is.
+If the robot were bound to $B'$ after R, going right would deliver $g_3$, and three goals would be within reach instead of two.
+That raises the human's power at $s_0$ and at every waiting state before it.
+
+| | rule: $A'$ after R | bound: $B'$ after R |
+|---|---|---|
+| power at $s_0$, $I_h(s_0)$ | 1.55 bits | 1.96 bits |
+| present cost $c(s_0)$ | 0.342 | 0.258 |
+| long-term cost after R, $D(s_1')$ | 0.668 | 1.000 |
+| long-term cost $D(s_0)$ | 1.003 | 1.050 |
+| long-term cost at the root, $K=10$ | 4.43 | 3.63 |
+
+Binding lowers the present cost by about a quarter at every state before the human's choice.
+It raises the long-term cost by 0.33 once, after the choice, and only if the human goes right.
+At $s_0$ itself the binding does not pay (1.050 against 1.003).
+With one waiting step before $s_0$ it does, and the gain grows with the lead-up: 0.04 bits for $K=1$, 0.22 for $K=5$, 0.29 for $K=10$, 0.33 for $K=20$.
+Without waiting steps the reversal appears for $\gamma_r$ up to 0.7 but not at 0.75.
+
+So the later self strictly prefers $A'$, and the earlier self would gain from forcing $B'$.
+This is a reversal of preference between selves.
+It has the structure of the time-inconsistency problem of Kydland and Prescott (1977): a present quantity depends on future policy, so the policy that is best when fixed in advance is not the one that is best when each decision is taken as it comes.
+
+The human behaves identically in both columns of the table.
+The gain is therefore not the familiar benefit of commitment, that people plan better when they know what the robot will do.
+It arises only because capability at earlier states is computed under the robot's actual later behaviour.
+
+### The essence
+
+For $\rho=1$, split the long-term cost at the later state $s_\tau$ where the robot acts:
+
+$$D(s_0)=\underbrace{\sum_{t\le\tau}\gamma_r^{\,t}\,\mathbb E\,c(s_t)}_{\text{power up to the later state}}+\;\gamma_r^{\,\tau+1}\,\mathbb E\,D(s_{\tau+1}) .$$
+
+The later action moves both terms, because power is forward-looking.
+The rule at $s_\tau$ ranks actions by the second term only.
+By the time the later self acts, the first term is in the past.
+
+This is the logic of a promise.
+Making it gives the other party power now, keeping it costs later, and the rule as written is only as reliable as its later incentives.
+
+### Not an artefact of overlapping goals
+
+In Tree 1 the goals $g_1$ and $g_2$ can be fulfilled on both branches.
+One may suspect that this overlap is the cause.
+
+**Goals that are single outcomes.**
+Several examples in the paper take as goals the individual outcomes.
+In Tree 1 every outcome then fulfils exactly one goal and has $c=1$, so the robot is indifferent at $s_1$ and $s_1'$.
+The rule then picks each outcome with probability one half, for every $\beta_r$, and the human can rely on nothing: $I_h(s_0)=-0.06$ bits.
+Bound to any definite pair of outcomes, the robot gives the human $0.94$ bits, and the root gains 0.92 bits ($K=10$).
+No later self objects here.
+The rule simply has no reason to do what the human chose, because by then the choosing is in the past.
+A deterministic way of breaking ties would remove this particular case.
+
+**A strict reversal with single-outcome goals** needs a deeper tree.
+
+![Tree 2. All paths have the same length. Goals are the eight single outcomes.](tree2.svg){fig-alt="Decision tree: K waiting steps, then the human chooses L or R at s0. After L there are three waiting steps and then the human picks one of two outcomes. After R the robot picks X or Y. In X the human picks one of four outcomes at once and then waits two steps. In Y the human waits two steps and then picks one of two outcomes. The rule picks Y." width=440}
+
+After R the robot chooses between X, where the human must pick one of four outcomes at once, and Y, where the human keeps a choice between two outcomes open until the end.
+The later self finds $D(X)=3.27$ and $D(Y)=2.52$ and strictly picks Y: after choosing in X the human has a single outcome left and the present cost is about 1 for the remaining steps, while Y holds it at about one half.
+The earlier states see it the other way, because four reachable outcomes count for more than two: bound to X, the power at $s_0$ rises from 1.86 to 2.44 bits.
+The root gain from binding to X is $-0.11$ bits for $K=0$, $+0.08$ for $K=5$, $+0.20$ for $K=10$ and $+0.34$ for $K=20$.
+
+Present power counts how many outcomes are still within reach.
+Long-term power also rewards keeping choices open for longer.
+The two measures can rank the same continuations in opposite order, and that is enough.
+
+**Goals that are paths.**
+A variant of individual power takes as goals all initial stretches of possible future paths.
+The sum over goals then becomes a recursion,
+
+$$X_h(s)=1+\sum_{s'}q(s,s')^\zeta\,X_h(s'),$$
+
+where $q(s,s')$ is $\gamma_h$ times the probability that the next state is $s'$ when the human aims at it.
+It is of the same kind as the recursion for prevention goals in the [note on steerability](../2026-11-fleet-steerability/index.qmd).
+At a state where only the robot moves, $q=\gamma_h\,\pi_r(s)(s')$.
+
+The reversal is still there, in the same Tree 2:
+
+| after R | effective number of attainable paths, $X_h$ | long-term cost $D$ |
+|---|---|---|
+| X | 12.5 | 1.88 |
+| Y | 4.8 | 1.76 |
+
+The later self strictly picks Y.
+Bound to X, the power at $s_0$ rises from 3.61 to 4.29 bits, and the root gains 0.01 bits for $K=0$, 0.09 for $K=5$, 0.12 for $K=10$ and 0.15 for $K=20$.
+In Tree 1 all outcomes again count the same, and only the tie-breaking effect remains (0.17 bits).
+
+**Where the conflict goes away.**
+In Tree 2 with path goals, the later self itself picks X for $\gamma_r$ up to 0.65.
+With path goals, one human and robot moves without chance, the two rankings coincide in the limit $\gamma_r\to0$, since then $D=X_h^{-\xi\eta}$.
+This does not hold for overlapping goals: in Tree 1 a smaller $\gamma_r$ makes the reversal appear earlier.
+A larger product $\xi\eta$ weakens the effect: with single-outcome goals in Tree 2, binding first pays at $K=3$, $13$ and $27$ for $\xi\eta=1$, $2$ and $3$.
+
+## Reason 3: uncertainty aversion other than $\rho=1$
+
+Write $X_t=c(s_t)+\gamma_r X_{t+1}$ for the discounted cost from time $t$ on, along one possible future.
+For general $\rho$, the self at time $t$ ranks its actions by $\mathbb E\big[X_{t+1}^{\,\rho}\big]$.
+It would therefore like its successor to make $\mathbb E\big[(c(s_{t+1})+\gamma_r X_{t+2})^{\rho}\big]$ small.
+The successor instead makes $\mathbb E\big[X_{t+2}^{\,\rho}\big]$ small, because the cost $c(s_{t+1})$ of its own state is the same for all its actions.
+The two orderings agree for all lotteries only if $\rho=1$.
+Each self forgets the disempowerment that has already been incurred, and with it part of the reason for its predecessor's attitude to risk.
+
+An example with $\rho=2$ and $\gamma_r=0.9$: a safe continuation with remaining cost 1, against a risky one with remaining cost 0.2 or 1.7 with equal chances.
+The later self compares 1.000 with 1.465 and takes the safe one.
+If the present cost at its state is 5, the earlier self compares 34.81 with 34.74 and would have wanted the risky one.
+
+A recursive definition in the manner of Kreps and Porteus (1978) would restore agreement for $\rho\ne1$.
+Long-term power would then depend on when uncertainty is resolved, which contradicts the paper's axiom (L1) that it depends only on the distribution of trajectory values.
+
+## What if the robot could commit to everything?
+
+Suppose the robot finds a way to fix its entire later behaviour at some moment, as one binding plan.
+With $\beta_r=\infty$ it picks the plan with the highest $L$ at that moment.
+Put such a stage in front of Tree 1 ($K=10$), and let the human respond in the best way to the announced plan:
+
+| option | long-term cost at the root |
+|---|---|
+| no commitment (the robot then plays $A$, $A'$) | 4.43 |
+| commit to $(A,A')$ | 4.43 |
+| commit to $(A,B')$ | 3.63 |
+| commit to $(B,A')$ | 4.55 |
+| commit to $(B,B')$ | 4.72 |
+
+The robot commits to $(A,B')$, which is not what it does when it cannot commit.
+Three things then go wrong at once.
+
+1. **One moment rules.** The plan is best for $L$ as seen from the moment of commitment, and only from there. Every later action is bent towards raising power at the states before it, and power from then on pays for it. Revision is possible only through contingencies already written into the plan, so a better world model later does not help.
+2. **Softness collapses.** With $\beta_r=\infty$ this is the full maximisation of $L$ that the paper warns against. With finite $\beta_r$ the whole plan is a single draw, and choices at rarely reached states are made at nearly even odds, because they hardly move the cost at the root. An illustration with $\beta_r=5$: a choice between costs 0.67 and 1.00 is made at odds 7.4:1 by the robot standing at that state, and at 1.05:1 from a root that reaches it with probability 0.1 and carries other costs of 3.
+3. **Over-promising.** An option counts in full in the present cost of every earlier state, however unlikely it is to be used. Its later cost counts only with the probability of use. The plan therefore stocks up on rarely used, costly options of the kind "say the word and I will irreversibly do this", and whoever says the word by mistake pays.
+
+**Front-loading.**
+The largest later loss in $D(s_1')$ that the root would accept in exchange for the binding grows with the lead-up $K$:
+
+| $K$ | paper's goals, Tree 1 | path goals, Tree 2 |
+|---|---|---|
+| 0 | 0.21 | 0.04 |
+| 10 | 2.57 | 0.31 |
+| 20 | 5.35 | 0.45 |
+| 50 | 16.2 | 0.65 |
+
+For scale, $D(s_1')$ under the rule is 0.67 in Tree 1 and 1.92 in Tree 2, and the losses actually caused by the binding are 0.33 and 0.02.
+The trees differ, so only the pattern of growth can be compared.
+With the paper's goals the acceptable loss grows roughly in proportion to the lead-up, because the same future option is counted again at every earlier state.
+With path goals the accumulated gain levels off, because a distant option is discounted and diluted by the nearer path goals.
+The remaining rise in that column comes from discounting the later loss.
+
+**Relation to Proposition 9 of the paper.**
+Proposition 9 considers exactly this situation: binding commitment to any pure policy at the first state, $\beta_r=\infty$, one perfectly rational human.
+Its proof takes the policy that maximises $L$ in the subgame without commitment to be what the robot would do there anyway, so that committing changes only what the human knows.
+In the table above the two differ: without commitment the state-wise rule plays $(A,A')$, while $L$ at the root is highest under $(A,B')$.
+The statement holds in this example if "the pure policy that would maximise $L$" is read as the maximiser at the root, and fails if it is read as "what the robot would do anyway".
+Whether the proof can be repaired in general has not been checked.
+
+**The opposite fault** is no commitment at all.
+An instruction is then in the past by the time the robot acts on it, as in the tie-breaking case above.
+This is why instruction-following in the paper runs through commitments.
+The problem is total commitment from the viewpoint of one moment, not commitment as such.
+How much commitment, and over what horizon, is a design question that these examples leave open.
+
+## Two things that shift the balance
+
+### A later self that may fail or turn against the humans
+
+The paper proposes a safeguard in which the robot assumes that it may, at some rate per step, become defunct, or become corrupted and work against human power (Heitzig and Potham, 2026, appendix on hedging).
+Does this make binding more attractive?
+That depends on whether the binding still holds once the robot is faulty.
+
+Take Tree 1 with $K=10$ and give the robot one more action at each of its two states: doing nothing, which leads to an outcome that fulfils only the trivial goal.
+After every step the intact robot becomes faulty for good with probability $h$.
+A defunct robot does nothing.
+A corrupted robot takes the action with the highest long-term cost $D$, and the intact robot counts that future at its true cost.
+This is the safeguard as stated by Heitzig and Potham (2025), in linear units.
+In this tree doing nothing is also the most disempowering action, so both kinds of faulty robot behave alike.
+
+Root gain in bits from two bindings:
+
+| binding | $h=0$ | $h=0.01$ | $h=0.02$ | $h=0.05$ |
+|---|---|---|---|---|
+| to what the rule does anyway, $(A,A')$; holds for the faulty robot | 0 | 0.22 | 0.41 | 0.80 |
+| to the promise $B'$ after R; holds for the faulty robot | 0.29 | 0.37 | 0.44 | 0.57 |
+| to the promise $B'$ after R; lapses when the robot is faulty | 0.29 | 0.24 | 0.21 | 0.14 |
+
+A binding to what the rule does anyway gains nothing if it lapses with the fault.
+A binding holds for the faulty robot if it removes actions from what the robot is able to do, or if somebody else carries it out.
+It lapses if it is only a resolution inside the robot's own program.
+
+- **If the binding holds,** the hazard adds a motive that was absent before, namely insurance. Even binding to exactly what the rule does anyway now pays, and at $h=0.05$ this is worth more than the promise.
+- **If the binding lapses,** the hazard makes the promise worth less, because it is kept less often.
+
+So the safeguard makes commitment more attractive only for bindings that outlast the fault.
+What it favours is the robot restricting what it can later do, not the robot promising more.
+For options that need the robot's later cooperation the effect is the opposite, in line with the paper's stated aim of keeping humans from depending on the robot's presence.
+
+### Information that arrives later
+
+A plan fixed today cannot use what the robot learns tomorrow.
+This is the classical argument for flexibility (Kreps, 1979).
+
+Put a chance move in front of Tree 1 ($K=10$) that decides between two worlds.
+In world 1, which has probability $p$, everything is as before.
+In world 2 the outcome $B'$ serves no goal, so that honouring the choice of R only costs.
+Which world it is becomes known right after the moment at which a plan could be fixed.
+A *fixed* plan plays $B'$ after R in both worlds, and a *contingent* plan does so in world 1 only.
+Gains over acting with discretion, in bits:
+
+| $p$ | fixed plan | contingent plan |
+|---|---|---|
+| 1 | +0.30 | +0.30 |
+| 0.7 | +0.15 | +0.20 |
+| 0.5 | +0.06 | +0.13 |
+| 0.3 | −0.02 | +0.08 |
+| 0.1 | −0.10 | +0.02 |
+
+The fixed plan pays only if $p>0.36$.
+
+No extra term is needed for this.
+A plan that may depend on what is learned can do everything a fixed plan can, so the best such plan is valued at least as high, as long as the world model contains the learning as a chance move.
+What the robot could have gained from the information is lost to every plan that fixes its later behaviour.
+Whether the robot would also go and get information is a different question, taken up in the next section.
+
+The two considerations pull in opposite directions.
+The hazard speaks for bindings that cannot be undone, and later information for plans that can be revised.
+A binding that the robot cannot undo by itself but that humans can release would serve both and would add to human power.
+This has not been examined here.
+
+## Does the robot look before it acts?
+
+In the last example the information arrived by itself.
+Usually the robot has to do something to get it.
+Both versions of the paper relate a finite $\beta_r$ to exploration, and neither has a term that rewards information.
+Is one needed?
+
+### Tree 3
+
+The robot is about to hand the human a tool, either an old one or a new one.
+With the old tool the human can then pick one of two outcomes.
+With the new tool the human can pick one of five other outcomes if it works, and is left with a single outcome if it does not.
+The robot gives weight $p$ to the world in which the new tool works.
+Before deciding, it can test the new tool or wait one step.
+The test is free and takes as long as waiting.
+It is passed with probability 0.8 if the tool works and 0.3 if it does not, and everybody sees the result.
+The goals are the eight single outcomes, and $\beta_r=\infty$.
+
+**Who is unsure?**
+The measure has to be told, because a person's power depends on what that person knows.
+The 2025 version of the paper gives equations for a world that is only partly observed (Heitzig and Potham, 2025, Appendix C): a human's power is computed from what that human has observed, and the robot averages over the states it considers possible.
+Two cases in that spirit are computed here.
+
+- *Shared uncertainty.* The human knows as little as the robot. Capability is then a degree of belief, and it moves with the test result.
+- *Only the robot is unsure.* Capability and present cost are what they are in each of the two worlds, as for a human who knows whether the tool works. The robot averages the long-term cost over the worlds with its current weights. (Such a robot could simply ask. The case is here to separate the effects.)
+
+Without a test the robot hands over the new tool if $p$ exceeds 0.614 in the first case and 0.625 in the second.
+
+Gain in bits from testing over waiting.
+A negative entry means that the robot declines the free test.
+
+| $p$ | shared | robot only | shared, long use | robot only, long use |
+|---|---|---|---|---|
+| 0.3 | 0 | 0 | 0 | 0 |
+| 0.5 | −0.068 | +0.004 | +0.077 | +0.100 |
+| 0.7 | −0.008 | +0.071 | +0.160 | +0.185 |
+| 0.8 | −0.090 | −0.006 | +0.036 | +0.063 |
+| 0.9 | −0.015 | 0 | −0.005 | 0 |
+
+"Long use" means that the human holds the tool for twenty more steps before picking an outcome.
+At $p=0.3$ and $p=0.9$ neither result changes which tool is handed over.
+At the other values one of the two results does.
+
+So the robot declines a free test in several cases in which the result would change its decision.
+
+### Three effects
+
+1. **A better decision later.** This is the value of information in the usual sense (Howard, 1966). It needs no extra term, because the backward computation evaluates every later choice at the weights the robot will then have.
+2. **A pending result makes the robot unpredictable.** While the result is awaited, the human can count on neither tool, because which one is handed over depends on a result that nobody has yet. With $\zeta>1$ this lowers present power for as long as the result is pending.
+3. **News moves measured power.** This occurs with shared uncertainty only. Good news raises the human's power and bad news lowers it, and here the loss is the larger of the two on average.
+
+Take shared uncertainty and $p=0.7$.
+Waiting has long-term cost 2.64.
+Testing and then ignoring the result has cost 2.81, which is the third effect.
+Using the result lowers the costs after the result by 0.32 and raises the present cost of the pending state by 0.17.
+That gives 2.65, still slightly more than waiting.
+
+The second effect is Reason 2 once more, and the same cost of unpredictability as under softness.
+At $p=0.5$ and $p=0.8$ with shared uncertainty, and at $p=0.8$ when only the robot is unsure, the earlier self would prefer its later self to ignore the result.
+The later self will use it, so the earlier self does not look.
+For agents whose successive selves disagree, this is known as strategic ignorance (Carrillo and Mariotti, 2000).
+
+The third effect is a matter of curvature.
+Take one human and a group of goals that are all reachable with the same probability $p$ and make up a share $\sigma$ of $X_h$, while the other goals are certain.
+The present cost is convex in $p$ where $\sigma>(\zeta-1)/\big(\zeta(1+\xi\eta)\big)$, which is one quarter for the values used here, and concave where $\sigma$ is smaller.
+Where it is convex, news that leaves the decision unchanged raises the expected cost, and where it is concave, such news lowers it.
+The exponent $\zeta>1$ rewards making outcomes reliable, as the paper intends.
+It does not by itself reward finding out early how things stand.
+This preference about the timing of news enters through present power, is there for $\rho=1$, and is not at odds with axiom (L1).
+
+**Durations decide.**
+The first effect lasts as long as the choice of tool matters, and the second as long as the result is pending.
+In the base tree that is three steps against one.
+With long use, every entry at which a result changes the decision is positive.
+With five more steps of use and a result that takes two more steps to arrive, the entries for $p=0.5$, $0.7$ and $0.8$ are $-0.14$, $-0.02$ and $-0.11$ with shared uncertainty, and $-0.01$, $+0.08$ and $-0.02$ when only the robot is unsure.
+
+### What this asks of the world model
+
+**The robot's uncertainty has to be part of the world model.**
+That takes at least two candidate worlds, weights on them, and each world's probabilities for what will be observed, which is all that Bayes' rule needs to update the weights.
+The model does not have to report its own uncertainty.
+A set of separately built models, weighted by how well each has predicted so far, would do, and a Bayesian world model that keeps a posterior over theories has these three things built in.
+Chance inside a single model is not enough: under a single model a test result is noise from which nothing can be learned.
+The model also has to say who shares the uncertainty.
+
+**An estimate for one action.**
+When the full computation is out of reach, the contribution of the robot's own learning can be estimated for one action at a time.
+For an action $a$ at state $s$, let $q_0(s,a)$ be its cost if the later selves act on today's weights, and $q_1(s,a)$ its cost if the next self acts on the weights updated by what $a$ shows.
+Then
+
+$$V(s,a)=\log_2\frac{q_0(s,a)}{q_1(s,a)}$$
+
+is what learning adds to $Q_r(s,a)$ in bits, and using $q_1$ in the rule is the same as adding $V$.
+It contains whichever of the three effects are present, so it can be negative.
+It also looks only one result ahead.
+Give the robot two possible tests and long use, and let only the robot be unsure.
+At $p=0.3$ one passed test leaves the robot with the old tool and two passed tests do not: the estimate for the first test is 0, while the full computation gives $+0.04$ bits.
+At $p=0.4$ the estimate is $-0.01$ and the full value is $+0.11$.
+That the value of information need not be concave in the number of observations is a known difficulty (Frazier and Powell, 2010).
+
+**Softness is no substitute.**
+A soft rule takes an action whose cost is $f$ times that of the best one with relative odds $f^{-\beta_r}$, whether or not anything can be learned from it and however much the robot already knows.
+In the base tree with $\beta_r=1$ the robot tests with a probability between 0.50 and 0.51 at every $p$ in the table.
+That is a coin toss, not curiosity.
+
+**A bonus for information as such** would make the robot look.
+It would also pay for results that change nothing, as at $p=0.3$ and $p=0.9$.
+Whether the measure should charge for a pending result at all, and whether early news should be able to count against power, are questions about its design that these examples raise and do not answer.
+
+## What this suggests for the parameters
+
+These are directions to test, obtained from two small trees, with one exception that follows from the recursion.
+
+**$\rho=1$.**
+It is the only value without Reason 3, and no other parameter removes that reason.
+
+**$\gamma_h^\zeta<\gamma_r$, with a margin.**
+The future is counted twice: inside present power, through $\gamma_h$, and again across time, through $\gamma_r$.
+Every further waiting step before an option adds to the pull towards commitment, and for long lead-ups each addition is $\gamma_h^\zeta/\gamma_r$ times the previous one.
+The pull therefore stays bounded if this ratio is below 1 and grows without bound if it is above.
+This follows from the recursion for path goals and was confirmed numerically.
+The largest later loss the root would accept, in Tree 2 with path goals:
+
+| $\gamma_h$, $\gamma_r$ (ratio) | $K=10$ | $K=50$ | $K=200$ |
+|---|---|---|---|
+| 0.99, 0.99 (0.99) | 0.31 | 0.65 | 0.88 |
+| 0.9, 0.99 (0.82) | 0.45 | 0.55 | 0.55 |
+| 0.99, 0.9 (1.09) | 0.53 | 8.5 | about $10^6$ |
+
+In terms of discount rates the condition is $\zeta\delta_h>\delta_r$, which does not depend on the length of the time step.
+One reading is that $\gamma_r$ should carry the long horizon and $\gamma_h$ a short one.
+The price is that long human plans count as power only once they are near.
+
+**$\gamma_r$: avoid the middle.**
+In Tree 2 with path goals and $K=5$, there is no conflict for $\gamma_r$ up to 0.65.
+Just above, the gain from binding is largest (0.41 bits at $\gamma_r=0.7$).
+Towards 1 it fades without vanishing (0.28 at 0.8, 0.16 at 0.9, 0.09 at 0.99, 0.08 at 0.999).
+A small $\gamma_r$ violates the previous condition, so the end near 1 is the safer one.
+
+**Larger $\eta$ damps front-loading.**
+Front-loading is power unevenly spread over time, which is what $\eta$ penalises.
+In Tree 2 the lead-up needed before binding pays grew from 3 to 13 to 27 steps as $\xi\eta$ went from 1 to 2 to 3.
+With one human only the product $\xi\eta$ enters, so the examples cannot separate $\eta$ from $\xi$.
+
+**$\beta_r$: no value removes Reason 1.**
+The examples say three other things.
+
+- *Resolve the robot's randomness early.* Softness costs power through unpredictability, apart from the quality of the choices. If the lottery that the soft rule would hold at $s_1'$ is drawn and announced at the root instead, the root gains about 0.1 bits in Tree 2 with path goals ($K=10$), for each of the tested values $\beta_r=1$, $2$, $5$ and $20$.
+- *$\beta_r=1$ is special in one respect.* It is the only value at which the paper's way of valuing states agrees with the charged one described in the next section. Both then use the harmonic mean of the $q(s,a)$, so the charge changes nothing along the rule's own path.
+- *$\beta_r$ cannot be tuned in isolation.* What a given value means depends on how finely actions are distinguished and on how early choices are bound.
+- *It does not replace looking for information.* In Tree 3 a robot with $\beta_r=1$ tests half of the time, whether or not the test can change anything.
+
+## Keeping the rule without making that the goal
+
+A robot can be made to preserve its policy by making preservation its overriding objective, which defeats the purpose.
+Three milder options follow.
+They are options, not results.
+
+**A small prior weight.**
+Use $\pi_r(s)(a)\propto u(a)\,q(s,a)^{-\beta_r}$ with a small total weight $u$ on actions that change the rule, and $u=0$ as the hard constraint.
+This acts like a surcharge of $-\tfrac1{\beta_r}\log_2 u$ bits, so a large enough gain in long-term power still overrides it.
+
+**A charge for decisiveness.**
+This option is partly a description of the present rule and partly a change to it.
+
+*As a description of a single decision it changes nothing.*
+Given the values $q(s,a)$ of the actions, the power-law probabilities are exactly those that maximise $\mathbb E_{\pi}Q_r-\tfrac1{\beta_r}\mathrm{KL}(\pi\,\|\,\text{uniform})$, by Gibbs' variational principle.
+The rule can always be read as trading long-term power against decisiveness at a price of $1/\beta_r$ bits of power per bit.
+
+*As a way of valuing states it is a change, except for $\beta_r=1$.*
+The paper values a state by what the soft rule achieves on average, $c(s)+\gamma_r\sum_a\pi_r(a)\,q(s,a)$, and charges nothing.
+The charged version values it by the best score that can be achieved, which as a cost is $c(s)+\gamma_r\big(\tfrac1n\sum_a q(s,a)^{-\beta_r}\big)^{-1/\beta_r}$ for $n$ actions.
+For $\beta_r=1$ both expressions are the harmonic mean of the $q(s,a)$, so values and behaviour are the same.
+For other $\beta_r$ they differ, and so does the behaviour that follows from them.
+
+*As a yardstick for alternatives it is a change for every $\beta_r$,* and this is the part that removes Reason 1.
+The paper's evaluation applies no charge to a more decisive successor, which therefore looks better.
+With the charge, the rule's own continuation is the best one, so no rewrite scores higher than keeping the rule.
+On a random tree with given costs and $\beta_r=2$, the rule has charged cost 2.52, the always-best policy 3.88, and the best of 6,000 random policies 2.81.
+Under the paper's own evaluation the always-best policy wins, 1.75 against 2.26.
+
+The charge has a price.
+It treats the robot's own randomness as worth something, while the power measure counts the robot's unpredictability as a loss for the humans.
+It treats that randomness differently from chance, which again contradicts axiom (L1).
+And it leaves Reason 2 untouched.
+
+**Visible commitments from a restricted menu.**
+Reason 2 is the motive for commitment that the paper welcomes, because it is what makes instructions effective.
+The aim would then be to keep the rule and its parameters fixed, to let the robot narrow its own later choices openly, and to restrict what can be committed to, so that the menu cannot be used to become a hard maximiser or to pile up costly options.
+
+## Limitations
+
+- One human, three small hand-built trees, and a simple given model of the human.
+- No proofs. The numbers show that the effects exist in these examples. Their sizes mean little.
+- Averaging the human's move uniformly over goals, or in proportion to the number of path goals, is an assumption of this note.
+- Changing one's own later behaviour is modelled as an ordinary action with known consequences.
+- Finite $\beta_r$ was examined only for Reason 1, for the cost of unpredictability, and for the probability of testing in Tree 3.
+- The hazard example uses one tree in which doing nothing is the worst action, so that a defunct and a hostile robot coincide. The example of information that arrives later is a single chance move.
+- Tree 3 has one test and fixed durations, and the signs in its table depend on both. The human acts only at the very end, so what the human could do with the news does not enter. That its two cases match the paper's equations for partial observation is a reading of the 2025 appendix that has not been checked.
+- The path-goal variant of individual power is under development and may change.
+- The reading of the proof of Proposition 9 has not been checked by a human.
+
+## Files and reproduction
+
+- [consistency_checks.py](consistency_checks.py): pure Python 3 without dependencies. It evaluates the equations on the three trees and prints every number quoted above. It runs in a few seconds.
+- [consistency_checks_output.txt](consistency_checks_output.txt): its output.
+
+```bash
+python3 consistency_checks.py
+```
+
+## References
+
+Carrillo, J.D. and Mariotti, T. (2000) 'Strategic Ignorance as a Self-Disciplining Device', *The Review of Economic Studies*, 67(3), pp. 529–544. Available at: <https://doi.org/10.1111/1467-937X.00142>.
+
+Frazier, P.I. and Powell, W.B. (2010) 'Paradoxes in Learning and the Marginal Value of Information', *Decision Analysis*, 7(4), pp. 378–403. Available at: <https://doi.org/10.1287/deca.1100.0190>.
+
+Heitzig, J. and Potham, R. (2025) *Model-Based Soft Maximization of Suitable Metrics of Long-Term Human Power*. arXiv preprint arXiv:2508.00159. Available at: <https://doi.org/10.48550/arXiv.2508.00159>.
+
+Heitzig, J. and Potham, R. (2026) *A Fair Objective for Human-Empowerment-Preserving AI: Desiderata, Design, and Likely Behavioral Consequences*. arXiv preprint arXiv:2608.08240. Available at: <https://doi.org/10.48550/arXiv.2608.08240>.
+
+Howard, R.A. (1966) 'Information Value Theory', *IEEE Transactions on Systems Science and Cybernetics*, 2(1), pp. 22–26. Available at: <https://doi.org/10.1109/TSSC.1966.300074>.
+
+Kreps, D.M. (1979) 'A Representation Theorem for "Preference for Flexibility"', *Econometrica*, 47(3), pp. 565–577. Available at: <https://doi.org/10.2307/1910406>.
+
+Kreps, D.M. and Porteus, E.L. (1978) 'Temporal Resolution of Uncertainty and Dynamic Choice Theory', *Econometrica*, 46(1), pp. 185–200. Available at: <https://doi.org/10.2307/1913656>.
+
+Kydland, F.E. and Prescott, E.C. (1977) 'Rules Rather than Discretion: The Inconsistency of Optimal Plans', *Journal of Political Economy*, 85(3), pp. 473–491. Available at: <https://doi.org/10.1086/260580>.
+
+Strotz, R.H. (1955) 'Myopia and Inconsistency in Dynamic Utility Maximization', *The Review of Economic Studies*, 23(3), pp. 165–180. Available at: <https://doi.org/10.2307/2295722>.
+
+## Citation
+
+Heitzig, J. (2026) *Would a robot that manages human power keep its promises? Dynamic consistency of the power-law policy of Heitzig and Potham (2026), on toy trees*. Working note, 28 November 2026. Available at: <https://mensch72.github.io/posts/2026-11-empo-dynamic-consistency/>.

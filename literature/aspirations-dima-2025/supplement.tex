@@ -1,0 +1,178 @@
+\RequirePackage{amsmath} % Loading this before llncs to prevent compiler warning from redefinition of \vec
+\documentclass[runningheads]{llncs}
+
+\input{preamble.tex}
+
+\begin{document}
+\title{Supplement to: Non-maximizing %sequential decision 
+policies that fulfill multi-criterion aspirations in expectation
+}
+\titlerunning{Supplement: Policies that fulfill multi-criterion aspirations in expectation}
+\author{
+Simon Dima\inst{1}\orcidID{0009-0003-7815-8238} \and
+Simon Fischer\inst{2}\orcidID{0009-0000-7261-3031} \and
+Jobst Heitzig\inst{3}\orcidID{0000-0002-0442-8077} \and
+Joss Oliver\inst{4}\orcidID{0009-0008-6333-7598}
+}
+%
+%\authorrunning{Anonymized Authors}
+% First names are abbreviated in the running head.
+% If there are more than two authors, 'et al.' is used.
+%
+\institute{
+École Normale Supérieure, Paris, France, \email{simon.dima@ens.psl.eu} \and 
+Independent Researcher, Cologne, Germany
+\and
+%FutureLab on Game Theory and Networks of Interacting Agents, Complexity Science Department, 
+Potsdam Institute for Climate Impact Research, Potsdam, Germany, \email{heitzig@pik-potsdam.de} \and
+Independent Researcher, London, UK, \email{joss.oliver62@gmail.com}
+}
+
+\maketitle              % typeset the header of the contribution
+
+\section{Clipping instead of shrinking}
+\subsection{While propagating action-aspirations to state-aspirations}
+In section 4.1 of the main text, we define shifted copies $\X_{s'}$
+of the action-aspiration $\Easp$,
+which would be appropriate candidates for subsequent state-aspi\-rations
+if not for the fact that they are not necessarily subsets of $\V^\R(s')$.
+In the main text, we resolve this by shrinking $\X_{s'}$ until it fits.
+
+An alternative approach is \emph{clipping}, where we
+calculate the sets $\X_{s'}$ and simply set
+$\Easp_{s'} = \X_{s'} \cap \V^\R(s')$.
+
+\subsection{While choosing actions and action-aspirations}
+In section 4.2.(iii) of the main text,
+we shift the aspiration set in a certain direction $y$ and shrink it until it fits into the
+action feasibility reference simplices $\Q^\R(s, a_i)$.
+
+Clipping is also an alternative here, as illustrated in figure \ref{figclip}.
+To use clipping instead of shrinking, algorithm 2 of the main text
+can be modified by replacing the procedure \textsc{ShrinkAspiration}
+with the procedure \textsc{ClipAspiration} defined here:
+\begin{algorithm*}[h]
+\footnotesize
+\caption{Clipping variation for algorithm 2 of main text.\label{algCclip}}
+\begin{algorithmic}[1]
+    \Procedure{ClipAspiration}{$a_i,i$}
+        \State $v \gets V^{\pi_i}(s)$ if $i>0$, else $C(\Q^\R(s,a_i))$ \Comment{vertex or center of target} 
+        \State $y \gets v - x$ \Comment{shifting direction}
+        \State $r \gets \max\{ r\ge 0 : x - ry\in\Easp \}$ \Comment{distance from boundary point $b$ of $\Easp$ to $x$}
+        \State $\ell \gets \min\{ \ell\ge 0 : x + \ell y\in\Q^\R(s,a_i) \}$ \Comment{distance from $x$ to reference simplex}
+        \label{line:calcl}
+        \State $\ell' \gets \max\{ \ell'\ge 0 : x + \ell' y\in\Q^\R(s,a_i) \}$ \Comment{dist. from $x$ to far bdry. of ref. simplex}
+        \State $z\gets \min(r+\ell, \ell')y$ \Comment{shifting vector}
+        \label{line:calcz}
+        \State \Return $\big(z + \Easp_s\big) \cap \Q^\R(s,a_i)$ \Comment{shift and clip (nonempty)}
+    \EndProcedure
+\end{algorithmic}
+\end{algorithm*}
+
+The direction $y$ is determined as in the shrinking variant.
+Next, we determine by linear programming the outermost point $b\in\Easp$ lying on the ray from $x$ in the direction $-y$.
+$\Easp$ is shifted in direction $y$, stopping either when
+the shifted boundary point $b$
+(and thus generally a large part of $\Easp$)
+enters the reference simplex $\Q^\R(s,a_i)$,
+or when the shifted center $x$ exits $\Q^\R(s,a_i)$.
+The appropriate shifting distance can be computed using linear programming.
+This is done in lines \ref{line:calcl} to \ref{line:calcz} of Algorithm~\ref{algCclip}.
+%
+Finally, the shifted copy of $\Easp$ is clipped to $\Q^\R(s,a_i)$ by uniting their $H$-representations to get $\Easp_{a_i}$, i.e., consider the set of all hyperplanes on which a facet of either $\Easp$ or $\Q^\R(s,a_i)$ lies.
+Then the vertices of $\Easp_{a_i}$ are computed from the resulting $H$-representation.
+The sets $\Easp_{a_i}$ are nonempty because the ray from $x$ in direction $y$ intersects $\Q^\R(s,a_i)$.
+
+\begin{figure}
+\centering
+\includegraphics[width=.8\textwidth, trim=0 550 700 0, clip]{construction_clip.pdf}
+\caption{Construction of action-aspirations $\Easp_a$ from state-aspiration $\Easp$ and reference simplices $\V^\R(s)$ and $\Q^\R(s,a)$ by shifting and clipping. See main text for details.} \label{figclip}
+\end{figure}
+
+\subsection{Advantages and disadvantages of clipping}
+Clipping instead of shrinking has the advantage that it produces strictly larger propagated aspiration sets,
+which might be desirable as discussed in section 3 of the main text.
+
+However, clipping changes the shape of aspiration sets,
+adding up to $d+1$ defining hyperplanes at each step,
+and requiring recomputation of the set of vertices which may become combinatorially large.
+Therefore, we expect the complexity of the clipping variant to be worse than shrinking,
+though we have not studied it formally.
+
+
+
+\section{Alternate version of action selection/local policy computation}
+Some action selection criteria which we may wish to use are ``farsighted''
+and require knowing the future behavior of the policy as well.
+% $\pi(s')$ for each possible successor $s'$. 
+% One could estimate them recursively by sampling from Algorithm~\ref{algC}. 
+Algorithm 2 of the main text does not provide this information,
+as it samples candidate actions $a_i$ first before determining the probabilities with which to mix them.
+The algorithm \ref{algpi} presented here is an adaptation which does provide the full local policy
+before sampling from it to choose the action taken.
+It does so by replacing the sampling in lines 4 and 7 of the original algorithm
+by a computation of the respective probabilities.
+Instead of solving the linear program in line 6 of main-text algorithm 2
+for each of the at most $|\A|^{d+2}$ many candidate action combinations $(a_0,\dots,a_{d+1})$,
+line \ref{line:singlelp} uses a single linear program invocation manipulating
+the average action-aspirations for each direction, $\E_{a_i\sim\pi_i}\Easp_{a_i}$.
+This ensures complexity remains linear in $|\A|$.
+A solution to this linear program exists since $\E_{a_i\sim\pi_i}\Easp_{a_i} \subseteq \Easp_s + \E_{a_i\sim\pi_i} z_{a_i}$ and $\E_{a_i\sim\pi_i} z_{a_i}$ is a positive multiple of $V^{\pi_i}(s)-x$; the proof of Lemma 2 of the main text is readily adapted.
+Finally, the loop in lines \ref{line:loopstart} to \ref{line:loopend}
+is necessary as one same action may lie in two distinct directional action sets
+$\A_i \neq \A_j$.
+ 
+\begin{algorithm*}[h]
+\footnotesize
+\caption{Local policy computation (``clip'' and ``shrink'' variants)\label{algpi}}
+\begin{algorithmic}[1]
+    \Require Reference simplex vertices $V^{\pi_i}(s)$, $Q^{\pi_i}(s,a)$; state $s$; state-aspiration $\Easp_s$.
+    \State $x \gets C(\Easp_s)$, $\Easp' \gets \Easp_s - x$ \Comment{center, shape}
+    \For{$i = 0, \dots, d+1$}
+        \State $\A_i \gets$ DirectionalActionSet$(i)$
+        \State $\pi_i \gets$ CandidateActionDistribution$(\A_i)$ \Comment{any probability distribution on $\A_i$}
+        \For{$a_i\in\A_i$}
+            \State $\Easp_{a_i} \gets$ ClipAspiration$(a_i,i)$ or ShrinkAspiration$(a_i,i)$ \Comment{action-aspiration}
+        \EndFor
+    \EndFor
+    \State solve linear program $p_0=\max$!, $\sum_{i=0}^{d+1} p_i \E_{a_i\sim\pi_i} \Easp_{a_i} \subseteq \Easp_s$ for $p\in\Delta(\{0,\dots,d+1\})$
+    \label{line:singlelp}
+    \State initialize $\pi\equiv 0$
+    \label{line:loopstart}
+    \For{$i = 0, \dots, d+1$} \Comment{collect probabilities across directions}
+        \For{$a_i\in\A_i$}
+            \State $\pi(a_i,\Easp_{a_i}) \gets \pi(a_i,\Easp_{a_i}) + p_i \pi_i(a_i)$
+        \EndFor
+    \EndFor
+    \label{line:loopend}
+    \Return $\pi$ \Comment{local policy}
+\end{algorithmic}
+\end{algorithm*}
+
+\section{Video of an example run}
+
+In the video accessible at the anonymous download link\\
+{\small\url{https://mega.nz/file/gUgTzZqB#Co21aSoKQAo7PjeR9_kzxzquHdjlNav0qjp9wKX3NRU},}\\ we illustrate the propagation of aspirations from states to actions in one episode of a simple gridworld environment.
+
+In that environment, the agent starts at the central position (3,3) in a 5-by-5 rectangular grid, can move up, down, left, right, or pass in each of 10 time steps, and gets a Delta $f(s,a,s')=g(s')$ that only depends on its next position $s'$ on the grid. 
+The values $g(s')$ are iid 2-d standard normal random values.
+
+In each time-step, the black dashed triangle is the current state's reference simplex $\V^\R(s)$,
+the blue triangles are the five candidate actions' reference simplices $\Q^\R(s,a)$,
+the red square is the state-aspiration $\Easp$,
+the dotted lines connect its center, the red dot, with the vertices of $\V^\R(s)$ or with the centers of the sets $\Q^\R(s,a)$, and the green squares are the resulting action-aspirations $\Easp_a$.
+
+The coordinate system is ``moving along'' with the received Delta, so that aspirations of consecutive steps can be compared more easily. In other words, the received Delta $R_t = \sum_{t'=0}^{t-1}f(s_t,a_t,s_{t+1})$ is added to all vertices so that, e.g., the vertices of the back dashed triangle are shown at positions $R_t+V^{\pi_i}(s_t)$ rather than $V^{\pi_i}(s_t)$.
+
+This run uses the linear volume shrinking schedule $r_{\max}(s)=\big(1-1/T(s)\big)^{1/d}$.
+As one can see, the state-aspirations indeed shrink smoothly towards a final point aspiration, which spends the initial amount of ``freedom'' rather evenly across states. This way, the agent manages to avoid drift in this case, so that the eventual point aspiration is still inside the initial aspiration set.
+
+\section{Numerical evidence for reference policy selection complexity}
+
+In order to study the number of trials needed to find the $d+1$ directions that define suitable reference policies for the definition of reference simplicies, we performed numerical experiments with binary-tree-shaped environments of the following type.
+
+Each environment has 10 time steps, each state has two actions, each action can lead to two different successor states, leading to $4^{10}$ many terminal states. Deltas $f(s,a,s')$ are iid uniform variates in $[0,1]^d$. The initial aspiration is $(5,\dots,5)$.
+
+For each $d\in\{1,\dots,8\}$, we perform 1000 independent simulations and find that the average number $k$ of trials until $\Easp_0\in\conv\{v_1,\dots,v_k\}$ is below $2d+1$ for all tested $d$.
+
+\end{document}

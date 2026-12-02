@@ -1,0 +1,75 @@
+\usepackage[T1]{fontenc}
+% T1 fonts will be used to generate the final print and online PDFs,
+% so please use T1 fonts in your manuscript whenever possible.
+% Other font encondings may result in incorrect characters.
+%
+\usepackage{graphicx}
+% Used for displaying a sample figure. If possible, figure files should
+% be included in EPS format.
+
+%%% MORE PACKAGES %%%
+\usepackage{placeins} % provides \FloatBarrier
+\usepackage{algorithm}
+\usepackage[noEnd=true]{algpseudocodex}
+\usepackage{amssymb,enumitem,hyperref,booktabs}
+\usepackage{mathrsfs}
+%\usepackage{calrsfs}
+\usepackage[bb=dsserif]{mathalpha} % for \mathbb{1}
+%
+% If you use the hyperref package, please uncomment the following two lines
+% to display URLs in blue roman font according to Springer's eBook style:
+\usepackage{color}
+\renewcommand\UrlFont{\color{blue}\rmfamily}
+\urlstyle{rm}
+%
+\def\correction#1{{\color{blue}{#1}}}
+\usepackage[textsize=tiny,textwidth=4cm,backgroundcolor=yellow,bordercolor=white]{todonotes}
+\makeatletter 
+\@mparswitchfalse%
+\makeatother
+\normalmarginpar
+
+\usepackage{float}
+\newfloat{algorithm}{t}{lop}
+
+\def\A{{\cal A}}
+\def\E{\mathbb{E}}
+\def\H{{\cal H}}
+\def\I{\mathbb{I}}
+\def\M{{\cal M}}
+\def\O{{O}}
+\def\P{\mathbb{P}}
+\def\Q{{\cal Q}}
+\def\reals{\mathbb{R}}
+\def\R{{\cal R}}
+\def\S{{\cal S}}
+\def\T{{\cal T}}
+\def\V{{\cal V}}
+\def\X{{\cal X}}
+\def\Y{{\cal Y}}
+
+% convex polytope notation
+\DeclareMathOperator{\ri}{ri}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\aff}{aff}
+
+\def\suchthat{\mid} % for consistency
+
+\def\total{\tau} 
+\def\Easp{{\cal E}} % expectation aspiration
+\def\Rasp{{\cal R}} % realization aspiration
+
+\DeclareMathOperator{\KLdiv}{\mathrm{KLdiv}}
+\DeclareMathOperator{\Var}{\mathrm{Var}}
+
+\def\step{\mathtt{step}}
+
+\def\lo#1{\underline{#1}}
+\def\hi#1{\overline{#1}}
+
+\newcommand{\interp}[3]{{#1}:{#2}:{#3}}
+\newcommand{\relpos}[3]{{#1}\,\backslash\,{#2}\,\backslash\,{#3}}
+\newcommand{\clip}[3]{{#1}\,{[}\,{#2}\,{]}\,{#3}}
+
+\def\Qmatrix{\mathsf{Q}}
+\def\Vmatrix{\mathsf{V}}

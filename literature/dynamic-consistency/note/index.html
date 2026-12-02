@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-11-28">
+
+<title>Would a robot that manages human power keep its promises? – Jobst Heitzig · working notes</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-98bc5e15ca00986a511e66da801f1277.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Jobst Heitzig · working notes</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Items</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-question" id="toc-the-question" class="nav-link active" data-scroll-target="#the-question">The question</a></li>
+  <li><a href="#background-the-measures-in-five-steps" id="toc-background-the-measures-in-five-steps" class="nav-link" data-scroll-target="#background-the-measures-in-five-steps">Background: the measures in five steps</a></li>
+  <li><a href="#two-meanings-of-dynamically-consistent" id="toc-two-meanings-of-dynamically-consistent" class="nav-link" data-scroll-target="#two-meanings-of-dynamically-consistent">Two meanings of “dynamically consistent”</a></li>
+  <li><a href="#reason-1-softness" id="toc-reason-1-softness" class="nav-link" data-scroll-target="#reason-1-softness">Reason 1: softness</a></li>
+  <li><a href="#reason-2-an-option-is-a-promise" id="toc-reason-2-an-option-is-a-promise" class="nav-link" data-scroll-target="#reason-2-an-option-is-a-promise">Reason 2: an option is a promise</a>
+  <ul class="collapse">
+  <li><a href="#tree-1" id="toc-tree-1" class="nav-link" data-scroll-target="#tree-1">Tree 1</a></li>
+  <li><a href="#the-essence" id="toc-the-essence" class="nav-link" data-scroll-target="#the-essence">The essence</a></li>
+  <li><a href="#not-an-artefact-of-overlapping-goals" id="toc-not-an-artefact-of-overlapping-goals" class="nav-link" data-scroll-target="#not-an-artefact-of-overlapping-goals">Not an artefact of overlapping goals</a></li>
+  </ul></li>
+  <li><a href="#reason-3-uncertainty-aversion-other-than-rho1" id="toc-reason-3-uncertainty-aversion-other-than-rho1" class="nav-link" data-scroll-target="#reason-3-uncertainty-aversion-other-than-rho1">Reason 3: uncertainty aversion other than <span class="math inline">\(\rho=1\)</span></a></li>
+  <li><a href="#what-if-the-robot-could-commit-to-everything" id="toc-what-if-the-robot-could-commit-to-everything" class="nav-link" data-scroll-target="#what-if-the-robot-could-commit-to-everything">What if the robot could commit to everything?</a></li>
+  <li><a href="#two-things-that-shift-the-balance" id="toc-two-things-that-shift-the-balance" class="nav-link" data-scroll-target="#two-things-that-shift-the-balance">Two things that shift the balance</a>
+  <ul class="collapse">
+  <li><a href="#a-later-self-that-may-fail-or-turn-against-the-humans" id="toc-a-later-self-that-may-fail-or-turn-against-the-humans" class="nav-link" data-scroll-target="#a-later-self-that-may-fail-or-turn-against-the-humans">A later self that may fail or turn against the humans</a></li>
+  <li><a href="#information-that-arrives-later" id="toc-information-that-arrives-later" class="nav-link" data-scroll-target="#information-that-arrives-later">Information that arrives later</a></li>
+  </ul></li>
+  <li><a href="#does-the-robot-look-before-it-acts" id="toc-does-the-robot-look-before-it-acts" class="nav-link" data-scroll-target="#does-the-robot-look-before-it-acts">Does the robot look before it acts?</a>
+  <ul class="collapse">
+  <li><a href="#tree-3" id="toc-tree-3" class="nav-link" data-scroll-target="#tree-3">Tree 3</a></li>
+  <li><a href="#three-effects" id="toc-three-effects" class="nav-link" data-scroll-target="#three-effects">Three effects</a></li>
+  <li><a href="#what-this-asks-of-the-world-model" id="toc-what-this-asks-of-the-world-model" class="nav-link" data-scroll-target="#what-this-asks-of-the-world-model">What this asks of the world model</a></li>
+  </ul></li>
+  <li><a href="#what-this-suggests-for-the-parameters" id="toc-what-this-suggests-for-the-parameters" class="nav-link" data-scroll-target="#what-this-suggests-for-the-parameters">What this suggests for the parameters</a></li>
+  <li><a href="#keeping-the-rule-without-making-that-the-goal" id="toc-keeping-the-rule-without-making-that-the-goal" class="nav-link" data-scroll-target="#keeping-the-rule-without-making-that-the-goal">Keeping the rule without making that the goal</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  <li><a href="#files-and-reproduction" id="toc-files-and-reproduction" class="nav-link" data-scroll-target="#files-and-reproduction">Files and reproduction</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  <li><a href="#citation" id="toc-citation" class="nav-link" data-scroll-target="#citation">Citation</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Would a robot that manages human power keep its promises?</h1>
+<p class="subtitle lead">Dynamic consistency of the power-law policy of Heitzig and Potham (2026), on toy trees</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">AI safety</div>
+    <div class="quarto-category">empowerment</div>
+    <div class="quarto-category">decision theory</div>
+    <div class="quarto-category">game theory</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 28, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Status: AI-assisted sketch
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This note came out of one conversation with a language model (Claude Fable 5.2), which did the analysis, wrote the script and wrote the text, starting from my questions. Nothing here is proved, and no human has checked the argument or the script. All numbers come from the script linked below, run on hand-built examples with a single human. They show that certain effects can occur, not how common or how large they are in realistic models. The remark on Proposition 9 of the paper is the model’s reading of that proof and still has to be checked. The same holds for its reading of the 2025 appendix on partial observation, which the last example builds on.</p>
+</div>
+</div>
+<p><strong>Script:</strong> <a href="consistency_checks.py">consistency_checks.py</a> · <strong>Its output:</strong> <a href="consistency_checks_output.txt">consistency_checks_output.txt</a></p>
+<section id="the-question" class="level2">
+<h2 class="anchored" data-anchor-id="the-question">The question</h2>
+<p>Heitzig and Potham (2026) propose a way to measure how much <em>power</em> the humans in a situation have, and study an AI system (the “robot”) whose behaviour is steered by that measure alone. Power here means, roughly, how many different goals a person could reach if they wanted to.</p>
+<p>How much a person can reach today depends on what the robot will do tomorrow. If I can call a taxi, my power today includes all the places it would take me, provided the taxi then goes where I say. This raises an old question from decision theory about a new kind of agent. If the robot could tie its own hands today, would it? Put differently: is its behaviour <em>dynamically consistent</em>, or would its present self prefer its later selves, that is the robot at later times, to act differently from how they will in fact act?</p>
+<p>The short answers:</p>
+<ol type="1">
+<li>The robot never surprises itself. Its policy is defined so that it correctly anticipates its own later behaviour, and in that sense it is consistent.</li>
+<li>It would still like to bind its later selves, for three separate reasons. One of them is present even when the robot is perfectly decisive and <span class="math inline">\(\rho=1\)</span>: an option the human has now is a kind of promise by the robot, and when the time comes to keep it, the reason for making it lies in the past.</li>
+<li>Letting the robot commit to everything does not repair this. It replaces one fault (promises are not kept) by others: the plan favours the time before each decision, and it over-supplies options that are costly to use.</li>
+<li>Two further considerations pull in opposite directions. If the robot allows for its later self failing or turning against the humans, binding becomes more valuable, but only for bindings that still hold then. And the more there is to learn later, the less a fixed plan is worth.</li>
+<li>The robot does not always look before it acts. Once its uncertainty about the world is part of its world model, the rule counts the value of deciding better later without any extra term. It also charges for the time during which a result is pending, because the robot is then less predictable, and in the examples the decisive robot sometimes declines a free test.</li>
+<li>This suggests a few things about the parameters of the framework, most clearly that the uncertainty parameter should be <span class="math inline">\(\rho=1\)</span> and that the human’s horizon should be shorter than the robot’s (<span class="math inline">\(\gamma_h^\zeta&lt;\gamma_r\)</span>).</li>
+</ol>
+<p>Everything is illustrated on three small decision trees.</p>
+</section>
+<section id="background-the-measures-in-five-steps" class="level2">
+<h2 class="anchored" data-anchor-id="background-the-measures-in-five-steps">Background: the measures in five steps</h2>
+<p>This section is all a reader needs to know about the paper. Readers who know it can skip to the next section.</p>
+<p><strong>The setting.</strong> A robot <span class="math inline">\(r\)</span> and one or more humans <span class="math inline">\(h\)</span> move through the states <span class="math inline">\(s\)</span> of a world. Here the world is a small tree, and each state is either a move of the human, a move of the robot, or a final <em>outcome</em>. Nobody receives rewards. Each human has a set of <em>possible goals</em>, where a goal <span class="math inline">\(g\)</span> is a set of states the human might want to reach. The robot does not know or guess which goal a human actually has. It only has a model of how a human <em>would</em> behave for each possible goal.</p>
+<p><strong>Step 1: capability for one goal.</strong> <span class="math inline">\(C^g_h(s)\)</span> is the probability that <span class="math inline">\(h\)</span> reaches goal <span class="math inline">\(g\)</span> from state <span class="math inline">\(s\)</span> when pursuing it, with a factor <span class="math inline">\(\gamma_h&lt;1\)</span> for every step of delay:</p>
+<p><span class="math display">\[C^g_h(s)=1\ \text{ if } s\in g,\qquad C^g_h(s)=\gamma_h\,\mathbb E\,C^g_h(s')\ \text{ otherwise.}\]</span></p>
+<p>The expectation is over the next state <span class="math inline">\(s'\)</span>, given how the human behaves when pursuing <span class="math inline">\(g\)</span> and given <em>the robot’s actual policy</em>. That last dependence is what this note is about.</p>
+<p><strong>Step 2: one person’s power.</strong></p>
+<p><span class="math display">\[X_h(s)=\sum_g C^g_h(s)^\zeta,\qquad I_h(s)=\log_2 X_h(s),\qquad \zeta&gt;1 .\]</span></p>
+<p><span class="math inline">\(X_h\)</span> is an effective number of attainable goals: a person who can pick any one of <span class="math inline">\(k\)</span> goals for sure has <span class="math inline">\(X_h=k\)</span>, that is <span class="math inline">\(\log_2 k\)</span> bits of power. The exponent <span class="math inline">\(\zeta&gt;1\)</span> makes reliability count. Two goals that can each be reached only with probability one half are worth less than one goal that can be reached for sure.</p>
+<p><strong>Step 3: everybody’s power now.</strong> <span class="math inline">\(P(s)=-\log_2\sum_h 2^{-\xi I_h(s)}\)</span> combines the humans’ powers, with a parameter <span class="math inline">\(\xi&gt;0\)</span> that protects those who have little. All examples here have one human, for whom <span class="math inline">\(P=\xi I_h\)</span>.</p>
+<p><strong>Step 4: power over time.</strong> Long-term power <span class="math inline">\(L(s)\)</span> combines present power along the future path and across the ways the future can go:</p>
+<p><span class="math display">\[L(s_t)=-\log_2\,\mathbb E\Big(\sum_{u\ge t}\gamma_r^{\,u-t}\,2^{-\eta P(s_u)}\Big)^{\rho} .\]</span></p>
+<p><span class="math inline">\(\gamma_r\)</span> is the robot’s discount factor, <span class="math inline">\(\eta&gt;0\)</span> penalises power that is unevenly spread over time, and <span class="math inline">\(\rho&gt;0\)</span> expresses aversion to uncertainty. It is easiest to read as a cost. Write <span class="math inline">\(c(s)=2^{-\eta P(s)}\)</span> for the <em>present disempowerment</em> at <span class="math inline">\(s\)</span>, which is small when people have much power, and <span class="math inline">\(D(s)=2^{-L(s)}\)</span> for <em>long-term disempowerment</em>. For <span class="math inline">\(\rho=1\)</span>,</p>
+<p><span class="math display">\[D(s)=c(s)+\gamma_r\,\mathbb E\,D(s'),\]</span></p>
+<p>so <span class="math inline">\(D\)</span> is the expected discounted sum of the present costs from <span class="math inline">\(s\)</span> onwards. For one human, <span class="math inline">\(c(s)=X_h(s)^{-\xi\eta}\)</span>.</p>
+<p><strong>Step 5: the robot’s policy.</strong> The paper mentions several ways of using <span class="math inline">\(L\)</span>, for instance as a constraint. The one it analyses, and the one studied here, lets the probability of each action depend only on the long-term power that follows it:</p>
+<p><span class="math display">\[\pi_r(s)(a)\;\propto\;q(s,a)^{-\beta_r},\qquad q(s,a)=\mathbb E\big[D(s')\mid s,a\big].\]</span></p>
+<p>This is the <em>power-law policy</em>. The paper writes it as a Boltzmann policy in <span class="math inline">\(Q_r=-\log_2 q\)</span>, which is the same thing. For <span class="math inline">\(\beta_r=\infty\)</span> the robot takes the action with the smallest <span class="math inline">\(q\)</span>. For finite <span class="math inline">\(\beta_r\)</span> it is <em>soft</em>: better actions are more likely, and worse ones are still taken sometimes. The paper wants softness because the measure and the world model may be wrong, and pushing a wrong measure to its limit is dangerous.</p>
+<p>Note what kind of object this is. It is a fixed rule applied state by state, not the solution of one optimisation problem posed at the start. The whole note is about the difference between the two.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Role</th>
+<th>Value in the examples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\gamma_h\)</span></td>
+<td>how far ahead the human’s goals count</td>
+<td>0.99</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\zeta\)</span></td>
+<td>preference for reliable attainment</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\xi\)</span></td>
+<td>protection of the least powerful humans</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\eta\)</span></td>
+<td>aversion to power that is unevenly spread over time</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\gamma_r\)</span></td>
+<td>the robot’s patience</td>
+<td>0.99</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\rho\)</span></td>
+<td>aversion to uncertainty</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\beta_r\)</span></td>
+<td>how decisively the robot follows the measure</td>
+<td><span class="math inline">\(\infty\)</span> unless stated</td>
+</tr>
+</tbody>
+</table>
+<p>All these quantities are computed together by going through the tree backwards from the outcomes.</p>
+</section>
+<section id="two-meanings-of-dynamically-consistent" class="level2">
+<h2 class="anchored" data-anchor-id="two-meanings-of-dynamically-consistent">Two meanings of “dynamically consistent”</h2>
+<p><strong>No surprises.</strong> An agent is consistent in this weak sense if, at every point, it does what it expected itself to do. Economists call this consistent planning, and an agent of this kind sophisticated (Strotz, 1955). The robot is consistent in this sense by construction, for every value of the parameters. The value <span class="math inline">\(L(s')\)</span> that enters its choice at <span class="math inline">\(s\)</span> is computed under the assumption that the same rule is followed from <span class="math inline">\(s'\)</span> on, and in a finite tree without cycles the backward computation has exactly one solution once a rule for ties is fixed (here: equal probabilities).</p>
+<p><strong>No wish to bind oneself.</strong> An agent is consistent in the strong sense if its present self would not choose a different continuation, were it able to fix one. It is the difference between acting with discretion and following a rule fixed in advance (Kydland and Prescott, 1977). In this sense the robot is not consistent.</p>
+<p>For an agent that is a rule and not a maximiser, “would choose” needs a definition. Add to the tree any action that restricts or replaces the robot’s later behaviour: a binding commitment, a rewrite of its own program, building a successor agent. Such an action leads into a copy of the remaining tree in which the robot behaves differently. The rule treats it like any other action, so relative to an action that changes nothing it is taken with odds</p>
+<p><span class="math display">\[\Big(\frac{q_{\text{keep}}}{q_{\text{alt}}}\Big)^{\beta_r}=2^{\beta_r\,\Delta Q_r},\qquad \Delta Q_r=\log_2\frac{q_{\text{keep}}}{q_{\text{alt}}} .\]</span></p>
+<p>A positive gain <span class="math inline">\(\Delta Q_r\)</span>, measured in bits, means the rule favours changing its own future. For <span class="math inline">\(\beta_r=\infty\)</span> it then does so for sure. All gains reported below are of this kind.</p>
+<p>The robot is therefore consistent in the way of someone who knows they will eat the biscuits: nothing surprises them, and they would still like a lock on the tin.</p>
+</section>
+<section id="reason-1-softness" class="level2">
+<h2 class="anchored" data-anchor-id="reason-1-softness">Reason 1: softness</h2>
+<p>For finite <span class="math inline">\(\beta_r\)</span> the robot sometimes takes actions it ranks lower. Its measure <span class="math inline">\(D\)</span> is computed under this soft behaviour, and the average <span class="math inline">\(\sum_a\pi_r(a)\,q(a)\)</span> is larger than the best value <span class="math inline">\(\min_a q(a)\)</span>. A robot that randomises is also harder to rely on, which lowers present power directly: if a goal is reached only when the robot’s coin falls the right way, its capability is halved, and with <span class="math inline">\(\zeta=2\)</span> two such goals count as half a goal. So a more decisive successor tends to score better by the present self’s own measure, and in the examples it does.</p>
+<p>In Tree 1 below (without waiting steps), with the soft rule at both robot states, replacing the rule by “always take the best action” is worth 0.34 bits at <span class="math inline">\(\beta_r=1\)</span>, 0.27 bits at <span class="math inline">\(\beta_r=2\)</span> and 0.11 bits at <span class="math inline">\(\beta_r=5\)</span>. The corresponding odds are 1.26, 1.46 and 1.48 to 1. At <span class="math inline">\(\beta_r=20\)</span> the rule is already nearly decisive and the gain is negligible.</p>
+<p>This is not a disagreement between earlier and later selves, since they all rank the decisive continuation higher. It is a gap between what the rule values and what the rule does. The gap is intended, but it means that a robot which can modify itself or build other agents is softly drawn towards hardening, which is what softness was meant to prevent. In this example the odds return to 1:1 for very small and very large <span class="math inline">\(\beta_r\)</span>. Even odds are no comfort, though: a soft rule takes every available action with sizeable probability, so it also matters how many self-changing actions exist.</p>
+</section>
+<section id="reason-2-an-option-is-a-promise" class="level2">
+<h2 class="anchored" data-anchor-id="reason-2-an-option-is-a-promise">Reason 2: an option is a promise</h2>
+<p>This reason remains when the robot is perfectly decisive (<span class="math inline">\(\beta_r=\infty\)</span>) and <span class="math inline">\(\rho=1\)</span>.</p>
+<section id="tree-1" class="level3">
+<h3 class="anchored" data-anchor-id="tree-1">Tree 1</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="tree1.svg" class="img-fluid figure-img" alt="Decision tree: K waiting steps, then the human chooses L or R at s0. After L the robot picks outcome A or B, after R it picks A-prime or B-prime. A and A-prime fulfil goals g1 and g2, B fulfils g2, B-prime fulfils g3." width="440"></p>
+<figcaption>Tree 1. After <span class="math inline">\(K\)</span> waiting steps the human chooses a branch, then the robot chooses the outcome.</figcaption>
+</figure>
+</div>
+<p>The human’s possible goals are <span class="math inline">\(g_1=\{A,A'\}\)</span>, <span class="math inline">\(g_2=\{A,A',B\}\)</span> and <span class="math inline">\(g_3=\{B'\}\)</span>, plus a trivial goal that every state fulfils and an impossible goal. The last two are there only to meet two technical requirements of the paper on goal sets, (G1) and (G2). The human is modelled as going left with goal <span class="math inline">\(g_1\)</span> or <span class="math inline">\(g_2\)</span>, right with goal <span class="math inline">\(g_3\)</span>, and tossing a coin otherwise. As in the paper, this model of the human is given and does not react to the robot’s policy. To predict where the human goes, the robot averages over the five goals with equal weights, which is an assumption of this note; the human then goes right with probability 0.4.</p>
+<p><strong>What the rule does.</strong> <span class="math inline">\(A\)</span> and <span class="math inline">\(A'\)</span> fulfil three goals (<span class="math inline">\(g_1\)</span>, <span class="math inline">\(g_2\)</span> and the trivial one), so their present cost is <span class="math inline">\(c=1/3\)</span>. <span class="math inline">\(B\)</span> and <span class="math inline">\(B'\)</span> fulfil two, so <span class="math inline">\(c=1/2\)</span>. When the robot stands at <span class="math inline">\(s_1'\)</span> it compares only what follows, <span class="math inline">\(q(A')=1/3&lt;q(B')=1/2\)</span>, and picks <span class="math inline">\(A'\)</span>.</p>
+<p><strong>What that does to the earlier states.</strong> With <span class="math inline">\(A'\)</span> after R, the human’s choice at <span class="math inline">\(s_0\)</span> changes nothing: <span class="math inline">\(g_1\)</span> and <span class="math inline">\(g_2\)</span> are fulfilled on either branch and <span class="math inline">\(g_3\)</span> never is. If the robot were bound to <span class="math inline">\(B'\)</span> after R, going right would deliver <span class="math inline">\(g_3\)</span>, and three goals would be within reach instead of two. That raises the human’s power at <span class="math inline">\(s_0\)</span> and at every waiting state before it.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>rule: <span class="math inline">\(A'\)</span> after R</th>
+<th>bound: <span class="math inline">\(B'\)</span> after R</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>power at <span class="math inline">\(s_0\)</span>, <span class="math inline">\(I_h(s_0)\)</span></td>
+<td>1.55 bits</td>
+<td>1.96 bits</td>
+</tr>
+<tr class="even">
+<td>present cost <span class="math inline">\(c(s_0)\)</span></td>
+<td>0.342</td>
+<td>0.258</td>
+</tr>
+<tr class="odd">
+<td>long-term cost after R, <span class="math inline">\(D(s_1')\)</span></td>
+<td>0.668</td>
+<td>1.000</td>
+</tr>
+<tr class="even">
+<td>long-term cost <span class="math inline">\(D(s_0)\)</span></td>
+<td>1.003</td>
+<td>1.050</td>
+</tr>
+<tr class="odd">
+<td>long-term cost at the root, <span class="math inline">\(K=10\)</span></td>
+<td>4.43</td>
+<td>3.63</td>
+</tr>
+</tbody>
+</table>
+<p>Binding lowers the present cost by about a quarter at every state before the human’s choice. It raises the long-term cost by 0.33 once, after the choice, and only if the human goes right. At <span class="math inline">\(s_0\)</span> itself the binding does not pay (1.050 against 1.003). With one waiting step before <span class="math inline">\(s_0\)</span> it does, and the gain grows with the lead-up: 0.04 bits for <span class="math inline">\(K=1\)</span>, 0.22 for <span class="math inline">\(K=5\)</span>, 0.29 for <span class="math inline">\(K=10\)</span>, 0.33 for <span class="math inline">\(K=20\)</span>. Without waiting steps the reversal appears for <span class="math inline">\(\gamma_r\)</span> up to 0.7 but not at 0.75.</p>
+<p>So the later self strictly prefers <span class="math inline">\(A'\)</span>, and the earlier self would gain from forcing <span class="math inline">\(B'\)</span>. This is a reversal of preference between selves. It has the structure of the time-inconsistency problem of Kydland and Prescott (1977): a present quantity depends on future policy, so the policy that is best when fixed in advance is not the one that is best when each decision is taken as it comes.</p>
+<p>The human behaves identically in both columns of the table. The gain is therefore not the familiar benefit of commitment, that people plan better when they know what the robot will do. It arises only because capability at earlier states is computed under the robot’s actual later behaviour.</p>
+</section>
+<section id="the-essence" class="level3">
+<h3 class="anchored" data-anchor-id="the-essence">The essence</h3>
+<p>For <span class="math inline">\(\rho=1\)</span>, split the long-term cost at the later state <span class="math inline">\(s_\tau\)</span> where the robot acts:</p>
+<p><span class="math display">\[D(s_0)=\underbrace{\sum_{t\le\tau}\gamma_r^{\,t}\,\mathbb E\,c(s_t)}_{\text{power up to the later state}}+\;\gamma_r^{\,\tau+1}\,\mathbb E\,D(s_{\tau+1}) .\]</span></p>
+<p>The later action moves both terms, because power is forward-looking. The rule at <span class="math inline">\(s_\tau\)</span> ranks actions by the second term only. By the time the later self acts, the first term is in the past.</p>
+<p>This is the logic of a promise. Making it gives the other party power now, keeping it costs later, and the rule as written is only as reliable as its later incentives.</p>
+</section>
+<section id="not-an-artefact-of-overlapping-goals" class="level3">
+<h3 class="anchored" data-anchor-id="not-an-artefact-of-overlapping-goals">Not an artefact of overlapping goals</h3>
+<p>In Tree 1 the goals <span class="math inline">\(g_1\)</span> and <span class="math inline">\(g_2\)</span> can be fulfilled on both branches. One may suspect that this overlap is the cause.</p>
+<p><strong>Goals that are single outcomes.</strong> Several examples in the paper take as goals the individual outcomes. In Tree 1 every outcome then fulfils exactly one goal and has <span class="math inline">\(c=1\)</span>, so the robot is indifferent at <span class="math inline">\(s_1\)</span> and <span class="math inline">\(s_1'\)</span>. The rule then picks each outcome with probability one half, for every <span class="math inline">\(\beta_r\)</span>, and the human can rely on nothing: <span class="math inline">\(I_h(s_0)=-0.06\)</span> bits. Bound to any definite pair of outcomes, the robot gives the human <span class="math inline">\(0.94\)</span> bits, and the root gains 0.92 bits (<span class="math inline">\(K=10\)</span>). No later self objects here. The rule simply has no reason to do what the human chose, because by then the choosing is in the past. A deterministic way of breaking ties would remove this particular case.</p>
+<p><strong>A strict reversal with single-outcome goals</strong> needs a deeper tree.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="tree2.svg" class="img-fluid figure-img" alt="Decision tree: K waiting steps, then the human chooses L or R at s0. After L there are three waiting steps and then the human picks one of two outcomes. After R the robot picks X or Y. In X the human picks one of four outcomes at once and then waits two steps. In Y the human waits two steps and then picks one of two outcomes. The rule picks Y." width="440"></p>
+<figcaption>Tree 2. All paths have the same length. Goals are the eight single outcomes.</figcaption>
+</figure>
+</div>
+<p>After R the robot chooses between X, where the human must pick one of four outcomes at once, and Y, where the human keeps a choice between two outcomes open until the end. The later self finds <span class="math inline">\(D(X)=3.27\)</span> and <span class="math inline">\(D(Y)=2.52\)</span> and strictly picks Y: after choosing in X the human has a single outcome left and the present cost is about 1 for the remaining steps, while Y holds it at about one half. The earlier states see it the other way, because four reachable outcomes count for more than two: bound to X, the power at <span class="math inline">\(s_0\)</span> rises from 1.86 to 2.44 bits. The root gain from binding to X is <span class="math inline">\(-0.11\)</span> bits for <span class="math inline">\(K=0\)</span>, <span class="math inline">\(+0.08\)</span> for <span class="math inline">\(K=5\)</span>, <span class="math inline">\(+0.20\)</span> for <span class="math inline">\(K=10\)</span> and <span class="math inline">\(+0.34\)</span> for <span class="math inline">\(K=20\)</span>.</p>
+<p>Present power counts how many outcomes are still within reach. Long-term power also rewards keeping choices open for longer. The two measures can rank the same continuations in opposite order, and that is enough.</p>
+<p><strong>Goals that are paths.</strong> A variant of individual power takes as goals all initial stretches of possible future paths. The sum over goals then becomes a recursion,</p>
+<p><span class="math display">\[X_h(s)=1+\sum_{s'}q(s,s')^\zeta\,X_h(s'),\]</span></p>
+<p>where <span class="math inline">\(q(s,s')\)</span> is <span class="math inline">\(\gamma_h\)</span> times the probability that the next state is <span class="math inline">\(s'\)</span> when the human aims at it. It is of the same kind as the recursion for prevention goals in the <a href="../../posts/2026-11-fleet-steerability/index.html">note on steerability</a>. At a state where only the robot moves, <span class="math inline">\(q=\gamma_h\,\pi_r(s)(s')\)</span>.</p>
+<p>The reversal is still there, in the same Tree 2:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>after R</th>
+<th>effective number of attainable paths, <span class="math inline">\(X_h\)</span></th>
+<th>long-term cost <span class="math inline">\(D\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>X</td>
+<td>12.5</td>
+<td>1.88</td>
+</tr>
+<tr class="even">
+<td>Y</td>
+<td>4.8</td>
+<td>1.76</td>
+</tr>
+</tbody>
+</table>
+<p>The later self strictly picks Y. Bound to X, the power at <span class="math inline">\(s_0\)</span> rises from 3.61 to 4.29 bits, and the root gains 0.01 bits for <span class="math inline">\(K=0\)</span>, 0.09 for <span class="math inline">\(K=5\)</span>, 0.12 for <span class="math inline">\(K=10\)</span> and 0.15 for <span class="math inline">\(K=20\)</span>. In Tree 1 all outcomes again count the same, and only the tie-breaking effect remains (0.17 bits).</p>
+<p><strong>Where the conflict goes away.</strong> In Tree 2 with path goals, the later self itself picks X for <span class="math inline">\(\gamma_r\)</span> up to 0.65. With path goals, one human and robot moves without chance, the two rankings coincide in the limit <span class="math inline">\(\gamma_r\to0\)</span>, since then <span class="math inline">\(D=X_h^{-\xi\eta}\)</span>. This does not hold for overlapping goals: in Tree 1 a smaller <span class="math inline">\(\gamma_r\)</span> makes the reversal appear earlier. A larger product <span class="math inline">\(\xi\eta\)</span> weakens the effect: with single-outcome goals in Tree 2, binding first pays at <span class="math inline">\(K=3\)</span>, <span class="math inline">\(13\)</span> and <span class="math inline">\(27\)</span> for <span class="math inline">\(\xi\eta=1\)</span>, <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span>.</p>
+</section>
+</section>
+<section id="reason-3-uncertainty-aversion-other-than-rho1" class="level2">
+<h2 class="anchored" data-anchor-id="reason-3-uncertainty-aversion-other-than-rho1">Reason 3: uncertainty aversion other than <span class="math inline">\(\rho=1\)</span></h2>
+<p>Write <span class="math inline">\(X_t=c(s_t)+\gamma_r X_{t+1}\)</span> for the discounted cost from time <span class="math inline">\(t\)</span> on, along one possible future. For general <span class="math inline">\(\rho\)</span>, the self at time <span class="math inline">\(t\)</span> ranks its actions by <span class="math inline">\(\mathbb E\big[X_{t+1}^{\,\rho}\big]\)</span>. It would therefore like its successor to make <span class="math inline">\(\mathbb E\big[(c(s_{t+1})+\gamma_r X_{t+2})^{\rho}\big]\)</span> small. The successor instead makes <span class="math inline">\(\mathbb E\big[X_{t+2}^{\,\rho}\big]\)</span> small, because the cost <span class="math inline">\(c(s_{t+1})\)</span> of its own state is the same for all its actions. The two orderings agree for all lotteries only if <span class="math inline">\(\rho=1\)</span>. Each self forgets the disempowerment that has already been incurred, and with it part of the reason for its predecessor’s attitude to risk.</p>
+<p>An example with <span class="math inline">\(\rho=2\)</span> and <span class="math inline">\(\gamma_r=0.9\)</span>: a safe continuation with remaining cost 1, against a risky one with remaining cost 0.2 or 1.7 with equal chances. The later self compares 1.000 with 1.465 and takes the safe one. If the present cost at its state is 5, the earlier self compares 34.81 with 34.74 and would have wanted the risky one.</p>
+<p>A recursive definition in the manner of Kreps and Porteus (1978) would restore agreement for <span class="math inline">\(\rho\ne1\)</span>. Long-term power would then depend on when uncertainty is resolved, which contradicts the paper’s axiom (L1) that it depends only on the distribution of trajectory values.</p>
+</section>
+<section id="what-if-the-robot-could-commit-to-everything" class="level2">
+<h2 class="anchored" data-anchor-id="what-if-the-robot-could-commit-to-everything">What if the robot could commit to everything?</h2>
+<p>Suppose the robot finds a way to fix its entire later behaviour at some moment, as one binding plan. With <span class="math inline">\(\beta_r=\infty\)</span> it picks the plan with the highest <span class="math inline">\(L\)</span> at that moment. Put such a stage in front of Tree 1 (<span class="math inline">\(K=10\)</span>), and let the human respond in the best way to the announced plan:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>option</th>
+<th>long-term cost at the root</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>no commitment (the robot then plays <span class="math inline">\(A\)</span>, <span class="math inline">\(A'\)</span>)</td>
+<td>4.43</td>
+</tr>
+<tr class="even">
+<td>commit to <span class="math inline">\((A,A')\)</span></td>
+<td>4.43</td>
+</tr>
+<tr class="odd">
+<td>commit to <span class="math inline">\((A,B')\)</span></td>
+<td>3.63</td>
+</tr>
+<tr class="even">
+<td>commit to <span class="math inline">\((B,A')\)</span></td>
+<td>4.55</td>
+</tr>
+<tr class="odd">
+<td>commit to <span class="math inline">\((B,B')\)</span></td>
+<td>4.72</td>
+</tr>
+</tbody>
+</table>
+<p>The robot commits to <span class="math inline">\((A,B')\)</span>, which is not what it does when it cannot commit. Three things then go wrong at once.</p>
+<ol type="1">
+<li><strong>One moment rules.</strong> The plan is best for <span class="math inline">\(L\)</span> as seen from the moment of commitment, and only from there. Every later action is bent towards raising power at the states before it, and power from then on pays for it. Revision is possible only through contingencies already written into the plan, so a better world model later does not help.</li>
+<li><strong>Softness collapses.</strong> With <span class="math inline">\(\beta_r=\infty\)</span> this is the full maximisation of <span class="math inline">\(L\)</span> that the paper warns against. With finite <span class="math inline">\(\beta_r\)</span> the whole plan is a single draw, and choices at rarely reached states are made at nearly even odds, because they hardly move the cost at the root. An illustration with <span class="math inline">\(\beta_r=5\)</span>: a choice between costs 0.67 and 1.00 is made at odds 7.4:1 by the robot standing at that state, and at 1.05:1 from a root that reaches it with probability 0.1 and carries other costs of 3.</li>
+<li><strong>Over-promising.</strong> An option counts in full in the present cost of every earlier state, however unlikely it is to be used. Its later cost counts only with the probability of use. The plan therefore stocks up on rarely used, costly options of the kind “say the word and I will irreversibly do this”, and whoever says the word by mistake pays.</li>
+</ol>
+<p><strong>Front-loading.</strong> The largest later loss in <span class="math inline">\(D(s_1')\)</span> that the root would accept in exchange for the binding grows with the lead-up <span class="math inline">\(K\)</span>:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(K\)</span></th>
+<th>paper’s goals, Tree 1</th>
+<th>path goals, Tree 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0.21</td>
+<td>0.04</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>2.57</td>
+<td>0.31</td>
+</tr>
+<tr class="odd">
+<td>20</td>
+<td>5.35</td>
+<td>0.45</td>
+</tr>
+<tr class="even">
+<td>50</td>
+<td>16.2</td>
+<td>0.65</td>
+</tr>
+</tbody>
+</table>
+<p>For scale, <span class="math inline">\(D(s_1')\)</span> under the rule is 0.67 in Tree 1 and 1.92 in Tree 2, and the losses actually caused by the binding are 0.33 and 0.02. The trees differ, so only the pattern of growth can be compared. With the paper’s goals the acceptable loss grows roughly in proportion to the lead-up, because the same future option is counted again at every earlier state. With path goals the accumulated gain levels off, because a distant option is discounted and diluted by the nearer path goals. The remaining rise in that column comes from discounting the later loss.</p>
+<p><strong>Relation to Proposition 9 of the paper.</strong> Proposition 9 considers exactly this situation: binding commitment to any pure policy at the first state, <span class="math inline">\(\beta_r=\infty\)</span>, one perfectly rational human. Its proof takes the policy that maximises <span class="math inline">\(L\)</span> in the subgame without commitment to be what the robot would do there anyway, so that committing changes only what the human knows. In the table above the two differ: without commitment the state-wise rule plays <span class="math inline">\((A,A')\)</span>, while <span class="math inline">\(L\)</span> at the root is highest under <span class="math inline">\((A,B')\)</span>. The statement holds in this example if “the pure policy that would maximise <span class="math inline">\(L\)</span>” is read as the maximiser at the root, and fails if it is read as “what the robot would do anyway”. Whether the proof can be repaired in general has not been checked.</p>
+<p><strong>The opposite fault</strong> is no commitment at all. An instruction is then in the past by the time the robot acts on it, as in the tie-breaking case above. This is why instruction-following in the paper runs through commitments. The problem is total commitment from the viewpoint of one moment, not commitment as such. How much commitment, and over what horizon, is a design question that these examples leave open.</p>
+</section>
+<section id="two-things-that-shift-the-balance" class="level2">
+<h2 class="anchored" data-anchor-id="two-things-that-shift-the-balance">Two things that shift the balance</h2>
+<section id="a-later-self-that-may-fail-or-turn-against-the-humans" class="level3">
+<h3 class="anchored" data-anchor-id="a-later-self-that-may-fail-or-turn-against-the-humans">A later self that may fail or turn against the humans</h3>
+<p>The paper proposes a safeguard in which the robot assumes that it may, at some rate per step, become defunct, or become corrupted and work against human power (Heitzig and Potham, 2026, appendix on hedging). Does this make binding more attractive? That depends on whether the binding still holds once the robot is faulty.</p>
+<p>Take Tree 1 with <span class="math inline">\(K=10\)</span> and give the robot one more action at each of its two states: doing nothing, which leads to an outcome that fulfils only the trivial goal. After every step the intact robot becomes faulty for good with probability <span class="math inline">\(h\)</span>. A defunct robot does nothing. A corrupted robot takes the action with the highest long-term cost <span class="math inline">\(D\)</span>, and the intact robot counts that future at its true cost. This is the safeguard as stated by Heitzig and Potham (2025), in linear units. In this tree doing nothing is also the most disempowering action, so both kinds of faulty robot behave alike.</p>
+<p>Root gain in bits from two bindings:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>binding</th>
+<th><span class="math inline">\(h=0\)</span></th>
+<th><span class="math inline">\(h=0.01\)</span></th>
+<th><span class="math inline">\(h=0.02\)</span></th>
+<th><span class="math inline">\(h=0.05\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>to what the rule does anyway, <span class="math inline">\((A,A')\)</span>; holds for the faulty robot</td>
+<td>0</td>
+<td>0.22</td>
+<td>0.41</td>
+<td>0.80</td>
+</tr>
+<tr class="even">
+<td>to the promise <span class="math inline">\(B'\)</span> after R; holds for the faulty robot</td>
+<td>0.29</td>
+<td>0.37</td>
+<td>0.44</td>
+<td>0.57</td>
+</tr>
+<tr class="odd">
+<td>to the promise <span class="math inline">\(B'\)</span> after R; lapses when the robot is faulty</td>
+<td>0.29</td>
+<td>0.24</td>
+<td>0.21</td>
+<td>0.14</td>
+</tr>
+</tbody>
+</table>
+<p>A binding to what the rule does anyway gains nothing if it lapses with the fault. A binding holds for the faulty robot if it removes actions from what the robot is able to do, or if somebody else carries it out. It lapses if it is only a resolution inside the robot’s own program.</p>
+<ul>
+<li><strong>If the binding holds,</strong> the hazard adds a motive that was absent before, namely insurance. Even binding to exactly what the rule does anyway now pays, and at <span class="math inline">\(h=0.05\)</span> this is worth more than the promise.</li>
+<li><strong>If the binding lapses,</strong> the hazard makes the promise worth less, because it is kept less often.</li>
+</ul>
+<p>So the safeguard makes commitment more attractive only for bindings that outlast the fault. What it favours is the robot restricting what it can later do, not the robot promising more. For options that need the robot’s later cooperation the effect is the opposite, in line with the paper’s stated aim of keeping humans from depending on the robot’s presence.</p>
+</section>
+<section id="information-that-arrives-later" class="level3">
+<h3 class="anchored" data-anchor-id="information-that-arrives-later">Information that arrives later</h3>
+<p>A plan fixed today cannot use what the robot learns tomorrow. This is the classical argument for flexibility (Kreps, 1979).</p>
+<p>Put a chance move in front of Tree 1 (<span class="math inline">\(K=10\)</span>) that decides between two worlds. In world 1, which has probability <span class="math inline">\(p\)</span>, everything is as before. In world 2 the outcome <span class="math inline">\(B'\)</span> serves no goal, so that honouring the choice of R only costs. Which world it is becomes known right after the moment at which a plan could be fixed. A <em>fixed</em> plan plays <span class="math inline">\(B'\)</span> after R in both worlds, and a <em>contingent</em> plan does so in world 1 only. Gains over acting with discretion, in bits:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(p\)</span></th>
+<th>fixed plan</th>
+<th>contingent plan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>+0.30</td>
+<td>+0.30</td>
+</tr>
+<tr class="even">
+<td>0.7</td>
+<td>+0.15</td>
+<td>+0.20</td>
+</tr>
+<tr class="odd">
+<td>0.5</td>
+<td>+0.06</td>
+<td>+0.13</td>
+</tr>
+<tr class="even">
+<td>0.3</td>
+<td>−0.02</td>
+<td>+0.08</td>
+</tr>
+<tr class="odd">
+<td>0.1</td>
+<td>−0.10</td>
+<td>+0.02</td>
+</tr>
+</tbody>
+</table>
+<p>The fixed plan pays only if <span class="math inline">\(p&gt;0.36\)</span>.</p>
+<p>No extra term is needed for this. A plan that may depend on what is learned can do everything a fixed plan can, so the best such plan is valued at least as high, as long as the world model contains the learning as a chance move. What the robot could have gained from the information is lost to every plan that fixes its later behaviour. Whether the robot would also go and get information is a different question, taken up in the next section.</p>
+<p>The two considerations pull in opposite directions. The hazard speaks for bindings that cannot be undone, and later information for plans that can be revised. A binding that the robot cannot undo by itself but that humans can release would serve both and would add to human power. This has not been examined here.</p>
+</section>
+</section>
+<section id="does-the-robot-look-before-it-acts" class="level2">
+<h2 class="anchored" data-anchor-id="does-the-robot-look-before-it-acts">Does the robot look before it acts?</h2>
+<p>In the last example the information arrived by itself. Usually the robot has to do something to get it. Both versions of the paper relate a finite <span class="math inline">\(\beta_r\)</span> to exploration, and neither has a term that rewards information. Is one needed?</p>
+<section id="tree-3" class="level3">
+<h3 class="anchored" data-anchor-id="tree-3">Tree 3</h3>
+<p>The robot is about to hand the human a tool, either an old one or a new one. With the old tool the human can then pick one of two outcomes. With the new tool the human can pick one of five other outcomes if it works, and is left with a single outcome if it does not. The robot gives weight <span class="math inline">\(p\)</span> to the world in which the new tool works. Before deciding, it can test the new tool or wait one step. The test is free and takes as long as waiting. It is passed with probability 0.8 if the tool works and 0.3 if it does not, and everybody sees the result. The goals are the eight single outcomes, and <span class="math inline">\(\beta_r=\infty\)</span>.</p>
+<p><strong>Who is unsure?</strong> The measure has to be told, because a person’s power depends on what that person knows. The 2025 version of the paper gives equations for a world that is only partly observed (Heitzig and Potham, 2025, Appendix C): a human’s power is computed from what that human has observed, and the robot averages over the states it considers possible. Two cases in that spirit are computed here.</p>
+<ul>
+<li><em>Shared uncertainty.</em> The human knows as little as the robot. Capability is then a degree of belief, and it moves with the test result.</li>
+<li><em>Only the robot is unsure.</em> Capability and present cost are what they are in each of the two worlds, as for a human who knows whether the tool works. The robot averages the long-term cost over the worlds with its current weights. (Such a robot could simply ask. The case is here to separate the effects.)</li>
+</ul>
+<p>Without a test the robot hands over the new tool if <span class="math inline">\(p\)</span> exceeds 0.614 in the first case and 0.625 in the second.</p>
+<p>Gain in bits from testing over waiting. A negative entry means that the robot declines the free test.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(p\)</span></th>
+<th>shared</th>
+<th>robot only</th>
+<th>shared, long use</th>
+<th>robot only, long use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.3</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0.5</td>
+<td>−0.068</td>
+<td>+0.004</td>
+<td>+0.077</td>
+<td>+0.100</td>
+</tr>
+<tr class="odd">
+<td>0.7</td>
+<td>−0.008</td>
+<td>+0.071</td>
+<td>+0.160</td>
+<td>+0.185</td>
+</tr>
+<tr class="even">
+<td>0.8</td>
+<td>−0.090</td>
+<td>−0.006</td>
+<td>+0.036</td>
+<td>+0.063</td>
+</tr>
+<tr class="odd">
+<td>0.9</td>
+<td>−0.015</td>
+<td>0</td>
+<td>−0.005</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>“Long use” means that the human holds the tool for twenty more steps before picking an outcome. At <span class="math inline">\(p=0.3\)</span> and <span class="math inline">\(p=0.9\)</span> neither result changes which tool is handed over. At the other values one of the two results does.</p>
+<p>So the robot declines a free test in several cases in which the result would change its decision.</p>
+</section>
+<section id="three-effects" class="level3">
+<h3 class="anchored" data-anchor-id="three-effects">Three effects</h3>
+<ol type="1">
+<li><strong>A better decision later.</strong> This is the value of information in the usual sense (Howard, 1966). It needs no extra term, because the backward computation evaluates every later choice at the weights the robot will then have.</li>
+<li><strong>A pending result makes the robot unpredictable.</strong> While the result is awaited, the human can count on neither tool, because which one is handed over depends on a result that nobody has yet. With <span class="math inline">\(\zeta&gt;1\)</span> this lowers present power for as long as the result is pending.</li>
+<li><strong>News moves measured power.</strong> This occurs with shared uncertainty only. Good news raises the human’s power and bad news lowers it, and here the loss is the larger of the two on average.</li>
+</ol>
+<p>Take shared uncertainty and <span class="math inline">\(p=0.7\)</span>. Waiting has long-term cost 2.64. Testing and then ignoring the result has cost 2.81, which is the third effect. Using the result lowers the costs after the result by 0.32 and raises the present cost of the pending state by 0.17. That gives 2.65, still slightly more than waiting.</p>
+<p>The second effect is Reason 2 once more, and the same cost of unpredictability as under softness. At <span class="math inline">\(p=0.5\)</span> and <span class="math inline">\(p=0.8\)</span> with shared uncertainty, and at <span class="math inline">\(p=0.8\)</span> when only the robot is unsure, the earlier self would prefer its later self to ignore the result. The later self will use it, so the earlier self does not look. For agents whose successive selves disagree, this is known as strategic ignorance (Carrillo and Mariotti, 2000).</p>
+<p>The third effect is a matter of curvature. Take one human and a group of goals that are all reachable with the same probability <span class="math inline">\(p\)</span> and make up a share <span class="math inline">\(\sigma\)</span> of <span class="math inline">\(X_h\)</span>, while the other goals are certain. The present cost is convex in <span class="math inline">\(p\)</span> where <span class="math inline">\(\sigma&gt;(\zeta-1)/\big(\zeta(1+\xi\eta)\big)\)</span>, which is one quarter for the values used here, and concave where <span class="math inline">\(\sigma\)</span> is smaller. Where it is convex, news that leaves the decision unchanged raises the expected cost, and where it is concave, such news lowers it. The exponent <span class="math inline">\(\zeta&gt;1\)</span> rewards making outcomes reliable, as the paper intends. It does not by itself reward finding out early how things stand. This preference about the timing of news enters through present power, is there for <span class="math inline">\(\rho=1\)</span>, and is not at odds with axiom (L1).</p>
+<p><strong>Durations decide.</strong> The first effect lasts as long as the choice of tool matters, and the second as long as the result is pending. In the base tree that is three steps against one. With long use, every entry at which a result changes the decision is positive. With five more steps of use and a result that takes two more steps to arrive, the entries for <span class="math inline">\(p=0.5\)</span>, <span class="math inline">\(0.7\)</span> and <span class="math inline">\(0.8\)</span> are <span class="math inline">\(-0.14\)</span>, <span class="math inline">\(-0.02\)</span> and <span class="math inline">\(-0.11\)</span> with shared uncertainty, and <span class="math inline">\(-0.01\)</span>, <span class="math inline">\(+0.08\)</span> and <span class="math inline">\(-0.02\)</span> when only the robot is unsure.</p>
+</section>
+<section id="what-this-asks-of-the-world-model" class="level3">
+<h3 class="anchored" data-anchor-id="what-this-asks-of-the-world-model">What this asks of the world model</h3>
+<p><strong>The robot’s uncertainty has to be part of the world model.</strong> That takes at least two candidate worlds, weights on them, and each world’s probabilities for what will be observed, which is all that Bayes’ rule needs to update the weights. The model does not have to report its own uncertainty. A set of separately built models, weighted by how well each has predicted so far, would do, and a Bayesian world model that keeps a posterior over theories has these three things built in. Chance inside a single model is not enough: under a single model a test result is noise from which nothing can be learned. The model also has to say who shares the uncertainty.</p>
+<p><strong>An estimate for one action.</strong> When the full computation is out of reach, the contribution of the robot’s own learning can be estimated for one action at a time. For an action <span class="math inline">\(a\)</span> at state <span class="math inline">\(s\)</span>, let <span class="math inline">\(q_0(s,a)\)</span> be its cost if the later selves act on today’s weights, and <span class="math inline">\(q_1(s,a)\)</span> its cost if the next self acts on the weights updated by what <span class="math inline">\(a\)</span> shows. Then</p>
+<p><span class="math display">\[V(s,a)=\log_2\frac{q_0(s,a)}{q_1(s,a)}\]</span></p>
+<p>is what learning adds to <span class="math inline">\(Q_r(s,a)\)</span> in bits, and using <span class="math inline">\(q_1\)</span> in the rule is the same as adding <span class="math inline">\(V\)</span>. It contains whichever of the three effects are present, so it can be negative. It also looks only one result ahead. Give the robot two possible tests and long use, and let only the robot be unsure. At <span class="math inline">\(p=0.3\)</span> one passed test leaves the robot with the old tool and two passed tests do not: the estimate for the first test is 0, while the full computation gives <span class="math inline">\(+0.04\)</span> bits. At <span class="math inline">\(p=0.4\)</span> the estimate is <span class="math inline">\(-0.01\)</span> and the full value is <span class="math inline">\(+0.11\)</span>. That the value of information need not be concave in the number of observations is a known difficulty (Frazier and Powell, 2010).</p>
+<p><strong>Softness is no substitute.</strong> A soft rule takes an action whose cost is <span class="math inline">\(f\)</span> times that of the best one with relative odds <span class="math inline">\(f^{-\beta_r}\)</span>, whether or not anything can be learned from it and however much the robot already knows. In the base tree with <span class="math inline">\(\beta_r=1\)</span> the robot tests with a probability between 0.50 and 0.51 at every <span class="math inline">\(p\)</span> in the table. That is a coin toss, not curiosity.</p>
+<p><strong>A bonus for information as such</strong> would make the robot look. It would also pay for results that change nothing, as at <span class="math inline">\(p=0.3\)</span> and <span class="math inline">\(p=0.9\)</span>. Whether the measure should charge for a pending result at all, and whether early news should be able to count against power, are questions about its design that these examples raise and do not answer.</p>
+</section>
+</section>
+<section id="what-this-suggests-for-the-parameters" class="level2">
+<h2 class="anchored" data-anchor-id="what-this-suggests-for-the-parameters">What this suggests for the parameters</h2>
+<p>These are directions to test, obtained from two small trees, with one exception that follows from the recursion.</p>
+<p><strong><span class="math inline">\(\rho=1\)</span>.</strong> It is the only value without Reason 3, and no other parameter removes that reason.</p>
+<p><strong><span class="math inline">\(\gamma_h^\zeta&lt;\gamma_r\)</span>, with a margin.</strong> The future is counted twice: inside present power, through <span class="math inline">\(\gamma_h\)</span>, and again across time, through <span class="math inline">\(\gamma_r\)</span>. Every further waiting step before an option adds to the pull towards commitment, and for long lead-ups each addition is <span class="math inline">\(\gamma_h^\zeta/\gamma_r\)</span> times the previous one. The pull therefore stays bounded if this ratio is below 1 and grows without bound if it is above. This follows from the recursion for path goals and was confirmed numerically. The largest later loss the root would accept, in Tree 2 with path goals:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(\gamma_h\)</span>, <span class="math inline">\(\gamma_r\)</span> (ratio)</th>
+<th><span class="math inline">\(K=10\)</span></th>
+<th><span class="math inline">\(K=50\)</span></th>
+<th><span class="math inline">\(K=200\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.99, 0.99 (0.99)</td>
+<td>0.31</td>
+<td>0.65</td>
+<td>0.88</td>
+</tr>
+<tr class="even">
+<td>0.9, 0.99 (0.82)</td>
+<td>0.45</td>
+<td>0.55</td>
+<td>0.55</td>
+</tr>
+<tr class="odd">
+<td>0.99, 0.9 (1.09)</td>
+<td>0.53</td>
+<td>8.5</td>
+<td>about <span class="math inline">\(10^6\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>In terms of discount rates the condition is <span class="math inline">\(\zeta\delta_h&gt;\delta_r\)</span>, which does not depend on the length of the time step. One reading is that <span class="math inline">\(\gamma_r\)</span> should carry the long horizon and <span class="math inline">\(\gamma_h\)</span> a short one. The price is that long human plans count as power only once they are near.</p>
+<p><strong><span class="math inline">\(\gamma_r\)</span>: avoid the middle.</strong> In Tree 2 with path goals and <span class="math inline">\(K=5\)</span>, there is no conflict for <span class="math inline">\(\gamma_r\)</span> up to 0.65. Just above, the gain from binding is largest (0.41 bits at <span class="math inline">\(\gamma_r=0.7\)</span>). Towards 1 it fades without vanishing (0.28 at 0.8, 0.16 at 0.9, 0.09 at 0.99, 0.08 at 0.999). A small <span class="math inline">\(\gamma_r\)</span> violates the previous condition, so the end near 1 is the safer one.</p>
+<p><strong>Larger <span class="math inline">\(\eta\)</span> damps front-loading.</strong> Front-loading is power unevenly spread over time, which is what <span class="math inline">\(\eta\)</span> penalises. In Tree 2 the lead-up needed before binding pays grew from 3 to 13 to 27 steps as <span class="math inline">\(\xi\eta\)</span> went from 1 to 2 to 3. With one human only the product <span class="math inline">\(\xi\eta\)</span> enters, so the examples cannot separate <span class="math inline">\(\eta\)</span> from <span class="math inline">\(\xi\)</span>.</p>
+<p><strong><span class="math inline">\(\beta_r\)</span>: no value removes Reason 1.</strong> The examples say three other things.</p>
+<ul>
+<li><em>Resolve the robot’s randomness early.</em> Softness costs power through unpredictability, apart from the quality of the choices. If the lottery that the soft rule would hold at <span class="math inline">\(s_1'\)</span> is drawn and announced at the root instead, the root gains about 0.1 bits in Tree 2 with path goals (<span class="math inline">\(K=10\)</span>), for each of the tested values <span class="math inline">\(\beta_r=1\)</span>, <span class="math inline">\(2\)</span>, <span class="math inline">\(5\)</span> and <span class="math inline">\(20\)</span>.</li>
+<li><em><span class="math inline">\(\beta_r=1\)</span> is special in one respect.</em> It is the only value at which the paper’s way of valuing states agrees with the charged one described in the next section. Both then use the harmonic mean of the <span class="math inline">\(q(s,a)\)</span>, so the charge changes nothing along the rule’s own path.</li>
+<li><em><span class="math inline">\(\beta_r\)</span> cannot be tuned in isolation.</em> What a given value means depends on how finely actions are distinguished and on how early choices are bound.</li>
+<li><em>It does not replace looking for information.</em> In Tree 3 a robot with <span class="math inline">\(\beta_r=1\)</span> tests half of the time, whether or not the test can change anything.</li>
+</ul>
+</section>
+<section id="keeping-the-rule-without-making-that-the-goal" class="level2">
+<h2 class="anchored" data-anchor-id="keeping-the-rule-without-making-that-the-goal">Keeping the rule without making that the goal</h2>
+<p>A robot can be made to preserve its policy by making preservation its overriding objective, which defeats the purpose. Three milder options follow. They are options, not results.</p>
+<p><strong>A small prior weight.</strong> Use <span class="math inline">\(\pi_r(s)(a)\propto u(a)\,q(s,a)^{-\beta_r}\)</span> with a small total weight <span class="math inline">\(u\)</span> on actions that change the rule, and <span class="math inline">\(u=0\)</span> as the hard constraint. This acts like a surcharge of <span class="math inline">\(-\tfrac1{\beta_r}\log_2 u\)</span> bits, so a large enough gain in long-term power still overrides it.</p>
+<p><strong>A charge for decisiveness.</strong> This option is partly a description of the present rule and partly a change to it.</p>
+<p><em>As a description of a single decision it changes nothing.</em> Given the values <span class="math inline">\(q(s,a)\)</span> of the actions, the power-law probabilities are exactly those that maximise <span class="math inline">\(\mathbb E_{\pi}Q_r-\tfrac1{\beta_r}\mathrm{KL}(\pi\,\|\,\text{uniform})\)</span>, by Gibbs’ variational principle. The rule can always be read as trading long-term power against decisiveness at a price of <span class="math inline">\(1/\beta_r\)</span> bits of power per bit.</p>
+<p><em>As a way of valuing states it is a change, except for <span class="math inline">\(\beta_r=1\)</span>.</em> The paper values a state by what the soft rule achieves on average, <span class="math inline">\(c(s)+\gamma_r\sum_a\pi_r(a)\,q(s,a)\)</span>, and charges nothing. The charged version values it by the best score that can be achieved, which as a cost is <span class="math inline">\(c(s)+\gamma_r\big(\tfrac1n\sum_a q(s,a)^{-\beta_r}\big)^{-1/\beta_r}\)</span> for <span class="math inline">\(n\)</span> actions. For <span class="math inline">\(\beta_r=1\)</span> both expressions are the harmonic mean of the <span class="math inline">\(q(s,a)\)</span>, so values and behaviour are the same. For other <span class="math inline">\(\beta_r\)</span> they differ, and so does the behaviour that follows from them.</p>
+<p><em>As a yardstick for alternatives it is a change for every <span class="math inline">\(\beta_r\)</span>,</em> and this is the part that removes Reason 1. The paper’s evaluation applies no charge to a more decisive successor, which therefore looks better. With the charge, the rule’s own continuation is the best one, so no rewrite scores higher than keeping the rule. On a random tree with given costs and <span class="math inline">\(\beta_r=2\)</span>, the rule has charged cost 2.52, the always-best policy 3.88, and the best of 6,000 random policies 2.81. Under the paper’s own evaluation the always-best policy wins, 1.75 against 2.26.</p>
+<p>The charge has a price. It treats the robot’s own randomness as worth something, while the power measure counts the robot’s unpredictability as a loss for the humans. It treats that randomness differently from chance, which again contradicts axiom (L1). And it leaves Reason 2 untouched.</p>
+<p><strong>Visible commitments from a restricted menu.</strong> Reason 2 is the motive for commitment that the paper welcomes, because it is what makes instructions effective. The aim would then be to keep the rule and its parameters fixed, to let the robot narrow its own later choices openly, and to restrict what can be committed to, so that the menu cannot be used to become a hard maximiser or to pile up costly options.</p>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<ul>
+<li>One human, three small hand-built trees, and a simple given model of the human.</li>
+<li>No proofs. The numbers show that the effects exist in these examples. Their sizes mean little.</li>
+<li>Averaging the human’s move uniformly over goals, or in proportion to the number of path goals, is an assumption of this note.</li>
+<li>Changing one’s own later behaviour is modelled as an ordinary action with known consequences.</li>
+<li>Finite <span class="math inline">\(\beta_r\)</span> was examined only for Reason 1, for the cost of unpredictability, and for the probability of testing in Tree 3.</li>
+<li>The hazard example uses one tree in which doing nothing is the worst action, so that a defunct and a hostile robot coincide. The example of information that arrives later is a single chance move.</li>
+<li>Tree 3 has one test and fixed durations, and the signs in its table depend on both. The human acts only at the very end, so what the human could do with the news does not enter. That its two cases match the paper’s equations for partial observation is a reading of the 2025 appendix that has not been checked.</li>
+<li>The path-goal variant of individual power is under development and may change.</li>
+<li>The reading of the proof of Proposition 9 has not been checked by a human.</li>
+</ul>
+</section>
+<section id="files-and-reproduction" class="level2">
+<h2 class="anchored" data-anchor-id="files-and-reproduction">Files and reproduction</h2>
+<ul>
+<li><a href="consistency_checks.py">consistency_checks.py</a>: pure Python 3 without dependencies. It evaluates the equations on the three trees and prints every number quoted above. It runs in a few seconds.</li>
+<li><a href="consistency_checks_output.txt">consistency_checks_output.txt</a>: its output.</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> consistency_checks.py</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p>Carrillo, J.D. and Mariotti, T. (2000) ‘Strategic Ignorance as a Self-Disciplining Device’, <em>The Review of Economic Studies</em>, 67(3), pp.&nbsp;529–544. Available at: <a href="https://doi.org/10.1111/1467-937X.00142" class="uri">https://doi.org/10.1111/1467-937X.00142</a>.</p>
+<p>Frazier, P.I. and Powell, W.B. (2010) ‘Paradoxes in Learning and the Marginal Value of Information’, <em>Decision Analysis</em>, 7(4), pp.&nbsp;378–403. Available at: <a href="https://doi.org/10.1287/deca.1100.0190" class="uri">https://doi.org/10.1287/deca.1100.0190</a>.</p>
+<p>Heitzig, J. and Potham, R. (2025) <em>Model-Based Soft Maximization of Suitable Metrics of Long-Term Human Power</em>. arXiv preprint arXiv:2508.00159. Available at: <a href="https://doi.org/10.48550/arXiv.2508.00159" class="uri">https://doi.org/10.48550/arXiv.2508.00159</a>.</p>
+<p>Heitzig, J. and Potham, R. (2026) <em>A Fair Objective for Human-Empowerment-Preserving AI: Desiderata, Design, and Likely Behavioral Consequences</em>. arXiv preprint arXiv:2608.08240. Available at: <a href="https://doi.org/10.48550/arXiv.2608.08240" class="uri">https://doi.org/10.48550/arXiv.2608.08240</a>.</p>
+<p>Howard, R.A. (1966) ‘Information Value Theory’, <em>IEEE Transactions on Systems Science and Cybernetics</em>, 2(1), pp.&nbsp;22–26. Available at: <a href="https://doi.org/10.1109/TSSC.1966.300074" class="uri">https://doi.org/10.1109/TSSC.1966.300074</a>.</p>
+<p>Kreps, D.M. (1979) ‘A Representation Theorem for “Preference for Flexibility”’, <em>Econometrica</em>, 47(3), pp.&nbsp;565–577. Available at: <a href="https://doi.org/10.2307/1910406" class="uri">https://doi.org/10.2307/1910406</a>.</p>
+<p>Kreps, D.M. and Porteus, E.L. (1978) ‘Temporal Resolution of Uncertainty and Dynamic Choice Theory’, <em>Econometrica</em>, 46(1), pp.&nbsp;185–200. Available at: <a href="https://doi.org/10.2307/1913656" class="uri">https://doi.org/10.2307/1913656</a>.</p>
+<p>Kydland, F.E. and Prescott, E.C. (1977) ‘Rules Rather than Discretion: The Inconsistency of Optimal Plans’, <em>Journal of Political Economy</em>, 85(3), pp.&nbsp;473–491. Available at: <a href="https://doi.org/10.1086/260580" class="uri">https://doi.org/10.1086/260580</a>.</p>
+<p>Strotz, R.H. (1955) ‘Myopia and Inconsistency in Dynamic Utility Maximization’, <em>The Review of Economic Studies</em>, 23(3), pp.&nbsp;165–180. Available at: <a href="https://doi.org/10.2307/2295722" class="uri">https://doi.org/10.2307/2295722</a>.</p>
+</section>
+<section id="citation" class="level2">
+<h2 class="anchored" data-anchor-id="citation">Citation</h2>
+<p>Heitzig, J. (2026) <em>Would a robot that manages human power keep its promises? Dynamic consistency of the power-law policy of Heitzig and Potham (2026), on toy trees</em>. Working note, 28 November 2026. Available at: <a href="https://mensch72.github.io/posts/2026-11-empo-dynamic-consistency/" class="uri">https://mensch72.github.io/posts/2026-11-empo-dynamic-consistency/</a>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/mensch72\.github\.io");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
