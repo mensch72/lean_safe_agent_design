@@ -15,3 +15,9 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "SafeAgents"
+
+# Trial definitions (plan Sections 4.7 and 7.4, Stage 2): not part of the default build and never
+# imported by the main library. Build them explicitly with `lake build Trial`.
+[[lean_lib]]
+name = "Trial"
+globs = ["Trial.+"]
