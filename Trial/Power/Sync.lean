@@ -27,10 +27,10 @@ Section 10).  No metric is defined.
   for a robot `r`, a stage map, and the discount factor and the occupation mass of one step at
   each rate; `InSyncDomain γ κ G D`.
 * **No time in the models.**  The paper's game form has no time, and its discount factors are
-  constants of the forms that its propositions derive.  "Steps of equal length" is therefore a
-  property of the domain: the discount factor and the occupation mass of one step are parameters
-  of `InSyncDomain` and of the interpretation `SyncForm.toGame`, not fields of `SyncForm`, and
-  all members of one domain have the same.
+  constants of the forms of its metrics, not data of a game form.  "Steps of equal length" is
+  therefore a property of the domain: the discount factor and the occupation mass of one step are
+  parameters of `InSyncDomain` and of the interpretation `SyncForm.toGame`, not fields of
+  `SyncForm`, and all members of one domain have the same.
 * **Statements.**
   1. `SyncForm.toGame_wf`, `toGame_instantSubmoves`, `toGame_waypointBeforeEnd`: the image is
      well-formed (`sorry`).

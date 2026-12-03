@@ -679,32 +679,37 @@ when the domain widens, whereas the types of the first column belong to the firs
   domain of step G0 (trees with singleton goals; Section 3), where the goal-conditioned policies
   induce the aiming map (`GoalPolicy.aimVia`), so `SyncCountObject` has no such argument and has the
   type of `SyncIPObject`; the two differ in the axioms stated for them.
-- *No rate.* The paper's γ_h and γ_r are constants of the forms that its propositions derive, and
-  are not data of a model. A rate is accordingly a parameter of a formula and not an argument of an
-  abstract object; on an event game form a formula reads the discount weights of the game form at
-  its rate.
+- *No rate.* The paper's γ_h and γ_r are constants of the forms of its metrics (γ_h is chosen
+  together with the form of the capability, and γ_r comes with the forms of TP that its proposition
+  derives); they are not data of a model. A rate is accordingly a parameter of a formula and not an
+  argument of an abstract object; on an event game form a formula reads the discount weights of the
+  game form at its rate.
 
 **The amendment to part (b).** (i) *The discount factor of one step.* In part (b) as first
 committed, the factor and the occupation mass of one step were fields of `SyncForm`, and the factor
-was a witness inside `InSyncDomain`, so each model had its own. The paper's game form has no time,
-and its axioms hold "across all Γ and π". (C4) asks that the capability at a state depend only on
-the distribution of the capabilities at the next states: one dependence for all game forms. If each
-model had its own factor, the paper's own form, with F^G = γ_h · id, would violate this: two models
-with the same distribution at the next states and different factors would have different
-capabilities. "Steps of equal length" is thus a property of the domain. `SyncForm` has no rates;
-`SyncForm.toGame` takes the factor and the mass as arguments; `IsSync G D r stage γ κ` and
-`InSyncDomain γ κ G D` take them as parameters of the domain. (ii) *The occupation mass.* The
-predicate constrained the discount weights only. A member could then occupy its states with any
-masses, and a form of LP under the time integral of decision 2 would depend on these masses and not
-only on the values of PP along the trajectory, which is what (T1) asks. The predicate now has the
-clause that a round occupies the state in which it starts with the mass κ(ω), and that the states
-inside a round are not occupied (clause 6 of Section 6.2). That such a form satisfies (T1) with the
-clause is not shown here. (iii) *Laws without decidable equality.* `SyncForm.WF` and `SyncModel.WF`
-took an instance of decidable equality on the humans' actions, because a joint action was defined
-through a Boolean check. An axiom of part (e) quantifies over all models and would have had to carry
-the instance. A joint action is now defined by a proposition (`SyncForm.OkPrefix`,
-`SyncForm.JointAction`); the Boolean check `SyncForm.okPrefix`, which the interpretation evaluates,
-is kept, with the proved equivalence `SyncForm.okPrefix_iff`.
+was a witness inside `InSyncDomain`, so each model had its own as a datum. The paper's game form has
+no time; its γ_h and γ_r are constants of the forms of its metrics. (C4) asks that the capability at
+a state depend only on the distribution of the capabilities at the next states. The paper does not
+say whether this dependence is one for all game forms or one for each (Section 2, way out (d)).
+Under the first reading a factor that is a datum of the model is excluded: two models with the same
+distribution at the next states and different factors would have different capabilities under the
+paper's form F^G = γ_h · id. Under the second reading the factor is a function of the game form that
+the object determines, and again not a datum. So `SyncForm` has no rates; `SyncForm.toGame` takes
+the factor and the mass as arguments; `IsSync G D r stage γ κ` and `InSyncDomain γ κ G D` take them
+as parameters of the domain. The class in which the members differ in their step length is still
+expressible, as the union of these domains over γ and κ; which reading of (C4) is formalised is a
+matter of part (e). (ii) *The occupation mass.* The predicate constrained the discount weights only.
+A member could then occupy its states with any masses, and a form of LP under the time integral of
+decision 2 would depend on these masses and not only on the values of PP along the trajectory, which
+is what (T1) asks. The predicate now has the clause that a round occupies the state in which it
+starts with the mass κ(ω), and that the states inside a round are not occupied (clause 6 of Section
+6.2). That such a form satisfies (T1) with the clause is not shown here. (iii) *Laws without
+decidable equality.* `SyncForm.WF` and `SyncModel.WF` took an instance of decidable equality on the
+humans' actions, because a joint action was defined through a Boolean check. An axiom of part (e)
+quantifies over all models and would have had to carry the instance. A joint action is now defined
+by a proposition (`SyncForm.OkPrefix`, `SyncForm.JointAction`); the Boolean check
+`SyncForm.okPrefix`, which the interpretation evaluates, is kept, with the proved equivalence
+`SyncForm.okPrefix_iff`.
 
 **Existing declarations it builds on, and those considered.**
 
