@@ -1,0 +1,70 @@
+# SafeAgents: a common Lean 4 framework for human power, steerability, responsibility, assistance games and world-model updating
+
+A Lean 4 library on top of Mathlib (root namespace `SafeAgents`) that aims to state several formal
+theories about AI systems acting among people in one mathematical framework:
+
+- metrics of human power and their use in steering an AI system's behaviour (EMPO);
+- steerability of AI systems by a human overseer;
+- degrees of moral responsibility in multi-agent decision situations with risk and ambiguity;
+- assistance games;
+- world-model updating and hierarchies of models.
+
+Results that are proved once (backward induction, reduction of a model to a coarser one, updating
+of beliefs) should then serve every strand, and the strands should become combinable.
+
+**Status: Stage 0 (set-up and representation choices).** The library contains no mathematics yet.
+Nothing in this repository should be cited as a result.
+
+## Documents
+
+| File | Content |
+|---|---|
+| `plan.md` | the plan: purpose, glossary, mathematical design, decisions, workplan, working rules |
+| `DECISIONS.md` | the register of decisions, kept up to date (from Checkpoint 0 on) |
+| `NAMES.md` | names and symbols: literature against framework and Lean (from Checkpoint 0 on) |
+| `notes/` | notes on the libraries this project builds on and on the background materials |
+| `checkpoints/` | one note per finished stage |
+| `HANDOVER.md` | the current state of the work, for whoever continues it |
+| `literature/README.md` | index of the background materials |
+
+## Building
+
+The Lean version is fixed in `lean-toolchain` (`v4.36.0`), Mathlib in `lakefile.toml` and
+`lake-manifest.json` (tag `v4.36.0`).
+
+```bash
+curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+```
+
+```bash
+lake exe cache get
+```
+
+```bash
+lake build
+```
+
+`lake exe cache get` downloads the prebuilt Mathlib (about 7 GB unpacked). `lake build` builds the
+main library `SafeAgents`.
+
+## Layout
+
+| Path | Content |
+|---|---|
+| `SafeAgents.lean`, `SafeAgents/` | the main library; no `sorry`, no added axioms |
+| `Trial/` | trial definitions that test the design; not part of the default build (`lake build Trial`); unfinished proofs are allowed there and nowhere else |
+| `scripts/check.sh` | checks single Lean files without building anything downstream |
+| `scripts/audit.sh` | textual audit of the main library (`sorry`, `admit`, `native_decide`, `axiom`) |
+| `scripts/check_cites.py` | checks citations of Lean declarations in documents |
+| `tools/browser/` | declaration dump and a static browser page generated from the compiled library |
+
+## Working rules
+
+See Sections 8 and 9 of `plan.md`. In short: statements over a generic ordered field; ℚ only for
+computed examples and ℝ only where logarithms or real powers are needed; laws as separate
+predicates; every claim in a document is a Lean theorem cited by name, file and line; single-file
+checks while editing and one full build per batch of edits.
+
+## Licence
+
+Apache License 2.0, see `LICENSE`.
