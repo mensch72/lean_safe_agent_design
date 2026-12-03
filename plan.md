@@ -41,6 +41,8 @@ of them when the stage that needs the answer begins, not earlier, and not by gue
 - **Open**: not decided yet. The plan says when and how it should be decided.
 - **Default**: an obvious choice made by this plan; it holds unless the user objects (Section 1.5).
 - **Proposed amendment**: a change to a decided text; the decided text stands until it is approved.
+- **Amendment (approved …)**: an approved change to a decided text; it is part of the decision and
+  takes precedence over the text before it where the two differ.
 - **Fixed in Stage 0; tested by …**: a representation choice (6.2); it stands unless its test fails.
 
 Every decision stays revisable until the first stage that depends on it has passed its checkpoint
@@ -73,10 +75,12 @@ libraries and on measurements of Stage 0.
 - "(default; question X)" or "(default, to be confirmed; register Y)" ends a sentence or an item
   that states a choice for which an obvious default exists. The default holds unless the user
   objects at Checkpoint 0.
-- "Proposed amendment (Checkpoint 0, awaiting approval; register Y): …" follows a decided text. The
+- "Amendment (approved at Checkpoint 0, 3 December 2026; register Y): …" follows a decided text. The
   decided text stands until the user approves the amendment. A default may stand at a place of use
   while the decided text carries a proposed amendment for the same point; both then cite the same
-  question.
+  question. Once approved, the marker reads "Amendment (approved at Checkpoint 0, date; register
+  Y): …"; the amendment is then part of the decision. All amendments proposed in Stage 0 were
+  approved on 3 December 2026.
 - "Open (question X; register Y): …" marks a point that only the user can decide, and names the
   alternatives and the working default, if there is one.
 - "Open (Stage n)" or "Open (Stage 2, trial …)" marks a requirement that the compiled sketch of
@@ -526,7 +530,7 @@ holds the full map of terms, symbols and Lean names.
   adding variables and event types to it; Stage 6 and extension point A).
 - **Message action.** An action whose effect is to change other agents' memories, for example to
   share information. Information sharing is always modelled by such actions (decision 9).
-  Proposed amendment (Checkpoint 0, awaiting approval; register HX-8): decision 9 is to say what a
+  Amendment (approved at Checkpoint 0, 3 December 2026; register HX-8): decision 9 is to say what a
   message action can and cannot do, in particular whether messages are costless and whether they
   are verifiable; at present neither is fixed (question C20).
 - **Goal-conditioned policy** π_h(b_h(x), g_h). How human h would act if their goal were g_h. In
@@ -993,7 +997,7 @@ equation would.
 ### 5.2 Behaviour, information and path laws
 
 - **Policies.** Behavioural strategies are the primitive notion; pure strategies are the
-  deterministic case (decision 3). Proposed amendment (Checkpoint 0, awaiting approval;
+  deterministic case (decision 3). Amendment (approved at Checkpoint 0, 3 December 2026;
   register ST-6): the quantifiers of the responsibility measures stay pure. These measures never
   evaluate one closed model: they take minima and maxima over pure strategies of the *opened*
   movers and over resolutions of ambiguity, while a mover whose behaviour is given by a policy is
@@ -1025,9 +1029,9 @@ equation would.
   observation-likelihood objects in the core. Where a theorem needs a likelihood, as the Bayes
   filter and the ambiguity term of expected free energy do, it is defined as a conditional
   probability derived from the landing kernel.
-- **Ambiguity.** Only rectangular ambiguity is used (decision 5). Proposed amendment (Checkpoint 0,
-  awaiting approval; register DR-5): rectangular means that ambiguity is resolved separately at each
-  ambiguity move. Where the ambiguity moves sit decides whether that is per state or per
+- **Ambiguity.** Only rectangular ambiguity is used (decision 5). Amendment (approved at Checkpoint
+  0, 3 December 2026; register DR-5): rectangular means that ambiguity is resolved separately at
+  each ambiguity move. Where the ambiguity moves sit decides whether that is per state or per
   state–action pair: an ambiguity move may follow a decision as a sub-move of the same event.
   Ambiguity is a feature of the world, not of anyone's knowledge, so it is resolved per true state:
   in the core a resolution is the ambiguity agent's policy, and the named predicate
@@ -1057,15 +1061,15 @@ equation would.
   variants 0 and 1 of Heitzig and Hiller, and not for ambiguity that can react to the group's
   choice (task 4.6).
 - **Groups of agents.** Information maps are given per agent (a group's information is the product
-  of its members' information maps). Sharing information is an explicit message action that
-  updates other members' memories, never an assumption (decision 9). Proposed amendment
-  (Checkpoint 0, awaiting approval; register ST-7): "product" is read as follows. Each member's
-  policy reads only its own information map; a group strategy is the tuple of its members'
-  policies; nothing is pooled without message actions. The class of positions that a group cannot
-  tell apart is not derived from the members' maps. It is a separate parameter of the
-  extensive-form view, the group-information model, by default the information set of the member
-  who acts (the library's `ownerInfo`, the model of the responsibility paper); product
-  information is not claimed for the responsibility strand (question C7).
+  of its members' information maps). Sharing information is an explicit message action that updates
+  other members' memories, never an assumption (decision 9). Amendment (approved at Checkpoint 0, 3
+  December 2026; register ST-7): "product" is read as follows. Each member's policy reads only its
+  own information map; a group strategy is the tuple of its members' policies; nothing is pooled
+  without message actions. The class of positions that a group cannot tell apart is not derived from
+  the members' maps. It is a separate parameter of the extensive-form view, the group-information
+  model, by default the information set of the member who acts (the library's `ownerInfo`, the model
+  of the responsibility paper); product information is not claimed for the responsibility strand
+  (question C7).
 - **Path laws.** A history from a start state is a finite chain of moves, each recorded with its
   source state, event type, pre-event state, action and landing state (Section 5.1). The path law
   from a state, under a policy profile that includes a resolution of ambiguity, is the
@@ -1152,7 +1156,7 @@ the constant c̃ of the eliminated future (Section 5.4).
 
 **Terminal hazards** (decision 11). Models end by a termination event at a constant rate λ_∂. It
 needs only per-rate kernels, and for metrics that vanish at the end it acts as extra discounting.
-Proposed amendment (Checkpoint 0, awaiting approval; register CO-13): the termination event is not
+Amendment (approved at Checkpoint 0, 3 December 2026; register CO-13): the termination event is not
 a waypoint, and the count at the terminal state is 1. A count does not vanish at the end, because
 the empty goal gives 1. Under this reading, and only under it, the hazard still acts on a count
 as extra discounting: the count with hazard is the count at the rate ω_h + λ_∂ (to be proved;
@@ -1468,7 +1472,7 @@ in assistance games, the actual utility label u_h(x)) as a component of h's ment
 changes, such as persuasion, are then part of the landing kernels, and the information maps
 decide who can see the component (b_h may read it; the information maps of others need not). Models
 without the component, such as the EMPO paper's, model behaviour by the goal average
-E_{g_h} π_h(b_h(x), g_h) instead. Proposed amendment (Checkpoint 0, awaiting approval;
+E_{g_h} π_h(b_h(x), g_h) instead. Amendment (approved at Checkpoint 0, 3 December 2026;
 register GO-3): this average is taken with the *goal-averaging measure* defined at the end of this
 section, which is explicit model data and a choice of this framework (question C1). Because labels
 are fixed before X, a state component holding a label is not circular. How an actual goal that is a
@@ -1521,17 +1525,16 @@ design has a weight per goal label (L6) but neither w on the states nor this pre
 belief about anyone's actual goal. Wherever EMPO aggregates or averages over possible goals (in the
 sum over goals in individual power, and in the paper's averages E_g), it uses the measure on goal
 labels induced by Ψ, which is uniform in the flat case (see the proposed amendment GO-3). Goal
-weights are a general function from the goal labels into the scalar field from the start, not
-only the uniform one. Proposed amendment
-(Checkpoint 0, awaiting approval; register GO-3): two objects are kept apart. The *goal weight* is
-the weight of a goal in the sum over goals of individual power and in counts. In the flat case it is
-1 for every label, as in the paper, whose sum is unweighted (a uniform probability weight would
-shift I_h by −log₂ of the number of goals and break I_h ≥ 0); for a target set A it is the note's
-(Ψ(A)/p₀)^(1−ζ), which is not additive. The *goal-averaging measure* is the probability measure, one
-per state, with which the goal-conditioned policies of the other humans are averaged. It is explicit
-model data, uniform in the flat case, and a choice of this framework: the paper says only "averaged"
-and has no operator E_g, and the note gives no such measure (question C1). Ψ must also give weights
-to goals about goals.
+weights are a general function from the goal labels into the scalar field from the start, not only
+the uniform one. Amendment (approved at Checkpoint 0, 3 December 2026; register GO-3): two objects
+are kept apart. The *goal weight* is the weight of a goal in the sum over goals of individual power
+and in counts. In the flat case it is 1 for every label, as in the paper, whose sum is unweighted (a
+uniform probability weight would shift I_h by −log₂ of the number of goals and break I_h ≥ 0); for a
+target set A it is the note's (Ψ(A)/p₀)^(1−ζ), which is not additive. The *goal-averaging measure*
+is the probability measure, one per state, with which the goal-conditioned policies of the other
+humans are averaged. It is explicit model data, uniform in the flat case, and a choice of this
+framework: the paper says only "averaged" and has no operator E_g, and the note gives no such
+measure (question C1). Ψ must also give weights to goals about goals.
 
 Open (question B4; register DR-7): the note's worked example has one model per human, without the
 other agents' private events, whereas by decision 1 those events are waypoints for every human in
@@ -1612,7 +1615,7 @@ note's example is the case in which the other agents have no private events.
   resolution lapses. Since the menu is a function of the label, a commitment restricts it only if
   the owner's information state shows the commitment.
 
-  Proposed amendment (Checkpoint 0, awaiting approval; register EM-6): a decision rule is a total,
+  Amendment (approved at Checkpoint 0, 3 December 2026; register EM-6): a decision rule is a total,
   single-valued map from the values of the available actions to a distribution over them (with,
   where the rule needs it, an update of the agent's memory; design principle 8), and its tie rule
   is a parameter of the rule, not of the core. For β_r = ∞, which the paper uses without a
@@ -1765,7 +1768,7 @@ note's example is the case in which the other agents have no private events.
   determine; bounds on degrees are an open task per measure (default; question C24).
 - **Assistance games.** The principal's actual utility label u_h(x) is an optional hidden component
   of the state (decision 6). The AI player's belief about it is the conditional probability given
-  the AI player's information (decision 4). Proposed amendment (Checkpoint 0, awaiting approval;
+  the AI player's information (decision 4). Amendment (approved at Checkpoint 0, 3 December 2026;
   register ST-14): the exact belief is defined relative to a full policy profile; that it does not
   depend on the AI player's own policy, and is then a function of its memory alone, is proved under
   the hypothesis that the AI player recalls its own play at its decision states (question C19). Once
@@ -2149,7 +2152,9 @@ the sophisticated version.
 
 Each entry states the decision, its status, and the checkpoint at which it freezes (Section 7). A
 paragraph that begins "Proposed amendment" or "Open" is not part of the decision: the decided text
-stands until the user has approved the amendment or answered the question (Section 1.5).
+stands until the user has approved the amendment or answered the question (Section 1.5). A
+paragraph that begins "Amendment (approved …)" is part of the decision and takes precedence over
+the text before it where the two differ.
 
 1. **Waypoints** (decided). Events are waypoints; sub-moves never are; other agents' events count as
    waypoints for every human, as in the trajectory-power note. *Freezes at Stage 1.*
@@ -2157,9 +2162,9 @@ stands until the user has approved the amendment or answered the question (Secti
    Sub-moves are not waypoints, but histories record the actions taken in them, and a goal may refer
    to these actions (decision 10).
 
-   Proposed amendment (Checkpoint 0, awaiting approval; register CO-13): the event that ends a model
-   under a terminal hazard (decision 11) is not a waypoint, and the trajectory count at the terminal
-   state is 1 (question C25).
+   Amendment (approved at Checkpoint 0, 3 December 2026; register CO-13): the event that ends a
+   model under a terminal hazard (decision 11) is not a waypoint, and the trajectory count at the
+   terminal state is 1 (question C25).
 
    Open (question B4; register DR-7): the worked example of the trajectory-power note has one model
    per human, without the other agents' private events, so its counts differ from those of a joint
@@ -2180,12 +2185,15 @@ stands until the user has approved the amendment or answered the question (Secti
    deterministic case. Still to check: which responsibility measures change when agents other than
    the assessed one may randomise. *Freezes at Stage 1.*
 
-   Proposed amendment (Checkpoint 0, awaiting approval; register ST-6): the quantifiers of the
+   Amendment (approved at Checkpoint 0, 3 December 2026; register ST-6): the quantifiers of the
    responsibility measures stay pure: a scenario is a pure profile of the other agents together with
    a resolution of ambiguity, and the measures take minima and maxima over scenarios. The
    extensive-form view takes the set of opened movers as an argument; their moves become decision
    nodes, the other movers are closed into chance nodes by their policies, and the degrees of
-   responsibility depend on this argument (question C5).
+   responsibility depend on this argument (question C5). The user notes (3 December 2026) that which
+   responsibility measures would be affected if the quantifiers also allowed behaviour strategies
+   is an interesting theoretical question; it is kept as a research question for task 4.8 (question
+   C8), and the quantifiers stay pure meanwhile.
 
    Open (question C8; register DR-12): the responsibility library, which has pure profiles only,
    gives the present answer to "still to check". When a decision node of an agent outside the
@@ -2199,11 +2207,11 @@ stands until the user has approved the amendment or answered the question (Secti
    by the finite set of reachable beliefs; finite-state controllers only as approximations; under
    terminal hazards, the finitely many events come from the event cut. *Freezes at Stage 5.*
 
-   Proposed amendment (Checkpoint 0, awaiting approval; register ST-14): the exact belief is defined
-   relative to a full policy profile. That it does not depend on the AI player's own policy, and is
-   then a function of its memory alone, is proved under the hypothesis that the AI player recalls
-   its own play at its decision states. This matters for the hypothetical policies of decision 13
-   and for L9 (question C19).
+   Amendment (approved at Checkpoint 0, 3 December 2026; register ST-14): the exact belief is
+   defined relative to a full policy profile. That it does not depend on the AI player's own policy,
+   and is then a function of its memory alone, is proved under the hypothesis that the AI player
+   recalls its own play at its decision states. This matters for the hypothetical policies of
+   decision 13 and for L9 (question C19).
 5. **Ambiguity** (decided). Rectangular ambiguity only; ambiguity over trajectories is encoded by a
    hidden initial ambiguity move; decision rules that choose robust policies use rectangular
    ambiguity directly (Section 5.2). In the finite layer the ambiguity agent is an ordinary mover
@@ -2212,16 +2220,16 @@ stands until the user has approved the amendment or answered the question (Secti
    responsibility it does not preserve every value: not for variants 0 and 1 of Heitzig and Hiller,
    and not for ambiguity that can react to the group's choice (task 4.6). *Freezes at Stage 4.*
 
-   Proposed amendment (Checkpoint 0, awaiting approval; register DR-5): rectangularity is defined by
-   where the ambiguity moves sit. An ambiguity move may follow a decision as a sub-move of the same
-   event, which gives one set of distributions per state–action pair, as the nested-model drafts
-   need. In the core a resolution of ambiguity is a policy of the ambiguity agent that may depend on
-   the true state (named predicate `AmbiguityObservesState`; Section 5.2); in the extensive-form
-   view resolutions are chosen per history, as in the responsibility library, and the correctness
-   of the unfolding is stated for that notion. The two coincide on tree-shaped models, and for one
-   likelihood of an event determined by states under fixed policies of the others (to be proved);
-   for history-dependent quantities such as degrees of responsibility the view states bounds
-   (Section 5.2; question B6).
+   Amendment (approved at Checkpoint 0, 3 December 2026; register DR-5): rectangularity is defined
+   by where the ambiguity moves sit. An ambiguity move may follow a decision as a sub-move of the
+   same event, which gives one set of distributions per state–action pair, as the nested-model
+   drafts need. In the core a resolution of ambiguity is a policy of the ambiguity agent that may
+   depend on the true state (named predicate `AmbiguityObservesState`; Section 5.2); in the
+   extensive-form view resolutions are chosen per history, as in the responsibility library, and the
+   correctness of the unfolding is stated for that notion. The two coincide on tree-shaped models,
+   and for one likelihood of an event determined by states under fixed policies of the others (to be
+   proved); for history-dependent quantities such as degrees of responsibility the view states
+   bounds (Section 5.2; question B6).
 6. **Human models** (decided). One model, as in the EMPO paper: the goal-conditioned policy
    π_h(b_h(x), g_h), extended to utility functions u_h for assistance games (a goal is the special
    case u_h = U_h(·, g_h)). Actual behaviour is π_h at the actual goal or utility function; there is
@@ -2232,7 +2240,7 @@ stands until the user has approved the amendment or answered the question (Secti
    general function from the goal labels into the scalar field from the start, not only the uniform
    one (decided on 2 December 2026). *Freezes at Stage 3.*
 
-   Proposed amendment (Checkpoint 0, awaiting approval; register GO-3): two objects are kept apart.
+   Amendment (approved at Checkpoint 0, 3 December 2026; register GO-3): two objects are kept apart.
    The *goal weight* is the weight of a goal in the sum over goals of individual power and in
    counts; in the flat case it is 1 for every label, as in the paper's unweighted sum. The
    *goal-averaging measure* is the probability measure, one per state, with which the
@@ -2240,7 +2248,7 @@ stands until the user has approved the amendment or answered the question (Secti
    the flat case, and a choice of this framework, not a definition of the paper (Section 5.5;
    question C1).
 
-   Proposed amendment (Checkpoint 0, awaiting approval; register EM-2): π_h(b_h(x), g_h) stays the
+   Amendment (approved at Checkpoint 0, 3 December 2026; register EM-2): π_h(b_h(x), g_h) stays the
    one human model. The trajectory count is defined by its count kernel and takes an *aiming map* as
    an argument: for each target and each information state (and event type) a policy of the human.
    Where the goal labels include the one-step targets, the aiming map induced by π_h is the
@@ -2249,7 +2257,7 @@ stands until the user has approved the amendment or answered the question (Secti
    sequence goal aims at its next waypoint; Section 5.6). The aiming map is thus neither a new
    primitive of the model nor only a derived object (question B5).
 
-   Proposed amendment (Checkpoint 0, awaiting approval; register EM-3): the embedding theorem of
+   Amendment (approved at Checkpoint 0, 3 December 2026; register EM-3): the embedding theorem of
    Stage 3 is stated under the hypothesis that the paper's joint human policy is a product of
    per-human policies, π_ℋ(s, g) = ∏_h π_h(s, g_h). A correlated π_ℋ, or one in which a human's
    action depends on the other humans' goals, is outside the theorem, or needs a chance sub-move
@@ -2270,10 +2278,13 @@ stands until the user has approved the amendment or answered the question (Secti
    logarithms, with the natural-number exponents listed in Section 3.3, and logarithms and scale
    factors appear only in the layer over ℝ.
 
-   Proposed amendment (Checkpoint 0, awaiting approval; register WP-2): where a result involves an
+   Amendment (approved at Checkpoint 0, 3 December 2026; register WP-2): where a result involves an
    irrational constant, the exact example takes it as a parameter in the field. For example,
    Proposition 7 of the EMPO paper uses e^(β_h), which is irrational for rational β_h ≠ 0, and is
-   stated with the parameter b = e^(β_h) (task 3.7; question E5).
+   stated with the parameter b = e^(β_h) (task 3.7; question E5). The user notes (3 December 2026)
+   that reasoning about continuity may need the full real line: such statements are made in the
+   layer over ℝ, or symbolically over K where they hold there (Section 8.2, rule 4), never by giving
+   up the generic field for the definitions.
 8. **Code base** (decided). Build on elazarg/GameTheory wherever it fits, as an emerging standard,
    to stay compatible with other people's work. For responsibility (refined on 1 December 2026),
    reuse as much of the existing code of `responsibility_theory` as possible: ideally only import
@@ -2286,7 +2297,7 @@ stands until the user has approved the amendment or answered the question (Secti
    versions (L8). Since GameTheory uses Mathlib's `PMF` with values in ℝ≥0∞ while the core is over a
    generic field, bridges into GameTheory's types are stated for real scalars. *Freezes at Stage 0.*
 
-   Proposed amendment (Checkpoint 0, awaiting approval; register DR-4): "build on GameTheory
+   Amendment (approved at Checkpoint 0, 3 December 2026; register DR-4): "build on GameTheory
    wherever it fits" is read as follows. GameTheory is a Lake dependency that only a separate bridge
    library imports (Section 7.3); `Core/` imports neither GameTheory nor the responsibility library.
    A bridge theorem into GameTheory's types holds for real scalars, discount rate 0, a fixed start
@@ -2298,7 +2309,7 @@ stands until the user has approved the amendment or answered the question (Secti
 9. **Groups of agents** (decided). Information maps per agent (product information); sharing
    information only through explicit message actions. *Freezes at Stage 4.*
 
-   Proposed amendment (Checkpoint 0, awaiting approval; register ST-7): "product information" is
+   Amendment (approved at Checkpoint 0, 3 December 2026; register ST-7): "product information" is
    read as follows. Each member's policy reads only its own information map; a group strategy is the
    tuple of its members' policies; nothing is pooled without message actions. Which positions a
    group cannot tell apart is a separate parameter of the extensive-form view, the group-information
@@ -2306,7 +2317,7 @@ stands until the user has approved the amendment or answered the question (Secti
    model of the responsibility paper), with the library's `groupRecall` as the named alternative.
    Product information is not claimed for the responsibility strand (question C7).
 
-   Proposed amendment (Checkpoint 0, awaiting approval; register HX-8): the decision is to say what
+   Amendment (approved at Checkpoint 0, 3 December 2026; register HX-8): the decision is to say what
    a message action can and cannot do, in particular whether messages are costless and whether they
    are verifiable; at present neither is fixed (question C20).
 10. **Goal types** (decided). Reach goals (sets of states, attained at the first visit, as in the
@@ -2347,8 +2358,8 @@ stands until the user has approved the amendment or answered the question (Secti
     derived from it in the measurable layer (task 7.4). Counts are not bounded and have a bound of
     their own, which is still to be proved (task 1.10). *Freezes at Stage 7.*
 
-    Proposed amendment (Checkpoint 0, awaiting approval; register CO-13): for trajectory counts, the
-    termination event of a terminal hazard is not a waypoint and the terminal count is 1
+    Amendment (approved at Checkpoint 0, 3 December 2026; register CO-13): for trajectory counts,
+    the termination event of a terminal hazard is not a waypoint and the terminal count is 1
     (decision 1). A hazard at a constant rate λ_∂ then acts on a count exactly as extra discounting:
     the count with the hazard is the count at the discount rate ω_h + λ_∂ (a derivation made in
     Stage 0, to be proved; question C25).
@@ -2365,15 +2376,15 @@ stands until the user has approved the amendment or answered the question (Secti
     restricts availability (L3). The guarantee of Dima et al. (2025) needs a policy model that does
     not depend on the AI player's aspiration. *Freezes at Stage 3, revisited at Stage 8.*
 
-    Proposed amendment (Checkpoint 0, awaiting approval; register EM-6): a decision rule is a total,
-    single-valued map from the values of the available actions to a distribution over them, and its
-    tie rule is a parameter of the rule, not of the core. For β_r = ∞, which the EMPO paper uses
-    without a tie rule, the default is the uniform distribution on the actions with the largest Q_r,
-    which is the limit of the rule; under this hypothesis the joint backward induction of this
+    Amendment (approved at Checkpoint 0, 3 December 2026; register EM-6): a decision rule is a
+    total, single-valued map from the values of the available actions to a distribution over them,
+    and its tie rule is a parameter of the rule, not of the core. For β_r = ∞, which the EMPO paper
+    uses without a tie rule, the default is the uniform distribution on the actions with the largest
+    Q_r, which is the limit of the rule; under this hypothesis the joint backward induction of this
     decision has exactly one solution (question D10).
 
-    Proposed amendment (Checkpoint 0, awaiting approval; register HX-5): a decision rule consists of
-    a policy and, where the rule needs it, a memory update, on a model augmented by a memory type
+    Amendment (approved at Checkpoint 0, 3 December 2026; register HX-5): a decision rule consists
+    of a policy and, where the rule needs it, a memory update, on a model augmented by a memory type
     (Section 5.11; task 5.1); the aspiration rule is the first example (question C26).
 
     Open (question E4; register EM-1): the hypothetical policy model "one that might turn harmful"
@@ -2791,14 +2802,14 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
 5. **Reuse, do not re-implement.** Existing Lean code is reused directly wherever possible:
    `responsibility_theory` by import with aliases, changing as little as possible (Section 8.6).
    Where direct reuse is impossible (elazarg/GameTheory with its different scalars, the EMPO paper's
-   equations), the connection is a bridge theorem. Proposed amendment (Checkpoint 0, awaiting
-   approval; register DR-4): GameTheory is a Lake dependency that only a separate bridge library
-   imports (Section 7.3); a bridge theorem into its types holds for real scalars, discount rate 0,
-   a fixed start state and resolved ambiguity; `Core/` imports neither GameTheory nor the
-   responsibility library. Of the responsibility library's generic-field set-up the framework
-   reuses the scheme (a strictly monotone ring homomorphism between ordered fields; the cast from
-   ℚ) and proves its own transfer lemmas in `Core/` (task 1.7); the library's own cast lemmas are
-   imported only by the responsibility part (default; question D5).
+   equations), the connection is a bridge theorem. Amendment (approved at Checkpoint 0, 3 December
+   2026; register DR-4): GameTheory is a Lake dependency that only a separate bridge library imports
+   (Section 7.3); a bridge theorem into its types holds for real scalars, discount rate 0, a fixed
+   start state and resolved ambiguity; `Core/` imports neither GameTheory nor the responsibility
+   library. Of the responsibility library's generic-field set-up the framework reuses the scheme (a
+   strictly monotone ring homomorphism between ordered fields; the cast from ℚ) and proves its own
+   transfer lemmas in `Core/` (task 1.7); the library's own cast lemmas are imported only by the
+   responsibility part (default; question D5).
 6. **One owner for the core until the freeze.** Afterwards, Stages 3, 4 and 5 can run in parallel
    (by different people or agents), each owning its own files. Changes to shared upstream files are
    serialised and batched.
@@ -3388,7 +3399,7 @@ results.
   ρ = 1 and β_r = ∞, binding the AI player's later choices gains nothing when power is evaluated
   under a policy model that does not depend on the metrics; Tree 1 of the dynamic-consistency note
   is the counterexample for the actual policy.
-  Proposed amendment (Checkpoint 0, awaiting approval; register EM-6): a decision rule is a total,
+  Amendment (approved at Checkpoint 0, 3 December 2026; register EM-6): a decision rule is a total,
   single-valued map from the values of the available actions to a distribution over them, and its
   tie rule is a parameter of the rule. For β_r = ∞ the default is the uniform distribution on the
   optimal actions. Uniqueness of the joint backward induction is stated under this hypothesis
@@ -3536,14 +3547,13 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   which fail the decision part of its axiom (IAT) on moving ambiguity forward, and not for ambiguity
   that can react to the group's choice.
 - 4.7 Groups: product information maps; message actions; the group information models of
-  `responsibility_theory`, reused.
-  Proposed amendment (Checkpoint 0, awaiting approval; register ST-7): "product information maps" is
-  read as follows: each member's policy reads only its own information map, a group strategy is the
-  tuple of its members' policies, and nothing is pooled without message actions. Which positions of
-  the tree a group cannot tell apart is a separate parameter of the extensive-form view (the
-  group-information model): by default the library's `ownerInfo`, the model of the responsibility
-  paper, with its `groupRecall` as the named alternative. No product-information model is claimed
-  for responsibility (question C7).
+  `responsibility_theory`, reused. Amendment (approved at Checkpoint 0, 3 December 2026; register
+  ST-7): "product information maps" is read as follows: each member's policy reads only its own
+  information map, a group strategy is the tuple of its members' policies, and nothing is pooled
+  without message actions. Which positions of the tree a group cannot tell apart is a separate
+  parameter of the extensive-form view (the group-information model): by default the library's
+  `ownerInfo`, the model of the responsibility paper, with its `groupRecall` as the named
+  alternative. No product-information model is claimed for responsibility (question C7).
 - 4.8 The open question of decision 3: which responsibility measures change when agents other than
   the assessed one may randomise.
   Open (question C8; register DR-12): the library has pure profiles only, but it proves what happens
@@ -3568,7 +3578,7 @@ refinement belongs to Stage 6 and to extension point A (Section 5.7).
   (default; question C26).
 - 5.2 Exact beliefs: the Bayes filter equals the posterior, over the generic field, with the
   convention L9.
-  Proposed amendment (Checkpoint 0, awaiting approval; register ST-14): the exact belief is defined
+  Amendment (approved at Checkpoint 0, 3 December 2026; register ST-14): the exact belief is defined
   relative to a full policy profile; that it does not depend on the AI player's own policy is proved
   under the hypothesis that the AI player recalls its own play at its decision states
   (question C19).

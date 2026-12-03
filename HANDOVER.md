@@ -79,9 +79,9 @@ Stage 0 (set-up and representation choices; plan Section 7.4) is finished up to 
 
 Done (public repository):
 
-- `plan.md` Version 2: corrected from the register of discrepancies, the rulings of the project
-  lead and the round-2 core design. Markers in the text: "(default; question …)", "Proposed
-  amendment (Checkpoint 0, awaiting approval; …)", "Open (…)". Section 1.5 explains them.
+- `plan.md` Version 2: corrected from the register of discrepancies, the rulings of the project lead
+  and the round-2 core design. Markers in the text: "(default; question …)", "Amendment (approved at
+  Checkpoint 0, 3 December 2026; …)" (all 14 approved), "Open (…)". Section 1.5 explains them.
 - `DECISIONS.md`: the long form of the representation choices L1 to L7 and L10 to L16.
 - `NAMES.md`: terms, symbols and the map from literature names to Lean names.
 - `Trial/CoreSketch/`: the compiled core sketch (nine files, about 3,170 lines, 1,108

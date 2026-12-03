@@ -13,7 +13,7 @@ stops here until the user has answered the questions of Section 2.
 | Register of discrepancies, list of questions, overview of the materials | yes (122 entries; 83 questions in classes A to E); in `notes/` |
 | The plan is corrected from the register | `plan.md` Version 2; Section 1.5 lists the kinds of changes and the markers |
 | L1 to L8 and the new items of Section 6.2 recorded with reasons and refutation tests | L1 to L17 in plan Section 6.2; long form in `DECISIONS.md`; compiled sketch in `Trial/CoreSketch/` |
-| The user has answered A1 to A4, approved the version plan, decided the proposed amendments | A1 to A4 answered, version plan approved; amendments open (Section 2.2) |
+| The user has answered A1 to A4, approved the version plan, decided the proposed amendments | yes: A1 to A4 answered, version plan approved, all 14 amendments approved (3 December 2026) |
 
 Checks run at this checkpoint: the axiom audit (`lake build Audit`: 1,108 declarations of the
 sketch, only `propext`, `Classical.choice`, `Quot.sound`), the textual audit
@@ -52,8 +52,13 @@ question are in the list of questions (`notes/questions.md`); the plan cites the
 
 ### 2.2 Proposed amendments of decided text
 
-Decided text was not changed; where the inspection found a reason to change it, the plan adds a
-line "Proposed amendment (Checkpoint 0, awaiting approval; register …)". In Section 6.1:
+Decided text was not changed; where the inspection found a reason to change it, the plan added a
+line "Proposed amendment (Checkpoint 0, awaiting approval; register …)". **All 14 were approved on 3
+December 2026**; the plan now marks them "Amendment (approved at Checkpoint 0, …)". The user's
+notes: for decision 3, which measures would change if the quantifiers allowed behaviour strategies
+is an interesting theoretical question (kept for task 4.8, question C8); for decision 7, reasoning
+about continuity may need the full real line (statements over ℝ, the definitions stay generic). In
+Section 6.1:
 
 | Decision | Proposed amendment (short) | Register |
 |---|---|---|

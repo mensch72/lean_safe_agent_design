@@ -497,6 +497,9 @@ responsibility is assessed?**
   by a chance node ((OCM) and its variants): of the measures examined, all except `clbodm` can
   change. Is this the answer wanted for decision 3, or is a version of the measures with mixed
   scenarios wanted?
+- *User's note (3 December 2026).* Approving amendment ST-6 (the quantifiers stay pure), the user
+  called it an interesting theoretical question which responsibility measures would be affected if
+  the quantifiers also allowed behaviour strategies. Kept as a research question for task 4.8.
 - *Why it matters.* The second is new theory for the responsibility library (a limit form; an
   open conjecture there), not a task of reuse.
 - *Options.* (a) cite the existing verdicts; (b) define the measures with mixed scenarios.
