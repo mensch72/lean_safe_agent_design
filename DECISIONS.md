@@ -407,14 +407,16 @@ should implement first, in this order:
    the library is the Lake library `Responsibility` of this repository), then `TreeViewWF`,
    `TreeViewLeaves`, `PrefixWeightAgrees`. The plan keeps this in the trial of task 2.3 (Stage 2),
    except `PrefixWeightAgrees`, which needs no import.
-3. The lemmas deferred here, all on the reference layer: sub-probability of the closed kernel at a
+3. (Done in Stage 1; `checkpoints/CHECKPOINT-1.md`, Section 2.) The lemmas deferred here, all on
+   the reference layer: sub-probability of the closed kernel at a
    rate (tools compiled: `Meas.IsSubProb.bind`, `FinDist.IsProb.toFinsupp`), the kernel-level
    deviation lemma, non-negativity of `linSolve`, monotonicity in the kernel, transitivity for
    `elimConst`, `(G.mapK φ).WF ↔ G.WF` for strictly monotone `φ`, the converse of `IsProb.toFinsupp`
    under non-negativity.
-4. A function that lists the reachable states in an order the table accepts, with a proof that its
-   output passes `closedB`.
-5. The GameTheory bridge data type-checked against GameTheory.
+4. (Done in Stage 1, task 1.12.) A function that lists the reachable states in an order the table
+   accepts, with a proof that its output passes `closedB`.
+5. The GameTheory bridge data type-checked against GameTheory (moved to task 2.14 by the answer
+   to question A2).
 
 Stage 2 should test hardest:
 1. The hierarchy trial of L1: lumping and elimination in two orders on a model with at least 30
@@ -473,16 +475,19 @@ stated. Non-blocking findings, with their handling:
    Resolved: resolutions are per true state (`AmbiguityObservesState`, added to the sketch with a
    proof for the toy model); see question 3 above.
 3. No lemma says that `pathLawFrom` lists exactly the complete histories; `pathLaw_isProb` holds at
-   every fuel and uses four of the eight clauses of `WF`. Stage 1.
+   every fuel and uses four of the eight clauses of `WF`. Resolved in Stage 1:
+   `pathLaw_sound`, `charges_pathLawFrom_iff`.
 4. The table check certifies the rank law only on the listed states; theorems about reference
    values need it on all states, and no lemma gives the defining equation on a closed list.
-   Stage 1.
+   Resolved in Stage 1: `Staged.value_eq_of_closedB`, `closedB_reachableStates`.
 5. `seqCap` has only its table agreement lemma; its rank law (about 20 lines, compiled in the
-   check) and transfer lemmas for `seqCap`, `gacMinOver` and `gacMaxOver` are missing. Stage 1.
-6. C13 is partly met: `Bridges.lean` has constructions, no theorems about `PMF`. Stage 1, task
-   1.11.
+   check) and transfer lemmas for `seqCap`, `gacMinOver` and `gacMaxOver` are missing.
+   Resolved in Stage 1: `seqKernel_rankDecreasing`, `seqCap_mapK`, `gacMinOver_mapK`,
+   `gacMaxOver_mapK`.
+6. C13 is partly met: `Bridges.lean` has constructions, no theorems about `PMF`.
+   Resolved in Stage 1, task 1.11: `Meas.toPMFOption_bind`, `EventGameForm.stepAtPMF`.
 7. Not every law has a checker: `PerfectRecall`, `TreeShaped`, `InstantSubmoves` and
-   `WaypointBeforeEnd` have none. Stage 1, where a model needs them.
+   `WaypointBeforeEnd` have none. Deferred until a model needs them (Checkpoint 1).
 8. Wording: `prefixMass` and `pathWeight` need `DecidableEq X`; list inductions are not confined
    to `Dist.lean`; the table lookup is quadratic in the number of listed states in the worst case;
    the 2.36 s of the ladder exclude its 0.99 s check.

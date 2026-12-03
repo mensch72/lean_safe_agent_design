@@ -288,6 +288,22 @@ or, for the tree view, `Trial/CoreSketch/Views.lean`; the sketch's module in bra
 
 The sketch's module names are not kept in Stage 1; the layout is plan Section 7.3.
 
+Added in Stage 1 (all exist):
+
+| Notion (source) | Lean name |
+|---|---|
+| unresolvability (trajectory-power note, Assumption C; plan task 1.6) | `Unresolvable` [Linear] |
+| aggregated constant and kernel; Lemma 14; one-sided bound (step of Proposition 20) | `aggConst`, `aggKernel`; `aggregation`; `aggregation_le` [Linear] |
+| truncation as elimination, with continuation values | `truncation`, `linSolve_restrictTo_closed` [Linear] |
+| powers of a kernel; the cut after n events with continuation values u | `kPow`; `cutSolve c k u n` [Linear] |
+| exact error, geometric bound, drift bounds of the event cut (task 1.10) | `cutSolve_error`, `cutSolve_abs_error_range`, `cutSolve_le_of_drift`, `cutSolve_tail_le` [Linear] |
+| reachable states, listed once each; sorted by decreasing rank | `reach`, `reachSorted` [Eval]; for a game form `succStates`, `reachableStates` [Fin] |
+| closed kernel at a rate is a sub-probability | `EventGameForm.stepAt_isSubProb` [Fin] |
+| deviation lemma (kernel level) | `EventGameForm.stepAt_updateGroup`, `step_update` [Fin] |
+| completeness of the path law | `EventGameForm.pathLaw_sound`, `charges_pathLawFrom_iff` [Fin] |
+| real `PMF` with an added absorbing point; closed kernel as a `PMF` kernel | `Meas.toPMFOption`, `Meas.toPMFKernel`, `EventGameForm.stepAtPMF` [Bridges] |
+| transfer lemmas | the suffix `_mapK` (`…_mapK_iff` for laws, which need a strictly monotone φ) |
+
 ### 5.2 Names of the responsibility library, reused (not declared again)
 
 | H&H | Library name | Framework word | Status |
