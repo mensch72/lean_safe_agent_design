@@ -8,9 +8,9 @@ Layout, in the style of `GTree S O K` of the responsibility library:
 * `GameSig` : the static signature, fixed before the states: movers with their kinds, event (move)
   types with their owners, information states, one global action type, and the **menu**
   `menu : E → B → List A`, a function of the event type and the mover's information state (C1).
-* `EventGame S X Rate K` : the dynamics on an opaque state type `X` (F5).  Its fields are **data**:
+* `EventGameForm S X Rate K` : the dynamics on an opaque state type `X` (F5).  Its fields are **data**:
   weighted lists with explicit finite supports (C35).  `X` needs no `Fintype` and no enumeration.
-* `EventGame.WF` : the well-formedness predicate (laws of the data, stated with the '≠ 0'
+* `EventGameForm.WF` : the well-formedness predicate (laws of the data, stated with the '≠ 0'
   proposition `FinDist.Charges`), with the Boolean checker `wfB`.
 * named predicates that are deliberately *not* part of `WF` (C3, C4, C7): `NoAbsentMindedness`,
   `PerfectRecall`, `TreeShaped`, `InstantSubmoves`, `WaypointBeforeEnd`.
@@ -90,7 +90,7 @@ structure Move (S : GameSig) (X : Type) where
 
 /-- The finite event game form over the signature `S`, states `X`, discount rates `Rate` and
 scalars `K`.  The fields are data (weighted lists); no law is part of the type (F8). -/
-structure EventGame (S : GameSig) (X : Type) (Rate : Type) (K : Type) where
+structure EventGameForm (S : GameSig) (X : Type) (Rate : Type) (K : Type) where
   /-- information maps `b_i : X → B`, for every mover and every state (F7) -/
   info : S.M → X → S.B
   /-- the undiscounted pre-event kernel `R⁰(x; e, y)` (C8); no listed draw means terminal -/
@@ -106,9 +106,9 @@ structure EventGame (S : GameSig) (X : Type) (Rate : Type) (K : Type) where
   /-- the rank; the only law is that every move lowers it from source to landing state (F3) -/
   rank : X → ℕ
 
-namespace EventGame
+namespace EventGameForm
 
-variable {S : GameSig} {X Rate K : Type} (G : EventGame S X Rate K)
+variable {S : GameSig} {X Rate K : Type} (G : EventGameForm S X Rate K)
 
 /-! ### Derived data -/
 
@@ -366,7 +366,7 @@ def WaypointBeforeEnd : Prop :=
 
 end Named
 
-end EventGame
+end EventGameForm
 
 /-! ### Policies and profiles (F4) -/
 
@@ -460,9 +460,9 @@ theorem exists_legal [Semiring K] [PartialOrder K] [IsOrderedRing K] :
 
 end Profile
 
-namespace EventGame
+namespace EventGameForm
 
-variable {S : GameSig} {X Rate K : Type} (G : EventGame S X Rate K)
+variable {S : GameSig} {X Rate K : Type} (G : EventGameForm S X Rate K)
 
 /-! ### Closing a model
 
@@ -574,7 +574,7 @@ pending moves (after the draw).  Linear metrics, minima and maxima over a mover'
 set-valued operators differ only in the combinators. -/
 
 /-- combinators for the three stages of a move -/
-structure Staged (G : EventGame S X Rate K) (β γ δ : Type) where
+structure Staged (G : EventGameForm S X Rate K) (β γ δ : Type) where
   /-- combine the values `q e y` of the pending moves after the draw from `x` (at a terminal
   state: the continuation value) -/
   draw : (x : X) → (S.E → X → δ) → β
@@ -671,13 +671,13 @@ end Staged
 
 /-- Boolean check for the table evaluator: every move from a listed state lands on a state listed
 later and of lower rank.  It does not depend on the profile or on the metric. -/
-def closedB [Zero K] [DecidableEq K] [DecidableEq X] (G : EventGame S X Rate K) : List X → Bool
+def closedB [Zero K] [DecidableEq K] [DecidableEq X] (G : EventGameForm S X Rate K) : List X → Bool
   | [] => true
   | x :: xs =>
       ((G.moves x).all fun m => decide (m.dst ∈ xs ∧ G.rank m.dst < G.rank x)) && closedB G xs
 
 theorem Staged.readsBelow [Zero K] [DecidableEq K] [DecidableEq X]
-    {G : EventGame S X Rate K} {β γ δ : Type} {T : Staged G β γ δ} (hT : T.Local) :
+    {G : EventGameForm S X Rate K} {β γ δ : Type} {T : Staged G β γ δ} (hT : T.Local) :
     ∀ xs, G.closedB xs = true → ReadsBelow G.rank T.step xs := by
   intro xs
   induction xs with
@@ -698,7 +698,7 @@ theorem Staged.readsBelow [Zero K] [DecidableEq K] [DecidableEq X]
 /-- **Agreement lemma for staged recursions**: after the Boolean check `closedB` on the listed
 states, the table computes the value of every local staged recursion at every listed state. -/
 theorem Staged.table_eq [Zero K] [DecidableEq K] [DecidableEq X]
-    {G : EventGame S X Rate K} {β γ δ : Type} {T : Staged G β γ δ} (hT : T.Local)
+    {G : EventGameForm S X Rate K} {β γ δ : Type} {T : Staged G β γ δ} (hT : T.Local)
     (bot : X → β) (xs : List X)
     (h : G.closedB xs = true) (x : X) (hx : x ∈ xs) :
     tableValue T.step bot xs x = T.value bot x :=
@@ -714,7 +714,7 @@ variable [Semiring K] {V : Type} [AddCommMonoid V] [Module K V]
 depend on the whole move, C31) and passes on the value of the landing state with weight `κ m`
 (`0` kills the continuation); terminal states contribute the continuation value `cont x`
 (C10). -/
-def Staged.linear (G : EventGame S X Rate K) (ω : Rate) (π : Profile S K) (cm : Move S X → V)
+def Staged.linear (G : EventGameForm S X Rate K) (ω : Rate) (π : Profile S K) (cm : Move S X → V)
     (κ : Move S X → K) (cont : X → V) : Staged G V V V where
   draw x q := (if G.isTerminal x then cont x else 0) + (G.preAt ω x).expect fun p => q p.1 p.2
   act _ e y q := (π e (G.infoAt e y)).expect q
@@ -722,7 +722,7 @@ def Staged.linear (G : EventGame S X Rate K) (ω : Rate) (π : Profile S K) (cm 
     cm ⟨x, e, y, a, x'⟩ + κ ⟨x, e, y, a, x'⟩ • v x'
 
 /-- the linear staged recursion is local when the profile charges menu actions only -/
-theorem Staged.linear_local (G : EventGame S X Rate K) (ω : Rate) (π : Profile S K)
+theorem Staged.linear_local (G : EventGameForm S X Rate K) (ω : Rate) (π : Profile S K)
     (hπ : π.OnMenu) (cm : Move S X → V) (κ : Move S X → K) (cont : X → V) :
     (Staged.linear G ω π cm κ cont).Local where
   draw x q q' h := by
@@ -793,7 +793,7 @@ end LinearMetric
 
 /-- the staged linear recursion and the collapsed linear system have the same one-step operator -/
 theorem Staged.linear_step [CommSemiring K] {V : Type} [AddCommMonoid V] [Module K V]
-    (G : EventGame S X Rate K) (ω : Rate) (π : Profile S K) (cm : Move S X → V)
+    (G : EventGameForm S X Rate K) (ω : Rate) (π : Profile S K) (cm : Move S X → V)
     (κ : Move S X → K) (cont : X → V) (x : X) (v : X → V) :
     (Staged.linear G ω π cm κ cont).step x v
       = linStepL (G.linConst ω π cm cont) (G.linKernel ω π κ) x v := by
@@ -803,7 +803,7 @@ theorem Staged.linear_step [CommSemiring K] {V : Type} [AddCommMonoid V] [Module
 
 /-- hence the staged linear recursion computes the linear metric (commutative scalars) -/
 theorem Staged.linear_value [CommSemiring K] {V : Type} [AddCommMonoid V] [Module K V]
-    (G : EventGame S X Rate K) (ω : Rate) (π : Profile S K) (cm : Move S X → V)
+    (G : EventGameForm S X Rate K) (ω : Rate) (π : Profile S K) (cm : Move S X → V)
     (κ : Move S X → K) (cont : X → V) :
     (Staged.linear G ω π cm κ cont).value 0 = G.linValue ω π cm κ cont := by
   rw [linValue, ← rankFix_linStepL]
@@ -815,7 +815,7 @@ theorem Staged.linear_value [CommSemiring K] {V : Type} [AddCommMonoid V] [Modul
 /-! ### Change of scalars -/
 
 /-- the game form with scalars mapped along `φ` -/
-def mapK {L : Type} (φ : K → L) (G : EventGame S X Rate K) : EventGame S X Rate L where
+def mapK {L : Type} (φ : K → L) (G : EventGameForm S X Rate K) : EventGameForm S X Rate L where
   info := G.info
   pre x := (G.pre x).mapK φ
   disc ω x e y := φ (G.disc ω x e y)
@@ -825,12 +825,12 @@ def mapK {L : Type} (φ : K → L) (G : EventGame S X Rate K) : EventGame S X Ra
   rank := G.rank
 
 /-- terminal states are unchanged by a change of scalars -/
-theorem isTerminal_mapK {L : Type} (G : EventGame S X Rate K) (φ : K → L) (x : X) :
+theorem isTerminal_mapK {L : Type} (G : EventGameForm S X Rate K) (φ : K → L) (x : X) :
     (G.mapK φ).isTerminal x = G.isTerminal x := by
   simp [isTerminal, mapK, FinDist.mapK]
 
 /-- the law of one move commutes with a change of scalars -/
-theorem moveLawAt_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGame S X Rate K)
+theorem moveLawAt_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGameForm S X Rate K)
     (φ : K →+* L) (ω : Rate) (π : Profile S K) (x : X) :
     (G.mapK φ).moveLawAt ω (π.mapK φ) x = (G.moveLawAt ω π x).mapK φ := by
   simp [moveLawAt, preAt, mapK, Profile.mapK, infoAt, FinDist.mapK_bind, FinDist.mapK_map,
@@ -840,7 +840,7 @@ theorem moveLawAt_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGame S X
 image of the metric, along every ring homomorphism.  With `φ = Rat.castHom L` a value computed
 over `ℚ` holds over every field of characteristic zero; the laws transfer along strictly
 monotone homomorphisms (`FinDist.isProb_mapK_iff`). -/
-theorem linValue_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGame S X Rate K)
+theorem linValue_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGameForm S X Rate K)
     (φ : K →+* L) (ω : Rate) (π : Profile S K) (cm κ : Move S X → K) (cont : X → K) (x : X) :
     (G.mapK φ).linValue ω (π.mapK φ) (fun m => φ (cm m)) (fun m => φ (κ m))
         (fun x => φ (cont x)) x
@@ -859,6 +859,6 @@ theorem linValue_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGame S X 
   rw [linValue, hc, hk]
   exact linSolve_mapK_scalar φ G.rank _ _ x
 
-end EventGame
+end EventGameForm
 
 end SafeAgents

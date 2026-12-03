@@ -65,7 +65,7 @@ instance : Enum St :=
     | .eCh, _ => [.go]
 
 /-- the game form over `ℚ`, with one discount rate -/
-def game : EventGame sig St Unit ℚ where
+def game : EventGameForm sig St Unit ℚ where
   info := fun
     | .h, .sR => .sL        -- the human cannot tell `sR` from `sL`
     | _, x => x
@@ -164,7 +164,7 @@ theorem gac_s0 : game.gac () prof goal (fun _ => 0) .s0 = 729 / 4000 := by
 theorem gac_s0_K (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K] :
     (game.mapK (Rat.castHom K)).gac () (prof.mapK (Rat.castHom K)) goal (fun _ => 0) .s0
       = 729 / 4000 := by
-  have h := EventGame.gac_mapK (Rat.castHom K) game () prof goal (fun _ => 0) .s0
+  have h := EventGameForm.gac_mapK (Rat.castHom K) game () prof goal (fun _ => 0) .s0
   simp only [map_zero] at h
   rw [h, gac_s0]
   simp

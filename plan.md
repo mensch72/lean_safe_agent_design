@@ -993,6 +993,15 @@ equation would.
    (default; question D10). The power-law policy, constrained assistance-game policies, aspiration
    propagation and rules based on expected free energy are entries in a module of rules, not parts
    of the core.
+9. The event game form carries no payoffs (the user's decision, 3 December 2026). Rewards, goal
+   labels, outcomes, utility labels and vector-valued evaluation metrics (as in the aspiration
+   paper) are separate objects over a form, so that one form serves every strand and every theorem
+   about forms holds for every criterion. A planned structure of *criteria* over a form gives a
+   vector in K^d for each step (pre-state, event, landing state) and for terminal states; it covers
+   rewards, the aspiration paper's evaluation metrics and the per-event term c of a linear metric.
+   Its exact shape is settled in Stage 1, where `Core/Linear` and `Metrics/` meet. In Lean the form
+   is `EventGameForm` (renamed from `EventGame` on 3 December 2026); the name `EventGame` is
+   reserved for a form together with criteria, should such a pair be needed.
 
 ### 5.2 Behaviour, information and path laws
 
@@ -2476,13 +2485,14 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
 - **L2. States and carriers** (fixed in Stage 0; tested by the trial definitions of Stage 2). States
   are an opaque type whose components are read through functions, not a record with fixed fields;
   optional components (actual goals, codes, sensors) are then just more functions. States `X`,
-  discount rates `Rate` and scalars `K` are type parameters of the game form `EventGame S X Rate K`;
-  movers `M`, event types `E`, information states `B` and actions `A` are fields of the signature
-  `S : GameSig`, which also carries their decidable equality and is a parameter too. Pre-event
-  states have the type `X`. Everything lives in the universe `Type`, without universe variables. No
-  definition or theorem of the theory asks `X` for a `Fintype`, an enumeration or decidable
-  equality: evaluators, checkers and the view ask for decidable equality on `X`, and only the
-  checkers `wfB`, `legalB` and `rankDecreasingB` for an enumeration (L13) (default; question D6).
+  discount rates `Rate` and scalars `K` are type parameters of the game form `EventGameForm S X Rate
+  K`; movers `M`, event types `E`, information states `B` and actions `A` are fields of the
+  signature `S : GameSig`, which also carries their decidable equality and is a parameter too.
+  Pre-event states have the type `X`. Everything lives in the universe `Type`, without universe
+  variables. No definition or theorem of the theory asks `X` for a `Fintype`, an enumeration or
+  decidable equality: evaluators, checkers and the view ask for decidable equality on `X`, and only
+  the checkers `wfB`, `legalB` and `rankDecreasingB` for an enumeration (L13) (default; question
+  D6).
   *Reason.* It is the layout of the responsibility library's tree type `GTree S O K`; models can
   share states or a signature; no universe argument has to be given by hand. *Rejected.* A `Fintype`
   of states, as in Version 1 (no order of the elements; the bijections onto `Fin n` are
@@ -2495,7 +2505,7 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   One action type `A` and one type `B` of information states serve all movers. Availability is a
   menu, `menu : E → B → List A` in the signature: a function of the label, which lists the available
   actions in a fixed order; at a pre-event state it is read through the owner's information map
-  (`EventGame.menuAt`) (default; question D3). This replaces the availability set per state of
+  (`EventGameForm.menuAt`) (default; question D3). This replaces the availability set per state of
   Version 1 and the dependent action types of its Appendix A. The values of the landing kernel at
   actions outside the menu enter no metric (rule 3 of Section 8.1). Goals and contributions that
   refer to actions are functions of whole moves (L14). A commitment (decision 13) restricts
@@ -2587,7 +2597,7 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   (rule 2 of Section 8.1): `wfB_iff`, `legalB_iff`, `isProbB_iff`, `rankDecreasingB_iff`,
   `noAbsentMindednessB_iff`, and `mem_histories` for the list of histories; `PerfectRecall`,
   `TreeShaped`, `InstantSubmoves` and `WaypointBeforeEnd` have none yet (Stage 1, where needed).
-  Well-formedness of a finite event game form is one predicate, `EventGame.WF`, with eight
+  Well-formedness of a finite event game form is one predicate, `EventGameForm.WF`, with eight
   clauses: non-negative pre-event weights; total mass one of the undiscounted pre-event kernel at
   every state that is not terminal (normalisation is required there only); discount weights in
   [0, 1]; non-negative occupation weights; non-empty menus without repetitions; a single action for
@@ -2750,7 +2760,7 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   `tableValue_eq` says that, if `F` reads at each listed state only states listed later and of lower
   rank (`ReadsBelow`), the table value is the value `rankFix rank F bot x` of L12. `ReadsBelow` is
   discharged by a Boolean check on the listed states only: `linClosedB` for a linear system given by
-  a list kernel (`linTable_eq` gives the value of `linSolve`), and `EventGame.closedB` for every
+  a list kernel (`linTable_eq` gives the value of `linSolve`), and `EventGameForm.closedB` for every
   local staged recursion of a game form (`Staged.table_eq`; one check per model, for every profile
   and metric). No rank law on unlisted states and no enumeration of the state type are needed. The
   metrics have the instances `gac_eq_table`, `gacMinOver_eq_table`, `gacMaxOver_eq_table` and
@@ -3098,9 +3108,9 @@ linear backward-induction machinery that every linear metric will use.
   The ambiguity agent is an ordinary mover with finitely many actions, each of which selects one
   distribution. In the design the signature (`GameSig`) holds the movers with their kinds, the
   event types with their owners, one type of information states, one type of actions and the
-  menu; the game form (`EventGame`) holds the information maps, R⁰, the discount weights, the
+  menu; the game form (`EventGameForm`) holds the information maps, R⁰, the discount weights, the
   occupation kernels, the landing kernels, the waypoint flags and the rank (L2 to L4, L10). Its
-  well-formedness (`EventGame.WF`) has the eight clauses below, each about draws of non-zero
+  well-formedness (`EventGameForm.WF`) has the eight clauses below, each about draws of non-zero
   weight only, and is not part of the type (L7).
   - The kernel laws: non-negative weights of R⁰ and of the occupation kernels; total mass one of
     R⁰ at every state that is not terminal; discount weights in [0, 1], so that every discounted
@@ -4409,18 +4419,18 @@ The proposed normalisation of the EMPO scales (B1, B2) is not decided.
 
 ## Appendix A. Lean sketch of the finite single-level model
 
-The finite core was designed in Stage 0 (task 0.5) as Lean files that compile with Lean and
-Mathlib `v4.36.0`: nine files, with no `sorry` and no added axiom. Section 6.2 records its
-decisions (L1 to L7, L10 to L16). This compiled sketch lives in the repository at
-`Trial/CoreSketch/` (modules `Trial.CoreSketch.Meas`, `Dist`, `Linear`, `Eval`, `Game`, `Metric`,
-`Toy`, `Views` and `Bridges`; namespace `SafeAgents`), outside the default build, as the starting
-point of Stage 1. The blocks below are quoted verbatim from it. `Charges` and `toFinsupp` are in
-namespace `FinDist`; `isTerminal`, `IsMove`, `WF` and `Staged` are in namespace `EventGame`, with
-the variables `{S : GameSig} {X Rate K : Type} (G : EventGame S X Rate K)`; `OnMenu` and `Legal`
-are in namespace `Profile`. Laws are predicates on the data (L7), as well-formedness is in
-`responsibility_theory` (`GTree.WF`, with the lemmas `GTree.wf_decision_iff`,
-`GTree.wf_chance_iff` and `GTree.wf_ambiguity_iff`). Ids such as (C9) or (F8) in the doc comments
-name the constraints that the core design had to meet; `DECISIONS.md` lists them.
+The finite core was designed in Stage 0 (task 0.5) as Lean files that compile with Lean and Mathlib
+`v4.36.0`: nine files, with no `sorry` and no added axiom. Section 6.2 records its decisions (L1 to
+L7, L10 to L16). This compiled sketch lives in the repository at `Trial/CoreSketch/` (modules
+`Trial.CoreSketch.Meas`, `Dist`, `Linear`, `Eval`, `Game`, `Metric`, `Toy`, `Views` and `Bridges`;
+namespace `SafeAgents`), outside the default build, as the starting point of Stage 1. The blocks
+below are quoted verbatim from it. `Charges` and `toFinsupp` are in namespace `FinDist`;
+`isTerminal`, `IsMove`, `WF` and `Staged` are in namespace `EventGameForm`, with the variables `{S :
+GameSig} {X Rate K : Type} (G : EventGameForm S X Rate K)`; `OnMenu` and `Legal` are in namespace
+`Profile`. Laws are predicates on the data (L7), as well-formedness is in `responsibility_theory`
+(`GTree.WF`, with the lemmas `GTree.wf_decision_iff`, `GTree.wf_chance_iff` and
+`GTree.wf_ambiguity_iff`). Ids such as (C9) or (F8) in the doc comments name the constraints that
+the core design had to meet; `DECISIONS.md` lists them.
 
 Not in the sketch, and open as Section 6.2 says: meanings that are sets of finite history prefixes
 (L6); the weight w on states and the predicate "the landing probability of a target is at most its
@@ -4560,7 +4570,7 @@ structure Move (S : GameSig) (X : Type) where
 ```lean
 /-- The finite event game form over the signature `S`, states `X`, discount rates `Rate` and
 scalars `K`.  The fields are data (weighted lists); no law is part of the type (F8). -/
-structure EventGame (S : GameSig) (X : Type) (Rate : Type) (K : Type) where
+structure EventGameForm (S : GameSig) (X : Type) (Rate : Type) (K : Type) where
   /-- information maps `b_i : X → B`, for every mover and every state (F7) -/
   info : S.M → X → S.B
   /-- the undiscounted pre-event kernel `R⁰(x; e, y)` (C8); no listed draw means terminal -/
@@ -4638,7 +4648,7 @@ structure Legal [Semiring K] [PartialOrder K] (π : Profile S K) : Prop where
 
 ```lean
 /-- combinators for the three stages of a move -/
-structure Staged (G : EventGame S X Rate K) (β γ δ : Type) where
+structure Staged (G : EventGameForm S X Rate K) (β γ δ : Type) where
   /-- combine the values `q e y` of the pending moves after the draw from `x` (at a terminal
   state: the continuation value) -/
   draw : (x : X) → (S.E → X → δ) → β

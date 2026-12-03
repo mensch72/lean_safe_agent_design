@@ -13,12 +13,12 @@ the same unfolding was also compiled against the real types, with a built copy o
 `LEAN_PATH`; the toy tree satisfies the library's own `GTree.WF`.  Once the library is a
 dependency, the view imports `Responsibility.Tree` and the copy is deleted.
 
-`EventGame.treeView` is a *computable* unfolding of a game form from a start state.  It shows
+`EventGameForm.treeView` is a *computable* unfolding of a game form from a start state.  It shows
 that the core supplies the ordered, enumerated data the tree type needs:
 
 * children in a fixed order: the listed order of `FinDist.normal` and of the menus;
 * a list of all labels: the labels of decision moves of the opened players that occur on
-  histories from the start state (`EventGame.occLabels`), so the signature has no unused labels;
+  histories from the start state (`EventGameForm.occLabels`), so the signature has no unused labels;
 * the action shape of a label: `Ix.fin (menu length − 1)`, a function of the label (C1);
 * successors of non-zero weight only, each once (`FinDist.normal`), and no node for a single
   successor or a forced move (C15, C26);
@@ -128,13 +128,13 @@ def mkAmbiguity (d : GTree S O K) : List (GTree S O K) → GTree S O K
 
 end TreeTarget
 
-namespace EventGame
+namespace EventGameForm
 
 open TreeTarget
 
-variable {S : GameSig} {X Rate K : Type} (G : EventGame S X Rate K)
+variable {S : GameSig} {X Rate K : Type} (G : EventGameForm S X Rate K)
 
-/-- the labels of decision nodes (`EventGame.isDecision`: an opened player with a real choice)
+/-- the labels of decision nodes (`EventGameForm.isDecision`: an opened player with a real choice)
 that occur on histories from `x₀`, each once, in the order of `List.dedup` (which keeps the last
 occurrence): the list `Sig.ys` of the view -/
 def occLabels [Zero K] [DecidableEq K] (opened : S.M → Bool) (x₀ : X) : List S.Label :=
@@ -224,12 +224,12 @@ Further statements of the view, to be written against the real library (comments
      = ((G.pathLawFrom π' x₀).filter ε).mass`
   where `π'` is `π` updated by the pure policies of `σ`, `τ` and the resolution `r` (needs C7).
 * reach probability of a node (C27): the product of the chance weights on the path to it, equal
-  to `EventGame.prefixMass` (the mass of the histories with that prefix under `pathLawFrom`);
-  the product form is `EventGame.pathWeight`, and `EventGame.PrefixWeightAgrees` is the
+  to `EventGameForm.prefixMass` (the mass of the histories with that prefix under `pathLawFrom`);
+  the product form is `EventGameForm.pathWeight`, and `EventGameForm.PrefixWeightAgrees` is the
   statement that relates them (`Game.lean`; not proved).
 -/
 
-end EventGame
+end EventGameForm
 
 /-! ### The view of the toy model, evaluated by the kernel -/
 
@@ -290,8 +290,8 @@ theorem FinDist.setSum_congr (d : FinDist K α) (f g : α → Set V)
   rw [h p.1 ⟨p.2, hp1, by simpa using hp2⟩]
 
 /-- the set-valued staged recursion with contribution `cm` per move -/
-def EventGame.hullStaged (G : EventGame S X Rate K) (free : S.M → Bool) (π : Profile S K)
-    (cm : Move S X → V) : EventGame.Staged G (Set V) (Set V) (Set V) where
+def EventGameForm.hullStaged (G : EventGameForm S X Rate K) (free : S.M → Bool) (π : Profile S K)
+    (cm : Move S X → V) : EventGameForm.Staged G (Set V) (Set V) (Set V) where
   draw x q := (G.pre x).setSum fun p => q p.1 p.2
   act _ e y q :=
     if free (S.owner e) then convexHull K (⋃ a ∈ G.menuAt e y, q a)
@@ -300,11 +300,11 @@ def EventGame.hullStaged (G : EventGame S X Rate K) (free : S.M → Bool) (π : 
 
 /-- every stage reads its argument on the support only, if the profile charges menu actions
 only; so the defining equation `Staged.value_eq` applies -/
-theorem EventGame.hullStaged_local (G : EventGame S X Rate K) (free : S.M → Bool)
+theorem EventGameForm.hullStaged_local (G : EventGameForm S X Rate K) (free : S.M → Bool)
     (π : Profile S K) (cm : Move S X → V) (hπ : π.OnMenu) : (G.hullStaged free π cm).Local where
   draw x q q' h := FinDist.setSum_congr _ _ _ fun p hp => h p hp
   act x e y q q' h := by
-    simp only [EventGame.hullStaged]
+    simp only [EventGameForm.hullStaged]
     split_ifs
     · congr 1
       exact Set.iUnion₂_congr h
@@ -325,9 +325,9 @@ Target: `GameTheory.Protocol.ExecutionProtocol ι` (`Protocol/Execution.lean`: `
 The bridge is rooted (C4), for `K = ℝ`, and outside the core.  The definitions below are the
 core-side data; each is computable and needs no cast. -/
 
-namespace EventGame
+namespace EventGameForm
 
-variable {S : GameSig} {X Rate K : Type} (G : EventGame S X Rate K)
+variable {S : GameSig} {X Rate K : Type} (G : EventGameForm S X Rate K)
 
 /-- protocol states: a state `x` before the draw, or a pending move `(x, e, y)` after it -/
 abbrev GTState (S : GameSig) (X : Type) : Type := X ⊕ (X × S.E × X)
@@ -376,6 +376,6 @@ Bridge theorems (real scalars, not stated here because `PMF` and GameTheory are 
 * Discounted metrics have no `PMF` image; they are bridged through per-step weights `disc`.
 -/
 
-end EventGame
+end EventGameForm
 
 end SafeAgents

@@ -47,9 +47,9 @@ abbrev GoalPolicy (S : GameSig) (Γ : Type) (K : Type) : Type := Γ → Profile 
 the next target only is `fun γ => aim (next target of γ)` -/
 abbrev AimPolicy (S : GameSig) (X : Type) (K : Type) : Type := (X → Bool) → Profile S K
 
-namespace EventGame
+namespace EventGameForm
 
-variable {S : GameSig} {X Rate K : Type} (G : EventGame S X Rate K)
+variable {S : GameSig} {X Rate K : Type} (G : EventGameForm S X Rate K)
 
 /-- the move `m` attains the reach goal `g`: it is a waypoint move and lands in `g` -/
 def hit (g : X → Bool) (m : Move S X) : Bool := G.wp m.e m.y && g m.dst
@@ -121,14 +121,14 @@ def gacTable [DecidableEq X] (ω : Rate) (π : Profile S K) (g : X → Bool) (co
 
 end GAC
 
-theorem gacStaged_value [CommSemiring K] (G : EventGame S X Rate K) (ω : Rate)
+theorem gacStaged_value [CommSemiring K] (G : EventGameForm S X Rate K) (ω : Rate)
     (π : Profile S K) (g : X → Bool) (cont : X → K) :
     (G.gacStaged ω π g cont).value 0 = G.gacBelow ω π g cont :=
   Staged.linear_value G ω π _ _ cont
 
 /-- **Agreement lemma for GAC**: after the Boolean check `closedB` on the listed states, the
 table computes GAC at every listed state, for every profile that charges menu actions only. -/
-theorem gac_eq_table [CommSemiring K] [DecidableEq K] [DecidableEq X] (G : EventGame S X Rate K)
+theorem gac_eq_table [CommSemiring K] [DecidableEq K] [DecidableEq X] (G : EventGameForm S X Rate K)
     (ω : Rate) (π : Profile S K) (hπ : π.OnMenu) (g : X → Bool) (cont : X → K) (xs : List X)
     (h : G.closedB xs = true) (x : X) (hx : x ∈ xs) :
     G.gac ω π g cont x = G.gacTable ω π g cont xs x := by
@@ -182,7 +182,7 @@ theorem gacChoice_value_eq [Semiring K] (hG : G.RankLaw) (who : S.M → Bool) (o
 is the image of GAC.  With `φ = Rat.castHom L` a value computed over `ℚ` holds over every ordered
 field. -/
 theorem gac_mapK {K L : Type} [Semiring K] [Semiring L] (φ : K →+* L)
-    (G : EventGame S X Rate K) (ω : Rate) (π : Profile S K) (g : X → Bool) (cont : X → K)
+    (G : EventGameForm S X Rate K) (ω : Rate) (π : Profile S K) (g : X → Bool) (cont : X → K)
     (x : X) :
     (G.mapK φ).gac ω (π.mapK φ) g (fun x => φ (cont x)) x = φ (G.gac ω π g cont x) := by
   unfold gac
@@ -248,6 +248,6 @@ noncomputable def capability (ω : Rate) (aim : AimPolicy S X K) (cont : X → K
 
 end Seq
 
-end EventGame
+end EventGameForm
 
 end SafeAgents

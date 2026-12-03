@@ -15,7 +15,7 @@ bot x` for every listed `x`.  No rank law on unlisted states is needed.
 
 For a linear system given by a list kernel, `ReadsBelow` is the Boolean check `linClosedB`, and
 `linTable_eq` gives the reference value `linSolve rank c k.toKern x`.  For the staged recursions
-of a game form the check is `EventGame.closedB` (`Design/Game.lean`).
+of a game form the check is `EventGameForm.closedB` (`Design/Game.lean`).
 
 The fuel recursion `rankFix` on list data also evaluates, but shares nothing: its cost is the
 number of paths (measured: no result at 16 levels of a two-successor ladder), so it is the

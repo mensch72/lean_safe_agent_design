@@ -12,7 +12,7 @@ and are the starting point of Stage 1, which moves them into `SafeAgents/Core/` 
 | `Dist` | data layer: weighted lists `FinDist K α`, the denotation `toFinsupp`, agreement lemmas, `Enum` |
 | `Linear` | recursion on the rank, the linear solver `linSolve`, lumping, elimination |
 | `Eval` | the table evaluator `tableValue` and its agreement lemma |
-| `Game` | `GameSig`, `EventGame`, `WF`, profiles, the path law, the staged recursion |
+| `Game` | `GameSig`, `EventGameForm`, `WF`, profiles, the path law, the staged recursion |
 | `Metric` | goal meanings, goal-attainment capability `gac`, waypoint-sequence capability `seqCap` |
 | `Toy` | a small model with all features, evaluated in the kernel |
 | `Views` | the tree view (against a copy of the responsibility library's tree type), bridge data |

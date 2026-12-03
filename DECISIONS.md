@@ -78,12 +78,12 @@ observation favours the computable quotient of the quotient variant as the seman
 
 ### L2. States and carriers: parameters, universe `Type`
 
-Decision. `X`, `Rate`, `K` are parameters of `EventGame`; movers, event types, information states
-and actions are fields of a signature `GameSig`, which is a parameter. Everything is in `Type`.
-States are opaque (F5); pre-event states have the type `X` of states (no second type). `X` needs
-no `Fintype`, no enumeration and no decidable equality in any definition or theorem of the
-theory; decidable equality on `X` is asked for by evaluators, checkers and the view, an
-enumeration only by the checkers `wfB`, `legalB` and `rankDecreasingB`.
+Decision. `X`, `Rate`, `K` are parameters of `EventGameForm`; movers, event types, information
+states and actions are fields of a signature `GameSig`, which is a parameter. Everything is in
+`Type`. States are opaque (F5); pre-event states have the type `X` of states (no second type). `X`
+needs no `Fintype`, no enumeration and no decidable equality in any definition or theorem of the
+theory; decidable equality on `X` is asked for by evaluators, checkers and the view, an enumeration
+only by the checkers `wfB`, `legalB` and `rankDecreasingB`.
 
 Reasons. C35; the layout of `GTree S O K`; two models can share states or a signature; no
 universe argument has to be given by hand (C17).
@@ -190,14 +190,14 @@ joint goal-conditioned policies that a correlating chance move cannot encode.
 
 Decision. No law is in a type. Laws of a model are stated on its data with the proposition
 `FinDist.Charges d a` ("`a` is listed with a non-zero weight"), which needs no decidable equality;
-`EventGame.WF` has eight clauses (plan Appendix A), each about charged draws only. The laws of `WF`
-and of profiles have Boolean checkers with agreement lemmas (finding 7 of Section 3a): `wfB_iff`,
-`legalB_iff`, `isProbB_iff`, `rankDecreasingB_iff`, `noAbsentMindednessB_iff`, and `mem_histories`
-for the list of histories. Outside `WF`, by name: `NoAbsentMindedness who x₀`, `PerfectRecall`,
-`TreeShaped`, `InstantSubmoves`, `WaypointBeforeEnd`, `Profile.Legal`. `NoAbsentMindedness` is
-restricted to the labels that become decision nodes of the view: moves of the players in `who` with
-at least two actions; nothing is asked of chance, the ambiguity agent, forced moves or closed
-players.
+`EventGameForm.WF` has eight clauses (plan Appendix A), each about charged draws only. The laws of
+`WF` and of profiles have Boolean checkers with agreement lemmas (finding 7 of Section 3a):
+`wfB_iff`, `legalB_iff`, `isProbB_iff`, `rankDecreasingB_iff`, `noAbsentMindednessB_iff`, and
+`mem_histories` for the list of histories. Outside `WF`, by name: `NoAbsentMindedness who x₀`,
+`PerfectRecall`, `TreeShaped`, `InstantSubmoves`, `WaypointBeforeEnd`, `Profile.Legal`.
+`NoAbsentMindedness` is restricted to the labels that become decision nodes of the view: moves of
+the players in `who` with at least two actions; nothing is asked of chance, the ambiguity agent,
+forced moves or closed players.
 
 Reasons. F8, C3, C9. `DecidableEq K` is needed by checkers and evaluators only, and comes from
 the order where a lemma has one.
@@ -212,7 +212,7 @@ Risk. `WF` is a law of the presentation: two models with equal denotations can d
 Refuted if: a Stage 2 construction produces models by operations that create cancelling or
 zero-weight entries (for example a difference of kernels), so that entry-level `WF` fails for a
 model whose denotation is lawful; trial: the eliminated model of the hierarchy trial as an
-`EventGame`.
+`EventGameForm`.
 
 ### L10. Mover kinds
 
@@ -322,7 +322,7 @@ in which successors come after their predecessors. Agreement lemma `tableValue_e
 reads, at each listed state, only states listed later and of lower rank (`ReadsBelow`), the
 table value is `rankFix rank F bot x`. `ReadsBelow` is discharged by a Boolean check on the
 listed states only: `linClosedB` for a linear system given by a list kernel (`linTable_eq`
-gives the reference value `linSolve rank c k.toKern x`), `EventGame.closedB` for every local
+gives the reference value `linSolve rank c k.toKern x`), `EventGameForm.closedB` for every local
 staged recursion of a game form (`Staged.table_eq`; one check per model, independent of profile
 and metric). No rank law on unlisted states, no enumeration of the state type and no hand proof
 are needed. The metrics have the instances `gac_eq_table`, `gacMinOver_eq_table`,

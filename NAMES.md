@@ -72,7 +72,7 @@ Meanings follow plan Section 4. "Instead" gives the word for each other meaning 
 | guarantee, ceiling, bracket | Bracket: a pair (lower bound, upper bound) of one named quantity, given continuation values; guarantee = minimum, ceiling = maximum over the unresolved choices, with no attitude attached (plan 4.4; D15). Brackets are computed, not stored. | The words "pessimistic" and "optimistic" are not names of bounds (for a harmful quantity the lower bound is the best case). H&H's guaranteed likelihood γ is not a bracket end: "guaranteed likelihood". Aspiration paper's "guarantee": "fulfilment in expectation". |
 | prior | A distribution later updated by conditioning. | A-priori polytope of the nested-model drafts: "a-priori enclosure". Preference prior: "preference distribution". Prior weight on an action: "base weight". |
 | world-model updating | Umbrella for belief updating (a filter, Bayesian or credal) and model revision (refinement, or new variables and event types) (plan 4.3). | A tree is called a tree; "world model" is a model held by an agent or the analyst's reference model. |
-| stochastic game form | The EMPO paper's finite acyclic form with terminal states and without utilities. The framework's own object is the event game form (`EventGame`). | GameTheory's `Stochastic.Game` is non-terminating with stage utilities: named in full; bridges target `FOSG.Game`, never `Stochastic.Game` (plan 4.7). Steerability: "strategic form", "layered model". |
+| stochastic game form | The EMPO paper's finite acyclic form with terminal states and without utilities. The framework's own object is the event game form (`EventGameForm`). | GameTheory's `Stochastic.Game` is non-terminating with stage utilities: named in full; bridges target `FOSG.Game`, never `Stochastic.Game` (plan 4.7). Steerability: "strategic form", "layered model". |
 | aggregation, lumping, exact | Merging states into cells; exact under "unresolvability" (cell averages) or "strong lumpability" (pointwise) (plan 4.4). "Exact" is said of a reduction, per metric. | "Lumpable" without qualifier is not used. Exact arithmetic: "exact (over ℚ)". Exact conditional probabilities: "Bayes posterior". |
 | recall | Three separate predicates: no absent-mindedness (`NoAbsentMindedness`), perfect recall at decision points (`PerfectRecall`), perfect group recall (`GTree.PerfectGroupRecall`) (plan 4.3; D8). | GameTheory's `PerfectRecall` is the form at all histories; its decision-point form is `DecisionRecall`. See Section 6, item 4. |
 | rectangular ambiguity, resolution | Rectangular: ambiguity resolved separately at each ambiguity move ("per state", "per state-action pair", "per history" where it matters). Resolution: a policy of the ambiguity agent (plan 4.3; B6). | `Responsibility.Res`: "resolution per node". Selection ω (nested-model drafts): "selection". |
@@ -235,7 +235,7 @@ All names are in namespace `SafeAgents`. "Sketch" means `Trial/CoreSketch/`; mod
 | "listed with a non-zero weight" | `FinDist.Charges` | exists (sketch) |
 | expectation 𝔼, mass, bind, map | `Meas.expect`, `Meas.mass`, `Meas.bind`, `Meas.map`; the same in `FinDist`; `FinDist.pure`, `reweight` | exists (sketch) |
 | laws of a distribution: non-negative, total mass one, at most one | `NonNeg`, `IsProb`, `IsSubProb` (in `Meas` and `FinDist`); checkers `nonNegB`, `isProbB`, `isSubProbB` | exists (sketch) |
-| change of scalar field, transfer lemma | `Meas.mapK`, `FinDist.mapK`, `EventGame.mapK`, `Profile.mapK`, `linSolve_mapK` | exists (sketch) |
+| change of scalar field, transfer lemma | `Meas.mapK`, `FinDist.mapK`, `EventGameForm.mapK`, `Profile.mapK`, `linSolve_mapK` | exists (sketch) |
 | enumeration of a type (L13) | class `Enum` (`elems`) | exists (sketch) |
 | solution of V = c + KV on a rank | `linSolve rank c k`, `linStep`, `RankDecreasing`; recursion `rankFix`, `RankLocal` [Linear] | exists (sketch) |
 | elimination; lumping | `elimKernel`, `elimConst`, `elimination`; `linSolve_lump` [Linear] | exists (sketch) |
@@ -244,20 +244,20 @@ All names are in namespace `SafeAgents`. "Sketch" means `Trial/CoreSketch/`; mod
 | kind of a mover | `Kind` with `player`, `chance`, `ambiguity`; `GameSig.kind` | exists (sketch) |
 | event types E; owner o(e) | fields `GameSig.E`, `GameSig.owner` | exists (sketch) |
 | information states B_i | field `GameSig.B`; one type for all movers | exists (sketch) |
-| actions; menu A_e(b) | fields `GameSig.A`, `GameSig.menu`; `EventGame.menuAt` | exists (sketch) |
-| label (e, b); mover of a label | `GameSig.Label`, `GameSig.mover`; `EventGame.label`, `labelOf` | exists (sketch) |
-| information map b_i | field `EventGame.info`; `infoAt` | exists (sketch) |
-| event game form 𝔊 (finite layer); signature | `EventGame S X Rate K`; `GameSig` | exists (sketch) |
+| actions; menu A_e(b) | fields `GameSig.A`, `GameSig.menu`; `EventGameForm.menuAt` | exists (sketch) |
+| label (e, b); mover of a label | `GameSig.Label`, `GameSig.mover`; `EventGameForm.label`, `labelOf` | exists (sketch) |
+| information map b_i | field `EventGameForm.info`; `infoAt` | exists (sketch) |
+| event game form 𝔊 (finite layer); signature | `EventGameForm S X Rate K`; `GameSig` | exists (sketch) |
 | states X; discount rates | type parameters `X`, `Rate` | exists (sketch), variables |
-| pre-event kernel R⁰ | field `EventGame.pre` | exists (sketch) |
-| discount weight d^ω; discounted pre-event kernel R^ω | field `disc`; `EventGame.preAt` | exists (sketch) |
-| occupation kernel O^ω | field `EventGame.occ` | exists (sketch) |
-| landing kernel L_e | field `EventGame.land` | exists (sketch) |
-| waypoint flag wp(e, y) | field `EventGame.wp` | exists (sketch) |
-| rank; terminal state | field `EventGame.rank`, law `RankLaw`; `EventGame.isTerminal` | exists (sketch) |
+| pre-event kernel R⁰ | field `EventGameForm.pre` | exists (sketch) |
+| discount weight d^ω; discounted pre-event kernel R^ω | field `disc`; `EventGameForm.preAt` | exists (sketch) |
+| occupation kernel O^ω | field `EventGameForm.occ` | exists (sketch) |
+| landing kernel L_e | field `EventGameForm.land` | exists (sketch) |
+| waypoint flag wp(e, y) | field `EventGameForm.wp` | exists (sketch) |
+| rank; terminal state | field `EventGameForm.rank`, law `RankLaw`; `EventGameForm.isTerminal` | exists (sketch) |
 | move: source, type, pre-event state, action, landing | `Move` (`src`, `e`, `y`, `a`, `dst`); `IsMove`, `moves` | exists (sketch) |
 | history; the histories of given length | `IsHistory`, `histories`, `mem_histories` | exists (sketch) |
-| well-formed game form | `EventGame.WF`; `wfB`, `wfB_iff` | exists (sketch) |
+| well-formed game form | `EventGameForm.WF`; `wfB`, `wfB_iff` | exists (sketch) |
 | label condition (no absent-mindedness) | `NoAbsentMindedness`, `noAbsentMindednessB_iff` | exists (sketch) |
 | perfect recall at decision points | `PerfectRecall` (individual); the group form is not in the sketch | exists (sketch) / planned |
 | tree-shaped; instantaneous sub-moves; waypoint before end | `TreeShaped`; `InstantSubmoves`; `WaypointBeforeEnd` | exists (sketch) |
@@ -272,16 +272,16 @@ All names are in namespace `SafeAgents`. "Sketch" means `Trial/CoreSketch/`; mod
 | stages of a move; recursion on the rank | `Staged` (`draw`, `act`, `land`), `Staged.value`, `Staged.Local` | exists (sketch) |
 | linear metric on a game form | `Staged.linear`, `linConst`, `linKernel`, `linValue` | exists (sketch) |
 | minimum or maximum over a mover's actions | `Staged.withChoice`; `gacMinOver`, `gacMaxOver` | exists (sketch) |
-| set-valued recursion (extension point B) | `EventGame.hullStaged`, `FinDist.setSum` [Views] | exists (sketch) |
+| set-valued recursion (extension point B) | `EventGameForm.hullStaged`, `FinDist.setSum` [Views] | exists (sketch) |
 | continuation value at a terminal state | argument `cont : X → K` of the metrics; no structure | planned (a structure) |
 | goal label with meaning and weight | `GoalSpec Γ X K` (`meaning`, `weight`); `Meaning` (`reach`, `waypoints`) | exists (sketch) |
 | goal-conditioned policy; aiming map | `GoalPolicy` (one profile per goal label); `AimPolicy` (one per next target) | exists (sketch) |
-| goal-attainment capability of a reach goal; first hit | `EventGame.gac`, `hit`, `gacBelow`; `gac_eq_paper` [Metric] | exists (sketch) |
-| capability of a trajectory goal | `EventGame.seqCap`, `seqKernel`; `capability` (by meaning) | exists (sketch) |
+| goal-attainment capability of a reach goal; first hit | `EventGameForm.gac`, `hit`, `gacBelow`; `gac_eq_paper` [Metric] | exists (sketch) |
+| capability of a trajectory goal | `EventGameForm.seqCap`, `seqKernel`; `capability` (by meaning) | exists (sketch) |
 | actual goal g_h(x); weight w on states; "landing probability at most the weight" | none | planned |
-| tree view (extensive-form view) | `EventGame.treeView`, `unfold`, `occLabels`; statements `TreeViewWF`, `TreeViewLeaves` | exists (sketch) |
+| tree view (extensive-form view) | `EventGameForm.treeView`, `unfold`, `occLabels`; statements `TreeViewWF`, `TreeViewLeaves` | exists (sketch) |
 | target of the tree view (copy of the library's types) | `TreeTarget.Ix`, `Sig`, `GTree`, `GTree.wfB` | exists (sketch), a temporary copy |
-| data for the GameTheory bridge | `EventGame.GTState`, `gtActive`, `gtAvailable`, `gtTerminal`, `gtStepDraw`, `gtStepLand`, `gtObserve` | exists (sketch) |
+| data for the GameTheory bridge | `EventGameForm.GTState`, `gtActive`, `gtAvailable`, `gtTerminal`, `gtStepDraw`, `gtStepLand`, `gtObserve` | exists (sketch) |
 | bridges to Mathlib | `Meas.toStdSimplex`, `FinDist.toStdSimplex`, `Meas.toPMF` [Bridges] | exists (sketch) |
 
 The sketch's module names are not kept in Stage 1; the layout is plan Section 7.3.
@@ -318,6 +318,8 @@ The sketch's module names are not kept in Stage 1; the layout is plan Section 7.
 | prevention capability, steerability, prevention recursion, fleet aggregates | candidates `prevCap`, `steer`, `prevRec`, `fleet…` | planned, not fixed |
 | aspiration, fulfilment, feasibility sets, reference hull | candidates `asp`, `Fulfils`, `feasible`, `feasibleAct`, `refHull` | planned, not fixed |
 | the EMPO metrics I_h, P, T, L, Q_r, the trajectory count V_h, the scale constants and exponents | none (the sketch has only `gac`) | planned |
+| criteria over a form: per-step and terminal vectors in K^d (rewards, evaluation metrics, the term c of a linear metric) | candidate `Criteria` (plan Section 5.1, principle 9) | planned, not fixed |
+| a form together with criteria | `EventGame` (reserved; the form was called so until 3 December 2026) | reserved |
 
 ## 6. Points still open
 
