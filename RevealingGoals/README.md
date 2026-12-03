@@ -43,3 +43,8 @@ audited version stays traceable.
 | Date | File | Change | Reason |
 |---|---|---|---|
 | 3 December 2026 | `README.md`, `LICENSE` (this directory) | added (`LICENSE` is the repository's licence file, verbatim) | credit and licence |
+
+The 18 Lean files and `RevealingGoals.lean` are unchanged against the source. Under this
+repository's pins (Lean and Mathlib v4.36.0) they compile as they are (`lake build RevealingGoals`,
+3 December 2026), and `lake build AuditRevealingGoals` reports 890 declarations that use no axiom
+beyond `propext`, `Classical.choice` and `Quot.sound`.
