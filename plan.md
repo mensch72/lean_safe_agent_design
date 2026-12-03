@@ -2815,6 +2815,10 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   fails for a model whose denotation is lawful, such as the eliminated model of the hierarchy trial
   as an event game form (task 2.9); a view or bridge that needs a law which well-formedness does not
   state (tasks 2.3 and 2.14).
+  Result (task 2.14, 3 December 2026): the bridge into GameTheory needs no further law. Its
+  structures ask for a transition law and a legal joint action at every state that is not terminal;
+  with the pending moves that no draw produces declared terminal, the clauses of well-formedness on
+  charged draws give every proof field (`Trial/GameTheoryBridge.lean`).
   Open (Stage 1): recall at all histories, the second strength of recall (Section 4.3), is not in
   the sketch.
   Open (Stage 2, task 2.1): the predicate that the landing probability of a target is at most its
@@ -2991,8 +2995,8 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   Open (Stage 2, trial of task 2.3): the proofs of `TreeViewWF` and `TreeViewLeaves`, which need
   the library. The design would prove them in Stage 1; the plan keeps them in task 2.3, although
   the library is in this repository since the answer to question A1.
-  Open (Stage 2, task 2.14): the data of the bridge to GameTheory have not been type-checked against
-  GameTheory.
+  Done (task 2.14, 3 December 2026): the data of the bridge type-check against GameTheory at its
+  release tag, with three changes (`Trial/GameTheoryBridge.lean`, header).
 - **L17. File format.** All framework files are ordinary Lean files, without a `module` header, and
   the framework's libraries set `allowNonModules = true` in the lakefile; files that import the
   responsibility library stay ordinary in any case (default; question D4). *Reason.* A measured
@@ -3194,6 +3198,11 @@ their configuration on each call. Test, when the requirement is added (task 2.14
 no-op `lake build` of the default target more than a few seconds slower, or the set-up from a fresh
 clone more than a few minutes slower, use the sub-package. Moving to the sub-package changes no Lean
 file.
+
+Measured (task 2.14, 3 December 2026; Lake 5.0.0): a `lake build` of the default target with nothing
+to do takes about 7.5 s without the requirement and about 7.7 s with it; the fetch of GameTheory and
+of its dependency took 19 s; the 23 modules of GameTheory that the trial bridge imports compile in
+about 30 s. The requirement therefore stays in the main package.
 
 ### 7.4 The stages in detail
 
@@ -3617,6 +3626,10 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   the trial, when a bridge theorem is planned, with a text that the user approves then (question
   B7, answered 3 December 2026). The specification of the trial is in `notes/gametheory.md`
   (Addendum 2).
+  Done (3 December 2026): `Trial/GameTheoryBridge.lean`. The compilation exists for every
+  well-formed real game form, with every proof field of GameTheory's structures proved; one
+  statement, on the law of the state, is left without proof. L3, L4 and L7 need no change; the
+  file's header lists the findings and the awkward spots.
 - 2.15 World-model updating in the sense of model revision (Section 5.7): one coarse state–action
   pair delegated to a sub-model, with its guarantee and ceiling, that is the lower and the upper
   bound over the unresolved choices, computed from the sub-model and not stored. How nested

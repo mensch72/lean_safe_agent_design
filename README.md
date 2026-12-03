@@ -16,8 +16,8 @@ of beliefs) should then serve every strand, and the strands should become combin
 finite distributions over a generic field, the finite event game form, the rank-based linear
 system with elimination, aggregation and bounds for the event cut, transfer lemmas, and bridges to
 Mathlib's `StdSimplex` and `PMF`. The interface may still change; nothing here should be cited as a
-result yet. Checkpoint 1 is approved (pull request #2) and Stage 2 has not begun. The plan
-(Version 3) puts axioms before formulas: no formula of a power metric is adopted yet.
+result yet. Checkpoint 1 is approved (pull request #2), and Stage 2 (trial definitions) has begun.
+The plan (Version 3) puts axioms before formulas: no formula of a power metric is adopted yet.
 
 ## Documents
 
@@ -72,7 +72,9 @@ lake build
 ```
 
 `lake exe cache get` downloads the prebuilt Mathlib (about 7 GB unpacked). `lake build` builds the
-main library `SafeAgents`.
+main library `SafeAgents`. Lake also fetches the library GameTheory (`elazarg/GameTheory`, pinned
+at its release tag `v4.36.0`); only the trial bridge `Trial/GameTheoryBridge.lean` imports it, and
+the default build compiles nothing of it.
 
 ## Layout
 

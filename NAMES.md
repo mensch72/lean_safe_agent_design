@@ -289,7 +289,7 @@ or, for the tree view, `Trial/CoreSketch/Views.lean`; the sketch's module in bra
 | actual goal g_h(x); weight w on states; "landing probability at most the weight" | none | planned |
 | tree view (extensive-form view) | `EventGameForm.treeView`, `unfold`, `occLabels`; statements `TreeViewWF`, `TreeViewLeaves` | exists (sketch) |
 | target of the tree view (copy of the library's types) | `TreeTarget.Ix`, `Sig`, `GTree`, `GTree.wfB` | exists (sketch), a temporary copy |
-| data for the GameTheory bridge | `EventGameForm.GTState`, `gtActive`, `gtAvailable`, `gtTerminal`, `gtStepDraw`, `gtStepLand`, `gtObserve` | exists (sketch) |
+| data for the GameTheory bridge | `EventGameForm.GTState`, `gtActive`, `gtAvailable`, `gtTerminal`, `gtStepDraw`, `gtStepLand`, `gtActionLaw`, `gtStepLaw`, `gtObserve`, `gtMenu`, `gtRank`; the compilation `toExecution`, `toSignals`, `toInformation`, `toFOSG`, `toBehavioral` (`Trial/GameTheoryBridge.lean`) | exists (trial, task 2.14), compiled against GameTheory |
 | bridges to Mathlib | `Meas.toStdSimplex`, `FinDist.toStdSimplex`, `Meas.toPMF` [Bridges] | exists (sketch) |
 
 The sketch's module names are not kept in Stage 1; the layout is plan Section 7.3.

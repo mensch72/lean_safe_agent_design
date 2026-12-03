@@ -121,7 +121,8 @@ depends on it.
   fetches GameTheory but does not compile it (tested).
 - **Answered (3 December 2026).** B, but only if requiring GameTheory does not slow builds down
   much; otherwise C. Measured when the requirement is added (task 2.14); plan Section 7.3 states the
-  threshold.
+  threshold. Measured on 3 December 2026: no slowdown beyond 0.2 s for a build with nothing to do,
+  and 19 s for the fetch; B stands.
 - **First needed.** Checkpoint 0 (decision 8 and L8 freeze).
 - **Sources.** gt-note 1, 2, 5; gt-tooling-Q1, -VQ1, -D3; gt-protocol-Q1; gt-design-Q1 (first
   half), -D4, -M2, -M5; gt-prob-D4, -D5.

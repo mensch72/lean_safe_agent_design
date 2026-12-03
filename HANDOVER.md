@@ -3,8 +3,8 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-Last update: 3 December 2026, after Checkpoint 1 (Stage 1 finished; PR #2 merged); plan Version 3,
-approved by the user; Stage 2 begins with task 2.14.
+Last update: 3 December 2026: Stage 2 has begun (plan Version 3, approved by the user); task 2.14
+is done, task 2.1 is next.
 
 ## 1. What this project is
 
@@ -46,6 +46,10 @@ cd lean_safe_agent_design
 lake exe cache get      # prebuilt Mathlib, about 7 GB, 10 to 15 minutes
 lake build              # the main library
 ```
+
+Lake also fetches GameTheory (`elazarg/GameTheory`, pinned at the tag `v4.36.0`) and its dependency
+on first use; the default build compiles nothing of them. `lake build Trial` compiles the 23 modules
+of GameTheory that the trial bridge imports (about 30 s).
 
 Unpublished background material is not in this public repository. Restore it from the private
 repository (see `literature/README.md` for what belongs where):
@@ -159,10 +163,17 @@ The paths are listed in `.gitignore`; never commit them here.
 
 ## 5. State of the work
 
-**Now.** Checkpoint 1 is approved (the user merged PR #2 on 3 December 2026), and so is plan Version
-3, with the user's answers to questions 11 to 13 of plan Section 10 (same day). Stage 2 begins with
-task 2.14. No Lean file has been added since the checkpoint except the copied library
-`RevealingGoals/` with its audit file. Commits that change Lean go through `scripts/gate.sh`.
+**Now.** Stage 2 (trial definitions; plan Section 7.4). Checkpoint 1 is approved (the user merged PR
+#2 on 3 December 2026), and so is plan Version 3, with the user's answers to questions 11 to 13 of
+plan Section 10 (same day). Commits that change Lean go through `scripts/gate.sh`.
+
+Task 2.14 (the trial bridge into GameTheory) is done: `Trial/GameTheoryBridge.lean` compiles a
+well-formed real game form into GameTheory's `FOSG.Game`, with every proof field of GameTheory's
+structures proved and one statement (the law of the state, `toFOSG_stateLaw`) left as `sorry`.
+Result for the core: L3, L4 and L7 need no change. The file's header lists the changes to the sketch
+data, the awkward spots (for the note of Checkpoint 2) and the declarations of GameTheory it uses
+(for the message to the maintainer, which question B7 postpones until a bridge theorem is planned).
+GameTheory is a Lake requirement since this task, pinned at its tag `v4.36.0`.
 
 Stage 1 (the finite core; plan Section 7.4, tasks 1.1 to 1.12) is finished up to Checkpoint 1:
 `checkpoints/CHECKPOINT-1.md` maps each task to its Lean declarations, records the claims audit
@@ -176,8 +187,7 @@ unless the user objects; B4 is reformulated and left to the axiomatics (above).
 
 Left for later stages by the plan: the parts of the trajectory-power note's Propositions 18 and 20
 that need the discounted hitting function (Stage 3); the set-valued instance (task 2.8); checkers
-for `PerfectRecall`, `TreeShaped`, `InstantSubmoves`, `WaypointBeforeEnd`; the GameTheory bridge
-data (task 2.14).
+for `PerfectRecall`, `TreeShaped`, `InstantSubmoves`, `WaypointBeforeEnd`.
 
 Lean 4.36 / Mathlib notes from Stage 1: `if_pos`/`if_neg` are deprecated (use
 `simp only [h, ↓reduceIte]`); `push_neg` is deprecated (use
@@ -211,11 +221,10 @@ outputs (`agent-logs/`, inventory in `agent-logs/INVENTORY.md`).
 
 The notes (`notes/*.md`) are public since the answer to question A4 (3 December 2026).
 
-Next: Stage 2 (trial definitions and design counterexamples; plan Section 7.4) in the order the plan
-gives: task 2.14 (the trial bridge into GameTheory; its specification is Addendum 2 of
-`notes/gametheory.md`; question B7 is answered: no contact with the maintainer before the trial),
-then task 2.1 (the power strand's statements), each as a step under the protocol of plan Section
-8.7. Open axiomatics items are listed in `notes/power-axiomatics.md`.
+Next: task 2.1 (the power strand's statements, in `Trial/Power/`), part by part, each part a step
+under the protocol of plan Section 8.7: first the specification of part (a) in
+`notes/power-axiomatics.md`, then its file. Then the other trials of Stage 2, and task 2.18 last.
+Open axiomatics items are listed in `notes/power-axiomatics.md`.
 
 ## 6. Where intermediate results are
 

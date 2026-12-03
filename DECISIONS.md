@@ -417,8 +417,8 @@ should implement first, in this order:
    under non-negativity.
 4. (Done in Stage 1, task 1.12.) A function that lists the reachable states in an order the table
    accepts, with a proof that its output passes `closedB`.
-5. The GameTheory bridge data type-checked against GameTheory (moved to task 2.14 by the answer
-   to question A2).
+5. (Done in Stage 2, task 2.14: `Trial/GameTheoryBridge.lean`.) The GameTheory bridge data
+   type-checked against GameTheory (moved to task 2.14 by the answer to question A2).
 
 Stage 2 should test hardest:
 1. The hierarchy trial of L1: lumping and elimination in two orders on a model with at least 30

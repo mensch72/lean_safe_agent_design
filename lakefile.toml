@@ -10,6 +10,15 @@ autoImplicit = false
 relaxedAutoImplicit = false
 maxSynthPendingDepth = 3
 
+# GameTheory (elazarg/GameTheory, Apache License 2.0) at its release tag for Lean v4.36.0
+# (commit c20fa93c). Only the trial bridge `Trial/GameTheoryBridge.lean` imports it (plan task
+# 2.14; question A2), so the default build compiles nothing of it. It stands before Mathlib, so
+# that Mathlib's pins of the shared dependencies prevail.
+[[require]]
+name = "GameTheory"
+git = "https://github.com/elazarg/GameTheory"
+rev = "v4.36.0"
+
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"

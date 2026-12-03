@@ -1,7 +1,7 @@
 import SafeAgents.Examples.Toy
 
 /-!
-# Type-level sketches: the tree view and the GameTheory bridge
+# Type-level sketches: the tree view
 
 ## The tree view (F11, C3, C4, C7, C15, C16)
 
@@ -30,9 +30,8 @@ evaluation of the checker, the second as a proposition (`Toy.toy_treeView_leaves
 
 ## The GameTheory bridge (F12)
 
-See the end of the file: the data that a bridge into `GameTheory.Protocol.ExecutionProtocol` and
-`InformationModel` maps, as definitions over the core; the bridge theorems themselves are for
-real scalars and need `PMF`, outside the core.
+The data of the bridge into GameTheory, which stood at the end of this file until Stage 2, are in
+`Trial/GameTheoryBridge.lean` (plan task 2.14), where they are compiled against GameTheory's types.
 -/
 
 namespace SafeAgents
@@ -314,68 +313,5 @@ theorem EventGameForm.hullStaged_local (G : EventGameForm S X Rate K) (free : S.
       (fun x' => {cm ⟨x, e, y, a, x'⟩} + v' x') fun x' hx' => by rw [h x' hx']
 
 end Hull
-
-/-! ### The data a GameTheory bridge maps (F12)
-
-Target: `GameTheory.Protocol.ExecutionProtocol ι` (`Protocol/Execution.lean`: `State`, `Action :
-ι → Type`, `init`, `active : State → ι → Prop`, `available : State → (i : ι) → Set (Action i)`,
-`terminal`, `step : State → legal joint action → PMF State`, `progress`) and
-`InformationModel` (`Protocol/Information.lean`: observations per agent, `menu`, `menu_adequate`).
-
-The bridge is rooted (C4), for `K = ℝ`, and outside the core.  The definitions below are the
-core-side data; each is computable and needs no cast. -/
-
-namespace EventGameForm
-
-variable {S : GameSig} {X Rate K : Type} (G : EventGameForm S X Rate K)
-
-/-- protocol states: a state `x` before the draw, or a pending move `(x, e, y)` after it -/
-abbrev GTState (S : GameSig) (X : Type) : Type := X ⊕ (X × S.E × X)
-
-/-- `active`: at a pending move its owner is active if it is a player or the ambiguity agent;
-before a draw and at chance moves nobody is active (a chance state of the protocol) -/
-def gtActive : GTState S X → S.M → Prop
-  | .inl _, _ => False
-  | .inr (_, e, _), i => i = S.owner e ∧ S.kind i ≠ Kind.chance
-
-/-- `available`: the menu, as a set, for the owner; the action type is `fun _ => S.A` -/
-def gtAvailable : GTState S X → S.M → Set S.A
-  | .inl _, _ => ∅
-  | .inr (_, e, y), i => {a | i = S.owner e ∧ a ∈ G.menuAt e y}
-
-/-- `terminal` -/
-def gtTerminal : GTState S X → Prop
-  | .inl x => G.isTerminal x = true
-  | .inr _ => False
-
-/-- `step` before the draw: the undiscounted pre-event kernel, landing on pending moves -/
-def gtStepDraw (x : X) : FinDist K (GTState S X) :=
-  (G.pre x).map fun p => .inr (x, p.1, p.2)
-
-/-- `step` at a pending move with action `a`: the landing kernel -/
-def gtStepLand (e : S.E) (y : X) (a : S.A) : FinDist K (GTState S X) :=
-  (G.land e y a).map .inl
-
-/-- the observation of agent `i` in a protocol state (for `InformationModel`): its information
-state, together with the event type when `i` is the owner of a pending move, so that the
-observation fixes the menu (`menu_adequate` holds by construction, C1) -/
-def gtObserve (i : S.M) : GTState S X → S.B × Option S.E
-  | .inl x => (G.info i x, none)
-  | .inr (_, e, y) => (G.info i y, if S.owner e = i then some e else none)
-
-/-
-Bridge theorems (real scalars, not stated here because `PMF` and GameTheory are not imported):
-
-* B1 is compiled in `Design/Bridges.lean`: `Meas.toStdSimplex`, `FinDist.toStdSimplex`
-  (any ordered semiring) and `Meas.toPMF` (weights in `ℝ≥0`); the link to
-  `GameTheory.Math.Probability.PMF.ofSimplex` is not written.
-* B2 `toExecution G x₀ : ExecutionProtocol S.M` from the data above; `progress` from `WF`
-  (`menu_ok`, `land_prob`, `pre_mass`); well-founded play from `RankLaw` with the rank
-  `2 * rank x` before a draw and `2 * rank x − 1` at a pending move of source `x`.
-* B3 the `PMF` of `pathLawFrom` equals the run of the protocol under the chooser of the profile.
-* Discounted metrics have no `PMF` image; they are bridged through per-step weights `disc`.
--/
-
-end EventGameForm
 
 end SafeAgents

@@ -1013,6 +1013,17 @@ while the bridge needs the protocol with its movers open.
 they belong to the library `Bridges/GameTheory` of a later stage. Discounting: GameTheory's types
 carry none, so the bridge is at rate 0 only.
 
+**Result (3 December 2026).** Delivered as specified, in `Trial/GameTheoryBridge.lean`, and further
+than specified in one respect: every proof field of GameTheory's structures (`step` as a `PMF`,
+`progress`, `menu_adequate`) and the statements S1 and S2 are proved; S3 is a statement without
+proof. The expected changes of the table were the ones needed, and the second clause of `terminal`
+settles the point about L7: no law on uncharged arguments and no subtype of states is needed. One
+point was not foreseen: a policy of GameTheory needs a non-empty menu at every information state,
+while the menu of a label of the framework may be empty, so the compiled menu says "do not move"
+there. Measured: 0.2 s more for a default build with nothing to do; 19 s for the fetch; about 30 s
+to compile the 23 modules of GameTheory that the file imports. For the later message to the
+maintainer, the file's header lists the declarations of GameTheory it uses.
+
 ## Appendix A. Corrections to `plan.md` that follow from this note
 
 Identifiers refer to the discrepancy tables of the five reports; "partly" marks rows that their
