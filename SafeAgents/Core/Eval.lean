@@ -81,6 +81,23 @@ theorem tableValue_eq {rank : X → ℕ} {F : X → (X → β) → β} (bot : X 
     tableValue F bot xs x = rankFix rank F bot x :=
   (tableValue_eq_rankRec bot xs h x hx _ (Nat.lt_succ_self _)).symm
 
+/-- **the defining equation on a closed list**: where `F` reads below along the list, the
+recursion on the rank satisfies its equation at every listed state, without a rank law on the
+other states -/
+theorem rankFix_eq_of_readsBelow {rank : X → ℕ} {F : X → (X → β) → β} (bot : X → β) :
+    ∀ xs, ReadsBelow rank F xs → ∀ x ∈ xs, rankFix rank F bot x = F x (rankFix rank F bot) := by
+  intro xs
+  induction xs with
+  | nil => intro _ x hx; simp at hx
+  | cons a xs ih =>
+    intro hcl x hx
+    by_cases hxa : x = a
+    · subst hxa
+      show F x (rankRec F bot (rank x)) = _
+      exact hcl.1 _ _ fun y hy hlt =>
+        (tableValue_eq_rankRec bot xs hcl.2 y hy _ hlt).trans (tableValue_eq bot xs hcl.2 y hy)
+    · exact ih hcl.2 x (by simpa [hxa] using hx)
+
 end Table
 
 /-! ### Linear systems given by list kernels -/

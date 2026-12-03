@@ -653,6 +653,142 @@ theorem pathLawFrom_isProb [PartialOrder K] [IsOrderedRing K] (hG : G.WF) (π : 
     (hπ : π.Legal) (x : X) : Meas.IsProb (G.pathLawFrom π x).toFinsupp :=
   (G.pathLaw_isProb hG π hπ _ x).toFinsupp
 
+/-! #### The path law lists exactly the complete histories -/
+
+theorem endState_cons (x : X) (m : Move S X) (h : List (Move S X)) :
+    endState x (m :: h) = endState m.dst h := by
+  cases h with
+  | nil => simp [endState]
+  | cons m' t => simp [endState, List.getLast?_cons]
+
+/-- along a history the rank drops by at least the number of moves -/
+theorem rank_endState_add_length (hG : G.RankLaw) :
+    ∀ (h : List (Move S X)) (x : X), G.IsHistory x h → G.rank (endState x h) + h.length ≤ G.rank x
+  | [], x, _ => by simp [endState]
+  | m :: t, x, ⟨hs, hm, ht⟩ => by
+    have h1 := rank_endState_add_length hG t m.dst ht
+    have h2 := hG m hm
+    rw [endState_cons, List.length_cons, ← hs]
+    omega
+
+/-- a move charged by the law of one move is a move of the game form from `x`, and its action is
+charged by the profile -/
+theorem moveLaw_charges {π : Profile S K} (hπ : π.OnMenu) {x : X} {m : Move S X}
+    (h : (G.moveLaw π x).Charges m) :
+    m.src = x ∧ G.IsMove m ∧ (π m.e (G.infoAt m.e m.y)).Charges m.a := by
+  obtain ⟨p, hp, h1⟩ := FinDist.Charges.of_bind h
+  obtain ⟨a, ha, h2⟩ := FinDist.Charges.of_bind h1
+  obtain ⟨x', hx', rfl⟩ := FinDist.charges_map_iff.1 h2
+  exact ⟨rfl, ⟨hp, hπ _ _ a ha, hx'⟩, ha⟩
+
+theorem moveLaw_charges_of [NoZeroDivisors K] {π : Profile S K} {m : Move S X} (hm : G.IsMove m)
+    (ha : (π m.e (G.infoAt m.e m.y)).Charges m.a) : (G.moveLaw π m.src).Charges m := by
+  obtain ⟨src, e, y, a, dst⟩ := m
+  obtain ⟨hpre, -, hland⟩ := hm
+  exact FinDist.charges_bind hpre (FinDist.charges_bind ha (FinDist.charges_map_iff.2 ⟨dst, hland, rfl⟩))
+
+/-- soundness with fuel: a charged entry of the path law is a history, which ends at a terminal
+state or uses all the fuel, and whose actions the profile charges -/
+theorem pathLaw_sound {π : Profile S K} (hπ : π.OnMenu) :
+    ∀ n x h, (G.pathLaw π n x).Charges h →
+      G.IsHistory x h ∧ (G.isTerminal (endState x h) = true ∨ h.length = n) ∧
+        ∀ m ∈ h, (π m.e (G.infoAt m.e m.y)).Charges m.a := by
+  intro n
+  induction n with
+  | zero =>
+    intro x h hc
+    obtain rfl := FinDist.Charges.of_pure hc
+    simp [IsHistory]
+  | succ n ih =>
+    intro x h hc
+    unfold pathLaw at hc
+    split_ifs at hc with ht
+    · obtain rfl := FinDist.Charges.of_pure hc
+      simp [IsHistory, endState, ht]
+    · obtain ⟨m, hm, h1⟩ := FinDist.Charges.of_bind hc
+      obtain ⟨t, ht', rfl⟩ := FinDist.charges_map_iff.1 h1
+      obtain ⟨hs, hmv, ha⟩ := G.moveLaw_charges hπ hm
+      obtain ⟨hh, hend, hact⟩ := ih m.dst t ht'
+      refine ⟨⟨hs, hmv, hh⟩, ?_, ?_⟩
+      · rw [endState_cons, List.length_cons]
+        exact hend.imp id (by omega)
+      · intro m' hm'
+        rcases List.mem_cons.1 hm' with rfl | hm'
+        · exact ha
+        · exact hact m' hm'
+
+/-- completeness with fuel: a history that ends at a terminal state, fits the fuel and whose
+actions the profile charges is charged by the path law -/
+theorem pathLaw_charges_of [NoZeroDivisors K] [Nontrivial K] (π : Profile S K) :
+    ∀ n x h, G.IsHistory x h → G.isTerminal (endState x h) = true → h.length ≤ n →
+      (∀ m ∈ h, (π m.e (G.infoAt m.e m.y)).Charges m.a) → (G.pathLaw π n x).Charges h := by
+  intro n
+  induction n with
+  | zero =>
+    intro x h _ _ hl _
+    obtain rfl := List.length_eq_zero_iff.1 (Nat.le_zero.1 hl)
+    exact FinDist.charges_pure _
+  | succ n ih =>
+    intro x h hh hend hl hact
+    cases h with
+    | nil =>
+      have ht : G.isTerminal x = true := by simpa [endState] using hend
+      unfold pathLaw
+      simp only [ht, ↓reduceIte]
+      exact FinDist.charges_pure _
+    | cons m t =>
+      obtain ⟨hs, hmv, ht⟩ := hh
+      have hnt : G.isTerminal x = false := by
+        obtain ⟨w, hw, -⟩ := hmv.1
+        rw [← hs]
+        unfold isTerminal
+        exact List.isEmpty_eq_false_iff_exists_mem.2 ⟨_, hw⟩
+      unfold pathLaw
+      simp only [hnt, Bool.false_eq_true, ↓reduceIte]
+      refine FinDist.charges_bind (a := m) (hs ▸ G.moveLaw_charges_of hmv (hact m List.mem_cons_self))
+        (FinDist.charges_map_iff.2 ⟨t, ih m.dst t ht ?_ ?_ ?_, rfl⟩)
+      · rwa [endState_cons] at hend
+      · simp only [List.length_cons] at hl; omega
+      · exact fun m' hm' => hact m' (List.mem_cons_of_mem _ hm')
+
+/-- a non-terminal state of a well-formed game form has a move, under a legal profile -/
+theorem exists_move [PartialOrder K] [IsOrderedRing K] [Nontrivial K] (hG : G.WF)
+    {π : Profile S K} (hπ : π.Legal) {x : X} (ht : G.isTerminal x = false) :
+    ∃ m, G.IsMove m ∧ m.src = x := by
+  have : ∃ q ∈ (G.moveLaw π x).entries, q.2 ≠ 0 := by
+    by_contra hc
+    simp only [not_exists, not_and, ne_eq, not_not] at hc
+    have h0 : (G.moveLaw π x).mass = 0 := List.sum_eq_zero fun w hw => by
+      obtain ⟨q, hq, rfl⟩ := List.mem_map.1 hw
+      exact hc q hq
+    rw [(G.moveLaw_isProb hG hπ ht).2] at h0
+    exact one_ne_zero h0
+  obtain ⟨q, hq, hw⟩ := this
+  obtain ⟨hs, hm, -⟩ := G.moveLaw_charges hπ.onMenu ⟨q.2, hq, hw⟩
+  exact ⟨q.1, hm, hs⟩
+
+/-- **The path law lists exactly the complete histories**: those that end at a terminal state
+and whose actions the profile charges. -/
+theorem charges_pathLawFrom_iff [PartialOrder K] [IsOrderedRing K] [NoZeroDivisors K]
+    [Nontrivial K] (hG : G.WF) {π : Profile S K} (hπ : π.Legal) (x : X) (h : List (Move S X)) :
+    (G.pathLawFrom π x).Charges h ↔ G.IsHistory x h ∧ G.isTerminal (endState x h) = true ∧
+      ∀ m ∈ h, (π m.e (G.infoAt m.e m.y)).Charges m.a := by
+  constructor
+  · intro hc
+    obtain ⟨hh, hend, hact⟩ := G.pathLaw_sound hπ.onMenu _ x h hc
+    refine ⟨hh, hend.elim id fun hl => ?_, hact⟩
+    have hr := G.rank_endState_add_length hG.rank_lt h x hh
+    cases hte : G.isTerminal (endState x h) with
+    | true => rfl
+    | false =>
+      exfalso
+      obtain ⟨m, hm, hs⟩ := G.exists_move hG hπ hte
+      have := hG.rank_lt m hm
+      rw [hs] at this
+      omega
+  · rintro ⟨hh, hend, hact⟩
+    exact G.pathLaw_charges_of π _ x h hh hend (G.isHistory_length_le hG.rank_lt h x hh) hact
+
 /-- the mass of the histories that extend `h`: the probability of reaching the node `h` of the
 unfolding from `x₀` (C27) -/
 def prefixMass [DecidableEq X] (π : Profile S K) (x₀ : X) (h : List (Move S X)) : K :=
@@ -812,6 +948,14 @@ theorem Staged.table_eq [Zero K] [DecidableEq K] [DecidableEq X]
     (h : G.closedB xs = true) (x : X) (hx : x ∈ xs) :
     tableValue T.step bot xs x = T.value bot x :=
   tableValue_eq bot xs (Staged.readsBelow hT xs h) x hx
+
+/-- the defining equation of a local staged recursion at every state of a list that passes the
+check of the table; no rank law is assumed -/
+theorem Staged.value_eq_of_closedB [Zero K] [DecidableEq K] [DecidableEq X]
+    {G : EventGameForm S X Rate K} {β γ δ : Type} {T : Staged G β γ δ} (hT : T.Local)
+    (bot : X → β) (xs : List X) (h : G.closedB xs = true) (x : X) (hx : x ∈ xs) :
+    T.value bot x = T.step x (T.value bot) :=
+  rankFix_eq_of_readsBelow bot xs (Staged.readsBelow hT xs h) x hx
 
 /-! ### The reachable states, listed for the table (task 1.12) -/
 

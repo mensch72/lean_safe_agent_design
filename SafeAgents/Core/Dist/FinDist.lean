@@ -334,6 +334,42 @@ theorem mem_entries_reweight [Mul K] {g : α → K} {d : FinDist K α} {q : α �
   · rintro ⟨p, hp, rfl⟩; exact ⟨p, hp, rfl⟩
   · rintro ⟨p, hp, rfl⟩; exact ⟨p, hp, rfl⟩
 
+/-- a point charged by a composition is charged by a continuation at a charged point -/
+theorem Charges.of_bind [MulZeroClass K] {d : FinDist K α} {f : α → FinDist K β} {b : β}
+    (h : (d.bind f).Charges b) : ∃ a, d.Charges a ∧ (f a).Charges b := by
+  obtain ⟨w, hw, hne⟩ := h
+  obtain ⟨p, hp, r, hr, hq⟩ := mem_entries_bind.1 hw
+  simp only [Prod.mk.injEq] at hq
+  obtain ⟨rfl, rfl⟩ := hq
+  exact ⟨p.1, ⟨p.2, hp, left_ne_zero_of_mul hne⟩, ⟨r.2, hr, right_ne_zero_of_mul hne⟩⟩
+
+/-- without zero divisors, charged points compose -/
+theorem charges_bind [MulZeroClass K] [NoZeroDivisors K] {d : FinDist K α} {f : α → FinDist K β}
+    {a : α} {b : β} (ha : d.Charges a) (hb : (f a).Charges b) : (d.bind f).Charges b := by
+  obtain ⟨w, hw, hw0⟩ := ha
+  obtain ⟨v, hv, hv0⟩ := hb
+  exact ⟨w * v, mem_entries_bind.2 ⟨(a, w), hw, (b, v), hv, rfl⟩, mul_ne_zero hw0 hv0⟩
+
+theorem charges_map_iff [Zero K] {g : α → β} {d : FinDist K α} {b : β} :
+    (d.map g).Charges b ↔ ∃ a, d.Charges a ∧ g a = b := by
+  constructor
+  · rintro ⟨w, hw, hne⟩
+    obtain ⟨p, hp, hq⟩ := mem_entries_map.1 hw
+    simp only [Prod.mk.injEq] at hq
+    obtain ⟨rfl, rfl⟩ := hq
+    exact ⟨p.1, ⟨p.2, hp, hne⟩, rfl⟩
+  · rintro ⟨a, ⟨w, hw, hne⟩, rfl⟩
+    exact ⟨w, mem_entries_map.2 ⟨(a, w), hw, rfl⟩, hne⟩
+
+theorem Charges.of_pure [Zero K] [One K] {a b : α} (h : (pure a : FinDist K α).Charges b) :
+    b = a := by
+  obtain ⟨w, hw, -⟩ := h
+  simp only [pure, List.mem_singleton, Prod.mk.injEq] at hw
+  exact hw.1
+
+theorem charges_pure [Zero K] [One K] [NeZero (1 : K)] (a : α) : (pure a : FinDist K α).Charges a :=
+  ⟨1, List.mem_singleton.2 rfl, one_ne_zero⟩
+
 /-- a point charged after reweighting was charged before -/
 theorem charges_reweight [MulZeroClass K] {g : α → K} {d : FinDist K α} {a : α}
     (h : (d.reweight g).Charges a) : d.Charges a := by
