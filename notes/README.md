@@ -12,7 +12,6 @@ reader checked against the sources.
 | `gametheory.md` | the external library GameTheory: what it formalises, how to connect to it (plan task 0.2) |
 | `responsibility_theory.md` | the existing responsibility library: inventory, way of reuse, the tree view (plan task 0.3) |
 
-**These files are not in the public repository yet.** They describe material that is not public,
-so they are kept in the project's private storage until the user has decided what may be
-published (question A4 in `questions.md`). `.gitignore` lists them. A new session restores them
-from the private repository (see `HANDOVER.md`, Section 3).
+The user allowed their publication on 3 December 2026 (question A4 in `questions.md`). Passages
+that described the state of a paper were reworded first. The notes cite reports of Stage 0 that
+are kept in private storage; the citations are kept as provenance.

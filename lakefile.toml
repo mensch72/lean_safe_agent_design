@@ -15,7 +15,7 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.36.0"
 
-# The framework's files are ordinary Lean files, not `module` files (see DECISIONS.md, L8):
+# The framework's files are ordinary Lean files, not `module` files (plan Section 6.2, L17):
 # `allowNonModules` silences Lake's notice that Mathlib is designed for the module system.
 [[lean_lib]]
 name = "SafeAgents"
@@ -26,4 +26,29 @@ allowNonModules = true
 [[lean_lib]]
 name = "Trial"
 globs = ["Trial.+"]
+allowNonModules = true
+
+# Semantic axiom audit (plan Section 9.1, task 0.6): outside the default build.
+# `lake build Audit` fails if a declaration of `SafeAgents` depends on an axiom other than
+# `propext`, `Classical.choice` and `Quot.sound`.
+[[lean_lib]]
+name = "Audit"
+# `Audit.Responsibility` is left out, since it compiles the whole responsibility library: it is the
+# library `AuditResponsibility` below.
+globs = ["Audit.Axioms", "Audit.Sketch"]
+allowNonModules = true
+
+# The responsibility library of Heitzig & Hiller, migrated unchanged (same paths, same lines, same
+# names) from `mensch72/responsibility_theory` at commit 3b9918d; that repository is frozen and
+# this copy is the live one (plan Section 8.6). Its own options are kept: implicit single-letter
+# variables are allowed there (`autoImplicit` true, `relaxedAutoImplicit` false).
+[[lean_lib]]
+name = "Responsibility"
+allowNonModules = true
+leanOptions = { autoImplicit = true }
+
+# Axiom audit of the responsibility library: `lake build AuditResponsibility` (builds the library).
+[[lean_lib]]
+name = "AuditResponsibility"
+roots = ["Audit.Responsibility"]
 allowNonModules = true

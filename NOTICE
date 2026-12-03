@@ -1,0 +1,9 @@
+SafeAgents
+
+This repository contains, in `Responsibility/` and `Responsibility.lean`, the Lean formalisation of
+the responsibility functions of Heitzig and Hiller ("Degrees of individual and groupwise backward
+and forward responsibility in extensive-form games with ambiguity"), their axioms, further axioms
+and measures, and the verdicts of which measure satisfies which axiom. These files were copied
+unchanged on 3 December 2026 from the author's repository `responsibility_theory`, commit
+3b9918dadc699c502fb596ac54f46eaeff763f7d, where they were licensed under the same Apache License,
+Version 2.0. From that date on, this repository holds the maintained copy.
