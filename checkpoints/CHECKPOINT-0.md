@@ -13,7 +13,7 @@ stops here until the user has answered the questions of Section 2.
 | Register of discrepancies, list of questions, overview of the materials | yes (122 entries; 83 questions in classes A to E); held back as above |
 | The plan is corrected from the register | `plan.md` Version 2; Section 1.5 lists the kinds of changes and the markers |
 | L1 to L8 and the new items of Section 6.2 recorded with reasons and refutation tests | L1 to L17 in plan Section 6.2; long form in `DECISIONS.md`; compiled sketch in `Trial/CoreSketch/` |
-| The user has answered A1 to A4, approved the version plan, decided the proposed amendments | open: Section 2 |
+| The user has answered A1 to A4, approved the version plan, decided the proposed amendments | partly: A1 and A2 answered; Section 2 |
 
 Checks run at this checkpoint: the axiom audit (`lake build Audit`: 1,108 declarations of the
 sketch, only `propext`, `Classical.choice`, `Quot.sound`), the textual audit
@@ -29,15 +29,16 @@ question are in the list of questions (held back, see question A4); the plan cit
 
 ### 2.1 Class A (needed now)
 
-- **A1. How the framework obtains the responsibility library, and from when.** The library is
-  not public; Lake can build only what every reader can clone. Default: no file of this
-  repository imports the library until the user names the carrier (the first import is the trial
-  of task 2.3, Stage 2); then a Lake dependency on a separate export of its Lean sources at a
-  fixed commit, or a read-only copy as a second library outside the default build.
-- **A2. Reading of decision 8.** Default: GameTheory is required by the package and imported only
-  by a separate bridge library outside the default build; the bridge holds for real scalars,
-  discount rate 0, a fixed start state and resolved ambiguity. The trial bridge comes at the start
-  of Stage 2 (task 2.14), the bridge theorems in Stages 3 and 4.
+- **A1. How the framework obtains the responsibility library, and from when.** Answered
+  (3 December 2026): the library's Lean sources are copied unchanged into this repository as the
+  Lake library `Responsibility`, outside the default build, and this copy is the live one; the
+  original repository is frozen and no longer touched (plan Section 8.6, `NOTICE`).
+- **A2. Reading of decision 8.** Answered (3 December 2026): GameTheory is required by the package
+  and imported only by a separate bridge library outside the default build, unless that slows
+  builds down much; then the bridge moves into a sub-package with its own lakefile (test at task
+  2.14, plan Section 7.3). The bridge holds for real scalars, discount rate 0, a fixed start state
+  and resolved ambiguity. The trial bridge comes at the start of Stage 2 (task 2.14), the bridge
+  theorems in Stages 3 and 4.
 - **A3. Version plan.** Default: Lean and Mathlib `v4.36.0` throughout; no change in the
   responsibility library's repository now (every module it imports compiles unchanged under
   `v4.36.0`; about 430 uses of deprecated names must be replaced before a later release removes
@@ -89,7 +90,7 @@ encoded by a chance move that draws the goal profile.
   states, the rank law and transfer lemmas of `seqCap`, `gacMinOver`, `gacMaxOver`, theorems for
   the `PMF` bridge, checkers for four named predicates.
 - The tree view is compiled against a structural copy of the responsibility library's tree type;
-  its proofs wait for question A1.
+  its proofs come with the trial of task 2.3, now that the library is in this repository.
 - `autoImplicit = false` is set for the whole package, not only for the library `SafeAgents`
   (task 0.6); kept, since it suits every library of the package.
 - The declaration browser exists as a tool (`tools/browser/`); its page is generated once the core

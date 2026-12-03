@@ -18,7 +18,7 @@ decisions is Section 6 of the plan and, from Checkpoint 0 on, `DECISIONS.md`.
 |---|---|---|---|
 | `mensch72/lean_safe_agent_design` | public | this repository: the framework | push |
 | `mensch72/-claude-sandbox` | private | private storage across sessions: unpublished literature, agents' raw reports | push |
-| `mensch72/responsibility_theory` | private | the existing responsibility library (Lean `v4.35.0-rc3`), to be reused | read |
+| `mensch72/responsibility_theory` | private | the original of the responsibility library; frozen at `3b9918d` since 3 December 2026, its Lean sources now live here as `Responsibility/` | none (do not touch) |
 | `elazarg/GameTheory` | public | external game-theory library (Lean `v4.36.0`), to stay compatible with | read (anonymous clone) |
 | `mensch72/chatlog` | — | passive chat log, written by a hook; ignore it | none |
 
@@ -117,6 +117,7 @@ The agents' prompts and paths refer to `/home/user/stage0/`, hence the link.
 
 ## 7. Rules that are easy to forget
 
-- Never edit `responsibility_theory` from this project (plan Section 8.6).
+- Never touch `responsibility_theory`; the live copy of the library is `Responsibility/` here
+  (plan Section 8.6). Build it with `lake build Responsibility`, one Lean process at a time.
 - One Lean build at a time; memory is 15 GB (plan Section 8.2).
 - No model identifiers in repository files; British spelling; brief and precise text.

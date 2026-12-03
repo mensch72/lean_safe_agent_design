@@ -377,9 +377,10 @@ should implement first, in this order:
 1. The files as `Core/Dist` (reference and data layer), `Core/Linear`, `Core/Eval`, `Core/Fin`
    (game form, profiles, path law, staged recursion), `Metrics/` (goal labels, first metrics),
    unchanged in content; views and bridges above the core.
-2. The responsibility library as a Lake dependency, the tree view against its real types, then
-   `TreeViewWF`, `TreeViewLeaves`, `PrefixWeightAgrees`. Under the default of question A1 this
-   moves to the trial of task 2.3 (Stage 2), except `PrefixWeightAgrees`, which needs no import.
+2. The tree view against the responsibility library's real types (since the answer to question A1
+   the library is the Lake library `Responsibility` of this repository), then `TreeViewWF`,
+   `TreeViewLeaves`, `PrefixWeightAgrees`. The plan keeps this in the trial of task 2.3 (Stage 2),
+   except `PrefixWeightAgrees`, which needs no import.
 3. The lemmas deferred here, all on the reference layer: sub-probability of the closed kernel at a
    rate (tools compiled: `Meas.IsSubProb.bind`, `FinDist.IsProb.toFinsupp`), the kernel-level
    deviation lemma, non-negativity of `linSolve`, monotonicity in the kernel, transitivity for
