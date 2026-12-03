@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-Last update: 2 December 2026, during Stage 0.
+Last update: 3 December 2026, during Stage 0.
 
 ## 1. What this project is
 
@@ -72,43 +72,63 @@ The paths are listed in `.gitignore`; never commit them here.
 ## 5. State of the work
 
 Stage 0 (set-up and representation choices; plan Section 7.4) is in progress.
+Last update of this section: 3 December 2026, 01:00 UTC.
 
 Done:
 
-- Repository initialised; `plan.md`; `literature/` sorted, with public items pushed here and
-  unpublished ones in the private repository.
+- Repository initialised; `plan.md`; `LICENSE`; `literature/` sorted, with public items pushed
+  here and unpublished ones in the private repository.
 - Lean project skeleton: `lean-toolchain` (`v4.36.0`), `lakefile.toml` (Mathlib `v4.36.0`),
-  `SafeAgents.lean`, `SafeAgents/Basic.lean` (placeholder). `lake build` and single-file checks
-  (`lake env lean <file>`) work.
-- Versions found: GameTheory is on Lean `v4.36.0` / Mathlib `v4.36.0`, the current stable
-  release; `responsibility_theory` is on `v4.35.0-rc3`.
+  `SafeAgents.lean`, `SafeAgents/Basic.lean` (placeholder), a `Trial` library outside the default
+  build. `lake build` and single-file checks work.
+- Tooling: `scripts/check.sh` (single-file check), `scripts/audit.sh` (no `sorry` or added axioms
+  in the main build), `tools/browser/` (declaration dump and static browser page),
+  `scripts/check_cites.py` (citations of Lean declarations in documents; has a self-test).
+- Versions: GameTheory is on Lean `v4.36.0` / Mathlib `v4.36.0`, the current stable release;
+  `responsibility_theory` is on `v4.35.0-rc3`.
+- Trial upgrade (in a scratch copy; the real repository was not touched): all 342 modules of
+  `responsibility_theory` build with Lean and Mathlib `v4.36.0` with no change to the library.
+  Some of its modules need up to 13 GB of memory and must be built alone.
+- Lean's module system (tested): a file with a `module` header cannot import an ordinary file; an
+  ordinary file can import both. `responsibility_theory` consists of ordinary files, so framework
+  files that import it must be ordinary files.
+- Sixteen reports on GameTheory, `responsibility_theory` and all background materials, each
+  checked by a second agent against the sources (private repository, `stage0/reports/`), and the
+  draft notes on the two libraries (`stage0/drafts/`).
 
-Running (results arrive as files; see below):
+Running at the time of writing (results arrive as files in the scratch folder, see Section 6):
 
-- Parallel reading of GameTheory, `responsibility_theory` and all background materials, each
-  report checked by a second agent, then three draft notes.
-- A trial, in a scratch copy, of building `responsibility_theory` with Lean and Mathlib `v4.36.0`
-  (to estimate the adaptation; the real repository is not touched).
+- A design competition for the Lean representation of the finite core (choices L1 to L7): three
+  compiled proposals, three judges, one synthesis, one check. Brief: `stage0/design-brief.md`;
+  output: `stage0/design/final/` (`DESIGN.md` and Lean files).
+- A merge of the sixteen reports into a discrepancy register (plan against sources), a draft of
+  `NAMES.md`, a note on the proposed normalisation of the EMPO scales, a classified list of
+  questions for the user, and the overview note on how the materials fit together.
 
 Next:
 
-- From the verified reports: `notes/gametheory.md`, `notes/responsibility_theory.md`,
-  `notes/materials.md` (how the materials fit together, with the discrepancies found).
-- Fix the representation choices L1 to L8 with reasons; revise the Lean sketch of Appendix A.
-- Tooling (single-file check script, `Trial/` folder outside the main build), `README.md`,
-  `DECISIONS.md`, `NAMES.md`; update `plan.md`.
-- `checkpoints/CHECKPOINT-0.md`, then ask the user for approval and open a pull request.
+- Review the final design; put the compiled sketch into `Trial/`; record L1 to L8 in
+  `DECISIONS.md`.
+- Final notes in `notes/`: `gametheory.md`, `responsibility_theory.md`, `materials.md` with its
+  annexes; `NAMES.md`; `README.md`.
+- Correct `plan.md` from the discrepancy register (many entries; the plan is a living document).
+- `checkpoints/CHECKPOINT-0.md`; ask the user for approval; open a pull request.
 
-Open issue to raise at Checkpoint 0: `responsibility_theory` is private and this repository is
-public, so a plain Lake dependency on it cannot be built by outsiders.
+Open issues to raise at Checkpoint 0:
+
+- `responsibility_theory` is private and this repository is public, so a plain Lake dependency on
+  it cannot be built by outsiders. Options are in the draft note on that library (Section 5).
+- Questions that only the user can answer (the classified list is being prepared).
 
 ## 6. Where intermediate results are
 
 - Scratch folder of the current session (lost when the container is reclaimed):
   `/home/user/stage0/` with `reports/` (one verified report per source), `drafts/` (draft notes),
-  `rt36/` (scratch copy of the responsibility library for the upgrade trial).
-- Copies of the reports and drafts are pushed to the private repository under
-  `lean_safe_agent_design/stage0/` when they are complete.
+  `design-brief.md`, `design/` (the design competition), `rt36/` (scratch copy of the
+  responsibility library for the upgrade trial).
+- Copies of the reports, the drafts, the design brief and the scripts of the agent workflows are
+  pushed to the private repository under `lean_safe_agent_design/stage0/`. A new session can
+  re-run a workflow from its script there (`workflow-scripts/`).
 
 ## 7. Rules that are easy to forget
 
