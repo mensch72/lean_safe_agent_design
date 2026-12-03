@@ -83,6 +83,14 @@ question, 3 December 2026; notes, not checked.)
   synchronously, so that hitting times add and discount factors multiply exactly. (c) fits
   trajectory goals, whose conjunction across a sequential composition is a concatenation; to be
   checked.
+- *To become an impossibility theorem* (the user, 3 December 2026): no GAC/IP pair satisfies
+  (C1)–(C6) with the strict part of (C3), within-step multiplicativity and (I1)–(I7) on one-shot
+  synchronous products (exact hypotheses to be fixed when it is stated).
+- *Which to keep.* The user's working view: (C3) is more important than (I7). Reason given: when
+  γ_h^ζ > γ_r, the robot has an incentive to commit to everything at time zero and to cease to be
+  flexible (an argument to be made precise; it relates to the commitment results of the paper
+  and the dynamic-consistency note). Keeping (C3) need not lose all of (I7): a weakened (I7) under
+  option (b) or (c) above may still fix F = λ ld at the IP level; to be examined.
 
 **Abstract objects at this level.** Each level is a function of what the level below delivers,
 over a class of models: GAC of (game form, profile, human, goal, state); IP of the family of

@@ -1129,6 +1129,8 @@ AP:297–298 for (P8) and AP:366 for (T8).
   goal-conditioned policies. Everything after the functional equation
   F(αXY) = F(αX) + F(αY) is correct. With within-step multiplicativity at the GAC level, (I7) on
   one-shot products forces γ_h = 1, against (C3) (`power-axiomatics.md`).
+- *Status (3 December 2026).* To become an impossibility result. The user's working view: (C3)
+  is more important than (I7) (reason in `power-axiomatics.md`); a weakened (I7) is sought.
 - *Question.* Is a different product meant, or should the framework record that (I7) holds only
   in special cases?
 - *Default.* No theorem "the metrics satisfy their axioms" is planned without checking each
