@@ -1028,3 +1028,24 @@ the predicate representation. The sentence of Section 6.2 about `InstantSubmoves
 `WaypointBeforeEnd` is corrected there: with clause 6 withdrawn, `IsSync` implies neither. Still
 open as an amendment of part (b): whether `IsSync` should ask `G.WaypointBeforeEnd`; until it is
 settled the wider domain stands.
+
+**Result of the step on the time horizon (3 December 2026).** The file compiles with the options of
+the build and has the seven statements without proof that it had before. New and proved, as a type:
+`SyncForm.HasHorizon` (definition); `SyncModel.prod_hasHorizon`, `SyncModel.prod_horizon_eq`,
+`SyncModel.prod_terminal_eq`; helpers `SyncModel.prod_jointAction` (a joint action of the product is
+a pair of joint actions) and `FinDist.Charges.of_prod`. New and proved, as a predicate:
+`EventGameForm.HasHorizon` (definition); `IsSync.prod_hasHorizon`, `IsSync.prod_horizon_eq`; helpers
+`EventGameForm.syncProd_isMove` (a move of the product is a pair of moves of the components at a
+common stage) and `EventGameForm.syncProd_isTerminal`. Difference from the specification: it asked
+for statements, with proofs where short; all are proved. The definitions `SyncModel.prod` and
+`EventGameForm.syncProd` are unchanged; their docstrings and the header say that the product is a
+partial operation. Counted without docstrings: as a type, a definition of 4 lines, 3 statements with
+proofs in 40 lines, helpers in 18 lines; as a predicate, a definition of 6 lines, 2 statements with
+proofs in 78 lines, helpers in 33 lines. Awkward spot: the predicate needs the clause that no play
+ends inside a round, which bears on the open amendment of part (b) above (a member with a horizon
+has `WaypointBeforeEnd`; a member without one need not).
+
+For part (e): the axioms (I7), (P8), (T8) and (L5) quantify over two models with horizons and a pair
+of states at which the horizons agree; "one-shot" in (T8) and (L5) is horizon 1 at the state. Not
+every member of the first domain has a horizon, so these axioms speak about a part of the domain;
+whether the realisation lemmas of Stage 3 find enough products there is a matter of task 3.8.

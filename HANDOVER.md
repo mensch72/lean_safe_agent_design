@@ -233,14 +233,19 @@ Task 2.1 (d) (the operations on models) is done: `Trial/Power/Operations.lean`, 
 domain, because the new state lies in no goal. Seven statements are `sorry` and wait for Stage 3
 (task 3.8 (b)): the closure statements of `addHuman` and of the product in both representations, and
 the two independence statements. The product is a partial operation (the user's ruling, 3 December
-2026: "we only consider products with the same time horizon"); the specification of the horizon is
-in Section 6.4, its code is the next step. The other operations of the printed axioms (transfers,
-discounting all capabilities alike, prepending, swapping) act on value profiles; no operation is
-defined for (T4). The header of the file counts the product in both representations: 2 definitions
-and 13 lines as a type, 5 definitions and 38 lines as a predicate. **Found, still open:** `IsSync`
-does not imply `EventGameForm.WaypointBeforeEnd` (a state inside a round may have no draw); the
-sentence of Section 6.2 that said so is corrected, and whether the predicate should ask it is open
-(Section 6.4, result).
+2026, which answers the added paragraph of question E2: "we only consider products with the same
+time horizon"). Its definitions are total and unchanged. A time horizon is a predicate in both
+representations, `SyncForm.HasHorizon F T` and `EventGameForm.HasHorizon G stage T`; proved in both:
+the product of two models with horizons has the smaller horizon, and equal horizons are kept along a
+play (`SyncModel.prod_hasHorizon`, `prod_horizon_eq`, `prod_terminal_eq`; `IsSync.prod_hasHorizon`,
+`IsSync.prod_horizon_eq`). The axioms (I7), (P8), (T8), (L5) of part (e) carry the hypothesis that
+the horizons agree; "one-shot" in (T8) and (L5) is horizon 1. The other operations of the printed
+axioms (transfers, discounting all capabilities alike, prepending, swapping) act on value profiles;
+no operation is defined for (T4). The header of the file counts the product in both representations:
+2 definitions and 13 lines as a type, 5 definitions and 38 lines as a predicate. **Found, still
+open:** `IsSync` does not imply `EventGameForm.WaypointBeforeEnd` (a state inside a round may have
+no draw); the sentence of Section 6.2 that said so is corrected, and whether the predicate should
+ask it is open (Section 6.4, result).
 
 Stage 1 (the finite core; plan Section 7.4, tasks 1.1 to 1.12) is finished up to Checkpoint 1:
 `checkpoints/CHECKPOINT-1.md` maps each task to its Lean declarations, records the claims audit

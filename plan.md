@@ -3561,9 +3561,13 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   (question E2).
   Done (3 December 2026): `Trial/Power/Operations.lean`, specified in Section 6.4 of
   `notes/power-axiomatics.md`: adding a goal, adding a human, a delay (proved to lead out of the
-  first domain) and the synchronous product. One reading of the product is defined and three are
-  named; which stopping rule is meant is asked under question E2. The operations on value profiles
-  are left to (e).
+  first domain) and the synchronous product. The product is a partial operation (the user's ruling,
+  3 December 2026, on question E2: products are considered only for components with the same time
+  horizon): the definitions are total, a time horizon is a predicate in both representations
+  (`SyncForm.HasHorizon`, `EventGameForm.HasHorizon`), and it is proved in both that the product of
+  two models with horizons has the smaller horizon and that equal horizons are kept along a play.
+  Two other readings of the product are named and not defined. The operations on value profiles are
+  left to (e).
   (e) The paper's 35 axioms as predicates on the abstract objects and the domain (task 3.8 (c)); the
   representation results Q1 to Q3 as named hypotheses (rule 8a); and the statements of the first
   theorems of Phase A: the form of GAC that (C1) to (C6) imply, the necessity statement of the IP
@@ -3759,7 +3763,9 @@ moves when it is proved, since the library admits no `sorry`. Neither is reworde
   human or a final state, prepending, swapping, products of game forms), each defined precisely and
   with the statement that it does not lead out of the domain; an operation that does is reported
   (decision 16 (b)). Where the paper leaves an operation open (the product of (I7) and its
-  analogues; question E2), each reading is defined and named.
+  analogues; question E2), each reading is defined and named. The product is a partial operation:
+  it is considered only for components with the same time horizon (the user's ruling, 3 December
+  2026; Section 6.4 of `notes/power-axiomatics.md`).
   (c) The axioms as printed, as Lean predicates on the abstract objects and the domain, with the
   paper's codes (C1)–(C6), (I1)–(I7), (P0)–(P8), (T1)–(T8), (L1)–(L5); an axiom under another
   reading of an operation, a modified axiom and a new one (for example those that select the GAC

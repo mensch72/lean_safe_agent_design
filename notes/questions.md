@@ -1156,7 +1156,8 @@ AP:297–298 for (P8) and AP:366 for (T8).
   time horizon both components stop at the same step, so the question does not arise. The product is
   a partial operation, considered for two models with the same time horizon; in Lean the definitions
   stay total and the hypothesis is carried by the statements that need it and by the axioms (I7),
-  (P8), (T8), (L5), in which "one-shot" is horizon 1 (`notes/power-axiomatics.md`, Section 6.4).
+  (P8), (T8), (L5); "one-shot" in (T8) and (L5) is horizon 1 (`notes/power-axiomatics.md`, Section
+  6.4; `SyncForm.HasHorizon` and `EventGameForm.HasHorizon` in `Trial/Power/Operations.lean`).
 - *Matters for.* Stage 3 (task 3.8). *Sources.* lit-empo-Q6(b), -D11.
 
 **E3. Proof of Proposition 9 (commitments).** AP:423–424; AP:445–448 and 458; statement at
