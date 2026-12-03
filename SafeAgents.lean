@@ -11,3 +11,4 @@ import SafeAgents.Core.Fin
 import SafeAgents.Metrics.Goals
 import SafeAgents.Bridges.Mathlib
 import SafeAgents.Examples.Toy
+import SafeAgents.Examples.Lumping
