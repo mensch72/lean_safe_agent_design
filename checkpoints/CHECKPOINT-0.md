@@ -42,10 +42,10 @@ question are in the list of questions (held back, see question A4); the plan cit
   responsibility library's repository now (every module it imports compiles unchanged under
   `v4.36.0`; about 430 uses of deprecated names must be replaced before a later release removes
   them). **Approval asked.**
-- **A4. Public files.** Default: passages that the publication rule excludes are removed from
-  the current files (done in `plan.md` Version 2) and a rule is added to plan Section 8.6 after the answer; the
-  history of this public repository is not rewritten unless the user says so. Also: may the
-  Stage 0 notes (register, questions, overview, notes on the two libraries) be published in
+- **A4. Public files.** Default: passages that the publication rule excludes are removed from the
+  current files (done in `plan.md` Version 2) and a rule is added to plan Section 8.6 after the
+  answer; the history of this public repository is not rewritten unless the user says so. Also: may
+  the Stage 0 notes (register, questions, overview, notes on the two libraries) be published in
   `notes/`?
 
 ### 2.2 Proposed amendments of decided text
@@ -73,13 +73,14 @@ amendment of the EMPO scales (factors 1/ζ, 1/ξ, 1/(ηρ)) is question B1 (Chec
 ### 2.3 Open questions of the core design (defaults stand unless the user objects)
 
 Listed with reasons in `DECISIONS.md`, Section 3: (1) carrier: Mathlib's finitely supported
-functions as the reference, weighted lists as the data of a model; (2) terminal state = no
-pre-event draw listed; (3) ambiguity resolved per information state in the core, bounds against
-the per-node resolutions of the responsibility library (question B6); (4) absent-mindedness judged
-on labels, for opened players at moves with at least two actions; (5) landing in a goal after a
+functions as the reference, weighted lists as the data of a model; (2) terminal state = no pre-event
+draw listed; (3) ambiguity resolved per true state in the core (`AmbiguityObservesState`; decided by
+the user on 3 December 2026), equal to per-node resolution on tree-shaped models and, to be proved,
+for one likelihood of a state event; bounds otherwise (question B6); (4) absent-mindedness judged on
+labels, for opened players at moves with at least two actions; (5) landing in a goal after a
 sub-move does not count; (6) the occupation kernel is kept until Stage 2; (7) instantaneous
-sub-moves are a hypothesis, not a clause of well-formedness; (8) joint goal-conditioned policies
-are encoded by a chance move that draws the goal profile.
+sub-moves are a hypothesis, not a clause of well-formedness; (8) joint goal-conditioned policies are
+encoded by a chance move that draws the goal profile.
 
 ## 3. Known gaps carried into Stage 1
 

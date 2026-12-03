@@ -227,4 +227,9 @@ theorem seqCap_s0 : game.seqCap () (fun _ => prof) cells (fun _ => 0) .s0 = 729 
   rw [game.seqCap_eq_table () _ cells _ seqStates (by decide +kernel) .s0 (by decide)]
   decide +kernel
 
+/-- the ambiguity agent of the toy sees the true state -/
+theorem game_ambiguityObservesState : game.AmbiguityObservesState := by
+  intro i hi x y hxy
+  cases i <;> simp_all [sig, game]
+
 end SafeAgents.Toy

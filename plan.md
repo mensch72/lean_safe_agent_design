@@ -1024,19 +1024,25 @@ equation would.
   observation-likelihood objects in the core. Where a theorem needs a likelihood, as the Bayes
   filter and the ambiguity term of expected free energy do, it is defined as a conditional
   probability derived from the landing kernel.
-- **Ambiguity.** Only rectangular ambiguity is used (decision 5). Proposed amendment
-  (Checkpoint 0, awaiting approval; register DR-5): rectangular means that ambiguity is resolved
-  separately at each ambiguity move. Where the ambiguity moves sit decides whether that is per
-  state or per state–action pair: an ambiguity move may follow a decision as a sub-move of the
-  same event. In the core a resolution of ambiguity is the ambiguity agent's policy, so the
-  ambiguity agent's information map says what a resolution may depend on. The extensive-form view
-  resolves ambiguity per history, as the responsibility library does. The two can differ when
-  several histories reach one state: the tree then has more resolutions than the model, which
-  changes responsibility values. Even a single minimum or maximum of one likelihood under fixed
-  strategies need not be the same for both: the independent check of Stage 0 found a tree-shaped
-  model in which every resolution per state gives 1/2 and the minimum over resolutions per history
-  0. What holds are bounds (minima over resolutions per history are below those per state, maxima
-  above); under which condition they are equal is still open (Stage 4; question B6).
+- **Ambiguity.** Only rectangular ambiguity is used (decision 5). Proposed amendment (Checkpoint 0,
+  awaiting approval; register DR-5): rectangular means that ambiguity is resolved separately at each
+  ambiguity move. Where the ambiguity moves sit decides whether that is per state or per
+  state–action pair: an ambiguity move may follow a decision as a sub-move of the same event.
+  Ambiguity is a feature of the world, not of anyone's knowledge, so it is resolved per true state:
+  in the core a resolution is the ambiguity agent's policy, and the named predicate
+  `AmbiguityObservesState` asks that the information map of every ambiguity mover distinguish all
+  states; every statement about ambiguity assumes it (default; question B6). A resolution that reads
+  a coarser information state is a weaker adversary and not the intended notion: the independent
+  check of Stage 0 found a tree-shaped model in which every resolution on such information states
+  gives 1/2 while the minimum per true state, and per history, is 0. The extensive-form view
+  resolves ambiguity per history, as the responsibility library does. On a tree-shaped model the two
+  notions coincide. In general the tree has more resolutions than the model, which changes
+  responsibility values; but for a single likelihood of an event determined by states, under fixed
+  policies of the other movers, the minimum and the maximum over resolutions per history equal those
+  per state, because the value from a state does not depend on how it was reached (backward
+  induction on the rank; to be proved, Stage 2, task 2.3). For events that depend on the history
+  (prevention goals that refer to actions, responsibility measures on nodes) only bounds hold:
+  minima per history are below those per state, maxima above (Stage 4).
 
   Ambiguity about whole trajectories, i.e. a set {P_ϑ : ϑ ∈ Θ} of path laws, is reduced to
   rectangular ambiguity by a modified model in which an ambiguity move at the very start chooses ϑ
@@ -2207,14 +2213,13 @@ stands until the user has approved the amendment or answered the question (Secti
    Proposed amendment (Checkpoint 0, awaiting approval; register DR-5): rectangularity is defined by
    where the ambiguity moves sit. An ambiguity move may follow a decision as a sub-move of the same
    event, which gives one set of distributions per state–action pair, as the nested-model drafts
-   need. In the core a resolution of ambiguity is a policy of the ambiguity agent on its information
-   states; in the extensive-form view resolutions are chosen per history, as in the responsibility
-   library, and the correctness of the unfolding is stated for that notion. Where several histories
-   reach one state the two notions can differ, for the degrees of responsibility and even for a
-   single minimum or maximum of one likelihood under fixed strategies (the independent check of
-   Stage 0 found a tree-shaped model where every resolution per state gives 1/2 and the minimum
-   over resolutions per history 0). The view states bounds; the condition under which they are
-   equal is open (Stage 4; question B6).
+   need. In the core a resolution of ambiguity is a policy of the ambiguity agent that may depend on
+   the true state (named predicate `AmbiguityObservesState`; Section 5.2); in the extensive-form
+   view resolutions are chosen per history, as in the responsibility library, and the correctness
+   of the unfolding is stated for that notion. The two coincide on tree-shaped models, and for one
+   likelihood of an event determined by states under fixed policies of the others (to be proved);
+   for history-dependent quantities such as degrees of responsibility the view states bounds
+   (Section 5.2; question B6).
 6. **Human models** (decided). One model, as in the EMPO paper: the goal-conditioned policy
    π_h(b_h(x), g_h), extended to utility functions u_h for assistance games (a goal is the special
    case u_h = U_h(·, g_h)). Actual behaviour is π_h at the actual goal or utility function; there is
@@ -2622,26 +2627,27 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   needs the probability of reaching each node from the root, is applied to an unfolded model, the
   library's own convention binds: a node counts as reachable only with positive probability.
 - **L10. Kinds of movers** (fixed in Stage 0; tested by the trial definitions of Stage 2). Every
-  mover has a kind, `Kind` with the cases `player`, `chance` and `ambiguity`
-  (`GameSig.kind : M → Kind`); the kind does not separate AI players from non-AI players. The owner
-  of a move is a function of its event type (`GameSig.owner : E → M`). There may be any number of
-  movers of each kind. Chance has a single action at each of its moves (a clause of `WF`) and
-  therefore the trivial policy, and the ambiguity agent is an ordinary mover with finitely many
-  actions, each of which selects a landing distribution (decision 5). In the extensive-form view
-  every ambiguity move becomes an ambiguity node (`Kind.ambiguity`), also where the ambiguity
-  agent's information map hides the history; a decision node of a fictitious agent outside every
-  group is an alternative that is not in the design (Section 5.7; register CO-4). *Reason.* Views
-  and bridges branch on the kind: the responsibility library treats chance and ambiguity as kinds
-  of node, not as agents, and GameTheory has no chance player and no ambiguity. *Rejected.* A sum
-  type of movers with exactly one chance mover and one ambiguity agent, into which the players are
-  injected (the injection would appear in every statement about players). *Test.* On a model that is
-  not tree-shaped, minima over resolutions of ambiguity per information state and per history differ
-  for a quantity that the responsibility strand needs exactly (task 2.3).
-  Open (core-design question 3; question B6): the core resolves ambiguity per information state, the
-  responsibility library per node; which is the reference where they differ? Default: per
-  information state in the core; the view states bounds (minima over resolutions per node are below,
-  maxima above). Being tree-shaped is not enough for exact agreement (Stage 0 check); the condition
-  for it is open (Stage 4).
+  mover has a kind, `Kind` with the cases `player`, `chance` and `ambiguity` (`GameSig.kind : M →
+  Kind`); the kind does not separate AI players from non-AI players. The owner of a move is a
+  function of its event type (`GameSig.owner : E → M`). There may be any number of movers of each
+  kind. Chance has a single action at each of its moves (a clause of `WF`) and therefore the trivial
+  policy, and the ambiguity agent is an ordinary mover with finitely many actions, each of which
+  selects a landing distribution (decision 5). In the extensive-form view every ambiguity move
+  becomes an ambiguity node (`Kind.ambiguity`), also where the ambiguity agent's information map
+  hides the history; a decision node of a fictitious agent outside every group is an alternative
+  that is not in the design (Section 5.7; register CO-4). *Reason.* Views and bridges branch on the
+  kind: the responsibility library treats chance and ambiguity as kinds of node, not as agents, and
+  GameTheory has no chance player and no ambiguity. *Rejected.* A sum type of movers with exactly
+  one chance mover and one ambiguity agent, into which the players are injected (the injection would
+  appear in every statement about players). Resolutions are per true state: the named predicate
+  `AmbiguityObservesState` (the information map of every ambiguity mover is injective) is a
+  hypothesis of every statement about ambiguity (Section 5.2). *Test.* On a model that is not
+  tree-shaped, minima over resolutions per state and per history differ for a quantity that the
+  responsibility strand needs exactly (task 2.3). Open (core-design question 3; question B6): the
+  core resolves ambiguity per true state, the responsibility library per node; which is the
+  reference where they differ? Default: per true state in the core; equal on tree-shaped models and,
+  to be proved, for one likelihood of an event determined by states; bounds for history-dependent
+  quantities (Stage 4).
 - **L11. Policies and profiles** (fixed in Stage 0; tested by the trial definitions of Stage 2). A
   policy profile gives, for every label, a weighted list of actions:
   `Profile S K := S.E → S.B → FinDist K S.A`, read at the label `(e, b)` (default; question D3). The

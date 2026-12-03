@@ -261,6 +261,7 @@ All names are in namespace `SafeAgents`. "Sketch" means `Trial/CoreSketch/`; mod
 | label condition (no absent-mindedness) | `NoAbsentMindedness`, `noAbsentMindednessB_iff` | exists (sketch) |
 | perfect recall at decision points | `PerfectRecall` (individual); the group form is not in the sketch | exists (sketch) / planned |
 | tree-shaped; instantaneous sub-moves; waypoint before end | `TreeShaped`; `InstantSubmoves`; `WaypointBeforeEnd` | exists (sketch) |
+| ambiguity resolved per true state (question 3, B6) | `AmbiguityObservesState` | exists (sketch) |
 | policy profile | `Profile S K` (a function of labels to `FinDist K A`) | exists (sketch) |
 | policy of one mover | no type of its own; the part of a `Profile` at that mover's labels | planned (open) |
 | pure profile; replace one mover's or a group's policy | `Profile.pure`, `IsPure`; `Profile.update`, `updateGroup` | exists (sketch) |

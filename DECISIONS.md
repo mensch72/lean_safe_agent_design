@@ -225,8 +225,11 @@ Reasons. C5; F2; views and bridges branch on the kind.
 
 Rejected. A sum type `Mover I` with exactly one chance mover and one ambiguity agent.
 
-Risk. Resolutions of ambiguity are per information state here and per node in the
-responsibility library (C7).
+Risk. Resolutions of ambiguity are per true state here (named predicate
+`AmbiguityObservesState`: the information map of every ambiguity mover is injective) and per node
+in the responsibility library (C7). They agree on tree-shaped models and, to be proved by backward
+induction on the rank, for one likelihood of an event determined by states under fixed policies of
+the others; for history-dependent quantities only bounds hold.
 
 Refuted if: the Stage 2 trial on a model that is not tree-shaped shows that minima over
 per-state resolutions and over per-history resolutions differ for a quantity the responsibility
@@ -409,12 +412,13 @@ them at Checkpoint 0 or lets the default stand.
    the cost of risk 1? Default: yes; decide again after Stage 2, test 1.
 2. Terminal states. Accept "no pre-event draw listed" as the definition, so that a model must
    not list a draw of weight zero at a terminal state? Default: yes.
-3. Ambiguity. The framework resolves ambiguity per information state, the responsibility
-   library per node. Which is the reference when they differ? Default: per information state
-   in the core; the view states bounds (minima over resolutions per node are below, maxima
-   above). Correction after the independent check of Stage 0: `TreeShaped x₀` is not enough for
-   exact agreement when resolutions read information states (a compiled tree-shaped example where
-   every per-state resolution gives 1/2 and the per-node minimum 0); the condition is open.
+3. Ambiguity. The framework resolves ambiguity per true state (`AmbiguityObservesState`; the
+   user's ruling at Checkpoint 0: ambiguity is a feature of the world, not of anyone's
+   knowledge), the responsibility library per node. Default: per true state in the core; the two
+   agree on tree-shaped models and, to be proved, for one likelihood of an event determined by
+   states; the view states bounds for history-dependent quantities. Background: the independent
+   check of Stage 0 found a tree-shaped model where resolutions on a coarser information state all
+   give 1/2 while the minimum per true state and per node is 0.
 4. Absent-mindedness. Is it judged on the label `(e, b)`, and only for opened players at moves
    with at least two actions? Default: yes.
 5. Goal attainment. Does landing in the goal after a sub-move count as a hit? Default: no; after the
@@ -437,9 +441,10 @@ stated. Non-blocking findings, with their handling:
 1. `TreeViewWF` and `TreeViewLeaves` asked only `[Field K] [LinearOrder K]`; with an order that
    does not fit the field operations the first is false (compiled counterexample on ℚ). Fixed in
    the sketch: both ask `[IsStrictOrderedRing K]`.
-2. `TreeShaped` also counts terminal states, and it does not give exact agreement of resolutions
-   per state and per node (see question 3 above). Corrected in question 3 and in the sketch's
-   comment; the condition for exact agreement is open (Stage 4).
+2. `TreeShaped` also counts terminal states, and resolutions that read a coarser information state
+   than the true state do not agree with resolutions per node even on a tree-shaped model.
+   Resolved: resolutions are per true state (`AmbiguityObservesState`, added to the sketch with a
+   proof for the toy model); see question 3 above.
 3. No lemma says that `pathLawFrom` lists exactly the complete histories; `pathLaw_isProb` holds at
    every fuel and uses four of the eight clauses of `WF`. Stage 1.
 4. The table check certifies the rank law only on the listed states; theorems about reference

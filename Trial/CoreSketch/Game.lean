@@ -340,8 +340,17 @@ def PerfectRecall (x₀ : X) (i : S.M) : Prop :=
     S.owner m.e = i → S.owner m'.e = i → G.labelOf m = G.labelOf m' →
     G.ownRecord i h = G.ownRecord i h'
 
-/-- **Tree-shaped** from `x₀`: every state is reached by at most one history.  Under it a
-resolution of ambiguity per state and one per history are the same thing (C7). -/
+/-- **Ambiguity is resolved per true state**: the information map of every ambiguity mover
+distinguishes all states, so a resolution (the ambiguity agent's part of a profile, read at the
+label `(e, b)`) may depend on the true pre-event state.  Ambiguity is a feature of the world, not
+of anyone's knowledge; resolutions that read a coarser information state are a different, weaker
+adversary (C7).  A named predicate, outside `WF`; the views and metrics of ambiguity assume it. -/
+def AmbiguityObservesState : Prop :=
+  ∀ i, S.kind i = Kind.ambiguity → Function.Injective (G.info i)
+
+/-- **Tree-shaped** from `x₀`: every state is reached by at most one history.  Under it and
+`AmbiguityObservesState` a resolution of ambiguity per state and one per history are the same
+thing (C7). -/
 def TreeShaped (x₀ : X) : Prop :=
   ∀ h h', G.IsHistory x₀ h → G.IsHistory x₀ h' → endState x₀ h = endState x₀ h' → h = h'
 
