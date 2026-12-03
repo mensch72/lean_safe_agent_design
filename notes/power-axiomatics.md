@@ -1,0 +1,79 @@
+# Axiomatics of the power metrics: starting point and path of generalisation (draft)
+
+Status: a draft for the user's review (3 December 2026). Everything here may change; nothing here is
+a decision, and no formula below is adopted. The workflow is plan task 3.8 ("Workflow for
+characterisations").
+
+## 1. Starting point: the setting and characterisations of the EMPO paper (ADT 2026 version)
+
+**Setting (S-ADT).** Discrete time with steps of equal length; full observability (policies read the
+state); many humans and one robot; a finite, acyclic stochastic game form with terminal states; for
+each human h a set 𝒢_h of reach goals (sets of states) with coverage (G1); human policies
+π_h(s, g_h), the robot's policy π_r.
+
+**The chain and what the paper proves about each level.**
+
+| Level | Axioms | What the paper's proposition gives |
+|---|---|---|
+| GAC_h^g(s) | (C1)–(C6) | a quasi-arithmetic recursion 1[s ∈ g] + 1[s ∉ g ∪ T] F(E f(GAC(s′))); the form f = id, F = γ_h · id is a *pragmatic choice*, not derived |
+| IP_h(s) | (I1)–(I7) | (I1)–(I4): separable, F(Σ_g f(GAC)); with (I5): f strictly convex; with (I6): f(x) = α x^ζ, ζ > 1; with (I7): IP_h = λ ld Σ_g GAC^ζ |
+| PP(s) | (P0)–(P8) | separable; f(x) = −α 2^(−ξx); PP = −λ ld Σ_h 2^(−ξ IP_h) |
+| TP(s_≥t) | (T1)–(T8) | three forms; the paper picks −λ ld Σ_u γ_r^(u−t) 2^(−η PP(s_u)), η > 0 |
+| LP(s) | (L1)–(L5) | three forms; the paper picks −λ ld E 2^(−ρ TP), ρ > 0 |
+
+Known points to settle first (all in the plan): the necessity proofs rest on three representation
+results, used as named hypotheses (Q1 to Q3, rule 8a); paper axiom (I7) fails for the paper's
+equations (1) and (2) with γ_h < 1 under a synchronous product (question E2); (I7) and the other
+composition axioms need a precise product of game forms; and the GAC level is characterised only
+up to f and F.
+
+**Abstract objects at this level.** Each level is a function of what the level below delivers,
+over a class of models: GAC of (game form, profile, human, goal, state); IP of the family of
+capabilities (GAC_h^g(s))_{g ∈ 𝒢_h}; PP of (IP_h(s))_h; TP of a sequence of PP values; LP of a
+distribution of TP values. The operations the axioms use are named in the axioms themselves:
+adding an unreachable goal (I4), discounting all capabilities alike (I6, P5, T7, L4), transfers
+(I5, P6), adding an all-powerful human or final state (P4, T4), prepending (T5), swapping (T6), and
+independent products (I7, P8, T8, L5).
+
+**First work item.** State S-ADT, the axioms and the propositions in Lean as the paper has them;
+prove sufficiency for the paper's formulas (with each axiom checked, rule 34); prove the
+reductions to Q1–Q3 (necessity); settle E2; then independence (counterexamples over ℚ).
+
+## 2. Path of generalisation, one kind of data at a time
+
+Each step adds data, and must satisfy a *compatibility axiom*: restricted to the previous setting,
+the new formula is the previous one. A step may replace axioms of the previous setting (for example
+a symmetry by a consistent weighting). If no formula is compatible, the earlier step is revisited.
+
+| Step | What changes | Axioms likely affected | Notes |
+|---|---|---|---|
+| G1 goal sets → trajectory goals | 𝒢_h becomes all waypoint sequences, which removes the parameter 𝒢_h; IP becomes ld of the trajectory count V_h | (I1), (I4), (I7) need a product of trajectory goals; (G1) is automatic | on trees, with stepwise policies and weight 1, 2^(IP) = V_h (plan task 3.2); new candidate axioms: recursive computability (REC) and which events enter a goal's sequence (question B4) |
+| G2 weights on states | w = Ψ/p₀ in finite models | (I1) neutrality replaced by invariance under splitting into micro-states | the note's (W1), (W2) |
+| G3 unequal step lengths | durations δt per step; discounting per unit time | (I6), (C)-level discounting, (T5)–(T7) | merging consecutive steps; see Section 3 |
+| G4 partial observability | information maps; policies read information states | (C1), the GAC recursion | the human model π_h(b_h(x), g_h) |
+| G5 events in continuous time | the event game form; several robots | everything about steps | the measurable layer |
+| G6 weights on humans and on actions | weights w_h; action weights | (P1) anonymity | candidates from the user's draft (private) |
+
+The order of G2 and G3 is open. G1 comes first because it removes a parameter, which is the reason
+trajectory goals were introduced.
+
+## 3. Operations needed beyond the paper (to be made precise when their step comes)
+
+1. Splitting a state into micro-states with the same future, nature spreading by weight (G2).
+2. Merging two consecutive steps (G3). Open: whether the merged step's successors are the states
+   s″ (two-step goals then lose their intermediate state, and the merged reach probabilities are
+   not determined by the unmerged ones) or the pairs (s′, s″) (exact).
+3. Inserting an event that h does not aim at (G1 and G5; question B4).
+4. A product of game forms that is exact for the composition axioms (all levels; question E2).
+
+## 4. Candidate formulas for the generalisations (test objects only)
+
+| Id | Form | Step | Source |
+|---|---|---|---|
+| N2 | V(s) = 1 + 1[s ∉ T] γ_h^ζ Σ_{s′} q(s, s′)^ζ V(s′) | G1 | trajectory-power note, eq. (2) |
+| N2-w | as N2 with w(s′)^(1−ζ) q(s, s′)^ζ | G2 | trajectory-power note, kernel K |
+| D-t, D-w, D-dir, D-a | time-weighted, weight, Dirichlet and weighted-action variants | G3, G2, G6 | the user's draft (private storage) |
+
+Questions already raised (to become verdicts): whether REC forces every event to be a step (B4);
+inserting a zero-duration deterministic event under absolute weights; whether D-t agrees with N2 at
+unit step length; the exponent of w in D-a.

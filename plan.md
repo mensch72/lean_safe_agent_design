@@ -3502,7 +3502,7 @@ results.
   *Workflow for characterisations* (provisional, 3 December 2026; modelled on the responsibility
   work, whose prompt log is in private storage; may change). (1) An abstract object first: the
   quantity as a function of models, with named operations on models that the axioms speak about;
-  small at first, extended when needed (for the count: `notes/count-axiomatics.md`). (2) An axiom
+  small at first, extended when needed (`notes/power-axiomatics.md`). (2) An axiom
   glossary: code, informal statement, source (as printed, modified, new, a draft of the user),
   Lean statement; a code keeps its meaning, a modified axiom gets a new code. (3) A loop driven by
   the user's questions, proposed axioms, constructions and small test cases: a precise version
@@ -3510,8 +3510,9 @@ results.
   and counterexamples by agents in the background, so the user can go on asking. (4) Candidate
   formulas are rows of a verdict matrix, not proposals. (5) The user decides plausibility,
   weakenings and trade-offs; the report states what each choice costs. (6) Special cases first:
-  characterise in a restricted case (for the count: unit steps, unit weights, every event h's own,
-  one human), then generalise one kind of data at a time; each generalisation satisfies a
+  the starting point is the paper's own setting and characterisations (discrete time, steps of
+  equal length, full observability, many humans, one robot, goal sets; the user, 3 December 2026),
+  then generalise one kind of data at a time, first goal sets to trajectory goals; each generalisation satisfies a
   compatibility axiom (restricted to the special case it gives the special formula) and may
   replace axioms of the special case (for example a symmetry among states by consistent
   weighting). (7) The goal is a characterisation (sufficiency, independence, necessity); if it is
