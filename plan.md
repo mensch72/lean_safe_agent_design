@@ -1910,8 +1910,10 @@ We distinguish three roles: the analyst (us), AI players and non-AI players (Sec
 
 - **The analyst's hierarchy.** The analyst also has a hierarchical model. Its finest level is a
   measurable, continuous-time single-level model that is regarded as *reality* for the purpose of
-  the analysis. Most computations and most proofs happen on coarser, finite levels; the maps of
-  Section 5.9 connect them to reality. At coarser levels, players may stand for larger entities
+  the analysis. Most computations and most proofs happen on coarser levels, which may be finite or
+  again continuous (for example macroscopic quantities that approximate the high-dimensional
+  dynamics of a finer level; the user's ruling, 3 December 2026); the maps of Section 5.9 connect
+  them to reality. At coarser levels, players may stand for larger entities
   (Section 5.1).
 - **AI players inside reality.** In reality, each AI player is a physical subsystem. Its sensors,
   actuators, memory and model code are components of the state. Its perception (sensor readings
@@ -1929,7 +1931,11 @@ We distinguish three roles: the analyst (us), AI players and non-AI players (Sec
   computes its estimates (of power, of its principal's utility) and its policy in its own model,
   not in the analyst's.
 - **Non-AI players.** Their decision processes are *modelled*, not given as code: they keep the
-  behaviour model π_h, with beliefs and optional goals in m_h. This is the essential difference
+  behaviour model π_h, with optional goals in m_h. For EMPO it suffices that the analyst's model and
+  every AI player's model assign humans goal-conditioned policies, from information states to
+  distributions over actions. Modelling a human as having a world model of their own (beliefs,
+  updating) is optional; it is needed only for some analyses, for example of incentives to give
+  humans valuable information (the user's ruling, 3 December 2026). This is the essential difference
   between the two kinds of players: for an AI player the decision process is a program (possibly
   uncertain to the analyst), for a non-AI player it is a behaviour model.
 - **A shared vocabulary.** Agents, goals, message alphabets and normative inputs (Ψ, ζ, …) are
