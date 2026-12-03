@@ -16,7 +16,8 @@ of beliefs) should then serve every strand, and the strands should become combin
 finite distributions over a generic field, the finite event game form, the rank-based linear
 system with elimination, aggregation and bounds for the event cut, transfer lemmas, and bridges to
 Mathlib's `StdSimplex` and `PMF`. The interface may still change; nothing here should be cited as a
-result yet.
+result yet. Checkpoint 1 awaits approval and Stage 2 has not begun. The plan (Version 3) puts
+axioms before formulas: no formula of a power metric is adopted yet.
 
 ## Documents
 
@@ -79,6 +80,10 @@ main library `SafeAgents`.
 |---|---|
 | `SafeAgents.lean`, `SafeAgents/` | the main library; no `sorry`, no added axioms |
 | `Trial/` | trial definitions that test the design; not part of the default build (`lake build Trial`); unfinished proofs are allowed there and nowhere else |
+| `Responsibility.lean`, `Responsibility/` | the reused responsibility library (above); outside the default build |
+| `RevealingGoals.lean`, `RevealingGoals/` | the copied goal-revelation development (above; MIT licence); outside the default build |
+| `Audit/` | axiom audits (`lake build Audit`, `AuditResponsibility`, `AuditRevealingGoals`) |
+| `scripts/gate.sh` | the commit gate: full build, `Trial`, `Audit`, textual audit |
 | `scripts/check.sh` | checks single Lean files without building anything downstream |
 | `scripts/audit.sh` | textual audit of the main library (`sorry`, `admit`, `native_decide`, `axiom`) |
 | `scripts/check_cites.py` | checks citations of Lean declarations in documents |
@@ -87,7 +92,8 @@ main library `SafeAgents`.
 ## Working rules
 
 See Sections 8 and 9 of `plan.md`. In short: statements over a generic ordered field; ℚ only for
-computed examples and ℝ only where logarithms or real powers are needed; laws as separate
+computed examples and ℝ only where logarithms or real powers are needed, or for the necessity
+part of a characterisation; laws as separate
 predicates; every claim in a document is a Lean theorem cited by name, file and line; single-file
 checks while editing and one full build per batch of edits.
 

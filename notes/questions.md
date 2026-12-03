@@ -208,7 +208,8 @@ work can begin; B3, B4 and B6 are needed during Stage 1, B8 at its end, the othe
   conversion. Reason: under reading A every level shifts by ld γ under a common delay
   (recomputed in the verification of lit-empo-D15), and with 1/η on T a certain trajectory has
   L = T (lit-design-M4).
-- **First needed.** Stage 2 (trial file 2.1). It is convenient to answer at Checkpoint 0, because
+- **First needed.** Task 3.2 (Stage 3, Phase B); until plan Version 3 it was trial file 2.1, which
+  now defines no metric formula. It was convenient to answer at Checkpoint 0, because
   Section 3.3 and decision 7 are reworded then.
 - **Sources.** lit-empo-Q1, -D15, -M5; lit-design-Q2(b), -VQ, -D12, -M4; gt-prob-Q2(a), -D1 and
   the verification's remark on its questions; lit-traj-D20; lit-steer-D14; names draft,
@@ -229,7 +230,8 @@ work can begin; B3, B4 and B6 are needed during Stage 1, B8 at its end, the othe
   the log-free quantity E 2^(−ηρ L), which equals the paper's E 2^(−L), with the exponent as a
   parameter, so that (b) and (c) are one definition. Reason: (a) changes a mature source's
   policy; (b) keeps β_r attached to a quantity on the scale of L (recommendation of lit-empo).
-- **First needed.** Stage 2 (trial file 2.1); the values of β_r in the examples of Stage 3.
+- **First needed.** Task 3.2 (Stage 3, Phase B; until plan Version 3: trial file 2.1); the values
+  of β_r in the examples of Stage 3.
 - **Sources.** lit-empo-Q2; lit-design-Q2(a); gt-prob-Q2(b); lit-namdp-VQ6; lit-dyncon-D10 and
   the closing remark of its questions.
 

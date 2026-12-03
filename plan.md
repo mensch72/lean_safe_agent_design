@@ -1,8 +1,9 @@
 # Plan: a common Lean 4 framework for human power (EMPO), steerability, responsibility, assistance games and world-model updating
 
-Version 2, 3 December 2026. Written for a coding session by Jobst Heitzig with Claude. Version 2
-incorporates the Stage 0 inspection of the sources (Section 1.5). This plan is a living document: it
-is kept up to date as the work proceeds.
+Version 3, 3 December 2026. Written for a coding session by Jobst Heitzig with Claude. Version 2
+incorporated the Stage 0 inspection of the sources (Section 1.5). Version 3 puts axioms before
+formulas, fixes the layout of the libraries and adds a step protocol (Section 1.6). This plan is a
+living document: it is kept up to date as the work proceeds.
 
 Design source: the living design document "A common Lean framework for EMPO, steerability,
 responsibility, assistance games and world-model updating"
@@ -91,6 +92,40 @@ X is a question of `notes/questions.md` (classes A to E), Y an entry of the regi
 to start. `NAMES.md` maps terms and symbols of the sources to the framework's words and Lean names;
 `DECISIONS.md` holds the current state of the decisions register (Section 6).
 
+### 1.6 What changed in Version 3
+
+Version 3 (3 December 2026, after Checkpoint 1) collects the changes made since that checkpoint and
+removes the contradictions they had left. As in Version 2, no section, decision, L-item, task, rule
+or requirement has changed its number, and new items stand at the end of their lists.
+
+- **Axioms first, formulas later** (decision 16). In every strand the axioms are stated before any
+  formula of a metric; a formula enters as a candidate or as the form that a characterisation
+  selects. Stage 3 is split into Phase A (the axioms and what they imply) and Phase B (formulas and
+  their consequences). Task 2.1 defines no metric formula; it is the trial of the statements of
+  Phase A.
+- **Domains** (decision 16). Every axiom and every characterisation names the class of models for
+  which it is stated. The EMPO paper's setting is the first domain: a class of event game forms, not
+  a model type beside the core.
+- **Withdrawn.** A text of 3 December 2026 said that Phase A of Stage 3 needs no core and may begin
+  before Stage 2 ends. It contradicted Section 1.2 and principles 4 and 5 of Section 7.1 and is
+  withdrawn: the whole of Stage 3 needs Checkpoint 2 (Section 7.2).
+- **Libraries** (decision 17). A library `Models` holds what is model-like above the core, and each
+  strand gets a library of its own, `Power`, `Steerability` and `CIRL`, with the parts `Axioms` and
+  `Metrics`. Files move in one batch (task 2.18); until then existing files are cited by their
+  present paths (Section 7.3).
+- **The goal-revelation development** is copied into the repository as the library `RevealingGoals`
+  (task 3.10). The channel-capacity measure is always called `KlyubinEmpowerment` (Section 2.4).
+- **Step protocol** (Section 8.7, rules 35 to 40): specification before code, statements before
+  proofs, one step at a time, nothing in the repository that does not compile, and changes of this
+  plan as one recorded batch.
+- **Corrections.** The freeze of decision 1, postponed at Checkpoint 1, is listed with Stage 3 in
+  Section 7.2. The criteria of Checkpoints 2 and 3 name the tasks and questions that the changes
+  moved. The levels of the power metrics are treated in the order GAC, IP, PP, TP, LP throughout
+  Stage 3. Task 2.1 cites L4, not L2, for the test with holding times.
+
+A marker added in Version 3: "question n of Section 10" refers to the numbered list of Section 10,
+to which Version 3 adds questions 11 to 13.
+
 ---
 
 ## 2. Purpose and scope
@@ -163,10 +198,11 @@ end-to-end work packages that test the core one application at a time.
   discusses the difference and proves a relation between the two in a special case. Never import
   definitions from the channel-capacity literature into this library. Where the library refers to
   that measure, it is always called `KlyubinEmpowerment` (in prose: Klyubin's empowerment), never
-  just `Empowerment` (the user, 3 December 2026). Proposed exception (for the user's approval;
-  `notes/revealing-goals.md`): the comparison library of task 3.10, which takes the measure from
-  the goal-revelation paper's Lean development under that name and defines nothing else of the
-  channel-capacity literature.
+  just `Empowerment` (the user, 3 December 2026). Exception (the user, 3 December 2026; task 3.10):
+  the goal-revelation paper's Lean development, copied into this repository as the library
+  `RevealingGoals`, defines that measure under its own name `empow`, and the comparison library
+  `Bridges/RevealingGoals` refers to it as `KlyubinEmpowerment`. The framework's own libraries
+  define nothing of the channel-capacity literature.
 
 ---
 
@@ -201,7 +237,8 @@ kept where.
 
 - **The goal-revelation paper**: Ruiz-Serra, Gavenčiak and Heitzig (2026), arXiv:2611.07247, with
   its Lean development (`RuizSerra/revealing-goals`, MIT licence); the draft of its second version
-  is in private storage. What to take over is proposed in `notes/revealing-goals.md` (task 3.10).
+  is in private storage. Its Lean development is copied into this repository as the library
+  `RevealingGoals` (task 3.10; `notes/revealing-goals.md`).
 - **The EMPO paper**: Heitzig and Potham (2026), in the version designated by the user as the mature
   one; an earlier long version serves for comparison only. Its main equations are restated in
   Section 3.3.
@@ -800,6 +837,19 @@ holds the full map of terms, symbols and Lean names.
   import an ordinary file, while an ordinary file can import both kinds. The responsibility
   library consists of ordinary files and GameTheory of module files. All framework files are
   ordinary files (default; question D4).
+- **Abstract object** (decision 16). A level of a metric as a function of models, without a formula.
+  Axioms are predicates on abstract objects.
+- **Candidate** (decision 16). A formula for a metric that no characterisation has selected. It is a
+  row of a *verdict matrix*, which records for each candidate and each axiom whether the candidate
+  satisfies the axiom, with the Lean statement that shows it.
+- **Domain** (decision 16). A class of models for which an axiom or a theorem is stated, closed
+  under the operations that the axiom uses. The term is that of social choice theory, where an axiom
+  may be stated, for example, for profiles of linear orders only. The EMPO paper's setting is a
+  domain: the finite acyclic event game forms with synchronous rounds of equal length, full
+  observability and one robot, with goal sets that cover the states.
+- **Strand library** (decision 17). The library of one strand, `Power`, `Steerability` or `CIRL`,
+  with its parts `Axioms` and `Metrics`. `Responsibility` is the reused library of the
+  responsibility strand (Section 8.6).
 
 ---
 
@@ -1584,6 +1634,10 @@ In a model with all players the plan must also say on which state components Ψ 
 models: w) are defined.
 
 ### 5.6 EMPO inside the framework
+
+Under decision 16 the formulas of this section, like those of Sections 3.3, 5.4 and 5.5, are the
+sources' forms: they say what the framework must be able to carry, and each is a candidate until
+Phase A of Stage 3 has selected a form for its level.
 
 - **The paper's setting is a special case.** In the *synchronous* special case each round is one
   event: its first move has holding time Δt and the others have holding time 0; the robot and then
@@ -2476,6 +2530,68 @@ the text before it where the two differ.
     characterisation of the fleet aggregate F (question C14) and, where they arise, for
     characterisations of the other strands. *Freezes at Stage 0.*
 
+16. **Axioms first; domains** (axioms first: decided, the user, 3 December 2026; domains: proposed
+    by the user on the same day and adopted here, provisional in their Lean representation). In
+    every strand the axioms are stated before any formula of a metric. A level of a metric first
+    exists as an *abstract object*, a function of models without a formula, and the axioms are
+    predicates on abstract objects. A formula enters the library in one of two roles: as a
+    *candidate*, a row of a verdict matrix that records which axioms it satisfies, or as the form
+    that a characterisation (decision 15) selects; its docstring says which. No formula is adopted
+    as a metric before the axioms of its level are stated in Lean and the user has chosen on the
+    basis of the theorems. The formulas of Sections 3.3, 5.4, 5.5 and 5.6 are those of the sources:
+    they say what the core must be able to carry, which Stage 2 tests (task 2.1), and they are
+    candidates. The levels of the power metrics are treated in the order of their chain: GAC, IP,
+    PP, TP, LP.
+
+    Every axiom and every characterisation is stated for a *domain* (Section 4.7): a class 𝒟 of
+    models, closed under the operations that the axiom uses. An axiom has the form "for all models
+    in 𝒟, …", and a characterisation the form "if Φ satisfies the axioms on 𝒟, then Φ agrees with
+    the form F on 𝒟". Work begins on a small domain and widens it. The first domain of the power
+    strand is the EMPO paper's setting (discrete time with steps of equal length, full
+    observability, many humans and one robot, finite and acyclic, goal sets with coverage); it is a
+    class of event game forms, not a model type beside the core. Three facts belong to the plan of
+    every level. (a) For 𝒟 ⊆ 𝒟′, an axiom on 𝒟′ that quantifies only universally over models implies
+    the same axiom on 𝒟, but in general a characterisation on one of the two domains implies none on
+    the other: each domain needs its own theorem, and a wider domain comes with a *compatibility
+    axiom*, namely that the new object, restricted to 𝒟, is the old one. (b) An axiom whose
+    operation leaves the domain is not an axiom on that domain: that 𝒟 is closed under an operation
+    is a statement to be proved, and it is stated with the operation. (c) A necessity proof needs a
+    domain that is rich enough: the value profiles on which a functional equation is solved must be
+    realised by models of 𝒟 (*realisation lemmas*). Where they are not, the result is stated for the
+    profiles that are realised, or the gap is reported.
+
+    Provisional: how a domain is written in Lean, as a predicate on event game forms, or as a type
+    of its own with an interpretation map into event game forms, whose range is the domain. The
+    trial of task 2.1 writes the paper's setting both ways, and Checkpoint 2 fixes one (question 13
+    of Section 10). *Freezes at Stage 3; the representation of domains at Checkpoint 2.*
+17. **Libraries** (the strand libraries and their two parts: decided, the user, 3 December 2026; the
+    library `Models`: proposed by the user on the same day and adopted here; provisional: questions
+    11 and 12 of Section 10). The framework has three layers. (1) The core, `Core/` (Sections 5.1 to
+    5.4; Section 4.7): finite distributions, the linear core, the evaluator, and the event game form
+    with behaviour and path laws. (2) `Models/`: what is model-like above the core and shared by the
+    strands, that is, goal labels and meaning maps, the humans' policy models, domains (decision 16)
+    with the EMPO paper's setting as the first, and the operations on models that axioms speak
+    about. (3) One library per strand: `Power`, `Steerability` and `CIRL` (assistance games; CIRL is
+    their technical name), next to the reused `Responsibility`. Each strand library has two parts:
+    `Axioms` (abstract objects, axioms, and what the axioms imply: necessity, independence,
+    impossibility) and `Metrics` (formulas, as candidates or as selected forms, with their
+    sufficiency proofs and consequences). Imports go downwards only: `Models/` imports the core; a
+    strand library imports `Models/` and the core, and another strand library only where Section 7.3
+    says so; a source check enforces this. A quantity that two strands read belongs to `Models/`,
+    under a name that belongs to neither strand.
+
+    All declarations stay in the root namespace `SafeAgents`; those of a strand library are in
+    `SafeAgents.Power`, `SafeAgents.Steerability` or `SafeAgents.CIRL`; existing declarations keep
+    their names. Working default (question 11 of Section 10): a library is a folder of the one Lake
+    library `SafeAgents` with a root file of its own, so that module names and namespaces agree and
+    one build, one gate and one audit cover everything; the alternative is a Lake library of its own
+    at the top level of the repository for each layer and strand. Working default (question 12 of
+    Section 10): the event game form stays in `Core/Fin`, so that what freezes at Checkpoint 2 is
+    the folder `Core/` as it then stands, and the word "core" keeps one meaning; the alternative
+    puts the event game form into `Models/` and leaves in `Core/` the mathematics that knows no
+    games. The existing files move in one batch (task 2.18), and no file moves before or outside it.
+    *Freezes at Checkpoint 2.*
+
 ### 6.2 Lean representation choices (fixed in Stage 0)
 
 These are the choices that, like ℚ versus a generic field in `responsibility_theory`, would touch
@@ -2894,15 +3010,19 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
    is pushed to the working branch. With each checkpoint this plan, which is a living document,
    is brought up to date. Each stage also gets a time box, set by the user (Stage 0: 12 hours); a
    stage that takes twice its time box stops for a review even if it is not finished.
+9. **Axioms before formulas** (decision 16). In every strand the axioms and their domain are stated
+   before any formula of a metric; a formula is a candidate until a characterisation selects it.
+10. **Small steps** (Section 8.7). Specification before code, statements before proofs, one step at
+    a time. No stage or task starts earlier than this section and Section 7.2 say.
 
 ### 7.2 Overview
 
 | Stage | Purpose | Main results | Freezes | Checkpoint (in short) |
 |---|---|---|---|---|
 | 0 Set-up | Make the choices that every file depends on; check the plan against its sources | Repository builds with the chosen versions; notes on the two libraries and on the materials; the plan corrected from the register of discrepancies | Decisions 7, 8; L1–L8 and L10–L17 recorded | Builds; single-file checks work; user answers the questions of class A and approves the version plan |
-| 1 Finite core | Single-level finite model and linear machinery | Unique solution of V = c + KV; the generic recursion on the rank; the table evaluator with its agreement lemma; elimination and its transitivity; two aggregation lemmas; bounds for the event cut; transfer lemmas | Decisions 1, 3, 12 | No `sorry`; generic field (the bridges into Mathlib's types excepted); examples over ℚ checked |
-| 2 Trial definitions | Test the core against every intended use | All trial files typecheck; the design counterexamples of task 2.12 proved | Core interface v0.1 | No core change needed, or one batched change; user approves freeze |
-| 3 EMPO | Power metrics end to end: axioms first, formulas later | The paper's axioms in Lean; characterisations or impossibility theorems; then the embedding of the paper's setting, LP recursion, weight theorem, invariance under relabelling | Decisions 6, 10, 13 | Phase A before Phase B; proved without core change |
+| 1 Finite core | Single-level finite model and linear machinery | Unique solution of V = c + KV; the generic recursion on the rank; the table evaluator with its agreement lemma; elimination and its transitivity; two aggregation lemmas; bounds for the event cut; transfer lemmas | Decisions 3, 12 (decision 1: postponed to Stage 3 at Checkpoint 1) | No `sorry`; generic field (the bridges into Mathlib's types excepted); examples over ℚ checked |
+| 2 Trial definitions | Test the core against every intended use | All trial files typecheck; the design counterexamples of task 2.12 proved; the axioms of the power strand stated on their first domain (task 2.1); the files in the layout of Section 7.3 (task 2.18) | Core interface v0.1; decision 17; the representation of domains (decision 16) | No core change needed, or one batched change; user reviews the statements of task 2.1 and approves freeze |
+| 3 EMPO | Power metrics end to end: axioms first, formulas later | Phase A, from the axioms stated in Stage 2: characterisations or impossibility theorems, the weight theorem; Phase B: the selected forms, the embedding of the paper's setting, LP recursion, invariance under relabelling | Decisions 1, 6, 10, 13, 16 | Phase A before Phase B; proved without core change |
 | 4 Responsibility, steerability | Reuse the responsibility library; add steerability | Unfolding into its tree type; its theorems applied directly; invariance of the waypoint chain and of the linear metrics under reordering hidden sub-moves (not of responsibility, for which the order is data of the model); prevention capabilities, with the recursion R_e as a bound | Decisions 5, 9 | Existing theorems applied, not re-proved or copied |
 | 5 Beliefs, assistance games | Exact beliefs, learning, several AI players | Bayes filter = posterior; assistance game as a POMDP; model codes; sharing examples | Decision 4; L9; the representation of codes (default, to be confirmed; register HX-4) | Filter theorem over the generic field |
 | 6 Hierarchies | Levels and maps between models | Exactness of macro models; aggregation; error bounds; brackets for the likelihood of the undesired outcome set, under stated hypotheses (default; question C24) | Decision 14 (levels, maps) | Exactness theorem and one bound |
@@ -2911,17 +3031,17 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
 | 9 Extensions | Active inference and aspiration-based rules | EFE results; feasibility sets; aspiration propagation; satisficing active inference | — | Proved through extension points, no core change |
 
 **Dependencies between stages.** Stage 1 needs Stage 0; Stage 2 needs Stage 1; Stages 3, 4 and 5
-need Stage 2 and can run in parallel, except Phase A of Stage 3, which starts on the paper's own
-setting and needs only Stage 0; Stage 6 needs Stages 3 and 4; Stage 7 needs Stages 1 and 2
-and profits from Stage 6; Stage 8 needs Stages 5, 6 and 7; Stage 9 needs Stage 2 (and Stage 5 for
-active inference with learning). The answers to questions A1 and A2 (3 December 2026) unblock the
-files that import the responsibility library (first the trial file of task 2.3, then Stage 4) and
+need Stage 2 and can run in parallel; Stage 6 needs Stages 3 and 4; Stage 7 needs Stages 1 and 2 and
+profits from Stage 6; Stage 8 needs Stages 5, 6 and 7; Stage 9 needs Stage 2 (and Stage 5 for active
+inference with learning). No part of a stage is exempt: Phase A of Stage 3 also starts after
+Checkpoint 2 (Section 1.6). The answers to questions A1 and A2 (3 December 2026) unblock the files
+that import the responsibility library (first the trial file of task 2.3, then Stage 4) and
 GameTheory (first the trial bridge of task 2.14).
 
 ### 7.3 Suggested module layout
 
 Names are suggestions; the root namespace is `SafeAgents`. The layout follows the design document's
-module table.
+module table, extended by the layers of decision 17.
 
 | Module | Content | Depends on |
 |---|---|---|
@@ -2935,21 +3055,22 @@ module table.
 | `Instances/` | Flows with hazard and threshold events; later diffusions via Feynman–Kac | `Core/Measurable`; for diffusions also what task 7.6 finds in the pinned Mathlib or in packages for stochastic calculus |
 | `Views/EFG` | Unfolding from a start state, for a given set of opened movers; truncation into `GTree`; labels (event type, information state) from the information maps; the label condition and the recall predicates | `Core/Fin`, single modules of `responsibility_theory` |
 | `responsibility_theory` (reused) | Its Lean sources, copied unchanged into this repository as the Lake library `Responsibility` (outside the default build) and imported module by module; aliases connect its names to the framework's (Section 8.6) | the framework's own pins |
-| `Views/SG` | Synchronous rounds; embedding of the EMPO paper's stochastic game form (terminating) | `Core/Fin` |
 | `Views/Macro` | Options; elimination; aggregation; groups of actors; annotations; reduction structures with proof obligations | `Core/Linear`, `Core/Fin` |
 | `Hierarchy/` | Levels, maps, priors (decision 14) | `Views/Macro` |
 | `Agents/` | Memories and filters of AI players; model codes (extension point A); interpretation maps; in two parts, a finite one, which Stage 5 uses, and a measurable one | finite part: `Core/Fin` only; measurable part: `Core/Fin`, `Core/Measurable` |
-| `Goals/` | Goal labels and meaning maps (L6), shared by the strand libraries | `Core/Fin` |
+| `Models/Goals` | Goal labels and meaning maps (L6), for reach goals and waypoint-sequence goals; the humans' policy models (decision 6): goal-conditioned policies and aiming maps; shared by the strand libraries | `Core/Fin` |
+| `Models/Domains` | Domains (decision 16): classes of event game forms, each with its closure under named operations; the operations on models that axioms speak about (products, prepending, adding a human, a goal or a final state, splitting and merging) | `Core/Fin`, `Models/Goals` |
+| `Models/Sync` | The first domain: synchronous rounds of equal length, full observability, one robot; the EMPO paper's stochastic game form (terminating) and its interpretation as an event game form | `Core/Fin`, `Models/Domains` |
 | `Axiomatics/` | `Axiomatics/Classical`: established theorems as named hypotheses (rule 8a), each with its source, shared by all strands; the representation results Q1 to Q3 (task 3.8) | Mathlib |
-| `Power` (Lake library) | The power metrics of EMPO (GAC, IP, PP, TP, LP, the trajectory count). `Power/Axioms`: the paper's setting, the abstract objects, operations and axioms, necessity, independence, impossibility theorems (Phase A of Stage 3). `Power/Metrics`: formulas, as rows of the verdict matrix or as the forms the axioms select, with their sufficiency proofs and consequences (Phase B) | `Power/Axioms`: Mathlib and `Axiomatics/Classical` on the paper's own setting, the core only for steps G1 to G6; `Power/Metrics`: the core, `Goals/` |
-| `Steerability` (Lake library) | The same split for steerability (Stage 4): `Steerability/Axioms` (for example the characterisation of the fleet aggregate F, question C14), `Steerability/Metrics` | the core, `Goals/`, `Axiomatics/Classical` |
-| `CIRL` (Lake library) | Assistance games (CIRL is their technical name), with the same split: `CIRL/Axioms`, `CIRL/Metrics` (Stage 5) | the core, `Agents/`, `Axiomatics/Classical` |
-| `Metrics/` | Metrics of strands without a library of their own (expected free energy, Stage 9) | the core; views |
-| `Rules/` | Power-law policy; constrained assistance-game policy; aspiration propagation; softmax of expected free energy | `Power/Metrics`, `CIRL/Metrics`, `Metrics/`, `Core/Sets` |
+| `Power` | The power metrics of EMPO (GAC, IP, PP, TP, LP, the trajectory count). `Power/Axioms`: the abstract objects of the levels and of the count; the paper's axioms as predicates on a domain; necessity, independence and impossibility theorems (Phase A of Stage 3). `Power/Metrics`: formulas, as rows of the verdict matrix or as the forms the axioms select, with their sufficiency proofs and consequences (Phase B) | `Power/Axioms`: `Models/`, `Axiomatics/Classical`; `Power/Metrics`: `Power/Axioms`, `Core/Linear` |
+| `Steerability` | The same two parts for steerability (Stage 4): `Steerability/Axioms` (for example the characterisation of the fleet aggregate F, question C14), `Steerability/Metrics` | `Models/`, `Axiomatics/Classical` |
+| `CIRL` | Assistance games (CIRL is their technical name), with the same two parts: `CIRL/Axioms`, `CIRL/Metrics` (Stage 5) | `Models/`, `Agents/`, `Axiomatics/Classical` |
+| `ActiveInference` | Expected free energy and the results of Stage 9 on it, with the same two parts; set up when Stage 9 begins | `Models/`, `Agents/`; views |
+| `Rules/` | Power-law policy; constrained assistance-game policy; aspiration propagation; softmax of expected free energy | `Power/Metrics`, `CIRL/Metrics`, `ActiveInference/Metrics`, `Core/Sets` |
 | `Bridges/Mathlib` | Bridges of finite distributions into Mathlib's `Convexity.StdSimplex` and, for real scalars, into `PMF` (task 1.11); part of the main library, outside `Core/` | `Core/Dist`, Mathlib |
-| `RevealingGoals` (copied) | The goal-revelation paper's Lean development, copied from its repository (MIT licence) as a Lake library outside the default build; adapted to this project's versions, later possibly renamed or rebased on the core, each change recorded (task 3.10) | Mathlib |
-| `Bridges/RevealingGoals` | Proposed (task 3.10): bridge theorems into `RevealingGoals` (its `Game`, capability, individual power, `KlyubinEmpowerment`); a Lake library of its own, outside the default build | `Power/Metrics`, `RevealingGoals` |
-| `Bridges/GameTheory` | Bridge theorems into GameTheory's types, for real scalars, discount rate 0, a fixed start state and resolved ambiguity; the target for sequential models is `FOSG.Game`, never `Stochastic.Game`; a Lake library of its own, outside the default build (question A2, answered) | `Core/Fin`, `Views/SG`, `Bridges/Mathlib`, GameTheory at a pinned release tag |
+| `RevealingGoals` (copied) | The goal-revelation paper's Lean development, copied from its repository at commit 56efe0f (MIT licence) as a Lake library outside the default build; it compiles unchanged under this project's versions; later it may be renamed or rebased on the core, each change recorded in its README (task 3.10) | Mathlib |
+| `Bridges/RevealingGoals` | Planned (task 3.10): bridge theorems into `RevealingGoals` (its `Game`, capability, individual power, `KlyubinEmpowerment`); a Lake library of its own, outside the default build | `Power/Metrics`, `RevealingGoals` |
+| `Bridges/GameTheory` | Bridge theorems into GameTheory's types, for real scalars, discount rate 0, a fixed start state and resolved ambiguity; the target for sequential models is `FOSG.Game`, never `Stochastic.Game`; a Lake library of its own, outside the default build (question A2, answered) | `Core/Fin`, `Models/Sync`, `Bridges/Mathlib`, GameTheory at a pinned release tag |
 | `Examples/` | Exact examples: the EMPO paper's situations, small economies on finite grids, the Heitzig–Hiller figures (they exist in the responsibility library and are reused from there) | all |
 | `Trial/` | Trial definitions (Stage 2); a Lake library of its own, outside the default build; not imported by the root file or by any file of the main library (checked by script, task 0.6) | all |
 
@@ -2957,12 +3078,15 @@ module table.
 `module` header (L17) (default; question D4). The reason is a measured fact: a file with a `module`
 header cannot import an ordinary file, while an ordinary file can import both kinds; the
 responsibility library consists of ordinary files, and all files of GameTheory are module files.
-`Core/` imports only Mathlib and other files of `Core/`, so that it can be converted to module
-files when a part of it is offered to Mathlib (default; question D5). The files that import the
-responsibility library (`Views/EFG`, the files of the strand libraries that use it, and the
-examples built on them) form a Lake library of their own, and so does `Bridges/GameTheory`. Neither library
-belongs to the default build, which then compiles neither dependency (measured). Of the
-responsibility library, single modules are imported, never its root file.
+`Core/` imports only Mathlib and other files of `Core/`, so that it can be converted to module files
+when a part of it is offered to Mathlib (default; question D5). The files that import the
+responsibility library (`Views/EFG`, the files of the strand libraries that use it, and the examples
+built on them) form a Lake library of their own, and so do `Bridges/GameTheory` and
+`Bridges/RevealingGoals`. None of these belongs to the default build, which then compiles none of
+the three dependencies (measured for the first two). Of the responsibility library, single modules
+are imported, never its root file. The copied libraries `Responsibility` and `RevealingGoals` are
+Lake libraries outside the default build, each with an axiom audit of its own
+(`AuditResponsibility`, `AuditRevealingGoals`).
 
 The compiled sketch of the finite core made in Stage 0 (Appendix A; since Stage 1 in `SafeAgents/`,
 nine files; L1 to L7, L10 to L16) is the starting point of Stage 1. Its reference layer goes to
@@ -2980,20 +3104,30 @@ name `Meas` stays free for the finite reference layer type of L1. The design als
 responsibility library as a dependency and the data of the GameTheory bridge typechecked in Stage 1;
 this plan keeps both in Stage 2 (tasks 2.3 and 2.14).
 
-**Strand libraries** (the user, 3 December 2026). Next to the reused library `Responsibility`, the
-strands of this project get Lake libraries of their own: `Power`, `Steerability` and `CIRL`, each
-split into `Axioms` (setting, abstract objects, operations, axioms and what they imply) and
-`Metrics` (formulas, their sufficiency proofs and their consequences), following the order
-"axioms first, formulas later" of Stage 3. A formula in `Metrics` is a candidate until a
-characterisation selects it, and its docstring says which it is. The name is `Metrics`, not
-`Candidates` (the user) and not `Measures`, which would collide with measure theory (Mathlib's
-`MeasureTheory.Measure`, the layer `Core/Measurable` and the reference type `Meas`). They belong to the default build (unlike
-`Responsibility`) and are checked by the gate. Working default: the namespaces are
-`SafeAgents.Power`, `SafeAgents.Steerability` and `SafeAgents.CIRL` (the root namespace rule of
-this section). `Metrics/Goals.lean` of Stage 1 is split when Phase A starts and after Checkpoint 1
-is merged, so that the checkpoint's citations stay valid: goal labels and meaning maps go to
-`Goals/`, the discounted first-hit probabilities, sequence capabilities and `capability` go to
-`Power/Metrics`.
+**Layers and libraries** (decision 17). The table has three layers: the core (`Core/`), the library
+`Models/` of what is model-like above the core, and one library per strand, `Power`, `Steerability`
+and `CIRL`, next to the reused `Responsibility`, each with the parts `Axioms` and `Metrics`. The
+second part is called `Metrics`, not `Candidates` (the user) and not `Measures`, which would collide
+with measure theory (Mathlib's `MeasureTheory.Measure`, the layer `Core/Measurable` and the
+reference type `Meas`). A formula in `Metrics` is a candidate until a characterisation selects it,
+and its docstring says which it is. Views, hierarchies and agents keep their folders. Imports go
+downwards only: the core, then `Models/`, then the strand libraries, with `Rules/` and the bridges
+above them; `scripts/check_sources.py` enforces this from task 2.18 on. Working default (question 11
+of Section 10): each library is a folder of the one Lake library `SafeAgents`, with a root file of
+its own (for example `SafeAgents/Power.lean`). All paths of the table are then relative to
+`SafeAgents/`, the default build and the gate cover the strand libraries, and their namespaces are
+`SafeAgents.Power`, `SafeAgents.Steerability` and `SafeAgents.CIRL`. Working default (question 12 of
+Section 10): the event game form stays in `Core/Fin`.
+
+**Existing files and the batch move** (task 2.18). Of the modules of the table, these exist since
+Stage 1: `Core/Dist` (two files), `Core/Linear`, `Core/Eval`, `Core/Fin`, `Bridges/Mathlib`,
+`Examples/` (two files) and the file `Metrics/Goals.lean`, which holds goal labels, meaning maps,
+the humans' policy models and the first quantities of the linear machinery (discounted first-hit
+probabilities, sequence capabilities). Under the working defaults only this last file moves: task
+2.18 splits it between `Models/Goals` and `Power/Metrics`, and the folder `Metrics/` of Stage 1
+ceases to exist. Until then every document cites the existing files by their present paths, and a
+text that names `Metrics/` means this file. If question 11 or 12 is answered otherwise, the same
+batch moves the other files as the answer requires.
 
 Answered (question A1, 3 December 2026; register DR-2): the responsibility library is the Lake
 library `Responsibility` of this repository, outside the default build (Section 8.6); the first
@@ -3108,8 +3242,8 @@ sources, before writing any mathematics.
     fast pre-check; alone it cannot see axioms that enter through imported code.
   - Two source checks: no file under `SafeAgents/` imports `Trial.` or `wip.`; every file under
     `SafeAgents/` is reachable from the root file (a file that is not reachable is never built).
-    A third check enforces the import rule of Section 7.3: no file of `Core/` imports GameTheory
-    or the responsibility library (default; question D5).
+    A third check enforces the import rule of Section 7.3: no file of `Core/` imports GameTheory,
+    the responsibility library or `RevealingGoals` (default; question D5).
   - A plan for a declaration browser generated from the compiled library (as in
     `responsibility_theory`).
   - A checker for citations of Lean declarations in documents (`scripts/check_cites.py`) that
@@ -3295,28 +3429,48 @@ is still cheap.
 
 *Tasks.* One file in `Trial/` per item, containing definitions and theorem statements; `sorry` is
 allowed in this folder only. The files of tasks 2.3 and 2.14 are the first that import the
-responsibility library and GameTheory (questions A1 and A2, answered; Section 7.3).
+responsibility library and GameTheory (questions A1 and A2, answered; Section 7.3). Order of work:
+task 2.14 at the start, for the reason it gives; then task 2.1; then the other trials; task 2.18
+last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
 
-- 2.1 EMPO, the data the power metrics read, and no metric formula: goal labels and meaning maps
-  for both kinds of goal that are supported from the start, reach goals (sets of states, attained
-  at the first visit) and waypoint-sequence goals; goal weights as a general function into the
-  scalar field (1 per label in the flat case); the goal-averaging measure of Section 5.5, as an
-  object separate from the goal weights (default; question C1); the weight w on the states of
-  Section 5.5 and the named predicate that the landing probability of a target is at most its
-  weight (Assumption A of the trajectory-power note), which the compiled sketch does not have
-  (L6, L7); the policy model of the AI players as a parameter (decision 13), kept apart from the
-  policy that generates the path law (Section 5.6); and the signatures of the abstract objects of
-  task 3.8 (b) (each level of the power metrics, and the trajectory count, as a function of
-  models, without a formula), so that the core is known to carry them.
-  Axioms first, candidates later (the user, 3 December 2026): GAC, the trajectory count, IP, PP,
-  TP, LP, the exact layer and the power-law policy are not defined here. They enter in Stage 3
-  after the axioms of their level (Phase B), as the forms the axioms select or as candidates in a
-  verdict matrix; the questions about them (the exact layer and general ρ, register EM-9; the
-  scales, questions B1 and B2, register S3-1) move to task 3.2. The tests of the core's shape that
-  Section 6.2 assigns to this task (holding times under L2, the recursion for ρ = 1 under L5,
-  path-dependent cells under L6, the joint recursion of decision 13 under L11 and L12) use
-  recursions of the paper's kind as *shape tests*, named as such; they are not metric
-  definitions, and Phase A of Stage 3 does not use them.
+- 2.1 The power strand: statements only, and no metric formula (decision 16). The files, in
+  `Trial/Power/`, contain, in this order:
+  (a) The data that the power metrics read: goal labels and meaning maps for both kinds of goal that
+  are supported from the start, reach goals (sets of states, attained at the first visit) and
+  waypoint-sequence goals; goal weights as a general function into the scalar field (1 per label in
+  the flat case); the goal-averaging measure of Section 5.5, as an object separate from the goal
+  weights (default; question C1); the weight w on the states of Section 5.5 and the named predicate
+  that the landing probability of a target is at most its weight (Assumption A of the
+  trajectory-power note), which the compiled sketch does not have (L6, L7); the humans' policy
+  models, goal-conditioned policies and aiming maps (question B5); the policy model of the AI
+  players as a parameter (decision 13), kept apart from the policy that generates the path law
+  (Section 5.6).
+  (b) The first domain (decision 16), the EMPO paper's setting, written in both representations: as
+  a predicate on event game forms, and as a type of its own, the paper's stochastic game form built
+  on the core's distributions, with its interpretation map into event game forms and the statement
+  that the map respects path laws (the correspondence of task 3.1 (f), without proof). The trial
+  reports which representation carries (c) to (e) with less encoding overhead (question 13 of
+  Section 10).
+  (c) The abstract objects (task 3.8 (b)): each level of the power metrics, and the trajectory
+  count, as a function of models without a formula, on the domain of (b) and on event game forms in
+  general, so that the core is known to carry them.
+  (d) The operations on models that the axioms speak about (task 3.8 (b)), each with the statement
+  that the domain is closed under it; for the product of (I7) and its analogues, each reading
+  (question E2).
+  (e) The paper's 35 axioms as predicates on the abstract objects and the domain (task 3.8 (c)), and
+  the statements of the first theorems of Phase A: the form of GAC that (C1) to (C6) imply, the
+  necessity statement of the IP level, and the conflict between (C3) and (I7).
+  (f) The tests of the core's shape that Section 6.2 assigns to this task: holding times under L4,
+  the recursion for ρ = 1 under L5, path-dependent cells under L6, policies under full observation
+  and joint goal-conditioned policies under L11, the joint recursion of decision 13 under L12. They
+  use recursions of the paper's kind as *shape tests*, named as such; they are not definitions of
+  metrics, and Phase A of Stage 3 does not use them.
+  GAC, the trajectory count, IP, PP, TP, LP, the exact layer and the power-law policy are not
+  defined here (the user, 3 December 2026). They enter in Stage 3 after the axioms of their level
+  (Phase B), as the forms the axioms select or as candidates in a verdict matrix; the questions
+  about them (the exact layer and general ρ, register EM-9; the scales, questions B1 and B2,
+  register S3-1) are with task 3.2. The user reviews the statements of (b) to (e) before Checkpoint
+  2; Phase A of Stage 3 proves them and does not restate them (rule 37).
 - 2.2 Steerability, in two parts. (A) On any finite model, in the strategic setting of the
   steerability note: behaviour maps and partitions into cells, the capabilities p and q, S_r⁺
   and S_r, and the fleet aggregates F, which is the default, and F⁰, a named variant, each with
@@ -3420,12 +3574,29 @@ responsibility library and GameTheory (questions A1 and A2, answered; Section 7.
   grows with the square of the number of listed states, dominates; if it does, a table indexed by
   layers of the rank or by a search tree is tried.
 
+- 2.18 The batch move into the layout of Section 7.3 (decision 17), after the trials of tasks 2.1
+  and 2.2 and before the checkpoint; it needs the answers to questions 11 and 12 of Section 10.
+  Under the working defaults one file moves: `Metrics/Goals.lean` is split. Goal labels, meaning
+  maps, goal specifications and the humans' policy models go to `Models/Goals`. The discounted
+  first-hit probabilities, the sequence capabilities and `capability` go to `Power/Metrics` as
+  candidates, or to `Models/` under a name that belongs to no strand, if the trial of task 2.2 shows
+  that steerability reads them (decision 17). No statement changes, and declarations keep their
+  names; a rename that the move into `Models/` calls for is listed in `NAMES.md` in the same batch.
+  The batch also contains: the import lines and root import files; the layer rules of
+  `scripts/check_sources.py` (the core, then `Models/`, then the strand libraries); the import lines
+  of the trial files; and every citation of a moved declaration in the documents, the checkpoint
+  notes included, each of which gets a dated line saying that its paths were updated. It is made as
+  one commit through the gate, with `scripts/check_cites.py` passing (rules 10, 19 and 30).
+
 *Checkpoint 2 (freeze of the core interface, version 0.1).* Every trial file typechecks against the
-unchanged core, or the core was changed once, in one batch, and everything was checked again; a
-claims audit (rule 34). The checkpoint note lists every awkward spot (encoding overhead) and how
-it was resolved, reports the result of the test that task 0.5 named for each representation
-choice, and proposes options for L9. The questions of class B are answered before the freeze. The
-user approves the freeze.
+unchanged core, or the core was changed once, in one batch, and everything was checked again; the
+user has reviewed the statements of task 2.1 (b) to (e), and the representation of domains is fixed
+(question 13 of Section 10); the batch move of task 2.18 is made (questions 11 and 12 of Section
+10); a claims audit (rule 34). The checkpoint note lists every awkward spot (encoding overhead) and
+how it was resolved, reports the result of the test that task 0.5 named for each representation
+choice, and proposes options for L9. The questions of class B are answered before the freeze, except
+those that have moved: B1 and B2 (to task 3.2) and B4 (to the axiomatics of Stage 3, with the freeze
+of decision 1). The user approves the freeze.
 
 *What to look for.* Universe levels when models are stored in states (codes avoid this); beliefs
 after histories of probability zero (L9); dependent action types, and casts between action types;
@@ -3444,45 +3615,54 @@ notes); the order of work is the order below.
 
 *Tasks.*
 
-*Phase A: axioms (tasks 3.8, 3.4 and 3.5, in this order).* It starts on the paper's own setting,
-which needs no core, and may therefore begin before Stage 2 ends.
+*Phase A: axioms (tasks 3.8, 3.4 and 3.5, in this order).* It starts from the statements of the
+trial of task 2.1, which the user has reviewed at Checkpoint 2: they move from `Trial/` into
+`Power/Axioms` and `Models/` unchanged (rule 37), and Phase A proves them. Like the whole stage it
+starts after Checkpoint 2 (Section 7.2).
 
-- 3.8 The axiomatic characterisations of the power metrics (GAC, IP, PP, TP, LP, and the
-  trajectory count), as a main task (decision 15; the user's decisions of 3 December 2026), each
-  split into necessity, independence and sufficiency. The source is the paper itself: its setting,
-  axioms and propositions are stated in Lean directly from the paper, without an intermediate
-  write-up. Steps, in this order:
-  Files: `Power/Axioms` (Section 7.3). Scalars as decision 15 fixes them: everything over the generic field where possible (setting,
-  objects, operations, axioms, sufficiency, algebraic steps), necessity over ℝ.
-  (a) The paper's setting S-ADT as the paper has it, in its own types: discrete time, steps of
-  equal length, full observability, many humans and one robot, a finite acyclic stochastic game
-  form with terminal states, goal sets with coverage (G1). It needs no core; the embedding into
-  the core is task 3.1 (Phase B).
-  (b) The abstract objects: each level as a function of what the level below delivers, over a
-  class of models, with no formula; and the operations on models that the axioms speak about
-  (adding an unreachable goal, discounting all capabilities alike, transfers, adding an
-  all-powerful human or a final state, prepending, swapping, products of game forms), each defined
-  precisely. Where the paper leaves an operation open (the product of (I7) and its analogues;
-  question E2), each reading is defined and named.
-  (c) The axioms as printed, as Lean predicates on the abstract objects, with the paper's codes
-  (C1)–(C6), (I1)–(I7), (P0)–(P8), (T1)–(T8), (L1)–(L5); an axiom under another reading of an
-  operation, a modified axiom and a new one (for example those that select the GAC level's f and
-  F) get new codes, recorded in the glossary of `notes/power-axiomatics.md`.
+- 3.8 The axiomatic characterisations of the power metrics (GAC, IP, PP, TP, LP, and the trajectory
+  count), as a main task (decisions 15 and 16; the user's decisions of 3 December 2026), each split
+  into necessity, independence and sufficiency. The source is the paper itself: its setting, axioms
+  and propositions are stated in Lean directly from the paper, without an intermediate write-up.
+  Files: `Power/Axioms`, and `Models/` for the domain and the operations (Section 7.3). Scalars as
+  decision 15 fixes them: everything over the generic field where possible (domain, abstract
+  objects, operations, axioms, sufficiency, algebraic steps), necessity over ℝ. Steps, in this
+  order; the statements of (a) to (c) are those of the trial of task 2.1:
+  (a) The first domain (decision 16): the paper's setting S-ADT, that is, discrete time, steps of
+  equal length, full observability, many humans and one robot, a finite acyclic stochastic game form
+  with terminal states, goal sets with coverage (G1). It is a class of event game forms, in the
+  representation fixed at Checkpoint 2, not a model type beside the core. That the paper's metrics
+  on it agree with the framework's is task 3.1 (Phase B).
+  (b) The abstract objects: each level as a function on the domain, with no formula; that a level
+  reads only what the level below delivers is an axiom ((I1), (P0), (T1), (L1)), not part of its
+  type. And the operations on models that the axioms speak about (adding an unreachable goal,
+  discounting all capabilities alike, transfers, adding an all-powerful human or a final state,
+  prepending, swapping, products of game forms), each defined precisely and with the statement that
+  the domain is closed under it; an operation under which it is not closed is reported (decision 16
+  (b)). Where the paper leaves an operation open (the product of (I7) and its analogues; question
+  E2), each reading is defined and named.
+  (c) The axioms as printed, as Lean predicates on the abstract objects and the domain, with the
+  paper's codes (C1)–(C6), (I1)–(I7), (P0)–(P8), (T1)–(T8), (L1)–(L5); an axiom under another
+  reading of an operation, a modified axiom and a new one (for example those that select the GAC
+  level's f and F) get new codes, recorded in Section 2 of `notes/power-axiomatics.md`.
   (d) Necessity and consistency: what the axioms imply, level by level in the order of the chain,
   GAC, IP, PP, TP, LP (the user, 3 December 2026): GAC with the further axioms that fix f and F,
-  then each level on the forms below it, through the reductions to Q1–Q3 (below). A set of axioms
-  without a model is an impossibility theorem.
+  then each level on the forms below it, through the reductions to Q1–Q3 (below). The
+  functional-equation steps are stated once, on value profiles and without models; each result on
+  models names its domain and the realisation lemmas through which those steps apply (decision 16
+  (c)). A set of axioms without a model is an impossibility theorem.
   (e) Independence: for each axiom, a model of the others that violates it, over ℚ and lifted
   to every field. Such models are counterexamples, not candidates.
-  (f) Sufficiency of the forms that (d) delivers, over the generic field in log-free form, with
-  each axiom checked (rule 34). Only here
-  does a formula become a Lean definition of a metric.
+  (f) Sufficiency of the forms that (d) delivers, over the generic field in log-free form, with each
+  axiom checked (rule 34). Only here does a formula become a Lean definition of a metric.
   (g) The bridge G0 and the generalisation steps G1 to G6 (`notes/power-axiomatics.md`): on
   tree-shaped games with singleton goals, the axioms restated for the trajectory count as an
   abstract object, and its form derived; then one kind of data at a time, each step with a
   compatibility axiom. The count's treatment of unequal step lengths, of weights of states, humans
   and actions, and which events enter a trajectory goal's event sequence (question B4) are
-  consequences of stated axioms, not choices. Steps G1 to G6 need the core and Stage 2.
+  consequences of stated axioms, not choices. G0 narrows the domain and each of G1 to G6 widens it;
+  every step states its domain, and on a new domain a characterisation is proved anew, not inherited
+  (decision 16 (a)).
   (h) Later, not yet scheduled (the user, 3 December 2026): axioms that state properties of IP
   directly, without reference to goals, to find which of them distinguish the power metrics from
   metrics based on channel capacity, in particular `KlyubinEmpowerment` (`notes/power-axiomatics.md`).
@@ -3491,43 +3671,43 @@ which needs no core, and may therefore begin before Stage 2 ends.
   cases for such axioms (`notes/revealing-goals.md`).
 
   *Workflow for characterisations* (provisional, 3 December 2026; modelled on the responsibility
-  work, whose prompt log is in private storage; may change). (1) Axioms first: a level's work
-  starts from its axioms and the operations they use, never from a candidate formula. (2) An axiom
-  glossary: code, informal statement, source (as printed, modified, new, a draft of the user),
-  Lean statement; a code keeps its meaning. (3) A loop driven by the user's questions, proposed
-  axioms, constructions and small test cases: a precise version with its ambiguities named; a
-  quick prototype check, reported as p✓ or p✗ (rule 7); Lean proofs and counterexamples by agents
-  in the background, so the user can go on asking. (4) Candidate formulas (the paper's pragmatic
-  choices, the count of the trajectory-power note, the variants of the user's draft) come later:
-  after the axioms of their level are stated in Lean, as rows of a verdict matrix that records
-  which axioms each satisfies; they are test objects, not proposals. (5) The user decides
-  plausibility, weakenings and trade-offs; the report states what each choice costs. (6) Special
-  cases first: the paper's own setting and characterisations first (the user, 3 December 2026),
-  then the trajectory-goal form on trees with singleton goals, derived from the same axioms and
-  generalised first, since it has one level of aggregation less; the general goal-set version is
-  generalised afterwards; each generalisation satisfies a compatibility axiom and may replace
-  axioms of the special case (for example a symmetry among states by consistent weighting).
-  (7) The goal is a characterisation; if it is not reached, the result is the impossibility
-  theorems and the Pareto front of the candidates over the axioms and their weakenings, and the
-  choice is made there. No formula is adopted as a metric before then. The discounted first-hit
-  probabilities and sequence capabilities of `Metrics/Goals.lean` (Stage 1; to move to
-  `Power/Metrics`) are quantities of the
-  linear machinery; in Stage 3 they are candidates like any other, not the adopted GAC.
-  The necessity proofs share three representation results, used as named hypotheses
-  (rule 8a): (Q1) the quasi-arithmetic representation, Φ = F(Σ f(xᵢ)) on finite lists (additive
-  separability) and Φ(ℓ) = F(E_ℓ f) on lotteries; (Q2) invariance under scaling or translation
-  forces f to be a power, a logarithm, an exponential or affine (functional equations of Cauchy and
-  Pexider type under monotonicity); (Q3) composition additivity forces F to be a multiple of log₂.
-  Each characterisation is then an algebraic reduction of the level's axioms to the hypotheses of Q1
-  to Q3. A trial at the start of this stage states Q1 to Q3 and carries out the reduction for one
-  level (IP or LP). The characterisations have the form "the axioms imply the functional form"; the
-  paper does not claim the converse, which the sufficiency part adds. No theorem "the metrics
-  satisfy their axioms" is stated without a check of each axiom, and results of the kind of paper
-  axiom (I7), composition additivity, are stated with their exact hypotheses: by a counterexample
-  found in Stage 0, paper axiom (I7) fails for the paper's equations (1) and (2) with γ_h < 1 under
-  a synchronous product (for the user to confirm; question E2); with within-step multiplicativity
-  at the GAC level this becomes a conflict between (C3) and (I7) on one-shot synchronous products,
-  to be stated as an impossibility theorem under step (d).
+  work, whose prompt log is in private storage; may change). (1) Axioms first: a level's work starts
+  from its axioms and the operations they use, never from a candidate formula. (2) An axiom
+  glossary: code, informal statement, source (as printed, modified, new, a draft of the user), Lean
+  statement; a code keeps its meaning. (3) A loop driven by the user's questions, proposed axioms,
+  constructions and small test cases: a precise version with its ambiguities named; a quick
+  prototype check, reported as p✓ or p✗ (rule 7); Lean proofs and counterexamples by agents in the
+  background, one Lean step at a time (rule 39), so the user can go on asking. (4) Candidate
+  formulas (the paper's pragmatic choices, the count of the trajectory-power note, the variants of
+  the user's draft) come later: after the axioms of their level are stated in Lean, as rows of a
+  verdict matrix that records which axioms each satisfies; they are test objects, not proposals. (5)
+  The user decides plausibility, weakenings and trade-offs; the report states what each choice
+  costs. (6) Special cases first: the paper's own setting and characterisations first (the user, 3
+  December 2026), then the trajectory-goal form on trees with singleton goals, derived from the same
+  axioms and generalised first, since it has one level of aggregation less; the general goal-set
+  version is generalised afterwards; each generalisation satisfies a compatibility axiom and may
+  replace axioms of the special case (for example a symmetry among states by consistent weighting).
+  (7) The goal is a characterisation; if it is not reached, the result is the impossibility theorems
+  and the Pareto front of the candidates over the axioms and their weakenings, and the choice is
+  made there. No formula is adopted as a metric before then. The discounted first-hit probabilities
+  and sequence capabilities of `Metrics/Goals.lean` (Stage 1; moved by task 2.18) are quantities of
+  the linear machinery; in Stage 3 they are candidates like any other, not the adopted GAC.
+
+  The necessity proofs share three representation results, used as named hypotheses (rule 8a): (Q1)
+  the quasi-arithmetic representation, Φ = F(Σ f(xᵢ)) on finite lists (additive separability) and
+  Φ(ℓ) = F(E_ℓ f) on lotteries; (Q2) invariance under scaling or translation forces f to be a power,
+  a logarithm, an exponential or affine (functional equations of Cauchy and Pexider type under
+  monotonicity); (Q3) composition additivity forces F to be a multiple of log₂. Each
+  characterisation is then an algebraic reduction of the level's axioms to the hypotheses of Q1 to
+  Q3. The first step of Phase A states Q1 to Q3 and carries out the reduction for the first levels
+  of the chain, GAC and then IP. The characterisations have the form "the axioms imply the
+  functional form"; the paper does not claim the converse, which the sufficiency part adds. No
+  theorem "the metrics satisfy their axioms" is stated without a check of each axiom, and results of
+  the kind of paper axiom (I7), composition additivity, are stated with their exact hypotheses: by a
+  counterexample found in Stage 0, paper axiom (I7) fails for the paper's equations (1) and (2) with
+  γ_h < 1 under a synchronous product (for the user to confirm; question E2); with within-step
+  multiplicativity at the GAC level this becomes a conflict between (C3) and (I7) on one-shot
+  synchronous products, to be stated as an impossibility theorem under step (d).
 - 3.4 The weight theorem, a characterisation in the sense of task 3.8 for step G2: if a weight W ≥ 0
   satisfies (W1) and (W2) for all masses in (0, 1], then W(p) = (p/p₀)^(1−ζ) (Proposition 2 of the
   trajectory-power note). The hypotheses W ≥ 0 and the domain (0, 1] are part of the statement. It
@@ -3536,15 +3716,16 @@ which needs no core, and may therefore begin before Stage 2 ends.
   fields may be possible. In text that mixes strands, (W1) and (W2) are called the weight axioms
   (default, to be confirmed; register GL-3). The note is in the literature folder; whether that copy
   is the current version is to be confirmed with the user (question D16).
-- 3.5 Goals, needed by steps G1 to G6: labels and meaning maps, for reach goals and for
-  waypoint-sequence goals; an example of a goal about goals; the predicates for the special goal
-  types of Section 5.5.
+- 3.5 Goals, in `Models/Goals`, as the library version of what task 2.1 (a) tried; needed by steps
+  G1 to G6: labels and meaning maps, for reach goals and for waypoint-sequence goals; an example of
+  a goal about goals; the predicates for the special goal types of Section 5.5.
 
-*Phase B: formulas and their consequences (tasks 3.1, 3.2, 3.3, 3.6, 3.7, 3.9 and 3.10).* For each level
-it begins once Phase A has delivered that level's form, or its impossibility theorems and the
+*Phase B: formulas and their consequences (tasks 3.1, 3.2, 3.3, 3.6, 3.7, 3.9 and 3.10).* For each
+level it begins once Phase A has delivered that level's form, or its impossibility theorems and the
 user's choice among the candidates. Until then a formula appears here only as a candidate.
 
-- 3.1 The embedding theorem: the paper's finite acyclic stochastic game form is the synchronous
+- 3.1 The embedding theorem, with the forms that Phase A selected (its statement about path laws
+  is that of task 2.1 (b)): the paper's finite acyclic stochastic game form is the synchronous
   special case; GAC, IP and PP agree; LP agrees under per-event aggregation (ρ = 1). The paper's
   goals are reach goals (sets of states, attained at the first visit). The statement fixes six
   points (Section 5.6). (a) The rank is derived from the paper's acyclicity; in examples over ℚ it
@@ -3623,30 +3804,29 @@ user's choice among the candidates. Until then a formula appears here only as a 
   GameTheory, with `FOSG.Game` as the target and `runRandomizedFor` for the path law. A bridge holds
   for real scalars, rate 0, a fixed start state and resolved ambiguity. These bridges are
   cross-checks with a time box (question A2, answered; question C17).
-
-
-- 3.10 Proposed (for the user's approval; `notes/revealing-goals.md`): a comparison with the
-  goal-revelation paper, in a library `Bridges/RevealingGoals` outside the default build. That
-  paper's Lean development is copied into this repository as the Lake library `RevealingGoals`
-  (the user's decision, 3 December 2026: option (ii) of the note), from branch `lean-v2` at commit
-  56efe0f, with its MIT licence and attribution; outside the default build; the changes needed for
-  this project's Lean and Mathlib versions are recorded in the copy's README. Unlike
-  `Responsibility`, the copy may be adapted later (renaming, for example `empow` to
-  `KlyubinEmpowerment`; rebasing on the core), each change recorded. Bridge theorems: for one human, a Markov robot
+- 3.10 The goal-revelation paper (`notes/revealing-goals.md`). (a) Done (the user's decision of 3
+  December 2026, option (ii) of the note): the paper's Lean development is copied into this
+  repository as the Lake library `RevealingGoals`, from branch `lean-v2` at commit 56efe0f, with its
+  MIT licence and attribution, outside the default build. It compiles unchanged under this project's
+  versions, and `lake build AuditRevealingGoals` checks its axioms. Unlike `Responsibility`, the
+  copy may be adapted later (renaming, for example `empow` to `KlyubinEmpowerment`; rebasing on the
+  core); each change is recorded in the copy's README. (b) Planned, in a library
+  `Bridges/RevealingGoals` outside the default build: bridge theorems. For one human, a Markov robot
   policy and first-outcome reach goals, the project's GAC and IP (as selected in Phase B) equal the
-  paper's `Game.capability` and individual power, so that its chain (Fano floor ≤ goal revelation
-  ≤ directed information ≤ `KlyubinEmpowerment`) applies to the project's IP. After task 3.8 (h)
-  has begun; not a criterion of Checkpoint 3. The copy itself may be made earlier, to measure the
-  cost of moving it from v4.35.0 to this project's versions.
+  paper's `Game.capability` and individual power, so that its chain (Fano floor ≤ goal revelation ≤
+  directed information ≤ `KlyubinEmpowerment`) applies to the project's IP. Part (b) starts after
+  task 3.8 (h) has begun, with its statements put to the user first (rule 37).
 
-*Checkpoint 3.* Phase A: the setting, the abstract objects, the operations and the paper's axioms
-stated in Lean; the necessity reductions of the I- and P-levels; question E2 settled by a theorem
-(an impossibility, or a corrected axiom with its proof); the user's choices recorded. Phase B:
-tasks 3.1 to 3.6 proved without changes to the core (or with one batched change,
-explained in the note), task 3.6 without the harmful policy model as long as question E4 is open;
-one worked example over ℚ with exact numbers; a claims audit, which compares the scope of every
-claim in the stage's documents with the Lean statement cited for it; a checkpoint note. The bridges
-of task 3.9 are not a criterion (question A2, answered).
+*Checkpoint 3.* Phase A: the first domain, the abstract objects, the operations and the paper's
+axioms in the library, as reviewed at Checkpoint 2; the necessity results for at least the first
+three levels of the chain, GAC, IP and PP, each with its domain and its realisation lemmas; question
+E2 settled by a theorem (an impossibility, or a corrected axiom with its proof); tasks 3.4 and 3.5;
+the user's choices recorded. Phase B, for the levels whose form Phase A has delivered: tasks 3.1,
+3.2, 3.3 and 3.6 proved without changes to the core (or with one batched change, explained in the
+note), task 3.6 without the harmful policy model as long as question E4 is open; one worked example
+over ℚ with exact numbers. For the stage: a claims audit, which compares the scope of every claim in
+the stage's documents with the Lean statement cited for it; a checkpoint note. Tasks 3.7, 3.9 and
+3.10 are not criteria (for task 3.9: question A2, answered).
 
 #### Stage 4: responsibility, steerability, ambiguity and groups
 
@@ -4273,6 +4453,42 @@ Constraints:
   repository is not rewritten, and the Stage 0 notes are published in `notes/`. Once an archived
   version of the library is confirmed as published, Section 11 cites it.
 
+### 8.7 Step protocol
+
+Added in Version 3 (3 December 2026), after a day on which code was written before its design was
+settled, a claim entered this plan without a check against its principles, and files were committed
+that had not been compiled. The rules bind every session and every agent.
+
+35. **Specification before code.** A step is one task of Section 7.4 or a named part of one. Before
+    its first Lean file is written, its specification stands in this plan or in the note of its
+    task: what the step delivers, on which existing declarations it builds, where its files live
+    (Section 7.3), and what it leaves out. A new type is not introduced where an existing one serves
+    (principle 5); the specification names the existing declarations that were considered.
+36. **Open points are asked, not assumed.** If the specification needs a decision that this plan
+    marks as open, or one that it does not contain, the step does not start: the question is put to
+    the user with a proposal (Section 1.4). A general go-ahead from the user starts the next step
+    whose specification has no open point; it settles no open point.
+37. **Statements before proofs.** Definitions and theorem statements are written first, in `Trial/`,
+    where `sorry` is allowed, and are reviewed; proofs begin afterwards, and a proof does not change
+    a reviewed statement. A statement that turns out to be wrong or unprovable goes back to review,
+    with the reason.
+38. **Nothing that does not compile enters the repository.** A Lean file is added to a folder that a
+    Lake target compiles (the libraries and `Trial/`) only after `scripts/check.sh` has passed on
+    it, and a commit that changes Lean files is made through `scripts/gate.sh`. A draft that does
+    not compile yet is kept outside this repository; if it must survive the session, it goes to
+    private storage, and `HANDOVER.md` says where it is and what is missing. This restricts rule 12:
+    work in progress is pushed often, but only work that compiles.
+39. **One step at a time.** A step is closed when its checks have passed, the registers it touches
+    (`NAMES.md`, `DECISIONS.md`, `HANDOVER.md`, the README files, the notes) are updated in the same
+    commit, and the commit is pushed. The next step opens after that, and no step opens while a
+    build of an earlier one is running (rule 9).
+40. **A change of this plan is one recorded batch.** Before the change, the places that state or use
+    the changed point are listed by a search across this plan, the registers and the notes; all of
+    them are changed in one commit; and the change is recorded in the section "What changed" of the
+    current version (Section 1.6), with its date. A statement that a stage or a task needs less than
+    Section 7.2 says is a change of Sections 7.1 and 7.2: it is made there, with the user's
+    approval, or not at all.
+
 ---
 
 ## 9. Success criteria, checkpoint notes and changes of course
@@ -4286,9 +4502,9 @@ A definition or theorem in the main build is done when:
   `Classical.choice` and `Quot.sound`. The textual search for `sorry` and added axioms is a fast
   pre-check; alone it cannot see axioms that enter through imported code;
 - it is stated over a generic ordered field wherever the mathematics allows (ℝ only where logarithms
-  or real powers are needed). Bridge theorems into real-valued types of Mathlib or GameTheory are
-  stated for real scalars; they never replace a statement over the generic field
-  (question A2, answered);
+  or real powers are needed, and for the necessity part of a characterisation, decision 15). Bridge
+  theorems into real-valued types of Mathlib or GameTheory are stated for real scalars; they never
+  replace a statement over the generic field (question A2, answered);
 - definitions that produce values have transfer lemmas;
 - it is invariant under relabelling wherever that applies;
 - each new definition has at least one exact example (over ℚ);
@@ -4465,6 +4681,23 @@ Ask each question when the stage in brackets begins, together with your proposal
 10. (Any stage) The time box for each stage. Answered for Stage 0: 12 hours; work stops at
     Checkpoint 0 for the user's approval. The time boxes of the later stages are still asked for,
     each when its stage begins.
+11. (Stage 2, before task 2.18) The form of the libraries of decision 17. Working default: each is a
+    folder of the one Lake library `SafeAgents` (`SafeAgents/Models`, `SafeAgents/Power` and so on),
+    so that module names and namespaces agree, one build and one audit cover everything, and the
+    package has no module names as general as `Models` or `Power`, which in Lean are global across
+    packages. Alternative: Lake libraries of their own at the top level of the repository
+    (`Models/`, `Power/` and so on), literally next to `Responsibility/`; then every existing file
+    moves, and the gate, the audit and the source checks are extended to each library.
+12. (Stage 2, before task 2.18) Whether the event game form belongs to the library `Models` or stays
+    in the core. Working default: it stays in `Core/Fin`, so that what freezes at Checkpoint 2 is
+    the folder `Core/` as it then stands, and the word "core" keeps one meaning; `Models` then holds
+    what is model-like above it. Alternative, as the user first worded the proposal: `Models`
+    contains the event game form, and `Core/` keeps the mathematics that knows no games
+    (distributions, linear systems, the evaluator); the frozen part is then `Core/` together with
+    the base files of `Models`, and Section 4.7 says so.
+13. (Stage 2, task 2.1; Checkpoint 2) The representation of domains (decision 16): a predicate on
+    event game forms, or a type with an interpretation map into them. It is decided from the report
+    of the trial, which writes the EMPO paper's setting both ways.
 
 **Questions found in Stage 0.** The inspection of the sources raised 83 further questions. They are
 not repeated here: `notes/questions.md` holds them, each with its options, a recommended default

@@ -1,11 +1,15 @@
-# The goal-revelation paper and its Lean development: what to take over (proposal)
+# The goal-revelation paper and its Lean development: digest, and how it is taken over
 
-Status: a proposal; the version question is decided (option (ii), 3 December 2026), the rest awaits the user. Source: Ruiz-Serra, Gavenčiak and
-Heitzig, "Goal Revelation as a Bridge Between Information-Theoretic Empowerment and
-Capability-Based Human Power" (arXiv:2611.07247; the draft of version 2, dated 23 November 2026,
-is in private storage), and the repository `RuizSerra/revealing-goals` (MIT licence; Lean 4.35.0,
-Mathlib v4.35.0, branch `lean-v2`, directory `lean/`, 18 files, about 6,500 lines, no `sorry`,
-standard axioms only according to its `audit.py`; not built here).
+Status (3 December 2026): the copy is made (option (ii), the user's decision; plan task 3.10 (a));
+the bridge theorems of Section 3 are planned, and their statements go to the user first (plan task
+3.10 (b)). Source: Ruiz-Serra, Gavenčiak and Heitzig, "Goal Revelation as a Bridge Between
+Information-Theoretic Empowerment and Capability-Based Human Power" (arXiv:2611.07247; the draft of
+version 2, dated 23 November 2026, is in private storage), and the repository
+`RuizSerra/revealing-goals` (MIT licence; Lean 4.35.0, Mathlib v4.35.0, branch `lean-v2`, directory
+`lean/`, 18 files, about 6,500 lines, no `sorry`, standard axioms only according to its `audit.py`).
+The copy in this repository, `RevealingGoals/`, builds unchanged under Lean and Mathlib v4.36.0, and
+its axiom audit here (`lake build AuditRevealingGoals`) reports 890 declarations and the standard
+axioms only.
 
 ## 1. What the paper proves
 
@@ -56,26 +60,26 @@ all over ℝ.
    log-evidence instead of (I6)/(I7)). Speculative; noted for Phase A step A6.
 5. **Method.** Its audit freezes every definition and statement in `baseline/` before any proof
    and re-checks them unchanged up to whitespace (`audit.py`, `make_check.py`). The same discipline
-   fits Phase A well: the axiom statements should not drift while proofs are found.
+   fits Phase A well: the axiom statements should not drift while proofs are found (plan rule 37).
 
-## 3. Proposal: how to take it over
+## 3. How it is taken over
 
 - **Not into the core, not into `Power/Axioms`.** Its quantities are formulas (candidates), and
-  information quantities need logarithms, so they live over ℝ only. Phase A is unaffected except
-  for points 2 to 5 above, which go into the notes of the axiomatics.
-- **A comparison library `Bridges/RevealingGoals`** (task 3.10, Phase B), outside the default
-  build, like `Bridges/GameTheory`: their development as a dependency, pinned to a commit, and
-  bridge theorems from this project's models into their `Game` structure: for one human, a Markov
-  robot policy and first-outcome reach goals, the project's GAC (in `Power/Metrics`) equals
-  `Game.capability` and IP equals their `indPower`; their chain then applies to the project's IP.
-  Their `empow` gets the name `KlyubinEmpowerment` there, the only place where a channel-capacity
-  quantity is defined or used (plan Section 2.4, amended).
-- **Versions: decided, option (ii)** (the user, 3 December 2026): a copy of their
-  `lean/RevealingGoals` (branch `lean-v2`, commit 56efe0f) in this repository as the Lake library
-  `RevealingGoals`, outside the default build, with their licence and attribution, and with the
-  smallest changes needed for v4.36.0, recorded. Reason given: the copy can later be adapted, for
-  example by renaming (`empow` to `KlyubinEmpowerment`) or by rebasing parts on the core. Every
-  change is recorded in the copy's README, so that the relation to their audited version stays
-  traceable.
-- **When.** After the axioms of the IP level are stated (step A4) and the IP form is selected
-  (Phase B of the IP level), together with task 3.8 (h). Not before Checkpoint 3.
+  information quantities need logarithms, so they live over ℝ only. Phase A is unaffected except for
+  points 2 to 5 above, which go into the notes of the axiomatics.
+- **The copy: done** (option (ii), the user, 3 December 2026). Their `lean/RevealingGoals` (branch
+  `lean-v2`, commit 56efe0f) is in this repository as the Lake library `RevealingGoals`, outside the
+  default build, with their licence and attribution. No change was needed for v4.36.0. Reason given
+  for a copy: it can later be adapted, for example by renaming (`empow` to `KlyubinEmpowerment`) or
+  by rebasing parts on the core. Every change is recorded in the copy's README, so that the relation
+  to their audited version stays traceable.
+- **A comparison library `Bridges/RevealingGoals`: planned** (plan task 3.10 (b), Phase B), outside
+  the default build, like `Bridges/GameTheory`: bridge theorems from this project's models into the
+  `Game` structure of the copy. For one human, a Markov robot policy and first-outcome reach goals,
+  the project's GAC (in `Power/Metrics`) equals `Game.capability` and IP equals their `indPower`;
+  their chain then applies to the project's IP. Their `empow` is referred to as `KlyubinEmpowerment`
+  there. The copy and this bridge are the only places where a channel-capacity quantity is defined
+  or used (plan Section 2.4).
+- **When.** The bridge theorems: after the IP form is selected (Phase B of the IP level) and task
+  3.8 (h) has begun; their statements go to the user first. They are not a criterion of Checkpoint
+  3.

@@ -3,8 +3,8 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-Last update: 3 December 2026, at Checkpoint 1 (Stage 1 finished; PR #2 open), before a change of
-account.
+Last update: 3 December 2026, after Checkpoint 1 (Stage 1 finished; PR #2 open, not yet approved);
+plan Version 3.
 
 ## 1. What this project is
 
@@ -21,6 +21,7 @@ decisions is Section 6 of the plan and, from Checkpoint 0 on, `DECISIONS.md`.
 | `mensch72/-claude-sandbox` | private | private storage across sessions: unpublished literature, agents' raw reports | push |
 | `mensch72/responsibility_theory` | private | the original of the responsibility library; frozen at `3b9918d` since 3 December 2026, its Lean sources now live here as `Responsibility/` | none (do not touch) |
 | `elazarg/GameTheory` | public | external game-theory library (Lean `v4.36.0`), to stay compatible with | read (anonymous clone) |
+| `RuizSerra/revealing-goals` | public | source of the copied library `RevealingGoals/` (branch `lean-v2`, commit `56efe0f`; MIT licence) | read (anonymous clone) |
 | `mensch72/chatlog` | — | passive chat log, written by a hook; ignore it | none |
 
 Working branch of this repository: `ccr-bf0cd22b-nf1891` (since 3 December 2026; it continues
@@ -29,10 +30,12 @@ decision, 3 December 2026); the session branch is fast-forwarded into it after e
 session may be assigned another branch name; then start that branch from the latest one
 (`ccr-bf0cd22b-nf1891`), and keep PR #2 in mind (below).
 
-Pull requests: #1 (Checkpoint 0) merged into `claude/sweet-gates-o2r9qv`, the default branch.
-#2 (Checkpoint 1, from `ccr-bf0cd22b-nf1891`) is open and awaits the user's review and merge. If
-the new session works on another branch, either push to `ccr-bf0cd22b-nf1891` until #2 is merged,
-or tell the user that #2 does not contain the new commits.
+Pull requests: #1 (Checkpoint 0) merged into `claude/sweet-gates-o2r9qv`, the default branch. #2
+(Checkpoint 1, from `ccr-bf0cd22b-nf1891`) is open and awaits the user's review and merge. Its
+branch also carries the commits made after the checkpoint (plan Version 3, the notes on the
+axiomatics, the copy `RevealingGoals/`), and its description says so. If the new session works on
+another branch, either push to `ccr-bf0cd22b-nf1891` until #2 is merged, or tell the user that #2
+does not contain the new commits.
 
 ## 3. Setting up a fresh container
 
@@ -113,25 +116,47 @@ The paths are listed in `.gitignore`; never commit them here.
     in `notes/questions.md`). The user's working view: keep (C3) over (I7) (reason: with
     γ_h^ζ > γ_r the robot would commit to everything at time zero); look for a weakened (I7)
     (undiscounted, or over sequential composition).
-  - **No Lean work on the axiomatics yet** (the user, 3 December 2026): the ideas are notes only.
-  - Plan reworked (the user, 3 December 2026): **axioms first, formulas later.** Stage 3 is split
-    into Phase A (task 3.8, then 3.4 and 3.5: the paper's setting, abstract objects, operations
-    and axioms in Lean; necessity, impossibility, independence; sufficiency of the selected forms)
-    and Phase B (tasks 3.1, 3.2, 3.3, 3.6, 3.7, 3.9: formulas and their consequences). Task 2.1
-    defines no metric formula. The paper is the source: no restating it in notes. The Phase A work
-    plan (steps A1 to A9, decisions 1 to 6) is in `notes/power-axiomatics.md` Section 1 and awaits
-    the user's approval before any Lean work.
-  - Scalars in Phase A as decision 15 says: the generic field wherever possible, ℝ only for
-    necessity. Order of work along the chain: GAC, IP, PP, TP, LP. Strand libraries (the user):
-    Lake libraries `Power`, `Steerability`, `CIRL` next to `Responsibility`, each with `Axioms`
-    and `Metrics`; `Metrics/Goals.lean` is split when Phase A starts, after PR #2 is merged
-    (plan Section 7.3).
+- Plan Version 3 (3 December 2026; plan Section 1.6), written after a day on which code was begun
+  before its design was settled:
+  - **Axioms first, formulas later** (decision 16). Stage 3 has Phase A (tasks 3.8, 3.4, 3.5: what
+    the axioms imply) and Phase B (tasks 3.1, 3.2, 3.3, 3.6, 3.7, 3.9, 3.10: formulas and their
+    consequences). Task 2.1 defines no metric formula: it is the trial of the statements of Phase A
+    (the data, the first domain, the abstract objects, the operations, the 35 axioms, the first
+    theorem statements). The paper is the source: no restating it in notes.
+  - **Domains** (decision 16; the user's idea, from social choice theory): every axiom and every
+    characterisation names its class of models. The paper's setting is the first domain, a class of
+    event game forms, not a type beside the core. Its Lean representation (a predicate, or a type
+    with an interpretation map) is settled by the trial of task 2.1.
+  - **Withdrawn**: the claim that Phase A needs no core and may begin before Stage 2 ends. All of
+    Stage 3 starts after Checkpoint 2.
+  - **Libraries** (decision 17): the core `Core/`; `Models/` for what is model-like above it (goals,
+    the humans' policy models, domains, operations on models); the strand libraries `Power`,
+    `Steerability`, `CIRL` next to `Responsibility`, each with `Axioms` and `Metrics`. Files move
+    only in the batch of task 2.18 (under the working defaults only `Metrics/Goals.lean`). Open:
+    questions 11 and 12 of plan Section 10.
+  - **Step protocol** (plan Section 8.7, rules 35 to 40): specification before code; open points are
+    asked, not assumed; statements before proofs; nothing that does not compile enters the
+    repository (drafts stay outside it, in private storage if they must survive); one step at a
+    time; a change of the plan is one recorded batch.
+  - Scalars as decision 15 says: the generic field wherever possible, ℝ only for necessity. Order of
+    the levels: GAC, IP, PP, TP, LP. The channel-capacity measure is always `KlyubinEmpowerment`.
+  - The goal-revelation development (Ruiz-Serra, Gavenčiak, Heitzig; MIT licence) is copied as the
+    Lake library `RevealingGoals/` (plan task 3.10 (a); credit in `RevealingGoals/README.md` and
+    `NOTICE`). It builds unchanged, outside the default build; `lake build AuditRevealingGoals`
+    audits its axioms.
+  - **No Lean work on the axiomatics before Stage 2 has begun**, and then only as task 2.1 with its
+    specification agreed (rule 35). A file written too early, `Power/Axioms/Setting.lean`, was
+    removed.
 - Working mode (revised 3 December 2026, for cost): main session on a mid-priced model at high
   effort; no multi-agent workflows by default; single agents for well-scoped tasks (one per task,
   not panels), cheaper models for reading, merging and consistency checks; workflows only where
   the user asks or an independent check pays. Push often; maintain this file.
 
 ## 5. State of the work
+
+**Now.** Checkpoint 1 awaits the user's approval (PR #2). The plan is at Version 3. Nothing of Stage
+2 has started, and no Lean file has been added since the checkpoint except the copied library
+`RevealingGoals/` with its audit file. Commits that change Lean go through `scripts/gate.sh`.
 
 Stage 1 (the finite core; plan Section 7.4, tasks 1.1 to 1.12) is finished up to Checkpoint 1:
 `checkpoints/CHECKPOINT-1.md` maps each task to its Lean declarations, records the claims audit
@@ -153,8 +178,6 @@ Lean 4.36 / Mathlib notes from Stage 1: `if_pos`/`if_neg` are deprecated (use
 `simp only [not_exists, not_and, ne_eq, not_not]`); `omit [...] in` goes before the docstring;
 `decide +kernel` for examples over ℚ; lists built with `mergeSort` cannot be decided (use the
 theorems); lines at most 100 characters (count characters, not bytes).
-
-Stage 0 (set-up and representation choices) is finished; its record follows.
 
 Stage 0 (set-up and representation choices) is finished; its record follows.
 
@@ -182,10 +205,11 @@ outputs (`agent-logs/`, inventory in `agent-logs/INVENTORY.md`).
 
 The notes (`notes/*.md`) are public since the answer to question A4 (3 December 2026).
 
-Next: the user merges PR #2 (or asks for changes). Then Stage 2 (trial definitions and design
-counterexamples; plan Section 7.4); the first axiomatics work item (the paper's setting and
-axioms, I- and P-levels first) may run as a Stage 2 trial, but only when the user asks for Lean
-work on it. Open axiomatics items are listed in `notes/power-axiomatics.md`.
+Next: the user approves Checkpoint 1 and merges PR #2 (or asks for changes), and answers questions
+11 to 13 of plan Section 10 or lets the working defaults stand. Then Stage 2 (trial definitions and
+design counterexamples; plan Section 7.4) in the order the plan gives: task 2.14, then task 2.1 (the
+power strand's statements), each as a step under the protocol of plan Section 8.7. Open axiomatics
+items are listed in `notes/power-axiomatics.md`.
 
 ## 6. Where intermediate results are
 

@@ -1,34 +1,56 @@
 # Axiomatics of the power metrics: work plan, axioms, findings, candidates (draft)
 
-Status: a draft for the user's review (3 December 2026). Everything here may change; nothing here is
-a decision, and no formula below is adopted. Plan: task 3.8 (Phase A of Stage 3). Order of work
-(the user, 3 December 2026): **the axioms come first, candidate formulas later.** The paper already
-states its setting and axioms; they are formalised from the paper directly, not restated here.
-This note holds the work plan, the codes of axioms that are not in the paper, the findings, and,
-last, the candidates.
+Status: a draft for the user's review (3 December 2026; revised with plan Version 3). Everything
+here may change; nothing here is a decision, and no formula below is adopted. Plan: decision 16;
+task 2.1 (the statements, as a trial of Stage 2) and task 3.8 (the proofs, Phase A of Stage 3).
+Order of work (the user, 3 December 2026): **the axioms come first, candidate formulas later.** The
+paper already states its setting and axioms; they are formalised from the paper directly, not
+restated here. This note holds the work plan, the codes of axioms that are not in the paper, the
+findings, and, last, the candidates.
 
-## 1. Work plan for Phase A (for approval before any Lean work)
+## 1. Work plan (statements in Stage 2, proofs in Stage 3)
 
-**Setting (S-ADT).** Discrete time with steps of equal length; full observability (policies read the
-state); many humans and one robot; a finite, acyclic stochastic game form with terminal states; for
-each human h a set 𝒢_h of reach goals (sets of states) with coverage (G1); human policies
-π_h(s, g_h), the robot's policy π_r.
+**Order of stages.** Nothing here starts before Stage 2 (plan Section 7.2). An earlier version of
+this section let step A1 start "in its own types", on Mathlib only; that is withdrawn (plan Section
+1.6). Steps A1 to A4 are the trial of plan task 2.1: statements only, in `Trial/Power/`, reviewed by
+the user before Checkpoint 2. Steps A5 to A9 are Phase A of Stage 3: they prove the reviewed
+statements and do not restate them (plan rule 37). No formula of a metric is defined before step A8.
+The paper is `main_text.tex` and `appendix.tex` of the private copy.
 
+**The first domain (S-ADT)** (plan decision 16). Discrete time with steps of equal length; full
+observability (policies read the state); many humans and one robot; finite and acyclic, with
+terminal states; for each human h a set 𝒢_h of reach goals (sets of states) with coverage (G1);
+human policies π_h(s, g_h), the robot's policy π_r. It is a class of event game forms, not a model
+type beside the core: either a predicate on `EventGameForm`, or the paper's stochastic game form as
+a type built on the core's distributions, with an interpretation map into `EventGameForm` whose
+range is the domain. Step A1 writes both, and Checkpoint 2 fixes one (question 13 of plan Section
+10).
 
-**Steps** (each a Lean deliverable; the paper is `main_text.tex` and `appendix.tex` of the private
-copy; no formula of a metric is defined before step A8).
+| Step | Deliverable | Plan | Needs |
+|---|---|---|---|
+| A1 | The first domain in both representations; the interpretation map into `EventGameForm` and the statement that it respects path laws | task 2.1 (b) | the core (`Core/Dist`, `Core/Fin`) |
+| A2 | The abstract objects, without formulas: GAC as a function of (model, profile, human, goal, state); IP, PP, TP, LP as functions of models (whether a level reads only the level below is an axiom, (I1), (P0), (T1), (L1), not part of the type) | task 2.1 (c) | A1 |
+| A3 | The operations the axioms use, each with the statement that the domain is closed under it: adding an unreachable goal (I4); discounting all capabilities alike (I6, P5, T7, L4); transfers (I5, P6); adding an all-powerful human or a final state (P4, T4); prepending (T5); swapping (T6); independent products of game forms and policies with conjunction goals (I7, P8, T8, L5), in each reading named in Section 2 | task 2.1 (d) | A1, A2 |
+| A4 | The 35 axioms as printed, (C1)–(C6), (I1)–(I7), (P0)–(P8), (T1)–(T8), (L1)–(L5), as predicates on the abstract objects and the domain; ambiguities named, each reading with its own code; the statements of the first theorems (the GAC form from (C1)–(C6), necessity at the IP level, the (C3)/(I7) conflict) | task 2.1 (e) | A2, A3 |
+|  | *Checkpoint 2: the user has reviewed A1 to A4; the representation of domains is fixed* |  |  |
+| A5 | Necessity at the GAC level: Proposition 1 ((C1)–(C6) give the quasi-arithmetic form); the axioms of Section 2 that select f and F | task 3.8 (d) | A4 |
+| A6 | Necessity at the levels above, in the order of the chain, IP, PP, TP, LP: the functional-equation steps on value profiles, without models (reductions to Q1–Q3, named hypotheses, rule 8a, following the paper's appendix proofs); the realisation lemmas that carry them to the domain; at the IP level, the (C3)/(I7) impossibility as a theorem, with each reading of the product | task 3.8 (d) | A4, A5 |
+| A7 | Independence: for each axiom a model of the others that violates it (over ℚ, lifted to every field) | task 3.8 (e) | A4 |
+| A8 | Sufficiency of the forms A5 and A6 deliver, over K in log-free form, each axiom checked (rule 34); only now a formula is a metric | task 3.8 (f) | A5, A6 |
+| A9 | G0: on trees with singleton goals, a narrower domain, the axioms restated for the count as an abstract object; its form derived (Section 3) | task 3.8 (g) | A6, A8 |
 
-| Step | Deliverable | Needs |
-|---|---|---|
-| A1 | S-ADT in its own types: finite acyclic stochastic game form with terminal states, humans and one robot, policies (π_h(s, g_h), π_r), goal sets with (G1), the path law needed by (C1) | Mathlib only |
-| A2 | The abstract objects, without formulas: GAC as a function of (model, profile, human, goal, state); IP, PP, TP, LP as functions of models (whether a level reads only the level below is an axiom, (I1), (P0), (T1), (L1), not part of the type) | A1 |
-| A3 | The operations the axioms use: adding an unreachable goal (I4); discounting all capabilities alike (I6, P5, T7, L4); transfers (I5, P6); adding an all-powerful human or a final state (P4, T4); prepending (T5); swapping (T6); independent products of game forms and policies with conjunction goals (I7, P8, T8, L5), in each reading named in Section 2 | A1, A2 |
-| A4 | The 35 axioms as printed, (C1)–(C6), (I1)–(I7), (P0)–(P8), (T1)–(T8), (L1)–(L5), as predicates on the abstract objects; ambiguities named, each reading with its own code | A2, A3 |
-| A5 | Necessity at the GAC level: Proposition 1 ((C1)–(C6) give the quasi-arithmetic form); the axioms of Section 2 that select f and F | A4 |
-| A6 | Necessity at the levels above, in the order of the chain, IP, PP, TP, LP: the reductions to Q1–Q3 (named hypotheses, rule 8a), following the paper's appendix proofs; at the IP level, the (C3)/(I7) impossibility as a theorem, with each reading of the product | A4, A5 |
-| A7 | Independence: for each axiom a model of the others that violates it (over ℚ, lifted to every field) | A4 |
-| A8 | Sufficiency of the forms A5 and A6 deliver, over K in log-free form, each axiom checked (rule 34); only now a formula is a metric | A5, A6 |
-| A9 | G0: on trees with singleton goals, the axioms restated for the count as an abstract object; its form derived (Section 3) | A6, A8 |
+**What a domain changes** (plan decision 16). (a) An axiom on a wider domain implies the same axiom
+on a narrower one, but a characterisation carries over in neither direction: each of the steps G0 to
+G6 (Section 3) needs its own uniqueness proof and a compatibility axiom. (b) That the domain is
+closed under an operation is a statement of step A3; an operation that leaves the domain shows that
+the axiom using it is not an axiom on that domain. (c) Necessity needs realisation lemmas: the value
+profiles on which a functional equation is solved must occur in models of the domain. Two points to
+check when A4 and A6 are stated (hand observations, not verified). First, under coverage (G1) every
+state lies in some goal, so every capability profile that a state of a model realises has an entry
+1, and a profile obtained by "discounting all capabilities alike" ((I6), (P5), (T7), (L4)) is then
+realised at no state, while the paper's proof of the IP proposition solves its equations on
+[0, γ_h]^n without the zero vector. Second, on trees with singleton goals (G0) the realised profiles are
+more special still, so uniqueness may fail there even where it holds on S-ADT.
 
 **Already decided, not questions** (plan decision 15 and the amendment to decision 7):
 
@@ -42,11 +64,11 @@ copy; no formula of a metric is defined before step A8).
   over ℝ.
 - Q1–Q3 and other established theorems enter as named hypotheses (rule 8a).
 
-**Decided already:** the order of the chain, GAC, IP, PP, TP, LP (the user); the location, the
-Lake library `Power`, Phase A in `Power/Axioms`, formulas in `Power/Metrics` (the user; plan
-Section 7.3).
+**Decided already:** the order of the chain, GAC, IP, PP, TP, LP (the user); the location (plan
+decision 17, Section 7.3): the domain and the operations in `Models/`, the abstract objects, the
+axioms and the theorems in `Power/Axioms`, formulas in `Power/Metrics`.
 
-**Decisions for the user before A1** (working defaults in brackets):
+**Decisions for the user before steps A1 and A3** (working defaults in brackets):
 
 1. The readings of the product in (I7), (P8), (T8), (L5) to formalise [the synchronous product as
    printed, which is the one that fits discretised continuous time (Section 2), with two readings
@@ -63,11 +85,10 @@ equations (1) and (2) with γ_h < 1 under a synchronous product (question E2); (
 composition axioms need a precise product of game forms; and the GAC level is characterised only
 up to f and F.
 
-
 ## 2. Axioms not in the paper (codes, sources, status)
 
 Codes keep their meaning; a modified axiom gets a new code. All entries below are proposals, with
-hand derivations to be checked in Lean (step A6); none is adopted.
+hand derivations to be checked in Lean (steps A5 and A6); none is adopted.
 
 **Axioms that select the GAC form f = id, F = γ · id** (the user asked for them, 3 December
 2026; a hand derivation, to be checked in Lean; independence not yet examined). Write the form of
@@ -206,16 +227,17 @@ the human's policy model (bounded rationality), behaviour under adding uncontrol
 ## 3. Path of generalisation
 
 **Bridge step G0 (inside S-ADT): goal sets → trajectory goals, from the same axioms.** Restrict
-S-ADT to tree-shaped game forms with singleton goals, 𝒢_h = {{s′} : s′ ∈ S}. On a tree, reaching
-{s′} from s means following the unique path from s to s′, so a singleton goal is a trajectory goal
-(the path; the empty sequence is the goal {s}, with GAC = 1), and singletons off the subtree of s
-have GAC = 0, which (I4) makes irrelevant. Order: first the axioms of the GAC and IP levels,
-restricted to this class, are restated as axioms on one abstract object, the count V_h (a function
-of models and states, with IP_h = ld V_h as its definition up to the scale); then its form is
-derived from them, with the hypothesis that h's policy for the goal {s′} aims at the next state on
-the path (the stepwise hypothesis of plan Section 5.6). If the selected forms are the paper's, the
-outcome should be candidate N2 (Section 5); that is a check, not the starting point. The trajectory form has one level of aggregation less: GAC and IP merge into the count,
-and there is no goal set.
+S-ADT to tree-shaped game forms with singleton goals, 𝒢_h = {{s′} : s′ ∈ S}; this is a narrower
+domain (plan decision 16). On a tree, reaching {s′} from s means following the unique path from s to
+s′, so a singleton goal is a trajectory goal (the path; the empty sequence is the goal {s}, with GAC
+= 1), and singletons off the subtree of s have GAC = 0, which (I4) makes irrelevant. Order: first
+the axioms of the GAC and IP levels, restricted to this class, are restated as axioms on one
+abstract object, the count V_h (a function of models and states, with IP_h = ld V_h as its
+definition up to the scale); then its form is derived from them, with the hypothesis that h's policy
+for the goal {s′} aims at the next state on the path (the stepwise hypothesis of plan Section 5.6).
+If the selected forms are the paper's, the outcome should be candidate N2 (Section 5); that is a
+check, not the starting point. The trajectory form has one level of aggregation less: GAC and IP
+merge into the count, and there is no goal set.
 
 **Then the trajectory form is generalised, one kind of data at a time** (the user,
 3 December 2026). Each step adds data and must satisfy a *compatibility axiom*: restricted to the
@@ -237,7 +259,6 @@ The order of G2 and G3 is open. **The general goal-set version** (IP over an arb
 
 ## 4. Operations needed beyond the paper (to be made precise when their step comes)
 
-
 1. Splitting a state into micro-states with the same future, nature spreading by weight (G2).
 2. Merging two consecutive steps (G3). Open: whether the merged step's successors are the states
    s″ (two-step goals then lose their intermediate state, and the merged reach probabilities are
@@ -256,7 +277,6 @@ The order of G2 and G3 is open. **The general goal-set version** (IP over an arb
 | PP(s) | (P0)–(P8) | separable; f(x) = −α 2^(−ξx); PP = −λ ld Σ_h 2^(−ξ IP_h) |
 | TP(s_≥t) | (T1)–(T8) | three forms; the paper picks −λ ld Σ_u γ_r^(u−t) 2^(−η PP(s_u)), η > 0 |
 | LP(s) | (L1)–(L5) | three forms; the paper picks −λ ld E 2^(−ρ TP), ρ > 0 |
-
 
 **Formulas for the generalisations.**
 
