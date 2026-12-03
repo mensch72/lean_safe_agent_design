@@ -4,7 +4,10 @@ Status: the record of a review made on 3 December 2026 at the user's request, wi
 leaves open. It is not a decision and it changes nothing: no Lean file, no decision of the plan and
 no register entry is changed by it. The batch that applies it is listed in Section 8 and waits for
 the user's answers to the four questions of Section 7. Line numbers are those of commit `520b97e`;
-"plan n" is line n of `plan.md`.
+"plan n" is line n of `plan.md`. One item of the batch is applied, item 5 of Section 8 (the word
+"instance"), because it depends on none of the four questions: commits `010964c` (plan and
+handover), `fb45020` (the trial file of the first domain) and the commit that adds this sentence
+(the notes).
 
 ## 1. Why this review
 
@@ -26,7 +29,8 @@ The user's rulings of 3 December 2026 that led to it, each in this note's words:
    coincides with some average over goals is irrelevant for the analysis.
 5. **Products** (3 December 2026). Products are taken only of models with the same time horizon; the
    product is a partial operation (applied in the trial files, commits `b58b399` to `520b97e`).
-6. **"Instance"** (3 December 2026). A specific model is not called an instance.
+6. **"Instance"** (3 December 2026). A specific model is not called an instance (applied: plan
+   Section 4.7, entry "Model, example, class of models"; commits `010964c` and `fb45020`).
 7. **The request** (3 December 2026). Go through the whole plan again and sort what belongs where:
    discounting is a feature of a metric (of power, of utility or of another quantity) and has no
    business in a world model. Where unsure, ask clear questions.
@@ -178,7 +182,7 @@ Proposed; to be applied in the batch unless the user objects.
 | 1906 | assistance games: the value "is an expected discounted sum" | the discount is part of the preference model |
 | 3114 | `Core/Fin`: "continuation values" | a metric's parameter listed with the core |
 | 3117 | `Core/Agree`: "via R^ω and O^ω" | to be stated through the law of the durations |
-| 3118 | `Models/Instances` | the word |
+| 3118 | `Models/Instances` | the word; done, now `Models/Flows` (commit `010964c`) |
 | 3136 | `Bridges/GameTheory`: "discount rate 0" | "without discounting" |
 
 Found right in these sections: the exponents and β_r are nowhere stored in a model; "the game form
@@ -248,6 +252,20 @@ is class 4 of Section 2, "W" class 1.
 - No entry calls the waypoint flag, the rank or the terminal hazard a parameter of a metric.
 
 ### 6.5 The word "instance" for a specific model or a class of models
+
+**Done** (3 December 2026; commits `010964c`, `fb45020` and the commit of the notes that follows
+them). The planned module is `Models/Flows`, with `Models/Diffusions` beside it when task 7.6
+reaches diffusions; plan Section 4.7 has the entry "Model, example, class of models"; "the discrete
+instance" of the measurable layer reads "the discrete case". In the notes the word was replaced
+where it named a specific model: four places of `notes/power-axiomatics.md`, one of
+`notes/gametheory.md` (the compilation of the tiny model) and two of
+`notes/responsibility_theory.md` (the library's two group-information models). Left as they are:
+requirement R3 ("a finite, computable instance" of a definition, the design document's wording) and
+"its canonical instance" of the aiming map in task 3.2, which speak of no model; the old module name
+`Instances/` in the registers of Stage 0 (`notes/discrepancies.md`, S3-12; `notes/gametheory.md`),
+which `notes/README.md` explains; and "used in all instances" in `notes/revealing-goals.md`, whose
+meaning was not clear enough to reword. `notes/discrepancies.md` and `notes/materials.md` were read
+at every hit and contain no use of the word for a model. The list below is that of the review.
 
 - `plan.md`: 137–138, 879, 2613, 3118, 3181, 3185, 4201, 4220 (`Models/Instances`; "special cases,
   instances and views"; task 7.3). "The discrete instance" of the measurable layer: 3067, 3117,
@@ -375,4 +393,5 @@ the behaviour primitives and on where time lives.
    without `factor` and `mass`), `Objects.lean`, `Operations.lean`; the sections of
    `notes/power-axiomatics.md` that specify them.
 5. The word "instance": `Models/Instances` gets a name for what it holds (flows; diffusions later),
-   and the prose says "model", "class of models" or "example" (Section 6.5).
+   and the prose says "model", "class of models" or "example" (Section 6.5). Done first (3 December
+   2026; Section 6.5), since it depends on none of the questions.

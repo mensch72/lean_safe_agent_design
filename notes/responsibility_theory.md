@@ -83,7 +83,7 @@ safe only while the namespace `Responsibility` is not opened. That `open Respons
 | `RT/Responsibility.lean` (root file) | 332 import lines | imports every module | not needed | importing it pulls in 341 modules with all kernel computations; import single modules instead |
 | `ListMinMax.lean` | 220 lines; `import Mathlib` (`:1`) | `lmin`, `lmax` over lists (`:22`, `:27`), with `0` on the empty list, and their order lemmas (`:109`–`218`) | reuse as it is | needed wherever the library's measures occur. For the framework's own statements Mathlib's `Finset.inf'`/`sup'` are the standard choice (proposal), because the value `0` on the empty list is a convention made for kernel evaluation (`ListMinMax.lean:9`–`11`) |
 | `Tree.lean` | 341 lines; closure 2 | index shapes `Ix`, signatures `Sig`, `GTree`, `Step`, `Path`, `GTree.wfB`/`WF`, `Profile`, `Res` and their enumerations | reuse as it is; names connected in `NAMES.md` | the target of the extensive-form view; see the clash check for the short names |
-| `InfoModel.lean` | 62 lines; closure 3 | `InfoModel` with the two instances `ownerInfo` (`:39`) and `groupRecall` (`:56`); `Path.gHist` (`:46`) | reuse as it is | these are the library's two group-information models; neither is the plan's "product of the members' information maps" (Section 6, E14) |
+| `InfoModel.lean` | 62 lines; closure 3 | `InfoModel` with the two models `ownerInfo` (`:39`) and `groupRecall` (`:56`); `Path.gHist` (`:46`) | reuse as it is | these are the library's two group-information models; neither is the plan's "product of the members' information maps" (Section 6, E14) |
 | `Likelihood.lean` | 148 lines; closure 3 | `like` (`:22`), `likeAt` (`:96`), the `wf_*_iff` lemmas, bounds in [0, 1] | reuse as it is | `like` is the quantity that the unfolding's correctness theorem must match |
 | `Values.lean` | 368 lines; closure 5 | `pmin`, `pmax`, `rmin`, `rmax`, `cmax` (`:36`–`44`); γ, λ, μ, ρ, influence (`:153`–`221`) | reuse as it is | use qualified names: `gamma`, `mu`, `lam`, `rho` share their letters with EMPO parameters (no declaration clashes) |
 | `RF.lean` | 118 lines; closure 6 (1,257 lines) | H&H's variants 0 to 4 as functions (`:35`–`58`) and as objects `clbodm`, `lbods`, `quwods`, `odquws`, `odquwns : RF K` (`:92`–`116`); `InfoModels` (`:82`) | reuse as it is | the cheapest degrees to apply in trial task 2.3 |
@@ -427,7 +427,7 @@ Plan references: Section 5.7 (l. 737–744), Section 5.8 (l. 771), `Views/EFG` (
   single successor (`RT/HANDOVER.md:864`–`868`). The predicates are `GTree.NoUnary`
   (`R/Convention.lean:29`) and `GTree.PosProb` (`R/PContPos.lean:52`).
 - **Group information.** An `InfoModel` gives, for a tree, an owner map, a group and a position,
-  the positions the group cannot tell apart (`InfoModel.lean:29`–`32`). The two instances are
+  the positions the group cannot tell apart (`InfoModel.lean:29`–`32`). The library's two models are
   computed from the tree alone. An `RF` object needs `InfoModels K`, one model for all agent types,
   signatures and outcome types (`RF.lean:82`–`83`); the main measure is fixed to `ownerInfos`
   (`R/Weighted.lean:158`–`159`).

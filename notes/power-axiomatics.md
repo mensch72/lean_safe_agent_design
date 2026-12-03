@@ -330,7 +330,7 @@ no answer.
    (plan decision 16). Scalars are generic: a law that needs an order asks for an ordered semiring,
    and only the uniform distribution asks for a field.
 
-2. An instance of the data for the toy model of task 1.8, over ℚ, with its laws stated.
+2. The data for the toy model of task 1.8, over ℚ, with their laws stated.
 
 3. A report in the file's header and in `HANDOVER.md`: what the core did not have, and every awkward
    spot.
@@ -365,7 +365,7 @@ allows).
 - `FinDist.uniformOn` is a probability on a non-empty list.
 - Under `EventGameForm.WF`, `LandingBound` holds for the weight 1 on every state. This is the flat
   case, in which Assumption A says nothing.
-- The instance for the toy model satisfies `PowerData.WF`, `PowerData.Flat` and
+- The data for the toy model satisfy `PowerData.WF`, `PowerData.Flat` and
   `PowerData.AvgReadsInfo`.
 
 **Choices of representation, each with its reason.**
@@ -432,8 +432,8 @@ question E12.
 
 **Result (3 December 2026).** `Trial/Power/Data.lean` compiles with the options of the build,
 without `sorry`. Differences from the specification above: the file imports
-`SafeAgents.Examples.Toy` (which imports `SafeAgents.Metrics.Goals`), because the instance for the
-toy model needs it; and one lemma was added, `Meas.apply_le_one` (a point of a probability measure
+`SafeAgents.Examples.Toy` (which imports `SafeAgents.Metrics.Goals`), because the data for the toy
+model need it; and one lemma was added, `Meas.apply_le_one` (a point of a probability measure
 has weight at most 1), for the statement that `LandingBound` holds for the weight 1. Awkward spots,
 recorded in the file's header for the note of Checkpoint 2: (i) the goal-averaging measure is
 indexed by the state, but a profile reads the information state, so the averaged policy is a profile
@@ -549,7 +549,7 @@ no play reaches are not constrained beyond their stage.
    a round at a state s that is not terminal, `nextWaypointAt` of the image under the image of the
    policies is `factor` times the image of `stepLaw` at s; at a terminal state it is zero.
 
-An instance with one human and one round, over ℚ, in which the path law of the image is compared
+An example with one human and one round, over ℚ, in which the path law of the image is compared
 with `stepLaw` by evaluation: a test that the map does what statement 4 says.
 
 **Existing declarations it builds on, and those considered.**

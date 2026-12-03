@@ -15,8 +15,9 @@ reader checked against the sources.
 | `gametheory.md` | the external library GameTheory: what it formalises, how to connect to it (plan task 0.2) |
 | `responsibility_theory.md` | the existing responsibility library: inventory, way of reuse, the tree view (plan task 0.3) |
 
-The user allowed their publication on 3 December 2026 (question A4 in `questions.md`). Passages
-that described the state of a paper were reworded first. The notes cite reports of Stage 0 that
-are kept in private storage; the citations are kept as provenance. The notes of Stage 0 use the
-module names of plan Version 2 (`Views/SG`, `Views/EFG`, `Views/Macro`, `Hierarchy/`, `Agents/`,
-`Instances/`, `Goals/`); plan Section 7.3 gives the current names, all under `Models/`.
+The user allowed their publication on 3 December 2026 (question A4 in `questions.md`). Passages that
+described the state of a paper were reworded first. The notes cite reports of Stage 0 that are kept
+in private storage; the citations are kept as provenance. The notes of Stage 0 use the module names
+of plan Version 2 (`Views/SG`, `Views/EFG`, `Views/Macro`, `Hierarchy/`, `Agents/`, `Instances/`,
+`Goals/`); plan Section 7.3 gives the current names, all under `Models/` (`Instances/` is
+`Models/Flows` there: a specific model is not called an instance, plan Section 4.7).

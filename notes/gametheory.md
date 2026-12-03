@@ -960,7 +960,7 @@ is contacted when a bridge theorem is planned, with a text that the user approve
    - the compilation of a real event game form into `GameTheory.Languages.FOSG.Game`, with all data
      written out; the proof fields of GameTheory's structures and the proofs that a weighted list is
      a probability may be `sorry`;
-   - its instance for the tiny model of task 1.8, cast to ℝ, from the start state `s0`;
+   - the compilation of the tiny model of task 1.8, cast to ℝ, from the start state `s0`;
    - three statements without proof: (S1) in every state of the compiled protocol at most one player
      is active; (S2) the compiled protocol satisfies `WellFoundedPlay` (G8 of Section 4.3); (S3) for
      a legal profile, the law of the state after n steps of the compiled game, for n at least twice
