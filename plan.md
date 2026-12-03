@@ -1695,11 +1695,12 @@ note's example is the case in which the other agents have no private events.
 
   The note has more than one fleet aggregate. The default is F = −(1/ξ′) log₂ Σ_r 2^(−ξ′ S_r), and
   F⁰ = −(1/ξ′) log₂(1 + Σ_r (2^(−ξ′ S_r) − 1)) is a named variant. Grouping uses the additive
-  quantity of the aggregate (Section 5.4, groups of actors): Σ_r 2^(−ξ′ S_r) for F and
-  Σ_r (2^(−ξ′ S_r) − 1) for F⁰. For trajectory prevention goals the aggregate is applied to the
-  values S_r(s) of the single robots. The note's axiomatic characterisation of F counts as unproved
-  (default; question C14). How robots are individuated is a modelling choice. Take all formulas from
-  the current version of the steerability note (Heitzig 2026a).
+  quantity of the aggregate (Section 5.4, groups of actors): Σ_r 2^(−ξ′ S_r) for F and Σ_r (2^(−ξ′
+  S_r) − 1) for F⁰. For trajectory prevention goals the aggregate is applied to the values S_r(s) of
+  the single robots. The note's axiomatic characterisation of F is to be proved under decision 15,
+  like the EMPO characterisations (the user's decision, 3 December 2026; question C14). How robots
+  are individuated is a modelling choice. Take all formulas from the current version of the
+  steerability note (Heitzig 2026a).
 - **Responsibility.** A finite extensive form is a special case of the event game form: X is the set
   of histories, ambiguity nodes are owned by the ambiguity agent, b_i is the information-set label,
   and wp = 1 at outcome nodes (working default; question C6). This holds for trees without branches
@@ -2419,7 +2420,9 @@ the text before it where the two differ.
     Neumann–Morgenstern theorem, Debreu's additive separability, the representation of
     quasi-arithmetic means, the solutions of Cauchy's and Pexider's equations under monotonicity)
     enter as *named hypotheses* (rule 8a of Section 8.1): they are replaced by Lean proofs only if
-    resources remain at the end of the project. *Freezes at Stage 0.*
+    resources remain at the end of the project. The same holds for the steerability note's
+    characterisation of the fleet aggregate F (question C14) and, where they arise, for
+    characterisations of the other strands. *Freezes at Stage 0.*
 
 ### 6.2 Lean representation choices (fixed in Stage 0)
 
@@ -3533,36 +3536,37 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   Open (question C6; register ST-16): which moves of an embedded tree carry the waypoint flag, and
   so what "within an event" covers there; no source decides this. Working default: the moves that
   land in an outcome node, so that a whole embedded tree is one event.
-- 4.5 Steerability, in the two settings of the steerability note (Section 5.7; task 2.2).
-  (A) Behaviour cells, on any finite model: the capabilities p and q, S_r⁺ and S_r, and the fleet
+- 4.5 Steerability, in the two settings of the steerability note (Section 5.7; task 2.2). (A)
+  Behaviour cells, on any finite model: the capabilities p and q, S_r⁺ and S_r, and the fleet
   aggregates, F as the default and F⁰ as a named variant, each with its additive quantity; the
-  note's axiomatic characterisation of F counts as unproved, and no theorem on it is planned
-  (default; question C14). (B) Trajectory prevention goals, for one robot: the capabilities C^g(s)
-  with S_r(s); their greedy variants Ĉ^g(s) and Ŝ_r(s); the prevention recursion as an instance of
-  the linear core, as the pair (R_e, R_0) with R_0 = |G(s)|; and the worst-path product M(s), a
-  recursion with minima and products, as a second instance that is not linear. R_e is not the
-  steerability: the link to prove is the note's Proposition 3(a)–(e), by which S_r(s) is bounded
-  below through R_e. Hypotheses of (B): layering (the rank falls by one per round, and a state is
-  terminal iff its rank is 0), with the horizon shifted by one, because the note's robot also acts
-  in terminal states (default; question C13). Capabilities are defined for a given goal-conditioned
-  policy of the overseer (linear per goal, as in decision 6) and, separately, as optimal values.
-  Theorems on the optimal values assume that the overseer's information map determines the state;
-  without this hypothesis the state-wise value is only a bound. The greedy action is data, with its
-  optimality as a hypothesis (default; questions C12 and D11). Agreement with the steerability note
-  is stated under the hypothesis of the chosen reading of its equation (11); in every reading
-  histories record the actions taken, and prevention goals refer to them.
+  note's axiomatic characterisation of F is proved under decision 15, split into sufficiency,
+  independence and necessity, with the shared representation results of task 3.8 (the user's
+  decision, 3 December 2026; question C14). (B) Trajectory prevention goals, for one robot: the
+  capabilities C^g(s) with S_r(s); their greedy variants Ĉ^g(s) and Ŝ_r(s); the prevention recursion
+  as an instance of the linear core, as the pair (R_e, R_0) with R_0 = |G(s)|; and the worst-path
+  product M(s), a recursion with minima and products, as a second instance that is not linear. R_e
+  is not the steerability: the link to prove is the note's Proposition 3(a)–(e), by which S_r(s) is
+  bounded below through R_e. Hypotheses of (B): layering (the rank falls by one per round, and a
+  state is terminal iff its rank is 0), with the horizon shifted by one, because the note's robot
+  also acts in terminal states (default; question C13). Capabilities are defined for a given
+  goal-conditioned policy of the overseer (linear per goal, as in decision 6) and, separately, as
+  optimal values. Theorems on the optimal values assume that the overseer's information map
+  determines the state; without this hypothesis the state-wise value is only a bound. The greedy
+  action is data, with its optimality as a hypothesis (default; questions C12 and D11). Agreement
+  with the steerability note is stated under the hypothesis of the chosen reading of its equation
+  (11); in every reading histories record the actions taken, and prevention goals refer to them.
   Open (question C11; register ST-2): equation (11) of the note is the probability of the goal only
   if the robot's action is a function of the state or does not influence the successor. Readings:
   (i) robot actions that are a function of the state; (ii) a state that records the action the robot
   has just drawn, which lets the overseer see that action and gives larger capabilities; (iii) the
   note's simultaneous step, with the exact recursion on the joint kernel P(s′ | s, a_h, a_r).
   Working default: (iii), with equation (11) as a theorem under the hypothesis that the successor
-  does not depend on the robot's current action.
-  Open (question C16; register ST-17): the scope of this task: the definitions (attainment
-  steerability S_r⁺ and the fleet aggregates included) with the note's Propositions 2, 3, 7 and
-  9(a) and its equation (16) only, or also the results that link steerability to human power (the
-  note's Theorem 1 and Propositions 10 to 13). Working default: the narrow scope for Checkpoint 4;
-  the links to human power are a later, optional task once Stage 3 is done.
+  does not depend on the robot's current action. Open (question C16; register ST-17): the scope of
+  this task: the definitions (attainment steerability S_r⁺ and the fleet aggregates included) with
+  the note's Propositions 2, 3, 7 and 9(a) and its equation (16) only, or also the results that link
+  steerability to human power (the note's Theorem 1 and Propositions 10 to 13). Working default: the
+  narrow scope for Checkpoint 4; the links to human power are a later, optional task once Stage 3 is
+  done.
 - 4.6 Ambiguity: rectangular ambiguity; the reduction of ambiguity over trajectories to a hidden
   initial ambiguity move, as a theorem about metrics under fixed policies. For responsibility the
   reduction does not preserve every value: not for the responsibility paper's variants 0 and 1,
@@ -3855,7 +3859,22 @@ rules (for example its list of Lean pitfalls) go into a file in `notes/`, not in
    false would make every theorem that uses it vacuous, each statement is checked against its source
    by a second reader before use, and where cheap a known special case or consequence is proved
    from it as a sanity check. `NAMES.md` lists the named hypotheses and the theorems that use them.
-   Replacing them by Lean proofs is the last priority of the project (decision 15).
+   Replacing them by Lean proofs is the last priority of the project (decision 15). So that a later
+   Mathlib theorem can replace a named hypothesis with little work, each one is written as Mathlib
+   would most likely state it (the user's decision, 3 December 2026):
+   - only Mathlib's types and notions (for example `StrictMonoOn`, `ContinuousOn`, `Set.Icc`,
+     `Finset.sum`, and for finite lotteries the type that Mathlib's own results on them use, such as
+     `stdSimplex`), never this project's types (`FinDist`, game forms, profiles); a separate lemma
+     connects the project's types to the hypothesis;
+   - Mathlib's generality and order of arguments: as general as the source proves, with typeclass
+     assumptions where Mathlib would put them, and no special case of this project built in;
+   - the shape of a Mathlib theorem: `def <Name> : Prop := ∀ …, …` is exactly the statement that a
+     future `theorem <name> : <Name>` would prove, with a conclusion of the form that Mathlib uses
+     for representation results (an existential with the representing functions and their
+     properties, or an `↔`), and names that follow Mathlib's naming conventions;
+   - before it is fixed, a search of Mathlib, its open pull requests and well-known formalisation
+     projects for a statement of the same result; where one exists, its form is copied.
+   Replacing the hypothesis is then `exact <mathlibTheorem>` or a short adapter.
 
 ### 8.2 Build discipline (the biggest time sink in the previous project)
 

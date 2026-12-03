@@ -589,6 +589,9 @@ responsibility is assessed?**
 - *Default.* F as the default and F⁰ as a second named aggregate; the representative merge as the
   framework's grouping, the coalition merge as a second construction; F over the per-robot
   S_r(s) for trajectory goals.
+- *User's decision (3 December 2026).* The note's axiomatic characterisation of F is to be proved as
+  well, under decision 15 (sufficiency, independence, necessity; established theorems as named
+  hypotheses). The rest of the question stays open.
 - *First needed.* Stage 4 (task 4.5); trial files 2.2 and 2.13 use the default.
 - *Sources.* lit-steer-Q4, -VQ4, -D3, -D7, -M4.
 
