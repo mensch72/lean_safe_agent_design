@@ -84,8 +84,10 @@ Done (public repository):
   Checkpoint 0, 3 December 2026; …)" (all 14 approved), "Open (…)". Section 1.5 explains them.
 - `DECISIONS.md`: the long form of the representation choices L1 to L7 and L10 to L16.
 - `NAMES.md`: terms, symbols and the map from literature names to Lean names.
-- `Trial/CoreSketch/`: the compiled core sketch (nine files, about 3,170 lines, 1,108
-  declarations, Lean and Mathlib `v4.36.0`). `lake build Trial.CoreSketch.Toy`.
+- `SafeAgents/`: the main library. Since Stage 1 it holds the compiled core sketch of Stage 0
+  (`Core/Dist`, `Core/Linear`, `Core/Eval`, `Core/Fin`, `Metrics/Goals`, `Bridges/Mathlib`,
+  `Examples/Toy`); `lake build`. The tree view stays in `Trial/CoreSketch/Views.lean` until task
+  2.3 (`lake build Trial`).
 - Tooling: `scripts/check.sh`, `scripts/audit.sh` (textual), `lake build Audit` (semantic axiom
   audit of `SafeAgents` and of the sketch), `scripts/check_sources.py` (import rules,
   reachability), `scripts/check_cites.py`, `tools/browser/`.

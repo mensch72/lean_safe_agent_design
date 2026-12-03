@@ -1,4 +1,4 @@
-import Trial.CoreSketch.Metric
+import SafeAgents.Metrics.Goals
 
 /-!
 # A toy model over `ℚ`

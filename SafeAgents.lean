@@ -4,4 +4,10 @@ Root import file of the SafeAgents library.
 Every module of the main build is imported here. Trial definitions (`Trial/`) and work in
 progress (`wip/`) are deliberately not imported.
 -/
-import SafeAgents.Basic
+import SafeAgents.Core.Dist
+import SafeAgents.Core.Linear
+import SafeAgents.Core.Eval
+import SafeAgents.Core.Fin
+import SafeAgents.Metrics.Goals
+import SafeAgents.Bridges.Mathlib
+import SafeAgents.Examples.Toy

@@ -1,4 +1,4 @@
-import Trial.CoreSketch.Dist
+import SafeAgents.Core.Dist.FinDist
 
 /-!
 # Bridges to Mathlib's `StdSimplex` and `PMF` (C13), above the core

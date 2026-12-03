@@ -6,11 +6,12 @@ representation choices fixed in Stage 0 (task 0.5): for each, the decision, the 
 alternatives rejected, the cost and risk, and the observation that would refute it, with the trial
 that tests it. The plan is authoritative; where the two differ, correct this file.
 
-The choices are implemented by the compiled sketch in `Trial/CoreSketch/` (Lean and Mathlib
-`v4.36.0`). They were fixed by comparing three independent compiled proposals, reviewed against
-the constraints listed in Section 4 below, then by a compiled comparison of three carriers of
-finite distributions on one test set (weighted lists with a setoid, a computable quotient of lists,
-Mathlib's finitely supported functions). Measured times are single runs on a shared machine.
+The choices are implemented by the compiled sketch, which since Stage 1 is the main library
+(`SafeAgents/`; the tree view stays in `Trial/CoreSketch/Views.lean`; Lean and Mathlib `v4.36.0`).
+They were fixed by comparing three independent compiled proposals, reviewed against the constraints
+listed in Section 4 below, then by a compiled comparison of three carriers of finite distributions
+on one test set (weighted lists with a setoid, a computable quotient of lists, Mathlib's finitely
+supported functions). Measured times are single runs on a shared machine.
 
 Items L8 (versions and dependencies), L9 (beliefs after events of probability zero) and L17 (file
 format) are recorded in plan Section 6.2 only.
@@ -378,7 +379,7 @@ state, opened movers and a profile into `GTree`; inside the sketch it targets a 
 the tree type, because the responsibility library is not a dependency of the Stage 0 sketch; the
 same unfolding is compiled against the real `Responsibility.GTree` in a Stage 0 trial file compiled
 against the library, where the toy tree satisfies the library's own `GTree.WF`. The bridges to
-`Convexity.StdSimplex` and `PMF` are in `Trial/CoreSketch/Bridges.lean`, above the core. The
+`Convexity.StdSimplex` and `PMF` are in `SafeAgents/Bridges/Mathlib.lean`, above the core. The
 GameTheory bridge is core-side data only.
 
 Reasons. F11, F12, C13, C18.

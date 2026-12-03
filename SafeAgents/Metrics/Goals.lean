@@ -1,4 +1,4 @@
-import Trial.CoreSketch.Game
+import SafeAgents.Core.Fin
 
 /-!
 # Goals above the core, and the goal-attainment capability (GAC)

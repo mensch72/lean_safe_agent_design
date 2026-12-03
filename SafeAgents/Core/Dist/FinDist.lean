@@ -1,4 +1,4 @@
-import Trial.CoreSketch.Meas
+import SafeAgents.Core.Dist.Meas
 
 /-!
 # Weighted lists: the data and computing form of finite measures (choice L1)

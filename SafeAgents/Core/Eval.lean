@@ -1,5 +1,5 @@
-import Trial.CoreSketch.Dist
-import Trial.CoreSketch.Linear
+import SafeAgents.Core.Dist.FinDist
+import SafeAgents.Core.Linear
 
 /-!
 # Evaluation: the table evaluator and its agreement lemma

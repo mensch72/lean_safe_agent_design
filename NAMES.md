@@ -3,8 +3,9 @@
 This file is the map between names from the literature and Lean names (plan task 0.7). It keeps
 rule 5 of plan Section 8.1, "names mean one thing", and records renames and aliases (plan Sections
 8.1 and 8.6). Terms follow the glossary of plan Section 4; the Lean names of the core are those of
-the compiled sketch in `Trial/CoreSketch/` (plan Section 6.2 and Appendix A; `DECISIONS.md`).
-Status: Stage 0. "exists (sketch)" means the sketch declares the name; all else is "planned".
+the compiled sketch, which since Stage 1 is the main library `SafeAgents/` (plan Section 6.2 and
+Appendix A; `DECISIONS.md`). "exists (sketch)" means the library declares the name (the tree view:
+`Trial/CoreSketch/Views.lean`); all else is "planned".
 
 Sources are cited by the reference keys of plan Section 11 and by plan sections:
 
@@ -223,7 +224,8 @@ name.
 
 ### 5.1 The core, as in the compiled sketch
 
-All names are in namespace `SafeAgents`. "Sketch" means `Trial/CoreSketch/`; module in brackets.
+All names are in namespace `SafeAgents`. "Sketch" means the library `SafeAgents/` (since Stage 1)
+or, for the tree view, `Trial/CoreSketch/Views.lean`; the sketch's module in brackets.
 
 | Name in the literature (source) | Lean name | Status |
 |---|---|---|
