@@ -1357,7 +1357,11 @@ per measure (Section 5.7) (default; question C24). LP with ρ = 1 is linear, whi
 joint laws of step duration and of what accumulates within a step. The finite layer stores
 per-rate data only, and over the generic field only natural ρ can be defined; general ρ is
 therefore defined there at most for natural ρ in the synchronous case with deterministic holding
-times, or is left to the measurable layer (default, to be confirmed; register EM-9).
+times, or is left to the measurable layer (default, to be confirmed; register EM-9). ρ ≠ 1 is
+expected to be rare and ρ = 1 is the default (the user's statement, 3 December 2026). For natural
+ρ ≥ 2 with random holding times the finite layer needs the discount weights at the rates jω_r,
+j = 1, …, ρ, listed by the model; with deterministic holding times they are powers of d^(ω_r)
+(L4 in `DECISIONS.md`; named property `DeterministicHolding`).
 
 Transition probabilities alone are *not* enough: two models whose macro processes on the retained
 states have the same attainable joint laws of return time and return state can have different

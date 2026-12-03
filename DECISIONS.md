@@ -137,9 +137,34 @@ Risk. A rate cannot put weight outside the support of the undiscounted kernel. A
 lists a draw of weight zero at a terminal state is not well-formed. `occ` is read by no
 definition. `InstantSubmoves` is outside `WF`.
 
+Per-agent rates and random holding times (checked 3 December 2026). Different agents' discount rates
+(ω_h for each human, ω_r for each robot) are different values of the opaque `Rate`; each agent's
+metric uses its own R^ω, and the model must supply `disc` at every rate a metric uses. The weight
+of a draw is the conditional expectation d^ω(x; e, y) = E[e^{−ωτ} | x, e, y] of the holding time τ,
+which is exact for every linear metric with one rate, provided τ affects the future only through
+(e, y) (otherwise τ belongs in the pre-event state). Three limits follow:
+- *Products of discounts within one step.* For random τ and a, b > 0, E[e^{−(a+b)τ}] ≥ E[e^{−aτ}] ·
+  E[e^{−bτ}] (both factors decrease in τ, so Chebyshev's association inequality applies), with
+  equality in general only for deterministic τ, so d^{a+b} is not determined by d^a and d^b. The
+  moment recursion of LP with an integer ρ ≥ 2 needs d^{jω_r} for j = 1, …, ρ; the model must then
+  list these rates itself, since `Rate` has no arithmetic. With deterministic holding times
+  (synchronous rounds) d^{jω} = (d^ω)^j; this is to be a named property of a model,
+  `DeterministicHolding`, like `InstantSubmoves`, not a law. ρ ≠ 1 is expected to be rare: ρ = 1,
+  for which LP is linear, is the default (the user's statement, 3 December 2026), so the gap matters
+  only for the rare models with ρ ≥ 2 and random holding times.
+- *Running rewards over the holding time.* The weight E[∫₀^τ e^{−ωt} dt] is not determined by d^ω
+  (for ω = 0 it is E[τ]). This is why `occ` is stored separately; with random τ no law can relate
+  `occ` to `pre` and `disc` without the law of τ, so the absence of such a law is unavoidable.
+- *Exponential discounting only.* Hyperbolic or quasi-hyperbolic discounting is not time-consistent
+  and would need the elapsed time in the state, which the finite layer does not record.
+
 Refuted if: a Stage 2 trial (trajectory power with holding times) needs a rate that changes the
 support, or reads `occ` in a way that needs a law relating it to `pre` and `disc`; trial: the
-discounted occupation measure as `linSolve` with values in `Meas K X` against the field `occ`.
+discounted occupation measure as `linSolve` with values in `Meas K X` against the field `occ`. Also
+refuted if a metric that is needed often (not only LP with ρ ≥ 2) multiplies discounts of several
+rates within one step, so that listing the combined rates in each model becomes a burden; then
+`Rate` would get an additive structure and `disc` a law for sums of rates under
+`DeterministicHolding`.
 
 ### L5. Values: module-valued linear solver over a semiring, on the reference layer
 

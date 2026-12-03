@@ -319,6 +319,7 @@ The sketch's module names are not kept in Stage 1; the layout is plan Section 7.
 | aspiration, fulfilment, feasibility sets, reference hull | candidates `asp`, `Fulfils`, `feasible`, `feasibleAct`, `refHull` | planned, not fixed |
 | the EMPO metrics I_h, P, T, L, Q_r, the trajectory count V_h, the scale constants and exponents | none (the sketch has only `gac`) | planned |
 | criteria over a form: per-step and terminal vectors in K^d (rewards, evaluation metrics, the term c of a linear metric) | candidate `Criteria` (plan Section 5.1, principle 9) | planned, not fixed |
+| deterministic holding times: d^(jω) = (d^ω)^j | candidate `DeterministicHolding`, a named property of a model like `InstantSubmoves` (`DECISIONS.md`, L4) | planned |
 | a form together with criteria | `EventGame` (reserved; the form was called so until 3 December 2026) | reserved |
 
 ## 6. Points still open
