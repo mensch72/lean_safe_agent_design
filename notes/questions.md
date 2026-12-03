@@ -185,6 +185,10 @@ Since plan Version 3 (3 December 2026): B1 and B2 are first needed by task 3.2, 
 reformulated at Checkpoint 1, by the axiomatics of Stage 3; none of the three is needed before
 Checkpoint 2.
 
+B9 to B12 were added in Stage 2 by the review of 3 December 2026 (`what-belongs-where.md`). They
+stand last, out of the order of importance, and the recorded batch of that note waits for their
+answers; B9 has no default.
+
 ### B1. Normalisation of the EMPO scales: is it adopted, and in which reading?
 
 - **Question.** The proposal puts the factor 1/ζ in front of I_h(s), 1/ξ in front of P(s) and
@@ -362,6 +366,77 @@ Checkpoint 2.
 - **First needed.** End of Stage 1.
 - **Sources.** gt-design-Q1, -VQ1, -M2; gt-prob-Q1, -M1, -M2 and the verification's remark on
   question 1; gt-note 4; gt-tooling-M3, -M4.
+
+### B9. The goal measure: given with the goal set, or chosen with the metric?
+
+- **Added.** In Stage 2, by the review of 3 December 2026 (`what-belongs-where.md`, Section 7),
+  after the user's ruling that there is no goal averaging but goal integration with a measure that
+  is not a probability measure.
+- **Question.** Is the measure with which a metric integrates over a human's goals given together
+  with the goal set, as part of the description of the human, or is it chosen with the metric?
+- **Why it matters.** It decides whether the measure is a field of the model of the agents, and with
+  it part of what a domain quantifies over, or an argument of the metrics.
+- **Options.** (a) Given with the goal set: the axioms vary the goal set (adding a goal, products),
+  and a measure must then be at hand on every goal set. (b) Chosen with the metric: in the
+  trajectory-power note the weight of a target set A is (Ψ(A)/p₀)^(1−ζ) (plan:1653), which contains
+  the metric's exponent ζ and the importance measure; in the EMPO paper it is plain counting; and
+  the goal set itself was called a parameter (B4).
+- **Recommended default.** None. Until the answer the trial keeps the weight where it is
+  (`GoalSpec.weight`).
+- **First needed.** Stage 2: the recorded batch of `what-belongs-where.md`, which comes before part
+  (e) of task 2.1.
+- **Sources.** `what-belongs-where.md`, Sections 3 and 7; plan:690–696, 1645–1657; C1.
+
+### B10. Ψ and p₀: the evaluator's choice, or a fact about the human?
+
+- **Added.** In Stage 2, as B9.
+- **Question.** Is the importance measure Ψ (how much a region of states matters) the evaluator's
+  choice, and the precision p₀ (how precisely a human can aim) a fact about the human?
+- **Why it matters.** The trial stores the weight w = Ψ/p₀ on the states for each human, beside the
+  game form (`PowerData.stateWeight`). If Ψ is a parameter of a metric, it leaves that record; if p₀
+  is a fact about the human, it stays.
+- **Options.** (a) Both normative, as the plan says ("Ψ and p₀ are normative inputs, like ζ",
+  plan:1632; glossary, plan:679–681). (b) Ψ a parameter of the metric and p₀ a feature of the human:
+  the plan reports that the note calls p₀ a feature of the human (plan:1640), and p₀ is a bound on
+  every landing distribution (Assumption A), a statement about the world.
+- **Recommended default.** (b), the review's reading, with Assumption A as a law that links the
+  world model to both. Not applied before the answer.
+- **First needed.** Stage 2: the recorded batch of `what-belongs-where.md`, which comes before part
+  (e) of task 2.1.
+- **Sources.** `what-belongs-where.md`, Sections 3, 6.1 and 7; B4 ("Also open"); E12.
+
+### B11. Joint policies: may the choices within one step be correlated?
+
+- **Added.** In Stage 2, as B9, after the user's ruling that π_{−h}(g_h), the joint behaviour policy
+  of all non-robot agents except h conditioned on h's goal, and π_H, a joint policy that is not
+  conditioned, are primitives.
+- **Question.** May the choices of the agents within one step be correlated, or is a joint policy
+  one independent policy per agent?
+- **Why it matters.** It decides the type of the two primitives. In the event game form a profile
+  gives one policy per mover; a correlated choice needs a chance sub-move that draws a
+  recommendation for each mover (plan:1059–1062). In the first domain written as a type, a
+  correlated joint policy needs a different law of the next state.
+- **Options.** (a) Independent: one policy per agent. (b) Possibly correlated.
+- **Recommended default.** (a), the plan's default so far (C1, part (i)); the paper has a joint
+  policy on the humans' action profiles, while its equations use per-human policies (plan:317–321).
+- **First needed.** Stage 2: the recorded batch of `what-belongs-where.md`, which comes before part
+  (e) of task 2.1.
+- **Sources.** `what-belongs-where.md`, Sections 5 and 7; C1.
+
+### B12. "All non-robot agents": every player that is not an AI player?
+
+- **Added.** In Stage 2, as B11.
+- **Question.** Do π_{−h}(g_h) and π_H cover every player that is not an AI player, including
+  players whose power no metric counts?
+- **Why it matters.** It decides whose parts of the two primitives are read, and which movers the
+  laws on them speak about.
+- **Options.** (a) Every player that is not an AI player. (b) Only the humans whose power is
+  counted.
+- **Recommended default.** (a), the review's reading. Chance stays part of the world model, and so
+  does the ambiguity agent, which the power strand leaves aside until Stage 6 (C23).
+- **First needed.** Stage 2: the recorded batch of `what-belongs-where.md`, which comes before part
+  (e) of task 2.1.
+- **Sources.** `what-belongs-where.md`, Section 7; plan:407–408 (whose power counts).
 
 ---
 
@@ -1452,11 +1527,13 @@ NM:476–478, 584–585 (places as in lit-namdp-D8); `code/empo_tree.py:106–10
 | Class | Meaning | Questions |
 |---|---|---|
 | A | needed at Checkpoint 0 | 4 |
-| B | needed before the core is frozen (Checkpoint 2) | 8 |
+| B | needed before the core is frozen (Checkpoint 2) | 12 |
 | C | needed at a later stage | 29 |
 | D | settled by the default unless the user objects | 21 |
 | E | possible errors or gaps in the papers and notes | 21 |
-| | **Total** | **83** |
+| | **Total** | **87** |
+
+Of these, 83 were found in Stage 0; B9 to B12 were added in Stage 2 (the review of 3 December 2026).
 
 Class C by stage: Stage 3: 3 (C1 to C3); Stage 4: 13 (C4 to C16); Stages 3 and 4: 1 (C17);
 Stage 5: 3 (C18 to C20); Stage 6: 4 (C21 to C24); Stage 7: 1 (C25); Stage 9: 4 (C26 to C29).

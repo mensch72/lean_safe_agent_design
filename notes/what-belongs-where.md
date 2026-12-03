@@ -309,7 +309,7 @@ is class 4 of Section 2, "W" class 1.
 ## 7. Open questions to the user
 
 Four questions, in plain words, each with the evidence on either side. The batch of Section 8 waits
-for the answers.
+for the answers. In `questions.md` they are B9 to B12, in this order.
 
 1. **The goal measure.** Is the measure with which a metric integrates over a human's goals given
    together with the goal set, as part of the description of the human, or is it chosen with the

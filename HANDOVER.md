@@ -293,9 +293,21 @@ outputs (`agent-logs/`, inventory in `agent-logs/INVENTORY.md`).
 
 The notes (`notes/*.md`) are public since the answer to question A4 (3 December 2026).
 
-Next: part (e) of task 2.1 (the paper's 35 axioms as predicates on the abstract objects and the
-domain; Q1 to Q3 as named hypotheses; the statements of the first theorems: the form of GAC from
-(C1) to (C6), necessity at the IP level, the conflict of (C3) and (I7)), as a step under the
+Next: the recorded batch of `notes/what-belongs-where.md` (its Section 8). That note is the review
+of 3 December 2026, made at the user's request, of what belongs to the world model, to the model of
+the agents, to a metric and to a preference model; it records the user's rulings of that day (no
+discount weights in an event game form; discount factors are parameters of metrics only; goal
+integration with a measure that is not a probability; the behaviour primitives π_{−h}(g_h) and π_H
+in place of goal averaging; products only for equal time horizons; no "instance" for a specific
+model), the proposed designs for time and for behaviour, and the passages found. The batch waits for
+the user's answers to four questions, B9 to B12 of `notes/questions.md` (the goal measure; Ψ and p₀;
+whether joint policies may be correlated; who the "non-robot agents" are). It changes the plan, the
+registers, `SafeAgents/Core/Fin.lean` with the files that depend on it, and the trial files of
+`Trial/Power/`; nothing of it is applied yet. Part (d) of task 2.1 is closed (commit `520b97e`).
+
+After the batch: part (e) of task 2.1 (the paper's 35 axioms as predicates on the abstract objects
+and the domain; Q1 to Q3 as named hypotheses; the statements of the first theorems: the form of GAC
+from (C1) to (C6), necessity at the IP level, the conflict of (C3) and (I7)), as a step under the
 protocol of plan Section 8.7: first its specification in Section 6 of `notes/power-axiomatics.md`,
 then its file in `Trial/Power/`. Section 6.4 of that note says which axioms apply an operation to a
 model and which speak about value profiles; for the latter, part (e) states the realisation

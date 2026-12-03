@@ -8,7 +8,7 @@ hold the detail, and this note agrees with them.
 | `discrepancies.md` | register of 122 discrepancies between the plan and the sources, each with a resolution | entry ids: S3-1, CO-1, GO-2, EM-1, ST-3, HX-1, DR-1, WP-1, RU-1, … |
 | `names.md` (draft of `NAMES.md`) | terms, symbols and Lean names | "names file" |
 | `normalisation.md` | the proposed normalisation of the EMPO scales | "normalisation note" |
-| `questions.md` | 83 questions for the user, in classes A to E | ids: A1, B3, C11, D7, E4, … |
+| `questions.md` | 83 questions for the user from Stage 0, in classes A to E, and four added in Stage 2 (B9 to B12) | ids: A1, B3, C11, D7, E4, … |
 
 Other references. "brief F3" and "brief C28" are fixed point F3 and constraint C28 of the design
 brief for the core (plan task 0.5; F1 to F13, C1 to C34). A bare id such as C11 is a question. Ids
