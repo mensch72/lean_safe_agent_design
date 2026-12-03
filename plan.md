@@ -3535,6 +3535,9 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   chain (task 3.1 (f), without proof). The trial reports, for each representation, the code that (c)
   to (e) need beyond the mathematical statement (casts, transport lemmas, auxiliary definitions);
   the choice is made on that basis at Checkpoint 2 (question 13 of Section 10).
+  Done (3 December 2026): `Trial/Power/Waypoints.lean` and `Trial/Power/Sync.lean`, specified in
+  Section 6.2 of `notes/power-axiomatics.md`: the type `SyncModel` with its interpretation, the
+  predicate `IsSync`, and the correspondence as the statement `SyncForm.toGame_nextWaypointAt`.
   (c) The abstract objects (task 3.8 (b)): each level of the power metrics, and the trajectory
   count, as a function on the models of the domain of (b), without a formula. Their signatures are
   also written for event game forms in general, so that the core is known to carry them when the

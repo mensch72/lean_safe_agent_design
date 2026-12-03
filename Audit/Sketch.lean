@@ -1,6 +1,7 @@
 import Audit.Axioms
 import Trial.CoreSketch.Views
 import Trial.Power.Data
+import Trial.Power.Waypoints
 
 /-! Axiom audit of the trial definitions (`Trial/`), which are outside the main library: the same
 check as `Audit.Axioms`, for the modules under `Trial` that are imported here.  These are the trial

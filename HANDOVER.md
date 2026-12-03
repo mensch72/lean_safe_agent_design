@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 Keep this file current: update it whenever the state changes, and push.
 
 Last update: 3 December 2026: Stage 2 has begun (plan Version 3, approved by the user); task 2.14
-and part (a) of task 2.1 are done, part (b) of task 2.1 is next.
+and parts (a) and (b) of task 2.1 are done, part (c) of task 2.1 is next.
 
 ## 1. What this project is
 
@@ -184,6 +184,18 @@ header: the goal-averaging measure is indexed by the state while a profile reads
 state (`PowerData.AvgReadsInfo`); and Assumption A at waypoint moves is stronger than the note's
 form where an event has several sub-moves (question E12).
 
+Task 2.1 (b) (the first domain in both representations) is done: `Trial/Power/Waypoints.lean` (the
+kernel of the waypoint chain, `nextWaypointAt`; no `sorry`) and `Trial/Power/Sync.lean`, specified
+in Section 6.2 of `notes/power-axiomatics.md`. As a type: the paper's stochastic game form
+`SyncForm`, the model `SyncModel`, and the interpretation `SyncForm.toGame`, `toProfile`,
+`SyncModel.toPowerData`. As a predicate: `IsSync G D r stage γ`. Six statements are `sorry` and wait
+for Stage 3 (task 3.1): well-formedness of the image, the image lies in the domain, and the
+correspondence of the waypoint chains (`SyncForm.toGame_nextWaypointAt`); tests by evaluation with
+one and with two humans support them. Part (a) was corrected in this step: `PowerData.WF` now asks
+legality of the human's own part of a goal-conditioned policy (`Profile.LegalFor`). The awkward
+spots are in the header of `Trial/Power/Sync.lean`. The user reviews the statements of parts (b) to
+(e) before Checkpoint 2.
+
 Stage 1 (the finite core; plan Section 7.4, tasks 1.1 to 1.12) is finished up to Checkpoint 1:
 `checkpoints/CHECKPOINT-1.md` maps each task to its Lean declarations, records the claims audit
 (rule 34, done by an independent reader; scopes corrected) and the questions for the user.
@@ -230,12 +242,12 @@ outputs (`agent-logs/`, inventory in `agent-logs/INVENTORY.md`).
 
 The notes (`notes/*.md`) are public since the answer to question A4 (3 December 2026).
 
-Next: part (b) of task 2.1 (the first domain in both representations, with the interpretation map
-and the statement about profiles and path laws at the level of the waypoint chain), as a step under
-the protocol of plan Section 8.7: first its specification in Section 6 of
-`notes/power-axiomatics.md`, then its file in `Trial/Power/`. It needs the kernel of the waypoint
-chain, which the core does not have as a named object. Then parts (c) to (f), the other trials of
-Stage 2, and task 2.18 last. Open axiomatics items are listed in `notes/power-axiomatics.md`.
+Next: part (c) of task 2.1 (the abstract objects: each level of the power metrics and the trajectory
+count as a function on the models of the first domain, without a formula, in both representations,
+and their signatures for event game forms in general), as a step under the protocol of plan Section
+8.7: first its specification in Section 6 of `notes/power-axiomatics.md`, then its file in
+`Trial/Power/`. Then parts (d) to (f), the other trials of Stage 2, and task 2.18 last. Open
+axiomatics items are listed in `notes/power-axiomatics.md`.
 
 ## 6. Where intermediate results are
 

@@ -344,7 +344,7 @@ no answer.
 | Declaration | Content | Existing declarations considered |
 |---|---|---|
 | `PowerData S Γ X K` | the data beside the game form, as one record: `humans`, the list of the players whose power is measured; `ai`, the AI players; `goals`, the list of goal labels 𝒢_h of each human; `spec`, the meaning map and the goal weights; `avg`, the goal-averaging measure of each human at each state; `stateWeight`, the weight w of each human on the states; `pol`, the goal-conditioned policies | none bundles them; part (b) needs "event game forms with their goal and policy data" as the models of a domain, so a record is needed. Its fields reuse `GoalSpec`, `GoalPolicy` and `FinDist` |
-| `PowerData.WF` | the laws on the data: no repetition in the lists; humans and AI players are movers of kind `player`, and no human is an AI player; goal weights and state weights are not negative; the goal-averaging measure is a probability that charges labels of 𝒢_h only; the goal-conditioned policies of listed labels are legal | `EventGameForm.WF` is the model for the form (a structure of named clauses); it says nothing about goals |
+| `PowerData.WF` | the laws on the data: no repetition in the lists; humans and AI players are movers of kind `player`, and no human is an AI player; goal weights and state weights are not negative; the goal-averaging measure is a probability that charges labels of 𝒢_h only; of the goal-conditioned policy of a listed label, the part of the human who holds the goal is legal (`Profile.LegalFor`; corrected in part (b), see the result of Section 6.2) | `EventGameForm.WF` is the model for the form (a structure of named clauses); it says nothing about goals |
 | `PowerData.Flat` | the flat case: weight 1 for every listed label, the uniform goal-averaging measure on 𝒢_h, and state weight 1 | none |
 | `FinDist.uniformOn` | the weighted list that gives each entry of a list the weight 1/n, n the length of the list; with the statement that it is a probability on a non-empty list over an ordered field | `FinDist.ofFn`, on which it is built; the core has no uniform distribution |
 | `EventGameForm.LandingBound` | Assumption A of the trajectory-power note for a weight w on the states: at every charged draw of a waypoint move and for every action of its menu, the landing kernel gives no state more than its weight | the clauses of `EventGameForm.WF`, which have the same shape (laws on charged draws, L7) but no weight |
@@ -581,3 +581,34 @@ with `stepLaw` by evaluation: a test that the map does what statement 4 says.
   (Section 6.1): added when a statement needs it.
 - The proofs of statements 1, 3 and 4 where they are not short (task 3.1, point (f), which has a
   time box).
+
+**Result (3 December 2026).** `Trial/Power/Waypoints.lean` (no `sorry`) and `Trial/Power/Sync.lean`
+compile with the options of the build. Proved: the defining equation of `nextWaypointAt`; statement
+2 (`SyncForm.toProfile_legal`); of statement 3, flatness (`SyncModel.toPowerData_flat`). Stated with
+`sorry`: statement 1 (`SyncForm.toGame_wf`, `toGame_instantSubmoves`, `toGame_waypointBeforeEnd`),
+the rest of statement 3 (`SyncModel.toPowerData_wf`, `toGame_isSync`) and statement 4
+(`SyncForm.toGame_nextWaypointAt`). Tests by evaluation over ℚ (`SyncExample`): with one human, and
+with two humans whose actions the transition kernel treats differently, the path law of the image,
+read at the state in which play ends, equals the image of `stepLaw` (1/2 and 37/120 for the first
+terminal state); the rank of the image passes the check of the table evaluator on the listed states.
+The tests support statements 1 and 4 and do not prove them.
+
+Differences from the specification above. (i) A state inside a round has a draw only if it is valid
+(`SyncForm.validMid`: the round began in a state that is not terminal, and the recorded actions are
+actions of the menus); otherwise the image of a well-formed form would not be well-formed, because
+`EventGameForm.WF` speaks of every state with a charged draw and the paper's laws speak of the
+actions of the menus only. (ii) A helper, `FinDist.sequence` (the law of a list of independent
+draws), and the predicate `IsPolicy` (a policy on a menu, as a function of the state) were added.
+(iii) **Part (a) is corrected**: `PowerData.WF` asked that the goal-conditioned policy of a listed
+label be a legal profile. Of such a policy only the part of the human who holds the goal is read,
+and in the paper's data only that part is a policy, so statement 3 would have been false. The law
+now asks legality of that part, `Profile.LegalFor`, a new definition in `Trial/Power/Data.lean`,
+with `Profile.Legal.legalFor` and `Profile.Legal.update` (a part that is legal for a mover can be
+put into a legal profile).
+
+Awkward spots, recorded in the header of `Trial/Power/Sync.lean` for the note of Checkpoint 2:
+states inside a round that no play reaches; no enumeration of the states of the image, so no Boolean
+check of its well-formedness; a signature that depends on the model; a predicate that needs the
+robot, the stage map and the discount factor as arguments; the sum type of actions; the filler for
+the parts of a goal-conditioned policy that nobody reads; a kernel of the waypoint chain that is not
+computable as defined.

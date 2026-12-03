@@ -19,6 +19,9 @@ formula of a metric (plan decision 16).
 * `EventGameForm.LandingBound`: Assumption A of the trajectory-power note for a weight on the
   states; it holds for the weight 1 (`EventGameForm.landingBound_one`).
 * `GoalPolicy.aimVia`: the aiming map that a goal-conditioned policy induces (question B5).
+* `Profile.LegalFor`: legality of one mover's part of a profile.  Of a goal-conditioned policy
+  only the part of the human who holds the goal is read, so `PowerData.WF` asks legality of that
+  part only; `Profile.Legal.update` puts such a part into a legal profile.
 * The data for the toy model of task 1.8 (`Toy.powerData`), with its laws.
 
 Everything is proved; the file has no `sorry`.
@@ -26,6 +29,7 @@ Everything is proved; the file has no `sorry`.
 ## What the core did not have
 
 * A uniform distribution.
+* Legality of one mover's part of a profile (the core has legality of a whole profile only).
 * A point of a probability measure has weight at most 1 (`Meas.apply_le_one`).
 * A weight on the states and Assumption A (plan L6 and L7, "Open (Stage 2, task 2.1)").
 * A way to say which players are humans and which are AI players (plan L10: the kinds of movers
@@ -96,6 +100,43 @@ theorem uniformOn_isProb [Field K] [LinearOrder K] [IsStrictOrderedRing K] {l : 
 
 end FinDist
 
+/-! ### Legality of one mover's part of a profile -/
+
+namespace Profile
+
+variable {S : GameSig} {K : Type} [Semiring K] [PartialOrder K]
+
+/-- **Legal for the mover `i`**: at the labels of the event types that `i` owns, only actions of
+the menu are charged, and where the menu is not empty the policy is a probability.  Nothing is
+asked of the other movers' parts. -/
+def LegalFor (π : Profile S K) (i : S.M) : Prop :=
+  ∀ e, S.owner e = i → ∀ b,
+    (∀ a, (π e b).Charges a → a ∈ S.menu e b) ∧ (S.menu e b ≠ [] → (π e b).IsProb)
+
+/-- a legal profile is legal for every mover -/
+theorem Legal.legalFor {π : Profile S K} (h : π.Legal) (i : S.M) : π.LegalFor i :=
+  fun e _ b => ⟨h.onMenu e b, h.prob e b⟩
+
+/-- replacing one mover's part of a legal profile by a part that is legal for that mover gives a
+legal profile -/
+theorem Legal.update {π σ : Profile S K} {i : S.M} (hπ : π.Legal) (hσ : σ.LegalFor i) :
+    (π.update i σ).Legal := by
+  have key : ∀ e, S.owner e = i → π.update i σ e = σ e := fun e he => by
+    simp [Profile.update, he]
+  refine ⟨fun e b a ha => ?_, fun e b hne => ?_⟩
+  · by_cases he : S.owner e = i
+    · rw [key e he] at ha
+      exact (hσ e he b).1 a ha
+    · rw [Profile.update_other π σ i e he] at ha
+      exact hπ.onMenu e b a ha
+  · by_cases he : S.owner e = i
+    · rw [key e he]
+      exact (hσ e he b).2 hne
+    · rw [Profile.update_other π σ i e he]
+      exact hπ.prob e b hne
+
+end Profile
+
 /-! ### The data -/
 
 /-- **The data that the power metrics read beside an event game form** (plan task 2.1 (a)).
@@ -146,8 +187,9 @@ structure WF [Semiring K] [PartialOrder K] (D : PowerData S Γ X K) : Prop where
   avg_goals : ∀ h ∈ D.humans, ∀ x γ, (D.avg h x).Charges γ → γ ∈ D.goals h
   /-- state weights are not negative -/
   stateWeight_nonneg : ∀ h ∈ D.humans, ∀ x, 0 ≤ D.stateWeight h x
-  /-- the goal-conditioned policies are legal profiles -/
-  pol_legal : ∀ h ∈ D.humans, ∀ γ ∈ D.goals h, (D.pol γ).Legal
+  /-- the part of a goal-conditioned policy that is read, the part of the human who holds the
+  goal, is legal -/
+  pol_legal : ∀ h ∈ D.humans, ∀ γ ∈ D.goals h, (D.pol γ).LegalFor h
 
 /-- **The flat case**: every goal label has weight 1, the goal-averaging measure is uniform on
 the human's goal labels, and every state has weight 1.  The EMPO paper's setting is flat. -/
@@ -241,8 +283,8 @@ theorem powerData_wf : powerData.WF where
   pol_legal := by
     intro _ _ γ _
     cases γ
-    · exact prof_legal
-    · exact humanL_legal
+    · exact prof_legal.legalFor _
+    · exact humanL_legal.legalFor _
 
 theorem powerData_flat : powerData.Flat where
   weight_one := fun _ _ _ _ => rfl
