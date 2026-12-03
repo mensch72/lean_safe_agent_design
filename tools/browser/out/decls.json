@@ -1,5 +1,5 @@
 {
-"meta": {"root": "SafeAgents", "repo": "https://github.com/mensch72/lean_safe_agent_design", "branch": "claude/sweet-gates-o2r9qv", "commit": "291cf46", "dirty": false, "lean": "4.36.0", "cap": 4000, "modules": ["SafeAgents", "SafeAgents.Basic"], "stale": [], "libraries": ["SafeAgents"], "sources": {"SafeAgents.lean": "339d65dced263da96843146e14fb409a99394f8508a6a5a064674a85901e77fb", "SafeAgents/Basic.lean": "575ff872596f24f6d283fff985a5e3d8c4240d0331b9bc4d87c0ea90ec91fdcd"}, "standardAxioms": ["propext", "Classical.choice", "Quot.sound"], "scalarTypes": ["Rat", "Real", "NNRat", "NNReal", "ENNReal", "EReal"], "kinds": [], "files": []},
+"meta": {"root": "SafeAgents", "repo": "https://github.com/mensch72/lean_safe_agent_design", "branch": "claude/sweet-gates-o2r9qv", "commit": "c85e053", "dirty": false, "lean": "4.36.0", "cap": 4000, "modules": ["SafeAgents", "SafeAgents.Basic"], "stale": [], "libraries": ["SafeAgents"], "sources": {"SafeAgents.lean": "339d65dced263da96843146e14fb409a99394f8508a6a5a064674a85901e77fb", "SafeAgents/Basic.lean": "575ff872596f24f6d283fff985a5e3d8c4240d0331b9bc4d87c0ea90ec91fdcd"}, "standardAxioms": ["propext", "Classical.choice", "Quot.sound"], "scalarTypes": ["Rat", "Real", "NNRat", "NNReal", "ENNReal", "EReal"], "kinds": [], "files": []},
 "decls": [
 ],
 "generated": []

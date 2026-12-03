@@ -3,8 +3,10 @@ version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["SafeAgents"]
 
+# Keep scripts/check.sh in step with these options: `lake env lean` does not read them.
 [leanOptions]
 pp.unicode.fun = true
+autoImplicit = false
 relaxedAutoImplicit = false
 maxSynthPendingDepth = 3
 
@@ -13,11 +15,15 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.36.0"
 
+# The framework's files are ordinary Lean files, not `module` files (see DECISIONS.md, L8):
+# `allowNonModules` silences Lake's notice that Mathlib is designed for the module system.
 [[lean_lib]]
 name = "SafeAgents"
+allowNonModules = true
 
 # Trial definitions (plan Sections 4.7 and 7.4, Stage 2): not part of the default build and never
 # imported by the main library. Build them explicitly with `lake build Trial`.
 [[lean_lib]]
 name = "Trial"
 globs = ["Trial.+"]
+allowNonModules = true
