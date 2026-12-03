@@ -3233,7 +3233,7 @@ sources, before writing any mathematics.
   has two parts: (i) mathematics that is free of probability, or stated over a generic field,
   with imports from Mathlib only, offered as module files; (ii) theorems about our models, stated
   over GameTheory's `PMF` and protocol types, in our own bridge library (Section 7.3). When and by
-  whom the maintainer is contacted is question B7.
+  whom the maintainer is contacted is question B7 (answered: after the trial of task 2.14).
 - 0.3 Inspect `responsibility_theory` and make the inventory of Section 8.6: for each unit (the
   top-level files `Tree`, `InfoModel`, `Values`, `Likelihood`, `ListMinMax` and `RF`; the folders
   `Transform/`, `Axioms/`, `Results/` and `Examples/`, of which two example files are needed,
@@ -3613,8 +3613,10 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   GameTheory's `FOSG.Game`, for real scalars, discount rate 0, a fixed start state and resolved
   ambiguity. It is written at the start of Stage 2, because the bridge constrains L3, L4 and L7,
   and it is the first file that needs GameTheory as a Lake dependency (question A2, answered).
-  By the default of question B7, the user approves a text to GameTheory's maintainer before the
-  dependency is added.
+  The dependency is added pinned at GameTheory's release tag. The maintainer is contacted after
+  the trial, when a bridge theorem is planned, with a text that the user approves then (question
+  B7, answered 3 December 2026). The specification of the trial is in `notes/gametheory.md`
+  (Addendum 2).
 - 2.15 World-model updating in the sense of model revision (Section 5.7): one coarse state–action
   pair delegated to a sub-model, with its guarantee and ceiling, that is the lower and the upper
   bound over the unresolved choices, computed from the sub-model and not stored. How nested
@@ -4797,7 +4799,8 @@ Class B:
 *B4. Which events enter a trajectory goal's event sequence?* (reformulated at Checkpoint 1)
 *B5. The human model for trajectory goals: an aiming map, or a policy for whole goals?*
 *B6. Is ambiguity resolved per state or per history?*
-*B7. Contact with GameTheory's maintainer.*
+*B7. Contact with GameTheory's maintainer.* Answered (3 December 2026): after the trial of task
+2.14, with a text that the user approves then.
 *B8. Contributions to Mathlib or to GameTheory.*
 The proposed normalisation of the EMPO scales (B1, B2) is not decided. Since Version 3, B1 and B2
 are first needed by task 3.2 and B4 by the axiomatics of Stage 3, not before Checkpoint 2.

@@ -337,6 +337,11 @@ Checkpoint 2.
   rule (plan:1157–1159).
 - **First needed.** Before Stage 2.
 - **Sources.** gt-design-Q3, -VQ4; gt-note 3.
+- **Answered (3 December 2026).** Neither (b) nor (c) as worded: the dependency is added now, pinned
+  at the release tag, as GameTheory's README asks of its clients, and the trial bridge of task 2.14
+  is written without contact. The maintainer is contacted when a bridge theorem is planned, with a
+  text prepared by the project that the user approves then; the trial shows which declarations the
+  bridge relies on.
 
 ### B8. Contributions to Mathlib or to GameTheory
 

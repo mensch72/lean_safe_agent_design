@@ -944,6 +944,75 @@ release tag `v4.36.0`, commit `c20fa93c`) settled items 1 to 6 of Section 8.2:
 Not measured: the 41-module closure of the largest bridge; a shared package directory for a
 sub-package; `lake update` when the framework's toolchain is newer than GameTheory's.
 
+## Addendum 2: specification of the trial bridge (plan task 2.14; 3 December 2026)
+
+Written before any Lean file of the task (plan rule 35). Question B7 is answered (the user, 3
+December 2026): the dependency is added without contact, pinned at the release tag; the maintainer
+is contacted when a bridge theorem is planned, with a text that the user approves then.
+
+**What the step delivers.**
+
+1. The requirement in `lakefile.toml`: GameTheory at its release tag `v4.36.0` (commit `c20fa93c`),
+   and the test that the answer to question A2 names: the time of a `lake build` of the default
+   target that has nothing to do, before and after, and the time of the fetch.
+2. One file, `Trial/GameTheoryBridge.lean`, in the Lake library `Trial`. It imports
+   `Trial.CoreSketch.Views` and `GameTheory.Languages.FOSG`, and contains:
+   - the compilation of a real event game form into `GameTheory.Languages.FOSG.Game`, with all data
+     written out; the proof fields of GameTheory's structures and the proofs that a weighted list is
+     a probability may be `sorry`;
+   - its instance for the tiny model of task 1.8, cast to ℝ, from the start state `s0`;
+   - three statements without proof: (S1) in every state of the compiled protocol at most one player
+     is active; (S2) the compiled protocol satisfies `WellFoundedPlay` (G8 of Section 4.3); (S3) for
+     a legal profile, the law of the state after n steps of the compiled game, for n at least twice
+     the rank of the start state (a move of the game form is two steps of the protocol), is the
+     image of the framework's path law (the state half of G6).
+3. A report in the file's header and in `HANDOVER.md`: what had to change in the data of the Stage 1
+   sketch, every awkward spot (encoding overhead), and the list of GameTheory's declarations that
+   the file uses.
+
+**Interface.** The compilation has the interface of the tree view of the same trial file
+(`EventGameForm.treeView`): a game form G over ℝ with `G.WF`, a start state x₀, a set of opened
+movers, and a legal profile π that closes all other movers. "Resolved ambiguity" (plan task 2.14) is
+the case in which the ambiguity agent is not opened; chance is never opened. The players of the
+compiled game are all movers (the type `S.M`); a mover that is not opened is never active.
+
+**Construction.** It follows G5 and G8 of Section 4.3 and uses the data of the Stage 1 sketch
+(`GTState`, `gtActive`, `gtAvailable`, `gtTerminal`, `gtStepDraw`, `gtStepLand`, `gtObserve` in
+`Trial/CoreSketch/Views.lean`), which were never compiled against GameTheory. Expected changes to
+them, to be confirmed by the compiler:
+
+| Field of GameTheory | Compiled from | Law of the core that the proof field needs |
+|---|---|---|
+| `State` | a state x before the draw, or a pending move (x, e, y) (`GTState`) | none |
+| `Action i` | the one action type `S.A`, for every mover (L3) | none |
+| `active` | the owner of a pending move, if it is opened (sketch: if it is not chance) | none |
+| `available` | the menu of the label, `G.menuAt e y` | none |
+| `terminal` | x terminal; and a pending move whose draw `G.pre x` does not charge (sketch: no pending move is terminal) | none |
+| `step` before the draw | `G.pre x`, the undiscounted pre-event kernel (L4), as a `PMF` | `pre_nonneg`, `pre_mass` |
+| `step` at a pending move | the landing kernel at the owner's action, or, for a closed owner, mixed by π | `land_prob`, `menu_ok`; π legal |
+| `progress` | an action of the menu for an opened owner; nothing otherwise | `menu_ok` |
+| information state of i | (`G.info i` of the current state, the event type if i is asked to move), overwritten at each step (`gtObserve`) | none |
+| `menu` | the menu of the label; "do not move" otherwise, and where the label's menu is empty | none |
+| `menu_adequate` | by construction (the menu is a function of the label; L3, item 1 of Section 5.3) | `menu_ok` |
+
+The second clause of `terminal` is the point of the trial for L7. The core's laws speak only about
+charged draws, while `step` and `progress` are asked for at every state that is not terminal (item 7
+of Section 5.3). Declaring the pending moves that no draw produces terminal should make the record
+definable without a subtype of states and without a law on uncharged arguments. If it does not, the
+trial reports what L7 lacks.
+
+**Existing declarations it builds on.** `EventGameForm`, `EventGameForm.WF`, `Profile`,
+`Profile.Legal`, `EventGameForm.mapK`, `EventGameForm.pathLawFrom`, `EventGameForm.endState`
+(`SafeAgents/Core/Fin.lean`); `Meas.toPMFReal` (`SafeAgents/Bridges/Mathlib.lean`); the toy model
+`Toy.game` and `Toy.prof` (`SafeAgents/Examples/Toy.lean`); the sketch data named above. Considered
+and not used: `EventGameForm.stepAtPMF`, which is the closed kernel with an added absorbing state,
+while the bridge needs the protocol with its movers open.
+
+**What it leaves out.** Every proof. The statements G7 (values at rate 0), G9 (recall), G10
+(synchronous rounds) and G11 (beliefs), the trace half of G6, and joint laws that are not products:
+they belong to the library `Bridges/GameTheory` of a later stage. Discounting: GameTheory's types
+carry none, so the bridge is at rate 0 only.
+
 ## Appendix A. Corrections to `plan.md` that follow from this note
 
 Identifiers refer to the discrepancy tables of the five reports; "partly" marks rows that their

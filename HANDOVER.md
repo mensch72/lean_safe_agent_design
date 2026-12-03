@@ -212,10 +212,10 @@ outputs (`agent-logs/`, inventory in `agent-logs/INVENTORY.md`).
 The notes (`notes/*.md`) are public since the answer to question A4 (3 December 2026).
 
 Next: Stage 2 (trial definitions and design counterexamples; plan Section 7.4) in the order the plan
-gives: task 2.14 (the trial bridge into GameTheory), then task 2.1 (the power strand's statements),
-each as a step under the protocol of plan Section 8.7. Task 2.14 needs the user's answer to question
-B7 (contact with GameTheory's maintainer) before the dependency is added. Open axiomatics items are
-listed in `notes/power-axiomatics.md`.
+gives: task 2.14 (the trial bridge into GameTheory; its specification is Addendum 2 of
+`notes/gametheory.md`; question B7 is answered: no contact with the maintainer before the trial),
+then task 2.1 (the power strand's statements), each as a step under the protocol of plan Section
+8.7. Open axiomatics items are listed in `notes/power-axiomatics.md`.
 
 ## 6. Where intermediate results are
 
