@@ -71,6 +71,14 @@ theorem rankFix_unique {rank : X → ℕ} {F : X → (X → β) → β} (h : Ran
     intro y hy
     exact ih (rank y) (hn ▸ hy) y rfl
 
+/-- a relation carried through two fuel recursions step by step -/
+theorem rankRec_rel {γ : Type} (R : β → γ → Prop) {F : X → (X → β) → β}
+    {F' : X → (X → γ) → γ} {bot : X → β} {bot' : X → γ} (hbot : ∀ x, R (bot x) (bot' x))
+    (hF : ∀ x v v', (∀ y, R (v y) (v' y)) → R (F x v) (F' x v')) :
+    ∀ n x, R (rankRec F bot n x) (rankRec F' bot' n x)
+  | 0 => hbot
+  | n + 1 => fun x => hF x _ _ (rankRec_rel R hbot hF n)
+
 /-- **Relational induction**: a relation that the two one-step operators preserve holds between
 the two solutions.  No rank law is needed. -/
 theorem rankFix_rel {γ : Type} (R : β → γ → Prop) (rank : X → ℕ) {F : X → (X → β) → β}
@@ -430,6 +438,21 @@ theorem cutSolve_tail_le {k : Kern K X X} (hk : ∀ x, Meas.NonNeg (k x)) {c u :
 
 end Order
 
+/-- the kernel powers commute with a change of scalars -/
+theorem kPow_mapK {K L : Type} [Semiring K] [Semiring L] (φ : K →+* L) (k : Kern K X X)
+    (v : X → K) (n : ℕ) (x : X) :
+    kPow (fun x => Meas.mapK φ (k x)) n (fun y => φ (v y)) x = φ (kPow k n v x) :=
+  (rankRec_rel (fun a b => φ a = b) (fun _ => rfl) (fun x v v' hv => by
+    rw [← funext hv]; exact (Meas.expect_mapK_scalar φ (k x) v).symm) n x).symm
+
+/-- the event cut commutes with a change of scalars -/
+theorem cutSolve_mapK {K L : Type} [Semiring K] [Semiring L] (φ : K →+* L) (c : X → K)
+    (k : Kern K X X) (u : X → K) (n : ℕ) (x : X) :
+    cutSolve (fun y => φ (c y)) (fun x => Meas.mapK φ (k x)) (fun y => φ (u y)) n x
+      = φ (cutSolve c k u n x) :=
+  (rankRec_rel (fun a b => φ a = b) (fun _ => rfl) (fun x v v' hv => by
+    rw [← funext hv, linStep, linStep, map_add, Meas.expect_mapK_scalar]) (n + 1) x).symm
+
 end Cut
 
 /-! ### Transfer along a homomorphism of scalars -/
@@ -722,6 +745,39 @@ theorem truncation (h : RankDecreasing rank k) (c : X → V) :
   exact elimination Z h c
 
 end Truncation
+
+/-! #### Transfer -/
+
+theorem restrictTo_mapK {L : Type} [Semiring L] (φ : K →+* L) (k : Kern K X X) (x : X) :
+    restrictTo (fun x => Meas.mapK φ (k x)) Z x = Meas.mapK φ (restrictTo k Z x) := by
+  ext y
+  simp only [restrictTo, Finsupp.filter_apply, Meas.mapK_apply]
+  split_ifs <;> simp
+
+/-- the eliminated constant commutes with a change of scalars -/
+theorem elimConst_mapK {L : Type} [Semiring L] (φ : K →+* L) (rank : X → ℕ) (c : X → K)
+    (k : Kern K X X) (x : X) :
+    elimConst rank (fun y => φ (c y)) (fun x => Meas.mapK φ (k x)) Z x
+      = φ (elimConst rank c k Z x) := by
+  unfold elimConst
+  rw [show restrictTo (fun x => Meas.mapK φ (k x)) Z = fun x => Meas.mapK φ (restrictTo k Z x)
+    from funext (restrictTo_mapK Z φ k)]
+  exact linSolve_mapK_scalar φ rank c _ x
+
+/-- the eliminated kernel commutes with a change of scalars -/
+theorem elimKernel_mapK {L : Type} [Semiring L] (φ : K →+* L) (rank : X → ℕ) (k : Kern K X X)
+    (x : X) :
+    elimKernel rank (fun x => Meas.mapK φ (k x)) Z x = Meas.mapK φ (elimKernel rank k Z x) :=
+  (rankFix_rel (fun a b => Meas.mapK φ a = b) rank
+    (fun _ => by ext; simp)
+    (fun x v v' hv => by
+      rw [elimStep, elimStep, Meas.mapK_bind]
+      congr 1
+      funext y
+      split_ifs
+      · exact hv y
+      · ext b
+        by_cases hb : y = b <;> simp [Meas.pure, hb]) x).symm
 
 end Elimination
 

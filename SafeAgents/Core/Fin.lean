@@ -1216,6 +1216,59 @@ theorem moveLawAt_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGameForm
   simp [moveLawAt, preAt, mapK, Profile.mapK, infoAt, FinDist.mapK_bind, FinDist.mapK_map,
     FinDist.mapK_reweight]
 
+/-- the undiscounted law of one move commutes with a change of scalars -/
+theorem moveLaw_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGameForm S X Rate K)
+    (φ : K →+* L) (π : Profile S K) (x : X) :
+    (G.mapK φ).moveLaw (π.mapK φ) x = (G.moveLaw π x).mapK φ := by
+  simp [moveLaw, mapK, Profile.mapK, infoAt, FinDist.mapK_bind, FinDist.mapK_map]
+
+theorem stepAt_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGameForm S X Rate K)
+    (φ : K →+* L) (ω : Rate) (π : Profile S K) (x : X) :
+    (G.mapK φ).stepAt ω (π.mapK φ) x = (G.stepAt ω π x).mapK φ := by
+  simp only [stepAt, moveLawAt_mapK, FinDist.mapK_map]
+
+theorem step_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGameForm S X Rate K)
+    (φ : K →+* L) (π : Profile S K) (x : X) :
+    (G.mapK φ).step (π.mapK φ) x = (G.step π x).mapK φ := by
+  simp only [step, moveLaw_mapK, FinDist.mapK_map]
+
+/-- the path law commutes with a change of scalars, as lists -/
+theorem pathLaw_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGameForm S X Rate K)
+    (φ : K →+* L) (π : Profile S K) :
+    ∀ n x, (G.mapK φ).pathLaw (π.mapK φ) n x = (G.pathLaw π n x).mapK φ
+  | 0, x => by simp [pathLaw, FinDist.mapK_pure φ (map_one φ)]
+  | n + 1, x => by
+    simp only [pathLaw, isTerminal_mapK]
+    split_ifs
+    · exact (FinDist.mapK_pure φ (map_one φ) _).symm
+    · rw [moveLaw_mapK, FinDist.mapK_bind]
+      congr 1
+      funext m
+      rw [pathLaw_mapK G φ π n m.dst, FinDist.mapK_map]
+
+theorem pathLawFrom_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGameForm S X Rate K)
+    (φ : K →+* L) (π : Profile S K) (x : X) :
+    (G.mapK φ).pathLawFrom (π.mapK φ) x = (G.pathLawFrom π x).mapK φ :=
+  G.pathLaw_mapK φ π _ x
+
+/-- the reaching probability of a node of the unfolding commutes with a change of scalars -/
+theorem prefixMass_mapK {K L : Type} [Semiring K] [Semiring L] [DecidableEq X]
+    (G : EventGameForm S X Rate K) (φ : K →+* L) (π : Profile S K) (x₀ : X)
+    (h : List (Move S X)) :
+    (G.mapK φ).prefixMass (π.mapK φ) x₀ h = φ (G.prefixMass π x₀ h) := by
+  simp only [prefixMass, pathLawFrom_mapK, ← FinDist.mapK_filter, FinDist.mass_mapK]
+
+theorem moveWeight_mapK {K L : Type} [Semiring K] [Semiring L] [DecidableEq X]
+    (G : EventGameForm S X Rate K) (φ : K →+* L) (π : Profile S K) (m : Move S X) :
+    (G.mapK φ).moveWeight (π.mapK φ) m = φ (G.moveWeight π m) := by
+  simp only [moveWeight, mapK, Profile.mapK, infoAt, FinDist.weight_mapK, map_mul]
+
+theorem pathWeight_mapK {K L : Type} [Semiring K] [Semiring L] [DecidableEq X]
+    (G : EventGameForm S X Rate K) (φ : K →+* L) (π : Profile S K) (h : List (Move S X)) :
+    (G.mapK φ).pathWeight (π.mapK φ) h = φ (G.pathWeight π h) := by
+  simp only [pathWeight, map_list_prod, List.map_map, Function.comp_def]
+  exact congrArg List.prod (List.map_congr_left fun m _ => G.moveWeight_mapK φ π m)
+
 /-- **Transfer lemma for linear metrics** (scalar values): the metric of the image model is the
 image of the metric, along every ring homomorphism.  With `φ = Rat.castHom L` a value computed
 over `ℚ` holds over every field of characteristic zero; the laws transfer along strictly
@@ -1312,5 +1365,27 @@ theorem Staged.linear_withChoice_step_mapK {K L : Type} [Semiring K] [Semiring L
       exact congrArg _ (funext hland)
 
 end EventGameForm
+
+namespace Profile
+
+variable {S : GameSig}
+
+/-- legality transfers along a strictly monotone ring homomorphism, both ways -/
+theorem onMenu_mapK_iff {K L : Type} [Semiring K] [Semiring L] (φ : K →+* L)
+    (hφ : Function.Injective φ) (π : Profile S K) : (π.mapK φ).OnMenu ↔ π.OnMenu :=
+  forall_congr' fun e => forall_congr' fun b => forall_congr' fun a =>
+    imp_congr (FinDist.charges_mapK_iff φ (map_zero φ) hφ (π e b) a) Iff.rfl
+
+theorem legal_mapK_iff {K L : Type} [Semiring K] [LinearOrder K] [Semiring L] [PartialOrder L]
+    (φ : K →+* L) (hφ : StrictMono φ) (π : Profile S K) : (π.mapK φ).Legal ↔ π.Legal := by
+  constructor
+  · intro h
+    exact ⟨(onMenu_mapK_iff φ hφ.injective π).1 h.onMenu,
+      fun e b hm => (FinDist.isProb_mapK_iff φ hφ _).1 (h.prob e b hm)⟩
+  · intro h
+    exact ⟨(onMenu_mapK_iff φ hφ.injective π).2 h.onMenu,
+      fun e b hm => (FinDist.isProb_mapK_iff φ hφ _).2 (h.prob e b hm)⟩
+
+end Profile
 
 end SafeAgents

@@ -359,6 +359,16 @@ theorem seqCap_mapK {K L : Type} [Semiring K] [Semiring L] (φ : K →+* L)
   rw [hc, hk]
   exact linSolve_mapK_scalar φ _ _ _ _
 
+/-- **Transfer lemma for the capability of a goal label's meaning** -/
+theorem capability_mapK {K L : Type} [Semiring K] [Semiring L] (φ : K →+* L)
+    (G : EventGameForm S X Rate K) (ω : Rate) (aim : AimPolicy S X K) (cont : X → K)
+    (γ : Meaning X) (x : X) :
+    (G.mapK φ).capability ω (fun c => (aim c).mapK φ) (fun x => φ (cont x)) γ x
+      = φ (G.capability ω aim cont γ x) := by
+  cases γ with
+  | reach g => exact gac_mapK φ G ω (aim g) g cont x
+  | waypoints cells => exact seqCap_mapK φ G ω aim cells cont x
+
 end EventGameForm
 
 end SafeAgents

@@ -460,6 +460,18 @@ theorem mapK_map (φ : K → L) (g : α → β) (d : FinDist K α) :
     (d.map g).mapK φ = (d.mapK φ).map g := by
   ext1; simp [map, mapK, List.map_map, Function.comp_def]
 
+theorem mapK_pure [One K] [One L] (φ : K → L) (h1 : φ 1 = 1) (a : α) :
+    (pure a : FinDist K α).mapK φ = pure a := by
+  ext1; simp [pure, mapK, h1]
+
+theorem mapK_filter (φ : K → L) (p : α → Bool) (d : FinDist K α) :
+    (d.filter p).mapK φ = (d.mapK φ).filter p := by
+  ext1; simp [filter, mapK, List.filter_map, Function.comp_def]
+
+theorem weight_mapK [DecidableEq α] [Semiring K] [Semiring L] (φ : K →+* L) (d : FinDist K α)
+    (a : α) : (d.mapK φ).weight a = φ (d.weight a) := by
+  simp [weight, mapK, map_list_sum, List.map_map, List.filter_map, Function.comp_def]
+
 theorem mapK_reweight [Semiring K] [Semiring L] (φ : K →+* L) (g : α → K) (d : FinDist K α) :
     (d.reweight g).mapK φ = (d.mapK φ).reweight fun a => φ (g a) := by
   ext1; simp [reweight, mapK, List.map_map, Function.comp_def]
