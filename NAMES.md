@@ -300,7 +300,7 @@ Added in Stage 1 (all exist):
 | reachable states, listed once each; sorted by decreasing rank | `reach`, `reachSorted` [Eval]; for a game form `succStates`, `reachableStates` [Fin] |
 | closed kernel at a rate is a sub-probability | `EventGameForm.stepAt_isSubProb` [Fin] |
 | deviation lemma (kernel level) | `EventGameForm.stepAt_updateGroup`, `step_update` [Fin] |
-| completeness of the path law | `EventGameForm.pathLaw_sound`, `charges_pathLawFrom_iff` [Fin] |
+| soundness and completeness of the path law | `EventGameForm.pathLaw_sound`, `charges_pathLawFrom_iff` [Fin] |
 | real `PMF` with an added absorbing point; closed kernel as a `PMF` kernel | `Meas.toPMFOption`, `Meas.toPMFKernel`, `EventGameForm.stepAtPMF` [Bridges] |
 | transfer lemmas | the suffix `_mapK` (`…_mapK_iff` for laws, which need a strictly monotone φ) |
 
