@@ -161,9 +161,12 @@ end-to-end work packages that test the core one application at a time.
   agent's actions and later states. EMPO's power metrics instead measure the capability to attain
   goals, take bounded rationality into account, and aggregate across people; the EMPO paper
   discusses the difference and proves a relation between the two in a special case. Never import
-  definitions from the channel-capacity literature into this library. Where the library refers to that
-  measure, it is always called `KlyubinEmpowerment` (in prose: Klyubin's empowerment), never just
-  `Empowerment` (the user, 3 December 2026).
+  definitions from the channel-capacity literature into this library. Where the library refers to
+  that measure, it is always called `KlyubinEmpowerment` (in prose: Klyubin's empowerment), never
+  just `Empowerment` (the user, 3 December 2026). Proposed exception (for the user's approval;
+  `notes/revealing-goals.md`): the comparison library of task 3.10, which takes the measure from
+  the goal-revelation paper's Lean development under that name and defines nothing else of the
+  channel-capacity literature.
 
 ---
 
@@ -196,6 +199,9 @@ disagree, the most coherent reading is chosen and the reason is recorded (`notes
 Material that is not public is not in the public repository; `literature/README.md` says what is
 kept where.
 
+- **The goal-revelation paper**: Ruiz-Serra, Gavenčiak and Heitzig (2026), arXiv:2611.07247, with
+  its Lean development (`RuizSerra/revealing-goals`, MIT licence); the draft of its second version
+  is in private storage. What to take over is proposed in `notes/revealing-goals.md` (task 3.10).
 - **The EMPO paper**: Heitzig and Potham (2026), in the version designated by the user as the mature
   one; an earlier long version serves for comparison only. Its main equations are restated in
   Section 3.3.
@@ -2941,6 +2947,7 @@ module table.
 | `Metrics/` | Metrics of strands without a library of their own (expected free energy, Stage 9) | the core; views |
 | `Rules/` | Power-law policy; constrained assistance-game policy; aspiration propagation; softmax of expected free energy | `Power/Metrics`, `CIRL/Metrics`, `Metrics/`, `Core/Sets` |
 | `Bridges/Mathlib` | Bridges of finite distributions into Mathlib's `Convexity.StdSimplex` and, for real scalars, into `PMF` (task 1.11); part of the main library, outside `Core/` | `Core/Dist`, Mathlib |
+| `Bridges/RevealingGoals` | Proposed (task 3.10): bridge theorems into the goal-revelation paper's Lean development (its `Game`, capability, individual power, `KlyubinEmpowerment`); a Lake library of its own, outside the default build | `Power/Metrics`, the paper's development at a pinned commit |
 | `Bridges/GameTheory` | Bridge theorems into GameTheory's types, for real scalars, discount rate 0, a fixed start state and resolved ambiguity; the target for sequential models is `FOSG.Game`, never `Stochastic.Game`; a Lake library of its own, outside the default build (question A2, answered) | `Core/Fin`, `Views/SG`, `Bridges/Mathlib`, GameTheory at a pinned release tag |
 | `Examples/` | Exact examples: the EMPO paper's situations, small economies on finite grids, the Heitzig–Hiller figures (they exist in the responsibility library and are reused from there) | all |
 | `Trial/` | Trial definitions (Stage 2); a Lake library of its own, outside the default build; not imported by the root file or by any file of the main library (checked by script, task 0.6) | all |
@@ -3478,6 +3485,9 @@ which needs no core, and may therefore begin before Stage 2 ends.
   (h) Later, not yet scheduled (the user, 3 December 2026): axioms that state properties of IP
   directly, without reference to goals, to find which of them distinguish the power metrics from
   metrics based on channel capacity, in particular `KlyubinEmpowerment` (`notes/power-axiomatics.md`).
+  The goal-revelation paper (Ruiz-Serra, Gavenčiak and Heitzig 2026) proves a chain from a floor
+  of IP through goal revelation to `KlyubinEmpowerment`, and its Propositions 2 and 3 are test
+  cases for such axioms (`notes/revealing-goals.md`).
 
   *Workflow for characterisations* (provisional, 3 December 2026; modelled on the responsibility
   work, whose prompt log is in private storage; may change). (1) Axioms first: a level's work
@@ -3529,7 +3539,7 @@ which needs no core, and may therefore begin before Stage 2 ends.
   waypoint-sequence goals; an example of a goal about goals; the predicates for the special goal
   types of Section 5.5.
 
-*Phase B: formulas and their consequences (tasks 3.1, 3.2, 3.3, 3.6, 3.7 and 3.9).* For each level
+*Phase B: formulas and their consequences (tasks 3.1, 3.2, 3.3, 3.6, 3.7, 3.9 and 3.10).* For each level
 it begins once Phase A has delivered that level's form, or its impossibility theorems and the
 user's choice among the candidates. Until then a formula appears here only as a candidate.
 
@@ -3613,6 +3623,15 @@ user's choice among the candidates. Until then a formula appears here only as a 
   for real scalars, rate 0, a fixed start state and resolved ambiguity. These bridges are
   cross-checks with a time box (question A2, answered; question C17).
 
+
+- 3.10 Proposed (for the user's approval; `notes/revealing-goals.md`): a comparison with the
+  goal-revelation paper, in a library `Bridges/RevealingGoals` outside the default build, with that
+  paper's Lean development as a pinned dependency. Bridge theorems: for one human, a Markov robot
+  policy and first-outcome reach goals, the project's GAC and IP (as selected in Phase B) equal the
+  paper's `Game.capability` and individual power, so that its chain (Fano floor ≤ goal revelation
+  ≤ directed information ≤ `KlyubinEmpowerment`) applies to the project's IP. After task 3.8 (h)
+  has begun; not a criterion of Checkpoint 3. Open: the version gap (the paper's development pins
+  Lean and Mathlib v4.35.0).
 
 *Checkpoint 3.* Phase A: the setting, the abstract objects, the operations and the paper's axioms
 stated in Lean; the necessity reductions of the I- and P-levels; question E2 settled by a theorem

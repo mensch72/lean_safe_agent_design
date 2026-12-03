@@ -10,6 +10,7 @@ reader checked against the sources.
 | `questions.md` | questions for the user, in classes A (needed at Checkpoint 0) to E (possible errors in the sources) |
 | `normalisation.md` | the proposed normalisation of the EMPO scales and its consequences |
 | `power-axiomatics.md` | draft: the work plan for Phase A of Stage 3 (axioms first, for approval before Lean), axioms not in the paper, findings (the (C3)/(I7) conflict), the path of generalisation, operations; candidates last |
+| `revealing-goals.md` | proposal: what to take over from the goal-revelation paper and its Lean development (task 3.10; task 3.8 (h)) |
 | `gametheory.md` | the external library GameTheory: what it formalises, how to connect to it (plan task 0.2) |
 | `responsibility_theory.md` | the existing responsibility library: inventory, way of reuse, the tree view (plan task 0.3) |
 
