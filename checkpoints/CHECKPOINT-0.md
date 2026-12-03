@@ -9,11 +9,11 @@ stops here until the user has answered the questions of Section 2.
 |---|---|
 | The project builds with the chosen versions | Lean and Mathlib `v4.36.0`; `lake build` and `lake build Trial.CoreSketch.Toy` complete |
 | Single-file checks work | `scripts/check.sh` (passes the lakefile's options) |
-| Both notes on the libraries exist | yes; held back from this repository until question A4 is answered |
-| Register of discrepancies, list of questions, overview of the materials | yes (122 entries; 83 questions in classes A to E); held back as above |
+| Both notes on the libraries exist | yes; in `notes/` |
+| Register of discrepancies, list of questions, overview of the materials | yes (122 entries; 83 questions in classes A to E); in `notes/` |
 | The plan is corrected from the register | `plan.md` Version 2; Section 1.5 lists the kinds of changes and the markers |
 | L1 to L8 and the new items of Section 6.2 recorded with reasons and refutation tests | L1 to L17 in plan Section 6.2; long form in `DECISIONS.md`; compiled sketch in `Trial/CoreSketch/` |
-| The user has answered A1 to A4, approved the version plan, decided the proposed amendments | partly: A1 and A2 answered; Section 2 |
+| The user has answered A1 to A4, approved the version plan, decided the proposed amendments | A1 to A4 answered, version plan approved; amendments open (Section 2.2) |
 
 Checks run at this checkpoint: the axiom audit (`lake build Audit`: 1,108 declarations of the
 sketch, only `propext`, `Classical.choice`, `Quot.sound`), the textual audit
@@ -25,7 +25,7 @@ Section 3a.
 ## 2. What the user is asked to decide
 
 A default to which the user does not object stands. Details, options and reasons for every
-question are in the list of questions (held back, see question A4); the plan cites them by id.
+question are in the list of questions (`notes/questions.md`); the plan cites them by id.
 
 ### 2.1 Class A (needed now)
 
@@ -42,12 +42,13 @@ question are in the list of questions (held back, see question A4); the plan cit
 - **A3. Version plan.** Default: Lean and Mathlib `v4.36.0` throughout; no change in the
   responsibility library's repository now (every module it imports compiles unchanged under
   `v4.36.0`; about 430 uses of deprecated names must be replaced before a later release removes
-  them). **Approval asked.**
+  them). **Approved (3 December 2026).**
 - **A4. Public files.** Default: passages that the publication rule excludes are removed from the
   current files (done in `plan.md` Version 2) and a rule is added to plan Section 8.6 after the
   answer; the history of this public repository is not rewritten unless the user says so. Also: may
   the Stage 0 notes (register, questions, overview, notes on the two libraries) be published in
-  `notes/`?
+  `notes/`? **Answered (3 December 2026):** yes; the notes are published in `notes/`, after the
+  passages that described the state of the paper were reworded; the history is kept.
 
 ### 2.2 Proposed amendments of decided text
 

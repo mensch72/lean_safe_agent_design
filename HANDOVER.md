@@ -97,8 +97,7 @@ independent checks `design/judge3/FINAL-CHECK.md` and `design/final/FINAL-CHECK.
 revision (`planrev/`: ten parts, change logs, rulings R1 to R12), all agent transcripts and task
 outputs (`agent-logs/`, inventory in `agent-logs/INVENTORY.md`).
 
-The notes (`notes/*.md` except the README) stay out of the public repository until the user has
-answered question A4; they are in the private repository under `lean_safe_agent_design/notes/`.
+The notes (`notes/*.md`) are public since the answer to question A4 (3 December 2026).
 
 Next: the user's answers at Checkpoint 0 (`CHECKPOINT-0.md`). Then Stage 1 (plan Section 7.4):
 move the sketch into `SafeAgents/Core/` in the order of Section 7.3.

@@ -216,7 +216,8 @@ kept where.
   compiled unchanged with Lean and Mathlib `v4.36.0`, the versions of the framework and of
   GameTheory (L8). Its file `LESSONS_LEAN.md` collects lessons from that project; the ones that
   matter here are restated in Section 8. The framework should reuse as much of this code as
-  possible, ideally changing only import lines and adding aliases (Section 8.6). Answered (question A1, 3 December 2026; register DR-2): the library's Lean sources now live in this repository,
+  possible, ideally changing only import lines and adding aliases (Section 8.6). Answered (question
+  A1, 3 December 2026; register DR-2): the library's Lean sources now live in this repository,
   unchanged, as the Lake library `Responsibility`; this copy is the live one, and the original
   repository is no longer touched (Section 8.6).
 - **elazarg/GameTheory** (Gershuni n.d.), a Lean 4 and Mathlib library for finite and discrete game
@@ -2593,13 +2594,13 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   compiled unchanged with `v4.36.0`. No change in the library is therefore needed for the framework
   to build. About 430 uses of deprecated names in it compile with warnings and must be replaced
   before a later release removes those names; whether and when its version pins and these names are
-  changed is the user's decision, as is the approval of this version plan at Checkpoint 0
-  (question A3). Still to test once: that Lake builds the library at its present commit, with its
+  changed is the user's decision, as is the approval of this version plan at Checkpoint 0 (question
+  A3, approved). Still to test once: that Lake builds the library at its present commit, with its
   own pin files, under the framework's toolchain. The rule for later versions stands: if the two
   libraries do not build with the same Mathlib version, the user's tentative preference is to follow
   GameTheory, since outside compatibility matters more than avoiding a few internal changes, and the
   responsibility code is then adapted to GameTheory's Mathlib version (Section 8.6). Upgrades follow
-  rule 13a of Section 8.2 (question A2, answered; question A3).
+  rule 13a of Section 8.2 (questions A2 and A3, answered).
   - *GameTheory* is a Lake dependency, pinned to its release tag `v4.36.0` with the resolved commit
     recorded (`c20fa93c`), and added at the start of Stage 2 with the trial bridge of task 2.14.
     Only the bridge library imports it, a Lake library of its own outside the default build
@@ -2952,21 +2953,21 @@ sources, before writing any mathematics.
   version pins. Write `notes/responsibility_theory.md` with this inventory and the proposed way of
   reuse (a dependency at a fixed commit, or the code moved with only import changes); the choice
   between the ways is the user's (question A1, answered: the code moved unchanged; Section 8.6).
-- 0.4 Decide the version plan (L8). Can both libraries be used with one Mathlib version? The
-  Stage 0 check says yes. GameTheory and the framework are on Lean `v4.36.0` and Mathlib
-  `v4.36.0`. `responsibility_theory` is pinned to a release candidate of the previous version
-  (`v4.35.0-rc3`), and in a trial build every module that its root file imports compiled
-  unchanged with `v4.36.0`. The adaptation that Section 8.6 foresees for differing versions is
-  therefore not needed for the framework to build: no file and no proof breaks. About 430 uses of
-  deprecated names in the library compile with warnings and must be replaced before a later
-  release removes those names. Report these findings to the user and ask for approval of the
-  version plan: `v4.36.0` throughout, and no change in the library's repository now; whether and
-  when its own pins and deprecated names are changed is the user's decision (question A3). Still
-  to test once, before the plan relies on it: that Lake builds the library at its present commit,
-  with its own pin files, under the framework's toolchain. The version plan also fixes which
-  files may import which library (Section 7.3; L17), since a file with a `module` header cannot
-  import an ordinary file, while an ordinary file can import both kinds (measured). Later upgrades
-  follow rule 13a (Section 8.2); writing down its procedure is part of this task.
+- 0.4 Decide the version plan (L8). Can both libraries be used with one Mathlib version? The Stage 0
+  check says yes. GameTheory and the framework are on Lean `v4.36.0` and Mathlib `v4.36.0`.
+  `responsibility_theory` is pinned to a release candidate of the previous version (`v4.35.0-rc3`),
+  and in a trial build every module that its root file imports compiled unchanged with `v4.36.0`.
+  The adaptation that Section 8.6 foresees for differing versions is therefore not needed for the
+  framework to build: no file and no proof breaks. About 430 uses of deprecated names in the library
+  compile with warnings and must be replaced before a later release removes those names. Report
+  these findings to the user and ask for approval of the version plan: `v4.36.0` throughout, and no
+  change in the library's repository now; whether and when its own pins and deprecated names are
+  changed is the user's decision (question A3, approved). Still to test once, before the plan relies
+  on it: that Lake builds the library at its present commit, with its own pin files, under the
+  framework's toolchain. The version plan also fixes which files may import which library (Section
+  7.3; L17), since a file with a `module` header cannot import an ordinary file, while an ordinary
+  file can import both kinds (measured). Later upgrades follow rule 13a (Section 8.2); writing down
+  its procedure is part of this task.
 - 0.5 Fix L1 to L7 (Section 6.2), each with a short justification, and record them in the register.
   Fix with them the representation choices that Section 6.2 did not name at first: L10 kinds of
   movers (player, chance or ambiguity agent; default, to be confirmed; register CO-4), L11
@@ -3843,24 +3844,24 @@ rules (for example its list of Lean pitfalls) go into a file in `notes/`, not in
 13. **Build environment.** If `lake` is not on the PATH, run `export PATH="$HOME/.elan/bin:$PATH"`. A
     fresh container may need elan, the pinned toolchain and `lake exe cache get` before the first
     build. Run long builds in the background and poll their log.
-13a. **Version policy.** Neither Lean nor Mathlib is backwards compatible: renamed declarations
-    keep a deprecation warning for about six months, then disappear, and Lake allows only one
-    version of each package in a project. Therefore: update the framework every month, with each
-    stable Lean release, to Mathlib's matching tag; upgrade one Lean version at a time, so that
-    deprecation warnings point to the new names; keep a short lessons note per upgrade (as
-    GameTheory does); freeze only what papers cite, through archived versions. The monthly
-    cadence binds the framework's main library. The bridge library (Section 7.3) follows when
-    GameTheory's release tag for the new version exists, because GameTheory is compiled against
-    the root's Mathlib and an earlier upgrade can break its build; GameTheory is pinned by tag,
-    and the resolved commit is recorded (question A2, answered). The library `Responsibility`
-    shares the package's pins, so an upgrade also builds it; where the upgrade needs edits to it,
-    they are made in one batch under the first constraint of Section 8.6, with line citations
-    updated where source lines move. Documents that cite the frozen original keep citing it until
-    the user revises them (questions A1 and A3). The upgrade procedure is written down; neither
-    the framework nor that library has one yet. Offer general-purpose results (for example
-    lemmas for Mathlib's `Convexity.StdSimplex`, its type of finitely supported distributions,
-    and backward-induction lemmas) to Mathlib, where they are maintained along with it (when and
-    in which form: question B8).
+13a. **Version policy.** Neither Lean nor Mathlib is backwards compatible: renamed declarations keep
+    a deprecation warning for about six months, then disappear, and Lake allows only one version of
+    each package in a project. Therefore: update the framework every month, with each stable Lean
+    release, to Mathlib's matching tag; upgrade one Lean version at a time, so that deprecation
+    warnings point to the new names; keep a short lessons note per upgrade (as GameTheory does);
+    freeze only what papers cite, through archived versions. The monthly cadence binds the
+    framework's main library. The bridge library (Section 7.3) follows when GameTheory's release
+    tag for the new version exists, because GameTheory is compiled against the root's Mathlib and
+    an earlier upgrade can break its build; GameTheory is pinned by tag, and the resolved commit is
+    recorded (question A2, answered). The library `Responsibility` shares the package's pins, so an
+    upgrade also builds it; where the upgrade needs edits to it, they are made in one batch under
+    the first constraint of Section 8.6, with line citations updated where source lines move.
+    Documents that cite the frozen original keep citing it until the user revises them (questions
+    A1 and A3, answered). The upgrade procedure is written down; neither the framework nor that
+    library has one yet. Offer general-purpose results (for example lemmas for Mathlib's
+    `Convexity.StdSimplex`, its type of finitely supported distributions, and backward-induction
+    lemmas) to Mathlib, where they are maintained along with it (when and in which form: question
+    B8).
 
 Added in Stage 0:
 
@@ -3984,18 +3985,18 @@ Constraints:
   `v4.36.0`, and every module that the root file of `responsibility_theory` imports compiles
   unchanged with these versions (measured in a scratch copy; the library itself is pinned to a
   release candidate of the previous version and was not touched). No adaptation of the
-  responsibility code is therefore needed for the framework to build. About 430 uses of
-  deprecated names in it compile with warnings and must be replaced before a later release
-  removes those names; whether and when the library's own version pins and these names are
-  changed is the user's decision (question A3). The copy in this repository is built by the
-  framework's toolchain and pins, with no line changed (measured when it was copied). For later
-  versions the rule stands. Compatibility with elazarg/GameTheory takes precedence (the user's
-  tentative preference, 1 December 2026): outside compatibility matters more than avoiding a few
-  internal changes. If the two libraries do not build with the same Mathlib version, use the
-  version that GameTheory builds with and adapt the responsibility code to it, in the copy here
-  (see the first constraint), which is the one live copy of the code.
-  If GameTheory lags far behind current Mathlib, ask the user whether to propose an update to
-  GameTheory instead of moving the responsibility code to an older Mathlib.
+  responsibility code is therefore needed for the framework to build. About 430 uses of deprecated
+  names in it compile with warnings and must be replaced before a later release removes those names;
+  whether and when the library's own version pins and these names are changed is the user's decision
+  (question A3, approved). The copy in this repository is built by the framework's toolchain and
+  pins, with no line changed (measured when it was copied). For later versions the rule stands.
+  Compatibility with elazarg/GameTheory takes precedence (the user's tentative preference, 1
+  December 2026): outside compatibility matters more than avoiding a few internal changes. If the
+  two libraries do not build with the same Mathlib version, use the version that GameTheory builds
+  with and adapt the responsibility code to it, in the copy here (see the first constraint), which
+  is the one live copy of the code. If GameTheory lags far behind current Mathlib, ask the user
+  whether to propose an update to GameTheory instead of moving the responsibility code to an older
+  Mathlib.
 - Before defining anything in the framework, check whether `responsibility_theory` already defines
   it (for example its generic-field set-up and transfer lemmas, finite minima and maxima, trees,
   strategies, information models, values and likelihoods), and reuse it if so. For `Core/` this
@@ -4026,12 +4027,11 @@ Constraints:
   correctness of likelihoods and reach probabilities; its arguments and conventions are those of
   Section 5.7 and L16.
 - This repository is public. Its files refer only to public artefacts of `responsibility_theory`:
-  they do not describe the state of any document that cites the library, and they point to no
-  copy of its code that is not public. Open (question A4; register RU-1): which passages of the
-  public files are removed or reworded, and whether the history of the public repository must be
-  cleaned as well. Working default: the passages are reworded when the plan is corrected, and
-  the history is rewritten only on the user's instruction. Once an archived version of the
-  library is confirmed as published, Section 11 cites it.
+  they do not describe the state of any document that cites the library, and they point to no copy
+  of its code that is not public. Answered (question A4, 3 December 2026; register RU-1): the
+  passages are reworded (done in Version 2 of the plan and in the notes), the history of the public
+  repository is not rewritten, and the Stage 0 notes are published in `notes/`. Once an archived
+  version of the library is confirmed as published, Section 11 cites it.
 
 ---
 
@@ -4192,10 +4192,10 @@ Ask each question when the stage in brackets begins, together with your proposal
    responsibility code adapted to it. The second part is answered by the Stage 0 check: Lean and
    Mathlib `v4.36.0` serve the framework, GameTheory and the responsibility library, and the
    responsibility code needs no adaptation for the framework to build (Section 8.6); what remains is
-   the user's approval of this version plan (question A3). Answered (question A1, 3 December 2026;
-   register DR-2): the first part. The library's Lean sources are copied unchanged into this
-   repository as the Lake library `Responsibility`, which is the live copy from now on; the original
-   repository is no longer touched (Section 8.6).
+   the user's approval of this version plan, given on 3 December 2026 (question A3). Answered
+   (question A1, 3 December 2026; register DR-2): the first part. The library's Lean sources are
+   copied unchanged into this repository as the Lake library `Responsibility`, which is the live
+   copy from now on; the original repository is no longer touched (Section 8.6).
 4. (Stage 2) The convention L9 for beliefs after observation histories of probability zero.
 5. (Stage 3) Whether the copies of the trajectory-power note (definitions of q, q^ω, Ψ and p₀, and
    the weight theorem) and of the steerability note in the literature folder are the current
@@ -4238,8 +4238,10 @@ from now on (Section 8.6).
 *A2. Decision 8: does "build on GameTheory wherever it fits" mean bridge theorems in a separate
 library?* Answered (3 December 2026): yes, in the same package unless that slows builds down much,
 else in a sub-package (Section 7.3).
-*A3. Version plan: one toolchain, and no change in the library's repository now?*
-*A4. Passages in public files that the publication rule excludes.*
+*A3. Version plan: one toolchain, and no change in the library's repository now?* Approved
+(3 December 2026).
+*A4. Passages in public files that the publication rule excludes.* Answered (3 December 2026):
+reworded, history kept, notes published.
 Class B:
 *B1. Normalisation of the EMPO scales: is it adopted, and in which reading?*
 *B2. Normalisation: which robot policy goes with the normalised L?*

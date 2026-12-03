@@ -12,6 +12,3 @@
 /tools/browser/out/dump.raw.json
 /tools/browser/.cache/
 
-# Stage 0 notes: held back until the user has decided what may be published (question A4)
-/notes/*
-!/notes/README.md
