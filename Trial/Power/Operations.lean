@@ -33,12 +33,14 @@ sequences; whether the realised values are closed under them is a matter of part
   (G1); and, on the time horizon, `SyncModel.prod_hasHorizon` (the product of two models with
   horizons has the smaller horizon), `SyncModel.prod_horizon_eq` (equal horizons are kept along a
   play), `SyncModel.prod_terminal_eq` (with equal horizons both components stop together), with
-  the helper `SyncModel.prod_jointAction`.
+  the helper `SyncModel.prod_jointAction`; and the same for the predicate,
+  `IsSync.prod_hasHorizon` and `IsSync.prod_horizon_eq`, with the helpers
+  `EventGameForm.syncProd_isMove` (a move of the product is a pair of moves of the components)
+  and `EventGameForm.syncProd_isTerminal`.
 * **Statements, without proof** (`sorry`; Stage 3, plan task 3.8 (b)): `SyncModel.addHuman_wf`,
   `SyncModel.addHuman_stepLaw`, `SyncModel.prod_wf`, `SyncModel.prod_stepLaw` (independence),
   `IsSync.addGoal`, `IsSync.prod`, `IsSync.prod_nextWaypointAt` (independence at the level of the
-  waypoint chain, at a rate at which neither component is discounted), `IsSync.prod_hasHorizon`,
-  `IsSync.prod_horizon_eq`.
+  waypoint chain, at a rate at which neither component is discounted).
 
 ## The product is a partial operation (question E2)
 
@@ -78,10 +80,11 @@ defined for (T4).
   independence statement needs the kernel of the waypoint chain and the hypothesis that neither
   component is discounted at the rate.  `FinDist.prod` (2 lines) serves both.
 * **The time horizon in each representation**, counted in the same way.  As a type: 1 definition
-  (`SyncForm.HasHorizon`), 4 lines; 3 statements, proved, 40 lines with their proofs; 2 helper
-  lemmas, 18 lines.  As a predicate: 1 definition (`EventGameForm.HasHorizon`), 6 lines; 2
-  statements without proof, 20 lines.  The predicate needs the clause that no play ends inside a
-  round (`WaypointBeforeEnd`), which the type has by construction.
+  (`SyncForm.HasHorizon`), 4 lines; 3 statements with their proofs, 40 lines; 2 helper lemmas, 18
+  lines.  As a predicate: 1 definition (`EventGameForm.HasHorizon`), 6 lines; 2 statements with
+  their proofs, 78 lines; 2 helper lemmas, 33 lines.  The predicate needs the clause that no play
+  ends inside a round (`WaypointBeforeEnd`), which the type has by construction, and its proofs
+  first take a move of the product apart into moves of the components.
 * **Adding a goal in each representation**: as a type, a definition of 12 lines and a proved
   statement; as a predicate, a definition of 20 lines (the game form is not touched, the data
   have seven fields) and a statement without proof.
@@ -557,6 +560,44 @@ structure EventGameForm.HasHorizon {S : GameSig} {X Rate K : Type} [Zero K]
   /-- no play ends inside a round -/
   whole : G.WaypointBeforeEnd
 
+/-- a move of the product is a pair of moves of the components, made at a common stage -/
+theorem EventGameForm.syncProd_isMove {S₁ S₂ : GameSig} {X₁ X₂ Rate K : Type} [Semiring K]
+    (G₁ : EventGameForm S₁ X₁ Rate K) (G₂ : EventGameForm S₂ X₂ Rate K) (stage₁ : X₁ → ℕ)
+    (stage₂ : X₂ → ℕ) {m : Move (S₁.prod S₂) (X₁ × X₂)}
+    (hm : (G₁.syncProd G₂ stage₁ stage₂).IsMove m) :
+    stage₁ m.src.1 = stage₂ m.src.2 ∧ G₁.IsMove ⟨m.src.1, m.e.1, m.y.1, m.a.1, m.dst.1⟩ ∧
+      G₂.IsMove ⟨m.src.2, m.e.2, m.y.2, m.a.2, m.dst.2⟩ := by
+  obtain ⟨hpre, hmenu, hland⟩ := hm
+  have hst : stage₁ m.src.1 = stage₂ m.src.2 := by
+    by_contra hne
+    obtain ⟨w, hw, -⟩ := hpre
+    simp [EventGameForm.syncProd, hne, FinDist.zero] at hw
+  have hpre' : (((G₁.pre m.src.1).prod (G₂.pre m.src.2)).map fun p =>
+      (((p.1.1, p.2.1) : (S₁.prod S₂).E), (p.1.2, p.2.2))).Charges (m.e, m.y) := by
+    have h := hpre
+    simp only [EventGameForm.syncProd, hst, ↓reduceIte] at h
+    exact h
+  obtain ⟨p, hp, hpe⟩ := FinDist.charges_map_iff.1 hpre'
+  obtain ⟨hp1, hp2⟩ := FinDist.Charges.of_prod hp
+  have hpe' : ((p.1.1, p.2.1), (p.1.2, p.2.2)) = (m.e, m.y) := hpe
+  obtain ⟨he, hy⟩ := Prod.mk.inj hpe'
+  have q1 : (G₁.pre m.src.1).Charges (m.e.1, m.y.1) := by rw [← he, ← hy]; exact hp1
+  have q2 : (G₂.pre m.src.2).Charges (m.e.2, m.y.2) := by rw [← he, ← hy]; exact hp2
+  obtain ⟨hl1, hl2⟩ := FinDist.Charges.of_prod hland
+  obtain ⟨hm1, hm2⟩ := List.pair_mem_product.1 hmenu
+  exact ⟨hst, ⟨q1, hm1, hl1⟩, ⟨q2, hm2, hl2⟩⟩
+
+/-- where the components are at the same stage, the product is terminal exactly where one of
+them is -/
+theorem EventGameForm.syncProd_isTerminal {S₁ S₂ : GameSig} {X₁ X₂ Rate K : Type} [Semiring K]
+    (G₁ : EventGameForm S₁ X₁ Rate K) (G₂ : EventGameForm S₂ X₂ Rate K) (stage₁ : X₁ → ℕ)
+    (stage₂ : X₂ → ℕ) {x : X₁ × X₂} (hst : stage₁ x.1 = stage₂ x.2) :
+    (G₁.syncProd G₂ stage₁ stage₂).isTerminal x = (G₁.isTerminal x.1 || G₂.isTerminal x.2) := by
+  simp only [EventGameForm.isTerminal, EventGameForm.syncProd, hst, ↓reduceIte, FinDist.map,
+    FinDist.prod, FinDist.bind]
+  rcases (G₁.pre x.1).entries with _ | ⟨a, l⟩ <;> rcases (G₂.pre x.2).entries with _ | ⟨b, l'⟩ <;>
+    simp
+
 /-- **The members of the first domain with a time horizon are closed under the product**: the
 horizon of the product is the smaller of the two. -/
 theorem IsSync.prod_hasHorizon {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ Rate K : Type} [Field K]
@@ -568,7 +609,54 @@ theorem IsSync.prod_hasHorizon {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ Rate
     (hT₁ : G₁.HasHorizon stage₁ T₁) (hT₂ : G₂.HasHorizon stage₂ T₂) :
     (G₁.syncProd G₂ stage₁ stage₂).HasHorizon
       (syncProdStage stage₁ stage₂ (D₁.humans.length + 2)) fun x => min (T₁ x.1) (T₂ x.2) := by
-  sorry
+  refine ⟨fun x hx => ?_, fun m hm hw => ?_, fun m hm hw => ?_, fun m hm ht => ?_⟩
+  · have hst : stage₁ x.1 = stage₂ x.2 ∧ stage₁ x.1 = 0 := by
+      unfold syncProdStage at hx
+      split at hx
+      · exact ⟨‹_›, hx⟩
+      · omega
+    rw [EventGameForm.syncProd_isTerminal _ _ _ _ hst.1, Bool.or_eq_true,
+      hT₁.terminal_iff _ hst.2, hT₂.terminal_iff _ (hst.1 ▸ hst.2)]
+    show T₁ x.1 = 0 ∨ T₂ x.2 = 0 ↔ min (T₁ x.1) (T₂ x.2) = 0
+    omega
+  · obtain ⟨hst, hm1, hm2⟩ := EventGameForm.syncProd_isMove G₁ G₂ stage₁ stage₂ hm
+    have w1 := h₁.wp_iff m.src.1 (m.e.1, m.y.1) hm1.1
+    have w2 := h₂.wp_iff m.src.2 (m.e.2, m.y.2) hm2.1
+    have hk : ¬ stage₁ m.src.1 = D₁.humans.length + 1 := by
+      intro hk
+      have a : G₁.wp m.e.1 m.y.1 = true := w1.2 hk
+      have b : G₂.wp m.e.2 m.y.2 = true := w2.2 (by rw [← hst, hk, hn])
+      have hw' : (G₁.wp m.e.1 m.y.1 && G₂.wp m.e.2 m.y.2) = false := hw
+      simp [a, b] at hw'
+    have e1 : T₁ m.dst.1 = T₁ m.src.1 :=
+      hT₁.inside _ hm1 (Bool.eq_false_iff.2 fun h => hk (w1.1 h))
+    have e2 : T₂ m.dst.2 = T₂ m.src.2 :=
+      hT₂.inside _ hm2 (Bool.eq_false_iff.2 fun h => hk (by rw [hst, w2.1 h, hn]))
+    show min (T₁ m.dst.1) (T₂ m.dst.2) = min (T₁ m.src.1) (T₂ m.src.2)
+    rw [e1, e2]
+  · obtain ⟨hst, hm1, hm2⟩ := EventGameForm.syncProd_isMove G₁ G₂ stage₁ stage₂ hm
+    have hw' : (G₁.wp m.e.1 m.y.1 && G₂.wp m.e.2 m.y.2) = true := hw
+    rw [Bool.and_eq_true] at hw'
+    have e1 : T₁ m.dst.1 + 1 = T₁ m.src.1 := hT₁.step _ hm1 hw'.1
+    have e2 : T₂ m.dst.2 + 1 = T₂ m.src.2 := hT₂.step _ hm2 hw'.2
+    show min (T₁ m.dst.1) (T₂ m.dst.2) + 1 = min (T₁ m.src.1) (T₂ m.src.2)
+    omega
+  · obtain ⟨hst, hm1, hm2⟩ := EventGameForm.syncProd_isMove G₁ G₂ stage₁ stage₂ hm
+    have w1 := h₁.wp_iff m.src.1 (m.e.1, m.y.1) hm1.1
+    have w2 := h₂.wp_iff m.src.2 (m.e.2, m.y.2) hm2.1
+    have s1 : stage₁ m.dst.1 = if stage₁ m.src.1 = D₁.humans.length + 1 then 0
+        else stage₁ m.src.1 + 1 := h₁.stage_next _ hm1
+    have s2 : stage₂ m.dst.2 = if stage₂ m.src.2 = D₂.humans.length + 1 then 0
+        else stage₂ m.src.2 + 1 := h₂.stage_next _ hm2
+    have hdst : stage₁ m.dst.1 = stage₂ m.dst.2 := by rw [s1, s2, hst, hn]
+    rw [EventGameForm.syncProd_isTerminal _ _ _ _ hdst, Bool.or_eq_true] at ht
+    have hk : stage₁ m.src.1 = D₁.humans.length + 1 := by
+      rcases ht with ht | ht
+      · exact w1.1 (hT₁.whole _ hm1 ht)
+      · rw [hst, w2.1 (hT₂.whole _ hm2 ht), hn]
+    show (G₁.wp m.e.1 m.y.1 && G₂.wp m.e.2 m.y.2) = true
+    rw [Bool.and_eq_true]
+    exact ⟨w1.2 hk, w2.2 (by rw [← hst, hk, hn])⟩
 
 /-- **Equal horizons are kept along a play**, for the predicate: a move of the product from a
 pair of states with the same time horizon leads to a pair with the same time horizon. -/
@@ -581,6 +669,17 @@ theorem IsSync.prod_horizon_eq {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ Rate
     (hT₁ : G₁.HasHorizon stage₁ T₁) (hT₂ : G₂.HasHorizon stage₂ T₂)
     {m : Move (S₁.prod S₂) (X₁ × X₂)} (hm : (G₁.syncProd G₂ stage₁ stage₂).IsMove m)
     (hT : T₁ m.src.1 = T₂ m.src.2) : T₁ m.dst.1 = T₂ m.dst.2 := by
-  sorry
+  obtain ⟨hst, hm1, hm2⟩ := EventGameForm.syncProd_isMove G₁ G₂ stage₁ stage₂ hm
+  have w1 := h₁.wp_iff m.src.1 (m.e.1, m.y.1) hm1.1
+  have w2 := h₂.wp_iff m.src.2 (m.e.2, m.y.2) hm2.1
+  by_cases hk : stage₁ m.src.1 = D₁.humans.length + 1
+  · have e1 := hT₁.step _ hm1 (w1.2 hk)
+    have e2 := hT₂.step _ hm2 (w2.2 (by rw [← hst, hk, hn]))
+    simp only at e1 e2
+    omega
+  · have e1 := hT₁.inside _ hm1 (Bool.eq_false_iff.2 fun h => hk (w1.1 h))
+    have e2 := hT₂.inside _ hm2 (Bool.eq_false_iff.2 fun h => hk (by rw [hst, w2.1 h, hn]))
+    simp only at e1 e2
+    omega
 
 end SafeAgents
