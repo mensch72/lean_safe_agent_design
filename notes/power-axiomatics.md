@@ -748,3 +748,17 @@ is kept, with the proved equivalence `SyncForm.okPrefix_iff`.
   the content of an axiom. The map belongs to task 3.1.
 - Objects for the robot's side (the paper's Q_r and its policy): the plan defines no power-law
   policy in this task.
+
+**Result (3 December 2026).** `Trial/Power/Objects.lean` compiles with the options of the build; it
+has the twelve types of the table, no formula, no statement and no `sorry`. `Trial/Power/Sync.lean`
+is amended as described above and compiles; its six statements without proof are the same
+statements, now with the factor and the mass as arguments, and `SyncForm.okPrefix_iff` is proved.
+The tests by evaluation of part (b) pass unchanged. A check outside the repository: an axiom of part
+(e), (C3), was written on both lists of types and compiles (for the type, without an instance of
+decidable equality; for the predicate, with the witnesses of `IsSync` as arguments). No difference
+from the specification. Awkward spots, recorded in the header of `Trial/Power/Objects.lean` for the
+note of Checkpoint 2: an object is defined also outside the domain, where no axiom speaks about it;
+the two lists differ in their arguments, so part (e) needs definitions that fix the path-law profile
+and the aiming map in the first domain; twelve structures that differ only in their arguments.
+`Trial/Power/Objects.lean` is not in the axiom audit of the trial files, because it imports a file
+with `sorry`; it has no theorem.

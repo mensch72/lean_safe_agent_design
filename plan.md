@@ -3538,10 +3538,16 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   Done (3 December 2026): `Trial/Power/Waypoints.lean` and `Trial/Power/Sync.lean`, specified in
   Section 6.2 of `notes/power-axiomatics.md`: the type `SyncModel` with its interpretation, the
   predicate `IsSync`, and the correspondence as the statement `SyncForm.toGame_nextWaypointAt`.
+  Amended with (c) (3 December 2026; Section 6.3 of the note): the discount factor and the
+  occupation mass of one step are parameters of the domain, not parts of a model.
   (c) The abstract objects (task 3.8 (b)): each level of the power metrics, and the trajectory
   count, as a function on the models of the domain of (b), without a formula. Their signatures are
   also written for event game forms in general, so that the core is known to carry them when the
   domain widens.
+  Done (3 December 2026): `Trial/Power/Objects.lean`, specified in Section 6.3 of
+  `notes/power-axiomatics.md`: six types on the models of the first domain as a type, and six on
+  event game forms with data, which serve as the general signatures and as the objects of the first
+  domain as a predicate.
   (d) The operations on models that the axioms speak about (task 3.8 (b)), each with the statement
   that it does not lead out of the domain; for the product of (I7) and its analogues, each reading
   (question E2).
