@@ -89,7 +89,7 @@ Done (public repository):
 - Tooling: `scripts/check.sh`, `scripts/audit.sh` (textual), `lake build Audit` (semantic axiom
   audit of `SafeAgents` and of the sketch), `scripts/check_sources.py` (import rules,
   reachability), `scripts/check_cites.py`, `tools/browser/`.
-- `CHECKPOINT-0.md`: the checkpoint note with the questions for the user.
+- `checkpoints/CHECKPOINT-0.md`: the checkpoint note with the questions for the user.
 
 Done (private repository, `lean_safe_agent_design/stage0/`): the sixteen verified reports, the
 draft notes, the design competition (proposals, judges, round 1, carrier experiments, round 2,
