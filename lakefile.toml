@@ -33,7 +33,9 @@ allowNonModules = true
 # `propext`, `Classical.choice` and `Quot.sound`.
 [[lean_lib]]
 name = "Audit"
-globs = ["Audit.+"]
+# `Audit.Responsibility` is left out, since it compiles the whole responsibility library: it is the
+# library `AuditResponsibility` below.
+globs = ["Audit.Axioms", "Audit.Sketch"]
 allowNonModules = true
 
 # The responsibility library of Heitzig & Hiller, migrated unchanged (same paths, same lines, same
@@ -44,3 +46,9 @@ allowNonModules = true
 name = "Responsibility"
 allowNonModules = true
 leanOptions = { autoImplicit = true }
+
+# Axiom audit of the responsibility library: `lake build AuditResponsibility` (builds the library).
+[[lean_lib]]
+name = "AuditResponsibility"
+roots = ["Audit.Responsibility"]
+allowNonModules = true

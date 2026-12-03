@@ -35,7 +35,10 @@ axioms and measures, with all verdicts (which measure satisfies which axiom) as 
 copied unchanged from an earlier repository (source commit in `NOTICE`), so that file names, line
 numbers and declaration names cited elsewhere stay valid; this repository holds the maintained copy.
 It is outside the default build: `lake build Responsibility` builds it (342 modules; some need up to
-about 12 GB of memory, so build with little parallelism, for example `LEAN_NUM_THREADS=2`).
+about 12 GB of memory, so build with little parallelism, for example `LEAN_NUM_THREADS=2`); built module by module, it took about 2¼ hours on four cores). Under Lean and
+Mathlib `v4.36.0` all 342 modules compile unchanged, with deprecation and linter warnings only.
+`lake build AuditResponsibility` checks that its 23,148 declarations use no axiom beyond `propext`,
+`Classical.choice` and `Quot.sound`.
 
 ## Building
 
