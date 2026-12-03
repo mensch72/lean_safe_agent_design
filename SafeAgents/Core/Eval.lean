@@ -1,5 +1,5 @@
-import Trial.CoreSketch.Dist
-import Trial.CoreSketch.Linear
+import SafeAgents.Core.Dist.FinDist
+import SafeAgents.Core.Linear
 
 /-!
 # Evaluation: the table evaluator and its agreement lemma
@@ -15,7 +15,7 @@ bot x` for every listed `x`.  No rank law on unlisted states is needed.
 
 For a linear system given by a list kernel, `ReadsBelow` is the Boolean check `linClosedB`, and
 `linTable_eq` gives the reference value `linSolve rank c k.toKern x`.  For the staged recursions
-of a game form the check is `EventGameForm.closedB` (`Design/Game.lean`).
+of a game form the check is `EventGameForm.closedB` (`SafeAgents/Core/Fin.lean`).
 
 The fuel recursion `rankFix` on list data also evaluates, but shares nothing: its cost is the
 number of paths (measured: no result at 16 levels of a two-successor ladder), so it is the
@@ -80,6 +80,23 @@ theorem tableValue_eq {rank : X → ℕ} {F : X → (X → β) → β} (bot : X 
     (h : ReadsBelow rank F xs) (x : X) (hx : x ∈ xs) :
     tableValue F bot xs x = rankFix rank F bot x :=
   (tableValue_eq_rankRec bot xs h x hx _ (Nat.lt_succ_self _)).symm
+
+/-- **the defining equation on a closed list**: where `F` reads below along the list, the
+recursion on the rank satisfies its equation at every listed state, without a rank law on the
+other states -/
+theorem rankFix_eq_of_readsBelow {rank : X → ℕ} {F : X → (X → β) → β} (bot : X → β) :
+    ∀ xs, ReadsBelow rank F xs → ∀ x ∈ xs, rankFix rank F bot x = F x (rankFix rank F bot) := by
+  intro xs
+  induction xs with
+  | nil => intro _ x hx; simp at hx
+  | cons a xs ih =>
+    intro hcl x hx
+    by_cases hxa : x = a
+    · subst hxa
+      show F x (rankRec F bot (rank x)) = _
+      exact hcl.1 _ _ fun y hy hlt =>
+        (tableValue_eq_rankRec bot xs hcl.2 y hy _ hlt).trans (tableValue_eq bot xs hcl.2 y hy)
+    · exact ih hcl.2 x (by simpa [hxa] using hx)
 
 end Table
 
@@ -189,5 +206,151 @@ theorem elimKernelL_toFinsupp (rank : X → ℕ) (k : FinKernel K X X) (keep : X
       · simp [hy, hv]) x
 
 end Solve
+
+/-! ### The reachable states, in an order the table accepts (task 1.12)
+
+`reach succ rank x₀` searches from `x₀` frontier by frontier; with the rank lowered by every
+successor step it stops after at most `rank x₀ + 1` rounds, and its output is exactly the set of
+states reachable from `x₀` (`mem_reach`).  `reachSorted` sorts it by decreasing rank, so that every
+state comes before its successors.  Membership is tested in lists, so a round costs the product of
+the sizes of the frontier's successors and of the states seen. -/
+
+section Reach
+
+variable {X : Type} [DecidableEq X] (succ : X → List X)
+
+/-- one round of the search: the successors of the frontier not seen before -/
+def reachNew (seen frontier : List X) : List X :=
+  ((frontier.flatMap succ).filter fun y => decide (y ∉ seen)).dedup
+
+/-- the search with fuel `n`, the states `seen` so far and the current frontier -/
+def reachAux : ℕ → List X → List X → List X
+  | 0, seen, _ => seen
+  | _ + 1, seen, [] => seen
+  | n + 1, seen, y :: ys =>
+      reachAux n (seen ++ reachNew succ seen (y :: ys)) (reachNew succ seen (y :: ys))
+
+/-- the states reachable from `x₀` (each listed once) -/
+def reach (rank : X → ℕ) (x₀ : X) : List X := reachAux succ (rank x₀ + 1) [x₀] [x₀]
+
+/-- the states reachable from `x₀`, sorted by decreasing rank -/
+def reachSorted (rank : X → ℕ) (x₀ : X) : List X :=
+  (reach succ rank x₀).mergeSort fun a b => decide (rank b ≤ rank a)
+
+theorem mem_reachNew {seen frontier : List X} {z : X} :
+    z ∈ reachNew succ seen frontier ↔ (∃ y ∈ frontier, z ∈ succ y) ∧ z ∉ seen := by
+  simp [reachNew, List.mem_dedup]
+
+theorem subset_reachAux :
+    ∀ n (seen frontier : List X), ∀ y ∈ seen, y ∈ reachAux succ n seen frontier
+  | 0, _, _, _, hy => hy
+  | _ + 1, _, [], _, hy => hy
+  | n + 1, seen, y :: ys, z, hz => by
+    unfold reachAux
+    exact subset_reachAux n _ _ z (List.mem_append_left _ hz)
+
+/-- soundness: a property of the seen states and the frontier that successors preserve holds for
+every output -/
+theorem reachAux_sound (P : X → Prop) (hP : ∀ y, P y → ∀ z ∈ succ y, P z) :
+    ∀ n (seen frontier : List X), (∀ y ∈ seen, P y) → (∀ y ∈ frontier, P y) →
+      ∀ y ∈ reachAux succ n seen frontier, P y
+  | 0, _, _, hs, _ => hs
+  | _ + 1, _, [], hs, _ => hs
+  | n + 1, seen, y :: ys, hs, hf => by
+    unfold reachAux
+    have hnew : ∀ z ∈ reachNew succ seen (y :: ys), P z := fun z hz => by
+      obtain ⟨⟨w, hw, hzw⟩, -⟩ := (mem_reachNew succ).1 hz
+      exact hP w (hf w hw) z hzw
+    exact reachAux_sound P hP n _ _
+      (fun z hz => (List.mem_append.1 hz).elim (hs z) (hnew z)) hnew
+
+variable {succ}
+
+/-- closure: if the frontier is contained in the seen states, every seen state off the frontier
+has its successors seen, and the frontier lies below the fuel in rank, the output is closed under
+successors -/
+theorem reachAux_closed {rank : X → ℕ} (hs : ∀ x, ∀ y ∈ succ x, rank y < rank x) :
+    ∀ n (seen frontier : List X), (∀ y ∈ frontier, y ∈ seen) →
+      (∀ y ∈ seen, y ∉ frontier → ∀ z ∈ succ y, z ∈ seen) → (∀ y ∈ frontier, rank y < n) →
+      ∀ y ∈ reachAux succ n seen frontier, ∀ z ∈ succ y, z ∈ reachAux succ n seen frontier
+  | 0, _, [], _, hcl, _ => fun y hy z hz => hcl y hy (List.not_mem_nil) z hz
+  | 0, _, w :: _, _, _, hr => absurd (hr w List.mem_cons_self) (Nat.not_lt_zero _)
+  | _ + 1, _, [], _, hcl, _ => fun y hy z hz => hcl y hy (List.not_mem_nil) z hz
+  | n + 1, seen, w :: ws, hfs, hcl, hr => by
+    unfold reachAux
+    set new := reachNew succ seen (w :: ws)
+    refine reachAux_closed hs n _ _ (fun z hz => List.mem_append_right _ hz) ?_ ?_
+    · intro y hy hyn z hz
+      rcases List.mem_append.1 hy with hy | hy
+      · by_cases hyf : y ∈ w :: ws
+        · by_cases hzs : z ∈ seen
+          · exact List.mem_append_left _ hzs
+          · exact List.mem_append_right _ ((mem_reachNew succ).2 ⟨⟨y, hyf, hz⟩, hzs⟩)
+        · exact List.mem_append_left _ (hcl y hy hyf z hz)
+      · exact absurd hy hyn
+    · intro z hz
+      obtain ⟨⟨y, hy, hzy⟩, -⟩ := (mem_reachNew succ).1 hz
+      have := hs y z hzy
+      have := hr y hy
+      omega
+
+/-- **the search lists exactly the reachable states** -/
+theorem mem_reach {rank : X → ℕ} (hs : ∀ x, ∀ y ∈ succ x, rank y < rank x) (x₀ y : X) :
+    y ∈ reach succ rank x₀ ↔ Relation.ReflTransGen (fun a b => b ∈ succ a) x₀ y := by
+  constructor
+  · exact reachAux_sound succ (Relation.ReflTransGen (fun a b => b ∈ succ a) x₀)
+      (fun _ hy _ hz => hy.tail hz) _ _ _
+      (fun _ h => List.mem_singleton.1 h ▸ Relation.ReflTransGen.refl)
+      (fun _ h => List.mem_singleton.1 h ▸ Relation.ReflTransGen.refl) y
+  · intro h
+    induction h with
+    | refl => exact subset_reachAux succ _ _ _ x₀ List.mem_cons_self
+    | tail _ hbc ih =>
+      exact reachAux_closed hs _ [x₀] [x₀] (fun _ h => h)
+        (fun _ h hn => absurd h hn) (fun _ h => List.mem_singleton.1 h ▸ Nat.lt_succ_self _)
+        _ ih _ hbc
+
+theorem reach_closed {rank : X → ℕ} (hs : ∀ x, ∀ y ∈ succ x, rank y < rank x) (x₀ : X) :
+    ∀ y ∈ reach succ rank x₀, ∀ z ∈ succ y, z ∈ reach succ rank x₀ :=
+  reachAux_closed hs _ [x₀] [x₀] (fun _ h => h) (fun _ h hn => absurd h hn)
+    (fun _ h => List.mem_singleton.1 h ▸ Nat.lt_succ_self _)
+
+theorem mem_reachSorted {rank : X → ℕ} (hs : ∀ x, ∀ y ∈ succ x, rank y < rank x) (x₀ y : X) :
+    y ∈ reachSorted succ rank x₀ ↔ Relation.ReflTransGen (fun a b => b ∈ succ a) x₀ y := by
+  rw [reachSorted, List.mem_mergeSort, mem_reach hs]
+
+theorem reachSorted_closed {rank : X → ℕ} (hs : ∀ x, ∀ y ∈ succ x, rank y < rank x) (x₀ : X) :
+    ∀ y ∈ reachSorted succ rank x₀, ∀ z ∈ succ y, z ∈ reachSorted succ rank x₀ := by
+  simp only [reachSorted, List.mem_mergeSort]
+  exact reach_closed hs x₀
+
+theorem reachSorted_pairwise (rank : X → ℕ) (x₀ : X) :
+    (reachSorted succ rank x₀).Pairwise fun a b => rank b ≤ rank a := by
+  have := List.pairwise_mergeSort (le := fun a b => decide (rank b ≤ rank a))
+    (fun a b c hab hbc => by simp only [decide_eq_true_eq] at *; omega)
+    (fun a b => by simp only [Bool.or_eq_true, decide_eq_true_eq]; omega) (reach succ rank x₀)
+  exact this.imp fun h => by simpa using h
+
+omit [DecidableEq X] in
+/-- a list sorted by decreasing rank and closed under rank-lowering successors lists every
+successor of a state after it -/
+theorem sorted_closed_tail {rank : X → ℕ} (hs : ∀ x, ∀ y ∈ succ x, rank y < rank x) :
+    ∀ (L : List X), L.Pairwise (fun a b => rank b ≤ rank a) → (∀ y ∈ L, ∀ z ∈ succ y, z ∈ L) →
+      ∀ (a : X) (xs : List X), L = a :: xs → (∀ z ∈ succ a, z ∈ xs) ∧
+        (∀ y ∈ xs, ∀ z ∈ succ y, z ∈ xs) ∧ xs.Pairwise (fun a b => rank b ≤ rank a) := by
+  rintro L hP hcl a xs rfl
+  obtain ⟨hle, hP'⟩ := List.pairwise_cons.1 hP
+  have hne : ∀ y ∈ a :: xs, ∀ z ∈ succ y, z ≠ a := fun y hy z hz hza => by
+    have h1 := hs y z hz
+    rcases List.mem_cons.1 hy with rfl | hy
+    · subst hza; omega
+    · have := hle y hy; subst hza; omega
+  refine ⟨fun z hz => ?_, fun y hy z hz => ?_, hP'⟩
+  · exact (List.mem_cons.1 (hcl a List.mem_cons_self z hz)).resolve_left
+      (hne a List.mem_cons_self z hz)
+  · exact (List.mem_cons.1 (hcl y (List.mem_cons_of_mem _ hy) z hz)).resolve_left
+      (hne y (List.mem_cons_of_mem _ hy) z hz)
+
+end Reach
 
 end SafeAgents

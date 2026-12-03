@@ -3,8 +3,9 @@
 This file is the map between names from the literature and Lean names (plan task 0.7). It keeps
 rule 5 of plan Section 8.1, "names mean one thing", and records renames and aliases (plan Sections
 8.1 and 8.6). Terms follow the glossary of plan Section 4; the Lean names of the core are those of
-the compiled sketch in `Trial/CoreSketch/` (plan Section 6.2 and Appendix A; `DECISIONS.md`).
-Status: Stage 0. "exists (sketch)" means the sketch declares the name; all else is "planned".
+the compiled sketch, which since Stage 1 is the main library `SafeAgents/` (plan Section 6.2 and
+Appendix A; `DECISIONS.md`). "exists (sketch)" means the library declares the name (the tree view:
+`Trial/CoreSketch/Views.lean`); all else is "planned".
 
 Sources are cited by the reference keys of plan Section 11 and by plan sections:
 
@@ -223,7 +224,8 @@ name.
 
 ### 5.1 The core, as in the compiled sketch
 
-All names are in namespace `SafeAgents`. "Sketch" means `Trial/CoreSketch/`; module in brackets.
+All names are in namespace `SafeAgents`. "Sketch" means the library `SafeAgents/` (since Stage 1)
+or, for the tree view, `Trial/CoreSketch/Views.lean`; the sketch's module in brackets.
 
 | Name in the literature (source) | Lean name | Status |
 |---|---|---|
@@ -285,6 +287,22 @@ All names are in namespace `SafeAgents`. "Sketch" means `Trial/CoreSketch/`; mod
 | bridges to Mathlib | `Meas.toStdSimplex`, `FinDist.toStdSimplex`, `Meas.toPMF` [Bridges] | exists (sketch) |
 
 The sketch's module names are not kept in Stage 1; the layout is plan Section 7.3.
+
+Added in Stage 1 (all exist):
+
+| Notion (source) | Lean name |
+|---|---|
+| unresolvability (trajectory-power note, Assumption C; plan task 1.6) | `Unresolvable` [Linear] |
+| aggregated constant and kernel; Lemma 14; one-sided bound (step of Proposition 20) | `aggConst`, `aggKernel`; `aggregation`; `aggregation_le` [Linear] |
+| truncation as elimination, with continuation values | `truncation`, `linSolve_restrictTo_closed` [Linear] |
+| powers of a kernel; the cut after n events with continuation values u | `kPow`; `cutSolve c k u n` [Linear] |
+| exact error, geometric bound, drift bounds of the event cut (task 1.10) | `cutSolve_error`, `cutSolve_abs_error_range`, `cutSolve_le_of_drift`, `cutSolve_tail_le` [Linear] |
+| reachable states, listed once each; sorted by decreasing rank | `reach`, `reachSorted` [Eval]; for a game form `succStates`, `reachableStates` [Fin] |
+| closed kernel at a rate is a sub-probability | `EventGameForm.stepAt_isSubProb` [Fin] |
+| deviation lemma (kernel level) | `EventGameForm.stepAt_updateGroup`, `step_update` [Fin] |
+| soundness and completeness of the path law | `EventGameForm.pathLaw_sound`, `charges_pathLawFrom_iff` [Fin] |
+| real `PMF` with an added absorbing point; closed kernel as a `PMF` kernel | `Meas.toPMFOption`, `Meas.toPMFKernel`, `EventGameForm.stepAtPMF` [Bridges] |
+| transfer lemmas | the suffix `_mapK` (`…_mapK_iff` for laws, which need a strictly monotone φ) |
 
 ### 5.2 Names of the responsibility library, reused (not declared again)
 

@@ -1,4 +1,4 @@
-import Trial.CoreSketch.Toy
+import SafeAgents.Examples.Toy
 
 /-!
 # Type-level sketches: the tree view and the GameTheory bridge

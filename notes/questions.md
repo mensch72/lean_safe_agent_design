@@ -257,23 +257,21 @@ work can begin; B3, B4 and B6 are needed during Stage 1, B8 at its end, the othe
 - **Sources.** lit-traj-Q1, -VQ (first addition), -D2 (with its corrected resolution), -D7, -M1,
   -M3; lit-empo-D10; lit-design-D13.
 
-### B4. One joint model, or one model per human?
+### B4. Which events enter a trajectory goal's event sequence?
 
-- **Question.** In the trajectory-power note's example each human has a model of its own, without
-  the other agents' private events. By decision 1 every agent's events are waypoints for every
-  human in one joint model, and the counts then differ from the example's. Which is intended, and
-  on which state components are the measure Ψ and the reference precision p₀ (in finite models:
-  the weight w = Ψ/p₀) defined in a joint model?
-- **Why it matters.** Decision 1 freezes at Stage 1. R1 asks for one semantics. Per-human
-  waypoint flags would be a change of the core.
-- **Options.** (a) one joint model with decision 1 as it stands; weights per human; the note's
-  example is the special case in which the other agents have no private events; (b) one model per
-  human, obtained from the joint model by a stated projection; (c) a joint model with waypoint
-  flags per human.
-- **Recommended default.** (a): it is the note's text (N:99–102) and decision 1; the finite layer
-  stores the weight function, as the user decided. If the example's numbers are to hold in a
-  joint model, (c) must be chosen before Checkpoint 1.
-- **First needed.** Stage 1 (freeze of decision 1).
+- **Reformulated at Checkpoint 1 (the user, 3 December 2026).** The original question ("one joint
+  model, or one model per human?") is settled by decision 14: every single-level model contains all
+  of its level's players; a per-human picture could only be a coarser level, linked by a map.
+- **Question.** In the trajectory-power note's example each human's model lacks the other agents'
+  private events, and by decision 1 every event is a waypoint for every human, so the counts
+  differ. Which events enter the event sequence of a human's trajectory goal?
+- **Constraint.** No new parameter (such as per-human waypoint flags): trajectory goals were
+  introduced to remove a parameter, the goal set.
+- **How it is settled.** By axioms on the count and what they imply (task 3.8; decision 15). One
+  candidate axiom is recursive computability; the user's intuition is that it forces every event
+  along a trajectory to enter. Both possibilities (every event; a subset derived from the model)
+  stay open until then. The freeze of decision 1 is postponed to Stage 3.
+- **Also open.** On which state components Ψ and p₀ (in finite models: w) are defined.
 - **Sources.** lit-traj-Q3, -D8, -D9. See also E12.
 
 ### B5. The human model for trajectory goals: an aiming map, or a policy for whole goals?
@@ -1119,6 +1117,20 @@ AP:297–298 for (P8) and AP:366 for (T8).
   γ_h². So the final I_h satisfies (I7) only in special cases. The propositions claim only
   "axioms imply the form", and the converse is not claimed. Counterexample of the reporter,
   confirmed by the second reader.
+- *Diagnosis (3 December 2026, after the user's question).* The step after "(I7)" claims the
+  multiplicativity from "the previous proposition and independence". The previous proposition
+  gives only GAC = 1[s ∈ g] + 1[s ∉ g ∪ T] F(E f(GAC(s′))), so even the pragmatic choice is
+  needed; and with it, multiplicativity still fails for three separate reasons: (i) discounting:
+  the conjunction is discounted by the later hitting time, the product by the sum of both
+  (γ_h against γ_h² in the one-shot case); (ii) timing: in a synchronous product the conjunction
+  needs both goals at the same time, so a component that reaches its goal and then leaves it
+  breaks it, unless goals are absorbing; (iii) the human's policy for the goal g¹ × g² must be
+  the product of the policies for g¹ and for g², which the axiom states for π but not for the
+  goal-conditioned policies. Everything after the functional equation
+  F(αXY) = F(αX) + F(αY) is correct. With within-step multiplicativity at the GAC level, (I7) on
+  one-shot products forces γ_h = 1, against (C3) (`power-axiomatics.md`).
+- *Status (3 December 2026).* To become an impossibility result. The user's working view: (C3)
+  is more important than (I7) (reason in `power-axiomatics.md`); a weakened (I7) is sought.
 - *Question.* Is a different product meant, or should the framework record that (I7) holds only
   in special cases?
 - *Default.* No theorem "the metrics satisfy their axioms" is planned without checking each

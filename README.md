@@ -12,8 +12,11 @@ theories about AI systems acting among people in one mathematical framework:
 Results that are proved once (backward induction, reduction of a model to a coarser one, updating
 of beliefs) should then serve every strand, and the strands should become combinable.
 
-**Status: Stage 0 (set-up and representation choices).** The library contains no mathematics yet.
-Nothing in this repository should be cited as a result.
+**Status: Stage 1 (the finite core) is finished up to Checkpoint 1** (`checkpoints/CHECKPOINT-1.md`):
+finite distributions over a generic field, the finite event game form, the rank-based linear
+system with elimination, aggregation and bounds for the event cut, transfer lemmas, and bridges to
+Mathlib's `StdSimplex` and `PMF`. The interface may still change; nothing here should be cited as a
+result yet.
 
 ## Documents
 

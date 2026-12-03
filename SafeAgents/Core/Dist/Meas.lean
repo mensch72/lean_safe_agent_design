@@ -16,7 +16,8 @@ separate predicates `NonNeg`, `IsProb`, `IsSubProb` (F8), in the form of
 `Convexity.StdSimplex.nonneg` and `.total`, so the bridge to `StdSimplex` is `⟨d, h.1, h.2⟩`.
 
 Nothing here evaluates.  The computing form is the weighted list `FinDist K α` of
-`Design/Dist.lean`; its denotation `FinDist.toFinsupp` commutes with every operation.
+`SafeAgents/Core/Dist/FinDist.lean`; its denotation `FinDist.toFinsupp` commutes with every
+operation.
 -/
 
 namespace SafeAgents
@@ -204,6 +205,24 @@ theorem expect_mono [Semiring K] [PartialOrder K] [AddCommMonoid V] [PartialOrde
     [IsOrderedAddMonoid V] [Module K V] [PosSMulMono K V] {d : Meas K α} (hd : NonNeg d)
     {f g : α → V} (h : ∀ a ∈ d.support, f a ≤ g a) : expect d f ≤ expect d g :=
   Finset.sum_le_sum fun a ha => smul_le_smul_of_nonneg_left (h a ha) ((nonNeg_iff d).1 hd a)
+
+/-- a non-negative measure gives a non-negative expectation of a function non-negative on its
+support -/
+theorem expect_nonneg [Semiring K] [PartialOrder K] [AddCommMonoid V] [PartialOrder V]
+    [IsOrderedAddMonoid V] [Module K V] [PosSMulMono K V] {d : Meas K α} (hd : NonNeg d)
+    {f : α → V} (h : ∀ a ∈ d.support, 0 ≤ f a) : 0 ≤ expect d f :=
+  Finset.sum_nonneg fun a ha => smul_nonneg ((nonNeg_iff d).1 hd a) (h a ha)
+
+/-- the expectation of a non-negative function is monotone in the measure; `K` need only be a
+semiring, so the two sums are compared over the union of the supports -/
+theorem expect_mono_measure [Semiring K] [PartialOrder K] [AddCommMonoid V] [PartialOrder V]
+    [IsOrderedAddMonoid V] [Module K V] [SMulPosMono K V] {d d' : Meas K α} (h : d ≤ d')
+    {f : α → V} (hf : ∀ a, 0 ≤ f a) : expect d f ≤ expect d' f := by
+  classical
+  unfold expect
+  rw [Finsupp.sum_of_support_subset d Finset.subset_union_left _ fun a _ => zero_smul K (f a),
+    Finsupp.sum_of_support_subset d' Finset.subset_union_right _ fun a _ => zero_smul K (f a)]
+  exact Finset.sum_le_sum fun a _ => smul_le_smul_of_nonneg_right (h a) (hf a)
 
 /-! ### Change of scalars -/
 

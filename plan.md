@@ -66,11 +66,11 @@ It contains: corrections where Version 1 misquoted or contradicted a source; the
 as described below. Two materials are mature and win over everything else, this plan included: the
 responsibility material (the paper and the Lean library) and the EMPO paper in the version
 designated by the user. No section, decision, L-item, task, rule or requirement has changed its
-number; new items stand at the end of their lists (rules 29 to 34 at the end of the subsections
-8.2 to 8.4 to which they belong), and a dropped task keeps its number. Section 6.2 records the
+number; new items stand at the end of their lists (rules 29 to 34 at the end of the subsections 8.2
+to 8.4 to which they belong), and a dropped task keeps its number. Section 6.2 records the
 representation of the finite core that Stage 0 fixed (L1 to L7, and the new items L10 to L16) and
-tested in a compiled sketch (`Trial/CoreSketch/`); L8 and L17 rest on the notes on the two
-libraries and on measurements of Stage 0.
+tested in a compiled sketch (Appendix A; since Stage 1 in `SafeAgents/`); L8 and L17 rest on the
+notes on the two libraries and on measurements of Stage 0.
 
 - "(default; question X)" or "(default, to be confirmed; register Y)" ends a sentence or an item
   that states a choice for which an obvious default exists. The default holds unless the user
@@ -915,10 +915,14 @@ probability distribution. The label condition and recall (Section 5.2) are not l
 they are named properties, which the extensive-form view and single theorems take as hypotheses. The
 same holds for the property that all moves of an event happen at the same instant.
 
-Open (question B4; register DR-7): one joint model with one state space for all players, as here
-and in decision 1, or one model per human, as in the worked example of the trajectory-power note.
-Working default: one joint model, of which the note's example is the case in which the other
-agents have no private events (Section 5.5).
+Open (question B4; register DR-7), reformulated at Checkpoint 1 (the user, 3 December 2026):
+every single-level model contains all of its level's players (decision 14), so the question is
+only which events enter the event sequence of a trajectory goal. No per-human parameter is
+introduced: trajectory goals were introduced to remove a parameter (the goal set), and no other
+may take its place. Which events enter is to be derived from axioms on the count (task 3.8); one
+candidate axiom is recursive computability, which the user expects to force that every event
+along a trajectory enters. Both possibilities (every event; a subset derived from the model) stay
+open until then.
 
 **Players need not be individuals.** In a single-level model, and especially in a discrete one that
 serves as a coarse level of a hierarchy, a player in H or R may stand for a larger entity (a
@@ -1446,7 +1450,18 @@ meaning map into functions.
   V(s) = 1 + 1[s ∉ 𝒮^⊤] γ_h^ζ Σ_{s′} q(s′ | s)^ζ V(s′),
 
   where 𝒮^⊤ is the set of terminal states and q(s′ | s) is the probability of reaching s′ in one
-  step when h aims at s′. The ζ-th powers stand inside the sum; the form without them in the design
+  step when h aims at s′.
+
+  Open (Stage 3, characterisation; decision 15): the displayed form presumes steps of equal length
+  (a constant factor γ_h^ζ) and weight 1 for every state. How the count treats unequal step
+  lengths, weighted states, weighted humans and weighted actions is not fixed: each form is to be
+  derived from axioms, for example invariance under splitting a step into shorter steps and under
+  splitting a state into micro-states that h cannot tell apart. A draft of the user (private
+  storage, `drafts/weighted-metrics.md`; a draft, not a decision) proposes a time-weighted
+  immediate term and passes two such merge tests. Neither the note's form nor any variant of it is
+  adopted before then.
+
+  The ζ-th powers stand inside the sum; the form without them in the design
   document matches no source, and no source has a symbol q_h. In general the count is defined by the
   note's count kernel K, without goal labels, as the solution of V = 1 + K V; that V is the sum of
   the ζ-th powers of the capabilities of all trajectory goals from the state is then a theorem,
@@ -1549,11 +1564,16 @@ humans are averaged. It is explicit model data, uniform in the flat case, and a 
 framework: the paper says only "averaged" and has no operator E_g, and the note gives no such
 measure (question C1). Ψ must also give weights to goals about goals.
 
-Open (question B4; register DR-7): the note's worked example has one model per human, without the
-other agents' private events, whereas by decision 1 those events are waypoints for every human in
-one joint model; in a joint model the plan must also say on which state components Ψ and p₀ (in
-finite models: w) are defined. Working default: one joint model with weights per human, of which the
-note's example is the case in which the other agents have no private events.
+Open (question B4; register DR-7), reformulated at Checkpoint 1 (the user, 3 December 2026):
+every single-level model contains all of its level's players (decision 14), so the question is
+only which events enter the event sequence of a trajectory goal. No per-human parameter is
+introduced: trajectory goals were introduced to remove a parameter (the goal set), and no other
+may take its place. Which events enter is to be derived from axioms on the count (task 3.8); one
+candidate axiom is recursive computability, which the user expects to force that every event
+along a trajectory enters. Both possibilities (every event; a subset derived from the model) stay
+open until then.
+In a model with all players the plan must also say on which state components Ψ and p₀ (in finite
+models: w) are defined.
 
 ### 5.6 EMPO inside the framework
 
@@ -1751,13 +1771,13 @@ note's example is the case in which the other agents have no private events.
   that occur at decision moves of opened players on histories from x₀, so the label type needs no
   enumeration; the actions at a label are its menu, in the menu's fixed order; the successors are
   the draws and landings of non-zero weight, each once and in a fixed order; its outcomes are the
-  histories, which record the actions. That its output satisfies `GTree.WF` is stated
-  (`TreeViewWF`) under three hypotheses: the model is well formed, the profile is legal, and the
-  label condition holds for the opened players from x₀; perfect recall is not needed. This
-  statement and the statement that every leaf is a history from x₀ (`TreeViewLeaves`) hold for the
-  toy model of the compiled sketch (`Trial/CoreSketch/`); in general they are to be proved once
-  the library is a dependency (Open (Stage 2, trial of task 2.3); the library is in this repository
-  since the answer to question A1).
+  histories, which record the actions. That its output satisfies `GTree.WF` is stated (`TreeViewWF`)
+  under three hypotheses: the model is well formed, the profile is legal, and the label condition
+  holds for the opened players from x₀; perfect recall is not needed. This statement and the
+  statement that every leaf is a history from x₀ (`TreeViewLeaves`) hold for the toy model of the
+  compiled sketch (Appendix A; since Stage 1 in `SafeAgents/`); in general they are to be proved
+  once the library is a dependency (Open (Stage 2, trial of task 2.3); the library is in this
+  repository since the answer to question A1).
 
   The library's well-formedness `GTree.WF`, which nearly all its axioms and theorems assume,
   requires of the opened players that no label (e, b) occurs twice among their decision moves
@@ -1910,8 +1930,10 @@ We distinguish three roles: the analyst (us), AI players and non-AI players (Sec
 
 - **The analyst's hierarchy.** The analyst also has a hierarchical model. Its finest level is a
   measurable, continuous-time single-level model that is regarded as *reality* for the purpose of
-  the analysis. Most computations and most proofs happen on coarser, finite levels; the maps of
-  Section 5.9 connect them to reality. At coarser levels, players may stand for larger entities
+  the analysis. Most computations and most proofs happen on coarser levels, which may be finite or
+  again continuous (for example macroscopic quantities that approximate the high-dimensional
+  dynamics of a finer level; the user's ruling, 3 December 2026); the maps of Section 5.9 connect
+  them to reality. At coarser levels, players may stand for larger entities
   (Section 5.1).
 - **AI players inside reality.** In reality, each AI player is a physical subsystem. Its sensors,
   actuators, memory and model code are components of the state. Its perception (sensor readings
@@ -1929,7 +1951,11 @@ We distinguish three roles: the analyst (us), AI players and non-AI players (Sec
   computes its estimates (of power, of its principal's utility) and its policy in its own model,
   not in the analyst's.
 - **Non-AI players.** Their decision processes are *modelled*, not given as code: they keep the
-  behaviour model π_h, with beliefs and optional goals in m_h. This is the essential difference
+  behaviour model π_h, with optional goals in m_h. For EMPO it suffices that the analyst's model and
+  every AI player's model assign humans goal-conditioned policies, from information states to
+  distributions over actions. Modelling a human as having a world model of their own (beliefs,
+  updating) is optional; it is needed only for some analyses, for example of incentives to give
+  humans valuable information (the user's ruling, 3 December 2026). This is the essential difference
   between the two kinds of players: for an AI player the decision process is a program (possibly
   uncertain to the analyst), for a non-AI player it is a behaviour model.
 - **A shared vocabulary.** Agents, goals, message alphabets and normative inputs (Ψ, ζ, …) are
@@ -2024,7 +2050,7 @@ over the menu, and at other moves the weighted sum under the policy; at the land
 contribution of the move to the weighted sum over the landing states. The sums run over terms of
 non-zero weight only, because a term of weight zero is not neutral for sets (0 · ∅ = ∅). Its
 locality, from which the unique solution follows by the rank law, is proved in the compiled
-sketch (`Trial/CoreSketch/`) for policies that put weight only on the menu.
+sketch (Appendix A; since Stage 1 in `SafeAgents/`) for policies that put weight only on the menu.
 
 The union over the AI player's actions is taken state by state, as in the aspiration paper, whose
 agent observes the state and the successor. The theorems on feasibility sets therefore carry the
@@ -2171,7 +2197,9 @@ paragraph that begins "Amendment (approved …)" is part of the decision and tak
 the text before it where the two differ.
 
 1. **Waypoints** (decided). Events are waypoints; sub-moves never are; other agents' events count as
-   waypoints for every human, as in the trajectory-power note. *Freezes at Stage 1.*
+   waypoints for every human, as in the trajectory-power note. *Freeze postponed at Checkpoint 1
+   (the user, 3 December 2026): to Stage 3, after the count has been characterised from axioms
+   (decision 15); question B4.*
 
    Sub-moves are not waypoints, but histories record the actions taken in them, and a goal may refer
    to these actions (decision 10).
@@ -2180,11 +2208,14 @@ the text before it where the two differ.
    model under a terminal hazard (decision 11) is not a waypoint, and the trajectory count at the
    terminal state is 1 (question C25).
 
-   Open (question B4; register DR-7): the worked example of the trajectory-power note has one model
-   per human, without the other agents' private events, so its counts differ from those of a joint
-   model under this decision. The alternatives are one joint model with weights per human, one model
-   per human obtained from the joint model by a stated projection, and a joint model with waypoint
-   flags per human; the working default is the first (Section 5.5).
+   Open (question B4; register DR-7), reformulated at Checkpoint 1 (the user, 3 December 2026):
+   every single-level model contains all of its level's players (decision 14), so the question is
+   only which events enter the event sequence of a trajectory goal. No per-human parameter is
+   introduced: trajectory goals were introduced to remove a parameter (the goal set), and no other
+   may take its place. Which events enter is to be derived from axioms on the count (task 3.8); one
+   candidate axiom is recursive computability, which the user expects to force that every event
+   along a trajectory enters. Both possibilities (every event; a subset derived from the model) stay
+   open until then.
 2. **Long-term power in continuous time** (decided). With ρ = 1, LP is linear and aggregates over
    time as ∫ e^(−ω_r t) 2^(−η P(x_t)) dt, with the paper's axioms restated for continuous time.
    There are two reasons for ρ = 1. Only then does LP satisfy a Bellman equation (equation (7) of
@@ -2442,12 +2473,12 @@ the text before it where the two differ.
 These are the choices that, like ℚ versus a generic field in `responsibility_theory`, would touch
 every file if they were changed later. Each had a proposal in Version 1 of this plan. Stage 0 has
 confirmed or replaced it in task 0.5, where the finite core was designed as Lean files that compile
-with Lean `v4.36.0` and Mathlib `v4.36.0`: the compiled sketch (`Trial/CoreSketch/`; nine files,
-without `sorry` and without added axioms), from which Appendix A quotes the main declarations. The
-result is recorded here in short: the decision, with the Lean names of the sketch (namespace
-`SafeAgents`), the main reason, the main alternative that was rejected, and a test that could refute
-the choice, with the task that runs it. `DECISIONS.md` holds the full version, with all reasons,
-measurements and risks.
+with Lean `v4.36.0` and Mathlib `v4.36.0`: the compiled sketch (Appendix A; since Stage 1 in
+`SafeAgents/`; nine files, without `sorry` and without added axioms), from which Appendix A quotes
+the main declarations. The result is recorded here in short: the decision, with the Lean names of
+the sketch (namespace `SafeAgents`), the main reason, the main alternative that was rejected, and a
+test that could refute the choice, with the task that runs it. `DECISIONS.md` holds the full
+version, with all reasons, measurements and risks.
 
 An item with the status "fixed in Stage 0; tested by the trial definitions of Stage 2" stands unless
 its test fails; Checkpoint 2 reports the results (Section 9.2) and freezes the core interface. L10
@@ -2918,20 +2949,21 @@ on them) form a Lake library of their own, and so does `Bridges/GameTheory`. Nei
 belongs to the default build, which then compiles neither dependency (measured). Of the
 responsibility library, single modules are imported, never its root file.
 
-The compiled sketch of the finite core made in Stage 0 (`Trial/CoreSketch/`, nine files; L1 to
-L7, L10 to L16) is the starting point of Stage 1. Its reference layer goes to `Core/Dist`, its
-table evaluator to `Core/Eval`, its game form, profiles, path law and staged recursion to
-`Core/Fin`, its goal labels and first metrics to `Metrics/`, and its tree view and its bridges of
-distributions to `Views/EFG` and `Bridges/Mathlib`; the module names of the sketch are not kept.
-Working default for Stage 1: the core files are built in the design's order, the reference
+The compiled sketch of the finite core made in Stage 0 (Appendix A; since Stage 1 in `SafeAgents/`,
+nine files; L1 to L7, L10 to L16) is the starting point of Stage 1. Its reference layer goes to
+`Core/Dist`, its table evaluator to `Core/Eval`, its game form, profiles, path law and staged
+recursion to `Core/Fin`, its goal labels and first metrics to `Metrics/`, and its tree view and its
+bridges of distributions to `Views/EFG` and `Bridges/Mathlib`; the module names of the sketch are
+not kept. The tree view stays in `Trial/CoreSketch/Views.lean` until task 2.3, because it is
+compiled against a structural copy of the library's tree type, which the main library should not
+carry. Working default for Stage 1: the core files are built in the design's order, the reference
 layer, `Core/Dist`, `Core/Linear`, `Core/Eval`, `Core/Fin` and the first metrics, with views and
-bridges above the core. The design's working names map to this table as stated here: its
-reference layer (`Meas`, the type of L1) goes to `Core/Dist`, and its file of first metrics
-(`Core/Metric`) to `Metrics/`, above the core (principle 1). The measurable layer is
-`Core/Measurable`, so that the name `Meas` stays free for the finite reference layer type of L1.
-The design also wants the responsibility library as a dependency and the data
-of the GameTheory bridge typechecked in Stage 1; this plan keeps both in Stage 2 (tasks 2.3 and
-2.14).
+bridges above the core. The design's working names map to this table as stated here: its reference
+layer (`Meas`, the type of L1) goes to `Core/Dist`, and its file of first metrics (`Core/Metric`) to
+`Metrics/`, above the core (principle 1). The measurable layer is `Core/Measurable`, so that the
+name `Meas` stays free for the finite reference layer type of L1. The design also wants the
+responsibility library as a dependency and the data of the GameTheory bridge typechecked in Stage 1;
+this plan keeps both in Stage 2 (tasks 2.3 and 2.14).
 
 Answered (question A1, 3 December 2026; register DR-2): the responsibility library is the Lake
 library `Responsibility` of this repository, outside the default build (Section 8.6); the first
@@ -3014,13 +3046,13 @@ sources, before writing any mathematics.
   its procedure is part of this task.
 - 0.5 Fix L1 to L7 (Section 6.2), each with a short justification, and record them in the register.
   Fix with them the representation choices that Section 6.2 did not name at first: L10 kinds of
-  movers (player, chance or ambiguity agent; default, to be confirmed; register CO-4), L11
-  policies and profiles, L12 the recursion on the rank and the stages of a move, L13
-  enumerations, L14 histories and the path law, L15 evaluation (the table evaluator), L16 views
-  and bridges, and L17 the file format: ordinary Lean files, not files with a `module` header
-  (default; question D4). Their wording is that of Section 6.2. Test them together in a compiled
-  sketch of the finite core (`Trial/CoreSketch/`). Give each choice a condition that could refute
-  it, and name the slice that tests it (an example of Stage 1 or a trial file of Stage 2). For L1,
+  movers (player, chance or ambiguity agent; default, to be confirmed; register CO-4), L11 policies
+  and profiles, L12 the recursion on the rank and the stages of a move, L13 enumerations, L14
+  histories and the path law, L15 evaluation (the table evaluator), L16 views and bridges, and L17
+  the file format: ordinary Lean files, not files with a `module` header (default; question D4).
+  Their wording is that of Section 6.2. Test them together in a compiled sketch of the finite core
+  (Appendix A; since Stage 1 in `SafeAgents/`). Give each choice a condition that could refute it,
+  and name the slice that tests it (an example of Stage 1 or a trial file of Stage 2). For L1,
   compare at least two carriers on one slice before Stage 1 builds on the choice.
 - 0.6 Tooling.
   - A lakefile with the pinned versions, with `autoImplicit = false`, and with
@@ -3104,7 +3136,7 @@ linear backward-induction machinery that every linear metric will use.
   proposition that a point is listed with a non-zero weight (`Charges`), which needs no decidable
   equality.
 - 1.2 The finite event game form, starting from the sketch in Appendix A and from the compiled
-  sketch (`Trial/CoreSketch/`): states; movers, each
+  sketch (Appendix A; since Stage 1 in `SafeAgents/`): states; movers, each
   with a kind (player, chance or ambiguity agent) (default, to be confirmed; register CO-4);
   event types and owners; information maps; one action type and the menu; the undiscounted
   pre-event kernel R⁰ and, per rate, discount weights d^ω, so that R^ω = R⁰ · d^ω, and
@@ -3174,8 +3206,9 @@ linear backward-induction machinery that every linear metric will use.
   are proved in `Core/`, which does not import that library (default; question D5).
 - 1.8 Exact examples over ℚ, including a tiny model with two movers, chance and an ambiguity move.
   The route for checking them is `decide +kernel`, as in the responsibility library. Values are
-  computed by the table evaluator of L15, after one Boolean check on the listed states; the
-  compiled sketch confirmed the route on the framework's own types (`Trial/CoreSketch/`).
+  computed by the table evaluator of L15, after one Boolean check on the listed states; the compiled
+  sketch confirmed the route on the framework's own types (Appendix A; since Stage 1 in
+  `SafeAgents/`).
 - 1.9 The generic recursion on the rank over the stages of a move: the state; the drawn event
   type and pre-event state; the owner's action; the landing state. The linear solver of task 1.4
   is one instance. The other instances that are planned are a minimum or maximum over a mover's
@@ -3216,7 +3249,8 @@ linear backward-induction machinery that every linear metric will use.
 audit of task 0.6; every statement is over a generic ordered field, except the bridges of task
 1.11 (question A2, answered); the examples over ℚ check, by the route of task 1.8; the transfer
 lemmas are proved; a claims audit (rule 34); a checkpoint note. Questions B3,
-B4 and B6 are needed during this stage (tasks 1.4 and 1.3; decision 1 freezes here), and question
+B4 and B6 are needed during this stage (tasks 1.4 and 1.3; the freeze of decision 1 was postponed
+to Stage 3 at Checkpoint 1), and question
 B8, on offering general lemmas to Mathlib, at its end.
 
 *Pitfalls.* Dependent types creeping in; statements that hold only for a particular encoding (index
@@ -3460,7 +3494,33 @@ results.
   form for a binary choice, with a natural exponent, and "bit" is not used for the normalised unit.
 - 3.8 The paper's axiomatic characterisations of the forms of GAC, IP, PP, TP and LP, as a main task
   (decision 15; the user's decision of 3 December 2026), each split into sufficiency, independence
-  and necessity. The necessity proofs share three representation results, used as named hypotheses
+  and necessity. The trajectory count is characterised in the same way (Checkpoint 1): its
+  treatment of unequal step lengths, weighted states, humans and actions, and which events enter a
+  trajectory goal's event sequence (question B4), are consequences of stated axioms (for example
+  invariance under splitting a step or a state, recursive computability), not choices.
+
+  *Workflow for characterisations* (provisional, 3 December 2026; modelled on the responsibility
+  work, whose prompt log is in private storage; may change). (1) An abstract object first: the
+  quantity as a function of models, with named operations on models that the axioms speak about;
+  small at first, extended when needed (`notes/power-axiomatics.md`). (2) An axiom
+  glossary: code, informal statement, source (as printed, modified, new, a draft of the user),
+  Lean statement; a code keeps its meaning, a modified axiom gets a new code. (3) A loop driven by
+  the user's questions, proposed axioms, constructions and small test cases: a precise version
+  with its ambiguities named; a quick prototype check, reported as p✓ or p✗ (rule 7); Lean proofs
+  and counterexamples by agents in the background, so the user can go on asking. (4) Candidate
+  formulas are rows of a verdict matrix, not proposals. (5) The user decides plausibility,
+  weakenings and trade-offs; the report states what each choice costs. (6) Special cases first:
+  the starting point is the paper's own setting and characterisations (discrete time, steps of
+  equal length, full observability, many humans, one robot, goal sets; the user, 3 December 2026),
+  then, on tree-shaped games with singleton goals, derive the trajectory-goal form (the count) from
+  the same axioms, and generalise that form first, one kind of data at a time, since it has one
+  level of aggregation less; the general goal-set version is generalised afterwards; each generalisation satisfies a
+  compatibility axiom (restricted to the special case it gives the special formula) and may
+  replace axioms of the special case (for example a symmetry among states by consistent
+  weighting). (7) The goal is a characterisation (sufficiency, independence, necessity); if it is
+  not reached, the result is the impossibility theorems and the Pareto front of the candidates
+  over the axioms and their weakenings, and the choice is made there. No formula enters
+  `Metrics/` before then. Steps (1) and (2) for the count may start alongside Stage 2. The necessity proofs share three representation results, used as named hypotheses
   (rule 8a): (Q1) the quasi-arithmetic representation, Φ = F(Σ f(xᵢ)) on finite lists (additive
   separability) and Φ(ℓ) = F(E_ℓ f) on lotteries; (Q2) invariance under scaling or translation
   forces f to be a power, a logarithm, an exponential or affine (functional equations of Cauchy and
@@ -4425,23 +4485,26 @@ The proposed normalisation of the EMPO scales (B1, B2) is not decided.
 
 The finite core was designed in Stage 0 (task 0.5) as Lean files that compile with Lean and Mathlib
 `v4.36.0`: nine files, with no `sorry` and no added axiom. Section 6.2 records its decisions (L1 to
-L7, L10 to L16). This compiled sketch lives in the repository at `Trial/CoreSketch/` (modules
-`Trial.CoreSketch.Meas`, `Dist`, `Linear`, `Eval`, `Game`, `Metric`, `Toy`, `Views` and `Bridges`;
-namespace `SafeAgents`), outside the default build, as the starting point of Stage 1. The blocks
-below are quoted verbatim from it. `Charges` and `toFinsupp` are in namespace `FinDist`;
-`isTerminal`, `IsMove`, `WF` and `Staged` are in namespace `EventGameForm`, with the variables `{S :
-GameSig} {X Rate K : Type} (G : EventGameForm S X Rate K)`; `OnMenu` and `Legal` are in namespace
-`Profile`. Laws are predicates on the data (L7), as well-formedness is in `responsibility_theory`
-(`GTree.WF`, with the lemmas `GTree.wf_decision_iff`, `GTree.wf_chance_iff` and
-`GTree.wf_ambiguity_iff`). Ids such as (C9) or (F8) in the doc comments name the constraints that
-the core design had to meet; `DECISIONS.md` lists them.
+L7, L10 to L16). Since the start of Stage 1 the sketch is the main library: its files are the
+modules `SafeAgents.Core.Dist.Meas`, `SafeAgents.Core.Dist.FinDist`, `SafeAgents.Core.Linear`,
+`SafeAgents.Core.Eval`, `SafeAgents.Core.Fin`, `SafeAgents.Metrics.Goals`, `SafeAgents.Examples.Toy`
+and `SafeAgents.Bridges.Mathlib` (in the sketch: `Trial.CoreSketch.Meas`, `Dist`, `Linear`, `Eval`,
+`Game`, `Metric`, `Toy` and `Bridges`); the tree view and the set-valued operator stay in
+`Trial/CoreSketch/Views.lean` until task 2.3. The namespace is `SafeAgents`. The blocks below are
+quoted verbatim from these files as moved, unchanged in content. `Charges` and `toFinsupp` are in
+namespace `FinDist`; `isTerminal`, `IsMove`, `WF` and `Staged` are in namespace `EventGameForm`,
+with the variables `{S : GameSig} {X Rate K : Type} (G : EventGameForm S X Rate K)`; `OnMenu` and
+`Legal` are in namespace `Profile`. Laws are predicates on the data (L7), as well-formedness is in
+`responsibility_theory` (`GTree.WF`, with the lemmas `GTree.wf_decision_iff`, `GTree.wf_chance_iff`
+and `GTree.wf_ambiguity_iff`). Ids such as (C9) or (F8) in the doc comments name the constraints
+that the core design had to meet; `DECISIONS.md` lists them.
 
 Not in the sketch, and open as Section 6.2 says: meanings that are sets of finite history prefixes
 (L6); the weight w on states and the predicate "the landing probability of a target is at most its
 weight" (L6, L7); recall at all histories (L7); joint goal-conditioned policies (L11); the proofs
 of the statements on the tree view and on reach probabilities (L14, L16).
 
-Module `Trial.CoreSketch.Meas`: reference layer of finite measures and kernels (L1).
+Module `SafeAgents.Core.Dist.Meas`: reference layer of finite measures and kernels (L1).
 
 ```lean
 /-- a finite measure: a finitely supported weight function -/
@@ -4451,8 +4514,8 @@ abbrev Meas (K α : Type) [Zero K] : Type := α →₀ K
 abbrev Kern (K α β : Type) [Zero K] : Type := α → Meas K β
 ```
 
-Module `Trial.CoreSketch.Dist`: weighted lists, the data of a model, with the proposition in which
-laws are stated and the denotation (L1, L7).
+Module `SafeAgents.Core.Dist.FinDist`: weighted lists, the data of a model, with the proposition in
+which laws are stated and the denotation (L1, L7).
 
 ```lean
 /-- A finite weighted list of points of `α` with weights in `K`. -/
@@ -4475,7 +4538,7 @@ def Charges [Zero K] (d : FinDist K α) (a : α) : Prop := ∃ w, (a, w) ∈ d.e
 def toFinsupp (d : FinDist K α) : Meas K α := d.expect fun a => Finsupp.single a (1 : K)
 ```
 
-Module `Trial.CoreSketch.Linear`: the linear solution operator (L5).
+Module `SafeAgents.Core.Linear`: the linear solution operator (L5).
 
 ```lean
 /-- one step of the linear system: `c x + ∑ y, k x y • v y` -/
@@ -4495,7 +4558,7 @@ def linSolve (rank : X → ℕ) (c : X → V) (k : Kern K X X) : X → V :=
   rankFix rank (linStep c k) 0
 ```
 
-Module `Trial.CoreSketch.Eval`: the agreement lemma of the table evaluator (L15).
+Module `SafeAgents.Core.Eval`: the agreement lemma of the table evaluator (L15).
 
 ```lean
 /-- **Agreement lemma of the table evaluator**: on every listed state it computes the recursion
@@ -4506,7 +4569,7 @@ theorem tableValue_eq {rank : X → ℕ} {F : X → (X → β) → β} (bot : X 
   (tableValue_eq_rankRec bot xs h x hx _ (Nat.lt_succ_self _)).symm
 ```
 
-Module `Trial.CoreSketch.Game`: kinds of movers, signature, labels, moves, the game form, its
+Module `SafeAgents.Core.Fin`: kinds of movers, signature, labels, moves, the game form, its
 well-formedness, profiles and the stages of a move (L2 to L4, L7, L10 to L12, L14).
 
 ```lean
@@ -4662,7 +4725,7 @@ structure Staged (G : EventGameForm S X Rate K) (β γ δ : Type) where
   land : (x : X) → (e : S.E) → (y : X) → (a : S.A) → (X → β) → γ
 ```
 
-Module `Trial.CoreSketch.Metric`: the meaning of a goal label (L6).
+Module `SafeAgents.Metrics.Goals`: the meaning of a goal label (L6).
 
 ```lean
 /-- the meaning of a goal label -/
