@@ -366,12 +366,16 @@ the view and masses of the path law disagree on the toy model.
 
 ## 2. What Stage 1 implements first and what Stage 2 tests hardest
 
-Stage 1 should implement first, in this order:
-1. The files as `Core/Meas`, `Core/Dist`, `Core/Linear`, `Core/Eval`, `Core/Fin` (split `Game.lean`
-   at "Closing a model"), `Core/Metric`, unchanged in content; `Views` and `Bridges` above the core.
-2. The responsibility library as a Lake dependency; a Stage 0 trial file compiled against the
-   library replaces the copy `TreeTarget`; then `TreeViewWF`, `TreeViewLeaves`,
-   `PrefixWeightAgrees`.
+The recommendation of the design, with the module names of plan Section 7.3 (which differ from
+the design's working names: the design's reference layer `Meas` goes to `Core/Dist`, since
+`Core/Meas` is the measurable layer in the plan, and its first metrics go to `Metrics/`). Stage 1
+should implement first, in this order:
+1. The files as `Core/Dist` (reference and data layer), `Core/Linear`, `Core/Eval`, `Core/Fin`
+   (game form, profiles, path law, staged recursion), `Metrics/` (goal labels, first metrics),
+   unchanged in content; views and bridges above the core.
+2. The responsibility library as a Lake dependency, the tree view against its real types, then
+   `TreeViewWF`, `TreeViewLeaves`, `PrefixWeightAgrees`. Under the default of question A1 this
+   moves to the trial of task 2.3 (Stage 2), except `PrefixWeightAgrees`, which needs no import.
 3. The lemmas deferred here, all on the reference layer: sub-probability of the closed kernel at a
    rate (tools compiled: `Meas.IsSubProb.bind`, `FinDist.IsProb.toFinsupp`), the kernel-level
    deviation lemma, non-negativity of `linSolve`, monotonicity in the kernel, transitivity for
