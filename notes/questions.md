@@ -1117,6 +1117,18 @@ AP:297–298 for (P8) and AP:366 for (T8).
   γ_h². So the final I_h satisfies (I7) only in special cases. The propositions claim only
   "axioms imply the form", and the converse is not claimed. Counterexample of the reporter,
   confirmed by the second reader.
+- *Diagnosis (3 December 2026, after the user's question).* The step after "(I7)" claims the
+  multiplicativity from "the previous proposition and independence". The previous proposition
+  gives only GAC = 1[s ∈ g] + 1[s ∉ g ∪ T] F(E f(GAC(s′))), so even the pragmatic choice is
+  needed; and with it, multiplicativity still fails for three separate reasons: (i) discounting:
+  the conjunction is discounted by the later hitting time, the product by the sum of both
+  (γ_h against γ_h² in the one-shot case); (ii) timing: in a synchronous product the conjunction
+  needs both goals at the same time, so a component that reaches its goal and then leaves it
+  breaks it, unless goals are absorbing; (iii) the human's policy for the goal g¹ × g² must be
+  the product of the policies for g¹ and for g², which the axiom states for π but not for the
+  goal-conditioned policies. Everything after the functional equation
+  F(αXY) = F(αX) + F(αY) is correct. With within-step multiplicativity at the GAC level, (I7) on
+  one-shot products forces γ_h = 1, against (C3) (`power-axiomatics.md`).
 - *Question.* Is a different product meant, or should the framework record that (I7) holds only
   in special cases?
 - *Default.* No theorem "the metrics satisfy their axioms" is planned without checking each
