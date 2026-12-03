@@ -12,7 +12,7 @@ import SafeAgents.Core.Dist.Meas
 * The linear solver `linSolve rank c k` is the instance `F x v = c x + Meas.expect (k x) v`, for a
   kernel `k : Kern K X X` of finitely supported functions, with values in a module over a
   semiring (C12, F10).  No subtraction and no order are used.  It is the reference; examples are
-  evaluated by the table evaluator of `Design/Eval.lean`.
+  evaluated by the table evaluator of `SafeAgents/Core/Eval.lean`.
 * Exact lumping (`linSolve_lump`) and elimination (`elimination`, `elimKernel_trans`) are
   equations between solutions and between kernels.
 -/
@@ -168,6 +168,27 @@ theorem linSolve_mono {K V : Type} [Semiring K] [PartialOrder K] [AddCommMonoid 
     linSolve rank c k x ≤ linSolve rank c' k x :=
   rankFix_rel (· ≤ ·) rank (fun _ => le_rfl)
     (fun x _ _ hv => add_le_add (hc x) (Meas.expect_mono (hk x) fun a _ => hv a)) x
+
+/-- non-negative constants and kernel weights give a non-negative solution -/
+theorem linSolve_nonneg {K V : Type} [Semiring K] [PartialOrder K] [AddCommMonoid V]
+    [PartialOrder V] [IsOrderedAddMonoid V] [Module K V] [PosSMulMono K V] (rank : X → ℕ)
+    (k : Kern K X X) (hk : ∀ x, Meas.NonNeg (k x)) (c : X → V) (hc : ∀ x, 0 ≤ c x) (x : X) :
+    0 ≤ linSolve rank c k x :=
+  rankFix_rel (fun (v _ : V) => 0 ≤ v) rank (F' := linStep c k) (bot' := 0) (fun _ => le_rfl)
+    (fun x _ _ hv => add_nonneg (hc x) (Meas.expect_nonneg (hk x) fun a _ => hv a)) x
+
+/-- with non-negative constants, the solution is monotone in the kernel (pointwise order of
+weights); no rank law needed -/
+theorem linSolve_mono_kernel {K V : Type} [Semiring K] [PartialOrder K] [AddCommMonoid V]
+    [PartialOrder V] [IsOrderedAddMonoid V] [Module K V] [PosSMulMono K V] [SMulPosMono K V]
+    (rank : X → ℕ) (k k' : Kern K X X) (hk : ∀ x, Meas.NonNeg (k x)) (hkk : ∀ x, k x ≤ k' x)
+    (c : X → V) (hc : ∀ x, 0 ≤ c x) (x : X) :
+    linSolve rank c k x ≤ linSolve rank c k' x :=
+  (rankFix_rel (fun (v v' : V) => 0 ≤ v ∧ v ≤ v') rank (fun _ => ⟨le_rfl, le_rfl⟩)
+    (fun x _ _ hv =>
+      ⟨add_nonneg (hc x) (Meas.expect_nonneg (hk x) fun a _ => (hv a).1),
+        add_le_add le_rfl ((Meas.expect_mono (hk x) fun a _ => (hv a).2).trans
+          (Meas.expect_mono_measure (hkk x) fun a => (hv a).1.trans (hv a).2))⟩) x).2
 
 /-! ### Transfer along a homomorphism of scalars -/
 

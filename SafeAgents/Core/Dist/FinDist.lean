@@ -9,7 +9,7 @@ cost of an operation is the number of listed points.  The listed order is the or
 the tree view needs (C15, C16).
 
 It is **not** the reference.  Two lists can denote the same measure (`[(a, 1/2), (a, 1/2)]` and
-`[(a, 1)]`).  The reference is `Meas K α = α →₀ K` (`Design/Meas.lean`), and
+`[(a, 1)]`).  The reference is `Meas K α = α →₀ K` (`SafeAgents/Core/Dist/Meas.lean`), and
 
 * `FinDist.toFinsupp : FinDist K α → Meas K α` is the denotation;
 * every operation has one agreement lemma `toFinsupp (op d) = Meas.op (toFinsupp d)`
