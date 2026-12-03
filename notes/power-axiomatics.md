@@ -460,16 +460,14 @@ project's; the user reviews the statements of this part before Checkpoint 2.
 
 **The representation as a type** (the paper's stochastic game form, on the core's distributions).
 
-- `SyncForm n St Ar Ah Rate K`: n humans and one robot; `terminal`, the set 𝒮^⊤; `robotMenu` and
+- `SyncForm n St Ar Ah K`: n humans and one robot; `terminal`, the set 𝒮^⊤; `robotMenu` and
   `humanMenu`, the action sets 𝒜_r(s) and 𝒜_h(s) as lists; `trans`, the transition kernel T(s′ | s,
   a), which takes the robot's action and the list of the humans' actions in the order of the humans;
-  `rank`, which witnesses that the form is acyclic; `factor`, the discount factor of one step at
-  each rate, and `mass`, the discounted occupation mass of one step at each rate (1 when time is
-  aggregated per step; κ = (1 − γ)/ω under the time integral of decision 2). The rates are a type,
-  as in the core, so that the humans and the robot can discount differently.
+  `rank`, which witnesses that the form is acyclic. The form has no time, as in the paper (amended
+  with part (c); Section 6.3).
 - `SyncForm.WF`: the menus of a state that is not terminal are non-empty and without repetition;
-  `trans` is a probability at the actions of the menus and lowers the rank; the factors lie in [0,
-  1], and the masses are not negative.
+  `trans` is a probability at the actions of the menus and lowers the rank. The laws need no
+  decidable equality (amended with part (c); Section 6.3).
 - `SyncModel`: a `SyncForm` with the data that the metrics read: `goals`, the labels of the goal set
   𝒢_h of each human; `target`, the set of states of each label; `humanPol`, the goal-conditioned
   policy π_h(s, g_h) of each human. `SyncModel.WF` adds: no label is listed twice; the policies are
@@ -487,19 +485,24 @@ project's; the user reviews the statements of this part before Checkpoint 2.
   for all movers (L3).
 - The states `SyncState`: a state of the paper at the start of a round, or a state of the paper with
   the robot's action and the actions of the humans who have moved so far.
-- `SyncForm.toGame`: from the start of a round the robot moves, then each human in turn, then chance
-  lands by `trans`; every sub-move records its action with probability 1; only the landing is a
-  waypoint; the first move of a round is discounted by `factor`, the others are not; the occupation
-  kernel puts `mass` on the state at the start of the round.
+- `SyncForm.toGame F factor mass`: from the start of a round the robot moves, then each human in
+  turn, then chance lands by `trans`; every sub-move records its action with probability 1; only the
+  landing is a waypoint; the first move of a round is discounted by `factor`, the others are not;
+  the occupation kernel puts `mass` on the state at the start of the round. `factor`, the discount
+  factor of one step at each rate, and `mass`, the discounted occupation mass of one step at each
+  rate (1 when time is aggregated per step; κ = (1 − γ)/ω under the time integral of decision 2),
+  are arguments of the map, not parts of the form. The rates are a type, as in the core, so that the
+  humans and the robot can discount differently.
 - `SyncForm.toProfile`: a robot policy and one policy per human, as a profile.
   `SyncModel.toPowerData`: the data of part (a), flat, with reach goals.
 
 **The representation as a predicate** (on event game forms with the data of part (a)).
 
-`IsSync G D r stage γ`, for a robot r, a map `stage` from the states into the natural numbers (0 at
-the start of a round, k after k sub-moves of the round) and a discount factor γ per rate;
-`InSyncDomain G D` says that such r, stage and γ exist. With n the number of listed humans, the
-clauses are:
+`IsSync G D r stage γ κ`, for a robot r, a map `stage` from the states into the natural numbers (0
+at the start of a round, k after k sub-moves of the round), a discount factor γ of one step per rate
+and an occupation mass κ of one step per rate; `InSyncDomain γ κ G D` says that such r and `stage`
+exist. The factor and the mass are parameters of the domain: all its members have the same (amended
+with part (c); Section 6.3). With n the number of listed humans, the clauses are:
 
 1. `G.WF`, `D.WF` and `D.Flat`;
 2. the robot is the one AI player;
@@ -511,23 +514,26 @@ clauses are:
    on the states of stage 0;
 5. *simultaneous moves*: a move that is not a waypoint changes no mover's information state;
 6. *steps of equal length*: a charged draw at stage 0 has the discount weight γ(ω), and every other
-   charged draw has the discount weight 1;
+   charged draw has the discount weight 1; a state of stage 0 that is not terminal is occupied with
+   the mass κ(ω), by itself only, and a state of another stage that is not terminal occupies
+   nothing;
 7. *reach goals with coverage (G1)*: the meaning of every listed label is a reach goal, and every
    state of stage 0 lies in the target of a listed label of every human.
 
-The parameters r, stage and γ are kept outside the existential quantifier in `IsSync`, because the
-axioms of part (e) must be able to name the states at which rounds start, the robot and the discount
-factor. The clauses are stated on charged draws and on moves only (the pattern of plan L7), so
-states that no play reaches are not constrained beyond their stage.
+The parameters r and `stage` are kept outside the existential quantifier in `IsSync`, because the
+axioms of part (e) must be able to name the states at which rounds start and the robot. The clauses
+are stated on charged draws, on moves and on states that are not terminal only (the pattern of plan
+L7), so states that no play reaches are not constrained beyond their stage.
 
 **Statements** (without proof where the proof is not short; they are proved in Stage 3, task 3.1).
 
-1. The image of a well-formed form is a well-formed event game form, with instantaneous sub-moves
-   (`EventGameForm.InstantSubmoves`) and with every play ending in a waypoint
-   (`EventGameForm.WaypointBeforeEnd`).
+1. The image of a well-formed form, with factors in [0, 1] and masses that are not negative, is a
+   well-formed event game form, with instantaneous sub-moves (`EventGameForm.InstantSubmoves`) and
+   with every play ending in a waypoint (`EventGameForm.WaypointBeforeEnd`).
 2. Policies that are probabilities on the menus are carried to a legal profile.
 3. The data of a well-formed model are well-formed and flat, and the image lies in the domain:
-   `IsSync` holds for the image, with the robot, the number of sub-moves made, and `factor`.
+   `IsSync` holds for the image, with the robot, the number of sub-moves made, and the factor and
+   the mass of the interpretation.
 4. *The correspondence at the level of the waypoint chain* (task 3.1, point (f)): from the start of
    a round at a state s that is not terminal, `nextWaypointAt` of the image under the image of the
    policies is `factor` times the image of `stepLaw` at s; at a terminal state it is zero.
@@ -612,3 +618,133 @@ check of its well-formedness; a signature that depends on the model; a predicate
 robot, the stage map and the discount factor as arguments; the sum type of actions; the filler for
 the parts of a goal-conditioned policy that nobody reads; a kernel of the waypoint chain that is not
 computable as defined.
+
+**Amended with part (c) (3 December 2026).** The text of this section above the result describes the
+part as amended; the result paragraphs describe it as it was first committed. Section 6.3 says what
+was changed and why: the discount factor and the occupation mass of one step are parameters of the
+domain and of the interpretation and not parts of a model; the domain predicate has a clause for the
+occupation mass; and the laws of the form need no decidable equality.
+
+### 6.3 Part (c): the abstract objects (3 December 2026)
+
+Written before the file of the part. The part needs no decision that the plan does not contain. It
+takes from the plan: values in the scalars of the model (decision 15; Section 1, "Already decided");
+the two policy parameters of decision 13; the aiming map as an argument of the count (plan Section
+5.6; question B5). The choices below are choices of representation in Lean, which are the project's;
+the user reviews the declarations of this part before Checkpoint 2.
+
+**What the step delivers.** One file, `Trial/Power/Objects.lean`: twelve types and nothing else, no
+formula and no statement. And an amendment to part (b), which the work on this specification found
+(below).
+
+**The objects.** An abstract object is a function on the models of a domain, without a formula (plan
+decision 16). Each object is a structure with one field, `val`.
+
+| Level | On the models of the first domain as a type | On event game forms with the data of part (a) |
+|---|---|---|
+| GAC | `SyncGACObject K`: `val M πr h g s` | `GACObject Rate K`: `val G D π h g x` |
+| IP | `SyncIPObject K`: `val M πr h s` | `IPObject Rate K`: `val G D π h x` |
+| the trajectory count | `SyncCountObject K`: `val M πr h s` | `CountObject Rate K`: `val G D aim π h x` |
+| PP | `SyncPPObject K`: `val M πr s` | `PPObject Rate K`: `val G D π x` |
+| TP | `SyncTPObject K`: `val M πr s rest` | `TPObject Rate K`: `val G D π x hist` |
+| LP | `SyncLPObject K`: `val M πr s` | `LPObject Rate K`: `val G D π ρ x` |
+
+In the first column M is a `SyncModel n St Ar Ah Γ K`, for every number n of humans and all types of
+states, actions and goal labels; πr is a policy of the robot (`St → FinDist K Ar`), h a human (`Fin
+n`), g a goal label, s a state, and `rest` the list of the later states of a trajectory that starts
+in s. In the second column G is an `EventGameForm S X Rate K` and D a `PowerData S Γ X K`, for every
+signature S and all types of goal labels and states; π and ρ are profiles, h a mover, g a goal
+label, x a state, `hist` a history from x (a list of moves, as in the core's path law), and `aim` an
+aiming map (`AimPolicy`). All values lie in K.
+
+**What "a function on the models of the domain" is in each representation.** As a type: a function
+on all `SyncModel`s; the axioms of part (e) speak about the well-formed ones. As a predicate: a
+function on all event game forms with data; the axioms for the domain `InSyncDomain γ κ` speak about
+its members, and nothing is said about the values elsewhere. The second column is therefore also
+what the plan asks for under "signatures for event game forms in general": these types do not change
+when the domain widens, whereas the types of the first column belong to the first domain.
+
+**The arguments.**
+
+- *The policy of the AI players* is the policy model under which power is evaluated (decision 13).
+  On a `SyncModel` it is the robot's policy. On an event game form it is a profile of which the
+  parts of the AI players are read, in the way in which `PowerData.pol` is a profile of which the
+  part of one human is read.
+- *The policy that generates the path law* is the second parameter of decision 13. `LPObject` takes
+  it as a profile of its own, ρ. In the first domain it is determined by the model and the robot's
+  policy (the robot plays its policy and each human the average of the goal-conditioned policies
+  over the goals), and the paper evaluates power under the actual policy, which is the case in which
+  the two parameters coincide. `SyncLPObject` therefore has one policy argument, as in the paper.
+- *The aiming map* is an argument of `CountObject`. The count is first treated on the narrower
+  domain of step G0 (trees with singleton goals; Section 3), where the goal-conditioned policies
+  induce the aiming map (`GoalPolicy.aimVia`), so `SyncCountObject` has no such argument and has the
+  type of `SyncIPObject`; the two differ in the axioms stated for them.
+- *No rate.* The paper's γ_h and γ_r are constants of the forms that its propositions derive, and
+  are not data of a model. A rate is accordingly a parameter of a formula and not an argument of an
+  abstract object; on an event game form a formula reads the discount weights of the game form at
+  its rate.
+
+**The amendment to part (b).** (i) *The discount factor of one step.* In part (b) as first
+committed, the factor and the occupation mass of one step were fields of `SyncForm`, and the factor
+was a witness inside `InSyncDomain`, so each model had its own. The paper's game form has no time,
+and its axioms hold "across all Γ and π". (C4) asks that the capability at a state depend only on
+the distribution of the capabilities at the next states: one dependence for all game forms. If each
+model had its own factor, the paper's own form, with F^G = γ_h · id, would violate this: two models
+with the same distribution at the next states and different factors would have different
+capabilities. "Steps of equal length" is thus a property of the domain. `SyncForm` has no rates;
+`SyncForm.toGame` takes the factor and the mass as arguments; `IsSync G D r stage γ κ` and
+`InSyncDomain γ κ G D` take them as parameters of the domain. (ii) *The occupation mass.* The
+predicate constrained the discount weights only. A member could then occupy its states with any
+masses, and a form of LP under the time integral of decision 2 would depend on these masses and not
+only on the values of PP along the trajectory, which is what (T1) asks. The predicate now has the
+clause that a round occupies the state in which it starts with the mass κ(ω), and that the states
+inside a round are not occupied (clause 6 of Section 6.2). That such a form satisfies (T1) with the
+clause is not shown here. (iii) *Laws without decidable equality.* `SyncForm.WF` and `SyncModel.WF`
+took an instance of decidable equality on the humans' actions, because a joint action was defined
+through a Boolean check. An axiom of part (e) quantifies over all models and would have had to carry
+the instance. A joint action is now defined by a proposition (`SyncForm.OkPrefix`,
+`SyncForm.JointAction`); the Boolean check `SyncForm.okPrefix`, which the interpretation evaluates,
+is kept, with the proved equivalence `SyncForm.okPrefix_iff`.
+
+**Existing declarations it builds on, and those considered.**
+
+- `SyncModel`, `EventGameForm`, `PowerData`, `Profile`, `AimPolicy`, `Move`; histories as lists of
+  moves from a start state, as in `EventGameForm.pathLawFrom`.
+- The formulas of the compiled sketch, `EventGameForm.gac` and `EventGameForm.capability`
+  (`SafeAgents/Metrics/Goals.lean`): not used, since they are formulas (candidates under decision
+  16). Their arguments are a rate, a profile, a set of states or a list of cells, continuation
+  values and a state. To write one of them as an object of the second column, these have to be built
+  from the game form, the data and the policy model; that is work of Stage 3 (Phase B) and is not
+  shown here.
+- The subtype of the members of a domain as the set on which an object is defined: not used (see the
+  choices).
+
+**Choices of representation, each with its reason.**
+
+- *An object is defined on all models, not on the members of the domain only.* A function that takes
+  a proof of membership would make every statement carry that proof; the price is that an object has
+  values outside the domain about which no axiom speaks.
+- *One type per level*, not one structure with a field per level. An axiom then names the levels it
+  speaks about ((P5) speaks about GAC and PP, (T4) about IP and LP), and a model for an independence
+  proof changes one level and keeps the others.
+- *A structure with one field*, not a plain function type: a variable of a function type with
+  implicit arguments is elaborated with these arguments filled in at once, which a structure avoids.
+- *A trajectory is a first state and the list of what follows*: the later states on a `SyncModel`,
+  the moves on an event game form. The paper's s_{≥t} is never empty.
+- *The types of the first column follow the paper*; the further arguments of the framework (the
+  path-law profile, the aiming map, histories) are in the second column only. Part (e) therefore
+  needs, for the predicate, the definitions that fix these arguments in the first domain; this is
+  counted in the comparison of the two representations.
+
+**What the step leaves out.**
+
+- Every formula, the axioms (part (e)) and the operations (part (d)).
+- The definitions that fix arguments in the first domain: the profile under which the capability of
+  a human for a goal is evaluated, the path-law profile with the humans' averages over their goals,
+  the induced aiming map. They are stated in part (e), where they are first used.
+- A map from the objects of the second column to those of the first along the interpretation of part
+  (b). For TP it is not determined by the types: a trajectory of states has one history for each
+  choice of actions, so an object can be carried over only if it does not read the actions, which is
+  the content of an axiom. The map belongs to task 3.1.
+- Objects for the robot's side (the paper's Q_r and its policy): the plan defines no power-law
+  policy in this task.
