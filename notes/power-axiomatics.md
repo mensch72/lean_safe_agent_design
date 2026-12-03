@@ -72,6 +72,17 @@ question, 3 December 2026; notes, not checked.)
   constant ζ ld G(1) whatever a is, i.e. by the discount issue of question E2, so one-shot
   products alone do not seem to fix a; multi-step products, or (I7) once E2 is settled, might.
   To be examined in the verdict matrix.
+- *Consequence (the user, 3 December 2026):* (I7) on one-shot products then forces G(1) = 1
+  (it needs G(1)^ζ = G(1)^(2ζ), and G(1) > 0). G(1) is the GAC one step before a sure success,
+  i.e. the per-step discount γ_h, so this is γ_h = 1, which contradicts (C3) ("goals can become
+  irrelevant over time"). This sharpens question E2 into an inconsistency of (I7) with (C3) on
+  one-shot products (computed ignoring goals that contain the current state; to be checked).
+  Ways out: (a) drop the strict part of (C3), and model goals that become irrelevant explicitly,
+  for example by a terminal hazard (plan decision 11, question C25); (b) restrict (I7) and its
+  analogues to undiscounted capabilities; (c) compose games sequentially instead of
+  synchronously, so that hitting times add and discount factors multiply exactly. (c) fits
+  trajectory goals, whose conjunction across a sequential composition is a concatenation; to be
+  checked.
 
 **Abstract objects at this level.** Each level is a function of what the level below delivers,
 over a class of models: GAC of (game form, profile, human, goal, state); IP of the family of
