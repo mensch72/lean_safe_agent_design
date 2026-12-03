@@ -434,3 +434,150 @@ measure indexed by the human's information state would give the profile directly
 state-indexed one in the paper's setting; (ii) in the toy model the human's move is a waypoint move
 with a deterministic landing, so `LandingBound` holds there only for weights that are at least 1 on
 the states it lands in, which is the difference from the note's form recorded above.
+
+### 6.2 Part (b): the first domain in both representations (3 December 2026)
+
+Written before any Lean file of the part. The part needs no decision that the plan does not contain.
+It takes the plan's defaults: the order of the moves of a round, the robot and then each human with
+hidden information, then chance, with the waypoint flag on the landing only (plan Section 5.6;
+question D12); products of per-human policies (question C1); a rank that is supplied with the model
+(task 3.1, point (a)). The choices below are choices of representation in Lean, which are the
+project's; the user reviews the statements of this part before Checkpoint 2.
+
+**What the step delivers.** Two files in `Trial/Power/`, in the Lake library `Trial`.
+
+1. `Waypoints.lean`: the kernel of the waypoint chain of any event game form, which the core does
+   not have as a named object. `EventGameForm.nextWaypointAt ω π x` is the law of the landing state
+   of the first waypoint move from x under the profile π, discounted at the rate ω: a measure on the
+   states. It is a linear metric with values in measures (`EventGameForm.linValue`), so it needs no
+   new solver; its defining equation is stated.
+
+2. `Sync.lean`: the paper's setting, written twice, and the map between the two writings.
+
+3. A report in the headers and in `HANDOVER.md`: awkward spots. The comparison of the two
+   representations by the code that parts (c) to (e) need (question 13 of plan Section 10) is
+   reported after part (e).
+
+**The representation as a type** (the paper's stochastic game form, on the core's distributions).
+
+- `SyncForm n St Ar Ah Rate K`: n humans and one robot; `terminal`, the set 𝒮^⊤; `robotMenu` and
+  `humanMenu`, the action sets 𝒜_r(s) and 𝒜_h(s) as lists; `trans`, the transition kernel T(s′ | s,
+  a), which takes the robot's action and the list of the humans' actions in the order of the humans;
+  `rank`, which witnesses that the form is acyclic; `factor`, the discount factor of one step at
+  each rate, and `mass`, the discounted occupation mass of one step at each rate (1 when time is
+  aggregated per step; κ = (1 − γ)/ω under the time integral of decision 2). The rates are a type,
+  as in the core, so that the humans and the robot can discount differently.
+- `SyncForm.WF`: the menus of a state that is not terminal are non-empty and without repetition;
+  `trans` is a probability at the actions of the menus and lowers the rank; the factors lie in [0,
+  1], and the masses are not negative.
+- `SyncModel`: a `SyncForm` with the data that the metrics read: `goals`, the labels of the goal set
+  𝒢_h of each human; `target`, the set of states of each label; `humanPol`, the goal-conditioned
+  policy π_h(s, g_h) of each human. `SyncModel.WF` adds: no label is listed twice; the policies are
+  probabilities on the menu; and coverage (G1), every state lies in a goal of every human. The
+  robot's policy is not part of the model: it is the parameter of decision 13.
+- `SyncForm.stepLaw`: the law of the next state under a robot policy and one policy per human, the
+  product over the players' actions composed with `trans`. This is the paper's s′ ∼ T(s, π).
+
+**The interpretation map** (from the type into event game forms with their data).
+
+- The signature `SyncForm.sig`: the movers are the robot, the humans and chance (`SyncMover n`);
+  there is one event type per mover; the information states are the paper's states (everyone
+  observes the state of the round and nothing else); the actions are the sum of the robot's actions,
+  the humans' actions and chance's single action (`SyncAct`), because the core has one action type
+  for all movers (L3).
+- The states `SyncState`: a state of the paper at the start of a round, or a state of the paper with
+  the robot's action and the actions of the humans who have moved so far.
+- `SyncForm.toGame`: from the start of a round the robot moves, then each human in turn, then chance
+  lands by `trans`; every sub-move records its action with probability 1; only the landing is a
+  waypoint; the first move of a round is discounted by `factor`, the others are not; the occupation
+  kernel puts `mass` on the state at the start of the round.
+- `SyncForm.toProfile`: a robot policy and one policy per human, as a profile.
+  `SyncModel.toPowerData`: the data of part (a), flat, with reach goals.
+
+**The representation as a predicate** (on event game forms with the data of part (a)).
+
+`IsSync G D r stage γ`, for a robot r, a map `stage` from the states into the natural numbers (0 at
+the start of a round, k after k sub-moves of the round) and a discount factor γ per rate;
+`InSyncDomain G D` says that such r, stage and γ exist. With n the number of listed humans, the
+clauses are:
+
+1. `G.WF`, `D.WF` and `D.Flat`;
+2. the robot is the one AI player;
+3. *the round*: a charged draw does not change the state; at stage 0 its owner is the robot, at
+   stage k with 1 ≤ k ≤ n the k-th listed human, at stage n + 1 a mover of kind chance; no stage
+   exceeds n + 1; the move is a waypoint exactly at stage n + 1; a move leads from stage k to stage
+   k + 1, and from stage n + 1 to stage 0;
+4. *a state that everyone observes at each step*: for every mover, the information map is injective
+   on the states of stage 0;
+5. *simultaneous moves*: a move that is not a waypoint changes no mover's information state;
+6. *steps of equal length*: a charged draw at stage 0 has the discount weight γ(ω), and every other
+   charged draw has the discount weight 1;
+7. *reach goals with coverage (G1)*: the meaning of every listed label is a reach goal, and every
+   state of stage 0 lies in the target of a listed label of every human.
+
+The parameters r, stage and γ are kept outside the existential quantifier in `IsSync`, because the
+axioms of part (e) must be able to name the states at which rounds start, the robot and the discount
+factor. The clauses are stated on charged draws and on moves only (the pattern of plan L7), so
+states that no play reaches are not constrained beyond their stage.
+
+**Statements** (without proof where the proof is not short; they are proved in Stage 3, task 3.1).
+
+1. The image of a well-formed form is a well-formed event game form, with instantaneous sub-moves
+   (`EventGameForm.InstantSubmoves`) and with every play ending in a waypoint
+   (`EventGameForm.WaypointBeforeEnd`).
+2. Policies that are probabilities on the menus are carried to a legal profile.
+3. The data of a well-formed model are well-formed and flat, and the image lies in the domain:
+   `IsSync` holds for the image, with the robot, the number of sub-moves made, and `factor`.
+4. *The correspondence at the level of the waypoint chain* (task 3.1, point (f)): from the start of
+   a round at a state s that is not terminal, `nextWaypointAt` of the image under the image of the
+   policies is `factor` times the image of `stepLaw` at s; at a terminal state it is zero.
+
+An instance with one human and one round, over ℚ, in which the path law of the image is compared
+with `stepLaw` by evaluation: a test that the map does what statement 4 says.
+
+**Existing declarations it builds on, and those considered.**
+
+- `EventGameForm`, `GameSig`, `Kind`, `Profile`, `Profile.Legal`, `FinDist`, `Meas`; the data of
+  part (a), `PowerData` with `PowerData.WF` and `PowerData.Flat`; `Meaning.reach`.
+- `EventGameForm.linValue`, the linear metric with values in a module: the kernel of the waypoint
+  chain is an instance of it, with the measures on the states as the module. The core's `stepAt` is
+  the kernel of single moves, not of events.
+- `EventGameForm.InstantSubmoves` and `EventGameForm.WaypointBeforeEnd`: existing named predicates
+  that the image satisfies; the predicate `IsSync` does not repeat them, since its clauses 3 and 6
+  imply them.
+- The states of the trial bridge of task 2.14 (`EventGameForm.GTState`), which have the same pattern
+  (a state, or a state with a pending move); they belong to a different construction and are not
+  reused.
+- GameTheory's `FOSG.Game`, to which the paper's stochastic game form corresponds (`NAMES.md`): not
+  used as the type, because it is real-valued and a target of bridge theorems (question A2), not a
+  model type of the framework.
+
+**Choices of representation, each with its reason.**
+
+- *The humans are `Fin n`, and a joint action of the humans is a list.* The states inside a round
+  must hold the actions of the humans who have moved, which is a list that grows; `trans` then reads
+  the full list without a conversion. A function from the humans to actions would need a default
+  action or a proof of length at each use.
+- *One type of human actions.* As in the core (L3); humans with different actions differ in their
+  menus.
+- *The predicate carries a stage map.* Without it, "the start of a round" would have to be defined
+  by reachability, and states that no play reaches would need separate treatment in every clause.
+- *The domain predicate fixes the order of the moves in a round* (robot, humans in the listed order,
+  chance). Event game forms with the same waypoint chain and another order are outside it; the
+  domain is the plan's first, small one, and widening it is a later step with its own compatibility
+  statement (decision 16).
+
+**What the step leaves out.**
+
+- Every metric (decision 16). The abstract objects are part (c), the operations part (d), the axioms
+  part (e).
+- The converse of statement 3: that every member of `InSyncDomain` has, up to a renaming of its
+  states, the waypoint chain of the image of a `SyncModel`. The plan does not ask for it; if the
+  predicate is chosen at Checkpoint 2, the realisation lemmas of Stage 3 will show whether it is
+  needed.
+- Joint policies of the humans that are not products, and human policies that depend on the other
+  humans' goals (question C1).
+- The undiscounted kernel of the waypoint chain, and with it the weaker form of Assumption A
+  (Section 6.1): added when a statement needs it.
+- The proofs of statements 1, 3 and 4 where they are not short (task 3.1, point (f), which has a
+  time box).
