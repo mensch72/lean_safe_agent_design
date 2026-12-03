@@ -158,11 +158,12 @@ A default to which the user does not object stands. Details are in `notes/questi
   cut with the bounds of task 1.10, which are now proved (`SafeAgents.cutSolve_error`,
   `SafeAgents.cutSolve_tail_le`); (b), a uniqueness certificate for fixed
   policies outside the core, stays optional.
-- **B4. Which events advance a human's goal sequence.** Not decided at this checkpoint (the user,
-  3 December 2026). Every single-level model contains all of its level's players (decision 14),
-  so only the waypoint question remains; it is to be answered by the characterisation of the count
-  from axioms (Stage 3, decision 15), not fixed now. The freeze of decision 1 is postponed to
-  Stage 3. The core is not affected: its waypoint flag is per move, and no count is defined yet.
+- **B4. Which events enter a trajectory goal's event sequence.** Reformulated and left open (the
+  user, 3 December 2026): every single-level model contains all of its level's players (decision
+  14); no new parameter such as per-human waypoint flags; which events enter is to be derived from
+  axioms on the count (task 3.8), for example recursive computability, which the user expects to
+  force that every event enters. The freeze of decision 1 is postponed to Stage 3. The core is not
+  affected: its waypoint flag is per move, and no count is defined yet.
 - **B8. Contributions to Mathlib.** Default (b): offer the general, game-free lemmas (finite
   measures and kernels over ordered fields, the rank-based linear system, elimination,
   aggregation, the cut bounds) to Mathlib in one batch of module files after this checkpoint;

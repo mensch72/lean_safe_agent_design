@@ -915,10 +915,14 @@ probability distribution. The label condition and recall (Section 5.2) are not l
 they are named properties, which the extensive-form view and single theorems take as hypotheses. The
 same holds for the property that all moves of an event happen at the same instant.
 
-Open (question B4; register DR-7): one joint model with one state space for all players, as here
-and in decision 1, or one model per human, as in the worked example of the trajectory-power note.
-Working default: one joint model, of which the note's example is the case in which the other
-agents have no private events (Section 5.5).
+Open (question B4; register DR-7), reformulated at Checkpoint 1 (the user, 3 December 2026):
+every single-level model contains all of its level's players (decision 14), so the question is
+only which events enter the event sequence of a trajectory goal. No per-human parameter is
+introduced: trajectory goals were introduced to remove a parameter (the goal set), and no other
+may take its place. Which events enter is to be derived from axioms on the count (task 3.8); one
+candidate axiom is recursive computability, which the user expects to force that every event
+along a trajectory enters. Both possibilities (every event; a subset derived from the model) stay
+open until then.
 
 **Players need not be individuals.** In a single-level model, and especially in a discrete one that
 serves as a coarse level of a hierarchy, a player in H or R may stand for a larger entity (a
@@ -1560,11 +1564,16 @@ humans are averaged. It is explicit model data, uniform in the flat case, and a 
 framework: the paper says only "averaged" and has no operator E_g, and the note gives no such
 measure (question C1). Ψ must also give weights to goals about goals.
 
-Open (question B4; register DR-7): the note's worked example has one model per human, without the
-other agents' private events, whereas by decision 1 those events are waypoints for every human in
-one joint model; in a joint model the plan must also say on which state components Ψ and p₀ (in
-finite models: w) are defined. Working default: one joint model with weights per human, of which the
-note's example is the case in which the other agents have no private events.
+Open (question B4; register DR-7), reformulated at Checkpoint 1 (the user, 3 December 2026):
+every single-level model contains all of its level's players (decision 14), so the question is
+only which events enter the event sequence of a trajectory goal. No per-human parameter is
+introduced: trajectory goals were introduced to remove a parameter (the goal set), and no other
+may take its place. Which events enter is to be derived from axioms on the count (task 3.8); one
+candidate axiom is recursive computability, which the user expects to force that every event
+along a trajectory enters. Both possibilities (every event; a subset derived from the model) stay
+open until then.
+In a model with all players the plan must also say on which state components Ψ and p₀ (in finite
+models: w) are defined.
 
 ### 5.6 EMPO inside the framework
 
@@ -2199,11 +2208,14 @@ the text before it where the two differ.
    model under a terminal hazard (decision 11) is not a waypoint, and the trajectory count at the
    terminal state is 1 (question C25).
 
-   Open (question B4; register DR-7): the worked example of the trajectory-power note has one model
-   per human, without the other agents' private events, so its counts differ from those of a joint
-   model under this decision. The alternatives are one joint model with weights per human, one model
-   per human obtained from the joint model by a stated projection, and a joint model with waypoint
-   flags per human; the working default is the first (Section 5.5).
+   Open (question B4; register DR-7), reformulated at Checkpoint 1 (the user, 3 December 2026):
+   every single-level model contains all of its level's players (decision 14), so the question is
+   only which events enter the event sequence of a trajectory goal. No per-human parameter is
+   introduced: trajectory goals were introduced to remove a parameter (the goal set), and no other
+   may take its place. Which events enter is to be derived from axioms on the count (task 3.8); one
+   candidate axiom is recursive computability, which the user expects to force that every event
+   along a trajectory enters. Both possibilities (every event; a subset derived from the model) stay
+   open until then.
 2. **Long-term power in continuous time** (decided). With ρ = 1, LP is linear and aggregates over
    time as ∫ e^(−ω_r t) 2^(−η P(x_t)) dt, with the paper's axioms restated for continuous time.
    There are two reasons for ρ = 1. Only then does LP satisfy a Bellman equation (equation (7) of
@@ -3482,7 +3494,10 @@ results.
   form for a binary choice, with a natural exponent, and "bit" is not used for the normalised unit.
 - 3.8 The paper's axiomatic characterisations of the forms of GAC, IP, PP, TP and LP, as a main task
   (decision 15; the user's decision of 3 December 2026), each split into sufficiency, independence
-  and necessity. The necessity proofs share three representation results, used as named hypotheses
+  and necessity. The trajectory count is characterised in the same way (Checkpoint 1): its
+  treatment of unequal step lengths, weighted states, humans and actions, and which events enter a
+  trajectory goal's event sequence (question B4), are consequences of stated axioms (for example
+  invariance under splitting a step or a state, recursive computability), not choices. The necessity proofs share three representation results, used as named hypotheses
   (rule 8a): (Q1) the quasi-arithmetic representation, Φ = F(Σ f(xᵢ)) on finite lists (additive
   separability) and Φ(ℓ) = F(E_ℓ f) on lotteries; (Q2) invariance under scaling or translation
   forces f to be a power, a logarithm, an exponential or affine (functional equations of Cauchy and

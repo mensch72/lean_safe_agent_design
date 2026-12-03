@@ -257,24 +257,21 @@ work can begin; B3, B4 and B6 are needed during Stage 1, B8 at its end, the othe
 - **Sources.** lit-traj-Q1, -VQ (first addition), -D2 (with its corrected resolution), -D7, -M1,
   -M3; lit-empo-D10; lit-design-D13.
 
-### B4. One joint model, or one model per human?
+### B4. Which events enter a trajectory goal's event sequence?
 
-- **Question.** In the trajectory-power note's example each human has a model of its own, without
-  the other agents' private events. By decision 1 every agent's events are waypoints for every
-  human in one joint model, and the counts then differ from the example's. Which is intended, and
-  on which state components are the measure Ψ and the reference precision p₀ (in finite models:
-  the weight w = Ψ/p₀) defined in a joint model?
-- **Why it matters.** Decision 1 was to freeze at Stage 1; at Checkpoint 1 the freeze was
-  postponed to Stage 3 (characterisation of the count from axioms). R1 asks for one semantics. Per-human
-  waypoint flags would be a change of the core.
-- **Options.** (a) one joint model with decision 1 as it stands; weights per human; the note's
-  example is the special case in which the other agents have no private events; (b) one model per
-  human, obtained from the joint model by a stated projection; (c) a joint model with waypoint
-  flags per human.
-- **Recommended default.** (a): it is the note's text (N:99–102) and decision 1; the finite layer
-  stores the weight function, as the user decided. If the example's numbers are to hold in a
-  joint model, (c) must be chosen before Checkpoint 1.
-- **First needed.** Stage 1 (freeze of decision 1).
+- **Reformulated at Checkpoint 1 (the user, 3 December 2026).** The original question ("one joint
+  model, or one model per human?") is settled by decision 14: every single-level model contains all
+  of its level's players; a per-human picture could only be a coarser level, linked by a map.
+- **Question.** In the trajectory-power note's example each human's model lacks the other agents'
+  private events, and by decision 1 every event is a waypoint for every human, so the counts
+  differ. Which events enter the event sequence of a human's trajectory goal?
+- **Constraint.** No new parameter (such as per-human waypoint flags): trajectory goals were
+  introduced to remove a parameter, the goal set.
+- **How it is settled.** By axioms on the count and what they imply (task 3.8; decision 15). One
+  candidate axiom is recursive computability; the user's intuition is that it forces every event
+  along a trajectory to enter. Both possibilities (every event; a subset derived from the model)
+  stay open until then. The freeze of decision 1 is postponed to Stage 3.
+- **Also open.** On which state components Ψ and p₀ (in finite models: w) are defined.
 - **Sources.** lit-traj-Q3, -D8, -D9. See also E12.
 
 ### B5. The human model for trajectory goals: an aiming map, or a policy for whole goals?
