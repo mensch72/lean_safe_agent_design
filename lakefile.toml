@@ -21,6 +21,12 @@ rev = "v4.36.0"
 name = "SafeAgents"
 allowNonModules = true
 
+# The strand library of the power metrics (plan Section 7.3, Stage 3): `Power/Axioms` (setting,
+# abstract objects, operations, axioms; Phase A) and `Power/Metrics` (formulas; Phase B).
+[[lean_lib]]
+name = "Power"
+allowNonModules = true
+
 # Trial definitions (plan Sections 4.7 and 7.4, Stage 2): not part of the default build and never
 # imported by the main library. Build them explicitly with `lake build Trial`.
 [[lean_lib]]
