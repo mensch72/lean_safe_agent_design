@@ -334,6 +334,15 @@ theorem mem_entries_reweight [Mul K] {g : α → K} {d : FinDist K α} {q : α �
   · rintro ⟨p, hp, rfl⟩; exact ⟨p, hp, rfl⟩
   · rintro ⟨p, hp, rfl⟩; exact ⟨p, hp, rfl⟩
 
+/-- a point charged after reweighting was charged before -/
+theorem charges_reweight [MulZeroClass K] {g : α → K} {d : FinDist K α} {a : α}
+    (h : (d.reweight g).Charges a) : d.Charges a := by
+  obtain ⟨w, hw, hne⟩ := h
+  obtain ⟨p, hp, hq⟩ := mem_entries_reweight.1 hw
+  simp only [Prod.mk.injEq] at hq
+  obtain ⟨rfl, rfl⟩ := hq
+  exact ⟨p.2, hp, fun h0 => hne (by rw [h0, zero_mul])⟩
+
 /-- the image of a probability is a probability -/
 theorem IsProb.map [AddMonoid K] [One K] [LE K] {d : FinDist K α} (h : d.IsProb) (g : α → β) :
     (d.map g).IsProb := by
@@ -344,6 +353,56 @@ theorem IsProb.map [AddMonoid K] [One K] [LE K] {d : FinDist K α} (h : d.IsProb
   · have : (d.map g).mass = d.mass := by
       simp [mass, FinDist.map, List.map_map, Function.comp_def]
     rw [this]; exact h.2
+
+theorem IsProb.isSubProb [AddMonoid K] [One K] [Preorder K] {d : FinDist K α} (h : d.IsProb) :
+    d.IsSubProb :=
+  ⟨h.1, h.2.le⟩
+
+/-- the image of a sub-probability is a sub-probability -/
+theorem IsSubProb.map [AddMonoid K] [One K] [LE K] {d : FinDist K α} (h : d.IsSubProb)
+    (g : α → β) : (d.map g).IsSubProb := by
+  refine ⟨fun q hq => ?_, ?_⟩
+  · obtain ⟨p, hp, rfl⟩ := mem_entries_map.1 hq
+    exact h.1 p hp
+  · have : (d.map g).mass = d.mass := by
+      simp [mass, FinDist.map, List.map_map, Function.comp_def]
+    rw [this]; exact h.2
+
+/-- composition preserves the sub-probability law -/
+theorem IsSubProb.bind [Semiring K] [PartialOrder K] [IsOrderedRing K] {d : FinDist K α}
+    {f : α → FinDist K β} (hd : d.IsSubProb)
+    (hf : ∀ p ∈ d.entries, p.2 ≠ 0 → (f p.1).IsSubProb) : (d.bind f).IsSubProb := by
+  constructor
+  · intro q hq
+    obtain ⟨p, hp, r, hr, rfl⟩ := mem_entries_bind.1 hq
+    by_cases hw : p.2 = 0
+    · simp [hw]
+    · exact mul_nonneg (hd.1 p hp) ((hf p hp hw).1 r hr)
+  · refine le_trans ?_ hd.2
+    rw [mass_bind, mass_eq_expect]
+    refine List.sum_le_sum fun p hp => ?_
+    by_cases hw : p.2 = 0
+    · simp [hw]
+    · simpa [smul_eq_mul] using mul_le_mul_of_nonneg_left (hf p hp hw).2 (hd.1 p hp)
+
+/-- reweighting by a density in `[0, 1]` (discounting, killing) preserves the sub-probability
+law -/
+theorem IsSubProb.reweight [Semiring K] [PartialOrder K] [IsOrderedRing K] {d : FinDist K α}
+    {g : α → K} (hd : d.IsSubProb) (hg : ∀ p ∈ d.entries, p.2 ≠ 0 → 0 ≤ g p.1 ∧ g p.1 ≤ 1) :
+    (d.reweight g).IsSubProb := by
+  constructor
+  · intro q hq
+    obtain ⟨p, hp, rfl⟩ := mem_entries_reweight.1 hq
+    by_cases hw : p.2 = 0
+    · simp [hw]
+    · exact mul_nonneg (hd.1 p hp) (hg p hp hw).1
+  · calc (d.reweight g).mass = (d.entries.map fun p => p.2 * g p.1).sum := by
+          simp [mass, FinDist.reweight, List.map_map, Function.comp_def]
+      _ ≤ (d.entries.map fun p => p.2).sum := List.sum_le_sum fun p hp => by
+          by_cases hw : p.2 = 0
+          · simp [hw]
+          · exact mul_le_of_le_one_right (hd.1 p hp) (hg p hp hw).2
+      _ ≤ 1 := hd.2
 
 /-! ### Change of scalars on the computing form
 
@@ -372,6 +431,28 @@ theorem mapK_reweight [Semiring K] [Semiring L] (φ : K →+* L) (g : α → K) 
 theorem mass_mapK [Semiring K] [Semiring L] (φ : K →+* L) (d : FinDist K α) :
     (d.mapK φ).mass = φ d.mass := by
   simp [mass, mapK, map_list_sum, List.map_map, Function.comp_def]
+
+/-- along an injective map fixing zero, the charged points are unchanged -/
+theorem charges_mapK_iff [Zero K] [Zero L] (φ : K → L) (h0 : φ 0 = 0)
+    (hφ : Function.Injective φ) (d : FinDist K α) (a : α) : (d.mapK φ).Charges a ↔ d.Charges a := by
+  constructor
+  · rintro ⟨w, hw, hne⟩
+    obtain ⟨p, hp, hq⟩ := List.mem_map.1 hw
+    simp only [Prod.mk.injEq] at hq
+    obtain ⟨rfl, rfl⟩ := hq
+    exact ⟨p.2, hp, fun h => hne (by rw [h, h0])⟩
+  · rintro ⟨w, hw, hne⟩
+    exact ⟨φ w, List.mem_map.2 ⟨(a, w), hw, rfl⟩, fun h => hne (hφ (h.trans h0.symm))⟩
+
+theorem nonNeg_mapK_iff [Semiring K] [LinearOrder K] [Semiring L] [PartialOrder L] (φ : K →+* L)
+    (hφ : StrictMono φ) (d : FinDist K α) : (d.mapK φ).NonNeg ↔ d.NonNeg := by
+  have h0 : ∀ w : K, 0 ≤ φ w ↔ 0 ≤ w := fun w => by
+    rw [← map_zero φ]; exact hφ.le_iff_le
+  constructor
+  · exact fun hn p hp => (h0 p.2).1 (hn (p.1, φ p.2) (List.mem_map.2 ⟨p, hp, rfl⟩))
+  · intro hn q hq
+    obtain ⟨p, hp, rfl⟩ := List.mem_map.1 hq
+    exact (h0 p.2).2 (hn p hp)
 
 /-- **Transfer lemma for the laws of the data.**  Along a strictly monotone ring homomorphism a
 weighted list is a probability distribution iff its image is. -/
@@ -477,6 +558,13 @@ theorem charges_of_mem_support {d : FinDist K α} {a : α} (h : a ∈ d.toFinsup
   by_contra hw0
   exact hne ⟨p.2, hpa ▸ hp1, hw0⟩
 
+/-- composition, denoted, depends only on the continuations at charged points -/
+theorem toFinsupp_bind_congr (d : FinDist K α) {f g : α → FinDist K β}
+    (h : ∀ a, d.Charges a → (f a).toFinsupp = (g a).toFinsupp) :
+    (d.bind f).toFinsupp = (d.bind g).toFinsupp := by
+  rw [toFinsupp_bind, toFinsupp_bind, Meas.bind_eq_expect, Meas.bind_eq_expect]
+  exact Meas.expect_congr fun a ha => h a (charges_of_mem_support ha)
+
 /-- **agreement: change of scalars** -/
 theorem toFinsupp_mapK [Semiring L] (φ : K →+* L) (d : FinDist K α) :
     (d.mapK φ).toFinsupp = Meas.mapK φ d.toFinsupp := by
@@ -509,6 +597,16 @@ theorem IsProb.toFinsupp [Semiring K] [PartialOrder K] [IsOrderedRing K] {d : Fi
 theorem IsSubProb.toFinsupp [Semiring K] [PartialOrder K] [IsOrderedRing K] {d : FinDist K α}
     (h : d.IsSubProb) : Meas.IsSubProb d.toFinsupp :=
   ⟨h.1.toFinsupp, by rw [mass_toFinsupp]; exact h.2⟩
+
+/-- the converse of `IsProb.toFinsupp` for non-negative weights (without them, weights of
+opposite sign can cancel in the denotation) -/
+theorem isProb_iff_toFinsupp [Semiring K] [PartialOrder K] [IsOrderedRing K] {d : FinDist K α}
+    (hd : d.NonNeg) : d.IsProb ↔ Meas.IsProb d.toFinsupp :=
+  ⟨IsProb.toFinsupp, fun h => ⟨hd, by rw [← mass_toFinsupp]; exact h.2⟩⟩
+
+theorem isSubProb_iff_toFinsupp [Semiring K] [PartialOrder K] [IsOrderedRing K]
+    {d : FinDist K α} (hd : d.NonNeg) : d.IsSubProb ↔ Meas.IsSubProb d.toFinsupp :=
+  ⟨IsSubProb.toFinsupp, fun h => ⟨hd, by rw [← mass_toFinsupp]; exact h.2⟩⟩
 
 /-- for non-negative weights, `Charges` is the support of the denotation -/
 theorem mem_support_toFinsupp_iff [Field K] [LinearOrder K] [IsStrictOrderedRing K]
