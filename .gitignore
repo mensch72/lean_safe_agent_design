@@ -7,3 +7,7 @@
 
 # Lake build output
 /.lake/
+
+# Intermediate output of the declaration dump
+/tools/browser/out/dump.raw.json
+/tools/browser/.cache/
