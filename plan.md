@@ -3497,7 +3497,27 @@ results.
   and necessity. The trajectory count is characterised in the same way (Checkpoint 1): its
   treatment of unequal step lengths, weighted states, humans and actions, and which events enter a
   trajectory goal's event sequence (question B4), are consequences of stated axioms (for example
-  invariance under splitting a step or a state, recursive computability), not choices. The necessity proofs share three representation results, used as named hypotheses
+  invariance under splitting a step or a state, recursive computability), not choices.
+
+  *Workflow for characterisations* (provisional, 3 December 2026; modelled on the responsibility
+  work, whose prompt log is in private storage; may change). (1) An abstract object first: the
+  quantity as a function of models, with named operations on models that the axioms speak about;
+  small at first, extended when needed (for the count: `notes/count-axiomatics.md`). (2) An axiom
+  glossary: code, informal statement, source (as printed, modified, new, a draft of the user),
+  Lean statement; a code keeps its meaning, a modified axiom gets a new code. (3) A loop driven by
+  the user's questions, proposed axioms, constructions and small test cases: a precise version
+  with its ambiguities named; a quick prototype check, reported as p✓ or p✗ (rule 7); Lean proofs
+  and counterexamples by agents in the background, so the user can go on asking. (4) Candidate
+  formulas are rows of a verdict matrix, not proposals. (5) The user decides plausibility,
+  weakenings and trade-offs; the report states what each choice costs. (6) Special cases first:
+  characterise in a restricted case (for the count: unit steps, unit weights, every event h's own,
+  one human), then generalise one kind of data at a time; each generalisation satisfies a
+  compatibility axiom (restricted to the special case it gives the special formula) and may
+  replace axioms of the special case (for example a symmetry among states by consistent
+  weighting). (7) The goal is a characterisation (sufficiency, independence, necessity); if it is
+  not reached, the result is the impossibility theorems and the Pareto front of the candidates
+  over the axioms and their weakenings, and the choice is made there. No formula enters
+  `Metrics/` before then. Steps (1) and (2) for the count may start alongside Stage 2. The necessity proofs share three representation results, used as named hypotheses
   (rule 8a): (Q1) the quasi-arithmetic representation, Φ = F(Σ f(xᵢ)) on finite lists (additive
   separability) and Φ(ℓ) = F(E_ℓ f) on lotteries; (Q2) invariance under scaling or translation
   forces f to be a power, a logarithm, an exponential or affine (functional equations of Cauchy and
