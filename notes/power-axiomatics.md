@@ -27,6 +27,28 @@ equations (1) and (2) with γ_h < 1 under a synchronous product (question E2); (
 composition axioms need a precise product of game forms; and the GAC level is characterised only
 up to f and F.
 
+**Candidate axioms that select the paper's GAC choice** (the user asked for them, 3 December
+2026; a hand derivation, to be checked in Lean; independence not yet examined). Write the paper's
+form as GAC(s) = F(E f(GAC(s′))) for s ∉ g ∪ T, normalised so that f(0) = 0, and let "fail" be a
+terminal state outside g (GAC = 0 by (C2)).
+
+- **(CF) Failure scaling.** Mixing the successor law with an independent probability 1 − p of
+  "fail" multiplies GAC by p. Applied to a sure goal successor: F(p f(1)) = p F(f(1)) for
+  p ∈ [0, 1], so F = c · id on [0, f(1)], which is the whole range of E f.
+- **(CR) Timing of risk.** A risk of failure that comes one step earlier or later gives the same
+  GAC: s → s₁ → (p: state of value x, 1 − p: fail) and s → (p: s₁′, 1 − p: fail), s₁′ → state of
+  value x, have equal GAC. With F = c · id: f(p z) = p f(z) for z = c f(x), so f is linear on
+  [0, γ], γ := c f(1), which holds every value of a state outside g; so
+  GAC(s) = β E[x; x < 1] + γ P(x = 1), β := c f(γ)/γ.
+- **(CD) Consistent delay.** Deterministic s₀ → s₁ → s₂ with s₂ ∈ g and s₀′ → s₂:
+  GAC(s₀) · GAC(s₂) = GAC(s₁) · GAC(s₀′), i.e. the second step of delay costs the same factor as
+  the first. This gives β γ = γ², so β = γ, and GAC(s) = γ E GAC(s′) with γ = F(f(1)) ∈ (0, 1)
+  by (C3).
+
+The derivation is algebraic: it needs no continuity beyond what (C1)–(C6) already give, so it may
+hold over every ordered field. An alternative to (CF) and (CR), not checked: GAC depends only on
+the law of the time at which g is first reached, plus (CD).
+
 **Abstract objects at this level.** Each level is a function of what the level below delivers,
 over a class of models: GAC of (game form, profile, human, goal, state); IP of the family of
 capabilities (GAC_h^g(s))_{g ∈ 𝒢_h}; PP of (IP_h(s))_h; TP of a sequence of PP values; LP of a
