@@ -681,6 +681,15 @@ theorem moveLaw_charges {π : Profile S K} (hπ : π.OnMenu) {x : X} {m : Move S
   obtain ⟨x', hx', rfl⟩ := FinDist.charges_map_iff.1 h2
   exact ⟨rfl, ⟨hp, hπ _ _ a ha, hx'⟩, ha⟩
 
+/-- the same at a rate -/
+theorem moveLawAt_charges {π : Profile S K} (hπ : π.OnMenu) {ω : Rate} {x : X} {m : Move S X}
+    (h : (G.moveLawAt ω π x).Charges m) :
+    m.src = x ∧ G.IsMove m ∧ (π m.e (G.infoAt m.e m.y)).Charges m.a := by
+  obtain ⟨p, hp, h1⟩ := FinDist.Charges.of_bind h
+  obtain ⟨a, ha, h2⟩ := FinDist.Charges.of_bind h1
+  obtain ⟨x', hx', rfl⟩ := FinDist.charges_map_iff.1 h2
+  exact ⟨rfl, ⟨FinDist.charges_reweight (d := G.pre x) hp, hπ _ _ a ha, hx'⟩, ha⟩
+
 theorem moveLaw_charges_of [NoZeroDivisors K] {π : Profile S K} {m : Move S X} (hm : G.IsMove m)
     (ha : (π m.e (G.infoAt m.e m.y)).Charges m.a) : (G.moveLaw π m.src).Charges m := by
   obtain ⟨src, e, y, a, dst⟩ := m
@@ -1226,6 +1235,78 @@ theorem linValue_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGameForm 
       ← FinDist.mapK_map, FinDist.toFinsupp_mapK]
   rw [linValue, hc, hk]
   exact linSolve_mapK_scalar φ G.rank _ _ x
+
+/-- the discounted pre-event kernel commutes with a change of scalars -/
+theorem preAt_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGameForm S X Rate K)
+    (φ : K →+* L) (ω : Rate) (x : X) : (G.mapK φ).preAt ω x = (G.preAt ω x).mapK φ := by
+  simp [preAt, mapK, FinDist.mapK_reweight]
+
+/-- **Transfer of staged recursions**: if a map `f` of values commutes with the one-step
+operators, it commutes with the values (the rank functions must agree) -/
+theorem Staged.value_map {L : Type} {G : EventGameForm S X Rate K} {G' : EventGameForm S X Rate L}
+    {β γ δ β' γ' δ' : Type} (T : Staged G β γ δ) (T' : Staged G' β' γ' δ')
+    (hrank : G'.rank = G.rank) (f : β → β') (bot : X → β) (bot' : X → β')
+    (hbot : ∀ x, f (bot x) = bot' x)
+    (hstep : ∀ x v, f (T.step x v) = T'.step x fun y => f (v y)) (x : X) :
+    f (T.value bot x) = T'.value bot' x := by
+  unfold Staged.value
+  rw [hrank]
+  refine rankFix_rel (fun a b => f a = b) G.rank hbot (fun x v v' hv => ?_) x
+  have : v' = fun y => f (v y) := funext fun y => (hv y).symm
+  rw [this]
+  exact hstep x v
+
+theorem foldl_op_map {α γ γ' : Type} (op : γ → γ → γ) (op' : γ' → γ' → γ') (f : γ → γ')
+    (hop : ∀ a b, f (op a b) = op' (f a) (f b)) (q : α → γ) :
+    ∀ (l : List α) (i : γ),
+      f (l.foldl (fun acc b => op acc (q b)) i) = l.foldl (fun acc b => op' acc (f (q b))) (f i)
+  | [], _ => rfl
+  | b :: l, i => by
+    simp only [List.foldl_cons]
+    rw [foldl_op_map op op' f hop q l, hop]
+
+/-- the one-step operator of a scalar linear recursion with a choice stage commutes with a change
+of scalars, if the binary operations correspond -/
+theorem Staged.linear_withChoice_step_mapK {K L : Type} [Semiring K] [Semiring L] (φ : K →+* L)
+    (G : EventGameForm S X Rate K) (who : S.M → Bool) (op : K → K → K) (op' : L → L → L)
+    (hop : ∀ a b, φ (op a b) = op' (φ a) (φ b)) (ω : Rate) (π : Profile S K)
+    (cm κ : Move S X → K) (cont : X → K) (x : X) (v : X → K) :
+    φ (((Staged.linear G ω π cm κ cont).withChoice who op).step x v)
+      = ((Staged.linear (G.mapK φ) ω (π.mapK φ) (fun m => φ (cm m)) (fun m => φ (κ m))
+          (fun x => φ (cont x))).withChoice who op').step x fun y => φ (v y) := by
+  simp only [Staged.step, Staged.withChoice, Staged.linear, map_add, isTerminal_mapK,
+    preAt_mapK]
+  congr 1
+  · split_ifs <;> simp
+  · rw [← FinDist.expect_mapK_scalar]
+    congr 1
+    funext p
+    have hland : ∀ a, φ ((G.land p.1 p.2 a).expect fun x' =>
+          cm ⟨x, p.1, p.2, a, x'⟩ + κ ⟨x, p.1, p.2, a, x'⟩ • v x')
+        = ((G.mapK φ).land p.1 p.2 a).expect fun x' =>
+          φ (cm ⟨x, p.1, p.2, a, x'⟩) + φ (κ ⟨x, p.1, p.2, a, x'⟩) • φ (v x') := fun a => by
+      show _ = ((G.land p.1 p.2 a).mapK φ).expect _
+      rw [← FinDist.expect_mapK_scalar]
+      congr 1
+      funext x'
+      simp [smul_eq_mul, map_add, map_mul]
+    have hmenu : (G.mapK φ).menuAt p.1 p.2 = G.menuAt p.1 p.2 := rfl
+    have hinfo : (G.mapK φ).infoAt p.1 p.2 = G.infoAt p.1 p.2 := rfl
+    rw [hmenu, hinfo]
+    split_ifs
+    · rcases hm : G.menuAt p.1 p.2 with _ | ⟨a, l⟩
+      · simp only
+        rw [← FinDist.expect_mapK_scalar]
+        congr 1
+        funext a
+        exact hland a
+      · simp only
+        rw [foldl_op_map op op' φ hop, hland]
+        congr 1
+        funext acc b
+        rw [hland]
+    · rw [← FinDist.expect_mapK_scalar]
+      exact congrArg _ (funext hland)
 
 end EventGameForm
 

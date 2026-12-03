@@ -199,6 +199,55 @@ theorem gac_mapK {K L : Type} [Semiring K] [Semiring L] (φ : K →+* L)
     rw [h1, h0]
     exact G.linValue_mapK φ ω π _ _ cont x
 
+/-- **Transfer of the choice recursions of GAC**, for any binary operations that correspond
+under `φ` -/
+theorem gacChoice_mapK {K L : Type} [Semiring K] [Semiring L] (φ : K →+* L)
+    (G : EventGameForm S X Rate K) (who : S.M → Bool) (op : K → K → K) (op' : L → L → L)
+    (hop : ∀ a b, φ (op a b) = op' (φ a) (φ b)) (ω : Rate) (π : Profile S K) (g : X → Bool)
+    (cont : X → K) (x : X) :
+    (((G.mapK φ).gacStaged ω (π.mapK φ) g fun x => φ (cont x)).withChoice who op').value 0 x
+      = φ (((G.gacStaged ω π g cont).withChoice who op).value 0 x) := by
+  have h1 : (fun m => if (G.mapK φ).hit g m then (1 : L) else 0)
+      = fun m => φ (if G.hit g m then 1 else 0) := by
+    funext m; simp only [hit, mapK]; split_ifs <;> simp
+  have h0 : (fun m => if (G.mapK φ).hit g m then (0 : L) else 1)
+      = fun m => φ (if G.hit g m then 0 else 1) := by
+    funext m; simp only [hit, mapK]; split_ifs <;> simp
+  unfold gacStaged
+  rw [h1, h0]
+  exact (Staged.value_map
+    ((Staged.linear G ω π (fun m => if G.hit g m then 1 else 0)
+      (fun m => if G.hit g m then 0 else 1) cont).withChoice who op)
+    ((Staged.linear (G.mapK φ) ω (π.mapK φ) (fun m => φ (if G.hit g m then 1 else 0))
+      (fun m => φ (if G.hit g m then 0 else 1)) fun x => φ (cont x)).withChoice who op')
+    rfl φ 0 0 (fun _ => map_zero φ)
+    (fun x v => Staged.linear_withChoice_step_mapK φ G who op op' hop ω π _ _ cont x v) x).symm
+
+/-- **Transfer lemma for `gacMinOver`** along a monotone ring homomorphism between linearly
+ordered semirings -/
+theorem gacMinOver_mapK {K L : Type} [Semiring K] [LinearOrder K] [Semiring L] [LinearOrder L]
+    (φ : K →+* L) (hφ : Monotone φ) (G : EventGameForm S X Rate K) (who : S.M → Bool)
+    (ω : Rate) (π : Profile S K) (g : X → Bool) (cont : X → K) (x : X) :
+    (G.mapK φ).gacMinOver who ω (π.mapK φ) g (fun x => φ (cont x)) x
+      = φ (G.gacMinOver who ω π g cont x) := by
+  unfold gacMinOver
+  by_cases hx : g x = true
+  · simp [hx]
+  · simp only [hx]
+    exact gacChoice_mapK φ G who min min (fun _ _ => hφ.map_min) ω π g cont x
+
+/-- **Transfer lemma for `gacMaxOver`** -/
+theorem gacMaxOver_mapK {K L : Type} [Semiring K] [LinearOrder K] [Semiring L] [LinearOrder L]
+    (φ : K →+* L) (hφ : Monotone φ) (G : EventGameForm S X Rate K) (who : S.M → Bool)
+    (ω : Rate) (π : Profile S K) (g : X → Bool) (cont : X → K) (x : X) :
+    (G.mapK φ).gacMaxOver who ω (π.mapK φ) g (fun x => φ (cont x)) x
+      = φ (G.gacMaxOver who ω π g cont x) := by
+  unfold gacMaxOver
+  by_cases hx : g x = true
+  · simp [hx]
+  · simp only [hx]
+    exact gacChoice_mapK φ G who max max (fun _ _ => hφ.map_max) ω π g cont x
+
 /-! ### Waypoint-sequence goals -/
 
 section Seq
@@ -239,6 +288,34 @@ theorem seqCap_eq_table [DecidableEq K] [DecidableEq X] (ω : Rate) (aim : AimPo
       = linTable (G.seqConst cells cont) (G.seqKernel ω aim cells) xs (x, 0) :=
   (linTable_eq _ xs h (x, 0) hx).symm
 
+/-- **the rank law of the waypoint-sequence system**: every charged transition lowers the rank
+of the state, for aiming maps that charge menu actions only -/
+theorem seqKernel_rankDecreasing (hG : G.RankLaw) (ω : Rate) (aim : AimPolicy S X K)
+    (haim : ∀ c, (aim c).OnMenu) (cells : List (X → Bool)) :
+    RankDecreasingL (fun s : X × ℕ => G.rank s.1) (G.seqKernel ω aim cells) := by
+  intro s t ht
+  unfold seqKernel at ht
+  cases hc : cells[s.2]? with
+  | none =>
+    simp only [hc] at ht
+    obtain ⟨w, hw, -⟩ := ht
+    simp [FinDist.zero] at hw
+  | some c =>
+    simp only [hc] at ht
+    obtain ⟨m, hm, rfl⟩ := FinDist.charges_map_iff.1 ht
+    obtain ⟨hs, hmv, -⟩ := G.moveLawAt_charges (haim c) (FinDist.charges_reweight hm)
+    show G.rank m.dst < G.rank s.1
+    exact hs ▸ hG m hmv
+
+/-- **Defining equation of the waypoint-sequence system** on pairs (state, cells passed) -/
+theorem seqSolve_eq (hG : G.RankLaw) (ω : Rate) (aim : AimPolicy S X K)
+    (haim : ∀ c, (aim c).OnMenu) (cells : List (X → Bool)) (cont : X → K) (s : X × ℕ) :
+    linSolve (fun s : X × ℕ => G.rank s.1) (G.seqConst cells cont) (G.seqKernel ω aim cells).toKern s
+      = G.seqConst cells cont s + Meas.expect (G.seqKernel ω aim cells s).toFinsupp
+          (linSolve (fun s : X × ℕ => G.rank s.1) (G.seqConst cells cont)
+            (G.seqKernel ω aim cells).toKern) :=
+  linSolve_eq (G.seqKernel_rankDecreasing hG ω aim haim cells).toKern _ s
+
 /-- **the capability of a goal label's meaning** (F9: both goal types), under an aiming map; a
 reach goal is aimed at as a single cell -/
 noncomputable def capability (ω : Rate) (aim : AimPolicy S X K) (cont : X → K) :
@@ -247,6 +324,39 @@ noncomputable def capability (ω : Rate) (aim : AimPolicy S X K) (cont : X → K
   | .waypoints cells => G.seqCap ω aim cells cont
 
 end Seq
+
+/-- **Transfer lemma for the waypoint-sequence capability** along a ring homomorphism -/
+theorem seqCap_mapK {K L : Type} [Semiring K] [Semiring L] (φ : K →+* L)
+    (G : EventGameForm S X Rate K) (ω : Rate) (aim : AimPolicy S X K) (cells : List (X → Bool))
+    (cont : X → K) (x : X) :
+    (G.mapK φ).seqCap ω (fun c => (aim c).mapK φ) cells (fun x => φ (cont x)) x
+      = φ (G.seqCap ω aim cells cont x) := by
+  have hc : (G.mapK φ).seqConst cells (fun x => φ (cont x))
+      = fun s => φ (G.seqConst cells cont s) := by
+    funext s
+    simp only [seqConst, isTerminal_mapK]
+    split_ifs <;> simp
+  have hk : ((G.mapK φ).seqKernel ω (fun c => (aim c).mapK φ) cells).toKern
+      = fun s => Meas.mapK φ ((G.seqKernel ω aim cells).toKern s) := by
+    funext s
+    simp only [FinKernel.toKern, seqKernel]
+    cases hcs : cells[s.2]? with
+    | none =>
+      ext a
+      simp [FinDist.zero, FinDist.toFinsupp, FinDist.expect, Meas.mapK]
+    | some c =>
+      have hw : (fun m : Move S X => if (G.mapK φ).wp m.e m.y && !c m.dst then (0 : L) else 1)
+          = fun m => φ (if G.wp m.e m.y && !c m.dst then 0 else 1) := by
+        funext m
+        show (if G.wp m.e m.y && !c m.dst then (0 : L) else 1)
+          = φ (if G.wp m.e m.y && !c m.dst then 0 else 1)
+        cases (G.wp m.e m.y && !c m.dst) <;> simp
+      simp only [moveLawAt_mapK, hw, ← FinDist.mapK_reweight, ← FinDist.mapK_map,
+        FinDist.toFinsupp_mapK]
+      rfl
+  unfold seqCap
+  rw [hc, hk]
+  exact linSolve_mapK_scalar φ _ _ _ _
 
 end EventGameForm
 
