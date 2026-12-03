@@ -359,6 +359,128 @@ theorem elimKernel_trans (h : RankDecreasing rank k) (Z₁ Z₂ : Set X) [Decida
         exact ih (rank y) hlt y rfl
       · simp only [hz2, ↓reduceIte]
 
+theorem restrictTo_restrictTo (Z₁ Z₂ : Set X) [DecidablePred (· ∈ Z₁)] [DecidablePred (· ∈ Z₂)]
+    (h₁₂ : Z₁ ⊆ Z₂) : restrictTo (restrictTo k Z₂) Z₁ = restrictTo k Z₁ := by
+  funext x
+  ext b
+  simp only [restrictTo, Finsupp.filter_apply]
+  by_cases hb : b ∈ Z₁
+  · simp [hb, h₁₂ hb]
+  · simp [hb]
+
+/-- restricting to `Z₂` commutes with eliminating `Z₁ ⊆ Z₂`: first arrival outside `Z₁` along
+paths inside `Z₂` is first arrival outside `Z₁`, cut to `Z₂` -/
+theorem elimKernel_restrictTo (h : RankDecreasing rank k) (Z₁ Z₂ : Set X)
+    [DecidablePred (· ∈ Z₁)] [DecidablePred (· ∈ Z₂)] (h₁₂ : Z₁ ⊆ Z₂) :
+    elimKernel rank (restrictTo k Z₂) Z₁ = restrictTo (elimKernel rank k Z₁) Z₂ := by
+  funext x
+  induction hn : rank x using Nat.strong_induction_on generalizing x with
+  | _ n ih =>
+    ext b
+    rw [elimKernel_eq Z₁ (restrictTo_rankDecreasing Z₂ h) x, Meas.bind_apply, expect_restrictTo,
+      restrictTo, Finsupp.filter_apply, elimKernel_eq Z₁ h x, Meas.bind_apply]
+    by_cases hb : b ∈ Z₂
+    · simp only [hb, ↓reduceIte]
+      refine Meas.expect_congr fun y hy => ?_
+      have hlt : rank y < n := hn ▸ h x y hy
+      by_cases hz1 : y ∈ Z₁
+      · simp only [h₁₂ hz1, hz1, ↓reduceIte, ih (rank y) hlt y rfl, restrictTo,
+          Finsupp.filter_apply, hb]
+      · by_cases hz2 : y ∈ Z₂
+        · simp [hz1, hz2]
+        · have hyb : y ≠ b := fun e => hz2 (e ▸ hb)
+          simp [hz1, hz2, Meas.pure, hyb]
+    · simp only [hb, ↓reduceIte]
+      refine (Meas.expect_congr (g := fun _ => (0 : K)) fun y hy => ?_).trans
+        (by simp [Meas.expect])
+      have hlt : rank y < n := hn ▸ h x y hy
+      by_cases hz2 : y ∈ Z₂
+      · by_cases hz1 : y ∈ Z₁
+        · simp [hz1, hz2, ih (rank y) hlt y rfl, restrictTo, hb]
+        · have hyb : y ≠ b := fun e => hb (e ▸ hz2)
+          simp [hz1, hz2, Meas.pure, hyb]
+      · simp [hz2]
+
+/-- **Elimination is transitive** for the constant: eliminating `Z₁` and then `Z₂ ⊇ Z₁` gives the
+constant of eliminating `Z₂` at once (with `elimKernel_trans`, the whole system agrees) -/
+theorem elimConst_trans (h : RankDecreasing rank k) (Z₁ Z₂ : Set X) [DecidablePred (· ∈ Z₁)]
+    [DecidablePred (· ∈ Z₂)] (h₁₂ : Z₁ ⊆ Z₂) (c : X → V) :
+    elimConst rank (elimConst rank c k Z₁) (elimKernel rank k Z₁) Z₂ = elimConst rank c k Z₂ := by
+  have e := elimination Z₁ (restrictTo_rankDecreasing Z₂ h) c
+  rw [elimKernel_restrictTo h Z₁ Z₂ h₁₂, elimConst, restrictTo_restrictTo Z₁ Z₂ h₁₂] at e
+  exact e
+
+/-! #### Truncation as elimination
+
+A cut eliminates a set `Z` of states that the kernel never leaves (the future beyond the cut).
+The first-arrival kernel is then the kernel cut to the retained states, and the first-arrival
+constant adds the continuation values: the solution at the states where the future is entered. -/
+
+section Truncation
+
+variable {Z} (hZ : ∀ x ∈ Z, ∀ y ∈ (k x).support, y ∈ Z)
+include hZ
+
+theorem expect_restrictTo_of_closed {x : X} (hx : x ∈ Z) (f : X → V) :
+    Meas.expect (restrictTo k Z x) f = Meas.expect (k x) f := by
+  rw [expect_restrictTo]
+  exact Meas.expect_congr fun y hy => by simp [hZ x hx y hy]
+
+theorem elimKernel_closed_zero (h : RankDecreasing rank k) {x : X} (hx : x ∈ Z) :
+    elimKernel rank k Z x = 0 := by
+  induction hn : rank x using Nat.strong_induction_on generalizing x with
+  | _ n ih =>
+    rw [elimKernel_eq Z h, Meas.bind_eq_expect, Meas.expect_congr (g := fun _ => 0) fun y hy => ?_]
+    · simp [Meas.expect]
+    · have hy' := hZ x hx y hy
+      simp only [hy', ↓reduceIte]
+      exact ih (rank y) (hn ▸ h x y hy) hy' rfl
+
+/-- truncation, kernel: eliminating a closed future cuts the kernel to the retained states -/
+theorem elimKernel_of_closed (h : RankDecreasing rank k) :
+    elimKernel rank k Z = restrictTo k Zᶜ := by
+  funext x
+  rw [elimKernel_eq Z h, ← Meas.bind_pure (restrictTo k Zᶜ x), Meas.bind_eq_expect,
+    Meas.bind_eq_expect, expect_restrictTo]
+  refine Meas.expect_congr fun y _ => ?_
+  by_cases hy : y ∈ Z
+  · simp [hy, elimKernel_closed_zero hZ h hy]
+  · simp [hy]
+
+theorem linSolve_restrictTo_closed (h : RankDecreasing rank k) (c : X → V) {x : X} (hx : x ∈ Z) :
+    linSolve rank c (restrictTo k Z) x = linSolve rank c k x := by
+  induction hn : rank x using Nat.strong_induction_on generalizing x with
+  | _ n ih =>
+    rw [linSolve_eq (restrictTo_rankDecreasing Z h), linSolve_eq h,
+      expect_restrictTo_of_closed hZ hx]
+    congr 1
+    exact Meas.expect_congr fun y hy => ih (rank y) (hn ▸ h x y hy) (hZ x hx y hy) rfl
+
+/-- truncation, constant: on the future it is the solution itself; before the cut it is the
+constant plus the continuation values at the states where the future is entered -/
+theorem elimConst_of_closed (h : RankDecreasing rank k) (c : X → V) (x : X) :
+    elimConst rank c k Z x = if x ∈ Z then linSolve rank c k x
+      else c x + Meas.expect (restrictTo k Z x) (linSolve rank c k) := by
+  unfold elimConst
+  split_ifs with hx
+  · exact linSolve_restrictTo_closed hZ h c hx
+  · rw [linSolve_eq (restrictTo_rankDecreasing Z h)]
+    congr 1
+    refine Meas.expect_congr fun y hy => ?_
+    rw [restrictTo, Finsupp.support_filter, Finset.mem_filter] at hy
+    exact linSolve_restrictTo_closed hZ h c hy.2
+
+/-- **Truncation is elimination**: the model cut at a closed future, with the continuation values
+added to the constant, has the same solution as the full model -/
+theorem truncation (h : RankDecreasing rank k) (c : X → V) :
+    linSolve rank (fun x => if x ∈ Z then linSolve rank c k x
+        else c x + Meas.expect (restrictTo k Z x) (linSolve rank c k)) (restrictTo k Zᶜ)
+      = linSolve rank c k := by
+  rw [← elimKernel_of_closed hZ h, ← funext (elimConst_of_closed hZ h c)]
+  exact elimination Z h c
+
+end Truncation
+
 end Elimination
 
 end SafeAgents
