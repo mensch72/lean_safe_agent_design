@@ -23,8 +23,8 @@ decisions is Section 6 of the plan and, from Checkpoint 0 on, `DECISIONS.md`.
 | `mensch72/chatlog` | — | passive chat log, written by a hook; ignore it | none |
 
 Working branch of this repository: `ccr-bf0cd22b-nf1891` (since 3 December 2026; it continues
-`claude/sweet-gates-o2r9qv`). In the private repository the session branch of the same name holds
-the Stage 0 material; its `main` was the storage branch before. A new session may be assigned
+`claude/sweet-gates-o2r9qv`). In the private repository `main` is the storage branch (the user's
+decision, 3 December 2026); the session branch is fast-forwarded into it after each push. A new session may be assigned
 another branch name; then start that branch from the latest one.
 
 ## 3. Setting up a fresh container
