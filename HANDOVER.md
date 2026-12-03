@@ -3,7 +3,8 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-Last update: 3 December 2026, at the end of Stage 1 (Checkpoint 1).
+Last update: 3 December 2026, at Checkpoint 1 (Stage 1 finished; PR #2 open), before a change of
+account.
 
 ## 1. What this project is
 
@@ -24,8 +25,14 @@ decisions is Section 6 of the plan and, from Checkpoint 0 on, `DECISIONS.md`.
 
 Working branch of this repository: `ccr-bf0cd22b-nf1891` (since 3 December 2026; it continues
 `claude/sweet-gates-o2r9qv`). In the private repository `main` is the storage branch (the user's
-decision, 3 December 2026); the session branch is fast-forwarded into it after each push. A new session may be assigned
-another branch name; then start that branch from the latest one.
+decision, 3 December 2026); the session branch is fast-forwarded into it after each push. A new
+session may be assigned another branch name; then start that branch from the latest one
+(`ccr-bf0cd22b-nf1891`), and keep PR #2 in mind (below).
+
+Pull requests: #1 (Checkpoint 0) merged into `claude/sweet-gates-o2r9qv`, the default branch.
+#2 (Checkpoint 1, from `ccr-bf0cd22b-nf1891`) is open and awaits the user's review and merge. If
+the new session works on another branch, either push to `ccr-bf0cd22b-nf1891` until #2 is merged,
+or tell the user that #2 does not contain the new commits.
 
 ## 3. Setting up a fresh container
 
@@ -68,6 +75,45 @@ The paths are listed in `.gitignore`; never commit them here.
   document, notes, drafts) must be made to fit together consistently; that is part of this project.
 - Proposed amendment of the EMPO scales ("probably"): a factor 1/ζ in front of I_h(s), 1/ξ in
   front of P(s), and 1/(ηρ) in front of L(s_t).
+- Decided at or after Checkpoint 0 (3 December 2026): ambiguity is resolved per true state
+  (`AmbiguityObservesState`); the responsibility library lives here as the Lake library
+  `Responsibility` (never touch the original repository); the notes are public; decision 15 and
+  rule 8a (characterisations are a main activity; established theorems that Mathlib lacks enter
+  as named hypotheses in Mathlib form, never as `axiom`); `EventGameForm` carries no payoffs
+  (`Criteria` is planned); L4: ρ = 1 is the default; the characterisation of the steerability
+  aggregate (C14) is to be proved.
+- Decided at Checkpoint 1 (3 December 2026), all recorded in the plan and notes:
+  - Coarse levels of a hierarchy may be continuous too; for EMPO, humans are modelled only by
+    goal-conditioned policies from information states to action distributions; a human's own world
+    model is optional (plan Section 5.10).
+  - Every single-level model contains all of its level's players (decision 14). Question B4 is
+    reformulated: which events enter a trajectory goal's event sequence. No new parameter (such as
+    per-human waypoint flags) may be introduced, since trajectory goals were introduced to remove
+    one; the answer is to follow from axioms (the user's intuition: recursive computability forces
+    every event to enter). The freeze of decision 1 is postponed to Stage 3.
+  - All formulas are to be derived via characterisations from axioms; no formula of the count
+    (unequal step lengths, weights of states, humans, actions) is fixed before that. The user's
+    draft on weighted metrics is in private storage (`drafts/weighted-metrics.md`), a draft, not
+    a decision.
+  - Workflow for characterisations (plan task 3.8, modelled on the responsibility work; the prompt
+    log of that work is in private storage, `drafts/responsibility-session-prompt-log.pdf`): an
+    abstract object with named operations; an axiom glossary; a loop driven by the user's
+    questions, with prototype checks (p✓/p✗) before Lean; candidate formulas as rows of a verdict
+    matrix; the user decides; fallback: impossibilities and a Pareto front.
+  - Starting point: the EMPO paper's own setting and characterisations; then, on tree-shaped games
+    with singleton goals, derive the trajectory-goal form (the count) from the same axioms, with
+    the "greedy human policy" (aiming at the next state on the path) as a hypothesis; generalise
+    that form first; the general goal-set version afterwards (`notes/power-axiomatics.md`).
+  - Before the bridge step G0: axioms that select the paper's pragmatic GAC choice f = id,
+    F = γ_h · id. Candidates (CF), (CR), (CD), and within-step multiplicativity as a replacement
+    for (CF) (gives p^a; the user conjectures higher-level axioms fix a = 1).
+  - Finding (to become an impossibility theorem): with within-step multiplicativity, (I7) on
+    one-shot synchronous products forces γ_h = 1, against (C3). The published proof of the IP
+    proposition assumes GAC(g¹ × g²) = GAC(g¹) GAC(g²), which fails for three reasons (question E2
+    in `notes/questions.md`). The user's working view: keep (C3) over (I7) (reason: with
+    γ_h^ζ > γ_r the robot would commit to everything at time zero); look for a weakened (I7)
+    (undiscounted, or over sequential composition).
+  - **No Lean work on the axiomatics yet** (the user, 3 December 2026): the ideas are notes only.
 - Working mode (revised 3 December 2026, for cost): main session on a mid-priced model at high
   effort; no multi-agent workflows by default; single agents for well-scoped tasks (one per task,
   not panels), cheaper models for reading, merging and consistency checks; workflows only where
@@ -76,10 +122,27 @@ The paths are listed in `.gitignore`; never commit them here.
 ## 5. State of the work
 
 Stage 1 (the finite core; plan Section 7.4, tasks 1.1 to 1.12) is finished up to Checkpoint 1:
-`checkpoints/CHECKPOINT-1.md` maps each task to its Lean declarations and lists the questions for
-the user (B3, B4, B8) and what is left for later stages. Checkpoint 0 was approved and its pull
-request merged. Before every commit run the full build, `lake build Trial Audit` and
-`scripts/audit.sh`; do not chain `&&` after a pipeline without `set -o pipefail`.
+`checkpoints/CHECKPOINT-1.md` maps each task to its Lean declarations, records the claims audit
+(rule 34, done by an independent reader; scopes corrected) and the questions for the user.
+Checks at the checkpoint: full build, `lake build Trial Audit` (1,334 constants of the `SafeAgents`
+modules, standard axioms only), `scripts/audit.sh`, `scripts/check_cites.py` (69 citations).
+
+Open questions at Checkpoint 1: B3 (default: cyclic examples by an event cut with the proved
+bounds) and B8 (default: offer game-free lemmas to Mathlib in one batch after the checkpoint) stand
+unless the user objects; B4 is reformulated and left to the axiomatics (above).
+
+Left for later stages by the plan: the parts of the trajectory-power note's Propositions 18 and 20
+that need the discounted hitting function (Stage 3); the set-valued instance (task 2.8); checkers
+for `PerfectRecall`, `TreeShaped`, `InstantSubmoves`, `WaypointBeforeEnd`; the GameTheory bridge
+data (task 2.14).
+
+Lean 4.36 / Mathlib notes from Stage 1: `if_pos`/`if_neg` are deprecated (use
+`simp only [h, ↓reduceIte]`); `push_neg` is deprecated (use
+`simp only [not_exists, not_and, ne_eq, not_not]`); `omit [...] in` goes before the docstring;
+`decide +kernel` for examples over ℚ; lists built with `mergeSort` cannot be decided (use the
+theorems); lines at most 100 characters (count characters, not bytes).
+
+Stage 0 (set-up and representation choices) is finished; its record follows.
 
 Stage 0 (set-up and representation choices) is finished; its record follows.
 
@@ -107,8 +170,10 @@ outputs (`agent-logs/`, inventory in `agent-logs/INVENTORY.md`).
 
 The notes (`notes/*.md`) are public since the answer to question A4 (3 December 2026).
 
-Next: the user's answers at Checkpoint 1 (`CHECKPOINT-1.md`). Then Stage 2 (trial definitions
-and design counterexamples; plan Section 7.4).
+Next: the user merges PR #2 (or asks for changes). Then Stage 2 (trial definitions and design
+counterexamples; plan Section 7.4); the first axiomatics work item (the paper's setting and
+axioms, I- and P-levels first) may run as a Stage 2 trial, but only when the user asks for Lean
+work on it. Open axiomatics items are listed in `notes/power-axiomatics.md`.
 
 ## 6. Where intermediate results are
 
@@ -117,8 +182,10 @@ Everything is pushed. A fresh container restores the working state with:
 ```bash
 ln -s "$PWD/../-claude-sandbox/lean_safe_agent_design/stage0" /home/user/stage0
 cp -r ../-claude-sandbox/lean_safe_agent_design/literature-unpublished/. literature/
-cp ../-claude-sandbox/lean_safe_agent_design/notes/*.md notes/
 ```
+
+The notes are in this public repository; the private repository keeps drafts in
+`lean_safe_agent_design/drafts/`.
 
 The agents' prompts and paths refer to `/home/user/stage0/`, hence the link.
 
@@ -126,5 +193,12 @@ The agents' prompts and paths refer to `/home/user/stage0/`, hence the link.
 
 - Never touch `responsibility_theory`; the live copy of the library is `Responsibility/` here
   (plan Section 8.6). Build it with `lake build Responsibility`, one Lean process at a time.
-- One Lean build at a time; memory is 15 GB (plan Section 8.2).
+- One Lean build at a time; memory is 15 GB (plan Section 8.2); `LEAN_NUM_THREADS=2`.
+- Commit Lean changes only through `scripts/gate.sh` (full build, `Trial`, `Audit`, textual
+  audit): `scripts/gate.sh && git add … && git commit …`. A pushed commit once broke the build
+  because `&&` after a pipeline without `pipefail` always succeeds.
+- Single files: `scripts/check.sh <file>` after building its imports.
+- Do not fix a formula or a decision the user has left open; write it as "Open" and ask. Private
+  material (unpublished papers, the user's drafts) goes only to the private repository.
+- Pull requests only at checkpoints, and only when the user asks.
 - No model identifiers in repository files; British spelling; brief and precise text.
