@@ -3551,6 +3551,11 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   (d) The operations on models that the axioms speak about (task 3.8 (b)), each with the statement
   that it does not lead out of the domain; for the product of (I7) and its analogues, each reading
   (question E2).
+  Done (3 December 2026): `Trial/Power/Operations.lean`, specified in Section 6.4 of
+  `notes/power-axiomatics.md`: adding a goal, adding a human, a delay (proved to lead out of the
+  first domain) and the synchronous product. One reading of the product is defined and three are
+  named; which stopping rule is meant is asked under question E2. The operations on value profiles
+  are left to (e).
   (e) The paper's 35 axioms as predicates on the abstract objects and the domain (task 3.8 (c)); the
   representation results Q1 to Q3 as named hypotheses (rule 8a); and the statements of the first
   theorems of Phase A: the form of GAC that (C1) to (C6) imply, the necessity statement of the IP

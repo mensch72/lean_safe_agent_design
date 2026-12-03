@@ -908,3 +908,37 @@ formalised in part (e) on value sequences, as (T5) to (T7) are printed.
   construction.
 - The other readings of the product, as said above, and the operations of Section 4.
 - The proofs of the closure statements where they are not short (Stage 3, task 3.8 (b)).
+
+**Result (3 December 2026).** `Trial/Power/Operations.lean` compiles with the options of the build.
+Proved: `SyncModel.addGoal_wf`, `SyncModel.delay_form_wf` and `SyncModel.delay_not_wf`. Stated with
+`sorry`: `SyncModel.addHuman_wf`, `SyncModel.addHuman_stepLaw`, `SyncModel.prod_wf`,
+`SyncModel.prod_stepLaw`, `IsSync.addGoal`, `IsSync.prod`, `IsSync.prod_nextWaypointAt`. Each of the
+seven was checked by hand before it was written (the closure statements clause by clause, the
+independence statements by an argument); none is tested by evaluation.
+
+Differences from the specification: `SyncModel.addGoal_wf` and `SyncModel.delay_form_wf` are proved
+(the specification asked for statements only); otherwise none.
+
+What the product costs in each representation, counted in the file without docstrings. As a type: 2
+definitions (`SyncModel.prod`, `prodPolicy`), 13 lines; 2 statements, 10 lines. As a predicate: 5
+definitions (`GameSig.prod`, `Profile.prod`, `syncProdStage`, `EventGameForm.syncProd`,
+`PowerData.prod`), 38 lines; 2 statements, 20 lines. `FinDist.prod` (2 lines) serves both. Adding a
+goal: 12 lines and a proved statement as a type; 20 lines and a statement without proof as a
+predicate. Adding a human and the delay exist as a type only. These counts enter the comparison of
+question 13 after part (e).
+
+Awkward spots, recorded in the header of the file for the note of Checkpoint 2: every operation
+changes a type (labels, states); the product on event game forms takes the stage maps as arguments
+and needs a stage value for the states in which the components are at different stages; the kind of
+a pair of movers that owns no move has to be chosen; the discount weights and the occupation of the
+product come from the first component; adding a goal to the data needs a new goal-averaging measure.
+
+**Found in this step, about part (b), and not changed here.** Section 6.2 says that the predicate
+`IsSync` does not repeat `EventGameForm.InstantSubmoves` and `EventGameForm.WaypointBeforeEnd`
+because its clauses 3 and 6 imply them. For `WaypointBeforeEnd` this is wrong: no clause asks that a
+state inside a round has a draw, so a member of the domain can end in the middle of a round (an
+example with one round, in which the state after the robot's move has no draw, satisfies every
+clause; argued by hand, not shown in Lean). The image of a `SyncModel` does not do this. The
+statements of this part hold with and without such members (checked by hand). To be settled as an
+amendment of part (b): add the clause `G.WaypointBeforeEnd` to `IsSync`, or correct the sentence and
+keep the wider domain.

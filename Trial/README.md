@@ -8,7 +8,9 @@ use (plan Section 7.4, Stage 2). Unfinished proofs (`sorry`) are allowed here an
 - Check one file with `scripts/check.sh Trial/<file>.lean`.
 - The axiom audit `Audit/Sketch.lean` (`lake build Audit`) covers the trial files without `sorry`;
   a new file without `sorry` is added to its imports, unless it imports a file with `sorry`
-  (`Power/Objects.lean` imports `Power/Sync.lean` and is therefore not covered).
+  (`Power/Objects.lean` imports `Power/Sync.lean` and is therefore not covered). The proved
+  statements of a file with `sorry` (`Power/Sync.lean`, `Power/Operations.lean`) are not covered
+  either.
 
 | File | Content | Plan task |
 |---|---|---|
@@ -18,3 +20,4 @@ use (plan Section 7.4, Stage 2). Unfinished proofs (`sorry`) are allowed here an
 | `Power/Waypoints.lean` | the kernel of the waypoint chain of an event game form (`nextWaypointAt`), a linear metric with values in measures | 2.1 (b) |
 | `Power/Sync.lean` | the first domain twice: the EMPO paper's stochastic game form as a type (`SyncForm`, `SyncModel`) with its interpretation as an event game form, and as a predicate (`IsSync`, `InSyncDomain`, with the discount factor and the occupation mass of one step as parameters of the domain); the statements that the image lies in the domain and that the waypoint chains correspond (`sorry`); tests by evaluation | 2.1 (b), amended in (c) |
 | `Power/Objects.lean` | the abstract objects: GAC, IP, the trajectory count, PP, TP and LP as functions on the models of the first domain as a type (`SyncGACObject` and five more) and on event game forms with data (`GACObject` and five more); types only, no formula, no statement | 2.1 (c) |
+| `Power/Operations.lean` | the operations on models that the axioms speak about, each with the statement that it does not lead out of the first domain: adding a goal, adding a human, a delay (proved to lead out of the domain), the synchronous product; on `SyncModel`s, and (adding a goal, the product) on event game forms with data; three statements proved, seven `sorry` | 2.1 (d) |

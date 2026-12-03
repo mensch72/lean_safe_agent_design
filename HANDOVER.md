@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 Keep this file current: update it whenever the state changes, and push.
 
 Last update: 3 December 2026: Stage 2 has begun (plan Version 3, approved by the user); task 2.14
-and parts (a) to (c) of task 2.1 are done, part (d) of task 2.1 is next.
+and parts (a) to (d) of task 2.1 are done, part (e) of task 2.1 is next.
 
 ## 1. What this project is
 
@@ -213,6 +213,23 @@ proposition; `SyncForm.okPrefix_iff`, proved, ties it to the Boolean check). For
 predicate needs the definitions that fix the path-law profile and the aiming map in the first
 domain; they are stated there.
 
+Task 2.1 (d) (the operations on models) is done: `Trial/Power/Operations.lean`, specified in Section
+6.4 of `notes/power-axiomatics.md`. On a `SyncModel`: `addGoal`, `addHuman` (a bystander), `delay`,
+`prod`. On an event game form with data: `PowerData.addGoal` and the product (`GameSig.prod`,
+`EventGameForm.syncProd`, `PowerData.prod`). Proved: `SyncModel.addGoal_wf`, `delay_form_wf`, and
+`delay_not_wf`, which says that a delay (the example in the footnote of (I6)) leads out of the first
+domain, because the new state lies in no goal. Seven statements are `sorry` and wait for Stage 3
+(task 3.8 (b)): the closure statements of `addHuman` and of the product in both representations, and
+the two independence statements. Only the product "as printed, stops when either component stops" is
+defined; **the user is asked** (question E2, added paragraph) whether the product should instead, or
+also, run until both components have stopped. The other operations of the printed axioms (transfers,
+discounting all capabilities alike, prepending, swapping) act on value profiles; no operation is
+defined for (T4). The header of the file counts the product in both representations: 2 definitions
+and 13 lines as a type, 5 definitions and 38 lines as a predicate. **Found, not yet changed:**
+Section 6.2 says that the clauses of `IsSync` imply `EventGameForm.WaypointBeforeEnd`; they do not
+(a state inside a round may have no draw), so part (b) needs a further clause or the sentence a
+correction (Section 6.4, result).
+
 Stage 1 (the finite core; plan Section 7.4, tasks 1.1 to 1.12) is finished up to Checkpoint 1:
 `checkpoints/CHECKPOINT-1.md` maps each task to its Lean declarations, records the claims audit
 (rule 34, done by an independent reader; scopes corrected) and the questions for the user.
@@ -259,12 +276,15 @@ outputs (`agent-logs/`, inventory in `agent-logs/INVENTORY.md`).
 
 The notes (`notes/*.md`) are public since the answer to question A4 (3 December 2026).
 
-Next: part (d) of task 2.1 (the operations on models that the axioms speak about, each with the
-statement that it does not lead out of the domain; for the product of (I7) and its analogues, each
-reading, question E2), as a step under the protocol of plan Section 8.7: first its specification in
-Section 6 of `notes/power-axiomatics.md`, then its file in `Trial/Power/`. Then parts (e) and (f),
-the report that compares the two representations of the domain, the other trials of Stage 2, and
-task 2.18 last. Open axiomatics items are listed in `notes/power-axiomatics.md`.
+Next: part (e) of task 2.1 (the paper's 35 axioms as predicates on the abstract objects and the
+domain; Q1 to Q3 as named hypotheses; the statements of the first theorems: the form of GAC from
+(C1) to (C6), necessity at the IP level, the conflict of (C3) and (I7)), as a step under the
+protocol of plan Section 8.7: first its specification in Section 6 of `notes/power-axiomatics.md`,
+then its file in `Trial/Power/`. Section 6.4 of that note says which axioms apply an operation to a
+model and which speak about value profiles; for the latter, part (e) states the realisation
+questions. Then the report that compares the two representations of the domain, part (f), the other
+trials of Stage 2, and task 2.18 last. Open axiomatics items are listed in
+`notes/power-axiomatics.md`.
 
 ## 6. Where intermediate results are
 
