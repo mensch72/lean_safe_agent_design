@@ -205,20 +205,20 @@ kept where.
   source of the row "World-model updating" of Section 3.1. The latest one (`paper2.tex` in the
   literature folder) is taken as the current one (default; question D16).
 - **The responsibility paper** (Heitzig and Hiller 2020) and the Lean library
-  `responsibility_theory` (a repository of the user that is not public at present; it backs
-  documents that cite its declarations by name, file and line). Its tree type `GTree` is defined in
-  `Responsibility/Tree.lean`; well-formedness is the separate predicate `GTree.WF`, which is defined
-  through the Boolean function `GTree.wfB` and has its propositional form in the lemmas
+  `responsibility_theory` (a private repository of the user, frozen since 3 December 2026; its Lean
+  sources now live unchanged in this repository as the Lake library `Responsibility`, Section 8.6;
+  it backs documents that cite its declarations by name, file and line). Its tree type `GTree` is
+  defined in `Responsibility/Tree.lean`; well-formedness is the separate predicate `GTree.WF`, which
+  is defined through the Boolean function `GTree.wfB` and has its propositional form in the lemmas
   `GTree.wf_decision_iff`, `GTree.wf_ambiguity_iff` and `GTree.wf_chance_iff`. At the time of
   writing it is pinned to Lean `v4.35.0-rc3` and a fixed Mathlib revision (see its `lean-toolchain`
   and `lake-manifest.json`). In a trial build in Stage 0, every module that its root file imports
   compiled unchanged with Lean and Mathlib `v4.36.0`, the versions of the framework and of
   GameTheory (L8). Its file `LESSONS_LEAN.md` collects lessons from that project; the ones that
   matter here are restated in Section 8. The framework should reuse as much of this code as
-  possible, ideally changing only import lines and adding aliases (Section 8.6). Open (question A1;
-  register DR-2): through which carrier the framework obtains the library is for the user to
-  decide; the alternatives and the working default (no framework file imports the library until
-  the user has named the carrier) are in Section 8.6.
+  possible, ideally changing only import lines and adding aliases (Section 8.6). Answered (question A1, 3 December 2026; register DR-2): the library's Lean sources now live in this repository,
+  unchanged, as the Lake library `Responsibility`; this copy is the live one, and the original
+  repository is no longer touched (Section 8.6).
 - **elazarg/GameTheory** (Gershuni n.d.), a Lean 4 and Mathlib library for finite and discrete game
   theory by one author, under the Apache 2.0 licence. Stage 0 inspected it at commit `8aab006e`. It
   is on Lean `v4.36.0` and Mathlib `v4.36.0`, as is the framework, and has a release tag of that
@@ -781,7 +781,7 @@ holds the full map of terms, symbols and Lean names.
   GameTheory live in a separate bridge library outside the default build, and the main library
   does not import GameTheory; such a bridge holds for real scalars, discount rate 0, a fixed
   start state and resolved ambiguity, and its target is GameTheory's `FOSG.Game`
-  (default; question A2). The design document says "view" where this plan says "bridge"; in this
+  (question A2, answered). The design document says "view" where this plan says "bridge"; in this
   plan a view is a construction inside the library (4.6).
 - **Ordinary file** and **module file.** A Lean file with a `module` header (a module file) cannot
   import an ordinary file, while an ordinary file can import both kinds. The responsibility
@@ -1738,7 +1738,8 @@ note's example is the case in which the other agents have no private events.
   label condition holds for the opened players from x₀; perfect recall is not needed. This
   statement and the statement that every leaf is a history from x₀ (`TreeViewLeaves`) hold for the
   toy model of the compiled sketch (`Trial/CoreSketch/`); in general they are to be proved once
-  the library is a dependency (Open (Stage 2, trial of task 2.3); question A1).
+  the library is a dependency (Open (Stage 2, trial of task 2.3); the library is in this repository
+  since the answer to question A1).
 
   The library's well-formedness `GTree.WF`, which nearly all its axioms and theorems assume,
   requires of the opened players that no label (e, b) occurs twice among their decision moves
@@ -2292,7 +2293,7 @@ stands until the user has approved the amendment or answered the question (Secti
    kernels and occupation kernels have no image. The target for sequential models is GameTheory's
    `FOSG.Game`, never its `Stochastic.Game`, which has no terminal states. The reason is that no
    type of GameTheory that carries a probability law can occur in a definition over a generic field
-   (question A2).
+   (question A2, answered 3 December 2026; Section 7.3).
 9. **Groups of agents** (decided). Information maps per agent (product information); sharing
    information only through explicit message actions. *Freezes at Stage 4.*
 
@@ -2598,18 +2599,15 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   libraries do not build with the same Mathlib version, the user's tentative preference is to follow
   GameTheory, since outside compatibility matters more than avoiding a few internal changes, and the
   responsibility code is then adapted to GameTheory's Mathlib version (Section 8.6). Upgrades follow
-  rule 13a of Section 8.2 (default; questions A2 and A3).
+  rule 13a of Section 8.2 (question A2, answered; question A3).
   - *GameTheory* is a Lake dependency, pinned to its release tag `v4.36.0` with the resolved commit
     recorded (`c20fa93c`), and added at the start of Stage 2 with the trial bridge of task 2.14.
     Only the bridge library imports it, a Lake library of its own outside the default build
-    (Section 7.3) (default; question A2).
-  - *`responsibility_theory`* is not public at present, while this repository is.
-    Open (question A1; register DR-2): through which carrier the framework obtains it; the
-    alternatives and the working default (no file of this repository imports the library until
-    the user has named the carrier) are in Section 8.6. In every case single modules are imported,
-    never its root file; a requirement in the lakefile uses the name of its Lake package,
-    `responsibility`; and the importing files form a Lake library of their own, outside the default
-    build.
+    (Section 7.3) (question A2, answered).
+  - *The responsibility library* is the Lake library `Responsibility` of this repository, copied
+    unchanged from `responsibility_theory` at commit `3b9918d` (question A1, answered 3 December
+    2026; register DR-2; Section 8.6). Single modules are imported, never its root file, and the
+    importing files form a Lake library of their own, outside the default build.
   - *`Core/`* imports only Mathlib and other files of `Core/`: neither GameTheory nor the
     responsibility library (default; question D5).
   - Measured in Stage 0: the default build compiles neither GameTheory nor the responsibility
@@ -2753,9 +2751,9 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   formed needs a hypothesis that the core cannot state, for example on the labels of closed players,
   or the likelihoods of the view and the masses of the path law disagree on the toy model
   (task 2.3).
-  Open (Stage 2, trial of task 2.3; question A1): the proofs of `TreeViewWF` and
-  `TreeViewLeaves`, which need the library as a dependency. The design would prove them in Stage 1;
-  under the default of question A1 no file imports the library before task 2.3.
+  Open (Stage 2, trial of task 2.3): the proofs of `TreeViewWF` and `TreeViewLeaves`, which need
+  the library. The design would prove them in Stage 1; the plan keeps them in task 2.3, although
+  the library is in this repository since the answer to question A1.
   Open (Stage 2, task 2.14): the data of the bridge to GameTheory have not been type-checked against
   GameTheory.
 - **L17. File format.** All framework files are ordinary Lean files, without a `module` header, and
@@ -2832,10 +2830,9 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
 **Dependencies between stages.** Stage 1 needs Stage 0; Stage 2 needs Stage 1; Stages 3, 4 and 5
 need Stage 2 and can run in parallel; Stage 6 needs Stages 3 and 4; Stage 7 needs Stages 1 and 2
 and profits from Stage 6; Stage 8 needs Stages 5, 6 and 7; Stage 9 needs Stage 2 (and Stage 5 for
-active inference with learning). Two kinds of file also wait for an answer of the user: every file
-that imports the responsibility library (first the trial file of task 2.3, then Stage 4) needs
-the answer to question A1, and every file that imports GameTheory (first the trial bridge of task
-2.14) needs the answer to question A2.
+active inference with learning). The answers to questions A1 and A2 (3 December 2026) unblock the
+files that import the responsibility library (first the trial file of task 2.3, then Stage 4) and
+GameTheory (first the trial bridge of task 2.14).
 
 ### 7.3 Suggested module layout
 
@@ -2853,7 +2850,7 @@ module table.
 | `Core/Agree` | The finite layer as the discrete instance of the measurable one, via R^ω and O^ω | `Core/Fin`, `Core/Measurable` |
 | `Instances/` | Flows with hazard and threshold events; later diffusions via Feynman–Kac | `Core/Measurable`; for diffusions also what task 7.6 finds in the pinned Mathlib or in packages for stochastic calculus |
 | `Views/EFG` | Unfolding from a start state, for a given set of opened movers; truncation into `GTree`; labels (event type, information state) from the information maps; the label condition and the recall predicates | `Core/Fin`, single modules of `responsibility_theory` |
-| `responsibility_theory` (reused) | Its code (Lake package `responsibility`, library `Responsibility`), used unchanged via import, or moved with only import changes; aliases connect its names to the framework's (Section 8.6) | its pinned commit |
+| `responsibility_theory` (reused) | Its Lean sources, copied unchanged into this repository as the Lake library `Responsibility` (outside the default build) and imported module by module; aliases connect its names to the framework's (Section 8.6) | the framework's own pins |
 | `Views/SG` | Synchronous rounds; embedding of the EMPO paper's stochastic game form (terminating) | `Core/Fin` |
 | `Views/Macro` | Options; elimination; aggregation; groups of actors; annotations; reduction structures with proof obligations | `Core/Linear`, `Core/Fin` |
 | `Hierarchy/` | Levels, maps, priors (decision 14) | `Views/Macro` |
@@ -2861,7 +2858,7 @@ module table.
 | `Metrics/` | Goal labels and meaning maps (L6); EMPO (ρ = 1 first), steerability, responsibility, assistance games, LP, expected free energy: definitions plus exactness or soundness per reduction | `Core/Fin`; views |
 | `Rules/` | Power-law policy; constrained assistance-game policy; aspiration propagation; softmax of expected free energy | `Metrics/`, `Core/Sets` |
 | `Bridges/Mathlib` | Bridges of finite distributions into Mathlib's `Convexity.StdSimplex` and, for real scalars, into `PMF` (task 1.11); part of the main library, outside `Core/` | `Core/Dist`, Mathlib |
-| `Bridges/GameTheory` | Bridge theorems into GameTheory's types, for real scalars, discount rate 0, a fixed start state and resolved ambiguity; the target for sequential models is `FOSG.Game`, never `Stochastic.Game`; a Lake library of its own, outside the default build (default; question A2) | `Core/Fin`, `Views/SG`, `Bridges/Mathlib`, GameTheory at a pinned release tag |
+| `Bridges/GameTheory` | Bridge theorems into GameTheory's types, for real scalars, discount rate 0, a fixed start state and resolved ambiguity; the target for sequential models is `FOSG.Game`, never `Stochastic.Game`; a Lake library of its own, outside the default build (question A2, answered) | `Core/Fin`, `Views/SG`, `Bridges/Mathlib`, GameTheory at a pinned release tag |
 | `Examples/` | Exact examples: the EMPO paper's situations, small economies on finite grids, the Heitzig–Hiller figures (they exist in the responsibility library and are reused from there) | all |
 | `Trial/` | Trial definitions (Stage 2); a Lake library of its own, outside the default build; not imported by the root file or by any file of the main library (checked by script, task 0.6) | all |
 
@@ -2889,12 +2886,21 @@ reference layer (`Meas`, the type of L1) goes to `Core/Dist`, and its file of fi
 `Core/Measurable`, so that the name `Meas` stays free for the finite reference layer type of L1.
 The design also wants the responsibility library as a dependency and the data
 of the GameTheory bridge typechecked in Stage 1; this plan keeps both in Stage 2 (tasks 2.3 and
-2.14), as the defaults of questions A1 and A2 say (Open (questions A1 and A2)).
+2.14).
 
-Open (question A1; register DR-2): through which carrier the framework obtains the responsibility
-library; the alternatives are in Section 8.6. Working default: no file of this repository imports
-the library until the user has named the carrier; the first file that needs it is the trial file
-of task 2.3.
+Answered (question A1, 3 December 2026; register DR-2): the responsibility library is the Lake
+library `Responsibility` of this repository, outside the default build (Section 8.6); the first
+framework file that imports it is the trial file of task 2.3.
+
+Answered (question A2, 3 December 2026): the package requires GameTheory and only the bridge library
+imports it, provided this does not slow builds down much; otherwise the bridge library moves into a
+sub-package with its own lakefile, so that the main package does not even fetch GameTheory. Lake
+fetches a required package but compiles only what is imported, so the default build does not compile
+GameTheory; the cost is the fetch of GameTheory and its dependencies at set-up and Lake's loading of
+their configuration on each call. Test, when the requirement is added (task 2.14): if it makes a
+no-op `lake build` of the default target more than a few seconds slower, or the set-up from a fresh
+clone more than a few minutes slower, use the sub-package. Moving to the sub-package changes no Lean
+file.
 
 ### 7.4 The stages in detail
 
@@ -2945,7 +2951,7 @@ sources, before writing any mathematics.
   draw on the library's invariance results; its generic-field set-up and transfer lemmas; its
   version pins. Write `notes/responsibility_theory.md` with this inventory and the proposed way of
   reuse (a dependency at a fixed commit, or the code moved with only import changes); the choice
-  between the ways is the user's (question A1; Section 7.3).
+  between the ways is the user's (question A1, answered: the code moved unchanged; Section 8.6).
 - 0.4 Decide the version plan (L8). Can both libraries be used with one Mathlib version? The
   Stage 0 check says yes. GameTheory and the framework are on Lean `v4.36.0` and Mathlib
   `v4.36.0`. `responsibility_theory` is pinned to a release candidate of the previous version
@@ -3156,14 +3162,14 @@ linear backward-induction machinery that every linear metric will use.
   (`Bridges/Mathlib`, Section 7.3): into `Convexity.StdSimplex K α` over the generic field and,
   for real scalars, into `PMF`. A kernel whose rows have mass at most one maps to a `PMF` kernel
   with one added absorbing state; count kernels and occupation kernels have no image
-  (default; question A2).
+  (question A2, answered).
 - 1.12 The list of states for the table evaluator (L15): a function that lists the states
   reachable from a start state in an order that the table accepts (every state before the states
   it moves to), with a proof that its output passes the check of the table.
 
 *Checkpoint 1.* No `sorry` and no added axioms in the main build, checked by the semantic axiom
 audit of task 0.6; every statement is over a generic ordered field, except the bridges of task
-1.11 (default; question A2); the examples over ℚ check, by the route of task 1.8; the transfer
+1.11 (question A2, answered); the examples over ℚ check, by the route of task 1.8; the transfer
 lemmas are proved; a claims audit (rule 34); a checkpoint note. Questions B3,
 B4 and B6 are needed during this stage (tasks 1.4 and 1.3; decision 1 freezes here), and question
 B8, on offering general lemmas to Mathlib, at its end.
@@ -3180,7 +3186,7 @@ is still cheap.
 
 *Tasks.* One file in `Trial/` per item, containing definitions and theorem statements; `sorry` is
 allowed in this folder only. The files of tasks 2.3 and 2.14 are the first that import the
-responsibility library and GameTheory (questions A1 and A2; Section 7.3).
+responsibility library and GameTheory (questions A1 and A2, answered; Section 7.3).
 
 - 2.1 EMPO: goal labels and meaning maps for both kinds of goal that are supported from the
   start, reach goals (sets of states, attained at the first visit) and waypoint-sequence goals;
@@ -3233,7 +3239,7 @@ responsibility library and GameTheory (questions A1 and A2; Section 7.3).
   is stated under the well-formedness of the model, the legality of the profile and the label
   condition (`TreeViewWF`), and so is that its leaves are histories (`TreeViewLeaves`). The trial
   file uses the library's own tree type, and the two statements are proved here, once the
-  library is a dependency (Open (Stage 2, trial of task 2.3); question A1).
+  library is a dependency (Open (Stage 2, trial of task 2.3)).
   Further: one of the library's responsibility degrees applied, unchanged, to an unfolded model,
   with an example over ℚ that the kernel evaluates, as a test of the evaluation route (L15) and
   of the enumerations (L13) (default; question D6); the aliases needed to connect its names to
@@ -3285,7 +3291,7 @@ responsibility library and GameTheory (questions A1 and A2; Section 7.3).
 - 2.14 A trial bridge into GameTheory, statements only: the tiny model of task 1.8 compiled into
   GameTheory's `FOSG.Game`, for real scalars, discount rate 0, a fixed start state and resolved
   ambiguity. It is written at the start of Stage 2, because the bridge constrains L3, L4 and L7,
-  and it is the first file that needs GameTheory as a Lake dependency (default; question A2).
+  and it is the first file that needs GameTheory as a Lake dependency (question A2, answered).
   By the default of question B7, the user approves a text to GameTheory's maintainer before the
   dependency is added.
 - 2.15 World-model updating in the sense of model revision (Section 5.7): one coarse state–action
@@ -3420,21 +3426,21 @@ results.
   and the rate-0 expected values of an embedded EMPO model agree with those of its image in
   GameTheory, with `FOSG.Game` as the target and `runRandomizedFor` for the path law. A bridge holds
   for real scalars, rate 0, a fixed start state and resolved ambiguity. These bridges are
-  cross-checks with a time box (default; questions A2 and C17).
+  cross-checks with a time box (question A2, answered; question C17).
 
 *Checkpoint 3.* Tasks 3.1 to 3.6 proved without changes to the core (or with one batched change,
 explained in the note), task 3.6 without the harmful policy model as long as question E4 is open;
 one worked example over ℚ with exact numbers; a claims audit, which compares the scope of every
 claim in the stage's documents with the Lean statement cited for it; a checkpoint note. The bridges
-of task 3.9 are not a criterion (default; question A2).
+of task 3.9 are not a criterion (question A2, answered).
 
 #### Stage 4: responsibility, steerability, ambiguity and groups
 
 *Purpose.* Reuse `responsibility_theory`, add the steerability strand, and settle ambiguity and
 groups.
 
-Open (question A1; register DR-2): how the framework obtains the responsibility library. The
-alternatives, the working default and the rules for importing it are in Section 8.6.
+The responsibility library is the Lake library `Responsibility` of this repository (answer to
+question A1, 3 December 2026; register DR-2); the rules for importing it are in Section 8.6.
 
 *Tasks.*
 
@@ -3459,10 +3465,9 @@ alternatives, the working default and the rules for importing it are in Section 
   movers, a profile for the closed movers, the start state) and states the first two results under
   the well-formedness of the model, the legality of the profile and the label condition: the output
   satisfies `GTree.WF` (`TreeViewWF`), and every leaf is a history from x₀ (`TreeViewLeaves`). Both
-  are to be proved in the trial file of task 2.3, once the library is a dependency (Open (Stage 2,
-  trial of task 2.3); question A1). This task adds the correctness of likelihoods and reach
-  probabilities; for the latter the core defines the probability of a history prefix under the path
-  law (L14).
+  are to be proved in the trial file of task 2.3 (Open (Stage 2, trial of task 2.3)). This task adds
+  the correctness of likelihoods and reach probabilities; for the latter the core defines the
+  probability of a history prefix under the path law (L14).
 - 4.2 Apply existing theorems of `responsibility_theory` to unfolded models directly, without
   re-proving or copying them. Nearly all of them assume the library's well-formedness `GTree.WF`,
   whose structural part is the label condition of task 4.1, not perfect recall
@@ -3550,7 +3555,7 @@ alternatives, the working default and the rules for importing it are in Section 
 
 *Checkpoint 4.* Tasks 4.1, 4.2, 4.4 and 4.5 done, task 4.4 for the waypoint chain and the linear
 metrics only, and task 4.5 in the scope chosen under question C16; a claims audit; a checkpoint
-note. Bridge theorems are cross-checks and not criteria (default; question A2).
+note. Bridge theorems are cross-checks and not criteria (question A2, answered).
 
 #### Stage 5: beliefs, assistance games and world-model updating
 
@@ -3847,12 +3852,11 @@ rules (for example its list of Lean pitfalls) go into a file in `notes/`, not in
     cadence binds the framework's main library. The bridge library (Section 7.3) follows when
     GameTheory's release tag for the new version exists, because GameTheory is compiled against
     the root's Mathlib and an earlier upgrade can break its build; GameTheory is pinned by tag,
-    and the resolved commit is recorded (default; question A2). `responsibility_theory` does
-    not follow this cadence: an upgrade there is made in its own repository, on a separate
-    branch and under the first constraint of Section 8.6, since it needs the library's
-    regeneration cycle (generated data, line citations where source lines move, the stated
-    version); the branch on which the documents that cite it rest moves only at a milestone
-    chosen by the user (default; question A3). The upgrade procedure is written down; neither
+    and the resolved commit is recorded (question A2, answered). The library `Responsibility`
+    shares the package's pins, so an upgrade also builds it; where the upgrade needs edits to it,
+    they are made in one batch under the first constraint of Section 8.6, with line citations
+    updated where source lines move. Documents that cite the frozen original keep citing it until
+    the user revises them (questions A1 and A3). The upgrade procedure is written down; neither
     the framework nor that library has one yet. Offer general-purpose results (for example
     lemmas for Mathlib's `Convexity.StdSimplex`, its type of finitely supported distributions,
     and backward-induction lemmas) to Mathlib, where they are maintained along with it (when and
@@ -3928,10 +3932,10 @@ The framework should reuse as much of the existing Lean code of `responsibility_
 Ideally, only import lines change and aliases are added; a few things are renamed only if necessary.
 In order of preference:
 
-24. **Use it unchanged, by import.** Depend on `responsibility_theory` at a fixed commit (or tag),
-    with the same Lean and Mathlib versions. Single modules of the library are imported, never its
-    root file, which pulls in 341 of its 342 modules. A requirement in the lakefile uses the name
-    of its Lake package, `responsibility`; the library and its namespace are `Responsibility`.
+24. **Use it unchanged, by import.** The library is the Lake library `Responsibility` of this
+    package (rule 26, question A1), with the same Lean and Mathlib versions. Single modules of the
+    library are imported, never its root file, which pulls in 341 of its 342 modules. The library
+    and its namespace are `Responsibility`.
     The framework files that import it are ordinary files in a Lake library of their own, outside
     the default build, which then does not compile the library (measured; Section 7.3).
 25. **Connect names by aliases on the framework side** (abbreviations, `export`, notation), so that
@@ -3955,20 +3959,26 @@ In order of preference:
     every reference outside Lean updated in the same pass; historical records are not rewritten.
 28. **Re-implement only what cannot be reused**, with a reason in the decisions register.
 
-Open (question A1; register DR-2): through which carrier the framework obtains the library, which
-is not public at present while this repository is. The alternatives are a Lake dependency on a
-separate copy of its Lean sources at a fixed commit, a read-only copy inside this repository as a
-second Lake library, a dependency on its working repository (rule 24 as first written), and the
-code moved into the framework's module hierarchy (rule 26). Working default: no file of this
-repository imports the library until the user has named the carrier; the first file that needs it
-is the trial file of task 2.3.
+Answered (question A1, 3 December 2026; register DR-2): the library's Lean sources
+(`Responsibility/` and `Responsibility.lean`) are copied into this repository unchanged, from
+`responsibility_theory` at commit `3b9918d`: same paths, same lines, same module and declaration
+names, so that every citation of a file, line or name stays valid. They form the Lake library
+`Responsibility`, outside the default build, with the library's original options (`autoImplicit`
+on). This copy is public and is the live one: a revision of the paper revises it here, and the
+original repository is no longer touched. Rule 26 applies with two changes: the copy may be edited,
+under the rules of Section 8, and rule 24's dependency is replaced by imports within this package.
+The library's working notes, paper sources and tools stay in the original repository and are not
+published. Where the library's Lean sources and the original repository's notes disagree after an
+edit here, the sources here are authoritative.
 
 Constraints:
 
-- `responsibility_theory` is not public at present. Never edit, commit or push in that repository
-  from the framework project, and never rewrite its history. If a change in the library is
-  unavoidable (for example replacing deprecated names before a Lean release removes them), it is
-  made in that repository under its own rules, and only after the user has confirmed it.
+- The repository `responsibility_theory` stays private and frozen at commit `3b9918d`: never edit,
+  commit or push there, and never rewrite its history. A change to the library (for example
+  replacing deprecated names before a Lean release removes them, or a revision of the paper) is
+  made in the copy here, in one scripted batch with a build and the checks, and recorded in
+  `NAMES.md` when it renames anything (rule 27). Edits that move citable lines are batched, since
+  the paper cites files and lines.
 - Reuse by import needs one Lean and Mathlib version. The Stage 0 check found that one version
   serves all three libraries: GameTheory and the framework are on Lean `v4.36.0` and Mathlib
   `v4.36.0`, and every module that the root file of `responsibility_theory` imports compiles
@@ -3977,14 +3987,13 @@ Constraints:
   responsibility code is therefore needed for the framework to build. About 430 uses of
   deprecated names in it compile with warnings and must be replaced before a later release
   removes those names; whether and when the library's own version pins and these names are
-  changed is the user's decision (question A3). Still to test once: that Lake builds the library
-  at its present commit, with its own pin files, under the framework's toolchain. For later
+  changed is the user's decision (question A3). The copy in this repository is built by the
+  framework's toolchain and pins, with no line changed (measured when it was copied). For later
   versions the rule stands. Compatibility with elazarg/GameTheory takes precedence (the user's
   tentative preference, 1 December 2026): outside compatibility matters more than avoiding a few
   internal changes. If the two libraries do not build with the same Mathlib version, use the
-  version that GameTheory builds with and adapt the responsibility code to it. Make that
-  adaptation in `responsibility_theory` itself, under its own rules (see the first constraint),
-  so that one live copy of the code remains, and let the framework depend on the adapted commit.
+  version that GameTheory builds with and adapt the responsibility code to it, in the copy here
+  (see the first constraint), which is the one live copy of the code.
   If GameTheory lags far behind current Mathlib, ask the user whether to propose an update to
   GameTheory instead of moving the responsibility code to an older Mathlib.
 - Before defining anything in the framework, check whether `responsibility_theory` already defines
@@ -4002,7 +4011,7 @@ Constraints:
   file can import both kinds (measured), and the library consists of ordinary files. All framework
   files are ordinary files for now, as L17 of Section 6.2 records, and those that import the library
   stay ordinary (default; question D4). Whether a few general lemmas are moved into core files of
-  the library, in its own repository, is the user's decision (question C10).
+  the library, now in this repository, is the user's decision (question C10).
 - The extensive-form view produces `responsibility_theory`'s own tree type. Its responsibility
   measures then apply to unfolded models directly. Nearly all of its axioms and theorems assume
   its well-formedness `GTree.WF`, which requires, besides the probability laws, that no label
@@ -4039,7 +4048,7 @@ A definition or theorem in the main build is done when:
 - it is stated over a generic ordered field wherever the mathematics allows (ℝ only where logarithms
   or real powers are needed). Bridge theorems into real-valued types of Mathlib or GameTheory are
   stated for real scalars; they never replace a statement over the generic field
-  (default; question A2);
+  (question A2, answered);
 - definitions that produce values have transfer lemmas;
 - it is invariant under relabelling wherever that applies;
 - each new definition has at least one exact example (over ℚ);
@@ -4180,15 +4189,13 @@ Ask each question when the stage in brackets begins, together with your proposal
 3. (Stage 0) How to reuse `responsibility_theory`: as a dependency at a fixed commit, or with its
    code moved into the new repository (only import changes). And, once the versions are known,
    confirmation of the Mathlib version: the user's tentative preference is GameTheory's, with the
-   responsibility code adapted to it.
-   The second part is answered by the Stage 0 check: Lean and Mathlib `v4.36.0` serve the
-   framework, GameTheory and the responsibility library, and the responsibility code needs no
-   adaptation for the framework to build (Section 8.6); what remains is the user's approval of
-   this version plan (question A3).
-   Open (question A1; register DR-2): the first part, which now reads "through which carrier
-   does the framework obtain the library, which is not public at present". The alternatives and
-   the working default (no file of this repository imports the library until the user has named
-   the carrier) are in Section 8.6.
+   responsibility code adapted to it. The second part is answered by the Stage 0 check: Lean and
+   Mathlib `v4.36.0` serve the framework, GameTheory and the responsibility library, and the
+   responsibility code needs no adaptation for the framework to build (Section 8.6); what remains is
+   the user's approval of this version plan (question A3). Answered (question A1, 3 December 2026;
+   register DR-2): the first part. The library's Lean sources are copied unchanged into this
+   repository as the Lake library `Responsibility`, which is the live copy from now on; the original
+   repository is no longer touched (Section 8.6).
 4. (Stage 2) The convention L9 for beliefs after observation histories of probability zero.
 5. (Stage 3) Whether the copies of the trajectory-power note (definitions of q, q^ω, Ψ and p₀, and
    the weight theorem) and of the steerability note in the literature folder are the current
@@ -4225,9 +4232,12 @@ Checkpoint 0), B (8, needed before the core is frozen at Checkpoint 2), C (29, n
 stage), D (21, settled by the stated default unless the user objects) and E (21, possible errors
 or gaps in the sources, for information).
 Section 1.5 explains the markers by which this plan refers to them. Class A:
-*A1. How does the framework obtain the responsibility library, and from when?*
+*A1. How does the framework obtain the responsibility library, and from when?* Answered
+(3 December 2026): its Lean sources are copied unchanged into this repository and are the live copy
+from now on (Section 8.6).
 *A2. Decision 8: does "build on GameTheory wherever it fits" mean bridge theorems in a separate
-library?*
+library?* Answered (3 December 2026): yes, in the same package unless that slows builds down much,
+else in a sub-package (Section 7.3).
 *A3. Version plan: one toolchain, and no change in the library's repository now?*
 *A4. Passages in public files that the publication rule excludes.*
 Class B:

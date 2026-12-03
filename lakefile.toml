@@ -35,3 +35,12 @@ allowNonModules = true
 name = "Audit"
 globs = ["Audit.+"]
 allowNonModules = true
+
+# The responsibility library of Heitzig & Hiller, migrated unchanged (same paths, same lines, same
+# names) from `mensch72/responsibility_theory` at commit 3b9918d; that repository is frozen and
+# this copy is the live one (plan Section 8.6). Its own options are kept: implicit single-letter
+# variables are allowed there (`autoImplicit` true, `relaxedAutoImplicit` false).
+[[lean_lib]]
+name = "Responsibility"
+allowNonModules = true
+leanOptions = { autoImplicit = true }

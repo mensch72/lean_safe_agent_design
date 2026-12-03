@@ -27,6 +27,16 @@ Nothing in this repository should be cited as a result.
 | `HANDOVER.md` | the current state of the work, for whoever continues it |
 | `literature/README.md` | index of the background materials |
 
+## The responsibility library
+
+`Responsibility/` and `Responsibility.lean` form a second Lake library, `Responsibility`: the Lean
+formalisation of the responsibility functions of Heitzig and Hiller, of their axioms and of further
+axioms and measures, with all verdicts (which measure satisfies which axiom) as theorems. It was
+copied unchanged from an earlier repository (source commit in `NOTICE`), so that file names, line
+numbers and declaration names cited elsewhere stay valid; this repository holds the maintained copy.
+It is outside the default build: `lake build Responsibility` builds it (342 modules; some need up to
+about 12 GB of memory, so build with little parallelism, for example `LEAN_NUM_THREADS=2`).
+
 ## Building
 
 The Lean version is fixed in `lean-toolchain` (`v4.36.0`), Mathlib in `lakefile.toml` and
