@@ -124,7 +124,7 @@ The paths are listed in `.gitignore`; never commit them here.
   - Scalars in Phase A as decision 15 says: the generic field wherever possible, ℝ only for
     necessity. Order of work along the chain: GAC, IP, PP, TP, LP. Strand libraries (the user):
     Lake libraries `Power`, `Steerability`, `CIRL` next to `Responsibility`, each with `Axioms`
-    and `Candidates`; `Metrics/Goals.lean` is split when Phase A starts, after PR #2 is merged
+    and `Metrics`; `Metrics/Goals.lean` is split when Phase A starts, after PR #2 is merged
     (plan Section 7.3).
 - Working mode (revised 3 December 2026, for cost): main session on a mid-priced model at high
   effort; no multi-agent workflows by default; single agents for well-scoped tasks (one per task,

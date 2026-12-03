@@ -43,14 +43,16 @@ copy; no formula of a metric is defined before step A8).
 - Q1–Q3 and other established theorems enter as named hypotheses (rule 8a).
 
 **Decided already:** the order of the chain, GAC, IP, PP, TP, LP (the user); the location, the
-Lake library `Power`, Phase A in `Power/Axioms`, formulas in `Power/Candidates` (the user; plan
+Lake library `Power`, Phase A in `Power/Axioms`, formulas in `Power/Metrics` (the user; plan
 Section 7.3).
 
 **Decisions for the user before A1** (working defaults in brackets):
 
-1. The readings of the product in (I7), (P8), (T8), (L5) to formalise: synchronous (as printed),
-   sequential, undiscounted [all three, each with its own code; the theorems say which reading
-   they use].
+1. The readings of the product in (I7), (P8), (T8), (L5) to formalise [the synchronous product as
+   printed, which is the one that fits discretised continuous time (Section 2), with two readings
+   of the conjunction goal, "simultaneously in both goals" (as printed) and "each attained while
+   relevant" (way out (e)); the undiscounted case as a weakening; the sequential composition
+   only as a variant, since it does not fit; each with its own code].
 2. How much of the paper's prose becomes hypotheses: "goals are simple conjunctions",
    "non-interacting", "one-shot", "averaged over all possible goals" in (C1) [each a named
    predicate on models].
@@ -155,6 +157,51 @@ question, 3 December 2026; notes, not checked.)
     count. Also open: whether a game-dependent γ_h clashes with (C1) (GAC depends only on the
     probabilities of trajectories), and what it does to the comparison of γ_h^ζ with γ_r in the
     early-commitment argument.
+- *Which product fits a discrete game as the discretisation of a continuous one* (the user's
+  question, 3 December 2026; hand derivation, not checked). Two non-interacting components run in
+  parallel on one clock. In continuous time their joint generator is Q = Q¹ ⊗ I + I ⊗ Q², and the
+  two terms commute, so exp(Q δt) = exp(Q¹ δt) ⊗ exp(Q² δt) *exactly*, for every step length δt
+  (with product policies held over the step). The synchronous product with a common step length,
+  as printed in (I7), is therefore the discretisation of the continuous product; the sequential
+  composition (option (c)) is not, since it runs the components one after the other and doubles
+  the elapsed time; an interleaving product (one component moves per event) is the event-level
+  view of the same continuous product. Consequence: the failure of (I7) (question E2) is not an
+  artefact of discretisation. With per-unit-time discounting γ = e^(−κ δt) and absorbing goals,
+  the conjunction "both in their goals" is discounted at e^(−κ max(T₁, T₂)) and the product at
+  e^(−κ (T₁ + T₂)) in continuous time too.
+- *Way out (e): discounting as the hazard that a goal becomes irrelevant* (follows from the
+  previous point and from the reason that (C3) gives, "goals can become irrelevant over time"; hand
+  derivation, not checked). Let goal gᵢ stay relevant for a time Rᵢ, independent of everything,
+  geometric with P(Rᵢ > t) = γᵢ^t (exponential, rate κᵢ, in continuous time). Then
+  GACᵢ = P(Tᵢ < Rᵢ) = E γᵢ^Tᵢ, the paper's discounted reach probability. Read the conjunction of
+  (I7) as "g¹ is attained while it is relevant, and g² is attained while it is relevant", not
+  necessarily at the same time. For independent components and product policies,
+  P(T₁ < R₁, T₂ < R₂) = E[γ₁^T₁ γ₂^T₂] = E γ₁^T₁ · E γ₂^T₂ = GAC¹ · GAC², exactly, in every
+  number of steps, with γᵢ < 1, so (C3) holds. Then Σ_{g¹,g²} (GAC¹ GAC²)^ζ factorises and (I7)
+  holds for IP = λ ld Σ GAC^ζ. This removes reasons 1 and 2 of question E2 (the discount and the
+  simultaneity); reason 3 (the human's policy for the conjunction is the product of the
+  component policies) becomes an explicit hypothesis or a policy axiom. What it costs:
+  - the conjunction is not a set of states of the product but an event on trajectories (a reach
+    goal of the product with two flags "gᵢ attained", or a goal on history prefixes, plan
+    decision 10), so (I7) leaves the class of reach goals, which fits the trajectory goals of G0;
+  - its GAC does not satisfy the paper's recursion with one γ: the factor per step is γ₁γ₂ while
+    both are pending and γᵢ once one is attained, so the recursion's Φ depends on the goal and
+    its progress; that is the precise form of the user's way out (d), with γ attached to goals
+    (γ of a conjunction = product of the γᵢ, i.e. the hazards add) rather than to games;
+  - (C1)–(C6) are to be restated for goals with their own hazard; whether (CF), (CR), (CD) and
+    the IP-level characterisation survive is to be checked.
+
+**Later: axioms on IP without goals** (the user, 3 December 2026). At some point, a further set of
+axioms that states properties of IP directly, as a function of the game form, the human's policy
+model and the state, without reference to goals. Purpose: to check which of them distinguish the
+power metrics from metrics based on channel capacity, in particular `KlyubinEmpowerment` (the
+maximal mutual information between a human's actions and later states; always called so, never
+just "empowerment"). The paper's Proposition 3 (`prop:klyubin`) relates the two in a special case
+(singleton goals on terminal states, ζ = 1, a fully rational human: IP ≥ KlyubinEmpowerment; for
+ζ ≥ 1 a bound on an entropy-regularised version) and notes that the inequality breaks for a
+boundedly rational human. Candidates for distinguishing axioms (to be listed then): dependence on
+the human's policy model (bounded rationality), behaviour under adding uncontrollable noise
+(with ζ > 1 it lowers IP), and invariance under splitting a state. Not scheduled yet.
 
 ## 3. Path of generalisation
 

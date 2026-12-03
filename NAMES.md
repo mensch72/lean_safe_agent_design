@@ -56,6 +56,8 @@ Meanings follow plan Section 4. "Instead" gives the word for each other meaning 
 
 | Term | Meaning in this project | Other meanings, and the word used instead |
 |---|---|---|
+| `KlyubinEmpowerment` | The channel capacity (maximal mutual information) between an agent's actions and later states (Klyubin et al.); used only for comparison (plan Section 2.4; task 3.8 (h)). | Never just "empowerment" or `Empowerment`. EMPO's own quantities are "power metrics" (GAC, IP, PP, TP, LP). |
+| strand libraries | The Lake libraries `Power`, `Steerability`, `CIRL` (assistance games; CIRL is their technical name), next to `Responsibility`; each split into `Axioms` and `Metrics` (plan Section 7.3). | A formula in `<Strand>/Metrics` is a candidate until a characterisation selects it. Not `Candidates`; not `Measures` (measure theory). |
 | event | A maximal run of consecutive moves whose last move, and no earlier one, carries waypoint flag 1 (plan 4.2; D12). | A single move: say "move"; e ∈ E stays "event type", the type of a move. A set of outcomes (responsibility material; `Responsibility.Event`): "undesired outcome set". GameTheory `StepEvent`: "transition"; its reach events: "set of histories". |
 | move | One mover acts. Stages: the draw of holding time, event type e and pre-event state y; the owner's action a; the landing in x′. Lean `Move`. | A tree edge (`Responsibility.Step`): "step of a tree". A joint step of all active players (GameTheory): "joint step". "Micro-step" of an early design document is retired. |
 | sub-move | A move with holding time zero and waypoint flag 0 (Lean property `InstantSubmoves`). | The first move of an event with positive holding time, and the last move (flag 1), have no name yet. Open (D12). |

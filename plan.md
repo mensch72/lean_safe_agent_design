@@ -161,7 +161,9 @@ end-to-end work packages that test the core one application at a time.
   agent's actions and later states. EMPO's power metrics instead measure the capability to attain
   goals, take bounded rationality into account, and aggregate across people; the EMPO paper
   discusses the difference and proves a relation between the two in a special case. Never import
-  definitions from the channel-capacity literature into this library.
+  definitions from the channel-capacity literature into this library. Where the library refers to that
+  measure, it is always called `KlyubinEmpowerment` (in prose: Klyubin's empowerment), never just
+  `Empowerment` (the user, 3 December 2026).
 
 ---
 
@@ -2933,11 +2935,11 @@ module table.
 | `Agents/` | Memories and filters of AI players; model codes (extension point A); interpretation maps; in two parts, a finite one, which Stage 5 uses, and a measurable one | finite part: `Core/Fin` only; measurable part: `Core/Fin`, `Core/Measurable` |
 | `Goals/` | Goal labels and meaning maps (L6), shared by the strand libraries | `Core/Fin` |
 | `Axiomatics/` | `Axiomatics/Classical`: established theorems as named hypotheses (rule 8a), each with its source, shared by all strands; the representation results Q1 to Q3 (task 3.8) | Mathlib |
-| `Power` (Lake library) | The power metrics of EMPO (GAC, IP, PP, TP, LP, the trajectory count). `Power/Axioms`: the paper's setting, the abstract objects, operations and axioms, necessity, independence, impossibility theorems (Phase A of Stage 3). `Power/Candidates`: formulas, as rows of the verdict matrix or as the forms the axioms select, with their sufficiency proofs and consequences (Phase B) | `Power/Axioms`: Mathlib and `Axiomatics/Classical` on the paper's own setting, the core only for steps G1 to G6; `Power/Candidates`: the core, `Goals/` |
-| `Steerability` (Lake library) | The same split for steerability (Stage 4): `Steerability/Axioms` (for example the characterisation of the fleet aggregate F, question C14), `Steerability/Candidates` | the core, `Goals/`, `Axiomatics/Classical` |
-| `CIRL` (Lake library) | Assistance games (CIRL is their technical name), with the same split: `CIRL/Axioms`, `CIRL/Candidates` (Stage 5) | the core, `Agents/`, `Axiomatics/Classical` |
+| `Power` (Lake library) | The power metrics of EMPO (GAC, IP, PP, TP, LP, the trajectory count). `Power/Axioms`: the paper's setting, the abstract objects, operations and axioms, necessity, independence, impossibility theorems (Phase A of Stage 3). `Power/Metrics`: formulas, as rows of the verdict matrix or as the forms the axioms select, with their sufficiency proofs and consequences (Phase B) | `Power/Axioms`: Mathlib and `Axiomatics/Classical` on the paper's own setting, the core only for steps G1 to G6; `Power/Metrics`: the core, `Goals/` |
+| `Steerability` (Lake library) | The same split for steerability (Stage 4): `Steerability/Axioms` (for example the characterisation of the fleet aggregate F, question C14), `Steerability/Metrics` | the core, `Goals/`, `Axiomatics/Classical` |
+| `CIRL` (Lake library) | Assistance games (CIRL is their technical name), with the same split: `CIRL/Axioms`, `CIRL/Metrics` (Stage 5) | the core, `Agents/`, `Axiomatics/Classical` |
 | `Metrics/` | Metrics of strands without a library of their own (expected free energy, Stage 9) | the core; views |
-| `Rules/` | Power-law policy; constrained assistance-game policy; aspiration propagation; softmax of expected free energy | `Power/Candidates`, `CIRL/Candidates`, `Metrics/`, `Core/Sets` |
+| `Rules/` | Power-law policy; constrained assistance-game policy; aspiration propagation; softmax of expected free energy | `Power/Metrics`, `CIRL/Metrics`, `Metrics/`, `Core/Sets` |
 | `Bridges/Mathlib` | Bridges of finite distributions into Mathlib's `Convexity.StdSimplex` and, for real scalars, into `PMF` (task 1.11); part of the main library, outside `Core/` | `Core/Dist`, Mathlib |
 | `Bridges/GameTheory` | Bridge theorems into GameTheory's types, for real scalars, discount rate 0, a fixed start state and resolved ambiguity; the target for sequential models is `FOSG.Game`, never `Stochastic.Game`; a Lake library of its own, outside the default build (question A2, answered) | `Core/Fin`, `Views/SG`, `Bridges/Mathlib`, GameTheory at a pinned release tag |
 | `Examples/` | Exact examples: the EMPO paper's situations, small economies on finite grids, the Heitzig–Hiller figures (they exist in the responsibility library and are reused from there) | all |
@@ -2973,14 +2975,17 @@ this plan keeps both in Stage 2 (tasks 2.3 and 2.14).
 **Strand libraries** (the user, 3 December 2026). Next to the reused library `Responsibility`, the
 strands of this project get Lake libraries of their own: `Power`, `Steerability` and `CIRL`, each
 split into `Axioms` (setting, abstract objects, operations, axioms and what they imply) and
-`Candidates` (formulas, their sufficiency proofs and their consequences), following the order
-"axioms first, formulas later" of Stage 3. They belong to the default build (unlike
+`Metrics` (formulas, their sufficiency proofs and their consequences), following the order
+"axioms first, formulas later" of Stage 3. A formula in `Metrics` is a candidate until a
+characterisation selects it, and its docstring says which it is. The name is `Metrics`, not
+`Candidates` (the user) and not `Measures`, which would collide with measure theory (Mathlib's
+`MeasureTheory.Measure`, the layer `Core/Measurable` and the reference type `Meas`). They belong to the default build (unlike
 `Responsibility`) and are checked by the gate. Working default: the namespaces are
 `SafeAgents.Power`, `SafeAgents.Steerability` and `SafeAgents.CIRL` (the root namespace rule of
 this section). `Metrics/Goals.lean` of Stage 1 is split when Phase A starts and after Checkpoint 1
 is merged, so that the checkpoint's citations stay valid: goal labels and meaning maps go to
 `Goals/`, the discounted first-hit probabilities, sequence capabilities and `capability` go to
-`Power/Candidates`.
+`Power/Metrics`.
 
 Answered (question A1, 3 December 2026; register DR-2): the responsibility library is the Lake
 library `Responsibility` of this repository, outside the default build (Section 8.6); the first
@@ -3470,6 +3475,9 @@ which needs no core, and may therefore begin before Stage 2 ends.
   compatibility axiom. The count's treatment of unequal step lengths, of weights of states, humans
   and actions, and which events enter a trajectory goal's event sequence (question B4) are
   consequences of stated axioms, not choices. Steps G1 to G6 need the core and Stage 2.
+  (h) Later, not yet scheduled (the user, 3 December 2026): axioms that state properties of IP
+  directly, without reference to goals, to find which of them distinguish the power metrics from
+  metrics based on channel capacity, in particular `KlyubinEmpowerment` (`notes/power-axiomatics.md`).
 
   *Workflow for characterisations* (provisional, 3 December 2026; modelled on the responsibility
   work, whose prompt log is in private storage; may change). (1) Axioms first: a level's work
@@ -3492,7 +3500,7 @@ which needs no core, and may therefore begin before Stage 2 ends.
   theorems and the Pareto front of the candidates over the axioms and their weakenings, and the
   choice is made there. No formula is adopted as a metric before then. The discounted first-hit
   probabilities and sequence capabilities of `Metrics/Goals.lean` (Stage 1; to move to
-  `Power/Candidates`) are quantities of the
+  `Power/Metrics`) are quantities of the
   linear machinery; in Stage 3 they are candidates like any other, not the adopted GAC.
   The necessity proofs share three representation results, used as named hypotheses
   (rule 8a): (Q1) the quasi-arithmetic representation, Φ = F(Σ f(xᵢ)) on finite lists (additive
