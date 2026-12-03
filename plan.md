@@ -135,9 +135,11 @@ stand at the end of their lists.
   `Models/`. The choice of the representation of domains is left to the project, which makes it at
   Checkpoint 2 by the criterion stated with question 13. Following the second answer, the planned
   modules `Views/EFG`, `Views/Macro`, `Hierarchy/`, `Agents/` and `Instances/` of Section 7.3 are
-  now `Models/EFG`, `Models/Macro`, `Models/Hierarchy`, `Models/Agents` and `Models/Instances`; that
+  now `Models/EFG`, `Models/Macro`, `Models/Hierarchy`, `Models/Agents` and `Models/Flows`; that
   these are the modules which define types of models is this plan's reading (default). None of them
-  exists yet, so no file moves for it.
+  exists yet, so no file moves for it. The last of them was named `Models/Instances` until the
+  user's ruling of 3 December 2026 that a specific model is not called an instance (Section 4.7,
+  "Model, example, class of models").
 
 A marker added in Version 3: "question n of Section 10" refers to the numbered list of Section 10,
 to which Version 3 adds questions 11 to 13.
@@ -876,10 +878,17 @@ holds the full map of terms, symbols and Lean names.
   that stage begins (Section 7.3 names `ActiveInference` for Stage 9). `Responsibility` is the
   reused library of the responsibility strand (Section 8.6).
 - **Model library** (decision 17). The library `Models`: every type of model other than the event
-  game form, with the constructions that relate it to the event game form (special cases, instances
-  and views), hierarchies of models, and the model-like data that metrics read (goals, the humans'
-  policy models, the memories and model codes of AI players, domains, operations on models). The
-  event game form itself belongs to the core.
+  game form, with the constructions that relate it to the event game form (special cases, classes of
+  models and views), hierarchies of models, and the model-like data that metrics read (goals, the
+  humans' policy models, the memories and model codes of AI players, domains, operations on models).
+  The event game form itself belongs to the core.
+- **Model, example, class of models** (the user's ruling, 3 December 2026). A specific model is
+  called a model, or an example where it serves as one; a set of models is called a class of models,
+  or a domain (above) where axioms are stated for it. The word "instance" is used for neither. It is
+  kept for a case of a general scheme (an instance of the recursion on the rank, of the linear
+  system or of a lemma) and for the instances of Lean's type classes. The planned module of the
+  flows with hazard and threshold events is accordingly `Models/Flows`, not `Models/Instances`
+  (Section 7.3).
 
 ---
 
@@ -2610,19 +2619,20 @@ the text before it where the two differ.
     10). The framework has three layers. (1) The core, `Core/` (Sections 5.1 to 5.4; Section 4.7):
     finite distributions, the linear core, the evaluator, and the event game form with behaviour and
     path laws. (2) `Models/`: every type of model other than the event game form, with the
-    constructions that relate it to the event game form (special cases, instances and views; Section
-    5.8), hierarchies of models, and the model-like data that metrics read, that is, goal labels and
-    meaning maps, the humans' policy models, the memories and model codes of AI players, domains
-    (decision 16) with the EMPO paper's setting as the first, and the operations on models that
-    axioms speak about. (3) One library per strand: `Power`, `Steerability` and `CIRL` (assistance
-    games; CIRL is their technical name), next to the reused `Responsibility`; the strand of a later
-    stage gets a library of the same form when its stage begins (Section 7.3 names `ActiveInference`
-    for Stage 9). Each strand library has two parts: `Axioms` (abstract objects, axioms, and what
-    the axioms imply: necessity, independence, impossibility) and `Metrics` (formulas, as candidates
-    or as selected forms, with their sufficiency proofs and consequences). Imports go downwards
-    only: `Models/` imports the core; a strand library imports `Models/` and the core, and another
-    strand library only where Section 7.3 says so; a source check enforces this. A quantity that two
-    strands read belongs to `Models/`, under a name that belongs to neither strand.
+    constructions that relate it to the event game form (special cases, classes of models and views;
+    Section 5.8), hierarchies of models, and the model-like data that metrics read, that is, goal
+    labels and meaning maps, the humans' policy models, the memories and model codes of AI players,
+    domains (decision 16) with the EMPO paper's setting as the first, and the operations on models
+    that axioms speak about. (3) One library per strand: `Power`, `Steerability` and `CIRL`
+    (assistance games; CIRL is their technical name), next to the reused `Responsibility`; the
+    strand of a later stage gets a library of the same form when its stage begins (Section 7.3 names
+    `ActiveInference` for Stage 9). Each strand library has two parts: `Axioms` (abstract objects,
+    axioms, and what the axioms imply: necessity, independence, impossibility) and `Metrics`
+    (formulas, as candidates or as selected forms, with their sufficiency proofs and consequences).
+    Imports go downwards only: `Models/` imports the core; a strand library imports `Models/` and
+    the core, and another strand library only where Section 7.3 says so; a source check enforces
+    this. A quantity that two strands read belongs to `Models/`, under a name that belongs to
+    neither strand.
 
     All declarations stay in the root namespace `SafeAgents`; those of a strand library are in
     `SafeAgents.Power`, `SafeAgents.Steerability` or `SafeAgents.CIRL`; existing declarations keep
@@ -3064,7 +3074,7 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
    (by different people or agents), each owning its own files. Changes to shared upstream files are
    serialised and batched.
 7. **Prove in the finite layer.** The measurable layer mainly carries agreement theorems (the finite
-   layer is its discrete instance) and approximation bounds.
+   layer is its discrete case) and approximation bounds.
 8. **Every stage ends with a checkpoint.** The checkpoint has written criteria, a short note
    (Section 9.2) and the user's approval. The criteria of every checkpoint include a claims audit
    (rule 34 of Section 8.4): for every claim that a document makes about the library, the scope of
@@ -3114,8 +3124,8 @@ module table, extended by the layers of decision 17.
 | `Core/Fin` | Finite event game form; policies; closing a model; path laws; continuation values; the generic recursion on the rank over the stages of a move | `Core/Linear`, `Core/Eval` |
 | `Core/Sets` | Extension point B: convex sets of value vectors, the Minkowski recursion with explicit stages (state; drawn event type and pre-event state; action), set-valued elimination, inner and outer approximations, self-supporting families | `Core/Linear`, `Core/Fin` (the stages of a move), Mathlib convexity |
 | `Core/Measurable` | Measurable event game form; pre-event kernels into ℝ≥0 × E × X; landing kernels; rank-bounded termination; path law by finite kernel composition | Mathlib probability |
-| `Core/Agree` | The finite layer as the discrete instance of the measurable one, via R^ω and O^ω | `Core/Fin`, `Core/Measurable` |
-| `Models/Instances` | Flows with hazard and threshold events; later diffusions via Feynman–Kac | `Core/Measurable`; for diffusions also what task 7.6 finds in the pinned Mathlib or in packages for stochastic calculus |
+| `Core/Agree` | The finite layer as the discrete case of the measurable one, via R^ω and O^ω | `Core/Fin`, `Core/Measurable` |
+| `Models/Flows` | Flows with hazard and threshold events. Diffusions via Feynman–Kac get a module of their own, `Models/Diffusions`, when task 7.6 reaches them | `Core/Measurable`; for `Models/Diffusions` also what task 7.6 finds in the pinned Mathlib or in packages for stochastic calculus |
 | `Models/EFG` | The extensive-form view: unfolding from a start state, for a given set of opened movers; truncation into `GTree`; labels (event type, information state) from the information maps; the label condition and the recall predicates | `Core/Fin`, single modules of `responsibility_theory` |
 | `responsibility_theory` (reused) | Its Lean sources, copied unchanged into this repository as the Lake library `Responsibility` (outside the default build) and imported module by module; aliases connect its names to the framework's (Section 8.6) | the framework's own pins |
 | `Models/Macro` | The macro view: options; elimination; aggregation; groups of actors; annotations; reduction structures with proof obligations | `Core/Linear`, `Core/Fin` |
@@ -3178,13 +3188,14 @@ a characterisation selects it, and its docstring says which it is.
 `Models/` holds every type of model other than the event game form, with the constructions that
 relate it to the event game form, and the model-like data that metrics read (the user, 3 December
 2026; question 12 of Section 10). Which modules this covers is this plan's reading (default): the
-special cases and instances (`Models/Sync`, `Models/Instances`), the views (`Models/EFG`,
+special cases and classes of models (`Models/Sync`, `Models/Flows`), the views (`Models/EFG`,
 `Models/Macro`), the hierarchies (`Models/Hierarchy`), the models of the players (`Models/Goals` for
 the humans, `Models/Agents` for the AI players), and the domains with the operations on models
 (`Models/Domains`). Earlier versions of this plan and the Stage 0 notes call these modules
-`Views/SG`, `Instances/`, `Views/EFG`, `Views/Macro`, `Hierarchy/`, `Goals/` and `Agents/`. The
-event game form stays in the core: the finite one in `Core/Fin`, the measurable one, when Stage 7
-writes it, in `Core/Measurable`.
+`Views/SG`, `Instances/`, `Views/EFG`, `Views/Macro`, `Hierarchy/`, `Goals/` and `Agents/`;
+`Models/Flows` was `Models/Instances` until the user's ruling of 3 December 2026 on the word
+"instance" (Section 4.7). The event game form stays in the core: the finite one in `Core/Fin`, the
+measurable one, when Stage 7 writes it, in `Core/Measurable`.
 
 Imports go downwards only: the core, then `Models/`, then the strand libraries, with `Rules/` and
 the bridges above them; `scripts/check_sources.py` enforces this from task 2.18 on. Each library is
@@ -4196,10 +4207,10 @@ not counts, because it adds waypoints.
 
 - 7.1 The measurable event game form with Mathlib kernels; the path law by finite composition;
   rank-bounded termination.
-- 7.2 Agreement: the finite layer is the discrete instance of the measurable layer (for real
+- 7.2 Agreement: the finite layer is the discrete case of the measurable layer (for real
   scalars), via R^ω and O^ω.
-- 7.3 Instances: flows with hazard and threshold events (piecewise-deterministic processes); the
-  proposition on flows from the trajectory-power note.
+- 7.3 Flows (`Models/Flows`): flows with hazard and threshold events (piecewise-deterministic
+  processes); the proposition on flows from the trajectory-power note.
 - 7.4 Truncation error bounds: geometric tails under a terminal hazard, Poisson tails under a time
   horizon. Both are derived from the bound of the finite layer, which has no intensities: for a
   bounded metric the error of a cut after n events is at most the range times q^(n+1), where q < 1
@@ -4217,7 +4228,8 @@ not counts, because it adds waypoints.
   stochastic-calculus libraries allow it. First check what the pinned Mathlib (`v4.36.0`) offers: it
   has a file on Brownian motion (`Mathlib/Probability/BrownianMotion/Basic.lean`); whether it has an
   existence proof or stochastic integration was not established in Stage 0. Record the resulting
-  dependency of `Models/Instances` in Section 7.3.
+  dependency of `Models/Diffusions`, the module that this task adds beside `Models/Flows`, in
+  Section 7.3.
 
 *Checkpoint 7.* The agreement theorem; one continuous example; the truncation bound; a claims audit;
 a checkpoint note.

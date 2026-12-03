@@ -139,7 +139,7 @@ The paths are listed in `.gitignore`; never commit them here.
     core `Core/`, which keeps the event game form; `Models/` for every other type of model and the
     model-like data (goals, the humans' policy models, domains, operations on models; planned:
     `Models/Sync`, `Models/EFG`, `Models/Macro`, `Models/Hierarchy`, `Models/Agents`,
-    `Models/Instances`); the strand libraries `Power`, `Steerability`, `CIRL` next to
+    `Models/Flows`); the strand libraries `Power`, `Steerability`, `CIRL` next to
     `Responsibility`, each with `Axioms` and `Metrics`. All are folders of the one Lake library
     `SafeAgents`. Files move only in the batch of task 2.18 (one existing file:
     `Metrics/Goals.lean`).
@@ -303,7 +303,10 @@ model), the proposed designs for time and for behaviour, and the passages found.
 the user's answers to four questions, B9 to B12 of `notes/questions.md` (the goal measure; Ψ and p₀;
 whether joint policies may be correlated; who the "non-robot agents" are). It changes the plan, the
 registers, `SafeAgents/Core/Fin.lean` with the files that depend on it, and the trial files of
-`Trial/Power/`; nothing of it is applied yet. Part (d) of task 2.1 is closed (commit `520b97e`).
+`Trial/Power/`; of it only the last item is applied, the wording ruling on "instance", which depends
+on none of the four questions: a specific model is called a model or an example, a set of models a
+class of models or a domain (plan Section 4.7), and the planned module `Models/Instances` is
+`Models/Flows`. Part (d) of task 2.1 is closed (commit `520b97e`).
 
 After the batch: part (e) of task 2.1 (the paper's 35 axioms as predicates on the abstract objects
 and the domain; Q1 to Q3 as named hypotheses; the statements of the first theorems: the form of GAC
