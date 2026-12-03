@@ -421,3 +421,16 @@ question E12.
 - Joint goal-conditioned policies for profiles of goals (L11, open; question C1): the default, a
   chance move that draws the profile of goals into the state, is a shape test of part (f).
 - Boolean checkers for the new predicates: with the library version of the data (task 2.18).
+
+**Result (3 December 2026).** `Trial/Power/Data.lean` compiles with the options of the build,
+without `sorry`. Differences from the specification above: the file imports
+`SafeAgents.Examples.Toy` (which imports `SafeAgents.Metrics.Goals`), because the instance for the
+toy model needs it; and one lemma was added, `Meas.apply_le_one` (a point of a probability measure
+has weight at most 1), for the statement that `LandingBound` holds for the weight 1. Awkward spots,
+recorded in the file's header for the note of Checkpoint 2: (i) the goal-averaging measure is
+indexed by the state, but a profile reads the information state, so the averaged policy is a profile
+only under `PowerData.AvgReadsInfo` and then only through a section of the information map; a
+measure indexed by the human's information state would give the profile directly and agrees with the
+state-indexed one in the paper's setting; (ii) in the toy model the human's move is a waypoint move
+with a deterministic landing, so `LandingBound` holds there only for weights that are at least 1 on
+the states it lands in, which is the difference from the note's form recorded above.

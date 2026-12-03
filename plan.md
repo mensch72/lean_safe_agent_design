@@ -678,14 +678,15 @@ holds the full map of terms, symbols and Lean names.
   (default; question D13).
 - **Importance measure** Ψ and **precision** p₀. Normative inputs of the trajectory-power note. Ψ
   measures how much "goal volume" a coarse goal occupies in the space of fine-grained goals; it is
-  *not* a prior or a belief about anyone's actual goal. p₀ is a reference precision. In the note
-  it is also a law on every landing distribution: the probability of landing in a target set A is
-  at most its relative mass w(A) = Ψ(A)/p₀ (the note's Assumption A; in this framework a named
-  predicate). Together Ψ and p₀ define the weight (Ψ(A)/p₀)^(1−ζ) with which a target set A
-  enters a count. Finite models store only w, as a function from the states into the scalar
-  field; Ψ and p₀ themselves belong to the measurable layer. The core design has a weight per
-  goal label (L6), but neither w on the states nor the named predicate (Open (Stage 2, trial of
-  trajectory power, task 2.1)).
+  *not* a prior or a belief about anyone's actual goal. p₀ is a reference precision. In the note it
+  is also a law on every landing distribution: the probability of landing in a target set A is at
+  most its relative mass w(A) = Ψ(A)/p₀ (the note's Assumption A; in this framework a named
+  predicate). Together Ψ and p₀ define the weight (Ψ(A)/p₀)^(1−ζ) with which a target set A enters a
+  count. Finite models store only w, as a function from the states into the scalar field; Ψ and p₀
+  themselves belong to the measurable layer. The core design has a weight per goal label (L6), but
+  neither w on the states nor the named predicate (Open (Stage 2, trial of trajectory power, task
+  2.1)). Result (task 2.1 (a), 3 December 2026): the trial has both, `PowerData.stateWeight` and
+  `EventGameForm.LandingBound` (`Trial/Power/Data.lean`).
 - **Goal weight** and **goal-averaging measure.** Two different objects. The goal weight is the
   weight with which a goal enters the sum over goals in individual power and in counts; goal
   weights are a general function into the scalar field. In the flat case the weight is 1 for
@@ -1631,8 +1632,11 @@ of the note): the probability of landing in a target set A is at most the weight
 the set. The framework states this law as a named predicate (a law in the sense of L7), which the
 results that rest on it take as a hypothesis. Finite models store only the weight, as a function w
 from the states into the scalar field; Ψ and p₀ themselves belong to the measurable layer. The core
-design has a weight per goal label (L6) but neither w on the states nor this predicate
-(Open (Stage 2, trial of trajectory power, task 2.1)).
+design has a weight per goal label (L6) but neither w on the states nor this predicate (Open (Stage
+2, trial of trajectory power, task 2.1)). Result (task 2.1 (a), 3 December 2026): the trial stores
+the weight per human (`PowerData.stateWeight`; the note calls p₀ a feature of the human) and states
+the law at the waypoint moves of the game form (`EventGameForm.LandingBound`), which is stronger
+than the note's form where an event has several sub-moves (question E12).
 
 Ψ measures a coarse goal's volume in the space of fine-grained goals; it is *not* a prior or a
 belief about anyone's actual goal. Wherever EMPO aggregates or averages over possible goals (in the
@@ -2783,6 +2787,10 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   capability to the steerability trial.
   Open (Stage 2, task 2.1): the weight w of Section 5.5, a function from the states into the
   scalars, is not stored by the sketch, whose weights are on goal labels only.
+  Result (task 2.1 (a), 3 December 2026): the trial stores it beside the game form, in the record
+  `PowerData` of `Trial/Power/Data.lean`, with the humans, the AI players, the goal labels of each
+  human, the goal-averaging measure and the goal-conditioned policies; `GoalSpec`, `GoalPolicy` and
+  `AimPolicy` are reused unchanged.
   Open (core-design question 5): does landing in the goal after a sub-move count as a hit? Default:
   no; after the start state only waypoint moves count as visits (decision 1). Separately, the
   capability at a start state in the goal is 1, the indicator at the start state (Section 5.5).
@@ -2823,6 +2831,10 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   the sketch.
   Open (Stage 2, task 2.1): the predicate that the landing probability of a target is at most its
   weight (Assumption A of the trajectory-power note; Section 5.5) is not in the sketch.
+  Result (task 2.1 (a), 3 December 2026): `EventGameForm.LandingBound`, a predicate of the same
+  shape as the clauses of well-formedness (charged draws, actions of the menu), restricted to
+  waypoint moves; it holds for the weight 1 in every well-formed game form
+  (`Trial/Power/Data.lean`).
   Open (core-design question 4; question D8): is absent-mindedness judged on the label, and only for
   opened players at moves with at least two actions? Default: yes.
   Open (core-design question 7): should `InstantSubmoves` be a clause of well-formedness? Default:
@@ -2907,6 +2919,11 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   Open (Stage 2, task 2.1; core-design question 8; question C1): joint goal-conditioned policies for
   profiles of goals are not in the sketch. Default: they are encoded by a chance move that draws the
   profile of goals into the state.
+  Result (task 2.1 (a), 3 December 2026): the goal-averaging measure of Section 5.5 is indexed by
+  the state, so the average of a human's goal-conditioned policies is a profile only if the measure
+  reads the state through that human's information map (`PowerData.AvgReadsInfo`), and then only
+  through a section of the information map; a measure indexed by the information state would give
+  the profile directly. A point for Checkpoint 2.
 - **L12. The recursion on the rank and the stages of a move** (fixed in Stage 0; tested by the trial
   definitions of Stage 2). The core has a generic recursion on the rank, for values of any type:
   `rankRec F bot n x` recurses on a fuel, and `rankFix rank F bot x` uses the fuel `rank x + 1`.
@@ -3507,6 +3524,9 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   models, goal-conditioned policies and aiming maps (question B5); the policy model of the AI
   players as a parameter (decision 13), kept apart from the policy that generates the path law
   (Section 5.6).
+  Done (3 December 2026): `Trial/Power/Data.lean`, specified in Section 6.1 of
+  `notes/power-axiomatics.md`. The aiming map and the policy model of the AI players are arguments
+  of the objects of (c), of the existing types, not stored data.
   (b) The first domain (decision 16), the EMPO paper's setting under its coverage condition (G1),
   written in both representations: as a predicate on event game forms with the goal and policy data
   of (a), and as a type of its own, the paper's stochastic game form built on the core's

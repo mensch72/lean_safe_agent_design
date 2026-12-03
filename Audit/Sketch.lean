@@ -1,7 +1,10 @@
 import Audit.Axioms
 import Trial.CoreSketch.Views
+import Trial.Power.Data
 
 /-! Axiom audit of the trial definitions (`Trial/`), which are outside the main library: the same
-check as `Audit.Axioms`, for the modules under `Trial`. -/
+check as `Audit.Axioms`, for the modules under `Trial` that are imported here.  These are the trial
+files without `sorry`; a file that leaves a statement unproved (allowed in `Trial/`) is not
+imported, since it would fail the check by design. -/
 
 #eval auditAxioms `Trial

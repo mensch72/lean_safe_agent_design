@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 Keep this file current: update it whenever the state changes, and push.
 
 Last update: 3 December 2026: Stage 2 has begun (plan Version 3, approved by the user); task 2.14
-is done, task 2.1 is next.
+and part (a) of task 2.1 are done, part (b) of task 2.1 is next.
 
 ## 1. What this project is
 
@@ -175,6 +175,15 @@ data, the awkward spots (for the note of Checkpoint 2) and the declarations of G
 (for the message to the maintainer, which question B7 postpones until a bridge theorem is planned).
 GameTheory is a Lake requirement since this task, pinned at its tag `v4.36.0`.
 
+Task 2.1 (a) (the data that the power metrics read) is done: `Trial/Power/Data.lean`, specified in
+Section 6.1 of `notes/power-axiomatics.md`; no `sorry`. It has the record `PowerData` (humans, AI
+players, goal labels, goal weights, goal-averaging measure, weight on the states, goal-conditioned
+policies), its laws, the flat case, and Assumption A of the trajectory-power note as
+`EventGameForm.LandingBound`. Two awkward spots for the note of Checkpoint 2, both in the file's
+header: the goal-averaging measure is indexed by the state while a profile reads the information
+state (`PowerData.AvgReadsInfo`); and Assumption A at waypoint moves is stronger than the note's
+form where an event has several sub-moves (question E12).
+
 Stage 1 (the finite core; plan Section 7.4, tasks 1.1 to 1.12) is finished up to Checkpoint 1:
 `checkpoints/CHECKPOINT-1.md` maps each task to its Lean declarations, records the claims audit
 (rule 34, done by an independent reader; scopes corrected) and the questions for the user.
@@ -221,10 +230,12 @@ outputs (`agent-logs/`, inventory in `agent-logs/INVENTORY.md`).
 
 The notes (`notes/*.md`) are public since the answer to question A4 (3 December 2026).
 
-Next: task 2.1 (the power strand's statements, in `Trial/Power/`), part by part, each part a step
-under the protocol of plan Section 8.7: first the specification of part (a) in
-`notes/power-axiomatics.md`, then its file. Then the other trials of Stage 2, and task 2.18 last.
-Open axiomatics items are listed in `notes/power-axiomatics.md`.
+Next: part (b) of task 2.1 (the first domain in both representations, with the interpretation map
+and the statement about profiles and path laws at the level of the waypoint chain), as a step under
+the protocol of plan Section 8.7: first its specification in Section 6 of
+`notes/power-axiomatics.md`, then its file in `Trial/Power/`. It needs the kernel of the waypoint
+chain, which the core does not have as a named object. Then parts (c) to (f), the other trials of
+Stage 2, and task 2.18 last. Open axiomatics items are listed in `notes/power-axiomatics.md`.
 
 ## 6. Where intermediate results are
 
