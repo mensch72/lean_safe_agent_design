@@ -35,27 +35,41 @@ adding an unreachable goal (I4), discounting all capabilities alike (I6, P5, T7,
 (I5, P6), adding an all-powerful human or final state (P4, T4), prepending (T5), swapping (T6), and
 independent products (I7, P8, T8, L5).
 
-**First work item.** State S-ADT, the axioms and the propositions in Lean as the paper has them;
+**First work item.** State S-ADT, the axioms and the propositions in Lean as the paper has them
+(the I- and P-levels first, whose characterisations are complete);
 prove sufficiency for the paper's formulas (with each axiom checked, rule 34); prove the
 reductions to Q1–Q3 (necessity); settle E2; then independence (counterexamples over ℚ).
 
-## 2. Path of generalisation, one kind of data at a time
+## 2. Path of generalisation
 
-Each step adds data, and must satisfy a *compatibility axiom*: restricted to the previous setting,
-the new formula is the previous one. A step may replace axioms of the previous setting (for example
-a symmetry by a consistent weighting). If no formula is compatible, the earlier step is revisited.
+**Bridge step G0 (inside S-ADT): goal sets → trajectory goals, from the same axioms.** Restrict
+S-ADT to tree-shaped game forms with singleton goals, 𝒢_h = {{s′} : s′ ∈ S}. On a tree, reaching
+{s′} from s means following the unique path from s to s′, so a singleton goal is a trajectory goal
+(the path; the empty sequence is the goal {s}, with GAC = 1), and singletons off the subtree of s
+have GAC = 0, which (I4) makes irrelevant. With the paper's GAC and IP this gives
+IP_h(s) = ld V_h(s), where V_h is the trajectory count (N2 below), provided h's policy for the goal
+{s′} aims at the next state on the path (the stepwise hypothesis of plan Section 5.6). To be proved:
+this equivalence, and the restatement of the axioms that produce it as axioms on the count V_h
+directly. The trajectory form has one level of aggregation less: GAC and IP merge into the count,
+and there is no goal set.
+
+**Then the trajectory form is generalised, one kind of data at a time** (the user,
+3 December 2026). Each step adds data and must satisfy a *compatibility axiom*: restricted to the
+previous setting, the new formula is the previous one. A step may replace axioms of the previous
+setting (for example a symmetry by a consistent weighting). If no formula is compatible, the
+earlier step is revisited.
 
 | Step | What changes | Axioms likely affected | Notes |
 |---|---|---|---|
-| G1 goal sets → trajectory goals | 𝒢_h becomes all waypoint sequences, which removes the parameter 𝒢_h; IP becomes ld of the trajectory count V_h | (I1), (I4), (I7) need a product of trajectory goals; (G1) is automatic | on trees, with stepwise policies and weight 1, 2^(IP) = V_h (plan task 3.2); new candidate axioms: recursive computability (REC) and which events enter a goal's sequence (question B4) |
-| G2 weights on states | w = Ψ/p₀ in finite models | (I1) neutrality replaced by invariance under splitting into micro-states | the note's (W1), (W2) |
-| G3 unequal step lengths | durations δt per step; discounting per unit time | (I6), (C)-level discounting, (T5)–(T7) | merging consecutive steps; see Section 3 |
-| G4 partial observability | information maps; policies read information states | (C1), the GAC recursion | the human model π_h(b_h(x), g_h) |
+| G1 trees → acyclic graphs | a state no longer determines its history | REC (recursive computability); which events enter a goal's sequence (question B4) | trajectory goals are sequences of waypoints, not states |
+| G2 weights on states | w = Ψ/p₀ in finite models | the symmetry among goals (from (I1)) replaced by invariance under splitting into micro-states | the note's (W1), (W2) |
+| G3 unequal step lengths | durations δt per step; discounting per unit time | (I6)-type delay invariance; the levels above (T5)–(T7) | merging consecutive steps; see Section 3 |
+| G4 partial observability | information maps; policies read information states | (C1), the recursion | the human model π_h(b_h(x), g_h) |
 | G5 events in continuous time | the event game form; several robots | everything about steps | the measurable layer |
 | G6 weights on humans and on actions | weights w_h; action weights | (P1) anonymity | candidates from the user's draft (private) |
 
-The order of G2 and G3 is open. G1 comes first because it removes a parameter, which is the reason
-trajectory goals were introduced.
+The order of G2 and G3 is open. **The general goal-set version** (IP over an arbitrary 𝒢_h with
+(G1)) is generalised afterwards, once the trajectory form works; it keeps the goal level.
 
 ## 3. Operations needed beyond the paper (to be made precise when their step comes)
 
@@ -70,7 +84,7 @@ trajectory goals were introduced.
 
 | Id | Form | Step | Source |
 |---|---|---|---|
-| N2 | V(s) = 1 + 1[s ∉ T] γ_h^ζ Σ_{s′} q(s, s′)^ζ V(s′) | G1 | trajectory-power note, eq. (2) |
+| N2 | V(s) = 1 + 1[s ∉ T] γ_h^ζ Σ_{s′} q(s, s′)^ζ V(s′) | G0 | trajectory-power note, eq. (2) |
 | N2-w | as N2 with w(s′)^(1−ζ) q(s, s′)^ζ | G2 | trajectory-power note, kernel K |
 | D-t, D-w, D-dir, D-a | time-weighted, weight, Dirichlet and weighted-action variants | G3, G2, G6 | the user's draft (private storage) |
 

@@ -3512,7 +3512,9 @@ results.
   weakenings and trade-offs; the report states what each choice costs. (6) Special cases first:
   the starting point is the paper's own setting and characterisations (discrete time, steps of
   equal length, full observability, many humans, one robot, goal sets; the user, 3 December 2026),
-  then generalise one kind of data at a time, first goal sets to trajectory goals; each generalisation satisfies a
+  then, on tree-shaped games with singleton goals, derive the trajectory-goal form (the count) from
+  the same axioms, and generalise that form first, one kind of data at a time, since it has one
+  level of aggregation less; the general goal-set version is generalised afterwards; each generalisation satisfies a
   compatibility axiom (restricted to the special case it gives the special formula) and may
   replace axioms of the special case (for example a symmetry among states by consistent
   weighting). (7) The goal is a characterisation (sufficiency, independence, necessity); if it is
