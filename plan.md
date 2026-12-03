@@ -1446,12 +1446,7 @@ meaning map into functions.
   V(s) = 1 + 1[s ∉ 𝒮^⊤] γ_h^ζ Σ_{s′} q(s′ | s)^ζ V(s′),
 
   where 𝒮^⊤ is the set of terminal states and q(s′ | s) is the probability of reaching s′ in one
-  step when h aims at s′. The constant factor γ_h^ζ presumes steps of equal length. With unequal
-  step lengths the discount belongs inside the sum, per transition:
-  V(s) = 1 + 1[s ∉ 𝒮^⊤] Σ_{s′} q^ω(s′ | s)^ζ V(s′), with q^ω(s′ | s) = E_s[e^(−ω_h τ) 1[land at s′]]
-  under aiming at s′ (the per-event discount γ_h(x) of Section 4 when τ does not depend on the
-  aim or the landing; the user's correction, 3 December 2026). The ζ-th powers stand inside the
-  sum; the form without them in the design
+  step when h aims at s′. The ζ-th powers stand inside the sum; the form without them in the design
   document matches no source, and no source has a symbol q_h. In general the count is defined by the
   note's count kernel K, without goal labels, as the solution of V = 1 + K V; that V is the sum of
   the ζ-th powers of the capabilities of all trajectory goals from the state is then a theorem,
