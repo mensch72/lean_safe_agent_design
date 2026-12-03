@@ -188,7 +188,7 @@ Task 2.1 (b) (the first domain in both representations) is done: `Trial/Power/Wa
 kernel of the waypoint chain, `nextWaypointAt`; no `sorry`) and `Trial/Power/Sync.lean`, specified
 in Section 6.2 of `notes/power-axiomatics.md`. As a type: the paper's stochastic game form
 `SyncForm`, the model `SyncModel`, and the interpretation `SyncForm.toGame`, `toProfile`,
-`SyncModel.toPowerData`. As a predicate: `IsSync G D r stage γ κ`. Six statements are `sorry` and
+`SyncModel.toPowerData`. As a predicate: `IsSync G D r stage`. Six statements are `sorry` and
 wait for Stage 3 (task 3.1): well-formedness of the image, the image lies in the domain, and the
 correspondence of the waypoint chains (`SyncForm.toGame_nextWaypointAt`); tests by evaluation with
 one and with two humans support them. Part (a) was corrected in this step: `PowerData.WF` now asks
@@ -205,13 +205,25 @@ signatures for event game forms in general and the objects of the first domain a
 object is defined on all event game forms with data, and an axiom for a domain speaks about the
 members only. `LPObject` takes the policy model and the path-law profile separately (decision 13),
 and `CountObject` takes an aiming map; no object takes a rate. Part (b) was amended in this step
-(Section 6.3 says why): the discount factor and the occupation mass of one step are parameters of
-the domain (`InSyncDomain γ κ G D`) and arguments of the interpretation (`SyncForm.toGame F factor
-mass`), not fields of `SyncForm`; `IsSync` has a clause for the occupation mass (`occ_eq`); and the
-laws `SyncForm.WF` and `SyncModel.WF` need no decidable equality (`SyncForm.JointAction` is a
-proposition; `SyncForm.okPrefix_iff`, proved, ties it to the Boolean check). For part (e): the
-predicate needs the definitions that fix the path-law profile and the aiming map in the first
-domain; they are stated there.
+(Section 6.3 says why): `SyncForm` carries no time data, and the laws `SyncForm.WF` and
+`SyncModel.WF` need no decidable equality (`SyncForm.JointAction` is a proposition;
+`SyncForm.okPrefix_iff`, proved, ties it to the Boolean check). For part (e): the predicate needs
+the definitions that fix the path-law profile and the aiming map in the first domain; they are
+stated there.
+
+**The user's ruling on the discount factor (3 December 2026; recorded in Section 6.3 of the note).**
+A discount factor is a parameter that may or may not occur in a power metric; it is neither a datum
+of a model nor a parameter of the domain, and the same holds for the occupation mass of one step.
+Part (c) had made both parameters of the domain; this is undone. The predicate is `IsSync G D r
+stage` and `InSyncDomain G D`, with no clause on discount weights or occupation: these fields of an
+event game form are data that the first domain does not constrain. `SyncForm.toGame F factor mass`
+keeps its two arguments as the time model that the interpretation gives the image (they matter only
+for the embedding theorem of task 3.1). In part (d), `IsSync.prod_nextWaypointAt` is stated for a
+rate at which neither component is discounted, and the discount weights and the occupation of
+`EventGameForm.syncProd` are those of the first component by an arbitrary choice. `IsSync` now
+implies neither `EventGameForm.InstantSubmoves` nor `EventGameForm.WaypointBeforeEnd`. Open for part
+(e): how an axiom or candidate with a discount parameter is written on the predicate representation,
+where the discount weights are unconstrained (Section 6.3, "Open after the ruling").
 
 Task 2.1 (d) (the operations on models) is done: `Trial/Power/Operations.lean`, specified in Section
 6.4 of `notes/power-axiomatics.md`. On a `SyncModel`: `addGoal`, `addHuman` (a bystander), `delay`,
@@ -225,10 +237,10 @@ defined; **the user is asked** (question E2, added paragraph) whether the produc
 also, run until both components have stopped. The other operations of the printed axioms (transfers,
 discounting all capabilities alike, prepending, swapping) act on value profiles; no operation is
 defined for (T4). The header of the file counts the product in both representations: 2 definitions
-and 13 lines as a type, 5 definitions and 38 lines as a predicate. **Found, not yet changed:**
-Section 6.2 says that the clauses of `IsSync` imply `EventGameForm.WaypointBeforeEnd`; they do not
-(a state inside a round may have no draw), so part (b) needs a further clause or the sentence a
-correction (Section 6.4, result).
+and 13 lines as a type, 5 definitions and 38 lines as a predicate. **Found, still open:** `IsSync`
+does not imply `EventGameForm.WaypointBeforeEnd` (a state inside a round may have no draw); the
+sentence of Section 6.2 that said so is corrected, and whether the predicate should ask it is open
+(Section 6.4, result).
 
 Stage 1 (the finite core; plan Section 7.4, tasks 1.1 to 1.12) is finished up to Checkpoint 1:
 `checkpoints/CHECKPOINT-1.md` maps each task to its Lean declarations, records the claims audit

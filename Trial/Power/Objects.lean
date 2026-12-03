@@ -39,8 +39,9 @@ second list).  The values lie in the scalars of the model (plan decision 15).
 * **A trajectory** is, on a `SyncModel`, its first state and the list of the later states; on an
   event game form, a start state and a history (a list of moves), as in the core's path law.
 * **No rate.**  A discount rate is a parameter of a formula (the paper's `γ_h` and `γ_r`), not
-  an argument of an abstract object.  On an event game form a formula reads the discount weights
-  of the game form at its rate.
+  an argument of an abstract object, and neither a datum of a model nor a parameter of the domain
+  (the user's ruling, 3 December 2026).  On an event game form a formula reads the discount
+  weights of the game form at its rate.
 
 ## Awkward spots
 

@@ -866,8 +866,11 @@ holds the full map of terms, symbols and Lean names.
   does not lead out of the domain; whether it does is a statement to be proved. The first domain is
   the EMPO paper's setting under its coverage condition (G1): finite acyclic event game forms with
   synchronous rounds of equal length, one robot and a state that everyone observes at the start of
-  each round, with goal sets that cover the states. The set on which a function is defined is not
-  called its domain in this plan.
+  each round, with goal sets that cover the states. No discount factor belongs to a domain of the
+  power strand (the user's ruling, 3 December 2026): a discount factor is a parameter that may or
+  may not occur in a power metric, and it is neither a datum of a model nor a parameter of the
+  domain. "Of equal length" says only that time is discrete and every round counts alike; the models
+  carry no durations. The set on which a function is defined is not called its domain in this plan.
 - **Strand library** (decision 17). The library of one strand, with its parts `Axioms` and
   `Metrics`: `Power`, `Steerability` and `CIRL` now, and one for the strand of a later stage when
   that stage begins (Section 7.3 names `ActiveInference` for Stage 9). `Responsibility` is the
@@ -2580,21 +2583,22 @@ the text before it where the two differ.
     domain of the power strand is the EMPO paper's setting under its coverage condition (discrete
     time with steps of equal length, a state that everyone observes at each step, many humans and
     one robot, finite and acyclic, goal sets that cover the states); it is a class of event game
-    forms with their goal and policy data, not a model type beside the core. Three points belong to
-    the plan of every level. (a) Let 𝒟 ⊆ 𝒟′. An axiom on 𝒟′ that quantifies only universally over
-    models implies the same axiom on 𝒟, provided the axiom's operations do not lead out of 𝒟. A
-    characterisation on 𝒟 determines an object on 𝒟′ only on 𝒟. A characterisation on 𝒟′ gives none
-    on 𝒟, because an object on 𝒟 that satisfies the axioms there need not extend to 𝒟′. Each domain
-    therefore needs its own theorem, and a changed domain comes with a *compatibility axiom*: on the
-    common part, the new object is the old one. (b) An axiom that applies an operation presupposes
-    that the operation does not lead out of 𝒟. That it does not is a statement to be proved, and it
-    is stated with the operation. Where it fails, the axiom holds only for the models whose image
-    stays in 𝒟, which is a weaker axiom, and the report says so. (c) A necessity proof solves a
-    functional equation on a set of value profiles. Its conclusion concerns only the profiles that
-    models of 𝒟 realise, and the proof needs enough of them: a set that is closed under the
-    operation of the equation and on which the solution theorem applies. The lemmas that provide
-    such a set are *realisation lemmas*; where they fail, the result is stated for what is realised,
-    or the gap is reported.
+    forms with their goal and policy data, not a model type beside the core. A discount factor is
+    neither a datum of its models nor a parameter of the domain (the user's ruling, 3 December 2026;
+    Section 4.7). Three points belong to the plan of every level. (a) Let 𝒟 ⊆ 𝒟′. An axiom on 𝒟′
+    that quantifies only universally over models implies the same axiom on 𝒟, provided the axiom's
+    operations do not lead out of 𝒟. A characterisation on 𝒟 determines an object on 𝒟′ only on 𝒟. A
+    characterisation on 𝒟′ gives none on 𝒟, because an object on 𝒟 that satisfies the axioms there
+    need not extend to 𝒟′. Each domain therefore needs its own theorem, and a changed domain comes
+    with a *compatibility axiom*: on the common part, the new object is the old one. (b) An axiom
+    that applies an operation presupposes that the operation does not lead out of 𝒟. That it does
+    not is a statement to be proved, and it is stated with the operation. Where it fails, the axiom
+    holds only for the models whose image stays in 𝒟, which is a weaker axiom, and the report says
+    so. (c) A necessity proof solves a functional equation on a set of value profiles. Its
+    conclusion concerns only the profiles that models of 𝒟 realise, and the proof needs enough of
+    them: a set that is closed under the operation of the equation and on which the solution theorem
+    applies. The lemmas that provide such a set are *realisation lemmas*; where they fail, the
+    result is stated for what is realised, or the gap is reported.
 
     Provisional: how a domain is written in Lean, as a predicate on event game forms with their goal
     and policy data, or as a type of its own with an interpretation map into these, whose range is
@@ -3538,8 +3542,12 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   Done (3 December 2026): `Trial/Power/Waypoints.lean` and `Trial/Power/Sync.lean`, specified in
   Section 6.2 of `notes/power-axiomatics.md`: the type `SyncModel` with its interpretation, the
   predicate `IsSync`, and the correspondence as the statement `SyncForm.toGame_nextWaypointAt`.
-  Amended with (c) (3 December 2026; Section 6.3 of the note): the discount factor and the
-  occupation mass of one step are parameters of the domain, not parts of a model.
+  Amended with (c) (3 December 2026; Section 6.3 of the note): the paper's game form as a type
+  carries no time data. Amended by the user's ruling of the same day: a discount factor is a
+  parameter that may or may not occur in a power metric, neither a datum of a model nor a parameter
+  of the domain; the same holds for the occupation mass of one step. The predicate is `IsSync G D r
+  stage`, without a clause on discount weights or occupation, and the interpretation map takes the
+  time model of its image as two arguments.
   (c) The abstract objects (task 3.8 (b)): each level of the power metrics, and the trajectory
   count, as a function on the models of the domain of (b), without a formula. Their signatures are
   also written for event game forms in general, so that the core is known to carry them when the
@@ -3739,9 +3747,11 @@ moves when it is proved, since the library admits no `sorry`. Neither is reworde
   (a) The first domain (decision 16): the paper's setting S-ADT under its coverage condition, that
   is, discrete time, steps of equal length, a state that everyone observes at each step, many humans
   and one robot, a finite acyclic stochastic game form with terminal states, goal sets with coverage
-  (G1). It is a class of event game forms with their goal and policy data, in the representation
-  fixed at Checkpoint 2, not a model type beside the core. That the paper's metrics on it agree with
-  the framework's is task 3.1 (Phase B).
+  (G1). No discount factor belongs to the domain (the user's ruling, 3 December 2026; Section 4.7):
+  "steps of equal length" says that time is discrete and every step counts alike. It is a class of
+  event game forms with their goal and policy data, in the representation fixed at Checkpoint 2, not
+  a model type beside the core. That the paper's metrics on it agree with the framework's is task
+  3.1 (Phase B).
   (b) The abstract objects: each level as a function on the models of the domain, with no formula
   (task 2.1 (c)); that a level reads only what the level below delivers is an axiom ((I1), (P0),
   (T1), (L1)), not part of its type. And the operations on models that the axioms speak about

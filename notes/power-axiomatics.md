@@ -30,6 +30,12 @@ map into them whose range is the domain. Step A1 writes both; the user left the 
 project (3 December 2026), which makes it at Checkpoint 2 by the criterion of question 13 of plan
 Section 10.
 
+No discount factor belongs to the domain (the user's ruling, 3 December 2026; recorded in Section
+6.3): γ_h is a parameter that may or may not occur in a power metric, and it is neither a datum of a
+model nor a parameter of the domain; the same holds for γ_r and for an occupation mass of one step.
+"Steps of equal length" says only that time is discrete and every step counts alike; the models
+carry no durations.
+
 | Step | Deliverable | Plan | Needs |
 |---|---|---|---|
 | A1 | The first domain in both representations; the interpretation map into `EventGameForm` and the statement that it carries policy profiles and path laws over, at the level of the waypoint chain | task 2.1 (b) | the core (`Core/Dist`, `Core/Fin`); the data of task 2.1 (a) |
@@ -463,8 +469,8 @@ project's; the user reviews the statements of this part before Checkpoint 2.
 - `SyncForm n St Ar Ah K`: n humans and one robot; `terminal`, the set 𝒮^⊤; `robotMenu` and
   `humanMenu`, the action sets 𝒜_r(s) and 𝒜_h(s) as lists; `trans`, the transition kernel T(s′ | s,
   a), which takes the robot's action and the list of the humans' actions in the order of the humans;
-  `rank`, which witnesses that the form is acyclic. The form has no time, as in the paper (amended
-  with part (c); Section 6.3).
+  `rank`, which witnesses that the form is acyclic. The form has no time and no discount factor, as
+  in the paper (amended with part (c) and by the user's ruling; Section 6.3).
 - `SyncForm.WF`: the menus of a state that is not terminal are non-empty and without repetition;
   `trans` is a probability at the actions of the menus and lowers the rank. The laws need no
   decidable equality (amended with part (c); Section 6.3).
@@ -488,21 +494,25 @@ project's; the user reviews the statements of this part before Checkpoint 2.
 - `SyncForm.toGame F factor mass`: from the start of a round the robot moves, then each human in
   turn, then chance lands by `trans`; every sub-move records its action with probability 1; only the
   landing is a waypoint; the first move of a round is discounted by `factor`, the others are not;
-  the occupation kernel puts `mass` on the state at the start of the round. `factor`, the discount
-  factor of one step at each rate, and `mass`, the discounted occupation mass of one step at each
-  rate (1 when time is aggregated per step; κ = (1 − γ)/ω under the time integral of decision 2),
-  are arguments of the map, not parts of the form. The rates are a type, as in the core, so that the
-  humans and the robot can discount differently.
+  the occupation kernel puts `mass` on the state at the start of the round. `factor` and `mass` are
+  the time model that the interpretation gives the image: the discount weight and the occupation
+  mass of one step at each rate. They are arguments of the map, not parts of the form and not
+  parameters of the domain (the user's ruling; Section 6.3). An event game form has these fields, so
+  the map must fill them; they are read only where a formula of the framework at a rate reads the
+  discount weights of the image (the embedding theorem of task 3.1). With the scalars as rates,
+  `factor` the identity and `mass` constantly 1 is the case "one step, one unit": the rate is then
+  the discount factor of one step. The rates are a type, as in the core.
 - `SyncForm.toProfile`: a robot policy and one policy per human, as a profile.
   `SyncModel.toPowerData`: the data of part (a), flat, with reach goals.
 
 **The representation as a predicate** (on event game forms with the data of part (a)).
 
-`IsSync G D r stage γ κ`, for a robot r, a map `stage` from the states into the natural numbers (0
-at the start of a round, k after k sub-moves of the round), a discount factor γ of one step per rate
-and an occupation mass κ of one step per rate; `InSyncDomain γ κ G D` says that such r and `stage`
-exist. The factor and the mass are parameters of the domain: all its members have the same (amended
-with part (c); Section 6.3). With n the number of listed humans, the clauses are:
+`IsSync G D r stage`, for a robot r and a map `stage` from the states into the natural numbers (0 at
+the start of a round, k after k sub-moves of the round); `InSyncDomain G D` says that such r and
+`stage` exist. The predicate says nothing about the discount weights and the occupation kernel of
+the game form: a discount factor is neither a datum of a model nor a parameter of the domain (the
+user's ruling; Section 6.3), so these fields are data that the first domain does not constrain and
+that its axioms do not mention. With n the number of listed humans, the clauses are:
 
 1. `G.WF`, `D.WF` and `D.Flat`;
 2. the robot is the one AI player;
@@ -513,27 +523,26 @@ with part (c); Section 6.3). With n the number of listed humans, the clauses are
 4. *a state that everyone observes at each step*: for every mover, the information map is injective
    on the states of stage 0;
 5. *simultaneous moves*: a move that is not a waypoint changes no mover's information state;
-6. *steps of equal length*: a charged draw at stage 0 has the discount weight γ(ω), and every other
-   charged draw has the discount weight 1; a state of stage 0 that is not terminal is occupied with
-   the mass κ(ω), by itself only, and a state of another stage that is not terminal occupies
-   nothing;
+6. (withdrawn by the user's ruling of 3 December 2026; it fixed the discount weights and the
+   occupation of a member. "Steps of equal length" says only that time is discrete and every step
+   counts alike, which clause 3 expresses);
 7. *reach goals with coverage (G1)*: the meaning of every listed label is a reach goal, and every
    state of stage 0 lies in the target of a listed label of every human.
 
 The parameters r and `stage` are kept outside the existential quantifier in `IsSync`, because the
 axioms of part (e) must be able to name the states at which rounds start and the robot. The clauses
-are stated on charged draws, on moves and on states that are not terminal only (the pattern of plan
-L7), so states that no play reaches are not constrained beyond their stage.
+on the round are stated on charged draws and on moves only (the pattern of plan L7), so states that
+no play reaches are not constrained beyond their stage.
 
 **Statements** (without proof where the proof is not short; they are proved in Stage 3, task 3.1).
 
-1. The image of a well-formed form, with factors in [0, 1] and masses that are not negative, is a
-   well-formed event game form, with instantaneous sub-moves (`EventGameForm.InstantSubmoves`) and
+1. The image of a well-formed form, under a time model with factors in [0, 1] and masses that are
+   not negative, is a well-formed event game form, with instantaneous sub-moves (`EventGameForm.InstantSubmoves`) and
    with every play ending in a waypoint (`EventGameForm.WaypointBeforeEnd`).
 2. Policies that are probabilities on the menus are carried to a legal profile.
 3. The data of a well-formed model are well-formed and flat, and the image lies in the domain:
-   `IsSync` holds for the image, with the robot, the number of sub-moves made, and the factor and
-   the mass of the interpretation.
+   `IsSync` holds for the image, with the robot and the number of sub-moves made, under every time
+   model with which the image is well-formed.
 4. *The correspondence at the level of the waypoint chain* (task 3.1, point (f)): from the start of
    a round at a state s that is not terminal, `nextWaypointAt` of the image under the image of the
    policies is `factor` times the image of `stepLaw` at s; at a terminal state it is zero.
@@ -549,8 +558,10 @@ with `stepLaw` by evaluation: a test that the map does what statement 4 says.
   chain is an instance of it, with the measures on the states as the module. The core's `stepAt` is
   the kernel of single moves, not of events.
 - `EventGameForm.InstantSubmoves` and `EventGameForm.WaypointBeforeEnd`: existing named predicates
-  that the image satisfies; the predicate `IsSync` does not repeat them, since its clauses 3 and 6
-  imply them.
+  that the image satisfies (statement 1). The predicate `IsSync` does not imply them.
+  `InstantSubmoves` speaks of the discount weights, which the domain does not constrain (the user's
+  ruling). `WaypointBeforeEnd` fails for a member that ends inside a round (found in part (d);
+  Section 6.4, where the question whether `IsSync` should ask it is recorded).
 - The states of the trial bridge of task 2.14 (`EventGameForm.GTState`), which have the same pattern
   (a state, or a state with a pending move); they belong to a different construction and are not
   reused.
@@ -619,11 +630,14 @@ robot, the stage map and the discount factor as arguments; the sum type of actio
 the parts of a goal-conditioned policy that nobody reads; a kernel of the waypoint chain that is not
 computable as defined.
 
-**Amended with part (c) (3 December 2026).** The text of this section above the result describes the
-part as amended; the result paragraphs describe it as it was first committed. Section 6.3 says what
-was changed and why: the discount factor and the occupation mass of one step are parameters of the
-domain and of the interpretation and not parts of a model; the domain predicate has a clause for the
-occupation mass; and the laws of the form need no decidable equality.
+**Amended with part (c), and by the user's ruling (3 December 2026).** The text of this section
+above the result describes the part as amended; the result paragraphs describe it as it was first
+committed. Section 6.3 says what was changed and why. With part (c): the form carries no time data,
+and its laws need no decidable equality. By the ruling, which is recorded there: the discount factor
+and the occupation mass of one step, which part (c) had made parameters of the domain, are not part
+of the domain; `IsSync` and `InSyncDomain` lost these parameters and the clause on discount weights
+and occupation; `SyncForm.toGame` keeps `factor` and `mass` as the time model of its image. The six
+statements without proof are otherwise the same statements.
 
 ### 6.3 Part (c): the abstract objects (3 December 2026)
 
@@ -659,7 +673,7 @@ aiming map (`AimPolicy`). All values lie in K.
 
 **What "a function on the models of the domain" is in each representation.** As a type: a function
 on all `SyncModel`s; the axioms of part (e) speak about the well-formed ones. As a predicate: a
-function on all event game forms with data; the axioms for the domain `InSyncDomain γ κ` speak about
+function on all event game forms with data; the axioms for the domain `InSyncDomain` speak about
 its members, and nothing is said about the values elsewhere. The second column is therefore also
 what the plan asks for under "signatures for event game forms in general": these types do not change
 when the domain widens, whereas the types of the first column belong to the first domain.
@@ -681,35 +695,47 @@ when the domain widens, whereas the types of the first column belong to the firs
   type of `SyncIPObject`; the two differ in the axioms stated for them.
 - *No rate.* The paper's γ_h and γ_r are constants of the forms of its metrics (γ_h is chosen
   together with the form of the capability, and γ_r comes with the forms of TP that its proposition
-  derives); they are not data of a model. A rate is accordingly a parameter of a formula and not an
-  argument of an abstract object; on an event game form a formula reads the discount weights of the
-  game form at its rate.
+  derives); they are not data of a model, and not parameters of the domain either (the user's
+  ruling, below). A rate is accordingly a parameter of a formula and not an argument of an abstract
+  object; on an event game form a formula reads the discount weights of the game form at its rate.
 
-**The amendment to part (b).** (i) *The discount factor of one step.* In part (b) as first
-committed, the factor and the occupation mass of one step were fields of `SyncForm`, and the factor
-was a witness inside `InSyncDomain`, so each model had its own as a datum. The paper's game form has
-no time; its γ_h and γ_r are constants of the forms of its metrics. (C4) asks that the capability at
-a state depend only on the distribution of the capabilities at the next states. The paper does not
-say whether this dependence is one for all game forms or one for each (Section 2, way out (d)).
-Under the first reading a factor that is a datum of the model is excluded: two models with the same
-distribution at the next states and different factors would have different capabilities under the
-paper's form F^G = γ_h · id. Under the second reading the factor is a function of the game form that
-the object determines, and again not a datum. So `SyncForm` has no rates; `SyncForm.toGame` takes
-the factor and the mass as arguments; `IsSync G D r stage γ κ` and `InSyncDomain γ κ G D` take them
-as parameters of the domain. The class in which the members differ in their step length is still
-expressible, as the union of these domains over γ and κ; which reading of (C4) is formalised is a
-matter of part (e). (ii) *The occupation mass.* The predicate constrained the discount weights only.
-A member could then occupy its states with any masses, and a form of LP under the time integral of
-decision 2 would depend on these masses and not only on the values of PP along the trajectory, which
-is what (T1) asks. The predicate now has the clause that a round occupies the state in which it
-starts with the mass κ(ω), and that the states inside a round are not occupied (clause 6 of Section
-6.2). That such a form satisfies (T1) with the clause is not shown here. (iii) *Laws without
-decidable equality.* `SyncForm.WF` and `SyncModel.WF` took an instance of decidable equality on the
-humans' actions, because a joint action was defined through a Boolean check. An axiom of part (e)
-quantifies over all models and would have had to carry the instance. A joint action is now defined
-by a proposition (`SyncForm.OkPrefix`, `SyncForm.JointAction`); the Boolean check
-`SyncForm.okPrefix`, which the interpretation evaluates, is kept, with the proved equivalence
-`SyncForm.okPrefix_iff`.
+**The amendment to part (b).** Points (i) and (ii) are superseded by a ruling of the user, recorded
+here; point (iii) stands. (i) *The discount factor of one step* and (ii) *the occupation mass.* In
+part (b) as first committed both were fields of `SyncForm`. Part (c) as committed took them out of
+the form and made them parameters of the domain, `IsSync G D r stage γ κ` and `InSyncDomain γ κ G
+D`, with a clause that fixed the discount weights and the occupation of a member (clause 6 of
+Section 6.2). The argument was that a factor which is a datum of a model does not fit (C4) under
+either reading of Section 2, way out (d), and that a form of LP under the time integral of decision
+2 could otherwise depend on occupation masses that (T1) does not let it read.
+
+*The user's ruling (3 December 2026):* "gamma_h is neither. it is purely a parameter that might or
+might not show up in power metrics. it has no meaning otherwise as we have no utility functions or
+rewards (except in assistance games, where there might be a discount factor that is part of the
+human's preference model). take it out of the domain." So γ_h is neither a datum of a model nor a
+parameter of the domain, and the same holds for γ_r and for the occupation mass of one step. What
+stands of (i): `SyncForm` has no rates. What is withdrawn: the parameters γ and κ of `IsSync` and
+`InSyncDomain`, and clause 6. The predicate is `IsSync G D r stage`; the discount weights and the
+occupation kernel of an event game form are data that the first domain does not constrain.
+`SyncForm.toGame` keeps `factor` and `mass` as arguments, because an event game form has these
+fields and the map must fill them: they are the time model that the interpretation gives the image,
+and they matter only for the embedding theorem of task 3.1. The concern of (ii) is about candidates
+under the time integral and not about the domain; it belongs to Phase B. The ruling names assistance
+games as the exception: there a discount factor may be part of the human's preference model, which
+is a matter of the assistance-game strand and not of this note.
+
+*Open after the ruling, for part (e), and not settled here.* On an event game form a formula of the
+framework reads the discount weights of the game form at a rate. In the first domain as a predicate
+these weights are now unconstrained. An axiom or a candidate with a discount parameter is then
+either written so that it does not read them (its factor is its own parameter, applied once per
+round), or stated for the images of the interpretation under a given time model. The type
+representation does not have this choice to make.
+
+(iii) *Laws without decidable equality.* `SyncForm.WF` and `SyncModel.WF` took an instance of
+decidable equality on the humans' actions, because a joint action was defined through a Boolean
+check. An axiom of part (e) quantifies over all models and would have had to carry the instance. A
+joint action is now defined by a proposition (`SyncForm.OkPrefix`, `SyncForm.JointAction`); the
+Boolean check `SyncForm.okPrefix`, which the interpretation evaluates, is kept, with the proved
+equivalence `SyncForm.okPrefix_iff`.
 
 **Existing declarations it builds on, and those considered.**
 
@@ -833,12 +859,13 @@ hold across games and any number of humans", AP:252).
   their sub-move of the same stage at once; a state in which the components are at different stages
   has no draw, so the stage maps are arguments); `syncProdStage` (the stage map of the product);
   `PowerData.prod` (humans paired in the listed order, pairs of goals, products of the weights, of
-  the goal-averaging measures and of the policies). Statements `IsSync.prod` (for two members of one
-  domain with the same number of humans, the product is a member of that domain) and
-  `IsSync.prod_nextWaypointAt` (independence at the level of the waypoint chain: at a pair of states
-  at which rounds start and under a product of legal profiles, γ(ω) times the kernel of the product
-  is the product of the two kernels; each kernel carries the factor of one step, and a step of the
-  product is discounted once).
+  the goal-averaging measures and of the policies). Statements `IsSync.prod` (for two members of the
+  domain with the same number of humans, the product is a member) and `IsSync.prod_nextWaypointAt`
+  (independence at the level of the waypoint chain, at a rate at which no charged draw of either
+  component is discounted: at a pair of states at which rounds start and under a product of legal
+  profiles, the kernel of the product is the product of the two kernels; without the hypothesis the
+  statement would depend on the discount weights of the product, which the domain does not
+  determine).
 - Not written for the predicate: adding a human and the delay. Each changes the game form by a whole
   round: new states for every stage of the round, and the event types of the movers, which a member
   of the domain does not name, as further witnesses. The product is the example on which the cost of
@@ -895,8 +922,10 @@ formalised in part (e) on value sequences, as (T5) to (T7) are printed.
   is not a matter of the first domain.
 - *The kind of a pair of movers is that of the first*. In a product of synchronous rounds only pairs
   of movers of the same kind own a charged draw; the kind of the other pairs is never read.
-- *The discount weights and the occupation of the product are those of the first component.* In a
-  product inside one domain both components have the same, and a step of the product is one step.
+- *The discount weights and the occupation of the product are those of the first component.* This
+  is an arbitrary choice: an event game form has these fields, and the domain does not constrain
+  them (the user's ruling of 3 December 2026; Section 6.3), so nothing says what those of a product
+  should be. The type representation has no such fields.
 
 **What the step leaves out.**
 
@@ -922,7 +951,7 @@ Differences from the specification: `SyncModel.addGoal_wf` and `SyncModel.delay_
 What the product costs in each representation, counted in the file without docstrings. As a type: 2
 definitions (`SyncModel.prod`, `prodPolicy`), 13 lines; 2 statements, 10 lines. As a predicate: 5
 definitions (`GameSig.prod`, `Profile.prod`, `syncProdStage`, `EventGameForm.syncProd`,
-`PowerData.prod`), 38 lines; 2 statements, 20 lines. `FinDist.prod` (2 lines) serves both. Adding a
+`PowerData.prod`), 38 lines; 2 statements, 22 lines. `FinDist.prod` (2 lines) serves both. Adding a
 goal: 12 lines and a proved statement as a type; 20 lines and a statement without proof as a
 predicate. Adding a human and the delay exist as a type only. These counts enter the comparison of
 question 13 after part (e).
@@ -931,7 +960,8 @@ Awkward spots, recorded in the header of the file for the note of Checkpoint 2: 
 changes a type (labels, states); the product on event game forms takes the stage maps as arguments
 and needs a stage value for the states in which the components are at different stages; the kind of
 a pair of movers that owns no move has to be chosen; the discount weights and the occupation of the
-product come from the first component; adding a goal to the data needs a new goal-averaging measure.
+product come from the first component, by an arbitrary choice; adding a goal to the data needs a new
+goal-averaging measure.
 
 **Found in this step, about part (b), and not changed here.** Section 6.2 says that the predicate
 `IsSync` does not repeat `EventGameForm.InstantSubmoves` and `EventGameForm.WaypointBeforeEnd`
@@ -942,3 +972,16 @@ clause; argued by hand, not shown in Lean). The image of a `SyncModel` does not 
 statements of this part hold with and without such members (checked by hand). To be settled as an
 amendment of part (b): add the clause `G.WaypointBeforeEnd` to `IsSync`, or correct the sentence and
 keep the wider domain.
+
+**Amended by the user's ruling on the discount factor (3 December 2026; Section 6.3).** The text of
+this section above the result describes the part as amended; the result paragraphs describe it as
+first committed, except for the counts, which are those of the amended file. `IsSync.addGoal` and
+`IsSync.prod` no longer carry a factor and a mass. `IsSync.prod_nextWaypointAt` was the equation
+"γ(ω) times the kernel of the product is the product of the two kernels" and is now stated for a
+rate at which neither component is discounted (two more hypotheses; 14 lines, was 12). That the
+discount weights and the occupation of the product are those of the first component was justified by
+"both components have the same"; it is now an arbitrary choice and is listed as an awkward spot of
+the predicate representation. The sentence of Section 6.2 about `InstantSubmoves` and
+`WaypointBeforeEnd` is corrected there: with clause 6 withdrawn, `IsSync` implies neither. Still
+open as an amendment of part (b): whether `IsSync` should ask `G.WaypointBeforeEnd`; until it is
+settled the wider domain stands.
