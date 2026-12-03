@@ -1259,6 +1259,13 @@ RP:1329–1331.
   Ψ-measure zero, so the assumption cannot hold. The note's example keeps it only because the
   unchanged component is discrete. Inference of the reporter, judged sound by the second reader.
 - *Default.* B4; in finite models the law "landing probability ≤ weight" is a separate predicate.
+- *Added (task 2.1 (a), 3 December 2026).* In a game form whose events consist of several sub-moves,
+  the predicate can be asked of the landing kernel of every waypoint move, for every action of its
+  owner (a law of the game form alone), or of the law of the next waypoint under a given profile
+  (the note's form, in which the other agents' actions are mixed by their policies). The first
+  implies the second for every legal profile, if the weight is not negative. Default: the first,
+  `LandingBound` of the trial file; whether a result of the note needs the second is examined in
+  task 3.2 (`notes/power-axiomatics.md`, Section 6.1).
 - *Matters for.* Stages 1 and 3. *Sources.* lit-traj-D8, -D9.
 
 ### The steerability note and its short paper

@@ -13,10 +13,11 @@ findings, and, last, the candidates.
 **Order of stages.** Nothing here starts before Stage 2 (plan Section 7.2). An earlier version of
 this section let step A1 start "in its own types", on Mathlib only; that is withdrawn (plan Section
 1.6). Steps A1 to A4 are parts (b) to (e) of the trial of plan task 2.1 (its part (a), the data, and
-its part (f), the shape tests, are not steps of this note): statements only, in `Trial/Power/`,
-reviewed by the user before Checkpoint 2. Steps A5 to A9 are Phase A of Stage 3: they prove the
-reviewed statements and do not reword them (plan rule 37). No formula is adopted as a metric before
-step A8. The paper is `main_text.tex` and `appendix.tex` of the private copy.
+its part (f), the shape tests, are not steps of this table; Section 6 holds the specification of
+each part): statements only, in `Trial/Power/`, reviewed by the user before Checkpoint 2. Steps A5
+to A9 are Phase A of Stage 3: they prove the reviewed statements and do not reword them (plan rule
+37). No formula is adopted as a metric before step A8. The paper is `main_text.tex` and
+`appendix.tex` of the private copy.
 
 **The first domain (S-ADT)** (plan decision 16). The paper's setting under its coverage condition:
 discrete time with steps of equal length; a state that everyone observes at each step (policies read
@@ -300,3 +301,123 @@ The order of G2 and G3 is open. **The general goal-set version** (IP over an arb
 Questions already raised (to become verdicts): whether REC forces every event to be a step (B4);
 inserting a zero-duration deterministic event under absolute weights; whether D-t agrees with N2 at
 unit step length; the exponent of w in D-a.
+
+## 6. Specifications of the parts of plan task 2.1 (plan rule 35)
+
+Each part is a step under the protocol of plan Section 8.7: its specification is written here before
+its first Lean file, and a paragraph "Result" is added when the step closes.
+
+### 6.1 Part (a): the data that the power metrics read (3 December 2026)
+
+Written before any Lean file of the part. The part needs no decision that the plan does not contain:
+the points on which the plan has a working default (questions B5 and C1) are taken with that
+default, and for the points it leaves open (question B4) the general form is taken, which commits to
+no answer.
+
+**What the step delivers.**
+
+1. One file, `Trial/Power/Data.lean`, in the Lake library `Trial`. It imports
+   `SafeAgents.Metrics.Goals` and nothing else. It contains data, laws on the data as named
+   predicates, and a few statements about them; it contains no metric and no formula of a metric
+   (plan decision 16). Scalars are generic: a law that needs an order asks for an ordered semiring,
+   and only the uniform distribution asks for a field.
+
+2. An instance of the data for the toy model of task 1.8, over ℚ, with its laws stated.
+
+3. A report in the file's header and in `HANDOVER.md`: what the core did not have, and every awkward
+   spot.
+
+**Existing declarations it builds on, unchanged** (all in the main library).
+
+- `Meaning X`: the meaning of a goal label, a reach goal (a set of states, attained at the first
+  waypoint in it) or a waypoint-sequence goal (a list of cells). These are the two kinds of goal of
+  plan task 2.1 (a).
+- `GoalSpec Γ X K`: the meaning map and the goal weight, a general function into K, on a label type
+  Γ that is fixed before the state type (plan L6).
+- `GoalPolicy S Γ K`: one profile per goal label, of which only the part of the human in question is
+  read; and `AimPolicy S X K`: one profile per target cell (question B5).
+- `Profile S K` with `Profile.Legal`; `EventGameForm` with `EventGameForm.WF`; the weighted lists
+  `FinDist` with `FinDist.ofFn`, `FinDist.IsProb`, `FinDist.Charges` and `FinDist.toFinsupp`.
+
+**New declarations.**
+
+| Declaration | Content | Existing declarations considered |
+|---|---|---|
+| `PowerData S Γ X K` | the data beside the game form, as one record: `humans`, the list of the players whose power is measured; `ai`, the AI players; `goals`, the list of goal labels 𝒢_h of each human; `spec`, the meaning map and the goal weights; `avg`, the goal-averaging measure of each human at each state; `stateWeight`, the weight w of each human on the states; `pol`, the goal-conditioned policies | none bundles them; part (b) needs "event game forms with their goal and policy data" as the models of a domain, so a record is needed. Its fields reuse `GoalSpec`, `GoalPolicy` and `FinDist` |
+| `PowerData.WF` | the laws on the data: no repetition in the lists; humans and AI players are movers of kind `player`, and no human is an AI player; goal weights and state weights are not negative; the goal-averaging measure is a probability that charges labels of 𝒢_h only; the goal-conditioned policies of listed labels are legal | `EventGameForm.WF` is the model for the form (a structure of named clauses); it says nothing about goals |
+| `PowerData.Flat` | the flat case: weight 1 for every listed label, the uniform goal-averaging measure on 𝒢_h, and state weight 1 | none |
+| `FinDist.uniformOn` | the weighted list that gives each entry of a list the weight 1/n, n the length of the list; with the statement that it is a probability on a non-empty list over an ordered field | `FinDist.ofFn`, on which it is built; the core has no uniform distribution |
+| `EventGameForm.LandingBound` | Assumption A of the trajectory-power note for a weight w on the states: at every charged draw of a waypoint move and for every action of its menu, the landing kernel gives no state more than its weight | the clauses of `EventGameForm.WF`, which have the same shape (laws on charged draws, L7) but no weight |
+| `PowerData.AvgReadsInfo` | the goal-averaging measure of a human reads the state only through that human's information map | none; it is the condition of L11 ("a state-dependent rule is a profile only if it depends on the state through the information map") for the average of goal-conditioned policies |
+| `GoalPolicy.aimVia` | the aiming map that a goal-conditioned policy induces when a map sends each target cell to a goal label | `AimPolicy`, whose documentation comment describes this map in words |
+
+**Statements** (proved where the proof is short; otherwise `sorry`, which `Trial/`
+allows).
+
+- `FinDist.uniformOn` is a probability on a non-empty list.
+- Under `EventGameForm.WF`, `LandingBound` holds for the weight 1 on every state. This is the flat
+  case, in which Assumption A says nothing.
+- The instance for the toy model satisfies `PowerData.WF`, `PowerData.Flat` and
+  `PowerData.AvgReadsInfo`.
+
+**Choices of representation, each with its reason.**
+
+- *One label type for all humans*, with a list of labels per human. The core has one action type for
+  all movers and a menu per label (L3); goal labels follow the same pattern. Humans whose labels
+  differ in kind use a sum type. The meaning and the weight then belong to the label, not to the
+  pair of human and label.
+- *Humans and AI players are data of this record*, because the core's kinds do not separate them
+  (L10). The list of humans is the list of players whose power is measured; whether it may contain
+  other non-AI players is question 9 of plan Section 10 and is not decided by the type.
+- *The state weight is indexed by the human.* The note calls the precision p₀ a feature of the
+  human, and w = Ψ/p₀; a weight common to all humans is the constant family. On which state
+  components Ψ and p₀ are defined (question B4, open) is not decided by a function on the states:
+  the weight of a target set is the sum of the weights of its states (plan Section 5.5).
+- *The goal-averaging measure is a function of the state*, as plan Section 5.5 says ("one per
+  state"). The average of the other humans' goal-conditioned policies is then a profile only under
+  `PowerData.AvgReadsInfo`; in the paper's setting, where every player observes the state, the
+  predicate holds for every family of measures.
+- *Assumption A is a law on the game form alone, at waypoint moves.* Plan Section 5.5 asks for a law
+  in the sense of L7, that is, a predicate on the game form over its charged draws. A target is
+  attained by a waypoint move only (`EventGameForm.hit`), so the bound is asked of the landing
+  kernels of waypoint moves; asked of every move, it would fail at a sub-move that records an action
+  with probability 1 unless the recorded state had weight at least 1.
+- *The aiming map and the policy model of the AI players are not fields.* By plan Section 5.6 the
+  aiming map is an argument of the count that can be instantiated from the goal-conditioned policy
+  (`GoalPolicy.aimVia`), and by decision 13 the policy model of the AI players is a parameter kept
+  apart from the profile that generates the path law. Both are arguments of the abstract objects of
+  part (c), of the existing types `AimPolicy S X K` and `Profile S K`; no new type is introduced for
+  either (principle 5).
+
+**A finding to record with the step** (it changes nothing in the file).
+
+`LandingBound` is stronger than the note's Assumption A in one respect. The note bounds the landing
+distributions of the human's actions at an event, in which the other agents' actions are already
+mixed by their policies; `LandingBound` bounds the landing kernel of every waypoint move for every
+action of its owner, whatever the earlier sub-moves of the event were. It implies the note's bound
+for every legal profile, if the weight is not negative, because a mixture of distributions that are
+bounded by w is bounded by w; and it does not depend on a policy model, which a law of the game form
+must not (decision 13 makes the policy model of the AI players a function of the metrics). The
+weaker form, a bound on the law of the next waypoint under a given profile, needs the kernel of the
+waypoint chain, which is part (b)'s; whether a result of the note needs the weaker form is a
+question for task 3.2, where the results that rest on Assumption A are stated. It is added to
+question E12.
+
+**What the step leaves out.**
+
+- Every metric and every ingredient of one: GAC, the hitting function q^ω, the count kernel, the
+  count (plan decision 16; they are test objects after the axioms of their level).
+- The models of a domain, that is, a game form together with a `PowerData`, and the first domain:
+  part (b).
+- The profile under which a human's capability is evaluated (the human's goal-conditioned policy,
+  the other humans' averaged policies, the AI players' policy model): a derived object, of parts (c)
+  and (f).
+- The meaning of a goal as a set of histories: added when a statement of parts (c) to (e) first
+  needs it.
+- The note's Assumptions B (consistent aiming) and C (unresolvability), and the stepwise hypothesis
+  of plan Section 5.6: hypotheses of results of task 3.2, not data.
+- The importance measure Ψ and the precision p₀ themselves: they belong to the measurable layer
+  (plan Section 5.5).
+- Joint goal-conditioned policies for profiles of goals (L11, open; question C1): the default, a
+  chance move that draws the profile of goals into the state, is a shape test of part (f).
+- Boolean checkers for the new predicates: with the library version of the data (task 2.18).
