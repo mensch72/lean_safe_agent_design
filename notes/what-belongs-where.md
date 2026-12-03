@@ -1,0 +1,378 @@
+# What belongs where: world model, model of the agents, metric, preferences
+
+Status: the record of a review made on 3 December 2026 at the user's request, with the questions it
+leaves open. It is not a decision and it changes nothing: no Lean file, no decision of the plan and
+no register entry is changed by it. The batch that applies it is listed in Section 8 and waits for
+the user's answers to the four questions of Section 7. Line numbers are those of commit `520b97e`;
+"plan n" is line n of `plan.md`.
+
+## 1. Why this review
+
+The user's rulings of 3 December 2026 that led to it, each in this note's words:
+
+1. **Discount weights** (3 December 2026). An event game form must not have a discount weight.
+2. **Discount factors** (3 December 2026). γ_h is neither a datum of a model nor a parameter of a
+   domain. It is purely a parameter that may or may not show up in power metrics, and it has no
+   meaning otherwise, since there are no utility functions and no rewards; the exception is
+   assistance games, where a discount factor may be part of the human's preference model. This
+   review reads the ruling as holding for γ_r and for the occupation mass κ of one step as well
+   (Section 7, readings).
+3. **Goal integration** (3 December 2026). There is no goal averaging. There is goal integration,
+   with a measure, and that measure is not a probability measure.
+4. **Behaviour primitives** (3 December 2026). Goal averaging is removed altogether. Two primitives
+   take its place. π_{−h}(g_h) is the joint behaviour policy of all non-robot agents except h,
+   conditioned on h's goal g_h; it will often not depend on g_h, but it may, for the analysis of
+   adversarial situations. π_H is a joint policy that is not conditioned on a goal. Whether either
+   coincides with some average over goals is irrelevant for the analysis.
+5. **Products** (3 December 2026). Products are taken only of models with the same time horizon; the
+   product is a partial operation (applied in the trial files, commits `b58b399` to `520b97e`).
+6. **"Instance"** (3 December 2026). A specific model is not called an instance.
+7. **The request** (3 December 2026). Go through the whole plan again and sort what belongs where:
+   discounting is a feature of a metric (of power, of utility or of another quantity) and has no
+   business in a world model. Where unsure, ask clear questions.
+
+**The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
+(plan 350–351), and design principle 9, the user's decision, says that the event game form carries
+no payoffs (plan 1088). Yet choice L4 lets a model store a discount weight for every discount rate
+(plan 2724–2727), the type of the game form has a parameter for the rates, and two of its fields
+hold a metric's numbers. The motive was computational, in this review's reading of L4: a generic
+field has no exponential, so E[e^(−ωτ)] cannot be computed from a stored duration, and the finite
+layer stored the result for each rate instead of the duration ("In the finite layer holding times
+enter only through the discount weights and the occupation kernels", plan 1230–1231). A convenience
+of the computation thus defined the world model. The same confusion produced a discount factor and
+an occupation mass as parameters of the first domain (part (c) of task 2.1; undone in commit
+`08953be`) and the goal-averaging measure as "explicit model data" (plan 694).
+
+## 2. The classes
+
+1. **World model**: the event game form. Who the movers are; what the states are; what each mover
+   can do and what it observes; what happens next; how long it takes; where a joint step ends; when
+   play ends. No payoffs, no discounting, no goals, no weights.
+2. **Model of the agents**, beside the world model. Who is an AI player; for each human the goal set
+   and the meaning of each goal; the behaviour that is given and not derived: π_h(g_h), π_{−h}(g_h)
+   and π_H. Open: whether the goal measure (question 1) and the precision p₀ (question 2) belong
+   here.
+3. **Arguments of a metric that no model stores.** The policy of the AI players under which power is
+   evaluated (decision 13); the aiming map; the list of the humans whose power a metric counts.
+4. **Parameters of a metric.** Discount factors or rates (γ_h, γ_r; ω_h, ω_r) and what is derived
+   from them (κ); the exponents ζ, ξ, η, ρ; the importance measure Ψ (this review's reading;
+   question 2); the values at terminal states; scale constants.
+5. **Parameters of a decision rule.** β_r; the tie rule.
+6. **Preference models** (assistance games only). Utility or reward, and the human's own discount
+   factor.
+
+A domain (decision 16) is then a set of pairs of a world model and a model of the agents. No number
+of class 4 belongs to a domain.
+
+## 3. The sorting
+
+| Item | Belongs to | Today | Change |
+|---|---|---|---|
+| Movers and their kinds, states, event types and owners, menus, information maps, the law of the next draw, the landing kernel | world model | as it should be | none |
+| How long a step takes | world model | not stored; in its place discount weights and occupation kernels per rate (`disc`, `occ`, type parameter `Rate`) | store the duration; remove the three (Section 4) |
+| Where an event (a joint step) ends: the waypoint flag | world model (this review's reading, Section 7) | field `wp`; the glossary defines a waypoint first by its role for goals (plan 483) | reword the entry: the flag marks the end of an event; that goals are attained only at waypoints (decision 1) is a rule about goals that reads it; question C6 (register ST-16) stays open |
+| Rank | world side: bookkeeping that certifies that play is finite | field `rank`; the glossary entry "Layered model" also uses it as the number of remaining steps (plan 794–796) | none; noted |
+| Terminal states; the terminal hazard | world model | as it should be; but "the count at the discount rate ω_h + λ_∂" adds a hazard to a rate (plan 2505, 4212) | restate as a statement about a metric's rule (Section 4) |
+| Who is an AI player; goal sets with their meanings; π_h(g_h), π_{−h}(g_h), π_H | model of the agents | one record `PowerData` in the trial, with a probability for averaging over goals | averaging out, the two primitives in; a name for the record that does not say "power" (Section 5) |
+| Whose power counts | argument or parameter of a metric: "a normative choice, made outside the formal model" (plan 407–408); "a normative input" (plan 4814–4815) | field `humans` of `PowerData` | the list becomes an argument of the metrics that aggregate over it |
+| The policy of the AI players under which power is evaluated; the aiming map | argument of a metric | as it should be (decision 13); of the aiming map the glossary says it "is neither a new primitive of the model nor only a derived object" (plan 606–607) | none; the class of the aiming map is to be said plainly |
+| γ_h, γ_r (ω_h, ω_r), κ; ζ, ξ, η, ρ | parameters of a metric | rates are "listed by the model" (plan 1456; `DECISIONS.md` 145, 153); γ and κ were parameters of the first domain until commit `08953be` | out of every model and every domain |
+| Values at terminal states (continuation values) | parameters of a metric | the code has them as an argument `cont` of each metric (`NAMES.md` 284); the text says "truncated models carry continuation values" (plan 4755–4756) and lists them under `Core/Fin` (plan 3114) | reword the text |
+| State weight w = Ψ/p₀ | open: question 2 (Section 7) | `PowerData.stateWeight`, per human; "Finite models store only the weight" (plan 1636; glossary, plan 685) | after the answer |
+| Goal measure: the weight of a goal in the integration over goals | open: question 1 (Section 7) | `GoalSpec.weight`, a general function into the scalars | after the answer |
+| β_r; the tie rule | parameters of a decision rule | as it should be (design principle 8) | none |
+| Utility, reward and the human's own discount factor | preference model (assistance games only) | task 2.4 has "the value as an expected discounted sum" (plan 3629; Section 5.7, plan 1906), which today takes its discount from the game form | the discount moves into the preference model |
+| Domain | a set of pairs (world model, model of the agents); no numbers | trial files and glossary entry are in line since commit `08953be` (plan 862–873) | the rest of the plan text follows; "the models carry no durations" (plan 872–873) is to be corrected (Section 4) |
+
+## 4. Time: the proposed design
+
+Proposed; to be applied in the batch unless the user objects.
+
+- The event game form records how long a step takes: a label hold(x; e, y) for each draw, in a type
+  of duration laws. That type is a type parameter of the game form, in the place of `Rate`. The
+  fields `disc` and `occ` and the parameter `Rate` go.
+- A metric that discounts takes a rule δ from duration labels to scalars. In discrete time a label
+  is a number n of time steps and δ(n) = γ^n. Over the real numbers δ(law) = E[e^(−ωτ)], which is
+  the per-event discount of the trajectory-power note (glossary entry "Discount rate", plan
+  498–503); the record of L4 already reads the stored weight as this conditional expectation
+  (`DECISIONS.md` 145–147). Where a metric integrates over time (LP under the time integral of
+  decision 2), a second rule gives the discounted length of a step; for one time step it is the κ =
+  (1 − γ_r)/ω_r of plan Section 5.6.
+- Why a rule and not a rate: a generic field has no exponential. The rule is a parameter of the
+  metric; its laws (values in [0, 1]; the value 1 at the label "no time") are hypotheses of the
+  statements that need them.
+- `InstantSubmoves` is stated on durations (the label "no time"), not through `disc = 1`
+  (`SafeAgents/Core/Fin.lean` 358–362).
+- The first domain: the first move of a round takes one time step, its sub-moves take none. The
+  sentences "the models carry no durations" (plan 872–873) and "carries no time data" (plan 3546)
+  are then to be corrected: a model of the first domain carries durations, and it carries no
+  discount factor.
+- `SyncForm.toGame` loses its arguments `factor` and `mass` (`Trial/Power/Sync.lean` 268, 423–431).
+- The product of two game forms no longer takes discount weights and an occupation "from the first
+  component", which the trial file calls an arbitrary choice (`Trial/Power/Operations.lean` 69–70,
+  472). Expected, and to be checked in the batch: in the first domain the durations of the two
+  components agree move by move, so nothing is left to choose.
+- The terminal hazard: "the count with the hazard is the count at the discount rate ω_h + λ_∂" (plan
+  2505, 4212; question C25) becomes a statement about a metric's rule, namely that the count with
+  the hazard is the count without it under a rule that also discounts for the hazard. In the present
+  design it cannot be stated at all, because `Rate` has no arithmetic.
+- The agreement of the finite layer with the measurable one (`Core/Agree`, plan 3117; task 7.2, plan
+  4199–4200) is stated through the law of the durations, not "via R^ω and O^ω".
+- Wording: "the undiscounted pre-event kernel" becomes "the pre-event kernel"; "discount rate 0" as
+  a condition of the bridge into GameTheory becomes "without discounting"; the landing kernel is no
+  longer called "rate-free".
+- Not affected: the definitions that already take no rate (`moveLaw`, `step`, `pathLaw`,
+  `pathLawFrom` in `SafeAgents/Core/Fin.lean`) and, by a search for the names only, `Core/Linear`,
+  `Core/Eval` and `Core/Dist`. Section 6.3 lists what is affected.
+
+## 5. Behaviour: the user's ruling, with this review's reading
+
+- The model of the agents has three behaviour primitives: π_h(g_h), the policy of h for its goal g_h
+  (kept; today `PowerData.pol`); π_{−h}(g_h); and π_H.
+- Where they enter, read off the equations of plan Section 3.3 (this review's reading). The
+  capability of h for g_h is evaluated under π_h(g_h), π_{−h}(g_h) and the policy of the AI players
+  (equation (1), where the paper writes π_{−h} and says "averaged"). Long-term power and the robot's
+  action value are evaluated under π_H and the policy of the AI players (equations (4) and (5),
+  where the paper writes π_ℋ).
+- Removed from the trial files: `avg`, `avg_prob`, `avg_goals`, `Flat.avg_uniform` and
+  `AvgReadsInfo` (`Trial/Power/Data.lean` 158, 185–187, 200–201, 208–209), with their uses
+  (`Trial/Power/Sync.lean` 351, 489; `Trial/Power/Operations.lean` 402–418, 508) and the remark that
+  "the humans average over their goals" (`Trial/Power/Objects.lean` 35).
+- With them the awkward spot "the goal-averaging measure is indexed by the state" disappears (header
+  of `Trial/Power/Data.lean`; L11, plan 2926–2930): a profile reads information states by its type.
+- The open point of L11 that encodes joint goal-conditioned policies "by a chance move that draws
+  the profile of goals into the state" lapses (plan 2923–2925; core-design question 8,
+  `DECISIONS.md` 462–463). Such a move needs a probability law over goals, which contradicts the
+  ruling on goal integration and the plan's own sentence that the robot "neither knows nor forms
+  beliefs about the humans' actual goals" (plan 319).
+- Superseded, to be reworded in the batch: in decision 6 "there is no separate behaviour map" and
+  "models without it use the goal average" (plan 2376–2378), with its amendment GO-3 (plan
+  2384–2390); the glossary entry "Goal weight and goal-averaging measure" (plan 690–696); Section
+  5.5 (plan 1591–1594, 1645–1657); part (ii) and the default of question C1 (`notes/questions.md`
+  375–397); tasks 2.1 (a), 3.5 and 3.1 (c) (plan 3524, 3849, 3866–3868); `NAMES.md` 90 and 290. The
+  term "goal-averaging" goes.
+- Depends on question 3: the hypothesis of the embedding theorem that the paper's joint human policy
+  is a product of per-human policies (plan 1691–1695, 2402).
+- Depends on question 1: where the goal measure lives. It is a measure and not a probability either
+  way.
+
+## 6. Findings
+
+### 6.1 Plan Sections 3.3, 5.1 to 5.10 and 7.3, read in full
+
+| Plan | Passage | What is in the wrong place |
+|---|---|---|
+| 930–932 | "The finite layer does not store κ. It stores what the metrics need of it": per discount rate, discount weights and an occupation kernel | a metric's numbers in the world model |
+| 983–984 | "holding times enter there only through discounting" | the duration is dropped from the finite world model |
+| 994 | well-formedness: "the discount weights lie in [0, 1]" | a law of the world model about a metric's numbers |
+| 1066–1068 | design principle 3: discounting lives inside the capabilities; "only R⁰ and the weights are stored" | the first half is right (a metric's matter); the second stores it in the model |
+| 1185–1196 | "Per-rate kernels": "it stores only R⁰ and the discount weights d^ω" | the kernels are derived objects of a metric and of the law of the durations; the storage is wrong |
+| 1198–1210 | "The undiscounted kernel": "A finite model therefore stores R⁰ and, for every rate ω in use, a discount weight" | as above |
+| 1212–1215 | "Rates in use"; "The core allows one rate per human" | rates belong to metrics, not to the core |
+| 1230–1232 | "In the finite layer holding times enter only through the discount weights and the occupation kernels" | as above |
+| 1245–1246 | terminal states "carry continuation values, one per metric and discount rate" | a metric's parameter described as carried by the model |
+| 1452–1457 | natural ρ ≥ 2: the discount weights at the rates jω_r, "listed by the model" | the model lists a metric's rates |
+| 1591–1594, 1645–1657 | the goal average and the goal-averaging measure, "explicit model data" | not a concept (Section 5) |
+| 1632–1640 | "Ψ and p₀ are normative inputs, like ζ"; "Finite models store only the weight"; against "the note calls p₀ a feature of the human" | the plan gives p₀ two classes; question 2 |
+| 1691–1695 | the embedding theorem under the hypothesis of a product of per-human policies | question 3 |
+| 1906 | assistance games: the value "is an expected discounted sum" | the discount is part of the preference model |
+| 3114 | `Core/Fin`: "continuation values" | a metric's parameter listed with the core |
+| 3117 | `Core/Agree`: "via R^ω and O^ω" | to be stated through the law of the durations |
+| 3118 | `Models/Instances` | the word |
+| 3136 | `Bridges/GameTheory`: "discount rate 0" | "without discounting" |
+
+Found right in these sections: the exponents and β_r are nowhere stored in a model; "the game form
+does not mention goals" (L6); annotations of a coarse model are stated per metric (plan Sections
+5.4, 5.8 and 5.9); Ψ, ζ and the other normative inputs are "labels from one common vocabulary" (plan
+Section 5.10).
+
+### 6.2 Glossary, decisions register, stages, requirements, Appendix A, registers, Lean core
+
+From a second, read-only pass by a helper; the locations were checked again at commit `520b97e`. "M"
+is class 4 of Section 2, "W" class 1.
+
+| No. | Location | Item | Finding |
+|---|---|---|---|
+| 1 | `SafeAgents/Core/Fin.lean` 94–102 | type parameter `Rate`, fields `disc`, `occ` of `EventGameForm` | M stored in W |
+| 2 | `SafeAgents/Core/Fin.lean` 257–260, 273, 1150 | laws `disc_unit`, `occ_nonneg` of `WF`; `wfB` needs an enumeration of `Rate`; `mapK` carries both fields | laws of W about M |
+| 3 | `SafeAgents/Core/Fin.lean` 358–362 | `InstantSubmoves`, defined through `disc = 1` | a property of W stated through M |
+| 4 | plan 2724–2731 (L4); `DECISIONS.md` 126–131 | the model stores a discount weight for every rate, and an occupation kernel per rate | M stored in W |
+| 5 | plan 2693 (L2); `DECISIONS.md` 84; `NAMES.md` 139, 258–259 | `Rate` as a type parameter of the game form | M in the type of W |
+| 6 | plan 504–512 (glossary) | "For every discount rate ω in use it stores a discount weight"; the occupation kernel | M stored in W |
+| 7 | plan 3384–3399 (task 1.2); 2810–2813 (L7); 5115–5125 (Appendix A) | the same fields and laws, repeated | M stored in W |
+| 8 | `DECISIONS.md` 143–153 | "the model must supply `disc` at every rate a metric uses"; "the model must then list these rates itself" | W lists the rates of M |
+| 9 | plan 3872 | "the core keeps one rate per human" | M in the core |
+| 10 | `SafeAgents/Examples/Toy.lean` 67, 81–84 | the toy model fixes a discount of 9/10 | M in an example of W |
+| 11 | `Trial/Power/Sync.lean` 268, 423–431; plan 3549–3550 | `toGame F factor mass`: the interpretation takes "the time model of its image" as two arguments | M as arguments of a construction of W |
+| 12 | plan 690–696; 2384–2390; `NAMES.md` 90, 290; `notes/questions.md` 375–397 | the goal-averaging measure, "explicit model data", a probability | not a concept; behaviour primitives instead |
+| 13 | `Trial/Power/Data.lean` 158, 185–187, 200–201, 208–209; `Sync.lean` 351, 489; `Operations.lean` 402–418, 508; `Objects.lean` 35 | `avg`, `avg_prob`, `avg_goals`, `Flat.avg_uniform`, `AvgReadsInfo` | to be removed |
+| 14 | plan 2795–2796 (L6); 2926–2930 (L11); 3524; 3849; 3866–3868 | the same concept in results and tasks | to be reworded |
+| 15 | plan 2376–2378 (decision 6) | "there is no separate behaviour map"; "models without it use the goal average" | the behaviour of the others is a primitive |
+| 16 | plan 679–689; 3525; `NAMES.md` 132; `Trial/Power/Data.lean` 162, 189, 203 | the state weight w = Ψ/p₀: "normative inputs", yet "Finite models store only w" | question 2 |
+| 17 | plan 4755–4756 (R11); 495–497; 3114 | continuation values "carried" by truncated models; listed under `Core/Fin` | M; the code already has them as an argument |
+| 18 | plan 3628–3629 (task 2.4) | the assistance-game value takes its discount from the game form | the discount belongs to the preference model |
+| 19 | plan 2923–2925 (L11); `DECISIONS.md` 462–463, also 215, 434 | joint goal-conditioned policies through a chance move that draws the goal profile into the state | needs a probability over goals (Section 5) |
+| 20 | plan 2613–2616, 879–882, 3179 (decision 17); `PowerData` | "the model-like data that metrics read", one record | the record mixes who is who, goals, behaviour and M |
+
+### 6.3 Lean definitions that take the rate through the game form
+
+- `SafeAgents/Core/Fin.lean`: `preAt` (129); `moveLawAt` (483), `stepAt` (495); `Staged.linear`
+  (1049), `linConst` (1080), `linKernel` (1084), `linValue` (1090); `mapK` (1150); with their
+  lemmas.
+- `SafeAgents/Metrics/Goals.lean`: `gacBelow` (65), `gac` (70), `gacKernel` (74), `gacStaged` (108),
+  `gacTable` (118); `gacMinOver` (140), `gacMaxOver` (145), `gacChoiceTable` (150); `seqKernel`
+  (260), `seqCap` (276), `capability` (322); with their lemmas on tables and on changes of scalars.
+- `SafeAgents/Bridges/Mathlib.lean`: `stepAtPMF` (172).
+- `SafeAgents/Examples/Toy.lean`: the game form (67–84) and every value computed from it.
+- `Trial/Power/`: `nextWaypointAt` (`Waypoints.lean` 32); `SyncForm.toGame` and what is stated about
+  it; `EventGameForm.syncProd`; `IsSync.prod_nextWaypointAt`, which commit `08953be` states at a
+  rate where neither component is discounted.
+
+### 6.4 Wording that presupposes discounting inside the world model
+
+- The landing kernel "does not depend on the discount rate (L4)" (plan 470–471); "rate-free"
+  (`NAMES.md` 69; plan 2729, 3389).
+- "The undiscounted pre-event kernel" for the plain kernel (plan 490, 494, 506, 516, 1200, 2725,
+  2810, 5120, and more; `DECISIONS.md` 126–139, 525–526).
+- The entry "Discount rate" stands in glossary Section 4.2, "States, events and time" (plan
+  498–503), not in Section 4.4, "Values and metrics".
+- "Discount rate 0" as a condition of the bridge into GameTheory (plan 849, 2444, 3057, 3136, 3668)
+  and for steerability (plan 4749; requirement R9, which also cites design principle 3).
+- `InstantSubmoves` as "a hypothesis of the theorems that compare discounting per move and per
+  event" (plan 2844–2845; `DECISIONS.md` 460–461).
+- The waypoint flag. The glossary gives both readings in one entry: "A state at which progress
+  towards goals is counted" and "saying whether it ends an event" (plan 483–485). How goals are
+  attained through the stored flag is decided in core-design question 5 (plan 2798–2800), in `hit`
+  (`SafeAgents/Metrics/Goals.lean` 55) and in question C25 ("the waypoint flag is data of each move,
+  so the core allows both", `notes/questions.md` 757–758).
+- No entry calls the waypoint flag, the rank or the terminal hazard a parameter of a metric.
+
+### 6.5 The word "instance" for a specific model or a class of models
+
+- `plan.md`: 137–138, 879, 2613, 3118, 3181, 3185, 4201, 4220 (`Models/Instances`; "special cases,
+  instances and views"; task 7.3). "The discrete instance" of the measurable layer: 3067, 3117,
+  4199. Requirement R3, "a finite, computable instance": 4722.
+- `HANDOVER.md` 142; `notes/README.md` 21; `notes/power-axiomatics.md` 333, 368, 435, 552;
+  `Trial/Power/Sync.lean` 514, 544, 546. In `notes/discrepancies.md`, `notes/gametheory.md` and
+  `notes/materials.md` the hits were counted, not read (10, 4 and 7 lines with the word in any
+  sense).
+- The other hits in the plan (42 lines in all) and those in `DECISIONS.md` mean an instance of the
+  recursion on the rank or of a Lean type class; they stay.
+
+### 6.6 Other contradictions
+
+- Durations. The glossary has "Holding time" as a term of the model (plan 453), while the entry
+  "Domain" says of the first domain "the models carry no durations" (plan 872–873). In the finite
+  layer time exists today only as `disc` and `occ`; once these go, the finite world model has no
+  time data at all unless the duration is stored (Section 4).
+- The aiming map. Its class is left open: "neither a new primitive of the model nor only a derived
+  object" (plan 606–607, 1707). In Section 2 it is an argument of a metric.
+- Whose power counts. "A normative choice, made outside the formal model" (plan 407–408), yet
+  `PowerData.humans` stores the list beside the form.
+- Continuation values. The text says the model carries them; the code has them as an argument of
+  each metric (row 17).
+
+### 6.7 Borderline
+
+- The actual goal or utility label as an optional component of the state (decision 6; requirement
+  R4; plan Sections 5.1 and 5.5). It puts a goal or a preference into the state of the world. It is
+  the user's decision, and a mental state is arguably part of the world; this review proposes no
+  change.
+- p₀. A fact about the human or a parameter of the metric (question 2); in either case it also gives
+  a law on the game form (Assumption A of the trajectory-power note; in the trial
+  `EventGameForm.LandingBound`).
+- The goal weight `GoalSpec.weight`. As the goal measure it belongs with the goals; the plan
+  identifies it, for a target set, with (Ψ(A)/p₀)^(1−ζ) (plan 1653), which contains parameters of a
+  metric (question 1).
+- Decision 13. A policy model of the AI players "that is a function of the power metrics": behaviour
+  that depends on a metric, by design.
+- Decision 2 and task 3.1 (d), κ = (1 − γ_r)/ω_r. These quantities of a metric read time between
+  events, which only the durations of the world model can supply (Section 4).
+- File placement. `Meaning`, `GoalSpec`, `GoalPolicy` and `AimPolicy` stand in
+  `SafeAgents/Metrics/Goals.lean` with metrics; task 2.18 already splits that file.
+
+### 6.8 What was read, and what was not
+
+- Read in full by the main session: plan Sections 3.3, 5.1 to 5.10 and 7.3; the fields of
+  `EventGameForm` and the record `PowerData` with its laws.
+- Read in full by the helper: plan Sections 4, 6, 9.6, 10 and Appendix A; in `DECISIONS.md` the
+  entries L2, L4, L6, the core-design questions and the constraint table; in `notes/questions.md`
+  the entries B4, C1, C25, E12 and the hits of a search.
+- By keyword only: plan Sections 1, 2, 3.1, 3.2, 5.11, 7.1, 7.2, 7.4, 8, 9.1 to 9.5 and 11;
+  `NAMES.md`; the rest of `DECISIONS.md`; the other notes; `Core/Linear`, `Core/Eval`, `Core/Dist`,
+  `Examples/Lumping` and `Trial/`. No proof was read.
+- Sources: of the trajectory-power note only the lines found by a search for its inputs (importance,
+  precision, waypoint, discount) were read again; the EMPO paper was not read again for this review.
+- The review is therefore a sorting of the data the plan names and a list of the passages found, not
+  a proof that no other passage is affected. The batch searches again.
+
+## 7. Open questions to the user
+
+Four questions, in plain words, each with the evidence on either side. The batch of Section 8 waits
+for the answers.
+
+1. **The goal measure.** Is the measure with which a metric integrates over a human's goals given
+   together with the goal set, as part of the description of the human, or is it chosen with the
+   metric?
+   - For "given with the goal set": the axioms vary the goal set (adding a goal, products), and a
+     measure must then be at hand on every goal set; `Models/` is to hold "the model-like data that
+     metrics read (goals, …)" (plan 880–881).
+   - For "chosen with the metric": in the trajectory-power note the weight of a target set A is
+     (Ψ(A)/p₀)^(1−ζ) (plan 1653), which contains the metric's exponent ζ and the importance measure;
+     in the EMPO paper it is plain counting (weight 1 for every goal; plan Section 3.3, equation
+     (2)); and the user has called the goal set itself a parameter that trajectory goals were
+     introduced to remove (question B4).
+2. **Ψ and p₀.** Is the importance measure Ψ (how much a region of states matters) the evaluator's
+   choice, and the precision p₀ (how precisely a human can aim) a fact about the human?
+   - The plan calls both normative: "Ψ and p₀ are normative inputs, like ζ" (plan 1632; glossary,
+     plan 679–681).
+   - The plan also reports that the note calls p₀ a feature of the human (plan 1640), and p₀ is a
+     bound on every landing distribution (Assumption A), which is a statement about the world.
+   - This review's reading: Ψ is a parameter of the metric; p₀ belongs to the model of the agents;
+     Assumption A is a law that links the world model to both.
+3. **Joint policies.** May the choices of the agents within one step be correlated, or is a joint
+   policy one independent policy per agent?
+   - The paper has a joint policy π_ℋ(s, g) on the humans' action profiles for goal profiles, while
+     its equations use per-human policies (plan 317–321).
+   - The plan's default so far is independence (question C1): independent hidden moves give product
+     distributions only, and a correlated choice needs a chance sub-move that draws a recommendation
+     for each mover (design principle 1, plan 1059–1062). In the event game form a profile gives one
+     policy per mover; in the first domain written as a type, a correlated joint policy would need a
+     different law of the next state.
+4. **"All non-robot agents".** Does this mean every player that is not an AI player, including
+   players whose power no metric counts?
+   - This review's reading: yes. Chance stays part of the world model (its law is fixed there), and
+     so does the ambiguity agent, which the power strand leaves aside until Stage 6 (question C23).
+
+**This review's readings, to be corrected if wrong.**
+
+- π_h(g_h) stays as a third behaviour primitive: equation (1) of the paper evaluates the capability
+  of h for g_h under it.
+- The waypoint flag is world-side: it marks where an event, a joint step, ends. That goals are
+  attained only at waypoints (decision 1) is a rule about goals that reads the flag.
+- The ruling on γ_h holds for γ_r and for the occupation mass κ of one step as well.
+- How long a step takes belongs to the world model (Section 4): the trajectory-power note derives
+  its per-event discount from the holding time, and the plan's pre-event kernel has the holding time
+  among the things it draws (plan Section 5.1).
+
+## 8. What the batch will touch
+
+One recorded batch under the step protocol of plan Section 8.7, after the answers; each item is
+committed and pushed by itself. Part (e) of task 2.1 waits for it, because its statements depend on
+the behaviour primitives and on where time lives.
+
+1. Specification: the design of Sections 4 and 5 with the user's answers, as a section of
+   `notes/power-axiomatics.md` or of this note, before any code.
+2. Plan and registers: Sections 4.2, 4.4, 4.5, 4.7, 5.1 to 5.6, decision 6 with GO-3, decision 11,
+   L2, L4, L6, L7, L11, tasks 1.2, 2.1, 2.4, 3.1, 3.5, 7.2 and 7.4, requirements R9 and R11, Section
+   7.3, Appendix A; `DECISIONS.md` (L2, L4, core-design questions 6 to 8); `NAMES.md`;
+   `notes/questions.md` (C1, C25); a new "What changed" entry of the plan.
+3. Core: `SafeAgents/Core/Fin.lean` (durations in place of `Rate`, `disc`, `occ`; the laws;
+   `InstantSubmoves`; the definitions of Section 6.3), then `SafeAgents/Metrics/Goals.lean`,
+   `SafeAgents/Bridges/Mathlib.lean` and `SafeAgents/Examples/Toy.lean`.
+4. Trial files: `Trial/Power/Data.lean` (the record without averaging and with the two primitives;
+   state weight and the list of humans after the answers), `Waypoints.lean`, `Sync.lean` (`toGame`
+   without `factor` and `mass`), `Objects.lean`, `Operations.lean`; the sections of
+   `notes/power-axiomatics.md` that specify them.
+5. The word "instance": `Models/Instances` gets a name for what it holds (flows; diffusions later),
+   and the prose says "model", "class of models" or "example" (Section 6.5).
