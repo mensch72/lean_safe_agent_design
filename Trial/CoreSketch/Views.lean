@@ -195,13 +195,15 @@ def treeView [Field K] [DecidableEq K] [DecidableEq X] (opened : S.M → Bool) (
 
 /-- **Well-formedness of the view** (statement, not proved).  Hypotheses: the game form is
 well-formed, the profile is legal, and no absent-mindedness of the opened players holds from the
-start state.  Perfect recall is not needed. -/
-def TreeViewWF [Field K] [LinearOrder K] [DecidableEq X] (opened : S.M → Bool) (π : Profile S K)
+start state.  Perfect recall is not needed.  The order must fit the field operations
+(`IsStrictOrderedRing`): with an arbitrary `LinearOrder` on `ℚ` the statement is false (Stage 0
+check: an order that swaps `2` and `-1`). -/
+def TreeViewWF [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq X] (opened : S.M → Bool) (π : Profile S K)
     (x₀ : X) : Prop :=
   G.WF → π.Legal → G.NoAbsentMindedness opened x₀ → (G.treeView opened π x₀).wfB = true
 
 /-- **Every leaf of the view is a history** from the start state (statement, not proved). -/
-def TreeViewLeaves [Field K] [LinearOrder K] [DecidableEq X] (opened : S.M → Bool)
+def TreeViewLeaves [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq X] (opened : S.M → Bool)
     (π : Profile S K) (x₀ : X) : Prop :=
   G.WF → π.Legal → ∀ h ∈ (G.treeView opened π x₀).leaves, G.IsHistory x₀ h
 
@@ -213,8 +215,10 @@ Further statements of the view, to be written against the real library (comments
   the occurring labels: `σ ↦ fun e b => pure (menu e b)[σ ⟨(e, b), _⟩]`.
 * `Responsibility.Res (treeView …)` chooses per node, that is per history.  A resolution of the
   core is a pure policy of the ambiguity agent on its information states, that is per state (C7).
-  Under `G.TreeShaped x₀` the two coincide; in general the per-state resolutions are a subset, so
-  minima over `Res` are below and maxima above the per-state ones.
+  In general the per-state resolutions are a subset, so minima over `Res` are below and maxima
+  above the per-state ones.  `G.TreeShaped x₀` is not enough for equality when resolutions read
+  information states (Stage 0 check: a tree-shaped form where every per-state resolution gives
+  1/2 and the per-history minimum 0); the condition for equality is open (plan question B6).
 * likelihood: for `ε : List (Move S X) → Prop` decidable,
   `Responsibility.like ag Grp ε σ τ (treeView …) r
      = ((G.pathLawFrom π' x₀).filter ε).mass`

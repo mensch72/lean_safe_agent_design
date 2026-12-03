@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-Last update: 3 December 2026, during Stage 0.
+Last update: 3 December 2026, at the end of Stage 0 (before Checkpoint 0).
 
 ## 1. What this project is
 
@@ -22,8 +22,10 @@ decisions is Section 6 of the plan and, from Checkpoint 0 on, `DECISIONS.md`.
 | `elazarg/GameTheory` | public | external game-theory library (Lean `v4.36.0`), to stay compatible with | read (anonymous clone) |
 | `mensch72/chatlog` | — | passive chat log, written by a hook; ignore it | none |
 
-Working branch of this repository: `claude/sweet-gates-o2r9qv`. A new session may be assigned
-another branch name; then start that branch from this one.
+Working branch of this repository: `ccr-bf0cd22b-nf1891` (since 3 December 2026; it continues
+`claude/sweet-gates-o2r9qv`). In the private repository the session branch of the same name holds
+the Stage 0 material; its `main` was the storage branch before. A new session may be assigned
+another branch name; then start that branch from the latest one.
 
 ## 3. Setting up a fresh container
 
@@ -66,91 +68,52 @@ The paths are listed in `.gitignore`; never commit them here.
   document, notes, drafts) must be made to fit together consistently; that is part of this project.
 - Proposed amendment of the EMPO scales ("probably"): a factor 1/ζ in front of I_h(s), 1/ξ in
   front of P(s), and 1/(ηρ) in front of L(s_t).
-- Working mode: do most work in subagents so that the main session stays responsive; push often;
-  maintain this file.
+- Working mode (revised 3 December 2026, for cost): main session on a mid-priced model at high
+  effort; no multi-agent workflows by default; single agents for well-scoped tasks (one per task,
+  not panels), cheaper models for reading, merging and consistency checks; workflows only where
+  the user asks or an independent check pays. Push often; maintain this file.
 
 ## 5. State of the work
 
-Stage 0 (set-up and representation choices; plan Section 7.4) is in progress.
-Last update of this section: 3 December 2026, 02:55 UTC.
+Stage 0 (set-up and representation choices; plan Section 7.4) is finished up to Checkpoint 0.
 
-Done:
+Done (public repository):
 
-- Repository initialised; `plan.md`; `LICENSE`; `literature/` sorted, with public items pushed
-  here and unpublished ones in the private repository.
-- Lean project skeleton: `lean-toolchain` (`v4.36.0`), `lakefile.toml` (Mathlib `v4.36.0`),
-  `SafeAgents.lean`, `SafeAgents/Basic.lean` (placeholder), a `Trial` library outside the default
-  build. `lake build` and single-file checks work.
-- Tooling: `scripts/check.sh` (single-file check), `scripts/audit.sh` (no `sorry` or added axioms
-  in the main build), `tools/browser/` (declaration dump and static browser page),
-  `scripts/check_cites.py` (citations of Lean declarations in documents; has a self-test).
-- Versions: GameTheory is on Lean `v4.36.0` / Mathlib `v4.36.0`, the current stable release;
-  `responsibility_theory` is on `v4.35.0-rc3`.
-- Trial upgrade (in a scratch copy; the real repository was not touched): all 342 modules of
-  `responsibility_theory` build with Lean and Mathlib `v4.36.0` with no change to the library.
-  Some of its modules need up to 13 GB of memory and must be built alone.
-- Lean's module system (tested): a file with a `module` header cannot import an ordinary file; an
-  ordinary file can import both. `responsibility_theory` consists of ordinary files, so framework
-  files that import it must be ordinary files.
-- Sixteen reports on GameTheory, `responsibility_theory` and all background materials, each
-  checked by a second agent against the sources (private repository, `stage0/reports/`), and the
-  draft notes on the two libraries (`stage0/drafts/`).
+- `plan.md` Version 2: corrected from the register of discrepancies, the rulings of the project
+  lead and the round-2 core design. Markers in the text: "(default; question …)", "Proposed
+  amendment (Checkpoint 0, awaiting approval; …)", "Open (…)". Section 1.5 explains them.
+- `DECISIONS.md`: the long form of the representation choices L1 to L7 and L10 to L16.
+- `NAMES.md`: terms, symbols and the map from literature names to Lean names.
+- `Trial/CoreSketch/`: the compiled core sketch (nine files, about 3,170 lines, 1,108
+  declarations, Lean and Mathlib `v4.36.0`). `lake build Trial.CoreSketch.Toy`.
+- Tooling: `scripts/check.sh`, `scripts/audit.sh` (textual), `lake build Audit` (semantic axiom
+  audit of `SafeAgents` and of the sketch), `scripts/check_sources.py` (import rules,
+  reachability), `scripts/check_cites.py`, `tools/browser/`.
+- `CHECKPOINT-0.md`: the checkpoint note with the questions for the user.
 
-Also done since (3 December, 02:55 UTC):
+Done (private repository, `lean_safe_agent_design/stage0/`): the sixteen verified reports, the
+draft notes, the design competition (proposals, judges, round 1, carrier experiments, round 2,
+independent checks `design/judge3/FINAL-CHECK.md` and `design/final/FINAL-CHECK.md`), the plan
+revision (`planrev/`: ten parts, change logs, rulings R1 to R12), all agent transcripts and task
+outputs (`agent-logs/`, inventory in `agent-logs/INVENTORY.md`).
 
-- The merge of the sixteen reports: a register of 122 discrepancies between the plan and the
-  sources, a draft of `NAMES.md`, a note on the proposed normalisation of the EMPO scales, a
-  classified list of 83 questions for the user (four of class A, needed at Checkpoint 0), and the
-  overview note. They are in `notes/` locally and in the private repository; the public repository
-  has only `notes/README.md` until the user decides what may be published.
-- A dependency probe: GameTheory at its tag `v4.36.0` and a copy of the responsibility library
-  as dependencies of a scratch project (results in the notes on the two libraries).
-- Build settings: `autoImplicit = false`; `allowNonModules = true`; `scripts/check.sh` passes the
-  lakefile's options, because `lake env lean` does not read them.
-- The design competition, round 1: three compiled proposals, three judges, a first final design
-  (weighted lists as the carrier of finite distributions) and an independent check without
-  blocking findings. The first final design was written without the judges' written findings.
+The notes (`notes/*.md` except the README) stay out of the public repository until the user has
+answered question A4; they are in the private repository under `lean_safe_agent_design/notes/`.
 
-Running at the time of writing:
-
-- Design, round 2 (`stage0/design/`): a compiled experiment on the carrier of finite
-  distributions (three variants, one test set), then a revised final design that takes in the
-  judges' findings, then an independent check. Output: `stage0/design/final/DESIGN.md` and
-  `Design/*.lean`.
-- The revision of `plan.md` from the register, part by part (`stage0/planrev/`: ten part files,
-  one change log each). Seven parts are being revised; the three that depend on the final design
-  (Sections 5.1 to 5.4, Section 6, Section 11 with Appendix A) follow after round 2. Policy: clear
-  corrections are made; a decision marked "decided" is never changed, a line "Proposed amendment
-  (Checkpoint 0, awaiting approval)" is added instead; points only the user can decide get a line
-  "Open (question …)".
-
-Next:
-
-- Review the final design; put the compiled sketch into `Trial/CoreSketch/`; write `DECISIONS.md`
-  (Section 6 of the revised plan with the full reasons of the design document) and `NAMES.md`.
-- Revise the remaining three parts of the plan; merge the ten parts; check the merged plan
-  (cross-references, coverage of the register, nothing unsuited to a public file).
-- `checkpoints/CHECKPOINT-0.md`; ask the user for approval with the questions of class A (and B);
-  open a pull request.
-
-Open issues to raise at Checkpoint 0 (questions A1 to A4 of `notes/questions.md`):
-
-- A1: how the framework obtains the responsibility library (it is not public; this repository
-  is), and from when.
-- A2: decision 8 read as "bridge theorems to GameTheory in a separate library".
-- A3: the version plan (Lean and Mathlib `v4.36.0` throughout; no change in the responsibility
-  library now).
-- A4: what may stand in public files, and whether the public history is to be cleaned.
+Next: the user's answers at Checkpoint 0 (`CHECKPOINT-0.md`). Then Stage 1 (plan Section 7.4):
+move the sketch into `SafeAgents/Core/` in the order of Section 7.3.
 
 ## 6. Where intermediate results are
 
-- Scratch folder of the current session (lost when the container is reclaimed):
-  `/home/user/stage0/` with `reports/` (one verified report per source), `drafts/` (draft notes),
-  `design-brief.md`, `design/` (the design competition), `rt36/` (scratch copy of the
-  responsibility library for the upgrade trial).
-- Copies of the reports, the drafts, the design brief and the scripts of the agent workflows are
-  pushed to the private repository under `lean_safe_agent_design/stage0/`. A new session can
-  re-run a workflow from its script there (`workflow-scripts/`).
+Everything is pushed. A fresh container restores the working state with:
+
+```bash
+ln -s "$PWD/../-claude-sandbox/lean_safe_agent_design/stage0" /home/user/stage0
+cp -r ../-claude-sandbox/lean_safe_agent_design/literature-unpublished/. literature/
+cp ../-claude-sandbox/lean_safe_agent_design/notes/*.md notes/
+```
+
+The agents' prompts and paths refer to `/home/user/stage0/`, hence the link.
 
 ## 7. Rules that are easy to forget
 

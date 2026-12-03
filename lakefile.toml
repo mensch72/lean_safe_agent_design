@@ -15,7 +15,7 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.36.0"
 
-# The framework's files are ordinary Lean files, not `module` files (see DECISIONS.md, L8):
+# The framework's files are ordinary Lean files, not `module` files (plan Section 6.2, L17):
 # `allowNonModules` silences Lake's notice that Mathlib is designed for the module system.
 [[lean_lib]]
 name = "SafeAgents"

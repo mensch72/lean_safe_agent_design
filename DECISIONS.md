@@ -189,14 +189,15 @@ joint goal-conditioned policies that a correlating chance move cannot encode.
 ### L7. Laws as predicates on the data, with checkers
 
 Decision. No law is in a type. Laws of a model are stated on its data with the proposition
-`FinDist.Charges d a` ("`a` is listed with a non-zero weight"), which needs no decidable
-equality; `EventGame.WF` has eight clauses (part (ii)), each about charged draws only. Every law
-has a Boolean checker with an agreement lemma: `wfB_iff`, `legalB_iff`, `isProbB_iff`,
-`rankDecreasingB_iff`, `noAbsentMindednessB_iff`, and `mem_histories` for the list of histories.
-Outside `WF`, by name: `NoAbsentMindedness who x₀`, `PerfectRecall`, `TreeShaped`,
-`InstantSubmoves`, `WaypointBeforeEnd`, `Profile.Legal`. `NoAbsentMindedness` is restricted to
-the labels that become decision nodes of the view: moves of the players in `who` with at least
-two actions; nothing is asked of chance, the ambiguity agent, forced moves or closed players.
+`FinDist.Charges d a` ("`a` is listed with a non-zero weight"), which needs no decidable equality;
+`EventGame.WF` has eight clauses (plan Appendix A), each about charged draws only. The laws of `WF`
+and of profiles have Boolean checkers with agreement lemmas (finding 7 of Section 3a): `wfB_iff`,
+`legalB_iff`, `isProbB_iff`, `rankDecreasingB_iff`, `noAbsentMindednessB_iff`, and `mem_histories`
+for the list of histories. Outside `WF`, by name: `NoAbsentMindedness who x₀`, `PerfectRecall`,
+`TreeShaped`, `InstantSubmoves`, `WaypointBeforeEnd`, `Profile.Legal`. `NoAbsentMindedness` is
+restricted to the labels that become decision nodes of the view: moves of the players in `who` with
+at least two actions; nothing is asked of chance, the ambiguity agent, forced moves or closed
+players.
 
 Reasons. F8, C3, C9. `DecidableEq K` is needed by checkers and evaluators only, and comes from
 the order where a lemma has one.
@@ -295,7 +296,7 @@ then the sum must be over a `Finset` and `Enum` is the wrong tool.
 
 ### L14. Histories and the path law
 
-Decision. A history is a `List (Move S X)`. `pathLaw π n x` is a weighted list of complete
+Decision. A history is a `List (Move S X)`. `pathLaw π n x` is a weighted list of
 histories; its denotation is a probability measure for a well-formed form and a legal profile
 (`pathLaw_isProb`, `pathLawFrom_isProb`). `prefixMass` is the mass of the histories that extend
 a prefix (the reach probability of a node, C27); `pathWeight` is the product of the weights of
@@ -410,7 +411,10 @@ them at Checkpoint 0 or lets the default stand.
    not list a draw of weight zero at a terminal state? Default: yes.
 3. Ambiguity. The framework resolves ambiguity per information state, the responsibility
    library per node. Which is the reference when they differ? Default: per information state
-   in the core; the view states exact agreement under `TreeShaped x₀` and bounds otherwise.
+   in the core; the view states bounds (minima over resolutions per node are below, maxima
+   above). Correction after the independent check of Stage 0: `TreeShaped x₀` is not enough for
+   exact agreement when resolutions read information states (a compiled tree-shaped example where
+   every per-state resolution gives 1/2 and the per-node minimum 0); the condition is open.
 4. Absent-mindedness. Is it judged on the label `(e, b)`, and only for opened players at moves
    with at least two actions? Default: yes.
 5. Goal attainment. Does landing in the goal after a sub-move count as a hit? Default: no; only
@@ -421,6 +425,34 @@ them at Checkpoint 0 or lets the default stand.
    the theorems that compare discounting per move and per event.
 8. Goal profiles. Are joint goal-conditioned policies (C21) to be encoded by a chance move that
    draws the goal profile into the state? Default: yes; test in Stage 2.
+
+## 3a. Findings of the independent check (Stage 0)
+
+An independent check of the design and the compiled sketch found no blocking problem. The six
+theorems Stage 1 relies on most (`linSolve_eq` with `linSolve_unique`, `elimination`,
+`tableValue_eq`, `Staged.linear_local`, `pathLaw_isProb`, `wfB_iff`) hold with the hypotheses
+stated. Non-blocking findings, with their handling:
+
+1. `TreeViewWF` and `TreeViewLeaves` asked only `[Field K] [LinearOrder K]`; with an order that
+   does not fit the field operations the first is false (compiled counterexample on ℚ). Fixed in
+   the sketch: both ask `[IsStrictOrderedRing K]`.
+2. `TreeShaped` also counts terminal states, and it does not give exact agreement of resolutions
+   per state and per node (see question 3 above). Corrected in question 3 and in the sketch's
+   comment; the condition for exact agreement is open (Stage 4).
+3. No lemma says that `pathLawFrom` lists exactly the complete histories; `pathLaw_isProb` holds at
+   every fuel and uses four of the eight clauses of `WF`. Stage 1.
+4. The table check certifies the rank law only on the listed states; theorems about reference
+   values need it on all states, and no lemma gives the defining equation on a closed list.
+   Stage 1.
+5. `seqCap` has only its table agreement lemma; its rank law (about 20 lines, compiled in the
+   check) and transfer lemmas for `seqCap`, `gacMinOver` and `gacMaxOver` are missing. Stage 1.
+6. C13 is partly met: `Bridges.lean` has constructions, no theorems about `PMF`. Stage 1, task
+   1.11.
+7. Not every law has a checker: `PerfectRecall`, `TreeShaped`, `InstantSubmoves` and
+   `WaypointBeforeEnd` have none. Stage 1, where a model needs them.
+8. Wording: `prefixMass` and `pathWeight` need `DecidableEq X`; list inductions are not confined
+   to `Dist.lean`; the table lookup is quadratic in the number of listed states in the worst case;
+   the 2.36 s of the ladder exclude its 0.99 s check.
 
 ## 4. Constraint identifiers
 

@@ -2519,9 +2519,10 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   is built into a type. The laws of a model are stated on its data with the proposition
   `FinDist.Charges d a` ("`a` is listed with a non-zero weight"), which needs no decidable equality,
   and every clause about a transition concerns charged draws only. The propositions are the
-  reference, and each law has a Boolean checker with an agreement lemma (rule 2 of Section 8.1):
-  `wfB_iff`, `legalB_iff`, `isProbB_iff`, `rankDecreasingB_iff`, `noAbsentMindednessB_iff`, and
-  `mem_histories` for the list of histories. Well-formedness of a finite event game form is one
+  reference, and the laws of `WF` and of profiles have Boolean checkers with agreement lemmas
+  (rule 2 of Section 8.1): `wfB_iff`, `legalB_iff`, `isProbB_iff`, `rankDecreasingB_iff`,
+  `noAbsentMindednessB_iff`, and `mem_histories` for the list of histories; `PerfectRecall`,
+  `TreeShaped`, `InstantSubmoves` and `WaypointBeforeEnd` have none yet (Stage 1, where needed). Well-formedness of a finite event game form is one
   predicate, `EventGame.WF`, with eight clauses: non-negative pre-event weights; total mass one of
   the undiscounted pre-event kernel at every state that is not terminal (normalisation is required
   there only); discount weights in [0, 1]; non-negative occupation weights; non-empty menus without
@@ -2611,8 +2612,9 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   responsibility strand needs exactly (task 2.3).
   Open (core-design question 3; question B6): the core resolves ambiguity per information state, the
   responsibility library per node; which is the reference where they differ? Default: per
-  information state in the core; the view states exact agreement under `TreeShaped x₀` and bounds
-  otherwise.
+  information state in the core; the view states bounds (minima over resolutions per node are below,
+  maxima above). Being tree-shaped is not enough for exact agreement (Stage 0 check); the condition
+  for it is open (Stage 4).
 - **L11. Policies and profiles** (fixed in Stage 0; tested by the trial definitions of Stage 2). A
   policy profile gives, for every label, a weighted list of actions:
   `Profile S K := S.E → S.B → FinDist K S.A`, read at the label `(e, b)` (default; question D3). The
@@ -2668,8 +2670,9 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
 - **L14. Histories and the path law** (fixed in Stage 0; tested by the trial definitions of
   Stage 2). A history is a list of moves, `List (Move S X)`, and a move records its source state,
   event type, pre-event state, action and landing state (fields `src`, `e`, `y`, `a`, `dst`). The
-  path law `pathLaw` (from a start state: `pathLawFrom`) is a weighted list of complete histories;
-  it stops at terminal states, and its denotation is a probability for a well-formed model and a
+  path law `pathLaw` (from a start state: `pathLawFrom`) is a weighted list of histories; with
+  enough fuel they end at terminal states (a lemma that it lists exactly the complete histories is
+  open, Stage 1), and its denotation is a probability for a well-formed model and a
   legal profile (`pathLaw_isProb`, `pathLawFrom_isProb`). The reach probability of a node of the
   extensive-form view is `prefixMass`, the mass of the histories that extend a prefix; `pathWeight`
   is the product of the weights of the moves. *Reason.* Goals and contributions refer to actions
