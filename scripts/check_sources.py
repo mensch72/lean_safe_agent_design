@@ -1,26 +1,61 @@
 #!/usr/bin/env python3
 """Source checks of task 0.6 (plan Section 7.4, Stage 0).
 
-1. No file under SafeAgents/ imports `Trial.` or `wip.`.
+1. Neither the root file SafeAgents.lean nor any file under SafeAgents/ imports `Trial.` or `wip.`.
 2. Every file under SafeAgents/ is reachable from the root file SafeAgents.lean
    (a file that is not reachable is never built).
 3. No file under SafeAgents/Core/ imports GameTheory or the responsibility library
    (import rule of plan Section 7.3).
 Exit code 1 if a check fails.
 """
-import re, sys
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-IMPORT = re.compile(r'^\s*(?:public\s+)?import\s+(.+)$')
+
+
+def strip_comments(text):
+    """Remove Lean comments: `--` to the end of the line, and nested `/- ... -/` blocks."""
+    out, i, depth, n = [], 0, 0, len(text)
+    while i < n:
+        if text.startswith('/-', i):
+            depth += 1
+            i += 2
+        elif depth and text.startswith('-/', i):
+            depth -= 1
+            i += 2
+        elif depth:
+            out.append('\n' if text[i] == '\n' else ' ')
+            i += 1
+        elif text.startswith('--', i):
+            j = text.find('\n', i)
+            i = n if j < 0 else j
+        else:
+            out.append(text[i])
+            i += 1
+    return ''.join(out)
 
 
 def imports(path):
-    out = []
-    for line in path.read_text(encoding='utf-8').splitlines():
-        m = IMPORT.match(line)
-        if m:
-            out += m.group(1).split()
+    """The modules named in the file's header: the `import` commands before the first other
+    command, comments excluded (Lean accepts imports only there)."""
+    toks = strip_comments(path.read_text(encoding='utf-8')).split()
+    out, i = [], 0
+    if toks[:1] == ['module']:
+        i = 1
+    while i < len(toks):
+        if toks[i] == 'public' and i + 1 < len(toks) and toks[i + 1] == 'import':
+            i += 1
+        if toks[i] == 'meta' and i + 1 < len(toks) and toks[i + 1] == 'import':
+            i += 1
+        if toks[i] != 'import':
+            break
+        i += 1
+        if i < len(toks) and toks[i] == 'all':
+            i += 1
+        if i < len(toks):
+            out.append(toks[i])
+        i += 1
     return out
 
 
@@ -31,7 +66,7 @@ def module_of(path):
 def main():
     files = sorted((ROOT / 'SafeAgents').rglob('*.lean'))
     errors = []
-    for f in files:
+    for f in [ROOT / 'SafeAgents.lean'] + files:
         for imp in imports(f):
             if imp.startswith(('Trial.', 'wip.')) or imp in ('Trial', 'wip'):
                 errors.append(f'{f.relative_to(ROOT)}: imports {imp}')
