@@ -1,6 +1,6 @@
 # The goal-revelation paper and its Lean development: what to take over (proposal)
 
-Status: a proposal for the user's decision (3 December 2026). Source: Ruiz-Serra, Gavenčiak and
+Status: a proposal; the version question is decided (option (ii), 3 December 2026), the rest awaits the user. Source: Ruiz-Serra, Gavenčiak and
 Heitzig, "Goal Revelation as a Bridge Between Information-Theoretic Empowerment and
 Capability-Based Human Power" (arXiv:2611.07247; the draft of version 2, dated 23 November 2026,
 is in private storage), and the repository `RuizSerra/revealing-goals` (MIT licence; Lean 4.35.0,
@@ -70,10 +70,12 @@ all over ℝ.
   `Game.capability` and IP equals their `indPower`; their chain then applies to the project's IP.
   Their `empow` gets the name `KlyubinEmpowerment` there, the only place where a channel-capacity
   quantity is defined or used (plan Section 2.4, amended).
-- **Versions.** Their pins are Lean and Mathlib v4.35.0, ours v4.36.0. Options: (i) the authors
-  move to v4.36.0 (or both to a common later release); (ii) a copy of their `lean/RevealingGoals`
-  in this repository as a Lake library, as was done for `Responsibility`, with the smallest
-  changes needed for v4.36.0, recorded. Default: (i), since the paper's audit refers to its own
-  repository; (ii) only if (i) does not happen.
+- **Versions: decided, option (ii)** (the user, 3 December 2026): a copy of their
+  `lean/RevealingGoals` (branch `lean-v2`, commit 56efe0f) in this repository as the Lake library
+  `RevealingGoals`, outside the default build, with their licence and attribution, and with the
+  smallest changes needed for v4.36.0, recorded. Reason given: the copy can later be adapted, for
+  example by renaming (`empow` to `KlyubinEmpowerment`) or by rebasing parts on the core. Every
+  change is recorded in the copy's README, so that the relation to their audited version stays
+  traceable.
 - **When.** After the axioms of the IP level are stated (step A4) and the IP form is selected
   (Phase B of the IP level), together with task 3.8 (h). Not before Checkpoint 3.

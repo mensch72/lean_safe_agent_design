@@ -2947,7 +2947,8 @@ module table.
 | `Metrics/` | Metrics of strands without a library of their own (expected free energy, Stage 9) | the core; views |
 | `Rules/` | Power-law policy; constrained assistance-game policy; aspiration propagation; softmax of expected free energy | `Power/Metrics`, `CIRL/Metrics`, `Metrics/`, `Core/Sets` |
 | `Bridges/Mathlib` | Bridges of finite distributions into Mathlib's `Convexity.StdSimplex` and, for real scalars, into `PMF` (task 1.11); part of the main library, outside `Core/` | `Core/Dist`, Mathlib |
-| `Bridges/RevealingGoals` | Proposed (task 3.10): bridge theorems into the goal-revelation paper's Lean development (its `Game`, capability, individual power, `KlyubinEmpowerment`); a Lake library of its own, outside the default build | `Power/Metrics`, the paper's development at a pinned commit |
+| `RevealingGoals` (copied) | The goal-revelation paper's Lean development, copied from its repository (MIT licence) as a Lake library outside the default build; adapted to this project's versions, later possibly renamed or rebased on the core, each change recorded (task 3.10) | Mathlib |
+| `Bridges/RevealingGoals` | Proposed (task 3.10): bridge theorems into `RevealingGoals` (its `Game`, capability, individual power, `KlyubinEmpowerment`); a Lake library of its own, outside the default build | `Power/Metrics`, `RevealingGoals` |
 | `Bridges/GameTheory` | Bridge theorems into GameTheory's types, for real scalars, discount rate 0, a fixed start state and resolved ambiguity; the target for sequential models is `FOSG.Game`, never `Stochastic.Game`; a Lake library of its own, outside the default build (question A2, answered) | `Core/Fin`, `Views/SG`, `Bridges/Mathlib`, GameTheory at a pinned release tag |
 | `Examples/` | Exact examples: the EMPO paper's situations, small economies on finite grids, the Heitzig–Hiller figures (they exist in the responsibility library and are reused from there) | all |
 | `Trial/` | Trial definitions (Stage 2); a Lake library of its own, outside the default build; not imported by the root file or by any file of the main library (checked by script, task 0.6) | all |
@@ -3625,13 +3626,18 @@ user's choice among the candidates. Until then a formula appears here only as a 
 
 
 - 3.10 Proposed (for the user's approval; `notes/revealing-goals.md`): a comparison with the
-  goal-revelation paper, in a library `Bridges/RevealingGoals` outside the default build, with that
-  paper's Lean development as a pinned dependency. Bridge theorems: for one human, a Markov robot
+  goal-revelation paper, in a library `Bridges/RevealingGoals` outside the default build. That
+  paper's Lean development is copied into this repository as the Lake library `RevealingGoals`
+  (the user's decision, 3 December 2026: option (ii) of the note), from branch `lean-v2` at commit
+  56efe0f, with its MIT licence and attribution; outside the default build; the changes needed for
+  this project's Lean and Mathlib versions are recorded in the copy's README. Unlike
+  `Responsibility`, the copy may be adapted later (renaming, for example `empow` to
+  `KlyubinEmpowerment`; rebasing on the core), each change recorded. Bridge theorems: for one human, a Markov robot
   policy and first-outcome reach goals, the project's GAC and IP (as selected in Phase B) equal the
   paper's `Game.capability` and individual power, so that its chain (Fano floor ≤ goal revelation
   ≤ directed information ≤ `KlyubinEmpowerment`) applies to the project's IP. After task 3.8 (h)
-  has begun; not a criterion of Checkpoint 3. Open: the version gap (the paper's development pins
-  Lean and Mathlib v4.35.0).
+  has begun; not a criterion of Checkpoint 3. The copy itself may be made earlier, to measure the
+  cost of moving it from v4.35.0 to this project's versions.
 
 *Checkpoint 3.* Phase A: the setting, the abstract objects, the operations and the paper's axioms
 stated in Lean; the necessity reductions of the I- and P-levels; question E2 settled by a theorem
