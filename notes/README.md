@@ -16,4 +16,6 @@ reader checked against the sources.
 
 The user allowed their publication on 3 December 2026 (question A4 in `questions.md`). Passages
 that described the state of a paper were reworded first. The notes cite reports of Stage 0 that
-are kept in private storage; the citations are kept as provenance.
+are kept in private storage; the citations are kept as provenance. The notes of Stage 0 use the
+module names of plan Version 2 (`Views/SG`, `Views/EFG`, `Views/Macro`, `Hierarchy/`, `Agents/`,
+`Instances/`, `Goals/`); plan Section 7.3 gives the current names, all under `Models/`.

@@ -4,7 +4,7 @@ Everything a new session (possibly under another account) needs in order to cont
 Keep this file current: update it whenever the state changes, and push.
 
 Last update: 3 December 2026, after Checkpoint 1 (Stage 1 finished; PR #2 merged); plan Version 3,
-which awaits the user's approval.
+approved by the user; Stage 2 begins with task 2.14.
 
 ## 1. What this project is
 
@@ -126,14 +126,19 @@ The paths are listed in `.gitignore`; never commit them here.
     characterisation names its class of models. The paper's setting is the first domain, a class of
     event game forms with their goal and policy data, not a type beside the core. Its Lean
     representation (a predicate, or a type with an interpretation map) is written both ways in the
-    trial of task 2.1; the user decides at Checkpoint 2 (question 13 of plan Section 10).
+    trial of task 2.1; the user left the choice to the project, which makes it at Checkpoint 2 by
+    the criterion of question 13 of plan Section 10 (least code beyond the mathematical statements;
+    on a tie the predicate) and reports it in the checkpoint note.
   - **Withdrawn**: the claim that Phase A needs no core and may begin before Stage 2 ends. All of
     Stage 3 starts after Checkpoint 2.
-  - **Libraries** (decision 17): the core `Core/`; `Models/` for what is model-like above it (goals,
-    the humans' policy models, domains, operations on models); the strand libraries `Power`,
-    `Steerability`, `CIRL` next to `Responsibility`, each with `Axioms` and `Metrics`. Files move
-    only in the batch of task 2.18 (under the working defaults only `Metrics/Goals.lean`). Open:
-    questions 11 and 12 of plan Section 10.
+  - **Libraries** (decision 17; the user's answers to questions 11 and 12, 3 December 2026): the
+    core `Core/`, which keeps the event game form; `Models/` for every other type of model and the
+    model-like data (goals, the humans' policy models, domains, operations on models; planned:
+    `Models/Sync`, `Models/EFG`, `Models/Macro`, `Models/Hierarchy`, `Models/Agents`,
+    `Models/Instances`); the strand libraries `Power`, `Steerability`, `CIRL` next to
+    `Responsibility`, each with `Axioms` and `Metrics`. All are folders of the one Lake library
+    `SafeAgents`. Files move only in the batch of task 2.18 (one existing file:
+    `Metrics/Goals.lean`).
   - **Step protocol** (plan Section 8.7, rules 35 to 40): specification before code; open points are
     asked, not assumed; statements before proofs; nothing that does not compile enters the
     repository (drafts stay outside it, in private storage if they must survive); one step at a
@@ -154,11 +159,10 @@ The paths are listed in `.gitignore`; never commit them here.
 
 ## 5. State of the work
 
-**Now.** Checkpoint 1 is approved: the user merged PR #2 on 3 December 2026. The plan is at Version
-3, which awaits the user's approval (decisions 16 and 17, the step protocol, questions 11 to 13 of
-plan Section 10). Nothing of Stage 2 has started, and no Lean file has been added since the
-checkpoint except the copied library `RevealingGoals/` with its audit file. Commits that change Lean
-go through `scripts/gate.sh`.
+**Now.** Checkpoint 1 is approved (the user merged PR #2 on 3 December 2026), and so is plan Version
+3, with the user's answers to questions 11 to 13 of plan Section 10 (same day). Stage 2 begins with
+task 2.14. No Lean file has been added since the checkpoint except the copied library
+`RevealingGoals/` with its audit file. Commits that change Lean go through `scripts/gate.sh`.
 
 Stage 1 (the finite core; plan Section 7.4, tasks 1.1 to 1.12) is finished up to Checkpoint 1:
 `checkpoints/CHECKPOINT-1.md` maps each task to its Lean declarations, records the claims audit
@@ -207,12 +211,11 @@ outputs (`agent-logs/`, inventory in `agent-logs/INVENTORY.md`).
 
 The notes (`notes/*.md`) are public since the answer to question A4 (3 December 2026).
 
-Next: the user approves plan Version 3 (or asks for changes). Questions 11 and 12 of plan Section 10
-need the user's answer before task 2.18; their working defaults stand until then. Question 13 has no
-default: the user decides it at Checkpoint 2 from the report of the trial. Then Stage 2 (trial
-definitions and design counterexamples; plan Section 7.4) in the order the plan gives: task 2.14,
-then task 2.1 (the power strand's statements), each as a step under the protocol of plan Section
-8.7. Open axiomatics items are listed in `notes/power-axiomatics.md`.
+Next: Stage 2 (trial definitions and design counterexamples; plan Section 7.4) in the order the plan
+gives: task 2.14 (the trial bridge into GameTheory), then task 2.1 (the power strand's statements),
+each as a step under the protocol of plan Section 8.7. Task 2.14 needs the user's answer to question
+B7 (contact with GameTheory's maintainer) before the dependency is added. Open axiomatics items are
+listed in `notes/power-axiomatics.md`.
 
 ## 6. Where intermediate results are
 

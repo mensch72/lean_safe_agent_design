@@ -1,9 +1,9 @@
 # Plan: a common Lean 4 framework for human power (EMPO), steerability, responsibility, assistance games and world-model updating
 
-Version 3, 3 December 2026. Written for a coding session by Jobst Heitzig with Claude. Version 2
-incorporated the Stage 0 inspection of the sources (Section 1.5). Version 3 puts axioms before
-formulas, fixes the layout of the libraries and adds a step protocol (Section 1.6). This plan is a
-living document: it is kept up to date as the work proceeds.
+Version 3, 3 December 2026; approved by the user on the same day. Written for a coding session by
+Jobst Heitzig with Claude. Version 2 incorporated the Stage 0 inspection of the sources (Section
+1.5). Version 3 puts axioms before formulas, fixes the layout of the libraries and adds a step
+protocol (Section 1.6). This plan is a living document: it is kept up to date as the work proceeds.
 
 Design source: the living design document "A common Lean framework for EMPO, steerability,
 responsibility, assistance games and world-model updating"
@@ -128,6 +128,16 @@ stand at the end of their lists.
   name the tasks and questions that the changes moved. The levels of the power metrics are treated
   in the order GAC, IP, PP, TP, LP throughout Stage 3. Task 2.1 cites L4, not L2, for the test with
   holding times. Section 10 gives question B4 its reformulated title.
+
+- **Approved, with three answers** (the user, 3 December 2026). The user approved Version 3 and
+  answered questions 11 to 13 of Section 10. The libraries are folders of the one Lake library
+  `SafeAgents`. The event game form stays in the core, and every other type of model goes into
+  `Models/`. The choice of the representation of domains is left to the project, which makes it at
+  Checkpoint 2 by the criterion stated with question 13. Following the second answer, the planned
+  modules `Views/EFG`, `Views/Macro`, `Hierarchy/`, `Agents/` and `Instances/` of Section 7.3 are
+  now `Models/EFG`, `Models/Macro`, `Models/Hierarchy`, `Models/Agents` and `Models/Instances`; that
+  these are the modules which define types of models is this plan's reading (default). None of them
+  exists yet, so no file moves for it.
 
 A marker added in Version 3: "question n of Section 10" refers to the numbered list of Section 10,
 to which Version 3 adds questions 11 to 13.
@@ -861,6 +871,11 @@ holds the full map of terms, symbols and Lean names.
   `Metrics`: `Power`, `Steerability` and `CIRL` now, and one for the strand of a later stage when
   that stage begins (Section 7.3 names `ActiveInference` for Stage 9). `Responsibility` is the
   reused library of the responsibility strand (Section 8.6).
+- **Model library** (decision 17). The library `Models`: every type of model other than the event
+  game form, with the constructions that relate it to the event game form (special cases, instances
+  and views), hierarchies of models, and the model-like data that metrics read (goals, the humans'
+  policy models, the memories and model codes of AI players, domains, operations on models). The
+  event game form itself belongs to the core.
 
 ---
 
@@ -2542,17 +2557,17 @@ the text before it where the two differ.
     characterisation of the fleet aggregate F (question C14) and, where they arise, for
     characterisations of the other strands. *Freezes at Stage 0.*
 
-16. **Axioms first; domains** (decided, the user, 3 December 2026: axioms first. Provisional:
-    domains, which the user proposed on the same day). In every strand the axioms are stated before
-    any formula of a metric. A level of a metric first exists as an *abstract object*, a function of
-    models without a formula, and the axioms are predicates on abstract objects. A formula enters
-    the library in one of two roles: as a *candidate*, a row of a verdict matrix that records which
-    axioms it satisfies, or as the form that a characterisation (decision 15) selects; its docstring
-    says which. No formula is adopted as a metric before the axioms of its level are stated in Lean
-    and the user has chosen on the basis of the theorems. The formulas of Sections 3.3, 5.4, 5.5 and
-    5.6 are those of the sources: they say what the core must be able to carry, which Stage 2 tests
-    (task 2.1), and they are candidates. The levels of the power metrics are treated in the order of
-    their chain: GAC, IP, PP, TP, LP.
+16. **Axioms first; domains** (decided, the user, 3 December 2026: axioms first, and domains, which
+    the user proposed. Provisional: how a domain is written in Lean). In every strand the axioms are
+    stated before any formula of a metric. A level of a metric first exists as an *abstract object*,
+    a function of models without a formula, and the axioms are predicates on abstract objects. A
+    formula enters the library in one of two roles: as a *candidate*, a row of a verdict matrix that
+    records which axioms it satisfies, or as the form that a characterisation (decision 15) selects;
+    its docstring says which. No formula is adopted as a metric before the axioms of its level are
+    stated in Lean and the user has chosen on the basis of the theorems. The formulas of Sections
+    3.3, 5.4, 5.5 and 5.6 are those of the sources: they say what the core must be able to carry,
+    which Stage 2 tests (task 2.1), and they are candidates. The levels of the power metrics are
+    treated in the order of their chain: GAC, IP, PP, TP, LP.
 
     Every axiom and every characterisation is stated for a *domain* (Section 4.7): a class 𝒟 of
     models, each with the data the metric reads. An axiom has the form "for all models in 𝒟, …", and
@@ -2580,38 +2595,40 @@ the text before it where the two differ.
     Provisional: how a domain is written in Lean, as a predicate on event game forms with their goal
     and policy data, or as a type of its own with an interpretation map into these, whose range is
     the domain. The trial of task 2.1 writes the paper's setting both ways, and Checkpoint 2 fixes
-    one (question 13 of Section 10). *Freezes at Stage 3; the representation of domains at
-    Checkpoint 2.*
-17. **Libraries** (decided, the user, 3 December 2026: the strand libraries and their two parts.
-    Provisional: the library `Models`, which the user proposed on the same day. Open: questions 11
-    and 12 of Section 10). The framework has three layers. (1) The core, `Core/` (Sections 5.1 to
-    5.4; Section 4.7): finite distributions, the linear core, the evaluator, and the event game form
-    with behaviour and path laws. (2) `Models/`: what is model-like above the core and shared by the
-    strands, that is, goal labels and meaning maps, the humans' policy models, domains (decision 16)
-    with the EMPO paper's setting as the first, and the operations on models that axioms speak
-    about. (3) One library per strand: `Power`, `Steerability` and `CIRL` (assistance games; CIRL is
-    their technical name), next to the reused `Responsibility`; the strand of a later stage gets a
-    library of the same form when its stage begins (Section 7.3 names `ActiveInference` for Stage
-    9). Each strand library has two parts: `Axioms` (abstract objects, axioms, and what the axioms
-    imply: necessity, independence, impossibility) and `Metrics` (formulas, as candidates or as
-    selected forms, with their sufficiency proofs and consequences). Imports go downwards only:
-    `Models/` imports the core; a strand library imports `Models/` and the core, and another strand
-    library only where Section 7.3 says so; a source check enforces this. A quantity that two
+    one by the criterion of question 13 of Section 10; the user has left this choice to the project
+    (3 December 2026). *Freezes at Stage 3; the representation of domains at Checkpoint 2.*
+17. **Libraries** (decided, the user, 3 December 2026: the strand libraries and their two parts; the
+    library `Models`, which the user proposed; and the answers to questions 11 and 12 of Section
+    10). The framework has three layers. (1) The core, `Core/` (Sections 5.1 to 5.4; Section 4.7):
+    finite distributions, the linear core, the evaluator, and the event game form with behaviour and
+    path laws. (2) `Models/`: every type of model other than the event game form, with the
+    constructions that relate it to the event game form (special cases, instances and views; Section
+    5.8), hierarchies of models, and the model-like data that metrics read, that is, goal labels and
+    meaning maps, the humans' policy models, the memories and model codes of AI players, domains
+    (decision 16) with the EMPO paper's setting as the first, and the operations on models that
+    axioms speak about. (3) One library per strand: `Power`, `Steerability` and `CIRL` (assistance
+    games; CIRL is their technical name), next to the reused `Responsibility`; the strand of a later
+    stage gets a library of the same form when its stage begins (Section 7.3 names `ActiveInference`
+    for Stage 9). Each strand library has two parts: `Axioms` (abstract objects, axioms, and what
+    the axioms imply: necessity, independence, impossibility) and `Metrics` (formulas, as candidates
+    or as selected forms, with their sufficiency proofs and consequences). Imports go downwards
+    only: `Models/` imports the core; a strand library imports `Models/` and the core, and another
+    strand library only where Section 7.3 says so; a source check enforces this. A quantity that two
     strands read belongs to `Models/`, under a name that belongs to neither strand.
 
     All declarations stay in the root namespace `SafeAgents`; those of a strand library are in
     `SafeAgents.Power`, `SafeAgents.Steerability` or `SafeAgents.CIRL`; existing declarations keep
-    their names. Working default (question 11 of Section 10): a library is a folder of the one Lake
-    library `SafeAgents` with a root file of its own, so that module names and namespaces agree and
-    one build, one gate and one audit cover it; the alternative is a Lake library of its own at the
-    top level of the repository for each layer and strand. Under either answer the files that import
-    a library outside the default build (`Responsibility`, GameTheory, `RevealingGoals`) stay in
-    Lake libraries of their own (Section 7.3). Working default (question 12 of Section 10): the
-    event game form stays in `Core/Fin`, so that what freezes at Checkpoint 2 is the folder `Core/`
-    as it then stands, and the word "core" keeps one meaning; the alternative puts the event game
-    form into `Models/` and leaves in `Core/` the mathematics that knows no games. The existing
-    files move in one batch (task 2.18), and no file moves before or outside it. *Freezes at
-    Checkpoint 2.*
+    their names. A library is a folder of the one Lake library `SafeAgents` with a root file of its
+    own, so that module names and namespaces agree and one build, one gate and one audit cover it
+    (the user; question 11 of Section 10). The files that import a library outside the default build
+    (`Responsibility`, GameTheory, `RevealingGoals`) stay in Lake libraries of their own (Section
+    7.3); among the modules of `Models/` this concerns the extensive-form view, which imports the
+    tree type of `Responsibility`. The event game form stays in the core, in `Core/Fin`, and every
+    other type of model goes into `Models/` (the user; question 12 of Section 10); what freezes at
+    Checkpoint 2 is the folder `Core/` as it then stands, and the word "core" keeps one meaning.
+    Which planned modules define types of models is this plan's reading (default; Section 7.3). The
+    existing files move in one batch (task 2.18), and no file moves before or outside it. *Freezes
+    at Checkpoint 2.*
 
 ### 6.2 Lean representation choices (fixed in Stage 0)
 
@@ -3073,20 +3090,20 @@ module table, extended by the layers of decision 17.
 | `Core/Sets` | Extension point B: convex sets of value vectors, the Minkowski recursion with explicit stages (state; drawn event type and pre-event state; action), set-valued elimination, inner and outer approximations, self-supporting families | `Core/Linear`, `Core/Fin` (the stages of a move), Mathlib convexity |
 | `Core/Measurable` | Measurable event game form; pre-event kernels into ℝ≥0 × E × X; landing kernels; rank-bounded termination; path law by finite kernel composition | Mathlib probability |
 | `Core/Agree` | The finite layer as the discrete instance of the measurable one, via R^ω and O^ω | `Core/Fin`, `Core/Measurable` |
-| `Instances/` | Flows with hazard and threshold events; later diffusions via Feynman–Kac | `Core/Measurable`; for diffusions also what task 7.6 finds in the pinned Mathlib or in packages for stochastic calculus |
-| `Views/EFG` | Unfolding from a start state, for a given set of opened movers; truncation into `GTree`; labels (event type, information state) from the information maps; the label condition and the recall predicates | `Core/Fin`, single modules of `responsibility_theory` |
+| `Models/Instances` | Flows with hazard and threshold events; later diffusions via Feynman–Kac | `Core/Measurable`; for diffusions also what task 7.6 finds in the pinned Mathlib or in packages for stochastic calculus |
+| `Models/EFG` | The extensive-form view: unfolding from a start state, for a given set of opened movers; truncation into `GTree`; labels (event type, information state) from the information maps; the label condition and the recall predicates | `Core/Fin`, single modules of `responsibility_theory` |
 | `responsibility_theory` (reused) | Its Lean sources, copied unchanged into this repository as the Lake library `Responsibility` (outside the default build) and imported module by module; aliases connect its names to the framework's (Section 8.6) | the framework's own pins |
-| `Views/Macro` | Options; elimination; aggregation; groups of actors; annotations; reduction structures with proof obligations | `Core/Linear`, `Core/Fin` |
-| `Hierarchy/` | Levels, maps, priors (decision 14) | `Views/Macro` |
-| `Agents/` | Memories and filters of AI players; model codes (extension point A); interpretation maps; in two parts, a finite one, which Stage 5 uses, and a measurable one | finite part: `Core/Fin` only; measurable part: `Core/Fin`, `Core/Measurable` |
+| `Models/Macro` | The macro view: options; elimination; aggregation; groups of actors; annotations; reduction structures with proof obligations | `Core/Linear`, `Core/Fin` |
+| `Models/Hierarchy` | Hierarchies of models: levels, maps, priors (decision 14) | `Models/Macro` |
+| `Models/Agents` | Memories and filters of AI players; model codes (extension point A); interpretation maps; in two parts, a finite one, which Stage 5 uses, and a measurable one | finite part: `Core/Fin` only; measurable part: `Core/Fin`, `Core/Measurable` |
 | `Models/Goals` | Goal labels and meaning maps (L6), for reach goals and waypoint-sequence goals; the humans' policy models (decision 6): goal-conditioned policies and aiming maps; shared by the strand libraries | `Core/Fin` |
-| `Models/Domains` | Domains (decision 16): classes of event game forms, each with its closure under named operations; the operations on models that axioms speak about (products, prepending, adding a human, a goal or a final state, splitting and merging) | `Core/Fin`, `Models/Goals` |
+| `Models/Domains` | Domains (decision 16): classes of event game forms with their goal and policy data, each with the statements that the named operations do not lead out of it; the operations on models that axioms speak about (products, prepending, adding a human, a goal or a final state, splitting and merging) | `Core/Fin`, `Models/Goals` |
 | `Models/Sync` | The first domain: synchronous rounds of equal length, a state that everyone observes at each step, one robot; the EMPO paper's stochastic game form (terminating) and its interpretation as an event game form | `Core/Fin`, `Models/Domains` |
 | `Axiomatics/` | `Axiomatics/Classical`: established theorems as named hypotheses (rule 8a), each with its source, shared by all strands; the representation results Q1 to Q3 (task 3.8) | Mathlib |
 | `Power` | The power metrics of EMPO (GAC, IP, PP, TP, LP, the trajectory count). `Power/Axioms`: the abstract objects of the levels and of the count; the paper's axioms as predicates on a domain; necessity, independence and impossibility theorems (Phase A of Stage 3). `Power/Metrics`: formulas, as rows of the verdict matrix or as the forms the axioms select, with their sufficiency proofs and consequences (Phase B) | `Power/Axioms`: `Models/`, `Axiomatics/Classical`; `Power/Metrics`: `Core/Fin`, `Models/`, and `Power/Axioms` from Phase A on |
 | `Steerability` | The same two parts for steerability (Stage 4): `Steerability/Axioms` (for example the characterisation of the fleet aggregate F, question C14), `Steerability/Metrics` | `Models/`, `Axiomatics/Classical` |
-| `CIRL` | Assistance games (CIRL is their technical name), with the same two parts: `CIRL/Axioms`, `CIRL/Metrics` (Stage 5) | `Models/`, `Agents/`, `Axiomatics/Classical` |
-| `ActiveInference` | Expected free energy and the results of Stage 9 on it, with the same two parts; set up when Stage 9 begins | `Models/`, `Agents/`; views |
+| `CIRL` | Assistance games (CIRL is their technical name), with the same two parts: `CIRL/Axioms`, `CIRL/Metrics` (Stage 5) | `Models/` (with `Models/Agents`), `Axiomatics/Classical` |
+| `ActiveInference` | Expected free energy and the results of Stage 9 on it, with the same two parts; set up when Stage 9 begins | `Models/` (with `Models/Agents` and the views) |
 | `Rules/` | Power-law policy; constrained assistance-game policy; aspiration propagation; softmax of expected free energy | `Power/Metrics`, `CIRL/Metrics`, `ActiveInference/Metrics`, `Core/Sets` |
 | `Bridges/Mathlib` | Bridges of finite distributions into Mathlib's `Convexity.StdSimplex` and, for real scalars, into `PMF` (task 1.11); part of the main library, outside `Core/` | `Core/Dist`, Mathlib |
 | `RevealingGoals` (copied) | The goal-revelation paper's Lean development, copied from its repository at commit 56efe0f (MIT licence) as a Lake library outside the default build; it compiles unchanged under this project's versions; later it may be renamed or rebased on the core, each change recorded in its README (task 3.10) | Mathlib |
@@ -3101,8 +3118,8 @@ header cannot import an ordinary file, while an ordinary file can import both ki
 responsibility library consists of ordinary files, and all files of GameTheory are module files.
 `Core/` imports only Mathlib and other files of `Core/`, so that it can be converted to module files
 when a part of it is offered to Mathlib (default; question D5). The files that import the
-responsibility library (`Views/EFG`, the files of the strand libraries that use it, and the examples
-built on them) form a Lake library of their own, and so do `Bridges/GameTheory` and
+responsibility library (`Models/EFG`, the files of the strand libraries that use it, and the
+examples built on them) form a Lake library of their own, and so do `Bridges/GameTheory` and
 `Bridges/RevealingGoals`. None of these belongs to the default build, which then compiles none of
 the three dependencies (measured for the first two). Of the responsibility library, single modules
 are imported, never its root file. The copied libraries `Responsibility` and `RevealingGoals` are
@@ -3113,7 +3130,7 @@ The compiled sketch of the finite core made in Stage 0 (Appendix A; since Stage 
 nine files; L1 to L7, L10 to L16) is the starting point of Stage 1. Its reference layer goes to
 `Core/Dist`, its table evaluator to `Core/Eval`, its game form, profiles, path law and staged
 recursion to `Core/Fin`, its goal labels and first metrics to `Metrics/`, and its tree view and its
-bridges of distributions to `Views/EFG` and `Bridges/Mathlib`; the module names of the sketch are
+bridges of distributions to `Models/EFG` and `Bridges/Mathlib`; the module names of the sketch are
 not kept. The tree view stays in `Trial/CoreSketch/Views.lean` until task 2.3, because it is
 compiled against a structural copy of the library's tree type, which the main library should not
 carry. Working default for Stage 1: the core files are built in the design's order, the reference
@@ -3126,35 +3143,43 @@ responsibility library as a dependency and the data of the GameTheory bridge typ
 this plan keeps both in Stage 2 (tasks 2.3 and 2.14).
 
 **Layers and libraries** (decision 17). The table has three layers: the core (`Core/`), the library
-`Models/` of what is model-like above the core, and one library per strand, `Power`, `Steerability`
-and `CIRL`, next to the reused `Responsibility`, each with the parts `Axioms` and `Metrics`;
-`ActiveInference` is set up in the same form when Stage 9 begins. The second part is called
-`Metrics`, not `Candidates` (the user) and not `Measures`, which would collide with measure theory
-(Mathlib's `MeasureTheory.Measure`, the layer `Core/Measurable` and the reference type `Meas`). A
-formula in `Metrics` is a candidate until a characterisation selects it, and its docstring says
-which it is. Views, hierarchies and agents keep their folders; the module `Views/SG` of earlier
-versions and of the Stage 0 notes is `Models/Sync`. Imports go downwards only: the core, then
-`Models/`, then the strand libraries, with `Rules/` and the bridges above them;
-`scripts/check_sources.py` enforces this from task 2.18 on. Working default (question 11 of Section
-10): each library is a folder of the one Lake library `SafeAgents`, with a root file of its own (for
-example `SafeAgents/Power.lean`). The paths of the table are then relative to `SafeAgents/`, except
-those of `Trial/`, of the two copied libraries and of the libraries named in the previous paragraph.
-The default build and the gate then cover the strand libraries, except those of their files that
-import the responsibility library; these stay in the separate Lake library of the previous
-paragraph. The namespaces of the strand libraries are `SafeAgents.Power`, `SafeAgents.Steerability`
-and `SafeAgents.CIRL`. Working default (question 12 of Section 10): the event game form stays in
-`Core/Fin`.
+`Models/`, and one library per strand, `Power`, `Steerability` and `CIRL`, next to the reused
+`Responsibility`, each with the parts `Axioms` and `Metrics`; `ActiveInference` is set up in the
+same form when Stage 9 begins. The second part is called `Metrics`, not `Candidates` (the user) and
+not `Measures`, which would collide with measure theory (Mathlib's `MeasureTheory.Measure`, the
+layer `Core/Measurable` and the reference type `Meas`). A formula in `Metrics` is a candidate until
+a characterisation selects it, and its docstring says which it is.
+
+`Models/` holds every type of model other than the event game form, with the constructions that
+relate it to the event game form, and the model-like data that metrics read (the user, 3 December
+2026; question 12 of Section 10). Which modules this covers is this plan's reading (default): the
+special cases and instances (`Models/Sync`, `Models/Instances`), the views (`Models/EFG`,
+`Models/Macro`), the hierarchies (`Models/Hierarchy`), the models of the players (`Models/Goals` for
+the humans, `Models/Agents` for the AI players), and the domains with the operations on models
+(`Models/Domains`). Earlier versions of this plan and the Stage 0 notes call these modules
+`Views/SG`, `Instances/`, `Views/EFG`, `Views/Macro`, `Hierarchy/`, `Goals/` and `Agents/`. The
+event game form stays in the core: the finite one in `Core/Fin`, the measurable one, when Stage 7
+writes it, in `Core/Measurable`.
+
+Imports go downwards only: the core, then `Models/`, then the strand libraries, with `Rules/` and
+the bridges above them; `scripts/check_sources.py` enforces this from task 2.18 on. Each library is
+a folder of the one Lake library `SafeAgents`, with a root file of its own, for example
+`SafeAgents/Power.lean` (the user, 3 December 2026; question 11 of Section 10). The paths of the
+table are therefore relative to `SafeAgents/`, except those of `Trial/`, of the two copied libraries
+and of the libraries named in the paragraph on imports above. The default build and the gate cover
+the strand libraries and `Models/`, except those of their files that import the responsibility
+library; these, `Models/EFG` among them, are in the separate Lake library of that paragraph. The
+namespaces of the strand libraries are `SafeAgents.Power`, `SafeAgents.Steerability` and
+`SafeAgents.CIRL`.
 
 **Existing files and the batch move** (task 2.18). Of the modules of the table, these exist since
 Stage 1: `Core/Dist` (three files), `Core/Linear`, `Core/Eval`, `Core/Fin`, `Bridges/Mathlib`,
 `Examples/` (two files) and the file `Metrics/Goals.lean`, which holds goal labels, meaning maps,
 the humans' policy models and the first quantities of the linear machinery (discounted first-hit
-probabilities, sequence capabilities). Under the working defaults only this last file moves: task
-2.18 splits it between `Models/Goals` and `Power/Metrics`, and the folder `Metrics/` of Stage 1
-ceases to exist. Until then every document cites the existing files by their present paths, and a
-text that names `Metrics/`, as the paragraph above on the compiled sketch does and as the registers
-do, means this file. If question 11 or 12 is answered otherwise, the same batch moves the other
-files as the answer requires.
+probabilities, sequence capabilities). Only this last file moves: task 2.18 splits it between
+`Models/Goals` and `Power/Metrics`, and the folder `Metrics/` of Stage 1 ceases to exist. Until then
+every document cites the existing files by their present paths, and a text that names `Metrics/`, as
+the paragraph above on the compiled sketch does and as the registers do, means this file.
 
 Answered (question A1, 3 December 2026; register DR-2): the responsibility library is the Lake
 library `Responsibility` of this repository, outside the default build (Section 8.6); the first
@@ -3480,7 +3505,7 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   carries policy profiles to policy profiles and path laws to path laws at the level of the waypoint
   chain (task 3.1 (f), without proof). The trial reports, for each representation, the code that (c)
   to (e) need beyond the mathematical statement (casts, transport lemmas, auxiliary definitions);
-  the user decides on that basis (question 13 of Section 10).
+  the choice is made on that basis at Checkpoint 2 (question 13 of Section 10).
   (c) The abstract objects (task 3.8 (b)): each level of the power metrics, and the trajectory
   count, as a function on the models of the domain of (b), without a formula. Their signatures are
   also written for event game forms in general, so that the core is known to carry them when the
@@ -3606,30 +3631,29 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   grows with the square of the number of listed states, dominates; if it does, a table indexed by
   layers of the rank or by a search tree is tried.
 - 2.18 The batch move into the layout of Section 7.3 (decision 17), after the trials of tasks 2.1
-  and 2.2 and before the checkpoint; it needs the user's answers to questions 11 and 12 of Section
-  10. Under the working defaults one file moves: `Metrics/Goals.lean` is split. Goal labels, meaning
-  maps, goal specifications and the humans' policy models go to `Models/Goals`. The discounted
-  first-hit probabilities, the sequence capabilities and `capability`, with their variants over the
-  others' choices, go to `Power/Metrics` as candidates, or to `Models/` under a name that belongs to
-  no strand, if the trial of task 2.2 shows that steerability reads them (decision 17). Every lemma,
-  the transfer lemmas included, follows the definition it is about. No statement changes, and
-  declarations keep their names; a rename that the move into `Models/` calls for is listed in
-  `NAMES.md` in the same batch. The batch also contains: the import lines and root import files; the
-  layer rules of `scripts/check_sources.py` (the core, then `Models/`, then the strand libraries);
-  the import lines of the trial files; and every citation of a moved declaration in the documents,
-  the checkpoint notes included, each of which gets a dated line saying that its paths were updated.
-  It is made as one commit through the gate, with `scripts/check_cites.py` passing (rules 10, 19 and
-  30).
+  and 2.2 and before the checkpoint (questions 11 and 12 of Section 10 are answered). One existing
+  file moves: `Metrics/Goals.lean` is split. Goal labels, meaning maps, goal specifications and the
+  humans' policy models go to `Models/Goals`. The discounted first-hit probabilities, the sequence
+  capabilities and `capability`, with their variants over the others' choices, go to `Power/Metrics`
+  as candidates, or to `Models/` under a name that belongs to no strand, if the trial of task 2.2
+  shows that steerability reads them (decision 17). Every lemma, the transfer lemmas included,
+  follows the definition it is about. No statement changes, and declarations keep their names; a
+  rename that the move into `Models/` calls for is listed in `NAMES.md` in the same batch. The batch
+  also contains: the import lines and root import files; the layer rules of
+  `scripts/check_sources.py` (the core, then `Models/`, then the strand libraries); the import lines
+  of the trial files; and every citation of a moved declaration in the documents, the checkpoint
+  notes included, each of which gets a dated line saying that its paths were updated. It is made as
+  one commit through the gate, with `scripts/check_cites.py` passing (rules 10, 19 and 30).
 
 *Checkpoint 2 (freeze of the core interface, version 0.1).* Every trial file typechecks against the
 unchanged core, or the core was changed once, in one batch, and everything was checked again; the
-user has reviewed the statements of task 2.1 (b) to (e), and the representation of domains is fixed
-(question 13 of Section 10); the batch move of task 2.18 is made (questions 11 and 12 of Section
-10); a claims audit (rule 34). The checkpoint note lists every awkward spot (encoding overhead) and
-how it was resolved, reports the result of the test that task 0.5 named for each representation
-choice, and proposes options for L9. The questions of class B are answered before the freeze, except
-those that have moved: B1 and B2 (to task 3.2) and B4 (to the axiomatics of Stage 3, with the freeze
-of decision 1). The user approves the freeze.
+user has reviewed the statements of task 2.1 (b) to (e); the representation of domains is fixed by
+the criterion of question 13 of Section 10, and the checkpoint note states the comparison; the batch
+move of task 2.18 is made; a claims audit (rule 34). The checkpoint note lists every awkward spot
+(encoding overhead) and how it was resolved, reports the result of the test that task 0.5 named for
+each representation choice, and proposes options for L9. The questions of class B are answered
+before the freeze, except those that have moved: B1 and B2 (to task 3.2) and B4 (to the axiomatics
+of Stage 3, with the freeze of decision 1). The user approves the freeze.
 
 *What to look for.* Universe levels when models are stored in states (codes avoid this); beliefs
 after histories of probability zero (L9); dependent action types, and casts between action types;
@@ -4128,7 +4152,7 @@ not counts, because it adds waypoints.
   stochastic-calculus libraries allow it. First check what the pinned Mathlib (`v4.36.0`) offers: it
   has a file on Brownian motion (`Mathlib/Probability/BrownianMotion/Basic.lean`); whether it has an
   existence proof or stochastic integration was not established in Stage 0. Record the resulting
-  dependency of `Instances/` in Section 7.3.
+  dependency of `Models/Instances` in Section 7.3.
 
 *Checkpoint 7.* The agreement theorem; one continuous example; the truncation bound; a claims audit;
 a checkpoint note.
@@ -4727,26 +4751,27 @@ Ask each question when the stage in brackets begins, together with your proposal
 10. (Any stage) The time box for each stage. Answered for Stage 0: 12 hours; work stops at
     Checkpoint 0 for the user's approval. The time boxes of the later stages are still asked for,
     each when its stage begins.
-11. (Stage 2, before task 2.18) The form of the libraries of decision 17. Working default: each is a
-    folder of the one Lake library `SafeAgents` (`SafeAgents/Models`, `SafeAgents/Power` and so on),
-    so that module names and namespaces agree, one build and one audit cover everything, and the
-    package has no module names as general as `Models` or `Power`, which in Lean are global across
-    packages. Alternative: Lake libraries of their own at the top level of the repository
-    (`Models/`, `Power/` and so on), literally next to `Responsibility/`; then every existing file
-    moves, and the gate, the audit and the source checks are extended to each library.
+11. (Stage 2, before task 2.18) The form of the libraries of decision 17: folders of the one Lake
+    library `SafeAgents` (`SafeAgents/Models`, `SafeAgents/Power` and so on), so that module names
+    and namespaces agree, one build and one audit cover everything, and the package has no module
+    names as general as `Models` or `Power`, which in Lean are global across packages; or Lake
+    libraries of their own at the top level of the repository, literally next to `Responsibility/`.
+    Answered (the user, 3 December 2026): folders.
 12. (Stage 2, before task 2.18) Whether the event game form belongs to the library `Models` or stays
-    in the core. Working default: it stays in `Core/Fin`, so that what freezes at Checkpoint 2 is
-    the folder `Core/` as it then stands, and the word "core" keeps one meaning; `Models` then holds
-    what is model-like above it. Alternative, as the user first worded the proposal: `Models`
-    contains the event game form, and `Core/` keeps the mathematics that knows no games
-    (distributions, linear systems, the evaluator); the frozen part is then `Core/` together with
-    the base files of `Models`, and the definition of the core in Section 4.7 is reworded
-    accordingly.
+    in the core. Answered (the user, 3 December 2026): it stays in the core, and every other type of
+    model goes into `Models`. What freezes at Checkpoint 2 is thus the folder `Core/` as it then
+    stands, and the word "core" keeps one meaning. Section 7.3 names the planned modules that this
+    plan counts as defining types of models (default).
 13. (Stage 2, task 2.1; Checkpoint 2) The representation of domains (decision 16): a predicate on
     event game forms with their goal and policy data, or a type with an interpretation map into
-    these. There is no working default: the trial of task 2.1 writes the EMPO paper's setting both
-    ways and reports the code each needs beyond the mathematical statements, and the user decides at
-    Checkpoint 2.
+    these. The trial of task 2.1 writes the EMPO paper's setting both ways and reports the code each
+    needs beyond the mathematical statements. Answered (the user, 3 December 2026): the choice is
+    left to the project. Criterion: the representation in which parts (c) to (e) of the trial need
+    less code beyond the mathematical statements (casts, transport lemmas, auxiliary definitions;
+    the encoding overhead of Section 4.7). If the two do not differ in this, the predicate is taken,
+    because the later changes of the domain (decision 16) then change a predicate and not a type.
+    The note of Checkpoint 2 states the comparison and the choice, and the user can overrule it
+    there.
 
 **Questions found in Stage 0.** The inspection of the sources raised 83 further questions. They are
 not repeated here: `notes/questions.md` holds them, each with its options, a recommended default

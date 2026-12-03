@@ -25,8 +25,9 @@ acyclic, with terminal states; for each human h a set 𝒢_h of reach goals (set
 coverage (G1); human policies π_h(s, g_h), the robot's policy π_r. It is a class of event game forms
 with their goal and policy data, not a model type beside the core: either a predicate on these, or
 the paper's stochastic game form as a type built on the core's distributions, with an interpretation
-map into them whose range is the domain. Step A1 writes both, and the user decides at Checkpoint 2
-(question 13 of plan Section 10).
+map into them whose range is the domain. Step A1 writes both; the user left the choice to the
+project (3 December 2026), which makes it at Checkpoint 2 by the criterion of question 13 of plan
+Section 10.
 
 | Step | Deliverable | Plan | Needs |
 |---|---|---|---|
@@ -77,7 +78,8 @@ more special still, so uniqueness may fail there even where it holds on S-ADT.
 decision 17, Section 7.3): the domain and the operations in `Models/`, the abstract objects, the
 axioms and the theorems in `Power/Axioms`, formulas in `Power/Metrics`.
 
-**Decisions for the user before steps A1 and A3** (working defaults in brackets):
+**Decisions for the user before steps A1 and A3** (working defaults in brackets; the user approved
+the plan on 3 December 2026 without changing them, so they stand until the user decides otherwise):
 
 1. The readings of the product in (I7), (P8), (T8), (L5) to formalise [the synchronous product as
    printed, which is the one that fits discretised continuous time (Section 2), with two readings
