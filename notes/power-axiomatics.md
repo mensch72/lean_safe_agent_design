@@ -142,8 +142,8 @@ question, 3 December 2026; notes, not checked.)
     with (c).
   - Open: which γ_h(Γ) are admissible. Multiplicativity under products suggests
     γ_h(Γ) = exp(−c · d(Γ)) with d additive under products (for example d = ln of the number of
-    states, giving γ_h = |S|^(−c)); but a game's factorisation is not unique, and γ_h must not
-    change under relabelling or under adding unreachable states, which rules out a plain state
+    states, giving γ_h = |S|^(−c)); but a game's factorisation is not unique, and γ_h should not
+    change under relabelling, and presumably not under adding unreachable states, which would rule out a plain state
     count. Also open: whether a game-dependent γ_h clashes with (C1) (GAC depends only on the
     probabilities of trajectories), and what it does to the comparison of γ_h^ζ with γ_r in the
     early-commitment argument.
