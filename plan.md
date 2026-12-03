@@ -2931,9 +2931,13 @@ module table.
 | `Views/Macro` | Options; elimination; aggregation; groups of actors; annotations; reduction structures with proof obligations | `Core/Linear`, `Core/Fin` |
 | `Hierarchy/` | Levels, maps, priors (decision 14) | `Views/Macro` |
 | `Agents/` | Memories and filters of AI players; model codes (extension point A); interpretation maps; in two parts, a finite one, which Stage 5 uses, and a measurable one | finite part: `Core/Fin` only; measurable part: `Core/Fin`, `Core/Measurable` |
-| `Metrics/` | Goal labels and meaning maps (L6); EMPO (ρ = 1 first), steerability, responsibility, assistance games, LP, expected free energy: definitions plus exactness or soundness per reduction | `Core/Fin`; views |
-| `Axiomatics/` | `Axiomatics/Classical`: established theorems as named hypotheses (rule 8a), each with its source; the representation results Q1 to Q3 (task 3.8); the characterisations of the metrics, split into sufficiency, independence and necessity (decision 15); `Axiomatics/EMPO`: the paper's own setting, the abstract objects, operations and axioms (Phase A of Stage 3) | Mathlib; `Metrics/` only for sufficiency of adopted forms and for steps G1 to G6 |
-| `Rules/` | Power-law policy; constrained assistance-game policy; aspiration propagation; softmax of expected free energy | `Metrics/`, `Core/Sets` |
+| `Goals/` | Goal labels and meaning maps (L6), shared by the strand libraries | `Core/Fin` |
+| `Axiomatics/` | `Axiomatics/Classical`: established theorems as named hypotheses (rule 8a), each with its source, shared by all strands; the representation results Q1 to Q3 (task 3.8) | Mathlib |
+| `Power` (Lake library) | The power metrics of EMPO (GAC, IP, PP, TP, LP, the trajectory count). `Power/Axioms`: the paper's setting, the abstract objects, operations and axioms, necessity, independence, impossibility theorems (Phase A of Stage 3). `Power/Candidates`: formulas, as rows of the verdict matrix or as the forms the axioms select, with their sufficiency proofs and consequences (Phase B) | `Power/Axioms`: Mathlib and `Axiomatics/Classical` on the paper's own setting, the core only for steps G1 to G6; `Power/Candidates`: the core, `Goals/` |
+| `Steerability` (Lake library) | The same split for steerability (Stage 4): `Steerability/Axioms` (for example the characterisation of the fleet aggregate F, question C14), `Steerability/Candidates` | the core, `Goals/`, `Axiomatics/Classical` |
+| `CIRL` (Lake library) | Assistance games (CIRL is their technical name), with the same split: `CIRL/Axioms`, `CIRL/Candidates` (Stage 5) | the core, `Agents/`, `Axiomatics/Classical` |
+| `Metrics/` | Metrics of strands without a library of their own (expected free energy, Stage 9) | the core; views |
+| `Rules/` | Power-law policy; constrained assistance-game policy; aspiration propagation; softmax of expected free energy | `Power/Candidates`, `CIRL/Candidates`, `Metrics/`, `Core/Sets` |
 | `Bridges/Mathlib` | Bridges of finite distributions into Mathlib's `Convexity.StdSimplex` and, for real scalars, into `PMF` (task 1.11); part of the main library, outside `Core/` | `Core/Dist`, Mathlib |
 | `Bridges/GameTheory` | Bridge theorems into GameTheory's types, for real scalars, discount rate 0, a fixed start state and resolved ambiguity; the target for sequential models is `FOSG.Game`, never `Stochastic.Game`; a Lake library of its own, outside the default build (question A2, answered) | `Core/Fin`, `Views/SG`, `Bridges/Mathlib`, GameTheory at a pinned release tag |
 | `Examples/` | Exact examples: the EMPO paper's situations, small economies on finite grids, the Heitzig–Hiller figures (they exist in the responsibility library and are reused from there) | all |
@@ -2945,8 +2949,8 @@ header cannot import an ordinary file, while an ordinary file can import both ki
 responsibility library consists of ordinary files, and all files of GameTheory are module files.
 `Core/` imports only Mathlib and other files of `Core/`, so that it can be converted to module
 files when a part of it is offered to Mathlib (default; question D5). The files that import the
-responsibility library (`Views/EFG`, the responsibility part of `Metrics/`, and the examples built
-on them) form a Lake library of their own, and so does `Bridges/GameTheory`. Neither library
+responsibility library (`Views/EFG`, the files of the strand libraries that use it, and the
+examples built on them) form a Lake library of their own, and so does `Bridges/GameTheory`. Neither library
 belongs to the default build, which then compiles neither dependency (measured). Of the
 responsibility library, single modules are imported, never its root file.
 
@@ -2965,6 +2969,18 @@ layer (`Meas`, the type of L1) goes to `Core/Dist`, and its file of first metric
 name `Meas` stays free for the finite reference layer type of L1. The design also wants the
 responsibility library as a dependency and the data of the GameTheory bridge typechecked in Stage 1;
 this plan keeps both in Stage 2 (tasks 2.3 and 2.14).
+
+**Strand libraries** (the user, 3 December 2026). Next to the reused library `Responsibility`, the
+strands of this project get Lake libraries of their own: `Power`, `Steerability` and `CIRL`, each
+split into `Axioms` (setting, abstract objects, operations, axioms and what they imply) and
+`Candidates` (formulas, their sufficiency proofs and their consequences), following the order
+"axioms first, formulas later" of Stage 3. They belong to the default build (unlike
+`Responsibility`) and are checked by the gate. Working default: the namespaces are
+`SafeAgents.Power`, `SafeAgents.Steerability` and `SafeAgents.CIRL` (the root namespace rule of
+this section). `Metrics/Goals.lean` of Stage 1 is split when Phase A starts and after Checkpoint 1
+is merged, so that the checkpoint's citations stay valid: goal labels and meaning maps go to
+`Goals/`, the discounted first-hit probabilities, sequence capabilities and `capability` go to
+`Power/Candidates`.
 
 Answered (question A1, 3 December 2026; register DR-2): the responsibility library is the Lake
 library `Responsibility` of this repository, outside the default build (Section 8.6); the first
@@ -3423,7 +3439,7 @@ which needs no core, and may therefore begin before Stage 2 ends.
   split into necessity, independence and sufficiency. The source is the paper itself: its setting,
   axioms and propositions are stated in Lean directly from the paper, without an intermediate
   write-up. Steps, in this order:
-  Scalars as decision 15 fixes them: everything over the generic field where possible (setting,
+  Files: `Power/Axioms` (Section 7.3). Scalars as decision 15 fixes them: everything over the generic field where possible (setting,
   objects, operations, axioms, sufficiency, algebraic steps), necessity over ℝ.
   (a) The paper's setting S-ADT as the paper has it, in its own types: discrete time, steps of
   equal length, full observability, many humans and one robot, a finite acyclic stochastic game
@@ -3439,9 +3455,9 @@ which needs no core, and may therefore begin before Stage 2 ends.
   (C1)–(C6), (I1)–(I7), (P0)–(P8), (T1)–(T8), (L1)–(L5); an axiom under another reading of an
   operation, a modified axiom and a new one (for example those that select the GAC level's f and
   F) get new codes, recorded in the glossary of `notes/power-axiomatics.md`.
-  (d) Necessity and consistency: what the axioms imply, level by level, the I- and P-levels first
-  (their characterisations in the paper are complete), then the GAC level with the further axioms
-  that fix f and F, then T and L; through the reductions to Q1–Q3 (below). A set of axioms
+  (d) Necessity and consistency: what the axioms imply, level by level in the order of the chain,
+  GAC, IP, PP, TP, LP (the user, 3 December 2026): GAC with the further axioms that fix f and F,
+  then each level on the forms below it, through the reductions to Q1–Q3 (below). A set of axioms
   without a model is an impossibility theorem.
   (e) Independence: for each axiom, a model of the others that violates it, over ℚ and lifted
   to every field. Such models are counterexamples, not candidates.
@@ -3475,7 +3491,8 @@ which needs no core, and may therefore begin before Stage 2 ends.
   (7) The goal is a characterisation; if it is not reached, the result is the impossibility
   theorems and the Pareto front of the candidates over the axioms and their weakenings, and the
   choice is made there. No formula is adopted as a metric before then. The discounted first-hit
-  probabilities and sequence capabilities of `Metrics/Goals.lean` (Stage 1) are quantities of the
+  probabilities and sequence capabilities of `Metrics/Goals.lean` (Stage 1; to move to
+  `Power/Candidates`) are quantities of the
   linear machinery; in Stage 3 they are candidates like any other, not the adopted GAC.
   The necessity proofs share three representation results, used as named hypotheses
   (rule 8a): (Q1) the quasi-arithmetic representation, Φ = F(Σ f(xᵢ)) on finite lists (additive

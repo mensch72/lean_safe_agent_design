@@ -121,6 +121,11 @@ The paths are listed in `.gitignore`; never commit them here.
     defines no metric formula. The paper is the source: no restating it in notes. The Phase A work
     plan (steps A1 to A9, decisions 1 to 6) is in `notes/power-axiomatics.md` Section 1 and awaits
     the user's approval before any Lean work.
+  - Scalars in Phase A as decision 15 says: the generic field wherever possible, ℝ only for
+    necessity. Order of work along the chain: GAC, IP, PP, TP, LP. Strand libraries (the user):
+    Lake libraries `Power`, `Steerability`, `CIRL` next to `Responsibility`, each with `Axioms`
+    and `Candidates`; `Metrics/Goals.lean` is split when Phase A starts, after PR #2 is merged
+    (plan Section 7.3).
 - Working mode (revised 3 December 2026, for cost): main session on a mid-priced model at high
   effort; no multi-agent workflows by default; single agents for well-scoped tasks (one per task,
   not panels), cheaper models for reading, merging and consistency checks; workflows only where

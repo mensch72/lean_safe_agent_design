@@ -24,8 +24,8 @@ copy; no formula of a metric is defined before step A8).
 | A2 | The abstract objects, without formulas: GAC as a function of (model, profile, human, goal, state); IP, PP, TP, LP as functions of models (whether a level reads only the level below is an axiom, (I1), (P0), (T1), (L1), not part of the type) | A1 |
 | A3 | The operations the axioms use: adding an unreachable goal (I4); discounting all capabilities alike (I6, P5, T7, L4); transfers (I5, P6); adding an all-powerful human or a final state (P4, T4); prepending (T5); swapping (T6); independent products of game forms and policies with conjunction goals (I7, P8, T8, L5), in each reading named in Section 2 | A1, A2 |
 | A4 | The 35 axioms as printed, (C1)–(C6), (I1)–(I7), (P0)–(P8), (T1)–(T8), (L1)–(L5), as predicates on the abstract objects; ambiguities named, each reading with its own code | A2, A3 |
-| A5 | Necessity, I and P levels first (complete in the paper): the reductions to Q1–Q3 (named hypotheses, rule 8a), following the paper's appendix proofs; then T and L | A4 |
-| A6 | The GAC level: Proposition 1 (C1–C6 give the quasi-arithmetic form); the axioms of Section 2 that select f and F; the (C3)/(I7) impossibility as a theorem | A4, A5 |
+| A5 | Necessity at the GAC level: Proposition 1 ((C1)–(C6) give the quasi-arithmetic form); the axioms of Section 2 that select f and F | A4 |
+| A6 | Necessity at the levels above, in the order of the chain, IP, PP, TP, LP: the reductions to Q1–Q3 (named hypotheses, rule 8a), following the paper's appendix proofs; at the IP level, the (C3)/(I7) impossibility as a theorem, with each reading of the product | A4, A5 |
 | A7 | Independence: for each axiom a model of the others that violates it (over ℚ, lifted to every field) | A4 |
 | A8 | Sufficiency of the forms A5 and A6 deliver, over K in log-free form, each axiom checked (rule 34); only now a formula is a metric | A5, A6 |
 | A9 | G0: on trees with singleton goals, the axioms restated for the count as an abstract object; its form derived (Section 3) | A6, A8 |
@@ -42,15 +42,16 @@ copy; no formula of a metric is defined before step A8).
   over ℝ.
 - Q1–Q3 and other established theorems enter as named hypotheses (rule 8a).
 
+**Decided already:** the order of the chain, GAC, IP, PP, TP, LP (the user); the location, the
+Lake library `Power`, Phase A in `Power/Axioms`, formulas in `Power/Candidates` (the user; plan
+Section 7.3).
+
 **Decisions for the user before A1** (working defaults in brackets):
 
-1. Location: `SafeAgents/Axiomatics/EMPO/`, importing Mathlib only (plan Section 7.3) [yes].
-2. The order: A5 for I and P before A6 for GAC [yes: complete in the paper, and A6 depends on
-   the reading of (I7)].
-3. The readings of the product in (I7), (P8), (T8), (L5) to formalise: synchronous (as printed),
+1. The readings of the product in (I7), (P8), (T8), (L5) to formalise: synchronous (as printed),
    sequential, undiscounted [all three, each with its own code; the theorems say which reading
    they use].
-4. How much of the paper's prose becomes hypotheses: "goals are simple conjunctions",
+2. How much of the paper's prose becomes hypotheses: "goals are simple conjunctions",
    "non-interacting", "one-shot", "averaged over all possible goals" in (C1) [each a named
    predicate on models].
 
