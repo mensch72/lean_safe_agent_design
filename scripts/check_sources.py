@@ -71,7 +71,7 @@ def main():
             if imp.startswith(('Trial.', 'wip.')) or imp in ('Trial', 'wip'):
                 errors.append(f'{f.relative_to(ROOT)}: imports {imp}')
             if module_of(f).startswith('SafeAgents.Core.') and \
-                    imp.split('.')[0] in ('GameTheory', 'Responsibility'):
+                    imp.split('.')[0] in ('GameTheory', 'Responsibility', 'RevealingGoals'):
                 errors.append(f'{f.relative_to(ROOT)}: Core file imports {imp}')
     reached, todo = set(), ['SafeAgents']
     while todo:

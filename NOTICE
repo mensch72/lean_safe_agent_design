@@ -7,3 +7,11 @@ and measures, and the verdicts of which measure satisfies which axiom. These fil
 unchanged on 3 December 2026 from the author's repository `responsibility_theory`, commit
 3b9918dadc699c502fb596ac54f46eaeff763f7d, where they were licensed under the same Apache License,
 Version 2.0. From that date on, this repository holds the maintained copy.
+
+This repository also contains, in `RevealingGoals/` and `RevealingGoals.lean`, the Lean development
+of Jaime Ruiz-Serra, Tomáš Gavenčiak and Jobst Heitzig for their paper "Goal Revelation as a Bridge
+Between Information-Theoretic Empowerment and Capability-Based Human Power" (arXiv:2611.07247),
+copied on 3 December 2026 from the repository `RuizSerra/revealing-goals`, branch `lean-v2`, commit
+56efe0f0754ea8085281e6aa2cf1208d149f6225. Copyright (c) 2026 Jaime Ruiz-Serra, Tomáš Gavenčiak and
+Jobst Heitzig. These files are licensed under the MIT License (`RevealingGoals/LICENSE`), also in
+the modified form kept here; the changes are listed in `RevealingGoals/README.md`.

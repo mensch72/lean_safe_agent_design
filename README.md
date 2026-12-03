@@ -43,6 +43,16 @@ Mathlib `v4.36.0` all 342 modules compile unchanged, with deprecation and linter
 `lake build AuditResponsibility` checks that its 23,148 declarations use no axiom beyond `propext`,
 `Classical.choice` and `Quot.sound`.
 
+## The goal-revelation development
+
+`RevealingGoals/` and `RevealingGoals.lean` form the Lake library `RevealingGoals`: the Lean
+development by Jaime Ruiz-Serra, Tomáš Gavenčiak and Jobst Heitzig of their paper "Goal Revelation
+as a Bridge Between Information-Theoretic Empowerment and Capability-Based Human Power"
+(arXiv:2611.07247), copied from their repository (`RuizSerra/revealing-goals`, MIT licence; source
+commit, credit and every change in `RevealingGoals/README.md` and `NOTICE`). It is outside the
+default build: `lake build RevealingGoals`; `lake build AuditRevealingGoals` runs the axiom audit.
+It serves the comparison of plan task 3.10.
+
 ## Building
 
 The Lean version is fixed in `lean-toolchain` (`v4.36.0`), Mathlib in `lakefile.toml` and
@@ -83,4 +93,5 @@ checks while editing and one full build per batch of edits.
 
 ## Licence
 
-Apache License 2.0, see `LICENSE`.
+Apache License 2.0, see `LICENSE`, except `RevealingGoals/` and `RevealingGoals.lean`, which are
+under the MIT License of their authors (`RevealingGoals/LICENSE`); see `NOTICE`.

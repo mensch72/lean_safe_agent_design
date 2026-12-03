@@ -52,3 +52,18 @@ leanOptions = { autoImplicit = true }
 name = "AuditResponsibility"
 roots = ["Audit.Responsibility"]
 allowNonModules = true
+
+# The Lean development of Ruiz-Serra, Gavenčiak and Heitzig, "Goal Revelation as a Bridge Between
+# Information-Theoretic Empowerment and Capability-Based Human Power" (arXiv:2611.07247), copied
+# from `RuizSerra/revealing-goals` (branch `lean-v2`, commit 56efe0f), MIT licence
+# (`RevealingGoals/LICENSE`); credits and every change in `RevealingGoals/README.md`. Outside the
+# default build (plan task 3.10): `lake build RevealingGoals`.
+[[lean_lib]]
+name = "RevealingGoals"
+allowNonModules = true
+
+# Axiom audit of the copied goal-revelation development: `lake build AuditRevealingGoals`.
+[[lean_lib]]
+name = "AuditRevealingGoals"
+roots = ["Audit.RevealingGoals"]
+allowNonModules = true
