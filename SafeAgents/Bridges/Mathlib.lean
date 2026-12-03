@@ -62,7 +62,8 @@ theorem tsum_option_ennreal {γ : Type} (f : Option γ → ℝ≥0∞) :
     ∑' o, f o = f none + ∑' a, f (some a) := by
   rw [tsum_eq_add_tsum_ite none]
   congr 1
-  have hs : Function.support (fun x : Option γ => if x = none then 0 else f x) ⊆ Set.range some := by
+  have hs :
+      Function.support (fun x : Option γ => if x = none then 0 else f x) ⊆ Set.range some := by
     intro o ho
     cases o with
     | none => simp at ho
@@ -80,7 +81,8 @@ theorem pmf_option_ext {γ : Type} (p q : PMF (Option γ)) (h : ∀ b, p (some b
   have hq := q.tsum_coe
   rw [tsum_option_ennreal] at hp hq
   rw [tsum_congr h] at hp
-  have hfin : ∑' b, q (some b) ≠ ⊤ := ne_top_of_le_ne_top ENNReal.one_ne_top (le_add_self.trans_eq hq)
+  have hfin : ∑' b, q (some b) ≠ ⊤ :=
+    ne_top_of_le_ne_top ENNReal.one_ne_top (le_add_self.trans_eq hq)
   have hn : p none = q none := (ENNReal.add_left_inj hfin).1 (hp.trans hq.symm)
   ext o
   cases o with

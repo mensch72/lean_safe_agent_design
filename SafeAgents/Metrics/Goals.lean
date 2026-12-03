@@ -310,7 +310,8 @@ theorem seqKernel_rankDecreasing (hG : G.RankLaw) (ω : Rate) (aim : AimPolicy S
 /-- **Defining equation of the waypoint-sequence system** on pairs (state, cells passed) -/
 theorem seqSolve_eq (hG : G.RankLaw) (ω : Rate) (aim : AimPolicy S X K)
     (haim : ∀ c, (aim c).OnMenu) (cells : List (X → Bool)) (cont : X → K) (s : X × ℕ) :
-    linSolve (fun s : X × ℕ => G.rank s.1) (G.seqConst cells cont) (G.seqKernel ω aim cells).toKern s
+    linSolve (fun s : X × ℕ => G.rank s.1) (G.seqConst cells cont)
+        (G.seqKernel ω aim cells).toKern s
       = G.seqConst cells cont s + Meas.expect (G.seqKernel ω aim cells s).toFinsupp
           (linSolve (fun s : X × ℕ => G.rank s.1) (G.seqConst cells cont)
             (G.seqKernel ω aim cells).toKern) :=

@@ -190,6 +190,69 @@ theorem linSolve_mono_kernel {K V : Type} [Semiring K] [PartialOrder K] [AddComm
         add_le_add le_rfl ((Meas.expect_mono (hk x) fun a _ => (hv a).2).trans
           (Meas.expect_mono_measure (hkk x) fun a => (hv a).1.trans (hv a).2))⟩) x).2
 
+/-! ### Aggregation with weights (task 1.6)
+
+Cells are the fibres of `p : X → Y`, with weights `μ s` (a measure, usually supported on the cell
+`s` with mass one).  The kernel is *unresolvable* if from every state the mass landing in a cell is
+spread over the cell by its weights.  Then the weighted cell averages of the solution solve the
+aggregated system of cell averages (the trajectory-power note's Lemma 14), and an aggregated
+system built from a smaller unresolvable kernel bounds the averages from below (the step of its
+Proposition 20 that does not depend on the form of the kernel). -/
+
+section Aggregation
+
+variable {K V : Type} [Semiring K] [AddCommMonoid V] [Module K V]
+
+/-- the kernel spreads the mass that lands in a cell over the cell by the cell's weights -/
+def Unresolvable (p : X → Y) (μ : Y → Meas K X) (k : Kern K X X) : Prop :=
+  ∀ x, k x = Meas.bind (Meas.map p (k x)) μ
+
+/-- the aggregated constant: the weighted cell averages -/
+def aggConst (μ : Y → Meas K X) (c : X → V) (s : Y) : V := Meas.expect (μ s) c
+
+/-- the aggregated kernel: the weighted cell averages of the mass sent to each cell -/
+noncomputable def aggKernel (p : X → Y) (μ : Y → Meas K X) (k : Kern K X X) : Kern K Y Y :=
+  fun s => Meas.bind (μ s) fun x => Meas.map p (k x)
+
+/-- **the cell averages solve the aggregated system** (no rank law on cells needed) -/
+theorem aggregation_step (p : X → Y) (μ : Y → Meas K X) {k : Kern K X X}
+    (hU : Unresolvable p μ k) {rank : X → ℕ} (hk : RankDecreasing rank k) (c : X → V) (s : Y) :
+    Meas.expect (μ s) (linSolve rank c k)
+      = aggConst μ c s
+        + Meas.expect (aggKernel p μ k s) fun s' => Meas.expect (μ s') (linSolve rank c k) := by
+  conv_lhs => rw [show linSolve rank c k = fun x => c x + Meas.expect (k x) (linSolve rank c k)
+    from funext (linSolve_eq hk c)]
+  rw [Meas.expect_add_fun, aggConst, aggKernel, Meas.expect_bind]
+  congr 1
+  refine Meas.expect_congr fun x _ => ?_
+  rw [Meas.expect_map]
+  conv_lhs => rw [hU x]
+  rw [Meas.expect_bind, Meas.expect_map]
+
+/-- **Aggregation** (Lemma 14 of the trajectory-power note): where the aggregated kernel obeys a
+rank law on cells, the cell averages of the solution are the solution of the aggregated system -/
+theorem aggregation (p : X → Y) (μ : Y → Meas K X) {k : Kern K X X} (hU : Unresolvable p μ k)
+    {rank : X → ℕ} (hk : RankDecreasing rank k) {rank' : Y → ℕ}
+    (hagg : RankDecreasing rank' (aggKernel p μ k)) (c : X → V) :
+    (fun s => Meas.expect (μ s) (linSolve rank c k))
+      = linSolve rank' (aggConst μ c) (aggKernel p μ k) :=
+  linSolve_unique hagg _ _ (aggregation_step p μ hU hk c)
+
+/-- **one-sided bound of aggregation**: if a smaller kernel `kl ≤ k` is unresolvable, its
+aggregated system bounds the cell averages of the solution of `k` from below (non-negative
+constants and weights) -/
+theorem aggregation_le {K V : Type} [Semiring K] [PartialOrder K] [AddCommMonoid V]
+    [PartialOrder V] [IsOrderedAddMonoid V] [Module K V] [PosSMulMono K V] [SMulPosMono K V]
+    (p : X → Y) (μ : Y → Meas K X) (hμ : ∀ s, Meas.NonNeg (μ s)) {k kl : Kern K X X}
+    {rank : X → ℕ} (hkl : RankDecreasing rank kl) (hn : ∀ x, Meas.NonNeg (kl x))
+    (hle : ∀ x, kl x ≤ k x) (hU : Unresolvable p μ kl) {rank' : Y → ℕ}
+    (hagg : RankDecreasing rank' (aggKernel p μ kl)) (c : X → V) (hc : ∀ x, 0 ≤ c x) (s : Y) :
+    linSolve rank' (aggConst μ c) (aggKernel p μ kl) s ≤ Meas.expect (μ s) (linSolve rank c k) := by
+  rw [← aggregation p μ hU hkl hagg c]
+  exact Meas.expect_mono (hμ s) fun x _ => linSolve_mono_kernel rank kl k hn hle c hc x
+
+end Aggregation
+
 /-! ### Transfer along a homomorphism of scalars -/
 
 section Transfer

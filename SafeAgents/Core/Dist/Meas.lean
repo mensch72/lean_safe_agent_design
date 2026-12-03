@@ -16,7 +16,8 @@ separate predicates `NonNeg`, `IsProb`, `IsSubProb` (F8), in the form of
 `Convexity.StdSimplex.nonneg` and `.total`, so the bridge to `StdSimplex` is `⟨d, h.1, h.2⟩`.
 
 Nothing here evaluates.  The computing form is the weighted list `FinDist K α` of
-`SafeAgents/Core/Dist/FinDist.lean`; its denotation `FinDist.toFinsupp` commutes with every operation.
+`SafeAgents/Core/Dist/FinDist.lean`; its denotation `FinDist.toFinsupp` commutes with every
+operation.
 -/
 
 namespace SafeAgents

@@ -8,8 +8,9 @@ Layout, in the style of `GTree S O K` of the responsibility library:
 * `GameSig` : the static signature, fixed before the states: movers with their kinds, event (move)
   types with their owners, information states, one global action type, and the **menu**
   `menu : E → B → List A`, a function of the event type and the mover's information state (C1).
-* `EventGameForm S X Rate K` : the dynamics on an opaque state type `X` (F5).  Its fields are **data**:
-  weighted lists with explicit finite supports (C35).  `X` needs no `Fintype` and no enumeration.
+* `EventGameForm S X Rate K` : the dynamics on an opaque state type `X` (F5).  Its fields are
+  **data**: weighted lists with explicit finite supports (C35).  `X` needs no `Fintype` and no
+  enumeration.
 * `EventGameForm.WF` : the well-formedness predicate (laws of the data, stated with the '≠ 0'
   proposition `FinDist.Charges`), with the Boolean checker `wfB`.
 * named predicates that are deliberately *not* part of `WF` (C3, C4, C7): `NoAbsentMindedness`,
@@ -694,7 +695,8 @@ theorem moveLaw_charges_of [NoZeroDivisors K] {π : Profile S K} {m : Move S X} 
     (ha : (π m.e (G.infoAt m.e m.y)).Charges m.a) : (G.moveLaw π m.src).Charges m := by
   obtain ⟨src, e, y, a, dst⟩ := m
   obtain ⟨hpre, -, hland⟩ := hm
-  exact FinDist.charges_bind hpre (FinDist.charges_bind ha (FinDist.charges_map_iff.2 ⟨dst, hland, rfl⟩))
+  exact FinDist.charges_bind hpre
+    (FinDist.charges_bind ha (FinDist.charges_map_iff.2 ⟨dst, hland, rfl⟩))
 
 /-- soundness with fuel: a charged entry of the path law is a history, which ends at a terminal
 state or uses all the fuel, and whose actions the profile charges -/
@@ -754,7 +756,8 @@ theorem pathLaw_charges_of [NoZeroDivisors K] [Nontrivial K] (π : Profile S K) 
         exact List.isEmpty_eq_false_iff_exists_mem.2 ⟨_, hw⟩
       unfold pathLaw
       simp only [hnt, Bool.false_eq_true, ↓reduceIte]
-      refine FinDist.charges_bind (a := m) (hs ▸ G.moveLaw_charges_of hmv (hact m List.mem_cons_self))
+      refine FinDist.charges_bind (a := m)
+        (hs ▸ G.moveLaw_charges_of hmv (hact m List.mem_cons_self))
         (FinDist.charges_map_iff.2 ⟨t, ih m.dst t ht ?_ ?_ ?_, rfl⟩)
       · rwa [endState_cons] at hend
       · simp only [List.length_cons] at hl; omega

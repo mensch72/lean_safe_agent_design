@@ -241,7 +241,8 @@ theorem mem_reachNew {seen frontier : List X} {z : X} :
     z ∈ reachNew succ seen frontier ↔ (∃ y ∈ frontier, z ∈ succ y) ∧ z ∉ seen := by
   simp [reachNew, List.mem_dedup]
 
-theorem subset_reachAux : ∀ n (seen frontier : List X), ∀ y ∈ seen, y ∈ reachAux succ n seen frontier
+theorem subset_reachAux :
+    ∀ n (seen frontier : List X), ∀ y ∈ seen, y ∈ reachAux succ n seen frontier
   | 0, _, _, _, hy => hy
   | _ + 1, _, [], _, hy => hy
   | n + 1, seen, y :: ys, z, hz => by
