@@ -83,7 +83,7 @@ and actions are fields of a signature `GameSig`, which is a parameter. Everythin
 States are opaque (F5); pre-event states have the type `X` of states (no second type). `X` needs
 no `Fintype`, no enumeration and no decidable equality in any definition or theorem of the
 theory; decidable equality on `X` is asked for by evaluators, checkers and the view, an
-enumeration only by the checkers `wfB` and `rankDecreasingB`.
+enumeration only by the checkers `wfB`, `legalB` and `rankDecreasingB`.
 
 Reasons. C35; the layout of `GTree S O K`; two models can share states or a signature; no
 universe argument has to be given by hand (C17).
@@ -368,8 +368,8 @@ the view and masses of the path law disagree on the toy model.
 ## 2. What Stage 1 implements first and what Stage 2 tests hardest
 
 The recommendation of the design, with the module names of plan Section 7.3 (which differ from
-the design's working names: the design's reference layer `Meas` goes to `Core/Dist`, since
-`Core/Meas` is the measurable layer in the plan, and its first metrics go to `Metrics/`). Stage 1
+the design's working names: the design's reference layer `Meas` goes to `Core/Dist`, and its
+first metrics go to `Metrics/`; the measurable layer is `Core/Measurable`). Stage 1
 should implement first, in this order:
 1. The files as `Core/Dist` (reference and data layer), `Core/Linear`, `Core/Eval`, `Core/Fin`
    (game form, profiles, path law, staged recursion), `Metrics/` (goal labels, first metrics),
@@ -417,8 +417,9 @@ them at Checkpoint 0 or lets the default stand.
    every per-state resolution gives 1/2 and the per-node minimum 0); the condition is open.
 4. Absent-mindedness. Is it judged on the label `(e, b)`, and only for opened players at moves
    with at least two actions? Default: yes.
-5. Goal attainment. Does landing in the goal after a sub-move count as a hit? Default: no; only
-   waypoint moves and the start state count (F2).
+5. Goal attainment. Does landing in the goal after a sub-move count as a hit? Default: no; after the
+   start state only waypoint moves count as visits (F2). Separately, the capability at a start
+   state in the goal is 1.
 6. Occupation kernel. Keep `occ` in the core although no definition reads it? Default: keep
    until Stage 2, then drop it if no trial definition reads it.
 7. Sub-moves. Should `InstantSubmoves` be a clause of `WF`? Default: no; it is a hypothesis of

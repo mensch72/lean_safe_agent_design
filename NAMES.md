@@ -332,8 +332,8 @@ The sketch's module names are not kept in Stage 1; the layout is plan Section 7.
 5. **`Profile`.** `SafeAgents.Profile` is a policy profile; `Responsibility.Profile` is a pure
    profile and GameTheory has a third `Profile`. Qualified names are required; a rename is open.
 6. **Module names.** The sketch's module `Meas` holds the finite reference layer and `Metric` the
-   first metrics; in plan Section 7.3 `Core/Meas` is the measurable layer and metrics lie in
-   `Metrics/`. Settled when Stage 1 starts (plan Section 7.3).
+   first metrics; plan Section 7.3 maps them to `Core/Dist` and `Metrics/`;
+   the measurable layer is `Core/Measurable`, so the type name `Meas` stays free for L1.
 7. **Letter of the mover type.** `GameSig.M` clashes with the memory set ℳ of the aspiration
    paper and the component M of the nested-model drafts. Fixed in the sketch; revisit in Stage 1.
 8. **Letters for cells** of a state partition (the trajectory-power note and early design
