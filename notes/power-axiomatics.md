@@ -1,35 +1,67 @@
-# Axiomatics of the power metrics: starting point and path of generalisation (draft)
+# Axiomatics of the power metrics: work plan, axioms, findings, candidates (draft)
 
 Status: a draft for the user's review (3 December 2026). Everything here may change; nothing here is
-a decision, and no formula below is adopted. The workflow is plan task 3.8 ("Workflow for
-characterisations").
+a decision, and no formula below is adopted. Plan: task 3.8 (Phase A of Stage 3). Order of work
+(the user, 3 December 2026): **the axioms come first, candidate formulas later.** The paper already
+states its setting and axioms; they are formalised from the paper directly, not restated here.
+This note holds the work plan, the codes of axioms that are not in the paper, the findings, and,
+last, the candidates.
 
-## 1. Starting point: the setting and characterisations of the EMPO paper (ADT 2026 version)
+## 1. Work plan for Phase A (for approval before any Lean work)
 
 **Setting (S-ADT).** Discrete time with steps of equal length; full observability (policies read the
 state); many humans and one robot; a finite, acyclic stochastic game form with terminal states; for
 each human h a set 𝒢_h of reach goals (sets of states) with coverage (G1); human policies
 π_h(s, g_h), the robot's policy π_r.
 
-**The chain and what the paper proves about each level.**
 
-| Level | Axioms | What the paper's proposition gives |
+**Steps** (each a Lean deliverable; the paper is `main_text.tex` and `appendix.tex` of the private
+copy; no formula of a metric is defined before step A8).
+
+| Step | Deliverable | Needs |
 |---|---|---|
-| GAC_h^g(s) | (C1)–(C6) | a quasi-arithmetic recursion 1[s ∈ g] + 1[s ∉ g ∪ T] F(E f(GAC(s′))); the form f = id, F = γ_h · id is a *pragmatic choice*, not derived |
-| IP_h(s) | (I1)–(I7) | (I1)–(I4): separable, F(Σ_g f(GAC)); with (I5): f strictly convex; with (I6): f(x) = α x^ζ, ζ > 1; with (I7): IP_h = λ ld Σ_g GAC^ζ |
-| PP(s) | (P0)–(P8) | separable; f(x) = −α 2^(−ξx); PP = −λ ld Σ_h 2^(−ξ IP_h) |
-| TP(s_≥t) | (T1)–(T8) | three forms; the paper picks −λ ld Σ_u γ_r^(u−t) 2^(−η PP(s_u)), η > 0 |
-| LP(s) | (L1)–(L5) | three forms; the paper picks −λ ld E 2^(−ρ TP), ρ > 0 |
+| A1 | S-ADT in its own types: finite acyclic stochastic game form with terminal states, humans and one robot, policies (π_h(s, g_h), π_r), goal sets with (G1), the path law needed by (C1) | Mathlib only |
+| A2 | The abstract objects, without formulas: GAC as a function of (model, profile, human, goal, state); IP, PP, TP, LP as functions of models (whether a level reads only the level below is an axiom, (I1), (P0), (T1), (L1), not part of the type) | A1 |
+| A3 | The operations the axioms use: adding an unreachable goal (I4); discounting all capabilities alike (I6, P5, T7, L4); transfers (I5, P6); adding an all-powerful human or a final state (P4, T4); prepending (T5); swapping (T6); independent products of game forms and policies with conjunction goals (I7, P8, T8, L5), in each reading named in Section 2 | A1, A2 |
+| A4 | The 35 axioms as printed, (C1)–(C6), (I1)–(I7), (P0)–(P8), (T1)–(T8), (L1)–(L5), as predicates on the abstract objects; ambiguities named, each reading with its own code | A2, A3 |
+| A5 | Necessity, I and P levels first (complete in the paper): the reductions to Q1–Q3 (named hypotheses, rule 8a), following the paper's appendix proofs; then T and L | A4 |
+| A6 | The GAC level: Proposition 1 (C1–C6 give the quasi-arithmetic form); the axioms of Section 2 that select f and F; the (C3)/(I7) impossibility as a theorem | A4, A5 |
+| A7 | Independence: for each axiom a model of the others that violates it (over ℚ where possible) | A4 |
+| A8 | Sufficiency of the forms A5 and A6 deliver, each axiom checked (rule 34); only now a formula is a metric | A5, A6 |
+| A9 | G0: on trees with singleton goals, the axioms restated for the count as an abstract object; its form derived (Section 3) | A6, A8 |
 
-Known points to settle first (all in the plan): the necessity proofs rest on three representation
+**Decisions for the user before A1** (working defaults in brackets):
+
+1. Scalars: ℝ throughout Phase A, since (C5), (I2), (P2), (T2), (L2) are continuity axioms and Q1–Q3
+   need ℝ [ℝ; an algebraic sub-result, such as the selection of f and F in Section 2, is stated over
+   an ordered field where that costs nothing].
+2. Location: `SafeAgents/Axiomatics/EMPO/`, importing Mathlib only (plan Section 7.3) [yes].
+3. Q1–Q3 as named hypotheses (rule 8a) rather than proved [named hypotheses; proving them is a
+   separate, later task].
+4. The order: A5 for I and P before A6 for GAC [yes: complete in the paper, and A6 depends on
+   the reading of (I7)].
+5. The readings of the product in (I7), (P8), (T8), (L5) to formalise: synchronous (as printed),
+   sequential, undiscounted [all three, each with its own code; the theorems say which reading
+   they use].
+6. How much of the paper's prose becomes hypotheses: "goals are simple conjunctions",
+   "non-interacting", "one-shot", "averaged over all possible goals" in (C1) [each a named
+   predicate on models].
+
+**Known points (all in the plan).** The necessity proofs rest on three representation
 results, used as named hypotheses (Q1 to Q3, rule 8a); paper axiom (I7) fails for the paper's
 equations (1) and (2) with γ_h < 1 under a synchronous product (question E2); (I7) and the other
 composition axioms need a precise product of game forms; and the GAC level is characterised only
 up to f and F.
 
-**Candidate axioms that select the paper's GAC choice** (the user asked for them, 3 December
-2026; a hand derivation, to be checked in Lean; independence not yet examined). Write the paper's
-form as GAC(s) = F(E f(GAC(s′))) for s ∉ g ∪ T, normalised so that f(0) = 0, and let "fail" be a
+
+## 2. Axioms not in the paper (codes, sources, status)
+
+Codes keep their meaning; a modified axiom gets a new code. All entries below are proposals, with
+hand derivations to be checked in Lean (step A6); none is adopted.
+
+**Axioms that select the GAC form f = id, F = γ · id** (the user asked for them, 3 December
+2026; a hand derivation, to be checked in Lean; independence not yet examined). Write the form of
+Proposition 1 (C1–C6) as GAC(s) = F(E f(GAC(s′))) for s ∉ g ∪ T, normalised so that f(0) = 0, and let "fail" be a
 terminal state outside g (GAC = 0 by (C2)).
 
 - **(CF) Failure scaling.** Mixing the successor law with an independent probability 1 − p of
@@ -48,6 +80,9 @@ terminal state outside g (GAC = 0 by (C2)).
 The derivation is algebraic: it needs no continuity beyond what (C1)–(C6) already give, so it may
 hold over every ordered field. An alternative to (CF) and (CR), not checked: GAC depends only on
 the law of the time at which g is first reached, plus (CD).
+
+Source note: (CD) is in the paper's source as a commented-out axiom (C7), "Consistent Delay
+Discounting", with the same content in ratio form.
 
 **Can (CF) be replaced by multiplicativity over independent success factors?** (the user's
 question, 3 December 2026; notes, not checked.)
@@ -92,30 +127,18 @@ question, 3 December 2026; notes, not checked.)
   and the dynamic-consistency note). Keeping (C3) need not lose all of (I7): a weakened (I7) under
   option (b) or (c) above may still fix F = λ ld at the IP level; to be examined.
 
-**Abstract objects at this level.** Each level is a function of what the level below delivers,
-over a class of models: GAC of (game form, profile, human, goal, state); IP of the family of
-capabilities (GAC_h^g(s))_{g ∈ 𝒢_h}; PP of (IP_h(s))_h; TP of a sequence of PP values; LP of a
-distribution of TP values. The operations the axioms use are named in the axioms themselves:
-adding an unreachable goal (I4), discounting all capabilities alike (I6, P5, T7, L4), transfers
-(I5, P6), adding an all-powerful human or final state (P4, T4), prepending (T5), swapping (T6), and
-independent products (I7, P8, T8, L5).
-
-**First work item.** State S-ADT, the axioms and the propositions in Lean as the paper has them
-(the I- and P-levels first, whose characterisations are complete);
-prove sufficiency for the paper's formulas (with each axiom checked, rule 34); prove the
-reductions to Q1–Q3 (necessity); settle E2; then independence (counterexamples over ℚ).
-
-## 2. Path of generalisation
+## 3. Path of generalisation
 
 **Bridge step G0 (inside S-ADT): goal sets → trajectory goals, from the same axioms.** Restrict
 S-ADT to tree-shaped game forms with singleton goals, 𝒢_h = {{s′} : s′ ∈ S}. On a tree, reaching
 {s′} from s means following the unique path from s to s′, so a singleton goal is a trajectory goal
 (the path; the empty sequence is the goal {s}, with GAC = 1), and singletons off the subtree of s
-have GAC = 0, which (I4) makes irrelevant. With the paper's GAC and IP this gives
-IP_h(s) = ld V_h(s), where V_h is the trajectory count (N2 below), provided h's policy for the goal
-{s′} aims at the next state on the path (the stepwise hypothesis of plan Section 5.6). To be proved:
-this equivalence, and the restatement of the axioms that produce it as axioms on the count V_h
-directly. The trajectory form has one level of aggregation less: GAC and IP merge into the count,
+have GAC = 0, which (I4) makes irrelevant. Order: first the axioms of the GAC and IP levels,
+restricted to this class, are restated as axioms on one abstract object, the count V_h (a function
+of models and states, with IP_h = ld V_h as its definition up to the scale); then its form is
+derived from them, with the hypothesis that h's policy for the goal {s′} aims at the next state on
+the path (the stepwise hypothesis of plan Section 5.6). If the selected forms are the paper's, the
+outcome should be candidate N2 (Section 5); that is a check, not the starting point. The trajectory form has one level of aggregation less: GAC and IP merge into the count,
 and there is no goal set.
 
 **Then the trajectory form is generalised, one kind of data at a time** (the user,
@@ -128,7 +151,7 @@ earlier step is revisited.
 |---|---|---|---|
 | G1 trees → acyclic graphs | a state no longer determines its history | REC (recursive computability); which events enter a goal's sequence (question B4) | trajectory goals are sequences of waypoints, not states |
 | G2 weights on states | w = Ψ/p₀ in finite models | the symmetry among goals (from (I1)) replaced by invariance under splitting into micro-states | the note's (W1), (W2) |
-| G3 unequal step lengths | durations δt per step; discounting per unit time | (I6)-type delay invariance; the levels above (T5)–(T7) | merging consecutive steps; see Section 3 |
+| G3 unequal step lengths | durations δt per step; discounting per unit time | (I6)-type delay invariance; the levels above (T5)–(T7) | merging consecutive steps; see Section 4 |
 | G4 partial observability | information maps; policies read information states | (C1), the recursion | the human model π_h(b_h(x), g_h) |
 | G5 events in continuous time | the event game form; several robots | everything about steps | the measurable layer |
 | G6 weights on humans and on actions | weights w_h; action weights | (P1) anonymity | candidates from the user's draft (private) |
@@ -136,7 +159,8 @@ earlier step is revisited.
 The order of G2 and G3 is open. **The general goal-set version** (IP over an arbitrary 𝒢_h with
 (G1)) is generalised afterwards, once the trajectory form works; it keeps the goal level.
 
-## 3. Operations needed beyond the paper (to be made precise when their step comes)
+## 4. Operations needed beyond the paper (to be made precise when their step comes)
+
 
 1. Splitting a state into micro-states with the same future, nature spreading by weight (G2).
 2. Merging two consecutive steps (G3). Open: whether the merged step's successors are the states
@@ -145,7 +169,20 @@ The order of G2 and G3 is open. **The general goal-set version** (IP over an arb
 3. Inserting an event that h does not aim at (G1 and G5; question B4).
 4. A product of game forms that is exact for the composition axioms (all levels; question E2).
 
-## 4. Candidate formulas for the generalisations (test objects only)
+## 5. Candidates (test objects, after the axioms of their level; rows of the verdict matrix)
+
+**The paper's forms** (what its propositions give, and its pragmatic choices).
+
+| Level | Axioms | What the paper's proposition gives |
+|---|---|---|
+| GAC_h^g(s) | (C1)–(C6) | a quasi-arithmetic recursion 1[s ∈ g] + 1[s ∉ g ∪ T] F(E f(GAC(s′))); the form f = id, F = γ_h · id is a *pragmatic choice*, not derived |
+| IP_h(s) | (I1)–(I7) | (I1)–(I4): separable, F(Σ_g f(GAC)); with (I5): f strictly convex; with (I6): f(x) = α x^ζ, ζ > 1; with (I7): IP_h = λ ld Σ_g GAC^ζ |
+| PP(s) | (P0)–(P8) | separable; f(x) = −α 2^(−ξx); PP = −λ ld Σ_h 2^(−ξ IP_h) |
+| TP(s_≥t) | (T1)–(T8) | three forms; the paper picks −λ ld Σ_u γ_r^(u−t) 2^(−η PP(s_u)), η > 0 |
+| LP(s) | (L1)–(L5) | three forms; the paper picks −λ ld E 2^(−ρ TP), ρ > 0 |
+
+
+**Formulas for the generalisations.**
 
 | Id | Form | Step | Source |
 |---|---|---|---|

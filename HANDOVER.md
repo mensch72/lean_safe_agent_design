@@ -114,6 +114,13 @@ The paths are listed in `.gitignore`; never commit them here.
     γ_h^ζ > γ_r the robot would commit to everything at time zero); look for a weakened (I7)
     (undiscounted, or over sequential composition).
   - **No Lean work on the axiomatics yet** (the user, 3 December 2026): the ideas are notes only.
+  - Plan reworked (the user, 3 December 2026): **axioms first, formulas later.** Stage 3 is split
+    into Phase A (task 3.8, then 3.4 and 3.5: the paper's setting, abstract objects, operations
+    and axioms in Lean; necessity, impossibility, independence; sufficiency of the selected forms)
+    and Phase B (tasks 3.1, 3.2, 3.3, 3.6, 3.7, 3.9: formulas and their consequences). Task 2.1
+    defines no metric formula. The paper is the source: no restating it in notes. The Phase A work
+    plan (steps A1 to A9, decisions 1 to 6) is in `notes/power-axiomatics.md` Section 1 and awaits
+    the user's approval before any Lean work.
 - Working mode (revised 3 December 2026, for cost): main session on a mid-priced model at high
   effort; no multi-agent workflows by default; single agents for well-scoped tasks (one per task,
   not panels), cheaper models for reading, merging and consistency checks; workflows only where
