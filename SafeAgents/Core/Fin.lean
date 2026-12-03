@@ -813,6 +813,73 @@ theorem Staged.table_eq [Zero K] [DecidableEq K] [DecidableEq X]
     tableValue T.step bot xs x = T.value bot x :=
   tableValue_eq bot xs (Staged.readsBelow hT xs h) x hx
 
+/-! ### The reachable states, listed for the table (task 1.12) -/
+
+section Reachable
+
+variable [Zero K] [DecidableEq K]
+
+/-- `y` is a successor of `x`: some move leads from `x` to `y` -/
+def Succ (G : EventGameForm S X Rate K) (x y : X) : Prop := ∃ m, G.IsMove m ∧ m.src = x ∧ m.dst = y
+
+/-- the successors of `x`, in the order of its moves -/
+def succStates (G : EventGameForm S X Rate K) (x : X) : List X := (G.moves x).map Move.dst
+
+theorem mem_succStates (G : EventGameForm S X Rate K) (x y : X) :
+    y ∈ G.succStates x ↔ G.Succ x y := by
+  simp only [succStates, List.mem_map, Succ, G.mem_moves']
+  constructor
+  · rintro ⟨m, ⟨h1, h2⟩, h3⟩; exact ⟨m, h2, h1, h3⟩
+  · rintro ⟨m, h2, h1, h3⟩; exact ⟨m, ⟨h1, h2⟩, h3⟩
+
+theorem succStates_rank {G : EventGameForm S X Rate K} (hG : G.RankLaw) :
+    ∀ x, ∀ y ∈ G.succStates x, G.rank y < G.rank x := fun x y hy => by
+  obtain ⟨m, hm, hsrc, rfl⟩ := (G.mem_succStates x y).1 hy
+  exact hsrc ▸ hG m hm
+
+variable [DecidableEq X]
+
+/-- **the states reachable from `x₀`**, each once, sorted by decreasing rank: the list for the
+table evaluator -/
+def reachableStates (G : EventGameForm S X Rate K) (x₀ : X) : List X :=
+  reachSorted G.succStates G.rank x₀
+
+/-- the list holds exactly the states reachable from `x₀` -/
+theorem mem_reachableStates {G : EventGameForm S X Rate K} (hG : G.RankLaw) (x₀ y : X) :
+    y ∈ G.reachableStates x₀ ↔ Relation.ReflTransGen G.Succ x₀ y := by
+  rw [reachableStates, mem_reachSorted (G.succStates_rank hG)]
+  have : (fun a b => b ∈ G.succStates a) = G.Succ := by
+    funext a b; exact propext (G.mem_succStates a b)
+  rw [this]
+
+/-- a list sorted by decreasing rank and closed under successors passes the check of the
+table -/
+theorem closedB_of_sorted {G : EventGameForm S X Rate K} (hG : G.RankLaw) :
+    ∀ L : List X, L.Pairwise (fun a b => G.rank b ≤ G.rank a) →
+      (∀ y ∈ L, ∀ z ∈ G.succStates y, z ∈ L) → G.closedB L = true
+  | [], _, _ => rfl
+  | a :: xs, hP, hcl => by
+    obtain ⟨h1, h2, h3⟩ := sorted_closed_tail (G.succStates_rank hG) _ hP hcl a xs rfl
+    simp only [closedB, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq]
+    refine ⟨fun m hm => ?_, closedB_of_sorted hG xs h3 h2⟩
+    obtain ⟨hsrc, hm'⟩ := (G.mem_moves' a m).1 hm
+    exact ⟨h1 _ (List.mem_map.2 ⟨m, hm, rfl⟩), hsrc ▸ hG m hm'⟩
+
+/-- **the list of reachable states passes the check of the table** -/
+theorem closedB_reachableStates {G : EventGameForm S X Rate K} (hG : G.RankLaw) (x₀ : X) :
+    G.closedB (G.reachableStates x₀) = true :=
+  closedB_of_sorted hG _ (reachSorted_pairwise _ _) (reachSorted_closed (G.succStates_rank hG) x₀)
+
+/-- the table over the reachable states computes every local staged recursion at every state
+reachable from `x₀` -/
+theorem Staged.table_eq_reachable {G : EventGameForm S X Rate K} (hG : G.RankLaw)
+    {β γ δ : Type} {T : Staged G β γ δ} (hT : T.Local) (bot : X → β) (x₀ x : X)
+    (hx : Relation.ReflTransGen G.Succ x₀ x) :
+    tableValue T.step bot (G.reachableStates x₀) x = T.value bot x :=
+  Staged.table_eq hT bot _ (closedB_reachableStates hG x₀) x ((mem_reachableStates hG x₀ x).2 hx)
+
+end Reachable
+
 /-! ### Linear metrics on a closed model -/
 
 section LinearMetric

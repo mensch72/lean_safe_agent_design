@@ -130,6 +130,11 @@ theorem prof_legal : prof.Legal := (Profile.legalB_iff prof).1 (by decide +kerne
 /-- the check of the table evaluator: every move lands later in `states` and lowers the rank -/
 theorem game_closed : game.closedB states = true := by decide +kernel
 
+/-- the computed list of reachable states also passes the check (task 1.12); it differs from
+`states` only in the order of states of equal rank -/
+theorem game_reachable_closed : game.closedB (game.reachableStates .s0) = true :=
+  closedB_reachableStates game_wf.rank_lt .s0
+
 /-- the rank law of the GAC kernel, from the general theorem (not by evaluation) -/
 theorem game_rankDecreasing : RankDecreasingL game.rank (game.gacKernel () prof goal) :=
   game.linKernel_rankDecreasing game_wf.rank_lt () prof prof_legal.onMenu _
