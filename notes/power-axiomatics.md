@@ -126,6 +126,27 @@ question, 3 December 2026; notes, not checked.)
   flexible (an argument to be made precise; it relates to the commitment results of the paper
   and the dynamic-consistency note). Keeping (C3) need not lose all of (I7): a weakened (I7) under
   option (b) or (c) above may still fix F = λ ld at the IP level; to be examined.
+- *Way out (d): γ_h may depend on the game* (the user's idea, 3 December 2026; first look, not
+  checked). Weaken the axioms so that γ_h = γ_h(Γ), with γ_h(Γ¹ × Γ²) = γ_h(Γ¹) γ_h(Γ²).
+  - Where the weakening sits: (C4) and (C5) give, for a fixed game, a recursion function Φ with
+    γ_h := Φ(δ₁) (appendix of the paper). The axioms do not say whether Φ is one function for
+    all games or one per game. (d) is the reading "one per game", so it is a choice of quantifier
+    order, plus the multiplicativity of γ_h under products as a new axiom (code to be given).
+  - One-shot synchronous products: GAC(g¹ × g²) = γ_h(Γ¹ × Γ²) p₁ p₂ = GAC¹ · GAC², so the conflict
+    of the impossibility above disappears there, and (C3) holds in each game.
+  - Multi-step products: the conjunction is discounted at the later hitting time,
+    (γ₁γ₂)^max(T₁,T₂), against γ₁^T₁ γ₂^T₂ for the product; equal only if T₁ = T₂. Reasons 2 and 3
+    of question E2 (absorbing goals, product of goal-conditioned policies) are untouched. So (d)
+    alone rescues (I7) on one-shot products only. That matches (T8) and (L5), which the paper
+    states for one-shot games; (I7) and (P8) would need the same restriction, or (d) combined
+    with (c).
+  - Open: which γ_h(Γ) are admissible. Multiplicativity under products suggests
+    γ_h(Γ) = exp(−c · d(Γ)) with d additive under products (for example d = ln of the number of
+    states, giving γ_h = |S|^(−c)); but a game's factorisation is not unique, and γ_h must not
+    change under relabelling or under adding unreachable states, which rules out a plain state
+    count. Also open: whether a game-dependent γ_h clashes with (C1) (GAC depends only on the
+    probabilities of trajectories), and what it does to the comparison of γ_h^ζ with γ_r in the
+    early-commitment argument.
 
 ## 3. Path of generalisation
 
