@@ -3423,6 +3423,8 @@ which needs no core, and may therefore begin before Stage 2 ends.
   split into necessity, independence and sufficiency. The source is the paper itself: its setting,
   axioms and propositions are stated in Lean directly from the paper, without an intermediate
   write-up. Steps, in this order:
+  Scalars as decision 15 fixes them: everything over the generic field where possible (setting,
+  objects, operations, axioms, sufficiency, algebraic steps), necessity over ℝ.
   (a) The paper's setting S-ADT as the paper has it, in its own types: discrete time, steps of
   equal length, full observability, many humans and one robot, a finite acyclic stochastic game
   form with terminal states, goal sets with coverage (G1). It needs no core; the embedding into
@@ -3441,9 +3443,10 @@ which needs no core, and may therefore begin before Stage 2 ends.
   (their characterisations in the paper are complete), then the GAC level with the further axioms
   that fix f and F, then T and L; through the reductions to Q1–Q3 (below). A set of axioms
   without a model is an impossibility theorem.
-  (e) Independence: for each axiom, a model of the others that violates it, over ℚ where
-  possible. Such models are counterexamples, not candidates.
-  (f) Sufficiency of the forms that (d) delivers, with each axiom checked (rule 34). Only here
+  (e) Independence: for each axiom, a model of the others that violates it, over ℚ and lifted
+  to every field. Such models are counterexamples, not candidates.
+  (f) Sufficiency of the forms that (d) delivers, over the generic field in log-free form, with
+  each axiom checked (rule 34). Only here
   does a formula become a Lean definition of a metric.
   (g) The bridge G0 and the generalisation steps G1 to G6 (`notes/power-axiomatics.md`): on
   tree-shaped games with singleton goals, the axioms restated for the trajectory count as an

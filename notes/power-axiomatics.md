@@ -26,24 +26,31 @@ copy; no formula of a metric is defined before step A8).
 | A4 | The 35 axioms as printed, (C1)–(C6), (I1)–(I7), (P0)–(P8), (T1)–(T8), (L1)–(L5), as predicates on the abstract objects; ambiguities named, each reading with its own code | A2, A3 |
 | A5 | Necessity, I and P levels first (complete in the paper): the reductions to Q1–Q3 (named hypotheses, rule 8a), following the paper's appendix proofs; then T and L | A4 |
 | A6 | The GAC level: Proposition 1 (C1–C6 give the quasi-arithmetic form); the axioms of Section 2 that select f and F; the (C3)/(I7) impossibility as a theorem | A4, A5 |
-| A7 | Independence: for each axiom a model of the others that violates it (over ℚ where possible) | A4 |
-| A8 | Sufficiency of the forms A5 and A6 deliver, each axiom checked (rule 34); only now a formula is a metric | A5, A6 |
+| A7 | Independence: for each axiom a model of the others that violates it (over ℚ, lifted to every field) | A4 |
+| A8 | Sufficiency of the forms A5 and A6 deliver, over K in log-free form, each axiom checked (rule 34); only now a formula is a metric | A5, A6 |
 | A9 | G0: on trees with singleton goals, the axioms restated for the count as an abstract object; its form derived (Section 3) | A6, A8 |
+
+**Already decided, not questions** (plan decision 15 and the amendment to decision 7):
+
+- Scalars: the generic field K wherever possible, ℝ only where necessary. The setting, the
+  abstract objects, the operations and the axioms are stated over a linearly ordered field K
+  (the continuity axioms (C5), (I2), (P2), (T2), (L2) in its order topology); sufficiency over K
+  in log-free form with natural-number parameters, instantiated at ℝ; independence by
+  counterexamples over ℚ, lifted to every field; necessity over ℝ, since in a non-Archimedean
+  field the functional equations have further solutions. Algebraic steps (for example the
+  selection of f and F by (CF), (CR), (CD) in Section 2) are stated over K. Logarithms appear only
+  over ℝ.
+- Q1–Q3 and other established theorems enter as named hypotheses (rule 8a).
 
 **Decisions for the user before A1** (working defaults in brackets):
 
-1. Scalars: ℝ throughout Phase A, since (C5), (I2), (P2), (T2), (L2) are continuity axioms and Q1–Q3
-   need ℝ [ℝ; an algebraic sub-result, such as the selection of f and F in Section 2, is stated over
-   an ordered field where that costs nothing].
-2. Location: `SafeAgents/Axiomatics/EMPO/`, importing Mathlib only (plan Section 7.3) [yes].
-3. Q1–Q3 as named hypotheses (rule 8a) rather than proved [named hypotheses; proving them is a
-   separate, later task].
-4. The order: A5 for I and P before A6 for GAC [yes: complete in the paper, and A6 depends on
+1. Location: `SafeAgents/Axiomatics/EMPO/`, importing Mathlib only (plan Section 7.3) [yes].
+2. The order: A5 for I and P before A6 for GAC [yes: complete in the paper, and A6 depends on
    the reading of (I7)].
-5. The readings of the product in (I7), (P8), (T8), (L5) to formalise: synchronous (as printed),
+3. The readings of the product in (I7), (P8), (T8), (L5) to formalise: synchronous (as printed),
    sequential, undiscounted [all three, each with its own code; the theorems say which reading
    they use].
-6. How much of the paper's prose becomes hypotheses: "goals are simple conjunctions",
+4. How much of the paper's prose becomes hypotheses: "goals are simple conjunctions",
    "non-interacting", "one-shot", "averaged over all possible goals" in (C1) [each a named
    predicate on models].
 
