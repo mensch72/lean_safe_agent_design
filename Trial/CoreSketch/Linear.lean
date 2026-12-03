@@ -1,0 +1,343 @@
+import Trial.CoreSketch.Meas
+
+/-!
+# The recursion on the rank and the linear solution operator: reference layer (choice L5)
+
+* `rankRec F bot n` iterates a one-step operator `F : X → (X → β) → β` with fuel `n`.
+* `rankFix rank F bot x := rankRec F bot (rank x + 1) x`.  If `F x v` reads `v` only at states of
+  smaller rank (`RankLocal`), `rankFix` is the unique solution of `v x = F x v` (`rankFix_eq`,
+  `rankFix_unique`).  `β` is arbitrary: scalars, vectors, sets of vectors, measures.
+* `rankFix_rel` carries a relation through two recursions without any rank law; monotonicity,
+  homogeneity and transfer of every instance follow from it.
+* The linear solver `linSolve rank c k` is the instance `F x v = c x + Meas.expect (k x) v`, for a
+  kernel `k : Kern K X X` of finitely supported functions, with values in a module over a
+  semiring (C12, F10).  No subtraction and no order are used.  It is the reference; examples are
+  evaluated by the table evaluator of `Design/Eval.lean`.
+* Exact lumping (`linSolve_lump`) and elimination (`elimination`, `elimKernel_trans`) are
+  equations between solutions and between kernels.
+-/
+
+namespace SafeAgents
+
+variable {X Y β : Type}
+
+/-! ### The generic recursion on the rank (C28) -/
+
+/-- iterate the one-step operator `F` with fuel `n`, starting from `bot` -/
+def rankRec (F : X → (X → β) → β) (bot : X → β) : ℕ → X → β
+  | 0, x => bot x
+  | n + 1, x => F x (rankRec F bot n)
+
+/-- `F x v` depends on `v` only at states of rank below the rank of `x` -/
+def RankLocal (rank : X → ℕ) (F : X → (X → β) → β) : Prop :=
+  ∀ x v v', (∀ y, rank y < rank x → v y = v' y) → F x v = F x v'
+
+/-- the solution by backward induction on the rank -/
+def rankFix (rank : X → ℕ) (F : X → (X → β) → β) (bot : X → β) (x : X) : β :=
+  rankRec F bot (rank x + 1) x
+
+theorem rankRec_stable {rank : X → ℕ} {F : X → (X → β) → β} (h : RankLocal rank F)
+    (bot : X → β) :
+    ∀ n m x, rank x < n → rank x < m → rankRec F bot n x = rankRec F bot m x := by
+  intro n
+  induction n with
+  | zero => intro m x hn; exact absurd hn (Nat.not_lt_zero _)
+  | succ n ih =>
+    intro m x hn hm
+    cases m with
+    | zero => exact absurd hm (Nat.not_lt_zero _)
+    | succ m =>
+      show F x (rankRec F bot n) = F x (rankRec F bot m)
+      apply h
+      intro y hy
+      exact ih m y (by omega) (by omega)
+
+/-- **Defining equation** of the recursion on the rank. -/
+theorem rankFix_eq {rank : X → ℕ} {F : X → (X → β) → β} (h : RankLocal rank F) (bot : X → β)
+    (x : X) : rankFix rank F bot x = F x (rankFix rank F bot) := by
+  show F x (rankRec F bot (rank x)) = _
+  apply h
+  intro y hy
+  exact rankRec_stable h bot _ _ y hy (Nat.lt_succ_self _)
+
+/-- **Uniqueness**: every solution of `v x = F x v` is the one computed by the recursion. -/
+theorem rankFix_unique {rank : X → ℕ} {F : X → (X → β) → β} (h : RankLocal rank F)
+    (bot : X → β) (v : X → β) (hv : ∀ x, v x = F x v) : v = rankFix rank F bot := by
+  funext x
+  induction hn : rank x using Nat.strong_induction_on generalizing x with
+  | _ n ih =>
+    rw [hv x, rankFix_eq h bot x]
+    apply h
+    intro y hy
+    exact ih (rank y) (hn ▸ hy) y rfl
+
+/-- **Relational induction**: a relation that the two one-step operators preserve holds between
+the two solutions.  No rank law is needed. -/
+theorem rankFix_rel {γ : Type} (R : β → γ → Prop) (rank : X → ℕ) {F : X → (X → β) → β}
+    {F' : X → (X → γ) → γ} {bot : X → β} {bot' : X → γ} (hbot : ∀ x, R (bot x) (bot' x))
+    (hF : ∀ x v v', (∀ y, R (v y) (v' y)) → R (F x v) (F' x v')) (x : X) :
+    R (rankFix rank F bot x) (rankFix rank F' bot' x) := by
+  have key : ∀ n x, R (rankRec F bot n x) (rankRec F' bot' n x) := by
+    intro n
+    induction n with
+    | zero => exact hbot
+    | succ n ih => intro x; exact hF x _ _ ih
+  exact key _ x
+
+/-! ### The linear system `V = c + K V` -/
+
+section Linear
+
+variable {K V : Type} [Semiring K] [AddCommMonoid V] [Module K V]
+
+/-- one step of the linear system: `c x + ∑ y, k x y • v y` -/
+def linStep (c : X → V) (k : Kern K X X) (x : X) (v : X → V) : V := c x + Meas.expect (k x) v
+
+/-- the rank law of a kernel: every transition of non-zero weight lowers the rank (C9) -/
+def RankDecreasing (rank : X → ℕ) (k : Kern K X X) : Prop :=
+  ∀ x, ∀ y ∈ (k x).support, rank y < rank x
+
+theorem linStep_local {rank : X → ℕ} {k : Kern K X X} (h : RankDecreasing rank k) (c : X → V) :
+    RankLocal rank (linStep c k) := fun x _ _ hvv =>
+  congrArg (c x + ·) (Meas.expect_congr fun y hy => hvv y (h x y hy))
+
+/-- **The linear solution operator**: the solution of `V = c + K V` by backward induction on the
+rank, with values in a module. -/
+def linSolve (rank : X → ℕ) (c : X → V) (k : Kern K X X) : X → V :=
+  rankFix rank (linStep c k) 0
+
+/-- **Defining equation**: `V x = c x + ∑ y, k x y • V y`. -/
+theorem linSolve_eq {rank : X → ℕ} {k : Kern K X X} (h : RankDecreasing rank k) (c : X → V)
+    (x : X) : linSolve rank c k x = c x + Meas.expect (k x) (linSolve rank c k) :=
+  rankFix_eq (linStep_local h c) 0 x
+
+/-- **Uniqueness** of the solution of `V = c + K V`. -/
+theorem linSolve_unique {rank : X → ℕ} {k : Kern K X X} (h : RankDecreasing rank k)
+    (c : X → V) (v : X → V) (hv : ∀ x, v x = c x + Meas.expect (k x) v) :
+    v = linSolve rank c k :=
+  rankFix_unique (linStep_local h c) 0 v hv
+
+/-- the solution does not depend on the rank function -/
+theorem linSolve_rank_irrel {rank rank' : X → ℕ} {k : Kern K X X} (h : RankDecreasing rank k)
+    (h' : RankDecreasing rank' k) (c : X → V) : linSolve rank c k = linSolve rank' c k :=
+  linSolve_unique h' c _ (linSolve_eq h c)
+
+/-- at a state without outgoing weight the value is the constant (no rank law needed) -/
+theorem linSolve_of_zero {rank : X → ℕ} {k : Kern K X X} (c : X → V) (x : X) (hx : k x = 0) :
+    linSolve rank c k x = c x := by
+  show c x + Meas.expect (k x) _ = c x
+  rw [hx, Meas.expect_zero, add_zero]
+
+/-- the solution is additive in the constant -/
+theorem linSolve_add {rank : X → ℕ} {k : Kern K X X} (h : RankDecreasing rank k) (c c' : X → V) :
+    linSolve rank (fun x => c x + c' x) k
+      = fun x => linSolve rank c k x + linSolve rank c' k x := by
+  symm
+  apply linSolve_unique h
+  intro x
+  rw [linSolve_eq h c x, linSolve_eq h c' x, Meas.expect_add_fun]
+  abel
+
+/-- the solution is homogeneous in the constant (no rank law needed) -/
+theorem linSolve_smul {S : Type} [Monoid S] [DistribMulAction S V] [SMulCommClass S K V] (s : S)
+    (rank : X → ℕ) (c : X → V) (k : Kern K X X) (x : X) :
+    linSolve rank (fun x => s • c x) k x = s • linSolve rank c k x :=
+  rankFix_rel (fun w v => w = s • v) rank (fun _ => (smul_zero s).symm)
+    (fun x v v' hv => by rw [linStep, linStep, funext hv, Meas.expect_smul_fun, smul_add]) x
+
+/-- **Exact lumping.**  If `p` pushes the kernel `k` forward to `k'` (an equation between
+kernels) and `c = c' ∘ p`, the solution of the fine system is the solution of the coarse system
+composed with `p`. -/
+theorem linSolve_lump (p : X → Y) {rank : X → ℕ} {rank' : Y → ℕ} {k : Kern K X X}
+    {k' : Kern K Y Y} (hk : RankDecreasing rank k) (hk' : RankDecreasing rank' k') (c' : Y → V)
+    (hp : ∀ x, Meas.map p (k x) = k' (p x)) :
+    linSolve rank (c' ∘ p) k = linSolve rank' c' k' ∘ p := by
+  refine (linSolve_unique hk _ _ fun x => ?_).symm
+  rw [Function.comp_apply, linSolve_eq hk' c' (p x), ← hp x, Meas.expect_map]
+  rfl
+
+end Linear
+
+/-! ### Monotonicity (the only place where an order is needed) -/
+
+/-- the solution is monotone in the constant when the kernel has non-negative weights; values in
+an ordered module; no rank law needed -/
+theorem linSolve_mono {K V : Type} [Semiring K] [PartialOrder K] [AddCommMonoid V]
+    [PartialOrder V] [IsOrderedAddMonoid V] [Module K V] [PosSMulMono K V] (rank : X → ℕ)
+    (k : Kern K X X) (hk : ∀ x, Meas.NonNeg (k x)) (c c' : X → V) (hc : ∀ x, c x ≤ c' x) (x : X) :
+    linSolve rank c k x ≤ linSolve rank c' k x :=
+  rankFix_rel (· ≤ ·) rank (fun _ => le_rfl)
+    (fun x _ _ hv => add_le_add (hc x) (Meas.expect_mono (hk x) fun a _ => hv a)) x
+
+/-! ### Transfer along a homomorphism of scalars -/
+
+section Transfer
+
+variable {K L V W : Type} [Semiring K] [Semiring L] [AddCommMonoid V] [Module K V]
+  [AddCommMonoid W] [Module L W]
+
+/-- **Transfer lemma for the linear solver.**  The solution commutes with a ring homomorphism
+`φ : K →+* L` of the scalars and a `φ`-semilinear map `ψ` of the values (no rank law needed).
+With `φ` strictly monotone (for example `Rat.castHom`), the laws transfer as well
+(`Meas.isProb_mapK_iff`), so a value computed over `ℚ` holds over every ordered field. -/
+theorem linSolve_mapK (φ : K →+* L) (ψ : V →ₛₗ[φ] W) (rank : X → ℕ) (c : X → V)
+    (k : Kern K X X) (x : X) :
+    linSolve rank (fun x => ψ (c x)) (fun x => Meas.mapK φ (k x)) x = ψ (linSolve rank c k x) :=
+  rankFix_rel (fun w v => w = ψ v) rank (fun _ => (map_zero ψ).symm)
+    (fun x v v' hv => by
+      rw [linStep, linStep, funext hv, Meas.expect_mapK, map_add]) x
+
+/-- the scalar case -/
+theorem linSolve_mapK_scalar {K L : Type} [Semiring K] [Semiring L] (φ : K →+* L)
+    (rank : X → ℕ) (c : X → K) (k : Kern K X X) (x : X) :
+    linSolve rank (fun x => φ (c x)) (fun x => Meas.mapK φ (k x)) x = φ (linSolve rank c k x) :=
+  linSolve_mapK φ φ.toSemilinearMap rank c k x
+
+/-- the rank law is preserved and reflected by an injective change of scalars -/
+theorem rankDecreasing_mapK_iff {K L : Type} [Semiring K] [Semiring L] (φ : K →+* L)
+    (hφ : Function.Injective φ) (rank : X → ℕ) (k : Kern K X X) :
+    RankDecreasing rank (fun x => Meas.mapK φ (k x)) ↔ RankDecreasing rank k := by
+  have h0 : ∀ x y, y ∈ (Meas.mapK φ (k x)).support ↔ y ∈ (k x).support := fun x y => by
+    simp only [Finsupp.mem_support_iff, Meas.mapK_apply, ne_eq, ← map_zero φ, hφ.eq_iff]
+  exact forall_congr' fun x => forall_congr' fun y => by rw [h0]
+
+end Transfer
+
+/-! ### Elimination (Schur complement without subtraction)
+
+`Z` is the set of eliminated states.  `elimConst` and `elimKernel` are the first-arrival constant
+and kernel.  Because measures are extensional, the one-step equation of `elimKernel` is an
+instance of `rankFix_eq`, exactness is an equation between solutions, and transitivity is an
+equation between kernels. -/
+
+section Elimination
+
+variable {K V : Type} [Semiring K] [AddCommMonoid V] [Module K V]
+
+/-- the kernel restricted to transitions into `Z` -/
+noncomputable def restrictTo (k : Kern K X X) (Z : Set X) [DecidablePred (· ∈ Z)] : Kern K X X :=
+  fun x => (k x).filter (· ∈ Z)
+
+/-- `c̃ = c + K_{·Z} (I − K_ZZ)⁻¹ c_Z`: the constant accumulated before the first retained state -/
+noncomputable def elimConst (rank : X → ℕ) (c : X → V) (k : Kern K X X) (Z : Set X)
+    [DecidablePred (· ∈ Z)] : X → V :=
+  linSolve rank c (restrictTo k Z)
+
+/-- one step of the first-arrival kernel: go to `y`; continue if it is eliminated, else stop -/
+noncomputable def elimStep (k : Kern K X X) (Z : Set X) [DecidablePred (· ∈ Z)] (x : X)
+    (kt : Kern K X X) : Meas K X :=
+  Meas.bind (k x) fun y => if y ∈ Z then kt y else Meas.pure y
+
+/-- `K̃ = K_{·Y} + K_{·Z} (I − K_ZZ)⁻¹ K_ZY`: the kernel of first arrival at a retained state -/
+noncomputable def elimKernel (rank : X → ℕ) (k : Kern K X X) (Z : Set X)
+    [DecidablePred (· ∈ Z)] : Kern K X X :=
+  rankFix rank (elimStep k Z) fun _ => 0
+
+variable {rank : X → ℕ} {k : Kern K X X} (Z : Set X) [DecidablePred (· ∈ Z)]
+
+theorem restrictTo_rankDecreasing (h : RankDecreasing rank k) :
+    RankDecreasing rank (restrictTo k Z) := fun x y hy => by
+  rw [restrictTo, Finsupp.support_filter, Finset.mem_filter] at hy
+  exact h x y hy.1
+
+theorem expect_restrictTo (x : X) (f : X → V) :
+    Meas.expect (restrictTo k Z x) f = Meas.expect (k x) fun y => if y ∈ Z then f y else 0 := by
+  unfold restrictTo Meas.expect
+  rw [Finsupp.sum_filter_index, Finsupp.support_filter, Finset.sum_filter, Finsupp.sum]
+  exact Finset.sum_congr rfl fun y _ => by by_cases hz : y ∈ Z <;> simp [hz]
+
+/-- the one-step equation of the first-arrival kernel, **as an equation between measures** -/
+theorem elimKernel_eq (h : RankDecreasing rank k) (x : X) :
+    elimKernel rank k Z x
+      = Meas.bind (k x) fun y => if y ∈ Z then elimKernel rank k Z y else Meas.pure y := by
+  refine rankFix_eq (F := elimStep k Z) (fun x v v' hvv => ?_) _ x
+  exact Meas.expect_congr fun y hy => by rw [hvv y (h x y hy)]
+
+/-- exactness, one-step form: the full solution satisfies the eliminated system -/
+theorem elimination_step (h : RankDecreasing rank k) (c : X → V) (x : X) :
+    linSolve rank c k x
+      = elimConst rank c k Z x + Meas.expect (elimKernel rank k Z x) (linSolve rank c k) := by
+  induction hn : rank x using Nat.strong_induction_on generalizing x with
+  | _ n ih =>
+    conv_lhs => rw [linSolve_eq h c x]
+    rw [elimKernel_eq Z h, Meas.expect_bind, elimConst,
+      linSolve_eq (restrictTo_rankDecreasing Z h) c x, expect_restrictTo, add_assoc,
+      ← Meas.expect_add_fun]
+    congr 1
+    refine Meas.expect_congr fun y hy => ?_
+    have hlt : rank y < n := hn ▸ h x y hy
+    by_cases hz : y ∈ Z
+    · simp only [hz, ↓reduceIte]
+      exact ih (rank y) hlt y rfl
+    · simp [hz]
+
+/-- the eliminated kernel reaches retained states only, and obeys the rank law -/
+theorem elimKernel_support (h : RankDecreasing rank k) (x y : X)
+    (hy : y ∈ (elimKernel rank k Z x).support) : y ∉ Z ∧ rank y < rank x := by
+  induction hn : rank x using Nat.strong_induction_on generalizing x with
+  | _ n ih =>
+    rw [elimKernel_eq Z h, Finsupp.mem_support_iff, Meas.bind_apply, Meas.expect, Finsupp.sum] at hy
+    obtain ⟨a, ha, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero hy
+    have hlt : rank a < n := hn ▸ h x a ha
+    have hne' : (if a ∈ Z then elimKernel rank k Z a else Meas.pure a) y ≠ 0 :=
+      fun h0 => hne (by rw [h0, smul_zero])
+    by_cases hz : a ∈ Z
+    · simp only [hz, ↓reduceIte] at hne'
+      obtain ⟨h1, h2⟩ := ih (rank a) hlt a (Finsupp.mem_support_iff.2 hne') rfl
+      exact ⟨h1, lt_trans h2 hlt⟩
+    · simp only [hz, ↓reduceIte, Meas.pure] at hne'
+      classical
+      have hay : a = y := by
+        by_contra hay
+        exact hne' (by simp [hay])
+      exact hay ▸ ⟨hz, hlt⟩
+
+theorem elimKernel_rankDecreasing (h : RankDecreasing rank k) :
+    RankDecreasing rank (elimKernel rank k Z) := fun x y hy => (elimKernel_support Z h x y hy).2
+
+/-- **Elimination is exact**, as an equation: the solution of the eliminated system `(c̃, K̃)` is
+the solution of the full system (on all states, hence on the retained ones). -/
+theorem elimination (h : RankDecreasing rank k) (c : X → V) :
+    linSolve rank (elimConst rank c k Z) (elimKernel rank k Z) = linSolve rank c k :=
+  (linSolve_unique (elimKernel_rankDecreasing Z h) _ _ (elimination_step Z h c)).symm
+
+/-- exactness on the subtype of retained states: the eliminated system, restricted to the
+retained states, has the restriction of the full solution as its solution -/
+theorem elimination_subtype (h : RankDecreasing rank k) (c : X → V) :
+    linSolve (fun x : {x // x ∉ Z} => rank x.1) (fun x => elimConst rank c k Z x.1)
+        (fun x => (elimKernel rank k Z x.1).subtypeDomain (· ∉ Z))
+      = fun x => linSolve rank c k x.1 := by
+  have hr : RankDecreasing (fun x : {x // x ∉ Z} => rank x.1)
+      (fun x => (elimKernel rank k Z x.1).subtypeDomain (· ∉ Z)) := fun x y hy =>
+    elimKernel_rankDecreasing Z h x.1 y.1 (by simpa using hy)
+  refine (linSolve_unique hr _ _ fun x => ?_).symm
+  rw [elimination_step Z h c x.1]
+  congr 1
+  exact (Finsupp.sum_subtypeDomain_index (h := fun a w => w • linSolve rank c k a)
+    fun y hy => (elimKernel_support Z h x.1 y hy).1).symm
+
+/-- **Elimination is transitive**, as an equation between kernels: eliminating `Z₁` and then
+`Z₂ ⊇ Z₁` gives the kernel of eliminating `Z₂` at once. -/
+theorem elimKernel_trans (h : RankDecreasing rank k) (Z₁ Z₂ : Set X) [DecidablePred (· ∈ Z₁)]
+    [DecidablePred (· ∈ Z₂)] (h₁₂ : Z₁ ⊆ Z₂) :
+    elimKernel rank (elimKernel rank k Z₁) Z₂ = elimKernel rank k Z₂ := by
+  have h1 := elimKernel_rankDecreasing Z₁ h
+  funext x
+  induction hn : rank x using Nat.strong_induction_on generalizing x with
+  | _ n ih =>
+    rw [elimKernel_eq Z₂ h1 x, elimKernel_eq Z₁ h x, Meas.bind_assoc, elimKernel_eq Z₂ h x]
+    refine Meas.expect_congr fun y hy => ?_
+    have hlt : rank y < n := hn ▸ h x y hy
+    by_cases hz1 : y ∈ Z₁
+    · simp only [hz1, h₁₂ hz1, ↓reduceIte]
+      rw [← elimKernel_eq Z₂ h1 y]
+      exact ih (rank y) hlt y rfl
+    · simp only [hz1, ↓reduceIte, Meas.pure_bind]
+      by_cases hz2 : y ∈ Z₂
+      · simp only [hz2, ↓reduceIte]
+        exact ih (rank y) hlt y rfl
+      · simp only [hz2, ↓reduceIte]
+
+end Elimination
+
+end SafeAgents

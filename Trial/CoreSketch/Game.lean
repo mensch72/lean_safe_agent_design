@@ -1,0 +1,855 @@
+import Trial.CoreSketch.Eval
+
+/-!
+# The finite event game form (choices L2, L3, L4, L7)
+
+Layout, in the style of `GTree S O K` of the responsibility library:
+
+* `GameSig` : the static signature, fixed before the states: movers with their kinds, event (move)
+  types with their owners, information states, one global action type, and the **menu**
+  `menu : E → B → List A`, a function of the event type and the mover's information state (C1).
+* `EventGame S X Rate K` : the dynamics on an opaque state type `X` (F5).  Its fields are **data**:
+  weighted lists with explicit finite supports (C35).  `X` needs no `Fintype` and no enumeration.
+* `EventGame.WF` : the well-formedness predicate (laws of the data, stated with the '≠ 0'
+  proposition `FinDist.Charges`), with the Boolean checker `wfB`.
+* named predicates that are deliberately *not* part of `WF` (C3, C4, C7): `NoAbsentMindedness`,
+  `PerfectRecall`, `TreeShaped`, `InstantSubmoves`, `WaypointBeforeEnd`.
+* `Profile S K` : behavioural policies on labels `(e, b)` (F4, C2); `Profile.update` varies one
+  mover's policy; `moveLaw`, `step`, `pathLaw` close the model.  They are built from `bind`, `map`
+  and `reweight` only, so their denotations are given by the agreement lemmas of `Dist.lean`.
+* `Staged G β γ δ` : the staged structure of one move for the generic recursion on the rank
+  (C28), with three value types; `Staged.table_eq` is the agreement lemma of its table evaluator.
+
+Words (C24, C25): a *move* is one mover acting, of type `e : S.E`; an *event* is a maximal run of
+moves ending with a waypoint move; `K` is the field; the kernel of `V = c + K V` is written `k`.
+-/
+
+namespace SafeAgents
+
+/-- the three kinds of movers (C5) -/
+inductive Kind : Type
+  | player
+  | chance
+  | ambiguity
+  deriving DecidableEq, Repr
+
+/-- The static signature of a finite event game form. -/
+structure GameSig where
+  /-- movers: players (AI and non-AI), chance, the ambiguity agent -/
+  M : Type
+  /-- event types (types of moves) -/
+  E : Type
+  /-- information states (labels of information sets), one type for all movers -/
+  B : Type
+  /-- actions, one type for all movers (L3; C6) -/
+  A : Type
+  [decM : DecidableEq M]
+  [decE : DecidableEq E]
+  [decB : DecidableEq B]
+  [decA : DecidableEq A]
+  /-- the kind of each mover -/
+  kind : M → Kind
+  /-- the owner of each event type: the one mover of a move of that type (F2) -/
+  owner : E → M
+  /-- the actions available in a move of type `e` to its owner in information state `b`, in a
+  fixed order (C1: availability is a function of the mover's information) -/
+  menu : E → B → List A
+
+attribute [instance] GameSig.decM GameSig.decE GameSig.decB GameSig.decA
+
+/-- a label: what a policy reads at a move, the event type and the owner's information state.
+The label determines the mover and the menu (C1, C2). -/
+abbrev GameSig.Label (S : GameSig) : Type := S.E × S.B
+
+/-- the mover of a label -/
+abbrev GameSig.mover (S : GameSig) (l : S.Label) : S.M := S.owner l.1
+
+/-- the signature whose actions carry a memory to be written (C33): a constructor for a change
+that a plain structure update does not allow because of the instance fields -/
+def GameSig.withMemory (S : GameSig) (Mem : Type) [DecidableEq Mem] (mems : List Mem) : GameSig :=
+  { S with
+    A := S.A × Mem
+    decA := inferInstance
+    menu := fun e b => (S.menu e b).product mems }
+
+/-- One move with everything that happened in it: source state, event type, pre-event state,
+action and landing state.  Histories are lists of moves, so goals and contributions can refer to
+actions (C30, C31). -/
+structure Move (S : GameSig) (X : Type) where
+  /-- the state before the move -/
+  src : X
+  /-- the event type -/
+  e : S.E
+  /-- the pre-event state -/
+  y : X
+  /-- the action of the owner -/
+  a : S.A
+  /-- the landing state -/
+  dst : X
+  deriving DecidableEq
+
+/-- The finite event game form over the signature `S`, states `X`, discount rates `Rate` and
+scalars `K`.  The fields are data (weighted lists); no law is part of the type (F8). -/
+structure EventGame (S : GameSig) (X : Type) (Rate : Type) (K : Type) where
+  /-- information maps `b_i : X → B`, for every mover and every state (F7) -/
+  info : S.M → X → S.B
+  /-- the undiscounted pre-event kernel `R⁰(x; e, y)` (C8); no listed draw means terminal -/
+  pre : X → FinDist K (S.E × X)
+  /-- the discount weight `d^ω(x; e, y) ∈ [0, 1]`, so that `R^ω = R⁰ · d^ω` (C8) -/
+  disc : Rate → X → S.E → X → K
+  /-- the discounted occupation kernel `O^ω(x; z)` (a measure, not a probability) -/
+  occ : Rate → X → FinDist K X
+  /-- the landing kernel `L_e(y, a; x′)` (post-event transition kernel), rate-free -/
+  land : S.E → X → S.A → FinDist K X
+  /-- the waypoint flag of a move of type `e` from pre-event state `y` -/
+  wp : S.E → X → Bool
+  /-- the rank; the only law is that every move lowers it from source to landing state (F3) -/
+  rank : X → ℕ
+
+namespace EventGame
+
+variable {S : GameSig} {X Rate K : Type} (G : EventGame S X Rate K)
+
+/-! ### Derived data -/
+
+/-- the owner's information state at a move of type `e` in pre-event state `y` -/
+def infoAt (e : S.E) (y : X) : S.B := G.info (S.owner e) y
+
+/-- the label of a move of type `e` in pre-event state `y` -/
+def label (e : S.E) (y : X) : S.Label := (e, G.infoAt e y)
+
+/-- the menu at a move of type `e` in pre-event state `y` -/
+def menuAt (e : S.E) (y : X) : List S.A := S.menu e (G.infoAt e y)
+
+/-- the label of a recorded move -/
+def labelOf (m : Move S X) : S.Label := G.label m.e m.y
+
+/-- the discounted pre-event kernel `R^ω = R⁰ · d^ω` -/
+def preAt [Mul K] (ω : Rate) (x : X) : FinDist K (S.E × X) :=
+  (G.pre x).reweight fun p => G.disc ω x p.1 p.2
+
+/-- terminal states: no pre-event draw is listed (C10).  For a well-formed game form this is the
+same as "no outgoing pre-event mass" (`WF.pre_mass`). -/
+def isTerminal (x : X) : Bool := (G.pre x).entries.isEmpty
+
+section Moves
+
+variable [Zero K]
+
+/-- `m` is a move of the game form: all three stages have non-zero weight (C9).  A proposition
+without decidability assumptions; `moves` lists the moves from a state. -/
+def IsMove (m : Move S X) : Prop :=
+  (G.pre m.src).Charges (m.e, m.y) ∧ m.a ∈ G.menuAt m.e m.y ∧
+    (G.land m.e m.y m.a).Charges m.dst
+
+instance [DecidableEq K] [DecidableEq X] (m : Move S X) : Decidable (G.IsMove m) :=
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
+
+/-- all moves from `x`, in the listed order -/
+def moves [DecidableEq K] (x : X) : List (Move S X) :=
+  (G.pre x).support.flatMap fun p =>
+    (G.menuAt p.1 p.2).flatMap fun a =>
+      (G.land p.1 p.2 a).support.map fun x' => ⟨x, p.1, p.2, a, x'⟩
+
+theorem mem_moves' [DecidableEq K] (x : X) (m : Move S X) :
+    m ∈ G.moves x ↔ m.src = x ∧ G.IsMove m := by
+  obtain ⟨x₁, e, y, a, x'⟩ := m
+  simp only [moves, IsMove, List.mem_flatMap, List.mem_map, Move.mk.injEq, Prod.exists,
+    FinDist.mem_support_iff]
+  constructor
+  · rintro ⟨e', y', hp, a', ha, x'', hx, rfl, rfl, rfl, rfl, rfl⟩
+    exact ⟨rfl, hp, ha, hx⟩
+  · rintro ⟨rfl, hp, ha, hx⟩
+    refine ⟨e, y, hp, a, ha, x', hx, ?_⟩
+    simp
+
+theorem mem_moves [DecidableEq K] (m : Move S X) : m ∈ G.moves m.src ↔ G.IsMove m := by
+  rw [mem_moves']; simp
+
+/-- the rank law (F3): every move lowers the rank from its source to its landing state -/
+def RankLaw : Prop := ∀ m, G.IsMove m → G.rank m.dst < G.rank m.src
+
+/-- a history from `x₀`: a chain of moves (rooted, C4) -/
+def IsHistory : X → List (Move S X) → Prop
+  | _, [] => True
+  | x, m :: h => m.src = x ∧ G.IsMove m ∧ IsHistory m.dst h
+
+/-- all histories from `x` with at most `n` moves, in a fixed order -/
+def histories [DecidableEq K] : ℕ → X → List (List (Move S X))
+  | 0, _ => [[]]
+  | n + 1, x => [] :: (G.moves x).flatMap fun m => (histories n m.dst).map (m :: ·)
+
+/-- **agreement of the list of histories with the proposition** -/
+theorem mem_histories [DecidableEq K] :
+    ∀ (n : ℕ) (x : X) (h : List (Move S X)),
+      h ∈ G.histories n x ↔ G.IsHistory x h ∧ h.length ≤ n := by
+  intro n
+  induction n with
+  | zero =>
+    intro x h
+    cases h with
+    | nil => simp [histories, IsHistory]
+    | cons m t => simp [histories]
+  | succ n ih =>
+    intro x h
+    cases h with
+    | nil => simp [histories, IsHistory]
+    | cons m t =>
+      simp only [histories, List.mem_cons, List.mem_flatMap, List.mem_map, IsHistory,
+        List.length_cons, reduceCtorEq, false_or]
+      constructor
+      · rintro ⟨m', hm', t', ht', heq⟩
+        obtain ⟨rfl, rfl⟩ := List.cons.inj heq
+        obtain ⟨hs, hmv⟩ := (G.mem_moves' x m').1 hm'
+        obtain ⟨hh, hl⟩ := (ih m'.dst t').1 ht'
+        exact ⟨⟨hs, hmv, hh⟩, by omega⟩
+      · rintro ⟨⟨hs, hmv, hh⟩, hl⟩
+        exact ⟨m, (G.mem_moves' x m).2 ⟨hs, hmv⟩, t, (ih m.dst t).2 ⟨hh, by omega⟩, rfl⟩
+
+/-- under the rank law a history from `x` has at most `rank x` moves -/
+theorem isHistory_length_le (hG : G.RankLaw) :
+    ∀ (h : List (Move S X)) (x : X), G.IsHistory x h → h.length ≤ G.rank x := by
+  intro h
+  induction h with
+  | nil => intro x _; exact Nat.zero_le _
+  | cons m t ih =>
+    intro x hh
+    obtain ⟨hs, hm, ht⟩ := hh
+    have h1 := ih m.dst ht
+    have h2 := hG m hm
+    rw [List.length_cons, ← hs]
+    omega
+
+end Moves
+
+/-- the state at the end of a history from `x₀` -/
+def endState (x₀ : X) (h : List (Move S X)) : X := (h.getLast?.map Move.dst).getD x₀
+
+/-- a move at which a player in `who` has a real choice: at least two actions on the menu.
+These are the moves that become decision nodes of the tree view. -/
+def isDecision (who : S.M → Bool) (e : S.E) (y : X) : Bool :=
+  who (S.owner e) && decide (S.kind (S.owner e) = Kind.player) &&
+    decide (2 ≤ (G.menuAt e y).length)
+
+/-- the labels of the decision moves of the players in `who` along a history -/
+def decisionLabels (who : S.M → Bool) (h : List (Move S X)) : List S.Label :=
+  (h.filter fun m => G.isDecision who m.e m.y).map G.labelOf
+
+/-- mover `i`'s own record along a history: its labels and actions, in order -/
+def ownRecord (i : S.M) (h : List (Move S X)) : List (S.Label × S.A) :=
+  (h.filter fun m => S.owner m.e = i).map fun m => (G.labelOf m, m.a)
+
+/-! ### Well-formedness (L7) -/
+
+section WF
+
+variable [Semiring K]
+
+/-- **Well-formedness of a finite event game form.**  Exactly these clauses; every clause about a
+transition is restricted to draws listed with a non-zero weight (C9). -/
+structure WF [PartialOrder K] : Prop where
+  /-- pre-event weights are non-negative -/
+  pre_nonneg : ∀ x, (G.pre x).NonNeg
+  /-- a state is terminal or its pre-event kernel has total mass one -/
+  pre_mass : ∀ x, G.isTerminal x = true ∨ (G.pre x).mass = 1
+  /-- discount weights of charged draws lie in `[0, 1]` -/
+  disc_unit : ∀ ω x p, (G.pre x).Charges p →
+    0 ≤ G.disc ω x p.1 p.2 ∧ G.disc ω x p.1 p.2 ≤ 1
+  /-- occupation weights are non-negative -/
+  occ_nonneg : ∀ ω x, (G.occ ω x).NonNeg
+  /-- the menu of a charged draw is non-empty and has no repetitions -/
+  menu_ok : ∀ x p, (G.pre x).Charges p →
+    G.menuAt p.1 p.2 ≠ [] ∧ (G.menuAt p.1 p.2).Nodup
+  /-- chance has a single action -/
+  chance_forced : ∀ x p, (G.pre x).Charges p →
+    S.kind (S.owner p.1) = Kind.chance → (G.menuAt p.1 p.2).length = 1
+  /-- the landing kernel of a charged draw and an available action is a probability -/
+  land_prob : ∀ x p, (G.pre x).Charges p → ∀ a ∈ G.menuAt p.1 p.2, (G.land p.1 p.2 a).IsProb
+  /-- the rank law (F3) -/
+  rank_lt : G.RankLaw
+
+/-- Boolean checker for `WF` on enumerated states and rates: one conjunct per clause -/
+def wfB [LinearOrder K] [Enum X] [Enum Rate] : Bool :=
+  ((Enum.elems (α := X)).all fun x => (G.pre x).nonNegB) &&
+  ((Enum.elems (α := X)).all fun x => G.isTerminal x || decide ((G.pre x).mass = 1)) &&
+  ((Enum.elems (α := Rate)).all fun ω => (Enum.elems (α := X)).all fun x =>
+    (G.pre x).support.all fun p =>
+      decide (0 ≤ G.disc ω x p.1 p.2) && decide (G.disc ω x p.1 p.2 ≤ 1)) &&
+  ((Enum.elems (α := Rate)).all fun ω => (Enum.elems (α := X)).all fun x =>
+    (G.occ ω x).nonNegB) &&
+  ((Enum.elems (α := X)).all fun x => (G.pre x).support.all fun p =>
+    decide (G.menuAt p.1 p.2 ≠ []) && decide (G.menuAt p.1 p.2).Nodup) &&
+  ((Enum.elems (α := X)).all fun x => (G.pre x).support.all fun p =>
+    decide (S.kind (S.owner p.1) = Kind.chance → (G.menuAt p.1 p.2).length = 1)) &&
+  ((Enum.elems (α := X)).all fun x => (G.pre x).support.all fun p =>
+    (G.menuAt p.1 p.2).all fun a => (G.land p.1 p.2 a).isProbB) &&
+  ((Enum.elems (α := X)).all fun x => (G.moves x).all fun m =>
+    decide (G.rank m.dst < G.rank m.src))
+
+/-- agreement of the checker with the proposition -/
+theorem wfB_iff [LinearOrder K] [Enum X] [Enum Rate] : G.wfB = true ↔ G.WF := by
+  simp only [wfB, List.all_eq_true, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq,
+    FinDist.nonNegB_iff, FinDist.isProbB_iff, Enum.forall_mem, FinDist.mem_support_iff]
+  constructor
+  · rintro ⟨⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩, h8⟩
+    exact ⟨h1, h2, h3, h4, h5, h6, h7, fun m hm => h8 m.src m ((G.mem_moves m).2 hm)⟩
+  · intro h
+    exact ⟨⟨⟨⟨⟨⟨⟨h.pre_nonneg, h.pre_mass⟩, h.disc_unit⟩, h.occ_nonneg⟩, h.menu_ok⟩,
+      h.chance_forced⟩, h.land_prob⟩,
+      fun x m hm => by
+        obtain ⟨hs, hm'⟩ := (G.mem_moves' x m).1 hm
+        exact hs ▸ h.rank_lt m hm'⟩
+
+instance [LinearOrder K] [Enum X] [Enum Rate] : Decidable G.WF := decidable_of_iff _ G.wfB_iff
+
+end WF
+
+/-! ### Named predicates outside well-formedness (C3, C4, C7)
+
+They are properties of the histories from a start state and are hypotheses of views and bridges,
+not laws of the core. -/
+
+section Named
+
+variable [Zero K]
+
+/-- **No absent-mindedness** from `x₀` for the players in `who`: on no history does a label recur
+among the decision moves of these players (moves with a real choice).  This is what
+`Responsibility.GTree.WF` needs of the players the tree view opens; it is weaker than perfect
+recall.  Nothing is asked of chance, of the ambiguity agent, of forced moves, or of players
+outside `who` (the view closes them by their policy). -/
+def NoAbsentMindedness (who : S.M → Bool) (x₀ : X) : Prop :=
+  ∀ h, G.IsHistory x₀ h → (G.decisionLabels who h).Nodup
+
+/-- Boolean checker for `NoAbsentMindedness` (walks the histories from `x₀`) -/
+def noAbsentMindednessB [DecidableEq K] (who : S.M → Bool) (x₀ : X) : Bool :=
+  (G.histories (G.rank x₀) x₀).all fun h => decide (G.decisionLabels who h).Nodup
+
+/-- agreement of the checker with the proposition, under the rank law -/
+theorem noAbsentMindednessB_iff [DecidableEq K] (hG : G.RankLaw) (who : S.M → Bool) (x₀ : X) :
+    G.noAbsentMindednessB who x₀ = true ↔ G.NoAbsentMindedness who x₀ := by
+  simp only [noAbsentMindednessB, NoAbsentMindedness, List.all_eq_true, decide_eq_true_eq,
+    mem_histories]
+  exact ⟨fun h hist hh => h hist ⟨hh, G.isHistory_length_le hG hist x₀ hh⟩,
+    fun h hist hh => h hist hh.1⟩
+
+/-- **Perfect recall** of mover `i` from `x₀`: equal labels at two of `i`'s decision points imply
+equal own records (labels and actions) before them. -/
+def PerfectRecall (x₀ : X) (i : S.M) : Prop :=
+  ∀ h h' m m', G.IsHistory x₀ (h ++ [m]) → G.IsHistory x₀ (h' ++ [m']) →
+    S.owner m.e = i → S.owner m'.e = i → G.labelOf m = G.labelOf m' →
+    G.ownRecord i h = G.ownRecord i h'
+
+/-- **Tree-shaped** from `x₀`: every state is reached by at most one history.  Under it a
+resolution of ambiguity per state and one per history are the same thing (C7). -/
+def TreeShaped (x₀ : X) : Prop :=
+  ∀ h h', G.IsHistory x₀ h → G.IsHistory x₀ h' → endState x₀ h = endState x₀ h' → h = h'
+
+/-- **Sub-moves are instantaneous**: after a move that is not a waypoint, the next draw does not
+change the state and is not discounted (holding time zero). -/
+def InstantSubmoves [One K] : Prop :=
+  ∀ m, G.IsMove m → G.wp m.e m.y = false →
+    ∀ p, (G.pre m.dst).Charges p → p.2 = m.dst ∧ ∀ ω, G.disc ω m.dst p.1 p.2 = 1
+
+/-- every play ends with a waypoint move (no event is cut in the middle) -/
+def WaypointBeforeEnd : Prop :=
+  ∀ m, G.IsMove m → G.isTerminal m.dst = true → G.wp m.e m.y = true
+
+end Named
+
+end EventGame
+
+/-! ### Policies and profiles (F4) -/
+
+/-- A behavioural policy profile: for every label `(e, b)` a weighted list of actions.  The part
+of mover `i` is the restriction to the event types owned by `i`; a resolution of ambiguity is the
+part of the ambiguity agent (F6); chance has the trivial policy on its single action. -/
+abbrev Profile (S : GameSig) (K : Type) : Type := S.E → S.B → FinDist K S.A
+
+namespace Profile
+
+variable {S : GameSig} {K : Type}
+
+/-- the deterministic profile of a pure strategy profile -/
+def pure [One K] (f : S.E → S.B → S.A) : Profile S K := fun e b => FinDist.pure (f e b)
+
+/-- a profile is pure -/
+def IsPure [One K] (π : Profile S K) : Prop := ∃ f, π = pure f
+
+/-- replace the policy of mover `i` by that of `σ`; all other movers keep theirs.  No casts. -/
+def update (π : Profile S K) (i : S.M) (σ : Profile S K) : Profile S K :=
+  fun e => if S.owner e = i then σ e else π e
+
+/-- replace the policies of a group of movers -/
+def updateGroup (π : Profile S K) (g : S.M → Bool) (σ : Profile S K) : Profile S K :=
+  fun e => if g (S.owner e) then σ e else π e
+
+@[simp] theorem update_owner (π σ : Profile S K) (e : S.E) :
+    π.update (S.owner e) σ e = σ e := by simp [update]
+
+theorem update_other (π σ : Profile S K) (i : S.M) (e : S.E) (h : S.owner e ≠ i) :
+    π.update i σ e = π e := by simp [update, h]
+
+/-- change of scalars -/
+def mapK {L : Type} (φ : K → L) (π : Profile S K) : Profile S L := fun e b => (π e b).mapK φ
+
+/-- at every label, only actions of the menu are charged -/
+def OnMenu [Zero K] (π : Profile S K) : Prop := ∀ e b a, (π e b).Charges a → a ∈ S.menu e b
+
+/-- **A legal profile**: at every label only actions of the menu are charged, and where the menu
+is not empty the policy is a probability. -/
+structure Legal [Semiring K] [PartialOrder K] (π : Profile S K) : Prop where
+  /-- only actions of the menu are charged, at every label -/
+  onMenu : π.OnMenu
+  /-- a probability where the menu is not empty -/
+  prob : ∀ e b, S.menu e b ≠ [] → (π e b).IsProb
+
+/-- Boolean checker for `Legal` on enumerated event types and information states -/
+def legalB [Semiring K] [LinearOrder K] [Enum S.E] [Enum S.B] (π : Profile S K) : Bool :=
+  (Enum.elems (α := S.E)).all fun e => (Enum.elems (α := S.B)).all fun b =>
+    ((π e b).support.all fun a => decide (a ∈ S.menu e b)) &&
+      ((S.menu e b).isEmpty || (π e b).isProbB)
+
+theorem legalB_iff [Semiring K] [LinearOrder K] [Enum S.E] [Enum S.B] (π : Profile S K) :
+    π.legalB = true ↔ π.Legal := by
+  simp only [legalB, List.all_eq_true, Bool.or_eq_true, Bool.and_eq_true, FinDist.isProbB_iff,
+    decide_eq_true_eq, List.isEmpty_iff, FinDist.mem_support_iff, Enum.forall_mem]
+  constructor
+  · intro h
+    exact ⟨fun e b a ha => (h e b).1 a ha, fun e b hne => ((h e b).2).resolve_left hne⟩
+  · intro h e b
+    exact ⟨fun a ha => h.onMenu e b a ha, or_iff_not_imp_left.2 (h.prob e b)⟩
+
+/-- the profile that plays the first action of every menu -/
+def first [Zero K] [One K] : Profile S K := fun e b =>
+  match S.menu e b with
+  | [] => FinDist.zero
+  | a :: _ => FinDist.pure a
+
+/-- **every signature has a legal profile**, so theorems with the hypothesis `Legal` are not
+vacuous for any game form -/
+theorem first_legal [Semiring K] [PartialOrder K] [IsOrderedRing K] :
+    (first : Profile S K).Legal := by
+  constructor
+  · intro e b a ha
+    obtain ⟨w, hw, -⟩ := ha
+    unfold first at hw
+    split at hw
+    · simp [FinDist.zero] at hw
+    · next a' l h =>
+      simp only [FinDist.pure, List.mem_singleton, Prod.mk.injEq] at hw
+      rw [h, hw.1]
+      exact List.mem_cons_self
+  · intro e b hne
+    unfold first
+    split
+    · next h => exact absurd h hne
+    · exact FinDist.isProb_pure _
+
+theorem exists_legal [Semiring K] [PartialOrder K] [IsOrderedRing K] :
+    ∃ π : Profile S K, π.Legal := ⟨first, first_legal⟩
+
+end Profile
+
+namespace EventGame
+
+variable {S : GameSig} {X Rate K : Type} (G : EventGame S X Rate K)
+
+/-! ### Closing a model
+
+The closed kernels are built from `bind`, `map` and `reweight` only. -/
+
+section Closed
+
+variable [Semiring K]
+
+/-- the law of one move from `x` under the profile `π` at rate `ω`:
+`R^ω(x; e, y) · π(a | e, b(y)) · L_e(y, a; x′)`, as a weighted list of moves -/
+def moveLawAt (ω : Rate) (π : Profile S K) (x : X) : FinDist K (Move S X) :=
+  (G.preAt ω x).bind fun p =>
+    (π p.1 (G.infoAt p.1 p.2)).bind fun a =>
+      (G.land p.1 p.2 a).map fun x' => ⟨x, p.1, p.2, a, x'⟩
+
+/-- the undiscounted law of one move from `x` under `π` -/
+def moveLaw (π : Profile S K) (x : X) : FinDist K (Move S X) :=
+  (G.pre x).bind fun p =>
+    (π p.1 (G.infoAt p.1 p.2)).bind fun a =>
+      (G.land p.1 p.2 a).map fun x' => ⟨x, p.1, p.2, a, x'⟩
+
+/-- the closed one-step kernel at rate `ω`: `Q^ω = R^ω ∘ π ∘ L` -/
+def stepAt (ω : Rate) (π : Profile S K) : FinKernel K X X := fun x =>
+  (G.moveLawAt ω π x).map Move.dst
+
+/-- the closed undiscounted one-step kernel -/
+def step (π : Profile S K) : FinKernel K X X := fun x => (G.moveLaw π x).map Move.dst
+
+/-- the denotation of the closed kernel, as a composition of the denotations of the data -/
+theorem step_toFinsupp (π : Profile S K) (x : X) :
+    (G.step π x).toFinsupp
+      = Meas.map Move.dst (Meas.bind (G.pre x).toFinsupp fun p =>
+          Meas.bind (π p.1 (G.infoAt p.1 p.2)).toFinsupp fun a =>
+            Meas.map (fun x' => (⟨x, p.1, p.2, a, x'⟩ : Move S X))
+              (G.land p.1 p.2 a).toFinsupp) := by
+  simp only [step, moveLaw, FinDist.toFinsupp_map, FinDist.toFinsupp_bind]
+
+/-- **The path law** with fuel `n`: the weighted list of histories from `x`, a finite composition
+of `moveLaw`; it stops at terminal states (an `n`-step state law would lose its mass there).
+Structural in the fuel. -/
+def pathLaw (π : Profile S K) : ℕ → X → FinDist K (List (Move S X))
+  | 0, _ => FinDist.pure []
+  | n + 1, x =>
+      if G.isTerminal x then FinDist.pure []
+      else (G.moveLaw π x).bind fun m => (pathLaw π n m.dst).map (m :: ·)
+
+/-- the path law from `x`: the rank bounds the number of moves -/
+def pathLawFrom (π : Profile S K) (x : X) : FinDist K (List (Move S X)) :=
+  G.pathLaw π (G.rank x) x
+
+/-- the path law of a well-formed game form under a legal profile is a probability, for every
+fuel -/
+theorem pathLaw_isProb [PartialOrder K] [IsOrderedRing K] (hG : G.WF) (π : Profile S K)
+    (hπ : π.Legal) : ∀ n x, (G.pathLaw π n x).IsProb := by
+  intro n
+  induction n with
+  | zero => intro x; exact FinDist.isProb_pure _
+  | succ n ih =>
+    intro x
+    unfold pathLaw
+    split_ifs with ht
+    · exact FinDist.isProb_pure _
+    · apply FinDist.IsProb.bind
+      · unfold moveLaw
+        apply FinDist.IsProb.bind
+        · exact ⟨hG.pre_nonneg x, (hG.pre_mass x).resolve_left ht⟩
+        · intro p hp hw
+          have hch : (G.pre x).Charges p.1 := ⟨p.2, hp, hw⟩
+          have hmenu := (hG.menu_ok x p.1 hch).1
+          apply FinDist.IsProb.bind (hπ.prob p.1.1 (G.infoAt p.1.1 p.1.2) hmenu)
+          intro q hq hqw
+          exact (hG.land_prob x p.1 hch q.1 (hπ.onMenu _ _ q.1 ⟨q.2, hq, hqw⟩)).map _
+      · intro p _ _
+        exact (ih p.1.dst).map _
+
+/-- the denoted path law from a state is a probability measure on histories -/
+theorem pathLawFrom_isProb [PartialOrder K] [IsOrderedRing K] (hG : G.WF) (π : Profile S K)
+    (hπ : π.Legal) (x : X) : Meas.IsProb (G.pathLawFrom π x).toFinsupp :=
+  (G.pathLaw_isProb hG π hπ _ x).toFinsupp
+
+/-- the mass of the histories that extend `h`: the probability of reaching the node `h` of the
+unfolding from `x₀` (C27) -/
+def prefixMass [DecidableEq X] (π : Profile S K) (x₀ : X) (h : List (Move S X)) : K :=
+  ((G.pathLawFrom π x₀).filter fun h' => h.isPrefixOf h').mass
+
+/-- the weight of one move under `π`: the product of the weights of its three stages -/
+def moveWeight [DecidableEq X] (π : Profile S K) (m : Move S X) : K :=
+  (G.pre m.src).weight (m.e, m.y) * (π m.e (G.infoAt m.e m.y)).weight m.a
+    * (G.land m.e m.y m.a).weight m.dst
+
+/-- the weight of a history prefix: the product of the weights of its moves -/
+def pathWeight [DecidableEq X] (π : Profile S K) (h : List (Move S X)) : K :=
+  (h.map (G.moveWeight π)).prod
+
+/-- statement (not proved; Stage 1): the mass of the histories that extend a history is the
+product of the weights of its moves -/
+def PrefixWeightAgrees [PartialOrder K] [DecidableEq X] (π : Profile S K) (x₀ : X) : Prop :=
+  G.WF → π.Legal → ∀ h, G.IsHistory x₀ h → G.prefixMass π x₀ h = G.pathWeight π h
+
+end Closed
+
+/-! ### The staged structure of one move (C28)
+
+One move from `x` has three stages: the draw of `(e, y)`, the owner's action `a`, the landing
+`x′`.  A `Staged G β γ δ` gives one combinator per stage; the recursion on the rank composes
+them.  `β` is the type of values of states, `γ` of state–action pairs (after the action), `δ` of
+pending moves (after the draw).  Linear metrics, minima and maxima over a mover's actions, and
+set-valued operators differ only in the combinators. -/
+
+/-- combinators for the three stages of a move -/
+structure Staged (G : EventGame S X Rate K) (β γ δ : Type) where
+  /-- combine the values `q e y` of the pending moves after the draw from `x` (at a terminal
+  state: the continuation value) -/
+  draw : (x : X) → (S.E → X → δ) → β
+  /-- combine the values `q a` of the owner's actions at the move `(x; e, y)` -/
+  act : (x : X) → (e : S.E) → (y : X) → (S.A → γ) → δ
+  /-- combine the values `v x′` of the landing states of the move `(x; e, y, a)` -/
+  land : (x : X) → (e : S.E) → (y : X) → (a : S.A) → (X → β) → γ
+
+namespace Staged
+
+variable {G} {β γ δ : Type}
+
+/-- the one-step operator of a staged recursion -/
+def step (T : Staged G β γ δ) (x : X) (v : X → β) : β :=
+  T.draw x fun e y => T.act x e y fun a => T.land x e y a v
+
+/-- the value of a staged recursion, by backward induction on the rank -/
+def value (T : Staged G β γ δ) (bot : X → β) : X → β := rankFix G.rank T.step bot
+
+/-- each stage reads its argument only where the game form has non-zero weight -/
+structure Local [Zero K] (T : Staged G β γ δ) : Prop where
+  draw : ∀ x q q', (∀ p, (G.pre x).Charges p → q p.1 p.2 = q' p.1 p.2) →
+    T.draw x q = T.draw x q'
+  act : ∀ x e y q q', (∀ a ∈ G.menuAt e y, q a = q' a) → T.act x e y q = T.act x e y q'
+  land : ∀ x e y a v v', (∀ x', (G.land e y a).Charges x' → v x' = v' x') →
+    T.land x e y a v = T.land x e y a v'
+
+theorem step_local [Zero K] {T : Staged G β γ δ} (hG : G.RankLaw) (hT : T.Local) :
+    RankLocal G.rank T.step := by
+  intro x v v' hvv
+  apply hT.draw
+  intro p hp
+  apply hT.act
+  intro a ha
+  apply hT.land
+  intro x' hx'
+  exact hvv x' (hG ⟨x, p.1, p.2, a, x'⟩ ⟨hp, ha, hx'⟩)
+
+/-- **Defining equation** of a staged recursion (the rank law is the only law needed). -/
+theorem value_eq [Zero K] {T : Staged G β γ δ} (hG : G.RankLaw) (hT : T.Local)
+    (bot : X → β) (x : X) : T.value bot x = T.step x (T.value bot) :=
+  rankFix_eq (step_local hG hT) bot x
+
+/-- **Uniqueness** for a staged recursion. -/
+theorem value_unique [Zero K] {T : Staged G β γ δ} (hG : G.RankLaw) (hT : T.Local)
+    (bot : X → β) (v : X → β) (hv : ∀ x, v x = T.step x v) : v = T.value bot :=
+  rankFix_unique (step_local hG hT) bot v hv
+
+/-- Replace the action stage of the movers in `who` by the fold of a binary operation `op` over
+the values of the menu, in listed order (`min`, `max`; named by what they do, C32).  At an empty
+menu, which well-formedness excludes at charged draws, the stage is left as it is.  This gives
+the values of an optimiser who observes the state: with information maps it is only a bound
+(C29). -/
+def withChoice (T : Staged G β γ γ) (who : S.M → Bool) (op : γ → γ → γ) : Staged G β γ γ :=
+  { T with act := fun x e y q =>
+      if who (S.owner e) then
+        match G.menuAt e y with
+        | [] => T.act x e y q
+        | a :: l => l.foldl (fun acc b => op acc (q b)) (q a)
+      else T.act x e y q }
+
+theorem foldl_op_congr {α : Type} (op : γ → γ → γ) (q q' : α → γ) :
+    ∀ (l : List α) (i : γ), (∀ b ∈ l, q b = q' b) →
+      l.foldl (fun acc b => op acc (q b)) i = l.foldl (fun acc b => op acc (q' b)) i
+  | [], _, _ => rfl
+  | b :: l, i, h => by
+      simp only [List.foldl_cons]
+      rw [h b (by simp)]
+      exact foldl_op_congr op q q' l _ fun c hc => h c (by simp [hc])
+
+/-- `withChoice` keeps locality, so the defining equation holds for minima and maxima -/
+theorem withChoice_local [Zero K] {T : Staged G β γ γ} (hT : T.Local) (who : S.M → Bool)
+    (op : γ → γ → γ) : (T.withChoice who op).Local where
+  draw := hT.draw
+  act x e y q q' h := by
+    have hact := hT.act x e y q q' h
+    simp only [Staged.withChoice]
+    split_ifs
+    · revert h
+      generalize G.menuAt e y = menu
+      intro h
+      cases menu with
+      | nil => exact hact
+      | cons a l =>
+        simp only
+        rw [h a (by simp)]
+        exact foldl_op_congr op q q' l _ fun c hc => h c (by simp [hc])
+    · exact hact
+  land := hT.land
+
+end Staged
+
+/-! ### The table evaluator of a staged recursion -/
+
+/-- Boolean check for the table evaluator: every move from a listed state lands on a state listed
+later and of lower rank.  It does not depend on the profile or on the metric. -/
+def closedB [Zero K] [DecidableEq K] [DecidableEq X] (G : EventGame S X Rate K) : List X → Bool
+  | [] => true
+  | x :: xs =>
+      ((G.moves x).all fun m => decide (m.dst ∈ xs ∧ G.rank m.dst < G.rank x)) && closedB G xs
+
+theorem Staged.readsBelow [Zero K] [DecidableEq K] [DecidableEq X]
+    {G : EventGame S X Rate K} {β γ δ : Type} {T : Staged G β γ δ} (hT : T.Local) :
+    ∀ xs, G.closedB xs = true → ReadsBelow G.rank T.step xs := by
+  intro xs
+  induction xs with
+  | nil => intro _; trivial
+  | cons a xs ih =>
+    intro h
+    simp only [closedB, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq] at h
+    refine ⟨fun v v' hv => ?_, ih h.2⟩
+    apply hT.draw
+    intro p hp
+    apply hT.act
+    intro b hb
+    apply hT.land
+    intro x' hx'
+    have hm := h.1 ⟨a, p.1, p.2, b, x'⟩ ((G.mem_moves' a _).2 ⟨rfl, hp, hb, hx'⟩)
+    exact hv x' hm.1 hm.2
+
+/-- **Agreement lemma for staged recursions**: after the Boolean check `closedB` on the listed
+states, the table computes the value of every local staged recursion at every listed state. -/
+theorem Staged.table_eq [Zero K] [DecidableEq K] [DecidableEq X]
+    {G : EventGame S X Rate K} {β γ δ : Type} {T : Staged G β γ δ} (hT : T.Local)
+    (bot : X → β) (xs : List X)
+    (h : G.closedB xs = true) (x : X) (hx : x ∈ xs) :
+    tableValue T.step bot xs x = T.value bot x :=
+  tableValue_eq bot xs (Staged.readsBelow hT xs h) x hx
+
+/-! ### Linear metrics on a closed model -/
+
+section LinearMetric
+
+variable [Semiring K] {V : Type} [AddCommMonoid V] [Module K V]
+
+/-- The linear staged recursion at rate `ω` under `π`: every move contributes `cm m` (which may
+depend on the whole move, C31) and passes on the value of the landing state with weight `κ m`
+(`0` kills the continuation); terminal states contribute the continuation value `cont x`
+(C10). -/
+def Staged.linear (G : EventGame S X Rate K) (ω : Rate) (π : Profile S K) (cm : Move S X → V)
+    (κ : Move S X → K) (cont : X → V) : Staged G V V V where
+  draw x q := (if G.isTerminal x then cont x else 0) + (G.preAt ω x).expect fun p => q p.1 p.2
+  act _ e y q := (π e (G.infoAt e y)).expect q
+  land x e y a v := (G.land e y a).expect fun x' =>
+    cm ⟨x, e, y, a, x'⟩ + κ ⟨x, e, y, a, x'⟩ • v x'
+
+/-- the linear staged recursion is local when the profile charges menu actions only -/
+theorem Staged.linear_local (G : EventGame S X Rate K) (ω : Rate) (π : Profile S K)
+    (hπ : π.OnMenu) (cm : Move S X → V) (κ : Move S X → K) (cont : X → V) :
+    (Staged.linear G ω π cm κ cont).Local where
+  draw x q q' h := by
+    simp only [Staged.linear]
+    congr 1
+    apply FinDist.expect_congr
+    intro p hp hw
+    obtain ⟨p0, hp0, rfl⟩ := FinDist.mem_entries_reweight.1 hp
+    have h0 : p0.2 ≠ 0 := by rintro h0; apply hw; simp [h0]
+    exact h p0.1 ⟨p0.2, hp0, h0⟩
+  act x e y q q' h := by
+    simp only [Staged.linear]
+    apply FinDist.expect_congr
+    intro p hp hw
+    exact h p.1 (hπ e _ p.1 ⟨p.2, hp, hw⟩)
+  land x e y a v v' h := by
+    simp only [Staged.linear]
+    apply FinDist.expect_congr
+    intro p hp hw
+    rw [h p.1 ⟨p.2, hp, hw⟩]
+
+/-- the constant of the collapsed linear system -/
+def linConst (ω : Rate) (π : Profile S K) (cm : Move S X → V) (cont : X → V) (x : X) : V :=
+  (if G.isTerminal x then cont x else 0) + (G.moveLawAt ω π x).expect cm
+
+/-- the kernel of the collapsed linear system, as data -/
+def linKernel (ω : Rate) (π : Profile S K) (κ : Move S X → K) : FinKernel K X X := fun x =>
+  ((G.moveLawAt ω π x).reweight κ).map Move.dst
+
+/-- **A linear metric**: the solution of `V = c + k V` for the collapsed constant and the
+denotation of the collapsed kernel.  The continuation value `cont` is an argument of every linear
+metric and is read at terminal states only. -/
+noncomputable def linValue (ω : Rate) (π : Profile S K) (cm : Move S X → V) (κ : Move S X → K)
+    (cont : X → V) : X → V :=
+  linSolve G.rank (G.linConst ω π cm cont) (G.linKernel ω π κ).toKern
+
+/-- the collapsed kernel obeys the rank law when the game form does and the profile charges menu
+actions only -/
+theorem linKernel_rankDecreasing (hG : G.RankLaw) (ω : Rate) (π : Profile S K) (hπ : π.OnMenu)
+    (κ : Move S X → K) : RankDecreasingL G.rank (G.linKernel ω π κ) := by
+  have key : ∀ x, ∀ p ∈ (G.linKernel ω π κ x).entries, p.2 ≠ 0 → G.rank p.1 < G.rank x := by
+    intro x p hp hw
+    obtain ⟨p1, hp1, rfl⟩ := FinDist.mem_entries_map.1 hp
+    obtain ⟨p2, hp2, rfl⟩ := FinDist.mem_entries_reweight.1 hp1
+    obtain ⟨p3, hp3, r, hr, rfl⟩ := FinDist.mem_entries_bind.1 hp2
+    obtain ⟨p4, hp4, rfl⟩ := FinDist.mem_entries_reweight.1 hp3
+    obtain ⟨pa, hpa, s, hs, rfl⟩ := FinDist.mem_entries_bind.1 hr
+    obtain ⟨pl, hpl, rfl⟩ := FinDist.mem_entries_map.1 hs
+    have h4 : p4.2 ≠ 0 := by rintro h; apply hw; simp [h]
+    have ha : pa.2 ≠ 0 := by rintro h; apply hw; simp [h]
+    have hl : pl.2 ≠ 0 := by rintro h; apply hw; simp [h]
+    exact hG ⟨x, p4.1.1, p4.1.2, pa.1, pl.1⟩
+      ⟨⟨p4.2, hp4, h4⟩, hπ _ _ pa.1 ⟨pa.2, hpa, ha⟩, ⟨pl.2, hpl, hl⟩⟩
+  exact fun x y ⟨w, hp, hw⟩ => key x (y, w) hp hw
+
+/-- **Defining equation of a linear metric**, in terms of the data -/
+theorem linValue_eq (hG : G.RankLaw) (ω : Rate) (π : Profile S K) (hπ : π.OnMenu)
+    (cm : Move S X → V) (κ : Move S X → K) (cont : X → V) (x : X) :
+    G.linValue ω π cm κ cont x
+      = (if G.isTerminal x then cont x else 0)
+        + (G.moveLawAt ω π x).expect fun m => cm m + κ m • G.linValue ω π cm κ cont m.dst := by
+  unfold linValue
+  rw [linSolve_eq (G.linKernel_rankDecreasing hG ω π hπ κ).toKern]
+  simp only [linConst, linKernel, FinKernel.toKern, FinDist.expect_toFinsupp, FinDist.expect_map,
+    FinDist.expect_reweight, add_assoc, ← FinDist.expect_add_fun]
+
+end LinearMetric
+
+/-- the staged linear recursion and the collapsed linear system have the same one-step operator -/
+theorem Staged.linear_step [CommSemiring K] {V : Type} [AddCommMonoid V] [Module K V]
+    (G : EventGame S X Rate K) (ω : Rate) (π : Profile S K) (cm : Move S X → V)
+    (κ : Move S X → K) (cont : X → V) (x : X) (v : X → V) :
+    (Staged.linear G ω π cm κ cont).step x v
+      = linStepL (G.linConst ω π cm cont) (G.linKernel ω π κ) x v := by
+  simp only [Staged.step, Staged.linear, linStepL, linConst, linKernel, moveLawAt,
+    FinDist.expect_map, FinDist.expect_reweight, FinDist.expect_bind, add_assoc,
+    ← FinDist.expect_add_fun]
+
+/-- hence the staged linear recursion computes the linear metric (commutative scalars) -/
+theorem Staged.linear_value [CommSemiring K] {V : Type} [AddCommMonoid V] [Module K V]
+    (G : EventGame S X Rate K) (ω : Rate) (π : Profile S K) (cm : Move S X → V)
+    (κ : Move S X → K) (cont : X → V) :
+    (Staged.linear G ω π cm κ cont).value 0 = G.linValue ω π cm κ cont := by
+  rw [linValue, ← rankFix_linStepL]
+  unfold Staged.value
+  congr 1
+  funext x v
+  exact Staged.linear_step G ω π cm κ cont x v
+
+/-! ### Change of scalars -/
+
+/-- the game form with scalars mapped along `φ` -/
+def mapK {L : Type} (φ : K → L) (G : EventGame S X Rate K) : EventGame S X Rate L where
+  info := G.info
+  pre x := (G.pre x).mapK φ
+  disc ω x e y := φ (G.disc ω x e y)
+  occ ω x := (G.occ ω x).mapK φ
+  land e y a := (G.land e y a).mapK φ
+  wp := G.wp
+  rank := G.rank
+
+/-- terminal states are unchanged by a change of scalars -/
+theorem isTerminal_mapK {L : Type} (G : EventGame S X Rate K) (φ : K → L) (x : X) :
+    (G.mapK φ).isTerminal x = G.isTerminal x := by
+  simp [isTerminal, mapK, FinDist.mapK]
+
+/-- the law of one move commutes with a change of scalars -/
+theorem moveLawAt_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGame S X Rate K)
+    (φ : K →+* L) (ω : Rate) (π : Profile S K) (x : X) :
+    (G.mapK φ).moveLawAt ω (π.mapK φ) x = (G.moveLawAt ω π x).mapK φ := by
+  simp [moveLawAt, preAt, mapK, Profile.mapK, infoAt, FinDist.mapK_bind, FinDist.mapK_map,
+    FinDist.mapK_reweight]
+
+/-- **Transfer lemma for linear metrics** (scalar values): the metric of the image model is the
+image of the metric, along every ring homomorphism.  With `φ = Rat.castHom L` a value computed
+over `ℚ` holds over every field of characteristic zero; the laws transfer along strictly
+monotone homomorphisms (`FinDist.isProb_mapK_iff`). -/
+theorem linValue_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGame S X Rate K)
+    (φ : K →+* L) (ω : Rate) (π : Profile S K) (cm κ : Move S X → K) (cont : X → K) (x : X) :
+    (G.mapK φ).linValue ω (π.mapK φ) (fun m => φ (cm m)) (fun m => φ (κ m))
+        (fun x => φ (cont x)) x
+      = φ (G.linValue ω π cm κ cont x) := by
+  have hc : (G.mapK φ).linConst ω (π.mapK φ) (fun m => φ (cm m)) (fun x => φ (cont x))
+      = fun x => φ (G.linConst ω π cm cont x) := by
+    funext x
+    simp only [linConst, isTerminal_mapK, moveLawAt_mapK, map_add, FinDist.expect_mapK_scalar]
+    congr 1
+    split_ifs <;> simp
+  have hk : ((G.mapK φ).linKernel ω (π.mapK φ) fun m => φ (κ m)).toKern
+      = fun x => Meas.mapK φ ((G.linKernel ω π κ).toKern x) := by
+    funext x
+    simp only [FinKernel.toKern, linKernel, moveLawAt_mapK, ← FinDist.mapK_reweight,
+      ← FinDist.mapK_map, FinDist.toFinsupp_mapK]
+  rw [linValue, hc, hk]
+  exact linSolve_mapK_scalar φ G.rank _ _ x
+
+end EventGame
+
+end SafeAgents

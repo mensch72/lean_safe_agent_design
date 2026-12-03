@@ -27,3 +27,11 @@ allowNonModules = true
 name = "Trial"
 globs = ["Trial.+"]
 allowNonModules = true
+
+# Semantic axiom audit (plan Section 9.1, task 0.6): outside the default build.
+# `lake build Audit` fails if a declaration of `SafeAgents` depends on an axiom other than
+# `propext`, `Classical.choice` and `Quot.sound`.
+[[lean_lib]]
+name = "Audit"
+globs = ["Audit.+"]
+allowNonModules = true
