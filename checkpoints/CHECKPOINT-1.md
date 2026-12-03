@@ -158,9 +158,11 @@ A default to which the user does not object stands. Details are in `notes/questi
   cut with the bounds of task 1.10, which are now proved (`SafeAgents.cutSolve_error`,
   `SafeAgents.cutSolve_tail_le`); (b), a uniqueness certificate for fixed
   policies outside the core, stays optional.
-- **B4. One joint model, or one model per human.** Default (a): one joint model with decision 1 as
-  it stands, weights per human; the note's example is the case in which the other agents have no
-  private events. Decision 1 freezes at this checkpoint.
+- **B4. Which events advance a human's goal sequence.** Not decided at this checkpoint (the user,
+  3 December 2026). Every single-level model contains all of its level's players (decision 14),
+  so only the waypoint question remains; it is to be answered by the characterisation of the count
+  from axioms (Stage 3, decision 15), not fixed now. The freeze of decision 1 is postponed to
+  Stage 3. The core is not affected: its waypoint flag is per move, and no count is defined yet.
 - **B8. Contributions to Mathlib.** Default (b): offer the general, game-free lemmas (finite
   measures and kernels over ordered fields, the rank-based linear system, elimination,
   aggregation, the cut bounds) to Mathlib in one batch of module files after this checkpoint;
@@ -183,7 +185,7 @@ suffices; the `PMF` bridge needs non-negativity. Citations were added where a cl
 
 ## 5. What froze, what was harder than expected
 
-- Froze, subject to the answers above: decision 1 (with B4), and the core interface of
+- Froze, subject to the answers above: the core interface of
   `Core/Dist`, `Core/Linear`, `Core/Eval`, `Core/Fin`.
 - Harder than expected: none of the mathematics. Two practical points: the event cut needed its own
   definition `cutSolve` (a solver run for n + 1 steps from the continuation values) rather than a

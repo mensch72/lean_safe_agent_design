@@ -264,7 +264,8 @@ work can begin; B3, B4 and B6 are needed during Stage 1, B8 at its end, the othe
   human in one joint model, and the counts then differ from the example's. Which is intended, and
   on which state components are the measure Ψ and the reference precision p₀ (in finite models:
   the weight w = Ψ/p₀) defined in a joint model?
-- **Why it matters.** Decision 1 freezes at Stage 1. R1 asks for one semantics. Per-human
+- **Why it matters.** Decision 1 was to freeze at Stage 1; at Checkpoint 1 the freeze was
+  postponed to Stage 3 (characterisation of the count from axioms). R1 asks for one semantics. Per-human
   waypoint flags would be a change of the core.
 - **Options.** (a) one joint model with decision 1 as it stands; weights per human; the note's
   example is the special case in which the other agents have no private events; (b) one model per

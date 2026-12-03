@@ -1446,7 +1446,18 @@ meaning map into functions.
   V(s) = 1 + 1[s ∉ 𝒮^⊤] γ_h^ζ Σ_{s′} q(s′ | s)^ζ V(s′),
 
   where 𝒮^⊤ is the set of terminal states and q(s′ | s) is the probability of reaching s′ in one
-  step when h aims at s′. The ζ-th powers stand inside the sum; the form without them in the design
+  step when h aims at s′.
+
+  Open (Stage 3, characterisation; decision 15): the displayed form presumes steps of equal length
+  (a constant factor γ_h^ζ) and weight 1 for every state. How the count treats unequal step
+  lengths, weighted states, weighted humans and weighted actions is not fixed: each form is to be
+  derived from axioms, for example invariance under splitting a step into shorter steps and under
+  splitting a state into micro-states that h cannot tell apart. A draft of the user (private
+  storage, `drafts/weighted-metrics.md`; a draft, not a decision) proposes a time-weighted
+  immediate term and passes two such merge tests. Neither the note's form nor any variant of it is
+  adopted before then.
+
+  The ζ-th powers stand inside the sum; the form without them in the design
   document matches no source, and no source has a symbol q_h. In general the count is defined by the
   note's count kernel K, without goal labels, as the solution of V = 1 + K V; that V is the sum of
   the ζ-th powers of the capabilities of all trajectory goals from the state is then a theorem,
@@ -2177,7 +2188,9 @@ paragraph that begins "Amendment (approved …)" is part of the decision and tak
 the text before it where the two differ.
 
 1. **Waypoints** (decided). Events are waypoints; sub-moves never are; other agents' events count as
-   waypoints for every human, as in the trajectory-power note. *Freezes at Stage 1.*
+   waypoints for every human, as in the trajectory-power note. *Freeze postponed at Checkpoint 1
+   (the user, 3 December 2026): to Stage 3, after the count has been characterised from axioms
+   (decision 15); question B4.*
 
    Sub-moves are not waypoints, but histories record the actions taken in them, and a goal may refer
    to these actions (decision 10).
@@ -3224,7 +3237,8 @@ linear backward-induction machinery that every linear metric will use.
 audit of task 0.6; every statement is over a generic ordered field, except the bridges of task
 1.11 (question A2, answered); the examples over ℚ check, by the route of task 1.8; the transfer
 lemmas are proved; a claims audit (rule 34); a checkpoint note. Questions B3,
-B4 and B6 are needed during this stage (tasks 1.4 and 1.3; decision 1 freezes here), and question
+B4 and B6 are needed during this stage (tasks 1.4 and 1.3; the freeze of decision 1 was postponed
+to Stage 3 at Checkpoint 1), and question
 B8, on offering general lemmas to Mathlib, at its end.
 
 *Pitfalls.* Dependent types creeping in; statements that hold only for a particular encoding (index
