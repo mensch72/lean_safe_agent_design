@@ -133,7 +133,7 @@ theorem game_closed : game.closedB states = true := by decide +kernel
 /-- the computed list of reachable states also passes the check (task 1.12); it differs from
 `states` only in the order of states of equal rank -/
 theorem game_reachable_closed : game.closedB (game.reachableStates .s0) = true :=
-  closedB_reachableStates game_wf.rank_lt .s0
+  EventGameForm.closedB_reachableStates game_wf.rank_lt .s0
 
 /-- the rank law of the GAC kernel, from the general theorem (not by evaluation) -/
 theorem game_rankDecreasing : RankDecreasingL game.rank (game.gacKernel () prof goal) :=
