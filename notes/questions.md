@@ -1147,6 +1147,15 @@ AP:297–298 for (P8) and AP:366 for (T8).
   in special cases?
 - *Default.* No theorem "the metrics satisfy their axioms" is planned without checking each
   axiom; results of the kind of (I7) are stated with their exact hypotheses.
+- *Added (task 2.1 (d), 3 December 2026).* A further point that the text leaves open, with no
+  default: when the product of two game forms stops. The printed policy formula π(s¹, s²)(a¹, a²) =
+  π¹(s¹)(a¹) π²(s²)(a²) (MT:253) needs both components to act, so read literally the product stops
+  as soon as one component stops; goals that the longer component would attain later are then lost.
+  The other reading lets the stopped component idle until both have stopped. For the one-shot games
+  of (T8) and (L5) the two agree at the states at which neither component has stopped; for (I7) and
+  (P8) they differ. The trial defines the first (`SyncModel.prod`, `EventGameForm.syncProd`) and
+  names the second. **Question for the user:** which is meant, or should both be formalised, each
+  with its own code? (`notes/power-axiomatics.md`, Section 6.4.)
 - *Matters for.* Stage 3 (task 3.8). *Sources.* lit-empo-Q6(b), -D11.
 
 **E3. Proof of Proposition 9 (commitments).** AP:423–424; AP:445–448 and 458; statement at

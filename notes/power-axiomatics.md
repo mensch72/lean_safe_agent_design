@@ -767,3 +767,144 @@ the two lists differ in their arguments, so part (e) needs definitions that fix 
 and the aiming map in the first domain; twelve structures that differ only in their arguments.
 `Trial/Power/Objects.lean` is not in the axiom audit of the trial files, because it imports a file
 with `sorry`; it has no theorem.
+
+### 6.4 Part (d): the operations on models (3 December 2026)
+
+Written before the file of the part. The part takes the plan's defaults for the readings of the
+product (Section 1, decision 1 for the user, whose defaults stand). One point has no default and is
+asked, not assumed: when a product of two models stops (below; question E2 in `notes/questions.md`).
+The choices of representation in Lean are the project's; the user reviews the statements of this
+part before Checkpoint 2.
+
+**What the step delivers.** One file, `Trial/Power/Operations.lean`, with the operations in both
+representations of the first domain, each with the statement that it does not lead out of the
+domain, or with the statement that it does.
+
+**Which operations the printed axioms apply to models.** Four: adding a goal (I4), adding a human
+(P4), adding a final state (T4), and the product of two models with their policies and goals (I7),
+(P8), (T8), (L5). The other operations in the table of Section 1 (step A3) are operations on value
+profiles or on value sequences: transfers (I5), (P6), discounting all capabilities alike (I6), (P5),
+(T7), (L4), prepending (T5), swapping (T6). The axioms that use them are printed as conditions on
+the values at two or more states, or on the function Φ of (T1); no model is changed. For these, "the
+operation does not lead out of the domain" means that the value profiles that the models of the
+domain realise are closed under the operation. That is a realisation statement (plan decision 16
+(c)); it belongs to part (e) and Stage 3 and is not an operation of this part. The paper's proofs
+read every level in this way, on value profiles ("a single Φ across all games", AP:49; "this is to
+hold across games and any number of humans", AP:252).
+
+**The operations on a `SyncModel`** (the representation as a type).
+
+- `SyncModel.addGoal M h t pol`: a new goal label for the human h, with the target t and the
+  goal-conditioned policy `pol`. The label type becomes `Option Γ`; the new label is `none`. The
+  operation adds any goal; (I4) applies it where the new goal has capability 0. Statement
+  `addGoal_wf`: the result is well-formed if `pol` is a policy on the menu of h.
+- `SyncModel.addHuman M menu goals' target' pol'`: a further human, the last one, whose action the
+  transition kernel does not read (a bystander), with its own menu, goal labels, targets and
+  policies. The label type becomes `Γ ⊕ Γ'`. The text of (P4) does not say how a human is added; the
+  bystander is the reading in which the other humans' situations are unchanged. Statements
+  `addHuman_wf` (well-formed, if the new data are: menus non-empty and without repetition where the
+  state is not terminal, labels listed once, policies on the menu, coverage) and `addHuman_stepLaw`
+  (the law of the next state does not read the policy of the added human, if that policy is a
+  probability).
+- `SyncModel.delay M s₀ ar ah`: a new state before the state s₀, not terminal, in no goal, leading
+  to s₀ for sure; the state type becomes `Option St`. This is the example in the footnote of (I6)
+  (MT:251), and the model-level counterpart of "discounting all capabilities alike". `delayPolicy`
+  extends a policy of the robot. Statements `delay_form_wf` (the laws of the form hold) and
+  `delay_not_wf`: **the delay leads out of the first domain** as soon as there is a human, because
+  the new state lies in no goal, against coverage (G1). This is the report that plan decision 16 (b)
+  asks for, and it is the model-level form of the first of the two points to check of Section 1.
+- `SyncModel.prod M₁ M₂` for two models with the same number of humans: states, actions and goal
+  labels are pairs; the transitions are independent (`FinDist.prod`, the law of a pair of
+  independent draws, a new helper); a goal is a pair of goals, attained where both are attained at
+  the same time; the policy of a human for a pair of goals is the product of the two policies;
+  `prodPolicy` is the product of two policies. Statements `prod_wf` (the product does not lead out
+  of the domain) and `prod_stepLaw` (independence: under product policies the law of the next state
+  is the product of the two laws, as measures; over a commutative semiring).
+
+**The operations on an event game form with data** (the representation as a predicate).
+
+- `PowerData.addGoal D h m w pol avg'`: the game form is not changed; the data get a new label
+  `none` for the mover h with its meaning, weight and policy; the goal-averaging measure of h is
+  given anew, because it must charge the new label. Statement `IsSync.addGoal`: adding a reach goal
+  with weight 1 and the uniform goal-averaging measure on the enlarged list does not lead out of the
+  domain.
+- The product: `GameSig.prod` (movers, event types, information states and actions are pairs; menus
+  are products); `Profile.prod`; `EventGameForm.syncProd G₁ G₂ stage₁ stage₂` (both components make
+  their sub-move of the same stage at once; a state in which the components are at different stages
+  has no draw, so the stage maps are arguments); `syncProdStage` (the stage map of the product);
+  `PowerData.prod` (humans paired in the listed order, pairs of goals, products of the weights, of
+  the goal-averaging measures and of the policies). Statements `IsSync.prod` (for two members of one
+  domain with the same number of humans, the product is a member of that domain) and
+  `IsSync.prod_nextWaypointAt` (independence at the level of the waypoint chain: at a pair of states
+  at which rounds start and under a product of legal profiles, γ(ω) times the kernel of the product
+  is the product of the two kernels; each kernel carries the factor of one step, and a step of the
+  product is discounted once).
+- Not written for the predicate: adding a human and the delay. Each changes the game form by a whole
+  round: new states for every stage of the round, and the event types of the movers, which a member
+  of the domain does not name, as further witnesses. The product is the example on which the cost of
+  the two representations is compared; the result paragraph gives the counts.
+
+**The readings of the product** (question E2; Section 1, decision 1 for the user).
+
+- *Defined:* the synchronous product as printed, with the conjunction "both goals at the same time"
+  as printed, which stops as soon as one component stops. The last point is the literal reading of
+  the printed policy formula π(s¹, s²)(a¹, a²) = π¹(s¹)(a¹) π²(s²)(a²) (MT:253), which needs both
+  components to act.
+- *Named, not defined:* the product that runs until both components have stopped, in which a stopped
+  component idles. It needs idle actions (an `Option` on each action type) and is the reading under
+  which components of different length keep their later goals. **Open point for the user**, recorded
+  under question E2: which of the two is meant in (I7) and (P8). For the one-shot games of (T8) and
+  (L5) the two agree at the states at which neither component has stopped. Not shown here: any
+  statement about (I7) under either.
+- *Named, not defined:* the conjunction "each goal attained while it is relevant" (way out (e) of
+  Section 2). It is not a set of states of the product, so it is not a reach goal: it leads out of
+  the first domain and needs goals given by sets of history prefixes (plan task 2.2).
+- *Named, not defined:* the sequential composition (way out (c)). It needs a start state of the
+  second game and a rule for what the first game's goals mean after its end; Section 2 records that
+  it is not the discretisation of the continuous product.
+- The undiscounted case (way out (b)) is a weakening of an axiom, not another operation.
+
+**(T4), adding a final state.** The text asks for an additional final state in which every human's
+power tends to infinity. Power comes from goals, and new goals that such a state attains are goals
+at the earlier states too, so the operation changes the values along the trajectory that the axiom
+wants to keep (argued, not shown in Lean). No operation on models is defined; (T4) is to be
+formalised in part (e) on value sequences, as (T5) to (T7) are printed.
+
+**Existing declarations it builds on, and those considered.**
+
+- `SyncModel`, `SyncForm.WF`, `SyncForm.JointAction`, `SyncForm.stepLaw`, `IsPolicy`;
+  `EventGameForm`, `GameSig`, `PowerData`, `IsSync`, `Profile`, `Profile.LegalFor`,
+  `EventGameForm.nextWaypointAt`; `FinDist.bind`, `FinDist.map`, `FinDist.uniformOn`; `Meas.bind`
+  and `Meas.map` for the product of two measures.
+- `GameSig.withMemory`, the one existing operation on signatures: it changes the action type only
+  and is not a product.
+- `FinDist.sequence` (part (b)), the law of a list of independent draws: the product of two weighted
+  lists is written directly, since a pair is not a list.
+- A product of event game forms that interleaves the components (one component moves per event):
+  Section 2 names it as the event-level view of the same continuous product. Not used: its rounds
+  are not of the form that the first domain fixes (one move of each mover).
+
+**Choices of representation, each with its reason.**
+
+- *An operation changes the types* (`Option Γ`, `Γ ⊕ Γ'`, `Option St`, pairs), instead of asking for
+  a fresh label or state in the given type. No hypothesis of freshness is then needed, and the
+  abstract objects of part (c) are functions for all types, so an axiom can compare the model with
+  its image.
+- *`addGoal` on the data gives the goal-averaging measure anew*, and its closure statement is for
+  the flat case, where the measure is uniform. How a non-uniform measure should charge a new label
+  is not a matter of the first domain.
+- *The kind of a pair of movers is that of the first*. In a product of synchronous rounds only pairs
+  of movers of the same kind own a charged draw; the kind of the other pairs is never read.
+- *The discount weights and the occupation of the product are those of the first component.* In a
+  product inside one domain both components have the same, and a step of the product is one step.
+
+**What the step leaves out.**
+
+- The operations on value profiles and value sequences, and the realisation statements for them
+  (part (e) and Stage 3).
+- The predicates that the paper's prose names: "one-shot", "non-interacting", "goals are simple
+  conjunctions" (Section 1, decision 2 for the user). They are hypotheses of axioms and are stated
+  in part (e); the product of this part is non-interacting and has conjunction goals by
+  construction.
+- The other readings of the product, as said above, and the operations of Section 4.
+- The proofs of the closure statements where they are not short (Stage 3, task 3.8 (b)).
