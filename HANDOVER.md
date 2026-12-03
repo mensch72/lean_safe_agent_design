@@ -232,9 +232,9 @@ Task 2.1 (d) (the operations on models) is done: `Trial/Power/Operations.lean`, 
 `delay_not_wf`, which says that a delay (the example in the footnote of (I6)) leads out of the first
 domain, because the new state lies in no goal. Seven statements are `sorry` and wait for Stage 3
 (task 3.8 (b)): the closure statements of `addHuman` and of the product in both representations, and
-the two independence statements. Only the product "as printed, stops when either component stops" is
-defined; **the user is asked** (question E2, added paragraph) whether the product should instead, or
-also, run until both components have stopped. The other operations of the printed axioms (transfers,
+the two independence statements. The product is a partial operation (the user's ruling, 3 December
+2026: "we only consider products with the same time horizon"); the specification of the horizon is
+in Section 6.4, its code is the next step. The other operations of the printed axioms (transfers,
 discounting all capabilities alike, prepending, swapping) act on value profiles; no operation is
 defined for (T4). The header of the file counts the product in both representations: 2 definitions
 and 13 lines as a type, 5 definitions and 38 lines as a predicate. **Found, still open:** `IsSync`

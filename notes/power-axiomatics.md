@@ -92,7 +92,9 @@ the plan on 3 December 2026 without changing them, so they stand until the user 
    printed, which is the one that fits discretised continuous time (Section 2), with two readings
    of the conjunction goal, "simultaneously in both goals" (as printed) and "each attained while
    relevant" (way out (e)); the undiscounted case as a weakening; the sequential composition
-   only as a variant, since it does not fit; each with its own code].
+   only as a variant, since it does not fit; each with its own code]. Ruled by the user on 3
+   December 2026: products are considered only for components with the same time horizon; the
+   product is a partial operation (Section 6.4).
 2. How much of the paper's prose becomes hypotheses: "goals are simple conjunctions",
    "non-interacting", "one-shot", "averaged over all possible goals" in (C1) [each a named
    predicate on models].
@@ -797,10 +799,12 @@ with `sorry`; it has no theorem.
 ### 6.4 Part (d): the operations on models (3 December 2026)
 
 Written before the file of the part. The part takes the plan's defaults for the readings of the
-product (Section 1, decision 1 for the user, whose defaults stand). One point has no default and is
-asked, not assumed: when a product of two models stops (below; question E2 in `notes/questions.md`).
-The choices of representation in Lean are the project's; the user reviews the statements of this
-part before Checkpoint 2.
+product (Section 1, decision 1 for the user, whose defaults stand). One point had no default and was
+asked, not assumed: when a product of two models stops (question E2 in `notes/questions.md`). The
+user answered it on 3 December 2026: the product is considered only for components with the same
+time horizon and is a partial operation ("The readings of the product" and "The time horizon" below,
+which were written after the answer and before the code for it). The choices of representation in
+Lean are the project's; the user reviews the statements of this part before Checkpoint 2.
 
 **What the step delivers.** One file, `Trial/Power/Operations.lean`, with the operations in both
 representations of the first domain, each with the statement that it does not lead out of the
@@ -874,15 +878,23 @@ hold across games and any number of humans", AP:252).
 **The readings of the product** (question E2; Section 1, decision 1 for the user).
 
 - *Defined:* the synchronous product as printed, with the conjunction "both goals at the same time"
-  as printed, which stops as soon as one component stops. The last point is the literal reading of
-  the printed policy formula π(s¹, s²)(a¹, a²) = π¹(s¹)(a¹) π²(s²)(a²) (MT:253), which needs both
-  components to act.
-- *Named, not defined:* the product that runs until both components have stopped, in which a stopped
-  component idles. It needs idle actions (an `Option` on each action type) and is the reading under
-  which components of different length keep their later goals. **Open point for the user**, recorded
-  under question E2: which of the two is meant in (I7) and (P8). For the one-shot games of (T8) and
-  (L5) the two agree at the states at which neither component has stopped. Not shown here: any
-  statement about (I7) under either.
+  as printed. **It is a partial operation** (the user's ruling, 3 December 2026: "re products: we
+  only consider products with the same time horizon. it's a partial operation.") It is considered
+  for two models with the same time horizon, that is, at pairs of states at which the same number of
+  steps remains in both components. There both components stop at the same step, so the question
+  when the product stops, which this section had left open, does not arise.
+- *A partial operation in Lean* is a total function together with a hypothesis. The definitions
+  `SyncModel.prod` and `EventGameForm.syncProd` are total and stay as they are: at a pair of states
+  with different horizons, which no play from a pair with equal horizons reaches, their value is
+  immaterial (there the product stops as soon as one component stops, which is the literal reading
+  of the printed policy formula π(s¹, s²)(a¹, a²) = π¹(s¹)(a¹) π²(s²)(a²), MT:253). The hypothesis
+  "the horizons agree" is carried by the statements that need it and by the axioms (I7), (P8), (T8)
+  and (L5) of part (e). The closure statements `prod_wf` and `IsSync.prod` and the independence
+  statements hold for all pairs of members and are stated without it. "One-shot" in (T8) and (L5) is
+  horizon 1.
+- *Dropped:* the product that runs until both components have stopped, in which a stopped component
+  idles. With equal horizons it is the product above, and with different horizons no product is
+  considered.
 - *Named, not defined:* the conjunction "each goal attained while it is relevant" (way out (e) of
   Section 2). It is not a set of states of the product, so it is not a reach goal: it leads out of
   the first domain and needs goals given by sets of history prefixes (plan task 2.2).
@@ -890,6 +902,37 @@ hold across games and any number of humans", AP:252).
   second game and a rule for what the first game's goals mean after its end; Section 2 records that
   it is not the discretisation of the continuous product.
 - The undiscounted case (way out (b)) is a weakening of an axiom, not another operation.
+
+**The time horizon** (added with the user's ruling on the product, before the code for it). *As a
+type:* `SyncForm.HasHorizon F T`, for a map T from the states into the natural numbers, the number
+of steps that remain: a state is terminal exactly where T is 0, and every charged transition from a
+state that is not terminal, at actions of the menus, lowers T by exactly one. All plays of a
+well-formed form from a state s then have T(s) steps. A horizon is a special rank: it drops by
+exactly one and vanishes exactly at the terminal states, whereas the rank of a form only witnesses
+that the form is acyclic. Not every member of the first domain has a horizon, since the plays from
+one state may have different lengths. The product is therefore partial on the first domain in two
+respects: both components must have a horizon, and the horizons must agree at the pair of states.
+Statements: `SyncModel.prod_hasHorizon` (if M₁ has the horizon T₁ and M₂ the horizon T₂, the product
+has the horizon min(T₁(s¹), T₂(s²)), so the models with a horizon are closed under the product);
+`SyncModel.prod_horizon_eq` (from a pair of states with T₁(s¹) = T₂(s²) that is not terminal, every
+charged transition at actions of the menus leads to a pair with equal horizons, so a play from such
+a pair stays among such pairs); `SyncModel.prod_terminal_eq` (at a pair with equal horizons the
+product is terminal exactly where each component is: both stop together).
+
+*As a predicate:* `EventGameForm.HasHorizon G stage T`, for an event game form with a stage map: a
+state at which a round starts is terminal exactly where T is 0; a move that is not a waypoint does
+not change T (the horizon is constant inside a round); a waypoint move lowers T by exactly one; and
+no play ends inside a round (`G.WaypointBeforeEnd`), without which T would not count the rounds that
+remain. Statements: `IsSync.prod_hasHorizon` (for two members of the domain with the same number of
+humans and the horizons T₁ and T₂, `syncProd` has the horizon min(T₁(x¹), T₂(x²)) for the stage map
+of the product) and `IsSync.prod_horizon_eq` (a move of the product from a pair with equal horizons
+leads to a pair with equal horizons). Each statement was checked by hand before it was written; the
+argument for the predicate uses that in two members with the same number of humans the moves of a
+common stage are waypoints in both or in neither.
+
+Left out: the statement that the image of a form with a horizon under `SyncForm.toGame` has a
+horizon in the second sense (it would follow from `toGame_waypointBeforeEnd`); "one-shot" as a named
+predicate, which part (e) states as horizon 1.
 
 **(T4), adding a final state.** The text asks for an additional final state in which every human's
 power tends to infinity. Power comes from goals, and new goals that such a state attains are goals
