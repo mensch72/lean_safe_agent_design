@@ -4,7 +4,9 @@ The short register of decisions and representation choices is Section 6 of `plan
 (6.1 design decisions, 6.2 Lean representation choices). This file holds the long form of the
 representation choices fixed in Stage 0 (task 0.5): for each, the decision, the evidence, the
 alternatives rejected, the cost and risk, and the observation that would refute it, with the trial
-that tests it. The plan is authoritative; where the two differ, correct this file.
+that tests it. The plan is authoritative; where the two differ, correct this file. The design
+decisions (plan Section 6.1, decisions 1 to 17; 16 and 17 were added with plan Version 3) are
+recorded in the plan only.
 
 The choices are implemented by the compiled sketch, which since Stage 1 is the main library
 (`SafeAgents/`; the tree view stays in `Trial/CoreSketch/Views.lean`; Lean and Mathlib `v4.36.0`).

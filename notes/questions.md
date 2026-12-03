@@ -180,6 +180,9 @@ depends on it.
 
 Ordered by importance. None blocks the start of Stage 1, because each has a default under which
 work can begin; B3, B4 and B6 are needed during Stage 1, B8 at its end, the others in Stage 2.
+Since plan Version 3 (3 December 2026): B1 and B2 are first needed by task 3.2, and B4, which was
+reformulated at Checkpoint 1, by the axiomatics of Stage 3; none of the three is needed before
+Checkpoint 2.
 
 ### B1. Normalisation of the EMPO scales: is it adopted, and in which reading?
 
@@ -838,7 +841,8 @@ register or in `NAMES.md` and can be revised there.
   weight 1; in general the count is defined by the note's kernel (N:208), whose product form
   w(s′)^(1−ζ) q^ω(s′|x)^ζ holds on a finite state set whose states are the finest targets.
   Reason: the note, the earlier long version of the paper and the dynamic-consistency note agree.
-- *First needed.* Stage 2 (trial file 2.1); task 3.2.
+- *First needed.* Task 3.2 (until plan Version 3 also trial file 2.1, which now defines no formula
+  of the count).
 - *Sources.* lit-design-VQ, -D1; lit-traj-D1 (with its corrected resolution); lit-dyncon-D9;
   lit-empo-D6; brief C20.
 

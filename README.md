@@ -16,15 +16,15 @@ of beliefs) should then serve every strand, and the strands should become combin
 finite distributions over a generic field, the finite event game form, the rank-based linear
 system with elimination, aggregation and bounds for the event cut, transfer lemmas, and bridges to
 Mathlib's `StdSimplex` and `PMF`. The interface may still change; nothing here should be cited as a
-result yet. Checkpoint 1 awaits approval and Stage 2 has not begun. The plan (Version 3) puts
-axioms before formulas: no formula of a power metric is adopted yet.
+result yet. Checkpoint 1 is approved (pull request #2) and Stage 2 has not begun. The plan
+(Version 3) puts axioms before formulas: no formula of a power metric is adopted yet.
 
 ## Documents
 
 | File | Content |
 |---|---|
 | `plan.md` | the plan: purpose, glossary, mathematical design, decisions, workplan, working rules |
-| `DECISIONS.md` | the register of decisions, kept up to date (from Checkpoint 0 on) |
+| `DECISIONS.md` | the long form of the Lean representation choices (plan Section 6.2); the design decisions are in plan Section 6.1 |
 | `NAMES.md` | names and symbols: literature against framework and Lean (from Checkpoint 0 on) |
 | `notes/` | notes on the libraries this project builds on and on the background materials |
 | `checkpoints/` | one note per finished stage |
@@ -92,10 +92,10 @@ main library `SafeAgents`.
 ## Working rules
 
 See Sections 8 and 9 of `plan.md`. In short: statements over a generic ordered field; ℚ only for
-computed examples and ℝ only where logarithms or real powers are needed, or for the necessity
-part of a characterisation; laws as separate
-predicates; every claim in a document is a Lean theorem cited by name, file and line; single-file
-checks while editing and one full build per batch of edits.
+computed examples and ℝ only where logarithms or real powers are needed, or for the necessity part
+of a characterisation; laws as separate predicates; every claim in a document is a Lean theorem
+cited by name, file and line; single-file checks while editing and one full build per batch of
+edits.
 
 ## Licence
 

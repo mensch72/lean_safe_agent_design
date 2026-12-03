@@ -12,44 +12,53 @@ findings, and, last, the candidates.
 
 **Order of stages.** Nothing here starts before Stage 2 (plan Section 7.2). An earlier version of
 this section let step A1 start "in its own types", on Mathlib only; that is withdrawn (plan Section
-1.6). Steps A1 to A4 are the trial of plan task 2.1: statements only, in `Trial/Power/`, reviewed by
-the user before Checkpoint 2. Steps A5 to A9 are Phase A of Stage 3: they prove the reviewed
-statements and do not restate them (plan rule 37). No formula of a metric is defined before step A8.
-The paper is `main_text.tex` and `appendix.tex` of the private copy.
+1.6). Steps A1 to A4 are parts (b) to (e) of the trial of plan task 2.1 (its part (a), the data, and
+its part (f), the shape tests, are not steps of this note): statements only, in `Trial/Power/`,
+reviewed by the user before Checkpoint 2. Steps A5 to A9 are Phase A of Stage 3: they prove the
+reviewed statements and do not reword them (plan rule 37). No formula is adopted as a metric before
+step A8. The paper is `main_text.tex` and `appendix.tex` of the private copy.
 
-**The first domain (S-ADT)** (plan decision 16). Discrete time with steps of equal length; full
-observability (policies read the state); many humans and one robot; finite and acyclic, with
-terminal states; for each human h a set 𝒢_h of reach goals (sets of states) with coverage (G1);
-human policies π_h(s, g_h), the robot's policy π_r. It is a class of event game forms, not a model
-type beside the core: either a predicate on `EventGameForm`, or the paper's stochastic game form as
-a type built on the core's distributions, with an interpretation map into `EventGameForm` whose
-range is the domain. Step A1 writes both, and Checkpoint 2 fixes one (question 13 of plan Section
-10).
+**The first domain (S-ADT)** (plan decision 16). The paper's setting under its coverage condition:
+discrete time with steps of equal length; a state that everyone observes at each step (policies read
+the state; within a step the players move simultaneously); many humans and one robot; finite and
+acyclic, with terminal states; for each human h a set 𝒢_h of reach goals (sets of states) with
+coverage (G1); human policies π_h(s, g_h), the robot's policy π_r. It is a class of event game forms
+with their goal and policy data, not a model type beside the core: either a predicate on these, or
+the paper's stochastic game form as a type built on the core's distributions, with an interpretation
+map into them whose range is the domain. Step A1 writes both, and the user decides at Checkpoint 2
+(question 13 of plan Section 10).
 
 | Step | Deliverable | Plan | Needs |
 |---|---|---|---|
-| A1 | The first domain in both representations; the interpretation map into `EventGameForm` and the statement that it respects path laws | task 2.1 (b) | the core (`Core/Dist`, `Core/Fin`) |
+| A1 | The first domain in both representations; the interpretation map into `EventGameForm` and the statement that it carries policy profiles and path laws over, at the level of the waypoint chain | task 2.1 (b) | the core (`Core/Dist`, `Core/Fin`); the data of task 2.1 (a) |
 | A2 | The abstract objects, without formulas: GAC as a function of (model, profile, human, goal, state); IP, PP, TP, LP as functions of models (whether a level reads only the level below is an axiom, (I1), (P0), (T1), (L1), not part of the type) | task 2.1 (c) | A1 |
 | A3 | The operations the axioms use, each with the statement that the domain is closed under it: adding an unreachable goal (I4); discounting all capabilities alike (I6, P5, T7, L4); transfers (I5, P6); adding an all-powerful human or a final state (P4, T4); prepending (T5); swapping (T6); independent products of game forms and policies with conjunction goals (I7, P8, T8, L5), in each reading named in Section 2 | task 2.1 (d) | A1, A2 |
-| A4 | The 35 axioms as printed, (C1)–(C6), (I1)–(I7), (P0)–(P8), (T1)–(T8), (L1)–(L5), as predicates on the abstract objects and the domain; ambiguities named, each reading with its own code; the statements of the first theorems (the GAC form from (C1)–(C6), necessity at the IP level, the (C3)/(I7) conflict) | task 2.1 (e) | A2, A3 |
+| A4 | The 35 axioms as printed, (C1)–(C6), (I1)–(I7), (P0)–(P8), (T1)–(T8), (L1)–(L5), as predicates on the abstract objects and the domain; ambiguities named, each reading with its own code; Q1 to Q3 as named hypotheses; the statements of the first theorems (the GAC form from (C1)–(C6), necessity at the IP level, the (C3)/(I7) conflict) | task 2.1 (e) | A2, A3 |
 |  | *Checkpoint 2: the user has reviewed A1 to A4; the representation of domains is fixed* |  |  |
 | A5 | Necessity at the GAC level: Proposition 1 ((C1)–(C6) give the quasi-arithmetic form); the axioms of Section 2 that select f and F | task 3.8 (d) | A4 |
-| A6 | Necessity at the levels above, in the order of the chain, IP, PP, TP, LP: the functional-equation steps on value profiles, without models (reductions to Q1–Q3, named hypotheses, rule 8a, following the paper's appendix proofs); the realisation lemmas that carry them to the domain; at the IP level, the (C3)/(I7) impossibility as a theorem, with each reading of the product | task 3.8 (d) | A4, A5 |
+| A6 | Necessity at the levels above, in the order of the chain, IP, PP, TP, LP: the functional-equation steps on value profiles, without models (reductions to Q1–Q3, named hypotheses, rule 8a, stated in step A4, following the paper's appendix proofs); the realisation lemmas that carry them to the domain; at the IP level, the (C3)/(I7) impossibility as a theorem, with each reading of the product | task 3.8 (d) | A4, A5 |
 | A7 | Independence: for each axiom a model of the others that violates it (over ℚ, lifted to every field) | task 3.8 (e) | A4 |
 | A8 | Sufficiency of the forms A5 and A6 deliver, over K in log-free form, each axiom checked (rule 34); only now a formula is a metric | task 3.8 (f) | A5, A6 |
 | A9 | G0: on trees with singleton goals, a narrower domain, the axioms restated for the count as an abstract object; its form derived (Section 3) | task 3.8 (g) | A6, A8 |
 
-**What a domain changes** (plan decision 16). (a) An axiom on a wider domain implies the same axiom
-on a narrower one, but a characterisation carries over in neither direction: each of the steps G0 to
-G6 (Section 3) needs its own uniqueness proof and a compatibility axiom. (b) That the domain is
-closed under an operation is a statement of step A3; an operation that leaves the domain shows that
-the axiom using it is not an axiom on that domain. (c) Necessity needs realisation lemmas: the value
-profiles on which a functional equation is solved must occur in models of the domain. Two points to
-check when A4 and A6 are stated (hand observations, not verified). First, under coverage (G1) every
-state lies in some goal, so every capability profile that a state of a model realises has an entry
-1, and a profile obtained by "discounting all capabilities alike" ((I6), (P5), (T7), (L4)) is then
-realised at no state, while the paper's proof of the IP proposition solves its equations on
-[0, γ_h]^n without the zero vector. Second, on trees with singleton goals (G0) the realised profiles are
+**What a domain changes** (plan decision 16). (a) For 𝒟 ⊆ 𝒟′, an axiom on 𝒟′ that quantifies only
+universally over models implies the same axiom on 𝒟, if its operations do not lead out of 𝒟. A
+characterisation carries over in neither direction: from one on 𝒟, an object on 𝒟′ is known only on
+𝒟; and an object on 𝒟 that satisfies the axioms there need not extend to 𝒟′. Each of the steps G0 to
+G6 (Section 3) therefore needs its own uniqueness proof and a compatibility axiom. (b) That an
+operation does not lead out of the domain is a statement of step A3; where it fails, the axiom that
+uses it holds only for the models whose image stays inside, which is a weaker axiom. (c) Necessity
+needs realisation lemmas: the conclusion concerns only value profiles that models of the domain
+realise, and the proof needs a set of them that is closed under the operation of its functional
+equation.
+
+Two points to check when A4 and A6 are stated. First: under coverage (G1) every state lies in some
+goal of 𝒢_h, and in the paper's equation (1) a goal that contains the current state has GAC 1. So
+every capability profile of a human that a state realises has an entry 1, and a profile λ·c with 0 <
+λ < 1 is realised at no state: "discounting all capabilities alike" ((I6), (P5), (T7), (L4)) is then
+not an operation on the models of this domain as it stands. The paper's proof of the IP proposition
+solves its equations on [0, γ_h]^n without the zero vector (a reading of the appendix by hand, not
+checked in Lean). Second, a conjecture: on trees with singleton goals (G0) the realised profiles are
 more special still, so uniqueness may fail there even where it holds on S-ADT.
 
 **Already decided, not questions** (plan decision 15 and the amendment to decision 7):

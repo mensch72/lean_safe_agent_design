@@ -4,8 +4,8 @@
 1. Neither the root file SafeAgents.lean nor any file under SafeAgents/ imports `Trial.` or `wip.`.
 2. Every file under SafeAgents/ is reachable from the root file SafeAgents.lean
    (a file that is not reachable is never built).
-3. No file under SafeAgents/Core/ imports GameTheory or the responsibility library
-   (import rule of plan Section 7.3).
+3. No file under SafeAgents/Core/ imports GameTheory, the responsibility library or
+   RevealingGoals (import rule of plan Section 7.3).
 Exit code 1 if a check fails.
 """
 import sys

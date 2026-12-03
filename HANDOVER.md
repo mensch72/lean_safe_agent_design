@@ -3,8 +3,8 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-Last update: 3 December 2026, after Checkpoint 1 (Stage 1 finished; PR #2 open, not yet approved);
-plan Version 3.
+Last update: 3 December 2026, after Checkpoint 1 (Stage 1 finished; PR #2 merged); plan Version 3,
+which awaits the user's approval.
 
 ## 1. What this project is
 
@@ -28,14 +28,13 @@ Working branch of this repository: `ccr-bf0cd22b-nf1891` (since 3 December 2026;
 `claude/sweet-gates-o2r9qv`). In the private repository `main` is the storage branch (the user's
 decision, 3 December 2026); the session branch is fast-forwarded into it after each push. A new
 session may be assigned another branch name; then start that branch from the latest one
-(`ccr-bf0cd22b-nf1891`), and keep PR #2 in mind (below).
+(`ccr-bf0cd22b-nf1891`).
 
-Pull requests: #1 (Checkpoint 0) merged into `claude/sweet-gates-o2r9qv`, the default branch. #2
-(Checkpoint 1, from `ccr-bf0cd22b-nf1891`) is open and awaits the user's review and merge. Its
-branch also carries the commits made after the checkpoint (plan Version 3, the notes on the
-axiomatics, the copy `RevealingGoals/`), and its description says so. If the new session works on
-another branch, either push to `ccr-bf0cd22b-nf1891` until #2 is merged, or tell the user that #2
-does not contain the new commits.
+Pull requests: #1 (Checkpoint 0) and #2 (Checkpoint 1; merged by the user on 3 December 2026, at
+commit `e9b5356`) are merged into `claude/sweet-gates-o2r9qv`, the default branch. The working
+branch was then restarted from the default branch; it holds the commits made since the merge (plan
+Version 3, the notes on the axiomatics, the copy `RevealingGoals/`). They are in no pull request:
+the next one is opened at Checkpoint 2.
 
 ## 3. Setting up a fresh container
 
@@ -125,8 +124,9 @@ The paths are listed in `.gitignore`; never commit them here.
     theorem statements). The paper is the source: no restating it in notes.
   - **Domains** (decision 16; the user's idea, from social choice theory): every axiom and every
     characterisation names its class of models. The paper's setting is the first domain, a class of
-    event game forms, not a type beside the core. Its Lean representation (a predicate, or a type
-    with an interpretation map) is settled by the trial of task 2.1.
+    event game forms with their goal and policy data, not a type beside the core. Its Lean
+    representation (a predicate, or a type with an interpretation map) is written both ways in the
+    trial of task 2.1; the user decides at Checkpoint 2 (question 13 of plan Section 10).
   - **Withdrawn**: the claim that Phase A needs no core and may begin before Stage 2 ends. All of
     Stage 3 starts after Checkpoint 2.
   - **Libraries** (decision 17): the core `Core/`; `Models/` for what is model-like above it (goals,
@@ -154,9 +154,11 @@ The paths are listed in `.gitignore`; never commit them here.
 
 ## 5. State of the work
 
-**Now.** Checkpoint 1 awaits the user's approval (PR #2). The plan is at Version 3. Nothing of Stage
-2 has started, and no Lean file has been added since the checkpoint except the copied library
-`RevealingGoals/` with its audit file. Commits that change Lean go through `scripts/gate.sh`.
+**Now.** Checkpoint 1 is approved: the user merged PR #2 on 3 December 2026. The plan is at Version
+3, which awaits the user's approval (decisions 16 and 17, the step protocol, questions 11 to 13 of
+plan Section 10). Nothing of Stage 2 has started, and no Lean file has been added since the
+checkpoint except the copied library `RevealingGoals/` with its audit file. Commits that change Lean
+go through `scripts/gate.sh`.
 
 Stage 1 (the finite core; plan Section 7.4, tasks 1.1 to 1.12) is finished up to Checkpoint 1:
 `checkpoints/CHECKPOINT-1.md` maps each task to its Lean declarations, records the claims audit
@@ -205,11 +207,12 @@ outputs (`agent-logs/`, inventory in `agent-logs/INVENTORY.md`).
 
 The notes (`notes/*.md`) are public since the answer to question A4 (3 December 2026).
 
-Next: the user approves Checkpoint 1 and merges PR #2 (or asks for changes), and answers questions
-11 to 13 of plan Section 10 or lets the working defaults stand. Then Stage 2 (trial definitions and
-design counterexamples; plan Section 7.4) in the order the plan gives: task 2.14, then task 2.1 (the
-power strand's statements), each as a step under the protocol of plan Section 8.7. Open axiomatics
-items are listed in `notes/power-axiomatics.md`.
+Next: the user approves plan Version 3 (or asks for changes). Questions 11 and 12 of plan Section 10
+need the user's answer before task 2.18; their working defaults stand until then. Question 13 has no
+default: the user decides it at Checkpoint 2 from the report of the trial. Then Stage 2 (trial
+definitions and design counterexamples; plan Section 7.4) in the order the plan gives: task 2.14,
+then task 2.1 (the power strand's statements), each as a step under the protocol of plan Section
+8.7. Open axiomatics items are listed in `notes/power-axiomatics.md`.
 
 ## 6. Where intermediate results are
 
