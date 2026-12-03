@@ -72,7 +72,7 @@ The paths are listed in `.gitignore`; never commit them here.
 ## 5. State of the work
 
 Stage 0 (set-up and representation choices; plan Section 7.4) is in progress.
-Last update of this section: 3 December 2026, 01:00 UTC.
+Last update of this section: 3 December 2026, 02:55 UTC.
 
 Done:
 
@@ -96,29 +96,51 @@ Done:
   checked by a second agent against the sources (private repository, `stage0/reports/`), and the
   draft notes on the two libraries (`stage0/drafts/`).
 
-Running at the time of writing (results arrive as files in the scratch folder, see Section 6):
+Also done since (3 December, 02:55 UTC):
 
-- A design competition for the Lean representation of the finite core (choices L1 to L7): three
-  compiled proposals, three judges, one synthesis, one check. Brief: `stage0/design-brief.md`;
-  output: `stage0/design/final/` (`DESIGN.md` and Lean files).
-- A merge of the sixteen reports into a discrepancy register (plan against sources), a draft of
-  `NAMES.md`, a note on the proposed normalisation of the EMPO scales, a classified list of
-  questions for the user, and the overview note on how the materials fit together.
+- The merge of the sixteen reports: a register of 122 discrepancies between the plan and the
+  sources, a draft of `NAMES.md`, a note on the proposed normalisation of the EMPO scales, a
+  classified list of 83 questions for the user (four of class A, needed at Checkpoint 0), and the
+  overview note. They are in `notes/` locally and in the private repository; the public repository
+  has only `notes/README.md` until the user decides what may be published.
+- A dependency probe: GameTheory at its tag `v4.36.0` and a copy of the responsibility library
+  as dependencies of a scratch project (results in the notes on the two libraries).
+- Build settings: `autoImplicit = false`; `allowNonModules = true`; `scripts/check.sh` passes the
+  lakefile's options, because `lake env lean` does not read them.
+- The design competition, round 1: three compiled proposals, three judges, a first final design
+  (weighted lists as the carrier of finite distributions) and an independent check without
+  blocking findings. The first final design was written without the judges' written findings.
+
+Running at the time of writing:
+
+- Design, round 2 (`stage0/design/`): a compiled experiment on the carrier of finite
+  distributions (three variants, one test set), then a revised final design that takes in the
+  judges' findings, then an independent check. Output: `stage0/design/final/DESIGN.md` and
+  `Design/*.lean`.
+- The revision of `plan.md` from the register, part by part (`stage0/planrev/`: ten part files,
+  one change log each). Seven parts are being revised; the three that depend on the final design
+  (Sections 5.1 to 5.4, Section 6, Section 11 with Appendix A) follow after round 2. Policy: clear
+  corrections are made; a decision marked "decided" is never changed, a line "Proposed amendment
+  (Checkpoint 0, awaiting approval)" is added instead; points only the user can decide get a line
+  "Open (question …)".
 
 Next:
 
-- Review the final design; put the compiled sketch into `Trial/`; record L1 to L8 in
-  `DECISIONS.md`.
-- Final notes in `notes/`: `gametheory.md`, `responsibility_theory.md`, `materials.md` with its
-  annexes; `NAMES.md`; `README.md`.
-- Correct `plan.md` from the discrepancy register (many entries; the plan is a living document).
-- `checkpoints/CHECKPOINT-0.md`; ask the user for approval; open a pull request.
+- Review the final design; put the compiled sketch into `Trial/CoreSketch/`; write `DECISIONS.md`
+  (Section 6 of the revised plan with the full reasons of the design document) and `NAMES.md`.
+- Revise the remaining three parts of the plan; merge the ten parts; check the merged plan
+  (cross-references, coverage of the register, nothing unsuited to a public file).
+- `checkpoints/CHECKPOINT-0.md`; ask the user for approval with the questions of class A (and B);
+  open a pull request.
 
-Open issues to raise at Checkpoint 0:
+Open issues to raise at Checkpoint 0 (questions A1 to A4 of `notes/questions.md`):
 
-- `responsibility_theory` is private and this repository is public, so a plain Lake dependency on
-  it cannot be built by outsiders. Options are in the draft note on that library (Section 5).
-- Questions that only the user can answer (the classified list is being prepared).
+- A1: how the framework obtains the responsibility library (it is not public; this repository
+  is), and from when.
+- A2: decision 8 read as "bridge theorems to GameTheory in a separate library".
+- A3: the version plan (Lean and Mathlib `v4.36.0` throughout; no change in the responsibility
+  library now).
+- A4: what may stand in public files, and whether the public history is to be cleaned.
 
 ## 6. Where intermediate results are
 
