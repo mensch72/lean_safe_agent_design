@@ -2406,6 +2406,21 @@ the text before it where the two differ.
     to add action aggregation as a fourth reduction; the working default is (b) until Stage 6, and
     nothing of this decision freezes before then.
 
+15. **Characterisations and named hypotheses** (decided, 3 December 2026). Axiomatic
+    characterisation is a main activity of the project, not an optional one. Each characterisation
+    is split into three parts: *sufficiency* (the functional form satisfies the axioms), stated over
+    the generic field in log-free form with natural-number parameters and instantiated at ℝ;
+    *independence* (dropping an axiom admits another form), by concrete counterexamples over ℚ
+    lifted to every field; and *necessity* (the axioms imply the form), over ℝ. Over ℝ, sufficiency
+    and necessity together give the equivalence. Necessity is not attempted over a generic field: in
+    a non-Archimedean field the functional equations behind it have further continuous, strictly
+    increasing solutions (for example x ↦ x + c·(coefficient of ε⁰) on ℝ((ε))), and an Archimedean
+    ordered field embeds into ℝ. Well-established, widely used theorems (for example the von
+    Neumann–Morgenstern theorem, Debreu's additive separability, the representation of
+    quasi-arithmetic means, the solutions of Cauchy's and Pexider's equations under monotonicity)
+    enter as *named hypotheses* (rule 8a of Section 8.1): they are replaced by Lean proofs only if
+    resources remain at the end of the project. *Freezes at Stage 0.*
+
 ### 6.2 Lean representation choices (fixed in Stage 0)
 
 These are the choices that, like ℚ versus a generic field in `responsibility_theory`, would touch
@@ -2868,6 +2883,7 @@ module table.
 | `Hierarchy/` | Levels, maps, priors (decision 14) | `Views/Macro` |
 | `Agents/` | Memories and filters of AI players; model codes (extension point A); interpretation maps; in two parts, a finite one, which Stage 5 uses, and a measurable one | finite part: `Core/Fin` only; measurable part: `Core/Fin`, `Core/Measurable` |
 | `Metrics/` | Goal labels and meaning maps (L6); EMPO (ρ = 1 first), steerability, responsibility, assistance games, LP, expected free energy: definitions plus exactness or soundness per reduction | `Core/Fin`; views |
+| `Axiomatics/` | `Axiomatics/Classical`: established theorems as named hypotheses (rule 8a), each with its source; the representation results Q1 to Q3 (task 3.8); the characterisations of the metrics, split into sufficiency, independence and necessity (decision 15) | `Metrics/`; Mathlib |
 | `Rules/` | Power-law policy; constrained assistance-game policy; aspiration propagation; softmax of expected free energy | `Metrics/`, `Core/Sets` |
 | `Bridges/Mathlib` | Bridges of finite distributions into Mathlib's `Convexity.StdSimplex` and, for real scalars, into `PMF` (task 1.11); part of the main library, outside `Core/` | `Core/Dist`, Mathlib |
 | `Bridges/GameTheory` | Bridge theorems into GameTheory's types, for real scalars, discount rate 0, a fixed start state and resolved ambiguity; the target for sequential models is `FOSG.Game`, never `Stochastic.Game`; a Lake library of its own, outside the default build (question A2, answered) | `Core/Fin`, `Views/SG`, `Bridges/Mathlib`, GameTheory at a pinned release tag |
@@ -3425,15 +3441,21 @@ results.
   in Corollary 1 means either a binary choice, with the bound k ≤ 2^(ξ/ζ) − 1, or one unit of the
   normalised I_h, with the bound k ≤ 2^ξ − 1. Working default: the corollary is stated in log-free
   form for a binary choice, with a natural exponent, and "bit" is not used for the normalised unit.
-- 3.8 Optional and larger: the paper's axiomatic characterisations of the forms of GAC, IP, PP, TP
-  and LP. They rest on representation theorems (expected utility, additive separability, the
-  Pigou–Dalton principle, functional equations of Cauchy type). Check what Mathlib offers before
-  committing, and treat each characterisation as a project of its own. The characterisations have
-  the form "the axioms imply the functional form"; the paper does not claim the converse. No theorem
-  "the metrics satisfy their axioms" is planned without a check of each axiom, and results of the
-  kind of paper axiom (I7), composition additivity, are stated with their exact hypotheses: by a
-  counterexample found in Stage 0, paper axiom (I7) fails for the paper's equations (1) and (2) with
-  γ_h < 1 under a synchronous product (for the user to confirm; question E2).
+- 3.8 The paper's axiomatic characterisations of the forms of GAC, IP, PP, TP and LP, as a main task
+  (decision 15; the user's decision of 3 December 2026), each split into sufficiency, independence
+  and necessity. The necessity proofs share three representation results, used as named hypotheses
+  (rule 8a): (Q1) the quasi-arithmetic representation, Φ = F(Σ f(xᵢ)) on finite lists (additive
+  separability) and Φ(ℓ) = F(E_ℓ f) on lotteries; (Q2) invariance under scaling or translation
+  forces f to be a power, a logarithm, an exponential or affine (functional equations of Cauchy and
+  Pexider type under monotonicity); (Q3) composition additivity forces F to be a multiple of log₂.
+  Each characterisation is then an algebraic reduction of the level's axioms to the hypotheses of Q1
+  to Q3. A trial at the start of this stage states Q1 to Q3 and carries out the reduction for one
+  level (IP or LP). The characterisations have the form "the axioms imply the functional form"; the
+  paper does not claim the converse, which the sufficiency part adds. No theorem "the metrics
+  satisfy their axioms" is stated without a check of each axiom, and results of the kind of paper
+  axiom (I7), composition additivity, are stated with their exact hypotheses: by a counterexample
+  found in Stage 0, paper axiom (I7) fails for the paper's equations (1) and (2) with γ_h < 1 under
+  a synchronous product (for the user to confirm; question E2).
 - 3.9 Bridges to GameTheory, in the separate bridge library (decision 8; Section 7.3): the path law
   and the rate-0 expected values of an embedded EMPO model agree with those of its image in
   GameTheory, with `FOSG.Game` as the target and `runRandomizedFor` for the path law. A bridge holds
@@ -3820,8 +3842,20 @@ rules (for example its list of Lean pitfalls) go into a file in `notes/`, not in
    mark them separately (p✓ and p✗ for prototype evidence, ✓ and ✗ for Lean theorems, ? for open).
 8. **Verdict marks** in generated tables: plain ✓ or ✗ when proved for every ordered field; a
    subscript a when proved for every Archimedean ordered field; a subscript ℚ when proved over ℚ
-   only so far; * when proved under an extra hypothesis. A counterexample over ℚ counts as ✗ once it
+   only so far; * when proved under an extra hypothesis; a subscript H when proved from
+   named hypotheses (rule 8a), which the table names. A counterexample over ℚ counts as ✗ once it
    is lifted to every field.
+8a. **Named hypotheses for established theorems** (decision 15). A well-established, widely used
+   theorem of the literature that Mathlib lacks may enter as a named hypothesis: a definition
+   `def <Name> : Prop` in `Axiomatics/Classical`, stated exactly as in a cited source (author, work,
+   theorem number) and with the source in its docstring; theorems that use it take it as an
+   explicit argument, so that the dependence is visible in their statements and in every citation.
+   Never as an `axiom`, which the audit would reject, and never for a result of this project or of
+   the papers it formalises: those are theorems or open. Because a misstated hypothesis that is
+   false would make every theorem that uses it vacuous, each statement is checked against its source
+   by a second reader before use, and where cheap a known special case or consequence is proved
+   from it as a sanity check. `NAMES.md` lists the named hypotheses and the theorems that use them.
+   Replacing them by Lean proofs is the last priority of the project (decision 15).
 
 ### 8.2 Build discipline (the biggest time sink in the previous project)
 
@@ -4215,7 +4249,8 @@ Ask each question when the stage in brackets begins, together with your proposal
    then tasks 1.6 and 2.12(a), which draw on the trajectory-power note, use its copy under this
    default.
 6. (Stage 3) Which of the EMPO paper's results to formalise first, and whether to attempt the
-   axiomatic characterisations.
+   axiomatic characterisations. The second part is answered (decision 15, 3 December 2026): the
+   characterisations are a main activity, with established theorems as named hypotheses.
 7. (Stage 4) Which responsibility measures the framework applies first, and which theorems of
    `responsibility_theory` to transport first. Open (question C4; register WP-5): the candidates are
    the variants 0 to 4 of Heitzig and Hiller, a further measure of the library, and the library's

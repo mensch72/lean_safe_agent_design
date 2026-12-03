@@ -89,6 +89,15 @@ sub-move does not count; (6) the occupation kernel is kept until Stage 2; (7) in
 sub-moves are a hypothesis, not a clause of well-formedness; (8) joint goal-conditioned policies are
 encoded by a chance move that draws the goal profile.
 
+### 2.3 Decided after the checkpoint review (3 December 2026)
+
+- **Decision 15 (new): characterisations and named hypotheses.** Axiomatic characterisation is a
+  main activity. Each one is split into sufficiency (over the generic field, log-free, natural
+  parameters), independence (counterexamples over ℚ) and necessity (over ℝ, since in a
+  non-Archimedean field the functional equations behind it have further solutions).
+  Well-established theorems that Mathlib lacks enter as named hypotheses (plan rule 8a) and are
+  replaced by Lean proofs only if resources remain at the end. Task 3.8 is a main task now.
+
 ## 3. Known gaps carried into Stage 1
 
 - The non-blocking findings of the independent design check (`DECISIONS.md`, Section 3a): a

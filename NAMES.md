@@ -12,7 +12,7 @@ Sources are cited by the reference keys of plan Section 11 and by plan sections:
 |---|---|
 | EMPO paper | Heitzig and Potham 2026 |
 | H&H, responsibility paper | Heitzig and Hiller 2020 |
-| responsibility library | Heitzig (2026), `responsibility_theory`; Lake package `responsibility` |
+| responsibility library | Heitzig (2026), originally `responsibility_theory`; now the Lake library `Responsibility` of this repository |
 | trajectory-power note | the entry "Human power over trajectory goals in an event-driven continuous world" |
 | steerability note, short paper | Heitzig 2026a; Heitzig 2026c |
 | dynamic-consistency note | Heitzig 2026b |
@@ -311,7 +311,9 @@ The sketch's module names are not kept in Stage 1; the layout is plan Section 7.
 | Notion | Lean name | Status |
 |---|---|---|
 | bridge theorems to GameTheory | a Lake library of its own (plan Section 7.3, `Bridges/GameTheory`) | planned (A2) |
-| files that import `Responsibility.*` | a Lake library of its own; no name yet | planned (A1) |
+| files that import `Responsibility.*` | a Lake library of its own; no name yet | planned (A1 answered) |
+| established theorems used as named hypotheses (rule 8a) | `Axiomatics/Classical`, one `def … : Prop` each, named after the theorem (for example `VNMTheorem`, `DebreuSeparability`), with its source; listed here with the theorems that use them | planned (decision 15) |
+| representation results Q1 to Q3 (task 3.8) | candidates `QuasiArithRep`, `InvariantGenerator`, `AdditiveOuter` | planned, not fixed |
 | hit probability, discounted hitting function | candidates `hit`, `discHit` (`hit` is taken in the sketch by the reach-goal predicate) | planned, not fixed |
 | prevention capability, steerability, prevention recursion, fleet aggregates | candidates `prevCap`, `steer`, `prevRec`, `fleet…` | planned, not fixed |
 | aspiration, fulfilment, feasibility sets, reference hull | candidates `asp`, `Fulfils`, `feasible`, `feasibleAct`, `refHull` | planned, not fixed |
