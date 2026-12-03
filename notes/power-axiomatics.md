@@ -49,6 +49,24 @@ The derivation is algebraic: it needs no continuity beyond what (C1)–(C6) alre
 hold over every ordered field. An alternative to (CF) and (CR), not checked: GAC depends only on
 the law of the time at which g is first reached, plus (CD).
 
+**Can (CF) be replaced by multiplicativity over independent success factors?** (the user's
+question, 3 December 2026; notes, not checked.)
+
+- *Across games* (the GAC analogue of (I7)): for an independent product of two games and the
+  conjunction g¹ × g², demand GAC = GAC¹ · GAC². This fails for the paper's GAC with γ < 1: in a
+  one-shot product the conjunction is reached in one step, GAC = γ p₁ p₂, while
+  GAC¹ · GAC² = γ² p₁ p₂; in general the conjunction is discounted by the later of the two hitting
+  times, the product by their sum. This is the GAC-level form of question E2, so this version
+  cannot select the paper's form.
+- *Within one step* (independent factors of one transition): with G(p) the GAC of a one-step
+  lottery that reaches g with probability p, demand G(p q) G(1) = G(p) G(q). With H = G/G(1) this
+  is H(p q) = H(p) H(q), H(1) = 1; with (C5) (monotone, continuous) H(p) = p^a for some a > 0
+  (Cauchy's multiplicative equation; needs continuity, so over ℝ, unlike (CF), which is
+  algebraic). It does not fix a: a = 1 needs a further axiom. On one-step lotteries a merges with
+  ζ at the IP level (Σ (p^a)^ζ = Σ p^(aζ)), so a = 1 may be a normalisation (GAC calibrated as a
+  probability) rather than a substantive axiom; whether that survives multi-step recursions,
+  together with (CR) and (CD), is open.
+
 **Abstract objects at this level.** Each level is a function of what the level below delivers,
 over a class of models: GAC of (game form, profile, human, goal, state); IP of the family of
 capabilities (GAC_h^g(s))_{g ∈ 𝒢_h}; PP of (IP_h(s))_h; TP of a sequence of PP values; LP of a
