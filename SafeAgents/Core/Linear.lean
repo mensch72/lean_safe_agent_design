@@ -253,6 +253,185 @@ theorem aggregation_le {K V : Type} [Semiring K] [PartialOrder K] [AddCommMonoid
 
 end Aggregation
 
+/-! ### The event cut (task 1.10)
+
+`cutSolve c k u n` is the model cut after `n` events, with continuation values `u`:
+`n + 1` steps of the linear system from `u`.  Its error is exactly `K^(n+1) (V − u)`; for counts
+(`u = 0`) this is `V − V_n = K^(n+1) V`.  Bounded metrics: rows of mass at most `q` give the
+geometric bound `q^(n+1) · R`.  Counts: a vector `u ≥ c` with `K u ≤ θ u`, `0 ≤ θ < 1`, bounds the
+tail by `θ^(N+1) u / (1 − θ)`; no intensities are needed. -/
+
+section Cut
+
+/-- the `n`-th power of a kernel applied to a function -/
+def kPow {K V : Type} [Semiring K] [AddCommMonoid V] [Module K V] (k : Kern K X X) (n : ℕ)
+    (v : X → V) : X → V :=
+  rankRec (fun x w => Meas.expect (k x) w) v n
+
+/-- the model cut after `n` events, with continuation values `u` -/
+def cutSolve {K V : Type} [Semiring K] [AddCommMonoid V] [Module K V] (c : X → V)
+    (k : Kern K X X) (u : X → V) (n : ℕ) : X → V :=
+  rankRec (linStep c k) u (n + 1)
+
+theorem rankRec_add {F : X → (X → β) → β} (bot : X → β) (j : ℕ) :
+    ∀ i, rankRec F (rankRec F bot j) i = rankRec F bot (i + j)
+  | 0 => by simp [rankRec]
+  | i + 1 => by
+    funext x
+    rw [Nat.add_right_comm]
+    simp only [rankRec, rankRec_add bot j i]
+
+/-- a fixed point is kept by every number of steps -/
+theorem rankRec_fixed {F : X → (X → β) → β} {v : X → β} (hv : ∀ x, v x = F x v) :
+    ∀ n, rankRec F v n = v
+  | 0 => rfl
+  | n + 1 => by
+    funext x
+    simp only [rankRec, rankRec_fixed hv n]
+    exact (hv x).symm
+
+section Ring
+
+variable {K V : Type} [Ring K] [AddCommGroup V] [Module K V]
+
+theorem expect_sub_fun (d : Meas K X) (f g : X → V) :
+    Meas.expect d (fun a => f a - g a) = Meas.expect d f - Meas.expect d g := by
+  rw [eq_sub_iff_add_eq, ← Meas.expect_add_fun]
+  simp
+
+/-- the difference of two runs of the linear system is the kernel power on the difference of
+their starts -/
+theorem rankRec_linStep_sub (c : X → V) (k : Kern K X X) (v w : X → V) :
+    ∀ n x, rankRec (linStep c k) v n x - rankRec (linStep c k) w n x
+      = kPow k n (fun y => v y - w y) x
+  | 0, _ => rfl
+  | n + 1, x => by
+    simp only [rankRec, linStep, kPow] at *
+    rw [add_sub_add_left_eq_sub, ← expect_sub_fun]
+    congr 1
+    funext y
+    exact rankRec_linStep_sub c k v w n y
+
+/-- **the error of the event cut**, exactly: `V − cut = K^(n+1) (V − u)` for every fixed point
+`V`; for counts (`u = 0`) this is `V − V_n = K^(n+1) V` -/
+theorem cutSolve_error (c : X → V) (k : Kern K X X) {v : X → V}
+    (hv : ∀ x, v x = c x + Meas.expect (k x) v) (u : X → V) (n : ℕ) (x : X) :
+    v x - cutSolve c k u n x = kPow k (n + 1) (fun y => v y - u y) x := by
+  conv_lhs => rw [← rankRec_fixed (F := linStep c k) hv (n + 1)]
+  exact rankRec_linStep_sub c k v u (n + 1) x
+
+end Ring
+
+section Order
+
+variable {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem expect_const (d : Meas K X) (r : K) : Meas.expect d (fun _ => r) = Meas.mass d * r := by
+  simp [Meas.expect, Meas.mass, Finsupp.sum, Finset.sum_mul, smul_eq_mul]
+
+theorem abs_expect_le {d : Meas K X} (hd : Meas.NonNeg d) {f : X → K} {R : K}
+    (hf : ∀ a, |f a| ≤ R) : |Meas.expect d f| ≤ Meas.mass d * R := by
+  rw [abs_le]
+  constructor
+  · rw [← mul_neg, ← expect_const]
+    exact Meas.expect_mono hd fun a _ => (neg_le_of_abs_le (hf a))
+  · rw [← expect_const]
+    exact Meas.expect_mono hd fun a _ => (le_abs_self _).trans (hf a)
+
+/-- powers of a kernel whose rows have mass at most `q` shrink bounded functions geometrically -/
+theorem abs_kPow_le {k : Kern K X X} (hk : ∀ x, Meas.NonNeg (k x)) {q : K} (hq0 : 0 ≤ q)
+    (hq : ∀ x, Meas.mass (k x) ≤ q) {f : X → K} {R : K} (hf : ∀ a, |f a| ≤ R) :
+    ∀ n x, |kPow k n f x| ≤ q ^ n * R
+  | 0, x => by simpa [kPow, rankRec] using hf x
+  | n + 1, x => by
+    have hR : 0 ≤ R := (abs_nonneg _).trans (hf x)
+    have ih := abs_kPow_le hk hq0 hq hf n
+    calc |kPow k (n + 1) f x| = |Meas.expect (k x) (kPow k n f)| := rfl
+      _ ≤ Meas.mass (k x) * (q ^ n * R) := abs_expect_le (hk x) ih
+      _ ≤ q * (q ^ n * R) := mul_le_mul_of_nonneg_right (hq x) (mul_nonneg (pow_nonneg hq0 n) hR)
+      _ = q ^ (n + 1) * R := by ring
+
+/-- **the geometric bound of the event cut** for bounded metrics: if every row has mass at most
+`q` (the largest probability that another event comes before the end) and the continuation
+values differ from the values by at most `R` (e.g. both lie in a range of width `R`), the cut
+after `n` events is off by at most `q^(n+1) · R` -/
+theorem cutSolve_abs_error {k : Kern K X X} (hk : ∀ x, Meas.NonNeg (k x)) {q : K} (hq0 : 0 ≤ q)
+    (hq : ∀ x, Meas.mass (k x) ≤ q) (c : X → K) {v : X → K}
+    (hv : ∀ x, v x = c x + Meas.expect (k x) v) (u : X → K) {R : K} (hR : ∀ y, |v y - u y| ≤ R)
+    (n : ℕ) (x : X) : |v x - cutSolve c k u n x| ≤ q ^ (n + 1) * R := by
+  rw [cutSolve_error c k hv u n x]
+  exact abs_kPow_le hk hq0 hq hR (n + 1) x
+
+/-- the same for values and continuation values in a range `[lo, hi]` -/
+theorem cutSolve_abs_error_range {k : Kern K X X} (hk : ∀ x, Meas.NonNeg (k x)) {q : K}
+    (hq0 : 0 ≤ q) (hq : ∀ x, Meas.mass (k x) ≤ q) (c : X → K) {v : X → K}
+    (hv : ∀ x, v x = c x + Meas.expect (k x) v) (u : X → K) {lo hi : K}
+    (hvr : ∀ y, lo ≤ v y ∧ v y ≤ hi) (hur : ∀ y, lo ≤ u y ∧ u y ≤ hi) (n : ℕ) (x : X) :
+    |v x - cutSolve c k u n x| ≤ q ^ (n + 1) * (hi - lo) :=
+  cutSolve_abs_error hk hq0 hq c hv u (fun y => abs_sub_le_iff.2
+    ⟨by linarith [(hvr y).2, (hur y).1], by linarith [(hvr y).1, (hur y).2]⟩) n x
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem expect_mul_left (d : Meas K X) (a : K) (f : X → K) :
+    Meas.expect d (fun y => a * f y) = a * Meas.expect d f := by
+  simp [Meas.expect, Finsupp.sum, Finset.mul_sum, smul_eq_mul, mul_left_comm]
+
+/-- powers of a kernel with `K u ≤ θ u` keep functions below `a · u` below `θ^n · a · u` -/
+theorem kPow_le_of_drift {k : Kern K X X} (hk : ∀ x, Meas.NonNeg (k x)) {u : X → K} {θ : K}
+    (hθ0 : 0 ≤ θ) (hu : ∀ x, Meas.expect (k x) u ≤ θ * u x) {w : X → K} {a : K} (ha : 0 ≤ a)
+    (hw : ∀ y, w y ≤ a * u y) : ∀ n x, kPow k n w x ≤ θ ^ n * a * u x
+  | 0, x => by simpa [kPow, rankRec] using hw x
+  | n + 1, x => by
+    have ih := kPow_le_of_drift hk hθ0 hu ha hw n
+    calc kPow k (n + 1) w x = Meas.expect (k x) (kPow k n w) := rfl
+      _ ≤ Meas.expect (k x) fun y => θ ^ n * a * u y := Meas.expect_mono (hk x) fun y _ => ih y
+      _ = θ ^ n * a * Meas.expect (k x) u := expect_mul_left _ _ _
+      _ ≤ θ ^ n * a * (θ * u x) :=
+        mul_le_mul_of_nonneg_left (hu x) (mul_nonneg (pow_nonneg hθ0 n) ha)
+      _ = θ ^ (n + 1) * a * u x := by ring
+
+/-- every cut of a count with a drift vector `u ≥ c`, `K u ≤ θ u`, stays below `u / (1 − θ)` -/
+theorem cutSolve_le_of_drift {k : Kern K X X} (hk : ∀ x, Meas.NonNeg (k x)) {c u : X → K}
+    (hcu : ∀ x, c x ≤ u x) (hu0 : ∀ x, 0 ≤ u x) {θ : K} (hθ0 : 0 ≤ θ) (hθ1 : θ < 1)
+    (hu : ∀ x, Meas.expect (k x) u ≤ θ * u x) :
+    ∀ j x, rankRec (linStep c k) 0 j x ≤ (1 - θ)⁻¹ * u x
+  | 0, x => mul_nonneg (inv_nonneg.2 (by linarith)) (hu0 x)
+  | j + 1, x => by
+    have ih := cutSolve_le_of_drift hk hcu hu0 hθ0 hθ1 hu j
+    have h1 : 0 < 1 - θ := by linarith
+    calc rankRec (linStep c k) 0 (j + 1) x
+          = c x + Meas.expect (k x) (rankRec (linStep c k) 0 j) := rfl
+      _ ≤ u x + Meas.expect (k x) fun y => (1 - θ)⁻¹ * u y :=
+          add_le_add (hcu x) (Meas.expect_mono (hk x) fun y _ => ih y)
+      _ = u x + (1 - θ)⁻¹ * Meas.expect (k x) u := by rw [expect_mul_left]
+      _ ≤ u x + (1 - θ)⁻¹ * (θ * u x) :=
+          add_le_add le_rfl (mul_le_mul_of_nonneg_left (hu x) (inv_nonneg.2 h1.le))
+      _ = (1 - θ)⁻¹ * u x := by field_simp; ring
+
+/-- **the tail bound of the event cut for counts**: with a drift vector `u ≥ c`, `u ≥ 0`,
+`K u ≤ θ u` and `0 ≤ θ < 1`, the counts cut after `N` and after `M ≥ N` events differ by at most
+`θ^(N+1) · u / (1 − θ)` -/
+theorem cutSolve_tail_le {k : Kern K X X} (hk : ∀ x, Meas.NonNeg (k x)) {c u : X → K}
+    (hcu : ∀ x, c x ≤ u x) (hu0 : ∀ x, 0 ≤ u x) {θ : K} (hθ0 : 0 ≤ θ) (hθ1 : θ < 1)
+    (hu : ∀ x, Meas.expect (k x) u ≤ θ * u x) {N M : ℕ} (hNM : N ≤ M) (x : X) :
+    cutSolve c k 0 M x - cutSolve c k 0 N x ≤ θ ^ (N + 1) * u x / (1 - θ) := by
+  have hM : cutSolve c k 0 M = rankRec (linStep c k) (rankRec (linStep c k) 0 (M - N)) (N + 1) := by
+    rw [cutSolve, rankRec_add]
+    congr 1
+    omega
+  rw [hM, cutSolve, rankRec_linStep_sub]
+  have h1 : 0 < 1 - θ := by linarith
+  calc kPow k (N + 1) (fun y => rankRec (linStep c k) 0 (M - N) y - (0 : X → K) y) x
+      ≤ θ ^ (N + 1) * (1 - θ)⁻¹ * u x :=
+        kPow_le_of_drift hk hθ0 hu (inv_nonneg.2 h1.le)
+          (fun y => by simpa using cutSolve_le_of_drift hk hcu hu0 hθ0 hθ1 hu (M - N) y) _ x
+    _ = θ ^ (N + 1) * u x / (1 - θ) := by field_simp
+
+end Order
+
+end Cut
+
 /-! ### Transfer along a homomorphism of scalars -/
 
 section Transfer
