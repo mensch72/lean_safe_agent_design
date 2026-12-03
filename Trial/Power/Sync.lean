@@ -511,7 +511,7 @@ theorem toGame_inSyncDomain [Field K] [LinearOrder K] [IsStrictOrderedRing K] {R
 
 end SyncModel
 
-/-! ### An instance: one human, one round -/
+/-! ### An example: one human, one round -/
 
 namespace SyncExample
 
@@ -541,9 +541,9 @@ theorem stepLaw_zero : (form.stepLaw robotPol humanPol 0).toFinsupp
     = (⟨[(1, 1 / 2), (2, 1 / 2)]⟩ : FinDist ℚ (Fin 3)).toFinsupp :=
   (FinDist.equivB_iff _ _).1 (by decide +kernel)
 
-/-- **the map does what statement 4 says, in this instance**: the path law of the image from the
+/-- **the map does what statement 4 says, in this example**: the path law of the image from the
 start of the round, read at the state in which play ends, is the image of the paper's law of the
-next state (the instance has one round, so the play ends at the next waypoint) -/
+next state (the example has one round, so the play ends at the next waypoint) -/
 theorem pathLaw_eq_stepLaw :
     ((game.pathLawFrom (form.toProfile robotPol humanPol) (SyncState.round 0)).map
         (EventGameForm.endState (SyncState.round 0))).toFinsupp
