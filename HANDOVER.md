@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-Last update: 3 December 2026, at the end of Stage 0 (before Checkpoint 0).
+Last update: 3 December 2026, at the end of Stage 1 (Checkpoint 1).
 
 ## 1. What this project is
 
@@ -75,7 +75,13 @@ The paths are listed in `.gitignore`; never commit them here.
 
 ## 5. State of the work
 
-Stage 0 (set-up and representation choices; plan Section 7.4) is finished up to Checkpoint 0.
+Stage 1 (the finite core; plan Section 7.4, tasks 1.1 to 1.12) is finished up to Checkpoint 1:
+`checkpoints/CHECKPOINT-1.md` maps each task to its Lean declarations and lists the questions for
+the user (B3, B4, B8) and what is left for later stages. Checkpoint 0 was approved and its pull
+request merged. Before every commit run the full build, `lake build Trial Audit` and
+`scripts/audit.sh`; do not chain `&&` after a pipeline without `set -o pipefail`.
+
+Stage 0 (set-up and representation choices) is finished; its record follows.
 
 Done (public repository):
 
@@ -101,8 +107,8 @@ outputs (`agent-logs/`, inventory in `agent-logs/INVENTORY.md`).
 
 The notes (`notes/*.md`) are public since the answer to question A4 (3 December 2026).
 
-Next: the user's answers at Checkpoint 0 (`CHECKPOINT-0.md`). Then Stage 1 (plan Section 7.4):
-move the sketch into `SafeAgents/Core/` in the order of Section 7.3.
+Next: the user's answers at Checkpoint 1 (`CHECKPOINT-1.md`). Then Stage 2 (trial definitions
+and design counterexamples; plan Section 7.4).
 
 ## 6. Where intermediate results are
 
