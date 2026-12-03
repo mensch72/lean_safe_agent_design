@@ -66,6 +66,12 @@ question, 3 December 2026; notes, not checked.)
   ζ at the IP level (Σ (p^a)^ζ = Σ p^(aζ)), so a = 1 may be a normalisation (GAC calibrated as a
   probability) rather than a substantive axiom; whether that survives multi-step recursions,
   together with (CR) and (CD), is open.
+- *The user's conjecture (3 December 2026):* the higher-level axioms, (I7) and its analogues (P8),
+  (T8), (L5), may enforce a = 1, so that within-step multiplicativity suffices at the GAC level.
+  A first look (not checked): on one-shot products, G(p) = G(1) p^a makes (I7) fail by the
+  constant ζ ld G(1) whatever a is, i.e. by the discount issue of question E2, so one-shot
+  products alone do not seem to fix a; multi-step products, or (I7) once E2 is settled, might.
+  To be examined in the verdict matrix.
 
 **Abstract objects at this level.** Each level is a function of what the level below delivers,
 over a class of models: GAC of (game form, profile, human, goal, state); IP of the family of
