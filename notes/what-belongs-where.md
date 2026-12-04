@@ -490,6 +490,33 @@ for the answers. In `questions.md` they are B9 to B12, in this order.
      bound on every landing distribution (Assumption A), which is a statement about the world.
    - This review's reading: Ψ is a parameter of the metric; p₀ belongs to the model of the agents;
      Assumption A is a law that links the world model to both.
+   - **Answered in part (the user, 4 December 2026).** Ψ is the analyst's choice and can be part of
+     the continuous world model. p₀ is, by Assumption A, a bound on the world's transition kernel;
+     as the user reads the note, any p₀ that fulfils the assumption for the given kernel will do.
+     The user asks whether the choice of p₀ is only a convention for a scale, without consequence
+     for, say, the robot's policy.
+   - **Checked (4 December 2026): it is not only a scale.** The count kernel is K(x, s′) =
+     (Ψ(s′)/p₀)^(1−ζ) q^ω(s′ | x)^ζ (plan Section 5.5), so K = p₀^(ζ−1) K₁ with K₁ free of p₀, and
+     the count V = Σ_n K^n 1 is Σ_n p₀^(n(ζ−1)) K₁^n 1. So p₀ is a factor per event and not a factor
+     on V. A common factor on every V_h at every state would cancel in the robot's policy, which is
+     normalised; p₀ is not of that kind, because of the constant 1 of the empty goal and because a
+     goal with n events gets the factor n times.
+     - Example, computed exactly (`ξ = η = ρ = 1`): two humans, one event each, then the end. In
+       state A they have 1 and 9 targets that they reach for certain, in state B 3 and 3; write θ
+       for p₀^(ζ−1) relative to the largest admissible p₀. The sum over the humans of 1/V_h is
+       1/(1 + θ) + 1/(1 + 9θ) in A and 2/(1 + 3θ) in B: 0.6 against 0.5 at θ = 1, equal at θ = 1/3,
+       about 1.908 against 1.942 at θ = 1/100. The robot prefers B above θ = 1/3 and A below.
+     - With steps of equal length p₀ cannot be told apart from the discount: only
+       γ_h^ζ (p₀/Ψ(s′))^(ζ−1) enters, so dividing p₀ by c is the same as replacing γ_h by
+       γ_h c^(−(ζ−1)/ζ). With unequal waiting times p₀ is a discount per event, γ_h one per time.
+     - "Any admissible p₀ will do" holds for Assumption A (with p₀ every smaller value is
+       admissible) but not for the count, which depends on the value. The largest admissible value
+       is determined by the world model and Ψ: it is the smallest ratio Ψ(y)/μ(y) over the landing
+       distributions μ and the states y. With that convention nobody chooses p₀; but it is one
+       number for the whole model, so one very precise action anywhere lowers it and thereby
+       discounts every event everywhere.
+     - Open, put to the user: is p₀ the largest admissible value (then derived, and no datum), or
+       free (then a parameter that doubles the discount in models with equal steps)?
 3. **Joint policies.** May the choices of the agents within one step be correlated, or is a joint
    policy one independent policy per agent?
    - The paper has a joint policy π_ℋ(s, g) on the humans' action profiles for goal profiles, while
