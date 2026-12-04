@@ -18,7 +18,9 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied.
+reviews it before anything is applied. Rulings 12 to 14 of Section 1 (4 December 2026) hold the
+user's answers on the specification, the confirmed picture of a robot's models, and the order of
+work: checks and the notion of overlapping models first, no batch before.
 
 ## 1. Why this review
 
@@ -106,6 +108,41 @@ Added after the review:
     - What the ruling asks of the single-level design is checked in `model-design.md`, Section
       6.4. One correction of this note follows: the values at terminal states are an argument
       of a single-level formula and not a parameter of a metric (Section 2, classes 3 and 4).
+
+12. **Answers on the specification** (4 December 2026; the five points put to the user with
+    `model-design.md`).
+    - *Ψ* need not sum to one and in general does not; the counting measure is an example. Ψ is
+      a finite measure, as the specification has it (its Section 2.2).
+    - *What a joint policy may read*: "the product of all the information states". This
+      review's reading, to be corrected if wrong: the information states of the agents whose
+      joint policy it is, that is of the non-robot agents, and nothing else of the state. In
+      the specification this is a named hypothesis (its Section 4.3, the third named
+      property). After this answer it is part of what a joint policy is: a law, or a matter of
+      its type.
+    - *The relevant humans* are a field of the modeller's record, a function of the state, and
+      in addition an argument of the metrics that aggregate over humans: agreed.
+    - *The 35 axioms* are stated first for models without exits: yes.
+    - *The first domain*: every goal has the volume 1: yes.
+13. **What a model of a robot is, seen from the analyst's side** (4 December 2026; put to the
+    user as this review's picture and confirmed: "yours is the right picture"). Every model
+    that a robot holds is described by two independent things.
+    - *Which part of reality it covers*: from which situations it starts and at which it stops
+      (its exits). The part may be a region, a stretch of time, or what happens while the
+      robot does a certain thing.
+    - *How coarsely it describes that part*: which real states it lumps together, which agents
+      it lumps into groups or leaves to chance, which small events it skips.
+
+    A coarse global model has a wide part and a coarse description; a fine local one has a
+    narrow part and a fine description. Two models overlap where their parts intersect, and
+    neither need contain the other. In short: a model of partial scope is a summary of a part
+    of reality.
+14. **Nothing is built before the basis is right** (4 December 2026). The user on the
+    specification: "this is the very basis of everything, so we must get it right before doing
+    anything else." The batch is not started. The specification is under three independent
+    checks (its mathematics by a second route; its Lean against today's code; its conformance
+    with these rulings, the papers and the plan), and what a family of overlapping models of
+    partial scope is and means is to be worked out on paper before the single-level types are
+    fixed: Section 6.4 of the specification argues only that nothing stands in the way.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
