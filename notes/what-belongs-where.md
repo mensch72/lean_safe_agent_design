@@ -18,7 +18,7 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 24 of Section 1 (4 December 2026) hold the
+reviews it before anything is applied. Rulings 12 to 25 of Section 1 (4 December 2026) hold the
 user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
@@ -59,7 +59,8 @@ Added after the review:
    `Responsibility` as well, so that one can study who is responsible for a goal being reached or
    missed. Each library then uses special kinds of goals: state-set goals, trajectory goals,
    prevention goals, or goals of the type of a utility function (Section 5.1).
-9. **Per robot** (4 December 2026). Nothing here is one model that all agents have in common.
+9. **Per robot** (4 December 2026; to be read "per modeller", see ruling 25: the analyst too
+   holds a hierarchy of models). Nothing here is one model that all agents have in common.
    Every robot can have a different hierarchy of models of the world, and can use a different
    goal set, a different set of relevant humans, a different belief about human behaviour, and so
    on. All of these are per robot. They are stored as attributes of the robot's state in the
@@ -336,10 +337,30 @@ Added after the review:
     - **Ambiguity: no rule is fixed.** The question: a model holds ambiguity only as a set of
       possibilities; is the choice between the worst case, the best case and a bracket the
       rule of the metric or of the decision procedure? The user: "we leave that open, some
-      metrics/policies do it differently than others." Reading: a model holds the set and
+      metrics/policies [d]o it differently than others." Reading: a model holds the set and
       nothing more; no common type fixes a rule or a list of rules; each metric and each
       policy states its own when it is defined. Which rule each power metric uses stays open
       by decision.
+
+25. **Whose models, and who sets the yardstick** (4 December 2026). The main session had put
+    ruling 9 to the user as "every model is some robot's". The user: "ruling 9 is nonsense
+    then. i said earlier that both the analyst and each robot has a hierarchy of models, and
+    the analyst's finest one is considered 'reality'. all these models have a weight on states,
+    the continuous models have Psi, the discrete ones have a weight vector [...]. whether or
+    not they agree in whatever sense is a possible later consistency requirement. p_0 is stored
+    where goal sets are stored".
+    - **Ruling 9 is to be read "per modeller".** The analyst and each robot each hold a
+      hierarchy of models. The analyst's finest model is taken as reality. A robot's models
+      are attributes of the robot's state in that model. The paraphrase "every model is some
+      robot's" was wrong.
+    - **Every model has its own weight on its states**, the analyst's models and every robot's
+      alike: the measure Ψ in a continuous model, a vector of weights in a discrete one.
+    - **No agreement between the weights of two models is asked by the types.** That two
+      weights agree, in a sense to be named, is a consistency requirement that may be imposed
+      later (as in ruling 15).
+    - **p₀ is stored with the goal set** (as answered before; Section 7, question 2). The state
+      weight w = Ψ/p₀ of the plan is therefore not stored in a world model; it is formed where
+      a goal set is given.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
