@@ -555,6 +555,7 @@ for the answers. In `questions.md` they are B9 to B12, in this order.
      world model: no goal is reached with a capability above its volume. The stored quantity is
      the volume, which is additive; today's `GoalSpec.weight` is described as the weight in the
      sum, which is μ^(1−ζ) and not additive.
+   - **Confirmed (the user, 4 December 2026):** the goal question is settled in this way.
 3. **Joint policies.** May the choices of the agents within one step be correlated, or is a joint
    policy one independent policy per agent?
    - The paper has a joint policy π_ℋ(s, g) on the humans' action profiles for goal profiles, while
