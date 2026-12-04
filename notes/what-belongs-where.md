@@ -1010,7 +1010,11 @@ holds, subject to the user's review. The differences:
 6. **The input at a skipped step** (ruling 16) is a pair (c*, K*) per move of the coarse model
    that replaces the step: c* is what the metric's formula collects inside the step, and K* is
    a discounted landing kernel, a finite measure of mass at most 1 on the coarse landing
-   states. The value is c* plus the sum of K*(x′)·V(x′). K* need not lie inside the coarse
+   states. The value is c* plus the sum over the landing states x′ of K*(x′) times what the
+   metric does on arrival at x′ through the coarse move, without the move's discount weight
+   (for a capability: if the coarse draw is a waypoint, the target is checked at x′). The
+   input replaces the coarse landing law and the weight of the duration; it keeps the coarse
+   move's own arrival. K* need not lie inside the coarse
    model's own landing law, since two descriptions may disagree (ruling 15). Version 2 had a
    factor on the coarse landing law instead; the independent check showed that it loses mass
    where the coarse law gives 0 and that it can exceed 1. The factor is the special case in
@@ -1034,7 +1038,10 @@ Version 2 (conformance and mathematics; Version 2.1 itself has not yet been chec
 11. **"The others do not react to the goal of h"** is a property of the joint law of an event,
     stated through the marginal law of the actions of all players but h. The order of the
     hidden sub-moves of a round has no meaning and no property depends on it. That a mover's
-    information state records its own sub-move is bookkeeping of the encoding.
+    information state records its own sub-move is bookkeeping of the encoding. The setting of
+    the paper's equation (1) is this property together with "uncorrelated": with equal
+    marginals of the others, a correlated joint law can still give h another capability than
+    every product does (the independent check of Version 2.1).
 12. **A value at a belief b** (ruling 23) is the mean over b only for quantities that are
     linear in the law of the start, such as a capability and 2^(−L). A belief is not modelled
     as a chance move put before the model: no convention for such a move gives the mean for
