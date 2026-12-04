@@ -18,13 +18,13 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 17 of Section 1 (4 December 2026) hold the
+reviews it before anything is applied. Rulings 12 to 18 of Section 1 (4 December 2026) hold the
 user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
-live, and how a robot models other robots. Two of three independent checks of the specification
-have reported (mathematics, conformance); it is not sound yet and is to be revised before
-anything is applied.
+live, how a robot models other robots, and what behaviour a coarse world model contains. The
+three independent checks of the specification have reported (mathematics, conformance, Lean); it
+is not sound yet and is being revised (Version 2) before anything is applied.
 
 ## 1. Why this review
 
@@ -206,6 +206,28 @@ Added after the review:
       a function of the state (ruling 12), cover it together with the robot's belief about
       the present state. That belief has no place in `model-design.md` yet (a finding of the
       independent checks).
+
+18. **Behaviour inside a coarse world model** (4 December 2026; put to the user as this
+    review's reading and confirmed: "yes, your reading is correct. however, the uncertainty
+    about the finer-scale behavior might be represented as ambiguity").
+    - A coarse model cannot avoid containing assumed behaviour: that of agents which it leaves
+      to chance, and whatever agents do inside the steps that it skips. So "no behaviour in the
+      world model" (rulings 4 and 7) means: none at the model's own decision points.
+    - What the model does not resolve is folded into its chance laws and its durations, or,
+      where no probabilities are believed, into *ambiguity*: a set of possibilities, the moves
+      of the ambiguity agent. This is in line with the special case "contained" of ruling 15
+      and with the brackets of ruling 16.
+    - If a human h is a player of the coarse model, and what h does inside a skipped stretch
+      depends on the goal of h, then that dependence must appear as a coarse action of h.
+      Otherwise the coarse world model would differ from goal to goal. If h is left to chance,
+      the power of h cannot be computed in that model and enters as an input at a blind spot
+      (ruling 16).
+    - The user on actions in a discrete model (the same day): "in a discrete model, an action
+      represents a partial behavior strategy on the continuous level. at the discrete time
+      point, two players can select actions that represent fine strategies that take into
+      account the information arriving on the fine level during the coarse step." So
+      "simultaneous" in a discrete model is about the selection of coarse actions only; what
+      the players learn and do during the step is inside the actions and the landing.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
