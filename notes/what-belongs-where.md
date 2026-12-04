@@ -18,11 +18,13 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 16 of Section 1 (4 December 2026) hold the
+reviews it before anything is applied. Rulings 12 to 17 of Section 1 (4 December 2026) hold the
 user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
-descriptions of one part of reality relate, and where the numbers for a model's blind spots
-live.
+descriptions of one part of reality relate, where the numbers for a model's blind spots
+live, and how a robot models other robots. Two of three independent checks of the specification
+have reported (mathematics, conformance); it is not sound yet and is to be revised before
+anything is applied.
 
 ## 1. Why this review
 
@@ -184,6 +186,26 @@ Added after the review:
 
     To be applied with the batch: the plan passages named above, requirement R2 ("hierarchy
     with weights") and task 6.6 are reworded; nothing of them is changed by this note.
+
+17. **Other robots** (4 December 2026; the user's answer to the question how the other robots
+    behave in a robot's own model): "a robot models other robots the same ways it models
+    humans. it might not even be sure which agents are humans and which are robots."
+    - This review's reading, to be corrected if wrong. In a robot's own model the line that
+      matters for behaviour runs between the robot itself and all other agents. Only its own
+      policy is open, that is an argument of its metrics. The behaviour of every other agent,
+      human or robot, is believed: the joint policy conditioned on a goal of h, and the joint
+      policy that is not conditioned, are joint policies of *all agents other than the
+      modeller's own*. For a robot's own model this replaces "all non-robot agents" in ruling
+      4 and in the answers to questions 3 and 4 of Section 7.
+    - Hence the modeller's record does not separate open from believed behaviour by "who is
+      an AI player". It says which movers are the modeller's own. For the analyst, the open
+      movers are those whose policies the analyst varies (decision 13); in the first domain
+      this is the one robot, as before.
+    - Whether an agent is a human, and so whether its power counts, is something a robot may
+      be unsure of. Reading: it is then a feature of the states, so that the relevant humans,
+      a function of the state (ruling 12), cover it together with the robot's belief about
+      the present state. That belief has no place in `model-design.md` yet (a finding of the
+      independent checks).
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
