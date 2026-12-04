@@ -335,21 +335,45 @@ every draw from the state that such a move reaches has that state as its pre-eve
 that nothing happens between the sub-moves of one event.
 
 This changes Version 1 and today's code, where the first draw of an event is the one that is
-discounted. What stays the same and what does not:
+discounted. A form of today, whose event has the factor d on its first draw, is carried over by
+putting the law on every move that ends the event. What then stays the same, and under which
+conditions (the mathematics review of Version 2, items A7 and B1):
 
-- *The same at the states between events*: the kernel to the next waypoint, the capability of
-  a state-set goal and the capability of a sequence. These collect only at moves that end an
-  event, and the weights of the moves of one event multiply. At a state inside an event they
-  differ from today's values by the factor of the event. **[checked]** with exact arithmetic on
-  200 random models whose events have one to three sub-moves (1000 states between events, 1543
-  states inside events, no mismatch; script `t_events.py` of the mathematics check of
-  Version 2).
-- *Not the same*: a linear quantity that also collects at sub-moves. Today its contributions at
-  the sub-moves after the first draw are discounted by the factor of the event; with the
-  duration on the move that ends the event they are not (454 of the 1000 states differ, same
-  script). The new placement is the one that ruling 20 gives: the sub-moves are the selection
-  of the coarse actions, which happens before the time of the step passes. No metric of the
-  plan collects at sub-moves; a later one that does must say which it means.
+- **Linear values agree at the states between events**, for any contribution and any factor
+  per move: so the kernel to the next waypoint, the capability of a state-set goal and of a
+  sequence, and the kernel of the count. At a state inside an event the new value is d times
+  the old one. This holds under three conditions:
+  1. the law of an event is the same on all the moves that end it, that is, a function of the
+     state at the start of the event and of the first draw only (today's design can express
+     nothing else);
+  2. the quantity collects only at moves that end an event;
+  3. boundary values stand only at terminal states between events, or are 0 inside an event.
+
+  **[checked]** by the mathematics review of Version 2 with its own scripts (300 random models for
+  each case; no mismatch at 900 states between events and at 2421 states inside events).
+- *Each condition is needed.*
+  - Without 2: the event b₀ → mid → b₁ with the law `units 1`, γ = 1/2 and the contribution 1
+    at the sub-move gives 1/2 today and 1 here (714 of 900 states differ).
+  - Without 3: a play that ends inside the event with the boundary value 1 gives 1/2 today and
+    1 here (332 of 900).
+  - Without 1 there is nothing to compare. With `units 1` to p and `units 2` to q, each with
+    the probability 1/2, the weighted landing law is {p: 1/4, q: 1/8} here; a factor d on the
+    first draw can only give {p: d/2, q: d/2}.
+- *The new placement* is the one that ruling 20 gives: the sub-moves are the selection of the
+  coarse actions, which happens before the time of the step passes. So what is collected at a
+  sub-move is collected before the duration. No metric of the plan collects at sub-moves; a
+  later one that does must say which it means.
+- *`DrawOnly` and several sub-moves.* At the move that ends an event the source state is a
+  state inside the event, which records the earlier sub-moves. So `DrawOnly` lets the duration
+  of an event depend on the actions selected earlier in that event. This is weaker than
+  condition 1, and than "the state and the event only" of ruling 20. `DrawOnly` is the named
+  special case of the finest model for forms in which every event is one move. For forms with
+  several sub-moves the special case is condition 1; it is defined here in words only.
+- *`ofDraw` and several sub-moves.* `ofDraw` puts the law of a draw on every move of that draw.
+  Applied to a form of Version 1 whose events have several sub-moves, it leaves the law on the
+  first sub-move, and the result does not satisfy `InstantSubmoves`. It is the map for forms
+  with one move per event. The map that moves the law to the moves that end the event is not
+  written in Lean; it belongs to the batch.
 
 ### 2.6 The metric's side: a weight for every move
 
@@ -408,21 +432,19 @@ world model's `hold` is read in one place, `weight`.
   definitions, sub-probability, the defining equation, the agreement with the form per draw, and
   the capabilities of Section 5.
 - *Not ported:* the lemmas on updates of a group, on tables and on choices by `min` and `max`.
-  They are the port's at the weight 1 with scaled arguments. What is known of them:
-  - the value at the weight w is the value at the weight 1 with the scaled contribution and
-    factor. **[checked]** (900 cases, exact; script `t_models.py` of the mathematics check of
-    Version 2); this is also the definition of `linValue`;
-  - a choice by `min` or `max` with the weight inside the choice (per move) agrees with the
-    weight outside it (per draw) where the weight depends on the draw only and is not
-    negative. **[checked]** (same script). With a negative weight the two differ, so the
-    lemmas on choices get the hypothesis 0 ≤ w;
-  - with a weight for each move, the best action at a draw can depend on the state from which
-    the draw was taken. Where several states share a pre-event state, the choice made move by
-    move is then not the value of any one policy that reads the pre-event state (6 of 1800
-    random cases; script `t_choice.py`). The lemmas that equate a staged choice with the best
-    policy need a hypothesis for this: no pre-event state is shared, or the weight does not
-    depend on the source state. Their statements are part of the batch. **[one route]** for
-    the form of the hypothesis.
+  None of today's statements uses a property of the discount: each holds for the linear recursion
+  with any contribution and factor per move, so the scaled arguments give it (the mathematics
+  review of Version 2, item A1, which read the statements). That the value at the weight w is the
+  value at the weight 1 with the scaled contribution and factor is the definition of `linValue`,
+  and **[checked]** (900 cases, exact).
+  - *The choice lemmas get a hypothesis.* With the weight per move the weight stands inside
+    the choice. The value is today's, where the weight stands outside the choice, only if
+    w ≥ 0 and the weight depends on the draw alone, as on a `DrawOnly` form (with w = −1:
+    min(−1, −2) = −2 against −min(1, 2) = −1).
+  - *A staged choice is a bound.* It chooses for each source state, and a policy reads the
+    pre-event state. Where several states share a pre-event state, the staged `min` or `max` is
+    not the value of one policy (6 of 1800 random cases). This is so today as well and is no
+    effect of the weight per move.
 
 ### 2.7 The standard weight, and how a model's numbers fit a metric's
 
@@ -447,7 +469,8 @@ metric with the rate ω, where γ stands for the factor per time unit, e^(−ωu
 every well-formed law has the weight 1; weights are not negative for ω ≥ 0 and 0 ≤ γ ≤ 1; `units`
 and `clock` have weights of at most 1. `length` is the discounted length of the wait; along a
 sequence the lengths add up with the earlier weights as factors. **[proved in scratch]** (all,
-by the Lean review).
+by the Lean review). `length` is meant for ω ≠ 0: at ω = 0 the Lean term is 0, by the division
+by 0, and not the mean duration.
 
 **One rate for each place of discounting, for all models of a modeller (ruling 20).** Over the
 real numbers γ is defined by ω and the model. In a generic field, which has no exponential, γ
@@ -554,46 +577,83 @@ def _root_.Spec.WaitLaw.SameDiscount [Field K] (l₁ l₂ : WaitLaw K) : Prop :=
 **[compiled]** It identifies both pairs (`units_seq_sameDiscount`, `clock_split`,
 **[proved in scratch]**). `InstantSubmoves` and the clauses of the first domain keep literal
 equality (`= WaitLaw.none`, `= WaitLaw.units 1`), which the images of the interpretation satisfy
-by definition; `SameDiscount` is for statements of consistency between two models.
+by definition; `SameDiscount` is for two laws that are stated in the same time unit.
+
+**Two models with different time units.** `SameDiscount` takes one factor γ for both laws.
+`units 60` in a model whose unit is one second and `units 1` in a model whose unit is sixty
+seconds are the same wait, yet at the one factor 0.9 their weights are 0.9^60 and 0.9
+(the mathematics review of Version 2, item B5). For statements of consistency between two models:
+
+```lean
+def _root_.Spec.WaitLaw.SameDiscountTied [Field K] (u₁ u₂ : K) (l₁ l₂ : WaitLaw K) : Prop :=
+  ∀ ω γ₁ γ₂, FactorsTied u₁ u₂ γ₁ γ₂ → l₁.discount ω γ₁ = l₂.discount ω γ₂
+
+def _root_.Spec.WaitLaw.SameDiscountReal (u₁ u₂ : ℝ) (l₁ l₂ : WaitLaw ℝ) : Prop :=
+  ∀ ω, l₁.discount ω (unitFactor ω u₁) = l₂.discount ω (unitFactor ω u₂)
+
+theorem _root_.Spec.WaitLaw.SameDiscount.tied [Field K] {l₁ l₂ : WaitLaw K}
+    (h : l₁.SameDiscount l₂) (u : K) : l₁.SameDiscountTied u u l₂
+
+example [Field K] : (WaitLaw.units 60 : WaitLaw K).SameDiscountTied 1 60 (WaitLaw.units 1) := by
+  intro ω γ₁ γ₂ ht
+  have h1 := ht 60 1 (by norm_num)
+  simpa [WaitLaw.discount, WaitLaw.weightOf_units, WaitPiece.discount] using h1
+```
+
+**[proved in scratch]** (the theorem and the example; file `V21More`). `SameDiscountTied` asks
+the same weight for every pair of tied factors (Section 2.7), `SameDiscountReal` for the
+factors of the two units. For equal units the first follows from `SameDiscount`. Where the two
+units have no common multiple every pair of factors is tied, and `SameDiscountTied` asks too
+much; the version over the real numbers is then the one to use.
 
 ### 2.9 The terminal hazard
 
 Decision 11 speaks of "the count at the discount rate ω_h + λ_∂". Restated: a hazard that ends
-the world at the rate λ acts on every discounted quantity as a change of the weight function
-from (ω, γ) to (ω + λ, γθ), where θ = e^(−λu).
+the world at the rate λ acts on the kernels between waypoints, on capabilities and on counts as
+a change of the weight function from (ω, γ) to (ω + λ, γθ), where θ = e^(−λu). It does not act
+so on the discounted length of a step (last item).
 
-- Piece by piece: the probability that the hazard does not strike during a piece, times the
+- *Piece by piece*: the probability that the hazard does not strike during a piece, times the
   weight at (ω, γ) of the piece's law given survival, is the weight of the piece at
-  (ω + λ, γθ). Given survival, n units stay n units, a clock of rate Λ becomes one of rate Λ + λ,
-  and a cut clock (Λ, n, s) becomes (Λ + λ, n, s θⁿ). **[proved in scratch]** (`hazard_piece`, in
-  every field).
-- For models: build the hazard model by multiplying the probability of every move by its
-  survival probability, replacing its law by the law given survival, and adding one move to a
-  new terminal state with the remaining mass. Then kernels between waypoints, capabilities and
-  counts of the hazard model at (ω, γ) are those of the model at (ω + λ, γθ). **[checked]** by
-  the mathematics review on 60 random models with the law per draw (exact arithmetic).
-- *With a law for each whole move* the survival probability depends on the whole move
+  (ω + λ, γθ). Given survival, n units stay n units, a clock of rate Λ becomes one of rate
+  Λ + λ, and a cut clock (Λ, n, s) becomes (Λ + λ, n, s θⁿ). **[proved in scratch]**
+  (`hazard_piece`, in every field, for pieces with Λ + λ ≠ 0 and 1 − s θⁿ ≠ 0. Without these
+  a division by 0 gives another value: for a clock of rate 1 with λ = −1 and ω = 1 the left
+  side is 0 and the right side 1.)
+- *Law by law*: the same identity for sequences and for mixtures, whose weights are reweighted
+  by the survival. **[checked]** by the mathematics review of Version 2 (8000 random laws, exact).
+- *Move by move*: multiply the probability of every move by its survival probability, replace its
+  law by the law given survival, and send the remaining mass to a new terminal state. Then kernels
+  between waypoints, capabilities and counts at (ω, γ), at the old states, are those of the model
+  at (ω + λ, γθ). **[checked]** with the law per draw by the mathematics review of Version 1 (60
+  random models, exact), and with laws on whole moves by the mathematics review of Version 2 (2800
+  states of random chains: the kernel to the next waypoint, the capability of a state-set goal and
+  of two cells).
+- *When the result is a form.* The survival probability depends on the whole move
   (x; e, y, a, x′). A form has two places for a probability: the law of the next draw, which
-  depends on (x, e, y), and the landing law, which depends on (e, y, a, x′). So the hazard model
-  is a form on the same states and pre-event states exactly if the survival probability is a
-  product f(x, e, y) · g(e, y, a, x′). Sufficient for this:
+  depends on (x, e, y), and the landing law, which depends on (e, y, a, x′). So the hazard
+  model is a form on the same states and pre-event states exactly if the survival probability
+  is a product f(x, e, y) · g(e, y, a, x′) on every draw. Sufficient and not necessary:
   - `DrawOnly` (all of it goes into the law of the next draw);
-  - a law that depends on (e, y, a, x′) only (all of it goes into the landing law).
-    **[checked]** on 120 random models, 840 states, for the kernel, the capability and the
-    capability of a sequence (exact; script `t_models.py` of the mathematics check of
-    Version 2);
-  - no pre-event state is reached from two states.
+  - a survival that depends on (e, y, a, x′) only, in particular where every pre-event state
+    is reached from one state (all of it goes into the landing law). **[checked]** on 120
+    random models, 840 states (exact).
 
   It can fail: two states share a draw with two landings, the four moves have the laws
   `units 1`, `units 2`, `units 2`, `units 1`, and θ = 1/2. The survival probabilities are 1/2,
-  1/4, 1/4, 1/2, and the two products across, 1/4 and 1/16, would be equal for a product form.
-  The hazard model is then a form only on pre-event states that record the state they were
+  1/4, 1/4, 1/2, and for a product the two products across, 1/4 and 1/16, would be equal. The
+  hazard model is then a form only on pre-event states that record the state they were
   reached from. **[one route]** for that construction.
-- Hypotheses: the move to the new terminal state is not a waypoint; every capability is 0 at
-  that state (boundary value 0 there); `UnitWeight` holds at (λ, θ), or else the hazard move
-  has negative mass (70 of the 120 models above). With the old laws in place of the laws given
-  survival the statement fails (59 of 60 models). It does not extend to the discounted length
-  of a step (4/21 against 2/7).
+- *The hazard move and waypoints.* Where the law of the next draw carries the survival, the
+  move to the new state is a draw of its own and is no waypoint. Where the landing law
+  carries it, the hazard is one more landing of the model's own draw and has the waypoint
+  flag of that draw; "not a waypoint" cannot be asked (in the checks the new state received
+  waypoint mass at 760 of 2800 and at 473 of 840 states). The statement then holds at the old
+  states under this condition: the new state lies in no target and in no cell, and has Ψ = 0.
+- *Further hypotheses.* Every capability is 0 at the new state (boundary value 0 there).
+  `UnitWeight` holds at (λ, θ), or else the hazard move has negative mass. With the old laws
+  in place of the laws given survival the statement fails (59 of 60 models). It does not
+  extend to the discounted length of a step (4/21 against 2/7).
 
 ### 2.10 Summaries
 
@@ -604,10 +664,10 @@ the mixture is finite and there are no cycles, by the rank law.
 
 - This is exact because the law is attached to the whole move, which fixes the landing state.
   **[checked]** by the mathematics review for the law attached to the pair of start and landing
-  state (40 random models, three weight functions), and for the law attached to the coarse
-  move, which fixes in addition the first draw and action (150 random models, 2691 coarse
-  moves, exact; without the landing state 929 of them fail; script `t_models.py` of the
-  mathematics check of Version 2).
+  state (40 random models, three weight functions), and for the law attached to the coarse move,
+  which fixes in addition the first draw and action, by the mathematics review of Version 2 (150
+  random models, 2691 coarse moves, exact; without the landing state 929 of them fail). Only the
+  waiting times were tested; what a summary does to the waypoint flags is not claimed here.
 - Attached to the first fine draw only, as in Version 1, it is not exact: {t₂: 1/4, t₁: 1/2}
   against {3/8, 3/8} (the mathematics review, item 12).
 - The conditional probabilities depend on the behaviour at the eliminated states (Section 1.3).
@@ -793,13 +853,22 @@ example : (condNext bothSame [true] [true, false]).entries = [(true, 1), (false,
   this version in every order of the sub-moves (1644 random laws, exact; script
   `others_marginal.py`). The laws must charge lists of length n only, and menus must have no
   repetitions.
-- *The default at prefixes of mass 0.* Version 1 took the first action of the menu there. Then
-  the interpretation of a product differed from the product at states that are not reached, and
-  was not uncorrelated (the mathematics review, item 1). With the law of the entry alone, a
-  product of probabilities gives its factor at every prefix (**[checked]**: 7908 prefixes of
-  random products, same script), and every conditional law is a probability, also at prefixes
-  of mass 0 (**[checked]**, same script; in Lean this is the open obligation `ProbAtDraws` of
-  Section 8.2).
+- *The default at prefixes of mass 0.* Version 1 took the first action of the menu there. Then the
+  interpretation of a product differed from the product at states that are not reached, and was
+  not uncorrelated (the mathematics review, item 1). With the law of the entry alone, a product
+  gives its factor at every prefix, under these hypotheses: every factor has the mass 1 (a factor
+  of mass 1/2 gives {L: 1/6, R: 1/3} against {1/3, 2/3}); the menus have no repetitions; the
+  prefix has the length of the mover's own index. **[checked]** by the mathematics review of
+  Version 2 (6432 prefixes, 3101 of them of mass 0) and by the script `others_marginal.py` (7908
+  prefixes). Every conditional law is then a probability, also at prefixes of mass 0
+  (**[checked]**, same script; in Lean this is the open obligation `ProbAtDraws` of Section 8.2).
+- *What the default does not repair* (the mathematics review of Version 2, item D1).
+  `toInfoPolicy` gives human k the law of the entry whose index is the number of the recorded
+  sub-moves. At a tuple that is not the tuple of a draw of human k, this is another entry.
+  Example: the product of "human 0 plays L" and "human 1 plays R". Human 1, with its own
+  information unchanged, gets {L: 1} at the tuple without records and {R: 1} once human 0 has
+  recorded L. So an interpreted product is not `Uncorrelated` over all tuples. The property that
+  it has is stated at the draws of the form, as legality is: `UncorrelatedAtDraws` (Section 3.5).
 - *Legality.* The core's `Legal` of today cannot be asked of an interpreted joint law. The one
   notion of this note is stated in Section 3.4.
 
@@ -905,6 +974,30 @@ def _root_.SpecP.InfoPolicy.Uncorrelated {S : GameSig} {K : Type} [Semiring K]
 - *Consequence for the bridges.* The extensive-form view and the bridge into `GameTheory` are
   about profiles. A model closed with a correlated joint policy has no image there;
   "uncorrelated" is a condition of every bridge (decision 8, choice L16; Section 10.2).
+
+**Uncorrelated at the draws of a form.**
+
+```lean
+def _root_.SpecP.InfoPolicy.UncorrelatedAtDraws [Semiring K] (τ : InfoPolicy S K)
+    (G : EventGameForm S X K) (grp : S.M → Bool) : Prop :=
+  ∃ π : Profile S K, ∀ x p, (G.pre x).Charges p → grp (S.owner p.1) = true →
+    (G.liftInfo grp τ p.1 p.2).toFinsupp = (π p.1 (G.infoAt p.1 p.2)).toFinsupp
+
+theorem _root_.SpecP.InfoPolicy.Uncorrelated.atDraws [Semiring K] {τ : InfoPolicy S K}
+    {grp : S.M → Bool} (h : τ.Uncorrelated grp) (G : EventGameForm S X K) :
+    τ.UncorrelatedAtDraws G grp
+```
+
+**[proved in scratch]** (the theorem; file `V21More`). At every draw that the form makes for a
+mover of the group, the law of the action is a function of that mover's own information state.
+
+- `Uncorrelated` implies it.
+- An interpreted product of probabilities has it: at a draw of human k the recorded sub-moves
+  are those of the humans before k, and the conditional law is the factor of k
+  (**[checked]**, Section 3.3; not proved in Lean). It does not have `Uncorrelated` over all
+  tuples (Section 3.3).
+- The requirement on the analyst's finest model and the condition of the bridges are to be
+  stated in this form. For a record it is `HumanModel.UncorrelatedAtDraws` (**[compiled]**).
 
 ### 3.6 What changes in the files
 
@@ -1148,8 +1241,9 @@ f is not 0, and f sums to v over it. The value is unique (`GoalFamily.HasIntegra
 **Existence for a trajectory goal set**, in a finite model: the sequences with a contribution
 other than 0 must be finitely many. This holds under three hypotheses.
 
-1. ζ ≠ 0. At ζ = 0 the contribution is μ(g), which is not 0 at any sequence (the Lean review,
-   item 9).
+1. ζ > 0. At ζ = 0 the contribution is μ(g), which is not 0 at any sequence (the Lean review, item
+   9). For ζ < 0 a sequence with the capability 0 contributes μ^(1−ζ)·0^ζ, which is 0 only by
+   Lean's convention for a negative power of 0 (the mathematics review of Version 2, item D3).
 2. The boundary values are 0. With a boundary value other than 0 at a terminal state, every
    extension of a sequence that reaches it has a capability other than 0 (the mathematics
    review, item 6: 1, 6, 36, 216, 1296 sequences of the lengths 0 to 4 in one model). So with
@@ -1188,18 +1282,22 @@ structure GoalSet.IsMerge [AddCommMonoid K] (m : Γ → Γ') (𝒢 : GoalSet Γ 
 **[compiled]** The two goal sets may live on different state types X and Y, with different aim
 labels.
 
-1. Coarser cells merge trajectory goals: the trajectory goal set of the coarser cells is the
-   merge of that of the finer cells, along the map of sequences. **[checked]** by the
-   mathematics review for the lengths 0 to 3 (it needs Ψ ≥ 0).
+1. Coarser cells merge trajectory goals: the trajectory goal set of the coarser cells is the merge
+   of that of the finer cells, along the map of sequences. **[checked]** by the mathematics review
+   for the lengths 0 to 3. It needs Ψ ≥ 0, and that the fine cells merged into one coarse cell are
+   disjoint and exhaust it: two labels for the same cell {x} with Ψ(x) = 1 give the coarse volume
+   1/p₀ and the sum 2/p₀ of the fine volumes (the mathematics review of Version 2, item F1).
 2. Merging states merges goals: if Ψ′ is merged from Ψ along p, the trajectory goal sets of
    corresponding cells have the same carriers and volumes. **[proved in scratch]** by the Lean
    review, for the goal set of Version 1; the definition of the volume is unchanged.
 3. Contributions. Let a goal with the volume Σ μ_i and the capability Σ C_i be merged from parts
    with μ_i > 0 and C_i ≥ 0. At ζ = 1 the contribution of the merged goal equals the sum of the
    contributions of the parts, always. For ζ > 1 the parts contribute at least as much, with
-   equality exactly if all C_i/μ_i are equal. For ζ < 1 the inequality is reversed.
-   **[checked]** by the mathematics review (6000 random cases, exact). This corrects Version 1,
-   which said that the two differ whenever the ratios differ.
+   equality exactly if all C_i/μ_i are equal. For 0 < ζ < 1 the inequality is reversed. At ζ = 0
+   the two are always equal. For ζ < 0 the parts contribute at least as much, as for ζ > 1 (μ =
+   (1, 1), C = (1, 2), ζ = −1: 3/2 against 4/3). **[checked]** by the mathematics review (6000
+   random cases, exact) and, for ζ ≤ 0, by the mathematics review of Version 2 (item D2), which
+   corrects Version 2: it had "reversed" for all ζ < 1.
 
 ### 5.6 Capability at most volume
 
@@ -1450,8 +1548,16 @@ sets of states, one time unit for each step):
 - In the paper's equation (1) the policy of the players other than h does not depend on g_h.
   The framework allows that dependence (ruling 4). The paper's setting is the special case in
   which they do not react to the goal of h (`OthersIgnoreAim`, Section 6.3).
-- ℋ in (3) is the list of the relevant humans (ruling 12); in the first domain these are all
-  humans at every state.
+- ℋ in (3) is the list of the humans that are counted. The objects that aggregate over humans
+  take it as an argument; by default it is the list of the relevant humans at the state of
+  evaluation (ruling 12). In the first domain these are all humans at every state.
+- **ℋ inside (4).** At a later state s_{t′} the list can be read in two ways: afresh, as the
+  relevant humans at s_{t′}; or fixed at s_t and used at every later state. Outside the first
+  domain the two differ. `TPObject` and `LPObject` take one list and use it at every later
+  state: the list is fixed at the state of evaluation. This follows the reading recorded with
+  ruling 12 (a metric may count, at every future state, only the humans alive now). It is a
+  choice of this note (Section 11.1, item 18); a metric that reads the list afresh is another
+  object.
 - Beyond the first domain, this note gives the general form of (1) only: a weight for each move
   in place of γ_h for each step (Section 2.6), a sequence goal leg by leg (Section 6.4), and
   the inputs at blind spots (Section 7.2). The sum of (2) becomes the integral over the goal
