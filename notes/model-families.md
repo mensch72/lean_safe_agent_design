@@ -1,22 +1,35 @@
-# Families of models of partial scope: what a robot holds, and what a metric on two levels needs
+# Families of models of partial scope: what a modeller holds, and what a metric on two models needs
 
-Status: a working note of 4 December 2026, on paper only. Nothing in it is applied, and it
-contains no Lean. It works out rulings 11 and 13 to 16 of `what-belongs-where.md` far enough to
-test one claim of `model-design.md` (Version 2, its Section 9): that the single-level types of
-that specification do not stand in the way of several models of partial scope. This note tests it
-on the user's own example of two levels (Section 3) and on a fine model beneath one coarse step
-(Section 6). It does not design a hierarchy, which stays the work of Stage 6 (plan Section 5.9,
-provisional under decision 14). Sections 1 to 5 were derived once, by hand, and have not been
-checked by a second route. The result of Section 6 was checked with exact arithmetic.
+Status: a working note of 4 December 2026, on paper only, revised with Version 2.1 of
+`model-design.md`. Nothing in it is applied, and it contains no Lean. It works out rulings 11,
+13 to 16, 24 and 25 of `what-belongs-where.md` far enough to test one claim of
+`model-design.md` (its Section 9): that the single-level types of that specification do not
+stand in the way of several models of partial scope. It does not design a hierarchy, which
+stays the work of Stage 6 (plan Section 5.9, provisional under decision 14).
 
-Notation: R the analyst's finest model, which stands for reality; M₀, M₁ models of one robot;
-Xᵢ the states of Mᵢ; Ψᵢ its importance measure; Hᵢ the robot's model of the humans over Mᵢ
-(`model-design.md`, Section 6); ζ the exponent of a power metric; p₀ the parameter of a
-precision-defined trajectory goal set; ω a discount rate.
+What is tested, and how far:
+
+- the user's own example of two levels (Section 3): derived by hand; the count of Section 3.3
+  was checked against an enumeration;
+- a fine model beneath one coarse step (Section 6): checked with exact arithmetic;
+- two models neither of which contains the other (Section 7): checked with exact arithmetic;
+- Section 8 defines the two named special cases of ruling 15, *consistent* and *contained*,
+  for each datum of a model.
+
+Notation: R the analyst's finest model, which is taken as reality; M₀, M₁ two models of one
+modeller, of which M₀ is the coarser or wider and M₁ the finer or narrower (the same convention
+as in `model-design.md`); in Section 7, where neither is the coarser, the two models are A and
+B. Xᵢ the states of Mᵢ; Ψᵢ its weight on the states (the importance measure); Hᵢ the
+modeller's record of the other players over Mᵢ (`model-design.md`, Section 6); ζ the exponent
+of a power metric; p₀ the parameter of a precision-defined trajectory goal set; ω a discount
+rate.
+
+The modeller of the examples is a robot. The analyst holds a hierarchy of models too
+(ruling 25), and what is said of a robot's family holds of the analyst's coarser models.
 
 ## 1. The picture, from the analyst's side (ruling 13)
 
-Every model that a robot holds is described by two independent things.
+Every model that a modeller holds is described by two independent things.
 
 - **Its part of reality.** The situations from which it starts and the situations at which it
   stops, its *exits*. A part may be a region, a stretch of time, or what happens while the robot
@@ -29,7 +42,7 @@ intersect, and neither need contain the other. For the analyst this is an *inter
 from the states of R to the states of the model (plan Section 5.10, "Interpretation maps"), which
 ruling 11 makes partial: it is defined on the model's part only.
 
-## 2. What a robot holds (rulings 9, 10, 15 and 16)
+## 2. What a robot holds (rulings 9, 10, 15, 16, 23 to 25)
 
 Reality is not available to the robot. It holds, as attributes of its state:
 
@@ -49,21 +62,21 @@ Reality is not available to the robot. It holds, as attributes of its state:
      part of M₁ lies inside the part of M₀, the correspondence contains an *exit map* φ that
      sends each exit of M₁ to the state of M₀ at which the coarse description takes over (the
      nested-model drafts, register lit-namdp).
+   - *Hand-overs.* Where the description passes from one model to another, and with which law
+     of the other model's states: the *entry law* of a finer model beneath a coarse state or
+     beneath a coarse action, and the law at an exit. The entry law belongs to the link and to
+     neither model (ruling 24). One type covers these cases (`Link`, `model-design.md`,
+     Section 9.1).
 3. **For each metric that it uses** (ruling 10): the metric's parameters, and the *inputs at
    blind spots* of each model (ruling 16): the values beyond exits, inside skipped steps and
    inside players that stand for several people, computed from a finer model where the robot has
    one and estimated otherwise, possibly as a bracket.
-4. **Where it is.** Its current state in each model, or a belief about it (plan Section 5.9,
-   item 4).
+4. **Where it is.** For each model a belief about the present state (ruling 23;
+   `model-design.md`, Section 7.3).
 
 None of these is constrained by the others in the types (ruling 15). Two descriptions of one
-part may disagree. The named special cases, for two models with an exit map:
-
-- *consistent*: what M₀ says about the part is the summary of M₁. For the dynamics: the law of
-  the coarse step, with its waiting time, is obtained from M₁ by eliminating the interior
-  states and applying φ (`model-design.md`, Section 2.10). For Ψ: Ψ₀ is the image of Ψ₁ on the
-  part. For goal sets: volumes add up (the same note, Section 5.5);
-- *contained*: M₀ gives a set of possibilities for the part, and the summary of M₁ lies in it.
+part may disagree. The two named special cases, *consistent* and *contained*, are defined for
+each datum in Section 8.
 
 ## 3. The worked example: a wide coarse model and a fine short-term model
 
@@ -112,7 +125,10 @@ count at a state y of M₁ is
 
   V(y) = 1 + Σ_{y′} K₁(y, y′) · V(y′)  at interior states,   V(e) = V₀(φ(e))  at exits.
 
-It is the count of M₁ with the boundary values V₀ ∘ φ.
+It is the count of M₁ with the boundary values V₀ ∘ φ. Checked against an enumeration of the
+sequences described next (120 random pairs of models, ζ = 2, exact arithmetic; script
+`t_family.py` of the mathematics check of Version 2). The boundary values serve because φ is a
+map; for a hand-over with a spread law see Section 7.6.
 
 - *What it counts.* Sequences that consist of fine targets inside the stretch, the last of
   which is an exit e, followed by a sequence of coarse targets from φ(e) on. The volume of such
@@ -155,11 +171,13 @@ of 3.4 at y′.
 
 ### 3.6 Time
 
-Real time is common to all models, and each model states its time unit in it: u₁ and u₀
-(ruling 20). A metric has one discount rate ω per real time for all models of a robot. Its
-factor for one time unit of Mᵢ is γᵢ = e^(−ω uᵢ), which is not a separate choice; in a generic
-field γᵢ is a number supplied with the pair of metric and model, and stands for it. Boundary
-values need no conversion: they are values at a moment.
+Real time is common to all models, and each model states its time unit in it: u₀ and u₁
+(ruling 20). A metric has one discount rate ω per real time, for each place where it
+discounts, for all models of a modeller (`model-design.md`, Section 2.1). Its factor for one
+time unit of Mᵢ is γᵢ = e^(−ω uᵢ), which is not a separate choice. In a generic field γᵢ is a
+number supplied with the pair of metric and model, and the two factors are tied: γ₀^a = γ₁^b
+whenever a u₀ = b u₁ (the same note, Section 2.7). Boundary values need no conversion: they
+are values at a moment.
 
 What it needs: (vii) a factor for each model. It is there: the weight of every move is computed
 from the model's duration laws and γᵢ (`model-design.md`, Sections 2.6 and 2.7).
@@ -176,11 +194,11 @@ from the model's duration laws and γᵢ (`model-design.md`, Sections 2.6 and 2.
 |---|---|---|
 | (i) boundary values as an argument of every linear formula | the core's argument `cont` | there today; kept (Section 7.2) |
 | (ii) a conditioned joint policy for a goal label without a target in the model | `HumanModel.cond` is a function on all labels; the meaning can be a set of states that is empty | expressible; the law `cond_legal` speaks only of the goals in the carrier of the goal set, so such a label must be in the carrier, with a volume, or the law must speak of more labels |
-| (iii) the exit map | a link, a function from the exits of one model to the states of another | outside the single-level types; Stage 6 |
+| (iii) the exit map | a link: a hand-over at each exit of M₁, a point mass on a state of M₀ | outside the single-level types; the type `Link` shows the shape (Section 9.1); Stage 6 |
 | (iv) believed behaviour while the next target is c, exits included | `HumanModel.cond h c`, for the aim label c | there (Sections 5.3 and 6.1) |
 | (v) the same human in two models | labels: a map from the movers of each model into one vocabulary | outside the single-level types; `relevant` lists movers of its own model |
 | (vi) inputs for players that stand for several people | arguments of the aggregating formula | not in the twelve abstract objects, which are objects of models without exits and without groups (Sections 7.2 and 8.1); with the hierarchy |
-| (vii) a discount factor for each model | γᵢ = e^(−ω uᵢ), from the metric's ω and the model's time unit | there (Section 2.7) |
+| (vii) a discount factor for each model | γᵢ = e^(−ω uᵢ), from the metric's ω and the model's time unit | there (Section 2.7); in a generic field the tie of the two factors |
 
 **Result.** On this example no single-level type of the specification has to change. What the
 example needs beyond them are links between models and inputs of formulas, and both live
@@ -194,8 +212,7 @@ M₁ to those of M₀ counts a fine goal and the coarse goal that contains it tw
 
 ## 5. Not covered
 
-- Two models neither of which contains the other, in one metric: which description is used on
-  the overlap is for the metric to say (ruling 15); no example is worked here.
+- More than two models in one metric; sequence goals across models.
 - The robot's choice between coarse actions when each has its own fine model beneath it (the
   nested-model drafts): it compares values across several fine models. Section 6 treats one
   pair of a coarse state and a coarse action, under a given policy.
@@ -248,20 +265,226 @@ are inputs of its formula and no data of a model (ruling 16).
   both). It is not designed; Stage 6.
 
 **The check.** The two routes give the same values. The reason is that the recursion is linear
-in its boundary values. Checked with exact rational arithmetic on 300 random instances (models
-without cycles, 4 to 6 coarse states, 3 to 5 fine states of which two are exits, a random weight
-and contribution for each move); and in 50 of 50 instances in which M₁ can end at a coarse state
-to which M₀ gives the probability 0, route A is not applicable. The script (`refine_pair.py`)
-is in private storage.
+in its boundary values. Checked with exact rational arithmetic:
+
+- on 300 random pairs of models (models without cycles, 4 to 6 coarse states, 3 to 5 fine
+  states of which two are exits, a random weight and contribution for each move); in 50 of 50
+  further pairs in which M₁ can end at a coarse state to which M₀ gives the probability 0,
+  route A is not applicable (script `refine_pair.py`, in private storage);
+- on 400 more pairs in which every exit belongs to a coarse state to which M₀ gives a
+  probability other than 0: the routes agree in all. In 140 of them an input weight
+  K*(x′) / P₀(x′ | x*, a*) is above 1. And on 400 pairs without that condition: in 266 of them
+  M₁ can end where M₀ gives the probability 0; route A then drops that mass, and it agrees
+  with route B in 35 of the 266 (script `t_family.py` of the mathematics check of Version 2).
+
+Two consequences. The input weight is no probability weight: it can exceed 1 where the two
+models disagree, and a statement that needs weights of at most 1 does not apply to it
+(`model-design.md`, Section 7.2). And route A is right only under the condition on the landing
+states; ruling 15 does not grant that condition, so in general route B is the definition and
+route A a way of computing it where the condition holds.
 
 **The consistent case.** Suppose that the landing law of M₀ at (x*, a*) is the image under φ of
 the law of the exits of M₁ from ε, that the duration law of each move to x′ has the discount of
 the fine duration given the landing at x′, and that the quantity collects nothing inside the
 step and does not stop there (a capability for a goal of M₀, Section 3.1). Then c* = 0 and
-K*(x′) / P₀(x′ | x*, a*) is the model's own weight: the inputs of route A change nothing. This
-follows from the definitions and was not checked by a second route.
+K*(x′) / P₀(x′ | x*, a*) is the model's own weight: the inputs of route A change nothing.
+Checked on 296 random pairs, exact (script `t_consistent.py` of the same check).
 
 **Not covered.** Quantities that are not linear in the capability (a count with ζ ≠ 1): how the
-waypoints of M₁ count for a sequence goal of M₀ is not examined. Behaviour: the policies inside
-the step are those of M₁ and its record H₁; how they relate to the believed behaviour at x* in
-H₀ is no constraint in the types (ruling 15).
+waypoints of M₁ count for a sequence goal of M₀ is not examined; Section 7.6 has one statement
+on the entry law. Behaviour: the policies inside the step are those of M₁ and its record H₁;
+how they relate to the believed behaviour at x* in H₀ is no constraint in the types
+(ruling 15); the consistent case is defined in Section 8.
+
+## 7. Two models neither of which contains the other (rulings 13, 14, 15)
+
+### 7.1 The setting
+
+Two models A and B of one modeller describe two parts of reality that overlap, and neither
+part contains the other. Examples: A describes the kitchen and the hall, B the hall and the
+street. Or in time: A describes what happens until the visitor has left, B what happens from
+the moment the visitor enters the hall.
+
+- Each model has interior states and exits, the terminal states at which its description
+  ends.
+- **The link** between them (Section 2, item 2) holds two things.
+  - The *correspondence*: which state x of A and which state y of B can describe the same
+    situation. These pairs are the overlap.
+  - The *hand-overs*: at some exits e of A a law ε_e on the states of B, "at e the description
+    passes to B, which is entered with the law ε_e"; and the same from B to A. A hand-over law
+    is a point mass where the exit corresponds to one state of the other model, and a spread
+    law where the other model is finer there.
+- An exit without a hand-over is an exit of the family: the value there is an input
+  (ruling 16).
+- That a hand-over law gives weight only to states that correspond to the exit is a named
+  property of a link, and no law.
+
+### 7.2 The joined system for a linear quantity
+
+A linear quantity in one model satisfies V(x) = c(x) + Σ_{x′} K(x, x′) · V(x′) at the interior
+states, with the boundary values at the exits. Here c(x) is what one move from x contributes in
+the mean, and K is the kernel with the metric's weights. For a capability of a goal, c(x) is
+the weighted probability of a waypoint move into the target and K the weighted kernel of the
+other moves.
+
+Over the two models the quantity is the solution of one system on the states of both:
+
+```text
+V_A(x) = c_A(x) + Σ_{x′} K_A(x, x′) · V_A(x′)      x an interior state of A
+V_A(e) = Σ_y ε_e(y) · V_B(y)                       e an exit of A with a hand-over
+V_A(e) = the input at e                            e any other exit of A
+```
+
+and the same three lines with A and B exchanged.
+
+- This is the single-level formula on the disjoint union of the two sets of states, in which
+  a hand-over is an instant chance move that is not a waypoint: nothing happens in reality
+  when the description changes. So the single-level formula needs nothing new. What is needed
+  is the joined model as an operation on models, as in route B of Section 6.
+- **The route by inputs.** Each model is summarised as in Section 6: its values are an affine
+  function of the values at its exits, V_A(x) = c*_A(x) + Σ_e Q_A(x, e) · V_A(e). With the
+  hand-over equations this gives a small linear system on the values at the handed-over exits
+  alone. Its solution is put into each model as boundary values, and each model is then
+  evaluated by itself. So a metric can evaluate each model with the single-level formula and
+  inputs at its exits (ruling 16); the inputs are computed from the other model.
+- The two routes give the same values, by linear algebra (checked: Section 7.5).
+- For a goal label, c and K are formed in each model with that model's meaning of the label
+  and that model's record. Nothing asks the two meanings to fit on the overlap (ruling 15).
+
+### 7.3 When the joined system is well posed
+
+Inside one model the rank law makes every play finite. Across two models a play can pass from
+A to B and back.
+
+- **Finite play across the family.** There is a rank on the states of both models that falls
+  with every move and every hand-over. Then the system is triangular and has exactly one
+  solution. This holds, for instance, if the hand-overs go one way only.
+- **Otherwise** the hand-overs can form a cycle. The system on the values v at the handed-over
+  exits has the form v = d + W v, where W(e, e′) is the weight with which a play goes from
+  the hand-over at e to the hand-over at e′. It has exactly one solution exactly if I − W is
+  invertible. This is so if every cycle through hand-overs loses weight (for instance if every
+  row of W has a sum below 1), which discounting gives where a passage through a model takes
+  time.
+- *Example.* One hand-over each way; a passage through A has the weight w_A and through B the
+  weight w_B, and A collects 1 on each passage. The determinant is 1 − w_A · w_B. With the
+  weights 1 and 1 there is no solution: the play goes round for ever. With 9/10 and 1 the
+  solution is (10, 10), with 1/2 and 1/2 it is (4/3, 2/3).
+
+Well-posedness is thus a named property of a family, not of one model.
+
+### 7.4 When the two models disagree on the overlap
+
+A situation of the overlap is described by a state x of A and a state y of B that correspond.
+The joined system gives two numbers, V_A(x) and V_B(y), and the types do not relate them.
+
+**What the result depends on.** On which model the evaluation is in at that situation, and on
+where the hand-overs lie, since they decide which description is used for which stretch. The
+metric's rule says both (ruling 15: a metric that reads two models says which one it uses
+where).
+
+**The condition under which it does not.** Take an equivalence relation on the states of both
+models that contains the correspondence. Call it *compatible with the joined system* if
+related states have
+
+- equal contributions c (at exits of the family: equal inputs), and
+- for every class of related states, equal weight K into that class,
+
+where a handed-over exit e counts as a state with the contribution 0 and the kernel ε_e. Then,
+if the joined system is well posed, related states have equal values. In particular
+V_A(x) = V_B(y) for every corresponding pair, and the hand-overs can be moved along the
+correspondence without changing any value.
+
+*Reason.* The functions that are constant on the classes form a space that the joined kernel
+maps into itself and that contains the contributions; the unique solution therefore lies in
+it.
+
+*Special case.* Both models are exact refinements of one common description Q of the union of
+the two parts: each state of A and of B belongs to one state of Q, corresponding states belong
+to the same one, and each model sends from a state the weight into every class that Q sends
+from its class. The values are then those of Q. The analyst's reality serves as Q where both
+models are consistent with it.
+
+The condition speaks of the kernel of one quantity of one metric. It is the form that
+*consistent* takes for two models side by side (Section 8).
+
+### 7.5 The check
+
+Exact rational arithmetic; the script (`overlap.py`) is in private storage.
+
+- *Construction.* A common description on 8 classes of states, with 2 further classes outside
+  both models that carry inputs; at most 9/10 of weight leaves a state in one move. A
+  describes the classes 0 to 4 and B the classes 3 to 7, each with 1 to 3 states for each
+  class and its own random split of the weights. The overlap is the classes 3 and 4. A
+  hands over to B where it reaches a class 5 to 7, and B to A where it reaches a class 0 to
+  2, each with a random law on the states of that class.
+- *300 random families.* The joined system has exactly one solution in all. It gives the
+  values of the common description in all. The route by inputs gives the same values in all.
+  At all 2476 corresponding pairs of the overlap the two values agree.
+- *Disagreement.* After a change of B's weights on the overlap, some common situation has
+  two values in 300 of 300 families; in one of them 1135786126171/661915839896 (about 1.72)
+  in A against 177/160 (about 1.11) in B.
+- *Cycles.* The example of Section 7.3.
+- *The count.* Section 7.6: 178 of 200 and 0 of 200.
+
+### 7.6 The count across a hand-over
+
+The count (Section 3.3) is not linear in the probabilities when ζ ≠ 1: its kernel is
+K(x, x′) = μ([x′])^(1−ζ) · q(x′ | x)^ζ. At an exit e of A that is handed over with the law ε,
+the next target is a state y′ of B, and it is reached through the hand-over, which is a chance
+move and no waypoint. So
+
+```text
+V(e) = 1 + Σ_{y′} μ_B([y′])^(1−ζ) · ( Σ_y ε(y) · q_B(y′ | y) )^ζ · V_B(y′)
+```
+
+- This is Σ_y ε(y) · V_B(y), the mixture of the counts of the entry states, only if ε is a
+  point mass or ζ = 1. Checked with ζ = 2 against an enumeration of the sequences: with a
+  spread law the two differ in 178 of 200 random examples, with a point mass in 0 of 200.
+- So Section 3.3 is right to use boundary values, because an exit map is a map. With a spread
+  hand-over, or with the entry law of Section 6, the count needs the hand-over inside the
+  kernel: the joined model, or an input that is the row of the kernel at e.
+
+## 8. Consistent and contained, datum by datum (rulings 15, 23, 25)
+
+The types put no constraint on two models of one modeller. Ruling 15 names two special cases.
+This section says what they mean for each datum. The definitions are proposals of this note;
+those with a Lean statement in `model-design.md` are marked with its name.
+
+**The setting.** M₀ is the coarser model and M₁ the finer, on their common part. p maps the
+states of M₁ on that part to the states of M₀ (the correspondence is its graph). Where M₁ lies
+beneath a coarse step, ε is its entry law and φ its exit map (Section 6). The *summary* of a
+datum of M₁ is what it becomes when the interior states are eliminated and p is applied.
+
+**Consistent: the coarse datum is the summary of the fine one.**
+
+| Datum | Consistent means | Lean statement |
+|---|---|---|
+| Landing laws | under corresponding behaviour, the law of the coarse landing state is the image under φ of the law of the exit of M₁ entered by ε: P₀(x′) = Σ_y ε(y) · P₁(the play from y ends in φ⁻¹(x′)) | none |
+| Durations | the law of the waiting time of the coarse move to x′ has, at every rate and with the factors of the two models tied, the weight of the summary: the mixture over the fine paths that end in φ⁻¹(x′) of the sequence of their waits (`model-design.md`, Section 2.10) | `SameDiscount`, for equal time units |
+| The weight on the states | Ψ₀ on the common part is the image of Ψ₁ under p | `MergedAlong` |
+| Goal sets | the coarse goals are merged from the fine ones along a map of labels: the carriers correspond and the volumes add up; and the target of a merged goal, pulled back along p, is the union of the targets of its parts | `GoalSet.IsMerge` for carriers and volumes; none for the targets |
+| Relevant humans | at corresponding states the two lists carry the same labels, for the humans inside both parts; the members of a group player of M₀ are the relevant humans of M₁ that it stands for | none |
+| Believed behaviour | for π⁰_H and for every aim label of every human: with corresponding own policies, the two closed models are consistent in their landing laws and durations. The coarse believed policy is then the summary of the fine one, each coarse action standing for a fine partial strategy (ruling 18) | none |
+| The belief about the present state | the belief in M₀ is the image under p of the belief in M₁ (ruling 23) | `MergedAlong` |
+
+**Contained: the coarse datum is a set of possibilities, and the summary of the fine datum is
+one of them.**
+
+- For dynamics and behaviour the set is given by the moves of the ambiguity agent of M₀:
+  *contained* means that some resolution of that ambiguity makes the pair consistent.
+- For a number (a weight of a state, a volume, an input at a blind spot) the set is a bracket,
+  a lower and an upper value: *contained* means that the summary lies between them.
+- For the relevant humans and for the present state the set is a belief of M₀ that is spread
+  over several states: *contained* means that the image of the fine datum has weight only
+  where that belief has.
+- Consistent is the case in which the set has one element.
+
+**Two models side by side.** For two models neither of which contains the other, *consistent
+for a quantity of a metric* is the condition of Section 7.4. A form that does not name a
+metric: both models are consistent, in the sense of the table, with one common description of
+the union of their parts.
+
+**What these definitions are for.** They are named properties, hypotheses of later statements
+and possible later requirements (ruling 25). No type asks them. Ruling 15 was given for the
+descriptions of a part of reality and ruling 25 for the weights; that the same two cases apply
+to the other rows is a reading of this note.
