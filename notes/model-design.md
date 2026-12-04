@@ -10,8 +10,8 @@ Version 2 show; that check was stopped before it reported, so its scripts were r
 for this version by the writer and not by an independent reviewer (Section 13). The batch that
 applies the specification is described in Section 10 and is not started (ruling 14).
 
-**Revision in progress.** Revised to Version 2.1 so far: this header and Sections 0 to 6.
-The text from Section 7 on is still that of Version 2 and is revised section by section.
+**Revision in progress.** Revised to Version 2.1 so far: this header and Sections 0 to 7.
+The text from Section 8 on is still that of Version 2 and is revised section by section.
 
 How to read it.
 
@@ -1468,53 +1468,160 @@ An evaluation of a metric at a state of one model takes:
 
 1. the model: a world model W and a record H of the same modeller;
 2. the modeller's own policy π (decision 13; π_r in the equations of Section 6.6);
-3. the parameters of the metric: ω and the exponents; in a generic field also the factor γ for
-   this model (Section 2.7). From them comes the weight of every move,
-   `W.weight (WaitLaw.discount ω γ)`;
+3. the parameters of the metric: the exponents, and for each place where it discounts a rate
+   and the factor for this model, as one pair (`Discount`, Section 8.1; the rates are ω_h and
+   ω_r for the candidate metrics). Over the real numbers the factor is determined by the rate
+   and the time unit; in a generic field it is supplied, and tied across the models of the
+   modeller (Section 2.7). From a pair d comes the weight of every move, `W.weight d.weight`;
 4. the inputs at the blind spots of the model (Section 7.2);
-5. the modeller's belief about the present state (Section 7.3);
-6. the resolution of ambiguity (Section 7.4);
-7. the humans that are counted: an argument of the metrics that aggregate over humans; by
+5. the humans that are counted: an argument of the metrics that aggregate over humans; by
    default `H.relevant x` (ruling 12).
+
+Two things are not arguments common to all evaluations.
+
+- *The belief about the present state.* A metric stays a function of the state. The belief is
+  an input of an evaluation where the state is not known, and what is done with it is the rule
+  of the decision procedure (ruling 23; Section 7.3).
+- *The treatment of ambiguity.* It is the rule of each metric or policy, and no common type
+  fixes one (ruling 24; Section 7.4).
 
 ### 7.2 Inputs at blind spots (ruling 16)
 
-A coarse model leaves out what happens beyond its exits, inside the steps that it skips, and
-inside a player that stands for several people. A power metric needs numbers there, and they
-depend on the metric's parameters, so they are not part of a model. They are inputs of the
-metric's formula. Where the robot has a finer model of the blind spot, the metric computes them
-from it (Section 9). Where it has none, they are the robot's own estimate, possibly only a
-bracket. The robot holds them next to the metric that it uses.
+A coarse model leaves out what happens beyond its exits, inside the steps that it skips, inside
+a player that stands for several people, and inside the chance moves that stand for people who
+are not players of the model. A power metric needs numbers there, and they depend on the
+metric's parameters, so they are not part of a model. They are inputs of the metric's formula.
+Where the robot has a finer model of the blind spot, the metric computes them from it
+(Section 9). Where it has none, they are the robot's own estimate, possibly only a bracket.
+The robot holds them next to the metric that it uses.
+
+**The inputs of equation (1)**, each with its reader:
 
 ```lean
 structure Inputs (S : GameSig) (X K V : Type) where
   skipped : Move S X → Bool
   weight : Move S X → K
   const : Move S X → V
-  exit : X → ℕ → V
-  group : S.M → X → V
+  boundary : X → ℕ → V
 
 def EventGameForm.weightWith (G : EventGameForm S X K) (δ : WaitLaw K → K)
     (I : Inputs S X K V) : Move S X → K :=
   fun m => if I.skipped m then I.weight m else δ (G.hold m)
 
-structure Bracket (S : GameSig) (X K V : Type) where
-  lower : Inputs S X K V
-  upper : Inputs S X K V
+def Inputs.contrib [Zero V] (I : Inputs S X K V) : Move S X → V :=
+  fun m => if I.skipped m then I.const m else 0
+
+def Inputs.none [Zero K] [Zero V] : Inputs S X K V where
+  skipped := fun _ => false
+  weight := fun _ => 0
+  const := fun _ => 0
+  boundary := fun _ _ => 0
+
+example [Zero K] [Zero V] (G : EventGameForm S X K) (δ : WaitLaw K → K) :
+    G.weightWith δ (Inputs.none : Inputs S X K V) = G.weight δ := rfl
+
+example [Zero K] [Zero V] : (Inputs.none : Inputs S X K V).contrib = fun _ => 0 := rfl
 ```
 
-**[compiled]** With no move marked, `weightWith` is the weight of Section 2.6 (by `rfl`).
+**[compiled]** `skipped` marks the moves beneath which a finer description or an estimate
+exists. With no move marked, the weight is that of Section 2.6 and the contribution is 0 (the
+two examples, by `rfl`).
 
-| Blind spot | Input | What the core's arguments carry today | What is needed in addition |
-|---|---|---|---|
-| Beyond an exit: a terminal state at which the description ends although reality goes on | the value there (`exit`); for a sequence goal it depends on the number of cells passed | `cont : X → V` of `Staged.linear` and `linValue`; `cont : X → K` of ten declarations of `Metrics/Goals.lean` | `cont : X → ℕ → K` in `seqConst` and `seqCap` (Section 5.3). **[checked]** by the mathematics review: at one exit the value is 81/200 with two cells passed and 0 with one |
-| Inside a skipped step: a move beneath which the robot has a finer description or an estimate | for each marked move a weight in place of the model's own (`weight`) and a contribution (`const`) | `cm` and `κ` for each move, in the linear recursion | with the weight per move of Section 2.6 nothing; the limit is that the coarse model must give a probability other than 0 to every landing state that the finer description reaches (Section 9.2) |
-| Inside a player that stands for several people | a value for each such player and state (`group`), for instance the members' additive quantity | nothing: it enters where a metric aggregates over humans | an argument of the aggregating metrics; not designed here |
+```lean
+noncomputable def linValueWith [AddCommMonoid V] [Module K V] (w : Move S X → K)
+    (c : Move S X → V) (σ : StatePolicy S X K) (cm : Move S X → V) (κ : Move S X → K)
+    (cont : X → V) : X → V :=
+  G.toBase.linValue (fun _ => 1) σ (fun m => c m + w m • cm m) (fun m => w m * κ m) cont
 
-- *Brackets.* A formula that is monotone in its inputs is evaluated at the lower and at the
-  upper inputs. The linear recursion is monotone in boundary values and contributions for
-  kernels that are not negative (`linSolve_mono` exists in the core). An input that is only a
-  set of possibilities is the same idea as ambiguity inside a model (ruling 18).
+theorem linValueWith_eq [AddCommMonoid V] [Module K V] (hG : G.RankLaw) (w : Move S X → K)
+    (c : Move S X → V) (σ : StatePolicy S X K) (hσ : σ.OnMenu G) (cm : Move S X → V)
+    (κ : Move S X → K) (cont : X → V) (x : X) :
+    G.linValueWith w c σ cm κ cont x
+      = (if G.isTerminal x then cont x else 0)
+        + (G.moveLaw σ x).expect fun m =>
+            c m + w m • (cm m + κ m • G.linValueWith w c σ cm κ cont m.dst)
+
+theorem linValueWith_zero [AddCommMonoid V] [Module K V] (w : Move S X → K)
+    (σ : StatePolicy S X K) (cm : Move S X → V) (κ : Move S X → K) (cont : X → V) :
+    G.linValueWith w (fun _ => 0) σ cm κ cont = G.linValue w σ cm κ cont
+
+noncomputable def gacBelowWith (w : Move S X → K) (c : Move S X → K) (σ : StatePolicy S X K)
+    (g : X → Bool) (cont : X → K) : X → K :=
+  G.linValueWith w c σ (fun m => if G.hit g m then 1 else 0)
+    (fun m => if G.hit g m then 0 else 1) cont
+
+noncomputable def gacWith (w : Move S X → K) (c : Move S X → K) (σ : StatePolicy S X K)
+    (g : X → Bool) (cont : X → K) (x : X) : K :=
+  if g x then 1 else G.gacBelowWith w c σ g cont x
+
+noncomputable def HumanModel.capabilityWith {F A : Type} [Semiring K]
+    (H : HumanModel S F A X K) (G : EventGameForm S X K) (δ : WaitLaw K → K)
+    (I : Inputs S X K K) (π : Profile S K) (h : S.M) : Meaning X → List A → X → K
+  | .reach t, [a] =>
+      G.gacWith (G.weightWith δ I) I.contrib (H.aimed G π h a) t fun x => I.boundary x 0
+  | .waypoints cells, as =>
+      G.seqCap (G.weightWith δ I) ((as.map (H.aimed G π h)).zip cells) I.boundary
+  | .reach _, _ => fun _ => 0
+```
+
+**[proved in scratch]** (the two theorems). This is the general form of equation (1) with
+inputs. In words, at a state x that is not in the target:
+
+```text
+C(x) = [x terminal] · boundary(x) + E_m ( c(m) + w(m) · ( hit(m) + (1 − hit(m)) · C(x′) ) )
+```
+
+where the mean is over the moves m from x with the landing state x′, hit(m) says that m is a
+waypoint move into the target, and
+
+- at a move that is not marked, w(m) is the metric's weight of the model's own law of the
+  waiting time, and c(m) = 0;
+- at a marked move, w(m) is the input weight (`weight`) and c(m) the input contribution
+  (`const`): what the metric collects inside the step, before the step lands.
+
+The contribution is not multiplied by the weight: it contains its own discounting.
+With no inputs this is the capability of Section 6.4 with the boundary values 0
+(`HumanModel.capabilityWith_none`, **[proved in scratch]**).
+
+| Blind spot | Input | Its reader |
+|---|---|---|
+| Beyond an exit: a terminal state at which the description ends although reality goes on | the value there (`boundary`); for a sequence goal it depends on the number of cells passed | `capabilityWith`, through `cont` of `gacWith` and of `seqCap`. **[checked]** by the mathematics review that the number of cells is needed: at one exit the value is 81/200 with two cells passed and 0 with one |
+| Inside a skipped step: a move beneath which the robot has a finer description or an estimate | for each marked move a weight in place of the model's own (`weight`) and a contribution (`const`) | `weightWith` and `contrib`, read by `capabilityWith` for a state-set goal. For a sequence goal only the weight is read (see below) |
+| Inside a player that stands for several people | a value for each such player and state (`PeopleInputs.group`), for instance the members' part of the sum in equation (3) | none yet: the general form of equation (3), which is not written (Section 11.2) |
+| People whom the model leaves to chance: their behaviour is inside chance moves, and they are not players (ruling 18) | their part of the sum in equation (3), for each state (`PeopleInputs.absent`) | none yet: the general form of equation (3) |
+
+```lean
+structure PeopleInputs (S : GameSig) (X V : Type) where
+  group : S.M → X → V
+  absent : X → V
+```
+
+**[compiled]** A placeholder: it fixes what the two inputs are indexed by, and has no reader
+until the general form of equation (3) is written. `relevant` lists players only, so a human
+left to chance cannot be in it; its power enters here.
+
+- **The input weight can exceed 1.** The weight of a skipped step that a finer model yields is
+  K*(x′)/P₀(x′), the discounted probability with which the fine model reaches x′, divided by
+  the probability that the coarse model gives to x′ (`model-families.md`, Section 6). Where the
+  two models disagree it can be above 1: in 140 of 400 random pairs of models it was (script
+  `t_family.py` of the mathematics check of Version 2). `UnitWeight` is then a hypothesis that
+  fails for the weights with inputs, and with it the sub-probability lemmas of Section 2.6.
+  The defining equation above needs no such hypothesis, and the value is still right (the two
+  routes of Section 9.2 agreed in all 400 pairs).
+- **The limit of an input of this shape.** It is a factor on the coarse model's own landing
+  law. So the coarse model must give a probability other than 0 to every landing state that
+  the finer description reaches. Ruling 15 lets two models disagree, so this is not granted:
+  where it fails, the metric must use the fine model's kernel in place of the coarse landing
+  law (Section 9.2). That an input is a factor and not a kernel is a choice of this note
+  (Section 11.1, item 17).
+- **A sequence goal** reads the weights and the boundary values only. What a finer model's
+  waypoints inside a skipped step count for in a sequence goal of the coarser model is not
+  examined (Section 9.3), so there is no slot for it.
+- *Brackets.* An input that is known only as a range is a pair of inputs, a lower and an upper
+  one; it has no type of its own. A formula that is monotone in its inputs is evaluated at
+  both. The linear recursion is monotone in boundary values and contributions for kernels that
+  are not negative (`linSolve_mono` exists in the core). An input that is only a set of
+  possibilities is the same idea as ambiguity inside a model (ruling 18).
 - *The plan stores such numbers with each level*, as "annotations per metric". Section 10.2
   lists the passages.
 
@@ -1533,43 +1640,74 @@ end of the world, that is, they hold with boundary values 0 only:
 
 Version 1 listed three such places; items 3 to 5 were missing (the mathematics review, item 4).
 
-### 7.3 The belief about the present state, and where a model starts
+### 7.3 The belief about the present state, and where a model starts (rulings 23, 24)
 
-- The modeller's belief about the present state is a law b on the states of its model. It is
-  the modeller's and changes with what it observes. It is an argument of an evaluation and no
-  part of a world model. A robot that is unsure who is a human holds a belief over states that
-  differ in `relevant`.
-- For a quantity that is linear in chance the evaluation at b is the mean. In general it is, by
-  definition, the metric's value at the start of the model preceded by one chance move that
-  draws the state from b; this is the chance move at the start in the trajectory note.
-  **[one route]**
+- A world model contains no present state. The modeller's belief about the present state is a
+  law b on the states of one of its models, one belief for each model that it holds. It
+  changes with what the modeller observes. A robot that is unsure who is a human holds a
+  belief over states that differ in `relevant`.
+- **A metric stays a function of the state** (ruling 23). The belief is an input of an
+  evaluation, and what is done when the state is not known is the rule of the decision
+  procedure. No value "at a belief" is defined for all metrics. Version 2 defined one for every
+  metric, by a chance move put in front of the model; that was wider than the ruling, and it
+  is not one construction (see the last item).
+- **For the candidate metrics the value at b is forced.** 2^(−L) is a mean over paths, so
+
+  ```text
+  2^(−L(b)) = E_{s ∼ b} 2^(−L(s))
+  ```
+
+  which is equation (4) with the paths started from b. It is not the mean of L.
 
 ```lean
 def atBelief [Semiring K] [AddCommMonoid V] [Module K V] (b : FinDist K X) (v : X → V) : V :=
   b.expect v
+
+def EventGameForm.WithinInfo [Zero K] (G : EventGameForm S X K) (i : S.M) (b : FinDist K X) :
+    Prop :=
+  ∀ x x', b.Charges x → b.Charges x' → G.info i x = G.info i x'
 ```
 
-  **[compiled]**
-- Where a finer model starts beneath a coarser one is the entry law of a link between the two
-  models (Section 9.1). It is in neither world model.
+**[compiled]** `atBelief b v` is the mean of a quantity v over b.
+
+- **Two named properties, no laws** (ruling 23).
+  1. *The belief lies within one information state* of the modeller's mover i (`WithinInfo`):
+     the information of i is the same at all states to which b gives weight. Where this fails,
+     the model lets the robot see more than it knows now, and averaging over b treats the
+     uncertainty as gone after the first step. That is an approximation, and it is named as
+     one.
+  2. *Two beliefs of one modeller in two of its models are consistent* where the belief in the
+     coarser model is the image of the belief in the finer one under the correspondence of
+     the states: `MergedAlong p b b′` (Section 4.1; the same definition as for Ψ).
+- Where a finer model starts beneath a coarser one is the entry law of the link between the
+  two models (ruling 24; Section 9.1). It is in neither world model.
 - *What the single-level types need:* nothing. A world model has no start state; an evaluation
   is a function of the state, and b is applied outside. The named properties that speak of a
   start state (no absent-mindedness, perfect recall) take it as an argument, as today.
+- *Why a chance move in front is not one construction.* Write the belief as an instant chance
+  move that draws the state from b, put in front of the model. For the kernel to the next
+  waypoint and for the capability of a sequence the result is the mean over b only if that
+  move is not a waypoint. For the capability of a state-set goal it is the mean over b only if
+  the move is a waypoint, unless b gives no weight to the target. A quantity that is not
+  linear in chance, such as the sum over goals of the squared capabilities, differs from its
+  mean over b in either case. **[checked]** (300 random models for each claim, exact; scripts
+  `t_misc.py` and `t_belief.py` of the mathematics check of Version 2).
 
-### 7.4 The resolution of ambiguity
+### 7.4 Ambiguity (ruling 24)
 
 - The moves of the ambiguity agent stand for what the model does not resolve and for which the
-  modeller believes no probabilities (ruling 18).
-- *Its class.* A resolution is no part of the world model and no believed behaviour: if the
-  modeller believed a law, the move would be a chance move. It belongs to an evaluation, in one
-  of two forms. Either the metric or the decision rule has a rule for it, the worst or the best
-  case over the moves of the ambiguity agent (in the recursion: the core's `withChoice`, and
-  `gacMinOver`, `gacMaxOver`); the two cases bracket the value. Or a resolution is given: a
-  policy of the ambiguity agent, an argument of the evaluation.
-- *Where it enters.* A given resolution is the part of the profile π at the ambiguity agent
-  (Section 3.4); today it rides in the profile without being named. A rule enters the recursion
-  as a choice at the moves of the ambiguity agent.
-- Which rule each power metric uses is not specified here (Section 11.2).
+  modeller believes no probabilities (ruling 18). A model holds the set of possibilities and
+  nothing more.
+- **No rule is fixed** (ruling 24). No common type fixes a rule for ambiguity, or a list of
+  rules. Each metric and each policy states its own when it is defined. Which rule each power
+  metric uses stays open by decision.
+- A resolution of ambiguity is no part of the world model and no believed behaviour: if the
+  modeller believed a law, the move would be a chance move.
+- *What the core offers to such a rule*, as examples and not as a closed list: a choice at the
+  moves of the ambiguity agent inside the recursion (the core's `withChoice`, and `gacMinOver`,
+  `gacMaxOver`, the worst and the best case, which bracket the value); and a given resolution,
+  which is the part of the profile π at the ambiguity agent (Section 3.4; today it rides in
+  the profile without being named).
 
 ## 8. The abstract objects, the first domain, the operations, the paper
 
