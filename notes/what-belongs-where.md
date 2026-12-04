@@ -136,14 +136,42 @@ is open:
   hold(x; e, y) of the bullets below. It covers a continuous model cut into cells, in which the
   rate varies during the wait.
 
-This review now recommends (a) as the finite world model. A description of kind (b) is a summary of
-a finer model, and the plan already holds that what a coarse step must record is stored per metric,
-beside the model (Section 5.4, "What a coarse step must record"; Section 5.9). The bullets below
-were written for (b). Those that do not depend on the choice stand either way: the fields `disc`
-and `occ` and the parameter `Rate` go; what a delay costs is supplied by the metric; and the
-wording changes. Not checked: how (a) treats a pre-event state that differs from the source state
-(a discretised age, plan Section 5.3), and a race between a clock and a step of fixed length, whose
-law needs an exponential.
+This review first recommended (a) as the finite world model, taking a description of kind (b) for
+a summary that belongs beside the model. **Withdrawn** after the user's statement of 4 December
+2026: the discrete models *are* meant to be summaries of the finer continuous models, so what they
+can say about the duration of a step must be rich enough to fit the true law sufficiently well; a
+pure exponential may not suffice; the user asks about finite mixtures of exponentials. So the
+choice is (b), with a concrete class of laws in place of an opaque label.
+
+Proposed in answer (put to the user on 4 December 2026; not yet answered):
+
+- The law of the waiting time is attached to each draw (x; e, y), not to the state, because in the
+  fine model the wait and what happens next are dependent.
+- A finite mixture of exponentials, with weights p_i and rates λ_i, has E[e^(−ωτ)] =
+  Σ_i p_i λ_i/(λ_i + ω), a field operation. But the class is one-sided: the density falls from
+  zero, and the standard deviation is at least the mean, since E τ² = 2 Σ_i p_i/λ_i² ≥ 2 (E τ)².
+  It cannot fit a waiting time that is nearly fixed (a round of fixed length; a threshold reached
+  after a predictable time).
+- Finite mixtures of *sums* of independent exponential stages (phase-type laws), with rates λ_ij
+  in component i, have E[e^(−ωτ)] = Σ_i p_i Π_j λ_ij/(λ_ij + ω), still a field operation. The
+  user's mixtures are the case of one stage per component. That this class approximates every law
+  on the non-negative reals is recalled as a textbook result and is to be checked, with its
+  reference, before it enters the plan. A fixed time t₀ is approximated by k stages of rate k/t₀,
+  with the factor (1 + ω t₀/k)^(−k) and the relative spread 1/√k.
+- A metric then brings only its discount rate ω, a scalar, and no rule; one finite model serves
+  every ω. The discounted length of a step is (1 − E[e^(−ωτ)])/ω.
+- Models in discrete time only (the rounds of the EMPO paper) keep an exact "n time steps", with
+  the factor γ^n. A model that mixes exact fixed steps with exponential stages cannot be exact over
+  a generic field, because γ = e^(−ω Δt) is no field operation; there the fixed step is
+  approximated by stages, or the model lives over the real numbers.
+- A fitted law is a fit: the summary no longer depends on the metric, but it is approximate.
+  Summaries that are exact for one metric stay per metric, as the plan has them (Section 5.4, "What
+  a coarse step must record"; Section 5.9).
+
+The bullets below were written for an opaque label hold(x; e, y) with a rule supplied by the
+metric. Those that do not depend on the class of laws stand: the fields `disc` and `occ` and the
+parameter `Rate` go, and the wording changes. "A rule δ from duration labels to scalars" is
+replaced by the formulas above once the user has answered.
 
 - The event game form records how long a step takes: a label hold(x; e, y) for each draw, in a type
   of duration laws. That type is a type parameter of the game form, in the place of `Rate`. The
@@ -459,7 +487,8 @@ for the answers. In `questions.md` they are B9 to B12, in this order.
 - The ruling on γ_h holds for γ_r and for the occupation mass κ of one step as well.
 - Time belongs to the world model, through the event rates and the evolution of the continuous
   state, from which the waiting time follows (corrected on 4 December 2026; head of Section 4).
-  What a finite model holds of it is open and was put to the user: (a) or (b) of Section 4.
+  What a finite model holds of it: a law of the waiting time for each draw (the user, 4 December
+  2026); the class of laws is proposed at the head of Section 4 and not yet answered.
 
 ## 8. What the batch will touch
 
