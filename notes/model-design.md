@@ -421,3 +421,308 @@ Counted by a script on the signatures: 27 declarations of `Core/Fin.lean`, 28 of
 one of `Operations.lean` name a rate. Every other declaration over an event game form changes
 only in that the type loses the parameter `Rate`.
 
+## 2. World model: the importance measure Ψ
+
+### 2.1 What is settled
+
+Ψ says how much a region of states matters. It is the analyst's choice and a feature of the world
+model (the answer to question 2). With ruling 9 this holds of every world model of every
+modeller: each has its own Ψ, on its own states. (Plan Section 5.10 lists Ψ among the labels of
+the common vocabulary, to which each model gives its own meaning.)
+
+### 2.2 Mathematics
+
+In a finite model Ψ is a finite measure on the states: a weight Ψ({x}) ≥ 0 for each state, and
+Ψ(A) = Σ_{x ∈ A} Ψ({x}) for a set A of states. It is not a probability.
+
+- *It adds up when states are merged.* If a map p from the states X to the states Y of a coarser
+  model merges states, the coarser model has the image measure: Ψ′(B) = Ψ(p⁻¹ B) for every set B
+  of coarse states. In particular the weight of a merged state is the sum of the weights of its
+  parts.
+- The product of two models has the product measure.
+
+### 2.3 The type of the datum
+
+Recommended: a weighted list, `FinDist K X`, the data form of a finite measure in the core (L1).
+
+- Ψ(A) is `(Ψ.filter A).mass` for `A : X → Bool`; the weight of a state is `Ψ.toFinsupp x`.
+- Merging is `Ψ.map p`, and the statement that Ψ adds up is one equation of denotations:
+
+  ```lean
+  /-- `Ψ'` is `Ψ` with states merged along `p` -/
+  def MergedAlong (p : X → Y) (Ψ : FinDist K X) (Ψ' : FinDist K Y) : Prop :=
+    Ψ'.toFinsupp = (Ψ.map p).toFinsupp
+
+  /-- then the measure of a set of coarse states is that of its preimage -/
+  theorem MergedAlong.mass_filter (h : MergedAlong p Ψ Ψ') (B : Y → Bool) :
+      (Ψ'.filter B).mass = (Ψ.filter (B ∘ p)).mass
+  ```
+
+- The one law is `Ψ.NonNeg`.
+- The alternative, a function `X → K` as today's `PowerData.stateWeight`, needs no list of the
+  support. But then Ψ(A) and the image under a merging map can only be written with lists of
+  states that are supplied from outside, and "adds up when merged" is no longer one equation.
+- The cost of the recommendation: the support of Ψ is listed. A model with thousands of states
+  needs a generated list, of the kind that the table evaluator needs anyway.
+
+### 2.4 Where it is stored
+
+Three options.
+
+| Option | For | Against |
+|---|---|---|
+| (a) a field `importance` of `EventGameForm` | one object is the world model, as the ruling says | every game form must fill it, also for strands that never read it (`FinDist.zero`, as `occ` is filled today: a field that the core reads nowhere); `WF`, `wfB`, `mapK` and `wf_mapK_iff` of the core grow; the core then holds a datum that only goal sets read |
+| (b) a companion record that extends the game form | the core is not touched; a definition that needs Ψ says so in its type | "the world model" is a type beside the game form; products, merging and change of scalars need a version for the record (three short definitions) |
+| (c) no record: Ψ is passed where it is needed | nothing new | that Ψ belongs to the world model is then only a convention, and the operations on models do not carry it along |
+
+Recommended: (b).
+
+```lean
+/-- a world model: an event game form with its importance measure -/
+structure WorldModel (S : GameSig) (X K : Type) extends EventGameForm S X K where
+  /-- the importance measure Ψ: a finite measure on the states, not a probability -/
+  importance : FinDist K X
+
+structure WorldModel.WF (W : WorldModel S X K) : Prop where
+  form : W.toEventGameForm.WF
+  importance_nonneg : W.importance.NonNeg
+```
+
+- In words: the world model is the event game form together with Ψ; the event game form is its
+  dynamics. Whatever does not read Ψ keeps taking the event game form.
+- **[checked]** by a search: nothing in `SafeAgents/` reads a weight on the states; in the trial
+  only `PowerData.stateWeight` and `LandingBound` do. After the batch Ψ is read in one place, the
+  constructor of the precision-defined trajectory goal set (Section 3.3), and in the statements
+  about merging.
+- The type lives in the module common to the libraries (plan Section 7.3, `Models/`); in the
+  trial, in a new folder `Trial/Models/`.
+
+## 3. Goal sets
+
+### 3.1 What is settled
+
+- Goal sets and goal-conditioned policies are types common to `Power`, `CIRL`, `Steerability` and
+  later `Responsibility` (ruling 8). A goal set is a modeller's: the goal set that a robot, or
+  the analyst, ascribes to a human, over one of that modeller's world models (ruling 9).
+- The measure with which a metric integrates over goals is given with the goal set. Goals have a
+  volume, which adds up when goals are merged, and which is not a probability (answer to
+  question 1).
+- p₀ is a specification of the goal set: it sets the size of the trajectory targets. There is a
+  type of goal sets, and the trajectory-power note defines a subtype of it, the
+  precision-defined trajectory goal set with the parameter p₀ (answer to question 2).
+- Goals of the type of a utility function carry no volume; a prior over them belongs to `CIRL`.
+
+### 3.2 Mathematics
+
+A **goal set** of a human is a triple (𝒢, ⟦·⟧, μ):
+
+- 𝒢, the goals;
+- ⟦g⟧, the meaning of each goal: something that is reached at a definite moment of a play or
+  never. Today a meaning is a set of states (reached at the first waypoint in it) or a sequence
+  of cells (the successive waypoints lie in the successive cells);
+- μ(g) > 0, the volume of each goal. μ is a measure on the goals, not a probability.
+
+**Integration over goals.** A goal g that is reached with the capability C(g) contributes
+
+μ(g)^(1−ζ) · C(g)^ζ = μ(g) · (C(g)/μ(g))^ζ
+
+and the integral over the goal set is the sum of the contributions. With μ(g) = 1 for every goal
+this is the sum Σ_g C(g)^ζ of the EMPO paper (plan Section 3.3, equation (2)). The second form
+needs no real power when ζ is a natural number: it is an expression in a field. The stored
+quantity is the volume. The metric applies the exponent.
+
+### 3.3 The type, and its two subtypes
+
+```lean
+/-- a goal set ascribed to one human, over the states `X`, with the goal labels `Γ` -/
+structure GoalSet (Γ X K : Type) where
+  /-- which labels are goals of the set -/
+  carrier : Γ → Prop
+  /-- the meaning of each goal -/
+  meaning : Γ → Meaning X
+  /-- the volume of each goal: a measure on the goals, not a probability -/
+  volume : Γ → K
+
+/-- the one law: goals have positive volumes -/
+def GoalSet.WF [Zero K] [LT K] (𝒢 : GoalSet Γ X K) : Prop :=
+  ∀ g, 𝒢.carrier g → 0 < 𝒢.volume g
+```
+
+**Subtype 1: a listed goal set.** The goals are the labels of a list; each has a meaning and a
+volume.
+
+```lean
+def GoalSet.listed (goals : List Γ) (meaning : Γ → Meaning X) (volume : Γ → K) :
+    GoalSet Γ X K :=
+  { carrier := fun g => g ∈ goals, meaning := meaning, volume := volume }
+
+/-- a state-set goal set: every goal is a set of states -/
+def GoalSet.StateSets (𝒢 : GoalSet Γ X K) : Prop :=
+  ∀ g, 𝒢.carrier g → ∃ t, 𝒢.meaning g = Meaning.reach t
+
+/-- unweighted: every goal has the volume 1, as in the EMPO paper -/
+def GoalSet.Unweighted [One K] (𝒢 : GoalSet Γ X K) : Prop :=
+  ∀ g, 𝒢.carrier g → 𝒢.volume g = 1
+```
+
+The goal sets of the EMPO paper are the listed, unweighted state-set goal sets.
+
+**Subtype 2: the precision-defined trajectory goal set**, with the parameter p₀. Its goals are
+the finite sequences of targets. A target is a cell of states; the cells are given by a map
+`cell` from cell labels to sets of states, the *resolution*. The volume of a target A is
+Ψ(A)/p₀, the number of targets of the importance p₀ that fit into A; the volume of a sequence is
+the product of the volumes of its targets; the empty sequence has the volume 1.
+
+```lean
+def GoalSet.trajectory [DivisionRing K] [LT K] (W : WorldModel S X K)
+    (cell : C → X → Bool) (p₀ : K) : GoalSet (List C) X K where
+  carrier := fun l => ∀ c ∈ l, 0 < (W.importance.filter (cell c)).mass
+  meaning := fun l => Meaning.waypoints (l.map cell)
+  volume := fun l => (l.map fun c => (W.importance.filter (cell c)).mass / p₀).prod
+```
+
+- The law of the parameter is 0 < p₀.
+- The *finest resolution* has one cell for each state: `C := X` and
+  `cell := fun s x => decide (x = s)`. This is the goal set of the trajectory-power note.
+- **[checked]** against `seqConst` in `SafeAgents/Metrics/Goals.lean`: the empty sequence is
+  reached at once, with the capability 1. Its contribution is the constant 1 of the count.
+- "Subtype" is meant literally: a goal set is a precision-defined trajectory goal set if it is
+  `GoalSet.trajectory W cell p₀` for some p₀.
+- The two roles that p₀ has in the note are now apart. As the unit of volume it is the parameter
+  above: a target of the importance p₀ has the volume 1 and counts as one goal. As the bound of
+  Assumption A it is the property of Section 3.6.
+
+### 3.4 Integration when the goal set is not a finite list
+
+The trajectory goal set has infinitely many goals, and its label type has no list of all its
+members. So the integral over a goal set is not defined as a sum over the type. It is defined as
+a relation:
+
+```lean
+/-- `v` is the integral of `F` over the goals of `𝒢`: the sum of `F` over a finite list of
+goals that contains every goal at which `F` does not vanish -/
+def GoalSet.HasIntegral [AddCommMonoid V] (𝒢 : GoalSet Γ X K) (F : Γ → V) (v : V) : Prop :=
+  ∃ l : List Γ, l.Nodup ∧ (∀ g ∈ l, 𝒢.carrier g) ∧
+    (∀ g, 𝒢.carrier g → F g ≠ 0 → g ∈ l) ∧ (l.map F).sum = v
+```
+
+- **[one route]** The value is unique: two such lists differ only in goals at which F vanishes.
+- For a listed goal set whose list has no repetitions, the integral of F is the sum of F over the
+  list.
+- The integrand of a power metric at a state x is F(g) = μ(g) · (C_g(x)/μ(g))^ζ.
+- **[one route]** For the trajectory goal set the integral exists in a finite model. The
+  integrand at x vanishes at every sequence that is longer than the rank of x (no play from x has
+  more moves; `isHistory_length_le` of the core) and at every sequence with a cell that contains
+  no state reachable from x. What remains is finite if finitely many cells meet the reachable
+  states.
+- The list is never built. The count of the note stays *defined by its kernel* (decision 6,
+  amendment EM-2; decision 10). In terms of volumes the kernel is
+  K(x, s′) = μ([s′])^(1−ζ) · q(s′ | x)^ζ, where [s′] is the goal with the one target s′ and q the
+  discounted law of the next waypoint when the human aims at s′; the count is V = Σ_n Kⁿ 1.
+- The link is the **agreement theorem** of plan task 3.2, which gets this form: at the finest
+  resolution, and under the stepwise hypothesis (the policy for a sequence aims at its next
+  target), the count at x is the integral of the integrand at x over
+  `GoalSet.trajectory W cell p₀`. The reason is that the volume of a sequence and, at the finest
+  resolution, its capability are both products over its targets. At a coarser resolution the
+  capability is not a product, since the state inside a cell matters for the next step, and the
+  integral is a different number.
+
+### 3.5 "Adds up when goals are merged", as statements
+
+*Merging* is an operation on goal sets. A map m of labels says which goals become one goal.
+
+```lean
+/-- `𝒢'` is `𝒢` with its goals merged along `m` -/
+structure GoalSet.IsMerge [AddCommMonoid K] (m : Γ → Γ') (𝒢 : GoalSet Γ X K)
+    (𝒢' : GoalSet Γ' X K) : Prop where
+  /-- the merged goals are the images of the goals -/
+  carrier : ∀ g', 𝒢'.carrier g' ↔ ∃ g, 𝒢.carrier g ∧ m g = g'
+  /-- **volumes add up**: a merged goal has the sum of the volumes of its parts -/
+  volume : ∀ g', 𝒢'.carrier g' →
+    ∃ l : List Γ, l.Nodup ∧ (∀ g, g ∈ l ↔ 𝒢.carrier g ∧ m g = g') ∧
+      (l.map 𝒢.volume).sum = 𝒢'.volume g'
+```
+
+A third clause is about meanings: a merged goal is reached exactly when one of its parts is. For
+sets of states the target of the merged goal is the union of the targets of its parts. For
+sequences of cells the clause is stated for merges that act cell by cell (below). A general
+form needs meanings given by sets of history prefixes, which belong to task 2.2.
+
+The statements:
+
+1. **[checked]** (exact arithmetic on an example with three cells and sequences of length two)
+   *Coarser cells merge trajectory goals.* Let a map m_c of cell labels make every coarse cell
+   the disjoint union of finitely many fine cells. Then the trajectory goal set at the coarse
+   resolution is the merge of the one at the fine resolution along `List.map m_c`. The volume
+   clause is the additivity of Ψ and the distributive law.
+2. **[one route]** *Merging states merges goals.* If a world model W′ is W with states merged
+   along p (Section 2.3), then the trajectory goal set of W′ at its finest resolution has the
+   volumes of the trajectory goal set of W at the resolution `cell y x := decide (p x = y)`.
+3. **[checked]** (numerically) *When merging does not change the integral.* If on the parts g of
+   a merged goal g′ the capability is proportional to the volume, C(g) = c · μ(g), and the
+   capability of g′ is the sum of the capabilities of its parts, then the contributions of the
+   parts add up to the contribution of g′. This is the algebra behind condition (W2) of the
+   note. **[one route]** Without proportionality the two differ; for ζ ≥ 1 the parts
+   contribute at least as much as the merged goal (Jensen's inequality).
+
+### 3.6 Assumption A, as a named property
+
+```lean
+/-- **Assumption A** for a capability `cap`: no goal is reached with a capability above its
+volume -/
+def GoalSet.CapBelowVolume [LE K] (𝒢 : GoalSet Γ X K) (cap : Γ → X → K) : Prop :=
+  ∀ g, 𝒢.carrier g → ∀ x, cap g x ≤ 𝒢.volume g
+```
+
+- It is a property of a goal set together with a capability, hence with a world model and
+  policies. It is a hypothesis of the results that rest on it, not a law of the type.
+- For a trajectory goal set a condition on the world model alone suffices. It is today's
+  `EventGameForm.LandingBound w`, unchanged in form, with the weight w x′ := the volume of the
+  goal with the one target x′, that is Ψ({x′})/p₀: no landing of a waypoint move gives a state
+  more than that. **[one route]** Under it, for every policy and every weight function with
+  values in [0, 1], the capability of every sequence at the finest resolution is at most its
+  volume (induction over the sequence).
+- With p₀ every smaller value satisfies the property. The count is not indifferent to the
+  value: it carries the factor p₀^(ζ−1) once per event (checked in `what-belongs-where.md`,
+  Section 7, question 2).
+- The awkward spot of today's trial file stays as it is: a waypoint move with a deterministic
+  landing forces the volume of its landing state to be at least 1 (question E12).
+
+### 3.7 Not designed here
+
+- *Prevention goals* (`Steerability`): their meanings are sets of history prefixes, because they
+  refer to actions. This is a third kind of `Meaning`, to be designed in task 2.2. `GoalSet`
+  does not change for it.
+- *Goals of the type of a utility function* (`CIRL`): they have a value in place of "reached or
+  missed", and no volume. They are not a `GoalSet`. They get a type of their own in task 2.4,
+  over goal labels of the same kind, so that the conditioned policies of Section 4, which are
+  indexed by labels, serve them as well. The prior over them is a probability and belongs to
+  `CIRL`.
+- *Responsibility* for a goal being reached or missed: later, with the same types.
+
+### 3.8 Labels before states (decision 10, L6)
+
+The label type Γ stays a parameter that is fixed before the state type.
+
+- Listed goal sets: as today.
+- Trajectory goal sets: the labels are the sequences `List C` of cell labels, and C is fixed
+  before the states at every resolution but the finest. At the finest resolution C is the state
+  type itself. Decision 10 treats this case already: goal types that are canonical in the state
+  space need no exemption, because their labels are not stored in states; the sequences of
+  states are an index type of integration and of the agreement theorem.
+- The rule itself is unchanged: a state type that records an actual goal must not have a label
+  type that is built from it.
+
+### 3.9 What becomes of today's declarations
+
+| Today | After |
+|---|---|
+| `Meaning X` (`reach`, `waypoints`) | unchanged |
+| `GoalSpec Γ X K` (`meaning`, `weight`), one for all humans | `GoalSet Γ X K` (`carrier`, `meaning`, `volume`), one for each human; `weight`, the factor in the sum, is replaced by `volume`, and the metric applies the exponent |
+| `PowerData.goals : S.M → List Γ` and `PowerData.spec` | the field `goalSet : S.M → GoalSet Γ X K` of the record of Section 5 |
+| `PowerData.stateWeight` (Ψ/p₀ on the states, for each human) | goes; it is the volume of the goals with one target in `GoalSet.trajectory W cell p₀`, and Ψ is in the world model |
+| `PowerData.WF.goals_nodup`, `weight_nonneg`, `stateWeight_nonneg` | `GoalSet.WF`; "no label twice" is a property of a list where a list is the datum (`SyncModel.goals`) |
+| `PowerData.Flat.weight_one`, `stateWeight_one` | `GoalSet.Unweighted` |
+| `EventGameForm.LandingBound w` | unchanged in form; w comes from the goal set (Section 3.6) |
+| `GoalPolicy`, `AimPolicy`, `GoalPolicy.aimVia` | Section 4.6 |
+
