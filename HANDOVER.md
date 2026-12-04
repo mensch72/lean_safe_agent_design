@@ -299,12 +299,19 @@ the agents, to a metric and to a preference model; it records the user's rulings
 discount weights in an event game form; discount factors are parameters of metrics only; goal
 integration with a measure that is not a probability; the behaviour primitives π_{−h}(g_h) and π_H
 in place of goal averaging; products only for equal time horizons; no "instance" for a specific
-model), the proposed designs for time and for behaviour, and the passages found. The batch waits for
-the user's answers to four questions, B9 to B12 of `notes/questions.md` (the goal measure; Ψ and p₀;
-whether joint policies may be correlated; who the "non-robot agents" are). It changes the plan, the
-registers, `SafeAgents/Core/Fin.lean` with the files that depend on it, and the trial files of
-`Trial/Power/`; of it only the last item is applied, the wording ruling on "instance", which depends
-on none of the four questions: a specific model is called a model or an example, a set of models a
+model), the proposed designs for time and for behaviour, and the passages found. The four questions
+B9 to B12 of `notes/questions.md` (the goal measure; Ψ and p₀; whether joint policies may be
+correlated; who the "non-robot agents" are) are answered (4 December 2026), and the user added
+rulings 8 to 11 on that day (the types of goals are common to the strand libraries; goal sets,
+relevant humans, beliefs about behaviour and decision procedures are per robot; a metric may read
+a whole hierarchy; models of partial scope must be natively possible, which overtakes the working
+default of question C22). The batch now waits for the user's review of its specification,
+`notes/model-design.md` (Sections 0 to 7 the design, Section 8 the batch file by file and in order,
+Section 9 the open technical choices with recommendations and what is not settled). Nothing of the
+specification is applied: no Lean file and no decision text is changed. The batch changes the plan,
+the registers, `SafeAgents/Core/Fin.lean` with the files that depend on it, and the trial files of
+`Trial/Power/`; of the review's batch only one item is applied, the wording ruling on "instance",
+which depends on none of the four questions: a specific model is called a model or an example, a set of models a
 class of models or a domain (plan Section 4.7), and the planned module `Models/Instances` is
 `Models/Flows`. Part (d) of task 2.1 is closed (commit `520b97e`).
 
