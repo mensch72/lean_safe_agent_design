@@ -126,9 +126,9 @@ count at a state y of M₁ is
   V(y) = 1 + Σ_{y′} K₁(y, y′) · V(y′)  at interior states,   V(e) = V₀(φ(e))  at exits.
 
 It is the count of M₁ with the boundary values V₀ ∘ φ. Checked against an enumeration of the
-sequences described next (120 random pairs of models, ζ = 2, exact arithmetic; script
-`t_family.py` of the mathematics check of Version 2). The boundary values serve because φ is a
-map; for a hand-over with a spread law see Section 7.6.
+sequences described next (120 random pairs of models, ζ = 2, exact arithmetic; the mathematics
+review of Version 2, item A6). The boundary values serve because φ is a map; for a hand-over with
+a spread law see Section 7.6.
 
 - *What it counts.* Sequences that consist of fine targets inside the stretch, the last of
   which is an exit e, followed by a sequence of coarse targets from φ(e) on. The volume of such
@@ -165,9 +165,22 @@ counted twice; (vi) inputs for groups.
 
 ### 3.5 Long-term power
 
-The recursion of long-term power on M₁, with the boundary values L₀ ∘ φ at the exits, where L₀
-is long-term power in M₀. The aggregate power that it sums at a later interior state y′ is that
-of 3.4 at y′.
+The recursion of long-term power on M₁, with boundary values from M₀ at the exits. The
+aggregate power that it sums at a later interior state y′ is that of 3.4 at y′.
+
+**Which boundary values.** Long-term power is L = −log₂ E S^ρ, where S is the discounted sum of
+the terms 2^(−η P) along the path (equation (4) of `model-design.md`, Section 6.6).
+
+- For ρ = 1 the mean E S is linear, and the value L₀ ∘ φ of M₀ at the exits is a sufficient
+  boundary value.
+- For ρ ≠ 1 it is not: E (a + γ S′)^ρ is no function of E S′^ρ. Example with ρ = 2 and
+  a = γ = 1: the tail "S′ = 2 for sure" and the tail "S′ = 0 with the probability 3/4 and 4
+  with the probability 1/4" both have E S′² = 4, and so the same L₀; yet E (1 + S′)² is 9 for
+  the first and 7 for the second (the mathematics review of Version 2, item A6).
+- What the boundary datum must then be: the law of the discounted tail sum S at the coarse
+  state. For a whole number ρ ≥ 1 its moments E S^k for k = 1, …, ρ suffice, because
+  (a + γ S′)^ρ expands into them, and each moment has a linear recursion of its own. For other
+  ρ no finite datum is known to this note. It is open (`model-design.md`, Section 11.2).
 
 ### 3.6 Time
 
@@ -251,13 +264,12 @@ are inputs of its formula and no data of a model (ruling 16).
 
 **Two routes.**
 
-- *A, inputs at the coarse moves.* M₀ is evaluated as it is, except at the moves from x* under
-  a* to a state x′: there the contribution c* is added, and the weight
-  K*(x′) / P₀(x′ | x*, a*) stands in place of the model's own weight. These are the inputs
-  "inside a skipped step" (`model-design.md`, Section 7.2). Of the core this needs a weight
-  and a contribution for each move, and both are there. Its limit: M₀ must give a probability
-  other than 0 to every coarse state at which M₁ can end. Where it does not, the route cannot
-  express the summary.
+- *A, a replacement input at the coarse step.* M₀ is evaluated as it is, except at the step
+  (x*, a*). There the value of the step is c* + Σ_{x′} K*(x′) · (what the metric reads on
+  arrival at x′), with c* and K* in place of the model's own landing law and weights. This is
+  the input "inside a skipped step" (`model-design.md`, Section 7.2). Of the core it needs,
+  per step, a constant that is not scaled by any weight and a finite measure on the landing
+  states. K* may give weight to coarse states to which the landing law of M₀ gives none.
 - *B, one spliced model.* The step (x*, a*) of M₀ is replaced by M₁: under a* the play enters
   M₁ by ε at once, and each exit e is identified with φ(e). The single-level formula is applied
   to this one model. This needs an operation on models (the sum of the two types of states, one
@@ -265,30 +277,39 @@ are inputs of its formula and no data of a model (ruling 16).
   both). It is not designed; Stage 6.
 
 **The check.** The two routes give the same values. The reason is that the recursion is linear
-in its boundary values. Checked with exact rational arithmetic:
+in its boundary values. Checked with exact rational arithmetic on 700 random pairs of models
+(models without cycles, 4 to 6 coarse states, 3 to 5 fine states of which two are exits, a
+random weight and contribution for each move): the routes agree in all 700. In 389 of them M₁
+can end at a coarse state to which M₀ gives the probability 0. The script (`repl_input.py`) is
+in private storage.
 
-- on 300 random pairs of models (models without cycles, 4 to 6 coarse states, 3 to 5 fine
-  states of which two are exits, a random weight and contribution for each move); in 50 of 50
-  further pairs in which M₁ can end at a coarse state to which M₀ gives the probability 0,
-  route A is not applicable (script `refine_pair.py`, in private storage);
-- on 400 more pairs in which every exit belongs to a coarse state to which M₀ gives a
-  probability other than 0: the routes agree in all. In 140 of them an input weight
-  K*(x′) / P₀(x′ | x*, a*) is above 1. And on 400 pairs without that condition: in 266 of them
-  M₁ can end where M₀ gives the probability 0; route A then drops that mass, and it agrees
-  with route B in 35 of the 266 (script `t_family.py` of the mathematics check of Version 2).
+**The factor form of route A**, which Version 2 of this note had: the weight
+K*(x′) / P₀(x′ | x*, a*) on M₀'s own landing law, with the contribution c* beside it.
 
-Two consequences. The input weight is no probability weight: it can exceed 1 where the two
-models disagree, and a statement that needs weights of at most 1 does not apply to it
-(`model-design.md`, Section 7.2). And route A is right only under the condition on the landing
-states; ruling 15 does not grant that condition, so in general route B is the definition and
-route A a way of computing it where the condition holds.
+- It is the replacement exactly if the mass of K* outside the support of P₀ counts for
+  nothing: the sum of K*(x′) times what the metric reads at x′, over the x′ with P₀(x′) = 0,
+  is 0. Of the 389 pairs above it differs from route B in 336 and agrees in 53, which are the
+  pairs with that sum 0. Smallest example: P₀ gives p the probability 1; M₁ ends at p and at
+  q with the weight 1/2 each. Route B gives V(p)/2 + V(q)/2, the factor form V(p)/2.
+  (the mathematics review of Version 2, item C3, with its own scripts: 312 of 356 differ, 44 agree.)
+- Its weight is no probability weight: it exceeds 1 wherever K*(x′) > P₀(x′). Example:
+  P₀ = {p: 1/4, q: 3/4} and M₁ ends at p for sure: the weights are 4 and 0. The step is still
+  a sub-probability, since Σ P₀ · w = Σ K* ≤ 1 (the same review, item C4: 283 of 600 pairs).
+- The contribution c* must not be multiplied by the weight. Example: the goal is attained
+  inside the step for sure, c* = 1 and K* = 0; the value of the step is 1 (the same review,
+  item C2).
+
+Ruling 15 lets M₀ and M₁ disagree, so the support condition is not granted. The replacement is
+therefore the general shape of the input, and the factor form a way of computing it where the
+condition holds.
 
 **The consistent case.** Suppose that the landing law of M₀ at (x*, a*) is the image under φ of
 the law of the exits of M₁ from ε, that the duration law of each move to x′ has the discount of
-the fine duration given the landing at x′, and that the quantity collects nothing inside the
-step and does not stop there (a capability for a goal of M₀, Section 3.1). Then c* = 0 and
-K*(x′) / P₀(x′ | x*, a*) is the model's own weight: the inputs of route A change nothing.
-Checked on 296 random pairs, exact (script `t_consistent.py` of the same check).
+the fine duration given the landing at x′, and that the quantity collects nothing inside the step
+and does not stop there (a capability for a goal of M₀, Section 3.1). Then c* = 0 and K*(x′) is
+P₀(x′ | x*, a*) times the model's own weight: the input of route A is the model's own step and
+changes nothing. Checked on 296 random pairs, exact (the mathematics review of Version 2, item
+C5).
 
 **Not covered.** Quantities that are not linear in the capability (a count with ζ ≠ 1): how the
 waypoints of M₁ count for a sequence goal of M₀ is not examined; Section 7.6 has one statement
@@ -460,7 +481,7 @@ datum of M₁ is what it becomes when the interior states are eliminated and p i
 | Datum | Consistent means | Lean statement |
 |---|---|---|
 | Landing laws | under corresponding behaviour, the law of the coarse landing state is the image under φ of the law of the exit of M₁ entered by ε: P₀(x′) = Σ_y ε(y) · P₁(the play from y ends in φ⁻¹(x′)) | none |
-| Durations | the law of the waiting time of the coarse move to x′ has, at every rate and with the factors of the two models tied, the weight of the summary: the mixture over the fine paths that end in φ⁻¹(x′) of the sequence of their waits (`model-design.md`, Section 2.10) | `SameDiscount`, for equal time units |
+| Durations | the law of the waiting time of the coarse move to x′ has, at every rate and with the factors of the two models tied, the weight of the summary: the mixture over the fine paths that end in φ⁻¹(x′) of the sequence of their waits (`model-design.md`, Section 2.10) | `SameDiscount` for equal time units; `SameDiscountTied` and `SameDiscountReal` for two units (Section 2.8) |
 | The weight on the states | Ψ₀ on the common part is the image of Ψ₁ under p | `MergedAlong` |
 | Goal sets | the coarse goals are merged from the fine ones along a map of labels: the carriers correspond and the volumes add up; and the target of a merged goal, pulled back along p, is the union of the targets of its parts | `GoalSet.IsMerge` for carriers and volumes; none for the targets |
 | Relevant humans | at corresponding states the two lists carry the same labels, for the humans inside both parts; the members of a group player of M₀ are the relevant humans of M₁ that it stands for | none |
