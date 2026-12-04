@@ -917,3 +917,34 @@ the behaviour primitives and on where time lives.
 5. The word "instance": `Models/Instances` gets a name for what it holds (flows; diffusions later),
    and the prose says "model", "class of models" or "example" (Section 6.5). Done first (3 December
    2026; Section 6.5), since it depends on none of the questions.
+
+## 9. Corrections to this note from Version 2 of the specification (4 December 2026)
+
+Version 2 of `notes/model-design.md` was written after rulings 12 to 22 and after three
+independent checks of Version 1. Where it differs from Sections 3 to 8 of this note, Version 2
+holds, subject to the user's review. The differences:
+
+1. **Arguments of an evaluation that the sorting of Section 3 lacks.** (i) The inputs at a
+   model's blind spots (ruling 16). (ii) The robot's belief about the present state. (iii) The
+   rule by which ambiguity is resolved. Items (ii) and (iii) are a reading of Version 2; the
+   question was put to the user on 4 December 2026 and is not yet answered.
+2. **The time unit is a datum of the world model** (ruling 20): each model states its unit in
+   real time. Section 4 does not have it.
+3. **"Who is an AI player" becomes "which movers are the modeller's own"** (ruling 17). The row
+   of Section 3 that begins with these words is read so.
+4. **"Weight at most 1" is a hypothesis of statements, not a law of a world model.** Where
+   Section 4 speaks of discount weights that are at most 1, this is a condition under which a
+   statement holds (for the cut clock: the fit of the survival factor to the rate and the
+   length), and no world model is excluded for failing it.
+5. **Ruling 12 in the first domain.** A joint policy that reads the tuple of the information
+   states can correlate the humans' actions of one round only if each mover's information state
+   records that mover's own sub-move of the round. Without this, the literal ruling admits only
+   products. Version 2 adds the own sub-move to the owner's information state.
+6. **The input at a skipped step** (ruling 16) is a pair per move of the coarse model: a weight
+   and a contribution. It is exact only where the coarse model gives positive probability to
+   every landing state that the finer model can reach.
+7. **The paper's policy for a whole profile of goals.** Version 1 said that it "is admitted as
+   it stands". This is withdrawn (ruling 22): it is not a datum.
+8. **Section numbers.** References in this note to the batch plan of the specification and to
+   its section on models of partial scope meant Version 1's Sections 8 and 6.4. In Version 2
+   these are Sections 10 and 9.
