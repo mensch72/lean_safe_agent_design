@@ -3,7 +3,7 @@
 Status: a specification for the user's review (plan Section 8.7, rule 35: specification before
 code). Nothing in it is applied: no Lean file, no decision text of `plan.md` and no entry of
 `DECISIONS.md` is changed by this note. It makes exact what `what-belongs-where.md` records: the
-user's rulings 1 to 10 of that note, the accepted design for time, and the answers to its four
+user's rulings 1 to 11 of that note, the accepted design for time, and the answers to its four
 questions (B9 to B12 of `questions.md`). The batch that applies it is listed in Section 8 and
 starts only after the review.
 
@@ -20,7 +20,7 @@ How to read it.
 - Notation: K the scalars; S a signature (`GameSig`); X the states; G an event game form; x a
   state; (e, y) a draw, that is an event type and a pre-event state; a an action.
 
-## 0. Whose model: who holds what (rulings 9 and 10)
+## 0. Whose model: who holds what (rulings 9 to 11)
 
 - **Each robot has its own models.** A robot has its own hierarchy of world models and, with it,
   its own goal sets for the humans, its own set of relevant humans and its own belief about
@@ -45,6 +45,10 @@ How to read it.
   and may combine several metrics. Decision rules are plug-ins already (plan Section 5.1, design
   principle 8). The review's reading, to be corrected if wrong: the metrics that a robot uses,
   and hence their parameters (the exponents, ω, γ), are per robot as well (Section 9.2).
+- **No model is assumed to be total** (ruling 11). A robot's models may be of partial scope and
+  overlap only in parts of reality; a robot has typically an almost global, coarse model and
+  finer, narrower ones, which are updated. No hierarchy is designed in this note. Section 6.4
+  checks that the single-level design permits one.
 - **Consequence for the types.** No type below presupposes one record per world. A record of
   Section 5 is a value over a signature and a state type, and any number of such records can
   stand beside one game form. The single-level trial and the first domain have one robot and
@@ -1026,7 +1030,8 @@ Named properties, which are not laws:
   case, and not as the definition of a metric.
 - Nothing in the types below precludes a metric on a hierarchy: such a metric is a function on
   another type, a hierarchy with its records, which does not exist yet. None is designed here.
-  Hierarchies are provisional under decision 14 and belong to Stage 6.
+  Hierarchies are provisional under decision 14 and belong to Stage 6. Section 6.4 checks the
+  single-level design against what ruling 11 asks of a hierarchy.
 - **Whose metric.** A robot's policy comes from that robot's own decision procedure, which may
   combine several metrics (ruling 10; design principle 8: decision rules are plug-ins). The
   review's reading, to be corrected if wrong: the metrics that a robot uses, and hence their
@@ -1045,19 +1050,24 @@ Named properties, which are not laws:
    for a capability of h for g, and `H.joint` for the path law;
 4. for a metric that aggregates over humans, the list of the humans counted, read from
    `H.relevant` at the state of evaluation and then held fixed (Section 5.3);
-5. the human, the goal, the state or the history.
+5. the human, the goal, the state or the history;
+6. the boundary values: the value of each linear quantity at the terminal states of the model,
+   the core's argument `cont`. Where the world ends they follow from the metric's rule. At an
+   exit of a model of partial scope they come from outside the model (ruling 11; Section 6.4,
+   point (b)). Until ruling 11 this note had them among the parameters.
 
 *Parameters* of the metric itself:
 
-6. the weight function δ, or the discount rate ω and the factor γ per time unit from which the
+7. the weight function δ, or the discount rate ω and the factor γ per time unit from which the
    standard one is made (Section 1.5); long-term power may have its own (ω_r, γ_r);
-7. the exponents ζ, ξ, η, ρ;
-8. the values at terminal states.
+8. the exponents ζ, ξ, η, ρ.
 
 An abstract object (decision 16) is a metric whose parameters are fixed: it is a function of the
 arguments only. This is as today, where the header of `Trial/Power/Objects.lean` says that an
 object takes no rate. An axiom that compares values of a parameter is a statement about a family
-of objects indexed by that parameter.
+of objects indexed by that parameter. The twelve objects of Section 6.3 are, in addition, the
+objects of models without exits: they take no boundary values, and the axioms fix the values at
+terminal states (Section 6.4, point (b)).
 
 ### 6.3 The twelve abstract objects
 
@@ -1098,6 +1108,130 @@ On event game forms. `G` stands for `EventGameForm S X K` (today `EventGameForm 
   stay two objects, because they are characterised by different axioms (decision 15).
 - These twelve are the objects of the single-level case. An object on a hierarchy would be a
   structure of the same kind over another model type.
+
+### 6.4 Models of partial scope (ruling 11): what the single-level design must permit
+
+Ruling 11: several models that overlap only in parts of reality must be natively possible. A
+robot has an almost global but coarse model and, beside it, finer models of narrower scope,
+which are updated frequently. No hierarchy is designed here. This section checks four points
+at which the single-level design could stand in the way. Three words: a model of *partial
+scope* describes a part of reality; an *exit* is a state of it at which its description ends
+although reality goes on; a *boundary value* is the value of a quantity at an exit.
+
+**(a) Exits.**
+
+- *Today.* The game form has one notion, `EventGameForm.isTerminal` (`Core/Fin.lean`): no draw
+  is listed at the state. The type gives it no further meaning. The plan's glossary reads it in
+  the way that the ruling needs: a continuation value "stands for the value of the part of the
+  world that the model leaves out" (plan Section 4.2, "Continuation value").
+- The simplest case is proved in the core. `truncation` (`Core/Linear.lean`): when a model is
+  cut at a set of states that the kernel never leaves, and the values of the uncut model are
+  used as boundary values there, the cut model has the same solution.
+- A model cannot leave its scope silently. The law `WF.pre_mass` asks for the mass 1 at every
+  state that is not terminal. So "the description ends" is always a draw into a state without
+  draws, and never missing mass.
+- *Specified types.* Nothing in Sections 1 to 5 reads a terminal state. `hold` and `UnitWeight`
+  speak of charged draws; Ψ, the goal sets and the record are functions on the states of their
+  own model.
+- *Verdict.* The type does not distinguish "the world ends here" from "this model's description
+  ends here", and it does not conflate them either: what a terminal state stands for is
+  entirely the boundary value that a formula is given there (point (b)). A marker of the exits
+  can be added later without changing `EventGameForm`: as the domain of a map that sends exits
+  to states of another model (Stage 6), or as a field of the companion record `WorldModel`
+  (Section 2.4). None is added now (Section 9.1, item 14).
+- Three places do give terminal states the meaning "the end", and each must say so.
+  1. The first domain. Its axioms fix the values at terminal states, as the paper does. Its
+     models are models without exits.
+  2. The sentence on the terminal hazard (Section 1.5). It needs the boundary value 0 at the
+     state to which the hazard leads, and nothing about the other terminal states.
+     **[one route]**
+  3. The named property `WaypointBeforeEnd` ("no event is cut in the middle"). A model of
+     partial scope may lack it. It stays a named property and is not a law.
+
+**(b) Boundary values.**
+
+- *Today, in the core,* they are an argument already. `Staged.linear`, `linConst` and
+  `linValue` take `cont : X → V`, with values in any module V; the comment of `linValue` says
+  that it "is an argument of every linear metric and is read at terminal states only". So do
+  `gacBelow`, `gac`, `gacStaged`, `gacTable`, `gacMinOver`, `gacMaxOver`, `gacChoiceTable`,
+  `seqConst`, `seqCap` and `capability` (`Metrics/Goals.lean`), with `cont : X → K`. The batch
+  keeps this argument in every one of them.
+- *Today, in the trial,* the twelve abstract objects take no boundary values. The one formula
+  of the trial, `nextWaypointAt`, passes 0: it is a kernel, and mass that reaches a terminal
+  state inside an event is lost.
+- **The sorting is corrected.** The review note had "the values at terminal states" as a
+  parameter of a metric, and Section 6.2 of this note followed it. They are an argument of
+  every single-level formula (Section 6.2, item 6, as it stands now). Who supplies them:
+  1. where the world ends, the metric's rule (for a capability 0: nothing is attained
+     afterwards);
+  2. at an exit, a metric on a hierarchy, from another model of the same robot;
+  3. where nothing is known beyond an exit, the two ends of the quantity's range (0 and 1 for
+     a capability), which give a bracket by `linSolve_mono`. The core's event cut is of this
+     kind (`cutSolve`, `cutSolve_abs_error_range`).
+- A boundary value belongs to one linear quantity. For the capability of h for g it depends on
+  h and g. A formula for IP, PP or the count therefore takes a family, one function on the
+  states for each human and goal, and LP takes one more for its own recursion. At an exit this
+  presupposes that a goal of this model corresponds to a goal of the other one (point (d)).
+- **One argument is too narrow today.** **[one route]** `seqCap` solves on the pairs of a
+  state and the number of cells passed, and `seqConst` reads `cont` at the state only. At an
+  exit, the value of the rest of a sequence depends on how many cells are passed. Recommended:
+  `seqConst` and `seqCap` take `cont : X → ℕ → K`, the boundary value at a terminal state x
+  when j cells are passed; `capability` takes the same and reads it at 0 for a reach goal. A
+  caller of today passes a function that ignores j. These declarations change in the batch in
+  any case (Section 9.1, items 6 and 15).
+- **The twelve abstract objects stay as in Section 6.3** (recommended). They are the objects of
+  models without exits: the boundary values are fixed by the axioms. An object for models with
+  exits takes the family of boundary values as a further argument. It is introduced with the
+  hierarchy, with the statement that at the boundary values of the metric's rule it is the
+  object of Section 6.3. The alternative, the further argument in the twelve objects now, is
+  Section 9.1, item 16.
+- Not examined: refinement beneath a single pair of a state and an action replaces the coarse
+  transition of that pair, and not a value at a terminal state. Whether the three arguments of
+  `Staged.linear` (the contribution `cm` and the weight `κ` of a move, and `cont`) suffice for
+  a formula on a hierarchy is a question for Stage 6 (Section 9.3).
+
+**(c) Models as values.**
+
+- Ruling 9 puts a robot's models into the robot's state, and by ruling 11 they are updated
+  along a trajectory. Models of different scope have different types of states and may have
+  different signatures. So what a state holds cannot be a model of one fixed type.
+- The plan has the device, provisionally (decision 14). Each AI player has its own hierarchical
+  model, "stored in its state as a model code with a meaning map" (plan Section 5.10, "The AI
+  players' own models"). Extension point A (plan Section 5.11) adds: "Codes avoid moving the
+  state type into a higher universe in Lean". Task 2.6 tries a code with a meaning map into
+  finite models, and the representation of codes freezes at Stage 5.
+- *Consequence for the specified types.* `EventGameForm S X K`, `WorldModel S X K`,
+  `GoalSet Γ X K` and `HumanModel S Γ X K` have the signature, the labels and the states as
+  parameters (L2). A meaning map on codes must then give, for each code, a signature, a type of
+  states (with the enumeration and the decidable equality that the checkers ask for), a type of
+  labels, and the model over them. This is a dependent function on codes, or a map into a
+  bundle `Σ S X Γ, …`, whose type lies one universe up. **[one route]** The codes, and with
+  them the states that hold codes, stay in `Type`; the meaning map is not stored in any state.
+- *Verdict.* The parameters of L2 do not stand in the way: a bundle is built over them, outside
+  the core. A hierarchy that is a value is a finite structure of codes with a meaning, and not
+  a family of types that is fixed at the level of types. A map between two models of one
+  hierarchy, such as a map of exits, has a type that depends on the two codes. None of this is
+  designed here.
+
+**(d) Per model or per robot.**
+
+- *Reading.* A robot holds several world models, each with its own states (rulings 9 and 11).
+  The meaning of a goal, the relevant humans and the joint policies are functions on the states
+  of one model. So the robot holds, for each of its models, goal sets with their volumes and a
+  belief about behaviour over that model: one record of Section 5 for each model, related to
+  the others or not. Ψ is per world model as well (Section 2).
+- The types say this already: `HumanModel S Γ X K` is over one signature and one type of
+  states, "beside one of the modeller's world models" (Section 5.1).
+- What the types leave free: the type Γ of labels is fixed before the states (decision 10), so
+  two models of one robot may use the same labels, with a meaning in each. Whether they do, how
+  the volumes of a goal in two models are related when one covers only a part of the other (the
+  merge of Section 3.5 is stated along a total map of states), and how the conditioned policies
+  of two models are related, is open (Section 9.3).
+
+**What had to change in the single-level types.** (a) Nothing. (b) Section 6.2: boundary values
+are an argument and not a parameter; one argument type in `seqConst`, `seqCap` and `capability`
+(recommended); nothing in the core's linear machinery, and nothing in the twelve objects.
+(c) Nothing. (d) Nothing.
 
 ## 7. The first domain and the operations again
 
@@ -1227,7 +1361,9 @@ Stage 0.
 | Decision 10, goal types | wording: a utility function is one kind of goal; trajectory goals form a goal set with labels `List C` | ruling 8; answer 2 | Sections 3.7, 3.8 |
 | Decision 11, horizons | the sentence on the hazard is restated for a weight function | ruling 1 | Section 1.5 |
 | Decision 13, policy model of the AI players | no change of substance; the behaviour of the non-robot players is read from the modeller's record | ruling 9 | Sections 4.3, 6.2 |
-| Decision 14 (provisional) | rulings 9 and 10 are recorded with it: goal sets, relevant humans, beliefs about behaviour and decision procedures are per robot; a metric may read a hierarchy | rulings 9, 10 | Sections 0, 6.1, 9.4 |
+| Decision 14 (provisional) | rulings 9 to 11 are recorded with it: goal sets, relevant humans, beliefs about behaviour and decision procedures are per robot; a metric may read a hierarchy; models of partial scope must be natively possible | rulings 9, 10, 11 | Sections 0, 6.1, 6.4 |
+| Question C22, the working default | "(b) until Stage 6" (flat models with ambiguity moves and a refinement relation) is overtaken: local refinement beneath a part of a coarser model must be native, that is alternative (a) or something more general that also admits two models neither of which contains the other. Items 1 to 3 of plan Section 5.9 (global levels, total state maps) are marked as not meeting the ruling; they are designed anew at Stage 6 (task 6.1) with this requirement and are not rewritten in the batch | ruling 11 | Sections 6.4, 9.4 |
+| The glossary entry "Continuation value" and the sentences that terminal states "carry" such values | reworded: the values at terminal states are an argument of a formula; the glossary's meaning ("the part of the world that the model leaves out") is kept | ruling 11 | Section 6.4, point (b) |
 | Decision 16, domains | wording: a domain is a set of pairs of an event game form and a modeller's model of the humans; a model of the first domain carries durations | ruling 2; Section 1.6 | Section 5.5 |
 | Design principle 1 | "a correlated joint choice needs a chance sub-move" is replaced: a joint policy may be correlated in a coarse model | answer 3 | Section 4.4 |
 | Design principle 3 | "of the pre-event kernels only R⁰ and the weights are stored" is replaced: the laws of the waiting times are stored, and discounting enters through the metric's weight function | rulings 1, 7 | Section 1.5 |
@@ -1245,9 +1381,9 @@ not immediate are written in `Trial/` first (rule 37).
 
 | Step | Files | What |
 |---|---|---|
-| 1. Plan and registers (one commit, rule 40) | `plan.md`: Sections 4.2, 4.4, 4.5, 4.7, 5.1 to 5.6, 5.9, 5.10, the decisions of Section 8.1, tasks 1.2, 2.1, 2.2, 2.4, 3.1, 3.2, 3.5, 7.2, 7.4, requirements R9 and R11, Section 7.3, Appendix A, a new entry "What changed"; `DECISIONS.md` (L2, L4, L6, L7, L11, core-design questions 6 to 8); `NAMES.md`; `notes/questions.md` (C1, C22, C25, E12) | the texts follow Sections 0 to 7 of this note |
+| 1. Plan and registers (one commit, rule 40) | `plan.md`: Sections 4.2, 4.4, 4.5, 4.7, 5.1 to 5.6, 5.9, 5.10, the decisions of Section 8.1, tasks 1.2, 2.1, 2.2, 2.4, 3.1, 3.2, 3.5, 7.2, 7.4, requirements R9 and R11, Section 7.3, Appendix A, a new entry "What changed"; `DECISIONS.md` (L2, L4, L6, L7, L11, core-design questions 6 to 8); `NAMES.md`; `notes/questions.md` (C1, C25, E12). For ruling 11, the seven places that refer to question C22 (plan Section 5.8, macro view; Section 5.9, closing paragraph, with a mark at its items 1 to 3; decision 14; tasks 2.15 and 6.1; requirement R2; question 8 of Section 10), and the registers `notes/questions.md` (C22), `notes/discrepancies.md` (HX-1) and `notes/materials.md` | the texts follow Sections 0 to 7 of this note |
 | 2. Time (one commit) | new `SafeAgents/Core/Wait.lean`, imported in `SafeAgents.lean`; `Core/Fin.lean`; `Metrics/Goals.lean`; `Bridges/Mathlib.lean`; `Examples/Toy.lean`; `Trial/CoreSketch/Views.lean`; `Trial/GameTheoryBridge.lean`; `Trial/Power/*.lean`, changed only as far as needed to compile | `WaitPiece`, `WaitLaw`, the operations, the laws with their checker, change of scalars, `weightOf`; the field `hold`; δ in place of the rate (Section 1.7); `toGame` and `syncProd` with `hold`; all proofs of the main library kept |
-| 3. Policies (one commit) | the same files | `StatePolicy`, `lift`, its laws, `closeWith`; the machinery on state policies (Section 4.3); the trial files changed only as far as needed to compile (`lift` at their profiles) |
+| 3. Policies (one commit) | the same files | `StatePolicy`, `lift`, its laws, `closeWith`; the machinery on state policies (Section 4.3); the trial files changed only as far as needed to compile (`lift` at their profiles); if adopted, the two changes of `seqCap` and `capability` (Section 9.1, items 6 and 15) |
 | 4. Weights of the metric | new `Trial/Models/Discount.lean` | `WaitPiece.discount`, `WaitLaw.discount`, `length`, the mean, and the statements of Section 1.5; promoted to `SafeAgents/Metrics/` once proved |
 | 5. World model and goal sets | new `Trial/Models/World.lean`, `Trial/Models/Goals.lean` | `WorldModel`; `GoalSet` with its two subtypes, `HasIntegral`, `IsMerge`, `CapBelowVolume`, and the statements of Sections 2.3 and 3.4 to 3.6; nothing existing changes |
 | 6. The record | new `Trial/Models/Humans.lean` | `HumanModel`, its laws and named properties; the toy record; nothing existing changes |
@@ -1264,6 +1400,9 @@ all 141 declarations lose the parameter `Rate`, 27 of them name a rate and 49 ta
 ### 8.3 What the batch does not contain
 
 - No metric on a hierarchy, and no storage of records in a robot's state (Stages 5 and 6).
+- No hierarchy of models of partial scope: no exits as a datum, no map of exits, no relation
+  between the models of one robot (ruling 11; Stage 6). The batch records the requirement and
+  keeps the boundary values an argument (Section 6.4).
 - No meanings for prevention goals and no type for goals of the utility-function kind (tasks 2.2
   and 2.4).
 - No denotation of a law of a waiting time as a measure on times, and so no statement that the
@@ -1313,14 +1452,31 @@ all 141 declarations lose the parameter `Rate`, 27 of them name a rate and 49 ta
     dropped in favour of `IPObject` on trajectory goal sets (Section 6.3).
 13. **`FinDist.uniformOn`**: no longer used once the averaging measure is gone; keep it in the
     trial as a utility, or remove it.
+14. **A marker for exits** (Section 6.4, point (a)): none now (recommended), because the map of
+    exits of a hierarchy will mark them and nothing in Stage 2 would read a marker; or a field
+    `exit : X → Bool` of `WorldModel` now, with the law that an exit is terminal.
+15. **The boundary values of a sequence goal** (Section 6.4, point (b)): `cont : X → ℕ → K` in
+    `seqConst`, `seqCap` and `capability` (recommended, since these declarations change in the
+    batch in any case); or `X → K` as today, until Stage 6.
+16. **Boundary values and the abstract objects** (Section 6.4, point (b)): the twelve objects
+    stay objects of models without exits (recommended; the first domain is the paper's setting,
+    and the type of the family of boundary values depends on how the goals of two models
+    correspond, which is open); or each object takes a family of boundary values now, and all
+    35 axioms carry it.
 
 ### 9.2 Readings, to be corrected if wrong
 
 - **Ruling 10.** Each robot has its own decision procedure, which may combine several metrics.
   The review's reading: the metrics that a robot uses, and hence their parameters (the exponents
-  ζ, ξ, η, ρ; ω and γ; the values at terminal states), are per robot too. The analyst may then
+  ζ, ξ, η, ρ; ω and γ), are per robot too. The analyst may then
   evaluate a robot's metric with that robot's parameters, or a metric of the analyst's own. In
   the types nothing depends on this reading: parameters are fixed with an object (Section 6.2).
+- **Ruling 11.** The review's reading is recorded with the ruling (`what-belongs-where.md`,
+  Section 1): no model is assumed to be total; two models neither of which contains the other
+  are covered; a robot's hierarchy is a value in its state, not a fixed index of types. And
+  from Section 6.4, point (d): "per robot" (ruling 9) means one goal set for each human, one
+  list of relevant humans and one belief about behaviour *for each model that the robot
+  holds*.
 - **The first domain has no volumes** (Section 7.1): it is read as the paper's setting, with the
   volume 1 for every goal. Axioms that vary volumes would need a wider domain.
 - **Per-human goal sets with their own meaning maps** (Section 3.9): today one `GoalSpec` gives a
@@ -1342,7 +1498,14 @@ all 141 declarations lose the parameter `Rate`, 27 of them name a rate and 49 ta
    point at which "specialised later where necessary" will be needed first, should models
    without common steps be combined.
 4. **Metrics on a hierarchy** are not designed (Section 6.1), nor is the storage of a robot's
-   records in its state (Section 5.5).
+   records in its state (Section 5.5), nor the hierarchy of models of partial scope that ruling
+   11 asks for (Section 6.4). Within the last, two points are open that touch this note:
+   - how the goal sets of different models of one robot relate: whether a label has a meaning
+     in each model, how the volumes of a goal in two models are related when one covers only a
+     part of the other, and how the conditioned policies, Ψ and the relevant humans are
+     related;
+   - whether the arguments of `Staged.linear` suffice for a formula that refines a single pair
+     of a state and an action by a finer model (Section 6.4, point (b)).
 5. **"Who is alive at a state"** has no datum of its own. It shows only in `relevant`, which is
    the modeller's and not the world's. No model of the trial has births.
 6. **The recursion of LP** relates values for one fixed list of counted humans. A metric that
@@ -1352,16 +1515,16 @@ all 141 declarations lose the parameter `Rate`, 27 of them name a rate and 49 ta
 8. **Whether each `cond h g` must be defined for humans who are not relevant.** The fields are
    total functions, and the laws speak of the relevant humans only, as today (plan L7).
 
-### 9.4 An observation on the user's example of two levels
+### 9.4 Hierarchies: the direction is settled by ruling 11
 
 The example of ruling 10 has a long-term level of wide scope and a short-term level "restricted
-to what can happen until the next high-level state change". The short-term level is then a local
-refinement beneath one coarse step. Plan Section 5.9 says of its own hierarchy, "global levels,
-total state maps, one option per coarse action", that it "does not express the nested-model
-drafts (local sub-models beneath single state–action pairs, a set of implementations per coarse
-action, containment between levels)"; this is the open question C22 (register HX-1), with the
-working default (b) until Stage 6. The user's example is evidence for that question. It is
-recorded here as an observation, and nothing is designed for it.
+to what can happen until the next high-level state change": a local refinement beneath one
+coarse step. Plan Section 5.9 says of its own hierarchy ("global levels, total state maps, one
+option per coarse action") that it does not express local sub-models; this was the open
+question C22 (register HX-1), with a working default against local refinement. Ruling 11 settles
+the direction: models of partial scope that overlap only in parts of reality must be natively
+possible. The default is overtaken (Section 8.1), the hierarchy is designed at Stage 6 with
+this requirement, and Section 6.4 checks that the single-level design of this note permits it.
 
 ### 9.5 Statements derived but not checked by a second route
 
@@ -1377,6 +1540,10 @@ All are marked **[one route]** where they stand:
   proportionality (Section 3.5);
 - the landing bound implies Assumption A for every sequence (Section 3.6);
 - the chain rule for the conditional laws of a joint policy (Section 4.3);
-- volumes multiply under the product of models (Section 7.3).
+- volumes multiply under the product of models (Section 7.3);
+- the sentence on the terminal hazard needs the boundary value 0 only at the state to which
+  the hazard leads; the boundary value of a sequence goal at an exit depends on the number of
+  cells passed; a meaning map into models of different types lies one universe up while the
+  codes stay in `Type` (Section 6.4).
 
 No Lean code of this note has been compiled.
