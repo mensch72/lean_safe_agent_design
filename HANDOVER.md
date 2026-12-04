@@ -355,9 +355,9 @@ The agents' prompts and paths refer to `/home/user/stage0/`, hence the link.
 
 **Addition of 4 December 2026, later: Version 2 of the specification.** `notes/model-design.md` is
 now Version 2 and replaces what Section 5 above says about its layout: Sections 0 to 9 are the
-design, Section 10 the batch, Section 11 the open technical choices and four questions that only
+design, Section 10 the batch, Section 11 the open technical choices and three questions that only
 the user can answer, Section 12 the list of what changed, finding by finding. It follows rulings 1
-to 21 of `notes/what-belongs-where.md` and the three independent checks of Version 1 (mathematics,
+to 22 of `notes/what-belongs-where.md` and the three independent checks of Version 1 (mathematics,
 Lean, conformance; saved in private storage, `reviews/2026-12-04-model-design/`). Every Lean
 snippet of Version 2 compiles in the scratch files `lean-scratch-v2/` of that folder, which build
 on the Lean reviewer's port in `lean-scratch/` (compile with `lc.sh` there; nothing of it is in

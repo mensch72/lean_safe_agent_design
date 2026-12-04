@@ -3,7 +3,7 @@
 Status: a specification for the user's review (plan Section 8.7, rule 35: specification before
 code). Nothing in it is applied: no Lean file, no decision text of `plan.md` and no entry of
 `DECISIONS.md` is changed by this note. Version 2 replaces Version 1 (commit `d7766eb`). It
-follows rulings 1 to 21 of `what-belongs-where.md` and answers every finding of the three
+follows rulings 1 to 22 of `what-belongs-where.md` and answers every finding of the three
 independent checks of Version 1 (its mathematics, its Lean, its conformance with the rulings and
 the sources); Section 12 lists them one by one. The batch that applies the specification is
 described in Section 10 and is not started (ruling 14).
@@ -29,6 +29,10 @@ How to read it.
   world model; x a state; (e, y) a draw, that is an event type and a pre-event state; a an
   action; m = (x; e, y, a, x′) a move; ω the discount rate of a metric, per unit of real time;
   u the time unit of a model, in real time.
+- The two believed behaviours (ruling 22). **π_H(g_h)** is the believed joint behaviour of the
+  other players given the goal g_h of the human h; in the record it is the field `cond`
+  (Section 6.1). **π⁰_H** is the believed joint behaviour that is not conditioned on any goal;
+  it is the field `joint`. π_r is the modeller's own policy, the argument of the metrics.
 
 ## 0. Who holds what (rulings 9, 10, 13, 17)
 
@@ -41,11 +45,11 @@ How to read it.
   (Section 4) with a record of the other players (Section 6); links between its models
   (Section 9); the inputs at the blind spots of its models, held next to the metric that it uses
   (Section 7); and its belief about the present state (Section 7).
-- **Whose behaviour is open** (ruling 17). In a modeller's model only the policy of the
-  modeller's own movers is open: it is the argument of the metrics. The behaviour of every other
-  player, human or robot, is believed and stands in the record. For the analyst the own movers
-  are those whose policies the analyst varies (decision 13); in the first domain this is the one
-  robot.
+- **Whose behaviour is open** (ruling 17). In a modeller's model only the policy of the modeller's
+  own movers is open: it is the argument of the metrics, π_r. The behaviour of every other player,
+  human or robot, is believed and stands in the record, as π_H(g_h) and π⁰_H. For the analyst the
+  own movers are those whose policies the analyst varies (decision 13); in the first domain this is
+  the one robot.
 - **Who is a human** may depend on the state, and a robot may be unsure of it. The relevant
   humans are therefore a function of the state (Section 6), and the uncertainty is part of the
   robot's belief about the present state (Section 7.3).
@@ -74,7 +78,7 @@ chance, which small events it skips).
 | Movers, states, event types, menus, information maps, the law of the next draw, the landing kernel, the waypoint flag, the rank | world model | 2.5 |
 | The law of the duration of every move; the time unit in real time | world model | 2 |
 | The importance measure Ψ | world model | 4 |
-| Which movers are the modeller's own; the relevant humans; for each human a family of goals (meaning, aims, and for goal sets their volume; cells and p₀ of a trajectory goal set); the believed behaviour of the other players (one joint policy for each aim of each human, and one that is not conditioned) | the modeller's record of the other players | 5, 6 |
+| Which movers are the modeller's own; the relevant humans; for each human a family of goals (meaning, aims, and for goal sets their volume; cells and p₀ of a trajectory goal set); the believed behaviour of the other players: π_H(g_h), one joint policy for each aim of each human, and π⁰_H, one that is not conditioned | the modeller's record of the other players | 5, 6 |
 | The modeller's own policy; the resolution of ambiguity; the belief about the present state; the inputs at blind spots; the list of the humans counted | arguments of an evaluation | 7 |
 | ω; the exponents ζ, ξ, η, ρ; scale constants; in a generic field the factor γ per time unit of each model | parameters of a metric | 2.7 |
 | β_r; the tie rule | parameters of a decision rule | none |
@@ -523,11 +527,11 @@ declarations with a rate, not 27, and five of them change in substance (`EventGa
 
 ### 3.1 The mathematics
 
-The modeller believes, for each aim of each human (Section 5.3) and once without any condition,
-one **joint policy of the other players**, that is of all players except the modeller's own
-movers. At an event it is one law of the joint action of those who select there, given the tuple
-of their information states, "the product of all the information states" (ruling 12). It reads
-nothing else of the state.
+The modeller believes, for each aim of each human (Section 5.3) and once without any condition, one
+**joint policy of the other players**, that is of all players except the modeller's own movers:
+π_H(g_h) and π⁰_H (ruling 22). At an event it is one law of the joint action of those who select
+there, given the tuple of their information states, "the product of all the information states"
+(ruling 12). It reads nothing else of the state.
 
 There is no difficulty in this. In a discrete model an action stands for a partial strategy on
 the finer level; at the discrete time point the players select such actions, and what they learn
@@ -683,12 +687,12 @@ theorem EventGameForm.closeWith_legal {S : GameSig} {X K : Type} [Semiring K] [P
     (G.closeWith own π τ).Legal G
 ```
 
-**[proved in scratch]** `own` says which movers are the modeller's own (ruling 17); it replaces
-the flag "is an AI player" of Version 1 and of today's `PowerData`. The players that are not
-the modeller's own follow the believed joint policy τ, which reads the tuple of *their*
-information states. The modeller's own movers follow the profile π, the argument of the metric
-(decision 13). The profile also covers chance, which has a single action, and the ambiguity
-agent, whose part of π is a resolution of ambiguity (Section 7.4).
+**[proved in scratch]** `own` says which movers are the modeller's own (ruling 17); it replaces the
+flag "is an AI player" of Version 1 and of today's `PowerData`. The players that are not the
+modeller's own follow the believed joint policy τ, which is π_H(g_h) or π⁰_H and reads the tuple of
+*their* information states. The modeller's own movers follow the profile π, the argument of the
+metric (decision 13; π_r in the equations). The profile also covers chance, which has a single
+action, and the ambiguity agent, whose part of π is a resolution of ambiguity (Section 7.4).
 
 ### 3.5 Named properties
 
@@ -869,8 +873,9 @@ def GoalSet.Unweighted [One K] (𝒢 : GoalSet Γ A X K) : Prop :=
 ### 5.3 Aims, and the assumption "one target at a time" (ruling 19)
 
 - The believed behaviour is one joint behaviour for each *target*: "while the next target of h
-  is A". The index is an **aim label**. A state-set goal has one aim, itself. A sequence goal
-  has its cells as aims, in order.
+  is A", written π_H(A). The index is an **aim label**. A state-set goal g_h has one aim,
+  itself, so π_H(g_h) is one policy. A sequence goal has its cells as aims, in order, and
+  π_H(g_h) stands for the policies π_H(A₁), π_H(A₂), … of its stages.
 - **Assumption T (one target at a time).** While A₁ is the next target of h, the believed
   behaviour does not depend on the targets that follow A₁. This is an assumption of the
   modeller's belief. In the user's words it is "a very convenient but not perfectly realistic
@@ -1044,9 +1049,12 @@ included.
   the state, and in addition an argument of the metrics that aggregate over humans). Whether a
   player is a human may thus depend on the state.
 - `goals h`: the goal family of h, of the type F (Section 5.1).
-- `cond h a`: the believed joint policy of the others while h aims at a. It includes the
-  behaviour of h itself, of the other humans and of the other robots.
-- `joint`: the believed joint policy of the others when no goal is conditioned on.
+- `cond h a`: π_H(a), the believed joint policy of the others while h aims at a. It includes
+  the behaviour of h itself, of the other humans and of the other robots. For a state-set goal
+  g_h it is π_H(g_h).
+- `joint`: π⁰_H, the believed joint policy of the others when no goal is conditioned on. It
+  generates the law of the paths in the equations for long-term power and for the robot's
+  policy (Section 6.6).
 
 `cond h a` for an aim that h does not have is a belief about what would happen if h had it. In
 the analyst's finest model, too, the family is the analyst's assumption; the actual behaviour
@@ -1075,7 +1083,8 @@ def HumanModel.plain (H : HumanModel S F A X K) (G : EventGameForm S X K) (π : 
 
 **[compiled]** The laws are relative to a form, and read the goal families through `fam`. They
 ask nothing of a volume. With them, the policy under which a metric evaluates the model is
-legal: `H.stage G π h a` for every aim of every goal of a relevant human, and `H.plain G π`
+legal: `H.stage G π h a`, the model closed with π_r and π_H(a), for every aim of every goal of
+a relevant human; and `H.plain G π`, the model closed with π_r and π⁰_H
 (`HumanModel.stage_legal`, `HumanModel.plain_legal`, **[proved in scratch]**). The well-formedness
 of the goal sets is a separate clause for records over goal sets (`GoalSet.WF`).
 
@@ -1105,11 +1114,11 @@ def HumanModel.TrajectoryGoals [DivisionRing K] [LT K]
 
 **[compiled]**
 
-- *The others do not react to the aim of h* (`OthersIgnoreAim`), and the stronger *the others
-  behave as under the policy that is not conditioned* (`OthersAsJoint`; it implies the first,
-  **[proved in scratch]**). Ruling 4 expects the first to hold often. The second is what the
-  operation that adds a human needs (Section 8.4). Whether it should be a law is question 2 of
-  Section 11.3.
+- *The others do not react to the aim of h* (`OthersIgnoreAim`: the others' part of π_H(a) is the
+  same for every aim a of h), and the stronger *the others behave as under π⁰_H* (`OthersAsJoint`;
+  it implies the first, **[proved in scratch]**). Ruling 4 expects the first to hold often. The
+  second is what the operation that adds a human needs (Section 8.4). Whether it should be a law is
+  question 2 of Section 11.3.
 - *Uncorrelated*, *unweighted* (every goal of every relevant human has the volume 1; the first
   domain), and *trajectory goals with one yardstick* (Sections 4.2 and 5.2).
 
@@ -1139,6 +1148,45 @@ the goal specification with its weights becomes the goal families; the individua
 goal become the joint policies for an aim; `avg`, with `avg_prob`, `avg_goals`, `avg_uniform`
 and `AvgReadsInfo`, goes without a successor (ruling 3); `stateWeight` goes (Section 4.2).
 
+### 6.6 The candidate metrics (ruling 22)
+
+The candidate metrics are those of equations (1) to (5) of the paper (plan Section 3.3), with
+the pair "π_h(g_h), π_{−h}" replaced by π_H(g_h), and with π⁰_H where the paths are generated.
+In the paper's setting, which is the first domain (states s, terminal states 𝒮^⊤, goals that are
+sets of states, one time unit for each step):
+
+```text
+(1)  C_h^{g_h}(s) = 1(s ∈ g_h) + 1(s ∉ g_h ∪ 𝒮^⊤) · γ_h · E_{s′ ∼ s, π_H(g_h), π_r} C_h^{g_h}(s′)
+(2)  I_h(s) = log₂ Σ_{g_h ∈ 𝒢_h} C_h^{g_h}(s)^ζ
+(3)  P(s) = −log₂ Σ_{h ∈ ℋ} 2^(−ξ I_h(s))
+(4)  L(s_t) = −log₂ E_{s_{≥t} ∼ s_t, π⁰_H, π_r} ( Σ_{u ≥ t} γ_r^(u−t) 2^(−η P(s_u)) )^ρ
+(5)  π_r(s)(a_r) ∝ ( E_{s′ ∼ s, a_r, π⁰_H} 2^(−L(s′)) )^(−β_r)
+```
+
+| Equation | What it reads from the record | Abstract object (Section 8.1) |
+|---|---|---|
+| (1) goal-attainment capability | π_H(g_h), the field `cond`; the model is closed by `H.stage` | `GACObject` |
+| (2) individual power | the goals of h | `IPObject` |
+| (3) present aggregate power | the relevant humans at s | `PPObject` |
+| the sum inside (4), along one trajectory | nothing | `TPObject` |
+| (4) long-term aggregate power | π⁰_H, the field `joint`; the model is closed by `H.plain` | `LPObject` |
+| (5) the robot's policy | π⁰_H | none: a decision rule, with the parameter β_r |
+
+- These equations are what the abstract objects are to be instantiated by later (part (e) of
+  task 2.1 and Stage 3). Nothing is instantiated here.
+- γ_h, γ_r, ζ, ξ, η and ρ are parameters of the metrics, and β_r of the decision rule. None is
+  a datum of a model (ruling 2).
+- In the paper's equation (1) the policy of the others does not depend on g_h. The framework
+  allows that dependence (ruling 4). The paper's setting is the special case in which the
+  others do not react to the goal of h (`OthersIgnoreAim`, Section 6.3).
+- ℋ in (3) is the list of the relevant humans (ruling 12); in the first domain these are all
+  humans at every state.
+- Beyond the first domain, this note gives the general form of (1) only: a weight for each move
+  in place of γ_h for each step (Section 2.6), and a sequence goal stage by stage
+  (Section 6.4). The sum of (2) becomes the integral over the goal set with its volumes
+  (Section 5.4). The general forms of (3) to (5) are not written here. The count of the
+  trajectory note is a sixth object beside these (`CountObject`).
+
 ## 7. What an evaluation takes
 
 ### 7.1 The arguments
@@ -1146,7 +1194,7 @@ and `AvgReadsInfo`, goes without a successor (ruling 3); `stateWeight` goes (Sec
 An evaluation of a metric at a state of one model takes:
 
 1. the model: a world model W and a record H of the same modeller;
-2. the modeller's own policy π (decision 13);
+2. the modeller's own policy π (decision 13; π_r in the equations of Section 6.6);
 3. the parameters of the metric: ω and the exponents; in a generic field also the factor γ for
    this model (Section 2.7). From them comes the weight of every move,
    `W.weight (WaitLaw.discount ω γ)`;
@@ -1279,7 +1327,7 @@ objects of the first domain follow the same pattern).
 - What a general object evaluates for a goal of a human, as a term: the capability under the
   record's policies, `H.cap W.toEventGameForm (W.weight (WaitLaw.discount ω γ)) π h
   (fun _ _ => 0) g` (**[compiled]**). In `LPObject` the law of the paths is generated by
-  `H.plain W.toEventGameForm ρ`.
+  `H.plain W.toEventGameForm ρ`, that is by π⁰_H and the own policy.
 - `CountObject` is polymorphic in the labels. Statements about the count on trajectory goals
   take `TrajectoryGoals` as a hypothesis. (In Version 1 the count read `H.cond h [c]`, which
   type-checks only for labels that are lists; the Lean review, item 14. Aim labels remove
@@ -1305,8 +1353,9 @@ def stepLaw [Mul K] (F : SyncForm n St Ar Ah K) (πr : St → FinDist K Ar)
 ```
 
 **[compiled]** A model of the first domain is given directly with the two kinds of believed
-behaviour (ruling 4): `cond h g`, the joint law of the humans' joint action while h has the goal
-g, and `joint`. Each is one law of the joint action per state (Section 3.1). Goals are state-set
+behaviour (rulings 4 and 22): `cond h g`, which is π_H(g_h), the joint law of the humans' joint
+action while h has the goal g; and `joint`, which is π⁰_H. Each is one law of the joint action
+per state (Section 3.1). Goals are state-set
 goals with the volume 1, so the aim of a goal is the goal.
 
 - The laws: the form is well-formed; no goal is listed twice; `joint` and every `cond h g` of a
@@ -1416,26 +1465,30 @@ of the zipped sequence is the product of the two volumes exactly if p₀ = p₀�
 | `addHuman_wf`, `addHuman_stepLaw`, `prod_wf`, `prod_stepLaw`, `IsSync.addGoal`, `IsSync.prod`, `IsSync.prod_nextWaypointAt` | open | restated with the hypotheses of Section 8.4; the last without discounting |
 | `FinDist.uniformOn`, `uniformOn_isProb` | proved | no longer used; kept or removed, to be said in the batch |
 
-### 8.6 The paper
+### 8.6 The paper (ruling 22)
 
-- The paper's behaviour object π_ℋ(s, g) is indexed by a *profile* of goals, one for each human,
-  and its equations average over the goals of the others. After ruling 4 there is no averaging:
-  a model of the first domain is given directly with the two kinds of believed behaviour
-  (Section 8.2). Version 1 said that the paper's object "is admitted as it stands"; that was
-  false of its index (the conformance review, item 8).
-- *Which models the embedding theorem covers.* It is a statement about models of the first
-  domain as given here. A model of the paper, with a behaviour for every profile of goals and a
-  prior over goals, yields such a model by the paper's own averages; that step is outside the
-  framework, and whether the two kinds of behaviour arise as averages is irrelevant for the
-  analysis (the user, ruling 4). States, simultaneous moves, the quantities, and γ_h, γ_r as
-  parameters of metrics agree with the paper.
-- *Axiom (C1)* as printed speaks of the others' behaviour "averaged" over their goals. On the
-  primitives it speaks of the others' part of `cond h g`: the believed behaviour of the others
-  while h has the goal g. The restated wording belongs to part (e) of task 2.1.
-- Passages of the plan that say "as printed" or use the average: Section 3.3 (plan 333, "the
-  other humans' policy averaged over their possible goals"); task 3.8 (c) (plan 3780, "The
-  axioms as printed"); the glossary of axioms (plan 3814, the source "as printed, modified,
-  new"). (C1) becomes "modified".
+- **The paper's equations stand.** Section 6.6 writes equations (1) to (5) in the notation of
+  this note. The framework departs from two sentences of the paper's prose only: the sentence
+  that gives a policy for a whole profile of goals, and the clause of axiom (C1) that the
+  policy of the others "is averaged over all possible goals" (the user: "i was sloppy in the
+  paper it seems").
+- **The policy for a profile of goals, π_ℋ(s, g), is not a datum of the framework.** Averaging
+  it is one named way of obtaining π_H(g_h) and π⁰_H, and no part of a definition.
+- **Axiom (C1)** is formalised without the averaging clause: the capability depends only on the
+  probabilities of trajectories under π_r and π_H(g_h). Every other axiom is formalised as
+  printed (part (e) of task 2.1).
+- **The paper's setting inside the framework.** In equation (1) of the paper the policy of the
+  others does not depend on g_h. The framework allows that dependence (ruling 4), so the
+  paper's setting is the special case in which the others do not react to the goal of h
+  (`OthersIgnoreAim`, Section 6.3).
+- **The embedding theorem** (task 3.1) is a statement about models of the first domain, which
+  are given directly with π_H(g_h) and π⁰_H (Section 8.2).
+- Version 1 said that π_ℋ(s, g) "is admitted as it stands". That sentence is withdrawn (the
+  conformance review, item 8).
+- Passages of the plan to bring in line (Section 10.2): Section 3.3 (plan 320–324, the
+  embedding theorem "for a product" of individual policies; plan 332–334, "averaged over their
+  possible goals"), and the entries for (C1) in task 3.8 and in the glossary of axioms (plan
+  3780, 3814), which note the one clause that is left out.
 
 ## 9. Models of partial scope (rulings 11, 13, 15, 16)
 
@@ -1514,7 +1567,7 @@ migrated, the full build, and a record in the decisions register. This note is t
 | L12, L14 | the recursion and the path law take a state policy and a weight per move; `PrefixWeightAgrees` likewise | 12 | 2.12, 3.6 |
 | L16, with decision 8 and tasks 2.14, 3.9 | the views and bridges are about profiles: "uncorrelated" becomes a condition of every bridge; "discount rate 0" becomes "the weight 1 on every move" | 4, 12 | 3.5 |
 | Decision 3, strategies (frozen at Stage 1) | stays for individuals; added: the believed behaviour of the other players is a joint policy on the tuple of their information states | 4, 12 | 3.2 |
-| Decision 6, human models, with GO-3, EM-2, EM-3 | no goal average and no goal-averaging measure; two kinds of believed behaviour, joint; volumes for the kinds of goals that have them; the product hypothesis of EM-3 lapses | 3, 4, 8, 9, 19, 21 | 5, 6 |
+| Decision 6, human models, with GO-3, EM-2, EM-3 | no goal average and no goal-averaging measure; the two believed behaviours π_H(g_h) and π⁰_H, joint; volumes for the kinds of goals that have them; the product hypothesis of EM-3 lapses | 3, 4, 8, 9, 19, 21, 22 | 5, 6 |
 | Decision 9, groups of agents | the text stays; its scope is added: individual policies | 4 | 3 |
 | Decision 10, goal types | a utility function is one kind of goal, in the common base type and without a volume; a human's own discounting sits inside such a goal | 8, 21 | 5.1 |
 | Decision 11, horizons | the sentence on the hazard is restated for weights, with its hypotheses | 1 | 2.9 |
@@ -1541,7 +1594,7 @@ review (item 13), grouped by what becomes of the passages.
 |---|---|---|
 | A model or a level stores numbers of a metric: "annotations per metric", terminal states that "carry continuation values", a "stored summary", "count annotations", "power annotations", "continuation sets" | plan 979, 1038–1043, 1254–1255, 1264–1265, 1374–1376, 1442–1472, 1482, 1503–1504, 1949–1971, 1991–1994, 2010–2013, 2022, 2166–2167, 3131; tasks 2.13 (3673–3677), 6.1 (4143–4145), 6.2 (4154–4166), 6.5 (4180–4187), 6.6 (4188–4190); `questions.md` C21; `discrepancies.md` 423, 1262 | inputs of the metric's formula at the blind spots of a model, computed from a finer model or estimated, possibly as a bracket, and held by the robot next to the metric (ruling 16; Section 7.2). The mathematics of these passages stays (the constant c and the kernel K̃, the powerlessness mass, the brackets). What changes is where the numbers are kept: a model holds its world data and its record only |
 | Normative inputs (Ψ, ζ) are labels to which each model gives a meaning | plan 2066–2067 | ζ is a parameter of a metric and has no meaning in a model; Ψ is a datum of each world model (Section 4.1; question 1 of Section 11.3) |
-| The others' behaviour is an average over their goals; a product of individual policies; the paper's π_ℋ for profiles of goals | plan 320–324, 332–334; task 3.8 (3762–3783) and the glossary of axioms (3814); `DECISIONS.md` 434, 538; `questions.md` C1; `power-axiomatics.md` 98–100; `materials.md` 166 | two kinds of believed behaviour, joint and given directly; no average; (C1) restated (Section 8.6); correlation through a joint policy on the tuple of information states, without a chance move (Section 3) |
+| The others' behaviour as an average over their goals; a product of individual policies; a policy for profiles of goals | plan 320–324, 332–334; task 3.8 (3762–3783) and the glossary of axioms (3814); `DECISIONS.md` 434, 538; `questions.md` C1; `power-axiomatics.md` 98–100; `materials.md` 166 | the two believed behaviours π_H(g_h) and π⁰_H, joint and given directly (rulings 4, 22); the equations of plan Section 3.3 are written with them (Section 6.6); the policy for a profile of goals is no datum, and averaging it is one named way of obtaining the two; of the axioms only the averaging clause of (C1) is left out (Section 8.6); correlation through a joint policy on the tuple of information states, without a chance move (Section 3) |
 | Policies, strategies, closing a model | plan 534–542, 548–555; decision 3 (2334–2336); task 1.3 (3421–3428); `DECISIONS.md` 508; `questions.md` D3 | stay for individual policies. Added: believed joint policies (ruling 12); a model is closed with the own policy, the believed behaviour and a resolution of ambiguity (Sections 3.4 and 7.4) |
 | The aiming map as an argument of the count; the "stepwise hypothesis" | plan 601–609; `questions.md` B5, D2; `materials.md` 150, 212, 240 | the believed behaviour for an aim label, a field of the record (ruling 19); the hypothesis becomes the named assumption "one target at a time" (Section 5.3) |
 | Who counts; the other players | plan 409–410 with question 9 of plan Section 10 (4826–4827); R4 (4737–4739) | `relevant`, a function of the state, and an argument of the aggregating metrics (ruling 12); own movers, and all others believed (ruling 17) |
@@ -1593,8 +1646,7 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
   move. That was compiled as a layer on the reviewer's port (Section 2.6) and not as a port of
   the core, so the size of step 2 in the new shape is an estimate.
 - *What depends on the user's answers* (Section 11.3): question 2 decides one clause of the laws
-  of the record; question 3 the wording of axiom (C1) in part (e), after the batch. The order
-  does not depend on them.
+  of the record. The order does not depend on the answers.
 - After step 9, part (e) of task 2.1, the 35 axioms, can be specified on the new types.
 
 ### 10.5 What the batch does not contain
@@ -1702,19 +1754,14 @@ Not settled, or not honoured as stated:
    measured against other behaviour than the one that generates the trajectories. *The choice:*
    a law that every model must satisfy, a named assumption that statements cite, or nothing.
    Recommended: a named assumption.
-3. **The paper's axiom (C1)** speaks of the others' behaviour "averaged" over their goals, and
-   the paper has one description of behaviour for every combination of goals. Is (C1) restated
-   without the average, as a statement about the believed behaviour of the others while a
-   person has a goal; and is the paper tied to the framework for models that are given directly
-   with the two kinds of believed behaviour? Proposed: yes to both (Section 8.6).
-4. **Where is a robot's uncertainty about the present situation kept?** Proposed: as a belief
+3. **Where is a robot's uncertainty about the present situation kept?** Proposed: as a belief
    beside the model, which an evaluation takes as an input; a model has no starting point of
    its own, and where a finer model starts beneath a coarser one belongs to the link between
    the two (Section 7.3).
 
 Answered since Version 1, from the nine questions of the conformance review: the time unit
 (ruling 20), the aim (ruling 19), utility goals (ruling 21), behaviour inside a coarse model
-(ruling 18), other robots (ruling 17).
+(ruling 18), other robots (ruling 17), axiom (C1) and the paper (ruling 22).
 
 ## 12. What changed since Version 1
 
@@ -1755,7 +1802,7 @@ for each ruling since. "Open" means that Version 2 does not resolve it.
 | 5. The time unit was a field of nothing; γ "per time unit" | `unit`, a field of the world model; γ stands for e^(−ωu); that the number s agrees in its two places is a named property, not a law | 2.3, 2.4, 2.7 |
 | 6. Utility goals could not use the common record | goal families without volume; the record is generic in the kind of family | 5.1, 6.1 |
 | 7. "World model" was the form with Ψ, but everything took the bare form; Ψ was frozen into volumes | the objects take the world model; the trajectory goal set is built from it; (Ψ, p₀) up to a factor | 4, 8.1 |
-| 8. "The paper's π_ℋ is admitted as it stands" was false of its index; (C1) cannot be stated as printed | corrected; (C1) restated on the primitives; the passages are listed. The user's confirmation is open | 8.6, 11.3 |
+| 8. "The paper's π_ℋ is admitted as it stands" was false of its index; (C1) speaks of an average | settled by ruling 22: the equations stand, written with π_H(g_h) and π⁰_H; a policy for a profile of goals is no datum; (C1) is formalised without its averaging clause | 6.6, 8.6 |
 | 9. `cond h g` for whole sequences had no reader; nothing related `cond` to `joint` | `cond` is indexed by aims; `OthersIgnoreAim`, `OthersAsJoint` | 5.3, 6.3 |
 | 10. Data without a place: the belief about the present state; who is alive; other robots; the resolution of ambiguity; storage | belief and resolution are arguments of an evaluation; other robots are believed (ruling 17). Who is alive and storage: open | 7.3, 7.4, 11.2 |
 | 11. Readings stated as settled: whose Ψ; one record per model; meanings per human | marked as readings; whose Ψ is a question to the user | 4.1, 9.3, 11.2, 11.3 |
@@ -1767,8 +1814,8 @@ for each ruling since. "Open" means that Version 2 does not resolve it.
 | Q3, the aim | ruling 19 | 5.3 |
 | Q4, the others when they do not react | open: question 2 | 11.3 |
 | Q5, utility goals | ruling 21 | 5.1 |
-| Q6, axiom (C1) and the paper | proposed; open: question 3 | 8.6, 11.3 |
-| Q7, the uncertainty about the present situation | proposed; open: question 4 | 7.3, 11.3 |
+| Q6, axiom (C1) and the paper | ruling 22 | 6.6, 8.6 |
+| Q7, the uncertainty about the present situation | proposed; open: question 3 | 7.3, 11.3 |
 | Q8, behaviour inside a coarse model | ruling 18 | 1.3 |
 | Q9, other robots | ruling 17 | 3.4, 6.1 |
 
@@ -1805,6 +1852,7 @@ for each ruling since. "Open" means that Version 2 does not resolve it.
 | 19, one behaviour for each target; the assumption "one target at a time" | Section 5.3 |
 | 20, the law on the whole move; real time and one discount rate | Sections 2.4, 2.5, 2.7 |
 | 21, goals of every kind in one type; volume only for the lumpy kinds | Sections 5.1, 5.2, 6.1 |
+| 22, the candidate metrics; the symbols π_H(g_h) and π⁰_H; the link to the paper | the header; Sections 6.1, 6.6, 8.6 |
 
 ### 12.5 Design changes that no finding asked for
 

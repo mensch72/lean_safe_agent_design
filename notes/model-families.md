@@ -35,9 +35,10 @@ Reality is not available to the robot. It holds, as attributes of its state:
 
 1. **Models.** Several world models Mᵢ, each an event game form with its importance measure Ψᵢ,
    and beside each one a record Hᵢ of the other players: which movers are the robot's own
-   (ruling 17), the relevant humans, the goals of each human, the believed joint behaviour of
-   all other players while a human has a goal (for a sequence of targets: while its next target
-   is a given one, ruling 19), and the believed joint behaviour that is not conditioned.
+   (ruling 17), the relevant humans, the goals of each human, the believed joint behaviour
+   π_H(g_h) of all other players while a human h has the goal g_h (for a sequence of targets:
+   while its next target is a given one, ruling 19), and the believed joint behaviour π⁰_H that
+   is not conditioned on any goal (ruling 22).
 2. **Links between its models.** Reality cannot serve as the link, so the robot holds links of
    its own.
    - *Names.* Agents and goals carry labels from one vocabulary, and each model gives a label
