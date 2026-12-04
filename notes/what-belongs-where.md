@@ -143,35 +143,51 @@ can say about the duration of a step must be rich enough to fit the true law suf
 pure exponential may not suffice; the user asks about finite mixtures of exponentials. So the
 choice is (b), with a concrete class of laws in place of an opaque label.
 
-Proposed in answer (put to the user on 4 December 2026; not yet answered):
+The user's requirement (4 December 2026), in answer to a first proposal of mixtures of sums of
+exponential stages: the true continuous model has events governed by a rate and also events that a
+state triggers for sure. The family of laws of a discrete model must therefore at least express
+D = min(D_1, …, D_k), where each D_i is exponential or constant. The first proposal does not
+contain these laws (they have an atom and a bounded support), so it is replaced.
 
-- The law of the waiting time is attached to each draw (x; e, y), not to the state, because in the
-  fine model the wait and what happens next are dependent.
-- A finite mixture of exponentials, with weights p_i and rates λ_i, has E[e^(−ωτ)] =
-  Σ_i p_i λ_i/(λ_i + ω), a field operation. But the class is one-sided: the density falls from
-  zero, and the standard deviation is at least the mean, since E τ² = 2 Σ_i p_i/λ_i² ≥ 2 (E τ)².
-  It cannot fit a waiting time that is nearly fixed (a round of fixed length; a threshold reached
-  after a predictable time).
-- Finite mixtures of *sums* of independent exponential stages (phase-type laws), with rates λ_ij
-  in component i, have E[e^(−ωτ)] = Σ_i p_i Π_j λ_ij/(λ_ij + ω), still a field operation. The
-  user's mixtures are the case of one stage per component. That this class approximates every law
-  on the non-negative reals is recalled as a textbook result and is to be checked, with its
-  reference, before it enters the plan. A fixed time t₀ is approximated by k stages of rate k/t₀,
-  with the factor (1 + ω t₀/k)^(−k) and the relative spread 1/√k.
-- A metric then brings only its discount rate ω, a scalar, and no rule; one finite model serves
-  every ω. The discounted length of a step is (1 − E[e^(−ωτ)])/ω.
-- Models in discrete time only (the rounds of the EMPO paper) keep an exact "n time steps", with
-  the factor γ^n. A model that mixes exact fixed steps with exponential stages cannot be exact over
-  a generic field, because γ = e^(−ω Δt) is no field operation; there the fixed step is
-  approximated by stages, or the model lives over the real numbers.
-- A fitted law is a fit: the summary no longer depends on the metric, but it is approximate.
-  Summaries that are exact for one metric stay per metric, as the plan has them (Section 5.4, "What
+Proposed (put to the user on 4 December 2026; not yet answered):
+
+- **The race.** The minimum of exponentials with rates λ_i is exponential with rate Λ = Σ_i λ_i,
+  and the minimum of constants is the smallest, c. So D = min(Exp(Λ), c). Write s = e^(−Λc), the
+  probability that the triggered event comes first, and g = e^(−ωc), the factor of a metric with
+  the discount rate ω for the fixed time c. Then
+  - the triggered event comes with probability s, with the factor g;
+  - the event of clock i comes with probability (λ_i/Λ)(1 − s), with the conditional factor
+    Λ/(Λ + ω) · (1 − s g)/(1 − s), the same for every i;
+  - in total E[e^(−ωD)] = (Λ + ω s g)/(Λ + ω), and the discounted length of the step is
+    (1 − s g)/(Λ + ω). Without a constant, s = 0; without a clock, Λ = 0 and s = 1.
+- **What exact arithmetic needs.** Given s and g, every formula above is a field operation. s is a
+  fact of the world: the model states it, and it is the probability of the triggered draw in the
+  law of the next draw (`pre`). g is the metric's: with constants counted in a time unit, c = n
+  units, g = γ^n for the factor γ of one unit, which is the γ_h of the EMPO paper for one round.
+  A metric thus brings a rate ω for the clocks and a factor γ for the time unit; over the real
+  numbers γ = e^(−ω · unit). A model in which s is exactly e^(−Λc) needs a field that contains
+  that number, which the rational numbers do not: over them a model with both clocks and constants
+  is an approximation, while a model with clocks only or with constants only is exact.
+- **The family.** The laws built from races by "one after another" (sums of independent waits) and
+  "one or the other" (finite mixtures). Reasons: (i) the wait of a coarse step that summarises
+  several fine steps is the sum of the fine waits along the path taken, mixed over the paths, so
+  the family is closed under the elimination of states, the framework's own way of making a summary;
+  (ii) a rate that changes during the wait is covered by cutting the wait into pieces of constant
+  rate, each a race against the end of its piece; (iii) fixed steps (the rounds of the EMPO paper)
+  and sums of exponential stages are special cases. Factors multiply along a sum and are averaged
+  over a mixture.
+- The law of the waiting time is attached to each draw (x; e, y), not to the state, because the
+  wait and what happens next are dependent: in a race the triggered draw has the constant, and the
+  clock draws have the exponential cut off at the constant.
+- A summary with fitted laws is a fit. It no longer depends on the metric, but it is approximate;
+  summaries that are exact for one metric stay per metric, as the plan has them (Section 5.4, "What
   a coarse step must record"; Section 5.9).
 
 The bullets below were written for an opaque label hold(x; e, y) with a rule supplied by the
 metric. Those that do not depend on the class of laws stand: the fields `disc` and `occ` and the
 parameter `Rate` go, and the wording changes. "A rule δ from duration labels to scalars" is
-replaced by the formulas above once the user has answered.
+replaced by the formulas above, with ω and γ as the metric's two parameters, once the user has
+answered.
 
 - The event game form records how long a step takes: a label hold(x; e, y) for each draw, in a type
   of duration laws. That type is a type parameter of the game form, in the place of `Rate`. The
