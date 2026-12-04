@@ -18,9 +18,10 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 14 of Section 1 (4 December 2026) hold the
-user's answers on the specification, the confirmed picture of a robot's models, and the order of
-work: checks and the notion of overlapping models first, no batch before.
+reviews it before anything is applied. Rulings 12 to 15 of Section 1 (4 December 2026) hold the
+user's answers on the specification, the confirmed picture of a robot's models, the order of
+work (checks and the notion of overlapping models first, no batch before), and how two
+descriptions of one part of reality relate.
 
 ## 1. Why this review
 
@@ -143,6 +144,23 @@ Added after the review:
     with these rulings, the papers and the plan), and what a family of overlapping models of
     partial scope is and means is to be worked out on paper before the single-level types are
     fixed: Section 6.4 of the specification argues only that nothing stands in the way.
+
+15. **How two descriptions of one part of reality relate** (4 December 2026; the user's "yes"
+    to this review's proposal). Suppose that a fine model of a robot covers a part of what a
+    coarse model of the same robot also covers. Reality is not available to the robot, only
+    its models. The types put no constraint on the two descriptions: they are separate beliefs
+    and may disagree, and a metric that reads both says which one it uses where. Two named
+    special cases:
+    - *consistent*: the coarse description of that part is exactly the summary of the fine one;
+    - *contained*: the coarse description is a set of possibilities, and the summary of the
+      fine model lies in it, so that refinement only narrows (the nested-model drafts).
+
+    This is in line with the treatment of correlation (answer to question 3 of Section 7).
+    This review's reading, to be corrected if wrong: the same holds of everything else that two
+    models of one robot both have, that is Ψ, the goal sets with their volumes, the relevant
+    humans and the joint policies. "Volumes add up when goals are merged" (`model-design.md`,
+    Section 3.5) is then the named property of consistency for goal sets across two models,
+    and not a law.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
