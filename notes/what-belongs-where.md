@@ -9,9 +9,10 @@ the user's answers to the four questions of Section 7. Line numbers are those of
 handover), `fb45020` (the trial file of the first domain) and the commit that adds this sentence
 (the notes).
 
-Added on 4 December 2026, and not applied either: ruling 8 of Section 1 with Section 5.1 (goals are
-shared by all strands), and the correction at the head of Section 4 (time). The line numbers in
-these additions are those of commit `8690f63`.
+Added on 4 December 2026, and not applied either: ruling 8 of Section 1 with Section 5.1 (the
+types of goals are common to all strand libraries), the correction at the head of Section 4 (time),
+and ruling 9 of Section 1 (everything beside the dynamics is per robot). The line numbers in the
+additions before ruling 9 are those of commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
@@ -50,6 +51,19 @@ Added after the review:
    `Responsibility` as well, so that one can study who is responsible for a goal being reached or
    missed. Each library then uses special kinds of goals: state-set goals, trajectory goals,
    prevention goals, or goals of the type of a utility function (Section 5.1).
+9. **Per robot** (4 December 2026). Nothing here is one model that all agents have in common.
+   Every robot can have a different hierarchy of models of the world, and can use a different
+   goal set, a different set of relevant humans, a different belief about human behaviour, and so
+   on. All of these are per robot. They are stored as attributes of the robot's state in the
+   analyst's finest-level models, which for us represent reality in all relevant detail.
+   - The word "shared" in ruling 8 and in this note is about the code only: the types of goal
+     sets and of joint policies live in a module common to the libraries `Power`, `CIRL`,
+     `Steerability` and later `Responsibility`. It does not mean one model common to all agents.
+   - Class 2 of Section 2 is therefore the modeller's model of the humans. The modeller is a
+     robot, or the analyst when the analyst evaluates a metric.
+   - The plan says the same of the world models, provisionally under decision 14: each AI player
+     has its own hierarchical model, stored in its state as a model code with a meaning map
+     (Section 5.10, "The AI players' own models"; Section 5.11, extension point A).
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
@@ -68,13 +82,19 @@ an occupation mass as parameters of the first domain (part (c) of task 2.1; undo
 1. **World model**: the event game form. Who the movers are; what the states are; what each mover
    can do and what it observes; what happens next; how long it takes; where a joint step ends; when
    play ends. No payoffs, no discounting, no goals, no weights.
-2. **Model of the agents**, beside the world model. Who is an AI player; for each human the goal set
+2. **The modeller's model of the humans**, beside a world model of the same modeller. The modeller
+   is a robot, or the analyst when the analyst evaluates a metric (ruling 9); there is one such
+   model per modeller, not one for all agents. Who is an AI player; for each human the goal set
    and the meaning of each goal; the behaviour that is given and not derived: π_h(g_h), π_{−h}(g_h)
-   and π_H; the goal measure (answer to question 1, 4 December 2026), of which the precision p₀
-   sets the unit for trajectory goals (answer to question 2). The importance measure Ψ belongs to
-   the world model (answer to question 2).
+   and π_H, which are the modeller's belief about human behaviour and not facts of the world; the
+   goal measure (answer to question 1, 4 December 2026), of which the precision p₀ sets the unit
+   for trajectory goals (answer to question 2). The importance measure Ψ belongs to the world
+   model (answer to question 2).
 3. **Arguments of a metric that no model stores.** The policy of the AI players under which power is
    evaluated (decision 13); the aiming map; the list of the humans whose power a metric counts.
+   (Ruling 9 names the set of relevant humans among the things that are per robot. Whether it is
+   a part of the modeller's model of the humans, or an argument of a metric that is read from
+   it, is a matter for the specification.)
 4. **Parameters of a metric.** Discount factors or rates (γ_h, γ_r; ω_h, ω_r) and what is derived
    from them (κ); the exponents ζ, ξ, η, ρ; the importance measure Ψ (this review's reading;
    question 2); the values at terminal states; scale constants.
@@ -82,11 +102,12 @@ an occupation mass as parameters of the first domain (part (c) of task 2.1; undo
 6. **Preference models** (assistance games only). Utility or reward, and the human's own discount
    factor.
 
-A domain (decision 16) is then a set of pairs of a world model and a model of the agents. No number
-of class 4 belongs to a domain.
+A domain (decision 16) is then a set of pairs of a world model and a modeller's model of the humans.
+No number of class 4 belongs to a domain.
 
-After ruling 8 (4 December 2026; this review's reading, Section 5.1): class 2 is shared by all
-strand libraries and is no data "of power"; and class 6 is not a class of its own, because a utility
+After ruling 8 (4 December 2026; this review's reading, Section 5.1): the types of class 2 are
+common to all strand libraries, and class 2 is no data "of power" (this is about the code, not
+about who holds the model; ruling 9); and class 6 is not a class of its own, because a utility
 function is one kind of goal. A preference model is then a goal of that kind, and the human's own
 discount factor in an assistance game is part of that goal, not of the world model.
 
@@ -99,16 +120,16 @@ discount factor in an assistance game is part of that goal, not of the world mod
 | Where an event (a joint step) ends: the waypoint flag | world model (this review's reading, Section 7) | field `wp`; the glossary defines a waypoint first by its role for goals (plan 483) | reword the entry: the flag marks the end of an event; that goals are attained only at waypoints (decision 1) is a rule about goals that reads it; question C6 (register ST-16) stays open |
 | Rank | world side: bookkeeping that certifies that play is finite | field `rank`; the glossary entry "Layered model" also uses it as the number of remaining steps (plan 794–796) | none; noted |
 | Terminal states; the terminal hazard | world model | as it should be; but "the count at the discount rate ω_h + λ_∂" adds a hazard to a rate (plan 2505, 4212) | restate as a statement about a metric's rule (Section 4) |
-| Who is an AI player; goal sets with their meanings; π_h(g_h), π_{−h}(g_h), π_H | model of the agents | one record `PowerData` in the trial, with a probability for averaging over goals | averaging out, the two primitives in; the record is shared by all strand libraries (`Models/Goals`), under a name that does not say "power" (Sections 5 and 5.1) |
-| Whose power counts | argument or parameter of a metric: "a normative choice, made outside the formal model" (plan 407–408); "a normative input" (plan 4814–4815) | field `humans` of `PowerData` | the list becomes an argument of the metrics that aggregate over it |
+| Who is an AI player; goal sets with their meanings; π_h(g_h), π_{−h}(g_h), π_H | the modeller's model of the humans (a robot's, or the analyst's; ruling 9) | one record `PowerData` in the trial, with a probability for averaging over goals | averaging out, the two primitives in; the type of the record is common to all strand libraries (`Models/Goals`), under a name that does not say "power"; a record is one modeller's (Sections 5 and 5.1) |
+| Whose power counts | argument or parameter of a metric: "a normative choice, made outside the formal model" (plan 407–408); "a normative input" (plan 4814–4815); per robot (ruling 9) | field `humans` of `PowerData` | the list becomes an argument of the metrics that aggregate over it, or stays a part of the modeller's model of the humans from which it is read (ruling 9; the specification compares the two) |
 | The policy of the AI players under which power is evaluated; the aiming map | argument of a metric | as it should be (decision 13); of the aiming map the glossary says it "is neither a new primitive of the model nor only a derived object" (plan 606–607) | none; the class of the aiming map is to be said plainly |
 | γ_h, γ_r (ω_h, ω_r), κ; ζ, ξ, η, ρ | parameters of a metric | rates are "listed by the model" (plan 1456; `DECISIONS.md` 145, 153); γ and κ were parameters of the first domain until commit `08953be` | out of every model and every domain |
 | Values at terminal states (continuation values) | parameters of a metric | the code has them as an argument `cont` of each metric (`NAMES.md` 284); the text says "truncated models carry continuation values" (plan 4755–4756) and lists them under `Core/Fin` (plan 3114) | reword the text |
 | State weight w = Ψ/p₀ | Ψ: world model; p₀: a specification of the goal set (the user, 4 December 2026; Section 7, question 2) | `PowerData.stateWeight`, per human; "Finite models store only the weight" (plan 1636; glossary, plan 685) | after the answer |
-| Goal measure: the volume of a goal, with which a metric integrates over goals | model of the agents, given with the goal set (the user, 4 December 2026; Section 7, question 1) | `GoalSpec.weight`, a general function into the scalars | after the answer |
+| Goal measure: the volume of a goal, with which a metric integrates over goals | the modeller's model of the humans, given with the goal set (the user, 4 December 2026; Section 7, question 1) | `GoalSpec.weight`, a general function into the scalars | after the answer |
 | β_r; the tie rule | parameters of a decision rule | as it should be (design principle 8) | none |
-| Utility, reward and the human's own discount factor | a goal of the utility-function kind, in the shared goal data (ruling 8; Section 5.1) | task 2.4 has "the value as an expected discounted sum" (plan 3629; Section 5.7, plan 1906), which today takes its discount from the game form | the discount moves into that goal |
-| Domain | a set of pairs (world model, model of the agents); no numbers | trial files and glossary entry are in line since commit `08953be` (plan 862–873) | the rest of the plan text follows; "the models carry no durations" (plan 872–873) is to be corrected (Section 4) |
+| Utility, reward and the human's own discount factor | a goal of the utility-function kind, in the goal data of the common module (ruling 8; Section 5.1) | task 2.4 has "the value as an expected discounted sum" (plan 3629; Section 5.7, plan 1906), which today takes its discount from the game form | the discount moves into that goal |
+| Domain | a set of pairs (world model, a modeller's model of the humans); no numbers | trial files and glossary entry are in line since commit `08953be` (plan 862–873) | the rest of the plan text follows; "the models carry no durations" (plan 872–873) is to be corrected (Section 4) |
 
 ## 4. Time: the proposed design
 
@@ -233,8 +254,9 @@ replaced by the formulas above, with ω and γ as the metric's two parameters.
 
 ## 5. Behaviour: the user's ruling, with this review's reading
 
-- The model of the agents has two behaviour primitives of one type, a joint policy of all non-robot
-  agents (answers to question 3, 4 December 2026): for each human h and each goal g_h of h the
+- The modeller's model of the humans has two behaviour primitives of one type, a joint policy of
+  all non-robot agents (answers to question 3, 4 December 2026). They are the modeller's belief
+  about human behaviour (ruling 9). The primitives: for each human h and each goal g_h of h the
   joint policy conditioned on g_h, of which π_h(g_h) and π_{−h}(g_h) are the two parts; and π_H,
   which is not conditioned. A joint policy may be correlated. Today's `PowerData.pol` holds only
   the part π_h(g_h), as a profile.
@@ -266,9 +288,12 @@ replaced by the formulas above, with ω and γ as the metric's two parameters.
 - Depends on question 1: where the goal measure lives. It is a measure and not a probability either
   way.
 
-### 5.1 Goals are shared by all strands (ruling 8, 4 December 2026)
+### 5.1 The types of goals are common to all strand libraries (ruling 8, 4 December 2026)
 
-- What is shared: for each human the goal set, with the meaning of each goal, and the
+"Shared" in this section is about the code: the types live in a module common to the libraries. It
+does not mean one model common to all agents; goal sets and policies are per robot (ruling 9).
+
+- What is common, as types: for each human the goal set, with the meaning of each goal, and the
   goal-conditioned policies π_h(g_h) and π_{−h}(g_h), with π_H beside them. No library owns them.
   The strand libraries differ in the kinds of goals they use: `Power` state-set goals and trajectory
   goals; `Steerability` prevention goals; `CIRL` goals of the type of a utility function; later
@@ -277,16 +302,16 @@ replaced by the formulas above, with ω and γ as the metric's two parameters.
   maps and the humans' policy models, "shared by the strand libraries" (plan 3134).
 - Where the trial and the plan do not agree with the ruling:
   - The trial has these data in a record named `PowerData`, in `Trial/Power/Data.lean`, described as
-    "the data that the power metrics read". Name and place say "power". The record is to be a
-    shared one, and what only power metrics read leaves it: the list of the humans counted and,
-    after the answers, the goal measure and the state weight.
+    "the data that the power metrics read". Name and place say "power". The type of the record
+    is to be common to the libraries, and what only power metrics read leaves it: the list of the
+    humans counted and, after the answers, the goal measure and the state weight.
   - A meaning has two kinds in the code, a state set and a sequence of waypoint cells (L6;
     `SafeAgents/Metrics/Goals.lean`). Prevention goals need meanings given by sets of history
     prefixes, since they refer to actions, and these are "not yet in the design" (plan 1533). A
     meaning of the type of a utility function does not exist.
   - Section 5.5 says that undesired outcomes of the responsibility strand "are not human goals"
     (plan 1590). That stays true of the library as it is. The ruling adds that responsibility for a
-    goal being reached or missed is to be expressible later with the shared goals.
+    goal being reached or missed is to be expressible later with the same types of goals.
   - Section 5.5 presents a goal as the special case of a utility function (plan 1592) and gives
     utility functions a type of labels and a meaning map of their own (plan 1534). Under the ruling
     the order is the reverse: a utility function is one kind of goal. The two views agree on the
@@ -295,11 +320,11 @@ replaced by the formulas above, with ω and γ as the metric's two parameters.
 - This review's reading, to be corrected if wrong: state-set, trajectory and prevention goals are
   goals that are reached or missed, and a capability is the probability of reaching one; a goal of
   the utility-function kind has a value in place of that probability. The goal measure is given
-  with the goal set (answer to question 1, 4 December 2026), so it is shared data for the kinds of
-  goals that are reached or missed; goals of the utility-function kind carry none.
+  with the goal set (answer to question 1, 4 December 2026), so it is part of the common goal data
+  for the kinds of goals that are reached or missed; goals of the utility-function kind carry none.
 - Not in the batch: the meanings for prevention goals and for goals of the utility-function kind
-  are designed with the trials of the strands that use them (tasks 2.2 and 2.4). The batch makes
-  the record shared and corrects the wording.
+  are designed with the trials of the strands that use them (tasks 2.2 and 2.4). The batch moves
+  the type of the record out of `Power` and corrects the wording.
 
 ## 6. Findings
 
@@ -486,7 +511,7 @@ for the answers. In `questions.md` they are B9 to B12, in this order.
      This is intuitive at least for state-set goals and trajectory goals. For goals of the
      utility-function kind no weights are hoped to be needed: they occur only in `CIRL`, which
      needs a prior belief over them instead. Consequences, in this review's reading: the measure is
-     part of the shared goal data for the kinds of goals that are reached or missed, and it is
+     part of the common goal data for the kinds of goals that are reached or missed, and it is
      additive under merging; a prior over utility functions is a different object, a probability,
      and belongs to `CIRL`; the weight (Ψ(A)/p₀)^(1−ζ) of a coarse target is derived from the
      volume Ψ(A)/p₀ and the metric's exponent, and is not the measure. The entry B9 of
@@ -612,7 +637,8 @@ for the answers. In `questions.md` they are B9 to B12, in this order.
    - Consequences, in this review's reading:
      - The set of the humans counted is an argument of the metrics that aggregate over humans. It
        may be read off the state at which the metric is evaluated, and it is then held fixed along
-       the future.
+       the future. (Ruling 9 names the set of relevant humans among the things that are per
+       robot; the specification says where it is kept.)
      - "Who is alive at a state" is a feature of the states of the world model.
      - The recursion of LP (equation (7) of plan Section 3.3) relates values for one fixed counted
        set. A metric that reads the set afresh at each state has no such recursion between its
@@ -650,9 +676,10 @@ the behaviour primitives and on where time lives.
    6.3), then `SafeAgents/Metrics/Goals.lean`, `SafeAgents/Bridges/Mathlib.lean` and
    `SafeAgents/Examples/Toy.lean`.
 4. Trial files: `Trial/Power/Data.lean` (the record without averaging and with the two primitives;
-   state weight and the list of humans after the answers; the record shared and renamed, ruling
-   8), `Waypoints.lean`, `Sync.lean` (`toGame` without `factor` and `mass`), `Objects.lean`,
-   `Operations.lean`; the sections of `notes/power-axiomatics.md` that specify them.
+   state weight and the list of humans after the answers; the type of the record common to the
+   libraries and renamed, ruling 8; one record per modeller, ruling 9), `Waypoints.lean`,
+   `Sync.lean` (`toGame` without `factor` and `mass`), `Objects.lean`, `Operations.lean`; the
+   sections of `notes/power-axiomatics.md` that specify them.
 5. The word "instance": `Models/Instances` gets a name for what it holds (flows; diffusions later),
    and the prose says "model", "class of models" or "example" (Section 6.5). Done first (3 December
    2026; Section 6.5), since it depends on none of the questions.
