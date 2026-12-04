@@ -11,8 +11,9 @@ handover), `fb45020` (the trial file of the first domain) and the commit that ad
 
 Added on 4 December 2026, and not applied either: ruling 8 of Section 1 with Section 5.1 (the
 types of goals are common to all strand libraries), the correction at the head of Section 4 (time),
-and ruling 9 of Section 1 (everything beside the dynamics is per robot). The line numbers in the
-additions before ruling 9 are those of commit `8690f63`.
+and rulings 9 and 10 of Section 1 (everything beside the dynamics is per robot; decision
+procedures are per robot, and a metric may read a whole hierarchy of models). The line numbers in
+the additions before ruling 9 are those of commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
@@ -64,6 +65,24 @@ Added after the review:
    - The plan says the same of the world models, provisionally under decision 14: each AI player
      has its own hierarchical model, stored in its state as a model code with a meaning map
      (Section 5.10, "The AI players' own models"; Section 5.11, extension point A).
+10. **Decision procedures, and metrics on a hierarchy** (4 December 2026). Each robot may use a
+    different decision procedure to determine its policy, using one or another combination of
+    metrics. Some metrics may use the full hierarchy of models of the robot and not only a single
+    level of it. The user's example: a hierarchy of two levels, one long-term and of wide scope,
+    one short-term and restricted to what can happen until the next change of the high-level
+    state; the robot may then use a power metric that takes both levels into account in some way.
+    - This review's reading, to be corrected if wrong: the metrics that a robot uses, and hence
+      their parameters (the exponents, ω, γ), are per robot as well. Design principle 8 of the
+      plan already has decision rules as plug-ins (plan 1090).
+    - A metric is in general a function of one modeller's model, which may be a whole hierarchy
+      of world models with the modeller's goal sets, relevant humans and belief about behaviour.
+      A metric that reads one level is the special case. It is the only case that the
+      specification (`model-design.md`) and the present axiomatics cover (task 2.1, the first
+      domain, the axioms of the paper).
+    - The example is a local refinement beneath one coarse step. The plan's present hierarchy
+      (global levels, total state maps) says of itself that it does not express local sub-models
+      (plan Section 5.9, "Open (question C22; register HX-1)"). The example is evidence for that
+      open question; nothing is decided by this note.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
