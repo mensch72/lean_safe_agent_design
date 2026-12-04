@@ -10,8 +10,9 @@ Version 2 show; that check was stopped before it reported, so its scripts were r
 for this version by the writer and not by an independent reviewer (Section 13). The batch that
 applies the specification is described in Section 10 and is not started (ruling 14).
 
-**Revision in progress.** Revised to Version 2.1 so far: this header and Sections 0 to 7.
-The text from Section 8 on is still that of Version 2 and is revised section by section.
+**Revision in progress.** Revised to Version 2.1 so far: this header and Sections 0 to 9.
+Sections 10 to 12 are still those of Version 2. Sections 7 and 8 of `model-families.md`, to
+which Sections 1.4 and 9 point, are being written.
 
 How to read it.
 
@@ -1714,31 +1715,110 @@ def EventGameForm.WithinInfo [Zero K] (G : EventGameForm S X K) (i : S.M) (b : F
 ### 8.1 The abstract objects
 
 ```lean
+structure Discount (K : Type) where
+  rate : K
+  factor : K
+
+def Discount.weight [Field K] (d : Discount K) : WaitLaw K → K :=
+  WaitLaw.discount d.rate d.factor
+
+def Discount.Fits {S : GameSig} {X : Type} (d : Discount ℝ) (W : WorldModel S X ℝ) : Prop :=
+  W.FactorFits d.rate d.factor
+
+def Discount.Tied {S₁ S₂ : GameSig} {X₁ X₂ : Type} [Semiring K] (d₁ d₂ : Discount K)
+    (W₁ : WorldModel S₁ X₁ K) (W₂ : WorldModel S₂ X₂ K) : Prop :=
+  d₁.rate = d₂.rate ∧ W₁.FactorsTied W₂ d₁.factor d₂.factor
+```
+
+**[compiled]** A `Discount` is how a metric discounts at one place of its formula, in one
+model: the rate per unit of real time, and the factor per time unit of the model. `Fits` says
+that the factor is the one that the rate and the model's time unit determine (real numbers).
+`Tied` says of two models of one modeller that the rate is the same and the factors are tied
+(Section 2.7); it is the hypothesis of statements about two models in a generic field.
+
+```lean
 structure GACObject (K : Type) where
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → K → Profile S K → S.M → Γ → X → K
+    HumanModel S (GoalSet Γ A X K) A X K → Discount K → Profile S K → S.M → Γ → X → K
+structure IPObject (K : Type) where
+  val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
+    HumanModel S (GoalSet Γ A X K) A X K → Discount K → Profile S K → S.M → X → K
+structure CountObject (K : Type) where
+  val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
+    HumanModel S (GoalSet Γ A X K) A X K → Discount K → Profile S K → S.M → X → K
+structure PPObject (K : Type) where
+  val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
+    HumanModel S (GoalSet Γ A X K) A X K → Discount K → Profile S K → List S.M → X → K
+structure TPObject (K : Type) where
+  val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
+    HumanModel S (GoalSet Γ A X K) A X K → Discount K → Discount K → Profile S K →
+      List S.M → X → List (Move S X) → K
+structure LPObject (K : Type) where
+  val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
+    HumanModel S (GoalSet Γ A X K) A X K → Discount K → Discount K → Profile S K →
+      Profile S K → List S.M → X → K
+
+structure TPObject (K : Type) where
+  val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
+    HumanModel S (GoalSet Γ A X K) A X K → Discount K → Discount K → Profile S K →
+      List S.M → X → List (Move S X) → K
+structure LPObject (K : Type) where
+  val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
+    HumanModel S (GoalSet Γ A X K) A X K → Discount K → Discount K → Profile S K →
+      Profile S K → List S.M → X → K
 
 structure LPObject (K : Type) where
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → K → Profile S K → Profile S K → List S.M → X → K
+    HumanModel S (GoalSet Γ A X K) A X K → Discount K → Discount K → Profile S K →
+      Profile S K → List S.M → X → K
 
 structure SyncGACObject (K : Type) where
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
     SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → Γ → St → K
+structure SyncIPObject (K : Type) where
+  val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
+    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → K
+structure SyncCountObject (K : Type) where
+  val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
+    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → K
+structure SyncPPObject (K : Type) where
+  val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
+    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → K
+structure SyncTPObject (K : Type) where
+  val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
+    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → List St → K
+structure SyncLPObject (K : Type) where
+  val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
+    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → K
+
+structure SyncPPObject (K : Type) where
+  val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
+    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → K
+structure SyncTPObject (K : Type) where
+  val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
+    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → List St → K
+structure SyncLPObject (K : Type) where
+  val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
+    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → K
 ```
 
-**[compiled]** (all twelve; `IPObject`, `CountObject`, `PPObject`, `TPObject` and the other
-objects of the first domain follow the same pattern).
+**[compiled]** (all twelve; `IPObject`, `CountObject`, `PPObject` and the other objects of the
+first domain follow the same pattern).
 
-- A general object takes the world model, the record over goal sets with volume, the factor γ
-  of this model (Section 2.7), the modeller's own policy, then what it evaluates. The objects of
-  the first domain take no γ: all models of that domain have the same time unit
-  (Section 2.11), and their signatures are those of today with the new `SyncModel`.
+- A general object takes the world model, the record over goal sets with volume, the discount
+  of this model, the modeller's own policy, then what it evaluates. GAC, IP, the count and PP
+  take one discount, that of equation (1). TP and LP take two: that of equation (1) and their
+  own, for the sum of equation (4) (Section 2.7).
+- The objects of the first domain take no discount: all models of that domain have the time
+  unit 1 (Section 2.11), so the factors are fixed with the object. Their signatures are those
+  of today with the new `SyncModel`, with one difference: the three that aggregate over humans
+  (PP, TP, LP) take in addition the list of the humans that are counted (ruling 12).
 - The objects are objects of models without exits and without inputs (Section 7.2).
 - What a general object evaluates for a goal of a human, as a term: the capability under the
-  record's policies, `H.cap W.toEventGameForm (W.weight (WaitLaw.discount ω γ)) π h
-  (fun _ _ => 0) g` (**[compiled]**). In `LPObject` the law of the paths is generated by
-  `H.plain W.toEventGameForm ρ`, that is by π⁰_H and the own policy.
+  record's policies, with the weight of the discount d of equation (1),
+  `H.cap W.toEventGameForm (W.weight d.weight) π h (fun _ _ => 0) g` (**[compiled]**). The
+  rate and the factor both occur in it, through `d.weight`. In `LPObject` the law of the paths
+  is generated by `H.plain W.toEventGameForm ρ`, that is by π⁰_H and the own policy.
 - `CountObject` is polymorphic in the labels. Statements about the count on trajectory goals
   take `TrajectoryGoals` as a hypothesis. (In Version 1 the count read `H.cond h [c]`, which
   type-checks only for labels that are lists; the Lean review, item 14. Aim labels remove
@@ -1763,11 +1843,12 @@ def stepLaw [Mul K] (F : SyncForm n St Ar Ah K) (πr : St → FinDist K Ar)
   (πr s).bind fun ar => (σ s).bind fun as => F.trans s ar as
 ```
 
-**[compiled]** A model of the first domain is given directly with the two kinds of believed
-behaviour (rulings 4 and 22): `cond h g`, which is π_H(g_h), the joint law of the humans' joint
-action while h has the goal g; and `joint`, which is π⁰_H. Each is one law of the joint action
-per state (Section 3.1). Goals are state-set
-goals with the volume 1, so the aim of a goal is the goal.
+**[compiled]** (`IsJoint` and `stepLaw` stand in the port, file `SpecSync`, and write σ for a
+joint law; this note writes ν.) A model of the first domain is given directly with the two
+kinds of believed behaviour (rulings 4 and 22): `cond h g`, which is π_H(g_h), the joint law of
+the humans' joint action while h has the goal g; and `joint`, which is π⁰_H. Each is one law of
+the joint action per state (Section 3.1). Goals are state-set goals with the volume 1, so the
+aim of a goal is the goal.
 
 - The laws: the form is well-formed; no goal is listed twice; `joint` and every `cond h g` of a
   listed goal satisfy `IsJoint`; coverage. The product of individual policies on their menus is
@@ -1784,11 +1865,11 @@ def recorded (F : SyncForm n St Ar Ah K) (t : (sig2 F).M → Option (sig2 F).B) 
   (List.finRange n).filterMap fun j => (t (SyncMover.human j)).bind Prod.snd
 
 def toInfoPolicy [DivisionRing K] [DecidableEq K] (F : SyncForm n St Ar Ah K)
-    (σ : St → FinDist K (List Ah)) : InfoPolicy (sig2 F) K := fun e t =>
+    (ν : St → FinDist K (List Ah)) : InfoPolicy (sig2 F) K := fun e t =>
   match e with
   | .human k =>
       match t (SyncMover.human k) with
-      | some b => (condNext (σ b.1) (recorded F t) (F.humanMenu k b.1)).map SyncAct.h
+      | some b => (condNext (ν b.1) (recorded F t) (F.humanMenu k b.1)).map SyncAct.h
       | none => FinDist.zero
   | _ => FinDist.zero
 
@@ -1807,13 +1888,95 @@ def SyncModel.toHumanModel [Field K] [DecidableEq K] (M : SyncModel n St Ar Ah �
     | .human h => toInfoPolicy M.toSyncForm (M.cond h g)
     | _ => toInfoPolicy M.toSyncForm M.joint
   joint := toInfoPolicy M.toSyncForm M.joint
+
+def SyncModel.toWorld [Semiring K] (M : SyncModel n St Ar Ah Γ K)
+    (Ψ : FinDist K (SyncState St Ar Ah)) :
+    WorldModel (sig2 M.toSyncForm) (SyncState St Ar Ah) K :=
+  { toGame M.toSyncForm with importance := Ψ, unit := 1 }
+
+example [Semiring K] (M : SyncModel n St Ar Ah Γ K) (Ψ : FinDist K (SyncState St Ar Ah)) :
+    (M.toWorld Ψ).unit = 1 ∧ (M.toWorld Ψ).toEventGameForm = toGame M.toSyncForm :=
+  ⟨rfl, rfl⟩
 ```
 
 **[compiled]** A joint law becomes a policy that reads the tuple of the humans' information
 states: human k draws from the conditional law of entry k given the recorded sub-moves
-(Section 3.3). The record of a model: the robot is the modeller's own mover; the relevant humans
-are the n humans at every state. That the interpreted policies are legal is not claimed
-(Section 3.3, the last point on legality).
+(Section 3.3). The record of a model: the robot is the modeller's own mover; the relevant
+humans are the n humans at every state.
+
+**The map to a world model.** A model of the first domain has no weight on its states and no
+real time. `toWorld` takes Ψ as an argument and sets the time unit to 1 (the example, by
+`rfl`). The pair of `M.toWorld Ψ` and `M.toHumanModel` is the image of M in the general layer.
+The objects of the first domain do not read Ψ: the goals are listed, with the volume 1.
+
+**The laws of the record.** `toHumanModel` satisfies the laws of Section 6.2 as printed, given
+one hypothesis:
+
+```lean
+abbrev syncBelieved (F : SyncForm n St Ar Ah K) : (sig2 F).M → Bool :=
+  believed (sig2 F) fun i => decide (i = SyncMover.robot)
+
+def ProbAtDraws [DivisionRing K] [DecidableEq K] [PartialOrder K] (F : SyncForm n St Ar Ah K)
+    (ν : St → FinDist K (List Ah)) : Prop :=
+  ∀ x p, ((toGame F).pre x).Charges p → syncBelieved F p.1 = true →
+    ((toGame F).liftInfo (syncBelieved F) (toInfoPolicy F ν) p.1 p.2).IsProb
+
+theorem toInfoPolicy_legalOn [DivisionRing K] [DecidableEq K] [PartialOrder K]
+    (F : SyncForm n St Ar Ah K) {ν : St → FinDist K (List Ah)} (h : ProbAtDraws F ν) :
+    (toInfoPolicy F ν).LegalOn (toGame F) (syncBelieved F)
+
+theorem SyncModel.toHumanModel_wf [Field K] [DecidableEq K] [PartialOrder K]
+    (M : SyncModel n St Ar Ah Γ K) (hj : ProbAtDraws M.toSyncForm M.joint)
+    (hc : ∀ h, ∀ g ∈ M.goals h, ProbAtDraws M.toSyncForm (M.cond h g)) :
+    M.toHumanModel.WF (toGame M.toSyncForm) GoalSet.toGoalFamily
+```
+
+**[proved in scratch]** (file `V21Sync`). Exactly what is and is not claimed:
+
+- *Proved without a hypothesis:* an interpreted policy puts mass only on the menus
+  (`toInfoPolicy_onMenu`), and the clauses of `HumanModel.WF` that are not about legality.
+- *The hypothesis* `ProbAtDraws`: at every draw of a human's sub-move that the form makes, the
+  conditional law is a probability.
+- *Not proved:* that `IsJoint` gives `ProbAtDraws`. The argument: at a draw the recorded
+  sub-moves are menu actions of the humans before k; the conditional law, or at a prefix of
+  mass 0 the law of the entry alone, sums to 1 over the menu of k because the joint law is a
+  probability that charges joint actions only. **[checked]** (script `others_marginal.py`: no
+  conditional law that is not a probability, for 1644 random joint laws at every prefix). This
+  is the one open obligation between `IsJoint` and the laws of the record; it belongs to the
+  batch (Section 11.2).
+
+**The two properties of Section 6.3 in the first domain.**
+
+```lean
+def dropHuman (h : Fin n) (d : FinDist K (List Ah)) : FinDist K (List Ah) :=
+  d.map fun as => as.eraseIdx h.val
+
+def SyncModel.OthersIgnoreGoal [Semiring K] (M : SyncModel n St Ar Ah Γ K) (h : Fin n) : Prop :=
+  ∀ g ∈ M.goals h, ∀ g' ∈ M.goals h, ∀ s,
+    (dropHuman h (M.cond h g s)).toFinsupp = (dropHuman h (M.cond h g' s)).toFinsupp
+
+def SyncModel.OthersAsJoint [Semiring K] (M : SyncModel n St Ar Ah Γ K) (h : Fin n) : Prop :=
+  ∀ g ∈ M.goals h, ∀ s,
+    (dropHuman h (M.cond h g s)).toFinsupp = (dropHuman h (M.joint s)).toFinsupp
+
+theorem SyncModel.OthersAsJoint.ignoreGoal [Semiring K] {M : SyncModel n St Ar Ah Γ K}
+    {h : Fin n} (hM : M.OthersAsJoint h) : M.OthersIgnoreGoal h
+
+def bothUnlike : FinDist ℚ (List Bool) := ⟨[([true, false], 1/2), ([false, true], 1/2)]⟩
+
+example : (dropHuman (0 : Fin 2) bothSame).toFinsupp
+    = (dropHuman (0 : Fin 2) bothUnlike).toFinsupp := by
+  ext l
+  simp [dropHuman, bothSame, bothUnlike, FinDist.toFinsupp, FinDist.map, FinDist.expect,
+    add_comm]
+```
+
+**[proved in scratch]** (the theorem and the example). `dropHuman h d` is the law of the
+actions of the humans other than h. The two properties compare these laws: between two goals
+of h, and between a goal of h and no condition. They are stated on the joint laws themselves,
+so no order of sub-moves occurs in them. The example: the two laws of Section 6.3, (L, L) or
+(R, R) and (L, R) or (R, L), give the other human the same law. That the general properties of
+the interpreted record are equivalent to these is an obligation of the batch (Section 11.2).
 
 ### 8.3 The first domain as a predicate
 
@@ -1825,13 +1988,14 @@ counts.
 |---|---|
 | `gameWF`, `draw_same`, `stage_le`, `owner_robot`, `owner_human`, `owner_chance`, `wp_iff`, `stage_next`, `observed` | unchanged, with `humans` for `D.humans` |
 | `hidden` | for the movers other than the owner of the sub-move (Section 3.3) |
-| `dataWF` | the laws of the record (Section 6.2) and of its goal sets |
+| `dataWF` | the laws of the record (Section 6.2, with legality at the draws) and of its goal sets |
 | `flat` | unweighted (Section 6.3) |
 | `reach`, `coverage` | the same, with the carrier of the goal set |
 | `robot` | `H.own i = true` exactly for `i = r` (`H.own` for `D.ai`) |
 | new: who counts | `H.relevant x = humans` at every state |
 | new: finitely many goals | the goal set of every human is listed |
 | new: time | a move that ends a round has the law `units 1`, every other move `none` |
+| new: time unit | `W.unit = 1` (Section 2.11) |
 
 - Version 1 added the clause "the players other than the robot are exactly the listed humans".
   It is false in every product: the signature of a product has pairs of movers, and the pair of
@@ -1847,7 +2011,7 @@ counts.
 | Operation | After | Hypotheses of its statements |
 |---|---|---|
 | `addGoal M h t σ` | σ is the joint law of the humans while h has the new goal | `IsJoint` for σ |
-| `addHuman M menu goals' target' cond' joint'` | takes the joint laws of the n + 1 humans | under each of them the first n humans act as under the old law; for the laws conditioned on a goal of the new human the old model has nothing to compare with, so the hypothesis there is "as under the old `joint`" (`OthersAsJoint`, Section 6.3) |
+| `addHuman M menu goals' target' cond' joint'` | takes the joint laws of the n + 1 humans | under each of them the law of the actions of the first n humans is the old law (a marginal law, as in `dropHuman`); for the laws conditioned on a goal of the new human the old model has nothing to compare with, so the hypothesis there is "as under the old `joint`" (`OthersAsJoint` of the first domain, Section 8.2) |
 | `delay M s₀ ar ah` | at the new state every joint law is the point mass on the joint action in which each human plays `ah` | none |
 | `prod M₁ M₂` | `cond` and `joint` are products: two independent draws of joint actions, zipped | `prod_stepLaw` for two joint laws needs `IsJoint` for both: the zip cuts lists of unequal length (the mathematics review, item 9: with one human and a list of length 2 the product law gives (1, 1) and the product of the laws (2, 1)) |
 | `HumanModel.addGoal H h m v σ` | the volume v in place of the weight; σ a believed joint policy for the new aim; no `avg'` | as today |
@@ -1867,9 +2031,9 @@ of the zipped sequence is the product of the two volumes exactly if p₀ = p₀�
 | Statements | Today | After |
 |---|---|---|
 | `SyncForm.okPrefix_iff`, `toProfile_legal`; `delay_form_wf`, `delay_not_wf`; `prod_jointAction`, `prod_hasHorizon`, `prod_horizon_eq`, `prod_terminal_eq`; `FinDist.Charges.of_prod`, `syncProd_isMove`, `syncProd_isTerminal`; `IsSync.prod_hasHorizon`, `IsSync.prod_horizon_eq`; the lemmas of `Trial/Power/Data.lean` that are not about the record | proved | unchanged in content |
-| `toPowerData_flat`; `addGoal_wf`; the toy data | proved | restated for the record (`toHumanModel_unweighted`; the clause on policies); `powerData_avgReadsInfo` goes |
+| `toPowerData_flat`; `addGoal_wf`; the toy data | proved | restated for the record (`toHumanModel_unweighted`, a statement of the batch that is not in the scratch files; the clause on policies); `powerData_avgReadsInfo` goes |
 | the examples by computation (`stepLaw_zero`, `pathLaw_eq_stepLaw`, `game_closed`, `pathLaw_eq_stepLaw2`, `stepLaw2_zero`) | proved | restated with `prodJoint`; the example of Section 3.1 is added |
-| `toGame_wf`, `toGame_waypointBeforeEnd`, `toPowerData_wf`, `toGame_isSync` | open | restated without `factor` and `mass`, for `toHumanModel` and the new `IsSync` |
+| `toGame_wf`, `toGame_waypointBeforeEnd`, `toPowerData_wf`, `toGame_isSync` | open | restated without `factor` and `mass`, for `toHumanModel` and the new `IsSync`. `toPowerData_wf` becomes `toHumanModel_wf`, **[proved in scratch]** given `ProbAtDraws` (Section 8.2). `toGame_isSync` needs its clause `dataWF`, and so in addition the open obligation that `IsJoint` gives `ProbAtDraws` |
 | `toGame_instantSubmoves` | open | **[proved in scratch]** (Section 2.11) |
 | `toGame_nextWaypointAt` | open | restated: the factor is δ(`units 1`), the policy a joint law with `IsJoint` |
 | `nextWaypointAt_eq` | proved | the same equation with w and σ |
@@ -1881,17 +2045,18 @@ of the zipped sequence is the product of the two volumes exactly if p₀ = p₀�
 - **The paper's equations stand.** Section 6.6 writes equations (1) to (5) in the notation of
   this note. The framework departs from two sentences of the paper's prose only: the sentence
   that gives a policy for a whole profile of goals, and the clause of axiom (C1) that the
-  policy of the others "is averaged over all possible goals" (the user: "i was sloppy in the
-  paper it seems").
+  policy of the other humans "is averaged over all possible goals" (the user: "i was sloppy in
+  the paper it seems").
 - **The policy for a profile of goals, π_ℋ(s, g), is not a datum of the framework.** Averaging
   it is one named way of obtaining π_H(g_h) and π⁰_H, and no part of a definition.
 - **Axiom (C1)** is formalised without the averaging clause: the capability depends only on the
   probabilities of trajectories under π_r and π_H(g_h). Every other axiom is formalised as
   printed (part (e) of task 2.1).
 - **The paper's setting inside the framework.** In equation (1) of the paper the policy of the
-  others does not depend on g_h. The framework allows that dependence (ruling 4), so the
-  paper's setting is the special case in which the others do not react to the goal of h
-  (`OthersIgnoreAim`, Section 6.3).
+  players other than h does not depend on g_h. The framework allows that dependence
+  (ruling 4), so the paper's setting is the special case in which they do not react to the
+  goal of h (`OthersIgnoreAim`, Section 6.3; in the first domain `OthersIgnoreGoal`,
+  Section 8.2).
 - **The embedding theorem** (task 3.1) is a statement about models of the first domain, which
   are given directly with π_H(g_h) and π⁰_H (Section 8.2).
 - Version 1 said that π_ℋ(s, g) "is admitted as it stands". That sentence is withdrawn (the
@@ -1901,61 +2066,109 @@ of the zipped sequence is the product of the two volumes exactly if p₀ = p₀�
   possible goals"), and the entries for (C1) in task 3.8 and in the glossary of axioms (plan
   3780, 3814), which note the one clause that is left out.
 
-## 9. Models of partial scope (rulings 11, 13, 15, 16)
+## 9. Models of partial scope (rulings 11, 13, 14, 15, 16, 24)
 
 ### 9.1 What a family of models is
 
-A robot holds models, links between them, inputs at blind spots, and a belief about where it is
-(`model-families.md`, Sections 1 and 2). A link from a coarse model to a fine one says which
-pairs of a pre-event state and an action of the coarse model the fine model describes, where the
-fine model then starts (the entry law), and to which coarse state each terminal state of the
-fine model belongs (the exit map):
+A modeller holds models, links between them, inputs at blind spots, and for each model a belief
+about the present state (`model-families.md`, Sections 1 and 2). In both notes M₀ is the
+coarser or wider of two models and M₁ the finer or narrower one.
+
+A link is directed, from a model with the states X to a model with the states Y:
 
 ```lean
-structure Link (S₁ : GameSig) (X₁ X₀ K : Type) where
-  beneath : S₁.E → X₁ → S₁.A → Bool
-  entry : S₁.E → X₁ → S₁.A → FinDist K X₀
-  exit : X₀ → X₁
+structure Link (S : GameSig) (X Y K : Type) where
+  same : X → Y → Prop
+  handAt : X → Option (FinDist K Y)
+  handUnder : S.E → X → S.A → Option (FinDist K Y)
 ```
 
-**[compiled]** (the type only; no law, no statement). Links are outside the single-level types
-and are designed at Stage 6.
+**[compiled]** (the type only; no law, no statement).
+
+- `same x y`: the states x and y can describe the same situation. This is the correspondence
+  of the states on the part of reality that both models describe. For a nested pair it is the
+  graph of the map from the fine states to the coarse states.
+- `handAt x`: at the state x the description passes to the other model, with this law of its
+  states. It serves two cases. An exit: a terminal state of this model at which the other
+  model goes on; the law is a point mass where the exit belongs to one state of the other
+  model (the exit map), and a spread law where the other model is finer there. And a fine
+  model beneath a coarse *state*: the law with which the fine model is entered there (the
+  user's example of two levels).
+- `handUnder e y a`: beneath the action a at the pre-event state y, the other model describes
+  what happens during the step, and starts with this law. This is the entry law of ruling 24,
+  given the state and the coarse action.
+- The entry law is thus in the link and in neither model (ruling 24).
+
+A nested pair has a link down, from M₀ to M₁, with the entry laws, and a link up, from M₁ to
+M₀, with the exit map. Two models neither of which contains the other have two links with the
+hand-overs at their exits, and the correspondence on the overlap. Links are outside the
+single-level types and are designed at Stage 6. The type is printed to show that one shape
+covers a fine model beneath a coarse action, a fine model beneath a coarse state, and two
+models side by side.
 
 ### 9.2 What was examined
 
 1. *A fine model of a region of a coarse one*, with exits where the coarse state changes: the
-   user's example of two levels, worked on paper in `model-families.md`, Section 3.
-   **[one route]** It needs boundary values, the exit map, and inputs for group players.
+   user's example of two levels, worked on paper in `model-families.md`, Section 3. It needs
+   boundary values, the exit map, and inputs for group players. The count over two levels is
+   **[checked]** against an enumeration of the sequences (120 random pairs of models, ζ = 2,
+   exact; script `t_family.py` of the mathematics check of Version 2); the rest is
+   **[one route]**.
 2. *A fine model beneath one pair of a coarse state and a coarse action* (the case of the
-   nested-model drafts; `model-families.md`, Section 6). The coarse step is replaced by the affine
-   summary of the fine model: a constant c* and a kernel K* onto the coarse landing states, both
-   computed by the metric. Two routes: c* and K* as inputs at the coarse move (Section 7.2), or one
-   spliced model. They agree: **[checked]** with exact arithmetic on 300 random instances
-   (`v2-scripts/refine_pair.py` in private storage). The first route needs nothing of the core
-   beyond the weight per move, and reaches only landing states to which the coarse model gives a
-   probability other than 0. The second needs an operation on models that is not designed.
-3. *Universes.* A map from codes to models of different types lies one universe up, and the
+   nested-model drafts; `model-families.md`, Section 6). The coarse step is replaced by the
+   affine summary of the fine model: a constant c* and a kernel K* onto the coarse landing
+   states, both computed by the metric. Two routes: c* and K* as inputs at the coarse move
+   (route A, Section 7.2), or one spliced model (route B).
+   - They agree where every exit of the fine model belongs to a landing state to which the
+     coarse model gives a probability other than 0. **[checked]** with exact arithmetic on 300
+     random pairs of models (`v2-scripts/refine_pair.py` in private storage) and on 400 more
+     (`t_family.py`).
+   - Where the fine model can end elsewhere, route A drops that mass: of 400 random pairs, 266
+     had such an exit, and the routes agreed in 35 of those. Route B is then the right one.
+   - Route A needs nothing of the core beyond the weight per move and the contribution of
+     Section 7.2. Route B needs an operation on models that is not designed.
+   - In the consistent case the input weight is the metric's weight of the summarised law of
+     the waiting time. **[checked]** (296 random pairs, exact; script `t_consistent.py`).
+3. *Two models neither of which contains the other* (ruling 13; `model-families.md`,
+   Section 7). Each hands over to the other at some of its exits. A linear quantity over the
+   two models is the solution of one joined linear system on the states of both, with the
+   hand-overs as instant moves that are not waypoints.
+   - It is well posed if play is finite across the family, or if every cycle through
+     hand-overs loses weight.
+   - Where the two models disagree on the overlap, a situation that both describe has two
+     values, one in each model; which one is used is the metric's rule (ruling 15).
+   - The two values agree where the correspondence relates only states that contribute
+     equally and send equal weighted mass into every class of related states.
+   - For the count with ζ ≠ 1 a hand-over with a spread law cannot be replaced by mixing the
+     counts of the entry states.
+
+   **[checked]** with exact arithmetic (`v2-scripts/overlap.py` in private storage; the
+   figures are in `model-families.md`, Section 7.5).
+4. *Universes.* A map from codes to models of different types lies one universe up, and the
    codes stay in `Type`. **[compiled]** (the Lean review).
 
-Not examined: a metric that reads two models neither of which contains the other; more than two
-levels; sequence goals across levels (how the waypoints of a fine model count for a coarse
-goal); the choice between coarse actions when each has its own fine model; ambiguity across
-levels; how a family is stored in a robot's state and updated.
+Not examined: more than two models; sequence goals across models (how the waypoints of a fine
+model count for a coarse goal); the choice between coarse actions when each has its own fine
+model; ambiguity across models; quantities across two overlapping models that are not linear,
+beyond the one statement on the count; how a family is stored in a robot's state and updated.
 
 ### 9.3 What the single-level types permit, and what they leave out
 
 - *Exits.* A terminal state is a state where the description ends. The boundary values are an
   argument (Section 7.2). No marker for exits is added now (Section 11.1, item 6).
 - *Skipped steps.* A weight and a contribution for a marked move (Section 7.2).
-- *One discount rate.* The factors of two models are e^(−ωu₁) and e^(−ωu₂) (ruling 20), so a
-  metric over two levels discounts consistently; boundary values are values at a moment and
-  need no conversion.
-- *One record for each model.* Nothing presupposes one record per world. Reading: "per robot"
-  (ruling 9) means a record for each model that the robot holds. Labels of goals and aims do
-  not depend on the states, so two models can use the same labels.
-- *Left out, for Stage 6:* links; the correspondence of the movers of two models; over which
-  goals a metric on two levels integrates (`model-families.md`, Section 4); the spliced model.
-- *No constraint between two models* is in the types (ruling 15).
+- *One discount rate for each place of discounting.* The factors of two models are e^(−ωu₁)
+  and e^(−ωu₂) (ruling 20); in a generic field they are tied (`Discount.Tied`). So a metric
+  over two models discounts consistently; boundary values are values at a moment and need no
+  conversion.
+- *One record for each model.* Nothing presupposes one record per world. Reading: "per
+  modeller" (rulings 9 and 25) means a record for each model that the modeller holds. Labels
+  of goals and aims do not depend on the states, so two models can use the same labels.
+- *Left out, for Stage 6:* the laws of links; the correspondence of the movers of two models;
+  over which goals a metric on two models integrates (`model-families.md`, Section 4); the
+  joined model as an operation on models.
+- *No constraint between two models* is in the types (ruling 15). The two named special cases,
+  consistent and contained, are defined for each datum in `model-families.md`, Section 8.
 
 ## 10. What the batch then changes
 
