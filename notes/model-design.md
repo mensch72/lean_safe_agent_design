@@ -1,24 +1,36 @@
-# Models after the rulings of 3 and 4 December 2026: specification, Version 2
+# Models after the rulings of 3 and 4 December 2026: specification, Version 2.1
 
 Status: a specification for the user's review (plan Section 8.7, rule 35: specification before
 code). Nothing in it is applied: no Lean file, no decision text of `plan.md` and no entry of
-`DECISIONS.md` is changed by this note. Version 2 replaces Version 1 (commit `d7766eb`). It
-follows rulings 1 to 22 of `what-belongs-where.md` and answers every finding of the three
-independent checks of Version 1 (its mathematics, its Lean, its conformance with the rulings and
-the sources); Section 12 lists them one by one. The batch that applies the specification is
-described in Section 10 and is not started (ruling 14).
+`DECISIONS.md` is changed by this note. Version 2.1 replaces Version 2 (commit `6410b3d`), which
+replaced Version 1 (commit `d7766eb`). It follows rulings 1 to 25 of `what-belongs-where.md`.
+It answers every finding of the three independent checks of Version 1 (Section 12) and of the
+conformance check of Version 2, and takes up what the scripts of a mathematics check of
+Version 2 show; that check was stopped before it reported, so its scripts were run and read
+for this version by the writer and not by an independent reviewer (Section 13). The batch that
+applies the specification is described in Section 10 and is not started (ruling 14).
+
+**Revision in progress.** Revised to Version 2.1 so far: this header and Sections 0 to 2.6.
+The text from Section 2.7 on is still that of Version 2 and is revised section by section.
 
 How to read it.
 
 - Each section first says, in mathematics and plain words, what is defined and what each
   statement says; then it gives the Lean shape; then it says what changes in the files.
 - **The Lean code of this note is compiled.** Every snippet stands, as printed, in a scratch
-  file outside the repository that type-checks against the built library. The scratch files are
-  in private storage, folder `reviews/2026-12-04-model-design/lean-scratch-v2/` (`V2Time`,
-  `V2Form`, `V2Goals`, `V2Sync`, `V2Objects`; no `sorry`), and build on the Lean reviewer's
-  port of the core (`lean-scratch/` beside them). In the scratch files the part of the core that
-  does not read waiting times is that port, reached through a coercion; in the batch there is
-  one form and no coercion.
+  file outside the repository that type-checks against the built library, without `sorry`.
+  The scratch files are in private storage, folder `reviews/2026-12-04-model-design/`.
+  - Folder `lean-scratch-v2/`, written for this specification: `V2Time` (Sections 2.4, 2.7 to
+    2.9), `V2Form` (Sections 2.5, 2.6, 3.2, 3.4, 3.5, 4.2, 5.3, 7.2), `V2Goals` (Sections 5,
+    6), `V2Sync` (Sections 3.3, 8.2), `V2Objects` (Sections 2.5, 7, 8.1, 9.1) and `V21Sync`
+    (Section 8.2, the laws of the record of the first domain).
+  - Folder `lean-scratch/`, the Lean reviewer's port of the core, on which these build. Some
+    snippets stand only there: the pieces and laws of waiting times with `weightOf`, `discount`
+    and `length` (`SpecWait`); `StatePolicy` (`SpecFinP`); `InfoPolicy` and `ReadsInfo`
+    (`SpecInfo`); `info'` (`SpecInfo2`); `MergedAlong` (`SpecModels`); `IsJoint` and `stepLaw`
+    (`SpecSync`).
+  - In the scratch files the part of the core that does not read waiting times is the port,
+    reached through a coercion; in the batch there is one form and no coercion.
 - Marks. **[compiled]**: the snippet type-checks. **[proved in scratch]**: the statement is
   proved there without `sorry`. **[checked]**: verified by a second route, which is named.
   **[one route]**: derived by hand once and not checked otherwise. A design statement without a
@@ -27,27 +39,35 @@ How to read it.
   (unchanged since). "Plan n" is line n of `plan.md` there.
 - Notation: K the scalars; S a signature (`GameSig`); X the states; G an event game form; W a
   world model; x a state; (e, y) a draw, that is an event type and a pre-event state; a an
-  action; m = (x; e, y, a, x′) a move; ω the discount rate of a metric, per unit of real time;
-  u the time unit of a model, in real time.
+  action; m = (x; e, y, a, x′) a move; σ a state policy; ω a discount rate of a metric, per
+  unit of real time (ω_h in equation (1), ω_r in equation (4)); u the time unit of a model, in
+  real time; ν a joint law of the first domain, one law of the humans' joint action for each
+  state (the two declarations `IsJoint` and `stepLaw`, quoted from the port, write σ for it).
+- Two groups of players are kept apart. The **believed players** of a record are all players
+  except the modeller's own movers. The **players other than h** are all players except the
+  human h.
 - The two believed behaviours (ruling 22). **π_H(g_h)** is the believed joint behaviour of the
-  other players given the goal g_h of the human h; in the record it is the field `cond`
+  believed players given the goal g_h of the human h; in the record it is the field `cond`
   (Section 6.1). **π⁰_H** is the believed joint behaviour that is not conditioned on any goal;
   it is the field `joint`. π_r is the modeller's own policy, the argument of the metrics.
 
-## 0. Who holds what (rulings 9, 10, 13, 17)
+## 0. Who holds what (rulings 9, 10, 13, 17, 23, 25)
 
-- **A modeller** is a robot, or the analyst when the analyst evaluates a metric. Every model is
-  one modeller's. Each robot has its own models, goal sets for the humans, relevant humans and
-  beliefs about behaviour; nothing is one model that all agents have in common. In the analyst's
-  finest model, which stands for reality, a robot's models are attributes of that robot's state
-  (how they are stored there is the work of Stages 5 and 6 and is not designed here).
+- **A modeller** is the analyst or a robot. Each of them holds a hierarchy of models
+  (ruling 25, which reads ruling 9 as "per modeller"). Every model is one modeller's: its own
+  world model, goal sets for the humans, relevant humans and beliefs about behaviour. Nothing
+  is one model that all agents have in common. The analyst's finest model is taken as reality.
+  A robot's models are attributes of that robot's state in it (how they are stored there is the
+  work of Stages 5 and 6 and is not designed here).
 - **What a modeller holds** (`model-families.md`, Section 2): models, each a world model
-  (Section 4) with a record of the other players (Section 6); links between its models
-  (Section 9); the inputs at the blind spots of its models, held next to the metric that it uses
-  (Section 7); and its belief about the present state (Section 7).
+  (Section 4) with a record of the other players (Section 6; that there is one record for each
+  model is a reading, Section 9.3); links between its models (Section 9); the inputs at the
+  blind spots of its models, held next to the metric that it uses (Section 7); and for each
+  model its belief about the present state (ruling 23; Section 7.3).
 - **Whose behaviour is open** (ruling 17). In a modeller's model only the policy of the modeller's
   own movers is open: it is the argument of the metrics, π_r. The behaviour of every other player,
-  human or robot, is believed and stands in the record, as π_H(g_h) and π⁰_H. For the analyst the
+  human or robot, is believed and stands in the record, as π_H(g_h) and π⁰_H; these are the
+  believed players. For the analyst the
   own movers are those whose policies the analyst varies (decision 13); in the first domain this is
   the one robot.
 - **Who is a human** may depend on the state, and a robot may be unsure of it. The relevant
@@ -58,7 +78,9 @@ How to read it.
   special case that this note types; Section 9 says what was examined beyond it.
 - **Each robot has its own decision procedure** (ruling 10), which may combine several metrics.
   Reading, to be corrected if wrong: the metrics a robot uses, and their parameters, are then per
-  robot too. No type depends on this reading.
+  robot too. No type depends on this reading. What the robot does when it is unsure of the
+  present state, and how it treats ambiguity, are rules of its decision procedure or of its
+  metrics; no common type fixes them (rulings 23 and 24).
 - **"Shared"** is used of code only: a type in a module common to the libraries `Power`, `CIRL`,
   `Steerability` and later `Responsibility` (ruling 8). It never means a model common to agents.
 
@@ -77,16 +99,18 @@ chance, which small events it skips).
 |---|---|---|
 | Movers, states, event types, menus, information maps, the law of the next draw, the landing kernel, the waypoint flag, the rank | world model | 2.5 |
 | The law of the duration of every move; the time unit in real time | world model | 2 |
-| The importance measure Ψ | world model | 4 |
+| The weight on the states: the importance measure Ψ, in a discrete model a vector of weights. Every model has its own (ruling 25) | world model | 4 |
 | Which movers are the modeller's own; the relevant humans; for each human a family of goals (meaning, aims, and for goal sets their volume; cells and p₀ of a trajectory goal set); the believed behaviour of the other players: π_H(g_h), one joint policy for each aim of each human, and π⁰_H, one that is not conditioned | the modeller's record of the other players | 5, 6 |
-| The modeller's own policy; the resolution of ambiguity; the belief about the present state; the inputs at blind spots; the list of the humans counted | arguments of an evaluation | 7 |
-| ω; the exponents ζ, ξ, η, ρ; scale constants; in a generic field the factor γ per time unit of each model | parameters of a metric | 2.7 |
+| The modeller's own policy; the belief about the present state; the inputs at blind spots; the list of the humans counted | arguments of an evaluation | 7 |
+| How ambiguity is treated (worst case, best case, a bracket, a given resolution, or otherwise) | the rule of each metric or policy; no common type fixes one (ruling 24) | 7.4 |
+| The rates ω_h and ω_r, one per unit of real time for each place where a metric discounts (a reading of ruling 20); the exponents ζ, ξ, η, ρ; scale constants; in a generic field the factors γ_h, γ_r per time unit of each model | parameters of a metric | 2.7 |
 | β_r; the tie rule | parameters of a decision rule | none |
-| Where a finer model starts beneath a coarser one, and to which coarse state each of its exits belongs | a link between two models | 9 |
+| Where a finer model starts beneath a coarser one (its entry law), to which coarse state each of its exits belongs, and where one model takes over from another (ruling 24) | a link between two models | 9 |
 
 Corrections of the sorting of `what-belongs-where.md` (its Section 3): the aiming map is believed
-behaviour and belongs to the record (ruling 19); the belief about the present state, the
-resolution of ambiguity and the inputs at blind spots are added as arguments.
+behaviour and belongs to the record (ruling 19); the belief about the present state and the
+inputs at blind spots are added as arguments (rulings 16 and 23); the treatment of ambiguity is
+a rule of a metric or policy (ruling 24).
 
 ### 1.3 Behaviour inside a coarse world model (ruling 18)
 
@@ -97,7 +121,7 @@ resolution of ambiguity and the inputs at blind spots are added as arguments.
   probabilities are believed, into **ambiguity**: a set of possibilities, the moves of the
   ambiguity agent. Three things of this note are the same idea: the special case "contained" of
   two descriptions (Section 1.4), an input that is only a bracket (Section 7.2), and the
-  resolution of ambiguity in an evaluation (Section 7.4).
+  treatment of ambiguity in an evaluation (Section 7.4).
 - If a human h is a player of the coarse model, and what h does inside a skipped stretch depends
   on the goal of h, then that dependence must appear as a coarse action of h. Otherwise the
   coarse world model would differ from goal to goal. If h is left to chance, the power of h
@@ -111,16 +135,28 @@ resolution of ambiguity and the inputs at blind spots are added as arguments.
   what ruling 18 says and no defect. It does exclude one thing: eliminating a state at which a
   player of the coarse model has a choice that depends on its goal.
 
-### 1.4 Two models of one modeller (ruling 15)
+### 1.4 Two models of one modeller (rulings 15, 25)
 
-The types put no constraint on two models of one robot that describe a common part of reality:
-they are separate beliefs and may disagree, and a metric that reads both says which one it uses
-where. Two named special cases: *consistent* (the coarse description of the common part is
-exactly the summary of the fine one) and *contained* (the coarse description is a set of
-possibilities, and the summary of the fine one lies in it). The same holds of everything that two
-models both have: dynamics, durations, Ψ, goal sets, relevant humans, believed behaviour.
-Statements of consistency in this note: `MergedAlong` for Ψ (Section 4), `GoalSet.IsMerge` for
-goal sets (Section 5.5), the summary of waiting times (Section 2.10).
+The types put no constraint on two models of one modeller that describe a common part of
+reality: they are separate beliefs and may disagree, and a metric that reads both says which
+one it uses where. Two named special cases:
+
+- *consistent*: the coarse description of the common part is exactly the summary of the fine
+  one;
+- *contained*: the coarse description is a set of possibilities, and the summary of the fine
+  one is one of them.
+
+The user ruled this for the descriptions of a part of reality (ruling 15) and for the weights
+on the states (ruling 25: whether two weights agree "is a possible later consistency
+requirement"). That the same holds of everything else that two models both have (durations,
+goal sets, relevant humans, believed behaviour, beliefs about the present state) is a reading
+of this note, to be corrected if wrong.
+
+What *consistent* and *contained* say for each datum is defined in `model-families.md`,
+Section 8. The definitions that are Lean statements in this note: `MergedAlong` for Ψ and for
+two beliefs about the present state (Sections 4.1 and 7.3), `GoalSet.IsMerge` for goal sets
+(Section 5.5), `SameDiscount` for the durations of a summary (Sections 2.8 and 2.10), and
+`Discount.Tied` for the discounting of one metric in two models (Section 2.7).
 
 ## 2. Time (rulings 1, 2, 20)
 
@@ -133,8 +169,14 @@ goal sets (Section 5.5), the summary of waiting times (Section 2.10).
   The finest model is the special case in which the action takes no time and the duration
   depends on the state and the event only.
 - **Ruling 20 (ii).** Real time is common to all models. Each model states its time unit u in
-  real time. A metric has one discount rate ω per unit of real time for all models of a robot;
-  its factor per time unit of a model, γ = e^(−ωu), is not a separate choice.
+  real time. A metric has one discount rate ω per unit of real time for all models of a
+  modeller; its factor per time unit of a model, γ = e^(−ωu), is not a separate choice.
+- *Reading of "one rate", to be corrected if wrong.* The candidate metrics discount at two
+  places: the capability of a human, with γ_h in equation (1), and the robot's sum over time,
+  with γ_r in equation (4) (Section 6.6). "One rate" is read as one rate for each such place:
+  ω_h and ω_r, each common to all models of one modeller, with γ_h = e^(−ω_h u) and
+  γ_r = e^(−ω_r u) in a model with the time unit u. Where this note writes ω and γ without an
+  index, it speaks of one such place.
 
 ### 2.2 The race
 
@@ -206,7 +248,10 @@ def WaitLaw.WF [Semiring K] [PartialOrder K] (l : WaitLaw K) : Prop :=
   triggered event the probabilities are λ_i/Λ and the law is `pure [clock Λ]`.
 - *The number s occurs twice*: as a probability in the law of the next draw and inside the
   pieces. That the two agree is a named property of a state that is one race, not a law of the
-  type: it is lost under sums and mixtures (the conformance review, item 5).
+  type: it is lost under sums and mixtures (the conformance review, item 5). The property
+  *the race at x is stated coherently*: if a move from x has a law that contains a piece
+  `cut Λ n s`, then the draws from x whose moves have the law `units n` have the total
+  probability s in `pre x`. It is defined here in words only.
 - *A rate that changes during the wait* is covered: with the rate λ₁ during the first n units
   and λ₂ afterwards, the law is the mixture of `[cut λ₁ n s₁]` with the weight 1 − s₁ and of
   `[units n, clock λ₂]` with the weight s₁.
@@ -284,10 +329,25 @@ def EventGameForm.InstantSubmoves [Semiring K] (G : EventGameForm S X K) : Prop 
     G.hold m = WaitLaw.none ∧ ∀ p, (G.pre m.dst).Charges p → p.2 = m.dst
 ```
 
-**[compiled]** This changes Version 1 and today's code, where the first draw of an event is the
-one that is discounted. Values at the states between events are the same, because a weight
-function multiplies along a play (Section 2.6); values at states inside an event differ by the
-factor of the event.
+**[compiled]** In words: a move that does not end an event takes no time, and the draw after it
+is taken at the state that it reaches (the pre-event state does not change inside an event).
+
+This changes Version 1 and today's code, where the first draw of an event is the one that is
+discounted. What stays the same and what does not:
+
+- *The same at the states between events*: the kernel to the next waypoint, the capability of
+  a state-set goal and the capability of a sequence. These collect only at moves that end an
+  event, and the weights of the moves of one event multiply. At a state inside an event they
+  differ from today's values by the factor of the event. **[checked]** with exact arithmetic on
+  200 random models whose events have one to three sub-moves (1000 states between events, 1543
+  states inside events, no mismatch; script `t_events.py` of the mathematics check of
+  Version 2).
+- *Not the same*: a linear quantity that also collects at sub-moves. Today its contributions at
+  the sub-moves after the first draw are discounted by the factor of the event; with the
+  duration on the move that ends the event they are not (454 of the 1000 states differ, same
+  script). The new placement is the one that ruling 20 gives: the sub-moves are the selection
+  of the coarse actions, which happens before the time of the step passes. No metric of the
+  plan collects at sub-moves; a later one that does must say which it means.
 
 ### 2.6 The metric's side: a weight for every move
 
@@ -307,8 +367,8 @@ def UnitWeight [PartialOrder K] (w : Move S X → K) : Prop :=
   ∀ m, G.IsMove m → 0 ≤ w m ∧ w m ≤ 1
 
 theorem moveLawAt_isSubProb [PartialOrder K] [IsOrderedRing K] (hG : G.WF)
-    {σ : StatePolicy S X K} (hσ : σ.Legal G) {w : Move S X → K} (hw : G.UnitWeight w) (x : X) :
-    (G.moveLawAt w σ x).IsSubProb
+    {σ : StatePolicy S X K} (hσ : σ.LegalAtDraws G) {w : Move S X → K} (hw : G.UnitWeight w)
+    (x : X) : (G.moveLawAt w σ x).IsSubProb
 
 noncomputable def linValue [AddCommMonoid V] [Module K V] (w : Move S X → K)
     (σ : StatePolicy S X K) (cm : Move S X → V) (κ : Move S X → K) (cont : X → V) : X → V :=
@@ -323,7 +383,8 @@ theorem linValue_eq [AddCommMonoid V] [Module K V] (hG : G.RankLaw) (w : Move S 
 ```
 
 **[proved in scratch]** (both theorems, and `stepAt_isSubProb`). σ is a policy that reads the
-pre-event state (Section 3.2); `G.moveLaw σ x` is the law of one move without discounting.
+pre-event state (Section 3.2); `G.moveLaw σ x` is the law of one move without discounting;
+`LegalAtDraws` is the one notion of legality of this note (Section 3.4).
 
 **The decision, and what it costs.** The machinery takes a weight w for every move, and the
 world model's `hold` is read in one place, `weight`.
@@ -343,9 +404,23 @@ world model's `hold` is read in one place, `weight`.
   between two weight functions. `Staged.linear`, `linConst`, `linKernel` lose their rate
   argument. What was compiled is this layer on the reviewer's port at the weight 1: the
   definitions, sub-probability, the defining equation, the agreement with the form per draw, and
-  the capabilities of Section 5. The lemmas on updates of a group, on tables and on choices by
-  `min` and `max` were not ported to weights per move; they are the port's at the weight 1 with
-  scaled arguments. **[one route]**
+  the capabilities of Section 5.
+- *Not ported:* the lemmas on updates of a group, on tables and on choices by `min` and `max`.
+  They are the port's at the weight 1 with scaled arguments. What is known of them:
+  - the value at the weight w is the value at the weight 1 with the scaled contribution and
+    factor. **[checked]** (900 cases, exact; script `t_models.py` of the mathematics check of
+    Version 2); this is also the definition of `linValue`;
+  - a choice by `min` or `max` with the weight inside the choice (per move) agrees with the
+    weight outside it (per draw) where the weight depends on the draw only and is not
+    negative. **[checked]** (same script). With a negative weight the two differ, so the
+    lemmas on choices get the hypothesis 0 ≤ w;
+  - with a weight for each move, the best action at a draw can depend on the state from which
+    the draw was taken. Where several states share a pre-event state, the choice made move by
+    move is then not the value of any one policy that reads the pre-event state (6 of 1800
+    random cases; script `t_choice.py`). The lemmas that equate a staged choice with the best
+    policy need a hypothesis for this: no pre-event state is shared, or the weight does not
+    depend on the source state. Their statements are part of the batch. **[one route]** for
+    the form of the hypothesis.
 
 ### 2.7 The standard weight, and how a model's numbers fit a metric's
 
