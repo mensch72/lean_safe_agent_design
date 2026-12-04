@@ -253,8 +253,9 @@ replaced by the formulas above, with ω and γ as the metric's two parameters.
   5.5 (plan 1591–1594, 1645–1657); part (ii) and the default of question C1 (`notes/questions.md`
   375–397); tasks 2.1 (a), 3.5 and 3.1 (c) (plan 3524, 3849, 3866–3868); `NAMES.md` 90 and 290. The
   term "goal-averaging" goes.
-- Depends on question 3: the hypothesis of the embedding theorem that the paper's joint human policy
-  is a product of per-human policies (plan 1691–1695, 2402).
+- Answered by question 3 (4 December 2026): joint policies may be correlated, so the hypothesis of
+  the embedding theorem that the paper's joint human policy is a product of per-human policies
+  (plan 1691–1695, 2402) falls away.
 - Depends on question 1: where the goal measure lives. It is a measure and not a probability either
   way.
 
@@ -563,6 +564,32 @@ for the answers. In `questions.md` they are B9 to B12, in this order.
      for each mover (design principle 1, plan 1059–1062). In the event game form a profile gives one
      policy per mover; in the first domain written as a type, a correlated joint policy would need a
      different law of the next state.
+   - **Answered (the user, 4 December 2026): they may be correlated.** A coarse-grained model may
+     not resolve some of the possibilities of correlation that the agents have. Only on the
+     analyst's finest continuous model must they be uncorrelated, because that model is taken to be
+     the full reality.
+   - Consequences, in this review's reading, to be specified in the batch:
+     - A joint policy of a group of agents is a law of the group's joint action at each step, not
+       a tuple of independent policies. The default of question C1 (independence) and the
+       hypothesis of the embedding theorem that the paper's joint human policy is a product (plan
+       Section 5.6) are superseded: the paper's π_ℋ(s, g) is admitted as it stands. The product of
+       per-agent policies is the special case, and a named property.
+     - In the first domain written as a type, the law of the next state takes a law on the humans'
+       action profiles in place of one policy per human (`SyncForm.stepLaw`).
+     - In the event game form a profile gives every mover a policy that reads its own information
+       only, which yields products. A joint policy of a group needs more: within an event a later
+       sub-move of the group may depend on the group's earlier sub-moves. This is an addition to
+       the core, or a chance sub-move that draws a recommendation (design principle 1); which of
+       the two is a matter for the specification.
+     - Decision 9 (information is shared only by explicit message actions) is then a statement
+       about individual policies and about the finest level. A coarse joint policy may stand for
+       communication that the coarse model does not resolve.
+     - "Uncorrelated at the finest level" is a named requirement on the analyst's finest model, and
+       a correlated joint policy of a coarse level should be realisable by policies of the finer
+       level (as plan Section 5.1 asks of the behaviour of an entity).
+     - Open, put to the user: whether the action of h itself may be correlated with the actions of
+       the others under the goal g_h, that is, whether π_h(g_h) and π_{−h}(g_h) are two primitives
+       that act independently, or parts of one joint policy conditioned on g_h.
 4. **"All non-robot agents".** Does this mean every player that is not an AI player, including
    players whose power no metric counts?
    - This review's reading: yes. Chance stays part of the world model (its law is fixed there), and
