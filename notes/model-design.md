@@ -727,4 +727,415 @@ def _root_.SpecP.InfoPolicy.Uncorrelated {S : GameSig} {K : Type} [Semiring K]
 - Design principle 1 ("a correlated joint choice needs a chance sub-move") and requirement R6
   are reworded (Section 10.1).
 
+## 4. The world model and the importance measure Ψ
+
+### 4.1 Ψ
+
+- Ψ is a finite measure on the states and a datum of the world model (the user, answer 2). It
+  need not sum to one and in general does not; the counting measure is an example (ruling 12).
+- Everything reads Ψ through the quotient Ψ/p₀, where p₀ is the parameter of a trajectory goal
+  set (Section 5.2). So only the pair (Ψ, p₀) up to a common positive factor matters
+  (`GoalSet.trajectory_scale`, **[proved in scratch]**), and p₀ ranges over (0, Ψ(X)].
+- *Whose Ψ.* A world model is one modeller's, so its Ψ is. The user called Ψ "the analyst's
+  choice", and the trajectory note asks that it be fixed independently of the system that the
+  metric constrains. Whether a robot's own models may carry another Ψ than the analyst's is not
+  settled (Section 11.3, question 1). No type depends on the answer.
+
+```lean
+def MergedAlong [Semiring K] (p : X → Y) (Ψ : FinDist K X) (Ψ' : FinDist K Y) : Prop :=
+  Ψ'.toFinsupp = (Ψ.map p).toFinsupp
+```
+
+**[compiled]** Ψ is a weighted list. `MergedAlong p Ψ Ψ'` says that Ψ′ is the image of Ψ under a
+map p of states: the consistency of the importance measures of two models (Section 1.4). Then
+the mass of a set of coarse states is the mass of its preimage (`MergedAlong.mass_filter`,
+**[proved in scratch]**, the Lean review).
+
+### 4.2 The record
+
+```lean
+structure WorldModel (S : GameSig) (X K : Type) extends EventGameForm S X K where
+  importance : FinDist K X
+  unit : K
+
+structure WorldModel.WF {S : GameSig} {X K : Type} [Semiring K] [PartialOrder K]
+    (W : WorldModel S X K) : Prop where
+  form : W.toEventGameForm.WF
+  importance_nonneg : W.importance.NonNeg
+  unit_pos : 0 < W.unit
+
+def WorldModel.meanDuration {S : GameSig} {X K : Type} [Field K] (W : WorldModel S X K)
+    (m : Move S X) : K := (W.hold m).mean W.unit
+```
+
+**[compiled]**
+
+- **The laws, the abstract objects and the domains take the world model**, not the bare form
+  (the conformance review, item 7). A domain is a set of pairs of a world model and a record of
+  Section 6.
+- *How the volumes of trajectory goals stay tied to Ψ.* The trajectory goal set is a function of
+  the world model (`GoalSet.trajectory W cell p₀`). A record stores goal sets as values, so the
+  tie is a named property of the pair of a world model and a record (`TrajectoryGoals`,
+  Section 6.3), which the statements about trajectory goals take as a hypothesis.
+- Today no weight on states exists in `SafeAgents/`; `stateWeight` and `LandingBound` are in
+  `Trial/Power/Data.lean` only. `PowerData.stateWeight` goes: the weight is Ψ/p₀.
+
+## 5. Goals (rulings 3, 8, 19, 21)
+
+### 5.1 Goal families of every kind
+
+What is common to all kinds (ruling 21): for each human a collection of goals, what each goal
+means, and the believed joint behaviour given the goal (for sequence goals given the next target,
+Section 5.3). Only the lumpy kinds, state-set goals and trajectory goals, have a volume in
+addition (ruling 3: a volume, not a probability; volumes add up when goals are merged).
+
+```lean
+structure GoalFamily (Γ A M : Type) where
+  carrier : Γ → Prop
+  meaning : Γ → M
+  aims : Γ → List A
+
+structure GoalSet (Γ A X K : Type) extends GoalFamily Γ A (Meaning X) where
+  volume : Γ → K
+
+structure GoalSet.WF [Zero K] [LT K] (𝒢 : GoalSet Γ A X K) : Prop where
+  volume_pos : ∀ g, 𝒢.carrier g → 0 < 𝒢.volume g
+  aims_reach : ∀ g t, 𝒢.carrier g → 𝒢.meaning g = Meaning.reach t → (𝒢.aims g).length = 1
+  aims_waypoints : ∀ g cells, 𝒢.carrier g → 𝒢.meaning g = Meaning.waypoints cells →
+    (𝒢.aims g).length = cells.length
+```
+
+**[compiled]** Γ are the goal labels, A the aim labels, M the kind of meaning. `Meaning X` is
+today's type: a set of states to be reached, or a list of cells to be passed at successive
+waypoints.
+
+- *Labels before states* (decision 10): Γ and A do not depend on the states. A label gets its
+  meaning from each model, so one label can be a goal in several models of a robot.
+- The carrier is a predicate, because a trajectory goal set has infinitely many goals. The
+  price: `GoalSet.WF` has no Boolean checker in general (the Lean review, item 14); for a
+  listed set the carrier is decidable.
+- **Goals of the utility kind** (`CIRL`) are a `GoalFamily` whose kind of meaning M is designed
+  in task 2.4. They have no volume. The prior over them is a probability and belongs to `CIRL`,
+  not to the family. A human's own discounting in an assistance game is part of the utility goal
+  itself: it will sit in the meaning of the goal, beside the reward, and is neither a parameter
+  of a metric nor part of the world model. This is how the exception of ruling 2 is read.
+- Prevention goals (task 2.2) are not designed here.
+- **How the common record serves all kinds** (Section 6): it is generic in the type F of the
+  goal families that it stores, and its laws read a family through the base type. Compiled for
+  F a `GoalSet` and for F a bare `GoalFamily`, so no volume is asked of `CIRL`. Alternatives: the
+  record stores base families and a power metric gets the volumes as a separate argument (the
+  volumes and the carrier are then two things to keep in step); or one record type for each
+  kind (then no type is common, against ruling 8). Recommended: the generic record.
+- One label type Γ serves all humans of a record. Two humans may give a label different
+  meanings; nothing uses this freedom.
+
+### 5.2 The two kinds with volume
+
+```lean
+def GoalSet.listed (goals : List Γ) (target : Γ → X → Bool) (volume : Γ → K) :
+    GoalSet Γ Γ X K where
+  carrier := fun g => g ∈ goals
+  meaning := fun g => Meaning.reach (target g)
+  aims := fun g => [g]
+  volume := volume
+
+def GoalSet.trajectory [DivisionRing K] [LT K] (W : WorldModel S X K) (cell : C → X → Bool)
+    (p₀ : K) : GoalSet (List C) C X K where
+  carrier := fun l => ∀ c ∈ l, 0 < (W.importance.filter (cell c)).mass
+  meaning := fun l => Meaning.waypoints (l.map cell)
+  aims := fun l => l
+  volume := fun l => (l.map fun c => (W.importance.filter (cell c)).mass / p₀).prod
+
+def GoalSet.Unweighted [One K] (𝒢 : GoalSet Γ A X K) : Prop :=
+  ∀ g, 𝒢.carrier g → 𝒢.volume g = 1
+```
+
+**[compiled]**
+
+- *Listed state-set goals*: finitely many labels, each with a target set and a volume. The aim
+  of a goal is the goal. In the first domain every volume is 1 (ruling 12).
+- *The trajectory goal set of a world model*, with cells indexed by labels C and the precision
+  p₀: the goals are the finite sequences of cells of positive measure; the volume of a sequence
+  is the product of Ψ(cell)/p₀ over its cells; its aims are its cells. It is well-formed for
+  p₀ > 0 (`GoalSet.trajectory_wf`, **[proved in scratch]**). The empty sequence has the volume
+  1 and the capability 1 (`seqCap_nil`, **[proved in scratch]**).
+- The trajectory note takes the cells of one resolution as a partition of the states. The type
+  does not ask this; it is a named property where a statement needs it.
+- *The yardstick.* Cells and p₀ are parameters of the goal set. The types leave them free for
+  each human and each model; the trajectory note warns that they must not be chosen to suit the
+  system that is constrained. `TrajectoryGoals` (Section 6.3) is the named property "one
+  yardstick for all relevant humans". Who sets it is question 1 of Section 11.3.
+
+### 5.3 Aims, and the assumption "one target at a time" (ruling 19)
+
+- The believed behaviour is one joint behaviour for each *target*: "while the next target of h
+  is A". The index is an **aim label**. A state-set goal has one aim, itself. A sequence goal
+  has its cells as aims, in order.
+- **Assumption T (one target at a time).** While A₁ is the next target of h, the believed
+  behaviour does not depend on the targets that follow A₁. This is an assumption of the
+  modeller's belief. In the user's words it is "a very convenient but not perfectly realistic
+  assumption", "justified by the extreme simplification it allows". It is not a fact about
+  humans. The record has no belief for a whole sequence; that is where the assumption enters,
+  and every statement that rests on it cites it by name.
+- The believed behaviour of the *others* may depend on the current target of h: the policy for
+  an aim is a joint policy (Section 6).
+- The aiming map is therefore believed behaviour, a part of the record, and not an argument of
+  a metric (ruling 19, which corrects the sorting).
+
+The capability of a sequence goal is derived stage by stage. A stage is the policy in force
+while a cell is the next target, with that cell:
+
+```lean
+abbrev Stage (S : GameSig) (X K : Type) : Type := StatePolicy S X K × (X → Bool)
+
+def seqKernel (w : Move S X → K) (stages : List (Stage S X K)) :
+    FinKernel K (X × ℕ) (X × ℕ) := fun s =>
+  match stages[s.2]? with
+  | none => FinDist.zero
+  | some st =>
+      ((G.moveLawAt w st.1 s.1).reweight fun m =>
+        if G.wp m.e m.y && !st.2 m.dst then 0 else 1).map fun m =>
+          (m.dst, if G.wp m.e m.y then s.2 + 1 else s.2)
+
+def seqConst (len : ℕ) (cont : X → ℕ → K) (s : X × ℕ) : K :=
+  if len ≤ s.2 then 1 else if G.isTerminal s.1 then cont s.1 s.2 else 0
+
+noncomputable def seqCap (w : Move S X → K) (stages : List (Stage S X K)) (cont : X → ℕ → K)
+    (x : X) : K :=
+  linSolve (fun s : X × ℕ => G.rank s.1) (G.seqConst stages.length cont)
+    (G.seqKernel w stages).toKern (x, 0)
+```
+
+**[compiled]** The system runs on pairs of a state and the number of cells passed: a waypoint
+move must land in the next cell, or the goal is lost; other moves keep the number. `cont x j` is
+the boundary value at a terminal state x when j cells are passed (Section 7.2). The capability
+of a sequence is defined under Assumption T.
+
+Stages are needed and are no convenience (the mathematics review, item 13). At the finest
+resolution one policy that reads the state can replace them (next target: the first cell still
+reachable), and gives the same capability from every state (**[checked]**, 56 064 cases, exact).
+At a coarser resolution no such policy exists: for the sequence (A, A, B) the stages reach 1 and
+every single policy at most 1/2.
+
+### 5.4 Integration over a goal set
+
+A metric integrates over the goals of a human with their volumes. The contribution of a goal g
+with the volume μ(g) > 0 and the capability C(g) is μ(g)·(C(g)/μ(g))^ζ = μ(g)^(1−ζ)·C(g)^ζ.
+
+```lean
+def GoalFamily.HasIntegral [AddCommMonoid V] (𝒢 : GoalFamily Γ A M) (f : Γ → V) (v : V) :
+    Prop :=
+  ∃ l : List Γ, l.Nodup ∧ (∀ g ∈ l, 𝒢.carrier g) ∧
+    (∀ g, 𝒢.carrier g → f g ≠ 0 → g ∈ l) ∧ (l.map f).sum = v
+```
+
+**[compiled]** The integral of f is v if some finite list of goals contains every goal at which
+f is not 0, and f sums to v over it. The value is unique (`GoalFamily.HasIntegral.unique`,
+**[proved in scratch]**). For a listed set without repetitions the list of the goals serves.
+
+**Existence for a trajectory goal set**, in a finite model: the sequences with a contribution
+other than 0 must be finitely many. This holds under three hypotheses.
+
+1. ζ ≠ 0. At ζ = 0 the contribution is μ(g), which is not 0 at any sequence (the Lean review,
+   item 9).
+2. The boundary values are 0. With a boundary value other than 0 at a terminal state, every
+   extension of a sequence that reaches it has a capability other than 0 (the mathematics
+   review, item 6: 1, 6, 36, 216, 1296 sequences of the lengths 0 to 4 in one model). So with
+   exits (Section 9) the count is not this integral.
+3. Finitely many cell labels meet the states that can be reached.
+
+Then no sequence longer than the rank of the start state contributes. **[checked]** by the
+mathematics review on finite models.
+
+**The count by its kernel** (trajectory note). At the finest resolution, where the cells are the
+single states, the count is V = Σ_n Kⁿ 1 with K(x, x′) = μ([x′])^(1−ζ)·q(x′ | x)^ζ, where q is the
+kernel to the next waypoint under the policy for the target x′, and K(x, x′) = 0 where
+Ψ({x′}) = 0 (there [x′] is no goal; the literal formula would give q at ζ = 1).
+
+**The agreement theorem**: the count by its kernel is the integral of the contributions over
+the trajectory goal set at the finest resolution. It holds under Assumption T, with boundary
+values 0 and with K = 0 at the states of measure 0. **[checked]** by the mathematics review for
+ζ = 1, 2, 3 on random finite models (exact). At a coarser resolution the integral is another
+number (644761/409600 against 198961/160000 in one model): the resolution is part of the goal
+set. The proof is task 3.2; its statement changes form with this section. The limit over
+partitions in the continuous setting of the note was not checked.
+
+### 5.5 "Volumes add up when goals are merged"
+
+This is the consistency of two goal sets (ruling 15), a named property and not a law:
+
+```lean
+structure GoalSet.IsMerge [AddCommMonoid K] (m : Γ → Γ') (𝒢 : GoalSet Γ A X K)
+    (𝒢' : GoalSet Γ' C Y K) : Prop where
+  carrier : ∀ g', 𝒢'.carrier g' ↔ ∃ g, 𝒢.carrier g ∧ m g = g'
+  volume : ∀ g', 𝒢'.carrier g' →
+    ∃ l : List Γ, l.Nodup ∧ (∀ g, g ∈ l ↔ 𝒢.carrier g ∧ m g = g') ∧
+      (l.map 𝒢.volume).sum = 𝒢'.volume g'
+```
+
+**[compiled]** The two goal sets may live on different state types X and Y, with different aim
+labels.
+
+1. Coarser cells merge trajectory goals: the trajectory goal set of the coarser cells is the
+   merge of that of the finer cells, along the map of sequences. **[checked]** by the
+   mathematics review for the lengths 0 to 3 (it needs Ψ ≥ 0).
+2. Merging states merges goals: if Ψ′ is merged from Ψ along p, the trajectory goal sets of
+   corresponding cells have the same carriers and volumes. **[proved in scratch]** by the Lean
+   review, for the goal set of Version 1; the definition of the volume is unchanged.
+3. Contributions. Let a goal with the volume Σ μ_i and the capability Σ C_i be merged from parts
+   with μ_i > 0 and C_i ≥ 0. At ζ = 1 the contribution of the merged goal equals the sum of the
+   contributions of the parts, always. For ζ > 1 the parts contribute at least as much, with
+   equality exactly if all C_i/μ_i are equal. For ζ < 1 the inequality is reversed.
+   **[checked]** by the mathematics review (6000 random cases, exact). This corrects Version 1,
+   which said that the two differ whenever the ratios differ.
+
+### 5.6 Capability at most volume
+
+```lean
+def GoalSet.CapBelowVolume [LE K] (𝒢 : GoalSet Γ A X K) (cap : Γ → X → K) (D : X → Prop) :
+    Prop :=
+  ∀ g, 𝒢.carrier g → ∀ x, D x → cap g x ≤ 𝒢.volume g
+```
+
+**[compiled]** The property is stated at the states of a set D. Over all states it would force
+a volume of at least 1 on every state-set goal that is not empty, because the capability is 1
+inside the target (the Lean review, item 11); for such goals D excludes the target. For
+sequences D may be all states.
+
+*The landing bound implies it.* At the finest resolution, let the kernel to the next waypoint
+satisfy q(x′ | x) ≤ Ψ({x′})/p₀ for every policy. Then every sequence has a capability of at most
+its volume, under these hypotheses: boundary values 0 (or at most the volume of the cells not
+yet passed), `UnitWeight`, and Assumption T. **[checked]** by the mathematics review (0
+violations in 112 320 cases; with the boundary value 1, 27 336 violations). The landing bound is
+the finite counterpart of Assumption P of the trajectory note and is a different statement from
+`CapBelowVolume` at one resolution; the two keep different names. A smaller p₀ keeps the
+property and changes the count by the factor p₀^(ζ−1) for each event.
+
+### 5.7 What becomes of today's declarations
+
+- `GoalSpec` (with `weight`) is replaced by `GoalSet`.
+- `GoalPolicy`, `AimPolicy` and `GoalPolicy.aimVia` go: the believed behaviour for an aim label
+  stands in the record. Eight declarations of `Metrics/Goals.lean` take an aiming map today.
+- `seqKernel` and `seqCap` take stages; `seqConst` takes the boundary values by the number of
+  cells passed; `capability` reads the meaning and the aims of a goal (Section 6.4).
+
+## 6. The modeller's record of the other players
+
+### 6.1 The record
+
+```lean
+structure HumanModel (S : GameSig) (F A X K : Type) where
+  own : S.M → Bool
+  relevant : X → List S.M
+  goals : S.M → F
+  cond : S.M → A → InfoPolicy S K
+  joint : InfoPolicy S K
+
+abbrev HumanModel.others (H : HumanModel S F A X K) : S.M → Bool := believed S H.own
+```
+
+**[compiled]** One record belongs to one modeller and one world model of that modeller.
+`HumanModel` is a working name: after ruling 17 the record is about all other players, robots
+included.
+
+- `own`: which movers are the modeller's own. All other players are the *others*.
+- `relevant x`: the humans whose power counts at the state x (ruling 12: a field, a function of
+  the state, and in addition an argument of the metrics that aggregate over humans). Whether a
+  player is a human may thus depend on the state.
+- `goals h`: the goal family of h, of the type F (Section 5.1).
+- `cond h a`: the believed joint policy of the others while h aims at a. It includes the
+  behaviour of h itself, of the other humans and of the other robots.
+- `joint`: the believed joint policy of the others when no goal is conditioned on.
+
+`cond h a` for an aim that h does not have is a belief about what would happen if h had it. In
+the analyst's finest model, too, the family is the analyst's assumption; the actual behaviour
+there is one policy.
+
+### 6.2 Its laws
+
+```lean
+structure HumanModel.WF [Semiring K] [PartialOrder K] (G : EventGameForm S X K)
+    (fam : F → GoalFamily Γ A M) (H : HumanModel S F A X K) : Prop where
+  own_player : ∀ i, H.own i = true → S.kind i = Kind.player
+  relevant_nodup : ∀ x, (H.relevant x).Nodup
+  relevant_other : ∀ x, ∀ h ∈ H.relevant x, H.others h = true
+  joint_legal : H.joint.LegalOn G H.others
+  cond_legal : ∀ x, ∀ h ∈ H.relevant x, ∀ g, (fam (H.goals h)).carrier g →
+    ∀ a ∈ (fam (H.goals h)).aims g, (H.cond h a).LegalOn G H.others
+
+def HumanModel.stage (H : HumanModel S F A X K) (G : EventGameForm S X K) (π : Profile S K)
+    (h : S.M) (a : A) : StatePolicy S X K :=
+  G.closeWith H.own π (H.cond h a)
+
+def HumanModel.plain (H : HumanModel S F A X K) (G : EventGameForm S X K) (π : Profile S K) :
+    StatePolicy S X K :=
+  G.closeWith H.own π H.joint
+```
+
+**[compiled]** The laws are relative to a form, and read the goal families through `fam`. They
+ask nothing of a volume. With them, the policy under which a metric evaluates the model is
+legal: `H.stage G π h a` for every aim of every goal of a relevant human, and `H.plain G π`
+(`HumanModel.stage_legal`, `HumanModel.plain_legal`, **[proved in scratch]**). The well-formedness
+of the goal sets is a separate clause for records over goal sets (`GoalSet.WF`).
+
+### 6.3 Named properties
+
+No law relates `cond h a` to `joint`, or the policies of two aims (the conformance review, item
+9). What statements need is named:
+
+```lean
+def HumanModel.OthersIgnoreAim [Semiring K] (H : HumanModel S F A X K) (h : S.M) : Prop :=
+  ∀ a a' e, S.owner e ≠ h → ∀ t, (H.cond h a e t).toFinsupp = (H.cond h a' e t).toFinsupp
+
+def HumanModel.OthersAsJoint [Semiring K] (H : HumanModel S F A X K) (h : S.M) : Prop :=
+  ∀ a e, S.owner e ≠ h → ∀ t, (H.cond h a e t).toFinsupp = (H.joint e t).toFinsupp
+
+def HumanModel.Uncorrelated [Semiring K] (H : HumanModel S F A X K) : Prop :=
+  H.joint.Uncorrelated H.others ∧ ∀ h a, (H.cond h a).Uncorrelated H.others
+
+def HumanModel.Unweighted [One K] (H : HumanModel S (GoalSet Γ A X K) A X K) : Prop :=
+  ∀ x, ∀ h ∈ H.relevant x, (H.goals h).Unweighted
+
+def HumanModel.TrajectoryGoals [DivisionRing K] [LT K]
+    (H : HumanModel S (GoalSet (List C) C X K) C X K) (W : WorldModel S X K)
+    (cell : C → X → Bool) (p₀ : K) : Prop :=
+  ∀ x, ∀ h ∈ H.relevant x, H.goals h = GoalSet.trajectory W cell p₀
+```
+
+**[compiled]**
+
+- *The others do not react to the aim of h* (`OthersIgnoreAim`), and the stronger *the others
+  behave as under the policy that is not conditioned* (`OthersAsJoint`; it implies the first,
+  **[proved in scratch]**). Ruling 4 expects the first to hold often. The second is what the
+  operation that adds a human needs (Section 8.4). Whether it should be a law is question 2 of
+  Section 11.3.
+- *Uncorrelated*, *unweighted* (every goal of every relevant human has the volume 1; the first
+  domain), and *trajectory goals with one yardstick* (Sections 4.2 and 5.2).
+
+### 6.4 The capability of a goal, read from the record
+
+```lean
+noncomputable def HumanModel.capability [Semiring K] (H : HumanModel S F A X K)
+    (G : EventGameForm S X K) (w : Move S X → K) (π : Profile S K) (h : S.M)
+    (cont : X → ℕ → K) : Meaning X → List A → X → K
+  | .reach t, [a] => G.gac w (H.stage G π h a) t fun x => cont x 0
+  | .waypoints cells, as => G.seqCap w ((as.map (H.stage G π h)).zip cells) cont
+  | .reach _, _ => fun _ => 0
+
+noncomputable def HumanModel.cap [Semiring K] (H : HumanModel S (GoalSet Γ A X K) A X K)
+    (G : EventGameForm S X K) (w : Move S X → K) (π : Profile S K) (h : S.M)
+    (cont : X → ℕ → K) (g : Γ) : X → K :=
+  H.capability G w π h cont ((H.goals h).meaning g) ((H.goals h).aims g)
+```
+
+**[compiled]** A state-set goal is evaluated under the policy of its one aim, with today's
+`gac`; a sequence goal stage by stage (Assumption T).
+
+### 6.5 What leaves the record of today
+
+Against `PowerData` (`Trial/Power/Data.lean`): `ai` becomes `own`; `humans` becomes `relevant`;
+the goal specification with its weights becomes the goal families; the individual policies for a
+goal become the joint policies for an aim; `avg`, with `avg_prob`, `avg_goals`, `avg_uniform`
+and `AvgReadsInfo`, goes without a successor (ruling 3); `stateWeight` goes (Section 4.2).
+
 *Sections 4 to 12 of Version 2 follow in the next commits.*
