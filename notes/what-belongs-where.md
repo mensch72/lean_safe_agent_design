@@ -149,7 +149,8 @@ state triggers for sure. The family of laws of a discrete model must therefore a
 D = min(D_1, …, D_k), where each D_i is exponential or constant. The first proposal does not
 contain these laws (they have an atom and a bounded support), so it is replaced.
 
-Proposed (put to the user on 4 December 2026; not yet answered):
+Accepted by the user on 4 December 2026 as the general family, to be specialised later where
+necessary ("race with sums and mixtures"):
 
 - **The race.** The minimum of exponentials with rates λ_i is exponential with rate Λ = Σ_i λ_i,
   and the minimum of constants is the smallest, c. So D = min(Exp(Λ), c). Write s = e^(−Λc), the
@@ -186,8 +187,7 @@ Proposed (put to the user on 4 December 2026; not yet answered):
 The bullets below were written for an opaque label hold(x; e, y) with a rule supplied by the
 metric. Those that do not depend on the class of laws stand: the fields `disc` and `occ` and the
 parameter `Rate` go, and the wording changes. "A rule δ from duration labels to scalars" is
-replaced by the formulas above, with ω and γ as the metric's two parameters, once the user has
-answered.
+replaced by the formulas above, with ω and γ as the metric's two parameters.
 
 - The event game form records how long a step takes: a label hold(x; e, y) for each draw, in a type
   of duration laws. That type is a type parameter of the game form, in the place of `Rate`. The
@@ -504,7 +504,8 @@ for the answers. In `questions.md` they are B9 to B12, in this order.
 - Time belongs to the world model, through the event rates and the evolution of the continuous
   state, from which the waiting time follows (corrected on 4 December 2026; head of Section 4).
   What a finite model holds of it: a law of the waiting time for each draw (the user, 4 December
-  2026); the class of laws is proposed at the head of Section 4 and not yet answered.
+  2026); the class of laws is the race with sums and mixtures (head of Section 4; accepted by the
+  user on 4 December 2026).
 
 ## 8. What the batch will touch
 
