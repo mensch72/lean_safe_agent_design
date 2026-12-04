@@ -18,7 +18,7 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 19 of Section 1 (4 December 2026) hold the
+reviews it before anything is applied. Rulings 12 to 20 of Section 1 (4 December 2026) hold the
 user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
@@ -245,6 +245,19 @@ Added after the review:
       with the policy of the others conditioned on the goal of h (ruling 4).
     - This corrects the sorting of Section 3: the aiming map is part of the modeller's belief
       about behaviour (class 2), and not an argument of a metric.
+
+20. **Time: the duration belongs to the whole step, and real time is common to all models**
+    (4 December 2026; put to the user and confirmed: "right on both accounts").
+    - In a coarse model an action is a partial strategy that runs for a while. How long a step
+      takes may therefore depend on the action that is chosen and on where the step ends, and
+      not only on which event comes next. The law of the duration is attached to the whole
+      step: start state, event, action, end state. The finest model is the special case in
+      which the action takes no time and the duration depends on the state and the event only.
+    - Real time is common to all models. Each model says how long its time unit is in real
+      time. A metric has one discount rate ω per real time, which serves all models of a
+      robot; the factor for one time unit of the model i is γᵢ = e^(−ω uᵢ) and is not a
+      separate choice. A metric is not free to discount differently in different models of
+      one robot.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
