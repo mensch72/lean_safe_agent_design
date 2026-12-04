@@ -4,15 +4,11 @@ Status: a specification for the user's review (plan Section 8.7, rule 35: specif
 code). Nothing in it is applied: no Lean file, no decision text of `plan.md` and no entry of
 `DECISIONS.md` is changed by this note. Version 2.1 replaces Version 2 (commit `6410b3d`), which
 replaced Version 1 (commit `d7766eb`). It follows rulings 1 to 25 of `what-belongs-where.md`.
-It answers every finding of the three independent checks of Version 1 (Section 12) and of the
-conformance check of Version 2, and takes up what the scripts of a mathematics check of
-Version 2 show; that check was stopped before it reported, so its scripts were run and read
-for this version by the writer and not by an independent reviewer (Section 13). The batch that
-applies the specification is described in Section 10 and is not started (ruling 14).
-
-**Revision in progress.** Revised to Version 2.1 so far: this header and Sections 0 to 9,
-with the findings of the mathematics review of Version 2. Sections 10 to 12 are still those
-of Version 2.
+It takes up every finding of the three independent checks of Version 1 (Section 12) and of the
+two independent checks of Version 2, a conformance check and a mathematics review
+(Section 13). What it does not resolve is listed in Section 11.2. Version 2.1 itself has not
+been checked independently. The batch that applies the specification is described in
+Section 10 and is not started (ruling 14).
 
 How to read it.
 
@@ -23,8 +19,10 @@ How to read it.
   The scratch files are in private storage, folder `reviews/2026-12-04-model-design/`.
   - Folder `lean-scratch-v2/`, written for this specification: `V2Time` (Sections 2.4, 2.7 to
     2.9), `V2Form` (Sections 2.5, 2.6, 3.2, 3.4, 3.5, 4.2, 5.3, 7.2), `V2Goals` (Sections 5,
-    6), `V2Sync` (Sections 3.3, 8.2), `V2Objects` (Sections 2.5, 7, 8.1, 9.1) and `V21Sync`
-    (Section 8.2, the laws of the record of the first domain).
+    6), `V2Sync` (Sections 3.3, 8.2), `V2Objects` (Sections 2.5, 7, 8.1, 9.1), `V21Sync`
+    (Section 8.2, the laws of the record of the first domain) and `V21More` (Sections 2.8,
+    3.5 and 7.2: the versions of `SameDiscount` for two units, `UncorrelatedAtDraws`, the
+    replacement at a skipped step).
   - Folder `lean-scratch/`, the Lean reviewer's port of the core, on which these build. Some
     snippets stand only there: the pieces and laws of waiting times with `weightOf`, `discount`
     and `length` (`SpecWait`); `StatePolicy` (`SpecFinP`); `InfoPolicy` and `ReadsInfo`
@@ -2567,35 +2565,48 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
 
 ### 11.1 Technical choices, each with a recommendation
 
-1. **Where the duration of an event sits.** On the move that ends the event; the sub-moves
-   before it take no time (recommended; Section 2.5). Today's code puts the factor on the first
-   draw of a round. For quantities read at waypoints the two give the same values, because the
-   weights along a round multiply. **[one route]**
-2. **How the machinery takes the discount.** A weight for each move (recommended; Section 2.6):
-   it also carries the inputs at skipped steps. Version 1's weight function on laws cannot.
-3. **Where a believed policy must be legal.** At the draws of the form only (recommended). The
-   core's `Legal` asks a probability at every pair of an event type and a state with a
-   non-empty menu, and no interpretation of a joint law gives one there (Section 3.3). The
-   alternative keeps `Legal` and gives every interpretation a default law at such pairs.
+Items 16 to 20 are new in Version 2.1. Item 17 is a technical decision taken for this version;
+it is listed so that the user sees it.
+
+1. **Where the duration of an event sits.** On the move that ends the event; the sub-moves before
+   it take no time (recommended; Section 2.5). Today's code puts the factor on the first draw of a
+   round. The two give the same linear values at the states between events under three conditions:
+   the law of an event is the same on all the moves that end it; the quantity collects only at
+   moves that end an event; boundary values stand only at terminal states between events. Without
+   any one of them the two differ. **[checked]** by the mathematics review of Version 2 (Section
+   2.5).
+2. **How the machinery takes the discount.** A weight for each move (recommended; Section 2.6).
+   This is how durations enter. Version 1's weight function on laws cannot depend on the landing
+   state. The inputs at skipped steps do not enter through the weight (item 17).
+3. **Where a believed policy must be legal.** At the draws of the form, and only there; this
+   version has this one notion (`LegalAtDraws`, Section 3.4). The core's `Legal` asks a
+   probability at every pair of an event type and a state with a non-empty menu, and no
+   interpretation of a joint law gives one there (Section 3.3). The alternative keeps `Legal` and
+   gives every interpretation a default law at such pairs. The lemmas of the port that are stated
+   with `Legal` are restated in the batch.
 4. **The conditional laws at prefixes of mass 0** (Section 3.3): the law of that entry alone
-   (recommended; a product stays a product at every state).
+   (recommended). With factors of mass 1, menus without repetitions and prefixes of the mover's
+   own length, a product then stays the product at every prefix.
 5. **How the record serves goals of every kind** (Section 5.1): generic in the type of its goal
-   families (recommended); or base families with the volumes as a separate argument; or one
-   record type for each kind.
+   families (recommended); or base families with the volumes as a separate argument; or one record
+   type for each kind.
 6. **A marker for exits**: none now (recommended). A link will mark them (Section 9.1), and
    nothing in Stage 2 would read a marker.
-7. **The boundary values of a sequence goal**: by state and number of cells passed
-   (recommended; Section 7.2 shows that the state alone is not enough).
-8. **Boundary values, inputs and the abstract objects**: the twelve objects stay objects of
-   models without exits and without inputs (recommended; ruling 12); or each object takes
-   `Inputs` now, and all 35 axioms carry them.
-9. **Fixed times** as whole numbers of the time unit (recommended), or as scalars. With scalars
-   a metric could not compute γ to the power of the time in a generic field.
-10. **The time unit** as a field of `WorldModel` (recommended; ruling 20). In a generic field it
-    is a number without a law that ties it to γ; the tie is the named hypothesis of
-    Section 2.7.
+7. **The boundary values of a sequence goal**: by state and number of cells passed (recommended;
+   Section 7.2 shows that the state alone is not enough).
+8. **Inputs and the abstract objects**: the twelve objects stay objects of models without exits
+   and without inputs (recommended; ruling 12); or each object takes the inputs of Section 7.2
+   now, and all 35 axioms carry them.
+9. **Fixed times** as whole numbers of the time unit (recommended), or as scalars. With scalars a
+   metric could not compute γ to the power of the time in a generic field.
+10. **The time unit and the discount.** The time unit is a field of `WorldModel` (recommended;
+    ruling 20). An object takes a record `Discount` of a rate and a factor for each place where
+    its metric discounts (Section 8.1). Over the real numbers the factor is e^(−ωu)
+    (`FactorFits`). In a generic field no law ties the factor to the unit; for two models the tie
+    is the named hypothesis `Discount.Tied`: γ₁^a = γ₂^b whenever a·u₁ = b·u₂ (Section 2.7).
 11. **Equality of laws** in `InstantSubmoves` and `IsSync`: literal (recommended; the images of
-    `toGame` satisfy it by definition). `SameDiscount` (Section 2.8) is for summaries.
+    `toGame` satisfy it by definition). `SameDiscount` (Section 2.8) is for summaries within one
+    time unit; for two models with different units the versions with tied factors are used.
 12. **Ψ**: a weighted list (recommended) or a function on the states; a companion record
     (recommended) or a field of the game form.
 13. **The carrier of a goal family**: a predicate (recommended; a trajectory goal set has
@@ -2606,90 +2617,181 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
     other players, and a name that says so is chosen in the batch. New trial files in
     `Trial/Models/`. `CountObject` is kept as an object of its own. `FinDist.uniformOn` is no
     longer used; kept as a utility or removed.
+16. **A mover's own sub-move in its information state.** A simultaneous, correlated selection is
+    written move by move, and each mover's information state records what this mover has already
+    selected in the current event (recommended; Section 3.3). This is bookkeeping of the encoding:
+    the recorded action is the mover's own, and no other player reads it. It does widen what
+    "information state" contains in ruling 12, and no ruling says so. The alternatives: a joint
+    law as a datum of its own beside the policies; or products only.
+17. **The input at a skipped step is a replacement, not a factor** (a technical decision of the
+    main session; Section 7.2). For a step (x; e, y, a) the input is a pair (c*, K*): c* is what
+    the metric's formula collects inside the step, and K* is a discounted landing kernel, a finite
+    measure of mass at most 1 on the coarse landing states. The value of the step is c* + Σ
+    K*(x′)·V(x′). Three reasons. (a) Ruling 15 lets two models disagree, so the finer description
+    may land where the coarse landing law gives the probability 0, and a factor on that law drops
+    this mass. (b) A factor K*/P can exceed 1, and then the hypothesis of the sub-probability
+    lemmas and the landing bound fail. (c) c* must not be scaled by a weight. The default, with no
+    input, is the model's own step: c* = 0 and K* the landing law times the weight of the move.
+    The factor form of Version 2 is the special case in which K* is supported inside the coarse
+    landing law. **[checked]** (script `repl_input.py`, Section 7.2).
+18. **The list of counted humans inside equation (4).** `TPObject` and `LPObject` take one list
+    and use it at every later state: the list is fixed at the state of evaluation (recommended; it
+    is the reading recorded with ruling 12). A metric that reads the relevant humans afresh at
+    each later state is another object, and has no recursion of the kind of Section 11.2, item 8
+    (Section 6.6).
+19. **"Uncorrelated" for an interpreted product**: asked at the draws of the form
+    (`UncorrelatedAtDraws`, recommended; Section 3.5), as legality is. At tuples of information
+    states that no draw produces, the interpretation of a product is not the product. The
+    alternative changes the default law away from the draws.
+20. **The "others" properties are stated event by event**: through the law of what the players
+    other than h do in one event (Section 6.3), and not sub-move by sub-move, because the order of
+    hidden sub-moves has no meaning. In the first domain they are statements about the marginal of
+    the believed joint law.
 
 ### 11.2 Readings, and what is not settled
 
 Readings, to be corrected if wrong:
 
-- *Ruling 9*: "per robot" means one record for each model that a robot holds (Section 9.3).
+- *Rulings 9 and 25*: a modeller holds one record of the other players, and one Ψ, for each of its
+  models (Sections 0, 6.1, 9.3). The rulings say "per robot" and "every model has a weight on
+  states"; that there is one record for each model is the reading.
 - *Ruling 10*: the metrics that a robot uses, and so their parameters, are per robot. No type
   depends on it.
-- *Ruling 17*: whether an agent is a human is read from the state through `relevant`; a robot
-  that is unsure holds a belief over states (Section 7.3).
+- *Ruling 15*: "no constraint between two models of one modeller" is read as holding for every
+  datum that two models both have, and not only for those that the ruling names (Section 1.4).
+- *Ruling 17*: whether an agent is a human is read from the state through `relevant`; a robot that
+  is unsure holds a belief over states (Section 7.3).
+- *Ruling 20*: "one discount rate" is read as one rate for each place where a metric discounts,
+  ω_h in equation (1) and ω_r in equation (4), each common to all models of a modeller (Section
+  2.1). It is put to the user in Section 11.3.
+- *Rulings 3 and 15*: "volumes add up when goals are merged" is a named property of two goal sets,
+  not a law (Section 5.5).
+- *Labels*: two humans may give one label different meanings (Section 5.1).
+- *Consistent and contained*: the definitions, datum by datum, of `model-families.md`, Section 8,
+  are this note's; ruling 15 names the two cases and does not define them.
 
 Not settled, or not honoured as stated:
 
-1. *"Uncorrelated in the analyst's finest model"* can be asked of a finite model that the
-   analyst designates. That coarser joint policies arise from uncorrelated finer ones cannot be
-   stated before the continuous layer (Stage 7).
+1. *"Uncorrelated in the analyst's finest model"* can be asked of a finite model that the analyst
+   designates. That coarser joint policies arise from uncorrelated finer ones cannot be stated
+   before the continuous layer (Stage 7).
 2. *"Fit the true law sufficiently well."* The exact fit is defined (Section 2.7). No measure of
    the quality of an approximate fit is specified.
 3. *The family of laws is not closed under the race of composite laws* (Section 2.3).
-4. *The terminal hazard with a law for each move*: the identity is proved for each piece; the
-   statement about a whole model is checked for laws per draw only (Section 2.9).
+4. *The terminal hazard* (Section 2.9). The identity holds law by law and move by move
+   (**[checked]**). A hazard form exists exactly if the survival factorises over the draw and the
+   move; its construction where the pre-event state records the source is **[one route]**. Where
+   the landing carries the survival, the new state receives waypoint mass, and the values on the
+   old states agree if it lies in no target or cell and has Ψ = 0.
 5. *Lemmas for weights per move that were not ported* (Section 2.6): update of a group, tables,
-   the versions with a choice, change of scalars.
-6. *Families of models*: everything listed as not examined in Section 9.2.
-7. *Who is alive at a state* has no datum of its own. It shows in the state and in `relevant`.
-   No model of the trial has births.
-8. *The recursion of LP* relates values for one fixed list of counted humans. A metric that
-   reads the list afresh at each state has no such recursion. This is for the T and L axioms of
-   part (e).
+   the versions with a choice, change of scalars. The versions with a minimum or maximum equal
+   today's values only for weights that are not negative, on forms with `DrawOnly`.
+6. *Families of models*: more than two models, sequence goals across models, updating and storage
+   (Section 9.2; `model-families.md`, Section 7).
+7. *Who is alive at a state* has no datum of its own. It shows in the state and in `relevant`. No
+   model of the trial has births.
+8. *The recursion of LP* relates values for one fixed list of counted humans (Section 11.1, item
+   18). Over two levels the value L of the coarse model at the exits is a sufficient boundary
+   datum only for ρ = 1. For other ρ the datum is the law of the tail sum; for a whole number ρ
+   its moments up to ρ suffice; otherwise no finite datum is known (`model-families.md`, Section
+   3.5). This is for the T and L axioms of part (e).
 9. *Assumption A at sub-moves* (question E12) is as open as before.
-10. *Which rule for ambiguity* each power metric uses (Section 7.4). Plan Section 4.4 has the
-    brackets.
-11. *The count in the continuous limit* over finer and finer partitions was not checked
-    (Section 5.4).
-12. *A robot's decision procedure*, and how its models and inputs are stored in its state
-    (Stages 5 and 6).
+10. *Ambiguity*: no rule is fixed and the list of rules is not closed, by ruling 24 (Section 7.4).
+    The brackets of Section 7.2 are monotone in an input only for values that are not negative,
+    and through equations (2) to (4) only for positive exponents.
+11. *The count in the continuous limit* over finer and finer partitions was not checked (Section
+    5.4).
+12. *A robot's decision procedure*, and how its models and inputs are stored in its state (Stages
+    5 and 6).
+13. *The general forms of equations (3) to (5)* are not written (Section 6.6). It is not decided
+    how the sum of (4) reads the durations of the steps. The candidate, `WaitLaw.length`, has no
+    reader, and is the mean discounted duration only for ω ≠ 0.
+14. *Obligations of the batch in Lean*, each stated here and not proved:
+    - that `IsJoint` gives `ProbAtDraws`, the one hypothesis of `toHumanModel_wf` (Section 8.2;
+      **[checked]**);
+    - that the "others" properties of the interpreted record are equivalent to those of the first
+      domain, and that the number of moves that `othersLaw` reads is enough (Sections 6.3, 8.2;
+      **[one route]**);
+    - that the interpreted product is uncorrelated at the draws (Section 3.5; **[checked]**);
+    - the lemmas of the port that ask `Legal` (the law of a move and of a step are probabilities,
+      the laws of paths, the bridge to Mathlib), restated with `LegalAtDraws` (**[one route]**);
+    - the defining equation of the linear value with replaced steps, and that with no input it is
+      the linear value of Section 2.6 (Section 7.2; **[one route]**; that a replaced step is a
+      sub-probability is **[proved in scratch]**);
+    - the landing bound with inputs, under the hypothesis that the kernels lie below the bound
+      (Section 7.2; **[one route]**);
+    - the map that moves the law of a form of today with several sub-moves to the moves that end
+      the event (Section 2.5).
+15. *A limit of the "others" properties*: where a player sees inside an event what h has done, the
+    event-level property fails although the player's rule does not read the aim (Section 6.3).
+16. *May a believed behaviour for an aim read the time elapsed since the last event?* The aim of
+    the trajectory note does. A policy on information states cannot, unless the information state
+    records that time, and no model of this note does. Not decided.
+17. *Inputs without a reader*: the inputs for a player that stands for several people and for an
+    absent human (`PeopleInputs`), which wait for the general form of equation (3); and a sequence
+    goal has no slot for a replacement at a skipped step (Section 7.2).
+18. *Properties defined in words only*: "the law of an event is fixed by its start" (condition 1
+    of Section 2.5), "the race at x is stated coherently" (Section 2.3), "the cells are a
+    partition" (Section 5.2).
+19. *`SameDiscountTied`* asks too much for two time units without a common multiple; there the
+    real version is the one to use (Section 2.8).
+20. *The belief as a start law*: the value at a belief is the mean over the belief only for
+    quantities that are linear in the law of the start state. For the others no value at a belief
+    follows from the values at the states; what is done then is a rule of the decision procedure
+    (ruling 23), and what such a rule needs is not designed (Section 7.3).
 
 ### 11.3 Questions that only the user can answer
 
-1. **Who sets the yardstick of power?** The yardstick is: how much each situation matters, how
-   finely targets are told apart, and how large a target is. Is there one yardstick, set by
-   whoever analyses the system and the same for all robots; or may each robot, in each of its
-   models, have its own? The trajectory note warns that the yardstick must not be chosen to
-   suit the system that it constrains. *Depends on it:* whether a robot's models are free to
-   carry their own. No type changes.
-2. **When the others do not react to a person's goal, must they behave as in the robot's
-   picture in which nobody's goal is singled out?** It is needed where a human or a goal is
-   added to a model ("the others act as before"), and without it a person's capability is
-   measured against other behaviour than the one that generates the trajectories. *The choice:*
-   a law that every model must satisfy, a named assumption that statements cite, or nothing.
-   Recommended: a named assumption.
-3. **Where is a robot's uncertainty about the present situation kept?** Proposed: as a belief
-   beside the model, which an evaluation takes as an input; a model has no starting point of
-   its own, and where a finer model starts beneath a coarser one belongs to the link between
-   the two (Section 7.3).
+One question, and two readings to confirm.
 
-Answered since Version 1, from the nine questions of the conformance review: the time unit
-(ruling 20), the aim (ruling 19), utility goals (ruling 21), behaviour inside a coarse model
-(ruling 18), other robots (ruling 17), axiom (C1) and the paper (ruling 22).
+1. **When the other players do not react to a person's goal, must they behave as in the robot's
+   picture in which nobody's goal is singled out?** In symbols: must what the players other than h
+   do under π_H(g_h) have the same law as under π⁰_H? It is needed where a human or a goal is
+   added to a model ("the others act as before"), and without it a person's capability is measured
+   against other behaviour than the one that generates the trajectories. *The choice:* a law that
+   every model must satisfy; a named assumption that statements cite; or nothing. Recommended: a
+   named assumption.
+2. **To confirm: one discount rate for each place where a metric discounts.** Equation (1)
+   discounts the human's attainment with γ_h and equation (4) the robot's sum with γ_r. Read:
+   there are two rates per unit of real time, ω_h and ω_r, each the same in all models of a
+   modeller, and in a model with the time unit u the factors are e^(−ω_h u) and e^(−ω_r u). The
+   other reading is a single rate, so that γ_h = γ_r in every model.
+3. **To confirm: a person's information state may contain the action that this person has already
+   selected in the current round.** It is how a correlated simultaneous selection is written move
+   by move (Section 11.1, item 16). Nobody else sees the action.
+
+Answered since Version 1: the time unit (ruling 20), the aim (ruling 19), utility goals (ruling
+21), behaviour inside a coarse model (ruling 18), other robots (ruling 17), axiom (C1) and the
+paper (ruling 22). Answered since Version 2: where a robot's uncertainty about the present
+situation is kept (rulings 23 and 24), and who sets the yardstick of power (ruling 25: each
+modeller, in each of its models; p₀ is stored with the goal set).
 
 ## 12. What changed since Version 1
 
 Version 1 is commit `d7766eb`. One row for each finding of the three independent reviews and
-for each ruling since. "Open" means that Version 2 does not resolve it.
+for each ruling since. The middle column says what the specification does now, in Version 2.1;
+where Version 2 did otherwise, Section 13 says so. "Open" means that the specification does
+not resolve it.
 
 ### 12.1 The mathematics review
 
 | Finding | What Version 2 does | Section |
 |---|---|---|
-| 1. The interpretation of a product was not the product at prefixes of mass 0, and so not uncorrelated | default: the law of that entry alone; `Uncorrelated` up to denotation | 3.3, 3.5 |
+| 1. The interpretation of a product was not the product at prefixes of mass 0, and so not uncorrelated | default: the law of that entry alone, with its hypotheses; the interpreted product is uncorrelated at the draws (`UncorrelatedAtDraws`), not at every tuple of information states | 3.3, 3.5 |
 | 2. "Clocks and fixed times together are an approximation over the rational numbers" was too strong | the exact fit is defined and exists over the rational numbers for commensurable numbers; what stays: the time unit −ln γ/ω is no rational number | 2.7 |
-| 3. "Without proportionality the two differ" is false at ζ = 1 | corrected, with the direction for ζ > 1 and ζ < 1 | 5.5 |
+| 3. "Without proportionality the two differ" is false at ζ = 1 | corrected: equal at ζ = 1 and at ζ = 0; the parts contribute at least as much for ζ > 1 and for ζ < 0, and at most as much for 0 < ζ < 1 | 5.5 |
 | 4. The list of places that read a terminal state as the end was incomplete | six places | 7.2 |
 | 5. The landing bound gives "capability at most volume" only with boundary values 0 | hypothesis added | 5.6 |
-| 6. The integral over a trajectory goal set exists only with boundary values 0 | hypotheses added (also ζ ≠ 0) | 5.4 |
+| 6. The integral over a trajectory goal set exists only with boundary values 0 | hypotheses added (also ζ > 0) | 5.4 |
 | 7. The kernel of the count where Ψ({s′}) = 0 | the kernel is 0 there | 5.4 |
 | 8. Volumes multiply under the product only with p₀ = p₀₁·p₀₂ and equal lengths | stated with these hypotheses | 8.4 |
 | 9. `prod_stepLaw` for joint laws needs lists of length n | hypothesis `IsJoint` for both | 8.4 |
 | 10. The mean duration of a cut clock can be negative | the condition is stated and proved equivalent to a mean that is not negative; it holds for the true value; in a generic field it is a named property | 2.4 |
-| 11. The statement on the hazard held only for a hazard model with tilted laws, and needs three hypotheses | restated so; proved piece by piece; no claim for the length of a step | 2.9 |
+| 11. The statement on the hazard held only for a hazard model with tilted laws, and needs three hypotheses | restated so; proved piece by piece, with the two denominators not 0; the identity law by law and move by move is checked; a hazard form exists exactly if the survival factorises; no claim for the length of a step | 2.9 |
 | 12. A summary's waiting time is exact only if the law is attached to the transition | the law is attached to the whole move | 2.5, 2.10 |
-| 13. The "stepwise hypothesis" was never stated, and one state policy cannot be stepwise at a coarse resolution | behaviour is indexed by the aim; the named assumption "one target at a time"; a sequence is evaluated stage by stage | 5.3 |
+| 13. The "stepwise hypothesis" was never stated, and one state policy cannot be stepwise at a coarse resolution | behaviour is indexed by the aim; the named assumption "one target at a time"; a sequence is evaluated leg by leg | 5.3 |
 | 14. The third named property (reads the group's information and its own record) was imprecise | dropped: a believed policy reads the tuple of information states by its type | 3.2, 3.3 |
-| 15. "The same weight under every multiplicative weight function" separates laws that every discount identifies | `SameDiscount`: the same weight under every standard discount | 2.8 |
+| 15. "The same weight under every multiplicative weight function" separates laws that every discount identifies | `SameDiscount`: the same weight under every standard discount, for laws in one time unit; versions with tied factors for two units | 2.8 |
 | Addition: Ψ as a finite measure | confirmed; only (Ψ, p₀) up to a common factor matters | 4.1 |
 | Addition: the claim on exact fits | confirmed, with the link between the numbers that was implicit | 2.7 |
 | A search claim on `occ` was inaccurate | corrected | 2.12 |
@@ -2699,26 +2801,26 @@ for each ruling since. "Open" means that Version 2 does not resolve it.
 | Finding | What Version 2 does | Section |
 |---|---|---|
 | 1. A joint policy read the whole state; ruling 12 asks the tuple of information states, as a law or by type | `InfoPolicy`: by type | 3.2 |
-| 2. The device for correlation (a later sub-move reads the earlier ones) could not live under ruling 12 as worded | the own sub-move is part of the owner's information state in the first domain | 3.3 |
-| 3. The hierarchy was excluded and "nothing" concluded, against rulings 13, 14 and 16; no inputs for skipped steps and group players; no datum for where a model starts | inputs at blind spots; a fine model beneath one coarse step examined; links named; the batch not started | 7.2, 7.3, 9, 10 |
+| 2. The device for correlation (a later sub-move reads the earlier ones) could not live under ruling 12 as worded | the own sub-move is part of the owner's information state in the first domain (a choice, Section 11.1, item 16) | 3.3, 11.1 |
+| 3. The hierarchy was excluded and "nothing" concluded, against rulings 13, 14 and 16; no inputs for skipped steps and group players; no datum for where a model starts | inputs at blind spots, at a skipped step a replacement of the step; a fine model beneath a coarse step and two models side by side examined on paper; links named; the batch not started | 7.2, 7.3, 9, 10 |
 | 4. The aiming map was moved into the believed behaviour without saying so | said: it is believed behaviour (ruling 19), indexed by aim labels | 5.3 |
-| 5. The time unit was a field of nothing; γ "per time unit" | `unit`, a field of the world model; γ stands for e^(−ωu); that the number s agrees in its two places is a named property, not a law | 2.3, 2.4, 2.7 |
+| 5. The time unit was a field of nothing; γ "per time unit" | `unit`, a field of the world model; γ stands for e^(−ωu) (`FactorFits` over the real numbers, the tie of two factors in a generic field); that the number s agrees in its two places is a named property, not a law | 2.3, 2.4, 2.7 |
 | 6. Utility goals could not use the common record | goal families without volume; the record is generic in the kind of family | 5.1, 6.1 |
-| 7. "World model" was the form with Ψ, but everything took the bare form; Ψ was frozen into volumes | the objects take the world model; the trajectory goal set is built from it; (Ψ, p₀) up to a factor | 4, 8.1 |
+| 7. "World model" was the form with Ψ, but everything took the bare form; Ψ was frozen into volumes | the objects take the world model, the first domain has a map to one (`SyncModel.toWorld`); the laws of the record and the capability read the form inside it; the trajectory goal set is built from the world model; (Ψ, p₀) up to a factor | 4, 6.2, 8.1, 8.2 |
 | 8. "The paper's π_ℋ is admitted as it stands" was false of its index; (C1) speaks of an average | settled by ruling 22: the equations stand, written with π_H(g_h) and π⁰_H; a policy for a profile of goals is no datum; (C1) is formalised without its averaging clause | 6.6, 8.6 |
 | 9. `cond h g` for whole sequences had no reader; nothing related `cond` to `joint` | `cond` is indexed by aims; `OthersIgnoreAim`, `OthersAsJoint` | 5.3, 6.3 |
-| 10. Data without a place: the belief about the present state; who is alive; other robots; the resolution of ambiguity; storage | belief and resolution are arguments of an evaluation; other robots are believed (ruling 17). Who is alive and storage: open | 7.3, 7.4, 11.2 |
-| 11. Readings stated as settled: whose Ψ; one record per model; meanings per human | marked as readings; whose Ψ is a question to the user | 4.1, 9.3, 11.2, 11.3 |
-| 12. Cells need not be a partition; resolution and p₀ free per human and robot; the note stores c and K̃ in the coarse model | partition: a named property; the yardstick: a question to the user; c and K̃: inputs (ruling 16) | 5.2, 7.2, 11.3 |
-| 13. Plan passages not listed | listed | 10.2 |
+| 10. Data without a place: the belief about the present state; who is alive; other robots; the resolution of ambiguity; storage | the belief is an input of an evaluation and a metric stays a function of the state (ruling 23); no rule for ambiguity is fixed (ruling 24); other robots are believed (ruling 17). Who is alive and storage: open | 7.3, 7.4, 11.2 |
+| 11. Readings stated as settled: whose Ψ; one record per model; meanings per human | marked as readings where they stand and in Section 11.2; whose Ψ: ruling 25 | 0, 4.1, 5.1, 6.1, 9.3, 11.2 |
+| 12. Cells need not be a partition; resolution and p₀ free per human and robot; the note stores c and K̃ in the coarse model | partition: a named property; the yardstick: per modeller and model (ruling 25); c and K̃: inputs (ruling 16) | 5.2, 7.2 |
+| 13. Plan passages not listed | listed, with the list of Version 1 itself | 10.2 |
 | 14. `UnitWeight` ties world models to a metric; `syncProd` keeps the first component's law; a summary depends on behaviour | `UnitWeight` is a hypothesis of statements, no law of a model; said in Section 2.11; ruling 18 | 2.6, 2.11, 1.3 |
 | Q1, the time unit | ruling 20 | 2.4, 2.7 |
-| Q2, who sets the yardstick | open: question 1 | 11.3 |
+| Q2, who sets the yardstick | ruling 25 | 0, 4.1 |
 | Q3, the aim | ruling 19 | 5.3 |
-| Q4, the others when they do not react | open: question 2 | 11.3 |
+| Q4, the others when they do not react | open: question 1 | 6.3, 11.3 |
 | Q5, utility goals | ruling 21 | 5.1 |
 | Q6, axiom (C1) and the paper | ruling 22 | 6.6, 8.6 |
-| Q7, the uncertainty about the present situation | proposed; open: question 3 | 7.3, 11.3 |
+| Q7, the uncertainty about the present situation | rulings 23 and 24 | 7.3, 7.4 |
 | Q8, behaviour inside a coarse model | ruling 18 | 1.3 |
 | Q9, other robots | ruling 17 | 3.4, 6.1 |
 
@@ -2735,7 +2837,7 @@ for each ruling since. "Open" means that Version 2 does not resolve it.
 | 7. Ten snippets failed for missing binders | every snippet of this version is checked against the compiled files | the header |
 | 8. Missing hypotheses: an ordered ring; 0 ≤ ω | added | 2.3, 2.7 |
 | 9. The integral fails for ζ = 0 and for boundary values other than 0 | hypotheses added | 5.4 |
-| 10. The interpretation of a joint law is not legal at every pair of an event type and a state | open choice, with a recommendation; legality of the interpretation is not claimed | 3.3, 11.1 |
+| 10. The interpretation of a joint law is not legal at every pair of an event type and a state | one notion of legality, at the draws (`LegalAtDraws`); the laws of the interpreted record are proved from the hypothesis `ProbAtDraws`, which is not yet proved from `IsJoint` | 3.4, 8.2, 11.2 |
 | 11. `CapBelowVolume` over all states forces volumes of at least 1 | stated on a set of states | 5.6 |
 | 12. Six inaccurate counts of declarations | corrected | 2.12, 3.6 |
 | 13. Changes of the code that were not listed | listed | 10.3 |
@@ -2756,11 +2858,86 @@ for each ruling since. "Open" means that Version 2 does not resolve it.
 | 20, the law on the whole move; real time and one discount rate | Sections 2.4, 2.5, 2.7 |
 | 21, goals of every kind in one type; volume only for the lumpy kinds | Sections 5.1, 5.2, 6.1 |
 | 22, the candidate metrics; the symbols π_H(g_h) and π⁰_H; the link to the paper | the header; Sections 6.1, 6.6, 8.6 |
+| 23, a metric is a function of the state; the belief is an input | Sections 0, 7.3 |
+| 24, no rule for ambiguity is fixed; the entry law belongs to the link | Sections 7.3, 7.4, 9.1 |
+| 25, every model has its own weight on states; p₀ with the goal set | Sections 0, 4.1, 5.2 |
 
 ### 12.5 Design changes that no finding asked for
 
 - A weight for each move replaces the weight function on laws in the machinery (Section 2.6).
-  It follows from ruling 20 and carries the inputs at skipped steps.
+  It follows from ruling 20. The inputs at skipped steps replace the step (Section 7.2).
 - The duration of an event sits on the move that ends it (Sections 2.5 and 11.1, item 1).
 - The record says which movers are the modeller's own, in place of who is an AI player
   (ruling 17; Section 6.1).
+
+## 13. What changed since Version 2
+
+Version 2 is commit `6410b3d`. Two independent checks of it reported: a conformance check with
+twelve findings, and a mathematics review with the items A1 to F3. Rulings 23 to 25 came after
+Version 2. "Departed" means that Version 2.1 does something other than what the finding asked,
+or leaves it open; the reason is given.
+
+### 13.1 The conformance check of Version 2
+
+| Finding | What Version 2.1 does | Section |
+|---|---|---|
+| 1. Two notions of legality; the laws of the record of the first domain were not claimed | one notion, at the draws (`LegalAtDraws`); `closeWith_legal`, `aimed_legal` and `plain_legal` are proved for it; `toHumanModel_wf` is proved from `ProbAtDraws`. Departed: `ProbAtDraws` is not proved from `IsJoint`, and the port's lemmas with `Legal` are not proved again | 3.4, 6.2, 8.2, 11.2 |
+| 2. One rate (ruling 20): γ a free argument of every object; γ_h against γ_r; ω in no signature | a record `Discount` (rate and factor) for each place of discounting; `TPObject` and `LPObject` take two; in a generic field the tie of two factors (`FactorsTied`, `Discount.Tied`); "one rate for each place" is a reading, put to the user | 2.1, 2.7, 8.1, 11.3 |
+| 3. Ruling 16 only partly in the types: fields without a reader; no slot for what is collected inside a step; the factor needs support and can exceed 1; no row for a human left to chance | the input at a skipped step is a replacement (c*, K*), with readers (`linValueRepl`, `gacRepl`); the factor form is the special case; the row is added. Departed: the inputs for a player that stands for several people and for an absent human have no reader, and a sequence goal has no slot for a replacement | 7.2, 11.2 |
+| 4. Rulings 11 and 13 to 15 narrower than ruled: two models side by side not examined; `Link` typed for one case; "consistent" and "contained" not defined; indices swapped between the two notes | two models neither of which contains the other are worked out on paper and checked with a script; `Link` covers a fine model beneath a state, beneath an action, and two models side by side; both words defined datum by datum; one convention for the indices | 9; `model-families.md` 7, 8 |
+| 5. The list of plan passages of Version 1 itself was gone | restored, with the missing ranges | 10.1, 10.2 |
+| 6. Section 11 incomplete; the questions not in plain words | items 16 to 20 of Section 11.1; items 13 to 20 of Section 11.2; the questions rewritten | 11 |
+| 7. Readings stated as settled | marked as readings where they stand, and collected | 0, 1.4, 5.1, 5.5, 6.1, 11.2 |
+| 8. The first domain had no map to a world model; "signatures of today"; "the laws take the world model" against "relative to a form" | `SyncModel.toWorld`, with the time unit 1; the sentence on the signatures corrected; one statement: the objects take the world model, the laws of the record read the form inside it | 4.2, 6.2, 8.1, 8.2 |
+| 9. Names with two meanings; "instances" for models | `believed` for the believed players, `Leg` and `aimed` for sequences, `boundary` for boundary values, θ for the hazard factor, ν for joint laws, t′ in equation (4), π′ for a second profile; "random models", "random pairs" | the header; throughout |
+| 10. The two "others" properties depended on the order of hidden sub-moves | stated through the law of what the players other than h do in one event; in the first domain through marginal laws. Departed: the equivalence of the two forms is not proved | 6.3, 8.2, 11.2 |
+| 11. Named but not defined; may an aimed behaviour read the elapsed time; `Link.exit`; the second clause of `InstantSubmoves` | "the race at x is stated coherently" and "the cells are a partition" are defined in words, "contained" datum by datum; the link is redesigned; the second clause is said. Departed: the elapsed time is open | 2.3, 2.5, 5.2, 9.1, 11.2 |
+| 12. Section 12 overstated in four rows; one sentence of Section 10.3 | the rows and the sentence are corrected | 10.3, 12 |
+
+### 13.2 The mathematics review of Version 2
+
+| Item | What Version 2.1 does | Section |
+|---|---|---|
+| A1. Lemmas not ported to weights per move: confirmed; the versions with a minimum or maximum need weights that are not negative, on forms with `DrawOnly` | hypothesis stated | 2.6, 11.2 |
+| A2. The terminal hazard: the identity confirmed; the sentence on forms needs hypotheses | the identity law by law and move by move; a hazard form exactly if the survival factorises, `DrawOnly` sufficient and not necessary, with the counterexample; the condition on the new state where the landing carries the survival; `hazard_piece` with the two denominators not 0 | 2.9 |
+| A3. A summary with the law on the coarse move: confirmed | marked as checked | 2.10 |
+| A4, D1. The default at prefixes of mass 0: confirmed under hypotheses; the interpreted product is still not `Uncorrelated` at every tuple | hypotheses stated; `UncorrelatedAtDraws`, with `Uncorrelated.atDraws` proved | 3.3, 3.5 |
+| A5. The belief as a chance move put in front: ambiguous | removed as a construction, with the reason; the mean over the belief only for quantities that are linear in the law of the start state | 7.3 |
+| A6. Two levels: the coarse value of L at the exits suffices only for ρ = 1 | stated; the boundary datum for other ρ; open where ρ is no whole number | `model-families.md` 3.5; 11.2 |
+| A7, B1. Where the duration of an event sits: equal values only under three conditions | the three conditions, each with its counterexample; `DrawOnly` is weaker than the first for several sub-moves; `ofDraw` is for one move per event | 2.5, 11.1 |
+| B2, B3. The weight per move and the formulas of Section 2: confirmed | marked as checked | 2.2 to 2.7 |
+| B4. `WaitLaw.length` needs ω ≠ 0 | said | 2.7, 11.2 |
+| B5, D4. `SameDiscount` needs equal time units | said; `SameDiscountTied` and `SameDiscountReal` for two units | 2.8 |
+| C1, C5. The two routes agree; the consistent case: confirmed | marked as checked | 9.2; `model-families.md` 6 |
+| C2. What is collected inside a step must not be scaled by the weight | c* is a datum of its own in the replacement | 7.2 |
+| C3. The factor form fails where the coarse model gives the probability 0: the exact condition | stated: the two agree exactly if Σ K*(x′)·V(x′) over the x′ outside the support is 0 | 7.2; `model-families.md` 6 |
+| C4. The factor can exceed 1; then `UnitWeight` and the landing bound fail | a replaced step is a sub-probability from the mass of K* (`replStep_isSubProb`, proved); the landing bound needs the kernels below the bound (`StepsBelow`) | 7.2 |
+| D2. The direction of the merge inequality for ζ ≤ 0 | corrected: reversed only for 0 < ζ < 1; equal at ζ = 0; for ζ < 0 as for ζ > 1 | 5.5 |
+| D3. The integral needs ζ > 0, not ζ ≠ 0 | corrected | 5.4 |
+| E1. Equations (1) to (5) agree with the plan: confirmed | unchanged | 6.6 |
+| E2. The objects of (4) need both factors | `TPObject` and `LPObject` take two records `Discount` | 8.1 |
+| E3. ℋ inside (4) read two ways; ρ with two meanings | the list is fixed at the state of evaluation, as a choice; the second profile is π′ | 6.6, 8.1, 11.1 |
+| F1. Coarser cells merge goals only if the fine cells are disjoint and exhaust the coarse cell | hypothesis added, with the example | 5.5 |
+| F2. "Acts on every discounted quantity" | replaced by the precise claim | 2.9 |
+| F3. Brackets: monotone only for values that are not negative and positive exponents | said | 7.2, 11.2 |
+
+### 13.3 Rulings 23 to 25, and one decision
+
+| Ruling or decision | Where it is taken up |
+|---|---|
+| 23, a metric stays a function of the state; the belief about the present state is an input of an evaluation; two named properties | Sections 0, 7.1, 7.3 |
+| 24, no rule for ambiguity is fixed and the list of rules is open; where a finer model starts belongs to the link | Sections 7.3, 7.4, 9.1 |
+| 25, every model of every modeller has its own weight on states; p₀ is stored with the goal set; ruling 9 is read with it | Sections 0, 1.4, 4.1, 5.2 |
+| The input at a skipped step is a replacement and not a factor (a technical decision of the main session) | Sections 7.2, 9.2, 11.1 (item 17); `model-families.md` 6 |
+
+### 13.4 Other changes
+
+- The tie of two discount factors in a generic field: γ₁^a = γ₂^b whenever a·u₁ = b·u₂, for
+  whole numbers a and b (Section 2.7). Over the real numbers it follows from γᵢ = e^(−ω uᵢ).
+- `model-families.md` has two new sections: two models neither of which contains the other
+  (Section 7), and "consistent" and "contained" datum by datum (Section 8).
+- New in the scratch files: `V21Sync` and `V21More`; in `V2Objects` the statement that the
+  capability with no inputs is the capability of Section 6.4 (`capabilityWith_none`).
+- The scripts of this version are in private storage, folder `v2-scripts/`: `others_marginal.py`
+  (Sections 3.3, 6.3, 8.2), `repl_input.py` (Section 7.2), `overlap.py` and `refine_pair.py`
+  (Section 9.2).
