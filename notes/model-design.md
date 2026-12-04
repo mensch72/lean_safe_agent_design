@@ -1547,7 +1547,7 @@ review (item 13), grouped by what becomes of the passages.
 | Who counts; the other players | plan 409–410 with question 9 of plan Section 10 (4826–4827); R4 (4737–4739) | `relevant`, a function of the state, and an argument of the aggregating metrics (ruling 12); own movers, and all others believed (ruling 17) |
 | The robot's uncertainty | design principle 4 (plan 1079–1085); `questions.md` C18 | the belief about the present state is an argument of an evaluation (Section 7.3); the rest of the principle stays |
 | Rates: "discount rate 0", per-rate kernels and transforms, the expected discounted sum of an assistance game | plan 1815–1816, 1908–1915; decision 8 (2453–2455) with tasks 2.14 (3679–3682), 3.9 (3943–3947) and 1.11 (3496–3500); `DECISIONS.md` 525–526; `discrepancies.md` 881 | "rate 0" becomes "the weight 1 on every move"; the finite layer stores laws of durations, no per-rate transforms and no occupation kernels; the discounting of an assistance game sits in the utility goal (ruling 21) |
-| Levels, state maps | plan 801–804; Section 5.9; task 6.1; question C22 | models of partial scope with links; the maps are partial (rulings 11, 13, 15); designed at Stage 6 |
+| Levels, state maps | plan 801–804; plan Section 5.9; task 6.1; question C22 | models of partial scope with links; the maps are partial (rulings 11, 13, 15); designed at Stage 6 |
 | Invariance under reordering hidden sub-moves | task 4.4 (4025–4038) | stands for profiles; for a believed joint policy a reordering permutes the conditional laws (Section 3.3), so the statement is extended to them or kept for profiles |
 | Names | `NAMES.md` rows 90, 132, 139, 258–262, 290 | follow Sections 2.12, 3.6, 5.7 and 6.5 |
 
