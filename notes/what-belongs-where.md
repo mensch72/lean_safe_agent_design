@@ -18,7 +18,7 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 21 of Section 1 (4 December 2026) hold the
+reviews it before anything is applied. Rulings 12 to 22 of Section 1 (4 December 2026) hold the
 user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
@@ -271,6 +271,29 @@ Added after the review:
     - A human's own discounting in an assistance game is part of the utility goal itself. It
       is neither a parameter of a metric nor part of the world model. This is how the
       exception named in ruling 2 is to be read.
+
+22. **The candidate metrics, and the link to the paper** (4 December 2026). The user: "the
+    candidate metrics i want are the ones given by the pasted equations 1-5, just with
+    'π_h(g_h), π_{−h}' replaced by π_H(g_h) according to what we agreed earlier. the
+    aggregation step (eq. 4) uses the completely goal-unconditioned π_H, which we should maybe
+    rename to π⁰_H to avoid symbol overload." The equations are (1) to (5) of the EMPO paper
+    (plan Section 3.3).
+    - **Notation.** π_H(g_h) is the believed joint behaviour given the goal g_h of the human h
+      (rulings 4, 12 and 17). π⁰_H is the believed joint behaviour that is not conditioned on
+      any goal; it generates the path law in the equations for long-term power and for the
+      robot's policy.
+    - (i) Axiom (C1) is formalised without its clause that the others' policy "is averaged
+      over all possible goals": the capability depends only on the probabilities of
+      trajectories under π_r and π_H(g_h).
+    - (ii) The paper's policy for a whole profile of goals, π_ℋ(s, g), is not a datum of the
+      framework. Averaging it is one named way of obtaining π_H(g_h) and π⁰_H, and no part of
+      a definition.
+    - (iii) In the paper's equation (1) the others' policy does not depend on g_h. The
+      framework allows that dependence (ruling 4), so the paper's setting is the special case
+      in which the others do not react to the goal of h.
+    - The user on the paper's two sentences that speak of a goal profile and of averaging: "i
+      was sloppy in the paper it seems." The equations stand; the two sentences do not bind
+      the formalisation.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
