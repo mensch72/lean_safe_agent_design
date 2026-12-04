@@ -9,6 +9,10 @@ the user's answers to the four questions of Section 7. Line numbers are those of
 handover), `fb45020` (the trial file of the first domain) and the commit that adds this sentence
 (the notes).
 
+Added on 4 December 2026, and not applied either: ruling 8 of Section 1 with Section 5.1 (goals are
+shared by all strands), and the correction at the head of Section 4 (time). The line numbers in
+these additions are those of commit `8690f63`.
+
 ## 1. Why this review
 
 The user's rulings of 3 December 2026 that led to it, each in this note's words:
@@ -34,6 +38,14 @@ The user's rulings of 3 December 2026 that led to it, each in this note's words:
 7. **The request** (3 December 2026). Go through the whole plan again and sort what belongs where:
    discounting is a feature of a metric (of power, of utility or of another quantity) and has no
    business in a world model. Where unsure, ask clear questions.
+
+Added after the review:
+
+8. **Shared goals** (4 December 2026). Goal sets and goal-conditioned policies are not specific to
+   the library `Power`. They are shared with `CIRL` and `Steerability`, and later with
+   `Responsibility` as well, so that one can study who is responsible for a goal being reached or
+   missed. Each library then uses special kinds of goals: state-set goals, trajectory goals,
+   prevention goals, or goals of the type of a utility function (Section 5.1).
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
@@ -68,6 +80,11 @@ an occupation mass as parameters of the first domain (part (c) of task 2.1; undo
 A domain (decision 16) is then a set of pairs of a world model and a model of the agents. No number
 of class 4 belongs to a domain.
 
+After ruling 8 (4 December 2026; this review's reading, Section 5.1): class 2 is shared by all
+strand libraries and is no data "of power"; and class 6 is not a class of its own, because a utility
+function is one kind of goal. A preference model is then a goal of that kind, and the human's own
+discount factor in an assistance game is part of that goal, not of the world model.
+
 ## 3. The sorting
 
 | Item | Belongs to | Today | Change |
@@ -77,7 +94,7 @@ of class 4 belongs to a domain.
 | Where an event (a joint step) ends: the waypoint flag | world model (this review's reading, Section 7) | field `wp`; the glossary defines a waypoint first by its role for goals (plan 483) | reword the entry: the flag marks the end of an event; that goals are attained only at waypoints (decision 1) is a rule about goals that reads it; question C6 (register ST-16) stays open |
 | Rank | world side: bookkeeping that certifies that play is finite | field `rank`; the glossary entry "Layered model" also uses it as the number of remaining steps (plan 794–796) | none; noted |
 | Terminal states; the terminal hazard | world model | as it should be; but "the count at the discount rate ω_h + λ_∂" adds a hazard to a rate (plan 2505, 4212) | restate as a statement about a metric's rule (Section 4) |
-| Who is an AI player; goal sets with their meanings; π_h(g_h), π_{−h}(g_h), π_H | model of the agents | one record `PowerData` in the trial, with a probability for averaging over goals | averaging out, the two primitives in; a name for the record that does not say "power" (Section 5) |
+| Who is an AI player; goal sets with their meanings; π_h(g_h), π_{−h}(g_h), π_H | model of the agents | one record `PowerData` in the trial, with a probability for averaging over goals | averaging out, the two primitives in; the record is shared by all strand libraries (`Models/Goals`), under a name that does not say "power" (Sections 5 and 5.1) |
 | Whose power counts | argument or parameter of a metric: "a normative choice, made outside the formal model" (plan 407–408); "a normative input" (plan 4814–4815) | field `humans` of `PowerData` | the list becomes an argument of the metrics that aggregate over it |
 | The policy of the AI players under which power is evaluated; the aiming map | argument of a metric | as it should be (decision 13); of the aiming map the glossary says it "is neither a new primitive of the model nor only a derived object" (plan 606–607) | none; the class of the aiming map is to be said plainly |
 | γ_h, γ_r (ω_h, ω_r), κ; ζ, ξ, η, ρ | parameters of a metric | rates are "listed by the model" (plan 1456; `DECISIONS.md` 145, 153); γ and κ were parameters of the first domain until commit `08953be` | out of every model and every domain |
@@ -85,12 +102,48 @@ of class 4 belongs to a domain.
 | State weight w = Ψ/p₀ | open: question 2 (Section 7) | `PowerData.stateWeight`, per human; "Finite models store only the weight" (plan 1636; glossary, plan 685) | after the answer |
 | Goal measure: the weight of a goal in the integration over goals | open: question 1 (Section 7) | `GoalSpec.weight`, a general function into the scalars | after the answer |
 | β_r; the tie rule | parameters of a decision rule | as it should be (design principle 8) | none |
-| Utility, reward and the human's own discount factor | preference model (assistance games only) | task 2.4 has "the value as an expected discounted sum" (plan 3629; Section 5.7, plan 1906), which today takes its discount from the game form | the discount moves into the preference model |
+| Utility, reward and the human's own discount factor | a goal of the utility-function kind, in the shared goal data (ruling 8; Section 5.1) | task 2.4 has "the value as an expected discounted sum" (plan 3629; Section 5.7, plan 1906), which today takes its discount from the game form | the discount moves into that goal |
 | Domain | a set of pairs (world model, model of the agents); no numbers | trial files and glossary entry are in line since commit `08953be` (plan 862–873) | the rest of the plan text follows; "the models carry no durations" (plan 872–873) is to be corrected (Section 4) |
 
 ## 4. Time: the proposed design
 
 Proposed; to be applied in the batch unless the user objects.
+
+**Corrected on 4 December 2026**, after the user's objection: how long a step takes is determined
+by when the next event occurs, and that is determined by an event rate that depends on the
+continuous state. A duration is therefore not a primitive of the world model. The event rates are,
+together with the evolution of the continuous state; the waiting time and the next event both
+follow from them. Three facts about the present code:
+
+- `Rate` in `SafeAgents/Core/Fin.lean` is the type of *discount* rates, the index of the stored
+  discount weights. It never held an event rate, and removing it removes discount rates only.
+- No Lean file holds an event rate: a search for "intensit" and "hazard" in `SafeAgents/` and
+  `Trial/` finds one sentence, in `SafeAgents/Core/Linear.lean`, which says that none is needed.
+- The finite game form stores the law of the next event type and pre-event state with the waiting
+  time integrated out (`pre`); the only trace of the waiting time was the discount weight. Event
+  rates, the continuous state and its flow occur in plan Section 5.1 as examples of the pre-event
+  kernel, for the measurable layer, which Stage 7 writes.
+
+What a finite model holds, having no continuous state, was put to the user on 4 December 2026 and
+is open:
+
+- (a) Event rates per state: every event type e has a rate λ_e(x) in the state x, constant until
+  the next event. Then the next event is of type e with probability λ_e(x)/λ(x), where λ(x) is the
+  sum of the rates; the waiting time is exponential with rate λ(x); and a metric with the discount
+  rate ω has the factor λ(x)/(λ(x) + ω), a field operation. Two further kinds of step are needed:
+  a step of fixed length (the rounds of the EMPO paper) and a step that takes no time (sub-moves).
+- (b) For each draw, a description of the law of the waiting time, whatever produced it: the label
+  hold(x; e, y) of the bullets below. It covers a continuous model cut into cells, in which the
+  rate varies during the wait.
+
+This review now recommends (a) as the finite world model. A description of kind (b) is a summary of
+a finer model, and the plan already holds that what a coarse step must record is stored per metric,
+beside the model (Section 5.4, "What a coarse step must record"; Section 5.9). The bullets below
+were written for (b). Those that do not depend on the choice stand either way: the fields `disc`
+and `occ` and the parameter `Rate` go; what a delay costs is supplied by the metric; and the
+wording changes. Not checked: how (a) treats a pre-event state that differs from the source state
+(a discretised age, plan Section 5.3), and a race between a clock and a step of fixed length, whose
+law needs an exponential.
 
 - The event game form records how long a step takes: a label hold(x; e, y) for each draw, in a type
   of duration laws. That type is a type parameter of the game form, in the place of `Rate`. The
@@ -159,6 +212,41 @@ Proposed; to be applied in the batch unless the user objects.
   is a product of per-human policies (plan 1691–1695, 2402).
 - Depends on question 1: where the goal measure lives. It is a measure and not a probability either
   way.
+
+### 5.1 Goals are shared by all strands (ruling 8, 4 December 2026)
+
+- What is shared: for each human the goal set, with the meaning of each goal, and the
+  goal-conditioned policies π_h(g_h) and π_{−h}(g_h), with π_H beside them. No library owns them.
+  The strand libraries differ in the kinds of goals they use: `Power` state-set goals and trajectory
+  goals; `Steerability` prevention goals; `CIRL` goals of the type of a utility function; later
+  `Responsibility`, for the question who is responsible for a goal being reached or missed.
+- Where the plan already agrees: the row `Models/Goals` of Section 7.3 holds goal labels, meaning
+  maps and the humans' policy models, "shared by the strand libraries" (plan 3134).
+- Where the trial and the plan do not agree with the ruling:
+  - The trial has these data in a record named `PowerData`, in `Trial/Power/Data.lean`, described as
+    "the data that the power metrics read". Name and place say "power". The record is to be a
+    shared one, and what only power metrics read leaves it: the list of the humans counted and,
+    after the answers, the goal measure and the state weight.
+  - A meaning has two kinds in the code, a state set and a sequence of waypoint cells (L6;
+    `SafeAgents/Metrics/Goals.lean`). Prevention goals need meanings given by sets of history
+    prefixes, since they refer to actions, and these are "not yet in the design" (plan 1533). A
+    meaning of the type of a utility function does not exist.
+  - Section 5.5 says that undesired outcomes of the responsibility strand "are not human goals"
+    (plan 1590). That stays true of the library as it is. The ruling adds that responsibility for a
+    goal being reached or missed is to be expressible later with the shared goals.
+  - Section 5.5 presents a goal as the special case of a utility function (plan 1592) and gives
+    utility functions a type of labels and a meaning map of their own (plan 1534). Under the ruling
+    the order is the reverse: a utility function is one kind of goal. The two views agree on the
+    mathematics: the utility of a goal that is reached or missed is the indicator that it is
+    reached.
+- This review's reading, to be corrected if wrong: state-set, trajectory and prevention goals are
+  goals that are reached or missed, and a capability is the probability of reaching one; a goal of
+  the utility-function kind has a value in place of that probability. The ruling does not name the
+  goal measure among the shared data, so question 1 stays open; this review now leans to "chosen
+  with the metric".
+- Not in the batch: the meanings for prevention goals and for goals of the utility-function kind
+  are designed with the trials of the strands that use them (tasks 2.2 and 2.4). The batch makes
+  the record shared and corrects the wording.
 
 ## 6. Findings
 
@@ -369,9 +457,9 @@ for the answers. In `questions.md` they are B9 to B12, in this order.
 - The waypoint flag is world-side: it marks where an event, a joint step, ends. That goals are
   attained only at waypoints (decision 1) is a rule about goals that reads the flag.
 - The ruling on γ_h holds for γ_r and for the occupation mass κ of one step as well.
-- How long a step takes belongs to the world model (Section 4): the trajectory-power note derives
-  its per-event discount from the holding time, and the plan's pre-event kernel has the holding time
-  among the things it draws (plan Section 5.1).
+- Time belongs to the world model, through the event rates and the evolution of the continuous
+  state, from which the waiting time follows (corrected on 4 December 2026; head of Section 4).
+  What a finite model holds of it is open and was put to the user: (a) or (b) of Section 4.
 
 ## 8. What the batch will touch
 
@@ -385,13 +473,14 @@ the behaviour primitives and on where time lives.
    L2, L4, L6, L7, L11, tasks 1.2, 2.1, 2.4, 3.1, 3.5, 7.2 and 7.4, requirements R9 and R11, Section
    7.3, Appendix A; `DECISIONS.md` (L2, L4, core-design questions 6 to 8); `NAMES.md`;
    `notes/questions.md` (C1, C25); a new "What changed" entry of the plan.
-3. Core: `SafeAgents/Core/Fin.lean` (durations in place of `Rate`, `disc`, `occ`; the laws;
-   `InstantSubmoves`; the definitions of Section 6.3), then `SafeAgents/Metrics/Goals.lean`,
-   `SafeAgents/Bridges/Mathlib.lean` and `SafeAgents/Examples/Toy.lean`.
+3. Core: `SafeAgents/Core/Fin.lean` (event rates or duration labels, after the answer on Section
+   4, in place of `Rate`, `disc`, `occ`; the laws; `InstantSubmoves`; the definitions of Section
+   6.3), then `SafeAgents/Metrics/Goals.lean`, `SafeAgents/Bridges/Mathlib.lean` and
+   `SafeAgents/Examples/Toy.lean`.
 4. Trial files: `Trial/Power/Data.lean` (the record without averaging and with the two primitives;
-   state weight and the list of humans after the answers), `Waypoints.lean`, `Sync.lean` (`toGame`
-   without `factor` and `mass`), `Objects.lean`, `Operations.lean`; the sections of
-   `notes/power-axiomatics.md` that specify them.
+   state weight and the list of humans after the answers; the record shared and renamed, ruling
+   8), `Waypoints.lean`, `Sync.lean` (`toGame` without `factor` and `mass`), `Objects.lean`,
+   `Operations.lean`; the sections of `notes/power-axiomatics.md` that specify them.
 5. The word "instance": `Models/Instances` gets a name for what it holds (flows; diffusions later),
    and the prose says "model", "class of models" or "example" (Section 6.5). Done first (3 December
    2026; Section 6.5), since it depends on none of the questions.
