@@ -4877,12 +4877,17 @@ Class B:
 *B7. Contact with GameTheory's maintainer.* Answered (3 December 2026): after the trial of task
 2.14, with a text that the user approves then.
 *B8. Contributions to Mathlib or to GameTheory.*
-Added in Stage 2 by the review of 3 December 2026 (`notes/what-belongs-where.md`); open, and not
-among the 83 of Stage 0:
-*B9. The goal measure: given with the goal set, or chosen with the metric?*
-*B10. Ψ and p₀: the evaluator's choice, or a fact about the human?*
-*B11. Joint policies: may the choices within one step be correlated?*
-*B12. "All non-robot agents": every player that is not an AI player?*
+Added in Stage 2 by the review of 3 December 2026 (`notes/what-belongs-where.md`); not among the
+83 of Stage 0. All four are answered (4 December 2026); the answers are recorded in
+`notes/questions.md` and are not yet applied to this plan (`notes/model-design.md` is the
+specification that the user reviews first):
+*B9. The goal measure: given with the goal set, or chosen with the metric?* Answered: given with
+the goal set, as a volume that adds up when goals are merged.
+*B10. Ψ and p₀: the evaluator's choice, or a fact about the human?* Answered: Ψ is a feature of
+the world model; p₀ is a specification of the goal set.
+*B11. Joint policies: may the choices within one step be correlated?* Answered: yes, except on
+the analyst's finest continuous model; one joint policy conditioned on the goal of h.
+*B12. "All non-robot agents": every player that is not an AI player?* Answered: yes.
 The proposed normalisation of the EMPO scales (B1, B2) is not decided. Since Version 3, B1 and B2
 are first needed by task 3.2 and B4 by the axiomatics of Stage 3, not before Checkpoint 2.
 

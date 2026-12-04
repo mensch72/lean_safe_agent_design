@@ -186,8 +186,8 @@ reformulated at Checkpoint 1, by the axiomatics of Stage 3; none of the three is
 Checkpoint 2.
 
 B9 to B12 were added in Stage 2 by the review of 3 December 2026 (`what-belongs-where.md`). They
-stand last, out of the order of importance, and the recorded batch of that note waits for their
-answers; B9 has no default.
+stand last, out of the order of importance. All four were answered on 4 December 2026; the
+specification that follows from the answers is `model-design.md`.
 
 ### B1. Normalisation of the EMPO scales: is it adopted, and in which reading?
 
@@ -383,6 +383,12 @@ answers; B9 has no default.
   the goal set itself was called a parameter (B4).
 - **Recommended default.** None. Until the answer the trial keeps the weight where it is
   (`GoalSpec.weight`).
+- **Answered (4 December 2026).** (a), given with the goal set. Goals are lumpy objects with a kind
+  of volume, and the volumes add up when goals are merged into a more general goal; this is
+  intuitive at least for state-set goals and trajectory goals. Goals of the utility-function kind
+  are hoped to need no weights: they occur only in `CIRL`, which needs a prior belief over them
+  instead. The stored quantity is the volume; the weight (Ψ(A)/p₀)^(1−ζ) of a coarse target is
+  derived from it and the metric's exponent (`what-belongs-where.md`, Section 7, question 1).
 - **First needed.** Stage 2: the recorded batch of `what-belongs-where.md`, which comes before part
   (e) of task 2.1.
 - **Sources.** `what-belongs-where.md`, Sections 3 and 7; plan:690–696, 1645–1657; C1.
@@ -401,6 +407,15 @@ answers; B9 has no default.
   every landing distribution (Assumption A), a statement about the world.
 - **Recommended default.** (b), the review's reading, with Assumption A as a law that links the
   world model to both. Not applied before the answer.
+- **Answered (4 December 2026).** Neither option as worded. Ψ is the analyst's choice and is
+  treated as a feature of the world model. p₀ is a specification of the goal set: it sets the size
+  of the trajectory targets. The note uses p₀ in two roles, as the bound of Assumption A on the
+  landing distributions and as the calibration (W1) of the weight; a check showed that the second
+  is no mere scale (the count carries p₀^(ζ−1) once per event, and the robot's choice can depend
+  on it). There is to be a type of goal sets, not only a type of goals, and the trajectory-power
+  note is read as defining a subtype of it, the precision-defined trajectory goal set with the
+  parameter p₀. Assumption A becomes a named property of a goal set over a world model
+  (`what-belongs-where.md`, Section 7, question 2).
 - **First needed.** Stage 2: the recorded batch of `what-belongs-where.md`, which comes before part
   (e) of task 2.1.
 - **Sources.** `what-belongs-where.md`, Sections 3, 6.1 and 7; B4 ("Also open"); E12.
@@ -419,6 +434,13 @@ answers; B9 has no default.
 - **Options.** (a) Independent: one policy per agent. (b) Possibly correlated.
 - **Recommended default.** (a), the plan's default so far (C1, part (i)); the paper has a joint
   policy on the humans' action profiles, while its equations use per-human policies (plan:317–321).
+- **Answered (4 December 2026).** (b), they may be correlated: a coarse-grained model may not
+  resolve some of the possibilities of correlation that the agents have. Only on the analyst's
+  finest continuous model must they be uncorrelated, because that model is taken to be the full
+  reality. Further: the action of h itself may be correlated with the others' actions, so there is
+  one joint policy of all non-robot agents conditioned on the goal g_h of h, of which π_h(g_h) and
+  π_{−h}(g_h) are the two parts; uncorrelated cases are special cases. The default of C1, part
+  (i), is superseded (`what-belongs-where.md`, Section 7, question 3).
 - **First needed.** Stage 2: the recorded batch of `what-belongs-where.md`, which comes before part
   (e) of task 2.1.
 - **Sources.** `what-belongs-where.md`, Sections 5 and 7; C1.
@@ -434,6 +456,12 @@ answers; B9 has no default.
   counted.
 - **Recommended default.** (a), the review's reading. Chance stays part of the world model, and so
   does the ambiguity agent, which the power strand leaves aside until Stage 6 (C23).
+- **Answered (4 December 2026).** (a). Background given by the user: to avoid problems of
+  population axiology such as repugnant conclusions, a metric may compute PP(s) at every future
+  state s by summing only over the humans alive at the current state, so that LP at the current
+  state does not depend on the future power of humans who are not yet born. The set of the humans
+  counted is thus an argument of the metrics that aggregate over humans
+  (`what-belongs-where.md`, Section 7, question 4).
 - **First needed.** Stage 2: the recorded batch of `what-belongs-where.md`, which comes before part
   (e) of task 2.1.
 - **Sources.** `what-belongs-where.md`, Section 7; plan:407–408 (whose power counts).

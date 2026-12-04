@@ -13,6 +13,10 @@ Added on 4 December 2026, and not applied either: ruling 8 of Section 1 with Sec
 shared by all strands), and the correction at the head of Section 4 (time). The line numbers in
 these additions are those of commit `8690f63`.
 
+All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
+time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
+reviews it before anything is applied.
+
 ## 1. Why this review
 
 The user's rulings of 3 December 2026 that led to it, each in this note's words:
@@ -601,6 +605,19 @@ for the answers. In `questions.md` they are B9 to B12, in this order.
    players whose power no metric counts?
    - This review's reading: yes. Chance stays part of the world model (its law is fixed there), and
      so does the ambiguity agent, which the power strand leaves aside until Stage 6 (question C23).
+   - **Answered (the user, 4 December 2026): yes.** Background given by the user: to avoid problems
+     of population axiology such as repugnant conclusions, a metric may compute PP(s) at every
+     future state s by summing only over the humans alive at the current state s_now, so that
+     LP(s_now) does not depend on the future power of humans who are not yet born.
+   - Consequences, in this review's reading:
+     - The set of the humans counted is an argument of the metrics that aggregate over humans. It
+       may be read off the state at which the metric is evaluated, and it is then held fixed along
+       the future.
+     - "Who is alive at a state" is a feature of the states of the world model.
+     - The recursion of LP (equation (7) of plan Section 3.3) relates values for one fixed counted
+       set. A metric that reads the set afresh at each state has no such recursion between its
+       values at different states. This is an observation to be taken up with the T and L axioms,
+       not a decision.
 
 **This review's readings, to be corrected if wrong.**
 
