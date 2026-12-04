@@ -311,9 +311,9 @@ Section 9 the open technical choices with recommendations and what is not settle
 specification is applied: no Lean file and no decision text is changed. The batch changes the plan,
 the registers, `SafeAgents/Core/Fin.lean` with the files that depend on it, and the trial files of
 `Trial/Power/`; of the review's batch only one item is applied, the wording ruling on "instance",
-which depends on none of the four questions: a specific model is called a model or an example, a set of models a
-class of models or a domain (plan Section 4.7), and the planned module `Models/Instances` is
-`Models/Flows`. Part (d) of task 2.1 is closed (commit `520b97e`).
+which depends on none of the four questions: a specific model is called a model or an example, a
+set of models a class of models or a domain (plan Section 4.7), and the planned module
+`Models/Instances` is `Models/Flows`. Part (d) of task 2.1 is closed (commit `520b97e`).
 
 After the batch: part (e) of task 2.1 (the paper's 35 axioms as predicates on the abstract objects
 and the domain; Q1 to Q3 as named hypotheses; the statements of the first theorems: the form of GAC
