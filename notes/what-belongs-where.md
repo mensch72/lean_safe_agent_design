@@ -18,7 +18,7 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 20 of Section 1 (4 December 2026) hold the
+reviews it before anything is applied. Rulings 12 to 21 of Section 1 (4 December 2026) hold the
 user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
@@ -258,6 +258,19 @@ Added after the review:
       robot; the factor for one time unit of the model i is γᵢ = e^(−ω uᵢ) and is not a
       separate choice. A metric is not free to discount differently in different models of
       one robot.
+
+21. **Goals of the utility kind in the common type** (4 December 2026; put to the user and
+    confirmed: "yes"). All kinds of goals have one type, common to `Power`, `Steerability`,
+    `CIRL` and later `Responsibility` (ruling 8).
+    - Common to all kinds: a collection of goals for each human, what each goal means, and the
+      believed joint behaviour given the goal (for sequence goals, given the next target;
+      ruling 19).
+    - Only the lumpy kinds, state-set and trajectory goals, carry a volume in addition.
+    - Goals of the utility kind carry no volume. The prior over them is a probability and
+      belongs to `CIRL`, not to the collection of goals.
+    - A human's own discounting in an assistance game is part of the utility goal itself. It
+      is neither a parameter of a metric nor part of the world model. This is how the
+      exception named in ruling 2 is to be read.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
