@@ -2,16 +2,16 @@
 
 Status: a working note of 4 December 2026, on paper only. Nothing in it is applied, and it
 contains no Lean. It works out rulings 11 and 13 to 16 of `what-belongs-where.md` far enough to
-test one claim of `model-design.md` (its Section 6.4): that the single-level types of that
-specification do not stand in the way of several models of partial scope. That section argues the
-claim point by point; this note tests it on the user's own example of two levels. It does not
-design a hierarchy, which stays the work of Stage 6 (plan Section 5.9, provisional under decision
-14). Every derivation in this note was made once, by hand, and has not been checked by a second
-route.
+test one claim of `model-design.md` (Version 2, its Section 9): that the single-level types of
+that specification do not stand in the way of several models of partial scope. This note tests it
+on the user's own example of two levels (Section 3) and on a fine model beneath one coarse step
+(Section 6). It does not design a hierarchy, which stays the work of Stage 6 (plan Section 5.9,
+provisional under decision 14). Sections 1 to 5 were derived once, by hand, and have not been
+checked by a second route. The result of Section 6 was checked with exact arithmetic.
 
 Notation: R the analyst's finest model, which stands for reality; M₀, M₁ models of one robot;
 Xᵢ the states of Mᵢ; Ψᵢ its importance measure; Hᵢ the robot's model of the humans over Mᵢ
-(`model-design.md`, Section 5); ζ the exponent of a power metric; p₀ the parameter of a
+(`model-design.md`, Section 6); ζ the exponent of a power metric; p₀ the parameter of a
 precision-defined trajectory goal set; ω a discount rate.
 
 ## 1. The picture, from the analyst's side (ruling 13)
@@ -34,9 +34,10 @@ ruling 11 makes partial: it is defined on the model's part only.
 Reality is not available to the robot. It holds, as attributes of its state:
 
 1. **Models.** Several world models Mᵢ, each an event game form with its importance measure Ψᵢ,
-   and beside each one a model of the humans Hᵢ: who is an AI player, the relevant humans, a
-   goal set with volumes for each human, the joint policy conditioned on a goal, and the joint
-   policy that is not conditioned.
+   and beside each one a record Hᵢ of the other players: which movers are the robot's own
+   (ruling 17), the relevant humans, the goals of each human, the believed joint behaviour of
+   all other players while a human has a goal (for a sequence of targets: while its next target
+   is a given one, ruling 19), and the believed joint behaviour that is not conditioned.
 2. **Links between its models.** Reality cannot serve as the link, so the robot holds links of
    its own.
    - *Names.* Agents and goals carry labels from one vocabulary, and each model gives a label
@@ -59,8 +60,8 @@ part may disagree. The named special cases, for two models with an exit map:
 
 - *consistent*: what M₀ says about the part is the summary of M₁. For the dynamics: the law of
   the coarse step, with its waiting time, is obtained from M₁ by eliminating the interior
-  states and applying φ (`model-design.md`, Section 1.3, "Summaries"). For Ψ: Ψ₀ is the image
-  of Ψ₁ on the part. For goal sets: volumes add up (the same note, Section 3.5);
+  states and applying φ (`model-design.md`, Section 2.10). For Ψ: Ψ₀ is the image of Ψ₁ on the
+  part. For goal sets: volumes add up (the same note, Section 5.5);
 - *contained*: M₀ gives a set of possibilities for the part, and the summary of M₁ lies in it.
 
 ## 3. The worked example: a wide coarse model and a fine short-term model
@@ -104,7 +105,7 @@ the metric to say. Either way it is a boundary value.
 ### 3.3 The count of trajectory goals
 
 In a model Mᵢ the count of the human h is defined by its kernel (`model-design.md`, Section
-3.4): Kᵢ(x, x′) = μᵢ([x′])^(1−ζ) · qᵢ(x′ | x)^ζ with the volume μᵢ([x′]) = Ψᵢ({x′})/p₀ and with qᵢ
+5.4): Kᵢ(x, x′) = μᵢ([x′])^(1−ζ) · qᵢ(x′ | x)^ζ with the volume μᵢ([x′]) = Ψᵢ({x′})/p₀ and with qᵢ
 the discounted law of the next waypoint when h aims at x′; and Vᵢ = 1 + Kᵢ Vᵢ. The two-level
 count at a state y of M₁ is
 
@@ -115,7 +116,8 @@ It is the count of M₁ with the boundary values V₀ ∘ φ.
 - *What it counts.* Sequences that consist of fine targets inside the stretch, the last of
   which is an exit e, followed by a sequence of coarse targets from φ(e) on. The volume of such
   a sequence is the product of the volumes of its parts, and so is its capability under the
-  stepwise hypothesis. A sequence that ends inside the stretch is counted by the summand 1.
+  assumption "one target at a time" (`model-design.md`, Section 5.3). A sequence that ends
+  inside the stretch is counted by the summand 1.
 - *No target is counted twice.* The exit e is a target of M₁, with the volume Ψ₁({e})/p₀;
   V₀(φ(e)) counts what follows after φ(e) and not the arrival there.
 - *Compared with M₀ alone.* V₀(x*) = 1 + Σ_{x′} K₀(x*, x′) · V₀(x′). The two-level count
@@ -126,8 +128,8 @@ It is the count of M₁ with the boundary values V₀ ∘ φ.
 - p₀ must be the same in both goal sets for the product of volumes to make sense. This is a
   property of consistency as well.
 
-What it needs: (i) and (iii) as before; (iv) conditioned joint policies in H₁ for the goals with
-one target, `H₁.cond h [c]`, also where the target c is an exit.
+What it needs: (i) and (iii) as before; (iv) believed joint behaviour in H₁ while the next
+target of h is c, `H₁.cond h c`, also where the target c is an exit.
 
 ### 3.4 Aggregating over humans
 
@@ -152,12 +154,14 @@ of 3.4 at y′.
 
 ### 3.6 Time
 
-M₁ and M₀ may have different time units u₁ and u₀. A metric has one discount rate ω. Its factor
-for one time unit is γᵢ = e^(−ω uᵢ) in the model Mᵢ; in a generic field the two factors are
-supplied as numbers. Boundary values need no conversion: they are values at a moment.
+Real time is common to all models, and each model states its time unit in it: u₁ and u₀
+(ruling 20). A metric has one discount rate ω per real time for all models of a robot. Its
+factor for one time unit of Mᵢ is γᵢ = e^(−ω uᵢ), which is not a separate choice; in a generic
+field γᵢ is a number supplied with the pair of metric and model, and stands for it. Boundary
+values need no conversion: they are values at a moment.
 
-What it needs: (vii) the weight function is given for each model. It is: the weight function is
-an argument of every evaluation (`model-design.md`, Section 1.5).
+What it needs: (vii) a factor for each model. It is there: the weight of every move is computed
+from the model's duration laws and γᵢ (`model-design.md`, Sections 2.6 and 2.7).
 
 ### 3.7 Policies
 
@@ -169,13 +173,13 @@ an argument of every evaluation (`model-design.md`, Section 1.5).
 
 | Need | Where it comes from | In `model-design.md` |
 |---|---|---|
-| (i) boundary values as an argument of every linear formula | the core's argument `cont` | there today; kept (Section 6.4, point (b)) |
+| (i) boundary values as an argument of every linear formula | the core's argument `cont` | there today; kept (Section 7.2) |
 | (ii) a conditioned joint policy for a goal label without a target in the model | `HumanModel.cond` is a function on all labels; the meaning can be a set of states that is empty | expressible; the law `cond_legal` speaks only of the goals in the carrier of the goal set, so such a label must be in the carrier, with a volume, or the law must speak of more labels |
 | (iii) the exit map | a link, a function from the exits of one model to the states of another | outside the single-level types; Stage 6 |
-| (iv) conditioned policies for goals with one target, exits included | `HumanModel.cond h [c]` | there (Section 6.3) |
+| (iv) believed behaviour while the next target is c, exits included | `HumanModel.cond h c`, for the aim label c | there (Sections 5.3 and 6.1) |
 | (v) the same human in two models | labels: a map from the movers of each model into one vocabulary | outside the single-level types; `relevant` lists movers of its own model |
-| (vi) inputs for players that stand for several people | arguments of the aggregating formula | not in the twelve abstract objects, which are objects of models without exits and without groups; with the hierarchy |
-| (vii) a discount factor for each model | the weight function is an argument | there (Section 1.5) |
+| (vi) inputs for players that stand for several people | arguments of the aggregating formula | not in the twelve abstract objects, which are objects of models without exits and without groups (Sections 7.2 and 8.1); with the hierarchy |
+| (vii) a discount factor for each model | γᵢ = e^(−ω uᵢ), from the metric's ω and the model's time unit | there (Section 2.7) |
 
 **Result.** On this example no single-level type of the specification has to change. What the
 example needs beyond them are links between models and inputs of formulas, and both live
@@ -191,12 +195,72 @@ M₁ to those of M₀ counts a fine goal and the coarse goal that contains it tw
 
 - Two models neither of which contains the other, in one metric: which description is used on
   the overlap is for the metric to say (ruling 15); no example is worked here.
-- A fine model beneath one coarse action among several (the nested-model drafts): the robot's
-  choice between coarse actions then compares values across several fine models.
+- The robot's choice between coarse actions when each has its own fine model beneath it (the
+  nested-model drafts): it compares values across several fine models. Section 6 treats one
+  pair of a coarse state and a coarse action, under a given policy.
 - Updating: the family is a value in the robot's state and changes along a trajectory of the
   analyst's model (ruling 11); how a robot decides where to refine is the subject of the
   nested-model drafts.
 - Exactness: when a two-level value equals the value in a single finer model (requirement R2).
-- Other robots in a robot's model: asked of the user on 4 December 2026, not answered yet.
+- Other robots in a robot's model are modelled as humans are (ruling 17): their behaviour is
+  believed, and whether an agent counts as a human is read from the state. No example with a
+  second robot is worked here.
 - The analyst's side: how far a robot's family is from reality (interpretation maps that
   commute or fail to commute with the dynamics; plan Section 5.10).
+
+## 6. A fine model beneath one coarse step
+
+**The setting.** A coarse action is a partial strategy that runs for a while (ruling 18). At the
+coarse state x*, while the robot carries out the coarse action a*, a fine model M₁ describes
+what happens. It starts from an *entry law* ε on its states and stops at its exits; φ sends each
+exit to the coarse state at which the coarse description takes over. Every other step of M₀
+stays as it is.
+
+**The summary of the fine model.** Take a quantity of a metric that is linear: its value at a
+state is a contribution plus a weighted mean of what the metric reads on arrival at the next
+states. For such a quantity the fine model acts on the coarse values as an affine map,
+
+  value of the step (x*, a*) = c* + Σ_{x′} K*(x′) · (what the metric reads on arrival at x′),
+
+- c* = Σ_y ε(y) · C(y), where C is the quantity in M₁ with the boundary values 0: what the
+  metric collects inside the step;
+- K*(x′) = Σ_y ε(y) · Σ_{e : φ(e) = x′} Q(y, e), where Q(y, e) is the quantity in M₁ with no
+  contribution inside, the boundary value 1 at the exit e and 0 at the other exits: the
+  discounted weight with which the step ends in x′.
+
+Both depend on the metric's parameters and on the policies, so the metric computes them; they
+are inputs of its formula and no data of a model (ruling 16).
+
+**Two routes.**
+
+- *A, inputs at the coarse moves.* M₀ is evaluated as it is, except at the moves from x* under
+  a* to a state x′: there the contribution c* is added, and the weight
+  K*(x′) / P₀(x′ | x*, a*) stands in place of the model's own weight. These are the inputs
+  "inside a skipped step" (`model-design.md`, Section 7.2). Of the core this needs a weight
+  and a contribution for each move, and both are there. Its limit: M₀ must give a probability
+  other than 0 to every coarse state at which M₁ can end. Where it does not, the route cannot
+  express the summary.
+- *B, one spliced model.* The step (x*, a*) of M₀ is replaced by M₁: under a* the play enters
+  M₁ by ε at once, and each exit e is identified with φ(e). The single-level formula is applied
+  to this one model. This needs an operation on models (the sum of the two types of states, one
+  signature for both, the waypoint flags of the spliced form, the policies and records of
+  both). It is not designed; Stage 6.
+
+**The check.** The two routes give the same values. The reason is that the recursion is linear
+in its boundary values. Checked with exact rational arithmetic on 300 random instances (models
+without cycles, 4 to 6 coarse states, 3 to 5 fine states of which two are exits, a random weight
+and contribution for each move); and in 50 of 50 instances in which M₁ can end at a coarse state
+to which M₀ gives the probability 0, route A is not applicable. The script (`refine_pair.py`)
+is in private storage.
+
+**The consistent case.** Suppose that the landing law of M₀ at (x*, a*) is the image under φ of
+the law of the exits of M₁ from ε, that the duration law of each move to x′ has the discount of
+the fine duration given the landing at x′, and that the quantity collects nothing inside the
+step and does not stop there (a capability for a goal of M₀, Section 3.1). Then c* = 0 and
+K*(x′) / P₀(x′ | x*, a*) is the model's own weight: the inputs of route A change nothing. This
+follows from the definitions and was not checked by a second route.
+
+**Not covered.** Quantities that are not linear in the capability (a count with ζ ≠ 1): how the
+waypoints of M₁ count for a sequence goal of M₀ is not examined. Behaviour: the policies inside
+the step are those of M₁ and its record H₁; how they relate to the believed behaviour at x* in
+H₀ is no constraint in the types (ruling 15).

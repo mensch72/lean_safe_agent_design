@@ -1462,8 +1462,8 @@ and are designed at Stage 6.
 1. *A fine model of a region of a coarse one*, with exits where the coarse state changes: the
    user's example of two levels, worked on paper in `model-families.md`, Section 3.
    **[one route]** It needs boundary values, the exit map, and inputs for group players.
-2. *A fine model beneath one pair of a coarse state and a coarse action* (ruling 10's example;
-   `model-families.md`, Section 6). The coarse step is replaced by the affine summary of the
+2. *A fine model beneath one pair of a coarse state and a coarse action* (the case of the
+   nested-model drafts; `model-families.md`, Section 6). The coarse step is replaced by the affine summary of the
    fine model: a constant c* and a kernel K* onto the coarse landing states, both computed by
    the metric. Two routes: c* and K* as inputs at the coarse move (Section 7.2), or one spliced
    model. They agree: **[checked]** with exact arithmetic on 300 random instances
