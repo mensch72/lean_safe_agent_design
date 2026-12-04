@@ -1014,8 +1014,9 @@ property and changes the count by the factor p₀^(ζ−1) for each event.
 ### 5.7 What becomes of today's declarations
 
 - `GoalSpec` (with `weight`) is replaced by `GoalSet`.
-- `GoalPolicy`, `AimPolicy` and `GoalPolicy.aimVia` go: the believed behaviour for an aim label
-  stands in the record. Eight declarations of `Metrics/Goals.lean` take an aiming map today.
+- `GoalPolicy`, `AimPolicy` and `GoalPolicy.aimVia` (the last in `Trial/Power/Data.lean`) go:
+  the believed behaviour for an aim label stands in the record. Eight declarations of
+  `Metrics/Goals.lean` take an aiming map today.
 - `seqKernel` and `seqCap` take stages; `seqConst` takes the boundary values by the number of
   cells passed; `capability` reads the meaning and the aims of a goal (Section 6.4).
 
@@ -1137,5 +1138,359 @@ Against `PowerData` (`Trial/Power/Data.lean`): `ai` becomes `own`; `humans` beco
 the goal specification with its weights becomes the goal families; the individual policies for a
 goal become the joint policies for an aim; `avg`, with `avg_prob`, `avg_goals`, `avg_uniform`
 and `AvgReadsInfo`, goes without a successor (ruling 3); `stateWeight` goes (Section 4.2).
+
+## 7. What an evaluation takes
+
+### 7.1 The arguments
+
+An evaluation of a metric at a state of one model takes:
+
+1. the model: a world model W and a record H of the same modeller;
+2. the modeller's own policy π (decision 13);
+3. the parameters of the metric: ω and the exponents; in a generic field also the factor γ for
+   this model (Section 2.7). From them comes the weight of every move,
+   `W.weight (WaitLaw.discount ω γ)`;
+4. the inputs at the blind spots of the model (Section 7.2);
+5. the modeller's belief about the present state (Section 7.3);
+6. the resolution of ambiguity (Section 7.4);
+7. the humans that are counted: an argument of the metrics that aggregate over humans; by
+   default `H.relevant x` (ruling 12).
+
+### 7.2 Inputs at blind spots (ruling 16)
+
+A coarse model leaves out what happens beyond its exits, inside the steps that it skips, and
+inside a player that stands for several people. A power metric needs numbers there, and they
+depend on the metric's parameters, so they are not part of a model. They are inputs of the
+metric's formula. Where the robot has a finer model of the blind spot, the metric computes them
+from it (Section 9). Where it has none, they are the robot's own estimate, possibly only a
+bracket. The robot holds them next to the metric that it uses.
+
+```lean
+structure Inputs (S : GameSig) (X K V : Type) where
+  skipped : Move S X → Bool
+  weight : Move S X → K
+  const : Move S X → V
+  exit : X → ℕ → V
+  group : S.M → X → V
+
+def EventGameForm.weightWith (G : EventGameForm S X K) (δ : WaitLaw K → K)
+    (I : Inputs S X K V) : Move S X → K :=
+  fun m => if I.skipped m then I.weight m else δ (G.hold m)
+
+structure Bracket (S : GameSig) (X K V : Type) where
+  lower : Inputs S X K V
+  upper : Inputs S X K V
+```
+
+**[compiled]** With no move marked, `weightWith` is the weight of Section 2.6 (by `rfl`).
+
+| Blind spot | Input | What the core's arguments carry today | What is needed in addition |
+|---|---|---|---|
+| Beyond an exit: a terminal state at which the description ends although reality goes on | the value there (`exit`); for a sequence goal it depends on the number of cells passed | `cont : X → V` of `Staged.linear` and `linValue`; `cont : X → K` of ten declarations of `Metrics/Goals.lean` | `cont : X → ℕ → K` in `seqConst` and `seqCap` (Section 5.3). **[checked]** by the mathematics review: at one exit the value is 81/200 with two cells passed and 0 with one |
+| Inside a skipped step: a move beneath which the robot has a finer description or an estimate | for each marked move a weight in place of the model's own (`weight`) and a contribution (`const`) | `cm` and `κ` for each move, in the linear recursion | with the weight per move of Section 2.6 nothing; the limit is that the coarse model must give a probability other than 0 to every landing state that the finer description reaches (Section 9.2) |
+| Inside a player that stands for several people | a value for each such player and state (`group`), for instance the members' additive quantity | nothing: it enters where a metric aggregates over humans | an argument of the aggregating metrics; not designed here |
+
+- *Brackets.* A formula that is monotone in its inputs is evaluated at the lower and at the
+  upper inputs. The linear recursion is monotone in boundary values and contributions for
+  kernels that are not negative (`linSolve_mono` exists in the core). An input that is only a
+  set of possibilities is the same idea as ambiguity inside a model (ruling 18).
+- *The plan stores such numbers with each level*, as "annotations per metric". Section 10.2
+  lists the passages.
+
+**A terminal state** of a model is a state where its description ends. Whether the world ends
+there too is not in the types; the difference is the boundary value that is passed. Where the
+world ends, the value follows from the metric's rule. These places read a terminal state as the
+end of the world, that is, they hold with boundary values 0 only:
+
+1. the kernel to the next waypoint (`nextWaypointAt` passes 0);
+2. the statement on the terminal hazard (Section 2.9), at the state to which the hazard leads;
+3. the existence of the integral over a trajectory goal set (Section 5.4);
+4. the agreement theorem (Section 5.4);
+5. "the landing bound implies capability at most volume" (Section 5.6);
+6. the twelve abstract objects and the 35 axioms, which are stated first for models without
+   exits (ruling 12; Section 8.1).
+
+Version 1 listed three such places; items 3 to 5 were missing (the mathematics review, item 4).
+
+### 7.3 The belief about the present state, and where a model starts
+
+- The modeller's belief about the present state is a law b on the states of its model. It is
+  the modeller's and changes with what it observes. It is an argument of an evaluation and no
+  part of a world model. A robot that is unsure who is a human holds a belief over states that
+  differ in `relevant`.
+- For a quantity that is linear in chance the evaluation at b is the mean. In general it is, by
+  definition, the metric's value at the start of the model preceded by one chance move that
+  draws the state from b; this is the chance move at the start in the trajectory note.
+  **[one route]**
+
+```lean
+def atBelief [Semiring K] [AddCommMonoid V] [Module K V] (b : FinDist K X) (v : X → V) : V :=
+  b.expect v
+```
+
+  **[compiled]**
+- Where a finer model starts beneath a coarser one is the entry law of a link between the two
+  models (Section 9.1). It is in neither world model.
+- *What the single-level types need:* nothing. A world model has no start state; an evaluation
+  is a function of the state, and b is applied outside. The named properties that speak of a
+  start state (no absent-mindedness, perfect recall) take it as an argument, as today.
+
+### 7.4 The resolution of ambiguity
+
+- The moves of the ambiguity agent stand for what the model does not resolve and for which the
+  modeller believes no probabilities (ruling 18).
+- *Its class.* A resolution is no part of the world model and no believed behaviour: if the
+  modeller believed a law, the move would be a chance move. It belongs to an evaluation, in one
+  of two forms. Either the metric or the decision rule has a rule for it, the worst or the best
+  case over the moves of the ambiguity agent (in the recursion: the core's `withChoice`, and
+  `gacMinOver`, `gacMaxOver`); the two cases bracket the value. Or a resolution is given: a
+  policy of the ambiguity agent, an argument of the evaluation.
+- *Where it enters.* A given resolution is the part of the profile π at the ambiguity agent
+  (Section 3.4); today it rides in the profile without being named. A rule enters the recursion
+  as a choice at the moves of the ambiguity agent.
+- Which rule each power metric uses is not specified here (Section 11.2).
+
+## 8. The abstract objects, the first domain, the operations, the paper
+
+### 8.1 The abstract objects
+
+```lean
+structure GACObject (K : Type) where
+  val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
+    HumanModel S (GoalSet Γ A X K) A X K → K → Profile S K → S.M → Γ → X → K
+
+structure LPObject (K : Type) where
+  val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
+    HumanModel S (GoalSet Γ A X K) A X K → K → Profile S K → Profile S K → List S.M → X → K
+
+structure SyncGACObject (K : Type) where
+  val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
+    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → Γ → St → K
+```
+
+**[compiled]** (all twelve; `IPObject`, `CountObject`, `PPObject`, `TPObject` and the other
+objects of the first domain follow the same pattern).
+
+- A general object takes the world model, the record over goal sets with volume, the factor γ
+  of this model (Section 2.7), the modeller's own policy, then what it evaluates. The objects of
+  the first domain take no γ: all models of that domain have the same time unit
+  (Section 2.11), and their signatures are those of today with the new `SyncModel`.
+- The objects are objects of models without exits and without inputs (Section 7.2).
+- What a general object evaluates for a goal of a human, as a term: the capability under the
+  record's policies, `H.cap W.toEventGameForm (W.weight (WaitLaw.discount ω γ)) π h
+  (fun _ _ => 0) g` (**[compiled]**). In `LPObject` the law of the paths is generated by
+  `H.plain W.toEventGameForm ρ`.
+- `CountObject` is polymorphic in the labels. Statements about the count on trajectory goals
+  take `TrajectoryGoals` as a hypothesis. (In Version 1 the count read `H.cond h [c]`, which
+  type-checks only for labels that are lists; the Lean review, item 14. Aim labels remove
+  this.)
+
+### 8.2 The first domain as a type, and its interpretation
+
+```lean
+structure SyncModel (n : ℕ) (St Ar Ah Γ K : Type) extends SyncForm n St Ar Ah K where
+  goals : Fin n → List Γ
+  target : Γ → St → Bool
+  cond : Fin n → Γ → St → FinDist K (List Ah)
+  joint : St → FinDist K (List Ah)
+
+def IsJoint [Semiring K] [PartialOrder K] (F : SyncForm n St Ar Ah K)
+    (σ : St → FinDist K (List Ah)) : Prop :=
+  ∀ s, F.terminal s = false →
+    (σ s).IsProb ∧ ∀ as, (σ s).Charges as → F.JointAction s as
+
+def stepLaw [Mul K] (F : SyncForm n St Ar Ah K) (πr : St → FinDist K Ar)
+    (σ : St → FinDist K (List Ah)) (s : St) : FinDist K St :=
+  (πr s).bind fun ar => (σ s).bind fun as => F.trans s ar as
+```
+
+**[compiled]** A model of the first domain is given directly with the two kinds of believed
+behaviour (ruling 4): `cond h g`, the joint law of the humans' joint action while h has the goal
+g, and `joint`. Each is one law of the joint action per state (Section 3.1). Goals are state-set
+goals with the volume 1, so the aim of a goal is the goal.
+
+- The laws: the form is well-formed; no goal is listed twice; `joint` and every `cond h g` of a
+  listed goal satisfy `IsJoint`; coverage. The product of individual policies on their menus is
+  a joint law (`prodJoint_isJoint`), and the step law of a product is today's term
+  (`stepLaw_prodJoint`, by `rfl`). **[proved in scratch]** (the Lean review).
+- **The interpretation** `toGame F` is today's, with two changes: the information map is
+  `info'` over the signature `sig2 F` (Section 3.3), and
+  `hold := fun m => if m.e = SyncMover.chance then WaitLaw.units 1 else WaitLaw.none`. It has
+  no further arguments. **[compiled]**; the statements on `hold` and `InstantSubmoves` are
+  **[proved in scratch]** (Section 2.11).
+
+```lean
+def recorded (F : SyncForm n St Ar Ah K) (t : (sig2 F).M → Option (sig2 F).B) : List Ah :=
+  (List.finRange n).filterMap fun j => (t (SyncMover.human j)).bind Prod.snd
+
+def toInfoPolicy [DivisionRing K] [DecidableEq K] (F : SyncForm n St Ar Ah K)
+    (σ : St → FinDist K (List Ah)) : InfoPolicy (sig2 F) K := fun e t =>
+  match e with
+  | .human k =>
+      match t (SyncMover.human k) with
+      | some b => (condNext (σ b.1) (recorded F t) (F.humanMenu k b.1)).map SyncAct.h
+      | none => FinDist.zero
+  | _ => FinDist.zero
+
+def SyncModel.toHumanModel [Field K] [DecidableEq K] (M : SyncModel n St Ar Ah Γ K) :
+    HumanModel (sig2 M.toSyncForm) (GoalSet Γ Γ (SyncState St Ar Ah) K) Γ
+      (SyncState St Ar Ah) K where
+  own := fun i => decide (i = SyncMover.robot)
+  relevant := fun _ => (List.finRange n).map SyncMover.human
+  goals := fun i =>
+    match i with
+    | .human h => GoalSet.listed (M.goals h)
+        (fun g x => decide (x.stage = 0) && M.target g x.base) fun _ => 1
+    | _ => GoalSet.listed [] (fun _ _ => false) fun _ => 1
+  cond := fun i g =>
+    match i with
+    | .human h => toInfoPolicy M.toSyncForm (M.cond h g)
+    | _ => toInfoPolicy M.toSyncForm M.joint
+  joint := toInfoPolicy M.toSyncForm M.joint
+```
+
+**[compiled]** A joint law becomes a policy that reads the tuple of the humans' information
+states: human k draws from the conditional law of entry k given the recorded sub-moves
+(Section 3.3). The record of a model: the robot is the modeller's own mover; the relevant humans
+are the n humans at every state. That the interpreted policies are legal is not claimed
+(Section 3.3, the last point on legality).
+
+### 8.3 The first domain as a predicate
+
+`IsSync W H r humans stage`. The list of the players of a round is an argument beside the robot
+r, because the order of the sub-moves is a fact about the form and not about whom the modeller
+counts.
+
+| Clause | After |
+|---|---|
+| `gameWF`, `draw_same`, `stage_le`, `owner_robot`, `owner_human`, `owner_chance`, `wp_iff`, `stage_next`, `observed` | unchanged, with `humans` for `D.humans` |
+| `hidden` | for the movers other than the owner of the sub-move (Section 3.3) |
+| `dataWF` | the laws of the record (Section 6.2) and of its goal sets |
+| `flat` | unweighted (Section 6.3) |
+| `reach`, `coverage` | the same, with the carrier of the goal set |
+| `robot` | `H.own i = true` exactly for `i = r` (`H.own` for `D.ai`) |
+| new: who counts | `H.relevant x = humans` at every state |
+| new: finitely many goals | the goal set of every human is listed |
+| new: time | a move that ends a round has the law `units 1`, every other move `none` |
+
+- Version 1 added the clause "the players other than the robot are exactly the listed humans".
+  It is false in every product: the signature of a product has pairs of movers, and the pair of
+  a human and the other component's robot is a player outside the list (**[proved in
+  scratch]** by the Lean review on today's code). It is dropped. What it was meant to say is
+  said of the owners of charged draws by `owner_robot`, `owner_human` and `owner_chance`.
+- Version 1 added a clause on what the joint policies read, over histories "from the start
+  state", which `IsSync` does not have. It is dropped: the policies read the tuple of
+  information states by their type (Section 3.2).
+
+### 8.4 The operations
+
+| Operation | After | Hypotheses of its statements |
+|---|---|---|
+| `addGoal M h t σ` | σ is the joint law of the humans while h has the new goal | `IsJoint` for σ |
+| `addHuman M menu goals' target' cond' joint'` | takes the joint laws of the n + 1 humans | under each of them the first n humans act as under the old law; for the laws conditioned on a goal of the new human the old model has nothing to compare with, so the hypothesis there is "as under the old `joint`" (`OthersAsJoint`, Section 6.3) |
+| `delay M s₀ ar ah` | at the new state every joint law is the point mass on the joint action in which each human plays `ah` | none |
+| `prod M₁ M₂` | `cond` and `joint` are products: two independent draws of joint actions, zipped | `prod_stepLaw` for two joint laws needs `IsJoint` for both: the zip cuts lists of unequal length (the mathematics review, item 9: with one human and a list of length 2 the product law gives (1, 1) and the product of the laws (2, 1)) |
+| `HumanModel.addGoal H h m v σ` | the volume v in place of the weight; σ a believed joint policy for the new aim; no `avg'` | as today |
+| `GameSig.prod`, `Profile.prod`, `syncProdStage`, `EventGameForm.syncProd` | unchanged but for `hold` (Section 2.11) | as today |
+| `HumanModel.prod` | `relevant` is the zip of the two lists at the pair of states; a goal is a pair of goals; `cond` and `joint` are products | see below |
+
+**Volumes under the product.** For listed goal sets the volume of a pair of goals is the product
+of the volumes; in the first domain it is 1. For trajectory goal sets this is a statement with
+hypotheses (the mathematics review, item 8): the product model has the measure Ψ₁ × Ψ₂ and
+cells that are products of cells; a goal of its trajectory goal set is a sequence of pairs of
+cells; a pair of sequences is such a goal only if the two have the same length; and the volume
+of the zipped sequence is the product of the two volumes exactly if p₀ = p₀₁·p₀₂.
+**[checked]** by the mathematics review (exact).
+
+### 8.5 What survives of the statements
+
+| Statements | Today | After |
+|---|---|---|
+| `SyncForm.okPrefix_iff`, `toProfile_legal`; `delay_form_wf`, `delay_not_wf`; `prod_jointAction`, `prod_hasHorizon`, `prod_horizon_eq`, `prod_terminal_eq`; `FinDist.Charges.of_prod`, `syncProd_isMove`, `syncProd_isTerminal`; `IsSync.prod_hasHorizon`, `IsSync.prod_horizon_eq`; the lemmas of `Trial/Power/Data.lean` that are not about the record | proved | unchanged in content |
+| `toPowerData_flat`; `addGoal_wf`; the toy data | proved | restated for the record (`toHumanModel_unweighted`; the clause on policies); `powerData_avgReadsInfo` goes |
+| the examples by computation (`stepLaw_zero`, `pathLaw_eq_stepLaw`, `game_closed`, `pathLaw_eq_stepLaw2`, `stepLaw2_zero`) | proved | restated with `prodJoint`; the example of Section 3.1 is added |
+| `toGame_wf`, `toGame_waypointBeforeEnd`, `toPowerData_wf`, `toGame_isSync` | open | restated without `factor` and `mass`, for `toHumanModel` and the new `IsSync` |
+| `toGame_instantSubmoves` | open | **[proved in scratch]** (Section 2.11) |
+| `toGame_nextWaypointAt` | open | restated: the factor is δ(`units 1`), the policy a joint law with `IsJoint` |
+| `nextWaypointAt_eq` | proved | the same equation with w and σ |
+| `addHuman_wf`, `addHuman_stepLaw`, `prod_wf`, `prod_stepLaw`, `IsSync.addGoal`, `IsSync.prod`, `IsSync.prod_nextWaypointAt` | open | restated with the hypotheses of Section 8.4; the last without discounting |
+| `FinDist.uniformOn`, `uniformOn_isProb` | proved | no longer used; kept or removed, to be said in the batch |
+
+### 8.6 The paper
+
+- The paper's behaviour object π_ℋ(s, g) is indexed by a *profile* of goals, one for each human,
+  and its equations average over the goals of the others. After ruling 4 there is no averaging:
+  a model of the first domain is given directly with the two kinds of believed behaviour
+  (Section 8.2). Version 1 said that the paper's object "is admitted as it stands"; that was
+  false of its index (the conformance review, item 8).
+- *Which models the embedding theorem covers.* It is a statement about models of the first
+  domain as given here. A model of the paper, with a behaviour for every profile of goals and a
+  prior over goals, yields such a model by the paper's own averages; that step is outside the
+  framework, and whether the two kinds of behaviour arise as averages is irrelevant for the
+  analysis (the user, ruling 4). States, simultaneous moves, the quantities, and γ_h, γ_r as
+  parameters of metrics agree with the paper.
+- *Axiom (C1)* as printed speaks of the others' behaviour "averaged" over their goals. On the
+  primitives it speaks of the others' part of `cond h g`: the believed behaviour of the others
+  while h has the goal g. The restated wording belongs to part (e) of task 2.1.
+- Passages of the plan that say "as printed" or use the average: Section 3.3 (plan 333, "the
+  other humans' policy averaged over their possible goals"); task 3.8 (c) (plan 3780, "The
+  axioms as printed"); the glossary of axioms (plan 3814, the source "as printed, modified,
+  new"). (C1) becomes "modified".
+
+## 9. Models of partial scope (rulings 11, 13, 15, 16)
+
+### 9.1 What a family of models is
+
+A robot holds models, links between them, inputs at blind spots, and a belief about where it is
+(`model-families.md`, Sections 1 and 2). A link from a coarse model to a fine one says which
+pairs of a pre-event state and an action of the coarse model the fine model describes, where the
+fine model then starts (the entry law), and to which coarse state each terminal state of the
+fine model belongs (the exit map):
+
+```lean
+structure Link (S₁ : GameSig) (X₁ X₀ K : Type) where
+  beneath : S₁.E → X₁ → S₁.A → Bool
+  entry : S₁.E → X₁ → S₁.A → FinDist K X₀
+  exit : X₀ → X₁
+```
+
+**[compiled]** (the type only; no law, no statement). Links are outside the single-level types
+and are designed at Stage 6.
+
+### 9.2 What was examined
+
+1. *A fine model of a region of a coarse one*, with exits where the coarse state changes: the
+   user's example of two levels, worked on paper in `model-families.md`, Section 3.
+   **[one route]** It needs boundary values, the exit map, and inputs for group players.
+2. *A fine model beneath one pair of a coarse state and a coarse action* (ruling 10's example;
+   `model-families.md`, Section 6). The coarse step is replaced by the affine summary of the
+   fine model: a constant c* and a kernel K* onto the coarse landing states, both computed by
+   the metric. Two routes: c* and K* as inputs at the coarse move (Section 7.2), or one spliced
+   model. They agree: **[checked]** with exact arithmetic on 300 random instances
+   (`v2-scripts/refine_pair.py` in private storage). The first route needs nothing of the core
+   beyond the weight per move, and reaches only landing states to which the coarse model gives
+   a probability other than 0. The second needs an operation on models that is not designed.
+3. *Universes.* A map from codes to models of different types lies one universe up, and the
+   codes stay in `Type`. **[compiled]** (the Lean review).
+
+Not examined: a metric that reads two models neither of which contains the other; more than two
+levels; sequence goals across levels (how the waypoints of a fine model count for a coarse
+goal); the choice between coarse actions when each has its own fine model; ambiguity across
+levels; how a family is stored in a robot's state and updated.
+
+### 9.3 What the single-level types permit, and what they leave out
+
+- *Exits.* A terminal state is a state where the description ends. The boundary values are an
+  argument (Section 7.2). No marker for exits is added now (Section 11.1, item 6).
+- *Skipped steps.* A weight and a contribution for a marked move (Section 7.2).
+- *One discount rate.* The factors of two models are e^(−ωu₁) and e^(−ωu₂) (ruling 20), so a
+  metric over two levels discounts consistently; boundary values are values at a moment and
+  need no conversion.
+- *One record for each model.* Nothing presupposes one record per world. Reading: "per robot"
+  (ruling 9) means a record for each model that the robot holds. Labels of goals and aims do
+  not depend on the states, so two models can use the same labels.
+- *Left out, for Stage 6:* links; the correspondence of the movers of two models; over which
+  goals a metric on two levels integrates (`model-families.md`, Section 4); the spliced model.
+- *No constraint between two models* is in the types (ruling 15).
 
 *Sections 4 to 12 of Version 2 follow in the next commits.*
