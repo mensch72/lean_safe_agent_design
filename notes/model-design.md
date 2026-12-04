@@ -2443,7 +2443,7 @@ migrated, the full build, and a record in the decisions register. This note is t
 | Decision | What changes | Ruling | Here |
 |---|---|---|---|
 | L2, states and carriers | `Rate` is no longer a parameter of `EventGameForm` | 1, 7 | 2.12 |
-| L4, rates | replaced: `pre`, and `hold` with a law of the duration for each move; no `disc`, no `occ`; the machinery takes a weight for each move, which the metric computes | 1, 2, 7, 20 | 2.5 to 2.7 |
+| L4, rates | replaced: `pre`, and `hold` with a law of the duration for each move; no `disc`, no `occ`; the machinery takes a weight for each move, which the metric computes, and at a step with an input a contribution and a landing kernel | 1, 2, 7, 16, 20 | 2.5 to 2.7, 7.2 |
 | L6, labels and meaning maps | `GoalSpec` (with `weight`) becomes `GoalFamily` (carrier, meaning, aims), and `GoalSet` adds the volume; believed behaviour is joint and indexed by aim labels; the aiming map is believed behaviour, no argument of a metric | 8, 19, 21 | 5, 6 |
 | L7, laws as predicates | the clauses of `WF` on `disc` and `occ` go, one on `hold` comes; the laws of the record are relative to a game form | 1 | 2.12, 6.2 |
 | L11, policies and profiles | `Profile` stays, for own and individual policies; `StatePolicy` carries the machinery; `InfoPolicy` is the type of believed behaviour. The open point "a chance move that draws the profile of goals into the state" lapses | 3, 4, 12 | 3 |
@@ -2455,7 +2455,7 @@ migrated, the full build, and a record in the decisions register. This note is t
 | Decision 10, goal types | a utility function is one kind of goal, in the common base type and without a volume; a human's own discounting sits inside such a goal | 8, 21 | 5.1 |
 | Decision 11, horizons | the sentence on the hazard is restated for weights, with its hypotheses | 1 | 2.9 |
 | Decision 13, policy model of the AI players | the open policies are those of the modeller's own movers; every other player's behaviour, human or robot, is believed | 9, 17 | 3.4, 6.1 |
-| Decision 14 (provisional) | rulings 9 to 11, 13, 15, 16 and 18 are recorded with it | | 0, 1, 9 |
+| Decision 14 (provisional) | rulings 9 to 11, 13 to 18 and 23 to 25 are recorded with it | 9 to 11, 13 to 18, 23 to 25 | 0, 1, 7, 9 |
 | Decision 16, domains | a domain is a set of pairs of a world model and a record; a model of the first domain carries durations | 2 | 8.2 |
 | Decision 17, with task 2.18 | the list of what moves to `Models/` names the new types | 8 | 5.7, 6.5 |
 | Question C22, the working default | overtaken: models of partial scope must be natively possible. Items 1 to 3 of plan Section 5.9 are marked as not meeting rulings 11 and 16 and are designed anew at Stage 6 | 11, 16 | 9 |
@@ -2466,35 +2466,53 @@ migrated, the full build, and a record in the decisions register. This note is t
 | Principle 1 of plan Section 7.1 | the list of what the core knows gains the laws of durations | 7 | 2.3 |
 | Requirement R6 | stands. A correlated believed selection is a case of its "from coarse-graining"; the sentence is extended by what a sub-move records for its owner | 18 | 3.3 |
 | Requirement R2 | "each reduction carries the weights and other data that a metric needs" is reworded: these data are inputs of the metric | 16 | 7.2 |
-| Requirement R4 | stands; added: a modeller's belief about the present state of its own model is no component of that model's states | 13 | 7.3 |
+| Requirement R4 | stands; added: a modeller's belief about the present state of its own model is no component of that model's states | 13, 23 | 7.3 |
 
 ### 10.2 Passages of the plan and of the registers
 
-Line numbers are those of `plan.md` at commit `5584934`. The list is that of the conformance
-review (item 13), grouped by what becomes of the passages.
+Line numbers are those of `plan.md` at commit `5584934`. The first table is the list of the
+conformance review of Version 1 (item 13), grouped by what becomes of the passages. The second
+table restores the list of Version 1 itself and of `what-belongs-where.md`, Section 8, item 2,
+which Version 2 had dropped, and adds the passages that the conformance check of Version 2
+named. Step 1 of the batch (Section 10.4) covers both tables.
 
 | What the passages say today | Passages | What they become |
 |---|---|---|
 | A model or a level stores numbers of a metric: "annotations per metric", terminal states that "carry continuation values", a "stored summary", "count annotations", "power annotations", "continuation sets" | plan 979, 1038–1043, 1254–1255, 1264–1265, 1374–1376, 1442–1472, 1482, 1503–1504, 1949–1971, 1991–1994, 2010–2013, 2022, 2166–2167, 3131; tasks 2.13 (3673–3677), 6.1 (4143–4145), 6.2 (4154–4166), 6.5 (4180–4187), 6.6 (4188–4190); `questions.md` C21; `discrepancies.md` 423, 1262 | inputs of the metric's formula at the blind spots of a model, computed from a finer model or estimated, possibly as a bracket, and held by the robot next to the metric (ruling 16; Section 7.2). The mathematics of these passages stays (the constant c and the kernel K̃, the powerlessness mass, the brackets). What changes is where the numbers are kept: a model holds its world data and its record only |
-| Normative inputs (Ψ, ζ) are labels to which each model gives a meaning | plan 2066–2067 | ζ is a parameter of a metric and has no meaning in a model; Ψ is a datum of each world model (Section 4.1; question 1 of Section 11.3) |
+| Normative inputs (Ψ, ζ) are labels to which each model gives a meaning | plan 2066–2067 | ζ is a parameter of a metric and has no meaning in a model; Ψ is a datum of each world model, and every model has its own (ruling 25; Section 4.1) |
 | The others' behaviour as an average over their goals; a product of individual policies; a policy for profiles of goals | plan 320–324, 332–334; task 3.8 (3762–3783) and the glossary of axioms (3814); `DECISIONS.md` 434, 538; `questions.md` C1; `power-axiomatics.md` 98–100; `materials.md` 166 | the two believed behaviours π_H(g_h) and π⁰_H, joint and given directly (rulings 4, 22); the equations of plan Section 3.3 are written with them (Section 6.6); the policy for a profile of goals is no datum, and averaging it is one named way of obtaining the two; of the axioms only the averaging clause of (C1) is left out (Section 8.6); correlation through a joint policy on the tuple of information states, without a chance move (Section 3) |
-| Policies, strategies, closing a model | plan 534–542, 548–555; decision 3 (2334–2336); task 1.3 (3421–3428); `DECISIONS.md` 508; `questions.md` D3 | stay for individual policies. Added: believed joint policies (ruling 12); a model is closed with the own policy, the believed behaviour and a resolution of ambiguity (Sections 3.4 and 7.4) |
+| Policies, strategies, closing a model | plan 534–542, 548–555; decision 3 (2334–2336); task 1.3 (3421–3428); `DECISIONS.md` 508; `questions.md` D3 | stay for individual policies. Added: believed joint policies (ruling 12); a model is closed with the own policy and the believed behaviour, and where a metric's rule takes one, with a resolution of ambiguity (ruling 24; Sections 3.4 and 7.4) |
 | The aiming map as an argument of the count; the "stepwise hypothesis" | plan 601–609; `questions.md` B5, D2; `materials.md` 150, 212, 240 | the believed behaviour for an aim label, a field of the record (ruling 19); the hypothesis becomes the named assumption "one target at a time" (Section 5.3) |
 | Who counts; the other players | plan 409–410 with question 9 of plan Section 10 (4826–4827); R4 (4737–4739) | `relevant`, a function of the state, and an argument of the aggregating metrics (ruling 12); own movers, and all others believed (ruling 17) |
-| The robot's uncertainty | design principle 4 (plan 1079–1085); `questions.md` C18 | the belief about the present state is an argument of an evaluation (Section 7.3); the rest of the principle stays |
+| The robot's uncertainty | design principle 4 (plan 1079–1085); `questions.md` C18 | the belief about the present state is an input of an evaluation, and a metric stays a function of the state (ruling 23; Section 7.3); the rest of the principle stays |
 | Rates: "discount rate 0", per-rate kernels and transforms, the expected discounted sum of an assistance game | plan 1815–1816, 1908–1915; decision 8 (2453–2455) with tasks 2.14 (3679–3682), 3.9 (3943–3947) and 1.11 (3496–3500); `DECISIONS.md` 525–526; `discrepancies.md` 881 | "rate 0" becomes "the weight 1 on every move"; the finite layer stores laws of durations, no per-rate transforms and no occupation kernels; the discounting of an assistance game sits in the utility goal (ruling 21) |
 | Levels, state maps | plan 801–804; plan Section 5.9; task 6.1; question C22 | models of partial scope with links; the maps are partial (rulings 11, 13, 15); designed at Stage 6 |
-| Invariance under reordering hidden sub-moves | task 4.4 (4025–4038) | stands for profiles; for a believed joint policy a reordering permutes the conditional laws (Section 3.3), so the statement is extended to them or kept for profiles |
+| Invariance under reordering hidden sub-moves | task 4.4 (4025–4038) | stands for profiles; for a believed joint policy a reordering permutes the conditional laws (Section 3.3), so the statement is extended to them or kept for profiles. The two properties of Section 6.3 do not depend on the order |
 | Names | `NAMES.md` rows 90, 132, 139, 258–262, 290 | follow Sections 2.12, 3.6, 5.7 and 6.5 |
+
+| What the passages say today | Passages | What they become |
+|---|---|---|
+| A game form stores a discount weight for every discount rate in use, and occupation kernels | plan Section 4.2 (506–512); Section 5.3 (1204–1211); task 1.2 (3399–3403); Appendix A (5145–5148, the fields `disc` and `occ`); `DECISIONS.md`, L2, L4 and core-design questions 6 to 8 | the form stores a law of the waiting time for each move; the weights are a metric's (rulings 1, 2, 7, 20; Section 2) |
+| The goal-conditioned policy of a human, "linear per goal, as in decision 6" | plan 1827–1828 | the believed joint behaviour for an aim, a field of the record (rulings 4, 19; Sections 5.3 and 6.1) |
+| Players that are not AI players get goal-conditioned policies of their own "from information states"; "for an AI player the decision process is a program" | plan Section 5.10 (2058–2065) | believed joint policies on the tuple of the information states (rulings 4, 12); every player that is not the modeller's own is believed, robots included (ruling 17) |
+| "How AI players model each other becomes a modelling choice" | plan 2105–2112 | a robot models other robots as it models humans (ruling 17; Sections 0 and 6.1) |
+| Stage 2 writes its definitions "against the unchanged core" | plan 3057–3059 | the batch changes the core first (Section 10.4) |
+| Sections, tasks and entries that Version 1 and `what-belongs-where.md` name without line ranges | plan Sections 4.4, 4.5, 4.7, 5.1 to 5.6, 5.9, 5.10, 7.3; the decisions of plan Section 8.1 (the rows of Section 10.1); tasks 2.1, 2.2, 2.4, 3.1, 3.2, 3.5, 7.2, 7.4; requirements R9 (4759) and R11 (4767); `DECISIONS.md`, L6, L7, L11; `NAMES.md`; `questions.md` C1, C25, E12 | read once more in step 1 of the batch against Sections 0 to 9 of this note; every sentence that contradicts a ruling is rewritten |
+| The places that refer to question C22 | plan Section 5.8 (the macro view); Section 5.9 (the closing paragraph, and items 1 to 3); decision 14; tasks 2.15 and 6.1; requirement R2; question 8 of plan Section 10; `questions.md` C22; `discrepancies.md` HX-1; `materials.md` | marked as overtaken by rulings 11 and 13 to 16 (Section 9) |
+| The entry "What changed" of the plan | new | written with the batch |
 
 ### 10.3 Changes of the code that Version 1 did not list
 
-From the Lean review, item 13; each is in the tables of Sections 2.12 and 3.6 now.
+From the Lean review, item 13. The first two, and of the third `isProb_map_iff` and
+`WaitLaw.wf_mapK_iff`, are in the tables of Sections 2.12 and 3.6. The lemmas
+`expect_mul_const` and `expect_const_mul`, the division ring and the two examples stand in
+this list only.
 
 - `moveWeight`, `pathWeight`, `PrefixWeightAgrees` and their lemmas on change of scalars take a
   state policy.
-- Legality is relative to a form in every lemma (`σ.Legal G`); state policies get the companions
-  of `onMenu_mapK_iff` and `legal_mapK_iff`, and `updateGroup`, `update`, `mapK`.
+- Legality is relative to a form in every lemma (`σ.Legal G`), and the lemmas that need a
+  probability ask it at the draws (`σ.LegalAtDraws G`, Section 3.4); state policies get the
+  companions of `onMenu_mapK_iff` and `legal_mapK_iff`, and `updateGroup`, `update`, `mapK`.
 - New lemmas of the core: `expect_mul_const`, `expect_const_mul`, `isProb_map_iff`,
   `WaitLaw.wf_mapK_iff`; the Boolean checker of well-formed laws.
 - The interpretation of a joint law divides, so `toInfoPolicy` and `toHumanModel` need a
@@ -2515,8 +2533,8 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
 |---|---|---|
 | 1. Plan and registers (one commit, rule 40) | `plan.md`, `DECISIONS.md`, `NAMES.md`, the registers | the texts of Sections 10.1 and 10.2 |
 | 2. Time (one commit) | new `SafeAgents/Core/Wait.lean`; `Core/Fin.lean`; `Metrics/Goals.lean`; `Bridges/Mathlib.lean`; `Examples/Toy.lean`; `Trial/CoreSketch/Views.lean`; `Trial/GameTheoryBridge.lean`; `Trial/Power/*.lean` as far as needed to compile | the family of laws; the field `hold` on moves; a weight per move in place of the rate (Section 2.12) |
-| 3. Policies (one commit) | the same files | `StatePolicy`, `lift`, `InfoPolicy`, `liftInfo`, `closeWith`; the machinery on state policies; `seqCap` with stages and with boundary values by the number of cells passed |
-| 4. The metric's weights | new `Trial/Models/Discount.lean` | `WaitLaw.discount`, the mean duration, the fit, `SameDiscount`, the statements of Section 2 |
+| 3. Policies (one commit) | the same files | `StatePolicy`, `lift`, `LegalAtDraws`, `InfoPolicy`, `liftInfo`, `closeWith`; the machinery on state policies; `seqCap` with legs and with boundary values by the number of cells passed |
+| 4. The metric's weights | new `Trial/Models/Discount.lean` | `WaitLaw.discount`, the mean duration, the fit, the tie of two factors, `SameDiscount` and its versions for two units, the statements of Section 2 |
 | 5. World model and goals | new `Trial/Models/World.lean`, `Trial/Models/Goals.lean` | Sections 4 and 5 |
 | 6. The record and the inputs | new `Trial/Models/Humans.lean`, `Trial/Models/Inputs.lean` | Sections 6 and 7 |
 | 7. The first domain (one commit) | `Trial/Power/Sync.lean`; `Objects.lean` and `Operations.lean` as far as needed to compile | Sections 8.2 and 8.3; `Trial/Power/Data.lean` and `GoalSpec` go with their last user |
@@ -2527,16 +2545,18 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
   through steps 2 and 3 in the shape of Version 1 (a law for each draw, a weight function on
   laws), with every proof kept. Version 2 attaches the law to the move and passes a weight per
   move. That was compiled as a layer on the reviewer's port (Section 2.6) and not as a port of
-  the core, so the size of step 2 in the new shape is an estimate.
-- *What depends on the user's answers* (Section 11.3): question 2 decides one clause of the laws
-  of the record. The order does not depend on the answers.
+  the core, so the size of step 2 in the new shape is an estimate. The linear value with a
+  replacement at a step (Section 7.2) is compiled as a definition; its defining equation is
+  work of the batch.
+- *What depends on the user's answers* (Section 11.3): the first question decides one clause of
+  the laws of the record. The order does not depend on the answers.
 - After step 9, part (e) of task 2.1, the 35 axioms, can be specified on the new types.
 
 ### 10.5 What the batch does not contain
 
 - No family of models: no links, no spliced model, no metric on two levels, no storage of a
-  robot's models in its state (Stages 5 and 6). The batch records rulings 11, 13, 15, 16 and
-  18, keeps the boundary values an argument, and adds the inputs of Section 7.2 as types.
+  robot's models in its state (Stages 5 and 6). The batch records rulings 11, 13 to 18 and 23
+  to 25, keeps the boundary values an argument, and adds the inputs of Section 7.2 as types.
 - No meanings for prevention goals and no kind of meaning for utility goals (tasks 2.2, 2.4).
 - No denotation of a law of a duration as a measure on times, so no statement that the standard
   weight is E[e^(−ωD)] (Stage 7).
