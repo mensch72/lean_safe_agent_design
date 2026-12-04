@@ -66,8 +66,8 @@ an occupation mass as parameters of the first domain (part (c) of task 2.1; undo
    play ends. No payoffs, no discounting, no goals, no weights.
 2. **Model of the agents**, beside the world model. Who is an AI player; for each human the goal set
    and the meaning of each goal; the behaviour that is given and not derived: π_h(g_h), π_{−h}(g_h)
-   and π_H. Open: whether the goal measure (question 1) and the precision p₀ (question 2) belong
-   here.
+   and π_H; the goal measure (answer to question 1, 4 December 2026). Open: whether the precision
+   p₀ (question 2) belongs here.
 3. **Arguments of a metric that no model stores.** The policy of the AI players under which power is
    evaluated (decision 13); the aiming map; the list of the humans whose power a metric counts.
 4. **Parameters of a metric.** Discount factors or rates (γ_h, γ_r; ω_h, ω_r) and what is derived
@@ -100,7 +100,7 @@ discount factor in an assistance game is part of that goal, not of the world mod
 | γ_h, γ_r (ω_h, ω_r), κ; ζ, ξ, η, ρ | parameters of a metric | rates are "listed by the model" (plan 1456; `DECISIONS.md` 145, 153); γ and κ were parameters of the first domain until commit `08953be` | out of every model and every domain |
 | Values at terminal states (continuation values) | parameters of a metric | the code has them as an argument `cont` of each metric (`NAMES.md` 284); the text says "truncated models carry continuation values" (plan 4755–4756) and lists them under `Core/Fin` (plan 3114) | reword the text |
 | State weight w = Ψ/p₀ | open: question 2 (Section 7) | `PowerData.stateWeight`, per human; "Finite models store only the weight" (plan 1636; glossary, plan 685) | after the answer |
-| Goal measure: the weight of a goal in the integration over goals | open: question 1 (Section 7) | `GoalSpec.weight`, a general function into the scalars | after the answer |
+| Goal measure: the volume of a goal, with which a metric integrates over goals | model of the agents, given with the goal set (the user, 4 December 2026; Section 7, question 1) | `GoalSpec.weight`, a general function into the scalars | after the answer |
 | β_r; the tie rule | parameters of a decision rule | as it should be (design principle 8) | none |
 | Utility, reward and the human's own discount factor | a goal of the utility-function kind, in the shared goal data (ruling 8; Section 5.1) | task 2.4 has "the value as an expected discounted sum" (plan 3629; Section 5.7, plan 1906), which today takes its discount from the game form | the discount moves into that goal |
 | Domain | a set of pairs (world model, model of the agents); no numbers | trial files and glossary entry are in line since commit `08953be` (plan 862–873) | the rest of the plan text follows; "the models carry no durations" (plan 872–873) is to be corrected (Section 4) |
@@ -285,9 +285,9 @@ replaced by the formulas above, with ω and γ as the metric's two parameters.
     reached.
 - This review's reading, to be corrected if wrong: state-set, trajectory and prevention goals are
   goals that are reached or missed, and a capability is the probability of reaching one; a goal of
-  the utility-function kind has a value in place of that probability. The ruling does not name the
-  goal measure among the shared data, so question 1 stays open; this review now leans to "chosen
-  with the metric".
+  the utility-function kind has a value in place of that probability. The goal measure is given
+  with the goal set (answer to question 1, 4 December 2026), so it is shared data for the kinds of
+  goals that are reached or missed; goals of the utility-function kind carry none.
 - Not in the batch: the meanings for prevention goals and for goals of the utility-function kind
   are designed with the trials of the strands that use them (tasks 2.2 and 2.4). The batch makes
   the record shared and corrects the wording.
@@ -472,6 +472,16 @@ for the answers. In `questions.md` they are B9 to B12, in this order.
      in the EMPO paper it is plain counting (weight 1 for every goal; plan Section 3.3, equation
      (2)); and the user has called the goal set itself a parameter that trajectory goals were
      introduced to remove (question B4).
+   - **Answered (the user, 4 December 2026): given with the goal set.** Goals are lumpy objects
+     with a kind of volume, and the volumes add up when goals are merged into a more general goal.
+     This is intuitive at least for state-set goals and trajectory goals. For goals of the
+     utility-function kind no weights are hoped to be needed: they occur only in `CIRL`, which
+     needs a prior belief over them instead. Consequences, in this review's reading: the measure is
+     part of the shared goal data for the kinds of goals that are reached or missed, and it is
+     additive under merging; a prior over utility functions is a different object, a probability,
+     and belongs to `CIRL`; the weight (Ψ(A)/p₀)^(1−ζ) of a coarse target is derived from the
+     volume Ψ(A)/p₀ and the metric's exponent, and is not the measure. The entry B9 of
+     `questions.md` and plan Section 10 are brought in line by the batch.
 2. **Ψ and p₀.** Is the importance measure Ψ (how much a region of states matters) the evaluator's
    choice, and the precision p₀ (how precisely a human can aim) a fact about the human?
    - The plan calls both normative: "Ψ and p₀ are normative inputs, like ζ" (plan 1632; glossary,
