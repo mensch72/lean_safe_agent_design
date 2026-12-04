@@ -18,7 +18,7 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 23 of Section 1 (4 December 2026) hold the
+reviews it before anything is applied. Rulings 12 to 24 of Section 1 (4 December 2026) hold the
 user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
@@ -326,8 +326,20 @@ Added after the review:
     - **For the candidate metrics no new choice arises**: 2^(−L) is an expectation over paths,
       so its value at b is the mean of 2^(−L(s)) over s drawn from b, which is equation (4)
       with the paths started from b. It is not the mean of L.
-    Not answered with this ruling: where a narrower model starts beneath a wider one, and who
-    resolves ambiguity.
+    Where a narrower model starts beneath a wider one, and who resolves ambiguity: ruling 24.
+
+24. **Where a narrower model starts, and ambiguity** (4 December 2026).
+    - **The entry law belongs to the link.** The question: is the law of where a narrower
+      model is entered, given the state and the coarse action of the wider model, a part of
+      the link between the two models, next to the exit map, and of neither model? The user:
+      "yes."
+    - **Ambiguity: no rule is fixed.** The question: a model holds ambiguity only as a set of
+      possibilities; is the choice between the worst case, the best case and a bracket the
+      rule of the metric or of the decision procedure? The user: "we leave that open, some
+      metrics/policies do it differently than others." Reading: a model holds the set and
+      nothing more; no common type fixes a rule or a list of rules; each metric and each
+      policy states its own when it is defined. Which rule each power metric uses stays open
+      by decision.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
@@ -960,9 +972,8 @@ holds, subject to the user's review. The differences:
 
 1. **Arguments of an evaluation that the sorting of Section 3 lacks.** (i) The inputs at a
    model's blind spots (ruling 16). (ii) The robot's belief about the present state. (iii) The
-   rule by which ambiguity is resolved. Item (ii) is settled by ruling 23. Item (iii) is a
-   reading of Version 2; the question was put to the user on 4 December 2026 and is not yet
-   answered.
+   rule by which ambiguity is resolved. Item (ii) is settled by ruling 23. For item (iii)
+   ruling 24 holds: the rule is an argument, and none is fixed.
 2. **The time unit is a datum of the world model** (ruling 20): each model states its unit in
    real time. Section 4 does not have it.
 3. **"Who is an AI player" becomes "which movers are the modeller's own"** (ruling 17). The row
