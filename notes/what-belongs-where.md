@@ -18,10 +18,11 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 15 of Section 1 (4 December 2026) hold the
+reviews it before anything is applied. Rulings 12 to 16 of Section 1 (4 December 2026) hold the
 user's answers on the specification, the confirmed picture of a robot's models, the order of
-work (checks and the notion of overlapping models first, no batch before), and how two
-descriptions of one part of reality relate.
+work (checks and the notion of overlapping models first, no batch before), how two
+descriptions of one part of reality relate, and where the numbers for a model's blind spots
+live.
 
 ## 1. Why this review
 
@@ -161,6 +162,28 @@ Added after the review:
     humans and the joint policies. "Volumes add up when goals are merged" (`model-design.md`,
     Section 3.5) is then the named property of consistency for goal sets across two models,
     and not a law.
+
+16. **The numbers for a model's blind spots are not in the model** (4 December 2026; put to
+    the user as this review's reading and confirmed: "yes, that's a good solution"). A coarse
+    model leaves things out: what happens beyond its exits, what happens inside the steps that
+    it skips, and what happens inside a player that stands for several people. A power metric
+    needs numbers there; for a group, for instance, the power of each member, since power is
+    aggregated over individuals (plan Section 5.1, "Players need not be individuals": the
+    "powerlessness mass" of a group).
+    - The plan stores such numbers with each level, as "annotations per metric" (plan Section
+      5.9, item 2; Section 5.1; Section 5.4, "What a coarse step must record"; Section 5.8,
+      macro view). That is the mistake of the discount weights again: the numbers depend on a
+      metric's parameters (ξ, ζ, ω), so they are not part of a world model.
+    - They are inputs of the metric's formula at the model's blind spots, of the same kind as
+      the values at exits (ruling 11; `model-design.md`, Section 6.4, point (b)).
+    - Where the robot has a finer model of the blind spot, the metric computes them from it.
+    - Where it has none, they are the robot's own estimate, possibly only a bracket, a lower
+      and an upper value.
+    - They are held in the robot's state next to the metric that it uses, and not inside any
+      model.
+
+    To be applied with the batch: the plan passages named above, requirement R2 ("hierarchy
+    with weights") and task 6.6 are reworded; nothing of them is changed by this note.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
