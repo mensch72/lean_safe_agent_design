@@ -363,3 +363,14 @@ snippet of Version 2 compiles in the scratch files `lean-scratch-v2/` of that fo
 on the Lean reviewer's port in `lean-scratch/` (compile with `lc.sh` there; nothing of it is in
 this repository). `notes/model-families.md` has a new Section 6. The batch is not started
 (ruling 14): the user reviews Version 2 first.
+
+**Addition of 4 December 2026, later still: Version 2.1 of the specification.**
+`notes/model-design.md` is now Version 2.1. It follows rulings 1 to 25 and takes up the two
+independent checks of Version 2 (conformance, mathematics; saved in the same private folder).
+Section 11 has the open technical choices (items 16 to 20 are new), the readings, what is not
+settled, and one question and two readings for the user; Section 12 lists what changed since
+Version 1, and the new Section 13 what changed since Version 2. The scratch files gained
+`V21Sync` and `V21More`; the scripts of this version are in the private folder `v2-scripts/`.
+`notes/model-families.md` has two new sections: two models neither of which contains the other
+(Section 7), and "consistent" and "contained" datum by datum (Section 8). Version 2.1 has not
+been checked independently. The batch is not started (ruling 14).
