@@ -229,8 +229,11 @@ replaced by the formulas above, with ω and γ as the metric's two parameters.
 
 ## 5. Behaviour: the user's ruling, with this review's reading
 
-- The model of the agents has three behaviour primitives: π_h(g_h), the policy of h for its goal g_h
-  (kept; today `PowerData.pol`); π_{−h}(g_h); and π_H.
+- The model of the agents has two behaviour primitives of one type, a joint policy of all non-robot
+  agents (answers to question 3, 4 December 2026): for each human h and each goal g_h of h the
+  joint policy conditioned on g_h, of which π_h(g_h) and π_{−h}(g_h) are the two parts; and π_H,
+  which is not conditioned. A joint policy may be correlated. Today's `PowerData.pol` holds only
+  the part π_h(g_h), as a profile.
 - Where they enter, read off the equations of plan Section 3.3 (this review's reading). The
   capability of h for g_h is evaluated under π_h(g_h), π_{−h}(g_h) and the policy of the AI players
   (equation (1), where the paper writes π_{−h} and says "averaged"). Long-term power and the robot's
@@ -588,9 +591,12 @@ for the answers. In `questions.md` they are B9 to B12, in this order.
      - "Uncorrelated at the finest level" is a named requirement on the analyst's finest model, and
        a correlated joint policy of a coarse level should be realisable by policies of the finer
        level (as plan Section 5.1 asks of the behaviour of an entity).
-     - Open, put to the user: whether the action of h itself may be correlated with the actions of
-       the others under the goal g_h, that is, whether π_h(g_h) and π_{−h}(g_h) are two primitives
-       that act independently, or parts of one joint policy conditioned on g_h.
+     - **Answered (the user, 4 December 2026): one joint policy conditioned on g_h.** The action of
+       h may be correlated with the actions of the others; π_h(g_h) and π_{−h}(g_h) are the two
+       parts of one joint policy of all non-robot agents conditioned on the goal g_h of h, and the
+       uncorrelated cases are special cases. The behaviour primitives are therefore two, of one
+       type, a joint policy of all non-robot agents: one for each human h and each goal g_h of h,
+       and the unconditioned π_H.
 4. **"All non-robot agents".** Does this mean every player that is not an AI player, including
    players whose power no metric counts?
    - This review's reading: yes. Chance stays part of the world model (its law is fixed there), and
@@ -598,8 +604,9 @@ for the answers. In `questions.md` they are B9 to B12, in this order.
 
 **This review's readings, to be corrected if wrong.**
 
-- π_h(g_h) stays as a third behaviour primitive: equation (1) of the paper evaluates the capability
-  of h for g_h under it.
+- Superseded by the answer to question 3: π_h(g_h) is no primitive of its own but the part of h in
+  the joint policy conditioned on g_h. Equation (1) of the paper evaluates the capability of h for
+  g_h under that joint policy and the policy of the AI players.
 - The waypoint flag is world-side: it marks where an event, a joint step, ends. That goals are
   attained only at waypoints (decision 1) is a rule about goals that reads the flag.
 - The ruling on γ_h holds for γ_r and for the occupation mass κ of one step as well.
