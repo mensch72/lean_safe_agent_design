@@ -66,8 +66,9 @@ an occupation mass as parameters of the first domain (part (c) of task 2.1; undo
    play ends. No payoffs, no discounting, no goals, no weights.
 2. **Model of the agents**, beside the world model. Who is an AI player; for each human the goal set
    and the meaning of each goal; the behaviour that is given and not derived: π_h(g_h), π_{−h}(g_h)
-   and π_H; the goal measure (answer to question 1, 4 December 2026). Open: whether the precision
-   p₀ (question 2) belongs here.
+   and π_H; the goal measure (answer to question 1, 4 December 2026), of which the precision p₀
+   sets the unit for trajectory goals (answer to question 2). The importance measure Ψ belongs to
+   the world model (answer to question 2).
 3. **Arguments of a metric that no model stores.** The policy of the AI players under which power is
    evaluated (decision 13); the aiming map; the list of the humans whose power a metric counts.
 4. **Parameters of a metric.** Discount factors or rates (γ_h, γ_r; ω_h, ω_r) and what is derived
@@ -99,7 +100,7 @@ discount factor in an assistance game is part of that goal, not of the world mod
 | The policy of the AI players under which power is evaluated; the aiming map | argument of a metric | as it should be (decision 13); of the aiming map the glossary says it "is neither a new primitive of the model nor only a derived object" (plan 606–607) | none; the class of the aiming map is to be said plainly |
 | γ_h, γ_r (ω_h, ω_r), κ; ζ, ξ, η, ρ | parameters of a metric | rates are "listed by the model" (plan 1456; `DECISIONS.md` 145, 153); γ and κ were parameters of the first domain until commit `08953be` | out of every model and every domain |
 | Values at terminal states (continuation values) | parameters of a metric | the code has them as an argument `cont` of each metric (`NAMES.md` 284); the text says "truncated models carry continuation values" (plan 4755–4756) and lists them under `Core/Fin` (plan 3114) | reword the text |
-| State weight w = Ψ/p₀ | open: question 2 (Section 7) | `PowerData.stateWeight`, per human; "Finite models store only the weight" (plan 1636; glossary, plan 685) | after the answer |
+| State weight w = Ψ/p₀ | Ψ: world model; p₀: a specification of the goal set (the user, 4 December 2026; Section 7, question 2) | `PowerData.stateWeight`, per human; "Finite models store only the weight" (plan 1636; glossary, plan 685) | after the answer |
 | Goal measure: the volume of a goal, with which a metric integrates over goals | model of the agents, given with the goal set (the user, 4 December 2026; Section 7, question 1) | `GoalSpec.weight`, a general function into the scalars | after the answer |
 | β_r; the tie rule | parameters of a decision rule | as it should be (design principle 8) | none |
 | Utility, reward and the human's own discount factor | a goal of the utility-function kind, in the shared goal data (ruling 8; Section 5.1) | task 2.4 has "the value as an expected discounted sum" (plan 3629; Section 5.7, plan 1906), which today takes its discount from the game form | the discount moves into that goal |
@@ -529,6 +530,30 @@ for the answers. In `questions.md` they are B9 to B12, in this order.
      - Open, put to the user: is the unit of volume given freely with the goal set, subject to
        Assumption A, or fixed by a rule, namely the smallest volumes that Assumption A allows (the
        largest admissible p₀, derived from the world model and Ψ)?
+   - **Answered (the user, 4 December 2026).** Ψ is treated as a feature of the world model. p₀ is
+     a specification of the goal set: it sets the size of the trajectory targets. There is to be a
+     type "goal set", not only a type "goal"; the trajectory-power note is then read as defining a
+     subtype of it, the precision-defined trajectory goal set, with the parameter p₀.
+   - What exists today (checked, 4 December 2026): no type of goal sets. `Meaning X` is the meaning
+     of one goal (a state set, or a sequence of waypoint cells); `GoalSpec Γ X K` gives every label
+     of one label type a meaning and a weight, for all humans at once; a human's goal set is only
+     a list of labels in the trial record (`PowerData.goals`); and the trajectory goals are in no
+     goal set at all, since the count is defined by its kernel with a weight on the states
+     (`PowerData.stateWeight`).
+   - This review's reading of the type, to be specified in the batch: a goal set of a human over a
+     world model consists of the goals, each with a meaning, and of a volume μ on them, a measure
+     that is no probability and that adds up when goals are merged. A goal g of volume μ(g) that is
+     reached with capability C(g) contributes μ(g)^(1−ζ) C(g)^ζ to the integration over goals; with
+     volume 1 for every goal this is the sum of the EMPO paper. Two subtypes to begin with: a
+     listed set of state-set goals (the paper's; volume 1 each, or given volumes), and the
+     precision-defined trajectory goal set with the parameter p₀, whose goals are the finite
+     sequences of targets and in which the volume of a sequence is the product of Ψ(A_i)/p₀ over
+     its targets A_i (the empty sequence has volume 1). The count of the note is the integration
+     over this goal set at the finest resolution, since the capability of a sequence and its volume
+     both factorise over its events. Assumption A becomes a named property of a goal set over a
+     world model: no goal is reached with a capability above its volume. The stored quantity is
+     the volume, which is additive; today's `GoalSpec.weight` is described as the weight in the
+     sum, which is μ^(1−ζ) and not additive.
 3. **Joint policies.** May the choices of the agents within one step be correlated, or is a joint
    policy one independent policy per agent?
    - The paper has a joint policy π_ℋ(s, g) on the humans' action profiles for goal profiles, while
