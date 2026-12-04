@@ -10,8 +10,8 @@ Version 2 show; that check was stopped before it reported, so its scripts were r
 for this version by the writer and not by an independent reviewer (Section 13). The batch that
 applies the specification is described in Section 10 and is not started (ruling 14).
 
-**Revision in progress.** Revised to Version 2.1 so far: this header and Sections 0 to 2.
-The text from Section 3 on is still that of Version 2 and is revised section by section.
+**Revision in progress.** Revised to Version 2.1 so far: this header and Sections 0 to 4.
+The text from Section 5 on is still that of Version 2 and is revised section by section.
 
 How to read it.
 
@@ -661,8 +661,9 @@ declarations with a rate, not 27, and five of them change in substance (`EventGa
 
 ### 3.1 The mathematics
 
-The modeller believes, for each aim of each human (Section 5.3) and once without any condition, one
-**joint policy of the other players**, that is of all players except the modeller's own movers:
+The modeller believes, for each aim of each human (Section 5.3) and once without any condition,
+one **joint policy of the believed players**, that is of all players except the modeller's own
+movers:
 π_H(g_h) and π⁰_H (ruling 22). At an event it is one law of the joint action of those who select
 there, given the tuple of their information states, "the product of all the information states"
 (ruling 12). It reads nothing else of the state.
@@ -727,7 +728,14 @@ correlation at one point.
   and nobody else's.** The tuple of the group's information states then determines the sub-moves
   made so far, and the law of the next sub-move given them is a function of the tuple. In the
   example the second human does not see the first one's draw; the *joint* policy does, because
-  it reads both information states. This is what "joint" means.
+  it reads both information states.
+- *What this recording is.* It is bookkeeping of the way a simultaneous selection is written
+  move by move. A player selects once in an event, before its own sub-move is recorded, so the
+  record adds nothing to what a player knows when it selects. The order in which the hidden
+  sub-moves are written has no meaning; the properties of Section 6.3 are stated so that they
+  do not depend on it. That the own sub-move stands in the information state, and not in a
+  separate datum, is a choice of this note and not content of a ruling (Section 11.1,
+  item 16).
 
 ```lean
 def info' : SyncMover n → SyncState St Ar Ah → St × Option Ah
@@ -779,17 +787,19 @@ example : (condNext bothSame [true] [true, false]).entries = [(true, 1), (false,
 
 - *Chain rule.* For a joint law on joint actions, the products of the conditional laws along
   the sub-moves give back the law, so the kernel of a round is that of the joint law.
-  **[checked]** by the mathematics review for correlated laws with n = 1, 2, 3 humans (exact;
-  the laws must charge lists of length n only, and menus must have no repetitions).
+  **[checked]** by the mathematics review for correlated laws with n = 1, 2, 3 humans, and for
+  this version in every order of the sub-moves (1644 random laws, exact; script
+  `others_marginal.py`). The laws must charge lists of length n only, and menus must have no
+  repetitions.
 - *The default at prefixes of mass 0.* Version 1 took the first action of the menu there. Then
   the interpretation of a product differed from the product at states that are not reached, and
   was not uncorrelated (the mathematics review, item 1). With the law of the entry alone, a
-  product of probabilities gives its factor at every prefix. **[one route]**
-- *Legality at every pair (e, y).* `Legal` asks a probability at every pair of an event type and
-  a pre-event state with a non-empty menu, also where the form has no draw: a human's event at
-  a state where another human is to move, or at a terminal state. No interpretation of a joint
-  law is a probability there by itself (the Lean review, item 10). Proposed: legality of a
-  believed policy is asked at the draws of the form only (Section 11.1, item 3).
+  product of probabilities gives its factor at every prefix (**[checked]**: 7908 prefixes of
+  random products, same script), and every conditional law is a probability, also at prefixes
+  of mass 0 (**[checked]**, same script; in Lean this is the open obligation `ProbAtDraws` of
+  Section 8.2).
+- *Legality.* The core's `Legal` of today cannot be asked of an interpreted joint law. The one
+  notion of this note is stated in Section 3.4.
 
 **Alternatives considered.** (a) A law over histories ("reads the group's information and its
 own record within the event"): it needs a start state as an argument, and every use is an
@@ -800,7 +810,55 @@ joint action in one move: this is available as a model, but the power of the mem
 input (Section 7.2). (e) A chance move that draws the correlation: the world model would then
 contain the believed behaviour, another one for each aim.
 
-### 3.4 Closing a model with believed behaviour and an own policy
+### 3.4 Legality, and closing a model with believed behaviour and an own policy
+
+**Legality, stated once.** One notion is used throughout this note. A state policy is *legal at
+the draws* of a form if it puts mass only on the menu, at every pair of an event type and a
+pre-event state, and is a probability at every draw that the form makes from some state, where
+the menu is not empty.
+
+```lean
+structure _root_.SpecP.StatePolicy.LegalAtDraws [PartialOrder K] (σ : StatePolicy S X K)
+    (G : EventGameForm S X K) : Prop where
+  onMenu : σ.OnMenu G
+  prob : ∀ x p, (G.pre x).Charges p → G.menuAt p.1 p.2 ≠ [] → (σ p.1 p.2).IsProb
+
+theorem _root_.SpecP.StatePolicy.Legal.atDraws [PartialOrder K] {σ : StatePolicy S X K}
+    {G : EventGameForm S X K} (h : σ.Legal G) : σ.LegalAtDraws G
+
+structure _root_.SpecP.InfoPolicy.LegalOn {S : GameSig} {X K : Type} [Semiring K]
+    [PartialOrder K] (τ : InfoPolicy S K) (G : EventGameForm S X K) (grp : S.M → Bool) :
+    Prop where
+  onMenu : ∀ e, grp (S.owner e) = true → ∀ y a,
+    (G.liftInfo grp τ e y).Charges a → a ∈ G.menuAt e y
+  prob : ∀ x p, (G.pre x).Charges p → grp (S.owner p.1) = true → G.menuAt p.1 p.2 ≠ [] →
+    (G.liftInfo grp τ p.1 p.2).IsProb
+```
+
+**[proved in scratch]** (the theorem).
+
+- *Why not the core's `Legal` of today.* It asks a probability at every pair (e, y) with a
+  non-empty menu, also where the form has no draw: a human's event at a state where another
+  human is to move, or at a terminal state. No interpretation of a joint law is a probability
+  there by itself (the Lean review, item 10).
+- *`Legal` implies it* (`Legal.atDraws`). So a profile of individual policies that is legal in
+  today's sense, lifted to a state policy, is legal at the draws.
+- *`InfoPolicy.LegalOn G grp`* is the same notion for a believed policy and its group: mass on
+  the menu at every pair whose event is the group's, a probability at the group's draws. The
+  laws of the record ask it (Section 6.2).
+- *What was re-proved with it* (**[proved in scratch]**): the law of a move and the discounted
+  law of a move and of a step are sub-probabilities (`moveLaw_isSubProb`, `moveLawAt_isSubProb`,
+  `stepAt_isSubProb`, Section 2.6); a closed policy is legal at the draws (`closeWith_legal`
+  below; `aimed_legal`, `plain_legal`, Section 6.2). The defining equation of a linear value
+  (`linValue_eq`) and `moveLaw_charges` need only the first half, mass on the menu.
+- *What was not re-proved with it.* The port proves with `Legal`: that the law of a move is a
+  probability at a state that is not terminal (`moveLaw_isProb`, `step_isProb`), the laws of
+  paths (`pathLaw` and `pathLawFrom` are probabilities; the mass of a prefix is the weight of
+  the path), and the Mathlib bridge. Each reads the policy only at draws that the form makes,
+  so the restatement with legality at the draws is expected to go through; it is work of the
+  batch. **[one route]**
+
+**Closing a model.**
 
 ```lean
 def believed (S : GameSig) (own : S.M → Bool) (i : S.M) : Bool :=
@@ -811,22 +869,18 @@ def closeWith (G : EventGameForm S X K) (own : S.M → Bool) (π : Profile S K)
   if believed S own (S.owner e) = true then G.liftInfo (believed S own) τ e y
   else π e (G.infoAt e y)
 
-def _root_.SpecP.InfoPolicy.LegalOn {S : GameSig} {X K : Type} [Semiring K] [PartialOrder K]
-    (τ : InfoPolicy S K) (G : EventGameForm S X K) (grp : S.M → Bool) : Prop :=
-  (G.liftInfo grp τ).LegalOn G grp
-
 theorem EventGameForm.closeWith_legal {S : GameSig} {X K : Type} [Semiring K] [PartialOrder K]
     (G : EventGameForm S X K) (own : S.M → Bool) {π : Profile S K} (hπ : π.Legal)
     {τ : InfoPolicy S K} (hτ : τ.LegalOn G (believed S own)) :
-    (G.closeWith own π τ).Legal G
+    (G.closeWith own π τ).LegalAtDraws G
 ```
 
-**[proved in scratch]** `own` says which movers are the modeller's own (ruling 17); it replaces the
-flag "is an AI player" of Version 1 and of today's `PowerData`. The players that are not the
-modeller's own follow the believed joint policy τ, which is π_H(g_h) or π⁰_H and reads the tuple of
-*their* information states. The modeller's own movers follow the profile π, the argument of the
-metric (decision 13; π_r in the equations). The profile also covers chance, which has a single
-action, and the ambiguity agent, whose part of π is a resolution of ambiguity (Section 7.4).
+**[proved in scratch]** `own` says which movers are the modeller's own (ruling 17); it replaces
+the flag "is an AI player" of Version 1 and of today's `PowerData`. The believed players follow
+the believed joint policy τ, which is π_H(g_h) or π⁰_H and reads the tuple of *their*
+information states. The modeller's own movers follow the profile π, the argument of the metric
+(decision 13; π_r in the equations). The profile also covers chance, which has a single action,
+and the ambiguity agent, whose part of π is a resolution of ambiguity (Section 7.4).
 
 ### 3.5 Named properties
 
@@ -852,7 +906,8 @@ def _root_.SpecP.InfoPolicy.Uncorrelated {S : GameSig} {K : Type} [Semiring K]
 
 ### 3.6 What changes in the files
 
-- Core: `StatePolicy`, `lift`, `OnMenu`, `Legal` (relative to the form), with `updateGroup`,
+- Core: `StatePolicy`, `lift`, `OnMenu`, `Legal` (relative to the form) and `LegalAtDraws`
+  (Section 3.4), with `updateGroup`,
   `update`, `mapK` and the companions of `onMenu_mapK_iff` and `legal_mapK_iff`; `InfoPolicy`,
   `liftInfo`, `ReadsInfo`; `closeWith`. The machinery is defined on state policies. By signature
   48 declarations of `Core/Fin.lean` take a profile today (52 with those that take it through a
@@ -874,18 +929,22 @@ def _root_.SpecP.InfoPolicy.Uncorrelated {S : GameSig} {K : Type} [Semiring K]
 - Everything reads Ψ through the quotient Ψ/p₀, where p₀ is the parameter of a trajectory goal
   set (Section 5.2). So only the pair (Ψ, p₀) up to a common positive factor matters
   (`GoalSet.trajectory_scale`, **[proved in scratch]**), and p₀ ranges over (0, Ψ(X)].
-- *Whose Ψ.* A world model is one modeller's, so its Ψ is. The user called Ψ "the analyst's
-  choice", and the trajectory note asks that it be fixed independently of the system that the
-  metric constrains. Whether a robot's own models may carry another Ψ than the analyst's is not
-  settled (Section 11.3, question 1). No type depends on the answer.
+- *Whose Ψ* (ruling 25). Every model has its own weight on its states: Ψ in a continuous
+  model, a vector of weights in a discrete one (here the weighted list `importance`). The
+  analyst and each robot hold their own models, so the weight of a model is its modeller's. No
+  type asks two weights to agree. That one is the image of the other is the named property
+  `MergedAlong` below, for later requirements.
+- p₀ is not a datum of the world model: it is with the goal set (ruling 25; Section 5.2). The
+  weight of a goal, Ψ/p₀, is formed where a goal set is given.
 
 ```lean
 def MergedAlong [Semiring K] (p : X → Y) (Ψ : FinDist K X) (Ψ' : FinDist K Y) : Prop :=
   Ψ'.toFinsupp = (Ψ.map p).toFinsupp
 ```
 
-**[compiled]** Ψ is a weighted list. `MergedAlong p Ψ Ψ'` says that Ψ′ is the image of Ψ under a
-map p of states: the consistency of the importance measures of two models (Section 1.4). Then
+**[compiled]** (the declaration stands in the port, file `SpecModels`). Ψ is a weighted list.
+`MergedAlong p Ψ Ψ'` says that Ψ′ is the image of Ψ under a map p of states: the consistency of
+the weights of two models, and of two beliefs about the present state (Sections 1.4, 7.3). Then
 the mass of a set of coarse states is the mass of its preimage (`MergedAlong.mass_filter`,
 **[proved in scratch]**, the Lean review).
 
@@ -908,9 +967,13 @@ def WorldModel.meanDuration {S : GameSig} {X K : Type} [Field K] (W : WorldModel
 
 **[compiled]**
 
-- **The laws, the abstract objects and the domains take the world model**, not the bare form
-  (the conformance review, item 7). A domain is a set of pairs of a world model and a record of
-  Section 6.
+- **What takes the world model and what reads the form inside it**, in one statement. The
+  abstract objects and the domains take the world model (the conformance review, item 7): a
+  domain is a set of pairs of a world model and a record of Section 6. The laws of a record
+  (Section 6.2), the closed policies and the capability are stated for a form, and are used at
+  the form inside the world model (`W.toEventGameForm`). Of the world model's own two data, Ψ
+  is read by the trajectory goal set and by the property `TrajectoryGoals` only, and the time
+  unit by the mean duration, by `FactorFits` and by the tie of two factors (Section 2.7) only.
 - *How the volumes of trajectory goals stay tied to Ψ.* The trajectory goal set is a function of
   the world model (`GoalSet.trajectory W cell p₀`). A record stores goal sets as values, so the
   tie is a named property of the pair of a world model and a record (`TrajectoryGoals`,
