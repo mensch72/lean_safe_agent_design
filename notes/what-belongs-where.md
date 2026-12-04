@@ -515,8 +515,20 @@ for the answers. In `questions.md` they are B9 to B12, in this order.
        distributions μ and the states y. With that convention nobody chooses p₀; but it is one
        number for the whole model, so one very precise action anywhere lowers it and thereby
        discounts every event everywhere.
-     - Open, put to the user: is p₀ the largest admissible value (then derived, and no datum), or
-       free (then a parameter that doubles the discount in models with equal steps)?
+     - Where p₀ enters (the user asked, 4 December 2026, since the kernel seemed only to be bounded
+       by it): the note uses p₀ in two roles. One is the bound of Assumption A on the world's
+       landing distributions. The other is the calibration (W1), W(p₀) = 1: condition (W2) alone
+       gives the weight W(p) = c p^(1−ζ) with a free constant c, and (W1) sets c = p₀^(ζ−1). The
+       count kernel is defined with this weight, so it carries the factor through its definition,
+       not through the bound. The landing kernel of the world does not depend on p₀.
+     - Proposed, in line with the answer to question 1: no separate p₀. The goal volume is
+       μ_h = Ψ/p₀, given with the goal set; the count kernel is μ_h(s′)^(1−ζ) q^ω(s′ | x)^ζ; and
+       Assumption A reads q^ω(A | x) ≤ μ_h(A), no target is hit with a probability above its
+       volume. The calibration is then the unit of volume: a target of volume 1 counts as one goal.
+       The count depends on that unit (multiplying μ_h by c multiplies the kernel by c^(1−ζ)).
+     - Open, put to the user: is the unit of volume given freely with the goal set, subject to
+       Assumption A, or fixed by a rule, namely the smallest volumes that Assumption A allows (the
+       largest admissible p₀, derived from the world model and Ψ)?
 3. **Joint policies.** May the choices of the agents within one step be correlated, or is a joint
    policy one independent policy per agent?
    - The paper has a joint policy π_ℋ(s, g) on the humans' action profiles for goal profiles, while
