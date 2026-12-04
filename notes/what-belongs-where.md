@@ -1007,11 +1007,45 @@ holds, subject to the user's review. The differences:
    states can correlate the humans' actions of one round only if each mover's information state
    records that mover's own sub-move of the round. Without this, the literal ruling admits only
    products. Version 2 adds the own sub-move to the owner's information state.
-6. **The input at a skipped step** (ruling 16) is a pair per move of the coarse model: a weight
-   and a contribution. It is exact only where the coarse model gives positive probability to
-   every landing state that the finer model can reach.
+6. **The input at a skipped step** (ruling 16) is a pair (c*, K*) per move of the coarse model
+   that replaces the step: c* is what the metric's formula collects inside the step, and K* is
+   a discounted landing kernel, a finite measure of mass at most 1 on the coarse landing
+   states. The value is c* plus the sum of K*(x′)·V(x′). K* need not lie inside the coarse
+   model's own landing law, since two descriptions may disagree (ruling 15). Version 2 had a
+   factor on the coarse landing law instead; the independent check showed that it loses mass
+   where the coarse law gives 0 and that it can exceed 1. The factor is the special case in
+   which K* lies inside the coarse landing law.
 7. **The paper's policy for a whole profile of goals.** Version 1 said that it "is admitted as
    it stands". This is withdrawn (ruling 22): it is not a datum.
 8. **Section numbers.** References in this note to the batch plan of the specification and to
    its section on models of partial scope meant Version 1's Sections 8 and 6.4. In Version 2
    these are Sections 10 and 9.
+
+Added with Version 2.1 of the specification (4 December 2026), after the independent checks of
+Version 2 (conformance and mathematics; Version 2.1 itself has not yet been checked):
+
+9. **The tie between the discount factors of two models of one modeller** (ruling 20): in a
+   generic field it is the named hypothesis γ₁^a = γ₂^b whenever a·u₁ = b·u₂ for the time units
+   u₁ and u₂; over the reals it is a theorem. (The main session had the exponents swapped when
+   it first stated this.)
+10. **Legality of a believed policy** is one notion: at the draws of the form. For the record of
+    the first domain one clause remains unproved (that the interpreted laws are probabilities
+    at the draws).
+11. **"The others do not react to the goal of h"** is a property of the joint law of an event,
+    stated through the marginal law of the actions of all players but h. The order of the
+    hidden sub-moves of a round has no meaning and no property depends on it. That a mover's
+    information state records its own sub-move is bookkeeping of the encoding.
+12. **A value at a belief b** (ruling 23) is the mean over b only for quantities that are
+    linear in the law of the start, such as a capability and 2^(−L). A belief is not modelled
+    as a chance move put before the model: no convention for such a move gives the mean for
+    all quantities.
+13. **Long-term power across an exit.** For ρ ≠ 1 the value of L at the states behind an exit
+    is not a sufficient boundary value; the formula needs the law of the discounted sum beyond
+    the exit (for a whole number ρ, its moments up to ρ). For ρ that is no whole number no
+    finite boundary datum is known.
+14. **Readings of Version 2.1, not rulings.** One rate per real time for each place where a
+    metric discounts: ω_h in equation (1) and ω_r in equation (4), each the same in all models
+    of one modeller. Inside equation (4) the list of the humans counted is the one fixed at the
+    state s_t at which L is evaluated. Both are put to the user.
+15. **Names.** Version 2.1 renames `others` to `believed`, `Stage` to `Leg`, `stage` to `aimed`
+    and `Inputs.exit` to `boundary`, so that each name has one meaning.
