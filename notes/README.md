@@ -11,6 +11,7 @@ reader checked against the sources.
 | `normalisation.md` | the proposed normalisation of the EMPO scales and its consequences |
 | `power-axiomatics.md` | draft: the work plan for the axiomatics of the power strand (statements in Stage 2, task 2.1; proofs in Phase A of Stage 3), axioms not in the paper, findings (the (C3)/(I7) conflict), the path of generalisation, operations; candidates last |
 | `what-belongs-where.md` | review of 3 December 2026 at the user's request: what belongs to the world model, to the model of the agents, to a metric and to a preference model; the user's rulings of that day, the sorting, the proposed designs for time and behaviour, the passages found, four open questions; a record, not a decision |
+| `model-design.md` | specification, for the user's review, of the batch that applies the rulings of 3 and 4 December 2026 (`what-belongs-where.md`): time in the world model (laws of waiting times), the importance measure, goal sets, joint policies, a modeller's model of the humans, what a metric takes, the first domain again, the changes file by file; nothing in it is applied |
 | `revealing-goals.md` | the goal-revelation paper and its Lean development: digest, points of contact, and how it is taken over (the copy `RevealingGoals/`, plan task 3.10; task 3.8 (h)) |
 | `gametheory.md` | the external library GameTheory: what it formalises, how to connect to it (plan task 0.2) |
 | `responsibility_theory.md` | the existing responsibility library: inventory, way of reuse, the tree view (plan task 0.3) |
