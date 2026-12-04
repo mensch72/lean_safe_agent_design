@@ -18,7 +18,7 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 22 of Section 1 (4 December 2026) hold the
+reviews it before anything is applied. Rulings 12 to 23 of Section 1 (4 December 2026) hold the
 user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
@@ -294,6 +294,40 @@ Added after the review:
     - The user on the paper's two sentences that speak of a goal profile and of averaging: "i
       was sloppy in the paper it seems." The equations stand; the two sentences do not bind
       the formalisation.
+
+23. **The belief about the present state** (4 December 2026). The proposal put to the user: a
+    world model contains no present state; a robot's belief b about the present state is a
+    separate item of the robot's state, one for each model that it holds; a metric stays a
+    function of the state; what to do when the robot is unsure of the state is the rule of its
+    decision procedure. The user asked how the belief MDP of the theory of partially observed
+    decision processes treats "now", and whether the framework can do the same: "i assume it
+    does clash and we can't use the belief-mdp style view. then (a) seems to be right." The
+    proposal holds. This note's reading of why:
+    - **The belief MDP is a derived object.** Its states are the posteriors over the states
+      given what the agent has observed; "now" is one of them. A world model together with b
+      determines it, so nothing is lost by storing the world model and b.
+    - **A world model already holds the robot's later uncertainty**: the robot's information
+      is a function of the state, and its policy reads the information. The belief b adds only
+      the law of the present state.
+    - **As the stored model the belief MDP does not fit.** (i) Goals, Ψ, the relevant humans
+      and what each human knows are properties of states of the world, and the recursion for a
+      human's capability does not close on the robot's beliefs. (ii) Coarsening lumps states of
+      the world; one state of a coarse model is a spread-out belief in a finer one, so "now is
+      one state" does not hold at all levels at once. (iii) A model of partial scope does not
+      contain the history from which b could be computed, so b comes from outside the model in
+      any case. Finiteness is not the obstacle: with finite play only finitely many beliefs
+      can be reached from a given start.
+    - **Two named properties, no laws.** (i) b lies within one information state of the robot
+      (the robot's information is the same at all states that b gives weight to). Where the
+      model lets the robot see more than it knows now, averaging over b treats the uncertainty
+      as gone after the first step; this is an approximation, and is named as one. (ii) Two
+      beliefs of one robot in two of its models are *consistent* where the belief in the
+      coarser model is the image of the belief in the finer one (as in ruling 15).
+    - **For the candidate metrics no new choice arises**: 2^(−L) is an expectation over paths,
+      so its value at b is the mean of 2^(−L(s)) over s drawn from b, which is equation (4)
+      with the paths started from b. It is not the mean of L.
+    Not answered with this ruling: where a narrower model starts beneath a wider one, and who
+    resolves ambiguity.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
@@ -926,8 +960,9 @@ holds, subject to the user's review. The differences:
 
 1. **Arguments of an evaluation that the sorting of Section 3 lacks.** (i) The inputs at a
    model's blind spots (ruling 16). (ii) The robot's belief about the present state. (iii) The
-   rule by which ambiguity is resolved. Items (ii) and (iii) are a reading of Version 2; the
-   question was put to the user on 4 December 2026 and is not yet answered.
+   rule by which ambiguity is resolved. Item (ii) is settled by ruling 23. Item (iii) is a
+   reading of Version 2; the question was put to the user on 4 December 2026 and is not yet
+   answered.
 2. **The time unit is a datum of the world model** (ruling 20): each model states its unit in
    real time. Section 4 does not have it.
 3. **"Who is an AI player" becomes "which movers are the modeller's own"** (ruling 17). The row
