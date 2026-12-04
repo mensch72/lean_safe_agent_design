@@ -1202,3 +1202,181 @@ volume of a sequence is the product over its targets. **[one route]**
 | `FinDist.uniformOn`, `uniformOn_isProb` | proved | no longer used (they served the averaging measure); kept or removed, to be said in the batch |
 | the toy data: `powerData_wf`, `powerData_flat`, `powerData_avgReadsInfo`, `game_landingBound` | proved | restated for the toy `HumanModel`; `powerData_avgReadsInfo` goes |
 
+## 8. What the batch then changes
+
+This section makes exact the checklist of Section 8 of `what-belongs-where.md`. Nothing of it is
+started before the user has reviewed this note.
+
+### 8.1 The procedure of plan Section 9.3
+
+Plan Section 9.3 asks for a proposal (what changes and why, the alternatives considered, the
+affected files, a migration plan), the user's approval, one batch in which all dependent files
+are migrated, the full build, and a record in the decisions register. This note is the proposal.
+The table lists every decided text that the batch touches; "frozen" are the choices L, fixed in
+Stage 0.
+
+| Decision | What changes | Ruling or answer | Alternatives, here |
+|---|---|---|---|
+| L2, states and carriers | `Rate` is no longer a parameter of `EventGameForm` | rulings 1, 7 | Section 1.4 |
+| L4, rates | replaced: `pre` and `hold`; no `disc`, no `occ`; a weight function of the metric in place of a rate. Of the limits recorded on 3 December 2026, the first two lapse (Section 1.4) | rulings 1, 2, 7; the user on time, 4 December | Sections 1.3, 1.5, 9.1 |
+| L6, labels and meaning maps | `GoalSpec` (`weight`) becomes `GoalSet` (`carrier`, `volume`); goal-conditioned policies are joint; the aiming map is read from them. Its risk "joint policies for goal profiles are not represented" is met; its refuting observation has occurred (Section 4.4) | ruling 8; answers 1 to 3 | Sections 3.3, 4.4, 9.1 |
+| L7, laws as predicates | the clauses of `WF` on `disc` and `occ` go, one on `hold` comes; the laws of `HumanModel` are relative to a game form | as L4 | Sections 1.4, 5.4 |
+| L11, policies and profiles | `Profile` stays, for individuals; `StatePolicy` is added, and the machinery is defined on it. The open point "a chance move that draws the profile of goals into the state" lapses | answer 3; ruling 3 | Section 4.4 |
+| Decision 6, human models, with GO-3, EM-2, EM-3 | no goal average and no goal-averaging measure; the two primitives, as joint policies; goal weights become volumes; the aiming map is the conditioned policy at the goals with one target; the product hypothesis of EM-3 lapses | rulings 3, 4, 8, 9; answers 1 to 3 | Sections 3 to 5 |
+| Decision 9, groups of agents | the text stays; its scope is added: individual policies, and all behaviour in the analyst's finest model | answer 3 | Section 4.5 |
+| Decision 10, goal types | wording: a utility function is one kind of goal; trajectory goals form a goal set with labels `List C` | ruling 8; answer 2 | Sections 3.7, 3.8 |
+| Decision 11, horizons | the sentence on the hazard is restated for a weight function | ruling 1 | Section 1.5 |
+| Decision 13, policy model of the AI players | no change of substance; the behaviour of the non-robot players is read from the modeller's record | ruling 9 | Sections 4.3, 6.2 |
+| Decision 14 (provisional) | rulings 9 and 10 are recorded with it: goal sets, relevant humans, beliefs about behaviour and decision procedures are per robot; a metric may read a hierarchy | rulings 9, 10 | Sections 0, 6.1, 9.4 |
+| Decision 16, domains | wording: a domain is a set of pairs of an event game form and a modeller's model of the humans; a model of the first domain carries durations | ruling 2; Section 1.6 | Section 5.5 |
+| Design principle 1 | "a correlated joint choice needs a chance sub-move" is replaced: a joint policy may be correlated in a coarse model | answer 3 | Section 4.4 |
+| Design principle 3 | "of the pre-event kernels only R⁰ and the weights are stored" is replaced: the laws of the waiting times are stored, and discounting enters through the metric's weight function | rulings 1, 7 | Section 1.5 |
+
+### 8.2 The order, and why three steps cannot be split further
+
+The commit gate builds the main library and the trial library (`scripts/gate.sh`), and nothing
+that does not compile enters the repository (rule 38). A change of the type `EventGameForm`
+breaks every file that mentions it. So each of the steps 2 and 3 below is one commit across all
+these files, and it is kept mechanical. Step 7 is of the same kind within the trial:
+`Sync.lean` is imported by `Objects.lean` and `Operations.lean`. Drafts that do not compile yet
+stay in private storage.
+The main library has no `sorry` today and has none afterwards; new statements whose proofs are
+not immediate are written in `Trial/` first (rule 37).
+
+| Step | Files | What |
+|---|---|---|
+| 1. Plan and registers (one commit, rule 40) | `plan.md`: Sections 4.2, 4.4, 4.5, 4.7, 5.1 to 5.6, 5.9, 5.10, the decisions of Section 8.1, tasks 1.2, 2.1, 2.2, 2.4, 3.1, 3.2, 3.5, 7.2, 7.4, requirements R9 and R11, Section 7.3, Appendix A, a new entry "What changed"; `DECISIONS.md` (L2, L4, L6, L7, L11, core-design questions 6 to 8); `NAMES.md`; `notes/questions.md` (C1, C22, C25, E12) | the texts follow Sections 0 to 7 of this note |
+| 2. Time (one commit) | new `SafeAgents/Core/Wait.lean`, imported in `SafeAgents.lean`; `Core/Fin.lean`; `Metrics/Goals.lean`; `Bridges/Mathlib.lean`; `Examples/Toy.lean`; `Trial/CoreSketch/Views.lean`; `Trial/GameTheoryBridge.lean`; `Trial/Power/*.lean`, changed only as far as needed to compile | `WaitPiece`, `WaitLaw`, the operations, the laws with their checker, change of scalars, `weightOf`; the field `hold`; δ in place of the rate (Section 1.7); `toGame` and `syncProd` with `hold`; all proofs of the main library kept |
+| 3. Policies (one commit) | the same files | `StatePolicy`, `lift`, its laws, `closeWith`; the machinery on state policies (Section 4.3); the trial files changed only as far as needed to compile (`lift` at their profiles) |
+| 4. Weights of the metric | new `Trial/Models/Discount.lean` | `WaitPiece.discount`, `WaitLaw.discount`, `length`, the mean, and the statements of Section 1.5; promoted to `SafeAgents/Metrics/` once proved |
+| 5. World model and goal sets | new `Trial/Models/World.lean`, `Trial/Models/Goals.lean` | `WorldModel`; `GoalSet` with its two subtypes, `HasIntegral`, `IsMerge`, `CapBelowVolume`, and the statements of Sections 2.3 and 3.4 to 3.6; nothing existing changes |
+| 6. The record | new `Trial/Models/Humans.lean` | `HumanModel`, its laws and named properties; the toy record; nothing existing changes |
+| 7. The first domain (one commit) | `Trial/Power/Sync.lean`; `Objects.lean` and `Operations.lean`, changed only as far as needed to compile | Sections 7.1 and 7.2; the correlated example. `Trial/Power/Data.lean` and `GoalSpec` (in `Metrics/Goals.lean`) go here, with their last user; the lemmas of `Data.lean` that are not about the record move to `Trial/Models/` |
+| 8. Objects, then operations (two commits) | `Trial/Power/Objects.lean`; `Operations.lean` | Sections 6.3, 7.3 and 7.4 |
+| 9. Notes and handover | `notes/power-axiomatics.md` (Sections 6.1 to 6.4, the specifications of parts (a) to (d)), `Trial/README.md`, `HANDOVER.md`, `NAMES.md` | brought in line; this note gets a line that says what was applied |
+
+After step 9, part (e) of task 2.1, the 35 axioms, can be specified on the new types.
+
+What the two mechanical steps touch, by the counts of Sections 1.7 and 4.4: in `Core/Fin.lean`
+all 141 declarations lose the parameter `Rate`, 27 of them name a rate and 49 take a profile; in
+`Metrics/Goals.lean` 34, 28 and 20.
+
+### 8.3 What the batch does not contain
+
+- No metric on a hierarchy, and no storage of records in a robot's state (Stages 5 and 6).
+- No meanings for prevention goals and no type for goals of the utility-function kind (tasks 2.2
+  and 2.4).
+- No denotation of a law of a waiting time as a measure on times, and so no statement that the
+  standard weight is E[e^(−ωD)] (Stage 7).
+- No proof of the agreement theorem (task 3.2); its statement changes form (Section 3.4).
+- No change of the 35 axioms; part (e) follows the batch.
+
+## 9. Open technical choices, and what is not settled
+
+### 9.1 Technical choices, each with a recommendation
+
+1. **How the machinery takes the discount.** (a) A weight function δ on laws of waiting times
+   (recommended; Section 1.5). (b) A weight for each draw, `X → S.E → X → K`, which the metric
+   computes from `hold`: slightly more general (the rate could depend on the state), and the
+   lemmas on change of scalars are simpler; but nothing in the type then says that the weight
+   comes from time. (c) No weight in the machinery at all: `linValue` already takes a
+   contribution and a continuation weight for each move, and a metric could multiply both by the
+   weight of the draw. This removes `preAt`, `moveLawAt` and `stepAt` with about ten lemmas, but
+   every metric must then multiply twice, by hand, and the proofs of the main library change
+   beyond renaming. All three give the same values where the weights are not negative.
+2. **Fixed times as whole numbers of a time unit** (recommended), or as scalars. With scalars a
+   metric could not compute γ to the power of the time.
+3. **Equality of laws in `InstantSubmoves` and `IsSync`**: literal equality of the data,
+   `= WaitLaw.none` and `= WaitLaw.units 1` (recommended; the images of `toGame` satisfy it by
+   definition), or an equivalence of laws. An equivalence is needed at the latest for summaries;
+   it can be defined then, as "the same weight under every multiplicative weight function".
+4. **Ψ**: a weighted list (recommended) or a function on the states; a companion record
+   (recommended), a field of the game form, or a plain argument (Sections 2.3 and 2.4).
+5. **The carrier of a goal set**: a predicate on labels (recommended; it admits the trajectory
+   goal sets, and a listed set is a special case), or a list as today (then a trajectory goal
+   set is not a goal set but a family of truncations), or a Boolean function.
+6. **The aiming map.** `seqCap` takes the list of its stages, each a cell with the policy used
+   while that cell is the next target (recommended), so that the count reads `H.cond h [c]`
+   directly. Or `AimPolicy`, a function on sets of states, stays, with a map from cells to
+   labels as in today's `GoalPolicy.aimVia`. The first changes 9 declarations of
+   `Metrics/Goals.lean` more deeply than a renaming.
+7. **Joint policies in the event game form**: option (i) of Section 4.4 (recommended), (i′) as a
+   fallback, (ii-b) if the core is to stay untouched at the price of a device in every model.
+8. **The conditional laws of a joint policy in the first domain**: division with a default at
+   prefixes of mass zero (recommended), or legality asked only at states that can be reached.
+9. **The relevant humans**: a field and an argument (recommended), and the field a function of
+   the state (recommended) or a constant list (Section 5.3).
+10. **The name of the record**: `HumanModel` is a working name (Section 5.1).
+11. **The place of the new trial files**: a folder `Trial/Models/` beside `Trial/Power/`
+    (recommended), so that the trial already shows which types are common to the libraries.
+12. **`CountObject`**: kept as an object of its own with the type of `IPObject` (recommended), or
+    dropped in favour of `IPObject` on trajectory goal sets (Section 6.3).
+13. **`FinDist.uniformOn`**: no longer used once the averaging measure is gone; keep it in the
+    trial as a utility, or remove it.
+
+### 9.2 Readings, to be corrected if wrong
+
+- **Ruling 10.** Each robot has its own decision procedure, which may combine several metrics.
+  The review's reading: the metrics that a robot uses, and hence their parameters (the exponents
+  ζ, ξ, η, ρ; ω and γ; the values at terminal states), are per robot too. The analyst may then
+  evaluate a robot's metric with that robot's parameters, or a metric of the analyst's own. In
+  the types nothing depends on this reading: parameters are fixed with an object (Section 6.2).
+- **The first domain has no volumes** (Section 7.1): it is read as the paper's setting, with the
+  volume 1 for every goal. Axioms that vary volumes would need a wider domain.
+- **Per-human goal sets with their own meaning maps** (Section 3.9): today one `GoalSpec` gives a
+  label the same meaning for all humans. With one `GoalSet` for each human, a label could mean
+  different things for different humans. Nothing uses this freedom; a law could exclude it.
+
+### 9.3 Not settled, and what the specification cannot honour as stated
+
+1. **"Uncorrelated on the analyst's finest continuous model."** The analyst's finest model is
+   continuous and belongs to the measurable layer (Stage 7). The finite layer can define the
+   property (`StatePolicy.Uncorrelated`), and a finite model that the analyst designates as
+   finest can be asked to have it. That every coarser joint policy is realisable by uncorrelated
+   finer ones cannot be stated before hierarchies exist (Section 4.5).
+2. **"Fit the true law sufficiently well."** The family can express the laws that were asked
+   for. Over the rational numbers a model with clocks and fixed times together is an
+   approximation, and the standard weight is then bounded by 1 only under the condition of
+   Section 1.5. No measure of the quality of a fit is specified.
+3. **The family is not closed under the race of composite laws** (Section 1.3). This is the
+   point at which "specialised later where necessary" will be needed first, should models
+   without common steps be combined.
+4. **Metrics on a hierarchy** are not designed (Section 6.1), nor is the storage of a robot's
+   records in its state (Section 5.5).
+5. **"Who is alive at a state"** has no datum of its own. It shows only in `relevant`, which is
+   the modeller's and not the world's. No model of the trial has births.
+6. **The recursion of LP** relates values for one fixed list of counted humans. A metric that
+   reads the list afresh at each state has no such recursion between its values at different
+   states. This is an observation for the T and L axioms of part (e), not a decision.
+7. **Assumption A at sub-moves** (question E12) is as open as before.
+8. **Whether each `cond h g` must be defined for humans who are not relevant.** The fields are
+   total functions, and the laws speak of the relevant humans only, as today (plan L7).
+
+### 9.4 An observation on the user's example of two levels
+
+The example of ruling 10 has a long-term level of wide scope and a short-term level "restricted
+to what can happen until the next high-level state change". The short-term level is then a local
+refinement beneath one coarse step. Plan Section 5.9 says of its own hierarchy, "global levels,
+total state maps, one option per coarse action", that it "does not express the nested-model
+drafts (local sub-models beneath single state–action pairs, a set of implementations per coarse
+action, containment between levels)"; this is the open question C22 (register HX-1), with the
+working default (b) until Stage 6. The user's example is evidence for that question. It is
+recorded here as an observation, and nothing is designed for it.
+
+### 9.5 Statements derived but not checked by a second route
+
+All are marked **[one route]** where they stand:
+
+- the family is closed under the elimination of states (Section 1.3);
+- the restated sentence on the terminal hazard (Section 1.5);
+- the restated statement of independence for products, and the factor of one time unit
+  (Section 1.6);
+- uniqueness of the integral over a goal set, and its existence for a trajectory goal set in a
+  finite model (Section 3.4);
+- merging states merges trajectory goals; the direction of the inequality without
+  proportionality (Section 3.5);
+- the landing bound implies Assumption A for every sequence (Section 3.6);
+- the chain rule for the conditional laws of a joint policy (Section 4.3);
+- volumes multiply under the product of models (Section 7.3).
+
+No Lean code of this note has been compiled.
