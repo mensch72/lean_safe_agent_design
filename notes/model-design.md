@@ -10,8 +10,8 @@ Version 2 show; that check was stopped before it reported, so its scripts were r
 for this version by the writer and not by an independent reviewer (Section 13). The batch that
 applies the specification is described in Section 10 and is not started (ruling 14).
 
-**Revision in progress.** Revised to Version 2.1 so far: this header and Sections 0 to 2.6.
-The text from Section 2.7 on is still that of Version 2 and is revised section by section.
+**Revision in progress.** Revised to Version 2.1 so far: this header and Sections 0 to 2.
+The text from Section 3 on is still that of Version 2 and is revised section by section.
 
 How to read it.
 
@@ -447,9 +447,10 @@ and `clock` have weights of at most 1. `length` is the discounted length of the 
 sequence the lengths add up with the earlier weights as factors. **[proved in scratch]** (all,
 by the Lean review).
 
-**One rate for all models of a robot (ruling 20).** Over the real numbers γ is defined by ω and
-the model. In a generic field, which has no exponential, γ is a number supplied with the pair of
-a metric and a model, and that it stands for e^(−ωu) is a hypothesis.
+**One rate for each place of discounting, for all models of a modeller (ruling 20).** Over the
+real numbers γ is defined by ω and the model. In a generic field, which has no exponential, γ
+is a number supplied with the pair of a metric and a model, and that it stands for e^(−ωu) is a
+hypothesis.
 
 ```lean
 noncomputable def unitFactor (ω u : ℝ) : ℝ := Real.exp (-(ω * u))
@@ -460,8 +461,46 @@ def WorldModel.FactorFits {S : GameSig} {X : Type} (W : WorldModel S X ℝ) (ω 
   γ = unitFactor ω W.unit
 ```
 
-**[compiled]** A metric is not free to discount differently in two models of one robot: for two
-models with the units u₁ and u₂ the factors are e^(−ωu₁) and e^(−ωu₂).
+**[compiled]** A metric is not free to discount differently in two models of one modeller: for
+two models with the units u₁ and u₂ the factors of one place of discounting are e^(−ωu₁) and
+e^(−ωu₂). What this says without an exponential is the tie of the two factors:
+
+```lean
+def FactorsTied [Semiring K] (u₁ u₂ γ₁ γ₂ : K) : Prop :=
+  ∀ a b : ℕ, (a : K) * u₁ = b * u₂ → γ₁ ^ a = γ₂ ^ b
+
+theorem unitFactor_tied (ω u₁ u₂ : ℝ) :
+    FactorsTied u₁ u₂ (unitFactor ω u₁) (unitFactor ω u₂)
+
+def WorldModel.FactorsTied {S₁ S₂ : GameSig} {X₁ X₂ K : Type} [Semiring K]
+    (W₁ : WorldModel S₁ X₁ K) (W₂ : WorldModel S₂ X₂ K) (γ₁ γ₂ : K) : Prop :=
+  V2.FactorsTied W₁.unit W₂.unit γ₁ γ₂
+
+theorem WorldModel.FactorFits.tied {S₁ S₂ : GameSig} {X₁ X₂ : Type} {W₁ : WorldModel S₁ X₁ ℝ}
+    {W₂ : WorldModel S₂ X₂ ℝ} {ω γ₁ γ₂ : ℝ} (h₁ : W₁.FactorFits ω γ₁)
+    (h₂ : W₂.FactorFits ω γ₂) : W₁.FactorsTied W₂ γ₁ γ₂
+```
+
+**[proved in scratch]** (both theorems). In words: whenever a time units of the first model are
+as long as b time units of the second, a u₁ = b u₂, the factor for a units of the first is the
+factor for b units of the second, γ₁^a = γ₂^b. (Example: with u₁ = 1, u₂ = 2, a = 2, b = 1 the
+factors are e^(−ω) and e^(−2ω), and (e^(−ω))² = e^(−2ω).)
+
+- Over the real numbers two factors that fit one rate are tied. In a generic field the tie is a
+  named hypothesis of the statements about two models of one modeller (`Discount.Tied`,
+  Section 8.1).
+- The tie is weaker than `FactorFits`: where the two units have no common multiple it says
+  nothing. Over the real numbers `FactorFits` does the work.
+
+**Where the rate and the factor occur.** A place of discounting is given to an object as a pair
+of a rate and a factor (`Discount`, Section 8.1).
+
+- The factor γ is read by the pieces `units` and `cut`. The rate ω itself is read by the pieces
+  `clock` and `cut`, and by `length`. In a model whose laws are made of `units` only, as in the
+  first domain, the rate does not occur.
+- The capability of equation (1) takes the pair of the human's place, (ω_h, γ_h); so do the
+  objects GAC, IP, the count and PP, which are built from it. TP and LP take two pairs: that
+  of equation (1), and their own, (ω_r, γ_r), for the sum of equation (4) (Section 6.6).
 
 **The weight of a cut clock.** It is at most 1 exactly if Λ s (1 − γⁿ) ≤ ω (1 − s), for ω ≥ 0
 (**[proved in scratch]**, the Lean review; with Λ = 1, n = 1, s = 9/10, ω = 1/10, γ = 1/2 the
@@ -519,24 +558,40 @@ by definition; `SameDiscount` is for statements of consistency between two model
 
 Decision 11 speaks of "the count at the discount rate ω_h + λ_∂". Restated: a hazard that ends
 the world at the rate λ acts on every discounted quantity as a change of the weight function
-from (ω, γ) to (ω + λ, γσ), where σ = e^(−λu).
+from (ω, γ) to (ω + λ, γθ), where θ = e^(−λu).
 
 - Piece by piece: the probability that the hazard does not strike during a piece, times the
   weight at (ω, γ) of the piece's law given survival, is the weight of the piece at
-  (ω + λ, γσ). Given survival, n units stay n units, a clock of rate Λ becomes one of rate Λ + λ,
-  and a cut clock (Λ, n, s) becomes (Λ + λ, n, s σⁿ). **[proved in scratch]** (`hazard_piece`, in
+  (ω + λ, γθ). Given survival, n units stay n units, a clock of rate Λ becomes one of rate Λ + λ,
+  and a cut clock (Λ, n, s) becomes (Λ + λ, n, s θⁿ). **[proved in scratch]** (`hazard_piece`, in
   every field).
 - For models: build the hazard model by multiplying the probability of every move by its
   survival probability, replacing its law by the law given survival, and adding one move to a
   new terminal state with the remaining mass. Then kernels between waypoints, capabilities and
-  counts of the hazard model at (ω, γ) are those of the model at (ω + λ, γσ). **[checked]** by
-  the mathematics review on 60 random models with the law per draw (exact arithmetic); for laws
-  per move **[one route]**: the survival probability then depends on the whole move, so the
-  hazard model is a form only if `pre` and `land` can carry it, which `DrawOnly` secures.
+  counts of the hazard model at (ω, γ) are those of the model at (ω + λ, γθ). **[checked]** by
+  the mathematics review on 60 random models with the law per draw (exact arithmetic).
+- *With a law for each whole move* the survival probability depends on the whole move
+  (x; e, y, a, x′). A form has two places for a probability: the law of the next draw, which
+  depends on (x, e, y), and the landing law, which depends on (e, y, a, x′). So the hazard model
+  is a form on the same states and pre-event states exactly if the survival probability is a
+  product f(x, e, y) · g(e, y, a, x′). Sufficient for this:
+  - `DrawOnly` (all of it goes into the law of the next draw);
+  - a law that depends on (e, y, a, x′) only (all of it goes into the landing law).
+    **[checked]** on 120 random models, 840 states, for the kernel, the capability and the
+    capability of a sequence (exact; script `t_models.py` of the mathematics check of
+    Version 2);
+  - no pre-event state is reached from two states.
+
+  It can fail: two states share a draw with two landings, the four moves have the laws
+  `units 1`, `units 2`, `units 2`, `units 1`, and θ = 1/2. The survival probabilities are 1/2,
+  1/4, 1/4, 1/2, and the two products across, 1/4 and 1/16, would be equal for a product form.
+  The hazard model is then a form only on pre-event states that record the state they were
+  reached from. **[one route]** for that construction.
 - Hypotheses: the move to the new terminal state is not a waypoint; every capability is 0 at
-  that state (boundary value 0 there); `UnitWeight` holds at (λ, σ), or else the hazard move
-  has negative mass. With the old laws in place of the laws given survival the statement fails
-  (59 of 60 models). It does not extend to the discounted length of a step (4/21 against 2/7).
+  that state (boundary value 0 there); `UnitWeight` holds at (λ, θ), or else the hazard move
+  has negative mass (70 of the 120 models above). With the old laws in place of the laws given
+  survival the statement fails (59 of 60 models). It does not extend to the discounted length
+  of a step (4/21 against 2/7).
 
 ### 2.10 Summaries
 
@@ -547,8 +602,10 @@ the mixture is finite and there are no cycles, by the rank law.
 
 - This is exact because the law is attached to the whole move, which fixes the landing state.
   **[checked]** by the mathematics review for the law attached to the pair of start and landing
-  state (40 random models, three weight functions); for a move, which fixes in addition the
-  first draw and action, **[one route]**.
+  state (40 random models, three weight functions), and for the law attached to the coarse
+  move, which fixes in addition the first draw and action (150 random models, 2691 coarse
+  moves, exact; without the landing state 929 of them fail; script `t_models.py` of the
+  mathematics check of Version 2).
 - Attached to the first fine draw only, as in Version 1, it is not exact: {t₂: 1/4, t₁: 1/2}
   against {3/8, 3/8} (the mathematics review, item 12).
 - The conditional probabilities depend on the behaviour at the eliminated states (Section 1.3).
@@ -558,9 +615,11 @@ the mixture is finite and there are no cycles, by the rank law.
 - In the first domain the move that ends a round has the law `units 1`, the sub-moves before it
   `none` (`toGame_hold_waypoint`, `toGame_hold_sub`, `toGame_hold_wf`, `toGame_instantSubmoves`,
   **[proved in scratch]** for the interpretation of Section 8.2, with no hypothesis).
-- A model of the first domain has no real time of its own. Its time unit is 1 by convention, and
-  γ is the paper's factor per step. All models of the domain have the same unit, so a metric has
-  one γ there.
+- A model of the first domain has no real time of its own. Its time unit is 1: this is a clause
+  of the map from a model of the domain to a world model (`toWorld`, Section 8.2) and of the
+  predicate `IsSync` (Section 8.3). γ is the paper's factor per step. All models of the domain
+  have the same unit, so a metric has one γ there for each place of discounting, and the tie of
+  Section 2.7 holds with a = b.
 - Products exist for models with equal horizons only (ruling 5). The product has a move only
   where both components have one at the same stage, and the two laws agree there (`units 1` or
   `none`); it takes the law of the first. The kernel of a round of the product is
@@ -579,14 +638,14 @@ the mixture is finite and there are no cycles, by the rank law.
 | `InstantSubmoves` (through `disc = 1`) | on `hold`, for the moves that do not end an event (Section 2.5) |
 | `preAt ω x` | goes |
 | `moveLawAt ω π x`, `stepAt ω π` | `moveLawAt w σ x`, `stepAt w σ`: reweightings of `moveLaw` |
-| `moveLawAt_isSubProb`, `stepAt_isSubProb`, `stepAt_toFinsupp_isSubProb` | with the hypothesis `G.UnitWeight w` |
+| `moveLawAt_isSubProb`, `stepAt_isSubProb`, `stepAt_toFinsupp_isSubProb` | with the hypothesis `G.UnitWeight w`, and legality at the draws in place of `Legal` (Section 3.4) |
 | `moveLawAt_updateGroup`, `stepAt_updateGroup`, `stepAt_update`, `moveLawAt_charges` | w in place of ω; no hypothesis on w |
 | `Staged.linear`, `linConst`, `linKernel`, `linValue`, `linKernel_rankDecreasing`, `linValue_eq`, `Staged.linear_step`, `Staged.linear_value` | without a rate; `linValue w` is the wrapper of Section 2.6 |
 | `mapK`, `wf_mapK_iff` | `hold` is mapped by `WaitLaw.mapK`; `WaitLaw.wf_mapK_iff` and `isProb_map_iff` are new core lemmas |
 | `moveLawAt_mapK`, `stepAt_mapK`, `linValue_mapK`, `Staged.linear_withChoice_step_mapK` | with weights w, w′ and `∀ m, w′ m = φ (w m)` |
 | `moveWeight`, `pathWeight`, `PrefixWeightAgrees` and their `mapK` lemmas | take a state policy (they read the policy, not the rate) |
-| `Metrics/Goals.lean`: `gacBelow`, `gac`, `gacKernel`, `gacStaged`, `gacTable`, `gacMinOver`, `gacMaxOver`, `gacChoiceTable`, `seqKernel`, `seqConst`, `seqCap`, `capability` and their lemmas | w in place of ω; `seqKernel` and `seqCap` take stages (Section 5.3); `seqConst` takes boundary values by the number of cells passed (Section 7.2) |
-| `Bridges/Mathlib.lean`: `stepAtPMF` | with `hw : G.UnitWeight w` and a legal state policy |
+| `Metrics/Goals.lean`: `gacBelow`, `gac`, `gacKernel`, `gacStaged`, `gacTable`, `gacMinOver`, `gacMaxOver`, `gacChoiceTable`, `seqKernel`, `seqConst`, `seqCap`, `capability` and their lemmas | w in place of ω; `seqKernel` and `seqCap` take legs (Section 5.3); `seqConst` takes boundary values by the number of cells passed (Section 7.2) |
+| `Bridges/Mathlib.lean`: `stepAtPMF` | with `hw : G.UnitWeight w` and a state policy that is legal at the draws |
 | `Examples/Toy.lean`: `disc`, `occ` | `hold` (`units 1` on the move that ends the event, `none` before); the same values under `WaitLaw.discount 0 (9/10)` |
 | `Trial/Power/Waypoints.lean`: `nextWaypointAt ω π`, `nextWaypointAt_eq` | `nextWaypointAt w σ`; the same equation |
 | `Trial/Power/Sync.lean`: `toGame F factor mass` and its statements | `toGame F` (Section 8.2); no hypotheses on `factor` and `mass`; `toGame_nextWaypointAt` with the factor δ(`units 1`) |
