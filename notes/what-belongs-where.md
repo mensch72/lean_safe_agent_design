@@ -18,7 +18,7 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 18 of Section 1 (4 December 2026) hold the
+reviews it before anything is applied. Rulings 12 to 19 of Section 1 (4 December 2026) hold the
 user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
@@ -228,6 +228,23 @@ Added after the review:
       account the information arriving on the fine level during the coarse step." So
       "simultaneous" in a discrete model is about the selection of coarse actions only; what
       the players learn and do during the step is inside the actions and the landing.
+
+19. **Goals that are sequences of targets: behaviour is given per target** (4 December 2026;
+    put to the user and confirmed: "yes. of course, we should admit that this is a very
+    convenient but not perfectly realistic assumption, but it is justified by the extreme
+    simplification it allows").
+    - For a goal (A₁, …, Aₙ) of the human h, the modeller's belief is one joint behaviour for
+      each target A: how the agents behave while the next target of h is A. The behaviour for
+      the whole sequence follows from it: steer at A₁ until it is reached, then at A₂, and so
+      on. There is no separate belief for each whole sequence.
+    - On the way to A₁ the behaviour of h does not depend on the later targets. The count
+      V = Σₙ Kⁿ 1 is built in this way. It is an assumption, to be named and admitted as such
+      wherever it is used: convenient, not perfectly realistic, and justified by the
+      simplification that it allows.
+    - The believed behaviour of the other agents may depend on the current target of h, as
+      with the policy of the others conditioned on the goal of h (ruling 4).
+    - This corrects the sorting of Section 3: the aiming map is part of the modeller's belief
+      about behaviour (class 2), and not an argument of a metric.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
