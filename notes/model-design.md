@@ -726,3 +726,290 @@ The label type Γ stays a parameter that is fixed before the state type.
 | `EventGameForm.LandingBound w` | unchanged in form; w comes from the goal set (Section 3.6) |
 | `GoalPolicy`, `AimPolicy`, `GoalPolicy.aimVia` | Section 4.6 |
 
+## 4. Joint policies
+
+### 4.1 What is settled
+
+- A joint policy is a law of the joint action of a group at each step. It may be correlated in a
+  coarse model, because a coarse model may not resolve the possibilities of correlation that the
+  agents have. Only on the analyst's finest continuous model must it be uncorrelated (answer to
+  question 3).
+- There are two behaviour primitives of one type, a joint policy of all non-robot agents: for
+  each human h and each goal g_h of h, the joint policy conditioned on g_h, of which π_h(g_h) and
+  π_{−h}(g_h) are the two parts; and π_H, which is not conditioned (ruling 4; answers to question
+  3). The uncorrelated cases are special cases.
+- "All non-robot agents" are all players that are not AI players, whether their power is counted
+  or not (answer to question 4). Chance and the ambiguity agent stay in the world.
+- A joint policy is a modeller's belief about behaviour (ruling 9). In the analyst's finest
+  model it is the humans' actual behaviour.
+
+### 4.2 In the first domain as a type
+
+A joint policy of the n humans gives, at each state, a law on the humans' action profiles. An
+action profile is a list of n actions, in the order of the humans, as in the transition kernel.
+
+```lean
+/-- `σ` is a joint policy of the humans of `F`: at a state that is not terminal, a probability
+on the joint actions -/
+def SyncForm.IsJoint (F : SyncForm n St Ar Ah K) (σ : St → FinDist K (List Ah)) : Prop :=
+  ∀ s, F.terminal s = false →
+    (σ s).IsProb ∧ ∀ as, (σ s).Charges as → F.JointAction s as
+
+/-- the law of the next state under a robot policy and a joint policy of the humans -/
+def SyncForm.stepLaw (F : SyncForm n St Ar Ah K) (πr : St → FinDist K Ar)
+    (σ : St → FinDist K (List Ah)) (s : St) : FinDist K St :=
+  (πr s).bind fun ar => (σ s).bind fun as => F.trans s ar as
+
+/-- the product of one policy for each human -/
+def SyncForm.prodJoint (πh : Fin n → St → FinDist K Ah) : St → FinDist K (List Ah) :=
+  fun s => FinDist.sequence ((List.finRange n).map fun h => πh h s)
+```
+
+- **[checked]** against today's definition: `F.stepLaw πr (prodJoint πh)` is today's
+  `F.stepLaw πr πh`, the same term. So today's step law is the special case of a product.
+- The named property: σ *is a product* if its law at every state denotes that of some
+  `prodJoint πh`.
+- The paper's π_ℋ(s, g), a joint policy on the humans' action profiles, is admitted as it
+  stands. The hypothesis of the embedding theorem that it is a product (decision 6, amendment
+  EM-3) lapses.
+
+### 4.3 In the event game form
+
+In an event game form the humans of a round move one after another, as sub-moves, and a
+`Profile` gives each mover a policy that reads that mover's information only. That yields
+products and nothing else. A joint policy needs more: a later sub-move of the group may depend
+on the group's earlier sub-moves of the same event. Recommended (the comparison is in Section
+4.4): the path law and the linear machinery are defined for **policies that read the pre-event
+state**, and a profile is the special case.
+
+```lean
+/-- a policy that reads the pre-event state -/
+abbrev StatePolicy (S : GameSig) (X K : Type) : Type := S.E → X → FinDist K S.A
+
+/-- a profile as a state policy: every mover reads its own information -/
+def EventGameForm.lift (G : EventGameForm S X K) (π : Profile S K) : StatePolicy S X K :=
+  fun e y => π e (G.infoAt e y)
+
+/-- only actions of the menu are charged -/
+def StatePolicy.OnMenu (G : EventGameForm S X K) (σ : StatePolicy S X K) : Prop :=
+  ∀ e y a, (σ e y).Charges a → a ∈ G.menuAt e y
+
+/-- legal: on the menu, and a probability where the menu is not empty -/
+structure StatePolicy.Legal (G : EventGameForm S X K) (σ : StatePolicy S X K) : Prop where
+  onMenu : σ.OnMenu G
+  prob : ∀ e y, G.menuAt e y ≠ [] → (σ e y).IsProb
+```
+
+- **[checked]** against the code: a profile enters the machinery in two places only, as
+  `π p.1 (G.infoAt p.1 p.2)` in `moveLaw` and `moveLawAt`, and as `π e (G.infoAt e y)` in the
+  action stage of `Staged.linear`. Both are `G.lift π` at the draw. So the machinery for a state
+  policy σ is today's with σ in these two places, and today's machinery for a profile π is the
+  new one at `G.lift π`.
+- `Profile` stays. It is the type of the policies of individual movers (L11); the extensive-form
+  view and the bridge into GameTheory are about profiles, and they reach the machinery through
+  `lift`. A legal profile lifts to a legal state policy.
+- **Named properties** of a state policy σ. They are hypotheses, not laws.
+  - *σ is individual for the mover i*: on the event types of i it reads the state only through
+    the information of i.
+  - *σ is uncorrelated on a group*: on the event types of the group it is the lift of a profile.
+
+    ```lean
+    def StatePolicy.Uncorrelated (G : EventGameForm S X K) (grp : S.M → Bool)
+        (σ : StatePolicy S X K) : Prop :=
+      ∃ π : Profile S K, ∀ e, grp (S.owner e) = true → σ e = G.lift π e
+    ```
+
+  - *σ reads only the group's information and its own record within the event.* For any two
+    histories from the start state that end before a move of the same event type of a member of
+    the group: if the members' information states agree, and the moves that the group has made
+    since the last waypoint agree, then σ gives the same law. This is stated over histories, as
+    `PerfectRecall` is in the core. It says that a joint policy may pool what the members know
+    and may correlate their actions within the event, and that it reads nothing else: not the
+    information of movers outside the group, and not what the robot does in the same event.
+  - An uncorrelated policy has the last property for every group.
+- **Closing a model for a metric.** The policy of the AI players is a profile (decision 13;
+  L11). The non-robot players act by a joint policy. Chance and the ambiguity agent keep their
+  parts of the profile.
+
+  ```lean
+  /-- the policy under which a metric is evaluated -/
+  def EventGameForm.closeWith (G : EventGameForm S X K) (ai : S.M → Bool) (π : Profile S K)
+      (σ : StatePolicy S X K) : StatePolicy S X K := fun e y =>
+    if S.kind (S.owner e) = Kind.player ∧ ai (S.owner e) = false then σ e y
+    else π e (G.infoAt e y)
+  ```
+
+- **The first domain.** A joint policy σ of the type of Section 4.2 becomes a state policy of the
+  interpreted game form: the human who moves at the state `.mid s ar as` draws from the
+  conditional law of the next action given the actions `as` already made. The weight of an action
+  a is m(as ++ [a])/m(as), where m(p) is the mass of the joint actions of σ s that begin with p.
+  - This needs division, and a default where m(as) = 0 (the first action of the menu), so that
+    the policy is legal at states that are never reached.
+  - It reads s and `as` and not the robot's action `ar`, so it has the third named property.
+  - **[one route]** By the chain rule the n successive draws have the joint law σ s. So the
+    correspondence `toGame_nextWaypointAt` holds with the step law of Section 4.2.
+  - For a product the conditional laws are the factors, and the state policy denotes the lift
+    of today's `toProfile`.
+
+### 4.4 The alternatives, with what they touch
+
+Counted by a script on the signatures of the two core files: `Core/Fin.lean` has 141
+declarations, of which 17 are in the namespace `Profile` and 49 others take a profile;
+`Metrics/Goals.lean` has 34, of which 20 take a profile and 9 an aiming map.
+
+| Option | What it changes | Assessment |
+|---|---|---|
+| (i) the machinery takes state policies | the argument type in the 49 + 20 declarations, and the values of the aiming map in 9; about 8 new declarations (`StatePolicy`, `lift`, the two laws, update of a group, change of scalars, `closeWith`, the lemma for `lift`). The 17 declarations of `Profile` stay. All 69 are declarations over an event game form and are touched by the removal of `Rate` in any case | recommended |
+| (i′) the same by a detour: the game form with full information (information state := state), on which a state policy is a profile | no existing declaration; about 6 new ones. But every statement about a metric then speaks of another game form, with another signature, and moves must be converted between the two | a fallback if (i) is not wanted in the core |
+| (ii-a) a chance sub-move that draws a recommendation for each mover | none in the core | not possible after the sorting: the law of a chance move is a datum of the world model, so the world model would contain the behaviour, and it would be another one for each goal g_h |
+| (ii-b) a recommender as one more player, whose policy draws the recommendations | none in the core; in every model one more mover and event type, a larger information state for every human (the recommendation), one more sub-move in every event | the world model's signature then holds a device that is not in the world; labels, menus by label and the extensive-form view all see it |
+
+Two records follow for the procedure of plan Section 9.3. Design principle 1 says that a
+correlated joint choice "needs a chance sub-move that draws a recommendation for each mover"
+(plan 1068–1070); this is superseded. And L6 names, as an observation that would refute it,
+"joint goal-conditioned policies that a correlating chance move cannot encode"
+(`DECISIONS.md`, L6): after the sorting the chance move is not available, so this has occurred.
+
+### 4.5 "Uncorrelated at the finest level", and decision 9
+
+- **The named requirement.** In the analyst's finest model, every joint policy is uncorrelated
+  on the non-robot players (`StatePolicy.Uncorrelated`): the part of each player reads that
+  player's own information only. This model stands for reality, and the joint policies in it are
+  the humans' actual behaviour.
+- It is a requirement on one model, the one that the analyst designates as finest. It is not a
+  law of the types, and it is not asked of a robot's models: a robot's finest model is still a
+  coarse model of reality.
+- **Decision 9** ("sharing information only through explicit message actions", with the reading
+  of amendment ST-7 that each member's policy reads only its own information map) keeps its
+  text. Its scope becomes explicit: it is the rule for the policies of individuals, that is for
+  profiles, and it holds of all behaviour in the analyst's finest model. A joint policy of a
+  coarser model may read the pooled information of the group and may be correlated. It then
+  stands for message actions and common signals that the coarse model does not resolve.
+- **Realisability.** A correlated joint policy of a coarse level should be the image of
+  uncorrelated policies of a finer level, as plan Section 5.1 asks of the behaviour of an entity.
+  This relates two levels of a hierarchy. It cannot be stated in Lean before hierarchies exist
+  (decision 14 is provisional; Stage 6), so it is recorded here in words only.
+
+### 4.6 What becomes of today's declarations
+
+| Today | After |
+|---|---|
+| `Profile S K` and its 17 declarations | unchanged; the policies of individuals |
+| the 49 + 20 declarations that take a profile | take a `StatePolicy S X K` (Section 4.3) |
+| `GoalPolicy S Γ K := Γ → Profile S K`, of which the part of one human is read | `Γ → StatePolicy S X K`: the joint policy of all non-robot players conditioned on a goal, read on all of their event types |
+| `AimPolicy S X K := (X → Bool) → Profile S K`; `seqKernel`, `seqCap`, `capability` take it | its values become state policies. Recommended in addition (Section 9.1, item 6): `seqCap` takes the list of its stages, each a cell with the policy to be used while that cell is the next target, so that the policy can be the one conditioned on the goal with that one target; `GoalPolicy.aimVia` is then not needed |
+| `Profile.LegalFor i` (legality of one mover's part) | the same for a state policy and a group, relative to G |
+| `SyncForm.stepLaw πr πh`, `toProfile πr πh` | `stepLaw πr σ`; `toProfile` stays for the robot and for products, and a joint policy is interpreted as in Section 4.3 |
+
+## 5. A modeller's model of the humans: the record that replaces `PowerData`
+
+### 5.1 What it is
+
+One record holds what one modeller assumes about the players beside one of that modeller's
+world models: who is an AI player, which humans are relevant, which goal set each human has,
+and how the non-robot players behave. The modeller is a robot or the analyst (Section 0). The
+record is that modeller's; another robot has another one, over its own world model.
+
+Working name: `HumanModel`, for "a modeller's model of the humans". Other candidates:
+`ModelOfHumans` (longer, the same sense); `BehaviourBelief` (too narrow: the record also holds
+goal sets). The name says neither "power" nor "shared". The type does not record whose model it
+is; that is a matter of where the record is stored (Stages 5 and 6).
+
+```lean
+/-- a modeller's model of the humans, beside one of the modeller's world models -/
+structure HumanModel (S : GameSig) (Γ X K : Type) where
+  /-- the AI players (the kinds of movers do not separate them from the other players) -/
+  ai : S.M → Bool
+  /-- the relevant humans at each state: those whose power the modeller counts there -/
+  relevant : X → List S.M
+  /-- the goal set that the modeller ascribes to each human -/
+  goalSet : S.M → GoalSet Γ X K
+  /-- the belief about behaviour, conditioned: the joint policy of all non-robot players
+  given the goal `g` of the human `h` -/
+  cond : S.M → Γ → StatePolicy S X K
+  /-- the belief about behaviour, not conditioned: the joint policy `π_H` -/
+  joint : StatePolicy S X K
+```
+
+Of `cond h g` and of `joint` only the parts of the non-robot players are read
+(`EventGameForm.closeWith`).
+
+### 5.2 What leaves the record, and where it goes
+
+| Field of `PowerData` | After |
+|---|---|
+| `humans : List S.M` | `relevant` (Section 5.3) |
+| `ai` | stays |
+| `goals`, `spec` | `goalSet` (Section 3) |
+| `avg`, the measure for averaging over goals | goes without a successor (rulings 3 and 4), with `WF.avg_prob`, `WF.avg_goals`, `Flat.avg_uniform` and `AvgReadsInfo` |
+| `stateWeight` | goes; Ψ is in the world model, p₀ in the goal set (Sections 2 and 3) |
+| `pol : GoalPolicy S Γ K`, the part of h | `cond`, the joint policy conditioned on the goal |
+| none | `joint`, the joint policy π_H |
+
+### 5.3 The relevant humans: a field, an argument, or both
+
+Ruling 9 names the set of relevant humans among the things that a robot holds. The answer to
+question 4 gives a use in which the set must not be read afresh at every state: PP at a future
+state may sum over the humans alive now, so that LP now does not depend on the future power of
+humans who are not yet born.
+
+| Option | Assessment |
+|---|---|
+| (R1) a field of the record, and the metrics that aggregate over humans take the list as an argument, which is read from the record at the state of evaluation | recommended |
+| (R2) an argument only, no field | then the record does not hold what ruling 9 says the robot holds |
+| (R3) a field only, read by the metric at every state it visits | cannot express "the humans alive now, held fixed along the future" |
+
+With (R1), "PP now" is the object at the list `H.relevant x` for the present state x, and the
+same list is passed on along the future. Whether the field should depend on the state is a
+second choice. Recommended: yes, as above (`X → List S.M`), because "who is alive at a state" is
+a feature of the states; a constant function is the case of the first domain, where nobody is
+born. The simpler alternative is a constant list.
+
+### 5.4 Its laws
+
+They are relative to a game form G, because the legality of a state policy is about the menus
+at the pre-event states of G.
+
+```lean
+structure HumanModel.WF (G : EventGameForm S X K) (H : HumanModel S Γ X K) : Prop where
+  /-- an AI player is a player -/
+  ai_player : ∀ i, H.ai i = true → S.kind i = Kind.player
+  /-- no relevant human is listed twice -/
+  relevant_nodup : ∀ x, (H.relevant x).Nodup
+  /-- a relevant human is a player and not an AI player -/
+  relevant_human : ∀ x, ∀ h ∈ H.relevant x, S.kind h = Kind.player ∧ H.ai h = false
+  /-- the goal sets of the relevant humans are well-formed -/
+  goalSet_wf : ∀ x, ∀ h ∈ H.relevant x, (H.goalSet h).WF
+  /-- the part of the non-robot players in `π_H` is legal -/
+  joint_legal : H.joint.LegalOn G H.nonRobot
+  /-- and so it is in every conditioned joint policy that is read -/
+  cond_legal : ∀ x, ∀ h ∈ H.relevant x, ∀ g, (H.goalSet h).carrier g →
+    (H.cond h g).LegalOn G H.nonRobot
+```
+
+Here `H.nonRobot i` says that i is a player and not an AI player, and `LegalOn G grp` is
+legality at the event types of the movers in `grp`.
+
+Named properties, which are not laws:
+
+- *unweighted*: the goal set of every relevant human is unweighted. This is today's `Flat`
+  without its clauses on averaging and on state weights;
+- *uncorrelated*: `joint` and every `cond h g` are uncorrelated on the non-robot players
+  (Section 4.5);
+- that `joint` and every `cond h g` read only the group's information and its own record within
+  the event (Section 4.3).
+
+### 5.5 Where it lives, and what it does not presuppose
+
+- The type lives in the module common to the libraries (plan Section 7.3: the row `Models/Goals`
+  holds "the humans' policy models … shared by the strand libraries"). In the trial it moves from
+  `Trial/Power/Data.lean` to the new folder `Trial/Models/`.
+- A record is a value. Nothing in the type presupposes one record for a world: two robots have
+  two records, each beside its own world model, and the analyst has a third.
+- The single-level trial and the first domain have one robot and consider one modeller. That is
+  why they have one record beside the game form, and why a domain (decision 16) is a set of
+  pairs of a game form and a record.
+- Not designed here: how a record is stored in a robot's state in the analyst's finest model
+  (model codes with a meaning map, extension point A; Stages 5 and 6), and how the records of
+  the levels of one modeller's hierarchy are related.
+
