@@ -821,6 +821,13 @@ responsibility is assessed?**
   is examined in Stage 6 if (2) does not meet R7.
 - *First needed.* Stage 6 (task 6.1; freeze of decision 14).
 - *Sources.* lit-namdp-Q2, -VQ2, -D3, -M3, -M4.
+- **Ruling (4 December 2026).** Models of partial scope that overlap only in parts of reality
+  must be natively possible (ruling 11 of `what-belongs-where.md`). The default (2) is
+  overtaken. Local refinement beneath a part of a coarser model must be native: option (1), or
+  something more general that also admits two models neither of which contains the other. The
+  hierarchy of plan Section 5.9 (global levels, total state maps) does not meet the ruling and
+  is designed anew at Stage 6. Not yet applied to the plan (`model-design.md`, Sections 6.4
+  and 8).
 
 **C23. EMPO metrics on models with ambiguity moves.**
 - *Question.* Is it in scope to define and bracket I_h, P, L and the robot policy on models with

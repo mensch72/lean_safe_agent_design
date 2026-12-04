@@ -11,9 +11,10 @@ handover), `fb45020` (the trial file of the first domain) and the commit that ad
 
 Added on 4 December 2026, and not applied either: ruling 8 of Section 1 with Section 5.1 (the
 types of goals are common to all strand libraries), the correction at the head of Section 4 (time),
-and rulings 9 and 10 of Section 1 (everything beside the dynamics is per robot; decision
-procedures are per robot, and a metric may read a whole hierarchy of models). The line numbers in
-the additions before ruling 9 are those of commit `8690f63`.
+and rulings 9 to 11 of Section 1 (everything beside the dynamics is per robot; decision
+procedures are per robot, and a metric may read a whole hierarchy of models; models of partial
+scope must be natively possible). The line numbers in the additions before ruling 9 are those of
+commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
@@ -82,7 +83,29 @@ Added after the review:
     - The example is a local refinement beneath one coarse step. The plan's present hierarchy
       (global levels, total state maps) says of itself that it does not express local sub-models
       (plan Section 5.9, "Open (question C22; register HX-1)"). The example is evidence for that
-      open question; nothing is decided by this note.
+      open question; nothing is decided by this note. (Ruling 11 has since settled the
+      direction.)
+11. **Models of partial scope** (4 December 2026). Several models that overlap only in parts of
+    reality must be natively possible, as is always the case when the real world is modelled. In
+    practice a robot has an almost global but coarse model, and beside it further levels that
+    are ever finer and ever narrower in scope and that are updated frequently, similarly to
+    what the nested-model drafts describe (register lit-namdp).
+    - This overtakes the working default of question C22, flat models with ambiguity moves and a
+      refinement relation until Stage 6 (plan Section 5.9, closing paragraph; Section 5.8, macro
+      view; task 6.1). Local refinement beneath a part of a coarser model must be native: option
+      (a) of the plan, which is option (1) of `questions.md`, or something more general. The
+      plan's hierarchy (items 1 to 3 of its Section 5.9: global levels, total state maps) does
+      not meet the ruling. It is to be designed anew at Stage 6 with this requirement; nothing
+      of it is designed by this note.
+    - This review's reading, to be corrected if wrong. (i) Even the coarsest model is only
+      "almost global", so no model is assumed to be total. (ii) Nesting as in the nested-model
+      drafts is the main case, but "several models overlapping only in parts" also covers two
+      models neither of which contains the other; this general reading is taken. (iii) "Updated
+      frequently" means that a robot's hierarchy is a value in the robot's state, which changes
+      along a trajectory of the analyst's model, and not a fixed index of types.
+    - What the ruling asks of the single-level design is checked in `model-design.md`, Section
+      6.4. One correction of this note follows: the values at terminal states are an argument
+      of a single-level formula and not a parameter of a metric (Section 2, classes 3 and 4).
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
@@ -114,9 +137,13 @@ an occupation mass as parameters of the first domain (part (c) of task 2.1; undo
    (Ruling 9 names the set of relevant humans among the things that are per robot. Whether it is
    a part of the modeller's model of the humans, or an argument of a metric that is read from
    it, is a matter for the specification.)
+   The values at terminal states (corrected with ruling 11; until then in class 4): an argument
+   of every single-level formula. At a state where a model's description ends although reality
+   goes on, the value comes from another model of the same robot, or it is only bounded; where
+   the world ends, it follows from the metric's rule (`model-design.md`, Section 6.4).
 4. **Parameters of a metric.** Discount factors or rates (γ_h, γ_r; ω_h, ω_r) and what is derived
    from them (κ); the exponents ζ, ξ, η, ρ; the importance measure Ψ (this review's reading;
-   question 2); the values at terminal states; scale constants.
+   question 2); scale constants.
 5. **Parameters of a decision rule.** β_r; the tie rule.
 6. **Preference models** (assistance games only). Utility or reward, and the human's own discount
    factor.
@@ -143,7 +170,7 @@ discount factor in an assistance game is part of that goal, not of the world mod
 | Whose power counts | argument or parameter of a metric: "a normative choice, made outside the formal model" (plan 407–408); "a normative input" (plan 4814–4815); per robot (ruling 9) | field `humans` of `PowerData` | the list becomes an argument of the metrics that aggregate over it, or stays a part of the modeller's model of the humans from which it is read (ruling 9; the specification compares the two) |
 | The policy of the AI players under which power is evaluated; the aiming map | argument of a metric | as it should be (decision 13); of the aiming map the glossary says it "is neither a new primitive of the model nor only a derived object" (plan 606–607) | none; the class of the aiming map is to be said plainly |
 | γ_h, γ_r (ω_h, ω_r), κ; ζ, ξ, η, ρ | parameters of a metric | rates are "listed by the model" (plan 1456; `DECISIONS.md` 145, 153); γ and κ were parameters of the first domain until commit `08953be` | out of every model and every domain |
-| Values at terminal states (continuation values) | parameters of a metric | the code has them as an argument `cont` of each metric (`NAMES.md` 284); the text says "truncated models carry continuation values" (plan 4755–4756) and lists them under `Core/Fin` (plan 3114) | reword the text |
+| Values at terminal states (continuation values) | an argument of a single-level formula (corrected with ruling 11; before: parameters of a metric) | the code has them as an argument `cont` of each metric (`NAMES.md` 284), which is what ruling 11 needs; the text says "truncated models carry continuation values" (plan 4755–4756) and lists them under `Core/Fin` (plan 3114) | keep the argument; reword "carry" |
 | State weight w = Ψ/p₀ | Ψ: world model; p₀: a specification of the goal set (the user, 4 December 2026; Section 7, question 2) | `PowerData.stateWeight`, per human; "Finite models store only the weight" (plan 1636; glossary, plan 685) | after the answer |
 | Goal measure: the volume of a goal, with which a metric integrates over goals | the modeller's model of the humans, given with the goal set (the user, 4 December 2026; Section 7, question 1) | `GoalSpec.weight`, a general function into the scalars | after the answer |
 | β_r; the tie rule | parameters of a decision rule | as it should be (design principle 8) | none |
@@ -359,7 +386,7 @@ does not mean one model common to all agents; goal sets and policies are per rob
 | 1198–1210 | "The undiscounted kernel": "A finite model therefore stores R⁰ and, for every rate ω in use, a discount weight" | as above |
 | 1212–1215 | "Rates in use"; "The core allows one rate per human" | rates belong to metrics, not to the core |
 | 1230–1232 | "In the finite layer holding times enter only through the discount weights and the occupation kernels" | as above |
-| 1245–1246 | terminal states "carry continuation values, one per metric and discount rate" | a metric's parameter described as carried by the model |
+| 1245–1246 | terminal states "carry continuation values, one per metric and discount rate" | an argument of a formula described as carried by the model (corrected with ruling 11; before: "a metric's parameter") |
 | 1452–1457 | natural ρ ≥ 2: the discount weights at the rates jω_r, "listed by the model" | the model lists a metric's rates |
 | 1591–1594, 1645–1657 | the goal average and the goal-averaging measure, "explicit model data" | not a concept (Section 5) |
 | 1632–1640 | "Ψ and p₀ are normative inputs, like ζ"; "Finite models store only the weight"; against "the note calls p₀ a feature of the human" | the plan gives p₀ two classes; question 2 |
