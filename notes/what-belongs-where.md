@@ -18,7 +18,7 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 25 of Section 1 (4 December 2026) hold the
+reviews it before anything is applied. Rulings 12 to 29 of Section 1 (4 and 5 December 2026) hold the
 user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
@@ -361,6 +361,61 @@ Added after the review:
     - **p₀ is stored with the goal set** (as answered before; Section 7, question 2). The state
       weight w = Ψ/p₀ of the plan is therefore not stored in a world model; it is formed where
       a goal set is given.
+
+26. **The goal-conditioned and the unconditioned behaviour** (5 December 2026). The question:
+    must a relation between the family π_H(g_h) and π⁰_H (for instance: when the others do not
+    react to the goal of h, their marginal law under π_H(g_h) is their marginal law under π⁰_H)
+    be a law that every model satisfies? The user: "no law." Such relations are named
+    assumptions, cited by the statements that need them.
+27. **Discount rates** (5 December 2026). The user: "discount rates are *not* part of any world
+    model. they only enter in specific metrics. in the current candidate metrics from the adt
+    paper, the robot has one discount rate for itself, and another one for all humans alike.
+    but other candidate metrics might allow different rates for different humans, or even for
+    different states. this should stay flexible."
+    - This refines ruling 20 (ii): a rate is still a rate per real time and the factor of a
+      model is derived from it and the model's time unit, but a metric may have a rate for each
+      human, and a rate that depends on the state. The paper's candidate has two: ω_r for the
+      robot's sum in equation (4), and one ω_h for all humans in equation (1).
+    - Reading: the general objects take discounting in a form that allows all of this (a weight
+      for each move, computed by the metric from its rate rule, the duration law of the move and
+      the model's time unit). A record with exactly two rates is a parameter of the paper's
+      candidate, not of the general objects. How a rate that depends on the state is read on a
+      coarse model against a finer one is a consistency requirement for later (as in ruling 25).
+28. **Changing populations** (5 December 2026). The question: inside equation (4), is the list
+    of humans counted in P(s_u) the one fixed at s_t, or the relevant humans at each s_u? The
+    user: "again, this will be different for different candidate metrics. in the paper, we do
+    not consider a changing population, so that candidate's domain is restricted to world models
+    with constant population. extensions to domains with varying population should vary in how
+    they treat this, ideally governed by axioms, as everything else as well." Three candidates
+    named by the user:
+    - (A) "always sum over all humans, whether alive or not (dead humans having only one
+      action, passing)";
+    - (B) "sum over all humans alive at the state the sum is taken";
+    - (C) "compute LP(s) from a version of PP(s') computed by summing over all humans alive at
+      state s, not s'."
+    Reading: the paper's candidate is defined on the domain of models with a constant
+    population; who is counted is part of each candidate's definition, not a datum of a model;
+    axioms are to tell the three apart.
+29. **Truncation as an axiom** (5 December 2026). On the finding that for ρ ≠ 1 the value of L
+    at the states behind an exit is not a sufficient boundary value, the user: "should be
+    turned into an axiom that requires that upon truncation of the world model, the metric can
+    be computed from the truncated world model and suitable continuation values at terminals,
+    and then we should show whether this axiom implies rho = 1."
+    - Reading, to be confirmed by the user: the axiom is vacuous unless it says what a
+      continuation value may be. If any datum is allowed, the law of the rest of play will do;
+      even "one real number per terminal", with no further condition, is vacuous, since one real
+      number can encode a pair of real numbers. The version proposed: the continuation values
+      are the metric's own quantities at the terminal state in the full model (for the paper's
+      candidate: the capabilities C_h^g for every human and goal, and 2^(−L)), and the metric
+      of the full model equals the metric of the truncated model with these values.
+    - Expected result, not yet proved: in a domain rich enough, this axiom holds for the paper's
+      candidate exactly when ρ = 1, apart from degenerate cases (ρ = 0, where L is constant;
+      γ_r = 0, where L does not look ahead). Sketch: with prefix sum a > 0 and factor c > 0,
+      the full value needs E(a + cS)^ρ = a^ρ·E φ(Y) with Y = (cS/a)^ρ and φ(y) = (1 + y^(1/ρ))^ρ,
+      while the truncated model sees only E Y. This is a function of E Y for every law of Y only
+      if φ is affine, and φ(y) = 1 + y for all y holds only for ρ = 1. With a vector of whole
+      moments as the continuation value, every whole number ρ passes, so the axiom's strength
+      depends on what it admits.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
