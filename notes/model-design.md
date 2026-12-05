@@ -61,9 +61,9 @@ How to read it.
   work of Stages 5 and 6 and is not designed here).
 - **What a modeller holds** (`model-families.md`, Section 2): models, each a world model
   (Section 4) with a record of the other players (Section 6; that there is one record for each
-  model is a reading, Section 9.3); links between its models (Section 9); the inputs at the
-  blind spots of its models, held next to the metric that it uses (Section 7); and for each
-  model its belief about the present state (ruling 23; Section 7.3).
+  model is a reading, Section 9.3); links between its models (Section 9); numbers at the blind
+  spots of its models, held next to the metric that it uses (Section 7.2); and for each model
+  its belief about the present state, a separate item of its state (ruling 23; Section 7.3).
 - **Whose behaviour is open** (ruling 17). In a modeller's model only the policy of the modeller's
   own movers is open: it is the argument of the metrics, π_r. The behaviour of every other player,
   human or robot, is believed and stands in the record, as π_H(g_h) and π⁰_H; these are the
@@ -101,16 +101,20 @@ chance, which small events it skips).
 | The law of the duration of every move; the time unit in real time | world model | 2 |
 | The weight on the states: the importance measure Ψ, in a discrete model a vector of weights. Every model has its own (ruling 25) | world model | 4 |
 | Which movers are the modeller's own; the relevant humans; for each human a family of goals (meaning, aims, and for goal sets their volume; cells and p₀ of a trajectory goal set); the believed behaviour of the other players: π_H(g_h), one joint policy for each aim of each human, and π⁰_H, one that is not conditioned | the modeller's record of the other players | 5, 6 |
-| The modeller's own policy; the belief about the present state; the inputs at blind spots; the list of the humans counted | arguments of an evaluation | 7 |
+| The modeller's own policy; the numbers at blind spots, in the form that the candidate metric fixes (rulings 16, 30) | arguments of an evaluation | 7 |
+| The belief about the present state, one for each model | a separate item of the modeller's state, beside its models; what is done with it is the rule of the decision procedure (ruling 23) | 7.3 |
+| Whom a metric counts (all humans, those alive at the state of the sum, those alive at the state of evaluation, or otherwise) | the rule of each candidate metric (ruling 28) | 6.6 |
 | How ambiguity is treated (worst case, best case, a bracket, a given resolution, or otherwise) | the rule of each metric or policy; no common type fixes one (ruling 24) | 7.4 |
-| The rates ω_h and ω_r, one per unit of real time for each place where a metric discounts (a reading of ruling 20); the exponents ζ, ξ, η, ρ; scale constants; in a generic field the factors γ_h, γ_r per time unit of each model | parameters of a metric | 2.7 |
+| Discount rates per unit of real time: in the paper's candidate ω_r for the robot and ω_h for all humans alike; in other candidates a rate for each human, or for each state (ruling 27); the exponents ζ, ξ, η, ρ; scale constants; in a generic field the factors per time unit of each model | parameters of a metric, never data of a world model | 2.7, 6.6 |
 | β_r; the tie rule | parameters of a decision rule | none |
 | Where a finer model starts beneath a coarser one (its entry law), to which coarse state each of its exits belongs, and where one model takes over from another (ruling 24) | a link between two models | 9 |
 
 Corrections of the sorting of `what-belongs-where.md` (its Section 3): the aiming map is believed
-behaviour and belongs to the record (ruling 19); the belief about the present state and the
-inputs at blind spots are added as arguments (rulings 16 and 23); the treatment of ambiguity is
-a rule of a metric or policy (ruling 24).
+behaviour and belongs to the record (ruling 19); the numbers at blind spots are added as
+arguments of an evaluation, in a form that each candidate fixes (rulings 16 and 30); the belief
+about the present state is a separate item of the modeller's state (ruling 23); the treatment
+of ambiguity is a rule of a metric or policy (ruling 24); whom a metric counts is the rule of
+each candidate (ruling 28).
 
 ### 1.3 Behaviour inside a coarse world model (ruling 18)
 
@@ -171,12 +175,15 @@ two beliefs about the present state (Sections 4.1 and 7.3), `GoalSet.IsMerge` fo
 - **Ruling 20 (ii).** Real time is common to all models. Each model states its time unit u in
   real time. A metric has one discount rate ω per unit of real time for all models of a
   modeller; its factor per time unit of a model, γ = e^(−ωu), is not a separate choice.
-- *Reading of "one rate", to be corrected if wrong.* The candidate metrics discount at two
-  places: the capability of a human, with γ_h in equation (1), and the robot's sum over time,
-  with γ_r in equation (4) (Section 6.6). "One rate" is read as one rate for each such place:
-  ω_h and ω_r, each common to all models of one modeller, with γ_h = e^(−ω_h u) and
-  γ_r = e^(−ω_r u) in a model with the time unit u. Where this note writes ω and γ without an
-  index, it speaks of one such place.
+- **Ruling 27.** Discount rates are no part of any world model; they enter only in specific
+  metrics. The paper's candidate has one rate for the robot, ω_r in equation (4), and another
+  for all humans alike, ω_h in equation (1) (Section 6.6), with γ_h = e^(−ω_h u) and
+  γ_r = e^(−ω_r u) in a model with the time unit u. Other candidates may give different humans
+  different rates, or rates that depend on the state; this stays flexible (`DiscountRule`,
+  Section 8.1). "One rate for all models" of ruling 20 (ii) is read per rate: a rate that the
+  metric's rule gives at corresponding states of two models is the same; that this holds is a
+  possible later consistency requirement. Where this note writes ω and γ without an index, it
+  speaks of one rate.
 
 ### 2.2 The race
 
@@ -516,15 +523,25 @@ factors are e^(−ω) and e^(−2ω), and (e^(−ω))² = e^(−2ω).)
 - The tie is weaker than `FactorFits`: where the two units have no common multiple it says
   nothing. Over the real numbers `FactorFits` does the work.
 
-**Where the rate and the factor occur.** A place of discounting is given to an object as a pair
-of a rate and a factor (`Discount`, Section 8.1).
+**Where the rate and the factor occur.** Discount rates are the metric's (ruling 27). A general
+object takes a discount rule (`DiscountRule`, Section 8.1): for the robot and for each human, at
+each state, a rate and the factor of the model's time unit. The weight of a move is computed
+from the rate and factor at its start state, for the person whose quantity is computed, and the
+duration law of the move. A pair of one rate and its factor (`Discount`) is one entry of such a
+rule; the paper's candidate has two, and its rule gives the robot one and every human the
+other (`DiscountRule.paper`).
 
 - The factor γ is read by the pieces `units` and `cut`. The rate ω itself is read by the pieces
   `clock` and `cut`, and by `length`. In a model whose laws are made of `units` only, as in the
   first domain, the rate does not occur.
-- The capability of equation (1) takes the pair of the human's place, (ω_h, γ_h); so do the
-  objects GAC, IP, the count and PP, which are built from it. TP and LP take two pairs: that
-  of equation (1), and their own, (ω_r, γ_r), for the sum of equation (4) (Section 6.6).
+- In the paper's candidate the capability of equation (1) reads the humans' entry, (ω_h, γ_h);
+  so do GAC, IP, the count and PP, which are built from it. TP and LP read in addition the
+  robot's entry, (ω_r, γ_r), for the sum of equation (4) (Section 6.6). Other candidates may
+  read a different entry for each human, or for each state; all objects take the whole rule.
+- Over the real numbers the rule fits a model if every factor is e^(−ωu) for its rate and the
+  model's unit (`DiscountRule.Fits`). Across two models of one modeller a later consistency
+  requirement may ask that the rates at corresponding states agree; per rate, the factors are
+  tied: γ₁^a = γ₂^b whenever a · u₁ = b · u₂ (`FactorsTied`).
 
 **The weight of a cut clock.** It is at most 1 exactly if Λ s (1 − γⁿ) ≤ ω (1 − s), for ω ≥ 0
 (**[proved in scratch]**, the Lean review; with Λ = 1, n = 1, s = 9/10, ω = 1/10, γ = 1/2 the
@@ -1625,20 +1642,27 @@ An evaluation of a metric at a state of one model takes:
 
 1. the model: a world model W and a record H of the same modeller;
 2. the modeller's own policy π (decision 13; π_r in the equations of Section 6.6);
-3. the parameters of the metric: the exponents, and for each place where it discounts a rate
-   and the factor for this model, as one pair (`Discount`, Section 8.1; the rates are ω_h and
-   ω_r for the candidate metrics). Over the real numbers the factor is determined by the rate
-   and the time unit; in a generic field it is supplied, and tied across the models of the
-   modeller (Section 2.7). From a pair d comes the weight of every move, `W.weight d.weight`;
-4. the inputs at the blind spots of the model (Section 7.2);
-5. the humans that are counted: an argument of the metrics that aggregate over humans; by
-   default `H.relevant x` (ruling 12).
+3. the parameters of the metric, among them its discount rule (ruling 27): for the robot and
+   for each human, at each state, a rate per unit of real time and the factor per time unit of
+   the model (`DiscountRule`, Section 8.1). The paper's candidate has two rates, ω_r for the
+   robot and ω_h for all humans alike. The weight of every move follows from the rule, the
+   duration law of the move and the time unit (`DiscountRule.weight`). Over the real numbers
+   the factor is determined by the rate and the time unit; in a generic field it is supplied,
+   and tied across the models of the modeller (Section 2.7);
+4. the numbers at the blind spots of the model, in the form that the candidate metric fixes
+   (rulings 16 and 30; Section 7.2).
+
+Whom a metric counts is no argument: it is the rule of each candidate (ruling 28; Section 6.6).
+Version 2.1 had the list of the humans counted as an argument, with the relevant humans as the
+default; that is withdrawn.
 
 Two things are not arguments common to all evaluations.
 
-- *The belief about the present state.* A metric stays a function of the state. The belief is
-  an input of an evaluation where the state is not known, and what is done with it is the rule
-  of the decision procedure (ruling 23; Section 7.3).
+- *The belief about the present state.* It is a separate item of the modeller's state, one for
+  each model, beside its models (ruling 23). A metric stays a function of the state. What is
+  done when the state is not known is the rule of the decision procedure (Section 7.3). Where
+  this note says that the belief is an "input of an evaluation", that is the note's wording for
+  what a decision procedure passes on, not the wording of a ruling.
 - *The treatment of ambiguity.* It is the rule of each metric or policy, and no common type
   fixes one (ruling 24; Section 7.4).
 
@@ -2001,18 +2025,22 @@ Version 1 listed three such places; items 3 to 5 were missing (the mathematics r
   law b on the states of one of its models, one belief for each model that it holds. It
   changes with what the modeller observes. A robot that is unsure who is a human holds a
   belief over states that differ in `relevant`.
-- **A metric stays a function of the state** (ruling 23). The belief is an input of an
-  evaluation, and what is done when the state is not known is the rule of the decision
-  procedure. No value "at a belief" is defined for all metrics. Version 2 defined one for every
-  metric, by a chance move put in front of the model; that was wider than the ruling, and it
-  is not one construction (see the last item).
-- **For the candidate metrics the value at b is forced.** 2^(−L) is a mean over paths, so
+- **A metric stays a function of the state** (ruling 23). The belief is a separate item of the
+  modeller's state; this note calls it an input of an evaluation where a decision procedure
+  passes it on (the note's wording, Section 7.1). What is done when the state is not known is
+  the rule of the decision procedure. No value "at a belief" is defined for all metrics.
+  Version 2 defined one for every metric, by a chance move put in front of the model; that was
+  wider than the ruling, and it is not one construction (see the last item).
+- **For L of the candidate metric the value at b is forced.** 2^(−L) is a mean over paths, for
+  every ρ, so
 
   ```text
   2^(−L(b)) = E_{s ∼ b} 2^(−L(s))
   ```
 
-  which is equation (4) with the paths started from b. It is not the mean of L.
+  which is equation (4) with the paths started from b, and L(b) = −log₂ E_{s ∼ b} 2^(−L(s)).
+  It is not the mean of L. The same holds for the capability C of equation (1), which is
+  linear in the law of the start state.
 
 ```lean
 def atBelief [Semiring K] [AddCommMonoid V] [Module K V] (b : FinDist K X) (v : X → V) : V :=
@@ -2039,9 +2067,10 @@ def EventGameForm.WithinInfo [Zero K] (G : EventGameForm S X K) (i : S.M) (b : F
 - *What the single-level types need.* A world model has no start state, and an evaluation is a
   function of the state. For a quantity that is linear in the law of the start state (a
   kernel, a capability, 2^(−L)) the value at b is the mean over b, applied outside, and the
-  types need nothing. For a quantity that is not (the sum over goals of C^ζ, and so I_h, P and
-  L themselves) no value at b follows from the values at the states. What is done then is the
-  rule of the decision procedure (ruling 23); what such a rule needs is not designed. The
+  types need nothing; L at b follows from 2^(−L) by the formula above. For a quantity that is
+  not (the sum over goals of C^ζ, and so I_h and P) no value at b follows from the values at
+  the states. What is done then is the rule of the decision procedure (ruling 23); what such a
+  rule needs is not designed. The
   named properties that speak of a start state (no absent-mindedness, perfect recall) take it
   as an argument, as today.
 - *Why a chance move in front is not one construction* (the mathematics review of Version 2, item
@@ -2079,6 +2108,12 @@ def EventGameForm.WithinInfo [Zero K] (G : EventGameForm S X K) (i : S.M) (b : F
 
 ### 8.1 The abstract objects
 
+**How an object takes discounting** (ruling 27). Discount rates are the metric's, never data of
+a world model. A general object takes a discount rule for the model: for the robot (`none`)
+and for each human (`some h`), at each state, a rate per unit of real time and the factor per
+time unit of the model. The weight of a move follows from the rule at the move's start state,
+for the person whose quantity is computed, and from the duration law of the move.
+
 ```lean
 structure Discount (K : Type) where
   rate : K
@@ -2093,49 +2128,69 @@ def Discount.Fits {S : GameSig} {X : Type} (d : Discount ℝ) (W : WorldModel S 
 def Discount.Tied {S₁ S₂ : GameSig} {X₁ X₂ : Type} [Semiring K] (d₁ d₂ : Discount K)
     (W₁ : WorldModel S₁ X₁ K) (W₂ : WorldModel S₂ X₂ K) : Prop :=
   d₁.rate = d₂.rate ∧ W₁.FactorsTied W₂ d₁.factor d₂.factor
+
+structure DiscountRule (S : GameSig) (X K : Type) where
+  rate : Option S.M → X → K
+  factor : Option S.M → X → K
+
+def DiscountRule.weight [Field K] (d : DiscountRule S X K) (G : EventGameForm S X K)
+    (i : Option S.M) : Move S X → K :=
+  fun m => WaitLaw.discount (d.rate i m.src) (d.factor i m.src) (G.hold m)
+
+def DiscountRule.Fits {S : GameSig} {X : Type} (d : DiscountRule S X ℝ) (W : WorldModel S X ℝ) :
+    Prop :=
+  ∀ i x, W.FactorFits (d.rate i x) (d.factor i x)
+
+def DiscountRule.paper (dr dh : Discount K) : DiscountRule S X K where
+  rate := fun i _ => if i.isSome then dh.rate else dr.rate
+  factor := fun i _ => if i.isSome then dh.factor else dr.factor
+
+theorem DiscountRule.paper_weight [Field K] (dr dh : Discount K) (G : EventGameForm S X K)
+    (h : S.M) :
+    (DiscountRule.paper dr dh).weight G (some h) = G.weight dh.weight ∧
+      (DiscountRule.paper dr dh).weight G none = G.weight dr.weight
 ```
 
-**[compiled]** A `Discount` is how a metric discounts at one place of its formula, in one
-model: the rate per unit of real time, and the factor per time unit of the model. `Fits` says
-that the factor is the one that the rate and the model's time unit determine (real numbers).
-`Tied` says of two models of one modeller that the rate is the same and the factors are tied
-(Section 2.7); it is the hypothesis of statements about two models in a generic field.
+**[compiled]**; **[proved in scratch]** (the theorem, by `rfl`).
+
+- A `Discount` is one rate with its factor in one model. `Fits` says that over the real
+  numbers the factor is the one that the rate and the time unit determine; `Tied` says of two
+  models of one modeller that the rate is the same and the factors are tied (Section 2.7).
+- A `DiscountRule` gives a `Discount` for every person and state. `DiscountRule.paper` is the
+  rule of the paper's candidate: one pair for the robot and one for all humans, at every state;
+  with it the weight per move is that of Section 2.6 with the humans' or the robot's pair
+  (`paper_weight`). The pair of two rates is a parameter of this candidate only.
+- That the rates of one metric agree at corresponding states of two models of one modeller is
+  a possible later consistency requirement, not a law (ruling 27).
+
+**The objects.**
 
 ```lean
 structure GACObject (K : Type) where
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → Discount K → Profile S K → S.M → Γ → X → K
+    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K → S.M → Γ → X → K
 structure IPObject (K : Type) where
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → Discount K → Profile S K → S.M → X → K
+    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K → S.M → X → K
 structure CountObject (K : Type) where
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → Discount K → Profile S K → S.M → X → K
+    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K → S.M → X → K
 structure PPObject (K : Type) where
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → Discount K → Profile S K → List S.M → X → K
+    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K → X → K
 structure TPObject (K : Type) where
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → Discount K → Discount K → Profile S K →
-      List S.M → X → List (Move S X) → K
+    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K → X →
+      List (Move S X) → K
 structure LPObject (K : Type) where
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → Discount K → Discount K → Profile S K →
-      Profile S K → List S.M → X → K
+    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K → Profile S K →
+      X → K
 
-structure TPObject (K : Type) where
+structure GACObjectAt (K : Type) (D : GameSig → Type → Type) where
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → Discount K → Discount K → Profile S K →
-      List S.M → X → List (Move S X) → K
-structure LPObject (K : Type) where
-  val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → Discount K → Discount K → Profile S K →
-      Profile S K → List S.M → X → K
-
-structure LPObject (K : Type) where
-  val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → Discount K → Discount K → Profile S K →
-      Profile S K → List S.M → X → K
+    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → D S X → Profile S K → S.M →
+      Γ → X → K
 
 structure SyncGACObject (K : Type) where
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
@@ -2148,46 +2203,44 @@ structure SyncCountObject (K : Type) where
     SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → K
 structure SyncPPObject (K : Type) where
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → K
+    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → St → K
 structure SyncTPObject (K : Type) where
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → List St → K
+    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → St → List St → K
 structure SyncLPObject (K : Type) where
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → K
-
-structure SyncPPObject (K : Type) where
-  val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → K
-structure SyncTPObject (K : Type) where
-  val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → List St → K
-structure SyncLPObject (K : Type) where
-  val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → K
+    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → St → K
 ```
 
-**[compiled]** (all twelve; `IPObject`, `CountObject`, `PPObject` and the other objects of the
-first domain follow the same pattern).
+**[compiled]** (the twelve objects, each printed once, and `GACObjectAt`).
 
 - A general object takes the world model, the record over goal sets with volume, the discount
-  of this model, the modeller's own policy, then what it evaluates. GAC, IP, the count and PP
-  take one discount, that of equation (1). TP and LP take two: that of equation (1) and their
-  own, for the sum of equation (4) (Section 2.7).
+  rule, the modeller's own policy, then what it evaluates. Every object takes the whole rule;
+  which entries it reads is its own (in the paper's candidate GAC, IP, the count and PP read
+  the humans' entry, TP and LP in addition the robot's; Section 2.7).
 - The objects of the first domain take no discount: all models of that domain have the time
   unit 1 (Section 2.11), so the factors are fixed with the object. Their signatures are those
-  of today with the new `SyncModel`, with one difference: the three that aggregate over humans
-  (PP, TP, LP) take in addition the list of the humans that are counted (ruling 12).
-- The objects are objects of models without exits and without inputs (Section 7.2).
+  of today with the new `SyncModel`.
+- *No object takes a list of the humans who are counted.* Whom an object counts is its own rule
+  (ruling 28; Section 6.6). Version 2.1 gave PP, TP and LP a list and used it at every later
+  state; that fixed candidate (C) of Section 6.6, and is withdrawn.
+- The twelve objects are objects of models without exits and without blind spots. An object
+  for models with blind spots takes its data as an argument of a type `D` that the candidate
+  fixes (`GACObjectAt`; ruling 30). The replacement candidate of Section 7.2 has
+  `D S X = StepInputs S X K K`.
 - What a general object evaluates for a goal of a human, as a term: the capability under the
-  record's policies, with the weight of the discount d of equation (1),
-  `H.cap W.toEventGameForm (W.weight d.weight) π h (fun _ _ => 0) g` (**[compiled]**). The
-  rate and the factor both occur in it, through `d.weight`. `LPObject` takes two profiles: the
-  first, π, is the own policy under which the capabilities are evaluated; the second, written
-  π′ here, generates the law of the paths, `H.plain W.toEventGameForm π′`, that is π⁰_H with
-  the own policy π′.
-- The list of humans that PP, TP and LP take is fixed for one evaluation: inside equation (4)
-  it is used at every later state (Section 6.6).
+  record's policies, with the weight that the rule gives for that human:
+
+```lean
+noncomputable example [Field K] {Γ A : Type} (W : WorldModel S X K)
+    (H : HumanModel S (GoalSet Γ A X K) A X K) (d : DiscountRule S X K) (π : Profile S K)
+    (h : S.M) (g : Γ) : X → K :=
+  H.cap W.toEventGameForm (d.weight W.toEventGameForm (some h)) π h (fun _ _ => 0) g
+```
+
+  **[compiled]** `LPObject` takes two profiles: the first, π, is the own policy under which the
+  capabilities are evaluated; the second, written π′ here, generates the law of the paths,
+  `H.plain W.toEventGameForm π′`, that is π⁰_H with the own policy π′.
 - `CountObject` is polymorphic in the labels. Statements about the count on trajectory goals
   take `TrajectoryGoals` as a hypothesis. (In Version 1 the count read `H.cond h [c]`, which
   type-checks only for labels that are lists; the Lean review, item 14. Aim labels remove
@@ -2691,10 +2744,11 @@ beyond the one statement on the count; how a family is stored in a robot's state
   argument (Section 7.2). No marker for exits is added now (Section 11.1, item 6).
 - *Skipped steps.* No form is fixed (ruling 30). The replacement candidate takes a contribution
   and a landing kernel for a step (Section 7.2); the common types carry neither.
-- *One discount rate for each place of discounting.* The factors of two models are e^(−ωu₁)
-  and e^(−ωu₂) (ruling 20); in a generic field they are tied (`Discount.Tied`). So a metric
-  over two models discounts consistently; boundary values are values at a moment and need no
-  conversion.
+- *Discounting across two models.* The rates are the metric's (ruling 27). For one rate the
+  factors of two models are e^(−ωu₁) and e^(−ωu₂) (ruling 20); in a generic field they are tied
+  (`Discount.Tied`). So a metric whose rule gives the same rate at corresponding states of two
+  models discounts consistently across them; that it does is a possible later consistency
+  requirement. Boundary values are values at a moment and need no conversion.
 - *One record for each model.* Nothing presupposes one record per world. Reading: "per
   modeller" (rulings 9 and 25) means a record for each model that the modeller holds. Labels
   of goals and aims do not depend on the states, so two models can use the same labels.
@@ -2879,11 +2933,16 @@ Items 16 to 20 were new in Version 2.1. Item 17 is no longer a decision of the n
    one fixed type, would fix a form, which ruling 30 excludes.
 9. **Fixed times** as whole numbers of the time unit (recommended), or as scalars. With scalars a
    metric could not compute γ to the power of the time in a generic field.
-10. **The time unit and the discount.** The time unit is a field of `WorldModel` (recommended;
-    ruling 20). An object takes a record `Discount` of a rate and a factor for each place where
-    its metric discounts (Section 8.1). Over the real numbers the factor is e^(−ωu)
-    (`FactorFits`). In a generic field no law ties the factor to the unit; for two models the tie
-    is the named hypothesis `Discount.Tied`: γ₁^a = γ₂^b whenever a·u₁ = b·u₂ (Section 2.7).
+10. **Where the time unit and the discount sit.** Each world model says how long its time unit
+    lasts in real time (a field of `WorldModel`; recommended; ruling 20). The discount is the
+    metric's (ruling 27): an object is given, for the model at hand, its metric's rule, which
+    says for each person and state how fast the metric discounts per unit of real time and what
+    that makes per time unit of the model (`DiscountRule`, Section 8.1). With real numbers the
+    second follows from the first, e^(−ωu), and nothing is to choose. With other numbers, such as
+    fractions, it is given beside the rate, and two models are linked by one named condition: if
+    a time units of the one last as long as b time units of the other, the discount over a units
+    of the one equals that over b units of the other (`Discount.Tied`, Section 2.7). The
+    alternative, a rule with rates only, cannot compute e^(−ωu) in a general field of numbers.
 11. **Equality of laws** in `InstantSubmoves` and `IsSync`: literal (recommended; the images of
     `toGame` satisfy it by definition). `SameDiscount` (Section 2.8) is for summaries within one
     time unit; for two models with different units the versions with tied factors are used.
