@@ -18,7 +18,7 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 30 of Section 1 (4 and 5 December 2026) hold
+reviews it before anything is applied. Rulings 12 to 31 of Section 1 (4 and 5 December 2026) hold
 the user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
@@ -437,6 +437,20 @@ Added after the review:
     - Reading, as a general rule ("as always"): wherever the specification fixes how a metric
       behaves, rather than what a model or a goal set contains, this is a candidate or an
       axiom, and is to be marked as one.
+
+31. **What a continuation value may be; how the specification is reviewed** (5 December 2026).
+    The user, to the two proposals: "(a) and (b) as you suggested."
+    - (a) In the truncation axiom (ruling 29) and the refinement axiom (ruling 30), the datum
+      handed across the boundary consists of the metric's own quantities at the boundary
+      states, as they are in the full model. For the paper's candidate: the capabilities
+      C_h^g for every human and goal, and 2^(−L). Without such a restriction both axioms are
+      vacuous (the datum could be the whole finer model, and even one real number per state
+      can encode a pair of numbers). With it, the expected result is that the truncation axiom
+      holds for the paper's candidate exactly when ρ = 1, apart from ρ = 0 and γ_r = 0; this is
+      to be proved.
+    - (b) The user reviews a short summary of the specification (the types, the laws, the
+      named properties, the axioms and the candidates, in mathematical notation, three to four
+      pages), with `notes/model-design.md` as the reference.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
