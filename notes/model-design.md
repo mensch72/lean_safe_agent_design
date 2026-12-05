@@ -3323,7 +3323,7 @@ candidates' (ruling 30); continuation values are the metric's own quantities (ru
 ## 12. What changed since Version 1
 
 Version 1 is commit `d7766eb`. One row for each finding of the three independent reviews and
-for each ruling since. The middle column says what the specification does now, in Version 2.2;
+for each ruling since. The middle column says what the specification does now, in Version 2.3;
 where Version 2 or Version 2.1 did otherwise, Sections 13 and 14 say so. "Open" means that the
 specification does not resolve it.
 
@@ -3556,17 +3556,29 @@ decision asked, or leaves it open; the reason is given.
 Version 2.2 is commit `0e0a208`. One independent check of it and of the summary reported; the
 main session took its findings up as the decisions K1 to K10. No ruling came after Version 2.2.
 "Departed" means, as in Section 14, that Version 2.3 does something other than what the
-decision asked, or leaves it open; the reason is given.
+decision asked, or leaves it open; the reason is given. No decision is departed from.
+
+### 15.1 The check of Version 2.2
 
 | Decision | What Version 2.3 does | Section |
 |---|---|---|
-| K3. `model-families.md` still read the list of humans at the state of evaluation (ruling 12, "third answer"); replace by ruling 28 | the sentence is replaced: which humans are summed at which state is the rule of each candidate, (A), (B) or (C); Section 14.1 says where Version 2.2 left it | 14.1; `model-families.md` 3.4 |
 | K1. Across a boundary, (1) reads B, the value below the target, not C; correct 7.2, 8.7 and the summary; the first domain is unaffected; B is one of the metric's own quantities (ruling 31 (a)) | B is in the continuation datum D; 7.2 says that the formula reads hit + (1 − hit) · B at arrival, that `boundary` is B, gives the counterexample, and says why the first domain needs only C; the theorem of 8.7 claims (1) to (5) on the first domain and the general (1) on every domain with B; the splice check names the case of an entry state in the target, which the check of Version 2.2 covered; the summary with K10 | 7.2, 8.7 |
 | K2. The data at blind spots are per human and goal; make the type of `GACObjectAt` say so, compile, correct the stated case | `GACObjectAt` takes an argument of type S.M → Γ → D S X; the replacement candidate takes `StepInputs` for each human and goal, with the example of two goals at one exit; compiled again with the files that import it | 7.2, 8.1, 11.1 (item 8) |
-| K5. Restore ruling 12: the relevant humans are a field and an argument of the aggregating metrics; the candidates' rules (A), (B), (C) act within it; mark the combination as a reading | PP, TP and LP take an argument of type X → List S.M, by default `relevant`, and their first-domain versions one list; (A), (B) and (C) are stated within the argument; the combination is marked as a reading in 6.6, 8.1, 11.1 and 11.2; compiled; the summary with K10 | 1.2, 6.6, 7.1, 8.1, 8.6, 11.1 (item 14), 11.2 (item 7), 12.2 |
-| K7. Restrict `UncorrelatedAtDraws` as `OthersIgnoreAim` is restricted; compile; restate `PaperSetting` | `HumanModel.UncorrelatedAtDraws` takes the goal family and asks only the joint law and the laws under the aims of goals in the carrier of relevant humans; draws exist only at states that are not terminal; `PaperSetting` restated with it; a record uncorrelated at every tuple is uncorrelated at the draws, proved; compiled | 3.5, 6.3, 8.2 |
+| K3. `model-families.md` still read the list of humans at the state of evaluation (ruling 12, "third answer"); replace by ruling 28 | the sentence is replaced: which humans are summed at which state is the rule of each candidate, (A), (B) or (C); Section 14.1 says where Version 2.2 left it | 14.1; `model-families.md` 3.4 |
 | K4. Ruling 20 (ii) stands: a rate per unit of real time, the same rate rule in all models of one modeller; ruling 27 adds dependence on the human and the state; only the coarse-against-fine reading of a state-dependent rate is a later requirement | said so, with the user's words of ruling 20 (ii), in 2.1, 2.7, 6.6, 7.1, 8.1, 9.3 and 11.2, in the table of 1.2 and in 8.8; `model-families.md` 3.6 likewise; the summary with K10 | 1.2, 2.1, 2.7, 6.6, 7.1, 8.1, 8.8, 9.3, 11.2; `model-families.md` 3.6 |
+| K5. Restore ruling 12: the relevant humans are a field and an argument of the aggregating metrics; the candidates' rules (A), (B), (C) act within it; mark the combination as a reading | PP, TP and LP take an argument of type X → List S.M, by default `relevant`, and their first-domain versions one list; (A), (B) and (C) are stated within the argument; the combination is marked as a reading in 6.6, 8.1, 11.1 and 11.2; compiled; the summary with K10 | 1.2, 6.6, 7.1, 8.1, 8.6, 11.1 (item 14), 11.2 (item 7), 12.2 |
 | K6. The summary's "(1) to (3) and (5) satisfy both axioms" is wrong with π_r from (5); use the check's wording; check the long note | the summary takes the check's wording (with K10); 8.7 now says the same explicitly, with the check's example (π_r(r)(b) = 64/65 against 188/191), and item 2 of the theorem names π_r and what reads it | 8.7 |
+| K7. Restrict `UncorrelatedAtDraws` as `OthersIgnoreAim` is restricted; compile; restate `PaperSetting` | `HumanModel.UncorrelatedAtDraws` takes the goal family and asks only the joint law and the laws under the aims of goals in the carrier of relevant humans; draws exist only at states that are not terminal; `PaperSetting` restated with it; a record uncorrelated at every tuple is uncorrelated at the draws, proved; compiled | 3.5, 6.3, 8.2 |
 | K8. Complete the table of 8.8; cite ruling 20 (ii) in the 2.7 row; reconcile item 7 of 11.1 with 8.8 | rows added for 2.8 (`SameDiscount`), 2.11 and 8.1 (the first-domain objects with their factors fixed), 5.4 (the count kernel with K = 0 where Ψ({x′}) = 0), 8.6 ((C1) without its averaging clause, the other axioms as printed; ruling 22 (i)), 9.2 item 3 (the joined system, hand-overs as instant moves that are no waypoints) and `model-families.md` 3.4; the 2.7 row cites ruling 20 (ii); item 7 of 11.1 calls the boundary values by state and cells passed data of the replacement candidate | 8.8, 11.1 (item 7) |
 | K9. Minor points: question 1 of 11.3; ηρ > 0 for (B); the commit of Version 2.1; what the [checked] claim for ρ = 1 covers; supp K* ⊆ supp P; refinement as uniqueness of the joined system | question 1 asks only whether to accept ρ = 1; the table of 6.6 and question 2 say "for ηρ > 0"; `4abc979` in the header and in Section 14; the script's claim names trees, one human and no choice of the robot, and the check's own run, which covers π_r from (5), is cited; the factor form needs inclusion of the supports (7.2, 11.1); the proof of 8.7 argues by the unique solution of the joined system, well founded by the rank of M | header, 6.6, 7.2, 8.7, 11.1 (item 17), 11.3, 14 |
-| K10. The summary: every text correction of the check; the missing rulings; at most four pages; one plain sentence each for "draw", "waypoint" and B; safe rendering | rewritten with all corrections of the check, rulings 16 (brackets), 20 (ii), 22 (i) and (ii) and 26, and the corrections of K1 and K4 to K7; about 2000 words of prose; `\lbrace 0,1\rbrace`, no `\,`, no asterisk and no underscore after a non-letter in inline maths, display maths in `$$` blocks on lines of their own, without blank lines inside | `model-design-summary.md` |
+| K10. The summary: every text correction of the check; the missing rulings; at most four pages; one plain sentence each for "draw", "waypoint" and B; safe rendering | rewritten with all corrections of the check, rulings 16 (brackets), 20 (ii), 22 (i) and (ii) and 26, and the corrections of K1 and K4 to K7; 1989 words of prose, 2149 counted with the mathematics; `\lbrace 0,1\rbrace`, no `\,`, no asterisk and no underscore after a non-letter in inline maths, display maths in `$$` blocks on lines of their own, without blank lines inside | `model-design-summary.md` |
+
+### 15.2 Other changes
+
+- In the scratch files: `GACObjectAt` takes its data for each human and goal, and PP, TP and LP
+  take the humans whose power counts (`V2Objects`); `HumanModel.UncorrelatedAtDraws` takes the
+  goal family and is restricted, `PaperSetting` is restated, and a record uncorrelated at every
+  tuple is shown uncorrelated at the draws (`V21More`). All seven files compile again in the
+  order of their imports, without `sorry`; every snippet of this note stands in them or in the
+  port, as the header says.
+- The summary (`model-design-summary.md`) is rewritten for Version 2.3 (K10).

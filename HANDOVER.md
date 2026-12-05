@@ -386,3 +386,14 @@ whom a metric counts is part of each candidate (ruling 28). `notes/model-design-
 short summary for reading first, with the mathematics in LaTeX. The scratch files and the new
 scripts `truncation_rho.py` and `splice_flags.py` are in the private folder. Version 2.2 has not
 been checked independently. The batch is not started (ruling 14).
+
+**Addition of 5 December 2026: Version 2.3 of the specification.** `notes/model-design.md` is
+now Version 2.3; it takes up the independent check of Version 2.2 and of the summary (decisions
+K1 to K10 of the main session; Section 15). Across a boundary, equation (1) reads the value
+below the target, B, which is now in the continuation datum (the first domain needs only C); the
+data at blind spots are given for each human and goal; the humans whose power counts are again
+an argument of the aggregating metrics (ruling 12), with the population rules (A), (B), (C)
+acting within it as a reading; the rate rule of a metric is the same in all models of a modeller
+(ruling 20 (ii)); "uncorrelated at the draws" is asked only for the aims of relevant humans; the
+table of Section 8.8 is complete. The summary is rewritten (about 2000 words). Version 2.3 has
+not been checked independently. The batch is not started (ruling 14).
