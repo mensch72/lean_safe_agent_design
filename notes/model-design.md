@@ -1672,7 +1672,7 @@ Four are proposed, as proposals only. **[one route]** for every entry of the tab
 | Proposed axiom | (A) | (B) | (C) |
 |---|---|---|---|
 | *Dummy human*: a human who is alive at no state of the model changes no quantity | fails: it adds a term to the sum in (3) | holds | holds |
-| *No gain from a death*: where the other humans do not react to it, the death of a human does not raise L at the states before it | not examined: depends on the capability of a dead human | fails: the death removes a positive term from the sum in (3), so P rises after it, and with it L before it | not examined, as for (A) |
+| *No gain from a death*: where the other humans do not react to it, the death of a human does not raise L at the states before it | not examined: depends on the capability of a dead human | fails for ηρ > 0: the death removes a positive term from the sum in (3), so P rises after it, y = 2^(−ηP) falls for η > 0, and L before it rises for ρ > 0 (for η < 0 and ρ < 0 likewise); not examined otherwise | not examined, as for (A) |
 | *The unborn do not count*: L(s) does not depend on humans who are not alive at s | fails | fails | holds |
 | *Truncation with the metric's own quantities* (Section 8.7), for ρ = 1 | holds | holds | fails where someone is born or dies between s and the cut: the continuation needs the sum over the humans alive at s, the metric's own quantity at the cut state sums over those alive there |
 
@@ -1954,7 +1954,7 @@ model's own landing law P and a contribution c beside it: K*(x′) = P(x′) · 
 - Ruling 15 lets two descriptions of one part of reality disagree, so the support condition is
   not granted. For metrics that are linear in the numbers at the boundary, the refinement axiom
   of Section 8.7 forces the data of candidate (i); candidate (ii) represents them only where
-  the supports agree.
+  K* charges no state outside the support of the coarse landing law P (supp K* ⊆ supp P).
 
 **Sub-probability, and the landing bound.**
 
@@ -2660,11 +2660,14 @@ paths of 2, 3 and 4 states.
 
 *Proof of 1 and 3.* Call a metric *local* if each quantity at a state s is a function of the
 model's data at s and of the quantities at the states that s can move to. A local metric
-satisfies both axioms. The quantities outside U are computed backwards along the rank; the
-first time the computation needs a state of U it needs the quantities at the entry states T,
-and these are the response applied to the quantities at E, which lie further on and are
-computed already. Two models with the same data outside U and parts with the same response
-give the same values at every step of this computation.
+satisfies both axioms. Let M and M′ agree outside U and have parts with the same response.
+Write the *joined system*: for each state outside U its local equation, and for each entry
+state t in T the response applied to the quantities at E. The quantities of M solve it, since
+inside U the response summarises M's own equations; so do those of M′. Each equation relates a
+state to states of lower rank in M: a local equation by the rank law, and the response at t
+reads only states of E that the play reaches from t, which lie below t. So the joined system is
+well founded by M's rank and has exactly one solution, and the quantities outside U agree.
+Truncation is the case E = ∅, in which the response is a constant.
 
 - (1) is local: C_h^g(s) is 1 in the target, and otherwise γ_h times the mean of C_h^g at the
   next states under π_H(g_h) and π_r(s). In its general form the pair (B_h^g, C_h^g) is local:
@@ -2718,10 +2721,16 @@ in (4) is A_n = Σ_{u < n} γ_r^u, and A_2 < A_3 < A_4 since γ_r > 0.
 **[proved on paper]** (this section) and **[checked]** with a script (`truncation_rho.py`, in
 private storage):
 
-- ρ = 1: on 300 random models of the first domain, with goal-dependent believed laws, a trivial
-  goal and two random goals, and a random cut, the value computed from the truncation and the
+- ρ = 1: on 300 random models of the first domain that are trees, with one human, one action
+  for the robot (so that (5) is not exercised), goal-dependent believed laws, a trivial goal and
+  two random goals, and a random cut, the value computed from the truncation and the
   continuation data equals the value in the full model at all 1441 states before the cut
   (exact arithmetic; ζ = 2, ξ = η = 1, so that y is rational);
+- π_r from (5), by the check of Version 2.2 with its own code: on 150 random models of the
+  first domain whose paths may merge, with 2 humans, 3 goals each, correlated goal-dependent
+  laws, 1 or 2 actions for the robot and random cuts, C, y, V and π_r agree at all 3420 states
+  compared, for ρ = 1, for ρ = 2 with the datum (E S, E S²), and for γ_r = 0 with ρ = 2, −1
+  and 3;
 - the smallest pair: ρ = 2, γ_r = 1, paths of 2, 3 and 4 states after s₁, p = 7/12. Then
   V(s₁) = 9 in both models, and V(s₀) = 16 in M and 47/3 in M′;
 - exact, for ρ = 2, 3, −1, −2 and γ_r = 1, 1/2, 9/10 (paths of 2, 3 and 5 states): V(s₀)
@@ -3151,7 +3160,7 @@ Items 16 to 20 were new in Version 2.1. Item 17 is no longer a decision of the n
     Version 2.1. Recommended: carry the replacement candidate (a pair (c*, K*) for a step,
     Section 7.2) as the machinery of the linear part, because for metrics that are linear in
     the boundary values the refinement axiom forces exactly these data (Section 8.7); keep the
-    factor candidate as its special case where the supports agree; and give the candidate
+    factor candidate as its special case where supp K* ⊆ supp P; and give the candidate
     metric with ρ ≠ 1 its own data, a vector of moments, only once the user decides whether it
     should satisfy the truncation axiom. **[checked]** (scripts `repl_input.py` and
     `splice_flags.py`, Section 7.2).
@@ -3277,21 +3286,23 @@ Not settled, or not honoured as stated:
 
 Three questions, in plain words.
 
-1. **Should a power metric be computable from a model that is cut off?** The truncation axiom
-   (Section 8.7) says: if the description stops at some states, and one is told the metric's own
-   values there as computed in the full model, the values before those states follow. For the
-   paper's candidate this holds exactly when ρ = 1 (apart from the degenerate cases ρ = 0, where
-   L is always 0, and γ_r = 0, where L looks at the present only). *The choice:* ask the axiom,
-   which fixes ρ = 1; or keep ρ ≠ 1, and then every boundary needs more numbers than the metric's
-   own values (for ρ = 2, also the mean of the discounted future sum). Recommended: ask the axiom
-   of the candidates, and keep ρ ≠ 1 as a candidate that is known to fail it.
+1. **Do you accept ρ = 1?** Ruling 29 already asks for the truncation axiom ("should be turned
+   into an axiom"): if the description stops at some states, and one is told the metric's own
+   values there as computed in the full model, the values before those states follow
+   (Section 8.7). For the paper's candidate this holds exactly when ρ = 1 (apart from the
+   degenerate cases ρ = 0, where L is always 0, and γ_r = 0, where L looks at the present
+   only). What is open is whether to accept that consequence. *The choice:* accept ρ = 1 (or
+   ρ = 0, or γ_r = 0) for the candidates that are to satisfy the axiom; or keep ρ ≠ 1 as a
+   candidate that fails it, which then needs at every boundary more numbers than the metric's
+   own values (for ρ = 2, also the mean of the discounted future sum). Recommended: accept
+   ρ = 1, and keep ρ ≠ 1 as a candidate that is known to fail the axiom.
 2. **Which of the proposed axioms on who is counted do you want?** Section 6.6 proposes four: a
    human who is never alive changes nothing; a death never raises long-term power; humans not
    yet born do not count; truncation as in question 1. Candidate (A) counts all humans, alive or
    dead; (B) those alive where the sum is taken; (C) those alive when the robot evaluates. B
-   fails "a death never raises power"; C fails truncation where someone is born or dies; A
-   fails "a human who is never alive changes nothing". No recommendation: this is a value
-   judgement.
+   fails "a death never raises power" when ηρ > 0; C fails truncation where someone is born or
+   dies; A fails "a human who is never alive changes nothing". No recommendation: this is a
+   value judgement.
 3. **To confirm: within one round, a person's information may record the action that this
    person has just chosen**, and only the later draws of the other people's actions in the same
    round, through the joint law, read it; the person's own choice never does, since it is made
@@ -3495,7 +3506,7 @@ changed what it did, Section 14 says so.
 
 ## 14. What changed since Version 2.1
 
-Version 2.1 is commit `94788e2`. One independent check of it, of what changed since Version 2,
+Version 2.1 is commit `4abc979`. One independent check of it, of what changed since Version 2,
 reported; the main session took its findings up as the decisions G1 to G8. Rulings 26 to 31
 came after Version 2.1. "Departed" means that Version 2.2 does something other than what the
 decision asked, or leaves it open; the reason is given.
@@ -3557,3 +3568,4 @@ decision asked, or leaves it open; the reason is given.
 | K4. Ruling 20 (ii) stands: a rate per unit of real time, the same rate rule in all models of one modeller; ruling 27 adds dependence on the human and the state; only the coarse-against-fine reading of a state-dependent rate is a later requirement | said so, with the user's words of ruling 20 (ii), in 2.1, 2.7, 6.6, 7.1, 8.1, 9.3 and 11.2, in the table of 1.2 and in 8.8; `model-families.md` 3.6 likewise; the summary with K10 | 1.2, 2.1, 2.7, 6.6, 7.1, 8.1, 8.8, 9.3, 11.2; `model-families.md` 3.6 |
 | K6. The summary's "(1) to (3) and (5) satisfy both axioms" is wrong with π_r from (5); use the check's wording; check the long note | the summary takes the check's wording (with K10); 8.7 now says the same explicitly, with the check's example (π_r(r)(b) = 64/65 against 188/191), and item 2 of the theorem names π_r and what reads it | 8.7 |
 | K8. Complete the table of 8.8; cite ruling 20 (ii) in the 2.7 row; reconcile item 7 of 11.1 with 8.8 | rows added for 2.8 (`SameDiscount`), 2.11 and 8.1 (the first-domain objects with their factors fixed), 5.4 (the count kernel with K = 0 where Ψ({x′}) = 0), 8.6 ((C1) without its averaging clause, the other axioms as printed; ruling 22 (i)), 9.2 item 3 (the joined system, hand-overs as instant moves that are no waypoints) and `model-families.md` 3.4; the 2.7 row cites ruling 20 (ii); item 7 of 11.1 calls the boundary values by state and cells passed data of the replacement candidate | 8.8, 11.1 (item 7) |
+| K9. Minor points: question 1 of 11.3; ηρ > 0 for (B); the commit of Version 2.1; what the [checked] claim for ρ = 1 covers; supp K* ⊆ supp P; refinement as uniqueness of the joined system | question 1 asks only whether to accept ρ = 1; the table of 6.6 and question 2 say "for ηρ > 0"; `4abc979` in the header and in Section 14; the script's claim names trees, one human and no choice of the robot, and the check's own run, which covers π_r from (5), is cited; the factor form needs inclusion of the supports (7.2, 11.1); the proof of 8.7 argues by the unique solution of the joined system, well founded by the rank of M | header, 6.6, 7.2, 8.7, 11.1 (item 17), 11.3, 14 |
