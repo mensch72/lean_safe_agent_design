@@ -18,7 +18,7 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 29 of Section 1 (4 and 5 December 2026) hold
+reviews it before anything is applied. Rulings 12 to 30 of Section 1 (4 and 5 December 2026) hold
 the user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
@@ -416,6 +416,27 @@ Added after the review:
       if φ is affine, and φ(y) = 1 + y for all y holds only for ρ = 1. With a vector of whole
       moments as the continuation value, every whole number ρ passes, so the axiom's strength
       depends on what it admits.
+
+30. **How a metric uses numbers at a blind spot is not fixed in advance** (5 December 2026).
+    The main session had described Version 2.1's input at a skipped step, a pair (c*, K*) that
+    the formula of a metric uses in place of the coarse model's own landing law and duration,
+    as the form in which such numbers are fed into a metric. The user: "as always, that is not
+    anything we specify upfront but let emerge from axioms. you may at most propose several
+    axioms and candidates."
+    - Ruling 16 says where the numbers at a blind spot come from (a finer model of the same
+      modeller, or the modeller's estimate) and that they are not part of the model. Which
+      numbers a metric needs there, and how it combines them, is not fixed by the framework.
+      It is part of each candidate metric, constrained by axioms; theorems show which forms
+      the axioms force.
+    - The specification may propose axioms (for instance: computing the metric on a coarse
+      model with numbers taken from a finer model of one step gives the same as computing it on
+      the model in which the finer one is spliced in; truncation, ruling 29, is the special
+      case of a cut at the exits) and candidate forms (the replacement (c*, K*); the factor on
+      the coarse landing law; for ρ ≠ 1 a vector of moments), with what each satisfies. The
+      common types fix no form.
+    - Reading, as a general rule ("as always"): wherever the specification fixes how a metric
+      behaves, rather than what a model or a goal set contains, this is a candidate or an
+      axiom, and is to be marked as one.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
@@ -1073,7 +1094,8 @@ holds, subject to the user's review. The differences:
    model's own landing law, since two descriptions may disagree (ruling 15). Version 2 had a
    factor on the coarse landing law instead; the independent check showed that it loses mass
    where the coarse law gives 0 and that it can exceed 1. The factor is the special case in
-   which K* lies inside the coarse landing law.
+   which K* lies inside the coarse landing law. By ruling 30 neither form is fixed by the
+   framework: both are candidates, to be told apart by axioms.
 7. **The paper's policy for a whole profile of goals.** Version 1 said that it "is admitted as
    it stands". This is withdrawn (ruling 22): it is not a datum.
 8. **Section numbers.** References in this note to the batch plan of the specification and to
