@@ -112,7 +112,8 @@ chance, which small events it skips).
 | Which movers are the modeller's own; the relevant humans; for each human a family of goals (meaning, aims, and for goal sets their volume; cells and p₀ of a trajectory goal set); the believed behaviour of the other players: π_H(g_h), one joint policy for each aim of each human, and π⁰_H, one that is not conditioned | the modeller's record of the other players | 5, 6 |
 | The modeller's own policy; the numbers at blind spots, in the form that the candidate metric fixes (rulings 16, 30) | arguments of an evaluation | 7 |
 | The belief about the present state, one for each model | a separate item of the modeller's state, beside its models; what is done with it is the rule of the decision procedure (ruling 23) | 7.3 |
-| Whom a metric counts (all humans, those alive at the state of the sum, those alive at the state of evaluation, or otherwise) | the rule of each candidate metric (ruling 28) | 6.6 |
+| Whose power counts | an argument of the metrics that aggregate over humans, a function of the state, by default the record's relevant humans (ruling 12) | 6.6, 7.1 |
+| Which of those humans are summed at which state (all, those alive at the state of the sum, those alive at the state of evaluation, or otherwise) | the rule of each candidate metric, acting within that argument (ruling 28; the combination is a reading) | 6.6 |
 | How ambiguity is treated (worst case, best case, a bracket, a given resolution, or otherwise) | the rule of each metric or policy; no common type fixes one (ruling 24) | 7.4 |
 | Discount rates per unit of real time: in the paper's candidate ω_r for the robot and ω_h for all humans alike; in other candidates a rate for each human, or for each state (ruling 27); the exponents ζ, ξ, η, ρ; scale constants; in a generic field the factors per time unit of each model | parameters of a metric, never data of a world model | 2.7, 6.6 |
 | β_r; the tie rule | parameters of a decision rule | none |
@@ -122,7 +123,8 @@ Corrections of the sorting of `what-belongs-where.md` (its Section 3): the aimin
 behaviour and belongs to the record (ruling 19); the numbers at blind spots are added as
 arguments of an evaluation, in a form that each candidate fixes (rulings 16 and 30); the belief
 about the present state is a separate item of the modeller's state (ruling 23); the treatment
-of ambiguity is a rule of a metric or policy (ruling 24); whom a metric counts is the rule of
+of ambiguity is a rule of a metric or policy (ruling 24); whose power counts is an argument of
+the aggregating metrics (ruling 12), and which of those humans are summed where is the rule of
 each candidate (ruling 28).
 
 ### 1.3 Behaviour inside a coarse world model (ruling 18)
@@ -1594,7 +1596,7 @@ sets of states, one time unit for each step):
 |---|---|---|
 | (1) goal-attainment capability | π_H(g_h), the field `cond`; the model is closed by `H.aimed` | `GACObject` |
 | (2) individual power | the goals of h | `IPObject` |
-| (3) present aggregate power | whom the candidate counts (see below) | `PPObject` |
+| (3) present aggregate power | the humans whose power counts, an argument (ruling 12), by default the field `relevant`; which of them are summed where is the candidate's rule (see below) | `PPObject` |
 | the sum inside (4), along one trajectory | nothing | `TPObject` |
 | (4) long-term aggregate power | π⁰_H, the field `joint`; the model is closed by `H.plain` | `LPObject` |
 | (5) the robot's policy | π⁰_H | none: a decision rule, with the parameter β_r |
@@ -1617,17 +1619,25 @@ sets of states, one time unit for each step):
   correlation (ruling 12), so the paper's setting is the special case `PaperSetting`
   (Section 6.3): uncorrelated at the draws, and the players other than h do not react to the
   aim of h.
-- **Who is counted is part of each candidate** (ruling 28). The paper does not consider a
-  changing population, so the domain of this candidate is restricted to models with a constant
-  population: the relevant humans are the same at every state (in the first domain, all humans).
-  ℋ in (3) is then that one list, and the question below does not arise.
+- **Whose power counts, and who is summed** (rulings 12 and 28). The humans whose power counts
+  are an argument of the metrics that aggregate over humans, (3) and (4), as a function of the
+  state; this is a normative choice of the evaluation, and its default is the record's field
+  `relevant` (ruling 12). Who is summed at which state is part of each candidate (ruling 28),
+  and acts within that argument. *Reading*, to be confirmed by the user: the two rulings
+  combine in this way, with "alive at s′" in the candidates below read as "named by the
+  argument at s′".
+- The paper does not consider a changing population, so the domain of this candidate is
+  restricted to models with a constant population: the argument names the same humans at every
+  state (in the first domain one list, by default all humans). ℋ in (3) is then that one list,
+  and the question below does not arise.
 - **Candidates for a varying population.** Three are named; none is chosen.
-  - (A) *All humans, alive or not.* The sum in (3) runs over all humans at every state; a human
-    who is dead has a single action, "pass".
+  - (A) *All humans, alive or not.* The sum in (3) runs, at every state, over every human that
+    the argument names at some state of the model; a human who is dead has a single action,
+    "pass".
   - (B) *The humans alive where the sum is taken.* The sum in (3) at a state s′ runs over the
-    humans alive at s′, also inside (4).
+    humans that the argument names at s′, also inside (4).
   - (C) *The humans alive at the state of evaluation.* L(s) is computed from a version of P(s′)
-    that sums over the humans alive at s, not at s′.
+    that sums over the humans that the argument names at s, not at s′.
 
 Version 2.1 fixed the list at the state of evaluation, which is (C), as a choice of the note.
 That choice is withdrawn: which candidate, if any, is to be used is to be governed by axioms.
@@ -1665,11 +1675,14 @@ An evaluation of a metric at a state of one model takes:
    the factor is determined by the rate and the time unit; in a generic field it is supplied,
    and tied across the models of the modeller (Section 2.7);
 4. the numbers at the blind spots of the model, in the form that the candidate metric fixes
-   (rulings 16 and 30; Section 7.2).
+   (rulings 16 and 30; Section 7.2);
+5. for the metrics that aggregate over humans, the humans whose power counts, as a function of
+   the state; by default the record's field `relevant` (ruling 12).
 
-Whom a metric counts is no argument: it is the rule of each candidate (ruling 28; Section 6.6).
-Version 2.1 had the list of the humans counted as an argument, with the relevant humans as the
-default; that is withdrawn.
+Which of the humans of item 5 are summed at which state is the rule of each candidate
+(ruling 28; Section 6.6); it acts within that argument (a reading). Version 2.1 had a list as
+the argument and used it at every later state, which fixed candidate (C); Version 2.2 removed
+the argument, which ruling 12 asks for. Version 2.3 restores it as a function of the state.
 
 Two things are not arguments common to all evaluations.
 
@@ -2022,7 +2035,8 @@ structure PeopleInputs (S : GameSig) (X V : Type) where
 **[compiled]** A placeholder of the replacement candidate: it fixes what the data of the last
 two rows of the table are indexed by, and has no reader until the general form of equation (3)
 is written. `relevant` lists players only, so a human left to chance cannot be in it; its power
-enters here. Who is counted at all is the candidate's rule (ruling 28; Section 6.6).
+enters here. Whose power counts is the argument of item 5 of Section 7.1 (ruling 12); who is
+summed where is the candidate's rule (ruling 28; Section 6.6).
 
 **Brackets, and where the numbers are stored.**
 
@@ -2209,15 +2223,16 @@ structure CountObject (K : Type) where
     HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K → S.M → X → K
 structure PPObject (K : Type) where
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K → X → K
+    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K →
+      (X → List S.M) → X → K
 structure TPObject (K : Type) where
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K → X →
-      List (Move S X) → K
+    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K →
+      (X → List S.M) → X → List (Move S X) → K
 structure LPObject (K : Type) where
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
     HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K → Profile S K →
-      X → K
+      (X → List S.M) → X → K
 
 structure GACObjectAt (K : Type) (D : GameSig → Type → Type) where
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
@@ -2235,13 +2250,13 @@ structure SyncCountObject (K : Type) where
     SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → K
 structure SyncPPObject (K : Type) where
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → St → K
+    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → K
 structure SyncTPObject (K : Type) where
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → St → List St → K
+    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → List St → K
 structure SyncLPObject (K : Type) where
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → St → K
+    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → K
 ```
 
 **[compiled]** (the twelve objects, each printed once, and `GACObjectAt`).
@@ -2253,9 +2268,13 @@ structure SyncLPObject (K : Type) where
 - The objects of the first domain take no discount: all models of that domain have the time
   unit 1 (Section 2.11), so the factors are fixed with the object. Their signatures are those
   of today with the new `SyncModel`.
-- *No object takes a list of the humans who are counted.* Whom an object counts is its own rule
-  (ruling 28; Section 6.6). Version 2.1 gave PP, TP and LP a list and used it at every later
-  state; that fixed candidate (C) of Section 6.6, and is withdrawn.
+- *The aggregating objects take the humans whose power counts* (ruling 12): PP, TP and LP an
+  argument of type X → List S.M, by default the record's field `relevant`; their versions of
+  the first domain, whose population is constant, one list of type List (Fin n). Which of
+  those humans an object sums at which state is the rule of its candidate, (A), (B) or (C) of
+  Section 6.6 (ruling 28; the combination is a reading). Version 2.1 gave PP, TP and LP one
+  list and used it at every later state, which fixed candidate (C); Version 2.2 removed the
+  argument, against ruling 12.
 - The twelve objects are objects of models without exits and without blind spots. An object
   for models with blind spots takes its data as an argument of a type `D` that the candidate
   fixes (`GACObjectAt`; ruling 30), *given for each human and goal*: the data depend on the
@@ -2532,7 +2551,8 @@ of the zipped sequence is the product of the two volumes exactly if p₀ = p₀�
   aims of the goals in the carrier. In the first domain the second part is `OthersIgnoreGoal`
   (Section 8.2). No law relates π_H(g_h) to π⁰_H (ruling 26).
 - **The population.** The paper's candidate is defined on models with a constant population
-  (ruling 28; Section 6.6).
+  (ruling 28; Section 6.6): the humans whose power counts, an argument (ruling 12), are the
+  same at every state.
 - **The embedding theorem** (task 3.1) is a statement about models of the first domain, which
   are given directly with π_H(g_h) and π⁰_H (Section 8.2).
 - Version 1 said that π_ℋ(s, g) "is admitted as it stands". That sentence is withdrawn (the
@@ -2722,7 +2742,8 @@ hypothesis that statements cite), or a ruling.
 | 6.3 | The players other than h ignore the aim of h, or behave as under π⁰_H | named assumptions about the record, not laws (ruling 26) |
 | 6.3, 8.6 | The paper's setting, `PaperSetting` | named property; the domain of the paper's candidate |
 | 6.6 | Equations (1) to (5) | the paper's candidate (ruling 22) |
-| 6.6 | Whom a metric counts: (A), (B), (C) | candidates (ruling 28); four proposed axioms |
+| 6.6, 7.1, 8.1 | The humans whose power counts, an argument of the aggregating metrics with `relevant` as default | ruling 12 |
+| 6.6 | Who is summed at which state: (A), (B), (C) | candidates (ruling 28), acting within the argument of ruling 12 (a reading); four proposed axioms |
 | 7.1, 7.3 | A metric is a function of the state | ruling 23 |
 | 7.3 | The value at a belief of a quantity linear in the start law is the mean over the belief; L(b) from it | a consequence for the paper's candidate; for other quantities the decision procedure's rule |
 | 7.4 | The treatment of ambiguity | each metric's or policy's rule (ruling 24) |
@@ -3047,9 +3068,10 @@ Items 16 to 20 were new in Version 2.1. Item 17 is no longer a decision of the n
     (recommended) or a field of the game form.
 13. **The carrier of a goal family**: a predicate (recommended; a trajectory goal set has
     infinitely many goals) or a list.
-14. **The relevant humans**: a field that is a function of the state (recommended; ruling 12).
-    Whom an aggregating metric counts is the rule of each candidate (ruling 28), which may read
-    the field; no object takes a list (Section 8.1).
+14. **The relevant humans**: a field that is a function of the state, and in addition an
+    argument of the aggregating metrics, of type X → List S.M with the field as default
+    (ruling 12; Section 8.1). Which of them are summed where is the rule of each candidate
+    (ruling 28), within the argument (a reading).
 15. **Names and places.** `HumanModel` is a working name; after ruling 17 the record is of all
     other players, and a name that says so is chosen in the batch. New trial files in
     `Trial/Models/`. `CountObject` is kept as an object of its own. `FinDist.uniformOn` is no
@@ -3134,9 +3156,10 @@ Not settled, or not honoured as stated:
 6. *Families of models*: more than two models, sequence goals across models, updating and storage
    (Section 9.2; `model-families.md`, Section 7).
 7. *Who is alive at a state* has no datum of its own. It shows in the state and in `relevant`. No
-   model of the trial has births. Whom a metric counts is the rule of each candidate (ruling 28);
-   the axioms that would decide between the candidates (A), (B) and (C) are proposals
-   (Section 6.6).
+   model of the trial has births. Whose power counts is an argument of the aggregating metrics
+   (ruling 12); who is summed where is the rule of each candidate (ruling 28), and the reading
+   that the second acts within the first is to be confirmed. The axioms that would decide
+   between the candidates (A), (B) and (C) are proposals (Section 6.6).
 8. *Truncation, refinement and ρ* (Section 8.7). Proved on paper: with the metric's own
    quantities as continuation data, the candidate metric satisfies the truncation axiom exactly
    for ρ ∈ {0, 1}, or for γ_r = 0, on a domain with the richness stated there. For a whole
@@ -3304,7 +3327,7 @@ specification does not resolve it.
 | 11. `CapBelowVolume` over all states forces volumes of at least 1 | stated on a set of states | 5.6 |
 | 12. Six inaccurate counts of declarations | corrected | 2.12, 3.6 |
 | 13. Changes of the code that were not listed | listed | 10.3 |
-| 14. One label type for all humans, and `H.cond h [c]` needs labels that are lists; no Boolean checker; no exit marker; no object reads `relevant` | aim labels; the checker and the marker are stated as prices or choices; whom the aggregating metrics count is the rule of each candidate (ruling 28), which may read `relevant` | 5.1, 5.3, 6.6, 11.1 |
+| 14. One label type for all humans, and `H.cond h [c]` needs labels that are lists; no Boolean checker; no exit marker; no object reads `relevant` | aim labels; the checker and the marker are stated as prices or choices; the aggregating metrics take the humans whose power counts as an argument, by default `relevant` (ruling 12), and who is summed where is the rule of each candidate (ruling 28) | 5.1, 5.3, 6.6, 8.1, 11.1 |
 
 ### 12.4 The rulings since Version 1
 
@@ -3472,3 +3495,4 @@ decision asked, or leaves it open; the reason is given.
 | K3. `model-families.md` still read the list of humans at the state of evaluation (ruling 12, "third answer"); replace by ruling 28 | the sentence is replaced: which humans are summed at which state is the rule of each candidate, (A), (B) or (C); Section 14.1 says where Version 2.2 left it | 14.1; `model-families.md` 3.4 |
 | K1. Across a boundary, (1) reads B, the value below the target, not C; correct 7.2, 8.7 and the summary; the first domain is unaffected; B is one of the metric's own quantities (ruling 31 (a)) | B is in the continuation datum D; 7.2 says that the formula reads hit + (1 − hit) · B at arrival, that `boundary` is B, gives the counterexample, and says why the first domain needs only C; the theorem of 8.7 claims (1) to (5) on the first domain and the general (1) on every domain with B; the splice check names the case of an entry state in the target, which the check of Version 2.2 covered; the summary with K10 | 7.2, 8.7 |
 | K2. The data at blind spots are per human and goal; make the type of `GACObjectAt` say so, compile, correct the stated case | `GACObjectAt` takes an argument of type S.M → Γ → D S X; the replacement candidate takes `StepInputs` for each human and goal, with the example of two goals at one exit; compiled again with the files that import it | 7.2, 8.1, 11.1 (item 8) |
+| K5. Restore ruling 12: the relevant humans are a field and an argument of the aggregating metrics; the candidates' rules (A), (B), (C) act within it; mark the combination as a reading | PP, TP and LP take an argument of type X → List S.M, by default `relevant`, and their first-domain versions one list; (A), (B) and (C) are stated within the argument; the combination is marked as a reading in 6.6, 8.1, 11.1 and 11.2; compiled; the summary with K10 | 1.2, 6.6, 7.1, 8.1, 8.6, 11.1 (item 14), 11.2 (item 7), 12.2 |

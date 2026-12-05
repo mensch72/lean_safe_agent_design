@@ -160,10 +160,12 @@ relevant in M₀ at x*.
   does not change while the play is inside M₁, because the coarse state does not change.
 - A player of M₀ that stands for several people contributes through inputs at blind spots
   (ruling 16), unless its members are in N₁.
-- Which of these humans are summed at which state is the rule of each candidate metric
-  (ruling 28; `model-design.md`, Section 6.6): (A) every human, alive or not; (B) the humans
-  alive at the state where the sum is taken; (C) the humans alive at the state of evaluation,
-  for the whole sum. The paper's candidate is defined only on models with a constant
+- The humans whose power counts are an argument of the metrics that aggregate over humans, by
+  default the relevant humans (ruling 12). Which of them are summed at which state is the rule
+  of each candidate metric, within that argument (ruling 28; `model-design.md`, Section 6.6;
+  the combination is a reading): (A) every human, alive or not; (B) the humans alive at the
+  state where the sum is taken; (C) the humans alive at the state of evaluation, for the whole
+  sum. The paper's candidate is defined only on models with a constant
   population, where the three agree.
 
 What it needs: (v) labels for the movers of each model in one vocabulary, so that no human is
