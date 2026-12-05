@@ -1,13 +1,14 @@
-# Models after the rulings of 3 to 5 December 2026: specification, Version 2.2
+# Models after the rulings of 3 to 5 December 2026: specification, Version 2.3
 
 Status: a specification for the user's review (plan Section 8.7, rule 35: specification before
 code). Nothing in it is applied: no Lean file, no decision text of `plan.md` and no entry of
-`DECISIONS.md` is changed by this note. Version 2.2 replaces Version 2.1 (commit `94788e2`),
-which replaced Version 2 (commit `6410b3d`) and Version 1 (commit `d7766eb`). It follows
-rulings 1 to 31 of `what-belongs-where.md`. It takes up every finding of the three independent
-checks of Version 1 (Section 12), of the two independent checks of Version 2 (Section 13), and
-of the check of Version 2.1 (Section 14). What it does not resolve is listed in Section 11.2.
-Version 2.2 itself has not been checked independently. A short summary for reading first is
+`DECISIONS.md` is changed by this note. Version 2.3 replaces Version 2.2 (commit `0e0a208`),
+which replaced Version 2.1 (commit `4abc979`), Version 2 (commit `6410b3d`) and Version 1
+(commit `d7766eb`). It follows rulings 1 to 31 of `what-belongs-where.md`. It takes up every
+finding of the three independent checks of Version 1 (Section 12), of the two independent
+checks of Version 2 (Section 13), of the check of Version 2.1 (Section 14) and of the check of
+Version 2.2 (Section 15). What it does not resolve is listed in Section 11.2. Version 2.3
+itself has not been checked independently. A short summary for reading first is
 `model-design-summary.md`. The batch that applies the specification is described in Section 10
 and is not started (ruling 14).
 
@@ -3386,7 +3387,7 @@ decision asked, or leaves it open; the reason is given.
 | G3. The landing bound with data: a bound on the steps that end an event and mass at most 1 on the others | `LandsBelow`, replacing `StepsBelow`, with the two examples (not necessary, not sufficient); a sequence goal reads only K*. Departed: "the landing bound implies capability at most volume" with data stays **[one route]** | 7.2 |
 | G4. Well-posedness of two overlapping models | the powers of the hand-over matrix tend to 0; "every cycle loses weight" is withdrawn, with the counterexample | 9.2; `model-families.md` 7.3 |
 | G5. The belief: L(b), the separate item, the wording | L(b) = −log₂ E_{s ∼ b} 2^(−L(s)); L removed from the quantities without a value at b; the belief is a separate item of the modeller's state; "input of an evaluation" is marked as the note's wording; Sections 1.2, 7.1, 7.3, 10, 12 and 13 agree | 1.2, 7.1, 7.3 |
-| G6. The list of humans inside (4): the metric's choice; its source | superseded by ruling 28: no object takes a list, and the candidates (A), (B) and (C) are named. The reading "count only the humans alive now" came from a background remark of the user, not from ruling 12, as Version 2.1 said; the sentence is gone | 6.6, 8.1, 11.1 |
+| G6. The list of humans inside (4): the metric's choice; its source | superseded by ruling 28: no object takes a list, and the candidates (A), (B) and (C) are named. The reading "count only the humans alive now" came from a background remark of the user, not from ruling 12, as Version 2.1 said; the sentence is gone from this note. Version 2.2 left it in `model-families.md` (Section 3.4) and removed the argument of ruling 12; Version 2.3 corrects both (Section 15) | 6.6, 8.1, 11.1 |
 | G7. The merge inequality for ζ < 0 needs C_i > 0 | said, with the example | 5.5 |
 | G8. Consistency of the text and the scratch files | `Inputs` and its readers are gone from the scratch files and the note; declarations without a reader are listed in the header; each object printed once and the stale sentence dropped; the reference to Section 9.2 fixed; the table headers of Section 12 say "now"; "players other than h" says whom it includes; item 10 of Section 11.1 in plain words; the first domain has its weight, with the counting measure as default (ruling 25); the scratch files compiled again in the order of their imports | header, 7.2, 8.1, 8.2, 11.1, 12 |
 
@@ -3416,3 +3417,14 @@ decision asked, or leaves it open; the reason is given.
   `PaperSetting` (`V21More`).
 - New scripts in private storage, folder `v2-scripts/`: `truncation_rho.py` (Section 8.7) and
   `splice_flags.py` (Section 7.2).
+
+## 15. What changed since Version 2.2
+
+Version 2.2 is commit `0e0a208`. One independent check of it and of the summary reported; the
+main session took its findings up as the decisions K1 to K10. No ruling came after Version 2.2.
+"Departed" means, as in Section 14, that Version 2.3 does something other than what the
+decision asked, or leaves it open; the reason is given.
+
+| Decision | What Version 2.3 does | Section |
+|---|---|---|
+| K3. `model-families.md` still read the list of humans at the state of evaluation (ruling 12, "third answer"); replace by ruling 28 | the sentence is replaced: which humans are summed at which state is the rule of each candidate, (A), (B) or (C); Section 14.1 says where Version 2.2 left it | 14.1; `model-families.md` 3.4 |

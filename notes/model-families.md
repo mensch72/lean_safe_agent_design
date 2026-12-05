@@ -1,6 +1,6 @@
 # Families of models of partial scope: what a modeller holds, and what a metric on two models needs
 
-Status: a working note of 4 December 2026, on paper only, revised with Versions 2.1 and 2.2 of
+Status: a working note of 4 December 2026, on paper only, revised with Versions 2.1 to 2.3 of
 `model-design.md`. Nothing in it is applied, and it contains no Lean. It works out rulings 11,
 13 to 16, 24 and 25 of `what-belongs-where.md` far enough to test one claim of
 `model-design.md` (its Section 9): that the single-level types of that specification do not
@@ -160,7 +160,11 @@ relevant in M₀ at x*.
   does not change while the play is inside M₁, because the coarse state does not change.
 - A player of M₀ that stands for several people contributes through inputs at blind spots
   (ruling 16), unless its members are in N₁.
-- The list is read at the state of evaluation and then held fixed (ruling 12, third answer).
+- Which of these humans are summed at which state is the rule of each candidate metric
+  (ruling 28; `model-design.md`, Section 6.6): (A) every human, alive or not; (B) the humans
+  alive at the state where the sum is taken; (C) the humans alive at the state of evaluation,
+  for the whole sum. The paper's candidate is defined only on models with a constant
+  population, where the three agree.
 
 What it needs: (v) labels for the movers of each model in one vocabulary, so that no human is
 counted twice; (vi) inputs for groups.
