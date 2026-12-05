@@ -2649,8 +2649,8 @@ equation (4).
    refinement axiom on models of the first domain, where (1) to (5) are written. Equation (1)
    in its general form (Section 7.2) satisfies both on every domain of models whose play ends,
    with the datum D, which contains B; with C in place of B it fails (Section 7.2).
-2. If γ_r > 0 and ρ ∉ {0, 1}, the truncation axiom fails on every domain that contains the models of the
-   richness condition (R) below: for L, and with it for π_r of (5) and for every quantity that
+2. If γ_r > 0 and ρ ∉ {0, 1}, the truncation axiom fails on every domain that contains the models of
+   the richness condition (R) below: for L, and with it for π_r of (5) and for every quantity that
    reads π_r from (5).
 3. If γ_r = 0, both axioms hold for every ρ, on the same domains as in 1.
 
@@ -2686,13 +2686,13 @@ Truncation is the case E = ∅, in which the response is a constant.
 
 Hence the tuple D is local for ρ ∈ {0, 1} or γ_r = 0, and the metric satisfies both axioms.
 
-**Which equations, separately.** With π_r given, as an argument, (1) to (3) satisfy both axioms
-for every ρ: they do not read L. Equation (4), and with it (5) and every quantity that reads π_r
-from (5), satisfy them exactly when ρ ∈ {0, 1} or γ_r = 0 (on a domain with (R)); for (5) and
-what reads π_r from it, the converse needs in addition β_r ≠ 0 and a model in which the robot
-has a choice (under (R) the robot has one action, and with β_r = 0 the law (5) is uniform for
-every ρ). Example (the check of Version 2.2, finding 6): β_r = 1, ρ = 2, γ_r = 1, ξ = η = 1,
-ζ > 0 (with ζ = 0 the numbers change to 16/17 against 47/50, still different); at a state r the robot
+**Which equations, separately.** With π_r given, as an argument, (1) to (3) satisfy both axioms for
+every ρ: they do not read L. Equation (4), and with it (5) and every quantity that reads π_r from
+(5), satisfy them exactly when ρ ∈ {0, 1} or γ_r = 0 (on a domain with (R)); for (5) and what reads
+π_r from it, the converse needs in addition β_r ≠ 0 and a model in which the robot has a choice
+(under (R) the robot has one action, and with β_r = 0 the law (5) is uniform for every ρ). Example
+(the check of Version 2.2, finding 6): β_r = 1, ρ = 2, γ_r = 1, ξ = η = 1, ζ > 0 (with ζ = 0 the
+numbers change to 16/17 against 47/50, still different); at a state r the robot
 chooses a, which leads to s₀ of M or of M′ below, or b, which leads to a terminal state q; the
 human has the goals "every state" and {q}. In the tail after s₀ the goal {q} has capability 0,
 so V there is as below: V(s₀) = 16 in M and 47/3 in M′. At q both goals are attained, so
@@ -2749,18 +2749,18 @@ paths.
 
 **What the axioms force for the data at blind spots** (ruling 30).
 
-- *Metrics that are linear in the continuation data* (equation (1), and (4) with ρ = 1, for a
-  fixed π_r): the response of a part is an affine map. For (4) it is affine in the data V at
-  the exits for given capability data there; inside the part, y reads capabilities that depend
-  on the B data at the exits, so c* is c* at the given capability data. The conclusion stands,
-  since two models compared by the axiom have the same data at the exits. For a fine model beneath one step it is
+- *Metrics that are linear in the continuation data* (equation (1), and (4) with ρ = 1, for a fixed
+  π_r): the response of a part is an affine map. For (4) it is affine in the data V at the exits for
+  given capability data there; inside the part, y reads capabilities that depend on the B data at
+  the exits, so c* is c* at the given capability data. The conclusion stands, since two models
+  compared by the axiom have the same data at the exits. For a fine model beneath one step it is
   value of the step = c* + Σ_{x′} K*(x′) · (what the metric reads on arrival at x′; for (1)
-  hit + (1 − hit) · B(x′)), with
-  c* the response at the data 0 and K*(x′) its change under unit data at x′. The response
-  determines (c*, K*) and is determined by it. So what the refinement axiom asks of a coarse
-  evaluation at the step is exactly the data of the replacement candidate (Section 7.2).
-  **[proved on paper]**; the identity of route A and route B is **[checked]** (Sections 7.2
-  and 9.2).
+  hit + (1 − hit) · B(x′)), with c* the response at the data 0 and K*(x′) its change under unit
+  data at x′.
+  The response determines (c*, K*) and is determined by it. So what the refinement axiom asks of a
+  coarse evaluation at the step is exactly the data of the replacement candidate (Section 7.2).
+  **[proved on paper]**; the identity of route A and route B is **[checked]** (Sections 7.2 and
+  9.2).
 - *The factor form* represents the response only where K* charges no state outside the support
   of the coarse landing law; the weight K*/P may then exceed 1 (Section 7.2). Where the two
   models disagree on the landing states (ruling 15), a candidate that takes only a factor

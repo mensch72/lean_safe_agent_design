@@ -158,11 +158,11 @@ people into one player, or leaves people to chance, are not part of a model: the
 finer model, or are the robot's estimate, possibly a bracket (a lower and an upper number, used
 where the formula is monotone). Their form is the candidate's *(Section 7.2)*:
 
-- *the replacement*: for a skipped step, what is collected inside it, $c^{\ast}$, and a
-  discounted landing measure $K^{\ast}$ of mass at most 1. For reaching $g$, with
-  $\mathrm{boundary}(x)$ the value below the target given at an exit $x$ and $\mathrm{hit} = 1$ when a waypoint
-  lands in $g$: $C = 1$ in $g$, else $C = B$ with $B$ below. The move into a finer model is no
-  waypoint, and its exit moves carry the coarse step's waypoint flag;
+- *the replacement*: for a skipped step, what is collected inside it, $c^{\ast}$, and a discounted
+  landing measure $K^{\ast}$ of mass at most 1. For reaching $g$, with $\mathrm{boundary}(x)$ the
+  value below the target given at an exit $x$ and $\mathrm{hit} = 1$ when a waypoint lands in $g$:
+  $C = 1$ in $g$, else $C = B$ with $B$ below. The move into a finer model is no waypoint, and its
+  exit moves carry the coarse step's waypoint flag;
 - *the factor*: a weight on the coarse landing law, enough only where the finer model lands
   only where the coarse one lands;
 - *moments*: for $\rho\ne 1$, several numbers per exit.
@@ -175,15 +175,16 @@ $$
 
 ## 8. Axioms
 
-- **Truncation** (asked for by ruling 29; its datum fixed by ruling 31 (a)): cut a model at some states and give it the metric's own
-  quantities there, as in the full model (ruling 31 (a)); the values before the cut must
-  follow. **Refinement** (proposed): values outside a part depend on it only through its
-  *response*, from the values where play leaves it to those where play enters. *(Section 8.7)*
-- **What is handed across.** For (1) beyond the first domain it must include $B$: where the
-  move into a target state $t$ is no waypoint, (1) reads $B(t)$, which $C(t) = 1$ does not
-  report. Reading, to be confirmed: $B$ counts as one of the metric's own quantities (ruling
-  31 (a) names $C$ and $2^{-L}$ for the paper's candidate). In the first domain every move into
-  a round state ends a round, and targets are sets of round states, so $C$ suffices. *(Sections 7.2, 8.7)*
+- **Truncation** (asked for by ruling 29; its datum fixed by ruling 31 (a)): cut a model at some
+  states and give it the metric's own quantities there, as in the full model (ruling 31 (a)); the
+  values before the cut must follow. **Refinement** (proposed): values outside a part depend on it
+  only through its *response*, from the values where play leaves it to those where play enters.
+  *(Section 8.7)*
+- **What is handed across.** For (1) beyond the first domain it must include $B$: where the move
+  into a target state $t$ is no waypoint, (1) reads $B(t)$, which $C(t) = 1$ does not report.
+  Reading, to be confirmed: $B$ counts as one of the metric's own quantities (ruling 31 (a) names
+  $C$ and $2^{-L}$ for the paper's candidate). In the first domain every move into a round state
+  ends a round, and targets are sets of round states, so $C$ suffices. *(Sections 7.2, 8.7)*
 - **Theorem** (proved on paper, checked exactly). On models of the first domain: if
   $\rho\in\lbrace 0,1\rbrace$ or $\gamma_r = 0$, truncation and refinement hold; if
   $\gamma_r > 0$ and $\rho\notin\lbrace 0,1\rbrace$, truncation fails as soon as the domain has
