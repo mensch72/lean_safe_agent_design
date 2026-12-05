@@ -1399,8 +1399,8 @@ well-formedness of the goal sets is a separate clause for records over goal sets
 
 ### 6.3 Named properties
 
-No law relates `cond h a` to `joint`, or the policies of two aims (the conformance review, item
-9). What statements need is named:
+No law relates π_H(g_h) to π⁰_H (ruling 26), nor the policies of two aims. A statement that
+needs such a relation names it as an assumption:
 
 ```lean
 def EventGameForm.eventLaw [Semiring K] (G : EventGameForm S X K) (σ : StatePolicy S X K) :
@@ -1420,19 +1420,23 @@ def EventGameForm.othersLaw [DecidableEq S.M] [Semiring K] (G : EventGameForm S 
   (G.eventLaw σ (G.rank x + 1) x).map (othersPart h)
 
 def HumanModel.OthersIgnoreAim [DecidableEq S.M] [Semiring K] (H : HumanModel S F A X K)
-    (G : EventGameForm S X K) (h : S.M) : Prop :=
-  ∀ (π : Profile S K) (a a' : A) (x : X), G.EventStart x →
-    (G.othersLaw h (H.aimed G π h a) x).toFinsupp
-      = (G.othersLaw h (H.aimed G π h a') x).toFinsupp
+    (G : EventGameForm S X K) (fam : F → GoalFamily Γ A M) (h : S.M) : Prop :=
+  ∀ (π : Profile S K) (g g' : Γ), (fam (H.goals h)).carrier g → (fam (H.goals h)).carrier g' →
+    ∀ a ∈ (fam (H.goals h)).aims g, ∀ a' ∈ (fam (H.goals h)).aims g', ∀ x,
+      G.EventStart x → G.isTerminal x = false →
+        (G.othersLaw h (H.aimed G π h a) x).toFinsupp
+          = (G.othersLaw h (H.aimed G π h a') x).toFinsupp
 
 def HumanModel.OthersAsJoint [DecidableEq S.M] [Semiring K] (H : HumanModel S F A X K)
-    (G : EventGameForm S X K) (h : S.M) : Prop :=
-  ∀ (π : Profile S K) (a : A) (x : X), G.EventStart x →
-    (G.othersLaw h (H.aimed G π h a) x).toFinsupp = (G.othersLaw h (H.plain G π) x).toFinsupp
+    (G : EventGameForm S X K) (fam : F → GoalFamily Γ A M) (h : S.M) : Prop :=
+  ∀ (π : Profile S K) (g : Γ), (fam (H.goals h)).carrier g →
+    ∀ a ∈ (fam (H.goals h)).aims g, ∀ x, G.EventStart x → G.isTerminal x = false →
+      (G.othersLaw h (H.aimed G π h a) x).toFinsupp
+        = (G.othersLaw h (H.plain G π) x).toFinsupp
 
 theorem HumanModel.OthersAsJoint.ignoreAim [DecidableEq S.M] [Semiring K]
-    {H : HumanModel S F A X K} {G : EventGameForm S X K} {h : S.M} (hH : H.OthersAsJoint G h) :
-    H.OthersIgnoreAim G h
+    {H : HumanModel S F A X K} {G : EventGameForm S X K} {fam : F → GoalFamily Γ A M} {h : S.M}
+    (hH : H.OthersAsJoint G fam h) : H.OthersIgnoreAim G fam h
 ```
 
 **[proved in scratch]** (the theorem).
@@ -1440,13 +1444,16 @@ theorem HumanModel.OthersAsJoint.ignoreAim [DecidableEq S.M] [Semiring K]
 - *The players other than h do not react to the aim of h* (`OthersIgnoreAim`), and the stronger
   *the players other than h behave as under π⁰_H* (`OthersAsJoint`; it implies the first).
   Ruling 4 expects the first to hold often. The second is what the operation that adds a human
-  needs (Section 8.4). Whether it should be a law is the question of Section 11.3.
+  needs (Section 8.4). Neither is a law (ruling 26); a statement that needs one names it as a
+  hypothesis.
 - **What the two properties compare**: the law of what the players other than h do in one
   event. `eventLaw σ k x` is the law of the list of the moves from x up to the move that ends
   the event; `othersPart h` keeps, of the moves that h does not own, the event type and the
-  action; `othersLaw` is the image. The properties compare these laws at every state where an
-  event starts (`EventStart`), for every own policy π of the modeller: between two aims of h,
-  or between an aim of h and no condition.
+  action; `othersLaw` is the image. The properties compare these laws at every state that is
+  not terminal and where an event starts (`EventStart`), for every own policy π of the
+  modeller, and for the aims of goals in the carrier of the goal family of h: between two such
+  aims, or between one and no condition. Aims of goals that h does not have, and terminal
+  states, where no event starts, are not compared.
 - The number k bounds the length of the list. `othersLaw` takes k = rank x + 1, which is enough
   where the rank falls with every move. That it is enough is not proved here.
 - **Why not sub-move by sub-move.** Version 2 compared, at every tuple of information states,
@@ -1485,6 +1492,29 @@ def HumanModel.TrajectoryGoals [DivisionRing K] [LT K]
 
 **[compiled]** *Uncorrelated*; *unweighted* (every goal of every relevant human has the volume
 1; the first domain); and *trajectory goals with one yardstick* (Sections 4.2 and 5.2).
+
+**The paper's setting, as a property of a record.**
+
+```lean
+def HumanModel.UncorrelatedAtDraws [Semiring K] (H : HumanModel S F A X K)
+    (G : EventGameForm S X K) : Prop :=
+  H.joint.UncorrelatedAtDraws G H.believed ∧ ∀ h a, (H.cond h a).UncorrelatedAtDraws G H.believed
+
+def HumanModel.PaperSetting [DecidableEq S.M] [Semiring K] (H : HumanModel S F A X K)
+    (G : EventGameForm S X K) (fam : F → GoalFamily Γ A M) : Prop :=
+  H.UncorrelatedAtDraws G ∧ ∀ x, ∀ h ∈ H.relevant x, H.OthersIgnoreAim G fam h
+```
+
+**[compiled]** (file `V21More`). The paper's equation (1) reads a product: the policy of h for
+its goal, and one policy of the others that does not depend on that goal. Inside the framework
+this is two properties together: the believed behaviour is uncorrelated at the draws
+(Section 3.5), and for every human that is relevant at some state the players other than h do
+not react to the aim of h. The second alone is not enough. Example: one goal of h is "both
+humans choose alike"; under its aim the believed joint law gives (L, L) and (R, R) the
+probability 1/2 each, under another aim (L, R) and (R, L). The other human chooses L half of the
+time under both aims, so `OthersIgnoreAim` holds. The capability of the goal is 1 with the
+believed joint law and 1/2 with the product of the marginals, which is what the paper's formula
+computes. **[one route]**
 
 ### 6.4 The capability of a goal, read from the record
 
@@ -1532,7 +1562,7 @@ sets of states, one time unit for each step):
 |---|---|---|
 | (1) goal-attainment capability | π_H(g_h), the field `cond`; the model is closed by `H.aimed` | `GACObject` |
 | (2) individual power | the goals of h | `IPObject` |
-| (3) present aggregate power | the relevant humans at s | `PPObject` |
+| (3) present aggregate power | whom the candidate counts (see below) | `PPObject` |
 | the sum inside (4), along one trajectory | nothing | `TPObject` |
 | (4) long-term aggregate power | π⁰_H, the field `joint`; the model is closed by `H.plain` | `LPObject` |
 | (5) the robot's policy | π⁰_H | none: a decision rule, with the parameter β_r |
@@ -1540,27 +1570,48 @@ sets of states, one time unit for each step):
 - These equations are what the abstract objects are to be instantiated by later (part (e) of
   task 2.1 and Stage 3). Nothing is instantiated here.
 - γ_h, γ_r, ζ, ξ, η and ρ are parameters of the metrics, and β_r of the decision rule. None is
-  a datum of a model (ruling 2). γ_h and γ_r are the factors of the two places of discounting:
-  in a model with the time unit u they are e^(−ω_h u) and e^(−ω_r u), with the rates ω_h and
-  ω_r common to all models of the modeller (a reading of ruling 20, Section 2.1). In the
-  paper's setting u = 1.
-- In the paper's equation (1) the policy of the players other than h does not depend on g_h.
-  The framework allows that dependence (ruling 4). The paper's setting is the special case in
-  which they do not react to the goal of h (`OthersIgnoreAim`, Section 6.3).
-- ℋ in (3) is the list of the humans that are counted. The objects that aggregate over humans
-  take it as an argument; by default it is the list of the relevant humans at the state of
-  evaluation (ruling 12). In the first domain these are all humans at every state.
-- **ℋ inside (4).** At a later state s_{t′} the list can be read in two ways: afresh, as the
-  relevant humans at s_{t′}; or fixed at s_t and used at every later state. Outside the first
-  domain the two differ. `TPObject` and `LPObject` take one list and use it at every later
-  state: the list is fixed at the state of evaluation. This follows the reading recorded with
-  ruling 12 (a metric may count, at every future state, only the humans alive now). It is a
-  choice of this note (Section 11.1, item 18); a metric that reads the list afresh is another
-  object.
+  a datum of a model (ruling 2).
+- **Discounting is the metric's** (ruling 27). Discount rates are no datum of any world model;
+  they enter only in metrics. This candidate has two rates: ω_r for the robot, in (4), and ω_h
+  for all humans alike, in (1). Other candidates may give each human its own rate, or a rate
+  that depends on the state; this stays open. In a model with the time unit u the factors are
+  γ_h = e^(−ω_h u) and γ_r = e^(−ω_r u) (ruling 20); in the paper's setting u = 1. The general
+  objects take discounting as a rule that gives a rate for each human, or for the robot, at each
+  state; the weight of a move is computed from that rate, the duration law of the move and the
+  time unit of the model (`DiscountRule`, Sections 2.7 and 8.1). The pair of two rates is the
+  parameter of this candidate only (`DiscountRule.paper`).
+- In the paper's equation (1) the policy of the players other than h does not depend on g_h,
+  and the behaviour is a product. The framework allows both dependence (ruling 4) and
+  correlation (ruling 12), so the paper's setting is the special case `PaperSetting`
+  (Section 6.3): uncorrelated at the draws, and the players other than h do not react to the
+  aim of h.
+- **Who is counted is part of each candidate** (ruling 28). The paper does not consider a
+  changing population, so the domain of this candidate is restricted to models with a constant
+  population: the relevant humans are the same at every state (in the first domain, all humans).
+  ℋ in (3) is then that one list, and the question below does not arise.
+- **Candidates for a varying population.** Three are named; none is chosen.
+  - (A) *All humans, alive or not.* The sum in (3) runs over all humans at every state; a human
+    who is dead has a single action, "pass".
+  - (B) *The humans alive where the sum is taken.* The sum in (3) at a state s′ runs over the
+    humans alive at s′, also inside (4).
+  - (C) *The humans alive at the state of evaluation.* L(s) is computed from a version of P(s′)
+    that sums over the humans alive at s, not at s′.
+
+Version 2.1 fixed the list at the state of evaluation, which is (C), as a choice of the note.
+That choice is withdrawn: which candidate, if any, is to be used is to be governed by axioms.
+Four are proposed, as proposals only. **[one route]** for every entry of the table.
+
+| Proposed axiom | (A) | (B) | (C) |
+|---|---|---|---|
+| *Dummy human*: a human who is alive at no state of the model changes no quantity | fails: it adds a term to the sum in (3) | holds | holds |
+| *No gain from a death*: where the other humans do not react to it, the death of a human does not raise L at the states before it | not examined: depends on the capability of a dead human | fails: the death removes a positive term from the sum in (3), so P rises after it, and with it L before it | not examined, as for (A) |
+| *The unborn do not count*: L(s) does not depend on humans who are not alive at s | fails | fails | holds |
+| *Truncation with the metric's own quantities* (Section 8.7), for ρ = 1 | holds | holds | fails where someone is born or dies between s and the cut: the continuation needs the sum over the humans alive at s, the metric's own quantity at the cut state sums over those alive there |
+
 - Beyond the first domain, this note gives the general form of (1) only: a weight for each move
   in place of γ_h for each step (Section 2.6), a sequence goal leg by leg (Section 6.4), and
-  the inputs at blind spots (Section 7.2). The sum of (2) becomes the integral over the goal
-  set with its volumes (Section 5.4).
+  the numbers at blind spots in the replacement candidate (Section 7.2). The sum of (2) becomes
+  the integral over the goal set with its volumes (Section 5.4).
 - **The general forms of (3) to (5) are not written here** (Section 11.2). In particular it is
   not decided how the sum of (4) reads the durations of the steps: the discounted length of a
   wait (`WaitLaw.length`, Section 2.7) is the candidate, and nothing reads it yet. The count of
@@ -2150,6 +2201,9 @@ structure SyncModel (n : ℕ) (St Ar Ah Γ K : Type) extends SyncForm n St Ar Ah
   target : Γ → St → Bool
   cond : Fin n → Γ → St → FinDist K (List Ah)
   joint : St → FinDist K (List Ah)
+  weight : FinDist K St
+
+def countingWeight [One K] (states : List St) : FinDist K St := ⟨states.map fun s => (s, 1)⟩
 
 def IsJoint [Semiring K] [PartialOrder K] (F : SyncForm n St Ar Ah K)
     (σ : St → FinDist K (List Ah)) : Prop :=
@@ -2166,7 +2220,10 @@ joint law; this note writes ν.) A model of the first domain is given directly w
 kinds of believed behaviour (rulings 4 and 22): `cond h g`, which is π_H(g_h), the joint law of
 the humans' joint action while h has the goal g; and `joint`, which is π⁰_H. Each is one law of
 the joint action per state (Section 3.1). Goals are state-set goals with the volume 1, so the
-aim of a goal is the goal.
+aim of a goal is the goal. `weight` is the model's weight on its states (ruling 25: every model
+has one, the discrete ones a weight vector); its default is the counting measure on a list of
+the states (`countingWeight`). Whether the weights of two models agree is a possible later
+consistency requirement.
 
 - The laws: the form is well-formed; no goal is listed twice; `joint` and every `cond h g` of a
   listed goal satisfy `IsJoint`; coverage. The product of individual policies on their menus is
@@ -2207,14 +2264,14 @@ def SyncModel.toHumanModel [Field K] [DecidableEq K] (M : SyncModel n St Ar Ah �
     | _ => toInfoPolicy M.toSyncForm M.joint
   joint := toInfoPolicy M.toSyncForm M.joint
 
-def SyncModel.toWorld [Semiring K] (M : SyncModel n St Ar Ah Γ K)
-    (Ψ : FinDist K (SyncState St Ar Ah)) :
+def SyncModel.toWorld [Semiring K] (M : SyncModel n St Ar Ah Γ K) :
     WorldModel (sig2 M.toSyncForm) (SyncState St Ar Ah) K :=
-  { toGame M.toSyncForm with importance := Ψ, unit := 1 }
+  { toGame M.toSyncForm with importance := M.weight.map SyncState.round, unit := 1 }
 
-example [Semiring K] (M : SyncModel n St Ar Ah Γ K) (Ψ : FinDist K (SyncState St Ar Ah)) :
-    (M.toWorld Ψ).unit = 1 ∧ (M.toWorld Ψ).toEventGameForm = toGame M.toSyncForm :=
-  ⟨rfl, rfl⟩
+example [Semiring K] (M : SyncModel n St Ar Ah Γ K) :
+    M.toWorld.unit = 1 ∧ M.toWorld.toEventGameForm = toGame M.toSyncForm ∧
+      M.toWorld.importance = M.weight.map SyncState.round :=
+  ⟨rfl, rfl, rfl⟩
 ```
 
 **[compiled]** A joint law becomes a policy that reads the tuple of the humans' information
@@ -2222,10 +2279,12 @@ states: human k draws from the conditional law of entry k given the recorded sub
 (Section 3.3). The record of a model: the robot is the modeller's own mover; the relevant
 humans are the n humans at every state.
 
-**The map to a world model.** A model of the first domain has no weight on its states and no
-real time. `toWorld` takes Ψ as an argument and sets the time unit to 1 (the example, by
-`rfl`). The pair of `M.toWorld Ψ` and `M.toHumanModel` is the image of M in the general layer.
-The objects of the first domain do not read Ψ: the goals are listed, with the volume 1.
+**The map to a world model.** A model of the first domain has no real time. `toWorld` carries
+its weight to the states at which a round starts (`SyncState.round`) and sets the time unit to
+1 (the example, by `rfl`). Version 2.1 took Ψ as an argument and said that a model of the first
+domain has no weight on its states; that contradicted ruling 25 and is corrected. The pair of
+`M.toWorld` and `M.toHumanModel` is the image of M in the general layer. The objects of the
+first domain do not read the weight: the goals are listed, with the volume 1.
 
 **The laws of the record.** `toHumanModel` satisfies the laws of Section 6.2 as printed, given
 one hypothesis:
@@ -2270,11 +2329,11 @@ def dropHuman (h : Fin n) (d : FinDist K (List Ah)) : FinDist K (List Ah) :=
   d.map fun as => as.eraseIdx h.val
 
 def SyncModel.OthersIgnoreGoal [Semiring K] (M : SyncModel n St Ar Ah Γ K) (h : Fin n) : Prop :=
-  ∀ g ∈ M.goals h, ∀ g' ∈ M.goals h, ∀ s,
+  ∀ g ∈ M.goals h, ∀ g' ∈ M.goals h, ∀ s, M.terminal s = false →
     (dropHuman h (M.cond h g s)).toFinsupp = (dropHuman h (M.cond h g' s)).toFinsupp
 
 def SyncModel.OthersAsJoint [Semiring K] (M : SyncModel n St Ar Ah Γ K) (h : Fin n) : Prop :=
-  ∀ g ∈ M.goals h, ∀ s,
+  ∀ g ∈ M.goals h, ∀ s, M.terminal s = false →
     (dropHuman h (M.cond h g s)).toFinsupp = (dropHuman h (M.joint s)).toFinsupp
 
 theorem SyncModel.OthersAsJoint.ignoreGoal [Semiring K] {M : SyncModel n St Ar Ah Γ K}
@@ -2290,9 +2349,12 @@ example : (dropHuman (0 : Fin 2) bothSame).toFinsupp
 ```
 
 **[proved in scratch]** (the theorem and the example). `dropHuman h d` is the law of the
-actions of the humans other than h. The two properties compare these laws: between two goals
-of h, and between a goal of h and no condition. They are stated on the joint laws themselves,
-so no order of sub-moves occurs in them. The example: the two laws of Section 6.3, (L, L) or
+actions of the humans other than h. The two properties compare these laws at every state that
+is not terminal: between two goals of h, and between a goal of h and no condition. They are
+stated on the joint laws themselves, so no order of sub-moves occurs in them. The first part of
+`PaperSetting` reads, in the first domain: every law `cond h g s` and `joint s` is the product
+of its marginals; the interpretation of a product is uncorrelated at the draws (**[checked]**,
+Section 3.3). The example: the two laws of Section 6.3, (L, L) or
 (R, R) and (L, R) or (R, L), give the other human the same law. That the general properties of
 the interpreted record are equivalent to these is an obligation of the batch (Section 11.2).
 
@@ -2371,10 +2433,15 @@ of the zipped sequence is the product of the two volumes exactly if p₀ = p₀�
   probabilities of trajectories under π_r and π_H(g_h). Every other axiom is formalised as
   printed (part (e) of task 2.1).
 - **The paper's setting inside the framework.** In equation (1) of the paper the policy of the
-  players other than h does not depend on g_h. The framework allows that dependence
-  (ruling 4), so the paper's setting is the special case in which they do not react to the
-  goal of h (`OthersIgnoreAim`, Section 6.3; in the first domain `OthersIgnoreGoal`,
-  Section 8.2).
+  players other than h does not depend on g_h, and the behaviour is a product of the policy of h
+  and that of the others. The framework allows both dependence (ruling 4) and correlation
+  (ruling 12), so the paper's setting is the special case `PaperSetting` (Section 6.3): the
+  believed behaviour is uncorrelated at the draws, and for every relevant human h the players
+  other than h do not react to the aim of h, at every state that is not terminal and for the
+  aims of the goals in the carrier. In the first domain the second part is `OthersIgnoreGoal`
+  (Section 8.2). No law relates π_H(g_h) to π⁰_H (ruling 26).
+- **The population.** The paper's candidate is defined on models with a constant population
+  (ruling 28; Section 6.6).
 - **The embedding theorem** (task 3.1) is a statement about models of the first domain, which
   are given directly with π_H(g_h) and π⁰_H (Section 8.2).
 - Version 1 said that π_ℋ(s, g) "is admitted as it stands". That sentence is withdrawn (the
