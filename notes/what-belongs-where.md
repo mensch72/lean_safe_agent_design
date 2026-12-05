@@ -1083,8 +1083,10 @@ holds, subject to the user's review. The differences:
 
 1. **Arguments of an evaluation that the sorting of Section 3 lacks.** (i) The inputs at a
    model's blind spots (ruling 16). (ii) The robot's belief about the present state. (iii) The
-   rule by which ambiguity is resolved. Item (ii) is settled by ruling 23. For item (iii)
-   ruling 24 holds: the rule is an argument, and none is fixed.
+   rule by which ambiguity is resolved. Item (ii) is settled by ruling 23: the belief is a
+   separate item of the modeller's state, not an argument of an evaluation. For item (iii)
+   ruling 24 holds: no rule is fixed. For item (i) rulings 30 and 31 hold: which numbers a
+   metric takes at a blind spot, and in what form, is fixed by each candidate.
 2. **The time unit is a datum of the world model** (ruling 20): each model states its unit in
    real time. Section 4 does not have it.
 3. **"Who is an AI player" becomes "which movers are the modeller's own"** (ruling 17). The row
@@ -1147,3 +1149,23 @@ Version 2 (conformance and mathematics; Version 2.1 itself has not yet been chec
     state s_t at which L is evaluated. Both are put to the user.
 15. **Names.** Version 2.1 renames `others` to `believed`, `Stage` to `Leg`, `stage` to `aimed`
     and `Inputs.exit` to `boundary`, so that each name has one meaning.
+
+Added with Version 2.2 of the specification (5 December 2026; not yet checked independently):
+
+16. **Item 14 is superseded.** The rates of a metric are flexible per human and per state
+    (ruling 27); who is counted inside equation (4) is each candidate's rule (ruling 28). The
+    row of Section 3 on whose power counts is read so.
+17. **"Players other than h"** includes the robot, chance and the agent that resolves
+    ambiguity, not only the other humans.
+18. **The truncation theorem** (rulings 29 and 31), proved on paper and checked with exact
+    arithmetic in Version 2.2, not yet in Lean: with γ_r > 0, the paper's candidate satisfies
+    truncation and refinement for ρ = 0 and ρ = 1 on every domain whose play ends; for any
+    other ρ truncation fails on every domain that contains a few small models (one human whose
+    only goal contains every state, one action each, one chance move with a probability p
+    strictly between 0 and 1, paths of 2, 3 and 4 states); for γ_r = 0 it holds for every ρ.
+    Smallest pair: ρ = 2, γ_r = 1, p = 7/12; at the cut 2^(−L) is 9 in both models, one step
+    earlier 16 against 47/3. (An earlier example in the conversation, tails "2 for sure"
+    against "0 or 4", cannot occur: the discounted sum beyond a cut contains its own first
+    term, which is positive.) For metrics given by linear recursions, refinement requires
+    exactly the replacement data (c*, K*); the factor on the coarse landing law suffices only
+    where the two models land on the same states.
