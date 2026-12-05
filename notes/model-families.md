@@ -397,9 +397,13 @@ A to B and back.
 - **Otherwise** the hand-overs can form a cycle. The system on the values v at the handed-over
   exits has the form v = d + W v, where W(e, e′) is the weight with which a play goes from
   the hand-over at e to the hand-over at e′. It has exactly one solution exactly if I − W is
-  invertible. This is so if every cycle through hand-overs loses weight (for instance if every
-  row of W has a sum below 1), which discounting gives where a passage through a model takes
-  time.
+  invertible. For W that is not negative, the solution is the sum over passages, Σ_n Wⁿ d,
+  exactly if the powers Wⁿ tend to 0 (the spectral radius of W is below 1). This holds, for
+  instance, if every row of W has a sum below 1, which discounting gives where every passage
+  through a model takes time.
+- *"Every cycle loses weight" is not enough*, read cycle by cycle, as Version 2.1 of this note
+  had it. Two cycles from the hand-over e back to e, each of weight 1/2, each lose weight, but
+  W(e, e) = 1/2 + 1/2 = 1 and I − W is singular.
 - *Example.* One hand-over each way; a passage through A has the weight w_A and through B the
   weight w_B, and A collects 1 on each passage. The determinant is 1 − w_A · w_B. With the
   weights 1 and 1 there is no solution: the play goes round for ever. With 9/10 and 1 the
