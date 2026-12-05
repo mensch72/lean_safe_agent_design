@@ -1564,8 +1564,8 @@ noncomputable def HumanModel.cap [Semiring K] (H : HumanModel S (GoalSet Γ A X 
 ```
 
 **[compiled]** A state-set goal is evaluated under the policy of its one aim, with today's
-`gac`; a sequence goal leg by leg (Assumption T). The form with the inputs at blind spots is
-`capabilityWith` (Section 7.2).
+`gac`; a sequence goal leg by leg (Assumption T). The form of the replacement candidate, with
+numbers at blind spots, is `capabilityRepl` (Section 7.2).
 
 ### 6.5 What leaves the record of today
 
@@ -3369,3 +3369,50 @@ changed what it did, Section 14 says so.
 - The scripts of this version are in private storage, folder `v2-scripts/`: `others_marginal.py`
   (Sections 3.3, 6.3, 8.2), `repl_input.py` (Section 7.2), `overlap.py` and `refine_pair.py`
   (Section 9.2).
+
+## 14. What changed since Version 2.1
+
+Version 2.1 is commit `94788e2`. One independent check of it, of what changed since Version 2,
+reported; the main session took its findings up as the decisions G1 to G8. Rulings 26 to 31
+came after Version 2.1. "Departed" means that Version 2.2 does something other than what the
+decision asked, or leaves it open; the reason is given.
+
+### 14.1 The check of Version 2.1
+
+| Decision | What Version 2.2 does | Section |
+|---|---|---|
+| G1. One reading of the replacement formula, printed once; the splice convention for waypoint flags; tested exactly | the formula with B, the value below the target, printed once, and every other mention refers to it: the pair replaces the coarse landing law and the weight for the duration, and keeps the coarse move's arrival terms; the convention (exit moves carry the coarse draw's flag; what the fine model collects is in c*) with the counterexample; exact test on 1000 random pairs; the defining equation `linValueRepl_eq` proved; with ruling 30 the replacement is a candidate, and the common types carry no shape for it | 7.2, 9.2, 8.8; `model-families.md` 6 |
+| G2. The paper's setting needs "uncorrelated" as well; quantify over aims in the carrier and over states that are not terminal | `PaperSetting` = `UncorrelatedAtDraws` and `OthersIgnoreAim` for every relevant human, with the example "alike" against "unlike"; the "others" properties of both layers quantified so | 6.3, 8.2, 8.6 |
+| G3. The landing bound with data: a bound on the steps that end an event and mass at most 1 on the others | `LandsBelow`, replacing `StepsBelow`, with the two examples (not necessary, not sufficient); a sequence goal reads only K*. Departed: "the landing bound implies capability at most volume" with data stays **[one route]** | 7.2 |
+| G4. Well-posedness of two overlapping models | the powers of the hand-over matrix tend to 0; "every cycle loses weight" is withdrawn, with the counterexample | 9.2; `model-families.md` 7.3 |
+| G5. The belief: L(b), the separate item, the wording | L(b) = −log₂ E_{s ∼ b} 2^(−L(s)); L removed from the quantities without a value at b; the belief is a separate item of the modeller's state; "input of an evaluation" is marked as the note's wording; Sections 1.2, 7.1, 7.3, 10, 12 and 13 agree | 1.2, 7.1, 7.3 |
+| G6. The list of humans inside (4): the metric's choice; its source | superseded by ruling 28: no object takes a list, and the candidates (A), (B) and (C) are named. The reading "count only the humans alive now" came from a background remark of the user, not from ruling 12, as Version 2.1 said; the sentence is gone | 6.6, 8.1, 11.1 |
+| G7. The merge inequality for ζ < 0 needs C_i > 0 | said, with the example | 5.5 |
+| G8. Consistency of the text and the scratch files | `Inputs` and its readers are gone from the scratch files and the note; declarations without a reader are listed in the header; each object printed once and the stale sentence dropped; the reference to Section 9.2 fixed; the table headers of Section 12 say "now"; "players other than h" says whom it includes; item 10 of Section 11.1 in plain words; the first domain has its weight, with the counting measure as default (ruling 25); the scratch files compiled again in the order of their imports | header, 7.2, 8.1, 8.2, 11.1, 12 |
+
+### 14.2 Rulings 26 to 31
+
+| Ruling | Where it is taken up |
+|---|---|
+| 26, no law between π_H(g_h) and π⁰_H; statements name what they assume | Sections 6.3, 8.6, 11.3 |
+| 27, discount rates only in metrics; one rate for the robot and one for all humans in the paper's candidate; flexible per human and state otherwise | Sections 1.2, 2.1, 2.7, 6.6, 7.1, 8.1, 9.3, 11.1 (item 10) |
+| 28, who is counted is part of each candidate; the paper's candidate on a constant population; candidates (A), (B), (C) | Sections 6.6, 7.1, 8.1, 8.6, 11.1 (items 14, 18), 11.3 |
+| 29, a truncation axiom, and whether it forces ρ = 1 | Section 8.7: the axiom, and the theorem that it holds exactly for ρ ∈ {0, 1} or γ_r = 0, proved on paper and checked |
+| 30, the form of numbers at blind spots emerges from axioms; candidates and proposed axioms only | Sections 7.2, 8.1 (`GACObjectAt`), 8.7 (the refinement axiom and what it forces), 8.8, 11.1 (item 17) |
+| 31, continuation values are the metric's own quantities at the boundary in the full model; a short summary for the user | Section 8.7; `model-design-summary.md` |
+
+### 14.3 Other changes
+
+- Section 8.8 lists where the note fixes how a metric behaves, and of what kind each place is.
+- Item 16 of Section 11.1 explains the own sub-move in the information state as bookkeeping
+  (the user's question 3), and names one joint draw per round as the open alternative.
+- Section 11.3 has three new questions; the three of Version 2.1 are answered or explained.
+- The example recorded with ruling 29 (a sum of 2 against sums of 0 and 4) is not realisable by
+  a model, since the sum in (4) contains its first term, which is positive; the smallest pair of
+  models is given in Section 8.7.
+- In the scratch files: the discount rule and the objects without a list, and `GACObjectAt`
+  (`V2Objects`); the weight of a model of the first domain (`V2Sync`); the defining equation of
+  the replacement, its values with no data, `LandsBelow`, `seqCapRepl`, `capabilityRepl` and
+  `PaperSetting` (`V21More`).
+- New scripts in private storage, folder `v2-scripts/`: `truncation_rho.py` (Section 8.7) and
+  `splice_flags.py` (Section 7.2).
