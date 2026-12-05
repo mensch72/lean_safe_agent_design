@@ -2774,18 +2774,22 @@ hypothesis that statements cite), or a ruling.
 | Section | What is fixed | Kind |
 |---|---|---|
 | 2.6 | Durations enter a metric only through a weight for each move, read by a linear recursion | the machinery of the linear candidates; a metric that discounts otherwise (for instance by the time elapsed since an event) is another candidate |
-| 2.7 | The standard weight of a waiting-time law, E e^(−ωD), exponential in real time | choice of the candidates of Section 6.6; other forms of discounting are other candidates |
+| 2.7 | The standard weight of a waiting-time law, E e^(−ωD), exponential in real time | ruling 20 (ii) for the factor e^(−ωu) per time unit, from one rate per real time; the mean over a random duration is the choice of the candidates of Section 6.6; other forms of discounting are other candidates |
 | 2.7, 6.6 | The discounted length of a wait (`WaitLaw.length`) as the way the sum of (4) reads durations | proposed for the general form of (4); not decided |
 | 2.7, 8.1 | Discounting as a rule with a rate for each person and state; two rates in the paper's candidate | ruling 27 for the place of the rates; ruling 20 (ii): one rule for all models of a modeller; the rule itself is each candidate's; how a state-dependent rate at a coarse state relates to the finer states is a later consistency requirement (a reading of ruling 27) |
+| 2.8 | `SameDiscount`: two waiting-time laws count as the same if they have the same weight at every rate and factor | defined through the weight of the candidates of Section 6.6; a candidate that discounts otherwise needs its own equivalence |
+| 2.11, 8.1 | The objects of the first domain take no discount rule: their factors are fixed in the object, with the time unit 1 | design of the types of the first domain, for the paper's candidate |
 | 3.4 | The modeller's own movers follow π, the believed players the record | decision 13 and ruling 17 |
 | 5.3 | A goal is attained at a waypoint only; the capability is 1 inside the target | choice of the paper's candidate, equation (1) |
 | 5.3 | Assumption T: the believed behaviour for a leg does not depend on later targets | named assumption of the modeller's belief (ruling 19) |
 | 5.4 | The integral over a goal set with volumes, μ^(1−ζ) C^ζ, for ζ > 0 | the general form of (2) in the paper's candidate |
+| 5.4 | The count by its kernel, with K = 0 where Ψ({x′}) = 0 | choice of the count (trajectory note); with it the count is the integral over the trajectory goal set at the finest resolution |
 | 5.5 | Volumes add up when goals are merged; the inequality of contributions | named property of two goal sets (ruling 15); the inequality is a fact about the candidate |
 | 5.6 | Capability at most volume; the landing bound | named properties; proposed as an axiom of the volumes |
 | 6.3 | The players other than h ignore the aim of h, or behave as under π⁰_H | named assumptions about the record, not laws (ruling 26) |
 | 6.3, 8.6 | The paper's setting, `PaperSetting` | named property; the domain of the paper's candidate |
 | 6.6 | Equations (1) to (5) | the paper's candidate (ruling 22) |
+| 8.6 | Axiom (C1) without its clause that the others' policy is averaged over all goals; every other axiom of the paper as printed | ruling 22 (i); formalised in part (e) of task 2.1 |
 | 6.6, 7.1, 8.1 | The humans whose power counts, an argument of the aggregating metrics with `relevant` as default | ruling 12 |
 | 6.6 | Who is summed at which state: (A), (B), (C) | candidates (ruling 28), acting within the argument of ruling 12 (a reading); four proposed axioms |
 | 7.1, 7.3 | A metric is a function of the state | ruling 23 |
@@ -2799,6 +2803,8 @@ hypothesis that statements cite), or a ruling.
 | 8.1 | The twelve objects are objects of models without exits or blind spots; `GACObjectAt` takes data of a type the candidate fixes, for each human and goal | design of the types (rulings 12 and 30) |
 | 8.7 | Truncation and refinement | proposed axioms; the theorem on ρ is proved on paper |
 | 9.2 | Which of two values a metric uses where two overlapping models disagree | each metric's rule (ruling 15) |
+| 9.2, item 3 | Over two models that hand over to each other, a linear quantity solves one joined system, with the hand-overs as instant moves that are no waypoints | a convention of the joined system, as the splice convention is of the spliced model; for the linear candidates |
+| `model-families.md` 3.4 | Which humans are summed at which state across two levels | candidates (ruling 28), within the argument of ruling 12 (a reading) |
 | 9.2 | Route A equals route B for linear metrics | a theorem about the replacement candidate (the refinement axiom for linear metrics), **[checked]** |
 
 ## 9. Models of partial scope (rulings 11, 13, 14, 15, 16, 24)
@@ -3087,8 +3093,10 @@ Items 16 to 20 were new in Version 2.1. Item 17 is no longer a decision of the n
    type for each kind.
 6. **A marker for exits**: none now (recommended). A link will mark them (Section 9.1), and
    nothing in Stage 2 would read a marker.
-7. **The boundary values of a sequence goal**: by state and number of cells passed (recommended;
-   Section 7.2 shows that the state alone is not enough).
+7. **The boundary values of a sequence goal**: in the replacement candidate they are given by
+   state and number of cells passed; Section 7.2 shows that the state alone is not enough. They
+   are data of that candidate (ruling 30; Section 8.8), not a choice of the note; what is left
+   to choose is the representation, a function of the state and the count (recommended).
 8. **Numbers at blind spots and the abstract objects**: the twelve objects stay objects of
    models without exits and without blind spots (recommended; ruling 12). A candidate for models
    with blind spots is an object of the form `GACObjectAt K D`, with the type `D` of its data
@@ -3548,3 +3556,4 @@ decision asked, or leaves it open; the reason is given.
 | K7. Restrict `UncorrelatedAtDraws` as `OthersIgnoreAim` is restricted; compile; restate `PaperSetting` | `HumanModel.UncorrelatedAtDraws` takes the goal family and asks only the joint law and the laws under the aims of goals in the carrier of relevant humans; draws exist only at states that are not terminal; `PaperSetting` restated with it; a record uncorrelated at every tuple is uncorrelated at the draws, proved; compiled | 3.5, 6.3, 8.2 |
 | K4. Ruling 20 (ii) stands: a rate per unit of real time, the same rate rule in all models of one modeller; ruling 27 adds dependence on the human and the state; only the coarse-against-fine reading of a state-dependent rate is a later requirement | said so, with the user's words of ruling 20 (ii), in 2.1, 2.7, 6.6, 7.1, 8.1, 9.3 and 11.2, in the table of 1.2 and in 8.8; `model-families.md` 3.6 likewise; the summary with K10 | 1.2, 2.1, 2.7, 6.6, 7.1, 8.1, 8.8, 9.3, 11.2; `model-families.md` 3.6 |
 | K6. The summary's "(1) to (3) and (5) satisfy both axioms" is wrong with π_r from (5); use the check's wording; check the long note | the summary takes the check's wording (with K10); 8.7 now says the same explicitly, with the check's example (π_r(r)(b) = 64/65 against 188/191), and item 2 of the theorem names π_r and what reads it | 8.7 |
+| K8. Complete the table of 8.8; cite ruling 20 (ii) in the 2.7 row; reconcile item 7 of 11.1 with 8.8 | rows added for 2.8 (`SameDiscount`), 2.11 and 8.1 (the first-domain objects with their factors fixed), 5.4 (the count kernel with K = 0 where Ψ({x′}) = 0), 8.6 ((C1) without its averaging clause, the other axioms as printed; ruling 22 (i)), 9.2 item 3 (the joined system, hand-overs as instant moves that are no waypoints) and `model-families.md` 3.4; the 2.7 row cites ruling 20 (ii); item 7 of 11.1 calls the boundary values by state and cells passed data of the replacement candidate | 8.8, 11.1 (item 7) |
