@@ -816,8 +816,10 @@ correlation at one point.
   example the second human does not see the first one's draw; the *joint* policy does, because
   it reads both information states.
 - *What this recording is.* It is bookkeeping of the way a simultaneous selection is written
-  move by move. A player selects once in an event, before its own sub-move is recorded, so the
-  record adds nothing to what a player knows when it selects. The order in which the hidden
+  move by move: perfect recall of the own action within the round. A player selects once in an
+  event, before its own sub-move is recorded, so the record adds nothing to what a player knows
+  when it selects; it is read only by the later factors of the joint law, through the tuple of
+  information states. The order in which the hidden
   sub-moves are written has no meaning; the properties of Section 6.3 are stated so that they
   do not depend on it. That the own sub-move stands in the information state, and not in a
   separate datum, is a choice of this note and not content of a ruling (Section 11.1,
@@ -2964,18 +2966,29 @@ Items 16 to 20 were new in Version 2.1. Item 17 is no longer a decision of the n
     (recommended) or a field of the game form.
 13. **The carrier of a goal family**: a predicate (recommended; a trajectory goal set has
     infinitely many goals) or a list.
-14. **The relevant humans**: a field that is a function of the state, and an argument of the
-    aggregating metrics (recommended; ruling 12).
+14. **The relevant humans**: a field that is a function of the state (recommended; ruling 12).
+    Whom an aggregating metric counts is the rule of each candidate (ruling 28), which may read
+    the field; no object takes a list (Section 8.1).
 15. **Names and places.** `HumanModel` is a working name; after ruling 17 the record is of all
     other players, and a name that says so is chosen in the batch. New trial files in
     `Trial/Models/`. `CountObject` is kept as an object of its own. `FinDist.uniformOn` is no
     longer used; kept as a utility or removed.
-16. **A mover's own sub-move in its information state.** A simultaneous, correlated selection is
-    written move by move, and each mover's information state records what this mover has already
-    selected in the current event (recommended; Section 3.3). This is bookkeeping of the encoding:
-    the recorded action is the mover's own, and no other player reads it. It does widen what
-    "information state" contains in ruling 12, and no ruling says so. The alternatives: a joint
-    law as a datum of its own beside the policies; or products only.
+16. **A mover's own sub-move in its information state** (bookkeeping of the encoding, not a
+    ruling; Section 3.3). A simultaneous, correlated selection of a round is written as
+    successive hidden sub-moves. After a person has selected, its information state records
+    the action selected, for the rest of the round: perfect recall of its own action within the
+    round. The record is written after the selection and is read only by the later factors of
+    the joint law (the law of the next person's action given the earlier ones, which reads the
+    tuple of information states), never by the person's own choice, which is made once, before
+    the record exists. No other person's own information contains it. So no information state
+    contains the outcome of a selection that is made from it.
+    - *Alternative, an open choice:* one joint draw per round in the core: a mover for the group
+      draws the joint action of the round in one move, and no information state records an own
+      action. The core then needs a mover that stands for a group, and what each member could
+      have done alone is no longer visible in the form (Section 3.3, alternative (d)).
+    - Recommended: the record, since the core does not change and the joint policy reads the
+      tuple of information states, as ruling 12 says; the alternative if the user finds the
+      widened information state unacceptable.
 17. **Numbers at blind spots: which candidates to carry.** Ruling 30 makes the form a part of
     each candidate metric, so this is no longer a decision of the note, as it was in
     Version 2.1. Recommended: carry the replacement candidate (a pair (c*, K*) for a step,
@@ -2985,11 +2998,11 @@ Items 16 to 20 were new in Version 2.1. Item 17 is no longer a decision of the n
     metric with ρ ≠ 1 its own data, a vector of moments, only once the user decides whether it
     should satisfy the truncation axiom. **[checked]** (scripts `repl_input.py` and
     `splice_flags.py`, Section 7.2).
-18. **The list of counted humans inside equation (4).** `TPObject` and `LPObject` take one list
-    and use it at every later state: the list is fixed at the state of evaluation (recommended; it
-    is the reading recorded with ruling 12). A metric that reads the relevant humans afresh at
-    each later state is another object, and has no recursion of the kind of Section 11.2, item 8
-    (Section 6.6).
+18. **Whom the candidate metrics count** is no longer a choice of the note (ruling 28;
+    Section 6.6). Version 2.1 fixed the list at the state of evaluation; that is withdrawn.
+    Recommended: state the paper's candidate on models with a constant population only; carry
+    the candidates (A), (B) and (C) for other domains; let the proposed axioms of Section 6.6
+    decide between them.
 19. **"Uncorrelated" for an interpreted product**: asked at the draws of the form
     (`UncorrelatedAtDraws`, recommended; Section 3.5), as legality is. At tuples of information
     states that no draw produces, the interpretation of a product is not the product. The
@@ -3012,9 +3025,9 @@ Readings, to be corrected if wrong:
   datum that two models both have, and not only for those that the ruling names (Section 1.4).
 - *Ruling 17*: whether an agent is a human is read from the state through `relevant`; a robot that
   is unsure holds a belief over states (Section 7.3).
-- *Ruling 20*: "one discount rate" is read as one rate for each place where a metric discounts,
-  ω_h in equation (1) and ω_r in equation (4), each common to all models of a modeller (Section
-  2.1). It is put to the user in Section 11.3.
+- *Rulings 20 and 27*: "one rate for all models" is read per rate: a rate that a metric's rule
+  gives at corresponding states of two models is the same. Ruling 27 makes this a possible
+  later consistency requirement, not a law (Section 2.1).
 - *Rulings 3 and 15*: "volumes add up when goals are merged" is a named property of two goal sets,
   not a law (Section 5.5).
 - *Labels*: two humans may give one label different meanings (Section 5.1).
@@ -3040,12 +3053,16 @@ Not settled, or not honoured as stated:
 6. *Families of models*: more than two models, sequence goals across models, updating and storage
    (Section 9.2; `model-families.md`, Section 7).
 7. *Who is alive at a state* has no datum of its own. It shows in the state and in `relevant`. No
-   model of the trial has births.
-8. *The recursion of LP* relates values for one fixed list of counted humans (Section 11.1, item
-   18). Over two levels the value L of the coarse model at the exits is a sufficient boundary
-   datum only for ρ = 1. For other ρ the datum is the law of the tail sum; for a whole number ρ
-   its moments up to ρ suffice; otherwise no finite datum is known (`model-families.md`, Section
-   3.5). This is for the T and L axioms of part (e).
+   model of the trial has births. Whom a metric counts is the rule of each candidate (ruling 28);
+   the axioms that would decide between the candidates (A), (B) and (C) are proposals
+   (Section 6.6).
+8. *Truncation, refinement and ρ* (Section 8.7). Proved on paper: with the metric's own
+   quantities as continuation data, the candidate metric satisfies the truncation axiom exactly
+   for ρ ∈ {0, 1}, or for γ_r = 0, on a domain with the richness stated there. For a whole
+   number ρ ≥ 2 the moments of the tail sum up to ρ suffice as a datum; otherwise no finite
+   datum is known (**[one route]**; `model-families.md`, Section 3.5). Which form the refinement
+   axiom forces for metrics that are not linear is not examined. This is for the T and L axioms
+   of part (e).
 9. *Assumption A at sub-moves* (question E12) is as open as before.
 10. *Ambiguity*: no rule is fixed and the list of rules is not closed, by ruling 24 (Section 7.4).
     The brackets of Section 7.2 are monotone in an input only for values that are not negative,
@@ -3066,11 +3083,9 @@ Not settled, or not honoured as stated:
     - that the interpreted product is uncorrelated at the draws (Section 3.5; **[checked]**);
     - the lemmas of the port that ask `Legal` (the law of a move and of a step are probabilities,
       the laws of paths, the bridge to Mathlib), restated with `LegalAtDraws` (**[one route]**);
-    - the defining equation of the linear value with replaced steps, and that with no input it is
-      the linear value of Section 2.6 (Section 7.2; **[one route]**; that a replaced step is a
-      sub-probability is **[proved in scratch]**);
-    - the landing bound with inputs, under the hypothesis that the kernels lie below the bound
-      (Section 7.2; **[one route]**);
+    - the landing bound with the data of the replacement candidate, under `LandsBelow`
+      (Section 7.2; **[one route]**); the defining equation of the linear value with replaced
+      steps, and the values with no data, are now **[proved in scratch]**;
     - the map that moves the law of a form of today with several sub-moves to the moves that end
       the event (Section 2.5).
 15. *A limit of the "others" properties*: where a player sees inside an event what h has done, the
@@ -3078,44 +3093,60 @@ Not settled, or not honoured as stated:
 16. *May a believed behaviour for an aim read the time elapsed since the last event?* The aim of
     the trajectory note does. A policy on information states cannot, unless the information state
     records that time, and no model of this note does. Not decided.
-17. *Inputs without a reader*: the inputs for a player that stands for several people and for an
-    absent human (`PeopleInputs`), which wait for the general form of equation (3); and a sequence
-    goal has no slot for a replacement at a skipped step (Section 7.2).
+17. *Data without a reader in the replacement candidate*: the data for a player that stands for
+    several people and for an absent human (`PeopleInputs`), which wait for the general form of
+    equation (3); and a sequence goal reads only the kernel K* of a replaced step, not what is
+    collected inside it (Section 7.2).
 18. *Properties defined in words only*: "the law of an event is fixed by its start" (condition 1
     of Section 2.5), "the race at x is stated coherently" (Section 2.3), "the cells are a
     partition" (Section 5.2).
 19. *`SameDiscountTied`* asks too much for two time units without a common multiple; there the
     real version is the one to use (Section 2.8).
 20. *The belief as a start law*: the value at a belief is the mean over the belief only for
-    quantities that are linear in the law of the start state. For the others no value at a belief
-    follows from the values at the states; what is done then is a rule of the decision procedure
-    (ruling 23), and what such a rule needs is not designed (Section 7.3).
+    quantities that are linear in the law of the start state (and L follows from 2^(−L)). For the
+    others (I_h, P) no value at a belief follows from the values at the states; what is done then
+    is a rule of the decision procedure (ruling 23), and what such a rule needs is not designed
+    (Section 7.3).
+21. *Which axioms the candidate metrics are to satisfy*: truncation and refinement (Section 8.7),
+    the axioms on who is counted (Section 6.6), and the rest of the axioms of part (e), are
+    proposals until the user rules (ruling 30). Section 8.8 lists, for every place where this
+    note fixes how a metric behaves, whether it is a candidate's choice or an axiom.
 
 ### 11.3 Questions that only the user can answer
 
-One question, and two readings to confirm.
+Three questions, in plain words.
 
-1. **When the other players do not react to a person's goal, must they behave as in the robot's
-   picture in which nobody's goal is singled out?** In symbols: must what the players other than h
-   do under π_H(g_h) have the same law as under π⁰_H? It is needed where a human or a goal is
-   added to a model ("the others act as before"), and without it a person's capability is measured
-   against other behaviour than the one that generates the trajectories. *The choice:* a law that
-   every model must satisfy; a named assumption that statements cite; or nothing. Recommended: a
-   named assumption.
-2. **To confirm: one discount rate for each place where a metric discounts.** Equation (1)
-   discounts the human's attainment with γ_h and equation (4) the robot's sum with γ_r. Read:
-   there are two rates per unit of real time, ω_h and ω_r, each the same in all models of a
-   modeller, and in a model with the time unit u the factors are e^(−ω_h u) and e^(−ω_r u). The
-   other reading is a single rate, so that γ_h = γ_r in every model.
-3. **To confirm: a person's information state may contain the action that this person has already
-   selected in the current round.** It is how a correlated simultaneous selection is written move
-   by move (Section 11.1, item 16). Nobody else sees the action.
+1. **Should a power metric be computable from a model that is cut off?** The truncation axiom
+   (Section 8.7) says: if the description stops at some states, and one is told the metric's own
+   values there as computed in the full model, the values before those states follow. For the
+   paper's candidate this holds exactly when ρ = 1 (apart from the degenerate cases ρ = 0, where
+   L is always 0, and γ_r = 0, where L looks at the present only). *The choice:* ask the axiom,
+   which fixes ρ = 1; or keep ρ ≠ 1, and then every boundary needs more numbers than the metric's
+   own values (for ρ = 2, also the mean of the discounted future sum). Recommended: ask the axiom
+   of the candidates, and keep ρ ≠ 1 as a candidate that is known to fail it.
+2. **Which of the proposed axioms on who is counted do you want?** Section 6.6 proposes four: a
+   human who is never alive changes nothing; a death never raises long-term power; humans not
+   yet born do not count; truncation as in question 1. Candidate (A) counts all humans, alive or
+   dead; (B) those alive where the sum is taken; (C) those alive when the robot evaluates. B
+   fails "a death never raises power"; C fails truncation where someone is born or dies; A
+   fails "a human who is never alive changes nothing". No recommendation: this is a value
+   judgement.
+3. **To confirm: within one round, a person's information may record the action that this
+   person has just chosen**, and only the later draws of the other people's actions in the same
+   round, through the joint law, read it; the person's own choice never does, since it is made
+   before the record exists (Section 11.1, item 16). This is how a correlated simultaneous choice
+   is written step by step. The alternative is one joint draw for the whole round by a group
+   mover. Recommended: the record.
 
 Answered since Version 1: the time unit (ruling 20), the aim (ruling 19), utility goals (ruling
 21), behaviour inside a coarse model (ruling 18), other robots (ruling 17), axiom (C1) and the
 paper (ruling 22). Answered since Version 2: where a robot's uncertainty about the present
 situation is kept (rulings 23 and 24), and who sets the yardstick of power (ruling 25: each
-modeller, in each of its models; p₀ is stored with the goal set).
+modeller, in each of its models; p₀ is stored with the goal set). Answered since Version 2.1:
+no law relates π_H(g_h) to π⁰_H (ruling 26); discount rates are the metrics', flexible per human
+and state (ruling 27); who is counted is part of each candidate (ruling 28); a truncation axiom
+is to be stated and examined (ruling 29); the form of numbers at blind spots is the
+candidates' (ruling 30); continuation values are the metric's own quantities (ruling 31).
 
 ## 12. What changed since Version 1
 
