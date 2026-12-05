@@ -1324,9 +1324,10 @@ labels.
    provided every C_i > 0 (μ = (1, 1), C = (1, 2), ζ = −1: 3/2 against 4/3). **[checked]** by
    the mathematics review (6000 random cases, exact) and, for ζ ≤ 0, by the mathematics review of
    Version 2 (item D2), which corrects Version 2: it had "reversed" for all ζ < 1.
-   *A part with capability 0* has no value C_i^ζ for ζ < 0. Read as no contribution, the
-   inequality fails: μ = (1, 1), C = (0, 1), ζ = −1 give 1 for the parts and 4 for the merged
-   goal (the check of Version 2.1). So for ζ < 0 the statement needs C_i > 0 for every part.
+   *A part with capability 0* has no value C_i^ζ for ζ < 0. Read as no contribution, as Lean's
+   convention for a negative power of 0 reads it (Section 5.4), the inequality fails:
+   μ = (1, 1), C = (0, 1), ζ = −1 give 1 for the parts and 4 for the merged goal (the check of
+   Version 2.1). So for ζ < 0 the statement needs C_i > 0 for every part.
 
 ### 5.6 Capability at most volume
 
@@ -2656,6 +2657,43 @@ paths.
 the candidate metrics; if so, the theorem leaves ρ = 1 (or the degenerate ρ = 0, or γ_r = 0).
 If not, the candidate with ρ ≠ 1 needs a datum of moments at every boundary (Section 11.3).
 
+### 8.8 Where this note fixes how a metric behaves
+
+Ruling 30 asks that how a metric behaves emerge from axioms, with candidates and proposed axioms
+only. This table lists every place of the note that fixes something about a metric, and says
+what it is: a choice of a candidate (which another candidate may make differently), a proposed
+axiom (a requirement on all candidates, not yet ruled), a named property or assumption (a
+hypothesis that statements cite), or a ruling.
+
+| Section | What is fixed | Kind |
+|---|---|---|
+| 2.6 | Durations enter a metric only through a weight for each move, read by a linear recursion | the machinery of the linear candidates; a metric that discounts otherwise (for instance by the time elapsed since an event) is another candidate |
+| 2.7 | The standard weight of a waiting-time law, E e^(−ωD), exponential in real time | choice of the candidates of Section 6.6; other forms of discounting are other candidates |
+| 2.7, 6.6 | The discounted length of a wait (`WaitLaw.length`) as the way the sum of (4) reads durations | proposed for the general form of (4); not decided |
+| 2.7, 8.1 | Discounting as a rule with a rate for each person and state; two rates in the paper's candidate | ruling 27 for the place of the rates; the rule itself is each candidate's |
+| 3.4 | The modeller's own movers follow π, the believed players the record | decision 13 and ruling 17 |
+| 5.3 | A goal is attained at a waypoint only; the capability is 1 inside the target | choice of the paper's candidate, equation (1) |
+| 5.3 | Assumption T: the believed behaviour for a leg does not depend on later targets | named assumption of the modeller's belief (ruling 19) |
+| 5.4 | The integral over a goal set with volumes, μ^(1−ζ) C^ζ, for ζ > 0 | the general form of (2) in the paper's candidate |
+| 5.5 | Volumes add up when goals are merged; the inequality of contributions | named property of two goal sets (ruling 15); the inequality is a fact about the candidate |
+| 5.6 | Capability at most volume; the landing bound | named properties; proposed as an axiom of the volumes |
+| 6.3 | The players other than h ignore the aim of h, or behave as under π⁰_H | named assumptions about the record, not laws (ruling 26) |
+| 6.3, 8.6 | The paper's setting, `PaperSetting` | named property; the domain of the paper's candidate |
+| 6.6 | Equations (1) to (5) | the paper's candidate (ruling 22) |
+| 6.6 | Whom a metric counts: (A), (B), (C) | candidates (ruling 28); four proposed axioms |
+| 7.1, 7.3 | A metric is a function of the state | ruling 23 |
+| 7.3 | The value at a belief of a quantity linear in the start law is the mean over the belief; L(b) from it | a consequence for the paper's candidate; for other quantities the decision procedure's rule |
+| 7.4 | The treatment of ambiguity | each metric's or policy's rule (ruling 24) |
+| 7.2 | The form of numbers at blind spots: replacement, factor, moments | candidates (ruling 30) |
+| 7.2 | The splice convention: exit moves carry the waypoint flag of the coarse draw | a convention of the spliced model; with it the replacement candidate satisfies the refinement axiom |
+| 7.2 | Boundary values by state and number of cells passed | data of the replacement candidate |
+| 7.2 | Six statements read a terminal state as the end of the world (boundary values 0) | named hypothesis of those statements |
+| 7.2 | A number known only as a range is a pair of numbers, used where the formula is monotone | choice of the replacement candidate |
+| 8.1 | The twelve objects are objects of models without exits or blind spots; `GACObjectAt` takes data of a type the candidate fixes | design of the types (rulings 12 and 30) |
+| 8.7 | Truncation and refinement | proposed axioms; the theorem on ρ is proved on paper |
+| 9.2 | Which of two values a metric uses where two overlapping models disagree | each metric's rule (ruling 15) |
+| 9.2 | Route A equals route B for linear metrics | a theorem about the replacement candidate (the refinement axiom for linear metrics), **[checked]** |
+
 ## 9. Models of partial scope (rulings 11, 13, 14, 15, 16, 24)
 
 ### 9.1 What a family of models is
@@ -2829,7 +2867,7 @@ named. Step 1 of the batch (Section 10.4) covers both tables.
 | Policies, strategies, closing a model | plan 534–542, 548–555; decision 3 (2334–2336); task 1.3 (3421–3428); `DECISIONS.md` 508; `questions.md` D3 | stay for individual policies. Added: believed joint policies (ruling 12); a model is closed with the own policy and the believed behaviour, and where a metric's rule takes one, with a resolution of ambiguity (ruling 24; Sections 3.4 and 7.4) |
 | The aiming map as an argument of the count; the "stepwise hypothesis" | plan 601–609; `questions.md` B5, D2; `materials.md` 150, 212, 240 | the believed behaviour for an aim label, a field of the record (ruling 19); the hypothesis becomes the named assumption "one target at a time" (Section 5.3) |
 | Who counts; the other players | plan 409–410 with question 9 of plan Section 10 (4826–4827); R4 (4737–4739) | `relevant`, a function of the state, and an argument of the aggregating metrics (ruling 12); own movers, and all others believed (ruling 17) |
-| The robot's uncertainty | design principle 4 (plan 1079–1085); `questions.md` C18 | the belief about the present state is an input of an evaluation, and a metric stays a function of the state (ruling 23; Section 7.3); the rest of the principle stays |
+| The robot's uncertainty | design principle 4 (plan 1079–1085); `questions.md` C18 | the belief about the present state is a separate item of the modeller's state, and a metric stays a function of the state (ruling 23; Section 7.3); the rest of the principle stays |
 | Rates: "discount rate 0", per-rate kernels and transforms, the expected discounted sum of an assistance game | plan 1815–1816, 1908–1915; decision 8 (2453–2455) with tasks 2.14 (3679–3682), 3.9 (3943–3947) and 1.11 (3496–3500); `DECISIONS.md` 525–526; `discrepancies.md` 881 | "rate 0" becomes "the weight 1 on every move"; the finite layer stores laws of durations, no per-rate transforms and no occupation kernels; the discounting of an assistance game sits in the utility goal (ruling 21) |
 | Levels, state maps | plan 801–804; plan Section 5.9; task 6.1; question C22 | models of partial scope with links; the maps are partial (rulings 11, 13, 15); designed at Stage 6 |
 | Invariance under reordering hidden sub-moves | task 4.4 (4025–4038) | stands for profiles; for a believed joint policy a reordering permutes the conditional laws (Section 3.3), so the statement is extended to them or kept for profiles. The two properties of Section 6.3 do not depend on the order |
