@@ -1702,8 +1702,8 @@ that it uses.
   of the data as a parameter.
 - *What a computed number is* (ruling 31). Where the numbers are computed from a fuller model,
   they are the metric's own quantities at the boundary states of that model: for equation (1)
-  the capability of each goal there, for equation (4) the quantities that the truncation axiom
-  asks for (Section 8.7).
+  the value below the target, B, of each goal there (below; the capability C is read off it),
+  for equation (4) the quantities that the truncation axiom asks for (Section 8.7).
 - *Three candidates are on the table.* (i) *The replacement*: a pair (c*, K*) for a step,
   below. (ii) *The factor*: a weight on the coarse landing law and a contribution beside it; it
   is the special case of (i) in which K* charges only states that the coarse landing law
@@ -1713,7 +1713,7 @@ that it uses.
 
 | Blind spot | Data of the replacement candidate | Its reader |
 |---|---|---|
-| Beyond an exit: a terminal state at which the description ends although reality goes on | the value there (`boundary`); for a sequence goal it depends on the number of cells passed | `linValueRepl`, `gacRepl`, `seqCapRepl`. **[checked]** by the mathematics review that the number of cells is needed: at one exit the value is 81/200 with two cells passed and 0 with one |
+| Beyond an exit: a terminal state at which the description ends although reality goes on | the value below the target there, B (`boundary`); for a sequence goal it depends on the number of cells passed | `linValueRepl`, `gacRepl`, `seqCapRepl`. **[checked]** by the mathematics review that the number of cells is needed: at one exit the value is 81/200 with two cells passed and 0 with one |
 | Inside a skipped step: a step beneath which the robot has a finer description or an estimate | a contribution c* and a discounted landing kernel K* (`StepInput`) | `linValueRepl`, `gacRepl`; `seqCapRepl` reads K* only (see "Sequence goals" below) |
 | Inside a player that stands for several people | a value for each such player and state (`PeopleInputs.group`), for instance the members' part of the sum in equation (3) | none yet: the general form of equation (3), which is not written (Section 11.2) |
 | People whom the model leaves to chance: their behaviour is inside chance moves, and they are not players (ruling 18) | their part of the sum in equation (3), for each state (`PeopleInputs.absent`) | none yet: the general form of equation (3) |
@@ -1798,6 +1798,18 @@ mention of the replacement in this note and in `model-families.md` refers to thi
 - *The model's own step* is c* = 0 and K*(x′) = (landing law at x′) · w(x; e, y, a, x′).
 - *A target state reached by a draw that is no waypoint draw* is read with B, the value below
   the target, and not with 1: the goal is attained only at a waypoint (Section 5.3).
+- *At a boundary the formula reads B, not C.* On arrival at x′ it reads hit + (1 − hit) · B(x′).
+  Where x′ lies in the target and the move into it is no waypoint move, that is B(x′), which
+  C(x′) = 1 does not report. So the number handed across a boundary for equation (1) is B
+  (Section 8.7), and `boundary` is B at a terminal state. Example (the check of Version 2.2,
+  finding 1): x → t is a move of weight 1 that is no waypoint move, and t lies in g; t → z is a
+  waypoint move of weight 1/2. In M, z is terminal and not in g; in M′, z lies in g. Then
+  C(t) = 1 in both, but C(x) = B(t) is 0 in M and 1/2 in M′. Cut at t, the model with the number
+  C(t) = 1 there gives C(x) = 1 for both; with B(t) it gives 0 and 1/2. **[proved on paper]**
+  (this computation); the check found it with exact arithmetic.
+- *In the first domain C suffices.* Its targets are sets of round states, and every move into a
+  round state is the chance move that ends the round, a waypoint move. So hit = 1 wherever a
+  move lands in the target, and B is never read there.
 
 **The splice convention.** Where (c*, K*) is computed from a finer model beneath the step
 (Section 9.2, route B), the spliced model is this. Under the action a the play enters the fine
@@ -1816,7 +1828,12 @@ weights and their waypoint flags. A fine move into an exit e lands at the coarse
   equals the splice with this convention in all 1000; with the fine move's own flag at the exits
   the two differ in 418; in 464 pairs K* charges a state to which the coarse landing law gives
   the probability 0. Simplification of the script: the fine model starts outside its own
-  counterpart of the target.
+  counterpart of the target. Where an entry state lies inside it, c* reads B there, not 1, since
+  the entry move is no waypoint move. **[checked]** by the check of Version 2.2 with its own
+  code, which covers that case: the replacement equals the splice with the coarse flag in 1191
+  of 1191 random pairs, among them 698 with K* outside the coarse support and 531 with an entry
+  state in the fine counterpart of the target; reading C at the entry differs in 527 of these,
+  and the splice with the fine flag differs in 322.
 
 **What is proved of it.**
 
@@ -2529,9 +2546,21 @@ proposes two axioms, proves what they say about the candidate metric of Section 
 the data that they force. Nothing here is decided; the axioms are proposals (ruling 30).
 
 **The metric's own quantities.** For the candidate metric of Section 6.6 the quantities at a
-state s are C_h^g(s) for every human h and goal g, I_h(s), P(s), L(s), and the law π_r(s) of
-equation (5). Write D(s) for this tuple; it is the *continuation datum* at s (ruling 31 (a)).
+state s are B_h^g(s) and C_h^g(s) for every human h and goal g, I_h(s), P(s), L(s), and the law
+π_r(s) of equation (5). B_h^g is the value below the target of Section 7.2: what (1) reads at s
+when s is reached by a move that is no waypoint move; C_h^g is 1 in the target and B_h^g
+elsewhere. Write D(s) for this tuple; it is the *continuation datum* at s (ruling 31 (a)).
 Write y(s) = 2^(−ηP(s)) for the term of the sum in (4), and V(s) = 2^(−L(s)).
+
+- *Why B.* Ruling 31 (a) hands across the boundary "the metric's own quantities"; for the
+  paper's candidate it names the capabilities and 2^(−L). B is one of the metric's own
+  quantities: equation (1) in its general form computes it, and C is read off it. It is needed
+  beyond the first domain: where the move into a target state t is no waypoint move, (1) reads
+  B(t), and C(t) = 1 does not determine it (the example of Section 7.2: equal C at the cut,
+  different C before it).
+- *The first domain is unaffected.* Every move into one of its states ends a round and is a
+  waypoint move, so B is never read inside a target, and the datum with C alone, as the ruling
+  names it, suffices there.
 
 **Parts of a model.** Let M be a model whose play ends (the states have a rank that every move
 lowers). A *part* of M is a set U of states with two sets of states at its border: the states T
@@ -2557,10 +2586,12 @@ terminal and given these data.
 arbitrary. Consider L of equation (4).
 
 1. If ρ = 1 or ρ = 0, the candidate metric (1) to (5) satisfies the truncation axiom and the
-   refinement axiom on every domain of models whose play ends.
+   refinement axiom on models of the first domain, where (1) to (5) are written. Equation (1)
+   in its general form (Section 7.2) satisfies both on every domain of models whose play ends,
+   with the datum D, which contains B; with C in place of B it fails (Section 7.2).
 2. If ρ ∉ {0, 1}, the truncation axiom fails on every domain that contains the models of the
    richness condition (R) below.
-3. If γ_r = 0, both axioms hold for every ρ.
+3. If γ_r = 0, both axioms hold for every ρ, on the same domains as in 1.
 
 *(R), the richness used.* The domain contains models of the first domain over the real numbers
 with: one human, whose goal set has one goal, and that goal contains every state; one action
@@ -2577,7 +2608,10 @@ computed already. Two models with the same data outside U and parts with the sam
 give the same values at every step of this computation.
 
 - (1) is local: C_h^g(s) is 1 in the target, and otherwise γ_h times the mean of C_h^g at the
-  next states under π_H(g_h) and π_r(s).
+  next states under π_H(g_h) and π_r(s). In its general form the pair (B_h^g, C_h^g) is local:
+  B(s) is the boundary value at a terminal s, and otherwise the mean of c* and of
+  hit + (1 − hit) · B at the next states, weighted by K*; C(s) is 1 in the target and B(s)
+  elsewhere. C alone is not local there.
 - (2) and (3) read only quantities at s itself.
 - (4) with ρ = 1: V(s) = E Σ_{t′ ≥ t} γ_r^(t′−t) y(s_{t′}). Splitting off the first term gives
   V(s) = y(s) + γ_r E_{s′ ∼ s, π⁰_H, π_r} V(s′) at a state that is not terminal, and
@@ -2633,7 +2667,8 @@ paths.
 
 - *Metrics that are linear in the continuation data* (equation (1), and (4) with ρ = 1, for a
   fixed π_r): the response of a part is an affine map. For a fine model beneath one step it is
-  value of the step = c* + Σ_{x′} K*(x′) · (what the metric reads on arrival at x′), with
+  value of the step = c* + Σ_{x′} K*(x′) · (what the metric reads on arrival at x′; for (1)
+  hit + (1 − hit) · B(x′)), with
   c* the response at the data 0 and K*(x′) its change under unit data at x′. The response
   determines (c*, K*) and is determined by it. So what the refinement axiom asks of a coarse
   evaluation at the step is exactly the data of the replacement candidate (Section 7.2).
@@ -3428,3 +3463,4 @@ decision asked, or leaves it open; the reason is given.
 | Decision | What Version 2.3 does | Section |
 |---|---|---|
 | K3. `model-families.md` still read the list of humans at the state of evaluation (ruling 12, "third answer"); replace by ruling 28 | the sentence is replaced: which humans are summed at which state is the rule of each candidate, (A), (B) or (C); Section 14.1 says where Version 2.2 left it | 14.1; `model-families.md` 3.4 |
+| K1. Across a boundary, (1) reads B, the value below the target, not C; correct 7.2, 8.7 and the summary; the first domain is unaffected; B is one of the metric's own quantities (ruling 31 (a)) | B is in the continuation datum D; 7.2 says that the formula reads hit + (1 − hit) · B at arrival, that `boundary` is B, gives the counterexample, and says why the first domain needs only C; the theorem of 8.7 claims (1) to (5) on the first domain and the general (1) on every domain with B; the splice check names the case of an entry state in the target, which the check of Version 2.2 covered; the summary with K10 | 7.2, 8.7 |
