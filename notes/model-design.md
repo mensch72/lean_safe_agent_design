@@ -704,7 +704,7 @@ the mixture is finite and there are no cycles, by the rank law.
 - A model of the first domain has no real time of its own. Its time unit is 1: this is a clause
   of the map from a model of the domain to a world model (`toWorld`, Section 8.2) and of the
   predicate `IsSync` (Section 8.3). γ is the paper's factor per step. All models of the domain
-  have the same unit, so a metric has one γ there for each place of discounting, and the tie of
+  have the same unit, so for each rate of a metric's rule there is one γ, and the tie of
   Section 2.7 holds with a = b.
 - Products exist for models with equal horizons only (ruling 5). The product has a move only
   where both components have one at the same stage, and the two laws agree there (`units 1` or
