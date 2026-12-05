@@ -1699,7 +1699,7 @@ that it uses.
 - *The common types carry no shape for them.* The record, `WorldModel` and `Link` have no field
   for numbers at blind spots. A candidate object for models with blind spots takes its data as
   an argument whose type the candidate fixes: `GACObjectAt K D` of Section 8.1 has the type `D`
-  of the data as a parameter.
+  of the data as a parameter, and takes the data for each human and goal.
 - *What a computed number is* (ruling 31). Where the numbers are computed from a fuller model,
   they are the metric's own quantities at the boundary states of that model: for equation (1)
   the value below the target, B, of each goal there (below; the capability C is read off it),
@@ -1713,8 +1713,8 @@ that it uses.
 
 | Blind spot | Data of the replacement candidate | Its reader |
 |---|---|---|
-| Beyond an exit: a terminal state at which the description ends although reality goes on | the value below the target there, B (`boundary`); for a sequence goal it depends on the number of cells passed | `linValueRepl`, `gacRepl`, `seqCapRepl`. **[checked]** by the mathematics review that the number of cells is needed: at one exit the value is 81/200 with two cells passed and 0 with one |
-| Inside a skipped step: a step beneath which the robot has a finer description or an estimate | a contribution c* and a discounted landing kernel K* (`StepInput`) | `linValueRepl`, `gacRepl`; `seqCapRepl` reads K* only (see "Sequence goals" below) |
+| Beyond an exit: a terminal state at which the description ends although reality goes on | the value below the target there, B (`boundary`), for each human and goal; for a sequence goal it depends on the number of cells passed | `linValueRepl`, `gacRepl`, `seqCapRepl`. **[checked]** by the mathematics review that the number of cells is needed: at one exit the value is 81/200 with two cells passed and 0 with one |
+| Inside a skipped step: a step beneath which the robot has a finer description or an estimate | a contribution c* and a discounted landing kernel K* (`StepInput`), for each human and goal | `linValueRepl`, `gacRepl`; `seqCapRepl` reads K* only (see "Sequence goals" below) |
 | Inside a player that stands for several people | a value for each such player and state (`PeopleInputs.group`), for instance the members' part of the sum in equation (3) | none yet: the general form of equation (3), which is not written (Section 11.2) |
 | People whom the model leaves to chance: their behaviour is inside chance moves, and they are not players (ruling 18) | their part of the sum in equation (3), for each state (`PeopleInputs.absent`) | none yet: the general form of equation (3) |
 
@@ -2221,8 +2221,8 @@ structure LPObject (K : Type) where
 
 structure GACObjectAt (K : Type) (D : GameSig → Type → Type) where
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → D S X → Profile S K → S.M →
-      Γ → X → K
+    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → (S.M → Γ → D S X) →
+      Profile S K → S.M → Γ → X → K
 
 structure SyncGACObject (K : Type) where
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
@@ -2258,8 +2258,14 @@ structure SyncLPObject (K : Type) where
   state; that fixed candidate (C) of Section 6.6, and is withdrawn.
 - The twelve objects are objects of models without exits and without blind spots. An object
   for models with blind spots takes its data as an argument of a type `D` that the candidate
-  fixes (`GACObjectAt`; ruling 30). The replacement candidate of Section 7.2 has
-  `D S X = StepInputs S X K K`.
+  fixes (`GACObjectAt`; ruling 30), *given for each human and goal*: the data depend on the
+  believed behaviour π_H(g_h), on the target and on the human's rate. The replacement candidate
+  of Section 7.2 takes `StepInputs S X K K` for each human and goal (D S X = StepInputs S X K K
+  in the argument of type S.M → Γ → D S X); `capabilityRepl` reads those of one human and goal.
+  Why one datum for all goals is not enough (the check of Version 2.2, finding 2): an exit e and
+  two goals g₁, g₂ that do not contain e, with C_{g₁}(e) = 1 and C_{g₂}(e) = 0 in the full
+  model; a waypoint move x → e of weight 1 then needs C_{g₁}(x) = 1 and C_{g₂}(x) = 0, which
+  one value at e cannot give. Version 2.2 had the data D S X once for all humans and goals.
 - What a general object evaluates for a goal of a human, as a term: the capability under the
   record's policies, with the weight that the rule gives for that human:
 
@@ -2725,7 +2731,7 @@ hypothesis that statements cite), or a ruling.
 | 7.2 | Boundary values by state and number of cells passed | data of the replacement candidate |
 | 7.2 | Six statements read a terminal state as the end of the world (boundary values 0) | named hypothesis of those statements |
 | 7.2 | A number known only as a range is a pair of numbers, used where the formula is monotone | choice of the replacement candidate |
-| 8.1 | The twelve objects are objects of models without exits or blind spots; `GACObjectAt` takes data of a type the candidate fixes | design of the types (rulings 12 and 30) |
+| 8.1 | The twelve objects are objects of models without exits or blind spots; `GACObjectAt` takes data of a type the candidate fixes, for each human and goal | design of the types (rulings 12 and 30) |
 | 8.7 | Truncation and refinement | proposed axioms; the theorem on ρ is proved on paper |
 | 9.2 | Which of two values a metric uses where two overlapping models disagree | each metric's rule (ruling 15) |
 | 9.2 | Route A equals route B for linear metrics | a theorem about the replacement candidate (the refinement axiom for linear metrics), **[checked]** |
@@ -3019,8 +3025,9 @@ Items 16 to 20 were new in Version 2.1. Item 17 is no longer a decision of the n
 8. **Numbers at blind spots and the abstract objects**: the twelve objects stay objects of
    models without exits and without blind spots (recommended; ruling 12). A candidate for models
    with blind spots is an object of the form `GACObjectAt K D`, with the type `D` of its data
-   chosen by the candidate (ruling 30; Section 8.1). The alternative, every object with a slot of
-   one fixed type, would fix a form, which ruling 30 excludes.
+   chosen by the candidate and the data given for each human and goal (ruling 30; Section 8.1).
+   The alternative, every object with a slot of one fixed type, would fix a form, which
+   ruling 30 excludes.
 9. **Fixed times** as whole numbers of the time unit (recommended), or as scalars. With scalars a
    metric could not compute γ to the power of the time in a generic field.
 10. **Where the time unit and the discount sit.** Each world model says how long its time unit
@@ -3464,3 +3471,4 @@ decision asked, or leaves it open; the reason is given.
 |---|---|---|
 | K3. `model-families.md` still read the list of humans at the state of evaluation (ruling 12, "third answer"); replace by ruling 28 | the sentence is replaced: which humans are summed at which state is the rule of each candidate, (A), (B) or (C); Section 14.1 says where Version 2.2 left it | 14.1; `model-families.md` 3.4 |
 | K1. Across a boundary, (1) reads B, the value below the target, not C; correct 7.2, 8.7 and the summary; the first domain is unaffected; B is one of the metric's own quantities (ruling 31 (a)) | B is in the continuation datum D; 7.2 says that the formula reads hit + (1 − hit) · B at arrival, that `boundary` is B, gives the counterexample, and says why the first domain needs only C; the theorem of 8.7 claims (1) to (5) on the first domain and the general (1) on every domain with B; the splice check names the case of an entry state in the target, which the check of Version 2.2 covered; the summary with K10 | 7.2, 8.7 |
+| K2. The data at blind spots are per human and goal; make the type of `GACObjectAt` say so, compile, correct the stated case | `GACObjectAt` takes an argument of type S.M → Γ → D S X; the replacement candidate takes `StepInputs` for each human and goal, with the example of two goals at one exit; compiled again with the files that import it | 7.2, 8.1, 11.1 (item 8) |
