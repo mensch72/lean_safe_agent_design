@@ -198,10 +198,13 @@ the terms 2^(−η P) along the path (equation (4) of `model-design.md`, Section
 ### 3.6 Time
 
 Real time is common to all models, and each model states its time unit in it: u₀ and u₁
-(ruling 20). Discount rates are the metric's (ruling 27); a rate ω per real time that the
-metric's rule gives at corresponding states of the two models is read as the same in both
-(`model-design.md`, Section 2.1). Its factor for one
-time unit of Mᵢ is γᵢ = e^(−ω uᵢ), which is not a separate choice. In a generic field γᵢ is a
+(ruling 20). Discount rates are the metric's (ruling 27). A rate is per unit of real time, and
+the metric's rate rule is the same in both models: "a metric is not free to discount
+differently in different models of one robot" (ruling 20 (ii)). Ruling 27 lets the rule depend
+on the human and on the state; how a rate that depends on the state, read at a coarse state,
+relates to the rates at the finer states that it summarises is a consistency requirement for
+later (`model-design.md`, Section 2.1). For a rate ω its factor for one time unit of Mᵢ is
+γᵢ = e^(−ω uᵢ), which is not a separate choice. In a generic field γᵢ is a
 number supplied with the pair of metric and model, and the two factors are tied: γ₀^a = γ₁^b
 whenever a u₀ = b u₁ (the same note, Section 2.7). Boundary values need no conversion: they
 are values at a moment.

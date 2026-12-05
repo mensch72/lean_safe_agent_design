@@ -115,7 +115,7 @@ chance, which small events it skips).
 | Whose power counts | an argument of the metrics that aggregate over humans, a function of the state, by default the record's relevant humans (ruling 12) | 6.6, 7.1 |
 | Which of those humans are summed at which state (all, those alive at the state of the sum, those alive at the state of evaluation, or otherwise) | the rule of each candidate metric, acting within that argument (ruling 28; the combination is a reading) | 6.6 |
 | How ambiguity is treated (worst case, best case, a bracket, a given resolution, or otherwise) | the rule of each metric or policy; no common type fixes one (ruling 24) | 7.4 |
-| Discount rates per unit of real time: in the paper's candidate ω_r for the robot and ω_h for all humans alike; in other candidates a rate for each human, or for each state (ruling 27); the exponents ζ, ξ, η, ρ; scale constants; in a generic field the factors per time unit of each model | parameters of a metric, never data of a world model | 2.7, 6.6 |
+| Discount rates per unit of real time: in the paper's candidate ω_r for the robot and ω_h for all humans alike; in other candidates a rate for each human, or for each state (ruling 27); the exponents ζ, ξ, η, ρ; scale constants; in a generic field the factors per time unit of each model | parameters of a metric, never data of a world model; the rate rule is the same in all models of one modeller (ruling 20 (ii)) | 2.7, 6.6 |
 | β_r; the tie rule | parameters of a decision rule | none |
 | Where a finer model starts beneath a coarser one (its entry law), to which coarse state each of its exits belongs, and where one model takes over from another (ruling 24) | a link between two models | 9 |
 
@@ -183,18 +183,25 @@ two beliefs about the present state (Sections 4.1 and 7.3), `GoalSet.IsMerge` fo
   action, end state. In a coarse model an action is a partial strategy that runs for a while.
   The finest model is the special case in which the action takes no time and the duration
   depends on the state and the event only.
-- **Ruling 20 (ii).** Real time is common to all models. Each model states its time unit u in
-  real time. A metric has one discount rate ω per unit of real time for all models of a
-  modeller; its factor per time unit of a model, γ = e^(−ωu), is not a separate choice.
+- **Ruling 20 (ii)**, confirmed by the user. Real time is common to all models. Each model
+  states its time unit u in real time. A metric has one discount rate ω per unit of real time
+  for all models of a modeller; its factor per time unit of a model, γ = e^(−ωu), is not a
+  separate choice. "A metric is not free to discount differently in different models of one
+  robot."
 - **Ruling 27.** Discount rates are no part of any world model; they enter only in specific
   metrics. The paper's candidate has one rate for the robot, ω_r in equation (4), and another
   for all humans alike, ω_h in equation (1) (Section 6.6), with γ_h = e^(−ω_h u) and
   γ_r = e^(−ω_r u) in a model with the time unit u. Other candidates may give different humans
   different rates, or rates that depend on the state; this stays flexible (`DiscountRule`,
-  Section 8.1). "One rate for all models" of ruling 20 (ii) is read per rate: a rate that the
-  metric's rule gives at corresponding states of two models is the same; that this holds is a
-  possible later consistency requirement. Where this note writes ω and γ without an index, it
-  speaks of one rate.
+  Section 8.1).
+- **Both together.** Ruling 27 refines ruling 20 (ii) and does not withdraw it. A rate is per
+  unit of real time, and the metric's rate rule is the same in all models of one modeller; by
+  ruling 27 the rule may depend on the human and on the state. A rate that does not depend on
+  the state, such as each of the two of the paper's candidate, is therefore the same in every
+  model of the modeller. Only how a rate that depends on the state, read at a coarse state,
+  relates to the rates at the finer states that the coarse state summarises is a consistency
+  requirement for later (the reading recorded with ruling 27). Where this note writes ω and γ
+  without an index, it speaks of one rate.
 
 ### 2.2 The race
 
@@ -550,9 +557,11 @@ other (`DiscountRule.paper`).
   robot's entry, (ω_r, γ_r), for the sum of equation (4) (Section 6.6). Other candidates may
   read a different entry for each human, or for each state; all objects take the whole rule.
 - Over the real numbers the rule fits a model if every factor is e^(−ωu) for its rate and the
-  model's unit (`DiscountRule.Fits`). Across two models of one modeller a later consistency
-  requirement may ask that the rates at corresponding states agree; per rate, the factors are
-  tied: γ₁^a = γ₂^b whenever a · u₁ = b · u₂ (`FactorsTied`).
+  model's unit (`DiscountRule.Fits`). Across two models of one modeller the rule is the same
+  (ruling 20 (ii)): a rate that does not depend on the state is the same in both, and its
+  factors are tied: γ₁^a = γ₂^b whenever a · u₁ = b · u₂ (`FactorsTied`). How a rate that
+  depends on the state relates at a coarse state to the rates at the finer states that it
+  summarises is a consistency requirement for later (ruling 27, Section 2.1).
 
 **The weight of a cut clock.** It is at most 1 exactly if Λ s (1 − γⁿ) ≤ ω (1 − s), for ω ≥ 0
 (**[proved in scratch]**, the Lean review; with Λ = 1, n = 1, s = 9/10, ω = 1/10, γ = 1/2 the
@@ -1624,8 +1633,9 @@ sets of states, one time unit for each step):
 - **Discounting is the metric's** (ruling 27). Discount rates are no datum of any world model;
   they enter only in metrics. This candidate has two rates: ω_r for the robot, in (4), and ω_h
   for all humans alike, in (1). Other candidates may give each human its own rate, or a rate
-  that depends on the state; this stays open. In a model with the time unit u the factors are
-  γ_h = e^(−ω_h u) and γ_r = e^(−ω_r u) (ruling 20); in the paper's setting u = 1. The general
+  that depends on the state; this stays open. The two rates are the same in all models of the
+  modeller (ruling 20 (ii)). In a model with the time unit u the factors are
+  γ_h = e^(−ω_h u) and γ_r = e^(−ω_r u); in the paper's setting u = 1. The general
   objects take discounting as a rule that gives a rate for each human, or for the robot, at each
   state; the weight of a move is computed from that rate, the duration law of the move and the
   time unit of the model (`DiscountRule`, Sections 2.7 and 8.1). The pair of two rates is the
@@ -1689,7 +1699,8 @@ An evaluation of a metric at a state of one model takes:
    robot and ω_h for all humans alike. The weight of every move follows from the rule, the
    duration law of the move and the time unit (`DiscountRule.weight`). Over the real numbers
    the factor is determined by the rate and the time unit; in a generic field it is supplied,
-   and tied across the models of the modeller (Section 2.7);
+   and tied across the models of the modeller (Section 2.7). The rule is the same in all models
+   of the modeller (ruling 20 (ii); Section 2.1);
 4. the numbers at the blind spots of the model, in the form that the candidate metric fixes
    (rulings 16 and 30; Section 7.2);
 5. for the metrics that aggregate over humans, the humans whose power counts, as a function of
@@ -2222,8 +2233,12 @@ theorem DiscountRule.paper_weight [Field K] (dr dh : Discount K) (G : EventGameF
   rule of the paper's candidate: one pair for the robot and one for all humans, at every state;
   with it the weight per move is that of Section 2.6 with the humans' or the robot's pair
   (`paper_weight`). The pair of two rates is a parameter of this candidate only.
-- That the rates of one metric agree at corresponding states of two models of one modeller is
-  a possible later consistency requirement, not a law (ruling 27).
+- The rule is the metric's, and the same in all models of one modeller (ruling 20 (ii): "a
+  metric is not free to discount differently in different models of one robot"). Each
+  evaluation takes the rule's entries for its model; for a rate that does not depend on the
+  state the entries of two models are `Tied`. How a rate that depends on the state is read at a
+  coarse state, against the finer states that it summarises, is a consistency requirement for
+  later (ruling 27; Section 2.1).
 
 **The objects.**
 
@@ -2749,7 +2764,7 @@ hypothesis that statements cite), or a ruling.
 | 2.6 | Durations enter a metric only through a weight for each move, read by a linear recursion | the machinery of the linear candidates; a metric that discounts otherwise (for instance by the time elapsed since an event) is another candidate |
 | 2.7 | The standard weight of a waiting-time law, E e^(−ωD), exponential in real time | choice of the candidates of Section 6.6; other forms of discounting are other candidates |
 | 2.7, 6.6 | The discounted length of a wait (`WaitLaw.length`) as the way the sum of (4) reads durations | proposed for the general form of (4); not decided |
-| 2.7, 8.1 | Discounting as a rule with a rate for each person and state; two rates in the paper's candidate | ruling 27 for the place of the rates; the rule itself is each candidate's |
+| 2.7, 8.1 | Discounting as a rule with a rate for each person and state; two rates in the paper's candidate | ruling 27 for the place of the rates; ruling 20 (ii): one rule for all models of a modeller; the rule itself is each candidate's; how a state-dependent rate at a coarse state relates to the finer states is a later consistency requirement (a reading of ruling 27) |
 | 3.4 | The modeller's own movers follow π, the believed players the record | decision 13 and ruling 17 |
 | 5.3 | A goal is attained at a waypoint only; the capability is 1 inside the target | choice of the paper's candidate, equation (1) |
 | 5.3 | Assumption T: the believed behaviour for a leg does not depend on later targets | named assumption of the modeller's belief (ruling 19) |
@@ -2878,11 +2893,13 @@ beyond the one statement on the count; how a family is stored in a robot's state
   argument (Section 7.2). No marker for exits is added now (Section 11.1, item 6).
 - *Skipped steps.* No form is fixed (ruling 30). The replacement candidate takes a contribution
   and a landing kernel for a step (Section 7.2); the common types carry neither.
-- *Discounting across two models.* The rates are the metric's (ruling 27). For one rate the
-  factors of two models are e^(−ωu₁) and e^(−ωu₂) (ruling 20); in a generic field they are tied
-  (`Discount.Tied`). So a metric whose rule gives the same rate at corresponding states of two
-  models discounts consistently across them; that it does is a possible later consistency
-  requirement. Boundary values are values at a moment and need no conversion.
+- *Discounting across two models.* The rates are the metric's (ruling 27), and its rate rule
+  is the same in all models of one modeller (ruling 20 (ii)). For one rate the factors of two
+  models are e^(−ωu₁) and e^(−ωu₂); in a generic field they are tied (`Discount.Tied`). So a
+  rate that does not depend on the state discounts consistently across the models. For a rate
+  that depends on the state, how the rate at a coarse state relates to those at the finer
+  states that it summarises is a consistency requirement for later (ruling 27). Boundary values
+  are values at a moment and need no conversion.
 - *One record for each model.* Nothing presupposes one record per world. Reading: "per
   modeller" (rulings 9 and 25) means a record for each model that the modeller holds. Labels
   of goals and aims do not depend on the states, so two models can use the same labels.
@@ -3145,9 +3162,12 @@ Readings, to be corrected if wrong:
   datum that two models both have, and not only for those that the ruling names (Section 1.4).
 - *Ruling 17*: whether an agent is a human is read from the state through `relevant`; a robot that
   is unsure holds a belief over states (Section 7.3).
-- *Rulings 20 and 27*: "one rate for all models" is read per rate: a rate that a metric's rule
-  gives at corresponding states of two models is the same. Ruling 27 makes this a possible
-  later consistency requirement, not a law (Section 2.1).
+- *Rulings 20 and 27*: ruling 20 (ii) stands, as confirmed by the user: a rate is per unit of
+  real time, and the metric's rate rule is the same in all models of one modeller. Ruling 27
+  adds that the rule may depend on the human and on the state. Reading: only how a rate that
+  depends on the state, read at a coarse state, relates to the rates at the finer states that
+  it summarises is a consistency requirement for later (Section 2.1). Version 2.2 had made the
+  sameness of rates across models a later requirement; that was a reading, not a ruling.
 - *Rulings 3 and 15*: "volumes add up when goals are merged" is a named property of two goal sets,
   not a law (Section 5.5).
 - *Labels*: two humans may give one label different meanings (Section 5.1).
@@ -3514,3 +3534,4 @@ decision asked, or leaves it open; the reason is given.
 | K2. The data at blind spots are per human and goal; make the type of `GACObjectAt` say so, compile, correct the stated case | `GACObjectAt` takes an argument of type S.M → Γ → D S X; the replacement candidate takes `StepInputs` for each human and goal, with the example of two goals at one exit; compiled again with the files that import it | 7.2, 8.1, 11.1 (item 8) |
 | K5. Restore ruling 12: the relevant humans are a field and an argument of the aggregating metrics; the candidates' rules (A), (B), (C) act within it; mark the combination as a reading | PP, TP and LP take an argument of type X → List S.M, by default `relevant`, and their first-domain versions one list; (A), (B) and (C) are stated within the argument; the combination is marked as a reading in 6.6, 8.1, 11.1 and 11.2; compiled; the summary with K10 | 1.2, 6.6, 7.1, 8.1, 8.6, 11.1 (item 14), 11.2 (item 7), 12.2 |
 | K7. Restrict `UncorrelatedAtDraws` as `OthersIgnoreAim` is restricted; compile; restate `PaperSetting` | `HumanModel.UncorrelatedAtDraws` takes the goal family and asks only the joint law and the laws under the aims of goals in the carrier of relevant humans; draws exist only at states that are not terminal; `PaperSetting` restated with it; a record uncorrelated at every tuple is uncorrelated at the draws, proved; compiled | 3.5, 6.3, 8.2 |
+| K4. Ruling 20 (ii) stands: a rate per unit of real time, the same rate rule in all models of one modeller; ruling 27 adds dependence on the human and the state; only the coarse-against-fine reading of a state-dependent rate is a later requirement | said so, with the user's words of ruling 20 (ii), in 2.1, 2.7, 6.6, 7.1, 8.1, 9.3 and 11.2, in the table of 1.2 and in 8.8; `model-families.md` 3.6 likewise; the summary with K10 | 1.2, 2.1, 2.7, 6.6, 7.1, 8.1, 8.8, 9.3, 11.2; `model-families.md` 3.6 |
