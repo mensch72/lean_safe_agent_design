@@ -32,8 +32,9 @@ How to read it.
     reached through a coercion; in the batch there is one form and no coercion.
 - Marks. **[compiled]**: the snippet type-checks. **[proved in scratch]**: the statement is
   proved there without `sorry`. **[checked]**: verified by a second route, which is named.
-  **[one route]**: derived by hand once and not checked otherwise. A design statement without a
-  mark is a proposal.
+  **[proved on paper]**: a proof is written out in this note, step by step. **[one route]**:
+  derived by hand once and not checked otherwise. A design statement without a mark is a
+  proposal.
 - "Today" is the state of `plan.md`, `DECISIONS.md` and the Lean files at commit `5584934`
   (unchanged since). "Plan n" is line n of `plan.md` there.
 - Notation: K the scalars; S a signature (`GameSig`); X the states; G an event game form; W a
@@ -2023,7 +2024,7 @@ def EventGameForm.WithinInfo [Zero K] (G : EventGameForm S X K) (i : S.M) (b : F
   which is the part of the profile π at the ambiguity agent (Section 3.4; today it rides in
   the profile without being named).
 
-## 8. The abstract objects, the first domain, the operations, the paper
+## 8. The abstract objects, the first domain, the operations, the paper, two axioms
 
 ### 8.1 The abstract objects
 
@@ -2382,6 +2383,145 @@ of the zipped sequence is the product of the two volumes exactly if p₀ = p₀�
   embedding theorem "for a product" of individual policies; plan 332–334, "averaged over their
   possible goals"), and the entries for (C1) in task 3.8 and in the glossary of axioms (plan
   3780, 3814), which note the one clause that is left out.
+
+### 8.7 Truncation and refinement (rulings 29 to 31)
+
+Ruling 29 asks for an axiom that says when a metric can be computed from a truncated model and
+suitable continuation values, and whether it forces ρ = 1. Ruling 30 lets the form of numbers
+at blind spots emerge from axioms. Ruling 31 (a) fixes what a continuation value is: the
+metric's own quantities at the boundary states, computed in the full model. This section
+proposes two axioms, proves what they say about the candidate metric of Section 6.6, and names
+the data that they force. Nothing here is decided; the axioms are proposals (ruling 30).
+
+**The metric's own quantities.** For the candidate metric of Section 6.6 the quantities at a
+state s are C_h^g(s) for every human h and goal g, I_h(s), P(s), L(s), and the law π_r(s) of
+equation (5). Write D(s) for this tuple; it is the *continuation datum* at s (ruling 31 (a)).
+Write y(s) = 2^(−ηP(s)) for the term of the sum in (4), and V(s) = 2^(−L(s)).
+
+**Parts of a model.** Let M be a model whose play ends (the states have a rank that every move
+lowers). A *part* of M is a set U of states with two sets of states at its border: the states T
+of U at which the play enters U from outside, and the states E outside U to which the play
+leaves U. The *response* of U maps continuation data at the states of E to the quantities at
+the states of T; it is computed in the model that consists of U, with the states of E made
+terminal and given these data.
+
+- **Refinement axiom (proposal).** The quantities at the states outside U depend on U only
+  through its response. Two models that agree outside U, and whose parts have the same response,
+  have the same quantities outside U.
+- **Truncation axiom (proposal).** The case E = ∅: the part is everything beyond a cut T, and
+  the play does not come back. The response is then a constant: the quantities at T. So the
+  axiom says: the quantities at the states that are not beyond T are determined by the
+  truncated model M|T, in which the states of T are terminal, together with D(t) for t in T,
+  computed in M. Two models with the same truncation at T and the same D on T have the same
+  quantities before T.
+- A fine model beneath one coarse step (Section 9.2, item 2) is a part with T the support of
+  its entry law and E the images of its exits. Truncation is thus the special case of
+  refinement in which the part has no exits back.
+
+**Theorem (truncation and the exponent ρ).** Let γ_r > 0, and let ζ, ξ, η and γ_h be
+arbitrary. Consider L of equation (4).
+
+1. If ρ = 1 or ρ = 0, the candidate metric (1) to (5) satisfies the truncation axiom and the
+   refinement axiom on every domain of models whose play ends.
+2. If ρ ∉ {0, 1}, the truncation axiom fails on every domain that contains the models of the
+   richness condition (R) below.
+3. If γ_r = 0, both axioms hold for every ρ.
+
+*(R), the richness used.* The domain contains models of the first domain over the real numbers
+with: one human, whose goal set has one goal, and that goal contains every state; one action
+for the robot and one for the human at every state; chance moves that go to two states with the
+probabilities p and 1 − p, for the one p in (0, 1) that the proof names; and deterministic
+paths of 2, 3 and 4 states.
+
+*Proof of 1 and 3.* Call a metric *local* if each quantity at a state s is a function of the
+model's data at s and of the quantities at the states that s can move to. A local metric
+satisfies both axioms. The quantities outside U are computed backwards along the rank; the
+first time the computation needs a state of U it needs the quantities at the entry states T,
+and these are the response applied to the quantities at E, which lie further on and are
+computed already. Two models with the same data outside U and parts with the same response
+give the same values at every step of this computation.
+
+- (1) is local: C_h^g(s) is 1 in the target, and otherwise γ_h times the mean of C_h^g at the
+  next states under π_H(g_h) and π_r(s).
+- (2) and (3) read only quantities at s itself.
+- (4) with ρ = 1: V(s) = E Σ_{t′ ≥ t} γ_r^(t′−t) y(s_{t′}). Splitting off the first term gives
+  V(s) = y(s) + γ_r E_{s′ ∼ s, π⁰_H, π_r} V(s′) at a state that is not terminal, and
+  V(s) = y(s) at a terminal state. So V, and L = −log₂ V, are local.
+- (4) with ρ = 0: the sum is at least y(s) > 0, so its power 0 is 1 and L ≡ 0.
+- (4) with γ_r = 0: the sum is y(s), so L(s) = ρ η P(s), a quantity at s alone.
+- (5) reads V at the next states.
+
+Hence the tuple D is local for ρ ∈ {0, 1} or γ_r = 0, and the metric satisfies both axioms.
+
+*Proof of 2.* Under (R) the one goal contains every state, so C ≡ 1, I_h ≡ 0, P ≡ 0 and
+y ≡ 1, whatever ζ, ξ and η are. On a deterministic path of n states from a state s, the sum
+in (4) is A_n = Σ_{u < n} γ_r^u, and A_2 < A_3 < A_4 since γ_r > 0.
+
+- Model M: s₀ → s₁, followed by the path of 3 states that starts at s₁.
+- Model M′: s₀ → s₁, and at s₁ a chance move into the path of 2 states with probability p and
+  into the path of 4 states with probability 1 − p, where p solves
+  p · A_2^ρ + (1 − p) · A_4^ρ = A_3^ρ. Such a p exists in (0, 1), since A_3^ρ lies strictly
+  between A_2^ρ and A_4^ρ for ρ ≠ 0, whatever the sign of ρ.
+- Take the cut T = {s₁}. The truncations M|T and M′|T are equal: s₀ → s₁, with s₁ terminal.
+  The continuation data agree: C, I, P and π_r are the same constants in both, and
+  V(s₁) = A_3^ρ in M and p · A_2^ρ + (1 − p) · A_4^ρ = A_3^ρ in M′.
+- At s₀ the sum is 1 + γ_r A_N, with N the length of the path after s₁. Write Z = A_N^ρ and
+  g(z) = (1 + γ_r z^(1/ρ))^ρ. Then V(s₀) = E g(Z), where Z is the constant A_3^ρ in M and takes
+  the values A_2^ρ and A_4^ρ in M′, with the same mean A_3^ρ.
+- With t = z^(1/ρ): g′(z) = γ_r (1/t + γ_r)^(ρ−1). For ρ > 0, t grows with z, so 1/t + γ_r
+  falls; for ρ < 0, t falls as z grows, so 1/t + γ_r grows. Hence g′ is strictly decreasing
+  for ρ > 1 and for ρ < 0, and strictly increasing for 0 < ρ < 1: g is strictly concave, or
+  strictly convex. By the strict Jensen inequality, E g(Z) ≠ g(E Z) for the Z of M′, which is
+  not constant.
+- So V(s₀), and with it L(s₀), differs between M and M′ although the truncations and the data
+  at T agree. The truncation axiom fails.
+
+**[proved on paper]** (this section) and **[checked]** with a script (`truncation_rho.py`, in
+private storage):
+
+- ρ = 1: on 300 random models of the first domain, with goal-dependent believed laws, a trivial
+  goal and two random goals, and a random cut, the value computed from the truncation and the
+  continuation data equals the value in the full model at all 1441 states before the cut
+  (exact arithmetic; ζ = 2, ξ = η = 1, so that y is rational);
+- the smallest pair: ρ = 2, γ_r = 1, paths of 2, 3 and 4 states after s₁, p = 7/12. Then
+  V(s₁) = 9 in both models, and V(s₀) = 16 in M and 47/3 in M′;
+- exact, for ρ = 2, 3, −1, −2 and γ_r = 1, 1/2, 9/10 (paths of 2, 3 and 5 states): V(s₀)
+  differs in every case, and V(s₁) agrees; with 60 digits, for ρ = 0.5, 1.5, −0.5, 0.999 and
+  1.001: V(s₀) differs in every case; ρ = 1, γ_r = 1/2: the two agree exactly.
+
+The example recorded with ruling 29 compared a sum of 2 with sums of 0 and 4. It shows the
+arithmetic, but no model realises it: the sum in (4) contains the term of its own first state,
+y > 0, so it cannot be 0. The pair above is the smallest realisable one in the lengths of the
+paths.
+
+**What the axioms force for the data at blind spots** (ruling 30).
+
+- *Metrics that are linear in the continuation data* (equation (1), and (4) with ρ = 1, for a
+  fixed π_r): the response of a part is an affine map. For a fine model beneath one step it is
+  value of the step = c* + Σ_{x′} K*(x′) · (what the metric reads on arrival at x′), with
+  c* the response at the data 0 and K*(x′) its change under unit data at x′. The response
+  determines (c*, K*) and is determined by it. So what the refinement axiom asks of a coarse
+  evaluation at the step is exactly the data of the replacement candidate (Section 7.2).
+  **[proved on paper]**; the identity of route A and route B is **[checked]** (Sections 7.2
+  and 9.2).
+- *The factor form* represents the response only where K* charges no state outside the support
+  of the coarse landing law; the weight K*/P may then exceed 1 (Section 7.2). Where the two
+  models disagree on the landing states (ruling 15), a candidate that takes only a factor
+  violates the refinement axiom: the example of `model-families.md`, Section 6 (P₀ gives p the
+  probability 1; M₁ ends at p and at q with weight 1/2 each) gives V(p)/2 + V(q)/2 in the
+  spliced model and V(p)/2 with the factor.
+- *The candidate metric with ρ ≠ 1* fails the truncation axiom with the datum of ruling 31 (a)
+  (the theorem). A wider datum restores a version of it for whole numbers ρ ≥ 2: the sum S from
+  a cut state onwards enters (4) as (a + b S)^ρ, which needs the moments E S^j for j = 1 to ρ.
+  For a fine model beneath a step it needs the mixed moments of the sum collected inside the
+  step and of the discount factor to each exit. This is candidate (iii) of Section 7.2. For
+  other ρ no finite datum is known. **[one route]**
+- *Which form a metric that is not linear forces* in general (for instance (2) and (3) with a
+  fine model beneath a step, where the response is not affine) is not examined.
+
+**Open, for the user.** Whether the truncation axiom, or the refinement axiom, is to be asked of
+the candidate metrics; if so, the theorem leaves ρ = 1 (or the degenerate ρ = 0, or γ_r = 0).
+If not, the candidate with ρ ≠ 1 needs a datum of moments at every boundary (Section 11.3).
 
 ## 9. Models of partial scope (rulings 11, 13, 14, 15, 16, 24)
 
