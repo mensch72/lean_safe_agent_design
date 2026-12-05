@@ -2648,7 +2648,8 @@ arbitrary. Consider L of equation (4).
    in its general form (Section 7.2) satisfies both on every domain of models whose play ends,
    with the datum D, which contains B; with C in place of B it fails (Section 7.2).
 2. If ρ ∉ {0, 1}, the truncation axiom fails on every domain that contains the models of the
-   richness condition (R) below.
+   richness condition (R) below: for L, and with it for π_r of (5) and for every quantity that
+   reads π_r from (5).
 3. If γ_r = 0, both axioms hold for every ρ, on the same domains as in 1.
 
 *(R), the richness used.* The domain contains models of the first domain over the real numbers
@@ -2679,6 +2680,17 @@ give the same values at every step of this computation.
 - (5) reads V at the next states.
 
 Hence the tuple D is local for ρ ∈ {0, 1} or γ_r = 0, and the metric satisfies both axioms.
+
+**Which equations, separately.** With π_r given, as an argument, (1) to (3) satisfy both axioms
+for every ρ: they do not read L. Equation (4), and with it (5) and every quantity that reads π_r
+from (5), satisfy them exactly when ρ ∈ {0, 1} or γ_r = 0 (on a domain with (R)). Example (the
+check of Version 2.2, finding 6): β_r = 1, ρ = 2, γ_r = 1, ξ = η = 1; at a state r the robot
+chooses a, which leads to s₀ of M or of M′ below, or b, which leads to a terminal state q; the
+human has the goals "every state" and {q}. In the tail after s₀ the goal {q} has capability 0,
+so V there is as below: V(s₀) = 16 in M and 47/3 in M′. At q both goals are attained, so
+P(q) = 1 and V(q) = 1/4. By (5), π_r(r)(b) = 4/(4 + 1/16) = 64/65 in M and
+4/(4 + 3/47) = 188/191 in M′, so C_{{q}}(r) differs, although the data at s₁ agree.
+**[proved on paper]** (this computation; the check found it).
 
 *Proof of 2.* Under (R) the one goal contains every state, so C ≡ 1, I_h ≡ 0, P ≡ 0 and
 y ≡ 1, whatever ζ, ξ and η are. On a deterministic path of n states from a state s, the sum
@@ -3535,3 +3547,4 @@ decision asked, or leaves it open; the reason is given.
 | K5. Restore ruling 12: the relevant humans are a field and an argument of the aggregating metrics; the candidates' rules (A), (B), (C) act within it; mark the combination as a reading | PP, TP and LP take an argument of type X → List S.M, by default `relevant`, and their first-domain versions one list; (A), (B) and (C) are stated within the argument; the combination is marked as a reading in 6.6, 8.1, 11.1 and 11.2; compiled; the summary with K10 | 1.2, 6.6, 7.1, 8.1, 8.6, 11.1 (item 14), 11.2 (item 7), 12.2 |
 | K7. Restrict `UncorrelatedAtDraws` as `OthersIgnoreAim` is restricted; compile; restate `PaperSetting` | `HumanModel.UncorrelatedAtDraws` takes the goal family and asks only the joint law and the laws under the aims of goals in the carrier of relevant humans; draws exist only at states that are not terminal; `PaperSetting` restated with it; a record uncorrelated at every tuple is uncorrelated at the draws, proved; compiled | 3.5, 6.3, 8.2 |
 | K4. Ruling 20 (ii) stands: a rate per unit of real time, the same rate rule in all models of one modeller; ruling 27 adds dependence on the human and the state; only the coarse-against-fine reading of a state-dependent rate is a later requirement | said so, with the user's words of ruling 20 (ii), in 2.1, 2.7, 6.6, 7.1, 8.1, 9.3 and 11.2, in the table of 1.2 and in 8.8; `model-families.md` 3.6 likewise; the summary with K10 | 1.2, 2.1, 2.7, 6.6, 7.1, 8.1, 8.8, 9.3, 11.2; `model-families.md` 3.6 |
+| K6. The summary's "(1) to (3) and (5) satisfy both axioms" is wrong with π_r from (5); use the check's wording; check the long note | the summary takes the check's wording (with K10); 8.7 now says the same explicitly, with the check's example (π_r(r)(b) = 64/65 against 188/191), and item 2 of the theorem names π_r and what reads it | 8.7 |
