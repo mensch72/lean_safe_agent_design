@@ -106,8 +106,9 @@ $$
 ## 7. Metrics
 
 - **Abstract objects** for capability, individual power, the count, and present, trajectory and
-  long-term aggregate power. The general ones take what an evaluation takes (Section 6 above);
-  the first-domain ones (synchronous rounds, time unit 1) fix their factors. An object for
+  long-term aggregate power. The general ones take what an evaluation takes (Section 6 above),
+  except numbers at blind spots: they are objects of models without exits or blind spots; the
+  first-domain ones (synchronous rounds, time unit 1) fix their factors. An object for
   models with blind spots takes data of a type that its candidate fixes, for each human and goal
   (ruling 30). *(Section 8.1)*
 - **The candidate metrics** (ruling 22) are equations (1) to (5) of the paper with the two
@@ -142,13 +143,14 @@ $$
   rule is the same in all models of one modeller (ruling 20 (ii)). Here: $\omega_r$ for the
   robot, $\omega_h$ for all humans. Other candidates may let the rate depend on the human and
   the state; how such a rate at a coarse state relates to the finer states it summarises is a
-  later consistency requirement. *(Sections 2.1, 2.7)*
+  later consistency requirement (a reading recorded with ruling 27). *(Sections 2.1, 2.7)*
 - **Who is counted.** Whose power counts is an argument (ruling 12); who is summed where is each
   candidate's rule, within it (ruling 28; a reading). The paper's candidate needs a constant
   population. Otherwise: (A) all humans, the dead with the single action "pass"; (B) those alive
   where (3) is summed; (C) those alive where $L$ is evaluated. *(Section 6.6)*
 - **Beyond the first domain** only (1), with a weight per move, and (2), an integral over the
-  goal set with contributions $\mu(g)^{1-\zeta} C(g)^\zeta$ (ruling 3), have general forms.
+  goal set with contributions $\mu(g)^{1-\zeta} C(g)^\zeta$ (goal integration: ruling 3; this
+  form, for $\zeta > 0$, is the note's), have general forms.
   *(Sections 5.4, 6.6)*
 
 **Numbers at blind spots** (rulings 16, 30), where a model stops (an exit), skips a step, lumps
@@ -158,7 +160,7 @@ where the formula is monotone). Their form is the candidate's *(Section 7.2)*:
 
 - *the replacement*: for a skipped step, what is collected inside it, $c^{\ast}$, and a
   discounted landing measure $K^{\ast}$ of mass at most 1. For reaching $g$, with
-  $\mathrm{boundary}(x)$ the number given at an exit $x$ and $\mathrm{hit} = 1$ when a waypoint
+  $\mathrm{boundary}(x)$ the value below the target given at an exit $x$ and $\mathrm{hit} = 1$ when a waypoint
   lands in $g$: $C = 1$ in $g$, else $C = B$ with $B$ below. The move into a finer model is no
   waypoint, and its exit moves carry the coarse step's waypoint flag;
 - *the factor*: a weight on the coarse landing law, enough only where the finer model lands
@@ -173,14 +175,15 @@ $$
 
 ## 8. Axioms
 
-- **Truncation** (proposed, ruling 29): cut a model at some states and give it the metric's own
+- **Truncation** (asked for by ruling 29; its datum fixed by ruling 31 (a)): cut a model at some states and give it the metric's own
   quantities there, as in the full model (ruling 31 (a)); the values before the cut must
   follow. **Refinement** (proposed): values outside a part depend on it only through its
   *response*, from the values where play leaves it to those where play enters. *(Section 8.7)*
 - **What is handed across.** For (1) beyond the first domain it must include $B$: where the
   move into a target state $t$ is no waypoint, (1) reads $B(t)$, which $C(t) = 1$ does not
-  report. $B$ is one of the metric's own quantities. In the first domain every move into a
-  state ends a round, and $C$ suffices. *(Sections 7.2, 8.7)*
+  report. Reading, to be confirmed: $B$ counts as one of the metric's own quantities (ruling
+  31 (a) names $C$ and $2^{-L}$ for the paper's candidate). In the first domain every move into
+  a round state ends a round, and targets are sets of round states, so $C$ suffices. *(Sections 7.2, 8.7)*
 - **Theorem** (proved on paper, checked exactly). On models of the first domain: if
   $\rho\in\lbrace 0,1\rbrace$ or $\gamma_r = 0$, truncation and refinement hold; if
   $\gamma_r > 0$ and $\rho\notin\lbrace 0,1\rbrace$, truncation fails as soon as the domain has
@@ -192,7 +195,8 @@ $$
   *(Section 8.7)*
 - **What the axioms force.** With $\pi_r$ given, (1) to (3) satisfy both axioms; (4), and with
   it (5) and everything that reads $\pi_r$ from (5), satisfy them exactly when
-  $\rho\in\lbrace 0,1\rbrace$ or $\gamma_r = 0$. For a metric linear in the boundary values the
+  $\rho\in\lbrace 0,1\rbrace$ or $\gamma_r = 0$ (for (5) the converse needs $\beta_r \ne 0$
+  and a model in which the robot has a choice). For a metric linear in the boundary values the
   response of a part is exactly a pair $(c^{\ast}, K^{\ast})$: refinement asks for the
   replacement. For whole $\rho\ge 2$ the moments of the future sum up to $\rho$ would restore
   truncation with a wider datum than the metric's own values; for other $\rho$ no finite datum

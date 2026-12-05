@@ -2601,7 +2601,8 @@ suitable continuation values, and whether it forces ρ = 1. Ruling 30 lets the f
 at blind spots emerge from axioms. Ruling 31 (a) fixes what a continuation value is: the
 metric's own quantities at the boundary states, computed in the full model. This section
 proposes two axioms, proves what they say about the candidate metric of Section 6.6, and names
-the data that they force. Nothing here is decided; the axioms are proposals (ruling 30).
+the data that they force. The truncation axiom is asked for by ruling 29, with its datum fixed
+by ruling 31 (a); the refinement axiom and the exact wording of both are proposals (ruling 30).
 
 **The metric's own quantities.** For the candidate metric of Section 6.6 the quantities at a
 state s are B_h^g(s) and C_h^g(s) for every human h and goal g, I_h(s), P(s), L(s), and the law
@@ -2611,8 +2612,9 @@ elsewhere. Write D(s) for this tuple; it is the *continuation datum* at s (rulin
 Write y(s) = 2^(−ηP(s)) for the term of the sum in (4), and V(s) = 2^(−L(s)).
 
 - *Why B.* Ruling 31 (a) hands across the boundary "the metric's own quantities"; for the
-  paper's candidate it names the capabilities and 2^(−L). B is one of the metric's own
-  quantities: equation (1) in its general form computes it, and C is read off it. It is needed
+  paper's candidate it names the capabilities and 2^(−L). *Reading, to be confirmed by the
+  user:* B counts as one of the metric's own quantities: equation (1) in its general form
+  computes it, and C is read off it. It is needed
   beyond the first domain: where the move into a target state t is no waypoint move, (1) reads
   B(t), and C(t) = 1 does not determine it (the example of Section 7.2: equal C at the cut,
   different C before it).
@@ -2640,14 +2642,14 @@ terminal and given these data.
   its entry law and E the images of its exits. Truncation is thus the special case of
   refinement in which the part has no exits back.
 
-**Theorem (truncation and the exponent ρ).** Let γ_r > 0, and let ζ, ξ, η and γ_h be
-arbitrary. Consider L of equation (4).
+**Theorem (truncation and the exponent ρ).** Let ζ, ξ, η and γ_h be arbitrary. Consider L of
+equation (4).
 
 1. If ρ = 1 or ρ = 0, the candidate metric (1) to (5) satisfies the truncation axiom and the
    refinement axiom on models of the first domain, where (1) to (5) are written. Equation (1)
    in its general form (Section 7.2) satisfies both on every domain of models whose play ends,
    with the datum D, which contains B; with C in place of B it fails (Section 7.2).
-2. If ρ ∉ {0, 1}, the truncation axiom fails on every domain that contains the models of the
+2. If γ_r > 0 and ρ ∉ {0, 1}, the truncation axiom fails on every domain that contains the models of the
    richness condition (R) below: for L, and with it for π_r of (5) and for every quantity that
    reads π_r from (5).
 3. If γ_r = 0, both axioms hold for every ρ, on the same domains as in 1.
@@ -2686,8 +2688,11 @@ Hence the tuple D is local for ρ ∈ {0, 1} or γ_r = 0, and the metric satisfi
 
 **Which equations, separately.** With π_r given, as an argument, (1) to (3) satisfy both axioms
 for every ρ: they do not read L. Equation (4), and with it (5) and every quantity that reads π_r
-from (5), satisfy them exactly when ρ ∈ {0, 1} or γ_r = 0 (on a domain with (R)). Example (the
-check of Version 2.2, finding 6): β_r = 1, ρ = 2, γ_r = 1, ξ = η = 1; at a state r the robot
+from (5), satisfy them exactly when ρ ∈ {0, 1} or γ_r = 0 (on a domain with (R)); for (5) and
+what reads π_r from it, the converse needs in addition β_r ≠ 0 and a model in which the robot
+has a choice (under (R) the robot has one action, and with β_r = 0 the law (5) is uniform for
+every ρ). Example (the check of Version 2.2, finding 6): β_r = 1, ρ = 2, γ_r = 1, ξ = η = 1,
+ζ > 0 (with ζ = 0 the numbers change to 16/17 against 47/50, still different); at a state r the robot
 chooses a, which leads to s₀ of M or of M′ below, or b, which leads to a terminal state q; the
 human has the goals "every state" and {q}. In the tail after s₀ the goal {q} has capability 0,
 so V there is as below: V(s₀) = 16 in M and 47/3 in M′. At q both goals are attained, so
@@ -2745,7 +2750,10 @@ paths.
 **What the axioms force for the data at blind spots** (ruling 30).
 
 - *Metrics that are linear in the continuation data* (equation (1), and (4) with ρ = 1, for a
-  fixed π_r): the response of a part is an affine map. For a fine model beneath one step it is
+  fixed π_r): the response of a part is an affine map. For (4) it is affine in the data V at
+  the exits for given capability data there; inside the part, y reads capabilities that depend
+  on the B data at the exits, so c* is c* at the given capability data. The conclusion stands,
+  since two models compared by the axiom have the same data at the exits. For a fine model beneath one step it is
   value of the step = c* + Σ_{x′} K*(x′) · (what the metric reads on arrival at x′; for (1)
   hit + (1 − hit) · B(x′)), with
   c* the response at the data 0 and K*(x′) its change under unit data at x′. The response
@@ -3409,7 +3417,7 @@ specification does not resolve it.
 | 17, other robots | Sections 0, 3.4, 6.1 |
 | 18, behaviour inside a coarse world model; ambiguity | Sections 1.3, 3.1, 7.4 |
 | 19, one behaviour for each target; the assumption "one target at a time" | Section 5.3 |
-| 20, the law on the whole move; real time and one discount rate, read per rate with ruling 27 | Sections 2.1, 2.4, 2.5, 2.7 |
+| 20, the law on the whole move; real time; one rate rule per unit of real time, the same in all models of a modeller (ruling 20 (ii)), by human and state (ruling 27) | Sections 2.1, 2.4, 2.5, 2.7 |
 | 21, goals of every kind in one type; volume only for the lumpy kinds | Sections 5.1, 5.2, 6.1 |
 | 22, the candidate metrics; the symbols π_H(g_h) and π⁰_H; the link to the paper | the header; Sections 6.1, 6.6, 8.6 |
 | 23, a metric is a function of the state; the belief is a separate item of the modeller's state | Sections 0, 7.1, 7.3 |
