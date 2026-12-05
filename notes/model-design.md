@@ -1590,32 +1590,50 @@ Two things are not arguments common to all evaluations.
 - *The treatment of ambiguity.* It is the rule of each metric or policy, and no common type
   fixes one (ruling 24; Section 7.4).
 
-### 7.2 Inputs at blind spots (ruling 16)
+### 7.2 Numbers at blind spots (rulings 16, 30, 31)
 
 A coarse model leaves out what happens beyond its exits, inside the steps that it skips, inside
 a player that stands for several people, and inside the chance moves that stand for people who
-are not players of the model. A power metric needs numbers there, and they depend on the
-metric's parameters, so they are not part of a model. They are inputs of the metric's formula.
-Where the robot has a finer model of the blind spot, the metric computes them from it
-(Section 9). Where it has none, they are the robot's own estimate, possibly only a bracket.
-The robot holds them next to the metric that it uses.
+are not players of the model. A metric needs numbers there. They depend on the metric's
+parameters, so they are not part of a model (ruling 16). Where the robot has a finer or wider
+model of the blind spot, the metric computes them from it (Section 9); where it has none, they
+are the robot's own estimate, possibly only a bracket. The robot holds them next to the metric
+that it uses.
 
-| Blind spot | Input | Its reader |
+**What the framework fixes, and what it leaves to the candidates** (ruling 30).
+
+- *No form is fixed.* How a metric takes and uses numbers at blind spots is part of each
+  candidate metric, and is to emerge from axioms. Section 8.7 proposes two, truncation and
+  refinement, and works out what they force.
+- *The common types carry no shape for them.* The record, `WorldModel` and `Link` have no field
+  for numbers at blind spots. A candidate object for models with blind spots takes its data as
+  an argument whose type the candidate fixes: `GACObjectAt K D` of Section 8.1 has the type `D`
+  of the data as a parameter.
+- *What a computed number is* (ruling 31). Where the numbers are computed from a fuller model,
+  they are the metric's own quantities at the boundary states of that model: for equation (1)
+  the capability of each goal there, for equation (4) the quantities that the truncation axiom
+  asks for (Section 8.7).
+- *Three candidates are on the table.* (i) *The replacement*: a pair (c*, K*) for a step,
+  below. (ii) *The factor*: a weight on the coarse landing law and a contribution beside it; it
+  is the special case of (i) in which K* charges only states that the coarse landing law
+  charges. (iii) *A vector of moments* for each exit: the candidate metric of Section 6.6 with
+  ρ ≠ 1 needs more than one number there (Section 8.7). The definitions below (`StepInput`,
+  `StepInputs`, `linValueRepl`, `gacRepl` and the rest) are the machinery of candidate (i).
+
+| Blind spot | Data of the replacement candidate | Its reader |
 |---|---|---|
-| Beyond an exit: a terminal state at which the description ends although reality goes on | the value there (`boundary`); for a sequence goal it depends on the number of cells passed | `linValueRepl`, `gacRepl`; `cont` of `seqCap`. **[checked]** by the mathematics review that the number of cells is needed: at one exit the value is 81/200 with two cells passed and 0 with one |
-| Inside a skipped step: a step beneath which the robot has a finer description or an estimate | a replacement for the step: a contribution c* and a discounted landing kernel K* (`StepInput`) | `linValueRepl`, `gacRepl`, for a state-set goal. For a sequence goal: not examined (see below) |
+| Beyond an exit: a terminal state at which the description ends although reality goes on | the value there (`boundary`); for a sequence goal it depends on the number of cells passed | `linValueRepl`, `gacRepl`, `seqCapRepl`. **[checked]** by the mathematics review that the number of cells is needed: at one exit the value is 81/200 with two cells passed and 0 with one |
+| Inside a skipped step: a step beneath which the robot has a finer description or an estimate | a contribution c* and a discounted landing kernel K* (`StepInput`) | `linValueRepl`, `gacRepl`; `seqCapRepl` reads K* only (see "Sequence goals" below) |
 | Inside a player that stands for several people | a value for each such player and state (`PeopleInputs.group`), for instance the members' part of the sum in equation (3) | none yet: the general form of equation (3), which is not written (Section 11.2) |
 | People whom the model leaves to chance: their behaviour is inside chance moves, and they are not players (ruling 18) | their part of the sum in equation (3), for each state (`PeopleInputs.absent`) | none yet: the general form of equation (3) |
 
-**The input at a skipped step is a replacement.** A step of a model is a state x, a draw
-(e, y) and an action a. The input for a step is a pair (c*, K*):
+**The replacement candidate.** A step of a model is a state x, a draw (e, y) and an action a.
+The data for a step is a pair (c*, K*):
 
 - c* is what the metric's formula collects inside the step;
 - K* is a discounted landing kernel: a finite measure on the states, of total mass at most 1,
   that says with which weight the step ends where. It need not be supported inside the model's
   own landing law.
-
-The value of the step is c* + Σ_{x′} K*(x′) · (what the metric reads on arrival at x′).
 
 ```lean
 structure StepInput (X K V : Type) where
@@ -1630,10 +1648,16 @@ structure StepInputs (S : GameSig) (X K V : Type) where
   step : X → S.E → X → S.A → Option (StepInput X K V)
   boundary : X → ℕ → V
 
+def StepInputs.none [Zero V] : StepInputs S X K V where
+  step := fun _ _ _ _ => Option.none
+  boundary := fun _ _ => 0
+
 def EventGameForm.stepWith [Semiring K] [Zero V] (G : EventGameForm S X K) (w : Move S X → K)
     (I : StepInputs S X K V) (x : X) (e : S.E) (y : X) (a : S.A) : StepInput X K V :=
   (I.step x e y a).getD (G.ownStep w x e y a)
+```
 
+```lean
 def EventGameForm.replKernel [Semiring K] [Zero V] (G : EventGameForm S X K) (w : Move S X → K)
     (I : StepInputs S X K V) (σ : StatePolicy S X K) (κ : Move S X → K) : FinKernel K X X :=
   fun x => (G.pre x).bind fun p => (σ p.1 p.2).bind fun a =>
@@ -1660,51 +1684,131 @@ noncomputable def EventGameForm.gacRepl [Semiring K] (G : EventGameForm S X K)
     (fun m => if G.hit g m then 0 else 1) x
 ```
 
-**[compiled]** (file `V21More`).
+**[compiled]** (file `V21More`). At each step an evaluation uses the data where there are
+some, and else the model's own step (`ownStep`): nothing is collected inside, and the landing
+law is weighted move by move with the weight of Section 2.6.
 
-- At each step an evaluation uses the input where there is one, and else the model's own step
-  (`ownStep`): nothing is collected inside, and the landing law is weighted move by move with
-  the weight of Section 2.6. So the weight per move stays the way in which durations enter,
-  and the machinery takes, per step, a constant and a finite measure on the landing states,
-  with the form's own as the default.
-- `gacRepl` is the general form of equation (1) for a state-set goal. At a state x that is not
-  in the target, with (c*, K*) the step used at (x; e, y, a), and hit = 1 where the draw is a
-  waypoint draw and x′ lies in the target:
+**The formula, in one reading.** For the goal "reach the target g", write B for the value below
+the target. Let (c*, K*) be the step used at (x; e, y, a), and let hit = 1 where the draw (e, y)
+is a waypoint draw and x′ lies in g, and hit = 0 otherwise. Then
 
-  ```text
-  C(x) = [x terminal] · boundary(x)
-         + E_{(e, y), a} ( c* + Σ_{x′} K*(x′) · ( hit + (1 − hit) · C(x′) ) )
-  ```
+```text
+B(x) = [x terminal] · boundary(x, 0)
+       + E_{(e, y), a} ( c* + Σ_{x′} K*(x′) · ( hit + (1 − hit) · B(x′) ) )
+C(x) = 1 if x lies in g, and C(x) = B(x) otherwise.
+```
 
-- *Not proved in Lean:* the defining equation of `linValueRepl` (it needs, as a named
-  hypothesis on the inputs, that every kernel K* charges only states of lower rank), and that
-  with no inputs it is the `linValue` of Section 2.6. Both belong to the batch.
-  **[one route]** for the Lean statements; the mathematics is checked below.
+C is `gacRepl`; B is `linValueRepl` with the arrival terms cm = hit and κ = 1 − hit. Every other
+mention of the replacement in this note and in `model-families.md` refers to this formula.
 
-**Why a replacement and not a factor on the model's own landing law** (a technical decision,
-Section 11.1, item 17; the mathematics review of Version 2, items C2 to C4; the conformance check
-of Version 2, item 6):
+- *What the pair replaces.* K* replaces both the coarse landing law and the weight for the
+  duration of the step. The coarse move's own arrival terms stay: hit and 1 − hit are read with
+  the waypoint flag of the coarse draw (e, y).
+- *The model's own step* is c* = 0 and K*(x′) = (landing law at x′) · w(x; e, y, a, x′).
+- *A target state reached by a draw that is no waypoint draw* is read with B, the value below
+  the target, and not with 1: the goal is attained only at a waypoint (Section 5.3).
 
-1. Ruling 15 lets two descriptions of one part of reality disagree. So the finer description
-   may land where the coarse landing law gives the probability 0, and a factor on that law
-   drops this mass.
-2. A factor K*/P, with P the coarse landing law, exceeds 1 wherever K*(x′) > P(x′). It then
-   breaks `UnitWeight`, and with it the hypothesis of the sub-probability lemmas and the
-   landing bound.
-3. c* must not be scaled by a weight. Example: the goal is attained inside the step for sure;
-   then c* = 1 and K* = 0, and the value of the step is 1. A contribution scaled by the weight
-   0 gives 0.
+**The splice convention.** Where (c*, K*) is computed from a finer model beneath the step
+(Section 9.2, route B), the spliced model is this. Under the action a the play enters the fine
+model by its entry law at once, by a move that is no waypoint move. The fine moves keep their
+weights and their waypoint flags. A fine move into an exit e lands at the coarse state φ(e).
 
-**[checked]** with exact arithmetic (script `repl_input.py`, in private storage) on 700 random
-pairs of a coarse model and a fine model beneath one of its steps:
+- *An exit move carries the waypoint flag of the coarse draw*, for the coarse target.
+- What the fine model collects for the metric inside the step, with its own flags and its own
+  counterpart of the target, is in c*.
+- *Why the coarse flag.* The coarse draw is a waypoint draw and lands for sure at p, which lies
+  in the target, is terminal and has the boundary value 0. The fine model reaches its exit e,
+  with φ(e) = p, by a move that is no waypoint move. The replacement gives c* = 0, K* = {p: 1}
+  and the capability 1. A splice in which the exit move carries the fine flag gives 0.
+- **[checked]** with exact arithmetic on 1000 random pairs of a coarse model and a fine model
+  beneath one of its steps (script `splice_flags.py` in private storage): the replacement
+  equals the splice with this convention in all 1000; with the fine move's own flag at the exits
+  the two differ in 418; in 464 pairs K* charges a state to which the coarse landing law gives
+  the probability 0. Simplification of the script: the fine model starts outside its own
+  counterpart of the target.
+
+**What is proved of it.**
+
+```lean
+def EventGameForm.InputsLower [Semiring K] (G : EventGameForm S X K)
+    (I : StepInputs S X K V) : Prop :=
+  ∀ x e y a s, I.step x e y a = some s → ∀ x', s.kern.Charges x' → G.rank x' < G.rank x
+
+theorem EventGameForm.linValueRepl_eq [Semiring K] [AddCommMonoid V] [Module K V]
+    (G : EventGameForm S X K) (hG : G.RankLaw) {σ : StatePolicy S X K} (hσ : σ.OnMenu G)
+    (w : Move S X → K) {I : StepInputs S X K V} (hI : G.InputsLower I) (cm : Move S X → V)
+    (κ : Move S X → K) (x : X) :
+    G.linValueRepl w I σ cm κ x
+      = (if G.isTerminal x then I.boundary x 0 else 0)
+        + (G.pre x).expect fun p => (σ p.1 p.2).expect fun a =>
+            (G.stepWith w I x p.1 p.2 a).const
+              + (G.stepWith w I x p.1 p.2 a).kern.expect fun x' =>
+                  cm ⟨x, p.1, p.2, a, x'⟩
+                    + κ ⟨x, p.1, p.2, a, x'⟩ • G.linValueRepl w I σ cm κ x'
+
+theorem EventGameForm.linValueRepl_none [Semiring K] [AddCommMonoid V] [Module K V]
+    (G : EventGameForm S X K) (w : Move S X → K) (σ : StatePolicy S X K) (cm : Move S X → V)
+    (κ : Move S X → K) :
+    G.linValueRepl w (StepInputs.none : StepInputs S X K V) σ cm κ
+      = G.linValue w σ cm κ fun _ => 0
+
+theorem EventGameForm.gacRepl_none [Semiring K] (G : EventGameForm S X K) (w : Move S X → K)
+    (σ : StatePolicy S X K) (g : X → Bool) :
+    G.gacRepl w StepInputs.none σ g = G.gac w σ g fun _ => 0
+```
+
+**[proved in scratch]** (the three theorems; the first uses only the axioms `propext`,
+`Classical.choice` and `Quot.sound`).
+
+- `linValueRepl_eq` is the defining equation: the formula above, with general arrival terms.
+  Its hypothesis `InputsLower` asks of the data that every kernel K* charges only states of
+  lower rank. The model's own steps have this by `RankLaw`.
+- With no data the value is the linear value of Section 2.6 with the boundary values 0
+  (`linValueRepl_none`, `gacRepl_none`).
+
+**Checked against a finer model.** With exact arithmetic (script `repl_input.py`, in private
+storage) on 700 random pairs of a coarse model and a fine model beneath one of its steps:
 
 - with (c*, K*) computed from the fine model, the value is that of the spliced model (route B
   of Section 9.2) in all 700, also in the 389 pairs in which the fine model ends where the
   coarse landing law gives the probability 0;
-- the model's own step, given as an input, gives back the plain value (300 of 300);
+- the model's own step, given as data, gives back the plain value (300 of 300);
 - the mass of K* is at most 1 in all 700 (the weights of the fine model are at most 1).
 
-**When a step is a sub-probability, and the landing bound.**
+**The factor candidate.**
+
+```lean
+def EventGameForm.factorStep [Semiring K] (G : EventGameForm S X K) (c : V) (wt : X → K)
+    (e : S.E) (y : X) (a : S.A) : StepInput X K V :=
+  ⟨c, (G.land e y a).reweight wt⟩
+
+theorem EventGameForm.factorStep_own [Semiring K] [Zero V] (G : EventGameForm S X K)
+    (w : Move S X → K) (x : X) (e : S.E) (y : X) (a : S.A) :
+    G.factorStep (0 : V) (fun x' => w ⟨x, e, y, a, x'⟩) e y a = G.ownStep w x e y a
+```
+
+**[proved in scratch]** (by `rfl`). The factor candidate takes, for a step, a weight wt on the
+model's own landing law P and a contribution c beside it: K*(x′) = P(x′) · wt(x′).
+
+- *Which pairs it can express.* A pair (c*, K*) has a factor form exactly if K* charges only
+  states that P charges; the weight is then K*/P. It exceeds 1 wherever K*(x′) > P(x′): with
+  P = {p: 1/4, q: 3/4} and a fine model that ends at p for sure, the weights are 4 and 0. The
+  step is still a sub-probability, since Σ P · wt = Σ K* ≤ 1, but `UnitWeight` fails (the
+  mathematics review of Version 2, item C4: 283 of 600 pairs).
+- *What it drops otherwise.* A weight on P cannot put mass where P has none. Of the 389 pairs of
+  `repl_input.py` in which K* has such mass, the factor form with the weight K*/P on the support
+  differs from the splice in 336 and agrees in 53: exactly the pairs in which the sum, over the
+  x′ outside the support, of K*(x′) times what the metric reads at x′ is 0 (the mathematics
+  review of Version 2, item C3, with its own scripts: 312 and 44 of 356).
+- *The contribution is not scaled by the weight.* Example: the goal is attained inside the step
+  for sure; then c* = 1 and K* = 0, and the value of the step is 1. A contribution scaled by
+  the weight 0 gives 0.
+- Ruling 15 lets two descriptions of one part of reality disagree, so the support condition is
+  not granted. For metrics that are linear in the numbers at the boundary, the refinement axiom
+  of Section 8.7 forces the data of candidate (i); candidate (ii) represents them only where
+  the supports agree.
+
+**Sub-probability, and the landing bound.**
 
 ```lean
 def EventGameForm.replStep [Semiring K] [Zero V] (G : EventGameForm S X K) (w : Move S X → K)
@@ -1720,123 +1824,86 @@ theorem EventGameForm.replStep_isSubProb [Semiring K] [PartialOrder K] [IsOrdere
     (hσ : σ.LegalAtDraws G) {w : Move S X → K} {I : StepInputs S X K V}
     (hI : G.StepsSubProb w I) (x : X) : (G.replStep w I σ x).IsSubProb
 
-def EventGameForm.StepsBelow [Semiring K] [LE K] [Zero V] (G : EventGameForm S X K)
-    (w : Move S X → K) (I : StepInputs S X K V) (bound : X → K) : Prop :=
-  ∀ x e y a x', (G.stepWith w I x e y a).kern.toFinsupp x' ≤ bound x'
+structure EventGameForm.LandsBelow [Semiring K] [PartialOrder K] [Zero V]
+    (G : EventGameForm S X K) (w : Move S X → K) (I : StepInputs S X K V) (bound : X → K) :
+    Prop where
+  ending : ∀ x e y a, G.wp e y = true →
+    ∀ x', (G.stepWith w I x e y a).kern.toFinsupp x' ≤ bound x'
+  inside : ∀ x e y a, G.wp e y = false → (G.stepWith w I x e y a).kern.IsSubProb
 ```
 
 **[proved in scratch]** (the theorem).
 
 - `StepsSubProb`: every step that the evaluation uses has a kernel that is not negative and has
-  a mass of at most 1. With it, one step of the model with inputs is a sub-probability. This
-  is the right hypothesis: `UnitWeight`, which bounds the weight of every single move, is
+  a mass of at most 1. With it, one step of the model with data is a sub-probability. This is
+  the right hypothesis: `UnitWeight`, which bounds the weight of every single move, is
   sufficient for the model's own steps and is not necessary.
-- `StepsBelow bound`: K*(x′) ≤ bound(x′) for every step. "The landing bound implies capability at
-  most volume" (Section 5.6) holds with inputs only if the bound Ψ({x′})/p₀ is asked of the
-  kernels K* themselves. The landing law of the coarse model does not give it. Example: Ψ({p})/p₀
-  = 1/4, the coarse landing law gives p the probability 1/4, and the fine model ends at p for
-  sure: K*(p) = 1, and the capability of the goal [p] is 1 (the mathematics review of Version 2,
-  item C4). The statement of Section 5.6 with inputs is **[one route]**.
+- `LandsBelow bound`: a step whose draw is a waypoint draw, and so ends an event, has
+  K*(x′) ≤ bound(x′) at every x′; every other step has a kernel of mass at most 1. It replaces
+  `StepsBelow` of Version 2.1, which asked the bound of every step and is neither necessary nor
+  sufficient. Two examples on a path x → m → p, where the first step stays inside an event and
+  the second ends it:
+  - *Not necessary.* With K*(m) = 1 on the first step and K*(p) = 1/4 = bound(p) on the second,
+    the kernel to the next waypoint gives p the weight 1/4, within the bound; but
+    bound(m) = 0 < K*(m), so `StepsBelow` fails.
+  - *Not sufficient.* With bound(m) = 2 and K*(m) = 2 on the first step, and
+    K*(p) = bound(p) = 1/4 on the second, every step is within the bound, and the kernel to the
+    next waypoint gives p the weight 1/2 > 1/4. `LandsBelow` excludes this by the mass condition
+    on the steps that do not end an event.
+- The bound of Section 5.6 is Ψ({x′})/p₀, and it has to be asked of the kernels K* themselves;
+  the landing law of the coarse model does not give it. Example: Ψ({p})/p₀ = 1/4, the coarse
+  landing law gives p the probability 1/4, and the fine model ends at p for sure: K*(p) = 1, and
+  the capability of the goal [p] is 1 (the mathematics review of Version 2, item C4).
+- "The landing bound implies capability at most volume" (Section 5.6) with data, under
+  `LandsBelow`: **[one route]**.
 
-**The factor form** is the special case in which K* is supported inside the model's own
-landing law P: K*(x′) = P(x′) · w(x′), with the weight w = K*/P in place of the model's own
-weight. Then the weight per move alone carries K*, and the existing machinery of weights per
-move reads it:
-
-```lean
-def EventGameForm.factorStep [Semiring K] (G : EventGameForm S X K) (c : V) (wt : X → K)
-    (e : S.E) (y : X) (a : S.A) : StepInput X K V :=
-  ⟨c, (G.land e y a).reweight wt⟩
-
-structure Inputs (S : GameSig) (X K V : Type) where
-  skipped : Move S X → Bool
-  weight : Move S X → K
-  const : Move S X → V
-  boundary : X → ℕ → V
-
-def EventGameForm.weightWith (G : EventGameForm S X K) (δ : WaitLaw K → K)
-    (I : Inputs S X K V) : Move S X → K :=
-  fun m => if I.skipped m then I.weight m else δ (G.hold m)
-
-def Inputs.contrib [Zero V] (I : Inputs S X K V) : Move S X → V :=
-  fun m => if I.skipped m then I.const m else 0
-
-def Inputs.none [Zero K] [Zero V] : Inputs S X K V where
-  skipped := fun _ => false
-  weight := fun _ => 0
-  const := fun _ => 0
-  boundary := fun _ _ => 0
-
-example [Zero K] [Zero V] (G : EventGameForm S X K) (δ : WaitLaw K → K) :
-    G.weightWith δ (Inputs.none : Inputs S X K V) = G.weight δ := rfl
-
-example [Zero K] [Zero V] : (Inputs.none : Inputs S X K V).contrib = fun _ => 0 := rfl
-```
+**Sequence goals.**
 
 ```lean
-noncomputable def linValueWith [AddCommMonoid V] [Module K V] (w : Move S X → K)
-    (c : Move S X → V) (σ : StatePolicy S X K) (cm : Move S X → V) (κ : Move S X → K)
-    (cont : X → V) : X → V :=
-  G.toBase.linValue (fun _ => 1) σ (fun m => c m + w m • cm m) (fun m => w m * κ m) cont
+def EventGameForm.seqKernelRepl [Semiring K] (G : EventGameForm S X K) (w : Move S X → K)
+    (I : StepInputs S X K K) (legs : List (EventGameForm.Leg S X K)) :
+    FinKernel K (X × ℕ) (X × ℕ) := fun s =>
+  match legs[s.2]? with
+  | none => FinDist.zero
+  | some st => (G.pre s.1).bind fun p => (st.1 p.1 p.2).bind fun a =>
+      ((G.stepWith w I s.1 p.1 p.2 a).kern.reweight fun x' =>
+        if G.wp p.1 p.2 && !st.2 x' then 0 else 1).map fun x' =>
+          (x', if G.wp p.1 p.2 then s.2 + 1 else s.2)
 
-theorem linValueWith_eq [AddCommMonoid V] [Module K V] (hG : G.RankLaw) (w : Move S X → K)
-    (c : Move S X → V) (σ : StatePolicy S X K) (hσ : σ.OnMenu G) (cm : Move S X → V)
-    (κ : Move S X → K) (cont : X → V) (x : X) :
-    G.linValueWith w c σ cm κ cont x
-      = (if G.isTerminal x then cont x else 0)
-        + (G.moveLaw σ x).expect fun m =>
-            c m + w m • (cm m + κ m • G.linValueWith w c σ cm κ cont m.dst)
+noncomputable def EventGameForm.seqCapRepl [Semiring K] (G : EventGameForm S X K)
+    (w : Move S X → K) (I : StepInputs S X K K) (legs : List (EventGameForm.Leg S X K))
+    (x : X) : K :=
+  linSolve (fun s : X × ℕ => G.rank s.1) (G.seqConst legs.length I.boundary)
+    (G.seqKernelRepl w I legs).toKern (x, 0)
 
-theorem linValueWith_zero [AddCommMonoid V] [Module K V] (w : Move S X → K)
-    (σ : StatePolicy S X K) (cm : Move S X → V) (κ : Move S X → K) (cont : X → V) :
-    G.linValueWith w (fun _ => 0) σ cm κ cont = G.linValue w σ cm κ cont
-
-noncomputable def gacBelowWith (w : Move S X → K) (c : Move S X → K) (σ : StatePolicy S X K)
-    (g : X → Bool) (cont : X → K) : X → K :=
-  G.linValueWith w c σ (fun m => if G.hit g m then 1 else 0)
-    (fun m => if G.hit g m then 0 else 1) cont
-
-noncomputable def gacWith (w : Move S X → K) (c : Move S X → K) (σ : StatePolicy S X K)
-    (g : X → Bool) (cont : X → K) (x : X) : K :=
-  if g x then 1 else G.gacBelowWith w c σ g cont x
-
-noncomputable def HumanModel.capabilityWith {F A : Type} [Semiring K]
-    (H : HumanModel S F A X K) (G : EventGameForm S X K) (δ : WaitLaw K → K)
-    (I : Inputs S X K K) (π : Profile S K) (h : S.M) : Meaning X → List A → X → K
-  | .reach t, [a] =>
-      G.gacWith (G.weightWith δ I) I.contrib (H.aimed G π h a) t fun x => I.boundary x 0
-  | .waypoints cells, as =>
-      G.seqCap (G.weightWith δ I) ((as.map (H.aimed G π h)).zip cells) I.boundary
+noncomputable def HumanModel.capabilityRepl [Semiring K] (H : HumanModel S F A X K)
+    (G : EventGameForm S X K) (w : Move S X → K) (I : StepInputs S X K K) (π : Profile S K)
+    (h : S.M) : Meaning X → List A → X → K
+  | .reach t, [a] => G.gacRepl w I (H.aimed G π h a) t
+  | .waypoints cells, as => G.seqCapRepl w I ((as.map (H.aimed G π h)).zip cells)
   | .reach _, _ => fun _ => 0
 
-theorem HumanModel.capabilityWith_none {F A : Type} [Semiring K] (H : HumanModel S F A X K)
-    (G : EventGameForm S X K) (δ : WaitLaw K → K) (π : Profile S K) (h : S.M) (μ : Meaning X)
+theorem HumanModel.capabilityRepl_none [Semiring K] (H : HumanModel S F A X K)
+    (G : EventGameForm S X K) (w : Move S X → K) (π : Profile S K) (h : S.M) (μ : Meaning X)
     (as : List A) :
-    H.capabilityWith G δ (Inputs.none : Inputs S X K K) π h μ as
-      = H.capability G (G.weight δ) π h (fun _ _ => 0) μ as
+    H.capabilityRepl G w StepInputs.none π h μ as
+      = H.capability G w π h (fun _ _ => 0) μ as
 ```
 
-**[proved in scratch]** (the three theorems). `skipped` marks the moves of the steps that have
-an input; `weight` is w and `const` is c*, the same at every move of a step. In words, at a
-state x that is not in the target:
+**[compiled]**; **[proved in scratch]** (the theorem, with `seqCapRepl_none`).
 
-```text
-C(x) = [x terminal] · boundary(x) + E_m ( c(m) + w(m) · ( hit(m) + (1 − hit(m)) · C(x′) ) )
-```
+- A replaced step keeps the waypoint flag of its draw, as for a state-set goal. What the data
+  collect inside the step (c*) is not read: a waypoint of a finer model inside the step does not
+  count for a sequence goal of the coarser model, and the data have no slot for the number of
+  cells passed inside a step. A candidate that reads them is not written (Section 9.2, "Not
+  examined").
+- `capabilityRepl` is the general form of equation (1) in the replacement candidate: a
+  state-set goal reads `gacRepl`, a sequence goal `seqCapRepl`. With no data it is the
+  capability of Section 6.4 with the boundary values 0.
+- Since a sequence goal reads only the kernels, "capability at most volume" with data has
+  `LandsBelow` as its hypothesis for both kinds of goal; **[one route]** for both.
 
-- The contribution rides beside the weight and is not multiplied by it (`linValueWith`). The
-  `linValue w` of Section 2.6 alone scales the contribution by the weight and cannot carry c*.
-- With no inputs this is the capability of Section 6.4 with the boundary values 0
-  (`capabilityWith_none`).
-- *Its limits.* It equals the replacement exactly if the sum, over the states x′ to which P gives
-  the probability 0, of K*(x′) times what the metric reads at x′ is 0. **[checked]**
-  (`repl_input.py`: of the 389 pairs with mass of K* outside the support, the two differ in 336
-  and agree in 53, and these are exactly the pairs in which that sum is 0; the mathematics review
-  of Version 2, item C3, found the same with its own scripts: 312 and 44 of 356). Its weight
-  exceeds 1 wherever K*(x′) > P(x′) (283 of 600 pairs in that review); the step is then still a
-  sub-probability, since Σ P · w = Σ K* ≤ 1, but `UnitWeight` fails.
-- So the factor form is a way of computing where the support condition holds. The replacement
-  is the definition.
+**People inside a player, and people left to chance.**
 
 ```lean
 structure PeopleInputs (S : GameSig) (X V : Type) where
@@ -1844,21 +1911,19 @@ structure PeopleInputs (S : GameSig) (X V : Type) where
   absent : X → V
 ```
 
-**[compiled]** A placeholder: it fixes what the two inputs of the last two rows of the table
-are indexed by, and has no reader until the general form of equation (3) is written.
-`relevant` lists players only, so a human left to chance cannot be in it; its power enters
-here.
+**[compiled]** A placeholder of the replacement candidate: it fixes what the data of the last
+two rows of the table are indexed by, and has no reader until the general form of equation (3)
+is written. `relevant` lists players only, so a human left to chance cannot be in it; its power
+enters here. Who is counted at all is the candidate's rule (ruling 28; Section 6.6).
 
-- **A sequence goal** reads the boundary values, and in the factor form the weights. What the
-  waypoints of a finer model inside a skipped step count for in a sequence goal of the coarser
-  model is not examined (Section 9.3). A replacement for a sequence goal would have to say how
-  many cells are passed inside the step; there is no slot for it.
-- *Brackets.* An input that is known only as a range is a pair of inputs, a lower and an upper
-  one; it has no type of its own. A formula that is monotone in its inputs is evaluated at both.
-  The linear recursion is monotone in boundary values and contributions for kernels that are not
-  negative (`linSolve_mono`), and monotone in the kernel only for values that are not negative
-  (`linSolve_mono_kernel`). Through equations (2) to (4) monotonicity holds for positive exponents
-  only (the mathematics review of Version 2, item F3). An input that is only a set of
+**Brackets, and where the numbers are stored.**
+
+- An input that is known only as a range is a pair of inputs, a lower and an upper one; it has
+  no type of its own. A formula that is monotone in its inputs is evaluated at both. The linear
+  recursion is monotone in boundary values and contributions for kernels that are not negative
+  (`linSolve_mono`), and monotone in the kernel only for values that are not negative
+  (`linSolve_mono_kernel`). Through equations (2) to (4) monotonicity holds for positive
+  exponents only (the mathematics review of Version 2, item F3). An input that is only a set of
   possibilities is the same idea as ambiguity inside a model (ruling 18).
 - *The plan stores such numbers with each level*, as "annotations per metric". Section 10.2
   lists the passages.
@@ -2367,24 +2432,29 @@ models side by side.
    exact; the mathematics review of Version 2, item A6); the rest is
    **[one route]**.
 2. *A fine model beneath one pair of a coarse state and a coarse action* (the case of the
-   nested-model drafts; `model-families.md`, Section 6). The coarse step is replaced by the
-   affine summary of the fine model: a constant c* and a kernel K* onto the coarse landing
-   states, both computed by the metric. Two routes: (c*, K*) as a replacement input at the
-   coarse step (route A, Section 7.2), or one spliced model (route B).
+   nested-model drafts; `model-families.md`, Section 6). For a metric that is linear in its
+   boundary values, the fine model acts on the coarse values as an affine map: a constant c* and
+   a kernel K* onto the coarse landing states, both computed by the metric from the fine model.
+   Two routes: (c*, K*) as the data of the replacement candidate at the coarse step (route A,
+   Section 7.2), or one spliced model (route B), with the splice convention of Section 7.2
+   (exit moves carry the waypoint flag of the coarse draw).
    - They agree. **[checked]** with exact arithmetic on 700 random pairs of models, in 389 of
      which the fine model can end where the coarse landing law gives the probability 0
-     (`v2-scripts/repl_input.py` in private storage).
-   - Version 2 had route A in the factor form, a weight K*/P₀ on the coarse landing law. That form
-     agrees with route B exactly if the mass of K* outside the support of the coarse landing law
-     is read as 0 by the metric (Section 7.2). **[checked]** by the script above, by
-     `v2-scripts/refine_pair.py` (300 pairs with the support condition) and by the mathematics
-     review of Version 2, items C1 and C3 (600 of 600 with the condition; 312 of 356 differ
-     without it).
+     (`v2-scripts/repl_input.py` in private storage), and for the capability with explicit
+     waypoint flags on 1000 pairs (`v2-scripts/splice_flags.py`).
+   - The factor candidate, a weight K*/P₀ on the coarse landing law, agrees with route B exactly
+     if the mass of K* outside the support of the coarse landing law is read as 0 by the metric
+     (Section 7.2). **[checked]** by the script above, by `v2-scripts/refine_pair.py` (300 pairs
+     with the support condition) and by the mathematics review of Version 2, items C1 and C3
+     (600 of 600 with the condition; 312 of 356 differ without it).
    - Route A needs of the core a contribution that is not scaled by a weight and a kernel per
      step (Section 7.2). Route B needs an operation on models that is not designed.
    - In the consistent case the summary is the model's own step: c* = 0, and K* is the coarse
      landing law times the metric's weight of the coarse law of the waiting time.
      **[checked]** (296 random pairs, exact; the mathematics review of Version 2, item C5).
+   - That route A computes the metric of the spliced model is the refinement axiom of
+     Section 8.7, for linear metrics. For the candidate metric with ρ ≠ 1 the pair (c*, K*) is
+     not enough (Section 8.7).
 3. *Two models neither of which contains the other* (ruling 13; `model-families.md`,
    Section 7). Each hands over to the other at some of its exits. A linear quantity over the
    two models is the solution of one joined linear system on the states of both, with the
@@ -2412,8 +2482,8 @@ beyond the one statement on the count; how a family is stored in a robot's state
 
 - *Exits.* A terminal state is a state where the description ends. The boundary values are an
   argument (Section 7.2). No marker for exits is added now (Section 11.1, item 6).
-- *Skipped steps.* A replacement, a contribution and a landing kernel, for a step
-  (Section 7.2).
+- *Skipped steps.* No form is fixed (ruling 30). The replacement candidate takes a contribution
+  and a landing kernel for a step (Section 7.2); the common types carry neither.
 - *One discount rate for each place of discounting.* The factors of two models are e^(−ωu₁)
   and e^(−ωu₂) (ruling 20); in a generic field they are tied (`Discount.Tied`). So a metric
   over two models discounts consistently; boundary values are values at a moment and need no
@@ -2565,8 +2635,8 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
 
 ### 11.1 Technical choices, each with a recommendation
 
-Items 16 to 20 are new in Version 2.1. Item 17 is a technical decision taken for this version;
-it is listed so that the user sees it.
+Items 16 to 20 were new in Version 2.1. Item 17 is no longer a decision of the note
+(ruling 30).
 
 1. **Where the duration of an event sits.** On the move that ends the event; the sub-moves before
    it take no time (recommended; Section 2.5). Today's code puts the factor on the first draw of a
@@ -2577,7 +2647,8 @@ it is listed so that the user sees it.
    2.5).
 2. **How the machinery takes the discount.** A weight for each move (recommended; Section 2.6).
    This is how durations enter. Version 1's weight function on laws cannot depend on the landing
-   state. The inputs at skipped steps do not enter through the weight (item 17).
+   state. The data of the replacement candidate at skipped steps do not enter through the
+   weight (Section 7.2).
 3. **Where a believed policy must be legal.** At the draws of the form, and only there; this
    version has this one notion (`LegalAtDraws`, Section 3.4). The core's `Legal` asks a
    probability at every pair of an event type and a state with a non-empty menu, and no
@@ -2594,9 +2665,11 @@ it is listed so that the user sees it.
    nothing in Stage 2 would read a marker.
 7. **The boundary values of a sequence goal**: by state and number of cells passed (recommended;
    Section 7.2 shows that the state alone is not enough).
-8. **Inputs and the abstract objects**: the twelve objects stay objects of models without exits
-   and without inputs (recommended; ruling 12); or each object takes the inputs of Section 7.2
-   now, and all 35 axioms carry them.
+8. **Numbers at blind spots and the abstract objects**: the twelve objects stay objects of
+   models without exits and without blind spots (recommended; ruling 12). A candidate for models
+   with blind spots is an object of the form `GACObjectAt K D`, with the type `D` of its data
+   chosen by the candidate (ruling 30; Section 8.1). The alternative, every object with a slot of
+   one fixed type, would fix a form, which ruling 30 excludes.
 9. **Fixed times** as whole numbers of the time unit (recommended), or as scalars. With scalars a
    metric could not compute γ to the power of the time in a generic field.
 10. **The time unit and the discount.** The time unit is a field of `WorldModel` (recommended;
@@ -2623,17 +2696,15 @@ it is listed so that the user sees it.
     the recorded action is the mover's own, and no other player reads it. It does widen what
     "information state" contains in ruling 12, and no ruling says so. The alternatives: a joint
     law as a datum of its own beside the policies; or products only.
-17. **The input at a skipped step is a replacement, not a factor** (a technical decision of the
-    main session; Section 7.2). For a step (x; e, y, a) the input is a pair (c*, K*): c* is what
-    the metric's formula collects inside the step, and K* is a discounted landing kernel, a finite
-    measure of mass at most 1 on the coarse landing states. The value of the step is c* + Σ
-    K*(x′)·V(x′). Three reasons. (a) Ruling 15 lets two models disagree, so the finer description
-    may land where the coarse landing law gives the probability 0, and a factor on that law drops
-    this mass. (b) A factor K*/P can exceed 1, and then the hypothesis of the sub-probability
-    lemmas and the landing bound fail. (c) c* must not be scaled by a weight. The default, with no
-    input, is the model's own step: c* = 0 and K* the landing law times the weight of the move.
-    The factor form of Version 2 is the special case in which K* is supported inside the coarse
-    landing law. **[checked]** (script `repl_input.py`, Section 7.2).
+17. **Numbers at blind spots: which candidates to carry.** Ruling 30 makes the form a part of
+    each candidate metric, so this is no longer a decision of the note, as it was in
+    Version 2.1. Recommended: carry the replacement candidate (a pair (c*, K*) for a step,
+    Section 7.2) as the machinery of the linear part, because for metrics that are linear in
+    the boundary values the refinement axiom forces exactly these data (Section 8.7); keep the
+    factor candidate as its special case where the supports agree; and give the candidate
+    metric with ρ ≠ 1 its own data, a vector of moments, only once the user decides whether it
+    should satisfy the truncation axiom. **[checked]** (scripts `repl_input.py` and
+    `splice_flags.py`, Section 7.2).
 18. **The list of counted humans inside equation (4).** `TPObject` and `LPObject` take one list
     and use it at every later state: the list is fixed at the state of evaluation (recommended; it
     is the reading recorded with ruling 12). A metric that reads the relevant humans afresh at

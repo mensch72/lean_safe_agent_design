@@ -260,30 +260,44 @@ states. For such a quantity the fine model acts on the coarse values as an affin
   discounted weight with which the step ends in x′.
 
 Both depend on the metric's parameters and on the policies, so the metric computes them; they
-are inputs of its formula and no data of a model (ruling 16).
+are no data of a model (ruling 16). How a metric takes such numbers is part of each candidate
+metric (ruling 30); the pair (c*, K*) is the data of the *replacement candidate*. The affine
+form holds for quantities that are linear in the boundary values; for the candidate metric with
+ρ ≠ 1 it does not (`model-design.md`, Section 8.7).
 
 **Two routes.**
 
-- *A, a replacement input at the coarse step.* M₀ is evaluated as it is, except at the step
-  (x*, a*). There the value of the step is c* + Σ_{x′} K*(x′) · (what the metric reads on
-  arrival at x′), with c* and K* in place of the model's own landing law and weights. This is
-  the input "inside a skipped step" (`model-design.md`, Section 7.2). Of the core it needs,
-  per step, a constant that is not scaled by any weight and a finite measure on the landing
-  states. K* may give weight to coarse states to which the landing law of M₀ gives none.
+- *A, the replacement at the coarse step.* M₀ is evaluated as it is, except at the step
+  (x*, a*). There c* and K* stand in place of the model's own landing law and of the weight for
+  the duration of the step; the coarse move's own arrival terms stay. The formula, in the one
+  reading used everywhere, is that of `model-design.md`, Section 7.2: with B the value below the
+  target and hit read with the waypoint flag of the coarse draw,
+  B(x) = [x terminal] · boundary(x) + E ( c* + Σ_{x′} K*(x′) · (hit + (1 − hit) · B(x′)) ),
+  and C(x) = 1 in the target, B(x) elsewhere. Of the core it needs, per step, a constant that is
+  not scaled by any weight and a finite measure on the landing states. K* may give weight to
+  coarse states to which the landing law of M₀ gives none.
 - *B, one spliced model.* The step (x*, a*) of M₀ is replaced by M₁: under a* the play enters
-  M₁ by ε at once, and each exit e is identified with φ(e). The single-level formula is applied
-  to this one model. This needs an operation on models (the sum of the two types of states, one
-  signature for both, the waypoint flags of the spliced form, the policies and records of
-  both). It is not designed; Stage 6.
+  M₁ by ε at once, by a move that is no waypoint move, and each exit e is identified with φ(e).
+  The single-level formula is applied to this one model. This needs an operation on models (the
+  sum of the two types of states, one signature for both, the waypoint flags of the spliced form,
+  the policies and records of both). It is not designed; Stage 6.
+- *The splice convention for waypoint flags.* A fine move into an exit carries the waypoint flag
+  of the coarse draw, for the coarse target. What M₁ collects inside the step, with its own
+  flags and its own counterpart of the target, is in c*. Example: the coarse draw is a waypoint
+  draw and lands for sure at p, in the target, terminal, with the boundary value 0; M₁ reaches
+  its exit e with φ(e) = p by a move that is no waypoint move. Route A gives 1; a splice in
+  which the exit move kept the fine flag would give 0.
 
 **The check.** The two routes give the same values. The reason is that the recursion is linear
 in its boundary values. Checked with exact rational arithmetic on 700 random pairs of models
 (models without cycles, 4 to 6 coarse states, 3 to 5 fine states of which two are exits, a
 random weight and contribution for each move): the routes agree in all 700. In 389 of them M₁
-can end at a coarse state to which M₀ gives the probability 0. The script (`repl_input.py`) is
-in private storage.
+can end at a coarse state to which M₀ gives the probability 0. For the capability with explicit
+waypoint flags, on 1000 random pairs: route A equals the splice with the convention above in
+all 1000; a splice with the fine flag at the exits differs from it in 418. The scripts
+(`repl_input.py`, `splice_flags.py`) are in private storage.
 
-**The factor form of route A**, which Version 2 of this note had: the weight
+**The factor candidate**, which Version 2 of this note had as the form of route A: the weight
 K*(x′) / P₀(x′ | x*, a*) on M₀'s own landing law, with the contribution c* beside it.
 
 - It is the replacement exactly if the mass of K* outside the support of P₀ counts for
@@ -299,9 +313,9 @@ K*(x′) / P₀(x′ | x*, a*) on M₀'s own landing law, with the contribution 
   inside the step for sure, c* = 1 and K* = 0; the value of the step is 1 (the same review,
   item C2).
 
-Ruling 15 lets M₀ and M₁ disagree, so the support condition is not granted. The replacement is
-therefore the general shape of the input, and the factor form a way of computing it where the
-condition holds.
+Ruling 15 lets M₀ and M₁ disagree, so the support condition is not granted. Of the two
+candidates, the replacement is the more general, and the factor candidate a way of computing it
+where the condition holds; neither is fixed by the framework (ruling 30).
 
 **The consistent case.** Suppose that the landing law of M₀ at (x*, a*) is the image under φ of
 the law of the exits of M₁ from ε, that the duration law of each move to x′ has the discount of
