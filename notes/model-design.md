@@ -1026,7 +1026,9 @@ mover of the group, the law of the action is a function of that mover's own info
   (**[checked]**, Section 3.3; not proved in Lean). It does not have `Uncorrelated` over all
   tuples (Section 3.3).
 - The requirement on the analyst's finest model and the condition of the bridges are to be
-  stated in this form. For a record it is `HumanModel.UncorrelatedAtDraws` (**[compiled]**).
+  stated in this form. For a record it is `HumanModel.UncorrelatedAtDraws`, asked of the joint
+  law and of the laws under the aims of the relevant humans' goals (**[compiled]**;
+  Section 6.3).
 
 ### 3.6 What changes in the files
 
@@ -1531,24 +1533,38 @@ def HumanModel.TrajectoryGoals [DivisionRing K] [LT K]
 
 ```lean
 def HumanModel.UncorrelatedAtDraws [Semiring K] (H : HumanModel S F A X K)
-    (G : EventGameForm S X K) : Prop :=
-  H.joint.UncorrelatedAtDraws G H.believed ∧ ∀ h a, (H.cond h a).UncorrelatedAtDraws G H.believed
+    (G : EventGameForm S X K) (fam : F → GoalFamily Γ A M) : Prop :=
+  H.joint.UncorrelatedAtDraws G H.believed ∧
+    ∀ x, ∀ h ∈ H.relevant x, ∀ g, (fam (H.goals h)).carrier g →
+      ∀ a ∈ (fam (H.goals h)).aims g, (H.cond h a).UncorrelatedAtDraws G H.believed
+
+theorem HumanModel.uncorrelatedAtDraws_of_uncorrelated [Semiring K] {H : HumanModel S F A X K}
+    (hH : H.Uncorrelated) (G : EventGameForm S X K) (fam : F → GoalFamily Γ A M) :
+    H.UncorrelatedAtDraws G fam
 
 def HumanModel.PaperSetting [DecidableEq S.M] [Semiring K] (H : HumanModel S F A X K)
     (G : EventGameForm S X K) (fam : F → GoalFamily Γ A M) : Prop :=
-  H.UncorrelatedAtDraws G ∧ ∀ x, ∀ h ∈ H.relevant x, H.OthersIgnoreAim G fam h
+  H.UncorrelatedAtDraws G fam ∧ ∀ x, ∀ h ∈ H.relevant x, H.OthersIgnoreAim G fam h
 ```
 
-**[compiled]** (file `V21More`). The paper's equation (1) reads a product: the policy of h for
-its goal, and one policy of the others that does not depend on that goal. Inside the framework
-this is two properties together: the believed behaviour is uncorrelated at the draws
-(Section 3.5), and for every human that is relevant at some state the players other than h do
-not react to the aim of h. The second alone is not enough. Example: one goal of h is "both
-humans choose alike"; under its aim the believed joint law gives (L, L) and (R, R) the
-probability 1/2 each, under another aim (L, R) and (R, L). The other human chooses L half of the
-time under both aims, so `OthersIgnoreAim` holds. The capability of the goal is 1 with the
-believed joint law and 1/2 with the product of the marginals, which is what the paper's formula
-computes. **[one route]**
+**[compiled]** (file `V21More`); the theorem **[proved in scratch]**.
+
+- *What is quantified.* The joint law, and the law under every aim of a goal in the carrier of
+  a human who is relevant at some state, as in `OthersIgnoreAim` and in the legality of the
+  record (`cond_legal`). States that are terminal need no clause: the form makes no draw there.
+  Version 2.2 asked it of every human and every label. Then a model of the paper's form could
+  fail `PaperSetting` through a correlated law at a label that is no goal of anyone, which the
+  laws of the first domain do not constrain (the check of Version 2.2, finding 7).
+
+The paper's equation (1) reads a product: the policy of h for its goal, and one policy of the
+others that does not depend on that goal. Inside the framework this is two properties together:
+the believed behaviour is uncorrelated at the draws (Section 3.5), and for every human that is
+relevant at some state the players other than h do not react to the aim of h. The second alone
+is not enough. Example: one goal of h is "both humans choose alike"; under its aim the believed
+joint law gives (L, L) and (R, R) the probability 1/2 each, under another aim (L, R) and (R, L).
+The other human chooses L half of the time under both aims, so `OthersIgnoreAim` holds. The
+capability of the goal is 1 with the believed joint law and 1/2 with the product of the
+marginals, which is what the paper's formula computes. **[one route]**
 
 ### 6.4 The capability of a goal, read from the record
 
@@ -2462,11 +2478,12 @@ example : (dropHuman (0 : Fin 2) bothSame).toFinsupp
 actions of the humans other than h. The two properties compare these laws at every state that
 is not terminal: between two goals of h, and between a goal of h and no condition. They are
 stated on the joint laws themselves, so no order of sub-moves occurs in them. The first part of
-`PaperSetting` reads, in the first domain: every law `cond h g s` and `joint s` is the product
-of its marginals; the interpretation of a product is uncorrelated at the draws (**[checked]**,
-Section 3.3). The example: the two laws of Section 6.3, (L, L) or
-(R, R) and (L, R) or (R, L), give the other human the same law. That the general properties of
-the interpreted record are equivalent to these is an obligation of the batch (Section 11.2).
+`PaperSetting` reads, in the first domain: every law `cond h g s`, for a relevant human h and
+a goal g of h, and every law `joint s` is the product of its marginals; the interpretation of
+a product is uncorrelated at the draws (**[checked]**, Section 3.3). The example: the two laws
+of Section 6.3, (L, L) or (R, R) and (L, R) or (R, L), give the other human the same law. That
+the general properties of the interpreted record are equivalent to these is an obligation of
+the batch (Section 11.2).
 
 ### 8.3 The first domain as a predicate
 
@@ -3496,3 +3513,4 @@ decision asked, or leaves it open; the reason is given.
 | K1. Across a boundary, (1) reads B, the value below the target, not C; correct 7.2, 8.7 and the summary; the first domain is unaffected; B is one of the metric's own quantities (ruling 31 (a)) | B is in the continuation datum D; 7.2 says that the formula reads hit + (1 − hit) · B at arrival, that `boundary` is B, gives the counterexample, and says why the first domain needs only C; the theorem of 8.7 claims (1) to (5) on the first domain and the general (1) on every domain with B; the splice check names the case of an entry state in the target, which the check of Version 2.2 covered; the summary with K10 | 7.2, 8.7 |
 | K2. The data at blind spots are per human and goal; make the type of `GACObjectAt` say so, compile, correct the stated case | `GACObjectAt` takes an argument of type S.M → Γ → D S X; the replacement candidate takes `StepInputs` for each human and goal, with the example of two goals at one exit; compiled again with the files that import it | 7.2, 8.1, 11.1 (item 8) |
 | K5. Restore ruling 12: the relevant humans are a field and an argument of the aggregating metrics; the candidates' rules (A), (B), (C) act within it; mark the combination as a reading | PP, TP and LP take an argument of type X → List S.M, by default `relevant`, and their first-domain versions one list; (A), (B) and (C) are stated within the argument; the combination is marked as a reading in 6.6, 8.1, 11.1 and 11.2; compiled; the summary with K10 | 1.2, 6.6, 7.1, 8.1, 8.6, 11.1 (item 14), 11.2 (item 7), 12.2 |
+| K7. Restrict `UncorrelatedAtDraws` as `OthersIgnoreAim` is restricted; compile; restate `PaperSetting` | `HumanModel.UncorrelatedAtDraws` takes the goal family and asks only the joint law and the laws under the aims of goals in the carrier of relevant humans; draws exist only at states that are not terminal; `PaperSetting` restated with it; a record uncorrelated at every tuple is uncorrelated at the draws, proved; compiled | 3.5, 6.3, 8.2 |
