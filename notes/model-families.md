@@ -1,6 +1,6 @@
 # Families of models of partial scope: what a modeller holds, and what a metric on two models needs
 
-Status: a working note of 4 December 2026, on paper only, revised with Version 2.1 of
+Status: a working note of 4 December 2026, on paper only, revised with Versions 2.1 and 2.2 of
 `model-design.md`. Nothing in it is applied, and it contains no Lean. It works out rulings 11,
 13 to 16, 24 and 25 of `what-belongs-where.md` far enough to test one claim of
 `model-design.md` (its Section 9): that the single-level types of that specification do not
@@ -67,10 +67,12 @@ Reality is not available to the robot. It holds, as attributes of its state:
      beneath a coarse action, and the law at an exit. The entry law belongs to the link and to
      neither model (ruling 24). One type covers these cases (`Link`, `model-design.md`,
      Section 9.1).
-3. **For each metric that it uses** (ruling 10): the metric's parameters, and the *inputs at
+3. **For each metric that it uses** (ruling 10): the metric's parameters, and the *numbers at
    blind spots* of each model (ruling 16): the values beyond exits, inside skipped steps and
    inside players that stand for several people, computed from a finer model where the robot has
-   one and estimated otherwise, possibly as a bracket.
+   one and estimated otherwise, possibly as a bracket. Their form is part of each candidate
+   metric (ruling 30); where they are computed from a fuller model, they are the metric's own
+   quantities at the boundary states of that model (ruling 31; `model-design.md`, Section 8.7).
 4. **Where it is.** For each model a belief about the present state (ruling 23;
    `model-design.md`, Section 7.3).
 
@@ -176,17 +178,23 @@ the terms 2^(−η P) along the path (equation (4) of `model-design.md`, Section
 - For ρ ≠ 1 it is not: E (a + γ S′)^ρ is no function of E S′^ρ. Example with ρ = 2 and
   a = γ = 1: the tail "S′ = 2 for sure" and the tail "S′ = 0 with the probability 3/4 and 4
   with the probability 1/4" both have E S′² = 4, and so the same L₀; yet E (1 + S′)² is 9 for
-  the first and 7 for the second (the mathematics review of Version 2, item A6).
+  the first and 7 for the second (the mathematics review of Version 2, item A6). The example
+  shows the arithmetic; no model realises a tail sum 0, since the sum contains its own first
+  term, which is positive. `model-design.md`, Section 8.7, has the smallest pair of models that
+  realises the effect, and the theorem: the metric's own value at the cut suffices exactly for
+  ρ ∈ {0, 1}, or γ_r = 0.
 - What the boundary datum must then be: the law of the discounted tail sum S at the coarse
   state. For a whole number ρ ≥ 1 its moments E S^k for k = 1, …, ρ suffice, because
   (a + γ S′)^ρ expands into them, and each moment has a linear recursion of its own. For other
-  ρ no finite datum is known to this note. It is open (`model-design.md`, Section 11.2).
+  ρ no finite datum is known to this note. It is open (`model-design.md`, Sections 8.7 and
+  11.2).
 
 ### 3.6 Time
 
 Real time is common to all models, and each model states its time unit in it: u₀ and u₁
-(ruling 20). A metric has one discount rate ω per real time, for each place where it
-discounts, for all models of a modeller (`model-design.md`, Section 2.1). Its factor for one
+(ruling 20). Discount rates are the metric's (ruling 27); a rate ω per real time that the
+metric's rule gives at corresponding states of the two models is read as the same in both
+(`model-design.md`, Section 2.1). Its factor for one
 time unit of Mᵢ is γᵢ = e^(−ω uᵢ), which is not a separate choice. In a generic field γᵢ is a
 number supplied with the pair of metric and model, and the two factors are tied: γ₀^a = γ₁^b
 whenever a u₀ = b u₁ (the same note, Section 2.7). Boundary values need no conversion: they
