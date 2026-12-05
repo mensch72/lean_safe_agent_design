@@ -18,8 +18,8 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 29 of Section 1 (4 and 5 December 2026) hold the
-user's answers on the specification, the confirmed picture of a robot's models, the order of
+reviews it before anything is applied. Rulings 12 to 29 of Section 1 (4 and 5 December 2026) hold
+the user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
 live, how a robot models other robots, and what behaviour a coarse world model contains. The
