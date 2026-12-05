@@ -33,8 +33,8 @@ In plain words:
 - *The game*: movers (players, chance, an ambiguity agent), states, events and menus,
   information states, the law of the next draw, where a move lands, which draws end an event
   (waypoints), and a rank that every move lowers. *(Sections 1.2, 2.5)*
-- *Time* (ruling 20 (i)): a law of the duration of every whole move, and the length of the time
-  unit in real time, which is common to all models. *(Section 2)*
+- *Time* (ruling 20): a law of the duration of every whole move, and the length of the model's
+  own time unit in real time; real time is common to all models. *(Section 2)*
 - *A weight on the states*, $\Psi$: in a discrete model by default the weight 1 on every state
   (counting measure); every model has its own (ruling 25). *(Sections 4, 8.2)*
 - *Not in it*: the present state; the behaviour of the other players at the model's own
@@ -46,7 +46,8 @@ In plain words:
 
 - **Kinds** (ruling 21): reaching a set of states; passing a sequence of cells, one per
   waypoint; utility goals, designed later. The first two carry a *volume* $\mu(g)$, not a
-  probability. A trajectory goal set stores its yardstick $p_0$, and *(Sections 5.1, 5.2)*
+  probability. A trajectory goal set stores its yardstick $p_0$, and a goal made of the cells
+  $c_1, \dots, c_k$ has the volume below. *(Sections 5.1, 5.2)*
 
 $$
 \mu(c_1,\dots,c_k) = \prod_{i=1}^k \frac{\Psi(c_i)}{p_0}.
@@ -93,7 +94,8 @@ models is a law (ruling 15). *(Section 9; `model-families.md`)*
   at blind spots in the form that the metric fixes, and, for metrics that aggregate over humans,
   the humans whose power counts, by default the relevant humans (ruling 12). *(Section 7.1)*
 - **Not the belief** (ruling 23): a metric is a function of the state. For quantities linear in
-  the start law the value at a belief $b$ is the mean, so *(Section 7.3)*
+  the start law, such as a capability and $2^{-L}$, the value at a belief $b$ is the mean, so
+  *(Section 7.3)*
 
 $$
 L(b) = -\log_2 \mathbb{E}_{s\sim b} 2^{-L(s)}.
