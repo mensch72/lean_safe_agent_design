@@ -374,3 +374,15 @@ Version 1, and the new Section 13 what changed since Version 2. The scratch file
 `notes/model-families.md` has two new sections: two models neither of which contains the other
 (Section 7), and "consistent" and "contained" datum by datum (Section 8). Version 2.1 has not
 been checked independently. The batch is not started (ruling 14).
+
+**Addition of 5 December 2026: Version 2.2 of the specification, and a summary.**
+`notes/model-design.md` is now Version 2.2. It follows rulings 1 to 31 and takes up the check of
+Version 2.1 (decisions G1 to G8 of the main session). New are Section 8.7 (the truncation and
+refinement axioms, proposed, with the theorem that the candidate metric satisfies truncation
+exactly when ρ ∈ {0, 1}, or γ_r = 0), Section 8.8 (where the note fixes how a metric behaves, and
+of what kind each place is) and Section 14 (what changed since Version 2.1). Numbers at blind
+spots are now the candidates' (ruling 30), discounting is a rule of each metric (ruling 27), and
+whom a metric counts is part of each candidate (ruling 28). `notes/model-design-summary.md` is a
+short summary for reading first, with the mathematics in LaTeX. The scratch files and the new
+scripts `truncation_rho.py` and `splice_flags.py` are in the private folder. Version 2.2 has not
+been checked independently. The batch is not started (ruling 14).
