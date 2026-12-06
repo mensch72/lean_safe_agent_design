@@ -6,7 +6,7 @@ concepts up one at a time, and follows one small example throughout. It contains
 code. Where it simplifies the specification, it says so. Section 12 maps its sections to those
 of the specification, and Section 13 is a glossary.
 
-*Draft in progress: Sections 1 to 8 are written; the rest follows.*
+*Draft in progress: Sections 1 to 10 are written; the rest follows.*
 
 ## 1. What this is about
 
@@ -784,3 +784,194 @@ move in place of the factor $\gamma_h$ for each round, sequence goals pursued ai
 at blind spots in the form of Section 9.5, and the integral over the goal set with its volumes.
 The general forms of (3) to (5) are not written; in particular it is not decided how the sum of
 (4) reads the durations of the moves *[open]*.
+
+## 9. The method: candidates and axioms
+
+This section builds on Sections 6 to 8. It says how the project decides how a metric should
+behave, and what has been found so far.
+
+### 9.1 Candidates and axioms
+
+The project does not fix a metric by decree. It states *candidate* metrics and *axioms*,
+properties that candidates may or may not have, and proves which candidates satisfy which
+axioms. The user: "as always, that is not anything we specify upfront but let emerge from
+axioms. you may at most propose several axioms and candidates" *[ruled 30]*. Hence, wherever
+the specification fixes how a metric behaves, rather than what a model contains, the choice is
+marked as a candidate's choice or as a proposed axiom *[reading of ruling 30]*.
+
+### 9.2 The paper's axioms
+
+The paper characterises its five quantities by 35 axioms: (C1) to (C6) for the capability,
+(I1) to (I7) for individual power, (P0) to (P8) for aggregate power, (T1) to (T8) for the power
+along one path, and (L1) to (L5) for long-term power. They are stated first for models without
+exits *[ruled 12]*. That each level reads only what the level below delivers is itself one of
+the axioms ((I1), (P0), (T1), (L1)), not a matter of how the quantities are typed *[plan]*.
+Axiom (C1) is formalised without its clause that the other humans' behaviour "is averaged over
+all possible goals" *[ruled 22]*; the others are to be formalised as printed *[proposal]*.
+Writing them in Lean is a later task of the plan *[open]*.
+
+### 9.3 Cutting a model, and replacing a part of it
+
+Section 6 left a question: when a model stops at an exit, or skips a step, what numbers must a
+metric be given there, so that the result is the same as if the model went on? Two axioms make
+the question precise *[the truncation axiom asked for by ruling 29; the refinement axiom
+and the exact wordings are proposals]*.
+
+A *part* of a model is a set of states, with the states at which play enters it and those to
+which play leaves it. Its *response* maps the numbers at the states where play leaves to the
+quantities at the states where play enters.
+
+- **Refinement axiom.** The quantities outside a part depend on the part only through its
+  response. So a coarse evaluation that is given the right numbers for a skipped step agrees with
+  the evaluation of the model in which a finer model of the step is spliced in.
+- **Truncation axiom.** The special case of a cut beyond which play does not come back. The
+  quantities before the cut follow from the model cut there, together with the metric's own
+  quantities at the cut, as they are in the full model.
+
+What may be handed across the cut matters. If anything were allowed, both axioms would be empty:
+the datum could be the whole rest of the model, and even one real number per state can encode
+a pair of numbers. The user therefore fixed it: the datum consists of the metric's own
+quantities at the boundary states, as they are in the full model; for the paper's candidate,
+the capabilities and $2^{-L}$ *[ruled 31]*.
+
+*Example.* Cut $M_0$ after the first minute, with the robot reopening the door. The capability
+for the garden after a slam, $0.81$ as computed in the full model, is handed across the cut.
+The truncated model then gives $0.9 \cdot (0.9 + 0.1 \cdot 0.81) = 0.8829$ at the start, as the
+full model does.
+
+### 9.4 The value below the target
+
+One more quantity is needed in general, and it is introduced here because only the axioms of
+Section 9.3 make it necessary. A goal counts as reached only at a waypoint (Section 2.5). If a
+state $t$ of the target is reached by a move that does not end an event, the goal is not yet
+reached there; what counts is what happens after $t$. The capability $C(t) = 1$ does not report
+this. So the specification hands across a boundary the *value below the target*, written $B$:
+the value of the goal at $t$ if $t$ itself does not count. At a state outside the target $B$
+equals $C$ *[proposal]*.
+
+*Example.* In a variant of the house, Ann's step onto the doorstep, which belongs to the garden,
+is a sub-move inside a minute, and the minute ends with a move of discount weight $1/2$. In one
+model that move leaves Ann in the garden; in another the wind blows Ann back into the hall,
+where play ends. At the doorstep $C = 1$ in both models, but the capability one move earlier is
+$1/2$ in the first and 0 in the second. A cut at the doorstep that hands across $C$ cannot tell
+the two apart; $B$, which is $1/2$ and 0, can *[proved]*.
+
+That $B$ counts as one of the metric's own quantities, as ruling 31 requires of the datum, is a
+*[reading]*. In the first domain every move into a round state ends an event, so $B$ is never
+needed there, and the capability alone suffices *[proved]*.
+
+### 9.5 A theorem on the exponent $\rho$
+
+**Theorem** *[proved on paper; checked]*. Let the other parameters be arbitrary.
+
+1. If $\rho = 1$ or $\rho = 0$, the candidate metric (1) to (5) satisfies both axioms on the
+   first domain. Equation (1) in its general form satisfies both on every domain of models whose
+   play ends, with $B$ in the datum.
+2. If $\gamma_r > 0$ and $\rho$ is neither 0 nor 1, the truncation axiom fails for $L$, and
+   with it for the robot's policy (5), on every domain rich enough to contain a few simple
+   models of the first domain (one human whose one goal contains every state, chance moves with
+   two outcomes, deterministic paths of two, three and four states).
+3. If $\gamma_r = 0$, both axioms hold for every $\rho$.
+
+*Why.* For $\rho = 1$ the quantity $V = 2^{-L}$ satisfies a backward equation, each state's value
+following from the values one step ahead; at a state that is not terminal,
+
+$$
+V(s) = 2^{-\eta P(s)} + \gamma_r \mathbb{E} \left[ V(s') \right] ,
+$$
+
+and a metric of this kind satisfies both axioms. For other $\rho$ the expectation of a power of
+a sum does not split in this way, and the strict Jensen inequality gives a counterexample.
+
+*The smallest counterexample.* Take $\rho = 2$, $\gamma_r = 1$, and one human whose one goal
+contains every state, so that every state contributes $2^{-\eta P} = 1$ and the sum along a path is
+its number of states. In model $M$ the play goes $s_0 \to s_1$ and then along a path of 3 states
+starting at $s_1$. In model $M'$ it goes $s_0 \to s_1$ and then, by chance, along a path of 2 states
+with probability $p = 7/12$ or of 4 states with probability $5/12$. Both models agree at $s_1$:
+$V(s_1) = 3^2 = 9$ in $M$ and $\frac{7}{12} \cdot 4 + \frac{5}{12} \cdot 16 = 9$ in $M'$. But
+$V(s_0) = (1 + 3)^2 = 16$ in $M$, and
+$\frac{7}{12} \cdot 3^2 + \frac{5}{12} \cdot 5^2 = \frac{47}{3}$ in $M'$.
+
+**Equation by equation.** With $\pi_r$ given, (1) to (3) satisfy both axioms for every $\rho$,
+since they do not read $L$. Equation (4), and with it (5) and everything that reads the policy
+from (5), satisfies them exactly when $\rho \in \lbrace 0, 1 \rbrace$ or $\gamma_r = 0$; for (5)
+the converse needs in addition $\beta_r \neq 0$ and a model in which the robot has a choice
+*[proved on paper]*. In an example of that kind the robot's probability of one action is
+$64/65$ in one model and $188/191$ in the other, although the data at the cut agree.
+
+Whether to accept $\rho = 1$ is question 1 of Section 11.4 *[open]*.
+
+### 9.6 What the axioms say about the numbers at blind spots
+
+Which numbers a metric needs at a blind spot, and how it uses them, is part of each candidate
+*[ruled 30]*. Three forms are on the table *[proposal]*.
+
+- **The replacement.** For a skipped step, a pair $(c^{\ast}, K^{\ast})$: $c^{\ast}$ is what the
+  metric's formula collects inside the step, and $K^{\ast}$ a discounted landing law, a finite
+  measure of total mass at most 1 that says with which weight the step ends where. $K^{\ast}$
+  replaces both the coarse landing law and the discount weight of the step, and it may put
+  weight on states to which the coarse landing law gives probability 0. For a goal $g$, let
+  $\mathrm{hit}(x') = 1$ if the step ends an event and $x'$ lies in $g$, and 0 otherwise. The
+  value below the target at the start $x$ of the step is then
+  $$
+  B(x) = c^{\ast} + \sum_{x'} K^{\ast}(x')
+    \left( \mathrm{hit}(x') + (1 - \mathrm{hit}(x')) B(x') \right) ,
+  $$
+  averaged over the steps possible at $x$; at a terminal state $B$ is the number given there.
+- **The factor.** A weight on each outcome of the coarse landing law. It is the special case of
+  the replacement in which $K^{\ast}$ puts no weight outside the support of the coarse law.
+- **Moments.** For the candidate with a whole number $\rho \ge 2$, the expected powers of the
+  future sum up to the $\rho$-th, at each exit; this restores a version of truncation
+  *[one route]*.
+
+For metrics that are linear in the numbers at the boundary, such as the capability, the
+refinement axiom forces the replacement: the response of a part is then an affine map, and the
+pair $(c^{\ast}, K^{\ast})$ is exactly its data *[proved on paper]*. Computing with the pair, or
+with the finer model spliced in, gives the same values *[checked]*, provided the moves by which
+play leaves the finer model carry the waypoint flag of the coarse step *[proposal: the splice
+convention]*. What the axioms force for metrics that are not linear, such as (2) and (3), is
+not examined *[open]*.
+
+*Example.* For the coarse step "Ann in the hall walks towards the open garden door" and the goal "be
+in the garden", the robot's own step in $M_0$, with the door open, gives the weights
+$0.9 \cdot 0.9 = 0.81$ to the garden and $0.9 \cdot 0.1 = 0.09$ to the hall. Suppose $M_1$,
+discounting by $\gamma_1 = 0.9^{1/6}$ for every ten seconds, gives $K^{\ast}$ = 0.84 to the garden,
+0.09 to the hall and 0.02 to the kitchen, and $c^{\ast} = 0$. The capability at the start of the
+step is then $0.84 + 0.09 C_H + 0.02 C_K$, where $C_H$ and $C_K$ are the capabilities at the coarse
+states where the step ends in the hall or the kitchen. The factor form cannot express this, since
+$M_0$ gives the kitchen probability 0. The numbers are illustrative.
+
+## 10. Who is counted when people arrive or leave
+
+This section builds on Sections 5.2, 8 and 9. The paper does not consider a changing population,
+so its candidate is defined only on models in which the same humans count at every state
+*[ruled 28]*. Which humans count is an argument of the aggregating metrics, a function of the
+state *[ruled 12]*; a candidate for a changing population must say, in addition, whom it sums
+at which state, within that argument *[ruled 28; the combination is a reading]*. The user named
+three candidates *[ruled 28]*:
+
+- **(A)** "always sum over all humans, whether alive or not (dead humans having only one
+  action, passing)";
+- **(B)** "sum over all humans alive at the state the sum is taken";
+- **(C)**, in paraphrase: compute long-term power at $s$ from aggregate power summed over the
+  humans alive at $s$, not at the later state. The user's motive for such a rule: "to avoid
+  problems of population axiology such as repugnant conclusions", long-term power need not
+  depend on the future power of humans not yet born *[answer 4]*.
+
+*Example.* Ben arrives at the house at the start of the second minute. Evaluated at the start,
+(A) counts Ben at every state, with the single action "pass" before the arrival; (B) counts Ben
+in the sums at the states after the arrival; (C) never counts Ben, who is not there when the
+evaluation is made.
+
+Which candidate, if any, is to be used is to be governed by axioms *[ruled 28]*. Four are
+proposed, none decided *[proposal]*; the entries are worked out once by hand *[one route]*:
+
+| Proposed axiom | (A) | (B) | (C) |
+|---|---|---|---|
+| *Dummy human*: a human alive at no state changes nothing | fails | holds | holds |
+| *No gain from a death*: where the others do not react to it, a death does not raise long-term power before it | not examined | fails for $\eta \rho > 0$ | not examined |
+| *The unborn do not count*: long-term power at $s$ does not depend on humans not alive at $s$ | fails | fails | holds |
+| *Truncation* (Section 9.3), for $\rho = 1$ | holds | holds | fails where someone arrives or leaves between $s$ and the cut |
+
+No candidate is recommended: the choice is a value judgement for the user (question 2 of
+Section 11.4).
