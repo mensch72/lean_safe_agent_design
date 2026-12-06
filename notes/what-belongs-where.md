@@ -18,7 +18,7 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 31 of Section 1 (4 and 5 December 2026) hold
+reviews it before anything is applied. Rulings 12 to 32 of Section 1 (4 to 6 December 2026) hold
 the user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
@@ -451,6 +451,48 @@ Added after the review:
     - (b) The user reviews a short summary of the specification (the types, the laws, the
       named properties, the axioms and the candidates, in mathematical notation, three to four
       pages), with `notes/model-design.md` as the reference.
+
+32. **Principles of the project** (6 December 2026). The user: "maybe add a few principles for
+    this project, like leaving the framework sufficiently flexible for later extensions, and not
+    committing to specific metrics unless absolutely necessary, following an axiomatic approach
+    similar to responsibility_theory, going forward carefully, etc. think about it!" The four
+    named by the user are ruled (P1, P2, P3, P8 below). The others are the main session's
+    proposal, each drawn from earlier rulings, to be confirmed:
+    - P1 *Axioms before candidates* (ruled; as in the responsibility library). Desired properties
+      are axioms, predicates on abstract metric objects; candidate metrics are tested against
+      them; the aim is theorems on which candidate satisfies which axiom, which axioms force a
+      form, and which are incompatible. Each strand library keeps `Axioms` and `Metrics` apart.
+    - P2 *No commitment to a specific metric unless necessary* (ruled; ruling 30). Where the
+      framework must say how a metric behaves, it is a candidate or an axiom, marked so; a
+      candidate is adopted only when axioms force it or a use cannot proceed without it, with the
+      reason recorded.
+    - P3 *Flexible for later extensions* (ruled). Types as general as the theory needs; special
+      settings (the first domain, the paper's setting) are named subclasses or assumptions, not
+      the definition; a choice that a later extension would have to undo is avoided, and where a
+      choice is made the extension point is named.
+    - P4 *Generality stops at vacuity* (proposal; rulings 29 to 31). A freedom that would make
+      every axiom trivially true is restricted, and the restriction is recorded.
+    - P5 *What belongs where* (proposal; rulings 1, 2, 23, 24, 27). The world model says what can
+      happen; the modeller's record says how the others behave; the metric says what is valued
+      (goals and their aggregation, discounting, who counts); the decision procedure says how to
+      act (uncertainty about the present, ambiguity, combining metrics). Normative choices are
+      explicit parameters or arguments, never hidden in a model.
+    - P6 *Every model is someone's* (proposal; rulings 9, 17, 25). The analyst and each robot
+      hold their own models; the analyst's finest model is taken as reality.
+    - P7 *No hidden laws* (proposal; rulings 15, 19, 25, 26). Relations between data are named
+      properties, assumed by the statements that need them; simplifying assumptions are named,
+      with their limits.
+    - P8 *Carefully, the basis first* (ruled; ruling 14). Specification before code; independent
+      checks by a second route before a specification is relied on; nothing enters the code that
+      does not compile; small steps, each recorded, committed and pushed.
+    - P9 *Honest status* (proposal). Every statement is labelled ruled, reading, proposal, open,
+      proved or checked; a reading is never presented as a ruling.
+    - P10 *Faithful to the sources, explicit about departures* (proposal; ruling 22).
+    Plan Section 5.1 ("Design principles") and Section 7.1 ("Principles behind the order of
+    work") hold technical principles. Several of 5.1 are overtaken by rulings and are to be
+    revised in the batch: 1 (a chance sub-move draws a recommendation; ruling 12), 3 (discounting
+    inside the capabilities through stored discount weights; rulings 1 and 27), 4 ("non-AI
+    players"; ruling 17), 7 (continuation values as annotations; ruling 16).
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
