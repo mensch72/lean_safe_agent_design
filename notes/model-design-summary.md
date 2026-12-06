@@ -6,7 +6,7 @@ concepts up one at a time, and follows one small example throughout. It contains
 code. Where it simplifies the specification, it says so. Section 12 maps its sections to those
 of the specification, and Section 13 is a glossary.
 
-*Draft in progress: Sections 1 to 4 are written; the rest follows.*
+*Draft in progress: Sections 1 to 6 are written; the rest follows.*
 
 ## 1. What this is about
 
@@ -59,7 +59,8 @@ applied to the code of the library yet: nothing is built before this basis is ri
 Every substantive statement carries one of these marks.
 
 - *[ruled n]*: the user decided it; n is the number of the ruling in
-  `what-belongs-where.md`.
+  `what-belongs-where.md`. *[answer n]* refers to the user's answers to the four questions of
+  Section 7 of that file.
 - *[plan]*: settled before the specification, in the project plan or the library as it stands,
   and not changed by the specification.
 - *[reading]*: our interpretation of a ruling, to be confirmed by the user.
@@ -312,10 +313,10 @@ $$
 \mu(c_1, \dots, c_n) = \prod_{i=1}^{n} \frac{\Psi(c_i)}{p_0} ,
 $$
 
-where $p_0 > 0$ is the *yardstick*: a cell of weight $p_0$ counts as one unit *[proposal]*.
-The empty list has the volume 1. Only the ratio $\Psi/p_0$ matters, so multiplying $\Psi$ and
-$p_0$ by the same positive number changes nothing *[proved]*. The cells and $p_0$ are part of the goal set, and
-the goal set is stored with the modeller's beliefs, not in the world model *[ruled 25]*. That
+where $p_0 > 0$ is the *yardstick*: a cell of weight $p_0$ counts as one unit *[proposal]*. The
+empty list has the volume 1. Only the ratio $\Psi/p_0$ matters, so multiplying $\Psi$ and $p_0$ by
+the same positive number changes nothing *[proved]*. The cells and $p_0$ are part of the goal set,
+and the goal set is stored with the modeller's beliefs, not in the world model *[ruled 25]*. That
 the cells form a partition, so that every state lies in exactly one cell, is not required; a
 statement that needs it says so *[proposal]*.
 
@@ -333,3 +334,231 @@ To say what someone does while pursuing a sequence goal, one needs to know which
 current target. The cells of a sequence goal are therefore its *aims*, in order; a state-set
 goal has one aim, itself *[proposal, after ruling 19]*. Section 5 attaches beliefs about
 behaviour to aims, not to whole goals.
+
+## 5. The modeller's beliefs about behaviour
+
+This section builds on Sections 2 to 4. A world model says what each player *can* do. A metric
+of power also needs to know what the players *will* do: whether Ann can reach the garden
+depends on what Ann does, and on what everybody else does meanwhile. This section says which
+behaviour is open and which is believed, and how the beliefs are stored.
+
+### 5.1 Open and believed behaviour
+
+The line runs between the modeller's own movers and everybody else *[ruled 17]*.
+
+- The behaviour of the modeller's **own movers** is open. It is written $\pi_r$ (r for robot):
+  a policy, that is a rule giving, for each information state, a law of the action. It is an
+  argument of every metric, because the point of a metric is to compare the robot's possible
+  policies. For the analyst, the own movers are those whose policies the analyst varies; in the
+  first domain of Section 8, the one robot *[plan]*.
+- The behaviour of all other players, humans and other robots alike, is **believed**. The user:
+  "a robot models other robots the same ways it models humans" *[ruled 17]*. These players are
+  the *believed players*. Chance and the ambiguity agent are not players and are not believed:
+  chance is in the world model, and how ambiguity is resolved is a rule of each metric
+  (Section 7.3).
+
+### 5.2 The record
+
+Beside each world model, the modeller holds a *record* of its beliefs about the other players
+*[ruled 9, 12, 17, 22, 25]*:
+
+1. which movers are its own;
+2. the *relevant humans*, those whose power counts, as a function of the state: who is a
+   human, and who is present, may change *[ruled 12]*;
+3. for each human, a goal set (Section 4);
+4. for each human $h$ and each aim $a$ of each goal of $h$, a believed behaviour
+   $\pi_H(a)$ of all believed players together while $h$ aims at $a$; for a state-set goal
+   $g_h$ this is written $\pi_H(g_h)$ *[ruled 4, 19, 22]*;
+5. one believed behaviour $\pi^0_H$ of all believed players that is not conditioned on any goal
+   *[ruled 4, 22]*.
+
+That there is one record for each model of a modeller is a *[reading]* of rulings 9 and 25.
+
+**Behaviour given an aim.** $\pi_H(a)$ covers the behaviour of $h$ itself and of all other
+believed players. They may react to what $h$ aims at, as in the analysis of adversarial
+situations *[ruled 4]*. For an aim that $h$ does not in fact have, $\pi_H(a)$ is a
+belief about what would happen if $h$ had it. For a sequence goal the believed behaviour is
+given aim by aim: while the next target of $h$ is $c_1$, the behaviour does not depend on the
+targets after $c_1$. This is *Assumption T*, "one target at a time". The user calls it "a very
+convenient but not perfectly realistic assumption", "justified by the extreme simplification it
+allows" *[ruled 19]*; every statement that rests on it names it.
+
+**Behaviour without a goal.** $\pi^0_H$ is what the modeller expects the believed players to do
+when it does not ask what any one human wants. It generates the paths along which power is
+added up over time in Section 8 *[ruled 22]*.
+
+**No law between the two.** The record asks no relation between the behaviours $\pi_H(a)$ and
+$\pi^0_H$ *[ruled 26]*. For example, $\pi^0_H$ need not be an average of the $\pi_H(a)$ over
+goals: averaging is one way of obtaining them, not part of any definition *[ruled 22]*.
+Relations that a statement needs are named assumptions (Section 5.4).
+
+*Example.* In the robot's model $M_0$ the own mover is the robot, and Ann is the one believed
+player and the one relevant human, at every state. Ann's goals are those of Section 4. Say the
+robot believes:
+
+- $\pi_H(G)$, Ann aiming at the garden: Ann walks towards the garden every minute (from the
+  kitchen into the hall, from the hall through the door);
+- $\pi_H(K)$ and $\pi_H(H)$ likewise, towards the kitchen and the hall;
+- $\pi^0_H$, Ann without a goal in view: each minute Ann stays with probability $1/2$, and
+  otherwise walks into one of the neighbouring rooms, each equally likely.
+
+These numbers are beliefs of the robot, not facts about Ann, and another modeller may hold
+others.
+
+### 5.3 Choices made together
+
+When several believed players choose in the same event, the belief is one law of their *joint*
+action, given the tuple of their information states, and it may be correlated *[ruled 12]*.
+The reason: a coarse model may not resolve how the agents coordinate (a glance, a word), and
+then their choices are correlated in the model. Only in the analyst's finest model, which is
+taken as reality, must choices be uncorrelated *[answer 3]*.
+
+*Example.* A guest, Ben, joins Ann in the hall. Each chooses to stay in the hall or to go to the
+kitchen. The robot believes that they move together: both stay, or both go, each with
+probability $1/2$. Each of them goes to the kitchen half of the time, but the joint law is not
+the product of the two halves, which would give all four combinations probability $1/4$.
+
+Section 2.5 writes such a choice as hidden sub-moves, one after another. A correlated law then
+needs the later sub-move to depend on the earlier one, while each player still sees nothing of
+the other's choice. The specification proposes that each player's information state records
+the player's own sub-move in the current event, and nobody else's. A player chooses before its
+own sub-move is recorded, so it learns nothing it can use; only the joint law reads the record,
+through the tuple of information states *[proposal; question 3 of Section 11.4]*.
+
+### 5.4 Named assumptions, and the paper's setting
+
+Since no law relates the believed behaviours, statements that need a relation name it
+*[ruled 26]*:
+
+- *the others ignore the aim*: the players other than $h$ do in each event what they would do
+  under any other aim of $h$;
+- *the others act as without a goal*: they do what they do under $\pi^0_H$ (this implies the
+  first);
+- *uncorrelated*: at each draw, a player's choice depends only on its own information state.
+
+The paper's formula for the capability of a goal of $h$ combines a policy of $h$ for that goal
+with one policy of the others that does not depend on it. In the framework, the paper's setting
+is the special case in which the believed behaviour is uncorrelated and the others ignore the
+aim, for the goals of every human who is relevant somewhere *[ruled 22; proposal for the exact
+form]*. The second part alone is not enough *[one route]*:
+
+*Example.* In the house with Ben, let Ann's goal be "Ann and Ben in the same room", and the
+belief as in Section 5.3:
+under this aim both stay or both go. Under another aim of Ann the robot believes the opposite:
+one stays and one goes, each way with probability $1/2$. Ben goes to the kitchen half of the
+time under both aims, so the others ignore the aim. Yet the goal is reached in the coming
+minute with probability 1 under the joint law, and with probability $1/2$ under the product of
+the two marginal laws, which is what the paper's formula would compute.
+
+### 5.5 Using a model with beliefs
+
+A believed behaviour must be *legal*: it puts probability only on actions in the menu, and adds
+up to one wherever the model asks the players to choose *[proposal]*. A model is then *closed*,
+made into a random process, by letting the own movers follow $\pi_r$ and the believed players
+follow $\pi_H(a)$ or $\pi^0_H$, as the metric requires *[proposal]*.
+
+## 6. Several models of one modeller
+
+This section builds on Sections 2 to 5, which concern one model with its record. A modeller
+usually holds several *[ruled 10, 11]*.
+
+### 6.1 Coarse and fine, wide and narrow
+
+A robot cannot afford one detailed model of everything. It holds an almost global but coarse
+model, and beside it narrower models that are ever finer and are updated often *[ruled 11]*.
+No model is assumed to cover everything *[reading of ruling 11]*, and two models may overlap
+in part without either containing the other *[ruled 13]*.
+
+*Example.* Beside $M_0$, the robot holds $M_1$, "the hall, ten seconds at a time". In $M_1$
+the hall has three positions, $h_1$ at the kitchen end, $h_2$ in the middle and $h_3$ at the
+garden door; the time unit $u_1$ is ten seconds, and a step takes one or two units. $M_1$
+describes one coarse step of $M_0$: a minute in which Ann starts in the hall and walks towards
+the garden. It ends when Ann leaves the hall, into the garden or the kitchen, or when the
+minute is over. These are its exits.
+
+### 6.2 Links
+
+How two models fit together is described by a *link* between them. Links are designed at a
+later stage of the plan *[open]*; the specification only shows that one shape covers all the
+cases met so far *[proposal]*. A link says:
+
+- which states of the two models can describe the same situation (the *correspondence*);
+- at which exits of one model the other takes over, and where: for an exit that belongs to one
+  state of the other model, the *exit map* $\varphi$;
+- where the finer model starts when the coarser one reaches a state, or chooses an action, that
+  the finer one describes: the *entry law*. It belongs to the link, not to either model
+  *[ruled 24]*.
+
+*Example.* The exit map of $M_1$ sends "Ann passes the garden door" to the coarse round state
+with Ann in the garden, "Ann enters the kitchen" to one with Ann in the kitchen, and "the
+minute is over" to one with Ann in the hall. The entry law says where in the hall Ann is when
+the coarse minute starts, for example at $h_1$ if Ann has just come from the kitchen.
+
+### 6.3 Blind spots
+
+Every model is silent somewhere. Its *blind spots* are *[ruled 16]*:
+
+- what happens beyond its exits;
+- what happens inside the steps that it skips;
+- what happens inside a player that stands for several people;
+- what people do whom the model leaves to chance.
+
+A metric needs numbers there, for example the capability of a goal from an exit onwards, or the
+power of each member of a group. These numbers come from a finer model of the same modeller
+where it has one, and otherwise from the modeller's own estimate, possibly only a lower and an
+upper value. They are held next to the metric, not in any model *[ruled 16]*. Which numbers a
+metric needs there, and how it uses them, is part of each candidate metric (Section 9.5)
+*[ruled 30]*.
+
+*Example.* The exits of $M_0$, the states with no minute left, are blind spots: what Ann can
+still reach after the two minutes is not in $M_0$. So is the inside of each minute, which
+$M_1$ describes for one case. If the house had a crowd of visitors modelled as one player, the
+power of each visitor would be a blind spot too.
+
+### 6.4 When two models disagree
+
+Two models of one modeller that describe a common part of reality are separate beliefs. Nothing
+requires them to agree, and a metric that reads both says which one it uses where *[ruled 15]*.
+Two named special cases may be required later *[ruled 15]*:
+
+- *consistent*: the coarse description of the common part is exactly the summary of the fine
+  one;
+- *contained*: the coarse description is a set of possibilities, the moves of the ambiguity
+  agent, and the summary of the fine one is one of them.
+
+The user ruled this for the descriptions of the world *[ruled 15]* and for the weights on the
+states *[ruled 25]*. That the same holds of everything else that two models both have
+(durations, goal sets, relevant humans, believed behaviour, beliefs about the present) is a
+*[reading]*. For goal sets, consistency says that the volumes of the fine goals that merge into
+one coarse goal add up to its volume *[reading]*.
+
+*Example.* In $M_0$ Ann, heading through the open door, reaches the garden with probability $9/10$
+and stays in the hall with $1/10$. Suppose that $M_1$, with the same beliefs about Ann, and the same
+choice of the robot, gives $0.88$ for the garden, $0.10$ for the hall and $0.02$ for the kitchen
+(Ann turns back for something forgotten). The two models are then not consistent, and both are
+allowed. They would be contained if $M_0$ held a set of possible landing laws that includes the one
+from $M_1$.
+
+### 6.5 What was examined, and what is left
+
+Three cases were worked out on paper, for quantities that are linear in their values at the
+boundary:
+
+- a fine model beneath one coarse step: computing with numbers that summarise the fine model,
+  or with one model in which the fine one is spliced into the coarse one, gives the same values
+  *[checked]*;
+- a fine model of a region of a coarse model, over two levels (the user's example of a
+  long-term, wide level and a short-term, narrow one): the count of reachable goals over two
+  levels is *[checked]*, the rest *[one route]*;
+- two models side by side, each taking over from the other at some of its exits. A linear
+  quantity then solves one joined system of linear equations, $v = d + W v$, where $W$ holds the
+  weights from one hand-over to the next. It has exactly one solution if play is finite across
+  the models, or if the powers $W^n$ tend to 0 *[checked on examples]*.
+
+*Example.* A model of kitchen and hall beside a model of hall and garden: they overlap in the
+hall, and each hands Ann over to the other when Ann leaves its part of the house.
+
+Not yet examined *[open]*: more than two models; sequence goals across models; the choice
+between coarse actions that each have their own fine model; ambiguity across models; quantities
+that are not linear across two overlapping models (beyond one statement); how a robot stores
+and updates its family of models.
