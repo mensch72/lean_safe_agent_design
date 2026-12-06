@@ -7,8 +7,9 @@ which replaced Version 2.1 (commit `4abc979`), Version 2 (commit `6410b3d`) and 
 (commit `d7766eb`). It follows rulings 1 to 31 of `what-belongs-where.md`. It takes up every
 finding of the three independent checks of Version 1 (Section 12), of the two independent
 checks of Version 2 (Section 13), of the check of Version 2.1 (Section 14) and of the check of
-Version 2.2 (Section 15). What it does not resolve is listed in Section 11.2. Version 2.3
-itself has not been checked independently. An introduction for readers new to the project, to
+Version 2.2 (Section 15). What it does not resolve is listed in Section 11.2. The changes of
+Version 2.3 were checked independently; the edits made after that check, recorded at the end of
+Section 15, have not been. An introduction for readers new to the project, to
 be read first, is `model-design-summary.md`; it has no page limit (ruling 31 (b), superseded on
 6 December 2026 as to length and audience), and it states the principles of ruling 32, which
 came after this version. The batch that applies the specification is described in Section 10
@@ -2657,11 +2658,14 @@ equation (4).
    in its general form (Section 7.2) satisfies both on every domain of models whose play ends,
    with the datum D, which contains B; with C in place of B it fails (Section 7.2).
 2. If γ_r > 0 and ρ ∉ {0, 1}, the truncation axiom fails for L on every domain that contains the
-   models of the richness condition (R) below. It fails also for π_r of (5), and for every
-   quantity that reads π_r from (5), if in addition β_r ≠ 0 and the domain contains the models
-   of (R) used in the proof, each with one state added before s₀ at which the robot chooses
-   between s₀ and some other state (under (R) the robot has one action, so a robot's choice
-   elsewhere does not suffice; see "Which equations, separately" below).
+   models of the richness condition (R) below. It fails also for π_r of (5) if in addition
+   β_r ≠ 0 and the domain contains the models of (R) used in the proof, each with one state r
+   added before s₀ at which the robot chooses between s₀ and one further state that, with all
+   that follows it, is the same in both models (under (R) the robot has one action, so a
+   robot's choice elsewhere does not suffice). A quantity that reads π_r from (5) fails as well
+   if the domain also contains such models in which that quantity depends on the robot's choice
+   at r; in the models of (R), C, I and P do not, since the one goal contains every state, and
+   the example in "Which equations, separately" below adds a second goal.
 3. If γ_r = 0, both axioms hold for every ρ, on the same domains as in 1.
 
 *(R), the richness used.* The domain contains models of the first domain over the real numbers
@@ -2697,11 +2701,13 @@ Truncation is the case E = ∅, in which the response is a constant.
 Hence the tuple D is local for ρ ∈ {0, 1} or γ_r = 0, and the metric satisfies both axioms.
 
 **Which equations, separately.** With π_r given, as an argument, (1) to (3) satisfy both axioms for
-every ρ: they do not read L. Equation (4), and with it (5) and every quantity that reads π_r from
-(5), satisfy them exactly when ρ ∈ {0, 1} or γ_r = 0 (on a domain with (R)); for (5) and what reads
-π_r from it, the converse needs in addition β_r ≠ 0 and the models of (R) with a robot's choice
-added before s₀, as in the example below (under (R) the robot has one action, and with β_r = 0
-the law (5) is uniform for every ρ). Example
+every ρ: they do not read L. Equation (4) satisfies them exactly when ρ ∈ {0, 1} or γ_r = 0 (on a
+domain with (R)). Equation (5), and every quantity that reads π_r from (5), satisfy them when
+ρ ∈ {0, 1} or γ_r = 0; the converse needs in addition β_r ≠ 0 and the models of (R) with a
+robot's choice added before s₀, the further state being the same in both models, and, for a
+quantity that reads π_r, models in which it depends on that choice, as in the example below
+(under (R) the robot has one action, and with β_r = 0 the law (5) is uniform for every ρ).
+Example
 (the check of Version 2.2, finding 6): β_r = 1, ρ = 2, γ_r = 1, ξ = η = 1, ζ > 0 (with ζ = 0 the
 numbers change to 16/17 against 47/50, still different); at a state r the robot
 chooses a, which leads to s₀ of M or of M′ below, or b, which leads to a terminal state q; the
@@ -3608,6 +3614,8 @@ decision asked, or leaves it open; the reason is given. No decision is departed 
   note and the rulings). The row K10 above describes the earlier version. From that check this
   note takes three corrections: item 2 of the theorem of 8.7 claims the failure for (5) only
   with β_r ≠ 0 and a model in which the robot has a choice (sharpened on 6 December 2026 after
-  the check of the whitepaper draft: the choice must lie before the models of (R)); and the
+  the checks of the whitepaper draft: the choice must lie before the models of (R), the further
+  state must be the same in both models, and a quantity that reads π_r fails only on models in
+  which it depends on the choice); and the
   readings of ruling 17 (Section 0) and of ruling 23 (Section 7.3 and the table of 8.8) are
   marked as readings.
