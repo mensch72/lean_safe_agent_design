@@ -6,7 +6,7 @@ concepts up one at a time, and follows one small example throughout. It contains
 code. Where it simplifies the specification, it says so. Section 12 maps its sections to those
 of the specification, and Section 13 is a glossary.
 
-*Draft in progress: Sections 1 and 2 are written; the rest follows.*
+*Draft in progress: Sections 1 to 4 are written; the rest follows.*
 
 ## 1. What this is about
 
@@ -220,3 +220,116 @@ A world model consists of: the movers and their kinds; the states; the event typ
 information states; the law of the next draw; the landing law; the flags that mark the ends of
 events; the rank; the law of the duration of every move; the time unit in real time; and the
 weight $\Psi$ *[plan, with the time data ruled 20 and the weight ruled 25]*.
+
+## 3. What a world model does not contain, and why
+
+Section 2 listed what a world model contains. As important is what it leaves out. The items
+below share one idea: a world model says how the world works, and holds nothing that belongs
+to a way of valuing outcomes, to a belief about how the players choose, or to the moment at
+which a metric is evaluated. The same world model can then serve many metrics and many
+beliefs. Each item below is introduced properly in the section named.
+
+- **No discounting.** A metric may count a goal reached later as worth less. How much less is
+  the metric's business: discount weights, factors and rates are not data of a world model
+  *[ruled 1, 2, 7, 27]*. The world model holds durations, from which a metric computes its own
+  weights (Section 7). The library as it stands stored a weight for each discount rate in the
+  model, for ease of computation; that is to be undone.
+- **No behaviour at the model's own decision points.** How the players choose is the
+  modeller's belief or the robot's open policy (Section 5), not part of the world
+  *[ruled 4, 7]*. A coarse model cannot avoid some assumed behaviour, however *[ruled 18]*:
+  - whatever agents do inside the steps that the model skips, and whatever agents do that the
+    model leaves to chance, is folded into its chance laws and its durations, or, where no
+    probabilities are believed, into the ambiguity agent's set of possibilities;
+  - an action of a coarse model stands for a course of action on a finer level, which may use
+    what is learnt during the step;
+  - if what a human does inside a skipped stretch depends on the human's goal, that dependence
+    must appear as a choice of a coarse action. Otherwise the world model would differ from goal
+    to goal.
+- **No goals and no beliefs about who is human.** These are the modeller's beliefs, held beside
+  the world model (Sections 4 and 5).
+- **No present state.** A world model says how the world can evolve from any state, not which
+  state is the present one. The modeller's belief about the present state is a separate item
+  of its state *[ruled 23]* (Section 7.2).
+- **No numbers for blind spots.** A metric needs numbers where a model is silent, for example
+  beyond its exits. They depend on the metric's parameters, so they are not part of the world
+  model; they are inputs of an evaluation *[ruled 16]* (Sections 6 and 9).
+- **No law of where a finer model starts.** When a finer model describes one step of a coarser
+  one, the law of where the finer model is entered belongs to the link between the two models
+  *[ruled 24]* (Section 6).
+- **No yardstick for goals.** The constant $p_0$ that sets the unit of size for sequence goals
+  is stored with the goal set *[ruled 25]* (Section 4.3).
+
+*Example.* In $M_0$ the probability $9/10$ that Ann gets through the open door summarises how
+Ann walks to the door and how fast the wind is: behaviour and physics inside the minute that
+$M_0$ skips. That is allowed by ruling 18. What $M_0$ may not contain is a probability for
+Ann's choice at the start of the minute: whether Ann heads for the garden is the modeller's
+belief (Section 5), and the robot's choice is open.
+
+## 4. Goals
+
+This section builds on the world model of Section 2. It says what a goal of a human is and how
+large a goal is. Who believes what about the humans' goals is the subject of Section 5.
+
+### 4.1 What a goal is
+
+Power is the ability to reach many possible goals. A metric therefore needs, for each human, a
+collection of possible goals, together with what each goal means in the model. Three kinds are
+foreseen, under one common type *[ruled 21]*:
+
+- a *state-set goal*: reach some state of a given set (the *target*);
+- a *sequence goal*: pass through given regions of states at successive waypoints;
+- a *utility goal*, as used in assistance games, where a human has a utility function. It is
+  used by a neighbouring library, not by the power metrics. Its prior probability belongs to
+  that library, and a human's own discounting is part of the utility goal itself *[ruled 21]*.
+
+A goal has a *label*, a name, which does not depend on the states of a model; each model gives
+the label its meaning. So one label can be a goal in several models of one modeller
+*[plan]*. A state-set goal counts as reached at the first waypoint in its target, or at once if
+the present state lies in it *[plan]*.
+
+*Example.* Ann's state-set goals in $M_0$ are "be in the kitchen", "be in the hall" and "be in
+the garden"; their targets are the round states with Ann in that room.
+
+### 4.2 The size of a goal
+
+A metric that aggregates over goals must say how much each goal counts. Goals of the first two
+kinds therefore carry a *volume*, a positive number *[ruled 21]*. A volume is not a
+probability: the metric integrates over goals with their volumes, it does not average over a
+distribution of goals *[ruled 3]*. A large volume does not mean that the goal is likely; it
+means that the goal stands for much. In the first domain of Section 8, every goal has the
+volume 1 *[ruled 12]*.
+
+### 4.3 Sequence goals and the yardstick
+
+A sequence goal is a list of *cells*, regions of states, $(c_1, \dots, c_n)$. It is reached if
+the next $n$ waypoints lie in $c_1, \dots, c_n$ in this order *[plan]*. If a waypoint falls
+outside the next cell, the goal is lost.
+
+The *trajectory goal set* of a model contains every finite list of cells that have positive
+weight. The volume of a list is computed from the weight $\Psi$ of Section 2.8:
+
+$$
+\mu(c_1, \dots, c_n) = \prod_{i=1}^{n} \frac{\Psi(c_i)}{p_0} ,
+$$
+
+where $p_0 > 0$ is the *yardstick*: a cell of weight $p_0$ counts as one unit *[proposal]*.
+The empty list has the volume 1. Only the ratio $\Psi/p_0$ matters, so multiplying $\Psi$ and
+$p_0$ by the same positive number changes nothing *[proved]*. The cells and $p_0$ are part of the goal set, and
+the goal set is stored with the modeller's beliefs, not in the world model *[ruled 25]*. That
+the cells form a partition, so that every state lies in exactly one cell, is not required; a
+statement that needs it says so *[proposal]*.
+
+The choice of the cells matters: with coarser cells, the aggregate over goals of Section 8
+comes out differently *[checked]*. So the division into cells is part of the goal set.
+
+*Example.* Take the rooms as cells and $p_0 = 6$. With the weight of Section 2.8 every room
+has $\Psi = 6$, so every cell counts as one unit and every list of rooms has the volume 1. The
+goal (H, G) means: after the next minute Ann is in the hall, after the one after it in the
+garden. The goal (K, G) cannot be reached, since kitchen and garden are not adjacent.
+
+### 4.4 Aims
+
+To say what someone does while pursuing a sequence goal, one needs to know which cell is the
+current target. The cells of a sequence goal are therefore its *aims*, in order; a state-set
+goal has one aim, itself *[proposal, after ruling 19]*. Section 5 attaches beliefs about
+behaviour to aims, not to whole goals.
