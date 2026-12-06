@@ -450,7 +450,11 @@ Added after the review:
       to be proved.
     - (b) The user reviews a short summary of the specification (the types, the laws, the
       named properties, the axioms and the candidates, in mathematical notation, three to four
-      pages), with `notes/model-design.md` as the reference.
+      pages), with `notes/model-design.md` as the reference. Superseded on 6 December 2026 as to
+      length and audience: after reading that summary the user asked to "rewrite it completely
+      from scratch for someone who has no idea what all this is about. make it very thoroughly
+      and systematically"; the summary is now an introduction for newcomers, without a limit of
+      pages.
 
 32. **Principles of the project** (6 December 2026). The user: "maybe add a few principles for
     this project, like leaving the framework sufficiently flexible for later extensions, and not
