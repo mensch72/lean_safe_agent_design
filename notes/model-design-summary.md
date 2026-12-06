@@ -1010,10 +1010,10 @@ The rulings are numbered as in `what-belongs-where.md`, Section 1, which gives t
 | 30 | How a metric uses numbers at blind spots emerges from axioms; only candidates and axioms are proposed | 9.1, 9.6 |
 | 31 | What is handed across a boundary is the metric's own quantities there | 9.3 |
 
-The user's answers to the four questions of Section 7 of the same file are cited as
-*[answer n]*: goals are measured with the goal set (1); Ψ belongs to the world model and $p_0$
-to the goal set (2); joint behaviour may be correlated, except in the analyst's finest model (3);
-"all non-robot agents" includes players whose power no metric counts (4).
+The user's answers to the four questions of Section 7 of the same file are cited as *[answer n]*:
+the measure over a human's goals is given with the goal set (1); Ψ belongs to the world model and
+$p_0$ to the goal set (2); joint behaviour may be correlated, except in the analyst's finest model
+(3); "all non-robot agents" includes players whose power no metric counts (4).
 
 ### 11.2 Readings, to be confirmed
 
@@ -1091,7 +1091,7 @@ specification is applied to the library and the plan in one batch, which has not
 
 | Here | In `model-design.md` | Elsewhere |
 |---|---|---|
-| 1 | Sections 0, 1.1 | `plan.md`, Sections 1 and 3.3 |
+| 1 | Sections 0, 1.1 | `plan.md`, Sections 2 and 3.3 |
 | 2 | Sections 1.2, 2.1 to 2.5, 4 | `plan.md`, Section 4 (glossary) |
 | 3 | Sections 1.2, 1.3 | `what-belongs-where.md`, Sections 2 and 3 |
 | 4 | Section 5 | |
