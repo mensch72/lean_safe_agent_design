@@ -463,9 +463,15 @@ Added after the review:
     named by the user are ruled (P1, P2, P3, P8 below). The others are the main session's
     proposal, each drawn from earlier rulings, to be confirmed:
     - P1 *Axioms before candidates* (ruled; as in the responsibility library). Desired properties
-      are axioms, predicates on abstract metric objects; candidate metrics are tested against
-      them; the aim is theorems on which candidate satisfies which axiom, which axioms force a
-      form, and which are incompatible. Each strand library keeps `Axioms` and `Metrics` apart.
+      are axioms, predicates on abstract objects; candidates are tested against them; the aim is
+      theorems on which candidate satisfies which axiom, which axioms force a form, and which are
+      incompatible. The user, 6 December 2026: "the axiomatic approach applies not only to
+      responsibility, steerability, and power metrics, but also to world model properties, model
+      updating rules, decision rules (also for CIRL), and so on." So the objects that axioms
+      constrain are metrics of every strand, properties of world models (and of families of
+      models), rules for updating models, and decision rules, those of assistance games
+      included. Each library keeps its axioms apart from its candidates (for metrics: `Axioms`
+      and `Metrics`).
     - P2 *No commitment to a specific metric unless necessary* (ruled; ruling 30). Where the
       framework must say how a metric behaves, it is a candidate or an axiom, marked so; a
       candidate is adopted only when axioms force it or a use cannot proceed without it, with the
