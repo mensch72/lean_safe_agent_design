@@ -152,152 +152,144 @@ decided (1, 2, 3 and 8); the other six are proposed.
 ## 3. One world model, piece by piece
 
 This section builds one *world model*: the description of how the world can evolve, without
-anyone's goals, beliefs about behaviour or values. It builds only on the picture of Section 1.2.
+anyone's goals, beliefs about behaviour or values.
 
 **The running example.** A small house has three rooms: a kitchen, a hall and a garden. Kitchen
-and hall are always connected. Between hall and garden there is a door, which is either open or
-shut; nobody gets through a shut door. A human, Ann, moves about the house. A robot can open the
-door or shut it. The wind may slam the door shut. The robot's coarse model of the whole house,
-called $M_0$, looks at the house minute by minute for the next two minutes. A fine model of the
-hall alone, $M_1$, comes in Section 6.
+and hall are always connected. Between hall and garden there is a door, which is open or shut;
+nobody gets through a shut door. A human, Ann, moves about the house, and a robot can open or
+shut the door. The wind may shut the door: at the end of every minute in which the door is open
+after the robot's choice, the wind shuts it with probability $1/10$, whatever Ann does; if Ann
+is walking through the door, the wind shuts it before Ann gets through. The robot's coarse model
+of the whole house, $M_0$, looks at the house minute by minute for the next two minutes. A fine
+model of the hall alone, $M_1$, comes in Section 6. A variant with a guest, Ben, is used in
+Sections 5.3, 5.4 and 10.
 
 ### 3.1 States
 
 A *state* is a complete description of a situation at the level of detail of the model. The
 states form a set $X$. It need not be finite, but from each state only finitely many things can
-happen next [plan].
+happen next. States are written $x$ in general, and $s$ in the paper's equations.
 
-*Example.* At the start of each minute, a state of $M_0$ says where Ann is, whether the door is
+*Example.* At the start of a minute, a state of $M_0$ says where Ann is, whether the door is
 open, and how many minutes are left: (hall, open, 2) means Ann in the hall, the door open, two
-minutes left. There are $3 \cdot 2 \cdot 3 = 18$ such states; they are called *round states*
-(Section 3.5), which also adds a few states inside a minute.
+minutes left. There are $3 \cdot 2 \cdot 3 = 18$ such states. Further states arise inside a
+minute (Section 3.5).
 
 ### 3.2 Movers
 
-What makes the world change is the action of *movers*. There are three kinds [plan, with the
-ambiguity agent's moves ruled 18]:
+What makes the world change is the action of *movers*, of three kinds:
 
-- *Players* choose actions. They are the humans and the robots.
-- *Chance* stands for randomness: what it does follows probabilities that are part of the
-  model.
-- *The ambiguity agent* stands for what the model leaves open and for which the modeller holds
-  no probabilities. Its possible moves form a set and carry no probabilities.
+- *players* choose actions; they are the humans and the robots;
+- *chance* stands for randomness, with probabilities that are part of the model;
+- *the ambiguity agent* stands for what the model leaves open without probabilities: its
+  possible moves form a set and carry no probabilities.
 
 The world model says which movers are players, but not which players are humans. That belongs
-to the modeller's beliefs (Section 5): a robot may be unsure who is human, and who counts as
-human may depend on the state [ruled 12, 17; that it is read from the state is a reading].
+to the modeller's beliefs (Section 5): a robot may be unsure who is human, and who counts may
+depend on the state. That whether someone is human is read from the state is a [reading].
 
-*Example.* In $M_0$ the players are Ann and the robot. The wind is chance: in every minute in
-which the door is open, it slams the door shut with probability $1/10$ before anyone gets
-through. If the modeller held no probability for the wind at all, the wind would be a move of
-the ambiguity agent instead.
+*Example.* In $M_0$ the players are Ann and the robot, and the wind is chance. If the modeller
+held no probability for the wind, the wind would be a move of the ambiguity agent.
 
 ### 3.3 What each mover can observe
 
-A mover often does not see everything. Each mover therefore has, at each state, an *information
-state*: what it can observe there. A mover cannot tell apart two states at which its
-information state is the same, so whatever it does may depend only on its information state.
-This describes hidden information, and, as Section 3.5 shows, choices made at the same time
-[plan].
+Each mover has, at each state, an *information state*: what it can observe there. A mover cannot
+tell apart two states at which its information state is the same, so whatever it does may depend
+only on its information state. This describes hidden information and, as Section 3.5 shows,
+choices made at the same time.
 
-*Example.* Ann observes the room, the clock, and the door as it is at the start of the minute,
+*Example.* Ann observes the room, the clock and the door as it was at the start of the minute,
 but not what the robot does to the door in the same minute. The robot observes the room, the
 door and the clock.
 
 ### 3.4 How things happen, step by step
 
-At a state that is not final, three things happen in turn [plan]. (A *law* is a probability
-distribution.)
+A *law* is a probability distribution. At a state that is not final, three things happen in
+turn.
 
-1. The model's *law of the next draw* picks what happens next: the *event type*, which says
-   what kind of move comes next and names the one mover who acts, and the state in which that
-   mover acts, called the *pre-event state*. The pair is a *draw*.
-2. The mover chooses an *action* from its *menu*, the list of actions available to it, which
-   depends on the event type and on the mover's information state. Chance has one action only;
-   its randomness lies in the next item.
-3. The model's *landing law* gives the probabilities of the next state, depending on the draw
-   and the action.
+1. The model's *law of the next draw* picks the *event type*, which says what kind of move comes
+   next and names the one mover who acts, and the state in which that mover acts, the
+   *pre-event state*. The pair is a *draw*.
+2. The mover chooses an *action* from its *menu*, which depends on the event type and on the
+   mover's information state. Chance has one action only; its randomness lies in the next item.
+3. The model's *landing law* gives the probabilities of the next state, given the draw and the
+   action.
 
-All of this, from a state through a draw and an action to the next state, is a *move*. A move
-is written $m = (x; e, y, a, x')$: the start state $x$, the event type $e$, the pre-event state
-$y$, the action $a$ and the landing state $x'$. A model built in this way is an *event game
-form*; it is the core of the library. How the players choose is not part of it (Section 5).
+All of this is a *move*, written $m = (x; e, y, a, x')$: the start state $x$, the event type $e$,
+the pre-event state $y$, the action $a$ and the landing state $x'$. A model built in this way is
+an *event game form*; it is the core of the library. How the players choose is not part of it.
 
-Two features of the draw need a word. They come from *event-driven time*: the model does not
-tick at fixed intervals but jumps from one event to the next, where an event is a moment at
-which something discrete happens.
+Two features of the draw come from *event-driven time*: the model does not tick at fixed
+intervals but jumps from one event to the next, an event being a moment at which something
+discrete happens. Why the next mover is drawn at random: several things may be about to happen,
+say Ann reaching the door and a gust of wind, and which comes first is a matter of chance. Why
+the pre-event state may differ from the present state: between two events the world may change
+without anyone choosing (a clock runs on, a person walks on as planned), and the pre-event
+state is the state as it has become when the event happens. In simple models neither feature is
+used: the order of the movers is fixed, and the pre-event state is the present state.
 
-- *Why the next mover is drawn at random.* In real time several things may be about to happen,
-  say Ann reaching the door and a gust of wind, and which of them comes first is itself a matter
-  of chance. The law of the next draw says how likely each is to come first.
-- *Why the pre-event state may differ from the present state.* Between two events the world may
-  change without anyone choosing: a clock runs on, a ball rolls, a person walks on as planned.
-  The pre-event state is the state as it has become when the next event happens.
-
-In simple models neither feature is used: the order of the movers is fixed, and the pre-event
-state is the present state. So it is in $M_0$.
+*Example.* $M_0$ has three event types, which follow each other in a fixed order in every
+minute: "the robot's choice", "Ann's choice" and "the wind".
 
 ### 3.5 Choices made at the same time, events and waypoints
 
-Each move has one mover. When several agents choose at the same time, their choice is written
-as a run of *sub-moves*, one for each agent, in which no one sees what the others have chosen;
-the last move of the run settles where the run lands. The states in between are bookkeeping and
-not situations of the world [plan].
+Each move has one mover. When several players choose at the same time, their choice is written
+as a run of *sub-moves*, one for each player, in which no one sees what the others have chosen.
+A further move, often of chance, then settles where the run lands. The states in between are
+bookkeeping, not situations of the world.
 
-This creates a need. A goal such as "be in the garden" should count as reached only in a real
-situation, not in a bookkeeping state, and time should pass once for the run, not once for
-each sub-move. So each draw carries a flag that says whether its move *ends an event*. An
-*event* is such a run of moves: zero or more sub-moves, then the move with the flag. The state
-in which an event ends is a *waypoint* [plan]. Note the two words: an *event type* is the kind
-of one move (Section 3.4), while an *event* is a run of moves.
+A goal such as "be in the garden" should be reached only in a real situation, not in a
+bookkeeping state, and time should pass once for the run, not once for each sub-move. So each
+draw carries a flag, the *waypoint flag*, that says whether its move *ends an event*. An *event*
+is a run of moves: the sub-moves, then the move with the flag. The state in which an event ends
+is a *waypoint*. Note the two words: an *event type* is the kind of one move, while an *event*
+is a run of moves. When every event has the same shape (each player chooses once, unseen by the
+others, and then chance moves and ends the event), an event is a *round*, and the states at
+which rounds start and end are the *round states*.
 
-When every event has the same shape (the players choose, one sub-move each, without seeing each
-other's choices; then chance moves and ends the event), an event is called a *round*, and the
-states at which rounds start and end are the *round states*.
-
-*Example.* A minute of $M_0$ is one round of three moves. First the robot chooses to open the
-door, shut it or leave it as it is. Then Ann chooses to stay or to walk into a neighbouring room,
-without seeing the robot's choice. Then chance decides about the wind, and ends the minute. The
-landing law of the chance move: if Ann walks towards the garden and the door is open after the
-robot's choice, Ann arrives with probability $9/10$, and with probability $1/10$ the wind slams
-the door first, so that Ann is still in the hall and the door is shut. If the door is shut after
-the robot's choice, Ann tries but does not get through. The way back from the garden works
-alike.
+*Example.* A minute of $M_0$ is one round of three moves. The robot opens the door, shuts it or
+leaves it as it is; the state then also records the door as the robot has left it, while Ann's
+information keeps the door as it was. Ann stays or walks towards a neighbouring room, unseen by
+the robot; the state then also records where Ann is heading. Then the wind acts as described
+above and ends the minute. If Ann walks towards the garden and the door is open after the
+robot's choice, Ann arrives with probability $9/10$; with probability $1/10$ the wind shuts the
+door first, and Ann is still in the hall. If the door is shut after the robot's choice, Ann
+tries but does not get through. The way back from the garden works alike.
 
 ### 3.6 Time
 
 A model must say how long things take, because a metric may count a goal reached later as worth
-less. A candidate metric may or may not discount in this way; the paper's does (Section 7.5).
+less; a candidate metric may or may not do so (Section 7.5).
 
-- **Durations belong to whole moves.** For every move there is a law of how long it takes,
-  which may depend on the start state, the event type, the action and where the move ends. The
-  reason: in a coarse model an action stands for a whole course of action that runs for a
-  while, so its duration may depend on what is done and where it ends. In the finest model an
-  action is an instant choice and takes no time itself, so a duration there depends on the
-  state and the event type only [ruled 20].
-- **One duration for each event.** The move that ends an event carries the duration of the
-  whole event; the sub-moves before it take no time [proposal]. This is stated as a named
-  property.
-- **The kinds of law.** A duration is a fixed whole number of time units; or an exponential
-  waiting time (a clock that rings at a constant rate); or such a waiting time conditioned to
-  ring before a fixed time; or a finite mixture or sum of these. This is enough to write a race
-  of independent clocks, the usual way of modelling events that compete in time [accepted,
-  4 December 2026, as the general family; how a law is encoded in pieces is a proposal].
+- **Durations belong to whole moves.** The *duration* of a move is the time from its start state
+  to its landing state: in event-driven time, mainly the wait until the event happens. Its law
+  may depend on the start state, the event type, the action and where the move ends, because in
+  a coarse model an action stands for a whole course of action that runs for a while. In the
+  finest model an action is an instant choice and takes no time itself, so a duration there
+  depends only on the start state and the event type.
+- **One duration for each event** [proposal]. The move that ends an event carries the duration
+  of the whole event; sub-moves take no time.
+- **The kinds of law.** A duration is a fixed whole number of time units; or a waiting time with
+  a constant rate (a clock that rings at random, at the same rate at every moment); or such a
+  waiting time conditioned to ring before a fixed time; or a finite mixture or sum of these.
+  This is enough to model events that compete in time as a race of independent clocks. How a
+  law is encoded in pieces is a [proposal].
 - **Real time and the time unit.** Real time is common to all models. Each model states the
-  length $u$ of its time unit in real time [ruled 20].
+  length $u$ of its time unit in real time.
 
-*Example.* In $M_0$ the chance move that ends a minute takes one time unit, and the unit $u_0$ is
-one minute; the robot's and Ann's sub-moves take no time. In the fine model $M_1$ of Section 6
-the unit is ten seconds.
+A metric that discounts turns the duration of each move $m$ into a *discount weight* $w(m)$,
+usually between 0 and 1, by which a value one move ahead counts less (Section 7.5).
+
+*Example.* In $M_0$ the wind's move takes one time unit, and the unit $u_0$ is one minute; the
+two choices take no time. In $M_1$ the unit is ten seconds.
 
 ### 3.7 How play ends
 
-Every play of a model ends after finitely many moves. To guarantee this, each state has a
-*rank*, a natural number, and every move lowers it [plan]. Definitions by working backwards
-from the end are then well founded. A state from which nothing can happen is *terminal*. A
-terminal state is either a true end of the world or an *exit*: a place where the description
-stops although reality goes on. What happens beyond an exit is a *blind spot* of the model
-(Section 6.3).
+Every play of a model ends after finitely many moves: each state has a *rank*, a natural number,
+and every move lowers it. Definitions by working backwards from the end are then well founded.
+A state from which nothing can happen is *terminal*: either a true end of the world or an
+*exit*, where the description stops although reality goes on. What happens beyond an exit is a
+*blind spot* of the model (Section 6.3).
 
 *Example.* In $M_0$ the rank counts the moves still possible: three for each minute left, less
 those already made in the current minute. The round states with no minute left are terminal.
@@ -306,273 +298,257 @@ They are exits, since the house does not end there.
 ### 3.8 The weight on states
 
 Each model carries a weight on its states, the *importance measure* $\Psi$: a finite measure
-that says how much each region of states matters. It need not sum to one; the counting measure,
-the weight 1 on every state, is an example. Every model of every modeller has its own weight,
-and nothing requires the weights of two models to agree [ruled 12, 25]. The weight is used for
-one purpose: to measure the size of goals that are sequences of regions (Section 4.3).
+that says how much each region of states matters. It need not sum to one; the weight 1 on every
+state is an example. Every model has its own weight, and nothing requires the weights of two
+models to agree. The weight serves one purpose: to measure the size of goals that are sequences
+of regions (Section 4.3).
 
 *Example.* On $M_0$ let $\Psi$ give the weight 1 to each of the 18 round states and 0 to the
-states inside a minute. The six round states with Ann in the garden then have the weight
-$\Psi(\mathrm{garden}) = 6$, and so have the hall and the kitchen.
+states inside a minute. The round states with Ann in the garden then have the weight
+$\Psi(\mathrm{garden}) = 6$, and so have those with Ann in the hall or the kitchen.
 
 ### 3.9 The world model in one list, and what it leaves out
 
 A world model consists of: the movers and their kinds; the states; the event types, menus and
-information states; the law of the next draw; the landing law; the flags that mark the ends of
-events; the rank; the law of the duration of every move; the time unit in real time; and the
-weight $\Psi$ [plan, with the time data ruled 20 and the weight ruled 25].
+information states; the law of the next draw; the landing law; the waypoint flags; the rank;
+the law of the duration of every move; the time unit in real time; and the weight $\Psi$.
 
-As important is what a world model leaves out: discount weights, the behaviour of the players
-at the model's own decision points, goals, the present state, the numbers a metric needs where
-the model is silent, the law by which a finer model is entered, and the unit of size of goals.
-Each of these belongs to a modeller's beliefs or to a metric. Section 8 says why, once these
-have been introduced.
+It leaves out everything that belongs to a way of valuing outcomes, to a belief about how the
+players choose, or to the moment at which a metric is evaluated (Principle 5). So the same world
+model can serve many metrics and many beliefs. In particular it holds:
 
-### 3.10 The first domain
+- no discount weights, factors or rates: they belong to metrics (Section 7.5);
+- no behaviour of the players at the model's own decision points: that is the modeller's belief,
+  or the robot's open policy (Section 5);
+- no goals, and no beliefs about who is human (Sections 4 and 5);
+- no present state: the modeller's belief about it is held separately (Section 7.3);
+- no numbers for its blind spots: they are inputs of a metric (Section 6.3);
+- no law of where a finer model is entered: it belongs to the link between two models
+  (Section 6.2);
+- no unit of size for goals: it belongs to the goals (Section 4.3).
 
-The paper's equations are stated for a simple class of models, called the *first domain*
-[ruled 12, 28]. A model of the first domain runs in rounds in which the robot and the humans
-choose at the same time, and then chance moves; every round takes one time unit. Its goals are
-sets of round states, each of size 1 (sizes of goals come in Section 4). The same humans count
-at every state. Play simply ends at the terminal states: the model has no exits. Section 9.1
-returns to it.
+A coarse model cannot avoid some assumed behaviour, however. Whatever agents do inside the
+steps that it skips, or do where it leaves them to chance, is folded into its chance laws and
+durations, or, where no probabilities are believed, into the ambiguity agent's set of
+possibilities. An action of a coarse model stands for a course of action on a finer level,
+which may use what is learnt during the step. And if what a human does inside a skipped stretch
+depends on the human's goal, that dependence must appear as a choice of a coarse action;
+otherwise the world model would differ from goal to goal.
+
+*Example.* The probability $9/10$ that Ann gets through the open door summarises how Ann walks
+to the door and how fast the wind is, inside the minute that $M_0$ skips. That is allowed. What
+$M_0$ may not contain is a probability for Ann's choice at the start of the minute: whether Ann
+heads for the garden is the modeller's belief, and the robot's choice is open.
 
 ## 4. Goals
-
-This section builds on the world model of Section 3. It says what a goal of a human is and how
-large a goal is. Who believes what about the humans' goals is the subject of Section 5.
 
 ### 4.1 What a goal is
 
 Power is the ability to reach many possible goals. A metric therefore needs, for each human, a
 *goal set*: a collection of possible goals, together with what each goal means in the model.
-Four kinds of goal are foreseen, under one common type shared by several parts of the library
-[ruled 8, 21]:
+Four kinds of goal share one *type* (in Lean, a type is the kind of object a definition is
+about; one type means one definition common to all kinds), used by several parts of the
+library:
 
 - a *state-set goal*: reach some state of a given set, the *target*;
 - a *sequence goal*: pass through given regions of states at successive waypoints;
-- a *prevention goal*: keep something from happening; it is used by the part of the library on
-  steerability and is not designed yet;
-- a *utility goal*, given by a utility function, a numerical score of outcomes. It is used in
-  *assistance games*, models in which a robot helps a human whose utility function the robot
-  does not know, and not by the power metrics. Its prior probability belongs to that part of the
-  library, and a human's own discounting is part of the utility goal itself.
+- a *prevention goal*: keep something from happening; used for steerability, not designed yet;
+- a *utility goal*, given by a utility function, a numerical score of outcomes, as in assistance
+  games. The power metrics do not use it. The prior probability over utility functions belongs
+  to the assistance-game part of the library, and a human's own discounting is part of the
+  utility goal itself.
 
-A goal has a *label*, a name, which does not depend on the states of a model; each model gives
-the label its meaning. So one label can be a goal in several models of one modeller [plan].
-
-A state-set goal counts as reached at the first waypoint in its target, or at once if the
-present state lies in it. Arriving in the target by a sub-move, in the middle of an event, does
-not count (Section 3.5). This is the plan's convention; by ruling 30 it is a choice of each
-candidate metric, not a law of the framework [plan; ruled 30].
+A goal has a *label*, a name that does not depend on the states of a model; each model gives the
+label its meaning, so one label can be a goal in several models of one modeller. A state-set
+goal is reached at the first waypoint in its target, or at once if the present state lies in
+it; entering the target by a sub-move does not count. This is the plan's convention; by ruling
+30 it is a choice of each candidate metric, not part of the framework.
 
 *Example.* Ann's state-set goals in $M_0$ are "be in the kitchen", "be in the hall" and "be in
 the garden"; their targets are the round states with Ann in that room.
 
 ### 4.2 The size of a goal
 
-A metric that aggregates over goals must say how much each goal counts. Goals of the state-set
-and sequence kinds therefore carry a *volume*, a positive number. A volume is not a
-probability: the metric integrates over goals with their volumes, it does not average over a
-distribution of goals. A large volume does not mean that the goal is likely; it means
-that the goal stands for much. Volumes add up when goals are merged: the goal "be in the kitchen
-or the hall" stands for as much as the two goals together [ruled 3, 21; answer 2].
-
-The volume of a state-set goal is given with the goal set, as part of it [answer 1]. In the
-first domain every goal has the volume 1 [ruled 12]. Sequence goals get their volumes from the
-weight $\Psi$, as follows.
+A metric that adds up over goals must say how much each goal weighs. State-set and sequence
+goals therefore carry a *volume* $\mu$, a positive number. A volume is not a probability: a
+metric integrates over the goals with their volumes and does not average over a distribution of
+goals. A large volume means that the goal stands for much, not that it is likely. Volumes add up
+when goals are merged: "be in the kitchen or the hall" stands for as much as the two goals
+together. The volume of a state-set goal is given with the goal set.
 
 ### 4.3 Sequence goals and the yardstick
 
 A sequence goal is a list of *cells*, regions of states, $(c_1, \dots, c_n)$. It is reached if
-the next $n$ waypoints lie in $c_1, \dots, c_n$ in this order [plan]. If a waypoint falls
-outside the next cell, the goal is lost.
-
-The *trajectory goal set* of a model contains every finite list of cells that have positive
-weight. The volume of a list is computed from the weight $\Psi$ of Section 3.8:
+the next $n$ waypoints lie in $c_1, \dots, c_n$ in this order; if a waypoint falls outside the
+next cell, the goal is lost. The *trajectory goal set* of a model contains every finite list of
+cells of positive weight, with the volume
 
 $$
 \mu(c_1, \dots, c_n) = \prod_{i=1}^{n} \frac{\Psi(c_i)}{p_0} ,
 $$
 
-where $p_0 > 0$ is the *yardstick*: a cell of weight $p_0$ counts as one unit. The empty list has
-the volume 1 [answer 2]. One way to see the product: if $\Psi$ counts the fine situations that a
-cell lumps together, a list of cells stands for all the fine courses of events through those cells,
-and a cell of twice the weight doubles their number at its step. Only the ratio $\Psi/p_0$ matters,
-so multiplying $\Psi$ and $p_0$ by the same positive number changes nothing [proved].
+where $p_0 > 0$, the *yardstick*, is the weight of a cell of volume one; the empty list has the
+volume 1. One way to see the product: if $\Psi$ counts the fine situations that a cell lumps
+together, a list of cells stands for all the fine courses of events through those cells, and a
+cell of twice the weight doubles their number at its step. Only the ratio $\Psi/p_0$ matters.
 
-The cells and $p_0$ belong to the goal set, which is part of the modeller's beliefs, while
-$\Psi$ belongs to the world model [answer 2]. That the cells form a partition, so that every
-state lies in exactly one cell, is not required; a statement that needs it says so [proposal].
-The choice of the cells matters: with coarser cells, the aggregate over goals of Section 9.3
-comes out differently [checked]. So the division into cells is part of the goal set.
+The cells and $p_0$ belong to the goal set, a part of the modeller's beliefs, while $\Psi$
+belongs to the world model. That the cells need not form a partition is a [proposal]. The choice
+of cells matters: with coarser cells the sum over goals of Section 8.3 comes out differently
+[checked].
 
-The trajectory goal set has infinitely many goals, so a metric that adds up over them faces an
-infinite sum. With finitely many cells it has only finitely many terms that are not zero, if
-the numbers supplied at the model's exits (Section 6.3) are 0: play ends after finitely many
-moves, so a longer list than the events left cannot be completed, and a goal with capability 0
-contributes nothing in the paper's candidate (Section 9.3, with its exponent $\zeta > 0$).
-
-*Example.* Take the rooms as cells and $p_0 = 6$. With the weight of Section 3.8 every room has
-$\Psi = 6$, so every cell counts as one unit and every list of rooms has the volume 1. The goal
-(hall, garden) means: after the next minute Ann is in the hall, after the one after it in the
-garden. The goal (kitchen, garden) cannot be reached, since kitchen and garden are not adjacent.
+*Example.* Take the rooms as cells and $p_0 = 6$. Every room has $\Psi = 6$, so every list of
+rooms has the volume 1. The goal (hall, garden) means: after the next minute Ann is in the
+hall, after the one after it in the garden. The goal (kitchen, garden) cannot be reached, since
+kitchen and garden are not adjacent.
 
 ### 4.4 Capability at most volume
 
-For a goal of volume 1 a capability, being a discounted probability, is at most 1. The
-counterpart for goals of any volume is *Assumption A*, a named property: no goal is reached
-with a capability above its volume [answer 2]. For a state-set goal it is asked at the states
-outside the target, since inside the target the capability is 1 by definition.
+A capability for a goal of volume 1 is a discounted probability, so at most 1. The counterpart
+for any volume is the named property *capability at most volume*: no goal is reached with a
+capability above its volume. For a state-set goal it is asked at the states outside the target,
+since inside the target the capability is 1 by definition.
 
-For sequence goals it follows from a condition on the finest model, the *landing bound*: from
-every waypoint, whatever the players do, the probability $q(x' \mid x)$ that the next waypoint
-is the single state $x'$ is at most $\Psi(\lbrace x' \rbrace)/p_0$. In words: no single next
-situation is more certain than its weight, counted in yardsticks. Under this bound, with the
-numbers at the exits set to 0, discount weights at most 1 and Assumption T of Section 5.2,
-every sequence has a capability of at most its volume [checked].
+For sequence goals it follows from a condition on a model of the finest level of detail, whose
+single states serve as cells: the *landing bound*, which asks that from every waypoint, whatever
+the players do, the probability $q(x' \mid x)$ that the next waypoint is the state $x'$ be at
+most $\Psi(\lbrace x' \rbrace)/p_0$. In words, no single next situation is more certain than its
+weight in yardsticks. Under this bound, with no value beyond the exits, discount weights at most
+1 and the one-target-at-a-time assumption of Section 5.2, every sequence has a capability of at
+most its volume [checked].
+
+*Example.* $M_0$ breaks the landing bound: Ann reaches the single round state (garden, open, 1)
+with probability $9/10$, above $\Psi/p_0 = 1/6$. But $M_0$ is not a model of the finest level,
+and with the rooms as cells every volume in it is 1, so capability at most volume holds anyway.
 
 ### 4.5 Aims
 
 To say what someone does while pursuing a sequence goal, one needs to know which cell is the
-current target. The cells of a sequence goal are therefore its *aims*, in order; a state-set
-goal has one aim, its target [proposal, after ruling 19]. Section 5 attaches beliefs about
-behaviour to aims, not to whole goals.
+current target. The cells of a sequence goal are therefore its *aims*, in order, and a
+state-set goal has one aim, its target. An aim of the human $h$ is written $\alpha_h$
+[proposal]. Section 5 attaches beliefs about behaviour to aims, not to whole goals.
 
 ## 5. The modeller's beliefs about behaviour
 
-This section builds on Sections 3 and 4. A world model says what each player *can* do. A metric
-of power also needs to know what the players *will* do: whether Ann can reach the garden
-depends on what Ann does, and on what everybody else does meanwhile. This section says which
-behaviour is open and which is believed, and how the beliefs are stored.
+A world model says what each player *can* do. A metric of power also needs to know what the
+players *will* do: whether Ann can reach the garden depends on what Ann does, and on what
+everybody else does meanwhile.
 
 ### 5.1 Open and believed behaviour
 
-The user ruled that "a robot models other robots the same ways it models humans" [ruled 17].
-The specification reads this as drawing the line between the modeller's own movers and
-everybody else [reading of ruling 17]:
+The user ruled that "a robot models other robots the same ways it models humans". The
+specification reads this as drawing the line between the modeller's own movers and everybody
+else [reading]:
 
 - The behaviour of the modeller's **own movers** is open. It is written $\pi_r$ (r for robot):
-  a *policy*, that is a rule giving, for each information state, a law of the action. It is
-  called the *open policy*, and it is an argument of every metric, because the point of a
-  metric is to compare the robot's possible policies. For the analyst, the own movers are those
-  whose policies the analyst varies; in the first domain, the one robot [plan].
-- The behaviour of all other players, humans and other robots alike, is **believed**. These
-  players are the *believed players*. Chance and the ambiguity agent are not players and are
-  not believed: chance is in the world model, and how ambiguity is resolved is a rule of each
-  metric (Section 7.4).
+  a *policy*, a rule giving for each information state a law of the action. It is called the
+  *open policy* and is an argument of every metric, since the point of a metric is to compare
+  the robot's possible policies. For the analyst, the own movers are those whose policies the
+  analyst varies.
+- The behaviour of all other players, humans and other robots alike, is **believed**; they are
+  the *believed players*. Chance and the ambiguity agent are not players and are not believed:
+  chance is in the world model, and how ambiguity is resolved is a rule of each metric.
 
 ### 5.2 The record
 
-Beside each world model, the modeller holds a *record* of its beliefs about the other players
-[ruled 9, 12, 17, 22, 25]:
+Beside each world model, the modeller holds a *record* of its beliefs:
 
 1. which movers are its own;
-2. the *relevant humans*, those whose power counts, as a function of the state: who is a
+2. the *relevant humans*, those whose power counts, as a function of the state, since who is a
    human, and who is present, may change;
 3. for each human, a goal set (Section 4);
-4. for each human $h$ and each aim $a$ of each goal of $h$, a believed behaviour
-   $\pi_H(a)$ of all believed players together while $h$ aims at $a$;
+4. for each human $h$ and each aim $\alpha_h$ of each goal of $h$, a believed behaviour
+   $\pi_H(\alpha_h)$ of all believed players together while $h$ aims at $\alpha_h$;
 5. one believed behaviour $\pi^0_H$ of all believed players that is not conditioned on any
    goal.
 
 The letter $H$, for humans, follows the paper, although the believed players may include other
-robots. That there is one record for each model of a modeller is a reading of rulings 9 and 25.
+robots. That there is one record for each model of a modeller is a [reading].
 
-**Behaviour given an aim.** $\pi_H(a)$ covers the behaviour of $h$ itself and of all other
-believed players. They may react to what $h$ aims at, as in the analysis of adversarial
-situations [ruled 4]. For an aim that $h$ does not in fact have, $\pi_H(a)$ is a belief about
-what would happen if $h$ had it. For a sequence goal the believed behaviour is given aim by aim:
-while the next target of $h$ is $c_1$, the behaviour does not depend on the targets after
-$c_1$. This is *Assumption T*, "one target at a time". The user calls it "a very convenient but
-not perfectly realistic assumption", "justified by the extreme simplification it allows"
-[ruled 19]; every statement that rests on it names it.
+**Behaviour given an aim.** $\pi_H(\alpha_h)$ covers $h$ itself and all other believed players,
+who may react to what $h$ aims at, as in adversarial situations. For an aim that $h$ does not in
+fact have, it is a belief about what would happen if $h$ had it. For a sequence goal, the
+behaviour while the next target is $c_1$ does not depend on the targets after $c_1$: this is the
+*one-target-at-a-time assumption*, in the user's words "a very convenient but not perfectly
+realistic assumption", "justified by the extreme simplification it allows". Every statement that
+rests on it names it.
 
-**Behaviour without a goal.** $\pi^0_H$ is what the modeller expects the believed players to do
-when it does not ask what any one human wants. It generates the courses of events along which
-power is added up over time (Section 9.5) [ruled 22].
+**Behaviour without a goal.** $\pi^0_H$ is what the modeller expects when it does not ask what
+any one human wants. It generates the futures along which power is added up over time
+(Section 8.5).
 
-**No required relation between the two.** The record asks no relation between the behaviours
-$\pi_H(a)$ and $\pi^0_H$ [ruled 26]. For example, $\pi^0_H$ need not be an average of the
-$\pi_H(a)$ over goals: averaging is one way of obtaining them, not part of any definition. A
-relation that a statement needs is a named property (Section 5.4).
+**No required relation between the two.** The record asks no constraint between the $\pi_H$ and
+$\pi^0_H$. For example, $\pi^0_H$ need not be an average of the $\pi_H$ over goals; a statement
+that needs a relation names it (Section 5.4).
 
-*Example.* In the robot's model $M_0$ the own mover is the robot, and Ann is the one believed
-player and the one relevant human, at every state. Ann's goals are those of Section 4. Say the
-robot believes:
+*Example.* In $M_0$ the own mover is the robot, and Ann is the one believed player and the one
+relevant human. Say the robot believes:
 
-- $\pi_H(\mathrm{garden})$, Ann aiming at the garden: Ann walks towards the garden every minute,
-  from the kitchen into the hall and from the hall through the door (through a shut door Ann
-  tries but does not get through);
-- $\pi_H(\mathrm{kitchen})$ and $\pi_H(\mathrm{hall})$ likewise, towards the kitchen and the hall;
-- $\pi^0_H$, Ann without a goal in view: each minute Ann stays with probability $1/2$, and
-  otherwise walks towards one of the neighbouring rooms, each equally likely; the garden counts
-  as neighbouring the hall even when the door is shut, and then Ann does not get through.
+- Ann aiming at the garden walks towards it every minute, from the kitchen into the hall and
+  from the hall through the door; at a shut door Ann tries but does not get through;
+- Ann aiming at the kitchen, or the hall, likewise walks towards it;
+- Ann without a goal in view stays with probability $1/2$ each minute, and otherwise walks
+  towards one of the neighbouring rooms, each equally likely; the garden counts as a neighbour
+  of the hall even when the door is shut.
 
-These numbers are beliefs of the robot, not facts about Ann, and another modeller may hold
-others.
+These are beliefs of the robot, not facts about Ann; another modeller may hold others.
 
 ### 5.3 Choices made together
 
 When several believed players choose in the same event, the belief is one law of their *joint*
-action, given the tuple of their information states, and it may be correlated [ruled 12,
-answer 3; that it reads only the believed players' information states is a reading]. The
-reason: a coarse model may not resolve how the agents coordinate (a glance, a word), and then
-their choices are correlated in the model. Only in the analyst's finest model, which is taken
-as reality, must choices be uncorrelated.
+action, given the tuple of their information states, and it may be correlated. That it reads
+only the believed players' information states is a [reading]. The reason for allowing
+correlation: a coarse model may not describe how agents coordinate (a glance, a word), and then
+their choices are correlated in the model. Only in the analyst's finest model must choices be
+uncorrelated; the user's reason is that this model is taken as the full reality.
 
-*Example.* A guest, Ben, joins Ann in the hall. Each chooses to stay in the hall or to go to the
-kitchen. The robot believes that they move together: both go or both stay, each with
-probability $1/2$. Each of them goes half of the time, but the joint law is not the product of
-the two halves, which would give each of the four combinations the probability $1/4$.
+*Example.* Ben, a guest, is in the hall with Ann. Each chooses to stay or to go to the kitchen.
+The robot believes that they move together: both go or both stay, each with probability $1/2$.
+Each goes half of the time, but the joint law is not the product of the two halves, which would
+give each of the four combinations the probability $1/4$.
 
-**How hidden sub-moves carry a correlated law.** Section 3.5 writes a simultaneous choice as
-sub-moves one after another, say first Ann's, then Ben's, neither seeing the other's choice. A
-correlated law then needs the law of Ben's sub-move to depend on Ann's. The specification
-proposes that each player's information state records the player's own sub-move in the current
-event, and nobody else's. The believed law of Ben's sub-move reads the tuple of information
-states, so it can be the *conditional* law given Ann's information state, which now records
-Ann's sub-move: if Ann went, Ben goes; if Ann stayed, Ben stays. Ben sees nothing of Ann's
-choice; only the belief reads the record. Ann chose before Ann's own sub-move was recorded, so
-no player learns anything that it could use [proposal; question 3 of Section 13.4].
+**How hidden sub-moves carry a correlated law** [proposal]. Section 3.5 writes a simultaneous
+choice as sub-moves one after another, say Ann's first, then Ben's, neither seeing the other's.
+For a correlated law, the law of Ben's sub-move must depend on Ann's. The specification proposes
+that each player's information state keeps a *trace* of the player's own sub-move in the current
+event, and of nobody else's. The believed law of Ben's sub-move reads the tuple of information
+states, so it can be the law conditional on Ann's trace: if Ann went, Ben goes; if Ann stayed,
+Ben stays. Ben sees nothing of Ann's choice; only the belief reads the trace, and Ann chose
+before the trace existed. The alternative is one joint draw for the whole round by a single
+mover that stands for Ann and Ben together; it needs no trace, but a player that stands for
+several people is a blind spot for the power of each (Section 6.3).
 
-The alternative is one joint draw for the whole round by a single mover that stands for Ann and
-Ben together. It needs no record, but it makes the pair one player, and a player that stands
-for several people is a blind spot for the power of each of them (Section 6.3).
+### 5.4 Named properties of behaviour, and the paper's setting
 
-### 5.4 Named assumptions, and the paper's setting
+Statements that need a relation between believed behaviours name it [proposal]. Here *the
+others* of a human $h$ are all movers except $h$: the other humans and robots, the modeller's own
+movers, chance and the ambiguity agent.
 
-Since nothing relates the believed behaviours, statements that need a relation name it
-[ruled 26; the properties are proposals]. In these properties, *the others* of a human $h$ are
-all movers except $h$: the other humans and robots, the modeller's own movers, chance and the
-ambiguity agent.
-
-- *The others ignore the aim*: the law of what the others do in an event, taken by itself (the
-  marginal law of their part), is the same under every aim of $h$.
-- *The others act as without a goal*: that law is the one under $\pi^0_H$; this implies the
-  first property.
+- *The others ignore the aim*: the marginal law of what the others do in an event is the same
+  under every aim of $h$.
+- *The others act as without a goal*: that law is the one under $\pi^0_H$ (this implies the
+  first).
 - *Uncorrelated*: at each draw, a player's choice depends only on its own information state.
 
-The paper's formula for the capability of a goal of $h$ combines a policy of $h$ for that goal
-with one policy of the others that does not depend on it. In the framework, the paper's setting
-is the special case in which the believed behaviour is uncorrelated and the others ignore the
-aim, for the goals of every human who is relevant somewhere [ruled 22; "uncorrelated" and the
-exact form are the specification's]. Ignoring the aim alone is not enough [one route]:
+The paper's formula for a capability combines a policy of $h$ for the goal with one policy of
+the others that does not depend on it. In the framework, the paper's setting is the case in
+which the others ignore the aim and, as the specification adds [proposal], the behaviour is
+uncorrelated, for the goals of every human who is relevant somewhere. Ignoring the aim alone is
+not enough [one route]:
 
-*Example.* Let Ann's goal be "Ann and Ben both in the kitchen", with Ann and Ben in the hall.
-Under this aim the robot believes, as in Section 5.3, that both go or both stay, each with
-probability $1/2$. Under another aim of Ann it believes the opposite: one goes and one stays,
-each way with probability $1/2$. Ben goes to the kitchen half of the time under both aims, so
-the others ignore the aim. Yet the goal is reached in the coming minute with probability $1/2$
-under the joint law, and with probability $1/4$ under the product of the two marginal laws,
-which is what the paper's formula would compute.
+*Example.* Let Ann's goal be "Ann and Ben both in the kitchen", with both in the hall. Under
+this aim the robot believes, as above, that both go or both stay, each with probability $1/2$.
+Under another aim of Ann it believes that one goes and one stays, each way with probability
+$1/2$. Ben goes half of the time under both aims, so the others ignore the aim. Yet the goal is
+reached in the coming minute with probability $1/2$ under the joint law, and $1/4$ under the
+product of the two marginal laws, which is what the paper's formula would compute.
 
 ### 5.5 Using a model with beliefs
 
 A believed behaviour must be *legal*: it puts probability only on actions in the menu, and adds
-up to one wherever the model asks the players to choose. A model is then *closed*, made into a
-random process, by letting the own movers follow $\pi_r$ and the believed players follow
-$\pi_H(a)$ or $\pi^0_H$, as the metric requires [proposal].
+up to one wherever the model asks the players to choose. A model is *closed*, made into a random
+process, by letting the own movers follow $\pi_r$ and the believed players follow
+$\pi_H(\alpha_h)$ or $\pi^0_H$, as the metric requires [proposal].
 
 ## 6. Several models of one modeller
 
