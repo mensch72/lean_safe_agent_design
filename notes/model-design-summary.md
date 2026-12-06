@@ -54,7 +54,7 @@ This section states the paper's five equations on an example used throughout.
 
 The states with no minute left are *terminal*: the description ends there, although the house goes on. This description is the robot's model of the house, called $M_0$.
 
-**Policies and expectations.** A *policy* says, for each state, with which probabilities the robot or a human takes each of its actions; the robot's is written $\pi_r$. In the paper a human $h$ pursues a goal $g$ by a policy $\pi_h(g)$, and the humans have a behaviour when no goal is singled out, written here $\pi^0_H$. Say that Ann, pursuing a room, walks towards it every minute (at a shut door in vain) and stays once there; without a goal she stays with probability $1/2$ and otherwise walks towards a neighbouring room, each equally likely, the garden counting as a neighbour of the hall even when the door is shut. When everyone follows given policies, the sequence of states, a *course* (the paper says trajectory), is random; an *expectation* $\mathbb{E}$ is a mean over courses, with everyone following the policies named with it.
+**Policies and expectations.** A *policy* says, for each state, with which probabilities the robot or a human takes each of its actions; the robot's is written $\pi_r$. In the paper a human $h$ pursues a goal $g$ by a policy $\pi_h(g)$, and the humans have a behaviour when no goal is singled out, written here $\pi^0_H$. Say that Ann, pursuing a room, walks towards it every minute (at a shut door in vain) and stays once there; without a goal she stays with probability $1/2$ and otherwise walks towards a neighbouring room, each equally likely, the garden counting as a neighbour of the hall even when the door is shut. When everyone follows given policies, the sequence of states, its *trajectory*, is random; an *expectation* $\mathbb{E}$ is a mean over trajectories, with everyone following the policies named with it.
 
 **Goals.** In the paper a goal $g$ is reached when the state lies in a set of states, its *target* $\mathrm{target}(g)$. The set $\mathcal{G}_h$ of the possible goals of $h$ must cover the states: every state lies in the target of at least one of them. Ann's goals are "be in the kitchen", "be in the hall" and "be in the garden".
 
@@ -86,14 +86,14 @@ $$
 
 The least powerful count most, the more so the larger $\xi$; for Ann alone and $\xi = 1$, $P = I$.
 
-*Equation (4), long-term power.* Along the course $x_t, x_{t+1}, \dots$ from $x_t$ up to and including a terminal state, with the humans following $\pi^0_H$ and the robot $\pi_r$,
+*Equation (4), long-term power.* Along the trajectory $x_t, x_{t+1}, \dots$ from $x_t$ up to and including a terminal state, with the humans following $\pi^0_H$ and the robot $\pi_r$,
 
 $$
 L(x_t) = -\log_2 \mathbb{E}_{\pi^0_H,\, \pi_r} \left[
   \left( \sum_{t' \ge t} \gamma_r^{\,t'-t} \, 2^{-\eta P(x_{t'})} \right)^{\rho} \right] .
 $$
 
-Each state contributes $2^{-\eta P}$, an amount of powerlessness, discounted by the robot's factor $\gamma_r$ per round; $\eta$ expresses aversion to unequal power over time. For $\rho > 1$ courses with a large sum count more than in proportion, which expresses aversion to uncertainty; for $\rho = 1$ the mean is that of the sum itself. The paper calls $-\log_2$ of the sum along one course the *trajectory-specific power*. Write $V(x) = 2^{-L(x)}$ for the expectation. *Example:* with the robot following one policy throughout, also inside $P$, $L$ at (hall, open, 2) is $-0.734$ if it always leaves the door, $-0.709$ if it always reopens it and $-0.895$ if it always shuts it; negative, since the terminal state alone, where $P = 0$, contributes $0.9^2 = 0.81$ to the sum.
+Each state contributes $2^{-\eta P}$, an amount of powerlessness, discounted by the robot's factor $\gamma_r$ per round; $\eta$ expresses aversion to unequal power over time. For $\rho > 1$ trajectories with a large sum count more than in proportion, which expresses aversion to uncertainty; for $\rho = 1$ the mean is that of the sum itself. The paper calls $-\log_2$ of the sum along one trajectory the *trajectory-specific power*. Write $V(x) = 2^{-L(x)}$ for the expectation. *Example:* with the robot following one policy throughout, also inside $P$, $L$ at (hall, open, 2) is $-0.734$ if it always leaves the door, $-0.709$ if it always reopens it and $-0.895$ if it always shuts it; negative, since the terminal state alone, where $P = 0$, contributes $0.9^2 = 0.81$ to the sum.
 
 *Equation (5), the robot's policy.* The robot takes each action $a$ with the probability
 
@@ -142,7 +142,7 @@ A *world model* describes how the world can evolve, without anyone's goals, beli
 
 A state with a draw and an action, $(x; e, y, a)$, is a *step*; with the next state it is a *move* $m = (x; e, y, a, x')$. The draw serves *event-driven time*: the model jumps from one moment at which something happens to the next, which may be a matter of chance, and the world may change in between, so $y$ may differ from $x$. *Example:* $M_0$ has three move types in a fixed order every minute, "the robot's choice", "Ann's choice" and "the wind", and always $y = x$. In a finer model of the hall, from a state $x$ with Ann walking from the kitchen end towards the door, the next draw may be a gust that shuts the door, whose pre-move state $y$ has her half-way across.
 
-**Definition 4.5 (sub-moves, events, waypoints, rounds).** Each move has one mover, so players who choose at the same time are written as a run of moves, one for each, in which no one sees the others' choices; a further move, often of chance, then settles where the run lands. The states in between are bookkeeping, where goals should not count and time should not pass; so each draw carries a *waypoint flag* $\mathrm{wp}(e, y) \in \lbrace 0, 1 \rbrace$, and a move whose draw has the flag 1 *ends an event*. An *event* is a run of consecutive moves of which the last, and no earlier one, ends an event; its earlier moves are *sub-moves*. The state in which an event ends is a *waypoint*. A *round* is an event in which each player chooses once, unseen by the others, and then chance moves and ends it; the states where rounds start and end are *round states*. *Example:* a minute of $M_0$ is one round of three moves. After the robot's sub-move the state also records the door as the robot has left it, unseen by Ann; after Ann's, the room she heads for or stays in. So $M_0$ has 58 states: 18 round states, 12 after the robot's sub-move and 28 after Ann's.
+**Definition 4.5 (sub-moves, events, waypoints, trajectories, rounds).** Each move has one mover, so players who choose at the same time are written as a run of moves, one for each, in which no one sees the others' choices; a further move, often of chance, then settles where the run lands. The states in between are bookkeeping, where goals should not count and time should not pass; so each draw carries a *waypoint flag* $\mathrm{wp}(e, y) \in \lbrace 0, 1 \rbrace$, and a move whose draw has the flag 1 *ends an event*. An *event* is a run of consecutive moves of which the last, and no earlier one, ends an event; its earlier moves are *sub-moves*. The state in which an event ends is a *waypoint*, and the sequence of waypoints passed in turn is a *trajectory*. A *round* is an event in which each player chooses once, unseen by the others, and then chance moves and ends it; the states where rounds start and end are *round states*. *Example:* a minute of $M_0$ is one round of three moves. After the robot's sub-move the state also records the door as the robot has left it, unseen by Ann; after Ann's, the room she heads for or stays in. So $M_0$ has 58 states: 18 round states, 12 after the robot's sub-move and 28 after Ann's.
 
 **What a world model leaves out.** Following Principle 5: discount rates, the players' behaviour, goals, who is human, the present state, and numbers for what lies beyond its reach. A *coarse* model lumps a stretch of time into one step and *skips* what happens inside it, as $M_0$ does with the minute of the wind's step; what players do there is folded into its laws, durations or ambiguity: the probability $9/10$ that Ann gets through the open door summarises how she walks and how the wind blows. A modeller's *finest model* is the most detailed of the several that it may hold (Section 9). A *coarse action*, such as "walk towards the garden", stands for a sequence of finer actions; where what a human does inside a skipped step depends on the human's goal, that must appear as a choice between coarse actions.
 
@@ -171,7 +171,7 @@ When a state-set goal counts as reached is a choice of each candidate metric; th
 
 **Definition 5.2 (volumes).** State-set and sequence goals carry a *volume* $\mu(g) > 0$, given with the goal set, which says how much the goal counts. A volume is not a probability: a large volume means that a goal stands for much, not that it is likely. Volumes should add up when goals are merged: "be in the kitchen or the hall" stands for as much as the two goals together. Where one model's goal set holds a goal merged from goals of another's, that its volume is their sum is a named property of the two models (Section 9).
 
-**Definition 5.3 (sequence goals, trajectory goal set, yardstick).** A sequence goal is a list of *cells* $(A_1, \dots, A_n)$, each a set of states; the cells need not partition the states. It is reached if the next $n$ waypoints lie in $A_1, \dots, A_n$ in this order, and lost as soon as a waypoint falls outside the next cell. Unlike a state-set goal, it fixes when each cell must be reached: the list $(A)$ of one cell asks that the very next waypoint lie in $A$. A *trajectory goal set*, a trajectory here being a sequence of waypoints, is given by a family of cells; it contains every finite list of cells of the family that have positive weight, with the volume
+**Definition 5.3 (sequence goals, trajectory goal set, yardstick).** A sequence goal is a list of *cells* $(A_1, \dots, A_n)$, each a set of states; the cells need not partition the states. It is reached if the next $n$ waypoints lie in $A_1, \dots, A_n$ in this order, and lost as soon as a waypoint falls outside the next cell. Unlike a state-set goal, it fixes when each cell must be reached: the list $(A)$ of one cell asks that the very next waypoint lie in $A$. A *trajectory goal set* is given by a family of cells; it contains every finite list of cells of the family that have positive weight, with the volume
 
 $$
 \mu(A_1, \dots, A_n) = \prod_{k=1}^{n} \frac{\Psi(A_k)}{p_0} ,
@@ -197,7 +197,7 @@ A world model says what each player *can* do; a metric of power also needs what 
 4. for each human $h$ and each aim $\alpha_h$ of a goal of $h$, a *believed behaviour given the aim*, $\pi_H(\alpha_h)$: a behaviour of all believed players together, $h$ included, while $h$ aims at $\alpha_h$; for a state-set goal $g$ it is written $\pi_H(g)$;
 5. a *believed behaviour without a goal*, $\pi^0_H$, not conditioned on anyone's goal.
 
-The subscript $H$ follows the paper and is a label, not the set $\mathcal{H}(x)$. Item 4 lets the others react to what $h$ aims at; for an aim that $h$ does not have, it says what would happen if $h$ had it. A sequence goal is pursued aim by aim: the behaviour while the next cell is $A_1$ does not depend on the later cells. This *one-target-at-a-time assumption*, convenient but not fully realistic, is named wherever it is used. Item 5 generates the courses in (4). No relation between items 4 and 5 is required. *Example:* in $M_0$ the robot is the own mover, Ann the one believed player and relevant human, and her behaviours of Section 2 are the robot's beliefs, $\pi_H(g)$ and $\pi^0_H$.
+The subscript $H$ follows the paper and is a label, not the set $\mathcal{H}(x)$. Item 4 lets the others react to what $h$ aims at; for an aim that $h$ does not have, it says what would happen if $h$ had it. A sequence goal is pursued aim by aim: the behaviour while the next cell is $A_1$ does not depend on the later cells. This *one-target-at-a-time assumption*, convenient but not fully realistic, is named wherever it is used. Item 5 generates the trajectories in (4). No relation between items 4 and 5 is required. *Example:* in $M_0$ the robot is the own mover, Ann the one believed player and relevant human, and her behaviours of Section 2 are the robot's beliefs, $\pi_H(g)$ and $\pi^0_H$.
 
 **Choices made together.** When several believed players choose in the same event, the believed behaviour is one law of their *joint* action, given the tuple of their information states; it may be correlated, since a coarse model may not describe how people coordinate. Only in the analyst's finest model, treated as reality (Section 9), must choices be uncorrelated. *Example:* in a variant of $M_0$ with a guest, Ben, who moves as Ann does, both are in the hall, and each chooses to stay or to go to the kitchen. The robot believes that both go or both stay, each with probability $1/2$: each goes half of the time, yet the believed behaviour is not the product of the two halves.
 
@@ -323,7 +323,7 @@ $$
 
 For $\rho = 0$, $L = 0$; for $\gamma_r = 0$, $L(x) = \rho \eta P(x)$ reads $x$ alone. For other $\rho$, $N$ and $N'$ have the same datum at $z_1$, since the sums from $z_1$ on have the same mean $\rho$-th power; but their spreads differ, and the map from the $\rho$-th power of that sum to the $\rho$-th power of the sum from $z_0$ is strictly concave or strictly convex, so by the strict Jensen inequality $V(z_0)$ differs. The full proof is in the specification.
 
-*A counterexample*, computed for this document with exact fractions, as were other values of $\gamma_r > 0$ and $\rho$. Take $\rho = 2$ and, for simple numbers, $\gamma_r = 1$, which the theorem allows although the paper's range does not. Then $P = 0$, every state contributes 1, the sum along a course is its number of states, and $\theta = 7/12$.
+*A counterexample*, computed for this document with exact fractions, as were other values of $\gamma_r > 0$ and $\rho$. Take $\rho = 2$ and, for simple numbers, $\gamma_r = 1$, which the theorem allows although the paper's range does not. Then $P = 0$, every state contributes 1, the sum along a trajectory is its number of states, and $\theta = 7/12$.
 
 - At $z_1$ the models agree: $V(z_1) = 3^2 = 9$ in $N$, and $\frac{7}{12} \cdot 2^2 + \frac{5}{12} \cdot 4^2 = 9$ in $N'$. Cut at $z_1$, they become the same model with the same datum.
 - Before the cut they differ: $V(z_0) = (1 + 3)^2 = 16$ in $N$, and $\frac{7}{12} \cdot 3^2 + \frac{5}{12} \cdot 5^2 = \frac{47}{3}$ in $N'$.
@@ -420,8 +420,8 @@ Every symbol has one meaning in the whole document. The paper writes $s$ for a s
 |---|---|---|
 | $M_0$, $M_1$ | the robot's coarse model of the house; its finer model of the hall | Sections 2, 9 |
 | $x$, $x'$ | a state; the next state (in Section 2 the state after the next round) | Section 2; Definitions 4.1, 4.4 |
-| $x_t$, $x_{t'}$ | the states of a course after $t$ and $t'$ rounds | Section 2, (4) |
-| $t$, $t'$ | numbers of rounds along a course | Section 2, (4) |
+| $x_t$, $x_{t'}$ | the states of a trajectory after $t$ and $t'$ rounds | Section 2, (4) |
+| $t$, $t'$ | numbers of rounds along a trajectory | Section 2, (4) |
 | $X^{\top}$ | the set of terminal states | Section 2 |
 | $\mathbf{1}(\cdot)$ | 1 if the condition holds, else 0 | Section 2 |
 | $\mathbb{E}$ | expectation; a subscript names the policies followed | Section 2 |
@@ -500,7 +500,6 @@ The section in brackets is where the term is explained.
 - **cell**: a set of states, one element of a sequence goal (5).
 - **coarse; coarse action**: lumping together what happens in a stretch of time; an action that stands for a sequence of finer actions (4).
 - **consistent; contained**: named relations between two models of one modeller (9).
-- **course**: the random sequence of states when everyone follows given policies; the paper says trajectory (2).
 - **coverage**: every state lies in the target of at least one goal of each human; in the first domain, every round state (2, 8).
 - **datum**: the list of a metric's own quantities at a state, given where a model is cut (10).
 - **decision rule**: a rule by which a robot chooses what to do (3).
@@ -515,7 +514,7 @@ The section in brackets is where the term is explained.
 - **event-driven time**: time that jumps from one moment at which something happens to the next (4).
 - **event; sub-move; waypoint; round; round state**: a run of moves that ends with a move whose draw carries the waypoint flag; an earlier move of the run; the state where an event ends; an event in which each player chooses once and then chance moves; a state where a round starts or ends (2, 4).
 - **exit; terminal state**: a terminal state where the description stops although reality goes on; a state from which nothing can happen (2, 4).
-- **expectation** $\mathbb{E}$: a mean over courses (2).
+- **expectation** $\mathbb{E}$: a mean over trajectories (2).
 - **finest model**: the most detailed model that a modeller holds (4).
 - **goal kinds**: state-set goals, sequence goals, prevention goals and utility goals (5).
 - **goal; goal set; label; target**: what a human may want, with its meaning in a model; a human's collection of goals; a goal's name, independent of any model; the set of states in which a state-set goal is reached (2, 5).
@@ -523,7 +522,7 @@ The section in brackets is where the term is explained.
 - **information state**: what a mover can observe at a state (4).
 - **law; landing law; law of the next draw**: a probability distribution; the law of the next state after a draw and an action; the law of the draw that comes next at a state (4).
 - **library**: the project's Lean code (1).
-- **long-term power** $L$: equation (4), aggregate power added up along the courses (2).
+- **long-term power** $L$: equation (4), aggregate power added up along the trajectories (2).
 - **menu; move type; mover; pre-move state**: the actions available; the kind of a move, naming its mover; a player, chance or the ambiguity agent; the state in which a mover acts (4).
 - **metric**: a rule that assigns numbers to states; given its arguments, a function of the state (1, 7).
 - **model**: a world model together with its modeller's record (7).
@@ -558,8 +557,9 @@ The section in brackets is where the term is explained.
 - **steerability; responsibility**: how well an overseer can prevent unwanted actions of robots; degrees of responsibility for outcomes (1).
 - **summary**: what a finer model says in a coarser model's terms (9).
 - **trace**: the note of a player's own sub-move in its information state (6).
+- **trajectory**: the sequence of waypoints passed in turn, random when everyone follows given policies; in the paper's setting, the sequence of round states (2, 4).
 - **trajectory goal set; yardstick** $p_0$: all lists of given cells of positive weight; the weight of a cell of volume one (5).
-- **trajectory-specific power**: $-\log_2$ of the sum in (4) along one course (2).
+- **trajectory-specific power**: $-\log_2$ of the sum in (4) along one trajectory (2).
 - **uncorrelated; the others ignore the aim**: named properties of believed behaviour (6).
 - **value below the target** $B$: the value of a goal at a state as if arriving there did not count (8).
 - **volume** $\mu$: how much a goal counts; not a probability (5).
