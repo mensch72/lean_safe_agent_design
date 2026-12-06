@@ -424,4 +424,5 @@ with the rulings, the specification and the plan (all numbers recomputed indepen
 revised after each round. The checks also corrected `notes/model-design.md` Section 8.7 (the
 hypotheses under which the policy (5) fails truncation; commits `e3eb057`, `e4b16dd`) and its
 header (the changes of Version 2.3 were checked; later edits were not). The main text has about
-11 000 words, the appendices about 4 000. The batch is not started (ruling 14).
+11 000 words, the appendices about 4 000. By ruling 33 the abstract and the introduction state no
+results. The batch is not started (ruling 14).

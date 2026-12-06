@@ -13,14 +13,7 @@ This document describes the design of such models for a mathematical framework, 
 computer, that serves several theories of AI systems: what a model contains, how goals and how much
 each counts are represented, how beliefs about others' behaviour are recorded, how several models of
 one world relate, and what a metric takes as input. The metrics of Heitzig and Potham (2026) enter
-as one candidate. Three results concern two requirements: given the right numbers, a model cut
-short, and one with a part replaced by a finer model, give the full model's values. Within that
-paper's parameter ranges, the first holds for its long-term power only when an exponent expressing
-aversion to uncertainty equals 1. Where a person can enter a target part-way through what a model
-treats as one moment, without that counting as reaching it, the discounted probabilities of reaching
-goals are not enough to report at a cut. For metrics that depend linearly on the numbers given where
-a part is replaced, the second requirement fixes those numbers: a constant and a discounted
-distribution of where the part ends.
+as one candidate, to be examined against stated requirements rather than adopted by decree.
 
 ## 1. Introduction
 
@@ -69,7 +62,7 @@ one candidate.
 Section 2 states the paper's metrics on an example and Section 3 design principles. Sections 4 to 9
 build the framework: models of the world, goals, beliefs, metrics, the paper's metrics among them,
 and several models of one world. Section 10 states requirements on metrics, called *axioms*, and
-proves the three results of the abstract. Sections 11 to 14 treat populations that change,
+examines the paper's metrics against them. Sections 11 to 14 treat populations that change,
 limitations, questions for the project lead and further work. Appendices A and B list every symbol
 and term; Appendices C and D, for the project lead and readers of the project's repository, list the
 project lead's decisions and say where each topic is treated.
@@ -1201,6 +1194,7 @@ what is set in the plan. Section numbers in the last column are those of this do
 | Ruling 31 (a) | 5 Dec 2026 | What crosses a boundary is the metric's own quantities there | 10 |
 | Ruling 31 (b) | 5 Dec 2026, revised 6 Dec 2026 | The project lead reviews a short summary of the specification; since 6 December, an introduction for newcomers without a page limit | this document |
 | Ruling 32 | 6 Dec 2026 | The principles of the project: four decided, six proposed | 3 |
+| Ruling 33 | 6 Dec 2026 | The abstract and the introduction say what this document is about and does; results are stated only where they are developed | 1 |
 | Answer 1 | 4 Dec 2026 | The volumes of a human's goals are given with the goal set | 5 |
 | Answer 2 | 4 Dec 2026 | The weight on states belongs to the world model, the yardstick to the goal set; the volume of a list of cells; a goal's contribution to (2); capability at most volume | 4, 5, 8 |
 | Answer 3 | 4 Dec 2026 | Joint behaviour may be correlated, except in the analyst's finest model | 6 |

@@ -18,7 +18,7 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 32 of Section 1 (4 to 6 December 2026) hold
+reviews it before anything is applied. Rulings 12 to 33 of Section 1 (4 to 6 December 2026) hold
 the user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
@@ -498,6 +498,12 @@ Added after the review:
     - P9 *Honest status* (proposal). Every statement is labelled ruled, reading, proposal, open,
       proved or checked; a reading is never presented as a ruling.
     - P10 *Faithful to the sources, explicit about departures* (proposal; ruling 22).
+
+33. **No results in the abstract or introduction of the introduction** (6 December 2026). The
+    user, on the whitepaper version of `model-design-summary.md`: "you seem to be obsessed with
+    those three "results". the have *no business* in the abstract or intro! nobody will be able to
+    understand them there or care for them!" The abstract and Section 1 say what the document is
+    about and what it does; results are stated only in the sections that develop them.
     Plan Section 5.1 ("Design principles") and Section 7.1 ("Principles behind the order of
     work") hold technical principles. Of 5.1, parts of four are overtaken by rulings and are to
     be revised in the batch; the rest of each stands:
