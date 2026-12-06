@@ -2658,9 +2658,10 @@ equation (4).
    with the datum D, which contains B; with C in place of B it fails (Section 7.2).
 2. If γ_r > 0 and ρ ∉ {0, 1}, the truncation axiom fails for L on every domain that contains the
    models of the richness condition (R) below. It fails also for π_r of (5), and for every
-   quantity that reads π_r from (5), if in addition β_r ≠ 0 and the domain contains a model in
-   which the robot has a choice (under (R) the robot has one action; see "Which equations,
-   separately" below).
+   quantity that reads π_r from (5), if in addition β_r ≠ 0 and the domain contains the models
+   of (R) used in the proof, each with one state added before s₀ at which the robot chooses
+   between s₀ and some other state (under (R) the robot has one action, so a robot's choice
+   elsewhere does not suffice; see "Which equations, separately" below).
 3. If γ_r = 0, both axioms hold for every ρ, on the same domains as in 1.
 
 *(R), the richness used.* The domain contains models of the first domain over the real numbers
@@ -2698,8 +2699,9 @@ Hence the tuple D is local for ρ ∈ {0, 1} or γ_r = 0, and the metric satisfi
 **Which equations, separately.** With π_r given, as an argument, (1) to (3) satisfy both axioms for
 every ρ: they do not read L. Equation (4), and with it (5) and every quantity that reads π_r from
 (5), satisfy them exactly when ρ ∈ {0, 1} or γ_r = 0 (on a domain with (R)); for (5) and what reads
-π_r from it, the converse needs in addition β_r ≠ 0 and a model in which the robot has a choice
-(under (R) the robot has one action, and with β_r = 0 the law (5) is uniform for every ρ). Example
+π_r from it, the converse needs in addition β_r ≠ 0 and the models of (R) with a robot's choice
+added before s₀, as in the example below (under (R) the robot has one action, and with β_r = 0
+the law (5) is uniform for every ρ). Example
 (the check of Version 2.2, finding 6): β_r = 1, ρ = 2, γ_r = 1, ξ = η = 1, ζ > 0 (with ζ = 0 the
 numbers change to 16/17 against 47/50, still different); at a state r the robot
 chooses a, which leads to s₀ of M or of M′ below, or b, which leads to a terminal state q; the
@@ -3605,5 +3607,7 @@ decision asked, or leaves it open; the reason is given. No decision is departed 
   checks (a test by a reader who saw only the summary, and a check of conformance with this
   note and the rulings). The row K10 above describes the earlier version. From that check this
   note takes three corrections: item 2 of the theorem of 8.7 claims the failure for (5) only
-  with β_r ≠ 0 and a model in which the robot has a choice; and the readings of ruling 17
-  (Section 0) and of ruling 23 (Section 7.3 and the table of 8.8) are marked as readings.
+  with β_r ≠ 0 and a model in which the robot has a choice (sharpened on 6 December 2026 after
+  the check of the whitepaper draft: the choice must lie before the models of (R)); and the
+  readings of ruling 17 (Section 0) and of ruling 23 (Section 7.3 and the table of 8.8) are
+  marked as readings.
