@@ -493,10 +493,23 @@ Added after the review:
       proved or checked; a reading is never presented as a ruling.
     - P10 *Faithful to the sources, explicit about departures* (proposal; ruling 22).
     Plan Section 5.1 ("Design principles") and Section 7.1 ("Principles behind the order of
-    work") hold technical principles. Several of 5.1 are overtaken by rulings and are to be
-    revised in the batch: 1 (a chance sub-move draws a recommendation; ruling 12), 3 (discounting
-    inside the capabilities through stored discount weights; rulings 1 and 27), 4 ("non-AI
-    players"; ruling 17), 7 (continuation values as annotations; ruling 16).
+    work") hold technical principles. Of 5.1, parts of four are overtaken by rulings and are to
+    be revised in the batch; the rest of each stands:
+    - 1: "one mover per move" and simultaneity as hidden information stand; the default that a
+      chance sub-move draws a recommendation for each mover is overtaken by ruling 12 (a joint
+      law of the believed players, read from their information states).
+    - 3: "discounting lives inside the capabilities" stands, in the sense the user gave on
+      6 December 2026: "a candidate capability metric might or might not use some form of
+      discounting" (discounting is part of a candidate, not of a model; P2). Overtaken is only
+      how: per-rate kernels built from discount weights that are stored with the model (rulings
+      1 and 27).
+    - 4: the content stands (the believed players' information acts inside their capabilities;
+      the modeller's own credence is aggregated outside, as in ruling 23); the words "non-AI
+      players" and "AI player" are overtaken by ruling 17 (own movers and believed players).
+    - 7: "every model terminates" stands; "continuation values at terminal states are annotations
+      like any other" is overtaken by ruling 16 (numbers at blind spots are not part of a model).
+    The main session had first said that these four principles are "contradicted" by the
+    rulings; that was too strong.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
