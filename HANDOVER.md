@@ -412,3 +412,16 @@ and what is open, states the principles in plain lines, leaves unmarked what is 
 gathers the rulings in one table at the end, gives each name and symbol one meaning, completes
 the running example and removes duplication. It has about 14 800 words. The batch is not
 started (ruling 14).
+
+**Addition of 6 December 2026, later: the introduction as a whitepaper.** At the user's request
+("self-contained and well-structured, like a whitepaper"), `notes/model-design-summary.md` was
+rewritten from scratch once more: nothing is used before it is explained, results come only in
+Section 10 after the concepts they need, the paper's equations (1) to (5) are stated early on the
+running example in the paper's own setting, every section ends with a Status paragraph in the
+words defined in Section 1.5, and ruling numbers appear only in Appendix C. It was drafted in the
+private folder, tested twice by readers who saw only the draft, checked twice for conformance
+with the rulings, the specification and the plan (all numbers recomputed independently), and
+revised after each round. The checks also corrected `notes/model-design.md` Section 8.7 (the
+hypotheses under which the policy (5) fails truncation; commits `e3eb057`, `e4b16dd`) and its
+header (the changes of Version 2.3 were checked; later edits were not). The main text has about
+11 000 words, the appendices about 4 000. The batch is not started (ruling 14).
