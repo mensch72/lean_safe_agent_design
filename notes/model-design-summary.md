@@ -5,15 +5,19 @@ Working paper of the project lean_safe_agent_design; draft for review by the pro
 
 ## Abstract
 
-One proposal for keeping AI systems safe asks that a system acting among people preserve their
-power: their ability to reach a wide range of possible goals, whatever goals they have. Metrics,
-rules that assign numbers to such power, are computed on a model of the world, so what they express
-depends on how it represents time, information, simultaneous choices, goals and others' behaviour.
-This document describes the design of such models for a mathematical framework, to be checked by
-computer, that serves several theories of AI systems: what a model contains, how goals and how much
-each counts are represented, how beliefs about others' behaviour are recorded, how several models of
-one world relate, and what a metric takes as input. The metrics of Heitzig and Potham (2026) enter
-as one candidate, to be examined against stated requirements rather than adopted by decree.
+AI systems that act among people raise several formal questions: how much power people keep, that
+is, how able they are to reach a wide range of possible goals; how well an overseer can steer such
+systems; how much responsibility individuals and groups bear for undesired outcomes; and how a
+system can help a person whose preferences it does not know, as in assistance games. A project
+formalises these theories in one mathematical framework, checked by computer, and this document
+describes its basis: the models of the world on which all of them are stated. What any quantity
+computed on such a model can express depends on how the model represents time, information,
+simultaneous choices, goals and others' behaviour. The document says what a model contains, how
+goals and how much each counts are represented, how beliefs about others' behaviour are recorded,
+how several models of one world relate, and what a metric, a rule that assigns numbers such as power
+to states, takes as input. Metrics of power are treated in most detail: those of Heitzig and Potham
+(2026) enter as one candidate, to be examined against stated requirements rather than adopted by
+decree.
 
 ## 1. Introduction
 
@@ -1194,7 +1198,7 @@ what is set in the plan. Section numbers in the last column are those of this do
 | Ruling 31 (a) | 5 Dec 2026 | What crosses a boundary is the metric's own quantities there | 10 |
 | Ruling 31 (b) | 5 Dec 2026, revised 6 Dec 2026 | The project lead reviews a short summary of the specification; since 6 December, an introduction for newcomers without a page limit | this document |
 | Ruling 32 | 6 Dec 2026 | The principles of the project: four decided, six proposed | 3 |
-| Ruling 33 | 6 Dec 2026 | The abstract and the introduction say what this document is about and does; results are stated only where they are developed | 1 |
+| Ruling 33 | 6 Dec 2026 | The abstract and the introduction say what this document is about and does, naming all strands; results are stated only where they are developed | 1 |
 | Answer 1 | 4 Dec 2026 | The volumes of a human's goals are given with the goal set | 5 |
 | Answer 2 | 4 Dec 2026 | The weight on states belongs to the world model, the yardstick to the goal set; the volume of a list of cells; a goal's contribution to (2); capability at most volume | 4, 5, 8 |
 | Answer 3 | 4 Dec 2026 | Joint behaviour may be correlated, except in the analyst's finest model | 6 |

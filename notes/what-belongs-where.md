@@ -503,7 +503,9 @@ Added after the review:
     user, on the whitepaper version of `model-design-summary.md`: "you seem to be obsessed with
     those three "results". the have *no business* in the abstract or intro! nobody will be able to
     understand them there or care for them!" The abstract and Section 1 say what the document is
-    about and what it does; results are stated only in the sections that develop them.
+    about and what it does; results are stated only in the sections that develop them. The user,
+    next: "the abstract fails to mention steerability, responsibility, and assistance games." So
+    the abstract names the strands that the models serve, not only power.
     Plan Section 5.1 ("Design principles") and Section 7.1 ("Principles behind the order of
     work") hold technical principles. Of 5.1, parts of four are overtaken by rulings and are to
     be revised in the batch; the rest of each stands:
