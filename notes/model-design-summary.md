@@ -62,44 +62,44 @@ The states with no minute left are *terminal*: the description ends there, altho
 
 *Equation (1), capability.* With $h$ following $\pi_h(g)$, the other humans one policy $\pi_{-h}$ that does not depend on $g$, the robot $\pi_r$, and chance,
 
-```math
+$$
 C_h^{g}(x) = \mathbf{1}\bigl(x \in \mathrm{target}(g)\bigr)
   + \mathbf{1}\bigl(x \notin \mathrm{target}(g) \cup X^{\top}\bigr) \, \gamma_h \,
   \mathbb{E}_{\pi_h(g),\, \pi_{-h},\, \pi_r} \bigl[ C_h^{g}(x') \bigr] :
-```
+$$
 
 the probability of reaching the target by pursuing it, multiplied by the *discount factor* $\gamma_h$ once for each round that it takes. *Example:* Ann at (hall, open, 2) pursues the garden. If the robot always leaves the door as it is, she gets through in the first minute with probability $0.9$, and otherwise the door stays shut: $C = 0.9 \cdot 0.9 = 0.81$. If the robot reopens a shut door, $C = 0.9 \cdot (0.9 + 0.1 \cdot 0.81) = 0.8829$. If it shuts the door, $C = 0$. For the kitchen $C = 0.9$, and for the hall $C = 1$, whatever the robot does.
 
 *Equation (2), individual power.*
 
-```math
+$$
 I_h(x) = \log_2 \sum_{g \in \mathcal{G}_h} C_h^{g}(x)^{\zeta} .
-```
+$$
 
 For $\zeta > 1$ and the same total, concentrated capabilities count more: with $\zeta = 2$, one goal at $C = 1$ adds 1 to the sum, two goals at $C = 1/2$ add $1/2$ together. *Example:* at (hall, open, 2) Ann has $I = 1.302$, $1.373$ or $0.856$ in the three cases above.
 
 *Equation (3), aggregate power.* Over the set $\mathcal{H}$ of humans,
 
-```math
+$$
 P(x) = -\log_2 \sum_{h \in \mathcal{H}} 2^{-\xi I_h(x)} .
-```
+$$
 
 The least powerful count most, the more so the larger $\xi$; for Ann alone and $\xi = 1$, $P = I$.
 
 *Equation (4), long-term power.* Along the course $x_t, x_{t+1}, \dots$ from $x_t$ up to and including a terminal state, with the humans following $\pi^0_H$ and the robot $\pi_r$,
 
-```math
+$$
 L(x_t) = -\log_2 \mathbb{E}_{\pi^0_H,\, \pi_r} \left[
   \left( \sum_{t' \ge t} \gamma_r^{\,t'-t} \, 2^{-\eta P(x_{t'})} \right)^{\rho} \right] .
-```
+$$
 
 Each state contributes $2^{-\eta P}$, an amount of powerlessness, discounted by the robot's factor $\gamma_r$ per round; $\eta$ expresses aversion to unequal power over time. For $\rho > 1$ courses with a large sum count more than in proportion, which expresses aversion to uncertainty; for $\rho = 1$ the mean is that of the sum itself. The paper calls $-\log_2$ of the sum along one course the *trajectory-specific power*. Write $V(x) = 2^{-L(x)}$ for the expectation. *Example:* with the robot following one policy throughout, also inside $P$, $L$ at (hall, open, 2) is $-0.734$ if it always leaves the door, $-0.709$ if it always reopens it and $-0.895$ if it always shuts it; negative, since the terminal state alone, where $P = 0$, contributes $0.9^2 = 0.81$ to the sum.
 
 *Equation (5), the robot's policy.* The robot takes each action $a$ with the probability
 
-```math
+$$
 \pi_r(x)(a) \propto \left( \mathbb{E}_{\pi^0_H} \left[ 2^{-L(x')} \right] \right)^{-\beta_r} ,
-```
+$$
 
 where $x'$ is the state after the round in which it takes $a$; the larger $\beta_r$, the more decidedly the robot prefers actions after which $V$ is small. *Example:* with $\beta_r = 10$, and the robot following (5) at every state, also inside the capabilities, at (hall, open, 2) it slightly prefers to shut the door ($0.38$ against $0.31$ for each other action): without a goal Ann may wander into the garden, from which fewer rooms are within reach.
 
@@ -173,9 +173,9 @@ When a state-set goal counts as reached is a choice of each candidate metric; th
 
 **Definition 5.3 (sequence goals, trajectory goal set, yardstick).** A sequence goal is a list of *cells* $(A_1, \dots, A_n)$, each a set of states; the cells need not partition the states. It is reached if the next $n$ waypoints lie in $A_1, \dots, A_n$ in this order, and lost as soon as a waypoint falls outside the next cell. Unlike a state-set goal, it fixes when each cell must be reached: the list $(A)$ of one cell asks that the very next waypoint lie in $A$. A *trajectory goal set*, a trajectory here being a sequence of waypoints, is given by a family of cells; it contains every finite list of cells of the family that have positive weight, with the volume
 
-```math
+$$
 \mu(A_1, \dots, A_n) = \prod_{k=1}^{n} \frac{\Psi(A_k)}{p_0} ,
-```
+$$
 
 where $p_0 > 0$, the *yardstick*, is the weight of a cell of volume one; the empty list, reached at once, has the volume 1. Only the ratio $\Psi / p_0$ matters, yet $p_0$ is not a mere unit: changing it changes the volumes of long lists relative to short ones. The cells and $p_0$ belong to the goal set, $\Psi$ to the world model. *Example:* with the rooms as cells and $p_0 = 6$, every list of rooms has the volume 1 (Definition 4.8). The goal "hall, then garden" means: at the end of the next minute Ann is in the hall, at the end of the one after in the garden. The robot may believe that Ann's goal set is this one, or the three rooms.
 
@@ -222,9 +222,9 @@ The subscript $H$ follows the paper and is a label, not the set $\mathcal{H}(x)$
 
 **Definition 7.2 (discount rate, discount factor of a move).** Where a candidate metric counts a goal reached later as worth less, the discounting lives in the metric, never in a world model. Such a metric has a *discount rate* $\omega \ge 0$ per unit of real time. A move $m$ whose duration is the random time $D$ gets the *discount factor*
 
-```math
+$$
 w(m) = \mathbb{E} \left[ \exp(-\omega D) \right] ,
-```
+$$
 
 and a move of one time unit $u$ has the factor $\gamma = \exp(-\omega u)$. The paper's candidate has one rate for the robot and one for all humans, whose factors for one round are $\gamma_r$ and $\gamma_h$; other candidates may give each human, or each state, its own rate. The library computes over a general ordered field, which need not have an exponential function. So a metric is given its rate $\omega$ and, for each model, the factor $\gamma$ of the model's time unit, and the factors are tied: if $j$ units of one model last as long as $j'$ units of another, their factors $\gamma$ and $\gamma'$ satisfy $\gamma^{j} = \gamma'^{j'}$. The factor of a move then follows from its duration law without an exponential: $\gamma^{j}$ for $j$ time units, $\lambda / (\lambda + \omega)$ for the waiting time of a clock with rate $\lambda$, that times $(1 - \sigma \gamma^{j}) / (1 - \sigma)$ for a clock conditioned to ring within $j$ units, where the law gives the probability $\sigma$ that, unconditioned, it would not, the mean for a mixture and the product for a sum. *Example:* a factor of $0.9$ per minute in $M_0$ corresponds, in a model with units of half a minute, to $0.9^{1/2} \approx 0.9487$.
 
@@ -253,10 +253,10 @@ The candidate that the project lead wants examined first is the paper's equation
 
 **Definition 8.2 (value below the target).** A target may be entered by a sub-move, which does not count as reaching it, and left again; so the recursion must carry the value of a goal as if arriving did not count. The factor $\gamma_h$ per round becomes the discount factor $w(m)$ of each move, computed with the humans' rate. Let $\mathrm{hit}(m) = 1$ if the move $m$ ends an event and lands in the target, and 0 otherwise. The *value below the target* $B_h^{g}(x)$ is the value of the goal at $x$ as if arriving at $x$ did not count: at a terminal state the number given there (0 if nothing lies beyond; Section 10), and elsewhere, with the next move drawn under $\pi_r$, $\pi_H(g)$ and chance,
 
-```math
+$$
 B_h^{g}(x) = \mathbb{E} \left[ w(m) \left( \mathrm{hit}(m)
   + (1 - \mathrm{hit}(m)) \, B_h^{g}(x') \right) \right] .
-```
+$$
 
 The capability at the state of evaluation is 1 in the target and $B_h^{g}$ outside it. In the first domain this reduces to (1). Sequence goals are pursued aim by aim, under the one-target-at-a-time assumption.
 
@@ -317,9 +317,9 @@ So within the paper's ranges, $\rho > 0$ and $0 < \gamma_r < 1$, the truncation 
 
 *Proof sketch.* A metric is *local* if its value at each state is a function of the model's data there and of its values at the states that can follow. A local metric satisfies both axioms, since working backwards along the rank from the data at a cut, or from the response of a part, fixes the same values in both models. Equations (1) to (3) and (5) are local, and so is (1) in its general form with $B$. For $\rho = 1$, $V$ is local: at a state that is not terminal
 
-```math
+$$
 V(x) = 2^{-\eta P(x)} + \gamma_r \, \mathbb{E} \left[ V(x') \right] .
-```
+$$
 
 For $\rho = 0$, $L = 0$; for $\gamma_r = 0$, $L(x) = \rho \eta P(x)$ reads $x$ alone. For other $\rho$, $N$ and $N'$ have the same datum at $z_1$, since the sums from $z_1$ on have the same mean $\rho$-th power; but their spreads differ, and the map from the $\rho$-th power of that sum to the $\rho$-th power of the sum from $z_0$ is strictly concave or strictly convex, so by the strict Jensen inequality $V(z_0)$ differs. The full proof is in the specification.
 
@@ -339,10 +339,10 @@ At an exit, a metric needs the datum of Section 10.2. Inside a skipped step, eac
 
 - **The replacement**, for a skipped step, given for each human and goal: a pair $(c^{\ast}, K^{\ast})$, where $c^{\ast}$ is what the metric collects inside the step (for a capability, the discounted probability of reaching the goal there) and $K^{\ast}$, the *discounted landing measure*, gives each state the probability that the step ends there without the goal reached inside, times the discount factor of getting there, a total of at most 1. So no play is counted twice. $K^{\ast}$ replaces the coarse landing law and the step's discount factor, and may charge states that the coarse law excludes; the model's own step is $c^{\ast} = 0$ with $K^{\ast}$ the landing law times the discount factor. With a pair for each step at $x$,
 
-  ```math
+  $$
   B_h^{g}(x) = c^{\ast} + \sum_{x'} K^{\ast}(x')
     \left( \mathrm{hit}(m) + (1 - \mathrm{hit}(m)) \, B_h^{g}(x') \right) ,
-  ```
+  $$
 
   averaged over the draws and actions at $x$, where $m$ is the move from $x$ to $x'$, read with the coarse draw's waypoint flag.
 - **Rescaling**: a non-negative multiplier for each outcome of the coarse landing law, that is, a replacement whose $K^{\ast}$ charges only those outcomes; it cannot express that Ann turns back into the kitchen.
