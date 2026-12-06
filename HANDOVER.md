@@ -407,4 +407,8 @@ which parts of plan design principles 1, 3, 4 and 7 stand), adds the explanation
 for (event-driven time, correlated choices by hidden sub-moves, the apparent circle between
 equations (4) and (5), the convention that goals count at waypoints) and corrects what the
 conformance check found; the corrections that concern `notes/model-design.md` are in commit
-`471ee31`. It has about 17 500 words. The batch is not started (ruling 14).
+`471ee31`. A third pass after a second test with a newcomer's eyes opens with what is settled
+and what is open, states the principles in plain lines, leaves unmarked what is decided and
+gathers the rulings in one table at the end, gives each name and symbol one meaning, completes
+the running example and removes duplication. It has about 14 800 words. The batch is not
+started (ruling 14).
