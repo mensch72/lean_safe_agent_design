@@ -425,4 +425,6 @@ revised after each round. The checks also corrected `notes/model-design.md` Sect
 hypotheses under which the policy (5) fails truncation; commits `e3eb057`, `e4b16dd`) and its
 header (the changes of Version 2.3 were checked; later edits were not). The main text has about
 11 000 words, the appendices about 4 000. By ruling 33 the abstract and the introduction state no
-results. The batch is not started (ruling 14).
+results. Unlike the other notes, it has one line per paragraph and list item (no wrapping at 100
+characters), since some Markdown viewers show every newline as a line break. The batch is not
+started (ruling 14).
