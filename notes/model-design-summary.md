@@ -523,7 +523,8 @@ robot believes:
   tries but does not get through);
 - $\pi_H(\mathrm{kitchen})$ and $\pi_H(\mathrm{hall})$ likewise, towards the kitchen and the hall;
 - $\pi^0_H$, Ann without a goal in view: each minute Ann stays with probability $1/2$, and
-  otherwise walks towards one of the neighbouring rooms, each equally likely.
+  otherwise walks towards one of the neighbouring rooms, each equally likely; the garden counts
+  as neighbouring the hall even when the door is shut, and then Ann does not get through.
 
 These numbers are beliefs of the robot, not facts about Ann, and another modeller may hold
 others.

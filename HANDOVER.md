@@ -397,3 +397,14 @@ acting within it as a reading; the rate rule of a metric is the same in all mode
 (ruling 20 (ii)); "uncorrelated at the draws" is asked only for the aims of relevant humans; the
 table of Section 8.8 is complete. The summary is rewritten (about 2000 words). Version 2.3 has
 not been checked independently. The batch is not started (ruling 14).
+
+**Addition of 6 December 2026: the introduction to the specification.**
+`notes/model-design-summary.md` is now an introduction for readers new to the project (ruling 31
+(b), superseded as to length and audience), rewritten from scratch and then revised after two
+independent checks of it, a test with a newcomer's eyes and a conformance check against the
+rulings. It states the principles of ruling 32 (P1, P2, P3 and P8 ruled; the others proposed;
+which parts of plan design principles 1, 3, 4 and 7 stand), adds the explanations the test asked
+for (event-driven time, correlated choices by hidden sub-moves, the apparent circle between
+equations (4) and (5), the convention that goals count at waypoints) and corrects what the
+conformance check found; the corrections that concern `notes/model-design.md` are in commit
+`471ee31`. It has about 17 500 words. The batch is not started (ruling 14).
