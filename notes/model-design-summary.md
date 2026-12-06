@@ -71,7 +71,9 @@ Lean code is called *the library*. Its part on power metrics is the subject here
 treat related topics (assistance games, steerability, later responsibility) and share some of
 its types. The aim is not to fix one formula. It is to state *axioms*, properties that a
 reasonable metric of power should have, and to prove which formulas satisfy which axioms. The
-paper's formulas are one *candidate* among possible others.
+paper's formulas are one *candidate* among possible others. The same approach applies to the
+robot's rule of decision, to properties of models and to rules for updating them (Section 2,
+P1).
 
 Before any of this can be written down, one must settle how the things that a metric talks
 about are represented: a model of the world; the goals that people may have; beliefs about how
@@ -107,10 +109,15 @@ The user asked for a few principles to guide the work. Four of the ten below wer
 user and are ruled (P1, P2, P3, P8); the other six are proposed, each drawn from earlier
 rulings, and wait for the user's confirmation [ruled 32]. Later sections refer back to them.
 
-- **P1. Axioms before candidates** (ruled). Desired properties of a metric are stated as axioms,
-  and candidate metrics are tested against them. The aim is theorems: which candidate satisfies
-  which axiom, which axioms together force a particular form, and which cannot hold together.
-  A related library on responsibility follows the same approach.
+- **P1. Axioms before candidates** (ruled). Desired properties are stated as axioms, and
+  candidates are tested against them. The aim is theorems: which candidate satisfies which
+  axiom, which axioms together force a particular form, and which cannot hold together. The
+  user: "the axiomatic approach applies not only to responsibility, steerability, and power
+  metrics, but also to world model properties, model updating rules, decision rules (also for
+  CIRL), and so on". So axioms constrain metrics of every kind; properties of world models and
+  of families of models; rules by which a modeller updates its models; and decision rules,
+  those of assistance games included (CIRL is the library's part on them). A related library
+  on responsibility follows the same approach.
 - **P2. No commitment to a specific metric unless necessary** (ruled; also ruling 30). Where the
   framework must say how a metric behaves, that is a candidate or an axiom, and is marked so. A
   candidate is adopted only when axioms force it or a use cannot proceed without it, and the
@@ -584,134 +591,125 @@ $\pi_H(a)$ or $\pi^0_H$, as the metric requires [proposal].
 
 ## 6. Several models of one modeller
 
-This section builds on Sections 2 to 5, which concern one model with its record. A modeller
-usually holds several *[ruled 10, 11]*.
+This section builds on Sections 3 to 5, which concern one model with its record. A modeller
+usually holds several [ruled 10, 11].
 
 ### 6.1 Coarse and fine, wide and narrow
 
 A robot cannot afford one detailed model of everything. It holds an almost global but coarse
-model, and beside it narrower models that are ever finer and are updated often *[ruled 11]*.
-No model is assumed to cover everything *[reading of ruling 11]*, and two models may overlap
-in part without either containing the other *[ruled 13]*.
+model, and beside it narrower models that are ever finer and are updated often [ruled 11]. No
+model is assumed to cover everything, and two models may overlap in part without either
+containing the other [ruled 13; that no model covers everything is a reading of ruling 11].
 
 *Example.* Beside $M_0$, the robot holds $M_1$, "the hall, ten seconds at a time". In $M_1$
 the hall has three positions, $h_1$ at the kitchen end, $h_2$ in the middle and $h_3$ at the
 garden door; the time unit $u_1$ is ten seconds, and a step takes one or two units. $M_1$
-describes one coarse step of $M_0$: a minute in which Ann starts in the hall and walks towards
-the garden. It ends when Ann leaves the hall, into the garden or the kitchen, or when the
-minute is over. These are its exits.
+describes in detail one round of $M_0$: a minute in which Ann starts in the hall and walks
+towards the garden. It ends when Ann leaves the hall, into the garden or the kitchen, or when
+the minute is over. These are its exits.
 
 ### 6.2 Links
 
 How two models fit together is described by a *link* between them. Links are designed at a
-later stage of the plan *[open]*; the specification only shows that one shape covers all the
-cases met so far *[proposal]*. A link says:
+later stage of the plan [open]; the specification only shows that one shape covers all the
+cases met so far [proposal]. A link says:
 
 - which states of the two models can describe the same situation (the *correspondence*);
 - at which exits of one model the other takes over, and where: for an exit that belongs to one
   state of the other model, the *exit map* $\varphi$;
 - where the finer model starts when the coarser one reaches a state, or chooses an action, that
   the finer one describes: the *entry law*. It belongs to the link, not to either model
-  *[ruled 24]*.
+  [ruled 24].
 
-*Example.* The exit map of $M_1$ sends "Ann passes the garden door" to the coarse round state
-with Ann in the garden, "Ann enters the kitchen" to one with Ann in the kitchen, and "the
-minute is over" to one with Ann in the hall. The entry law says where in the hall Ann is when
-the coarse minute starts, for example at $h_1$ if Ann has just come from the kitchen.
+The entry law may depend only on what the coarse model records: its state and, where the fine
+model describes an action, that action. Putting the finer model in the place of the coarse step
+it describes, so that one model results, is called *splicing* it in.
+
+*Example.* The exit map of $M_1$ sends "Ann passes the garden door" to the round state of $M_0$ with
+Ann in the garden, the door as it is then, and one minute fewer left; "Ann enters the kitchen" and
+"the minute is over" go to the corresponding round states with Ann in the kitchen or the hall. The
+entry law says where in the hall Ann is when the minute starts. A round state of $M_0$ does not
+record where Ann came from, so the entry law cannot use it; say it puts Ann at $h_1$, $h_2$ and
+$h_3$ with the probabilities $1/4$, $1/2$ and $1/4$.
 
 ### 6.3 Blind spots
 
-Every model is silent somewhere. Its *blind spots* are *[ruled 16]*:
+Every model is silent somewhere. Its *blind spots* are [ruled 16, 18]:
 
 - what happens beyond its exits;
 - what happens inside the steps that it skips;
 - what happens inside a player that stands for several people;
-- what people do whom the model leaves to chance.
+- the power of people whom the model leaves to chance.
 
 A metric needs numbers there, for example the capability of a goal from an exit onwards, or the
 power of each member of a group. These numbers come from a finer model of the same modeller
 where it has one, and otherwise from the modeller's own estimate, possibly only a lower and an
-upper value. They are held next to the metric, not in any model *[ruled 16]*. Which numbers a
-metric needs there, and how it uses them, is part of each candidate metric (Section 9.6)
-*[ruled 30]*.
+upper value. They are held next to the metric, not in any model [ruled 16]. Which numbers a
+metric needs there, and how it uses them, is part of each candidate metric (Section 10.6)
+[ruled 30].
 
-*Example.* The exits of $M_0$, the states with no minute left, are blind spots: what Ann can
-still reach after the two minutes is not in $M_0$. So is the inside of each minute, which
+*Example.* The exits of $M_0$, the round states with no minute left, are blind spots: what Ann
+can still reach after the two minutes is not in $M_0$. So is the inside of each minute, which
 $M_1$ describes for one case. If the house had a crowd of visitors modelled as one player, the
 power of each visitor would be a blind spot too.
 
 ### 6.4 When two models disagree
 
 Two models of one modeller that describe a common part of reality are separate beliefs. Nothing
-requires them to agree, and a metric that reads both says which one it uses where *[ruled 15]*.
-Two named special cases may be required later *[ruled 15]*:
+requires them to agree, and a metric that reads both says which one it uses where [ruled 15].
+To compare them, one needs the *summary* of the fine model: what it says in the coarse model's
+terms, for example the probabilities with which, started where the entry law says, it ends in
+each coarse state. Two named special cases may be required later [ruled 15]:
 
 - *consistent*: the coarse description of the common part is exactly the summary of the fine
   one;
 - *contained*: the coarse description is a set of possibilities, the moves of the ambiguity
   agent, and the summary of the fine one is one of them.
 
-The user ruled this for the descriptions of the world *[ruled 15]* and for the weights on the
-states *[ruled 25]*. That the same holds of everything else that two models both have
-(durations, goal sets, relevant humans, believed behaviour, beliefs about the present) is a
-*[reading]*. For goal sets, consistency says that the volumes of the fine goals that merge into
-one coarse goal add up to its volume *[reading]*.
+Neither is fixed design: like other properties of models and families of models, they are
+candidates for axioms, to be required where theorems show that they are needed (P1).
 
-*Example.* In $M_0$ Ann, heading through the open door, reaches the garden with probability $9/10$
-and stays in the hall with $1/10$. Suppose that $M_1$, with the same beliefs about Ann, and the same
-choice of the robot, gives $0.88$ for the garden, $0.10$ for the hall and $0.02$ for the kitchen
-(Ann turns back for something forgotten). The two models are then not consistent, and both are
-allowed. They would be contained if $M_0$ held a set of possible landing laws that includes the one
-from $M_1$.
+The user ruled this for the descriptions of the world [ruled 15] and for the weights on the
+states [ruled 25]. That the same holds of everything else that two models both have (durations,
+goal sets, relevant humans, believed behaviour, beliefs about the present) is a reading. For
+goal sets, consistency says that the volumes of the fine goals that merge into one coarse goal
+add up to its volume [reading].
 
-### 6.5 What was examined, and what is left
+*Example.* In $M_0$ Ann, heading through the open door, reaches the garden with probability
+$9/10$ and stays in the hall with $1/10$. Suppose that $M_1$, with the same beliefs about Ann
+and the same choice of the robot, gives $0.88$ for the garden, $0.10$ for the hall and $0.02$
+for the kitchen (Ann turns back for something forgotten). The two models are then not
+consistent, and both are allowed. They would be contained if $M_0$ held a set of possible
+landing laws that includes the one from $M_1$.
 
-Three cases were worked out on paper, for quantities that are linear in their values at the
-boundary:
-
-- a fine model beneath one coarse step: computing with numbers that summarise the fine model,
-  or with one model in which the fine one is spliced into the coarse one, gives the same values
-  *[checked]*;
-- a fine model of a region of a coarse model, over two levels (the user's example of a
-  long-term, wide level and a short-term, narrow one): the count of reachable goals over two
-  levels is *[checked]*, the rest *[one route]*;
-- two models side by side, each taking over from the other at some of its exits. A linear
-  quantity then solves one joined system of linear equations, $v = d + W v$, where $W$ holds the
-  weights from one hand-over to the next. It has exactly one solution if play is finite across
-  the models, or if the powers $W^n$ tend to 0 *[checked]*.
-
-*Example.* A model of kitchen and hall beside a model of hall and garden: they overlap in the
-hall, and each hands Ann over to the other when Ann leaves its part of the house.
-
-Not yet examined *[open]*: more than two models; sequence goals across models; the choice
-between coarse actions that each have their own fine model; ambiguity across models; quantities
-that are not linear across two overlapping models (beyond one statement); how a robot stores
-and updates its family of models.
+Section 11 reports what has been worked out about computing with several models at once; it
+needs the method of Section 10.
 
 ## 7. Metrics in general
 
-This section builds on Sections 2 to 6. It says what a metric is and what it needs, before
-Section 8 gives the particular metrics of the paper.
+This section builds on Sections 3 to 6. It says what a metric is and what it needs, before
+Section 9 gives the particular metrics of the paper.
 
 ### 7.1 What a metric is
 
 A *metric* assigns numbers to the states of a model: for example, how able a human is, at a
 given state, to reach a given goal, or how much power all humans have together from that state
-on. A metric is a function of the state *[ruled 23]*. It is defined for one modeller's models
-and may read several of them *[ruled 10]*; the specification writes out the case of one model.
+on. It takes a number of arguments, listed in Section 7.2; once they are given, a metric is a
+function of the state [ruled 23]. A metric is defined for one modeller's models and may read
+several of them; the specification writes out the case of one model [ruled 10].
 
 ### 7.2 What an evaluation takes
 
-To evaluate a metric at a state of one model one needs *[proposal, following rulings 12, 16,
-20, 27 and 30]*:
+To evaluate a metric at a state of one model one needs [proposal, following rulings 12, 16, 20,
+27 and 30]:
 
 1. the model: the world model and the modeller's record;
-2. the policy $\pi_r$ of the modeller's own movers, the open part of the behaviour;
-3. the metric's parameters, among them its rule for discounting (Section 7.5);
-4. the numbers at the blind spots of the model, in the form that the metric fixes *[ruled 16,
-   30]* (Section 9.6);
+2. the open policy $\pi_r$ of the modeller's own movers;
+3. the metric's parameters, among them its rule for discounting, if it discounts (Section 7.5);
+4. the numbers at the blind spots of the model, in the form that the metric fixes
+   (Section 10.6);
 5. for metrics that add up over humans, whose power counts, as a function of the state; by
-   default the record's relevant humans *[ruled 12]*.
+   default the record's relevant humans.
 
 Two things are deliberately not arguments common to all metrics: the belief about the present
 state (Section 7.3) and the treatment of ambiguity (Section 7.4).
@@ -722,37 +720,39 @@ A robot often does not know exactly which state is the present one. Its *belief*
 present state is a law on the states of one of its models, one belief for each model. It is a
 separate item of the robot's state, beside its models; a metric stays a function of the state,
 and what to do when the state is not known is a rule of the robot's decision procedure
-*[ruled 23]*.
+[ruled 23]. Such rules, like metrics, are candidates to be constrained by axioms (P1).
 
 For some quantities the value at a belief $b$ is forced, namely for those that are linear in
-the law of the start state. For the capability of Section 8 it is the mean over $b$; for
-long-term power $L$, which is a logarithm of a mean, it is
+the law of the start state. For a capability it is the mean over $b$. For the paper's long-term
+power $L$ (Section 9.5), which is $-\log_2$ of a mean, it is
 
 $$
 L(b) = -\log_2 \sum_{s} b(s) 2^{-L(s)} ,
 $$
 
-which is not the mean of $L$ *[ruled 23]*. For individual and aggregate power, which are not
-linear in this way, no value at a belief follows; what is done is the decision procedure's rule,
-and what such a rule needs is not designed *[open]*.
+which is not the mean of $L$ [reading of ruling 23; a consequence for the paper's candidate].
+For individual and aggregate power, which are not linear in this way, no value at a belief
+follows; what is done is the decision procedure's rule, and what such a rule needs is not
+designed [open].
 
-Two named properties may be required *[ruled 23]*: the belief lies within one information
-state of the robot, so that the model does not let the robot see more than it knows now; and
-the beliefs of one robot in two of its models are consistent, the coarse one being the image of
-the fine one.
+Two named properties may be required [reading of ruling 23]: the belief lies within one
+information state of the robot, so that the model does not let the robot see more than it knows
+now; and the beliefs of one robot in two of its models are consistent, the coarse one being the
+image of the fine one.
 
 *Example.* The robot has just been switched on and does not know whether Ann is in the kitchen
 or the hall; its belief gives each probability $1/2$. Ann's capability at this belief is the
 mean of the two capabilities. In $M_0$ the robot sees Ann's room at every state, so this belief
-does not lie within one information state: averaging over it treats the uncertainty as gone
-after the first minute, an approximation, and named as one.
+does not lie within one information state: averaging over it treats the robot as knowing the
+room already at its first choice. That is an approximation, and named as one.
 
 ### 7.4 Ambiguity
 
 Where a model holds only a set of possibilities, the moves of the ambiguity agent, a metric
 needs a rule: the worst case, the best case, both as a bracket, a given resolution, or another.
-No rule is fixed, and none is common to all metrics: each metric and each policy states its own
-*[ruled 24]*. Which rule each power metric uses stays open by decision *[ruled 24]*.
+No rule is fixed, and which rule each power metric uses stays open by decision [ruled 24]. The
+user: "some metrics/policies do it differently than others". That no rule is common to all
+metrics, each metric and each policy stating its own, is a reading.
 
 *Example.* If the robot held no probability for the wind, the slam would be a move of the
 ambiguity agent. Under the worst case the door always slams and Ann never gets through it;
@@ -760,30 +760,34 @@ under the best case it never does; a bracket keeps both values.
 
 ### 7.5 Discounting
 
-Discounting lives in metrics only *[ruled 1, 2, 7, 27]*. A metric has a *discount rate* $\omega$
-per unit of real time, and the weight that it gives to a move is computed from the move's law
-of duration $D$. The standard weight is
+A candidate metric may or may not discount, that is count a value reached later as worth less.
+The paper's candidate does, with a factor $\gamma_h$ in the capability and a factor $\gamma_r$
+in long-term power (Section 9). Where a metric discounts, the discounting lives in the metric
+only, never in a model [ruled 1, 2, 7, 27]. A discounting metric has a *discount rate* $\omega$
+per unit of real time, and the weight that it gives to a move is computed from the move's law of
+duration $D$. The standard weight is
 
 $$
 \mathbb{E} \left[ e^{-\omega D} \right] ,
 $$
 
-the expected factor by which a value one move ahead counts less *[proposal; the candidates'
-choice]*. In a model with the time unit $u$, a move of one unit has the factor
+the expected factor by which a value one move ahead counts less [proposal; a candidate's
+choice]. In a model with the time unit $u$, a move of one unit has the factor
 $\gamma = e^{-\omega u}$.
 
 - **The same rule in all models of a modeller.** The rate is per unit of real time, so it serves
   all models of the modeller; the factor of a model is derived from it and is not a separate
-  choice. As ruling 20 puts it: "A metric is not free to discount differently in different
-  models of one robot" *[ruled 20]*.
+  choice. As ruling 20 puts it, "a metric is not free to discount differently in different
+  models of one robot" [ruled 20].
 - **Rates may depend on the human and the state.** The paper's candidate has two rates, one for
   the robot and one for all humans alike; other candidates may give each human its own rate, or
-  a rate that depends on the state; "this should stay flexible" *[ruled 27]*. How a rate that
-  depends on the state, read at a coarse state, relates to the rates at the finer states that it
-  summarises is a consistency requirement for later *[reading recorded with ruling 27]*.
-- **Without exponentials.** Exact computation over a general field of numbers has no
-  exponential. Then the factors are supplied with the metric and tied: if $a$ units of one model
-  last as long as $b$ units of another, $\gamma_1^a = \gamma_2^b$ *[proposal]*.
+  a rate that depends on the state. The user: "this should stay flexible" [ruled 27]. How a rate
+  that depends on the state, read at a coarse state, relates to the rates at the finer states
+  that it summarises is a consistency requirement to be stated later [reading].
+- **Without exponentials.** The library computes exactly, over a general ordered field of
+  numbers such as the rational numbers, which has no exponential function. There the factors are supplied with the
+  metric and tied: if $a$ units of one model last as long as $b$ units of another, then
+  $\gamma_1^a = \gamma_2^b$ [proposal].
 
 *Example.* Let Ann's rate be such that $\gamma_0 = 0.9$ per minute in $M_0$. In $M_1$, with
 ten-second units, the factor is $\gamma_1 = 0.9^{1/6} \approx 0.983$, so that
