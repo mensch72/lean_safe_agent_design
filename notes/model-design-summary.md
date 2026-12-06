@@ -6,7 +6,7 @@ concepts up one at a time, and follows one small example throughout. It contains
 code. Where it simplifies the specification, it says so. Section 12 maps its sections to those
 of the specification, and Section 13 is a glossary.
 
-*Draft in progress: Sections 1 to 6 are written; the rest follows.*
+*Draft in progress: Sections 1 to 8 are written; the rest follows.*
 
 ## 1. What this is about
 
@@ -442,13 +442,12 @@ is the special case in which the believed behaviour is uncorrelated and the othe
 aim, for the goals of every human who is relevant somewhere *[ruled 22; proposal for the exact
 form]*. The second part alone is not enough *[one route]*:
 
-*Example.* In the house with Ben, let Ann's goal be "Ann and Ben in the same room", and the
-belief as in Section 5.3:
-under this aim both stay or both go. Under another aim of Ann the robot believes the opposite:
-one stays and one goes, each way with probability $1/2$. Ben goes to the kitchen half of the
-time under both aims, so the others ignore the aim. Yet the goal is reached in the coming
-minute with probability 1 under the joint law, and with probability $1/2$ under the product of
-the two marginal laws, which is what the paper's formula would compute.
+*Example.* In the house with Ben, let Ann's goal be "Ann and Ben in the same room", and the belief
+as in Section 5.3: under this aim both stay or both go. Under another aim of Ann the robot believes
+the opposite: one stays and one goes, each way with probability $1/2$. Ben goes to the kitchen half
+of the time under both aims, so the others ignore the aim. Yet the goal is reached in the coming
+minute with probability 1 under the joint law, and with probability $1/2$ under the product of the
+two marginal laws, which is what the paper's formula would compute.
 
 ### 5.5 Using a model with beliefs
 
@@ -562,3 +561,226 @@ Not yet examined *[open]*: more than two models; sequence goals across models; t
 between coarse actions that each have their own fine model; ambiguity across models; quantities
 that are not linear across two overlapping models (beyond one statement); how a robot stores
 and updates its family of models.
+
+## 7. Metrics in general
+
+This section builds on Sections 2 to 6. It says what a metric is and what it needs, before
+Section 8 gives the particular metrics of the paper.
+
+### 7.1 What a metric is
+
+A *metric* assigns numbers to the states of a model: for example, how able a human is, at a
+given state, to reach a given goal, or how much power all humans have together from that state
+on. A metric is a function of the state *[ruled 23]*. It is defined for one modeller's models
+and may read several of them *[ruled 10]*; the specification writes out the case of one model.
+
+### 7.2 What an evaluation takes
+
+To evaluate a metric at a state of one model one needs *[proposal, following rulings 12, 16,
+20, 27 and 30]*:
+
+1. the model: the world model and the modeller's record;
+2. the policy $\pi_r$ of the modeller's own movers, the open part of the behaviour;
+3. the metric's parameters, among them its rule for discounting (Section 7.5);
+4. the numbers at the blind spots of the model, in the form that the metric fixes *[ruled 16,
+   30]* (Section 9.5);
+5. for metrics that add up over humans, whose power counts, as a function of the state; by
+   default the record's relevant humans *[ruled 12]*.
+
+Two things are deliberately not arguments common to all metrics: the belief about the present
+state (Section 7.3) and the treatment of ambiguity (Section 7.4).
+
+### 7.3 Not knowing the present state
+
+A robot often does not know exactly which state is the present one. Its *belief* about the
+present state is a law on the states of one of its models, one belief for each model. It is a
+separate item of the robot's state, beside its models; a metric stays a function of the state,
+and what to do when the state is not known is a rule of the robot's decision procedure
+*[ruled 23]*.
+
+For some quantities the value at a belief $b$ is forced, namely for those that are linear in
+the law of the start state. For the capability of Section 8 it is the mean over $b$; for
+long-term power $L$, which is a logarithm of a mean, it is
+
+$$
+L(b) = -\log_2 \sum_{s} b(s) 2^{-L(s)} ,
+$$
+
+which is not the mean of $L$ *[ruled 23]*. For individual and aggregate power, which are not
+linear in this way, no value at a belief follows; what is done is the decision procedure's rule,
+and what such a rule needs is not designed *[open]*.
+
+Two named properties may be required *[ruled 23]*: the belief lies within one information
+state of the robot, so that the model does not let the robot see more than it knows now; and
+the beliefs of one robot in two of its models are consistent, the coarse one being the image of
+the fine one.
+
+*Example.* The robot has just been switched on and does not know whether Ann is in the kitchen
+or the hall; its belief gives each probability $1/2$. Ann's capability at this belief is the
+mean of the two capabilities. In $M_0$ the robot sees Ann's room at every state, so this belief
+does not lie within one information state: averaging over it treats the uncertainty as gone
+after the first minute, an approximation, and named as one.
+
+### 7.4 Ambiguity
+
+Where a model holds only a set of possibilities, the moves of the ambiguity agent, a metric
+needs a rule: the worst case, the best case, both as a bracket, a given resolution, or another.
+No rule is fixed, and none is common to all metrics: each metric and each policy states its own
+*[ruled 24]*. Which rule each power metric uses stays open by decision *[ruled 24]*.
+
+*Example.* If the robot held no probability for the wind, the slam would be a move of the
+ambiguity agent. Under the worst case the door always slams and Ann never gets through it;
+under the best case it never does; a bracket keeps both values.
+
+### 7.5 Discounting
+
+Discounting lives in metrics only *[ruled 1, 2, 7, 27]*. A metric has a *discount rate* $\omega$
+per unit of real time, and the weight that it gives to a move is computed from the move's law
+of duration $D$. The standard weight is
+
+$$
+\mathbb{E} \left[ e^{-\omega D} \right] ,
+$$
+
+the expected factor by which a value one move ahead counts less *[proposal; the candidates'
+choice]*. In a model with the time unit $u$, a move of one unit has the factor
+$\gamma = e^{-\omega u}$.
+
+- **The same rule in all models of a modeller.** The rate is per unit of real time, so it serves
+  all models of the modeller; the factor of a model is derived from it and is not a separate
+  choice. As ruling 20 puts it: "A metric is not free to discount differently in different
+  models of one robot" *[ruled 20]*.
+- **Rates may depend on the human and the state.** The paper's candidate has two rates, one for
+  the robot and one for all humans alike; other candidates may give each human its own rate, or
+  a rate that depends on the state; "this should stay flexible" *[ruled 27]*. How a rate that
+  depends on the state, read at a coarse state, relates to the rates at the finer states that it
+  summarises is a consistency requirement for later *[reading recorded with ruling 27]*.
+- **Without exponentials.** Exact computation over a general field of numbers has no
+  exponential. Then the factors are supplied with the metric and tied: if $a$ units of one model
+  last as long as $b$ units of another, $\gamma_1^a = \gamma_2^b$ *[proposal]*.
+
+*Example.* Let Ann's rate be such that $\gamma_0 = 0.9$ per minute in $M_0$. In $M_1$, with
+ten-second units, the factor is $\gamma_1 = 0.9^{1/6} \approx 0.983$, so that
+$\gamma_1^6 = \gamma_0$.
+
+## 8. The power metrics of the paper
+
+This section builds on Section 7. It gives the candidate metrics that the user wants examined
+first: equations (1) to (5) of the paper, with the paper's behaviour of the humans replaced by
+the believed behaviours of Section 5 *[ruled 22]*. They are stated for a simple class of
+models, the first domain.
+
+### 8.1 The first domain
+
+A model of the *first domain* runs in synchronous rounds: in each round the robot and the humans
+choose at the same time, then chance moves, and the round ends; every round takes one time unit.
+Goals are sets of round states, and every goal has the volume 1 *[ruled 12]*. The population is
+constant: the same humans count at every state *[ruled 28]*. Play simply ends at the terminal
+states: the equations and the paper's axioms are stated first for models without exits
+*[ruled 12]*. The paper's own setting is a part of
+this domain: the believed behaviour is in addition uncorrelated, and the others ignore the aim
+(Section 5.4) *[ruled 22]*.
+
+*Example.* $M_0$, with real time measured in minutes, is a model of the first domain once its
+states with no minute left are read as the end of play. The numbers below take the value 0 there.
+Section 9 returns to what is lost by this.
+
+### 8.2 Equation (1): the capability of a goal
+
+*In words.* The capability $C_h^{g}(s)$ of the human $h$ for the goal $g$ at the state $s$ is
+the discounted probability that $g$ is reached, if $h$ pursues $g$ and everybody behaves as
+believed: it is 1 if $s$ already lies in $g$, 0 at a terminal state outside $g$, and otherwise
+the factor $\gamma_h$ times its expected value one round later:
+
+$$
+C_h^{g}(s) = \mathbf{1}(s \in g)
+  + \mathbf{1}(s \notin g \cup S^{\top}) \gamma_h \mathbb{E} \left[ C_h^{g}(s') \right] .
+$$
+
+Here $\mathbf{1}$ is 1 if the condition holds and 0 otherwise, $S^{\top}$ is the set of terminal
+states, and $s'$ is the state after the next round, drawn with the robot following $\pi_r$ and
+the believed players following $\pi_H(g)$. The goal counts as reached at its first visit.
+
+*Example.* Take $\gamma_h = 0.9$ and Ann in the hall with the door open and two minutes left,
+pursuing the garden. Compare three policies of the robot.
+
+- It leaves the door as it is. Ann gets through with probability $9/10$; otherwise the door is
+  locked and stays locked: $C = 0.9 \cdot (0.9 \cdot 1 + 0.1 \cdot 0) = 0.81$.
+- It reopens the door whenever it is locked. After a slam Ann has a second chance, with the
+  value $0.9 \cdot 0.9 = 0.81$ one minute later: $C = 0.9 \cdot (0.9 + 0.1 \cdot 0.81) = 0.8829$.
+- It locks the door: $C = 0$.
+
+### 8.3 Equation (2): individual power
+
+*In words.* The individual power $I_h(s)$ of $h$ adds up the capabilities of all goals of $h$,
+each raised to the power $\zeta$, and takes the logarithm to base 2. With $\zeta > 1$ a goal
+reached reliably counts for more than several goals reached with small probability:
+
+$$
+I_h(s) = \log_2 \sum_{g} C_h^{g}(s)^{\zeta} .
+$$
+
+For goals with volumes $\mu(g)$ the sum becomes an integral over the goal set with the volumes,
+in which a goal contributes $\mu(g)^{1-\zeta} C_h^{g}(s)^{\zeta}$, that is $\mu(g)$ times
+$(C_h^{g}(s)/\mu(g))^{\zeta}$ *[proposal; the form is the specification's, for $\zeta > 0$]*.
+
+*Example.* With $\zeta = 2$ and Ann's three goals "kitchen", "hall" and "garden": Ann is in the
+hall, so $C = 1$ for the hall; the kitchen is reached in the first minute, $C = 0.9$. If the
+robot reopens the door, $I = \log_2 (1 + 0.81 + 0.8829^2) \approx 1.373$; if it leaves the door,
+$I \approx 1.302$; if it locks it, $I = \log_2 1.81 \approx 0.856$.
+
+### 8.4 Equation (3): aggregate power at one state
+
+*In words.* The aggregate power $P(s)$ combines the individual powers of the humans whose power
+counts, so that the least powerful weigh most; the parameter $\xi > 0$ sets how strongly:
+
+$$
+P(s) = -\log_2 \sum_{h} 2^{-\xi I_h(s)} .
+$$
+
+With one human, $P = \xi I$.
+
+### 8.5 Equation (4): long-term power
+
+*In words.* Along a path of future states $s_t, s_{t+1}, \dots$, each state contributes
+$2^{-\eta P}$, a measure of powerlessness, discounted by the robot's factor $\gamma_r$ per round.
+The sum is raised to the power $\rho$, averaged over the paths, and turned back by
+$-\log_2$:
+
+$$
+L(s_t) = -\log_2 \mathbb{E} \left[
+  \left( \sum_{u \ge t} \gamma_r^{u-t} 2^{-\eta P(s_u)} \right)^{\rho} \right] .
+$$
+
+The paths are drawn with the robot following $\pi_r$ and the believed players following
+$\pi^0_H$, the behaviour without a goal. The parameter $\eta$ expresses aversion to inequality of
+power over time, and $\rho$ aversion to uncertainty. The paper calls $-\log_2$ of the sum along
+one path the trajectory-specific power.
+
+### 8.6 Equation (5): the robot's policy
+
+*In words.* The robot chooses each action $a$ with a probability that grows with the long-term
+power to be expected after it, measured by $Q_r(s, a) = -\log_2 \mathbb{E} [ 2^{-L(s')} ]$; the
+larger $\beta_r$, the more sharply. Equivalently $\pi_r(s)(a) \propto 2^{\beta_r Q_r(s, a)}$:
+
+$$
+\pi_r(s)(a) \propto \left( \mathbb{E} \left[ 2^{-L(s')} \right] \right)^{-\beta_r} ,
+$$
+
+where $s'$ is the next state after the robot's action $a$, with the believed players following
+$\pi^0_H$. This is a rule of decision, not a metric.
+
+### 8.7 The parameters
+
+The metrics have the parameters $\gamma_h$ and $\gamma_r$ (in general the two rates), $\zeta$,
+$\xi$, $\eta$ and $\rho$; the decision rule has $\beta_r$ and a rule for ties. None of them is
+a datum of a model *[ruled 2]*. The paper takes $\gamma_h, \gamma_r$ between 0 and 1,
+$\zeta > 1$ (and argues for $\zeta = 2$), and $\xi, \eta, \rho, \beta_r > 0$ *[plan]*.
+
+### 8.8 Beyond the first domain
+
+For general models the specification writes only (1) and (2) *[proposal]*: a weight for each
+move in place of the factor $\gamma_h$ for each round, sequence goals pursued aim by aim, numbers
+at blind spots in the form of Section 9.5, and the integral over the goal set with its volumes.
+The general forms of (3) to (5) are not written; in particular it is not decided how the sum of
+(4) reads the durations of the moves *[open]*.
