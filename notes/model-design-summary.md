@@ -2,44 +2,66 @@
 
 ## About this document
 
-This document introduces a design specification to a reader who knows nothing of the project.
-It explains what is being specified and why, builds the concepts up one at a time, and follows
-one small example throughout. It contains no program code, and it can be read on its own. The
-files named in Section 14 are for readers with access to the project's repository; nothing
-here depends on them. Where this document simplifies the specification, it says so. Section 15
-is a glossary.
+This document introduces a design to a reader new to the project. It can be read on its own; it
+contains no program code, and Section 13 names the files for readers with access to the
+repository. Section 14 is a glossary.
 
-**Who decides.** The project is led by one person, called *the user* below. The user's
-decisions on the design are recorded as numbered *rulings*, each with the user's own words, in a
-review note of the repository; the same note records the user's answers to four questions put
-earlier. Section 13.1 states every ruling in one line, so that the marks below can be followed
-without the note. Ruling 31 (b) once asked for a short summary of three to four pages; on
-6 December 2026 the user superseded it as to length and audience, asking for an introduction
-"for someone who has no idea what all this is about". This document is that introduction.
+Four words are used throughout. The *framework* is the body of definitions being designed:
+models of the world, goals, beliefs about behaviour, metrics. The *specification* is the
+document that states the framework in full; this introduction explains it. The *library* is
+the project's code in the proof assistant Lean, of which the framework is to become part. The
+*plan* is the project's document that lays out the work. The specification is to be applied to
+the library and the plan in one later pass, called *the batch*.
 
-**Marks.** A statement that matters for the design carries a mark in square brackets, usually
-one for a paragraph. The marks are:
+**Status.** The project is led by one person, called *the user* below. A statement without a
+mark is decided, either by the user in a numbered *ruling* or by the plan; Section 12 lists the
+rulings and where each is used. Marks in square brackets flag everything else:
 
-- **[ruled n]**: the user decided it, in ruling n; **[answer n]**: in the answer to question n;
-  **[accepted]**: the user accepted a proposal outside the numbered rulings, on the date given.
-- **[plan]**: settled before the specification, in the project plan or in the library as it
-  stands (both are explained in Section 1.1).
-- **[reading]**: the specification's interpretation of a ruling, to be confirmed by the user.
-- **[proposal]**: a choice of the specification that the user has not decided: a design choice,
-  an axiom or a candidate metric.
-- **[open]**: not yet worked out, or waiting for the user.
-- **[proved]**: proved in Lean, in a scratch file outside the library; **[proved on paper]**: a
-  proof is written out step by step in the specification; **[checked]**: verified by a second
-  route, such as exact computation on many cases; **[one route]**: derived once by hand and not
+- **[reading]**: the specification's interpretation of a ruling, to be confirmed by the user;
+- **[proposal]**: a choice of the specification that the user has not decided;
+- **[open]**: not yet worked out;
+- for results: **[proved]** in Lean, in a scratch file outside the library; **[proved on
+  paper]**, with the proof written out in the specification; **[checked]** by a second route,
+  such as exact computation on many cases; **[one route]**, derived once by hand and not
   checked otherwise.
 
-A *named property* is a property that is stated once, with a name, and assumed explicitly by
-each statement that needs it, instead of being imposed on every model. The specification uses
-named properties wherever two data might be related but need not be (Section 2, P7).
+## What this document settles, and what is open
 
-The specification treats *discrete* models, in which every random step has finitely many
-outcomes. The project also foresees models with continuous state spaces; they are not treated
-here.
+**The design in brief.**
+
+- A *world model* says what can happen: the states of the world, who or what acts, what each
+  can observe, how one step follows another, how long steps take, and when the description
+  ends. It contains no goals, no beliefs about behaviour, no discounting and no values.
+- Every model belongs to a *modeller*: the analyst who studies the system, or a robot. Beside
+  each model the modeller keeps a *record* of beliefs: whose power counts, each person's
+  possible goals with their sizes, and how the other agents behave, both when a person pursues
+  a given goal and when no goal is in view. The robot's own behaviour is left open.
+- A *metric* turns a model, its record, the robot's behaviour, its own parameters and numbers
+  for what the model leaves out into a number at every state. Discounting, where used, is part
+  of the metric.
+- The metrics of the EMPO paper (Heitzig and Potham 2026; EMPO stands for empowerment-preserving
+  AI) are one candidate. The method is to state axioms and test candidates against them.
+
+**Three findings.**
+
+1. *Cutting a model.* The truncation axiom asks that a model cut at some point, and handed the
+   metric's own values at the cut, gives the same numbers before the cut as the whole model.
+   The paper's long-term power satisfies it exactly when its exponent $\rho$ is 0 or 1, or the
+   robot's discount factor is 0 (Section 9.5) [proved on paper; checked]. The paper itself
+   notes that $\rho = 1$ is the only value for which long-term power satisfies a Bellman
+   equation, its equation (7); the theorem restates that remark as a statement about an axiom.
+2. *What crosses a boundary.* When a goal's target can be entered in the middle of a
+   simultaneous choice, the number handed across a cut must be the value below the target,
+   not the capability (Section 9.4) [proved on paper].
+3. *What the numbers at a blind spot look like.* For metrics that depend linearly on the
+   numbers at a boundary, the refinement axiom forces those numbers into one form: a constant
+   and a discounted landing law (Section 9.6) [proved on paper].
+
+**Open.** Four questions wait for the user (Section 11.1): whether to accept $\rho = 1$; which
+axioms should govern who is counted when people are born or die; how a correlated choice of
+several people is written; and whether to confirm six proposed principles. Not yet designed
+are, among others, the links between models, the general forms of three of the paper's
+equations, and how the paper's candidate values the end of play (Section 11.4).
 
 ## 1. What this is about
 
@@ -48,123 +70,84 @@ here.
 One proposal for making an AI system safe is that its decisions should preserve, and where
 possible increase, the *power* of the people around it: their ability to achieve their goals,
 whatever those goals are. The system is not told what people want; it tries to keep them able
-to get what they might want. A paper on this proposal (Heitzig and Potham 2026, called *the
-paper* below) defines *metrics of human power*: numbers, computed from a model of the world,
-that measure how able humans are to attain a wide range of possible goals. An AI system is
-called a *robot* here, whatever its body. The paper defines four quantities, each built on the
-one before, and a rule of decision on top of them:
+to get what they might want. The EMPO paper (called *the paper* below) defines *metrics of human
+power*: numbers, computed from a model of the world, that measure how able humans are to attain
+a wide range of possible goals. An AI system is called a *robot* here, whatever its body. The
+paper defines four quantities, each built on the one before, and a rule of decision on top:
 
 1. the *capability* of a human for a goal: the probability that the human reaches the goal by
-   pursuing it, in the paper counted less the later it is reached (a candidate metric may or
-   may not discount in this way);
+   pursuing it, in the paper counted less the later it is reached (another candidate need not
+   discount in this way);
 2. the *individual power* of a human: the capabilities for all the human's possible goals,
    combined into one number;
 3. the *aggregate power*: the individual powers of all humans, combined so that the least
    powerful weigh most;
-4. the *long-term power*, written $L$: aggregate power added up along the possible futures;
+4. the *long-term power* $L$: aggregate power added up along the possible futures;
 5. the robot's *policy*: a rule by which the robot chooses its actions so as to keep long-term
    power high.
 
-Section 9 gives the formulas. This project states such metrics in Lean 4, a proof assistant: a
-programming language in which definitions and proofs are checked by the computer. The project's
-Lean code is called *the library*. Its part on power metrics is the subject here; other parts
-treat related topics (assistance games, steerability, later responsibility) and share some of
-its types. The aim is not to fix one formula. It is to state *axioms*, properties that a
-reasonable metric of power should have, and to prove which formulas satisfy which axioms. The
-paper's formulas are one *candidate* among possible others. The same approach applies to the
-robot's rule of decision, to properties of models and to rules for updating them (Section 2,
-P1).
+Section 8 gives the formulas. The project states such metrics in Lean 4, a proof assistant: a
+programming language in which definitions and proofs are checked by the computer. The aim is
+not to fix one formula but to state *axioms*, properties that a reasonable metric should have,
+and to prove which *candidate* formulas satisfy which axioms; the paper's formulas are one
+candidate. The same approach applies to rules of decision, to properties of models and to rules
+for updating models (Section 2). Other parts of the library treat related topics and share some
+of its definitions: *steerability*, how well an overseer can prevent unwanted actions of robots;
+*responsibility*, degrees of responsibility of agents for outcomes; and *assistance games*, also
+called CIRL (cooperative inverse reinforcement learning), in which a robot helps a human whose
+preferences it does not know.
 
-Before any of this can be written down, one must settle how the things that a metric talks
-about are represented: a model of the world; the goals that people may have; beliefs about how
-people and other machines behave; several models of the same world at different levels of
-detail; and what exactly a metric takes as input. That is the subject of the specification. It
-is a design for the user to review. Nothing in it has been applied yet: it will be applied to
-the library and to the *project plan*, the repository's document that lays out the work, in
-one later pass, called *the batch*, once the basis is right [ruled 14].
+Before any metric can be written down, one must settle how the things it talks about are
+represented: a model of the world; the goals that people may have; beliefs about how people and
+other machines behave; several models of the same world at different levels of detail; and what
+exactly a metric takes as input. That is the subject of the specification. Nothing in it has
+been applied to the library yet: nothing is built before this basis is right.
 
 ### 1.2 The overall picture
 
 - **Reality and modellers.** There is the world, and there are *modellers*: agents that hold
   models of it. A modeller is either *the analyst*, whoever studies the system and proves
   theorems about it, or a robot. Each modeller holds its own models; no model is common to
-  several agents. The analyst's most detailed model is taken as reality, and a robot's models
-  are part of that robot's state within it [ruled 9, 25].
+  several agents. The analyst's most detailed model is taken as reality. A robot's models are
+  part of the robot, and so part of what the analyst's most detailed model describes.
 - **A model is a summary of a part of reality.** Two independent things describe a model: the
   part of reality that it covers (the situations from which it starts, and those at which its
   description stops, called its *exits*), and how coarsely it describes that part (which real
   situations it lumps together, which agents it lumps into groups or leaves to chance, which
-  small events it skips) [ruled 13].
-- **Hierarchies.** A robot typically holds an almost global but coarse model, and beside it
-  narrower models that are ever finer and are updated often. Two models may overlap in part,
-  and neither need contain the other [ruled 11, 13].
+  small events it skips).
 - **Metrics and decisions.** A metric is computed from one modeller's models; it may read a
-  whole hierarchy of them, and the specification writes out the case of a metric that reads
-  one model. Each robot decides by its own *decision procedure*, which may combine several
-  metrics [ruled 10].
+  whole hierarchy of them, and the specification writes out the case of a metric that reads one
+  model. Each robot decides by its own *decision procedure*, which may combine several metrics.
 
 ## 2. Principles of the project
 
-The user asked for a few principles to guide the work. Four of the ten below were named by the
-user and are ruled (P1, P2, P3, P8); the other six are proposed, each drawn from earlier
-rulings, and wait for the user's confirmation [ruled 32]. Later sections refer back to them.
+The user asked for a few principles to guide the work. Four were named by the user and are
+decided (1, 2, 3 and 8); the other six are proposed.
 
-- **P1. Axioms before candidates** (ruled). Desired properties are stated as axioms, and
-  candidates are tested against them. The aim is theorems: which candidate satisfies which
-  axiom, which axioms together force a particular form, and which cannot hold together. The
-  user: "the axiomatic approach applies not only to responsibility, steerability, and power
-  metrics, but also to world model properties, model updating rules, decision rules (also for
-  CIRL), and so on". So axioms constrain metrics of every kind; properties of world models and
-  of families of models; rules by which a modeller updates its models; and decision rules,
-  those of assistance games included (CIRL is the library's part on them). A related library
-  on responsibility follows the same approach.
-- **P2. No commitment to a specific metric unless necessary** (ruled; also ruling 30). Where the
-  framework must say how a metric behaves, that is a candidate or an axiom, and is marked so. A
-  candidate is adopted only when axioms force it or a use cannot proceed without it, and the
-  reason is recorded.
-- **P3. Flexible for later extensions** (ruled). Types are as general as the theory needs.
-  Special settings, such as the paper's, are named special cases or assumptions, not the
-  definition. A choice that a later extension would have to undo is avoided; where a choice is
-  made, the point at which an extension would enter is named.
-- **P4. Generality stops at vacuity** (proposed; from rulings 29 to 31). A freedom that would
-  make every axiom trivially true is restricted, and the restriction is recorded. Section 10.3
-  gives the main case.
-- **P5. What belongs where** (proposed; from rulings 1, 2, 23, 24, 27). The world model says
-  what can happen; the modeller's beliefs say how the others behave; the metric says what is
-  valued (goals and how they are combined, discounting, who counts); the decision procedure says
-  how to act (when the present is uncertain, under ambiguity, with several metrics). Choices of
-  value are explicit parameters or arguments, never hidden in a model.
-- **P6. Every model is someone's** (proposed; from rulings 9, 17, 25). The analyst and each
-  robot hold their own models; the analyst's finest model is taken as reality.
-- **P7. No hidden laws** (proposed; from rulings 15, 19, 25, 26). Relations between data are
-  named properties, assumed by the statements that need them. Simplifying assumptions are
-  named, together with their limits.
-- **P8. Carefully, the basis first** (ruled; also ruling 14). The specification comes before
-  the code, and is checked independently, by a second route, before it is relied on. Nothing
-  enters the code that does not compile. The work goes in small steps, each recorded.
-- **P9. Honest status** (proposed). Every statement is labelled as ruled, a reading, a
-  proposal, open, proved or checked, and a reading is never presented as a ruling.
-- **P10. Faithful to the sources, explicit about departures** (proposed; from ruling 22). Where
-  the framework departs from the paper, it says where and why.
-
-The project plan has design principles of its own, of a more technical kind. Of four of them a
-part is overtaken by rulings and will be revised in the batch; the rest of each stands
-[recorded with ruling 32]:
-
-- *One mover per move* stands, and so does writing simultaneous choices as hidden information
-  (Section 3.5). Overtaken is the default that a correlated choice is made by a chance move that
-  draws a recommendation for each player: the belief is a joint law of the believed players,
-  read from their information states (ruling 12; Section 5.3).
-- *Discounting lives inside the capabilities* stands, in the sense the user gave: a candidate
-  capability metric may or may not use some form of discounting. Discounting is part of a
-  candidate, never of a model (P2). Overtaken is only how it was to be done, through discount
-  weights stored with the model (rulings 1 and 27; Section 7.5).
-- *What the believed players know acts inside their capabilities, and the modeller's own uncertainty
-  about the present is aggregated outside* (Section 7.3) stands. Overtaken are only the words "AI
-  player" and "non-AI player": the line runs between the modeller's own movers and all other players
-  (ruling 17; Section 5.1).
-- *Every model terminates* stands. Overtaken is that the numbers a metric needs where a model
-  stops are annotations of the model: they are held beside the metric (ruling 16; Section 6.3).
+1. **Axioms before candidates.** Desired properties are stated as axioms, and candidates are
+   tested against them: candidate metrics of every kind, and also properties of models, rules
+   for updating models and rules of decision.
+2. **No commitment to a specific metric unless necessary.** Where the framework must say how a
+   metric behaves, it offers candidates and axioms; a candidate is adopted only when axioms force
+   it or a use cannot proceed without it.
+3. **Flexible for later extensions.** Definitions are as general as the theory needs; special
+   settings, such as the paper's, are named special cases, not the definition.
+4. **Generality stops at vacuity** [proposal]. A freedom that would make every axiom trivially
+   true is restricted, and the restriction is recorded.
+5. **What belongs where** [proposal]. A model of the world says what can happen; beliefs say how
+   others behave; a metric says what is valued; a decision procedure says how to act. Choices of
+   value are never hidden in a model.
+6. **Every model is someone's** [proposal]. Each modeller holds its own models.
+7. **No hidden constraints** [proposal]. Relations between pieces of data are stated as *named
+   properties*, assumed only by the statements that need them; simplifications are named with
+   their limits. (The user's rulings call such a relation a "law", as in ruling 26, "no law";
+   this document keeps "law" for probability distributions.)
+8. **Carefully, the basis first.** Design before code, checked independently before it is relied
+   on; nothing enters the code that does not compile; small steps, each recorded.
+9. **Honest status** [proposal, from the practice of the checks]. Every statement says whether
+   it is decided, a reading, a proposal, open or a result.
+10. **Faithful to the sources** [proposal]. Where the framework departs from the paper, it says
+    where and why.
 
 ## 3. One world model, piece by piece
 
