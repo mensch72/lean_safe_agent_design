@@ -1,4 +1,4 @@
-# Models of the world for measuring human power: objects, principles and first results
+# Models of the world for power, steerability, responsibility and assistance games
 
 Working paper of the project lean_safe_agent_design; draft for review by the project lead;
 6 December 2026
