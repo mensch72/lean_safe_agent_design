@@ -59,9 +59,10 @@ rulings and where each is used. Marks in square brackets flag everything else:
 
 **Open.** Four questions wait for the user (Section 11.1): whether to accept $\rho = 1$; which
 axioms should govern who is counted when people are born or die; how a correlated choice of
-several people is written; and whether to confirm six proposed principles. Not yet designed
-are, among others, the links between models, the general forms of three of the paper's
-equations, and how the paper's candidate values the end of play (Section 11.3).
+several people is written; and whether to confirm six proposed principles. Not yet worked out
+are, among others, families of more than two models and how a robot stores and updates its
+models, the general forms of three of the paper's equations, and how the paper's candidate
+values the end of play (Section 11.3).
 
 ## 1. What this is about
 
@@ -1134,9 +1135,10 @@ The marks in the text are the complete list.
 - The general forms of equations (3) to (5), and how the sum in (4) reads durations (8.8).
 - How the paper's candidate values the end of play: what terminal states contribute, and
   whether the candidate can reward shortening the future, as the example of Section 9.5 suggests.
-- Links between models; more than two models; sequence goals and ambiguity across models; the
-  choice between coarse actions with their own fine models; how a robot stores and updates its
-  models, rules for updating being candidates for axioms too (6.2, 9.6).
+- Links between models beyond the cases worked out (a fine model beneath one coarse state or
+  step; two models that overlap); more than two models; sequence goals and ambiguity across
+  models; the choice between coarse actions with their own fine models; how a robot stores and
+  updates its models, rules for updating being candidates for axioms too (6.2, 9.6).
 - What the axioms force for metrics that are not linear (9.6); individual and aggregate power at
   a belief (7.2).
 - Which rule for ambiguity each power metric uses, open by decision (7.3).
