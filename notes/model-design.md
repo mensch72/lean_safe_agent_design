@@ -8,8 +8,10 @@ which replaced Version 2.1 (commit `4abc979`), Version 2 (commit `6410b3d`) and 
 finding of the three independent checks of Version 1 (Section 12), of the two independent
 checks of Version 2 (Section 13), of the check of Version 2.1 (Section 14) and of the check of
 Version 2.2 (Section 15). What it does not resolve is listed in Section 11.2. Version 2.3
-itself has not been checked independently. A short summary for reading first is
-`model-design-summary.md`. The batch that applies the specification is described in Section 10
+itself has not been checked independently. An introduction for readers new to the project, to
+be read first, is `model-design-summary.md`; it has no page limit (ruling 31 (b), superseded on
+6 December 2026 as to length and audience), and it states the principles of ruling 32, which
+came after this version. The batch that applies the specification is described in Section 10
 and is not started (ruling 14).
 
 How to read it.
@@ -73,8 +75,11 @@ How to read it.
   model is a reading, Section 9.3); links between its models (Section 9); numbers at the blind
   spots of its models, held next to the metric that it uses (Section 7.2); and for each model
   its belief about the present state, a separate item of its state (ruling 23; Section 7.3).
-- **Whose behaviour is open** (ruling 17). In a modeller's model only the policy of the modeller's
-  own movers is open: it is the argument of the metrics, π_r. The behaviour of every other player,
+- **Whose behaviour is open** (ruling 17; the user's words are "a robot models other robots the
+  same ways it models humans. it might not even be sure which agents are humans and which are
+  robots"; what follows in this item is a reading of that ruling, to be confirmed). In a
+  modeller's model only the policy of the modeller's own movers is open: it is the argument of
+  the metrics, π_r. The behaviour of every other player,
   human or robot, is believed and stands in the record, as π_H(g_h) and π⁰_H; these are the
   believed players. For the analyst the
   own movers are those whose policies the analyst varies (decision 13); in the first domain this is
@@ -2104,7 +2109,9 @@ Version 1 listed three such places; items 3 to 5 were missing (the mathematics r
   the rule of the decision procedure. No value "at a belief" is defined for all metrics.
   Version 2 defined one for every metric, by a chance move put in front of the model; that was
   wider than the ruling, and it is not one construction (see the last item).
-- **For L of the candidate metric the value at b is forced.** 2^(−L) is a mean over paths, for
+- **For L of the candidate metric the value at b is forced** (a reading of ruling 23, which
+  the user did not rule beyond proposal (a); a consequence for the paper's candidate). 2^(−L)
+  is a mean over paths, for
   every ρ, so
 
   ```text
@@ -2126,7 +2133,7 @@ def EventGameForm.WithinInfo [Zero K] (G : EventGameForm S X K) (i : S.M) (b : F
 
 **[compiled]** `atBelief b v` is the mean of a quantity v over b.
 
-- **Two named properties, no laws** (ruling 23).
+- **Two named properties, no laws** (a reading of ruling 23).
   1. *The belief lies within one information state* of the modeller's mover i (`WithinInfo`):
      the information of i is the same at all states to which b gives weight. Where this fails,
      the model lets the robot see more than it knows now, and averaging over b treats the
@@ -2649,9 +2656,11 @@ equation (4).
    refinement axiom on models of the first domain, where (1) to (5) are written. Equation (1)
    in its general form (Section 7.2) satisfies both on every domain of models whose play ends,
    with the datum D, which contains B; with C in place of B it fails (Section 7.2).
-2. If γ_r > 0 and ρ ∉ {0, 1}, the truncation axiom fails on every domain that contains the models of
-   the richness condition (R) below: for L, and with it for π_r of (5) and for every quantity that
-   reads π_r from (5).
+2. If γ_r > 0 and ρ ∉ {0, 1}, the truncation axiom fails for L on every domain that contains the
+   models of the richness condition (R) below. It fails also for π_r of (5), and for every
+   quantity that reads π_r from (5), if in addition β_r ≠ 0 and the domain contains a model in
+   which the robot has a choice (under (R) the robot has one action; see "Which equations,
+   separately" below).
 3. If γ_r = 0, both axioms hold for every ρ, on the same domains as in 1.
 
 *(R), the richness used.* The domain contains models of the first domain over the real numbers
@@ -2796,7 +2805,7 @@ hypothesis that statements cite), or a ruling.
 | 2.7, 8.1 | Discounting as a rule with a rate for each person and state; two rates in the paper's candidate | ruling 27 for the place of the rates; ruling 20 (ii): one rule for all models of a modeller; the rule itself is each candidate's; how a state-dependent rate at a coarse state relates to the finer states is a later consistency requirement (a reading of ruling 27) |
 | 2.8 | `SameDiscount`: two waiting-time laws count as the same if they have the same weight at every rate and factor | defined through the weight of the candidates of Section 6.6; a candidate that discounts otherwise needs its own equivalence |
 | 2.11, 8.1 | The objects of the first domain take no discount rule: their factors are fixed in the object, with the time unit 1 | design of the types of the first domain, for the paper's candidate |
-| 3.4 | The modeller's own movers follow π, the believed players the record | decision 13 and ruling 17 |
+| 3.4 | The modeller's own movers follow π, the believed players the record | decision 13, and a reading of ruling 17 |
 | 5.3 | A goal is attained at a waypoint only; the capability is 1 inside the target | choice of the paper's candidate, equation (1) |
 | 5.3 | Assumption T: the believed behaviour for a leg does not depend on later targets | named assumption of the modeller's belief (ruling 19) |
 | 5.4 | The integral over a goal set with volumes, μ^(1−ζ) C^ζ, for ζ > 0 | the general form of (2) in the paper's candidate |
@@ -2810,7 +2819,7 @@ hypothesis that statements cite), or a ruling.
 | 6.6, 7.1, 8.1 | The humans whose power counts, an argument of the aggregating metrics with `relevant` as default | ruling 12 |
 | 6.6 | Who is summed at which state: (A), (B), (C) | candidates (ruling 28), acting within the argument of ruling 12 (a reading); four proposed axioms |
 | 7.1, 7.3 | A metric is a function of the state | ruling 23 |
-| 7.3 | The value at a belief of a quantity linear in the start law is the mean over the belief; L(b) from it | a consequence for the paper's candidate; for other quantities the decision procedure's rule |
+| 7.3 | The value at a belief of a quantity linear in the start law is the mean over the belief; L(b) from it; the two named properties of a belief | a reading of ruling 23: a consequence for the paper's candidate; for other quantities the decision procedure's rule |
 | 7.4 | The treatment of ambiguity | each metric's or policy's rule (ruling 24) |
 | 7.2 | The form of numbers at blind spots: replacement, factor, moments | candidates (ruling 30) |
 | 7.2 | The splice convention: exit moves carry the waypoint flag of the coarse draw | a convention of the spliced model; with it the replacement candidate satisfies the refinement axiom |
@@ -3590,3 +3599,11 @@ decision asked, or leaves it open; the reason is given. No decision is departed 
   order of their imports, without `sorry`; every snippet of this note stands in them or in the
   port, as the header says.
 - The summary (`model-design-summary.md`) is rewritten for Version 2.3 (K10).
+- On 6 December 2026 the summary was rewritten again from scratch, at the user's request, as an
+  introduction for readers new to the project, without a page limit (ruling 31 (b), superseded
+  as to length and audience), with the principles of ruling 32, and then corrected after two
+  checks (a test by a reader who saw only the summary, and a check of conformance with this
+  note and the rulings). The row K10 above describes the earlier version. From that check this
+  note takes three corrections: item 2 of the theorem of 8.7 claims the failure for (5) only
+  with β_r ≠ 0 and a model in which the robot has a choice; and the readings of ruling 17
+  (Section 0) and of ruling 23 (Section 7.3 and the table of 8.8) are marked as readings.
