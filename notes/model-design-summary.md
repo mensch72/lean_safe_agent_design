@@ -1,224 +1,222 @@
-# Models and metrics: a short summary of the specification, Version 2.3
+# Models, goals, beliefs and metrics of human power: an introduction to the specification
 
-A summary of `model-design.md`, Version 2.3, for reading first (ruling 31 (b)), without Lean
-code and without the record of checks. Each item names the section of the long note. Nothing is
-applied to the code yet (ruling 14).
+This document introduces `model-design.md` (the specification, Version 2.3) to a reader who
+knows nothing of this project. It explains what is being specified and why, builds the
+concepts up one at a time, and follows one small example throughout. It contains no program
+code. Where it simplifies the specification, it says so. Section 12 maps its sections to those
+of the specification, and Section 13 is a glossary.
 
-Notation: $h$ a human, $g$ a goal, $s$ or $x$ a state, $u$ a model's time unit in real time,
-$\omega$ a discount rate per unit of real time, $\gamma = e^{-\omega u}$ the factor per time unit.
-In plain words:
+*Draft in progress: Sections 1 and 2 are written; the rest follows.*
 
-- a **draw** is what a model picks next: an event type and the state before the event; the
-  event's mover then acts, and the move lands in a new state;
-- a **waypoint** is a draw that ends an event; a goal counts as reached only when a waypoint
-  lands in it;
-- $B$, the **value below the target**, is the capability of a goal at a state when arriving
-  there does not count as reaching the goal.
+## 1. What this is about
 
-## 1. Who holds what
+### 1.1 The problem
 
-- **A modeller**, the analyst or a robot, holds its own hierarchy of models; none is shared.
-  The analyst's finest model is taken as reality. *(Section 0)*
-- **It holds** models, each a world model with a record of the other players (one record per
-  model is a reading of rulings 9 and 25); links between them; numbers at their blind spots,
-  beside the metric that uses them; and for each model a belief about the present state, as a
-  separate item (ruling 23). *(Sections 0, 1.2)*
-- **Only its own movers** have an open policy, $\pi_r$, the argument of the metrics; everybody
-  else, humans and other robots, is a *believed player* (ruling 17). A metric is a function of
-  the modeller's models and of its own parameters; a robot's decision procedure may combine
-  several. *(Sections 0, 3.4)*
+One proposal for making an AI system safe is that its decisions should preserve, and where
+possible increase, the *power* of the people around it: their ability to achieve their goals,
+whatever those goals are. The system is not told what people want; it tries to keep them able
+to get what they might want. A paper on this proposal (Heitzig and Potham 2026, called *the
+paper* below) defines *metrics of human power*: numbers, computed from a model of the world,
+that measure the capability of humans to attain a wide range of possible goals, aggregated over
+goals, over people, over time and over uncertainty. It also gives a rule by which an AI system,
+called a *robot* here whatever its body, chooses its actions so as to keep these numbers high.
 
-## 2. What a world model contains
+This project states such metrics in Lean 4, a proof assistant: a programming language in which
+definitions and proofs are checked by the computer. The aim is not to fix one formula. It is to
+state *axioms*, properties that a reasonable metric of power should have, and to prove which
+formulas satisfy which axioms. The paper's formulas are one *candidate* among possible others.
 
-- *The game*: movers (players, chance, an ambiguity agent), states, events and menus,
-  information states, the law of the next draw, where a move lands, which draws end an event
-  (waypoints), and a rank that every move lowers. *(Sections 1.2, 2.5)*
-- *Time* (ruling 20): a law of the duration of every whole move, and the length of the model's
-  own time unit in real time; real time is common to all models. *(Section 2)*
-- *A weight on the states*, $\Psi$: in a discrete model by default the weight 1 on every state
-  (counting measure); every model has its own (ruling 25). *(Sections 4, 8.2)*
-- *Not in it*: the present state; the behaviour of the other players at the model's own
-  decision points (it is in the record); any number of a metric, such as a discount rate. What a
-  coarse model does not resolve is folded into its chance laws, durations or ambiguity
-  (ruling 18). *(Sections 1.2, 1.3)*
+Before any of this can be written down, one must settle how the things that a metric talks
+about are represented: a model of the world; the goals that people may have; beliefs about how
+people and other machines behave; several models of the same world at different levels of
+detail; and what exactly a metric takes as input. That is the subject of the specification. It
+is a design for the user (the person who leads the project) to review. Nothing in it has been
+applied to the code of the library yet: nothing is built before this basis is right
+*[ruled 14]*.
 
-## 3. Goals
+### 1.2 The overall picture
 
-- **Kinds** (ruling 21): reaching a set of states; passing a sequence of cells, one per
-  waypoint; utility goals, designed later. The first two carry a *volume* $\mu(g)$, not a
-  probability. A trajectory goal set stores its yardstick $p_0$, and a goal made of the cells
-  $c_1, \dots, c_k$ has the volume below. *(Sections 5.1, 5.2)*
+- **Reality and modellers.** There is the world, and there are *modellers*: agents that hold
+  models of it. A modeller is either *the analyst*, whoever studies the system and proves
+  theorems about it, or *a robot*. Each modeller holds its own models; no model is common to
+  several agents. The analyst's most detailed model is taken as reality, and a robot's models
+  are part of that robot's state within it *[ruled 9, 25]*.
+- **A model is a summary of a part of reality.** Two independent things describe a model: the
+  part of reality that it covers (the situations from which it starts, and those at which its
+  description stops, called its *exits*), and how coarsely it describes that part (which real
+  situations it lumps together, which agents it lumps into groups or leaves to chance, which
+  small events it skips) *[ruled 13]*.
+- **Hierarchies.** A robot typically holds an almost global but coarse model, and beside it
+  narrower models that are ever finer and are updated often. Two models may overlap in part,
+  and neither need contain the other *[ruled 11, 13]*.
+- **Metrics** are functions of one modeller's models and of the metric's own parameters. A
+  metric may read a whole hierarchy *[ruled 10]*; the specification writes out the case of a
+  metric that reads one model. Each robot decides by its own *decision procedure*, which may
+  combine several metrics *[ruled 10]*.
 
-$$
-\mu(c_1,\dots,c_k) = \prod_{i=1}^k \frac{\Psi(c_i)}{p_0}.
-$$
+### 1.3 How to read this document
 
-- **Aims** (ruling 19): believed behaviour is given per target; a sequence goal is pursued leg
-  by leg, and that a leg ignores later targets is a named assumption. *(Section 5.3)*
-- **Capability at most volume** and a *landing bound* are named properties, not laws.
-  *(Section 5.6)*
+Every substantive statement carries one of these marks.
 
-## 4. Believed behaviour
+- *[ruled n]*: the user decided it; n is the number of the ruling in
+  `what-belongs-where.md`.
+- *[plan]*: settled before the specification, in the project plan or the library as it stands,
+  and not changed by the specification.
+- *[reading]*: our interpretation of a ruling, to be confirmed by the user.
+- *[proposal]*: a choice of the specification, an axiom or a candidate, not decided by the user.
+- *[open]*: not yet worked out, or waiting for the user.
+- *[proved]* or *[checked]*: a mathematical fact, proved (on paper or in a Lean file outside
+  the library) or checked by exact computation on many cases.
 
-- **The record** holds the modeller's own movers; the humans relevant at each state; each
-  human's goal set; and two believed joint behaviours of the believed players: $\pi_H(g_h)$
-  while $h$ pursues $g_h$, and $\pi^0_H$ with no goal singled out (ruling 22). Each is one law
-  of the joint action, read from the tuple of information states, possibly correlated
-  (ruling 12). *(Sections 3.2, 6.1)*
-- **No law relates $\pi_H(g_h)$ to $\pi^0_H$** (ruling 26). Statements name what they assume:
-  the others *ignore the aim* of $h$; they *act as without a goal*; *uncorrelated*.
-  *(Section 6.3)*
-- **The paper's setting** is "uncorrelated" (for the joint law and the laws under the aims of
-  relevant humans' goals) and "the others ignore the aim", for every relevant human, at states
-  that are not terminal. The second alone is not enough: if under one aim two humans choose
-  alike, (L, L) or (R, R), and under another unlike, each still chooses L half of the time, but
-  "both choose alike" has capability 1, against $1/2$ under the product of the marginals.
-  *(Section 6.3)*
-- **The paper's policy for a profile of goals** is not a datum; averaging it is one named way
-  of obtaining $\pi_H(g_h)$ and $\pi^0_H$ (ruling 22 (ii)). *(Section 8.6)*
-- **Simultaneous choices** are hidden sub-moves; a person's own action is recorded for the rest
-  of the round and read only by later draws. This is bookkeeping; one joint draw per round is
-  the alternative. *(Sections 3.3; 11.1, item 16)*
+The specification treats *discrete* models, in which every random step has finitely many
+outcomes. The plan also foresees models with continuous state spaces; they are not treated
+here.
 
-## 5. Links between models
+## 2. One world model, piece by piece
 
-A link says which states of two models describe the same situation, where one model hands over
-to the other (at an exit), and with which law a finer model starts beneath a coarse step; it
-belongs to neither model. Two models that hand over to each other give a linear quantity as the
-solution of one joined system $v = d + Wv$, well posed if $W^n \to 0$. No constraint between two
-models is a law (ruling 15). *(Section 9; `model-families.md`)*
+This section builds one *world model*: the description of how the world can evolve, without
+anyone's goals, beliefs about behaviour or values. It builds only on the picture of Section 1.2.
 
-## 6. What an evaluation takes
+**The running example.** A small house has three rooms: a kitchen K, a hall H and a garden G.
+Kitchen and hall are always connected. Between hall and garden there is a door, which is either
+open or locked. A human, Ann, moves about the house. A robot can open or lock the door. The wind
+may slam the door shut. The robot's coarse model of the whole house, called $M_0$, looks at the
+house minute by minute for the next two minutes. A fine model of the hall alone, $M_1$, comes
+in Section 6.
 
-- The model, the own policy $\pi_r$, the metric's parameters with its discount rule, the numbers
-  at blind spots in the form that the metric fixes, and, for metrics that aggregate over humans,
-  the humans whose power counts, by default the relevant humans (ruling 12). *(Section 7.1)*
-- **Not the belief** (ruling 23): a metric is a function of the state. For quantities linear in
-  the start law, such as a capability and $2^{-L}$, the value at a belief $b$ is the mean, so
-  *(Section 7.3)*
+### 2.1 States
 
-$$
-L(b) = -\log_2 \mathbb{E}_{s\sim b} 2^{-L(s)}.
-$$
+A *state* is a complete description of a situation at the level of detail of the model. The
+states form a set $X$. It need not be finite, but from each state only finitely many things can
+happen next *[plan]*.
 
-- **Not a rule for ambiguity**: each metric states its own (ruling 24). *(Section 7.4)*
+*Example.* A round state of $M_0$ says where Ann is, whether the door is open, and how many
+minutes are left: (H, open, 2) means Ann in the hall, the door open, two minutes left. There
+are $3 \cdot 2 \cdot 3 = 18$ round states. Section 2.5 adds a few bookkeeping states.
 
-## 7. Metrics
+### 2.2 Movers
 
-- **Abstract objects** for capability, individual power, the count, and present, trajectory and
-  long-term aggregate power. The general ones take what an evaluation takes (Section 6 above),
-  except numbers at blind spots: they are objects of models without exits or blind spots; the
-  first-domain ones (synchronous rounds, time unit 1) fix their factors. An object for
-  models with blind spots takes data of a type that its candidate fixes, for each human and goal
-  (ruling 30). *(Section 8.1)*
-- **The candidate metrics** (ruling 22) are equations (1) to (5) of the paper with the two
-  believed behaviours; in the first domain, with $\mathcal S^\top$ the terminal states:
+What makes the world change is the action of *movers*. There are three kinds *[plan]*.
 
-$$
-C_h^{g_h}(s) = 1(s\in g_h) + 1(s\notin g_h\cup\mathcal S^\top) \gamma_h
-\mathbb{E}_{s'\sim s, \pi_H(g_h), \pi_r} C_h^{g_h}(s') \qquad (1)
-$$
+- *Players* choose actions. They are the humans and the robots.
+- *Chance* stands for randomness: what it does follows probabilities that are part of the
+  model.
+- *The ambiguity agent* stands for what the model leaves open and for which the modeller holds
+  no probabilities. Its possible moves form a set and carry no probabilities *[ruled 18]*.
 
-$$
-I_h(s) = \log_2 \sum_{g_h\in\mathcal G_h} C_h^{g_h}(s)^\zeta \qquad (2)
-$$
+The world model says which movers are players, but not which players are humans. That belongs
+to the modeller's beliefs (Section 5): a robot may be unsure who is human, and who counts as
+human may depend on the state *[ruled 12, 17]*.
 
-$$
-P(s) = -\log_2 \sum_{h\in\mathcal H} 2^{-\xi I_h(s)} \qquad (3)
-$$
+*Example.* In $M_0$ the players are Ann and the robot. The wind is chance: in every minute in
+which the door is open, it slams the door shut with probability $1/10$ before anyone gets
+through. If the modeller held no probability for the wind at all, the wind would be a move of
+the ambiguity agent instead.
 
-$$
-L(s_t) = -\log_2 \mathbb{E}_{s_{\ge t}\sim s_t, \pi^0_H, \pi_r}
-\Big(\sum_{t'\ge t}\gamma_r^{t'-t} 2^{-\eta P(s_{t'})}\Big)^{\rho} \qquad (4)
-$$
+### 2.3 What each mover can observe
 
-$$
-\pi_r(s)(a_r) \propto \Big(\mathbb{E}_{s'\sim s, a_r, \pi^0_H} 2^{-L(s')}\Big)^{-\beta_r}
-\qquad (5)
-$$
+A mover often does not see everything. Each mover therefore has, at each state, an *information
+state*: what it can observe there. A mover cannot tell apart two states at which its
+information state is the same, so whatever it does may depend only on its information state.
+This describes hidden information, and, as Section 2.5 shows, choices made at the same time
+*[plan]*.
 
-- **The paper's axioms**: (C1) without its clause that the others' policy is averaged over all
-  goals; the others as printed (ruling 22 (i)). *(Section 8.6)*
-- **Discounting** is the metric's (ruling 27). A rate is per unit of real time, and the rate
-  rule is the same in all models of one modeller (ruling 20 (ii)). Here: $\omega_r$ for the
-  robot, $\omega_h$ for all humans. Other candidates may let the rate depend on the human and
-  the state; how such a rate at a coarse state relates to the finer states it summarises is a
-  later consistency requirement (a reading recorded with ruling 27). *(Sections 2.1, 2.7)*
-- **Who is counted.** Whose power counts is an argument (ruling 12); who is summed where is each
-  candidate's rule, within it (ruling 28; a reading). The paper's candidate needs a constant
-  population. Otherwise: (A) all humans, the dead with the single action "pass"; (B) those alive
-  where (3) is summed; (C) those alive where $L$ is evaluated. *(Section 6.6)*
-- **Beyond the first domain** only (1), with a weight per move, and (2), an integral over the
-  goal set with contributions $\mu(g)^{1-\zeta} C(g)^\zeta$ (goal integration: ruling 3; this
-  form, for $\zeta > 0$, is the note's), have general forms.
-  *(Sections 5.4, 6.6)*
+*Example.* Ann observes the room, the door and the clock, but not what the robot does in the
+same minute. The robot observes the room, the door and the clock.
 
-**Numbers at blind spots** (rulings 16, 30), where a model stops (an exit), skips a step, lumps
-people into one player, or leaves people to chance, are not part of a model: they come from a
-finer model, or are the robot's estimate, possibly a bracket (a lower and an upper number, used
-where the formula is monotone). Their form is the candidate's *(Section 7.2)*:
+### 2.4 How things happen, step by step
 
-- *the replacement*: for a skipped step, what is collected inside it, $c^{\ast}$, and a discounted
-  landing measure $K^{\ast}$ of mass at most 1. For reaching $g$, with $\mathrm{boundary}(x)$ the
-  value below the target given at an exit $x$ and $\mathrm{hit} = 1$ when a waypoint lands in $g$:
-  $C = 1$ in $g$, else $C = B$ with $B$ below. The move into a finer model is no waypoint, and its
-  exit moves carry the coarse step's waypoint flag;
-- *the factor*: a weight on the coarse landing law, enough only where the finer model lands
-  only where the coarse one lands;
-- *moments*: for $\rho\ne 1$, several numbers per exit.
+At a state that is not final, three things happen in turn *[plan]*.
 
-$$
-B(x) = 1(x\in\mathcal S^\top) \mathrm{boundary}(x) + 1(x\notin\mathcal S^\top)
-\mathbb{E}_{(e,y),a}\Big(c^{\ast} + \sum_{x'} K^{\ast}(x')\big(\mathrm{hit}
-+ (1-\mathrm{hit}) B(x')\big)\Big)
-$$
+1. The model's *law of the next draw* picks what happens next: a kind of event, called an
+   *event type*, which names the one mover who acts, and the state in which it acts, called the
+   *pre-event state* (in simple models the present state itself). This pair is a *draw*.
+2. The mover chooses an *action* from its *menu*, the list of actions available to it, which
+   depends on the event type and on the mover's information state. Chance has one action only;
+   its randomness lies in the next item.
+3. The model's *landing law* gives the probabilities of the next state, depending on the draw
+   and the action.
 
-## 8. Axioms
+All of this, from a state through a draw and an action to the next state, is a *move*. A move
+is written $m = (x; e, y, a, x')$: the start state $x$, the event type $e$, the pre-event state
+$y$, the action $a$ and the landing state $x'$. A model built in this way is an *event game
+form*; it is the core of the library *[plan]*. How the players choose is not part of it
+(Section 3).
 
-- **Truncation** (asked for by ruling 29; its datum fixed by ruling 31 (a)): cut a model at some
-  states and give it the metric's own quantities there, as in the full model (ruling 31 (a)); the
-  values before the cut must follow. **Refinement** (proposed): values outside a part depend on it
-  only through its *response*, from the values where play leaves it to those where play enters.
-  *(Section 8.7)*
-- **What is handed across.** For (1) beyond the first domain it must include $B$: where the move
-  into a target state $t$ is no waypoint, (1) reads $B(t)$, which $C(t) = 1$ does not report.
-  Reading, to be confirmed: $B$ counts as one of the metric's own quantities (ruling 31 (a) names
-  $C$ and $2^{-L}$ for the paper's candidate). In the first domain every move into a round state
-  ends a round, and targets are sets of round states, so $C$ suffices. *(Sections 7.2, 8.7)*
-- **Theorem** (proved on paper, checked exactly). On models of the first domain: if
-  $\rho\in\lbrace 0,1\rbrace$ or $\gamma_r = 0$, truncation and refinement hold; if
-  $\gamma_r > 0$ and $\rho\notin\lbrace 0,1\rbrace$, truncation fails as soon as the domain has
-  a few simple models (one human whose one goal contains every state, one action each, a chance
-  move, paths of 2, 3 and 4 states). For $\rho = 1$, $V = 2^{-L}$ satisfies
-  $V(s) = 2^{-\eta P(s)} + \gamma_r \mathbb{E} V(s')$; otherwise the value before a cut needs
-  more of the law of the future sum. Smallest example: $\rho = 2$, $\gamma_r = 1$,
-  $p = 7/12$; $V = 9$ at the cut in both models, $16$ and $47/3$ one step earlier.
-  *(Section 8.7)*
-- **What the axioms force.** With $\pi_r$ given, (1) to (3) satisfy both axioms; (4), and with
-  it (5) and everything that reads $\pi_r$ from (5), satisfy them exactly when
-  $\rho\in\lbrace 0,1\rbrace$ or $\gamma_r = 0$ (for (5) the converse needs $\beta_r \ne 0$
-  and a model in which the robot has a choice). For a metric linear in the boundary values the
-  response of a part is exactly a pair $(c^{\ast}, K^{\ast})$: refinement asks for the
-  replacement. For whole $\rho\ge 2$ the moments of the future sum up to $\rho$ would restore
-  truncation with a wider datum than the metric's own values; for other $\rho$ no finite datum
-  is known. *(Section 8.7)*
-- **Who is counted.** Proposed: a human never alive changes nothing (A fails); a death never
-  raises long-term power (B fails for $\eta\rho > 0$; A and C not examined); the unborn do not
-  count (A and B fail); truncation for $\rho = 1$ (C fails where someone is born or dies).
-  *(Section 6.6)*
-- One table lists every place where the note fixes how a metric behaves, and of which kind.
-  *(Section 8.8)*
+### 2.5 Choices made at the same time, and waypoints
 
-## 9. Open choices and questions
+Each move has one mover. When several agents choose at the same time, their choice is written
+as a run of *sub-moves*, one for each agent, in which no one sees what the others have chosen;
+the last move of the run settles where the run lands. The states in between are bookkeeping and
+not situations of the world *[plan]*.
 
-- Recommended: the own action within a round as bookkeeping; the replacement for the linear
-  part, the factor as its special case, moments only if $\rho\ne 1$ stays; the paper's
-  candidate on a constant population, (A), (B), (C) elsewhere; the duration of an event on the
-  move that ends it; legality and "uncorrelated" only at the draws a model makes.
-  *(Section 11.1)*
-- **Three questions** (Section 11.3): whether to accept $\rho = 1$ (ruling 29 already asks for
-  truncation; accepting it fixes $\rho = 1$, or $\rho = 0$, or $\gamma_r = 0$); which axioms on
-  who is counted are wanted; and whether the bookkeeping of the own action stands.
-- Not settled: the general forms of (3) to (5); families of more than two models; storing and
-  updating models; some Lean proofs. Version 2.3 has not been checked independently, and the
-  batch that applies it is not started. *(Sections 6.6, 9.2, 11.2)*
+This creates a need. A goal such as "be in the garden" should count as reached only in a real
+situation, not in a bookkeeping state; and time should pass once for the run, not once for each
+sub-move. So each draw carries a flag that says whether its move *ends an event*, an event being
+such a run. The state in which an event ends is called a *waypoint*. Progress towards goals is
+counted only at waypoints *[plan]*.
+
+*Example.* A minute of $M_0$ is one event of three moves: the robot chooses to open, lock or
+leave the door; then Ann chooses to stay or to walk to a neighbouring room, without seeing the
+robot's choice; then chance decides whether the wind slams the door. Only the chance move ends
+the minute, so it is the only one with the flag; the states at the end of a minute are the
+waypoints. The landing law of the chance move: if Ann walks towards the garden and the door is
+open after the robot's choice, Ann arrives with probability $9/10$; with probability $1/10$ the
+door slams first, and Ann is still in the hall, with the door locked.
+
+### 2.6 Time
+
+A model must say how long things take, because a metric may count a goal reached later as worth
+less (Section 7).
+
+- **Durations belong to whole moves.** For every move there is a law of how long it takes,
+  which may depend on the start state, the event, the action and where the move ends
+  *[ruled 20]*. The reason: in a coarse model an action stands for a whole course of action that
+  runs for a while, so its duration may depend on what is done and where it ends. In the finest
+  model a duration depends on the state and the event only *[ruled 20]*.
+- **One duration for each event.** The move that ends an event carries the duration of the
+  event; the sub-moves before it take no time *[proposal, stated as a named property that
+  statements cite]*.
+- **The kinds of law** *[proposal]*: a fixed whole number of time units; an exponential waiting
+  time (a clock that rings at a constant rate); such a waiting time cut off after a fixed time;
+  and finite mixtures and sums of these. This is enough to write a race of independent clocks,
+  the usual way of modelling events that compete in time.
+- **Real time and the time unit.** Real time is common to all models. Each model states the
+  length $u$ of its time unit in real time *[ruled 20]*.
+
+*Example.* In $M_0$ the move that ends a minute takes one time unit, and the unit $u_0$ is one
+minute; the robot's and Ann's sub-moves take no time. In the fine model $M_1$ of Section 6 the
+unit is ten seconds.
+
+### 2.7 How play ends
+
+Every play of a model ends after finitely many moves. To guarantee this, each state has a
+*rank*, a natural number, and every move lowers it *[plan]*. Definitions by working backwards
+from the end are then well founded. A state from which nothing can happen is *terminal*. A
+terminal state is either a true end of the world or an *exit*: a place where the description
+stops although reality goes on. What happens beyond an exit is a *blind spot* of the model
+(Section 6).
+
+*Example.* In $M_0$ the rank counts the moves still possible: three for each minute left, less
+those already made in the current minute. The states with no minute left are terminal. They
+are exits, since the house does not end there.
+
+### 2.8 The weight on states
+
+Each model carries a weight on its states, the *importance measure* $\Psi$: a finite measure
+that says how much each region of states matters. It need not sum to one; the counting measure,
+the weight 1 on every state, is an example *[ruled 12, 25]*. Every model of every modeller has
+its own weight, and nothing requires the weights of two models to agree *[ruled 25]*. The weight
+is used for one purpose: to measure the size of goals that are sequences of regions
+(Section 4.3).
+
+*Example.* On $M_0$ let $\Psi$ give the weight 1 to each of the 18 round states and 0 to the
+bookkeeping states. The six round states with Ann in the garden then have the weight
+$\Psi(G) = 6$, and so have the hall and the kitchen.
+
+### 2.9 The world model in one list
+
+A world model consists of: the movers and their kinds; the states; the event types, menus and
+information states; the law of the next draw; the landing law; the flags that mark the ends of
+events; the rank; the law of the duration of every move; the time unit in real time; and the
+weight $\Psi$ *[plan, with the time data ruled 20 and the weight ruled 25]*.
