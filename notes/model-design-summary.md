@@ -55,7 +55,8 @@ called a *robot* here, whatever its body. The paper defines four quantities, eac
 one before, and a rule of decision on top of them:
 
 1. the *capability* of a human for a goal: the probability that the human reaches the goal by
-   pursuing it, counted less the later it is reached;
+   pursuing it, in the paper counted less the later it is reached (a candidate metric may or
+   may not discount in this way);
 2. the *individual power* of a human: the capabilities for all the human's possible goals,
    combined into one number;
 3. the *aggregate power*: the individual powers of all humans, combined so that the least
@@ -139,14 +140,24 @@ rulings, and wait for the user's confirmation [ruled 32]. Later sections refer b
 - **P10. Faithful to the sources, explicit about departures** (proposed; from ruling 22). Where
   the framework departs from the paper, it says where and why.
 
-The project plan has design principles of its own, of a more technical kind. Four of them are
-overtaken by rulings and will be revised in the batch: that a correlated choice is made by a
-chance move that draws a recommendation for each player (ruling 12 and answer 3 allow a
-correlated belief directly; Section 5.3); that a model stores discount weights (rulings 1
-and 27: discounting belongs to metrics; Section 8); that the players are split into AI players
-and "non-AI players" (ruling 17: the split is between the modeller's own movers and all
-others; Section 5.1); and that the numbers a metric needs where a model stops are annotations
-of the model (ruling 16: they are held beside the metric; Section 6.3).
+The project plan has design principles of its own, of a more technical kind. Of four of them a
+part is overtaken by rulings and will be revised in the batch; the rest of each stands
+[recorded with ruling 32]:
+
+- *One mover per move* stands, and so does writing simultaneous choices as hidden information
+  (Section 3.5). Overtaken is the default that a correlated choice is made by a chance move that
+  draws a recommendation for each player: the belief is a joint law of the believed players,
+  read from their information states (ruling 12; Section 5.3).
+- *Discounting lives inside the capabilities* stands, in the sense the user gave: a candidate
+  capability metric may or may not use some form of discounting. Discounting is part of a
+  candidate, never of a model (P2). Overtaken is only how it was to be done, through discount
+  weights stored with the model (rulings 1 and 27; Section 7.5).
+- *What the believed players know acts inside their capabilities, and the modeller's own uncertainty
+  about the present is aggregated outside* (Section 7.3) stands. Overtaken are only the words "AI
+  player" and "non-AI player": the line runs between the modeller's own movers and all other players
+  (ruling 17; Section 5.1).
+- *Every model terminates* stands. Overtaken is that the numbers a metric needs where a model
+  stops are annotations of the model: they are held beside the metric (ruling 16; Section 6.3).
 
 ## 3. One world model, piece by piece
 
@@ -265,7 +276,7 @@ alike.
 ### 3.6 Time
 
 A model must say how long things take, because a metric may count a goal reached later as worth
-less (Section 7.5).
+less. A candidate metric may or may not discount in this way; the paper's does (Section 7.5).
 
 - **Durations belong to whole moves.** For every move there is a law of how long it takes,
   which may depend on the start state, the event type, the action and where the move ends. The
@@ -393,11 +404,11 @@ $$
 \mu(c_1, \dots, c_n) = \prod_{i=1}^{n} \frac{\Psi(c_i)}{p_0} ,
 $$
 
-where $p_0 > 0$ is the *yardstick*: a cell of weight $p_0$ counts as one unit. The empty list
-has the volume 1 [answer 2]. One way to see the product: if $\Psi$ counts the fine situations
-that a cell lumps together, a list of cells stands for all the fine courses of events through
-those cells, and a cell of twice the weight doubles their number at its step. Only the ratio $\Psi/p_0$ matters, so multiplying $\Psi$ and
-$p_0$ by the same positive number changes nothing [proved].
+where $p_0 > 0$ is the *yardstick*: a cell of weight $p_0$ counts as one unit. The empty list has
+the volume 1 [answer 2]. One way to see the product: if $\Psi$ counts the fine situations that a
+cell lumps together, a list of cells stands for all the fine courses of events through those cells,
+and a cell of twice the weight doubles their number at its step. Only the ratio $\Psi/p_0$ matters,
+so multiplying $\Psi$ and $p_0$ by the same positive number changes nothing [proved].
 
 The cells and $p_0$ belong to the goal set, which is part of the modeller's beliefs, while
 $\Psi$ belongs to the world model [answer 2]. That the cells form a partition, so that every
@@ -439,70 +450,72 @@ behaviour to aims, not to whole goals.
 
 ## 5. The modeller's beliefs about behaviour
 
-This section builds on Sections 2 to 4. A world model says what each player *can* do. A metric
+This section builds on Sections 3 and 4. A world model says what each player *can* do. A metric
 of power also needs to know what the players *will* do: whether Ann can reach the garden
 depends on what Ann does, and on what everybody else does meanwhile. This section says which
 behaviour is open and which is believed, and how the beliefs are stored.
 
 ### 5.1 Open and believed behaviour
 
-The line runs between the modeller's own movers and everybody else *[ruled 17]*.
+The user ruled that "a robot models other robots the same ways it models humans" [ruled 17].
+The specification reads this as drawing the line between the modeller's own movers and
+everybody else [reading of ruling 17]:
 
 - The behaviour of the modeller's **own movers** is open. It is written $\pi_r$ (r for robot):
-  a policy, that is a rule giving, for each information state, a law of the action. It is an
-  argument of every metric, because the point of a metric is to compare the robot's possible
-  policies. For the analyst, the own movers are those whose policies the analyst varies; in the
-  first domain of Section 8, the one robot *[plan]*.
-- The behaviour of all other players, humans and other robots alike, is **believed**. The user:
-  "a robot models other robots the same ways it models humans" *[ruled 17]*. These players are
-  the *believed players*. Chance and the ambiguity agent are not players and are not believed:
-  chance is in the world model, and how ambiguity is resolved is a rule of each metric
-  (Section 7.4).
+  a *policy*, that is a rule giving, for each information state, a law of the action. It is
+  called the *open policy*, and it is an argument of every metric, because the point of a
+  metric is to compare the robot's possible policies. For the analyst, the own movers are those
+  whose policies the analyst varies; in the first domain, the one robot [plan].
+- The behaviour of all other players, humans and other robots alike, is **believed**. These
+  players are the *believed players*. Chance and the ambiguity agent are not players and are
+  not believed: chance is in the world model, and how ambiguity is resolved is a rule of each
+  metric (Section 7.4).
 
 ### 5.2 The record
 
 Beside each world model, the modeller holds a *record* of its beliefs about the other players
-*[ruled 9, 12, 17, 22, 25]*:
+[ruled 9, 12, 17, 22, 25]:
 
 1. which movers are its own;
 2. the *relevant humans*, those whose power counts, as a function of the state: who is a
-   human, and who is present, may change *[ruled 12]*;
+   human, and who is present, may change;
 3. for each human, a goal set (Section 4);
 4. for each human $h$ and each aim $a$ of each goal of $h$, a believed behaviour
-   $\pi_H(a)$ of all believed players together while $h$ aims at $a$; for a state-set goal
-   $g_h$ this is written $\pi_H(g_h)$ *[ruled 4, 19, 22]*;
-5. one believed behaviour $\pi^0_H$ of all believed players that is not conditioned on any goal
-   *[ruled 4, 22]*.
+   $\pi_H(a)$ of all believed players together while $h$ aims at $a$;
+5. one believed behaviour $\pi^0_H$ of all believed players that is not conditioned on any
+   goal.
 
-That there is one record for each model of a modeller is a *[reading]* of rulings 9 and 25.
+The letter $H$, for humans, follows the paper, although the believed players may include other
+robots. That there is one record for each model of a modeller is a reading of rulings 9 and 25.
 
 **Behaviour given an aim.** $\pi_H(a)$ covers the behaviour of $h$ itself and of all other
 believed players. They may react to what $h$ aims at, as in the analysis of adversarial
-situations *[ruled 4]*. For an aim that $h$ does not in fact have, $\pi_H(a)$ is a
-belief about what would happen if $h$ had it. For a sequence goal the believed behaviour is
-given aim by aim: while the next target of $h$ is $c_1$, the behaviour does not depend on the
-targets after $c_1$. This is *Assumption T*, "one target at a time". The user calls it "a very
-convenient but not perfectly realistic assumption", "justified by the extreme simplification it
-allows" *[ruled 19]*; every statement that rests on it names it.
+situations [ruled 4]. For an aim that $h$ does not in fact have, $\pi_H(a)$ is a belief about
+what would happen if $h$ had it. For a sequence goal the believed behaviour is given aim by aim:
+while the next target of $h$ is $c_1$, the behaviour does not depend on the targets after
+$c_1$. This is *Assumption T*, "one target at a time". The user calls it "a very convenient but
+not perfectly realistic assumption", "justified by the extreme simplification it allows"
+[ruled 19]; every statement that rests on it names it.
 
 **Behaviour without a goal.** $\pi^0_H$ is what the modeller expects the believed players to do
-when it does not ask what any one human wants. It generates the paths along which power is
-added up over time in Section 8 *[ruled 22]*.
+when it does not ask what any one human wants. It generates the courses of events along which
+power is added up over time (Section 9.5) [ruled 22].
 
-**No law between the two.** The record asks no relation between the behaviours $\pi_H(a)$ and
-$\pi^0_H$ *[ruled 26]*. For example, $\pi^0_H$ need not be an average of the $\pi_H(a)$ over
-goals: averaging is one way of obtaining them, not part of any definition *[ruled 22]*.
-Relations that a statement needs are named assumptions (Section 5.4).
+**No required relation between the two.** The record asks no relation between the behaviours
+$\pi_H(a)$ and $\pi^0_H$ [ruled 26]. For example, $\pi^0_H$ need not be an average of the
+$\pi_H(a)$ over goals: averaging is one way of obtaining them, not part of any definition. A
+relation that a statement needs is a named property (Section 5.4).
 
 *Example.* In the robot's model $M_0$ the own mover is the robot, and Ann is the one believed
 player and the one relevant human, at every state. Ann's goals are those of Section 4. Say the
 robot believes:
 
-- $\pi_H(G)$, Ann aiming at the garden: Ann walks towards the garden every minute (from the
-  kitchen into the hall, from the hall through the door);
-- $\pi_H(K)$ and $\pi_H(H)$ likewise, towards the kitchen and the hall;
+- $\pi_H(\mathrm{garden})$, Ann aiming at the garden: Ann walks towards the garden every minute,
+  from the kitchen into the hall and from the hall through the door (through a shut door Ann
+  tries but does not get through);
+- $\pi_H(\mathrm{kitchen})$ and $\pi_H(\mathrm{hall})$ likewise, towards the kitchen and the hall;
 - $\pi^0_H$, Ann without a goal in view: each minute Ann stays with probability $1/2$, and
-  otherwise walks into one of the neighbouring rooms, each equally likely.
+  otherwise walks towards one of the neighbouring rooms, each equally likely.
 
 These numbers are beliefs of the robot, not facts about Ann, and another modeller may hold
 others.
@@ -510,53 +523,64 @@ others.
 ### 5.3 Choices made together
 
 When several believed players choose in the same event, the belief is one law of their *joint*
-action, given the tuple of their information states, and it may be correlated *[ruled 12]*.
-The reason: a coarse model may not resolve how the agents coordinate (a glance, a word), and
-then their choices are correlated in the model. Only in the analyst's finest model, which is
-taken as reality, must choices be uncorrelated *[answer 3]*.
+action, given the tuple of their information states, and it may be correlated [ruled 12,
+answer 3; that it reads only the believed players' information states is a reading]. The
+reason: a coarse model may not resolve how the agents coordinate (a glance, a word), and then
+their choices are correlated in the model. Only in the analyst's finest model, which is taken
+as reality, must choices be uncorrelated [answer 3].
 
 *Example.* A guest, Ben, joins Ann in the hall. Each chooses to stay in the hall or to go to the
-kitchen. The robot believes that they move together: both stay, or both go, each with
-probability $1/2$. Each of them goes to the kitchen half of the time, but the joint law is not
-the product of the two halves, which would give all four combinations probability $1/4$.
+kitchen. The robot believes that they move together: both go or both stay, each with
+probability $1/2$. Each of them goes half of the time, but the joint law is not the product of
+the two halves, which would give each of the four combinations the probability $1/4$.
 
-Section 2.5 writes such a choice as hidden sub-moves, one after another. A correlated law then
-needs the later sub-move to depend on the earlier one, while each player still sees nothing of
-the other's choice. The specification proposes that each player's information state records
-the player's own sub-move in the current event, and nobody else's. A player chooses before its
-own sub-move is recorded, so it learns nothing it can use; only the joint law reads the record,
-through the tuple of information states *[proposal; question 3 of Section 11.4]*.
+**How hidden sub-moves carry a correlated law.** Section 3.5 writes a simultaneous choice as
+sub-moves one after another, say first Ann's, then Ben's, neither seeing the other's choice. A
+correlated law then needs the law of Ben's sub-move to depend on Ann's. The specification
+proposes that each player's information state records the player's own sub-move in the current
+event, and nobody else's. The believed law of Ben's sub-move reads the tuple of information
+states, so it can be the *conditional* law given Ann's information state, which now records
+Ann's sub-move: if Ann went, Ben goes; if Ann stayed, Ben stays. Ben sees nothing of Ann's
+choice; only the belief reads the record. Ann chose before Ann's own sub-move was recorded, so
+no player learns anything that it could use [proposal; question 3 of Section 13.4].
+
+The alternative is one joint draw for the whole round by a single mover that stands for Ann and
+Ben together. It needs no record, but it makes the pair one player, and a player that stands
+for several people is a blind spot for the power of each of them (Section 6.3).
 
 ### 5.4 Named assumptions, and the paper's setting
 
-Since no law relates the believed behaviours, statements that need a relation name it
-*[ruled 26]*:
+Since nothing relates the believed behaviours, statements that need a relation name it
+[ruled 26; the properties are proposals]. In these properties, *the others* of a human $h$ are
+all movers except $h$: the other humans and robots, the modeller's own movers, chance and the
+ambiguity agent.
 
-- *the others ignore the aim*: the players other than $h$ do in each event what they would do
-  under any other aim of $h$;
-- *the others act as without a goal*: they do what they do under $\pi^0_H$ (this implies the
-  first);
-- *uncorrelated*: at each draw, a player's choice depends only on its own information state.
+- *The others ignore the aim*: the law of what the others do in an event, taken by itself (the
+  marginal law of their part), is the same under every aim of $h$.
+- *The others act as without a goal*: that law is the one under $\pi^0_H$; this implies the
+  first property.
+- *Uncorrelated*: at each draw, a player's choice depends only on its own information state.
 
 The paper's formula for the capability of a goal of $h$ combines a policy of $h$ for that goal
 with one policy of the others that does not depend on it. In the framework, the paper's setting
 is the special case in which the believed behaviour is uncorrelated and the others ignore the
-aim, for the goals of every human who is relevant somewhere *[ruled 22; proposal for the exact
-form]*. The second part alone is not enough *[one route]*:
+aim, for the goals of every human who is relevant somewhere [ruled 22; "uncorrelated" and the
+exact form are the specification's]. Ignoring the aim alone is not enough [one route]:
 
-*Example.* In the house with Ben, let Ann's goal be "Ann and Ben in the same room", and the belief
-as in Section 5.3: under this aim both stay or both go. Under another aim of Ann the robot believes
-the opposite: one stays and one goes, each way with probability $1/2$. Ben goes to the kitchen half
-of the time under both aims, so the others ignore the aim. Yet the goal is reached in the coming
-minute with probability 1 under the joint law, and with probability $1/2$ under the product of the
-two marginal laws, which is what the paper's formula would compute.
+*Example.* Let Ann's goal be "Ann and Ben both in the kitchen", with Ann and Ben in the hall.
+Under this aim the robot believes, as in Section 5.3, that both go or both stay, each with
+probability $1/2$. Under another aim of Ann it believes the opposite: one goes and one stays,
+each way with probability $1/2$. Ben goes to the kitchen half of the time under both aims, so
+the others ignore the aim. Yet the goal is reached in the coming minute with probability $1/2$
+under the joint law, and with probability $1/4$ under the product of the two marginal laws,
+which is what the paper's formula would compute.
 
 ### 5.5 Using a model with beliefs
 
 A believed behaviour must be *legal*: it puts probability only on actions in the menu, and adds
-up to one wherever the model asks the players to choose *[proposal]*. A model is then *closed*,
-made into a random process, by letting the own movers follow $\pi_r$ and the believed players
-follow $\pi_H(a)$ or $\pi^0_H$, as the metric requires *[proposal]*.
+up to one wherever the model asks the players to choose. A model is then *closed*, made into a
+random process, by letting the own movers follow $\pi_r$ and the believed players follow
+$\pi_H(a)$ or $\pi^0_H$, as the metric requires [proposal].
 
 ## 6. Several models of one modeller
 
