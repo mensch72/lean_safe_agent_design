@@ -784,42 +784,85 @@ $\gamma = e^{-\omega u}$.
   a rate that depends on the state. The user: "this should stay flexible" [ruled 27]. How a rate
   that depends on the state, read at a coarse state, relates to the rates at the finer states
   that it summarises is a consistency requirement to be stated later [reading].
-- **Without exponentials.** The library computes exactly, over a general ordered field of
-  numbers such as the rational numbers, which has no exponential function. There the factors are supplied with the
-  metric and tied: if $a$ units of one model last as long as $b$ units of another, then
+- **Without exponentials.** The library computes exactly, over a general ordered field of numbers
+  such as the rational numbers, which has no exponential function. There the factors are supplied
+  with the metric and tied: if $a$ units of one model last as long as $b$ units of another, then
   $\gamma_1^a = \gamma_2^b$ [proposal].
 
 *Example.* Let Ann's rate be such that $\gamma_0 = 0.9$ per minute in $M_0$. In $M_1$, with
 ten-second units, the factor is $\gamma_1 = 0.9^{1/6} \approx 0.983$, so that
 $\gamma_1^6 = \gamma_0$.
 
-## 8. The power metrics of the paper
+## 8. What a world model does not contain, and why
+
+Section 3.9 listed what a world model leaves out. With the concepts of Sections 4 to 7 in
+place, here is why. The items share one idea, principle P5: a world model says what can happen,
+and holds nothing that belongs to a way of valuing outcomes, to a belief about how the players
+choose, or to the moment at which a metric is evaluated. The same world model can then serve
+many metrics and many beliefs.
+
+- **No discounting.** Whether a goal reached later counts less, and by how much, is the
+  metric's business; a candidate may also not discount at all. Discount weights, factors and
+  rates are not data of a world model [ruled 1, 2, 7, 27]. The world model holds durations, from
+  which a discounting metric computes its own weights (Section 7.5). The library as it stands
+  stores a weight for each discount rate in the model, because it has no exponential function
+  to compute one from a duration; that is to be undone in the batch.
+- **No behaviour at the model's own decision points.** How the players choose is the modeller's
+  belief or the open policy (Section 5), not part of the world [ruled 4, 7]. A coarse model
+  cannot avoid some assumed behaviour, however [ruled 18]:
+  - whatever agents do inside the steps that the model skips, and whatever agents do that the
+    model leaves to chance, is folded into its chance laws and its durations, or, where no
+    probabilities are believed, into the ambiguity agent's set of possibilities;
+  - an action of a coarse model stands for a course of action on a finer level, a rule for the
+    stretch of time that the coarse step covers, which may use what is learnt during the step;
+  - if what a human does inside a skipped stretch depends on the human's goal, that dependence
+    must appear as a choice of a coarse action. Otherwise the world model would differ from goal
+    to goal.
+- **No goals and no beliefs about who is human.** These are the modeller's beliefs, held beside
+  the world model (Sections 4 and 5).
+- **No present state.** A world model says how the world can evolve from any state, not which
+  state is the present one. The modeller's belief about the present state is a separate item of
+  its state (Section 7.3) [ruled 23].
+- **No numbers for blind spots.** They depend on the metric's parameters, so they are inputs of
+  an evaluation, held beside the metric (Sections 6.3 and 10.6) [ruled 16].
+- **No entry law.** The law of where a finer model is entered belongs to the link between the
+  two models (Section 6.2) [ruled 24].
+- **No yardstick for goals.** The constant $p_0$ belongs to the goal set (Section 4.3)
+  [answer 2].
+
+*Example.* In $M_0$ the probability $9/10$ that Ann gets through the open door summarises how
+Ann walks to the door and how fast the wind is: behaviour and physics inside the minute that
+$M_0$ skips. That is allowed by ruling 18. What $M_0$ may not contain is a probability for
+Ann's choice at the start of the minute: whether Ann heads for the garden is the modeller's
+belief (Section 5), and the robot's choice is open.
+
+## 9. The power metrics of the paper
 
 This section builds on Section 7. It gives the candidate metrics that the user wants examined
 first: equations (1) to (5) of the paper, with the paper's behaviour of the humans replaced by
-the believed behaviours of Section 5 *[ruled 22]*. They are stated for a simple class of
-models, the first domain.
+the believed behaviours of Section 5 [ruled 22]. They are stated for the first domain.
 
-### 8.1 The first domain
+### 9.1 The first domain, again
 
-A model of the *first domain* runs in synchronous rounds: in each round the robot and the humans
-choose at the same time, then chance moves, and the round ends; every round takes one time unit.
-Goals are sets of round states, and every goal has the volume 1 *[ruled 12]*. The population is
-constant: the same humans count at every state *[ruled 28]*. Play simply ends at the terminal
-states: the equations and the paper's axioms are stated first for models without exits *[ruled 12]*.
-The paper's own setting is a part of this domain: the believed behaviour is in addition
-uncorrelated, and the others ignore the aim (Section 5.4) *[ruled 22]*.
+Recall from Section 3.10: rounds in which the robot and the humans choose at the same time and
+then chance moves, one time unit per round, goals that are sets of round states with the volume
+1, the same humans at every state, and no exits [ruled 12, 28]. The paper's own setting is a
+part of this domain: in addition the believed behaviour is uncorrelated and the others ignore
+the aim (Section 5.4) [ruled 22; "uncorrelated" added by the specification].
 
-*Example.* $M_0$, with real time measured in minutes, is a model of the first domain once its
-states with no minute left are read as the end of play. The numbers below take the value 0 there.
-Section 9 returns to what is lost by this.
+*Example.* $M_0$, with real time measured in minutes and with the state-set goals of
+Section 4.1, is a model of the first domain once its round states with no minute left are read
+as the end of play. Nothing is counted beyond them: continuation values there are 0, so a
+capability is 1 at such a state if it lies in the target and 0 otherwise. Section 10 returns to
+what is lost by this. With the sequence goals of Section 4.3, $M_0$ lies outside the first
+domain, whose goals are sets of round states.
 
-### 8.2 Equation (1): the capability of a goal
+### 9.2 Equation (1): the capability of a goal
 
 *In words.* The capability $C_h^{g}(s)$ of the human $h$ for the goal $g$ at the state $s$ is
 the discounted probability that $g$ is reached, if $h$ pursues $g$ and everybody behaves as
-believed: it is 1 if $s$ already lies in $g$, 0 at a terminal state outside $g$, and otherwise
-the factor $\gamma_h$ times its expected value one round later:
+believed: it is 1 if $s$ lies in $g$, 0 at a terminal state outside $g$, and otherwise the
+factor $\gamma_h$ times its expected value one round later:
 
 $$
 C_h^{g}(s) = \mathbf{1}(s \in g)
@@ -827,19 +870,25 @@ C_h^{g}(s) = \mathbf{1}(s \in g)
 $$
 
 Here $\mathbf{1}$ is 1 if the condition holds and 0 otherwise, $S^{\top}$ is the set of terminal
-states, and $s'$ is the state after the next round, drawn with the robot following $\pi_r$ and
-the believed players following $\pi_H(g)$. The goal counts as reached at its first visit.
+states, and $s'$ is the round state after the next round, drawn with the robot following
+$\pi_r$, the believed players following $\pi_H(g)$, and chance.
+
+The value 1 in the target says that the goal counts as reached at the first round state in it,
+including the present state. In the first domain every round ends at a waypoint, so this agrees
+with the rule of Section 4.1 that goals count only at waypoints; Section 9.8 says what changes
+when a target can be entered in the middle of an event. Both are conventions of the candidate,
+not of the framework [ruled 30].
 
 *Example.* Take $\gamma_h = 0.9$ and Ann in the hall with the door open and two minutes left,
 pursuing the garden. Compare three policies of the robot.
 
 - It leaves the door as it is. Ann gets through with probability $9/10$; otherwise the door is
-  locked and stays locked: $C = 0.9 \cdot (0.9 \cdot 1 + 0.1 \cdot 0) = 0.81$.
-- It reopens the door whenever it is locked. After a slam Ann has a second chance, with the
-  value $0.9 \cdot 0.9 = 0.81$ one minute later: $C = 0.9 \cdot (0.9 + 0.1 \cdot 0.81) = 0.8829$.
-- It locks the door: $C = 0$.
+  shut and stays shut: $C = 0.9 \cdot (0.9 \cdot 1 + 0.1 \cdot 0) = 0.81$.
+- It opens the door whenever it is shut. After a slam Ann has a second chance, with the value
+  $0.9 \cdot 0.9 = 0.81$ one minute later: $C = 0.9 \cdot (0.9 + 0.1 \cdot 0.81) = 0.8829$.
+- It shuts the door: $C = 0$.
 
-### 8.3 Equation (2): individual power
+### 9.3 Equation (2): individual power
 
 *In words.* The individual power $I_h(s)$ of $h$ adds up the capabilities of all goals of $h$,
 each raised to the power $\zeta$, and takes the logarithm to base 2. With $\zeta > 1$ a goal
@@ -851,14 +900,18 @@ $$
 
 For goals with volumes $\mu(g)$ the sum becomes an integral over the goal set with the volumes,
 in which a goal contributes $\mu(g)^{1-\zeta} C_h^{g}(s)^{\zeta}$, that is $\mu(g)$ times
-$(C_h^{g}(s)/\mu(g))^{\zeta}$ *[proposal; the form is the specification's, for $\zeta > 0$]*.
+$(C_h^{g}(s)/\mu(g))^{\zeta}$ [answer 2; the paper's candidate's form]. The motive: if a goal
+of volume $\mu$ is merged from parts whose capabilities are in proportion to their volumes,
+the merged goal contributes exactly what the parts contribute together, so the result does not
+depend on how finely such goals are divided [checked]. With volume 1 for every goal this is the
+sum above.
 
 *Example.* With $\zeta = 2$ and Ann's three goals "kitchen", "hall" and "garden": Ann is in the
 hall, so $C = 1$ for the hall; the kitchen is reached in the first minute, $C = 0.9$. If the
 robot reopens the door, $I = \log_2 (1 + 0.81 + 0.8829^2) \approx 1.373$; if it leaves the door,
-$I \approx 1.302$; if it locks it, $I = \log_2 1.81 \approx 0.856$.
+$I \approx 1.302$; if it shuts it, $I = \log_2 1.81 \approx 0.856$.
 
-### 8.4 Equation (3): aggregate power at one state
+### 9.4 Equation (3): aggregate power at one state
 
 *In words.* The aggregate power $P(s)$ combines the individual powers of the humans whose power
 counts, so that the least powerful weigh most; the parameter $\xi > 0$ sets how strongly:
@@ -869,24 +922,24 @@ $$
 
 With one human, $P = \xi I$.
 
-### 8.5 Equation (4): long-term power
+### 9.5 Equation (4): long-term power
 
-*In words.* Along a path of future states $s_t, s_{t+1}, \dots$, each state contributes
-$2^{-\eta P}$, a measure of powerlessness, discounted by the robot's factor $\gamma_r$ per round.
-The sum is raised to the power $\rho$, averaged over the paths, and turned back by
-$-\log_2$:
+*In words.* Along a course of future states $s_t, s_{t+1}, \dots$, each state contributes
+$2^{-\eta P}$, a measure of powerlessness, discounted by the robot's factor $\gamma_r$ per
+round. The sum is raised to the power $\rho$, averaged over the possible courses, and turned
+back by $-\log_2$:
 
 $$
 L(s_t) = -\log_2 \mathbb{E} \left[
   \left( \sum_{u \ge t} \gamma_r^{u-t} 2^{-\eta P(s_u)} \right)^{\rho} \right] .
 $$
 
-The paths are drawn with the robot following $\pi_r$ and the believed players following
-$\pi^0_H$, the behaviour without a goal. The parameter $\eta$ expresses aversion to inequality of
-power over time, and $\rho$ aversion to uncertainty. The paper calls $-\log_2$ of the sum along
-one path the trajectory-specific power.
+The courses of states are drawn with the robot following $\pi_r$, the believed players
+following $\pi^0_H$, the behaviour without a goal, and chance. The parameter $\eta$ expresses
+aversion to inequality of power over time, and $\rho$ aversion to uncertainty. The paper calls
+$-\log_2$ of the sum along one course the *trajectory-specific power*.
 
-### 8.6 Equation (5): the robot's policy
+### 9.6 Equation (5): the robot's policy
 
 *In words.* The robot chooses each action $a$ with a probability that grows with the long-term
 power to be expected after it, measured by $Q_r(s, a) = -\log_2 \mathbb{E} [ 2^{-L(s')} ]$; the
@@ -896,23 +949,51 @@ $$
 \pi_r(s)(a) \propto \left( \mathbb{E} \left[ 2^{-L(s')} \right] \right)^{-\beta_r} ,
 $$
 
-where $s'$ is the next state after the robot's action $a$, with the believed players following
-$\pi^0_H$. This is a rule of decision, not a metric.
+where $s'$ is the state after the round in which the robot takes $a$, with the believed players
+following $\pi^0_H$. This is a rule of decision, not a metric, and like the metrics it is one
+candidate, to be constrained by axioms (P1).
 
-### 8.7 The parameters
+**The circle that is not one.** A metric takes $\pi_r$ as an argument (Section 7.2), and
+equation (4) uses it; yet (5) defines $\pi_r$ from $L$. There is no circle: (5) gives $\pi_r$ at
+a state $s$ from $L$ at the states that follow $s$, and those values depend on $\pi_r$ only at
+later states, of lower rank. So both are computed backwards along the rank. At a terminal state
+$L$ is known. At any other state, once $L$ is known at every state that can follow, (5) gives
+$\pi_r$ there, and (4) then gives $L$ there.
 
-The metrics have the parameters $\gamma_h$ and $\gamma_r$ (in general the two rates), $\zeta$,
-$\xi$, $\eta$ and $\rho$; the decision rule has $\beta_r$ and a rule for ties. None of them is
-a datum of a model *[ruled 2]*. The paper takes $\gamma_h, \gamma_r$ between 0 and 1,
-$\zeta > 1$ (and argues for $\zeta = 2$), and $\xi, \eta, \rho, \beta_r > 0$ *[plan]*.
+### 9.7 The parameters
 
-### 8.8 Beyond the first domain
+The metrics have the parameters $\gamma_h$ and $\gamma_r$ (in general two discount rates),
+$\zeta$, $\xi$, $\eta$ and $\rho$; the decision rule has $\beta_r$. None of them is a datum of a
+model [ruled 2, 27 for the rates; the exponents as in the plan]. The paper takes $\gamma_h$ and
+$\gamma_r$ strictly between 0 and 1, $\zeta > 1$ (and argues for $\zeta = 2$), and
+$\xi, \eta, \rho, \beta_r > 0$ [plan]. The paper also uses the limit of an infinite $\beta_r$,
+in which the robot takes an action of the largest $Q_r$; only there can several actions tie,
+and the decision rule then needs a *tie rule*, by default the uniform law on the best actions
+[plan].
 
-For general models the specification writes only (1) and (2) *[proposal]*: a weight for each
-move in place of the factor $\gamma_h$ for each round, sequence goals pursued aim by aim, numbers
-at blind spots in the form of Section 9.6, and the integral over the goal set with its volumes.
-The general forms of (3) to (5) are not written; in particular it is not decided how the sum of
-(4) reads the durations of the moves *[open]*.
+### 9.8 Beyond the first domain
+
+For general models the specification writes only (1) and (2) [proposal]. The capability takes
+the following form. Let $w(m)$ be the discount weight of the move $m = (x; e, y, a, x')$
+(Section 7.5), and let $\mathrm{hit}(m) = 1$ if $m$ ends an event and lands in the target, and 0
+otherwise. Write $B(x)$ for the *value below the target*: the value of the goal at $x$ if
+arriving at $x$ itself does not count. At a terminal state $B$ is the number given there; at any
+other state it is
+
+$$
+B(x) = \mathbb{E} \left[ w(m) \left( \mathrm{hit}(m) + (1 - \mathrm{hit}(m)) B(x') \right) \right] ,
+$$
+
+the expectation being over the next move, with the own movers following $\pi_r$, the believed
+players following $\pi_H$ for the aim, and chance. The capability is $C(x) = 1$ in the target
+and $C(x) = B(x)$ outside it. So a target state entered by a sub-move does not end the pursuit:
+what counts is $B$ there, the value of what follows. In the first domain every move into a round
+state ends an event, and this reduces to (1).
+
+Equation (2) becomes the integral over the goal set with its volumes, sequence goals are pursued
+aim by aim, and the numbers at blind spots take the form of Section 10.6. The general forms of
+(3) to (5) are not written; in particular it is not decided how the sum of (4) reads the
+durations of the moves [open].
 
 ## 9. The method: candidates and axioms
 
