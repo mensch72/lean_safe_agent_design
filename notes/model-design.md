@@ -5,7 +5,8 @@ code). Nothing in it is applied: no Lean file, no decision text of `plan.md` and
 `DECISIONS.md` is changed by this note. Version 2.3 replaces Version 2.2 (commit `0e0a208`),
 which replaced Version 2.1 (commit `4abc979`), Version 2 (commit `6410b3d`) and Version 1
 (commit `d7766eb`). It follows rulings 1 to 31 of `what-belongs-where.md`; Section 2.13, added
-later, records ruling 34 (7 December 2026). It takes up every
+later, records ruling 34 (7 December 2026), and Section 7.5, added with it, places the
+aspiration-based decision rules (ruling 35). It takes up every
 finding of the three independent checks of Version 1 (Section 12), of the two independent
 checks of Version 2 (Section 13), of the check of Version 2.1 (Section 14) and of the check of
 Version 2.2 (Section 15). What it does not resolve is listed in Section 11.2. The changes of
@@ -2351,6 +2352,99 @@ def EventGameForm.WithinInfo [Zero K] (G : EventGameForm S X K) (i : S.M) (b : F
   which is the part of the profile π at the ambiguity agent (Section 3.4; today it rides in
   the profile without being named).
 
+### 7.5 Decision rules with memory: aspiration-based rules (ruling 35)
+
+Plan Section 2.2 names two test cases for the extensibility of the framework: active inference
+and aspiration-based decision rules (Dima et al. 2025). Neither is a strand, and Versions 1 to 2.3
+of this note left both out; ruling 35 asks that they be placed. This section says how the
+aspiration-based rules fit the design of this note. It adds no type and no snippet. What the plan
+already sets is marked so; the rest is proposed or open.
+
+Active inference enters first as a model of how humans behave (plan Section 5.11, test case 1):
+a way of filling the record's behaviour given a goal (Section 6.1), with a softmax over expected
+free energy computed in the human's own model. That needs models inside mental states (the plan's
+extension point A), which this note does not design (Section 0: "how they are stored there is the
+work of Stages 5 and 6"). It is not treated further here.
+
+**The rule** (set in the plan, Sections 4.4 and 5.11). A robot has d *evaluation metrics*, linear
+metrics with values in K^d: V = c + KV with a vector-valued term c. An *aspiration* is a non-empty
+convex set A ⊆ K^d (over ℝ when A is not a polytope). The rule chooses a policy whose vector of
+expected totals, at the state where A is given, lies in A; it does not maximise. The guarantee is
+ex ante, at that state, and as an existence statement it needs neither memory nor propagation.
+The propagation rule of Dima et al. carries the aspiration forward as the robot's memory and draws
+the action and the next aspiration jointly (question C26).
+
+**Where it fits.**
+
+1. *A decision rule of one robot* (ruling 10). The rule is one possible decision procedure of a
+   robot, beside rule (5) (Section 6.6). Its output is the robot's own policy π_r, the open
+   argument of the robot's metrics (Section 0). Axioms on decision rules apply to it as to (5)
+   (ruling 32, P1).
+2. *Evaluation metrics are metrics* (rulings 1 and 27). They read the world model as every metric
+   does, and their discounting is their own. The linear core with values in a module
+   (`linValue`, Section 2.6) gives them, with V = K^d and one weight w(m) per move for all
+   coordinates. Ruling 27 allows rates that differ by human, so evaluation metrics may have
+   different rates per coordinate, for example the robot's rate in one and a human's in another.
+   Then the weights become diagonal matrices: the feasibility sets stay convex, but the paper's
+   propagation step, which shifts and shrinks the aspiration, breaks. This is new theory (set in
+   the plan, Section 5.11; the link to ruling 27 is this note's).
+3. *Where the current aspiration lives* (proposal). Like the belief about the present state
+   (ruling 23), the current aspiration is an item of the robot's state, held beside its models;
+   it is no component of the states of the robot's own models, since a world model holds nothing
+   of a decision procedure (ruling 32, P5, proposed). Given the current aspiration, the rule's
+   output is a policy that may read the history since the aspiration was given. In a finite model
+   with a rank such a policy is a state policy of the model unfolded into histories, the generic
+   perfect-recall memory of the plan's default for question C26 (option (c)); the unfolding holds
+   no datum of the rule. An instruction that gives a new aspiration (question C29) is a move of
+   the instructing player, and the history records it. In the analyst's model, where the robot is
+   part of reality, the aspiration is an attribute of the robot's state, stored as a label with a
+   meaning map (plan decision L6), as the robot's models are (Section 0).
+4. *Power under the robot's own aspiration-based policy* (set in the plan, Section 5.6). If the
+   policy under which a metric evaluates power reads the aspiration, the per-step term
+   2^(−η P(x_u)) depends on the robot's memory and is not linear in its randomisation, so convexity
+   and the guarantee are not automatic. If the policy model does not read the aspiration
+   (passive or adversarial; plan decision 13), then with ρ = 1 the constraint LP ≥ ℓ is the
+   one-sided aspiration E Σ_u γ_r^(u−t) 2^(−η P(x_u)) ≤ 2^(−ℓ), which holds at the state where it
+   is given (question C27 asks whether a bound at every reachable state is wanted instead; question
+   B1 concerns the normalisation of ℓ). That form is the first domain's; outside it the form of (4)
+   in Section 6.6 replaces it, and in continuous models the integral over real time (plan
+   decision 2; Section 2.13).
+5. *Not knowing the present state* (ruling 23; open). The guarantee is at a state. The plan's
+   theorems assume that the robot's information determines the state (question D11); without that
+   the state-wise feasibility sets only bound from outside what is feasible. At a belief b the
+   value of a fixed policy is, for linear metrics, the mean of its values over b (Section 7.3), so
+   it lies in a convex A if its values at all states of the support do. Which vectors are
+   feasible at b for policies that read only the robot's information is, however, not the mixture
+   of the state-wise sets, and is not worked out.
+6. *Ambiguity* (ruling 24). Propagation works with expectations under one model; a version robust
+   against the ambiguity agent is new theory (set in the plan, Section 5.11). Each decision rule
+   states its own treatment of ambiguity; this one has none yet.
+7. *Blind spots* (rulings 16, 30 and 31 (a); proposal). Where (5) needs numbers at an exit or a
+   skipped step, the aspiration rule needs sets: the vectors attainable beyond the boundary, its
+   own quantities there, as ruling 31 (a) says of metrics. For the guarantee they must be inner
+   approximations (every vector in them is attained by some continuation); propagation needs more,
+   a self-supporting family (plan Section 5.11). They come from a finer model or an estimate and
+   are held beside the rule, as numbers at blind spots are (ruling 16).
+8. *Several models* (rulings 10, 11 and 13; proposal, not worked out). An aspiration handed from a
+   coarse model to a finer one is sound if the coarse model's inner set lies in the fine model's
+   feasibility set (plan Section 5.11, "aspirations handed down"); in this note's terms it is a
+   condition on a link (Section 9).
+9. *Continuous models* (ruling 34; open). The plan's results rest on finite models: the
+   feasibility set is the convex hull of the values of finitely many pure Markov policies (Lemma 1
+   of Dima et al., task 9.2). The measurable layer would need new theory, for example measurable
+   selection of policies. The rule is specified for the finite layer only.
+
+**Status.** Set in the plan: the rule and its guarantee, vector-valued metrics, the module of
+decision rules, the cautions of plan Sections 5.6 and 5.11, and questions B1, C26, C27, C29 and
+D11. Proposed: items 3, 7 and 8, and the link of item 2 to ruling 27. Open: item 5, the robust
+version of item 6, and item 9. Ruling 35 asks only that the rules be placed; it decides none of
+this. Nothing here is compiled or proved.
+
+**What changes in the plan.** Nothing is overtaken. Plan Section 5.11 (test case 2, item
+*Memory*) makes the aspiration a component of the AI player's memory and, in the first
+formalisation, a function of its history; item 3 agrees and adds that the robot's own models do
+not hold it. Task 2.16, the trial of the rule, is unchanged.
+
 ## 8. The abstract objects, the first domain, the operations, the paper, two axioms
 
 ### 8.1 The abstract objects
@@ -3788,3 +3882,6 @@ decision asked, or leaves it open; the reason is given. No decision is departed 
   marked as readings.
 - On 7 December 2026 Section 2.13 was added, which records ruling 34 on the laws of motion of
   continuous models, with one row of Section 10.2. It has not been checked independently.
+- On 7 December 2026 Section 7.5 was added (ruling 35): how the aspiration-based decision rules
+  of plan test case 2 fit this note, and why active inference needs nothing here yet. It has not
+  been checked independently.

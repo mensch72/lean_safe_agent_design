@@ -22,6 +22,8 @@ Here an AI system is called a *robot*, whatever its body, and a person a *human*
 4. **Assistance games**: a robot helps a human whose preferences it does not know and learns them from behaviour (Hadfield-Menell et al. 2016; Laidlaw et al. 2025).
 5. **Updating models and beliefs**: how a description of the world is refined or made coarser, and how beliefs within one description are updated.
 
+The framework must also take theories added later without a change of its core. The plan names two test cases: *active inference*, in which agents act so as to minimise an "expected free energy" (Da Costa et al. 2020; Friston et al. 2021), first as a model of how humans behave; and *aspiration-based* rules for choosing actions, under which a robot maximises nothing but acts so that the expected totals of several quantities lie in a set it was given (Dima et al. 2025).
+
 ### 1.3 Why models come first
 
 Every metric is computed on a model of the world, and the model decides what the metric can see. If time advances in fixed rounds, no metric can tell an early arrival within a round from a late one; if goals can only be places, "first the hall, then the garden" cannot be stated; and an assumption about values hidden in a model is inherited, unseen, by every metric computed on it. So the project first settles these representations. The design is stated in full in a technical document, *the specification*, now in its Version 2.3; this document is its self-contained introduction and sketches the proofs given there. It does not choose a metric: the paper's metrics are examined as one candidate.
@@ -34,7 +36,7 @@ Section 2 states the paper's metrics on an example and Section 3 design principl
 
 Each section of the body ends with a paragraph **Status**, which marks only what its section states, in the following words. A statement is *decided* if the project lead decided it, separately or as one of the decisions recorded in the plan; *set in the plan* if it is part of the plan without such a decision (a default, a principle or a task of the plan), approved with the plan as a whole; *proposed* if the specification or this document proposes it for the project lead to decide; an *interpretation awaiting confirmation* if it reads the project lead's words in a way not yet confirmed; and *open* if nothing is settled. A result is *proved on paper* (the proof is written out in the specification); *derived once* (worked out once by hand, without an independent second derivation); *checked by computation* (tested by a program, with exact arithmetic, on many generated cases); or *computed for this document* (numbers of an example, recomputed exactly by a script). Examples, restatements of the paper and descriptions of the project decide nothing and carry no status word.
 
-**Status.** Set in the plan: the five strands.
+**Status.** Set in the plan: the five strands and the two test cases.
 
 ## 2. The paper's metrics on an example
 
@@ -222,6 +224,8 @@ The subscript $H$ follows the paper and is a label, not the set $\mathcal{H}(x)$
 
 **Ambiguity.** Where a model holds only a set of possibilities, the ambiguity agent's actions, a metric needs a rule: the worst case, the best case, both as a bracket, or another. Each metric and each decision rule states its own.
 
+**Aspiration-based rules.** The aspiration-based rules of Section 1.2 are decision rules that read several metrics at once, as a vector of expected totals, and guarantee that this vector lies in the given set at the state where the set is given. Their metrics are metrics in the sense of this section, with their own discounting. At blind spots they need sets of attainable vectors instead of numbers. The rule's memory, the aspiration it currently pursues, is held by the robot beside its models, like its belief about the present state. Which vectors are attainable when the robot does not know the present state, and in continuous models, is not yet worked out.
+
 **Definition 7.2 (discount rate, discount factor of a move).** Where a candidate metric counts a goal reached later as worth less, the discounting lives in the metric, never in a world model. Such a metric has a *discount rate* $\omega \ge 0$ per unit of real time. A move $m$ whose duration is the random time $D$ gets the *discount factor*
 
 $$
@@ -230,7 +234,7 @@ $$
 
 and a move of one time unit $u$ has the factor $\gamma = \exp(-\omega u)$. The paper's candidate has one rate for the robot and one for all humans, whose factors for one round are $\gamma_r$ and $\gamma_h$; other candidates may give each human, or each state, its own rate. The library computes over a general ordered field, which need not have an exponential function. So a metric is given its rate $\omega$ and, for each model, the factor $\gamma$ of the model's time unit, and the factors are tied: if $j$ units of one model last as long as $j'$ units of another, their factors $\gamma$ and $\gamma'$ satisfy $\gamma^{j} = \gamma'^{j'}$. The factor of a move then follows from its duration law without an exponential: $\gamma^{j}$ for $j$ time units, $\lambda / (\lambda + \omega)$ for the waiting time of a clock with rate $\lambda$, that times $(1 - \sigma \gamma^{j}) / (1 - \sigma)$ for a clock conditioned to ring within $j$ units, where the law gives the probability $\sigma$ that, unconditioned, it would not, the mean for a mixture and the product for a sum. *Example:* a factor of $0.9$ per minute in $M_0$ corresponds, in a model with units of half a minute, to $0.9^{1/2} \approx 0.9487$.
 
-**Status.** Proposed: the list of arguments, the discount factor for a random duration and the tie between factors. Interpretations awaiting confirmation: the mean over $b$ for linear metrics, $L(b)$, the two named properties of a belief, and that each metric and decision rule states its own rule for ambiguity. Open: how a rate that depends on the state relates across models. Decided: the rest.
+**Status.** Proposed: the list of arguments, the discount factor for a random duration and the tie between factors. Set in the plan: the aspiration-based rules and their guarantee. Proposed: their sets at blind spots and where their memory is held. Interpretations awaiting confirmation: the mean over $b$ for linear metrics, $L(b)$, the two named properties of a belief, and that each metric and decision rule states its own rule for ambiguity. Open: how a rate that depends on the state relates across models; aspiration-based rules when the present state is unknown and in continuous models. Decided: the rest.
 
 ## 8. The paper's candidate within the framework
 
@@ -406,7 +410,10 @@ The project lead reviews the specification with this document and answers the qu
 
 ## References
 
+- Da Costa, L., Parr, T., Sajid, N., Veselic, S., Neacsu, V. and Friston, K. (2020) 'Active inference on discrete state-spaces: a synthesis', *Journal of Mathematical Psychology*, 99, 102447. <https://doi.org/10.1016/j.jmp.2020.102447>
 - de Moura, L. and Ullrich, S. (2021) 'The Lean 4 theorem prover and programming language', in Platzer, A. and Sutcliffe, G. (eds) *Automated Deduction – CADE 28*. Lecture Notes in Computer Science, 12699. Cham: Springer, pp. 625–635. <https://doi.org/10.1007/978-3-030-79876-5_37>
+- Dima, S., Fischer, S., Heitzig, J. and Oliver, J. (2025) 'Non-maximizing policies that fulfill multi-criterion aspirations in expectation', in Freeman, R. and Mattei, N. (eds) *Algorithmic Decision Theory. ADT 2024*. Lecture Notes in Computer Science, 15248. Cham: Springer. arXiv:2408.04385. <https://doi.org/10.48550/arXiv.2408.04385>
+- Friston, K., Da Costa, L., Hafner, D., Hesp, C. and Parr, T. (2021) 'Sophisticated inference', *Neural Computation*, 33(3), pp. 713–763. <https://doi.org/10.1162/neco_a_01351>
 - Hadfield-Menell, D., Dragan, A., Abbeel, P. and Russell, S. (2016) 'Cooperative inverse reinforcement learning', *Advances in Neural Information Processing Systems 29*. arXiv:1606.03137. <https://doi.org/10.48550/arXiv.1606.03137>
 - Heitzig, J. (2026a) 'Steerability of a robot fleet by one overseer: mirrored axioms and their relation to human power', working note. <https://mensch72.github.io/posts/2026-11-fleet-steerability/>
 - Heitzig, J. (2026) *responsibility_theory* [Lean 4 library]. Not public at present.
@@ -488,10 +495,12 @@ Every symbol has one meaning in the whole document. The paper writes $s$ for a s
 
 The section in brackets is where the term is explained.
 
+- **active inference**: a theory in which agents act so as to minimise an expected free energy; a test case of the plan (1).
 - **aggregate power** $P$: equation (3), individual powers combined so that the least powerful count most (2).
 - **aim** $\alpha_h$: the current target of a goal: the target of a state-set goal, or the next cell of a sequence goal (5).
 - **ambiguity agent**: the mover that stands for what a model leaves open without probabilities (4).
 - **analyst**: whoever studies robots and humans from outside; its finest model is treated as reality (3, 9).
+- **aspiration-based rule**: a decision rule that makes the expected totals of several metrics lie in a given set instead of maximising; a test case of the plan (1, 7).
 - **assistance game**: a robot helps a human whose preferences it does not know (1).
 - **axiom; candidate**: a property that a candidate may or may not have; a proposed metric or decision rule, or a package of them (3).
 - **belief about the present state** $b$: a robot's law on the states of one of its models (7).
@@ -606,6 +615,7 @@ The project lead's decisions are recorded as numbered rulings and as answers to 
 | Ruling 32 | 6 Dec 2026 | The principles of the project: four decided, six proposed | 3 |
 | Ruling 33 | 6 Dec 2026 | The abstract and the introduction say what this document is about and does, naming all strands; results are stated only where they are developed | 1 |
 | Ruling 34 | 7 Dec 2026 | Continuous models enter only through two laws, the next event and the time spent before it; ordinary differential equations with events are the one kind built; stochastic differential equations are posited without construction; partial differential equations by discretising space | 4, 12 |
+| Ruling 35 | 7 Dec 2026 | Active inference and aspiration-based rules, the plan's two test cases, are placed in this document and the specification | 1, 7 |
 | Answer 1 | 4 Dec 2026 | The volumes of a human's goals are given with the goal set | 5 |
 | Answer 2 | 4 Dec 2026 | The weight on states belongs to the world model, the yardstick to the goal set; the volume of a list of cells; a goal's contribution to (2); capability at most volume | 4, 5, 8 |
 | Answer 3 | 4 Dec 2026 | Joint behaviour may be correlated, except in the analyst's finest model | 6 |
@@ -617,8 +627,8 @@ The project lead's decisions are recorded as numbered rulings and as answers to 
 
 ## Appendix D. For readers with the repository
 
-- **The specification** is `notes/model-design.md`, Version 2.3 with its later corrections, Sections 0 to 15. Its Sections 1 and 2 hold Section 4 of this document (world models and time; its Section 2.13 the continuous models); its Section 3 the joint behaviour and the trace (Section 6 here); its Section 4 the weight on states; its Section 5 the goals (Section 5 here); its Section 6 the record, the named properties and the candidate metrics (Sections 6 and 8 here); its Section 7 the arguments of an evaluation, the numbers at blind spots, the belief and ambiguity (Sections 7 and 10.5 here); its Section 8.7 the axioms and the theorem (Section 10 here); its Section 8.8 the table of places where it fixes how a metric behaves; its Section 9 several models (Section 9 here); its Section 11 what is open.
-- **Rulings and answers** are in `notes/what-belongs-where.md`, Section 1 (rulings 1 to 34) and Section 7 (answers 1 to 4); Section 9 there lists corrections.
+- **The specification** is `notes/model-design.md`, Version 2.3 with its later corrections, Sections 0 to 15. Its Sections 1 and 2 hold Section 4 of this document (world models and time; its Section 2.13 the continuous models); its Section 7.5 the aspiration-based rules; its Section 3 the joint behaviour and the trace (Section 6 here); its Section 4 the weight on states; its Section 5 the goals (Section 5 here); its Section 6 the record, the named properties and the candidate metrics (Sections 6 and 8 here); its Section 7 the arguments of an evaluation, the numbers at blind spots, the belief and ambiguity (Sections 7 and 10.5 here); its Section 8.7 the axioms and the theorem (Section 10 here); its Section 8.8 the table of places where it fixes how a metric behaves; its Section 9 several models (Section 9 here); its Section 11 what is open.
+- **Rulings and answers** are in `notes/what-belongs-where.md`, Section 1 (rulings 1 to 35) and Section 7 (answers 1 to 4); Section 9 there lists corrections.
 - **Several models** are worked out in `notes/model-families.md`.
 - **The plan** is `plan.md`. Its Section 2.1 names the five strands and its Section 5.1 holds the plan's own design principles; its decision 16 defines the first domain, and its decision 2 sets $\rho = 1$ for long-term power added up over real time (the plan says "in continuous time"); tasks 2.1 (e) and 3.8 (c) of its workplan formalise the paper's axioms as printed; the project lead's statement that $\rho = 1$ is the default is recorded in its Section 5.4.
 - **Lean and scripts.** The specification's definitions are written in Lean in scratch files outside the repository, which type-check against the built library without unfinished proofs. These files, and the scripts that recompute the numbers of the specification and of this document, are kept with the project's private review material and are not public. The library itself is unchanged.

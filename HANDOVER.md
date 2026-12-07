@@ -440,3 +440,13 @@ enter by spatial discretisation. `notes/model-design.md` Section 2.13 records th
 proposed form of the properties, what is open, and the plan passages the batch changes (one row
 in Section 10.2); it has not been checked independently. The introduction has a paragraph on
 continuous models at the end of its Section 4.
+
+**Addition of 7 December 2026, later: aspiration-based rules placed (ruling 35).** The user
+noticed that the aspiration-based rules (plan test case 2) were missing from the specification
+and the introduction. `notes/model-design.md` Section 7.5 now says how they fit: a decision rule
+of one robot; evaluation metrics as metrics with their own discounting; the current aspiration
+held beside the robot's models, the rule's policy a state policy of the model unfolded into
+histories (proposal); sets at blind spots (proposal); open for unknown present state, ambiguity
+and continuous models. Active inference is noted as a way of filling the record's behaviour given
+a goal. The introduction names both test cases in Section 1.2 and has a paragraph in Section 7.
+Not checked independently.

@@ -18,12 +18,12 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 34 of Section 1 (4 to 7 December 2026) hold
+reviews it before anything is applied. Rulings 12 to 35 of Section 1 (4 to 7 December 2026) hold
 the user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
-live, how a robot models other robots, what behaviour a coarse world model contains, and the
-laws of motion of continuous models. The
+live, how a robot models other robots, what behaviour a coarse world model contains, the
+laws of motion of continuous models, and where aspiration-based rules stand. The
 three independent checks of the specification have reported (mathematics, conformance, Lean); it
 is not sound yet and is being revised (Version 2) before anything is applied.
 
@@ -546,6 +546,17 @@ Added after the review:
     recorded in `model-design.md` Section 2.13, with what it changes in the plan (Section 2.4,
     the entry for κ in Section 5.1, tasks 7.1, 7.3 and 7.6); the batch makes those changes. The
     occupation kernel there holds no rate (ruling 1); a metric applies its own.
+
+35. **Aspiration-based rules and active inference are placed** (7 December 2026). The user asked
+    what had happened to "the aspiration stuff", whether it is still in the plan and whether it
+    is in the summary. The main session's answer: it stands unchanged in the plan (Section 2.2,
+    test case 2 of Section 5.11, the caution of Section 5.6, task 2.16, Stage 9, questions C26,
+    C27, C29), no ruling touched it, and neither the specification nor its introduction mentions
+    it or active inference. It proposed a section of the specification on decision rules with
+    memory and a sentence or two in the introduction. The user: "yes, add both". Recorded in
+    `model-design.md` Section 7.5 and in Sections 1.2 and 7 of `model-design-summary.md`. The
+    ruling asks for the placement only; the content of Section 7.5 is set in the plan or proposed
+    there.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
