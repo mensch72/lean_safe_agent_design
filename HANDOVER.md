@@ -428,3 +428,15 @@ header (the changes of Version 2.3 were checked; later edits were not). The main
 results. Unlike the other notes, it has one line per paragraph and list item (no wrapping at 100
 characters), since some Markdown viewers show every newline as a line break, and display maths
 between `$$` lines, as in its earlier versions. The batch is not started (ruling 14).
+
+**Addition of 7 December 2026: continuous laws of motion (ruling 34).** The user asked which
+kinds of dynamical laws continuous models should allow. Decided: the core reads continuous
+dynamics only through the pre-event kernel κ and an occupation kernel without a rate, on standard
+Borel spaces, under named properties; piecewise-deterministic Markov processes (ordinary
+differential equations between events, with intensities, guards and jumps) are the only class
+built for now; stochastic differential equations are admitted as assumed kernels without a
+construction (the pinned Mathlib has no stochastic integral); partial differential equations
+enter by spatial discretisation. `notes/model-design.md` Section 2.13 records the design, with the
+proposed form of the properties, what is open, and the plan passages the batch changes (one row
+in Section 10.2); it has not been checked independently. The introduction has a paragraph on
+continuous models at the end of its Section 4.

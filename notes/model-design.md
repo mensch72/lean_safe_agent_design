@@ -4,7 +4,8 @@ Status: a specification for the user's review (plan Section 8.7, rule 35: specif
 code). Nothing in it is applied: no Lean file, no decision text of `plan.md` and no entry of
 `DECISIONS.md` is changed by this note. Version 2.3 replaces Version 2.2 (commit `0e0a208`),
 which replaced Version 2.1 (commit `4abc979`), Version 2 (commit `6410b3d`) and Version 1
-(commit `d7766eb`). It follows rulings 1 to 31 of `what-belongs-where.md`. It takes up every
+(commit `d7766eb`). It follows rulings 1 to 31 of `what-belongs-where.md`; Section 2.13, added
+later, records ruling 34 (7 December 2026). It takes up every
 finding of the three independent checks of Version 1 (Section 12), of the two independent
 checks of Version 2 (Section 13), of the check of Version 2.1 (Section 14) and of the check of
 Version 2.2 (Section 15). What it does not resolve is listed in Section 11.2. The changes of
@@ -760,6 +761,171 @@ filled in `Trial/Power/Sync.lean` and read in `Trial/Power/Operations.lean`; of 
 declarations of `Core/Fin.lean`, 24 have no parameter `Rate`; the table of Version 1 named 32
 declarations with a rate, not 27, and five of them change in substance (`EventGameForm`, `WF`,
 `InstantSubmoves`, `mapK`, `wf_mapK_iff`).
+
+### 2.13 Continuous models: the laws of motion (ruling 34)
+
+Sections 2.1 to 2.12 concern the finite layer, in which only finitely many things can happen
+next. In a *continuous model* the states form a continuum, for example positions and speeds, and
+change between events. Such models belong to the measurable layer of plan Stage 7. Ruling 34
+decides what the core reads of their laws of motion, which class of laws is built, and how the
+other kinds enter. This section records the design. Nothing of it is in Lean yet, so it has no
+snippets; what ruling 34 does not settle is marked as a proposal or as open.
+
+**Between events nobody chooses.** A player chooses only at an event and holds its action until
+the next one (plan Stage 7, pitfalls: control that acts continuously between events makes counts
+degenerate). A held action may be a feedback law z ↦ a(z), a rule fixed at the event and read
+continuously after it. The held actions are components of the state, so the evolution between
+two events is fixed by the state at the first, up to chance.
+
+**What the core reads (ruling 34 (1)).** The space X of states is standard Borel. The core reads
+the laws of motion through two kernels and nothing else:
+
+- the *pre-event kernel* κ(x; dτ, de, dy), a law on [0, ∞) × E × X: the joint law of the waiting
+  time τ until the next event, the event's type e and the pre-event state y, the state just
+  before the event. In the measurable layer it takes the place of the law of the next draw
+  together with the law of the duration. The duration of a move (x; e, y, a, x′) is τ, and its
+  law given the move is its law given (x, e, y): the action and the landing state come after
+  the wait and depend on it only through y. So ruling 20 holds, the law is attached to the move;
+  it is only no longer in the finite family of Section 2.3.
+- the *occupation kernel* O(x; ds, dz), a measure on [0, ∞) × X with
+  O(x; A × B) = E_x ∫_0^τ 1(s ∈ A) 1(X_s ∈ B) ds: the expected time that the state spends in B,
+  at times in A after x, before the next event. It holds no rate. A metric with the rate ω reads
+  O_ω(x; dz) = ∫ e^(−ωs) O(x; ds, dz). Only quantities that accumulate between events need it.
+  One is long-term power added up over real time, ∫ e^(−ω_r t) 2^(−η P(x_t)) dt (plan decision 2,
+  task 7.5), which reads the states passed between events.
+
+Standard Borel spaces are asked because conditional laws are needed: the law of the wait given
+the draw, above, and beliefs updated on observations (Section 7.3). Mathlib constructs them
+(`ProbabilityTheory.Kernel.condKernel`, folder `Probability/Kernel/Disintegration/`) when the
+conditioned component lies in a standard Borel space (`StandardBorelSpace`). A finite set of
+modes times an open subset of ℝⁿ is standard Borel.
+
+The plan already says that continuous time "enters only through κ" (plan 1062). It also names
+occupation kernels, but stored with the model for each discount rate (plan 938–940), which
+ruling 1 removed (Section 2.12). Here the occupation kernel is derived from the laws of motion,
+or posited with them, and has no rate.
+
+**Named properties** (asked by the statements that need them, as in Section 3.5; ruling 34 (1)
+decides that there are such properties, and their form below is proposed):
+
+1. *Measurability*: κ and O are measurable kernels (Mathlib's `ProbabilityTheory.Kernel`).
+2. *Agreement of the two*: O(x; ds × X) = κ(x; (s, ∞) × E × X) ds. The time spent before the
+   event, at times near s, is the probability that no event has come by s.
+3. *Time consistency*: let M_s(x; dz) be the law of the state at time s on the event that no
+   event has come before s (a sub-probability), so that O(x; ds, dz) = M_s(x; dz) ds. Then
+   M_(s+t) = M_s M_t, and κ(x; (s + A) × B) = ∫ M_s(x; dz) κ(z; A × B) for measurable
+   A ⊆ [0, ∞) and B ⊆ E × X. Cutting a wait at time s and continuing from the state reached then
+   gives the same law. Refinement and splicing need this when a cut falls inside a wait
+   (Sections 7.2 and 8.7).
+4. *No accumulation of events*: almost surely there are only finitely many events in every
+   bounded time.
+
+M_s is the density of O in s, so O determines it for almost every s. Whether the core takes the
+family M_s as a third kernel, or states time consistency for almost every s, is open (Stage 7).
+
+**Termination.** In the measurable layer, too, every play ends after a bounded number of moves
+(plan task 7.1). A continuous model in which the number of events in a bounded time has no bound
+is cut after n events: the state counts events, and play ends at the n-th. Task 7.4 bounds the
+error of such a cut for bounded metrics, under a terminal hazard or a time horizon. With either,
+property 4 makes the probability of more than n events before the end, and so the error, tend
+to 0 as n grows.
+
+**Targets entered between events (proposal).** As in the finite layer, an event ends at a
+waypoint and goals count at waypoints. A target that the state enters and leaves between two
+events is therefore not reached. A modeller for whom entering a region should count gives the
+model a guard on that region (below), so that the entry is an event. This ties the events of a
+model to the targets of the modeller's goal sets, which are not part of the model (Section 1.2).
+Whether that is acceptable, or a third kernel for the first entry into each target is needed
+instead, is open.
+
+**The class that is built (ruling 34 (2)).** Piecewise-deterministic Markov processes (Davis
+1984, as cited in the plan), with players:
+
+- states x = (q, z), with q in a finite set Q of modes, which holds the held actions and every
+  discrete component, and z in an open set U ⊆ ℝⁿ;
+- for each mode a vector field f_q : U → ℝⁿ, locally Lipschitz; with a held feedback law the
+  field is z ↦ f(q, z, a(z)), and this composite must be locally Lipschitz; the flow φ_(q,t)(z)
+  solves z′ = f_q(z) (Picard–Lindelöf) up to the exit from U;
+- event intensities λ_(q,e) : U → [0, ∞), continuous, with Σ_e λ_(q,e) ≤ Λ;
+- guards, closed sets: when the flow reaches the guard of a type e, an event of type e is forced;
+  leaving U is a forced event too; ties between guards are broken by a fixed order (plan
+  Stage 7, pitfalls);
+- at an event, its mover chooses from its menu and a landing kernel gives (q′, z′), as in the
+  finite layer;
+- the data make the wait finite almost surely, for example through a clock component of z with a
+  guard at the horizon.
+
+From x = (q, z), let t* be the first time at which the flow reaches a guard or leaves U, and
+H(t) = Σ_e ∫_0^t λ_(q,e)(φ_(q,s) z) ds. Then P(τ > t) = e^(−H(t)) for t < t*, and τ ≤ t*; given
+τ = t < t*, the type is e with probability λ_(q,e)(φ_(q,t) z) / Σ_e′ λ_(q,e′)(φ_(q,t) z), and at
+τ = t* it is the forced type; y = (q, φ_(q,τ) z); and M_s(x; ·) = e^(−H(s)) δ_((q, φ_(q,s) z))
+for s ≤ t*, and 0 after t*.
+
+The statement to be proved (task 7.3; proposed): these data give κ and O with properties 1 to 3,
+and property 4 holds if, in addition, no forced event comes within a fixed time δ > 0 after any
+event (then at most T/δ + 1 forced events fall in a time T, and the others are dominated by a
+Poisson process of rate Λ). With f = 0 and no guards the class gives continuous-time Markov
+chains, whose waits are the clocks of Section 2.3; task 7.2 relates the finite layer to the
+measurable one.
+
+The pinned Mathlib has existence of solutions (`Analysis/ODE/PicardLindelof.lean` and
+`Analysis/ODE/ExistUnique.lean`), their uniqueness (`ODE_solution_unique_of_mem_Icc_right` and
+its variants there), Grönwall's bound (`Analysis/ODE/Gronwall.lean`), abstract flows
+(`Dynamics/Flow.lean`), and kernels with disintegration and the Ionescu-Tulcea theorem
+(`Probability/Kernel/`). To be built: the flow up to the exit from U with its measurability in
+(t, z), the survival function, measurable first times of reaching closed guards, and the two
+kernels.
+
+**Stochastic differential equations (ruling 34 (3)).** The pinned Mathlib has Brownian motion
+(`Probability/BrownianMotion/`) and the Kolmogorov–Chentsov condition
+(`Probability/Process/Kolmogorov.lean`), but no stochastic integral, so a solution of
+dZ = b(Z) dt + Σ(Z) dW cannot be constructed. A model whose state moves by diffusion between
+events is admitted as an *assumed kernel*: it posits κ and O with properties 1 to 4, without
+constructing them. Every statement proved from the properties holds for it. That the posited
+kernels are those of the equation is the modeller's assumption, which no proof checks. A
+constructor follows only when the libraries support it (plan task 7.6). This changes plan
+Section 2.4, which admits diffusions "only at the very end": they are admitted at Stage 7 as
+assumed kernels, and only their construction waits.
+
+**Other laws of motion.** No class of its own is built for any other kind (ruling 34 (2)).
+
+- Partial differential equations, stochastic or not (fields such as a temperature or the
+  density of a crowd), enter by spatial discretisation (the method of lines), which gives a
+  model of finite dimension: in the class above, or as an assumed kernel if it is stochastic.
+  Such a model may be a modeller's finest model, and so the analyst's finest model, which is
+  treated as reality (ruling 25). This is ruling 34 (4). The interface would admit a state of
+  infinite dimension in principle, since a separable Banach space is standard Borel; none is
+  built or planned.
+- Differential-algebraic equations of index 1 (z′ = f(z, w), 0 = g(z, w), with ∂g/∂w
+  invertible): the modeller solves the constraint, w = h(z), and gives the ordinary equation
+  z′ = f(z, h(z)). Proposed.
+- Equations of higher index, and stochastic differential-algebraic equations: not provided; they
+  enter after reduction by the modeller or as assumed kernels. Proposed.
+- Delay equations: approximated by a chain of k intermediate stages, which adds k components to
+  the state, or entered as assumed kernels. Proposed.
+- Right-hand sides that jump with the state (switching, dry friction): switches between modes at
+  guards, that is events. Sliding along a switching surface (Filippov solutions) is excluded.
+  Proposed.
+
+**Status.** Decided (ruling 34): the core reads continuous laws of motion only through κ and O,
+on standard Borel spaces, under named properties; the piecewise-deterministic class is the only
+one built for now; diffusions enter as assumed kernels; partial differential equations enter by
+spatial discretisation. Set in the plan: the measurable layer with bounded plays (task 7.1), the
+error bounds of cuts (task 7.4), long-term power over real time (decision 2). Proposed: the form
+of properties 1 to 4, the sufficient condition for property 4, guards for targets, and the routes
+for the other kinds of equation. Open: whether M_s becomes a third kernel; whether guards for
+targets are acceptable. Nothing in this section is compiled or proved.
+
+**What changes in the plan** (in the batch; Section 10.2 has the row):
+
+- Section 2.4 (plan 210–211): diffusions are admitted as assumed kernels at Stage 7, and only
+  their construction waits for the libraries; partial differential equations enter by spatial
+  discretisation; no other class is built.
+- Section 5.1, the entry for κ (plan 935–941), and plan 1062: the core reads κ and the occupation
+  kernel O, which has no rate, on standard Borel spaces.
+- Stage 7: task 7.1 asks standard Borel spaces and the named properties; task 7.3 builds the
+  class above and proves the statement above; task 7.6 adds the construction of diffusions,
+  which are admitted as assumed kernels from task 7.1 on.
 
 ## 3. Joint policies (rulings 4, 12, 17, 18)
 
@@ -3021,6 +3187,7 @@ named. Step 1 of the batch (Section 10.4) covers both tables.
 | Levels, state maps | plan 801–804; plan Section 5.9; task 6.1; question C22 | models of partial scope with links; the maps are partial (rulings 11, 13, 15); designed at Stage 6 |
 | Invariance under reordering hidden sub-moves | task 4.4 (4025–4038) | stands for profiles; for a believed joint policy a reordering permutes the conditional laws (Section 3.3), so the statement is extended to them or kept for profiles. The two properties of Section 6.3 do not depend on the order |
 | Names | `NAMES.md` rows 90, 132, 139, 258–262, 290 | follow Sections 2.12, 3.6, 5.7 and 6.5 |
+| Continuous laws of motion: diffusions "only at the very end"; continuous time "enters only through κ"; the measurable layer and flows | plan 210–211, 935–941, 1062; tasks 7.1, 7.3, 7.6 (4208–4232) | as Section 2.13 says (ruling 34) |
 
 | What the passages say today | Passages | What they become |
 |---|---|---|
@@ -3619,3 +3786,5 @@ decision asked, or leaves it open; the reason is given. No decision is departed 
   which it depends on the choice); and the
   readings of ruling 17 (Section 0) and of ruling 23 (Section 7.3 and the table of 8.8) are
   marked as readings.
+- On 7 December 2026 Section 2.13 was added, which records ruling 34 on the laws of motion of
+  continuous models, with one row of Section 10.2. It has not been checked independently.

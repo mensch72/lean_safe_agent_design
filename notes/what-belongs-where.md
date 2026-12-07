@@ -18,11 +18,12 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 33 of Section 1 (4 to 6 December 2026) hold
+reviews it before anything is applied. Rulings 12 to 34 of Section 1 (4 to 7 December 2026) hold
 the user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
-live, how a robot models other robots, and what behaviour a coarse world model contains. The
+live, how a robot models other robots, what behaviour a coarse world model contains, and the
+laws of motion of continuous models. The
 three independent checks of the specification have reported (mathematics, conformance, Lean); it
 is not sound yet and is being revised (Version 2) before anything is applied.
 
@@ -524,6 +525,27 @@ Added after the review:
       like any other" is overtaken by ruling 16 (numbers at blind spots are not part of a model).
     The main session had first said that these four principles are "contradicted" by the
     rulings; that was too strong.
+
+34. **Laws of motion of continuous models** (7 December 2026). The user asked which kinds of
+    dynamical laws the continuous models should allow ("finite dimensional systems of ODEs, but
+    do we also need SDEs or DAEs or SDAEs or PDEs"), at a level that admits realistic models
+    without blocking the Lean work. The main session proposed a design and asked four questions:
+    (1) should the core read continuous dynamics only through the pre-event kernel
+    κ(x; dτ, de, dy) and an occupation kernel, on standard Borel state spaces, with named
+    properties (measurability, time consistency, no accumulation of events); (2) should flows of
+    ordinary differential equations with event intensities, guards and jumps
+    (piecewise-deterministic Markov processes) be the only class built for now; (3) should
+    stochastic differential equations be admitted now as assumed kernels, without a construction,
+    or left out until the Lean libraries support them; (4) does any intended application need a
+    spatially continuous reality (a partial differential equation), or is a finite-dimensional
+    finest model, possibly a fine discretisation, acceptable. The user: "1,2 yes. 3 admit as
+    assumed kernels. 4 spatial discretisation is fine, but note all that somewhere". So (1) and
+    (2) as asked; (3) a model may posit the two kernels with the named properties without
+    constructing them, and a constructor waits for the libraries; (4) partial differential
+    equations enter by spatial discretisation, as models of finite dimension. The design is
+    recorded in `model-design.md` Section 2.13, with what it changes in the plan (Section 2.4,
+    the entry for κ in Section 5.1, tasks 7.1, 7.3 and 7.6); the batch makes those changes. The
+    occupation kernel there holds no rate (ruling 1); a metric applies its own.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries

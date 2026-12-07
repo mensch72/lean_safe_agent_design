@@ -1,6 +1,6 @@
 # Models of the world for power, steerability, responsibility and assistance games
 
-Working paper of the project lean_safe_agent_design; draft for review by the project lead; 6 December 2026
+Working paper of the project lean_safe_agent_design; draft for review by the project lead; 6 December 2026, revised 7 December 2026
 
 ## Abstract
 
@@ -156,7 +156,9 @@ A state with a draw and an action, $(x; e, y, a)$, is a *step*; with the next st
 
 **Definition 4.10 (blind spots).** The *blind spots* of a model are what happens beyond its exits, inside the steps that it skips and inside a player that stands for several people, and the power of people whom it leaves to chance; in $M_0$, for example, what Ann can still reach after the two minutes. A metric needs numbers there (Sections 7, 9 and 10).
 
-**Status.** Set in the plan: one mover per move, unseen sub-moves, event-driven time, that $X$ may be infinite and that menus may depend on the information state. Proposed: that an event's duration sits on its last move. Decided: the rest, waypoints, the ambiguity agent and the rank as decisions recorded in the plan.
+**Continuous models.** The definitions above are those of models in which only finitely many things can happen next. In a *continuous model* the states form a continuum, such as positions and speeds, and change between events along a continuous evolution; players still choose only at events and hold their choice, which may be a rule that reads the state, until the next event. Such a model enters the framework through two laws only: the joint law of the waiting time, the move type and the pre-move state of the next event, which takes the place of the law of the next draw with its duration; and the expected time that the state spends in each region before that event, which quantities that add up over real time need. Neither holds a discount rate. The one kind of dynamics built is that of ordinary differential equations between events, with events that come at random at rates depending on the state, events forced when the state reaches a threshold, and jumps at events. Stochastic differential equations are admitted by positing the two laws, with stated properties, without constructing them, since the proof assistant's library has no stochastic integral yet; fields described by partial differential equations enter by discretising space; other kinds enter by similar reductions. Every play still ends: a model in which events can come without bound is cut after a large number of them, with a bound on the error.
+
+**Status.** Set in the plan: one mover per move, unseen sub-moves, event-driven time, that $X$ may be infinite and that menus may depend on the information state. Proposed: that an event's duration sits on its last move. Decided: the rest, waypoints, the ambiguity agent and the rank as decisions recorded in the plan; and, for continuous models, the two laws, the one kind built, and the treatment of stochastic and partial differential equations. Proposed: the other reductions and the form of the stated properties.
 
 ## 5. Goals
 
@@ -383,7 +385,7 @@ Four axioms are proposed to choose among the candidates.
 
 **Relation to the paper.** The paper's equations stand. By decision of the project lead, the framework departs from two sentences of its prose (Sections 8 and 10.1), and keeps the paper's setting as a special case of a wider one.
 
-**Limitations.** Every model is finite in what can happen next and ends after finitely many moves; cyclic models, endless play and models whose states form a continuum are not yet treated. Two observations deserve attention before the paper's candidate is adopted: it can favour shorter futures (Section 10.4), and rule (5) does not see an action's effect on present power (Section 8). The design has not yet been applied to the library. The specification's versions 1 to 2.3 were each checked independently; edits made after the last check have not been.
+**Limitations.** Every model is finite in what can happen next and ends after finitely many moves; cyclic models and endless play are not treated. For continuous models only the design of Section 4 exists; nothing about them is specified in Lean or proved. Two observations deserve attention before the paper's candidate is adopted: it can favour shorter futures (Section 10.4), and rule (5) does not see an action's effect on present power (Section 8). The design has not yet been applied to the library. The specification's versions 1 to 2.3 were each checked independently; edits made after the last check have not been.
 
 **Status.** Besides summarising Sections 8 to 11, this section adds the limitations, which are open, and the state of the checks of the specification.
 
@@ -603,6 +605,7 @@ The project lead's decisions are recorded as numbered rulings and as answers to 
 | Ruling 31 (b) | 5 Dec 2026, revised 6 Dec 2026 | The project lead reviews a short summary of the specification; since 6 December, an introduction for newcomers without a page limit | this document |
 | Ruling 32 | 6 Dec 2026 | The principles of the project: four decided, six proposed | 3 |
 | Ruling 33 | 6 Dec 2026 | The abstract and the introduction say what this document is about and does, naming all strands; results are stated only where they are developed | 1 |
+| Ruling 34 | 7 Dec 2026 | Continuous models enter only through two laws, the next event and the time spent before it; ordinary differential equations with events are the one kind built; stochastic differential equations are posited without construction; partial differential equations by discretising space | 4, 12 |
 | Answer 1 | 4 Dec 2026 | The volumes of a human's goals are given with the goal set | 5 |
 | Answer 2 | 4 Dec 2026 | The weight on states belongs to the world model, the yardstick to the goal set; the volume of a list of cells; a goal's contribution to (2); capability at most volume | 4, 5, 8 |
 | Answer 3 | 4 Dec 2026 | Joint behaviour may be correlated, except in the analyst's finest model | 6 |
@@ -614,8 +617,8 @@ The project lead's decisions are recorded as numbered rulings and as answers to 
 
 ## Appendix D. For readers with the repository
 
-- **The specification** is `notes/model-design.md`, Version 2.3 with its later corrections, Sections 0 to 15. Its Sections 1 and 2 hold Section 4 of this document (world models and time); its Section 3 the joint behaviour and the trace (Section 6 here); its Section 4 the weight on states; its Section 5 the goals (Section 5 here); its Section 6 the record, the named properties and the candidate metrics (Sections 6 and 8 here); its Section 7 the arguments of an evaluation, the numbers at blind spots, the belief and ambiguity (Sections 7 and 10.5 here); its Section 8.7 the axioms and the theorem (Section 10 here); its Section 8.8 the table of places where it fixes how a metric behaves; its Section 9 several models (Section 9 here); its Section 11 what is open.
-- **Rulings and answers** are in `notes/what-belongs-where.md`, Section 1 (rulings 1 to 32) and Section 7 (answers 1 to 4); Section 9 there lists corrections.
+- **The specification** is `notes/model-design.md`, Version 2.3 with its later corrections, Sections 0 to 15. Its Sections 1 and 2 hold Section 4 of this document (world models and time; its Section 2.13 the continuous models); its Section 3 the joint behaviour and the trace (Section 6 here); its Section 4 the weight on states; its Section 5 the goals (Section 5 here); its Section 6 the record, the named properties and the candidate metrics (Sections 6 and 8 here); its Section 7 the arguments of an evaluation, the numbers at blind spots, the belief and ambiguity (Sections 7 and 10.5 here); its Section 8.7 the axioms and the theorem (Section 10 here); its Section 8.8 the table of places where it fixes how a metric behaves; its Section 9 several models (Section 9 here); its Section 11 what is open.
+- **Rulings and answers** are in `notes/what-belongs-where.md`, Section 1 (rulings 1 to 34) and Section 7 (answers 1 to 4); Section 9 there lists corrections.
 - **Several models** are worked out in `notes/model-families.md`.
 - **The plan** is `plan.md`. Its Section 2.1 names the five strands and its Section 5.1 holds the plan's own design principles; its decision 16 defines the first domain, and its decision 2 sets $\rho = 1$ for long-term power added up over real time (the plan says "in continuous time"); tasks 2.1 (e) and 3.8 (c) of its workplan formalise the paper's axioms as printed; the project lead's statement that $\rho = 1$ is the default is recorded in its Section 5.4.
 - **Lean and scripts.** The specification's definitions are written in Lean in scratch files outside the repository, which type-check against the built library without unfinished proofs. These files, and the scripts that recompute the numbers of the specification and of this document, are kept with the project's private review material and are not public. The library itself is unchanged.
