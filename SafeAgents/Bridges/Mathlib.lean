@@ -9,9 +9,9 @@ weighted list reaches both targets through its denotation.  Neither bridge needs
 decidable equality on the carrier.  The bridges to `PMF` are for weights in `ℝ≥0` and in `ℝ`; they
 stay outside the core, which is over a generic ordered field (F1).  A real sub-probability measure
 becomes a `PMF` on `Option α` with the missing mass at the absorbing state `none`; composition
-agrees with `PMF.bind` (`Meas.toPMFOption_bind`), and the closed kernel at a rate of a real game
-form becomes a `PMF` kernel (`EventGameForm.stepAtPMF`).  Count and occupation kernels have no
-image (question A2).
+agrees with `PMF.bind` (`Meas.toPMFOption_bind`), and the weighted closed kernel of a real game
+form, with weights in `[0, 1]`, becomes a `PMF` kernel (`EventGameForm.stepAtPMF`).  Count and
+occupation kernels have no image (question A2).
 -/
 
 namespace SafeAgents
@@ -167,12 +167,12 @@ theorem Meas.toPMFOption_bind (d : Meas ℝ α) (k : α → Meas ℝ β) (hd : M
 noncomputable def FinDist.toPMFOption (d : FinDist ℝ α) (h : d.IsSubProb) : PMF (Option α) :=
   d.toFinsupp.toPMFOption h.toFinsupp
 
-/-- **the closed kernel at a rate of a real game form, as a `PMF` kernel** with an added
-absorbing state (well-formed game form, legal profile) -/
-noncomputable def EventGameForm.stepAtPMF {S : GameSig} {X Rate : Type}
-    (G : EventGameForm S X Rate ℝ) (hG : G.WF) {π : Profile S ℝ} (hπ : π.Legal) (ω : Rate) :
-    Option X → PMF (Option X) :=
-  Meas.toPMFKernel (fun x => (G.stepAt ω π x).toFinsupp) (G.stepAt_toFinsupp_isSubProb hG hπ ω)
+/-- **the weighted closed kernel of a real game form, as a `PMF` kernel** with an added
+absorbing state (well-formed game form, legal profile, weights in `[0, 1]`) -/
+noncomputable def EventGameForm.stepAtPMF {S : GameSig} {X : Type}
+    (G : EventGameForm S X ℝ) (hG : G.WF) {π : Profile S ℝ} (hπ : π.Legal) {w : Move S X → ℝ}
+    (hw : G.UnitWeight w) : Option X → PMF (Option X) :=
+  Meas.toPMFKernel (fun x => (G.stepAt w π x).toFinsupp) (G.stepAt_toFinsupp_isSubProb hG hπ hw)
 
 end Real
 

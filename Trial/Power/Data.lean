@@ -205,7 +205,7 @@ structure Flat [DivisionRing K] (D : PowerData S Γ X K) : Prop where
 /-- **The goal-averaging measure reads the state only through the information map** of the human
 whose goals it averages.  Without this, the average of the human's goal-conditioned policies is
 not a profile (plan L11). -/
-def AvgReadsInfo {Rate : Type} (G : EventGameForm S X Rate K) (D : PowerData S Γ X K) : Prop :=
+def AvgReadsInfo (G : EventGameForm S X K) (D : PowerData S Γ X K) : Prop :=
   ∀ h ∈ D.humans, ∀ x x', G.info h x = G.info h x' → D.avg h x = D.avg h x'
 
 end PowerData
@@ -220,7 +220,7 @@ def GoalPolicy.aimVia {S : GameSig} {Γ X K : Type} (pol : GoalPolicy S Γ K)
 
 namespace EventGameForm
 
-variable {S : GameSig} {X Rate K : Type} (G : EventGameForm S X Rate K)
+variable {S : GameSig} {X K : Type} (G : EventGameForm S X K)
 
 /-- **Assumption A of the trajectory-power note** for the weight `w` on the states: at every
 charged draw of a waypoint move and for every action of its menu, the landing kernel gives no

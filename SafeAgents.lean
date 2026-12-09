@@ -7,6 +7,7 @@ progress (`wip/`) are deliberately not imported.
 import SafeAgents.Core.Dist
 import SafeAgents.Core.Linear
 import SafeAgents.Core.Eval
+import SafeAgents.Core.Wait
 import SafeAgents.Core.Fin
 import SafeAgents.Metrics.Goals
 import SafeAgents.Bridges.Mathlib

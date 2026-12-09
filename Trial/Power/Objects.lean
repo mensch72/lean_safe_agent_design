@@ -40,8 +40,8 @@ second list).  The values lie in the scalars of the model (plan decision 15).
   event game form, a start state and a history (a list of moves), as in the core's path law.
 * **No rate.**  A discount rate is a parameter of a formula (the paper's `γ_h` and `γ_r`), not
   an argument of an abstract object, and neither a datum of a model nor a parameter of the domain
-  (the user's ruling, 3 December 2026).  On an event game form a formula reads the discount
-  weights of the game form at its rate.
+  (the user's ruling, 3 December 2026).  On an event game form a formula reads the laws of the
+  waiting times of the moves through a weight of every move (`EventGameForm.weight`).
 
 ## Awkward spots
 
@@ -110,44 +110,44 @@ structure SyncLPObject (K : Type) where
 /-- **The goal-attainment capability as an abstract object** on event game forms with their goal
 and policy data: `val G D π h g x` is the capability of the human `h` for the goal label `g` at
 the state `x`, under the policy model `π` of the AI players. -/
-structure GACObject (Rate K : Type) where
+structure GACObject (K : Type) where
   /-- the value, for every event game form with data -/
   val : ∀ {S : GameSig} {Γ X : Type},
-    EventGameForm S X Rate K → PowerData S Γ X K → Profile S K → S.M → Γ → X → K
+    EventGameForm S X K → PowerData S Γ X K → Profile S K → S.M → Γ → X → K
 
 /-- **Individual power as an abstract object** on event game forms with data: `val G D π h x`. -/
-structure IPObject (Rate K : Type) where
+structure IPObject (K : Type) where
   /-- the value, for every event game form with data -/
   val : ∀ {S : GameSig} {Γ X : Type},
-    EventGameForm S X Rate K → PowerData S Γ X K → Profile S K → S.M → X → K
+    EventGameForm S X K → PowerData S Γ X K → Profile S K → S.M → X → K
 
 /-- **The trajectory count as an abstract object** on event game forms with data:
 `val G D aim π h x`, with the aiming map `aim` (plan Section 5.6). -/
-structure CountObject (Rate K : Type) where
+structure CountObject (K : Type) where
   /-- the value, for every event game form with data -/
   val : ∀ {S : GameSig} {Γ X : Type},
-    EventGameForm S X Rate K → PowerData S Γ X K → AimPolicy S X K → Profile S K → S.M → X → K
+    EventGameForm S X K → PowerData S Γ X K → AimPolicy S X K → Profile S K → S.M → X → K
 
 /-- **Present aggregate power as an abstract object** on event game forms with data:
 `val G D π x`. -/
-structure PPObject (Rate K : Type) where
+structure PPObject (K : Type) where
   /-- the value, for every event game form with data -/
   val : ∀ {S : GameSig} {Γ X : Type},
-    EventGameForm S X Rate K → PowerData S Γ X K → Profile S K → X → K
+    EventGameForm S X K → PowerData S Γ X K → Profile S K → X → K
 
 /-- **Trajectory-specific aggregate power as an abstract object** on event game forms with data:
 `val G D π x hist`, for the history `hist` from the state `x`. -/
-structure TPObject (Rate K : Type) where
+structure TPObject (K : Type) where
   /-- the value, for every event game form with data -/
   val : ∀ {S : GameSig} {Γ X : Type},
-    EventGameForm S X Rate K → PowerData S Γ X K → Profile S K → X → List (Move S X) → K
+    EventGameForm S X K → PowerData S Γ X K → Profile S K → X → List (Move S X) → K
 
 /-- **Long-term aggregate power as an abstract object** on event game forms with data:
 `val G D π ρ x`, under the policy model `π` of the AI players and the profile `ρ` that generates
 the path law (plan decision 13). -/
-structure LPObject (Rate K : Type) where
+structure LPObject (K : Type) where
   /-- the value, for every event game form with data -/
   val : ∀ {S : GameSig} {Γ X : Type},
-    EventGameForm S X Rate K → PowerData S Γ X K → Profile S K → Profile S K → X → K
+    EventGameForm S X K → PowerData S Γ X K → Profile S K → Profile S K → X → K
 
 end SafeAgents

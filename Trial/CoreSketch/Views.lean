@@ -131,7 +131,7 @@ namespace EventGameForm
 
 open TreeTarget
 
-variable {S : GameSig} {X Rate K : Type} (G : EventGameForm S X Rate K)
+variable {S : GameSig} {X K : Type} (G : EventGameForm S X K)
 
 /-- the labels of decision nodes (`EventGameForm.isDecision`: an opened player with a real choice)
 that occur on histories from `x₀`, each once, in the order of `List.dedup` (which keeps the last
@@ -272,7 +272,7 @@ section Hull
 
 open Pointwise
 
-variable {S : GameSig} {X Rate K V α : Type} [Field K] [LinearOrder K] [AddCommGroup V]
+variable {S : GameSig} {X K V α : Type} [Field K] [LinearOrder K] [AddCommGroup V]
   [Module K V]
 
 /-- the weighted Minkowski sum over the listed points of non-zero weight -/
@@ -289,7 +289,7 @@ theorem FinDist.setSum_congr (d : FinDist K α) (f g : α → Set V)
   rw [h p.1 ⟨p.2, hp1, by simpa using hp2⟩]
 
 /-- the set-valued staged recursion with contribution `cm` per move -/
-def EventGameForm.hullStaged (G : EventGameForm S X Rate K) (free : S.M → Bool) (π : Profile S K)
+def EventGameForm.hullStaged (G : EventGameForm S X K) (free : S.M → Bool) (π : Profile S K)
     (cm : Move S X → V) : EventGameForm.Staged G (Set V) (Set V) (Set V) where
   draw x q := (G.pre x).setSum fun p => q p.1 p.2
   act _ e y q :=
@@ -299,7 +299,7 @@ def EventGameForm.hullStaged (G : EventGameForm S X Rate K) (free : S.M → Bool
 
 /-- every stage reads its argument on the support only, if the profile charges menu actions
 only; so the defining equation `Staged.value_eq` applies -/
-theorem EventGameForm.hullStaged_local (G : EventGameForm S X Rate K) (free : S.M → Bool)
+theorem EventGameForm.hullStaged_local (G : EventGameForm S X K) (free : S.M → Bool)
     (π : Profile S K) (cm : Move S X → V) (hπ : π.OnMenu) : (G.hullStaged free π cm).Local where
   draw x q q' h := FinDist.setSum_congr _ _ _ fun p hp => h p hp
   act x e y q q' h := by

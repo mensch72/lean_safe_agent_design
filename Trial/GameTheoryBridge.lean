@@ -7,7 +7,7 @@ import GameTheory.Protocol.Backward
 # Trial bridge into GameTheory (plan task 2.14)
 
 A real event game form, from a start state, is compiled into a factored-observation stochastic
-game of GameTheory (`GameTheory.Languages.FOSG.Game`): for real scalars, at discount rate 0, with
+game of GameTheory (`GameTheory.Languages.FOSG.Game`): for real scalars, without discounting, with
 a set of opened movers and a legal profile that closes all others ("resolved ambiguity" is the
 case in which the ambiguity agent is not opened).  The specification is Addendum 2 of
 `notes/gametheory.md`.  GameTheory is pinned at its release tag `v4.36.0`.
@@ -33,12 +33,12 @@ case in which the ambiguity agent is not opened).  The specification is Addendum
   produces are declared terminal (`gtTerminal`); then the clauses `pre_nonneg`, `pre_mass`,
   `menu_ok`, `land_prob` and `rank_lt` of `EventGameForm.WF`, with the legality of the closing
   profile, give every proof field.  No subtype of states and no law on uncharged arguments is
-  needed.  The clauses `chance_forced`, `disc_unit` and `occ_nonneg` are not used.
+  needed.  The clauses `chance_forced` and `hold_wf` are not used.
 * **L3 (one action type; the menu a function of the label) suffices.**  `Action` is `S.A` for
   every mover, and GameTheory's menu, a function of the information state, is the menu of the
   label because the information state records the event type at which the mover is asked.
-* **L4 (the undiscounted pre-event kernel kept apart from the discount weights) suffices**: the
-  step before the draw is `G.pre`, and nothing of `disc` or `occ` enters.
+* **L4 (the undiscounted pre-event kernel kept apart from the discounting) suffices**: the step
+  before the draw is `G.pre`, and no law of a waiting time (`hold`) enters.
 
 ## Changes to the data of the Stage 1 sketch
 
@@ -79,7 +79,7 @@ open GameTheory GameTheory.Protocol
 
 namespace EventGameForm
 
-variable {S : GameSig} {X Rate : Type}
+variable {S : GameSig} {X : Type}
 
 /-! ### The data of the compiled protocol -/
 
@@ -93,7 +93,7 @@ def gtActive (opened : S.M → Bool) : GTState S X → S.M → Prop
 
 section Data
 
-variable {K : Type} (G : EventGameForm S X Rate K)
+variable {K : Type} (G : EventGameForm S X K)
 
 /-- `available`: the menu of the label, as a set, for the owner -/
 def gtAvailable : GTState S X → S.M → Set S.A
@@ -157,7 +157,7 @@ theorem _root_.SafeAgents.FinDist.charges_of_mem_support_toPMFReal {α : Type}
   rw [Meas.toPMFReal_apply, h0] at h1
   simp at h1
 
-variable (G : EventGameForm S X Rate ℝ)
+variable (G : EventGameForm S X ℝ)
 
 /-- **L7.** At every protocol state that is not terminal, the transition law of a legal joint
 action is a probability.  The laws used are those of `WF` (on charged draws only) and the
@@ -425,7 +425,7 @@ namespace Toy
 noncomputable abbrev castR : ℚ →+* ℝ := Rat.castHom ℝ
 
 /-- the toy game form over the reals -/
-noncomputable def gameR : EventGameForm sig St Unit ℝ := game.mapK castR
+noncomputable def gameR : EventGameForm sig St ℝ := game.mapK castR
 
 /-- the toy profile over the reals -/
 noncomputable def profR : Profile sig ℝ := prof.mapK castR

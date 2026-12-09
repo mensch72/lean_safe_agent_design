@@ -28,12 +28,11 @@ defined.
   a robot `r` and a stage map; `InSyncDomain G D`.
 * **No discount factor in the domain** (the user's ruling, 3 December 2026).  A discount factor
   is a parameter that may or may not occur in a power metric; it is neither a datum of a model
-  nor a parameter of the domain.  `SyncForm` has no rates, and `IsSync` says nothing about the
-  discount weights and the occupation kernel of an event game form: these fields are data that
-  the first domain does not constrain and that its axioms do not mention.  "Steps of equal
-  length" says only that time is discrete and every step counts alike.  The interpretation
-  `SyncForm.toGame` must still fill these fields; it takes them as two arguments, the time model
-  that it gives the image (see its docstring).
+  nor a parameter of the domain.  `SyncForm` has no rates.  "Steps of equal length" says only
+  that time is discrete and every step counts alike: the interpretation `SyncForm.toGame` gives
+  the move that ends a round the law of one time unit (`WaitLaw.units 1`) and every other move
+  no wait (`WaitLaw.none`), and a metric weights these laws (`notes/model-design.md`,
+  Section 2.11).
 * **Statements.**
   1. `SyncForm.toGame_wf`, `toGame_instantSubmoves`, `toGame_waypointBeforeEnd`: the image is
      well-formed (`sorry`).
@@ -61,12 +60,13 @@ The statements marked `sorry` are left for Stage 3 (plan task 3.1).
 * **The signature depends on the model**, since the menus are part of the signature.  Two models
   have game forms of different types, and in the predicate representation an axiom quantifies
   over signatures and state types as well as over game forms.
-* **Time data that the domain does not constrain.**  An event game form has discount weights and
-  an occupation kernel.  `IsSync` leaves both free (the ruling above), so two members of the
-  domain can differ in them alone, and `InstantSubmoves`, which says that the draws inside a
-  round are not discounted, does not follow from membership; the image of the interpretation
-  has it (`toGame_instantSubmoves`).  `WaypointBeforeEnd` does not follow either: a state inside
-  a round may have no draw.
+* **Time data that the predicate does not yet constrain.**  An event game form has a law of the
+  waiting time on every move.  `IsSync` leaves it free (the clause on time of
+  `notes/model-design.md`, Section 8.3, is not written yet), so two members of the domain can
+  differ in it alone, and `InstantSubmoves`, which says that the sub-moves inside a round take
+  no time, does not follow from membership; the image of the interpretation has it
+  (`toGame_instantSubmoves`).  `WaypointBeforeEnd` does not follow either: a state inside a round
+  may have no draw.
 * **The predicate needs witnesses.**  "The start of a round" and the robot are not determined by
   an event game form in a way a statement can name, so `IsSync` takes them as arguments, and an
   axiom about a member of the domain takes them too.
@@ -79,7 +79,7 @@ The statements marked `sorry` are left for Stage 3 (plan task 3.1).
   is a policy in the paper's data, so the law now asks legality of that part
   (`Profile.LegalFor`).
 * **The kernel of the waypoint chain is not computable** as defined (`nextWaypointAt` is a value
-  of the reference solver), so statement 4 is tested through the path law, without discount.
+  of the reference solver), so statement 4 is tested through the path law, without discounting.
 -/
 
 namespace SafeAgents
@@ -252,21 +252,12 @@ def validMid (F : SyncForm n St Ar Ah K) (s : St) (ar : Ar) (as : List Ah) : Boo
 
 /-- **The paper's stochastic game form as an event game form** (plan Section 5.6): from the start
 of a round the robot moves, then each human in turn, then chance lands by the transition kernel.
-Every sub-move records its action; only the landing is a waypoint; the first move of the round is
-discounted by `factor` and the others are not, and a round occupies the state in which it
-starts with `mass`.
-
-`factor` and `mass` are the time model that the interpretation gives the image: the discount
-weight and the occupation mass of one step at each rate.  They are not a part of the model and
-not a parameter of the domain (the user's ruling, 3 December 2026); an event game form has
-these fields, so the map must fill them.  They matter only where a formula of the framework at
-a rate reads the discount weights of the image (the embedding theorem of plan task 3.1).  With
-the scalars as rates, `factor := id` and `mass := fun _ => 1` is the case "one step, one unit":
-the rate is then the discount factor of one step itself.  (The image is well-formed only where
-`factor` lies between 0 and 1, and `toGame_wf` asks this at every rate; a statement that needs
-well-formedness in this case takes for its rates a type of scalars between 0 and 1.) -/
-def toGame [Semiring K] {Rate : Type} (F : SyncForm n St Ar Ah K) (factor mass : Rate → K) :
-    EventGameForm F.sig (SyncState St Ar Ah) Rate K where
+Every sub-move records its action; only the landing is a waypoint.  The landing, which ends the
+round, takes one time unit of the image and the sub-moves before it take no time
+(`notes/model-design.md`, Section 2.11): a model of the first domain has no real time of its
+own, and its time unit is one round. -/
+def toGame [Semiring K] (F : SyncForm n St Ar Ah K) :
+    EventGameForm F.sig (SyncState St Ar Ah) K where
   info := fun _ x => x.base
   pre := fun
     | .round s =>
@@ -276,20 +267,13 @@ def toGame [Semiring K] {Rate : Type} (F : SyncForm n St Ar Ah K) (factor mass :
           if h : as.length < n then FinDist.pure (SyncMover.human ⟨as.length, h⟩, .mid s ar as)
           else FinDist.pure (SyncMover.chance, .mid s ar as)
         else FinDist.zero
-  disc := fun ω x _ _ =>
-    match x with
-    | .round _ => factor ω
-    | .mid _ _ _ => 1
-  occ := fun ω x =>
-    match x with
-    | .round s => if F.terminal s then FinDist.zero else ⟨[(.round s, mass ω)]⟩
-    | .mid _ _ _ => FinDist.zero
   land := fun e y a =>
     match e, y, a with
     | .robot, .round s, .r ar => FinDist.pure (.mid s ar [])
     | .human _, .mid s ar as, .h ah => FinDist.pure (.mid s ar (as ++ [ah]))
     | .chance, .mid s ar as, .go => (F.trans s ar as).map SyncState.round
     | _, _, _ => FinDist.zero
+  hold := fun m => if m.e = SyncMover.chance then WaitLaw.units 1 else WaitLaw.none
   wp := fun e _ => decide (e = SyncMover.chance)
   rank := fun
     | .round s => (n + 2) * F.rank s + (n + 1)
@@ -365,11 +349,10 @@ end SyncModel
 /-- **The first domain as a predicate** on an event game form with the data of part (a): the
 EMPO paper's setting under its coverage condition.  `r` is the robot and `stage x` the number
 of sub-moves made in the round of `x` (0 at the start of a round).  The clauses on the round
-speak of charged draws and of moves only.  No clause speaks of the discount weights or of the
-occupation kernel (the user's ruling, 3 December 2026): a discount factor is a parameter of a
-metric, not of the domain. -/
-structure IsSync {S : GameSig} {Γ X Rate K : Type} [DivisionRing K] [PartialOrder K]
-    (G : EventGameForm S X Rate K) (D : PowerData S Γ X K) (r : S.M) (stage : X → ℕ) :
+speak of charged draws and of moves only.  No clause speaks of discounting (the user's ruling,
+3 December 2026): a discount factor is a parameter of a metric, not of the domain. -/
+structure IsSync {S : GameSig} {Γ X K : Type} [DivisionRing K] [PartialOrder K]
+    (G : EventGameForm S X K) (D : PowerData S Γ X K) (r : S.M) (stage : X → ℕ) :
     Prop where
   /-- the game form is well-formed -/
   gameWF : G.WF
@@ -408,8 +391,8 @@ structure IsSync {S : GameSig} {Γ X Rate K : Type} [DivisionRing K] [PartialOrd
     ∃ g ∈ D.goals h, ∃ t, D.spec.meaning g = Meaning.reach t ∧ t x = true
 
 /-- **Membership in the first domain.** -/
-def InSyncDomain {S : GameSig} {Γ X Rate K : Type} [DivisionRing K] [PartialOrder K]
-    (G : EventGameForm S X Rate K) (D : PowerData S Γ X K) : Prop :=
+def InSyncDomain {S : GameSig} {Γ X K : Type} [DivisionRing K] [PartialOrder K]
+    (G : EventGameForm S X K) (D : PowerData S Γ X K) : Prop :=
   ∃ r stage, IsSync G D r stage
 
 /-! ### Statements: the map into the domain, and the correspondence -/
@@ -419,22 +402,18 @@ namespace SyncForm
 variable {n : ℕ} {St Ar Ah K : Type} [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
 
 /-- **Statement 1.**  The image of a well-formed form is a well-formed event game form. -/
-theorem toGame_wf [Semiring K] [PartialOrder K] [IsOrderedRing K] {Rate : Type}
-    (F : SyncForm n St Ar Ah K) (hF : F.WF) {factor mass : Rate → K}
-    (hf : ∀ ω, 0 ≤ factor ω ∧ factor ω ≤ 1) (hm : ∀ ω, 0 ≤ mass ω) :
-    (F.toGame factor mass).WF := by
+theorem toGame_wf [Semiring K] [PartialOrder K] [IsOrderedRing K]
+    (F : SyncForm n St Ar Ah K) (hF : F.WF) : F.toGame.WF := by
   sorry
 
 /-- **Statement 1, continued.**  Its sub-moves are instantaneous. -/
-theorem toGame_instantSubmoves [Semiring K] [PartialOrder K] [IsOrderedRing K] {Rate : Type}
-    (F : SyncForm n St Ar Ah K) (hF : F.WF) (factor mass : Rate → K) :
-    (F.toGame factor mass).InstantSubmoves := by
+theorem toGame_instantSubmoves [Semiring K] [PartialOrder K] [IsOrderedRing K]
+    (F : SyncForm n St Ar Ah K) (hF : F.WF) : F.toGame.InstantSubmoves := by
   sorry
 
 /-- **Statement 1, continued.**  Every play ends with a waypoint move. -/
-theorem toGame_waypointBeforeEnd [Semiring K] [PartialOrder K] [IsOrderedRing K] {Rate : Type}
-    (F : SyncForm n St Ar Ah K) (hF : F.WF) (factor mass : Rate → K) :
-    (F.toGame factor mass).WaypointBeforeEnd := by
+theorem toGame_waypointBeforeEnd [Semiring K] [PartialOrder K] [IsOrderedRing K]
+    (F : SyncForm n St Ar Ah K) (hF : F.WF) : F.toGame.WaypointBeforeEnd := by
   sorry
 
 /-- **Statement 2.**  Policies on the menus are carried to a legal profile. -/
@@ -460,15 +439,16 @@ theorem toProfile_legal [Semiring K] [PartialOrder K] [IsOrderedRing K]
 
 /-- **Statement 4: the correspondence at the level of the waypoint chain** (plan task 3.1, point
 (f)).  From the start of a round at a state that is not terminal, the kernel of the waypoint
-chain of the image, under the image of the policies, is the factor of one step times the image
-of the paper's law of the next state. -/
-theorem toGame_nextWaypointAt [Semiring K] [PartialOrder K] [IsOrderedRing K] {Rate : Type}
-    (F : SyncForm n St Ar Ah K) (hF : F.WF) (factor mass : Rate → K) (ω : Rate)
+chain of the image, under the image of the policies and with the weight of every move given by
+a weight function `δ` on laws of waiting times that gives no wait the weight 1, is the weight of
+one time unit times the image of the paper's law of the next state. -/
+theorem toGame_nextWaypointAt [Semiring K] [PartialOrder K] [IsOrderedRing K]
+    (F : SyncForm n St Ar Ah K) (hF : F.WF) (δ : WaitLaw K → K) (hδ : δ WaitLaw.none = 1)
     {πr : St → FinDist K Ar} {πh : Fin n → St → FinDist K Ah} (hr : IsPolicy F.robotMenu πr)
     (hh : ∀ h, IsPolicy (F.humanMenu h) (πh h)) (s : St) :
-    (F.toGame factor mass).nextWaypointAt ω (F.toProfile πr πh) (SyncState.round s)
+    F.toGame.nextWaypointAt (F.toGame.weight δ) (F.toProfile πr πh) (SyncState.round s)
       = if F.terminal s then 0
-        else factor ω • ((F.stepLaw πr πh s).map SyncState.round).toFinsupp := by
+        else δ (WaitLaw.units 1) • ((F.stepLaw πr πh s).map SyncState.round).toFinsupp := by
   sorry
 
 end SyncForm
@@ -492,22 +472,18 @@ theorem toPowerData_flat [DivisionRing K] (M : SyncModel n St Ar Ah Γ K) :
     rfl
   stateWeight_one := fun _ _ _ => rfl
 
-/-- **Statement 3, continued: the image lies in the domain**, whatever time model the
-interpretation is given, as long as the image is well-formed (`hf`, `hm`).  The witnesses are
-the robot and the number of sub-moves made. -/
-theorem toGame_isSync [Field K] [LinearOrder K] [IsStrictOrderedRing K] {Rate : Type}
-    (M : SyncModel n St Ar Ah Γ K) (hM : M.WF) {factor mass : Rate → K}
-    (hf : ∀ ω, 0 ≤ factor ω ∧ factor ω ≤ 1) (hm : ∀ ω, 0 ≤ mass ω) :
-    IsSync (M.toSyncForm.toGame factor mass) M.toPowerData SyncMover.robot
-      SyncState.stage := by
+/-- **Statement 3, continued: the image lies in the domain.**  The witnesses are the robot and
+the number of sub-moves made. -/
+theorem toGame_isSync [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (M : SyncModel n St Ar Ah Γ K) (hM : M.WF) :
+    IsSync M.toSyncForm.toGame M.toPowerData SyncMover.robot SyncState.stage := by
   sorry
 
 /-- the image of a well-formed model is a member of the first domain -/
-theorem toGame_inSyncDomain [Field K] [LinearOrder K] [IsStrictOrderedRing K] {Rate : Type}
-    (M : SyncModel n St Ar Ah Γ K) (hM : M.WF) {factor mass : Rate → K}
-    (hf : ∀ ω, 0 ≤ factor ω ∧ factor ω ≤ 1) (hm : ∀ ω, 0 ≤ mass ω) :
-    InSyncDomain (M.toSyncForm.toGame factor mass) M.toPowerData :=
-  ⟨_, _, M.toGame_isSync hM hf hm⟩
+theorem toGame_inSyncDomain [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (M : SyncModel n St Ar Ah Γ K) (hM : M.WF) :
+    InSyncDomain M.toSyncForm.toGame M.toPowerData :=
+  ⟨_, _, M.toGame_isSync hM⟩
 
 end SyncModel
 
@@ -526,9 +502,9 @@ def form : SyncForm 1 (Fin 3) Bool Bool ℚ where
     if as = [ar] then ⟨[(1, 2 / 3), (2, 1 / 3)]⟩ else ⟨[(1, 1 / 3), (2, 2 / 3)]⟩
   rank := fun s => if s = 0 then 1 else 0
 
-/-- the image of `form`, with one rate, the factor 9/10 and time aggregated per step -/
-def game : EventGameForm form.sig (SyncState (Fin 3) Bool Bool) Unit ℚ :=
-  form.toGame (fun _ => 9 / 10) (fun _ => 1)
+/-- the image of `form` -/
+def game : EventGameForm form.sig (SyncState (Fin 3) Bool Bool) ℚ :=
+  form.toGame
 
 /-- the robot mixes evenly -/
 def robotPol : Fin 3 → FinDist ℚ Bool := fun _ => ⟨[(false, 1 / 2), (true, 1 / 2)]⟩
@@ -571,8 +547,8 @@ def form2 : SyncForm 2 (Fin 3) Bool Bool ℚ where
   rank := fun s => if s = 0 then 1 else 0
 
 /-- the image of `form2` -/
-def game2 : EventGameForm form2.sig (SyncState (Fin 3) Bool Bool) Unit ℚ :=
-  form2.toGame (fun _ => 9 / 10) (fun _ => 1)
+def game2 : EventGameForm form2.sig (SyncState (Fin 3) Bool Bool) ℚ :=
+  form2.toGame
 
 /-- the two humans play differently -/
 def humanPol2 : Fin 2 → Fin 3 → FinDist ℚ Bool := fun h _ =>
