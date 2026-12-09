@@ -3500,8 +3500,8 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
   laws), with every proof kept. Version 2 attaches the law to the move and passes a weight per
   move. That was compiled as a layer on the reviewer's port (Section 2.6) and not as a port of
   the core, so the size of step 2 in the new shape is an estimate. The linear value with a
-  replacement at a step (Section 7.2) is compiled as a definition; its defining equation is
-  work of the batch.
+  replacement at a step (Section 7.2) is compiled as a definition, and its defining equation is
+  proved in scratch (`linValueRepl_eq`, Section 7.2).
 - *What depends on the user's answers* (Section 11.3): the first question decides one clause of
   the laws of the record. The order does not depend on the answers.
 - After step 9, part (e) of task 2.1, the 35 axioms, can be specified on the new types.
