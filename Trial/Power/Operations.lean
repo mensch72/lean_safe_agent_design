@@ -40,7 +40,7 @@ sequences; whether the realised values are closed under them is a matter of part
 * **Statements, without proof** (`sorry`; Stage 3, plan task 3.8 (b)): `SyncModel.addHuman_wf`,
   `SyncModel.addHuman_stepLaw`, `SyncModel.prod_wf`, `SyncModel.prod_stepLaw` (independence),
   `IsSync.addGoal`, `IsSync.prod`, `IsSync.prod_nextWaypointAt` (independence at the level of the
-  waypoint chain, at a rate at which neither component is discounted).
+  waypoint chain, without discounting).
 
 ## The product is a partial operation (question E2)
 
@@ -66,19 +66,19 @@ defined for (T4).
   there; and the stage map of the product needs a value for such states that no round reaches.
 * **The kind of a pair of movers** has to be defined for the pairs that own no move (a robot
   paired with a human); it is that of the first component.
-* **The discount weights and the occupation of the product** are taken from the first component.
-  This is an arbitrary choice.  An event game form carries time data that the first domain does
-  not constrain (the user's ruling, 3 December 2026: a discount factor is a parameter of a
-  metric, not of the domain), so the product must fill these fields and nothing in the domain
-  says how.  The type representation has no such fields.
+* **The law of the waiting time of a move of the product** is that of the move of the first
+  component (`notes/model-design.md`, Section 2.11).  A move of the product is a pair of moves at
+  a common stage, and in the first domain the two laws agree (one time unit on the move that ends
+  a round, no wait before); outside it the choice is arbitrary.  The type representation has no
+  such field.
 * **Adding a goal to the data needs a new goal-averaging measure**, because the old one does not
   charge the new label; the closure statement is for the flat case only.
 * **What the product costs in each representation**, as counted in this file, without docstrings.
   As a type: 2 definitions (`SyncModel.prod`, `prodPolicy`), 13 lines; 2 statements, 10 lines.
   As a predicate: 5 definitions (`GameSig.prod`, `Profile.prod`, `syncProdStage`,
   `EventGameForm.syncProd`, `PowerData.prod`), 38 lines; 2 statements, 22 lines, of which the
-  independence statement needs the kernel of the waypoint chain and the hypothesis that neither
-  component is discounted at the rate.  `FinDist.prod` (2 lines) serves both.
+  independence statement needs the kernel of the waypoint chain.  `FinDist.prod` (2 lines) serves
+  both.
 * **The time horizon in each representation**, counted in the same way.  As a type: 1 definition
   (`SyncForm.HasHorizon`), 4 lines; 3 statements with their proofs, 40 lines; 2 helper lemmas, 18
   lines.  As a predicate: 1 definition (`EventGameForm.HasHorizon`), 6 lines; 2 statements with
@@ -426,8 +426,8 @@ end PowerData
 
 /-- **Adding a reach goal does not lead out of the first domain**, in the flat case: the weight
 is 1 and the goal-averaging measure is uniform on the enlarged list. -/
-theorem IsSync.addGoal {S : GameSig} {Γ X Rate K : Type} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] {G : EventGameForm S X Rate K} {D : PowerData S Γ X K} {r : S.M}
+theorem IsSync.addGoal {S : GameSig} {Γ X K : Type} [Field K] [LinearOrder K]
+    [IsStrictOrderedRing K] {G : EventGameForm S X K} {D : PowerData S Γ X K} {r : S.M}
     {stage : X → ℕ} (hGD : IsSync G D r stage) (h : S.M) (t : X → Bool) {pol : Profile S K}
     (hpol : pol.LegalFor h) :
     IsSync G
@@ -461,26 +461,24 @@ def syncProdStage {X₁ X₂ : Type} (stage₁ : X₁ → ℕ) (stage₂ : X₂ 
 
 namespace EventGameForm
 
-variable {S₁ S₂ : GameSig} {X₁ X₂ Rate K : Type}
+variable {S₁ S₂ : GameSig} {X₁ X₂ K : Type}
 
 /-- **The synchronous product of two event game forms with synchronous rounds**: both components
 make their sub-move of the same stage at once.  The stage maps are arguments, because a state in
 which the components are at different stages must have no draw.  The product is a partial
 operation, considered at pairs of states with the same time horizon
-(`EventGameForm.HasHorizon`); at other pairs it stops as soon as one component stops.  The
-discount weights and the occupation kernel are those of the first
-component.  This is an arbitrary choice: an event game form has these fields, and the first
-domain does not constrain them (the user's ruling, 3 December 2026). -/
-def syncProd [Semiring K] (G₁ : EventGameForm S₁ X₁ Rate K) (G₂ : EventGameForm S₂ X₂ Rate K)
-    (stage₁ : X₁ → ℕ) (stage₂ : X₂ → ℕ) : EventGameForm (S₁.prod S₂) (X₁ × X₂) Rate K where
+(`EventGameForm.HasHorizon`); at other pairs it stops as soon as one component stops.  The law of
+the waiting time of a move is that of the move of the first component: in the first domain the
+two laws agree; outside it the choice is arbitrary (`notes/model-design.md`, Section 2.11). -/
+def syncProd [Semiring K] (G₁ : EventGameForm S₁ X₁ K) (G₂ : EventGameForm S₂ X₂ K)
+    (stage₁ : X₁ → ℕ) (stage₂ : X₂ → ℕ) : EventGameForm (S₁.prod S₂) (X₁ × X₂) K where
   info := fun i x => (G₁.info i.1 x.1, G₂.info i.2 x.2)
   pre := fun x =>
     if stage₁ x.1 = stage₂ x.2 then
       ((G₁.pre x.1).prod (G₂.pre x.2)).map fun p => ((p.1.1, p.2.1), (p.1.2, p.2.2))
     else FinDist.zero
-  disc := fun ω x e y => G₁.disc ω x.1 e.1 y.1
-  occ := fun ω x => (G₁.occ ω x.1).map fun z => (z, x.2)
   land := fun e y a => (G₁.land e.1 y.1 a.1).prod (G₂.land e.2 y.2 a.2)
+  hold := fun m => G₁.hold ⟨m.src.1, m.e.1, m.y.1, m.a.1, m.dst.1⟩
   wp := fun e y => G₁.wp e.1 y.1 && G₂.wp e.2 y.2
   rank := fun x => G₁.rank x.1 + G₂.rank x.2
 
@@ -513,34 +511,32 @@ end PowerData
 
 /-- **The synchronous product does not lead out of the first domain**, for two members with the
 same number of humans. -/
-theorem IsSync.prod {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ Rate K : Type} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] {G₁ : EventGameForm S₁ X₁ Rate K} {D₁ : PowerData S₁ Γ₁ X₁ K}
-    {G₂ : EventGameForm S₂ X₂ Rate K} {D₂ : PowerData S₂ Γ₂ X₂ K} {r₁ : S₁.M} {r₂ : S₂.M}
+theorem IsSync.prod {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K] [LinearOrder K]
+    [IsStrictOrderedRing K] {G₁ : EventGameForm S₁ X₁ K} {D₁ : PowerData S₁ Γ₁ X₁ K}
+    {G₂ : EventGameForm S₂ X₂ K} {D₂ : PowerData S₂ Γ₂ X₂ K} {r₁ : S₁.M} {r₂ : S₂.M}
     {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ} (h₁ : IsSync G₁ D₁ r₁ stage₁)
     (h₂ : IsSync G₂ D₂ r₂ stage₂) (hn : D₁.humans.length = D₂.humans.length) :
     IsSync (G₁.syncProd G₂ stage₁ stage₂) (D₁.prod D₂) (r₁, r₂)
       (syncProdStage stage₁ stage₂ (D₁.humans.length + 2)) := by
   sorry
 
-/-- **Independence, for the predicate**, at a rate at which neither component is discounted: at
-a pair of states at which rounds start, and under a product of legal profiles, the kernel of the
-waypoint chain of the product is the product of the two kernels.  Without the hypotheses `hd₁`
-and `hd₂` the statement would depend on the choice of the discount weights of the product, which
-the domain does not determine.  (With the choice made in `EventGameForm.syncProd`, `hd₂` alone
-would do; `hd₁` is kept so that the statement does not rest on that choice.) -/
-theorem IsSync.prod_nextWaypointAt {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ Rate K : Type} [Field K]
-    [LinearOrder K] [IsStrictOrderedRing K] {G₁ : EventGameForm S₁ X₁ Rate K}
-    {D₁ : PowerData S₁ Γ₁ X₁ K} {G₂ : EventGameForm S₂ X₂ Rate K} {D₂ : PowerData S₂ Γ₂ X₂ K}
+/-- **Independence, for the predicate**, without discounting: at a pair of states at which
+rounds start, and under a product of legal profiles, the kernel of the waypoint chain of the
+product is the product of the two kernels.  With a weight on the moves the kernel of a round of
+the product is the weight of one time unit times this product (`notes/model-design.md`,
+Section 2.11). -/
+theorem IsSync.prod_nextWaypointAt {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K]
+    [LinearOrder K] [IsStrictOrderedRing K] {G₁ : EventGameForm S₁ X₁ K}
+    {D₁ : PowerData S₁ Γ₁ X₁ K} {G₂ : EventGameForm S₂ X₂ K} {D₂ : PowerData S₂ Γ₂ X₂ K}
     {r₁ : S₁.M} {r₂ : S₂.M} {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ}
     (h₁ : IsSync G₁ D₁ r₁ stage₁) (h₂ : IsSync G₂ D₂ r₂ stage₂)
-    (hn : D₁.humans.length = D₂.humans.length) (ω : Rate)
-    (hd₁ : ∀ x p, (G₁.pre x).Charges p → G₁.disc ω x p.1 p.2 = 1)
-    (hd₂ : ∀ x p, (G₂.pre x).Charges p → G₂.disc ω x p.1 p.2 = 1) {π₁ : Profile S₁ K}
+    (hn : D₁.humans.length = D₂.humans.length) {π₁ : Profile S₁ K}
     {π₂ : Profile S₂ K} (hπ₁ : π₁.Legal) (hπ₂ : π₂.Legal) {x₁ : X₁} {x₂ : X₂}
     (hx₁ : stage₁ x₁ = 0) (hx₂ : stage₂ x₂ = 0) :
-    (G₁.syncProd G₂ stage₁ stage₂).nextWaypointAt ω (π₁.prod π₂) (x₁, x₂)
-      = Meas.bind (G₁.nextWaypointAt ω π₁ x₁) fun z₁ =>
-          Meas.map (fun z₂ => (z₁, z₂)) (G₂.nextWaypointAt ω π₂ x₂) := by
+    (G₁.syncProd G₂ stage₁ stage₂).nextWaypointAt (fun _ => 1)
+        ((G₁.syncProd G₂ stage₁ stage₂).lift (π₁.prod π₂)) (x₁, x₂)
+      = Meas.bind (G₁.nextWaypointAt (fun _ => 1) (G₁.lift π₁) x₁) fun z₁ =>
+          Meas.map (fun z₂ => (z₁, z₂)) (G₂.nextWaypointAt (fun _ => 1) (G₂.lift π₂) x₂) := by
   sorry
 
 /-! ### The time horizon on event game forms -/
@@ -549,8 +545,8 @@ theorem IsSync.prod_nextWaypointAt {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ 
 remain at `x`.  A state at which a round starts is terminal exactly where `T` is 0; inside a
 round `T` does not change; the waypoint move, which ends the round, lowers `T` by exactly one;
 and no play ends inside a round, without which `T` would not count the rounds that remain. -/
-structure EventGameForm.HasHorizon {S : GameSig} {X Rate K : Type} [Zero K]
-    (G : EventGameForm S X Rate K) (stage : X → ℕ) (T : X → ℕ) : Prop where
+structure EventGameForm.HasHorizon {S : GameSig} {X K : Type} [Zero K]
+    (G : EventGameForm S X K) (stage : X → ℕ) (T : X → ℕ) : Prop where
   /-- a state at which a round starts is terminal exactly where no round remains -/
   terminal_iff : ∀ x, stage x = 0 → (G.isTerminal x = true ↔ T x = 0)
   /-- inside a round the horizon does not change -/
@@ -561,8 +557,8 @@ structure EventGameForm.HasHorizon {S : GameSig} {X Rate K : Type} [Zero K]
   whole : G.WaypointBeforeEnd
 
 /-- a move of the product is a pair of moves of the components, made at a common stage -/
-theorem EventGameForm.syncProd_isMove {S₁ S₂ : GameSig} {X₁ X₂ Rate K : Type} [Semiring K]
-    (G₁ : EventGameForm S₁ X₁ Rate K) (G₂ : EventGameForm S₂ X₂ Rate K) (stage₁ : X₁ → ℕ)
+theorem EventGameForm.syncProd_isMove {S₁ S₂ : GameSig} {X₁ X₂ K : Type} [Semiring K]
+    (G₁ : EventGameForm S₁ X₁ K) (G₂ : EventGameForm S₂ X₂ K) (stage₁ : X₁ → ℕ)
     (stage₂ : X₂ → ℕ) {m : Move (S₁.prod S₂) (X₁ × X₂)}
     (hm : (G₁.syncProd G₂ stage₁ stage₂).IsMove m) :
     stage₁ m.src.1 = stage₂ m.src.2 ∧ G₁.IsMove ⟨m.src.1, m.e.1, m.y.1, m.a.1, m.dst.1⟩ ∧
@@ -589,8 +585,8 @@ theorem EventGameForm.syncProd_isMove {S₁ S₂ : GameSig} {X₁ X₂ Rate K : 
 
 /-- where the components are at the same stage, the product is terminal exactly where one of
 them is -/
-theorem EventGameForm.syncProd_isTerminal {S₁ S₂ : GameSig} {X₁ X₂ Rate K : Type} [Semiring K]
-    (G₁ : EventGameForm S₁ X₁ Rate K) (G₂ : EventGameForm S₂ X₂ Rate K) (stage₁ : X₁ → ℕ)
+theorem EventGameForm.syncProd_isTerminal {S₁ S₂ : GameSig} {X₁ X₂ K : Type} [Semiring K]
+    (G₁ : EventGameForm S₁ X₁ K) (G₂ : EventGameForm S₂ X₂ K) (stage₁ : X₁ → ℕ)
     (stage₂ : X₂ → ℕ) {x : X₁ × X₂} (hst : stage₁ x.1 = stage₂ x.2) :
     (G₁.syncProd G₂ stage₁ stage₂).isTerminal x = (G₁.isTerminal x.1 || G₂.isTerminal x.2) := by
   simp only [EventGameForm.isTerminal, EventGameForm.syncProd, hst, ↓reduceIte, FinDist.map,
@@ -600,9 +596,9 @@ theorem EventGameForm.syncProd_isTerminal {S₁ S₂ : GameSig} {X₁ X₂ Rate 
 
 /-- **The members of the first domain with a time horizon are closed under the product**: the
 horizon of the product is the smaller of the two. -/
-theorem IsSync.prod_hasHorizon {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ Rate K : Type} [Field K]
-    [LinearOrder K] [IsStrictOrderedRing K] {G₁ : EventGameForm S₁ X₁ Rate K}
-    {D₁ : PowerData S₁ Γ₁ X₁ K} {G₂ : EventGameForm S₂ X₂ Rate K} {D₂ : PowerData S₂ Γ₂ X₂ K}
+theorem IsSync.prod_hasHorizon {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K]
+    [LinearOrder K] [IsStrictOrderedRing K] {G₁ : EventGameForm S₁ X₁ K}
+    {D₁ : PowerData S₁ Γ₁ X₁ K} {G₂ : EventGameForm S₂ X₂ K} {D₂ : PowerData S₂ Γ₂ X₂ K}
     {r₁ : S₁.M} {r₂ : S₂.M} {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ}
     (h₁ : IsSync G₁ D₁ r₁ stage₁) (h₂ : IsSync G₂ D₂ r₂ stage₂)
     (hn : D₁.humans.length = D₂.humans.length) {T₁ : X₁ → ℕ} {T₂ : X₂ → ℕ}
@@ -660,9 +656,9 @@ theorem IsSync.prod_hasHorizon {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ Rate
 
 /-- **Equal horizons are kept along a play**, for the predicate: a move of the product from a
 pair of states with the same time horizon leads to a pair with the same time horizon. -/
-theorem IsSync.prod_horizon_eq {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ Rate K : Type} [Field K]
-    [LinearOrder K] [IsStrictOrderedRing K] {G₁ : EventGameForm S₁ X₁ Rate K}
-    {D₁ : PowerData S₁ Γ₁ X₁ K} {G₂ : EventGameForm S₂ X₂ Rate K} {D₂ : PowerData S₂ Γ₂ X₂ K}
+theorem IsSync.prod_horizon_eq {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K]
+    [LinearOrder K] [IsStrictOrderedRing K] {G₁ : EventGameForm S₁ X₁ K}
+    {D₁ : PowerData S₁ Γ₁ X₁ K} {G₂ : EventGameForm S₂ X₂ K} {D₂ : PowerData S₂ Γ₂ X₂ K}
     {r₁ : S₁.M} {r₂ : S₂.M} {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ}
     (h₁ : IsSync G₁ D₁ r₁ stage₁) (h₂ : IsSync G₂ D₂ r₂ stage₂)
     (hn : D₁.humans.length = D₂.humans.length) {T₁ : X₁ → ℕ} {T₂ : X₂ → ℕ}
