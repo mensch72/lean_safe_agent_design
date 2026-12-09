@@ -754,7 +754,7 @@ the mixture is finite and there are no cycles, by the rank law.
 | `moveWeight`, `pathWeight`, `PrefixWeightAgrees` and their `mapK` lemmas | take a state policy (they read the policy, not the rate) |
 | `Metrics/Goals.lean`: `gacBelow`, `gac`, `gacKernel`, `gacStaged`, `gacTable`, `gacMinOver`, `gacMaxOver`, `gacChoiceTable`, `seqKernel`, `seqConst`, `seqCap`, `capability` and their lemmas | w in place of ω; `seqKernel` and `seqCap` take legs (Section 5.3); `seqConst` takes boundary values by the number of cells passed (Section 7.2) |
 | `Bridges/Mathlib.lean`: `stepAtPMF` | with `hw : G.UnitWeight w` and a state policy that is legal at the draws |
-| `Examples/Toy.lean`: `disc`, `occ` | `hold` (`units 1` on the move that ends the event, `none` before); the same values under `WaitLaw.discount 0 (9/10)` |
+| `Examples/Toy.lean`: `disc`, `occ` | `hold` (`units 1` on the move that ends the event, `none` before); under `WaitLaw.discount 0 (9/10)` the same values at the states between events; inside the event the values carry the factor of the move that ends it (`gac` at `sL` and `sR`: 9/20 and 9/25, formerly 1/2 and 2/5) |
 | `Trial/Power/Waypoints.lean`: `nextWaypointAt ω π`, `nextWaypointAt_eq` | `nextWaypointAt w σ`; the same equation |
 | `Trial/Power/Sync.lean`: `toGame F factor mass` and its statements | `toGame F` (Section 8.2); no hypotheses on `factor` and `mass`; `toGame_nextWaypointAt` with the factor δ(`units 1`) |
 | `Trial/Power/Operations.lean`: `syncProd`; `IsSync.prod_nextWaypointAt` | `hold` of the first component; the statement without discounting |
@@ -3495,6 +3495,16 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
 | 8. Objects, then operations | `Trial/Power/Objects.lean`; `Operations.lean` | Sections 8.1, 8.4, 8.5 |
 | 9. Notes and handover | `notes/power-axiomatics.md`, `Trial/README.md`, `HANDOVER.md` | brought in line |
 
+- *Met while implementing* (ruling 37; each is a choice the user may want to revisit).
+  - Step 2 defines `WaitLaw.discount` (with `WaitLaw.weightOf` and `WaitPiece.discount`) in
+    `Core/Wait.lean`, not in step 4's `Trial/Models/Discount.lean` as the table says: the toy
+    reads it (Section 2.12), and the main library does not import the trial library. It is a
+    definition only. The alternative is a weight of its own inside the toy.
+  - Step 2 states `toGame_nextWaypointAt` with the hypothesis that the weight of `WaitLaw.none`
+    is 1 (the sub-moves of a round each carry that weight), and
+    `Staged.linear_withChoice_step_mapK` without weights (`Staged.linear` has none).
+  - `gacMinOver` and `gacMaxOver` apply the weight inside the minimum or maximum, as Section 2.6
+    says; the values are today's only for weights that are not negative on forms with `DrawOnly`.
 - *How far this is tested.* The Lean review ported `Core/Fin.lean` and `Metrics/Goals.lean`
   through steps 2 and 3 in the shape of Version 1 (a law for each draw, a weight function on
   laws), with every proof kept. Version 2 attaches the law to the move and passes a weight per
