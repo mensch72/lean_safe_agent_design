@@ -37,21 +37,21 @@ a non-zero weight (`FinDist.Charges`).
   `SafeAgents.FinDist.isProb_iff_toFinsupp` (`SafeAgents/Core/Dist/FinDist.lean:651`) and
   `SafeAgents.FinDist.isSubProb_iff_toFinsupp` (`SafeAgents/Core/Dist/FinDist.lean:655`).
 - **1.2 The event game form** and its well-formedness `EventGameForm.WF`, with a checker,
-  `SafeAgents.EventGameForm.wfB_iff` (`SafeAgents/Core/Fin.lean:291`); as in the sketch of Stage 0.
+  `SafeAgents.EventGameForm.wfB_iff` (`SafeAgents/Core/Fin.lean:298`); as in the sketch of Stage 0.
 - **1.3 Profiles and closing a model.** For a well-formed form and a legal profile the closed
   kernel is a sub-probability at every rate, `SafeAgents.EventGameForm.stepAt_isSubProb`
-  (`SafeAgents/Core/Fin.lean:556`). The kernel-level deviation lemma: if no member of a group owns
+  (`SafeAgents/Core/Fin.lean:791`). The kernel-level deviation lemma: if no member of a group owns
   a charged pre-event draw at x, replacing the group's policies does not change the denotation of
   the closed kernel at x; at a rate for a group,
-  `SafeAgents.EventGameForm.stepAt_updateGroup` (`SafeAgents/Core/Fin.lean:589`), for one mover
-  `SafeAgents.EventGameForm.stepAt_update` (`SafeAgents/Core/Fin.lean:601`) and, undiscounted,
-  `SafeAgents.EventGameForm.step_update` (`SafeAgents/Core/Fin.lean:608`). The path law: at every
+  `SafeAgents.EventGameForm.stepAt_updateGroup` (`SafeAgents/Core/Fin.lean:823`), for one mover
+  `SafeAgents.EventGameForm.stepAt_update` (`SafeAgents/Core/Fin.lean:835`) and, undiscounted,
+  `SafeAgents.EventGameForm.step_update` (`SafeAgents/Core/Fin.lean:842`). The path law: at every
   fuel n a charged history is terminal or has length n, for a profile on the menu,
-  `SafeAgents.EventGameForm.pathLaw_sound` (`SafeAgents/Core/Fin.lean:703`); and, for a
+  `SafeAgents.EventGameForm.pathLaw_sound` (`SafeAgents/Core/Fin.lean:918`); and, for a
   well-formed form and a legal profile, a history is charged by `pathLawFrom` iff it is a complete
   history whose actions the profile charges, `SafeAgents.EventGameForm.charges_pathLawFrom_iff`
-  (`SafeAgents/Core/Fin.lean:784`); besides `SafeAgents.EventGameForm.pathLaw_isProb`
-  (`SafeAgents/Core/Fin.lean:629`).
+  (`SafeAgents/Core/Fin.lean:1000`); besides `SafeAgents.EventGameForm.pathLaw_isProb`
+  (`SafeAgents/Core/Fin.lean:863`).
 - **1.4 The linear system** V = c + KV on a rank: existence and uniqueness,
   `SafeAgents.linSolve_eq` (`SafeAgents/Core/Linear.lean:118`) and
   `SafeAgents.linSolve_unique` (`SafeAgents/Core/Linear.lean:123`); monotonicity in c,
@@ -86,35 +86,35 @@ a non-zero weight (`FinDist.Charges`).
 - **1.7 Transfer lemmas** along homomorphisms φ : K →+* L, in `Core/` and `Metrics/` without the
   responsibility library: the denotation and every list operation (for example
   `SafeAgents.FinDist.toFinsupp_mapK`); the laws and well-formedness for strictly monotone φ, both
-  ways, `SafeAgents.EventGameForm.wf_mapK_iff` (`SafeAgents/Core/Fin.lean:1165`) and
-  `SafeAgents.Profile.legal_mapK_iff` (`SafeAgents/Core/Fin.lean:1379`); the solver,
+  ways, `SafeAgents.EventGameForm.wf_mapK_iff` (`SafeAgents/Core/Fin.lean:1385`) and
+  `SafeAgents.Profile.legal_mapK_iff` (`SafeAgents/Core/Fin.lean:1595`); the solver,
   `SafeAgents.linSolve_mapK_scalar` (`SafeAgents/Core/Linear.lean:477`); elimination,
   `SafeAgents.elimKernel_mapK` (`SafeAgents/Core/Linear.lean:768`); the event cut,
   `SafeAgents.cutSolve_mapK` (`SafeAgents/Core/Linear.lean:449`); the path law,
-  `SafeAgents.EventGameForm.pathLaw_mapK` (`SafeAgents/Core/Fin.lean:1236`), with reach masses and
-  path weights, `SafeAgents.EventGameForm.prefixMass_mapK` (`SafeAgents/Core/Fin.lean:1255`) and
-  `SafeAgents.EventGameForm.pathWeight_mapK` (`SafeAgents/Core/Fin.lean:1266`); linear values,
-  `SafeAgents.EventGameForm.linValue_mapK` (`SafeAgents/Core/Fin.lean:1276`); staged values,
-  `SafeAgents.EventGameForm.Staged.value_map` (`SafeAgents/Core/Fin.lean:1302`); the metrics,
-  `SafeAgents.EventGameForm.gacMinOver_mapK` (`SafeAgents/Metrics/Goals.lean:228`) and
-  `SafeAgents.EventGameForm.gacMaxOver_mapK` (`SafeAgents/Metrics/Goals.lean:240`) (monotone φ
+  `SafeAgents.EventGameForm.pathLaw_mapK` (`SafeAgents/Core/Fin.lean:1454`), with reach masses and
+  path weights, `SafeAgents.EventGameForm.prefixMass_mapK` (`SafeAgents/Core/Fin.lean:1473`) and
+  `SafeAgents.EventGameForm.pathWeight_mapK` (`SafeAgents/Core/Fin.lean:1484`); linear values,
+  `SafeAgents.EventGameForm.linValue_mapK` (`SafeAgents/Core/Fin.lean:1494`); staged values,
+  `SafeAgents.EventGameForm.Staged.value_map` (`SafeAgents/Core/Fin.lean:1520`); the metrics,
+  `SafeAgents.EventGameForm.gacMinOver_mapK` (`SafeAgents/Metrics/Goals.lean:243`) and
+  `SafeAgents.EventGameForm.gacMaxOver_mapK` (`SafeAgents/Metrics/Goals.lean:256`) (monotone φ
   between linear orders), `SafeAgents.EventGameForm.seqCap_mapK`
-  (`SafeAgents/Metrics/Goals.lean:330`) and `SafeAgents.EventGameForm.capability_mapK`
-  (`SafeAgents/Metrics/Goals.lean:363`).
+  (`SafeAgents/Metrics/Goals.lean:361`) and `SafeAgents.EventGameForm.capability_mapK`
+  (`SafeAgents/Metrics/Goals.lean:395`).
 - **1.8 Exact examples over ℚ.** `Examples/Toy`: two players, chance and an ambiguity move; exact
   values by the table evaluator on the list of reachable states
-  (`SafeAgents.Toy.game_reachable_closed` (`SafeAgents/Examples/Toy.lean:135`)), and their
-  transfer to every ordered field (`SafeAgents.Toy.gac_s0_K` (`SafeAgents/Examples/Toy.lean:169`)).
+  (`SafeAgents.Toy.game_reachable_closed` (`SafeAgents/Examples/Toy.lean:149`)), and their
+  transfer to every ordered field (`SafeAgents.Toy.gac_s0_K` (`SafeAgents/Examples/Toy.lean:185`)).
   `Examples/Lumping` as under 1.6.
 - **1.9 The recursion on the rank.** `rankFix` with its equation and uniqueness,
   `SafeAgents.rankFix_eq` (`SafeAgents/Core/Linear.lean:56`) and `SafeAgents.rankFix_unique`
   (`SafeAgents/Core/Linear.lean:64`). The staged form `Staged`: locality of the linear instance for
   a profile on the menu (`SafeAgents.EventGameForm.Staged.linear_local`
-  (`SafeAgents/Core/Fin.lean:1057`)) and its agreement with the linear system for commutative
-  scalars (`SafeAgents.EventGameForm.Staged.linear_value` (`SafeAgents/Core/Fin.lean:1137`));
+  (`SafeAgents/Core/Fin.lean:1275`)) and its agreement with the linear system for commutative
+  scalars (`SafeAgents.EventGameForm.Staged.linear_value` (`SafeAgents/Core/Fin.lean:1357`));
   locality of the staged form with a choice over chosen movers' actions, for any binary operation
   such as minimum or maximum (`SafeAgents.EventGameForm.Staged.withChoice_local`
-  (`SafeAgents/Core/Fin.lean:906`)). The set-valued instance is task 2.8 (Stage 2); its sketch is
+  (`SafeAgents/Core/Fin.lean:1123`)). The set-valued instance is task 2.8 (Stage 2); its sketch is
   `Trial/CoreSketch/Views.lean`.
 - **1.10 Bounds for the event cut.** `SafeAgents.cutSolve` (`SafeAgents/Core/Linear.lean:280`),
   `cutSolve c k u n`, is the cut after n events with continuation values u. The exact error, over
@@ -140,10 +140,10 @@ a non-zero weight (`FinDist.Charges`).
   (`SafeAgents.reachSorted_pairwise` (`SafeAgents/Core/Eval.lean:327`)) and closed under moves
   (`SafeAgents.reachSorted_closed` (`SafeAgents/Core/Eval.lean:322`)); duplicates are removed by
   construction, without a theorem. For a game form with the rank law,
-  `SafeAgents.EventGameForm.closedB_reachableStates` (`SafeAgents/Core/Fin.lean:1025`): the list
+  `SafeAgents.EventGameForm.closedB_reachableStates` (`SafeAgents/Core/Fin.lean:1242`): the list
   passes the table's check, so for a local staged instance the table's values at states reachable
   from the start equal the reference values
-  (`SafeAgents.EventGameForm.Staged.table_eq_reachable` (`SafeAgents/Core/Fin.lean:1031`)).
+  (`SafeAgents.EventGameForm.Staged.table_eq_reachable` (`SafeAgents/Core/Fin.lean:1248`)).
   Measured once (evidence, not a theorem): a ladder of 2,000 states is listed in seconds.
 
 Findings 3 to 6 of the independent design check of Stage 0 (`DECISIONS.md`, Section 3a) are
