@@ -168,11 +168,11 @@ noncomputable def FinDist.toPMFOption (d : FinDist ℝ α) (h : d.IsSubProb) : P
   d.toFinsupp.toPMFOption h.toFinsupp
 
 /-- **the weighted closed kernel of a real game form, as a `PMF` kernel** with an added
-absorbing state (well-formed game form, legal profile, weights in `[0, 1]`) -/
+absorbing state (well-formed game form, a state policy legal at the draws, weights in `[0, 1]`) -/
 noncomputable def EventGameForm.stepAtPMF {S : GameSig} {X : Type}
-    (G : EventGameForm S X ℝ) (hG : G.WF) {π : Profile S ℝ} (hπ : π.Legal) {w : Move S X → ℝ}
-    (hw : G.UnitWeight w) : Option X → PMF (Option X) :=
-  Meas.toPMFKernel (fun x => (G.stepAt w π x).toFinsupp) (G.stepAt_toFinsupp_isSubProb hG hπ hw)
+    (G : EventGameForm S X ℝ) (hG : G.WF) {σ : StatePolicy S X ℝ} (hσ : σ.LegalAtDraws G)
+    {w : Move S X → ℝ} (hw : G.UnitWeight w) : Option X → PMF (Option X) :=
+  Meas.toPMFKernel (fun x => (G.stepAt w σ x).toFinsupp) (G.stepAt_toFinsupp_isSubProb hG hσ hw)
 
 end Real
 

@@ -220,7 +220,7 @@ Further statements of the view, to be written against the real library (comments
   1/2 and the per-history minimum 0); the condition for equality is open (plan question B6).
 * likelihood: for `ε : List (Move S X) → Prop` decidable,
   `Responsibility.like ag Grp ε σ τ (treeView …) r
-     = ((G.pathLawFrom π' x₀).filter ε).mass`
+     = ((G.pathLawFrom (G.lift π') x₀).filter ε).mass`
   where `π'` is `π` updated by the pure policies of `σ`, `τ` and the resolution `r` (needs C7).
 * reach probability of a node (C27): the product of the chance weights on the path to it, equal
   to `EventGameForm.prefixMass` (the mass of the histories with that prefix under `pathLawFrom`);

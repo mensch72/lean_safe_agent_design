@@ -17,12 +17,21 @@ Layout, in the style of `GTree S O K` of the responsibility library:
   proposition `FinDist.Charges`), with the Boolean checker `wfB`.
 * named predicates that are deliberately *not* part of `WF` (C3, C4, C7): `NoAbsentMindedness`,
   `PerfectRecall`, `TreeShaped`, `InstantSubmoves`, `WaypointBeforeEnd`.
-* `Profile S K` : behavioural policies on labels `(e, b)` (F4, C2); `Profile.update` varies one
-  mover's policy; `moveLaw`, `step`, `pathLaw` close the model.  They are built from `bind`, `map`
-  and `reweight` only, so their denotations are given by the agreement lemmas of `Dist.lean`.
+* `Profile S K` : behavioural policies on labels `(e, b)` (F4, C2), for own policies and for
+  individuals; `Profile.update` varies one mover's policy.
+* `StatePolicy S X K` : what the machinery reads, a weighted list of actions for every pair of an
+  event type and a pre-event state.  A profile lifts to one (`EventGameForm.lift`); a joint
+  policy of a group, which reads the tuple of the members' information states (`InfoPolicy`),
+  lifts by `EventGameForm.liftInfo`; `EventGameForm.closeWith` closes a model with believed
+  behaviour and an own profile.  Legality is relative to a form (`StatePolicy.Legal`), and the
+  laws that need a probability ask it at the draws of the form only
+  (`StatePolicy.LegalAtDraws`).
+* `moveLaw`, `step`, `pathLaw` close the model under a state policy.  They are built from
+  `bind`, `map` and `reweight` only, so their denotations are given by the agreement lemmas of
+  `Dist.lean`.
 * discounting: a metric brings a weight for every move (`w : Move S X → K`, usually
-  `G.weight δ` for a weight function `δ` on laws of waiting times); `moveLawAt w π` and
-  `stepAt w π` reweight the law of one move, and the linear values (`linValue w`) scale the
+  `G.weight δ` for a weight function `δ` on laws of waiting times); `moveLawAt w σ` and
+  `stepAt w σ` reweight the law of one move, and the linear values (`linValue w`) scale the
   contribution and the factor of every move by its weight.
 * `Staged G β γ δ` : the staged structure of one move for the generic recursion on the rank
   (C28), with three value types; `Staged.table_eq` is the agreement lemma of its table evaluator.
@@ -473,6 +482,203 @@ theorem exists_legal [Semiring K] [PartialOrder K] [IsOrderedRing K] :
 
 end Profile
 
+/-! ### State policies and joint policies
+
+The machinery of the core reads a **state policy**: a weighted list of actions for every pair of
+an event type and a pre-event state.  A profile lifts to one (`EventGameForm.lift`): the owner of
+the event reads its information state.  A **joint policy** of a group of movers reads the tuple
+of the members' information states and nothing else of the state (`InfoPolicy`, ruling 12); it
+lifts by `EventGameForm.liftInfo`, and the state policies that read nothing else are exactly the
+lifts (`StatePolicy.readsInfo_iff`). -/
+
+/-- a state policy: for every event type and pre-event state a weighted list of actions -/
+abbrev StatePolicy (S : GameSig) (X K : Type) : Type := S.E → X → FinDist K S.A
+
+/-- a joint policy of a group of movers: for every event type a weighted list of actions, given
+the tuple of the members' information states (`none` for the movers outside the group) -/
+abbrev InfoPolicy (S : GameSig) (K : Type) : Type := S.E → (S.M → Option S.B) → FinDist K S.A
+
+namespace EventGameForm
+
+variable {S : GameSig} {X K : Type} (G : EventGameForm S X K)
+
+/-- the state policy of a profile: the owner of the event reads its information state -/
+def lift (π : Profile S K) : StatePolicy S X K := fun e y => π e (G.infoAt e y)
+
+/-- the tuple of the information states of the members of a group -/
+def infoTuple (grp : S.M → Bool) (y : X) : S.M → Option S.B :=
+  fun i => if grp i = true then some (G.info i y) else none
+
+/-- the state policy of a joint policy of a group -/
+def liftInfo (grp : S.M → Bool) (τ : InfoPolicy S K) : StatePolicy S X K :=
+  fun e y => τ e (G.infoTuple grp y)
+
+end EventGameForm
+
+namespace StatePolicy
+
+variable {S : GameSig} {X K : Type}
+
+/-- at every pair of an event type and a pre-event state, only actions of the menu are
+charged -/
+def OnMenu [Zero K] (σ : StatePolicy S X K) (G : EventGameForm S X K) : Prop :=
+  ∀ e y a, (σ e y).Charges a → a ∈ G.menuAt e y
+
+/-- **A legal state policy** of a form: on the menu, and a probability at every pair of an event
+type and a pre-event state whose menu is not empty -/
+structure Legal [Semiring K] [PartialOrder K] (σ : StatePolicy S X K)
+    (G : EventGameForm S X K) : Prop where
+  /-- only actions of the menu are charged, at every pair -/
+  onMenu : σ.OnMenu G
+  /-- a probability where the menu is not empty -/
+  prob : ∀ e y, G.menuAt e y ≠ [] → (σ e y).IsProb
+
+/-- **Legal at the draws** of a form: on the menu at every pair, and a probability at every draw
+that the form makes from some state, where the menu is not empty.  The laws of the closed
+kernels ask this. -/
+structure LegalAtDraws [Semiring K] [PartialOrder K] (σ : StatePolicy S X K)
+    (G : EventGameForm S X K) : Prop where
+  /-- only actions of the menu are charged, at every pair -/
+  onMenu : σ.OnMenu G
+  /-- a probability at every draw of the form whose menu is not empty -/
+  prob : ∀ x p, (G.pre x).Charges p → G.menuAt p.1 p.2 ≠ [] → (σ p.1 p.2).IsProb
+
+/-- a legal state policy is legal at the draws -/
+theorem Legal.atDraws [Semiring K] [PartialOrder K] {σ : StatePolicy S X K}
+    {G : EventGameForm S X K} (h : σ.Legal G) : σ.LegalAtDraws G :=
+  ⟨h.onMenu, fun _ p _ hne => h.prob p.1 p.2 hne⟩
+
+/-- replace the policies of a group of movers -/
+def updateGroup (σ : StatePolicy S X K) (g : S.M → Bool) (σ' : StatePolicy S X K) :
+    StatePolicy S X K :=
+  fun e => if g (S.owner e) then σ' e else σ e
+
+/-- replace the policy of mover `i` by that of `σ'`; all other movers keep theirs -/
+def update (σ : StatePolicy S X K) (i : S.M) (σ' : StatePolicy S X K) : StatePolicy S X K :=
+  fun e => if S.owner e = i then σ' e else σ e
+
+private theorem update_eq_updateGroup (σ σ' : StatePolicy S X K) (i : S.M) :
+    σ.update i σ' = σ.updateGroup (fun j => decide (j = i)) σ' := by
+  funext e
+  simp [update, updateGroup]
+
+/-- change of scalars -/
+def mapK {L : Type} (φ : K → L) (σ : StatePolicy S X K) : StatePolicy S X L :=
+  fun e y => (σ e y).mapK φ
+
+/-- **reads the information states of a group** (ruling 12): on the event types of the group,
+the state policy reads the pre-event state only through the tuple of the members' information
+states -/
+def ReadsInfo (G : EventGameForm S X K) (grp : S.M → Bool) (σ : StatePolicy S X K) : Prop :=
+  ∀ e, grp (S.owner e) = true → ∀ y y',
+    (∀ i, grp i = true → G.info i y = G.info i y') → σ e y = σ e y'
+
+end StatePolicy
+
+/-- the lift of a joint policy reads the information states of its group, by construction -/
+theorem EventGameForm.liftInfo_readsInfo {S : GameSig} {X K : Type} (G : EventGameForm S X K)
+    (grp : S.M → Bool) (τ : InfoPolicy S K) : (G.liftInfo grp τ).ReadsInfo G grp := by
+  intro e _ y y' h
+  have ht : G.infoTuple grp y = G.infoTuple grp y' := by
+    funext i
+    unfold EventGameForm.infoTuple
+    split_ifs with hi
+    · rw [h i hi]
+    · rfl
+  simp only [EventGameForm.liftInfo, ht]
+
+/-- **the state policies that read the information states of a group are the lifts of joint
+policies of the group**, on the group's event types (classical choice of a state for every
+tuple) -/
+theorem StatePolicy.readsInfo_iff {S : GameSig} {X K : Type} (G : EventGameForm S X K)
+    (grp : S.M → Bool) (σ : StatePolicy S X K) :
+    σ.ReadsInfo G grp ↔
+      ∃ τ : InfoPolicy S K, ∀ e, grp (S.owner e) = true → σ e = G.liftInfo grp τ e := by
+  classical
+  constructor
+  · intro hσ
+    refine ⟨fun e t => if h : ∃ y, G.infoTuple grp y = t then σ e h.choose else FinDist.zero,
+      fun e he => ?_⟩
+    funext y
+    have hex : ∃ y', G.infoTuple grp y' = G.infoTuple grp y := ⟨y, rfl⟩
+    rw [EventGameForm.liftInfo, dite_eq_left_of_eq_true (eq_true hex)]
+    refine hσ e he _ _ fun i hi => ?_
+    have h := congrFun hex.choose_spec i
+    simp only [EventGameForm.infoTuple, hi, ↓reduceIte, Option.some.injEq] at h
+    exact h.symm
+  · rintro ⟨τ, hτ⟩ e he y y' h
+    rw [hτ e he]
+    exact G.liftInfo_readsInfo grp τ e he y y' h
+
+/-! #### Closing a model with believed behaviour and an own profile -/
+
+/-- the believed players, for the modeller's own movers `own` (ruling 17): the players that are
+not its own -/
+def believed (S : GameSig) (own : S.M → Bool) (i : S.M) : Bool :=
+  decide (S.kind i = Kind.player) && !own i
+
+/-- **the state policy of a closed model**: the believed players follow the joint policy `τ`,
+which reads the tuple of their information states; the other movers (the modeller's own movers,
+chance, the ambiguity agent) follow the profile `π` -/
+def EventGameForm.closeWith {S : GameSig} {X K : Type} (G : EventGameForm S X K)
+    (own : S.M → Bool) (π : Profile S K) (τ : InfoPolicy S K) : StatePolicy S X K := fun e y =>
+  if believed S own (S.owner e) = true then G.liftInfo (believed S own) τ e y
+  else π e (G.infoAt e y)
+
+namespace InfoPolicy
+
+variable {S : GameSig} {X K : Type}
+
+/-- **a joint policy legal on a group**: its lift is on the menu at every pair of an event type
+of the group and a pre-event state, and a probability at the draws of the form that belong to
+the group, where the menu is not empty -/
+structure LegalOn [Semiring K] [PartialOrder K] (τ : InfoPolicy S K) (G : EventGameForm S X K)
+    (grp : S.M → Bool) : Prop where
+  /-- only actions of the menu are charged, at the group's event types -/
+  onMenu : ∀ e, grp (S.owner e) = true → ∀ y a,
+    (G.liftInfo grp τ e y).Charges a → a ∈ G.menuAt e y
+  /-- a probability at the group's draws whose menu is not empty -/
+  prob : ∀ x p, (G.pre x).Charges p → grp (S.owner p.1) = true → G.menuAt p.1 p.2 ≠ [] →
+    (G.liftInfo grp τ p.1 p.2).IsProb
+
+/-- **uncorrelated on a group**, up to denotation: every member's law is a function of its own
+information state -/
+def Uncorrelated [Semiring K] (τ : InfoPolicy S K) (grp : S.M → Bool) : Prop :=
+  ∃ π : Profile S K, ∀ e, grp (S.owner e) = true → ∀ t b, t (S.owner e) = some b →
+    (τ e t).toFinsupp = (π e b).toFinsupp
+
+/-- **uncorrelated at the draws of a form**: at every draw that the form makes for a member of
+the group, the law of the action is a function of that member's own information state -/
+def UncorrelatedAtDraws [Semiring K] (τ : InfoPolicy S K) (G : EventGameForm S X K)
+    (grp : S.M → Bool) : Prop :=
+  ∃ π : Profile S K, ∀ x p, (G.pre x).Charges p → grp (S.owner p.1) = true →
+    (G.liftInfo grp τ p.1 p.2).toFinsupp = (π p.1 (G.infoAt p.1 p.2)).toFinsupp
+
+/-- uncorrelated on a group implies uncorrelated at the draws of every form -/
+theorem Uncorrelated.atDraws [Semiring K] {τ : InfoPolicy S K} {grp : S.M → Bool}
+    (h : τ.Uncorrelated grp) (G : EventGameForm S X K) : τ.UncorrelatedAtDraws G grp := by
+  obtain ⟨π, hπ⟩ := h
+  refine ⟨π, fun x p _ hg => hπ p.1 hg _ _ ?_⟩
+  simp [EventGameForm.infoTuple, EventGameForm.infoAt, hg]
+
+end InfoPolicy
+
+/-- **a closed model is legal at the draws**, for a legal own profile and a joint policy legal on
+the believed players -/
+theorem EventGameForm.closeWith_legal {S : GameSig} {X K : Type} [Semiring K] [PartialOrder K]
+    (G : EventGameForm S X K) (own : S.M → Bool) {π : Profile S K} (hπ : π.Legal)
+    {τ : InfoPolicy S K} (hτ : τ.LegalOn G (believed S own)) :
+    (G.closeWith own π τ).LegalAtDraws G := by
+  refine ⟨fun e y a ha => ?_, fun x p hp hne => ?_⟩
+  · unfold EventGameForm.closeWith at ha
+    split_ifs at ha with h
+    · exact hτ.onMenu e h y a ha
+    · exact hπ.onMenu e _ a ha
+  · unfold EventGameForm.closeWith
+    split_ifs with h
+    · exact hτ.prob x p hp h hne
+    · exact hπ.prob p.1 _ hne
+
 namespace EventGameForm
 
 variable {S : GameSig} {X K : Type} (G : EventGameForm S X K)
@@ -485,49 +691,49 @@ section Closed
 
 variable [Semiring K]
 
-/-- the undiscounted law of one move from `x` under `π`:
-`R(x; e, y) · π(a | e, b(y)) · L_e(y, a; x′)`, as a weighted list of moves -/
-def moveLaw (π : Profile S K) (x : X) : FinDist K (Move S X) :=
+/-- the undiscounted law of one move from `x` under the state policy `σ`:
+`R(x; e, y) · σ(a | e, y) · L_e(y, a; x′)`, as a weighted list of moves -/
+def moveLaw (σ : StatePolicy S X K) (x : X) : FinDist K (Move S X) :=
   (G.pre x).bind fun p =>
-    (π p.1 (G.infoAt p.1 p.2)).bind fun a =>
+    (σ p.1 p.2).bind fun a =>
       (G.land p.1 p.2 a).map fun x' => ⟨x, p.1, p.2, a, x'⟩
 
-/-- the law of one move from `x` under `π`, every move weighted by `w`: the weight of a move is
+/-- the law of one move from `x` under `σ`, every move weighted by `w`: the weight of a move is
 known only once the landing state is drawn, so the finished move is reweighted -/
-def moveLawAt (w : Move S X → K) (π : Profile S K) (x : X) : FinDist K (Move S X) :=
-  (G.moveLaw π x).reweight w
+def moveLawAt (w : Move S X → K) (σ : StatePolicy S X K) (x : X) : FinDist K (Move S X) :=
+  (G.moveLaw σ x).reweight w
 
 /-- the closed one-step kernel with the weight `w` of every move -/
-def stepAt (w : Move S X → K) (π : Profile S K) : FinKernel K X X := fun x =>
-  (G.moveLawAt w π x).map Move.dst
+def stepAt (w : Move S X → K) (σ : StatePolicy S X K) : FinKernel K X X := fun x =>
+  (G.moveLawAt w σ x).map Move.dst
 
 /-- the closed undiscounted one-step kernel -/
-def step (π : Profile S K) : FinKernel K X X := fun x => (G.moveLaw π x).map Move.dst
+def step (σ : StatePolicy S X K) : FinKernel K X X := fun x => (G.moveLaw σ x).map Move.dst
 
 /-- the denotation of the closed kernel, as a composition of the denotations of the data -/
-theorem step_toFinsupp (π : Profile S K) (x : X) :
-    (G.step π x).toFinsupp
+theorem step_toFinsupp (σ : StatePolicy S X K) (x : X) :
+    (G.step σ x).toFinsupp
       = Meas.map Move.dst (Meas.bind (G.pre x).toFinsupp fun p =>
-          Meas.bind (π p.1 (G.infoAt p.1 p.2)).toFinsupp fun a =>
+          Meas.bind (σ p.1 p.2).toFinsupp fun a =>
             Meas.map (fun x' => (⟨x, p.1, p.2, a, x'⟩ : Move S X))
               (G.land p.1 p.2 a).toFinsupp) := by
   simp only [step, moveLaw, FinDist.toFinsupp_map, FinDist.toFinsupp_bind]
 
 /-- a move charged by the law of one move is a move of the game form from `x`, and its action is
-charged by the profile -/
-theorem moveLaw_charges {π : Profile S K} (hπ : π.OnMenu) {x : X} {m : Move S X}
-    (h : (G.moveLaw π x).Charges m) :
-    m.src = x ∧ G.IsMove m ∧ (π m.e (G.infoAt m.e m.y)).Charges m.a := by
+charged by the state policy -/
+theorem moveLaw_charges {σ : StatePolicy S X K} (hσ : σ.OnMenu G) {x : X} {m : Move S X}
+    (h : (G.moveLaw σ x).Charges m) :
+    m.src = x ∧ G.IsMove m ∧ (σ m.e m.y).Charges m.a := by
   obtain ⟨p, hp, h1⟩ := FinDist.Charges.of_bind h
   obtain ⟨a, ha, h2⟩ := FinDist.Charges.of_bind h1
   obtain ⟨x', hx', rfl⟩ := FinDist.charges_map_iff.1 h2
-  exact ⟨rfl, ⟨hp, hπ _ _ a ha, hx'⟩, ha⟩
+  exact ⟨rfl, ⟨hp, hσ _ _ a ha, hx'⟩, ha⟩
 
 /-- the same with weights -/
-theorem moveLawAt_charges {π : Profile S K} (hπ : π.OnMenu) {w : Move S X → K} {x : X}
-    {m : Move S X} (h : (G.moveLawAt w π x).Charges m) :
-    m.src = x ∧ G.IsMove m ∧ (π m.e (G.infoAt m.e m.y)).Charges m.a :=
-  G.moveLaw_charges hπ (FinDist.charges_reweight h)
+theorem moveLawAt_charges {σ : StatePolicy S X K} (hσ : σ.OnMenu G) {w : Move S X → K} {x : X}
+    {m : Move S X} (h : (G.moveLawAt w σ x).Charges m) :
+    m.src = x ∧ G.IsMove m ∧ (σ m.e m.y).Charges m.a :=
+  G.moveLaw_charges hσ (FinDist.charges_reweight h)
 
 /-! #### Laws of the closed kernels -/
 
@@ -550,46 +756,46 @@ theorem pre_isSubProb (hG : G.WF) (x : X) : (G.pre x).IsSubProb := by
 
 /-- the inner stage of a move (the owner's action, then the landing) is a probability at every
 charged draw -/
-theorem moveInner_isProb (hG : G.WF) {π : Profile S K} (hπ : π.Legal) {x : X} {p : S.E × X}
-    (hch : (G.pre x).Charges p) :
-    ((π p.1 (G.infoAt p.1 p.2)).bind fun a =>
+theorem moveInner_isProb (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.LegalAtDraws G) {x : X}
+    {p : S.E × X} (hch : (G.pre x).Charges p) :
+    ((σ p.1 p.2).bind fun a =>
       (G.land p.1 p.2 a).map fun x' => (⟨x, p.1, p.2, a, x'⟩ : Move S X)).IsProb :=
-  FinDist.IsProb.bind (hπ.prob p.1 (G.infoAt p.1 p.2) (hG.menu_ok x p hch).1)
-    fun q hq hqw => (hG.land_prob x p hch q.1 (hπ.onMenu _ _ q.1 ⟨q.2, hq, hqw⟩)).map _
+  FinDist.IsProb.bind (hσ.prob x p hch (hG.menu_ok x p hch).1)
+    fun q hq hqw => (hG.land_prob x p hch q.1 (hσ.onMenu _ _ q.1 ⟨q.2, hq, hqw⟩)).map _
 
 /-- at a non-terminal state the undiscounted law of one move is a probability -/
-theorem moveLaw_isProb (hG : G.WF) {π : Profile S K} (hπ : π.Legal) {x : X}
-    (ht : G.isTerminal x = false) : (G.moveLaw π x).IsProb :=
+theorem moveLaw_isProb (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.LegalAtDraws G) {x : X}
+    (ht : G.isTerminal x = false) : (G.moveLaw σ x).IsProb :=
   FinDist.IsProb.bind ⟨hG.pre_nonneg x, (hG.pre_mass x).resolve_left (by simp [ht])⟩
-    fun p hp hw => G.moveInner_isProb hG hπ ⟨p.2, hp, hw⟩
+    fun p hp hw => G.moveInner_isProb hG hσ ⟨p.2, hp, hw⟩
 
 /-- the closed undiscounted kernel is a probability at every non-terminal state -/
-theorem step_isProb (hG : G.WF) {π : Profile S K} (hπ : π.Legal) {x : X}
-    (ht : G.isTerminal x = false) : (G.step π x).IsProb :=
-  (G.moveLaw_isProb hG hπ ht).map _
+theorem step_isProb (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.LegalAtDraws G) {x : X}
+    (ht : G.isTerminal x = false) : (G.step σ x).IsProb :=
+  (G.moveLaw_isProb hG hσ ht).map _
 
 /-- the undiscounted law of one move is a sub-probability (mass zero at terminal states) -/
-theorem moveLaw_isSubProb (hG : G.WF) {π : Profile S K} (hπ : π.Legal) (x : X) :
-    (G.moveLaw π x).IsSubProb :=
+theorem moveLaw_isSubProb (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.LegalAtDraws G) (x : X) :
+    (G.moveLaw σ x).IsSubProb :=
   FinDist.IsSubProb.bind (G.pre_isSubProb hG x)
-    fun p hp hw => (G.moveInner_isProb hG hπ ⟨p.2, hp, hw⟩).isSubProb
+    fun p hp hw => (G.moveInner_isProb hG hσ ⟨p.2, hp, hw⟩).isSubProb
 
 /-- the weighted law of one move is a sub-probability, for weights in `[0, 1]` -/
-theorem moveLawAt_isSubProb (hG : G.WF) {π : Profile S K} (hπ : π.Legal) {w : Move S X → K}
-    (hw : G.UnitWeight w) (x : X) : (G.moveLawAt w π x).IsSubProb :=
-  FinDist.IsSubProb.reweight (G.moveLaw_isSubProb hG hπ x) fun p hp hne =>
-    hw p.1 (G.moveLaw_charges hπ.onMenu ⟨p.2, hp, hne⟩).2.1
+theorem moveLawAt_isSubProb (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.LegalAtDraws G)
+    {w : Move S X → K} (hw : G.UnitWeight w) (x : X) : (G.moveLawAt w σ x).IsSubProb :=
+  FinDist.IsSubProb.reweight (G.moveLaw_isSubProb hG hσ x) fun p hp hne =>
+    hw p.1 (G.moveLaw_charges hσ.onMenu ⟨p.2, hp, hne⟩).2.1
 
 /-- **the weighted closed kernel is a sub-probability**, on the data and on the reference
 layer -/
-theorem stepAt_isSubProb (hG : G.WF) {π : Profile S K} (hπ : π.Legal) {w : Move S X → K}
-    (hw : G.UnitWeight w) (x : X) : (G.stepAt w π x).IsSubProb :=
-  (G.moveLawAt_isSubProb hG hπ hw x).map _
+theorem stepAt_isSubProb (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.LegalAtDraws G)
+    {w : Move S X → K} (hw : G.UnitWeight w) (x : X) : (G.stepAt w σ x).IsSubProb :=
+  (G.moveLawAt_isSubProb hG hσ hw x).map _
 
-theorem stepAt_toFinsupp_isSubProb (hG : G.WF) {π : Profile S K} (hπ : π.Legal)
+theorem stepAt_toFinsupp_isSubProb (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.LegalAtDraws G)
     {w : Move S X → K} (hw : G.UnitWeight w) (x : X) :
-    Meas.IsSubProb (G.stepAt w π x).toFinsupp :=
-  (G.stepAt_isSubProb hG hπ hw x).toFinsupp
+    Meas.IsSubProb (G.stepAt w σ x).toFinsupp :=
+  (G.stepAt_isSubProb hG hσ hw x).toFinsupp
 
 end Laws
 
@@ -600,62 +806,62 @@ statements are on the reference layer: the lists may differ in entries of weight
 
 section Deviation
 
-variable (π σ : Profile S K) (g : S.M → Bool) {x : X}
+variable (σ σ' : StatePolicy S X K) (g : S.M → Bool) {x : X}
   (h : ∀ p, (G.pre x).Charges p → g (S.owner p.1) = false)
 include h
 
 theorem moveLaw_updateGroup :
-    (G.moveLaw (π.updateGroup g σ) x).toFinsupp = (G.moveLaw π x).toFinsupp :=
+    (G.moveLaw (σ.updateGroup g σ') x).toFinsupp = (G.moveLaw σ x).toFinsupp :=
   FinDist.toFinsupp_bind_congr _ fun p hp => by
-    simp only [Profile.updateGroup, h p hp, Bool.false_eq_true, ↓reduceIte]
+    simp only [StatePolicy.updateGroup, h p hp, Bool.false_eq_true, ↓reduceIte]
 
 theorem moveLawAt_updateGroup (w : Move S X → K) :
-    (G.moveLawAt w (π.updateGroup g σ) x).toFinsupp = (G.moveLawAt w π x).toFinsupp := by
-  simp only [moveLawAt, FinDist.toFinsupp_reweight, G.moveLaw_updateGroup π σ g h]
+    (G.moveLawAt w (σ.updateGroup g σ') x).toFinsupp = (G.moveLawAt w σ x).toFinsupp := by
+  simp only [moveLawAt, FinDist.toFinsupp_reweight, G.moveLaw_updateGroup σ σ' g h]
 
 /-- **the deviation lemma**, with weights -/
 theorem stepAt_updateGroup (w : Move S X → K) :
-    (G.stepAt w (π.updateGroup g σ) x).toFinsupp = (G.stepAt w π x).toFinsupp := by
-  simp only [stepAt, FinDist.toFinsupp_map, G.moveLawAt_updateGroup π σ g h w]
+    (G.stepAt w (σ.updateGroup g σ') x).toFinsupp = (G.stepAt w σ x).toFinsupp := by
+  simp only [stepAt, FinDist.toFinsupp_map, G.moveLawAt_updateGroup σ σ' g h w]
 
 /-- **the deviation lemma**, undiscounted -/
 theorem step_updateGroup :
-    (G.step (π.updateGroup g σ) x).toFinsupp = (G.step π x).toFinsupp := by
-  simp only [step, FinDist.toFinsupp_map, G.moveLaw_updateGroup π σ g h]
+    (G.step (σ.updateGroup g σ') x).toFinsupp = (G.step σ x).toFinsupp := by
+  simp only [step, FinDist.toFinsupp_map, G.moveLaw_updateGroup σ σ' g h]
 
 end Deviation
 
 /-- the deviation lemma for one mover, with weights -/
-theorem stepAt_update (π σ : Profile S K) (i : S.M) {x : X}
+theorem stepAt_update (σ σ' : StatePolicy S X K) (i : S.M) {x : X}
     (h : ∀ p, (G.pre x).Charges p → S.owner p.1 ≠ i) (w : Move S X → K) :
-    (G.stepAt w (π.update i σ) x).toFinsupp = (G.stepAt w π x).toFinsupp := by
-  rw [Profile.update_eq_updateGroup]
-  exact G.stepAt_updateGroup π σ _ (fun p hp => by simpa using h p hp) w
+    (G.stepAt w (σ.update i σ') x).toFinsupp = (G.stepAt w σ x).toFinsupp := by
+  rw [StatePolicy.update_eq_updateGroup]
+  exact G.stepAt_updateGroup σ σ' _ (fun p hp => by simpa using h p hp) w
 
 /-- the deviation lemma for one mover, undiscounted -/
-theorem step_update (π σ : Profile S K) (i : S.M) {x : X}
+theorem step_update (σ σ' : StatePolicy S X K) (i : S.M) {x : X}
     (h : ∀ p, (G.pre x).Charges p → S.owner p.1 ≠ i) :
-    (G.step (π.update i σ) x).toFinsupp = (G.step π x).toFinsupp := by
-  rw [Profile.update_eq_updateGroup]
-  exact G.step_updateGroup π σ _ fun p hp => by simpa using h p hp
+    (G.step (σ.update i σ') x).toFinsupp = (G.step σ x).toFinsupp := by
+  rw [StatePolicy.update_eq_updateGroup]
+  exact G.step_updateGroup σ σ' _ fun p hp => by simpa using h p hp
 
 /-- **The path law** with fuel `n`: the weighted list of histories from `x`, a finite composition
 of `moveLaw`; it stops at terminal states (an `n`-step state law would lose its mass there).
 Structural in the fuel. -/
-def pathLaw (π : Profile S K) : ℕ → X → FinDist K (List (Move S X))
+def pathLaw (σ : StatePolicy S X K) : ℕ → X → FinDist K (List (Move S X))
   | 0, _ => FinDist.pure []
   | n + 1, x =>
       if G.isTerminal x then FinDist.pure []
-      else (G.moveLaw π x).bind fun m => (pathLaw π n m.dst).map (m :: ·)
+      else (G.moveLaw σ x).bind fun m => (pathLaw σ n m.dst).map (m :: ·)
 
 /-- the path law from `x`: the rank bounds the number of moves -/
-def pathLawFrom (π : Profile S K) (x : X) : FinDist K (List (Move S X)) :=
-  G.pathLaw π (G.rank x) x
+def pathLawFrom (σ : StatePolicy S X K) (x : X) : FinDist K (List (Move S X)) :=
+  G.pathLaw σ (G.rank x) x
 
-/-- the path law of a well-formed game form under a legal profile is a probability, for every
-fuel -/
-theorem pathLaw_isProb [PartialOrder K] [IsOrderedRing K] (hG : G.WF) (π : Profile S K)
-    (hπ : π.Legal) : ∀ n x, (G.pathLaw π n x).IsProb := by
+/-- the path law of a well-formed game form under a state policy legal at the draws is a
+probability, for every fuel -/
+theorem pathLaw_isProb [PartialOrder K] [IsOrderedRing K] (hG : G.WF) (σ : StatePolicy S X K)
+    (hσ : σ.LegalAtDraws G) : ∀ n x, (G.pathLaw σ n x).IsProb := by
   intro n
   induction n with
   | zero => intro x; exact FinDist.isProb_pure _
@@ -671,16 +877,16 @@ theorem pathLaw_isProb [PartialOrder K] [IsOrderedRing K] (hG : G.WF) (π : Prof
         · intro p hp hw
           have hch : (G.pre x).Charges p.1 := ⟨p.2, hp, hw⟩
           have hmenu := (hG.menu_ok x p.1 hch).1
-          apply FinDist.IsProb.bind (hπ.prob p.1.1 (G.infoAt p.1.1 p.1.2) hmenu)
+          apply FinDist.IsProb.bind (hσ.prob x p.1 hch hmenu)
           intro q hq hqw
-          exact (hG.land_prob x p.1 hch q.1 (hπ.onMenu _ _ q.1 ⟨q.2, hq, hqw⟩)).map _
+          exact (hG.land_prob x p.1 hch q.1 (hσ.onMenu _ _ q.1 ⟨q.2, hq, hqw⟩)).map _
       · intro p _ _
         exact (ih p.1.dst).map _
 
 /-- the denoted path law from a state is a probability measure on histories -/
-theorem pathLawFrom_isProb [PartialOrder K] [IsOrderedRing K] (hG : G.WF) (π : Profile S K)
-    (hπ : π.Legal) (x : X) : Meas.IsProb (G.pathLawFrom π x).toFinsupp :=
-  (G.pathLaw_isProb hG π hπ _ x).toFinsupp
+theorem pathLawFrom_isProb [PartialOrder K] [IsOrderedRing K] (hG : G.WF) (σ : StatePolicy S X K)
+    (hσ : σ.LegalAtDraws G) (x : X) : Meas.IsProb (G.pathLawFrom σ x).toFinsupp :=
+  (G.pathLaw_isProb hG σ hσ _ x).toFinsupp
 
 /-! #### The path law lists exactly the complete histories -/
 
@@ -700,19 +906,19 @@ theorem rank_endState_add_length (hG : G.RankLaw) :
     rw [endState_cons, List.length_cons, ← hs]
     omega
 
-theorem moveLaw_charges_of [NoZeroDivisors K] {π : Profile S K} {m : Move S X} (hm : G.IsMove m)
-    (ha : (π m.e (G.infoAt m.e m.y)).Charges m.a) : (G.moveLaw π m.src).Charges m := by
+theorem moveLaw_charges_of [NoZeroDivisors K] {σ : StatePolicy S X K} {m : Move S X}
+    (hm : G.IsMove m) (ha : (σ m.e m.y).Charges m.a) : (G.moveLaw σ m.src).Charges m := by
   obtain ⟨src, e, y, a, dst⟩ := m
   obtain ⟨hpre, -, hland⟩ := hm
   exact FinDist.charges_bind hpre
     (FinDist.charges_bind ha (FinDist.charges_map_iff.2 ⟨dst, hland, rfl⟩))
 
 /-- soundness with fuel: a charged entry of the path law is a history, which ends at a terminal
-state or uses all the fuel, and whose actions the profile charges -/
-theorem pathLaw_sound {π : Profile S K} (hπ : π.OnMenu) :
-    ∀ n x h, (G.pathLaw π n x).Charges h →
+state or uses all the fuel, and whose actions the state policy charges -/
+theorem pathLaw_sound {σ : StatePolicy S X K} (hσ : σ.OnMenu G) :
+    ∀ n x h, (G.pathLaw σ n x).Charges h →
       G.IsHistory x h ∧ (G.isTerminal (endState x h) = true ∨ h.length = n) ∧
-        ∀ m ∈ h, (π m.e (G.infoAt m.e m.y)).Charges m.a := by
+        ∀ m ∈ h, (σ m.e m.y).Charges m.a := by
   intro n
   induction n with
   | zero =>
@@ -727,7 +933,7 @@ theorem pathLaw_sound {π : Profile S K} (hπ : π.OnMenu) :
       simp [IsHistory, endState, ht]
     · obtain ⟨m, hm, h1⟩ := FinDist.Charges.of_bind hc
       obtain ⟨t, ht', rfl⟩ := FinDist.charges_map_iff.1 h1
-      obtain ⟨hs, hmv, ha⟩ := G.moveLaw_charges hπ hm
+      obtain ⟨hs, hmv, ha⟩ := G.moveLaw_charges hσ hm
       obtain ⟨hh, hend, hact⟩ := ih m.dst t ht'
       refine ⟨⟨hs, hmv, hh⟩, ?_, ?_⟩
       · rw [endState_cons, List.length_cons]
@@ -738,10 +944,10 @@ theorem pathLaw_sound {π : Profile S K} (hπ : π.OnMenu) :
         · exact hact m' hm'
 
 /-- completeness with fuel: a history that ends at a terminal state, fits the fuel and whose
-actions the profile charges is charged by the path law -/
-theorem pathLaw_charges_of [NoZeroDivisors K] [Nontrivial K] (π : Profile S K) :
+actions the state policy charges is charged by the path law -/
+theorem pathLaw_charges_of [NoZeroDivisors K] [Nontrivial K] (σ : StatePolicy S X K) :
     ∀ n x h, G.IsHistory x h → G.isTerminal (endState x h) = true → h.length ≤ n →
-      (∀ m ∈ h, (π m.e (G.infoAt m.e m.y)).Charges m.a) → (G.pathLaw π n x).Charges h := by
+      (∀ m ∈ h, (σ m.e m.y).Charges m.a) → (G.pathLaw σ n x).Charges h := by
   intro n
   induction n with
   | zero =>
@@ -772,62 +978,64 @@ theorem pathLaw_charges_of [NoZeroDivisors K] [Nontrivial K] (π : Profile S K) 
       · simp only [List.length_cons] at hl; omega
       · exact fun m' hm' => hact m' (List.mem_cons_of_mem _ hm')
 
-/-- a non-terminal state of a well-formed game form has a move, under a legal profile -/
+/-- a non-terminal state of a well-formed game form has a move, under a state policy legal at
+the draws -/
 theorem exists_move [PartialOrder K] [IsOrderedRing K] [Nontrivial K] (hG : G.WF)
-    {π : Profile S K} (hπ : π.Legal) {x : X} (ht : G.isTerminal x = false) :
+    {σ : StatePolicy S X K} (hσ : σ.LegalAtDraws G) {x : X} (ht : G.isTerminal x = false) :
     ∃ m, G.IsMove m ∧ m.src = x := by
-  have : ∃ q ∈ (G.moveLaw π x).entries, q.2 ≠ 0 := by
+  have : ∃ q ∈ (G.moveLaw σ x).entries, q.2 ≠ 0 := by
     by_contra hc
     simp only [not_exists, not_and, ne_eq, not_not] at hc
-    have h0 : (G.moveLaw π x).mass = 0 := List.sum_eq_zero fun w hw => by
+    have h0 : (G.moveLaw σ x).mass = 0 := List.sum_eq_zero fun w hw => by
       obtain ⟨q, hq, rfl⟩ := List.mem_map.1 hw
       exact hc q hq
-    rw [(G.moveLaw_isProb hG hπ ht).2] at h0
+    rw [(G.moveLaw_isProb hG hσ ht).2] at h0
     exact one_ne_zero h0
   obtain ⟨q, hq, hw⟩ := this
-  obtain ⟨hs, hm, -⟩ := G.moveLaw_charges hπ.onMenu ⟨q.2, hq, hw⟩
+  obtain ⟨hs, hm, -⟩ := G.moveLaw_charges hσ.onMenu ⟨q.2, hq, hw⟩
   exact ⟨q.1, hm, hs⟩
 
 /-- **The path law lists exactly the complete histories**: those that end at a terminal state
-and whose actions the profile charges. -/
+and whose actions the state policy charges. -/
 theorem charges_pathLawFrom_iff [PartialOrder K] [IsOrderedRing K] [NoZeroDivisors K]
-    [Nontrivial K] (hG : G.WF) {π : Profile S K} (hπ : π.Legal) (x : X) (h : List (Move S X)) :
-    (G.pathLawFrom π x).Charges h ↔ G.IsHistory x h ∧ G.isTerminal (endState x h) = true ∧
-      ∀ m ∈ h, (π m.e (G.infoAt m.e m.y)).Charges m.a := by
+    [Nontrivial K] (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.LegalAtDraws G) (x : X)
+    (h : List (Move S X)) :
+    (G.pathLawFrom σ x).Charges h ↔ G.IsHistory x h ∧ G.isTerminal (endState x h) = true ∧
+      ∀ m ∈ h, (σ m.e m.y).Charges m.a := by
   constructor
   · intro hc
-    obtain ⟨hh, hend, hact⟩ := G.pathLaw_sound hπ.onMenu _ x h hc
+    obtain ⟨hh, hend, hact⟩ := G.pathLaw_sound hσ.onMenu _ x h hc
     refine ⟨hh, hend.elim id fun hl => ?_, hact⟩
     have hr := G.rank_endState_add_length hG.rank_lt h x hh
     cases hte : G.isTerminal (endState x h) with
     | true => rfl
     | false =>
       exfalso
-      obtain ⟨m, hm, hs⟩ := G.exists_move hG hπ hte
+      obtain ⟨m, hm, hs⟩ := G.exists_move hG hσ hte
       have := hG.rank_lt m hm
       rw [hs] at this
       omega
   · rintro ⟨hh, hend, hact⟩
-    exact G.pathLaw_charges_of π _ x h hh hend (G.isHistory_length_le hG.rank_lt h x hh) hact
+    exact G.pathLaw_charges_of σ _ x h hh hend (G.isHistory_length_le hG.rank_lt h x hh) hact
 
 /-- the mass of the histories that extend `h`: the probability of reaching the node `h` of the
 unfolding from `x₀` (C27) -/
-def prefixMass [DecidableEq X] (π : Profile S K) (x₀ : X) (h : List (Move S X)) : K :=
-  ((G.pathLawFrom π x₀).filter fun h' => h.isPrefixOf h').mass
+def prefixMass [DecidableEq X] (σ : StatePolicy S X K) (x₀ : X) (h : List (Move S X)) : K :=
+  ((G.pathLawFrom σ x₀).filter fun h' => h.isPrefixOf h').mass
 
-/-- the weight of one move under `π`: the product of the weights of its three stages -/
-def moveWeight [DecidableEq X] (π : Profile S K) (m : Move S X) : K :=
-  (G.pre m.src).weight (m.e, m.y) * (π m.e (G.infoAt m.e m.y)).weight m.a
+/-- the weight of one move under `σ`: the product of the weights of its three stages -/
+def moveWeight [DecidableEq X] (σ : StatePolicy S X K) (m : Move S X) : K :=
+  (G.pre m.src).weight (m.e, m.y) * (σ m.e m.y).weight m.a
     * (G.land m.e m.y m.a).weight m.dst
 
 /-- the weight of a history prefix: the product of the weights of its moves -/
-def pathWeight [DecidableEq X] (π : Profile S K) (h : List (Move S X)) : K :=
-  (h.map (G.moveWeight π)).prod
+def pathWeight [DecidableEq X] (σ : StatePolicy S X K) (h : List (Move S X)) : K :=
+  (h.map (G.moveWeight σ)).prod
 
 /-- statement (not proved; Stage 1): the mass of the histories that extend a history is the
 product of the weights of its moves -/
-def PrefixWeightAgrees [PartialOrder K] [DecidableEq X] (π : Profile S K) (x₀ : X) : Prop :=
-  G.WF → π.Legal → ∀ h, G.IsHistory x₀ h → G.prefixMass π x₀ h = G.pathWeight π h
+def PrefixWeightAgrees [PartialOrder K] [DecidableEq X] (σ : StatePolicy S X K) (x₀ : X) : Prop :=
+  G.WF → σ.LegalAtDraws G → ∀ h, G.IsHistory x₀ h → G.prefixMass σ x₀ h = G.pathWeight σ h
 
 end Closed
 
@@ -936,7 +1144,7 @@ end Staged
 /-! ### The table evaluator of a staged recursion -/
 
 /-- Boolean check for the table evaluator: every move from a listed state lands on a state listed
-later and of lower rank.  It does not depend on the profile or on the metric. -/
+later and of lower rank.  It does not depend on the policy or on the metric. -/
 def closedB [Zero K] [DecidableEq K] [DecidableEq X] (G : EventGameForm S X K) : List X → Bool
   | [] => true
   | x :: xs =>
@@ -1051,22 +1259,22 @@ section LinearMetric
 
 variable [Semiring K] {V : Type} [AddCommMonoid V] [Module K V]
 
-/-- The linear staged recursion under `π`: every move contributes `cm m` (which may depend on the
+/-- The linear staged recursion under `σ`: every move contributes `cm m` (which may depend on the
 whole move, C31) and passes on the value of the landing state with the factor `κ m` (`0` kills
 the continuation); terminal states contribute the continuation value `cont x` (C10).  It has no
 weight of its own: the value with the weight `w` is that for the contribution `w m • cm m` and
 the factor `w m * κ m` (`Staged.linear_value`). -/
-def Staged.linear (G : EventGameForm S X K) (π : Profile S K) (cm : Move S X → V)
+def Staged.linear (G : EventGameForm S X K) (σ : StatePolicy S X K) (cm : Move S X → V)
     (κ : Move S X → K) (cont : X → V) : Staged G V V V where
   draw x q := (if G.isTerminal x then cont x else 0) + (G.pre x).expect fun p => q p.1 p.2
-  act _ e y q := (π e (G.infoAt e y)).expect q
+  act _ e y q := (σ e y).expect q
   land x e y a v := (G.land e y a).expect fun x' =>
     cm ⟨x, e, y, a, x'⟩ + κ ⟨x, e, y, a, x'⟩ • v x'
 
-/-- the linear staged recursion is local when the profile charges menu actions only -/
-theorem Staged.linear_local (G : EventGameForm S X K) (π : Profile S K) (hπ : π.OnMenu)
+/-- the linear staged recursion is local when the state policy charges menu actions only -/
+theorem Staged.linear_local (G : EventGameForm S X K) (σ : StatePolicy S X K) (hσ : σ.OnMenu G)
     (cm : Move S X → V) (κ : Move S X → K) (cont : X → V) :
-    (Staged.linear G π cm κ cont).Local where
+    (Staged.linear G σ cm κ cont).Local where
   draw x q q' h := by
     simp only [Staged.linear]
     congr 1
@@ -1077,7 +1285,7 @@ theorem Staged.linear_local (G : EventGameForm S X K) (π : Profile S K) (hπ : 
     simp only [Staged.linear]
     apply FinDist.expect_congr
     intro p hp hw
-    exact h p.1 (hπ e _ p.1 ⟨p.2, hp, hw⟩)
+    exact h p.1 (hσ e _ p.1 ⟨p.2, hp, hw⟩)
   land x e y a v v' h := by
     simp only [Staged.linear]
     apply FinDist.expect_congr
@@ -1085,28 +1293,28 @@ theorem Staged.linear_local (G : EventGameForm S X K) (π : Profile S K) (hπ : 
     rw [h p.1 ⟨p.2, hp, hw⟩]
 
 /-- the constant of the collapsed linear system -/
-def linConst (π : Profile S K) (cm : Move S X → V) (cont : X → V) (x : X) : V :=
-  (if G.isTerminal x then cont x else 0) + (G.moveLaw π x).expect cm
+def linConst (σ : StatePolicy S X K) (cm : Move S X → V) (cont : X → V) (x : X) : V :=
+  (if G.isTerminal x then cont x else 0) + (G.moveLaw σ x).expect cm
 
 /-- the kernel of the collapsed linear system, as data -/
-def linKernel (π : Profile S K) (κ : Move S X → K) : FinKernel K X X := fun x =>
-  ((G.moveLaw π x).reweight κ).map Move.dst
+def linKernel (σ : StatePolicy S X K) (κ : Move S X → K) : FinKernel K X X := fun x =>
+  ((G.moveLaw σ x).reweight κ).map Move.dst
 
 /-- **A linear metric** with the weight `w` of every move: the solution of `V = c + k V` for
 the collapsed constant and the denotation of the collapsed kernel, where every move contributes
 `w m • cm m` and passes on the value of its landing state with the factor `w m * κ m`.  The
 continuation value `cont` is an argument of every linear metric and is read at terminal states
 only. -/
-noncomputable def linValue (w : Move S X → K) (π : Profile S K) (cm : Move S X → V)
+noncomputable def linValue (w : Move S X → K) (σ : StatePolicy S X K) (cm : Move S X → V)
     (κ : Move S X → K) (cont : X → V) : X → V :=
-  linSolve G.rank (G.linConst π (fun m => w m • cm m) cont)
-    (G.linKernel π fun m => w m * κ m).toKern
+  linSolve G.rank (G.linConst σ (fun m => w m • cm m) cont)
+    (G.linKernel σ fun m => w m * κ m).toKern
 
-/-- the collapsed kernel obeys the rank law when the game form does and the profile charges menu
-actions only -/
-theorem linKernel_rankDecreasing (hG : G.RankLaw) (π : Profile S K) (hπ : π.OnMenu)
-    (κ : Move S X → K) : RankDecreasingL G.rank (G.linKernel π κ) := by
-  have key : ∀ x, ∀ p ∈ (G.linKernel π κ x).entries, p.2 ≠ 0 → G.rank p.1 < G.rank x := by
+/-- the collapsed kernel obeys the rank law when the game form does and the state policy charges
+menu actions only -/
+theorem linKernel_rankDecreasing (hG : G.RankLaw) (σ : StatePolicy S X K) (hσ : σ.OnMenu G)
+    (κ : Move S X → K) : RankDecreasingL G.rank (G.linKernel σ κ) := by
+  have key : ∀ x, ∀ p ∈ (G.linKernel σ κ x).entries, p.2 ≠ 0 → G.rank p.1 < G.rank x := by
     intro x p hp hw
     obtain ⟨p1, hp1, rfl⟩ := FinDist.mem_entries_map.1 hp
     obtain ⟨p2, hp2, rfl⟩ := FinDist.mem_entries_reweight.1 hp1
@@ -1117,17 +1325,17 @@ theorem linKernel_rankDecreasing (hG : G.RankLaw) (π : Profile S K) (hπ : π.O
     have ha : pa.2 ≠ 0 := by rintro h; apply hw; simp [h]
     have hl : pl.2 ≠ 0 := by rintro h; apply hw; simp [h]
     exact hG ⟨x, p4.1.1, p4.1.2, pa.1, pl.1⟩
-      ⟨⟨p4.2, hp4, h4⟩, hπ _ _ pa.1 ⟨pa.2, hpa, ha⟩, ⟨pl.2, hpl, hl⟩⟩
+      ⟨⟨p4.2, hp4, h4⟩, hσ _ _ pa.1 ⟨pa.2, hpa, ha⟩, ⟨pl.2, hpl, hl⟩⟩
   exact fun x y ⟨w, hp, hw⟩ => key x (y, w) hp hw
 
 /-- **Defining equation of a linear metric**, in terms of the data -/
-theorem linValue_eq (hG : G.RankLaw) (w : Move S X → K) (π : Profile S K) (hπ : π.OnMenu)
+theorem linValue_eq (hG : G.RankLaw) (w : Move S X → K) (σ : StatePolicy S X K) (hσ : σ.OnMenu G)
     (cm : Move S X → V) (κ : Move S X → K) (cont : X → V) (x : X) :
-    G.linValue w π cm κ cont x
+    G.linValue w σ cm κ cont x
       = (if G.isTerminal x then cont x else 0)
-        + (G.moveLawAt w π x).expect fun m => cm m + κ m • G.linValue w π cm κ cont m.dst := by
+        + (G.moveLawAt w σ x).expect fun m => cm m + κ m • G.linValue w σ cm κ cont m.dst := by
   unfold linValue
-  rw [linSolve_eq (G.linKernel_rankDecreasing hG π hπ _).toKern]
+  rw [linSolve_eq (G.linKernel_rankDecreasing hG σ hσ _).toKern]
   simp only [linConst, linKernel, moveLawAt, FinKernel.toKern, FinDist.expect_toFinsupp,
     FinDist.expect_map, FinDist.expect_reweight, add_assoc, ← FinDist.expect_add_fun, smul_add,
     mul_smul]
@@ -1136,10 +1344,10 @@ end LinearMetric
 
 /-- the staged linear recursion and the collapsed linear system have the same one-step operator -/
 theorem Staged.linear_step [CommSemiring K] {V : Type} [AddCommMonoid V] [Module K V]
-    (G : EventGameForm S X K) (π : Profile S K) (cm : Move S X → V) (κ : Move S X → K)
+    (G : EventGameForm S X K) (σ : StatePolicy S X K) (cm : Move S X → V) (κ : Move S X → K)
     (cont : X → V) (x : X) (v : X → V) :
-    (Staged.linear G π cm κ cont).step x v
-      = linStepL (G.linConst π cm cont) (G.linKernel π κ) x v := by
+    (Staged.linear G σ cm κ cont).step x v
+      = linStepL (G.linConst σ cm cont) (G.linKernel σ κ) x v := by
   simp only [Staged.step, Staged.linear, linStepL, linConst, linKernel, moveLaw,
     FinDist.expect_map, FinDist.expect_reweight, FinDist.expect_bind, add_assoc,
     ← FinDist.expect_add_fun]
@@ -1147,15 +1355,15 @@ theorem Staged.linear_step [CommSemiring K] {V : Type} [AddCommMonoid V] [Module
 /-- hence the staged linear recursion, with the contribution and the factor of every move scaled
 by its weight, computes the linear metric (commutative scalars) -/
 theorem Staged.linear_value [CommSemiring K] {V : Type} [AddCommMonoid V] [Module K V]
-    (G : EventGameForm S X K) (w : Move S X → K) (π : Profile S K) (cm : Move S X → V)
+    (G : EventGameForm S X K) (w : Move S X → K) (σ : StatePolicy S X K) (cm : Move S X → V)
     (κ : Move S X → K) (cont : X → V) :
-    (Staged.linear G π (fun m => w m • cm m) (fun m => w m * κ m) cont).value 0
-      = G.linValue w π cm κ cont := by
+    (Staged.linear G σ (fun m => w m • cm m) (fun m => w m * κ m) cont).value 0
+      = G.linValue w σ cm κ cont := by
   rw [linValue, ← rankFix_linStepL]
   unfold Staged.value
   congr 1
   funext x v
-  exact Staged.linear_step G π _ _ cont x v
+  exact Staged.linear_step G σ _ _ cont x v
 
 /-! ### Change of scalars -/
 
@@ -1218,34 +1426,34 @@ theorem wf_mapK_iff {K L : Type} [Semiring K] [LinearOrder K] [Semiring L] [Part
 
 /-- the undiscounted law of one move commutes with a change of scalars -/
 theorem moveLaw_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGameForm S X K)
-    (φ : K →+* L) (π : Profile S K) (x : X) :
-    (G.mapK φ).moveLaw (π.mapK φ) x = (G.moveLaw π x).mapK φ := by
-  simp [moveLaw, mapK, Profile.mapK, infoAt, FinDist.mapK_bind, FinDist.mapK_map]
+    (φ : K →+* L) (σ : StatePolicy S X K) (x : X) :
+    (G.mapK φ).moveLaw (σ.mapK φ) x = (G.moveLaw σ x).mapK φ := by
+  simp [moveLaw, mapK, StatePolicy.mapK, FinDist.mapK_bind, FinDist.mapK_map]
 
 /-- the weighted law of one move commutes with a change of scalars, for weights that
 correspond -/
 theorem moveLawAt_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGameForm S X K)
     (φ : K →+* L) {w : Move S X → K} {w' : Move S X → L} (hw : ∀ m, w' m = φ (w m))
-    (π : Profile S K) (x : X) :
-    (G.mapK φ).moveLawAt w' (π.mapK φ) x = (G.moveLawAt w π x).mapK φ := by
+    (σ : StatePolicy S X K) (x : X) :
+    (G.mapK φ).moveLawAt w' (σ.mapK φ) x = (G.moveLawAt w σ x).mapK φ := by
   rw [show w' = fun m => φ (w m) from funext hw]
   simp only [moveLawAt, moveLaw_mapK, FinDist.mapK_reweight]
 
 theorem stepAt_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGameForm S X K)
     (φ : K →+* L) {w : Move S X → K} {w' : Move S X → L} (hw : ∀ m, w' m = φ (w m))
-    (π : Profile S K) (x : X) :
-    (G.mapK φ).stepAt w' (π.mapK φ) x = (G.stepAt w π x).mapK φ := by
+    (σ : StatePolicy S X K) (x : X) :
+    (G.mapK φ).stepAt w' (σ.mapK φ) x = (G.stepAt w σ x).mapK φ := by
   simp only [stepAt, G.moveLawAt_mapK φ hw, FinDist.mapK_map]
 
 theorem step_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGameForm S X K)
-    (φ : K →+* L) (π : Profile S K) (x : X) :
-    (G.mapK φ).step (π.mapK φ) x = (G.step π x).mapK φ := by
+    (φ : K →+* L) (σ : StatePolicy S X K) (x : X) :
+    (G.mapK φ).step (σ.mapK φ) x = (G.step σ x).mapK φ := by
   simp only [step, moveLaw_mapK, FinDist.mapK_map]
 
 /-- the path law commutes with a change of scalars, as lists -/
 theorem pathLaw_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGameForm S X K)
-    (φ : K →+* L) (π : Profile S K) :
-    ∀ n x, (G.mapK φ).pathLaw (π.mapK φ) n x = (G.pathLaw π n x).mapK φ
+    (φ : K →+* L) (σ : StatePolicy S X K) :
+    ∀ n x, (G.mapK φ).pathLaw (σ.mapK φ) n x = (G.pathLaw σ n x).mapK φ
   | 0, x => by simp [pathLaw, FinDist.mapK_pure φ (map_one φ)]
   | n + 1, x => by
     simp only [pathLaw, isTerminal_mapK]
@@ -1254,30 +1462,30 @@ theorem pathLaw_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGameForm S
     · rw [moveLaw_mapK, FinDist.mapK_bind]
       congr 1
       funext m
-      rw [pathLaw_mapK G φ π n m.dst, FinDist.mapK_map]
+      rw [pathLaw_mapK G φ σ n m.dst, FinDist.mapK_map]
 
 theorem pathLawFrom_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGameForm S X K)
-    (φ : K →+* L) (π : Profile S K) (x : X) :
-    (G.mapK φ).pathLawFrom (π.mapK φ) x = (G.pathLawFrom π x).mapK φ :=
-  G.pathLaw_mapK φ π _ x
+    (φ : K →+* L) (σ : StatePolicy S X K) (x : X) :
+    (G.mapK φ).pathLawFrom (σ.mapK φ) x = (G.pathLawFrom σ x).mapK φ :=
+  G.pathLaw_mapK φ σ _ x
 
 /-- the reaching probability of a node of the unfolding commutes with a change of scalars -/
 theorem prefixMass_mapK {K L : Type} [Semiring K] [Semiring L] [DecidableEq X]
-    (G : EventGameForm S X K) (φ : K →+* L) (π : Profile S K) (x₀ : X)
+    (G : EventGameForm S X K) (φ : K →+* L) (σ : StatePolicy S X K) (x₀ : X)
     (h : List (Move S X)) :
-    (G.mapK φ).prefixMass (π.mapK φ) x₀ h = φ (G.prefixMass π x₀ h) := by
+    (G.mapK φ).prefixMass (σ.mapK φ) x₀ h = φ (G.prefixMass σ x₀ h) := by
   simp only [prefixMass, pathLawFrom_mapK, ← FinDist.mapK_filter, FinDist.mass_mapK]
 
 theorem moveWeight_mapK {K L : Type} [Semiring K] [Semiring L] [DecidableEq X]
-    (G : EventGameForm S X K) (φ : K →+* L) (π : Profile S K) (m : Move S X) :
-    (G.mapK φ).moveWeight (π.mapK φ) m = φ (G.moveWeight π m) := by
-  simp only [moveWeight, mapK, Profile.mapK, infoAt, FinDist.weight_mapK, map_mul]
+    (G : EventGameForm S X K) (φ : K →+* L) (σ : StatePolicy S X K) (m : Move S X) :
+    (G.mapK φ).moveWeight (σ.mapK φ) m = φ (G.moveWeight σ m) := by
+  simp only [moveWeight, mapK, StatePolicy.mapK, FinDist.weight_mapK, map_mul]
 
 theorem pathWeight_mapK {K L : Type} [Semiring K] [Semiring L] [DecidableEq X]
-    (G : EventGameForm S X K) (φ : K →+* L) (π : Profile S K) (h : List (Move S X)) :
-    (G.mapK φ).pathWeight (π.mapK φ) h = φ (G.pathWeight π h) := by
+    (G : EventGameForm S X K) (φ : K →+* L) (σ : StatePolicy S X K) (h : List (Move S X)) :
+    (G.mapK φ).pathWeight (σ.mapK φ) h = φ (G.pathWeight σ h) := by
   simp only [pathWeight, map_list_prod, List.map_map, Function.comp_def]
-  exact congrArg List.prod (List.map_congr_left fun m _ => G.moveWeight_mapK φ π m)
+  exact congrArg List.prod (List.map_congr_left fun m _ => G.moveWeight_mapK φ σ m)
 
 /-- **Transfer lemma for linear metrics** (scalar values): the metric of the image model is the
 image of the metric, along every ring homomorphism.  With `φ = Rat.castHom L` a value computed
@@ -1285,22 +1493,22 @@ over `ℚ` holds over every field of characteristic zero; the laws transfer alon
 monotone homomorphisms (`FinDist.isProb_mapK_iff`). -/
 theorem linValue_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGameForm S X K)
     (φ : K →+* L) {w : Move S X → K} {w' : Move S X → L} (hw : ∀ m, w' m = φ (w m))
-    (π : Profile S K) (cm κ : Move S X → K) (cont : X → K) (x : X) :
-    (G.mapK φ).linValue w' (π.mapK φ) (fun m => φ (cm m)) (fun m => φ (κ m))
+    (σ : StatePolicy S X K) (cm κ : Move S X → K) (cont : X → K) (x : X) :
+    (G.mapK φ).linValue w' (σ.mapK φ) (fun m => φ (cm m)) (fun m => φ (κ m))
         (fun x => φ (cont x)) x
-      = φ (G.linValue w π cm κ cont x) := by
+      = φ (G.linValue w σ cm κ cont x) := by
   have ec : (fun m => w' m • φ (cm m)) = fun m => φ (w m • cm m) := by
     funext m; rw [hw, smul_eq_mul, smul_eq_mul, map_mul]
   have ek : (fun m => w' m * φ (κ m)) = fun m => φ (w m * κ m) := by
     funext m; rw [hw, map_mul]
-  have hc : (G.mapK φ).linConst (π.mapK φ) (fun m => φ (w m • cm m)) (fun x => φ (cont x))
-      = fun x => φ (G.linConst π (fun m => w m • cm m) cont x) := by
+  have hc : (G.mapK φ).linConst (σ.mapK φ) (fun m => φ (w m • cm m)) (fun x => φ (cont x))
+      = fun x => φ (G.linConst σ (fun m => w m • cm m) cont x) := by
     funext x
     simp only [linConst, isTerminal_mapK, moveLaw_mapK, map_add, FinDist.expect_mapK_scalar]
     congr 1
     split_ifs <;> simp
-  have hk : ((G.mapK φ).linKernel (π.mapK φ) fun m => φ (w m * κ m)).toKern
-      = fun x => Meas.mapK φ ((G.linKernel π fun m => w m * κ m).toKern x) := by
+  have hk : ((G.mapK φ).linKernel (σ.mapK φ) fun m => φ (w m * κ m)).toKern
+      = fun x => Meas.mapK φ ((G.linKernel σ fun m => w m * κ m).toKern x) := by
     funext x
     simp only [FinKernel.toKern, linKernel, moveLaw_mapK, ← FinDist.mapK_reweight,
       ← FinDist.mapK_map, FinDist.toFinsupp_mapK]
@@ -1335,10 +1543,10 @@ theorem foldl_op_map {α γ γ' : Type} (op : γ → γ → γ) (op' : γ' → �
 of scalars, if the binary operations correspond -/
 theorem Staged.linear_withChoice_step_mapK {K L : Type} [Semiring K] [Semiring L] (φ : K →+* L)
     (G : EventGameForm S X K) (who : S.M → Bool) (op : K → K → K) (op' : L → L → L)
-    (hop : ∀ a b, φ (op a b) = op' (φ a) (φ b)) (π : Profile S K)
+    (hop : ∀ a b, φ (op a b) = op' (φ a) (φ b)) (σ : StatePolicy S X K)
     (cm κ : Move S X → K) (cont : X → K) (x : X) (v : X → K) :
-    φ (((Staged.linear G π cm κ cont).withChoice who op).step x v)
-      = ((Staged.linear (G.mapK φ) (π.mapK φ) (fun m => φ (cm m)) (fun m => φ (κ m))
+    φ (((Staged.linear G σ cm κ cont).withChoice who op).step x v)
+      = ((Staged.linear (G.mapK φ) (σ.mapK φ) (fun m => φ (cm m)) (fun m => φ (κ m))
           (fun x => φ (cont x))).withChoice who op').step x fun y => φ (v y) := by
   simp only [Staged.step, Staged.withChoice, Staged.linear, map_add, isTerminal_mapK]
   congr 1
@@ -1356,8 +1564,7 @@ theorem Staged.linear_withChoice_step_mapK {K L : Type} [Semiring K] [Semiring L
       funext x'
       simp [smul_eq_mul, map_add, map_mul]
     have hmenu : (G.mapK φ).menuAt p.1 p.2 = G.menuAt p.1 p.2 := rfl
-    have hinfo : (G.mapK φ).infoAt p.1 p.2 = G.infoAt p.1 p.2 := rfl
-    rw [hmenu, hinfo]
+    rw [hmenu]
     split_ifs
     · rcases hm : G.menuAt p.1 p.2 with _ | ⟨a, l⟩
       · simp only
@@ -1396,5 +1603,31 @@ theorem legal_mapK_iff {K L : Type} [Semiring K] [LinearOrder K] [Semiring L] [P
       fun e b hm => (FinDist.isProb_mapK_iff φ hφ _).2 (h.prob e b hm)⟩
 
 end Profile
+
+namespace StatePolicy
+
+variable {S : GameSig} {X : Type}
+
+/-- a state policy is on the menu exactly when its image along an injective homomorphism is -/
+theorem onMenu_mapK_iff {K L : Type} [Semiring K] [Semiring L] (φ : K →+* L)
+    (hφ : Function.Injective φ) (σ : StatePolicy S X K) (G : EventGameForm S X K) :
+    (σ.mapK φ).OnMenu (G.mapK φ) ↔ σ.OnMenu G :=
+  forall_congr' fun e => forall_congr' fun y => forall_congr' fun a =>
+    imp_congr (FinDist.charges_mapK_iff φ (map_zero φ) hφ (σ e y) a) Iff.rfl
+
+/-- legality of a state policy transfers along a strictly monotone ring homomorphism, both
+ways -/
+theorem legal_mapK_iff {K L : Type} [Semiring K] [LinearOrder K] [Semiring L] [PartialOrder L]
+    (φ : K →+* L) (hφ : StrictMono φ) (σ : StatePolicy S X K) (G : EventGameForm S X K) :
+    (σ.mapK φ).Legal (G.mapK φ) ↔ σ.Legal G := by
+  constructor
+  · intro h
+    exact ⟨(onMenu_mapK_iff φ hφ.injective σ G).1 h.onMenu,
+      fun e y hm => (FinDist.isProb_mapK_iff φ hφ _).1 (h.prob e y hm)⟩
+  · intro h
+    exact ⟨(onMenu_mapK_iff φ hφ.injective σ G).2 h.onMenu,
+      fun e y hm => (FinDist.isProb_mapK_iff φ hφ _).2 (h.prob e y hm)⟩
+
+end StatePolicy
 
 end SafeAgents

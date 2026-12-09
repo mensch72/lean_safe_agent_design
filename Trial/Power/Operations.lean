@@ -533,9 +533,10 @@ theorem IsSync.prod_nextWaypointAt {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ 
     (hn : D₁.humans.length = D₂.humans.length) {π₁ : Profile S₁ K}
     {π₂ : Profile S₂ K} (hπ₁ : π₁.Legal) (hπ₂ : π₂.Legal) {x₁ : X₁} {x₂ : X₂}
     (hx₁ : stage₁ x₁ = 0) (hx₂ : stage₂ x₂ = 0) :
-    (G₁.syncProd G₂ stage₁ stage₂).nextWaypointAt (fun _ => 1) (π₁.prod π₂) (x₁, x₂)
-      = Meas.bind (G₁.nextWaypointAt (fun _ => 1) π₁ x₁) fun z₁ =>
-          Meas.map (fun z₂ => (z₁, z₂)) (G₂.nextWaypointAt (fun _ => 1) π₂ x₂) := by
+    (G₁.syncProd G₂ stage₁ stage₂).nextWaypointAt (fun _ => 1)
+        ((G₁.syncProd G₂ stage₁ stage₂).lift (π₁.prod π₂)) (x₁, x₂)
+      = Meas.bind (G₁.nextWaypointAt (fun _ => 1) (G₁.lift π₁) x₁) fun z₁ =>
+          Meas.map (fun z₂ => (z₁, z₂)) (G₂.nextWaypointAt (fun _ => 1) (G₂.lift π₂) x₂) := by
   sorry
 
 /-! ### The time horizon on event game forms -/

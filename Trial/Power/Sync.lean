@@ -446,7 +446,8 @@ theorem toGame_nextWaypointAt [Semiring K] [PartialOrder K] [IsOrderedRing K]
     (F : SyncForm n St Ar Ah K) (hF : F.WF) (δ : WaitLaw K → K) (hδ : δ WaitLaw.none = 1)
     {πr : St → FinDist K Ar} {πh : Fin n → St → FinDist K Ah} (hr : IsPolicy F.robotMenu πr)
     (hh : ∀ h, IsPolicy (F.humanMenu h) (πh h)) (s : St) :
-    F.toGame.nextWaypointAt (F.toGame.weight δ) (F.toProfile πr πh) (SyncState.round s)
+    F.toGame.nextWaypointAt (F.toGame.weight δ) (F.toGame.lift (F.toProfile πr πh))
+        (SyncState.round s)
       = if F.terminal s then 0
         else δ (WaitLaw.units 1) • ((F.stepLaw πr πh s).map SyncState.round).toFinsupp := by
   sorry
@@ -521,7 +522,7 @@ theorem stepLaw_zero : (form.stepLaw robotPol humanPol 0).toFinsupp
 start of the round, read at the state in which play ends, is the image of the paper's law of the
 next state (the example has one round, so the play ends at the next waypoint) -/
 theorem pathLaw_eq_stepLaw :
-    ((game.pathLawFrom (form.toProfile robotPol humanPol) (SyncState.round 0)).map
+    ((game.pathLawFrom (game.lift (form.toProfile robotPol humanPol)) (SyncState.round 0)).map
         (EventGameForm.endState (SyncState.round 0))).toFinsupp
       = ((form.stepLaw robotPol humanPol 0).map SyncState.round).toFinsupp :=
   (FinDist.equivB_iff _ _).1 (by decide +kernel)
@@ -556,7 +557,8 @@ def humanPol2 : Fin 2 → Fin 3 → FinDist ℚ Bool := fun h _ =>
 
 /-- the same comparison with two humans -/
 theorem pathLaw_eq_stepLaw2 :
-    ((game2.pathLawFrom (form2.toProfile robotPol humanPol2) (SyncState.round 0)).map
+    ((game2.pathLawFrom (game2.lift (form2.toProfile robotPol humanPol2))
+        (SyncState.round 0)).map
         (EventGameForm.endState (SyncState.round 0))).toFinsupp
       = ((form2.stepLaw robotPol humanPol2 0).map SyncState.round).toFinsupp :=
   (FinDist.equivB_iff _ _).1 (by decide +kernel)

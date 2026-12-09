@@ -20,9 +20,10 @@ Every move that ends an event takes one time unit (`WaitLaw.units 1`).  The reac
 move).  Values at the states between events are those of the earlier form, which discounted the
 first draw of an event; at `sL` and `sR`, inside the event, they are 9/10 of those.
 
-The fields of the model are weighted lists.  Laws are checked by the Boolean checkers; values are
-stated for the reference definitions (`gac`, `seqCap`: solutions on denotations) and computed by
-the table evaluator through its agreement lemmas, after one Boolean check `game_closed`.
+The fields of the model are weighted lists.  The machinery reads the state policy of the profile
+`prof` (`game.lift prof`).  Laws are checked by the Boolean checkers; values are stated for the
+reference definitions (`gac`, `seqCap`: solutions on denotations) and computed by the table
+evaluator through its agreement lemmas, after one Boolean check `game_closed`.
 -/
 
 namespace SafeAgents.Toy
@@ -133,6 +134,13 @@ theorem game_wf : game.WF := game.wfB_iff.1 (by decide +kernel)
 
 theorem prof_legal : prof.Legal := (Profile.legalB_iff prof).1 (by decide +kernel)
 
+/-- the state policy of `prof` charges menu actions only -/
+private theorem lift_onMenu : (game.lift prof).OnMenu game := fun e _ => prof_legal.onMenu e _
+
+/-- the state policy of `prof` is legal at the draws -/
+private theorem lift_legal : (game.lift prof).LegalAtDraws game :=
+  ⟨lift_onMenu, fun _ p _ hne => prof_legal.prob p.1 _ hne⟩
+
 /-- the check of the table evaluator: every move lands later in `states` and lowers the rank -/
 theorem game_closed : game.closedB states = true := by decide +kernel
 
@@ -142,8 +150,8 @@ theorem game_reachable_closed : game.closedB (game.reachableStates .s0) = true :
   EventGameForm.closedB_reachableStates game_wf.rank_lt .s0
 
 /-- the rank law of the GAC kernel, from the general theorem (not by evaluation) -/
-theorem game_rankDecreasing : RankDecreasingL game.rank (game.gacKernel w₉ prof goal) :=
-  game.linKernel_rankDecreasing game_wf.rank_lt prof prof_legal.onMenu _
+theorem game_rankDecreasing : RankDecreasingL game.rank (game.gacKernel w₉ (game.lift prof) goal) :=
+  game.linKernel_rankDecreasing game_wf.rank_lt (game.lift prof) lift_onMenu _
 
 /-- no absent-mindedness of the two players from `s0`: the proposition, through the checker's
 agreement lemma -/
@@ -151,60 +159,61 @@ theorem game_noAbsentMindedness : game.NoAbsentMindedness (fun _ => true) .s0 :=
   (game.noAbsentMindednessB_iff game_wf.rank_lt _ _).1 (by decide +kernel)
 
 /-- the denoted path law is a probability measure on histories (general theorem) -/
-theorem game_pathLaw_isProb : Meas.IsProb (game.pathLawFrom prof .s0).toFinsupp :=
-  game.pathLawFrom_isProb game_wf prof prof_legal .s0
+theorem game_pathLaw_isProb : Meas.IsProb (game.pathLawFrom (game.lift prof) .s0).toFinsupp :=
+  game.pathLawFrom_isProb game_wf (game.lift prof) lift_legal .s0
 
 /-- the path law lists nine histories -/
-theorem game_pathLaw_length : (game.pathLawFrom prof .s0).entries.length = 9 := by
+theorem game_pathLaw_length : (game.pathLawFrom (game.lift prof) .s0).entries.length = 9 := by
   decide +kernel
 
 /-- an equation between kernels on data, decided on the listed points: the closed kernel at `sL`
 denotes the measure `2/3 · sM + 1/3 · sU` (the list itself has other entries) -/
-theorem step_sL : (game.step prof .sL).toFinsupp
+theorem step_sL : (game.step (game.lift prof) .sL).toFinsupp
     = (⟨[(.sU, 1 / 3), (.sM, 2 / 3)]⟩ : FinDist ℚ St).toFinsupp :=
   (FinDist.equivB_iff _ _).1 (by decide +kernel)
 
 /-! ### Values: reference definitions, computed by the table evaluator -/
 
-/-- **GAC of the reach goal `{win}` from `s0`** under `prof` is `729/4000`. -/
-theorem gac_s0 : game.gac w₉ prof goal (fun _ => 0) .s0 = 729 / 4000 := by
-  rw [game.gac_eq_table w₉ prof prof_legal.onMenu goal _ states game_closed .s0 (by decide)]
+/-- **GAC of the reach goal `{win}` from `s0`** under the state policy of `prof` is
+`729/4000`. -/
+theorem gac_s0 : game.gac w₉ (game.lift prof) goal (fun _ => 0) .s0 = 729 / 4000 := by
+  rw [game.gac_eq_table w₉ (game.lift prof) lift_onMenu goal _ states game_closed .s0 (by decide)]
   decide +kernel
 
 /-- the value holds over every ordered field `K`, by the transfer lemma, for the images of the
 weights -/
 theorem gac_s0_K (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K] :
-    (game.mapK (Rat.castHom K)).gac (fun m => Rat.castHom K (w₉ m)) (prof.mapK (Rat.castHom K))
-      goal (fun _ => 0) .s0 = 729 / 4000 := by
-  have h := EventGameForm.gac_mapK (Rat.castHom K) game (w := w₉) (fun _ => rfl) prof goal
-    (fun _ => 0) .s0
+    (game.mapK (Rat.castHom K)).gac (fun m => Rat.castHom K (w₉ m))
+      ((game.lift prof).mapK (Rat.castHom K)) goal (fun _ => 0) .s0 = 729 / 4000 := by
+  have h := EventGameForm.gac_mapK (Rat.castHom K) game (w := w₉) (fun _ => rfl)
+    (game.lift prof) goal (fun _ => 0) .s0
   simp only [map_zero] at h
   rw [h, gac_s0]
   simp
 
 /-- values at the two states the human cannot tell apart; they lie inside the event, so they are
 9/10 of the values of the earlier form (1/2 and 2/5) -/
-theorem gac_sL : game.gac w₉ prof goal (fun _ => 0) .sL = 9 / 20 := by
-  rw [game.gac_eq_table w₉ prof prof_legal.onMenu goal _ states game_closed .sL (by decide)]
+theorem gac_sL : game.gac w₉ (game.lift prof) goal (fun _ => 0) .sL = 9 / 20 := by
+  rw [game.gac_eq_table w₉ (game.lift prof) lift_onMenu goal _ states game_closed .sL (by decide)]
   decide +kernel
 
-theorem gac_sR : game.gac w₉ prof goal (fun _ => 0) .sR = 9 / 25 := by
-  rw [game.gac_eq_table w₉ prof prof_legal.onMenu goal _ states game_closed .sR (by decide)]
+theorem gac_sR : game.gac w₉ (game.lift prof) goal (fun _ => 0) .sR = 9 / 25 := by
+  rw [game.gac_eq_table w₉ (game.lift prof) lift_onMenu goal _ states game_closed .sR (by decide)]
   decide +kernel
 
 /-- the minimum over the ambiguity agent's selections is `729/8000` (selection `a1`) -/
 theorem gacMin_s0 :
-    game.gacMinOver (fun i : Mv => decide (i = Mv.amb)) w₉ prof goal (fun _ => 0) .s0
+    game.gacMinOver (fun i : Mv => decide (i = Mv.amb)) w₉ (game.lift prof) goal (fun _ => 0) .s0
       = 729 / 8000 := by
-  rw [game.gacMinOver_eq_table _ w₉ prof prof_legal.onMenu goal _ states game_closed .s0
+  rw [game.gacMinOver_eq_table _ w₉ (game.lift prof) lift_onMenu goal _ states game_closed .s0
     (by decide)]
   decide +kernel
 
 /-- the maximum over the ambiguity agent's selections is `729/4000` (selection `a0`) -/
 theorem gacMax_s0 :
-    game.gacMaxOver (fun i : Mv => decide (i = Mv.amb)) w₉ prof goal (fun _ => 0) .s0
+    game.gacMaxOver (fun i : Mv => decide (i = Mv.amb)) w₉ (game.lift prof) goal (fun _ => 0) .s0
       = 729 / 4000 := by
-  rw [game.gacMaxOver_eq_table _ w₉ prof prof_legal.onMenu goal _ states game_closed .s0
+  rw [game.gacMaxOver_eq_table _ w₉ (game.lift prof) lift_onMenu goal _ states game_closed .s0
     (by decide)]
   decide +kernel
 
@@ -215,16 +224,18 @@ theorem humanL_legal : (prof.update Mv.h humanL).Legal :=
   (Profile.legalB_iff (prof.update Mv.h humanL)).1 (by decide +kernel)
 
 theorem gac_s0_humanL :
-    game.gac w₉ (prof.update Mv.h humanL) goal (fun _ => 0) .s0 = 729 / 4000 := by
-  rw [game.gac_eq_table w₉ _ humanL_legal.onMenu goal _ states game_closed .s0 (by decide)]
+    game.gac w₉ (game.lift (prof.update Mv.h humanL)) goal (fun _ => 0) .s0 = 729 / 4000 := by
+  rw [game.gac_eq_table w₉ (game.lift (prof.update Mv.h humanL))
+    (fun e _ => humanL_legal.onMenu e _) goal _ states game_closed .s0 (by decide)]
   decide +kernel
 
 /-- the defining equation instantiated at `s0` (from the general theorem, not by evaluation) -/
-example : game.gacBelow w₉ prof goal (fun _ => 0) .s0
+example : game.gacBelow w₉ (game.lift prof) goal (fun _ => 0) .s0
     = (if game.isTerminal .s0 then 0 else 0)
-      + (game.moveLawAt w₉ prof .s0).expect fun m =>
-          if game.hit goal m then 1 else game.gacBelow w₉ prof goal (fun _ => 0) m.dst :=
-  game.gacBelow_eq game_wf.rank_lt w₉ prof prof_legal.onMenu goal _ .s0
+      + (game.moveLawAt w₉ (game.lift prof) .s0).expect fun m =>
+          if game.hit goal m then 1
+          else game.gacBelow w₉ (game.lift prof) goal (fun _ => 0) m.dst :=
+  game.gacBelow_eq game_wf.rank_lt w₉ (game.lift prof) lift_onMenu goal _ .s0
 
 /-! ### A waypoint-sequence goal -/
 
@@ -236,9 +247,11 @@ def cells : List (St → Bool) :=
 /-- the pairs (state, number of cells passed), successors after their predecessors -/
 def seqStates : List (St × ℕ) := states.flatMap fun x => (List.range 4).map fun i => (x, i)
 
-/-- the capability of the waypoint-sequence goal from `s0` is `729/4000` -/
-theorem seqCap_s0 : game.seqCap w₉ (fun _ => prof) cells (fun _ => 0) .s0 = 729 / 4000 := by
-  rw [game.seqCap_eq_table w₉ _ cells _ seqStates (by decide +kernel) .s0 (by decide)]
+/-- the capability of the waypoint-sequence goal from `s0` is `729/4000`, with the state policy
+of `prof` in force on every leg -/
+theorem seqCap_s0 :
+    game.seqCap w₉ (cells.map fun c => (game.lift prof, c)) (fun _ _ => 0) .s0 = 729 / 4000 := by
+  rw [game.seqCap_eq_table w₉ _ _ seqStates (by decide +kernel) .s0 (by decide)]
   decide +kernel
 
 /-- the ambiguity agent of the toy sees the true state -/

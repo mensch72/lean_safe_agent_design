@@ -412,7 +412,7 @@ theorem toFOSG_stateLaw (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ)
     (n : ℕ) (hn : 2 * G.rank x₀ ≤ n) (x : X) :
     (((G.toInformation hG opened π hπ x₀).runBehavioral
         (G.toBehavioral hG opened π hπ x₀ σ hσ) n).map fun h => h.state) (Sum.inl x) =
-      ENNReal.ofReal (((G.pathLawFrom σ x₀).map (endState x₀)).toFinsupp x) := by
+      ENNReal.ofReal (((G.pathLawFrom (G.lift σ) x₀).map (endState x₀)).toFinsupp x) := by
   sorry
 
 end EventGameForm
