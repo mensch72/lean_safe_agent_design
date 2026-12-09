@@ -18,12 +18,13 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 35 of Section 1 (4 to 7 December 2026) hold
+reviews it before anything is applied. Rulings 12 to 37 of Section 1 (4 to 9 December 2026) hold
 the user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
 live, how a robot models other robots, what behaviour a coarse world model contains, the
-laws of motion of continuous models, and where aspiration-based rules stand. The
+laws of motion of continuous models, where aspiration-based rules stand, the orders of
+aggregation, and the start of the implementation. The
 three independent checks of the specification have reported (mathematics, conformance, Lean); it
 is not sound yet and is being revised (Version 2) before anything is applied.
 
@@ -557,6 +558,32 @@ Added after the review:
     `model-design.md` Section 7.5 and in Sections 1.2 and 7 of `model-design-summary.md`. The
     ruling asks for the placement only; the content of Section 7.5 is set in the plan or proposed
     there.
+
+36. **Orders of aggregation** (9 December 2026). The user asked whether there are types for all
+    the possible levels of aggregation of power, "also the alternative ones where we first
+    aggregate individual power along time and uncertainty and only then across humans? the
+    latter might be useful if we want to distinguish between a human trading their own future
+    power for present power vs trading a future cohort's power for the present cohort's power."
+    The main session's answer: no; the twelve objects follow the paper's order (goals, humans at
+    each state, time, trajectories); the final aggregate of the other orders has the type of
+    `LPObject`, but the levels per human are missing, and the paper's order cannot tell the two
+    trades apart (its long-term power reads a trajectory only through aggregate power, which is
+    symmetric in the humans). On the proposal to add the objects per human and name the other
+    orders, the user: "yes, add both, with a short motivation citing the corresponding literature
+    in welfare theory that discusses these two alternative aggregation orders". Recorded in
+    `model-design.md` Section 6.7 (with the literature) and Section 8.1 (four objects per human,
+    compiled), and in Section 8 of `model-design-summary.md`. The user also asked whether the
+    alternative order "might also be easier to make consistent under refinements of the time
+    step"; Section 6.7 answers, as a derivation done once: it is more modular (summaries per
+    human), not more consistent (both need the sum over time weighted by real time).
+37. **The implementation starts** (9 December 2026). The user: "we have 4 hours left until the
+    reset, and we should use those tokens well and fast. [...] would like to ask to start with
+    the implementation, parallelizing effectively, but very carefully so that we don't lock in
+    things we might later regret. go ahead!" This lifts the hold of ruling 14 on the batch of
+    `model-design.md` Section 10: the batch starts before the user has answered the questions of
+    Section 11.3 of that note. What those questions, the readings and the proposals leave open
+    stays open in the code: an argument, a hypothesis or a named property, never a silent
+    choice; a choice that compiling forces is listed for the user.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries

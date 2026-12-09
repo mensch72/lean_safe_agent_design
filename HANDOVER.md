@@ -427,7 +427,8 @@ header (the changes of Version 2.3 were checked; later edits were not). The main
 11 000 words, the appendices about 4 000. By ruling 33 the abstract and the introduction state no
 results. Unlike the other notes, it has one line per paragraph and list item (no wrapping at 100
 characters), since some Markdown viewers show every newline as a line break, and display maths
-between `$$` lines, as in its earlier versions. The batch is not started (ruling 14).
+between `$$` lines, as in its earlier versions. The batch started on 9 December 2026 (ruling 37;
+see the last addition below).
 
 **Addition of 7 December 2026: continuous laws of motion (ruling 34).** The user asked which
 kinds of dynamical laws continuous models should allow. Decided: the core reads continuous
@@ -450,3 +451,26 @@ histories (proposal); sets at blind spots (proposal); open for unknown present s
 and continuous models. Active inference is noted as a way of filling the record's behaviour given
 a goal. The introduction names both test cases in Section 1.2 and has a paragraph in Section 7.
 Not checked independently.
+
+**Addition of 9 December 2026: orders of aggregation (ruling 36).** The user asked for types of
+the orders in which each human's power is first aggregated over time and trajectories and only
+then across humans, to tell a human trading their own future power for present power from a
+trade of a later cohort's power for the present cohort's. `notes/model-design.md` Section 6.7
+names the three orders, (h t u) of the paper, (t h u) and (t u h), with the welfare literature
+(complete lives against simultaneous segments; ex ante against ex post), shows that the paper's
+order cannot tell the two trades apart, that all orders are one double sum when the exponents on
+the sums are 1, and that (t u h) tells the trades apart when it treats lives non-linearly
+(computed); it answers the user's question on refinement of the time step (more modular, not
+more consistent) and notes births and deaths as open. Section 8.1 adds four objects per human
+(`ITPObject`, `ILPObject` and their Sync versions), compiled in the private scratch layer
+`V3Orders`. The introduction has a paragraph in its Section 8. Not checked independently.
+
+**Addition of 9 December 2026: the batch starts (ruling 37).** The user asked to start the
+implementation now, in parallel, "but very carefully so that we don't lock in things we might
+later regret". The batch of `notes/model-design.md` Section 10.4 runs in three parts at once:
+step 1 (plan and registers) and steps 2 and 3 (time; policies) on worktree branches, each step
+one commit through `scripts/gate.sh`, merged into the session branch by the main session; steps
+4 to 6 as drafts in the private repository, compiled against the unchanged library and ported
+after steps 2 and 3 land. Lean processes are serialised by `flock /tmp/lean.lock`. What is open
+stays open in the code (an argument, a hypothesis or a named property); each part lists the
+choices that compiling forced, for the user.

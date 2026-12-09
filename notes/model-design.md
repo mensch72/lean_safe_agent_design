@@ -6,7 +6,8 @@ code). Nothing in it is applied: no Lean file, no decision text of `plan.md` and
 which replaced Version 2.1 (commit `4abc979`), Version 2 (commit `6410b3d`) and Version 1
 (commit `d7766eb`). It follows rulings 1 to 31 of `what-belongs-where.md`; Section 2.13, added
 later, records ruling 34 (7 December 2026), and Section 7.5, added with it, places the
-aspiration-based decision rules (ruling 35). It takes up every
+aspiration-based decision rules (ruling 35); Section 6.7 and four objects of Section 8.1 record
+ruling 36 (9 December 2026), the orders of aggregation. It takes up every
 finding of the three independent checks of Version 1 (Section 12), of the two independent
 checks of Version 2 (Section 13), of the check of Version 2.1 (Section 14) and of the check of
 Version 2.2 (Section 15). What it does not resolve is listed in Section 11.2. The changes of
@@ -30,7 +31,8 @@ How to read it.
     rule and the objects), `V21Sync` (Section 8.2, the laws of the record of the first domain)
     and `V21More` (Sections 2.8, 3.5, 6.3 and 7.2: the versions of `SameDiscount` for two
     units, `UncorrelatedAtDraws` and `PaperSetting`, the replacement candidate at blind spots
-    with its defining equation, and the small statements of Section 7.3).
+    with its defining equation, and the small statements of Section 7.3); and `V3Orders`
+    (Section 8.1: the four objects per human of Section 6.7).
   - Declarations that no statement in the scratch files reads yet, because they are signatures
     or named properties for later statements: the twelve objects and `GACObjectAt`; `Link`;
     `PeopleInputs`; `LandsBelow`; `PaperSetting`; `DiscountRule.Fits`; `GoalSet.IsMerge`,
@@ -1858,6 +1860,140 @@ Four are proposed, as proposals only. **[one route]** for every entry of the tab
   wait (`WaitLaw.length`, Section 2.7) is the candidate, and nothing reads it yet. The count of
   the trajectory note is a sixth object beside these (`CountObject`).
 
+### 6.7 Orders of aggregation (ruling 36)
+
+The candidate of Section 6.6 aggregates in one order: over the goals of a human at a state (2),
+over the humans at that state (3), then over time along a trajectory and over the trajectories
+(4). Ruling 36 asks for types for the other orders as well, in which each human's power is first
+aggregated over time and uncertainty and only then across humans. The user's motive: to tell
+apart a human who trades their own future power for present power from a trade of a later
+cohort's power for the present cohort's.
+
+**The order of (3) and (4) cannot tell these apart** (**[proved on paper]**). In (4) a trajectory
+enters only through the values P(s_t′), and (3) is symmetric in the humans. So exchanging the
+individual powers of two humans at one time, and at no other, changes no P(s_t′) and no L. For two
+humans a and b of equal power at step 1, raising a's power at step 0 and lowering it by d at step
+1 gives the same L as raising a's power at step 0 and lowering b's by d at step 1.
+
+**Welfare theory has both distinctions.**
+
+- *Time.* McKerlie (1989) distinguishes equality between complete lives, between simultaneous
+  segments of lives, and between corresponding segments; Temkin (1993) discusses these views for
+  egalitarianism, and Kappel (1997) for the priority view. Equation (3) aggregates across persons
+  within simultaneous segments: it compares the humans' powers at each time. For ξ > 0 it is in form
+  a priority view, a sum of a concave increasing function of each human's power. Aggregating each
+  human's power over time first, and across humans afterwards, compares complete lives, as the
+  lifetime prioritarianism of Adler (2012) does, and as population principles that take lifetime
+  well-being as their input do (Blackorby, Bossert and Donaldson 2005).
+- *Uncertainty.* Harsanyi (1955) aggregates the individuals' expected utilities. Diamond (1967)
+  objects that a criterion of this kind cannot prefer a fair lottery over who receives a good to
+  giving it to one person for sure. Hammond (1981) compares welfare optima before and after the
+  uncertainty is resolved (ex ante and ex post), and Fleurbaey (2010) proposes a class of criteria
+  that behave like ex post criteria in some cases and like ex ante criteria in others. Equation (4)
+  aggregates across humans inside the expectation, on each trajectory, so it is ex post; aggregating
+  each human's expected quantity first is ex ante.
+- *One person over time and risk.* Epstein and Zin (1989) separate a person's attitude to risk
+  from their willingness to substitute over time. In (4), η acts on each step's term and ρ on the
+  whole sum over a trajectory; that these play the two roles is an analogy, not a result.
+
+**The orders.** Four things are aggregated: the goals g, the humans h, the time t and the
+trajectories u. Goals come first in every order here, since a capability is one goal's and
+individual power aggregates one human's goals at one state. Along a trajectory s_≥t, in the
+notation of the first domain, a human's discounted powerlessness and individual trajectory power
+are
+
+```text
+Y_h(s_≥t) = Σ_{t′ ≥ t} γ^(t′−t) 2^(−η₁ I_h(s_t′)),        ITP_h(s_≥t) = −log₂ Y_h(s_≥t).
+```
+
+Whether γ is the robot's factor γ_r, as in (4), or the human's own γ_h is a choice of the
+candidate; the objects take the whole discount rule (Section 8.1). The three orders that put time
+before uncertainty are
+
+```text
+(h t u), the paper:            L   = −log₂ E ( Σ_{t′ ≥ t} γ_r^(t′−t) ( Σ_h 2^(−ξ I_h(s_t′)) )^η )^ρ
+(t h u), lives, ex post:       L″  = −log₂ E ( Σ_h Y_h^(ξ₂) )^(ρ₂)
+(t u h), lives, ex ante:       ILP_h = −log₂ E Y_h^(ρ₁),   L′ = −log₂ Σ_h 2^(−ξ₂ ILP_h)
+```
+
+The first line is (4) with (3) inserted, since 2^(−η P) = (Σ_h 2^(−ξ I_h))^η. The last line is
+the order of ruling 36. Orders in which the expectation is taken before the sum over time read the
+law of the state at a fixed time; with ρ = 1 they coincide with these by linearity, and they are
+not named here.
+
+**When the orders agree, and when they tell the two trades apart.**
+
+- With η = ρ = 1, 2^(−L) = E Σ_{t′} γ^(t′−t) Σ_h 2^(−ξ I_h(s_t′)) = Σ_h E Y_h with η₁ = ξ: the three
+  orders are one double sum, (t u h) when ρ₁ = ξ₂ = 1 and (t h u) when ξ₂ = ρ₂ = 1 (**[proved on
+  paper]**, two lines). Then none of them tells the two trades apart, since a double sum is
+  symmetric under the exchange above.
+- The order (t u h) tells them apart when it treats lives non-linearly, ρ₁ ≠ 1 or ξ₂ ≠ 1.
+  **[computed]** In the example above (base power 1, d = 1/2, γ = 0.9, η₁ = 1, ρ₁ = 1), L′ is
+  −0.913 for the trade within a's life and −0.954 for the trade from b to a when ξ₂ = 2, and
+  −0.978 against −0.973 when ξ₂ = 1/2; with ξ₂ = 1 both are −0.956, as is L for every ξ, η and ρ
+  tried. So ξ₂ > 1 is aversion to inequality of lifetime powerlessness across persons. (Script in
+  private storage, folder `reviews/2026-12-09-aggregation/`.)
+
+**Refinement of the time step** (**[one route]**; the user asked whether the order (t u h) is
+easier to keep consistent under refinements of the time step). Neither order makes the sum over
+time consistent under refinement by itself: that needs each step weighted by its discounted length
+(`WaitLaw.length`, Section 2.7; in continuous models the integral of plan decision 2,
+Section 2.13), in either order. With ρ = 1, respectively ρ₁ = 1, both satisfy truncation with
+their own quantities at the cut (Section 8.7): L in the order (h t u), the vector of the ILP_h in
+(t u h). The difference lies in what a coarse model needs for a step that it skips (Section 7.2).
+In (h t u) with η ≠ 1 the step contributes the integral over the step of (Σ_h 2^(−ξ I_h))^η, which
+depends on the simultaneous course of all humans' powers inside the step and is not determined by
+summaries per human. In (t u h) with ρ₁ = 1 it contributes, for each human, the integral of
+2^(−η₁ I_h): summaries per human, which add up over the sub-steps of a finer model and can come
+from models of one human's life (models of partial scope, ruling 11). The order (t u h) is thus
+more modular, at the price of one number per human at a boundary instead of one. With ρ₁ ≠ 1 the
+quantity of each human is non-linear along the trajectory, and truncation presumably fails as it
+does for (4) with ρ ≠ 1; this is not examined.
+
+**Births and deaths.** The rules (A), (B), (C) of Section 6.6 act on (3); for the orders through
+lives they have to be stated anew. Two observations, **[one route]**: if a human's terms stop at
+their death, a death lowers Y_h and so raises ILP_h and L′ (for ρ₁, ξ₂ > 0), and "no gain from a
+death" fails as it does for (B); and the motive of ruling 36 needs later cohorts to count, which
+the proposed axiom "the unborn do not count" forbids.
+
+**Types** (Section 8.1). The objects per human, `ITPObject` and `ILPObject` and their versions of
+the first domain, are new and **[compiled]**. The aggregates across humans in the orders (t h u)
+and (t u h) have the types of `TPObject` and `LPObject`, which do not force a level to read the
+level below. The orders through lives do not have the paper's chain GAC, IP, PP, TP, LP, so the
+paper's axioms (P0), (T1) and (L1), which say that each level reads only what the level below
+delivers, do not apply to them as printed. Their axioms are open: the paper's (T1) to
+(T8) and (L1) to (L5) restated for one human, and new axioms across persons for quantities of
+whole lives.
+
+**Status.** Decided (ruling 36): that the other orders get types and are examined. Proved on paper:
+the blindness of (h t u) to the exchange and the agreement of the orders when the exponents are 1.
+Computed: the example. One route: the refinement paragraph and the observations on births and
+deaths. Open: the axioms of the orders through lives, their treatment of births and deaths, which
+γ they use, and whether truncation fails for ρ₁ ≠ 1.
+
+References of this section (not in the plan's list):
+
+- Adler, M.D. (2012) *Well-Being and Fair Distribution: Beyond Cost-Benefit Analysis*. Oxford
+  University Press.
+- Blackorby, C., Bossert, W. and Donaldson, D. (2005) *Population Issues in Social Choice Theory,
+  Welfare Economics, and Ethics*. Econometric Society Monographs 39. Cambridge University Press.
+- Diamond, P.A. (1967) 'Cardinal welfare, individualistic ethics, and interpersonal comparison of
+  utility: comment', *Journal of Political Economy*, 75(5), pp. 765–766.
+  <https://doi.org/10.1086/259353>
+- Epstein, L.G. and Zin, S.E. (1989) 'Substitution, risk aversion, and the temporal behavior of
+  consumption and asset returns: a theoretical framework', *Econometrica*, 57(4), pp. 937–969.
+  <https://www.jstor.org/stable/1913778>
+- Fleurbaey, M. (2010) 'Assessing risky social situations', *Journal of Political Economy*,
+  118(4), pp. 649–680. <https://doi.org/10.1086/656513>
+- Hammond, P.J. (1981) 'Ex-ante and ex-post welfare optimality under uncertainty', *Economica*,
+  48, pp. 235–250.
+- Harsanyi, J.C. (1955) 'Cardinal welfare, individualistic ethics, and interpersonal comparisons
+  of utility', *Journal of Political Economy*, 63(4), pp. 309–321.
+- Kappel, K. (1997) 'Equality, priority, and time', *Utilitas*, 9(2), pp. 203–225.
+  <https://doi.org/10.1017/S0953820800005288>
+- McKerlie, D. (1989) 'Equality and time', *Ethics*, 99(3), pp. 475–491.
+- Temkin, L.S. (1993) *Inequality*. Oxford University Press.
+
 ## 7. What an evaluation takes
 
 ### 7.1 The arguments
@@ -2559,6 +2695,31 @@ structure SyncLPObject (K : Type) where
 ```
 
 **[compiled]** (the twelve objects, each printed once, and `GACObjectAt`).
+
+For the other orders of aggregation (Section 6.7, ruling 36) four objects per human are added: a
+human's power along one trajectory and over time and trajectories, with their versions of the
+first domain. The aggregates across humans in those orders have the types of `TPObject` and
+`LPObject`.
+
+```lean
+structure ITPObject (K : Type) where
+  val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
+    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K →
+      S.M → X → List (Move S X) → K
+structure ILPObject (K : Type) where
+  val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
+    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K → Profile S K →
+      S.M → X → K
+structure SyncITPObject (K : Type) where
+  val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
+    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → List St → K
+structure SyncILPObject (K : Type) where
+  val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
+    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → K
+```
+
+**[compiled]** (`V3Orders`). As in `LPObject`, the second profile of `ILPObject` generates the law
+of the paths.
 
 - A general object takes the world model, the record over goal sets with volume, the discount
   rule, the modeller's own policy, then what it evaluates. Every object takes the whole rule;
@@ -3882,6 +4043,9 @@ decision asked, or leaves it open; the reason is given. No decision is departed 
   marked as readings.
 - On 7 December 2026 Section 2.13 was added, which records ruling 34 on the laws of motion of
   continuous models, with one row of Section 10.2. It has not been checked independently.
+- On 9 December 2026 Section 6.7 (orders of aggregation, ruling 36) and the four objects per
+  human of Section 8.1 were added; the objects are compiled (`V3Orders`), the rest has not been
+  checked independently.
 - On 7 December 2026 Section 7.5 was added (ruling 35): how the aspiration-based decision rules
   of plan test case 2 fit this note, and why active inference needs nothing here yet. It has not
   been checked independently.
