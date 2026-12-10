@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 10 December 2026, about 18:40 UTC. Stage 2 (plan Version 3, approved by the user); task
+Last update: 10 December 2026, about 20:55 UTC. Stage 2 (plan Version 3, approved by the user); task
 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is complete;
 rulings 39 to 46 are recorded. **Waiting for the user (nothing asked):** the review of the private
 draft of part (e) of task 2.1 (it gates Checkpoint 2, hence all Lean work of Stage 3); nothing else:
@@ -29,9 +29,10 @@ the "options for a repair" of the private report on three failures are, after ru
 their own, worked out in the report on weaker forms (its Section 7 now says so). **Done since the
 takeover:** ruling 44 (weaker forms of the failed axioms: private report, checked independently,
 sent; plan task 3.11; `notes/normative-parameters.md`, Section 3a); the note on normative
-parameters; catalogue part AG. **Running (the user asked at about 18:30 UTC to go on autonomously
-until blocked, pushing frequently):** catalogue parts IT and FC, one background agent each; see
-"After the takeover" at the end of this file for how to resume them.
+parameters; catalogue part AG. **Running (the user asked at about 20:35 UTC to go on autonomously
+until blocked, pushing frequently):** catalogue parts IT and FC, one background agent each, and
+the independent check of part AG; see "After the takeover" at the end of this file for how to
+resume them. (Times in this file before 20:50 UTC were corrected from the commit times.)
 
 ## 1. What this project is
 
@@ -784,11 +785,11 @@ choices that compiling forced, for the user.
   by the rule in Section 7. The forms of the private review of ruling 44 are entered (Section 3a).
 - The follow-up of ruling 44 is done. The placeholder in ruling 46 (c) of `DECISIONS.md` and
   `notes/what-belongs-where.md` (left by a script) is replaced by the user's words.
-- **Autonomous mode (10 December 2026, about 18:30 UTC).** The user: "go on autonomously until
+- **Autonomous mode (10 December 2026, about 20:35 UTC).** The user: "go on autonomously until
   you encounter a blocker that requires my input and you have nothing else you could meaningfully
   do without me. do not stop before that because we want to use the time efficiently and i will
   soon go to sleep. but keep pushing frequently."
-- **Running (started about 18:40 UTC), two background agents at once** (the user asked to use the
+- **Running (started about 20:38 UTC), two background agents at once** (the user asked to use the
   time efficiently): catalogue part IT (goal-free axioms; information theory and AI; file
   `goal-free-information.md`, progress `PROGRESS-info.md`) and part FC (freedom of choice and game
   forms; `freedom-and-game-forms.md`, `PROGRESS-freedom.md`), both in the private
@@ -797,7 +798,7 @@ choices that compiling forced, for the user.
   resume without them: one new agent per part with its brief, told to continue from its
   `PROGRESS-*.md`. When they finish: check their leads (by rerunning the scripts and recomputing
   the smallest examples), spot-check references, and send the parts to the user.
-- **Running (started about 18:55 UTC), a third background agent:** the independent check of
+- **Running (started about 20:39 UTC), a third background agent:** the independent check of
   catalogue part AG (births and deaths first; then Proposition T, Theorem F, the trade
   directions, truncation with one value per human, Appendix D). Brief
   `drafts/briefs-2026-12-10/brief-check-agg.md` (private commit `8ab24ca`); output only in the
@@ -805,7 +806,7 @@ choices that compiling forced, for the user.
   new agent with that brief, told to continue from `CHECK-agg.md`. After it: apply its
   corrections to `aggregation.md`, and update ruling 46 in `DECISIONS.md` ("not checked
   independently") and Section 6.6 of the specification if a cell changes.
-- Done by the main session meanwhile (10 December 2026, about 19:00 to 19:30 UTC, private
+- Done by the main session meanwhile (10 December 2026, about 20:40 to 20:45 UTC, private
   commits `e57bf25`, `42e5c4c`, `dc7a6e4`): the draft of part (e) states its findings 1 to 3 as
   results (ruling 46; Section 7.1 of `spec-e.md`); the open items of the report on weaker forms
   are settled (Proposition O2: (I7-O) with persistent goals and γ_h < 1 is incompatible with
@@ -814,7 +815,7 @@ choices that compiling forced, for the user.
   `notes/normative-parameters.md` says so. The draft's claim that the paper's (3) satisfies (P7)
   exactly when x₂ − x₁ ≥ 1/ξ was rechecked by hand and holds.
 
-- Done by the main session while the three agents run (10 December 2026, about 19:40 to 20:55
+- Done by the main session while the three agents run (10 December 2026, about 20:45 to 20:50
   UTC; private commits `f59bb6d`, `ef0feb3`, `a12b365`): the references of part AG that were
   still unconfirmed were searched; the findings (pages of Otsuka–Voorhoeve 2009 and Gorman 1968;
   Broome 1991 found in library records; "existence independence" found, in the sense of AG-9, in
