@@ -5,11 +5,13 @@ Keep this file current: update it whenever the state changes, and push.
 
 Last update: 10 December 2026, after a restart at the usage limit: Stage 2 (plan Version 3,
 approved by the user); task 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies
-the model design is complete; rulings 39 to 43 are recorded; a private draft of part (e) of task
+the model design is complete; rulings 39 to 43 are recorded, and ruling 39 is applied (the product
+along a matching of the movers, with `IsSync.prod` proved); a private draft of part (e) of task
 2.1 is written and waits for the user's review. **Done and sent:** a private report for the user
 on three failures of the paper's axioms. **Stopped at the limit, restarted afterwards:** the
-catalogue of candidate axioms. The last entries of this file ("After the batch" and "State at the
-restart") say what is running, what waits and how to resume each.
+catalogue of candidate axioms. **Asked, not yet answered:** question 4 (the proposed
+principles). The last entries of this file ("After the batch" and "State at the restart") say
+what is running, what waits and how to resume each.
 
 ## 1. What this project is
 
@@ -538,7 +540,8 @@ choices that compiling forced, for the user.
   `hidden` fails for pairs of movers that mix the roles (proved for the example:
   `SyncExample.syncProd_not_hidden`). `IsSync.prod` therefore carries the hypothesis
   `NoOwnRecord`, and Section 11.1 of the specification, item 21, lists three repairs with a
-  recommendation.
+  recommendation. (Repaired since by ruling 39: that product, the example and the hypothesis
+  are gone; see "After the batch".)
 - Step 9 (same day): `notes/power-axiomatics.md` has a new Section 6.0, which says what the
   batch changed under parts (a) to (d); Sections 6.1 to 6.4 are kept as the record of 3 December
   2026. `Trial/README.md` and this file are in line. Open of the batch: step 1 (plan and
@@ -571,10 +574,31 @@ choices that compiling forced, for the user.
   background. then ask me the other open questions one by one with explanations".
   - Ruling 39 ("1b"): the product of two models is formed along a matching of the movers, the
     robot with the robot and the humans in their listed order. Recorded in
-    `notes/what-belongs-where.md`, `DECISIONS.md` and the plan (decision 16). Not done: the
-    revision of Sections 8.3 and 8.4 of the specification (first, plan rule 35), then the product
-    of the general layer in `Trial/Power/Operations.lean`, with the proof that the product stays
-    in the first domain as a predicate; `IsSync.prod` still has the hypothesis `NoOwnRecord`.
+    `notes/what-belongs-where.md`, `DECISIONS.md` and the plan (decision 16). **Applied on 10
+    December 2026**, specification first (Sections 8.3 and 8.4; plan rule 35), then
+    `Trial/Power/Operations.lean` through the gate.
+    - What the file has: `GameSig.prod` with the movers of the first component; a matching as
+      two maps μ and κ with the named property `GameSig.IsMatching`; `EventGameForm.syncProd`,
+      `InfoPolicy.prod`, `HumanModel.prod` and `WorldModel.syncProd` along it; the named
+      property `EventGameForm.OwnersMatch` (the owners of simultaneous draws are matched).
+    - Proved there (no `sorry`): `IsSync.prod` (the product of two members of the first domain
+      as a predicate is a member), with `IsSync.prod_hidden`, `IsSync.ownersMatch`,
+      `IsSync.prod_gameWF`, `IsSync.prod_legalOn`, `IsSync.prod_dataWF`,
+      `EventGameForm.liftInfo_syncProd`, the two statements on the time horizon, and
+      `SyncForm.toGame_ownersMatch` (the images of `toGame` satisfy the hypothesis on the
+      owners). `NoOwnRecord` and the old counterexample are removed; a new example
+      (`SyncExample.syncProd_not_hidden_of_not_injective`) shows that the matching must send
+      different movers to different movers.
+    - Still `sorry` in that file: `SyncModel.addHuman_wf`, `SyncModel.prod_wf`,
+      `SyncModel.prod_stepLaw`, `IsSync.prod_nextWaypointAt` (plan task 3.8 (b)).
+    - Chosen where the ruling is silent, for the user to correct (specification, Sections 10.4
+      and 11.2): the movers of the kind chance are matched as well; that the owners of
+      simultaneous chance draws are matched is a hypothesis, because the predicate admits
+      several chance movers. Not yet told to the user beyond the end-of-turn summary.
+    - The documents are in line: the specification (Sections 8.3 to 8.5, 10.4, 11.1 item 21),
+      both registers of rulings, the plan (decision 16; task 2.1 (d) and (e)),
+      `notes/power-axiomatics.md` (Section 6.0), `NAMES.md` and the introduction (Section 14,
+      Appendix D).
   - Ruling 40 ("2 keep"): `GoalSpec`, `GoalPolicy`, `AimPolicy` and the core's `capability` stay
     in the main library until task 2.18. Nothing to do.
   - Axioms: a private draft of part (e) of task 2.1 is written (private repository,
@@ -640,7 +664,6 @@ choices that compiling forced, for the user.
     to the user as the next question (which of the four proposed axioms on who is counted are
     required: ruling 42 waits for this), with the two points the table leaves to the user (the
     reading of candidate (A); whether "no gain from a death" is meant in the bystander or the
-    strong form); to implement ruling 39 (specification Sections 8.3 and 8.4 first, then
-    `Trial/Power/Operations.lean` through the gate).
+    strong form). Ruling 39 is implemented (see "After the batch").
   - **Waiting for the user:** the review of the private draft of part (e) (plan rule 35); the
     decision of ruling 42 (which of the four proposed axioms on who is counted are required).

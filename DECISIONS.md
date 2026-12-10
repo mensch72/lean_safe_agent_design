@@ -1139,13 +1139,17 @@ The user: "1b." The product of two models has the movers of the first component;
 matched with the robot, and the humans with the humans in their listed order, as axiom (I7) pairs
 them. No player of the product is a pair that mixes the roles.
 
-Not shown yet: that the clause holds for the product along a matching (the specification marks it
-as shown by one route only, for a matching that is injective). It is to be proved in the trial;
-until then `IsSync.prod` keeps the hypothesis `EventGameForm.NoOwnRecord`. Not affected: the product
-on the first domain as a type (`SyncModel.prod`).
-
-To do: the specification's Sections 8.3 and 8.4 are revised first (plan rule 35), then the product
-of the general layer in `Trial/Power/Operations.lean` (`GameSig.prod` and what is built on it).
+Applied on 10 December 2026: the specification's Sections 8.3 and 8.4 were revised first (plan rule
+35), then the product of the general layer in `Trial/Power/Operations.lean` (`GameSig.prod` and what
+is built on it). Proved in the trial: the clause holds for the product along a matching
+(`IsSync.prod_hidden`), and the product of two members of the first domain as a predicate is a
+member (`IsSync.prod`). The hypothesis `EventGameForm.NoOwnRecord` is gone. The hypotheses of
+`IsSync.prod`: the matching sends the robot to the robot and the listed humans to the listed humans
+in order, and the owners of simultaneous draws are matched (`EventGameForm.OwnersMatch`); for the
+movers of the kind chance the last is a hypothesis of its own, because the predicate admits several
+of them. Read by the main session, to be corrected if wrong: the movers of the kind chance are
+matched as well, although the ruling names the robot and the humans (`notes/model-design.md`,
+Section 11.2). Not affected: the product on the first domain as a type (`SyncModel.prod`).
 
 Applied in the plan: Section 1.6 (the entry of the batch); Section 4.7 (the glossary, "Domain");
 decision 16; task 2.1 (d) and (e); question 15 of Section 10.

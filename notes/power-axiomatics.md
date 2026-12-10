@@ -357,24 +357,26 @@ changed.
 
 **Statements.** Proved in the library since the batch: the laws of the record of the image
 (`toHumanModel_wf`, given that the interpreted joint laws are probabilities at the draws); that
-the sub-moves of the image take no time; `addGoal_wf`; `addHuman_stepLaw`; and `IsSync.addGoal`,
-adding a reach goal does not lead out of the first domain as a predicate. Still without proof:
+the sub-moves of the image take no time; `addGoal_wf`; `addHuman_stepLaw`; `IsSync.addGoal`,
+adding a reach goal does not lead out of the first domain as a predicate; and, after ruling 39,
+`IsSync.prod`, the product along a matching does not lead out of it either. Still without proof:
 `toGame_wf`, `toGame_waypointBeforeEnd`, `toGame_nextWaypointAt`, `toGame_isSync`,
-`addHuman_wf`, `prod_wf`, `prod_stepLaw`, `IsSync.prod`, `IsSync.prod_nextWaypointAt`, and one
-new obligation, `probAtDraws_of_isJoint`.
+`addHuman_wf`, `prod_wf`, `prod_stepLaw`, `IsSync.prod_nextWaypointAt`, and one new obligation,
+`probAtDraws_of_isJoint`.
 
-**A finding on the product (part (d)).** The product of two members of the first domain as a
-predicate need not be a member. The signature of a product has pairs of movers, also pairs that
-never move, such as a human of one component with the robot of the other; the clause `hidden`
-fails for such a pair once a human's information state records its own sub-move, which the
-image `toGame` now does so that correlated joint laws can be written move by move. It is proved
-for an example (`SyncExample.syncProd_not_hidden`). `IsSync.prod` therefore carries a hypothesis
-that excludes recorded sub-moves. The product of two models of the first domain as a type is not
-affected. The repairs, with a recommendation, are item 21 of Section 11.1 of the model design.
-The user has decided (ruling 39, 10 December 2026): the product is formed along a matching of the
-movers, the robot with the robot and the humans in their listed order; the trial does not have
-this product yet. This matters for step A4: the axioms about products, (I7), (P8), (T8) and
-(L5), can be stated on the type as things stand, and on the predicate only after the repair.
+**A finding on the product (part (d)), and its repair.** The product of two members of the first
+domain as a predicate, as the batch first defined it, need not be a member. The signature of
+that product had pairs of movers, also pairs that never move, such as a human of one component
+with the robot of the other; the clause `hidden` fails for such a pair once a human's
+information state records its own sub-move, which the image `toGame` now does so that
+correlated joint laws can be written move by move. It was proved for an example in the trial
+as it stood then. The product of two models of the first domain as a type is not affected. The
+repairs, with a recommendation, are item 21 of Section 11.1 of the model design. The user
+decided (ruling 39, 10 December 2026): the product is formed along a matching of the movers,
+the robot with the robot and the humans in their listed order. The trial has this product
+since that day, and for it the product of two members is proved to be a member (`IsSync.prod`;
+model design, Section 8.4). For step A4: the axioms about products, (I7), (P8), (T8) and (L5),
+can now be stated on the predicate as well as on the type.
 
 **What this means for the steps A1 to A4.** A1 to A3 are in the library on the new types. A4,
 the 35 axioms as predicates (part (e)), has not started; it is specified on the new types, and

@@ -199,9 +199,10 @@ to which Version 3 adds questions 11 to 13.
   metric's weights) are trial files in `Trial/Models/` and `Trial/Power/`; what of them moves into
   the library is settled with task 2.18. Two points that the batch met were decided by the user on
   10 December 2026. The first domain as a predicate is not closed under the product of models as
-  the trial defines it; the product is therefore formed along a matching of the movers, the robot
-  with the robot and the humans in their listed order (ruling 39; decision 16; question 15 of
-  Section 10), which the specification and the trial do not have yet. And `GoalSpec`, `GoalPolicy`,
+  the trial first defined it; the product is therefore formed along a matching of the movers, the
+  robot with the robot and the humans in their listed order (ruling 39; decision 16; question 15 of
+  Section 10). The specification and the trial have this product since that day, with the proof
+  that the product of two members is a member (`IsSync.prod`). And `GoalSpec`, `GoalPolicy`,
   `AimPolicy` and the `capability` built on them, which nothing uses any more, stay in the main
   library until task 2.18 (ruling 40; L6).
 
@@ -1026,10 +1027,11 @@ holds the full map of terms, symbols and Lean names.
   and counts alike. The models carry durations, as every world model does (rulings 1 and 20): the
   move that ends a round has the duration 1, and the moves before it take no time (ruling 38;
   `notes/model-design.md`, Section 2.11). Found in step 8 of the batch: the product of two models of
-  the first domain, as defined, need not satisfy the predicate that describes the domain. The user's
-  repair (ruling 39, 10 December 2026): the product is formed along a matching of the movers, the
-  robot with the robot and the humans in their listed order (decision 16; `notes/model-design.md`,
-  Section 11.1, item 21). The set on
+  the first domain, as first defined, need not satisfy the predicate that describes the domain. The
+  user's repair (ruling 39, 10 December 2026): the product is formed along a matching of the movers,
+  the robot with the robot and the humans in their listed order (decision 16;
+  `notes/model-design.md`, Section 11.1, item 21). For this product the trial proves that the
+  product of two members is a member (`IsSync.prod`). The set on
   which a function is defined is not called its domain in this plan.
 - **Strand library** (decision 17). The library of one strand, with its parts `Axioms` and
   `Metrics`: `Power`, `Steerability` and `CIRL` now, and one for the strand of a later stage when
@@ -3047,15 +3049,19 @@ that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1
     moves, and its information changes at a sub-move that it does not own as soon as a human's
     information state records its own sub-move (design principle 1 of Section 5.1). This contradicts
     the clause of the predicate by which nobody but the owner of a sub-move learns from it; a
-    counterexample is proved in the trial (`SyncExample.syncProd_not_hidden`). Alternatives: (a) ask
+    counterexample was proved in the trial as it stood then (`SyncExample.syncProd_not_hidden`,
+    which went with that product). Alternatives: (a) ask
     the clause of the robot and the listed humans only; (b) form the product along a matching of the
     movers, the robot with the robot and the humans in their listed order; (c) leave both and state
     the axioms about products on the first domain as a type, where the product is not affected.
     Recommended: (b). Decided (the user, 10 December 2026; ruling 39): (b). The product has the
-    movers of the first component, and no player of it is a pair that mixes the roles. That the
-    clause then holds for the product is to be proved in the trial. Until the specification
-    (`notes/model-design.md`, Sections 8.3 and 8.4) and `Trial/Power/Operations.lean` are changed,
-    the trial has (c), with a hypothesis on `IsSync.prod` that excludes recorded sub-moves.
+    movers of the first component, and no player of it is a pair that mixes the roles. Applied on
+    the same day: the specification (`notes/model-design.md`, Sections 8.3 and 8.4) and
+    `Trial/Power/Operations.lean` have this product. Proved in the trial: the clause holds for it
+    (`IsSync.prod_hidden`), and the product of two members is a member (`IsSync.prod`), for a
+    matching that sends the robot to the robot and the listed humans to the listed humans in order
+    and under which the owners of simultaneous draws are matched. For the movers of the kind chance
+    the last is a hypothesis of its own, because the predicate admits several of them.
 17. **Libraries** (decided, the user, 3 December 2026: the strand libraries and their two parts; the
     library `Models`, which the user proposed; and the answers to questions 11 and 12 of Section
     10). The framework has three layers. (1) The core, `Core/` (Sections 5.1 to 5.4; Section 4.7):
@@ -4126,22 +4132,24 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   a goal (`HumanModel.addGoal`) is proved to stay in the first domain as a predicate
   (`IsSync.addGoal`). The synchronous product of two records is defined (`HumanModel.prod`, with
   `WorldModel.syncProd`). Found there: the product of two members of the first domain as a
-  predicate, as defined, need not be a member (`SyncExample.syncProd_not_hidden`); the statement
-  `IsSync.prod` carries a hypothesis that excludes the case and is not proved. The user has chosen
-  the repair (ruling 39, 10 December 2026; decision 16): the product is formed along a matching of
-  the movers. To do: revise Sections 8.3 and 8.4 of the specification for it (rule 35), then the
-  product of the general layer in `Trial/Power/Operations.lean`, with the proof that it does not
-  lead out of the first domain as a predicate. The product on the first domain as a type is not
-  affected (`notes/model-design.md`, Sections 8.3 and 8.4).
+  predicate, as first defined, need not be a member. The user chose the repair (ruling 39, 10
+  December 2026; decision 16): the product is formed along a matching of the movers. Done on the
+  same day: Sections 8.3 and 8.4 of the specification are revised for it (rule 35), and the product
+  of the general layer in `Trial/Power/Operations.lean` is formed along a matching, with the proof
+  that it does not lead out of the first domain as a predicate (`IsSync.prod`, with
+  `IsSync.prod_hidden`). Still without proof: that the kernel of a round of the product is the
+  product of the two kernels (`IsSync.prod_nextWaypointAt`; task 3.8 (b)). The product on the first
+  domain as a type was not affected (`notes/model-design.md`, Sections 8.3 and 8.4).
   (e) The paper's 35 axioms as predicates on the abstract objects and the domain (task 3.8 (c)); the
   representation results Q1 to Q3 as named hypotheses (rule 8a); and the statements of the first
   theorems of Phase A: the form of GAC that (C1) to (C6) imply, the necessity statement of the IP
   level, and the conflict between (C3) and (I7).
   The axioms are stated first for models without exits (ruling 12). Axiom (C1) is formalised without
   its clause on averaging, and every other axiom as printed (ruling 22). Part (e) is specified on
-  the types of the batch, which is complete (`notes/model-design.md`, Section 10.4). Until the
-  product along a matching of the movers (ruling 39; decision 16) is in the trial, the axioms about
-  products are stated on the first domain as a type.
+  the types of the batch, which is complete (`notes/model-design.md`, Section 10.4). The product
+  along a matching of the movers (ruling 39; decision 16) is in the trial since 10 December 2026,
+  so the axioms about products can be stated on the first domain as a predicate as well as on the
+  type.
   (f) The tests of the core's shape that Section 6.2 assigns to this task: holding times under L4,
   the recursion for ρ = 1 under L5, path-dependent cells under L6, policies under full observation
   and joint goal-conditioned policies under L11, the joint recursion of decision 13 under L12. They

@@ -659,9 +659,18 @@ Added after the review:
       forms, of joint policies, of records and of world models, and the statement
       `IsSync.prod`). The specification is revised first (its Sections 8.3 and 8.4; plan rule
       35), then `Trial/Power/Operations.lean`.
-    - Not shown yet: that the clause holds for the product along a matching. The specification
-      marks it **[one route]**, for a matching that is injective. It is to be proved in the
-      library; until then `IsSync.prod` keeps its hypothesis `NoOwnRecord`.
+    - Applied (10 December 2026): Sections 8.3 and 8.4 of the specification are revised, and
+      `Trial/Power/Operations.lean` has the product in this form. Proved in the library: the
+      clause holds for the product along a matching (`IsSync.prod_hidden`), and the product of
+      two members of the first domain as a predicate is a member (`IsSync.prod`). The
+      hypothesis `NoOwnRecord` is gone. The hypotheses of `IsSync.prod`: the matching sends the
+      robot to the robot and the listed humans to the listed humans in order, and the owners
+      of simultaneous draws are matched. For the movers of the kind chance the last is a
+      hypothesis of its own, because the predicate admits several of them
+      (`model-design.md`, Section 8.4).
+    - Read by the main session, to be corrected if wrong: the ruling names the robot and the
+      humans; the movers of the kind chance are matched as well (`model-design.md`, Section
+      11.2).
     - Not affected: the product on the first domain as a type (`SyncModel.prod`), where the
       humans of both components have the same indices already.
 40. **`GoalSpec`, `GoalPolicy`, `AimPolicy` and the core's `capability` stay in the main library
