@@ -742,11 +742,12 @@ choices that compiling forced, for the user.
     (Rabinowicz 2002: *Utilitas*). Not yet started, by choice (one agent at a time, for cost):
     the catalogue's parts on goal-free axioms and on freedom of choice (briefs of 9 December
     2026; check them against rulings 38 to 45 before use).
-  - *Ruling 44, the weaker forms.* Brief: private `drafts/briefs-2026-12-10/brief-weaker-forms.md`;
-    work and `PROGRESS.md` in private `reviews/2026-12-10-weaker-forms/`. To resume without it:
-    one new agent with that brief, told to continue from `PROGRESS.md`. When it is done, the main
-    session checks its derivations, sends the report to the user and writes the plan's task on
-    the limit theorems (γ_h → 1) from its last section.
+  - *Ruling 44, the weaker forms: the agent has finished* (10 December 2026, about 17:05 UTC;
+    private commits up to `ce07f6c`, folder `reviews/2026-12-10-weaker-forms/`: `report.md` with
+    the summary table in Section 0, the limit theorems LT1 to LT5 in Section 5, what is checked
+    in Section 6; four scripts, all pass). Most "forces" and incompatibility statements are by
+    hand only. Still to do by the main session: check the derivations, send the report to the
+    user, write the plan's task on the limit theorems from Section 5.
 - **Answered: ruling 46** (10 December 2026, about 16:30 UTC). Put to the user: which of the
   proposed axioms on who is counted are required. The user: goals do not depend on being alive
   and can be attained after death; a dead human has no decision nodes, or one action, "remaining
@@ -764,7 +765,12 @@ choices that compiling forced, for the user.
   catalogue part AG (AG-4, Appendix E, the lead on Harsanyi, Section 4.5), the draft of part (e)
   (`spec-e.md` on (I7), `PROGRESS.md`), and the rule in every brief. The agent of ruling 44 was
   told the rule while running.
-- Next for the main session: when the agent of ruling 44 is done, check its derivations, send the
-  report, and write the plan's task on the limit theorems. Then, unless the user says otherwise:
+- **In work (10 December 2026, from about 17:05 UTC), at the user's request:** a public note
+  `notes/normative-parameters.md`, a table of the normative parameters and other normative choices
+  beyond the choice of axioms, with references to similar parameters in other theories (welfare
+  economics first); to be kept current whenever a theorem proves a form that leaves a parameter
+  free. Then the follow-up of ruling 44 (above).
+- Next for the main session after that: the follow-up of ruling 44. Then, unless the user says
+  otherwise:
   the catalogue's parts on goal-free axioms and on freedom of choice, one agent at a time.
 
