@@ -6,10 +6,10 @@ Keep this file current: update it whenever the state changes, and push.
 Last update: 10 December 2026, after a restart at the usage limit: Stage 2 (plan Version 3,
 approved by the user); task 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies
 the model design is complete; rulings 39 to 43 are recorded; a private draft of part (e) of task
-2.1 is written and waits for the user's review. **In progress:** a report for the user on three
-failures of the paper's axioms. **Stopped, to be restarted:** the catalogue of candidate axioms.
-The last entries of this file ("After the batch" and "State at the restart") say what is running,
-what waits and how to resume each.
+2.1 is written and waits for the user's review. **Done and sent:** a private report for the user
+on three failures of the paper's axioms. **Stopped at the limit, restarted afterwards:** the
+catalogue of candidate axioms. The last entries of this file ("After the batch" and "State at the
+restart") say what is running, what waits and how to resume each.
 
 ## 1. What this project is
 
@@ -603,7 +603,7 @@ choices that compiling forced, for the user.
     of the introduction, the proposed principles 4 to 7, 9 and 10.
 - State at the restart (10 December 2026, later). The session stopped at the usage limit and was
   restarted; the user asked for frequent pushes and an up-to-date handover (Section 7).
-  - **In progress: the report on three failures of the paper's axioms.** The user: "a. now
+  - **Done: the report on three failures of the paper's axioms.** The user: "a. now
     investigate the failures 1-3 and write a self-contained report with counterexample and what
     steps in the paper's proofs are wrong." ("a" was the answer to question 3, ruling 43.) The
     failures are the first three findings of the private draft of part (e): composition
@@ -612,9 +612,14 @@ choices that compiling forced, for the user.
     `PROGRESS.md` holds the findings (the counterexamples, the wrong steps of the appendix with
     line numbers, what still holds, one option for a repair), `model.py` and `check.py` verify
     every numerical claim in exact arithmetic (`python3 check.py` ends with "All checks
-    passed"), and `report.md` is the report. The investigation is done; the report is being
-    written. To finish: complete `report.md`, push, send it to the user, summarise it in chat.
-    The report quotes the unpublished paper, so it stays in the private repository.
+    passed"), and `report.md` is the report. It was read once more against the paper and sent to
+    the user on 10 December 2026. It quotes the unpublished paper, so it stays in the private
+    repository. Nothing of it is adopted: its Section 7 lists options for a repair, and the user
+    has not reacted yet. What it changes for this project once the user has decided: the
+    statement of the conflict in part (e) of task 2.1 (it needs neither rule (C4) nor
+    discounting), the expected results for the composition and delay axioms on the first domain,
+    and the proposition numbers of the private draft of part (e), which are off by one from the
+    aggregate over humans onwards.
   - **Stopped: the catalogue of candidate axioms, part AG (aggregation).** Its agent ended at
     the usage limit. Its state is pushed: private repository, `drafts/axiom-candidates/`, with
     `aggregation.md`, the scripts in `scripts-agg/` and `PROGRESS-agg.md`, which lists what is
