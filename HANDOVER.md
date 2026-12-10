@@ -620,18 +620,27 @@ choices that compiling forced, for the user.
     discounting), the expected results for the composition and delay axioms on the first domain,
     and the proposition numbers of the private draft of part (e), which are off by one from the
     aggregate over humans onwards.
-  - **Stopped: the catalogue of candidate axioms, part AG (aggregation).** Its agent ended at
-    the usage limit. Its state is pushed: private repository, `drafts/axiom-candidates/`, with
+  - **Running again: the catalogue of candidate axioms, part AG (aggregation).** Its agent
+    ended at the usage limit and was resumed by the main session afterwards (one agent, in the
+    background, told to push after every unit of work and to keep its progress file current).
+    If this session is gone, the agent is gone with it; then proceed as described at the end of
+    this item. Its state is pushed: private repository, `drafts/axiom-candidates/`, with
     `aggregation.md`, the scripts in `scripts-agg/` and `PROGRESS-agg.md`, which lists what is
     done (the table of births and deaths that ruling 42 waits for: complete, Section 4.4 of
-    `aggregation.md`, not yet checked by the main session nor shown to the user) and what is
-    next, in order. To resume: start one new agent with the brief
+    `aggregation.md`; the main session ran its script, which passes, and recomputed two cells
+    by hand; its proofs in Appendix A are unreviewed; not yet shown to the user) and what is
+    next, in order. To resume without the agent: start one new agent with the brief
     `drafts/briefs-2026-12-10/brief-axcat-agg.md` and tell it to continue from
     `PROGRESS-agg.md`. After part AG: the parts on goal-free axioms and on freedom of choice
     (briefs of 9 December 2026), one agent at a time.
-  - **Waiting for the main session:** to relay the table of births and deaths to the user
-    (after reading and checking it); to ask question 4 (the proposed principles 4 to 7, 9 and
-    10 of the introduction), with explanations; to implement ruling 39 (specification Sections
-    8.3 and 8.4 first, then `Trial/Power/Operations.lean` through the gate).
+  - **Asked, waiting for the user's answer:** question 4 (confirm or correct the proposed
+    principles 4 to 7, 9 and 10 of Section 3 of the introduction). Record the answer as ruling
+    44 in the usual places.
+  - **Waiting for the main session:** after question 4, to put the table of births and deaths
+    to the user as the next question (which of the four proposed axioms on who is counted are
+    required: ruling 42 waits for this), with the two points the table leaves to the user (the
+    reading of candidate (A); whether "no gain from a death" is meant in the bystander or the
+    strong form); to implement ruling 39 (specification Sections 8.3 and 8.4 first, then
+    `Trial/Power/Operations.lean` through the gate).
   - **Waiting for the user:** the review of the private draft of part (e) (plan rule 35); the
     decision of ruling 42 (which of the four proposed axioms on who is counted are required).
