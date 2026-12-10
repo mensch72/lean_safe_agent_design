@@ -803,4 +803,12 @@ choices that compiling forced, for the user.
   new agent with that brief, told to continue from `CHECK-agg.md`. After it: apply its
   corrections to `aggregation.md`, and update ruling 46 in `DECISIONS.md` ("not checked
   independently") and Section 6.6 of the specification if a cell changes.
+- Done by the main session meanwhile (10 December 2026, about 19:00 to 19:30 UTC, private
+  commits `e57bf25`, `42e5c4c`, `dc7a6e4`): the draft of part (e) states its findings 1 to 3 as
+  results (ruling 46; Section 7.1 of `spec-e.md`); the open items of the report on weaker forms
+  are settled (Proposition O2: (I7-O) with persistent goals and γ_h < 1 is incompatible with
+  (I1), (I2); Remark D2″ and the remark after D4: (I5), (P6) and (P7) leave the periodic factor
+  free, (I5) forces ζ > 1; script `u5_open.py`; not checked independently). Row N19 of
+  `notes/normative-parameters.md` says so. The draft's claim that the paper's (3) satisfies (P7)
+  exactly when x₂ − x₁ ≥ 1/ξ was rechecked by hand and holds.
 
