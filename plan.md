@@ -5260,7 +5260,10 @@ committed before they had compiled. They bind every session and every agent.
     which axioms, which axioms force which functional forms, and which axioms are incompatible;
     variants and readings of an axiom are axioms of their own. A question to the user is about
     models, data, scope, sources or the definition of a candidate, never about which axioms to
-    require; where a result is needed, it is stated, not asked.
+    require; where a result is needed, it is stated, not asked. The user's views on which axioms
+    are more desirable guide the search for candidates and the order of the work, and are
+    recorded as working views; the choice of axioms is ultimately society's, and the theory
+    states which metrics result from each choice.
 
 ---
 

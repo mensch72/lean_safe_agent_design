@@ -1284,6 +1284,13 @@ axioms force which functional forms, and which axioms are incompatible (Principl
 question of ruling 42, which of the proposed axioms on who is counted are required, is withdrawn:
 the table of births and deaths is a result, to be proved, not a menu.
 
+(c) *Who chooses axioms* (the user, the same day): '''+Q+''' The user's views on which axioms
+are more desirable guide the search for candidates and the order of the work; they are recorded
+as the user's working views (as the view that (C3) matters more than (I7)), not as decisions of
+the project. The choice of axioms is society's; the theory supplies what follows from each
+choice: which metrics a set of axioms forces, which candidates satisfy it, and which sets are
+incompatible.
+
 What follows, derived once (private catalogue of candidate axioms, part AG, Section 4.4; proofs by
 hand, counterexamples computed; not checked independently): with the capability of (a), a death
 that leaves the kernels unchanged (the bystander form of "no gain from a death") changes no

@@ -812,6 +812,12 @@ Added after the review:
     - Derived once (catalogue part AG, Section 4.4; not checked independently): the bystander
       form of "no gain from a death" holds with equality under (A) and (C) and fails under (B)
       for ηρ > 0; the strong form fails under all three.
+    - Added by the user the same day: '''+Q.replace('
+','
+      ')+'''
+      Recorded: the user's views on which axioms are more desirable guide the search for
+      candidates and are recorded as working views; the choice of axioms is society's, and the
+      theory says which metrics result from each choice.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries

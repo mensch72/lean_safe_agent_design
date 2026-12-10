@@ -16,7 +16,9 @@ force which functional forms, and which axioms are incompatible. Never ask the u
 do you want / require / keep", "is this property wanted" or "which one stays", and never write
 such questions into notes or briefs: state the result. Variants and readings of an axiom are
 axioms of their own. Questions for the user concern models, data, scope, sources and the
-definitions of candidates. Every brief for an agent carries this rule (private
+definitions of candidates. The user's views on which axioms are more desirable guide the search
+for candidates and are recorded as working views when the user states them; the choice of axioms
+is ultimately society's, and the theory says which metrics result from each choice. Every brief for an agent carries this rule (private
 `drafts/briefs-2026-12-09/brief-common.md`).
 
 Last update: 10 December 2026, at the takeover: Stage 2 (plan Version 3, approved by the user);
