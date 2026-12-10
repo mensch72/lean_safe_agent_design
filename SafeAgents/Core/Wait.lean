@@ -8,9 +8,9 @@ the move, the wait is made of *pieces*: a fixed duration `d`, any number that is
 clock of rate `Λ` (an exponential time); a clock of rate `Λ` cut off before the time `d`, with
 the survival probability `s`.  Time is one real variable on a single scale for all models: no
 model has a time unit of its own, and a fixed duration is not a whole number of anything
-(`notes/what-belongs-where.md`, ruling 38).  A **law of a waiting time** is a finite mixture of finite sequences of pieces:
-with the listed probabilities one sequence is taken, and its pieces are waited for one after
-another.  The empty sequence is "no wait".
+(`notes/what-belongs-where.md`, ruling 38).  A **law of a waiting time** is a finite mixture of
+finite sequences of pieces: with the listed probabilities one sequence is taken, and its pieces
+are waited for one after another.  The empty sequence is "no wait".
 
 * `WaitPiece`, `WaitLaw`, and the constructions `WaitLaw.none`, `fixed`, `seq`, `mix`;
 * well-formedness `WaitLaw.WF`, with the Boolean checker `WaitLaw.wfB` (`wfB_iff`);

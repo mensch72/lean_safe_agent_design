@@ -53,7 +53,8 @@ structure HumanModel (S : GameSig) (F A X K : Type) where
   joint : InfoPolicy S K
 
 /-- the believed players: the movers whose behaviour the record states -/
-abbrev HumanModel.believed (H : HumanModel S F A X K) : S.M → Bool := _root_.SafeAgents.believed S H.own
+abbrev HumanModel.believed (H : HumanModel S F A X K) : S.M → Bool :=
+  _root_.SafeAgents.believed S H.own
 
 /-! ## Section 6.2: its laws
 

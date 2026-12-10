@@ -197,13 +197,13 @@ well-formed, the profile is legal, and no absent-mindedness of the opened player
 start state.  Perfect recall is not needed.  The order must fit the field operations
 (`IsStrictOrderedRing`): with an arbitrary `LinearOrder` on `ℚ` the statement is false (Stage 0
 check: an order that swaps `2` and `-1`). -/
-def TreeViewWF [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq X] (opened : S.M → Bool) (π : Profile S K)
-    (x₀ : X) : Prop :=
+def TreeViewWF [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq X]
+    (opened : S.M → Bool) (π : Profile S K) (x₀ : X) : Prop :=
   G.WF → π.Legal → G.NoAbsentMindedness opened x₀ → (G.treeView opened π x₀).wfB = true
 
 /-- **Every leaf of the view is a history** from the start state (statement, not proved). -/
-def TreeViewLeaves [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq X] (opened : S.M → Bool)
-    (π : Profile S K) (x₀ : X) : Prop :=
+def TreeViewLeaves [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq X]
+    (opened : S.M → Bool) (π : Profile S K) (x₀ : X) : Prop :=
   G.WF → π.Legal → ∀ h ∈ (G.treeView opened π x₀).leaves, G.IsHistory x₀ h
 
 /-

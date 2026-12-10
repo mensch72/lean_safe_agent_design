@@ -18,8 +18,9 @@ Two players (a human `h` and a robot `r`), chance and the ambiguity agent.
 Every move that ends an event has the duration 1 (`WaitLaw.fixed 1`).  The reach goal is
 `{win}`; the metric gives a duration of 1 the factor 9/10 (the weight
 `WaitLaw.discount 0 fun _ => 9/10` of every move: the toy has no other fixed duration, so the
-factor function is read at 1 only).  Values at the states between events are those of the earlier form, which discounted the
-first draw of an event; at `sL` and `sR`, inside the event, they are 9/10 of those.
+factor function is read at 1 only).  Values at the states between events are those of the
+earlier form, which discounted the first draw of an event; at `sL` and `sR`, inside the event,
+they are 9/10 of those.
 
 The fields of the model are weighted lists.  The machinery reads the state policy of the profile
 `prof` (`game.lift prof`).  Laws are checked by the Boolean checkers; values are stated for the
