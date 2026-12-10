@@ -599,10 +599,10 @@ Added after the review:
     - Recorded: time is one real variable, measured on a single scale for the whole project; no
       model states a unit of its own; a duration is a non-negative real number; a fixed duration
       is not a whole number of anything.
-    - The main session's answers to the two questions in the ruling, for the user to confirm:
-      non-negative and not positive, because the sub-moves inside one event take no time (a
-      positive duration can be asked of whole events, as a named property, where a statement
-      needs it); and real numbers suffice for time: the general ordered field of the library is
+    - The main session's answers to the two questions in the ruling (the user: "ok.
+      acceptable."): non-negative and not positive, because the sub-moves inside one event take
+      no time (a positive duration can be asked of whole events, as a named property, where a
+      statement needs it); and real numbers suffice for time: the general ordered field of the library is
       needed for values (probabilities, powers, discount factors), so that examples can be
       checked exactly over the rational numbers, and not for time.
     - Where the time unit came from. The plan has real holding times (the kernel κ(x; dτ, de, dy)
@@ -610,9 +610,12 @@ Added after the review:
       long its time unit is" on 4 December 2026 and put it to the user inside the question that
       became ruling 20, under the heading "Real time is common to all models"; the user answered
       "right on both accounts". The restriction of fixed durations to whole numbers of the unit
-      (`model-design.md` Section 2.3, `WaitLaw.units`) was added the same day and never put to
-      the user. The reason was computation: a general ordered field has no exponential function,
-      and γ^j is available in it where e^(−ωd) is not. A convenience of computation became a
+      (`model-design.md` Section 2.3, `WaitLaw.units`) was added the same day. It was never
+      asked in the chat: it stood in that note's list of choices for the user (Section 11.1,
+      item 9) as "recommended", and was not answered; the introduction then presented it as
+      decided, and step 2 of the batch implemented it. The reason was computation: a general
+      ordered field has no exponential function, and γ^j is available in it where e^(−ωd) is
+      not. A convenience of computation became a
       restriction on what a model can say; it should have been put to the user as its own
       question.
     - What this supersedes: in ruling 20, the sentences "Each model says how long its time unit
@@ -620,12 +623,16 @@ Added after the review:
       stays of ruling 20: the duration belongs to the whole step; real time is common to all
       models; a metric has one discount rate ω, which serves all models of a robot. The factor
       of a move with the duration D is E e^(−ωD).
-    - To revise: `model-design.md` Sections 2.3 to 2.12 and 8.2 (the family of laws, the tie
-      between the factors of two models, `units`); `SafeAgents/Core/Wait.lean` and the files that
-      use `units`; the drafts of the batch (steps 4 to 8); the plan passages of batch step 1.
-      The introduction is revised (Definitions 4.6 and 7.2). How an exact computation over a
-      field without an exponential function is given the factors of its moves is a technical
-      choice that the revision proposes; it is not decided.
+    - Revised on 10 December 2026: the introduction (Definitions 4.6 and 7.2);
+      `model-design.md` (its header lists the sections); `SafeAgents/Core/Wait.lean`, the toy
+      example and the first domain. Still to revise: the drafts of the batch (steps 4 to 8) and
+      the plan passages of batch step 1.
+    - How an exact computation over a field without an exponential function is given the
+      factors of its moves is a technical choice. The revision proposes: a duration is a number
+      of the model's field; a metric's weight takes, beside the rate ω, a *factor function* χ,
+      where χ d stands for e^(−ωd); over the real numbers χ is defined by ω, and elsewhere it
+      is supplied (`model-design.md` Section 2.7, and items 9 and 10 of its Section 11.1). It
+      is not decided.
     - The user also asked why the rank is a natural number and whether it is a technical trick.
       The main session's answer: yes. The rank counts moves, not time; it is the plan's device
       (decision 11, 2 December 2026) for "every play ends", which allows definitions backwards

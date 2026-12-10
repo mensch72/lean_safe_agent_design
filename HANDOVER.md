@@ -481,14 +481,20 @@ choices that compiling forced, for the user.
   repository, `drafts/batch/wip/` (with the start of the port of step 4). Drafts of steps 4 to 7
   and of the objects of step 8 are in the private `drafts/batch/`; `PowerOperations` is missing.
   The independent review of step 2 found no serious deviation; the review of step 3 did not
-  finish. The main checkout's `.lake/build` is still the build of commit `cdb0285` (the scratch
-  layers compile against it); the build of steps 2 and 3 is in the worktree
-  `.claude/worktrees/agent-a6f7b1de2f5d289cd`.
+  finish.
+- Build directories. The main checkout's `.lake/build` is now the build of the current library
+  (steps 2 and 3 and the change for ruling 38; the gate passed at `0782ec7`). The build of
+  commit `cdb0285` is kept as `.lake/build-cdb0285`: the scratch layers and the drafts of the
+  batch were compiled against it, and their `lc.sh` scripts must point there
+  (`.lake/build-cdb0285/lib/lean`) until they are ported.
 - Ruling 38 (see `notes/what-belongs-where.md`): no time units; one time scale for the whole
-  project; durations are non-negative real numbers. The introduction is revised. To revise
-  before the batch goes on: `notes/model-design.md` Sections 2.3 to 2.12 and 8.2 (a note at its
-  head says so), `SafeAgents/Core/Wait.lean` and every use of `units`, the drafts of steps 4 to
-  8 (the tie between the factors of two models goes), and the time passages of step 1.
+  project; durations are non-negative real numbers. Done: the introduction; the specification
+  (`notes/model-design.md`, whose header lists the sections; restated statements carry the mark
+  "restated for ruling 38" until their proofs are redone); the library (`Core/Wait.lean`:
+  `fixed d` and `cut Λ d s` with d in the field, `WaitLaw.discount ω χ` with a factor function
+  χ; the toy and the first domain use `fixed 1`). Still to do: the drafts of steps 4 to 8 (the
+  time unit of a world model and the tie between the factors of two models go; `Discount` gets
+  a factor function), and the time passages of step 1.
 - Paused at the user's request (10 December 2026: "pause all nonessential agents and focus on
   what should have priority"): the reviews of Sections 2.13, 6.7 and 7.5, the newcomer test, the
   catalogue of candidate axioms, the second toy example, the draft of part (e), the scratch Lean

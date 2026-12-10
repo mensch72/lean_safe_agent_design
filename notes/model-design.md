@@ -18,24 +18,34 @@ be read first, is `model-design-summary.md`; it has no page limit (ruling 31 (b)
 came after this version. The batch that applies the specification is described in Section 10;
 it was started on 9 December 2026 (ruling 37), and its steps 2 and 3 are in the library.
 
-**Superseded in part by ruling 38 (10 December 2026): there are no time units.** Time is one
-real variable on a single scale for the whole project, and a duration is a non-negative real
-number. This note still gives each model a time unit, states fixed durations as whole numbers of
-it (`units`), ties the factors of two models to each other, and lets a round of the first domain
-take "one time unit": in Sections 2.3 to 2.12 and 8.2, and wherever `units`, a unit u or a tie
-between factors occurs. The user did not ask for any of this (the ruling says how it came in).
-These passages are not valid as they stand and are being revised; the library's
-`SafeAgents/Core/Wait.lean` follows them and is revised with them. What stays: the duration
-belongs to the whole move; the discount factor of a move with the duration D at the rate ω is
-E e^(−ωD); the machinery takes a factor per move as an argument.
+**Revised for ruling 38 (10 December 2026): there are no time units.** Time is one real
+variable on a single scale for the whole project, and a duration is a non-negative real number.
+Versions up to 2.3 gave each model a time unit, stated fixed durations as whole numbers of it
+(`units`), tied the factors of two models to each other, and let a round of the first domain
+take "one time unit". The user had not asked for any of this (the ruling says how it came in).
+
+- *What is rewritten*: Sections 2.1, 2.3, 2.4, 2.7 to 2.9, 2.11, 4.2 and 8.1 to 8.3, and items
+  9 to 11 of Section 11.1; single sentences elsewhere. A piece of a waiting-time law carries a
+  duration d ≥ 0, a number of the model's field. A metric's weight takes a *factor function*
+  χ, in which χ d stands for e^(−ωd). No model has a unit, and nothing ties two models'
+  factors: both are given the same rate and the same function.
+- *What stays*: the duration belongs to the whole move; the discount factor of a move with the
+  duration D at the rate ω is E e^(−ωD); the machinery takes a factor per move as an argument.
+- *The library follows* (`SafeAgents/Core/Wait.lean`, the toy example and the first domain).
+- *Marks.* A statement that was proved for the form with units and is restated here carries
+  **[restated for ruling 38]** until its proof is redone.
+- *The record of the earlier checks*, Sections 12 to 15, speaks of the time unit, of `units`,
+  of `FactorFits` and of tied factors as they stood in those versions.
 
 How to read it.
 
 - Each section first says, in mathematics and plain words, what is defined and what each
   statement says; then it gives the Lean shape; then it says what changes in the files.
-- **The Lean code of this note is compiled.** Every snippet stands, as printed, in a scratch
-  file outside the repository that type-checks against the built library, without `sorry`.
-  The scratch files are in private storage, folder `reviews/2026-12-04-model-design/`.
+- **The Lean code of this note is compiled**, except the snippets marked as restated for
+  ruling 38. Every other snippet stands, as printed, in a scratch file outside the repository
+  that type-checks against the built library, without `sorry`. The scratch files are in
+  private storage, folder `reviews/2026-12-04-model-design/`. They were written before ruling
+  38: where they state time, they do so with units.
   - Folder `lean-scratch-v2/`, written for this specification: `V2Time` (Sections 2.4, 2.7 to
     2.9), `V2Form` (Sections 2.5, 2.6, 3.2, 3.4, 3.5, 4.2, 5.3, 7.2), `V2Goals` (Sections 5,
     6), `V2Sync` (Sections 3.3, 8.2), `V2Objects` (Sections 2.5, 7, 8.1, 9.1: the discount
@@ -62,12 +72,13 @@ How to read it.
   proposal.
 - "Today" is the state of `plan.md`, `DECISIONS.md` and the Lean files at commit `5584934`
   (unchanged since). "Plan n" is line n of `plan.md` there.
-- Notation: K the scalars; S a signature (`GameSig`); X the states; G an event game form; W a
-  world model; x a state; (e, y) a draw, that is an event type and a pre-event state; a an
-  action; m = (x; e, y, a, x′) a move; σ a state policy; ω a discount rate of a metric, per
-  unit of real time (ω_h in equation (1), ω_r in equation (4)); u the time unit of a model, in
-  real time; ν a joint law of the first domain, one law of the humans' joint action for each
-  state (the two declarations `IsJoint` and `stepLaw`, quoted from the port, write σ for it).
+- Notation: K the scalars; S a signature (`GameSig`); X the states; G an event game form; W a world
+  model; x a state; (e, y) a draw, that is an event type and a pre-event state; a an action;
+  m = (x; e, y, a, x′) a move; σ a state policy; d a duration, on the one time scale; ω a
+  discount rate of a metric, per unit of time (ω_h in equation (1), ω_r in equation (4)); χ its
+  factor function, where χ d stands for e^(−ωd) (Section 2.7); ν a joint law of the first
+  domain, one law of the humans' joint action for each state (the two declarations `IsJoint`
+  and `stepLaw`, quoted from the port, write σ for it).
 - Two groups are kept apart. The **believed players** of a record are the movers of the kind
   "player" except the modeller's own movers; chance and the ambiguity agent are no players and
   are not believed. The **players other than h**, in the properties of Section 6.3, are all
@@ -128,7 +139,7 @@ chance, which small events it skips).
 | Datum | Belongs to | Section |
 |---|---|---|
 | Movers, states, event types, menus, information maps, the law of the next draw, the landing kernel, the waypoint flag, the rank | world model | 2.5 |
-| The law of the duration of every move; the time unit in real time | world model | 2 |
+| The law of the duration of every move | world model | 2 |
 | The weight on the states: the importance measure Ψ, in a discrete model a vector of weights. Every model has its own (ruling 25) | world model | 4 |
 | Which movers are the modeller's own; the relevant humans; for each human a family of goals (meaning, aims, and for goal sets their volume; cells and p₀ of a trajectory goal set); the believed behaviour of the other players: π_H(g_h), one joint policy for each aim of each human, and π⁰_H, one that is not conditioned | the modeller's record of the other players | 5, 6 |
 | The modeller's own policy; the numbers at blind spots, in the form that the candidate metric fixes (rulings 16, 30) | arguments of an evaluation | 7 |
@@ -136,7 +147,7 @@ chance, which small events it skips).
 | Whose power counts | an argument of the metrics that aggregate over humans, a function of the state, by default the record's relevant humans (ruling 12) | 6.6, 7.1 |
 | Which of those humans are summed at which state (all, those alive at the state of the sum, those alive at the state of evaluation, or otherwise) | the rule of each candidate metric, acting within that argument (ruling 28; the combination is a reading) | 6.6 |
 | How ambiguity is treated (worst case, best case, a bracket, a given resolution, or otherwise) | the rule of each metric or policy; no common type fixes one (ruling 24) | 7.4 |
-| Discount rates per unit of real time: in the paper's candidate ω_r for the robot and ω_h for all humans alike; in other candidates a rate for each human, or for each state (ruling 27); the exponents ζ, ξ, η, ρ; scale constants; in a generic field the factors per time unit of each model | parameters of a metric, never data of a world model; the rate rule is the same in all models of one modeller (ruling 20 (ii)) | 2.7, 6.6 |
+| Discount rates per unit of time: in the paper's candidate ω_r for the robot and ω_h for all humans alike; in other candidates a rate for each human, or for each state (ruling 27); the exponents ζ, ξ, η, ρ; scale constants; in a generic field the factor function of each rate | parameters of a metric, never data of a world model; the rate rule is the same in all models of one modeller (ruling 20 (ii)) | 2.7, 6.6 |
 | β_r; the tie rule | parameters of a decision rule | none |
 | Where a finer model starts beneath a coarser one (its entry law), to which coarse state each of its exits belongs, and where one model takes over from another (ruling 24) | a link between two models | 9 |
 
@@ -191,8 +202,9 @@ of this note, to be corrected if wrong.
 What *consistent* and *contained* say for each datum is defined in `model-families.md`,
 Section 8. The definitions that are Lean statements in this note: `MergedAlong` for Ψ and for
 two beliefs about the present state (Sections 4.1 and 7.3), `GoalSet.IsMerge` for goal sets
-(Section 5.5), `SameDiscount` for the durations of a summary (Sections 2.8 and 2.10), and
-`Discount.Tied` for the discounting of one metric in two models (Section 2.7).
+(Section 5.5), and `SameDiscount` for the durations of a summary (Sections 2.8 and 2.10). The
+discounting of one metric in two models needs no statement: the rule is the same in both
+(Section 2.7).
 
 ## 2. Time (rulings 1, 2, 20)
 
@@ -204,19 +216,24 @@ two beliefs about the present state (Sections 4.1 and 7.3), `GoalSet.IsMerge` fo
   action, end state. In a coarse model an action is a partial strategy that runs for a while.
   The finest model is the special case in which the action takes no time and the duration
   depends on the state and the event only.
-- **Ruling 20 (ii)**, confirmed by the user. Real time is common to all models. Each model
-  states its time unit u in real time. A metric has one discount rate ω per unit of real time
-  for all models of a modeller; its factor per time unit of a model, γ = e^(−ωu), is not a
-  separate choice. "A metric is not free to discount differently in different models of one
-  robot."
+- **Ruling 20 (ii)**, confirmed by the user, as ruling 38 corrects it. Real time is common to
+  all models. A metric has one discount rate ω per unit of time for all models of a modeller;
+  the factor of a duration d, e^(−ωd), is not a separate choice. "A metric is not free to
+  discount differently in different models of one robot."
+- **Ruling 38.** Time is one real variable on a single scale for the whole project. No model
+  has a time unit of its own. A duration is a real number that is not negative: zero for the
+  sub-moves of an event, and any real time for an event, for example the time at which a
+  quantity crosses a threshold. Versions 1 to 2.3 of this note gave each model a time unit and
+  stated fixed durations as whole numbers of it (the recommendation of items 9 and 10 of
+  Section 11.1, which the user had not answered); the user had not asked for it.
 - **Ruling 27.** Discount rates are no part of any world model; they enter only in specific
   metrics. The paper's candidate has one rate for the robot, ω_r in equation (4), and another
-  for all humans alike, ω_h in equation (1) (Section 6.6), with γ_h = e^(−ω_h u) and
-  γ_r = e^(−ω_r u) in a model with the time unit u. Other candidates may give different humans
+  for all humans alike, ω_h in equation (1) (Section 6.6), with γ_h = e^(−ω_h) and
+  γ_r = e^(−ω_r) for a round, which has the duration 1. Other candidates may give different humans
   different rates, or rates that depend on the state; this stays flexible (`DiscountRule`,
   Section 8.1).
 - **Both together.** Ruling 27 refines ruling 20 (ii) and does not withdraw it. A rate is per
-  unit of real time, and the metric's rate rule is the same in all models of one modeller; by
+  unit of time, and the metric's rate rule is the same in all models of one modeller; by
   ruling 27 the rule may depend on the human and on the state. A rate that does not depend on
   the state, such as each of the two of the paper's candidate, is therefore the same in every
   model of the modeller. Only how a rate that depends on the state, read at a coarse state,
@@ -250,11 +267,12 @@ quadrature at four parameter sets and a simulation of 2 000 000 draws.
 
 Given the move, the wait of a race is one of three *pieces*:
 
-- **n time units**: a fixed time, n times the time unit u of the model;
+- **a fixed duration d**: any real number d ≥ 0 (ruling 38);
 - **a clock of rate Λ**: an exponential time;
-- **a clock of rate Λ cut off before n time units, with survival probability s**: an exponential
-  time, given that it is shorter than n units; s is the probability that the clock does not ring
-  within the n units. The model states s as a number, since a field has no exponential.
+- **a clock of rate Λ cut off before the time d, with survival probability s**: an exponential
+  time, given that it is shorter than d; s is the probability that the clock does not ring
+  before d, over the real numbers e^(−Λd). The model states s as a number, since a field has no
+  exponential.
 
 A **law of a waiting time** is a finite mixture of finite sequences of pieces: with the listed
 probabilities one of the sequences is taken, and its pieces are waited for one after another,
@@ -262,77 +280,88 @@ independently. The empty sequence is "no wait".
 
 ```lean
 inductive WaitPiece (K : Type) : Type
-  | units (n : ℕ)
+  | fixed (d : K)
   | clock (rate : K)
-  | cut (rate : K) (n : ℕ) (surv : K)
+  | cut (rate : K) (d : K) (surv : K)
 
 abbrev WaitLaw (K : Type) : Type := FinDist K (List (WaitPiece K))
 
 def none [One K] : WaitLaw K := FinDist.pure []
-def units [One K] (n : ℕ) : WaitLaw K := FinDist.pure [WaitPiece.units n]
+def fixed [One K] (d : K) : WaitLaw K := FinDist.pure [WaitPiece.fixed d]
 def seq [Mul K] (l₁ l₂ : WaitLaw K) : WaitLaw K := l₁.bind fun p => l₂.map fun q => p ++ q
 def mix [Mul K] {ι : Type} (d : FinDist K ι) (l : ι → WaitLaw K) : WaitLaw K := d.bind l
 
-def WaitPiece.WF [Zero K] [One K] [LT K] : WaitPiece K → Prop
-  | .units _ => True
+def WaitPiece.WF [Zero K] [One K] [Preorder K] : WaitPiece K → Prop
+  | .fixed d => 0 ≤ d
   | .clock Λ => 0 < Λ
-  | .cut Λ n s => 0 < Λ ∧ 0 < n ∧ 0 < s ∧ s < 1
+  | .cut Λ d s => 0 < Λ ∧ 0 < d ∧ 0 < s ∧ s < 1
 
 def WaitLaw.WF [Semiring K] [PartialOrder K] (l : WaitLaw K) : Prop :=
   l.IsProb ∧ ∀ ps, l.Charges ps → ∀ p ∈ ps, p.WF
 ```
 
-**[compiled]** (the Lean reviewer's file `SpecWait`; the four operations are in the namespace
-`WaitLaw`; `WaitPiece.mapK` and `WaitLaw.mapK`, the change of scalars, are there too).
+**[compiled]** in the library (`SafeAgents/Core/Wait.lean`, revised for ruling 38; the four
+operations are in the namespace `WaitLaw`; `WaitPiece.mapK` and `WaitLaw.mapK`, the change of
+scalars, are there too and map the durations with the other numbers).
 
-- `seq` and `mix` of well-formed laws are well-formed, `none` and `units n` are well-formed, in
-  an ordered semiring (`IsOrderedRing K`). **[proved in scratch]** (the Lean review).
+- *Durations are numbers of the field K*, like probabilities and rates: over the real numbers
+  any real d ≥ 0. Versions up to 2.3 had a whole number n of a model's time unit in the place
+  of d (ruling 38 says how that came in). An example that computes over the rational numbers
+  has rational durations.
+- `seq` and `mix` of well-formed laws are well-formed, and `none` is well-formed, in an ordered
+  semiring (`IsOrderedRing K`). **[proved in scratch]** by the Lean review, for the family of
+  Version 2.3; the proofs do not look inside the pieces. `fixed d` is well-formed exactly if
+  0 ≤ d (by definition).
 - A sum of mixtures is a mixture of sums, so the laws built from pieces by sums and mixtures are
   exactly the type above.
-- *How a race is written.* The triggered move has the probability s and the law `units n`; a
-  move of clock i has the probability (λ_i/Λ)(1 − s) and the law `pure [cut Λ n s]`; without a
+- *How a race is written.* The triggered move has the probability s and the law `fixed c`; a
+  move of clock i has the probability (λ_i/Λ)(1 − s) and the law `pure [cut Λ c s]`; without a
   triggered event the probabilities are λ_i/Λ and the law is `pure [clock Λ]`.
 - *The number s occurs twice*: as a probability in the law of the next draw and inside the
   pieces. That the two agree is a named property of a state that is one race, not a law of the
   type: it is lost under sums and mixtures (the conformance review, item 5). The property
   *the race at x is stated coherently*: if a move from x has a law that contains a piece
-  `cut Λ n s`, then the draws from x whose moves have the law `units n` have the total
-  probability s in `pre x`. It is defined here in words only.
-- *A rate that changes during the wait* is covered: with the rate λ₁ during the first n units
-  and λ₂ afterwards, the law is the mixture of `[cut λ₁ n s₁]` with the weight 1 − s₁ and of
-  `[units n, clock λ₂]` with the weight s₁.
+  `cut Λ d s`, then the draws from x whose moves have the law `fixed d` have the total
+  probability s in `pre x`. It is defined here in words only. That s stands for e^(−Λd) is a
+  statement about the real numbers, like the fit of a factor (Section 2.7).
+- *A rate that changes during the wait* is covered: with the rate λ₁ until the time d and λ₂
+  afterwards, the law is the mixture of `[cut λ₁ d s₁]` with the weight 1 − s₁ and of
+  `[fixed d, clock λ₂]` with the weight s₁.
 - *Not in the family*: the race of two composite laws, for example the minimum of a sum of two
-  clocks and a fixed time. **[checked]** for one time unit by the mathematics review; for
-  n ≥ 2 units not checked. It would be needed for a product of models without common steps.
-- Fixed times are whole numbers of the time unit of the model. A model whose fixed times have
-  no common unit is not covered.
+  clocks and a fixed time. **[checked]** by the mathematics review for the fixed time 1; other
+  fixed times were not checked. It would be needed for a product of models without common
+  steps.
+- *Also not in the family*: a random duration with another law, for example the first time at
+  which a random motion crosses a threshold. (A threshold that a deterministic motion crosses
+  is a fixed duration, any real d.) In a continuous model such a law is part of the pre-event
+  kernel (Section 2.13); how the finite family is extended for it is open.
 
-### 2.4 Real time, the time unit and the mean duration
+### 2.4 The mean duration
 
-A model states its time unit u in real time (ruling 20): the field `unit` of the world model
-(Section 4). Rates are per unit of real time, and u is measured in the same unit of real time.
-The mean duration of a piece is n u for n units, 1/Λ for a clock, and 1/Λ − n u s/(1 − s) for a
-cut clock (item 4 of Section 2.2 with c = n u).
+Rates and durations are measured on the one time scale (ruling 38). The mean duration of a piece
+is d for a fixed duration, 1/Λ for a clock, and 1/Λ − d s/(1 − s) for a cut clock (item 4 of
+Section 2.2 with c = d).
 
 ```lean
-def _root_.Spec.WaitPiece.mean [Field K] (u : K) : WaitPiece K → K
-  | .units n => n * u
+def WaitPiece.mean [Field K] : WaitPiece K → K
+  | .fixed d => d
   | .clock Λ => 1 / Λ
-  | .cut Λ n s => 1 / Λ - n * u * s / (1 - s)
+  | .cut Λ d s => 1 / Λ - d * s / (1 - s)
 
-def _root_.Spec.WaitLaw.mean [Field K] (u : K) (l : WaitLaw K) : K :=
-  l.expect fun ps => (ps.map (WaitPiece.mean u)).sum
+def WaitLaw.mean [Field K] (l : WaitLaw K) : K :=
+  l.expect fun ps => (ps.map WaitPiece.mean).sum
 
-theorem cut_mean_nonneg_iff [Field K] [LinearOrder K] [IsStrictOrderedRing K] {Λ s u : K} {n : ℕ}
+theorem cut_mean_nonneg_iff [Field K] [LinearOrder K] [IsStrictOrderedRing K] {Λ d s : K}
     (hΛ : 0 < Λ) (hs : s < 1) :
-    0 ≤ (WaitPiece.cut Λ n s).mean u ↔ Λ * n * u * s ≤ 1 - s
+    0 ≤ (WaitPiece.cut Λ d s).mean ↔ Λ * d * s ≤ 1 - s
 ```
 
-**[proved in scratch]** So the mean of a cut clock is a duration only under the condition
-Λ n u s ≤ 1 − s, a link between three numbers of the model (the mathematics review, item 10:
-Λ = n = u = 1, s = 9/10 gives −8). The true value s = e^(−Λnu) satisfies it
-(`exact_fit_mean_nonneg`, **[proved in scratch]** over the real numbers). In a generic field it
-is a named property of the model.
+**[revised for ruling 38; not compiled yet]** The form of Version 2.3, with a time unit u and a
+whole number n where d stands now, was **[proved in scratch]**; it is this statement at d = n u.
+So the mean of a cut clock is a duration only under the condition Λ d s ≤ 1 − s, a link between
+three numbers of the model (the mathematics review, item 10: Λ = d = 1, s = 9/10 gives −8). The
+true value s = e^(−Λd) satisfies it (`exact_fit_mean_nonneg`, **[proved in scratch]** over the
+real numbers, in the earlier form). In a generic field it is a named property of the model.
 
 ### 2.5 The law is attached to the whole move
 
@@ -397,12 +426,13 @@ conditions (the mathematics review of Version 2, items A7 and B1):
   **[checked]** by the mathematics review of Version 2 with its own scripts (300 random models for
   each case; no mismatch at 900 states between events and at 2421 states inside events).
 - *Each condition is needed.*
-  - Without 2: the event b₀ → mid → b₁ with the law `units 1`, γ = 1/2 and the contribution 1
+  - Without 2: the event b₀ → mid → b₁ with the law `fixed 1`, the factor 1/2 and the contribution 1
     at the sub-move gives 1/2 today and 1 here (714 of 900 states differ).
   - Without 3: a play that ends inside the event with the boundary value 1 gives 1/2 today and
     1 here (332 of 900).
-  - Without 1 there is nothing to compare. With `units 1` to p and `units 2` to q, each with
-    the probability 1/2, the weighted landing law is {p: 1/4, q: 1/8} here; a factor d on the
+  - Without 1 there is nothing to compare. With `fixed 1` to p and `fixed 2` to q, each with
+    the probability 1/2, and the factors 1/2 and 1/4 of the two durations, the weighted landing
+    law is {p: 1/4, q: 1/8} here; a factor d on the
     first draw can only give {p: d/2, q: d/2}.
 - *The new placement* is the one that ruling 20 gives: the sub-moves are the selection of the
   coarse actions, which happens before the time of the step passes. So what is collected at a
@@ -497,192 +527,198 @@ world model's `hold` is read in one place, `weight`.
 def WaitLaw.weightOf [CommSemiring K] (w : WaitPiece K → K) (l : WaitLaw K) : K :=
   l.expect fun ps => (ps.map w).prod
 
-def WaitPiece.discount [Field K] (ω γ : K) : WaitPiece K → K
-  | .units n => γ ^ n
+def WaitPiece.discount [Field K] (ω : K) (χ : K → K) : WaitPiece K → K
+  | .fixed d => χ d
   | .clock Λ => Λ / (Λ + ω)
-  | .cut Λ n s => Λ / (Λ + ω) * ((1 - s * γ ^ n) / (1 - s))
+  | .cut Λ d s => Λ / (Λ + ω) * ((1 - s * χ d) / (1 - s))
 
-def WaitLaw.discount [Field K] (ω γ : K) : WaitLaw K → K :=
-  WaitLaw.weightOf (WaitPiece.discount ω γ)
+def WaitLaw.discount [Field K] (ω : K) (χ : K → K) : WaitLaw K → K :=
+  WaitLaw.weightOf (WaitPiece.discount ω χ)
 
-def WaitLaw.length [Field K] (ω γ : K) (l : WaitLaw K) : K := (1 - l.discount ω γ) / ω
+def WaitLaw.length [Field K] (ω : K) (χ : K → K) (l : WaitLaw K) : K :=
+  (1 - l.discount ω χ) / ω
 ```
 
-**[compiled]** `weightOf w` is multiplicative: it gives a sequence the product and a mixture the
-average of the weights, and `none` the weight 1. `discount ω γ` is the weight function of a
-metric with the rate ω, where γ stands for the factor per time unit, e^(−ωu). At ω = 0, γ = 1
-every well-formed law has the weight 1; weights are not negative for ω ≥ 0 and 0 ≤ γ ≤ 1; `units`
-and `clock` have weights of at most 1. `length` is the discounted length of the wait; along a
-sequence the lengths add up with the earlier weights as factors. **[proved in scratch]** (all,
-by the Lean review). `length` is meant for ω ≠ 0: at ω = 0 the Lean term is 0, by the division
-by 0, and not the mean duration.
+**[compiled]** in the library, except `length` (`SafeAgents/Core/Wait.lean`). `weightOf w` is
+multiplicative: it gives a sequence the product and a mixture the average of the weights, and
+`none` the weight 1. `discount ω χ` is the weight function of a metric with the rate ω, where
+χ is the metric's *factor function*: χ d stands for e^(−ωd), the factor of a wait of the
+duration d. (Versions up to 2.3 had one number γ here, the factor of a model's time unit, and
+γⁿ where χ d stands now.)
+
+- At ω = 0 with χ constant 1 every well-formed law has the weight 1.
+- Weights are not negative for ω ≥ 0 and 0 ≤ χ ≤ 1; `fixed` and `clock` have weights of at
+  most 1.
+- `length` is the discounted length of the wait; along a sequence the lengths add up with the
+  earlier weights as factors. It is meant for ω ≠ 0: at ω = 0 the Lean term is 0, by the
+  division by 0, and not the mean duration.
+
+**[restated for ruling 38]** The three items were **[proved in scratch]** by the Lean review in
+the form of Version 2.3, with γⁿ in the place of χ d.
 
 **One rate for each place of discounting, for all models of a modeller (ruling 20).** Over the
-real numbers γ is defined by ω and the model. In a generic field, which has no exponential, γ
-is a number supplied with the pair of a metric and a model, and that it stands for e^(−ωu) is a
-hypothesis.
+real numbers the factor function is defined by the rate:
 
 ```lean
-noncomputable def unitFactor (ω u : ℝ) : ℝ := Real.exp (-(ω * u))
+noncomputable def expFactor (ω d : ℝ) : ℝ := Real.exp (-(ω * d))
 
-noncomputable def cutSurv (Λ : ℝ) (n : ℕ) (u : ℝ) : ℝ := Real.exp (-(Λ * n * u))
-
-def WorldModel.FactorFits {S : GameSig} {X : Type} (W : WorldModel S X ℝ) (ω γ : ℝ) : Prop :=
-  γ = unitFactor ω W.unit
+theorem expFactor_zero (ω : ℝ) : expFactor ω 0 = 1
+theorem expFactor_add (ω a b : ℝ) : expFactor ω (a + b) = expFactor ω a * expFactor ω b
 ```
 
-**[compiled]** A metric is not free to discount differently in two models of one modeller: for
-two models with the units u₁ and u₂ the factors of one place of discounting are e^(−ωu₁) and
-e^(−ωu₂). What this says without an exponential is the tie of the two factors:
+**[restated for ruling 38; not compiled yet]** The function `expFactor ω` does not mention a
+model. So a metric is not free to discount differently in two models of one modeller, and
+there is nothing to state for it: both models are given the same rate and the same function.
+(With a time unit for each model, Versions up to 2.3 needed a statement here: the tie of the
+two models' factors, `FactorsTied`. It is withdrawn with the units.) The exact survival
+probability of a clock of rate Λ cut off before d is the same function, `expFactor Λ d`.
 
-```lean
-def FactorsTied [Semiring K] (u₁ u₂ γ₁ γ₂ : K) : Prop :=
-  ∀ a b : ℕ, (a : K) * u₁ = b * u₂ → γ₁ ^ a = γ₂ ^ b
+In a generic field, which has no exponential, χ is a function supplied with the rate, and that
+it stands for d ↦ e^(−ωd) is a hypothesis (`Discount.Fits`, Section 8.1, over the real
+numbers).
 
-theorem unitFactor_tied (ω u₁ u₂ : ℝ) :
-    FactorsTied u₁ u₂ (unitFactor ω u₁) (unitFactor ω u₂)
+- *What an example over the rational numbers states.* It needs χ at the durations that occur
+  only. In the first domain every round has the duration 1 (Section 2.11), and χ 1 is the
+  paper's γ.
+- *Sums of durations.* A function χ : K → K with χ 0 = 1 and χ (a + b) = χ a · χ b for all
+  a, b ≥ 0 exists over the real numbers (`expFactor ω`). Over the rational numbers there are
+  two only, the constant 1 and the function that is 1 at 0 and 0 elsewhere: χ 1 is an n-th
+  power of the number χ (1/n) ≥ 0 for every n, and a rational number of this kind is 0 or 1.
+  **[by hand]** So in a statement over a generic field the equation χ (a + b) = χ a · χ b is a
+  hypothesis for the durations a and b that it concerns (Section 2.8), not a law of χ.
+- *Both a clock and a fixed duration.* For rational ω ≠ 0 and d > 0 the number e^(−ωd) is not
+  rational (Lambert's theorem on e^r for rational r ≠ 0). So an example over the rational
+  numbers with a positive rate and a positive fixed duration at that rate is an approximation
+  of a model over the real numbers, or it satisfies the relations of items 2 and 3 below,
+  which are exact for another, irrational, duration.
 
-def WorldModel.FactorsTied {S₁ S₂ : GameSig} {X₁ X₂ K : Type} [Semiring K]
-    (W₁ : WorldModel S₁ X₁ K) (W₂ : WorldModel S₂ X₂ K) (γ₁ γ₂ : K) : Prop :=
-  V2.FactorsTied W₁.unit W₂.unit γ₁ γ₂
+**Where the rate and the factor function occur.** Discount rates are the metric's (ruling 27).
+A general object takes a discount rule (`DiscountRule`, Section 8.1): for the robot and for
+each human, at each state, a rate and its factor function. The weight of a move is computed
+from the rate and the factor function at its start state, for the person whose quantity is
+computed, and the duration law of the move. A pair of one rate and its factor function
+(`Discount`) is one entry of such a rule; the paper's candidate has two, and its rule gives
+the robot one and every human the other (`DiscountRule.paper`).
 
-theorem WorldModel.FactorFits.tied {S₁ S₂ : GameSig} {X₁ X₂ : Type} {W₁ : WorldModel S₁ X₁ ℝ}
-    {W₂ : WorldModel S₂ X₂ ℝ} {ω γ₁ γ₂ : ℝ} (h₁ : W₁.FactorFits ω γ₁)
-    (h₂ : W₂.FactorFits ω γ₂) : W₁.FactorsTied W₂ γ₁ γ₂
-```
-
-**[proved in scratch]** (both theorems). In words: whenever a time units of the first model are
-as long as b time units of the second, a u₁ = b u₂, the factor for a units of the first is the
-factor for b units of the second, γ₁^a = γ₂^b. (Example: with u₁ = 1, u₂ = 2, a = 2, b = 1 the
-factors are e^(−ω) and e^(−2ω), and (e^(−ω))² = e^(−2ω).)
-
-- Over the real numbers two factors that fit one rate are tied. In a generic field the tie is a
-  named hypothesis of the statements about two models of one modeller (`Discount.Tied`,
-  Section 8.1).
-- The tie is weaker than `FactorFits`: where the two units have no common multiple it says
-  nothing. Over the real numbers `FactorFits` does the work.
-
-**Where the rate and the factor occur.** Discount rates are the metric's (ruling 27). A general
-object takes a discount rule (`DiscountRule`, Section 8.1): for the robot and for each human, at
-each state, a rate and the factor of the model's time unit. The weight of a move is computed
-from the rate and factor at its start state, for the person whose quantity is computed, and the
-duration law of the move. A pair of one rate and its factor (`Discount`) is one entry of such a
-rule; the paper's candidate has two, and its rule gives the robot one and every human the
-other (`DiscountRule.paper`).
-
-- The factor γ is read by the pieces `units` and `cut`. The rate ω itself is read by the pieces
-  `clock` and `cut`, and by `length`. In a model whose laws are made of `units` only, as in the
-  first domain, the rate does not occur.
-- In the paper's candidate the capability of equation (1) reads the humans' entry, (ω_h, γ_h);
+- The factor function χ is read by the pieces `fixed` and `cut`. The rate ω itself is read by
+  the pieces `clock` and `cut`, and by `length`. In a model whose laws are made of `fixed`
+  only, as in the first domain, the rate does not occur.
+- In the paper's candidate the capability of equation (1) reads the humans' entry, (ω_h, χ_h);
   so do GAC, IP, the count and PP, which are built from it. TP and LP read in addition the
-  robot's entry, (ω_r, γ_r), for the sum of equation (4) (Section 6.6). Other candidates may
+  robot's entry, (ω_r, χ_r), for the sum of equation (4) (Section 6.6). Other candidates may
   read a different entry for each human, or for each state; all objects take the whole rule.
-- Over the real numbers the rule fits a model if every factor is e^(−ωu) for its rate and the
-  model's unit (`DiscountRule.Fits`). Across two models of one modeller the rule is the same
-  (ruling 20 (ii)): a rate that does not depend on the state is the same in both, and its
-  factors are tied: γ₁^a = γ₂^b whenever a · u₁ = b · u₂ (`FactorsTied`). How a rate that
-  depends on the state relates at a coarse state to the rates at the finer states that it
-  summarises is a consistency requirement for later (ruling 27, Section 2.1).
+- Over the real numbers the rule fits if every factor function is d ↦ e^(−ωd) for its rate
+  (`DiscountRule.Fits`). Across two models of one modeller the rule is the same (ruling
+  20 (ii)): a rate that does not depend on the state is the same in both, and so is its factor
+  function. How a rate that depends on the state relates at a coarse state to the rates at the
+  finer states that it summarises is a consistency requirement for later (ruling 27,
+  Section 2.1).
 
-**The weight of a cut clock.** It is at most 1 exactly if Λ s (1 − γⁿ) ≤ ω (1 − s), for ω ≥ 0
-(**[proved in scratch]**, the Lean review; with Λ = 1, n = 1, s = 9/10, ω = 1/10, γ = 1/2 the
-weight is 5). So `UnitWeight` for a standard weight is a link between the numbers of the model
-and those of the metric.
+**The weight of a cut clock.** Write g for χ d. The weight is at most 1 exactly if
+Λ s (1 − g) ≤ ω (1 − s), for ω ≥ 0 (with Λ = 1, s = 9/10, ω = 1/10, g = 1/2 the weight is 5).
+So `UnitWeight` for a standard weight is a link between the numbers of the model and those of
+the metric.
 
-1. *The exact values fit.* With γ = e^(−ωu) and s = e^(−Λnu) the weight is at most 1 for every
-   ω ≥ 0, and the mean is not negative. **[proved in scratch]** (`exact_fit_cut_le_one`,
-   `exact_fit_mean_nonneg`).
-2. *The algebraic form.* If ω b = Λ n a for natural numbers a, b, the exact values satisfy
-   s^a = γ^b. **[proved in scratch]** (`exact_fit_pow`). For rational rates such a, b always
-   exist, so there are rational pairs (s, γ) that fit exactly.
-3. *The bound from the algebraic form, in every ordered field.* If s = t^p and γⁿ = t^q for some
+1. *The exact values fit.* With g = e^(−ωd) and s = e^(−Λd) the weight is at most 1 for every
+   ω ≥ 0, and the mean is not negative (`exact_fit_cut_le_one`, `exact_fit_mean_nonneg`).
+2. *The algebraic form.* If ω b = Λ a for natural numbers a, b, the exact values satisfy
+   s^a = g^b (`exact_fit_pow`). For rational rates such a, b always exist, so there are
+   rational pairs (s, g) that satisfy this relation.
+3. *The bound from the algebraic form, in every ordered field.* If s = t^p and g = t^q for some
    0 ≤ t ≤ 1, and ω p = Λ q, then the weight is at most 1:
 
 ```lean
-theorem cut_discount_le_one_of_fit {ω γ Λ s t : K} {n p q : ℕ} (hω : 0 ≤ ω)
-    (hp : (WaitPiece.cut Λ n s).WF) (h0 : 0 ≤ t) (h1 : t ≤ 1)
-    (hs : s = t ^ p) (hγ : γ ^ n = t ^ q) (hlink : ω * p = Λ * q) :
-    (WaitPiece.cut Λ n s).discount ω γ ≤ 1
+theorem cut_discount_le_one_of_fit {ω Λ d s t : K} {χ : K → K} {p q : ℕ} (hω : 0 ≤ ω)
+    (hp : (WaitPiece.cut Λ d s).WF) (h0 : 0 ≤ t) (h1 : t ≤ 1)
+    (hs : s = t ^ p) (hχ : χ d = t ^ q) (hlink : ω * p = Λ * q) :
+    (WaitPiece.cut Λ d s).discount ω χ ≤ 1
 ```
 
-   **[proved in scratch]** The link ω p = Λ q is needed: t = 1/2, p = q = 1, Λ = 10, ω = 1 gives
-   5/2 > 1/2 (**[checked]**, the mathematics review).
-4. *What stays an approximation.* For rational γ in (0, 1) and ω ≠ 0 the unit u = −ln γ/ω is not
-   rational. So a rational model that states u, as the mean duration requires, cannot fit a
-   rational γ exactly through `FactorFits`. The relations of items 2 and 3 can hold exactly.
-   This corrects Version 1, which called every rational model with clocks and fixed times an
-   approximation.
+   The link ω p = Λ q is needed: t = 1/2, p = q = 1, Λ = 10, ω = 1 gives 5/2 > 1/2
+   (**[checked]**, the mathematics review).
+4. *What stays an approximation.* A pair (s, g) of rational numbers that satisfies item 2 or 3
+   is the exact pair of the duration −ln s/Λ, which is not rational for rational Λ ≠ 0 and
+   0 < s < 1. A piece `cut Λ d s` over the rational numbers states a rational d, for the mean
+   duration. So over the rational numbers the three numbers Λ, d and s of a cut clock are
+   never exact together; over the real numbers they can be.
 5. `UnitWeight` is a hypothesis of statements, not a law of the world model, so no world model
    is inadmissible because of a metric. It is sufficient and not necessary: at a race state the
-   total discounted mass is (Λ + ω s γⁿ)/(Λ + ω) ≤ 1 even where the cut clock has a weight
+   total discounted mass is (Λ + ω s g)/(Λ + ω) ≤ 1 even where the cut clock has a weight
    above 1 (**[checked]**, the mathematics review).
+
+**[restated for ruling 38]** The criterion and items 1 to 3 were **[proved in scratch]** in the
+form of Version 2.3 (γⁿ for g, and n u for d). They are restated here and their proofs are to be
+redone on the library's definitions.
 
 No measure of the quality of a fit is specified.
 
 ### 2.8 When two laws count as the same
 
-Literal equality of two laws is too fine, and so is "the same weight under every multiplicative
-weight function" (Version 1): it separates two units in a row from `units 2`, and a clock from
-the mixture "it survives n units and starts afresh, or it rings before" (the mathematics review,
-item 15). The equivalence proposed:
+Literal equality of two laws is too fine: it separates two fixed durations in a row from their
+sum, and a clock from the mixture "it survives the time d and starts afresh, or it rings
+before" (the mathematics review, item 15). "The same weight under every multiplicative weight
+function" (Version 1) separates them too. The equivalence proposed is that of the standard
+weights, over the real numbers:
 
 ```lean
-def _root_.Spec.WaitLaw.SameDiscount [Field K] (l₁ l₂ : WaitLaw K) : Prop :=
-  ∀ ω γ, l₁.discount ω γ = l₂.discount ω γ
+def _root_.Spec.WaitLaw.SameDiscount (l₁ l₂ : WaitLaw ℝ) : Prop :=
+  ∀ ω : ℝ, 0 ≤ ω → l₁.discount ω (expFactor ω) = l₂.discount ω (expFactor ω)
 ```
 
-**[compiled]** It identifies both pairs (`units_seq_sameDiscount`, `clock_split`,
-**[proved in scratch]**). `InstantSubmoves` and the clauses of the first domain keep literal
-equality (`= WaitLaw.none`, `= WaitLaw.units 1`), which the images of the interpretation satisfy
-by definition; `SameDiscount` is for two laws that are stated in the same time unit.
+**[restated for ruling 38; not compiled yet]** In words: the two waits have the same discount
+factor at every rate. Two laws over another field are compared after the change of scalars
+(`WaitLaw.mapK`) along its embedding into the real numbers.
 
-**Two models with different time units.** `SameDiscount` takes one factor γ for both laws.
-`units 60` in a model whose unit is one second and `units 1` in a model whose unit is sixty
-seconds are the same wait, yet at the one factor 0.9 their weights are 0.9^60 and 0.9
-(the mathematics review of Version 2, item B5). For statements of consistency between two models:
+- *What it means.* For a law whose cut clocks state the exact survival probabilities,
+  `l.discount ω (expFactor ω)` is the expectation of e^(−ωτ) for the waiting time τ, its
+  Laplace transform. Two probability laws on the non-negative numbers with the same Laplace
+  transform are the same law (a standard theorem; it is not formalised here). So for such laws
+  `SameDiscount` says that the two waits have the same distribution.
+- *The two pairs.* It identifies both pairs of the first paragraph. The identities behind
+  them hold in every field:
 
 ```lean
-def _root_.Spec.WaitLaw.SameDiscountTied [Field K] (u₁ u₂ : K) (l₁ l₂ : WaitLaw K) : Prop :=
-  ∀ ω γ₁ γ₂, FactorsTied u₁ u₂ γ₁ γ₂ → l₁.discount ω γ₁ = l₂.discount ω γ₂
+theorem fixed_seq_discount [Field K] (ω : K) {χ : K → K} {a b : K}
+    (h : χ (a + b) = χ a * χ b) :
+    ((WaitLaw.fixed a).seq (WaitLaw.fixed b)).discount ω χ = (WaitLaw.fixed (a + b)).discount ω χ
 
-def _root_.Spec.WaitLaw.SameDiscountReal (u₁ u₂ : ℝ) (l₁ l₂ : WaitLaw ℝ) : Prop :=
-  ∀ ω, l₁.discount ω (unitFactor ω u₁) = l₂.discount ω (unitFactor ω u₂)
-
-theorem _root_.Spec.WaitLaw.SameDiscount.tied [Field K] {l₁ l₂ : WaitLaw K}
-    (h : l₁.SameDiscount l₂) (u : K) : l₁.SameDiscountTied u u l₂
-
-example [Field K] : (WaitLaw.units 60 : WaitLaw K).SameDiscountTied 1 60 (WaitLaw.units 1) := by
-  intro ω γ₁ γ₂ ht
-  have h1 := ht 60 1 (by norm_num)
-  simpa [WaitLaw.discount, WaitLaw.weightOf_units, WaitPiece.discount] using h1
+theorem clock_split [Field K] (ω : K) (χ : K → K) {Λ d s : K} (hs : s ≠ 1) :
+    (⟨[([.cut Λ d s], 1 - s), ([.fixed d, .clock Λ], s)]⟩ : WaitLaw K).discount ω χ
+      = (FinDist.pure [WaitPiece.clock Λ] : WaitLaw K).discount ω χ
 ```
 
-**[proved in scratch]** (the theorem and the example; file `V21More`). `SameDiscountTied` asks
-the same weight for every pair of tied factors (Section 2.7), `SameDiscountReal` for the
-factors of the two units. For equal units the first follows from `SameDiscount`. Where the two
-units have no common multiple every pair of factors is tied, and `SameDiscountTied` asks too
-much; the version over the real numbers is then the one to use.
+  **[restated for ruling 38; not compiled yet]** The first needs the equation
+  χ (a + b) = χ a · χ b for the two durations (Section 2.7), which `expFactor ω` satisfies; the
+  second holds for every χ. In the form of Version 2.3 both were **[proved in scratch]**
+  (`units_seq_sameDiscount`, `clock_split`).
+- `InstantSubmoves` and the clauses of the first domain keep literal equality
+  (`= WaitLaw.none`, `= WaitLaw.fixed 1`), which the images of the interpretation satisfy by
+  definition.
+- *Withdrawn with the time units:* `SameDiscountTied` and `SameDiscountReal`, the versions for
+  two models with different units. On one time scale a wait of sixty seconds is the same law in
+  every model.
 
 ### 2.9 The terminal hazard
 
 Decision 11 speaks of "the count at the discount rate ω_h + λ_∂". Restated: a hazard that ends
 the world at the rate λ acts on the kernels between waypoints, on capabilities and on counts as
-a change of the weight function from (ω, γ) to (ω + λ, γθ), where θ = e^(−λu). It does not act
-so on the discounted length of a step (last item).
+a change of the weight function from (ω, χ) to (ω + λ, χθ). Here θ d = e^(−λd) is the
+probability that the hazard does not strike within the time d, and χθ is the product of the two
+functions. The change does not act so on the discounted length of a step (last item).
 
 - *Piece by piece*: the probability that the hazard does not strike during a piece, times the
-  weight at (ω, γ) of the piece's law given survival, is the weight of the piece at
-  (ω + λ, γθ). Given survival, n units stay n units, a clock of rate Λ becomes one of rate
-  Λ + λ, and a cut clock (Λ, n, s) becomes (Λ + λ, n, s θⁿ). **[proved in scratch]**
-  (`hazard_piece`, in every field, for pieces with Λ + λ ≠ 0 and 1 − s θⁿ ≠ 0. Without these
-  a division by 0 gives another value: for a clock of rate 1 with λ = −1 and ω = 1 the left
-  side is 0 and the right side 1.)
+  weight at (ω, χ) of the piece's law given survival, is the weight of the piece at
+  (ω + λ, χθ). Given survival, a fixed duration d stays d, a clock of rate Λ becomes one of
+  rate Λ + λ, and a cut clock (Λ, d, s) becomes (Λ + λ, d, s · θ d). **[proved in scratch]** in
+  the form of Version 2.3, with θⁿ for θ d (`hazard_piece`, in every field, for pieces with
+  Λ + λ ≠ 0 and 1 − s θⁿ ≠ 0. Without these a division by 0 gives another value: for a clock
+  of rate 1 with λ = −1 and ω = 1 the left side is 0 and the right side 1.)
 - *Law by law*: the same identity for sequences and for mixtures, whose weights are reweighted
   by the survival. **[checked]** by the mathematics review of Version 2 (8000 random laws, exact).
 - *Move by move*: multiply the probability of every move by its survival probability, replace its
   law by the law given survival, and send the remaining mass to a new terminal state. Then kernels
-  between waypoints, capabilities and counts at (ω, γ), at the old states, are those of the model
-  at (ω + λ, γθ). **[checked]** with the law per draw by the mathematics review of Version 1 (60
+  between waypoints, capabilities and counts at (ω, χ), at the old states, are those of the model
+  at (ω + λ, χθ). **[checked]** with the law per draw by the mathematics review of Version 1 (60
   random models, exact), and with laws on whole moves by the mathematics review of Version 2 (2800
   states of random chains: the kernel to the next waypoint, the capability of a state-set goal and
   of two cells).
@@ -696,11 +732,11 @@ so on the discounted length of a step (last item).
     is reached from one state (all of it goes into the landing law). **[checked]** on 120
     random models, 840 states (exact).
 
-  It can fail: two states share a draw with two landings, the four moves have the laws
-  `units 1`, `units 2`, `units 2`, `units 1`, and θ = 1/2. The survival probabilities are 1/2,
+  It can fail: two states share a draw with two landings, the four moves have the laws `fixed 1`,
+  `fixed 2`, `fixed 2`, `fixed 1`, and θ 1 = 1/2, θ 2 = 1/4. The survival probabilities are 1/2,
   1/4, 1/4, 1/2, and for a product the two products across, 1/4 and 1/16, would be equal. The
-  hazard model is then a form only on pre-event states that record the state they were
-  reached from. **[one route]** for that construction.
+  hazard model is then a form only on pre-event states that record the state they were reached
+  from. **[one route]** for that construction.
 - *The hazard move and waypoints.* Where the law of the next draw carries the survival, the
   move to the new state is a draw of its own and is no waypoint. Where the landing law
   carries it, the hazard is one more landing of the model's own draw and has the waypoint
@@ -731,18 +767,19 @@ the mixture is finite and there are no cycles, by the rank law.
 
 ### 2.11 The first domain, and products
 
-- In the first domain the move that ends a round has the law `units 1`, the sub-moves before it
+- In the first domain the move that ends a round has the law `fixed 1`, the sub-moves before it
   `none` (`toGame_hold_waypoint`, `toGame_hold_sub`, `toGame_hold_wf`, `toGame_instantSubmoves`,
   **[proved in scratch]** for the interpretation of Section 8.2, with no hypothesis).
-- A model of the first domain has no real time of its own. Its time unit is 1: this is a clause
-  of the map from a model of the domain to a world model (`toWorld`, Section 8.2) and of the
-  predicate `IsSync` (Section 8.3). γ is the paper's factor per step. All models of the domain
-  have the same unit, so for each rate of a metric's rule there is one γ, and the tie of
-  Section 2.7 holds with a = b.
+- Every round of a model of the first domain has the duration 1 on the one time scale
+  (ruling 38): this is a clause of the interpretation (`toGame`, Section 8.2) and of the
+  predicate `IsSync` (Section 8.3). The paper's factor per step, γ, is the factor of the
+  duration 1: χ 1 for a factor function χ, and e^(−ω) for a rate ω over the real numbers. A
+  domain whose rounds have another duration d is the same with `fixed d`; it is not specified
+  here.
 - Products exist for models with equal horizons only (ruling 5). The product has a move only
-  where both components have one at the same stage, and the two laws agree there (`units 1` or
+  where both components have one at the same stage, and the two laws agree there (`fixed 1` or
   `none`); it takes the law of the first. The kernel of a round of the product is
-  δ(`units 1`) times the product of the kernels without discounting: the factor enters once, not
+  δ(`fixed 1`) times the product of the kernels without discounting: the factor enters once, not
   twice. **[checked]** by the mathematics review (it uses only δ(`none`) = 1) and
   **[proved in scratch]** by the Lean review for the agreement of the laws, both with the law
   per draw. Outside the domain the choice "of the first" would be arbitrary; the true law, a
@@ -765,9 +802,9 @@ the mixture is finite and there are no cycles, by the rank law.
 | `moveWeight`, `pathWeight`, `PrefixWeightAgrees` and their `mapK` lemmas | take a state policy (they read the policy, not the rate) |
 | `Metrics/Goals.lean`: `gacBelow`, `gac`, `gacKernel`, `gacStaged`, `gacTable`, `gacMinOver`, `gacMaxOver`, `gacChoiceTable`, `seqKernel`, `seqConst`, `seqCap`, `capability` and their lemmas | w in place of ω; `seqKernel` and `seqCap` take legs (Section 5.3); `seqConst` takes boundary values by the number of cells passed (Section 7.2) |
 | `Bridges/Mathlib.lean`: `stepAtPMF` | with `hw : G.UnitWeight w` and a state policy that is legal at the draws |
-| `Examples/Toy.lean`: `disc`, `occ` | `hold` (`units 1` on the move that ends the event, `none` before); under `WaitLaw.discount 0 (9/10)` the same values at the states between events; inside the event the values carry the factor of the move that ends it (`gac` at `sL` and `sR`: 9/20 and 9/25, formerly 1/2 and 2/5) |
+| `Examples/Toy.lean`: `disc`, `occ` | `hold` (`fixed 1` on the move that ends the event, `none` before); under `WaitLaw.discount 0 fun _ => 9/10` the same values at the states between events; inside the event the values carry the factor of the move that ends it (`gac` at `sL` and `sR`: 9/20 and 9/25, formerly 1/2 and 2/5) |
 | `Trial/Power/Waypoints.lean`: `nextWaypointAt ω π`, `nextWaypointAt_eq` | `nextWaypointAt w σ`; the same equation |
-| `Trial/Power/Sync.lean`: `toGame F factor mass` and its statements | `toGame F` (Section 8.2); no hypotheses on `factor` and `mass`; `toGame_nextWaypointAt` with the factor δ(`units 1`) |
+| `Trial/Power/Sync.lean`: `toGame F factor mass` and its statements | `toGame F` (Section 8.2); no hypotheses on `factor` and `mass`; `toGame_nextWaypointAt` with the factor δ(`fixed 1`) |
 | `Trial/Power/Operations.lean`: `syncProd`; `IsSync.prod_nextWaypointAt` | `hold` of the first component; the statement without discounting |
 
 Corrections of the counts of Version 1 (the Lean review, item 12): the fields `occ` are also
@@ -1274,27 +1311,25 @@ the mass of a set of coarse states is the mass of its preimage (`MergedAlong.mas
 ```lean
 structure WorldModel (S : GameSig) (X K : Type) extends EventGameForm S X K where
   importance : FinDist K X
-  unit : K
 
 structure WorldModel.WF {S : GameSig} {X K : Type} [Semiring K] [PartialOrder K]
     (W : WorldModel S X K) : Prop where
   form : W.toEventGameForm.WF
   importance_nonneg : W.importance.NonNeg
-  unit_pos : 0 < W.unit
 
 def WorldModel.meanDuration {S : GameSig} {X K : Type} [Field K] (W : WorldModel S X K)
-    (m : Move S X) : K := (W.hold m).mean W.unit
+    (m : Move S X) : K := (W.hold m).mean
 ```
 
-**[compiled]**
+**[compiled]** in the form of Version 2.3, which had in addition a field `unit`, the model's time
+unit, with the law `unit_pos`. Both are removed (ruling 38): a world model has no time unit.
 
 - **What takes the world model and what reads the form inside it**, in one statement. The
   abstract objects and the domains take the world model (the conformance review, item 7): a
   domain is a set of pairs of a world model and a record of Section 6. The laws of a record
   (Section 6.2), the closed policies and the capability are stated for a form, and are used at
-  the form inside the world model (`W.toEventGameForm`). Of the world model's own two data, Ψ
-  is read by the trajectory goal set and by the property `TrajectoryGoals` only, and the time
-  unit by the mean duration, by `FactorFits` and by the tie of two factors (Section 2.7) only.
+  the form inside the world model (`W.toEventGameForm`). The world model's own datum, Ψ, is
+  read by the trajectory goal set and by the property `TrajectoryGoals` only.
 - *How the volumes of trajectory goals stay tied to Ψ.* The trajectory goal set is a function of
   the world model (`GoalSet.trajectory W cell p₀`). A record stores goal sets as values, so the
   tie is a named property of the pair of a world model and a record (`TrajectoryGoals`,
@@ -1793,7 +1828,7 @@ and `AvgReadsInfo`, goes without a successor (ruling 3); `stateWeight` goes (Sec
 The candidate metrics are those of equations (1) to (5) of the paper (plan Section 3.3), with
 the pair "π_h(g_h), π_{−h}" replaced by π_H(g_h), and with π⁰_H where the paths are generated.
 In the paper's setting, which is the first domain (states s, terminal states 𝒮^⊤, goals that are
-sets of states, one time unit for each step):
+sets of states, every step of the duration 1):
 
 ```text
 (1)  C_h^{g_h}(s) = 1(s ∈ g_h) + 1(s ∉ g_h ∪ 𝒮^⊤) · γ_h · E_{s′ ∼ s, π_H(g_h), π_r} C_h^{g_h}(s′)
@@ -1820,12 +1855,12 @@ sets of states, one time unit for each step):
   they enter only in metrics. This candidate has two rates: ω_r for the robot, in (4), and ω_h
   for all humans alike, in (1). Other candidates may give each human its own rate, or a rate
   that depends on the state; this stays open. The two rates are the same in all models of the
-  modeller (ruling 20 (ii)). In a model with the time unit u the factors are
-  γ_h = e^(−ω_h u) and γ_r = e^(−ω_r u); in the paper's setting u = 1. The general
-  objects take discounting as a rule that gives a rate for each human, or for the robot, at each
-  state; the weight of a move is computed from that rate, the duration law of the move and the
-  time unit of the model (`DiscountRule`, Sections 2.7 and 8.1). The pair of two rates is the
-  parameter of this candidate only (`DiscountRule.paper`).
+  modeller (ruling 20 (ii)). A wait of the duration d has the factors e^(−ω_h d) and
+  e^(−ω_r d); in the paper's setting every step has the duration 1, so γ_h = e^(−ω_h) and
+  γ_r = e^(−ω_r). The general objects take discounting as a rule that gives a rate, with its
+  factor function, for each human, or for the robot, at each state; the weight of a move is
+  computed from these and the duration law of the move (`DiscountRule`, Sections 2.7 and
+  8.1). The pair of two rates is the parameter of this candidate only (`DiscountRule.paper`).
 - In the paper's equation (1) the policy of the players other than h does not depend on g_h,
   and the behaviour is a product. The framework allows both dependence (ruling 4) and
   correlation (ruling 12), so the paper's setting is the special case `PaperSetting`
@@ -2014,13 +2049,12 @@ An evaluation of a metric at a state of one model takes:
 1. the model: a world model W and a record H of the same modeller;
 2. the modeller's own policy π (decision 13; π_r in the equations of Section 6.6);
 3. the parameters of the metric, among them its discount rule (ruling 27): for the robot and
-   for each human, at each state, a rate per unit of real time and the factor per time unit of
-   the model (`DiscountRule`, Section 8.1). The paper's candidate has two rates, ω_r for the
-   robot and ω_h for all humans alike. The weight of every move follows from the rule, the
-   duration law of the move and the time unit (`DiscountRule.weight`). Over the real numbers
-   the factor is determined by the rate and the time unit; in a generic field it is supplied,
-   and tied across the models of the modeller (Section 2.7). The rule is the same in all models
-   of the modeller (ruling 20 (ii); Section 2.1);
+   for each human, at each state, a rate per unit of time and its factor function
+   (`DiscountRule`, Section 8.1). The paper's candidate has two rates, ω_r for the robot and
+   ω_h for all humans alike. The weight of every move follows from the rule and the duration
+   law of the move (`DiscountRule.weight`). Over the real numbers the factor function is
+   determined by the rate; in a generic field it is supplied (Section 2.7). The rule is the
+   same in all models of the modeller (ruling 20 (ii); Section 2.1);
 4. the numbers at the blind spots of the model, in the form that the candidate metric fixes
    (rulings 16 and 30; Section 7.2);
 5. for the metrics that aggregate over humans, the humans whose power counts, as a function of
@@ -2598,36 +2632,35 @@ not hold it. Task 2.16, the trial of the rule, is unchanged.
 
 **How an object takes discounting** (ruling 27). Discount rates are the metric's, never data of
 a world model. A general object takes a discount rule for the model: for the robot (`none`)
-and for each human (`some h`), at each state, a rate per unit of real time and the factor per
-time unit of the model. The weight of a move follows from the rule at the move's start state,
-for the person whose quantity is computed, and from the duration law of the move.
+and for each human (`some h`), at each state, a rate per unit of time and its factor function
+(Section 2.7). The weight of a move follows from the rule at the move's start state, for the
+person whose quantity is computed, and from the duration law of the move.
 
 ```lean
 structure Discount (K : Type) where
   rate : K
-  factor : K
+  factor : K → K
 
 def Discount.weight [Field K] (d : Discount K) : WaitLaw K → K :=
   WaitLaw.discount d.rate d.factor
 
-def Discount.Fits {S : GameSig} {X : Type} (d : Discount ℝ) (W : WorldModel S X ℝ) : Prop :=
-  W.FactorFits d.rate d.factor
+def Discount.Fits (d : Discount ℝ) : Prop :=
+  ∀ t : ℝ, 0 ≤ t → d.factor t = expFactor d.rate t
 
-def Discount.Tied {S₁ S₂ : GameSig} {X₁ X₂ : Type} [Semiring K] (d₁ d₂ : Discount K)
-    (W₁ : WorldModel S₁ X₁ K) (W₂ : WorldModel S₂ X₂ K) : Prop :=
-  d₁.rate = d₂.rate ∧ W₁.FactorsTied W₂ d₁.factor d₂.factor
+noncomputable def Discount.ofRate (ω : ℝ) : Discount ℝ := ⟨ω, expFactor ω⟩
+
+theorem Discount.ofRate_fits (ω : ℝ) : (Discount.ofRate ω).Fits
 
 structure DiscountRule (S : GameSig) (X K : Type) where
   rate : Option S.M → X → K
-  factor : Option S.M → X → K
+  factor : Option S.M → X → K → K
 
 def DiscountRule.weight [Field K] (d : DiscountRule S X K) (G : EventGameForm S X K)
     (i : Option S.M) : Move S X → K :=
   fun m => WaitLaw.discount (d.rate i m.src) (d.factor i m.src) (G.hold m)
 
-def DiscountRule.Fits {S : GameSig} {X : Type} (d : DiscountRule S X ℝ) (W : WorldModel S X ℝ) :
-    Prop :=
-  ∀ i x, W.FactorFits (d.rate i x) (d.factor i x)
+def DiscountRule.Fits {S : GameSig} {X : Type} (d : DiscountRule S X ℝ) : Prop :=
+  ∀ i x, ∀ t : ℝ, 0 ≤ t → d.factor i x t = expFactor (d.rate i x) t
 
 def DiscountRule.paper (dr dh : Discount K) : DiscountRule S X K where
   rate := fun i _ => if i.isSome then dh.rate else dr.rate
@@ -2639,11 +2672,15 @@ theorem DiscountRule.paper_weight [Field K] (dr dh : Discount K) (G : EventGameF
       (DiscountRule.paper dr dh).weight G none = G.weight dr.weight
 ```
 
-**[compiled]**; **[proved in scratch]** (the theorem, by `rfl`).
+**[restated for ruling 38; not compiled yet]** In the form of Version 2.3 the declarations
+were **[compiled]** and `paper_weight` was **[proved in scratch]**, by `rfl`. That form had one
+number in the place of the factor function, a predicate `Fits` relative to a world model's
+time unit, and a predicate `Tied` for two models; `ofRate` is new.
 
-- A `Discount` is one rate with its factor in one model. `Fits` says that over the real
-  numbers the factor is the one that the rate and the time unit determine; `Tied` says of two
-  models of one modeller that the rate is the same and the factors are tied (Section 2.7).
+- A `Discount` is one rate with its factor function. `Fits` says that over the real numbers
+  the factor function is the one that the rate determines, t ↦ e^(−ωt), at every duration;
+  `ofRate` is the pair of a rate that fits. No model is mentioned: the pair is the same in all
+  models (ruling 20 (ii)).
 - A `DiscountRule` gives a `Discount` for every person and state. `DiscountRule.paper` is the
   rule of the paper's candidate: one pair for the robot and one for all humans, at every state;
   with it the weight per move is that of Section 2.6 with the humans' or the robot's pair
@@ -2651,7 +2688,7 @@ theorem DiscountRule.paper_weight [Field K] (dr dh : Discount K) (G : EventGameF
 - The rule is the metric's, and the same in all models of one modeller (ruling 20 (ii): "a
   metric is not free to discount differently in different models of one robot"). Each
   evaluation takes the rule's entries for its model; for a rate that does not depend on the
-  state the entries of two models are `Tied`. How a rate that depends on the state is read at a
+  state the entries of two models are equal. How a rate that depends on the state is read at a
   coarse state, against the finer states that it summarises, is a consistency requirement for
   later (ruling 27; Section 2.1).
 
@@ -2736,9 +2773,9 @@ of the paths.
   rule, the modeller's own policy, then what it evaluates. Every object takes the whole rule;
   which entries it reads is its own (in the paper's candidate GAC, IP, the count and PP read
   the humans' entry, TP and LP in addition the robot's; Section 2.7).
-- The objects of the first domain take no discount: all models of that domain have the time
-  unit 1 (Section 2.11), so the factors are fixed with the object. Their signatures are those
-  of today with the new `SyncModel`.
+- The objects of the first domain take no discount rule: every round of every model of that
+  domain has the duration 1 (Section 2.11), so the factors of a round are fixed with the
+  object. Their signatures are those of today with the new `SyncModel`.
 - *The aggregating objects take the humans whose power counts* (ruling 12): PP, TP and LP an
   argument of type X → List S.M, by default the record's field `relevant`; their versions of
   the first domain, whose population is constant, one list of type List (Fin n). Which of
@@ -2812,7 +2849,7 @@ consistency requirement.
   (`stepLaw_prodJoint`, by `rfl`). **[proved in scratch]** (the Lean review).
 - **The interpretation** `toGame F` is today's, with two changes: the information map is
   `info'` over the signature `sig2 F` (Section 3.3), and
-  `hold := fun m => if m.e = SyncMover.chance then WaitLaw.units 1 else WaitLaw.none`. It has
+  `hold := fun m => if m.e = SyncMover.chance then WaitLaw.fixed 1 else WaitLaw.none`. It has
   no further arguments. **[compiled]**; the statements on `hold` and `InstantSubmoves` are
   **[proved in scratch]** (Section 2.11).
 
@@ -2847,25 +2884,26 @@ def SyncModel.toHumanModel [Field K] [DecidableEq K] (M : SyncModel n St Ar Ah �
 
 def SyncModel.toWorld [Semiring K] (M : SyncModel n St Ar Ah Γ K) :
     WorldModel (sig2 M.toSyncForm) (SyncState St Ar Ah) K :=
-  { toGame M.toSyncForm with importance := M.weight.map SyncState.round, unit := 1 }
+  { toGame M.toSyncForm with importance := M.weight.map SyncState.round }
 
 example [Semiring K] (M : SyncModel n St Ar Ah Γ K) :
-    M.toWorld.unit = 1 ∧ M.toWorld.toEventGameForm = toGame M.toSyncForm ∧
+    M.toWorld.toEventGameForm = toGame M.toSyncForm ∧
       M.toWorld.importance = M.weight.map SyncState.round :=
-  ⟨rfl, rfl, rfl⟩
+  ⟨rfl, rfl⟩
 ```
 
-**[compiled]** A joint law becomes a policy that reads the tuple of the humans' information
-states: human k draws from the conditional law of entry k given the recorded sub-moves
-(Section 3.3). The record of a model: the robot is the modeller's own mover; the relevant
-humans are the n humans at every state.
+**[compiled]** in the form of Version 2.3, in which `toWorld` set in addition a time unit of 1
+(the field `unit`); that field is removed (ruling 38). A joint law becomes a policy that reads
+the tuple of the humans' information states: human k draws from the conditional law of entry k
+given the recorded sub-moves (Section 3.3). The record of a model: the robot is the modeller's
+own mover; the relevant humans are the n humans at every state.
 
-**The map to a world model.** A model of the first domain has no real time. `toWorld` carries
-its weight to the states at which a round starts (`SyncState.round`) and sets the time unit to
-1 (the example, by `rfl`). Version 2.1 took Ψ as an argument and said that a model of the first
-domain has no weight on its states; that contradicted ruling 25 and is corrected. The pair of
-`M.toWorld` and `M.toHumanModel` is the image of M in the general layer. The objects of the
-first domain do not read the weight: the goals are listed, with the volume 1.
+**The map to a world model.** `toWorld` carries the weight of a model of the first domain to the
+states at which a round starts (`SyncState.round`) (the example, by `rfl`). Every round has the
+duration 1, by the field `hold` of `toGame` (Section 2.11). Version 2.1 took Ψ as an argument and
+said that a model of the first domain has no weight on its states; that contradicted ruling 25 and
+is corrected. The pair of `M.toWorld` and `M.toHumanModel` is the image of M in the general layer.
+The objects of the first domain do not read the weight: the goals are listed, with the volume 1.
 
 **The laws of the record.** `toHumanModel` satisfies the laws of Section 6.2 as printed, given
 one hypothesis:
@@ -2956,8 +2994,7 @@ counts.
 | `robot` | `H.own i = true` exactly for `i = r` (`H.own` for `D.ai`) |
 | new: who counts | `H.relevant x = humans` at every state |
 | new: finitely many goals | the goal set of every human is listed |
-| new: time | a move that ends a round has the law `units 1`, every other move `none` |
-| new: time unit | `W.unit = 1` (Section 2.11) |
+| new: time | a move that ends a round has the law `fixed 1`, every other move `none` (Section 2.11) |
 
 - Version 1 added the clause "the players other than the robot are exactly the listed humans".
   It is false in every product: the signature of a product has pairs of movers, and the pair of
@@ -2997,7 +3034,7 @@ of the zipped sequence is the product of the two volumes exactly if p₀ = p₀�
 | the examples by computation (`stepLaw_zero`, `pathLaw_eq_stepLaw`, `game_closed`, `pathLaw_eq_stepLaw2`, `stepLaw2_zero`) | proved | restated with `prodJoint`; the example of Section 3.1 is added |
 | `toGame_wf`, `toGame_waypointBeforeEnd`, `toPowerData_wf`, `toGame_isSync` | open | restated without `factor` and `mass`, for `toHumanModel` and the new `IsSync`. `toPowerData_wf` becomes `toHumanModel_wf`, **[proved in scratch]** given `ProbAtDraws` (Section 8.2). `toGame_isSync` needs its clause `dataWF`, and so in addition the open obligation that `IsJoint` gives `ProbAtDraws` |
 | `toGame_instantSubmoves` | open | **[proved in scratch]** (Section 2.11) |
-| `toGame_nextWaypointAt` | open | restated: the factor is δ(`units 1`), the policy a joint law with `IsJoint` |
+| `toGame_nextWaypointAt` | open | restated: the factor is δ(`fixed 1`), the policy a joint law with `IsJoint` |
 | `nextWaypointAt_eq` | proved | the same equation with w and σ |
 | `addHuman_wf`, `addHuman_stepLaw`, `prod_wf`, `prod_stepLaw`, `IsSync.addGoal`, `IsSync.prod`, `IsSync.prod_nextWaypointAt` | open | restated with the hypotheses of Section 8.4; the last without discounting |
 | `FinDist.uniformOn`, `uniformOn_isProb` | proved | no longer used; kept or removed, to be said in the batch |
@@ -3240,11 +3277,11 @@ hypothesis that statements cite), or a ruling.
 | Section | What is fixed | Kind |
 |---|---|---|
 | 2.6 | Durations enter a metric only through a weight for each move, read by a linear recursion | the machinery of the linear candidates; a metric that discounts otherwise (for instance by the time elapsed since an event) is another candidate |
-| 2.7 | The standard weight of a waiting-time law, E e^(−ωD), exponential in real time | ruling 20 (ii) for the factor e^(−ωu) per time unit, from one rate per real time; the mean over a random duration is the choice of the candidates of Section 6.6; other forms of discounting are other candidates |
+| 2.7 | The standard weight of a waiting-time law, E e^(−ωD), exponential in real time | ruling 20 (ii) for the factor e^(−ωd) of a duration d, from one rate per unit of time; the mean over a random duration is the choice of the candidates of Section 6.6; other forms of discounting are other candidates |
 | 2.7, 6.6 | The discounted length of a wait (`WaitLaw.length`) as the way the sum of (4) reads durations | proposed for the general form of (4); not decided |
 | 2.7, 8.1 | Discounting as a rule with a rate for each person and state; two rates in the paper's candidate | ruling 27 for the place of the rates; ruling 20 (ii): one rule for all models of a modeller; the rule itself is each candidate's; how a state-dependent rate at a coarse state relates to the finer states is a later consistency requirement (a reading of ruling 27) |
 | 2.8 | `SameDiscount`: two waiting-time laws count as the same if they have the same weight at every rate and factor | defined through the weight of the candidates of Section 6.6; a candidate that discounts otherwise needs its own equivalence |
-| 2.11, 8.1 | The objects of the first domain take no discount rule: their factors are fixed in the object, with the time unit 1 | design of the types of the first domain, for the paper's candidate |
+| 2.11, 8.1 | The objects of the first domain take no discount rule: their factors are fixed in the object, every round having the duration 1 | design of the types of the first domain, for the paper's candidate |
 | 3.4 | The modeller's own movers follow π, the believed players the record | decision 13, and a reading of ruling 17 |
 | 5.3 | A goal is attained at a waypoint only; the capability is 1 inside the target | choice of the paper's candidate, equation (1) |
 | 5.3 | Assumption T: the believed behaviour for a leg does not depend on later targets | named assumption of the modeller's belief (ruling 19) |
@@ -3378,9 +3415,10 @@ beyond the one statement on the count; how a family is stored in a robot's state
 - *Skipped steps.* No form is fixed (ruling 30). The replacement candidate takes a contribution
   and a landing kernel for a step (Section 7.2); the common types carry neither.
 - *Discounting across two models.* The rates are the metric's (ruling 27), and its rate rule
-  is the same in all models of one modeller (ruling 20 (ii)). For one rate the factors of two
-  models are e^(−ωu₁) and e^(−ωu₂); in a generic field they are tied (`Discount.Tied`). So a
-  rate that does not depend on the state discounts consistently across the models. For a rate
+  is the same in all models of one modeller (ruling 20 (ii)). Time is measured on one scale in
+  all models (ruling 38), so for one rate the factor of a duration d is the same in both,
+  e^(−ωd); in a generic field it is the same factor function (Section 2.7). So a rate that
+  does not depend on the state discounts consistently across the models. For a rate
   that depends on the state, how the rate at a coarse state relates to those at the finer
   states that it summarises is a consistency requirement for later (ruling 27). Boundary values
   are values at a moment and need no conversion.
@@ -3499,7 +3537,7 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
 | 1. Plan and registers (one commit, rule 40) | `plan.md`, `DECISIONS.md`, `NAMES.md`, the registers | the texts of Sections 10.1 and 10.2 |
 | 2. Time (one commit) | new `SafeAgents/Core/Wait.lean`; `Core/Fin.lean`; `Metrics/Goals.lean`; `Bridges/Mathlib.lean`; `Examples/Toy.lean`; `Trial/CoreSketch/Views.lean`; `Trial/GameTheoryBridge.lean`; `Trial/Power/*.lean` as far as needed to compile | the family of laws; the field `hold` on moves; a weight per move in place of the rate (Section 2.12) |
 | 3. Policies (one commit) | the same files | `StatePolicy`, `lift`, `LegalAtDraws`, `InfoPolicy`, `liftInfo`, `closeWith`; the machinery on state policies; `seqCap` with legs and with boundary values by the number of cells passed |
-| 4. The metric's weights | new `Trial/Models/Discount.lean` | `WaitLaw.discount`, the mean duration, the fit, the tie of two factors, `SameDiscount` and its versions for two units, the statements of Section 2 |
+| 4. The metric's weights | new `Trial/Models/Discount.lean` | the mean duration, `expFactor`, the fit, `SameDiscount`, the statements of Section 2 (`WaitLaw.discount` is in the core, see below) |
 | 5. World model and goals | new `Trial/Models/World.lean`, `Trial/Models/Goals.lean` | Sections 4 and 5 |
 | 6. The record and the inputs | new `Trial/Models/Humans.lean`, `Trial/Models/Inputs.lean` | Sections 6 and 7 |
 | 7. The first domain (one commit) | `Trial/Power/Sync.lean`; `Objects.lean` and `Operations.lean` as far as needed to compile | Sections 8.2 and 8.3; `Trial/Power/Data.lean` and `GoalSpec` go with their last user |
@@ -3580,21 +3618,25 @@ Items 16 to 20 were new in Version 2.1. Item 17 is no longer a decision of the n
    chosen by the candidate and the data given for each human and goal (ruling 30; Section 8.1).
    The alternative, every object with a slot of one fixed type, would fix a form, which
    ruling 30 excludes.
-9. **Fixed times** as whole numbers of the time unit (recommended), or as scalars. With scalars a
-   metric could not compute γ to the power of the time in a generic field.
-10. **Where the time unit and the discount sit.** Each world model says how long its time unit
-    lasts in real time (a field of `WorldModel`; recommended; ruling 20). The discount is the
-    metric's (ruling 27): an object is given, for the model at hand, its metric's rule, which
-    says for each person and state how fast the metric discounts per unit of real time and what
-    that makes per time unit of the model (`DiscountRule`, Section 8.1). With real numbers the
-    second follows from the first, e^(−ωu), and nothing is to choose. With other numbers, such as
-    fractions, it is given beside the rate, and two models are linked by one named condition: if
-    a time units of the one last as long as b time units of the other, the discount over a units
-    of the one equals that over b units of the other (`Discount.Tied`, Section 2.7). The
-    alternative, a rule with rates only, cannot compute e^(−ωu) in a general field of numbers.
+9. **Fixed durations** are numbers of the model's field, any d ≥ 0 (decided by ruling 38;
+   Section 2.3). Versions up to 2.3 recommended whole numbers of a model's time unit here,
+   because a general field cannot compute γ to the power of a duration; the user had not
+   answered, and the recommendation contradicted continuous time. It is withdrawn. *Still to
+   choose*: whether durations get a type of their own, the real numbers, apart from the field
+   of the values. Then an example over the rational numbers could state an irrational
+   duration, at the price that its well-formedness has no Boolean checker and its mean duration
+   needs a map of its own. Recommended: durations in the field, as specified.
+10. **Where the discount sits.** No world model has a time unit (ruling 38). The discount is
+    the metric's (ruling 27): an object is given its metric's rule, which says for each person
+    and state how fast the metric discounts per unit of time, and what that makes for every
+    duration (the factor function; `DiscountRule`, Section 8.1). With real numbers the second
+    follows from the first, e^(−ωd), and nothing is to choose. With other numbers, such as
+    fractions, the factors are given beside the rate. The alternative, a rule with rates only,
+    cannot compute e^(−ωd) in a general field of numbers.
 11. **Equality of laws** in `InstantSubmoves` and `IsSync`: literal (recommended; the images of
-    `toGame` satisfy it by definition). `SameDiscount` (Section 2.8) is for summaries within one
-    time unit; for two models with different units the versions with tied factors are used.
+    `toGame` satisfy it by definition). `SameDiscount` (Section 2.8) is for summaries; it is
+    stated over the real numbers (recommended), since over the rational numbers no factor
+    function turns all sums of durations into products (Section 2.7).
 12. **Ψ**: a weighted list (recommended) or a function on the states; a companion record
     (recommended) or a field of the game form.
 13. **The carrier of a goal family**: a predicate (recommended; a trajectory goal set has
@@ -3660,7 +3702,8 @@ Readings, to be corrected if wrong:
 - *Ruling 17*: whether an agent is a human is read from the state through `relevant`; a robot that
   is unsure holds a belief over states (Section 7.3).
 - *Rulings 20 and 27*: ruling 20 (ii) stands, as confirmed by the user: a rate is per unit of
-  real time, and the metric's rate rule is the same in all models of one modeller. Ruling 27
+  time, and the metric's rate rule is the same in all models of one modeller. (The time unit of
+  a model, which Versions up to 2.3 attached to ruling 20, is withdrawn by ruling 38.) Ruling 27
   adds that the rule may depend on the human and on the state. Reading: only how a rate that
   depends on the state, read at a coarse state, relates to the rates at the finer states that
   it summarises is a consistency requirement for later (Section 2.1). Version 2.2 had made the
@@ -3738,8 +3781,9 @@ Not settled, or not honoured as stated:
 18. *Properties defined in words only*: "the law of an event is fixed by its start" (condition 1
     of Section 2.5), "the race at x is stated coherently" (Section 2.3), "the cells are a
     partition" (Section 5.2).
-19. *`SameDiscountTied`* asks too much for two time units without a common multiple; there the
-    real version is the one to use (Section 2.8).
+19. *`SameDiscount` in a generic field.* It is stated over the real numbers only. A version
+    for a generic field would quantify over the factor functions that turn sums into products
+    on the durations concerned; it is not written (Section 2.8).
 20. *The belief as a start law*: the value at a belief is the mean over the belief only for
     quantities that are linear in the law of the start state (and L follows from 2^(−L)). For the
     others (I_h, P) no value at a belief follows from the values at the states; what is done then
@@ -3778,15 +3822,15 @@ Three questions, in plain words.
    is written step by step. The alternative is one joint draw for the whole round by a group
    mover. Recommended: the record.
 
-Answered since Version 1: the time unit (ruling 20), the aim (ruling 19), utility goals (ruling
-21), behaviour inside a coarse model (ruling 18), other robots (ruling 17), axiom (C1) and the
-paper (ruling 22). Answered since Version 2: where a robot's uncertainty about the present
+Answered since Version 1: real time and the rate (ruling 20), the aim (ruling 19), utility goals
+(ruling 21), behaviour inside a coarse model (ruling 18), other robots (ruling 17), axiom (C1) and
+the paper (ruling 22). Answered since Version 2: where a robot's uncertainty about the present
 situation is kept (rulings 23 and 24), and who sets the yardstick of power (ruling 25: each
-modeller, in each of its models; p₀ is stored with the goal set). Answered since Version 2.1:
-no law relates π_H(g_h) to π⁰_H (ruling 26); discount rates are the metrics', flexible per human
-and state (ruling 27); who is counted is part of each candidate (ruling 28); a truncation axiom
-is to be stated and examined (ruling 29); the form of numbers at blind spots is the
-candidates' (ruling 30); continuation values are the metric's own quantities (ruling 31).
+modeller, in each of its models; p₀ is stored with the goal set). Answered since Version 2.1: no law
+relates π_H(g_h) to π⁰_H (ruling 26); discount rates are the metrics', flexible per human and state
+(ruling 27); who is counted is part of each candidate (ruling 28); a truncation axiom is to be
+stated and examined (ruling 29); the form of numbers at blind spots is the candidates' (ruling 30);
+continuation values are the metric's own quantities (ruling 31).
 
 ## 12. What changed since Version 1
 
@@ -4069,4 +4113,11 @@ decision asked, or leaves it open; the reason is given. No decision is departed 
   checked independently.
 - On 7 December 2026 Section 7.5 was added (ruling 35): how the aspiration-based decision rules
   of plan test case 2 fit this note, and why active inference needs nothing here yet. It has not
+  been checked independently.
+- On 10 December 2026 the time units were removed (ruling 38); the header lists the sections
+  rewritten. New in substance: the factor function χ of a rate in the place of one factor per
+  time unit; `expFactor`; `Discount.Fits` without a world model, and `Discount.ofRate`;
+  `SameDiscount` over the real numbers; the remarks of Section 2.7 on what an example over the
+  rational numbers can state exactly. Withdrawn: `WorldModel.unit`, `unitFactor`,
+  `FactorFits`, `FactorsTied`, `Discount.Tied`, `SameDiscountTied`. The rewritten text has not
   been checked independently.
