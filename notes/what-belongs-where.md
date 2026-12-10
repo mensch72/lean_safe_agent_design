@@ -18,13 +18,13 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 37 of Section 1 (4 to 9 December 2026) hold
+reviews it before anything is applied. Rulings 12 to 38 of Section 1 (4 to 10 December 2026) hold
 the user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
 live, how a robot models other robots, what behaviour a coarse world model contains, the
 laws of motion of continuous models, where aspiration-based rules stand, the orders of
-aggregation, and the start of the implementation. The
+aggregation, the start of the implementation, and that there are no time units. The
 three independent checks of the specification have reported (mathematics, conformance, Lean); it
 is not sound yet and is being revised (Version 2) before anything is applied.
 
@@ -250,7 +250,8 @@ Added after the review:
       about behaviour (class 2), and not an argument of a metric.
 
 20. **Time: the duration belongs to the whole step, and real time is common to all models**
-    (4 December 2026; put to the user and confirmed: "right on both accounts").
+    (4 December 2026; put to the user and confirmed: "right on both accounts"). The sentences
+    below on a model's time unit are superseded by ruling 38: there is no time unit.
     - In a coarse model an action is a partial strategy that runs for a while. How long a step
       takes may therefore depend on the action that is chosen and on where the step ends, and
       not only on which event comes next. The law of the duration is attached to the whole
@@ -584,6 +585,53 @@ Added after the review:
     Section 11.3 of that note. What those questions, the readings and the proposals leave open
     stays open in the code: an argument, a hypothesis or a named property, never a silent
     choice; a choice that compiling forces is listed for the user.
+
+38. **No time units; durations are non-negative real numbers** (10 December 2026). The user, on
+    reading the introduction: "you say durations are whole multiples of a unit, but that
+    contradicts that time is continuous. can we fix that? when did you introduce the idea of a
+    time unit and why? i don't think i requested or sanctioned that." And: "if we want to enable
+    some events being triggered by some dynamic variable crossing a threshold, then that can
+    happen at any real time, not only at multiples of some unit. you should never introduce
+    things on your own that directly contradict something i said (like time being continuous)."
+    The ruling: "scrap all talk of time units. the whole project measures time in a single
+    universal time unit. durations are arbitrary non-negative (or positive?) numbers (generally
+    real unless you see a use for more general ordered fields for time values)."
+    - Recorded: time is one real variable, measured on a single scale for the whole project; no
+      model states a unit of its own; a duration is a non-negative real number; a fixed duration
+      is not a whole number of anything.
+    - The main session's answers to the two questions in the ruling, for the user to confirm:
+      non-negative and not positive, because the sub-moves inside one event take no time (a
+      positive duration can be asked of whole events, as a named property, where a statement
+      needs it); and real numbers suffice for time: the general ordered field of the library is
+      needed for values (probabilities, powers, discount factors), so that examples can be
+      checked exactly over the rational numbers, and not for time.
+    - Where the time unit came from. The plan has real holding times (the kernel κ(x; dτ, de, dy)
+      and the discount E e^(−ωτ)) and no unit. The main session introduced "each model says how
+      long its time unit is" on 4 December 2026 and put it to the user inside the question that
+      became ruling 20, under the heading "Real time is common to all models"; the user answered
+      "right on both accounts". The restriction of fixed durations to whole numbers of the unit
+      (`model-design.md` Section 2.3, `WaitLaw.units`) was added the same day and never put to
+      the user. The reason was computation: a general ordered field has no exponential function,
+      and γ^j is available in it where e^(−ωd) is not. A convenience of computation became a
+      restriction on what a model can say; it should have been put to the user as its own
+      question.
+    - What this supersedes: in ruling 20, the sentences "Each model says how long its time unit
+      is in real time" and "the factor for one time unit of the model i is γᵢ = e^(−ω uᵢ)". What
+      stays of ruling 20: the duration belongs to the whole step; real time is common to all
+      models; a metric has one discount rate ω, which serves all models of a robot. The factor
+      of a move with the duration D is E e^(−ωD).
+    - To revise: `model-design.md` Sections 2.3 to 2.12 and 8.2 (the family of laws, the tie
+      between the factors of two models, `units`); `SafeAgents/Core/Wait.lean` and the files that
+      use `units`; the drafts of the batch (steps 4 to 8); the plan passages of batch step 1.
+      The introduction is revised (Definitions 4.6 and 7.2). How an exact computation over a
+      field without an exponential function is given the factors of its moves is a technical
+      choice that the revision proposes; it is not decided.
+    - The user also asked why the rank is a natural number and whether it is a technical trick.
+      The main session's answer: yes. The rank counts moves, not time; it is the plan's device
+      (decision 11, 2 December 2026) for "every play ends", which allows definitions backwards
+      from the end; a natural number, because it bounds the number of moves that can still
+      follow. What is required is only that no play is infinite. Definition 4.7 of the
+      introduction now says so.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
@@ -1221,7 +1269,7 @@ holds, subject to the user's review. The differences:
    ruling 24 holds: no rule is fixed. For item (i) rulings 30 and 31 hold: which numbers a
    metric takes at a blind spot, and in what form, is fixed by each candidate.
 2. **The time unit is a datum of the world model** (ruling 20): each model states its unit in
-   real time. Section 4 does not have it.
+   real time. Section 4 does not have it. *Superseded by ruling 38: there is no time unit.*
 3. **"Who is an AI player" becomes "which movers are the modeller's own"** (ruling 17). The row
    of Section 3 that begins with these words is read so.
 4. **"Weight at most 1" is a hypothesis of statements, not a law of a world model.** Where

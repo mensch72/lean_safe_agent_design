@@ -1,6 +1,6 @@
 # Models of the world for power, steerability, responsibility and assistance games
 
-Working paper of the project lean_safe_agent_design; draft for review by the project lead; 6 December 2026, revised 7 December 2026
+Working paper of the project lean_safe_agent_design; draft for review by the project lead; 6 December 2026, revised 10 December 2026
 
 ## Abstract
 
@@ -148,9 +148,9 @@ A state with a draw and an action, $(x; e, y, a)$, is a *step*; with the next st
 
 **What a world model leaves out.** Following Principle 5: discount rates, the players' behaviour, goals, who is human, the present state, and numbers for what lies beyond its reach. A *coarse* model lumps a stretch of time into one step and *skips* what happens inside it, as $M_0$ does with the minute of the wind's step; what players do there is folded into its laws, durations or ambiguity: the probability $9/10$ that Ann gets through the open door summarises how she walks and how the wind blows. A modeller's *finest model* is the most detailed of the several that it may hold (Section 9). A *coarse action*, such as "walk towards the garden", stands for a sequence of finer actions; where what a human does inside a skipped step depends on the human's goal, that must appear as a choice between coarse actions.
 
-**Definition 4.6 (durations and the time unit).** Each move has a *duration*, the time it takes. Sub-moves take no time; the move that ends an event takes the time of the whole event. The law of a duration may depend on the whole move, since a coarse action may take time. A duration law is a fixed whole number of time units; the waiting time of a clock that rings at a constant rate, possibly conditioned to ring within a fixed whole number of units; or a finite mixture or sum of these, all with discount factors in closed form (Definition 7.2). Real time is common to all models, and each model states the length $u$ of its *time unit* in real time. *Example:* in $M_0$ the wind's move takes one time unit, a minute, and the two choices take none.
+**Definition 4.6 (durations).** Time is one real variable, measured on a single scale that is common to the whole project and to all models; no model has a time unit of its own. Each move has a *duration*, the time it takes: a non-negative real number, possibly random. Sub-moves take no time; the move that ends an event takes the time of the whole event, which may be any real time, for instance the moment at which a quantity crosses a threshold. The law of a duration may depend on the whole move, since a coarse action may take time. A duration law may be any probability law on the non-negative real numbers. Those for which the library has the discount factor in closed form (Definition 7.2) are: a fixed duration $d \ge 0$; the waiting time of a clock that rings at a constant rate, possibly conditioned to ring before a fixed time; and finite mixtures and sums of these. *Example:* in the house, time is counted in minutes; in $M_0$ the wind's move has the duration 1, and the two choices have the duration 0.
 
-**Definition 4.7 (rank, terminal states, exits, play).** Each state $x$ has a *rank* $\mathrm{rank}(x)$, a natural number that every move lowers; so every play ends, and definitions may work backwards from the end. A state from which nothing can happen is *terminal*: a true end of the world, or an *exit*, where the description stops although reality goes on. A *play* is a sequence of moves from a state to a terminal state. *Example:* in $M_0$ the rank counts the moves still possible; the round states with no minute left are terminal, and they are exits.
+**Definition 4.7 (rank, terminal states, exits, play).** Each state $x$ has a *rank* $\mathrm{rank}(x)$, a natural number that every move lowers. The rank counts moves, not time: it bounds how many moves can still follow, whatever their durations. It is a technical device; what it secures is that every play ends, so that definitions may work backwards from the end. A state from which nothing can happen is *terminal*: a true end of the world, or an *exit*, where the description stops although reality goes on. A *play* is a sequence of moves from a state to a terminal state. *Example:* in $M_0$ the rank counts the moves still possible; the round states with no minute left are terminal, and they are exits.
 
 **Definition 4.8 (the weight on states).** Each world model carries a *weight on states* $\Psi$, saying how much a region of states matters: a finite measure on $X$, in a discrete model a non-negative number for each state. It need not sum to one; here it only sizes goals that are sequences of regions (Section 5). *Example:* let $\Psi$ give 1 to each round state of $M_0$ and 0 to the other states; then the round states with Ann in any one room weigh 6 together.
 
@@ -160,7 +160,7 @@ A state with a draw and an action, $(x; e, y, a)$, is a *step*; with the next st
 
 **Continuous models.** The definitions above are those of models in which only finitely many things can happen next. In a *continuous model* the states form a continuum, such as positions and speeds, and change between events along a continuous evolution; players still choose only at events and hold their choice, which may be a rule that reads the state, until the next event. Such a model enters the framework through two laws only: the joint law of the waiting time, the move type and the pre-move state of the next event, which takes the place of the law of the next draw with its duration; and the expected time that the state spends in each region before that event, which quantities that add up over real time need. Neither holds a discount rate. The one kind of dynamics built is that of ordinary differential equations between events, with events that come at random at rates depending on the state, events forced when the state reaches a threshold, and jumps at events. Stochastic differential equations are admitted by positing the two laws, with stated properties, without constructing them, since the proof assistant's library has no stochastic integral yet; fields described by partial differential equations enter by discretising space; other kinds enter by similar reductions. Every play still ends: a model in which events can come without bound is cut after a large number of them, with a bound on the error.
 
-**Status.** Set in the plan: one mover per move, unseen sub-moves, event-driven time, that $X$ may be infinite and that menus may depend on the information state. Proposed: that an event's duration sits on its last move. Decided: the rest, waypoints, the ambiguity agent and the rank as decisions recorded in the plan; and, for continuous models, the two laws, the one kind built, and the treatment of stochastic and partial differential equations. Proposed: the other reductions and the form of the stated properties.
+**Status.** Set in the plan: one mover per move, unseen sub-moves, event-driven time, that $X$ may be infinite and that menus may depend on the information state. Proposed: that an event's duration sits on its last move. Decided on 10 December 2026 (ruling 38): one time scale for the whole project, durations that are non-negative real numbers, and no time units; the specification's Section 2 and the library still state fixed durations as whole numbers of a model's time unit, which the project lead did not ask for, and are being revised. Decided: the rest, waypoints, the ambiguity agent and the rank as decisions recorded in the plan; and, for continuous models, the two laws, the one kind built, and the treatment of stochastic and partial differential equations. Proposed: the other reductions and the form of the stated properties.
 
 ## 5. Goals
 
@@ -226,15 +226,15 @@ The subscript $H$ follows the paper and is a label, not the set $\mathcal{H}(x)$
 
 **Aspiration-based rules.** The aspiration-based rules of Section 1.2 are decision rules that read several metrics at once, as a vector of expected totals, and guarantee that this vector lies in the given set at the state where the set is given. Their metrics are metrics in the sense of this section, with their own discounting. At blind spots they need sets of attainable vectors instead of numbers. The rule's memory, the aspiration it currently pursues, is held by the robot beside its models, like its belief about the present state. Which vectors are attainable when the robot does not know the present state, and in continuous models, is not yet worked out.
 
-**Definition 7.2 (discount rate, discount factor of a move).** Where a candidate metric counts a goal reached later as worth less, the discounting lives in the metric, never in a world model. Such a metric has a *discount rate* $\omega \ge 0$ per unit of real time. A move $m$ whose duration is the random time $D$ gets the *discount factor*
+**Definition 7.2 (discount rate, discount factor of a move).** Where a candidate metric counts a goal reached later as worth less, the discounting lives in the metric, never in a world model. Such a metric has a *discount rate* $\omega \ge 0$ per unit of time. A move $m$ whose duration is the random time $D$ gets the *discount factor*
 
 $$
 w(m) = \mathbb{E} \left[ \exp(-\omega D) \right] ,
 $$
 
-and a move of one time unit $u$ has the factor $\gamma = \exp(-\omega u)$. The paper's candidate has one rate for the robot and one for all humans, whose factors for one round are $\gamma_r$ and $\gamma_h$; other candidates may give each human, or each state, its own rate. The library computes over a general ordered field, which need not have an exponential function. So a metric is given its rate $\omega$ and, for each model, the factor $\gamma$ of the model's time unit, and the factors are tied: if $j$ units of one model last as long as $j'$ units of another, their factors $\gamma$ and $\gamma'$ satisfy $\gamma^{j} = \gamma'^{j'}$. The factor of a move then follows from its duration law without an exponential: $\gamma^{j}$ for $j$ time units, $\lambda / (\lambda + \omega)$ for the waiting time of a clock with rate $\lambda$, that times $(1 - \sigma \gamma^{j}) / (1 - \sigma)$ for a clock conditioned to ring within $j$ units, where the law gives the probability $\sigma$ that, unconditioned, it would not, the mean for a mixture and the product for a sum. *Example:* a factor of $0.9$ per minute in $M_0$ corresponds, in a model with units of half a minute, to $0.9^{1/2} \approx 0.9487$.
+so a move of the fixed duration $d$ has the factor $\exp(-\omega d) = \gamma^{d}$, where $\gamma = \exp(-\omega)$ is the factor of a duration of 1. The paper's candidate has one rate for the robot and one for all humans, whose factors for one round are $\gamma_r$ and $\gamma_h$; other candidates may give each human, or each state, its own rate. For the duration laws listed in Definition 4.6 the factor has a closed form: $\exp(-\omega d)$ for a fixed duration $d$; $\lambda / (\lambda + \omega)$ for the waiting time of a clock with rate $\lambda$; that times $(1 - \sigma \exp(-\omega d)) / (1 - \sigma)$ for a clock conditioned to ring before the time $d$, where $\sigma = \exp(-\lambda d)$ is the probability that, unconditioned, it would not; the mean for a mixture and the product for a sum. The library computes over a general ordered field, which need not have an exponential function, so that examples can be checked exactly over the rational numbers. This concerns values only, not time: a computation over such a field is given the factors of its moves as numbers, and that these are the factors of the moves' durations at the rate $\omega$ is a stated hypothesis about the real numbers. *Example:* with the factor $0.9$ for a duration of 1, a minute in the house, a move of duration $1/2$ has the factor $0.9^{1/2} \approx 0.9487$.
 
-**Status.** Proposed: the list of arguments, the discount factor for a random duration and the tie between factors. Set in the plan: the aspiration-based rules and their guarantee. Proposed: their sets at blind spots and where their memory is held. Interpretations awaiting confirmation: the mean over $b$ for linear metrics, $L(b)$, the two named properties of a belief, and that each metric and decision rule states its own rule for ambiguity. Open: how a rate that depends on the state relates across models; aspiration-based rules when the present state is unknown and in continuous models. Decided: the rest.
+**Status.** Proposed: the list of arguments, the discount factor for a random duration, and how a computation over a field without an exponential function is given its factors. Set in the plan: the aspiration-based rules and their guarantee. Proposed: their sets at blind spots and where their memory is held. Interpretations awaiting confirmation: the mean over $b$ for linear metrics, $L(b)$, the two named properties of a belief, and that each metric and decision rule states its own rule for ambiguity. Open: how a rate that depends on the state relates across models; aspiration-based rules when the present state is unknown and in continuous models. Decided: the rest.
 
 ## 8. The paper's candidate within the framework
 
@@ -244,7 +244,7 @@ The candidate that the project lead wants examined first is the paper's equation
 
 - there is one robot, and play runs in rounds, in each of which the robot and the humans choose at the same time and then chance moves;
 - every mover observes the round state at the start of each round;
-- each round takes one time unit;
+- each round has the duration 1;
 - goals are state-set goals whose targets are sets of round states, each of volume 1, and every round state lies in the target of at least one goal of each human (*coverage*);
 - the same humans count at every state;
 - play ends at the terminal states, beyond which nothing is counted.
@@ -281,7 +281,7 @@ A robot cannot afford one detailed model of everything. Each modeller holds seve
 *Example.* Beside $M_0$ the robot holds $M_1$, "the hall, half a minute at a time", which describes one step of $M_0$ in more detail: the wind's step in the first minute when Ann, in the hall, walks towards the garden and the door is open after the robot's choice.
 
 - *States:* Ann's place (the kitchen end of the hall, the door end of the hall, the garden or the kitchen), the door (open or shut) and the half-minutes left (2, 1 or 0).
-- *Moves:* each half-minute is one move of chance, which ends an event and takes one time unit, half a minute. In it, first the wind, in the first half-minute only, shuts the open door with probability $1/10$. Then Ann, at the kitchen end, reaches the door end, except that with probability $1/10$ she turns back into the kitchen; at the door end she passes into the garden if the door is open, and otherwise stays; in the garden or the kitchen she stays.
+- *Moves:* each half-minute is one move of chance, which ends an event and has the duration $1/2$. In it, first the wind, in the first half-minute only, shuts the open door with probability $1/10$. Then Ann, at the kitchen end, reaches the door end, except that with probability $1/10$ she turns back into the kitchen; at the door end she passes into the garden if the door is open, and otherwise stays; in the garden or the kitchen she stays.
 - *Exits:* the states with no half-minute left, so that every play of $M_1$ lasts one minute.
 
 **Definition 9.1 (link, splicing).** How two models of one modeller fit together is described by a *link*: which states of the two can describe the same situation (the *correspondence*); at which exits of one model the other takes over, and at which state (the *exit map*); and where the finer model starts when the coarser one reaches a state, or chooses an action, that the finer one describes (the *entry law*). The entry law belongs to the link and may depend only on what the coarser model describes. Putting the finer model in place of the coarse step that it describes is *splicing* it in. *Example:* the exit map sends each exit of $M_1$ to the round state of $M_0$ with the same room (either end of the hall counting as the hall), the same door and one minute left. The correspondence also relates the starting states of $M_1$ to the state of $M_0$ at which the wind moves. The entry law cannot use where Ann came from, which $M_0$ does not note; say it puts her at either end of the hall with probability $1/2$, the door open and two half-minutes left.
@@ -474,7 +474,7 @@ Every symbol has one meaning in the whole document. The paper writes $s$ for a s
 | $\ell(\cdot \mid e, y, a)$ | the landing law | Definition 4.4 |
 | $m = (x; e, y, a, x')$ | a move | Definition 4.4 |
 | $\mathrm{wp}(e, y)$ | the waypoint flag of a draw | Definition 4.5 |
-| $u$ | the time unit of a model, in real time | Definition 4.6 |
+| $d$ | a fixed duration, a non-negative real number | Definition 4.6 |
 | $\mathrm{rank}(x)$ | the rank of a state | Definition 4.7 |
 | $\Psi$ | the weight on states | Definition 4.8 |
 | $\mu(g)$ | the volume of a goal | Definition 5.2 |
@@ -485,14 +485,13 @@ Every symbol has one meaning in the whole document. The paper writes $s$ for a s
 | $\pi_H(\alpha_h)$, $\pi_H(g)$ | the believed behaviour while $h$ aims at $\alpha_h$, or at the target of $g$ | Definition 6.2 |
 | $b$ | a belief about the present state, a law on $X$ | Section 7 |
 | $V(b)$, $L(b)$ | the mean of $V$ over $b$; long-term power at a belief, $-\log_2 V(b)$ | Section 7 |
-| $\omega$ | a discount rate per unit of real time | Definition 7.2 |
+| $\omega$ | a discount rate per unit of time | Definition 7.2 |
 | $D$ | the random duration of a move | Definition 7.2 |
 | $\lambda$ | the rate of a clock that rings at a constant rate | Definition 7.2 |
-| $\sigma$ | the probability that a clock would not ring within the units that it is conditioned to | Definition 7.2 |
+| $\sigma$ | the probability that a clock would not ring before the time that it is conditioned to | Definition 7.2 |
 | $\exp$ | the exponential function | Definition 7.2 |
 | $w(m)$ | the discount factor of a move | Definition 7.2 |
-| $\gamma$, $\gamma'$ | the discount factors of one time unit of two models | Definition 7.2 |
-| $j$, $j'$ | numbers of time units; in the tie between factors, of two models, lasting equally long | Definition 7.2 |
+| $\gamma$ | the discount factor of a duration of 1, $\exp(-\omega)$ | Definition 7.2 |
 | $\mathrm{hit}(m)$ | 1 if $m$ ends an event and lands in the target, else 0 | Definition 8.2 |
 | $B_h^{g}(x)$ | the value below the target | Definition 8.2 |
 | $q(x' \mid x)$ | the probability that the next waypoint is $x'$ | Definition 8.4 |
@@ -526,12 +525,12 @@ The section in brackets is where the term is explained.
 - **coverage**: every state lies in the target of at least one goal of each human; in the first domain, every round state (2, 8).
 - **datum**: the list of a metric's own quantities at a state, given where a model is cut (10).
 - **decision rule**: a rule by which a robot chooses what to do (3).
-- **discount factor**: the number by which a metric multiplies a later value: $\gamma_h$ or $\gamma_r$ per round, $\gamma$ per time unit, $w(m)$ for a move (2, 7).
-- **discount rate** $\omega$: devaluation of the future per unit of real time (7).
+- **discount factor**: the number by which a metric multiplies a later value: $\gamma_h$ or $\gamma_r$ per round, $\gamma$ for a duration of 1, $w(m)$ for a move (2, 7).
+- **discount rate** $\omega$: devaluation of the future per unit of time (7).
 - **discounted landing measure** $K^{\ast}$: for one human and goal and each state, the probability that a skipped step ends there without the goal reached inside, times the discount factor of getting there (10).
 - **domain; first domain**: a class of models on which a statement is made; the class on which the paper's equations are stated (8).
 - **draw**: a move type with a pre-move state (4).
-- **duration; time unit**: the time a move takes; a model's unit of time in real time (4).
+- **duration**: the time a move takes, a non-negative real number, possibly random (4).
 - **entry law; exit map; correspondence; link**: the parts of the description of how two models fit together (9).
 - **evaluation**: a metric with its arguments (7).
 - **event-driven time**: time that jumps from one moment at which something happens to the next (4).
@@ -565,7 +564,7 @@ The section in brackets is where the term is explained.
 - **present state**: the state the world is in at the moment of evaluation (4).
 - **project lead**: the person who directs the project (1).
 - **rank**: a natural number on states that every move lowers (4).
-- **real time**: the time common to all models, in which each states its time unit (4).
+- **real time**: time, one real variable on a single scale common to the whole project and all models; no model has a time unit of its own (4).
 - **record**: the modeller's beliefs beside one world model (6).
 - **refinement axiom; truncation axiom**: requirements about replacing a part of a model and about cutting a model short (10).
 - **relevant humans** $\mathcal{H}(x)$: those whose power counts at a state (6).
@@ -630,6 +629,7 @@ The project lead's decisions are recorded as numbered rulings and as answers to 
 | Ruling 35 | 7 Dec 2026 | Active inference and aspiration-based rules, the plan's two test cases, are placed in this document and the specification | 1, 7 |
 | Ruling 36 | 9 Dec 2026 | The orders of aggregation in which each human's power is first aggregated over time and trajectories are typed and examined, with their motivation in welfare theory | 8 |
 | Ruling 37 | 9 Dec 2026 | The design is applied to the library and the plan now, in parallel, with what is open kept open | 14 |
+| Ruling 38 | 10 Dec 2026 | Time is measured on one scale for the whole project; durations are non-negative real numbers; no model has a time unit, and no duration is a whole number of units | 4, 7 |
 | Answer 1 | 4 Dec 2026 | The volumes of a human's goals are given with the goal set | 5 |
 | Answer 2 | 4 Dec 2026 | The weight on states belongs to the world model, the yardstick to the goal set; the volume of a list of cells; a goal's contribution to (2); capability at most volume | 4, 5, 8 |
 | Answer 3 | 4 Dec 2026 | Joint behaviour may be correlated, except in the analyst's finest model | 6 |
@@ -642,7 +642,7 @@ The project lead's decisions are recorded as numbered rulings and as answers to 
 ## Appendix D. For readers with the repository
 
 - **The specification** is `notes/model-design.md`, Version 2.3 with its later corrections, Sections 0 to 15. Its Sections 1 and 2 hold Section 4 of this document (world models and time; its Section 2.13 the continuous models); its Section 6.7 the orders of aggregation; its Section 7.5 the aspiration-based rules; its Section 3 the joint behaviour and the trace (Section 6 here); its Section 4 the weight on states; its Section 5 the goals (Section 5 here); its Section 6 the record, the named properties and the candidate metrics (Sections 6 and 8 here); its Section 7 the arguments of an evaluation, the numbers at blind spots, the belief and ambiguity (Sections 7 and 10.5 here); its Section 8.7 the axioms and the theorem (Section 10 here); its Section 8.8 the table of places where it fixes how a metric behaves; its Section 9 several models (Section 9 here); its Section 11 what is open.
-- **Rulings and answers** are in `notes/what-belongs-where.md`, Section 1 (rulings 1 to 37) and Section 7 (answers 1 to 4); Section 9 there lists corrections.
+- **Rulings and answers** are in `notes/what-belongs-where.md`, Section 1 (rulings 1 to 38) and Section 7 (answers 1 to 4); Section 9 there lists corrections.
 - **Several models** are worked out in `notes/model-families.md`.
 - **The plan** is `plan.md`. Its Section 2.1 names the five strands and its Section 5.1 holds the plan's own design principles; its decision 16 defines the first domain, and its decision 2 sets $\rho = 1$ for long-term power added up over real time (the plan says "in continuous time"); tasks 2.1 (e) and 3.8 (c) of its workplan formalise the paper's axioms as printed; the project lead's statement that $\rho = 1$ is the default is recorded in its Section 5.4.
 - **Lean and scripts.** The specification's definitions are written in Lean in scratch files outside the repository, which type-check against the built library without unfinished proofs. These files, and the scripts that recompute the numbers of the specification and of this document, are kept with the project's private review material and are not public. The library itself is unchanged.

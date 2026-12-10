@@ -15,8 +15,19 @@ Version 2.3 were checked independently; the edits made after that check, recorde
 Section 15, have not been. An introduction for readers new to the project, to
 be read first, is `model-design-summary.md`; it has no page limit (ruling 31 (b), superseded on
 6 December 2026 as to length and audience), and it states the principles of ruling 32, which
-came after this version. The batch that applies the specification is described in Section 10
-and is not started (ruling 14).
+came after this version. The batch that applies the specification is described in Section 10;
+it was started on 9 December 2026 (ruling 37), and its steps 2 and 3 are in the library.
+
+**Superseded in part by ruling 38 (10 December 2026): there are no time units.** Time is one
+real variable on a single scale for the whole project, and a duration is a non-negative real
+number. This note still gives each model a time unit, states fixed durations as whole numbers of
+it (`units`), ties the factors of two models to each other, and lets a round of the first domain
+take "one time unit": in Sections 2.3 to 2.12 and 8.2, and wherever `units`, a unit u or a tie
+between factors occurs. The user did not ask for any of this (the ruling says how it came in).
+These passages are not valid as they stand and are being revised; the library's
+`SafeAgents/Core/Wait.lean` follows them and is revised with them. What stays: the duration
+belongs to the whole move; the discount factor of a move with the duration D at the rate ω is
+E e^(−ωD); the machinery takes a factor per move as an argument.
 
 How to read it.
 

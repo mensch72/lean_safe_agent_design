@@ -474,3 +474,28 @@ one commit through `scripts/gate.sh`, merged into the session branch by the main
 after steps 2 and 3 land. Lean processes are serialised by `flock /tmp/lean.lock`. What is open
 stays open in the code (an argument, a hypothesis or a named property); each part lists the
 choices that compiling forced, for the user.
+
+**10 December 2026: the usage limit stopped all agents; ruling 38 (no time units).**
+- State of the batch. Steps 2 and 3 (time, policies) are merged (`0de3c85`). Step 1 (plan and
+  registers) is unfinished: its uncommitted changes are saved as a patch in the private
+  repository, `drafts/batch/wip/` (with the start of the port of step 4). Drafts of steps 4 to 7
+  and of the objects of step 8 are in the private `drafts/batch/`; `PowerOperations` is missing.
+  The independent review of step 2 found no serious deviation; the review of step 3 did not
+  finish. The main checkout's `.lake/build` is still the build of commit `cdb0285` (the scratch
+  layers compile against it); the build of steps 2 and 3 is in the worktree
+  `.claude/worktrees/agent-a6f7b1de2f5d289cd`.
+- Ruling 38 (see `notes/what-belongs-where.md`): no time units; one time scale for the whole
+  project; durations are non-negative real numbers. The introduction is revised. To revise
+  before the batch goes on: `notes/model-design.md` Sections 2.3 to 2.12 and 8.2 (a note at its
+  head says so), `SafeAgents/Core/Wait.lean` and every use of `units`, the drafts of steps 4 to
+  8 (the tie between the factors of two models goes), and the time passages of step 1.
+- Paused at the user's request (10 December 2026: "pause all nonessential agents and focus on
+  what should have priority"): the reviews of Sections 2.13, 6.7 and 7.5, the newcomer test, the
+  catalogue of candidate axioms, the second toy example, the draft of part (e), the scratch Lean
+  tests. Their briefs are kept in the private repository, `drafts/briefs-2026-12-09/`; almost
+  nothing had been written when the limit came. Start none of them without the user.
+- A rule that was broken and must not be again: never introduce anything that contradicts what
+  the user said (here: continuous time), and never let a device that restricts a decision of the
+  user ride along inside another question; put it to the user as its own question. The user
+  also plans to give large tasks early in the week, since the weekly allowance cannot be spent
+  in one session (the session limit comes first): spawn many agents only when asked.
