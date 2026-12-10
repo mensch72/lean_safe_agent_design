@@ -6,7 +6,7 @@ choices fixed in Stage 0 (task 0.5): for each, the decision, the evidence, the a
 rejected, the cost and risk, and the observation that would refute it, with the trial that tests it.
 The plan is authoritative; where the two differ, correct this file. The design decisions (plan
 Section 6.1, decisions 1 to 17; 16 and 17 were added with plan Version 3) are recorded in the plan
-only. Section 5 records the user's rulings 12 to 42 (4 to 10 December 2026), as plan Section 9.3
+only. Section 5 records the user's rulings 12 to 43 (4 to 10 December 2026), as plan Section 9.3
 asks. A choice that the rulings change carries a paragraph "Amendment", as in the plan; the Lean
 files were changed in steps 2 to 9 of the batch that applies `notes/model-design.md` (its Section
 10.4), on 9 and 10 December 2026.
@@ -664,7 +664,7 @@ behaviour for an aim label, a field of the modeller's record (ruling 19), and th
 hypothesis becomes the named Assumption T, "one target at a time" (`notes/model-design.md`, Section
 5.3).
 
-## 5. The user's rulings 12 to 42 (4 to 10 December 2026)
+## 5. The user's rulings 12 to 43 (4 to 10 December 2026)
 
 Plan Section 9.3 asks that a change of a frozen decision be recorded in this register. The rulings
 below are those of `notes/what-belongs-where.md`, Section 1, which holds their full text with the
@@ -677,8 +677,8 @@ last and is recorded in plan Section 1.6.
 Each entry gives what the user ruled, in the user's words where the note quotes them; what is a
 reading or a proposal, and so not decided; and where the plan applies it. "Default" and "Open" are
 used as in the plan: what the specification recommends is a default until the user decides. Of the
-three questions of its Section 11.3 the first is answered (ruling 41) and the second is deferred by
-the user (ruling 42); the third is not answered.
+three questions of its Section 11.3 the first and the third are answered (rulings 41 and 43), and
+the second is deferred by the user (ruling 42).
 
 ### Ruling 12. Answers on the specification
 
@@ -1204,3 +1204,15 @@ Open: the capability of a human who is not alive, which decides the entries of (
 the robot's rule (5) under (C), where later choices are made with the set alive then.
 
 Applied in the plan: Section 5.6; question 14 of Section 10.
+
+### Ruling 43. A player's information state records its own action within a round
+
+Ruled on 10 December 2026, on question 3 of `notes/model-design.md`, Section 11.3. A correlated
+believed selection of several humans in one round is written as hidden sub-moves; so that a later
+draw can depend on an earlier one, each player's information state records its own action for the
+rest of the round. Nobody else's information contains it, the player's own choice never reads it,
+and only the later factors of the joint law read it. The alternative put to the user was one joint
+draw for the round by a mover that stands for the group. The user: "a." (the record). It is what the
+trial has since step 7 of the batch (`SyncState.info`).
+
+Applied in the plan: Section 5.1 (design principle 1; requirement R6); question 14 of Section 10.

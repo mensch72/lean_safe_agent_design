@@ -588,4 +588,6 @@ choices that compiling forced, for the user.
     (missing: the capability of a human who is not alive); the datum of truncation is the
     continuation value for the set of humans of the evaluation, so candidate (C) satisfies
     truncation for ρ = 1; the welfare of the unborn can count indirectly through the goals and
-    choices of those alive.
+    choices of those alive. Question 3, "a" (ruling 43): a player's information state records
+    its own action within a round, as the library has it. Left to ask: question 4 of Section 13
+    of the introduction, the proposed principles 4 to 7, 9 and 10.

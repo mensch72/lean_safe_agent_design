@@ -1251,8 +1251,9 @@ support it such models are admitted as assumed kernels (ruling 34 (3)).
    written move by move: each later mover draws from its law given the tuple, in which the earlier
    selections of the event are recorded. For this a mover's information state records its own
    sub-move of the current event, which only the later factors of the joint law read, never the
-   mover's own choice (default, to be confirmed; question 3 of `notes/model-design.md`, Section
-   11.3; the alternative is one joint draw per round by a mover that stands for the group). Only in
+   mover's own choice (confirmed by the user, ruling 43 of 10 December 2026, on question 3 of
+   `notes/model-design.md`, Section 11.3; the alternative was one joint draw per round by a mover
+   that stands for the group). Only in
    the analyst's finest model must the selection be uncorrelated. The order of the hidden moves is
    data of the model: that the chain of waypoints and the linear metrics do not depend on it is to
    be proved, and some responsibility measures do depend on it (task 4.4).
@@ -5354,7 +5355,7 @@ marked at R2 and at R11.
   information or from coarse-graining. A correlated believed selection is a case of coarse-graining
   (ruling 18): it is written move by move, and after its selection a mover's information state
   records its own sub-move of the current event, which only the later factors of the joint law read
-  (default, to be confirmed; question 3 of `notes/model-design.md`, Section 11.3).
+  (confirmed by the user: ruling 43, 10 December 2026).
 - **R7 Ambiguity.** Non-probabilistic uncertainty is a first-class part of the framework: ambiguity
   nodes in responsibility, sets of probabilities in world models, nested models with ambiguity.
 - **R8 Goals as properties of histories.** Reach goals and sequences of event outcomes (EMPO),
@@ -5476,8 +5477,8 @@ Ask each question when the stage in brackets begins, together with your proposal
     this person has just chosen, which only the later draws of the joint law read (design principle
     1 of Section 5.1; recommended: yes). The first is answered (the user, 10 December 2026; ruling
     41): yes. The second is deferred by the user until the table of the proposed axioms is complete
-    (ruling 42). The third is unanswered. The batch was started before any was answered (ruling 37),
-    and what they leave open stays open in the code.
+    (ruling 42). The third is answered (ruling 43): yes, the record. The batch was started before
+    any was answered (ruling 37).
 15. (Stage 2, task 2.1 (d) and (e)) How the product of two models is repaired on the first domain as
     a predicate (decision 16, with the alternatives). Recommended: form the product along a matching
     of the movers. Answered (the user, 10 December 2026; ruling 39): along a matching of the movers.

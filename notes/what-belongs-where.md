@@ -18,7 +18,7 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 42 of Section 1 (4 to 10 December 2026) hold
+reviews it before anything is applied. Rulings 12 to 43 of Section 1 (4 to 10 December 2026) hold
 the user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
@@ -26,9 +26,10 @@ live, how a robot models other robots, what behaviour a coarse world model conta
 laws of motion of continuous models, where aspiration-based rules stand, the orders of
 aggregation, the start of the implementation, that there are no time units, how the product of two
 models is formed, that the goal types of the first core stay in the library for now, and the answers
-to the first two questions of Section 11.3 of the specification (the exponent ρ; who is counted).
-The three independent checks of the specification have reported (mathematics, conformance, Lean); it
-is not sound yet and is being revised (Version 2) before anything is applied.
+to the three questions of Section 11.3 of the specification (the exponent ρ; who is counted; the
+record of one's own action). The three independent checks of the specification have reported
+(mathematics, conformance, Lean); it is not sound yet and is being revised (Version 2) before
+anything is applied.
 
 ## 1. Why this review
 
@@ -732,6 +733,26 @@ Added after the review:
       entries of (ii) for (A) and (C). Noted and not examined: the robot's rule (5) under (C).
       If the robot's later choices are made with the set alive at the later state, the values
       before a cut depend on the values at the cut for every set that can occur before it.
+43. **A player's information state records its own action within a round** (10 December 2026).
+    Question 3 of Section 11.3 of `model-design.md`, put to the user with its explanation: by
+    ruling 12 the believed behaviour of several humans who choose in the same round is one
+    joint law, which may be correlated; the core has one mover per move, so a round is written
+    as hidden sub-moves, and a correlated law needs a later draw to depend on an earlier one,
+    while a joint policy reads information states only. The options: (a) the record: after
+    choosing, each player's information state records its own action for the rest of the
+    round; nobody else's information contains it, the player's own choice never reads it, and
+    only the joint law reads it, for the later draws; (b) a group mover that draws the joint
+    action of the round in one move, with either the members no longer players, their power
+    then an input, or a new kind of mover in the core. Recommended: (a). The user: "a."
+    - Recorded: (a). This is what the library has since step 7 of the batch
+      (`SyncState.info`, `Trial/Power/Sync.lean`); it was a choice of the specification
+      (Section 11.1, item 16) and is now a ruling.
+    - The cost, as put to the user: an information state then holds an entry that is
+      bookkeeping and not knowledge; and it is what made the product of models fail on the
+      first domain as a predicate, which ruling 39 repairs.
+    - Status, as put to the user: for the example "both go or both stay" the library proves
+      that the game written with records gives back the joint law; the general statement is
+      checked by computation on random laws and stands in the library without proof.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries

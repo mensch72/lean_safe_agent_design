@@ -1069,7 +1069,7 @@ correlation at one point.
   sub-moves are written has no meaning; the properties of Section 6.3 are stated so that they
   do not depend on it. That the own sub-move stands in the information state, and not in a
   separate datum, is a choice of this note and not content of a ruling (Section 11.1,
-  item 16).
+  item 16). (Confirmed by the user on 10 December 2026: ruling 43.)
 
 ```lean
 def info' : SyncMover n → SyncState St Ar Ah → St × Option Ah
@@ -3755,7 +3755,11 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
   replacement at a step (Section 7.2) is compiled as a definition, and its defining equation is
   proved in scratch (`linValueRepl_eq`, Section 7.2).
 - *What depends on the user's answers* (Section 11.3): the first question decides one clause of
-  the laws of the record. The order does not depend on the answers.
+  the laws of the record. The order does not depend on the answers. (This sentence is of
+  Version 2.1, whose first question, on the players other than h, ruling 26 answered. Of the
+  three questions of Version 2.3 the batch implements only the third, the record of one's own
+  action, as recommended; rulings 41 to 43 have since answered the first and the third and
+  deferred the second.)
 - After step 9, part (e) of task 2.1, the 35 axioms, can be specified on the new types.
 
 ### 10.5 What the batch does not contain
@@ -3858,6 +3862,7 @@ Items 16 to 20 were new in Version 2.1. Item 17 is no longer a decision of the n
     - Recommended: the record, since the core does not change and the joint policy reads the
       tuple of information states, as ruling 12 says; the alternative if the user finds the
       widened information state unacceptable.
+    - **Decided by the user: the record** (ruling 43, 10 December 2026).
 17. **Numbers at blind spots: which candidates to carry.** Ruling 30 makes the form a part of
     each candidate metric, so this is no longer a decision of the note, as it was in
     Version 2.1. Recommended: carry the replacement candidate (a pair (c*, K*) for a step,
@@ -4045,6 +4050,7 @@ Three questions, in plain words.
    before the record exists (Section 11.1, item 16). This is how a correlated simultaneous choice
    is written step by step. The alternative is one joint draw for the whole round by a group
    mover. Recommended: the record.
+   **Answered (ruling 43, 10 December 2026): the record.**
 
 Answered since Version 1: real time and the rate (ruling 20), the aim (ruling 19), utility goals
 (ruling 21), behaviour inside a coarse model (ruling 18), other robots (ruling 17), axiom (C1) and
