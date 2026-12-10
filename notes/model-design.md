@@ -16,7 +16,7 @@ Section 15, have not been. An introduction for readers new to the project, to
 be read first, is `model-design-summary.md`; it has no page limit (ruling 31 (b), superseded on
 6 December 2026 as to length and audience), and it states the principles of ruling 32, which
 came after this version. The batch that applies the specification is described in Section 10;
-it was started on 9 December 2026 (ruling 37), and its steps 2 and 3 are in the library.
+it was started on 9 December 2026 (ruling 37), and its steps 2, 3 and 4 are in the library.
 
 **Revised for ruling 38 (10 December 2026): there are no time units.** Time is one real
 variable on a single scale for the whole project, and a duration is a non-negative real number.
@@ -31,9 +31,11 @@ take "one time unit". The user had not asked for any of this (the ruling says ho
   factors: both are given the same rate and the same function.
 - *What stays*: the duration belongs to the whole move; the discount factor of a move with the
   duration D at the rate ω is E e^(−ωD); the machinery takes a factor per move as an argument.
-- *The library follows* (`SafeAgents/Core/Wait.lean`, the toy example and the first domain).
-- *Marks.* A statement that was proved for the form with units and is restated here carries
-  **[restated for ruling 38]** until its proof is redone.
+- *The library follows*: `SafeAgents/Core/Wait.lean`, the toy example and the first domain.
+  The statements of Sections 2.3, 2.4 and 2.7 to 2.9 are proved in
+  `Trial/Models/Discount.lean` (step 4 of the batch).
+- *Marks.* The records of Sections 4.2, 8.1 and 8.2 are restated and not compiled in the new
+  form yet; each carries a note that says so.
 - *The record of the earlier checks*, Sections 12 to 15, speaks of the time unit, of `units`,
   of `FactorFits` and of tied factors as they stood in those versions.
 
@@ -67,7 +69,9 @@ How to read it.
     reached through a coercion; in the batch there is one form and no coercion.
 - Marks. **[compiled]**: the snippet type-checks. **[proved in scratch]**: the statement is
   proved there without `sorry`. **[checked]**: verified by a second route, which is named.
-  **[proved on paper]**: a proof is written out in this note, step by step. **[one route]**:
+  **[proved in the library]**: the statement is proved in the named file of the repository,
+  which passes the commit gate. **[proved on paper]**: a proof is written out in this note,
+  step by step. **[one route]**:
   derived by hand once and not checked otherwise. A design statement without a mark is a
   proposal.
 - "Today" is the state of `plan.md`, `DECISIONS.md` and the Lean files at commit `5584934`
@@ -308,10 +312,10 @@ scalars, are there too and map the durations with the other numbers).
   any real d ≥ 0. Versions up to 2.3 had a whole number n of a model's time unit in the place
   of d (ruling 38 says how that came in). An example that computes over the rational numbers
   has rational durations.
-- `seq` and `mix` of well-formed laws are well-formed, and `none` is well-formed, in an ordered
-  semiring (`IsOrderedRing K`). **[proved in scratch]** by the Lean review, for the family of
-  Version 2.3; the proofs do not look inside the pieces. `fixed d` is well-formed exactly if
-  0 ≤ d (by definition).
+- `seq` and `mix` of well-formed laws are well-formed, `none` is well-formed, and `fixed d` is
+  well-formed for 0 ≤ d, in an ordered semiring (`IsOrderedRing K`).
+  **[proved in the library]** (`WaitLaw.WF.seq`, `WaitLaw.WF.mix`, `WaitLaw.none_wf`,
+  `WaitLaw.fixed_wf`; `Trial/Models/Discount.lean`).
 - A sum of mixtures is a mixture of sums, so the laws built from pieces by sums and mixtures are
   exactly the type above.
 - *How a race is written.* The triggered move has the probability s and the law `fixed c`; a
@@ -356,12 +360,11 @@ theorem cut_mean_nonneg_iff [Field K] [LinearOrder K] [IsStrictOrderedRing K] {�
     0 ≤ (WaitPiece.cut Λ d s).mean ↔ Λ * d * s ≤ 1 - s
 ```
 
-**[revised for ruling 38; not compiled yet]** The form of Version 2.3, with a time unit u and a
-whole number n where d stands now, was **[proved in scratch]**; it is this statement at d = n u.
-So the mean of a cut clock is a duration only under the condition Λ d s ≤ 1 − s, a link between
-three numbers of the model (the mathematics review, item 10: Λ = d = 1, s = 9/10 gives −8). The
-true value s = e^(−Λd) satisfies it (`exact_fit_mean_nonneg`, **[proved in scratch]** over the
-real numbers, in the earlier form). In a generic field it is a named property of the model.
+**[proved in the library]** (`Trial/Models/Discount.lean`). So the mean of a cut clock is a
+duration only under the condition Λ d s ≤ 1 − s, a link between three numbers of the model (the
+mathematics review, item 10: Λ = d = 1, s = 9/10 gives −8; an example in the file). The true
+value s = e^(−Λd) satisfies it (`exact_fit_mean_nonneg`, **[proved in the library]** over the
+real numbers). In a generic field it is a named property of the model.
 
 ### 2.5 The law is attached to the whole move
 
@@ -539,22 +542,26 @@ def WaitLaw.length [Field K] (ω : K) (χ : K → K) (l : WaitLaw K) : K :=
   (1 - l.discount ω χ) / ω
 ```
 
-**[compiled]** in the library, except `length` (`SafeAgents/Core/Wait.lean`). `weightOf w` is
-multiplicative: it gives a sequence the product and a mixture the average of the weights, and
-`none` the weight 1. `discount ω χ` is the weight function of a metric with the rate ω, where
-χ is the metric's *factor function*: χ d stands for e^(−ωd), the factor of a wait of the
-duration d. (Versions up to 2.3 had one number γ here, the factor of a model's time unit, and
-γⁿ where χ d stands now.)
+**[compiled]** in the library: the first three in `SafeAgents/Core/Wait.lean`, `length` in
+`Trial/Models/Discount.lean`. `weightOf w` is multiplicative: it gives a sequence the product and a
+mixture the average of the weights, and `none` the weight 1. `discount ω χ` is the weight function
+of a metric with the rate ω, where χ is the metric's *factor function*: χ d stands for e^(−ωd), the
+factor of a wait of the duration d. (Versions up to 2.3 had one number γ here, the factor of a
+model's time unit, and γⁿ where χ d stands now.)
 
-- At ω = 0 with χ constant 1 every well-formed law has the weight 1.
-- Weights are not negative for ω ≥ 0 and 0 ≤ χ ≤ 1; `fixed` and `clock` have weights of at
-  most 1.
+- At ω = 0 with χ constant 1 every well-formed law has the weight 1
+  (`WaitLaw.discount_zero_one`).
+- Weights are not negative for ω ≥ 0 and a factor function with 0 ≤ χ d ≤ 1 for all d ≥ 0
+  (`WaitLaw.discount_nonneg`). A clock has a weight of at most 1, and so has a fixed duration
+  whose factor is at most 1.
 - `length` is the discounted length of the wait; along a sequence the lengths add up with the
-  earlier weights as factors. It is meant for ω ≠ 0: at ω = 0 the Lean term is 0, by the
-  division by 0, and not the mean duration.
+  earlier weights as factors (`WaitLaw.length_seq`). It is meant for ω ≠ 0: at ω = 0 the Lean
+  term is 0, by the division by 0, and not the mean duration.
+- The weight commutes with a change of scalars, for two factor functions that correspond
+  under it (`WaitLaw.discount_mapK`).
 
-**[restated for ruling 38]** The three items were **[proved in scratch]** by the Lean review in
-the form of Version 2.3, with γⁿ in the place of χ d.
+**[proved in the library]** (the multiplicativity of `weightOf` and the four items;
+`Trial/Models/Discount.lean`).
 
 **One rate for each place of discounting, for all models of a modeller (ruling 20).** Over the
 real numbers the factor function is defined by the rate:
@@ -566,12 +573,12 @@ theorem expFactor_zero (ω : ℝ) : expFactor ω 0 = 1
 theorem expFactor_add (ω a b : ℝ) : expFactor ω (a + b) = expFactor ω a * expFactor ω b
 ```
 
-**[restated for ruling 38; not compiled yet]** The function `expFactor ω` does not mention a
-model. So a metric is not free to discount differently in two models of one modeller, and
-there is nothing to state for it: both models are given the same rate and the same function.
-(With a time unit for each model, Versions up to 2.3 needed a statement here: the tie of the
-two models' factors, `FactorsTied`. It is withdrawn with the units.) The exact survival
-probability of a clock of rate Λ cut off before d is the same function, `expFactor Λ d`.
+**[proved in the library]** The function `expFactor ω` does not mention a model. So a metric is not
+free to discount differently in two models of one modeller, and there is nothing to state for it:
+both models are given the same rate and the same function. (With a time unit for each model,
+Versions up to 2.3 needed a statement here: the tie of the two models' factors, `FactorsTied`. It is
+withdrawn with the units.) The exact survival probability of a clock of rate Λ cut off before d is
+the same function, `expFactor Λ d`.
 
 In a generic field, which has no exponential, χ is a function supplied with the rate, and that
 it stands for d ↦ e^(−ωd) is a hypothesis (`Discount.Fits`, Section 8.1, over the real
@@ -615,7 +622,8 @@ the robot one and every human the other (`DiscountRule.paper`).
   Section 2.1).
 
 **The weight of a cut clock.** Write g for χ d. The weight is at most 1 exactly if
-Λ s (1 − g) ≤ ω (1 − s), for ω ≥ 0 (with Λ = 1, s = 9/10, ω = 1/10, g = 1/2 the weight is 5).
+Λ s (1 − g) ≤ ω (1 − s), for ω ≥ 0 (`WaitPiece.discount_cut_le_one_iff`; with Λ = 1,
+s = 9/10, ω = 1/10, g = 1/2 the weight is 5).
 So `UnitWeight` for a standard weight is a link between the numbers of the model and those of
 the metric.
 
@@ -646,9 +654,8 @@ theorem cut_discount_le_one_of_fit {ω Λ d s t : K} {χ : K → K} {p q : ℕ} 
    total discounted mass is (Λ + ω s g)/(Λ + ω) ≤ 1 even where the cut clock has a weight
    above 1 (**[checked]**, the mathematics review).
 
-**[restated for ruling 38]** The criterion and items 1 to 3 were **[proved in scratch]** in the
-form of Version 2.3 (γⁿ for g, and n u for d). They are restated here and their proofs are to be
-redone on the library's definitions.
+**[proved in the library]**: the criterion, the example with the weight 5, and items 1 to 3
+(`Trial/Models/Discount.lean`).
 
 No measure of the quality of a fit is specified.
 
@@ -661,12 +668,13 @@ function" (Version 1) separates them too. The equivalence proposed is that of th
 weights, over the real numbers:
 
 ```lean
-def _root_.Spec.WaitLaw.SameDiscount (l₁ l₂ : WaitLaw ℝ) : Prop :=
+def WaitLaw.SameDiscount (l₁ l₂ : WaitLaw ℝ) : Prop :=
   ∀ ω : ℝ, 0 ≤ ω → l₁.discount ω (expFactor ω) = l₂.discount ω (expFactor ω)
 ```
 
-**[restated for ruling 38; not compiled yet]** In words: the two waits have the same discount
-factor at every rate. Two laws over another field are compared after the change of scalars
+**[compiled]** in the library (`Trial/Models/Discount.lean`; it is reflexive, symmetric and
+transitive, `WaitLaw.SameDiscount.refl`, `.symm`, `.trans`). In words: the two waits have the same
+discount factor at every rate. Two laws over another field are compared after the change of scalars
 (`WaitLaw.mapK`) along its embedding into the real numbers.
 
 - *What it means.* For a law whose cut clocks state the exact survival probabilities,
@@ -683,14 +691,13 @@ theorem fixed_seq_discount [Field K] (ω : K) {χ : K → K} {a b : K}
     ((WaitLaw.fixed a).seq (WaitLaw.fixed b)).discount ω χ = (WaitLaw.fixed (a + b)).discount ω χ
 
 theorem clock_split [Field K] (ω : K) (χ : K → K) {Λ d s : K} (hs : s ≠ 1) :
-    (⟨[([.cut Λ d s], 1 - s), ([.fixed d, .clock Λ], s)]⟩ : WaitLaw K).discount ω χ
-      = (FinDist.pure [WaitPiece.clock Λ] : WaitLaw K).discount ω χ
+    WaitLaw.discount ω χ ⟨[([.cut Λ d s], 1 - s), ([.fixed d, .clock Λ], s)]⟩
+      = WaitLaw.discount ω χ (FinDist.pure [WaitPiece.clock Λ])
 ```
 
-  **[restated for ruling 38; not compiled yet]** The first needs the equation
-  χ (a + b) = χ a · χ b for the two durations (Section 2.7), which `expFactor ω` satisfies; the
-  second holds for every χ. In the form of Version 2.3 both were **[proved in scratch]**
-  (`units_seq_sameDiscount`, `clock_split`).
+  **[proved in the library]** The first needs the equation χ (a + b) = χ a · χ b for the two
+  durations (Section 2.7), which `expFactor ω` satisfies; the second holds for every χ. Over
+  the real numbers they give `fixed_seq_sameDiscount` and `clock_split_sameDiscount`.
 - `InstantSubmoves` and the clauses of the first domain keep literal equality
   (`= WaitLaw.none`, `= WaitLaw.fixed 1`), which the images of the interpretation satisfy by
   definition.
@@ -709,10 +716,11 @@ functions. The change does not act so on the discounted length of a step (last i
 - *Piece by piece*: the probability that the hazard does not strike during a piece, times the
   weight at (ω, χ) of the piece's law given survival, is the weight of the piece at
   (ω + λ, χθ). Given survival, a fixed duration d stays d, a clock of rate Λ becomes one of
-  rate Λ + λ, and a cut clock (Λ, d, s) becomes (Λ + λ, d, s · θ d). **[proved in scratch]** in
-  the form of Version 2.3, with θⁿ for θ d (`hazard_piece`, in every field, for pieces with
-  Λ + λ ≠ 0 and 1 − s θⁿ ≠ 0. Without these a division by 0 gives another value: for a clock
-  of rate 1 with λ = −1 and ω = 1 the left side is 0 and the right side 1.)
+  rate Λ + λ, and a cut clock (Λ, d, s) becomes (Λ + λ, d, s · θ d).
+  **[proved in the library]** (`hazard_piece`, in every field, for pieces with Λ + λ ≠ 0 and
+  1 − s · θ d ≠ 0. Without these a division by 0 gives another value: for a clock of rate 1
+  with λ = −1 and ω = 1 the left side is 0 and the right side 1.) Over the real numbers the
+  product of the factor functions of ω and λ is that of ω + λ (`expFactor_mul`).
 - *Law by law*: the same identity for sequences and for mixtures, whose weights are reweighted
   by the survival. **[checked]** by the mathematics review of Version 2 (8000 random laws, exact).
 - *Move by move*: multiply the probability of every move by its survival probability, replace its
@@ -3554,6 +3562,10 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
     `Staged.linear_withChoice_step_mapK` without weights (`Staged.linear` has none).
   - `gacMinOver` and `gacMaxOver` apply the weight inside the minimum or maximum, as Section 2.6
     says; the values are today's only for weights that are not negative on forms with `DrawOnly`.
+  - Step 4 is in the library in the form of ruling 38 (`Trial/Models/Discount.lean`). The names
+    that this note does not print are listed in the head of that file. `clock_split` is
+    stated with `WaitLaw.discount` applied to the listed mixture, because a mixture written as
+    a list has no dot notation for a law's functions.
 - *How far this is tested.* The Lean review ported `Core/Fin.lean` and `Metrics/Goals.lean`
   through steps 2 and 3 in the shape of Version 1 (a law for each draw, a weight function on
   laws), with every proof kept. Version 2 attaches the law to the move and passes a weight per
