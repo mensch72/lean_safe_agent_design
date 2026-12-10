@@ -152,8 +152,8 @@ to which Version 3 adds questions 11 to 13.
   carefully so that we don't lock in things we might later regret" (ruling 37 of
   `notes/what-belongs-where.md`), before the questions of Section 11.3 of the specification were
   answered; what they leave open stays open in the code. The rulings 1 to 38 of that note are
-  applied to this plan and to the registers in one commit (rule 40); `DECISIONS.md`, Section 5,
-  records rulings 12 to 38 (Section 9.3). In short:
+  applied to this plan and to the registers in one commit (rule 40), rulings 39 and 40 in a second
+  one; `DECISIONS.md`, Section 5, records rulings 12 to 40 (Section 9.3). In short:
   - a world model holds no number of a metric. A game form stores, for every move, a law of its
     waiting time; the type parameter `Rate` and the fields `disc` and `occ` go. Time is measured on
     one scale in the whole project: no model has a time unit, and a duration is any number that is
@@ -196,10 +196,13 @@ to which Version 3 adds questions 11 to 13.
   field `hold`) are those of the library after the batch. The types of the batch above the core (the
   world model, goal families and goal sets, the modeller's record, the inputs at blind spots, the
   metric's weights) are trial files in `Trial/Models/` and `Trial/Power/`; what of them moves into
-  the library is settled with task 2.18. Two points that the batch met wait for the user: the first
-  domain as a predicate is not closed under the product of models as defined (decision 16; question
-  15 of Section 10), and `GoalSpec`, `GoalPolicy`, `AimPolicy` and the `capability` built on them,
-  which nothing uses any more, are still in the main library (L6).
+  the library is settled with task 2.18. Two points that the batch met were decided by the user on
+  10 December 2026. The first domain as a predicate is not closed under the product of models as
+  the trial defines it; the product is therefore formed along a matching of the movers, the robot
+  with the robot and the humans in their listed order (ruling 39; decision 16; question 15 of
+  Section 10), which the specification and the trial do not have yet. And `GoalSpec`, `GoalPolicy`,
+  `AimPolicy` and the `capability` built on them, which nothing uses any more, stay in the main
+  library until task 2.18 (ruling 40; L6).
 
 ---
 
@@ -1022,8 +1025,10 @@ holds the full map of terms, symbols and Lean names.
   and counts alike. The models carry durations, as every world model does (rulings 1 and 20): the
   move that ends a round has the duration 1, and the moves before it take no time (ruling 38;
   `notes/model-design.md`, Section 2.11). Found in step 8 of the batch: the product of two models of
-  the first domain, as defined, need not satisfy the predicate that describes the domain; how this
-  is repaired is open (decision 16; `notes/model-design.md`, Section 11.1, item 21). The set on
+  the first domain, as defined, need not satisfy the predicate that describes the domain. The user's
+  repair (ruling 39, 10 December 2026): the product is formed along a matching of the movers, the
+  robot with the robot and the humans in their listed order (decision 16; `notes/model-design.md`,
+  Section 11.1, item 21). The set on
   which a function is defined is not called its domain in this plan.
 - **Strand library** (decision 17). The library of one strand, with its parts `Axioms` and
   `Metrics`: `Power`, `Steerability` and `CIRL` now, and one for the strand of a later stage when
@@ -3028,8 +3033,8 @@ that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1
     the duration 1, and the moves before it the law `none` (Section 5.6; `notes/model-design.md`,
     Sections 2.11 and 8.2).
 
-    Open (found in step 8 of the batch; `notes/model-design.md`, Section 11.1, item 21; question 15
-    of Section 10): the first domain as a predicate is not closed under the product of two models as
+    Found in step 8 of the batch (`notes/model-design.md`, Section 11.1, item 21; question 15 of
+    Section 10): the first domain as a predicate is not closed under the product of two models as
     defined. The product of two signatures has pairs of movers. A pair that mixes the roles, such as
     a human of one component with the robot of the other, is a player of the product that never
     moves, and its information changes at a sub-move that it does not own as soon as a human's
@@ -3039,8 +3044,11 @@ that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1
     the clause of the robot and the listed humans only; (b) form the product along a matching of the
     movers, the robot with the robot and the humans in their listed order; (c) leave both and state
     the axioms about products on the first domain as a type, where the product is not affected.
-    Recommended: (b). Working default: (c), which the trial has, with a hypothesis on `IsSync.prod`
-    that excludes recorded sub-moves.
+    Recommended: (b). Decided (the user, 10 December 2026; ruling 39): (b). The product has the
+    movers of the first component, and no player of it is a pair that mixes the roles. That the
+    clause then holds for the product is to be proved in the trial. Until the specification
+    (`notes/model-design.md`, Sections 8.3 and 8.4) and `Trial/Power/Operations.lean` are changed,
+    the trial has (c), with a hypothesis on `IsSync.prod` that excludes recorded sub-moves.
 17. **Libraries** (decided, the user, 3 December 2026: the strand libraries and their two parts; the
     library `Models`, which the user proposed; and the answers to questions 11 and 12 of Section
     10). The framework has three layers. (1) The core, `Core/` (Sections 5.1 to 5.4; Section 4.7):
@@ -3265,10 +3273,10 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   field of the modeller's record, and no argument of a metric. `GoalPolicy` and `AimPolicy` go, and
   `seqKernel` and `seqCap` take legs (`notes/model-design.md`, Sections 5.1 to 5.3 and 5.7). The
   goal-averaging measure of the result of task 2.1 (a) goes without a successor (ruling 3).
-  Open (met in step 8 of the batch): nothing uses `GoalSpec`, `GoalPolicy`, `AimPolicy` and the
-  `capability` built on the last any more, but they are still in `Metrics/Goals.lean`, and the note
-  of Checkpoint 1 cites `capability_mapK`. Working default: they stay until the move of task 2.18,
-  which splits that file; removing them earlier is for the user to say.
+  Amendment (ruling 40, 10 December 2026; met in step 8 of the batch): nothing uses `GoalSpec`,
+  `GoalPolicy`, `AimPolicy` and the `capability` built on the last any more, but they are still in
+  `Metrics/Goals.lean`, and the note of Checkpoint 1 cites `capability_mapK`. They stay until the
+  move of task 2.18, which splits that file (the user: "2 keep"). Nothing new is built on them.
   Open (`notes/model-design.md`, Section 11.1, items 5, 7 and 13): how the record serves goals of
   every kind, how the boundary values of a sequence goal are represented, and the carrier of a goal
   family. Working defaults: a record generic in the type of its goal families; a function of the
@@ -4112,8 +4120,11 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   (`IsSync.addGoal`). The synchronous product of two records is defined (`HumanModel.prod`, with
   `WorldModel.syncProd`). Found there: the product of two members of the first domain as a
   predicate, as defined, need not be a member (`SyncExample.syncProd_not_hidden`); the statement
-  `IsSync.prod` carries a hypothesis that excludes the case and is not proved, and how the product
-  is repaired is the user's choice (decision 16). The product on the first domain as a type is not
+  `IsSync.prod` carries a hypothesis that excludes the case and is not proved. The user has chosen
+  the repair (ruling 39, 10 December 2026; decision 16): the product is formed along a matching of
+  the movers. To do: revise Sections 8.3 and 8.4 of the specification for it (rule 35), then the
+  product of the general layer in `Trial/Power/Operations.lean`, with the proof that it does not
+  lead out of the first domain as a predicate. The product on the first domain as a type is not
   affected (`notes/model-design.md`, Sections 8.3 and 8.4).
   (e) The paper's 35 axioms as predicates on the abstract objects and the domain (task 3.8 (c)); the
   representation results Q1 to Q3 as named hypotheses (rule 8a); and the statements of the first
@@ -4121,9 +4132,9 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   level, and the conflict between (C3) and (I7).
   The axioms are stated first for models without exits (ruling 12). Axiom (C1) is formalised without
   its clause on averaging, and every other axiom as printed (ruling 22). Part (e) is specified on
-  the types of the batch, which is complete (`notes/model-design.md`, Section 10.4). Until the user
-  has chosen how the product is repaired on the predicate (decision 16), the axioms about products
-  are stated on the first domain as a type.
+  the types of the batch, which is complete (`notes/model-design.md`, Section 10.4). Until the
+  product along a matching of the movers (ruling 39; decision 16) is in the trial, the axioms about
+  products are stated on the first domain as a type.
   (f) The tests of the core's shape that Section 6.2 assigns to this task: holding times under L4,
   the recursion for ρ = 1 under L5, path-dependent cells under L6, policies under full observation
   and joint goal-conditioned policies under L11, the joint recursion of decision 13 under L12. They
@@ -5461,7 +5472,7 @@ Ask each question when the stage in brackets begins, together with your proposal
     37), and what they leave open stays open in the code.
 15. (Stage 2, task 2.1 (d) and (e)) How the product of two models is repaired on the first domain as
     a predicate (decision 16, with the alternatives). Recommended: form the product along a matching
-    of the movers. Unanswered.
+    of the movers. Answered (the user, 10 December 2026; ruling 39): along a matching of the movers.
 
 **Questions found in Stage 0.** The inspection of the sources raised 83 further questions. They are
 not repeated here: `notes/questions.md` holds them, each with its options, a recommended default

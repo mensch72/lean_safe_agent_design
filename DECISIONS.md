@@ -6,7 +6,7 @@ choices fixed in Stage 0 (task 0.5): for each, the decision, the evidence, the a
 rejected, the cost and risk, and the observation that would refute it, with the trial that tests it.
 The plan is authoritative; where the two differ, correct this file. The design decisions (plan
 Section 6.1, decisions 1 to 17; 16 and 17 were added with plan Version 3) are recorded in the plan
-only. Section 5 records the user's rulings 12 to 38 (4 to 10 December 2026), as plan Section 9.3
+only. Section 5 records the user's rulings 12 to 40 (4 to 10 December 2026), as plan Section 9.3
 asks. A choice that the rulings change carries a paragraph "Amendment", as in the plan; the Lean
 files were changed in steps 2 to 9 of the batch that applies `notes/model-design.md` (its Section
 10.4), on 9 and 10 December 2026.
@@ -258,10 +258,11 @@ risk on joint policies for goal profiles (C21) and the second test of "Refuted i
 for a profile of goals is no datum (ruling 22), and the believed behaviours are joint without a
 chance move (rulings 4 and 12).
 
-Open (met in step 8 of the batch): nothing uses `GoalSpec`, `GoalPolicy`, `AimPolicy` and the
-`capability` built on the last any more, but they are still in `SafeAgents/Metrics/Goals.lean`, and
-the note of Checkpoint 1 cites `capability_mapK`. Working default: they stay until the move of task
-2.18, which splits that file; removing them earlier is for the user to say.
+Amendment (ruling 40, 10 December 2026; met in step 8 of the batch): nothing uses `GoalSpec`,
+`GoalPolicy`, `AimPolicy` and the `capability` built on the last any more, but they are still in
+`SafeAgents/Metrics/Goals.lean`, and the note of Checkpoint 1 cites `capability_mapK`. They stay
+until the move of task 2.18, which splits that file (the user: "2 keep"). Nothing new is built on
+them.
 
 Open (`notes/model-design.md`, Section 11.1, items 5, 7 and 13): how the record serves goals of
 every kind, how the boundary values of a sequence goal are represented, and the carrier of a goal
@@ -663,7 +664,7 @@ behaviour for an aim label, a field of the modeller's record (ruling 19), and th
 hypothesis becomes the named Assumption T, "one target at a time" (`notes/model-design.md`, Section
 5.3).
 
-## 5. The user's rulings 12 to 38 (4 to 10 December 2026)
+## 5. The user's rulings 12 to 40 (4 to 10 December 2026)
 
 Plan Section 9.3 asks that a change of a frozen decision be recorded in this register. The rulings
 below are those of `notes/what-belongs-where.md`, Section 1, which holds their full text with the
@@ -1123,3 +1124,37 @@ domain has the law `fixed 1` (`Trial/Power/Sync.lean`).
 
 Applied in the plan: Sections 4.2 and 4.7 (the glossary), 5.1, 5.3 and 5.6; decisions 11 and 16; L4;
 tasks 2.1 and 3.8; Appendix A.
+
+### Ruling 39. The product of two models is formed along a matching of the movers
+
+Ruled on 10 December 2026. The batch found that the first domain as a predicate is not closed under
+the product of two models as the trial defines it (`notes/model-design.md`, Section 11.1, item 21;
+plan decision 16): the product of two signatures has pairs of movers, and a pair that mixes the
+roles, such as a human of one component with the robot of the other, breaks the clause by which
+nobody but the owner of a sub-move learns from it. Three repairs were put to the user: (a) ask the
+clause of the robot and the listed humans only; (b) form the product along a matching of the movers;
+(c) leave both, and state the axioms about products on the first domain as a type. Recommended: (b).
+The user: "1b." The product of two models has the movers of the first component; the robot is
+matched with the robot, and the humans with the humans in their listed order, as axiom (I7) pairs
+them. No player of the product is a pair that mixes the roles.
+
+Not shown yet: that the clause holds for the product along a matching (the specification marks it
+as shown by one route only, for a matching that is injective). It is to be proved in the trial;
+until then `IsSync.prod` keeps the hypothesis `EventGameForm.NoOwnRecord`. Not affected: the product
+on the first domain as a type (`SyncModel.prod`).
+
+To do: the specification's Sections 8.3 and 8.4 are revised first (plan rule 35), then the product
+of the general layer in `Trial/Power/Operations.lean` (`GameSig.prod` and what is built on it).
+
+Applied in the plan: Section 1.6 (the entry of the batch); Section 4.7 (the glossary, "Domain");
+decision 16; task 2.1 (d) and (e); question 15 of Section 10.
+
+### Ruling 40. The goal types of the first core stay in the main library for now
+
+Ruled on 10 December 2026. Since step 8 of the batch nothing outside `SafeAgents/Metrics/Goals.lean`
+uses `GoalSpec`, `GoalPolicy`, `AimPolicy` and the `capability` built on the last (with
+`capability_mapK`). Asked whether they leave the main library now or stay until the trial layer is
+moved into it (plan task 2.18), with "stay" as the working default, the user answered: "2 keep."
+They stay until task 2.18, which splits that file. Nothing new is built on them.
+
+Applied in the plan: Section 1.6 (the entry of the batch); L6.

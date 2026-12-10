@@ -18,15 +18,16 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 38 of Section 1 (4 to 10 December 2026) hold
+reviews it before anything is applied. Rulings 12 to 40 of Section 1 (4 to 10 December 2026) hold
 the user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
 live, how a robot models other robots, what behaviour a coarse world model contains, the
 laws of motion of continuous models, where aspiration-based rules stand, the orders of
-aggregation, the start of the implementation, and that there are no time units. The
-three independent checks of the specification have reported (mathematics, conformance, Lean); it
-is not sound yet and is being revised (Version 2) before anything is applied.
+aggregation, the start of the implementation, that there are no time units, how the product of two
+models is formed, and that the goal types of the first core stay in the library for now. The three
+independent checks of the specification have reported (mathematics, conformance, Lean); it is not
+sound yet and is being revised (Version 2) before anything is applied.
 
 ## 1. Why this review
 
@@ -640,6 +641,36 @@ Added after the review:
       from the end; a natural number, because it bounds the number of moves that can still
       follow. What is required is only that no play is infinite. Definition 4.7 of the
       introduction now says so.
+39. **The product of two models is formed along a matching of the movers** (10 December 2026).
+    The batch found that the first domain as a predicate is not closed under the product of two
+    models as the library defines it (`model-design.md`, Section 11.1, item 21): the product of
+    two signatures has pairs of movers, and a pair that mixes the roles, such as a human of one
+    component with the robot of the other, breaks the clause that nobody but the owner of a
+    sub-move learns from it. The main session put three repairs to the user: (a) ask the clause
+    of the robot and the listed humans only; (b) form the product along a matching of the
+    movers; (c) leave both, and state the axioms about products on the first domain as a type.
+    It recommended (b). The user: "1b."
+    - Recorded: the product of two models has the movers of the first component; the robot is
+      matched with the robot, and the humans with the humans in their listed order, as axiom
+      (I7) pairs them. No player of the product is a pair that mixes the roles.
+    - What follows: `GameSig.prod` and what is built on it change (the product of event game
+      forms, of joint policies, of records and of world models, and the statement
+      `IsSync.prod`). The specification is revised first (its Sections 8.3 and 8.4; plan rule
+      35), then `Trial/Power/Operations.lean`.
+    - Not shown yet: that the clause holds for the product along a matching. The specification
+      marks it **[one route]**, for a matching that is injective. It is to be proved in the
+      library; until then `IsSync.prod` keeps its hypothesis `NoOwnRecord`.
+    - Not affected: the product on the first domain as a type (`SyncModel.prod`), where the
+      humans of both components have the same indices already.
+40. **`GoalSpec`, `GoalPolicy`, `AimPolicy` and the core's `capability` stay in the main library
+    for now** (10 December 2026). Since step 8 of the batch nothing outside their own file
+    (`SafeAgents/Metrics/Goals.lean`) uses them: a goal family and a goal set replace
+    `GoalSpec`, the believed behaviour is a field of the modeller's record, and the capability
+    of a goal is read from the record. The main session asked whether they leave the main
+    library now, or stay until the trial layer is moved into it (plan task 2.18), and gave
+    "stay" as the working default. The user: "2 keep."
+    - Recorded: they stay where they are until task 2.18, which splits that file. Nothing new
+      is built on them.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries

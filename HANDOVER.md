@@ -3,8 +3,10 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-Last update: 3 December 2026: Stage 2 has begun (plan Version 3, approved by the user); task 2.14
-and parts (a) to (d) of task 2.1 are done, part (e) of task 2.1 is next.
+Last update: 10 December 2026: Stage 2 (plan Version 3, approved by the user); task 2.14 and parts
+(a) to (d) of task 2.1 are done; the batch that applies the model design is complete; rulings 39 and
+40 are recorded; part (e) of task 2.1 is next, and a private draft of it is being written. The last
+entry of this file says what is running and what waits.
 
 ## 1. What this project is
 
@@ -548,9 +550,27 @@ choices that compiling forced, for the user.
   what should have priority"): the reviews of Sections 2.13, 6.7 and 7.5, the newcomer test, the
   catalogue of candidate axioms, the second toy example, the draft of part (e), the scratch Lean
   tests. Their briefs are kept in the private repository, `drafts/briefs-2026-12-09/`; almost
-  nothing had been written when the limit came. Start none of them without the user.
+  nothing had been written when the limit came. Start none of them without the user. (The user
+  restarted the drafting of axioms later that day; see the last entry.)
 - A rule that was broken and must not be again: never introduce anything that contradicts what
   the user said (here: continuous time), and never let a device that restricts a decision of the
   user ride along inside another question; put it to the user as its own question. The user
   also plans to give large tasks early in the week, since the weekly allowance cannot be spent
   in one session (the session limit comes first): spawn many agents only when asked.
+- After the batch (10 December 2026). The user: "1b. 2 keep. continue drafting axioms in
+  background. then ask me the other open questions one by one with explanations".
+  - Ruling 39 ("1b"): the product of two models is formed along a matching of the movers, the
+    robot with the robot and the humans in their listed order. Recorded in
+    `notes/what-belongs-where.md`, `DECISIONS.md` and the plan (decision 16). Not done: the
+    revision of Sections 8.3 and 8.4 of the specification (first, plan rule 35), then the product
+    of the general layer in `Trial/Power/Operations.lean`, with the proof that the product stays
+    in the first domain as a predicate; `IsSync.prod` still has the hypothesis `NoOwnRecord`.
+  - Ruling 40 ("2 keep"): `GoalSpec`, `GoalPolicy`, `AimPolicy` and the core's `capability` stay
+    in the main library until task 2.18. Nothing to do.
+  - Axioms: one background agent writes a private draft of part (e) of task 2.1, the paper's 35
+    axioms as predicates on the types of the batch, with the specification of each (private
+    repository, `drafts/part-e/`; its brief is in `drafts/briefs-2026-12-10/`). Nothing of it is
+    adopted before the user has reviewed it (plan rule 35). The catalogue of candidate axioms is
+    to follow after it, one agent at a time.
+  - Questions: the three questions of Section 11.3 of the specification are put to the user one
+    at a time, each with an explanation; each answer becomes a ruling.

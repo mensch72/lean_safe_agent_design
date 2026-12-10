@@ -3030,8 +3030,10 @@ counts. It is in the library with the clauses of the table (`Trial/Power/Sync.le
   changes with the sub-move of that human. **[proved in the library]** for the product of the
   example of `Trial/Power/Sync.lean` with itself (`SyncExample.syncProd_not_hidden`, in
   `Trial/Power/Operations.lean`). This is the second clause that fails on the pairs of a
-  product; the first is the clause of Version 1 above. What to change is open (Section 11.1,
-  item 21). The product of two models of the first domain as a type is not affected: there
+  product; the first is the clause of Version 1 above. What to change was put to the user, who
+  decided for the product along a matching of the movers (ruling 39, 10 December 2026; Section
+  11.1, item 21). This section and Section 8.4 do not have that product yet. The product of two
+  models of the first domain as a type is not affected: there
   the humans of both components have the same indices.
 
 ### 8.4 The operations
@@ -3671,7 +3673,8 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
       that they go, and the table above lets `GoalSpec` go with its last user. Nothing outside
       that file uses them any more. They are not removed here, because Checkpoint 1 cites
       `capability_mapK` and decision records name the other three; removing them is for step
-      1, with the user's confirmation.
+      1, with the user's confirmation. (The user has since ruled that they stay until task 2.18
+      of the plan: ruling 40, 10 December 2026.)
   - Step 8, second half: the operations on the record are in the library
     (`Trial/Power/Operations.lean`; Section 8.4).
     - *Proved there:* `IsSync.addGoal`, which Section 8.5 listed as open; the laws of a record
@@ -3680,7 +3683,8 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
     - *A finding:* the product of two members of the first domain as a predicate need not be a
       member (Section 8.3). `IsSync.prod` therefore has the hypothesis `NoOwnRecord` for both
       components; it is stated without proof. The user decides how to repair this (Section
-      11.1, item 21).
+      11.1, item 21). (Decided on 10 December 2026, ruling 39: the product is formed along a
+      matching of the movers.)
     - *Chosen there, where Section 8.4 is silent:* the new goal of a record has one new aim
       label, also if it is a sequence goal; the pair of two sequence goals is the sequence of
       the pairs of cells, cut to the shorter one, and a pair of goals of different kinds is
@@ -3863,8 +3867,11 @@ Items 16 to 20 were new in Version 2.1. Item 17 is no longer a decision of the n
       the humans of both components have the same indices. `IsSync.prod` then keeps the
       hypothesis that excludes recorded sub-moves.
     - Recommended: (b). The mixed pairs have now made two clauses false (Section 8.3), and
-      they are not players of the game that the product is meant to be. Until the user
-      decides, the library has (c).
+      they are not players of the game that the product is meant to be.
+    - **Decided by the user: (b)** (ruling 39, 10 December 2026). Sections 8.3 and 8.4 are to
+      be revised for it before the code changes (plan rule 35), and that `hidden` holds for
+      the product along a matching is to be proved in the library. Until then the library
+      has (c).
 
 ### 11.2 Readings, and what is not settled
 

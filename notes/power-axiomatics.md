@@ -370,8 +370,10 @@ fails for such a pair once a human's information state records its own sub-move,
 image `toGame` now does so that correlated joint laws can be written move by move. It is proved
 for an example (`SyncExample.syncProd_not_hidden`). `IsSync.prod` therefore carries a hypothesis
 that excludes recorded sub-moves. The product of two models of the first domain as a type is not
-affected. The repairs, with a recommendation, are item 21 of Section 11.1 of the model design;
-the user decides. This matters for step A4: the axioms about products, (I7), (P8), (T8) and
+affected. The repairs, with a recommendation, are item 21 of Section 11.1 of the model design.
+The user has decided (ruling 39, 10 December 2026): the product is formed along a matching of the
+movers, the robot with the robot and the humans in their listed order; the trial does not have
+this product yet. This matters for step A4: the axioms about products, (I7), (P8), (T8) and
 (L5), can be stated on the type as things stand, and on the predicate only after the repair.
 
 **What this means for the steps A1 to A4.** A1 to A3 are in the library on the new types. A4,
