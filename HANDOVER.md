@@ -795,4 +795,12 @@ choices that compiling forced, for the user.
   resume without them: one new agent per part with its brief, told to continue from its
   `PROGRESS-*.md`. When they finish: check their leads (by rerunning the scripts and recomputing
   the smallest examples), spot-check references, and send the parts to the user.
+- **Running (started about 18:55 UTC), a third background agent:** the independent check of
+  catalogue part AG (births and deaths first; then Proposition T, Theorem F, the trade
+  directions, truncation with one value per human, Appendix D). Brief
+  `drafts/briefs-2026-12-10/brief-check-agg.md` (private commit `8ab24ca`); output only in the
+  new folder `drafts/axiom-candidates/check-agg/` (`CHECK-agg.md`, `check_*.py`). To resume: a
+  new agent with that brief, told to continue from `CHECK-agg.md`. After it: apply its
+  corrections to `aggregation.md`, and update ruling 46 in `DECISIONS.md` ("not checked
+  independently") and Section 6.6 of the specification if a cell changes.
 
