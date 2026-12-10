@@ -23,7 +23,8 @@ integral over a goal family; the merge of two goal sets; capability at most volu
   `mass_filter_scale` (to state and prove `GoalSet.trajectory_scale`).  The specification gives
   no names for `GoalSet.listed_hasIntegral` (Section 5.4) and for item 2 of Section 5.5
   (`GoalSet.trajectory_volume_of_mergedAlong`, `GoalSet.trajectory_carrier_of_mergedAlong`).
-* `GoalSet` and `GoalFamily` live beside the core's `GoalSpec` until step 7 of the batch.
+* `GoalSet` and `GoalFamily` live beside the core's `GoalSpec`, which nothing uses since step 8
+  of the batch; its removal from the main library waits for step 1 (Section 10.4).
 -/
 
 namespace SafeAgents

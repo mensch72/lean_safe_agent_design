@@ -3020,6 +3020,17 @@ counts. It is in the library with the clauses of the table (`Trial/Power/Sync.le
 - Version 1 added a clause on what the joint policies read, over histories "from the start
   state", which `IsSync` does not have. It is dropped: the policies read the tuple of
   information states by their type (Section 3.2).
+- *Found in step 8: with the clause `hidden` as it stands, the product of two members need not
+  be a member.* The signature of a product has pairs of movers, also pairs that own no move,
+  such as the pair of a human of one component and the robot of the other. `hidden` speaks of
+  every mover other than the owner of a sub-move, so of these pairs too. Where a human's
+  information state records its own sub-move (Section 3.3), the information of such a pair
+  changes with the sub-move of that human. **[proved in the library]** for the product of the
+  example of `Trial/Power/Sync.lean` with itself (`SyncExample.syncProd_not_hidden`, in
+  `Trial/Power/Operations.lean`). This is the second clause that fails on the pairs of a
+  product; the first is the clause of Version 1 above. What to change is open (Section 11.1,
+  item 21). The product of two models of the first domain as a type is not affected: there
+  the humans of both components have the same indices.
 
 ### 8.4 The operations
 
@@ -3029,13 +3040,32 @@ counts. It is in the library with the clauses of the table (`Trial/Power/Sync.le
 | `addHuman M menu goals' target' cond' joint'` | takes the joint laws of the n + 1 humans | under each of them the law of the actions of the first n humans is the old law (a marginal law, as in `dropHuman`); for the laws conditioned on a goal of the new human the old model has nothing to compare with, so the hypothesis there is "as under the old `joint`" (`OthersAsJoint` of the first domain, Section 8.2) |
 | `delay M s₀ ar ah` | at the new state every joint law is the point mass on the joint action in which each human plays `ah` | none |
 | `prod M₁ M₂` | `cond` and `joint` are products: two independent draws of joint actions, zipped | `prod_stepLaw` for two joint laws needs `IsJoint` for both: the zip cuts lists of unequal length (the mathematics review, item 9: with one human and a list of length 2 the product law gives (1, 1) and the product of the laws (2, 1)) |
-| `HumanModel.addGoal H h m v σ` | the volume v in place of the weight; σ a believed joint policy for the new aim; no `avg'` | as today |
+| `HumanModel.addGoal H h m v σ` | the volume v in place of the weight; σ a believed joint policy for the new aim; no `avg'` | σ is legal on the believed players (`LegalOn`) |
 | `GameSig.prod`, `Profile.prod`, `syncProdStage`, `EventGameForm.syncProd` | unchanged but for `hold` (Section 2.11) | as today |
-| `HumanModel.prod` | `relevant` is the zip of the two lists at the pair of states; a goal is a pair of goals; `cond` and `joint` are products | see below |
+| `HumanModel.prod r₁ r₂ H₁ H₂`, with `WorldModel.syncProd` | `relevant` is the zip of the two lists at the pair of states; a goal is a pair of goals; `cond` and `joint` are products; the world model has the product of the two weights | see below |
 
-The first four rows are in the library (`Trial/Power/Operations.lean`, step 7); what that file
-chose where this table is silent is listed in Section 10.4. The rows on the record
-(`HumanModel.addGoal`, `HumanModel.prod`) are step 8.
+All rows are in the library (`Trial/Power/Operations.lean`; the first four since step 7, the
+rows on the record since step 8). What that file chose where this table is silent is listed in
+Section 10.4.
+
+**Adding a goal to a record** does not lead out of the first domain as a predicate, for a reach
+goal of volume 1 whose believed joint policy is legal on the believed players (`IsSync.addGoal`).
+**[proved in the library]**
+
+**The product of two records.** A joint policy of the product reads a tuple of information
+states that is indexed by pairs of movers. `HumanModel.prod` therefore takes one mover of each
+component, r₁ and r₂ (in the first domain the robots), and reads the part of each component at
+the pairs with the other component's mover. With r₁ a player, the lift of a product of joint
+policies is the product of the lifts at every pair of event types of believed players, and the
+empty law elsewhere (`EventGameForm.liftInfo_syncProd`). **[proved in the library]** The product
+of two listed goal sets is listed (`GoalSet.listed_prod`). **[proved in the library]**
+
+**The product and the first domain as a predicate.** `IsSync.prod` is stated with a hypothesis
+that Version 2.3 did not have: in both components nobody's information state records its own
+sub-move (`NoOwnRecord`). Without it the statement is false (Section 8.3). With it, each clause
+of `IsSync` holds for the product. **[one route]** (checked clause by clause on paper; the
+statement is without proof in the library.) The images of `toGame` do not satisfy the
+hypothesis, so this statement does not cover them.
 
 **Volumes under the product.** For listed goal sets the volume of a pair of goals is the product
 of the volumes; in the first domain it is 1. For trajectory goal sets this is a statement with
@@ -3063,7 +3093,10 @@ In the library after step 8 (`Trial/Power/Data.lean`, which keeps its name): the
 file that are not about the record, unchanged in content, and the toy data as a record
 (`Toy.humanModel`), with its laws (`humanModel_wf`), the flat case (`humanModel_unweighted`) and
 Assumption A for the weight 1 (`game_landingBound`), all **[proved in the library]**. The record
-`PowerData`, its laws, `AvgReadsInfo` and `GoalPolicy.aimVia` are gone.
+`PowerData`, its laws, `AvgReadsInfo` and `GoalPolicy.aimVia` are gone. Of the statements of the
+row before the last, `addHuman_stepLaw` (step 7) and `IsSync.addGoal` (step 8) are proved in the
+library; `IsSync.prod` has the further hypothesis of Section 8.4; the others are stated without
+proof.
 
 ### 8.6 The paper (ruling 22)
 
@@ -3634,6 +3667,21 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
       that file uses them any more. They are not removed here, because Checkpoint 1 cites
       `capability_mapK` and decision records name the other three; removing them is for step
       1, with the user's confirmation.
+  - Step 8, second half: the operations on the record are in the library
+    (`Trial/Power/Operations.lean`; Section 8.4).
+    - *Proved there:* `IsSync.addGoal`, which Section 8.5 listed as open; the laws of a record
+      and of a goal set under an added goal; that listed goal sets stay listed under an added
+      goal and under the product; `EventGameForm.liftInfo_syncProd`.
+    - *A finding:* the product of two members of the first domain as a predicate need not be a
+      member (Section 8.3). `IsSync.prod` therefore has the hypothesis `NoOwnRecord` for both
+      components; it is stated without proof. The user decides how to repair this (Section
+      11.1, item 21).
+    - *Chosen there, where Section 8.4 is silent:* the new goal of a record has one new aim
+      label, also if it is a sequence goal; the pair of two sequence goals is the sequence of
+      the pairs of cells, cut to the shorter one, and a pair of goals of different kinds is
+      never attained; the product of two joint policies is the empty law at the pairs of event
+      types that are not both event types of believed players; `HumanModel.prod` takes one
+      mover of each component.
 - *How far this is tested.* The Lean review ported `Core/Fin.lean` and `Metrics/Goals.lean`
   through steps 2 and 3 in the shape of Version 1 (a law for each draw, a weight function on
   laws), with every proof kept. Version 2 attaches the law to the move and passes a weight per
@@ -3767,6 +3815,26 @@ Items 16 to 20 were new in Version 2.1. Item 17 is no longer a decision of the n
     other than h do in one event (Section 6.3), and not sub-move by sub-move, because the order of
     hidden sub-moves has no meaning. In the first domain they are statements about the marginal of
     the believed joint law.
+21. **The first domain as a predicate, under products** (new; found in step 8 of the batch,
+    Section 8.3). The product of two signatures has pairs of movers. A pair that mixes the
+    roles, such as a human of one component with the robot of the other, is a player of the
+    product that never moves. The clause `hidden` ("nobody but the owner of a sub-move learns
+    anything from it") fails for such a pair as soon as a human's information state records
+    its own sub-move (item 16). So the predicate is not closed under the product as defined.
+    - (a) *Restrict `hidden` to the robot and the listed humans.* The product is then a
+      member. The clause no longer says what other players learn, and a believed joint policy
+      reads the information of all believed players, so it could read what such a player sees.
+    - (b) *Form the product along a matching of the movers*: the product has the movers of the
+      first component, the robot matched with the robot and the humans in their listed order,
+      as (I7) pairs them. No mixed pair exists; `hidden` holds for the product as it stands
+      (**[one route]**: for a matching that is injective); and the product of joint policies
+      needs no helper movers. `GameSig.prod` and what is built on it change.
+    - (c) *Leave both, and state axioms about products on the first domain as a type*, where
+      the humans of both components have the same indices. `IsSync.prod` then keeps the
+      hypothesis that excludes recorded sub-moves.
+    - Recommended: (b). The mixed pairs have now made two clauses false (Section 8.3), and
+      they are not players of the game that the product is meant to be. Until the user
+      decides, the library has (c).
 
 ### 11.2 Readings, and what is not settled
 
