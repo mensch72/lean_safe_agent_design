@@ -1,8 +1,9 @@
 # Models after the rulings of 3 to 5 December 2026: specification, Version 2.3
 
 Status: a specification for the user's review (plan Section 8.7, rule 35: specification before
-code). Nothing in it is applied: no Lean file, no decision text of `plan.md` and no entry of
-`DECISIONS.md` is changed by this note. Version 2.3 replaces Version 2.2 (commit `0e0a208`),
+code). It is applied: the batch of Section 10 changed the Lean files, the plan and the registers
+on 9 and 10 December 2026 (ruling 37), before the three questions of Section 11.3 were answered;
+what they leave open stays open. Version 2.3 replaces Version 2.2 (commit `0e0a208`),
 which replaced Version 2.1 (commit `4abc979`), Version 2 (commit `6410b3d`) and Version 1
 (commit `d7766eb`). It follows rulings 1 to 31 of `what-belongs-where.md`; Section 2.13, added
 later, records ruling 34 (7 December 2026), and Section 7.5, added with it, places the
@@ -16,7 +17,8 @@ Section 15, have not been. An introduction for readers new to the project, to
 be read first, is `model-design-summary.md`; it has no page limit (ruling 31 (b), superseded on
 6 December 2026 as to length and audience), and it states the principles of ruling 32, which
 came after this version. The batch that applies the specification is described in Section 10;
-it was started on 9 December 2026 (ruling 37), and its steps 2 to 6 are in the library.
+it was started on 9 December 2026 (ruling 37), and its nine steps are done: Section 10.4 says
+what each step chose where this note is silent, and what it found.
 
 **Revised for ruling 38 (10 December 2026): there are no time units.** Time is one real
 variable on a single scale for the whole project, and a duration is a non-negative real number.
@@ -34,9 +36,9 @@ take "one time unit". The user had not asked for any of this (the ruling says ho
 - *The library follows*: `SafeAgents/Core/Wait.lean`, the toy example and the first domain.
   The statements of Sections 2.3, 2.4 and 2.7 to 2.9 are proved in
   `Trial/Models/Discount.lean` (step 4 of the batch).
-- *Marks.* The world model of Section 4.2 is in the library in the new form
-  (`Trial/Models/World.lean`). The records of Sections 8.1 and 8.2 are restated and not
-  compiled in the new form yet; each carries a note that says so.
+- *Marks.* The world model of Section 4.2 and the records of Sections 8.1 and 8.2 are in the
+  library in the new form (`Trial/Models/World.lean`, `Trial/Power/Objects.lean`,
+  `Trial/Power/Sync.lean`; steps 5, 7 and 8 of the batch).
 - *The record of the earlier checks*, Sections 12 to 15, speaks of the time unit, of `units`,
   of `FactorFits` and of tied factors as they stood in those versions.
 
@@ -3495,7 +3497,10 @@ beyond the one statement on the count; how a family is stored in a robot's state
 Plan Section 9.3 asks for a proposal (what changes and why, the alternatives, the affected
 files, a migration plan), the user's approval, one batch in which all dependent files are
 migrated, the full build, and a record in the decisions register. This note is the proposal.
-**Nothing of the batch is started** (ruling 14).
+Until 9 December 2026 nothing of the batch was started (ruling 14). **The batch is done** (ruling
+37; 9 and 10 December 2026): Section 10.4 lists, step by step, what was met while implementing.
+The record in the decisions register is `DECISIONS.md`, Section 5, and the amendments under its
+L-items.
 
 ### 10.1 Decided texts that the batch touches
 
@@ -3686,6 +3691,27 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
     December 2026 and has a new Section 6.0, which says what the batch changed under parts (a)
     to (d). A rewrite of those four sections was not made: this note is their specification
     now (Section 8).
+  - Step 1 was written last, on 10 December 2026, so that the plan and the registers name the
+    library as it is after steps 2 to 9. It applies a draft of 9 December 2026, revised for
+    rulings 36 to 38.
+    - *Beyond the tables of Sections 10.1 and 10.2:* rulings 36 to 38 (the orders of
+      aggregation; the start of the implementation; no time units). Appendix A of the plan
+      quotes the core as it is after the batch, with the new module `Core/Wait`. Plan Section
+      10 has two new questions: 14, the three questions of Section 11.3, and 15, the repair of
+      the product (Section 11.1, item 21). `DECISIONS.md` has a new Section 5 with rulings 12
+      to 38.
+    - *The registers keep their entries as written at Stage 0.* What the rulings changed is
+      said in notes "After the rulings" beneath the entries, not by rewriting them: in
+      `questions.md` beneath B5, C1, C18, C21, C25, D2, D3 and E12 (and where the answers B9 to
+      B12 are applied), in `discrepancies.md` beneath eleven entries, in `materials.md` at its
+      head and in seven rows. That is more than the tables name.
+    - *Not done, because it needs the user:* `GoalSpec`, `GoalPolicy`, `AimPolicy` and the
+      core's `capability` with `capability_mapK` stay in the main library (the note on step 8
+      above). The plan records the point under L6, with the working default that they stay
+      until task 2.18.
+    - *Also for ruling 38:* the last sentences on time units in `what-belongs-where.md` (the
+      readings under ruling 27, Section 4, and item 9 of Section 9) and in `model-families.md`
+      (Section 3.6 and two rows) are marked as superseded or rewritten.
 - *How far this is tested.* The Lean review ported `Core/Fin.lean` and `Metrics/Goals.lean`
   through steps 2 and 3 in the shape of Version 1 (a law for each draw, a weight function on
   laws), with every proof kept. Version 2 attaches the law to the move and passes a weight per

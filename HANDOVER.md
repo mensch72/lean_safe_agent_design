@@ -167,6 +167,13 @@ The paths are listed in `.gitignore`; never commit them here.
 #2 on 3 December 2026), and so is plan Version 3, with the user's answers to questions 11 to 13 of
 plan Section 10 (same day). Commits that change Lean go through `scripts/gate.sh`.
 
+**The batch that applies the user's rulings of 3 to 10 December 2026 is complete** (10 December
+2026): the core, the trial library, the plan and the registers follow `notes/model-design.md`. The
+paragraphs below up to Section 6 are the log of Stage 2 before the batch and name types that are
+gone (`PowerData`, the goal-averaging measure, `Rate`); the entry of 10 December 2026 at the end of
+this file says what the batch did, what it found and what waits for the user, and plan Section 1.6
+has the same in short.
+
 Task 2.14 (the trial bridge into GameTheory) is done: `Trial/GameTheoryBridge.lean` compiles a
 well-formed real game form into GameTheory's `FOSG.Game`, with every proof field of GameTheory's
 structures proved and one statement (the law of the state, `toFOSG_stateLaw`) left as `sorry`.
@@ -525,6 +532,18 @@ choices that compiling forced, for the user.
   2026. `Trial/README.md` and this file are in line. Open of the batch: step 1 (plan and
   registers). After it, part (e) of task 2.1, the 35 axioms, can be specified on the new types;
   the axioms about products wait for the user's choice on item 21.
+- Step 1 (same day, written last, so that the texts name the library as it is): `plan.md`,
+  `DECISIONS.md` (with a new Section 5, rulings 12 to 38), `NAMES.md` and the registers
+  `notes/questions.md`, `notes/discrepancies.md` and `notes/materials.md` are in line with rulings 1
+  to 38 (commit `75ce4fe`). The registers keep their entries as written at Stage 0, with notes
+  "After the rulings" beneath them. **The batch is complete.** Three things wait for the user: (i)
+  how the first domain as a predicate is repaired under products (specification Section 11.1, item
+  21; plan decision 16; question 15 of plan Section 10); (ii) whether `GoalSpec`, `GoalPolicy`,
+  `AimPolicy` and the core's `capability` leave the main library before task 2.18 (plan L6; working
+  default: they stay); (iii) the three questions of Section 11.3 of the specification (question 14
+  of plan Section 10). Next for the work: part (e) of task 2.1 on the new types, with the axioms
+  about products stated on the first domain as a type until (i) is decided. Not done: an independent
+  review of step 3 and of step 1.
 - Paused at the user's request (10 December 2026: "pause all nonessential agents and focus on
   what should have priority"): the reviews of Sections 2.13, 6.7 and 7.5, the newcomer test, the
   catalogue of candidate axioms, the second toy example, the draft of part (e), the scratch Lean
