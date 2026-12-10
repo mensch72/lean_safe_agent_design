@@ -382,6 +382,9 @@ The agents' prompts and paths refer to `/home/user/stage0/`, hence the link.
 
 - No axiom is required, kept, dropped, wanted or chosen (ruling 46; plan rule 41; see the top of
   this file). The user has had to repeat this many times; do not make them repeat it again.
+- `notes/normative-parameters.md` (the user, 10 December 2026): whenever a theorem, or a result
+  on paper, proves a functional form that leaves a parameter, a function or another normative
+  choice free, update its row in the same commit, naming the theorem and its status.
 - Never touch `responsibility_theory`; the live copy of the library is `Responsibility/` here
   (plan Section 8.6). Build it with `lake build Responsibility`, one Lean process at a time.
 - One Lean build at a time; memory is 15 GB (plan Section 8.2); `LEAN_NUM_THREADS=2`.
@@ -765,11 +768,11 @@ choices that compiling forced, for the user.
   catalogue part AG (AG-4, Appendix E, the lead on Harsanyi, Section 4.5), the draft of part (e)
   (`spec-e.md` on (I7), `PROGRESS.md`), and the rule in every brief. The agent of ruling 44 was
   told the rule while running.
-- **In work (10 December 2026, from about 17:05 UTC), at the user's request:** a public note
-  `notes/normative-parameters.md`, a table of the normative parameters and other normative choices
-  beyond the choice of axioms, with references to similar parameters in other theories (welfare
-  economics first); to be kept current whenever a theorem proves a form that leaves a parameter
-  free. Then the follow-up of ruling 44 (above).
+- **Done (10 December 2026, about 17:30 UTC), at the user's request:**
+  `notes/normative-parameters.md`, tables of the normative parameters and other normative choices beyond the choice of axioms,
+  with references to similar parameters in other theories (welfare economics first); kept current
+  by the rule in Section 7. Pending there: the forms of the private review of ruling 44, once
+  checked and shown to the user.
 - Next for the main session after that: the follow-up of ruling 44. Then, unless the user says
   otherwise:
   the catalogue's parts on goal-free axioms and on freedom of choice, one agent at a time.

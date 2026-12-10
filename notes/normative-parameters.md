@@ -1,0 +1,166 @@
+# Normative parameters and other normative choices
+
+Started on 10 December 2026 at the user's request. **Kept current:** whenever a theorem proves a
+functional form that leaves a parameter, a function or another choice free, its row is added or
+updated in the same commit, and the column "Left free by" names the theorem (its Lean name once it
+is proved in Lean). The same holds when a result on paper does so; its status says how far it is
+established.
+
+This note lists the choices *beyond the choice of axioms*. Axioms are ultimately society's to
+choose; the theory says which functional forms each choice of axioms forces, and which parameters
+and functions those forms still leave free (ruling 46). Those free parameters and functions, and
+the other choices a metric or a decision rule needs, are what this note records. Nothing here is
+adopted: a value in the column "Range; values in use" is the paper's or a working default, marked
+as such.
+
+## 1. How to read the tables
+
+- **Where** names the equation of the paper's candidate (the introduction,
+  `model-design-summary.md`, Section 2, numbers them (1) to (5)) or the section of the
+  specification `model-design.md`.
+- **Left free by** names the result whose form leaves the parameter free, and its status, in the
+  words of Section 1.5 of the introduction: *proved in Lean* (with the declaration), *proved on
+  paper*, *derived once*, *checked by computation*; or *claimed by the paper* (with the paper's
+  proposition, numbered as in the paper: 1 C, 2 I, 3 Klyubin's empowerment, 4 P, 5 T, 6 L), or
+  *none* where no result leaves it free and it is a choice of the candidate.
+- **Similar elsewhere** gives parameters of other theories, welfare economics first, that play a
+  similar role. It is an analogy of role unless the cell says "exactly", in which case the change
+  of variables is given; each was derived once by hand and checked numerically (floating point,
+  1000 random cases each). References are listed at the end.
+- No functional form of the power metrics is proved in Lean yet: the axiomatics enters Lean with
+  part (e) of task 2.1 (statements) and Stage 3 (proofs). The paper's derivations of the forms of
+  Propositions 2, 4, 5 and 6 are under review (`questions.md`, E2; ruling 44), so "claimed by the
+  paper" is not "proved".
+
+## 2. Parameters of the paper's candidate, equations (1) to (5)
+
+| # | Symbol | Where | What it expresses | Range; values in use | Left free by (status) | Similar elsewhere |
+|---|---|---|---|---|---|---|
+| N1 | γ_h | (1), capability | How much a goal reached one round later counts: the human's impatience in reaching goals. A hazard that ends the world at rate λ adds λ to the rate (specification Section 2.9). | (0, 1) in the paper; (C3) excludes 1 | None: the paper sets the transforms of Proposition 1 to f^G = id, F^G = γ_h · id as a "pragmatic" choice (N2). Axioms that would select this choice are sought (`power-axiomatics.md`). | The discount factor of discounted utility (Samuelson 1937); stationarity and impatience (Koopmans 1960); for the hazard reading, survival-weighted discounting under an uncertain lifetime (Yaari 1965). |
+| N2 | f^G, F^G | (1) | How the probability of reaching a goal, and the time it takes, enter the capability. | The paper: f^G = id, F^G = γ_h · id | Claimed by the paper: Proposition 1 gives a form with the two transforms free; the choice is not derived. | f^G = id makes the capability an expected (discounted) indicator of success, linear in probabilities as in expected utility (von Neumann and Morgenstern 1944). |
+| N3 | ζ | (2), individual power | Preference for reliable over unreliable goal attainment: with the same total, concentrated capabilities count more for ζ > 1. | ζ > 1; the paper argues for ζ = 2 | Claimed by the paper: Proposition 2, f(x) = αx^ζ from (I1)–(I6); under review (E2; ruling 44). | The power sum Σ p^q of Hill numbers (Hill 1973) and of Rényi entropy of order q (Rényi 1961), where the weights sum to 1; capabilities need not. Where every capability is 0 or 1, 2^(I_h) is the number of goals reached for sure, whatever ζ: the cardinality ranking of opportunity sets (Pattanaik and Xu 1990). |
+| N4 | ξ | (3), aggregate power | Aversion to inequality of power between humans: the least powerful count most. | ξ > 0 | Claimed by the paper: Proposition 4, f^P(x) = −α2^(−ξx) from (P0)–(P5) with (P6) or (P7); under review (E2; ruling 44). | Exactly an equally distributed equivalent: with n humans and W_h = 2^(I_h), P = ξ · log₂ E_A − log₂ n, where E_A is Atkinson's (1970) equally distributed equivalent of the W_h with inequality aversion ε = 1 + ξ; equivalently, of the I_h, the Kolm–Pollak form (Kolm 1976; Pollak 1971) with κ = ξ ln 2. The term −log₂ n: P is a total, not a mean, so adding a human lowers P (row C5). In form a priority view (Parfit 1997). |
+| N5 | η | (4), the term 2^(−ηP) of each state | Aversion to inequality of aggregate power over time. | η > 0 (a sign the paper chooses) | Claimed by the paper: Proposition 5 (three forms; the paper takes the third). | Exactly: T = η · P* − log₂ Σ_u γ_r^u, where P* is the constant power with the same discounted sum of 2^(−ηP), a discounted Kolm–Pollak equivalent with κ = η ln 2; in W = 2^P a constant relative aversion 1 + η, the role of the elasticity of marginal utility in the Ramsey rule, also written η (Ramsey 1928; Stern 2007). Its pairing with ρ resembles intertemporal substitution against risk aversion (Epstein and Zin 1989), by analogy only (specification Section 6.7). |
+| N6 | γ_r | (4) | The robot's discounting of later states' powerlessness: social time preference. | (0, 1) | Claimed by the paper: a parameter of the forms of Proposition 5. | The pure rate of social time preference (Ramsey 1928, who rejected discounting later generations' welfare on ethical grounds; Koopmans 1960; Stern 2007). |
+| N7 | ρ | (4), outside the expectation | Aversion to uncertainty across trajectories. | ρ > 0; ρ = 1 is the user's default, and the candidates meant to satisfy truncation have ρ = 1 (ruling 41) | Claimed by the paper: Proposition 6 (three forms). Proved on paper and checked by computation, not in Lean: in the paper's ranges the paper's L satisfies the truncation axiom exactly when ρ = 1 (specification Section 8.7). | Exactly: L/ρ is the certainty equivalent of T under exponential utility with absolute risk aversion ρ ln 2 (Pratt 1964; Arrow 1965); ρ = 1 is risk neutrality on the scale 2^(−T). Separating risk attitude from time attitude: Kreps and Porteus (1978); Epstein and Zin (1989). |
+| N8 | β_r | (5), the robot's policy | How decidedly the robot prefers actions after which long-term power is higher; β_r = ∞ is maximisation. | β_r > 0; the paper also uses β_r = ∞ | None: the policy is not derived from axioms (plan Section 3.3). | Exactly a logit rule: with a = −log₂ E 2^(−L(x′)) for the action, π_r ∝ e^(β_r ln 2 · a), precision β_r ln 2: logit choice (Luce 1959), quantal response (McKelvey and Palfrey 1995). Alternatives to maximising: satisficing (Simon 1955), aspiration-based rules (Dima et al. 2025). |
+| N9 | tie rule | (5) at β_r = ∞ | Which of several best actions is taken. | Working default: uniform on the best actions (question D10) | None. | Tie-breaking in social choice; for β_r → ∞ the logit rule tends to the uniform rule on the maximisers. |
+
+## 3. Parameters of the other candidates in the framework
+
+| # | Symbol | Where | What it expresses | Range; values in use | Left free by (status) | Similar elsewhere |
+|---|---|---|---|---|---|---|
+| N10 | η₁ | Y_h, a human's own discounted powerlessness in the orders through lives (specification Section 6.7) | One human's aversion to inequality of their own power over time. | Open | None (ruling 36 types the orders; no form is derived). | As N5 for one person: a person's intertemporal substitution (Epstein and Zin 1989). |
+| N11 | ρ₁ | ILP_h = −log₂ E Y_h^(ρ₁), order (t u h) | One human's aversion to uncertainty across trajectories, judged for each person before aggregating (ex ante). | Open; truncation with one value per human needs ρ₁ = 1 (derived once, private catalogue of candidate axioms, part AG) | None. | Each person's expected utility first, as in Harsanyi (1955); the critique of Diamond (1967). |
+| N12 | ξ₂ | L′ across the humans' lifetime quantities, order (t u h); in (t h u) on each human's lifetime sum | Aversion to inequality of lifetime powerlessness across persons: ξ₂ > 1 separates a trade within one life from a trade between cohorts (checked by computation, specification Section 6.7). | Open | None. | Equality or priority between complete lives (McKerlie 1989; Kappel 1997; Adler 2012). |
+| N13 | ρ₂ | L″ = −log₂ E (Σ_h Y_h^(ξ₂))^(ρ₂), order (t h u) | Aversion to uncertainty after aggregating across persons (ex post). | Open | None. | Ex ante against ex post (Hammond 1981; Fleurbaey 2010). |
+| N14 | the rate in Y_h | Y_h (Section 6.7) | Whose discounting counts in a human's own trajectory quantity: the robot's γ_r or the human's γ_h. | Open: a choice of the candidate | None. | Aggregating people with different discount rates (Jackson and Yariv 2015). |
+| N15 | rate rule | Every metric (ruling 27; ruling 20 (ii)) | Discount rates may depend on the human and the state; one rate rule for all models of one modeller. | Per candidate | None. | As N14. |
+| N16 | I° | The term of a human who is not alive in the sum (3), rule FIX(I°) (private catalogue part AG, Section 4.2) | The power at which someone not alive is counted. | Open; "no gain from a death" (bystander form) holds under (A) and (C) with FIX(I°) exactly when I° ≤ 0 (derived once) | None. | Exactly a critical level: (A) with FIX(I°) adds the living from the level I° (critical-level utilitarianism, Blackorby, Bossert and Donaldson 1995, 2005). |
+
+## 4. Normative choices that are not numbers
+
+| # | Choice | Where | What it settles | State | Similar elsewhere |
+|---|---|---|---|---|---|
+| C1 | The goal sets 𝒢_h | (1), (2); specification Section 5 | Which goals a human could have, and so what counts as power; coverage (G1) is a named property. | Per modeller (rulings 9 and 25); one definition for all kinds of goal (rulings 8 and 21) | The capability set as the space of what a person could achieve (Sen 1985); opportunity sets (Pattanaik and Xu 1990). |
+| C2 | The kind of goal | Specification Section 5 | State-set goals, sequence (waypoint) goals, trajectory goals. | Both reach-type and sequence goals from the start (decision 1; ruling 21) | — |
+| C3 | Volumes of goals; the weight on states | (2) with Definition 8.3 of the introduction; rulings 3 and 12 | How much a goal stands for, so that splitting or merging goals changes nothing it should not. | Volumes given with the goal set (Answer 1); the weight on states is a finite measure of the world model (ruling 12, Answer 2) | Valuing a set of options by its diversity (Weitzman 1992; Nehring and Puppe 2002). |
+| C4 | Who counts | An argument of every metric that aggregates over humans (ruling 12) | Whose power enters (3); whether animals can count (plan Section 4.1). | Per evaluation and per state | The extent of the population whose well-being counts (Blackorby, Bossert and Donaldson 2005). |
+| C5 | Who is counted when people are born or die | (3) and (4); rulings 28, 42 and 46; specification Section 6.6 | The candidates (A) everyone ever, (B) alive where the sum is taken, (C) alive at the state of evaluation; and the term of someone not alive (rules PASS, FIX, OUT, AVG, LAST). Goals do not end at death, so a dead human's capabilities follow from (1) (ruling 46). | Open; the verdicts on four axioms are in specification Section 6.6 | Total, critical-level and average principles of population ethics (Blackorby, Bossert and Donaldson 2005); person-affecting views (Narveson 1973) for (C). |
+| C6 | The order of aggregation | (h t u), (t h u), (t u h); specification Section 6.7 (ruling 36) | Whether each human's power is aggregated over time and trajectories before aggregating across humans. | Open | Complete lives against simultaneous segments (McKerlie 1989; Temkin 1993; Kappel 1997; Adler 2012); ex ante against ex post (Harsanyi 1955; Diamond 1967; Hammond 1981; Fleurbaey 2010). |
+| C7 | The rule for ambiguity | Specification Section 7.4 (ruling 24) | How a metric or a policy treats the moves of the ambiguity agent (worst case, best case, a mixture, a given resolution). | None fixed; each metric states its own | Maxmin expected utility (Gilboa and Schmeidler 1989); α-maxmin (Ghirardato, Maccheroni and Marinacci 2004). |
+| C8 | The decision rule of each robot | (5); specification Sections 6.6 and 7.5 (rulings 10 and 35) | How a robot acts on the metrics: rule (5), an aspiration-based rule, or another. | Per robot | Satisficing (Simon 1955); aspiration-based rules (Dima et al. 2025); N8. |
+| C9 | Weights on humans and on actions | Plan, step G6 of the path of generalisation (`power-axiomatics.md`, Section 3) | Whether, and how, some humans or actions count more. | Not yet; candidates from the user's private draft | Weighted utilitarianism (Harsanyi 1955); generalised social marginal welfare weights (Saez and Stantcheva 2016). |
+| C10 | Combining the strands | Power, steerability, responsibility, assistance games | How metrics of different strands enter one decision. | Not yet | — |
+
+## 5. Conventions that are not normative, and parameters that are not normative
+
+| # | Item | Why it is not normative here |
+|---|---|---|
+| K1 | The scale constants λ of Propositions 2, 4, 5 and 6, set to 1 to measure in bits; the base 2 of the logarithm | They change units, not orderings. |
+| K2 | Additive constants in a form ("the form plus a constant") | They change no ordering within one metric. |
+| K3 | The proposed factors 1/ζ, 1/ξ and 1/(ηρ) in front of I_h, P and L (question B1; `normalisation.md`) | A change of scale; it matters only where quantities of several levels are compared or combined, or where a scale enters a decision rule, as L does in (5) together with β_r. |
+| K4 | The believed behaviour of the humans, given a goal or without one (rulings 4, 22 and 26), and any rationality parameter of a behaviour model | Descriptive: what the modeller believes the humans do, not what is valued. |
+| K5 | The world model: states, moves, laws, durations | Descriptive (rulings 1, 2, 7 and 34). |
+
+## 6. Changes and pending entries
+
+- 10 December 2026: started, from the paper's equations, the plan (Section 3.3), the
+  specification and the rulings up to 46. No row yet names a theorem proved in Lean.
+- Pending: the private review of 10 December 2026 on weaker forms of the paper's composition and
+  delay axioms (ruling 44) derives forms that leave further parameters or functions free. They are
+  entered here once checked and shown to the user.
+
+## References
+
+- Adler, M.D. (2012) *Well-Being and Fair Distribution: Beyond Cost-Benefit Analysis*. Oxford
+  University Press.
+- Arrow, K.J. (1965) *Aspects of the Theory of Risk-Bearing*. Helsinki: Yrjö Jahnssonin Säätiö.
+- Atkinson, A.B. (1970) 'On the measurement of inequality', *Journal of Economic Theory*, 2(3),
+  pp. 244–263.
+- Blackorby, C., Bossert, W. and Donaldson, D. (1995) 'Intertemporal population ethics:
+  critical-level utilitarian principles', *Econometrica*, 63(6), pp. 1303–1320.
+- Blackorby, C., Bossert, W. and Donaldson, D. (2005) *Population Issues in Social Choice Theory,
+  Welfare Economics, and Ethics*. Econometric Society Monographs 39. Cambridge University Press.
+- Diamond, P.A. (1967) 'Cardinal welfare, individualistic ethics, and interpersonal comparison of
+  utility: comment', *Journal of Political Economy*, 75(5), pp. 765–766.
+- Dima, S., Fischer, S., Heitzig, J. and Oliver, J. (2025) 'Non-maximizing policies that fulfill
+  multi-criterion aspirations in expectation', in Freeman, R. and Mattei, N. (eds) *Algorithmic
+  Decision Theory. ADT 2024*. Lecture Notes in Computer Science, 15248. Cham: Springer.
+- Epstein, L.G. and Zin, S.E. (1989) 'Substitution, risk aversion, and the temporal behavior of
+  consumption and asset returns: a theoretical framework', *Econometrica*, 57(4), pp. 937–969.
+- Fleurbaey, M. (2010) 'Assessing risky social situations', *Journal of Political Economy*,
+  118(4), pp. 649–680.
+- Ghirardato, P., Maccheroni, F. and Marinacci, M. (2004) 'Differentiating ambiguity and
+  ambiguity attitude', *Journal of Economic Theory*, 118(2), pp. 133–173.
+- Gilboa, I. and Schmeidler, D. (1989) 'Maxmin expected utility with non-unique prior', *Journal
+  of Mathematical Economics*, 18(2), pp. 141–153.
+- Hammond, P.J. (1981) 'Ex-ante and ex-post welfare optimality under uncertainty', *Economica*,
+  48(191), pp. 235–250.
+- Harsanyi, J.C. (1955) 'Cardinal welfare, individualistic ethics, and interpersonal comparisons
+  of utility', *Journal of Political Economy*, 63(4), pp. 309–321.
+- Hill, M.O. (1973) 'Diversity and evenness: a unifying notation and its consequences', *Ecology*,
+  54(2), pp. 427–432.
+- Jackson, M.O. and Yariv, L. (2015) 'Collective dynamic choice: the necessity of time
+  inconsistency', *American Economic Journal: Microeconomics*, 7(4), pp. 150–178.
+- Kappel, K. (1997) 'Equality, priority, and time', *Utilitas*, 9(2), pp. 203–225.
+- Kolm, S.-C. (1976) 'Unequal inequalities. I', *Journal of Economic Theory*, 12(3), pp. 416–442.
+- Koopmans, T.C. (1960) 'Stationary ordinal utility and impatience', *Econometrica*, 28(2),
+  pp. 287–309.
+- Kreps, D.M. and Porteus, E.L. (1978) 'Temporal resolution of uncertainty and dynamic choice
+  theory', *Econometrica*, 46(1), pp. 185–200.
+- Luce, R.D. (1959) *Individual Choice Behavior: A Theoretical Analysis*. New York: Wiley.
+- McKelvey, R.D. and Palfrey, T.R. (1995) 'Quantal response equilibria for normal form games',
+  *Games and Economic Behavior*, 10(1), pp. 6–38.
+- McKerlie, D. (1989) 'Equality and time', *Ethics*, 99(3), pp. 475–491.
+- Narveson, J. (1973) 'Moral problems of population', *The Monist*, 57(1), pp. 62–86.
+- Nehring, K. and Puppe, C. (2002) 'A theory of diversity', *Econometrica*, 70(3), pp. 1155–1198.
+- Parfit, D. (1997) 'Equality and priority', *Ratio*, 10(3), pp. 202–221.
+- Pattanaik, P.K. and Xu, Y. (1990) 'On ranking opportunity sets in terms of freedom of choice',
+  *Recherches Économiques de Louvain*, 56(3–4), pp. 383–390.
+- Pollak, R.A. (1971) 'Additive utility functions and linear Engel curves', *Review of Economic
+  Studies*, 38(4), pp. 401–414.
+- Pratt, J.W. (1964) 'Risk aversion in the small and in the large', *Econometrica*, 32(1–2),
+  pp. 122–136.
+- Ramsey, F.P. (1928) 'A mathematical theory of saving', *Economic Journal*, 38(152),
+  pp. 543–559.
+- Rényi, A. (1961) 'On measures of entropy and information', in *Proceedings of the Fourth
+  Berkeley Symposium on Mathematical Statistics and Probability*, Volume 1. Berkeley: University
+  of California Press, pp. 547–561.
+- Saez, E. and Stantcheva, S. (2016) 'Generalized social marginal welfare weights for optimal tax
+  theory', *American Economic Review*, 106(1), pp. 24–45.
+- Samuelson, P.A. (1937) 'A note on measurement of utility', *Review of Economic Studies*, 4(2),
+  pp. 155–161.
+- Sen, A. (1985) *Commodities and Capabilities*. Amsterdam: North-Holland.
+- Simon, H.A. (1955) 'A behavioral model of rational choice', *Quarterly Journal of Economics*,
+  69(1), pp. 99–118.
+- Stern, N. (2007) *The Economics of Climate Change: The Stern Review*. Cambridge University Press.
+- Temkin, L.S. (1993) *Inequality*. Oxford University Press.
+- von Neumann, J. and Morgenstern, O. (1944) *Theory of Games and Economic Behavior*. Princeton
+  University Press.
+- Weitzman, M.L. (1992) 'On diversity', *Quarterly Journal of Economics*, 107(2), pp. 363–405.
+- Yaari, M.E. (1965) 'Uncertain lifetime, life insurance, and the theory of the consumer', *Review
+  of Economic Studies*, 32(2), pp. 137–150.
+
+The reference details were written from the main session's knowledge and not checked by a search,
+except where the specification or the introduction already cites the same work.

@@ -210,7 +210,8 @@ to which Version 3 adds questions 11 to 13.
   candidates fulfill which axioms, which axioms require which functional forms, and which are
   incompatible": rule 41 of Section 8.7 is added; the deferred choice of axioms on who is counted
   (ruling 42; question 14 of Section 10) is withdrawn; and goals do not end at death, a dead human
-  having no decisions (Section 5.6).
+  having no decisions (Section 5.6). At the user's request (10 December 2026) the normative
+  parameters and choices are tracked in `notes/normative-parameters.md` (Section 3.3).
 
 ---
 
@@ -444,8 +445,10 @@ The normative parameters are: γ_h ∈ (0, 1), the discount factor in the goal-a
 γ_r ∈ (0, 1), the robot's discount factor; ζ > 1, the preference for reliable goal attainment (ζ = 2
 is argued to be natural); ξ > 0, aversion to power inequality between humans; η > 0, aversion to
 power inequality over time; ρ > 0, aversion to uncertainty (ρ = 1 makes LP recursive); and β_r > 0,
-the robot's degree of maximisation. The paper also uses the limit β_r = ∞ (in Proposition 9 and in
-the proof of Proposition 10) and gives no rule for ties. In the framework the tie rule is a
+the robot's degree of maximisation. They are tracked, with the other normative choices and with
+similar parameters of welfare economics, in `notes/normative-parameters.md`, which is updated
+whenever a theorem proves a form that leaves a parameter free. The paper also uses the limit
+β_r = ∞ (in Proposition 9 and in the proof of Proposition 10) and gives no rule for ties. In the framework the tie rule is a
 parameter of the decision rule; unless stated otherwise it is the uniform distribution on the
 actions with the largest Q_r (default; question D10).
 
