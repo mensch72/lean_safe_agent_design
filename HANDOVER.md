@@ -21,17 +21,16 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 10 December 2026, at the takeover: Stage 2 (plan Version 3, approved by the user);
+Last update: 10 December 2026, about 18:40 UTC. Stage 2 (plan Version 3, approved by the user);
 task 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is
-complete; rulings 39 to 43 are recorded, and ruling 39 is applied (the product along a matching
-of the movers, with `IsSync.prod` proved); a private draft of part (e) of task 2.1 is written and
-waits for the user's review. **Done and sent:** a private report for the user on three failures
-of the paper's axioms. **Answered at the takeover:** question 4 (the proposed principles; ruling
-45). **To finish:** the catalogue of candidate axioms, part AG (two items). **In work (ruling
-44):** which weaker forms of the failed axioms single out the paper's formulas or others, and a
-plan for limit theorems (γ_h → 1); see "The weaker forms" at the end of this file. The last
-entries of this file ("After the batch", "State at the restart", "The weaker forms" and "After
-the takeover") say what is running, what waits and how to resume each.
+complete; rulings 39 to 46 are recorded. **Waiting for the user (nothing asked):** the review of
+the private draft of part (e) of task 2.1 (it gates Checkpoint 2, hence all Lean work of Stage 3);
+a reaction to the private report on three failures of the paper's axioms. **Done since the
+takeover:** ruling 44 (weaker forms of the failed axioms: private report, checked independently,
+sent; plan task 3.11; `notes/normative-parameters.md`, Section 3a); the note on normative
+parameters; catalogue part AG. **Running (the user asked at about 18:30 UTC to go on autonomously
+until blocked, pushing frequently):** catalogue parts IT and FC, one background agent each; see
+"After the takeover" at the end of this file for how to resume them.
 
 ## 1. What this project is
 
@@ -781,7 +780,19 @@ choices that compiling forced, for the user.
   `notes/normative-parameters.md`, tables of the normative parameters and other normative choices beyond the choice of axioms,
   with references to similar parameters in other theories (welfare economics first); kept current
   by the rule in Section 7. The forms of the private review of ruling 44 are entered (Section 3a).
-- Next for the main session: the follow-up of ruling 44 is done. Unless the user says otherwise:
-  the catalogue's parts on goal-free axioms and on freedom of choice, one agent at a time (check
-  their briefs of 9 December 2026 against rulings 38 to 46 first).
+- The follow-up of ruling 44 is done. The placeholder in ruling 46 (c) of `DECISIONS.md` and
+  `notes/what-belongs-where.md` (left by a script) is replaced by the user's words.
+- **Autonomous mode (10 December 2026, about 18:30 UTC).** The user: "go on autonomously until
+  you encounter a blocker that requires my input and you have nothing else you could meaningfully
+  do without me. do not stop before that because we want to use the time efficiently and i will
+  soon go to sleep. but keep pushing frequently."
+- **Running (started about 18:40 UTC), two background agents at once** (the user asked to use the
+  time efficiently): catalogue part IT (goal-free axioms; information theory and AI; file
+  `goal-free-information.md`, progress `PROGRESS-info.md`) and part FC (freedom of choice and game
+  forms; `freedom-and-game-forms.md`, `PROGRESS-freedom.md`), both in the private
+  `drafts/axiom-candidates/`, with the briefs `drafts/briefs-2026-12-10/brief-axcat-info.md` and
+  `brief-axcat-freedom.md` (checked against rulings 38 to 46; private commit `1baa20b`). To
+  resume without them: one new agent per part with its brief, told to continue from its
+  `PROGRESS-*.md`. When they finish: check their leads (by rerunning the scripts and recomputing
+  the smallest examples), spot-check references, and send the parts to the user.
 
