@@ -123,9 +123,8 @@ stand at the end of their lists.
 - **The goal-revelation development** is copied into the repository as the library `RevealingGoals`
   (task 3.10). The channel-capacity measure is always called `KlyubinEmpowerment` (Section 2.4).
 - **Step protocol** (Section 8.7, rules 35 to 40; rule 41, no axiom is required, added by ruling
-  46): specification before code, statements before
-  proofs, one step at a time, nothing in the repository that does not compile, and changes of this
-  plan as one recorded batch.
+  46): specification before code, statements before proofs, one step at a time, nothing in the
+  repository that does not compile, and changes of this plan as one recorded batch.
 - **Corrections.** The freeze of decision 1, postponed at Checkpoint 1, is listed with Stage 3 in
   Section 7.2 and is a conditional criterion of Checkpoint 3. The criteria of Checkpoints 2 and 3
   name the tasks and questions that the changes moved. The levels of the power metrics are treated
