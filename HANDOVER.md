@@ -21,11 +21,12 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 10 December 2026, about 18:40 UTC. Stage 2 (plan Version 3, approved by the user);
-task 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is
-complete; rulings 39 to 46 are recorded. **Waiting for the user (nothing asked):** the review of
-the private draft of part (e) of task 2.1 (it gates Checkpoint 2, hence all Lean work of Stage 3);
-a reaction to the private report on three failures of the paper's axioms. **Done since the
+Last update: 10 December 2026, about 18:40 UTC. Stage 2 (plan Version 3, approved by the user); task
+2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is complete;
+rulings 39 to 46 are recorded. **Waiting for the user (nothing asked):** the review of the private
+draft of part (e) of task 2.1 (it gates Checkpoint 2, hence all Lean work of Stage 3); nothing else:
+the "options for a repair" of the private report on three failures are, after ruling 46, axioms of
+their own, worked out in the report on weaker forms (its Section 7 now says so). **Done since the
 takeover:** ruling 44 (weaker forms of the failed axioms: private report, checked independently,
 sent; plan task 3.11; `notes/normative-parameters.md`, Section 3a); the note on normative
 parameters; catalogue part AG. **Running (the user asked at about 18:30 UTC to go on autonomously
@@ -770,7 +771,8 @@ choices that compiling forced, for the user.
   ask the user which axioms are "required"; put results (which candidate satisfies which axiom,
   what forces which form, what is incompatible) and ask only about candidates, data and scope.**
 - Waiting for the user, nothing asked now: the review of the private draft of part (e) (plan rule
-  35); a reaction to the report on the three failures (its Section 7, options for a repair).
+  35). (The reaction to Section 7 of the report on the three failures is no longer awaited: after
+  ruling 46 its options are axioms of their own, worked out in the report on weaker forms.)
 - Ruling 46 applied everywhere a text still put axioms up for choice (10 December 2026, about
   16:45 UTC): plan rule 41 and Section 1.6; Principle 1 of the introduction; privately the
   catalogue part AG (AG-4, Appendix E, the lead on Harsanyi, Section 4.5), the draft of part (e)
