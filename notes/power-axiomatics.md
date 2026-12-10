@@ -179,11 +179,20 @@ question, 3 December 2026; notes, not checked.)
 - *To become an impossibility theorem* (the user, 3 December 2026): no GAC/IP pair satisfies
   (C1)–(C6) with the strict part of (C3), within-step multiplicativity and (I1)–(I7) on one-shot
   synchronous products (exact hypotheses to be fixed when it is stated).
-- *Which to keep.* The user's working view: (C3) is more important than (I7). Reason given: when
-  γ_h^ζ > γ_r, the robot has an incentive to commit to everything at time zero and to cease to be
-  flexible (an argument to be made precise; it relates to the commitment results of the paper
-  and the dynamic-consistency note). Keeping (C3) need not lose all of (I7): a weakened (I7) under
-  option (b) or (c) above may still fix F = λ ld at the IP level; to be examined.
+- *The user's working view* (a view that guides the search, not a choice of axioms; ruling 46):
+  (C3) is more important than (I7). Reason given: when γ_h^ζ > γ_r, the robot has an incentive
+  to commit to everything at time zero and to cease to be flexible (an argument to be made
+  precise; it relates to the commitment results of the paper and the dynamic-consistency note).
+  Keeping (C3) need not lose all of (I7): a weakened (I7) under option (b) or (c) above may still
+  fix F = λ ld at the IP level.
+  *Examined* (10 December 2026, rulings 44 and 46; private report on weaker forms, checked
+  independently): (I7) with a component in which nothing moves fixes F = λ ld(·/f(1)) for every
+  f and leaves f free (`normative-parameters.md`, N17); the sequential composition of option (c),
+  with goals that are sets of terminal states, gives equation (2) exactly, without the delay
+  axiom; the undiscounted form of option (b), with persistent goals, gives (2) at γ_h = 1, where
+  the strict part of (C3) fails; one length corrected by the delay gives (2) up to the constants
+  of row N18. Each is an axiom of its own; when the full (I7) holds in the limit γ_h → 1 is plan
+  task 3.11.
 - *Way out (d): γ_h may depend on the game* (the user's idea, 3 December 2026; first look, not
   checked). Weaken the axioms so that γ_h = γ_h(Γ), with γ_h(Γ¹ × Γ²) = γ_h(Γ¹) γ_h(Γ²).
   - Where the weakening sits: (C4) and (C5) give, for a fixed game, a recursion function Φ with
