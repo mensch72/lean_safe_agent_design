@@ -213,6 +213,10 @@ to which Version 3 adds questions 11 to 13.
   having no decisions (Section 5.6). At the user's request (10 December 2026) the normative
   parameters and choices are tracked in `notes/normative-parameters.md` (Section 3.3).
 
+  Ruling 44 (10 December 2026): task 3.11 is added to Phase A of Stage 3, with the statements on
+  when the full composition axioms hold in the limit γ_h → 1 (persistent goals; terminal goals of
+  one length; trajectory goals), from a private review whose proofs were checked independently.
+
 ---
 
 ## 2. Purpose and scope
@@ -4332,12 +4336,12 @@ notes); the order of work is the order below.
 
 *Tasks.*
 
-*Phase A: axioms (tasks 3.8, 3.4 and 3.5, in this order).* It starts from the statements of the
-trial of task 2.1, which the user has reviewed at Checkpoint 2, and proves them. A definition (the
-domain in the representation fixed at Checkpoint 2, an abstract object, an operation, an axiom as a
-predicate) moves from `Trial/` into `Models/` or `Power/Axioms` at the start of the phase; a theorem
-moves when it is proved, since the library admits no `sorry`. Neither is reworded on the way (rule
-37). Like the whole stage, the phase starts after Checkpoint 2 (Section 7.2).
+*Phase A: axioms (tasks 3.8, 3.4, 3.5 and 3.11, in this order).* It starts from the statements of
+the trial of task 2.1, which the user has reviewed at Checkpoint 2, and proves them. A definition
+(the domain in the representation fixed at Checkpoint 2, an abstract object, an operation, an axiom
+as a predicate) moves from `Trial/` into `Models/` or `Power/Axioms` at the start of the phase; a
+theorem moves when it is proved, since the library admits no `sorry`. Neither is reworded on the way
+(rule 37). Like the whole stage, the phase starts after Checkpoint 2 (Section 7.2).
 
 - 3.8 The axiomatic characterisations of the power metrics (GAC, IP, PP, TP, LP, and the trajectory
   count), as a main task (decisions 15 and 16; the user's decisions of 3 December 2026), each split
@@ -4458,6 +4462,57 @@ moves when it is proved, since the library admits no `sorry`. Neither is reworde
   families and goal sets with volumes in place of the goal weights, without a goal-averaging measure
   (rulings 3 and 21), and the landing bound with Assumption A; an example of a goal about goals, and
   the predicates for the special goal types of Section 5.5.
+- 3.11 Limit theorems for the composition axioms (ruling 44; statements to prove later). Ruling 44
+  asks when the full forms of the composition axioms that fail as printed, (I7), (P8), (T8) and
+  (L5), hold in the limit γ_h → 1 under special conditions. A private review of 10 December 2026
+  proposes the statements (a) to (e) below; an independent check re-derived its proofs by hand
+  and corrected two statements and several gaps (both private). Their conclusions are checked on
+  random examples in exact arithmetic; none is a theorem yet (rule 7). Setting, for all of them:
+  two finite acyclic models of the first domain with one human; their synchronous product, in
+  which a component that has ended stays at its last state and the human's policy for a pair of
+  goals is the product of the two component policies (one reading of the product, task 3.8 (b));
+  equation (1) with one γ_h in (0, 1]; equation (2) with ζ ≥ 1. Δ_I = I(s¹, s²) − I(s¹) − I(s²) is
+  the defect of (I7), and Δ_P, Δ_T, Δ_L are those of (P8), (T8), (L5). τ_i is the first time at
+  which the goal gⁱ holds under the policy for it (∞ if never), H_i the height of sⁱ, N the number
+  of pairs of goals. The limits are over ℝ; the exact identities, in log-free form, over the
+  generic field.
+  (a) Persistent goals (every goal closed under successors), under (G1):
+  0 ≤ Δ_I ≤ log₂(1 + ζ(1 − γ_h) · N · min(H₁, H₂)). So (I7) holds in the limit γ_h → 1, and
+  exactly at γ_h = 1, where the strict part of (C3) fails. The limit is not uniform: for every
+  γ_h < 1 a fan of k sure branches of suitable length has 2^Δ_I ≥ (1 + kγ_h^ζ)/4. Without (G1) the
+  bound fails (the chain of two states s → t with the one goal {t}). A proof needs: C = E[γ_h^τ;
+  τ < ∞] under (1); the capability of a pair of goals is E[γ_h^max(τ₁,τ₂); τ₁, τ₂ < ∞], at least
+  E[γ_h^(τ₁+τ₂); τ₁, τ₂ < ∞] = C¹ · C² by the independence of the two plays; 1 − γ^m ≤ m(1 − γ);
+  a^ζ − b^ζ ≤ ζ(a − b) for 0 ≤ b ≤ a ≤ 1. The first-order term in 1 − γ_h is a second statement.
+  (b) Goals that are sets of terminal states, every play from sⁱ of the same length T_i:
+  2^I(s¹,s²) · γ_h^(ζ min(T₁, T₂)) = 2^I(s¹) · 2^I(s²) for every γ_h, so
+  Δ_I = ζ · min(T₁, T₂) · log₂(1/γ_h) → 0; with this correction (I7) holds exactly. The same holds
+  for trajectory goals that are the complete plays, on trees whose leaves all lie at one height.
+  (c) Trajectory goals on trees (step G0 of task 3.8 (g)): the limit holds for prefix events (the
+  goal "the play passes through x"; persistent, so (a) applies) and for complete plays of one length
+  ((b)). It fails for singleton goals (a goal holds at one state only): at γ_h = 1 the product's
+  count is less than the product of the two counts whenever both trees have height at least 1; on
+  trees whose leaves all lie at one height it is Σ_n A¹_n A²_n, with A_n the ζ-weighted number of
+  paths of n steps. In the chain s → t with the goals {s} and {t}, Δ_I = −log₂(1 + γ_h^ζ) → −1.
+  (d) Level P: with one human P = ξ·I, so (a) to (c) carry over to Δ_P = ξ·Δ_I. With several humans
+  there is no analogue: even where every I_h adds exactly, equation (3) does not (two humans with
+  2^I_h equal to (1, 2) in one component and (2, 1) in the other, ξ = 1). Exact for every number of
+  humans is only the shift form of (P5) with a static component in which every human has the same
+  number of goals.
+  (e) Levels T and L: no limit in γ_h. In the chain s → t with the one goal {s, t}, P = 0 at every
+  state for every γ_h, and Δ_T = log₂(1 + γ_r), so (T8) and (L5) fail in the limit γ_h → 1 even
+  with persistent goals. Where P adds exactly ((a) at γ_h = 1, or (b) after its correction), the
+  defect of the third form of equation (4) at the level T is a covariance term: for plays of one
+  length with values of P in [0, M] it is O(η²) as η → 0, and the uncorrected defect is O(γ_r) as
+  γ_r → 0; as η → 0 the level T, rescaled, tends to the normalised first form, which (T4) excludes
+  as the review reads it. The level L adds no defect of its own when T adds, and inherits that of
+  T; the limit ρ → 0 does not remove it.
+  Status: candidate statements. The task is scheduled after the necessity results for GAC and IP
+  of task 3.8 (d), whose operations (the product of (I7) and its readings) it uses. The weaker
+  forms of the failing axioms that the same review examines (which formulas satisfy each, what
+  each forces, which are incompatible) are axioms of their own, stated under step (c) of task 3.8
+  with new codes (ruling 46: none is required); the parameters and functions their forms leave
+  free are in `notes/normative-parameters.md`.
 
 *Phase B: formulas and their consequences (tasks 3.1, 3.2, 3.3, 3.6, 3.7, 3.9 and 3.10).* For each
 level it begins once Phase A has delivered that level's form, or its impossibility theorems and the
@@ -4568,8 +4623,8 @@ checkpoint note says so. Phase B, for the levels whose form Phase A has delivere
 3.3 and 3.6 proved without changes to the core (or with one batched change, explained in the note),
 task 3.6 without the harmful policy model as long as question E4 is open; one worked example over ℚ
 with exact numbers. For the stage: a claims audit, which compares the scope of every claim in the
-stage's documents with the Lean statement cited for it; a checkpoint note. Tasks 3.7, 3.9 and 3.10
-are not criteria (for task 3.9: question A2, answered).
+stage's documents with the Lean statement cited for it; a checkpoint note. Tasks 3.7, 3.9, 3.10
+and 3.11 are not criteria (for task 3.9: question A2, answered).
 
 #### Stage 4: responsibility, steerability, ambiguity and groups
 

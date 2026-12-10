@@ -635,7 +635,7 @@ The project lead's decisions are recorded as numbered rulings and as answers to 
 | Ruling 41 | 10 Dec 2026 | The candidates that are to satisfy the truncation axiom have $\rho = 1$; other values stay as candidates known to fail it | 10, 13 |
 | Ruling 42 | 10 Dec 2026 | Which axioms on who is counted are required is decided once their table is complete; the numbers given at a cut are continuation values for the set of humans of the evaluation; the unborn can count indirectly, through the goals and choices of those alive | 10, 11, 13 |
 | Ruling 43 | 10 Dec 2026 | Within a round, a player's information state keeps a trace of its own action, which only the joint law of the later draws reads | 6, 13 |
-| Ruling 44 | 10 Dec 2026 | For the paper's axioms that fail as printed, weaker forms are sought now, and the full forms are to be proved later as limits under special conditions | none |
+| Ruling 44 | 10 Dec 2026 | For the paper's axioms that fail as printed, weaker forms are sought now, and the full forms are to be proved later as limits under special conditions (done for now: a private report, checked; plan task 3.11) | none |
 | Ruling 45 | 10 Dec 2026 | The six proposed principles are confirmed for now | 3, 13 |
 | Ruling 46 | 10 Dec 2026 | Goals do not end at death, and a dead human has no decisions; no axiom is required: the work proves which candidates satisfy which axioms, which axioms force which forms, and which are incompatible | 11, 13 |
 | Answer 1 | 4 Dec 2026 | The volumes of a human's goals are given with the goal set | 5 |

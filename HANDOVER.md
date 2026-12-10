@@ -724,8 +724,9 @@ choices that compiling forced, for the user.
   out the paper's formula or another; every number checked by a script. (2) A task in `plan.md`
   with the statements to prove later (the full forms in the limit γ_h → 1; trajectory goals of
   one length; persistent goals). (3) This entry kept current.
-- *State.* After the takeover an agent works on it (see "After the takeover"). To resume: read
-  `PROGRESS.md` there and the brief `drafts/briefs-2026-12-10/brief-weaker-forms.md`.
+- *State.* Done for now (10 December 2026): the report, checked independently and corrected,
+  sent to the user; plan task 3.11; Section 3a of `notes/normative-parameters.md` (see "After the
+  takeover").
 
 **After the takeover (10 December 2026, from 15:40 UTC).**
 
@@ -749,14 +750,16 @@ choices that compiling forced, for the user.
     private commits up to `ce07f6c`, folder `reviews/2026-12-10-weaker-forms/`: `report.md` with
     the summary table in Section 0, the limit theorems LT1 to LT5 in Section 5, what is checked
     in Section 6; four scripts, all pass). Most "forces" and incompatibility statements are by
-    hand only. Still to do by the main session: check the derivations, send the report to the
-    user, write the plan's task on the limit theorems from Section 5.
-  - *Independent check of that report: running* (started 10 December 2026, about 17:45 UTC), one
-    agent in the background, brief `drafts/briefs-2026-12-10/brief-check-weaker-forms.md`
-    (private commit `5aea1be`). It writes only `CHECK.md` and `check_*.py` in the same folder and
-    never edits `report.md`; Section 5 first. To resume: read `CHECK.md` and that brief. After it:
-    apply its corrections to `report.md`, send the report to the user, write the plan's task on
-    the limit theorems, enter the forms' free parameters in `notes/normative-parameters.md`.
+    hand only. Done since: the derivations checked, the report corrected and sent, the plan's
+    task 3.11 written (next item).
+  - *Independent check of that report: done* (10 December 2026, about 18:10 UTC; private commits
+    `e7ae834`, `73ed0e5`: `CHECK.md`, `check_s5_limits.py`, `check_s234_forces.py`, both pass).
+    No result reversed; two statements of Section 5 were wrong as written (the plan line of LT1
+    needs (G1); "ρ → 0 likewise" in LT5) and several proofs had fillable gaps. The main session
+    applied all 15 corrections to `report.md` (private commit `317acce`; the four scripts of the
+    report still pass), added task 3.11 to the plan (Stage 3, Phase A: the limit theorems) and
+    Section 3a (rows N17 to N20; cells of N3 and N5) to `notes/normative-parameters.md`. The
+    corrected report was sent to the user; no question is put (ruling 46).
 - **Answered: ruling 46** (10 December 2026, about 16:30 UTC). Put to the user: which of the
   proposed axioms on who is counted are required. The user: goals do not depend on being alive
   and can be attained after death; a dead human has no decision nodes, or one action, "remaining
@@ -777,9 +780,8 @@ choices that compiling forced, for the user.
 - **Done (10 December 2026, about 17:30 UTC), at the user's request:**
   `notes/normative-parameters.md`, tables of the normative parameters and other normative choices beyond the choice of axioms,
   with references to similar parameters in other theories (welfare economics first); kept current
-  by the rule in Section 7. Pending there: the forms of the private review of ruling 44, once
-  checked and shown to the user.
-- Next for the main session after that: the follow-up of ruling 44. Then, unless the user says
-  otherwise:
-  the catalogue's parts on goal-free axioms and on freedom of choice, one agent at a time.
+  by the rule in Section 7. The forms of the private review of ruling 44 are entered (Section 3a).
+- Next for the main session: the follow-up of ruling 44 is done. Unless the user says otherwise:
+  the catalogue's parts on goal-free axioms and on freedom of choice, one agent at a time (check
+  their briefs of 9 December 2026 against rulings 38 to 46 first).
 

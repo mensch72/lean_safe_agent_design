@@ -1241,7 +1241,11 @@ paper's formula or another formula; where goals as sets of states are intractabl
 goals first. The plan gets a task with statements to prove later, on when the full forms hold in the
 limit γ_h → 1 under special conditions (trajectory goals of one length; persistent goals).
 
-Status: in work. The results go to a private report, because it quotes the unpublished paper.
+Status: done for now (10 December 2026). The results are in a private report, because it quotes
+the unpublished paper; its hand proofs were re-derived by an independent check, which corrected
+two statements and filled several gaps, and the corrected report was sent to the user. Applied:
+task 3.11 of the plan (Stage 3, Phase A: the limit theorems); Section 3a of
+`notes/normative-parameters.md` (the parameters and functions the weaker forms leave free).
 
 ### Ruling 45. The proposed principles are confirmed for now
 

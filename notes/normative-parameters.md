@@ -38,9 +38,9 @@ as such.
 |---|---|---|---|---|---|---|
 | N1 | γ_h | (1), capability | How much a goal reached one round later counts: the human's impatience in reaching goals. A hazard that ends the world at rate λ adds λ to the rate (specification Section 2.9). | (0, 1) in the paper; (C3) excludes 1 | None: the paper sets the transforms of Proposition 1 to f^G = id, F^G = γ_h · id as a "pragmatic" choice (N2). Axioms that would select this choice are sought (`power-axiomatics.md`). | The discount factor of discounted utility (Samuelson 1937); stationarity and impatience (Koopmans 1960); for the hazard reading, survival-weighted discounting under an uncertain lifetime (Yaari 1965). |
 | N2 | f^G, F^G | (1) | How the probability of reaching a goal, and the time it takes, enter the capability. | The paper: f^G = id, F^G = γ_h · id | Claimed by the paper: Proposition 1 gives a form with the two transforms free; the choice is not derived. | f^G = id makes the capability an expected (discounted) indicator of success, linear in probabilities as in expected utility (von Neumann and Morgenstern 1944). |
-| N3 | ζ | (2), individual power | Preference for reliable over unreliable goal attainment: with the same total, concentrated capabilities count more for ζ > 1. | ζ > 1; the paper argues for ζ = 2 | Claimed by the paper: Proposition 2, f(x) = αx^ζ from (I1)–(I6); under review (E2; ruling 44). | The power sum Σ p^q of Hill numbers (Hill 1973) and of Rényi entropy of order q (Rényi 1961), where the weights sum to 1; capabilities need not. Where every capability is 0 or 1, 2^(I_h) is the number of goals reached for sure, whatever ζ: the cardinality ranking of opportunity sets (Pattanaik and Xu 1990). |
+| N3 | ζ | (2), individual power | Preference for reliable over unreliable goal attainment: with the same total, concentrated capabilities count more for ζ > 1. | ζ > 1; the paper argues for ζ = 2 | Claimed by the paper: Proposition 2, f(x) = αx^ζ from (I1)–(I6); under review (E2; ruling 44). Weaker forms (Section 3a, same status): under R1 the delay forms of (I6), or the form of (I7) for plays of one length, give f a power, and ζ stays the only free parameter at the level I; the static form of (I7) alone leaves the function φ (N17); under R2 see N18 and N19. | The power sum Σ p^q of Hill numbers (Hill 1973) and of Rényi entropy of order q (Rényi 1961), where the weights sum to 1; capabilities need not. Where every capability is 0 or 1, 2^(I_h) is the number of goals reached for sure, whatever ζ: the cardinality ranking of opportunity sets (Pattanaik and Xu 1990). |
 | N4 | ξ | (3), aggregate power | Aversion to inequality of power between humans: the least powerful count most. | ξ > 0 | Claimed by the paper: Proposition 4, f^P(x) = −α2^(−ξx) from (P0)–(P5) with (P6) or (P7); under review (E2; ruling 44). | Exactly an equally distributed equivalent: with n humans and W_h = 2^(I_h), P = ξ · log₂ E_A − log₂ n, where E_A is Atkinson's (1970) equally distributed equivalent of the W_h with inequality aversion ε = 1 + ξ; equivalently, of the I_h, the Kolm–Pollak form (Kolm 1976; Pollak 1971) with κ = ξ ln 2. The term −log₂ n: P is a total, not a mean, so adding a human lowers P (row C5). In form a priority view (Parfit 1997). |
-| N5 | η | (4), the term 2^(−ηP) of each state | Aversion to inequality of aggregate power over time. | η > 0 (a sign the paper chooses) | Claimed by the paper: Proposition 5 (three forms; the paper takes the third). | Exactly: T = η · P* − log₂ Σ_u γ_r^u, where P* is the constant power with the same discounted sum of 2^(−ηP), a discounted Kolm–Pollak equivalent with κ = η ln 2; in W = 2^P a constant relative aversion 1 + η, the role of the elasticity of marginal utility in the Ramsey rule, also written η (Ramsey 1928; Stern 2007). Its pairing with ρ resembles intertemporal substitution against risk aversion (Epstein and Zin 1989), by analogy only (specification Section 6.7). |
+| N5 | η | (4), the term 2^(−ηP) of each state | Aversion to inequality of aggregate power over time. | η > 0 (a sign the paper chooses) | Claimed by the paper: Proposition 5 (three forms; the paper takes the third). Weaker forms (Section 3a, same status): the form of (T8) with a static component leaves the second or the third form, η of either sign; (T4), as the paper's appendix reads it, selects the third, η > 0; the forms of (T8) for constant plays of the same length and for full additivity force the first form (no aversion to inequality over time), which (T4) excludes. | Exactly: T = η · P* − log₂ Σ_u γ_r^u, where P* is the constant power with the same discounted sum of 2^(−ηP), a discounted Kolm–Pollak equivalent with κ = η ln 2; in W = 2^P a constant relative aversion 1 + η, the role of the elasticity of marginal utility in the Ramsey rule, also written η (Ramsey 1928; Stern 2007). Its pairing with ρ resembles intertemporal substitution against risk aversion (Epstein and Zin 1989), by analogy only (specification Section 6.7). |
 | N6 | γ_r | (4) | The robot's discounting of later states' powerlessness: social time preference. | (0, 1) | Claimed by the paper: a parameter of the forms of Proposition 5. | The pure rate of social time preference (Ramsey 1928, who rejected discounting later generations' welfare on ethical grounds; Koopmans 1960; Stern 2007). |
 | N7 | ρ | (4), outside the expectation | Aversion to uncertainty across trajectories. | ρ > 0; ρ = 1 is the user's default, and the candidates meant to satisfy truncation have ρ = 1 (ruling 41) | Claimed by the paper: Proposition 6 (three forms). Proved on paper and checked by computation, not in Lean: in the paper's ranges the paper's L satisfies the truncation axiom exactly when ρ = 1 (specification Section 8.7). | Exactly: L/ρ is the certainty equivalent of T under exponential utility with absolute risk aversion ρ ln 2 (Pratt 1964; Arrow 1965); ρ = 1 is risk neutrality on the scale 2^(−T). Separating risk attitude from time attitude: Kreps and Porteus (1978); Epstein and Zin (1989). |
 | N8 | β_r | (5), the robot's policy | How decidedly the robot prefers actions after which long-term power is higher; β_r = ∞ is maximisation. | β_r > 0; the paper also uses β_r = ∞ | None: the policy is not derived from axioms (plan Section 3.3). | Exactly a logit rule: with a = −log₂ E 2^(−L(x′)) for the action, π_r ∝ e^(β_r ln 2 · a), precision β_r ln 2: logit choice (Luce 1959), quantal response (McKelvey and Palfrey 1995). Alternatives to maximising: satisficing (Simon 1955), aspiration-based rules (Dima et al. 2025). |
@@ -57,6 +57,26 @@ as such.
 | N14 | the rate in Y_h | Y_h (Section 6.7) | Whose discounting counts in a human's own trajectory quantity: the robot's γ_r or the human's γ_h. | Open: a choice of the candidate | None. | Aggregating people with different discount rates (Jackson and Yariv 2015). |
 | N15 | rate rule | Every metric (ruling 27; ruling 20 (ii)) | Discount rates may depend on the human and the state; one rate rule for all models of one modeller. | Per candidate | None. | As N14. |
 | N16 | I° | The term of a human who is not alive in the sum (3), rule FIX(I°) (private catalogue part AG, Section 4.2) | The power at which someone not alive is counted. | Open; "no gain from a death" (bystander form) holds under (A) and (C) with FIX(I°) exactly when I° ≤ 0 (derived once) | None. | Exactly a critical level: (A) with FIX(I°) adds the living from the level I° (critical-level utilitarianism, Blackorby, Bossert and Donaldson 1995, 2005). |
+
+## 3a. Parameters and functions left free by weaker forms of the paper's axioms (ruling 44)
+
+The paper's axioms (I7), (P8), (T8), (L5) (composition) and (I6), (P5) (delay) fail as printed
+(`questions.md`, E2). A private review of 10 December 2026 states weaker forms of each, as axioms
+of their own (none is required, ruling 46), and derives what each forces together with the first
+claim of the paper's proposition at its level. Where a form leaves something free, it is listed
+here. Status of every row: *proved on paper* in that review, its proofs re-derived by an
+independent check, its numbers *checked by computation*; none is in Lean. Two readings of "across
+all games" matter: R1, one function per level for all games while γ_h varies between them (the
+paper's reading); R2, one γ_h for all games.
+
+| # | Symbol | Where | What it expresses | Range; values in use | Left free by (status) | Similar elsewhere |
+|---|---|---|---|---|---|---|
+| N17 | φ | (2): I_h = λ log₂ Σ_g φ(C^g) | How one goal's capability counts in a human's power. | Continuous, strictly increasing, φ(0) = 0, φ(1) = 1; strictly convex with (I5). The paper: φ(x) = x^ζ (N3) | The form of (I7) with a static component (one in which nothing moves), with the first claim of Proposition 2: it fixes the outer transform for every φ and leaves φ free. | The transform g of generalised utilitarianism, Σ_i g(u_i) (Blackorby, Bossert and Donaldson 2005), here summed over goals, not persons; x^ζ is its member with constant elasticity, as in Atkinson (1970). |
+| N18 | κ | (2): 2^(I_h/λ) = m + κ Σ_(g ∌ s) C^g^ζ, with m the number of goals that contain the current state s | How goals still to be reached weigh against goals reached now, beyond discounting. | κ > 0; κ = 1 under R1 (the paper's). Under R2 free; the delay form with the same goals bounds it, κ < κ_max (κ_max = 4/3 at γ_h = 1/2, ζ = 2) | Under R2: the form of (I7) for plays of one length, corrected by the delay, leaves f(1) and an additive constant free; with the static form of (I7) the constant is fixed and κ = α/f(1) remains. Likewise the delay form of (I6) with the same goals, under random delays. | The present-bias factor β of quasi-hyperbolic discounting, which weighs every later period against the present by one extra factor (Phelps and Pollak 1968; Laibson 1997); the certainty effect (Allais 1953; Kahneman and Tversky 1979). Analogies of role. |
+| N19 | Θ | (2) and (3): f(x) = x^ζ · Θ(log_(γ_h) x) at the level I; f^P(x) = −2^(−ξx) · Θ(x) at the level P | A factor that repeats in every band between successive powers of γ_h (level I) or with period 1 (level P). | Θ > 0, periodic with period 1, such that f stays increasing; Θ constant gives the paper's forms. Which Θ keep f strictly convex is open | Under R2 with sure delays only: the delay forms of (I6) (new goals) and of (P5) (printed form on models with weakened coverage). Random delays, or R1, make Θ constant. | No normative counterpart known: the familiar non-constant solutions of a functional equation restricted to a discrete set of shifts (Aczél 1966). |
+| N20 | F^P, F^T, F^L | The outer transforms at the levels P, T and L | How the aggregate is scaled where it feeds the next level (P enters T, T enters L, L enters the policy (5) with β_r). | Strictly increasing; the paper's forms are affine in log₂ | The ordinal forms: of (P5) (a static shift, or the printed form on models with weakened coverage), of (T7) (a static shift) and of (L4) (a static shift) fix the inner function and leave the outer transform free; the form of (T8) for plays of one state fixes F^T only on a discrete set. The cardinal forms fix it up to a constant (K2). | Ordinal against cardinal welfare: an increasing transform of a welfare function keeps its ordering but changes how it trades off in a further aggregation, across time or risk (Kreps and Porteus 1978; Epstein and Zin 1989). |
+
+Scales and additive constants that these forms leave free are conventions (K1, K2).
 
 ## 4. Normative choices that are not numbers
 
@@ -87,14 +107,18 @@ as such.
 
 - 10 December 2026: started, from the paper's equations, the plan (Section 3.3), the
   specification and the rulings up to 46. No row yet names a theorem proved in Lean.
-- Pending: the private review of 10 December 2026 on weaker forms of the paper's composition and
-  delay axioms (ruling 44) derives forms that leave further parameters or functions free. They are
-  entered here once checked and shown to the user.
+- 10 December 2026: Section 3a (rows N17 to N20) and the cells of N3 and N5, from the private
+  review on weaker forms of the paper's composition and delay axioms (ruling 44), after its
+  independent check.
 
 ## References
 
+- Aczél, J. (1966) *Lectures on Functional Equations and Their Applications*. New York: Academic
+  Press.
 - Adler, M.D. (2012) *Well-Being and Fair Distribution: Beyond Cost-Benefit Analysis*. Oxford
   University Press.
+- Allais, M. (1953) 'Le comportement de l'homme rationnel devant le risque: critique des postulats
+  et axiomes de l'école américaine', *Econometrica*, 21(4), pp. 503–546.
 - Arrow, K.J. (1965) *Aspects of the Theory of Risk-Bearing*. Helsinki: Yrjö Jahnssonin Säätiö.
 - Atkinson, A.B. (1970) 'On the measurement of inequality', *Journal of Economic Theory*, 2(3),
   pp. 244–263.
@@ -123,12 +147,16 @@ as such.
   54(2), pp. 427–432.
 - Jackson, M.O. and Yariv, L. (2015) 'Collective dynamic choice: the necessity of time
   inconsistency', *American Economic Journal: Microeconomics*, 7(4), pp. 150–178.
+- Kahneman, D. and Tversky, A. (1979) 'Prospect theory: an analysis of decision under risk',
+  *Econometrica*, 47(2), pp. 263–291.
 - Kappel, K. (1997) 'Equality, priority, and time', *Utilitas*, 9(2), pp. 203–225.
 - Kolm, S.-C. (1976) 'Unequal inequalities. I', *Journal of Economic Theory*, 12(3), pp. 416–442.
 - Koopmans, T.C. (1960) 'Stationary ordinal utility and impatience', *Econometrica*, 28(2),
   pp. 287–309.
 - Kreps, D.M. and Porteus, E.L. (1978) 'Temporal resolution of uncertainty and dynamic choice
   theory', *Econometrica*, 46(1), pp. 185–200.
+- Laibson, D. (1997) 'Golden eggs and hyperbolic discounting', *Quarterly Journal of Economics*,
+  112(2), pp. 443–477.
 - Luce, R.D. (1959) *Individual Choice Behavior: A Theoretical Analysis*. New York: Wiley.
 - McKelvey, R.D. and Palfrey, T.R. (1995) 'Quantal response equilibria for normal form games',
   *Games and Economic Behavior*, 10(1), pp. 6–38.
@@ -138,6 +166,8 @@ as such.
 - Parfit, D. (1997) 'Equality and priority', *Ratio*, 10(3), pp. 202–221.
 - Pattanaik, P.K. and Xu, Y. (1990) 'On ranking opportunity sets in terms of freedom of choice',
   *Recherches Économiques de Louvain*, 56(3–4), pp. 383–390.
+- Phelps, E.S. and Pollak, R.A. (1968) 'On second-best national saving and game-equilibrium
+  growth', *Review of Economic Studies*, 35(2), pp. 185–199.
 - Pollak, R.A. (1971) 'Additive utility functions and linear Engel curves', *Review of Economic
   Studies*, 38(4), pp. 401–414.
 - Pratt, J.W. (1964) 'Risk aversion in the small and in the large', *Econometrica*, 32(1–2),

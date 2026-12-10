@@ -778,8 +778,10 @@ Added after the review:
     - Recorded: the plan gets a task with statements to prove later, on when the full forms
       hold in the limit γ_h → 1 under special conditions (trajectory goals of one length;
       persistent goals).
-    - Status: in work; the results go to a private report (it quotes the unpublished paper),
-      and what the plan needs of them goes to the plan.
+    - Status: done for now (10 December 2026). The private report (it quotes the unpublished
+      paper), checked independently and corrected, was sent to the user; the plan has task
+      3.11 (the limit theorems); the free parameters of the forms are in
+      `normative-parameters.md`, Section 3a.
 45. **The proposed principles are confirmed for now** (10 December 2026). Question 4 of
     Section 13 of `model-design-summary.md`: confirm or correct the proposed principles P4
     (generality stops at vacuity), P5 (what belongs where), P6 (every model is someone's), P7
