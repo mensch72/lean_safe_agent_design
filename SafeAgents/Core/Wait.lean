@@ -4,13 +4,15 @@ import SafeAgents.Core.Dist.FinDist
 # Laws of waiting times
 
 The family of laws of the time that a step takes (`notes/model-design.md`, Section 2.3).  Given
-the move, the wait is made of *pieces*: `n` time units of the model; a clock of rate `Λ` (an
-exponential time); a clock of rate `Λ` cut off before `n` time units, with the survival
-probability `s`.  A **law of a waiting time** is a finite mixture of finite sequences of pieces:
+the move, the wait is made of *pieces*: a fixed duration `d`, any number that is not negative; a
+clock of rate `Λ` (an exponential time); a clock of rate `Λ` cut off before the time `d`, with
+the survival probability `s`.  Time is one real variable on a single scale for all models: no
+model has a time unit of its own, and a fixed duration is not a whole number of anything
+(`notes/what-belongs-where.md`, ruling 38).  A **law of a waiting time** is a finite mixture of finite sequences of pieces:
 with the listed probabilities one sequence is taken, and its pieces are waited for one after
 another.  The empty sequence is "no wait".
 
-* `WaitPiece`, `WaitLaw`, and the constructions `WaitLaw.none`, `units`, `seq`, `mix`;
+* `WaitPiece`, `WaitLaw`, and the constructions `WaitLaw.none`, `fixed`, `seq`, `mix`;
 * well-formedness `WaitLaw.WF`, with the Boolean checker `WaitLaw.wfB` (`wfB_iff`);
 * the change of scalars `WaitPiece.mapK`, `WaitLaw.mapK`, with `WaitLaw.wf_mapK_iff`;
 * the standard weight of a metric, `WaitLaw.discount` (Section 2.7), as a definition only: the
@@ -52,30 +54,30 @@ variable {K L : Type}
 
 /-- a piece of a waiting time -/
 inductive WaitPiece (K : Type) : Type
-  /-- `n` time units of the model -/
-  | units (n : ℕ)
+  /-- the fixed duration `d` -/
+  | fixed (d : K)
   /-- an exponential clock of rate `rate` -/
   | clock (rate : K)
-  /-- a clock of rate `rate`, given that it rings within `n` time units; `surv` is the
+  /-- a clock of rate `rate`, given that it rings before the time `d`; `surv` is the
   probability that it does not -/
-  | cut (rate : K) (n : ℕ) (surv : K)
+  | cut (rate : K) (d : K) (surv : K)
 
 /-- **A law of a waiting time**: a finite mixture of finite sequences of pieces -/
 abbrev WaitLaw (K : Type) : Type := FinDist K (List (WaitPiece K))
 
 /-- change of scalars of a piece -/
 def WaitPiece.mapK (φ : K → L) : WaitPiece K → WaitPiece L
-  | .units n => .units n
+  | .fixed d => .fixed (φ d)
   | .clock r => .clock (φ r)
-  | .cut r n s => .cut (φ r) n (φ s)
+  | .cut r d s => .cut (φ r) (φ d) (φ s)
 
 namespace WaitLaw
 
 /-- no wait -/
 def none [One K] : WaitLaw K := FinDist.pure []
 
-/-- `n` time units -/
-def units [One K] (n : ℕ) : WaitLaw K := FinDist.pure [WaitPiece.units n]
+/-- the fixed duration `d` -/
+def fixed [One K] (d : K) : WaitLaw K := FinDist.pure [WaitPiece.fixed d]
 
 /-- the two waits one after another, independently -/
 def seq [Mul K] (l₁ l₂ : WaitLaw K) : WaitLaw K := l₁.bind fun p => l₂.map fun q => p ++ q
@@ -89,12 +91,12 @@ def mapK (φ : K → L) (l : WaitLaw K) : WaitLaw L :=
 
 end WaitLaw
 
-/-- a well-formed piece: positive rates, a positive number of units for a cut clock, and a
-survival probability strictly between 0 and 1 -/
-def WaitPiece.WF [Zero K] [One K] [LT K] : WaitPiece K → Prop
-  | .units _ => True
+/-- a well-formed piece: a fixed duration that is not negative, positive rates, a positive
+cut-off time for a cut clock, and a survival probability strictly between 0 and 1 -/
+def WaitPiece.WF [Zero K] [One K] [Preorder K] : WaitPiece K → Prop
+  | .fixed d => 0 ≤ d
   | .clock Λ => 0 < Λ
-  | .cut Λ n s => 0 < Λ ∧ 0 < n ∧ 0 < s ∧ s < 1
+  | .cut Λ d s => 0 < Λ ∧ 0 < d ∧ 0 < s ∧ s < 1
 
 /-- **a well-formed law**: a probability whose charged sequences have well-formed pieces -/
 def WaitLaw.WF [Semiring K] [PartialOrder K] (l : WaitLaw K) : Prop :=
@@ -103,9 +105,9 @@ def WaitLaw.WF [Semiring K] [PartialOrder K] (l : WaitLaw K) : Prop :=
 /-! ### The Boolean checker -/
 
 private def WaitPiece.wfB [Zero K] [One K] [LinearOrder K] : WaitPiece K → Bool
-  | .units _ => true
+  | .fixed d => decide (0 ≤ d)
   | .clock Λ => decide (0 < Λ)
-  | .cut Λ n s => decide (0 < Λ) && decide (0 < n) && decide (0 < s) && decide (s < 1)
+  | .cut Λ d s => decide (0 < Λ) && decide (0 < d) && decide (0 < s) && decide (s < 1)
 
 private theorem WaitPiece.wfB_iff [Zero K] [One K] [LinearOrder K] (p : WaitPiece K) :
     p.wfB = true ↔ p.WF := by
@@ -123,8 +125,9 @@ theorem WaitLaw.wfB_iff [Semiring K] [LinearOrder K] (l : WaitLaw K) : l.wfB = t
 private theorem WaitPiece.wf_mapK_iff [Semiring K] [LinearOrder K] [Semiring L] [PartialOrder L]
     (φ : K →+* L) (hφ : StrictMono φ) (p : WaitPiece K) : (p.mapK φ).WF ↔ p.WF := by
   have h0 : ∀ w : K, 0 < φ w ↔ 0 < w := fun w => by rw [← map_zero φ]; exact hφ.lt_iff_lt
+  have h0' : ∀ w : K, 0 ≤ φ w ↔ 0 ≤ w := fun w => by rw [← map_zero φ]; exact hφ.le_iff_le
   have h1 : ∀ w : K, φ w < 1 ↔ w < 1 := fun w => by rw [← map_one φ]; exact hφ.lt_iff_lt
-  cases p <;> simp [WaitPiece.mapK, WaitPiece.WF, h0, h1]
+  cases p <;> simp [WaitPiece.mapK, WaitPiece.WF, h0, h0', h1]
 
 /-- **well-formedness of a law transfers** along a strictly monotone ring homomorphism, both
 ways -/
@@ -150,22 +153,25 @@ theorem WaitLaw.wf_mapK_iff [Semiring K] [LinearOrder K] [Semiring L] [PartialOr
 
 /-! ### The standard weight (Section 2.7), as a definition
 
-`discount ω γ` is the weight function of a metric with the rate `ω`, where `γ` stands for the
-factor of one time unit of the model.  It is multiplicative: a sequence gets the product of the
-weights of its pieces, a mixture the average. -/
+`discount ω χ` is the weight function of a metric with the rate `ω`, where `χ d` stands for the
+factor of the fixed duration `d`: over the real numbers it is `exp (-(ω * d))`.  A general field
+has no exponential function, so the factors are given beside the rate; that they belong to the
+rate is a statement about the real numbers.  The weight is multiplicative: a sequence gets the
+product of the weights of its pieces, a mixture the average. -/
 
 /-- the multiplicative weight function on laws generated by a weight of pieces -/
 def WaitLaw.weightOf [CommSemiring K] (w : WaitPiece K → K) (l : WaitLaw K) : K :=
   l.expect fun ps => (ps.map w).prod
 
-/-- the standard weight of a piece, at the rate `ω` with the factor `γ` of one time unit -/
-def WaitPiece.discount [Field K] (ω γ : K) : WaitPiece K → K
-  | .units n => γ ^ n
+/-- the standard weight of a piece, at the rate `ω` with the factor `χ d` of a fixed duration
+`d` -/
+def WaitPiece.discount [Field K] (ω : K) (χ : K → K) : WaitPiece K → K
+  | .fixed d => χ d
   | .clock Λ => Λ / (Λ + ω)
-  | .cut Λ n s => Λ / (Λ + ω) * ((1 - s * γ ^ n) / (1 - s))
+  | .cut Λ d s => Λ / (Λ + ω) * ((1 - s * χ d) / (1 - s))
 
 /-- **the standard weight of a law** -/
-def WaitLaw.discount [Field K] (ω γ : K) : WaitLaw K → K :=
-  WaitLaw.weightOf (WaitPiece.discount ω γ)
+def WaitLaw.discount [Field K] (ω : K) (χ : K → K) : WaitLaw K → K :=
+  WaitLaw.weightOf (WaitPiece.discount ω χ)
 
 end SafeAgents

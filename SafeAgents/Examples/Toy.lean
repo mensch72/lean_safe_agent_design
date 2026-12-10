@@ -15,9 +15,10 @@ Two players (a human `h` and a robot `r`), chance and the ambiguity agent.
 * `sM` (choices matched), `sU` (unmatched): a **chance move** `eCh`: `win` with probability 2/3
   after a match and 1/3 otherwise.
 
-Every move that ends an event takes one time unit (`WaitLaw.units 1`).  The reach goal is
-`{win}`; the metric weights a time unit by 9/10 (the weight `WaitLaw.discount 0 (9/10)` of every
-move).  Values at the states between events are those of the earlier form, which discounted the
+Every move that ends an event has the duration 1 (`WaitLaw.fixed 1`).  The reach goal is
+`{win}`; the metric gives a duration of 1 the factor 9/10 (the weight
+`WaitLaw.discount 0 fun _ => 9/10` of every move: the toy has no other fixed duration, so the
+factor function is read at 1 only).  Values at the states between events are those of the earlier form, which discounted the
 first draw of an event; at `sL` and `sR`, inside the event, they are 9/10 of those.
 
 The fields of the model are weighted lists.  The machinery reads the state policy of the profile
@@ -97,7 +98,7 @@ def game : EventGameForm sig St ℚ where
   hold := fun m =>
     match m.e with
     | .eR => WaitLaw.none   -- the robot's sub-move takes no time
-    | _ => WaitLaw.units 1
+    | _ => WaitLaw.fixed 1
   wp := fun
     | .eR, _ => false
     | _, _ => true
@@ -122,8 +123,8 @@ def prof : Profile sig ℚ := fun
 /-- the reach goal `{win}` -/
 def goal : St → Bool := fun x => decide (x = St.win)
 
-/-- the weight of a move under the metric that weights a time unit by 9/10 -/
-local notation "w₉" => game.weight (WaitLaw.discount 0 (9 / 10))
+/-- the weight of a move under the metric that gives a duration of 1 the factor 9/10 -/
+local notation "w₉" => game.weight (WaitLaw.discount 0 fun _ => 9 / 10)
 
 /-- the states, successors after their predecessors: the list the table evaluator fills -/
 def states : List St := [.s0, .s1, .sL, .sR, .sM, .sU, .win, .lose]

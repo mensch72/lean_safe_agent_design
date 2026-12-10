@@ -30,7 +30,7 @@ defined.
   is a parameter that may or may not occur in a power metric; it is neither a datum of a model
   nor a parameter of the domain.  `SyncForm` has no rates.  "Steps of equal length" says only
   that time is discrete and every step counts alike: the interpretation `SyncForm.toGame` gives
-  the move that ends a round the law of one time unit (`WaitLaw.units 1`) and every other move
+  the move that ends a round the fixed duration 1 (`WaitLaw.fixed 1`) and every other move
   no wait (`WaitLaw.none`), and a metric weights these laws (`notes/model-design.md`,
   Section 2.11).
 * **Statements.**
@@ -253,9 +253,9 @@ def validMid (F : SyncForm n St Ar Ah K) (s : St) (ar : Ar) (as : List Ah) : Boo
 /-- **The paper's stochastic game form as an event game form** (plan Section 5.6): from the start
 of a round the robot moves, then each human in turn, then chance lands by the transition kernel.
 Every sub-move records its action; only the landing is a waypoint.  The landing, which ends the
-round, takes one time unit of the image and the sub-moves before it take no time
-(`notes/model-design.md`, Section 2.11): a model of the first domain has no real time of its
-own, and its time unit is one round. -/
+round, has the duration 1 and the sub-moves before it take no time
+(`notes/model-design.md`, Section 2.11): the paper counts time in rounds, so every round has the
+duration 1. -/
 def toGame [Semiring K] (F : SyncForm n St Ar Ah K) :
     EventGameForm F.sig (SyncState St Ar Ah) K where
   info := fun _ x => x.base
@@ -273,7 +273,7 @@ def toGame [Semiring K] (F : SyncForm n St Ar Ah K) :
     | .human _, .mid s ar as, .h ah => FinDist.pure (.mid s ar (as ++ [ah]))
     | .chance, .mid s ar as, .go => (F.trans s ar as).map SyncState.round
     | _, _, _ => FinDist.zero
-  hold := fun m => if m.e = SyncMover.chance then WaitLaw.units 1 else WaitLaw.none
+  hold := fun m => if m.e = SyncMover.chance then WaitLaw.fixed 1 else WaitLaw.none
   wp := fun e _ => decide (e = SyncMover.chance)
   rank := fun
     | .round s => (n + 2) * F.rank s + (n + 1)
@@ -441,7 +441,7 @@ theorem toProfile_legal [Semiring K] [PartialOrder K] [IsOrderedRing K]
 (f)).  From the start of a round at a state that is not terminal, the kernel of the waypoint
 chain of the image, under the image of the policies and with the weight of every move given by
 a weight function `δ` on laws of waiting times that gives no wait the weight 1, is the weight of
-one time unit times the image of the paper's law of the next state. -/
+a duration of 1 times the image of the paper's law of the next state. -/
 theorem toGame_nextWaypointAt [Semiring K] [PartialOrder K] [IsOrderedRing K]
     (F : SyncForm n St Ar Ah K) (hF : F.WF) (δ : WaitLaw K → K) (hδ : δ WaitLaw.none = 1)
     {πr : St → FinDist K Ar} {πh : Fin n → St → FinDist K Ah} (hr : IsPolicy F.robotMenu πr)
@@ -449,7 +449,7 @@ theorem toGame_nextWaypointAt [Semiring K] [PartialOrder K] [IsOrderedRing K]
     F.toGame.nextWaypointAt (F.toGame.weight δ) (F.toGame.lift (F.toProfile πr πh))
         (SyncState.round s)
       = if F.terminal s then 0
-        else δ (WaitLaw.units 1) • ((F.stepLaw πr πh s).map SyncState.round).toFinsupp := by
+        else δ (WaitLaw.fixed 1) • ((F.stepLaw πr πh s).map SyncState.round).toFinsupp := by
   sorry
 
 end SyncForm

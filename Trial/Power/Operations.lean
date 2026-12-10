@@ -68,7 +68,7 @@ defined for (T4).
   paired with a human); it is that of the first component.
 * **The law of the waiting time of a move of the product** is that of the move of the first
   component (`notes/model-design.md`, Section 2.11).  A move of the product is a pair of moves at
-  a common stage, and in the first domain the two laws agree (one time unit on the move that ends
+  a common stage, and in the first domain the two laws agree (the duration 1 on the move that ends
   a round, no wait before); outside it the choice is arbitrary.  The type representation has no
   such field.
 * **Adding a goal to the data needs a new goal-averaging measure**, because the old one does not
@@ -523,7 +523,7 @@ theorem IsSync.prod {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Fiel
 /-- **Independence, for the predicate**, without discounting: at a pair of states at which
 rounds start, and under a product of legal profiles, the kernel of the waypoint chain of the
 product is the product of the two kernels.  With a weight on the moves the kernel of a round of
-the product is the weight of one time unit times this product (`notes/model-design.md`,
+the product is the weight of a duration of 1 times this product (`notes/model-design.md`,
 Section 2.11). -/
 theorem IsSync.prod_nextWaypointAt {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K]
     [LinearOrder K] [IsStrictOrderedRing K] {G₁ : EventGameForm S₁ X₁ K}
