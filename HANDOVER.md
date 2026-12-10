@@ -169,10 +169,10 @@ plan Section 10 (same day). Commits that change Lean go through `scripts/gate.sh
 
 **The batch that applies the user's rulings of 3 to 10 December 2026 is complete** (10 December
 2026): the core, the trial library, the plan and the registers follow `notes/model-design.md`. The
-paragraphs below up to Section 6 are the log of Stage 2 before the batch and name types that are
-gone (`PowerData`, the goal-averaging measure, `Rate`); the entry of 10 December 2026 at the end of
-this file says what the batch did, what it found and what waits for the user, and plan Section 1.6
-has the same in short.
+paragraphs below up to Section 6 are the log of Stage 2 before the batch and name data that are
+gone (`PowerData`, the goal-averaging measure); the entry of 10 December 2026 at the end of this
+file says what the batch did, what it found and what waits for the user, and plan Section 1.6 has
+the same in short.
 
 Task 2.14 (the trial bridge into GameTheory) is done: `Trial/GameTheoryBridge.lean` compiles a
 well-formed real game form into GameTheory's `FOSG.Game`, with every proof field of GameTheory's
