@@ -33,7 +33,11 @@ decisions is Section 6 of the plan and, from Checkpoint 0 on, `DECISIONS.md`.
 
 Working branch of this repository: `ccr-bf0cd22b-nf1891` (since 3 December 2026; it continues
 `claude/sweet-gates-o2r9qv`). In the private repository `main` is the storage branch (the user's
-decision, 3 December 2026); the session branch is fast-forwarded into it after each push. A new
+decision, 3 December 2026). **It is out of date:** it was last fast-forwarded on 3 December 2026,
+and since then all private work is on the session branch `ccr-bf0cd22b-nf1891` of the private
+repository only (90 commits ahead of `main` on 10 December 2026), because the session may push
+to its assigned branch only. Whoever takes over reads the private material from that branch;
+bringing `main` up to date is a fast-forward and needs the user's word. A new
 session may be assigned another branch name; then start that branch from the latest one
 (`ccr-bf0cd22b-nf1891`).
 
@@ -665,5 +669,12 @@ choices that compiling forced, for the user.
     required: ruling 42 waits for this), with the two points the table leaves to the user (the
     reading of candidate (A); whether "no gain from a death" is meant in the bystander or the
     strong form). Ruling 39 is implemented (see "After the batch").
+  - **Checked by the main session since (10 December 2026):** of the table of births and
+    deaths, the proofs of Appendix A of `aggregation.md` were read once and no error was found,
+    and the counterexamples for the dummy human, the absent human, the death in both forms and
+    those not alive (the dead, the unborn) were recomputed by hand and agree with the script.
+    Not recomputed by hand: the two counterexamples on truncation, and the runs on random
+    models. The private draft of part (e) was compiled again after the change for ruling 39:
+    all seven files compile.
   - **Waiting for the user:** the review of the private draft of part (e) (plan rule 35); the
     decision of ruling 42 (which of the four proposed axioms on who is counted are required).
