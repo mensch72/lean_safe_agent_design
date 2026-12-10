@@ -3,10 +3,13 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-Last update: 10 December 2026: Stage 2 (plan Version 3, approved by the user); task 2.14 and parts
-(a) to (d) of task 2.1 are done; the batch that applies the model design is complete; rulings 39 and
-40 are recorded; part (e) of task 2.1 is next, and a private draft of it is being written. The last
-entry of this file says what is running and what waits.
+Last update: 10 December 2026, after a restart at the usage limit: Stage 2 (plan Version 3,
+approved by the user); task 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies
+the model design is complete; rulings 39 to 43 are recorded; a private draft of part (e) of task
+2.1 is written and waits for the user's review. **In progress:** a report for the user on three
+failures of the paper's axioms. **Stopped, to be restarted:** the catalogue of candidate axioms.
+The last entries of this file ("After the batch" and "State at the restart") say what is running,
+what waits and how to resume each.
 
 ## 1. What this project is
 
@@ -361,6 +364,13 @@ The agents' prompts and paths refer to `/home/user/stage0/`, hence the link.
   material (unpublished papers, the user's drafts) goes only to the private repository.
 - Pull requests only at checkpoints, and only when the user asks.
 - No model identifiers in repository files; British spelling; brief and precise text.
+- The user, 10 December 2026: "when you resume, make sure you always push and keep the
+  HANDOVER.md up to date frequently so that a different account can take over at any time."
+  So: commit and push after every unit of work, in both repositories; write the state of a
+  running task into this file (and, for private work, into a `PROGRESS.md` beside it) before
+  starting anything long; never leave results only in a session. A background agent of one
+  account cannot be resumed by another: its brief and its progress file must suffice to start a
+  new one.
 
 **Addition of 4 December 2026, later: Version 2 of the specification.** `notes/model-design.md` is
 now Version 2 and replaces what Section 5 above says about its layout: Sections 0 to 9 are the
@@ -591,3 +601,32 @@ choices that compiling forced, for the user.
     choices of those alive. Question 3, "a" (ruling 43): a player's information state records
     its own action within a round, as the library has it. Left to ask: question 4 of Section 13
     of the introduction, the proposed principles 4 to 7, 9 and 10.
+- State at the restart (10 December 2026, later). The session stopped at the usage limit and was
+  restarted; the user asked for frequent pushes and an up-to-date handover (Section 7).
+  - **In progress: the report on three failures of the paper's axioms.** The user: "a. now
+    investigate the failures 1-3 and write a self-contained report with counterexample and what
+    steps in the paper's proofs are wrong." ("a" was the answer to question 3, ruling 43.) The
+    failures are the first three findings of the private draft of part (e): composition
+    additivity, (I7) and (P8); one-shot composition additivity, (T8) and (L5); delay invariance,
+    (I6) and (P5). Where: private repository, `reviews/2026-12-10-paper-axioms/`. There
+    `PROGRESS.md` holds the findings (the counterexamples, the wrong steps of the appendix with
+    line numbers, what still holds, one option for a repair), `model.py` and `check.py` verify
+    every numerical claim in exact arithmetic (`python3 check.py` ends with "All checks
+    passed"), and `report.md` is the report. The investigation is done; the report is being
+    written. To finish: complete `report.md`, push, send it to the user, summarise it in chat.
+    The report quotes the unpublished paper, so it stays in the private repository.
+  - **Stopped: the catalogue of candidate axioms, part AG (aggregation).** Its agent ended at
+    the usage limit. Its state is pushed: private repository, `drafts/axiom-candidates/`, with
+    `aggregation.md`, the scripts in `scripts-agg/` and `PROGRESS-agg.md`, which lists what is
+    done (the table of births and deaths that ruling 42 waits for: complete, Section 4.4 of
+    `aggregation.md`, not yet checked by the main session nor shown to the user) and what is
+    next, in order. To resume: start one new agent with the brief
+    `drafts/briefs-2026-12-10/brief-axcat-agg.md` and tell it to continue from
+    `PROGRESS-agg.md`. After part AG: the parts on goal-free axioms and on freedom of choice
+    (briefs of 9 December 2026), one agent at a time.
+  - **Waiting for the main session:** to relay the table of births and deaths to the user
+    (after reading and checking it); to ask question 4 (the proposed principles 4 to 7, 9 and
+    10 of the introduction), with explanations; to implement ruling 39 (specification Sections
+    8.3 and 8.4 first, then `Trial/Power/Operations.lean` through the gate).
+  - **Waiting for the user:** the review of the private draft of part (e) (plan rule 35); the
+    decision of ruling 42 (which of the four proposed axioms on who is counted are required).
