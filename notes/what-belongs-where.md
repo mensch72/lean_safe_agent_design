@@ -602,9 +602,9 @@ Added after the review:
     - The main session's answers to the two questions in the ruling (the user: "ok.
       acceptable."): non-negative and not positive, because the sub-moves inside one event take
       no time (a positive duration can be asked of whole events, as a named property, where a
-      statement needs it); and real numbers suffice for time: the general ordered field of the library is
-      needed for values (probabilities, powers, discount factors), so that examples can be
-      checked exactly over the rational numbers, and not for time.
+      statement needs it); and real numbers suffice for time: the general ordered field of the
+      library is needed for values (probabilities, powers, discount factors), so that examples
+      can be checked exactly over the rational numbers, and not for time.
     - Where the time unit came from. The plan has real holding times (the kernel κ(x; dτ, de, dy)
       and the discount E e^(−ωτ)) and no unit. The main session introduced "each model says how
       long its time unit is" on 4 December 2026 and put it to the user inside the question that
