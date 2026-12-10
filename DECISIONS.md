@@ -1013,6 +1013,7 @@ point is named. P8, carefully, the basis first (ruling 14).
 Proposals, to be confirmed: P4 (generality stops at vacuity), P5 (what belongs where), P6 (every
 model is someone's), P7 (no hidden laws), P9 (honest status), P10 (faithful to the sources, explicit
 about departures).
+Confirmed for now by ruling 45 (10 December 2026).
 
 Applied: no plan text changes for this ruling, and the tables of `notes/model-design.md`, Section
 10, list none. Plan Section 7.1, principles 9 and 10, states parts of P1 and P8;
@@ -1238,3 +1239,19 @@ goals first. The plan gets a task with statements to prove later, on when the fu
 limit γ_h → 1 under special conditions (trajectory goals of one length; persistent goals).
 
 Status: in work. The results go to a private report, because it quotes the unpublished paper.
+
+### Ruling 45. The proposed principles are confirmed for now
+
+Ruled on 10 December 2026, on question 4 of `notes/model-design-summary.md`, Section 13: confirm or
+correct the proposed principles of ruling 32, P4 (generality stops at vacuity), P5 (what belongs
+where), P6 (every model is someone's), P7 (no hidden laws), P9 (honest status) and P10 (faithful to
+the sources, explicit about departures). The user: "on 4: those principles are good for now."
+
+All ten principles now stand; P4 to P7, P9 and P10 "for now": they may be revised later like any
+ruling, and until then they bind as P1 to P3 and P8 do. Their wording is that of ruling 32 and of
+Section 3 of the introduction.
+
+Applied: no plan or library text changes, since the principles state what the earlier rulings they
+are drawn from already require; `notes/model-design-summary.md` (Sections 3 and 13, Appendix C)
+and `notes/model-design.md` (Section 7.5) mark them as decided.
+

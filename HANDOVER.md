@@ -717,4 +717,10 @@ choices that compiling forced, for the user.
 - The new session works on `claude/focused-albattani-qeqytd` in both repositories (see the top of
   this file). The note that the old session must not resume is pushed to `ccr-bf0cd22b-nf1891` as
   well, in both repositories, so that it would see it there.
+- Question 4 answered (the user: "on 4: those principles are good for now."): ruling 45, recorded
+  in `DECISIONS.md`, `notes/what-belongs-where.md`, the introduction (Sections 3 and 13, Appendix
+  C, with a row for ruling 44 as well) and the specification (Section 7.5). No plan or library
+  change. Next question for the user: the table of births and deaths (ruling 42 waits for it).
+- `.gitignore` now lists `/literature/revealing-goals/` (the private draft of the goal-revelation
+  paper, restored from the private repository with the rest of `literature-unpublished/`).
 

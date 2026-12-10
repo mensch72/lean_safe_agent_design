@@ -2615,8 +2615,9 @@ the action and the next aspiration jointly (question C26).
 3. *Where the current aspiration lives* (proposal). Like the belief about the present state
    (ruling 23), the current aspiration is an item of the robot's state, held beside its models;
    it is no component of the states of the robot's own models, since a world model holds nothing
-   of a decision procedure (ruling 32, P5, proposed). Given the current aspiration, the rule's
-   output is a policy that may read the history since the aspiration was given. In a finite model
+   of a decision procedure (ruling 32, P5; confirmed by ruling 45). Given the current
+   aspiration, the rule's output is a policy that may read the history since the aspiration was
+   given. In a finite model
    with a rank such a policy is a state policy of the model unfolded into histories, the generic
    perfect-recall memory of the plan's default for question C26 (option (c)); the unfolding holds
    no datum of the rule. An instruction that gives a new aspiration (question C29) is a move of

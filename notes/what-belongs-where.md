@@ -505,6 +505,7 @@ Added after the review:
     - P9 *Honest status* (proposal). Every statement is labelled ruled, reading, proposal, open,
       proved or checked; a reading is never presented as a ruling.
     - P10 *Faithful to the sources, explicit about departures* (proposal; ruling 22).
+    - Confirmed for now (ruling 45, 10 December 2026): P4 to P7, P9 and P10.
 
 33. **No results in the abstract or introduction of the introduction** (6 December 2026). The
     user, on the whitepaper version of `model-design-summary.md`: "you seem to be obsessed with
@@ -779,6 +780,16 @@ Added after the review:
       persistent goals).
     - Status: in work; the results go to a private report (it quotes the unpublished paper),
       and what the plan needs of them goes to the plan.
+45. **The proposed principles are confirmed for now** (10 December 2026). Question 4 of
+    Section 13 of `model-design-summary.md`: confirm or correct the proposed principles P4
+    (generality stops at vacuity), P5 (what belongs where), P6 (every model is someone's), P7
+    (no hidden laws), P9 (honest status) and P10 (faithful to the sources). The user: "on 4:
+    those principles are good for now."
+    - Recorded: all ten principles of ruling 32 now stand, P4 to P7, P9 and P10 "for now":
+      they may be revised later like any ruling, and until then they bind as the four ruled
+      ones do. Their wording is that of ruling 32 and of Section 3 of the introduction.
+    - Nothing changes in the plan or the library: the principles state what the earlier
+      rulings they are drawn from already require.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries

@@ -124,7 +124,7 @@ Four terms first. A *decision rule* says how a robot chooses what to do; (5) is 
 9. **Honest status.** Every statement says what its status is, in the words of Section 1.5. *Rationale:* a reader must know what to rely on.
 10. **Faithful to the sources.** Where the framework departs from the paper, it says where and why. *Rationale:* results must stay comparable with the paper.
 
-**Status.** Decided: Principles 1, 2, 3 and 8, including the extension of Principle 1 beyond metrics and the remark on discounting in Principle 2. Proposed: the other six (Section 13).
+**Status.** Decided: Principles 1, 2, 3 and 8, including the extension of Principle 1 beyond metrics and the remark on discounting in Principle 2; and, on 10 December 2026, the other six, for now (Section 13).
 
 ## 4. World models
 
@@ -400,9 +400,9 @@ Four axioms are proposed to choose among the candidates.
 1. **Make $\rho = 1$ the rule?** The project lead has said that $\rho = 1$ is the default and other values are expected to be rare; and the plan decides $\rho = 1$ for long-term power that adds up powerlessness over real time instead of over rounds, discounted at the robot's rate, with the paper's axioms restated for it. By Theorem 10.3, within the paper's ranges the paper's candidate meets the truncation axiom only for $\rho = 1$; other values need more numbers at every boundary (the moments of Section 10.5). *Recommended:* confirm $\rho = 1$ wherever the axiom is asked, and keep $\rho \neq 1$ as a candidate known to fail it. *Answered on 10 December 2026 (ruling 41):* as recommended; the larger datum of moments is not adopted.
 2. **Which axioms on who is counted?** Section 11 proposes four and shows which of the three candidates satisfy them. *No recommendation:* this is a value judgement. *Deferred on 10 December 2026 (ruling 42):* the project lead decides once the table of Section 11 is complete.
 3. **The trace of Section 6, or one joint choice for the round by a mover that stands for the group?** *Recommended:* the trace, since it needs no new kind of mover and keeps each member of the group a player whose own actions stay visible. *Answered on 10 December 2026 (ruling 43):* the trace.
-4. **The proposed principles.** Confirm or correct Principles 4 to 7, 9 and 10 (Section 3).
+4. **The proposed principles.** Confirm or correct Principles 4 to 7, 9 and 10 (Section 3). *Answered on 10 December 2026 (ruling 45):* confirmed for now.
 
-**Status.** Questions 1 and 3 are answered; question 2 is deferred until the table of Section 11 is complete; question 4 is open. Decided: that $\rho = 1$ is the default; as a decision recorded in the plan, $\rho = 1$ for long-term power added up over real time; and, on 10 December 2026, that the candidates which are to satisfy the truncation axiom have $\rho = 1$, with $\rho \neq 1$ kept as a candidate known to fail it.
+**Status.** Questions 1, 3 and 4 are answered; question 2 is deferred until the table of Section 11 is complete. Decided: that $\rho = 1$ is the default; as a decision recorded in the plan, $\rho = 1$ for long-term power added up over real time; and, on 10 December 2026, that the candidates which are to satisfy the truncation axiom have $\rho = 1$, with $\rho \neq 1$ kept as a candidate known to fail it.
 
 ## 14. Further work
 
@@ -623,7 +623,7 @@ The project lead's decisions are recorded as numbered rulings and as answers to 
 | Ruling 30 | 5 Dec 2026 | How numbers at blind spots are used is a choice of each candidate; only candidates and axioms are proposed | 7, 10 |
 | Ruling 31 (a) | 5 Dec 2026 | What crosses a boundary is the metric's own quantities there | 10 |
 | Ruling 31 (b) | 5 Dec 2026, revised 6 Dec 2026 | The project lead reviews a short summary of the specification; since 6 December, an introduction for newcomers without a page limit | this document |
-| Ruling 32 | 6 Dec 2026 | The principles of the project: four decided, six proposed | 3 |
+| Ruling 32 | 6 Dec 2026 | The principles of the project: four decided, six proposed (confirmed by ruling 45) | 3 |
 | Ruling 33 | 6 Dec 2026 | The abstract and the introduction say what this document is about and does, naming all strands; results are stated only where they are developed | 1 |
 | Ruling 34 | 7 Dec 2026 | Continuous models enter only through two laws, the next event and the time spent before it; ordinary differential equations with events are the one kind built; stochastic differential equations are posited without construction; partial differential equations by discretising space | 4, 12 |
 | Ruling 35 | 7 Dec 2026 | Active inference and aspiration-based rules, the plan's two test cases, are placed in this document and the specification | 1, 7 |
@@ -635,6 +635,8 @@ The project lead's decisions are recorded as numbered rulings and as answers to 
 | Ruling 41 | 10 Dec 2026 | The candidates that are to satisfy the truncation axiom have $\rho = 1$; other values stay as candidates known to fail it | 10, 13 |
 | Ruling 42 | 10 Dec 2026 | Which axioms on who is counted are required is decided once their table is complete; the numbers given at a cut are continuation values for the set of humans of the evaluation; the unborn can count indirectly, through the goals and choices of those alive | 10, 11, 13 |
 | Ruling 43 | 10 Dec 2026 | Within a round, a player's information state keeps a trace of its own action, which only the joint law of the later draws reads | 6, 13 |
+| Ruling 44 | 10 Dec 2026 | For the paper's axioms that fail as printed, weaker forms are sought now, and the full forms are to be proved later as limits under special conditions | none |
+| Ruling 45 | 10 Dec 2026 | The six proposed principles are confirmed for now | 3, 13 |
 | Answer 1 | 4 Dec 2026 | The volumes of a human's goals are given with the goal set | 5 |
 | Answer 2 | 4 Dec 2026 | The weight on states belongs to the world model, the yardstick to the goal set; the volume of a list of cells; a goal's contribution to (2); capability at most volume | 4, 5, 8 |
 | Answer 3 | 4 Dec 2026 | Joint behaviour may be correlated, except in the analyst's finest model | 6 |
