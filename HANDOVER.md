@@ -519,7 +519,12 @@ choices that compiling forced, for the user.
   `hidden` fails for pairs of movers that mix the roles (proved for the example:
   `SyncExample.syncProd_not_hidden`). `IsSync.prod` therefore carries the hypothesis
   `NoOwnRecord`, and Section 11.1 of the specification, item 21, lists three repairs with a
-  recommendation. Open of the batch: step 9 (notes) and step 1 (plan and registers).
+  recommendation.
+- Step 9 (same day): `notes/power-axiomatics.md` has a new Section 6.0, which says what the
+  batch changed under parts (a) to (d); Sections 6.1 to 6.4 are kept as the record of 3 December
+  2026. `Trial/README.md` and this file are in line. Open of the batch: step 1 (plan and
+  registers). After it, part (e) of task 2.1, the 35 axioms, can be specified on the new types;
+  the axioms about products wait for the user's choice on item 21.
 - Paused at the user's request (10 December 2026: "pause all nonessential agents and focus on
   what should have priority"): the reviews of Sections 2.13, 6.7 and 7.5, the newcomer test, the
   catalogue of candidate axioms, the second toy example, the draft of part (e), the scratch Lean

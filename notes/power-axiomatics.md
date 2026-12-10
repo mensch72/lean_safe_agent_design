@@ -36,6 +36,11 @@ model nor a parameter of the domain; the same holds for γ_r and for an occupati
 "Steps of equal length" says only that time is discrete and every step counts alike; the models
 carry no durations.
 
+*Changed by the batch of the model design (10 December 2026; rulings 1, 2, 20, 27 and 38; Section
+6.0).* A world model now gives every move the law of its duration, on the one time scale of the
+project. In the first domain the move that ends a round has the duration 1 and every sub-move
+takes no time. Rates and factor functions remain the metric's and are no datum of a model.
+
 | Step | Deliverable | Plan | Needs |
 |---|---|---|---|
 | A1 | The first domain in both representations; the interpretation map into `EventGameForm` and the statement that it carries policy profiles and path laws over, at the level of the waypoint chain | task 2.1 (b) | the core (`Core/Dist`, `Core/Fin`); the data of task 2.1 (a) |
@@ -315,7 +320,65 @@ unit step length; the exponent of w in D-a.
 Each part is a step under the protocol of plan Section 8.7: its specification is written here before
 its first Lean file, and a paragraph "Result" is added when the step closes.
 
+### 6.0 After the batch of the model design (10 December 2026)
+
+Sections 6.1 to 6.4 are the specifications of 3 December 2026 and their results; they are kept as
+written. The batch of `notes/model-design.md` (its Section 10.4, steps 2 to 8) has since replaced
+the types on which parts (a) to (d) were built. The specification of the four parts is now
+Section 8 of that note, and where the two differ, that note holds. This section says what
+changed.
+
+**What changed under all four parts.**
+
+- *Time.* An event game form has no rate. Every move has the law of its duration (`hold`), and
+  the machinery takes a weight for every move, which is the metric's (rulings 1, 2, 20, 27). No
+  model has a time unit; durations are non-negative numbers on one scale (ruling 38).
+- *Behaviour.* What the modeller believes about the other players is a joint policy, which reads
+  the tuple of their information states and may be correlated (rulings 4, 12, 17). Profiles
+  remain for the modeller's own policy.
+- *The data.* `PowerData` is gone. Three records replace it: the world model (`WorldModel`: the
+  form and a weight Ψ on the states), goal sets with volume (`GoalSet`), and the modeller's
+  record of the other players (`HumanModel`: the own movers, the humans who count at each
+  state, their goal sets, the believed joint policy for each aim and the one when no goal is
+  conditioned on). The goal-averaging measure has no successor (ruling 3); the weight on the
+  states per human is replaced by Ψ and the volumes.
+
+**Part by part.**
+
+| Part | Then (Sections 6.1 to 6.4) | Now | Where |
+|---|---|---|---|
+| (a) | `PowerData` with `WF`, `Flat`, `AvgReadsInfo`; `GoalPolicy.aimVia`; the toy data | `WorldModel`, `GoalSet`, `HumanModel` with their laws; the flat case is `Unweighted`; the toy data are a record, `Toy.humanModel`, with its laws proved | `Trial/Models/World.lean`, `Goals.lean`, `Humans.lean`; `Trial/Power/Data.lean`; model design, Sections 4 to 6 |
+| (a) | `Profile.LegalFor`, `LandingBound`, `FinDist.uniformOn` | unchanged in content; `uniformOn` is no longer used | `Trial/Power/Data.lean` |
+| (b) | `SyncModel` with a policy for each human and goal; `toGame` with the arguments `factor` and `mass`; `toPowerData`; `IsSync G D r stage` | `SyncModel` with the humans' believed joint laws and a weight on the states; `toGame` without those arguments, a round has the duration 1; `toWorld`, `toHumanModel`; `IsSync W H r humans stage` with new clauses (who counts, listed goal sets, time) | `Trial/Power/Sync.lean`; model design, Sections 3.3, 8.2, 8.3 |
+| (c) | twelve objects on a form with `PowerData`, with profiles and an aiming map | twelve objects on a world model with a record, each with a discount rule of the metric (`DiscountRule`); `GACObjectAt` for models with blind spots; four objects per human for the other orders of aggregation | `Trial/Power/Objects.lean`; model design, Sections 8.1, 6.7 |
+| (d) | operations on `SyncModel` with policies per human; `PowerData.addGoal`, `PowerData.prod` | the same operations with joint laws; `HumanModel.addGoal`, `HumanModel.prod`, `WorldModel.syncProd` | `Trial/Power/Operations.lean`; model design, Section 8.4 |
+
+**Statements.** Proved in the library since the batch: the laws of the record of the image
+(`toHumanModel_wf`, given that the interpreted joint laws are probabilities at the draws); that
+the sub-moves of the image take no time; `addGoal_wf`; `addHuman_stepLaw`; and `IsSync.addGoal`,
+adding a reach goal does not lead out of the first domain as a predicate. Still without proof:
+`toGame_wf`, `toGame_waypointBeforeEnd`, `toGame_nextWaypointAt`, `toGame_isSync`,
+`addHuman_wf`, `prod_wf`, `prod_stepLaw`, `IsSync.prod`, `IsSync.prod_nextWaypointAt`, and one
+new obligation, `probAtDraws_of_isJoint`.
+
+**A finding on the product (part (d)).** The product of two members of the first domain as a
+predicate need not be a member. The signature of a product has pairs of movers, also pairs that
+never move, such as a human of one component with the robot of the other; the clause `hidden`
+fails for such a pair once a human's information state records its own sub-move, which the
+image `toGame` now does so that correlated joint laws can be written move by move. It is proved
+for an example (`SyncExample.syncProd_not_hidden`). `IsSync.prod` therefore carries a hypothesis
+that excludes recorded sub-moves. The product of two models of the first domain as a type is not
+affected. The repairs, with a recommendation, are item 21 of Section 11.1 of the model design;
+the user decides. This matters for step A4: the axioms about products, (I7), (P8), (T8) and
+(L5), can be stated on the type as things stand, and on the predicate only after the repair.
+
+**What this means for the steps A1 to A4.** A1 to A3 are in the library on the new types. A4,
+the 35 axioms as predicates (part (e)), has not started; it is specified on the new types, and
+in addition to what Section 6.3 says, each general object now takes the metric's discount rule.
+
 ### 6.1 Part (a): the data that the power metrics read (3 December 2026)
+
+*Kept as written on 3 December 2026; the types have changed since (Section 6.0).*
 
 Written before any Lean file of the part. The part needs no decision that the plan does not contain:
 the points on which the plan has a working default (questions B5 and C1) are taken with that
@@ -444,6 +507,8 @@ with a deterministic landing, so `LandingBound` holds there only for weights tha
 the states it lands in, which is the difference from the note's form recorded above.
 
 ### 6.2 Part (b): the first domain in both representations (3 December 2026)
+
+*Kept as written on 3 December 2026; the types have changed since (Section 6.0).*
 
 Written before any Lean file of the part. The part needs no decision that the plan does not contain.
 It takes the plan's defaults: the order of the moves of a round, the robot and then each human with
@@ -643,6 +708,8 @@ statements without proof are otherwise the same statements.
 
 ### 6.3 Part (c): the abstract objects (3 December 2026)
 
+*Kept as written on 3 December 2026; the types have changed since (Section 6.0).*
+
 Written before the file of the part. The part needs no decision that the plan does not contain. It
 takes from the plan: values in the scalars of the model (decision 15; Section 1, "Already decided");
 the two policy parameters of decision 13; the aiming map as an argument of the count (plan Section
@@ -797,6 +864,8 @@ and the aiming map in the first domain; twelve structures that differ only in th
 with `sorry`; it has no theorem.
 
 ### 6.4 Part (d): the operations on models (3 December 2026)
+
+*Kept as written on 3 December 2026; the types have changed since (Section 6.0).*
 
 Written before the file of the part. The part takes the plan's defaults for the readings of the
 product (Section 1, decision 1 for the user, whose defaults stand). One point had no default and was

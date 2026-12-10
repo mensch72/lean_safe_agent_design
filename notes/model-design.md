@@ -3682,6 +3682,10 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
       never attained; the product of two joint policies is the empty law at the pairs of event
       types that are not both event types of believed players; `HumanModel.prod` takes one
       mover of each component.
+  - Step 9: `notes/power-axiomatics.md` keeps its Sections 6.1 to 6.4 as the record of 3
+    December 2026 and has a new Section 6.0, which says what the batch changed under parts (a)
+    to (d). A rewrite of those four sections was not made: this note is their specification
+    now (Section 8).
 - *How far this is tested.* The Lean review ported `Core/Fin.lean` and `Metrics/Goals.lean`
   through steps 2 and 3 in the shape of Version 1 (a law for each draw, a weight function on
   laws), with every proof kept. Version 2 attaches the law to the move and passes a weight per
