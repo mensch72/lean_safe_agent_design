@@ -691,10 +691,10 @@ choices that compiling forced, for the user.
   special conditions, like under same-length trajectory goals or presistent goals." And, while
   the work ran: "and keep pushing frequently!!"
 - *Where the work is.* Private repository, folder `lean_safe_agent_design/reviews/`, subfolder
-  `2026-12-10-weaker-forms/`: `PROGRESS.md` (what is settled, what is next, in order), the scripts (exact arithmetic) and
-  `report.md`. It builds on the folder beside it, `reviews/2026-12-10-paper-axioms/` (the report
-  on the failures, with `model.py` and `check.py`). Both quote the unpublished paper and stay
-  private.
+  `2026-12-10-weaker-forms/`: `PROGRESS.md` (what is settled, what is next, in order), the
+  scripts (exact arithmetic) and `report.md`. It builds on the folder beside it,
+  `reviews/2026-12-10-paper-axioms/` (the report on the failures, with `model.py` and
+  `check.py`). Both quote the unpublished paper and stay private.
 - *Deliverables.* (1) The private report: for each failed axiom the weaker forms, and for each
   whether the paper's formulas satisfy it and whether it, with the remaining axioms, singles
   out the paper's formula or another; every number checked by a script. (2) A task in `plan.md`
