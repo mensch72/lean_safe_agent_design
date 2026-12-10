@@ -751,6 +751,12 @@ choices that compiling forced, for the user.
     in Section 6; four scripts, all pass). Most "forces" and incompatibility statements are by
     hand only. Still to do by the main session: check the derivations, send the report to the
     user, write the plan's task on the limit theorems from Section 5.
+  - *Independent check of that report: running* (started 10 December 2026, about 17:45 UTC), one
+    agent in the background, brief `drafts/briefs-2026-12-10/brief-check-weaker-forms.md`
+    (private commit `5aea1be`). It writes only `CHECK.md` and `check_*.py` in the same folder and
+    never edits `report.md`; Section 5 first. To resume: read `CHECK.md` and that brief. After it:
+    apply its corrections to `report.md`, send the report to the user, write the plan's task on
+    the limit theorems, enter the forms' free parameters in `notes/normative-parameters.md`.
 - **Answered: ruling 46** (10 December 2026, about 16:30 UTC). Put to the user: which of the
   proposed axioms on who is counted are required. The user: goals do not depend on being alive
   and can be attained after death; a dead human has no decision nodes, or one action, "remaining
