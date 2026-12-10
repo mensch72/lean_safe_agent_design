@@ -949,7 +949,8 @@ state s, not s'."
 Reading: the paper's candidate is defined on the domain of models with a constant population; who is
 counted is part of each candidate's definition, not a datum of a model; axioms are to tell the three
 apart. Open: which axioms; the user decides later, once the table of the proposed axioms is
-complete (ruling 42, on question 2 of `notes/model-design.md`, Section 11.3).
+complete (ruling 42, on question 2 of `notes/model-design.md`, Section 11.3). Withdrawn by ruling
+46: no axiom is required; the table says which candidate satisfies which axiom.
 
 Applied in the plan: Section 5.6; Stage 3; question 9 of Section 10.
 
@@ -1197,7 +1198,8 @@ dies or gets born. also note somewhere that unborn people's welfare can still be
 indirectly via the goals and choices of those alive."
 
 Which of the four axioms are required is decided later, once the table is complete; all four stay
-proposals. The datum of the truncation axiom is the continuation value for the arguments of the
+proposals. (Withdrawn by ruling 46: no axiom is required; the table is a result.) The datum of
+the truncation axiom is the continuation value for the arguments of the
 evaluation, among them the set H of the humans whose power counts: the axiom is asked of long-term
 power computed with the same set H at every state, for every H, and for ρ = 1 the datum is one value
 for each cut state. Candidate (C), which takes for H the humans alive at the state of evaluation,
@@ -1205,7 +1207,8 @@ then satisfies (iv) for ρ = 1 (derived once; the table said that it fails). The
 to be estimated anew whenever someone dies or is born. The welfare of people not yet born can still
 be taken into account indirectly, through the goals and the choices of those alive.
 
-Open: the capability of a human who is not alive, which decides the entries of (ii) for (A) and (C);
+Open: the capability of a human who is not alive, which decides the entries of (ii) for (A) and (C)
+(settled by ruling 46);
 the robot's rule (5) under (C), where later choices are made with the set alive then.
 
 Applied in the plan: Section 5.6; question 14 of Section 10.
@@ -1254,4 +1257,41 @@ Section 3 of the introduction.
 Applied: no plan or library text changes, since the principles state what the earlier rulings they
 are drawn from already require; `notes/model-design-summary.md` (Sections 3 and 13, Appendix C)
 and `notes/model-design.md` (Section 7.5) mark them as decided.
+
+### Ruling 46. Goals do not end at death; a dead human does not choose; no axiom is required
+
+Ruled on 10 December 2026, on the question put to the user after the table of births and deaths
+was completed: which of the proposed axioms on who is counted are required (rulings 28 and 42).
+The user:
+"goals are independent of being alive, they can refer to being alive of course, but they can be
+fulfilled when dead. e.g. i want my great great grandchildren to have a good life etc. a dead
+person has either no decision nodes at all, or only one action ("remaining dead") if that is
+technically necessary. we *do not* require axioms, we prove which candidates fulfill which axioms,
+which axioms require which functional forms, and which are incompatible."
+
+(a) *Goals and death.* A goal of a human does not depend on whether the human is alive: it may
+refer to being alive, and it can be attained after the human's death. A dead human has no
+decision nodes, or, where the representation needs one, a single action, "remaining dead" (the
+"pass" of ruling 28). So recursion (1) and its generalisations run on unchanged through the states
+after a death, with the dead human not choosing; the capability and the individual power of a
+human who is not alive are given by the same formulas as for the living. Rules that end a human's
+goals at death or set its capabilities to 0 do not fit this reading of goals. Whose power is summed
+at which state (the candidates (A), (B), (C) of ruling 28), and any other term for a human who is
+not alive in that sum, remain candidates.
+
+(b) *Method.* No axiom is required. The work proves which candidates satisfy which axioms, which
+axioms force which functional forms, and which axioms are incompatible (Principle 1, restated). The
+question of ruling 42, which of the proposed axioms on who is counted are required, is withdrawn:
+the table of births and deaths is a result, to be proved, not a menu.
+
+What follows, derived once (private catalogue of candidate axioms, part AG, Section 4.4; proofs by
+hand, counterexamples computed; not checked independently): with the capability of (a), a death
+that leaves the kernels unchanged (the bystander form of "no gain from a death") changes no
+quantity under (A) and (C), so the axiom holds with equality, and it fails under (B) for ηρ > 0.
+In the strong form, where the kernels may change because the dead human no longer acts while the
+other humans' terms keep their law, all three candidates fail: a death raises L where the living
+human was believed to choose noisily, or to walk into a worse state.
+
+Applied in the plan: Section 5.6; question 14 of Section 10. Also `notes/model-design.md`
+(Sections 6.6 and 11.3) and the introduction (Sections 11 and 13, Appendix C).
 

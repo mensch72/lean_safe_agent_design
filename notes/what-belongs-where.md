@@ -721,7 +721,7 @@ Added after the review:
     someone dies or gets born. also note somewhere that unborn people's welfare can still be taken
     into account indirectly via the goals and choices of those alive."
     - Recorded: which of the four axioms are required is decided later, once the table is
-      complete. All four stay proposals.
+      complete. All four stay proposals. (Withdrawn by ruling 46: no axiom is required.)
     - Recorded: the datum of the truncation axiom is the continuation value for the arguments
       of the evaluation, among them the set H of the humans whose power counts. The framework
       must allow this. Write L^H for long-term power computed with the same set H at every
@@ -790,6 +790,28 @@ Added after the review:
       ones do. Their wording is that of ruling 32 and of Section 3 of the introduction.
     - Nothing changes in the plan or the library: the principles state what the earlier
       rulings they are drawn from already require.
+46. **Goals do not end at death; a dead human does not choose; no axiom is required** (10
+    December 2026). Put to the user after the table of births and deaths was completed: which of
+    the proposed axioms on who is counted are required (rulings 28 and 42), with the bystander
+    and the strong form of "no gain from a death". The user: "goals are independent of being
+    alive, they can refer to being alive of course, but they can be fulfilled when dead. e.g. i
+    want my great great grandchildren to have a good life etc. a dead person has either no
+    decision nodes at all, or only one action ("remaining dead") if that is technically
+    necessary. we *do not* require axioms, we prove which candidates fulfill which axioms, which
+    axioms require which functional forms, and which are incompatible."
+    - Recorded: a goal does not depend on whether its holder is alive; it may refer to being
+      alive and can be attained after the holder's death. A dead human has no decision nodes,
+      or one action, "remaining dead". Recursion (1) runs on unchanged after a death, so the
+      capability of a human who is not alive is given by the same formulas (the rule PASS of the
+      private catalogue, part AG, Section 4.2). Rules that end goals at death (STOP) or set the
+      capabilities to 0 (ZERO) do not fit; the catalogue keeps them only for comparison.
+    - Recorded: no axiom is required; the aim is theorems on which candidate satisfies which
+      axiom, which axioms force which forms, and which are incompatible (P1). The question of
+      ruling 42 is withdrawn; the table is a result. The candidates (A), (B), (C) and the other
+      terms for a human who is not alive in the sum (FIX, AVG, OUT) all stay candidates.
+    - Derived once (catalogue part AG, Section 4.4; not checked independently): the bystander
+      form of "no gain from a death" holds with equality under (A) and (C) and fails under (B)
+      for ηρ > 0; the strong form fails under all three.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries

@@ -734,11 +734,19 @@ choices that compiling forced, for the user.
     one new agent with that brief, told to continue from `PROGRESS.md`. When it is done, the main
     session checks its derivations, sends the report to the user and writes the plan's task on
     the limit theorems (γ_h → 1) from its last section.
-- **Asked, waiting for the user (10 December 2026, about 16:15 UTC):** the table of births and
-  deaths (ruling 42): which of the proposed axioms on who is counted are required, with the
-  bystander or the strong form of "no gain from a death" (options (a) to (d) as put to the user;
-  the source is private `drafts/axiom-candidates/aggregation.md`, Sections 4.3 to 4.5). Record
-  the answer as ruling 46 in the usual places (`DECISIONS.md`, `notes/what-belongs-where.md`,
-  the introduction's Section 11, Section 13 question 2 and Appendix C, `notes/model-design.md`
-  Section 6.6, plan Section 5.6).
+- **Answered: ruling 46** (10 December 2026, about 16:30 UTC). Put to the user: which of the
+  proposed axioms on who is counted are required. The user: goals do not depend on being alive
+  and can be attained after death; a dead human has no decision nodes, or one action, "remaining
+  dead"; and "we *do not* require axioms, we prove which candidates fulfill which axioms, which
+  axioms require which functional forms, and which are incompatible." Recorded in `DECISIONS.md`,
+  `notes/what-belongs-where.md`, the plan (Section 5.6; question 14), the specification (Sections
+  6.6 and 11.3: the cells "not examined" filled, with the strong form) and the introduction
+  (Sections 11 and 13, Appendix C); privately in `aggregation.md` Section 4.5. **Lesson: never
+  ask the user which axioms are "required"; put results (which candidate satisfies which axiom,
+  what forces which form, what is incompatible) and ask only about candidates, data and scope.**
+- Waiting for the user, nothing asked now: the review of the private draft of part (e) (plan rule
+  35); a reaction to the report on the three failures (its Section 7, options for a repair).
+- Next for the main session: when the agent of ruling 44 is done, check its derivations, send the
+  report, and write the plan's task on the limit theorems. Then, unless the user says otherwise:
+  the catalogue's parts on goal-free axioms and on freedom of choice, one agent at a time.
 

@@ -1910,12 +1910,15 @@ sets of states, every step of the duration 1):
 
 Version 2.1 fixed the list at the state of evaluation, which is (C), as a choice of the note.
 That choice is withdrawn: which candidate, if any, is to be used is to be governed by axioms.
-Four are proposed, as proposals only. **[one route]** for every entry of the table.
+Four are proposed, as proposals only; none is required (ruling 46): the table says which candidate
+satisfies which. The capability of a human who is not alive follows from (1) with the dead human
+not choosing, since goals can be attained after death (ruling 46).
+**[one route]** for every entry of the table.
 
 | Proposed axiom | (A) | (B) | (C) |
 |---|---|---|---|
 | *Dummy human*: a human who is alive at no state of the model changes no quantity | fails: it adds a term to the sum in (3) | holds | holds |
-| *No gain from a death*: where the other humans do not react to it, the death of a human does not raise L at the states before it | not examined: depends on the capability of a dead human | fails for ηρ > 0: the death removes a positive term from the sum in (3), so P rises after it, y = 2^(−ηP) falls for η > 0, and L before it rises for ρ > 0 (for η < 0 and ρ < 0 likewise); not examined otherwise | not examined, as for (A) |
+| *No gain from a death*: where the other humans do not react to it, the death of a human does not raise L at the states before it | holds, with equality, with the capability of ruling 46: a death that leaves the kernels unchanged changes no term | fails for ηρ > 0: the death removes a positive term from the sum in (3), so P rises after it, y = 2^(−ηP) falls for η > 0, and L before it rises for ρ > 0 (for η < 0 and ρ < 0 likewise); not examined otherwise | holds, with equality, as for (A) |
 | *The unborn do not count*: L(s) does not depend on humans who are not alive at s | fails | fails | holds |
 | *Truncation with the metric's own quantities* (Section 8.7), for ρ = 1 | holds | holds | holds, with the datum that ruling 42 asks for: the continuation value at the cut for the set of humans of the evaluation (the note below the table). With the value that the candidate itself assigns at the cut state, which sums over those alive there, it fails where someone is born or dies between s and the cut |
 
@@ -1937,9 +1940,14 @@ Four are proposed, as proposals only. **[one route]** for every entry of the tab
 - **The unborn** (ruling 42). Axiom (iii) and candidate (C) do not put the unborn beyond
   concern. The user: "unborn people's welfare can still be taken into account indirectly via the
   goals and choices of those alive."
-- **Not decided** (ruling 42): which of the four proposed axioms are required. The user decides
-  once the table is complete. What is missing for that: the capability of a human who is not
-  alive, on which the entries of *no gain from a death* for (A) and (C) depend.
+- **No axiom is required** (ruling 46, which withdraws the question of ruling 42). The table is a
+  result. Goals do not end at death, and a dead human has no decisions, or one action,
+  "remaining dead"; so (1) gives the capability of a human who is not alive, and the entries of
+  *no gain from a death* for (A) and (C) follow. Derived once in the private catalogue of
+  candidate axioms (part AG, Section 4.4; not checked independently): in the *strong form* of
+  that axiom, where the kernels may change because the dead human no longer acts while the other
+  humans' terms keep their law, (A), (B) and (C) all fail (a death raises L where the living
+  human was believed to choose noisily, or to walk into a worse state).
 - Beyond the first domain, this note gives the general form of (1) only: a weight for each move
   in place of γ_h for each step (Section 2.6), a sequence goal leg by leg (Section 6.4), and
   the numbers at blind spots in the replacement candidate (Section 7.2). The sum of (2) becomes
@@ -4150,6 +4158,9 @@ Three questions, in plain words.
    the same ruling asks for, the continuation value for the set of humans of the evaluation, C
    satisfies truncation for ρ = 1, so the sentence above on C is superseded (Section 6.6). To
    complete the table, the capability of a human who is not alive has to be settled.
+   **Withdrawn (ruling 46, 10 December 2026):** no axiom is required; the table is a result.
+   The capability of a human who is not alive is settled by the same ruling: goals can be
+   attained after death, and a dead human does not choose.
 3. **To confirm: within one round, a person's information may record the action that this
    person has just chosen**, and only the later draws of the other people's actions in the same
    round, through the joint law, read it; the person's own choice never does, since it is made
