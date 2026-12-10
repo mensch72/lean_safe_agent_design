@@ -567,11 +567,18 @@ choices that compiling forced, for the user.
     in the first domain as a predicate; `IsSync.prod` still has the hypothesis `NoOwnRecord`.
   - Ruling 40 ("2 keep"): `GoalSpec`, `GoalPolicy`, `AimPolicy` and the core's `capability` stay
     in the main library until task 2.18. Nothing to do.
-  - Axioms: one background agent writes a private draft of part (e) of task 2.1, the paper's 35
-    axioms as predicates on the types of the batch, with the specification of each (private
-    repository, `drafts/part-e/`; its brief is in `drafts/briefs-2026-12-10/`). Nothing of it is
-    adopted before the user has reviewed it (plan rule 35). The catalogue of candidate axioms is
-    to follow after it, one agent at a time.
+  - Axioms: a private draft of part (e) of task 2.1 is written (private repository,
+    `drafts/part-e/`; its brief is in `drafts/briefs-2026-12-10/`): the paper's 35 axioms as
+    compiled predicates on the types of the batch, Q1 to Q3 as named hypotheses, the statements
+    of the first theorems, and a specification with one entry for each axiom and a ranked list of
+    ambiguities. Nothing of it is adopted before the user has reviewed it (plan rule 35), and the
+    main session has checked only one of its derivations (that on the first domain (I7) as
+    printed fails for the paper's formula also without discounting; a model with two states
+    shows it). Its other findings are by hand and unchecked. The draft was sent to the user on
+    10 December 2026.
+  - The catalogue of candidate axioms follows, one agent at a time: part AG (aggregation, with
+    the table of births and deaths that ruling 42 waits for) runs in the background; the parts
+    on goal-free axioms and on freedom of choice come after it (briefs of 9 December 2026).
   - Questions: the three questions of Section 11.3 of the specification, and after them the
     proposed principles (question 4 of Section 13 of the introduction), are put to the user one
     at a time, each with an explanation; each answer becomes a ruling. Answered so far: question
