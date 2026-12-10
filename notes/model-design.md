@@ -16,7 +16,7 @@ Section 15, have not been. An introduction for readers new to the project, to
 be read first, is `model-design-summary.md`; it has no page limit (ruling 31 (b), superseded on
 6 December 2026 as to length and audience), and it states the principles of ruling 32, which
 came after this version. The batch that applies the specification is described in Section 10;
-it was started on 9 December 2026 (ruling 37), and its steps 2, 3 and 4 are in the library.
+it was started on 9 December 2026 (ruling 37), and its steps 2 to 6 are in the library.
 
 **Revised for ruling 38 (10 December 2026): there are no time units.** Time is one real
 variable on a single scale for the whole project, and a duration is a non-negative real number.
@@ -34,8 +34,9 @@ take "one time unit". The user had not asked for any of this (the ruling says ho
 - *The library follows*: `SafeAgents/Core/Wait.lean`, the toy example and the first domain.
   The statements of Sections 2.3, 2.4 and 2.7 to 2.9 are proved in
   `Trial/Models/Discount.lean` (step 4 of the batch).
-- *Marks.* The records of Sections 4.2, 8.1 and 8.2 are restated and not compiled in the new
-  form yet; each carries a note that says so.
+- *Marks.* The world model of Section 4.2 is in the library in the new form
+  (`Trial/Models/World.lean`). The records of Sections 8.1 and 8.2 are restated and not
+  compiled in the new form yet; each carries a note that says so.
 - *The record of the earlier checks*, Sections 12 to 15, speaks of the time unit, of `units`,
   of `FactorFits` and of tied factors as they stood in those versions.
 
@@ -1329,8 +1330,9 @@ def WorldModel.meanDuration {S : GameSig} {X K : Type} [Field K] (W : WorldModel
     (m : Move S X) : K := (W.hold m).mean
 ```
 
-**[compiled]** in the form of Version 2.3, which had in addition a field `unit`, the model's time
-unit, with the law `unit_pos`. Both are removed (ruling 38): a world model has no time unit.
+**[compiled]** in the library (`Trial/Models/World.lean`). Version 2.3 had in addition a field
+`unit`, the model's time unit, with the law `unit_pos`. Both are removed (ruling 38): a world
+model has no time unit.
 
 - **What takes the world model and what reads the form inside it**, in one statement. The
   abstract objects and the domains take the world model (the conformance review, item 7): a
@@ -3566,6 +3568,12 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
     that this note does not print are listed in the head of that file. `clock_split` is
     stated with `WaitLaw.discount` applied to the listed mixture, because a mixture written as
     a list has no dot notation for a law's functions.
+  - Steps 5 and 6 are in the library (`Trial/Models/World.lean`, `Goals.lean`, `Humans.lean`,
+    `Inputs.lean`), ported from drafts that compiled on the reviewer's port of the core. The
+    statements are those of Sections 4 to 7; five proofs of `Inputs.lean` were redone on the
+    core's definitions. The head of each file lists the recommendations of Section 11.1 that
+    it follows and the names that this note does not print. `seqCap_nil` is the core's.
+    `GoalSet` and `GoalFamily` stand beside the core's `GoalSpec` until step 7.
 - *How far this is tested.* The Lean review ported `Core/Fin.lean` and `Metrics/Goals.lean`
   through steps 2 and 3 in the shape of Version 1 (a law for each draw, a weight function on
   laws), with every proof kept. Version 2 attaches the law to the move and passes a weight per
