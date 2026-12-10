@@ -633,7 +633,7 @@ The project lead's decisions are recorded as numbered rulings and as answers to 
 | Ruling 39 | 10 Dec 2026 | The product of two models is formed along a matching of the players: the robot with the robot, the humans in their listed order | 14 |
 | Ruling 40 | 10 Dec 2026 | The goal types of the first version of the library stay in it, unused, until the trial layer is moved into the library | none |
 | Ruling 41 | 10 Dec 2026 | The candidates that are to satisfy the truncation axiom have $\rho = 1$; other values stay as candidates known to fail it | 10, 13 |
-| Ruling 42 | 10 Dec 2026 | Which axioms on who is counted are required is decided once their table is complete; the numbers given at a cut are continuation values for the set of humans of the evaluation; the unborn can count indirectly, through the goals and choices of those alive | 10, 11, 13 |
+| Ruling 42 | 10 Dec 2026 | Which axioms on who is counted are required is decided once their table is complete (withdrawn by ruling 46: no axiom is required); the numbers given at a cut are continuation values for the set of humans of the evaluation; the unborn can count indirectly, through the goals and choices of those alive | 10, 11, 13 |
 | Ruling 43 | 10 Dec 2026 | Within a round, a player's information state keeps a trace of its own action, which only the joint law of the later draws reads | 6, 13 |
 | Ruling 44 | 10 Dec 2026 | For the paper's axioms that fail as printed, weaker forms are sought now, and the full forms are to be proved later as limits under special conditions (done for now: a private report, checked; plan task 3.11) | none |
 | Ruling 45 | 10 Dec 2026 | The six proposed principles are confirmed for now | 3, 13 |
