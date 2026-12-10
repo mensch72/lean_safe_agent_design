@@ -391,7 +391,7 @@ Four axioms are proposed to choose among the candidates.
 
 **Relation to the paper.** The paper's equations stand. By decision of the project lead, the framework departs from two sentences of its prose (Sections 8 and 10.1), and keeps the paper's setting as a special case of a wider one.
 
-**Limitations.** Every model is finite in what can happen next and ends after finitely many moves; cyclic models and endless play are not treated. For continuous models only the design of Section 4 exists; nothing about them is specified in Lean or proved. Two observations deserve attention before the paper's candidate is adopted: it can favour shorter futures (Section 10.4), and rule (5) does not see an action's effect on present power (Section 8). The design has not yet been applied to the library. The specification's versions 1 to 2.3 were each checked independently; edits made after the last check have not been.
+**Limitations.** Every model is finite in what can happen next and ends after finitely many moves; cyclic models and endless play are not treated. For continuous models only the design of Section 4 exists; nothing about them is specified in Lean or proved. Two observations deserve attention before the paper's candidate is adopted: it can favour shorter futures (Section 10.4), and rule (5) does not see an action's effect on present power (Section 8). The design was applied to the library and the plan on 9 and 10 December 2026 (Section 14). The specification's versions 1 to 2.3 were each checked independently; edits made after the last check have not been.
 
 **Status.** Besides summarising Sections 8 to 11, this section adds the limitations, which are open, and the state of the checks of the specification.
 
@@ -406,9 +406,9 @@ Four axioms are proposed to choose among the candidates.
 
 ## 14. Further work
 
-The project lead reviews the specification with this document and answers the questions of Section 13. On 9 December 2026 the project lead asked that the design be applied to the library and the plan now, in parallel, without fixing anything that may later be regretted: what the questions of Section 13 and the proposals leave open stays open in the code, as an argument, a hypothesis or a named property. The edits made to the specification since its last independent check are still to be checked; the paper's axioms and the results of Section 10 are then stated and proved in Lean.
+The project lead reviews the specification with this document and answers the questions of Section 13. On 9 December 2026 the project lead asked that the design be applied to the library and the plan now, in parallel, without fixing anything that may later be regretted: what the questions of Section 13 and the proposals leave open stays open in the code, as an argument, a hypothesis or a named property. That revision was made on 9 and 10 December 2026. It met one point that needs a decision of the project lead: taken as a property of general models, the paper's setting is not always preserved by the product of two models as the library defines it, so the axioms about products wait for the choice of a repair (the specification, Section 11.1, item 21). The edits made to the specification since its last independent check are still to be checked; the paper's axioms and the results of Section 10 are then stated and proved in Lean.
 
-**Status.** Decided: that the design is relied on only after independent checks (Principle 8). Set in the plan: one coordinated revision of the library and the plan. Proposed: the rest of this order.
+**Status.** Decided: that the design is relied on only after independent checks (Principle 8). Set in the plan, and carried out on 9 and 10 December 2026: one coordinated revision of the library and the plan. Proposed: the rest of this order.
 
 ## References
 
