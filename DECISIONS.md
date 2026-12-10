@@ -6,7 +6,7 @@ choices fixed in Stage 0 (task 0.5): for each, the decision, the evidence, the a
 rejected, the cost and risk, and the observation that would refute it, with the trial that tests it.
 The plan is authoritative; where the two differ, correct this file. The design decisions (plan
 Section 6.1, decisions 1 to 17; 16 and 17 were added with plan Version 3) are recorded in the plan
-only. Section 5 records the user's rulings 12 to 41 (4 to 10 December 2026), as plan Section 9.3
+only. Section 5 records the user's rulings 12 to 42 (4 to 10 December 2026), as plan Section 9.3
 asks. A choice that the rulings change carries a paragraph "Amendment", as in the plan; the Lean
 files were changed in steps 2 to 9 of the batch that applies `notes/model-design.md` (its Section
 10.4), on 9 and 10 December 2026.
@@ -664,7 +664,7 @@ behaviour for an aim label, a field of the modeller's record (ruling 19), and th
 hypothesis becomes the named Assumption T, "one target at a time" (`notes/model-design.md`, Section
 5.3).
 
-## 5. The user's rulings 12 to 41 (4 to 10 December 2026)
+## 5. The user's rulings 12 to 42 (4 to 10 December 2026)
 
 Plan Section 9.3 asks that a change of a frozen decision be recorded in this register. The rulings
 below are those of `notes/what-belongs-where.md`, Section 1, which holds their full text with the
@@ -677,7 +677,8 @@ last and is recorded in plan Section 1.6.
 Each entry gives what the user ruled, in the user's words where the note quotes them; what is a
 reading or a proposal, and so not decided; and where the plan applies it. "Default" and "Open" are
 used as in the plan: what the specification recommends is a default until the user decides. Of the
-three questions of its Section 11.3 the first is answered (ruling 41); the other two are not.
+three questions of its Section 11.3 the first is answered (ruling 41) and the second is deferred by
+the user (ruling 42); the third is not answered.
 
 ### Ruling 12. Answers on the specification
 
@@ -947,8 +948,8 @@ state s, not s'."
 
 Reading: the paper's candidate is defined on the domain of models with a constant population; who is
 counted is part of each candidate's definition, not a datum of a model; axioms are to tell the three
-apart. Open: which axioms (question 2 of `notes/model-design.md`, Section 11.3, which carries no
-recommendation).
+apart. Open: which axioms; the user decides later, once the table of the proposed axioms is
+complete (ruling 42, on question 2 of `notes/model-design.md`, Section 11.3).
 
 Applied in the plan: Section 5.6; Stage 3; question 9 of Section 10.
 
@@ -1177,3 +1178,29 @@ satisfies the axiom exactly when ρ = 1) is proved on paper and checked by compu
 
 Applied in the plan: Section 1.6 (the entry of the batch); Section 5.4; task 3.2; question 14 of
 Section 10.
+
+### Ruling 42. Who is counted: decided later; the datum at a cut follows the evaluation
+
+Ruled on 10 December 2026, on question 2 of `notes/model-design.md`, Section 11.3, which was put
+with the three candidates of ruling 28 and the table of the four proposed axioms: (i) a human alive
+at no state changes nothing; (ii) a death does not raise L before it; (iii) L(s) does not depend on
+humans not alive at s; (iv) truncation, with ρ = 1. The user: "decide later. note that in order for
+(C) to fulfill (iv), we only need that the values at the cut represent the continuation values
+computed from an arbitrary H. this is still one value per state (if rho=1). this should be allowed
+by the framework. these values at the cut then of course need to be reestimated whenever someone
+dies or gets born. also note somewhere that unborn people's welfare can still be taken into account
+indirectly via the goals and choices of those alive."
+
+Which of the four axioms are required is decided later, once the table is complete; all four stay
+proposals. The datum of the truncation axiom is the continuation value for the arguments of the
+evaluation, among them the set H of the humans whose power counts: the axiom is asked of long-term
+power computed with the same set H at every state, for every H, and for ρ = 1 the datum is one value
+for each cut state. Candidate (C), which takes for H the humans alive at the state of evaluation,
+then satisfies (iv) for ρ = 1 (derived once; the table said that it fails). The values at a cut have
+to be estimated anew whenever someone dies or is born. The welfare of people not yet born can still
+be taken into account indirectly, through the goals and the choices of those alive.
+
+Open: the capability of a human who is not alive, which decides the entries of (ii) for (A) and (C);
+the robot's rule (5) under (C), where later choices are made with the set alive then.
+
+Applied in the plan: Section 5.6; question 14 of Section 10.

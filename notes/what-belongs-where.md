@@ -18,17 +18,17 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 41 of Section 1 (4 to 10 December 2026) hold
+reviews it before anything is applied. Rulings 12 to 42 of Section 1 (4 to 10 December 2026) hold
 the user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
 live, how a robot models other robots, what behaviour a coarse world model contains, the
 laws of motion of continuous models, where aspiration-based rules stand, the orders of
 aggregation, the start of the implementation, that there are no time units, how the product of two
-models is formed, that the goal types of the first core stay in the library for now, and the answer
-to the first question of Section 11.3 of the specification (the exponent ρ). The three independent
-checks of the specification have reported (mathematics, conformance, Lean); it is not sound yet and
-is being revised (Version 2) before anything is applied.
+models is formed, that the goal types of the first core stay in the library for now, and the answers
+to the first two questions of Section 11.3 of the specification (the exponent ρ; who is counted).
+The three independent checks of the specification have reported (mathematics, conformance, Lean); it
+is not sound yet and is being revised (Version 2) before anything is applied.
 
 ## 1. Why this review
 
@@ -697,6 +697,41 @@ Added after the review:
     - Status of the result behind it: that in the paper's ranges (ρ > 0, 0 < γ_r < 1) the
       paper's long-term power satisfies the truncation axiom exactly when ρ = 1 is proved on
       paper and checked by computation (`model-design.md`, Section 8.7), and not yet in Lean.
+42. **Who is counted: the choice of axioms is deferred; the datum at a cut is taken for the set
+    of humans of the evaluation** (10 December 2026). Question 2 of Section 11.3 of
+    `model-design.md`, put to the user with the three candidates of ruling 28 and the table of
+    the four proposed axioms (Section 6.6 there): (i) a human alive at no state changes nothing;
+    (ii) a death does not raise L before it; (iii) L(s) does not depend on humans not alive at
+    s; (iv) truncation, with ρ = 1. The table said that candidate (C) fails (iv) where someone
+    is born or dies between the state and the cut. The user: "decide later. note that in order for
+    (C) to fulfill (iv), we only need that the values at the cut represent the continuation values
+    computed from an arbitrary H. this is still one value per state (if rho=1). this should be
+    allowed by the framework. these values at the cut then of course need to be reestimated whenever
+    someone dies or gets born. also note somewhere that unborn people's welfare can still be taken
+    into account indirectly via the goals and choices of those alive."
+    - Recorded: which of the four axioms are required is decided later, once the table is
+      complete. All four stay proposals.
+    - Recorded: the datum of the truncation axiom is the continuation value for the arguments
+      of the evaluation, among them the set H of the humans whose power counts. The framework
+      must allow this. Write L^H for long-term power computed with the same set H at every
+      state, and V^H = 2^(−L^H); candidate (C) is L(s) = L^{H(s)}(s), with H(s) the humans
+      alive at s. The axiom is asked of the family H ↦ L^H, and the datum at a cut state c is
+      V^H(c) for the H of the evaluation, not the value V^{H(c)}(c) that (C) assigns when it
+      evaluates at c. For ρ = 1 it is one value of V for each cut state.
+    - What follows (derived once by the main session, 10 December 2026): with this datum, (C)
+      satisfies (iv) for ρ = 1, because for a fixed H the recursion
+      V^H(x) = 2^(−ηP^H(x)) + γ_r E V^H(x′) reads only the next states. The table entry is
+      corrected. Of the four proposed axioms, (C) then fails none that has been examined; (ii)
+      is not examined for it.
+    - Recorded: the values at a cut have to be estimated anew whenever someone dies or is
+      born, because the set of the evaluation changes then.
+    - Recorded, and noted where axiom (iii) and candidate (C) are described: the welfare of
+      people who are not yet born can still be taken into account indirectly, through the
+      goals and the choices of those alive.
+    - Open, to complete the table: the capability of a human who is not alive; it decides the
+      entries of (ii) for (A) and (C). Noted and not examined: the robot's rule (5) under (C).
+      If the robot's later choices are made with the set alive at the later state, the values
+      before a cut depend on the values at the cut for every set that can occur before it.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries

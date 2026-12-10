@@ -576,4 +576,9 @@ choices that compiling forced, for the user.
     proposed principles (question 4 of Section 13 of the introduction), are put to the user one
     at a time, each with an explanation; each answer becomes a ruling. Answered so far: question
     1, "a" (ruling 41): the candidates that are to satisfy the truncation axiom have ρ = 1, and
-    ρ ≠ 1 stays a candidate known to fail it.
+    ρ ≠ 1 stays a candidate known to fail it. Question 2, "decide later" (ruling 42): which of
+    the four proposed axioms on who is counted are required waits until their table is complete
+    (missing: the capability of a human who is not alive); the datum of truncation is the
+    continuation value for the set of humans of the evaluation, so candidate (C) satisfies
+    truncation for ρ = 1; the welfare of the unborn can count indirectly through the goals and
+    choices of those alive.

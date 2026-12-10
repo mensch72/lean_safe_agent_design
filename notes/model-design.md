@@ -1908,8 +1908,29 @@ Four are proposed, as proposals only. **[one route]** for every entry of the tab
 | *Dummy human*: a human who is alive at no state of the model changes no quantity | fails: it adds a term to the sum in (3) | holds | holds |
 | *No gain from a death*: where the other humans do not react to it, the death of a human does not raise L at the states before it | not examined: depends on the capability of a dead human | fails for ηρ > 0: the death removes a positive term from the sum in (3), so P rises after it, y = 2^(−ηP) falls for η > 0, and L before it rises for ρ > 0 (for η < 0 and ρ < 0 likewise); not examined otherwise | not examined, as for (A) |
 | *The unborn do not count*: L(s) does not depend on humans who are not alive at s | fails | fails | holds |
-| *Truncation with the metric's own quantities* (Section 8.7), for ρ = 1 | holds | holds | fails where someone is born or dies between s and the cut: the continuation needs the sum over the humans alive at s, the metric's own quantity at the cut state sums over those alive there |
+| *Truncation with the metric's own quantities* (Section 8.7), for ρ = 1 | holds | holds | holds, with the datum that ruling 42 asks for: the continuation value at the cut for the set of humans of the evaluation (the note below the table). With the value that the candidate itself assigns at the cut state, which sums over those alive there, it fails where someone is born or dies between s and the cut |
 
+- **The datum of truncation under (C)** (ruling 42, 10 December 2026). The user: "in order for
+  (C) to fulfill (iv), we only need that the values at the cut represent the continuation values
+  computed from an arbitrary H. this is still one value per state (if rho=1). this should be
+  allowed by the framework. these values at the cut then of course need to be reestimated
+  whenever someone dies or gets born." Write L^H for long-term power computed with the same set
+  H of humans at every state, P^H for (3) summed over H, and V^H = 2^(−L^H). Candidate (C) is
+  L(s) = L^{H(s)}(s), with H(s) the humans that the argument names at s. For ρ = 1 and a fixed H,
+  V^H(x) = 2^(−ηP^H(x)) + γ_r E V^H(x′), so V^H before a cut follows from V^H at the cut. The
+  truncation axiom is asked of the family H ↦ L^H: the datum at a cut state c is V^H(c) for the
+  H of the evaluation, with the capabilities of the humans of H at c, and not the value
+  V^{H(c)}(c) that the candidate assigns when it evaluates at c. It is one value of V for each
+  cut state, and it has to be estimated anew when the set changes, that is, whenever someone is
+  born or dies. **[one route]** *Noted, not examined:* the decision rule (5) under (C). If the
+  robot's later choices are made with the set alive at the later state, the values before a cut
+  depend on the values at the cut for every set that can occur before it.
+- **The unborn** (ruling 42). Axiom (iii) and candidate (C) do not put the unborn beyond
+  concern. The user: "unborn people's welfare can still be taken into account indirectly via the
+  goals and choices of those alive."
+- **Not decided** (ruling 42): which of the four proposed axioms are required. The user decides
+  once the table is complete. What is missing for that: the capability of a human who is not
+  alive, on which the entries of *no gain from a death* for (A) and (C) depend.
 - Beyond the first domain, this note gives the general form of (1) only: a weight for each move
   in place of γ_h for each step (Section 2.6), a sequence goal leg by leg (Section 6.4), and
   the numbers at blind spots in the replacement candidate (Section 7.2). The sum of (2) becomes
@@ -3178,6 +3199,13 @@ terminal and given these data.
   truncated model M|T, in which the states of T are terminal, together with D(t) for t in T,
   computed in M. Two models with the same truncation at T and the same D on T have the same
   quantities before T.
+- **The datum is taken for the arguments of the evaluation** (ruling 42). The quantities before
+  T and the datum D on T are computed for the same arguments: the same policy of the robot,
+  where it is an argument, and the same humans whose power counts. Where a candidate fixes an
+  argument at the state of evaluation, as candidate (C) of Section 6.6 fixes the set of humans,
+  the datum on T is the continuation value for that fixed argument, and not the value that the
+  candidate would assign when evaluating at a state of T. The axiom is then asked for every
+  value of the argument.
 - A fine model beneath one coarse step (Section 9.2, item 2) is a part with T the support of
   its entry law and E the images of its exits. Truncation is thus the special case of
   refinement in which the part has no exits back.
@@ -4007,6 +4035,10 @@ Three questions, in plain words.
    fails "a death never raises power" when ηρ > 0; C fails truncation where someone is born or
    dies; A fails "a human who is never alive changes nothing". No recommendation: this is a
    value judgement.
+   **Deferred by the user (ruling 42, 10 December 2026): "decide later."** With the datum that
+   the same ruling asks for, the continuation value for the set of humans of the evaluation, C
+   satisfies truncation for ρ = 1, so the sentence above on C is superseded (Section 6.6). To
+   complete the table, the capability of a human who is not alive has to be settled.
 3. **To confirm: within one round, a person's information may record the action that this
    person has just chosen**, and only the later draws of the other people's actions in the same
    round, through the joint law, read it; the person's own choice never does, since it is made

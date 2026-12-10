@@ -1986,7 +1986,12 @@ Phase A of Stage 3 has selected a form for its level.
   humans whose power counts, an argument of the metrics (ruling 12), are the same at every state.
   Who is counted where the population changes is part of each candidate; the user named three
   candidates, (A) all humans, alive or not, (B) those alive where the sum is taken, (C) those alive
-  at the state at which the robot evaluates, to be told apart by axioms (ruling 28).
+  at the state at which the robot evaluates, to be told apart by axioms (ruling 28). Which of the
+  proposed axioms are required is decided later, once their table is complete; the datum of the
+  truncation axiom is the continuation value for the set of humans of the evaluation, an argument,
+  so that (C) can satisfy the axiom; and the welfare of people not yet born can still count
+  indirectly, through the goals and the choices of those alive (ruling 42; `notes/model-design.md`,
+  Sections 6.6 and 8.7).
 - **Human model.** The modeller's record of the other players holds the two believed joint
   behaviours π_H(g_h) and π⁰_H, given directly; no law relates them (rulings 4, 22 and 26; Section
   4.3, "Goal-conditioned policy"). Individual policies π_h(b_h(x), g_h) are the special case of a
@@ -5470,8 +5475,9 @@ Ask each question when the stage in brackets begins, together with your proposal
     judgement); and whether, within one round, a person's information may record the action that
     this person has just chosen, which only the later draws of the joint law read (design principle
     1 of Section 5.1; recommended: yes). The first is answered (the user, 10 December 2026; ruling
-    41): yes. The other two are unanswered; the batch was started before any was answered (ruling
-    37), and what they leave open stays open in the code.
+    41): yes. The second is deferred by the user until the table of the proposed axioms is complete
+    (ruling 42). The third is unanswered. The batch was started before any was answered (ruling 37),
+    and what they leave open stays open in the code.
 15. (Stage 2, task 2.1 (d) and (e)) How the product of two models is repaired on the first domain as
     a predicate (decision 16, with the alternatives). Recommended: form the product along a matching
     of the movers. Answered (the user, 10 December 2026; ruling 39): along a matching of the movers.
