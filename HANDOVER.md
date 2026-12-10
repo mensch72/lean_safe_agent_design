@@ -708,9 +708,8 @@ choices that compiling forced, for the user.
   out the paper's formula or another; every number checked by a script. (2) A task in `plan.md`
   with the statements to prove later (the full forms in the limit γ_h → 1; trajectory goals of
   one length; persistent goals). (3) This entry kept current.
-- *State.* Just started: the request is recorded (ruling 44 in both registers); nothing is
-  written in the private folder yet. To resume: read `PROGRESS.md` there if it exists; if not,
-  start from the report on the failures, its Sections 2.6, 6 and 7 and Appendix A3.
+- *State.* After the takeover an agent works on it (see "After the takeover"). To resume: read
+  `PROGRESS.md` there and the brief `drafts/briefs-2026-12-10/brief-weaker-forms.md`.
 
 **After the takeover (10 December 2026, from 15:40 UTC).**
 
@@ -723,4 +722,18 @@ choices that compiling forced, for the user.
   change. Next question for the user: the table of births and deaths (ruling 42 waits for it).
 - `.gitignore` now lists `/literature/revealing-goals/` (the private draft of the goal-revelation
   paper, restored from the private repository with the rest of `literature-unpublished/`).
+- **Running (started about 15:55 UTC), one agent each, in the background of this session:**
+  - *Catalogue part AG, last two items* (references with "verified" marks; sources of ten
+    entries; final check of scripts and line lengths). Private `drafts/axiom-candidates/`; it
+    keeps `PROGRESS-agg.md` current. To resume without it: one new agent with the brief
+    `drafts/briefs-2026-12-10/brief-axcat-agg.md` (branch: `claude/focused-albattani-qeqytd`, not
+    the one the brief names), told to continue from `PROGRESS-agg.md`.
+  - *Ruling 44, the weaker forms.* Brief: private `drafts/briefs-2026-12-10/brief-weaker-forms.md`;
+    work and `PROGRESS.md` in private `reviews/2026-12-10-weaker-forms/`. To resume without it:
+    one new agent with that brief, told to continue from `PROGRESS.md`. When it is done, the main
+    session checks its derivations, sends the report to the user and writes the plan's task on
+    the limit theorems (γ_h → 1) from its last section.
+- Next for the main session: put the table of births and deaths to the user (ruling 42), with
+  the two points it leaves open (the reading of candidate (A); the bystander or the strong form
+  of "no gain from a death"); record the answer as ruling 46.
 
