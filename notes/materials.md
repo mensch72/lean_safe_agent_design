@@ -25,6 +25,24 @@ these disagree, the most coherent reading is chosen and the reason is given (Sec
 **Status.** Nothing in this note is a Lean theorem, and no Lean was run for it. Statements about the
 sources are those of the reports and annexes; Section 8 names the lines that were opened again.
 
+**After the user's rulings of 3 to 10 December 2026** (`what-belongs-where.md`, Section 1; applied
+to the plan and to the code with the batch of 9 and 10 December 2026, plan Section 1.6). This note
+stays as it was written at Stage 0. What it says on five matters is overtaken, and the rows of
+Sections 3, 5 and 6 that are concerned are marked:
+
+- the aiming map and the "stepwise hypothesis" (finding 2; Sections 3, 5, 6 and 8): the believed
+  joint behaviour for each aim is a field of the modeller's record, and the hypothesis is the named
+  Assumption T, "one target at a time" (ruling 19);
+- the average over the other humans' goals and the goal-averaging measure (Sections 3, 5 and 7):
+  there is none; the two believed behaviours π_H(g_h) and π⁰_H are given directly, and the weight of
+  a goal is its volume (rulings 3, 4, 12 and 22);
+- annotations of a coarse step or of a level (finding 3 (ii); Section 7): they are inputs of a
+  metric at the blind spots of a model and are held next to the metric (ruling 16);
+- per-rate data and "rate 0" (Sections 5 and 6): a game form stores the laws of the waiting times
+  and no discount, and "rate 0" reads "the weight 1 on every move" (rulings 1, 7 and 20);
+- nested models and question C22 (finding 7; Sections 3 and 7): models of partial scope must be
+  natively possible, and the hierarchy is designed anew at Stage 6 (rulings 11 and 13 to 16).
+
 ## 1. The materials
 
 | Material | Status and maturity | What it defines | Plan sections and stages that rest on it | How far the framework follows it |
@@ -147,7 +165,7 @@ those of classes B and C.
 |---|---|---|---|
 | Trajectory-power note | The count recursion of the plan and the design document has no ζ-th powers | The note's equation (2). Reason: the note, the earlier long version of the paper and the dynamic-consistency note agree. | GO-2; D2 |
 | | The count against the paper's I_h | Two definitions; agreement is proved for the goal set of all trajectories on a tree, stepwise policies and weight 1. Reason: the paper's I_h is defined for any goal set, and the recursion is not in its mature version. | EM-5 |
-| | The note's aiming map against the paper's π_h(b, g) | π_h(b, g) stays the human model for goal labels; the count is defined by its kernel; the recursion holds under the stepwise hypothesis. Reason: the paper is mature. Whether the aiming map is model data or a derived object is open. | EM-2, GO-4; B5 |
+| | The note's aiming map against the paper's π_h(b, g) | π_h(b, g) stays the human model for goal labels; the count is defined by its kernel; the recursion holds under the stepwise hypothesis. Reason: the paper is mature. Whether the aiming map is model data or a derived object is open. *After the rulings: the aiming map is the believed behaviour for each aim, a field of the record, and the stepwise hypothesis is Assumption T (ruling 19).* | EM-2, GO-4; B5 |
 | | Its worked example is stationary; the core has a rank | An event cut with an error bound; the numbers are not reproduced exactly. Reason: the rank is decided (brief F3). | CO-2; B3 |
 | | Its example has one model per human; decision 1 has one joint model | One joint model; the example is the case in which the other agents have no private events. Reason: the note's own text and decision 1. | DR-7; B4 |
 | | "Lumpable" in the plan against the note's conditions | Two notions: unresolvability (exact for cell averages) and strong lumpability (exact pointwise). Reason: these are the note's hypotheses. | CO-11 |
@@ -163,7 +181,7 @@ those of classes B and C.
 | | "(G2) is required" (the note and the plan) | Deleted: (G2) is commented out in the paper's source. (G1) is an optional hypothesis. | S3-4; E7 |
 | | "ρ = 1 suggested by the note" | Linearity is cited from the paper's equation (7); the note adds one reason; the time integral of decision 2 is the framework's own. | S3-7, RW-3 |
 | | Binding later selves against "policy model" | Two parameters: the policy model under which power is evaluated, and the policy that generates the path law. Commitments are state components that restrict availability. | EM-7; D9 |
-| | The average over the other humans' goals (the paper says only "averaged") | A probability measure per state, uniform in the flat case, separate from the weights of the sum in I_h. Reason: it reproduces the note. | GO-3; C1 |
+| | The average over the other humans' goals (the paper says only "averaged") | A probability measure per state, uniform in the flat case, separate from the weights of the sum in I_h. Reason: it reproduces the note. *Overtaken: no goal averaging; the two believed behaviours are given directly (rulings 3, 4 and 22).* | GO-3; C1 |
 | Aspiration paper | The nondegeneracy assumption | Dropped; coefficient vectors replace tracing maps, "reference hull" replaces "simplex". Reason: the assumption cannot hold. | HX-2; E17 |
 | | Three different hypotheses of the guarantee | One statement, recorded as the framework's: a convex aspiration set that meets the feasibility set at the start state. | HX-6; E18 |
 | | The rule draws the action and the next memory state jointly | A decision rule is a policy plus a memory update. The guarantee is an existence statement and needs neither. | HX-5; C26 |
@@ -174,7 +192,7 @@ those of classes B and C.
 | | Ambiguity per state (plan), per state–action pair (drafts), per history (library) | Rectangularity is defined by where ambiguity moves sit. In the core a resolution is a policy of the ambiguity agent; the tree view resolves per history, as the library does. | DR-5; B6 |
 | | "Brackets only tighten" | With hypotheses: consistency, non-emptiness and, for stored summaries, accumulation. | WP-6; E20 |
 | | The drafts' EMPO material and scripts | Not a source of any EMPO definition; numerical cross-checks only after alignment with the paper. | E20 |
-| | Local sub-models against the plan's global levels | Until Stage 6: flat models with a refinement relation. The user chooses. | HX-1; C22 |
+| | Local sub-models against the plan's global levels | Until Stage 6: flat models with a refinement relation. The user chooses. *Overtaken: models of partial scope must be natively possible (rulings 11 and 13 to 16).* | HX-1; C22 |
 | Design document | Errors shared with the plan: the count recursion; reach goals deferred | The sources win. | GO-1, GO-2; E21 |
 | | Scalars of the linear core: semirings once, fields three times | The generic ordered field stays the standing setting; the linear core is stated for a commutative semiring where that is free. | DR-11 |
 | Plan and reports, against the responsibility material | The plan's "product of the members' information maps" | Each member reads its own map; the class of states that a group cannot tell apart is a parameter of the view, by default the owner's information (H&H's model). | ST-7; C7 |
@@ -206,10 +224,10 @@ fixed by the core design of task 0.5 and tested in Stage 2.
 | L2 carriers | Universe `Type`; explicit enumerations and decidable equality, at least where the tree view needs them | C16, C17 | DR-8 |
 | L3 actions, policies | Availability tied to the owner's information; policies read the event type; action types that need no casts in everyday statements | C1, C2, C6 | CO-1, DR-9 |
 | Movers (new L-item) | A kind per mover; the ambiguity agent stays an ordinary mover; resolutions per information state in the core and per history in the tree view | C5, C7 | CO-4, DR-5 |
-| L4 kernels, rank | An undiscounted pre-event kernel besides the per-rate data; the rank law on transitions of non-zero weight; terminal states and their continuation values | C8, C9, C10 | CO-5, CO-6, EM-4 |
+| L4 kernels, rank | An undiscounted pre-event kernel besides the per-rate data; the rank law on transitions of non-zero weight; terminal states and their continuation values. *After the rulings: no per-rate data; for each move the law of its waiting time (rulings 1, 7 and 20).* | C8, C9, C10 | CO-5, CO-6, EM-4 |
 | L5 linear core | Stated for a commutative semiring with values in a module; order assumptions only for monotonicity | C12 | DR-11 |
 | Recursion (new) | A generic recursion on the rank over the stages of a move; the linear solver, minima and maxima over a mover's actions and a set-valued operator are instances; contributions may depend on the whole move; histories record actions | C28, C29, C30, C31 | CO-9, CO-10, CO-14, ST-2 |
-| L6 goals | The meaning map is a sum type (reach goal; waypoint sequence); weights, the goal-averaging measure and the aiming map sit above the core; the law "landing probability ≤ weight" is a named predicate | C19, C20, C21, C22 | GO-1, GO-3, GO-4, GO-5, EM-2 |
+| L6 goals | The meaning map is a sum type (reach goal; waypoint sequence); weights, the goal-averaging measure and the aiming map sit above the core; the law "landing probability ≤ weight" is a named predicate. *After the rulings: volumes in place of goal weights; no goal-averaging measure; the aiming map is believed behaviour, a field of the record (rulings 3, 4 and 19; question B9).* | C19, C20, C21, C22 | GO-1, GO-3, GO-4, GO-5, EM-2 |
 | Exact layer | Natural exponents on count-level quantities; logarithms and scale constants over ℝ only | C23 | S3-1 |
 | L7 laws | Recall predicates and the start state are hypotheses of views, not clauses of well-formedness; the tree view follows the library's conventions | C3, C4, C26, C27 | ST-3, ST-4, CO-8 |
 | Decision rules | Tie rules and memory updates are parameters of a rule, outside the core; operations are named by what they do (minimum, maximum) | C32, C33, C34 | EM-6, HX-5, GL-4 |
@@ -230,14 +248,14 @@ class A if the user wishes to decide them in person.
 | Id | Title | Default |
 |---|---|---|
 | A1 | How does the framework obtain the responsibility library, and from when? | No file of the repository imports it until the user has chosen the carrier. Then a Lake dependency on a separate copy of its Lean sources, generated by script from a fixed commit; or a read-only copy inside the repository as a second Lake library. In every case module names and file contents are unchanged, and the importing files are ordinary files in a library of their own, outside the default build. |
-| A2 | Decision 8: does "build on GameTheory wherever it fits" mean bridge theorems in a separate library? | Yes. GameTheory is required by the package and imported only by a bridge library outside the default build. A bridge holds for real scalars, rate 0, a fixed start state and resolved ambiguity. One trial bridge at the start of Stage 2; bridge theorems in Stages 3 and 4 are cross-checks, not checkpoint criteria. |
+| A2 | Decision 8: does "build on GameTheory wherever it fits" mean bridge theorems in a separate library? | Yes. GameTheory is required by the package and imported only by a bridge library outside the default build. A bridge holds for real scalars, rate 0, a fixed start state and resolved ambiguity. One trial bridge at the start of Stage 2; bridge theorems in Stages 3 and 4 are cross-checks, not checkpoint criteria. *After the rulings: "rate 0" reads "the weight 1 on every move", and "uncorrelated" is a condition of every bridge (rulings 1, 4 and 12).* |
 | A3 | Version plan: one toolchain, and no change in the library's repository now? | Yes: Lean and Mathlib `v4.36.0` throughout, and no change in the library now. A later change is made on a new branch under the library's own rules, before the Lean release that removes the deprecated names it uses. To be tested once: that Lake builds the library's present commit under the framework's toolchain. |
 | A4 | Passages in public files that the publication rule excludes | Remove them when the plan is corrected and add a rule to plan Section 8.6. The history is rewritten only on the user's instruction. |
 | B1 | Normalisation of the EMPO scales: is it adopted, and in which reading? | Whatever the answer: the exact layer uses natural exponents on count-level quantities. Over ℝ: adopt, with each level built on the normalised level below and 1/η on T; ξ, η, ρ keep their letters. Until the user decides on the symbols, the paper's symbols keep the paper's meaning and the normalised quantities carry a mark. |
 | B2 | Normalisation: which robot policy goes with the normalised L? | Q_r normalised like L: π_r ∝ (E 2^(−ηρ L(s′)))^(−β_r/(ηρ)). In the exact layer the exponent is a parameter, so this and the paper's unchanged policy are one definition. |
 | B3 | Cyclic (stationary) examples: exact reproduction, or an event cut with an error bound? | Keep R11: an event cut with a bound for counts. Optionally, outside the rank-based core and for fixed policies, a uniqueness certificate. No cyclic models in the core. |
 | B4 | One joint model, or one model per human? | One joint model with decision 1 as it stands; weights per human; the note's example is the case in which the other agents have no private events. |
-| B5 | The human model for trajectory goals: an aiming map, or a policy for whole goals? | The count is defined by the kernel, with the aiming map as model data for trajectory goals; π_h(b, g) remains the model for goal labels in general; an agreement theorem covers the common case. (Register entry EM-2 words the default with the aiming map as a derived object; this difference is part of the question.) |
+| B5 | The human model for trajectory goals: an aiming map, or a policy for whole goals? | The count is defined by the kernel, with the aiming map as model data for trajectory goals; π_h(b, g) remains the model for goal labels in general; an agreement theorem covers the common case. (Register entry EM-2 words the default with the aiming map as a derived object; this difference is part of the question.) *After the rulings: settled by ruling 19, see B5 in `questions.md`.* |
 | B6 | Is ambiguity resolved per state or per history? | In the core a resolution is the policy of the ambiguity agent on its information states; the tree view resolves per history, as the library does; decision 5 notes when the two agree. |
 | B7 | Contact with GameTheory's maintainer | The user approves a text prepared by the project, before the dependency is added in Stage 2; the agenda is the interface list of the note on GameTheory. |
 | B8 | Contributions to Mathlib or to GameTheory | Offer general, game-free lemmas to Mathlib in one batch of module files after Checkpoint 1; nothing to GameTheory unless its maintainer asks. |

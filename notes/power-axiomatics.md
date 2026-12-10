@@ -102,7 +102,9 @@ the plan on 3 December 2026 without changing them, so they stand until the user 
    product is a partial operation (Section 6.4).
 2. How much of the paper's prose becomes hypotheses: "goals are simple conjunctions",
    "non-interacting", "one-shot", "averaged over all possible goals" in (C1) [each a named
-   predicate on models].
+   predicate on models]. Ruled by the user on 4 December 2026 (ruling 22): axiom (C1) is
+   formalised without its clause on averaging; the capability depends only on the probabilities
+   of trajectories under π_r and π_H(g_h). The other three stay named predicates.
 
 **Known points (all in the plan).** The necessity proofs rest on three representation
 results, used as named hypotheses (Q1 to Q3, rule 8a); paper axiom (I7) fails for the paper's

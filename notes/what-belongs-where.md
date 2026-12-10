@@ -375,13 +375,14 @@ Added after the review:
     paper, the robot has one discount rate for itself, and another one for all humans alike.
     but other candidate metrics might allow different rates for different humans, or even for
     different states. this should stay flexible."
-    - This refines ruling 20 (ii): a rate is still a rate per real time and the factor of a
-      model is derived from it and the model's time unit, but a metric may have a rate for each
-      human, and a rate that depends on the state. The paper's candidate has two: ω_r for the
-      robot's sum in equation (4), and one ω_h for all humans in equation (1).
+    - This refines ruling 20 (ii): a rate is still a rate per real time, and the factor of a
+      duration d is e^(−ωd), but a metric may have a rate for each human, and a rate that
+      depends on the state. The paper's candidate has two: ω_r for the robot's sum in equation
+      (4), and one ω_h for all humans in equation (1). (Until ruling 38 this point derived the
+      factor "of a model" from the rate and "the model's time unit"; there is no time unit.)
     - Reading: the general objects take discounting in a form that allows all of this (a weight
-      for each move, computed by the metric from its rate rule, the duration law of the move and
-      the model's time unit). A record with exactly two rates is a parameter of the paper's
+      for each move, computed by the metric from its rate rule and the duration law of the
+      move). A record with exactly two rates is a parameter of the paper's
       candidate, not of the general objects. How a rate that depends on the state is read on a
       coarse model against a finer one is a consistency requirement for later (as in ruling 25).
 28. **Changing populations** (5 December 2026). The question: inside equation (4), is the list
@@ -713,6 +714,12 @@ discount factor in an assistance game is part of that goal, not of the world mod
 ## 4. Time: the proposed design
 
 Proposed; to be applied in the batch unless the user objects.
+
+**Superseded in one point by ruling 38 (10 December 2026): there is no time unit.** Where the text
+below counts a constant wait in a time unit (c = n units, g = γ^n, γ = e^(−ω · unit)), read: a
+constant wait has a duration c ≥ 0, any real number, and its factor is g = e^(−ωc). In a generic
+field the metric gives, beside its rate ω, a factor function χ, and χ(c) stands in the place of
+e^(−ωc) (`model-design.md`, Sections 2.3 and 2.7).
 
 **Corrected on 4 December 2026**, after the user's objection: how long a step takes is determined
 by when the next event occurs, and that is determined by an event rate that depends on the
@@ -1312,7 +1319,8 @@ Version 2 (conformance and mathematics; Version 2.1 itself has not yet been chec
 9. **The tie between the discount factors of two models of one modeller** (ruling 20): in a
    generic field it is the named hypothesis γ₁^a = γ₂^b whenever a·u₁ = b·u₂ for the time units
    u₁ and u₂; over the reals it is a theorem. (The main session had the exponents swapped when
-   it first stated this.)
+   it first stated this.) *Superseded by ruling 38: there is no time unit and so no tie; in a
+   generic field the metric gives one rate with one factor function for all models.*
 10. **Legality of a believed policy** is one notion: at the draws of the form. For the record of
     the first domain one clause remains unproved (that the interpreted laws are probabilities
     at the draws).

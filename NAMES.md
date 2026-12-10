@@ -5,7 +5,10 @@ rule 5 of plan Section 8.1, "names mean one thing", and records renames and alia
 8.1 and 8.6). Terms follow the glossary of plan Section 4; the Lean names of the core are those of
 the compiled sketch, which since Stage 1 is the main library `SafeAgents/` (plan Section 6.2 and
 Appendix A; `DECISIONS.md`). "exists (sketch)" means the library declares the name (the tree view:
-`Trial/CoreSketch/Views.lean`); all else is "planned".
+`Trial/CoreSketch/Views.lean`); all else is "planned". The batch of 9 and 10 December 2026 (plan
+Section 1.6) changed the core's names for time and for policies, and it added the types of the trial
+library that replace `PowerData`; the rows below name the library as it is after that batch.
+"exists (batch)" marks a name that the batch added to the main library.
 
 Sources are cited by the reference keys of plan Section 11 and by plan sections:
 
@@ -86,8 +89,11 @@ Meanings follow plan Section 4. "Instead" gives the word for each other meaning 
 | goal, reach goal, trajectory goal, prevention goal | Goal label with a meaning map. Reach goal: a set of states, attained at the first visit. Trajectory goal: a finite sequence of landing states of consecutive events, possibly empty. Trajectory prevention goal: a finite sequence of action cells (plan 4.5; D18). | The short steerability paper's "trajectory goal" is the prevention goal: not used. "Prevention goal" does not mean "prevent the sequence". |
 | qualified words | Likelihood: "likelihood of the undesired outcome set", "observation likelihood". Undesired outcome set: ε of the responsibility strand (plan 4.4; D14). Ambiguity: uncertainty without probabilities. Power: the EMPO paper's human power. Normalised: "normalised scale" (question B1), "total mass one", "(Norm)". | Likelihood ratio; the paper's and library's "event"; "risk taken" (H&H), "risk term", "ambiguity term" (expected free energy); voting, robot, veto power and steering capability carry their qualifier; GameTheory's "power index" is unrelated. |
 | cell | A block of a partition of the states. | Steerability: "action cell" or "behaviour cell". |
-| aiming map | An argument of the trajectory count: for each target and each label of the human, a policy (plan 4.3; B5). Lean `AimPolicy`. | Neither a new primitive nor only a derived object. |
-| goal weight, goal-averaging measure | Goal weight: weight of a goal label in sums over goals (`GoalSpec.weight`). Goal-averaging measure: the explicit model datum with which other humans' policies are averaged (C1); in the trial `PowerData.avg`, one measure per human and state. | The EMPO paper has no such averages. |
+| duration, law of the waiting time, weight of a move | Duration: a number that is not negative, on the one time scale of the project; no model has a time unit (ruling 38). Law of the waiting time: a finite mixture of finite sequences of pieces, attached to the whole move (ruling 20). Weight of a move: what a metric computes from that law (plan 4.2). Lean `WaitPiece`, `WaitLaw`, the field `hold`; a weight is an argument `w : Move S X → K`. | "Time unit", "holding time Δt" and "discount weight" (a stored datum) are retired. "Holding time" stays for the sources' τ. |
+| modeller, own movers, believed players | Modeller: the analyst or an AI player, who holds its own models. Own movers: those whose policy is open. Believed players: all other players, humans and AI players alike (ruling 17; plan 4.1). Lean: the field `own` of `HumanModel`; `believed`. | "The humans" of a model are its relevant humans (`relevant`), a function of the state (ruling 12). |
+| numbers at blind spots, inputs | The numbers that a metric's formula takes where a model does not look: at exits, inside skipped steps, inside players that stand for several people (ruling 16; plan 4.2, "Continuation value"). Lean, in the trial: `StepInput`, `StepInputs`, `PeopleInputs`. | "Annotation" (a datum stored in a model) is retired. "Continuation value" stays for the number at a terminal state. |
+| aiming map | Believed behaviour for each aim (ruling 19): the modeller's record holds one believed joint behaviour for each aim label of a goal, "while the next target of h is A" (plan 4.3). Lean: the field `cond` of `HumanModel`, read through `HumanModel.aimed`; a leg of a sequence goal is `Leg`. | No argument of a metric. "Stepwise hypothesis" is retired; the assumption is "one target at a time" (Assumption T). `AimPolicy` is still declared and no longer used. |
+| goal volume (formerly goal weight) | The measure, not a probability, with which a goal enters the integral over goals in individual power and in counts (ruling 3; plan 4.4). Lean `GoalSet.volume`. | There is no goal-averaging measure (rulings 3 and 4): the behaviour of the other players is believed directly. `GoalSpec.weight` is still declared and no longer used; the trial's `PowerData.avg` is gone. |
 | metric | A function of states or histories that the framework computes. | The aspiration paper's "evaluation metric", with "immediate contribution" (Delta) and "total". |
 | commitment, binding | Commitment: a state component that restricts availability. Binding: replacing the actual policy at given states. | "Constraint" names the states at which it holds. |
 | aspiration | A non-empty convex set of target values for expected totals; the rule "fulfils" it at the state where it is given (plan 4.4). | "Keeps inside" would suggest an invariant over time: not used. |
@@ -111,14 +117,14 @@ column says. Sources are named by their short names above.
 | Y, Z, y | Y, Z: retained and eliminated states; y: pre-event state. | Y_τ; Z for continuous variables: lower case z(x). Z(v) scenarios (H&H); `Y` label type (library). |
 | N | N: set of movers. | Number of terms; evidence function; voters; goal sums N_e. |
 | H, h | h: a non-AI player; H (ℋ in EMPO formulas): the set. | H(v) history (H&H); entropy: written out. |
-| R, r | R: AI players; r: the robot (EMPO paper). | R^ω, the per-rate kernel: `pre`, pre^ω. Rank r: "rank", `rank`. Responsibility functions: `RF`. 𝓡: robots (steerability). |
+| R, r | R: AI players; r: the robot (EMPO paper). | R⁰, the pre-event kernel: `pre`. A metric's discounted kernel R^ω is derived and has no field. Rank r: "rank", `rank`. Responsibility functions: `RF`. 𝓡: robots (steerability). |
 | S, s, 𝒮 | 𝒮, s: the EMPO paper's states only; framework states are x ∈ X. | Steerabilities S_r: by role. Cells of a partition: open (Section 6). `S : Sig` (library). |
 | T, t | T: the EMPO paper's trajectory-specific power. Event times t_n. | Horizon, remaining steps: written out. 𝒯 tree (H&H); `T : GTree` (library). |
 | L, ℓ | L: the EMPO paper's long-term power (LP in prose). | L_e landing kernel: `land`. "choice L1" (Section 4.3). Likelihood ℓ, threshold: written out. |
 | I, P | I_h: individual power; P: present aggregate power. | Set of agents: N (`I` in the library only). Identity matrix: 1. Path laws: ℙ (proposed). Predecessor (H&H). |
 | C, c | C_h^{g_h}: goal-attainment capability; c: immediate contribution (constant of V = c + KV). | Cells of actions: "action cell". Consequence function (H&H). |
 | U, u | u_h: utility function (assistance games). U_h: framework goal reward. | U undesired option (H&H); belief update; time index u stays in EMPO formulas. |
-| O, o | O: outcome type of the tree view. | O^ω occupation kernel: `occ`, occ^ω. Owner map: `owner`. |
+| O, o | O: outcome type of the tree view. | Occupation kernel O (measurable layer, without a rate; ruling 34): by that word. The finite layer has none since the batch. Owner map: `owner`. |
 | B, b | B: information states; b_i: information maps. | B(v) branch (H&H); behaviours B_r (steerability): by role. |
 | V, v | V: value of a linear system; 𝒱(x): feasibility set. | V nodes (H&H); veto power V_h: by name. |
 | W | W(p): the trajectory-power note's weight function. | Brownian motion; labels (W1), (W2): Section 4.3. |
@@ -136,7 +142,8 @@ column says. Sources are named by their short names above.
 | ρ | The EMPO paper's uncertainty aversion. | H&H's risk taken: "risk taken", `Responsibility.rho`. Tracing map; reliability of a stop command. |
 | λ | λ_e, λ_∂: event intensities and terminal hazard. | EMPO scale constant: "scale constant". H&H's worst-case likelihood: `Responsibility.lam`. |
 | μ | A measure. | H&H's minimax likelihood: `Responsibility.mu`. |
-| ω | ω: discount rate (Lean type `Rate`, variable `ω`). | H&H's optimum; steerability requirement; selection. |
+| ω | ω: a discount rate of a metric, per unit of time (variable `ω`; the fields `rate` of `Discount` and `DiscountRule`). The type parameter `Rate` is gone. | H&H's optimum; steerability requirement; selection. |
+| χ, θ | χ: the factor function of a metric, χ(d) standing for e^(−ωd) (the fields `factor`; over ℝ `expFactor`). θ: the survival function of a terminal hazard, θ(d) = e^(−λ_∂ d) (plan 5.3). | θ of the trajectory-power note: see ϑ. |
 | ν, δ | None. | Event rates ν_e (trajectory-power note): λ_e. Discount rates δ_h (dynamic-consistency note): ω. Fault and spoilage rates. |
 | π, Π | π_i, π: policy and policy profile (Lean `Profile`, variable `π`). | H&H's prospect: "outcome distribution". Aspiration paper's memory-based policy: decision rule. |
 | σ, Σ | None in the core. | Pure profile, aiming map, successor distribution, entry distribution: by those words. |
@@ -145,7 +152,7 @@ column says. Sources are named by their short names above.
 | ε | ε: undesired outcome set, in the responsibility strand only. | Mistake rate (EMPO paper). |
 | Ψ, ψ | Ψ: the importance measure on states. | Path probability ψ (H&H). |
 | ϑ, Θ | ϑ: model hypothesis. | θ in the trajectory-power note. |
-| Δ | Δ(·): set of distributions; Δt: step length. | "Delta" in the aspiration paper: "immediate contribution". |
+| Δ | Δ(·): set of distributions. | Step length Δt of the sources: a duration, by that word (ruling 38). "Delta" in the aspiration paper: "immediate contribution". |
 | primes | On parameters: the steerability note. | Normalised EMPO quantities need another mark if adopted (B1). |
 
 Abbreviations: GAC, IP, PP, TP, LP name the EMPO metrics in prose (the paper's text uses C_h^{g_h},
@@ -255,11 +262,11 @@ or, for the tree view, `Trial/CoreSketch/Views.lean`; the sketch's module in bra
 | actions; menu A_e(b) | fields `GameSig.A`, `GameSig.menu`; `EventGameForm.menuAt` | exists (sketch) |
 | label (e, b); mover of a label | `GameSig.Label`, `GameSig.mover`; `EventGameForm.label`, `labelOf` | exists (sketch) |
 | information map b_i | field `EventGameForm.info`; `infoAt` | exists (sketch) |
-| event game form 𝔊 (finite layer); signature | `EventGameForm S X Rate K`; `GameSig` | exists (sketch) |
-| states X; discount rates | type parameters `X`, `Rate` | exists (sketch), variables |
+| event game form 𝔊 (finite layer); signature | `EventGameForm S X K`; `GameSig` | exists (sketch; the parameter `Rate` went with the batch) |
+| states X | type parameter `X` | exists (sketch), variable |
 | pre-event kernel R⁰ | field `EventGameForm.pre` | exists (sketch) |
-| discount weight d^ω; discounted pre-event kernel R^ω | field `disc`; `EventGameForm.preAt` | exists (sketch) |
-| occupation kernel O^ω | field `EventGameForm.occ` | exists (sketch) |
+| law of the waiting time of a move; its pieces (a fixed duration, a clock, a cut clock) | field `EventGameForm.hold`; `WaitLaw`, `WaitPiece` (`fixed`, `clock`, `cut`); `WaitLaw.none`, `fixed`, `seq`, `mix`; `WaitLaw.WF`, `wfB`, `wfB_iff`; `WaitLaw.mapK` [Wait] | exists (batch); replaces the field `disc` and `preAt` |
+| weight of a move; the weight of a law under a weight of its pieces; the standard weight of a rate ω with a factor function χ | an argument `w : Move S X → K`; `EventGameForm.weight`; `WaitLaw.weightOf`; `WaitPiece.discount`, `WaitLaw.discount` [Wait]; weights in [0, 1]: `UnitWeight` | exists (batch); the field `occ` is gone without a successor |
 | landing kernel L_e | field `EventGameForm.land` | exists (sketch) |
 | waypoint flag wp(e, y) | field `EventGameForm.wp` | exists (sketch) |
 | rank; terminal state | field `EventGameForm.rank`, law `RankLaw`; `EventGameForm.isTerminal` | exists (sketch) |
@@ -268,39 +275,45 @@ or, for the tree view, `Trial/CoreSketch/Views.lean`; the sketch's module in bra
 | well-formed game form | `EventGameForm.WF`; `wfB`, `wfB_iff` | exists (sketch) |
 | label condition (no absent-mindedness) | `NoAbsentMindedness`, `noAbsentMindednessB_iff` | exists (sketch) |
 | perfect recall at decision points | `PerfectRecall` (individual); the group form is not in the sketch | exists (sketch) / planned |
-| tree-shaped; instantaneous sub-moves; waypoint before end | `TreeShaped`; `InstantSubmoves`; `WaypointBeforeEnd` | exists (sketch) |
+| tree-shaped; instantaneous sub-moves; a duration that depends on the draw only; waypoint before end | `TreeShaped`; `InstantSubmoves`; `DrawOnly`; `WaypointBeforeEnd` | exists (sketch; `InstantSubmoves` restated on `hold` and `DrawOnly` added by the batch) |
 | ambiguity resolved per true state (question 3, B6) | `AmbiguityObservesState` | exists (sketch) |
 | policy profile | `Profile S K` (a function of labels to `FinDist K A`) | exists (sketch) |
 | policy of one mover | no type of its own; the part of a `Profile` at that mover's labels | planned (open) |
 | pure profile; replace one mover's or a group's policy | `Profile.pure`, `IsPure`; `Profile.update`, `updateGroup` | exists (sketch) |
 | legal profile; menu condition | `Profile.Legal`, `legalB`; `OnMenu`; `exists_legal` | exists (sketch) |
+| state policy; its legality, at every pair or at the draws of a form | `StatePolicy S X K`; `EventGameForm.lift` (of a profile); `StatePolicy.OnMenu`, `Legal`, `LegalAtDraws`; `update`, `updateGroup`, `mapK`, `ReadsInfo` | exists (batch) |
+| believed joint policy of a group (ruling 12); uncorrelated | `InfoPolicy S K`; `EventGameForm.infoTuple`, `liftInfo`; `InfoPolicy.LegalOn`, `Uncorrelated`, `UncorrelatedAtDraws`; `StatePolicy.readsInfo_iff` | exists (batch) |
+| believed players; closing a model with the own policy and believed behaviour | `believed`; `EventGameForm.closeWith`, `closeWith_legal` | exists (batch) |
 | decision rule with memory | `GameSig.withMemory` (the policy side only) | exists (sketch) / planned |
-| closing a model: move law, step, path law | `moveLaw`, `moveLawAt`, `step`, `stepAt`, `pathLaw`, `pathLawFrom` | exists (sketch) |
+| closed kernels and the path law, under a state policy and a weight per move | `moveLaw`, `moveLawAt`, `step`, `stepAt`, `pathLaw`, `pathLawFrom` | exists (sketch; state policies and weights since the batch) |
 | reach probability of a prefix | `prefixMass`, `pathWeight`, `PrefixWeightAgrees` (stated) | exists (sketch) |
 | stages of a move; recursion on the rank | `Staged` (`draw`, `act`, `land`), `Staged.value`, `Staged.Local` | exists (sketch) |
 | linear metric on a game form | `Staged.linear`, `linConst`, `linKernel`, `linValue` | exists (sketch) |
 | minimum or maximum over a mover's actions | `Staged.withChoice`; `gacMinOver`, `gacMaxOver` | exists (sketch) |
 | set-valued recursion (extension point B) | `EventGameForm.hullStaged`, `FinDist.setSum` [Views] | exists (sketch) |
-| continuation value at a terminal state | argument `cont : X → K` of the metrics; no structure | planned (a structure) |
-| goal label with meaning and weight | `GoalSpec Γ X K` (`meaning`, `weight`); `Meaning` (`reach`, `waypoints`) | exists (sketch) |
-| goal-conditioned policy; aiming map | `GoalPolicy` (one profile per goal label); `AimPolicy` (one per next target) | exists (sketch) |
+| continuation value at a terminal state; boundary values of a sequence goal | arguments of the metrics: `cont : X → K`, and for a sequence goal `cont : X → ℕ → K` (by state and number of cells passed); no structure | exists as arguments; the other numbers at blind spots are in the trial (`StepInput`, `StepInputs`, `PeopleInputs`, `Trial/Models/Inputs.lean`) |
+| meaning of a goal label | `Meaning` (`reach`, `waypoints`) [Metric] | exists (sketch) |
+| goal family (all kinds of goals; ruling 8); goal set with volumes (ruling 3) | `GoalFamily Γ A M` (`carrier`, `meaning`, `aims`); `GoalSet Γ A X K` (adds `volume`); `GoalSet.WF`, `GoalSet.listed`, `GoalSet.Unweighted`, `GoalSet.trajectory`, `GoalSet.IsMerge`, `GoalSet.CapBelowVolume`; `GoalFamily.HasIntegral` (`Trial/Models/Goals.lean`) | exists (trial, batch step 5); replaces `GoalSpec Γ X K` (`meaning`, `weight`), which is still declared [Metric] and no longer used |
+| believed behaviour given a goal of h, for each aim; believed behaviour without a goal | the fields `cond` and `joint` of `HumanModel`; `HumanModel.aimed`, `HumanModel.plain`; a leg of a sequence goal: `Leg` [Fin] | exists (trial, batch step 6); replaces `GoalPolicy` and `AimPolicy`, which are still declared [Metric] and no longer used |
 | goal-attainment capability of a reach goal; first hit | `EventGameForm.gac`, `hit`, `gacBelow`; `gac_eq_paper` [Metric] | exists (sketch) |
-| capability of a trajectory goal | `EventGameForm.seqCap`, `seqKernel`; `capability` (by meaning) | exists (sketch) |
+| capability of a trajectory goal | `EventGameForm.seqCap`, `seqKernel` (they take legs since the batch); `capability` (by meaning, with an `AimPolicy`; no longer used); from the record: `HumanModel.capability`, `HumanModel.cap` (`Trial/Models/Humans.lean`) | exists (sketch; trial) |
 | actual goal g_h(x) | none | planned |
-| the data that the power metrics read: humans, AI players, goal labels 𝒢_h, goal weights, goal-averaging measure, weight w on states, goal-conditioned policies | `PowerData` with the fields `humans`, `ai`, `goals`, `spec`, `avg`, `stateWeight`, `pol`; its laws `PowerData.WF`; the flat case `PowerData.Flat`; `PowerData.AvgReadsInfo` (`Trial/Power/Data.lean`) | exists (trial, task 2.1 (a)) |
+| the world model: an event game form with the importance measure Ψ (ruling 12) | `WorldModel S X K` (extends `EventGameForm`; `importance`); `WorldModel.WF`; `MergedAlong` (`Trial/Models/World.lean`) | exists (trial, batch step 5) |
+| the modeller's record of the other players (rulings 4, 9, 12, 17): own movers, relevant humans, goals, believed behaviour | `HumanModel S F A X K` (a working name) with the fields `own`, `relevant`, `goals`, `cond`, `joint`; `HumanModel.believed`; its laws `HumanModel.WF G fam`; named properties `Uncorrelated`, `UncorrelatedAtDraws`, `Unweighted`, `OthersIgnoreAim`, `OthersAsJoint`, `PaperSetting` (`Trial/Models/Humans.lean`) | exists (trial, batch step 6); replaces `PowerData` with `humans`, `ai`, `goals`, `spec`, `avg`, `stateWeight`, `pol`, which is gone |
+| the metric's discount: a rate with its factor function; the rule for each person and state (ruling 27) | `Discount` (`rate`, `factor`), `Discount.weight`, `Discount.Fits`, `Discount.ofRate`; `DiscountRule` (`rate`, `factor`), `DiscountRule.weight`, `Fits`, `DiscountRule.paper` (`Trial/Power/Objects.lean`); `expFactor`, `WaitLaw.mean`, `WaitLaw.length`, `WaitLaw.SameDiscount`, `hazard_piece` (`Trial/Models/Discount.lean`) | exists (trial, batch steps 4 and 8) |
 | legality of one mover's part of a profile | `Profile.LegalFor`; `Profile.Legal.legalFor`, `Profile.Legal.update` (`Trial/Power/Data.lean`) | exists (trial, task 2.1 (a), added in (b)) |
 | event (a maximal run of moves that ends with a waypoint move): its kernel, the kernel of the waypoint chain | `EventGameForm.nextWaypointAt`; `nextWaypointAt_eq` (`Trial/Power/Waypoints.lean`) | exists (trial, task 2.1 (b)) |
 | the EMPO paper's stochastic game form Γ; 𝒮^⊤, 𝒜_r(s), 𝒜_h(s), T(s′ \| s, a); s′ ∼ T(s, π) | `SyncForm` with the fields `terminal`, `robotMenu`, `humanMenu`, `trans`, `rank` (no time and no discount factor); a joint action of the humans, `SyncForm.JointAction`; its laws `SyncForm.WF`; `SyncForm.stepLaw` (`Trial/Power/Sync.lean`) | exists (trial, task 2.1 (b), amended in (c)) |
-| the paper's model: Γ with the goal sets 𝒢_h and the policies π_h(s, g_h); coverage (G1) | `SyncModel` with the fields `goals`, `target`, `humanPol`; `SyncModel.WF` with the clause `coverage` (`Trial/Power/Sync.lean`) | exists (trial, task 2.1 (b)) |
-| the paper's game form as an event game form (the synchronous special case) | `SyncForm.sig`, `SyncForm.toGame` (its arguments `factor` and `mass` are the time model that the interpretation gives the image, not parts of a model and not parameters of the domain), `SyncForm.toProfile`, `SyncModel.toPowerData`; `SyncMover`, `SyncAct`, `SyncState` (`Trial/Power/Sync.lean`) | exists (trial, task 2.1 (b), amended in (c)) |
-| the first domain (decision 16), as a predicate; it has no discount factor and does not constrain the discount weights and the occupation kernel of its members (the user's ruling, 3 December 2026) | `IsSync G D r stage`, `InSyncDomain G D` (`Trial/Power/Sync.lean`) | exists (trial, task 2.1 (b), amended in (c) and by the ruling); the choice between predicate and type is made at Checkpoint 2 |
-| the levels of the power metrics and the trajectory count as abstract objects (decision 16), on the models of the first domain as a type | `SyncGACObject`, `SyncIPObject`, `SyncCountObject`, `SyncPPObject`, `SyncTPObject`, `SyncLPObject`, each with the field `val` (`Trial/Power/Objects.lean`) | exists (trial, task 2.1 (c)) |
-| the same, on event game forms with the data of `PowerData`: the signatures for event game forms in general, and the objects of the first domain as a predicate | `GACObject`, `IPObject`, `CountObject`, `PPObject`, `TPObject`, `LPObject`, each with the field `val` (`Trial/Power/Objects.lean`) | exists (trial, task 2.1 (c)) |
-| adding a goal ((I4)); adding a human ((P4), as a bystander); a deterministic step before a state (the footnote of (I6)) | on a `SyncModel`: `SyncModel.addGoal`, `SyncModel.addHuman`, `SyncModel.delay` with `delayPolicy`; `addGoal_wf`, `delay_form_wf`, `delay_not_wf` (the delay leads out of the first domain); on the data: `PowerData.addGoal` with `IsSync.addGoal` (`Trial/Power/Operations.lean`) | exists (trial, task 2.1 (d)) |
-| the independent product Γ¹ × Γ² of game forms, policies and goals ((I7), (P8), (T8), (L5)): synchronous, conjunction "both at the same time"; a partial operation, considered for components with the same time horizon (the user's ruling, 3 December 2026) | on `SyncModel`s: `SyncModel.prod`, `SyncModel.prodPolicy`; `prod_wf`, `prod_stepLaw`. On event game forms: `GameSig.prod`, `Profile.prod`, `EventGameForm.syncProd`, `syncProdStage`, `PowerData.prod`; `IsSync.prod`, `IsSync.prod_nextWaypointAt`. The law of a pair of independent draws: `FinDist.prod` (`Trial/Power/Operations.lean`) | exists (trial, task 2.1 (d)); the other readings of the product are named in Section 6.4 of `notes/power-axiomatics.md` and not defined |
+| the paper's model: Γ with the goal sets 𝒢_h, the believed joint behaviours π_H(g_h) and π⁰_H and the importance measure; coverage (G1) | `SyncModel` with the fields `goals`, `target`, `cond`, `joint`, `weight`; `SyncModel.WF` with the clause `coverage`; `SyncModel.OthersIgnoreGoal`, `OthersAsJoint` (`Trial/Power/Sync.lean`) | exists (trial, task 2.1 (b); batch step 7) |
+| the paper's game form as an event game form (the synchronous special case); the move that ends a round has the law `WaitLaw.fixed 1`, every sub-move `WaitLaw.none` | `SyncForm.sig`, `SyncForm.toGame` (no time data as arguments), `SyncForm.toProfile`, `SyncForm.toInfoPolicy`, `SyncModel.toHumanModel`, `SyncModel.toWorld`; `SyncMover`, `SyncAct`, `SyncState` (`Trial/Power/Sync.lean`) | exists (trial, task 2.1 (b); batch step 7) |
+| the first domain (decision 16), as a predicate on a world model and a record; it has no discount factor (the user's ruling, 3 December 2026) | `IsSync W H r humans stage`, `InSyncDomain` (`Trial/Power/Sync.lean`) | exists (trial, task 2.1 (b); batch step 7); the choice between predicate and type is made at Checkpoint 2; not closed under the product as defined (plan decision 16) |
+| the levels of the power metrics and the trajectory count as abstract objects (decision 16), on the models of the first domain as a type; the levels per human of the other orders of aggregation (ruling 36) | `SyncGACObject`, `SyncIPObject`, `SyncCountObject`, `SyncPPObject`, `SyncTPObject`, `SyncLPObject`; `SyncITPObject`, `SyncILPObject`; each with the field `val` (`Trial/Power/Objects.lean`) | exists (trial, task 2.1 (c); batch step 8) |
+| the same, on a world model with the modeller's record and the metric's discount rule: the signatures for event game forms in general, and the objects of the first domain as a predicate; the form of a candidate that takes data at blind spots | `GACObject`, `IPObject`, `CountObject`, `PPObject`, `TPObject`, `LPObject`; `ITPObject`, `ILPObject`; `GACObjectAt`; each with the field `val` (`Trial/Power/Objects.lean`) | exists (trial, task 2.1 (c); batch step 8) |
+| adding a goal ((I4)); adding a human ((P4), as a bystander); a deterministic step before a state (the footnote of (I6)) | on a `SyncModel`: `SyncModel.addGoal`, `SyncModel.addHuman`, `SyncModel.delay` with `delayPolicy`; `addGoal_wf`, `delay_form_wf`, `delay_not_wf` (the delay leads out of the first domain); on the record: `GoalSet.addGoal`, `HumanModel.addGoal` with `addGoal_wf`, and `IsSync.addGoal` (proved) (`Trial/Power/Operations.lean`) | exists (trial, task 2.1 (d)) |
+| the independent product Γ¹ × Γ² of game forms, policies and goals ((I7), (P8), (T8), (L5)): synchronous, conjunction "both at the same time"; a partial operation, considered for components with the same time horizon (the user's ruling, 3 December 2026) | on `SyncModel`s: `SyncModel.prod`, `SyncModel.prodPolicy`; `prod_wf`, `prod_stepLaw`. On event game forms: `GameSig.prod`, `Profile.prod`, `EventGameForm.syncProd`, `syncProdStage`; on the record `Meaning.prod`, `GoalSet.prod`, `InfoPolicy.prod`, `HumanModel.prod`, `WorldModel.syncProd`; `IsSync.prod` (with the hypothesis `EventGameForm.NoOwnRecord`; without it the product leads out of the predicate, `SyncExample.syncProd_not_hidden`), `IsSync.prod_nextWaypointAt`. The law of a pair of independent draws: `FinDist.prod` (`Trial/Power/Operations.lean`) | exists (trial, task 2.1 (d)); the other readings of the product are named in Section 6.4 of `notes/power-axiomatics.md` and not defined |
 | the time horizon of a model: the number of steps that remain (all plays from a state have the same length); "one-shot" is horizon 1 | `SyncForm.HasHorizon F T` with `SyncModel.prod_hasHorizon`, `prod_horizon_eq`, `prod_terminal_eq`; on event game forms with a stage map, `EventGameForm.HasHorizon G stage T` with `IsSync.prod_hasHorizon`, `IsSync.prod_horizon_eq`; helpers `SyncModel.prod_jointAction`, `EventGameForm.syncProd_isMove`, `EventGameForm.syncProd_isTerminal`, `FinDist.Charges.of_prod` (`Trial/Power/Operations.lean`) | exists (trial, task 2.1 (d)); all proved |
 | Assumption A of the trajectory-power note (precision): "landing probability at most the weight" | `EventGameForm.LandingBound`; `landingBound_one` (`Trial/Power/Data.lean`) | exists (trial, task 2.1 (a)) |
-| the aiming map induced by a goal-conditioned policy; the uniform distribution on a list | `GoalPolicy.aimVia`; `FinDist.uniformOn` (`Trial/Power/Data.lean`) | exists (trial, task 2.1 (a)) |
+| the joint policy of a profile; the uniform distribution on a list | `InfoPolicy.ofProfile`, `ofProfile_legalOn`, `ofProfile_uncorrelated`; `FinDist.uniformOn` (`Trial/Power/Data.lean`) | exists (trial, task 2.1 (a); batch step 8); `GoalPolicy.aimVia` is gone |
 | tree view (extensive-form view) | `EventGameForm.treeView`, `unfold`, `occLabels`; statements `TreeViewWF`, `TreeViewLeaves` | exists (sketch) |
 | target of the tree view (copy of the library's types) | `TreeTarget.Ix`, `Sig`, `GTree`, `GTree.wfB` | exists (sketch), a temporary copy |
 | data for the GameTheory bridge | `EventGameForm.GTState`, `gtActive`, `gtAvailable`, `gtTerminal`, `gtStepDraw`, `gtStepLand`, `gtActionLaw`, `gtStepLaw`, `gtObserve`, `gtMenu`, `gtRank`; the compilation `toExecution`, `toSignals`, `toInformation`, `toFOSG`, `toBehavioral` (`Trial/GameTheoryBridge.lean`) | exists (trial, task 2.14), compiled against GameTheory |
@@ -318,7 +331,7 @@ Added in Stage 1 (all exist):
 | powers of a kernel; the cut after n events with continuation values u | `kPow`; `cutSolve c k u n` [Linear] |
 | exact error, geometric bound, drift bounds of the event cut (task 1.10) | `cutSolve_error`, `cutSolve_abs_error_range`, `cutSolve_le_of_drift`, `cutSolve_tail_le` [Linear] |
 | reachable states, listed once each; sorted by decreasing rank | `reach`, `reachSorted` [Eval]; for a game form `succStates`, `reachableStates` [Fin] |
-| closed kernel at a rate is a sub-probability | `EventGameForm.stepAt_isSubProb` [Fin] |
+| closed kernel under a weight in [0, 1] is a sub-probability | `EventGameForm.stepAt_isSubProb` (hypothesis `UnitWeight`) [Fin] |
 | deviation lemma (kernel level) | `EventGameForm.stepAt_updateGroup`, `step_update` [Fin] |
 | soundness and completeness of the path law | `EventGameForm.pathLaw_sound`, `charges_pathLawFrom_iff` [Fin] |
 | real `PMF` with an added absorbing point; closed kernel as a `PMF` kernel | `Meas.toPMFOption`, `Meas.toPMFKernel`, `EventGameForm.stepAtPMF` [Bridges] |
@@ -357,7 +370,7 @@ Added in Stage 1 (all exist):
 | aspiration, fulfilment, feasibility sets, reference hull | candidates `asp`, `Fulfils`, `feasible`, `feasibleAct`, `refHull` | planned, not fixed |
 | the EMPO metrics I_h, P, T, L, Q_r, the trajectory count V_h, the scale constants and exponents | none (the sketch has only `gac`) | planned |
 | criteria over a form: per-step and terminal vectors in K^d (rewards, evaluation metrics, the term c of a linear metric) | candidate `Criteria` (plan Section 5.1, principle 9) | planned, not fixed |
-| deterministic holding times: d^(jω) = (d^ω)^j | candidate `DeterministicHolding`, a named property of a model like `InstantSubmoves` (`DECISIONS.md`, L4) | planned |
+| deterministic holding times: the weight at the rate jω is the j-th power of that at ω | candidate `DeterministicHolding`, a named property of a model like `InstantSubmoves` (`DECISIONS.md`, L4); since the batch a property of the laws `hold` | planned |
 | a form together with criteria | `EventGame` (reserved; the form was called so until 3 December 2026) | reserved |
 
 ## 6. Points still open

@@ -41,6 +41,14 @@ waypoint-sequence goals from the start; the rank law; the ambiguity agent as an 
 goal weights as a general function into the field. Where a question below touches one of these,
 the entry says so.
 
+**After the user's rulings of 3 to 10 December 2026** (`what-belongs-where.md`, Section 1; applied
+to the plan and to the code with the batch of 9 and 10 December 2026, plan Section 1.6). The
+questions stay as they were asked. What has become of them is said by the notes "After the rulings"
+under B5, C1, C18, C21, C25, D2, D3 and E12, by the ruling under C22, and by the answers under B9 to
+B12. Two phrases read differently throughout. "Goal weights as a general function into the field" is
+the volume of a goal, given with the goal set (B9). "Discount rate 0", in A2 and C17, is "the weight
+1 on every move": a game form has no discount rates (ruling 1).
+
 **Not in this list.** Corrections of `plan.md` that need no decision are in the discrepancy
 register. One remaining question of a verification (`lit-namdp`, the last of its list) and a
 part of one question (`rt-process`, question 1, repeated as the first remaining question of its
@@ -304,6 +312,16 @@ specification that follows from the answers is `model-design.md`.
   actual goal that is a trajectory goal is stored in the state remains open (lit-traj-M2).
 - **First needed.** Stage 2 (trial file 2.1); freezes with decision 6 at Stage 3.
 - **Sources.** lit-traj-Q2, -VQ (second addition), -D3, -D10, -M2; brief C22.
+- **After the rulings (ruling 19; applied with the batch of 9 and 10 December 2026).** The first two
+  parts are settled, in neither of the forms asked. For a goal that is a sequence of targets the
+  modeller's belief is one joint behaviour of the believed players for each aim, that is for each
+  target. It is a field of the modeller's record (`cond` of `HumanModel`,
+  `Trial/Models/Humans.lean`) and no argument of a metric. The behaviour for a whole sequence
+  follows leg by leg; that it does is the named Assumption T, "one target at a time"
+  (`model-design.md`, Section 5.3), which takes the place of the stepwise hypothesis and is to be
+  admitted wherever it is used: convenient, and not perfectly realistic. The third part keeps its
+  default (no exemption is needed), and how an actual goal that is a trajectory goal is stored in
+  the state stays open (plan Sections 4.3 and 5.6, decision 6).
 
 ### B6. Is ambiguity resolved per state or per history?
 
@@ -392,6 +410,11 @@ specification that follows from the answers is `model-design.md`.
 - **First needed.** Stage 2: the recorded batch of `what-belongs-where.md`, which comes before part
   (e) of task 2.1.
 - **Sources.** `what-belongs-where.md`, Sections 3 and 7; plan:690–696, 1645–1657; C1.
+- **Applied (the batch of 9 and 10 December 2026).** `GoalSet.volume` (`Trial/Models/Goals.lean`);
+  in the first domain every goal has the volume 1 (ruling 12). That volumes add up when goals are
+  merged is a named property of two goal sets (`GoalSet.IsMerge`) and no law of the type, which is a
+  reading (`model-design.md`, Section 11.2). The trial no longer reads `GoalSpec.weight` (plan
+  Section 5.5).
 
 ### B10. Ψ and p₀: the evaluator's choice, or a fact about the human?
 
@@ -419,6 +442,13 @@ specification that follows from the answers is `model-design.md`.
 - **First needed.** Stage 2: the recorded batch of `what-belongs-where.md`, which comes before part
   (e) of task 2.1.
 - **Sources.** `what-belongs-where.md`, Sections 3, 6.1 and 7; B4 ("Also open"); E12.
+- **Applied (the batch of 9 and 10 December 2026).** Ψ is the field `importance` of `WorldModel`,
+  and every model has its own (ruling 25). The precision-defined trajectory goal set is
+  `GoalSet.trajectory`, with the parameter p₀. For Assumption A there are two named properties,
+  which keep different names: the landing bound for a weight on the states
+  (`EventGameForm.LandingBound`) and "capability at most volume" for a goal set
+  (`GoalSet.CapBelowVolume`; `model-design.md`, Section 5.6). `PowerData.stateWeight` went (plan
+  Section 5.5).
 
 ### B11. Joint policies: may the choices within one step be correlated?
 
@@ -444,6 +474,12 @@ specification that follows from the answers is `model-design.md`.
 - **First needed.** Stage 2: the recorded batch of `what-belongs-where.md`, which comes before part
   (e) of task 2.1.
 - **Sources.** `what-belongs-where.md`, Sections 5 and 7; C1.
+- **Applied (the batch of 9 and 10 December 2026).** The believed behaviour is a joint policy that
+  reads the event type and the tuple of the information states of the believed players
+  (`InfoPolicy`, `SafeAgents/Core/Fin.lean`); it may be correlated, and no chance move is needed
+  (ruling 12). The record holds one such policy for each aim of each human and one that is not
+  conditioned on a goal (`cond` and `joint` of `HumanModel`). "Uncorrelated" is a named property
+  (`HumanModel.Uncorrelated`; plan Section 5.2, L11).
 
 ### B12. "All non-robot agents": every player that is not an AI player?
 
@@ -465,6 +501,11 @@ specification that follows from the answers is `model-design.md`.
 - **First needed.** Stage 2: the recorded batch of `what-belongs-where.md`, which comes before part
   (e) of task 2.1.
 - **Sources.** `what-belongs-where.md`, Section 7; plan:407–408 (whose power counts).
+- **Applied (the batch of 9 and 10 December 2026).** The record covers every player that is not the
+  modeller's own, other robots included (ruling 17; `own` and `believed`). The humans whose power
+  counts are the field `relevant` of `HumanModel`, a function of the state, and in addition an
+  argument of the objects that aggregate over humans (ruling 12); who is counted where the
+  population changes is the rule of each candidate (ruling 28).
 
 ---
 
@@ -497,6 +538,17 @@ trial definitions of Stage 2 can be written.
 - *First needed.* Stage 3 (task 3.1; freeze of decision 6). Trial file 2.1 keeps both as data.
 - *Sources.* lit-empo-Q4, -VQ, -D3, -D4, -M2; gt-strands-Q3, -VQ1, -D2, -M1; gt-note 9;
   lit-dyncon-D7 and the closing remark of its questions; lit-traj-D4; brief C21.
+- **After the rulings (rulings 3, 4, 12, 22 and 26; applied with the batch of 9 and 10 December
+  2026).** Overtaken, with its default. There is no goal averaging and no goal-averaging measure
+  (rulings 3 and 4). On (i) and (ii): the modeller's record gives two believed behaviours directly,
+  π_H(g_h), the joint behaviour of the believed players given an aim of the human h, and π⁰_H, which
+  is not conditioned on a goal. Both are joint policies on the tuple of the information states of
+  the believed players and may be correlated; no chance move is needed (rulings 4 and 12; B11). The
+  paper's policy for a whole profile of goals is no datum, and averaging it is one named way of
+  obtaining the two (ruling 22). No relation between the two is a law (ruling 26). On (iii): a goal
+  set carries a volume for each goal (B9), and in the first domain every goal has the volume 1
+  (ruling 12). The embedding theorem (task 3.1) is stated with these data: `cond` and `joint` of
+  `HumanModel`, `InfoPolicy`, `GoalSet.volume` (plan Sections 3.3, 5.5 and 5.6, decision 6).
 
 **C2. What "1 bit" means in Corollary 1 if the scales are normalised** (applies only if B1 is
 adopted).
@@ -765,6 +817,13 @@ responsibility is assessed?**
   user adds it.
 - *First needed.* Stage 5 (task 5.6).
 - *Sources.* lit-dyncon-Q2, -VQ2, -D4, -M1.
+- **After the rulings (ruling 23; applied with the batch of 9 and 10 December 2026).** The ruling is
+  about the robot's uncertainty, not the human's: the robot's belief about the present state is a
+  separate item of the modeller's state, one for each model that it holds, and no component of a
+  world model; a metric stays a function of the state. For the candidate metrics the value at a
+  belief b is the mean of 2^(−L(s)) over s drawn from b, which is not the mean of L. The question
+  itself keeps its default (a), and the rest of design principle 4 stays (plan Section 5.1;
+  `model-design.md`, Section 7.3).
 
 **C19. Exact beliefs and the AI player's own policy.**
 - *Question.* A Bayesian belief depends on the whole policy profile; the AI player's own policy
@@ -805,6 +864,14 @@ responsibility is assessed?**
   NM's example `ex:drop` as a counterexample; plan Section 5.4 changed accordingly.
 - *First needed.* Stage 6 (plan q8).
 - *Sources.* lit-namdp-Q1, -VQ1, -D2, -D8, -D13.
+- **After the rulings (rulings 16, 30 and 31; applied with the batch of 9 and 10 December 2026).** A
+  model stores no numbers of a metric. What this entry calls annotations and stored summaries are
+  inputs of a metric's formula at the blind spots of a model (its exits, the steps that it skips, a
+  player that stands for several people). They are computed from a finer model where the robot has
+  one, and are otherwise its own estimate, possibly a bracket; they are held in the robot's state
+  next to the metric. Which numbers a metric takes there, and in what form, is fixed by each
+  candidate. The mathematics of the drafts stays, and so does the default on which draft Stage 6
+  follows (`model-design.md`, Section 7.2; plan Sections 5.4 and 5.9).
 
 **C22. Hierarchies (decision 14): where do nested models with ambiguity live?**
 - *Question.* (1) A construction for local refinement in plan Section 5.9 (a sub-model beneath
@@ -826,8 +893,10 @@ responsibility is assessed?**
   overtaken. Local refinement beneath a part of a coarser model must be native: option (1), or
   something more general that also admits two models neither of which contains the other. The
   hierarchy of plan Section 5.9 (global levels, total state maps) does not meet the ruling and
-  is designed anew at Stage 6. Not yet applied to the plan (`model-design.md`, Sections 6.4
-  and 8).
+  is designed anew at Stage 6. Applied to the plan with the batch of 9 and 10 December 2026:
+  Sections 5.8 and 5.9 (whose items 1 to 3 are marked as not meeting rulings 11 and 16), decision
+  14, tasks 2.15 and 6.1, requirement R2 and question 8 of Section 10 (`model-design.md`,
+  Section 9).
 
 **C23. EMPO metrics on models with ambiguity moves.**
 - *Question.* Is it in scope to define and bracket I_h, P, L and the robot policy on models with
@@ -868,6 +937,14 @@ responsibility is assessed?**
   data of each move, so the core allows both.
 - *First needed.* Stage 7 (freeze of decision 11).
 - *Sources.* lit-traj-VQ (first addition), -M4.
+- **After the rulings (rulings 1 and 38; applied with the batch of 9 and 10 December 2026).** The
+  default stands, and its claim is restated for weights, with its hypotheses: a hazard at the rate
+  λ_∂ changes a metric's weight function from (ω, χ) to (ω + λ_∂, χθ), where χ is the metric's
+  factor function and θ(d) = e^(−λ_∂ d). For one piece of a law of a waiting time this is proved
+  (`hazard_piece`, `Trial/Models/Discount.lean`); for whole laws and for moves it is checked
+  numerically and still to be proved. Where the landing law carries the survival, the hazard move
+  has the waypoint flag of its draw, so "not a waypoint" cannot be asked there (plan Section 5.3,
+  decision 11; `model-design.md`, Section 2.9).
 
 ### Stage 9 (extensions)
 
@@ -961,6 +1038,11 @@ register or in `NAMES.md` and can be revised there.
   of the count).
 - *Sources.* lit-design-VQ, -D1; lit-traj-D1 (with its corrected resolution); lit-dyncon-D9;
   lit-empo-D6; brief C20.
+- **After the rulings (rulings 1, 19 and 38; applied with the batch of 9 and 10 December 2026).**
+  The default stands. What the recursion presupposes, a human who aims at the next target only, is
+  the named Assumption T, "one target at a time", an assumption about the modeller's belief (B5;
+  `model-design.md`, Section 5.3). γ_h is no datum of a model: it is the weight that the metric
+  gives a round, e^(−ω_h) for a round of the duration 1.
 
 **D3. Availability of actions and what a policy reads (L3).**
 - *Question.* Is the set of available actions stored per (event type, information state), or kept
@@ -981,6 +1063,15 @@ register or in `NAMES.md` and can be revised there.
 - *First needed.* Stage 0 (task 0.5); Stage 1 (task 1.2).
 - *Sources.* gt-design-Q2, -VQ3, -D6, -M3; gt-protocol-Q2, -Q3, -D1; gt-note 7; lit-traj-D12;
   lit-resp-D7; rt-core-D1; brief C1, C2.
+- **After the rulings (rulings 4, 12 and 24; applied with the batch of 9 and 10 December 2026).**
+  The answer stands for individual policies: the modeller's own policy and every individual policy
+  read the event type and the information state (`Profile`). Added: the believed behaviour of the
+  other players is a joint policy that reads the event type and the tuple of the information states
+  of the believed players (`InfoPolicy`), and the machinery runs on policies that read the state
+  (`StatePolicy`), to which both lift. Legality is asked at the draws of the form (`LegalAtDraws`; a
+  working default, `model-design.md`, Section 11.1, item 3). A model is closed with the own policy
+  and the believed behaviour and, where a metric's rule takes one, with a resolution of ambiguity
+  (plan Sections 4.3 and 5.2, L11).
 
 **D4. File format: ordinary files or Lean's module system.**
 - *Question.* Are all framework files ordinary files for now, or is the core written as module
@@ -1388,6 +1479,14 @@ RP:1329–1331.
   `LandingBound` of the trial file; whether a result of the note needs the second is examined in
   task 3.2 (`notes/power-axiomatics.md`, Section 6.1).
 - *Matters for.* Stages 1 and 3. *Sources.* lit-traj-D8, -D9.
+- **After the rulings (ruling 25 and question B10; applied with the batch of 9 and 10 December
+  2026).** The weight on the states is derived, not stored: Ψ is a datum of the world model
+  (`WorldModel.importance`), p₀ a parameter of the trajectory goal set (`GoalSet.trajectory`), and
+  `PowerData.stateWeight` went. The landing bound stays a named predicate of a weight on the states
+  (`EventGameForm.LandingBound`, `Trial/Power/Data.lean`). For a goal set the named property is
+  "capability at most volume" (`GoalSet.CapBelowVolume`), a different statement, which the landing
+  bound implies under stated hypotheses; that implication is checked numerically, not proved
+  (`model-design.md`, Section 5.6). The finding of this entry is not touched.
 
 ### The steerability note and its short paper
 

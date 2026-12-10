@@ -3,7 +3,9 @@
 Version 3, 3 December 2026; approved by the user on the same day. Written for a coding session by
 Jobst Heitzig with Claude. Version 2 incorporated the Stage 0 inspection of the sources (Section
 1.5). Version 3 puts axioms before formulas, fixes the layout of the libraries and adds a step
-protocol (Section 1.6). This plan is a living document: it is kept up to date as the work proceeds.
+protocol (Section 1.6). The user's rulings of 3 to 10 December 2026 were applied to it in one batch
+(the last entry of Section 1.6). This plan is a living document: it is kept up to date as the work
+proceeds.
 
 Design source: the living design document "A common Lean framework for EMPO, steerability,
 responsibility, assistance games and world-model updating"
@@ -144,6 +146,61 @@ stand at the end of their lists.
 A marker added in Version 3: "question n of Section 10" refers to the numbered list of Section 10,
 to which Version 3 adds questions 11 to 13.
 
+- **The rulings of 3 to 10 December 2026: plan and registers** (10 December 2026). Step 1 of the
+  batch that applies the specification `notes/model-design.md` (its Section 10). The user started
+  the batch with the words "start with the implementation, parallelizing effectively, but very
+  carefully so that we don't lock in things we might later regret" (ruling 37 of
+  `notes/what-belongs-where.md`), before the questions of Section 11.3 of the specification were
+  answered; what they leave open stays open in the code. The rulings 1 to 38 of that note are
+  applied to this plan and to the registers in one commit (rule 40); `DECISIONS.md`, Section 5,
+  records rulings 12 to 38 (Section 9.3). In short:
+  - a world model holds no number of a metric. A game form stores, for every move, a law of its
+    waiting time; the type parameter `Rate` and the fields `disc` and `occ` go. Time is measured on
+    one scale in the whole project: no model has a time unit, and a duration is any number that is
+    not negative (ruling 38, which withdraws the time unit that the specification had introduced).
+    Discounting is the metric's: the metric's rate rule, per unit of time and the same in all models
+    of one modeller, gives a weight for each move (rulings 1, 2, 7, 20, 27 and 38; Sections 4.2, 5.1
+    and 5.3; decision 11; L2, L4, L7);
+  - there is no goal averaging. The modeller's record of the other players holds the two believed
+    joint behaviours π_H(g_h) and π⁰_H, which read the tuple of the information states of the
+    believed players; every player that is not the modeller's own is believed, AI players included;
+    the aiming map is believed behaviour for each aim, under the named Assumption T (rulings 3, 4,
+    12, 17, 19, 22 and 26; Sections 3.3, 4.3, 5.5, 5.6 and 5.10; decisions 3, 6, 9 and 13; L6, L11);
+  - goal sets carry volumes, a measure that is not a probability; goals of the utility kind are goal
+    families without a volume; the types of goals are common to the strand libraries (rulings 3, 8
+    and 21; decision 10);
+  - the numbers at the blind spots of a model (values at exits, inside skipped steps, inside players
+    that stand for several people) are inputs of a metric's formula, held next to the metric and not
+    stored in the model; their form is each candidate's (rulings 16, 30 and 31; design principle 7;
+    requirement R2);
+  - the belief about the present state is a separate item of the modeller's state (ruling 23; design
+    principle 4; requirement R4); no common rule for ambiguity (ruling 24);
+  - models of partial scope must be natively possible: question C22 and items 1 to 3 of Section 5.9
+    are overtaken and designed anew at Stage 6 (rulings 11 and 13 to 16; Sections 4.6, 5.8, 5.9;
+    decision 14; tasks 2.15, 6.1; R2; question 8 of Section 10);
+  - continuous laws of motion enter through the pre-event kernel and an occupation kernel without a
+    rate; diffusions are admitted as assumed kernels at Stage 7; partial differential equations
+    enter by spatial discretisation (ruling 34; Sections 2.4, 5.1, 5.3; tasks 7.1 to 7.3 and 7.6);
+  - the levels of the power metrics follow the paper's order of aggregation: goals, the humans at
+    each state, time, trajectories. The other orders, in which a human's power is first aggregated
+    along time and chance and only then across humans, are named, and the abstract objects have
+    levels per human for them (ruling 36; Section 5.6; task 2.1 (c)).
+
+  What the specification proposes, reads or leaves open is marked here as a default ("default;
+  `notes/model-design.md`, Section 11.1, item n"), as "default, to be confirmed" or as open, never
+  as decided; the three questions of its Section 11.3 are unanswered (question 14 of Section 10).
+  Ruling 35 (aspiration-based rules) changes nothing in this plan (`notes/model-design.md`, Section
+  7.5). The Lean files were changed in steps 2 to 9 of the batch, on 9 and 10 December 2026, before
+  this step was written; `notes/model-design.md`, Section 10.4, records what each step met. The Lean
+  names that this plan gives for the design (such as `StatePolicy`, `InfoPolicy`, `GoalSet`, the
+  field `hold`) are those of the library after the batch. The types of the batch above the core (the
+  world model, goal families and goal sets, the modeller's record, the inputs at blind spots, the
+  metric's weights) are trial files in `Trial/Models/` and `Trial/Power/`; what of them moves into
+  the library is settled with task 2.18. Two points that the batch met wait for the user: the first
+  domain as a predicate is not closed under the product of models as defined (decision 16; question
+  15 of Section 10), and `GoalSpec`, `GoalPolicy`, `AimPolicy` and the `capability` built on them,
+  which nothing uses any more, are still in the main library (L6).
+
 ---
 
 ## 2. Purpose and scope
@@ -207,8 +264,14 @@ end-to-end work packages that test the core one application at a time.
   examples with an event cut and an error bound (the working default; requirement R11 stands), to
   add, outside the rank-based core and for fixed policies only, a certificate of uniqueness for
   stationary examples, or to admit cyclic models in the core.
-- Stochastic differential equations (diffusions) only at the very end, and only if the available
-  Lean libraries make them practical.
+- Continuous laws of motion (ruling 34). The core reads them only through the pre-event kernel and
+  an occupation kernel without a rate (Section 5.1); the class that is built is that of
+  piecewise-deterministic Markov processes with players (task 7.3). Stochastic differential
+  equations (diffusions) are admitted at Stage 7 as assumed kernels: a model posits the two kernels
+  with their named properties, without constructing them, and only their construction waits until
+  the Lean libraries support it (task 7.6). Partial differential equations enter by spatial
+  discretisation, as models of finite dimension. No other class is built (`notes/model-design.md`,
+  Section 2.13).
 - **EMPO is not the information-theoretic "empowerment" of the reinforcement-learning
   literature.** That measure is a channel capacity (a maximal mutual information) between an
   agent's actions and later states. EMPO's power metrics instead measure the capability to attain
@@ -319,33 +382,50 @@ The paper works with a robot r, humans h ∈ ℋ, states s ∈ 𝒮 of a finite 
 goals g_h ∈ 𝒢_h of each human (a goal is a set of states, g_h ⊆ 𝒮, in which it counts as attained),
 a goal-conditioned human policy π_ℋ(s, g) ∈ Δ(𝒜_ℋ) for goal profiles g ∈ 𝒢 = ∏_h 𝒢_h, and a robot
 policy π_r(s). The robot neither knows nor forms beliefs about the humans' actual goals. The paper's
-equations use per-human policies π_h(g_h) and π_{−h}, which it does not define from π_ℋ; the
-framework states its embedding theorem (task 3.1) for a product π_ℋ(s, g) = ∏_h π_h(s, g_h)
-(default; question C1).
+equations use per-human policies π_h(g_h) and π_{−h}, which it does not define from π_ℋ.
+
+In the framework π_ℋ is no datum (rulings 4 and 22 of `notes/what-belongs-where.md`). The modeller
+believes two joint behaviours, given directly: π_H(g_h), the joint behaviour of the believed players
+(all players except the modeller's own movers, ruling 17; the humans and the other robots) given the
+goal g_h of the human h; and π⁰_H, their joint behaviour that is not conditioned on any goal. Both
+may be correlated: a believed joint behaviour reads the tuple of the information states of the
+believed players (ruling 12; Section 5.1, design principle 1). No law relates the two (ruling 26).
+The equations below are written with them, as the user ruled: π_H(g_h) in place of the paper's pair
+π_h(g_h), π_{−h}, and π⁰_H in place of π_ℋ where the paths are generated (ruling 22). Averaging π_ℋ
+over goals is one named way of obtaining the two, and no part of a definition. In the paper's
+equation (1) the others' policy does not depend on g_h and the behaviour is a product, so the
+paper's setting is the special case in which the believed behaviour is uncorrelated at the draws and
+the players other than h do not react to the aim of h (`notes/model-design.md`, Sections 6.3 and
+6.6).
 
 The paper characterises the following quantities by axioms, up to the choices named at the end of
-this section. The symbols below are the paper's and must be kept; the equation numbers are those of
+this section. The symbols below are the paper's, apart from the two believed behaviours, and must be
+kept; the equation numbers are those of
 the version designated by the user (Section 3.2); 1(φ) is the indicator of a proposition φ. The
 abbreviations GAC, IP, PP, TP and LP are this plan's and do not occur in the paper's text.
 
 - goal-attainment capability (abbreviated GAC) of human h for goal g_h, equation (1):
-  C_h^{g_h}(s) = 1(s ∈ g_h) + 1(s ∉ g_h ∪ 𝒮^⊤) γ_h E_{s′ ∼ s, π_h(g_h), π_{−h}, π_r} C_h^{g_h}(s′),
-  where π_{−h} is the other humans' policy averaged over their possible goals (paper axiom (C1); the
-  paper says "averaged" and names no weights, see Section 5.5). By this equation C_h^{g_h}(s) is a
-  discounted probability of attaining the goal, and the goal is attained at the first visit to g_h;
+  C_h^{g_h}(s) = 1(s ∈ g_h) + 1(s ∉ g_h ∪ 𝒮^⊤) γ_h E_{s′ ∼ s, π_H(g_h), π_r} C_h^{g_h}(s′),
+  where the paper writes π_h(g_h), π_{−h} for π_H(g_h), with π_{−h} the other humans' policy
+  averaged over their possible goals (paper axiom (C1); the paper says "averaged" and names no
+  weights). Axiom (C1) is formalised without its clause on averaging: the capability depends only on
+  the probabilities of trajectories under π_r and π_H(g_h) (ruling 22 (i)). By this equation
+  C_h^{g_h}(s) is a discounted probability of attaining the goal, and the goal is attained at the
+  first visit to g_h;
 - individual power (IP), equation (2): I_h(s) = log₂ Σ_{g_h ∈ 𝒢_h} C_h^{g_h}(s)^ζ;
 - present aggregate power (PP), equation (3): P(s) = −log₂ Σ_{h ∈ ℋ} 2^(−ξ I_h(s));
 - trajectory-specific aggregate power (TP): T(s_{≥t}) = −log₂ Σ_{u ≥ t} γ_r^(u−t) 2^(−η P(s_u));
-- long-term aggregate power (LP), equation (4), where π = (π_ℋ, π_r):
-  L(s_t) = −log₂ E_{s_{≥t} ∼ s_t, π} ( Σ_{u ≥ t} γ_r^(u−t) 2^(−η P(s_u)) )^ρ;
-- the robot's action value Q_r(s, a_r) = −log₂ E_{s′ ∼ s, a_r, π_ℋ} 2^(−L(s′)) and the robot policy,
-  which the paper calls a Boltzmann policy in Q_r: π_r(s)(a_r) ∝ 2^(β_r Q_r(s, a_r)), or
-  equivalently, equation (5):
-  π_r(s)(a_r) ∝ ( E_{s′ ∼ s, a_r, π_ℋ} 2^(−L(s′)) )^(−β_r).
+- long-term aggregate power (LP), equation (4), with the paths generated by π⁰_H and π_r (the
+  paper: π = (π_ℋ, π_r)):
+  L(s_t) = −log₂ E_{s_{≥t} ∼ s_t, π⁰_H, π_r} ( Σ_{u ≥ t} γ_r^(u−t) 2^(−η P(s_u)) )^ρ;
+- the robot's action value Q_r(s, a_r) = −log₂ E_{s′ ∼ s, a_r, π⁰_H} 2^(−L(s′)) (the paper: π_ℋ)
+  and the robot policy, which the paper calls a Boltzmann policy in Q_r:
+  π_r(s)(a_r) ∝ 2^(β_r Q_r(s, a_r)), or equivalently, equation (5):
+  π_r(s)(a_r) ∝ ( E_{s′ ∼ s, a_r, π⁰_H} 2^(−L(s′)) )^(−β_r).
   The dynamic-consistency note calls this the "power-law" policy, and so does this plan.
 
 For ρ = 1, and only then, LP satisfies a Bellman equation, equation (7):
-−2^(−L(s)) = −2^(−η P(s)) + 1(s ∉ 𝒮^⊤) γ_r E_{s′ ∼ s, π} ( −2^(−L(s′)) ).
+−2^(−L(s)) = −2^(−η P(s)) + 1(s ∉ 𝒮^⊤) γ_r E_{s′ ∼ s, π⁰_H, π_r} ( −2^(−L(s′)) ).
 The linear core of the framework uses the positive quantity 2^(−L(s)) instead (Section 5.4), which
 fits the non-negativity lemma of task 1.4; the paper's form is a corollary.
 
@@ -403,11 +483,23 @@ holds the full map of terms, symbols and Lean names.
 
 - **Analyst.** "Us": the people, and their tools, who build and study the models. The analyst's
   model is the reference model in which theorems are stated (Section 5.10).
-- **AI player** (in the papers: *robot*). An artificial agent whose decision procedure is a
-  program. The program is known to its designer, but may be uncertain to the analyst.
+- **AI player** (in the papers: *robot*). An artificial agent whose decision procedure is a program.
+  The program is known to its designer, but may be uncertain to the analyst.
 - **Non-AI player** (in the papers: *human*). A human, or possibly an animal, whose behaviour is
-  described by a behaviour model rather than by a program. Whose power counts in the EMPO metrics
-  is a normative choice, made outside the formal model.
+  described by a behaviour model rather than by a program. Whose power counts in the EMPO metrics is
+  a normative choice of the evaluation: an argument of the metrics that aggregate over humans, a
+  function of the state, by default the relevant humans of the modeller's record (ruling 12 of
+  `notes/what-belongs-where.md`; Sections 5.10 and 7.1 of `notes/model-design.md`). Whether a player
+  is a human may depend on the state, and a robot may be unsure of it (ruling 17).
+- **Modeller; own movers; believed players.** A modeller is the analyst or an AI player. Each holds
+  its own models, and every model is one modeller's: its world model, goal sets for the humans, the
+  relevant humans and the beliefs about behaviour (rulings 9 and 25: "per modeller"). In a
+  modeller's model the *own movers* are those whose policy is open, the argument of the metrics (for
+  the analyst those whose policies the analyst varies, decision 13; in the first domain the one
+  robot), and the *believed players* are all other players, humans and AI players alike: a robot
+  models other robots as it models humans (ruling 17). Chance and the ambiguity agent are not
+  believed players. That the line runs between the own movers and all other players is a reading of
+  ruling 17 (default, to be confirmed; `notes/model-design.md`, Section 0).
 - **Players need not be individuals.** In a single-level model, especially a discrete one that
   serves as a coarse level, a player may stand for a larger entity, such as a household, a firm, an
   agency, a fleet of robots, or an AI system made of several components, whose internal cognition
@@ -469,18 +561,19 @@ holds the full map of terms, symbols and Lean names.
   of the next state x′ after a move, given the pre-event state y and the owner's action a. It
   also updates everybody's memories and observations, since these are parts of the state.
   "Landing kernel" is the design document's name and matches the Lean field `land`; "post-event"
-  does not fit a move that does not end an event (default; question D12). It does not depend on
-  the discount rate (L4).
+  does not fit a move that does not end an event (default; question D12). It holds no number of a
+  metric (ruling 1).
 - **Move** (the design document says *micro-step*). One step of the chain: one mover acts. A move
-  has an event type and three stages: the draw of the holding time, the event type and the
-  pre-event state; the owner's action; the landing in the next state. In a finite model a move is
-  recorded with its source state, event type, pre-event state, action and landing state (L14).
-  Several moves can happen at the same instant and then form a single event. A **sub-move** is a
-  move with holding time zero and waypoint flag 0, as in Section 5.1. All moves of an event
-  happen at the same instant, so only the first can have a positive holding time; this is a named
-  property of a model, not a law. The first move of an event, if its holding time is positive,
-  and its last move, which carries flag 1, are not sub-moves and have no names of their own yet
-  (default; question D12). Simultaneous decisions are modelled as moves of one event in which
+  has an event type and three stages: the draw of the holding time, the event type and the pre-event
+  state; the owner's action; the landing in the next state. In a finite model a move is recorded
+  with its source state, event type, pre-event state, action and landing state (L14), and the law of
+  its waiting time is attached to the whole move (Section 5.3). Several moves can happen at the same
+  instant and then form a single event. A **sub-move** is a move with holding time zero and waypoint
+  flag 0, as in Section 5.1. The moves of an event before its last one are sub-moves: they select,
+  and the duration of the event sits on its last move, which carries flag 1 and knows the joint
+  action and the landing (default; `notes/model-design.md`, Section 11.1, item 1, which follows
+  ruling 20). That sub-moves take no time is a named property of a model (`InstantSubmoves`), not a
+  law (default; question D12). Simultaneous decisions are modelled as moves of one event in which
   later movers cannot see the earlier movers' choices.
 - **Waypoint.** A state at which progress towards goals is counted. In this framework the waypoints
   are exactly the states after events, never after sub-moves (decision 1). Each move carries a
@@ -494,24 +587,44 @@ holds the full map of terms, symbols and Lean names.
   rank).
 - **Terminal state.** A state from which no further move is possible. In a finite model it is a
   state at which the undiscounted pre-event kernel has no draw (L4).
-- **Continuation value.** A number (or vector, or set) attached to a terminal state that stands for
-  the value of the part of the world that the model leaves out, for example what happens after a
-  cut-off. There is one continuation value per metric and per discount rate.
+- **Continuation value** (a number at a blind spot). A number (or vector, or set) that stands, at a
+  terminal state, for the value of the part of the world that the model leaves out, for example what
+  happens after a cut-off. It is no datum of the model: it is an input of the metric's formula at a
+  blind spot of the model, which depends on the metric's parameters, computed from a finer or wider
+  model of the same modeller or estimated by the modeller, possibly as a bracket, and held by the
+  modeller next to the metric (ruling 16). The other blind spots are the inside of a skipped step
+  and of a player that stands for several people. Where such numbers are computed from a fuller
+  model, they are the metric's own quantities at the boundary states (ruling 31). Which numbers a
+  metric takes there, and how it uses them, is part of each candidate metric and is to emerge from
+  axioms (ruling 30; `notes/model-design.md`, Section 7.2).
 - **Discount rate** ω. Continuous-time discounting multiplies a value that arrives after time t by
-  e^(−ωt). In discrete time this corresponds to a discount factor γ = e^(−ω Δt). With random
-  holding times the discount of one event is the *per-event discount* γ_h(x) = E_x[e^(−ω_h τ)] of
-  the trajectory-power note, which depends on the state; for exponentially distributed holding
-  times with rate ν it is ν/(ν + ω_h). It separates from the hitting probability when neither the
-  landing distributions nor the human's aiming depend on τ.
-- **Per-rate kernels** R^ω and O^ω. The pre-event kernel discounted at rate ω, and the discounted
-  occupation kernel (how long, discounted, the state spends in each region between two events).
-  The framework stores the **undiscounted pre-event kernel** R⁰, the law of the event type and
-  the pre-event state, which is a probability kernel at non-terminal states: path laws, the
-  normalisation law, responsibility and the truncation bound need it. For every discount rate ω
-  in use it stores a **discount weight** d^ω(x; e, y) ∈ [0, 1] per draw, so that
-  R^ω = R⁰ · d^ω, and an occupation kernel O^ω (L4) (kept provisionally; core-design
-  question 6). Normalisation (total mass one) can hold for R⁰ only, and every discounted kernel is
-  pointwise at most R⁰. "Rate 0" means R⁰ itself; the rates in use need not contain a rate 0.
+  e^(−ωt). A discount rate is a parameter of a metric, per unit of time, and never a datum of a
+  world model (rulings 2 and 27). A metric's rate rule is the same in all models of one modeller
+  (ruling 20 (ii)), and it may give each human its own rate, or a rate that depends on the state
+  (ruling 27); the paper's candidate has one rate ω_h for all humans and one rate ω_r for the robot.
+  Time is measured on one scale in the whole project, and no model has a time unit (ruling 38): the
+  factor of a duration d is e^(−ωd), which is no separate choice, and the paper's factor γ = e^(−ω)
+  is that of a round, which has the duration 1. With random holding times the discount of one move
+  is the weight E[e^(−ωD)] of the law of its waiting time D (below); the *per-event discount* γ_h(x)
+  = E_x[e^(−ω_h τ)] of the trajectory-power note depends on the state, and for exponentially
+  distributed holding times with rate ν it is ν/(ν + ω_h). It separates from the hitting probability
+  when neither the landing distributions nor the human's aiming depend on τ.
+- **Law of the waiting time; duration; weight of a move.** A world model says how long things take
+  and holds no number of a metric: no discount weight and no occupation mass (rulings 1 and 7). In
+  the finite layer it states, for every move m = (x; e, y, a, x′), the law of the waiting time of
+  the move (the field `hold`): a finite mixture of finite sequences of pieces, each a fixed duration
+  d ≥ 0, a clock of a rate Λ, or a clock of rate Λ cut off before the time d with a survival
+  probability s. A duration is a number that is not negative, on the one time scale of the project:
+  zero for a sub-move, any real time for an event. No model has a time unit (ruling 38). The law is
+  attached to the whole move, because in a coarse model an action is a partial strategy that runs
+  for a while (ruling 20 (i)); real time is common to all models (ruling 20 (ii)). A metric computes
+  from the law a **weight** for each move, in mathematics E[e^(−ωD)] for D with that law, and the
+  machinery takes one weight per move (default; `notes/model-design.md`, Section 11.1, item 2;
+  Sections 2.3 to 2.7 there). The **undiscounted pre-event kernel** R⁰, the law of the event type
+  and the pre-event state, is stored as before: it is a probability kernel at non-terminal states,
+  and path laws, the normalisation law, responsibility and the truncation bound need it. "Rate 0"
+  becomes "the weight 1 on every move". The discounted pre-event kernel R^ω and the discounted
+  occupation kernel O^ω of the sources are a metric's derived quantities, not stored (L4).
 - **Terminal hazard.** A special "the model ends" event that occurs at a constant rate λ_∂. It is
   used to end models without fixing a time horizon (decision 11).
 - **Path law.** The probability distribution of the whole sequence of moves, given the agents'
@@ -531,28 +644,39 @@ holds the full map of terms, symbols and Lean names.
 - **Label** (of a move). The pair (e, b) of the move's event type e and its owner's information
   state b at the pre-event state. The label determines the mover and the menu (4.2); it is what
   a policy reads (default; question D3).
-- **Policy** (game theorists: **behavioural strategy**). A rule π_i(da | e, b) that gives, for
-  each label (e, b) of a move of agent i, a distribution over the actions. A policy can thus act
-  differently at different event types that the agent owns. It is *legal* if at every label it
-  puts weight only on actions of the menu and, where the menu is not empty, is a probability
-  distribution (L11) (default; question D3). A **pure strategy** is the special case without
-  randomisation. A **policy profile** gives a policy to every agent; the policy of one agent, or
-  of a group, can be replaced while the others stay fixed. The responsibility library's `Profile`
-  is a pure profile (one action per information label), not a policy profile
-  (default; question D14).
+- **Policy** (game theorists: **behavioural strategy**). A rule π_i(da | e, b) that gives, for each
+  label (e, b) of a move of agent i, a distribution over the actions. A policy can thus act
+  differently at different event types that the agent owns. It is *legal* if at every label it puts
+  weight only on actions of the menu and, where the menu is not empty, is a probability distribution
+  (L11) (default; question D3). A **pure strategy** is the special case without randomisation. A
+  **policy profile** gives a policy to every agent; the policy of one agent, or of a group, can be
+  replaced while the others stay fixed. The responsibility library's `Profile` is a pure profile
+  (one action per information label), not a policy profile (default; question D14). Profiles are for
+  individual policies: the modeller's own policy and individuals (rulings 4 and 12). The behaviour
+  that a modeller believes of the other players is a **joint policy**: at an event, a law of the
+  action given the tuple of the information states of the believed players, "the product of all the
+  information states", and nothing else of the state (ruling 12; `InfoPolicy`); it may be
+  correlated. The machinery of the core reads a **state policy**, a law of the action for each event
+  type and pre-event state (`StatePolicy`), to which a profile and a joint policy lift. A state
+  policy or a joint policy is asked to be legal at the draws of the form only: weight only on the
+  menu, and a probability at every draw that the form makes (`LegalAtDraws`; default;
+  `notes/model-design.md`, Section 11.1, item 3; Sections 3.2 and 3.4 there).
 - **Decision rule.** A policy together with, where the rule needs it, an update of the agent's own
   memory, on a model augmented by a memory type; the aspiration rule, for example, draws the
   action and the next memory state jointly (default; question C26). A tie rule, for example for
   infinitely strong maximisation, is a parameter of a decision rule, not of the core
   (default; question D10).
-- **Closing a model.** Plugging a policy profile (and a resolution of ambiguity) into a game form,
-  which turns it into a Markov chain. Opening it again, i.e. letting the choices of some movers
-  vary while the rest stays fixed, gives counterfactuals, which responsibility and steerability
-  need. A mover is **opened** if its moves stay decisions, and **closed** if its policy is plugged
-  in, so that its moves become chance moves. Responsibility takes minima and maxima over pure
-  strategies of the opened movers and over resolutions, and its degrees depend on which movers
-  are opened; this set is therefore an explicit input of the extensive-form view
-  (default; question C5).
+- **Closing a model.** Plugging policies into a game form, which turns it into a Markov chain. In a
+  modeller's model the modeller's own movers follow the modeller's own policy, a profile that also
+  covers chance and, where a metric's rule takes one, a resolution of ambiguity, and the believed
+  players follow a believed joint behaviour, π_H(g_h) or π⁰_H (`closeWith`; rulings 12, 17 and 24;
+  `notes/model-design.md`, Sections 3.4 and 7.4). Opening it again, i.e. letting the choices of some
+  movers vary while the rest stays fixed, gives counterfactuals, which responsibility and
+  steerability need. A mover is **opened** if its moves stay decisions, and **closed** if its policy
+  is plugged in, so that its moves become chance moves. Responsibility takes minima and maxima over
+  pure strategies of the opened movers and over resolutions, and its degrees depend on which movers
+  are opened; this set is therefore an explicit input of the extensive-form view (default; question
+  C5).
 - **Resolution of ambiguity.** A rule for the ambiguity agent that picks one distribution at each
   ambiguity move. In the core it is a policy of the ambiguity agent on its information states; the
   extensive-form view resolves ambiguity per history, as the responsibility library does, and the
@@ -596,17 +720,25 @@ holds the full map of terms, symbols and Lean names.
   Amendment (approved at Checkpoint 0, 3 December 2026; register HX-8): decision 9 is to say what a
   message action can and cannot do, in particular whether messages are costless and whether they
   are verifiable; at present neither is fixed (question C20).
-- **Goal-conditioned policy** π_h(b_h(x), g_h). How human h would act if their goal were g_h. In
-  assistance games, the corresponding object is conditioned on a utility function u_h instead.
+- **Goal-conditioned policy.** In the sources π_h(b_h(x), g_h): how human h would act if their goal
+  were g_h. In the framework the modeller believes the joint behaviour of all believed players, h
+  included, given the goal g_h of h, π_H(g_h), and their joint behaviour that is not conditioned on
+  any goal, π⁰_H; both are given directly, as fields of the modeller's record of the other players,
+  and no law relates them (rulings 4, 22 and 26). Individual goal-conditioned policies are the
+  special case of a product. In assistance games, the corresponding object is conditioned on a
+  utility function u_h instead.
 - **Aiming map.** In the trajectory-power note, the model of how a human who aims the next landing
   at a target chooses an action, given the human's information at the pre-event state: for each
-  target and each label (event type, information state) of the human, a policy. The count
-  recursion of that note presupposes a human who aims at the next target only (the *stepwise
-  hypothesis*). The aiming map is an argument of the trajectory count and of the capability of a
-  trajectory goal (L6). Where a model's goal labels include the one-step targets, the aiming map
-  induced by the goal-conditioned policy is the canonical choice, so the aiming map can be
-  instantiated from that policy; it is neither a new primitive of the model nor only a derived
-  object (default; question B5).
+  target and each label (event type, information state) of the human, a policy. In the framework it
+  is believed behaviour: the modeller's record holds one believed joint behaviour for each *aim*
+  label, "while the next target of h is A"; a state-set goal has one aim, itself, and a sequence
+  goal has its cells as aims, in order. It is a field of the record and no argument of a metric
+  (ruling 19). The count recursion of the note, and the capability of a sequence goal, rest on
+  **Assumption T** (*one target at a time*): while A₁ is the next target of h, the believed
+  behaviour does not depend on the targets that follow A₁. In the user's words it is "a very
+  convenient but not perfectly realistic assumption", "justified by the extreme simplification it
+  allows"; every statement that rests on it cites it by name (`notes/model-design.md`, Section 5.3).
+  It replaces the *stepwise hypothesis* of earlier versions of this plan.
 - **Scenario** (responsibility material). The other agents' pure choices and the resolution of
   ambiguity, together with the true node of the information set, against which a group's strategy
   is assessed. The word is reserved for this meaning; a candidate model is called a *model
@@ -673,29 +805,33 @@ holds the full map of terms, symbols and Lean names.
   quantities do not depend on the answer, and until it is given the paper's symbols keep the
   paper's meaning.
 - **Trajectory count** V_h (in the trajectory-power note: V). The number of trajectory goals that
-  human h can attain, each counted with the ζ-th power of its capability and with its weight. It
+  human h can attain, each counted with the ζ-th power of its capability and with its volume. It
   is defined by a count kernel and solves a linear system (Section 5.5). It is not the paper's
   individual power I_h, which is defined for any goal set; the two agree in a special case
   (Section 5.6). The symbol V_h replaces X_h, which clashes with the state space X
   (default; question D13).
-- **Importance measure** Ψ and **precision** p₀. Normative inputs of the trajectory-power note. Ψ
-  measures how much "goal volume" a coarse goal occupies in the space of fine-grained goals; it is
-  *not* a prior or a belief about anyone's actual goal. p₀ is a reference precision. In the note it
-  is also a law on every landing distribution: the probability of landing in a target set A is at
-  most its relative mass w(A) = Ψ(A)/p₀ (the note's Assumption A; in this framework a named
-  predicate). Together Ψ and p₀ define the weight (Ψ(A)/p₀)^(1−ζ) with which a target set A enters a
-  count. Finite models store only w, as a function from the states into the scalar field; Ψ and p₀
-  themselves belong to the measurable layer. The core design has a weight per goal label (L6), but
-  neither w on the states nor the named predicate (Open (Stage 2, trial of trajectory power, task
-  2.1)). Result (task 2.1 (a), 3 December 2026): the trial has both, `PowerData.stateWeight` and
-  `EventGameForm.LandingBound` (`Trial/Power/Data.lean`).
-- **Goal weight** and **goal-averaging measure.** Two different objects. The goal weight is the
-  weight with which a goal enters the sum over goals in individual power and in counts; goal
-  weights are a general function into the scalar field. In the flat case the weight is 1 for
-  every label. The goal-averaging measure is the probability measure, one per state, with which
-  the goal-conditioned policies of the other humans are averaged; it is explicit model data,
-  uniform in the flat case, and a choice of this framework, not a definition of the EMPO paper
-  (default; question C1).
+- **Importance measure** Ψ and **precision** p₀. Inputs of the trajectory-power note. Ψ is a finite
+  measure on the states of a world model and a datum of it; it need not sum to one and in general
+  does not, the counting measure being an example (ruling 12). Every model of every modeller has its
+  own Ψ, in a discrete model a vector of weights, and no type asks the weights of two models to
+  agree (ruling 25). Ψ measures how much "goal volume" a coarse goal occupies in the space of
+  fine-grained goals; it is *not* a prior or a belief about anyone's actual goal. p₀ is a reference
+  precision, a parameter of a trajectory goal set, and is stored with the goal set (ruling 25). The
+  relative mass w(A) = Ψ(A)/p₀ of a target set A is therefore formed where a goal set is given and
+  is not stored in a world model; it is the volume of the goal "reach A", and a goal of volume μ and
+  capability C enters a count or individual power as μ^(1−ζ) C^ζ, so that A enters with the weight
+  (Ψ(A)/p₀)^(1−ζ) (Section 5.5). In the note p₀ is also a law on every landing distribution: the
+  probability of landing in a target set A is at most w(A) (the note's Assumption A; in this
+  framework a named predicate). Result (task 2.1 (a), 3 December 2026): the trial had
+  `PowerData.stateWeight` and has `EventGameForm.LandingBound` (`Trial/Power/Data.lean`); the batch
+  removed the first with `PowerData`, since the weight is Ψ/p₀ (`notes/model-design.md`, Section
+  4.2).
+- **Goal volume** (formerly *goal weight*). The weight with which a goal enters the integral over
+  goals in individual power and in counts. It is a measure on the goals of a human that is not a
+  probability (ruling 3); state-set goals and trajectory goals carry one, goals of the utility kind
+  do not (ruling 21). In the first domain every goal has the volume 1 (ruling 12). There is no goal
+  averaging and no goal-averaging measure (rulings 3 and 4): the behaviour of the other players is
+  believed directly, given a goal or not (Section 4.3, "Goal-conditioned policy").
 - **Prevention capability** q(c), q(s, a_r). In the steerability strand the letter q names two
   objects. q(c) is the capability for a behaviour cell c in the strategic-form setting: the
   largest probability, over the overseer's strategies, that the robot's behaviour lies outside c.
@@ -798,10 +934,18 @@ holds the full map of terms, symbols and Lean names.
   sequential model of the steerability note is layered, and its robot still acts in terminal
   states. Layering is therefore a hypothesis of the statements on trajectory prevention goals,
   and the embedding shifts the horizon by one (default; question C13).
-- **Hierarchical model.** Several single-level models of the same world at different levels of
-  detail, connected by maps between them (Section 5.9).
-- **Coarse-graining map** (state map). A map from the states of a finer level to the states of a
-  coarser level.
+- **Hierarchical model** (a modeller's family of models). The models that one modeller holds
+  (Section 4.1, "Modeller"): models of partial scope, each a summary of a part of reality, described
+  by the part that it covers and by how coarsely it describes that part (ruling 13). Two models may
+  overlap only in parts, and neither need contain the other; an almost global but coarse model
+  beside ever finer and narrower ones is the main case (ruling 11). The types put no constraint
+  between two models of one modeller; *consistent* and *contained* are named special cases (ruling
+  15). Models are connected by links (the correspondence of states, the hand-overs at exits, the
+  entry laws; ruling 24), which are designed at Stage 6. The global levels with total maps of
+  Section 5.9 do not meet rulings 11 and 16 and are designed anew at Stage 6.
+- **Coarse-graining map** (state map). A map from the states of a finer model to the states of a
+  coarser one. Between models of partial scope it is partial: it is defined on the part of reality
+  that both describe (rulings 11, 13 and 15).
 - **Option** (from hierarchical reinforcement learning). A temporally extended action: a policy on
   a finer level that runs until it ends, for example until the coarse state changes. A coarse action
   is refined into an option.
@@ -848,8 +992,10 @@ holds the full map of terms, symbols and Lean names.
   instead of re-implementing it. Code that can be reused directly, such as that of
   `responsibility_theory`, is reused rather than bridged (Section 8.6). Bridge theorems to
   GameTheory live in a separate bridge library outside the default build, and the main library
-  does not import GameTheory; such a bridge holds for real scalars, discount rate 0, a fixed
-  start state and resolved ambiguity, and its target is GameTheory's `FOSG.Game`
+  does not import GameTheory; such a bridge holds for real scalars, the weight 1 on every move
+  (formerly "discount rate 0"), a fixed start state, resolved ambiguity and a profile of individual
+  policies, so that a model closed with a correlated joint policy has no image there (decision 8;
+  L16), and its target is GameTheory's `FOSG.Game`
   (question A2, answered). The design document says "view" where this plan says "bridge"; in this
   plan a view is a construction inside the library (4.6).
 - **Ordinary file** and **module file.** A Lean file with a `module` header (a module file) cannot
@@ -862,25 +1008,32 @@ holds the full map of terms, symbols and Lean names.
   row of a *verdict matrix*, which records for each candidate and each axiom whether the candidate
   satisfies the axiom, with the Lean statement that shows it.
 - **Domain** (decision 16). A class of models, each taken with the data that the metric reads (for
-  the power metrics: goal sets and policy models), for which axioms and theorems are stated. The
-  term is that of social choice theory, where an axiom may be stated, for example, for profiles of
-  linear orders only. An axiom that applies an operation to a model presupposes that the operation
-  does not lead out of the domain; whether it does is a statement to be proved. The first domain is
-  the EMPO paper's setting under its coverage condition (G1): finite acyclic event game forms with
-  synchronous rounds of equal length, one robot and a state that everyone observes at the start of
-  each round, with goal sets that cover the states. No discount factor belongs to a domain of the
-  power strand (the user's ruling, 3 December 2026): a discount factor is a parameter that may or
-  may not occur in a power metric, and it is neither a datum of a model nor a parameter of the
-  domain. "Of equal length" says only that time is discrete and every round counts alike; the models
-  carry no durations. The set on which a function is defined is not called its domain in this plan.
+  the power metrics: pairs of a world model and a modeller's record of the other players, with the
+  goal sets and the believed behaviour; `notes/model-design.md`, Section 4.2), for which axioms and
+  theorems are stated. The term is that of social choice theory, where an axiom may be stated, for
+  example, for profiles of linear orders only. An axiom that applies an operation to a model
+  presupposes that the operation does not lead out of the domain; whether it does is a statement to
+  be proved. The first domain is the EMPO paper's setting under its coverage condition (G1): finite
+  acyclic event game forms with synchronous rounds of equal length, one robot and a state that
+  everyone observes at the start of each round, with goal sets that cover the states. No discount
+  factor belongs to a domain of the power strand (the user's ruling, 3 December 2026): a discount
+  factor is a parameter that may or may not occur in a power metric, and it is neither a datum of a
+  model nor a parameter of the domain. "Of equal length" says that every round takes the same time
+  and counts alike. The models carry durations, as every world model does (rulings 1 and 20): the
+  move that ends a round has the duration 1, and the moves before it take no time (ruling 38;
+  `notes/model-design.md`, Section 2.11). Found in step 8 of the batch: the product of two models of
+  the first domain, as defined, need not satisfy the predicate that describes the domain; how this
+  is repaired is open (decision 16; `notes/model-design.md`, Section 11.1, item 21). The set on
+  which a function is defined is not called its domain in this plan.
 - **Strand library** (decision 17). The library of one strand, with its parts `Axioms` and
   `Metrics`: `Power`, `Steerability` and `CIRL` now, and one for the strand of a later stage when
   that stage begins (Section 7.3 names `ActiveInference` for Stage 9). `Responsibility` is the
   reused library of the responsibility strand (Section 8.6).
 - **Model library** (decision 17). The library `Models`: every type of model other than the event
   game form, with the constructions that relate it to the event game form (special cases, classes of
-  models and views), hierarchies of models, and the model-like data that metrics read (goals, the
-  humans' policy models, the memories and model codes of AI players, domains, operations on models).
+  models and views), hierarchies of models, and the model-like data that metrics read (goal families
+  and goal sets, the modeller's record of the other players with its believed behaviour, the
+  memories and model codes of AI players, domains, operations on models).
   The event game form itself belongs to the core.
 - **Model, example, class of models** (the user's ruling, 3 December 2026). A specific model is
   called a model, or an example where it serves as one; a set of models is called a class of models,
@@ -915,7 +1068,9 @@ Its components are:
   *kind*: player, chance or ambiguity agent. The views and bridges need the kind, because
   the responsibility library treats chance and ambiguity as kinds of node, not as agents, and
   GameTheory has no chance player and no ambiguity (default, to be confirmed; register CO-4).
-  Which players are AI players matters to the metrics and the views, not to the laws of the model.
+  Which movers are the modeller's own, and which players are humans whose power counts, is said by
+  the modeller's record of the other players and by the arguments of the metrics, not by the laws of
+  the model (rulings 12 and 17; Section 4.1, "Modeller").
 - **X**: the states. In the finite layer X may be any type: finiteness lies in the kernels, which
   have finite support, and in the rank. No definition or theorem needs an enumeration of X; only
   the checkers that test a law at every state do, while evaluation and the views run through the
@@ -933,12 +1088,22 @@ Its components are:
 - **E and o : E → N**: the event types and their owners. An event type is the type of one *move*
   (defined below), and its owner is the one mover who acts in a move of that type.
 - **κ(x; dτ, de, dy)**: the pre-event kernel (Section 4.2). Examples: hazard and threshold events
-  along a deterministic flow (piecewise-deterministic Markov processes, Davis 1984); diffusions
-  dZ = b(Z) dt + Σ(Z) dW with state-dependent event intensities λ_e(Z) and forced events when Z
-  leaves a domain D; Cox processes, in which an event intensity is itself a component of Z. The
-  finite layer does not store κ. It stores what the metrics need of it: the undiscounted law of
-  (e, y) and, per discount rate, discount weights and an occupation kernel (Section 5.3), the
-  latter kept provisionally (core-design question 6).
+  along a deterministic flow (piecewise-deterministic Markov processes, Davis 1984); diffusions dZ =
+  b(Z) dt + Σ(Z) dW with state-dependent event intensities λ_e(Z) and forced events when Z leaves a
+  domain D; Cox processes, in which an event intensity is itself a component of Z. In the measurable
+  layer the core reads the laws of motion through κ and the *occupation kernel* O(x; ds, dz), the
+  expected time that the state spends in each region at each time after x before the next event, and
+  through nothing else (ruling 34 (1)). O holds no rate: a metric with the rate ω reads O_ω(x; dz) =
+  ∫ e^(−ωs) O(x; ds, dz), and only quantities that accumulate between events need it. The state
+  spaces are standard Borel, because conditional laws are needed, and the two kernels satisfy named
+  properties: measurability, agreement of the two, time consistency, no accumulation of events
+  (their form is proposed; `notes/model-design.md`, Section 2.13). The class that is built is that
+  of the piecewise-deterministic Markov processes with players (ruling 34 (2); task 7.3). Diffusions
+  are admitted as assumed kernels, which posit κ and O with the named properties without
+  constructing them (ruling 34 (3); task 7.6), and partial differential equations enter by spatial
+  discretisation (ruling 34 (4)). The finite layer does not store κ. It stores the undiscounted law
+  of (e, y) and, for every move, the law of its waiting time (Section 5.3); no discount weight and
+  no occupation kernel (rulings 1 and 7).
 - **A_e(b)**: the *menu*, that is the actions available to the owner of e in a move of type e
   when the owner's information state is b = b_{o(e)}(y), where y is the pre-event state.
   Availability is thus a function of the event type and of the owner's information, not of the
@@ -966,17 +1131,20 @@ Its components are:
 - **wp(e, y) ∈ {0, 1}**: the waypoint flag of a move of type e from pre-event state y. An *event*
   is a maximal run of consecutive moves of which the last, and no earlier one, has wp = 1; the
   landing state of that last move is a waypoint. Moves with holding time zero and wp = 0 are the
-  *sub-moves* of one event. All moves of an event happen at the same instant, so only its first
-  move can have a positive holding time, the waiting time since the previous event; that first
-  move (in a synchronous round it has holding time Δt and wp = 0) is then not a sub-move
-  (default; question D12).
+  *sub-moves* of one event. The moves of an event before its last one are sub-moves, and the
+  duration of the event sits on its last move (in a synchronous round the move that ends the round
+  has the duration 1, and the moves before it take no time): the sub-moves select, the last move
+  knows the joint action and where the event lands (default; `notes/model-design.md`, Section 11.1,
+  item 1, which follows ruling 20; question D12). Before the batch the code put the discount factor
+  of an event on its first draw.
   Open (question C6; register ST-16): which moves of an embedded tree carry wp = 1 is decided by
   no source; the flag belongs to moves, not to nodes. Working default: the moves that land in an
   outcome node, so that a whole embedded tree is one event (Section 5.7).
 - **r : X → ℕ**: the rank. Its only law is r(x′) < r(x) for the state x′ after a move from x,
   required on transitions of non-zero weight of the undiscounted kernels; pre-event states need
-  no rank. The purpose of the rank is finiteness. States without further moves are terminal and
-  carry continuation values, one per metric and discount rate (Section 5.3).
+  no rank. The purpose of the rank is finiteness. States without further moves are terminal. The
+  values that a metric needs there are inputs of its formula at the blind spots of the model, not
+  data of the model (ruling 16; Section 5.3).
 
 **The chain of a model.** A play is a chain of *moves*, in each of which one mover acts. The n-th
 move starts in a state x_n and has three stages:
@@ -989,8 +1157,8 @@ move starts in a state x_n and has three stages:
 The time at which x_n is reached is T_n = Σ_{k<n} τ_k. A path consists of the tuples
 (x_n, τ_n, e_n, y_n, a_n) of its moves. Histories, the finite initial parts of paths, thus record
 the actions taken, so that goals and immediate contributions can refer to them (Sections 5.2, 5.4
-and 5.5). In the finite layer a move is recorded as (x_n, e_n, y_n, a_n, x_{n+1}), because holding
-times enter there only through discounting (Section 5.3).
+and 5.5). In the finite layer a move is recorded as (x_n, e_n, y_n, a_n, x_{n+1}), and the law of
+its waiting time is attached to the whole move (Section 5.3).
 
 The tuple has no start state. Views and bridges are rooted: each takes a start state x₀ (or an
 initial chance or ambiguity move), and properties of histories, such as recall (Section 5.2), are
@@ -999,18 +1167,20 @@ stated "from x₀" and, where wanted, "from every state".
 **Laws.** The laws of a model are separate predicates on these data, not parts of their types
 (choice L7 in Section 6.2). A state is terminal if the undiscounted law of (e, y) lists no draw
 there (the kernels are given as lists; see below). A finite model is *well formed* if: the weights
-of the undiscounted law of (e, y) and of the occupation kernels are non-negative; that law has total
-mass one at every state that is not terminal; the discount weights lie in [0, 1]; at every draw of
-non-zero weight the menu is not empty and lists no action twice, chance has exactly one action, and
-the landing kernel is a probability distribution at every action of the menu; and the rank law
-holds. A law about transitions is required only of transitions of non-zero weight. In the finite
-layer the kernels are given as finite lists of weighted points, and their meaning is the finitely
-supported measure that such a list denotes (choice L1 in Section 6.2): the theory is stated for
-these measures, while the laws are checked on the listed points. A policy profile is *legal* if at
-every label it puts weight only on actions of the menu and, where the menu is not empty, is a
-probability distribution. The label condition and recall (Section 5.2) are not laws of the model:
-they are named properties, which the extensive-form view and single theorems take as hypotheses. The
-same holds for the property that all moves of an event happen at the same instant.
+of the undiscounted law of (e, y) are non-negative; that law has total mass one at every state that
+is not terminal; the law of the waiting time of every move is well formed, a probability over
+sequences of well-formed pieces (Section 5.3); at every draw of non-zero weight the menu is not
+empty and lists no action twice, chance has exactly one action, and the landing kernel is a
+probability distribution at every action of the menu; and the rank law holds. A law about
+transitions is required only of transitions of non-zero weight. In the finite layer the kernels are
+given as finite lists of weighted points, and their meaning is the finitely supported measure that
+such a list denotes (choice L1 in Section 6.2): the theory is stated for these measures, while the
+laws are checked on the listed points. A policy profile is *legal* if at every label it puts weight
+only on actions of the menu and, where the menu is not empty, is a probability distribution; a state
+policy or a believed joint policy is asked this at the draws of the form only (Section 4.3,
+"Policy"). The label condition and recall (Section 5.2) are not laws of the model: they are named
+properties, which the extensive-form view and single theorems take as hypotheses. The same holds for
+the property that the sub-moves of an event take no time (`InstantSubmoves`).
 
 Open (question B4; register DR-7), reformulated at Checkpoint 1 (the user, 3 December 2026):
 every single-level model contains all of its level's players (decision 14), so the question is
@@ -1036,11 +1206,12 @@ This has several consequences:
   (Section 5.10) then applies to its members at a finer level; at the coarse level, the entity's
   behaviour is described by a behaviour model.
 - The EMPO metrics aggregate the power of individuals (paper axiom (P0), individualism; the
-  paper mentions collective power of groups only as an alternative). A coarse player that stands
-  for several humans must therefore carry its members' additive power quantities as annotations,
-  for example the "powerlessness mass" Σ_{h∈G} 2^(−ξ I_h) for present aggregate power, never a
-  pooled capability of the group (Section 5.4). Without a finer level, these annotations are
-  estimates.
+  paper mentions collective power of groups only as an alternative). For a coarse player that stands
+  for several humans a metric therefore needs its members' additive power quantities, for example
+  the "powerlessness mass" Σ_{h∈G} 2^(−ξ I_h) for present aggregate power, never a pooled capability
+  of the group (Section 5.4). These numbers are no data of the model: they are inputs of the
+  metric's formula at a blind spot of the model, computed from a finer model of the same modeller or
+  estimated by it, possibly as a bracket, and held by the modeller next to the metric (ruling 16).
 - If an entity's behaviour is modelled as goal-conditioned, its goal labels are the entity's goals,
   not its members' goals.
 - Responsibility at that level is the responsibility of the entity as one player. How it relates to
@@ -1059,34 +1230,53 @@ fixed profile and resolution, and every linear metric, is then a backward induct
 every other instance of the recursion on the rank over the stages of a move (Section 5.4). Not
 every metric is of this kind: where information sets are not trivial, the optima in the
 responsibility measures range over information-consistent profiles of the whole tree
-(Section 5.4). Continuous time enters only through κ. The core therefore needs no theory of
-continuous-time stochastic processes; only the construction of κ from a stochastic differential
-equation would.
+(Section 5.4). Continuous time enters only through κ and the occupation kernel O, which has no rate
+(ruling 34 (1)). The core therefore needs no theory of continuous-time stochastic processes; only
+the construction of κ and O from a stochastic differential equation would, and until the libraries
+support it such models are admitted as assumed kernels (ruling 34 (3)).
 
 **Design principles** (from the design document; keep them in mind for every definition):
 
-1. One mover per move. Simultaneity is hidden information inside one event. Independent hidden
-   moves give product distributions only; a correlated joint choice needs a chance sub-move that
-   draws a recommendation for each mover, hidden from the others (default; question C1). The order
-   of the hidden moves is data of the model: that the chain of waypoints and the linear metrics do
-   not depend on it is to be proved, and some responsibility measures do depend on it (task 4.4).
+1. One mover per move. Simultaneity is hidden information inside one event. The default of earlier
+   versions, that a correlated joint choice needs a chance sub-move that draws a recommendation for
+   each mover, is overtaken (rulings 4, 12 and 18; ruling 33): a believed joint policy may be
+   correlated, since a coarse model may not resolve how the players correlate, and it reads the
+   tuple of the information states of those who select (`notes/model-design.md`, Section 3.3). It is
+   written move by move: each later mover draws from its law given the tuple, in which the earlier
+   selections of the event are recorded. For this a mover's information state records its own
+   sub-move of the current event, which only the later factors of the joint law read, never the
+   mover's own choice (default, to be confirmed; question 3 of `notes/model-design.md`, Section
+   11.3; the alternative is one joint draw per round by a mover that stands for the group). Only in
+   the analyst's finest model must the selection be uncorrelated. The order of the hidden moves is
+   data of the model: that the chain of waypoints and the linear metrics do not depend on it is to
+   be proved, and some responsibility measures do depend on it (task 4.4).
 2. Events are waypoints and sub-moves are not. Sub-moves are composed before any ζ-th power is
    taken.
-3. Discounting lives inside the capabilities, through the per-rate kernels R^ω, which are derived
-   from the undiscounted kernel R⁰ and the discount weights d^ω; of the pre-event kernels only R⁰
-   and the weights are stored (Section 5.3). A discounted steerability does not exist yet and may
-   not fit this principle (Section 5.3).
-4. The epistemic states of non-AI players act inside their capabilities. The memory of an AI player
-   enters them only through that AI player's future actions; the AI player's credence (its
-   uncertainty about the model) is aggregated outside them, in LP and in the assistance-game value.
-   Capabilities are thus computed separately for each model hypothesis ϑ. The "shared" case of the
-   dynamic-consistency note, in which the human does not know ϑ either and the ζ-th power is taken
-   after averaging over ϑ, is expressible as a second model in which ϑ is integrated out, so it
-   needs no second metric (default; question C18).
+3. Discounting lives inside the capabilities: a candidate capability metric might or might not use
+   some form of discounting, and where it does, the discounting is part of the candidate, not of the
+   model (the user, 6 December 2026; ruling 33). Overtaken is only how: of the pre-event kernels the
+   undiscounted law R⁰ is stored, and for every move the law of its waiting time, and discounting
+   enters through the weights that a metric computes from these laws (rulings 1, 7, 20, 27 and 38;
+   Section 5.3). A discounted steerability does not exist yet and may not fit this principle
+   (Section 5.3).
+4. The epistemic states of the believed players act inside their capabilities. The memory of the
+   modeller's own movers enters them only through those movers' future actions; the modeller's
+   credence (its uncertainty about the model) is aggregated outside them, in LP and in the
+   assistance-game value. The modeller's belief about the present state is a separate item of its
+   state, one for each of its models, and a metric stays a function of the state; what is done when
+   the state is not known is the rule of the decision procedure (ruling 23; `notes/model-design.md`,
+   Section 7.3). Ruling 33 keeps this principle and replaces its words "non-AI players" and "AI
+   player" by the believed players and the modeller's own movers (ruling 17). Capabilities are thus
+   computed separately for each model hypothesis ϑ. The "shared" case of the dynamic-consistency
+   note, in which the human does not know ϑ either and the ζ-th power is taken after averaging over
+   ϑ, is expressible as a second model in which ϑ is integrated out, so it needs no second metric
+   (default; question C18).
 5. Every reduction of a model comes with an exactness theorem or a bracket, for every metric.
 6. The linear metrics share one algebraic core (Section 5.4), which is one instance of the
    recursion on the rank over the stages of a move.
-7. Every model terminates. Continuation values at terminal states are annotations like any other.
+7. Every model terminates. The values at its terminal states, like the other numbers at the blind
+   spots of a model, are no data of the model: they are inputs of a metric's formula, held next to
+   the metric (ruling 16; Section 5.3).
 8. Decision rules are plug-ins. A decision rule is a policy together with, where the rule needs
    it, an update of the agent's own memory, on a model augmented by a memory type (task 5.1); the
    aspiration rule, for example, draws the action and the next memory state jointly
@@ -1117,9 +1307,17 @@ equation would.
   A policy reads the label of a move and is supported on its menu (Section 5.1). A policy profile
   gives a policy to every mover; the policy of one mover, or of a group, can be replaced while the
   others stay fixed (default; question D3). Equivalence of mixed and behavioural strategies is
-  proved only under the recall hypotheses of the next item: the direction from behavioural to
-  mixed needs only that the agent acts at most once at each information state on every path; the
-  converse needs recall over all histories (default; question D8).
+  proved only under the recall hypotheses of the next item: the direction from behavioural to mixed
+  needs only that the agent acts at most once at each information state on every path; the converse
+  needs recall over all histories (default; question D8).
+
+  Profiles and this item are about individual policies: the modeller's own policy and individuals
+  (rulings 4 and 12). The behaviour that the modeller believes of the other players is a joint
+  policy: at an event, a law of the action given the tuple of the information states of the believed
+  players, which may be correlated (`InfoPolicy`). The machinery reads a state policy
+  (`StatePolicy`), to which a profile and a joint policy lift, and a model is closed with the own
+  policy and the believed behaviour (Section 4.3, "Policy" and "Closing a model";
+  `notes/model-design.md`, Sections 3.2 to 3.4).
 - **Labels, absent-mindedness and recall.** The *label* of a move is the pair (e, b) of its event
   type and the owner's information state; it determines the mover and the menu. A model has *no
   absent-mindedness* from a start state x₀ for a set of opened players (the *label condition*) if on
@@ -1179,66 +1377,91 @@ equation would.
   the members' maps. It is a separate parameter of the extensive-form view, the group-information
   model, by default the information set of the member who acts (the library's `ownerInfo`, the model
   of the responsibility paper); product information is not claimed for the responsibility strand
-  (question C7).
+  (question C7). The scope of this item and of decision 9 is individual policies (ruling 4): the
+  behaviour that a modeller believes of the other players is a joint policy that reads the tuple of
+  their information states and may be correlated (Section 4.3, "Policy").
 - **Path laws.** A history from a start state is a finite chain of moves, each recorded with its
   source state, event type, pre-event state, action and landing state (Section 5.1). The path law
-  from a state, under a policy profile that includes a resolution of ambiguity, is the
-  distribution of the histories that end in a terminal state. It is built from the undiscounted
-  law of (e, y) (Section 5.3), and it is a probability distribution when the model is well formed
-  and the profile is legal. In the finite layer, path laws are finite compositions of finite
+  from a state, under a policy profile that includes a resolution of ambiguity, is the distribution
+  of the histories that end in a terminal state. Since the batch it is taken under a state policy,
+  to which the own policy, the believed behaviour and a resolution of ambiguity lift (L14). It is
+  built from the undiscounted law of (e, y) (Section 5.3), and it is a probability distribution when
+  the model is well formed and the policy is legal (a state policy at the draws of the form, Section
+  4.3). In the finite layer, path laws are finite compositions of finite
   kernels. In the measurable layer, they are finite compositions of Mathlib kernels, for example
   via `partialTraj` (Marion 2025). No infinite path spaces and no coinduction are needed.
 
 ### 5.3 Time, discounting and termination
 
-**Per-rate kernels.** With exponential discounting, e^(−ω T_n) = Π_{k<n} e^(−ω τ_k), with T_n as
-in Section 5.1, and by the Markov property each factor depends only on the current state. Each
-distinct discount rate ω therefore needs one discounted pre-event kernel and, for quantities
-accumulated between events, one discounted occupation kernel:
+**Per-rate kernels** (a metric's derived quantities). With exponential discounting, e^(−ω T_n) =
+Π_{k<n} e^(−ω τ_k), with T_n as in Section 5.1, and by the Markov property each factor depends only
+on the current state. Each distinct discount rate ω therefore needs one discounted pre-event kernel
+and, for quantities accumulated between events, one discounted occupation kernel:
 
 - R^ω(x; de, dy) = E_x[ e^(−ωτ) ; e_τ ∈ de, Y_τ ∈ dy ],
 - O^ω(x; dz) = E_x[ ∫_0^τ e^(−ωt) 1{Z_t ∈ dz} dt ].
 
-Decision and landing happen at the event, without discounting, so the per-rate event kernel is
-Q^ω = R^ω ∘ π ∘ L. Policies plug in without recomputing R^ω. A finite model does not store the
-kernels R^ω: of the pre-event kernels it stores only R⁰ and the discount weights d^ω, and R^ω is
-derived from them (next paragraph; L4).
+Where the waiting time depends on the draw only, decision and landing happen at the event without
+discounting, and the per-rate event kernel is Q^ω = R^ω ∘ π ∘ L. In a coarse model the duration may
+depend on the action and on the landing state (ruling 20 (i)): the law is attached to the whole
+move, and the discounted law of a move is the undiscounted one reweighted by the weight of the move
+(`notes/model-design.md`, Section 2.6). These kernels and weights are the metric's: a world model
+stores no R^ω, no O^ω and no discount weight (rulings 1, 2, 7 and 27; L4).
 
-**The undiscounted kernel.** The mass of R^ω at x is E_x[e^(−ωτ)]. It is at most one, and it is
-one only where τ = 0 almost surely. Total mass one can therefore be required only of the
-undiscounted pre-event kernel R⁰(x; de, dy), the law of the event type and the pre-event state.
-Path laws, responsibility and the truncation bound below need R⁰, and a model whose only rates
-are ω_h and ω_r would not contain it. A finite model therefore stores R⁰ and, for every rate ω in
-use, a discount weight d^ω(x; e, y) ∈ [0, 1], the conditional expectation of e^(−ωτ) given the
-draw (e, y) from x, so that
+**The undiscounted kernel and the laws of the waiting times.** The mass of R^ω at x is E_x[e^(−ωτ)].
+It is at most one, and it is one only where τ = 0 almost surely. Total mass one can therefore be
+required only of the undiscounted pre-event kernel R⁰(x; de, dy), the law of the event type and the
+pre-event state. Path laws, responsibility and the truncation bound below need R⁰. A finite model
+therefore stores R⁰ and, for every move m = (x; e, y, a, x′), the law of its waiting time (the field
+`hold`): a finite mixture of finite sequences of *pieces*, each a fixed duration d ≥ 0, a clock of a
+rate Λ, or a clock of rate Λ cut off before the time d with a survival probability s; the empty
+sequence is no wait (`notes/model-design.md`, Section 2.3). Durations are numbers that are not
+negative, on the one time scale of the project, and no model has a time unit (ruling 38). A model
+stores no discount weight and no occupation kernel (rulings 1 and 7).
 
-R^ω(x; de, dy) = d^ω(x; e, y) · R⁰(x; de, dy).
+A metric brings a weight function on these laws, in mathematics δ(l) = E[e^(−ωD)] for D with the law
+l, and the weight of a move is δ of its law; the machinery takes a weight for every move (default;
+`notes/model-design.md`, Section 11.1, item 2). The standard weight of a metric with the rate ω
+(`WaitLaw.discount`) reads the metric's *factor function* χ for the fixed durations, where χ(d)
+stands for e^(−ωd), and the rate ω for the clocks. Over the real numbers χ is determined by the rate
+(`expFactor`); a generic field has no exponential, so there the factor function is given beside the
+rate (default; `notes/model-design.md`, Section 11.1, item 10, and Section 2.7). That every weight
+lies in [0, 1] (`UnitWeight`) is a hypothesis of the statements that need it, not a law of a world
+model: for a cut clock the standard weight is at most 1 only where the numbers of the model fit
+those of the metric (there). The landing kernels do not depend on the rate. "Rate 0" becomes "the
+weight 1 on every move"; at the rate 0, with the factor function 1, every well-formed law has the
+weight 1.
 
-Every discounted kernel is then pointwise at most the undiscounted one. The landing kernels do
-not depend on the rate. "Rate 0" below means R⁰ itself; the rates in use need not contain a
-rate 0.
-
-**Rates in use.** ω_h per human for goal-attainment capabilities and counts (the ζ-th power is
-taken after the transform, so the rate stays ω_h); ω_r for long-term power; the undiscounted
-kernel R⁰ itself for responsibility and for steerability, which is currently undiscounted. The core
-allows one rate per human. The EMPO paper has one discount factor γ_h for all humans, and its axioms
-of delay invariance, paper axioms (P5), (T7) and (L4), rely on the common factor; its results are
+**Rates in use.** Rates are the metric's, per unit of time; a metric's rate rule is the same in
+all models of one modeller, and it may give each human a rate of its own and a rate that depends on
+the state, which stays flexible (rulings 20 (ii) and 27; `DiscountRule`, `notes/model-design.md`,
+Sections 2.7 and 8.1). The paper's candidate has one rate ω_h for all humans, for goal-attainment
+capabilities and counts (the ζ-th power is taken after the transform, so the rate stays ω_h), and
+one rate ω_r for the robot's sum in long-term power. Responsibility, and steerability, which is
+currently undiscounted, take the weight 1 on every move. The EMPO paper's axioms of delay
+invariance, paper axioms (P5), (T7) and (L4), rely on the common factor γ_h; its results are
 therefore stated for a common rate. A discounted steerability is open: by its sources a constraint
 on aggregate steerability is slack in models with a finite horizon and needs a stationary,
 discounted definition, which does not exist yet. The one candidate, equation (33) of the
-steerability note, discounts logarithms inside a recursion with minima; it is neither a per-rate
-kernel nor linear, so it may not fit design principle 3. Elimination works per rate, so a coarse
-model has one eliminated kernel per distinct rate; like every R^ω, it is derived (here from the fine
-model's R⁰ and discount weights), not stored as a field of its own.
+steerability note, discounts logarithms inside a recursion with minima; it is neither a weight per
+move nor linear, so it may not fit design principle 3. When states are eliminated, the law of the
+waiting time of a coarse move is the mixture, over the fine paths that it stands for, of the
+sequences of their waits, with the conditional probabilities of the paths as weights; this is exact
+because the law is attached to the whole move, and the conditional probabilities depend on the
+behaviour at the eliminated states (`notes/model-design.md`, Section 2.10). A coarse model therefore
+needs no eliminated kernel for each rate.
 
-**Where per-rate summaries need care:** non-exponential discounting (a mixture of exponentials
-needs one rate per component, hyperbolic discounting a continuum of rates); fixed time horizons
-(the clock must then be in the state, and moving it needs the law of τ); decisions that depend on
-elapsed time (put the age into the pre-event state y; then per-rate kernels suffice again).
+**Where weights per move need care:** non-exponential discounting (a mixture of exponentials needs
+one weight function per component, hyperbolic discounting a continuum of rates); fixed time horizons
+(the clock must then be in the state); decisions that depend on elapsed time (put the age into the
+pre-event state y; then weights per move suffice again).
 
-**In the finite layer** holding times enter only through the discount weights and the occupation
-kernels, and decisions may depend on elapsed time only through a discretised age in the pre-event
-state.
+**In the finite layer** holding times enter only through the laws of the waiting times of the moves,
+and decisions may depend on elapsed time only through a discretised age in the pre-event state.
+There is no occupation kernel in the finite layer; for a rate ω ≠ 0 the discounted length of a wait
+follows from its law (`WaitLaw.length`, which no definition reads yet; how the sum of equation (4)
+of Section 3.3 reads the durations of the steps is not decided; `notes/model-design.md`, Sections
+2.7 and 11.2).
 
 **Finite time.** No model is cyclic or runs for infinite time (requirement R11 of the design
 document). The rank bounds the depth, so every recursion on the rank is a backward induction and
@@ -1251,26 +1474,44 @@ which stationary examples can be checked exactly (on a finite state set a non-ne
 of V = c + KV with c > 0 is the only solution; to be proved), and (c) to admit cyclic models in
 the core. Working default: (a), with (b) as an option.
 
-Truncated models stop at terminal states that carry continuation values, one per metric and
-discount rate: continuation capabilities for GAC, continuation counts per human, and continuation
-values of the LP sum and of assistance-game rewards. In the EMPO paper a terminal state
-contributes its full term: the continuation value of GAC at a terminal state s is 1[s ∈ g], those
-of the LP sum are derived from it (Section 5.6), and the count at a terminal state is 1, for the
-empty goal. Responsibility has no such continuation value. Replacing a cut-off continuation by a
-chance or ambiguity node over outcomes changes the degrees: in an example computed by hand in
-Stage 0, variant 3 of Heitzig and Hiller at a safe outcome is 0 in the full tree, 1 with an
-ambiguity node and 1/2 with a fair chance node. Responsibility is therefore computed on the fine
-unfolded tree, and a model is not cut below a decision of the assessed group (Section 5.7)
-(default; question C24). Truncation is a special case of elimination: the continuation values are
-the constant c̃ of the eliminated future (Section 5.4).
+Truncated models stop at terminal states. The values that a metric needs there are inputs of its
+formula at the blind spots of the model, not data of the model (ruling 16): one per metric and
+discount rate, such as continuation capabilities for GAC, continuation counts per human, and
+continuation values of the LP sum and of assistance-game rewards. They are computed from a fuller
+model of the same modeller, and are then the metric's own quantities at the boundary states (ruling
+31), or estimated by the modeller, possibly as a bracket; they are held next to the metric. In the
+EMPO paper a terminal state contributes its full term: the continuation value of GAC at a terminal
+state s is 1[s ∈ g], those of the LP sum are derived from it (Section 5.6), and the count at a
+terminal state is 1, for the empty goal. Responsibility has no such continuation value. Replacing a
+cut-off continuation by a chance or ambiguity node over outcomes changes the degrees: in an example
+computed by hand in Stage 0, variant 3 of Heitzig and Hiller at a safe outcome is 0 in the full
+tree, 1 with an ambiguity node and 1/2 with a fair chance node. Responsibility is therefore computed
+on the fine unfolded tree, and a model is not cut below a decision of the assessed group (Section
+5.7) (default; question C24). Truncation is a special case of elimination: the inputs at the
+terminal states play the part of the constant c̃ of the eliminated future (Section 5.4). That a
+metric can be computed from a truncated model and such inputs is an axiom, the truncation axiom
+(ruling 29); for the paper's candidate it is expected to hold exactly when ρ = 1, apart from ρ = 0
+and γ_r = 0, which is to be proved (ruling 31).
 
 **Terminal hazards** (decision 11). Models end by a termination event at a constant rate λ_∂. It
-needs only per-rate kernels, and for metrics that vanish at the end it acts as extra discounting.
+needs only weights per move, and for metrics that vanish at the end it acts as extra discounting.
 Amendment (approved at Checkpoint 0, 3 December 2026; register CO-13): the termination event is not
 a waypoint, and the count at the terminal state is 1. A count does not vanish at the end, because
 the empty goal gives 1. Under this reading, and only under it, the hazard still acts on a count
 as extra discounting: the count with hazard is the count at the rate ω_h + λ_∂ (to be proved;
-question C25).
+question C25). Restated for weights (decision 11; ruling 1; `notes/model-design.md`, Section 2.9): a
+hazard that ends the world at the rate λ_∂ acts on the kernels between waypoints, on capabilities
+and on counts as a change of the weight function from (ω, χ) to (ω + λ_∂, χθ), where χ is the
+metric's factor function and θ(d) = e^(−λ_∂ d) is the probability that the hazard does not strike
+within the time d; it does not act so on the discounted length of a step. Piece by piece this is
+proved in the trial library (`hazard_piece`, `Trial/Models/Discount.lean`); law by law and move by
+move it is checked numerically, not proved. Its hypotheses: the model with the hazard is a game form
+on the same states and pre-event states exactly if the survival probability of every move is a
+product of a factor of the draw and a factor of the landing (sufficient: `DrawOnly`, or a survival
+that does not depend on the source state); the new terminal state lies in no target and in no cell
+and has Ψ = 0; every capability is 0 there; and the weights at (λ_∂, θ) lie in [0, 1]. Where the
+landing law carries the survival, the hazard move has the waypoint flag of its draw, so "not a
+waypoint" cannot then be asked.
 
 A hazard bounds the number of events only in probability, so the rank comes from cutting the model
 after n events. For bounded metrics whose continuation values lie in their range, this changes a
@@ -1290,11 +1531,12 @@ a solution V is known, then V − V_N = K^(N+1) V. Both statements are derivatio
 and are still to be proved (task 1.10). The cyclic examples named under "Finite time" are stated
 with such a cut and these bounds.
 
-**Diffusions** (late, optional). For a diffusion with generator 𝓛, event intensities λ_e and exit
-domain D, both per-rate kernels are Feynman–Kac resolvents of the diffusion killed at rate
-ω + λ, with λ = Σ_e λ_e. The function u(z) = E_z[ e^(−ωτ) g(e_τ, Y_τ) ] solves
-(𝓛 − ω − λ) u + Σ_e λ_e g(e, ·) = 0 in D, with u = g(∂, ·) on the boundary ∂D; integrals against O^ω
-solve the same equation with a source term and zero boundary values.
+**Diffusions** (Stage 7; admitted as assumed kernels, and only their construction waits for the
+libraries; ruling 34 (3), task 7.6). For a diffusion with generator 𝓛, event intensities λ_e and
+exit domain D, both per-rate kernels are Feynman–Kac resolvents of the diffusion killed at rate ω +
+λ, with λ = Σ_e λ_e. The function u(z) = E_z[ e^(−ωτ) g(e_τ, Y_τ) ] solves (𝓛 − ω − λ) u + Σ_e λ_e
+g(e, ·) = 0 in D, with u = g(∂, ·) on the boundary ∂D; integrals against O^ω solve the same equation
+with a source term and zero boundary values.
 
 ### 5.4 The linear core
 
@@ -1303,23 +1545,23 @@ expected discounted sums all solve a linear system over events,
 
 V = c + K V,
 
-one system per discount rate. Here c(x) is the expected immediate contribution of the move from
-x, and K(x, x′) is the weight with which the value at the landing state x′ enters. An immediate
-contribution may depend on the whole move: the event type, the action (including the ambiguity
-agent's selection) and the landing state. Since every move of non-zero weight lowers the rank
-from its source state to its landing state, K is nilpotent, so V = Σ_{n<N} K^n c is the unique
-solution, computed by backward induction. Continuation values at terminal states enter through c.
-Values may be vectors (several metrics at once), so the solution operator is stated for values in
+one system per discount rate of a metric. Here c(x) is the expected immediate contribution of the
+move from x, and K(x, x′) is the weight with which the value at the landing state x′ enters. An
+immediate contribution may depend on the whole move: the event type, the action (including the
+ambiguity agent's selection) and the landing state. Since every move of non-zero weight lowers the
+rank from its source state to its landing state, K is nilpotent, so V = Σ_{n<N} K^n c is the unique
+solution, computed by backward induction. The inputs at terminal states (Section 5.3) enter through
+c. Values may be vectors (several metrics at once), so the solution operator is stated for values in
 a module over the scalar field (decision L5). In this section K is the kernel; where the scalar
-field needs a letter it is written 𝕂 (default; question D13). The solution, its uniqueness and
-the elimination formulas need no subtraction. They are stated for a semiring of scalars, with
-values in a module over it, where that costs nothing; the agreement of the staged recursion below
-with the linear system needs commutative scalars; order assumptions enter only in the laws and in
-the monotonicity lemmas; the generic ordered field stays the standing setting (default, to be
-confirmed; register DR-11). Of these lemmas, monotonicity in the constant c is proved in the
-compiled sketch (`linSolve_mono`); monotonicity in the kernel K and non-negativity of the solution
-(non-negative c and K give non-negative V) are Open (Stage 1; L5). For the cyclic examples of
-the sources, in which K is not nilpotent, see the open point under "Finite time" in Section 5.3.
+field needs a letter it is written 𝕂 (default; question D13). The solution, its uniqueness and the
+elimination formulas need no subtraction. They are stated for a semiring of scalars, with values in
+a module over it, where that costs nothing; the agreement of the staged recursion below with the
+linear system needs commutative scalars; order assumptions enter only in the laws and in the
+monotonicity lemmas; the generic ordered field stays the standing setting (default, to be confirmed;
+register DR-11). Of these lemmas, monotonicity in the constant c is proved in the compiled sketch
+(`linSolve_mono`); monotonicity in the kernel K and non-negativity of the solution (non-negative c
+and K give non-negative V) are Open (Stage 1; L5). For the cyclic examples of the sources, in which
+K is not nilpotent, see the open point under "Finite time" in Section 5.3.
 
 **The recursion on the rank.** The linear system is one instance of a recursion over the three
 stages of a move (Section 5.1): the draw of the event type and the pre-event state (e, y) from a
@@ -1335,14 +1577,15 @@ states in the support of the landing kernel), then by the rank law F(v)(x) depen
 states of lower rank than x. The equation v = F(v) then has exactly one solution, which is
 computed by backward induction on the rank. The instances are:
 
-- the *linear* instance. Each stage takes an expectation: under the discounted pre-event kernel
-  R^ω, under the owner's policy, and under the landing kernel. Every move adds its immediate
+- the *linear* instance. Each stage takes an expectation: under the undiscounted pre-event kernel
+  R⁰, under the owner's policy, and under the landing kernel. Every move adds its immediate
   contribution and passes on the value of its landing state with a continuation weight; weight 0
-  ends the recursion there, as a hit of the goal does for GAC. The contribution and the weight
-  may depend on the whole move. Collapsing the three stages gives c and K of the linear system,
-  and for commutative scalars the two values agree. The instance reads its arguments only where
-  the model has non-zero weight if the profile is legal, that is puts weight only on actions of
-  the menu at every label (L11);
+  ends the recursion there, as a hit of the goal does for GAC. The contribution and the weight may
+  depend on the whole move. A metric's weight w(m) of a move multiplies both, so that the value with
+  discounting is the value without it for the scaled contribution and weight (`linValue w`;
+  `notes/model-design.md`, Section 2.6). Collapsing the three stages gives c and K of the linear
+  system, and for commutative scalars the two values agree. The instance reads its arguments only
+  where the model has non-zero weight if the policy puts weight only on actions of the menu (L11);
 - a *minimum* or a *maximum over a mover's actions*. At the moves of chosen movers the second
   rule takes the minimum or the maximum over the menu, in place of the expectation under a
   policy. For the ambiguity agent this is the minimum or the maximum over resolutions that may
@@ -1371,9 +1614,10 @@ subtraction is needed: K̃ is the kernel of the first arrival at a retained stat
 constant collected before that arrival. In matrix language this is a Schur complement.
 Elimination is transitive (eliminating in two steps gives the same result as eliminating at
 once). For linear metrics under fixed policies a local refinement therefore leaves the rest of a
-coarse model unchanged. For minimum and maximum metrics and for policy-optimised summaries only
-the stored data of the rest are unchanged: values change at all ancestors, and summaries upstream
-stay sound but are no longer optimal (default; question C21). Truncation is the special case that
+coarse model unchanged. For minimum and maximum metrics and for policy-optimised summaries only the
+data of the rest are unchanged: values change at all ancestors, and the numbers that a metric
+computed upstream from them, its inputs at blind spots (ruling 16), stay sound but are no longer
+optimal (default; question C21). Truncation is the special case that
 eliminates everything beyond a cut.
 
 **Instances.** The instances differ only in c and K; the metrics named are the sources' forms,
@@ -1439,37 +1683,42 @@ one event is bounded on both sides under its Assumptions A and B (its Propositio
 lumping can *overstate* power (its Remark 19; that example is cyclic, so task 1.6 builds an
 acyclic one). "Lumpable" without a qualifier is not used.
 
-Without a fine model, the annotations of a coarse model must be estimated or corrected. The
-trajectory-power note proposes an uninformed correction, F(w) = (w^ζ − 1)/(ζ ln w) for w > 1 and
-F(w) = 1 for w ≤ 1. The formula assumes that the unknown share of resolvable scales is uniformly
-distributed. F needs the logarithm and is therefore defined over ℝ only.
+Without a fine model, the inputs at the blind spots of a coarse model must be estimated or corrected
+(ruling 16). The trajectory-power note proposes an uninformed correction, F(w) = (w^ζ − 1)/(ζ ln w)
+for w > 1 and F(w) = 1 for w ≤ 1. The formula assumes that the unknown share of resolvable scales is
+uniformly distributed. F needs the logarithm and is therefore defined over ℝ only.
 
-**What a coarse step must record.** Each metric family has its own sufficient statistics for a
-coarse step, its *annotations*. Linear metrics need a constant and a kernel per metric and per
-discount rate. Minimum and maximum metrics (robust values; for responsibility, the likelihood of
-the undesired outcome set) need either the finer model itself or a set-valued annotation:
-finitely generated sets of pairs of a row of K̃ and a constant c̃, per metric and per rate.
-Guarantee and ceiling brackets, that is the minimum and the maximum over the choices that a model
-leaves unresolved, are computed from these as functions of the continuation values. They are not
-stored: a stored pair of numbers is valid for one vector of continuation values only and cannot
-be used again for another goal or metric (default; question C21). For responsibility the brackets
-bound the likelihood of the undesired outcome set per option profile, not the degrees of
-responsibility, which ranges of likelihoods do not determine; bounds on degrees are an open task
-per measure (Section 5.7) (default; question C24). LP with ρ = 1 is linear, while ρ ≠ 1 would need
-joint laws of step duration and of what accumulates within a step. The finite layer stores
-per-rate data only, and over the generic field only natural ρ can be defined; general ρ is
-therefore defined there at most for natural ρ in the synchronous case with deterministic holding
-times, or is left to the measurable layer (default, to be confirmed; register EM-9). ρ ≠ 1 is
-expected to be rare and ρ = 1 is the default (the user's statement, 3 December 2026). For natural
-ρ ≥ 2 with random holding times the finite layer needs the discount weights at the rates jω_r,
-j = 1, …, ρ, listed by the model; with deterministic holding times they are powers of d^(ω_r)
-(L4 in `DECISIONS.md`; named property `DeterministicHolding`).
+**What a metric needs at a coarse step.** Each metric family has its own sufficient statistics for a
+coarse step. They are inputs of the metric's formula at that blind spot of the model, not data of
+the model: computed from a finer model of the same modeller, or estimated by it, possibly as a
+bracket, and held next to the metric (ruling 16). Which numbers a candidate metric takes there, and
+how it uses them, is part of the candidate and is to emerge from axioms; the forms below are
+candidates (ruling 30; `notes/model-design.md`, Section 7.2). Linear metrics need a constant and a
+kernel per metric and per discount rate. Minimum and maximum metrics (robust values; for
+responsibility, the likelihood of the undesired outcome set) need either the finer model itself or a
+set-valued input: finitely generated sets of pairs of a row of K̃ and a constant c̃, per metric and
+per rate. Guarantee and ceiling brackets, that is the minimum and the maximum over the choices that
+a model leaves unresolved, are computed from these as functions of the continuation values. They are
+not kept: a pair of numbers is valid for one vector of continuation values only and cannot be used
+again for another goal or metric (default; question C21). For responsibility the brackets bound the
+likelihood of the undesired outcome set per option profile, not the degrees of responsibility, which
+ranges of likelihoods do not determine; bounds on degrees are an open task per measure (Section 5.7)
+(default; question C24). LP with ρ = 1 is linear, while ρ ≠ 1 would need joint laws of step duration
+and of what accumulates within a step. Over the generic field only natural ρ can be defined; general
+ρ is therefore defined in the finite layer at most for natural ρ in the synchronous case with
+deterministic holding times, or is left to the measurable layer (default, to be confirmed; register
+EM-9). ρ ≠ 1 is expected to be rare and ρ = 1 is the default (the user's statement, 3 December
+2026). For natural ρ ≥ 2 the moment recursion needs the weights at the rates jω_r, j = 1, …, ρ; the
+model lists none of them, and a metric computes them from the laws of the waiting times (rulings 1
+and 7). Whether ρ = 1 is accepted for the candidates that are to satisfy the truncation axiom
+(rulings 29 and 31), with ρ ≠ 1 kept as a candidate known to fail it, is open (question 1 of
+`notes/model-design.md`, Section 11.3).
 
 Transition probabilities alone are *not* enough: two models whose macro processes on the retained
 states have the same attainable joint laws of return time and return state can have different
 constants c̃ and kernels K̃ (Proposition 21 of the trajectory-power note; the counterexample
 "options do not determine counts" of Stage 2). Exactness is therefore a statement per metric,
-made through that metric's annotations and not through the coarse dynamics alone (Section 5.9).
+made through that metric's inputs and not through the coarse dynamics alone (Section 5.9).
 Abstractions that preserve the values of reward processes, such as bisimulation (Givan et al.
 2003), therefore do not preserve power. In games, abstraction also changes what agents can
 distinguish, and refining an abstraction can even make the resulting strategy worse (Waugh et
@@ -1479,8 +1728,8 @@ al. 2009).
 In the first, the minimum or maximum is taken state by state at the action stage of the recursion
 on the rank: over the ambiguity agent's selections (robust values, and the brackets above), or
 over the actions of an optimising mover. For these metrics elimination holds at the level of
-monotone operators, and a coarse model keeps the finer model or the set-valued annotations
-described above. A state-wise optimum is the value of an optimiser who observes the state.
+monotone operators, and the metric keeps the finer model or the set-valued inputs described above. A
+state-wise optimum is the value of an optimiser who observes the state.
 Theorems on such optima therefore assume that the optimising mover's information map determines
 the state, as the sources do; without this hypothesis the state-wise value is only a bound,
 because optima under imperfect information range over whole policies (default; question D11). In
@@ -1527,12 +1776,20 @@ every history from s₀ lies in the set, yet the capability at s₀ is γ_h², n
 actions taken, so that a meaning can also refer to actions (prevention goals, below).
 In the core design (L6) a meaning (`Meaning`) is a reach goal, given by a set of states, or a
 waypoint-sequence goal, given by a list of cells that the successive waypoints must lie in (a plain
-waypoint sequence is the case of one-point cells); the goal data (`GoalSpec`) are the meaning map
-and a weight per label, a general function into the scalar field. Each kind has its capability,
-under an aiming map for the waypoint sequences, and the game form does not mention goals. Meanings
-given by sets of history prefixes are not yet in the design (Open (Stage 2, trial of task 2.2)).
-The same convention applies to utility functions in assistance games: a type of labels with a
-meaning map into functions.
+waypoint sequence is the case of one-point cells). With the batch the goal data of today
+(`GoalSpec`: the meaning map and a weight per label) are replaced (rulings 3, 8, 19 and 21;
+`notes/model-design.md`, Section 5). A *goal family* (`GoalFamily`) holds what is common to all
+kinds of goals: for each human a collection of goals, what each goal means, and the aims of each
+goal; its type is common to the strand libraries (ruling 8). A *goal set* (`GoalSet`) is a goal
+family of a lumpy kind, state-set or trajectory goals, which has in addition a volume for each goal,
+a measure that is not a probability (ruling 3). The aims of a state-set goal are the goal itself;
+those of a sequence goal are its cells, in order (Section 4.3, "Aiming map"). Each kind has its
+capability, under the believed behaviour for each aim, and the game form does not mention goals.
+Meanings given by sets of history prefixes are not yet in the design (Open (Stage 2, trial of task
+2.2)). The same convention applies to utility functions in assistance games: a type of labels with a
+meaning map into functions. They are a goal family without a volume; the prior over them is a
+probability and belongs to `CIRL`, and a human's own discounting in an assistance game is part of
+the utility goal itself, neither a parameter of a metric nor part of the world model (ruling 21).
 
 **Goal types used now.**
 
@@ -1563,12 +1820,16 @@ meaning map into functions.
   document matches no source, and no source has a symbol q_h. In general the count is defined by the
   note's count kernel K, without goal labels, as the solution of V = 1 + K V; that V is the sum of
   the ζ-th powers of the capabilities of all trajectory goals from the state is then a theorem,
-  stated for the canonical label type of all finite sequences of states (default; question B5). The
-  kernel has the product form K(x, s′) = w(s′)^(1−ζ) q^ω(s′ | x)^ζ, with the weight w and the
-  function q^ω defined below, on a finite state set whose states are the finest targets, and for
+  stated for the canonical label type of all finite sequences of states (default; question B5). With
+  the batch the theorem reads: the count by its kernel is the integral, over the trajectory goal set
+  at the finest resolution, of the contributions μ(g)^(1−ζ)·C(g)^ζ of its goals g with their volumes
+  μ(g); it holds under Assumption T, with boundary values 0 and with K = 0 at the states of
+  Ψ-measure 0 (checked on finite models, not proved; task 3.2; `notes/model-design.md`, Section
+  5.4). The kernel has the product form K(x, s′) = w(s′)^(1−ζ) q^ω(s′ | x)^ζ, with the weight w and
+  the function q^ω defined below, on a finite state set whose states are the finest targets, and for
   cells under the note's Assumption C (unresolvability). The recursion is not in the EMPO paper.
-  Section 5.6 says how the count relates to the paper's I_h and which human model the recursion
-  presupposes.
+  Section 5.6 says how the count relates to the paper's I_h and which believed behaviour the
+  recursion presupposes.
 - *Prevention goals* (in the steerability note: *trajectory prevention goals*): finite sequences
   (c¹, …, cᵏ) of action cells of a robot, the empty sequence included. Such a goal is attained if
   the robot's action at step j, counted from the next state, lies outside cʲ for every j ≤ k. It
@@ -1597,12 +1858,13 @@ meaning map into functions.
 in assistance games, the actual utility label u_h(x)) as a component of h's mental state. Goal
 changes, such as persuasion, are then part of the landing kernels, and the information maps
 decide who can see the component (b_h may read it; the information maps of others need not). Models
-without the component, such as the EMPO paper's, model behaviour by the goal average
-E_{g_h} π_h(b_h(x), g_h) instead. Amendment (approved at Checkpoint 0, 3 December 2026;
-register GO-3): this average is taken with the *goal-averaging measure* defined at the end of this
-section, which is explicit model data and a choice of this framework (question C1). Because labels
-are fixed before X, a state component holding a label is not circular. How an actual goal that is a
-trajectory goal is stored in the state is left open (question B5; register GO-4).
+without the component, such as the EMPO paper's, describe behaviour by the two believed behaviours
+π_H(g_h) and π⁰_H of the modeller's record, given directly (rulings 4 and 22). There is no goal
+average and no goal-averaging measure (ruling 3); the amendment GO-3 of Checkpoint 0, by which the
+goal average E_{g_h} π_h(b_h(x), g_h) was taken with a goal-averaging measure that is explicit model
+data, is overtaken (question C1). Because labels are fixed before X, a state component holding a
+label is not circular. How an actual goal that is a trajectory goal is stored in the state is left
+open (question B5; register GO-4).
 
 **Goals about goals.** A meaning may constrain any state component, including the actual goals of
 others or of h itself. Goals about goals therefore need nothing new. Example: the goal "reach a
@@ -1630,40 +1892,47 @@ invariance under refinements the human cannot resolve:
 - k(A | x) = (Ψ(A)/p₀)^(1−ζ) · q^ω(A | x)^ζ.
 
 Roughly, q^ω(A | x) is the discounted probability that the next event lands in A when the human uses
-the policy σ aimed at A (the note's *aiming map*); see the note for the exact definitions. The human
-acts on the information at the pre-event state, written φ_τ x: the state that the note's flow φ
-reaches from x after the holding time τ (the pre-event state y of Section 5.1). Without a flow it is
-x itself, and the formula is the note's equation (3). Without the weight, splitting a target into n
+the policy σ aimed at A (the note's *aiming map*; in the framework the believed behaviour for the
+aim A, Section 4.3); see the note for the exact definitions. The human acts on the information at
+the pre-event state, written φ_τ x: the state that the note's flow φ reaches from x after the
+holding time τ (the pre-event state y of Section 5.1). Without a flow it is x itself, and the
+formula is the note's equation (3). Without the weight, splitting a target into n
 parts changes its contribution by a factor between n^(1−ζ) and n. Counts must be measures relative
 to Ψ, because coordinate densities are not invariant (a count of the form g_Ψ g^ζ dy acquires a
 factor |J|^ζ under a change of coordinates with Jacobian J).
 
-Ψ and p₀ are normative inputs, like ζ. They must be fixed independently of the system whose
-behaviour they constrain. In the note p₀ is also a law on every landing distribution (Assumption A
-of the note): the probability of landing in a target set A is at most the weight w(A) = Ψ(A)/p₀ of
-the set. The framework states this law as a named predicate (a law in the sense of L7), which the
-results that rest on it take as a hypothesis. Finite models store only the weight, as a function w
-from the states into the scalar field; Ψ and p₀ themselves belong to the measurable layer. The core
-design has a weight per goal label (L6) but neither w on the states nor this predicate (Open (Stage
-2, trial of trajectory power, task 2.1)). Result (task 2.1 (a), 3 December 2026): the trial stores
-the weight per human (`PowerData.stateWeight`; the note calls p₀ a feature of the human) and states
-the law at the waypoint moves of the game form (`EventGameForm.LandingBound`), which is stronger
-than the note's form where an event has several sub-moves (question E12).
+Ψ and p₀ set the yardstick of power (rulings 12 and 25). Ψ is a finite measure on the states and a
+datum of each world model; it need not sum to one, and the counting measure is an example. Every
+model has its own Ψ, a vector of weights in a discrete model, the analyst's models and every robot's
+alike; no type asks two of them to agree, and that one is the image of the other is a named
+consistency property (`MergedAlong`). p₀ is no datum of the world model: it is a parameter of a
+trajectory goal set and is stored with the goal set, and the weight w = Ψ/p₀ is formed where a goal
+set is given (`notes/model-design.md`, Section 4.1). ζ is a parameter of a metric. The trajectory
+note warns that the yardstick must not be chosen to suit the system that is constrained; no type
+states this. In the note p₀ is also a law on every landing distribution (Assumption A of the note):
+the probability of landing in a target set A is at most the weight w(A) = Ψ(A)/p₀ of the set. The
+framework states this law as a named predicate (a law in the sense of L7), which the results that
+rest on it take as a hypothesis; at the finest resolution it implies that every sequence goal has a
+capability of at most its volume, under Assumption T (checked, not proved; `notes/model-design.md`,
+Section 5.6). Result (task 2.1 (a), 3 December 2026): the trial stored the weight per human
+(`PowerData.stateWeight`; the note calls p₀ a feature of the human) and states the law at the
+waypoint moves of the game form (`EventGameForm.LandingBound`), which is stronger than the note's
+form where an event has several sub-moves (question E12). `PowerData.stateWeight` went with the
+batch (its step 8): the weight is Ψ/p₀.
 
 Ψ measures a coarse goal's volume in the space of fine-grained goals; it is *not* a prior or a
-belief about anyone's actual goal. Wherever EMPO aggregates or averages over possible goals (in the
-sum over goals in individual power, and in the paper's averages E_g), it uses the measure on goal
-labels induced by Ψ, which is uniform in the flat case (see the proposed amendment GO-3). Goal
-weights are a general function from the goal labels into the scalar field from the start, not only
-the uniform one. Amendment (approved at Checkpoint 0, 3 December 2026; register GO-3): two objects
-are kept apart. The *goal weight* is the weight of a goal in the sum over goals of individual power
-and in counts. In the flat case it is 1 for every label, as in the paper, whose sum is unweighted (a
-uniform probability weight would shift I_h by −log₂ of the number of goals and break I_h ≥ 0); for a
-target set A it is the note's (Ψ(A)/p₀)^(1−ζ), which is not additive. The *goal-averaging measure*
-is the probability measure, one per state, with which the goal-conditioned policies of the other
-humans are averaged. It is explicit model data, uniform in the flat case, and a choice of this
-framework: the paper says only "averaged" and has no operator E_g, and the note gives no such
-measure (question C1). Ψ must also give weights to goals about goals.
+belief about anyone's actual goal. There is no goal averaging (ruling 3). A metric integrates over
+the goals of a human with their volumes: the contribution of a goal g with the volume μ(g) > 0 and
+the capability C(g) is μ(g)·(C(g)/μ(g))^ζ = μ(g)^(1−ζ)·C(g)^ζ (`notes/model-design.md`, Section
+5.4). In the flat case every volume is 1, as in the paper, whose sum is unweighted (a uniform
+probability weight would shift I_h by −log₂ of the number of goals and break I_h ≥ 0); in the first
+domain every goal has the volume 1 (ruling 12). For a trajectory goal the volume is the product of
+Ψ(cell)/p₀ over its cells, so that the note's weight (Ψ(A)/p₀)^(1−ζ) of a target set A is the factor
+μ^(1−ζ) of a contribution. Of the amendment GO-3 of Checkpoint 0 the *goal weight* is thus replaced
+by the volume, and the *goal-averaging measure* is withdrawn, since the believed behaviours are
+given directly (rulings 3, 4 and 22; question C1). That volumes add up when goals are merged is a
+named consistency of two goal sets, not a law (ruling 15; `notes/model-design.md`, Section 5.5). Ψ
+must also give weights to goals about goals.
 
 Open (question B4; register DR-7), reformulated at Checkpoint 1 (the user, 3 December 2026):
 every single-level model contains all of its level's players (decision 14), so the question is
@@ -1673,8 +1942,8 @@ may take its place. Which events enter is to be derived from axioms on the count
 candidate axiom is recursive computability, which the user expects to force that every event
 along a trajectory enters. Both possibilities (every event; a subset derived from the model) stay
 open until then.
-In a model with all players the plan must also say on which state components Ψ and p₀ (in finite
-models: w) are defined.
+In a model with all players the plan must also say on which state components Ψ and the cells of
+the goal sets are defined.
 
 ### 5.6 EMPO inside the framework
 
@@ -1683,55 +1952,75 @@ sources' forms: they say what the framework must be able to carry, and each is a
 Phase A of Stage 3 has selected a form for its level.
 
 - **The paper's setting is a special case.** In the *synchronous* special case each round is one
-  event: its first move has holding time Δt and the others have holding time 0; the robot and then
-  each human move with hidden information, chance lands, and wp = 1 only for the landing, the last
-  move of the round (terms as in Section 4.2; default; question D12). The resulting chain of
-  waypoints is the paper's stochastic game form, which is finite and acyclic and has terminal
-  states. GAC, IP and PP coincide with the paper's, and LP coincides exactly when time is aggregated
-  per event. Under the time integral of decision 2 the occupation form equals κ times the per-event
-  form, where κ = (1 − γ_r)/ω_r is the discounted occupation mass of one round and
-  γ_r = e^(−ω_r Δt). In logarithmic units this is the additive constant −ρ log₂ κ; the theorem has
-  the multiplicative form because a generic field has no logarithm. Both statements need the
-  continuation values at terminal states. In the paper a terminal state contributes its full term,
-  so the continuation value of GAC at a terminal state s is 1[s ∈ g], and those of the LP sum are
-  derived from it (under the time integral: κ · 2^(−η P(s))). Proving this is the "embedding
-  theorem" of Stage 3.
+  event: the move that ends the round has the duration 1 and the moves before it take no time (laws
+  `fixed 1` and `none`; the paper's factor per step, γ = e^(−ω), is the factor of the duration 1);
+  the robot and then each human move with hidden information, chance lands, and wp = 1 only for the
+  landing, the last move of the round (terms as in Section 4.2; default; `notes/model-design.md`,
+  Sections 2.11 and 11.1, item 1; question D12). The resulting chain of waypoints is the paper's
+  stochastic game form, which is finite and acyclic and has terminal states. GAC, IP and PP coincide
+  with the paper's, and LP coincides exactly when time is aggregated per event. Under the time
+  integral of decision 2 the occupation form equals κ times the per-event form, where κ = (1 −
+  γ_r)/ω_r is the discounted length of one round, which the metric computes from the law of the
+  round, and γ_r = e^(−ω_r) for a round of the duration 1. In logarithmic units this is the additive
+  constant −ρ log₂ κ; the theorem has the multiplicative form because a generic field has no
+  logarithm. Both statements need the inputs at terminal states (Section 5.3). In the paper a
+  terminal state contributes its full term, so the continuation value of GAC at a terminal state s
+  is 1[s ∈ g], and those of the LP sum are derived from it (under the time integral: κ · 2^(−η
+  P(s))). Proving this is the "embedding theorem" of Stage 3.
 
-  The embedding theorem is stated under the hypothesis that the paper's joint human policy is a
-  product of per-human policies, π_ℋ(s, g) = ∏_h π_h(s, g_h), because independent hidden moves give
-  product distributions only. A correlated π_ℋ, or one in which a human's action depends on the
-  other humans' goals, is outside the theorem, or needs a chance sub-move that draws a
-  recommendation for each human, hidden from the others (default; question C1).
-- **Human model.** π_h(b_h(x), g_h), as in Section 5.5 and decision 6. The count recursion of
-  Section 5.5 presupposes a human who aims at the next target only. It is therefore stated under the
-  *stepwise hypothesis*: for trajectory goals the policy depends on the goal only through its next
-  target, and the continuation from within a target region does not depend on where in the region
-  the landing lies (this holds when targets are single states). For a policy that depends on the
-  whole sequence, the count kernel is not defined in general. The note's aiming map
-  σ_h(target | event type, b_h(y)), a policy of the human for each target and each label, is an
-  argument of the count. Where a model's goal labels include the one-step targets, the aiming map
-  induced by π_h(b, g) is the canonical choice, and that the count is the sum over all
-  waypoint-sequence goals of the ζ-th powers of their capabilities is a theorem under the stepwise
-  hypothesis (task 3.2). The aiming map is thus an argument that can be instantiated from π_h,
-  neither a new primitive of the model nor only a derived object (default; question B5).
+  The embedding theorem (task 3.1) is a statement about models of the first domain, which are given
+  directly with π_H(g_h) and π⁰_H. The paper's setting is the special case `PaperSetting` of the
+  modeller's record: the believed behaviour is uncorrelated at the draws, and for every relevant
+  human h the players other than h do not react to the aim of h; the second part alone is not enough
+  (rulings 4, 12 and 22; `notes/model-design.md`, Sections 6.3 and 8.6). The earlier hypothesis that
+  the paper's joint human policy is a product of per-human policies, with a chance sub-move that
+  draws a recommendation for each human where it is correlated, is overtaken: π_ℋ(s, g) is no datum
+  (ruling 22 (ii)), and a believed joint policy may be correlated without a chance move (ruling 12;
+  question C1). The paper's candidate is defined on the models with a constant population: the
+  humans whose power counts, an argument of the metrics (ruling 12), are the same at every state.
+  Who is counted where the population changes is part of each candidate; the user named three
+  candidates, (A) all humans, alive or not, (B) those alive where the sum is taken, (C) those alive
+  at the state at which the robot evaluates, to be told apart by axioms (ruling 28).
+- **Human model.** The modeller's record of the other players holds the two believed joint
+  behaviours π_H(g_h) and π⁰_H, given directly; no law relates them (rulings 4, 22 and 26; Section
+  4.3, "Goal-conditioned policy"). Individual policies π_h(b_h(x), g_h) are the special case of a
+  product. The count recursion of Section 5.5 rests on Assumption T (*one target at a time*): for a
+  goal (A₁, …, Aₙ) the believed behaviour is one joint behaviour for each target, and while A₁ is
+  the next target of h it does not depend on the later targets (ruling 19). The capability of a
+  sequence goal is derived leg by leg: a *leg* is the state policy in force while a cell is the next
+  target, with that cell (`Leg`). Legs are needed: at a coarser resolution no single policy that
+  reads the state gives the capability that the legs give (`notes/model-design.md`, Section 5.3).
+  The note's aiming map σ_h(target | event type, b_h(y)) is the believed behaviour for each aim, a
+  field of the record and no argument of the count (ruling 19). This replaces the *stepwise
+  hypothesis* of earlier versions and the reading of the aiming map as an argument instantiated from
+  π_h (question B5). That the count is the integral of the contributions of the goals of the
+  trajectory goal set is the agreement theorem (task 3.2), under Assumption T.
 - **GAC** is a linear metric per goal (Section 5.4). **IP** has two definitions, which are kept
   apart. The paper's I_h is defined for any goal set and is computed pointwise from the GAC values,
   as a non-linear aggregate (the logarithm of a sum of ζ-th powers). The weighted **trajectory
-  count** V_h of Section 5.5 is a linear metric, defined by its count kernel with the weights of
+  count** V_h of Section 5.5 is a linear metric, defined by its count kernel with the volumes of
   Section 5.5; it is not in the paper. The two agree, as 2^(I_h) = V_h, for the goal set of all
-  trajectories on a tree, with stepwise policies and weight 1 (a sufficient condition; the agreement
-  theorem of task 3.2). The weighted count replaces paper axiom (I1), and that task says which
-  of the paper's axioms it satisfies. The paper's covering condition (G1) on goal sets is a
+  trajectories on a tree, under Assumption T and with volume 1 (a sufficient condition; the
+  agreement theorem of task 3.2). The weighted count replaces paper axiom (I1), and that task says
+  which of the paper's axioms it satisfies. The paper's covering condition (G1) on goal sets is a
   predicate that results assume where they need I_h ≥ 0 or Σ_g C^ζ > 0, not part of the goal
-  structure (Section 3.3). **PP** is computed pointwise from the IP values. **LP with
-  ρ = 1** is the expected discounted sum of 2^(−η P); in continuous time it aggregates over time as
-  ∫ e^(−ω_r t) 2^(−η P(x_t)) dt (decision 2), with the paper's axioms for aggregation over time
-  restated for continuous time.
+  structure (Section 3.3). **PP** is computed pointwise from the IP values. **LP with ρ = 1** is the
+  expected discounted sum of 2^(−η P); in continuous time it aggregates over time as ∫ e^(−ω_r t)
+  2^(−η P(x_t)) dt (decision 2), with the paper's axioms for aggregation over time restated for
+  continuous time.
 
   Open (question B1; register S3-1): under the proposed normalisation of the scales, which is not
   decided, the relation above would read 2^(ζ I_h) = V_h. Working default: the exact layer is stated
   on V_h and the other count-level quantities with natural exponents, which do not depend on the
   answer, and the paper's symbols keep the paper's meaning.
+- **Orders of aggregation** (ruling 36). The paper aggregates in the order goals, the humans at each
+  state, time, trajectories. In the other orders a human's power is first aggregated along time and
+  chance, and only then across humans. They can tell a human who trades their own future power for
+  present power from a trade of a future cohort's power for that of the present cohort; the paper's
+  order cannot, since its long-term power reads a trajectory only through aggregate power, which is
+  symmetric in the humans. The other orders are candidates like every formula of this section. The
+  abstract objects have levels per human for them (task 2.1 (c)), and `notes/model-design.md`,
+  Section 6.7, names the orders, with the literature of welfare theory that discusses them.
 - **The weight theorem.** If a weight W ≥ 0 satisfies calibration (W1), W(p₀) = 1, and invariance
   under unresolvable refinement (W2) for all masses in (0, 1], then W(p) = (p/p₀)^(1−ζ) (Proposition
   2 of the trajectory-power note). The hypothesis W ≥ 0 and the interval (0, 1] of the masses are
@@ -1751,7 +2040,9 @@ Phase A of Stage 3 has selected a form for its level.
   is a state component that restricts availability (L3), as in the paper, where commitments are
   restricted action sets in distinct states; a restriction holds even for a faulty robot, whereas a
   resolution lapses. Since the menu is a function of the label, a commitment restricts it only if
-  the owner's information state shows the commitment.
+  the owner's information state shows the commitment. In a modeller's model the open policies are
+  those of the modeller's own movers, and every other player's behaviour, human or robot, is
+  believed (rulings 9 and 17; Section 4.1, "Modeller; own movers; believed players").
 
   Amendment (approved at Checkpoint 0, 3 December 2026; register EM-6): a decision rule is a total,
   single-valued map from the values of the available actions to a distribution over them (with,
@@ -1811,12 +2102,12 @@ Phase A of Stage 3 has selected a form for its level.
     steerability at s is S_r(s) = −ζ′ log₂(1 + Σ_{g ∈ G(s)} (C^g(s)^(−1/ζ′) − 1)).
 
   In the second setting three things are defined: the capabilities C^g(s) with S_r(s); their greedy
-  variants Ĉ^g(s) and Ŝ_r(s); and the prevention recursion R_e, which is a linear instance
-  (Section 5.4), currently with discount rate 0, and is used as the pair (R_e, R_0), where R_0, the
-  same recursion with exponent 0, is the number |G(s)| of goals (e is the note's exponent here, not
-  an event type). R_e is neither the sum over the goals nor the steerability. The link is the note's
-  Proposition 3: for e = −1/ζ′, −ζ′ log₂(1 + R_e(s) − |G(s)|) ≤ Ŝ_r(s) ≤ S_r(s), so that S_r(s) is
-  bounded below through the recursion R_e; the bound equals Ŝ_r(s) if all transitions are
+  variants Ĉ^g(s) and Ŝ_r(s); and the prevention recursion R_e, which is a linear instance (Section
+  5.4), currently with the weight 1 on every move, and is used as the pair (R_e, R_0), where R_0,
+  the same recursion with exponent 0, is the number |G(s)| of goals (e is the note's exponent here,
+  not an event type). R_e is neither the sum over the goals nor the steerability. The link is the
+  note's Proposition 3: for e = −1/ζ′, −ζ′ log₂(1 + R_e(s) − |G(s)|) ≤ Ŝ_r(s) ≤ S_r(s), so that
+  S_r(s) is bounded below through the recursion R_e; the bound equals Ŝ_r(s) if all transitions are
   deterministic (a sufficient condition). For ζ′ → 0, the case that the sources recommend for
   safety, the working quantity is the worst-path product M(s) of Proposition 3(e), a recursion with
   minima and products. It is a second instance, not a linear one, and it is computable over every
@@ -1824,8 +2115,9 @@ Phase A of Stage 3 has selected a form for its level.
 
   In the note the overseer is fully rational: q and C^g are maxima over the overseer's strategies,
   so they are maximum metrics, not linear ones. The framework defines the capabilities for a given
-  goal-conditioned policy of the overseer (linear per goal, as in decision 6) and, separately, the
-  optimal values. Theorems on the optimal values assume that the overseer's information map
+  believed behaviour of the overseer for each aim, a field of the modeller's record (linear per
+  goal; rulings 4 and 19; Section 4.3), and, separately, the optimal values. Theorems on the optimal
+  values assume that the overseer's information map
   determines the state, which the note's state-wise maxima presuppose; without this hypothesis the
   state-wise maximum is only a bound. The greedy action is data, with its optimality as a
   hypothesis, because the note's "a maximiser" depends on a choice under ties
@@ -1912,7 +2204,10 @@ Phase A of Stage 3 has selected a form for its level.
   depend on the AI player's own policy, and is then a function of its memory alone, is proved under
   the hypothesis that the AI player recalls its own play at its decision states (question C19). Once
   the human model is fixed, the AI player faces a partially observed Markov decision process inside
-  the framework, and its value is an expected discounted sum (Section 5.4).
+  the framework, and its value is an expected discounted sum (Section 5.4). The discounting in it is
+  the human's own: it is part of the utility goal itself, a goal of the utility kind in the common
+  goal family without a volume, and neither a parameter of a metric nor part of the world model
+  (ruling 21; decision 10).
 - **World-model updating (the AI player's view).** The term covers two things, which are kept apart.
   *Belief updating* changes an agent's beliefs inside a fixed model, by a filter; it is the subject
   of this item and of Stage 5. *Model revision* changes the model itself, by refinement (Stage 6) or
@@ -1949,9 +2244,11 @@ Special cases are theorems about the core; views are constructions on it.
 - **View: macro model.** Choose retained states Y ⊆ X, a partition of Y into cells, groups of
   actors, and sets of options (partial policies that run until the chain returns to Y). The result
   is a semi-Markov game form on the cells, whose actions are profiles of options chosen
-  simultaneously, plus annotations per metric. A profile of options is chosen, like every
-  simultaneous choice (design principle 1), by one move per group of actors within one event, each
-  hidden from the movers that follow. The annotations are:
+  simultaneously. For each metric, the numbers that it needs at the blind spots of the macro model
+  are inputs of its formula, computed from the fine model and held next to the metric, not data of
+  the macro model (ruling 16). A profile of options is chosen, like every simultaneous choice
+  (design principle 1), by one move per group of actors within one event, each hidden from the
+  movers that follow. The inputs are (candidates in the sense of ruling 30):
   - EMPO: per human, the constant c_h and kernel K̃_h, with weights w(s′)^(1−ζ) and ζ-power means
     over source cells;
   - steerability: open. The sources contain no reduction result, and how steerability depends on the
@@ -1959,16 +2256,17 @@ Special cases are theorems about the core; views are constructions on it.
     the prevention recursion R_e, as for every linear system (Section 5.4), but this says nothing
     about S_r;
   - responsibility and other minimum and maximum metrics: per option profile, the finer model or a
-    set-valued annotation (finitely generated sets of pairs of a row of K̃ and a constant c̃, per
-    metric and rate). Guarantee and ceiling brackets are computed from these as functions of the
+    set-valued input (finitely generated sets of pairs of a row of K̃ and a constant c̃, per metric
+    and rate). Guarantee and ceiling brackets are computed from these as functions of the
     continuation values, and are not stored. For responsibility they bound the likelihood of the
     undesired outcome set, not the degrees (Section 5.7) (default; questions C21, C24 and D14);
-  - assistance games and LP (with ρ = 1): per-rate discounted transition kernels and discounted
-    accumulations.
+  - assistance games and LP (with ρ = 1): discounted transition kernels and discounted
+    accumulations, which the metric computes per rate from the laws of the waiting times of the fine
+    model.
 
-  Exactness is a statement per metric, made through that metric's annotations and not through the
-  coarse dynamics alone (Section 5.9). In this sense the macro model is exact for policies
-  restricted to the chosen options. The count annotations c_h and K̃_h come from the fine model: a
+  Exactness is a statement per metric, made through that metric's inputs and not through the coarse
+  dynamics alone (Section 5.9). In this sense the macro model is exact for policies restricted to
+  the chosen options. The count inputs c_h and K̃_h come from the fine model: a
   count aggregates over all goals of the fine model, including those with waypoints among the
   eliminated states, each with its own partial policy, so it is determined neither by the coarse
   dynamics nor by the chosen options (Proposition 21 of the trajectory-power note). The macro model
@@ -1979,19 +2277,33 @@ Special cases are theorems about the core; views are constructions on it.
   local sub-models and give a coarse action a set of options, which this view (one option per coarse
   action) and Section 5.9 do not express. The alternatives are a construction for local refinement
   in Section 5.9, nested models as flat models with ambiguity moves and a refinement relation, and
-  action aggregation as a further reduction; working default: the second, until Stage 6.
+  action aggregation as a further reduction; working default: the second, until Stage 6. Overtaken
+  by rulings 11 and 13 to 16: models of partial scope must be natively possible, and they are
+  designed anew at Stage 6 (Section 5.9; `notes/model-design.md`, Section 9).
 - **View: the AI player's view** (Section 5.7, world-model updating: belief updating).
 
 ### 5.9 Hierarchies of models (provisional, decision 14)
+
+Overtaken in part by rulings 11 and 13 to 16 (`notes/model-design.md`, Section 9): models of partial
+scope must be natively possible. Several models of one modeller may overlap only in parts of
+reality; a model is a summary of a part of reality, described by which part it covers (where it
+starts and where it stops) and by how coarsely it describes it (rulings 11 and 13). The types put no
+constraint between two models of one modeller: they are separate beliefs and may disagree, with
+*consistent* and *contained* as named special cases (ruling 15). Where a narrower model is entered
+beneath a wider one, the entry law belongs to the link between the two, next to the exit map, and to
+neither model (ruling 24). The maps between models are partial. Items 1 to 3 below do not meet
+rulings 11 and 16 and are designed anew at Stage 6; no family of models is built before then (ruling
+14). They are kept as the record of the earlier design.
 
 A **hierarchical model** consists of:
 
 1. A finite *partially ordered* set of levels. It need not be a chain: two different
    coarse-grainings of the same fine level (say, one in space and one in time) are allowed.
-2. For each level, a single-level model, finite or measurable, together with annotations per
-   metric: the data from which that metric is computed on the level, for a linear metric a constant
-   c and a kernel K̃ per discount rate, with the weights of that metric (Section 5.4, "What a coarse
-   step must record"; Section 5.8, macro view). For a macro model to be a level, its profiles of
+2. For each level, a single-level model, finite or measurable. The data from which a metric is
+   computed on the level, for a linear metric a constant c and a kernel K̃ per discount rate, with
+   the weights of that metric (Section 5.4, "What a metric needs at a coarse step"; Section 5.8,
+   macro view), are inputs of the metric's formula at the blind spots of the level, held next to the
+   metric, and not data of the level (ruling 16). For a macro model to be a level, its profiles of
    simultaneously chosen options are written as sub-moves (Section 5.8).
 3. Maps between levels:
    - *state maps* from finer to coarser levels (coarse-graining);
@@ -2007,10 +2319,10 @@ A **hierarchical model** consists of:
    may disagree. *Consistency*, meaning that each coarse prior is the image of the finer prior under
    the state map, is an optional property that theorems may assume.
 
-A coarse level is *exact* for a metric when the metric commutes with the reduction that produces
-the level (requirement R2): computed on the coarse level from that level's annotations, it equals
-the metric of the finer level. Exactness is a property per metric and is stated through the
-annotations, not through the dynamics alone. That the coarse dynamics are the image of the finer
+A coarse level is *exact* for a metric when the metric commutes with the reduction that produces the
+level (requirement R2): computed on the coarse level with the inputs at its blind spots, it equals
+the metric of the finer level. Exactness is a property per metric and is stated through the inputs,
+not through the dynamics alone. That the coarse dynamics are the image of the finer
 dynamics under the maps is not enough: counts aggregate over all goals of the finer level with
 waypoints in the eliminated states, and neither the coarse dynamics nor a chosen set of options
 determines them (trajectory-power note; Section 5.4). For the aggregation of states the note has
@@ -2018,8 +2330,8 @@ two named conditions. *Unresolvability* (the human cannot steer within target ce
 are spread over a cell according to Ψ) makes the Ψ-averages of the count over cells exact, with
 ζ-power means over source cells. *Strong lumpability* (in addition, the discounted hitting
 function q^ω is constant on source cells) makes the count exact at every state. Otherwise there
-are error bounds or brackets. This generalises the macro view of Section 5.8 and is the precise
-form of requirement R2 ("hierarchy with weights").
+are error bounds or brackets. This generalises the macro view of Section 5.8 and is the precise form
+of requirement R2 ("hierarchy with weights"; the weights are inputs of the metrics, ruling 16).
 
 Open (question C22; register HX-1): the hierarchy above (global levels, total state maps, one
 option per coarse action) does not express the nested-model drafts (local sub-models beneath
@@ -2027,7 +2339,9 @@ single state–action pairs, a set of implementations per coarse action, contain
 levels); the alternatives are (a) to add local refinement to this section, (b) to keep it and
 treat nested models as flat models with ambiguity moves and a refinement relation, or (c) to add
 action aggregation as a fourth reduction, with its sets in `Core/Sets`. The working default is (b)
-until Stage 6, where (c) is examined if (b) does not meet requirement R7.
+until Stage 6, where (c) is examined if (b) does not meet requirement R7. Overtaken by rulings 11
+and 13 to 16: the working default does not meet them, and models of partial scope are designed anew
+at Stage 6 (above; `notes/model-design.md`, Section 9).
 
 ### 5.10 The analyst, AI players and non-AI players (provisional, decision 14)
 
@@ -2039,7 +2353,9 @@ We distinguish three roles: the analyst (us), AI players and non-AI players (Sec
   again continuous (for example macroscopic quantities that approximate the high-dimensional
   dynamics of a finer level; the user's ruling, 3 December 2026); the maps of Section 5.9 connect
   them to reality. At coarser levels, players may stand for larger entities
-  (Section 5.1).
+  (Section 5.1). Each modeller, the analyst and every AI player, holds its own models, each with its
+  own Ψ (rulings 9 and 25); the analyst's finest model is taken as reality. The models may be of
+  partial scope, and the maps between them partial (rulings 11, 13 and 15; Section 5.9).
 - **AI players inside reality.** In reality, each AI player is a physical subsystem. Its sensors,
   actuators, memory and model code are components of the state. Its perception (sensor readings
   becoming memory), its model updating, and its decision procedure are part of the dynamics:
@@ -2055,18 +2371,22 @@ We distinguish three roles: the analyst (us), AI players and non-AI players (Sec
   levels, maps and priors, stored in its state as a model code with a meaning map (Section 5.11). It
   computes its estimates (of power, of its principal's utility) and its policy in its own model,
   not in the analyst's.
-- **Non-AI players.** Their decision processes are *modelled*, not given as code: they keep the
-  behaviour model π_h, with optional goals in m_h. For EMPO it suffices that the analyst's model and
-  every AI player's model assign humans goal-conditioned policies, from information states to
-  distributions over actions. Modelling a human as having a world model of their own (beliefs,
-  updating) is optional; it is needed only for some analyses, for example of incentives to give
-  humans valuable information (the user's ruling, 3 December 2026). This is the essential difference
-  between the two kinds of players: for an AI player the decision process is a program (possibly
-  uncertain to the analyst), for a non-AI player it is a behaviour model.
-- **A shared vocabulary.** Agents, goals, message alphabets and normative inputs (Ψ, ζ, …) are
-  labels from one common vocabulary. Each model gives these labels its own meanings and dynamics.
-  This is what makes a shared objective, such as "no disempowerment", and messages between AI
-  players mean the same thing in every model.
+- **Non-AI players.** Their decision processes are *modelled*, not given as code: they keep a
+  behaviour model, with optional goals in m_h. For EMPO it suffices that each modeller's record, the
+  analyst's and every AI player's, holds the two believed joint behaviours π_H(g_h) and π⁰_H: joint
+  policies on the tuple of the information states of the believed players (rulings 4 and 12). In a
+  modeller's model every player that is not one of the modeller's own movers is believed in this
+  way, AI players included: a robot models other robots as it models humans, and it may not be sure
+  which agents are humans (ruling 17). Modelling a human as having a world model of their own
+  (beliefs, updating) is optional; it is needed only for some analyses, for example of incentives to
+  give humans valuable information (the user's ruling, 3 December 2026). In reality the two kinds of
+  players still differ: for an AI player the decision process is a program (possibly uncertain to
+  the analyst), for a non-AI player it is a behaviour model.
+- **A shared vocabulary.** Agents, goals and message alphabets are labels from one common
+  vocabulary. Each model gives these labels its own meanings and dynamics. Of the normative inputs,
+  ζ is a parameter of a metric and has no meaning in a model, and Ψ is a datum of each world model,
+  every model having its own (ruling 25). This is what makes a shared objective, such as "no
+  disempowerment", and messages between AI players mean the same thing in every model.
 - **Interpretation maps.** For each AI player and each of its levels, a map from reality's states to
   that level's states says what the AI player's model is about. A model is exact where its
   interpretation map commutes with the dynamics; how far it fails to commute measures
@@ -2102,7 +2422,10 @@ We distinguish three roles: the analyst (us), AI players and non-AI players (Sec
   common knowledge of the posteriors does; both statements assume the common prior. AI players may
   therefore also want to share parts of their models, such as parameters or counts; this is
   world-model updating by message, in the sense of model revision (Section 5.7).
-- How AI players model each other becomes a modelling choice. Finite nesting with fixed behaviour
+- A robot models other robots as it models humans: their behaviour is believed, a part of the
+  believed joint behaviour of its record (ruling 17; `notes/model-design.md`, Sections 0 and 6.1).
+  Where a believed behaviour is derived from a model of the other AI player's decision process, the
+  derivation is a modelling choice. Finite nesting with fixed behaviour
   models at the bottom gives level-k reasoning, in which players differ by their models of other
   players (Stahl and Wilson 1995). A common model that contains itself (possible with codes) gives
   equilibrium. Theorems that evaluate inner models assume finite nesting, in the form of a
@@ -2163,8 +2486,9 @@ hypothesis that the AI player's information map determines the state. Without it
 sets are only a ceiling (an outer approximation), which is stated separately
 (default; question D11).
 
-Sums of sets are Minkowski sums, and truncated models carry continuation sets. Eliminating the AI
-player's choice nodes gives conv ⋃_{π′} (c̃_{π′} + K̃_{π′} 𝒱), with one Schur complement for each
+Sums of sets are Minkowski sums, and at the terminal states of a truncated model the metric takes
+continuation sets as inputs (ruling 16). Eliminating the AI player's choice nodes gives conv ⋃_{π′}
+(c̃_{π′} + K̃_{π′} 𝒱), with one Schur complement for each
 sub-policy π′ on the eliminated states. For one metric (d = 1) the sets are intervals
 [V^(π_min), V^(π_max)], the minimum and the maximum over the AI player's own choices. They have the
 type of the brackets of Section 5.4, which are the minimum and the maximum over the choices that a
@@ -2299,7 +2623,9 @@ Each entry states the decision, its status, and the checkpoint at which it freez
 paragraph that begins "Proposed amendment" or "Open" is not part of the decision: the decided text
 stands until the user has approved the amendment or answered the question (Section 1.5). A
 paragraph that begins "Amendment (approved …)" is part of the decision and takes precedence over
-the text before it where the two differ.
+the text before it where the two differ. Rulings cited as "ruling n" are those of
+`notes/what-belongs-where.md`, Section 1, which `DECISIONS.md`, Section 5, records; the amendments
+that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1.6).
 
 1. **Waypoints** (decided). Events are waypoints; sub-moves never are; other agents' events count as
    waypoints for every human, as in the trajectory-power note. *Freeze postponed at Checkpoint 1
@@ -2344,6 +2670,12 @@ the text before it where the two differ.
    responsibility measures would be affected if the quantifiers also allowed behaviour strategies
    is an interesting theoretical question; it is kept as a research question for task 4.8 (question
    C8), and the quantifiers stay pure meanwhile.
+
+   Amendment (approved in rulings 4 and 12; recorded with the batch of 9 and 10 December 2026): the
+   decision stays for individual policies: the modeller's own policy and the policies of
+   individuals. Added: the behaviour that a modeller believes of the other players is a joint policy
+   on the tuple of their information states, which may be correlated (`InfoPolicy`; Sections 4.3 and
+   5.2; `notes/model-design.md`, Section 3.2).
 
    Open (question C8; register DR-12): the responsibility library, which has pure profiles only,
    gives the present answer to "still to check". When a decision node of an agent outside the
@@ -2412,6 +2744,22 @@ the text before it where the two differ.
    per-human policies, π_ℋ(s, g) = ∏_h π_h(s, g_h). A correlated π_ℋ, or one in which a human's
    action depends on the other humans' goals, is outside the theorem, or needs a chance sub-move
    that draws a recommendation for each human, hidden from the others (question C1).
+
+   Amendment (approved in rulings 3, 4, 8, 9, 19, 21, 22 and 26; recorded with the batch of 9
+   and 10 December 2026): there is no goal average and no goal-averaging measure (rulings 3 and 4).
+   The modeller's record of the other players (ruling 9, read "per modeller" by ruling 25) holds two
+   believed behaviours, given directly: π_H(g_h), the joint behaviour of the believed players given
+   the goal g_h of the human h, and π⁰_H, their joint behaviour that is not conditioned on any goal.
+   Both are joint, and no law relates them (rulings 4, 22 and 26). The paper's policy for a whole
+   profile of goals is no datum; averaging it is one named way of obtaining the two, and no part of
+   a definition (ruling 22). The kinds of goals that have a volume, state-set and trajectory goals,
+   carry one, a measure that is not a probability; goals of the utility kind do not (rulings 3 and
+   21); the types of goals are common to the strand libraries (ruling 8). For a sequence goal the
+   believed behaviour is one joint behaviour for each target, under the named Assumption T (ruling
+   19). The amendment GO-3 and the product hypothesis of the amendment EM-3 lapse. Of the amendment
+   EM-2, the aiming map becomes the believed behaviour for each aim, a field of the record and no
+   argument of the count, and the stepwise hypothesis becomes Assumption T (Sections 4.3, 5.5 and
+   5.6; `notes/model-design.md`, Sections 5 and 6).
 7. **Scalars** (decided). A generic ordered field in the core; ℝ for metrics that need logarithms
    and real powers; ℚ with natural-number exponents (such as ζ = 2) for computed examples, lifted to
    every ordered field by transfer lemmas. Exact examples for steerability use ζ′ = 1/m and ξ′ = j·m
@@ -2456,6 +2804,12 @@ the text before it where the two differ.
    `FOSG.Game`, never its `Stochastic.Game`, which has no terminal states. The reason is that no
    type of GameTheory that carries a probability law can occur in a definition over a generic field
    (question A2, answered 3 December 2026; Section 7.3).
+
+   Amendment (approved in rulings 4 and 12; recorded with the batch of 9 and 10 December 2026): the
+   views and bridges are about profiles. That the behaviour is uncorrelated becomes a hypothesis of
+   every bridge, and "discount rate 0" becomes "the weight 1 on every move"; the occupation kernels,
+   which had no image, are no longer data of a model (rulings 1 and 7; L16; `notes/model-design.md`,
+   Section 3.5).
 9. **Groups of agents** (decided). Information maps per agent (product information); sharing
    information only through explicit message actions. *Freezes at Stage 4.*
 
@@ -2470,6 +2824,11 @@ the text before it where the two differ.
    Amendment (approved at Checkpoint 0, 3 December 2026; register HX-8): the decision is to say what
    a message action can and cannot do, in particular whether messages are costless and whether they
    are verifiable; at present neither is fixed (question C20).
+
+   Amendment (approved in ruling 4; recorded with the batch of 9 and 10 December 2026): the text
+   stays; its scope is individual policies. The behaviour that a modeller believes of the other
+   players is a joint policy that reads the tuple of their information states (decision 3; Section
+   5.2).
 10. **Goal types** (decided). Reach goals (sets of states, attained at the first visit, as in the
     EMPO paper) and waypoint-sequence goals (trajectory goals) are both supported from the start
     (decided on 2 December 2026; Version 1 deferred reach sets). Trajectory goals and prevention
@@ -2498,6 +2857,12 @@ the text before it where the two differ.
     that are a function of the state, (ii) a state that records the action the robot has just drawn,
     and (iii) the note's simultaneous step, with equation (11) under a hypothesis; the working
     default is (iii) (Section 5.5).
+
+    Amendment (approved in rulings 8 and 21; recorded with the batch of 9 and 10 December 2026): a
+    utility function is one kind of goal, in the common base type of goals (`GoalFamily`) and
+    without a volume. The prior over utility goals is a probability and belongs to `CIRL`. A human's
+    own discounting in an assistance game sits inside such a goal: it is neither a parameter of a
+    metric nor part of the world model (Section 5.5; `notes/model-design.md`, Section 5.1).
 11. **Horizons** (decided). Terminal hazards; the rank comes from an event cut with the error bound
     of Section 5.3; a discretised clock only where a deadline matters. The only law on the rank is
     r(x′) < r(x) for the state x′ after a move from x; pre-event states need no rank; the purpose of
@@ -2513,6 +2878,18 @@ the text before it where the two differ.
     (decision 1). A hazard at a constant rate λ_∂ then acts on a count exactly as extra discounting:
     the count with the hazard is the count at the discount rate ω_h + λ_∂ (a derivation made in
     Stage 0, to be proved; question C25).
+
+    Amendment (approved in rulings 1 and 38; recorded with the batch of 9 and 10 December 2026): the
+    sentence on the hazard is restated for weights, with its hypotheses. A hazard that ends the
+    world at the rate λ_∂ acts on the kernels between waypoints, on capabilities and on counts as a
+    change of a metric's weight function from (ω, χ) to (ω + λ_∂, χθ), where χ is the metric's
+    factor function and θ(d) = e^(−λ_∂ d) is the probability that the hazard does not strike within
+    the time d; it does not act so on the discounted length of a step. The hypotheses are those of
+    Section 5.3: the model with the hazard is a game form (sufficient: `DrawOnly`, or a survival
+    that does not depend on the source state); the new terminal state lies in no target and in no
+    cell, has Ψ = 0 and the capability 0; and the weights at (λ_∂, θ) lie in [0, 1]. Piece by piece
+    this is proved in the trial library (`hazard_piece`), law by law and move by move it is checked;
+    those two proofs are still to be done (question C25; `notes/model-design.md`, Section 2.9).
 12. **Post-event kernels** (decided). The general post-event kernel only. What an agent has observed
     is part of the state and is read by its information map; likelihoods are derived conditional
     probabilities where a theorem needs them. *Freezes at Stage 1.*
@@ -2543,6 +2920,18 @@ the text before it where the two differ.
     paper's equation (7), and only the user can say whether the paper's sentence needs a correction.
     Working default: this policy model is not yet defined, and nothing is formalised as the paper's
     hedge; a working definition on the count-level cost quantities follows the note.
+
+    Amendment (approved in rulings 9, 17 and 25; recorded with the batch of 9 and 10 December 2026):
+    each modeller, the analyst and each AI player, holds its own models (rulings 9 and 25). A robot
+    models other robots as it models humans, and it may not be sure which agents are humans (ruling
+    17).
+
+    Open (the reading of ruling 17, to be confirmed; `notes/model-design.md`, Section 0): in a
+    modeller's model the open policies are those of the modeller's own movers, the argument of its
+    metrics, and every other player's behaviour, human or robot, is believed and stands in the
+    modeller's record (Section 4.1, "Modeller; own movers; believed players"). For the analyst the
+    own movers are those whose policies the analyst varies; in the first domain this is the one
+    robot. Working default: this reading.
 14. **Analyst, AI players and non-AI players; hierarchical models** (provisional, 1 December 2026).
     Sections 5.9 and 5.10. *Levels and maps freeze at Stage 6; the representation of codes freezes
     at Stage 5, where it is first used, and interpretation maps freeze at Stage 8
@@ -2555,6 +2944,24 @@ the text before it where the two differ.
     and treat nested models as flat models with ambiguity moves and a refinement relation, and (c)
     to add action aggregation as a fourth reduction; the working default is (b) until Stage 6, and
     nothing of this decision freezes before then.
+
+    Amendment (approved in rulings 9 to 11, 13 to 18 and 23 to 25; recorded with the batch of 9
+    and 10 December 2026): these rulings are recorded with this decision (rulings 13 to 18 and 23 to
+    25 also in `DECISIONS.md`, Section 5). In short: each modeller holds its own models, and the
+    analyst's finest model is taken as reality (rulings 9 and 25); each robot may use its own
+    decision procedure, combining metrics, some of which may read its whole family of models (ruling
+    10); several models that overlap only in parts of reality must be natively possible, and a model
+    is a summary of a part of reality, described by which part it covers and how coarsely (rulings
+    11 and 13); nothing is built before the basis is right (ruling 14); the types put no constraint
+    between two models of one modeller, with consistent and contained as named special cases (ruling
+    15); the numbers at the blind spots of a model are not in the model (ruling 16); a robot models
+    other robots as it models humans (ruling 17); a coarse model may contain assumed behaviour, but
+    none at its own decision points, and what it does not resolve is folded into its chance laws and
+    durations or into ambiguity (ruling 18); the belief about the present state is a separate item
+    of the modeller's state (ruling 23); the law of where a narrower model is entered belongs to the
+    link between the two models, and no rule for ambiguity is fixed (ruling 24). Question C22 and
+    its working default are overtaken (rulings 11 and 13 to 16): Section 5.9 is designed anew at
+    Stage 6.
 
 15. **Characterisations and named hypotheses** (decided, 3 December 2026). Axiomatic
     characterisation is a main activity of the project, not an optional one. Each characterisation
@@ -2614,6 +3021,26 @@ the text before it where the two differ.
     the domain. The trial of task 2.1 writes the paper's setting both ways, and Checkpoint 2 fixes
     one by the criterion of question 13 of Section 10; the user has left this choice to the project
     (3 December 2026). *Freezes at Stage 3; the representation of domains at Checkpoint 2.*
+
+    Amendment (approved in rulings 2, 20 and 38; recorded with the batch of 9 and 10 December 2026):
+    a domain is a set of pairs of a world model and the modeller's record of the other players, and
+    a model of the first domain carries durations: the move that ends a round has the law `fixed 1`,
+    the duration 1, and the moves before it the law `none` (Section 5.6; `notes/model-design.md`,
+    Sections 2.11 and 8.2).
+
+    Open (found in step 8 of the batch; `notes/model-design.md`, Section 11.1, item 21; question 15
+    of Section 10): the first domain as a predicate is not closed under the product of two models as
+    defined. The product of two signatures has pairs of movers. A pair that mixes the roles, such as
+    a human of one component with the robot of the other, is a player of the product that never
+    moves, and its information changes at a sub-move that it does not own as soon as a human's
+    information state records its own sub-move (design principle 1 of Section 5.1). This contradicts
+    the clause of the predicate by which nobody but the owner of a sub-move learns from it; a
+    counterexample is proved in the trial (`SyncExample.syncProd_not_hidden`). Alternatives: (a) ask
+    the clause of the robot and the listed humans only; (b) form the product along a matching of the
+    movers, the robot with the robot and the humans in their listed order; (c) leave both and state
+    the axioms about products on the first domain as a type, where the product is not affected.
+    Recommended: (b). Working default: (c), which the trial has, with a hypothesis on `IsSync.prod`
+    that excludes recorded sub-moves.
 17. **Libraries** (decided, the user, 3 December 2026: the strand libraries and their two parts; the
     library `Models`, which the user proposed; and the answers to questions 11 and 12 of Section
     10). The framework has three layers. (1) The core, `Core/` (Sections 5.1 to 5.4; Section 4.7):
@@ -2647,6 +3074,13 @@ the text before it where the two differ.
     Which planned modules define types of models is this plan's reading (default; Section 7.3). The
     existing files move in one batch (task 2.18), and no file moves before or outside it. *Freezes
     at Checkpoint 2.*
+
+    Amendment (approved in ruling 8; recorded with the batch of 9 and 10 December 2026): the types
+    of goals and of the believed joint behaviour are common to the strand libraries and are no part
+    of `Power` alone. The list of what moves to `Models/` (task 2.18) names the new types of the
+    batch: the world model with its importance measure, goal families and goal sets, the modeller's
+    record of the other players and the inputs at blind spots (`notes/model-design.md`, Sections
+    5.7, 6.5 and 10.4).
 
 ### 6.2 Lean representation choices (fixed in Stage 0)
 
@@ -2716,6 +3150,9 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   thousands of states, with states that are lists or histories, whose well-formedness cannot be
   stated, proved by hand or checked on its reachable states at acceptable cost (the model of the
   test of L15).
+  Amendment (approved in rulings 1 and 7; recorded with the batch of 9 and 10 December 2026): `Rate`
+  is no longer a parameter of the game form, which becomes `EventGameForm S X K`; a discount rate is
+  a parameter of a metric (rulings 2 and 27; Section 5.3; `notes/model-design.md`, Section 2.12).
 - **L3. Actions and availability** (fixed in Stage 0; tested by the trial definitions of Stage 2).
   One action type `A` and one type `B` of information states serve all movers. Availability is a
   menu, `menu : E → B → List A` in the signature: a function of the label, which lists the available
@@ -2751,8 +3188,21 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   share this shape (task 2.11).
   Open (core-design question 2): is "no pre-event draw listed" the definition of a terminal state,
   so that a model must not list a draw of weight zero at a terminal state? Default: yes.
-  Open (core-design question 6): is the occupation kernel kept in the core although no definition
-  reads it? Default: kept until Stage 2, then dropped if no trial definition reads it.
+  Amendment (approved in rulings 1, 2, 7, 16, 20 and 38; recorded with the batch of 9 and 10
+  December 2026): the choice is replaced. A world model stores the undiscounted pre-event kernel R⁰
+  (`pre`) and, for every move, the law of its waiting time (`hold : Move S X → WaitLaw K`; Section
+  5.3); no discount weight (`disc`, `preAt`) and no occupation kernel (`occ`). A duration is a
+  number that is not negative, and no model has a time unit (ruling 38). Discounting is the
+  metric's: the machinery takes from the metric what its rate rule and the laws give, and at a step
+  where the metric's formula has an input (ruling 16) a contribution and a landing kernel
+  (`notes/model-design.md`, Sections 2.5 to 2.7 and 7.2). Core-design question 6 lapses: the
+  occupation kernel goes.
+  Open (`notes/model-design.md`, Section 11.1, items 1, 2, 9 and 10): where the duration of an event
+  sits, how the machinery takes the discount, whether durations get a type of their own, and where
+  the discount sits. Working defaults: on the move that ends the event; a weight for each move,
+  which the metric computes from the law of the move; durations in the field of the values; the
+  discount the metric's rule for each person and state (`DiscountRule`), with the factor function
+  given beside the rate where the scalars have no exponential.
 - **L5. Values** (fixed in Stage 0; tested by the trial definitions of Stage 2). The linear solution
   operator `linSolve rank c k : X → V`, for a kernel `k : Kern K X X` of the reference layer, has
   values in a module over the scalars (`[Semiring K] [AddCommMonoid V] [Module K V]`), so that
@@ -2808,6 +3258,21 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   Open (core-design question 5): does landing in the goal after a sub-move count as a hit? Default:
   no; after the start state only waypoint moves count as visits (decision 1). Separately, the
   capability at a start state in the goal is 1, the indicator at the start state (Section 5.5).
+  Amendment (approved in rulings 3, 8, 19 and 21; recorded with the batch of 9 and 10 December
+  2026): `GoalSpec` with its `weight` becomes `GoalFamily` (carrier, meaning, aims), common to the
+  strand libraries, and `GoalSet` adds the volume, for the kinds of goals that have one. The
+  believed behaviour is joint and indexed by aim labels; the aiming map is believed behaviour, a
+  field of the modeller's record, and no argument of a metric. `GoalPolicy` and `AimPolicy` go, and
+  `seqKernel` and `seqCap` take legs (`notes/model-design.md`, Sections 5.1 to 5.3 and 5.7). The
+  goal-averaging measure of the result of task 2.1 (a) goes without a successor (ruling 3).
+  Open (met in step 8 of the batch): nothing uses `GoalSpec`, `GoalPolicy`, `AimPolicy` and the
+  `capability` built on the last any more, but they are still in `Metrics/Goals.lean`, and the note
+  of Checkpoint 1 cites `capability_mapK`. Working default: they stay until the move of task 2.18,
+  which splits that file; removing them earlier is for the user to say.
+  Open (`notes/model-design.md`, Section 11.1, items 5, 7 and 13): how the record serves goals of
+  every kind, how the boundary values of a sequence goal are represented, and the carrier of a goal
+  family. Working defaults: a record generic in the type of its goal families; a function of the
+  state and the number of cells passed; a predicate.
 - **L7. Laws as predicates** (fixed in Stage 0; tested by the trial definitions of Stage 2). No law
   is built into a type. The laws of a model are stated on its data with the proposition
   `FinDist.Charges d a` ("`a` is listed with a non-zero weight"), which needs no decidable equality,
@@ -2853,6 +3318,13 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   opened players at moves with at least two actions? Default: yes.
   Open (core-design question 7): should `InstantSubmoves` be a clause of well-formedness? Default:
   no; it is a hypothesis of the theorems that compare discounting per move and per event.
+  Amendment (approved in ruling 1; recorded with the batch of 9 and 10 December 2026): the clauses
+  of well-formedness on discount weights and on occupation weights go, and one comes: the law of the
+  waiting time of every move is well formed (`WF.hold_wf`). The laws of the modeller's record of the
+  other players are stated relative to a game form (`notes/model-design.md`, Sections 2.12 and 6.2).
+  `InstantSubmoves` is restated on `hold`: a move that does not end an event takes no time, and
+  nothing happens between the sub-moves of one event; whether it is a clause of well-formedness
+  stays core-design question 7.
 - **L8. Versions and dependencies.** One Lean and Mathlib version for the whole project: Lean
   `v4.36.0` and Mathlib `v4.36.0`, the versions of GameTheory. The Stage 0 check found that they
   serve the responsibility library too: it is pinned to a release candidate of the previous version
@@ -2933,11 +3405,21 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   Open (Stage 2, task 2.1; core-design question 8; question C1): joint goal-conditioned policies for
   profiles of goals are not in the sketch. Default: they are encoded by a chance move that draws the
   profile of goals into the state.
+  Amendment (approved in rulings 3, 4 and 12; recorded with the batch of 9 and 10 December 2026):
+  `Profile` stays, for the modeller's own policy and for individual policies. The machinery is
+  defined on state policies (`StatePolicy`, to which a profile lifts), and the believed behaviour
+  has a type of its own, a joint policy that reads the tuple of the information states of the
+  believed players (`InfoPolicy`, lifted by `liftInfo`). The open point of core-design question 8
+  lapses (Section 5.2; `notes/model-design.md`, Section 3).
+  Open (`notes/model-design.md`, Section 11.1, items 3 and 4): where a state policy or a believed
+  policy must be legal, and the conditional laws of a joint policy at prefixes of mass 0. Working
+  defaults: at the draws of the form only (`LegalAtDraws`); the law of that entry alone.
   Result (task 2.1 (a), 3 December 2026): the goal-averaging measure of Section 5.5 is indexed by
   the state, so the average of a human's goal-conditioned policies is a profile only if the measure
   reads the state through that human's information map (`PowerData.AvgReadsInfo`), and then only
   through a section of the information map; a measure indexed by the information state would give
-  the profile directly. A point for Checkpoint 2.
+  the profile directly. A point for Checkpoint 2. Overtaken by ruling 3: the goal-averaging measure
+  and `AvgReadsInfo` go without a successor.
 - **L12. The recursion on the rank and the stages of a move** (fixed in Stage 0; tested by the trial
   definitions of Stage 2). The core has a generic recursion on the rank, for values of any type:
   `rankRec F bot n x` recurses on a fuel, and `rankFix rank F bot x` uses the fuel `rank x + 1`.
@@ -2959,6 +3441,10 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   of Stage 2 that is not local although its value is well defined: the joint recursion of
   decision 13 (task 2.1), the prevention capability and the worst-path product of the steerability
   strand (task 2.2), the set-valued operator (task 2.8).
+  Amendment (approved in ruling 12; recorded with the batch of 9 and 10 December 2026): the
+  recursion takes a state policy and a weight for each move, and its instances lose their rate
+  argument (`notes/model-design.md`, Sections 2.6 and 3.6; the weight for each move is the default
+  of item 2 of its Section 11.1, under L4).
 - **L13. Enumerations** (fixed in Stage 0; tested by the trial definitions of Stage 2). A type is
   enumerated by the class `Enum`: a complete list `elems` of its elements, in a fixed order and
   without repetitions (`complete`, `nodup`). No definition or theorem of the theory asks for it;
@@ -2986,6 +3472,9 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   then the path law is defined on the reference layer by recursion on the rank, with the list as its
   computing form.
   Open (Stage 1): that the two agree is stated (`PrefixWeightAgrees`), not proved.
+  Amendment (approved in ruling 12; recorded with the batch of 9 and 10 December 2026): the path law
+  takes a state policy, and so do `moveWeight`, `pathWeight` and `PrefixWeightAgrees`
+  (`notes/model-design.md`, Section 10.3).
 - **L15. Evaluation** (fixed in Stage 0; tested by the trial definitions of Stage 2). Examples are
   evaluated by one table evaluator, `tableValue F bot xs x`: a table of values filled over a list
   `xs` of states in which successors come after their predecessors. Its agreement lemma
@@ -3028,6 +3517,12 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   the library is in this repository since the answer to question A1.
   Done (task 2.14, 3 December 2026): the data of the bridge type-check against GameTheory at its
   release tag, with three changes (`Trial/GameTheoryBridge.lean`, header).
+  Amendment (approved in rulings 4 and 12; recorded with the batch of 9 and 10 December 2026): the
+  views and bridges are about profiles. That the believed behaviour is uncorrelated becomes a
+  hypothesis of every bridge, and "discount rate 0" becomes "the weight 1 on every move" (decision
+  8; tasks 2.14 and 3.9; `notes/model-design.md`, Section 3.5).
+  Open (`notes/model-design.md`, Section 11.1, item 19): where "uncorrelated" is asked of an
+  interpreted product. Working default: at the draws of the form (`UncorrelatedAtDraws`).
 - **L17. File format.** All framework files are ordinary Lean files, without a `module` header, and
   the framework's libraries set `allowNonModules = true` in the lakefile; files that import the
   responsibility library stay ordinary in any case (default; question D4). *Reason.* A measured
@@ -3047,7 +3542,8 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
 ### 7.1 Principles behind the order of work
 
 1. **Keep the core small.** The core knows only states, movers, event types and their owners,
-   actions, kernels, information maps, rank, waypoint flags and values. Goals, power, AI players,
+   actions, kernels, the laws of the durations of moves (ruling 7; Section 5.3), information maps,
+   rank, waypoint flags and values. Goals, power, AI players,
    beliefs and hierarchies live in modules above it. Every addition to the core needs a reason that
    is written down.
 2. **Attach new theories at extension points, not by editing the core** (Section 5.11).
@@ -3056,16 +3552,19 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
 4. **Test the core with trial definitions before freezing it.** Changing the core is cheap only
    while no proofs depend on it. Stage 2 therefore writes the key definitions of every intended use
    against the unchanged core, without proofs, except the counterexamples of task 2.12 and the
-   tree-view statements of task 2.3. This is how this project avoids the kind of late,
-   project-wide refactoring that the switch from ℚ to a generic field caused in
-   `responsibility_theory` (about 300 files and several days of work).
+   tree-view statements of task 2.3. The batch that applies the rulings of 3 to 10 December 2026 is
+   the exception that they require: it changed the core first, in its steps 2 and 3, and then
+   carried the trial definitions over (Section 1.6; `notes/model-design.md`, Section 10.4). This is
+   how this project avoids the kind of late, project-wide refactoring that the switch from ℚ to a
+   generic field caused in `responsibility_theory` (about 300 files and several days of work).
 5. **Reuse, do not re-implement.** Existing Lean code is reused directly wherever possible:
    `responsibility_theory` by import with aliases, changing as little as possible (Section 8.6).
    Where direct reuse is impossible (elazarg/GameTheory with its different scalars, the EMPO paper's
    equations), the connection is a bridge theorem. Amendment (approved at Checkpoint 0, 3 December
    2026; register DR-4): GameTheory is a Lake dependency that only a separate bridge library imports
-   (Section 7.3); a bridge theorem into its types holds for real scalars, discount rate 0, a fixed
-   start state and resolved ambiguity; `Core/` imports neither GameTheory nor the responsibility
+   (Section 7.3); a bridge theorem into its types holds for real scalars, discount rate 0 (with the
+   batch: the weight 1 on every move), a fixed start state and resolved ambiguity; `Core/` imports
+   neither GameTheory nor the responsibility
    library. Of the responsibility library's generic-field set-up the framework reuses the scheme (a
    strictly monotone ring homomorphism between ordered fields; the cast from ℚ) and proves its own
    transfer lemmas in `Core/` (task 1.7); the library's own cast lemmas are imported only by the
@@ -3121,17 +3620,18 @@ module table, extended by the layers of decision 17.
 | `Core/Dist` | Finite distributions over a generic field (L1): the reference layer of finitely supported measures and kernels; the weighted lists of the data, with their agreement lemmas | Mathlib |
 | `Core/Linear` | Systems V = c + KV over a rank, solved by backward induction (for the scalars see L5); elimination; lumping | `Core/Dist`, Mathlib |
 | `Core/Eval` | The table evaluator and its agreement lemma (L15) | `Core/Linear` |
-| `Core/Fin` | Finite event game form; policies; closing a model; path laws; continuation values; the generic recursion on the rank over the stages of a move | `Core/Linear`, `Core/Eval` |
+| `Core/Wait` | The laws of waiting times (rulings 20 and 38): pieces (a fixed duration, a clock, a cut clock), laws as finite mixtures of finite sequences of pieces, their well-formedness with a Boolean checker, the weight of a law under a weight of its pieces | `Core/Dist` |
+| `Core/Fin` | Finite event game form, with the law of the waiting time of every move; policies (profiles, state policies, believed joint policies); closing a model; path laws; boundary values as arguments; the generic recursion on the rank over the stages of a move | `Core/Linear`, `Core/Eval`, `Core/Wait` |
 | `Core/Sets` | Extension point B: convex sets of value vectors, the Minkowski recursion with explicit stages (state; drawn event type and pre-event state; action), set-valued elimination, inner and outer approximations, self-supporting families | `Core/Linear`, `Core/Fin` (the stages of a move), Mathlib convexity |
-| `Core/Measurable` | Measurable event game form; pre-event kernels into ℝ≥0 × E × X; landing kernels; rank-bounded termination; path law by finite kernel composition | Mathlib probability |
-| `Core/Agree` | The finite layer as the discrete case of the measurable one, via R^ω and O^ω | `Core/Fin`, `Core/Measurable` |
-| `Models/Flows` | Flows with hazard and threshold events. Diffusions via Feynman–Kac get a module of their own, `Models/Diffusions`, when task 7.6 reaches them | `Core/Measurable`; for `Models/Diffusions` also what task 7.6 finds in the pinned Mathlib or in packages for stochastic calculus |
+| `Core/Measurable` | Measurable event game form on standard Borel spaces; pre-event kernels into ℝ≥0 × E × X and the occupation kernel without a rate, with their named properties (ruling 34); landing kernels; rank-bounded termination; path law by finite kernel composition | Mathlib probability |
+| `Core/Agree` | The finite layer as the discrete case of the measurable one, via the pre-event kernel and the occupation kernel | `Core/Fin`, `Core/Measurable` |
+| `Models/Flows` | Flows with hazard and threshold events: piecewise-deterministic Markov processes with players, the only class built (ruling 34). Diffusions are admitted as assumed kernels from task 7.1 on; their construction via Feynman–Kac gets a module of its own, `Models/Diffusions`, when task 7.6 reaches it | `Core/Measurable`; for `Models/Diffusions` also what task 7.6 finds in the pinned Mathlib or in packages for stochastic calculus |
 | `Models/EFG` | The extensive-form view: unfolding from a start state, for a given set of opened movers; truncation into `GTree`; labels (event type, information state) from the information maps; the label condition and the recall predicates | `Core/Fin`, single modules of `responsibility_theory` |
 | `responsibility_theory` (reused) | Its Lean sources, copied unchanged into this repository as the Lake library `Responsibility` (outside the default build) and imported module by module; aliases connect its names to the framework's (Section 8.6) | the framework's own pins |
-| `Models/Macro` | The macro view: options; elimination; aggregation; groups of actors; annotations; reduction structures with proof obligations | `Core/Linear`, `Core/Fin` |
-| `Models/Hierarchy` | Hierarchies of models: levels, maps, priors (decision 14) | `Models/Macro` |
+| `Models/Macro` | The macro view: options; elimination; aggregation; groups of actors; the inputs that metrics take at its blind spots (ruling 16); reduction structures with proof obligations | `Core/Linear`, `Core/Fin` |
+| `Models/Hierarchy` | Families of models of partial scope, with links and partial maps (rulings 11, 13 and 15; decision 14), designed anew at Stage 6; the levels, maps and priors of Section 5.9 are overtaken | `Models/Macro` |
 | `Models/Agents` | Memories and filters of AI players; model codes (extension point A); interpretation maps; in two parts, a finite one, which Stage 5 uses, and a measurable one | finite part: `Core/Fin` only; measurable part: `Core/Fin`, `Core/Measurable` |
-| `Models/Goals` | Goal labels and meaning maps (L6), for reach goals and waypoint-sequence goals; the humans' policy models (decision 6): goal-conditioned policies and aiming maps; shared by the strand libraries | `Core/Fin` |
+| `Models/Goals` | Goal labels and meaning maps (L6), for reach goals and waypoint-sequence goals: goal families, and goal sets with volumes (rulings 3, 8 and 21); the modeller's record of the other players (decision 6): the believed joint behaviours for each aim and without a goal; shared by the strand libraries | `Core/Fin` |
 | `Models/Domains` | Domains (decision 16): classes of event game forms with their goal and policy data, each with the statements that the named operations do not lead out of it; the operations on models that axioms speak about (products, prepending, adding a human, a goal or a final state, splitting and merging) | `Core/Fin`, `Models/Goals` |
 | `Models/Sync` | The first domain: synchronous rounds of equal length, a state that everyone observes at each step, one robot; the EMPO paper's stochastic game form (terminating) and its interpretation as an event game form | `Core/Fin`, `Models/Domains` |
 | `Axiomatics/` | `Axiomatics/Classical`: established theorems as named hypotheses (rule 8a), each with its source, shared by all strands; the representation results Q1 to Q3 (task 3.8) | Mathlib |
@@ -3143,7 +3643,7 @@ module table, extended by the layers of decision 17.
 | `Bridges/Mathlib` | Bridges of finite distributions into Mathlib's `Convexity.StdSimplex` and, for real scalars, into `PMF` (task 1.11); part of the main library, outside `Core/` | `Core/Dist`, Mathlib |
 | `RevealingGoals` (copied) | The goal-revelation paper's Lean development, copied from its repository at commit 56efe0f (MIT licence) as a Lake library outside the default build; it compiles unchanged under this project's versions; later it may be renamed or rebased on the core, each change recorded in its README (task 3.10) | Mathlib |
 | `Bridges/RevealingGoals` | Planned (task 3.10): bridge theorems into `RevealingGoals` (its `Game`, capability, individual power, `KlyubinEmpowerment`); a Lake library of its own, outside the default build | `Power/Metrics`, `RevealingGoals` |
-| `Bridges/GameTheory` | Bridge theorems into GameTheory's types, for real scalars, discount rate 0, a fixed start state and resolved ambiguity; the target for sequential models is `FOSG.Game`, never `Stochastic.Game`; a Lake library of its own, outside the default build (question A2, answered) | `Core/Fin`, `Models/Sync`, `Bridges/Mathlib`, GameTheory at a pinned release tag |
+| `Bridges/GameTheory` | Bridge theorems into GameTheory's types, for real scalars, discount rate 0 (with the batch: the weight 1 on every move, and uncorrelated behaviour), a fixed start state and resolved ambiguity; the target for sequential models is `FOSG.Game`, never `Stochastic.Game`; a Lake library of its own, outside the default build (question A2, answered) | `Core/Fin`, `Models/Sync`, `Bridges/Mathlib`, GameTheory at a pinned release tag |
 | `Examples/` | Exact examples: the EMPO paper's situations, small economies on finite grids, the Heitzig–Hiller figures (they exist in the responsibility library and are reused from there) | all |
 | `Trial/` | Trial definitions (Stage 2); a Lake library of its own, outside the default build; not imported by the root file or by any file of the main library (checked by script, task 0.6) | all |
 
@@ -3418,6 +3918,10 @@ linear backward-induction machinery that every linear metric will use.
   - At every draw of non-zero weight the menu is not empty and has no repetitions, and chance has
     a single action.
   - Terminal states: the states at which R⁰ has no draw (L4).
+  Amended by the batch (rulings 1, 7 and 20; step 2 of the batch): the discount weights and the
+  occupation kernels go, and the game form holds, for every move, the law of its waiting time
+  (`hold`); well-formedness loses the clauses on discount weights and on occupation weights and
+  gains one on `hold` (L4, L7).
 - 1.3 Policies, policy profiles and resolutions of ambiguity; closing a model,
   Q^ω = R^ω ∘ π ∘ L; path laws as finite compositions. A policy reads the label, that is the event
   type and the owner's information state; a profile is legal if at every label it puts weight
@@ -3426,6 +3930,11 @@ linear backward-induction machinery that every linear metric will use.
   resolution of ambiguity is a policy of the ambiguity agent on its information states; the
   extensive-form view resolves ambiguity per history instead (default; question B6). Histories
   record the actions taken, so that path laws and goals can refer to them (Section 5.1).
+  Amended by the batch (rulings 4, 12 and 24; step 3 of the batch): profiles stay for individual
+  policies; believed joint policies are added, the machinery reads state policies, and a model is
+  closed with the own policy and the believed behaviour and, where a metric's rule takes one, a
+  resolution of ambiguity (Section 4.3); the discounted law of a move is its undiscounted law
+  reweighted by the metric's weight of the move (Section 5.3).
 - 1.4 The linear system V = c + KV for kernels that lower the rank: existence and uniqueness by
   backward induction, for values in a module over the field (L5); monotonicity in the constant c,
   which the compiled sketch proves (`linSolve_mono`); monotonicity in the kernel K and
@@ -3498,6 +4007,10 @@ linear backward-induction machinery that every linear metric will use.
   for real scalars, into `PMF`. A kernel whose rows have mass at most one maps to a `PMF` kernel
   with one added absorbing state; count kernels and occupation kernels have no image
   (question A2, answered).
+  Amended by the batch (rulings 1 and 7): "rate 0" becomes the weight 1 on every move, and
+  occupation kernels are no longer data of a model; the bridge to `PMF` takes the weight of each
+  move, under the hypothesis that the weights lie in [0, 1], and a state policy
+  (`notes/model-design.md`, Section 2.12).
 - 1.12 The list of states for the table evaluator (L15): a function that lists the states
   reachable from a start state in an order that the table accepts (every state before the states
   it moves to), with a proof that its output passes the check of the table.
@@ -3542,6 +4055,11 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   Done (3 December 2026): `Trial/Power/Data.lean`, specified in Section 6.1 of
   `notes/power-axiomatics.md`. The aiming map and the policy model of the AI players are arguments
   of the objects of (c), of the existing types, not stored data.
+  Amended by the batch (rulings 3, 4, 8, 12, 19, 21, 22 and 25; its steps 5 to 7): the data of (a)
+  become the world model with its importance measure Ψ, goal families and goal
+  sets with volumes, and the modeller's record of the other players with the relevant humans and the
+  believed joint behaviours for each aim and without a goal; the goal weights, the goal-averaging
+  measure and `PowerData.stateWeight` go (`notes/model-design.md`, Sections 4 to 6).
   (b) The first domain (decision 16), the EMPO paper's setting under its coverage condition (G1),
   written in both representations: as a predicate on event game forms with the goal and policy data
   of (a), and as a type of its own, the paper's stochastic game form built on the core's
@@ -3559,6 +4077,10 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   of the domain; the same holds for the occupation mass of one step. The predicate is `IsSync G D r
   stage`, without a clause on discount weights or occupation, and the interpretation map takes the
   time model of its image as two arguments.
+  Amended by the batch (rulings 2, 12, 20 and 38; its step 7): a model of the first domain carries
+  durations (the law `fixed 1` on the move that ends a round, `none` before it) and is given
+  directly with π_H(g_h) and π⁰_H, and the interpretation map takes no time data as arguments
+  (`toGame F`; `notes/model-design.md`, Sections 2.11 and 8.2).
   (c) The abstract objects (task 3.8 (b)): each level of the power metrics, and the trajectory
   count, as a function on the models of the domain of (b), without a formula. Their signatures are
   also written for event game forms in general, so that the core is known to carry them when the
@@ -3567,6 +4089,12 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   `notes/power-axiomatics.md`: six types on the models of the first domain as a type, and six on
   event game forms with data, which serve as the general signatures and as the objects of the first
   domain as a predicate.
+  Amended by the batch (rulings 12, 27, 30 and 36; its step 8): an object is a function of a world
+  model, the modeller's record of the other players, the metric's discount rule (`DiscountRule`) and
+  the own policy, stated for models without exits and without blind spots; `GACObjectAt` is the form
+  of a candidate that takes data at blind spots. For the other orders of aggregation four objects
+  per human are added, `ITPObject` and `ILPObject` with their versions of the first domain
+  (`notes/model-design.md`, Sections 6.7 and 8.1).
   (d) The operations on models that the axioms speak about (task 3.8 (b)), each with the statement
   that it does not lead out of the domain; for the product of (I7) and its analogues, each reading
   (question E2).
@@ -3579,15 +4107,30 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   two models with horizons has the smaller horizon and that equal horizons are kept along a play.
   Two other readings of the product are named and not defined. The operations on value profiles are
   left to (e).
+  Amended by the batch (rulings 4, 12 and 19; its step 8): the operations act on the record. Adding
+  a goal (`HumanModel.addGoal`) is proved to stay in the first domain as a predicate
+  (`IsSync.addGoal`). The synchronous product of two records is defined (`HumanModel.prod`, with
+  `WorldModel.syncProd`). Found there: the product of two members of the first domain as a
+  predicate, as defined, need not be a member (`SyncExample.syncProd_not_hidden`); the statement
+  `IsSync.prod` carries a hypothesis that excludes the case and is not proved, and how the product
+  is repaired is the user's choice (decision 16). The product on the first domain as a type is not
+  affected (`notes/model-design.md`, Sections 8.3 and 8.4).
   (e) The paper's 35 axioms as predicates on the abstract objects and the domain (task 3.8 (c)); the
   representation results Q1 to Q3 as named hypotheses (rule 8a); and the statements of the first
   theorems of Phase A: the form of GAC that (C1) to (C6) imply, the necessity statement of the IP
   level, and the conflict between (C3) and (I7).
+  The axioms are stated first for models without exits (ruling 12). Axiom (C1) is formalised without
+  its clause on averaging, and every other axiom as printed (ruling 22). Part (e) is specified on
+  the types of the batch, which is complete (`notes/model-design.md`, Section 10.4). Until the user
+  has chosen how the product is repaired on the predicate (decision 16), the axioms about products
+  are stated on the first domain as a type.
   (f) The tests of the core's shape that Section 6.2 assigns to this task: holding times under L4,
   the recursion for ρ = 1 under L5, path-dependent cells under L6, policies under full observation
   and joint goal-conditioned policies under L11, the joint recursion of decision 13 under L12. They
   use recursions of the paper's kind as *shape tests*, named as such; they are not definitions of
   metrics, and Phase A of Stage 3 does not use them.
+  The test of joint goal-conditioned policies under L11 is overtaken: the believed behaviour is a
+  joint policy on the tuple of the information states (rulings 4 and 12).
   GAC, the trajectory count, IP, PP, TP, LP, the exact layer and the power-law policy are not
   defined here (the user, 3 December 2026). They enter in Stage 3 after the axioms of their level
   (Phase B), as the forms the axioms select or as candidates in a verdict matrix; the questions
@@ -3637,7 +4180,9 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   this file; in Stage 4 the five variants first and the main measure second, with every claim
   stated per measure.
 - 2.4 Assistance games: the optional utility label; the AI player's belief as a conditional
-  probability; the value as an expected discounted sum.
+  probability; the value as an expected discounted sum. Utility goals are a goal family without a
+  volume, the prior over them is a probability that belongs to `CIRL`, and the human's own
+  discounting is part of the utility goal (ruling 21).
 - 2.5 World-model updating in the sense of belief updating (Section 5.7): an AI player's memory
   and Bayes filter; model hypotheses ϑ chosen by an initial chance or ambiguity move.
 - 2.6 Extension point A: a model code with a meaning map into finite models, inside a mental state;
@@ -3672,13 +4217,15 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   coincide are resolved by a fixed order plus hidden information.
 - 2.13 An entity as a player (Section 5.1): a two-level example in which one coarse player stands
   for two finer players (two humans in a household, or a fleet of two robots); the condition that
-  the coarse player's behaviour is realisable by its members; the annotation with the members'
-  additive quantity, which is the powerlessness mass for humans and, for a fleet, the additive
-  quantity of the fleet aggregate F (default; question C14).
+  the coarse player's behaviour is realisable by its members; the members' additive quantity as an
+  input of the metric's formula at that blind spot, held next to the metric (ruling 16), which is
+  the powerlessness mass for humans and, for a fleet, the additive quantity of the fleet aggregate F
+  (default; question C14).
 - 2.14 A trial bridge into GameTheory, statements only: the tiny model of task 1.8 compiled into
-  GameTheory's `FOSG.Game`, for real scalars, discount rate 0, a fixed start state and resolved
-  ambiguity. It is written at the start of Stage 2, because the bridge constrains L3, L4 and L7,
-  and it is the first file that needs GameTheory as a Lake dependency (question A2, answered).
+  GameTheory's `FOSG.Game`, for real scalars, discount rate 0 (with the batch: the weight 1 on every
+  move), a fixed start state and resolved ambiguity. It is written at the start of Stage 2, because
+  the bridge constrains L3, L4 and L7, and it is the first file that needs GameTheory as a Lake
+  dependency (question A2, answered).
   The dependency is added pinned at GameTheory's release tag. The maintainer is contacted after
   the trial, when a bridge theorem is planned, with a text that the user approves then (question
   B7, answered 3 December 2026). The specification of the trial is in `notes/gametheory.md`
@@ -3687,10 +4234,14 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   well-formed real game form, with every proof field of GameTheory's structures proved; one
   statement, on the law of the state, is left without proof. L3, L4 and L7 need no change; the
   file's header lists the findings and the awkward spots.
+  Amended by the batch (rulings 4 and 12): the bridge is about profiles, and that the behaviour is
+  uncorrelated is a hypothesis of it (L16).
 - 2.15 World-model updating in the sense of model revision (Section 5.7): one coarse state–action
   pair delegated to a sub-model, with its guarantee and ceiling, that is the lower and the upper
-  bound over the unresolved choices, computed from the sub-model and not stored. How nested
-  models enter the hierarchy is open (question C22).
+  bound over the unresolved choices, computed from the sub-model and not stored: inputs of the
+  metric's formula at that blind spot of the coarse model (ruling 16). How nested models enter was
+  open (question C22); question C22 is overtaken by rulings 11 and 13 to 16, and models of partial
+  scope are designed anew at Stage 6 (Section 5.9).
 - 2.16 The aspiration rule as a decision rule with memory, next to task 2.8: a policy together
   with a memory update, on a model augmented by a memory type. First with the aspiration as a
   function of the AI player's history of states and own actions, stored as a finite label with a
@@ -3767,6 +4318,10 @@ moves when it is proved, since the library admits no `sorry`. Neither is reworde
   event game forms with their goal and policy data, in the representation fixed at Checkpoint 2, not
   a model type beside the core. That the paper's metrics on it agree with the framework's is task
   3.1 (Phase B).
+  Amended by the batch (rulings 2, 12, 22 and 28; decision 16): a domain is a set of pairs of a
+  world model and the modeller's record; the models of the first domain are given directly with
+  π_H(g_h) and π⁰_H, every goal has the volume 1, the move that ends a step has the law `fixed 1`,
+  and the paper's candidate is defined on the models with a constant population.
   (b) The abstract objects: each level as a function on the models of the domain, with no formula
   (task 2.1 (c)); that a level reads only what the level below delivers is an axiom ((I1), (P0),
   (T1), (L1)), not part of its type. And the operations on models that the axioms speak about
@@ -3781,6 +4336,10 @@ moves when it is proved, since the library admits no `sorry`. Neither is reworde
   paper's codes (C1)–(C6), (I1)–(I7), (P0)–(P8), (T1)–(T8), (L1)–(L5); an axiom under another
   reading of an operation, a modified axiom and a new one (for example those that select the GAC
   level's f and F) get new codes, recorded in Section 2 of `notes/power-axiomatics.md`.
+  The axioms are stated first for models without exits (ruling 12). Axiom (C1) is formalised without
+  its clause that the others' policy "is averaged over all possible goals": the capability depends
+  only on the probabilities of trajectories under π_r and π_H(g_h) (ruling 22 (i)); every other
+  axiom is formalised as printed.
   (d) Necessity and consistency: what the axioms imply, level by level in the order of the chain,
   GAC, IP, PP, TP, LP (the user, 3 December 2026): GAC with the further axioms that fix f and F,
   then each level on the forms below it, through the reductions to Q1–Q3 (below). The
@@ -3812,7 +4371,8 @@ moves when it is proved, since the library admits no `sorry`. Neither is reworde
   work, whose prompt log is in private storage; may change). (1) Axioms first: a level's work starts
   from its axioms and the operations they use, never from a candidate formula. (2) An axiom
   glossary: code, informal statement, source (as printed, modified, new, a draft of the user), Lean
-  statement; a code keeps its meaning. (3) A loop driven by the user's questions, proposed axioms,
+  statement; a code keeps its meaning, and the entry for (C1) notes the one clause that is left out
+  (ruling 22). (3) A loop driven by the user's questions, proposed axioms,
   constructions and small test cases: a precise version with its ambiguities named; a quick
   prototype check, reported as p✓ or p✗ (rule 7); Lean proofs and counterexamples by agents in the
   background, one Lean step at a time (rule 39), so the user can go on asking. (4) Candidate
@@ -3857,9 +4417,10 @@ moves when it is proved, since the library admits no `sorry`. Neither is reworde
   that copy is the current version is to be confirmed with the user (question D16).
 - 3.5 Goals, in `Models/Goals`, needed by steps G1 to G6. The labels and meaning maps of Stage 1,
   for reach goals and for waypoint-sequence goals, are there since task 2.18; this task adds the
-  library version of what task 2.1 (a) tried beyond them (goal weights, the goal-averaging measure,
-  the weight on the states with Assumption A), an example of a goal about goals, and the predicates
-  for the special goal types of Section 5.5.
+  library version of what task 2.1 (a) tried beyond them, as the batch has replaced it: goal
+  families and goal sets with volumes in place of the goal weights, without a goal-averaging measure
+  (rulings 3 and 21), and the landing bound with Assumption A; an example of a goal about goals, and
+  the predicates for the special goal types of Section 5.5.
 
 *Phase B: formulas and their consequences (tasks 3.1, 3.2, 3.3, 3.6, 3.7, 3.9 and 3.10).* For each
 level it begins once Phase A has delivered that level's form, or its impossibility theorems and the
@@ -3870,36 +4431,37 @@ user's choice among the candidates. Until then a formula appears here only as a 
   special case; GAC, IP and PP agree; LP agrees under per-event aggregation (ρ = 1). The paper's
   goals are reach goals (sets of states, attained at the first visit). The statement fixes six
   points (Section 5.6). (a) The rank is derived from the paper's acyclicity; in examples over ℚ it
-  is supplied explicitly. (b) The humans' joint policy is a product of per-human policies,
-  π_ℋ(s, g) = ∏_h π_h(s, g_h); a correlated π_ℋ, or one in which a human's action depends on the
-  other humans' goals, is outside the theorem, or needs a chance sub-move that draws a
-  recommendation for each human, hidden from the others (default; question C1). (c) Both weight
-  objects are named: the weight of a goal in the sum over goals of IP, a general function into the
-  scalar field (1 per label in the flat case), and the probability measure, per state, with which
-  the goal-conditioned policies of the other humans are averaged (uniform in the flat case)
-  (default; question C1). (d) The continuation value of GAC at a terminal state s is 1[s ∈ g], and
-  those of the LP sum are derived from it; under the time integral of decision 2 the theorem reads
-  "occupation form = κ · per-event form", with κ = (1 − γ_r)/ω_r. (e) The paper's results are stated
-  for one discount factor γ_h common to all humans; the core keeps one rate per human. (f) The
+  is supplied explicitly. (b) The models of the first domain are given directly with π_H(g_h) and
+  π⁰_H; the paper's setting is the special case `PaperSetting`: the believed behaviour is
+  uncorrelated at the draws, and the players other than h do not react to the aim of h (rulings 4,
+  12 and 22; Section 5.6). The earlier point (b), the product hypothesis with a chance sub-move for
+  correlated behaviour, is overtaken. (c) There is no goal-averaging measure (ruling 3); the weight
+  of a goal is its volume, 1 for every goal of the first domain (ruling 12). (d) The continuation
+  value of GAC at a terminal state s is 1[s ∈ g], and those of the LP sum are derived from it; under
+  the time integral of decision 2 the theorem reads "occupation form = κ · per-event form", with κ =
+  (1 − γ_r)/ω_r. (e) The paper's results are stated for one discount factor γ_h common to all
+  humans; a metric's rate rule may give each human a rate of its own (ruling 27). (f) The
   policy profiles of the two models correspond at the level of the waypoint chain (one composed
   kernel per event); the correspondence is stated explicitly, and this part of the task has a time
   box.
 - 3.2 GAC as a linear metric. Individual power in its two definitions (Section 5.6): (a) the paper's
   I_h for any goal set, computed pointwise from the GAC values, in the exact layer as the
   count-level quantity Σ_g C^ζ with natural ζ and over ℝ through logarithms; (b) the weighted
-  trajectory count, defined by its count kernel, with the recursion V = 1 + K_h V under the stepwise
-  hypothesis (default; question B5). The count takes an aiming map as an argument (per target and
-  label, a policy of the human); its canonical instance is the map induced by π_h where the labels
-  include the one-step targets, and the identity of the count with Σ C^ζ over the goals that are
-  sequences of waypoints is a theorem under the stepwise hypothesis (default; question B5). The
-  agreement theorem of the two for the common case: the goal set of all trajectories on a tree,
-  stepwise policies and weight 1 (a sufficient condition). A statement of which of the paper's
-  axioms the weighted count satisfies (it replaces paper axiom (I1)). The Bellman equation of
-  LP for ρ = 1, proved for the positive sum of the linear core, with the paper's form as a
-  corollary.
-  General ρ only as a definition for natural ρ in the synchronous case with deterministic holding
-  times, or deferred to the measurable layer (default, to be confirmed; register EM-9; moved here
-  from task 2.1, like question B1).
+  trajectory count, defined by its count kernel, with the recursion V = 1 + K_h V under Assumption T
+  (ruling 19). The count reads the believed behaviour for each aim from the modeller's record; it
+  takes no aiming map as an argument (ruling 19). That it is the integral, over the trajectory goal
+  set at the finest resolution, of the contributions μ(g)^(1−ζ)·C(g)^ζ of its goals is the agreement
+  theorem, under Assumption T, with boundary values 0 and with K = 0 at the states of Ψ-measure 0
+  (Section 5.5; `notes/model-design.md`, Section 5.4). Its special case: the goal set of all
+  trajectories on a tree, under Assumption T and with volume 1 (a sufficient condition). A statement
+  of which of the paper's axioms the weighted count satisfies (it replaces paper axiom (I1)). The
+  Bellman equation of LP for ρ = 1, proved for the positive sum of the linear core, with the paper's
+  form as a corollary. General ρ only as a definition for natural ρ in the synchronous case with
+  deterministic holding times, or deferred to the measurable layer (default, to be confirmed;
+  register EM-9; moved here from task 2.1, like question B1).
+  Open (question 1 of `notes/model-design.md`, Section 11.3): whether ρ = 1 is accepted for the
+  candidates that are to satisfy the truncation axiom (rulings 29 and 31), with ρ ≠ 1 kept as a
+  candidate that is known to fail it. Recommended there: accept ρ = 1.
   Open (question B1; register S3-1): whether the logarithmic scales over ℝ stay the paper's, get the
   proposed factors 1/ζ, 1/ξ and 1/(ηρ) with each level built on the normalised level below and 1/η
   on T, or get them for I_h, P and L only. Working default: the exact layer is stated on count-level
@@ -3941,9 +4503,10 @@ user's choice among the candidates. Until then a formula appears here only as a 
   normalised I_h, with the bound k ≤ 2^ξ − 1. Working default: the corollary is stated in log-free
   form for a binary choice, with a natural exponent, and "bit" is not used for the normalised unit.
 - 3.9 Bridges to GameTheory, in the separate bridge library (decision 8; Section 7.3): the path law
-  and the rate-0 expected values of an embedded EMPO model agree with those of its image in
-  GameTheory, with `FOSG.Game` as the target and `runRandomizedFor` for the path law. A bridge holds
-  for real scalars, rate 0, a fixed start state and resolved ambiguity. These bridges are
+  and the expected values at the weight 1 on every move (before the batch: at rate 0) of an embedded
+  EMPO model agree with those of its image in GameTheory, with `FOSG.Game` as the target and
+  `runRandomizedFor` for the path law. A bridge holds for real scalars, the weight 1 on every move,
+  uncorrelated behaviour (L16), a fixed start state and resolved ambiguity. These bridges are
   cross-checks with a time box (question A2, answered; question C17).
 - 3.10 The goal-revelation paper (`notes/revealing-goals.md`). (a) Done (the user's decision of 3
   December 2026, option (ii) of the note): the paper's Lean development is copied into this
@@ -4036,6 +4599,11 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   Open (question C6; register ST-16): which moves of an embedded tree carry the waypoint flag, and
   so what "within an event" covers there; no source decides this. Working default: the moves that
   land in an outcome node, so that a whole embedded tree is one event.
+  The statement stands for profiles. For a believed joint policy a reordering of the hidden
+  sub-moves permutes the conditional laws of the joint law, so the statement is extended to believed
+  joint policies or kept for profiles (rulings 4 and 12; `notes/model-design.md`, Section 3.3). The
+  properties of the record that speak of what the players other than h do are stated event by event
+  and do not depend on the order (Section 6.3 there).
 - 4.5 Steerability, in the two settings of the steerability note (Section 5.7; task 2.2). (A)
   Behaviour cells, on any finite model: the capabilities p and q, S_r⁺ and S_r, and the fleet
   aggregates, F as the default and F⁰ as a named variant, each with its additive quantity; the
@@ -4140,30 +4708,34 @@ beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 
 
 *Tasks.*
 
-- 6.1 Hierarchical models as in Section 5.9: a partially ordered set of levels, state maps, action
-  refinements, actor maps, commutation; priors per level, with consistency as a property;
-  annotations per metric at each level.
-  Open (question C22; register HX-1): the hierarchy of Section 5.9 (global levels, total state maps,
-  one option per coarse action) does not express the nested-model drafts (a local sub-model beneath
-  a single state–action pair, a set of implementations per coarse action, containment as the
-  relation between levels). Alternatives: (a) add local refinement to Section 5.9; (b) keep
-  Section 5.9 and treat nested models as flat models with ambiguity moves and a refinement
-  relation, which must still meet requirement R7; (c) add action aggregation as a fourth reduction,
-  with the sets in `Core/Sets`. Working default: (b) until this stage, where (c) is examined if (b)
-  does not meet R7; this task is reworded after the user's choice.
+- 6.1 Families of models of partial scope (rulings 11 and 13 to 16; Section 5.9), designed anew at
+  this stage: several models of one modeller that overlap only in parts of reality, each described
+  by the part of reality that it covers and by how coarsely it describes it; links between models,
+  with partial maps, and the law of where a narrower model is entered in the link (ruling 24);
+  consistency and containment as named properties, not laws (ruling 15); the inputs of the metrics
+  at the blind spots of a model, computed from finer models of the same modeller or estimated
+  (ruling 16). The hierarchy of items 1 to 3 of Section 5.9 (a partially ordered set of levels,
+  total state maps, action refinements, actor maps, commutation; priors per level, with consistency
+  as a property; annotations per metric at each level) does not meet rulings 11 and 16.
+  Question C22 (register HX-1) is overtaken: local refinement beneath a part of a coarser model must
+  be native, alternative (a) below or something more general (ruling 11). The alternatives were: (a)
+  add local refinement to Section 5.9; (b) keep Section 5.9 and treat nested models as flat models
+  with ambiguity moves and a refinement relation, which must still meet requirement R7; (c) add
+  action aggregation as a fourth reduction, with the sets in `Core/Sets`. The working default (b)
+  lapses.
 - 6.2 Exactness, which is a property per metric: a reduction is exact for a metric when the metric
-  commutes with it, through the annotations and not through the dynamics alone. The macro model is
-  exact, in this sense, for policies restricted to its options; its count annotations come from the
-  fine model, because counts are not determined by the coarse dynamics or by a set of options. Exact
-  aggregation in the two forms of the trajectory-power note (the lemmas of task 1.6): under
-  unresolvability the averages of the trajectory count over cells, taken with the importance measure
-  Ψ, are exact, with ζ-power means over source cells (the note's Lemma 14); under strong lumpability
-  the count is exact at every state (its Proposition 33). What aggregates exactly is the Ψ-average
-  of the count; cell averages inside PP and LP are an approximation. One-sided bounds otherwise,
-  with the hypotheses of the note's Proposition 18 (its Assumptions A and B) and Proposition 20 (its
-  Assumption A, and no part of a cell is harder to aim at than the cell as a whole); where they
-  fail, aggregation can overstate the count, which an acyclic counterexample shows (the note's own
-  example is cyclic).
+  commutes with it, through the inputs at its blind spots and not through the dynamics alone. The
+  macro model is exact, in this sense, for policies restricted to its options; its count inputs are
+  computed from the fine model, because counts are not determined by the coarse dynamics or by a set
+  of options. Exact aggregation in the two forms of the trajectory-power note (the lemmas of task
+  1.6): under unresolvability the averages of the trajectory count over cells, taken with the
+  importance measure Ψ, are exact, with ζ-power means over source cells (the note's Lemma 14); under
+  strong lumpability the count is exact at every state (its Proposition 33). What aggregates exactly
+  is the Ψ-average of the count; cell averages inside PP and LP are an approximation. One-sided
+  bounds otherwise, with the hypotheses of the note's Proposition 18 (its Assumptions A and B) and
+  Proposition 20 (its Assumption A, and no part of a cell is harder to aim at than the cell as a
+  whole); where they fail, aggregation can overstate the count, which an acyclic counterexample
+  shows (the note's own example is cyclic).
 - 6.3 Error bounds for the synchronous discretisation of expected-value metrics, in terms of event
   rates and the step length.
 - 6.4 Brackets for responsibility on macro models. What is bracketed is the likelihood of the
@@ -4174,20 +4746,21 @@ beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 
   below a decision of the assessed group; bounds on degrees are an open task per measure, each with
   its own definition. Soundness and monotonicity under refinement are stated with their hypotheses:
   consistency (in the analyst's hierarchy a proof obligation derived from the finer model),
-  non-emptiness and, for stored summaries, accumulation. The optima are taken state by state, so the
-  theorems assume that the optimising mover's information map determines the state
-  (default; question D11).
+  non-emptiness and, for inputs kept from before a refinement, accumulation. The optima are taken
+  state by state, so the theorems assume that the optimising mover's information map determines the
+  state (default; question D11).
 - 6.5 Consistency under updates: a refinement reduces back to the old model, exactly or inside its
   brackets, under the hypotheses of task 6.4. For linear metrics under fixed policies a local
   refinement leaves the rest of a coarse model unchanged. For minimum and maximum metrics and for
-  policy-optimised summaries only the stored data of the rest are unchanged: values change at all
-  ancestors, and summaries upstream stay sound but are no longer optimal (default; question C21).
-  Design counterexample over ℚ: the example `ex:drop` of the older nested-model draft, in which
-  replacing a stored summary on refinement lowers the computed value, so that monotonicity needs
-  accumulation.
+  policy-optimised summaries only the data of the rest are unchanged: values change at all
+  ancestors, and the inputs computed upstream from them stay sound but are no longer optimal
+  (default; question C21). Design counterexample over ℚ: the example `ex:drop` of the older
+  nested-model draft, in which replacing a kept summary on refinement lowers the computed value, so
+  that monotonicity needs accumulation.
 - 6.6 Entities as players (Section 5.1): realisability of a coarse player's behaviour by its members
-  (exactness), one-sided bounds otherwise; power annotations for entities that stand for several
-  humans; an entity's responsibility at the coarse level compared with its members' group
+  (exactness), one-sided bounds otherwise; the members' power quantities as inputs of a metric at
+  that blind spot (ruling 16) for entities that stand for several humans; an entity's responsibility
+  at the coarse level compared with its members' group
   responsibility at the finer level. The candidate theorems for this comparison are in the library:
   merging two members of a group into one agent leaves five of its measures unchanged, among them
   variants 0 and 1 of Heitzig and Hiller; for three others, among them the library's main measure,
@@ -4206,11 +4779,21 @@ not counts, because it adds waypoints.
 *Tasks.*
 
 - 7.1 The measurable event game form with Mathlib kernels; the path law by finite composition;
-  rank-bounded termination.
-- 7.2 Agreement: the finite layer is the discrete case of the measurable layer (for real
-  scalars), via R^ω and O^ω.
+  rank-bounded termination. The state spaces are standard Borel, and the core reads the laws of
+  motion only through the pre-event kernel κ and the occupation kernel O, which has no rate, under
+  named properties: measurability, agreement of the two, time consistency, no accumulation of events
+  (ruling 34 (1); their form is proposed, `notes/model-design.md`, Section 2.13). Diffusions are
+  admitted as assumed kernels from this task on: a model posits κ and O with the named properties
+  without constructing them (ruling 34 (3)).
+- 7.2 Agreement: the finite layer is the discrete case of the measurable layer (for real scalars),
+  via the pre-event kernel and the occupation kernel; a metric's discounted kernels are derived on
+  both sides.
 - 7.3 Flows (`Models/Flows`): flows with hazard and threshold events (piecewise-deterministic
-  processes); the proposition on flows from the trajectory-power note.
+  processes), the only class that is built for now (ruling 34 (2)); the proposition on flows from
+  the trajectory-power note. The task builds the class with players (modes, locally Lipschitz vector
+  fields, event intensities, guards, landing kernels) and proves the statement proposed in
+  `notes/model-design.md`, Section 2.13: its data give κ and O with the named properties, and no
+  accumulation of events holds if no forced event comes within a fixed time after any event.
 - 7.4 Truncation error bounds: geometric tails under a terminal hazard, Poisson tails under a time
   horizon. Both are derived from the bound of the finite layer, which has no intensities: for a
   bounded metric the error of a cut after n events is at most the range times q^(n+1), where q < 1
@@ -4221,15 +4804,18 @@ not counts, because it adds waypoints.
   If the proposed amendment of decision 11 in Section 5.3 is approved (the termination event is
   not a waypoint, and the count at the terminal state is 1), this task also proves that under a
   terminal hazard at a constant rate λ_∂ the count is the count at the rate ω_h + λ_∂
-  (question C25; register CO-13).
+  (question C25; register CO-13), in the form restated for weights, with its hypotheses (decision
+  11; Section 5.3).
 - 7.5 LP in continuous time with ρ = 1 (decision 2): restate the axioms for aggregation over time
   and derive the integral form.
-- 7.6 Later and optional: diffusions with state-dependent intensities via Feynman–Kac, if the
-  stochastic-calculus libraries allow it. First check what the pinned Mathlib (`v4.36.0`) offers: it
-  has a file on Brownian motion (`Mathlib/Probability/BrownianMotion/Basic.lean`); whether it has an
-  existence proof or stochastic integration was not established in Stage 0. Record the resulting
-  dependency of `Models/Diffusions`, the module that this task adds beside `Models/Flows`, in
-  Section 7.3.
+- 7.6 Later and optional: the construction of diffusions with state-dependent intensities via
+  Feynman–Kac, if the stochastic-calculus libraries allow it; until then they are admitted as
+  assumed kernels (task 7.1; ruling 34 (3)). First check what the pinned Mathlib (`v4.36.0`) offers:
+  it has Brownian motion (`Mathlib/Probability/BrownianMotion/`) and the Kolmogorov–Chentsov
+  condition, but no stochastic integral (`notes/model-design.md`, Section 2.13). Record the
+  resulting dependency of `Models/Diffusions`, the module that this task adds beside `Models/Flows`,
+  in Section 7.3. Partial differential equations enter by spatial discretisation, as models of
+  finite dimension (ruling 34 (4)).
 
 *Checkpoint 7.* The agreement theorem; one continuous example; the truncation bound; a claims audit;
 a checkpoint note.
@@ -4723,25 +5309,35 @@ marked at R2 and at R11.
 - **R1 One semantics.** A single object from which all metric families are defined, without copies
   of states, policies or information for each strand.
 - **R2 Hierarchy with weights.** Coarse models are derived from finer ones by explicit reductions in
-  time, space and actors. Each reduction carries the weights and other data that a metric needs, and
-  every metric commutes with every reduction, exactly or within a stated bound.
+  time, space and actors. The weights and other data that a metric needs at a reduction are inputs
+  of the metric's formula at the blind spots of the coarse model, computed from the finer model or
+  estimated, and held next to the metric, not data of the model (ruling 16). Every metric commutes
+  with every reduction, exactly or within a stated bound.
   Open (question C22; register HX-1): reductions in time, space and actors do not express the
   nested-model drafts, in which a single state–action pair is refined by a local sub-model and a
   coarse action stands for a set of options. The alternatives are (a) local refinement added to
   Section 5.9, (b) nested models as flat models with ambiguity moves and a refinement relation,
   and (c) action aggregation as a fourth reduction. Working default: (b) until Stage 6; (c) is
-  examined there if (b) does not meet R7. R7 stands whichever alternative is chosen.
+  examined there if (b) does not meet R7. R7 stands whichever alternative is chosen. Overtaken by
+  rulings 11 and 13 to 16: models of partial scope must be natively possible, with local refinement
+  beneath a part of a coarser model, and they are designed anew at Stage 6 (Section 5.9).
 - **R3 Continuum allowed, not required.** Every definition has a finite, computable instance.
   Continuous time and state are generalisations whose finite special cases provably coincide with
   the finite layer. The EMPO paper's recursion is a special case at the level of theorems.
 - **R4 Epistemic states of non-AI players in the state.** Beliefs, memory, observations and,
   optionally, actual goals are components of the state. Behaviour depends on the state only through
-  the information map. Wrong beliefs and forgetting are allowed.
+  the information map; a believed joint behaviour reads the tuple of the information states of the
+  believed players (ruling 12). Wrong beliefs and forgetting are allowed. A modeller's belief about
+  the present state of its own model is no component of that model's states: it is a separate item
+  of the modeller's state (rulings 13 and 23; `notes/model-design.md`, Section 7.3).
 - **R5 Epistemic states of AI players.** An AI player's information state is explicit, updated by a
   lawful filter, and available to the quantities that concern non-AI players, which depend on what
   the AI player will do.
 - **R6 No simultaneity at the bottom.** One mover per move. Simultaneity arises only from hidden
-  information or from coarse-graining.
+  information or from coarse-graining. A correlated believed selection is a case of coarse-graining
+  (ruling 18): it is written move by move, and after its selection a mover's information state
+  records its own sub-move of the current event, which only the later factors of the joint law read
+  (default, to be confirmed; question 3 of `notes/model-design.md`, Section 11.3).
 - **R7 Ambiguity.** Non-probabilistic uncertainty is a first-class part of the framework: ambiguity
   nodes in responsibility, sets of probabilities in world models, nested models with ambiguity.
 - **R8 Goals as properties of histories.** Reach goals and sequences of event outcomes (EMPO),
@@ -4758,14 +5354,15 @@ marked at R2 and at R11.
   Open (Stage 2, trial of task 2.2).
 - **R9 Non-maximising decision rules.** Policies of AI players may be prescribed functional forms,
   such as the power-law policy or constraints on LP and on aggregate steerability, not only optima.
-  Steerability is used at discount rate 0. By its sources, a constraint on aggregate steerability
-  is slack in models with a finite horizon and needs a stationary, discounted definition, which
-  does not exist yet; it is open, and it may not fit design principle 3 of Section 5.1
-  (discounting inside the capabilities).
+  Steerability is used with the weight 1 on every move. By its sources, a constraint on aggregate
+  steerability is slack in models with a finite horizon and needs a stationary, discounted
+  definition, which does not exist yet; it is open, and it may not fit design principle 3 of Section
+  5.1 (discounting inside the capabilities).
 - **R10 Lean discipline.** Generic scalars, mathematics separated from computation, encodings that
   do not leak into results, and reuse of the existing tree library.
-- **R11 Finite time.** No cyclic or infinite-time models. Every model terminates, and truncated
-  models carry continuation values on their terminal states.
+- **R11 Finite time.** No cyclic or infinite-time models. Every model terminates. The values at the
+  terminal states of a truncated model are inputs of a metric's formula, held next to the metric,
+  not data of the model (ruling 16).
   Open (question B3; register CO-2): the worked example of the trajectory-power note is stationary,
   and two propositions of the EMPO paper contain infinite sums. The alternatives are (a) to keep
   this requirement and to state such examples with an event cut and an error bound, (b) in
@@ -4822,9 +5419,14 @@ Ask each question when the stage in brackets begins, together with your proposal
    current one (default; question D16), and Stage 6 takes its statements from it
    (default; question C21).
    Open (question C22; register HX-1): how nested models with ambiguity enter the hierarchy of
-   Section 5.9; the alternatives and the working default are stated at R2 (Section 9.6).
+   Section 5.9; the alternatives and the working default are stated at R2 (Section 9.6). Overtaken
+   by rulings 11 and 13 to 16: models of partial scope must be natively possible, and Stage 6
+   designs them anew (Section 5.9).
 9. (Stage 8) Whose power counts in the metrics: humans only, or also other non-AI players such as
-   animals. This is a normative input.
+   animals. This is a normative input. Partly answered (ruling 12): the humans whose power counts
+   are a field of the modeller's record, a function of the state, and in addition an argument of the
+   metrics that aggregate over humans; who is counted where the population changes is part of each
+   candidate metric (ruling 28). Whether animals or other non-AI players count stays open.
 10. (Any stage) The time box for each stage. Answered for Stage 0: 12 hours; work stops at
     Checkpoint 0 for the user's approval. The time boxes of the later stages are still asked for,
     each when its stage begins.
@@ -4849,6 +5451,17 @@ Ask each question when the stage in brackets begins, together with your proposal
     because the later changes of the domain (decision 16) then change a predicate and not a type.
     The note of Checkpoint 2 states the comparison and the choice, and the user can overrule it
     there.
+14. (Stage 2, before task 2.1 (e) is closed) The three questions of `notes/model-design.md`, Section
+    11.3: whether ρ = 1 is accepted for the candidates that are to satisfy the truncation axiom
+    (rulings 29 and 31; recommended: yes, with ρ ≠ 1 kept as a candidate known to fail it); which of
+    the proposed axioms on who is counted the user wants (ruling 28; no recommendation, a value
+    judgement); and whether, within one round, a person's information may record the action that
+    this person has just chosen, which only the later draws of the joint law read (design principle
+    1 of Section 5.1; recommended: yes). Unanswered; the batch was started before they were (ruling
+    37), and what they leave open stays open in the code.
+15. (Stage 2, task 2.1 (d) and (e)) How the product of two models is repaired on the first domain as
+    a predicate (decision 16, with the alternatives). Recommended: form the product along a matching
+    of the movers. Unanswered.
 
 **Questions found in Stage 0.** The inspection of the sources raised 83 further questions. They are
 not repeated here: `notes/questions.md` holds them, each with its options, a recommended default
@@ -4879,8 +5492,8 @@ Class B:
 *B8. Contributions to Mathlib or to GameTheory.*
 Added in Stage 2 by the review of 3 December 2026 (`notes/what-belongs-where.md`); not among the
 83 of Stage 0. All four are answered (4 December 2026); the answers are recorded in
-`notes/questions.md` and are not yet applied to this plan (`notes/model-design.md` is the
-specification that the user reviews first):
+`notes/questions.md` and are applied to this plan with the batch of 9 and 10 December 2026 (Section
+1.6; `notes/model-design.md` is the specification of that batch):
 *B9. The goal measure: given with the goal set, or chosen with the metric?* Answered: given with
 the goal set, as a volume that adds up when goals are merged.
 *B10. Ψ and p₀: the evaluator's choice, or a fact about the human?* Answered: Ψ is a feature of
@@ -4989,20 +5602,30 @@ L7, L10 to L16). Since the start of Stage 1 the sketch is the main library: its 
 modules `SafeAgents.Core.Dist.Meas`, `SafeAgents.Core.Dist.FinDist`, `SafeAgents.Core.Linear`,
 `SafeAgents.Core.Eval`, `SafeAgents.Core.Fin`, `SafeAgents.Metrics.Goals`, `SafeAgents.Examples.Toy`
 and `SafeAgents.Bridges.Mathlib` (in the sketch: `Trial.CoreSketch.Meas`, `Dist`, `Linear`, `Eval`,
-`Game`, `Metric`, `Toy` and `Bridges`); the tree view and the set-valued operator stay in
+`Game`, `Metric`, `Toy` and `Bridges`), to which the batch of 9 and 10 December 2026 added
+`SafeAgents.Core.Wait`; the tree view and the set-valued operator stay in
 `Trial/CoreSketch/Views.lean` until task 2.3. The namespace is `SafeAgents`. The blocks below are
-quoted verbatim from these files as moved, unchanged in content. `Charges` and `toFinsupp` are in
+quoted verbatim from these files as they are after that batch. `Charges` and `toFinsupp` are in
 namespace `FinDist`; `isTerminal`, `IsMove`, `WF` and `Staged` are in namespace `EventGameForm`,
-with the variables `{S : GameSig} {X Rate K : Type} (G : EventGameForm S X Rate K)`; `OnMenu` and
-`Legal` are in namespace `Profile`. Laws are predicates on the data (L7), as well-formedness is in
-`responsibility_theory` (`GTree.WF`, with the lemmas `GTree.wf_decision_iff`, `GTree.wf_chance_iff`
-and `GTree.wf_ambiguity_iff`). Ids such as (C9) or (F8) in the doc comments name the constraints
-that the core design had to meet; `DECISIONS.md` lists them.
+with the variables `{S : GameSig} {X K : Type} (G : EventGameForm S X K)`; `OnMenu` and `Legal` are
+in namespace `Profile`, and `LegalAtDraws` is in namespace `StatePolicy`. Laws are predicates on the
+data (L7), as well-formedness is in `responsibility_theory` (`GTree.WF`, with the lemmas
+`GTree.wf_decision_iff`, `GTree.wf_chance_iff` and `GTree.wf_ambiguity_iff`). Ids such as (C9) or
+(F8) in the doc comments name the constraints that the core design had to meet; `DECISIONS.md` lists
+them.
+
+With that batch the type parameter `Rate` and the fields `disc` and `occ` went. The form stores for
+every move the law of its waiting time (`hold : Move S X → WaitLaw K`), and the clauses of
+well-formedness on `disc` and `occ` are replaced by one on `hold`; the weights are a metric's
+(rulings 1, 2, 7, 20 and 38; L2, L4, L7). The machinery reads state policies, to which profiles and
+believed joint policies lift (rulings 4 and 12; L11).
 
 Not in the sketch, and open as Section 6.2 says: meanings that are sets of finite history prefixes
-(L6); the weight w on states and the predicate "the landing probability of a target is at most its
-weight" (L6, L7); recall at all histories (L7); joint goal-conditioned policies (L11); the proofs
-of the statements on the tree view and on reach probabilities (L14, L16).
+(L6); recall at all histories (L7); the proofs of the statements on the tree view and on reach
+probabilities (L14, L16). Since the batch the predicate "the landing probability of a target is at
+most its weight" (L6, L7) is in the trial library (`EventGameForm.LandingBound`), the weight on the
+states is the importance measure of a world model divided by the precision of a goal set (Section
+5.5), and believed joint policies (L11) are in the core (`InfoPolicy`).
 
 Module `SafeAgents.Core.Dist.Meas`: reference layer of finite measures and kernels (L1).
 
@@ -5069,8 +5692,39 @@ theorem tableValue_eq {rank : X → ℕ} {F : X → (X → β) → β} (bot : X 
   (tableValue_eq_rankRec bot xs h x hx _ (Nat.lt_succ_self _)).symm
 ```
 
+Module `SafeAgents.Core.Wait`: the laws of waiting times (L4).
+
+```lean
+/-- a piece of a waiting time -/
+inductive WaitPiece (K : Type) : Type
+  /-- the fixed duration `d` -/
+  | fixed (d : K)
+  /-- an exponential clock of rate `rate` -/
+  | clock (rate : K)
+  /-- a clock of rate `rate`, given that it rings before the time `d`; `surv` is the
+  probability that it does not -/
+  | cut (rate : K) (d : K) (surv : K)
+
+/-- **A law of a waiting time**: a finite mixture of finite sequences of pieces -/
+abbrev WaitLaw (K : Type) : Type := FinDist K (List (WaitPiece K))
+```
+
+```lean
+/-- a well-formed piece: a fixed duration that is not negative, positive rates, a positive
+cut-off time for a cut clock, and a survival probability strictly between 0 and 1 -/
+def WaitPiece.WF [Zero K] [One K] [Preorder K] : WaitPiece K → Prop
+  | .fixed d => 0 ≤ d
+  | .clock Λ => 0 < Λ
+  | .cut Λ d s => 0 < Λ ∧ 0 < d ∧ 0 < s ∧ s < 1
+
+/-- **a well-formed law**: a probability whose charged sequences have well-formed pieces -/
+def WaitLaw.WF [Semiring K] [PartialOrder K] (l : WaitLaw K) : Prop :=
+  l.IsProb ∧ ∀ ps, l.Charges ps → ∀ p ∈ ps, p.WF
+```
+
 Module `SafeAgents.Core.Fin`: kinds of movers, signature, labels, moves, the game form, its
-well-formedness, profiles and the stages of a move (L2 to L4, L7, L10 to L12, L14).
+well-formedness, profiles, state policies and joint policies, and the stages of a move (L2 to L4,
+L7, L10 to L12, L14).
 
 ```lean
 /-- the three kinds of movers (C5) -/
@@ -5135,19 +5789,18 @@ structure Move (S : GameSig) (X : Type) where
 ```
 
 ```lean
-/-- The finite event game form over the signature `S`, states `X`, discount rates `Rate` and
-scalars `K`.  The fields are data (weighted lists); no law is part of the type (F8). -/
-structure EventGameForm (S : GameSig) (X : Type) (Rate : Type) (K : Type) where
+/-- The finite event game form over the signature `S`, states `X` and scalars `K`.  The fields
+are data (weighted lists, laws of waiting times); no law is part of the type (F8). -/
+structure EventGameForm (S : GameSig) (X : Type) (K : Type) where
   /-- information maps `b_i : X → B`, for every mover and every state (F7) -/
   info : S.M → X → S.B
-  /-- the undiscounted pre-event kernel `R⁰(x; e, y)` (C8); no listed draw means terminal -/
+  /-- the pre-event kernel `R(x; e, y)` (C8); no listed draw means terminal -/
   pre : X → FinDist K (S.E × X)
-  /-- the discount weight `d^ω(x; e, y) ∈ [0, 1]`, so that `R^ω = R⁰ · d^ω` (C8) -/
-  disc : Rate → X → S.E → X → K
-  /-- the discounted occupation kernel `O^ω(x; z)` (a measure, not a probability) -/
-  occ : Rate → X → FinDist K X
-  /-- the landing kernel `L_e(y, a; x′)` (post-event transition kernel), rate-free -/
+  /-- the landing kernel `L_e(y, a; x′)` (post-event transition kernel) -/
   land : S.E → X → S.A → FinDist K X
+  /-- the law of the waiting time of a move: the time that the step takes, given where it
+  starts, which event comes, what is done and where it ends -/
+  hold : Move S X → WaitLaw K
   /-- the waypoint flag of a move of type `e` from pre-event state `y` -/
   wp : S.E → X → Bool
   /-- the rank; the only law is that every move lowers it from source to landing state (F3) -/
@@ -5176,11 +5829,6 @@ structure WF [PartialOrder K] : Prop where
   pre_nonneg : ∀ x, (G.pre x).NonNeg
   /-- a state is terminal or its pre-event kernel has total mass one -/
   pre_mass : ∀ x, G.isTerminal x = true ∨ (G.pre x).mass = 1
-  /-- discount weights of charged draws lie in `[0, 1]` -/
-  disc_unit : ∀ ω x p, (G.pre x).Charges p →
-    0 ≤ G.disc ω x p.1 p.2 ∧ G.disc ω x p.1 p.2 ≤ 1
-  /-- occupation weights are non-negative -/
-  occ_nonneg : ∀ ω x, (G.occ ω x).NonNeg
   /-- the menu of a charged draw is non-empty and has no repetitions -/
   menu_ok : ∀ x p, (G.pre x).Charges p →
     G.menuAt p.1 p.2 ≠ [] ∧ (G.menuAt p.1 p.2).Nodup
@@ -5191,6 +5839,8 @@ structure WF [PartialOrder K] : Prop where
   land_prob : ∀ x p, (G.pre x).Charges p → ∀ a ∈ G.menuAt p.1 p.2, (G.land p.1 p.2 a).IsProb
   /-- the rank law (F3) -/
   rank_lt : G.RankLaw
+  /-- the law of the waiting time of every move is well-formed -/
+  hold_wf : ∀ m, G.IsMove m → (G.hold m).WF
 ```
 
 ```lean
@@ -5214,8 +5864,29 @@ structure Legal [Semiring K] [PartialOrder K] (π : Profile S K) : Prop where
 ```
 
 ```lean
+/-- a state policy: for every event type and pre-event state a weighted list of actions -/
+abbrev StatePolicy (S : GameSig) (X K : Type) : Type := S.E → X → FinDist K S.A
+
+/-- a joint policy of a group of movers: for every event type a weighted list of actions, given
+the tuple of the members' information states (`none` for the movers outside the group) -/
+abbrev InfoPolicy (S : GameSig) (K : Type) : Type := S.E → (S.M → Option S.B) → FinDist K S.A
+```
+
+```lean
+/-- **Legal at the draws** of a form: on the menu at every pair, and a probability at every draw
+that the form makes from some state, where the menu is not empty.  The laws of the closed
+kernels ask this. -/
+structure LegalAtDraws [Semiring K] [PartialOrder K] (σ : StatePolicy S X K)
+    (G : EventGameForm S X K) : Prop where
+  /-- only actions of the menu are charged, at every pair -/
+  onMenu : σ.OnMenu G
+  /-- a probability at every draw of the form whose menu is not empty -/
+  prob : ∀ x p, (G.pre x).Charges p → G.menuAt p.1 p.2 ≠ [] → (σ p.1 p.2).IsProb
+```
+
+```lean
 /-- combinators for the three stages of a move -/
-structure Staged (G : EventGameForm S X Rate K) (β γ δ : Type) where
+structure Staged (G : EventGameForm S X K) (β γ δ : Type) where
   /-- combine the values `q e y` of the pending moves after the draw from `x` (at a terminal
   state: the continuation value) -/
   draw : (x : X) → (S.E → X → δ) → β

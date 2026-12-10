@@ -35,6 +35,14 @@ group the order is high, medium, low.
 - `[default]` a choice is needed, an obvious default exists and is stated (confirm at Checkpoint 0);
 - `[user]` only the user can decide.
 
+**After the user's rulings of 3 to 10 December 2026** (`what-belongs-where.md`, Section 1; applied
+to the plan and to the code with the batch of 9 and 10 December 2026, plan Section 1.6). The entries
+stay as they were written at Stage 0, with the plan lines of that time. Eleven resolutions are
+overtaken or restated, and each of these entries ends with a line "After the rulings": CO-3, CO-5,
+CO-13, CO-18, GO-3, GO-5, EM-2, EM-3, EM-9, HX-1 and HX-3. Elsewhere "rate 0" (ST-11, DR-4) reads
+"the weight 1 on every move" (ruling 1), and "stepwise" (EM-5) reads "under Assumption T" (ruling
+19).
+
 **Source keys.** `plan:n` = line n of `plan.md` (lines checked against the file). MT, AP = main
 text and appendix of the EMPO paper in its mature version; LONG = the earlier long version.
 N, S = main text and supplement of the trajectory-power note. SN, SP = steerability note and short
@@ -430,6 +438,10 @@ ids and leave the details to the reports.
   locality sentence to linear metrics under fixed policies; for the others claim locality of the
   stored data only. Whether Stage 6 keeps the finer model, as P2 does, is lit-namdp q1.
 - **Edit:** plan:587–588, 610–613, 621–623, 779, 1358–1359.
+- **After the rulings (ruling 16):** the mathematics stands. What the entry calls a set-valued
+  annotation of a coarse step is no datum of a model: it is an input of the metric's formula at that
+  blind spot, computed from a finer model or estimated, and held by the robot next to the metric.
+  "Per metric and rate" reads "per metric, with its weights" (ruling 1; plan Sections 5.4 and 5.9).
 
 ### CO-4. Kinds of movers and the representation of roles
 - **Severity / mark:** medium · [default]
@@ -466,6 +478,11 @@ ids and leave the details to the reports.
   distinguished `zero : Rate`), with normalisation required there and the law that every
   discounted kernel is pointwise at most the undiscounted one.
 - **Edit:** plan:1039–1040, 1045–1046, 1198–1200, 1766, 1776; one sentence in plan:522–531.
+- **After the rulings (rulings 1, 7 and 20):** the type `Rate` and the discounted kernels went with
+  the batch. A game form stores the undiscounted kernel (`pre`) and, for each move, the law of its
+  waiting time (`hold`); a metric computes a weight for each move. "Every discounted kernel is at
+  most the undiscounted one" becomes "the weights lie in [0, 1]", a hypothesis of statements and no
+  law of a model. "Rate 0" reads "the weight 1 on every move" (plan Section 5.3, L4).
 
 ### CO-6. The rank law
 - **Severity / mark:** medium · [edit]
@@ -591,6 +608,11 @@ ids and leave the details to the reports.
   count is 1; this is the only reading under which plan:555 extends to counts. Confirm with the
   user.
 - **Edit:** plan:554–556, 970–971, 1011–1012.
+- **After the rulings (rulings 1 and 38):** the resolution stands and is restated for weights: the
+  hazard changes a metric's weight function from (ω, χ) to (ω + λ_∂, χθ), with the factor function χ
+  and θ(d) = e^(−λ_∂ d). Proved for one piece of a law of a waiting time (`hazard_piece`,
+  `Trial/Models/Discount.lean`); for whole laws and for moves still to be proved (plan Section 5.3,
+  decision 11; question C25).
 
 ### CO-14. What an immediate contribution may depend on
 - **Severity / mark:** medium · [edit]
@@ -642,6 +664,10 @@ ids and leave the details to the reports.
   common factor.
 - **Resolution:** Keep per-human rates in the core; state the paper's results for a common γ_h.
 - **Edit:** plan:533–534; task 3.1.
+- **After the rulings (ruling 27):** discount rates are no part of a world model, and a game form
+  stores none; they enter only in metrics. The paper's candidate has one rate for the robot and one
+  for all humans alike; other candidates may have a rate for each human, or for each state
+  (`DiscountRule`, `Trial/Power/Objects.lean`). The paper's results are stated for the paper's rule.
 
 ---
 
@@ -702,6 +728,11 @@ ids and leave the details to the reports.
   the flat case, and a framework decision, not the paper's definition. Goal weights are a general
   function into K (HANDOVER). The embedding theorem (task 3.1) names both.
 - **Edit:** plan:656–657, 691–696, 989–991, 1228, 1276–1277.
+- **After the rulings (rulings 3, 4, 12 and 22; question B9):** overtaken. (i) The weight of a goal
+  is its volume, given with the goal set (`GoalSet.volume`); in the first domain it is 1 for every
+  goal. (ii) There is no goal averaging and no goal-averaging measure: the modeller's record gives
+  the two believed behaviours π_H(g_h) and π⁰_H directly (plan Section 5.5, decision 6; question
+  C1).
 
 ### GO-4. Trajectory goals: the label type, and "labels fixed before X"
 - **Severity / mark:** medium · [default]
@@ -731,6 +762,10 @@ ids and leave the details to the reports.
 - **Resolution:** Add the law "landing probability ≤ w" as a named predicate (L7). Store
   w : X → K in the finite layer; keep Ψ and p₀ for the measurable layer.
 - **Edit:** plan:319–322, 691–692; Appendix A.
+- **After the rulings (ruling 25; question B10):** the law stays a named predicate
+  (`EventGameForm.LandingBound`). The finite layer no longer stores w: Ψ is a datum of the world
+  model (`WorldModel.importance`), p₀ a parameter of the trajectory goal set (`GoalSet.trajectory`),
+  and w = Ψ/p₀ is derived (plan Section 5.5).
 
 ### GO-6. Wording of "prevention goal"
 - **Severity / mark:** medium · [edit]
@@ -785,6 +820,11 @@ ids and leave the details to the reports.
   σ_h(target | event type, b_h(y)) is then a derived object. Settle before decision 6 freezes
   (lit-traj q2).
 - **Edit:** plan:706–708, 985–991, 1278.
+- **After the rulings (ruling 19):** overtaken in part. The aiming map is neither derived from
+  π_h(b, g) nor an argument of the count: it is the modeller's believed joint behaviour for each
+  aim, a field of the record (`cond` of `HumanModel`). The stepwise hypothesis becomes the named
+  Assumption T, "one target at a time". The ruling does not touch the second condition of the
+  sources (plan Section 5.6, decision 6; question B5).
 
 ### EM-3. A joint policy of the humans, or a product of per-human policies
 - **Severity / mark:** medium · [default]
@@ -801,6 +841,11 @@ ids and leave the details to the reports.
   needs a chance sub-move that draws a recommendation for each human, hidden from the others. A real-scalar
   bridge of the EMPO path law targets `runRandomizedFor`. Confirm with the user (gt-strands q1).
 - **Edit:** plan:700–706, 985–991, 1276–1277.
+- **After the rulings (rulings 4, 12 and 22):** overtaken. The paper's policy for a whole profile of
+  goals is no datum. The believed behaviours are joint policies on the tuple of the information
+  states of the believed players and may be correlated, without a chance move. The product
+  hypothesis lapses; "uncorrelated" is a named property (`HumanModel.Uncorrelated`) and a condition
+  of every bridge (plan Section 5.2, decision 6, L16).
 
 ### EM-4. Terminal continuation values; "up to an additive constant"
 - **Severity / mark:** medium · [edit]
@@ -883,6 +928,11 @@ ids and leave the details to the reports.
 - **Resolution (default):** Define general (natural) ρ only for the synchronous special case with
   deterministic holding times, or defer it to the measurable layer; record the choice.
 - **Edit:** plan:1229.
+- **After the rulings (rulings 1, 7, 29 and 31):** the finite layer stores no per-rate transforms.
+  It stores the laws of the waiting times, and a metric computes the weights at the rates that it
+  needs (for natural ρ ≥ 2 at jω_r, j = 1, …, ρ). The default stands. Whether ρ = 1 is accepted for
+  the candidates that are to satisfy the truncation axiom is open (`model-design.md`, Section 11.3,
+  question 1; plan Section 5.4).
 
 ### EM-10. EMPO metrics on models with ambiguity moves
 - **Severity / mark:** medium · [user]
@@ -1235,6 +1285,12 @@ ids and leave the details to the reports.
   action aggregation as a fourth reduction, with the sets in `Core/Sets`. Section 5.9 is
   provisional, so nothing freezes before Stage 6.
 - **Edit:** plan:790–812, 1020–1022, 1351–1352, 1625–1627, 1673–1674.
+- **After the rulings (rulings 11 and 13 to 16):** overtaken. Models of partial scope that overlap
+  only in parts of reality must be natively possible. Alternative (b), which was the working
+  default, does not meet this: local refinement beneath a part of a coarser model is native, as in
+  (a) or in something more general. Items 1 to 3 of plan Section 5.9 are marked as not meeting
+  rulings 11 and 16, and the families of models are designed anew at Stage 6 (plan decision 14, task
+  6.1; question C22; `model-design.md`, Section 9).
 
 ### HX-2. "This fits as it is": an assumption of Dima et al. cannot hold
 - **Severity / mark:** high · [edit]
@@ -1269,6 +1325,10 @@ ids and leave the details to the reports.
   dynamics alone. Say in 5.8 that the count annotations come from the fine model, and how
   simultaneous option profiles become sub-moves.
 - **Edit:** plan:772–785, 790–811.
+- **After the rulings (ruling 16):** exactness stays a property per metric. The numbers c and K̃ are
+  no annotations of a level: they are inputs of the metric's formula at the blind spots of the
+  coarse model, computed from the fine model or estimated, and held next to the metric (plan
+  Sections 5.4, 5.8 and 5.9, requirement R2).
 
 ### HX-4. Model codes: nesting depth, self-reference, freeze point
 - **Severity / mark:** medium · [default]

@@ -1,12 +1,15 @@
 # Decisions register
 
-The short register of decisions and representation choices is Section 6 of `plan.md`
-(6.1 design decisions, 6.2 Lean representation choices). This file holds the long form of the
-representation choices fixed in Stage 0 (task 0.5): for each, the decision, the evidence, the
-alternatives rejected, the cost and risk, and the observation that would refute it, with the trial
-that tests it. The plan is authoritative; where the two differ, correct this file. The design
-decisions (plan Section 6.1, decisions 1 to 17; 16 and 17 were added with plan Version 3) are
-recorded in the plan only.
+The short register of decisions and representation choices is Section 6 of `plan.md` (6.1 design
+decisions, 6.2 Lean representation choices). This file holds the long form of the representation
+choices fixed in Stage 0 (task 0.5): for each, the decision, the evidence, the alternatives
+rejected, the cost and risk, and the observation that would refute it, with the trial that tests it.
+The plan is authoritative; where the two differ, correct this file. The design decisions (plan
+Section 6.1, decisions 1 to 17; 16 and 17 were added with plan Version 3) are recorded in the plan
+only. Section 5 records the user's rulings 12 to 38 (4 to 10 December 2026), as plan Section 9.3
+asks. A choice that the rulings change carries a paragraph "Amendment", as in the plan; the Lean
+files were changed in steps 2 to 9 of the batch that applies `notes/model-design.md` (its Section
+10.4), on 9 and 10 December 2026.
 
 The choices are implemented by the compiled sketch, which since Stage 1 is the main library
 (`SafeAgents/`; the tree view stays in `Trial/CoreSketch/Views.lean`; Lean and Mathlib `v4.36.0`).
@@ -102,6 +105,11 @@ Refuted if: a Stage 2 model with thousands of states (C35) cannot state or check
 acceptable cost; trial: a model with states `List Bool` or histories, `WF` proved by hand, and a
 checker of `WF` restricted to a list of reachable states.
 
+Amendment (approved in rulings 1 and 7; recorded with the batch of 9 and 10 December 2026): `Rate`
+is no longer a parameter of the game form, which becomes `EventGameForm S X K`; a discount rate is a
+parameter of a metric (rulings 2 and 27; plan Section 6.2, L2; `notes/model-design.md`, Section
+2.12).
+
 ### L3. Actions and availability: one action type, menus on labels
 
 Decision. One action type `A` and one type `B` of information states for all movers.
@@ -169,6 +177,32 @@ rates within one step, so that listing the combined rates in each model becomes 
 `Rate` would get an additive structure and `disc` a law for sums of rates under
 `DeterministicHolding`.
 
+Amendment (approved in rulings 1, 2, 7, 16, 20 and 38; recorded with the batch of 9 and 10 December
+2026): the choice is replaced (plan Section 6.2, L4). A world model stores the undiscounted
+pre-event kernel R⁰ (`pre`) and, for every move, the law of its waiting time (`hold : Move S X →
+WaitLaw K`); no discount weight (`disc`, `preAt`) and no occupation kernel (`occ`). The law is a
+finite mixture of finite sequences of pieces: a fixed duration d ≥ 0, a clock of a rate, or a clock
+cut off before a time d, with a survival probability (`WaitPiece`, `SafeAgents/Core/Wait.lean`). A
+duration is a number of the field that is not negative; no model has a time unit, and a fixed
+duration is not a whole number of anything (ruling 38). Discounting is the metric's: the machinery
+takes from the metric what its rate rule and the laws give, and at a step where the metric's formula
+has an input (ruling 16) a contribution and a landing kernel (`notes/model-design.md`, Sections 2.5
+to 2.7 and 7.2). A metric may have a rate for each human and rates that depend on the state (ruling
+27). The paragraph on per-agent rates above therefore describes weights that no model stores any
+more: the model lists no rate, and the weights at the rates jω_r that LP with ρ ≥ 2 needs are
+computed by the metric from the laws. The standard weight of a metric with the rate ω is
+`WaitLaw.discount ω χ`, with the metric's factor function χ, where χ d stands for e^(−ωd); over the
+real numbers χ is determined by the rate (`expFactor`, `Trial/Models/Discount.lean`). The tests of
+"Refuted if" concern `Rate`, `disc` and `occ` and lapse with them; so does core-design question 6
+(Section 3).
+
+Open (`notes/model-design.md`, Section 11.1, items 1, 2, 9 and 10): where the duration of an event
+sits, how the machinery takes the discount, whether durations get a type of their own, and where the
+discount sits. Working defaults: on the move that ends the event; a weight for each move, which the
+metric computes from the law of the move; durations in the field of the values; the discount the
+metric's rule for each person and state (`DiscountRule`), with the factor function given beside the
+rate where the scalars have no exponential.
+
 ### L5. Values: module-valued linear solver over a semiring, on the reference layer
 
 Decision. `linSolve rank c k : X → V` for `k : Kern K X X`, `[Semiring K] [AddCommMonoid V]
@@ -214,6 +248,26 @@ Refuted if: the Stage 2 trial of trajectory power needs a waypoint-sequence metr
 linear system on `X × ℕ` (for example cells that depend on the path), or the EMPO trial needs
 joint goal-conditioned policies that a correlating chance move cannot encode.
 
+Amendment (approved in rulings 3, 8, 19 and 21; recorded with the batch of 9 and 10 December 2026):
+`GoalSpec` with its `weight` becomes `GoalFamily` (carrier, meaning, aims), common to the strand
+libraries, and `GoalSet` adds the volume, for the kinds of goals that have one. The believed
+behaviour is joint and indexed by aim labels; the aiming map is believed behaviour, a field of the
+modeller's record, and no argument of a metric. `GoalPolicy` and `AimPolicy` go, and `seqKernel` and
+`seqCap` take legs (plan Section 6.2, L6; `notes/model-design.md`, Sections 5.1 to 5.3 and 5.7). The
+risk on joint policies for goal profiles (C21) and the second test of "Refuted if" lapse: the policy
+for a profile of goals is no datum (ruling 22), and the believed behaviours are joint without a
+chance move (rulings 4 and 12).
+
+Open (met in step 8 of the batch): nothing uses `GoalSpec`, `GoalPolicy`, `AimPolicy` and the
+`capability` built on the last any more, but they are still in `SafeAgents/Metrics/Goals.lean`, and
+the note of Checkpoint 1 cites `capability_mapK`. Working default: they stay until the move of task
+2.18, which splits that file; removing them earlier is for the user to say.
+
+Open (`notes/model-design.md`, Section 11.1, items 5, 7 and 13): how the record serves goals of
+every kind, how the boundary values of a sequence goal are represented, and the carrier of a goal
+family. Working defaults: a record generic in the type of its goal families; a function of the state
+and the number of cells passed; a predicate.
+
 ### L7. Laws as predicates on the data, with checkers
 
 Decision. No law is in a type. Laws of a model are stated on its data with the proposition
@@ -241,6 +295,14 @@ Refuted if: a Stage 2 construction produces models by operations that create can
 zero-weight entries (for example a difference of kernels), so that entry-level `WF` fails for a
 model whose denotation is lawful; trial: the eliminated model of the hierarchy trial as an
 `EventGameForm`.
+
+Amendment (approved in ruling 1; recorded with the batch of 9 and 10 December 2026): the clauses of
+`WF` on discount weights and on occupation weights go, and one comes: the law of the waiting time of
+every move is well formed (`WF.hold_wf`). The laws of the modeller's record of the other players are
+stated relative to a game form (plan Section 6.2, L7; `notes/model-design.md`, Sections 2.12 and
+6.2). `InstantSubmoves` is restated on `hold`: a move that does not end an event takes no time, and
+nothing happens between the sub-moves of one event; whether it is a clause of `WF` stays core-design
+question 7.
 
 ### L10. Mover kinds
 
@@ -284,6 +346,17 @@ Refuted if: the Stage 2 trial of decision 13 needs robot rules that are not meas
 information state and cannot be treated under full observation; trial: `powerLawStaged`
 (a Stage 0 trial file) with a predicate "the rule factors through `info`".
 
+Amendment (approved in rulings 3, 4 and 12; recorded with the batch of 9 and 10 December 2026):
+`Profile` stays, for the modeller's own policy and for individual policies. The machinery is defined
+on state policies (`StatePolicy`, to which a profile lifts), and the believed behaviour has a type
+of its own, a joint policy that reads the tuple of the information states of the believed players
+(`InfoPolicy`, lifted by `liftInfo`). Core-design question 8 lapses (plan Section 6.2, L11;
+`notes/model-design.md`, Section 3).
+
+Open (`notes/model-design.md`, Section 11.1, items 3 and 4): where a state policy or a believed
+policy must be legal, and the conditional laws of a joint policy at prefixes of mass 0. Working
+defaults: at the draws of the form only (`LegalAtDraws`); the law of that entry alone.
+
 ### L12. The recursion on the rank and the staged structure of a move
 
 Decision. `rankRec F bot n x` recurses on a fuel; `rankFix rank F bot x` uses fuel `rank x + 1`.
@@ -306,6 +379,11 @@ needs commutative scalars.
 Refuted if: a Stage 2 stage operator (the power-law recursion, the prevention capability) is
 not `Local` although its value is well defined; trial: locality proofs for `powerLawStaged` and
 `prevStaged` of a Stage 0 trial file.
+
+Amendment (approved in ruling 12; recorded with the batch of 9 and 10 December 2026): the recursion
+takes a state policy and a weight for each move, and its instances lose their rate argument (plan
+Section 6.2, L12; `notes/model-design.md`, Sections 2.6 and 3.6; the weight for each move is the
+default of item 2 of its Section 11.1, under L4).
 
 ### L13. Enumerations
 
@@ -342,6 +420,10 @@ Risk. The list of histories grows with the number of paths; it is for views and 
 Refuted if: Stage 2 needs path-level quantities on models where histories cannot be listed;
 then the path law must be defined on the reference layer by recursion on the rank, with the list
 as its computing form; trial: a likelihood of an event on a model with paths that meet again.
+
+Amendment (approved in ruling 12; recorded with the batch of 9 and 10 December 2026): the path law
+takes a state policy, and so do `moveWeight`, `pathWeight` and `PrefixWeightAgrees` (plan Section
+6.2, L14; `notes/model-design.md`, Section 10.3).
 
 ### L15. Evaluation: one table evaluator, one agreement lemma
 
@@ -396,6 +478,14 @@ Refuted if: in Stage 1, with the library as a dependency, the proof of `TreeView
 hypothesis the core cannot state (for example on labels of closed players), or likelihoods of
 the view and masses of the path law disagree on the toy model.
 
+Amendment (approved in rulings 4 and 12; recorded with the batch of 9 and 10 December 2026): the
+views and bridges are about profiles. That the believed behaviour is uncorrelated becomes a
+hypothesis of every bridge, and "discount rate 0" becomes "the weight 1 on every move" (plan
+decision 8 and Section 6.2, L16; tasks 2.14 and 3.9; `notes/model-design.md`, Section 3.5).
+
+Open (`notes/model-design.md`, Section 11.1, item 19): where "uncorrelated" is asked of an
+interpreted product. Working default: at the draws of the form (`UncorrelatedAtDraws`).
+
 ## 2. What Stage 1 implements first and what Stage 2 tests hardest
 
 The recommendation of the design, with the module names of plan Section 7.3 (which differ from
@@ -431,7 +521,9 @@ Stage 2 should test hardest:
    tree-shaped.
 6. The joint recursion of decision 13 and the prevention capability: locality, and the
    measurability of the derived policy (L11, L12).
-7. Joint goal-conditioned policies through a correlating chance move (C21).
+7. Joint goal-conditioned policies through a correlating chance move (C21). Overtaken (rulings 4, 12
+   and 22): the believed behaviours are joint policies on the tuple of the information states of the
+   believed players, given directly, and no chance move is needed for correlation.
 8. The two-step protocol of the GameTheory bridge.
 
 ## 3. Open questions of the core design
@@ -455,12 +547,16 @@ them at Checkpoint 0 or lets the default stand.
 5. Goal attainment. Does landing in the goal after a sub-move count as a hit? Default: no; after the
    start state only waypoint moves count as visits (F2). Separately, the capability at a start
    state in the goal is 1.
-6. Occupation kernel. Keep `occ` in the core although no definition reads it? Default: keep
-   until Stage 2, then drop it if no trial definition reads it.
-7. Sub-moves. Should `InstantSubmoves` be a clause of `WF`? Default: no; it is a hypothesis of
-   the theorems that compare discounting per move and per event.
+6. Occupation kernel. Keep `occ` in the core although no definition reads it? Default: keep until
+   Stage 2, then drop it if no trial definition reads it. Lapsed (rulings 1 and 7; L4): `occ` goes;
+   the occupation kernel of the measurable layer has no rate (ruling 34).
+7. Sub-moves. Should `InstantSubmoves` be a clause of `WF`? Default: no; it is a hypothesis of the
+   theorems that compare discounting per move and per event. Since the batch the predicate is stated
+   on `hold` (L7); the question and its default stand.
 8. Goal profiles. Are joint goal-conditioned policies (C21) to be encoded by a chance move that
-   draws the goal profile into the state? Default: yes; test in Stage 2.
+   draws the goal profile into the state? Default: yes; test in Stage 2. Lapsed (rulings 3, 4, 12
+   and 22; L11): the believed behaviour is a joint policy on the tuple of the information states,
+   and the policy for a profile of goals is no datum.
 
 ## 3a. Findings of the independent check (Stage 0)
 
@@ -552,3 +648,478 @@ sentences:
 | C35 | A model's state type must not have to be a Fintype, and evaluating an example must never enumerate a carrier; the data of a model carry explicit finite supports. |
 | C36 | Equality of finite measures and of kernels must be usable without friction in statements of later stages (elimination, lumping, agreement of path laws, transfer). |
 | C37 | Proofs of the theory should use Mathlib's lemma library for finite sums rather than re-prove list arithmetic. |
+
+After the rulings of 3 to 7 December 2026, F4, C8, C21 and C22 read differently, and C9 stands; the
+table keeps the first sentences of the brief. F4 stands for individual policies; added: the believed
+behaviour of the other players is a joint policy on the tuple of their information states (ruling
+12), and a model is closed with the own policy and the believed behaviour and, where a metric's rule
+takes one, with a resolution of ambiguity (ruling 24; plan Section 4.3, "Closing a model"). C8:
+`Rate` goes (ruling 1); the path law reads the undiscounted kernel R⁰, and "rate 0" becomes "the
+weight 1 on every move". C9 stands: the undiscounted kernels remain. C21: the paper's policy for a
+whole profile of goals is no datum; the two believed behaviours π_H(g_h) and π⁰_H are joint and
+given directly, and averaging is one named way of obtaining them (rulings 4 and 22). C22 (the
+constraint of the brief, not question C22 of `notes/questions.md`): the aiming map is the believed
+behaviour for an aim label, a field of the modeller's record (ruling 19), and the stepwise
+hypothesis becomes the named Assumption T, "one target at a time" (`notes/model-design.md`, Section
+5.3).
+
+## 5. The user's rulings 12 to 38 (4 to 10 December 2026)
+
+Plan Section 9.3 asks that a change of a frozen decision be recorded in this register. The rulings
+below are those of `notes/what-belongs-where.md`, Section 1, which holds their full text with the
+questions put to the user; where the two differ, the note holds. Rulings 1 to 11 (3 and 4 December
+2026) are recorded there too, and the amendments above cite them. The user's word to start the
+implementation (ruling 37) started the batch that applies the rulings to the specification
+`notes/model-design.md`, the plan and the code; its step 1, the plan and the registers, was written
+last and is recorded in plan Section 1.6.
+
+Each entry gives what the user ruled, in the user's words where the note quotes them; what is a
+reading or a proposal, and so not decided; and where the plan applies it. "Default" and "Open" are
+used as in the plan: what the specification recommends is a default until the user decides, and the
+three questions of its Section 11.3 are unanswered.
+
+### Ruling 12. Answers on the specification
+
+Ruled on 4 December 2026 (the five points put to the user with `notes/model-design.md`). Ψ need not
+sum to one and in general does not; it is a finite measure, the counting measure being an example. A
+joint policy reads "the product of all the information states". The relevant humans are a field of
+the modeller's record, a function of the state, and in addition an argument of the metrics that
+aggregate over humans. The 35 axioms are stated first for models without exits. In the first domain
+every goal has the volume 1.
+
+Reading, to be confirmed: the information states that a joint policy reads are those of the players
+whose joint policy it is, and nothing else of the state; this is then part of what a joint policy is
+(in the specification, the type `InfoPolicy`).
+
+Applied in the plan: Sections 3.3, 4.1, 4.3, 4.4, 5.1, 5.2, 5.5, 5.6 and 5.10; decisions 3 and 8;
+L11, L12, L14 and L16; tasks of Stages 1 to 4; R4; question 9 of Section 10.
+
+### Ruling 13. What a model of a robot is, seen from the analyst's side
+
+Ruled on 4 December 2026 (the picture put to the user, confirmed: "yours is the right picture").
+Every model that a robot holds is described by two independent things: which part of reality it
+covers (from which situations it starts and at which it stops, its exits; a region, a stretch of
+time, or what happens while the robot does a certain thing), and how coarsely it describes that part
+(which real states it lumps together, which agents it lumps into groups or leaves to chance, which
+small events it skips). Two models overlap where their parts intersect, and neither need contain the
+other. A model of partial scope is a summary of a part of reality.
+
+Applied in the plan: Sections 4.6, 5.8, 5.9 and 5.10; decision 14; tasks 2.15 and 6.1, and Stage 6,
+where Section 5.9 is designed anew; R2; question 8 of Section 10.
+
+### Ruling 14. Nothing is built before the basis is right
+
+Ruled on 4 December 2026. The user on the specification: "this is the very basis of everything, so
+we must get it right before doing anything else." The batch was not started; the specification went
+through three independent checks (its mathematics by a second route, its Lean against the code, its
+conformance with the rulings, the papers and the plan), and what a family of overlapping models of
+partial scope is and means was to be worked out on paper before the single-level types are fixed.
+
+Applied: the batch started only with the user's approval of the specification (ruling 37); plan
+Sections 5.8 and 5.9, decision 14, Stage 6, R2 and question 8 of Section 10.
+
+### Ruling 15. How two descriptions of one part of reality relate
+
+Ruled on 4 December 2026 (the user's "yes" to the proposal). Where a fine model of a robot covers a
+part of what a coarse model of the same robot also covers, the types put no constraint on the two
+descriptions: they are separate beliefs and may disagree, and a metric that reads both says which
+one it uses where. Two named special cases: *consistent*, the coarse description of that part is
+exactly the summary of the fine one; *contained*, the coarse description is a set of possibilities
+and the summary of the fine model lies in it, so that refinement only narrows.
+
+Readings, to be confirmed (`notes/model-design.md`, Section 11.2): the same holds of every datum
+that two models of one modeller both have (Ψ, the goal sets with their volumes, the relevant humans,
+the joint policies); "volumes add up when goals are merged" is then a named property of two goal
+sets, not a law; the definitions of the two cases, datum by datum, are the specification's, since
+the ruling names the cases and does not define them.
+
+Applied in the plan: Sections 4.6, 5.5, 5.8, 5.9 and 5.10; decision 14; Section 7.3; Stage 6; R2;
+question 8 of Section 10.
+
+### Ruling 16. The numbers for a model's blind spots are not in the model
+
+Ruled on 4 December 2026 (the reading put to the user, confirmed: "yes, that's a good solution"). A
+coarse model leaves out what happens beyond its exits, inside the steps that it skips, and inside a
+player that stands for several people, and a power metric needs numbers there (for a group, for
+instance, the power of each member). These numbers depend on a metric's parameters, so they are not
+part of a world model. They are inputs of the metric's formula at the model's blind spots, of the
+same kind as the values at exits (ruling 11): computed from a finer model of the blind spot where
+the robot has one, otherwise the robot's own estimate, possibly only a bracket of a lower and an
+upper value. They are held in the robot's state next to the metric that it uses, and not inside any
+model.
+
+Applied in the plan: the "annotations per metric" of Sections 5.1, 5.4, 5.8 and 5.9 (item 2),
+requirement R2 and task 6.6 are reworded; also Sections 4.2, 4.6, 5.3, 5.11 and 7.3, decision 14,
+L4, design principle 7, Stage 2 and question 8 of Section 10.
+
+### Ruling 17. Other robots
+
+Ruled on 4 December 2026. The user: "a robot models other robots the same ways it models humans. it
+might not even be sure which agents are humans and which are robots."
+
+Readings, to be confirmed: in a robot's own model the line that matters for behaviour runs between
+the robot itself and all other agents; only its own policy is open, an argument of its metrics, and
+the behaviour of every other agent, human or robot, is believed, so that the two believed joint
+behaviours of ruling 22 are those of all agents other than the modeller's own. The modeller's record
+says which movers are its own; for the analyst they are the movers whose policies the analyst varies
+(decision 13), in the first domain the one robot. Whether an agent is a human is then a feature of
+the states, read through the relevant humans (ruling 12) together with the belief about the present
+state (ruling 23).
+
+Applied in the plan: Sections 3.3, 4.1, 4.3, 5.1, 5.6 and 5.10; decision 13, where the reading is an
+Open line with the reading as its working default; decision 14.
+
+### Ruling 18. Behaviour inside a coarse world model
+
+Ruled on 4 December 2026 (the reading put to the user, confirmed: "yes, your reading is correct.
+however, the uncertainty about the finer-scale behavior might be represented as ambiguity"). A
+coarse model cannot avoid containing assumed behaviour: that of agents which it leaves to chance,
+and whatever agents do inside the steps that it skips. "No behaviour in the world model" (rulings 4
+and 7) means none at the model's own decision points. What the model does not resolve is folded into
+its chance laws and its durations or, where no probabilities are believed, into ambiguity, the moves
+of the ambiguity agent. If a human h is a player of the coarse model and what h does inside a
+skipped stretch depends on the goal of h, that dependence appears as a coarse action of h; if h is
+left to chance, the power of h cannot be computed in that model and enters as an input at a blind
+spot (ruling 16). The user on actions in a discrete model: "in a discrete model, an action
+represents a partial behavior strategy on the continuous level. at the discrete time point, two
+players can select actions that represent fine strategies that take into account the information
+arriving on the fine level during the coarse step." "Simultaneous" in a discrete model is therefore
+about the selection of coarse actions only.
+
+Applied in the plan: Section 5.1 (design principle 1), decision 14, R6.
+
+### Ruling 19. Goals that are sequences of targets: behaviour is given per target
+
+Ruled on 4 December 2026 (confirmed: "yes. of course, we should admit that this is a very convenient
+but not perfectly realistic assumption, but it is justified by the extreme simplification it
+allows"). For a goal (A₁, …, Aₙ) of the human h the modeller's belief is one joint behaviour for
+each target A: how the agents behave while the next target of h is A. The behaviour for the whole
+sequence follows from it (steer at A₁ until it is reached, then at A₂, and so on); there is no
+separate belief for each whole sequence. On the way to A₁ the behaviour of h does not depend on the
+later targets: an assumption, to be named and admitted as such wherever it is used (Assumption T,
+"one target at a time", of `notes/model-design.md`, Section 5.3). The believed behaviour of the
+other agents may depend on the current target of h. The aiming map is part of the modeller's belief
+about behaviour, and not an argument of a metric.
+
+Applied in the plan: Sections 4.3, 5.5, 5.6 and 5.7; decision 6; L6; tasks of Stages 2 and 3.
+
+### Ruling 20. Time: the duration belongs to the whole step, and real time is common to all models
+
+Ruled on 4 December 2026 (confirmed: "right on both accounts"). (i) In a coarse model an action is a
+partial strategy that runs for a while, so the law of the duration is attached to the whole step:
+start state, event, action, end state. The finest model is the special case in which the action
+takes no time and the duration depends on the state and the event only. (ii) Real time is common to
+all models. A metric has one discount rate ω per unit of time, which serves all models of a robot;
+the factor of a duration is not a separate choice. A metric is not free to discount differently in
+different models of one robot. Refined by ruling 27, and corrected by ruling 38: the question as it
+was put to the user also said that each model states how long its time unit is in real time, with
+the factor γᵢ = e^(−ω uᵢ) for one time unit of the model i. These two sentences are superseded: no
+model has a time unit, and the factor of a move with the duration D is E e^(−ωD).
+
+Open (`notes/model-design.md`, Section 11.1, item 1): where the duration of an event of several
+sub-moves sits. Working default: on the move that ends the event.
+
+Applied in the plan: Sections 4.2, 4.7, 5.1 and 5.3; decision 16; L4; Appendix A; tasks of Stages 1
+and 2.
+
+### Ruling 21. Goals of the utility kind in the common type
+
+Ruled on 4 December 2026 (confirmed: "yes"). All kinds of goals have one type, common to `Power`,
+`Steerability`, `CIRL` and later `Responsibility` (ruling 8). Common to all kinds: a collection of
+goals for each human, what each goal means, and the believed joint behaviour given the goal (for
+sequence goals, given the next target; ruling 19). Only the lumpy kinds, state-set and trajectory
+goals, carry a volume in addition. Goals of the utility kind carry no volume; the prior over them is
+a probability and belongs to `CIRL`, not to the collection of goals. A human's own discounting in an
+assistance game is part of the utility goal itself, neither a parameter of a metric nor part of the
+world model; this is how the exception named in ruling 2 is to be read.
+
+Applied in the plan: Sections 4.4, 5.5, 5.7 and 7.3; decisions 6 and 10; L6; tasks of Stages 2 and
+3.
+
+### Ruling 22. The candidate metrics, and the link to the paper
+
+Ruled on 4 December 2026. The user: "the candidate metrics i want are the ones given by the pasted
+equations 1-5, just with 'π_h(g_h), π_{−h}' replaced by π_H(g_h) according to what we agreed
+earlier. the aggregation step (eq. 4) uses the completely goal-unconditioned π_H, which we should
+maybe rename to π⁰_H to avoid symbol overload." The equations are (1) to (5) of the EMPO paper (plan
+Section 3.3). π_H(g_h) is the believed joint behaviour given the goal g_h of the human h; π⁰_H is
+the believed joint behaviour that is not conditioned on any goal, and it generates the path law in
+the equations for long-term power and for the robot's policy. Axiom (C1) is formalised without its
+clause that the others' policy "is averaged over all possible goals". The paper's policy for a whole
+profile of goals, π_ℋ(s, g), is not a datum of the framework; averaging it is one named way of
+obtaining π_H(g_h) and π⁰_H, and no part of a definition. The paper's setting is the special case in
+which the others do not react to the goal of h. On the paper's two sentences that speak of a goal
+profile and of averaging, the user: "i was sloppy in the paper it seems." The equations stand; the
+two sentences do not bind the formalisation.
+
+Applied in the plan: Sections 3.3, 4.3, 5.5 and 5.6; decision 6; tasks of Stages 2 and 3, task 3.8
+and the glossary of axioms among them.
+
+### Ruling 23. The belief about the present state
+
+Ruled on 4 December 2026 (the proposal put to the user holds; the user: "i assume it does clash and
+we can't use the belief-mdp style view. then (a) seems to be right."). A world model contains no
+present state. A robot's belief b about the present state is a separate item of the robot's state,
+one for each model that it holds. A metric stays a function of the state. What to do when the robot
+is unsure of the state is the rule of its decision procedure.
+
+Readings of why, with two named properties that are no laws: the belief MDP is a derived object,
+which a world model together with b determines; b lies within one information state of the robot
+(where the model lets the robot see more than it knows now, averaging over b is an approximation,
+named as one); two beliefs of one robot in two of its models are consistent where the belief in the
+coarser model is the image of the belief in the finer one. For the candidate metrics no new choice
+arises: the value of 2^(−L) at b is the mean of 2^(−L(s)) over s drawn from b, not the mean of L.
+
+Applied in the plan: Section 5.1 (design principle 4), decision 14, R4.
+
+### Ruling 24. Where a narrower model starts, and ambiguity
+
+Ruled on 4 December 2026. The law of where a narrower model is entered, given the state and the
+coarse action of the wider model, belongs to the link between the two models, next to the exit map,
+and to neither model (the user: "yes."). No rule for ambiguity is fixed (the user: "we leave that
+open, some metrics/policies [d]o it differently than others").
+
+Reading: a model holds the set of possibilities and nothing more; no common type fixes a rule or a
+list of rules; each metric and each policy states its own when it is defined. Which rule each power
+metric uses stays open.
+
+Applied in the plan: Sections 4.3 ("Closing a model"), 4.6 and 5.9; decision 14; tasks of Stages 1
+and 6.
+
+### Ruling 25. Whose models, and who sets the yardstick
+
+Ruled on 4 December 2026. The user: "ruling 9 is nonsense then. i said earlier that both the analyst
+and each robot has a hierarchy of models, and the analyst's finest one is considered 'reality'. all
+these models have a weight on states, the continuous models have Psi, the discrete ones have a
+weight vector [...]. whether or not they agree in whatever sense is a possible later consistency
+requirement. p_0 is stored where goal sets are stored". Ruling 9 is read "per modeller": the analyst
+and each robot each hold a hierarchy of models; the analyst's finest model is taken as reality, and
+a robot's models are attributes of the robot's state in that model. Every model has its own weight
+on its states (Ψ in a continuous model, a vector of weights in a discrete one), and the types ask no
+agreement between the weights of two models. p₀ is stored with the goal set, so the state weight w =
+Ψ/p₀ is not stored in a world model; it is formed where a goal set is given.
+
+Reading, to be confirmed (`notes/model-design.md`, Section 11.2): a modeller holds one record of the
+other players, and one Ψ, for each of its models.
+
+Applied in the plan: Sections 4.1, 4.4, 5.5 and 5.10; decisions 13 and 14; Stage 2.
+
+### Ruling 26. The goal-conditioned and the unconditioned behaviour
+
+Ruled on 5 December 2026 (the user: "no law."). A relation between the family π_H(g_h) and π⁰_H, for
+instance that the others' marginal law under π_H(g_h) is their marginal law under π⁰_H when they do
+not react to the goal of h, is not a law that every model satisfies. Such relations are named
+assumptions, cited by the statements that need them.
+
+Applied in the plan: Sections 3.3, 4.3 and 5.6; decision 6.
+
+### Ruling 27. Discount rates
+
+Ruled on 5 December 2026. The user: "discount rates are *not* part of any world model. they only
+enter in specific metrics." In the paper's candidate the robot has one discount rate for itself and
+another for all humans alike; other candidates might allow different rates for different humans, or
+for different states, and "this should stay flexible". This refines ruling 20 (ii): a rate is a rate
+per unit of time, and the factor of a duration is derived from it (ruling 38: no model has a time
+unit), but a metric may have a rate for each human, and a rate that depends on the state. The
+paper's candidate has two: ω_r for the robot's sum in equation (4), and one ω_h for all humans in
+equation (1).
+
+Readings, to be confirmed: the general objects take discounting in a form that allows all of this, a
+weight for each move computed by the metric from its rate rule and the law of the duration of the
+move (in the plan a default, `notes/model-design.md`, Section 11.1, item 2); a record with exactly
+two rates is a parameter of the paper's candidate, not of the general objects; how a rate that
+depends on the state is read on a coarse model against a finer one is a consistency requirement for
+later.
+
+Applied in the plan: Sections 4.2, 5.1 and 5.3; L2 and L4; Stage 3.
+
+### Ruling 28. Changing populations
+
+Ruled on 5 December 2026. Who is counted in P(s_u) inside equation (4) is a matter of each candidate
+metric. The user: "in the paper, we do not consider a changing population, so that candidate's
+domain is restricted to world models with constant population. extensions to domains with varying
+population should vary in how they treat this, ideally governed by axioms, as everything else as
+well." Three candidates named by the user: (A) "always sum over all humans, whether alive or not
+(dead humans having only one action, passing)"; (B) "sum over all humans alive at the state the sum
+is taken"; (C) "compute LP(s) from a version of PP(s') computed by summing over all humans alive at
+state s, not s'."
+
+Reading: the paper's candidate is defined on the domain of models with a constant population; who is
+counted is part of each candidate's definition, not a datum of a model; axioms are to tell the three
+apart. Open: which axioms (question 2 of `notes/model-design.md`, Section 11.3, which carries no
+recommendation).
+
+Applied in the plan: Section 5.6; Stage 3; question 9 of Section 10.
+
+### Ruling 29. Truncation as an axiom
+
+Ruled on 5 December 2026. On the finding that for ρ ≠ 1 the value of L at the states behind an exit
+is not a sufficient boundary value, the user: "should be turned into an axiom that requires that
+upon truncation of the world model, the metric can be computed from the truncated world model and
+suitable continuation values at terminals, and then we should show whether this axiom implies rho =
+1." What a continuation value may be is ruled in ruling 31 (a).
+
+Status: the specification states the expected result, that with the metric's own quantities as
+continuation data the paper's candidate satisfies the axiom exactly for ρ ∈ {0, 1}, or for γ_r = 0,
+on a domain with the richness stated there, as proved on paper, not in Lean
+(`notes/model-design.md`, Sections 8.7 and 11.2). Open: whether ρ = 1 is accepted for the candidates
+that are to satisfy the axiom, with ρ ≠ 1 kept as a candidate known to fail it (question 1 of that
+note's Section 11.3).
+
+Applied in the plan: Sections 5.3 and 5.4; Stage 3.
+
+### Ruling 30. How a metric uses numbers at a blind spot is not fixed in advance
+
+Ruled on 5 December 2026. The user: "as always, that is not anything we specify upfront but let
+emerge from axioms. you may at most propose several axioms and candidates." Which numbers a metric
+needs at a blind spot, and how it combines them, is part of each candidate metric, constrained by
+axioms; theorems show which forms the axioms force. The specification may propose axioms
+(refinement; truncation, ruling 29, as the special case of a cut at the exits) and candidate forms
+(the replacement (c*, K*); a factor on the coarse landing law; for ρ ≠ 1 a vector of moments), with
+what each satisfies. The common types fix no form.
+
+Reading, as a general rule: wherever the specification fixes how a metric behaves, rather than what
+a model or a goal set contains, this is a candidate or an axiom, and is marked as one.
+
+Applied in the plan: Sections 4.2, 5.4 and 5.8.
+
+### Ruling 31. What a continuation value may be; how the specification is reviewed
+
+Ruled on 5 December 2026 (the user: "(a) and (b) as you suggested."). (a) In the truncation axiom
+(ruling 29) and the refinement axiom (ruling 30) the datum handed across the boundary consists of
+the metric's own quantities at the boundary states, as they are in the full model; for the paper's
+candidate, the capabilities C_h^g for every human and goal, and 2^(−L). (b) The user reviews a
+summary of the specification, with `notes/model-design.md` as the reference; superseded on 6
+December 2026 as to length and audience (the user: "rewrite it completely from scratch for someone
+who has no idea what all this is about. make it very thoroughly and systematically"):
+`notes/model-design-summary.md` is an introduction for newcomers, without a limit of pages.
+
+Applied in the plan: Sections 4.2, 5.3 and 5.4; Stage 3.
+
+### Ruling 32. Principles of the project
+
+Ruled on 6 December 2026: the four principles that the user named. P1, axioms before candidates, as
+in the responsibility library: desired properties are axioms, candidates are tested against them,
+and each library keeps its axioms apart from its candidates; in the user's words, this applies "not
+only to responsibility, steerability, and power metrics, but also to world model properties, model
+updating rules, decision rules (also for CIRL), and so on." P2, no commitment to a specific metric
+unless necessary (ruling 30): a candidate is adopted only when axioms force it or a use cannot
+proceed without it, with the reason recorded. P3, flexible for later extensions: special settings
+are named subclasses or assumptions, not the definition, and where a choice is made the extension
+point is named. P8, carefully, the basis first (ruling 14).
+
+Proposals, to be confirmed: P4 (generality stops at vacuity), P5 (what belongs where), P6 (every
+model is someone's), P7 (no hidden laws), P9 (honest status), P10 (faithful to the sources, explicit
+about departures).
+
+Applied: no plan text changes for this ruling, and the tables of `notes/model-design.md`, Section
+10, list none. Plan Section 7.1, principles 9 and 10, states parts of P1 and P8;
+`notes/model-design-summary.md` states the principles.
+
+### Ruling 33. No results in the abstract or introduction of the introduction
+
+Ruled on 6 December 2026. On `notes/model-design-summary.md` the user said that results have "*no
+business* in the abstract or intro", and that "the abstract fails to mention steerability,
+responsibility, and assistance games". The abstract and Section 1 say what the document is about and
+what it does; results are stated only in the sections that develop them; the abstract names the
+strands that the models serve. Of the design principles of plan Section 5.1, parts of four are
+overtaken by rulings, and the rest of each stands: in principle 1, the default that a chance
+sub-move draws a recommendation for each mover (ruling 12); in principle 3, how discounting enters,
+by per-rate kernels built from discount weights stored with the model (rulings 1 and 27), while
+"discounting lives inside the capabilities" stands in the sense that the user gave: "a candidate
+capability metric might or might not use some form of discounting"; in principle 4, the words
+"non-AI players" and "AI player" (ruling 17); in principle 7, "continuation values at terminal
+states are annotations like any other" (ruling 16).
+
+Applied in the plan: Section 5.1, design principles 1, 3, 4 and 7.
+
+### Ruling 34. Laws of motion of continuous models
+
+Ruled on 7 December 2026 (the user: "1,2 yes. 3 admit as assumed kernels. 4 spatial discretisation
+is fine, but note all that somewhere"). (1) The core reads continuous dynamics only through the
+pre-event kernel κ(x; dτ, de, dy) and an occupation kernel, on standard Borel state spaces, with
+named properties (measurability, time consistency, no accumulation of events). (2) Flows of ordinary
+differential equations with event intensities, guards and jumps (piecewise-deterministic Markov
+processes) are the only class built for now. (3) Stochastic differential equations are admitted as
+assumed kernels: a model may posit the two kernels with the named properties without constructing
+them, and a constructor waits for the libraries. (4) Partial differential equations enter by spatial
+discretisation, as models of finite dimension. The occupation kernel holds no rate (ruling 1); a
+metric applies its own. The design is recorded in `notes/model-design.md`, Section 2.13.
+
+Applied in the plan: Sections 2.4, 5.1 (the entry for κ), 5.3 and 7.3; tasks 7.1 to 7.3 and 7.6.
+
+### Ruling 35. Aspiration-based rules and active inference are placed
+
+Ruled on 7 December 2026 (the user: "yes, add both"): a section of the specification on decision
+rules with memory, and a sentence or two in the introduction (`notes/model-design.md`, Section 7.5;
+`notes/model-design-summary.md`, Sections 1.2 and 7). The ruling asks for the placement only.
+
+Applied: no plan text changes. The aspiration material stands in the plan as before (Section 2.2,
+test case 2 of Section 5.11, the caution of Section 5.6, task 2.16, Stage 9, questions C26, C27 and
+C29).
+
+### Ruling 36. Orders of aggregation
+
+Ruled on 9 December 2026. The user asked whether there are types for all the possible levels of
+aggregation of power, "also the alternative ones where we first aggregate individual power along
+time and uncertainty and only then across humans", which "might be useful if we want to distinguish
+between a human trading their own future power for present power vs trading a future cohort's power
+for the present cohort's power". The twelve abstract objects followed the paper's order (goals, the
+humans at each state, time, trajectories), and in that order the two trades cannot be told apart,
+since long-term power reads a trajectory only through aggregate power, which is symmetric in the
+humans. On the proposal to add objects per human and to name the other orders, the user: "yes, add
+both, with a short motivation citing the corresponding literature in welfare theory that discusses
+these two alternative aggregation orders".
+
+Not decided: which order a candidate metric uses; the other orders are candidates. The user also
+asked whether the alternative order "might also be easier to make consistent under refinements of
+the time step". The answer of the specification, a derivation done once and not checked otherwise:
+it is more modular (summaries per human), not more consistent.
+
+Applied in the plan: Section 5.6 ("Orders of aggregation") and task 2.1 (c). In the specification:
+Sections 6.7 and 8.1 (four objects per human, compiled).
+
+### Ruling 37. The implementation starts
+
+Ruled on 9 December 2026. The user: "would like to ask to start with the implementation,
+parallelizing effectively, but very carefully so that we don't lock in things we might later regret.
+go ahead!" This lifts the hold of ruling 14 on the batch of `notes/model-design.md`, Section 10: the
+batch starts before the user has answered the questions of Section 11.3 of that note. What those
+questions, the readings and the proposals leave open stays open in the code: an argument, a
+hypothesis or a named property, never a silent choice. A choice that compiling forces is listed for
+the user (`notes/model-design.md`, Section 10.4, "Met while implementing").
+
+Applied in the plan: Section 1.6 (the entry of the batch); principle 2 of Section 7.1; questions 14
+and 15 of Section 10.
+
+### Ruling 38. No time units; durations are numbers that are not negative
+
+Ruled on 10 December 2026. The user: "scrap all talk of time units. the whole project measures time
+in a single universal time unit. durations are arbitrary non-negative (or positive?) numbers
+(generally real unless you see a use for more general ordered fields for time values)." And before
+it: "you should never introduce things on your own that directly contradict something i said (like
+time being continuous)." Time is one real variable on a single scale for the whole project; no model
+states a unit of its own; a duration is a real number that is not negative; a fixed duration is not
+a whole number of anything. Durations are non-negative and not positive, because the sub-moves
+inside one event take no time; a positive duration can be asked of whole events, as a named
+property. Real numbers suffice for time; the general ordered field of the library is needed for
+values, so that examples can be checked exactly over the rational numbers. The user accepted both
+answers ("ok. acceptable.").
+
+What it supersedes: in ruling 20, the sentences that each model says how long its time unit is and
+that the factor for one time unit of the model i is γᵢ = e^(−ω uᵢ); in the specification, the
+recommendation of fixed durations as whole numbers of a time unit (its Section 11.1, items 9 and
+10), which the user had not answered and which the introduction had presented as decided. The time
+unit was introduced by the main session, on 4 December 2026, and not by the user.
+
+Open (`notes/model-design.md`, Section 11.1, item 9): whether durations get a type of their own, the
+real numbers, apart from the field of the values. Working default: durations in the field of the
+values.
+
+In the library: the piece `fixed (d : K)` with 0 ≤ d (`SafeAgents/Core/Wait.lean`); the standard
+weight `WaitLaw.discount ω χ` with a factor function χ, where χ d stands for e^(−ωd), and over the
+real numbers `expFactor` (`Trial/Models/Discount.lean`); the move that ends a round of the first
+domain has the law `fixed 1` (`Trial/Power/Sync.lean`).
+
+Applied in the plan: Sections 4.2 and 4.7 (the glossary), 5.1, 5.3 and 5.6; decisions 11 and 16; L4;
+tasks 2.1 and 3.8; Appendix A.

@@ -1,7 +1,8 @@
 # Families of models of partial scope: what a modeller holds, and what a metric on two models needs
 
 Status: a working note of 4 December 2026, on paper only, revised with Versions 2.1 to 2.3 of
-`model-design.md`. Nothing in it is applied, and it contains no Lean. It works out rulings 11,
+`model-design.md` and, in Sections 3.6, 4 and 8, for ruling 38 (no time units, 10 December
+2026). Nothing in it is applied, and it contains no Lean. It works out rulings 11,
 13 to 16, 24 and 25 of `what-belongs-where.md` far enough to test one claim of
 `model-design.md` (its Section 9): that the single-level types of that specification do not
 stand in the way of several models of partial scope. It does not design a hierarchy, which
@@ -197,20 +198,22 @@ the terms 2^(−η P) along the path (equation (4) of `model-design.md`, Section
 
 ### 3.6 Time
 
-Real time is common to all models, and each model states its time unit in it: u₀ and u₁
-(ruling 20). Discount rates are the metric's (ruling 27). A rate is per unit of real time, and
-the metric's rate rule is the same in both models: "a metric is not free to discount
-differently in different models of one robot" (ruling 20 (ii)). Ruling 27 lets the rule depend
-on the human and on the state; how a rate that depends on the state, read at a coarse state,
-relates to the rates at the finer states that it summarises is a consistency requirement for
-later (`model-design.md`, Section 2.1). For a rate ω its factor for one time unit of Mᵢ is
-γᵢ = e^(−ω uᵢ), which is not a separate choice. In a generic field γᵢ is a
-number supplied with the pair of metric and model, and the two factors are tied: γ₀^a = γ₁^b
-whenever a u₀ = b u₁ (the same note, Section 2.7). Boundary values need no conversion: they
-are values at a moment.
+Real time is common to all models and is measured on one scale; no model has a time unit
+(rulings 20 and 38). A duration is a real number that is not negative, and a stretch of time
+has the same duration in every model that describes it. Discount rates are the metric's (ruling
+27). A rate is per unit of time, and the metric's rate rule is the same in both models: "a
+metric is not free to discount differently in different models of one robot" (ruling 20 (ii)).
+Ruling 27 lets the rule depend on the human and on the state; how a rate that depends on the
+state, read at a coarse state, relates to the rates at the finer states that it summarises is a
+consistency requirement for later (`model-design.md`, Section 2.1). For a rate ω the factor of
+a duration d is e^(−ωd) in both models, which is not a separate choice. In a generic field the
+metric gives, beside the rate, its factor function χ, where χ(d) stands for e^(−ωd); it is the
+same function in both models (the same note, Section 2.7). Boundary values need no conversion:
+they are values at a moment.
 
-What it needs: (vii) a factor for each model. It is there: the weight of every move is computed
-from the model's duration laws and γᵢ (`model-design.md`, Sections 2.6 and 2.7).
+What it needs: (vii) the discount in each model. It is there: the weight of every move is
+computed from the model's duration laws, the rate and the factor function (`model-design.md`,
+Sections 2.6 and 2.7).
 
 ### 3.7 Policies
 
@@ -228,7 +231,7 @@ from the model's duration laws and γᵢ (`model-design.md`, Sections 2.6 and 2.
 | (iv) believed behaviour while the next target is c, exits included | `HumanModel.cond h c`, for the aim label c | there (Sections 5.3 and 6.1) |
 | (v) the same human in two models | labels: a map from the movers of each model into one vocabulary | outside the single-level types; `relevant` lists movers of its own model |
 | (vi) inputs for players that stand for several people | arguments of the aggregating formula | not in the twelve abstract objects, which are objects of models without exits and without groups (Sections 7.2 and 8.1); with the hierarchy |
-| (vii) a discount factor for each model | γᵢ = e^(−ω uᵢ), from the metric's ω and the model's time unit | there (Section 2.7); in a generic field the tie of the two factors |
+| (vii) the discount in each model | the factor e^(−ωd) of a duration d, from the metric's ω; the same in all models, which have no time unit (ruling 38) | there (Section 2.7); in a generic field the factor function χ beside the rate |
 
 **Result.** On this example no single-level type of the specification has to change. What the
 example needs beyond them are links between models and inputs of formulas, and both live
@@ -516,7 +519,7 @@ datum of M₁ is what it becomes when the interior states are eliminated and p i
 | Datum | Consistent means | Lean statement |
 |---|---|---|
 | Landing laws | under corresponding behaviour, the law of the coarse landing state is the image under φ of the law of the exit of M₁ entered by ε: P₀(x′) = Σ_y ε(y) · P₁(the play from y ends in φ⁻¹(x′)) | none |
-| Durations | the law of the waiting time of the coarse move to x′ has, at every rate and with the factors of the two models tied, the weight of the summary: the mixture over the fine paths that end in φ⁻¹(x′) of the sequence of their waits (`model-design.md`, Section 2.10) | `SameDiscount` for equal time units; `SameDiscountTied` and `SameDiscountReal` for two units (Section 2.8) |
+| Durations | the law of the waiting time of the coarse move to x′ has, at every rate, the weight of the summary: the mixture over the fine paths that end in φ⁻¹(x′) of the sequence of their waits (`model-design.md`, Section 2.10) | `SameDiscount` (Section 2.8); the versions for two time units went with ruling 38 |
 | The weight on the states | Ψ₀ on the common part is the image of Ψ₁ under p | `MergedAlong` |
 | Goal sets | the coarse goals are merged from the fine ones along a map of labels: the carriers correspond and the volumes add up; and the target of a merged goal, pulled back along p, is the union of the targets of its parts | `GoalSet.IsMerge` for carriers and volumes; none for the targets |
 | Relevant humans | at corresponding states the two lists carry the same labels, for the humans inside both parts; the members of a group player of M₀ are the relevant humans of M₁ that it stands for | none |
