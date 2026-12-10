@@ -18,8 +18,8 @@ such questions into notes or briefs: state the result. Variants and readings of 
 axioms of their own. Questions for the user concern models, data, scope, sources and the
 definitions of candidates. The user's views on which axioms are more desirable guide the search
 for candidates and are recorded as working views when the user states them; the choice of axioms
-is ultimately society's, and the theory says which metrics result from each choice. Every brief for an agent carries this rule (private
-`drafts/briefs-2026-12-09/brief-common.md`).
+is ultimately society's, and the theory says which metrics result from each choice. Every brief
+for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
 Last update: 10 December 2026, at the takeover: Stage 2 (plan Version 3, approved by the user);
 task 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is
