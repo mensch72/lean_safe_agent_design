@@ -814,3 +814,14 @@ choices that compiling forced, for the user.
   `notes/normative-parameters.md` says so. The draft's claim that the paper's (3) satisfies (P7)
   exactly when x₂ − x₁ ≥ 1/ξ was rechecked by hand and holds.
 
+- Done by the main session while the three agents run (10 December 2026, about 19:40 to 20:55
+  UTC; private commits `f59bb6d`, `ef0feb3`, `a12b365`): the references of part AG that were
+  still unconfirmed were searched; the findings (pages of Otsuka–Voorhoeve 2009 and Gorman 1968;
+  Broome 1991 found in library records; "existence independence" found, in the sense of AG-9, in
+  Blackorby, Bossert and Donaldson 2003; "presentism" and "necessitarianism" found in the
+  person-affecting literature) are in the private `drafts/axiom-candidates/ref-updates-agg.md`,
+  to be applied to `aggregation.md` together with the check's corrections (the check must not
+  see a moving file). The draft of part (e) notes, under (L2b), the gap in its sketch and how
+  `addGoal` and `addHuman` fill it (marked as added after sending). The calculus of Remark D2″
+  of the report on weaker forms was derived a second time by hand and agrees (not an
+  independent check).
