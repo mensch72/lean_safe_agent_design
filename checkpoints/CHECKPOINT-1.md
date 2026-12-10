@@ -103,8 +103,8 @@ a non-zero weight (`FinDist.Charges`).
   (`SafeAgents/Metrics/Goals.lean:395`).
 - **1.8 Exact examples over ℚ.** `Examples/Toy`: two players, chance and an ambiguity move; exact
   values by the table evaluator on the list of reachable states
-  (`SafeAgents.Toy.game_reachable_closed` (`SafeAgents/Examples/Toy.lean:150`)), and their
-  transfer to every ordered field (`SafeAgents.Toy.gac_s0_K` (`SafeAgents/Examples/Toy.lean:186`)).
+  (`SafeAgents.Toy.game_reachable_closed` (`SafeAgents/Examples/Toy.lean:151`)), and their
+  transfer to every ordered field (`SafeAgents.Toy.gac_s0_K` (`SafeAgents/Examples/Toy.lean:187`)).
   `Examples/Lumping` as under 1.6.
 - **1.9 The recursion on the rank.** `rankFix` with its equation and uniqueness,
   `SafeAgents.rankFix_eq` (`SafeAgents/Core/Linear.lean:56`) and `SafeAgents.rankFix_unique`
