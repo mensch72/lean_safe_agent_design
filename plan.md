@@ -122,7 +122,8 @@ stand at the end of their lists.
   (task 2.18); until then existing files are cited by their present paths.
 - **The goal-revelation development** is copied into the repository as the library `RevealingGoals`
   (task 3.10). The channel-capacity measure is always called `KlyubinEmpowerment` (Section 2.4).
-- **Step protocol** (Section 8.7, rules 35 to 40): specification before code, statements before
+- **Step protocol** (Section 8.7, rules 35 to 40; rule 41, no axiom is required, added by ruling
+  46): specification before code, statements before
   proofs, one step at a time, nothing in the repository that does not compile, and changes of this
   plan as one recorded batch.
 - **Corrections.** The freeze of decision 1, postponed at Checkpoint 1, is listed with Stage 3 in
@@ -205,6 +206,12 @@ to which Version 3 adds questions 11 to 13.
   that the product of two members is a member (`IsSync.prod`). And `GoalSpec`, `GoalPolicy`,
   `AimPolicy` and the `capability` built on them, which nothing uses any more, stay in the main
   library until task 2.18 (ruling 40; L6).
+
+  Ruling 46 (10 December 2026), in the user's words, "we *do not* require axioms, we prove which
+  candidates fulfill which axioms, which axioms require which functional forms, and which are
+  incompatible": rule 41 of Section 8.7 is added; the deferred choice of axioms on who is counted
+  (ruling 42; question 14 of Section 10) is withdrawn; and goals do not end at death, a dead human
+  having no decisions (Section 5.6).
 
 ---
 
@@ -5249,6 +5256,12 @@ committed before they had compiled. They bind every session and every agent.
     current version (Section 1.6), with its date. A statement that a stage or a task needs less than
     Section 7.2 says is a change of Sections 7.1 and 7.2: it is made there, with the user's
     approval, or not at all.
+41. **No axiom is required.** No axiom is required, kept, dropped, wanted or chosen by decision
+    (ruling 46; design principle 1 of the introduction). The work proves which candidates satisfy
+    which axioms, which axioms force which functional forms, and which axioms are incompatible;
+    variants and readings of an axiom are axioms of their own. A question to the user is about
+    models, data, scope, sources or the definition of a candidate, never about which axioms to
+    require; where a result is needed, it is stated, not asked.
 
 ---
 

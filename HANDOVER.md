@@ -10,6 +10,15 @@ user, 10 December 2026). A new session took over; it works on the branch
 `ccr-bf0cd22b-nf1891` (public `30a497f`, private `1a42023`). Nothing more is pushed to
 `ccr-bf0cd22b-nf1891`. If you are the old session: stop; do not push, do not restart agents.
 
+**Method, repeated by the user many times (ruling 46; plan rule 41): no axiom is required, kept,
+dropped, wanted or chosen.** The work proves which candidates satisfy which axioms, which axioms
+force which functional forms, and which axioms are incompatible. Never ask the user "which axioms
+do you want / require / keep", "is this property wanted" or "which one stays", and never write
+such questions into notes or briefs: state the result. Variants and readings of an axiom are
+axioms of their own. Questions for the user concern models, data, scope, sources and the
+definitions of candidates. Every brief for an agent carries this rule (private
+`drafts/briefs-2026-12-09/brief-common.md`).
+
 Last update: 10 December 2026, at the takeover: Stage 2 (plan Version 3, approved by the user);
 task 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is
 complete; rulings 39 to 43 are recorded, and ruling 39 is applied (the product along a matching
@@ -369,6 +378,8 @@ The agents' prompts and paths refer to `/home/user/stage0/`, hence the link.
 
 ## 7. Rules that are easy to forget
 
+- No axiom is required, kept, dropped, wanted or chosen (ruling 46; plan rule 41; see the top of
+  this file). The user has had to repeat this many times; do not make them repeat it again.
 - Never touch `responsibility_theory`; the live copy of the library is `Responsibility/` here
   (plan Section 8.6). Build it with `lake build Responsibility`, one Lean process at a time.
 - One Lean build at a time; memory is 15 GB (plan Section 8.2); `LEAN_NUM_THREADS=2`.
@@ -746,6 +757,11 @@ choices that compiling forced, for the user.
   what forces which form, what is incompatible) and ask only about candidates, data and scope.**
 - Waiting for the user, nothing asked now: the review of the private draft of part (e) (plan rule
   35); a reaction to the report on the three failures (its Section 7, options for a repair).
+- Ruling 46 applied everywhere a text still put axioms up for choice (10 December 2026, about
+  16:45 UTC): plan rule 41 and Section 1.6; Principle 1 of the introduction; privately the
+  catalogue part AG (AG-4, Appendix E, the lead on Harsanyi, Section 4.5), the draft of part (e)
+  (`spec-e.md` on (I7), `PROGRESS.md`), and the rule in every brief. The agent of ruling 44 was
+  told the rule while running.
 - Next for the main session: when the agent of ruling 44 is done, check its derivations, send the
   report, and write the plan's task on the limit theorems. Then, unless the user says otherwise:
   the catalogue's parts on goal-free axioms and on freedom of choice, one agent at a time.
