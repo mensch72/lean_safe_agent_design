@@ -823,6 +823,7 @@ choices that compiling forced, for the user.
   person-affecting literature) are in the private `drafts/axiom-candidates/ref-updates-agg.md`,
   to be applied to `aggregation.md` together with the check's corrections (the check must not
   see a moving file). The draft of part (e) notes, under (L2b), the gap in its sketch and how
-  `addGoal` and `addHuman` fill it (marked as added after sending). The calculus of Remark D2″
-  of the report on weaker forms was derived a second time by hand and agrees (not an
-  independent check).
+  `addGoal` and `addHuman` fill it (marked as added after sending). Proposition O2, Remark D2″ and
+  the remark after D4 of the report on weaker forms were derived a second time by hand and
+  agree (the same session, so not an independent check; no agent was spent on them, since each
+  is a short computation).
