@@ -13,32 +13,54 @@ adding a final state (T4), and the product (I7), (P8), (T8), (L5).  The others (
 discounting all capabilities alike, prepending, swapping) act on value profiles or value
 sequences; whether the realised values are closed under them is a matter of part (e).
 
-## State after step 8 of the batch
+## State after step 8 of the batch, and after ruling 39
 
 * **On a `SyncModel`**, in the form of Section 8.4: a believed behaviour is a joint law of the
   humans' joint action, so `addGoal` takes the joint law while the human has the new goal,
   `addHuman` takes the joint laws of the `n + 1` humans, `delay` puts the point mass on one joint
   action at the new state, and the laws of `prod` are products (`prodJointLaw`).
 * **On the general layer**: the product of signatures, profiles and event game forms, and the
-  statements about the time horizon, are stated with the `IsSync` of step 7.  Step 8 adds the
+  statements about the time horizon, are stated with the `IsSync` of step 7.  Step 8 added the
   operations on the record of the other players (`HumanModel`), which replace those on
   `PowerData`: adding a goal, proved not to lead out of the first domain (`IsSync.addGoal`),
-  and the product of two records with the product of two world models.
+  and the product of two records with the product of two world models.  Since ruling 39 the
+  product is formed along a matching of the movers.
 
-## A finding of step 8: the product leads out of the first domain as a predicate
+## The product along a matching of the movers (ruling 39)
 
-The signature of a product has pairs of movers, among them pairs that own no move, such as the
-pair of a human of one component and the robot of the other.  The clause `hidden` of `IsSync`
-speaks of every mover other than the owner of a sub-move, so also of these pairs.  Where a
-human's information state records its own sub-move, as it does in the image `SyncForm.toGame`
-(`notes/model-design.md`, Section 3.3), the information of such a pair changes with the sub-move
-of that human.  `SyncExample.syncProd_not_hidden` proves this for the product of the example with
-itself.  So the product of two members need not be a member, and `IsSync.prod` is stated with
-the hypothesis that in both components nobody's information state records its own sub-move
-(`EventGameForm.NoOwnRecord`); the images of `toGame` do not satisfy it.  Whether the clause
-`hidden` or the product of signatures should change is open (Section 11.1 of the specification,
-item 21).  The product of two `SyncModel`s is not affected: there the humans of both components
-have the same indices, and no pair of movers is formed.
+Step 8 defined the product of two signatures with pairs of movers.  Among them were pairs that
+own no move, such as the pair of a human of one component and the robot of the other.  The
+clause `hidden` of `IsSync` speaks of every mover other than the owner of a sub-move, so also of
+these pairs; and where a human's information state records its own sub-move, as it does in the
+image `SyncForm.toGame` (`notes/model-design.md`, Section 3.3), the information of such a pair
+changed with the sub-move of that human.  So the product of two members was not always a member
+(proved for the product of the example with itself in this file as it stood at commit
+`51a084c`).  The user decided for the product along a matching (ruling 39, 10 December 2026;
+Sections 8.3, 8.4 and 11.1, item 21, of the specification):
+
+* the movers of the product, and their kinds, are those of the first component (`GameSig.prod`);
+* a matching is a map `μ` from the movers of the first signature to those of the second, with a
+  map `κ` back; the two maps are data, and their relations are the named property
+  `GameSig.IsMatching`;
+* the information of a mover `i` of the product is the pair of the information of `i` in the
+  first component and of `μ i` in the second (`EventGameForm.syncProd`);
+* the menu of a move of the product reads the information of the owner of the first event type
+  and of its match, so it is the product of the two menus where the owners of the two event
+  types are matched; that they are at all simultaneous draws is the named property
+  `EventGameForm.OwnersMatch`, which holds in the first domain if the robot is matched with the
+  robot, the humans with the humans in their listed order, and the owners of simultaneous
+  chance draws with each other (`IsSync.ownersMatch`).
+
+`IsSync.prod_hidden` proves the clause `hidden` for this product, for an injective `μ` under
+which the owners of simultaneous draws are matched, with no hypothesis on what an information
+state records; `SyncExample.syncProd_not_hidden_of_not_injective` shows that the clause can fail
+where two movers are matched with one.  **`IsSync.prod` is proved**: the product of two members
+of the first domain along a matching that sends the robot to the robot and the humans to the
+humans in their listed order, and under which the owners of simultaneous draws are matched, is
+a member.  It no longer has the hypothesis that nobody's information state records its own
+sub-move, and the images of `toGame` satisfy its hypothesis on the owners
+(`SyncForm.toGame_ownersMatch`, with the identity as the matching).  The product of two
+`SyncModel`s was never affected: there the humans of both components have the same indices.
 
 ## What is here
 
@@ -48,14 +70,16 @@ have the same indices, and no pair of movers is formed.
   `SyncModel.prod` with `SyncModel.prodPolicy` and `SyncModel.prodJointLaw`, and
   `SyncForm.HasHorizon` (a time horizon: the number of steps that remain).
 * **On the general layer** (the first domain as a predicate): `GameSig.prod`, `Profile.prod`,
-  `EventGameForm.syncProd`, `syncProdStage`, and `EventGameForm.HasHorizon`; on the record,
+  `EventGameForm.syncProd`, `syncProdStage`, and `EventGameForm.HasHorizon`; for the matching,
+  the properties `GameSig.IsMatching` and `EventGameForm.OwnersMatch`; on the record,
   `GoalSet.addGoal` and `HumanModel.addGoal`, and for the product `Meaning.prod`,
-  `GoalSet.prod`, `InfoPolicy.prod`, `HumanModel.prod` and `WorldModel.syncProd`, with the
-  property `EventGameForm.NoOwnRecord`.  Adding a human and the delay are not written for the
-  predicate: each needs new states for a whole round and the event types of the movers as
-  witnesses.
-* **A helper**: `FinDist.prod`, the law of a pair of independent draws, with
-  `FinDist.Charges.of_prod` (proved).
+  `GoalSet.prod`, `InfoPolicy.prod`, `HumanModel.prod` and `WorldModel.syncProd`.  Adding a
+  human and the delay are not written for the predicate: each needs new states for a whole
+  round and the event types of the movers as witnesses.
+* **Helpers**: `FinDist.prod`, the law of a pair of independent draws, with
+  `FinDist.Charges.of_prod`, `FinDist.NonNeg.map`, `FinDist.NonNeg.prod` and
+  `FinDist.IsProb.prod` (proved); `SyncMover.atStage`, the mover of the sub-move of a stage in
+  an image `toGame`.
 * **Statements, proved**: `SyncModel.addGoal_wf` (adding a goal does not lead out of the domain,
   if the new law is a joint law); `SyncModel.addHuman_stepLaw` (the step law reads the actions
   of the old humans only); `SyncModel.delay_form_wf` (a delay keeps the laws of the form);
@@ -66,18 +90,25 @@ have the same indices, and no pair of movers is formed.
   `SyncModel.prod_terminal_eq` (with equal horizons both components stop together), with the
   helper `SyncModel.prod_jointAction`; and the same for the predicate,
   `IsSync.prod_hasHorizon` and `IsSync.prod_horizon_eq`, with the helpers
-  `EventGameForm.syncProd_isMove` (a move of the product is a pair of moves of the components)
-  and `EventGameForm.syncProd_isTerminal`.  On the record: `GoalSet.addGoal_wf` and
+  `EventGameForm.syncProd_isMove` (a move of the product is a pair of moves of the components,
+  if the owners of simultaneous draws are matched) and `EventGameForm.syncProd_isTerminal`.  On
+  the matching: `GameSig.IsMatching.injective`, `GameSig.IsMatching.id`, `IsSync.ownersMatch`,
+  `SyncForm.toGame_ownersMatch` (with `SyncForm.toGame_pre_fst`), **`IsSync.prod_hidden`** (the
+  clause `hidden` holds for the product along a matching), and **`IsSync.prod`** (the product
+  does not lead out of the first domain), with `IsSync.prod_gameWF` (the laws of the form),
+  `IsSync.prod_legalOn` and `IsSync.prod_dataWF` (the laws of the record), and the helpers
+  `EventGameForm.syncProd_pre_charges`, `EventGameForm.syncProd_menuAt`, `syncProdStage_of_eq`
+  and `syncProdStage_eq_zero`.  On the record:
+  `GoalSet.addGoal_wf` and
   `HumanModel.addGoal_wf` (the laws are kept), `GoalSet.listed_addGoal` and
   `GoalSet.listed_prod` (listed goal sets stay listed), **`IsSync.addGoal`** (adding a reach
   goal of volume 1 with a legal believed joint policy does not lead out of the first domain),
   `EventGameForm.liftInfo_syncProd` (the lift of a product of joint policies is the product of
-  the lifts), and `SyncExample.syncProd_not_hidden` (the finding above).
+  the lifts), and `SyncExample.syncProd_not_hidden_of_not_injective` (see above).
 * **Statements, without proof** (`sorry`; Stage 3, plan task 3.8 (b)): `SyncModel.addHuman_wf`,
   `SyncModel.prod_wf`, `SyncModel.prod_stepLaw` (independence, for two joint laws),
-  `IsSync.prod` (with the hypothesis `NoOwnRecord` for both components; its clauses were
-  checked by hand), `IsSync.prod_nextWaypointAt` (independence at the level of the waypoint
-  chain, without discounting).
+  `IsSync.prod_nextWaypointAt` (independence at the level of the waypoint chain, without
+  discounting).
 
 ## The product is a partial operation (question E2)
 
@@ -111,9 +142,20 @@ which is not a reach goal; the sequential composition.  No operation is defined 
   speaks of the trajectory goal set of the product, whose goals are sequences of pairs of cells;
   a pair of sequences is one of them only if the two have the same length.
 * **The product of two joint policies** (`InfoPolicy.prod`) is empty at the pairs of event types
-  that are not both event types of believed players.  A pair of event types of a human and of
-  the other component's robot belongs to a believed player of the product; no draw has such a
-  pair, and a law that charged actions there could not be legal on the believed players.
+  whose owners are not matched or are not both believed players.  No draw of a product has such
+  a pair where the owners of simultaneous draws are matched, and a law that charged actions
+  there could not be legal on the believed players: the menu of the product is the product of
+  the two menus only where the owners are matched.
+* **The matching is a pair of maps with a named property**, and not a bijection of the two types
+  of movers: a mover of the second component may be matched with nobody, if it is no player.
+* **Movers of the kind chance are matched like all others.**  `IsSync` admits several of them in
+  one form, so that the owners of simultaneous chance draws are matched is a hypothesis
+  (`EventGameForm.OwnersMatch`, or the last hypothesis of `IsSync.ownersMatch`).
+* **The own movers and the humans who count, in a product**: a mover is own if it is own in the
+  first component and its match is own in the second; a human counts at a pair of states if it
+  counts at the first state and its match counts at the second.  In the first domain, with the
+  robots matched and the humans matched in their listed order, these are the robot and the
+  listed humans of the first component.
 
 ## Awkward spots
 
@@ -123,14 +165,12 @@ which is not a reach goal; the sequential composition.  No operation is defined 
 * **The stage maps are arguments of the product on event game forms.**  A state in which the
   components are at different stages must have no draw, or the laws of the domain would fail
   there; and the stage map of the product needs a value for such states that no round reaches.
-* **The kind of a pair of movers** has to be defined for the pairs that own no move (a robot
-  paired with a human); it is that of the first component.  Such a pair is then a player of the
-  product, and a believed one; see the finding above.
-* **The product of two joint policies takes a mover of each component** (`r₁` and `r₂`, in the
-  first domain the robots).  A joint policy reads the tuple of the information states of the
-  believed players; in the product these are pairs, and the tuple of a component has to be read
-  off at the pairs with some fixed mover of the other component.  The first of the two must be a
-  player (`EventGameForm.liftInfo_syncProd`).
+* **A pair of event types whose owners are not matched** is an event type of the product all the
+  same, owned by the owner of the first.  Its menu reads the wrong information in the second
+  component.  Where the owners of simultaneous draws are matched no draw has such a pair.
+* **The matching is needed in both directions.**  A joint policy of the second component reads
+  the information of its believed players, and the product stores it at the movers of the first
+  component; `κ` finds them (`InfoPolicy.prod`, `EventGameForm.liftInfo_syncProd`).
 * **The law of the waiting time of a move of the product** is that of the move of the first
   component (`notes/model-design.md`, Section 2.11).  A move of the product is a pair of moves at
   a common stage, and in the first domain the two laws agree (the duration 1 on the move that ends
@@ -157,6 +197,26 @@ theorem Charges.of_prod [MulZeroClass K] {d : FinDist K α} {e : FinDist K β} {
   obtain ⟨a, ha, hab⟩ := Charges.of_bind h
   obtain ⟨b, hb, rfl⟩ := charges_map_iff.1 hab
   exact ⟨ha, hb⟩
+
+/-- the image of a list with non-negative weights has non-negative weights -/
+theorem NonNeg.map [Zero K] [LE K] {d : FinDist K α} (hd : d.NonNeg) (g : α → β) :
+    (d.map g).NonNeg := by
+  intro q hq
+  obtain ⟨p, hp, rfl⟩ := mem_entries_map.1 hq
+  exact hd p hp
+
+/-- the product of two lists with non-negative weights has non-negative weights -/
+theorem NonNeg.prod [Semiring K] [PartialOrder K] [IsOrderedRing K] {d : FinDist K α}
+    {e : FinDist K β} (hd : d.NonNeg) (he : e.NonNeg) : (d.prod e).NonNeg := by
+  intro q hq
+  obtain ⟨p, hp, r, hr, rfl⟩ := mem_entries_bind.1 hq
+  obtain ⟨t, ht, rfl⟩ := mem_entries_map.1 hr
+  exact mul_nonneg (hd p hp) (he t ht)
+
+/-- the product of two probabilities is a probability -/
+theorem IsProb.prod [Semiring K] [PartialOrder K] [IsOrderedRing K] {d : FinDist K α}
+    {e : FinDist K β} (hd : d.IsProb) (he : e.IsProb) : (d.prod e).IsProb :=
+  hd.bind fun _ _ _ => he.map _
 
 end FinDist
 
@@ -646,17 +706,38 @@ end AddGoal
 
 /-! ### On the general layer: the synchronous product of event game forms -/
 
-/-- the product of two signatures: movers, event types, information states and actions are
-pairs; the kind of a pair of movers is that of its first component (in a product of synchronous
-rounds only pairs of movers of the same kind own a move) -/
+/-- the product of two signatures (ruling 39): the movers of the product, and their kinds, are
+those of the first component; event types, information states and actions are pairs; the owner
+of a pair of event types is the owner of the first.  With which mover of the second component a
+mover is matched is an argument of the product of two forms (`EventGameForm.syncProd`). -/
 def GameSig.prod (S₁ S₂ : GameSig) : GameSig where
-  M := S₁.M × S₂.M
+  M := S₁.M
   E := S₁.E × S₂.E
   B := S₁.B × S₂.B
   A := S₁.A × S₂.A
-  kind := fun i => S₁.kind i.1
-  owner := fun e => (S₁.owner e.1, S₂.owner e.2)
+  kind := S₁.kind
+  owner := fun e => S₁.owner e.1
   menu := fun e b => (S₁.menu e.1 b.1).product (S₂.menu e.2 b.2)
+
+/-- **A matching of the movers of two signatures** (ruling 39): `μ i` is the mover of the second
+signature with which the mover `i` of the first is matched, and `κ` leads back.  The two maps are
+data; this is the named property of their relations. -/
+structure GameSig.IsMatching (S₁ S₂ : GameSig) (μ : S₁.M → S₂.M) (κ : S₂.M → S₁.M) : Prop where
+  /-- different movers are matched with different movers -/
+  back_to : ∀ i, κ (μ i) = i
+  /-- every player of the second signature is matched -/
+  to_back : ∀ j, S₂.kind j = Kind.player → μ (κ j) = j
+  /-- a mover is matched with a mover of its kind -/
+  kind_eq : ∀ i, S₂.kind (μ i) = S₁.kind i
+
+/-- in a matching different movers are matched with different movers -/
+theorem GameSig.IsMatching.injective {S₁ S₂ : GameSig} {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M}
+    (h : GameSig.IsMatching S₁ S₂ μ κ) : Function.Injective μ := fun i i' hii => by
+  rw [← h.back_to i, ← h.back_to i', hii]
+
+/-- the identity matches the movers of a signature with themselves -/
+theorem GameSig.IsMatching.id (S : GameSig) : GameSig.IsMatching S S id id :=
+  ⟨fun _ => rfl, fun _ _ => rfl, fun _ => rfl⟩
 
 /-- the product of two profiles -/
 def Profile.prod {S₁ S₂ : GameSig} {K : Type} [Mul K] (π₁ : Profile S₁ K) (π₂ : Profile S₂ K) :
@@ -667,20 +748,41 @@ and a value that no round reaches (`bad`) where the components are at different 
 def syncProdStage {X₁ X₂ : Type} (stage₁ : X₁ → ℕ) (stage₂ : X₂ → ℕ) (bad : ℕ) :
     X₁ × X₂ → ℕ := fun x => if stage₁ x.1 = stage₂ x.2 then stage₁ x.1 else bad
 
+/-- where the components are at the same stage, that is the stage of the product -/
+theorem syncProdStage_of_eq {X₁ X₂ : Type} {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ} {bad : ℕ}
+    {x : X₁ × X₂} (h : stage₁ x.1 = stage₂ x.2) :
+    syncProdStage stage₁ stage₂ bad x = stage₁ x.1 := by
+  unfold syncProdStage
+  split
+  · rfl
+  · exact absurd h ‹_›
+
+/-- a round of the product starts only where a round starts in both components -/
+theorem syncProdStage_eq_zero {X₁ X₂ : Type} {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ} {bad : ℕ}
+    {x : X₁ × X₂} (hb : bad ≠ 0) (h : syncProdStage stage₁ stage₂ bad x = 0) :
+    stage₁ x.1 = stage₂ x.2 ∧ stage₁ x.1 = 0 := by
+  unfold syncProdStage at h
+  split at h
+  · exact ⟨‹_›, h⟩
+  · exact absurd h hb
+
 namespace EventGameForm
 
 variable {S₁ S₂ : GameSig} {X₁ X₂ K : Type}
 
-/-- **The synchronous product of two event game forms with synchronous rounds**: both components
-make their sub-move of the same stage at once.  The stage maps are arguments, because a state in
-which the components are at different stages must have no draw.  The product is a partial
-operation, considered at pairs of states with the same time horizon
-(`EventGameForm.HasHorizon`); at other pairs it stops as soon as one component stops.  The law of
-the waiting time of a move is that of the move of the first component: in the first domain the
-two laws agree; outside it the choice is arbitrary (`notes/model-design.md`, Section 2.11). -/
+/-- **The synchronous product of two event game forms with synchronous rounds, along a matching
+of the movers** (ruling 39): both components make their sub-move of the same stage at once.  The
+information of a mover `i` is the pair of the information of `i` in the first component and of
+its match `μ i` in the second.  The stage maps are arguments, because a state in which the
+components are at different stages must have no draw.  The product is a partial operation,
+considered at pairs of states with the same time horizon (`EventGameForm.HasHorizon`); at other
+pairs it stops as soon as one component stops.  The law of the waiting time of a move is that of
+the move of the first component: in the first domain the two laws agree; outside it the choice
+is arbitrary (`notes/model-design.md`, Section 2.11). -/
 def syncProd [Semiring K] (G₁ : EventGameForm S₁ X₁ K) (G₂ : EventGameForm S₂ X₂ K)
-    (stage₁ : X₁ → ℕ) (stage₂ : X₂ → ℕ) : EventGameForm (S₁.prod S₂) (X₁ × X₂) K where
-  info := fun i x => (G₁.info i.1 x.1, G₂.info i.2 x.2)
+    (μ : S₁.M → S₂.M) (stage₁ : X₁ → ℕ) (stage₂ : X₂ → ℕ) :
+    EventGameForm (S₁.prod S₂) (X₁ × X₂) K where
+  info := fun i x => (G₁.info i x.1, G₂.info (μ i) x.2)
   pre := fun x =>
     if stage₁ x.1 = stage₂ x.2 then
       ((G₁.pre x.1).prod (G₂.pre x.2)).map fun p => ((p.1.1, p.2.1), (p.1.2, p.2.2))
@@ -690,7 +792,68 @@ def syncProd [Semiring K] (G₁ : EventGameForm S₁ X₁ K) (G₂ : EventGameFo
   wp := fun e y => G₁.wp e.1 y.1 && G₂.wp e.2 y.2
   rank := fun x => G₁.rank x.1 + G₂.rank x.2
 
+/-- **The owners of simultaneous draws are matched**: at two states at the same stage, a draw of
+the first form and a draw of the second have owners `i` and `μ i`.  The menu of a move of the
+product reads the information of the owner of the first event type and of its match; under this
+property it is the product of the two menus at every draw. -/
+def OwnersMatch [Zero K] (G₁ : EventGameForm S₁ X₁ K) (G₂ : EventGameForm S₂ X₂ K)
+    (μ : S₁.M → S₂.M) (stage₁ : X₁ → ℕ) (stage₂ : X₂ → ℕ) : Prop :=
+  ∀ x₁ x₂ p₁ p₂, stage₁ x₁ = stage₂ x₂ → (G₁.pre x₁).Charges p₁ → (G₂.pre x₂).Charges p₂ →
+    S₂.owner p₂.1 = μ (S₁.owner p₁.1)
+
 end EventGameForm
+
+/-- the mover of the sub-move of a stage in an image `SyncForm.toGame`: the robot, then the
+humans in their order, then chance -/
+def SyncMover.atStage (n : ℕ) : ℕ → SyncMover n
+  | 0 => .robot
+  | k + 1 => if h : k < n then .human ⟨k, h⟩ else .chance
+
+namespace SyncForm
+
+variable {n : ℕ} {St Ar Ah K : Type} [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
+
+/-- in an image `toGame` the event type of a draw, which is its owner, is given by the stage -/
+theorem toGame_pre_fst [Semiring K] (F : SyncForm n St Ar Ah K) {x : SyncState St Ar Ah}
+    {p : F.sig.E × SyncState St Ar Ah} (hp : (F.toGame.pre x).Charges p) :
+    p.1 = SyncMover.atStage n x.stage := by
+  cases x with
+  | round s =>
+    have h : (if F.terminal s then FinDist.zero
+        else FinDist.pure ((SyncMover.robot : SyncMover n), SyncState.round s)).Charges p := hp
+    split at h
+    · obtain ⟨w, hw, -⟩ := h
+      cases hw
+    · rw [FinDist.Charges.of_pure h]
+      rfl
+  | mid s ar as =>
+    have h : (if F.validMid s ar as then
+          if h : as.length < n then
+            FinDist.pure ((SyncMover.human ⟨as.length, h⟩ : SyncMover n), SyncState.mid s ar as)
+          else FinDist.pure ((SyncMover.chance : SyncMover n), SyncState.mid s ar as)
+        else FinDist.zero).Charges p := hp
+    split at h
+    · split at h
+      · rename_i hlt
+        rw [FinDist.Charges.of_pure h]
+        simp [SyncMover.atStage, SyncState.stage, hlt]
+      · rename_i hlt
+        rw [FinDist.Charges.of_pure h]
+        simp [SyncMover.atStage, SyncState.stage, hlt]
+    · obtain ⟨w, hw, -⟩ := h
+      cases hw
+
+/-- **In the images of two forms with the same number of humans the owners of simultaneous draws
+are matched by the identity**: the hypothesis on the owners in the statements on the product
+holds for the images of `toGame`. -/
+theorem toGame_ownersMatch [Semiring K] {St' Ar' Ah' : Type} [DecidableEq St'] [DecidableEq Ar']
+    [DecidableEq Ah'] (F₁ : SyncForm n St Ar Ah K) (F₂ : SyncForm n St' Ar' Ah' K) :
+    F₁.toGame.OwnersMatch F₂.toGame id SyncState.stage SyncState.stage := by
+  intro x₁ x₂ p₁ p₂ hst hp₁ hp₂
+  show p₂.1 = p₁.1
+  rw [toGame_pre_fst F₁ hp₁, toGame_pre_fst F₂ hp₂, hst]
+
+end SyncForm
 
 /-! ### On the general layer: the synchronous product of two records ((I7), (P8), (T8), (L5)) -/
 
@@ -732,137 +895,581 @@ theorem GoalSet.listed_prod [Mul K] (goals₁ : List Γ₁) (target₁ : Γ₁ �
     rfl
   · trivial
 
-/-- **the product of two joint policies**, for the product of two records with the own movers
-`own₁` and `own₂`: at a pair of event types of believed players of the two components, two
-independent draws, each component's law reading the component's part of the tuple of information
-states; at any other pair of event types the empty law.  The tuple of a component is read at the
-pairs with a fixed mover of the other component (`r₁`, `r₂`): a believed player `i` of the first
-component at `(i, r₂)`, one of the second at `(r₁, i)`. -/
-def InfoPolicy.prod [Mul K] (own₁ : S₁.M → Bool) (own₂ : S₂.M → Bool) (r₁ : S₁.M) (r₂ : S₂.M)
-    (τ₁ : InfoPolicy S₁ K) (τ₂ : InfoPolicy S₂ K) : InfoPolicy (S₁.prod S₂) K := fun e t =>
-  if believed S₁ own₁ (S₁.owner e.1) = true ∧ believed S₂ own₂ (S₂.owner e.2) = true then
-    (τ₁ e.1 fun i => if believed S₁ own₁ i = true then (t (i, r₂)).map Prod.fst else none).prod
-      (τ₂ e.2 fun i => if believed S₂ own₂ i = true then (t (r₁, i)).map Prod.snd else none)
+/-- **the product of two joint policies along a matching**, for the product of two records with
+the own movers `own₁` and `own₂`: at a pair of event types whose owners are matched and both
+believed players, two independent draws, each component's law reading the component's part of
+the tuple of information states; at any other pair of event types the empty law.  The tuple of
+the product is indexed by the movers of the first component: the first law reads the first parts
+of its entries, and the second law reads, for a believed player `j` of the second component, the
+second part of the entry of `κ j`. -/
+def InfoPolicy.prod [Mul K] (μ : S₁.M → S₂.M) (κ : S₂.M → S₁.M) (own₁ : S₁.M → Bool)
+    (own₂ : S₂.M → Bool) (τ₁ : InfoPolicy S₁ K) (τ₂ : InfoPolicy S₂ K) :
+    InfoPolicy (S₁.prod S₂) K := fun e t =>
+  if S₂.owner e.2 = μ (S₁.owner e.1) ∧ believed S₁ own₁ (S₁.owner e.1) = true ∧
+      believed S₂ own₂ (S₂.owner e.2) = true then
+    (τ₁ e.1 fun i => if believed S₁ own₁ i = true then (t i).map Prod.fst else none).prod
+      (τ₂ e.2 fun j => if believed S₂ own₂ j = true then (t (κ j)).map Prod.snd else none)
   else FinDist.zero
 
 /-- **the lift of a product of joint policies is the product of the lifts**, at the pairs of
-event types of believed players, if `r₁` is a player: in the product of two forms each
-component's law reads the tuple of the information states of its own believed players -/
+event types whose owners are matched and both believed players, for a matching of the movers:
+in the product of two forms each component's law reads the tuple of the information states of
+its own believed players -/
 theorem EventGameForm.liftInfo_syncProd [Semiring K] (G₁ : EventGameForm S₁ X₁ K)
-    (G₂ : EventGameForm S₂ X₂ K) (stage₁ : X₁ → ℕ) (stage₂ : X₂ → ℕ) (own₁ : S₁.M → Bool)
-    (own₂ : S₂.M → Bool) {r₁ : S₁.M} (hr₁ : S₁.kind r₁ = Kind.player) (r₂ : S₂.M)
-    (τ₁ : InfoPolicy S₁ K) (τ₂ : InfoPolicy S₂ K) (e₁ : S₁.E) (e₂ : S₂.E) (y₁ : X₁) (y₂ : X₂) :
-    (G₁.syncProd G₂ stage₁ stage₂).liftInfo
-        (believed (S₁.prod S₂) fun i => own₁ i.1 && own₂ i.2)
-        (InfoPolicy.prod own₁ own₂ r₁ r₂ τ₁ τ₂) (e₁, e₂) (y₁, y₂)
-      = if believed S₁ own₁ (S₁.owner e₁) = true ∧ believed S₂ own₂ (S₂.owner e₂) = true then
-          (G₁.liftInfo (believed S₁ own₁) τ₁ e₁ y₁).prod
-            (G₂.liftInfo (believed S₂ own₂) τ₂ e₂ y₂)
+    (G₂ : EventGameForm S₂ X₂ K) (stage₁ : X₁ → ℕ) (stage₂ : X₂ → ℕ) {μ : S₁.M → S₂.M}
+    {κ : S₂.M → S₁.M} (hμ : GameSig.IsMatching S₁ S₂ μ κ) (own₁ : S₁.M → Bool)
+    (own₂ : S₂.M → Bool) (τ₁ : InfoPolicy S₁ K) (τ₂ : InfoPolicy S₂ K) (e : (S₁.prod S₂).E)
+    (y : X₁ × X₂) :
+    (G₁.syncProd G₂ μ stage₁ stage₂).liftInfo
+        (believed (S₁.prod S₂) fun i => own₁ i && own₂ (μ i))
+        (InfoPolicy.prod μ κ own₁ own₂ τ₁ τ₂) e y
+      = if S₂.owner e.2 = μ (S₁.owner e.1) ∧ believed S₁ own₁ (S₁.owner e.1) = true ∧
+            believed S₂ own₂ (S₂.owner e.2) = true then
+          (G₁.liftInfo (believed S₁ own₁) τ₁ e.1 y.1).prod
+            (G₂.liftInfo (believed S₂ own₂) τ₂ e.2 y.2)
         else FinDist.zero := by
   have h1 : (fun i => if believed S₁ own₁ i = true then
-        ((G₁.syncProd G₂ stage₁ stage₂).infoTuple
-          (believed (S₁.prod S₂) fun i => own₁ i.1 && own₂ i.2) (y₁, y₂) (i, r₂)).map Prod.fst
-        else none) = G₁.infoTuple (believed S₁ own₁) y₁ := by
+        ((G₁.syncProd G₂ μ stage₁ stage₂).infoTuple
+          (believed (S₁.prod S₂) fun i => own₁ i && own₂ (μ i)) y i).map Prod.fst
+        else none) = G₁.infoTuple (believed S₁ own₁) y.1 := by
     funext i
     by_cases hi : believed S₁ own₁ i = true
     · have hk : S₁.kind i = Kind.player ∧ own₁ i = false := by simpa [believed] using hi
       simp [EventGameForm.infoTuple, believed, GameSig.prod, hk.1, hk.2,
         EventGameForm.syncProd]
     · simp [EventGameForm.infoTuple, hi]
-  have h2 : (fun i => if believed S₂ own₂ i = true then
-        ((G₁.syncProd G₂ stage₁ stage₂).infoTuple
-          (believed (S₁.prod S₂) fun i => own₁ i.1 && own₂ i.2) (y₁, y₂) (r₁, i)).map Prod.snd
-        else none) = G₂.infoTuple (believed S₂ own₂) y₂ := by
-    funext i
-    by_cases hi : believed S₂ own₂ i = true
-    · have hk : S₂.kind i = Kind.player ∧ own₂ i = false := by simpa [believed] using hi
-      simp [EventGameForm.infoTuple, believed, GameSig.prod, hr₁, hk.2,
+  have h2 : (fun j => if believed S₂ own₂ j = true then
+        ((G₁.syncProd G₂ μ stage₁ stage₂).infoTuple
+          (believed (S₁.prod S₂) fun i => own₁ i && own₂ (μ i)) y (κ j)).map Prod.snd
+        else none) = G₂.infoTuple (believed S₂ own₂) y.2 := by
+    funext j
+    by_cases hj : believed S₂ own₂ j = true
+    · have hk : S₂.kind j = Kind.player ∧ own₂ j = false := by simpa [believed] using hj
+      have hb : μ (κ j) = j := hμ.to_back j hk.1
+      have hκ : S₁.kind (κ j) = Kind.player := by rw [← hμ.kind_eq (κ j), hb, hk.1]
+      simp [EventGameForm.infoTuple, believed, GameSig.prod, hκ, hb, hk.1, hk.2,
         EventGameForm.syncProd]
-    · simp [EventGameForm.infoTuple, hi]
-  show (if believed S₁ own₁ (S₁.owner e₁) = true ∧ believed S₂ own₂ (S₂.owner e₂) = true then
-      (τ₁ e₁ fun i => if believed S₁ own₁ i = true then
-          ((G₁.syncProd G₂ stage₁ stage₂).infoTuple
-            (believed (S₁.prod S₂) fun i => own₁ i.1 && own₂ i.2) (y₁, y₂) (i, r₂)).map Prod.fst
+    · simp [EventGameForm.infoTuple, hj]
+  show (if S₂.owner e.2 = μ (S₁.owner e.1) ∧ believed S₁ own₁ (S₁.owner e.1) = true ∧
+        believed S₂ own₂ (S₂.owner e.2) = true then
+      (τ₁ e.1 fun i => if believed S₁ own₁ i = true then
+          ((G₁.syncProd G₂ μ stage₁ stage₂).infoTuple
+            (believed (S₁.prod S₂) fun i => own₁ i && own₂ (μ i)) y i).map Prod.fst
           else none).prod
-        (τ₂ e₂ fun i => if believed S₂ own₂ i = true then
-          ((G₁.syncProd G₂ stage₁ stage₂).infoTuple
-            (believed (S₁.prod S₂) fun i => own₁ i.1 && own₂ i.2) (y₁, y₂) (r₁, i)).map Prod.snd
+        (τ₂ e.2 fun j => if believed S₂ own₂ j = true then
+          ((G₁.syncProd G₂ μ stage₁ stage₂).infoTuple
+            (believed (S₁.prod S₂) fun i => own₁ i && own₂ (μ i)) y (κ j)).map Prod.snd
           else none)
     else FinDist.zero) = _
   rw [h1, h2]
   rfl
 
-/-- **The record of a synchronous product**: the modeller's own movers are the pairs of own
-movers; the humans who count are paired in their listed order; a goal is a pair of goals
-(`GoalSet.prod`); the believed joint policies are products (`InfoPolicy.prod`).  The arguments
-`r₁` and `r₂` are one mover of each component, in the first domain the two robots; the product of
-the joint policies reads the components' tuples at the pairs with them. -/
-def HumanModel.prod [Mul K] (r₁ : S₁.M) (r₂ : S₂.M)
+/-- **The record of a synchronous product along a matching**: a mover is the modeller's own if
+it is own in the first component and its match is own in the second; a human counts at a pair of
+states if it counts at the first state and its match counts at the second; a goal of `h` is a
+pair of a goal of `h` and a goal of its match (`GoalSet.prod`); the believed joint policies are
+products (`InfoPolicy.prod`). -/
+def HumanModel.prod [Mul K] (μ : S₁.M → S₂.M) (κ : S₂.M → S₁.M)
     (H₁ : HumanModel S₁ (GoalSet Γ₁ A₁ X₁ K) A₁ X₁ K)
     (H₂ : HumanModel S₂ (GoalSet Γ₂ A₂ X₂ K) A₂ X₂ K) :
     HumanModel (S₁.prod S₂) (GoalSet (Γ₁ × Γ₂) (A₁ × A₂) (X₁ × X₂) K) (A₁ × A₂) (X₁ × X₂) K where
-  own := fun i => H₁.own i.1 && H₂.own i.2
-  relevant := fun x => (H₁.relevant x.1).zip (H₂.relevant x.2)
-  goals := fun i => (H₁.goals i.1).prod (H₂.goals i.2)
-  cond := fun i a => InfoPolicy.prod H₁.own H₂.own r₁ r₂ (H₁.cond i.1 a.1) (H₂.cond i.2 a.2)
-  joint := InfoPolicy.prod H₁.own H₂.own r₁ r₂ H₁.joint H₂.joint
+  own := fun i => H₁.own i && H₂.own (μ i)
+  relevant := fun x => (H₁.relevant x.1).filter fun h => decide (μ h ∈ H₂.relevant x.2)
+  goals := fun i => (H₁.goals i).prod (H₂.goals (μ i))
+  cond := fun i a => InfoPolicy.prod μ κ H₁.own H₂.own (H₁.cond i a.1) (H₂.cond (μ i) a.2)
+  joint := InfoPolicy.prod μ κ H₁.own H₂.own H₁.joint H₂.joint
 
-/-- **the world model of a synchronous product**: the product of the two forms, with the product
-of the two weights on the states (Section 8.4) -/
+/-- **the world model of a synchronous product**: the product of the two forms along the
+matching, with the product of the two weights on the states (Section 8.4) -/
 def WorldModel.syncProd [Semiring K] (W₁ : WorldModel S₁ X₁ K) (W₂ : WorldModel S₂ X₂ K)
-    (stage₁ : X₁ → ℕ) (stage₂ : X₂ → ℕ) : WorldModel (S₁.prod S₂) (X₁ × X₂) K :=
-  { W₁.toEventGameForm.syncProd W₂.toEventGameForm stage₁ stage₂ with
+    (μ : S₁.M → S₂.M) (stage₁ : X₁ → ℕ) (stage₂ : X₂ → ℕ) :
+    WorldModel (S₁.prod S₂) (X₁ × X₂) K :=
+  { W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂ with
     importance := W₁.importance.prod W₂.importance }
-
-/-- **no record of the own sub-move**: the owner of a move that is not a waypoint learns nothing
-from it.  With the clause `hidden` of `IsSync` this says that nobody's information changes inside
-a round.  The image `SyncForm.toGame` does not have this property: there a human's information
-state records its own sub-move (`notes/model-design.md`, Section 3.3). -/
-def EventGameForm.NoOwnRecord {S : GameSig} {X K : Type} [Zero K] (G : EventGameForm S X K) :
-    Prop :=
-  ∀ m, G.IsMove m → G.wp m.e m.y = false → G.info (S.owner m.e) m.dst = G.info (S.owner m.e) m.src
-
-/-- **The synchronous product does not lead out of the first domain**, for two members with the
-same number of humans in which nobody's information state records its own sub-move.  Without
-the last hypothesis the statement is false (`SyncExample.syncProd_not_hidden`). -/
-theorem IsSync.prod [Field K] [LinearOrder K] [IsStrictOrderedRing K] {W₁ : WorldModel S₁ X₁ K}
-    {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K} {W₂ : WorldModel S₂ X₂ K}
-    {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K} {r₁ : S₁.M} {r₂ : S₂.M}
-    {humans₁ : List S₁.M} {humans₂ : List S₂.M} {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ}
-    (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁) (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂)
-    (hn : humans₁.length = humans₂.length) (hq₁ : W₁.toEventGameForm.NoOwnRecord)
-    (hq₂ : W₂.toEventGameForm.NoOwnRecord) :
-    IsSync (W₁.syncProd W₂ stage₁ stage₂) (HumanModel.prod r₁ r₂ H₁ H₂) (r₁, r₂)
-      (humans₁.zip humans₂) (syncProdStage stage₁ stage₂ (humans₁.length + 2)) := by
-  sorry
 
 end Prod
 
+/-! ### Moves of the product, and the matching of the owners in the first domain -/
+
+/-- a draw of the product is a pair of draws of the components, made at a common stage -/
+theorem EventGameForm.syncProd_pre_charges {S₁ S₂ : GameSig} {X₁ X₂ K : Type} [Semiring K]
+    (G₁ : EventGameForm S₁ X₁ K) (G₂ : EventGameForm S₂ X₂ K) (μ : S₁.M → S₂.M)
+    (stage₁ : X₁ → ℕ) (stage₂ : X₂ → ℕ) {x : X₁ × X₂} {p : (S₁.prod S₂).E × (X₁ × X₂)}
+    (hp : ((G₁.syncProd G₂ μ stage₁ stage₂).pre x).Charges p) :
+    stage₁ x.1 = stage₂ x.2 ∧ (G₁.pre x.1).Charges (p.1.1, p.2.1) ∧
+      (G₂.pre x.2).Charges (p.1.2, p.2.2) := by
+  have hst : stage₁ x.1 = stage₂ x.2 := by
+    by_contra hne
+    obtain ⟨w, hw, -⟩ := hp
+    simp [EventGameForm.syncProd, hne, FinDist.zero] at hw
+  have hpre' : (((G₁.pre x.1).prod (G₂.pre x.2)).map fun q =>
+      (((q.1.1, q.2.1) : (S₁.prod S₂).E), (q.1.2, q.2.2))).Charges p := by
+    have h := hp
+    simp only [EventGameForm.syncProd, hst, ↓reduceIte] at h
+    exact h
+  obtain ⟨q, hq, hqe⟩ := FinDist.charges_map_iff.1 hpre'
+  obtain ⟨hq1, hq2⟩ := FinDist.Charges.of_prod hq
+  have hqe' : ((q.1.1, q.2.1), (q.1.2, q.2.2)) = (p.1, p.2) := hqe
+  obtain ⟨he, hy⟩ := Prod.mk.inj hqe'
+  refine ⟨hst, ?_, ?_⟩
+  · rw [← he, ← hy]; exact hq1
+  · rw [← he, ← hy]; exact hq2
+
+/-- the menu of the product at a pair of event types whose owners are matched is the product of
+the two menus -/
+theorem EventGameForm.syncProd_menuAt {S₁ S₂ : GameSig} {X₁ X₂ K : Type} [Semiring K]
+    (G₁ : EventGameForm S₁ X₁ K) (G₂ : EventGameForm S₂ X₂ K) (μ : S₁.M → S₂.M)
+    (stage₁ : X₁ → ℕ) (stage₂ : X₂ → ℕ) {e : (S₁.prod S₂).E} (y : X₁ × X₂)
+    (ho : S₂.owner e.2 = μ (S₁.owner e.1)) :
+    (G₁.syncProd G₂ μ stage₁ stage₂).menuAt e y
+      = (G₁.menuAt e.1 y.1).product (G₂.menuAt e.2 y.2) := by
+  show (S₁.menu e.1 (G₁.info (S₁.owner e.1) y.1)).product
+      (S₂.menu e.2 (G₂.info (μ (S₁.owner e.1)) y.2))
+    = (S₁.menu e.1 (G₁.info (S₁.owner e.1) y.1)).product
+      (S₂.menu e.2 (G₂.info (S₂.owner e.2) y.2))
+  rw [ho]
+
+/-- a move of the product is a pair of moves of the components, made at a common stage, if the
+owners of simultaneous draws are matched -/
+theorem EventGameForm.syncProd_isMove {S₁ S₂ : GameSig} {X₁ X₂ K : Type} [Semiring K]
+    (G₁ : EventGameForm S₁ X₁ K) (G₂ : EventGameForm S₂ X₂ K) {μ : S₁.M → S₂.M}
+    (stage₁ : X₁ → ℕ) (stage₂ : X₂ → ℕ) (hμ : G₁.OwnersMatch G₂ μ stage₁ stage₂)
+    {m : Move (S₁.prod S₂) (X₁ × X₂)} (hm : (G₁.syncProd G₂ μ stage₁ stage₂).IsMove m) :
+    stage₁ m.src.1 = stage₂ m.src.2 ∧ G₁.IsMove ⟨m.src.1, m.e.1, m.y.1, m.a.1, m.dst.1⟩ ∧
+      G₂.IsMove ⟨m.src.2, m.e.2, m.y.2, m.a.2, m.dst.2⟩ := by
+  obtain ⟨hpre, hmenu, hland⟩ := hm
+  obtain ⟨hst, q1, q2⟩ := EventGameForm.syncProd_pre_charges G₁ G₂ μ stage₁ stage₂ hpre
+  obtain ⟨hl1, hl2⟩ := FinDist.Charges.of_prod hland
+  rw [EventGameForm.syncProd_menuAt G₁ G₂ μ stage₁ stage₂ m.y (hμ _ _ _ _ hst q1 q2)] at hmenu
+  obtain ⟨hm1, hm2⟩ := List.pair_mem_product.1 hmenu
+  exact ⟨hst, ⟨q1, hm1, hl1⟩, ⟨q2, hm2, hl2⟩⟩
+
+/-- where the components are at the same stage, the product is terminal exactly where one of
+them is -/
+theorem EventGameForm.syncProd_isTerminal {S₁ S₂ : GameSig} {X₁ X₂ K : Type} [Semiring K]
+    (G₁ : EventGameForm S₁ X₁ K) (G₂ : EventGameForm S₂ X₂ K) (μ : S₁.M → S₂.M)
+    (stage₁ : X₁ → ℕ) (stage₂ : X₂ → ℕ) {x : X₁ × X₂} (hst : stage₁ x.1 = stage₂ x.2) :
+    (G₁.syncProd G₂ μ stage₁ stage₂).isTerminal x
+      = (G₁.isTerminal x.1 || G₂.isTerminal x.2) := by
+  simp only [EventGameForm.isTerminal, EventGameForm.syncProd, hst, ↓reduceIte, FinDist.map,
+    FinDist.prod, FinDist.bind]
+  rcases (G₁.pre x.1).entries with _ | ⟨a, l⟩ <;> rcases (G₂.pre x.2).entries with _ | ⟨b, l'⟩ <;>
+    simp
+
+section FirstDomain
+
+variable {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Semiring K] [PartialOrder K]
+  {W₁ : WorldModel S₁ X₁ K} {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
+  {W₂ : WorldModel S₂ X₂ K} {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K}
+  {r₁ : S₁.M} {r₂ : S₂.M} {humans₁ : List S₁.M} {humans₂ : List S₂.M}
+  {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ} {μ : S₁.M → S₂.M}
+
+/-- **In the first domain the owners of simultaneous draws are matched** if the robot is matched
+with the robot, the humans with the humans in their listed order, and the owners of simultaneous
+chance draws with each other.  The last hypothesis is needed because `IsSync` admits several
+movers of the kind chance; where each component has one, it says that `μ` matches the two. -/
+theorem IsSync.ownersMatch (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
+    (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂) (hr : μ r₁ = r₂) (hh : humans₁.map μ = humans₂)
+    (hc : ∀ x₁ x₂ p₁ p₂, (W₁.pre x₁).Charges p₁ → (W₂.pre x₂).Charges p₂ →
+      stage₁ x₁ = humans₁.length + 1 → stage₂ x₂ = humans₁.length + 1 →
+      S₂.owner p₂.1 = μ (S₁.owner p₁.1)) :
+    W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂ := by
+  intro x₁ x₂ p₁ p₂ hst hp₁ hp₂
+  have hle := h₁.stage_le x₁ p₁ hp₁
+  rcases Nat.eq_zero_or_pos (stage₁ x₁) with h0 | hpos
+  · rw [h₁.owner_robot x₁ p₁ hp₁ h0, h₂.owner_robot x₂ p₂ hp₂ (hst ▸ h0), hr]
+  · obtain ⟨k, hk⟩ : ∃ k, stage₁ x₁ = k + 1 := ⟨stage₁ x₁ - 1, by omega⟩
+    by_cases hlt : k < humans₁.length
+    · have e₁ := h₁.owner_human x₁ p₁ hp₁ k hk hlt
+      have hlt₂ : k < humans₂.length := by rw [← hh, List.length_map]; exact hlt
+      have e₂ := h₂.owner_human x₂ p₂ hp₂ k (hst ▸ hk) hlt₂
+      rw [← hh, List.getElem?_map, e₁] at e₂
+      exact (Option.some.inj e₂).symm
+    · have hk' : stage₁ x₁ = humans₁.length + 1 := by omega
+      exact hc x₁ x₂ p₁ p₂ hp₁ hp₂ hk' (hst ▸ hk')
+
+/-- **The clause `hidden` of the first domain holds for the product along a matching** (ruling
+39): inside a round of the product nobody but the owner of a sub-move learns anything from it,
+if different movers are matched with different movers and the owners of simultaneous draws are
+matched.  A mover `i` other than the owner `o` learns nothing in the first component; its match
+`μ i` learns nothing in the second, where the sub-move is owned by `μ o ≠ μ i`.  No hypothesis
+on what an information state records is needed. -/
+theorem IsSync.prod_hidden (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
+    (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂) (hn : humans₁.length = humans₂.length)
+    (hinj : Function.Injective μ)
+    (hμ : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂)
+    (i : (S₁.prod S₂).M) (m : Move (S₁.prod S₂) (X₁ × X₂))
+    (hm : (W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂).IsMove m)
+    (hw : (W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂).wp m.e m.y = false)
+    (hi : i ≠ (S₁.prod S₂).owner m.e) :
+    (W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂).info i m.dst
+      = (W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂).info i m.src := by
+  obtain ⟨hst, hm1, hm2⟩ :=
+    EventGameForm.syncProd_isMove W₁.toEventGameForm W₂.toEventGameForm stage₁ stage₂ hμ hm
+  have w1 := h₁.wp_iff m.src.1 (m.e.1, m.y.1) hm1.1
+  have w2 := h₂.wp_iff m.src.2 (m.e.2, m.y.2) hm2.1
+  have hk : ¬ stage₁ m.src.1 = humans₁.length + 1 := by
+    intro hk
+    have a : W₁.wp m.e.1 m.y.1 = true := w1.2 hk
+    have b : W₂.wp m.e.2 m.y.2 = true := w2.2 (by rw [← hst, hk, hn])
+    have hw' : (W₁.wp m.e.1 m.y.1 && W₂.wp m.e.2 m.y.2) = false := hw
+    simp [a, b] at hw'
+  have ho : S₂.owner m.e.2 = μ (S₁.owner m.e.1) := hμ _ _ _ _ hst hm1.1 hm2.1
+  have hi₁ : i ≠ S₁.owner m.e.1 := hi
+  have e1 : W₁.info i m.dst.1 = W₁.info i m.src.1 :=
+    h₁.hidden i _ hm1 (Bool.eq_false_iff.2 fun h => hk (w1.1 h)) hi₁
+  have e2 : W₂.info (μ i) m.dst.2 = W₂.info (μ i) m.src.2 :=
+    h₂.hidden (μ i) _ hm2 (Bool.eq_false_iff.2 fun h => hk (by rw [hst, w2.1 h, hn]))
+      (by rw [ho]; exact fun h => hi₁ (hinj h))
+  show (W₁.info i m.dst.1, W₂.info (μ i) m.dst.2) = (W₁.info i m.src.1, W₂.info (μ i) m.src.2)
+  rw [e1, e2]
+
+end FirstDomain
+
+section Closure
+
+variable {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K] [LinearOrder K]
+  [IsStrictOrderedRing K] {W₁ : WorldModel S₁ X₁ K}
+  {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K} {W₂ : WorldModel S₂ X₂ K}
+  {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K} {r₁ : S₁.M} {r₂ : S₂.M}
+  {humans₁ : List S₁.M} {humans₂ : List S₂.M} {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ}
+  {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M}
+
+/-- **The laws of the form hold for the product of two members of the first domain**, where the
+owners of simultaneous draws are matched and a mover is matched with a mover of its kind.  The
+menu of a draw of the product is the product of the two menus, because the owners are matched;
+a chance draw of the product has a single action, because both chance draws have one. -/
+theorem IsSync.prod_gameWF (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
+    (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂) (hk : ∀ i, S₂.kind (μ i) = S₁.kind i)
+    (hμ : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂) :
+    (W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂).WF := by
+  have g₁ := h₁.gameWF
+  have g₂ := h₂.gameWF
+  refine ⟨fun x => ?_, fun x => ?_, fun x p hp => ?_, fun x p hp hc => ?_,
+    fun x p hp a ha => ?_, fun m hm => ?_, fun m hm => ?_⟩
+  · show (if stage₁ x.1 = stage₂ x.2 then
+        ((W₁.pre x.1).prod (W₂.pre x.2)).map fun p =>
+          (((p.1.1, p.2.1) : (S₁.prod S₂).E), (p.1.2, p.2.2))
+      else FinDist.zero).NonNeg
+    split
+    · exact (FinDist.NonNeg.prod (g₁.pre_nonneg x.1) (g₂.pre_nonneg x.2)).map _
+    · intro p hp
+      simp [FinDist.zero] at hp
+  · by_cases hst : stage₁ x.1 = stage₂ x.2
+    · rw [EventGameForm.syncProd_isTerminal _ _ _ _ _ hst]
+      rcases g₁.pre_mass x.1 with t1 | m1
+      · left; simp [t1]
+      · rcases g₂.pre_mass x.2 with t2 | m2
+        · left; simp [t2]
+        · right
+          have hp : (((W₁.pre x.1).prod (W₂.pre x.2)).map fun p =>
+              (((p.1.1, p.2.1) : (S₁.prod S₂).E), (p.1.2, p.2.2))).IsProb :=
+            (FinDist.IsProb.prod ⟨g₁.pre_nonneg x.1, m1⟩ ⟨g₂.pre_nonneg x.2, m2⟩).map _
+          show (if stage₁ x.1 = stage₂ x.2 then
+              ((W₁.pre x.1).prod (W₂.pre x.2)).map fun p =>
+                (((p.1.1, p.2.1) : (S₁.prod S₂).E), (p.1.2, p.2.2))
+            else FinDist.zero).mass = 1
+          rw [ite_eq_left_of_eq_true _ _ (eq_true hst)]
+          exact hp.2
+    · left
+      simp [EventGameForm.isTerminal, EventGameForm.syncProd, hst, FinDist.zero]
+  · obtain ⟨hst, c1, c2⟩ := EventGameForm.syncProd_pre_charges _ _ _ _ _ hp
+    rw [EventGameForm.syncProd_menuAt _ _ _ _ _ _ (hμ _ _ _ _ hst c1 c2)]
+    obtain ⟨n1, d1⟩ := g₁.menu_ok x.1 _ c1
+    obtain ⟨n2, d2⟩ := g₂.menu_ok x.2 _ c2
+    refine ⟨?_, d1.product d2⟩
+    obtain ⟨a, ha⟩ := List.exists_mem_of_ne_nil _ n1
+    obtain ⟨b, hb⟩ := List.exists_mem_of_ne_nil _ n2
+    exact List.ne_nil_of_mem (List.pair_mem_product.2 ⟨ha, hb⟩)
+  · obtain ⟨hst, c1, c2⟩ := EventGameForm.syncProd_pre_charges _ _ _ _ _ hp
+    have ho : S₂.owner p.1.2 = μ (S₁.owner p.1.1) := hμ _ _ _ _ hst c1 c2
+    have hc₁ : S₁.kind (S₁.owner p.1.1) = Kind.chance := hc
+    have hc₂ : S₂.kind (S₂.owner p.1.2) = Kind.chance := by rw [ho, hk, hc₁]
+    have l1 : (W₁.menuAt p.1.1 p.2.1).length = 1 := g₁.chance_forced x.1 _ c1 hc₁
+    have l2 : (W₂.menuAt p.1.2 p.2.2).length = 1 := g₂.chance_forced x.2 _ c2 hc₂
+    calc ((W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂).menuAt p.1 p.2).length
+        = ((W₁.menuAt p.1.1 p.2.1).product (W₂.menuAt p.1.2 p.2.2)).length :=
+          congrArg List.length (EventGameForm.syncProd_menuAt _ _ _ _ _ _ ho)
+      _ = (W₁.menuAt p.1.1 p.2.1).length * (W₂.menuAt p.1.2 p.2.2).length :=
+          List.length_product _ _
+      _ = 1 := by rw [l1, l2]
+  · obtain ⟨hst, c1, c2⟩ := EventGameForm.syncProd_pre_charges _ _ _ _ _ hp
+    rw [EventGameForm.syncProd_menuAt _ _ _ _ _ _ (hμ _ _ _ _ hst c1 c2)] at ha
+    obtain ⟨ha1, ha2⟩ := List.pair_mem_product.1 ha
+    exact FinDist.IsProb.prod (g₁.land_prob x.1 _ c1 a.1 ha1) (g₂.land_prob x.2 _ c2 a.2 ha2)
+  · obtain ⟨-, hm1, hm2⟩ :=
+      EventGameForm.syncProd_isMove W₁.toEventGameForm W₂.toEventGameForm stage₁ stage₂ hμ hm
+    exact Nat.add_lt_add (g₁.rank_lt _ hm1) (g₂.rank_lt _ hm2)
+  · obtain ⟨-, hm1, -⟩ :=
+      EventGameForm.syncProd_isMove W₁.toEventGameForm W₂.toEventGameForm stage₁ stage₂ hμ hm
+    exact g₁.hold_wf _ hm1
+
+/-- **The product of two joint policies that are legal on the believed players is legal on the
+believed players of the product**, for two members of the first domain and a matching of their
+movers that sends the robot to the robot.  At a draw of a believed player of the product both
+owners are believed players of their components, so the law is the product of two
+probabilities; and an action that the product charges lies on both menus. -/
+theorem IsSync.prod_legalOn (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
+    (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂) (hmk : GameSig.IsMatching S₁ S₂ μ κ) (hr : μ r₁ = r₂)
+    (hμ : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂)
+    {τ₁ : InfoPolicy S₁ K} {τ₂ : InfoPolicy S₂ K}
+    (hτ₁ : τ₁.LegalOn W₁.toEventGameForm (believed S₁ H₁.own))
+    (hτ₂ : τ₂.LegalOn W₂.toEventGameForm (believed S₂ H₂.own)) :
+    (InfoPolicy.prod μ κ H₁.own H₂.own τ₁ τ₂).LegalOn
+      (W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂)
+      (believed (S₁.prod S₂) fun i => H₁.own i && H₂.own (μ i)) := by
+  refine ⟨fun e _ y a ha => ?_, fun x p hp hb _ => ?_⟩
+  · rw [EventGameForm.liftInfo_syncProd _ _ _ _ hmk] at ha
+    split at ha
+    · rename_i hc
+      obtain ⟨ho, hb1, hb2⟩ := hc
+      obtain ⟨c1, c2⟩ := FinDist.Charges.of_prod ha
+      rw [EventGameForm.syncProd_menuAt _ _ _ _ _ _ ho]
+      exact List.pair_mem_product.2 ⟨hτ₁.onMenu e.1 hb1 y.1 a.1 c1, hτ₂.onMenu e.2 hb2 y.2 a.2 c2⟩
+    · obtain ⟨w, hw, -⟩ := ha
+      cases hw
+  · obtain ⟨hst, c1, c2⟩ := EventGameForm.syncProd_pre_charges _ _ _ _ _ hp
+    have ho : S₂.owner p.1.2 = μ (S₁.owner p.1.1) := hμ _ _ _ _ hst c1 c2
+    have hb' : believed (S₁.prod S₂) (fun i => H₁.own i && H₂.own (μ i)) (S₁.owner p.1.1)
+        = true := hb
+    have hkp : S₁.kind (S₁.owner p.1.1) = Kind.player := by
+      have h := hb'
+      simp only [believed, Bool.and_eq_true, decide_eq_true_eq] at h
+      exact h.1
+    have hne : S₁.owner p.1.1 ≠ r₁ := by
+      intro h
+      have h' := hb'
+      simp only [believed, Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true',
+        Bool.and_eq_false_iff] at h'
+      rcases h'.2 with h0 | h0
+      · have h1 : H₁.own (S₁.owner p.1.1) = true := (h₁.robot _).2 h
+        rw [h1] at h0
+        exact Bool.noConfusion h0
+      · have h2 : H₂.own (μ (S₁.owner p.1.1)) = true := (h₂.robot _).2 (by rw [h, hr])
+        rw [h2] at h0
+        exact Bool.noConfusion h0
+    have hb1 : believed S₁ H₁.own (S₁.owner p.1.1) = true := by
+      have ho₁ : H₁.own (S₁.owner p.1.1) = false :=
+        Bool.eq_false_iff.2 fun h => hne ((h₁.robot _).1 h)
+      simp [believed, hkp, ho₁]
+    have hb2 : believed S₂ H₂.own (S₂.owner p.1.2) = true := by
+      have hk₂ : S₂.kind (μ (S₁.owner p.1.1)) = Kind.player := by rw [hmk.kind_eq, hkp]
+      have ho₂ : H₂.own (μ (S₁.owner p.1.1)) = false :=
+        Bool.eq_false_iff.2 fun h =>
+          hne (hmk.injective (((h₂.robot _).1 h).trans hr.symm))
+      rw [ho]
+      simp [believed, hk₂, ho₂]
+    rw [EventGameForm.liftInfo_syncProd _ _ _ _ hmk,
+      ite_eq_left_of_eq_true _ _ (eq_true ⟨ho, hb1, hb2⟩)]
+    exact FinDist.IsProb.prod
+      (hτ₁.prob x.1 (p.1.1, p.2.1) c1 hb1 (h₁.gameWF.menu_ok x.1 _ c1).1)
+      (hτ₂.prob x.2 (p.1.2, p.2.2) c2 hb2 (h₂.gameWF.menu_ok x.2 _ c2).1)
+
+/-- **The laws of the record hold for the product of two members of the first domain** along a
+matching that sends the robot to the robot and the humans to the humans in their listed order.
+A human counts in the product only where its match counts, which gives the legality of the
+conditional policies of the product from that of both components. -/
+theorem IsSync.prod_dataWF (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
+    (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂) (hmk : GameSig.IsMatching S₁ S₂ μ κ) (hr : μ r₁ = r₂)
+    (hh : humans₁.map μ = humans₂)
+    (hμ : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂) :
+    (HumanModel.prod μ κ H₁ H₂).WF
+        (W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂) GoalSet.toGoalFamily ∧
+      ∀ h ∈ humans₁, ((HumanModel.prod μ κ H₁ H₂).goals h).WF := by
+  have d₁ := h₁.dataWF.1
+  have d₂ := h₂.dataWF.1
+  refine ⟨⟨fun i hi => ?_, fun x => ?_, fun x h hh' => ?_, ?_, fun x h hh' g hg a ha => ?_⟩,
+    fun h hmem => ?_⟩
+  · have hi' : (H₁.own i && H₂.own (μ i)) = true := hi
+    exact d₁.own_player i (Bool.and_eq_true_iff.1 hi').1
+  · exact (d₁.relevant_nodup x.1).filter _
+  · obtain ⟨hm1, -⟩ := List.mem_filter.1 hh'
+    have hb : believed S₁ H₁.own h = true := d₁.relevant_believed x.1 h hm1
+    have hk : S₁.kind h = Kind.player ∧ H₁.own h = false := by simpa [believed] using hb
+    show believed (S₁.prod S₂) (fun i => H₁.own i && H₂.own (μ i)) h = true
+    simp [believed, GameSig.prod, hk.1, hk.2]
+  · exact IsSync.prod_legalOn h₁ h₂ hmk hr hμ d₁.joint_legal d₂.joint_legal
+  · obtain ⟨hm1, hm2⟩ := List.mem_filter.1 hh'
+    have hm2' : μ h ∈ H₂.relevant x.2 := of_decide_eq_true hm2
+    have ha' : (a.1, a.2) ∈ ((H₁.goals h).aims g.1).zip ((H₂.goals (μ h)).aims g.2) := ha
+    obtain ⟨a1, a2⟩ := List.of_mem_zip ha'
+    exact IsSync.prod_legalOn h₁ h₂ hmk hr hμ (d₁.cond_legal x.1 h hm1 g.1 hg.1 a.1 a1)
+      (d₂.cond_legal x.2 (μ h) hm2' g.2 hg.2 a.2 a2)
+  · have hmem₂ : μ h ∈ humans₂ := hh ▸ List.mem_map_of_mem hmem
+    have w₁ := h₁.dataWF.2 h hmem
+    have w₂ := h₂.dataWF.2 (μ h) hmem₂
+    refine ⟨fun g hg => ?_, fun g t hg _ => ?_, fun g cells hg hm => ?_⟩
+    · exact mul_pos (w₁.volume_pos g.1 hg.1) (w₂.volume_pos g.2 hg.2)
+    · obtain ⟨t₁, e₁⟩ := h₁.reach h hmem g.1 hg.1
+      obtain ⟨t₂, e₂⟩ := h₂.reach (μ h) hmem₂ g.2 hg.2
+      show (((H₁.goals h).aims g.1).zip ((H₂.goals (μ h)).aims g.2)).length = 1
+      rw [List.length_zip, w₁.aims_reach g.1 t₁ hg.1 e₁, w₂.aims_reach g.2 t₂ hg.2 e₂]
+      rfl
+    · obtain ⟨t₁, e₁⟩ := h₁.reach h hmem g.1 hg.1
+      obtain ⟨t₂, e₂⟩ := h₂.reach (μ h) hmem₂ g.2 hg.2
+      have hm' : ((H₁.goals h).meaning g.1).prod ((H₂.goals (μ h)).meaning g.2)
+          = Meaning.waypoints cells := hm
+      rw [e₁, e₂] at hm'
+      simp [Meaning.prod] at hm'
+
+/-- **The synchronous product along a matching does not lead out of the first domain** (ruling
+39), for two members and a matching of their movers that sends the robot to the robot and the
+humans to the humans in their listed order, and under which the owners of simultaneous draws are
+matched (`IsSync.ownersMatch`).  No hypothesis on what an information state records is needed,
+so the statement does not exclude the images of `SyncForm.toGame`. -/
+theorem IsSync.prod (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁) (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂)
+    (hmk : GameSig.IsMatching S₁ S₂ μ κ) (hr : μ r₁ = r₂) (hh : humans₁.map μ = humans₂)
+    (hμ : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂) :
+    IsSync (W₁.syncProd W₂ μ stage₁ stage₂) (HumanModel.prod μ κ H₁ H₂) r₁ humans₁
+      (syncProdStage stage₁ stage₂ (humans₁.length + 2)) := by
+  have hn : humans₁.length = humans₂.length := by rw [← hh, List.length_map]
+  have hmem₂ : ∀ h ∈ humans₁, μ h ∈ humans₂ := fun h hmem => hh ▸ List.mem_map_of_mem hmem
+  have hbad : humans₁.length + 2 ≠ 0 := by omega
+  refine
+    { gameWF := IsSync.prod_gameWF h₁ h₂ hmk.kind_eq hμ
+      dataWF := IsSync.prod_dataWF h₁ h₂ hmk hr hh hμ
+      flat := ?_
+      robot := ?_
+      relevant_eq := ?_
+      listed := ?_
+      draw_same := ?_
+      stage_le := ?_
+      owner_robot := ?_
+      owner_human := ?_
+      owner_chance := ?_
+      wp_iff := ?_
+      stage_next := ?_
+      observed := ?_
+      hidden := fun i m hm hw hi => IsSync.prod_hidden h₁ h₂ hn hmk.injective hμ i m hm hw hi
+      reach := ?_
+      coverage := ?_
+      time := ?_ }
+  · intro x h hh' g hg
+    obtain ⟨hm1, hm2⟩ := List.mem_filter.1 hh'
+    have hm2' : μ h ∈ H₂.relevant x.2 := of_decide_eq_true hm2
+    show (H₁.goals h).volume g.1 * (H₂.goals (μ h)).volume g.2 = 1
+    rw [h₁.flat x.1 h hm1 g.1 hg.1, h₂.flat x.2 (μ h) hm2' g.2 hg.2, mul_one]
+  · intro i
+    show (H₁.own i && H₂.own (μ i)) = true ↔ i = r₁
+    rw [Bool.and_eq_true, h₁.robot i, h₂.robot (μ i)]
+    exact ⟨fun h => h.1, fun h => ⟨h, by rw [h, hr]⟩⟩
+  · intro x
+    show (H₁.relevant x.1).filter (fun h => decide (μ h ∈ H₂.relevant x.2)) = humans₁
+    rw [h₁.relevant_eq x.1, h₂.relevant_eq x.2, List.filter_eq_self]
+    intro h hmem
+    exact decide_eq_true (hmem₂ h hmem)
+  · intro h hmem
+    obtain ⟨g₁, t₁, v₁, e₁⟩ := h₁.listed h hmem
+    obtain ⟨g₂, t₂, v₂, e₂⟩ := h₂.listed (μ h) (hmem₂ h hmem)
+    refine ⟨g₁.product g₂, fun g x => t₁ g.1 x.1 && t₂ g.2 x.2, fun g => v₁ g.1 * v₂ g.2, ?_⟩
+    show (H₁.goals h).prod (H₂.goals (μ h)) = _
+    rw [e₁, e₂, GoalSet.listed_prod]
+  · intro x p hp
+    obtain ⟨-, c1, c2⟩ := EventGameForm.syncProd_pre_charges _ _ _ _ _ hp
+    exact Prod.ext (h₁.draw_same _ _ c1) (h₂.draw_same _ _ c2)
+  · intro x p hp
+    obtain ⟨hst, c1, -⟩ := EventGameForm.syncProd_pre_charges _ _ _ _ _ hp
+    rw [syncProdStage_of_eq hst]
+    exact h₁.stage_le _ _ c1
+  · intro x p hp h0
+    obtain ⟨hst, c1, -⟩ := EventGameForm.syncProd_pre_charges _ _ _ _ _ hp
+    rw [syncProdStage_of_eq hst] at h0
+    exact h₁.owner_robot _ _ c1 h0
+  · intro x p hp k hk hlt
+    obtain ⟨hst, c1, -⟩ := EventGameForm.syncProd_pre_charges _ _ _ _ _ hp
+    rw [syncProdStage_of_eq hst] at hk
+    exact h₁.owner_human _ _ c1 k hk hlt
+  · intro x p hp hk
+    obtain ⟨hst, c1, -⟩ := EventGameForm.syncProd_pre_charges _ _ _ _ _ hp
+    rw [syncProdStage_of_eq hst] at hk
+    exact h₁.owner_chance _ _ c1 hk
+  · intro x p hp
+    obtain ⟨hst, c1, c2⟩ := EventGameForm.syncProd_pre_charges _ _ _ _ _ hp
+    have w1 := h₁.wp_iff _ _ c1
+    have w2 := h₂.wp_iff _ _ c2
+    show (W₁.wp p.1.1 p.2.1 && W₂.wp p.1.2 p.2.2) = true
+      ↔ syncProdStage stage₁ stage₂ (humans₁.length + 2) x = humans₁.length + 1
+    rw [syncProdStage_of_eq hst, Bool.and_eq_true]
+    exact ⟨fun h => w1.1 h.1, fun h => ⟨w1.2 h, w2.2 (by rw [← hst, h, hn])⟩⟩
+  · intro m hm
+    obtain ⟨hst, hm1, hm2⟩ :=
+      EventGameForm.syncProd_isMove W₁.toEventGameForm W₂.toEventGameForm stage₁ stage₂ hμ hm
+    have s1 : stage₁ m.dst.1 = if stage₁ m.src.1 = humans₁.length + 1 then 0
+        else stage₁ m.src.1 + 1 := h₁.stage_next _ hm1
+    have s2 : stage₂ m.dst.2 = if stage₂ m.src.2 = humans₂.length + 1 then 0
+        else stage₂ m.src.2 + 1 := h₂.stage_next _ hm2
+    have hdst : stage₁ m.dst.1 = stage₂ m.dst.2 := by rw [s1, s2, hst, hn]
+    rw [syncProdStage_of_eq hdst, syncProdStage_of_eq hst]
+    exact s1
+  · intro i x x' hx hx' hinfo
+    obtain ⟨e, z⟩ := syncProdStage_eq_zero hbad hx
+    obtain ⟨e', z'⟩ := syncProdStage_eq_zero hbad hx'
+    have hinfo' : (W₁.info i x.1, W₂.info (μ i) x.2) = (W₁.info i x'.1, W₂.info (μ i) x'.2) :=
+      hinfo
+    obtain ⟨a, b⟩ := Prod.mk.inj hinfo'
+    exact Prod.ext (h₁.observed i _ _ z z' a) (h₂.observed (μ i) _ _ (e ▸ z) (e' ▸ z') b)
+  · intro h hmem g hg
+    obtain ⟨t₁, e₁⟩ := h₁.reach h hmem g.1 hg.1
+    obtain ⟨t₂, e₂⟩ := h₂.reach (μ h) (hmem₂ h hmem) g.2 hg.2
+    refine ⟨fun x => t₁ x.1 && t₂ x.2, ?_⟩
+    show ((H₁.goals h).meaning g.1).prod ((H₂.goals (μ h)).meaning g.2) = _
+    rw [e₁, e₂]
+    rfl
+  · intro h hmem x hx
+    obtain ⟨e, z⟩ := syncProdStage_eq_zero hbad hx
+    obtain ⟨g₁, c₁, t₁, m₁, v₁⟩ := h₁.coverage h hmem x.1 z
+    obtain ⟨g₂, c₂, t₂, m₂, v₂⟩ := h₂.coverage (μ h) (hmem₂ h hmem) x.2 (e ▸ z)
+    refine ⟨(g₁, g₂), ⟨c₁, c₂⟩, fun x => t₁ x.1 && t₂ x.2, ?_, ?_⟩
+    · show ((H₁.goals h).meaning g₁).prod ((H₂.goals (μ h)).meaning g₂) = _
+      rw [m₁, m₂]
+      rfl
+    · show (t₁ x.1 && t₂ x.2) = true
+      rw [v₁, v₂]
+      rfl
+  · intro m hm
+    obtain ⟨hst, hm1, hm2⟩ :=
+      EventGameForm.syncProd_isMove W₁.toEventGameForm W₂.toEventGameForm stage₁ stage₂ hμ hm
+    have w1 := h₁.wp_iff m.src.1 (m.e.1, m.y.1) hm1.1
+    have w2 := h₂.wp_iff m.src.2 (m.e.2, m.y.2) hm2.1
+    have hwp : W₂.wp m.e.2 m.y.2 = W₁.wp m.e.1 m.y.1 := by
+      rw [Bool.eq_iff_iff]
+      exact ⟨fun h => w1.2 (by rw [hst, w2.1 h, hn]), fun h => w2.2 (by rw [← hst, w1.1 h, hn])⟩
+    show W₁.hold ⟨m.src.1, m.e.1, m.y.1, m.a.1, m.dst.1⟩
+      = if (W₁.wp m.e.1 m.y.1 && W₂.wp m.e.2 m.y.2) = true then WaitLaw.fixed 1 else WaitLaw.none
+    rw [hwp, Bool.and_self]
+    exact h₁.time _ hm1
+
+end Closure
+
 namespace SyncExample
 
-/-- **The clause `hidden` of the first domain fails in the product of two images.**  In the
-product of the example with itself, take the pair of the humans' sub-moves.  The pair of the
-human of the first component and the robot of the second is a mover of the product that does not
-own this move, and its information changes with it, because the human's information state
-records its own sub-move.  So `IsSync.prod` needs a hypothesis like `NoOwnRecord`, or the clause
-`hidden` a restriction to the movers of a round. -/
-theorem syncProd_not_hidden :
+/-- the map on the movers of the example that sends chance to the human, and every other mover
+to itself: the human and chance are matched with one mover -/
+def chanceToHuman : SyncMover 1 → SyncMover 1
+  | .chance => .human 0
+  | i => i
+
+/-- **The clause `hidden` can fail where two movers are matched with one.**  In the product of
+the example with itself along `chanceToHuman`, take the pair of the humans' sub-moves.  Chance
+is a mover of the product that does not own this move, and its information changes with it: in
+the second component it has the information of the human, which records the human's own
+sub-move.  So `IsSync.prod_hidden` needs its hypothesis that `μ` is injective. -/
+theorem syncProd_not_hidden_of_not_injective :
     ∃ (i : (form.sig.prod form.sig).M)
       (m : Move (form.sig.prod form.sig)
         (SyncState (Fin 3) Bool Bool × SyncState (Fin 3) Bool Bool)),
-      (game.syncProd game SyncState.stage SyncState.stage).IsMove m ∧
-        (game.syncProd game SyncState.stage SyncState.stage).wp m.e m.y = false ∧
+      (game.syncProd game chanceToHuman SyncState.stage SyncState.stage).IsMove m ∧
+        (game.syncProd game chanceToHuman SyncState.stage SyncState.stage).wp m.e m.y = false ∧
         i ≠ (form.sig.prod form.sig).owner m.e ∧
-        (game.syncProd game SyncState.stage SyncState.stage).info i m.dst
-          ≠ (game.syncProd game SyncState.stage SyncState.stage).info i m.src :=
-  ⟨(SyncMover.human 0, SyncMover.robot),
+        (game.syncProd game chanceToHuman SyncState.stage SyncState.stage).info i m.dst
+          ≠ (game.syncProd game chanceToHuman SyncState.stage SyncState.stage).info i m.src :=
+  ⟨SyncMover.chance,
     ⟨(.mid 0 false [], .mid 0 false []), (SyncMover.human 0, SyncMover.human 0),
       (.mid 0 false [], .mid 0 false []), (SyncAct.h false, SyncAct.h false),
       (.mid 0 false [false], .mid 0 false [false])⟩,
     by decide +kernel, by decide +kernel,
     by
-      show ((SyncMover.human 0 : SyncMover 1), (SyncMover.robot : SyncMover 1))
-        ≠ (SyncMover.human 0, SyncMover.human 0)
+      show (SyncMover.chance : SyncMover 1) ≠ SyncMover.human 0
       decide,
     by decide +kernel⟩
 
@@ -877,13 +1484,14 @@ theorem IsSync.prod_nextWaypointAt {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ 
     [PartialOrder K] {W₁ : WorldModel S₁ X₁ K} {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
     {W₂ : WorldModel S₂ X₂ K} {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K}
     {r₁ : S₁.M} {r₂ : S₂.M} {humans₁ : List S₁.M} {humans₂ : List S₂.M}
-    {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ}
+    {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ} {μ : S₁.M → S₂.M}
     (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁) (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂)
-    (hn : humans₁.length = humans₂.length) {π₁ : Profile S₁ K}
-    {π₂ : Profile S₂ K} (hπ₁ : π₁.Legal) (hπ₂ : π₂.Legal) {x₁ : X₁} {x₂ : X₂}
+    (hn : humans₁.length = humans₂.length)
+    (hμ : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂)
+    {π₁ : Profile S₁ K} {π₂ : Profile S₂ K} (hπ₁ : π₁.Legal) (hπ₂ : π₂.Legal) {x₁ : X₁} {x₂ : X₂}
     (hx₁ : stage₁ x₁ = 0) (hx₂ : stage₂ x₂ = 0) :
-    (W₁.toEventGameForm.syncProd W₂.toEventGameForm stage₁ stage₂).nextWaypointAt (fun _ => 1)
-        ((W₁.toEventGameForm.syncProd W₂.toEventGameForm stage₁ stage₂).lift (π₁.prod π₂))
+    (W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂).nextWaypointAt (fun _ => 1)
+        ((W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂).lift (π₁.prod π₂))
         (x₁, x₂)
       = Meas.bind (W₁.nextWaypointAt (fun _ => 1) (W₁.lift π₁) x₁) fun z₁ =>
           Meas.map (fun z₂ => (z₁, z₂)) (W₂.nextWaypointAt (fun _ => 1) (W₂.lift π₂) x₂) := by
@@ -906,56 +1514,19 @@ structure EventGameForm.HasHorizon {S : GameSig} {X K : Type} [Zero K]
   /-- no play ends inside a round -/
   whole : G.WaypointBeforeEnd
 
-/-- a move of the product is a pair of moves of the components, made at a common stage -/
-theorem EventGameForm.syncProd_isMove {S₁ S₂ : GameSig} {X₁ X₂ K : Type} [Semiring K]
-    (G₁ : EventGameForm S₁ X₁ K) (G₂ : EventGameForm S₂ X₂ K) (stage₁ : X₁ → ℕ)
-    (stage₂ : X₂ → ℕ) {m : Move (S₁.prod S₂) (X₁ × X₂)}
-    (hm : (G₁.syncProd G₂ stage₁ stage₂).IsMove m) :
-    stage₁ m.src.1 = stage₂ m.src.2 ∧ G₁.IsMove ⟨m.src.1, m.e.1, m.y.1, m.a.1, m.dst.1⟩ ∧
-      G₂.IsMove ⟨m.src.2, m.e.2, m.y.2, m.a.2, m.dst.2⟩ := by
-  obtain ⟨hpre, hmenu, hland⟩ := hm
-  have hst : stage₁ m.src.1 = stage₂ m.src.2 := by
-    by_contra hne
-    obtain ⟨w, hw, -⟩ := hpre
-    simp [EventGameForm.syncProd, hne, FinDist.zero] at hw
-  have hpre' : (((G₁.pre m.src.1).prod (G₂.pre m.src.2)).map fun p =>
-      (((p.1.1, p.2.1) : (S₁.prod S₂).E), (p.1.2, p.2.2))).Charges (m.e, m.y) := by
-    have h := hpre
-    simp only [EventGameForm.syncProd, hst, ↓reduceIte] at h
-    exact h
-  obtain ⟨p, hp, hpe⟩ := FinDist.charges_map_iff.1 hpre'
-  obtain ⟨hp1, hp2⟩ := FinDist.Charges.of_prod hp
-  have hpe' : ((p.1.1, p.2.1), (p.1.2, p.2.2)) = (m.e, m.y) := hpe
-  obtain ⟨he, hy⟩ := Prod.mk.inj hpe'
-  have q1 : (G₁.pre m.src.1).Charges (m.e.1, m.y.1) := by rw [← he, ← hy]; exact hp1
-  have q2 : (G₂.pre m.src.2).Charges (m.e.2, m.y.2) := by rw [← he, ← hy]; exact hp2
-  obtain ⟨hl1, hl2⟩ := FinDist.Charges.of_prod hland
-  obtain ⟨hm1, hm2⟩ := List.pair_mem_product.1 hmenu
-  exact ⟨hst, ⟨q1, hm1, hl1⟩, ⟨q2, hm2, hl2⟩⟩
-
-/-- where the components are at the same stage, the product is terminal exactly where one of
-them is -/
-theorem EventGameForm.syncProd_isTerminal {S₁ S₂ : GameSig} {X₁ X₂ K : Type} [Semiring K]
-    (G₁ : EventGameForm S₁ X₁ K) (G₂ : EventGameForm S₂ X₂ K) (stage₁ : X₁ → ℕ)
-    (stage₂ : X₂ → ℕ) {x : X₁ × X₂} (hst : stage₁ x.1 = stage₂ x.2) :
-    (G₁.syncProd G₂ stage₁ stage₂).isTerminal x = (G₁.isTerminal x.1 || G₂.isTerminal x.2) := by
-  simp only [EventGameForm.isTerminal, EventGameForm.syncProd, hst, ↓reduceIte, FinDist.map,
-    FinDist.prod, FinDist.bind]
-  rcases (G₁.pre x.1).entries with _ | ⟨a, l⟩ <;> rcases (G₂.pre x.2).entries with _ | ⟨b, l'⟩ <;>
-    simp
-
 /-- **The members of the first domain with a time horizon are closed under the product**: the
 horizon of the product is the smaller of the two. -/
 theorem IsSync.prod_hasHorizon {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Semiring K]
     [PartialOrder K] {W₁ : WorldModel S₁ X₁ K} {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
     {W₂ : WorldModel S₂ X₂ K} {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K}
     {r₁ : S₁.M} {r₂ : S₂.M} {humans₁ : List S₁.M} {humans₂ : List S₂.M}
-    {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ}
+    {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ} {μ : S₁.M → S₂.M}
     (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁) (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂)
-    (hn : humans₁.length = humans₂.length) {T₁ : X₁ → ℕ} {T₂ : X₂ → ℕ}
-    (hT₁ : W₁.toEventGameForm.HasHorizon stage₁ T₁)
+    (hn : humans₁.length = humans₂.length)
+    (hμ : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂)
+    {T₁ : X₁ → ℕ} {T₂ : X₂ → ℕ} (hT₁ : W₁.toEventGameForm.HasHorizon stage₁ T₁)
     (hT₂ : W₂.toEventGameForm.HasHorizon stage₂ T₂) :
-    (W₁.toEventGameForm.syncProd W₂.toEventGameForm stage₁ stage₂).HasHorizon
+    (W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂).HasHorizon
       (syncProdStage stage₁ stage₂ (humans₁.length + 2)) fun x => min (T₁ x.1) (T₂ x.2) := by
   refine ⟨fun x hx => ?_, fun m hm hw => ?_, fun m hm hw => ?_, fun m hm ht => ?_⟩
   · have hst : stage₁ x.1 = stage₂ x.2 ∧ stage₁ x.1 = 0 := by
@@ -963,12 +1534,12 @@ theorem IsSync.prod_hasHorizon {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : 
       split at hx
       · exact ⟨‹_›, hx⟩
       · omega
-    rw [EventGameForm.syncProd_isTerminal _ _ _ _ hst.1, Bool.or_eq_true,
+    rw [EventGameForm.syncProd_isTerminal _ _ _ _ _ hst.1, Bool.or_eq_true,
       hT₁.terminal_iff _ hst.2, hT₂.terminal_iff _ (hst.1 ▸ hst.2)]
     show T₁ x.1 = 0 ∨ T₂ x.2 = 0 ↔ min (T₁ x.1) (T₂ x.2) = 0
     omega
   · obtain ⟨hst, hm1, hm2⟩ :=
-      EventGameForm.syncProd_isMove W₁.toEventGameForm W₂.toEventGameForm stage₁ stage₂ hm
+      EventGameForm.syncProd_isMove W₁.toEventGameForm W₂.toEventGameForm stage₁ stage₂ hμ hm
     have w1 := h₁.wp_iff m.src.1 (m.e.1, m.y.1) hm1.1
     have w2 := h₂.wp_iff m.src.2 (m.e.2, m.y.2) hm2.1
     have hk : ¬ stage₁ m.src.1 = humans₁.length + 1 := by
@@ -984,7 +1555,7 @@ theorem IsSync.prod_hasHorizon {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : 
     show min (T₁ m.dst.1) (T₂ m.dst.2) = min (T₁ m.src.1) (T₂ m.src.2)
     rw [e1, e2]
   · obtain ⟨hst, hm1, hm2⟩ :=
-      EventGameForm.syncProd_isMove W₁.toEventGameForm W₂.toEventGameForm stage₁ stage₂ hm
+      EventGameForm.syncProd_isMove W₁.toEventGameForm W₂.toEventGameForm stage₁ stage₂ hμ hm
     have hw' : (W₁.wp m.e.1 m.y.1 && W₂.wp m.e.2 m.y.2) = true := hw
     rw [Bool.and_eq_true] at hw'
     have e1 : T₁ m.dst.1 + 1 = T₁ m.src.1 := hT₁.step _ hm1 hw'.1
@@ -992,7 +1563,7 @@ theorem IsSync.prod_hasHorizon {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : 
     show min (T₁ m.dst.1) (T₂ m.dst.2) + 1 = min (T₁ m.src.1) (T₂ m.src.2)
     omega
   · obtain ⟨hst, hm1, hm2⟩ :=
-      EventGameForm.syncProd_isMove W₁.toEventGameForm W₂.toEventGameForm stage₁ stage₂ hm
+      EventGameForm.syncProd_isMove W₁.toEventGameForm W₂.toEventGameForm stage₁ stage₂ hμ hm
     have w1 := h₁.wp_iff m.src.1 (m.e.1, m.y.1) hm1.1
     have w2 := h₂.wp_iff m.src.2 (m.e.2, m.y.2) hm2.1
     have s1 : stage₁ m.dst.1 = if stage₁ m.src.1 = humans₁.length + 1 then 0
@@ -1000,7 +1571,7 @@ theorem IsSync.prod_hasHorizon {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : 
     have s2 : stage₂ m.dst.2 = if stage₂ m.src.2 = humans₂.length + 1 then 0
         else stage₂ m.src.2 + 1 := h₂.stage_next _ hm2
     have hdst : stage₁ m.dst.1 = stage₂ m.dst.2 := by rw [s1, s2, hst, hn]
-    rw [EventGameForm.syncProd_isTerminal _ _ _ _ hdst, Bool.or_eq_true] at ht
+    rw [EventGameForm.syncProd_isTerminal _ _ _ _ _ hdst, Bool.or_eq_true] at ht
     have hk : stage₁ m.src.1 = humans₁.length + 1 := by
       rcases ht with ht | ht
       · exact w1.1 (hT₁.whole _ hm1 ht)
@@ -1015,15 +1586,16 @@ theorem IsSync.prod_horizon_eq {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : 
     [PartialOrder K] {W₁ : WorldModel S₁ X₁ K} {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
     {W₂ : WorldModel S₂ X₂ K} {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K}
     {r₁ : S₁.M} {r₂ : S₂.M} {humans₁ : List S₁.M} {humans₂ : List S₂.M}
-    {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ}
+    {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ} {μ : S₁.M → S₂.M}
     (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁) (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂)
-    (hn : humans₁.length = humans₂.length) {T₁ : X₁ → ℕ} {T₂ : X₂ → ℕ}
-    (hT₁ : W₁.toEventGameForm.HasHorizon stage₁ T₁)
+    (hn : humans₁.length = humans₂.length)
+    (hμ : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂)
+    {T₁ : X₁ → ℕ} {T₂ : X₂ → ℕ} (hT₁ : W₁.toEventGameForm.HasHorizon stage₁ T₁)
     (hT₂ : W₂.toEventGameForm.HasHorizon stage₂ T₂) {m : Move (S₁.prod S₂) (X₁ × X₂)}
-    (hm : (W₁.toEventGameForm.syncProd W₂.toEventGameForm stage₁ stage₂).IsMove m)
+    (hm : (W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂).IsMove m)
     (hT : T₁ m.src.1 = T₂ m.src.2) : T₁ m.dst.1 = T₂ m.dst.2 := by
   obtain ⟨hst, hm1, hm2⟩ :=
-    EventGameForm.syncProd_isMove W₁.toEventGameForm W₂.toEventGameForm stage₁ stage₂ hm
+    EventGameForm.syncProd_isMove W₁.toEventGameForm W₂.toEventGameForm stage₁ stage₂ hμ hm
   have w1 := h₁.wp_iff m.src.1 (m.e.1, m.y.1) hm1.1
   have w2 := h₂.wp_iff m.src.2 (m.e.2, m.y.2) hm2.1
   by_cases hk : stage₁ m.src.1 = humans₁.length + 1
