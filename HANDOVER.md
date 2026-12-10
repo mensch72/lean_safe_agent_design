@@ -723,17 +723,22 @@ choices that compiling forced, for the user.
 - `.gitignore` now lists `/literature/revealing-goals/` (the private draft of the goal-revelation
   paper, restored from the private repository with the rest of `literature-unpublished/`).
 - **Running (started about 15:55 UTC), one agent each, in the background of this session:**
-  - *Catalogue part AG, last two items* (references with "verified" marks; sources of ten
-    entries; final check of scripts and line lengths). Private `drafts/axiom-candidates/`; it
-    keeps `PROGRESS-agg.md` current. To resume without it: one new agent with the brief
-    `drafts/briefs-2026-12-10/brief-axcat-agg.md` (branch: `claude/focused-albattani-qeqytd`, not
-    the one the brief names), told to continue from `PROGRESS-agg.md`.
+  - *Catalogue part AG: complete* (10 December 2026, about 16:10 UTC; private commits `4592950`,
+    `c450efc`, `7cec39f`). References listed with marks; sources of ten entries corrected; all
+    scripts pass. The main session corrected one venue the agent had written from memory
+    (Rabinowicz 2002: *Utilitas*). Not yet started, by choice (one agent at a time, for cost):
+    the catalogue's parts on goal-free axioms and on freedom of choice (briefs of 9 December
+    2026; check them against rulings 38 to 45 before use).
   - *Ruling 44, the weaker forms.* Brief: private `drafts/briefs-2026-12-10/brief-weaker-forms.md`;
     work and `PROGRESS.md` in private `reviews/2026-12-10-weaker-forms/`. To resume without it:
     one new agent with that brief, told to continue from `PROGRESS.md`. When it is done, the main
     session checks its derivations, sends the report to the user and writes the plan's task on
     the limit theorems (γ_h → 1) from its last section.
-- Next for the main session: put the table of births and deaths to the user (ruling 42), with
-  the two points it leaves open (the reading of candidate (A); the bystander or the strong form
-  of "no gain from a death"); record the answer as ruling 46.
+- **Asked, waiting for the user (10 December 2026, about 16:15 UTC):** the table of births and
+  deaths (ruling 42): which of the proposed axioms on who is counted are required, with the
+  bystander or the strong form of "no gain from a death" (options (a) to (d) as put to the user;
+  the source is private `drafts/axiom-candidates/aggregation.md`, Sections 4.3 to 4.5). Record
+  the answer as ruling 46 in the usual places (`DECISIONS.md`, `notes/what-belongs-where.md`,
+  the introduction's Section 11, Section 13 question 2 and Appendix C, `notes/model-design.md`
+  Section 6.6, plan Section 5.6).
 
