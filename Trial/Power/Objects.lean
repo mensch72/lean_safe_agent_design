@@ -1,3 +1,4 @@
+import Trial.Power.Data
 import Trial.Power.Sync
 
 /-!

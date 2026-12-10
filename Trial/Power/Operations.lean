@@ -3,44 +3,61 @@ import Trial.Power.Sync
 /-!
 # Trial: the operations on models that the axioms speak about (plan task 2.1 (d))
 
-The specification is Section 6.4 of `notes/power-axiomatics.md`.  An axiom that applies an
-operation to a model presupposes that the operation does not lead out of the domain (plan
-decision 16 (b)); that it does not is stated here with each operation, and where it does, that is
-stated.  No metric and no axiom is here.
+The specification is `notes/model-design.md`, Section 8.4, and Section 6.4 of
+`notes/power-axiomatics.md`.  An axiom that applies an operation to a model presupposes that the
+operation does not lead out of the domain (plan decision 16 (b)); that it does not is stated here
+with each operation, and where it does, that is stated.  No metric and no axiom is here.
 
 Four operations of the printed axioms act on models: adding a goal (I4), adding a human (P4),
 adding a final state (T4), and the product (I7), (P8), (T8), (L5).  The others (transfers,
 discounting all capabilities alike, prepending, swapping) act on value profiles or value
 sequences; whether the realised values are closed under them is a matter of part (e).
 
+## State after step 7 of the batch
+
+This file is adapted to the first domain of step 7 (`Trial/Power/Sync.lean`) as far as needed to
+compile; step 8 completes it.
+
+* **On a `SyncModel`**, in the form of Section 8.4: a believed behaviour is a joint law of the
+  humans' joint action, so `addGoal` takes the joint law while the human has the new goal,
+  `addHuman` takes the joint laws of the `n + 1` humans, `delay` puts the point mass on one joint
+  action at the new state, and the laws of `prod` are products (`prodJointLaw`).
+* **On the general layer**: the product of signatures, profiles and event game forms, and the
+  statements about the time horizon, are restated with the `IsSync` of step 7.  The operations
+  on the record (`HumanModel.addGoal`, `HumanModel.prod`) and the two closure statements that
+  need them (`IsSync.addGoal`, `IsSync.prod`) are not here yet: until step 7 they were stated on
+  `PowerData` (`PowerData.addGoal`, `PowerData.prod`), which the record replaces.  They return
+  in step 8.
+
 ## What is here
 
 * **On a `SyncModel`** (the first domain as a type): `SyncModel.addGoal`, `SyncModel.addHuman` (a
   bystander: the transition kernel does not read its action), `SyncModel.delay` (a state before a
   given state, in no goal: the example in the footnote of (I6)) with `SyncModel.delayPolicy`,
-  `SyncModel.prod` with `SyncModel.prodPolicy`, and `SyncForm.HasHorizon` (a time horizon: the
-  number of steps that remain).
-* **On an event game form with data** (the first domain as a predicate): `PowerData.addGoal`,
-  and the product, `GameSig.prod`, `Profile.prod`, `EventGameForm.syncProd`, `syncProdStage`,
-  `PowerData.prod`; and `EventGameForm.HasHorizon`.  Adding a human and the delay are not written
-  for the predicate: each needs new states for a whole round and the event types of the movers as
-  witnesses.
+  `SyncModel.prod` with `SyncModel.prodPolicy` and `SyncModel.prodJointLaw`, and
+  `SyncForm.HasHorizon` (a time horizon: the number of steps that remain).
+* **On the general layer** (the first domain as a predicate): `GameSig.prod`, `Profile.prod`,
+  `EventGameForm.syncProd`, `syncProdStage`, and `EventGameForm.HasHorizon`.  Adding a human and
+  the delay are not written for the predicate: each needs new states for a whole round and the
+  event types of the movers as witnesses.
 * **A helper**: `FinDist.prod`, the law of a pair of independent draws, with
   `FinDist.Charges.of_prod` (proved).
-* **Statements, proved**: `SyncModel.addGoal_wf` (adding a goal does not lead out of the domain);
-  `SyncModel.delay_form_wf` (a delay keeps the laws of the form); `SyncModel.delay_not_wf`: **a
-  delay leads out of the first domain**, because the new state lies in no goal, against coverage
-  (G1); and, on the time horizon, `SyncModel.prod_hasHorizon` (the product of two models with
-  horizons has the smaller horizon), `SyncModel.prod_horizon_eq` (equal horizons are kept along a
-  play), `SyncModel.prod_terminal_eq` (with equal horizons both components stop together), with
-  the helper `SyncModel.prod_jointAction`; and the same for the predicate,
+* **Statements, proved**: `SyncModel.addGoal_wf` (adding a goal does not lead out of the domain,
+  if the new law is a joint law); `SyncModel.addHuman_stepLaw` (the step law reads the actions
+  of the old humans only); `SyncModel.delay_form_wf` (a delay keeps the laws of the form);
+  `SyncModel.delay_not_wf`: **a delay leads out of the first domain**, because the new state
+  lies in no goal, against coverage (G1); and, on the time horizon, `SyncModel.prod_hasHorizon`
+  (the product of two models with horizons has the smaller horizon),
+  `SyncModel.prod_horizon_eq` (equal horizons are kept along a play),
+  `SyncModel.prod_terminal_eq` (with equal horizons both components stop together), with the
+  helper `SyncModel.prod_jointAction`; and the same for the predicate,
   `IsSync.prod_hasHorizon` and `IsSync.prod_horizon_eq`, with the helpers
   `EventGameForm.syncProd_isMove` (a move of the product is a pair of moves of the components)
   and `EventGameForm.syncProd_isTerminal`.
 * **Statements, without proof** (`sorry`; Stage 3, plan task 3.8 (b)): `SyncModel.addHuman_wf`,
-  `SyncModel.addHuman_stepLaw`, `SyncModel.prod_wf`, `SyncModel.prod_stepLaw` (independence),
-  `IsSync.addGoal`, `IsSync.prod`, `IsSync.prod_nextWaypointAt` (independence at the level of the
-  waypoint chain, without discounting).
+  `SyncModel.prod_wf`, `SyncModel.prod_stepLaw` (independence, for two joint laws),
+  `IsSync.prod_nextWaypointAt` (independence at the level of the waypoint chain, without
+  discounting).
 
 ## The product is a partial operation (question E2)
 
@@ -50,11 +67,22 @@ where both are attained at the same time.  The definitions are total; the hypoth
 horizons agree is carried by the statements that need it and by the axioms (I7), (P8), (T8) and
 (L5) of part (e), in the last two of which "one-shot" is horizon 1.  At a pair of states with the
 same horizon both components stop together, and a play from such a pair stays among such pairs;
-at other pairs the product stops as soon as one component stops, which is immaterial.  The
-closure statements and the independence statements hold for all pairs and do not carry the
-hypothesis.  Named in the specification and not defined: the conjunction "each goal attained
-while it is relevant", which is not a reach goal; the sequential composition.  No operation is
-defined for (T4).
+at other pairs the product stops as soon as one component stops, which is immaterial.  Named in
+the specification and not defined: the conjunction "each goal attained while it is relevant",
+which is not a reach goal; the sequential composition.  No operation is defined for (T4).
+
+## Choices made here that the specification does not fix
+
+* **The weight on the states under the operations** (ruling 25 gives every model a weight):
+  adding a goal or a human keeps it; the product has the product of the weights (Section 8.4);
+  the new state of a delay gets the weight 1, as under the counting measure.
+* **The step law under an added human** is stated for an arbitrary joint law of the `n + 1`
+  humans, with the law of the actions of the first `n` humans (`List.take n`) as hypothesis.
+  The hypotheses of Section 8.4 on `cond'` and `joint'` ("under each of them the law of the
+  actions of the first `n` humans is the old law") are instances of it; they are stated with the
+  axiom that needs them (part (e)).
+* **Independence under the product** is stated at pairs of states of which neither is terminal:
+  `IsJoint` says nothing about a law at a terminal state.
 
 ## Awkward spots
 
@@ -71,23 +99,9 @@ defined for (T4).
   a common stage, and in the first domain the two laws agree (the duration 1 on the move that ends
   a round, no wait before); outside it the choice is arbitrary.  The type representation has no
   such field.
-* **Adding a goal to the data needs a new goal-averaging measure**, because the old one does not
-  charge the new label; the closure statement is for the flat case only.
-* **What the product costs in each representation**, as counted in this file, without docstrings.
-  As a type: 2 definitions (`SyncModel.prod`, `prodPolicy`), 13 lines; 2 statements, 10 lines.
-  As a predicate: 5 definitions (`GameSig.prod`, `Profile.prod`, `syncProdStage`,
-  `EventGameForm.syncProd`, `PowerData.prod`), 38 lines; 2 statements, 22 lines, of which the
-  independence statement needs the kernel of the waypoint chain.  `FinDist.prod` (2 lines) serves
-  both.
-* **The time horizon in each representation**, counted in the same way.  As a type: 1 definition
-  (`SyncForm.HasHorizon`), 4 lines; 3 statements with their proofs, 40 lines; 2 helper lemmas, 18
-  lines.  As a predicate: 1 definition (`EventGameForm.HasHorizon`), 6 lines; 2 statements with
-  their proofs, 78 lines; 2 helper lemmas, 33 lines.  The predicate needs the clause that no play
-  ends inside a round (`WaypointBeforeEnd`), which the type has by construction, and its proofs
-  first take a move of the product apart into moves of the components.
-* **Adding a goal in each representation**: as a type, a definition of 12 lines and a proved
-  statement; as a predicate, a definition of 20 lines (the game form is not touched, the data
-  have seven fields) and a statement without proof.
+* **The time horizon in each representation.**  The predicate needs the clause that no play ends
+  inside a round (`WaypointBeforeEnd`), which the type has by construction, and its proofs first
+  take a move of the product apart into moves of the components.
 -/
 
 namespace SafeAgents
@@ -133,25 +147,27 @@ variable {n : ℕ} {St Ar Ah Γ K : Type}
 
 /-! ### Adding a goal ((I4)) -/
 
-/-- **Adding a goal** for the human `h`: the new label is `none`, with the target `t` and the
-goal-conditioned policy `pol`; the old labels are `some g`. -/
+/-- **Adding a goal** for the human `h`: the new label is `none`, with the target `t`; `σ` is
+the joint law of the humans while `h` has the new goal; the old labels are `some g`. -/
 def addGoal (M : SyncModel n St Ar Ah Γ K) (h : Fin n) (t : St → Bool)
-    (pol : St → FinDist K Ah) : SyncModel n St Ar Ah (Option Γ) K where
+    (σ : St → FinDist K (List Ah)) : SyncModel n St Ar Ah (Option Γ) K where
   toSyncForm := M.toSyncForm
   goals := fun i => (M.goals i).map some ++ if i = h then [none] else []
   target := fun g s =>
     match g with
     | some g => M.target g s
     | none => t s
-  humanPol := fun i g s =>
+  cond := fun i g s =>
     match g with
-    | some g => M.humanPol i g s
-    | none => pol s
+    | some g => M.cond i g s
+    | none => σ s
+  joint := M.joint
+  weight := M.weight
 
 theorem addGoal_wf [Semiring K] [PartialOrder K] (M : SyncModel n St Ar Ah Γ K) (hM : M.WF)
-    (h : Fin n) (t : St → Bool) {pol : St → FinDist K Ah}
-    (hpol : IsPolicy (M.humanMenu h) pol) : (M.addGoal h t pol).WF := by
-  refine ⟨hM.form, fun i => ?_, fun i g hg => ?_, fun i s => ?_⟩
+    (h : Fin n) (t : St → Bool) {σ : St → FinDist K (List Ah)}
+    (hσ : M.toSyncForm.IsJoint σ) : (M.addGoal h t σ).WF := by
+  refine ⟨hM.form, fun i => ?_, fun i g hg => ?_, hM.joint_joint, fun i s => ?_⟩
   · have h1 : ((M.goals i).map some).Nodup :=
       (hM.goals_nodup i).map (Option.some_injective _)
     by_cases hi : i = h
@@ -160,12 +176,11 @@ theorem addGoal_wf [Semiring K] [PartialOrder K] (M : SyncModel n St Ar Ah Γ K)
     · simp [addGoal, hi, h1]
   · simp only [addGoal, List.mem_append, List.mem_map] at hg
     rcases hg with ⟨g', hg', rfl⟩ | hg
-    · exact hM.pol i g' hg'
+    · exact hM.cond_joint i g' hg'
     · by_cases hi : i = h
       · simp only [hi, ↓reduceIte, List.mem_singleton] at hg
         subst hg
-        subst hi
-        exact hpol
+        exact hσ
       · simp [hi] at hg
   · obtain ⟨g, hg, hgs⟩ := hM.coverage i s
     exact ⟨some g, by simp [addGoal, hg], hgs⟩
@@ -173,11 +188,14 @@ theorem addGoal_wf [Semiring K] [PartialOrder K] (M : SyncModel n St Ar Ah Γ K)
 /-! ### Adding a human ((P4)) -/
 
 /-- **Adding a human** whose actions the transition kernel does not read (a bystander): the new
-human is the last one, with the menu `menu`, the goal labels `goals'` with the targets `target'`,
-and the goal-conditioned policies `pol'`.  The labels of the old humans are `Sum.inl g`. -/
+human is the last one, with the menu `menu` and the goal labels `goals'` with the targets
+`target'`.  The labels of the old humans are `Sum.inl g`.  `cond'` and `joint'` are the joint
+laws of the `n + 1` humans, given anew: a believed behaviour is a law of the whole joint
+action. -/
 def addHuman {Γ' : Type} (M : SyncModel n St Ar Ah Γ K) (menu : St → List Ah)
-    (goals' : List Γ') (target' : Γ' → St → Bool) (pol' : Γ' → St → FinDist K Ah) :
-    SyncModel (n + 1) St Ar Ah (Γ ⊕ Γ') K where
+    (goals' : List Γ') (target' : Γ' → St → Bool)
+    (cond' : Fin (n + 1) → Γ ⊕ Γ' → St → FinDist K (List Ah))
+    (joint' : St → FinDist K (List Ah)) : SyncModel (n + 1) St Ar Ah (Γ ⊕ Γ') K where
   terminal := M.terminal
   robotMenu := M.robotMenu
   humanMenu := fun h s => if hh : h.val < n then M.humanMenu ⟨h.val, hh⟩ s else menu s
@@ -189,34 +207,49 @@ def addHuman {Γ' : Type} (M : SyncModel n St Ar Ah Γ K) (menu : St → List Ah
     match g with
     | .inl g => M.target g s
     | .inr g => target' g s
-  humanPol := fun h g s =>
-    match g with
-    | .inl g => if hh : h.val < n then M.humanPol ⟨h.val, hh⟩ g s else FinDist.zero
-    | .inr g => pol' g s
+  cond := cond'
+  joint := joint'
+  weight := M.weight
 
+/-- adding a human does not lead out of the first domain, if the new laws are joint laws of the
+form with the added human -/
 theorem addHuman_wf {Γ' : Type} [Semiring K] [PartialOrder K] (M : SyncModel n St Ar Ah Γ K)
     (hM : M.WF) {menu : St → List Ah} {goals' : List Γ'} {target' : Γ' → St → Bool}
-    {pol' : Γ' → St → FinDist K Ah}
+    {cond' : Fin (n + 1) → Γ ⊕ Γ' → St → FinDist K (List Ah)}
+    {joint' : St → FinDist K (List Ah)}
     (hmenu : ∀ s, M.terminal s = false → menu s ≠ [] ∧ (menu s).Nodup)
-    (hgoals : goals'.Nodup) (hpol : ∀ g ∈ goals', IsPolicy menu (pol' g))
+    (hgoals : goals'.Nodup)
+    (hcond : ∀ h, ∀ g ∈ (M.addHuman menu goals' target' cond' joint').goals h,
+      (M.addHuman menu goals' target' cond' joint').toSyncForm.IsJoint (cond' h g))
+    (hjoint : (M.addHuman menu goals' target' cond' joint').toSyncForm.IsJoint joint')
     (hcov : ∀ s, ∃ g ∈ goals', target' g s = true) :
-    (M.addHuman menu goals' target' pol').WF := by
+    (M.addHuman menu goals' target' cond' joint').WF := by
   sorry
 
-/-- the step law does not read the policy of the added human, if that policy is a probability -/
-theorem addHuman_stepLaw {Γ' : Type} [Semiring K] [PartialOrder K] [IsOrderedRing K]
-    (M : SyncModel n St Ar Ah Γ K) (menu : St → List Ah) (goals' : List Γ')
-    (target' : Γ' → St → Bool) (pol' : Γ' → St → FinDist K Ah) (πr : St → FinDist K Ar)
-    (πh : Fin (n + 1) → St → FinDist K Ah) (s : St) (hlast : (πh (Fin.last n) s).IsProb) :
-    ((M.addHuman menu goals' target' pol').stepLaw πr πh s).toFinsupp
-      = (M.stepLaw πr (fun h => πh h.castSucc) s).toFinsupp := by
-  sorry
+/-- **the step law reads the actions of the old humans only**: under a joint law `ν'` of the
+`n + 1` humans whose law of the actions of the first `n` humans is `ν`, the step law of the model
+with the added human is the step law of the old model under `ν` -/
+theorem addHuman_stepLaw {Γ' : Type} [Semiring K] (M : SyncModel n St Ar Ah Γ K)
+    (menu : St → List Ah) (goals' : List Γ') (target' : Γ' → St → Bool)
+    (cond' : Fin (n + 1) → Γ ⊕ Γ' → St → FinDist K (List Ah))
+    (joint' : St → FinDist K (List Ah)) (πr : St → FinDist K Ar)
+    (ν' ν : St → FinDist K (List Ah)) (s : St)
+    (hν : ((ν' s).map (List.take n)).toFinsupp = (ν s).toFinsupp) :
+    ((M.addHuman menu goals' target' cond' joint').stepLaw πr ν' s).toFinsupp
+      = (M.stepLaw πr ν s).toFinsupp := by
+  show ((πr s).bind fun ar => (ν' s).bind fun as => M.trans s ar (as.take n)).toFinsupp
+    = ((πr s).bind fun ar => (ν s).bind fun as => M.trans s ar as).toFinsupp
+  refine FinDist.toFinsupp_bind_congr _ fun ar _ => ?_
+  rw [FinDist.toFinsupp_bind, FinDist.toFinsupp_bind, ← hν, FinDist.toFinsupp_map,
+    Meas.bind_eq_expect, Meas.bind_eq_expect, Meas.expect_map]
 
 /-! ### A delay: a deterministic step before a state ((I6), (P5), (T7), (L4)) -/
 
 /-- **A delay before the state `s₀`**: a new state `none`, which is not terminal, lies in no
 goal, and leads to `s₀` for sure, whatever the players do; `ar` and `ah` are the single actions
-at the new state. -/
+at the new state, and every joint law there is the point mass on the joint action in which each
+human plays `ah`.  The new state gets the weight 1, as under the counting measure (the
+specification does not say). -/
 def delay [One K] (M : SyncModel n St Ar Ah Γ K) (s₀ : St) (ar : Ar) (ah : Ah) :
     SyncModel n (Option St) Ar Ah Γ K where
   terminal := fun
@@ -239,9 +272,13 @@ def delay [One K] (M : SyncModel n St Ar Ah Γ K) (s₀ : St) (ar : Ar) (ah : Ah
   target := fun g => fun
     | none => false
     | some s => M.target g s
-  humanPol := fun h g => fun
-    | none => FinDist.pure ah
-    | some s => M.humanPol h g s
+  cond := fun h g => fun
+    | none => FinDist.pure (List.replicate n ah)
+    | some s => M.cond h g s
+  joint := fun
+    | none => FinDist.pure (List.replicate n ah)
+    | some s => M.joint s
+  weight := ⟨(none, 1) :: (M.weight.map some).entries⟩
 
 /-- the robot's policy on the model with a delay -/
 def delayPolicy [One K] (πr : St → FinDist K Ar) (ar : Ar) : Option St → FinDist K Ar
@@ -281,10 +318,17 @@ theorem delay_not_wf [Semiring K] [PartialOrder K] (M : SyncModel n St Ar Ah Γ 
 
 variable {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type}
 
+/-- **the product of two joint laws**: two independent draws of joint actions, zipped.  The zip
+cuts lists of unequal length, so the statements about it ask `IsJoint` of both laws. -/
+def prodJointLaw [Mul K] (ν₁ : St₁ → FinDist K (List Ah₁)) (ν₂ : St₂ → FinDist K (List Ah₂)) :
+    St₁ × St₂ → FinDist K (List (Ah₁ × Ah₂)) := fun s =>
+  ((ν₁ s.1).prod (ν₂ s.2)).map fun p => p.1.zip p.2
+
 /-- **The synchronous product of two models with the same players**, as printed in (I7): a state
 is a pair of states, each player's action a pair of actions, the transitions are independent, a
-goal is a pair of goals, attained where both are attained at the same time, and the policy of a
-human for a pair of goals is the product of the policies.
+goal is a pair of goals, attained where both are attained at the same time, the joint laws of
+the humans are products (`prodJointLaw`), and the weight on the states is the product of the
+weights.
 
 The product is a partial operation (the user's ruling, 3 December 2026): it is considered at
 pairs of states with the same time horizon (`SyncForm.HasHorizon`), where both components stop at
@@ -301,7 +345,9 @@ def prod [Mul K] (M₁ : SyncModel n St₁ Ar₁ Ah₁ Γ₁ K) (M₂ : SyncMode
   rank := fun s => M₁.rank s.1 + M₂.rank s.2
   goals := fun h => (M₁.goals h).product (M₂.goals h)
   target := fun g s => M₁.target g.1 s.1 && M₂.target g.2 s.2
-  humanPol := fun h g s => (M₁.humanPol h g.1 s.1).prod (M₂.humanPol h g.2 s.2)
+  cond := fun h g => prodJointLaw (M₁.cond h g.1) (M₂.cond h g.2)
+  joint := prodJointLaw M₁.joint M₂.joint
+  weight := M₁.weight.prod M₂.weight
 
 /-- the product of two policies -/
 def prodPolicy {A₁ A₂ : Type} [Mul K] (π₁ : St₁ → FinDist K A₁) (π₂ : St₂ → FinDist K A₂) :
@@ -313,13 +359,17 @@ theorem prod_wf [Semiring K] [PartialOrder K] [IsOrderedRing K]
     (h₂ : M₂.WF) : (M₁.prod M₂).WF := by
   sorry
 
-/-- **Independence**: under product policies, the step law of the product is the product of the
-step laws. -/
-theorem prod_stepLaw [CommSemiring K] (M₁ : SyncModel n St₁ Ar₁ Ah₁ Γ₁ K)
+/-- **Independence**: under a product of robot policies and a product of two joint laws of the
+humans, the step law of the product is the product of the step laws, at a pair of states of
+which neither is terminal.  Both laws must be joint laws (`IsJoint`), because the zip cuts lists
+of unequal length. -/
+theorem prod_stepLaw [CommSemiring K] [PartialOrder K] (M₁ : SyncModel n St₁ Ar₁ Ah₁ Γ₁ K)
     (M₂ : SyncModel n St₂ Ar₂ Ah₂ Γ₂ K) (π₁ : St₁ → FinDist K Ar₁) (π₂ : St₂ → FinDist K Ar₂)
-    (ρ₁ : Fin n → St₁ → FinDist K Ah₁) (ρ₂ : Fin n → St₂ → FinDist K Ah₂) (s : St₁ × St₂) :
-    ((M₁.prod M₂).stepLaw (prodPolicy π₁ π₂) (fun h => prodPolicy (ρ₁ h) (ρ₂ h)) s).toFinsupp
-      = ((M₁.stepLaw π₁ ρ₁ s.1).prod (M₂.stepLaw π₂ ρ₂ s.2)).toFinsupp := by
+    {ν₁ : St₁ → FinDist K (List Ah₁)} {ν₂ : St₂ → FinDist K (List Ah₂)}
+    (h₁ : M₁.toSyncForm.IsJoint ν₁) (h₂ : M₂.toSyncForm.IsJoint ν₂) (s : St₁ × St₂)
+    (hs : (M₁.prod M₂).terminal s = false) :
+    ((M₁.prod M₂).stepLaw (prodPolicy π₁ π₂) (prodJointLaw ν₁ ν₂) s).toFinsupp
+      = ((M₁.stepLaw π₁ ν₁ s.1).prod (M₂.stepLaw π₂ ν₂ s.2)).toFinsupp := by
   sorry
 
 /-! ### The time horizon: the product is a partial operation -/
@@ -392,51 +442,7 @@ theorem prod_terminal_eq [Semiring K] (M₁ : SyncModel n St₁ Ar₁ Ah₁ Γ�
 
 end SyncModel
 
-/-! ### On event game forms with the data of part (a): adding a goal -/
-
-namespace PowerData
-
-variable {S : GameSig} {Γ X K : Type}
-
-/-- **Adding a goal** for the mover `h`: the new label is `none`, with the meaning `m`, the
-weight `w` and the goal-conditioned policy `pol`; the goal-averaging measure `avg'` of `h` is
-given anew, since it must charge the new label.  The game form is not changed. -/
-def addGoal (D : PowerData S Γ X K) (h : S.M) (m : Meaning X) (w : K) (pol : Profile S K)
-    (avg' : X → FinDist K (Option Γ)) : PowerData S (Option Γ) X K where
-  humans := D.humans
-  ai := D.ai
-  goals := fun i => (D.goals i).map some ++ if i = h then [none] else []
-  spec :=
-    { meaning := fun g =>
-        match g with
-        | some g => D.spec.meaning g
-        | none => m
-      weight := fun g =>
-        match g with
-        | some g => D.spec.weight g
-        | none => w }
-  avg := fun i x => if i = h then avg' x else (D.avg i x).map some
-  stateWeight := D.stateWeight
-  pol := fun g =>
-    match g with
-    | some g => D.pol g
-    | none => pol
-
-end PowerData
-
-/-- **Adding a reach goal does not lead out of the first domain**, in the flat case: the weight
-is 1 and the goal-averaging measure is uniform on the enlarged list. -/
-theorem IsSync.addGoal {S : GameSig} {Γ X K : Type} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] {G : EventGameForm S X K} {D : PowerData S Γ X K} {r : S.M}
-    {stage : X → ℕ} (hGD : IsSync G D r stage) (h : S.M) (t : X → Bool) {pol : Profile S K}
-    (hpol : pol.LegalFor h) :
-    IsSync G
-      (D.addGoal h (Meaning.reach t) 1 pol fun _ =>
-        FinDist.uniformOn ((D.goals h).map some ++ [none]))
-      r stage := by
-  sorry
-
-/-! ### On event game forms with the data of part (a): the synchronous product -/
+/-! ### On the general layer: the synchronous product of event game forms -/
 
 /-- the product of two signatures: movers, event types, information states and actions are
 pairs; the kind of a pair of movers is that of its first component (in a product of synchronous
@@ -484,59 +490,25 @@ def syncProd [Semiring K] (G₁ : EventGameForm S₁ X₁ K) (G₂ : EventGameFo
 
 end EventGameForm
 
-namespace PowerData
-
-variable {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type}
-
-/-- **The data of a synchronous product**: the humans are paired in their listed order; a goal
-is a pair of goals, and a pair of reach goals is attained where both are attained at the same
-time (as printed in (I7)); weights multiply; the goal-averaging measures and the goal-conditioned
-policies are products. -/
-def prod [Semiring K] (D₁ : PowerData S₁ Γ₁ X₁ K) (D₂ : PowerData S₂ Γ₂ X₂ K) :
-    PowerData (S₁.prod S₂) (Γ₁ × Γ₂) (X₁ × X₂) K where
-  humans := D₁.humans.zip D₂.humans
-  ai := fun i => D₁.ai i.1 && D₂.ai i.2
-  goals := fun i => (D₁.goals i.1).product (D₂.goals i.2)
-  spec :=
-    { meaning := fun g =>
-        match D₁.spec.meaning g.1, D₂.spec.meaning g.2 with
-        | Meaning.reach t₁, Meaning.reach t₂ => Meaning.reach fun x => t₁ x.1 && t₂ x.2
-        | _, _ => Meaning.reach fun _ => false
-      weight := fun g => D₁.spec.weight g.1 * D₂.spec.weight g.2 }
-  avg := fun i x => (D₁.avg i.1 x.1).prod (D₂.avg i.2 x.2)
-  stateWeight := fun i x => D₁.stateWeight i.1 x.1 * D₂.stateWeight i.2 x.2
-  pol := fun g => (D₁.pol g.1).prod (D₂.pol g.2)
-
-end PowerData
-
-/-- **The synchronous product does not lead out of the first domain**, for two members with the
-same number of humans. -/
-theorem IsSync.prod {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] {G₁ : EventGameForm S₁ X₁ K} {D₁ : PowerData S₁ Γ₁ X₁ K}
-    {G₂ : EventGameForm S₂ X₂ K} {D₂ : PowerData S₂ Γ₂ X₂ K} {r₁ : S₁.M} {r₂ : S₂.M}
-    {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ} (h₁ : IsSync G₁ D₁ r₁ stage₁)
-    (h₂ : IsSync G₂ D₂ r₂ stage₂) (hn : D₁.humans.length = D₂.humans.length) :
-    IsSync (G₁.syncProd G₂ stage₁ stage₂) (D₁.prod D₂) (r₁, r₂)
-      (syncProdStage stage₁ stage₂ (D₁.humans.length + 2)) := by
-  sorry
-
 /-- **Independence, for the predicate**, without discounting: at a pair of states at which
 rounds start, and under a product of legal profiles, the kernel of the waypoint chain of the
 product is the product of the two kernels.  With a weight on the moves the kernel of a round of
 the product is the weight of a duration of 1 times this product (`notes/model-design.md`,
 Section 2.11). -/
-theorem IsSync.prod_nextWaypointAt {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K]
-    [LinearOrder K] [IsStrictOrderedRing K] {G₁ : EventGameForm S₁ X₁ K}
-    {D₁ : PowerData S₁ Γ₁ X₁ K} {G₂ : EventGameForm S₂ X₂ K} {D₂ : PowerData S₂ Γ₂ X₂ K}
-    {r₁ : S₁.M} {r₂ : S₂.M} {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ}
-    (h₁ : IsSync G₁ D₁ r₁ stage₁) (h₂ : IsSync G₂ D₂ r₂ stage₂)
-    (hn : D₁.humans.length = D₂.humans.length) {π₁ : Profile S₁ K}
+theorem IsSync.prod_nextWaypointAt {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Semiring K]
+    [PartialOrder K] {W₁ : WorldModel S₁ X₁ K} {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
+    {W₂ : WorldModel S₂ X₂ K} {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K}
+    {r₁ : S₁.M} {r₂ : S₂.M} {humans₁ : List S₁.M} {humans₂ : List S₂.M}
+    {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ}
+    (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁) (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂)
+    (hn : humans₁.length = humans₂.length) {π₁ : Profile S₁ K}
     {π₂ : Profile S₂ K} (hπ₁ : π₁.Legal) (hπ₂ : π₂.Legal) {x₁ : X₁} {x₂ : X₂}
     (hx₁ : stage₁ x₁ = 0) (hx₂ : stage₂ x₂ = 0) :
-    (G₁.syncProd G₂ stage₁ stage₂).nextWaypointAt (fun _ => 1)
-        ((G₁.syncProd G₂ stage₁ stage₂).lift (π₁.prod π₂)) (x₁, x₂)
-      = Meas.bind (G₁.nextWaypointAt (fun _ => 1) (G₁.lift π₁) x₁) fun z₁ =>
-          Meas.map (fun z₂ => (z₁, z₂)) (G₂.nextWaypointAt (fun _ => 1) (G₂.lift π₂) x₂) := by
+    (W₁.toEventGameForm.syncProd W₂.toEventGameForm stage₁ stage₂).nextWaypointAt (fun _ => 1)
+        ((W₁.toEventGameForm.syncProd W₂.toEventGameForm stage₁ stage₂).lift (π₁.prod π₂))
+        (x₁, x₂)
+      = Meas.bind (W₁.nextWaypointAt (fun _ => 1) (W₁.lift π₁) x₁) fun z₁ =>
+          Meas.map (fun z₂ => (z₁, z₂)) (W₂.nextWaypointAt (fun _ => 1) (W₂.lift π₂) x₂) := by
   sorry
 
 /-! ### The time horizon on event game forms -/
@@ -596,15 +568,17 @@ theorem EventGameForm.syncProd_isTerminal {S₁ S₂ : GameSig} {X₁ X₂ K : T
 
 /-- **The members of the first domain with a time horizon are closed under the product**: the
 horizon of the product is the smaller of the two. -/
-theorem IsSync.prod_hasHorizon {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K]
-    [LinearOrder K] [IsStrictOrderedRing K] {G₁ : EventGameForm S₁ X₁ K}
-    {D₁ : PowerData S₁ Γ₁ X₁ K} {G₂ : EventGameForm S₂ X₂ K} {D₂ : PowerData S₂ Γ₂ X₂ K}
-    {r₁ : S₁.M} {r₂ : S₂.M} {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ}
-    (h₁ : IsSync G₁ D₁ r₁ stage₁) (h₂ : IsSync G₂ D₂ r₂ stage₂)
-    (hn : D₁.humans.length = D₂.humans.length) {T₁ : X₁ → ℕ} {T₂ : X₂ → ℕ}
-    (hT₁ : G₁.HasHorizon stage₁ T₁) (hT₂ : G₂.HasHorizon stage₂ T₂) :
-    (G₁.syncProd G₂ stage₁ stage₂).HasHorizon
-      (syncProdStage stage₁ stage₂ (D₁.humans.length + 2)) fun x => min (T₁ x.1) (T₂ x.2) := by
+theorem IsSync.prod_hasHorizon {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Semiring K]
+    [PartialOrder K] {W₁ : WorldModel S₁ X₁ K} {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
+    {W₂ : WorldModel S₂ X₂ K} {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K}
+    {r₁ : S₁.M} {r₂ : S₂.M} {humans₁ : List S₁.M} {humans₂ : List S₂.M}
+    {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ}
+    (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁) (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂)
+    (hn : humans₁.length = humans₂.length) {T₁ : X₁ → ℕ} {T₂ : X₂ → ℕ}
+    (hT₁ : W₁.toEventGameForm.HasHorizon stage₁ T₁)
+    (hT₂ : W₂.toEventGameForm.HasHorizon stage₂ T₂) :
+    (W₁.toEventGameForm.syncProd W₂.toEventGameForm stage₁ stage₂).HasHorizon
+      (syncProdStage stage₁ stage₂ (humans₁.length + 2)) fun x => min (T₁ x.1) (T₂ x.2) := by
   refine ⟨fun x hx => ?_, fun m hm hw => ?_, fun m hm hw => ?_, fun m hm ht => ?_⟩
   · have hst : stage₁ x.1 = stage₂ x.2 ∧ stage₁ x.1 = 0 := by
       unfold syncProdStage at hx
@@ -615,14 +589,15 @@ theorem IsSync.prod_hasHorizon {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : 
       hT₁.terminal_iff _ hst.2, hT₂.terminal_iff _ (hst.1 ▸ hst.2)]
     show T₁ x.1 = 0 ∨ T₂ x.2 = 0 ↔ min (T₁ x.1) (T₂ x.2) = 0
     omega
-  · obtain ⟨hst, hm1, hm2⟩ := EventGameForm.syncProd_isMove G₁ G₂ stage₁ stage₂ hm
+  · obtain ⟨hst, hm1, hm2⟩ :=
+      EventGameForm.syncProd_isMove W₁.toEventGameForm W₂.toEventGameForm stage₁ stage₂ hm
     have w1 := h₁.wp_iff m.src.1 (m.e.1, m.y.1) hm1.1
     have w2 := h₂.wp_iff m.src.2 (m.e.2, m.y.2) hm2.1
-    have hk : ¬ stage₁ m.src.1 = D₁.humans.length + 1 := by
+    have hk : ¬ stage₁ m.src.1 = humans₁.length + 1 := by
       intro hk
-      have a : G₁.wp m.e.1 m.y.1 = true := w1.2 hk
-      have b : G₂.wp m.e.2 m.y.2 = true := w2.2 (by rw [← hst, hk, hn])
-      have hw' : (G₁.wp m.e.1 m.y.1 && G₂.wp m.e.2 m.y.2) = false := hw
+      have a : W₁.wp m.e.1 m.y.1 = true := w1.2 hk
+      have b : W₂.wp m.e.2 m.y.2 = true := w2.2 (by rw [← hst, hk, hn])
+      have hw' : (W₁.wp m.e.1 m.y.1 && W₂.wp m.e.2 m.y.2) = false := hw
       simp [a, b] at hw'
     have e1 : T₁ m.dst.1 = T₁ m.src.1 :=
       hT₁.inside _ hm1 (Bool.eq_false_iff.2 fun h => hk (w1.1 h))
@@ -630,45 +605,50 @@ theorem IsSync.prod_hasHorizon {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : 
       hT₂.inside _ hm2 (Bool.eq_false_iff.2 fun h => hk (by rw [hst, w2.1 h, hn]))
     show min (T₁ m.dst.1) (T₂ m.dst.2) = min (T₁ m.src.1) (T₂ m.src.2)
     rw [e1, e2]
-  · obtain ⟨hst, hm1, hm2⟩ := EventGameForm.syncProd_isMove G₁ G₂ stage₁ stage₂ hm
-    have hw' : (G₁.wp m.e.1 m.y.1 && G₂.wp m.e.2 m.y.2) = true := hw
+  · obtain ⟨hst, hm1, hm2⟩ :=
+      EventGameForm.syncProd_isMove W₁.toEventGameForm W₂.toEventGameForm stage₁ stage₂ hm
+    have hw' : (W₁.wp m.e.1 m.y.1 && W₂.wp m.e.2 m.y.2) = true := hw
     rw [Bool.and_eq_true] at hw'
     have e1 : T₁ m.dst.1 + 1 = T₁ m.src.1 := hT₁.step _ hm1 hw'.1
     have e2 : T₂ m.dst.2 + 1 = T₂ m.src.2 := hT₂.step _ hm2 hw'.2
     show min (T₁ m.dst.1) (T₂ m.dst.2) + 1 = min (T₁ m.src.1) (T₂ m.src.2)
     omega
-  · obtain ⟨hst, hm1, hm2⟩ := EventGameForm.syncProd_isMove G₁ G₂ stage₁ stage₂ hm
+  · obtain ⟨hst, hm1, hm2⟩ :=
+      EventGameForm.syncProd_isMove W₁.toEventGameForm W₂.toEventGameForm stage₁ stage₂ hm
     have w1 := h₁.wp_iff m.src.1 (m.e.1, m.y.1) hm1.1
     have w2 := h₂.wp_iff m.src.2 (m.e.2, m.y.2) hm2.1
-    have s1 : stage₁ m.dst.1 = if stage₁ m.src.1 = D₁.humans.length + 1 then 0
+    have s1 : stage₁ m.dst.1 = if stage₁ m.src.1 = humans₁.length + 1 then 0
         else stage₁ m.src.1 + 1 := h₁.stage_next _ hm1
-    have s2 : stage₂ m.dst.2 = if stage₂ m.src.2 = D₂.humans.length + 1 then 0
+    have s2 : stage₂ m.dst.2 = if stage₂ m.src.2 = humans₂.length + 1 then 0
         else stage₂ m.src.2 + 1 := h₂.stage_next _ hm2
     have hdst : stage₁ m.dst.1 = stage₂ m.dst.2 := by rw [s1, s2, hst, hn]
     rw [EventGameForm.syncProd_isTerminal _ _ _ _ hdst, Bool.or_eq_true] at ht
-    have hk : stage₁ m.src.1 = D₁.humans.length + 1 := by
+    have hk : stage₁ m.src.1 = humans₁.length + 1 := by
       rcases ht with ht | ht
       · exact w1.1 (hT₁.whole _ hm1 ht)
       · rw [hst, w2.1 (hT₂.whole _ hm2 ht), hn]
-    show (G₁.wp m.e.1 m.y.1 && G₂.wp m.e.2 m.y.2) = true
+    show (W₁.wp m.e.1 m.y.1 && W₂.wp m.e.2 m.y.2) = true
     rw [Bool.and_eq_true]
     exact ⟨w1.2 hk, w2.2 (by rw [← hst, hk, hn])⟩
 
 /-- **Equal horizons are kept along a play**, for the predicate: a move of the product from a
 pair of states with the same time horizon leads to a pair with the same time horizon. -/
-theorem IsSync.prod_horizon_eq {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K]
-    [LinearOrder K] [IsStrictOrderedRing K] {G₁ : EventGameForm S₁ X₁ K}
-    {D₁ : PowerData S₁ Γ₁ X₁ K} {G₂ : EventGameForm S₂ X₂ K} {D₂ : PowerData S₂ Γ₂ X₂ K}
-    {r₁ : S₁.M} {r₂ : S₂.M} {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ}
-    (h₁ : IsSync G₁ D₁ r₁ stage₁) (h₂ : IsSync G₂ D₂ r₂ stage₂)
-    (hn : D₁.humans.length = D₂.humans.length) {T₁ : X₁ → ℕ} {T₂ : X₂ → ℕ}
-    (hT₁ : G₁.HasHorizon stage₁ T₁) (hT₂ : G₂.HasHorizon stage₂ T₂)
-    {m : Move (S₁.prod S₂) (X₁ × X₂)} (hm : (G₁.syncProd G₂ stage₁ stage₂).IsMove m)
+theorem IsSync.prod_horizon_eq {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Semiring K]
+    [PartialOrder K] {W₁ : WorldModel S₁ X₁ K} {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
+    {W₂ : WorldModel S₂ X₂ K} {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K}
+    {r₁ : S₁.M} {r₂ : S₂.M} {humans₁ : List S₁.M} {humans₂ : List S₂.M}
+    {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ}
+    (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁) (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂)
+    (hn : humans₁.length = humans₂.length) {T₁ : X₁ → ℕ} {T₂ : X₂ → ℕ}
+    (hT₁ : W₁.toEventGameForm.HasHorizon stage₁ T₁)
+    (hT₂ : W₂.toEventGameForm.HasHorizon stage₂ T₂) {m : Move (S₁.prod S₂) (X₁ × X₂)}
+    (hm : (W₁.toEventGameForm.syncProd W₂.toEventGameForm stage₁ stage₂).IsMove m)
     (hT : T₁ m.src.1 = T₂ m.src.2) : T₁ m.dst.1 = T₂ m.dst.2 := by
-  obtain ⟨hst, hm1, hm2⟩ := EventGameForm.syncProd_isMove G₁ G₂ stage₁ stage₂ hm
+  obtain ⟨hst, hm1, hm2⟩ :=
+    EventGameForm.syncProd_isMove W₁.toEventGameForm W₂.toEventGameForm stage₁ stage₂ hm
   have w1 := h₁.wp_iff m.src.1 (m.e.1, m.y.1) hm1.1
   have w2 := h₂.wp_iff m.src.2 (m.e.2, m.y.2) hm2.1
-  by_cases hk : stage₁ m.src.1 = D₁.humans.length + 1
+  by_cases hk : stage₁ m.src.1 = humans₁.length + 1
   · have e1 := hT₁.step _ hm1 (w1.2 hk)
     have e2 := hT₂.step _ hm2 (w2.2 (by rw [← hst, hk, hn]))
     simp only at e1 e2

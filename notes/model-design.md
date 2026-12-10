@@ -1089,7 +1089,8 @@ def info' : SyncMover n → SyncState St Ar Ah → St × Option Ah
 information; the robot and chance learn nothing inside a round, and nobody learns the robot's
 action; the tuple of the humans' information states determines the state of the round and the
 sub-moves made (`info'_hidden`, `info'_no_robot_action`, `info'_tuple_determines`, by the Lean
-review; `recorded_infoTuple`). **[proved in scratch]**
+review; `recorded_infoTuple`). **[proved in the library]** (`Trial/Power/Sync.lean`, step 7 of
+the batch, where `info'` is `SyncState.info` and `sig2 F` is `F.sig`; Section 10.4).
 
 **The conditional laws.** A joint law d of the humans' joint action becomes, move by move, the
 law of the next entry given the earlier ones. Where the earlier ones have the mass 0, the law of
@@ -1115,7 +1116,7 @@ example : (condNext bothSame [true] [true, false]).entries = [(true, 1), (false,
   decide +kernel
 ```
 
-**[proved in scratch]** (the two values of the example; `true` stands for L).
+**[proved in the library]** (the two values of the example; `true` stands for L).
 
 - *Chain rule.* For a joint law on joint actions, the products of the conditional laws along
   the sub-moves give back the law, so the kernel of a round is that of the joint law.
@@ -2856,12 +2857,13 @@ consistency requirement.
 - The laws: the form is well-formed; no goal is listed twice; `joint` and every `cond h g` of a
   listed goal satisfy `IsJoint`; coverage. The product of individual policies on their menus is
   a joint law (`prodJoint_isJoint`), and the step law of a product is today's term
-  (`stepLaw_prodJoint`, by `rfl`). **[proved in scratch]** (the Lean review).
+  (`stepLaw_prodJoint`, by `rfl`). **[proved in the library]** (`Trial/Power/Sync.lean`,
+  step 7).
 - **The interpretation** `toGame F` is today's, with two changes: the information map is
   `info'` over the signature `sig2 F` (Section 3.3), and
   `hold := fun m => if m.e = SyncMover.chance then WaitLaw.fixed 1 else WaitLaw.none`. It has
   no further arguments. **[compiled]**; the statements on `hold` and `InstantSubmoves` are
-  **[proved in scratch]** (Section 2.11).
+  **[proved in the library]** (Section 2.11; step 7).
 
 ```lean
 def recorded (F : SyncForm n St Ar Ah K) (t : (sig2 F).M → Option (sig2 F).B) : List Ah :=
@@ -2902,8 +2904,8 @@ example [Semiring K] (M : SyncModel n St Ar Ah Γ K) :
   ⟨rfl, rfl⟩
 ```
 
-**[compiled]** in the form of Version 2.3, in which `toWorld` set in addition a time unit of 1
-(the field `unit`); that field is removed (ruling 38). A joint law becomes a policy that reads
+**[compiled]** in the library in the printed form (step 7; Version 2.3 set in addition a time
+unit of 1, the field `unit`, which ruling 38 removed). A joint law becomes a policy that reads
 the tuple of the humans' information states: human k draws from the conditional law of entry k
 given the recorded sub-moves (Section 3.3). The record of a model: the robot is the modeller's
 own mover; the relevant humans are the n humans at every state.
@@ -2937,13 +2939,15 @@ theorem SyncModel.toHumanModel_wf [Field K] [DecidableEq K] [PartialOrder K]
     M.toHumanModel.WF (toGame M.toSyncForm) GoalSet.toGoalFamily
 ```
 
-**[proved in scratch]** (file `V21Sync`). Exactly what is and is not claimed:
+**[proved in the library]** (`Trial/Power/Sync.lean`, step 7; before in scratch, file
+`V21Sync`). Exactly what is and is not claimed:
 
 - *Proved without a hypothesis:* an interpreted policy puts mass only on the menus
   (`toInfoPolicy_onMenu`), and the clauses of `HumanModel.WF` that are not about legality.
 - *The hypothesis* `ProbAtDraws`: at every draw of a human's sub-move that the form makes, the
   conditional law is a probability.
-- *Not proved:* that `IsJoint` gives `ProbAtDraws`. The argument: at a draw the recorded
+- *Not proved:* that `IsJoint` gives `ProbAtDraws` (stated in the library without proof,
+  `SyncForm.probAtDraws_of_isJoint`). The argument: at a draw the recorded
   sub-moves are menu actions of the humans before k; the conditional law, or at a prefix of
   mass 0 the law of the entry alone, sums to 1 over the menu of k because the joint law is a
   probability that charges joint actions only. **[checked]** (script `others_marginal.py`: no
@@ -2977,7 +2981,7 @@ example : (dropHuman (0 : Fin 2) bothSame).toFinsupp
     add_comm]
 ```
 
-**[proved in scratch]** (the theorem and the example). `dropHuman h d` is the law of the
+**[proved in the library]** (the theorem and the example). `dropHuman h d` is the law of the
 actions of the humans other than h. The two properties compare these laws at every state that
 is not terminal: between two goals of h, and between a goal of h and no condition. They are
 stated on the joint laws themselves, so no order of sub-moves occurs in them. The first part of
@@ -2992,7 +2996,7 @@ the batch (Section 11.2).
 
 `IsSync W H r humans stage`. The list of the players of a round is an argument beside the robot
 r, because the order of the sub-moves is a fact about the form and not about whom the modeller
-counts.
+counts. It is in the library with the clauses of the table (`Trial/Power/Sync.lean`, step 7).
 
 | Clause | After |
 |---|---|
@@ -3026,6 +3030,10 @@ counts.
 | `HumanModel.addGoal H h m v σ` | the volume v in place of the weight; σ a believed joint policy for the new aim; no `avg'` | as today |
 | `GameSig.prod`, `Profile.prod`, `syncProdStage`, `EventGameForm.syncProd` | unchanged but for `hold` (Section 2.11) | as today |
 | `HumanModel.prod` | `relevant` is the zip of the two lists at the pair of states; a goal is a pair of goals; `cond` and `joint` are products | see below |
+
+The first four rows are in the library (`Trial/Power/Operations.lean`, step 7); what that file
+chose where this table is silent is listed in Section 10.4. The rows on the record
+(`HumanModel.addGoal`, `HumanModel.prod`) are step 8.
 
 **Volumes under the product.** For listed goal sets the volume of a pair of goals is the product
 of the volumes; in the first domain it is 1. For trajectory goal sets this is a statement with
@@ -3574,6 +3582,33 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
     core's definitions. The head of each file lists the recommendations of Section 11.1 that
     it follows and the names that this note does not print. `seqCap_nil` is the core's.
     `GoalSet` and `GoalFamily` stand beside the core's `GoalSpec` until step 7.
+  - Step 3 keeps profiles where only individuals act: `AimPolicy` and `GoalPolicy` of
+    `Metrics/Goals.lean`, the staged hull of `Trial/CoreSketch/Views.lean` and the bridge into
+    `GameTheory` are stated for profiles. `Leg` is a pair of a state policy and a cell;
+    `believed` is a top-level function; `expect_mul_const`, `expect_const_mul` and
+    `isProb_map_iff` stand in `Core/Wait.lean`. Section 3.3 was held back for step 7. The
+    independent review of step 3 did not finish.
+  - Step 7 is in the library (`Trial/Power/Sync.lean`), ported from a draft that compiled on
+    the reviewer's port of the core.
+    - *Names.* `sig2 F` is `F.sig`; `info'` and `subs` are `SyncState.info` and
+      `SyncState.subs`; the functions that take a form first (`toGame`, `IsJoint`, `stepLaw`,
+      `toInfoPolicy`, `recorded`, `ProbAtDraws`) stand in the namespace `SyncForm`;
+      `prefixMass`, `coordMass` and `condNext` stand in the namespace `FinDist`.
+    - *Proved there:* the statements of Sections 3.3 and 8.2 that were proved in scratch,
+      among them `toGame_instantSubmoves` and `toHumanModel_wf` (given `ProbAtDraws`).
+      *Stated without proof:* `toGame_wf`, `toGame_waypointBeforeEnd`,
+      `probAtDraws_of_isJoint`, `toGame_nextWaypointAt`, `toGame_isSync`.
+    - *The data of part (a) are replaced.* `SyncModel.toPowerData` and its statements are
+      gone; `Trial/Power/Data.lean` (`PowerData`) stays until step 8 replaces its last user,
+      the abstract objects on event game forms.
+    - *`Trial/Power/Operations.lean`, as far as needed to compile.* The operations on a
+      `SyncModel` are in the form of Section 8.4. Chosen there, where Section 8.4 is silent:
+      the new state of a delay gets the weight 1, as under the counting measure;
+      `addHuman_stepLaw` is stated for any joint law of the n + 1 humans, with the law of the
+      actions of the first n humans as its hypothesis, and is now proved; `prod_stepLaw` is
+      stated at pairs of states of which neither is terminal. The operations on `PowerData`
+      and the two closure statements that used them (`IsSync.addGoal`, `IsSync.prod`, both
+      without proof) are taken out until step 8 defines the operations on the record.
 - *How far this is tested.* The Lean review ported `Core/Fin.lean` and `Metrics/Goals.lean`
   through steps 2 and 3 in the shape of Version 1 (a law for each draw, a weight function on
   laws), with every proof kept. Version 2 attaches the law to the move and passes a weight per

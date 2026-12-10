@@ -495,6 +495,17 @@ choices that compiling forced, for the user.
   χ; the toy and the first domain use `fixed 1`). Still to do: the drafts of steps 4 to 8 (the
   time unit of a world model and the tie between the factors of two models go; `Discount` gets
   a factor function), and the time passages of step 1.
+- State of the batch after step 7 (10 December 2026, later). In the library, each through the
+  gate: step 4 (`Trial/Models/Discount.lean`), steps 5 and 6 (`Trial/Models/World.lean`,
+  `Goals.lean`, `Humans.lean`, `Inputs.lean`) and step 7 (`Trial/Power/Sync.lean`, with
+  `Objects.lean` and `Operations.lean` adapted as far as needed to compile), all in the form of
+  ruling 38. What each step chose is listed in `notes/model-design.md`, Section 10.4 ("Met
+  while implementing"). Open: step 8 (the abstract objects of Section 8.1 on the new types, with
+  `Discount` and `DiscountRule`; the operations on the record, `HumanModel.addGoal` and
+  `HumanModel.prod`, with `IsSync.addGoal` and `IsSync.prod`, which step 7 took out; then
+  `Trial/Power/Data.lean` goes), step 9 (notes and handover), and step 1 (plan and registers;
+  the unfinished patch is in the private repository and predates ruling 38). The private
+  drafts of steps 4 to 7 are superseded by the library files.
 - Paused at the user's request (10 December 2026: "pause all nonessential agents and focus on
   what should have priority"): the reviews of Sections 2.13, 6.7 and 7.5, the newcomer test, the
   catalogue of candidate axioms, the second toy example, the draft of part (e), the scratch Lean
