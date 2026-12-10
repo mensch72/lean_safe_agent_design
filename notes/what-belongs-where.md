@@ -814,9 +814,10 @@ Added after the review:
     - Derived once (catalogue part AG, Section 4.4; not checked independently): the bystander
       form of "no gain from a death" holds with equality under (A) and (C) and fails under (B)
       for ηρ > 0; the strong form fails under all three.
-    - Added by the user the same day: '''+Q.replace('
-','
-      ')+'''
+    - Added by the user the same day: "personally if course i do have an opinion about which
+      axioms are more desirable than others, and that leads me in the search for candidates.
+      but ultimately society must choose axioms and this theory will then tell us what metrics
+      result from those choices."
       Recorded: the user's views on which axioms are more desirable guide the search for
       candidates and are recorded as working views; the choice of axioms is society's, and the
       theory says which metrics result from each choice.

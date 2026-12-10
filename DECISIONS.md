@@ -1288,10 +1288,12 @@ axioms force which functional forms, and which axioms are incompatible (Principl
 question of ruling 42, which of the proposed axioms on who is counted are required, is withdrawn:
 the table of births and deaths is a result, to be proved, not a menu.
 
-(c) *Who chooses axioms* (the user, the same day): '''+Q+''' The user's views on which axioms
-are more desirable guide the search for candidates and the order of the work; they are recorded
-as the user's working views (as the view that (C3) matters more than (I7)), not as decisions of
-the project. The choice of axioms is society's; the theory supplies what follows from each
+(c) *Who chooses axioms* (the user, the same day): "personally if course i do have an opinion
+about which axioms are more desirable than others, and that leads me in the search for
+candidates. but ultimately society must choose axioms and this theory will then tell us what
+metrics result from those choices." The user's views on which axioms are more desirable guide
+the search for candidates and the order of the work; they are recorded as the user's working
+views (as the view that (C3) matters more than (I7)), not as decisions of the project. The choice of axioms is society's; the theory supplies what follows from each
 choice: which metrics a set of axioms forces, which candidates satisfy it, and which sets are
 incompatible.
 
