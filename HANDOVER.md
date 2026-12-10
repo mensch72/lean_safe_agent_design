@@ -3,17 +3,24 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-Last update: 10 December 2026, after a restart at the usage limit: Stage 2 (plan Version 3,
-approved by the user); task 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies
-the model design is complete; rulings 39 to 43 are recorded, and ruling 39 is applied (the product
-along a matching of the movers, with `IsSync.prod` proved); a private draft of part (e) of task
-2.1 is written and waits for the user's review. **Done and sent:** a private report for the user
-on three failures of the paper's axioms. **Stopped at the limit, restarted afterwards:** the
-catalogue of candidate axioms. **Asked, not yet answered:** question 4 (the proposed
-principles). **In work (ruling 44):** which weaker forms of the failed axioms single out the
-paper's formulas or others, and a plan for limit theorems (γ_h → 1); see "The weaker forms"
-at the end of this file. The last entries of this file ("After the batch", "State at the
-restart" and "The weaker forms") say what is running, what waits and how to resume each.
+**Takeover (10 December 2026, 15:40 UTC).** The session that worked on the branch
+`ccr-bf0cd22b-nf1891` (in both repositories) ran out of credits and is **not to resume** (the
+user, 10 December 2026). A new session took over; it works on the branch
+`claude/focused-albattani-qeqytd` in both repositories, which starts at the last commits of
+`ccr-bf0cd22b-nf1891` (public `30a497f`, private `1a42023`). Nothing more is pushed to
+`ccr-bf0cd22b-nf1891`. If you are the old session: stop; do not push, do not restart agents.
+
+Last update: 10 December 2026, at the takeover: Stage 2 (plan Version 3, approved by the user);
+task 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is
+complete; rulings 39 to 43 are recorded, and ruling 39 is applied (the product along a matching
+of the movers, with `IsSync.prod` proved); a private draft of part (e) of task 2.1 is written and
+waits for the user's review. **Done and sent:** a private report for the user on three failures
+of the paper's axioms. **Answered at the takeover:** question 4 (the proposed principles; ruling
+45). **To finish:** the catalogue of candidate axioms, part AG (two items). **In work (ruling
+44):** which weaker forms of the failed axioms single out the paper's formulas or others, and a
+plan for limit theorems (γ_h → 1); see "The weaker forms" at the end of this file. The last
+entries of this file ("After the batch", "State at the restart", "The weaker forms" and "After
+the takeover") say what is running, what waits and how to resume each.
 
 ## 1. What this project is
 
@@ -33,21 +40,22 @@ decisions is Section 6 of the plan and, from Checkpoint 0 on, `DECISIONS.md`.
 | `RuizSerra/revealing-goals` | public | source of the copied library `RevealingGoals/` (branch `lean-v2`, commit `56efe0f`; MIT licence) | read (anonymous clone) |
 | `mensch72/chatlog` | — | passive chat log, written by a hook; ignore it | none |
 
-Working branch of this repository: `ccr-bf0cd22b-nf1891` (since 3 December 2026; it continues
-`claude/sweet-gates-o2r9qv`). In the private repository `main` is the storage branch (the user's
-decision, 3 December 2026). **It is out of date:** it was last fast-forwarded on 3 December 2026,
-and since then all private work is on the session branch `ccr-bf0cd22b-nf1891` of the private
-repository only (90 commits ahead of `main` on 10 December 2026), because the session may push
-to its assigned branch only. Whoever takes over reads the private material from that branch;
-bringing `main` up to date is a fast-forward and needs the user's word. A new
-session may be assigned another branch name; then start that branch from the latest one
-(`ccr-bf0cd22b-nf1891`).
+Working branch of this repository: `claude/focused-albattani-qeqytd` (since the takeover of 10
+December 2026; it continues `ccr-bf0cd22b-nf1891`, which continued `claude/sweet-gates-o2r9qv`).
+In the private repository `main` is the storage branch (the user's decision, 3 December 2026).
+**It is out of date:** it was last fast-forwarded on 3 December 2026, and since then all private
+work is on the session branches of the private repository (`ccr-bf0cd22b-nf1891` until the
+takeover, now `claude/focused-albattani-qeqytd`), because a session may push to its assigned
+branch only. Whoever takes over reads the private material from the newest of these branches;
+bringing `main` up to date is a fast-forward and needs the user's word. A new session may be
+assigned another branch name; then start that branch from the latest one (now
+`claude/focused-albattani-qeqytd`).
 
 Pull requests: #1 (Checkpoint 0) and #2 (Checkpoint 1; merged by the user on 3 December 2026, at
 commit `e9b5356`) are merged into `claude/sweet-gates-o2r9qv`, the default branch. The working
 branch was then restarted from the default branch; it holds the commits made since the merge (plan
 Version 3, the notes on the axiomatics, the copy `RevealingGoals/`). They are in no pull request:
-the next one is opened at Checkpoint 2.
+the next one is opened at Checkpoint 2, from `claude/focused-albattani-qeqytd`.
 
 ## 3. Setting up a fresh container
 
@@ -703,3 +711,10 @@ choices that compiling forced, for the user.
 - *State.* Just started: the request is recorded (ruling 44 in both registers); nothing is
   written in the private folder yet. To resume: read `PROGRESS.md` there if it exists; if not,
   start from the report on the failures, its Sections 2.6, 6 and 7 and Appendix A3.
+
+**After the takeover (10 December 2026, from 15:40 UTC).**
+
+- The new session works on `claude/focused-albattani-qeqytd` in both repositories (see the top of
+  this file). The note that the old session must not resume is pushed to `ccr-bf0cd22b-nf1891` as
+  well, in both repositories, so that it would see it there.
+
