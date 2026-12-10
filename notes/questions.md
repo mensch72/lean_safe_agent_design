@@ -1344,6 +1344,15 @@ AP:297–298 for (P8) and AP:366 for (T8).
   one-shot products forces γ_h = 1, against (C3) (`power-axiomatics.md`).
 - *Status (3 December 2026).* To become an impossibility result. The user's working view: (C3)
   is more important than (I7) (reason in `power-axiomatics.md`); a weakened (I7) is sought.
+- *Status (10 December 2026; rulings 44 and 46).* Settled as results, in private reports: (I7),
+  (P8), (T8), (L5) fail as printed for the paper's formulas, (I7) also without discounting
+  (timing and coverage suffice); the delay axioms (I6), (P5) are empty under (G1). The weaker
+  forms (with a static component, one length corrected by the delay, sequential composition,
+  ordinal forms) are axioms of their own: for each it is proved which formulas satisfy it, what
+  it forces with which other axioms, and with which it is incompatible (checked independently);
+  the parameters their forms leave free are in `normative-parameters.md`, Section 3a; when the
+  full forms hold in the limit γ_h → 1 is plan task 3.11. What remains here is a question about
+  the source, not a choice of axioms: which product the paper meant.
 - *Question.* Is a different product meant, or should the framework record that (I7) holds only
   in special cases?
 - *Default.* No theorem "the metrics satisfy their axioms" is planned without checking each
