@@ -46,9 +46,10 @@ take "one time unit". The user had not asked for any of this (the ruling says ho
 matching of the movers.** The product has the movers of the first component, and a matching
 says with which mover of the second component each of them is matched. Sections 8.3 and 8.4
 are rewritten for it; item 21 of Section 11.1 and a reading in Section 11.2 record it. The
-library is changed after this revision (plan rule 35). The record of the earlier checks, and
-the entries of Section 10.4 on steps 7 and 8, speak of the product as it was first defined,
-with pairs of movers.
+library was changed after this revision (plan rule 35) and has the product in this form
+(`Trial/Power/Operations.lean`; Section 10.4, "Ruling 39 applied"). The record of the earlier
+checks, and the entries of Section 10.4 on steps 7 and 8, speak of the product as it was first
+defined, with pairs of movers.
 
 How to read it.
 
@@ -3065,10 +3066,15 @@ counts. It is in the library with the clauses of the table (`Trial/Power/Sync.le
   to change was put to the user, who decided for the product along a matching of the movers
   (ruling 39, 10 December 2026; Section 11.1, item 21).
 - *The product along a matching* (Section 8.4) has the movers of the first component, so no
-  mover of it is a pair. `hidden` holds for it where different movers are matched with
-  different movers and the owners of simultaneous draws are matched (Section 8.4). The product
-  of two models of the first domain as a type was never affected: there the humans of both
-  components have the same indices.
+  mover of it is a pair. `hidden` holds for the product of two members with the same number
+  of humans where different movers are matched with different movers and the owners of
+  simultaneous draws are matched (`IsSync.prod_hidden`, Section 8.4). **[proved in the
+  library]** Where two movers are matched with one it can fail: in the product of the example
+  of `Trial/Power/Sync.lean` with itself along the map that sends chance to the human, the
+  information of chance changes with the humans' sub-move
+  (`SyncExample.syncProd_not_hidden_of_not_injective`). **[proved in the library]** The
+  product of two models of the first domain as a type was never affected: there the humans of
+  both components have the same indices.
 
 ### 8.4 The operations
 
@@ -3083,10 +3089,10 @@ counts. It is in the library with the clauses of the table (`Trial/Power/Sync.le
 | `EventGameForm.syncProd G₁ G₂ μ stage₁ stage₂` | μ is the matching (below): the information of a mover i at a pair of states is the pair of the information of i in the first component and of μ(i) in the second; the draws, the landing, the waypoint flag and the rank as before; `hold` of the first component (Section 2.11) | a move of the product is a pair of moves of the components if the owners of simultaneous draws are matched (below) |
 | `HumanModel.prod μ κ H₁ H₂`, with `WorldModel.syncProd` | a mover is the modeller's own if it is own in the first component and its match is own in the second; a human counts at a pair of states if it counts at the first state and its match counts at the second; a goal of h is a pair of a goal of h and a goal of μ(h); `cond` and `joint` are products; the world model has the product of the two weights | see below |
 
-The first five rows are in the library (`Trial/Power/Operations.lean`; the first four since
-step 7, the fifth since step 8). The last three rows are in the form of ruling 39; until the
-change that follows this revision the library has them in the earlier form, with pairs of
-movers. What that file chose where this table is silent is listed in Section 10.4.
+All rows are in the library (`Trial/Power/Operations.lean`): the first four since step 7,
+the fifth since step 8, and the last three in the form of ruling 39 since the change that
+followed the revision for it. What that file chose where this table is silent is listed in
+Section 10.4.
 
 **Adding a goal to a record** does not lead out of the first domain as a predicate, for a reach
 goal of volume 1 whose believed joint policy is legal on the believed players (`IsSync.addGoal`).
@@ -3114,15 +3120,17 @@ second event type is that match. This is a named property of two forms with stag
 map μ (`EventGameForm.OwnersMatch`): at two states at the same stage, a draw of the first form
 and a draw of the second have owners i and μ(i). Under it a move of the product is a pair of
 moves of the components, made at a common stage (`EventGameForm.syncProd_isMove`), and the
-statements on the time horizon of a product use this.
+statements on the time horizon of a product use this. **[proved in the library]**
 
 For two members of the first domain, with the robots r₁ and r₂ and the lists humans₁ and
 humans₂, the property holds if μ(r₁) = r₂, if μ applied to humans₁ gives humans₂, and if the
-owners of simultaneous chance draws are matched (`IsSync.ownersMatch`). The second hypothesis
-says that both members have the same number of humans and that these are matched in their
-listed order, as (I7) pairs them. The third is needed because `IsSync` admits several movers
-of the kind chance; where each component has one, as every image of `toGame` has, it says
-that μ matches the two.
+owners of simultaneous chance draws are matched (`IsSync.ownersMatch`). **[proved in the
+library]** The second hypothesis says that both members have the same number of humans and
+that these are matched in their listed order, as (I7) pairs them. The third is needed because
+`IsSync` admits several movers of the kind chance; where each component has one, as every
+image of `toGame` has, it says that μ matches the two. For the images of two forms with the
+same number of humans the property holds with the identity as μ
+(`SyncForm.toGame_ownersMatch`). **[proved in the library]**
 
 **The product of two records.** A joint policy of the product reads a tuple of information
 states that is indexed by the movers of the first component. The entry of a believed player i
@@ -3134,26 +3142,32 @@ the pairs of event types whose owners are not matched or not both believed. For 
 with the three relations, the lift of a product of joint policies is the product of the lifts
 at every pair of event types whose owners are matched and both believed, and the empty law
 elsewhere (`EventGameForm.liftInfo_syncProd`). The product of two listed goal sets is listed
-(`GoalSet.listed_prod`). **[proved in the library]** (the second; the first was proved for
-the product with pairs of movers and is to be proved again for this one.)
+(`GoalSet.listed_prod`). Both **[proved in the library]**.
 
 **The product and the first domain as a predicate.** Take two members of the first domain and
 a matching with the three relations, with μ(r₁) = r₂, with μ applied to humans₁ giving humans₂,
-and with the owners of simultaneous chance draws matched. Then the product is a member: its
-robot is r₁, its humans are humans₁, and its stage map is `syncProdStage` (`IsSync.prod`). The
-hypothesis of the earlier statement, that nobody's information state records its own sub-move
-(`NoOwnRecord`), is gone, so the statement no longer excludes the images of `toGame`.
+and with the owners of simultaneous draws matched (`EventGameForm.OwnersMatch`; by the last
+paragraph it is enough for this that the owners of simultaneous chance draws are matched).
+Then the product is a member: its robot is r₁, its humans are humans₁, and its stage map is
+`syncProdStage` (`IsSync.prod`). **[proved in the library]** The hypothesis of the earlier
+statement, that nobody's information state records its own sub-move (`NoOwnRecord`), is gone,
+so the statement no longer excludes the images of `toGame`.
 
-- *The clause `hidden`* (`IsSync.prod_hidden`; to be proved in the library, as ruling 39
-  asks). Let i be a mover other than the owner o of a sub-move of the product. In the first
-  component i learns nothing from it. In the second component the sub-move is owned by μ(o),
-  and μ(i) ≠ μ(o) by the first relation, so μ(i) learns nothing either. **[one route]**
-- *The other clauses.* **[one route]** (checked clause by clause on paper for this product;
-  the statement as a whole is without proof in the library.) Three points of that check. The
-  laws of the form need the property of the owners, through the menus. A human counts in the
-  product only where its match counts, which gives the legality of the conditional policies
-  of the product from that of both components. And a chance draw of the product has a single
-  action, because both of the chance draws that it pairs have one.
+- *The clause `hidden`* (`IsSync.prod_hidden`, which ruling 39 asked to be proved). Let i be
+  a mover other than the owner o of a sub-move of the product. In the first component i
+  learns nothing from it. In the second component the sub-move is owned by μ(o), and
+  μ(i) ≠ μ(o) by the first relation, so μ(i) learns nothing either. **[proved in the
+  library]**
+- *The other clauses.* Three points of their proofs. The laws of the form need the property
+  of the owners, through the menus (`IsSync.prod_gameWF`). A human counts in the product only
+  where its match counts, which gives the legality of the conditional policies of the product
+  from that of both components (`IsSync.prod_legalOn`, `IsSync.prod_dataWF`). And a chance
+  draw of the product has a single action, because both of the chance draws that it pairs
+  have one. **[proved in the library]**
+- *What the statement does not say.* It is about membership. That the kernel of a round of
+  the product is the product of the two kernels (`IsSync.prod_nextWaypointAt`) is stated
+  without proof, and so are the laws and the step law of the product on the first domain as
+  a type (`prod_wf`, `prod_stepLaw`).
 
 **Volumes under the product.** For listed goal sets the volume of a pair of goals is the product
 of the volumes; in the first domain it is 1. For trajectory goal sets this is a statement with
@@ -3182,9 +3196,9 @@ file that are not about the record, unchanged in content, and the toy data as a 
 (`Toy.humanModel`), with its laws (`humanModel_wf`), the flat case (`humanModel_unweighted`) and
 Assumption A for the weight 1 (`game_landingBound`), all **[proved in the library]**. The record
 `PowerData`, its laws, `AvgReadsInfo` and `GoalPolicy.aimVia` are gone. Of the statements of the
-row before the last, `addHuman_stepLaw` (step 7) and `IsSync.addGoal` (step 8) are proved in the
-library; `IsSync.prod` has the hypotheses on the matching of Section 8.4; the others are stated
-without proof.
+row before the last, `addHuman_stepLaw` (step 7), `IsSync.addGoal` (step 8) and `IsSync.prod`
+(with the hypotheses on the matching of Section 8.4, after ruling 39) are proved in the
+library; the others are stated without proof.
 
 ### 8.6 The paper (ruling 22)
 
@@ -3785,7 +3799,29 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
       never attained; the product of two joint policies is the empty law at the pairs of event
       types that are not both event types of believed players; `HumanModel.prod` takes one
       mover of each component. (The last two were said of the product with pairs of movers;
-      for the product along a matching see Section 8.4.)
+      for the product along a matching see Section 8.4 and the next entry.)
+  - Ruling 39 applied (10 December 2026): the product in `Trial/Power/Operations.lean` is
+    formed along a matching of the movers (Sections 8.3 and 8.4).
+    - *Proved there:* `IsSync.prod`, which was stated without proof and with the hypothesis
+      `NoOwnRecord`; `IsSync.prod_hidden`; `IsSync.ownersMatch`;
+      `EventGameForm.liftInfo_syncProd` and the two statements on the time horizon of a
+      product, again for this product; `SyncForm.toGame_ownersMatch`.
+    - *Gone:* `EventGameForm.NoOwnRecord` and `SyncExample.syncProd_not_hidden`, with the
+      product that they were about. In their place the example
+      `SyncExample.syncProd_not_hidden_of_not_injective` shows that `IsSync.prod_hidden` needs
+      a matching under which different movers have different matches.
+    - *Chosen there, where the ruling is silent:* a matching is two maps with a named
+      property, not a bijection, because a mover of the second component that is no player
+      may be matched with nobody; the movers of the kind chance are matched like all
+      others, and that the owners of simultaneous draws are matched is a hypothesis
+      (`EventGameForm.OwnersMatch`), which holds in the first domain under the hypotheses of
+      Section 8.4; a mover is the modeller's own in the product if it is own in the first
+      component and its match is own in the second; a human counts at a pair of states if it
+      counts at the first and its match counts at the second; the product of two joint
+      policies is the empty law at the pairs of event types whose owners are not matched or
+      not both believed players.
+    - *Still without proof:* `IsSync.prod_nextWaypointAt`, and on the first domain as a type
+      `addHuman_wf`, `prod_wf` and `prod_stepLaw`.
   - Step 9: `notes/power-axiomatics.md` keeps its Sections 6.1 to 6.4 as the record of 3
     December 2026 and has a new Section 6.0, which says what the batch changed under parts (a)
     to (d). A rewrite of those four sections was not made: this note is their specification
@@ -3970,9 +4006,10 @@ Items 16 to 20 were new in Version 2.1. Item 17 is no longer a decision of the n
     - Recommended: (b). The mixed pairs have now made two clauses false (Section 8.3), and
       they are not players of the game that the product is meant to be.
     - **Decided by the user: (b)** (ruling 39, 10 December 2026). Sections 8.3 and 8.4 are
-      revised for it; the code changes after them (plan rule 35), and that `hidden` holds for
-      the product along a matching is to be proved in the library. Until then the library
-      has (c).
+      revised for it, and the library has followed (plan rule 35; Section 10.4, "Ruling 39
+      applied"). That `hidden` holds for the product along a matching, and that the product
+      of two members is a member, are **[proved in the library]** (`IsSync.prod_hidden`,
+      `IsSync.prod`).
 
 ### 11.2 Readings, and what is not settled
 
