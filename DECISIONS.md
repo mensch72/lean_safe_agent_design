@@ -6,7 +6,7 @@ choices fixed in Stage 0 (task 0.5): for each, the decision, the evidence, the a
 rejected, the cost and risk, and the observation that would refute it, with the trial that tests it.
 The plan is authoritative; where the two differ, correct this file. The design decisions (plan
 Section 6.1, decisions 1 to 17; 16 and 17 were added with plan Version 3) are recorded in the plan
-only. Section 5 records the user's rulings 12 to 40 (4 to 10 December 2026), as plan Section 9.3
+only. Section 5 records the user's rulings 12 to 41 (4 to 10 December 2026), as plan Section 9.3
 asks. A choice that the rulings change carries a paragraph "Amendment", as in the plan; the Lean
 files were changed in steps 2 to 9 of the batch that applies `notes/model-design.md` (its Section
 10.4), on 9 and 10 December 2026.
@@ -664,7 +664,7 @@ behaviour for an aim label, a field of the modeller's record (ruling 19), and th
 hypothesis becomes the named Assumption T, "one target at a time" (`notes/model-design.md`, Section
 5.3).
 
-## 5. The user's rulings 12 to 40 (4 to 10 December 2026)
+## 5. The user's rulings 12 to 41 (4 to 10 December 2026)
 
 Plan Section 9.3 asks that a change of a frozen decision be recorded in this register. The rulings
 below are those of `notes/what-belongs-where.md`, Section 1, which holds their full text with the
@@ -676,8 +676,8 @@ last and is recorded in plan Section 1.6.
 
 Each entry gives what the user ruled, in the user's words where the note quotes them; what is a
 reading or a proposal, and so not decided; and where the plan applies it. "Default" and "Open" are
-used as in the plan: what the specification recommends is a default until the user decides, and the
-three questions of its Section 11.3 are unanswered.
+used as in the plan: what the specification recommends is a default until the user decides. Of the
+three questions of its Section 11.3 the first is answered (ruling 41); the other two are not.
 
 ### Ruling 12. Answers on the specification
 
@@ -963,9 +963,9 @@ suitable continuation values at terminals, and then we should show whether this 
 Status: the specification states the expected result, that with the metric's own quantities as
 continuation data the paper's candidate satisfies the axiom exactly for ρ ∈ {0, 1}, or for γ_r = 0,
 on a domain with the richness stated there, as proved on paper, not in Lean
-(`notes/model-design.md`, Sections 8.7 and 11.2). Open: whether ρ = 1 is accepted for the candidates
-that are to satisfy the axiom, with ρ ≠ 1 kept as a candidate known to fail it (question 1 of that
-note's Section 11.3).
+(`notes/model-design.md`, Sections 8.7 and 11.2). Answered by ruling 41 (10 December 2026): ρ = 1
+is accepted for the candidates that are to satisfy the axiom, and ρ ≠ 1 is kept as a candidate known
+to fail it (question 1 of that note's Section 11.3).
 
 Applied in the plan: Sections 5.3 and 5.4; Stage 3.
 
@@ -1158,3 +1158,22 @@ moved into it (plan task 2.18), with "stay" as the working default, the user ans
 They stay until task 2.18, which splits that file. Nothing new is built on them.
 
 Applied in the plan: Section 1.6 (the entry of the batch); L6.
+
+### Ruling 41. ρ = 1 for the candidates that are to satisfy the truncation axiom
+
+Ruled on 10 December 2026, on question 1 of `notes/model-design.md`, Section 11.3. The options put
+to the user: (a) the candidates that are to satisfy the truncation axiom (ruling 29) have ρ = 1, and
+ρ ≠ 1 stays in the list as a candidate known to fail it; (b) ρ ≠ 1 is kept on a par by handing over
+more at a cut, for a whole number ρ ≥ 2 the first ρ moments of the discounted sum beyond the cut;
+(c) something else, for example not asking the axiom of long-term power. Recommended: (a). The user:
+"a." The truncation axiom keeps its datum, the metric's own quantities (ruling 31). The degenerate
+cases ρ = 0 and γ_r = 0 satisfy it too. The cost, as put to the user: the candidates with ρ = 1 have
+no aversion to uncertainty across trajectories.
+
+Not decided by this: no formula is adopted as a metric (plan decision 16); the moments stay a
+proposal on paper for candidates with ρ ≠ 1; whether the refinement axiom is asked was not part of
+the question. The result behind the ruling (in the paper's ranges the paper's long-term power
+satisfies the axiom exactly when ρ = 1) is proved on paper and checked by computation, not in Lean.
+
+Applied in the plan: Section 1.6 (the entry of the batch); Section 5.4; task 3.2; question 14 of
+Section 10.

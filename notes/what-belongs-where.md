@@ -18,16 +18,17 @@ commit `8690f63`.
 
 All four questions of Section 7 are answered (the user, 4 December 2026), and so is the question on
 time at the head of Section 4. The specification of the batch is `notes/model-design.md`; the user
-reviews it before anything is applied. Rulings 12 to 40 of Section 1 (4 to 10 December 2026) hold
+reviews it before anything is applied. Rulings 12 to 41 of Section 1 (4 to 10 December 2026) hold
 the user's answers on the specification, the confirmed picture of a robot's models, the order of
 work (checks and the notion of overlapping models first, no batch before), how two
 descriptions of one part of reality relate, where the numbers for a model's blind spots
 live, how a robot models other robots, what behaviour a coarse world model contains, the
 laws of motion of continuous models, where aspiration-based rules stand, the orders of
 aggregation, the start of the implementation, that there are no time units, how the product of two
-models is formed, and that the goal types of the first core stay in the library for now. The three
-independent checks of the specification have reported (mathematics, conformance, Lean); it is not
-sound yet and is being revised (Version 2) before anything is applied.
+models is formed, that the goal types of the first core stay in the library for now, and the answer
+to the first question of Section 11.3 of the specification (the exponent ρ). The three independent
+checks of the specification have reported (mathematics, conformance, Lean); it is not sound yet and
+is being revised (Version 2) before anything is applied.
 
 ## 1. Why this review
 
@@ -671,6 +672,31 @@ Added after the review:
     "stay" as the working default. The user: "2 keep."
     - Recorded: they stay where they are until task 2.18, which splits that file. Nothing new
       is built on them.
+41. **ρ = 1 for the candidates that are to satisfy the truncation axiom** (10 December 2026).
+    Question 1 of Section 11.3 of `model-design.md`, put to the user with its explanation: the
+    paper's long-term power is L = −log₂ V with V = E[S^ρ], where S is the discounted
+    powerlessness added up along a trajectory. For ρ = 1, V(x) = 2^(−ηP(x)) + γ_r E[V(x′)], so
+    the value before a cut follows from V at the cut. For other ρ it needs the law of S beyond
+    the cut and not only E[S^ρ] (example for ρ = 2 and γ_r = 1: S′ = 3 for sure, or S′ = 2 with
+    probability 7/12 and 4 with probability 5/12; both have E[S′²] = 9, and E[(1 + S′)²] is 16
+    and 47/3). The options: (a) the candidates that are to satisfy the truncation axiom have
+    ρ = 1, and ρ ≠ 1 stays in the list as a candidate known to fail it; (b) ρ ≠ 1 is kept on a
+    par by handing over more at a cut (for a whole number ρ ≥ 2 the moments E[S′^k], k = 1, …,
+    ρ); (c) something else, for example not asking the axiom of long-term power. Recommended:
+    (a). The user: "a."
+    - Recorded: the truncation axiom keeps its datum, the metric's own quantities (rulings 29
+      and 31). Of the paper's candidates, those that are to satisfy it have ρ = 1; the
+      degenerate cases ρ = 0 and γ_r = 0 satisfy it too. Candidates with ρ ≠ 1 stay in the
+      verdict matrix as candidates that are known to fail the axiom for long-term power.
+    - The cost, as put to the user: those candidates have no aversion to uncertainty across
+      trajectories; η and ξ are untouched.
+    - Not decided by this: no formula is adopted as a metric (plan decision 16). Option (b) was
+      not taken: the moments stay a proposal on paper for candidates with ρ ≠ 1
+      (`model-design.md`, Section 7.2, candidate (iii)), and they are not a datum of the axiom.
+      Whether the refinement axiom is asked was not part of the question.
+    - Status of the result behind it: that in the paper's ranges (ρ > 0, 0 < γ_r < 1) the
+      paper's long-term power satisfies the truncation axiom exactly when ρ = 1 is proved on
+      paper and checked by computation (`model-design.md`, Section 8.7), and not yet in Lean.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries

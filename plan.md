@@ -152,8 +152,9 @@ to which Version 3 adds questions 11 to 13.
   carefully so that we don't lock in things we might later regret" (ruling 37 of
   `notes/what-belongs-where.md`), before the questions of Section 11.3 of the specification were
   answered; what they leave open stays open in the code. The rulings 1 to 38 of that note are
-  applied to this plan and to the registers in one commit (rule 40), rulings 39 and 40 in a second
-  one; `DECISIONS.md`, Section 5, records rulings 12 to 40 (Section 9.3). In short:
+  applied to this plan and to the registers in one commit (rule 40), and the rulings after them one
+  by one as they came; `DECISIONS.md`, Section 5, records the rulings from 12 on (Section 9.3). In
+  short:
   - a world model holds no number of a metric. A game form stores, for every move, a law of its
     waiting time; the type parameter `Rate` and the fields `disc` and `occ` go. Time is measured on
     one scale in the whole project: no model has a time unit, and a duration is any number that is
@@ -1715,9 +1716,9 @@ deterministic holding times, or is left to the measurable layer (default, to be 
 EM-9). ρ ≠ 1 is expected to be rare and ρ = 1 is the default (the user's statement, 3 December
 2026). For natural ρ ≥ 2 the moment recursion needs the weights at the rates jω_r, j = 1, …, ρ; the
 model lists none of them, and a metric computes them from the laws of the waiting times (rulings 1
-and 7). Whether ρ = 1 is accepted for the candidates that are to satisfy the truncation axiom
-(rulings 29 and 31), with ρ ≠ 1 kept as a candidate known to fail it, is open (question 1 of
-`notes/model-design.md`, Section 11.3).
+and 7). For the candidates that are to satisfy the truncation axiom (rulings 29 and 31), ρ = 1 is
+accepted, and ρ ≠ 1 is kept as a candidate known to fail it (the user, 10 December 2026; ruling 41,
+on question 1 of `notes/model-design.md`, Section 11.3).
 
 Transition probabilities alone are *not* enough: two models whose macro processes on the retained
 states have the same attainable joint laws of return time and return state can have different
@@ -4470,9 +4471,9 @@ user's choice among the candidates. Until then a formula appears here only as a 
   form as a corollary. General ρ only as a definition for natural ρ in the synchronous case with
   deterministic holding times, or deferred to the measurable layer (default, to be confirmed;
   register EM-9; moved here from task 2.1, like question B1).
-  Open (question 1 of `notes/model-design.md`, Section 11.3): whether ρ = 1 is accepted for the
-  candidates that are to satisfy the truncation axiom (rulings 29 and 31), with ρ ≠ 1 kept as a
-  candidate that is known to fail it. Recommended there: accept ρ = 1.
+  Amendment (ruling 41, 10 December 2026, on question 1 of `notes/model-design.md`, Section 11.3):
+  ρ = 1 is accepted for the candidates that are to satisfy the truncation axiom (rulings 29 and 31),
+  and ρ ≠ 1 is kept as a candidate that is known to fail it.
   Open (question B1; register S3-1): whether the logarithmic scales over ℝ stay the paper's, get the
   proposed factors 1/ζ, 1/ξ and 1/(ηρ) with each level built on the normalised level below and 1/η
   on T, or get them for I_h, P and L only. Working default: the exact layer is stated on count-level
@@ -5468,7 +5469,8 @@ Ask each question when the stage in brackets begins, together with your proposal
     the proposed axioms on who is counted the user wants (ruling 28; no recommendation, a value
     judgement); and whether, within one round, a person's information may record the action that
     this person has just chosen, which only the later draws of the joint law read (design principle
-    1 of Section 5.1; recommended: yes). Unanswered; the batch was started before they were (ruling
+    1 of Section 5.1; recommended: yes). The first is answered (the user, 10 December 2026; ruling
+    41): yes. The other two are unanswered; the batch was started before any was answered (ruling
     37), and what they leave open stays open in the code.
 15. (Stage 2, task 2.1 (d) and (e)) How the product of two models is repaired on the first domain as
     a predicate (decision 16, with the alternatives). Recommended: form the product along a matching

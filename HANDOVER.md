@@ -572,5 +572,8 @@ choices that compiling forced, for the user.
     repository, `drafts/part-e/`; its brief is in `drafts/briefs-2026-12-10/`). Nothing of it is
     adopted before the user has reviewed it (plan rule 35). The catalogue of candidate axioms is
     to follow after it, one agent at a time.
-  - Questions: the three questions of Section 11.3 of the specification are put to the user one
-    at a time, each with an explanation; each answer becomes a ruling.
+  - Questions: the three questions of Section 11.3 of the specification, and after them the
+    proposed principles (question 4 of Section 13 of the introduction), are put to the user one
+    at a time, each with an explanation; each answer becomes a ruling. Answered so far: question
+    1, "a" (ruling 41): the candidates that are to satisfy the truncation axiom have ρ = 1, and
+    ρ ≠ 1 stays a candidate known to fail it.

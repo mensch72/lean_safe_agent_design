@@ -3328,6 +3328,9 @@ paths.
 **Open, for the user.** Whether the truncation axiom, or the refinement axiom, is to be asked of
 the candidate metrics; if so, the theorem leaves ρ = 1 (or the degenerate ρ = 0, or γ_r = 0).
 If not, the candidate with ρ ≠ 1 needs a datum of moments at every boundary (Section 11.3).
+*Answered for the truncation axiom (ruling 41, 10 December 2026):* the candidates that are to
+satisfy it have ρ = 1, and ρ ≠ 1 stays a candidate that is known to fail it; the moments are not
+made a datum of the axiom. Whether the refinement axiom is asked stays a proposal.
 
 ### 8.8 Where this note fixes how a metric behaves
 
@@ -3835,7 +3838,8 @@ Items 16 to 20 were new in Version 2.1. Item 17 is no longer a decision of the n
     factor candidate as its special case where supp K* ⊆ supp P; and give the candidate
     metric with ρ ≠ 1 its own data, a vector of moments, only once the user decides whether it
     should satisfy the truncation axiom. **[checked]** (scripts `repl_input.py` and
-    `splice_flags.py`, Section 7.2).
+    `splice_flags.py`, Section 7.2). Decided on 10 December 2026 (ruling 41): the candidate with
+    ρ ≠ 1 is kept as one that is known to fail the axiom, and it is not given the moments.
 18. **Whom the candidate metrics count** is no longer a choice of the note (ruling 28;
     Section 6.6). Version 2.1 fixed the list at the state of evaluation; that is withdrawn.
     Recommended: state the paper's candidate on models with a constant population only; carry
@@ -3993,6 +3997,9 @@ Three questions, in plain words.
    candidate that fails it, which then needs at every boundary more numbers than the metric's
    own values (for ρ = 2, also the mean of the discounted future sum). Recommended: accept
    ρ = 1, and keep ρ ≠ 1 as a candidate that is known to fail the axiom.
+   **Answered (ruling 41, 10 December 2026): accepted, as recommended.** The candidates that are
+   to satisfy the truncation axiom have ρ = 1; ρ ≠ 1 stays in the list as a candidate known to
+   fail it; the larger datum is not adopted.
 2. **Which of the proposed axioms on who is counted do you want?** Section 6.6 proposes four: a
    human who is never alive changes nothing; a death never raises long-term power; humans not
    yet born do not count; truncation as in question 1. Candidate (A) counts all humans, alive or

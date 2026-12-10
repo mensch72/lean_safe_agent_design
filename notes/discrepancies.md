@@ -930,9 +930,9 @@ ids and leave the details to the reports.
 - **Edit:** plan:1229.
 - **After the rulings (rulings 1, 7, 29 and 31):** the finite layer stores no per-rate transforms.
   It stores the laws of the waiting times, and a metric computes the weights at the rates that it
-  needs (for natural ρ ≥ 2 at jω_r, j = 1, …, ρ). The default stands. Whether ρ = 1 is accepted for
-  the candidates that are to satisfy the truncation axiom is open (`model-design.md`, Section 11.3,
-  question 1; plan Section 5.4).
+  needs (for natural ρ ≥ 2 at jω_r, j = 1, …, ρ). The default stands. For the candidates that are
+  to satisfy the truncation axiom ρ = 1 is accepted, and ρ ≠ 1 stays a candidate known to fail it
+  (ruling 41, 10 December 2026; `model-design.md`, Section 11.3, question 1; plan Section 5.4).
 
 ### EM-10. EMPO metrics on models with ambiguity moves
 - **Severity / mark:** medium · [user]
