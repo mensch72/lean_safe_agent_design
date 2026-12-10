@@ -1425,6 +1425,13 @@ AP:386, 389, 406, 485, 497, 504.
   (G1); Appendix C then has negative I_h in one case.
 - *Default.* (G2) is deleted from the plan; (G1) is an optional predicate, a hypothesis where
   I_h ≥ 0 or positivity is needed.
+- *Status (10 December 2026; ruling 44).* Results of the private report on weaker forms: (G1)
+  does more than give I_h ≥ 0. On (G1) models the premise of the printed delay axioms (I6) and
+  (P5) is never met, so both are empty, and the sequential and one-length forms of (I7) have no
+  content; the weaker coverage (G1′) ("from every state some goal is attained with positive
+  probability") gives the printed (I6) and (P5) content. The limit theorem of task 3.11 (a)
+  needs (G1): without it there is a counterexample. No change to the default; (G1) and (G1′)
+  stay predicates that enter as hypotheses.
 - *Matters for.* Stage 3. *Sources.* lit-empo-D2; lit-design-D15; lit-dyncon-D8.
 
 **E8. Small slips in the EMPO paper.** None changes a stated result.
