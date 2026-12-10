@@ -762,6 +762,23 @@ Added after the review:
     - Status, as put to the user: for the example "both go or both stay" the library proves
       that the game written with records gives back the joint law; the general statement is
       checked by computation on random laws and stands in the library without proof.
+44. **The axioms that fail as printed: weaker forms now, the full forms as limit theorems
+    later** (10 December 2026). After the private report on three failures of the paper's
+    axioms (composition additivity (I7) and (P8); the one-shot composition axioms (T8) and
+    (L5); the delay axioms (I6) and (P5)), the user: "find out which plausible weaker forms of
+    I7, P8, T8 enforce the paper's formulas or pin down other formulas uniquely. similarly for
+    the other failures. if necessary, focus on trajectory goals for now. and plan to later
+    prove theorems about when the full versions hold in the limit of gamma_h-->1 under special
+    conditions, like under same-length trajectory goals or presistent goals."
+    - Recorded: for each axiom that fails, the plausible weaker forms are listed, and for each
+      form it is settled (a) whether the paper's formulas satisfy it and (b) whether, with the
+      remaining axioms, it singles out the paper's formula or another formula. Where goals as
+      sets of states are intractable, the question is settled for trajectory goals first.
+    - Recorded: the plan gets a task with statements to prove later, on when the full forms
+      hold in the limit γ_h → 1 under special conditions (trajectory goals of one length;
+      persistent goals).
+    - Status: in work; the results go to a private report (it quotes the unpublished paper),
+      and what the plan needs of them goes to the plan.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries

@@ -10,8 +10,10 @@ along a matching of the movers, with `IsSync.prod` proved); a private draft of p
 2.1 is written and waits for the user's review. **Done and sent:** a private report for the user
 on three failures of the paper's axioms. **Stopped at the limit, restarted afterwards:** the
 catalogue of candidate axioms. **Asked, not yet answered:** question 4 (the proposed
-principles). The last entries of this file ("After the batch" and "State at the restart") say
-what is running, what waits and how to resume each.
+principles). **In work (ruling 44):** which weaker forms of the failed axioms single out the
+paper's formulas or others, and a plan for limit theorems (γ_h → 1); see "The weaker forms"
+at the end of this file. The last entries of this file ("After the batch", "State at the
+restart" and "The weaker forms") say what is running, what waits and how to resume each.
 
 ## 1. What this project is
 
@@ -663,7 +665,8 @@ choices that compiling forced, for the user.
     (briefs of 9 December 2026), one agent at a time.
   - **Asked, waiting for the user's answer:** question 4 (confirm or correct the proposed
     principles 4 to 7, 9 and 10 of Section 3 of the introduction). Record the answer as ruling
-    44 in the usual places.
+    45 in the usual places (the user was told "ruling 44"; that number went to the request
+    below, which arrived first).
   - **Waiting for the main session:** after question 4, to put the table of births and deaths
     to the user as the next question (which of the four proposed axioms on who is counted are
     required: ruling 42 waits for this), with the two points the table leaves to the user (the
@@ -678,3 +681,25 @@ choices that compiling forced, for the user.
     all seven files compile.
   - **Waiting for the user:** the review of the private draft of part (e) (plan rule 35); the
     decision of ruling 42 (which of the four proposed axioms on who is counted are required).
+
+**The weaker forms of the failed axioms (ruling 44; started 10 December 2026).**
+
+- *The request.* After the report on the three failures, the user: "find out which plausible
+  weaker forms of I7, P8, T8 enforce the paper's formulas or pin down other formulas uniquely.
+  similarly for the other failures. if necessary, focus on trajectory goals for now. and plan to
+  later prove theorems about when the full versions hold in the limit of gamma_h-->1 under
+  special conditions, like under same-length trajectory goals or presistent goals." And, while
+  the work ran: "and keep pushing frequently!!"
+- *Where the work is.* Private repository, folder `lean_safe_agent_design/reviews/`, subfolder
+  `2026-12-10-weaker-forms/`: `PROGRESS.md` (what is settled, what is next, in order), the scripts (exact arithmetic) and
+  `report.md`. It builds on the folder beside it, `reviews/2026-12-10-paper-axioms/` (the report
+  on the failures, with `model.py` and `check.py`). Both quote the unpublished paper and stay
+  private.
+- *Deliverables.* (1) The private report: for each failed axiom the weaker forms, and for each
+  whether the paper's formulas satisfy it and whether it, with the remaining axioms, singles
+  out the paper's formula or another; every number checked by a script. (2) A task in `plan.md`
+  with the statements to prove later (the full forms in the limit γ_h → 1; trajectory goals of
+  one length; persistent goals). (3) This entry kept current.
+- *State.* Just started: the request is recorded (ruling 44 in both registers); nothing is
+  written in the private folder yet. To resume: read `PROGRESS.md` there if it exists; if not,
+  start from the report on the failures, its Sections 2.6, 6 and 7 and Appendix A3.

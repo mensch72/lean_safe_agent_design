@@ -1220,3 +1220,21 @@ draw for the round by a mover that stands for the group. The user: "a." (the rec
 trial has since step 7 of the batch (`SyncState.info`).
 
 Applied in the plan: Section 5.1 (design principle 1; requirement R6); question 14 of Section 10.
+
+### Ruling 44. The axioms that fail as printed: weaker forms now, limit theorems later
+
+Ruled on 10 December 2026, after the private report on three failures of the paper's axioms
+(composition additivity (I7) and (P8); the one-shot composition axioms (T8) and (L5); the delay
+axioms (I6) and (P5)). The user: "find out which plausible weaker forms of I7, P8, T8 enforce the
+paper's formulas or pin down other formulas uniquely. similarly for the other failures. if
+necessary, focus on trajectory goals for now. and plan to later prove theorems about when the full
+versions hold in the limit of gamma_h-->1 under special conditions, like under same-length
+trajectory goals or presistent goals."
+
+For each axiom that fails, the plausible weaker forms are listed, and for each form it is settled
+whether the paper's formulas satisfy it and whether, with the remaining axioms, it singles out the
+paper's formula or another formula; where goals as sets of states are intractable, for trajectory
+goals first. The plan gets a task with statements to prove later, on when the full forms hold in the
+limit γ_h → 1 under special conditions (trajectory goals of one length; persistent goals).
+
+Status: in work. The results go to a private report, because it quotes the unpublished paper.
