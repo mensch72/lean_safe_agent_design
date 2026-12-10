@@ -2683,10 +2683,12 @@ theorem DiscountRule.paper_weight [Field K] (dr dh : Discount K) (G : EventGameF
       (DiscountRule.paper dr dh).weight G none = G.weight dr.weight
 ```
 
-**[restated for ruling 38; not compiled yet]** In the form of Version 2.3 the declarations
-were **[compiled]** and `paper_weight` was **[proved in scratch]**, by `rfl`. That form had one
-number in the place of the factor function, a predicate `Fits` relative to a world model's
-time unit, and a predicate `Tied` for two models; `ofRate` is new.
+**[compiled]** in the library (`Trial/Power/Objects.lean`, step 8 of the batch); `ofRate_fits`
+and `paper_weight` are **[proved in the library]**. In the form of Version 2.3 the declarations
+were compiled and `paper_weight` was proved in scratch. That form had one number in the place
+of the factor function, a predicate `Fits` relative to a world model's time unit, and a
+predicate `Tied` for two models; `ofRate` is new. The library adds `DiscountRule.paper_fits`:
+the paper's rule fits if its two pairs fit.
 
 - A `Discount` is one rate with its factor function. `Fits` says that over the real numbers
   the factor function is the one that the rate determines, t ↦ e^(−ωt), at every duration;
@@ -2753,7 +2755,7 @@ structure SyncLPObject (K : Type) where
     SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → K
 ```
 
-**[compiled]** (the twelve objects, each printed once, and `GACObjectAt`).
+**[compiled]** in the library (the twelve objects and `GACObjectAt`; step 8).
 
 For the other orders of aggregation (Section 6.7, ruling 36) four objects per human are added: a
 human's power along one trajectory and over time and trajectories, with their versions of the
@@ -2777,8 +2779,8 @@ structure SyncILPObject (K : Type) where
     SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → K
 ```
 
-**[compiled]** (`V3Orders`). As in `LPObject`, the second profile of `ILPObject` generates the law
-of the paths.
+**[compiled]** in the library (step 8; before in the scratch file `V3Orders`). As in `LPObject`,
+the second profile of `ILPObject` generates the law of the paths.
 
 - A general object takes the world model, the record over goal sets with volume, the discount
   rule, the modeller's own policy, then what it evaluates. Every object takes the whole rule;
@@ -2814,9 +2816,9 @@ noncomputable example [Field K] {Γ A : Type} (W : WorldModel S X K)
   H.cap W.toEventGameForm (d.weight W.toEventGameForm (some h)) π h (fun _ _ => 0) g
 ```
 
-  **[compiled]** `LPObject` takes two profiles: the first, π, is the own policy under which the
-  capabilities are evaluated; the second, written π′ here, generates the law of the paths,
-  `H.plain W.toEventGameForm π′`, that is π⁰_H with the own policy π′.
+  **[compiled]** in the library. `LPObject` takes two profiles: the first, π, is the own policy
+  under which the capabilities are evaluated; the second, written π′ here, generates the law of
+  the paths, `H.plain W.toEventGameForm π′`, that is π⁰_H with the own policy π′.
 - `CountObject` is polymorphic in the labels. Statements about the count on trajectory goals
   take `TrajectoryGoals` as a hypothesis. (In Version 1 the count read `H.cond h [c]`, which
   type-checks only for labels that are lists; the Lean review, item 14. Aim labels remove
@@ -3055,7 +3057,13 @@ of the zipped sequence is the product of the two volumes exactly if p₀ = p₀�
 | `toGame_nextWaypointAt` | open | restated: the factor is δ(`fixed 1`), the policy a joint law with `IsJoint` |
 | `nextWaypointAt_eq` | proved | the same equation with w and σ |
 | `addHuman_wf`, `addHuman_stepLaw`, `prod_wf`, `prod_stepLaw`, `IsSync.addGoal`, `IsSync.prod`, `IsSync.prod_nextWaypointAt` | open | restated with the hypotheses of Section 8.4; the last without discounting |
-| `FinDist.uniformOn`, `uniformOn_isProb` | proved | no longer used; kept or removed, to be said in the batch |
+| `FinDist.uniformOn`, `uniformOn_isProb` | proved | no longer used; kept (step 8) |
+
+In the library after step 8 (`Trial/Power/Data.lean`, which keeps its name): the lemmas of that
+file that are not about the record, unchanged in content, and the toy data as a record
+(`Toy.humanModel`), with its laws (`humanModel_wf`), the flat case (`humanModel_unweighted`) and
+Assumption A for the weight 1 (`game_landingBound`), all **[proved in the library]**. The record
+`PowerData`, its laws, `AvgReadsInfo` and `GoalPolicy.aimVia` are gone.
 
 ### 8.6 The paper (ruling 22)
 
@@ -3609,6 +3617,23 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
       stated at pairs of states of which neither is terminal. The operations on `PowerData`
       and the two closure statements that used them (`IsSync.addGoal`, `IsSync.prod`, both
       without proof) are taken out until step 8 defines the operations on the record.
+  - Step 8, first half: the abstract objects are in the library in the form of Section 8.1
+    (`Trial/Power/Objects.lean`), and `PowerData` is gone.
+    - *`Trial/Power/Data.lean` keeps its name* and holds what is not about the record
+      (`Meas.apply_le_one`, `Profile.LegalFor` with its two lemmas, Assumption A) and the toy
+      data as a record. `FinDist.uniformOn` is kept, though nothing uses it.
+    - *A name that this note does not print:* `InfoPolicy.ofProfile π`, a profile as a joint
+      policy in which every mover's law reads its own information state. It is legal on every
+      group if the profile is legal, and it is uncorrelated. The toy record is built with it.
+    - *The toy record's `joint`*, the believed behaviour when no goal is conditioned on, is the
+      profile `Toy.prof`. The data of part (a) had a goal-averaging measure in this place,
+      which ruling 3 removed; the toy needs some value here, and this one is a choice.
+    - *Left in the main library:* `GoalSpec`, `GoalPolicy`, `AimPolicy` and the core's
+      `capability` with `capability_mapK` (`SafeAgents/Metrics/Goals.lean`). Section 5.7 says
+      that they go, and the table above lets `GoalSpec` go with its last user. Nothing outside
+      that file uses them any more. They are not removed here, because Checkpoint 1 cites
+      `capability_mapK` and decision records name the other three; removing them is for step
+      1, with the user's confirmation.
 - *How far this is tested.* The Lean review ported `Core/Fin.lean` and `Metrics/Goals.lean`
   through steps 2 and 3 in the shape of Version 1 (a law for each draw, a weight function on
   laws), with every proof kept. Version 2 attaches the law to the move and passes a weight per

@@ -1,63 +1,47 @@
 import SafeAgents.Examples.Toy
+import Trial.Models.Humans
 
 /-!
-# Trial: the data that the power metrics read (plan task 2.1 (a))
+# Trial: helpers of the power strand, Assumption A, and the record of the toy model
 
-The specification is Section 6.1 of `notes/power-axiomatics.md`.  This file contains data, laws on
-the data as named predicates, and a few statements about them.  It contains no metric and no
-formula of a metric (plan decision 16).
+Until step 8 of the batch (`notes/model-design.md`, Section 10.4) this file held `PowerData`, the
+data that the power metrics read beside an event game form (plan task 2.1 (a)).  The record of
+the other players (`HumanModel`, `Trial/Models/Humans.lean`) with its goal sets
+(`Trial/Models/Goals.lean`) and the world model (`Trial/Models/World.lean`) replace it
+(Sections 5.7 and 6.5 of the specification): `PowerData`, its laws, the flat case,
+`AvgReadsInfo` and `GoalPolicy.aimVia` are gone.  What does not concern the record stays here,
+unchanged in content, and the data of the toy model are restated for the record.
 
 ## What is here
 
+* `Meas.apply_le_one`: a point of a probability measure has weight at most 1.
 * `FinDist.uniformOn`: the uniform weighted list on a list, a probability on a non-empty list
-  (`FinDist.uniformOn_isProb`).
-* `PowerData S Γ X K`: the data beside an event game form, as one record.  It reuses the goal data
-  of the main library unchanged (`Meaning`, `GoalSpec`, `GoalPolicy`).
-* `PowerData.WF`: the laws on the data.  `PowerData.Flat`: the flat case.
-  `PowerData.AvgReadsInfo`: the goal-averaging measure reads the state only through the
-  information map of the human whose goals it averages.
+  (`FinDist.uniformOn_isProb`).  Nothing uses it since the goal-averaging measure went
+  (ruling 3); it is kept.
+* `Profile.LegalFor`: legality of one mover's part of a profile, with `Profile.Legal.legalFor`
+  and `Profile.Legal.update`.
+* `InfoPolicy.ofProfile`: a profile as a joint policy, in which every mover's law reads its own
+  information state; it is legal on every group if the profile is legal
+  (`InfoPolicy.ofProfile_legalOn`) and uncorrelated (`InfoPolicy.ofProfile_uncorrelated`).  The
+  specification does not print it; the record of the toy model needs it.
 * `EventGameForm.LandingBound`: Assumption A of the trajectory-power note for a weight on the
   states; it holds for the weight 1 (`EventGameForm.landingBound_one`).
-* `GoalPolicy.aimVia`: the aiming map that a goal-conditioned policy induces (question B5).
-* `Profile.LegalFor`: legality of one mover's part of a profile.  Of a goal-conditioned policy
-  only the part of the human who holds the goal is read, so `PowerData.WF` asks legality of that
-  part only; `Profile.Legal.update` puts such a part into a legal profile.
-* The data for the toy model of task 1.8 (`Toy.powerData`), with its laws.
+* The record for the toy model of task 1.8 (`Toy.humanModel`), with its laws
+  (`Toy.humanModel_wf`), the flat case (`Toy.humanModel_unweighted`) and Assumption A
+  (`Toy.game_landingBound`).
 
 Everything is proved; the file has no `sorry`.
 
-## What the core did not have
-
-* A uniform distribution.
-* Legality of one mover's part of a profile (the core has legality of a whole profile only).
-* A point of a probability measure has weight at most 1 (`Meas.apply_le_one`).
-* A weight on the states and Assumption A (plan L6 and L7, "Open (Stage 2, task 2.1)").
-* A way to say which players are humans and which are AI players (plan L10: the kinds of movers
-  do not separate them).
-
 ## Awkward spots
 
-* **The goal-averaging measure is indexed by the state** (plan Section 5.5: "one per state"), but
-  a profile reads the information state.  The average of a human's goal-conditioned policies is
-  therefore a profile only under `PowerData.AvgReadsInfo`, and even then a profile is obtained
-  from the state-indexed family only through a section of the information map.  A family indexed
-  by the human's information state would give the profile directly and would agree with the
-  state-indexed one wherever the human observes the state, as in the EMPO paper's setting.  This
-  is a point for Checkpoint 2; parts (c) and (f) of the task meet it first.
 * **Assumption A at sub-moves.**  A waypoint move may be a sub-move with a deterministic landing
   (in the toy model the human's move is one), and `LandingBound` then forces weight at least 1 on
   the state it lands in.  The note's form of the assumption, a bound on the law of the next
-  waypoint under a profile, does not; it needs the kernel of the waypoint chain (part (b)).  See
-  question E12.
-* **One label type for all humans.**  `PowerData.WF` and `PowerData.Flat` quantify over the
-  listed humans and their listed labels; the fields are total functions, and their values
-  elsewhere are not constrained (the pattern of plan L7: laws on what is listed only).
-
-## Not here
-
-The aiming map and the policy model of the AI players are arguments of the abstract objects of
-part (c) (`AimPolicy S X K`, `Profile S K`), not fields of `PowerData` (plan Section 5.6;
-decision 13).
+  waypoint under a policy, does not; it needs the kernel of the waypoint chain.  See question
+  E12.
+* **The believed behaviour of the toy model when no goal is conditioned on** (`joint`) is a
+  choice of this file: the human plays as in `Toy.prof`.  The data of part (a) had a
+  goal-averaging measure in its place, which ruling 3 removed.
 -/
 
 namespace SafeAgents
@@ -137,84 +121,40 @@ theorem Legal.update {π σ : Profile S K} {i : S.M} (hπ : π.Legal) (hσ : σ.
 
 end Profile
 
-/-! ### The data -/
+/-! ### A profile as a joint policy -/
 
-/-- **The data that the power metrics read beside an event game form** (plan task 2.1 (a)).
-The label type `Γ` is one type for all humans, fixed before the state type (plan L6); a human's
-goals are a list of labels.  All fields are data; the laws are `PowerData.WF`. -/
-structure PowerData (S : GameSig) (Γ X K : Type) where
-  /-- the players whose power is measured (the humans) -/
-  humans : List S.M
-  /-- the AI players (the kinds of movers do not separate them from the other players, L10) -/
-  ai : S.M → Bool
-  /-- the goal labels `𝒢_h` of each human -/
-  goals : S.M → List Γ
-  /-- the meaning map and the goal weights: the weight with which a goal enters a sum over goals
-  (1 for every label in the flat case) -/
-  spec : GoalSpec Γ X K
-  /-- the goal-averaging measure: for each human and each state, the probability measure on that
-  human's goal labels with which the human's goal-conditioned policies are averaged when another
-  player's capability is evaluated (question C1); a different object from the goal weights -/
-  avg : S.M → X → FinDist K Γ
-  /-- the weight `w` on the states, for each human: `Ψ / p₀` in the trajectory-power note, where
-  the precision `p₀` is a feature of the human; the weight of a target set is the sum of the
-  weights of its states -/
-  stateWeight : S.M → X → K
-  /-- the goal-conditioned policies: one profile per goal label, of which only the part of the
-  human who holds the goal is read (decision 6) -/
-  pol : GoalPolicy S Γ K
+namespace InfoPolicy
 
-namespace PowerData
+variable {S : GameSig} {X K : Type}
 
-variable {S : GameSig} {Γ X K : Type}
+/-- **a profile as a joint policy**: every mover's law reads its own information state; at a
+tuple without the owner's information state the law is empty -/
+def ofProfile (π : Profile S K) : InfoPolicy S K := fun e t =>
+  match t (S.owner e) with
+  | some b => π e b
+  | none => FinDist.zero
 
-/-- **The laws on the data.**  Every clause is about the listed humans and their listed labels
-only. -/
-structure WF [Semiring K] [PartialOrder K] (D : PowerData S Γ X K) : Prop where
-  /-- no human is listed twice -/
-  humans_nodup : D.humans.Nodup
-  /-- a human is a player and not an AI player -/
-  human_player : ∀ h ∈ D.humans, S.kind h = Kind.player ∧ D.ai h = false
-  /-- an AI player is a player -/
-  ai_player : ∀ i, D.ai i = true → S.kind i = Kind.player
-  /-- no goal label of a human is listed twice -/
-  goals_nodup : ∀ h ∈ D.humans, (D.goals h).Nodup
-  /-- goal weights are not negative -/
-  weight_nonneg : ∀ h ∈ D.humans, ∀ γ ∈ D.goals h, 0 ≤ D.spec.weight γ
-  /-- the goal-averaging measure is a probability -/
-  avg_prob : ∀ h ∈ D.humans, ∀ x, (D.avg h x).IsProb
-  /-- the goal-averaging measure charges the human's goal labels only -/
-  avg_goals : ∀ h ∈ D.humans, ∀ x γ, (D.avg h x).Charges γ → γ ∈ D.goals h
-  /-- state weights are not negative -/
-  stateWeight_nonneg : ∀ h ∈ D.humans, ∀ x, 0 ≤ D.stateWeight h x
-  /-- the part of a goal-conditioned policy that is read, the part of the human who holds the
-  goal, is legal -/
-  pol_legal : ∀ h ∈ D.humans, ∀ γ ∈ D.goals h, (D.pol γ).LegalFor h
+/-- at an event type of the group, its lift is the lift of the profile -/
+theorem liftInfo_ofProfile (G : EventGameForm S X K) {grp : S.M → Bool} (π : Profile S K)
+    {e : S.E} (he : grp (S.owner e) = true) (y : X) :
+    G.liftInfo grp (ofProfile π) e y = π e (G.infoAt e y) := by
+  simp [EventGameForm.liftInfo, EventGameForm.infoTuple, ofProfile, he, EventGameForm.infoAt]
 
-/-- **The flat case**: every goal label has weight 1, the goal-averaging measure is uniform on
-the human's goal labels, and every state has weight 1.  The EMPO paper's setting is flat. -/
-structure Flat [DivisionRing K] (D : PowerData S Γ X K) : Prop where
-  /-- weight 1 for every goal label -/
-  weight_one : ∀ h ∈ D.humans, ∀ γ ∈ D.goals h, D.spec.weight γ = 1
-  /-- the goal-averaging measure denotes the uniform distribution on the human's goal labels -/
-  avg_uniform : ∀ h ∈ D.humans, ∀ x,
-    (D.avg h x).toFinsupp = (FinDist.uniformOn (D.goals h) : FinDist K Γ).toFinsupp
-  /-- weight 1 for every state -/
-  stateWeight_one : ∀ h ∈ D.humans, ∀ x, D.stateWeight h x = 1
+/-- a legal profile, as a joint policy, is legal on every group -/
+theorem ofProfile_legalOn [Semiring K] [PartialOrder K] (G : EventGameForm S X K)
+    (grp : S.M → Bool) {π : Profile S K} (hπ : π.Legal) : (ofProfile π).LegalOn G grp := by
+  refine ⟨fun e he y a ha => ?_, fun x p _ hg hne => ?_⟩
+  · rw [liftInfo_ofProfile G π he] at ha
+    exact hπ.onMenu e _ a ha
+  · rw [liftInfo_ofProfile G π hg]
+    exact hπ.prob p.1 _ hne
 
-/-- **The goal-averaging measure reads the state only through the information map** of the human
-whose goals it averages.  Without this, the average of the human's goal-conditioned policies is
-not a profile (plan L11). -/
-def AvgReadsInfo (G : EventGameForm S X K) (D : PowerData S Γ X K) : Prop :=
-  ∀ h ∈ D.humans, ∀ x x', G.info h x = G.info h x' → D.avg h x = D.avg h x'
+/-- a profile, as a joint policy, is uncorrelated on every group -/
+theorem ofProfile_uncorrelated [Semiring K] (π : Profile S K) (grp : S.M → Bool) :
+    (ofProfile π).Uncorrelated grp :=
+  ⟨π, fun e _ t b hb => by simp [ofProfile, hb]⟩
 
-end PowerData
-
-/-- **The aiming map that a goal-conditioned policy induces**, where `label` sends each target
-cell to a goal label whose meaning is to reach that cell at the next waypoint (plan Section 5.6;
-question B5). -/
-def GoalPolicy.aimVia {S : GameSig} {Γ X K : Type} (pol : GoalPolicy S Γ K)
-    (label : (X → Bool) → Γ) : AimPolicy S X K := fun c => pol (label c)
+end InfoPolicy
 
 /-! ### Assumption A -/
 
@@ -246,55 +186,49 @@ namespace Toy
 inductive Goal | win | lose
   deriving DecidableEq, Repr
 
-/-- the data for the toy model: one human, one AI player, two reach goals, the flat case.  With
-the goal `win` the human plays as in `prof`, with the goal `lose` always `L`. -/
-def powerData : PowerData sig Goal St ℚ where
-  humans := [Mv.h]
-  ai := fun i => decide (i = Mv.r)
-  goals := fun _ => [Goal.win, Goal.lose]
-  spec :=
-    { meaning := fun
-        | .win => .reach fun x => decide (x = St.win)
-        | .lose => .reach fun x => decide (x = St.lose)
-      weight := fun _ => 1 }
-  avg := fun _ _ => FinDist.uniformOn [Goal.win, Goal.lose]
-  stateWeight := fun _ _ => 1
-  pol := fun
-    | .win => prof
-    | .lose => prof.update Mv.h humanL
+/-- **the record for the toy model**: the robot `Mv.r` is the modeller's own mover; the human
+`Mv.h` counts at every state; two listed reach goals with the volume 1.  With the aim `win` the
+believed players play as in `prof`, with the aim `lose` the human plays always `L`; when no goal
+is conditioned on they play as in `prof`. -/
+def humanModel : HumanModel sig (GoalSet Goal Goal St ℚ) Goal St ℚ where
+  own := fun i => decide (i = Mv.r)
+  relevant := fun _ => [Mv.h]
+  goals := fun _ => GoalSet.listed [Goal.win, Goal.lose]
+    (fun g x =>
+      match g with
+      | .win => decide (x = St.win)
+      | .lose => decide (x = St.lose))
+    fun _ => 1
+  cond := fun _ g =>
+    match g with
+    | .win => InfoPolicy.ofProfile prof
+    | .lose => InfoPolicy.ofProfile (prof.update Mv.h humanL)
+  joint := InfoPolicy.ofProfile prof
 
-theorem powerData_wf : powerData.WF where
-  humans_nodup := by decide
-  human_player := by
+theorem humanModel_wf : humanModel.WF game GoalSet.toGoalFamily where
+  own_player := by
     intro i hi
-    obtain rfl : i = Mv.h := by simpa [powerData] using hi
-    exact ⟨rfl, rfl⟩
-  ai_player := by
-    intro i hi
-    obtain rfl : i = Mv.r := by simpa [powerData] using hi
+    obtain rfl : i = Mv.r := by simpa [humanModel] using hi
     rfl
-  goals_nodup := fun _ _ => by simp [powerData]
-  weight_nonneg := fun _ _ _ _ => zero_le_one
-  avg_prob := fun _ _ _ => FinDist.uniformOn_isProb (by simp)
-  avg_goals := by
-    intro _ _ _ γ _
-    cases γ <;> simp [powerData]
-  stateWeight_nonneg := fun _ _ _ => zero_le_one
-  pol_legal := by
-    intro _ _ γ _
-    cases γ
-    · exact prof_legal.legalFor _
-    · exact humanL_legal.legalFor _
+  relevant_nodup := fun _ => by simp [humanModel]
+  relevant_believed := by
+    intro _ j hj
+    obtain rfl : j = Mv.h := by simpa [humanModel] using hj
+    rfl
+  joint_legal := InfoPolicy.ofProfile_legalOn game _ prof_legal
+  cond_legal := by
+    intro _ _ _ g _ a ha
+    have ha' : a = g := by simpa [humanModel, GoalSet.listed] using ha
+    subst ha'
+    cases a
+    · exact InfoPolicy.ofProfile_legalOn game _ prof_legal
+    · exact InfoPolicy.ofProfile_legalOn game _ humanL_legal
 
-theorem powerData_flat : powerData.Flat where
-  weight_one := fun _ _ _ _ => rfl
-  avg_uniform := fun _ _ _ => rfl
-  stateWeight_one := fun _ _ _ => rfl
+/-- the flat case: every goal of the record has the volume 1 -/
+theorem humanModel_unweighted : humanModel.Unweighted := fun _ _ _ _ _ => rfl
 
-theorem powerData_avgReadsInfo : powerData.AvgReadsInfo game := fun _ _ _ _ _ => rfl
-
-/-- Assumption A holds in the toy model for the human's weight (the flat case) -/
-theorem game_landingBound : game.LandingBound (powerData.stateWeight Mv.h) :=
+/-- Assumption A holds in the toy model for the weight 1 on every state (the flat case) -/
+theorem game_landingBound : game.LandingBound fun _ => 1 :=
   game.landingBound_one game_wf
 
 end Toy

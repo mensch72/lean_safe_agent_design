@@ -506,6 +506,13 @@ choices that compiling forced, for the user.
   `Trial/Power/Data.lean` goes), step 9 (notes and handover), and step 1 (plan and registers;
   the unfinished patch is in the private repository and predates ruling 38). The private
   drafts of steps 4 to 7 are superseded by the library files.
+- Step 8, first half (10 December 2026, later still), through the gate:
+  `Trial/Power/Objects.lean` is in the form of Section 8.1 of the specification;
+  `Trial/Power/Data.lean` keeps its name, without `PowerData`, and holds the toy model's record
+  (`Toy.humanModel`). Still open of step 8: the operations on the record
+  (`Trial/Power/Operations.lean`). `GoalSpec`, `GoalPolicy`, `AimPolicy` and the core's
+  `capability` are still in the main library, unused; their removal waits for step 1 and the
+  user's confirmation (Section 10.4 of the specification).
 - Paused at the user's request (10 December 2026: "pause all nonessential agents and focus on
   what should have priority"): the reviews of Sections 2.13, 6.7 and 7.5, the newcomer test, the
   catalogue of candidate axioms, the second toy example, the draft of part (e), the scratch Lean
