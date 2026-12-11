@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 11 December 2026, about 07:30 UTC. Stage 2 (plan Version 3, approved by the user); task
+Last update: 11 December 2026, about 08:25 UTC. Stage 2 (plan Version 3, approved by the user); task
 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is complete;
 rulings 39 to 46 are recorded. **Waiting for the user (nothing asked):** the review of the private
 draft of part (e) of task 2.1 (it gates Checkpoint 2, hence all Lean work of Stage 3); nothing else:
@@ -29,10 +29,15 @@ the "options for a repair" of the private report on three failures are, after ru
 their own, worked out in the report on weaker forms (its Section 7 now says so). **Done since the
 takeover:** ruling 44 (weaker forms of the failed axioms: private report, checked independently,
 sent; plan task 3.11; `notes/normative-parameters.md`, Section 3a); the note on normative
-parameters; catalogue part AG. **Running (the user asked at about 20:35 UTC to go on autonomously
-until blocked, pushing frequently):** catalogue parts IT and FC, one background agent each, and
-the independent check of part AG; see "After the takeover" at the end of this file for how to
-resume them. (Times in this file before 20:50 UTC were corrected from the commit times.)
+parameters; catalogue part AG; its independent check, with all 19 corrections applied (private
+`ca24d01`; public registers `6d68bcc`); catalogue part FC (scripts rerun, phrasing fixed, private
+`b970ceb`; its reference spot-check and its free parameters in `notes/normative-parameters.md`
+are still to do); the user's question of 11 December on the datum at a cut in the other orders
+(private part AG, Section 4.8, Proposition E′, `c3e39b0`; spec Sections 6.6 and 6.7, `5f2da32`).
+**Running (the user asked at about 20:35 UTC on 10 December to go on autonomously until blocked,
+pushing frequently):** catalogue part IT, one background agent; see "After the takeover" at the
+end of this file for how to resume it. An hourly scheduled check-in (minute 29) resumes stopped
+work; delete it when only the user's input remains. (Times in this file before 20:50 UTC were corrected from the commit times.)
 
 ## 1. What this project is
 
