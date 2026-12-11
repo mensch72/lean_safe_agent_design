@@ -274,6 +274,12 @@ specification that follows from the answers is `model-design.md`.
 - **First needed.** Stage 1 (task 1.4); examples in Stage 3.
 - **Sources.** lit-traj-Q1, -VQ (first addition), -D2 (with its corrected resolution), -D7, -M1,
   -M3; lit-empo-D10; lit-design-D13.
+- **Status (11 December 2026).** With ruling 48 the user wrote that "the current world time can
+  easily be assumed part of the state since models are acyclic anyway". That confirms the rank law
+  for the models of the framework, so option (c) does not arise. Options (a) and (b) need no
+  change to the core, so what remains of B3 (whether the optional exact module (b) is built for
+  stationary examples) does not affect the freeze of Checkpoint 2; the checkpoint note proposes to
+  move it to the examples of Stage 3, as B1 and B2 moved to task 3.2. Not answered by the user.
 
 ### B4. Which events enter a trajectory goal's event sequence?
 
