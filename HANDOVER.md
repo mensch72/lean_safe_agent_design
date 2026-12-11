@@ -780,9 +780,10 @@ choices that compiling forced, for the user.
   (`spec-e.md` on (I7), `PROGRESS.md`), and the rule in every brief. The agent of ruling 44 was
   told the rule while running.
 - **Done (10 December 2026, about 17:30 UTC), at the user's request:**
-  `notes/normative-parameters.md`, tables of the normative parameters and other normative choices beyond the choice of axioms,
-  with references to similar parameters in other theories (welfare economics first); kept current
-  by the rule in Section 7. The forms of the private review of ruling 44 are entered (Section 3a).
+  `notes/normative-parameters.md`, tables of the normative parameters and other normative choices
+  beyond the choice of axioms, with references to similar parameters in other theories (welfare
+  economics first); kept current by the rule in Section 7. The forms of the private review of ruling
+  44 are entered (Section 3a).
 - The follow-up of ruling 44 is done. The placeholder in ruling 46 (c) of `DECISIONS.md` and
   `notes/what-belongs-where.md` (left by a script) is replaced by the user's words.
 - **Autonomous mode (10 December 2026, about 20:35 UTC).** The user: "go on autonomously until
