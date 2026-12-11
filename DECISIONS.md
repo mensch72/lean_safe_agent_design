@@ -1409,3 +1409,30 @@ IT-20) and FC, the private draft of part (e), the private report on three failur
 publicly the plan (task 2.19, new; task 3.11; the note on the rulings), `notes/power-axiomatics.md`,
 `notes/questions.md` (E2, E7), `notes/normative-parameters.md` (rows N17 and K6),
 `notes/model-design.md` (Sections 2.3 and 2.11) and `notes/what-belongs-where.md`.
+
+### Ruling 48. A fully general type of duration law; the world time in the state
+
+Ruled on 11 December 2026 (about 22:35 UTC), on the repair that ruling 47 (c) asked for (the
+family of waiting-time laws is not closed under the race of two composite laws, and after a race
+the loser's remaining wait depends on the winner's time). The user: "regarding the parallel
+models: the framework must use a fully general type of duration law. the current world time can
+easily be assumed part of the state since models are acyclic anyway."
+
+(a) *A general type of duration law.* The framework does not restrict the laws of waiting times
+to a family (the three pieces of `notes/model-design.md`, Section 2.3, and their finite mixtures
+of sequences). The type of duration laws is fully general; the finite family stays as one
+instance of it (exact arithmetic over a field), not as the definition. So the closure of a
+family under races, and the table of numbers e^(−r·d) that such a family needs over a field
+without an exponential (plan task 2.19 (a), as corrected after the independent check), are no
+longer requirements of the framework; they remain results about that instance.
+
+(b) *The world time in the state.* The current world time may be taken as part of the state.
+Models are acyclic (the rank law), so this adds no cycle. With the time in the state, what remains
+of a pending wait after a race is the law of that wait given its age, and the age is the current
+time minus the time at which the wait began, both read from the state; the product needs no
+separate record of ages.
+
+Applied (11 December 2026): plan task 2.19 rewritten; `notes/model-design.md`, Section 2.3 (the
+note "To be repaired"); `notes/what-belongs-where.md`; HANDOVER. How the core represents a
+general duration law (the event game form and its weight function on laws) is worked out under
+task 2.19 before Checkpoint 2, since it changes the core.

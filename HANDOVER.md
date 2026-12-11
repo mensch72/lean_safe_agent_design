@@ -21,49 +21,59 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 11 December 2026, about 18:15 UTC. Stage 2 (plan Version 3, approved by the user); task
+Last update: 11 December 2026, about 22:35 UTC. Stage 2 (plan Version 3, approved by the user); task
 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is complete;
-rulings 39 to 46 are recorded. **Waiting for the user (nothing asked):** the review of the private
-draft of part (e) of task 2.1 (it gates Checkpoint 2, hence all Lean work of Stage 3); nothing else:
-the "options for a repair" of the private report on three failures are, after ruling 46, axioms of
-their own, worked out in the report on weaker forms (its Section 7 now says so). **Done since the
-takeover:** ruling 44 (weaker forms of the failed axioms: private report, checked independently,
-sent; plan task 3.11; `notes/normative-parameters.md`, Section 3a); the note on normative
-parameters; catalogue part AG; its independent check, with all 19 corrections applied (private
-`ca24d01`; public registers `6d68bcc`); catalogue parts FC and IT (scripts rerun, key proofs checked
-by hand, phrasing and references fixed: private `b970ceb`, `a0e2698`, `b4400bb`; their free
-parameters in `notes/normative-parameters.md`, public `3b3d7a5`; all three parts sent to the user);
-the user's question of 11 December on the datum at a cut in the other orders (private part AG,
-Section 4.8, Proposition E′, `c3e39b0`; spec Sections 6.6 and 6.7, `5f2da32`); **ruling 47** (11
-December: no sequential composition in the composition axioms; serial product rejected; the
-independent parallel evolution; the synchronous product as its sampling at ticks, examined):
-recorded and applied (public `785fd9c`, `73d1ed2`, `129c92d`; private `2b8df39`, `1de13fc`,
-`456aae9`). New in the private review of weaker forms: Section 2.10 with `u6_parallel.py` (not
-checked independently); new plan task 2.19 (the parallel evolution, with the repair of the family of
-waiting-time laws). **Done (11 December, about 17:35 UTC):** the independent checks of parts FC and
-IT (private `check-fc/CHECK-fc.md`, `check-it/CHECK-it.md`; the FC check also covered Proposition E′
-of part AG). They found Theorem S wrong as stated (one degenerate solution; now with the hypothesis
-that a free binary choice differs from no choice), IT-28 wrong in three places, IT-6 wrong below the
-root, the trajectory count's FC-7 wrong (it holds for every ζ in the chance-prefix model), B-27
-wrong with pure strategies, FC-24 wrong for γ_h < 1 and under (G1) (two one-step models add ζ
-ld(1/γ_h)), and gaps in L0, L4 (k = 2) and IT-25. All corrections are applied (private `fc0f05a`,
-`7af1fdf`, `030dd24`); the public register marks the cells of N1, N3, N22, C1, C2 and C11 as checked
-and states the corrections. Both reports and the corrected parts were sent to the user. **Done
-(about 18:05 UTC):** an independent check of Section 2.10 of the private report on weaker forms (the
-parallel evolution, (I7-Z) with Z2, (I7-E), the six claims on sampling; also the paragraph of
-Section 0 on what remains at level I, T2's proof, LT1 (v), and the closure of the waiting-time laws
-of plan task 2.19 (a)); brief private `drafts/briefs-2026-12-11/brief-check-parallel.md`, output
-folder `reviews/2026-12-10-weaker-forms/check-parallel/` (record `CHECK-parallel.md`, four scripts
-with their own evaluators). No result was reversed: Z2 had a gap (why τ_p is monotone), filled; "E1
-forces (2)" needs the first claim of Proposition 2 on the product's conjunctions too; the statement
-that no composition form fixes f on (G1) models with γ_h < 1 holds for the forms examined only and
-now says so (ruling 47, power-axiomatics, N17); plan task 2.19 (a) was wrong that the pieces of the
-waiting-time laws race within the family (a cut clock against a clock does not) and now says what a
-family over a field without exp needs. All 16 corrections applied (private `7ff90a5`; public: this
-commit); the report was sent to the user. Only the user's input remains. The hourly scheduled
-check-in (`trig_01JV2N5RXe5dEhruy59FE5FU`) is still active: deleting it was refused by the session's
-permission check, so it is left to the user; when it fires with nothing to do, the answer is one
-line. (Times in this file before 20:50 UTC on 10 December were corrected from the commit times.)
+rulings 39 to 48 are recorded. **Nothing is asked of the user.** Part (e) of task 2.1: the user (11
+December): "all these findings should of course be formalised in lean"; so every reading becomes its
+own predicate and every finding a theorem; the draft's "recommended readings" predate ruling 46 and
+are being removed (agent below). The gate of Checkpoint 2 is the user's review of the *statements*
+of task 2.1 (b) to (e), once part (e) is redone.
+
+**Ruling 48 (11 December, about 22:00 UTC):** "the framework must use a fully general type of
+duration law. the current world time can easily be assumed part of the state since models are
+acyclic anyway." Recorded in `DECISIONS.md`; applied to plan task 2.19 ((a) is now the general type
+of duration law, a parameter of the event game form read through the weight, with the finite family
+of `SafeAgents/Core/Wait.lean` as one instance; (b) puts the world time in the state, so ages of
+pending waits are read from it), `notes/model-design.md` Section 2.3, and
+`notes/what-belongs-where.md` (entry 48). This changes the core, so it is done **before** Checkpoint
+2 (task 2.19 (a) and the states of (b)); the design is the next own task.
+
+**Lean (this container):** Lean 4.36.0 via elan; `lake exe cache get` done; `lake build` passes
+(about 37 s); `lake build Trial` passes with 10 known `sorry` (GameTheoryBridge.lean:409;
+Power/Sync.lean 805, 810, 817, 828, 848; Power/Operations.lean 313, 454, 463, 1483). Part (e) drafts
+compile with `flock /tmp/lean.lock ./lc.sh <file>` in private `drafts/part-e/` (about 22 s). One
+Lean process at a time (`flock /tmp/lean.lock`).
+
+**Agents running (started 11 December, about 21:00 UTC; if this session is gone, restart them from
+their briefs):** (1) part (e) with every reading its own predicate: brief private
+`drafts/briefs-2026-12-11/brief-part-e-readings.md`, output in private `drafts/part-e/`, report
+heading PART-E-READINGS-REPORT; then compile check, send to the user. (2) The user's three gap
+proposals for the report on weaker forms (saved verbatim in private
+`reviews/2026-12-10-weaker-forms/gaps/proposals-from-user.md`): brief private
+`drafts/briefs-2026-12-11/brief-gaps.md`, output `reviews/2026-12-10-weaker-forms/gaps/GAPS.md`;
+then merge into the report and the public register (N18, N19, rows T and L), and an independent
+check.
+
+**Order of work before Checkpoint 2:** part (e) redone (agent 1); task 2.19 (a) and the states of
+(b) in the core (ruling 48); the batch move of task 2.18; question B3 (cyclic models; default (a),
+event cut) and question 13 (predicate or type for domains; decided by its criterion); a claims
+audit; the checkpoint note; the user's review of the statements and approval of the freeze.
+
+**Done since the takeover (10 to 11 December):** ruling 44 (weaker forms of the failed axioms:
+private report, checked independently, sent; plan task 3.11; `notes/normative-parameters.md`,
+Section 3a); the note on normative parameters; catalogue parts AG, FC and IT, each checked
+independently with all corrections applied (private `ca24d01`, `fc0f05a`, `7af1fdf`, `030dd24`;
+public registers `6d68bcc`, `e7e6fc9`; Theorem S now has the hypothesis that a free binary choice
+differs from no choice; IT-28, IT-6, FC-7, B-27, FC-24, L0, L4, IT-25 corrected); the datum at a cut
+in the other orders (private part AG, Section 4.8, Proposition E′; spec Sections 6.6 and 6.7);
+**ruling 47** (no sequential composition in the composition axioms; serial product rejected; the
+independent parallel evolution; the synchronous product as its sampling at ticks), recorded and
+applied, its results (private report on weaker forms, Section 2.10) checked independently with all
+16 corrections applied (private `7ff90a5`; public `45c0f46`). All reports and corrected parts were
+sent to the user. The hourly scheduled check-in (`trig_01JV2N5RXe5dEhruy59FE5FU`) is still active:
+deleting it was refused by the session's permission check, so it is left to the user; when it fires
+with nothing to do, the answer is one line. (Times in this file before 20:50 UTC on 10 December were
+corrected from the commit times.)
 
 ## 1. What this project is
 

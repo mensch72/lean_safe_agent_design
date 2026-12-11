@@ -344,19 +344,22 @@ scalars, are there too and map the durations with the other numbers).
   afterwards, the law is the mixture of `[cut λ₁ d s₁]` with the weight 1 − s₁ and of
   `[fixed d, clock λ₂]` with the weight s₁.
 - *Not in the family*: the race of two composite laws, for example the minimum of a sum of two
-  clocks and a fixed time. **[checked]** by the mathematics review for the fixed time 1; other
-  fixed times were not checked. It would be needed for a product of models without common
-  steps. **To be repaired (ruling 47, 11 December 2026):** the product that the user's model
-  calls for is the *independent parallel evolution*, two models side by side on one time axis
-  with a race between their events, and the family must be closed under it (the user: "This
-  must be repaired, i.e., it must be closed in this manner"). Plan task 2.19 has the task and a
-  first look: after a race the loser's wait goes on, and for a fixed duration or a composite law
-  what remains depends on the winner's time, so the product must also record the ages of the
-  pending waits.
-- *Also not in the family*: a random duration with another law, for example the first time at
-  which a random motion crosses a threshold. (A threshold that a deterministic motion crosses
-  is a fixed duration, any real d.) In a continuous model such a law is part of the pre-event
-  kernel (Section 2.13); how the finite family is extended for it is open.
+  clocks and a fixed time. **[checked]** by the mathematics review for the fixed time 1; other fixed
+  times were not checked. It would be needed for a product of models without common steps.
+  **Superseded (rulings 47 and 48, 11 December 2026):** the product that the user's model calls for
+  is the *independent parallel evolution*, two models side by side on one time axis with a race
+  between their events (ruling 47). Under ruling 48 the framework uses a fully general type of
+  duration law (the user: "the framework must use a fully general type of duration law"): the type
+  of laws is a parameter of the event game form, read through the weight (Section 2.7), and this
+  finite family is one instance of it, so its closure under races is a result about the instance,
+  not a requirement of the framework. The world time is part of the state (the models are acyclic),
+  so the age of a pending wait is read from the state. Plan task 2.19 has the task and the results
+  about this family.
+- *Also not in the family*: a random duration with another law, for example the first time at which
+  a random motion crosses a threshold. (A threshold that a deterministic motion crosses is a fixed
+  duration, any real d.) In a continuous model such a law is part of the pre-event kernel (Section
+  2.13); under ruling 48 it is a law of the general type (for example in the instance of probability
+  measures on [0, ∞)), and the finite family need not be extended for it.
 
 ### 2.4 The mean duration
 

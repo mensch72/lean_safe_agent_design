@@ -839,6 +839,14 @@ Added after the review:
     - To examine (a proposal, not a ruling): the synchronous product as a coarsening of the
       parallel evolution sampled at ticks k·Δ; and which weakenings of (I7) and (P8) with a
       realistic composition pin down functional forms.
+48. **A fully general type of duration law; the world time in the state** (11 December 2026).
+    The user: "the framework must use a fully general type of duration law. the current world
+    time can easily be assumed part of the state since models are acyclic anyway."
+    - Recorded: the laws of waiting times are not restricted to a family; the finite family of
+      pieces is one instance (exact arithmetic), not the definition. Closure of a family under
+      races is no longer a requirement of the framework.
+    - Recorded: the current world time may be part of the state; then the age of a pending wait
+      is read from the state, and the product needs no separate record of ages.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
