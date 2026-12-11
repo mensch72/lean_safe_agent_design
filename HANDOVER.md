@@ -36,7 +36,14 @@ of duration law, a parameter of the event game form read through the weight, wit
 of `SafeAgents/Core/Wait.lean` as one instance; (b) puts the world time in the state, so ages of
 pending waits are read from it), `notes/model-design.md` Section 2.3, and
 `notes/what-belongs-where.md` (entry 48). This changes the core, so it is done **before** Checkpoint
-2 (task 2.19 (a) and the states of (b)); the design is the next own task.
+2. **Done (about 23:30 UTC):** the change is specified in `notes/model-design.md`, Section 2.14 (the
+   law type `D` a parameter of `EventGameForm` with `WaitLaw K` as default; classes `NoWait` and
+   `WaitWF`; named predicate `TimeInState`; the instance `ProbabilityMeasure ℝ≥0` with
+   `laplaceWeight` in `Bridges/Mathlib.lean`), compiled in a scratch worktree with `scripts/gate.sh`
+   passing and no file of `Trial/`, `Examples/` or `Audit/` changed. The patch is private
+   `drafts/core-ruling48/ruling48-core.patch` (`git apply` it on the public branch, then the gate).
+   Next: an independent check of Section 2.14 and the patch; then it is applied as the core batch of
+   Checkpoint 2.
 
 **Lean (this container):** Lean 4.36.0 via elan; `lake exe cache get` done; `lake build` passes
 (about 37 s); `lake build Trial` passes with 10 known `sorry` (GameTheoryBridge.lean:409;

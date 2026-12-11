@@ -353,8 +353,8 @@ scalars, are there too and map the durations with the other numbers).
   of laws is a parameter of the event game form, read through the weight (Section 2.7), and this
   finite family is one instance of it, so its closure under races is a result about the instance,
   not a requirement of the framework. The world time is part of the state (the models are acyclic),
-  so the age of a pending wait is read from the state. Plan task 2.19 has the task and the results
-  about this family.
+  so the age of a pending wait is read from the state. Section 2.14 specifies the change of the
+  core; plan task 2.19 has the task and the results about this family.
 - *Also not in the family*: a random duration with another law, for example the first time at which
   a random motion crosses a threshold. (A threshold that a deterministic motion crosses is a fixed
   duration, any real d.) In a continuous model such a law is part of the pre-event kernel (Section
@@ -1009,6 +1009,117 @@ targets are acceptable. Nothing in this section is compiled or proved.
 - Stage 7: task 7.1 asks standard Borel spaces and the named properties; task 7.3 builds the
   class above and proves the statement above; task 7.6 adds the construction of diffusions,
   which are admitted as assumed kernels from task 7.1 on.
+
+### 2.14 A general type of duration law; the world time in the state (ruling 48)
+
+The user, 11 December 2026: "the framework must use a fully general type of duration law. the
+current world time can easily be assumed part of the state since models are acyclic anyway." This
+section specifies the change of the core that follows. It is compiled: the change builds against the
+library, `Trial` and `Audit` unchanged, and the gate passes (a worktree of public `934f0f9`; the
+patch is private `drafts/core-ruling48/ruling48-core.patch`). It has not been checked independently,
+and it enters the library in the core batch of Checkpoint 2 (plan task 2.19 (a)).
+
+**The type of laws is a parameter.** The event game form takes the type `D` of the laws of waiting
+times as a parameter, with the finite family of Section 2.3 as the default:
+
+```lean
+structure EventGameForm (S : GameSig) (X : Type) (K : Type) (D : Type := WaitLaw K) where
+  ...
+  hold : Move S X → D
+  ...
+
+def weight (δ : D → K) : Move S X → K := fun m => δ (G.hold m)
+```
+
+So `EventGameForm S X K` still means the form with the finite family, and every file that writes it
+is unchanged. A metric reads a law only through a weight function `D → K`, as before (Section 2.6);
+the machinery reads only the weights of moves, `w : Move S X → K`, and is generic in `D`
+(`Core/Fin.lean` and `Metrics/Goals.lean` up to the change of scalars).
+
+**What the core asks of `D`.** Two classes, each asked only by the statements that use it:
+
+```lean
+class NoWait (D : Type) where
+  noWait : D
+
+class WaitWF (D : Type) where
+  WF : D → Prop
+```
+
+- `WF.hold_wf` reads `WaitWF.WF (G.hold m)`; the checker `wfB` and the instance `Decidable G.WF` ask
+  `[DecidablePred (WaitWF.WF : D → Prop)]`; the twelve statements that assume `G.WF` ask `[WaitWF
+  D]`, and so does `PrefixWeightAgrees`.
+- `InstantSubmoves` reads `G.hold m = NoWait.noWait`. It asks `[NoWait D]` only, so that it needs no
+  order on `K` (`toGame_instantSubmoves` of `Trial/Power/Sync.lean` holds over a semiring).
+- The finite family is an instance of both: `noWait` is `WaitLaw.none` (over `[One K]`), `WF` is
+  `WaitLaw.WF` (over `[Semiring K] [PartialOrder K]`), and well-formedness is decidable over a
+  linear order through `WaitLaw.wfB_iff` (`WaitLaw.decWaitWF`). The equations `WaitLaw.noWait_eq`
+  and `WaitLaw.waitWF_iff` hold by definition.
+
+**The world time in the state (ruling 48 (b)).** A named predicate, outside well-formedness:
+
+```lean
+def TimeInState [Sub K] (fixed : K → D) (t : X → K) : Prop :=
+  ∀ m, G.IsMove m → G.hold m = fixed (t m.dst - t m.src)
+```
+
+`t x` is the time at the state `x`, and the law of every move is the fixed duration from its source
+to its landing state (`fixed` is `WaitLaw.fixed` for the finite family). The models are acyclic (the
+rank law), so a time can be added to any state; the age of a pending wait is then the current time
+minus the time at which the wait began, read from the state. A law that is not a finite mixture of
+fixed durations gives, with the time in the state, infinitely many successor states; such a model
+belongs to the measurable layer, whose pre-event kernel κ(x; dτ, de, dy) already carries a fully
+general law of the wait (Section 2.13). In the finite layer the time takes finitely many values
+exactly when every law is a finite mixture of fixed durations.
+
+**Instances.**
+
+- *The finite family* (Section 2.3), for exact arithmetic over an ordered field; the change of
+  scalars (`mapK`, `wf_mapK_iff` and the transfer lemmas) is defined for it.
+- *Probability measures on [0, ∞) over the real numbers* (`SafeAgents/Bridges/Mathlib.lean`):
+  `NoWait (ProbabilityMeasure ℝ≥0)` is the point mass at 0, every measure is well-formed, and the
+  standard weight of a metric with the rate ω is the Laplace transform, `laplaceWeight ω μ = ∫ e^(−ω
+  t) dμ(t)`, with `laplaceWeight_fixedWait` (a fixed duration d has the weight e^(−ω d)),
+  `laplaceWeight_noWait` (weight 1), `laplaceWeight_nonneg`, and `laplaceWeight_le_one` (for ω ≥ 0).
+  **[proved in the patch]**
+- That the standard weight `WaitLaw.discount ω (expFactor ω)` of a law of the finite family over the
+  real numbers is the Laplace transform of its measure needs the measure of a law of the family (a
+  clock is an exponential law, a cut clock its conditional law on [0, d)); that is part of the
+  relation of the finite layer to the measurable one (plan task 7.2). Not stated yet.
+
+**The product of plan task 2.19 (b) (proposal; nothing proved).** For two forms with the time in the
+state, in which the time of the pre-event state is the time of the event: from the product state,
+both components draw their next pre-event state; the component whose event comes first moves, and
+the other's draw stays pending in the product state, which the information maps of the movers do not
+read. The components are independent, so drawing the other's next event in advance does not change
+the joint law of the two streams of events. Over the finite layer the product is a finite form,
+since a pending draw is one of finitely many. Ties need an order of the components or one joint
+sub-move (task 2.19 (b)). Between its events a component is at the state at its last event: a mover
+of the other component who observes it then sees that state, not one between the two events, which
+the finite layer does not represent. For forms whose every law is one clock whose rate depends on
+the source state only, the product needs no time: the race of two clocks is a clock, and the winner
+is component i with the probability Λ^i/(Λ¹ + Λ²).
+
+**Results that stay with the finite family** (plan task 2.19 (a), by hand, checked independently):
+its closure under races, and what a closed family over a field without an exponential needs. They
+are results about one instance, not requirements of the framework.
+
+**What changes in the files** (the patch):
+
+| Declaration | Change |
+|---|---|
+| `EventGameForm S X K` | `EventGameForm S X K D`, `D := WaitLaw K` by default; `hold : Move S X → D` |
+| `weight` | `δ : D → K` |
+| `WF.hold_wf`, `wfB`, `wfB_iff`, `Decidable G.WF` | through `WaitWF`; the checker asks decidability of `WaitWF.WF` |
+| statements with `hG : G.WF` (12), `PrefixWeightAgrees` | ask `[WaitWF D]` |
+| `InstantSubmoves` | `NoWait.noWait` in place of `WaitLaw.none`; asks `[NoWait D]` in place of `[One K]` |
+| `TimeInState` | new named predicate |
+| `NoWait`, `WaitWF`, the two instances of the finite family, `WaitLaw.noWait_eq`, `WaitLaw.waitWF_iff`, `WaitLaw.decWaitWF` | new, in `Core/Wait.lean` |
+| `Core/Fin.lean` up to the change of scalars, `Metrics/Goals.lean` up to `gac_mapK` | generic in `D` (variables and binders) |
+| `mapK`, `wf_mapK_iff`, the `_mapK` lemmas | unchanged, for the finite family |
+| `EventGameForm.stepAtPMF` | generic in `D`, with `[WaitWF D]` |
+| `Bridges/Mathlib.lean` | the instances for `ProbabilityMeasure ℝ≥0`, `ProbabilityMeasure.fixedWait`, `laplaceWeight` and its four lemmas |
+| `Trial/`, `Examples/`, `Audit/` | unchanged |
 
 ## 3. Joint policies (rulings 4, 12, 17, 18)
 
