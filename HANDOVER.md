@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 11 December 2026, about 08:25 UTC. Stage 2 (plan Version 3, approved by the user); task
+Last update: 11 December 2026, about 09:05 UTC. Stage 2 (plan Version 3, approved by the user); task
 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is complete;
 rulings 39 to 46 are recorded. **Waiting for the user (nothing asked):** the review of the private
 draft of part (e) of task 2.1 (it gates Checkpoint 2, hence all Lean work of Stage 3); nothing else:
@@ -30,13 +30,16 @@ their own, worked out in the report on weaker forms (its Section 7 now says so).
 takeover:** ruling 44 (weaker forms of the failed axioms: private report, checked independently,
 sent; plan task 3.11; `notes/normative-parameters.md`, Section 3a); the note on normative
 parameters; catalogue part AG; its independent check, with all 19 corrections applied (private
-`ca24d01`; public registers `6d68bcc`); catalogue part FC (scripts rerun, phrasing fixed, private
-`b970ceb`; its reference spot-check and its free parameters in `notes/normative-parameters.md`
-are still to do); the user's question of 11 December on the datum at a cut in the other orders
-(private part AG, Section 4.8, Proposition E′, `c3e39b0`; spec Sections 6.6 and 6.7, `5f2da32`).
+`ca24d01`; public registers `6d68bcc`); catalogue parts FC and IT (scripts rerun, key proofs checked
+by hand, phrasing and references fixed: private `b970ceb`, `a0e2698`, `b4400bb`; their free
+parameters in `notes/normative-parameters.md`, public `3b3d7a5`; all three parts sent to the
+user); the user's question of 11 December on the datum at a cut in the other orders (private
+part AG, Section 4.8, Proposition E′, `c3e39b0`; spec Sections 6.6 and 6.7, `5f2da32`).
 **Running (the user asked at about 20:35 UTC on 10 December to go on autonomously until blocked,
-pushing frequently):** catalogue part IT, one background agent; see "After the takeover" at the
-end of this file for how to resume it. An hourly scheduled check-in (minute 29) resumes stopped
+pushing frequently):** the independent checks of parts FC and IT, one background agent each
+(briefs: private `drafts/briefs-2026-12-11/brief-check-fc.md` and `brief-check-it.md`; output
+folders `check-fc/` and `check-it/`; the FC check also covers Proposition E′); see "After the
+takeover" at the end of this file for how to resume them. An hourly scheduled check-in (minute 29) resumes stopped
 work; delete it when only the user's input remains. (Times in this file before 20:50 UTC on 10
 December were corrected from the commit times.)
 
@@ -859,3 +862,12 @@ choices that compiling forced, for the user.
   `trig_01JV2N5RXe5dEhruy59FE5FU`) to resume agents that stopped early and to go on; it deletes
   itself when only the user's input remains. A session that takes over should delete it
   (`delete_trigger`) or create its own.
+- **Parts FC and IT finished; their independent checks started** (11 December 2026, about 09:00
+  UTC). Part IT's agent reported at about 08:35 UTC (41 entries, the lead: the paper's metric with
+  singleton end-state goals, ζ = γ_h = 1 and rational aim is Sibson's capacity of order ∞). The
+  main session reran all scripts of FC and IT, checked the key proofs by hand, fixed phrasings and
+  references, and added the parameters to the public register (row N22, the order α, exactly a
+  CARA certainty equivalent; row C11). Two check agents run now, as was done for part AG. If they
+  stop: resume each by a message, or start a new agent with its brief, told to continue from
+  `check-fc/CHECK-fc.md` or `check-it/CHECK-it.md`. When they report: apply their corrections to
+  the parts, mark the public statements "checked independently", send the reports to the user.
