@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 11 December 2026, about 09:05 UTC. Stage 2 (plan Version 3, approved by the user); task
+Last update: 11 December 2026, about 12:50 UTC. Stage 2 (plan Version 3, approved by the user); task
 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is complete;
 rulings 39 to 46 are recorded. **Waiting for the user (nothing asked):** the review of the private
 draft of part (e) of task 2.1 (it gates Checkpoint 2, hence all Lean work of Stage 3); nothing else:
@@ -34,11 +34,19 @@ parameters; catalogue part AG; its independent check, with all 19 corrections ap
 by hand, phrasing and references fixed: private `b970ceb`, `a0e2698`, `b4400bb`; their free
 parameters in `notes/normative-parameters.md`, public `3b3d7a5`; all three parts sent to the
 user); the user's question of 11 December on the datum at a cut in the other orders (private
-part AG, Section 4.8, Proposition E′, `c3e39b0`; spec Sections 6.6 and 6.7, `5f2da32`).
+part AG, Section 4.8, Proposition E′, `c3e39b0`; spec Sections 6.6 and 6.7, `5f2da32`);
+**ruling 47** (11 December: no sequential composition in the composition axioms; serial product
+rejected; the independent parallel evolution; the synchronous product as its sampling at ticks,
+examined): recorded and applied (public `785fd9c`, `73d1ed2`, `129c92d`; private `2b8df39`,
+`1de13fc`, `456aae9`). New in the private review of weaker forms: Section 2.10 with
+`u6_parallel.py` (not checked independently); new plan task 2.19 (the parallel evolution, with
+the repair of the family of waiting-time laws).
 **Running (the user asked at about 20:35 UTC on 10 December to go on autonomously until blocked,
 pushing frequently):** the independent checks of parts FC and IT, one background agent each
 (briefs: private `drafts/briefs-2026-12-11/brief-check-fc.md` and `brief-check-it.md`; output
-folders `check-fc/` and `check-it/`; the FC check also covers Proposition E′); see "After the
+folders `check-fc/` and `check-it/`; the FC check also covers Proposition E′). Both stopped at the
+usage limit at about 09:15 UTC on 11 December, barely started, and were resumed at about 12:50
+UTC, told of ruling 47 (agent ids: FC `a8e82feda09c6178f`, IT `a3015e83d789f77b4`); see "After the
 takeover" at the end of this file for how to resume them. An hourly scheduled check-in (minute
 29) resumes stopped work; delete it when only the user's input remains. (Times in this file
 before 20:50 UTC on 10 December were corrected from the commit times.)
@@ -160,7 +168,8 @@ The paths are listed in `.gitignore`; never commit them here.
     proposition assumes GAC(g¹ × g²) = GAC(g¹) GAC(g²), which fails for three reasons (question E2
     in `notes/questions.md`). The user's working view: keep (C3) over (I7) (reason: with
     γ_h^ζ > γ_r the robot would commit to everything at time zero); look for a weakened (I7)
-    (undiscounted, or over sequential composition).
+    (undiscounted, or over sequential composition; the sequential composition was ruled out on
+    11 December 2026, ruling 47).
 - Plan Version 3 (3 December 2026; plan Section 1.6), written after a day on which code was begun
   before its design was settled:
   - **Axioms first, formulas later** (decision 16). Stage 3 has Phase A (tasks 3.8, 3.4, 3.5: what
@@ -855,7 +864,9 @@ choices that compiling forced, for the user.
   the number of goals, 0 ≤ Δ_I ≤ ζ min(H₁, H₂) ld(1/γ_h) (report LT1 (v)). Entered publicly in
   plan task 3.11 ((a) and the status paragraph), `notes/power-axiomatics.md` ("Examined") and row
   N17 of `notes/normative-parameters.md` (public `3b76371`). The old session is idle and does
-  nothing more; nothing else of it is to be taken over.
+  nothing more; nothing else of it is to be taken over. **Ruling 47 (11 December 2026) rejected
+  the serial product:** report Section 2.9 and (I7-N) are removed, and the public entries are
+  withdrawn; LT1 (v) stays (re-derived).
 - **Hourly check-in** (11 December 2026, 07:29 UTC): nothing woke the session or the agents when
   the usage limit reset at 01:30 UTC; work resumed only with the user's message at 07:22 UTC
   (ten hours lost). A scheduled task now wakes this session every hour at minute 29 (id
