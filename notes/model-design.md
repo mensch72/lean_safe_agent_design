@@ -1944,7 +1944,8 @@ not choosing, since goals can be attained after death (ruling 46).
   result. Goals do not end at death, and a dead human has no decisions, or one action,
   "remaining dead"; so (1) gives the capability of a human who is not alive, and the entries of
   *no gain from a death* for (A) and (C) follow. Derived once in the private catalogue of
-  candidate axioms (part AG, Section 4.4; not checked independently): in the *strong form* of
+  candidate axioms (part AG, Section 4.4; checked independently on 11 December 2026, the
+  statements here stand): in the *strong form* of
   that axiom, where the kernels may change because the dead human no longer acts while the other
   humans' terms keep their law, (A), (B) and (C) all fail (a death raises L where the living
   human was believed to choose noisily, or to walk into a worse state).

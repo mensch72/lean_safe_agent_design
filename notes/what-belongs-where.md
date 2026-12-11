@@ -811,7 +811,8 @@ Added after the review:
       axiom, which axioms force which forms, and which are incompatible (P1). The question of
       ruling 42 is withdrawn; the table is a result. The candidates (A), (B), (C) and the other
       terms for a human who is not alive in the sum (FIX, AVG, OUT) all stay candidates.
-    - Derived once (catalogue part AG, Section 4.4; not checked independently): the bystander
+    - Derived in catalogue part AG, Section 4.4 (checked independently on 11 December 2026; the
+      statements stand): the bystander
       form of "no gain from a death" holds with equality under (A) and (C) and fails under (B)
       for ηρ > 0; the strong form fails under all three.
     - Added by the user the same day: "personally if course i do have an opinion about which

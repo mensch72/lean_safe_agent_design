@@ -51,12 +51,13 @@ as such.
 | # | Symbol | Where | What it expresses | Range; values in use | Left free by (status) | Similar elsewhere |
 |---|---|---|---|---|---|---|
 | N10 | η₁ | Y_h, a human's own discounted powerlessness in the orders through lives (specification Section 6.7) | One human's aversion to inequality of their own power over time. | Open | None (ruling 36 types the orders; no form is derived). | As N5 for one person: a person's intertemporal substitution (Epstein and Zin 1989). |
-| N11 | ρ₁ | ILP_h = −log₂ E Y_h^(ρ₁), order (t u h) | One human's aversion to uncertainty across trajectories, judged for each person before aggregating (ex ante). | Open; truncation with one value per human needs ρ₁ = 1 (derived once, private catalogue of candidate axioms, part AG) | None. | Each person's expected utility first, as in Harsanyi (1955); the critique of Diamond (1967). |
-| N12 | ξ₂ | L′ across the humans' lifetime quantities, order (t u h); in (t h u) on each human's lifetime sum | Aversion to inequality of lifetime powerlessness across persons: ξ₂ > 1 separates a trade within one life from a trade between cohorts (checked by computation, specification Section 6.7). | Open | None. | Equality or priority between complete lives (McKerlie 1989; Kappel 1997; Adler 2012). |
+| N11 | ρ₁ | ILP_h = −log₂ E Y_h^(ρ₁), order (t u h) | One human's aversion to uncertainty across trajectories, judged for each person before aggregating (ex ante). | Open; truncation with one value per human needs ρ₁ = 1; with chance, the direction of a trade between equal lives (AG-24) needs ρ₁ ≥ 1 besides ρ₁ξ₂ > 1 (private catalogue of candidate axioms, part AG; checked independently) | None. | Each person's expected utility first, as in Harsanyi (1955); the critique of Diamond (1967). |
+| N12 | ξ₂ | L′ across the humans' lifetime quantities, order (t u h); in (t h u) on each human's lifetime sum | Aversion to inequality of lifetime powerlessness across persons: ξ₂ > 1 separates a trade within one life from a trade between cohorts (checked by computation, specification Section 6.7). | Open; the direction of the trade fixes only a sign, ρ₁ξ₂ > 1 in (t u h) and ξ₂ > 1 in (t h u), and truncation with one value per human (ρ₁ = 1) leaves ξ₂ free (part AG, checked independently) | None. | Equality or priority between complete lives (McKerlie 1989; Kappel 1997; Adler 2012). |
 | N13 | ρ₂ | L″ = −log₂ E (Σ_h Y_h^(ξ₂))^(ρ₂), order (t h u) | Aversion to uncertainty after aggregating across persons (ex post). | Open | None. | Ex ante against ex post (Hammond 1981; Fleurbaey 2010). |
 | N14 | the rate in Y_h | Y_h (Section 6.7) | Whose discounting counts in a human's own trajectory quantity: the robot's γ_r or the human's γ_h. | Open: a choice of the candidate | None. | Aggregating people with different discount rates (Jackson and Yariv 2015). |
 | N15 | rate rule | Every metric (ruling 27; ruling 20 (ii)) | Discount rates may depend on the human and the state; one rate rule for all models of one modeller. | Per candidate | None. | As N14. |
-| N16 | I° | The term of a human who is not alive in the sum (3), rule FIX(I°) (private catalogue part AG, Section 4.2) | The power at which someone not alive is counted. | Open; "no gain from a death" (bystander form) holds under (A) and (C) with FIX(I°) exactly when I° ≤ 0 (derived once) | None. | Exactly a critical level: (A) with FIX(I°) adds the living from the level I° (critical-level utilitarianism, Blackorby, Bossert and Donaldson 1995, 2005). |
+| N16 | I° | The term of a human who is not alive in the sum (3), rule FIX(I°) (private catalogue part AG, Section 4.2) | The power at which someone not alive is counted. | Open; "no gain from a death" (bystander form) holds under (A) and (C) with FIX(I°) exactly when I° ≤ 0; "no sadistic conclusion" with a neutral level I⁰ (N21) holds under (A) with FIX(I°) exactly when I° = I⁰ (part AG, checked independently) | None. | Exactly a critical level: (A) with FIX(I°) adds the living from the level I° (critical-level utilitarianism, Blackorby, Bossert and Donaldson 1995, 2005). |
+| N21 | I⁰ | The axiom "no sadistic conclusion" (Arrhenius 2000), stated with a neutral level (private catalogue part AG, AG-13, as restated after its independent check) | The power of a life that counts as neither good nor bad: additions below it may not be better than additions above it. | Open | The axiom itself: it is a parameter of the axiom, not of a metric; (A) with FIX(I°) satisfies it exactly when I° = I⁰ (checked independently). | The neutral level of population ethics (Broome 2004), which differs from a critical level (Blackorby, Bossert and Donaldson 2005); for Arrhenius the two are independent. |
 
 ## 3a. Parameters and functions left free by weaker forms of the paper's axioms (ruling 44)
 
@@ -112,6 +113,9 @@ Scales and additive constants that these forms leave free are conventions (K1, K
   independent check.
 - 11 December 2026: row N17 notes that (I7) for the serial product fixes φ and κ (notes of the
   replaced session, private; re-derived by the main session). No new free parameter.
+- 11 December 2026: after the independent check of the private catalogue part AG, the cells of
+  N11, N12 and N16 are marked as checked and say what the trade axioms fix (a sign only); row
+  N21 (the neutral level I⁰ of the restated "no sadistic conclusion") is new.
 
 ## References
 
@@ -122,12 +126,15 @@ Scales and additive constants that these forms leave free are conventions (K1, K
 - Allais, M. (1953) 'Le comportement de l'homme rationnel devant le risque: critique des postulats
   et axiomes de l'école américaine', *Econometrica*, 21(4), pp. 503–546.
 - Arrow, K.J. (1965) *Aspects of the Theory of Risk-Bearing*. Helsinki: Yrjö Jahnssonin Säätiö.
+- Arrhenius, G. (2000) 'An impossibility theorem for welfarist axiologies', *Economics and
+  Philosophy*, 16(2), pp. 247–266.
 - Atkinson, A.B. (1970) 'On the measurement of inequality', *Journal of Economic Theory*, 2(3),
   pp. 244–263.
 - Blackorby, C., Bossert, W. and Donaldson, D. (1995) 'Intertemporal population ethics:
   critical-level utilitarian principles', *Econometrica*, 63(6), pp. 1303–1320.
 - Blackorby, C., Bossert, W. and Donaldson, D. (2005) *Population Issues in Social Choice Theory,
   Welfare Economics, and Ethics*. Econometric Society Monographs 39. Cambridge University Press.
+- Broome, J. (2004) *Weighing Lives*. Oxford: Oxford University Press.
 - Diamond, P.A. (1967) 'Cardinal welfare, individualistic ethics, and interpersonal comparison of
   utility: comment', *Journal of Political Economy*, 75(5), pp. 765–766.
 - Dima, S., Fischer, S., Heitzig, J. and Oliver, J. (2025) 'Non-maximizing policies that fulfill
