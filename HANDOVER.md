@@ -39,8 +39,9 @@ part AG, Section 4.8, Proposition E′, `c3e39b0`; spec Sections 6.6 and 6.7, `5
 pushing frequently):** the independent checks of parts FC and IT, one background agent each
 (briefs: private `drafts/briefs-2026-12-11/brief-check-fc.md` and `brief-check-it.md`; output
 folders `check-fc/` and `check-it/`; the FC check also covers Proposition E′); see "After the
-takeover" at the end of this file for how to resume them. An hourly scheduled check-in (minute 29) resumes stopped
-work; delete it when only the user's input remains. (Times in this file before 20:50 UTC on 10
+takeover" at the end of this file for how to resume them. An hourly scheduled check-in (minute
+29) resumes stopped work; delete it when only the user's input remains. (Times in this file
+before 20:50 UTC on 10
 December were corrected from the commit times.)
 
 ## 1. What this project is
