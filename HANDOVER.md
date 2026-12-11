@@ -37,7 +37,8 @@ are still to do); the user's question of 11 December on the datum at a cut in th
 **Running (the user asked at about 20:35 UTC on 10 December to go on autonomously until blocked,
 pushing frequently):** catalogue part IT, one background agent; see "After the takeover" at the
 end of this file for how to resume it. An hourly scheduled check-in (minute 29) resumes stopped
-work; delete it when only the user's input remains. (Times in this file before 20:50 UTC were corrected from the commit times.)
+work; delete it when only the user's input remains. (Times in this file before 20:50 UTC on 10
+December were corrected from the commit times.)
 
 ## 1. What this project is
 
