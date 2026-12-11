@@ -41,8 +41,7 @@ pushing frequently):** the independent checks of parts FC and IT, one background
 folders `check-fc/` and `check-it/`; the FC check also covers Proposition E′); see "After the
 takeover" at the end of this file for how to resume them. An hourly scheduled check-in (minute
 29) resumes stopped work; delete it when only the user's input remains. (Times in this file
-before 20:50 UTC on 10
-December were corrected from the commit times.)
+before 20:50 UTC on 10 December were corrected from the commit times.)
 
 ## 1. What this project is
 
