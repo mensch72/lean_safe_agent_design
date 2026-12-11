@@ -182,34 +182,36 @@ question, 3 December 2026; notes, not checked.)
 - *To become an impossibility theorem* (the user, 3 December 2026): no GAC/IP pair satisfies
   (C1)–(C6) with the strict part of (C3), within-step multiplicativity and (I1)–(I7) on one-shot
   synchronous products (exact hypotheses to be fixed when it is stated).
-- *The user's working view* (a view that guides the search, not a choice of axioms; ruling 46):
-  (C3) is more important than (I7). Reason given: when γ_h^ζ > γ_r, the robot has an incentive
-  to commit to everything at time zero and to cease to be flexible (an argument to be made
-  precise; it relates to the commitment results of the paper and the dynamic-consistency note).
-  Keeping (C3) need not lose all of (I7): a weakened (I7) under option (b) or (c) above may still
-  fix F = λ ld at the IP level.
-  *Examined* (10 December 2026, rulings 44 and 46; private report on weaker forms, checked
-  independently): (I7) with a component in which nothing moves fixes F = λ ld(·/f(1)) for every
-  f and leaves f free (`normative-parameters.md`, N17); the undiscounted form of option (b), with
-  persistent goals, gives (2) at γ_h = 1, where the strict part of (C3) fails; one length
-  corrected by the delay gives (2) up to the constants of row N18, on models whose goals are sets
-  of terminal states. Each is an axiom of its own; when the full (I7) holds in the limit γ_h → 1
-  is plan task 3.11. Option (c), the sequential composition, is ruled out (ruling 47, 11 December
-  2026): attaching a model at the terminal states of another replaces the boundary data of a
-  truncated model by a finer description of the same future, which is the subject of the
-  truncation and refinement axioms; the form that the private review had derived from it, and a
-  form for the *serial product* of notes of the replaced session (the human chooses which
-  component moves, the other waits), are removed. So in the paper's discrete models no
-  composition form fixes f on (G1) models with γ_h < 1; f is fixed there only by the delay forms
-  of (I6). *Examined after ruling 47* (11 December 2026; private review of weaker forms, Section
-  2.10; by hand, checked by computation, not independently), on the *independent parallel
-  evolution* of the user's world model (two models side by side on one time axis, a race between
-  their events): (I7) fails there for every rate above 0; with a component decided at once (one
-  event of duration 0, then static: a static component with a random state) capabilities
-  multiply exactly, and with the first claim of Proposition 2 this form forces (2) on (G1)
-  models, λ and ζ left, without a delay axiom; way out (e) below does the same on the parallel
-  evolution. The synchronous product is that evolution sampled at common ticks, under product
-  policies; the sampling keeps (I7) failing and loses the component decided at once.
+- *The user's working view* (a view that guides the search, not a choice of axioms; ruling 46): (C3)
+  is more important than (I7). Reason given: when γ_h^ζ > γ_r, the robot has an incentive to commit
+  to everything at time zero and to cease to be flexible (an argument to be made precise; it relates
+  to the commitment results of the paper and the dynamic-consistency note). Keeping (C3) need not
+  lose all of (I7): a weakened (I7) under option (b) or (c) above may still fix F = λ ld at the IP
+  level. *Examined* (10 December 2026, rulings 44 and 46; private report on weaker forms, checked
+  independently): (I7) with a component in which nothing moves fixes F = λ ld(·/f(1)) for every f
+  and leaves f free (`normative-parameters.md`, N17); the undiscounted form of option (b), with
+  persistent goals, gives (2) at γ_h = 1, where the strict part of (C3) fails; one length corrected
+  by the delay gives (2) up to the constants of row N18, on models whose goals are sets of terminal
+  states. Each is an axiom of its own; when the full (I7) holds in the limit γ_h → 1 is plan task
+  3.11. Option (c), the sequential composition, is ruled out (ruling 47, 11 December 2026):
+  attaching a model at the terminal states of another replaces the boundary data of a truncated
+  model by a finer description of the same future, which is the subject of the truncation and
+  refinement axioms; the form that the private review had derived from it, and a form for the
+  *serial product* of notes of the replaced session (the human chooses which component moves, the
+  other waits), are removed. So in the paper's discrete models none of the composition forms
+  examined (static component, replication, one length, ordinal, undiscounted) fixes f on a domain of
+  (G1) models with γ_h < 1; with them, f is fixed there only by the delay forms of (I6); whether
+  another weakening of (I7) on the discrete models fixes f is not examined. *Examined after ruling
+  47* (11 December 2026; private review of weaker forms, Section 2.10; by hand, checked by
+  computation, and checked independently the same day, with its corrections applied), on the
+  *independent parallel evolution* of the user's world model (two models side by side on one time
+  axis, a race between their events): (I7) fails there for every rate above 0; with a component
+  decided at once (one event of duration 0, then static: a static component with a random state)
+  capabilities multiply exactly, and with the first claim of Proposition 2 this form forces (2) on
+  (G1) models, λ and ζ left, without a delay axiom; way out (e) below does the same on the parallel
+  evolution if that claim applies also to the product with its conjunctions. The synchronous product
+  is that evolution sampled at common ticks, under product policies; the sampling keeps (I7) failing
+  and loses the component decided at once.
 - *Way out (d): γ_h may depend on the game* (the user's idea, 3 December 2026; first look, not
   checked). Weaken the axioms so that γ_h = γ_h(Γ), with γ_h(Γ¹ × Γ²) = γ_h(Γ¹) γ_h(Γ²).
   - Where the weakening sits: (C4) and (C5) give, for a fixed game, a recursion function Φ with
@@ -245,21 +247,24 @@ question, 3 December 2026; notes, not checked.)
   artefact of discretisation. With per-unit-time discounting γ = e^(−κ δt) and absorbing goals,
   the conjunction "both in their goals" is discounted at e^(−κ max(T₁, T₂)) and the product at
   e^(−κ (T₁ + T₂)) in continuous time too.
-- *Way out (e): discounting as the hazard that a goal becomes irrelevant* (follows from the
-  previous point and from the reason that (C3) gives, "goals can become irrelevant over time"; hand
+- *Way out (e): discounting as the hazard that a goal becomes irrelevant* (follows from the previous
+  point and from the reason that (C3) gives, "goals can become irrelevant over time"; hand
   derivation, not checked). Let goal gᵢ stay relevant for a time Rᵢ, independent of everything,
   geometric with P(Rᵢ > t) = γᵢ^t (exponential, rate κᵢ, in continuous time). Then
   GACᵢ = P(Tᵢ < Rᵢ) = E γᵢ^Tᵢ, the paper's discounted reach probability. Read the conjunction of
   (I7) as "g¹ is attained while it is relevant, and g² is attained while it is relevant", not
-  necessarily at the same time. For independent components and product policies,
-  P(T₁ < R₁, T₂ < R₂) = E[γ₁^T₁ γ₂^T₂] = E γ₁^T₁ · E γ₂^T₂ = GAC¹ · GAC², exactly, in every
-  number of steps, with γᵢ < 1, so (C3) holds. Then Σ_{g¹,g²} (GAC¹ GAC²)^ζ factorises and (I7)
-  holds for IP = λ ld Σ GAC^ζ. This removes reasons 1 and 2 of question E2 (the discount and the
-  simultaneity); reason 3 (the human's policy for the conjunction is the product of the
-  component policies) becomes an explicit hypothesis or a policy axiom. What it costs:
+  necessarily at the same time. For independent components and product policies, P(T₁ < R₁,
+  T₂ < R₂) = E[γ₁^T₁ γ₂^T₂] = E γ₁^T₁ · E γ₂^T₂ = GAC¹ · GAC², exactly, in every number of steps,
+  with γᵢ < 1, so (C3) holds. Then Σ_{g¹,g²} (GAC¹ GAC²)^ζ factorises and (I7) holds for IP = λ ld Σ
+  GAC^ζ. This removes reasons 1 and 2 of question E2 (the discount and the simultaneity); reason 3
+  (the human's policy for the conjunction is the product of the component policies) becomes an
+  explicit hypothesis or a policy axiom. What it implies:
   - the conjunction is not a set of states of the product but an event on trajectories (a reach
-    goal of the product with two flags "gᵢ attained", or a goal on history prefixes, plan
-    decision 10), so (I7) leaves the class of reach goals, which fits the trajectory goals of G0;
+    goal of the product with a flag per part, pending, attained or expired, and an expiry clock of
+    rate ω per pending part, read without discounting; or a goal on time-stamped history prefixes,
+    attained at τ₁ + τ₂, plan decision 10; attainment flags alone give the capability E e^(−ω
+    max(τ₁, τ₂)) of the parallel evolution), so (I7) leaves the class of reach goals, which fits the
+    trajectory goals of G0;
   - its GAC does not satisfy the paper's recursion with one γ: the factor per step is γ₁γ₂ while
     both are pending and γᵢ once one is attained, so the recursion's Φ depends on the goal and
     its progress; that is the precise form of the user's way out (d), with γ attached to goals

@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 11 December 2026, about 17:40 UTC. Stage 2 (plan Version 3, approved by the user); task
+Last update: 11 December 2026, about 18:15 UTC. Stage 2 (plan Version 3, approved by the user); task
 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is complete;
 rulings 39 to 46 are recorded. **Waiting for the user (nothing asked):** the review of the private
 draft of part (e) of task 2.1 (it gates Checkpoint 2, hence all Lean work of Stage 3); nothing else:
@@ -48,18 +48,21 @@ root, the trajectory count's FC-7 wrong (it holds for every ζ in the chance-pre
 wrong with pure strategies, FC-24 wrong for γ_h < 1 and under (G1) (two one-step models add ζ
 ld(1/γ_h)), and gaps in L0, L4 (k = 2) and IT-25. All corrections are applied (private `fc0f05a`,
 `7af1fdf`, `030dd24`); the public register marks the cells of N1, N3, N22, C1, C2 and C11 as checked
-and states the corrections. Both reports and the corrected parts were sent to the user. **Running
-(started about 17:38 UTC, autonomous mode of 10 December):** an independent check of Section 2.10 of
-the private report on weaker forms (the parallel evolution, (I7-Z) with Z2, (I7-E), the six claims
-on sampling; also the paragraph of Section 0 on what remains at level I, T2's proof, LT1 (v), and
-the closure of the waiting-time laws of plan task 2.19 (a)); brief private
-`drafts/briefs-2026-12-11/brief-check-parallel.md`, output folder
-`reviews/2026-12-10-weaker-forms/check-parallel/` (agent id `a4c1bf4087805c6e1`; if it stops, resume
-it by a message or start a new agent with the brief, told to continue from `CHECK-parallel.md`).
-When it reports: apply its corrections to the report, mark the public statements of ruling 47's
-results checked, send the report to the user. An hourly scheduled check-in (minute 29) resumes
-stopped work; delete it when only the user's input remains. (Times in this file before 20:50 UTC on
-10 December were corrected from the commit times.)
+and states the corrections. Both reports and the corrected parts were sent to the user. **Done
+(about 18:05 UTC):** an independent check of Section 2.10 of the private report on weaker forms (the
+parallel evolution, (I7-Z) with Z2, (I7-E), the six claims on sampling; also the paragraph of
+Section 0 on what remains at level I, T2's proof, LT1 (v), and the closure of the waiting-time laws
+of plan task 2.19 (a)); brief private `drafts/briefs-2026-12-11/brief-check-parallel.md`, output
+folder `reviews/2026-12-10-weaker-forms/check-parallel/` (record `CHECK-parallel.md`, four scripts
+with their own evaluators). No result was reversed: Z2 had a gap (why τ_p is monotone), filled; "E1
+forces (2)" needs the first claim of Proposition 2 on the product's conjunctions too; the statement
+that no composition form fixes f on (G1) models with γ_h < 1 holds for the forms examined only and
+now says so (ruling 47, power-axiomatics, N17); plan task 2.19 (a) was wrong that the pieces of the
+waiting-time laws race within the family (a cut clock against a clock does not) and now says what a
+family over a field without exp needs. All 16 corrections applied (private `7ff90a5`; public: this
+commit); the report was sent to the user. The hourly scheduled check-in was deleted: only the user's
+input remains. (Times in this file before 20:50 UTC on 10 December were corrected from the commit
+times.)
 
 ## 1. What this project is
 
@@ -897,3 +900,6 @@ choices that compiling forced, for the user.
   the cells of the public register are marked as checked. An independent check of Section 2.10 of
   the report on weaker forms (ruling 47's results) runs now; its brief is
   `drafts/briefs-2026-12-11/brief-check-parallel.md`.
+- **Check of Section 2.10 applied** (11 December 2026, about 18:10 UTC): see the state at the top.
+  Nothing autonomous is left; the hourly check-in is deleted. Waiting for the user: the review of
+  the private draft of part (e).

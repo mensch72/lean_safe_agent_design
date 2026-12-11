@@ -1367,15 +1367,17 @@ attained at the later of the two times.
 another realistic way of composing models, pin down functional forms.
 
 What follows, from the private review of weaker forms (Section 2.10, added the same day; by hand,
-checked by computation in a script, not checked independently):
+checked by computation in a script, and checked independently the same day, with its corrections
+applied here and in the review):
 
-- On (a): in the paper's discrete models, after the removal, (I7) with a static component fixes
-  the outer transform for every inner function and leaves the inner function free; no
-  composition form fixes the inner function on models with coverage (G1) and γ_h < 1 (the
-  one-length form does so only on models whose goals are sets of terminal states, and the
-  undiscounted form only at γ_h = 1, where the strict part of (C3) fails); there it is fixed only
-  by the delay forms of (I6). Equation (2) can no longer be derived there without (I6) or a
-  domain of models without coverage.
+- On (a): in the paper's discrete models, after the removal, (I7) with a static component fixes the
+  outer transform for every inner function and leaves the inner function free; on a domain of models
+  with coverage (G1) and γ_h < 1, none of the composition forms examined (static component,
+  replication, one length, ordinal, undiscounted) fixes the inner function (the one-length form does
+  so only on models whose goals are sets of terminal states, and the undiscounted form only at
+  γ_h = 1, where the strict part of (C3) fails); there it is fixed only by the delay forms of (I6).
+  With these forms, equation (2) is not derived there without (I6) or a domain of models without
+  coverage; whether another weakening of (I7) on the discrete models fixes it is not examined.
 - On (d), the six claims: (1) holds for independent components with product policies (also for
   policies that change within the interval; with fixed durations the tick state must record what
   remains of a pending wait); the synchronous product of the sampled components is the sampled
@@ -1383,21 +1385,23 @@ checked by computation in a script, not checked independently):
   moves into the coarse kernel (numbers such as e^(−ΛΔ), and the race within the interval for
   policies that react to the other component). (3) holds; the set of all closed-loop interval
   policies is infinite, so the coarse model is not finite, and one action per period lowered a
-  capability from 0.786 to 0.428 in an example. (4) holds: for persistent goals
-  e^(−ω_h Δ)·C ≤ C′ ≤ C; other goals can be missed, at every Δ if they hold only at an instant.
-  (5) holds and is not automatic: the factor per tick must be e^(−ωΔ) and a sum over ticks needs
-  the weight Δ (else T and L shift by about log₂ Δ); a goal held on a short interval is seen or
-  missed depending on Δ, not monotonically. (6) holds: for persistent goals the pair's capability
-  is at least the product, with equality only where one goal holds at the present tick; the
-  sampling also loses the form with a component decided at once.
+  capability from 0.786 to 0.428 in an example. (4) holds: for persistent goals e^(−ω_h
+  Δ)·C ≤ C′ ≤ C; other goals can be missed, at every Δ if they hold only at an instant. (5): with
+  the factor e^(−ωΔ) per tick, C′ tends to C as Δ → 0 for persistent goals and grows when Δ is
+  divided by an integer; a sum over ticks with the weight Δ tends to the time integral, and with the
+  weight 1 it differs from that by exactly log₂ Δ (L by ρ log₂ Δ); a goal held on a short interval
+  is seen or missed depending on Δ, not monotonically. (6) holds: for persistent goals the pair's
+  capability is at least the product, with equality only where ω_h = 0 or one goal holds at the
+  present tick; the sampling also loses the form with a component decided at once.
 - On (e): (I7) fails on the parallel evolution itself for every rate above 0. With a component
-  *decided at once* (one event of duration 0, then static: a static component with a random
-  state; durations 0 exist by ruling 38), capabilities multiply exactly, equation (2) satisfies
-  this form of (I7), and with the first claim of Proposition 2 it forces equation (2) on models
-  with coverage (G1), λ and ζ left, without a delay axiom. Reading the pair as "each goal
-  attained while it is relevant" (way out (e) of `notes/power-axiomatics.md`) does the same on
-  the parallel evolution; its conjunction is not a set of states. At level P, for one human,
-  these give P = μ·I.
+  *decided at once* (one event of duration 0, then static: a static component with a random state;
+  durations 0 exist by ruling 38), capabilities multiply exactly, equation (2) satisfies this form
+  of (I7), and with the first claim of Proposition 2 it forces equation (2) on models with coverage
+  (G1), λ and ζ left, without a delay axiom. Reading the pair as "each goal attained while it is
+  relevant" (way out (e) of `notes/power-axiomatics.md`) does the same on the parallel evolution if
+  the first claim of Proposition 2 applies also to the product with its conjunctions; its
+  conjunction is not a set of states (in the timing of (1) it is attained at τ₁ + τ₂). At level P,
+  for one human, these give P = μ·I.
 
 Applied (11 December 2026): the private review of weaker forms (Sections 0, 1, 2.3, 2.4, 2.7 to
 2.10 and 6; its check record and scripts annotated), the private catalogue parts IT (IT-18 to
