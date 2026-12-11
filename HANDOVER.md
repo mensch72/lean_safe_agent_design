@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 11 December 2026, about 12:50 UTC. Stage 2 (plan Version 3, approved by the user); task
+Last update: 11 December 2026, about 17:55 UTC. Stage 2 (plan Version 3, approved by the user); task
 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is complete;
 rulings 39 to 46 are recorded. **Waiting for the user (nothing asked):** the review of the private
 draft of part (e) of task 2.1 (it gates Checkpoint 2, hence all Lean work of Stage 3); nothing else:
@@ -32,24 +32,34 @@ sent; plan task 3.11; `notes/normative-parameters.md`, Section 3a); the note on 
 parameters; catalogue part AG; its independent check, with all 19 corrections applied (private
 `ca24d01`; public registers `6d68bcc`); catalogue parts FC and IT (scripts rerun, key proofs checked
 by hand, phrasing and references fixed: private `b970ceb`, `a0e2698`, `b4400bb`; their free
-parameters in `notes/normative-parameters.md`, public `3b3d7a5`; all three parts sent to the
-user); the user's question of 11 December on the datum at a cut in the other orders (private
-part AG, Section 4.8, Proposition E′, `c3e39b0`; spec Sections 6.6 and 6.7, `5f2da32`);
-**ruling 47** (11 December: no sequential composition in the composition axioms; serial product
-rejected; the independent parallel evolution; the synchronous product as its sampling at ticks,
-examined): recorded and applied (public `785fd9c`, `73d1ed2`, `129c92d`; private `2b8df39`,
-`1de13fc`, `456aae9`). New in the private review of weaker forms: Section 2.10 with
-`u6_parallel.py` (not checked independently); new plan task 2.19 (the parallel evolution, with
-the repair of the family of waiting-time laws).
-**Running (the user asked at about 20:35 UTC on 10 December to go on autonomously until blocked,
-pushing frequently):** the independent checks of parts FC and IT, one background agent each
-(briefs: private `drafts/briefs-2026-12-11/brief-check-fc.md` and `brief-check-it.md`; output
-folders `check-fc/` and `check-it/`; the FC check also covers Proposition E′). Both stopped at the
-usage limit at about 09:15 UTC on 11 December, barely started, and were resumed at about 12:50
-UTC, told of ruling 47 (agent ids: FC `a8e82feda09c6178f`, IT `a3015e83d789f77b4`); see "After the
-takeover" at the end of this file for how to resume them. An hourly scheduled check-in (minute
-29) resumes stopped work; delete it when only the user's input remains. (Times in this file
-before 20:50 UTC on 10 December were corrected from the commit times.)
+parameters in `notes/normative-parameters.md`, public `3b3d7a5`; all three parts sent to the user);
+the user's question of 11 December on the datum at a cut in the other orders (private part AG,
+Section 4.8, Proposition E′, `c3e39b0`; spec Sections 6.6 and 6.7, `5f2da32`); **ruling 47** (11
+December: no sequential composition in the composition axioms; serial product rejected; the
+independent parallel evolution; the synchronous product as its sampling at ticks, examined):
+recorded and applied (public `785fd9c`, `73d1ed2`, `129c92d`; private `2b8df39`, `1de13fc`,
+`456aae9`). New in the private review of weaker forms: Section 2.10 with `u6_parallel.py` (not
+checked independently); new plan task 2.19 (the parallel evolution, with the repair of the family of
+waiting-time laws). **Done (11 December, about 17:50 UTC):** the independent checks of parts FC and
+IT (private `check-fc/CHECK-fc.md`, `check-it/CHECK-it.md`; the FC check also covered Proposition E′
+of part AG). They found Theorem S wrong as stated (one degenerate solution; now with the hypothesis
+that a free binary choice differs from no choice), IT-28 wrong in three places, IT-6 wrong below the
+root, the trajectory count's FC-7 wrong (it holds for every ζ in the chance-prefix model), B-27
+wrong with pure strategies, FC-24 wrong for γ_h < 1 and under (G1) (two one-step models add ζ
+ld(1/γ_h)), and gaps in L0, L4 (k = 2) and IT-25. All corrections are applied (private `fc0f05a`,
+`7af1fdf`, `030dd24`); the public register marks the cells of N1, N3, N22, C1, C2 and C11 as checked
+and states the corrections. Both reports and the corrected parts were sent to the user. **Running
+(started about 18:00 UTC, autonomous mode of 10 December):** an independent check of Section 2.10 of
+the private report on weaker forms (the parallel evolution, (I7-Z) with Z2, (I7-E), the six claims
+on sampling; also the paragraph of Section 0 on what remains at level I, T2's proof, LT1 (v), and
+the closure of the waiting-time laws of plan task 2.19 (a)); brief private
+`drafts/briefs-2026-12-11/brief-check-parallel.md`, output folder
+`reviews/2026-12-10-weaker-forms/check-parallel/` (agent id `a4c1bf4087805c6e1`; if it stops, resume
+it by a message or start a new agent with the brief, told to continue from `CHECK-parallel.md`).
+When it reports: apply its corrections to the report, mark the public statements of ruling 47's
+results checked, send the report to the user. An hourly scheduled check-in (minute 29) resumes
+stopped work; delete it when only the user's input remains. (Times in this file before 20:50 UTC on
+10 December were corrected from the commit times.)
 
 ## 1. What this project is
 
@@ -882,3 +892,8 @@ choices that compiling forced, for the user.
   stop: resume each by a message, or start a new agent with its brief, told to continue from
   `check-fc/CHECK-fc.md` or `check-it/CHECK-it.md`. When they report: apply their corrections to
   the parts, mark the public statements "checked independently", send the reports to the user.
+- **Checks of FC and IT applied; a third check started** (11 December 2026, about 17:50 UTC).
+  Both checks reported; every correction is applied (see the state at the top of this file), and
+  the cells of the public register are marked as checked. An independent check of Section 2.10 of
+  the report on weaker forms (ruling 47's results) runs now; its brief is
+  `drafts/briefs-2026-12-11/brief-check-parallel.md`.
