@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 10 December 2026, about 20:55 UTC. Stage 2 (plan Version 3, approved by the user); task
+Last update: 11 December 2026, about 07:40 UTC. Stage 2 (plan Version 3, approved by the user); task
 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is complete;
 rulings 39 to 46 are recorded. **Waiting for the user (nothing asked):** the review of the private
 draft of part (e) of task 2.1 (it gates Checkpoint 2, hence all Lean work of Stage 3); nothing else:
@@ -827,3 +827,22 @@ choices that compiling forced, for the user.
   the remark after D4 of the report on weaker forms were derived a second time by hand and
   agree (the same session, so not an independent check; no agent was spent on them, since each
   is a short computation).
+- **Usage limit** (10 December 2026, about 21:10 UTC): all three agents stopped at the account's
+  usage limit, after committing their first sections (private `0edbdba`, `1d0bbeb`, `2847f2d` for
+  the check of AG; `077447b` for FC; `792c93c` for IT). Resumed on 11 December 2026, about 07:25
+  UTC, by a message to each (they continue from their transcripts). If they stop again: resume
+  them the same way (SendMessage to the agent id, see "Running" above), or start one new agent
+  per part with its brief, told to continue from its `PROGRESS-*.md` or `CHECK-agg.md`.
+- **The replaced session's notes** (the user, 11 December 2026: "the other session woke and wrote
+  a note for you about what it had not saved before you started"). With the user's leave it
+  pushed, to the private branch `ccr-bf0cd22b-nf1891` only (commits up to `9342383`),
+  `reviews/2026-12-10-weaker-forms/old-session-notes.md` with `old_session_check.py` and its
+  output. Taken over into this branch (private `822a9d3`; script rerun, all checks pass; the main
+  session re-derived N1 to N3 by hand). Content: the *serial product* (one component moves per
+  step) makes the capability of a pair goal the product of the two, for all goals and every γ_h;
+  so (2) satisfies (I7) for it, and with (A-I) on (G1) models it forces (2) without a delay axiom
+  (report Section 2.9, form (I7-N)); and a bound for LT1 that needs no (G1) and does not grow with
+  the number of goals, 0 ≤ Δ_I ≤ ζ min(H₁, H₂) ld(1/γ_h) (report LT1 (v)). Entered publicly in
+  plan task 3.11 ((a) and the status paragraph), `notes/power-axiomatics.md` ("Examined") and row
+  N17 of `notes/normative-parameters.md` (public `3b76371`). The old session is idle and does
+  nothing more; nothing else of it is to be taken over.
