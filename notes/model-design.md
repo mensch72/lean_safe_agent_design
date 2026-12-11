@@ -1934,9 +1934,20 @@ not choosing, since goals can be attained after death (ruling 46).
   H of the evaluation, with the capabilities of the humans of H at c, and not the value
   V^{H(c)}(c) that the candidate assigns when it evaluates at c. It is one value of V for each
   cut state, and it has to be estimated anew when the set changes, that is, whenever someone is
-  born or dies. **[one route]** *Noted, not examined:* the decision rule (5) under (C). If the
-  robot's later choices are made with the set alive at the later state, the values before a cut
-  depend on the values at the cut for every set that can occur before it.
+  born or dies. **[one route]** The decision rule (5) under (C), examined in the private
+  catalogue of candidate axioms (part AG, Section 4.8; Proposition E checked independently on 11
+  December 2026). If the robot's later choices are made with the set alive at the later state,
+  the plan before a cut needs, with ρ = 1, one value at the cut for each set that is alive at a
+  state between the evaluation and the cut; for η = 1 one value for each human of these sets
+  suffices. In the order (t u h) of Section 6.7 with ρ₁ = 1 it needs, for every η₁ and ξ₂, one
+  value for each human who is alive at some state between: a human's own value at the cut does
+  not depend on the set of the evaluation. With ρ₁ ≠ 1, and in (t h u) with ρ₂ = 1, the datum is
+  per human but a law, not a number; in (t h u) with ρ₂ ≠ 1 it is the joint law of the humans'
+  sums over their own time; without chance after the cut one number for each human suffices in
+  both orders (derived once, with a script, on 11 December 2026; not checked independently).
+  "Alive between" belongs to (C): under (A) and (B) the summed set does not depend on where the
+  evaluation starts, so the paper's order needs one value for each cut state, and (t u h) one for
+  each human with a term after the cut, also one born after it.
 - **The unborn** (ruling 42). Axiom (iii) and candidate (C) do not put the unborn beyond
   concern. The user: "unborn people's welfare can still be taken into account indirectly via the
   goals and choices of those alive."
@@ -2044,9 +2055,12 @@ depends on the simultaneous course of all humans' powers inside the step and is 
 summaries per human. In (t u h) with ρ₁ = 1 it contributes, for each human, the integral of
 2^(−η₁ I_h): summaries per human, which add up over the sub-steps of a finer model and can come
 from models of one human's life (models of partial scope, ruling 11). The order (t u h) is thus
-more modular, at the price of one number per human at a boundary instead of one. With ρ₁ ≠ 1 the
-quantity of each human is non-linear along the trajectory, and truncation presumably fails as it
-does for (4) with ρ ≠ 1; this is not examined.
+more modular, at the price of one number per human at a boundary instead of one. Under (C), with
+the robot's later choices from (5), the paper's order needs one number for each set alive between
+the evaluation and the boundary, and (t u h) one for each human alive between (Section 6.6). With
+ρ₁ ≠ 1 the quantity of each human is non-linear along the trajectory, and truncation fails already
+for one human: L′ is then ξ₂ times the paper's L with (ξη, ρ) = (η₁, ρ₁), and the theorem of
+Section 8.7 applies (proved in the private catalogue, part AG, AG-37).
 
 **Births and deaths.** The rules (A), (B), (C) of Section 6.6 act on (3); for the orders through
 lives they have to be stated anew. Two observations, **[one route]**: if a human's terms stop at
@@ -2066,8 +2080,9 @@ whole lives.
 **Status.** Decided (ruling 36): that the other orders get types and are examined. Proved on paper:
 the blindness of (h t u) to the exchange and the agreement of the orders when the exponents are 1.
 Computed: the example. One route: the refinement paragraph and the observations on births and
-deaths. Open: the axioms of the orders through lives, their treatment of births and deaths, which
-γ they use, and whether truncation fails for ρ₁ ≠ 1.
+deaths. Open: the axioms of the orders through lives, their treatment of births and deaths (both
+examined in the private catalogue, part AG, Sections 4.9 and 5), and which γ they use. Settled
+there: truncation fails for ρ₁ ≠ 1 (AG-37); the datum at a cut under (C) is in Section 6.6.
 
 References of this section (not in the plan's list):
 
