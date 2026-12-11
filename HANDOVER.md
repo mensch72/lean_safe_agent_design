@@ -847,3 +847,9 @@ choices that compiling forced, for the user.
   plan task 3.11 ((a) and the status paragraph), `notes/power-axiomatics.md` ("Examined") and row
   N17 of `notes/normative-parameters.md` (public `3b76371`). The old session is idle and does
   nothing more; nothing else of it is to be taken over.
+- **Hourly check-in** (11 December 2026, 07:29 UTC): nothing woke the session or the agents when
+  the usage limit reset at 01:30 UTC; work resumed only with the user's message at 07:22 UTC
+  (ten hours lost). A scheduled task now wakes this session every hour at minute 29 (id
+  `trig_01JV2N5RXe5dEhruy59FE5FU`) to resume agents that stopped early and to go on; it deletes
+  itself when only the user's input remains. A session that takes over should delete it
+  (`delete_trigger`) or create its own.
