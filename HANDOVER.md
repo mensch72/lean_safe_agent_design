@@ -42,8 +42,10 @@ pending waits are read from it), `notes/model-design.md` Section 2.3, and
    `laplaceWeight` in `Bridges/Mathlib.lean`), compiled in a scratch worktree with `scripts/gate.sh`
    passing and no file of `Trial/`, `Examples/` or `Audit/` changed. The patch is private
    `drafts/core-ruling48/ruling48-core.patch` (`git apply` it on the public branch, then the gate).
-   Next: an independent check of Section 2.14 and the patch; then it is applied as the core batch of
-   Checkpoint 2.
+   **Running (started about 23:40 UTC):** an independent check of Section 2.14 and the patch, brief
+   private `drafts/briefs-2026-12-11/brief-check-ruling48.md`, output private
+   `reviews/2026-12-11-ruling48/CHECK-ruling48.md`, report heading CHECK-RULING48-REPORT; then the
+   corrections are applied and the patch goes in as the core batch of Checkpoint 2.
 
 **Lean (this container):** Lean 4.36.0 via elan; `lake exe cache get` done; `lake build` passes
 (about 37 s); `lake build Trial` passes with 10 known `sorry` (GameTheoryBridge.lean:409;
