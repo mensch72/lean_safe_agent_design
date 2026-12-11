@@ -217,6 +217,11 @@ to which Version 3 adds questions 11 to 13.
   when the full composition axioms hold in the limit γ_h → 1 (persistent goals; terminal goals of
   one length; trajectory goals), from a private review whose proofs were checked independently.
 
+  Ruling 47 (11 December 2026): the sequential composition of models is not an operation of the
+  composition axioms, and the serial product is rejected; the product that the user's world model
+  calls for, the independent parallel evolution, is task 2.19, with the repair of the family of
+  waiting-time laws (closed under races).
+
 ---
 
 ## 2. Purpose and scope
@@ -4308,6 +4313,42 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   of the trial files; and every citation of a moved declaration in the documents, the checkpoint
   notes included, each of which gets a dated line saying that its paths were updated. It is made as
   one commit through the gate, with `scripts/check_cites.py` passing (rules 10, 19 and 30).
+- 2.19 The independent parallel evolution (ruling 47). The user: "two models evolving on the same
+  continuous time axis independently side by side, with a race between their decision points
+  determining who moves next and in which of the two models." It is the product that the user's
+  world model calls for: the times at which a human can decide are set by nature (a threshold of a
+  dynamical variable, or an event rate that depends on the state). The synchronous product of the
+  first domain is its special case with common steps of one duration; the sequential composition
+  and the serial product are not products in this sense (ruling 47). Not yet defined anywhere.
+  (a) *Close the family of waiting-time laws under races.* `notes/model-design.md`, Section 2.3,
+  records that the race of two composite laws is not in the family; the user: "This must be
+  repaired, i.e., it must be closed in this manner." A first look (by hand, not checked): the race
+  of two clocks is a clock, and that of a clock with a fixed duration is the mixture of Section
+  2.2, so the three pieces race within the family; but after a race the loser's wait goes on, and
+  for a fixed duration or a composite law what remains depends on the time the winner took, a real
+  number, so the product must record how long each pending wait has run (its age), or carry the law
+  of the rest as a law that depends on the age; only clocks are memoryless. The laws whose
+  densities are, on finitely many intervals, sums of polynomials times exponentials, with
+  finitely many atoms, contain the three pieces and are closed under sums, mixtures, and minima
+  and maxima of independent laws; over a field without an exponential such a law needs the numbers
+  e^(−rate·breakpoint) stated, as s is for a cut clock, with their multiplicative relations as a
+  named property. Whether a smaller family is closed, and how ages enter the state (the continuous
+  models of Section 2.13 of that note carry them as dynamical variables), is open.
+  (b) *Define the product* on the event game form: states; the race; the information of the
+  movers; simultaneous events (events of duration 0, ties): an order of the components or one joint
+  sub-move; goals g¹ × g²; goal-wise product policies.
+  (c) *State:* on models of the first domain with equal horizons it is the synchronous product;
+  sampled at common ticks under product policies, its law at the ticks is the product of the
+  sampled components (ruling 47 (d); the private review of weaker forms, Section 2.10, by hand and
+  checked by computation).
+  (d) *The composition axioms on it* (private review of weaker forms, Section 2.10; by hand,
+  checked by computation, not independently): (I7) fails for (1) and (2) at every rate above 0
+  (persistent goals: a pair's capability E e^(−ω max(τ₁, τ₂)) is at least C¹ · C², with equality
+  only where one goal holds now); for a component decided at once (one event of duration 0, then
+  static) capabilities multiply exactly, and with the first claim of Proposition 2 that form of
+  (I7) forces equation (2) on (G1) models, without a delay axiom.
+  Status: added under ruling 47 (11 December 2026); to be done before task 3.8 (d) uses a product
+  other than the synchronous one.
 
 *Checkpoint 2 (freeze of the core interface, version 0.1).* Every trial file typechecks against the
 unchanged core, or the core was changed once, in one batch, and everything was checked again; the
@@ -4517,11 +4558,13 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   forms of the failing axioms that the same review examines (which formulas satisfy each, what
   each forces, which are incompatible) are axioms of their own, stated under step (c) of task 3.8
   with new codes (ruling 46: none is required); the parameters and functions their forms leave
-  free are in `notes/normative-parameters.md`. One more such form, from the same notes of the
-  replaced session: (I7) for the *serial product*, in which the human moves one component in each
-  step and the other stays. By (1), C^(g¹×g²) = C^(g¹) · C^(g²) there, for all goals (any sets of
-  states) and every γ_h; so (2) satisfies it, and with the first claim of Proposition 2 on (G1)
-  models it forces (2) (λ and ζ left), without a delay axiom and without leaving (G1).
+  free are in `notes/normative-parameters.md`. Ruling 47 (11 December 2026) removed two kinds of
+  form: those for the sequential composition of models (attaching a model at terminal states
+  refines boundary data, the subject of the truncation and refinement axioms) and those for the
+  serial product of the replaced session's notes (the human chooses which component moves). The
+  synchronous product is examined as the independent parallel evolution sampled at common ticks
+  (task 2.19); (a) to (e) above are about it, and (a) holds on the parallel evolution in continuous
+  time too, without the bound in H (the private review of weaker forms, Section 2.10).
 
 *Phase B: formulas and their consequences (tasks 3.1, 3.2, 3.3, 3.6, 3.7, 3.9 and 3.10).* For each
 level it begins once Phase A has delivered that level's form, or its impossibility theorems and the

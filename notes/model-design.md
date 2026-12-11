@@ -346,7 +346,13 @@ scalars, are there too and map the durations with the other numbers).
 - *Not in the family*: the race of two composite laws, for example the minimum of a sum of two
   clocks and a fixed time. **[checked]** by the mathematics review for the fixed time 1; other
   fixed times were not checked. It would be needed for a product of models without common
-  steps.
+  steps. **To be repaired (ruling 47, 11 December 2026):** the product that the user's model
+  calls for is the *independent parallel evolution*, two models side by side on one time axis
+  with a race between their events, and the family must be closed under it (the user: "This
+  must be repaired, i.e., it must be closed in this manner"). Plan task 2.19 has the task and a
+  first look: after a race the loser's wait goes on, and for a fixed duration or a composite law
+  what remains depends on the winner's time, so the product must also record the ages of the
+  pending waits.
 - *Also not in the family*: a random duration with another law, for example the first time at
   which a random motion crosses a threshold. (A threshold that a deterministic motion crosses
   is a fixed duration, any real d.) In a continuous model such a law is part of the pre-event
@@ -803,7 +809,10 @@ the mixture is finite and there are no cycles, by the rank law.
   twice. **[checked]** by the mathematics review (it uses only δ(`none`) = 1) and
   **[proved in scratch]** by the Lean review for the agreement of the laws, both with the law
   per draw. Outside the domain the choice "of the first" would be arbitrary; the true law, a
-  race of two composite laws, is not in the family (Section 2.3).
+  race of two composite laws, is not in the family (Section 2.3). The product of models without
+  common steps is the independent parallel evolution of ruling 47 (plan task 2.19). The
+  sequential composition of models is not a product: attaching a model at the terminal states of
+  another refines the boundary data of Section 8.7 (ruling 47).
 
 ### 2.12 What changes in the files
 

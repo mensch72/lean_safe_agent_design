@@ -73,7 +73,7 @@ paper's reading); R2, one γ_h for all games.
 
 | # | Symbol | Where | What it expresses | Range; values in use | Left free by (status) | Similar elsewhere |
 |---|---|---|---|---|---|---|
-| N17 | φ | (2): I_h = λ log₂ Σ_g φ(C^g) | How one goal's capability counts in a human's power. | Continuous, strictly increasing, φ(0) = 0, φ(1) = 1; strictly convex with (I5). The paper: φ(x) = x^ζ (N3) | The form of (I7) with a static component (one in which nothing moves), with the first claim of Proposition 2: it fixes the outer transform for every φ and leaves φ free. (The form of (I7) for the serial product, in which one component moves per step, fixes φ(x) = x^ζ, and with it κ = 1 of N18.) | The transform g of generalised utilitarianism, Σ_i g(u_i) (Blackorby, Bossert and Donaldson 2005), here summed over goals, not persons; x^ζ is its member with constant elasticity, as in Atkinson (1970). |
+| N17 | φ | (2): I_h = λ log₂ Σ_g φ(C^g) | How one goal's capability counts in a human's power. | Continuous, strictly increasing, φ(0) = 0, φ(1) = 1; strictly convex with (I5). The paper: φ(x) = x^ζ (N3) | The form of (I7) with a static component (one in which nothing moves), with the first claim of Proposition 2: it fixes the outer transform for every φ and leaves φ free. In the paper's discrete models no composition form fixes φ on (G1) models with γ_h < 1 (ruling 47 removed the sequential and the serial forms); the delay forms of (I6) do. In the user's world model (continuous time, events of duration 0) the form of (I7) for the independent parallel evolution with a component decided at once fixes φ(x) = x^ζ (private review of weaker forms, Section 2.10; by hand, checked by computation, not independently). | The transform g of generalised utilitarianism, Σ_i g(u_i) (Blackorby, Bossert and Donaldson 2005), here summed over goals, not persons; x^ζ is its member with constant elasticity, as in Atkinson (1970). |
 | N18 | κ | (2): 2^(I_h/λ) = m + κ Σ_(g ∌ s) C^g^ζ, with m the number of goals that contain the current state s | How goals still to be reached weigh against goals reached now, beyond discounting. | κ > 0; κ = 1 under R1 (the paper's). Under R2 free; the delay form with the same goals bounds it, κ < κ_max (κ_max = 4/3 at γ_h = 1/2, ζ = 2) | Under R2: the form of (I7) for plays of one length, corrected by the delay, leaves f(1) and an additive constant free; with the static form of (I7) the constant is fixed and κ = α/f(1) remains. Likewise the delay form of (I6) with the same goals, under random delays. | The present-bias factor β of quasi-hyperbolic discounting, which weighs every later period against the present by one extra factor (Phelps and Pollak 1968; Laibson 1997); the certainty effect (Allais 1953; Kahneman and Tversky 1979). Analogies of role. |
 | N19 | Θ | (2) and (3): f(x) = x^ζ · Θ(log_(γ_h) x) at the level I; f^P(x) = −2^(−ξx) · Θ(x) at the level P | A factor that repeats in every band between successive powers of γ_h (level I) or with period 1 (level P). | Θ > 0, periodic with period 1, such that f stays increasing; Θ constant gives the paper's forms. Strict convexity (I5) forces ζ > 1 here too but leaves a neighbourhood of the constant Θ; likewise strict concavity of f^P (needed by (P6)) leaves one, and (P7) holds for every member (derived once, after the check; not checked independently) | Under R2 with sure delays only: the delay forms of (I6) (new goals) and of (P5) (printed form on models with weakened coverage). Random delays, or R1, make Θ constant. | No normative counterpart known: the familiar non-constant solutions of a functional equation restricted to a discrete set of shifts (Aczél 1966). |
 | N20 | F^P, F^T, F^L | The outer transforms at the levels P, T and L | How the aggregate is scaled where it feeds the next level (P enters T, T enters L, L enters the policy (5) with β_r). | Strictly increasing; the paper's forms are affine in log₂ | The ordinal forms: of (P5) (a static shift, or the printed form on models with weakened coverage), of (T7) (a static shift) and of (L4) (a static shift) fix the inner function and leave the outer transform free; the form of (T8) for plays of one state fixes F^T only on a discrete set. The cardinal forms fix it up to a constant (K2). | Ordinal against cardinal welfare: an increasing transform of a welfare function keeps its ordering but changes how it trades off in a further aggregation, across time or risk (Kreps and Porteus 1978; Epstein and Zin 1989). |
@@ -105,6 +105,7 @@ Scales and additive constants that these forms leave free are conventions (K1, K
 | K3 | The proposed factors 1/ζ, 1/ξ and 1/(ηρ) in front of I_h, P and L (question B1; `normalisation.md`) | A change of scale; it matters only where quantities of several levels are compared or combined, or where a scale enters a decision rule, as L does in (5) together with β_r. |
 | K4 | The believed behaviour of the humans, given a goal or without one (rulings 4, 22 and 26), and any rationality parameter of a behaviour model | Descriptive: what the modeller believes the humans do, not what is valued. |
 | K5 | The world model: states, moves, laws, durations | Descriptive (rulings 1, 2, 7 and 34). |
+| K6 | The tick length Δ of a model sampled at ticks k·Δ (the synchronous product read as the sampled parallel evolution, ruling 47 (d)) | A modelling choice, not a value; but the metrics depend on it unless they are scaled with it: the factor per tick must be e^(−ωΔ), and a sum over ticks needs the weight Δ, else T and L shift by about log₂ Δ (times ρ) as Δ → 0; goals read at ticks are dated late by less than Δ (persistent goals) or missed (goals held between ticks), so Δ is a lever on the measurement where these do not vanish as Δ → 0 (private review of weaker forms, Section 2.10). |
 
 ## 6. Changes and pending entries
 
@@ -114,7 +115,8 @@ Scales and additive constants that these forms leave free are conventions (K1, K
   review on weaker forms of the paper's composition and delay axioms (ruling 44), after its
   independent check.
 - 11 December 2026: row N17 notes that (I7) for the serial product fixes φ and κ (notes of the
-  replaced session, private; re-derived by the main session). No new free parameter.
+  replaced session, private; re-derived by the main session). No new free parameter. Withdrawn
+  the same day: ruling 47 rejects the serial product.
 - 11 December 2026: after the independent check of the private catalogue part AG, the cells of
   N11, N12 and N16 are marked as checked and say what the trade axioms fix (a sign only); row
   N21 (the neutral level I⁰ of the restated "no sadistic conclusion") is new.
@@ -123,6 +125,10 @@ Scales and additive constants that these forms leave free are conventions (K1, K
   equivalent, checked numerically, 1000 random cases) and row C11 (which behaviour the
   capability reads) are new; the cells of N1 (γ_h = 1 against γ_h < 1), N3 (Theorem S, FC-9),
   C1 (attainment against prevention goals) and C2 (end states against plays) are extended.
+- 11 December 2026 (ruling 47): row N17 no longer cites the serial product; it says that in the
+  paper's discrete models no composition form fixes φ on (G1) models with γ_h < 1, and that the
+  form for the independent parallel evolution with a component decided at once fixes φ = x^ζ in
+  the user's world model. Row K6 (the tick length of a sampled model) is new.
 
 ## References
 

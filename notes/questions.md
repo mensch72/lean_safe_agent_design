@@ -1353,6 +1353,13 @@ AP:297–298 for (P8) and AP:366 for (T8).
   the parameters their forms leave free are in `normative-parameters.md`, Section 3a; when the
   full forms hold in the limit γ_h → 1 is plan task 3.11. What remains here is a question about
   the source, not a choice of axioms: which product the paper meant.
+- *Status (11 December 2026; ruling 47).* The sequential composition is not an operation of the
+  composition axioms, and the serial product of notes of a replaced session is rejected; their
+  forms are removed from the private review. The product of the user's world model is the
+  independent parallel evolution (plan task 2.19); (I7) fails on it for every rate above 0, and
+  the synchronous product is that evolution sampled at common ticks (private review, Section
+  2.10). With a component decided at once (an event of duration 0), a form of (I7) on it is
+  satisfied by (1) and (2) and, with the first claim of Proposition 2, forces (2) on (G1) models.
 - *Question.* Is a different product meant, or should the framework record that (I7) holds only
   in special cases?
 - *Default.* No theorem "the metrics satisfy their axioms" is planned without checking each
@@ -1427,11 +1434,12 @@ AP:386, 389, 406, 485, 497, 504.
   I_h ≥ 0 or positivity is needed.
 - *Status (10 December 2026; ruling 44).* Results of the private report on weaker forms: (G1)
   does more than give I_h ≥ 0. On (G1) models the premise of the printed delay axioms (I6) and
-  (P5) is never met, so both are empty, and the sequential and one-length forms of (I7) have no
-  content; the weaker coverage (G1′) ("from every state some goal is attained with positive
-  probability") gives the printed (I6) and (P5) content. The limit theorem of task 3.11 (a)
-  needs (G1): without it there is a counterexample. No change to the default; (G1) and (G1′)
-  stay predicates that enter as hypotheses.
+  (P5) is never met, so both are empty, and the one-length form of (I7) has no content (the
+  sequential form, which had none either, was removed by ruling 47); the weaker coverage (G1′)
+  ("from every state some goal is attained with positive probability") gives the printed (I6)
+  and (P5) content. The limit theorem of task 3.11 (a) needs (G1): without it there is a
+  counterexample. No change to the default; (G1) and (G1′) stay predicates that enter as
+  hypotheses.
 - *Matters for.* Stage 3. *Sources.* lit-empo-D2; lit-design-D15; lit-dyncon-D8.
 
 **E8. Small slips in the EMPO paper.** None changes a stated result.

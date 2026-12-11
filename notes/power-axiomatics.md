@@ -99,7 +99,10 @@ the plan on 3 December 2026 without changing them, so they stand until the user 
    relevant" (way out (e)); the undiscounted case as a weakening; the sequential composition
    only as a variant, since it does not fit; each with its own code]. Ruled by the user on 3
    December 2026: products are considered only for components with the same time horizon; the
-   product is a partial operation (Section 6.4).
+   product is a partial operation (Section 6.4). Ruled on 11 December 2026 (ruling 47): the
+   sequential composition is not an operation of the composition axioms at all, and the serial
+   product is rejected; the product of the user's world model is the independent parallel
+   evolution (plan task 2.19).
 2. How much of the paper's prose becomes hypotheses: "goals are simple conjunctions",
    "non-interacting", "one-shot", "averaged over all possible goals" in (C1) [each a named
    predicate on models]. Ruled by the user on 4 December 2026 (ruling 22): axiom (C1) is
@@ -187,18 +190,26 @@ question, 3 December 2026; notes, not checked.)
   fix F = λ ld at the IP level.
   *Examined* (10 December 2026, rulings 44 and 46; private report on weaker forms, checked
   independently): (I7) with a component in which nothing moves fixes F = λ ld(·/f(1)) for every
-  f and leaves f free (`normative-parameters.md`, N17); the sequential composition of option (c),
-  with goals that are sets of terminal states, gives equation (2) exactly, without the delay
-  axiom; the undiscounted form of option (b), with persistent goals, gives (2) at γ_h = 1, where
-  the strict part of (C3) fails; one length corrected by the delay gives (2) up to the constants
-  of row N18. Each is an axiom of its own; when the full (I7) holds in the limit γ_h → 1 is plan
-  task 3.11. A further form, from notes of the replaced session (private, 10 December 2026;
-  re-derived by the main session, checked by computation): (I7) for the *serial product*, in
-  which the human moves one component in each step while the other waits. By (1) the capability
-  of a pair goal is then the product of the two capabilities, for all goals and every γ_h, so (2)
-  satisfies it; with the first claim of Proposition 2 on (G1) models it forces (2), with λ and ζ
-  left, without a delay axiom and without leaving (G1). It describes two tasks that share the
-  human's time; the product of (I7) describes two that run on one clock.
+  f and leaves f free (`normative-parameters.md`, N17); the undiscounted form of option (b), with
+  persistent goals, gives (2) at γ_h = 1, where the strict part of (C3) fails; one length
+  corrected by the delay gives (2) up to the constants of row N18, on models whose goals are sets
+  of terminal states. Each is an axiom of its own; when the full (I7) holds in the limit γ_h → 1
+  is plan task 3.11. Option (c), the sequential composition, is ruled out (ruling 47, 11 December
+  2026): attaching a model at the terminal states of another replaces the boundary data of a
+  truncated model by a finer description of the same future, which is the subject of the
+  truncation and refinement axioms; the form that the private review had derived from it, and a
+  form for the *serial product* of notes of the replaced session (the human chooses which
+  component moves, the other waits), are removed. So in the paper's discrete models no
+  composition form fixes f on (G1) models with γ_h < 1; f is fixed there only by the delay forms
+  of (I6). *Examined after ruling 47* (11 December 2026; private review of weaker forms, Section
+  2.10; by hand, checked by computation, not independently), on the *independent parallel
+  evolution* of the user's world model (two models side by side on one time axis, a race between
+  their events): (I7) fails there for every rate above 0; with a component decided at once (one
+  event of duration 0, then static: a static component with a random state) capabilities
+  multiply exactly, and with the first claim of Proposition 2 this form forces (2) on (G1)
+  models, λ and ζ left, without a delay axiom; way out (e) below does the same on the parallel
+  evolution. The synchronous product is that evolution sampled at common ticks, under product
+  policies; the sampling keeps (I7) failing and loses the component decided at once.
 - *Way out (d): γ_h may depend on the game* (the user's idea, 3 December 2026; first look, not
   checked). Weaken the axioms so that γ_h = γ_h(Γ), with γ_h(Γ¹ × Γ²) = γ_h(Γ¹) γ_h(Γ²).
   - Where the weakening sits: (C4) and (C5) give, for a fixed game, a recursion function Φ with
@@ -228,7 +239,9 @@ question, 3 December 2026; notes, not checked.)
   as printed in (I7), is therefore the discretisation of the continuous product; the sequential
   composition (option (c)) is not, since it runs the components one after the other and doubles
   the elapsed time; an interleaving product (one component moves per event) is the event-level
-  view of the same continuous product. Consequence: the failure of (I7) (question E2) is not an
+  view of the same continuous product (the independent parallel evolution of ruling 47, in which a
+  race decides which component moves; sampled at common ticks under product policies it gives the
+  synchronous product). Consequence: the failure of (I7) (question E2) is not an
   artefact of discretisation. With per-unit-time discounting γ = e^(−κ δt) and absorbing goals,
   the conjunction "both in their goals" is discounted at e^(−κ max(T₁, T₂)) and the product at
   e^(−κ (T₁ + T₂)) in continuous time too.
@@ -988,9 +1001,12 @@ hold across games and any number of humans", AP:252).
 - *Named, not defined:* the conjunction "each goal attained while it is relevant" (way out (e) of
   Section 2). It is not a set of states of the product, so it is not a reach goal: it leads out of
   the first domain and needs goals given by sets of history prefixes (plan task 2.2).
-- *Named, not defined:* the sequential composition (way out (c)). It needs a start state of the
-  second game and a rule for what the first game's goals mean after its end; Section 2 records that
-  it is not the discretisation of the continuous product.
+- *Not an operation of the composition axioms:* the sequential composition (way out (c)), by
+  ruling 47 (11 December 2026). Attaching a model at the terminal states of another refines the
+  boundary data of a truncated model (truncation and refinement, rulings 29 to 31). Section 2
+  records that it is not the discretisation of the continuous product.
+- *Named, not defined:* the independent parallel evolution of ruling 47 (plan task 2.19), of which
+  the synchronous product of models with equal horizons is the special case with common steps.
 - The undiscounted case (way out (b)) is a weakening of an axiom, not another operation.
 
 **The time horizon** (added with the user's ruling on the product, before the code for it). *As a
