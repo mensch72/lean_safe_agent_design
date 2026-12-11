@@ -4480,7 +4480,12 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   0 ≤ Δ_I ≤ log₂(1 + ζ(1 − γ_h) · N · min(H₁, H₂)). So (I7) holds in the limit γ_h → 1, and
   exactly at γ_h = 1, where the strict part of (C3) fails. The limit is not uniform: for every
   γ_h < 1 a fan of k sure branches of suitable length has 2^Δ_I ≥ (1 + kγ_h^ζ)/4. Without (G1) the
-  bound fails (the chain of two states s → t with the one goal {t}). A proof needs: C = E[γ_h^τ;
+  bound fails (the chain of two states s → t with the one goal {t}). A second bound holds with or
+  without (G1) and does not grow with N: 0 ≤ Δ_I ≤ ζ · min(H₁, H₂) · log₂(1/γ_h), attained in that
+  chain, so the limit is uniform over the models of bounded height (the fans have heights that
+  grow with k); it follows from max(τ₁, τ₂) = τ₁ + τ₂ − min(τ₁, τ₂) and min(τ₁, τ₂) ≤ min(H₁, H₂)
+  (notes of the replaced session, 10 December 2026, private; re-derived by the main session;
+  checked by computation). A proof of the first bound needs: C = E[γ_h^τ;
   τ < ∞] under (1); the capability of a pair of goals is E[γ_h^max(τ₁,τ₂); τ₁, τ₂ < ∞], at least
   E[γ_h^(τ₁+τ₂); τ₁, τ₂ < ∞] = C¹ · C² by the independence of the two plays; 1 − γ^m ≤ m(1 − γ);
   a^ζ − b^ζ ≤ ζ(a − b) for 0 ≤ b ≤ a ≤ 1. The first-order term in 1 − γ_h is a second statement.
@@ -4512,7 +4517,11 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   forms of the failing axioms that the same review examines (which formulas satisfy each, what
   each forces, which are incompatible) are axioms of their own, stated under step (c) of task 3.8
   with new codes (ruling 46: none is required); the parameters and functions their forms leave
-  free are in `notes/normative-parameters.md`.
+  free are in `notes/normative-parameters.md`. One more such form, from the same notes of the
+  replaced session: (I7) for the *serial product*, in which the human moves one component in each
+  step and the other stays. By (1), C^(g¹×g²) = C^(g¹) · C^(g²) there, for all goals (any sets of
+  states) and every γ_h; so (2) satisfies it, and with the first claim of Proposition 2 on (G1)
+  models it forces (2) (λ and ζ left), without a delay axiom and without leaving (G1).
 
 *Phase B: formulas and their consequences (tasks 3.1, 3.2, 3.3, 3.6, 3.7, 3.9 and 3.10).* For each
 level it begins once Phase A has delivered that level's form, or its impossibility theorems and the

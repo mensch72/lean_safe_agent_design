@@ -192,7 +192,13 @@ question, 3 December 2026; notes, not checked.)
   axiom; the undiscounted form of option (b), with persistent goals, gives (2) at γ_h = 1, where
   the strict part of (C3) fails; one length corrected by the delay gives (2) up to the constants
   of row N18. Each is an axiom of its own; when the full (I7) holds in the limit γ_h → 1 is plan
-  task 3.11.
+  task 3.11. A further form, from notes of the replaced session (private, 10 December 2026;
+  re-derived by the main session, checked by computation): (I7) for the *serial product*, in
+  which the human moves one component in each step while the other waits. By (1) the capability
+  of a pair goal is then the product of the two capabilities, for all goals and every γ_h, so (2)
+  satisfies it; with the first claim of Proposition 2 on (G1) models it forces (2), with λ and ζ
+  left, without a delay axiom and without leaving (G1). It describes two tasks that share the
+  human's time; the product of (I7) describes two that run on one clock.
 - *Way out (d): γ_h may depend on the game* (the user's idea, 3 December 2026; first look, not
   checked). Weaken the axioms so that γ_h = γ_h(Γ), with γ_h(Γ¹ × Γ²) = γ_h(Γ¹) γ_h(Γ²).
   - Where the weakening sits: (C4) and (C5) give, for a fixed game, a recursion function Φ with
