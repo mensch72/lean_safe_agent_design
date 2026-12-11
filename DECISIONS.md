@@ -1310,3 +1310,60 @@ human was believed to choose noisily, or to walk into a worse state.
 Applied in the plan: Section 5.6; question 14 of Section 10. Also `notes/model-design.md`
 (Sections 6.6 and 11.3) and the introduction (Sections 11 and 13, Appendix C).
 
+
+### Ruling 47. No sequential composition in the composition axioms; independent parallel evolution
+
+Ruled on 11 December 2026, after the private review of weaker forms (ruling 44) had used the
+sequential composition of models, and notes of a replaced session a serial product, for weaker
+forms of (I7) and (P8). The user: "I rule out the sequential composition of models as an
+operation for the composition axioms." The reason given: "if time goes on after the end of the
+first model, then power metrics computed using that model already take into account the later
+future via the continuation values stored in the terminal states of the model. A model whose play
+ends while the world goes on is a truncated model; its terminal states carry the boundary data of
+the truncation rulings 29 to 31. Attaching a second model there is not a composition of two
+independent models whose powers could add. It replaces the boundary data by a finer description of
+the same future. That is the subject of the truncation and refinement axioms, not of (I7), (P8),
+(T8), (L5). And if nothing comes after the first model's end, there is no second model to attach."
+
+(a) *No sequential composition.* The sequential composition of models (attaching a copy of a
+second model at the terminal states of a first) is not an operation for the composition axioms
+(I7), (P8), (T8), (L5). Attaching a model at terminal states is a refinement of the boundary data
+of a truncated model (rulings 29 to 31; `notes/model-design.md`, Section 8.7), and belongs to the
+truncation and refinement axioms. The weaker forms (I7-Q) and (P8-Q) of the private review are
+removed, with every claim that rests on them; the review says what then remains as a derivation of
+the outer transform and of the inner function at level I.
+
+(b) *No serial product.* The user rejected the serial product of the replaced session's notes:
+"It lets the human choose which component moves and freezes the other. In my model the points in
+time where a human can decide are determined by nature (a threshold of a dynamical variable, or an
+event rate depending on the continuously evolving state). Independent components evolve side by
+side, and a race determines whose decision comes next." The weaker form (I7-N) built on it is
+removed. The bound of Section 3 of those notes, 0 ≤ Δ_I ≤ ζ min(H₁, H₂) ld(1/γ_h) for persistent
+goals in the synchronous product, is unaffected; it is to be checked before it is used.
+
+(c) *Independent parallel evolution.* The product that the user's model calls for: "two models
+evolving on the same continuous time axis independently side by side, with a race between their
+decision points determining who moves next and in which of the two models." It was not defined in
+the repository. The family of waiting-time laws (`notes/model-design.md`, Section 2.3) is not
+closed under the race of two composite laws; the user: "This must be repaired, i.e., it must be
+closed in this manner." Recorded in the plan as a task.
+
+(d) *A proposal to examine, not a ruling:* the synchronous product may be justified as a
+coarsening of the parallel evolution. The coarse model has an artificial clock with ticks at k·Δ;
+at each tick every agent chooses a fine-level policy for the coming interval, which is the coarse
+action, and the coarse transition is the law of the state at the next tick. The user's claims to
+check: for independent components with product policies the interval law factorises,
+exp(QΔ) = exp(Q₁Δ) ⊗ exp(Q₂Δ) with Q = Q₁ ⊗ I + I ⊗ Q₂, so sampling at common ticks gives exactly
+the synchronous product of the sampled components; every coarse step has the fixed duration Δ, so
+the obstacle of Section 2.3 does not arise; it is exact for the state at ticks only if the coarse
+action set contains all closed-loop fine policies for the interval, and restricting it (one
+emission level per period) changes the human's capabilities; goals are seen only at ticks, so the
+discount is off by at most a factor e^(−ω_h Δ) per goal, and a goal that holds only between two
+ticks is missed; Δ is a modelling choice, so the metrics must behave under refinement of Δ, or Δ
+becomes a lever on the measurement; (I7) still fails in the sampled model, since a joint goal is
+attained at the later of the two times.
+
+(e) *To revisit:* which weakenings of (I7) and (P8), using the independent parallel evolution or
+another realistic way of composing models, pin down functional forms.
+
+Status: being applied (11 December 2026).

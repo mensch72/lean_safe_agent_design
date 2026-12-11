@@ -822,6 +822,23 @@ Added after the review:
       Recorded: the user's views on which axioms are more desirable guide the search for
       candidates and are recorded as working views; the choice of axioms is society's, and the
       theory says which metrics result from each choice.
+47. **No sequential composition in the composition axioms; independent parallel evolution** (11
+    December 2026). The user: "I rule out the sequential composition of models as an operation
+    for the composition axioms." A model whose play ends while the world goes on is truncated;
+    its terminal states carry the boundary data of rulings 29 to 31, which already account for
+    the later future, and attaching a second model there refines that data: the subject of the
+    truncation and refinement axioms, not of (I7), (P8), (T8), (L5).
+    - Recorded: the weaker forms (I7-Q) and (P8-Q) of the private review of weaker forms are
+      removed with every claim resting on them; the serial product of the replaced session's
+      notes (the human chooses which component moves, the other is frozen) is rejected, and
+      (I7-N) with it. In the user's model nature determines when a human can decide.
+    - Recorded: the product that the user's model calls for is the *independent parallel
+      evolution*: two models on one continuous time axis, side by side, with a race between
+      their decision points. The family of waiting-time laws must be closed under the race of
+      composite laws (a task of the plan).
+    - To examine (a proposal, not a ruling): the synchronous product as a coarsening of the
+      parallel evolution sampled at ticks k·Δ; and which weakenings of (I7) and (P8) with a
+      realistic composition pin down functional forms.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries
