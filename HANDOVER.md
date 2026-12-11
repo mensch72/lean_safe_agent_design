@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 11 December 2026, about 17:55 UTC. Stage 2 (plan Version 3, approved by the user); task
+Last update: 11 December 2026, about 17:40 UTC. Stage 2 (plan Version 3, approved by the user); task
 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is complete;
 rulings 39 to 46 are recorded. **Waiting for the user (nothing asked):** the review of the private
 draft of part (e) of task 2.1 (it gates Checkpoint 2, hence all Lean work of Stage 3); nothing else:
@@ -40,7 +40,7 @@ independent parallel evolution; the synchronous product as its sampling at ticks
 recorded and applied (public `785fd9c`, `73d1ed2`, `129c92d`; private `2b8df39`, `1de13fc`,
 `456aae9`). New in the private review of weaker forms: Section 2.10 with `u6_parallel.py` (not
 checked independently); new plan task 2.19 (the parallel evolution, with the repair of the family of
-waiting-time laws). **Done (11 December, about 17:50 UTC):** the independent checks of parts FC and
+waiting-time laws). **Done (11 December, about 17:35 UTC):** the independent checks of parts FC and
 IT (private `check-fc/CHECK-fc.md`, `check-it/CHECK-it.md`; the FC check also covered Proposition E′
 of part AG). They found Theorem S wrong as stated (one degenerate solution; now with the hypothesis
 that a free binary choice differs from no choice), IT-28 wrong in three places, IT-6 wrong below the
@@ -49,7 +49,7 @@ wrong with pure strategies, FC-24 wrong for γ_h < 1 and under (G1) (two one-ste
 ld(1/γ_h)), and gaps in L0, L4 (k = 2) and IT-25. All corrections are applied (private `fc0f05a`,
 `7af1fdf`, `030dd24`); the public register marks the cells of N1, N3, N22, C1, C2 and C11 as checked
 and states the corrections. Both reports and the corrected parts were sent to the user. **Running
-(started about 18:00 UTC, autonomous mode of 10 December):** an independent check of Section 2.10 of
+(started about 17:38 UTC, autonomous mode of 10 December):** an independent check of Section 2.10 of
 the private report on weaker forms (the parallel evolution, (I7-Z) with Z2, (I7-E), the six claims
 on sampling; also the paragraph of Section 0 on what remains at level I, T2's proof, LT1 (v), and
 the closure of the waiting-time laws of plan task 2.19 (a)); brief private
@@ -892,7 +892,7 @@ choices that compiling forced, for the user.
   stop: resume each by a message, or start a new agent with its brief, told to continue from
   `check-fc/CHECK-fc.md` or `check-it/CHECK-it.md`. When they report: apply their corrections to
   the parts, mark the public statements "checked independently", send the reports to the user.
-- **Checks of FC and IT applied; a third check started** (11 December 2026, about 17:50 UTC).
+- **Checks of FC and IT applied; a third check started** (11 December 2026, about 17:35 UTC).
   Both checks reported; every correction is applied (see the state at the top of this file), and
   the cells of the public register are marked as checked. An independent check of Section 2.10 of
   the report on weaker forms (ruling 47's results) runs now; its brief is
