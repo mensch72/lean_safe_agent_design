@@ -60,9 +60,10 @@ that no composition form fixes f on (G1) models with γ_h < 1 holds for the form
 now says so (ruling 47, power-axiomatics, N17); plan task 2.19 (a) was wrong that the pieces of the
 waiting-time laws race within the family (a cut clock against a clock does not) and now says what a
 family over a field without exp needs. All 16 corrections applied (private `7ff90a5`; public: this
-commit); the report was sent to the user. The hourly scheduled check-in was deleted: only the user's
-input remains. (Times in this file before 20:50 UTC on 10 December were corrected from the commit
-times.)
+commit); the report was sent to the user. Only the user's input remains. The hourly scheduled
+check-in (`trig_01JV2N5RXe5dEhruy59FE5FU`) is still active: deleting it was refused by the session's
+permission check, so it is left to the user; when it fires with nothing to do, the answer is one
+line. (Times in this file before 20:50 UTC on 10 December were corrected from the commit times.)
 
 ## 1. What this project is
 
@@ -901,5 +902,5 @@ choices that compiling forced, for the user.
   the report on weaker forms (ruling 47's results) runs now; its brief is
   `drafts/briefs-2026-12-11/brief-check-parallel.md`.
 - **Check of Section 2.10 applied** (11 December 2026, about 18:10 UTC): see the state at the top.
-  Nothing autonomous is left; the hourly check-in is deleted. Waiting for the user: the review of
-  the private draft of part (e).
+  Nothing autonomous is left; the hourly check-in is still active (deleting it was refused; left to
+  the user). Waiting for the user: the review of the private draft of part (e).
