@@ -1160,3 +1160,168 @@ For part (e): the axioms (I7), (P8), (T8) and (L5) quantify over two models with
 of states at which the horizons agree; "one-shot" in (T8) and (L5) is horizon 1 at the state. Not
 every member of the first domain has a horizon, so these axioms speak about a part of the domain;
 whether the realisation lemmas of Stage 3 find enough products there is a matter of task 3.8.
+
+### 6.5 Part (f): the shape tests, and the comparison of the representations (12 December 2026)
+
+Written before the file of the part (plan rule 35), after the batch of ruling 48 (public
+`da12471`), so the tests run against the core with a general type `D` of laws of waiting times.
+Each open point below has a working default, so the step may start (rule 36); the defaults are
+choices of representation for a test, and none of them fixes a metric. The user reviews the
+statements before Checkpoint 2.
+
+**What the step delivers.**
+
+1. One file, `Trial/Power/Shape.lean`, with the shape tests (S1) to (S5) below. Every definition
+   is in the namespace `Shape`, and its doc comment says that it is a shape test and not a
+   definition of a metric (plan task 2.1 (f)). Phase A of Stage 3 does not use them. The file
+   changes nothing in the core and nothing in the other trial files.
+2. The comparison of the two representations of the first domain that question 13 of plan
+   Section 10 asks for ("The comparison" below).
+3. A paragraph "Result" in this section, and the findings for the note of Checkpoint 2.
+
+**When a test passes.** A test passes if its statements are written and proved against the core
+as it is. A test fails if a statement cannot be written, or cannot be proved, without a change of
+the core. A failure is a finding: the note of Checkpoint 2 reports it with the change that it
+would need, and that change would be a second batch of the core (plan Section 1.6). This step
+makes no change to the core. A statement that can be written but whose proof is long may stay
+without proof in the trial (`sorry`, plan Section 7.4); the result says which, and the test then
+counts as written, not as passed.
+
+**(S1) Holding times (L4 as amended; ruling 48; plan decision 2).** On a form
+`G : EventGameForm S X K D` with a general `D`, the metric gives two functions of a law, a weight
+`δ : D → K` and a discounted length `ℓ : D → K`, and a state policy `σ` with `σ.OnMenu G`.
+
+- `Shape.timeIntegral G δ ℓ σ f cont`: the expected discounted time integral of a function `f` of
+  the state, the kind of aggregation over time that plan decision 2 takes for long-term power in
+  continuous time. During the wait of a move the world is in the source state, so the move
+  contributes `ℓ (G.hold m) • f m.src` and passes on the value of its landing state with the factor
+  `G.weight δ m`; `cont` is the value at terminal states. It is `Staged.linear` with these data.
+  Statements: locality, the defining equation and uniqueness (from `Staged.linear_local`,
+  `Staged.value_eq`, `Staged.value_unique`).
+- The two families of laws in the library: for `D = WaitLaw K`, `δ = WaitLaw.discount ω χ` and
+  `ℓ = WaitLaw.length ω χ`; for `D = ProbabilityMeasure ℝ≥0`, `δ = laplaceWeight ω` and
+  `ℓ μ = (1 − laplaceWeight ω μ) / ω`. Statements: over ℝ with `χ = expFactor ω` and `ω ≠ 0`, the
+  length of a fixed wait `d ≥ 0` is the integral of `exp (−ω t)` over `[0, d]`, for both families.
+- The world time in the state (ruling 48 (b)). If `G.TimeInState fixed t` and
+  `G.InstantSubmoves`, and the weight satisfies `δ (fixed d) = χ d` and `δ NoWait.noWait = 1` for
+  a factor function with `χ 0 = 1` and `χ (a + b) = χ a * χ b`, then the weight of every move of
+  `G` is `χ (t m.dst − t m.src)`, and the product of the weights along a history from `x₀` is
+  `χ (t x − t x₀)`, where `x` is the end state of the history. Statements:
+  `Shape.weight_timeInState` and `Shape.historyWeight_timeInState`.
+
+What it tests: that a metric reads the law of a move through functions of the law of its own,
+for every `D`, with no datum of the model beyond `hold`; and that, with the time in the state, the
+weight of a path is a function of the time that has passed. The original test of L4 (a rate that
+changes the support, or an occupation kernel that needs a law relating it to the kernel) lapsed
+with the amendment of L4: a weight 0 cuts the continuation of a move but not the support of the
+form, on which locality is stated.
+
+**(S2) The recursion for ρ = 1, and beyond (L5).**
+
+- (S2a) The positive form, a sum over events. `Shape.eventSum G w σ f`: every waypoint move
+  contributes `w m • f m.dst` and passes on its landing value with the factor `w m`, where
+  `w : Move S X → K` is the weight of a move; the expected weighted sum of `f` over the states
+  reached at waypoints is then `f x` plus the value at `x`. It is `Staged.linear`. Statements:
+  locality, the defining equation, uniqueness.
+- (S2b) The logarithmic form, over ℝ. `Shape.logEventSum`: the recursion for
+  `−logb 2` of the positive form, written directly as a staged recursion with values in ℝ whose
+  draw stage is not linear. Statements: locality, and, if `f > 0` and the weights and the policy
+  are non-negative, that its value is `−logb 2` of the value of (S2a) at every state. This is the
+  test that L5 names: a recursion that is not of the form V = c + KV.
+- (S2c) Natural ρ = 2 (added to the plan's list; register EM-9 leaves general ρ to task 3.2).
+  `Shape.momentPair`: the first two moments of the weighted sum of (S2a), with values in `K × K`
+  and two weight functions, `w₁` for the rate ω and `w₂` for the rate 2ω; the second component
+  reads the first, so the factor is not a scalar and the recursion is not `Staged.linear`.
+  Statements: locality, the defining equation; the first component is the value of (S2a).
+
+What it tests: whether the staged recursion, with values of any type, carries the forms of the
+paper's kind that are not linear, and whether a moment recursion needs more of the model than
+`hold`; it needs a second weight of the same law, which the metric computes (plan decision 2,
+amendment of L4).
+
+**(S3) Cells that depend on the path (L6).** A goal given by a deterministic automaton: a type
+`Q` of automaton states, a transition `next : Q → X → Q` read at the landing state of every
+waypoint move (a sub-move leaves it unchanged; decision 1), a set `acc : Q → Bool` of states at
+which the goal is attained, and a state policy `σ q` for every automaton state (the believed
+behaviour for the current aim; model design, Section 5.3).
+
+- `Shape.autoCap G w σ next acc cont`: a staged recursion on `G` with values in `Q → K`, so that
+  no product of the form with the automaton is built. At `q` with `acc q` the value is 1; otherwise
+  the moves contribute nothing and pass on `w m` times the value of the landing state at the next
+  automaton state. Statements: locality (given `(σ q).OnMenu G` for every `q`), the defining
+  equation, uniqueness.
+- Two instances: `Q = Option ℕ` with the listed cells of a sequence goal (`none` when the goal is
+  lost), and `Q = List X`, the waypoints reached so far, with which every goal that is a set of
+  finite waypoint sequences is a goal of this kind. Statement: for the first, the value at
+  `some 0` is `seqCap` of `Metrics/Goals.lean` with the same legs (it may stay without proof; it
+  checks the encoding, not the shape).
+
+What it tests: whether a waypoint-sequence goal that is not a linear system on states and numbers
+of cells passed can be written without changing the core.
+
+**(S4) A decision rule that reads the state (L11 as amended).** The policy that a decision rule
+of decision 13 makes from values of actions at the state (in (S5)) is a state policy. Statements:
+the linear metric evaluates it (it is an argument of `Staged.linear` like every state policy); a
+condition under which it reads the AI player's information state (`StatePolicy.ReadsInfo`); and
+a small form on which it does not, so that by `StatePolicy.readsInfo_iff` it is the lift of no
+joint policy of that player, while the machinery still evaluates it. The test of joint
+goal-conditioned policies under L11 is overtaken: the believed behaviour is a joint policy on the
+tuple of the information states (rulings 4 and 12).
+
+**(S5) The joint recursion of decision 13 (L12).** The AI players are a set of movers
+`ai : S.M → Bool`. A decision rule is `rule : List S.A → (S.A → K) → FinDist K S.A`, from the menu
+and the values of its actions to a law on the menu, with two named hypotheses: it charges only
+actions of the list (`Shape.RuleOnList`), and it reads the values only at actions of the list
+(`Shape.RuleMenuLocal`) (decision 13 as amended: a total, single-valued map from the values of the
+available actions to a distribution; the tie rule is part of the rule).
+
+- `Shape.joint`: a staged recursion with values in `(Γ → K) × K`: capability-like linear
+  components indexed by a type `Γ`, each with its contributions, factors, continuation and state
+  policy of the other movers (the believed behaviour for the aim `g`), and one aggregate component
+  whose contribution at a state is a function `F x c` of the capability components `c` at that
+  state, under the believed behaviour without an aim. At a move of an AI player, the act stage
+  applies the rule to `score ∘ q`, where `score : (Γ → K) × K → K` reads the value of a
+  state–action pair (for the paper's kind, the aggregate component), and averages all components
+  under the resulting law. Statements: locality, given the two hypotheses on the rule and the
+  policies on the menu; the defining equation; uniqueness.
+- `Shape.inducedRule`: the law that the rule gives at a pending move `(x; e, y)` from the value of
+  the joint recursion. It is a function of `x`, `e` and `y`. Statement: if the scores of the
+  actions at `(x; e, y)` do not depend on `x` (`Shape.ScoreSourceBlind`; for example when the rule
+  reads only the values of the landing states, as the paper's rule does), it is a state policy,
+  and each capability component of the joint value is the value of `Staged.linear` under the
+  policy that combines the induced rule for the AI players with the believed behaviour for that
+  aim (`StatePolicy.updateGroup`); the same for the aggregate component.
+- A small form on which the scores depend on the source state, so that the induced rule differs
+  at two pending moves with the same event type and pre-event state and is no state policy.
+
+What it tests: the plan expected an operator that is not local although its value is well defined.
+Whether it is local depends on the two hypotheses on the rule; the test states which.
+
+**Open points, with working defaults.**
+
+1. The base of the logarithm in (S2b): 2, as in the paper (`Real.logb 2`).
+2. The automaton of (S3) reads landings of waypoint moves only, as the core's `seqKernel` does
+   (decision 1; core-design question 5).
+3. The decision rule of (S5) takes the menu as a list and the values as a function on all actions,
+   with the two hypotheses named above; this matches `Staged.withChoice`, which folds over the
+   menu.
+4. In (S5) the AI players' events use the rule for every component, and the other movers' events
+   use the believed behaviour of the component (the aim `g`, or none for the aggregate).
+
+**The comparison (question 13 of plan Section 10).** The criterion is the user's: the
+representation in which parts (c) to (e) need less code beyond the mathematical statements
+(casts, transport lemmas, auxiliary definitions; plan Section 4.7); if the two do not differ in
+this, the predicate is taken. Parts (c) and (d) exist in both representations
+(`Trial/Power/Objects.lean`, `Trial/Power/Operations.lean`). Part (e) exists on the type only
+(private `drafts/part-e/`). The comparison therefore:
+
+1. classifies every declaration of parts (c) and (d), and of the parts of `Trial/Power/Sync.lean`
+   that they use, as a mathematical statement, a cast, a transport lemma or an auxiliary
+   definition, for each representation, and counts declarations and lines without doc comments;
+2. writes a sample of part (e) on the predicate, privately beside the draft: the readings of the
+   level C and the readings of one axiom about products, (L5); and counts the same for the sample
+   and for the same predicates on the type;
+3. applies the criterion and states the comparison and its outcome, with the counts.
+
+The comparison is a result for the note of Checkpoint 2, where the user can overrule it. It
+quotes nothing of the unpublished paper.

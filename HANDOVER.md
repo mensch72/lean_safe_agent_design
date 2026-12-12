@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 12 December 2026, about 04:35 UTC. Stage 2 (plan Version 3, approved by the user);
+Last update: 12 December 2026, about 05:30 UTC. Stage 2 (plan Version 3, approved by the user);
 task 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is
 complete; rulings 39 to 48 are recorded. **Nothing is asked of the user.** The gate of Checkpoint
 2 is the user's review of the *statements* of task 2.1 (b) to (e).
@@ -67,7 +67,9 @@ then merge R1 to R6, corrected, into the report and the public register (N18, N1
 
 **Order of work before Checkpoint 2** (plan Section 7.4, Stage 2: "task 2.14 at the start; then task
 2.1; then the other trials; task 2.18 last"): part (f) of task 2.1 (the shape tests of Section 6.2
-and the report that compares the two representations of the domain); the other trials of Stage 2,
+and the report that compares the two representations of the domain; its specification is
+`notes/power-axiomatics.md`, Section 6.5, written 12 December; the Lean file `Trial/Power/Shape.lean`
+and the comparison are being done by two agents); the other trials of Stage 2,
 tasks 2.2 to 2.13 and 2.15 to 2.17, each a step under plan Section 8.7 (specification first; open
 points with a working default may start); then the batch move of task 2.18; question 13 (predicate
 or type for domains; decided by its criterion, which compares parts (c) to (e)); a claims audit
