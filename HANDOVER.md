@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 12 December 2026, about 14:00 UTC. Stage 2 (plan Version 3, approved by the user);
+Last update: 12 December 2026, about 18:35 UTC. Stage 2 (plan Version 3, approved by the user);
 tasks 2.14, 2.2, 2.8, 2.16 and 2.1 (a) to (f) are done; the batch that applies the model design is
 complete; rulings 39 to 49 are recorded. No question to the user is open. The gate of Checkpoint
 2 is the user's review of the *statements* of task 2.1 (b) to (e).
@@ -90,6 +90,16 @@ over ℚ; the trial imports the real library in place of the structural copy `Tr
 `Trial/CoreSketch/Views.lean`. Reading and building `Responsibility/` is allowed (`lake build
 Responsibility`, under flock); editing it is not. Under way: the specification first
 (`notes/responsibility-bridge.md`, agent (3) below), then the trial (`Trial/Resp/`).
+
+**Usage limit 12 December, about 14:20 UTC, and the weekly limit is near (the user, 18:30 UTC:
+"keep pushing and updating HANDOVER very regularly").** All four agents stopped; the limit reset
+at 18:20 UTC. Resumed at 18:35 UTC, in this order of priority: (3) task 2.3 spec (the user's own
+request), (1) tasks 2.12/2.17, (4) tasks 2.9/2.13 phase 2. **Held back, not resumed:** (5) tasks
+2.5, 2.6, 2.10 (spec; it had only read the plan and the questions, no output yet); resume it with
+SendMessage when the others are done. If this session is gone: restart each agent from its brief
+and its private `PROGRESS.md`; agents commit privately without pushing, so the main session pushes
+the private repository after every event, and backs up untracked public outputs to private
+`drafts/task-*/wip/` (never commits them publicly before review and the gate).
 
 **Usage limit 12 December, about 09:30 UTC:** the agents of tasks 2.12/2.17 and 2.8/2.16 stopped
 right after starting; the limit reset at 13:20 UTC and both were resumed at 13:25 UTC.
