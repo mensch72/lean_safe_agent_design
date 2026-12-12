@@ -1033,6 +1033,20 @@ none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
 - *First needed.* Stage 9.
 - *Sources.* lit-dima-Q4, -VQ4, -D11.
 
+**C32. How an aspiration crosses events that the AI player does not observe** (asked 12 December
+2026; `notes/aspiration.md`, Section 7).
+- *Question.* In the trial of tasks 2.8 and 2.16 the rule's memory is updated at every draw and
+  landing, so it reads every move. That is the AI player's memory only if the AI player observes
+  every move. How is the aspiration propagated across moves of other players, or of chance, that
+  the AI player does not see?
+- *Why it matters.* The guarantee is stated at a state; an AI player that does not see a move
+  cannot apply the propagation step of that move, and the state-wise feasibility sets then only
+  bound from outside what is feasible (`notes/model-design.md`, Section 7.5, item 5).
+- *Options.* None is named in the sources; the paper's AI player observes the state.
+- *Default.* None (rule 36). No statement of tasks 2.8 and 2.16 depends on it.
+- *First needed.* Stage 9 (task 9.2).
+- *Sources.* `notes/aspiration.md`, Sections 5 and 7.
+
 ---
 
 ## 4. Class D: settled by the default unless the user objects
@@ -1720,16 +1734,17 @@ NM:476–478, 584–585 (places as in lit-namdp-D8); `code/empo_tree.py:106–10
 |---|---|---|
 | A | needed at Checkpoint 0 | 4 |
 | B | needed before the core is frozen (Checkpoint 2) | 12 |
-| C | needed at a later stage | 31 |
+| C | needed at a later stage | 32 |
 | D | settled by the default unless the user objects | 21 |
 | E | possible errors or gaps in the papers and notes | 21 |
-| | **Total** | **89** |
+| | **Total** | **90** |
 
 Of these, 83 were found in Stage 0; B9 to B12 were added in Stage 2 (the review of 3 December 2026).
-C30 and C31 were added on 12 December 2026 (the specification of task 2.2).
+C30 and C31 were added on 12 December 2026 (the specification of task 2.2), and C32 on the same
+day (tasks 2.8 and 2.16).
 
 Class C by stage: Stage 3: 3 (C1 to C3); Stage 4: 15 (C4 to C16, C30, C31); Stages 3 and 4: 1 (C17);
-Stage 5: 3 (C18 to C20); Stage 6: 4 (C21 to C24); Stage 7: 1 (C25); Stage 9: 4 (C26 to C29).
+Stage 5: 3 (C18 to C20); Stage 6: 4 (C21 to C24); Stage 7: 1 (C25); Stage 9: 5 (C26 to C29, C32).
 
 Class E by source: EMPO paper 8; responsibility material 3; trajectory-power note 1;
 steerability note and short paper 3; dynamic-consistency note 1; Dima et al. (2025) 3;

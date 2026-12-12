@@ -54,7 +54,8 @@ an event; ten corrections, all applied). The gate passes (1498 / 567 declaration
 browser regenerated.
 
 **Lean (this container):** Lean 4.36.0 via elan; `lake exe cache get` done; `lake build` passes
-(about 37 s); `lake build Trial` passes with 10 known `sorry` plus 28 in `Trial/Steer/` (statements of the steerability note) (the audit covers 864 `Trial` declarations) (GameTheoryBridge.lean:409;
+(about 37 s); `lake build Trial` passes with 10 known `sorry` plus 28 in `Trial/Steer/` (statements of the steerability note) plus 7 in
+`Trial/Aspiration/` (statements of the aspiration paper, for task 9.2) (the audit covers 864 `Trial` declarations) (GameTheoryBridge.lean:409;
 Power/Sync.lean 805, 810, 817, 828, 848; Power/Operations.lean 313, 454, 463, 1483). Part (e) drafts
 compile with `flock /tmp/lean.lock ./lc.sh <file>` in private `drafts/part-e/` (about 22 s). One
 Lean process at a time (`flock /tmp/lean.lock`).
@@ -63,9 +64,7 @@ Lean process at a time (`flock /tmp/lean.lock`).
 (1) tasks 2.12 and 2.17 (design counterexamples, large grid model): brief private
 `drafts/briefs-2026-12-12/brief-design-examples.md`, outputs public `notes/design-examples.md` and
 `Trial/Examples/` (left uncommitted; the main session reviews, gates, commits), progress private
-`drafts/task-2.12/PROGRESS.md`; (2) tasks 2.8 and 2.16 (set-valued recursion, aspiration rule):
-brief private `drafts/briefs-2026-12-12/brief-setvalued.md`, outputs public `notes/aspiration.md`
-and `Trial/Aspiration/`, progress private `drafts/task-2.8/PROGRESS.md`. (3) task 2.3 (the
+`drafts/task-2.12/PROGRESS.md`; (2) tasks 2.8 and 2.16: done, see below; (3) task 2.3 (the
 responsibility bridge, both directions; ruling 49), phase 1, the specification: brief private
 `drafts/briefs-2026-12-12/brief-resp.md` (it allows reading and building `Responsibility/`, never
 editing it), output public `notes/responsibility-bridge.md` (left untracked for the main session's
@@ -88,6 +87,14 @@ Responsibility`, under flock); editing it is not. Under way: the specification f
 
 **Usage limit 12 December, about 09:30 UTC:** the agents of tasks 2.12/2.17 and 2.8/2.16 stopped
 right after starting; the limit reset at 13:20 UTC and both were resumed at 13:25 UTC.
+
+**Done 12 December, about 13:50 UTC: tasks 2.8 and 2.16 (aspiration)** (public
+`Trial/Aspiration/SetValued.lean`, `Trial/Aspiration/Rule.lean`, through the gate; specification
+and result `notes/aspiration.md`): the tests of L12 and L6 pass; the test of L3 found that the
+core's `GameSig.withMemory` gives every move the memory choice, so that a form with a chance draw
+is well formed only with one memory, and the trial's variant restricted to a set of movers serves
+(plan L3, "Result (task 2.16 …)"; a change of the core for the second batch, which the checkpoint
+note reports); 7 statements left for task 9.2; question C32 (no working default, not blocking).
 
 **Done 12 December, about 10:00 UTC: task 2.2 (steerability)** (public `Trial/Steer/Strategic.lean`,
 `Trial/Steer/Sequential.lean`, through the gate; specification and result `notes/steerability.md`):

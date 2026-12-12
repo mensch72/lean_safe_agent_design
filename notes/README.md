@@ -18,6 +18,8 @@ reader checked against the sources.
 | `revealing-goals.md` | the goal-revelation paper and its Lean development: digest, points of contact, and how it is taken over (the copy `RevealingGoals/`, plan task 3.10; task 3.8 (h)) |
 | `gametheory.md` | the external library GameTheory: what it formalises, how to connect to it (plan task 0.2) |
 | `responsibility_theory.md` | the existing responsibility library: inventory, way of reuse, the tree view (plan task 0.3) |
+| `steerability.md` | specification and result of plan task 2.2 (steerability): the strategic setting and the sequential model of the steerability note on the core, the tests of L6 and L12, open points (12 December 2026) |
+| `aspiration.md` | specification and result of plan tasks 2.8 and 2.16: the set-valued recursion with explicit stages, feasibility sets and self-supporting families, the aspiration rule as a decision rule with memory, the tests of L3, L6 and L12, open points (12 December 2026) |
 
 The user allowed their publication on 3 December 2026 (question A4 in `questions.md`). Passages that
 described the state of a paper were reworded first. The notes cite reports of Stage 0 that are kept

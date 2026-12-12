@@ -3223,6 +3223,14 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   pre-event state with a law that ties it to information. *Test.* A trial with three or more agents,
   beliefs and a rule that writes memory (tasks 2.4 and 2.16) needs injections or case splits on the
   action type in more than a few statements.
+  Result (task 2.16, 12 December 2026; `notes/aspiration.md`, Section 9): `GameSig.withMemory`
+  pairs the actions of every move with the memories, so that a menu has |menu| · |mems| entries,
+  and a form over it with a chance draw of positive weight is well formed only if there is one
+  memory (proved, `GameSig.withMemory_not_wf`); the moves of the other players carry memory too.
+  The trial's variant `GameSig.withMemoryFor`, which pairs only the actions of a given set of
+  movers, serves: the rule that writes memory is written on it with one projection of moves and
+  no case split on the action type beyond the policy. Restricting `withMemory` to a set of movers
+  is a change of the core, for the second batch that the note of Checkpoint 2 reports.
 - **L4. Rates and kernels** (fixed in Stage 0; tested by the trial definitions of Stage 2). A model
   stores the undiscounted pre-event kernel R⁰ (`pre : X → FinDist K (E × X)`), a probability kernel
   from a state to the pairs of an event type and a pre-event state, and, for every discount rate ω,
@@ -4284,6 +4292,15 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   and pre-event state; action), as an instance of the generic recursion of task 1.9;
   self-supporting families; how an aspiration crosses the events of other players (signatures
   only).
+  Done (12 December 2026; specification and result in `notes/aspiration.md`):
+  `Trial/Aspiration/SetValued.lean`; the set-valued recursion is local, with its defining equation
+  and uniqueness, and `hullStaged` is its special case (the test of L12 passes); the feasibility
+  sets are convex, not empty and sound; self-supporting families lie inside them, and the
+  reference hulls of any finite list of policies are self-supporting without an assumption of
+  nondegeneracy; five statements (Lemma 1 of the aspiration paper, the converse of
+  `mix_subset_convexHull`, the existence of the three propagation steps) are left for task 9.2.
+  Question C32 (how an aspiration crosses events the AI player does not observe) has no working
+  default.
 - 2.9 Hierarchy: a two-level model with a state map, an action refinement into options, and the
   statement that the composed maps commute.
 - 2.10 An embedded AI player: a toy reality in which an AI player's sensor reading, memory and model
@@ -4339,6 +4356,11 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   meaning map into sets (L6). The file also checks that a rule which writes memory as part of
   its action can be written against the unchanged core, with the signature whose actions carry
   the memory state to be written (L3) (default; question C26).
+  Done (12 December 2026; `notes/aspiration.md`): `Trial/Aspiration/Rule.lean`; the form
+  augmented by a memory type, the rule with its value and the invariant theorem (the paper's
+  Algorithm 1), the history as the label with a meaning map (the test of L6 passes), and the
+  guarantee from a statement left for task 9.2 (`feas_eq_values_hist`; also `exists_rule`); the
+  test of L3 is recorded there (the core's `withMemory` needs a restriction to a set of movers).
 - 2.17 A large model for the table evaluator (L15): a generated grid model with at least 2,000
   reachable states, each move reaching two or three of them. It tests whether the list of states
   of task 1.12 can be produced at acceptable cost and whether the lookup in the table, whose cost
