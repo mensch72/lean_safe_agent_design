@@ -790,6 +790,32 @@ responsibility is assessed?**
 - *First needed.* Stage 4.
 - *Sources.* lit-steer-Q7, -VQ7, -D15.
 
+**C30. Results of the steerability note that question C16 does not place** (asked 12 December
+2026; `notes/steerability.md`, Section 6.2, S1).
+- *Question.* The narrow scope of C16 names Propositions 2, 3, 7, 9(a) and equation (16), the wide
+  scope Theorem 1 and Propositions 10 to 13. Neither names Propositions 1, 4, 5, 6, 8, 9(b)–(c),
+  14 and 15, Observation 1 or Remark 1 (the characterisation of the forms of S_r, the null axiom,
+  uncompensability, joint against individual attainment steerability, joint-cell and simultaneous
+  prevention goals, aggregation without anonymity). Where do they belong?
+- *Why it matters.* The scope of task 4.5; Proposition 7(b) uses Proposition 8(a) as a lemma.
+- *Options.* Out of the strand; into task 4.5 (all or some); into the later optional task of the
+  wide scope.
+- *Default.* None (rule 36). No statement of task 2.2 depends on it.
+- *First needed.* Stage 4 (task 4.5).
+- *Sources.* `notes/steerability.md`, Sections 6.2 and 8.
+
+**C31. A step of a trajectory prevention goal when an event has several moves of the robot, or
+none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
+- *Question.* The note's model has one robot action per step. On a general event game form, what
+  is the j-th step of a prevention goal (c¹, …, cᵏ)?
+- *Why it matters.* Prevention goals on forms other than the note's layered model.
+- *Options.* (a) the robot's j-th move; (b) the j-th event, all the robot's moves in it outside
+  cʲ; (c) one robot move per event as a hypothesis of every statement.
+- *Default.* None (rule 36). The trial defines the automaton by (a) and states everything under
+  (c), where (a) and (b) agree.
+- *First needed.* Stage 4 (task 4.5).
+- *Sources.* `notes/steerability.md`, Section 6.2.
+
 ### Stages 3 and 4 (bridges to GameTheory)
 
 **C17. How far do the bridges to GameTheory go?**
@@ -1692,14 +1718,15 @@ NM:476–478, 584–585 (places as in lit-namdp-D8); `code/empo_tree.py:106–10
 |---|---|---|
 | A | needed at Checkpoint 0 | 4 |
 | B | needed before the core is frozen (Checkpoint 2) | 12 |
-| C | needed at a later stage | 29 |
+| C | needed at a later stage | 31 |
 | D | settled by the default unless the user objects | 21 |
 | E | possible errors or gaps in the papers and notes | 21 |
-| | **Total** | **87** |
+| | **Total** | **89** |
 
-Of these, 83 were found in Stage 0; B9 to B12 were added in Stage 2 (the review of 3 December 2026).
+Of these, 83 were found in Stage 0; B9 to B12 were added in Stage 2 (the review of 3 December 2026). C30 and C31 were
+added on 12 December 2026 (the specification of task 2.2).
 
-Class C by stage: Stage 3: 3 (C1 to C3); Stage 4: 13 (C4 to C16); Stages 3 and 4: 1 (C17);
+Class C by stage: Stage 3: 3 (C1 to C3); Stage 4: 15 (C4 to C16, C30, C31); Stages 3 and 4: 1 (C17);
 Stage 5: 3 (C18 to C20); Stage 6: 4 (C21 to C24); Stage 7: 1 (C25); Stage 9: 4 (C26 to C29).
 
 Class E by source: EMPO paper 8; responsibility material 3; trajectory-power note 1;
