@@ -4170,6 +4170,13 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   along a matching of the movers (ruling 39; decision 16) is in the trial since 10 December 2026,
   so the axioms about products can be stated on the first domain as a predicate as well as on the
   type.
+  Draft (private `drafts/part-e/`, 11 and 12 December 2026, after ruling 46 and the user's "all
+  these findings should of course be formalised in lean"): every reading of an axiom is a
+  predicate of its own and none is a default (87 readings, 9 neighbouring statements, and the
+  alternatives of two rules of reading); the findings are 37 statements `def … : Prop` in
+  `Findings.lean`, to be proved in Phase A; the eight files compile against the library. Not
+  stated, for want of an operation or object in the library: (T4b), (T4c), the collective power of
+  the footnote of (P0), and (I7) on the independent parallel evolution (task 2.19).
   (f) The tests of the core's shape that Section 6.2 assigns to this task: holding times under L4,
   the recursion for ρ = 1 under L5, path-dependent cells under L6, policies under full observation
   and joint goal-conditioned policies under L11, the joint recursion of decision 13 under L12. They
