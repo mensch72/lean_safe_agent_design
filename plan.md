@@ -222,6 +222,15 @@ to which Version 3 adds questions 11 to 13.
   calls for, the independent parallel evolution, is task 2.19, with the repair of the family of
   waiting-time laws (closed under races).
 
+  Ruling 48 (11 December 2026), in the user's words, "the framework must use a fully general type of
+  duration law. the current world time can easily be assumed part of the state since models are
+  acyclic anyway": task 2.19 (a) is the general type of laws, a parameter of the event game form, in
+  place of the repair of the family, whose closure results stay as results about one instance; (b)
+  puts the world time in the state. The core change (`notes/model-design.md`, Section 2.14) was
+  checked independently and entered the library on 12 December 2026, before the trials of tasks 2.2
+  to 2.17: it is the core batch that the criterion of Checkpoint 2 allows, and a further change of
+  the core that those trials call for is a second batch, which the checkpoint note reports.
+
 ---
 
 ## 2. Purpose and scope
@@ -4372,14 +4381,15 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   synchronous one.
 
 *Checkpoint 2 (freeze of the core interface, version 0.1).* Every trial file typechecks against the
-unchanged core, or the core was changed once, in one batch, and everything was checked again; the
-user has reviewed the statements of task 2.1 (b) to (e); the representation of domains is fixed by
-the criterion of question 13 of Section 10, and the checkpoint note states the comparison; the batch
-move of task 2.18 is made; a claims audit (rule 34). The checkpoint note lists every awkward spot
-(encoding overhead) and how it was resolved, reports the result of the test that task 0.5 named for
-each representation choice, and proposes options for L9. The questions of class B are answered
-before the freeze, except those that have moved: B1 and B2 (to task 3.2) and B4 (to the axiomatics
-of Stage 3, with the freeze of decision 1). The user approves the freeze.
+unchanged core, or the core was changed once, in one batch, and everything was checked again (the
+batch of ruling 48 was made on 12 December 2026, before the trials of tasks 2.2 to 2.17; Section
+1.6); the user has reviewed the statements of task 2.1 (b) to (e); the representation of domains is
+fixed by the criterion of question 13 of Section 10, and the checkpoint note states the comparison;
+the batch move of task 2.18 is made; a claims audit (rule 34). The checkpoint note lists every
+awkward spot (encoding overhead) and how it was resolved, reports the result of the test that task
+0.5 named for each representation choice, and proposes options for L9. The questions of class B are
+answered before the freeze, except those that have moved: B1 and B2 (to task 3.2) and B4 (to the
+axiomatics of Stage 3, with the freeze of decision 1). The user approves the freeze.
 
 *What to look for.* Universe levels when models are stored in states (codes avoid this); beliefs
 after histories of probability zero (L9); dependent action types, and casts between action types;

@@ -65,11 +65,15 @@ the wording for `notes/normative-parameters.md` at its end): brief private
 `reviews/2026-12-10-weaker-forms/gaps/check-gaps/CHECK-gaps.md`, report heading CHECK-GAPS-REPORT;
 then merge R1 to R6, corrected, into the report and the public register (N18, N19, rows T and L).
 
-**Order of work before Checkpoint 2:** the batch move of task 2.18; question 13 (predicate or type
-for domains; decided by its criterion, which compares parts (c) to (e)); a claims audit (rule 34);
-the checkpoint note (it proposes to move what remains of B3, the optional exact module, to the
-examples of Stage 3; `notes/questions.md`, B3, status of 11 December); the user's review of the
-statements and approval of the freeze.
+**Order of work before Checkpoint 2** (plan Section 7.4, Stage 2: "task 2.14 at the start; then task
+2.1; then the other trials; task 2.18 last"): part (f) of task 2.1 (the shape tests of Section 6.2
+and the report that compares the two representations of the domain); the other trials of Stage 2,
+tasks 2.2 to 2.13 and 2.15 to 2.17, each a step under plan Section 8.7 (specification first; open
+points with a working default may start); then the batch move of task 2.18; question 13 (predicate
+or type for domains; decided by its criterion, which compares parts (c) to (e)); a claims audit
+(rule 34); the checkpoint note (it proposes to move what remains of B3, the optional exact module,
+to the examples of Stage 3; `notes/questions.md`, B3, status of 11 December); the user's review of
+the statements and approval of the freeze.
 
 **Done since the takeover (10 to 12 December):** ruling 44 (weaker forms of the failed axioms:
 private report, checked independently, sent; plan task 3.11; `notes/normative-parameters.md`,
