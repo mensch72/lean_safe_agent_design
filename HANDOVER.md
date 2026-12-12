@@ -66,13 +66,15 @@ progress private `drafts/part-f/PROGRESS.md`; (2) the comparison of question 13:
 `drafts/part-e/PredicateSample.lean`; (3) task 2.2 (steerability), phase 1, the specification
 only: brief private `drafts/briefs-2026-12-12/brief-steer.md`, output public `notes/steerability.md`
 (left uncommitted; the main session reviews and commits it, then sends phase 2, the trial files),
-progress private `drafts/task-2.2/PROGRESS.md`; (4) the
-independent check of `GAPS.md` (the user's three gap proposals for the report on weaker forms,
-examined by an agent on 11 December; summary table at its top; texts R1 to R6 for `report.md` and
-the wording for `notes/normative-parameters.md` at its end): brief private
-`drafts/briefs-2026-12-11/brief-check-gaps.md`, output private
-`reviews/2026-12-10-weaker-forms/gaps/check-gaps/CHECK-gaps.md`, report heading CHECK-GAPS-REPORT;
-then merge R1 to R6, corrected, into the report and the public register (N18, N19, rows T and L).
+progress private `drafts/task-2.2/PROGRESS.md`.
+
+**Done 12 December, about 05:00 UTC: the gap proposals.** The independent check (private
+`reviews/2026-12-10-weaker-forms/gaps/check-gaps/CHECK-gaps.md`) found no proposition wrong and
+two statements wrong as written (the condition "equally many goals" in (I6-D-SG); N20 at level T,
+which holds only for some inner functions), each with an exact counterexample; its 35
+corrections are applied to `GAPS.md`, texts R1 to R6 are merged into the report on weaker forms,
+and the public register `notes/normative-parameters.md` has the checked wording (N5, N6, N7,
+N17 to N20; Section 6).
 
 **Order of work before Checkpoint 2** (plan Section 7.4, Stage 2: "task 2.14 at the start; then task
 2.1; then the other trials; task 2.18 last"): part (f) of task 2.1 (the shape tests of Section 6.2
