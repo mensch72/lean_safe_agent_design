@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 12 December 2026, about 08:30 UTC. Stage 2 (plan Version 3, approved by the user);
+Last update: 12 December 2026, about 09:00 UTC. Stage 2 (plan Version 3, approved by the user);
 task 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is
 complete; rulings 39 to 48 are recorded. **Nothing is asked of the user.** The gate of Checkpoint
 2 is the user's review of the *statements* of task 2.1 (b) to (e).
@@ -63,12 +63,15 @@ Lean process at a time (`flock /tmp/lean.lock`).
 (1) part (f) of task 2.1, the shape tests: brief private
 `drafts/briefs-2026-12-12/brief-shape.md`, output public `Trial/Power/Shape.lean` (left uncommitted
 by the agent; the main session reviews, runs the gate, adds it to `Trial/README.md`, commits),
-progress private `drafts/part-f/PROGRESS.md`; (2) the comparison of question 13: brief private
-`drafts/briefs-2026-12-12/brief-compare.md`, output private `drafts/part-f/COMPARISON-q13.md` and
-`drafts/part-e/PredicateSample.lean`; (3) task 2.2 (steerability), phase 1, the specification
+progress private `drafts/part-f/PROGRESS.md`; (2) task 2.2 (steerability), phase 1, the specification
 only: brief private `drafts/briefs-2026-12-12/brief-steer.md`, output public `notes/steerability.md`
 (left uncommitted; the main session reviews and commits it, then sends phase 2, the trial files),
 progress private `drafts/task-2.2/PROGRESS.md`.
+
+**Done 12 December, about 09:00 UTC: the comparison of question 13** (private
+`drafts/part-f/COMPARISON-q13.md`; sample `drafts/part-e/PredicateSample.lean`, compiled): applied
+as worded, the criterion gives the type (public `notes/power-axiomatics.md`, Section 6.5; plan
+Section 10, question 13); not checked independently; for the checkpoint note.
 
 **Done 12 December, about 05:00 UTC: the gap proposals.** The independent check (private
 `reviews/2026-12-10-weaker-forms/gaps/check-gaps/CHECK-gaps.md`) found no proposition wrong and
