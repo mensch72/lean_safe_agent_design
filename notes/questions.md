@@ -1052,8 +1052,9 @@ none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
 ## 4. Class D: settled by the default unless the user objects
 
 Listed for information. D1 to D11 concern definitions (goals, the core, decision rules), D12 to
-D15 names, D16 to D21 sources, scope and housekeeping. Each default is recorded in the decisions
-register or in `NAMES.md` and can be revised there.
+D15 names, D16 to D21 sources, scope and housekeeping, D22 and D23 readings in the trial of tasks
+2.9 and 2.13. Each default is recorded in the decisions register or in `NAMES.md` and can be
+revised there.
 
 **D1. Goal types from the start, and what a goal label means.**
 - *Question.* May decision 10 be amended so that goals given as sets of states (reach goals, as
@@ -1347,6 +1348,36 @@ register or in `NAMES.md` and can be revised there.
 - *Default.* No action by this project; low priority.
 - *First needed.* Before any change in the library (A3).
 - *Sources.* rt-process-Q4, -VQ5, -D2, -M1.
+
+**D22. "A law" and "a recursively defined kernel" in the refutation test of L1** (added 12
+December 2026; `notes/two-level-models.md`, Section 6.2, H1).
+- *Question.* The test of L1 counts kernels whose list copy has an agreement lemma longer than
+  about ten lines or one that "needs a law". Is a Boolean check on listed data (such as
+  `linClosedB`) a law, and does a table copy of a kernel count as a kernel of its own?
+- *Why it matters.* The verdict of the test of L1 in task 2.9, and so core-design question 1.
+- *Options.* (a) A law is one of those that L1 and L7 name (non-negativity, `IsProb`,
+  `IsSubProb`, the rank law, a clause of `WF`, the laws of a policy), and kernels are counted, not
+  copies; (b) a check counts as a law; (c) a table copy counts as a kernel of its own.
+- *Default.* (a); the trial of task 2.9 also reports the verdict under (b) and (c).
+- *First needed.* Task 2.9 (phase 2).
+- *Sources.* `notes/two-level-models.md`, Sections 2.6 and 6.2.
+
+**D23. Realisability of a coarse player by a believed group** (added 12 December 2026;
+`notes/two-level-models.md`, Section 6.2, H2).
+- *Question.* Plan Section 5.1 calls a coarse player's behaviour realisable if its members can
+  produce it "with their own information and the message actions available to them" (reading
+  (u)). Rulings 12 and 43 admit, for believed players, a correlated joint policy that reads the
+  tuple of the members' information states and so pools their information (reading (j)). Which
+  reading does the wording of Section 5.1 take?
+- *Why it matters.* The readings give different values (in the trial's coin example 1 against
+  1/2); each is a statement of its own in the trial, so only the wording of the plan depends on
+  the answer.
+- *Options.* (u) for all; (j) for believed players and (u) for own movers; both as named
+  properties, with no reading in the plan's wording.
+- *Default.* (u), the plan's wording; (j), (o), (o-w) and (a) are stated as properties of their
+  own.
+- *First needed.* Task 2.13 (phase 2); the wording of plan Section 5.1 at the next correction.
+- *Sources.* `notes/two-level-models.md`, Sections 3.2 and 6.2.
 
 ---
 
@@ -1735,13 +1766,14 @@ NM:476–478, 584–585 (places as in lit-namdp-D8); `code/empo_tree.py:106–10
 | A | needed at Checkpoint 0 | 4 |
 | B | needed before the core is frozen (Checkpoint 2) | 12 |
 | C | needed at a later stage | 32 |
-| D | settled by the default unless the user objects | 21 |
+| D | settled by the default unless the user objects | 23 |
 | E | possible errors or gaps in the papers and notes | 21 |
-| | **Total** | **90** |
+| | **Total** | **92** |
 
 Of these, 83 were found in Stage 0; B9 to B12 were added in Stage 2 (the review of 3 December 2026).
 C30 and C31 were added on 12 December 2026 (the specification of task 2.2), and C32 on the same
-day (tasks 2.8 and 2.16).
+day (tasks 2.8 and 2.16). D22 and D23 were added the same day (the specification of tasks 2.9 and
+2.13).
 
 Class C by stage: Stage 3: 3 (C1 to C3); Stage 4: 15 (C4 to C16, C30, C31); Stages 3 and 4: 1 (C17);
 Stage 5: 3 (C18 to C20); Stage 6: 4 (C21 to C24); Stage 7: 1 (C25); Stage 9: 5 (C26 to C29, C32).

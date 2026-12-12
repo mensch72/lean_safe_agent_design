@@ -20,6 +20,7 @@ reader checked against the sources.
 | `responsibility_theory.md` | the existing responsibility library: inventory, way of reuse, the tree view (plan task 0.3) |
 | `steerability.md` | specification and result of plan task 2.2 (steerability): the strategic setting and the sequential model of the steerability note on the core, the tests of L6 and L12, open points (12 December 2026) |
 | `aspiration.md` | specification and result of plan tasks 2.8 and 2.16: the set-valued recursion with explicit stages, feasibility sets and self-supporting families, the aspiration rule as a decision rule with memory, the tests of L3, L6 and L12, open points (12 December 2026) |
+| `two-level-models.md` | specification of plan tasks 2.9 and 2.13: elimination in two orders and the commuting square with lumping, the eliminated model as an event game form, an example with 102 fine states; a coarse player for two members, the readings of realisability, the members' additive quantity at the blind spot; the tests of L1, L2, L3 and L7, open points (12 December 2026) |
 
 The user allowed their publication on 3 December 2026 (question A4 in `questions.md`). Passages that
 described the state of a paper were reworded first. The notes cite reports of Stage 0 that are kept
