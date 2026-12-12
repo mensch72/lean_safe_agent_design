@@ -29,14 +29,15 @@ complete; rulings 39 to 48 are recorded. **Nothing is asked of the user.** The g
 **Overnight:** a usage limit stopped all agents at about 23:00 UTC on 11 December; it reset at
 03:20 UTC on 12 December, and the two check agents were resumed at 03:30 UTC.
 
-**Part (e) of task 2.1: redone (done 11 December, about 23:00 UTC).** The user: "all these
-findings should of course be formalised in lean". Private `drafts/part-e/`: every reading of an
-axiom is a predicate of its own (87 readings, 9 neighbouring statements, the alternatives of two
-rules of reading), no default; `Findings.lean` has 37 statements `def … : Prop` (to be proved in
-Phase A); the eight files compile with `./lc.sh` (order: Common, AxiomsC, I, P, T, L,
-FirstTheorems, Findings). The main session updated the passages that still called question 2 of
-Section 11.3 open (withdrawn by ruling 46; questions 1 and 3 answered by rulings 41 and 43). Next:
-send `spec-e.md` to the user (Section 7 first).
+**Part (e) of task 2.1: redone (done 11 December, about 23:00 UTC).** The user: "all these findings
+should of course be formalised in lean". Private `drafts/part-e/`: every reading of an axiom is a
+predicate of its own (87 readings, 9 neighbouring statements, the alternatives of two rules of
+reading), no default; `Findings.lean` has 37 statements `def … : Prop` (to be proved in Phase A);
+the eight files compile with `./lc.sh` (order: Common, AxiomsC, I, P, T, L, FirstTheorems,
+Findings). The main session updated the passages that still called question 2 of Section 11.3 open
+(withdrawn by ruling 46; questions 1 and 3 answered by rulings 41 and 43); all eight files compiled
+again after that. `spec-e.md` was sent to the user (12 December, about 03:50 UTC) for the review of
+the statements.
 
 **Ruling 48 (11 December, about 22:00 UTC):** "the framework must use a fully general type of
 duration law. the current world time can easily be assumed part of the state since models are
