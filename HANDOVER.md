@@ -21,9 +21,9 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 12 December 2026, about 10:00 UTC. Stage 2 (plan Version 3, approved by the user);
-task 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is
-complete; rulings 39 to 48 are recorded. **One question to the user is open (example worlds; not blocking).** The gate of Checkpoint
+Last update: 12 December 2026, about 13:45 UTC. Stage 2 (plan Version 3, approved by the user);
+task 2.14, task 2.2 and task 2.1 (a) to (f) are done; the batch that applies the model design is
+complete; rulings 39 to 49 are recorded. No question to the user is open. The gate of Checkpoint
 2 is the user's review of the *statements* of task 2.1 (b) to (e).
 
 **Overnight:** a usage limit stopped all agents at about 23:00 UTC on 11 December; it reset at
@@ -67,13 +67,19 @@ Lean process at a time (`flock /tmp/lean.lock`).
 brief private `drafts/briefs-2026-12-12/brief-setvalued.md`, outputs public `notes/aspiration.md`
 and `Trial/Aspiration/`, progress private `drafts/task-2.8/PROGRESS.md`.
 
-**Asked of the user on 12 December (not blocking):** the user noted that the worlds of the
-responsibility library (`Responsibility/Examples/`, `Fig1`, `Climate`, `Hook`, `Counterexamples`)
-need no rewriting once a wrapper exists. Status given: the unfolding model → tree (task 2.3) exists
-against a structural copy of `GTree` (`Trial/CoreSketch/Views.lean`), proved for the toy only; the
-embedding tree → model (plan Section 5.7) has no task and no code. Asked: add the embedding to task
-2.3 as a recorded plan change and do task 2.3 now, against the real library (read and built, never
-edited)? Until answered, do not start it.
+**Ruling 49 (12 December, about 13:20 UTC): task 2.3 with the wrapper.** The user noted that the
+worlds of the responsibility library (`Responsibility/Examples/`: `Fig1`, `Climate`, `Hook`,
+`Counterexamples`, …) need no rewriting once a wrapper exists, and answered "yes, add the
+wrapper". Recorded in `DECISIONS.md` and `notes/what-belongs-where.md`; plan task 2.3 now also
+holds the embedding tree → model (Section 5.7; C6 default), its statements (well formed; round
+trip up to renaming, D7), one or two embedded library examples, and the degree of a C4 variant
+over ℚ; the trial imports the real library in place of the structural copy `TreeTarget` of
+`Trial/CoreSketch/Views.lean`. Reading and building `Responsibility/` is allowed (`lake build
+Responsibility`, under flock); editing it is not. Under way: the specification first
+(`notes/responsibility-bridge.md`), then the trial (`Trial/Resp/`).
+
+**Usage limit 12 December, about 09:30 UTC:** the agents of tasks 2.12/2.17 and 2.8/2.16 stopped
+right after starting; the limit reset at 13:20 UTC and both were resumed at 13:25 UTC.
 
 **Done 12 December, about 10:00 UTC: task 2.2 (steerability)** (public `Trial/Steer/Strategic.lean`,
 `Trial/Steer/Sequential.lean`, through the gate; specification and result `notes/steerability.md`):

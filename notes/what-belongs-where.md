@@ -847,6 +847,11 @@ Added after the review:
       races is no longer a requirement of the framework.
     - Recorded: the current world time may be part of the state; then the age of a pending wait
       is read from the state, and the product needs no separate record of ages.
+49. **Task 2.3 takes the embedding of the library's trees** (12 December 2026). The user: "yes,
+    add the wrapper".
+    - Recorded: the embedding of the responsibility library's trees into event game forms (plan
+      Section 5.7) is part of task 2.3, so that the library's worlds are models of the framework
+      without being rewritten; the trial reads and builds the library and never edits it.
 
 **The plan contradicted itself.** Section 3.3 lists γ_h and γ_r among "the normative parameters"
 (plan 350–351), and design principle 9, the user's decision, says that the event game form carries

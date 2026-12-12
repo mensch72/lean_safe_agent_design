@@ -1445,3 +1445,18 @@ version, with the fixed duration on every move, excluded every form with a sub-m
 measures on [0, ∞) over the real numbers are an instance, with the Laplace transform as the
 standard weight. No statement changed for the finite family; `Trial`, `Examples` and `Audit` are
 unchanged.
+
+### Ruling 49. Task 2.3 takes the embedding of the library's trees
+
+Ruled on 12 December 2026. The user noted that the worlds of the responsibility library need no
+rewriting once a wrapper exists: "it makes no sense to rewrite existing worlds from Responsibility
+as they exist already and should be usable rightaway once the wrapper code for Responsibility is
+written, right? what's the status regarding the latter?" Told that the unfolding model → tree
+existed only against a structural copy of the library's tree type and that the embedding tree →
+model was held by no task, and asked whether to add it to task 2.3 and do task 2.3 now, against
+the real library, the user answered: "yes, add the wrapper".
+
+Applied (12 December 2026): plan task 2.3 (the embedding, its statements, embedded library
+examples, the trial file against the library's own tree type), Sections 1.6 and 5.7;
+`notes/what-belongs-where.md` (entry 49); HANDOVER. The library `Responsibility/` is read and
+built by the trial, never edited.

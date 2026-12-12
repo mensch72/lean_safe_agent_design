@@ -231,6 +231,11 @@ to which Version 3 adds questions 11 to 13.
   to 2.17: it is the core batch that the criterion of Checkpoint 2 allows, and a further change of
   the core that those trials call for is a second batch, which the checkpoint note reports.
 
+  Ruling 49 (12 December 2026), the user's answer "yes, add the wrapper": task 2.3 also takes the
+  embedding of the library's trees into event game forms (Section 5.7), so that the worlds of the
+  library are models of the framework without being rewritten. Until then the embedding was
+  described in Section 5.7 but held by no task.
+
 ---
 
 ## 2. Purpose and scope
@@ -2174,14 +2179,14 @@ Phase A of Stage 3 has selected a form for its level.
   like the EMPO characterisations (the user's decision, 3 December 2026; question C14). How robots
   are individuated is a modelling choice. Take all formulas from the current version of the
   steerability note (Heitzig 2026a).
-- **Responsibility.** A finite extensive form is a special case of the event game form: X is the set
-  of histories, ambiguity nodes are owned by the ambiguity agent, b_i is the information-set label,
-  and wp = 1 at outcome nodes (working default; question C6). This holds for trees without branches
-  of probability zero, because a kernel has no successors apart from its support, and without nodes
-  that have a single successor, which the unfolding described below contracts
-  (default; question D7). Since b_i is total on X, while an information set of the responsibility
-  paper contains only decision nodes of its agent, the embedding gives b_i a dummy value where i
-  does not move.
+- **Responsibility.** A finite extensive form is a special case of the event game form (the
+  *embedding*, task 2.3 since ruling 49): X is the set of histories, ambiguity nodes are owned by
+  the ambiguity agent, b_i is the information-set label, and wp = 1 at outcome nodes (working
+  default; question C6). This holds for trees without branches of probability zero, because a kernel
+  has no successors apart from its support, and without nodes that have a single successor, which
+  the unfolding described below contracts (default; question D7). Since b_i is total on X, while an
+  information set of the responsibility paper contains only decision nodes of its agent, the
+  embedding gives b_i a dummy value where i does not move.
 
   Open (question C6; register ST-16): the waypoint flag belongs to moves, and outcome nodes have
   none, so the plan must say which moves of an embedded tree carry wp = 1; no source decides this.
@@ -4251,6 +4256,20 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   library, or the library's working main measure. Working default: one of the five variants in
   this file; in Stage 4 the five variants first and the main measure second, with every claim
   stated per measure.
+  Added (12 December 2026; ruling 49, the user's answer "yes, add the wrapper"): the embedding of
+  the library's trees into event game forms, as Section 5.7 describes it. The states are the nodes
+  of the tree (its histories), ambiguity nodes are owned by the ambiguity agent, an agent's
+  information state is the label of the node's information set where the agent moves and a dummy
+  value elsewhere, and wp = 1 at the moves that land in an outcome node (default; question C6).
+  Its statements: the image is a well-formed model; and, for trees that satisfy the library's
+  `GTree.WF`, `GTree.PosProb` and `GTree.NoUnary`, the unfolding of the image from its root, with
+  the tree's agents opened, gives back the tree up to the renaming of labels and nodes
+  (default; question D7). With it the library's examples are models of the framework without
+  being rewritten: one or two of them are embedded and unfolded again, and the degree of
+  responsibility of the measure of question C4 is evaluated over ℚ on one of them. The trial file
+  imports the library (read and built, never edited) in place of the structural copy `TreeTarget`
+  of `Trial/CoreSketch/Views.lean`, and `TreeViewWF` and `TreeViewLeaves` are stated against the
+  library's own tree type.
 - 2.4 Assistance games: the optional utility label; the AI player's belief as a conditional
   probability; the value as an expected discounted sum. Utility goals are a goal family without a
   volume, the prior over them is a probability that belongs to `CIRL`, and the human's own
