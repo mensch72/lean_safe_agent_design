@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 12 December 2026, about 03:40 UTC. Stage 2 (plan Version 3, approved by the user);
+Last update: 12 December 2026, about 04:35 UTC. Stage 2 (plan Version 3, approved by the user);
 task 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is
 complete; rulings 39 to 48 are recorded. **Nothing is asked of the user.** The gate of Checkpoint
 2 is the user's review of the *statements* of task 2.1 (b) to (e).
@@ -42,13 +42,14 @@ the statements.
 **Ruling 48 (11 December, about 22:00 UTC):** "the framework must use a fully general type of
 duration law. the current world time can easily be assumed part of the state since models are
 acyclic anyway." Recorded in `DECISIONS.md`; applied to plan task 2.19, `notes/model-design.md`
-Sections 2.3 and 2.14, and `notes/what-belongs-where.md` (entry 48). The core change is specified
-in Section 2.14 (the law type `D` a parameter of `EventGameForm` with `WaitLaw K` as default;
-classes `NoWait` and `WaitWF`; named predicate `TimeInState`; the instance `ProbabilityMeasure
-ℝ≥0` with `laplaceWeight` in `Bridges/Mathlib.lean`) and compiled in a scratch worktree with
-`scripts/gate.sh` passing and no file of `Trial/`, `Examples/` or `Audit/` changed. The patch is
-private `drafts/core-ruling48/ruling48-core.patch` (`git apply` it on the public branch, then the
-gate). It goes in as the core batch of Checkpoint 2 after its independent check (below).
+Sections 2.3 and 2.14, and `notes/what-belongs-where.md` (entry 48). **In the core since 12
+December, about 04:30 UTC (public `da12471`),** as the core batch of Checkpoint 2, after an
+independent check (private `reviews/2026-12-11-ruling48/CHECK-ruling48.md`: no statement changed for
+the finite family, all 1246 declarations compared; `TimeInState` was wrong, since a fixed duration
+on every move excluded every form with a sub-move, and now puts the duration on the moves that end
+an event; ten corrections, all applied). The gate passes (1498 / 567 declarations); `Trial`,
+`Examples`, `Audit` unchanged; cited lines of `checkpoints/CHECKPOINT-1.md` updated; declaration
+browser regenerated.
 
 **Lean (this container):** Lean 4.36.0 via elan; `lake exe cache get` done; `lake build` passes
 (about 37 s); `lake build Trial` passes with 10 known `sorry` (GameTheoryBridge.lean:409;
@@ -56,11 +57,7 @@ Power/Sync.lean 805, 810, 817, 828, 848; Power/Operations.lean 313, 454, 463, 14
 compile with `flock /tmp/lean.lock ./lc.sh <file>` in private `drafts/part-e/` (about 22 s). One
 Lean process at a time (`flock /tmp/lean.lock`).
 
-**Agents running (if this session is gone, restart them from their briefs and their PROGRESS.md):**
-(1) The independent check of the ruling 48 core change: brief private
-`drafts/briefs-2026-12-11/brief-check-ruling48.md`, output private
-`reviews/2026-12-11-ruling48/CHECK-ruling48.md`, report heading CHECK-RULING48-REPORT; then apply
-its corrections to Section 2.14 and the patch, and apply the patch through the gate. (2) The
+**Agent running (if this session is gone, restart it from its brief and its PROGRESS.md):** the
 independent check of `GAPS.md` (the user's three gap proposals for the report on weaker forms,
 examined by an agent on 11 December; summary table at its top; texts R1 to R6 for `report.md` and
 the wording for `notes/normative-parameters.md` at its end): brief private
@@ -68,11 +65,11 @@ the wording for `notes/normative-parameters.md` at its end): brief private
 `reviews/2026-12-10-weaker-forms/gaps/check-gaps/CHECK-gaps.md`, report heading CHECK-GAPS-REPORT;
 then merge R1 to R6, corrected, into the report and the public register (N18, N19, rows T and L).
 
-**Order of work before Checkpoint 2:** the ruling 48 core batch (after its check); the batch move
-of task 2.18; question 13 (predicate or type for domains; decided by its criterion, which compares
-parts (c) to (e)); a claims audit (rule 34); the checkpoint note (it proposes to move what remains
-of B3, the optional exact module, to the examples of Stage 3; `notes/questions.md`, B3, status of
-11 December); the user's review of the statements and approval of the freeze.
+**Order of work before Checkpoint 2:** the batch move of task 2.18; question 13 (predicate or type
+for domains; decided by its criterion, which compares parts (c) to (e)); a claims audit (rule 34);
+the checkpoint note (it proposes to move what remains of B3, the optional exact module, to the
+examples of Stage 3; `notes/questions.md`, B3, status of 11 December); the user's review of the
+statements and approval of the freeze.
 
 **Done since the takeover (10 to 12 December):** ruling 44 (weaker forms of the failed axioms:
 private report, checked independently, sent; plan task 3.11; `notes/normative-parameters.md`,

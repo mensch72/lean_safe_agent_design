@@ -1436,3 +1436,12 @@ Applied (11 December 2026): plan task 2.19 rewritten; `notes/model-design.md`, S
 note "To be repaired"); `notes/what-belongs-where.md`; HANDOVER. How the core represents a
 general duration law (the event game form and its weight function on laws) is worked out under
 task 2.19 before Checkpoint 2, since it changes the core.
+
+Applied in the core (12 December 2026; public `da12471`): `notes/model-design.md`, Section 2.14,
+checked independently. `EventGameForm S X K D` takes the type of laws as a parameter with the
+finite family as default; the core asks only `NoWait` and `WaitWF` of it; `TimeInState` puts the
+fixed duration on the moves that end an event and keeps the time along sub-moves (the first
+version, with the fixed duration on every move, excluded every form with a sub-move); probability
+measures on [0, ∞) over the real numbers are an instance, with the Laplace transform as the
+standard weight. No statement changed for the finite family; `Trial`, `Examples` and `Audit` are
+unchanged.
