@@ -21,9 +21,9 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 12 December 2026, about 08:55 UTC. Stage 2 (plan Version 3, approved by the user);
+Last update: 12 December 2026, about 09:15 UTC. Stage 2 (plan Version 3, approved by the user);
 task 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is
-complete; rulings 39 to 48 are recorded. **Nothing is asked of the user.** The gate of Checkpoint
+complete; rulings 39 to 48 are recorded. **One question to the user is open (example worlds; not blocking).** The gate of Checkpoint
 2 is the user's review of the *statements* of task 2.1 (b) to (e).
 
 **Overnight:** a usage limit stopped all agents at about 23:00 UTC on 11 December; it reset at
@@ -60,10 +60,18 @@ compile with `flock /tmp/lean.lock ./lc.sh <file>` in private `drafts/part-e/` (
 Lean process at a time (`flock /tmp/lean.lock`).
 
 **Agents running (if this session is gone, restart each from its brief and its PROGRESS.md):**
-(1) task 2.2 (steerability), phase 1, the specification
-only: brief private `drafts/briefs-2026-12-12/brief-steer.md`, output public `notes/steerability.md`
-(left uncommitted; the main session reviews and commits it, then sends phase 2, the trial files),
-progress private `drafts/task-2.2/PROGRESS.md`.
+(1) task 2.2 (steerability), phase 2, the trial files `Trial/Steer/Strategic.lean` and
+`Trial/Steer/Sequential.lean` (public, left uncommitted by the agent; the main session reviews,
+runs the gate, adds them to `Trial/README.md`, commits), from the specification
+`notes/steerability.md` (committed 12 December, public `0bd2c68`); brief private
+`drafts/briefs-2026-12-12/brief-steer.md` and the phase 2 message recorded in private
+`drafts/task-2.2/PROGRESS.md`. Questions C30 and C31 (no working default, neither blocks the step)
+are in `notes/questions.md`.
+
+**Asked of the user on 12 December (not blocking):** whether to add a set of small example worlds
+(several taken from the responsibility project: option removal, two keys, hand-over, hesitation
+with waiting times, majority with N humans, products of these; then containment) to the plan as a
+task and build a first batch now or after Checkpoint 2.
 
 **Done 12 December, about 08:50 UTC: part (f) of task 2.1, the shape tests** (public
 `Trial/Power/Shape.lean`, through the gate; result in `notes/power-axiomatics.md`, Section 6.5):
