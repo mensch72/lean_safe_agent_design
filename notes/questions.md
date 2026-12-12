@@ -1047,14 +1047,32 @@ none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
 - *First needed.* Stage 9 (task 9.2).
 - *Sources.* `notes/aspiration.md`, Sections 5 and 7.
 
+**C33. The waypoint flag of an embedded tree: which reading of the default of C6** (asked 12
+December 2026; `notes/responsibility-bridge.md`, Section 7.2, Q2).
+- *Question.* The default of C6 flags "the moves that land in an outcome node". The core's flag
+  reads the event type and the pre-event state, not the landing, so in the embedding of a tree it
+  is a function of the node. Which reading: (a) the nodes with some outcome among their children;
+  (b) the nodes all of whose children are outcomes; (c) a forced closing move inserted before
+  every outcome node, flagged alone (the embedding gains states); (d) every move, so that each
+  node is an event?
+- *Why it matters.* The readings differ only on trees with a node that has both outcome and other
+  children (the library's `Hesitation` example has one); there no reading with a flag per node
+  makes a whole tree one event, so the default's reason holds only under (c). `WaypointBeforeEnd`
+  holds under (a), (c) and (d) and fails under (b) for such trees. It bears on task 4.4.
+- *Options.* (a) to (d).
+- *Default.* None (rule 36). The trial of task 2.3 takes the flag as an argument; no statement
+  depends on it, and its examples compute with (a).
+- *First needed.* Stage 4 (task 4.4).
+- *Sources.* `notes/responsibility-bridge.md`, Sections 3.3 and 7.2; register ST-16.
+
 ---
 
 ## 4. Class D: settled by the default unless the user objects
 
 Listed for information. D1 to D11 concern definitions (goals, the core, decision rules), D12 to
 D15 names, D16 to D21 sources, scope and housekeeping, D22 and D23 readings in the trial of tasks
-2.9 and 2.13. Each default is recorded in the decisions register or in `NAMES.md` and can be
-revised there.
+2.9 and 2.13, D24 a copy in the trial of task 2.3. Each default is recorded in the decisions
+register or in `NAMES.md` and can be revised there.
 
 **D1. Goal types from the start, and what a goal label means.**
 - *Question.* May decision 10 be amended so that goals given as sets of states (reach goals, as
@@ -1378,6 +1396,21 @@ December 2026; `notes/two-level-models.md`, Section 6.2, H1).
   own.
 - *First needed.* Task 2.13 (phase 2); the wording of plan Section 5.1 at the next correction.
 - *Sources.* `notes/two-level-models.md`, Sections 3.2 and 6.2.
+
+**D24. Where the trial of task 2.3 takes `GTree.PosProb` from** (added 12 December 2026;
+`notes/responsibility-bridge.md`, Section 7.2, Q1).
+- *Question.* The library's `GTree.PosProb` lies in `Results/PContPos.lean`, whose closure has 78
+  modules and about 31,000 lines; the trial needs the predicate (about 10 lines) for three
+  statements. Import the module, copy the predicate into the trial, or move it within the library?
+- *Why it matters.* Build cost of every fresh container against a copy that must be kept in step;
+  moving it edits the library, which plan rule 26 does not allow without a decision.
+- *Options.* (a) import; (b) a copy in the trial, with the reason under plan rule 28 recorded in
+  `DECISIONS.md`, Section 6, and the statement that it agrees with the library's predicate left
+  to the first file that imports the library's module; (c) move it within the library.
+- *Default.* (b), as for the other small copies of the trial (`height`, `Path.all`,
+  `Ix.elems_nodup`); easy to reverse by an import.
+- *First needed.* Task 2.3 (phase 2).
+- *Sources.* `notes/responsibility-bridge.md`, Sections 6, 7.2 and 9.
 
 ---
 
@@ -1765,18 +1798,19 @@ NM:476–478, 584–585 (places as in lit-namdp-D8); `code/empo_tree.py:106–10
 |---|---|---|
 | A | needed at Checkpoint 0 | 4 |
 | B | needed before the core is frozen (Checkpoint 2) | 12 |
-| C | needed at a later stage | 32 |
-| D | settled by the default unless the user objects | 23 |
+| C | needed at a later stage | 33 |
+| D | settled by the default unless the user objects | 24 |
 | E | possible errors or gaps in the papers and notes | 21 |
-| | **Total** | **92** |
+| | **Total** | **94** |
 
 Of these, 83 were found in Stage 0; B9 to B12 were added in Stage 2 (the review of 3 December 2026).
 C30 and C31 were added on 12 December 2026 (the specification of task 2.2), and C32 on the same
 day (tasks 2.8 and 2.16). D22 and D23 were added the same day (the specification of tasks 2.9 and
-2.13).
+2.13), and C33 and D24 (the specification of task 2.3).
 
-Class C by stage: Stage 3: 3 (C1 to C3); Stage 4: 15 (C4 to C16, C30, C31); Stages 3 and 4: 1 (C17);
-Stage 5: 3 (C18 to C20); Stage 6: 4 (C21 to C24); Stage 7: 1 (C25); Stage 9: 5 (C26 to C29, C32).
+Class C by stage: Stage 3: 3 (C1 to C3); Stage 4: 16 (C4 to C16, C30, C31, C33); Stages 3 and
+4: 1 (C17); Stage 5: 3 (C18 to C20); Stage 6: 4 (C21 to C24); Stage 7: 1 (C25); Stage 9: 5
+(C26 to C29, C32).
 
 Class E by source: EMPO paper 8; responsibility material 3; trajectory-power note 1;
 steerability note and short paper 3; dynamic-consistency note 1; Dima et al. (2025) 3;

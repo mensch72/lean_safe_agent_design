@@ -1460,3 +1460,17 @@ Applied (12 December 2026): plan task 2.3 (the embedding, its statements, embedd
 examples, the trial file against the library's own tree type), Sections 1.6 and 5.7;
 `notes/what-belongs-where.md` (entry 49); HANDOVER. The library `Responsibility/` is read and
 built by the trial, never edited.
+
+## 6. Re-implementations of the responsibility code (plan rule 28)
+
+Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
+
+- **Task 2.3, 12 December 2026** (`notes/responsibility-bridge.md`, Sections 6, 7.3 item 17, and
+  9; question D24). The trial files `Trial/Resp/` copy, each with its source named in a comment:
+  `GTree.height`, `Path.all`, `Ix.elems_nodup`, the decomposition of `countLabel`, and `posB` with
+  `GTree.PosProb`. Reason: import cost. The library's modules that hold them close over 20, 45,
+  59 and 78 modules (up to about 31,000 lines), against the 15 modules (about 3,000 lines) that
+  the trial imports otherwise; each copy is a few lines. The statement that a copy agrees with the
+  library's declaration is left to the first file that imports the library's module. The copies
+  are trial code, not library code, and are removed by an import if the cost is accepted.
+
