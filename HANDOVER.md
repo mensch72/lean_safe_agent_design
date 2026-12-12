@@ -65,7 +65,12 @@ Lean process at a time (`flock /tmp/lean.lock`).
 `Trial/Examples/` (left uncommitted; the main session reviews, gates, commits), progress private
 `drafts/task-2.12/PROGRESS.md`; (2) tasks 2.8 and 2.16 (set-valued recursion, aspiration rule):
 brief private `drafts/briefs-2026-12-12/brief-setvalued.md`, outputs public `notes/aspiration.md`
-and `Trial/Aspiration/`, progress private `drafts/task-2.8/PROGRESS.md`.
+and `Trial/Aspiration/`, progress private `drafts/task-2.8/PROGRESS.md`. (3) task 2.3 (the
+responsibility bridge, both directions; ruling 49), phase 1, the specification: brief private
+`drafts/briefs-2026-12-12/brief-resp.md` (it allows reading and building `Responsibility/`, never
+editing it), output public `notes/responsibility-bridge.md` (left untracked for the main session's
+review), progress private `drafts/task-2.3/PROGRESS.md`; phase 2 (the trial files `Trial/Resp/`)
+is sent after the review.
 
 **Ruling 49 (12 December, about 13:20 UTC): task 2.3 with the wrapper.** The user noted that the
 worlds of the responsibility library (`Responsibility/Examples/`: `Fig1`, `Climate`, `Hook`,
@@ -76,7 +81,7 @@ trip up to renaming, D7), one or two embedded library examples, and the degree o
 over ℚ; the trial imports the real library in place of the structural copy `TreeTarget` of
 `Trial/CoreSketch/Views.lean`. Reading and building `Responsibility/` is allowed (`lake build
 Responsibility`, under flock); editing it is not. Under way: the specification first
-(`notes/responsibility-bridge.md`), then the trial (`Trial/Resp/`).
+(`notes/responsibility-bridge.md`, agent (3) below), then the trial (`Trial/Resp/`).
 
 **Usage limit 12 December, about 09:30 UTC:** the agents of tasks 2.12/2.17 and 2.8/2.16 stopped
 right after starting; the limit reset at 13:20 UTC and both were resumed at 13:25 UTC.
