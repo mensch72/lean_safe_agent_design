@@ -19,7 +19,9 @@ are waited for one after another.  The empty sequence is "no wait".
   toy example reads it.  Its laws, and the mean duration, are not part of the core.
 
 The world model attaches one law to every move (`EventGameForm.hold`); a metric reads the laws
-only through a weight function on laws (`EventGameForm.weight`).
+only through a weight function on laws (`EventGameForm.weight`).  The type of laws is a parameter
+of the event game form (ruling 48): `NoWait` and `WaitWF` are what the core asks of it, and this
+family is one instance.
 -/
 
 namespace SafeAgents
@@ -150,6 +152,42 @@ theorem WaitLaw.wf_mapK_iff [Semiring K] [LinearOrder K] [Semiring L] [PartialOr
     obtain ⟨ps, hps, rfl⟩ := (hch qs).1 hqs
     obtain ⟨p, hp, rfl⟩ := List.mem_map.1 hq
     exact (WaitPiece.wf_mapK_iff φ hφ p).2 (h2 ps hps p hp)
+
+/-! ### A general type of laws of waiting times (ruling 48)
+
+The event game form takes the type of the laws of waiting times as a parameter `D`
+(`EventGameForm S X K D`, with the finite family `WaitLaw K` as the default), and a metric reads
+a law only through a weight function `D → K`.  The core asks of `D` two things, each in a class of
+its own, so that a statement asks only for what it uses: a law of no wait (`NoWait`, for the
+instantaneous sub-moves) and a well-formedness predicate (`WaitWF`, for `EventGameForm.WF`).  The
+finite family is one instance; another is Mathlib's probability measures on `[0, ∞)` over the real
+numbers (`SafeAgents/Bridges/Mathlib.lean`). -/
+
+/-- a type of laws of waiting times with a law of **no wait** -/
+class NoWait (D : Type) where
+  /-- the law of no wait -/
+  noWait : D
+
+/-- a type of laws of waiting times with a **well-formedness** predicate -/
+class WaitWF (D : Type) where
+  /-- the well-formed laws -/
+  WF : D → Prop
+
+/-- the finite family: no wait is the empty sequence -/
+instance [One K] : NoWait (WaitLaw K) := ⟨WaitLaw.none⟩
+
+/-- the finite family: well-formedness is `WaitLaw.WF` -/
+instance [Semiring K] [PartialOrder K] : WaitWF (WaitLaw K) := ⟨WaitLaw.WF⟩
+
+@[simp] theorem WaitLaw.noWait_eq [One K] : (NoWait.noWait : WaitLaw K) = WaitLaw.none := rfl
+
+@[simp] theorem WaitLaw.waitWF_iff [Semiring K] [PartialOrder K] (l : WaitLaw K) :
+    WaitWF.WF l ↔ l.WF := Iff.rfl
+
+/-- well-formedness of a law of the finite family is decidable over a linear order -/
+instance WaitLaw.decWaitWF [Semiring K] [LinearOrder K] :
+    DecidablePred (WaitWF.WF : WaitLaw K → Prop) :=
+  fun l => decidable_of_iff _ (WaitLaw.wfB_iff l)
 
 /-! ### The standard weight (Section 2.7), as a definition
 

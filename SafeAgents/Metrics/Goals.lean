@@ -53,7 +53,7 @@ abbrev AimPolicy (S : GameSig) (X : Type) (K : Type) : Type := (X → Bool) → 
 
 namespace EventGameForm
 
-variable {S : GameSig} {X K : Type} (G : EventGameForm S X K)
+variable {S : GameSig} {X K D : Type} (G : EventGameForm S X K D)
 
 /-- the move `m` attains the reach goal `g`: it is a waypoint move and lands in `g` -/
 def hit (g : X → Bool) (m : Move S X) : Bool := G.wp m.e m.y && g m.dst
@@ -130,14 +130,14 @@ def gacTable [DecidableEq X] (w : Move S X → K) (σ : StatePolicy S X K) (g : 
 
 end GAC
 
-theorem gacStaged_value [CommSemiring K] (G : EventGameForm S X K) (w : Move S X → K)
+theorem gacStaged_value [CommSemiring K] (G : EventGameForm S X K D) (w : Move S X → K)
     (σ : StatePolicy S X K) (g : X → Bool) (cont : X → K) :
     (G.gacStaged w σ g cont).value 0 = G.gacBelow w σ g cont :=
   Staged.linear_value G w σ _ _ cont
 
 /-- **Agreement lemma for GAC**: after the Boolean check `closedB` on the listed states, the
 table computes GAC at every listed state, for every state policy that charges menu actions only. -/
-theorem gac_eq_table [CommSemiring K] [DecidableEq K] [DecidableEq X] (G : EventGameForm S X K)
+theorem gac_eq_table [CommSemiring K] [DecidableEq K] [DecidableEq X] (G : EventGameForm S X K D)
     (w : Move S X → K) (σ : StatePolicy S X K) (hσ : σ.OnMenu G) (g : X → Bool) (cont : X → K)
     (xs : List X) (h : G.closedB xs = true) (x : X) (hx : x ∈ xs) :
     G.gac w σ g cont x = G.gacTable w σ g cont xs x := by

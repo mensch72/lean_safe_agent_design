@@ -169,11 +169,72 @@ noncomputable def FinDist.toPMFOption (d : FinDist ℝ α) (h : d.IsSubProb) : P
 
 /-- **the weighted closed kernel of a real game form, as a `PMF` kernel** with an added
 absorbing state (well-formed game form, a state policy legal at the draws, weights in `[0, 1]`) -/
-noncomputable def EventGameForm.stepAtPMF {S : GameSig} {X : Type}
-    (G : EventGameForm S X ℝ) (hG : G.WF) {σ : StatePolicy S X ℝ} (hσ : σ.LegalAtDraws G)
+noncomputable def EventGameForm.stepAtPMF {S : GameSig} {X D : Type} [WaitWF D]
+    (G : EventGameForm S X ℝ D) (hG : G.WF) {σ : StatePolicy S X ℝ} (hσ : σ.LegalAtDraws G)
     {w : Move S X → ℝ} (hw : G.UnitWeight w) : Option X → PMF (Option X) :=
   Meas.toPMFKernel (fun x => (G.stepAt w σ x).toFinsupp) (G.stepAt_toFinsupp_isSubProb hG hσ hw)
 
 end Real
+
+/-! ### Laws of waiting times as probability measures (ruling 48)
+
+Over the real numbers every law of a waiting time is a probability measure on `[0, ∞)`, and
+`ProbabilityMeasure ℝ≥0` is an instance of the general type of laws of the event game form: no
+wait is the point mass at 0, and every law is well-formed.  The standard weight of a metric with
+the rate `ω` is the Laplace transform `∫ e^(−ω t) dμ(t)`. -/
+
+section Laws
+
+open MeasureTheory
+
+/-- no wait: the point mass at 0 -/
+noncomputable instance : NoWait (ProbabilityMeasure ℝ≥0) :=
+  ⟨⟨Measure.dirac 0, inferInstance⟩⟩
+
+/-- every probability measure on `[0, ∞)` is a well-formed law -/
+instance : WaitWF (ProbabilityMeasure ℝ≥0) := ⟨fun _ => True⟩
+
+/-- the fixed duration `d`: the point mass at `d` -/
+noncomputable def ProbabilityMeasure.fixedWait (d : ℝ≥0) : ProbabilityMeasure ℝ≥0 :=
+  ⟨Measure.dirac d, inferInstance⟩
+
+/-- **the standard weight of a law** at the rate `ω`: the Laplace transform -/
+noncomputable def laplaceWeight (ω : ℝ) (μ : ProbabilityMeasure ℝ≥0) : ℝ :=
+  ∫ t, Real.exp (-(ω * t)) ∂(μ : Measure ℝ≥0)
+
+/-- the weight of a fixed duration is its factor `e^(−ω d)` -/
+theorem laplaceWeight_fixedWait (ω : ℝ) (d : ℝ≥0) :
+    laplaceWeight ω (ProbabilityMeasure.fixedWait d) = Real.exp (-(ω * d)) := by
+  simp [laplaceWeight, ProbabilityMeasure.fixedWait]
+
+/-- no wait has the weight 1 -/
+theorem laplaceWeight_noWait (ω : ℝ) : laplaceWeight ω NoWait.noWait = 1 := by
+  simp [laplaceWeight, NoWait.noWait]
+
+/-- the weight is not negative -/
+theorem laplaceWeight_nonneg (ω : ℝ) (μ : ProbabilityMeasure ℝ≥0) : 0 ≤ laplaceWeight ω μ :=
+  integral_nonneg fun _ => (Real.exp_pos _).le
+
+/-- at a rate that is not negative, the weight is at most 1 -/
+theorem laplaceWeight_le_one {ω : ℝ} (hω : 0 ≤ ω) (μ : ProbabilityMeasure ℝ≥0) :
+    laplaceWeight ω μ ≤ 1 := by
+  have h : ∀ t : ℝ≥0, Real.exp (-(ω * t)) ≤ 1 := fun t =>
+    Real.exp_le_one_iff.2 (neg_nonpos.2 (mul_nonneg hω t.2))
+  calc laplaceWeight ω μ ≤ ∫ _t, (1 : ℝ) ∂(μ : Measure ℝ≥0) :=
+        integral_mono_of_nonneg (ae_of_all _ fun _ => (Real.exp_pos _).le) (integrable_const 1)
+          (ae_of_all _ h)
+    _ = 1 := by simp
+
+/-- at the rate 0 every law has the weight 1 -/
+theorem laplaceWeight_zero (μ : ProbabilityMeasure ℝ≥0) : laplaceWeight 0 μ = 1 := by
+  simp [laplaceWeight]
+
+/-- at a rate that is not negative, the Laplace weight of every move is a unit weight -/
+theorem EventGameForm.laplaceWeight_unitWeight {S : GameSig} {X : Type}
+    (G : EventGameForm S X ℝ (ProbabilityMeasure ℝ≥0)) {ω : ℝ} (hω : 0 ≤ ω) :
+    G.UnitWeight (G.weight (laplaceWeight ω)) :=
+  fun _ _ => ⟨laplaceWeight_nonneg ω _, laplaceWeight_le_one hω _⟩
+
+end Laws
 
 end SafeAgents

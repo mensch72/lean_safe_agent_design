@@ -1014,10 +1014,11 @@ targets are acceptable. Nothing in this section is compiled or proved.
 
 The user, 11 December 2026: "the framework must use a fully general type of duration law. the
 current world time can easily be assumed part of the state since models are acyclic anyway." This
-section specifies the change of the core that follows. It is compiled: the change builds against the
-library, `Trial` and `Audit` unchanged, and the gate passes (a worktree of public `934f0f9`; the
-patch is private `drafts/core-ruling48/ruling48-core.patch`). It has not been checked independently,
-and it enters the library in the core batch of Checkpoint 2 (plan task 2.19 (a)).
+section specifies the change of the core that follows. It was checked independently on 12 December
+2026, with the corrections applied here, and entered the library on 12 December 2026 through the
+gate, as the core batch of Checkpoint 2 (plan task 2.19 (a)): `Trial` and `Audit` are unchanged and
+pass, and the statements of the core for the finite family are unchanged (all 1246 declarations
+compared in the check).
 
 **The type of laws is a parameter.** The event game form takes the type `D` of the laws of waiting
 times as a parameter, with the finite family of Section 2.3 as the default:
@@ -1034,7 +1035,8 @@ def weight (δ : D → K) : Move S X → K := fun m => δ (G.hold m)
 So `EventGameForm S X K` still means the form with the finite family, and every file that writes it
 is unchanged. A metric reads a law only through a weight function `D → K`, as before (Section 2.6);
 the machinery reads only the weights of moves, `w : Move S X → K`, and is generic in `D`
-(`Core/Fin.lean` and `Metrics/Goals.lean` up to the change of scalars).
+(`Core/Fin.lean` up to the change of scalars, with `Staged.value_map`; `Metrics/Goals.lean` except
+its six `_mapK` lemmas).
 
 **What the core asks of `D`.** Two classes, each asked only by the statements that use it:
 
@@ -1049,8 +1051,10 @@ class WaitWF (D : Type) where
 - `WF.hold_wf` reads `WaitWF.WF (G.hold m)`; the checker `wfB` and the instance `Decidable G.WF` ask
   `[DecidablePred (WaitWF.WF : D → Prop)]`; the twelve statements that assume `G.WF` ask `[WaitWF
   D]`, and so does `PrefixWeightAgrees`.
-- `InstantSubmoves` reads `G.hold m = NoWait.noWait`. It asks `[NoWait D]` only, so that it needs no
-  order on `K` (`toGame_instantSubmoves` of `Trial/Power/Sync.lean` holds over a semiring).
+- `InstantSubmoves` reads `G.hold m = NoWait.noWait` and asks `[NoWait D]`, no order on `K`:
+  `toGame_instantSubmoves` of `Trial/Power/Sync.lean` holds over a semiring. With one class for both
+  fields, whose instance for the finite family needs `[PartialOrder K]` (for `WaitLaw.WF`), that
+  statement does not elaborate over a semiring **[checked]** (a Lean experiment with such a class).
 - The finite family is an instance of both: `noWait` is `WaitLaw.none` (over `[One K]`), `WF` is
   `WaitLaw.WF` (over `[Semiring K] [PartialOrder K]`), and well-formedness is decidable over a
   linear order through `WaitLaw.wfB_iff` (`WaitLaw.decWaitWF`). The equations `WaitLaw.noWait_eq`
@@ -1060,17 +1064,29 @@ class WaitWF (D : Type) where
 
 ```lean
 def TimeInState [Sub K] (fixed : K → D) (t : X → K) : Prop :=
-  ∀ m, G.IsMove m → G.hold m = fixed (t m.dst - t m.src)
+  ∀ m, G.IsMove m →
+    (G.wp m.e m.y = true → G.hold m = fixed (t m.dst - t m.src)) ∧
+    (G.wp m.e m.y = false → t m.dst = t m.src)
 ```
 
-`t x` is the time at the state `x`, and the law of every move is the fixed duration from its source
-to its landing state (`fixed` is `WaitLaw.fixed` for the finite family). The models are acyclic (the
-rank law), so a time can be added to any state; the age of a pending wait is then the current time
-minus the time at which the wait began, read from the state. A law that is not a finite mixture of
-fixed durations gives, with the time in the state, infinitely many successor states; such a model
-belongs to the measurable layer, whose pre-event kernel κ(x; dτ, de, dy) already carries a fully
-general law of the wait (Section 2.13). In the finite layer the time takes finitely many values
-exactly when every law is a finite mixture of fixed durations.
+`t x` is the time at the state `x`; the law of every move that ends an event is the fixed duration
+from its source to its landing state (`fixed` is `WaitLaw.fixed` for the finite family), and a
+sub-move leaves the time unchanged. Under `InstantSubmoves` a sub-move has the law `NoWait.noWait`,
+for the finite family `WaitLaw.none`, which is not `WaitLaw.fixed 0`; the fixed duration on every
+move would, with `InstantSubmoves`, exclude every form of the finite family with a sub-move (the
+toy, the first domain) **[proved in scratch]**. A model is brought into this form by splitting its
+states by the times at which they are reached and its moves by their durations: the toy reaches
+`lose` at the times 1 and 3 and has no time function without the split **[proved in scratch]**. The
+age of a pending wait is then the current time minus the time at which the wait began, read from the
+state. A law that is not a finite mixture of fixed durations gives, with the time in the state,
+infinitely many successor states; such a model belongs to the measurable layer, whose pre-event
+kernel κ(x; dτ, de, dy) already carries a fully general law of the wait (Section 2.13). A form of
+the finite layer has a refinement with the time in the state that is again a form of the finite
+layer exactly when the law of every move is a finite mixture of fixed durations (for the finite
+family: every charged sequence consists of `fixed` pieces); the models are acyclic (the rank law)
+and every state has finitely many moves, so the refined states reached from one start state are
+finitely many. `TimeInState` does not say that the time does not decrease; for the finite family
+`G.WF` gives it (`fixed d` is well-formed only for `0 ≤ d`).
 
 **Instances.**
 
@@ -1080,31 +1096,61 @@ exactly when every law is a finite mixture of fixed durations.
   `NoWait (ProbabilityMeasure ℝ≥0)` is the point mass at 0, every measure is well-formed, and the
   standard weight of a metric with the rate ω is the Laplace transform, `laplaceWeight ω μ = ∫ e^(−ω
   t) dμ(t)`, with `laplaceWeight_fixedWait` (a fixed duration d has the weight e^(−ω d)),
-  `laplaceWeight_noWait` (weight 1), `laplaceWeight_nonneg`, and `laplaceWeight_le_one` (for ω ≥ 0).
-  **[proved in the patch]**
-- That the standard weight `WaitLaw.discount ω (expFactor ω)` of a law of the finite family over the
-  real numbers is the Laplace transform of its measure needs the measure of a law of the family (a
-  clock is an exponential law, a cut clock its conditional law on [0, d)); that is part of the
-  relation of the finite layer to the measurable one (plan task 7.2). Not stated yet.
+  `laplaceWeight_noWait` (weight 1), `laplaceWeight_nonneg`, `laplaceWeight_le_one` (for ω ≥ 0),
+  `laplaceWeight_zero` (weight 1 at the rate 0) and `EventGameForm.laplaceWeight_unitWeight` (for
+  ω ≥ 0 the weights of the moves are unit weights). For ω < 0 a transform that diverges has the
+  value 0 in Lean (the Bochner integral of a function that is not integrable). **[proved in the
+  library]**
+- The standard weight `WaitLaw.discount ω (expFactor ω)` of a well-formed law of the finite family
+  over the real numbers is the Laplace transform of its measure (a fixed duration is a point mass, a
+  clock an exponential law, a cut clock `cut Λ d s` the conditional law of an exponential time on
+  [0, d), a sequence the convolution of its pieces, a mixture the mixture) exactly when every cut
+  piece carries the exact survival probability s = e^(−Λd): the measure of a cut piece does not
+  involve s, and for ω > 0 and d > 0 its discount Λ/(Λ + ω) · (1 − s e^(−ωd))/(1 − s) is strictly
+  increasing in s (its derivative in s is Λ/(Λ + ω) · (1 − e^(−ωd))/(1 − s)²) **[checked]**
+  (numerical quadrature). That is part of the relation of the finite layer to the measurable one
+  (plan task 7.2). Not stated in Lean yet.
 
-**The product of plan task 2.19 (b) (proposal; nothing proved).** For two forms with the time in the
-state, in which the time of the pre-event state is the time of the event: from the product state,
-both components draw their next pre-event state; the component whose event comes first moves, and
-the other's draw stays pending in the product state, which the information maps of the movers do not
-read. The components are independent, so drawing the other's next event in advance does not change
-the joint law of the two streams of events. Over the finite layer the product is a finite form,
-since a pending draw is one of finitely many. Ties need an order of the components or one joint
-sub-move (task 2.19 (b)). Between its events a component is at the state at its last event: a mover
-of the other component who observes it then sees that state, not one between the two events, which
-the finite layer does not represent. For forms whose every law is one clock whose rate depends on
-the source state only, the product needs no time: the race of two clocks is a clock, and the winner
-is component i with the probability Λ^i/(Λ¹ + Λ²).
+**The product of plan task 2.19 (b) (proposal; nothing proved in Lean).** For two forms with the
+time in the state whose dynamics (pre-event kernel, landing kernel, laws) read only their own
+component: from the product state, the component that moved last draws its next event (both at the
+start); the component whose event comes first moves, and the other's draw stays pending in the
+product state. Nothing of the product reads the pending draw: not the information maps, and not the
+state policies, the staged choices (`withChoice`, `gacMinOver`, `gacMaxOver`) or the ambiguity
+movers, which read the whole state; a product with an ambiguity mover and two states that differ
+only in the pending draw does not satisfy `AmbiguityObservesState` as defined, and the views and
+metrics that assume it need a version up to the pending draw. The movers of one component may
+observe the other component's state at its last event and its time. Then the joint law of the two
+streams of events is the law obtained by drawing the other's next event afresh, given its age, after
+every event (ruling 48 (b)), also when the movers observe the other component; without observation
+it is the law of the two forms run independently and merged by time **[checked]** (an exact
+computation on two forms with fixed durations and ties, and 10⁶ draws of a fixed duration against a
+clock; a construction in which the loser forgets its age gives another law). The race reads the time
+of each component's next event when that event is drawn: the pre-event state of the first draw of an
+event records the time of the event; under condition 1 of Section 2.5 the duration of an event is a
+function of the state at its start and of its first draw, and the time of the state advances on the
+move that ends the event (`TimeInState`). Forms in which every event is one move satisfy this with
+the time of the pre-event state equal to the time of the event. The start states carry the same
+time; the time of the product is that of its last event, and a pending draw is never earlier, so
+every product move has a duration ≥ 0. Over the finite layer the product is a finite form, since a
+pending draw is one of finitely many, and the sum of the two ranks is a rank. Ties need an order of
+the components or one joint sub-move (task 2.19 (b)); with observing movers the law depends on the
+order, and a component whose last move did not end an event moves first (no event of the other comes
+between the sub-moves of one event). Between its events a component is at the state at its last
+event: a mover of the other component who observes it then sees that state, not one between the two
+events, which the finite layer does not represent. For forms whose every law is one clock whose rate
+depends on the source state only, the product needs neither the time nor a pending draw: the race of
+two clocks is a clock of the rate Λ¹ + Λ², the winner is component i with the probability
+Λ^i/(Λ¹ + Λ²), and the loser's remaining wait is again its clock **[checked]** (exact integrals).
+The condition on the rate is needed: if the two moves of a state have clocks of the rates 1 and 3,
+each with the probability 1/2, against a clock of the rate 2, then after the other component's event
+the pending move is the slow one with the probability 5/8, not 1/2.
 
 **Results that stay with the finite family** (plan task 2.19 (a), by hand, checked independently):
 its closure under races, and what a closed family over a field without an exponential needs. They
 are results about one instance, not requirements of the framework.
 
-**What changes in the files** (the patch):
+**What changed in the files**:
 
 | Declaration | Change |
 |---|---|
@@ -1115,10 +1161,10 @@ are results about one instance, not requirements of the framework.
 | `InstantSubmoves` | `NoWait.noWait` in place of `WaitLaw.none`; asks `[NoWait D]` in place of `[One K]` |
 | `TimeInState` | new named predicate |
 | `NoWait`, `WaitWF`, the two instances of the finite family, `WaitLaw.noWait_eq`, `WaitLaw.waitWF_iff`, `WaitLaw.decWaitWF` | new, in `Core/Wait.lean` |
-| `Core/Fin.lean` up to the change of scalars, `Metrics/Goals.lean` up to `gac_mapK` | generic in `D` (variables and binders) |
+| `Core/Fin.lean` up to the change of scalars, and `Staged.value_map`; `Metrics/Goals.lean` except its six `_mapK` lemmas | generic in `D` (variables and binders; `Staged.value_map` in two law types `D`, `D'`) |
 | `mapK`, `wf_mapK_iff`, the `_mapK` lemmas | unchanged, for the finite family |
 | `EventGameForm.stepAtPMF` | generic in `D`, with `[WaitWF D]` |
-| `Bridges/Mathlib.lean` | the instances for `ProbabilityMeasure ℝ≥0`, `ProbabilityMeasure.fixedWait`, `laplaceWeight` and its four lemmas |
+| `Bridges/Mathlib.lean` | the instances for `ProbabilityMeasure ℝ≥0`, `ProbabilityMeasure.fixedWait`, `laplaceWeight` and its six lemmas |
 | `Trial/`, `Examples/`, `Audit/` | unchanged |
 
 ## 3. Joint policies (rulings 4, 12, 17, 18)

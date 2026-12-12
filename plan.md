@@ -4332,36 +4332,38 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   acyclic anyway." So the core does not restrict the laws of waiting times to a family: the type of
   duration laws is a parameter of the event game form, a metric reads a law only through its weight
   function (Section 2.7 of `notes/model-design.md`), and the finite family of pieces
-  (`SafeAgents/Core/Wait.lean`) is one instance, for exact arithmetic over a field. Before
+  (`SafeAgents/Core/Wait.lean`) is one instance, for exact arithmetic over a field. Done before
   Checkpoint 2, since it changes the core: specified in Section 2.14 of `notes/model-design.md` (the
   type `D` of laws a parameter with the finite family as default; the classes `NoWait` and `WaitWF`,
   which are all that the core asks of `D`; the named predicate `TimeInState`; the instance of
   probability measures on [0, ∞) over the real numbers with the Laplace transform as the standard
-  weight), compiled with the gate passing and no trial file changed (patch in private
-  `drafts/core-ruling48/`); to be checked independently and applied in the core batch of the
-  checkpoint. The race of two laws is not asked of `D`: the product of (b) is defined on forms with
-  the time in the state. Results that stay about the finite family as an instance (by hand; checked
-  independently on 11 December 2026 in the private check of the review of weaker forms, and
-  corrected): the race of two clocks is a clock, and that of a clock with a fixed duration is the
-  mixture of Section 2.2, so the waits of two states that are one race each race to one race, within
-  the family; the race of a cut clock, as a law, with a clock or with a cut clock is not in the
-  family (the density of the minimum continues to negative values, which no finite mixture of finite
-  sequences of the pieces does); since a law is attached to a move, a product that races the laws of
-  drawn moves leaves the family even for single pieces; only clocks are memoryless; the laws whose
-  densities are, on finitely many intervals, sums of polynomials times exponentials, with finitely
-  many atoms, are closed under sums, mixtures, and minima and maxima of independent laws, and over a
-  field without an exponential need a table of numbers E(r, d) for e^(−r·d) with E(r + r′, d) = E(r,
-  d) E(r′, d) and E(r, d + d′) = E(r, d) E(r, d′), and the non-negativity of densities, as named
-  properties. (b) *Define the product* on the event game form: states, with the world time in the
-  state (ruling 48 (b): the age of a pending wait is the current time minus the time at which it
-  began); the race; the information of the movers; simultaneous events (events of duration 0, ties):
-  an order of the components or one joint sub-move; goals g¹ × g²; goal-wise product policies. (c)
-  *State:* on models of the first domain with equal horizons it is the synchronous product; sampled
-  at common ticks under product policies, its law at the ticks is the product of the sampled
-  components (ruling 47 (d); the private review of weaker forms, Section 2.10, by hand and checked
-  by computation). (d) *The composition axioms on it* (private review of weaker forms, Section 2.10;
-  by hand, checked by computation and independently): (I7) fails for (1) and (2) at every rate above
-  0 (persistent goals: a pair's capability E e^(−ω max(τ₁, τ₂)) is at least C¹ · C², with equality
+  weight), checked independently on 12 December 2026 (one error: `TimeInState` with a fixed duration
+  on every move excluded every form with a sub-move; it now puts the duration on the moves that end
+  an event and keeps the time along sub-moves), and in the library since 12 December 2026 as the
+  core batch of the checkpoint, with no trial file changed. The race of two laws is not asked of
+  `D`: the product of (b) is defined on forms with the time in the state. Results that stay about
+  the finite family as an instance (by hand; checked independently on 11 December 2026 in the
+  private check of the review of weaker forms, and corrected): the race of two clocks is a clock,
+  and that of a clock with a fixed duration is the mixture of Section 2.2, so the waits of two
+  states that are one race each race to one race, within the family; the race of a cut clock, as a
+  law, with a clock or with a cut clock is not in the family (the density of the minimum continues
+  to negative values, which no finite mixture of finite sequences of the pieces does); since a law
+  is attached to a move, a product that races the laws of drawn moves leaves the family even for
+  single pieces; only clocks are memoryless; the laws whose densities are, on finitely many
+  intervals, sums of polynomials times exponentials, with finitely many atoms, are closed under
+  sums, mixtures, and minima and maxima of independent laws, and over a field without an exponential
+  need a table of numbers E(r, d) for e^(−r·d) with E(r + r′, d) = E(r, d) E(r′, d) and E(r,
+  d + d′) = E(r, d) E(r, d′), and the non-negativity of densities, as named properties. (b) *Define
+  the product* on the event game form: states, with the world time in the state (ruling 48 (b): the
+  age of a pending wait is the current time minus the time at which it began); the race; the
+  information of the movers; simultaneous events (events of duration 0, ties): an order of the
+  components or one joint sub-move; goals g¹ × g²; goal-wise product policies. (c) *State:* on
+  models of the first domain with equal horizons it is the synchronous product; sampled at common
+  ticks under product policies, its law at the ticks is the product of the sampled components
+  (ruling 47 (d); the private review of weaker forms, Section 2.10, by hand and checked by
+  computation). (d) *The composition axioms on it* (private review of weaker forms, Section 2.10; by
+  hand, checked by computation and independently): (I7) fails for (1) and (2) at every rate above 0
+  (persistent goals: a pair's capability E e^(−ω max(τ₁, τ₂)) is at least C¹ · C², with equality
   only where one goal holds now); for a component decided at once (one event of duration 0, then
   static) capabilities multiply exactly, and with the first claim of Proposition 2 that form of (I7)
   forces equation (2) on (G1) models, without a delay axiom. Status: added under ruling 47 (11
