@@ -63,7 +63,10 @@ Lean process at a time (`flock /tmp/lean.lock`).
 by the agent; the main session reviews, runs the gate, adds it to `Trial/README.md`, commits),
 progress private `drafts/part-f/PROGRESS.md`; (2) the comparison of question 13: brief private
 `drafts/briefs-2026-12-12/brief-compare.md`, output private `drafts/part-f/COMPARISON-q13.md` and
-`drafts/part-e/PredicateSample.lean`; (3) the
+`drafts/part-e/PredicateSample.lean`; (3) task 2.2 (steerability), phase 1, the specification
+only: brief private `drafts/briefs-2026-12-12/brief-steer.md`, output public `notes/steerability.md`
+(left uncommitted; the main session reviews and commits it, then sends phase 2, the trial files),
+progress private `drafts/task-2.2/PROGRESS.md`; (4) the
 independent check of `GAPS.md` (the user's three gap proposals for the report on weaker forms,
 examined by an agent on 11 December; summary table at its top; texts R1 to R6 for `report.md` and
 the wording for `notes/normative-parameters.md` at its end): brief private
