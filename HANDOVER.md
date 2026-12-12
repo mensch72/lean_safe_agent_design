@@ -70,9 +70,11 @@ responsibility bridge, both directions; ruling 49), phase 1, the specification: 
 editing it), output public `notes/responsibility-bridge.md` (left untracked for the main session's
 review), progress private `drafts/task-2.3/PROGRESS.md`; phase 2 (the trial files `Trial/Resp/`)
 is sent after the review. (4) tasks 2.9 and 2.13 (two-level models: hierarchy; an entity as a
-player), phase 1, the specification: brief private `drafts/briefs-2026-12-12/brief-hierarchy.md`,
-output public `notes/two-level-models.md` (untracked until reviewed), progress private
-`drafts/task-2.9/PROGRESS.md`; phase 2 (`Trial/Levels/`) after the review. (5) tasks 2.5, 2.6 and 2.10 (the AI player's
+player): the specification `notes/two-level-models.md` is reviewed and committed (`c43f8a6`;
+questions D22, D23); phase 2 running since about 14:15 UTC (`Trial/Levels/Hierarchy.lean`,
+`Entity.lean`, left untracked for the gate), with one change sent: `macroForm` over a class of
+laws with mixture and concatenation (ruling 48), the finite family as an instance; brief private
+`drafts/briefs-2026-12-12/brief-hierarchy.md`, progress private `drafts/task-2.9/PROGRESS.md`. (5) tasks 2.5, 2.6 and 2.10 (the AI player's
 mind: memory and Bayes filter, model codes, an embedded AI player), phase 1, the specification:
 brief private `drafts/briefs-2026-12-12/brief-mind.md`, output public `notes/mind.md` (untracked
 until reviewed), progress private `drafts/task-2.5/PROGRESS.md`; phase 2 (`Trial/Mind/`) after the
