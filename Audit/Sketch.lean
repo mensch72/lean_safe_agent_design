@@ -1,5 +1,7 @@
 import Audit.Axioms
 import Trial.CoreSketch.Views
+import Trial.Examples.Design
+import Trial.Examples.Grid
 import Trial.Models.Discount
 import Trial.Models.Inputs
 import Trial.Power.Data

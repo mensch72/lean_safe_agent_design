@@ -21,8 +21,8 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 12 December 2026, about 18:35 UTC. Stage 2 (plan Version 3, approved by the user);
-tasks 2.14, 2.2, 2.8, 2.16 and 2.1 (a) to (f) are done; the batch that applies the model design is
+Last update: 12 December 2026, about 19:15 UTC. Stage 2 (plan Version 3, approved by the user);
+tasks 2.14, 2.2, 2.8, 2.12, 2.16 and 2.1 (a) to (f) are done (2.17 measured, its remedy open); the batch that applies the model design is
 complete; rulings 39 to 49 are recorded. No question to the user is open. The gate of Checkpoint
 2 is the user's review of the *statements* of task 2.1 (b) to (e).
 
@@ -61,11 +61,10 @@ compile with `flock /tmp/lean.lock ./lc.sh <file>` in private `drafts/part-e/` (
 Lean process at a time (`flock /tmp/lean.lock`).
 
 **Agents running (if this session is gone, restart each from its brief and its PROGRESS.md):**
-(1) tasks 2.12 and 2.17 (design counterexamples, large grid model): brief private
-`drafts/briefs-2026-12-12/brief-design-examples.md`, outputs public `notes/design-examples.md` and
-`Trial/Examples/` (left uncommitted; the main session reviews, gates, commits), progress private
-`drafts/task-2.12/PROGRESS.md`; (2) tasks 2.8 and 2.16: done, see below; (3) task 2.3 (the
-responsibility bridge, both directions; ruling 49), phase 1, the specification: brief private
+(1) tasks 2.12 and 2.17: done, see below; (2) tasks 2.8 and 2.16: done, see below; (3) task 2.3 (the
+responsibility bridge, both directions; ruling 49), phase 2 running since about 19:00 UTC
+(`Trial/Resp/Unfold.lean`, `Embed.lean`, `Examples.lean`, left untracked for the gate); phase 1,
+the specification (done): brief private
 `drafts/briefs-2026-12-12/brief-resp.md` (it allows reading and building `Responsibility/`, never
 editing it), output public `notes/responsibility-bridge.md` (left untracked for the main session's
 review), progress private `drafts/task-2.3/PROGRESS.md`; phase 2 (the trial files `Trial/Resp/`)
@@ -103,6 +102,18 @@ the private repository after every event, and backs up untracked public outputs 
 
 **Usage limit 12 December, about 09:30 UTC:** the agents of tasks 2.12/2.17 and 2.8/2.16 stopped
 right after starting; the limit reset at 13:20 UTC and both were resumed at 13:25 UTC.
+
+**Done 12 December, about 19:10 UTC: tasks 2.12 and 2.17** (public `Trial/Examples/Design.lean`,
+`Trial/Examples/Grid.lean`, through the gate, both in the audit; result `notes/design-examples.md`,
+Section 8): the counterexamples (a) to (d) and the three pitfalls proved (example (a) is the
+step's own, the note's remark not being public); the grid of 2,440 states takes about two minutes
+to check, the lookups dominate the table, and `reachableStates` does not evaluate in the kernel
+(plan L15 "Result (task 2.17 …)"); the remedy (a table by rank layers or a search tree) is open.
+
+**Task 2.3, phase 1 done (about 19:00 UTC):** the specification `notes/responsibility-bridge.md` is
+reviewed and committed (`5b71bbe`); questions C33 (the waypoint flag of an embedded tree, no
+default, needed at task 4.4) and D24 (a copy of `GTree.PosProb` in the trial, default);
+`DECISIONS.md` Section 6 records the copies under plan rule 28. Phase 2 (`Trial/Resp/`) running.
 
 **Done 12 December, about 13:50 UTC: tasks 2.8 and 2.16 (aspiration)** (public
 `Trial/Aspiration/SetValued.lean`, `Trial/Aspiration/Rule.lean`, through the gate; specification

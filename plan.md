@@ -3559,6 +3559,10 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   or a search tree.
   Open (Stage 1): a function that lists the reachable states in an order the table accepts, with a
   proof that its output passes `closedB`.
+  Result (task 2.17, 12 December 2026): the test applies on both counts. On a grid with 2,440
+  states the lookups take about 35 of the 60 s of the table, and `reachableStates` does not
+  evaluate in the kernel (its sort is defined by well-founded recursion). The remedy is still to
+  be tried (task 2.17).
 - **L16. Views and bridges** (fixed in Stage 0; tested by the trial definitions of Stage 2). Views
   are rooted functions above the core. The tree view `treeView` unfolds a game form from a start
   state, for a set of opened movers and a profile, into the responsibility library's tree type
@@ -4323,6 +4327,15 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   who cannot act has a closed form, which is the reference value for (c); uniformisation
   preserves expected discounted values but adds waypoints, and so changes counts; events that
   coincide are resolved by a fixed order plus hidden information.
+  Done (12 December 2026; specification and result in `notes/design-examples.md`):
+  `Trial/Examples/Design.lean`, all proved, no core change. (a) With an example of this step (the
+  note's remark is not public): equal return laws under every legal policy, counts 21/16 against
+  173/128, constants 5/4 against 41/32, kernels 1/16 against 9/128. (b) 5/4 against 7/4 with every
+  move a waypoint. (c) The closed form for every n, unbounded without flags, 1 + (gⁿ)² with them.
+  The pitfalls: uniformisation keeps GAC (the Laplace identity at every rate) and changes the count
+  from 5/4 to 11/8; both orders of coincident events with hidden information give GAC 1/2, 1 if
+  the human observes. (d) The rule plays (A, A′) with cost 47/36; (A, B′) has 1237/950, the least
+  of the four pure policies, so the rule does not maximise L.
 - 2.13 An entity as a player (Section 5.1): a two-level example in which one coarse player stands
   for two finer players (two humans in a household, or a fleet of two robots); the condition that
   the coarse player's behaviour is realisable by its members; the members' additive quantity as an
@@ -4366,6 +4379,13 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   of task 1.12 can be produced at acceptable cost and whether the lookup in the table, whose cost
   grows with the square of the number of listed states, dominates; if it does, a table indexed by
   layers of the rank or by a search tree is tried.
+  Measured (12 December 2026; `notes/design-examples.md`, Section 8): `Trial/Examples/Grid.lean`,
+  a grid with 2,440 states, all proved; the file takes 117 s, of which `closedB` 39 s and the table
+  of GAC 60 s, about 35 s of it the lookups, so the lookup dominates. `reachableStates` (task 1.12)
+  does not evaluate in the kernel: its sort `List.mergeSort` is defined by well-founded recursion,
+  and the search alone took 65 s on 185 states; the file uses a generated list, whose check holds by
+  the general theorem. Open: the remedy, a table indexed by layers of the rank or by a search tree,
+  and a listing of the reachable states that the kernel evaluates.
 - 2.18 The batch move into the layout of Section 7.3 (decision 17), after the trials of tasks 2.1
   and 2.2 and before the checkpoint (questions 11 and 12 of Section 10 are answered). One existing
   file moves: `Metrics/Goals.lean` is split. Goal labels, meaning maps, goal specifications and the
