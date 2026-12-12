@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 12 December 2026, about 05:30 UTC. Stage 2 (plan Version 3, approved by the user);
+Last update: 12 December 2026, about 04:15 UTC. Stage 2 (plan Version 3, approved by the user);
 task 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is
 complete; rulings 39 to 48 are recorded. **Nothing is asked of the user.** The gate of Checkpoint
 2 is the user's review of the *statements* of task 2.1 (b) to (e).
@@ -57,7 +57,13 @@ Power/Sync.lean 805, 810, 817, 828, 848; Power/Operations.lean 313, 454, 463, 14
 compile with `flock /tmp/lean.lock ./lc.sh <file>` in private `drafts/part-e/` (about 22 s). One
 Lean process at a time (`flock /tmp/lean.lock`).
 
-**Agent running (if this session is gone, restart it from its brief and its PROGRESS.md):** the
+**Agents running (if this session is gone, restart each from its brief and its PROGRESS.md):**
+(1) part (f) of task 2.1, the shape tests: brief private
+`drafts/briefs-2026-12-12/brief-shape.md`, output public `Trial/Power/Shape.lean` (left uncommitted
+by the agent; the main session reviews, runs the gate, adds it to `Trial/README.md`, commits),
+progress private `drafts/part-f/PROGRESS.md`; (2) the comparison of question 13: brief private
+`drafts/briefs-2026-12-12/brief-compare.md`, output private `drafts/part-f/COMPARISON-q13.md` and
+`drafts/part-e/PredicateSample.lean`; (3) the
 independent check of `GAPS.md` (the user's three gap proposals for the report on weaker forms,
 examined by an agent on 11 December; summary table at its top; texts R1 to R6 for `report.md` and
 the wording for `notes/normative-parameters.md` at its end): brief private
