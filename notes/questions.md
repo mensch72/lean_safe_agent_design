@@ -103,7 +103,8 @@ depends on it.
 - **Sources.** rt-process-Q1, -Q2, -VQ1, -VQ2, -D1, -D6, -M2; rt-note U1, U2, Q1; lit-design-VQ
   (reuse), -M3; gt-tooling-VQ1, -M5; plan q3; plan:1047–1053, 1523–1530.
 
-### A2. Decision 8: does "build on GameTheory wherever it fits" mean bridge theorems in a separate library?
+### A2. Decision 8: does "build on GameTheory wherever it fits" mean bridge theorems in a separate
+library?
 
 - **Question.** May decision 8 be read as: the main library never imports GameTheory; a separate
   bridge library connects the two by theorems, and the framework reuses GameTheory's conventions?
@@ -576,11 +577,11 @@ adopted).
   reported bits would be divided by ζ, one stated case changes side (N:500: ξ = 2 for ζ = 2) and
   the LP formula at N:836 changes.
 - *Options.* Any subset of the examples; η = 2 or η = 1; notes restated or not.
-- *Default.* Examples 1, 3 and 4 of Section 5.3 of the report `lit-dyncon` (exact examples built
-  on the note's Tree 1; they are the reporter's computations, not in the note) in Stage 3; the
-  note's Tree 1 as a fourth design counterexample over ℚ; the faulty-self example with task 3.6 once E4 is answered; Tree 3
-  in Stage 5 once C18 is answered; η = 2. The project records the translation between the scales
-  in its note on the materials and does not rewrite the notes.
+- *Default.* Examples 1, 3 and 4 of Section 5.3 of the report `lit-dyncon` (exact examples built on
+  the note's Tree 1; they are the reporter's computations, not in the note) in Stage 3; the note's
+  Tree 1 as a fourth design counterexample over ℚ; the faulty-self example with task 3.6 once E4 is
+  answered; Tree 3 in Stage 5 once C18 is answered; η = 2. The project records the translation
+  between the scales in its note on the materials and does not rewrite the notes.
 - *First needed.* Stage 3.
 - *Sources.* lit-dyncon-Q4, -VQ6, -D3, -M3; lit-traj-VQ (last sentence).
 
@@ -1486,12 +1487,13 @@ AP:386, 389, 406, 485, 497, 504.
 ### The responsibility material
 
 **E9. A stand-alone example file of the library does not compile.**
-`Responsibility/Examples/clbodm_GA_Standalone.lean:109–113`; `paper_v2/supplement/S4_repository.tex:14`.
+`Responsibility/Examples/clbodm_GA_Standalone.lean:109–113`;
+`paper_v2/supplement/S4_repository.tex:14`.
 - *Found.* The supplement presents the file as a self-contained copy of one complete proof. Its
   inductive type is declared with two parameters and used with three; the build fails, under the
-  library's own toolchain as well as under `v4.36.0`. The trial repaired a scratch copy by
-  editing 36 lines. The file is not reachable from the library's root file, so a build of
-  the root file does not show the error. Separately, `tools/rat_theorems.txt` is older than the sources.
+  library's own toolchain as well as under `v4.36.0`. The trial repaired a scratch copy by editing
+  36 lines. The file is not reachable from the library's root file, so a build of the root file does
+  not show the error. Separately, `tools/rat_theorems.txt` is older than the sources.
 - *Question.* Should the file be repaired in that repository now, or at its next change?
 - *Default.* No change by this project (plan Section 8.6); the repair is made in the library
   under its own rules, together with the next change there (A3).
@@ -1723,8 +1725,8 @@ NM:476–478, 584–585 (places as in lit-namdp-D8); `code/empo_tree.py:106–10
 | E | possible errors or gaps in the papers and notes | 21 |
 | | **Total** | **89** |
 
-Of these, 83 were found in Stage 0; B9 to B12 were added in Stage 2 (the review of 3 December 2026). C30 and C31 were
-added on 12 December 2026 (the specification of task 2.2).
+Of these, 83 were found in Stage 0; B9 to B12 were added in Stage 2 (the review of 3 December 2026).
+C30 and C31 were added on 12 December 2026 (the specification of task 2.2).
 
 Class C by stage: Stage 3: 3 (C1 to C3); Stage 4: 15 (C4 to C16, C30, C31); Stages 3 and 4: 1 (C17);
 Stage 5: 3 (C18 to C20); Stage 6: 4 (C21 to C24); Stage 7: 1 (C25); Stage 9: 4 (C26 to C29).
