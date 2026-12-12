@@ -60,7 +60,12 @@ compile with `flock /tmp/lean.lock ./lc.sh <file>` in private `drafts/part-e/` (
 Lean process at a time (`flock /tmp/lean.lock`).
 
 **Agents running (if this session is gone, restart each from its brief and its PROGRESS.md):**
-none.
+(1) tasks 2.12 and 2.17 (design counterexamples, large grid model): brief private
+`drafts/briefs-2026-12-12/brief-design-examples.md`, outputs public `notes/design-examples.md` and
+`Trial/Examples/` (left uncommitted; the main session reviews, gates, commits), progress private
+`drafts/task-2.12/PROGRESS.md`; (2) tasks 2.8 and 2.16 (set-valued recursion, aspiration rule):
+brief private `drafts/briefs-2026-12-12/brief-setvalued.md`, outputs public `notes/aspiration.md`
+and `Trial/Aspiration/`, progress private `drafts/task-2.8/PROGRESS.md`.
 
 **Asked of the user on 12 December (not blocking):** the user noted that the worlds of the
 responsibility library (`Responsibility/Examples/`, `Fig1`, `Climate`, `Hook`, `Counterexamples`)
