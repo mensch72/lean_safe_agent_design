@@ -5634,7 +5634,10 @@ Ask each question when the stage in brackets begins, together with your proposal
     the encoding overhead of Section 4.7). If the two do not differ in this, the predicate is taken,
     because the later changes of the domain (decision 16) then change a predicate and not a type.
     The note of Checkpoint 2 states the comparison and the choice, and the user can overrule it
-    there.
+    there. Result (12 December 2026; `notes/power-axiomatics.md`, Section 6.5): applied as worded,
+    the criterion gives the type (code beyond the statements, type against predicate: 49 against
+    420 lines with helper lemmas, 36 against 90 without); what would change it is listed there,
+    chiefly the interpretation of the type in the general layer.
 14. (Stage 2, before task 2.1 (e) is closed) The three questions of `notes/model-design.md`, Section
     11.3: whether ρ = 1 is accepted for the candidates that are to satisfy the truncation axiom
     (rulings 29 and 31; recommended: yes, with ρ ≠ 1 kept as a candidate known to fail it); which of

@@ -120,10 +120,10 @@ up to f and F.
 Codes keep their meaning; a modified axiom gets a new code. All entries below are proposals, with
 hand derivations to be checked in Lean (steps A5 and A6); none is adopted.
 
-**Axioms that select the GAC form f = id, F = γ · id** (the user asked for them, 3 December
-2026; a hand derivation, to be checked in Lean; independence not yet examined). Write the form of
-Proposition 1 (C1–C6) as GAC(s) = F(E f(GAC(s′))) for s ∉ g ∪ T, normalised so that f(0) = 0, and let "fail" be a
-terminal state outside g (GAC = 0 by (C2)).
+**Axioms that select the GAC form f = id, F = γ · id** (the user asked for them, 3 December 2026; a
+hand derivation, to be checked in Lean; independence not yet examined). Write the form of
+Proposition 1 (C1–C6) as GAC(s) = F(E f(GAC(s′))) for s ∉ g ∪ T, normalised so that f(0) = 0, and
+let "fail" be a terminal state outside g (GAC = 0 by (C2)).
 
 - **(CF) Failure scaling.** Mixing the successor law with an independent probability 1 − p of
   "fail" multiplies GAC by p. Applied to a sure goal successor: F(p f(1)) = p F(f(1)) for
@@ -226,11 +226,11 @@ question, 3 December 2026; notes, not checked.)
     alone rescues (I7) on one-shot products only. That matches (T8) and (L5), which the paper
     states for one-shot games; (I7) and (P8) would need the same restriction, or (d) combined
     with (c).
-  - Open: which γ_h(Γ) are admissible. Multiplicativity under products suggests
-    γ_h(Γ) = exp(−c · d(Γ)) with d additive under products (for example d = ln of the number of
-    states, giving γ_h = |S|^(−c)); but a game's factorisation is not unique, and γ_h should not
-    change under relabelling, and presumably not under adding unreachable states, which would rule out a plain state
-    count. Also open: whether a game-dependent γ_h clashes with (C1) (GAC depends only on the
+  - Open: which γ_h(Γ) are admissible. Multiplicativity under products suggests γ_h(Γ) = exp(−c ·
+    d(Γ)) with d additive under products (for example d = ln of the number of states, giving γ_h =
+    |S|^(−c)); but a game's factorisation is not unique, and γ_h should not change under
+    relabelling, and presumably not under adding unreachable states, which would rule out a plain
+    state count. Also open: whether a game-dependent γ_h clashes with (C1) (GAC depends only on the
     probabilities of trajectories), and what it does to the comparison of γ_h^ζ with γ_r in the
     early-commitment argument.
 - *Which product fits a discrete game as the discretisation of a continuous one* (the user's
@@ -643,8 +643,9 @@ no play reaches are not constrained beyond their stage.
 **Statements** (without proof where the proof is not short; they are proved in Stage 3, task 3.1).
 
 1. The image of a well-formed form, under a time model with factors in [0, 1] and masses that are
-   not negative, is a well-formed event game form, with instantaneous sub-moves (`EventGameForm.InstantSubmoves`) and
-   with every play ending in a waypoint (`EventGameForm.WaypointBeforeEnd`).
+   not negative, is a well-formed event game form, with instantaneous sub-moves
+   (`EventGameForm.InstantSubmoves`) and with every play ending in a waypoint
+   (`EventGameForm.WaypointBeforeEnd`).
 2. Policies that are probabilities on the menus are carried to a legal profile.
 3. The data of a well-formed model are well-formed and flat, and the image lies in the domain:
    `IsSync` holds for the image, with the robot and the number of sub-moves made, under every time
@@ -1325,3 +1326,27 @@ this, the predicate is taken. Parts (c) and (d) exist in both representations
 
 The comparison is a result for the note of Checkpoint 2, where the user can overrule it. It
 quotes nothing of the unpublished paper.
+
+**Result of the comparison (12 December 2026; counted by an agent, not checked independently).**
+Every declaration of parts (c) and (d), with the parts of
+`Trial/Power/Sync.lean` and `Waypoints.lean` that they use, and a compiled sample of part (e) on
+the predicate (the readings of the level C and of (L5), 25 predicates) against the same
+predicates on the type, was classified as a mathematical statement, a cast, a transport lemma,
+or an auxiliary definition or helper lemma, and counted in lines of code without comments.
+Code beyond the mathematical statements, type against predicate: 49 against 420 lines with
+helper lemmas, 36 against 90 without them, 36 against 42 in definitions alone. The difference
+lies in part (d): the predicate proves closure under adding a goal and under the product along
+a matching clause by clause (`IsSync.addGoal`, `IsSync.prod`, with helper lemmas that take the
+moves of a product apart), where the type has most clauses by construction and states
+`SyncModel.prod_wf` without proof. In part (e) the auxiliary definitions correspond one to one
+(31 against 33 lines), and the statements on the predicate are 70 % longer: every situation
+carries the witnesses of `IsSync` and the clauses `h ∈ humans`, `stage x = 0`, (L5) a matching
+with four hypotheses, and every object the metric's discount rule. Applied as worded, the
+criterion gives the type. What would change it: the interpretation of the type in the general
+layer (325 lines of `Sync.lean`, five statements without proof), which parts (c) to (e) of the
+type need as soon as an axiom on the type is applied to an object of the general layer, such
+as a candidate of Stage 3; counted to the type, the totals are 374 against 420 before those
+open proofs. Further: the open proofs on the type (`prod_wf`, `addHuman_wf`, `prod_stepLaw`);
+the operations not written for the predicate (adding a human, the delay), without which (P4),
+and (I6) and (P5) in the reading with the delay, can be stated on the type only; and whether
+the length of a statement counts. The user can overrule the result at Checkpoint 2.
