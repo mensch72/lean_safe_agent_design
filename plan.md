@@ -4193,6 +4193,11 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   metrics, and Phase A of Stage 3 does not use them.
   The test of joint goal-conditioned policies under L11 is overtaken: the believed behaviour is a
   joint policy on the tuple of the information states (rulings 4 and 12).
+  Done (12 December 2026; specification and result in `notes/power-axiomatics.md`, Section 6.5):
+  `Trial/Power/Shape.lean`, five shape tests, all passed against the core as it is; the joint
+  recursion of decision 13 is local under two hypotheses on the rule, and what depends on the
+  source state of a move is the induced rule. The comparison of the two representations: applied
+  as worded, the criterion of question 13 gives the type (Section 10, question 13).
   GAC, the trajectory count, IP, PP, TP, LP, the exact layer and the power-law policy are not
   defined here (the user, 3 December 2026). They enter in Stage 3 after the axioms of their level
   (Phase B), as the forms the axioms select or as candidates in a verdict matrix; the questions

@@ -1327,6 +1327,40 @@ this, the predicate is taken. Parts (c) and (d) exist in both representations
 The comparison is a result for the note of Checkpoint 2, where the user can overrule it. It
 quotes nothing of the unpublished paper.
 
+**Result of the shape tests (12 December 2026).** `Trial/Power/Shape.lean` compiles with the
+options of the build, has no `sorry`, and is covered by the axiom audit (only `propext`,
+`Classical.choice`, `Quot.sound`). All five tests pass against the core as it is; no core change
+is needed. Each test's declarations are listed in the header of the file. Results for the note of
+Checkpoint 2:
+
+- (S1) The time integral reads a move's timing only through `hold`, for every type `D`; the
+  discounted length of a fixed wait is the integral of `exp (−ω t)` over `[0, d]` for both families
+  of laws; with the time in the state, the weight of a move needs only `χ 0 = 1`, and the weight of
+  a history is the factor of the time from its start to its end.
+- (S2) The positive form and the moment pair for ρ = 2 need nothing of the model beyond `hold`;
+  the moment pair needs a second weight of the same law, which the metric computes. Correction of
+  the specification: the logarithmic form is `−logb 2` of `f x` plus the value of (S2a), the
+  expected sum with the start state included (positive when `f > 0`); `−logb 2` of the value of
+  (S2a) alone is not the value of such a recursion, since that value is 0 at terminal states.
+- (S3) A goal given by an automaton is a staged recursion with values in functions of the
+  automaton state, without a product of the form with the automaton; for sequence goals it equals
+  `seqCap` (`autoCap_seq`, proved).
+- (S4) The policy of a decision rule that reads the state is evaluated like every state policy; on
+  a small form it is the lift of no joint policy.
+- (S5) The joint recursion of decision 13 is local under the two hypotheses on the rule; the
+  operator that L12 expected to be not local is local. What depends on the source state is the
+  induced rule: when the scores do not read the source, it is a state policy and every component
+  is a linear value under it (the aggregate component: its contribution at the state plus such a
+  value, since `Staged.linear` has contributions on moves only); on a small form the scores read
+  the source and the induced rule is no state policy, while the recursion stays local. This bears
+  on decision 13: a policy model of the AI players that is a function of metrics which read the
+  source state of a move is a function of the pending move, not a state policy.
+
+Choices of the file, easy to reverse: the hypothesis on the weight of fixed waits is asked for every
+duration; positivity hypotheses are pointwise on all data; the data of the joint recursion are one
+record (`JointSpec`) over a commutative ring; the induced rule is taken from the value with the
+continuation 0 below the rank; `argmaxRule` serves only the examples.
+
 **Result of the comparison (12 December 2026; counted by an agent, not checked independently).**
 Every declaration of parts (c) and (d), with the parts of
 `Trial/Power/Sync.lean` and `Waypoints.lean` that they use, and a compiled sample of part (e) on

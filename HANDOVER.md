@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 12 December 2026, about 09:00 UTC. Stage 2 (plan Version 3, approved by the user);
+Last update: 12 December 2026, about 08:55 UTC. Stage 2 (plan Version 3, approved by the user);
 task 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is
 complete; rulings 39 to 48 are recorded. **Nothing is asked of the user.** The gate of Checkpoint
 2 is the user's review of the *statements* of task 2.1 (b) to (e).
@@ -54,19 +54,22 @@ an event; ten corrections, all applied). The gate passes (1498 / 567 declaration
 browser regenerated.
 
 **Lean (this container):** Lean 4.36.0 via elan; `lake exe cache get` done; `lake build` passes
-(about 37 s); `lake build Trial` passes with 10 known `sorry` (GameTheoryBridge.lean:409;
+(about 37 s); `lake build Trial` passes with 10 known `sorry` (the audit covers 864 `Trial` declarations) (GameTheoryBridge.lean:409;
 Power/Sync.lean 805, 810, 817, 828, 848; Power/Operations.lean 313, 454, 463, 1483). Part (e) drafts
 compile with `flock /tmp/lean.lock ./lc.sh <file>` in private `drafts/part-e/` (about 22 s). One
 Lean process at a time (`flock /tmp/lean.lock`).
 
 **Agents running (if this session is gone, restart each from its brief and its PROGRESS.md):**
-(1) part (f) of task 2.1, the shape tests: brief private
-`drafts/briefs-2026-12-12/brief-shape.md`, output public `Trial/Power/Shape.lean` (left uncommitted
-by the agent; the main session reviews, runs the gate, adds it to `Trial/README.md`, commits),
-progress private `drafts/part-f/PROGRESS.md`; (2) task 2.2 (steerability), phase 1, the specification
+(1) task 2.2 (steerability), phase 1, the specification
 only: brief private `drafts/briefs-2026-12-12/brief-steer.md`, output public `notes/steerability.md`
 (left uncommitted; the main session reviews and commits it, then sends phase 2, the trial files),
 progress private `drafts/task-2.2/PROGRESS.md`.
+
+**Done 12 December, about 08:50 UTC: part (f) of task 2.1, the shape tests** (public
+`Trial/Power/Shape.lean`, through the gate; result in `notes/power-axiomatics.md`, Section 6.5):
+all five pass against the core as it is; the joint recursion of decision 13 is local under two
+hypotheses on the rule, and what depends on the source state is the induced rule. Task 2.1 is
+done except for the user's review of the statements of (b) to (e).
 
 **Done 12 December, about 09:00 UTC: the comparison of question 13** (private
 `drafts/part-f/COMPARISON-q13.md`; sample `drafts/part-e/PredicateSample.lean`, compiled): applied
