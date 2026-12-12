@@ -4223,6 +4223,11 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   note's Propositions 2, 3, 7, 9(a) and equation (16), or also takes in the results that tie
   steerability to human power (its Theorem 1 and Propositions 10 to 13). Working default: the
   narrow scope; the links to human power are a later, optional task.
+  Done (12 December 2026; specification and result in `notes/steerability.md`):
+  `Trial/Steer/Strategic.lean` and `Trial/Steer/Sequential.lean`; the tests of L6 (goals that
+  read actions, by an automaton) and L12 (the prevention capability and the worst-path product are
+  local) pass without a core change; the strand reads nothing of `Metrics/Goals.lean` (task 2.18);
+  the statements of the note are left for task 4.5; questions C30 and C31 have no working default.
 - 2.3 Responsibility: the unfolding into the tree type of `responsibility_theory`, from a start
   state and for a given set of opened movers (default; question C5). It assumes the label
   condition, that no label occurs twice among the decision moves of the opened players on a

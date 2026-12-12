@@ -559,3 +559,45 @@ mostly on the image `toGame` and its agreement statements.
    of 3 December 2026 recorded in question C14 and plan task 4.5.
 6. Prevention goals need a goal that reads actions. The existing `seqCap` reads landing states. An
    automaton on the generic `Staged` serves without a change of the core (Sections 3.2 and 4).
+
+---
+
+## 9. Result (12 December 2026)
+
+Both trial files compile with the options of the build; the gate passes. The files change nothing
+in the core or in the other trial files. They have `sorry` (allowed in `Trial/`), so the axiom audit
+does not cover them.
+
+- `Trial/Steer/Strategic.lean` (part (A)): proved are the linking lemmas between the count-level
+  and the logarithmic forms, parts of Propositions 2 and 7 (`prop2a_count`, `prop2c`,
+  `prop7a_count`, `prop7a_real`, the first claim of 7(b) directly, `prop7b_prod` from
+  `prop8a_prod`), `deficit_flatten`, `fleet0Count_one` and `prop9a_setting` from `prop9a_real`;
+  14 statements of the note are left for task 4.5; kernel-evaluated examples.
+- `Trial/Steer/Sequential.lean` (part (B)): proved are locality, the defining equations and
+  uniqueness of the move-reading automaton and of its optimum, the value as the mass of the
+  accepted histories under the path law (`autoValue_eq_pathLaw`), the recursions R_e and the pair
+  (R_e, R_0) as one linear system over K × K, the worst-path product (locality, equation), and, for
+  the image of the note's model under reading (iii), well-formedness (`toGame_wf`), layering, one
+  robot move per event and the observation of the state; 14 statements are left for task 4.5
+  (Proposition 3, the agreement of the note's recursions with the exact capability, and of the
+  image with the type).
+
+Findings for the note of Checkpoint 2, beyond Section 8:
+
+1. Question E13, evaluated by the kernel on a small model: recursion (11) gives 1/4, while the
+   exact capability and the optimum on the image (by the table evaluator) both give 1/2.
+2. The test of L12 for this strand passes: the prevention capability and the worst-path product
+   are local staged recursions; no core change is needed. The test of L6 passes for goals that
+   read actions: an automaton on the generic staged recursion serves, and `seqCap` is not read
+   (task 2.18: the strand reads nothing of `Metrics/Goals.lean`).
+3. Choice 4 is kept: the state-reading automaton of the shape test (S3) cannot lose a goal and
+   reads only waypoint landings, so the two automata stay apart; a common definition is a point
+   for the checkpoint.
+
+Choices of the files, easy to reverse (in addition to Section 6.3): `OneRobotMovePerEvent` takes a
+start state; the horizon is an explicit argument of `prevNext`; overseer actions map to a default
+cell; the overseer's information state is `Option St`; intermediate states after an action off the
+menu have no draw; one behaviour type for all robots, and the capability of no strategy is 0; the
+merges take their blocks through a permutation hypothesis; `Transfer` reads (sP6) as in Table 1 of
+the note.
+

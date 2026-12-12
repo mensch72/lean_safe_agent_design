@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 12 December 2026, about 09:15 UTC. Stage 2 (plan Version 3, approved by the user);
+Last update: 12 December 2026, about 10:00 UTC. Stage 2 (plan Version 3, approved by the user);
 task 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is
 complete; rulings 39 to 48 are recorded. **One question to the user is open (example worlds; not blocking).** The gate of Checkpoint
 2 is the user's review of the *statements* of task 2.1 (b) to (e).
@@ -54,24 +54,26 @@ an event; ten corrections, all applied). The gate passes (1498 / 567 declaration
 browser regenerated.
 
 **Lean (this container):** Lean 4.36.0 via elan; `lake exe cache get` done; `lake build` passes
-(about 37 s); `lake build Trial` passes with 10 known `sorry` (the audit covers 864 `Trial` declarations) (GameTheoryBridge.lean:409;
+(about 37 s); `lake build Trial` passes with 10 known `sorry` plus 28 in `Trial/Steer/` (statements of the steerability note) (the audit covers 864 `Trial` declarations) (GameTheoryBridge.lean:409;
 Power/Sync.lean 805, 810, 817, 828, 848; Power/Operations.lean 313, 454, 463, 1483). Part (e) drafts
 compile with `flock /tmp/lean.lock ./lc.sh <file>` in private `drafts/part-e/` (about 22 s). One
 Lean process at a time (`flock /tmp/lean.lock`).
 
 **Agents running (if this session is gone, restart each from its brief and its PROGRESS.md):**
-(1) task 2.2 (steerability), phase 2, the trial files `Trial/Steer/Strategic.lean` and
-`Trial/Steer/Sequential.lean` (public, left uncommitted by the agent; the main session reviews,
-runs the gate, adds them to `Trial/README.md`, commits), from the specification
-`notes/steerability.md` (committed 12 December, public `0bd2c68`); brief private
-`drafts/briefs-2026-12-12/brief-steer.md` and the phase 2 message recorded in private
-`drafts/task-2.2/PROGRESS.md`. Questions C30 and C31 (no working default, neither blocks the step)
-are in `notes/questions.md`.
+none.
 
-**Asked of the user on 12 December (not blocking):** whether to add a set of small example worlds
-(several taken from the responsibility project: option removal, two keys, hand-over, hesitation
-with waiting times, majority with N humans, products of these; then containment) to the plan as a
-task and build a first batch now or after Checkpoint 2.
+**Asked of the user on 12 December (not blocking):** the user noted that the worlds of the
+responsibility library (`Responsibility/Examples/`, `Fig1`, `Climate`, `Hook`, `Counterexamples`)
+need no rewriting once a wrapper exists. Status given: the unfolding model → tree (task 2.3) exists
+against a structural copy of `GTree` (`Trial/CoreSketch/Views.lean`), proved for the toy only; the
+embedding tree → model (plan Section 5.7) has no task and no code. Asked: add the embedding to task
+2.3 as a recorded plan change and do task 2.3 now, against the real library (read and built, never
+edited)? Until answered, do not start it.
+
+**Done 12 December, about 10:00 UTC: task 2.2 (steerability)** (public `Trial/Steer/Strategic.lean`,
+`Trial/Steer/Sequential.lean`, through the gate; specification and result `notes/steerability.md`):
+the tests of L6 and L12 pass without a core change; the strand reads nothing of
+`Metrics/Goals.lean`; 28 statements of the note left as `sorry` for task 4.5; questions C30, C31.
 
 **Done 12 December, about 08:50 UTC: part (f) of task 2.1, the shape tests** (public
 `Trial/Power/Shape.lean`, through the gate; result in `notes/power-axiomatics.md`, Section 6.5):
