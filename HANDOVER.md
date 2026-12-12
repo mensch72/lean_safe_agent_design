@@ -21,13 +21,15 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 12 December 2026, about 04:15 UTC. Stage 2 (plan Version 3, approved by the user);
+Last update: 12 December 2026, about 08:30 UTC. Stage 2 (plan Version 3, approved by the user);
 task 2.14 and parts (a) to (d) of task 2.1 are done; the batch that applies the model design is
 complete; rulings 39 to 48 are recorded. **Nothing is asked of the user.** The gate of Checkpoint
 2 is the user's review of the *statements* of task 2.1 (b) to (e).
 
 **Overnight:** a usage limit stopped all agents at about 23:00 UTC on 11 December; it reset at
 03:20 UTC on 12 December, and the two check agents were resumed at 03:30 UTC.
+A second usage limit stopped the three agents of part (f) and task 2.2 at about 05:00 UTC on 12
+December; it reset at 08:20 UTC, and all three were resumed at 08:30 UTC.
 
 **Part (e) of task 2.1: redone (done 11 December, about 23:00 UTC).** The user: "all these findings
 should of course be formalised in lean". Private `drafts/part-e/`: every reading of an axiom is a
