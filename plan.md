@@ -2087,9 +2087,11 @@ Phase A of Stage 3 has selected a form for its level.
   the AI players that is a function of the power metrics: either their actual policy (power-law,
   aspiration-based, assistance-game or other) or a hypothetical one (passive, adversarial, or one
   that might turn harmful). Since the policy model at a state may depend on the power metrics of
-  later states, one backward induction computes both. Two parameters are kept apart: the policy
-  model under which power is evaluated, and the policy that generates the path law. They coincide
-  when power is evaluated under the actual policy. *Commitments* are a separate device: a commitment
+  later states, one backward induction computes both. The robot-policy basis is part of the
+  metric at two places (ruling 63, replacing "two parameters"): in capability (passive, planned,
+  adversarial, switching to passive or adversarial with a probability per unit of time, and
+  others) and in the aggregation of P over time and uncertainty in L (the same candidates); the
+  paper's form is "planned" in both. *Commitments* are a separate device: a commitment
   is a state component that restricts availability (L3), as in the paper, where commitments are
   restricted action sets in distinct states; a restriction holds even for a faulty robot, whereas a
   resolution lapses. Since the menu is a function of the label, a commitment restricts it only if
@@ -2950,9 +2952,9 @@ that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1
     Section 4.2 and L4 call this kernel the *landing kernel* (default; question D12).
 13. **Power under a policy model of the AI players** (decided). General: power is evaluated under a
     policy model of the AI players that is a function of the power metrics, actual or hypothetical
-    (Section 5.6). Two parameters are kept apart: the policy model under which power is evaluated,
-    and the policy that generates the path law; they coincide when power is evaluated under the
-    actual policy. Commitments are a separate device: a commitment is a state component that
+    (Section 5.6). The robot-policy basis is part of the metric at two places (ruling 63): in
+    capability and in the aggregation of P in L, each with the candidates passive, planned,
+    adversarial, switching and others; the paper's form is "planned" in both. Commitments are a separate device: a commitment is a state component that
     restricts availability (L3). The guarantee of Dima et al. (2025) needs a policy model that does
     not depend on the AI player's aspiration. *Freezes at Stage 3, revisited at Stage 8.*
 

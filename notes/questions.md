@@ -1306,6 +1306,10 @@ register or in `NAMES.md` and can be revised there.
   reader's inference, to be proved.
 - *First needed.* Stage 2 (trial file 2.1); task 3.6.
 - *Sources.* lit-dyncon-VQ4, -D12, -M2.
+- *Answered (13 December 2026; ruling 63).* Not two free parameters: the robot-policy basis is part
+  of the metric, once in capability and once in the aggregation of P in L, each with the candidates
+  passive, planned (the paper's), adversarial, switching and others. The candidate theorem stands
+  for a basis of capability that does not read the planned policy.
 
 **D10. The tie rule for infinitely strong maximisation (β_r = ∞).**
 - *Question.* Is the rule for β_r = ∞ the uniform distribution on the minimisers, or is the tie

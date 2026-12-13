@@ -1702,6 +1702,48 @@ domain is contained in it": it is the part with synchronous rounds, coverage and
 
 Applied (13 December 2026): `notes/main-domain.md` (QM1, QM2); ruling 56 (wording); plan task 2.20.
 
+### Ruling 63. The robot-policy basis of C and of L are candidates (question D9)
+
+Ruled on 13 December 2026, in the user's review of the Class D questions. D9 proposed two separate
+parameters: the policy model of the AI players under which power is evaluated, and the policy that
+generates the path law. The user objected that L is just as hypothetical as P, and that two
+unconditional robot policies as inputs make no sense; then: "we should define several candidates
+for C that differ in what robot policy the robot or analyst uses as a basis for its computation
+(passive, the one the robot actually plans to use, adversarial, or switching to passive/adversarial
+with some per-time probability, etc.). likewise, we should define several candidates for
+L-as-a-function-of-P that differ in what robot policy is used for the time-and-uncertainty
+aggregation of P."
+
+(a) Capability. A candidate C carries a robot-policy basis: the behaviour of the AI players under
+which the robot or the analyst computes the humans' capabilities. Candidates: passive, planned (the
+policy the robot plans to use; the paper's), adversarial, switching (the planned policy, left for
+the passive or the adversarial one with a given probability per unit of time), and others. Each
+basis gives a separate candidate (ruling 46); the basis is part of the object, as the discount rule
+is (ruling 57), not a free input. Since the objects of part (e) read the planned policy `πr`, a basis
+is a map from the planned policy to the policy evaluated (constant for passive), or a worst case
+over policies (adversarial).
+
+(b) Aggregation. A candidate L, as a function of P, carries a robot-policy basis for the
+aggregation of P over time and uncertainty, with the same candidates.
+
+(c) The paper's form is "planned" in both. Decision 13's sentence "Two parameters are kept apart:
+the policy model under which power is evaluated, and the policy that generates the path law" is
+replaced by (a) and (b). The candidate theorem of D9 now reads: with a basis of C that does not read
+the planned policy (passive, adversarial), the planned basis in L, ρ = 1 and β_r = ∞, committing in
+advance gains nothing (P is then a fixed function of the state, and the robot faces an ordinary
+Markov decision problem); task 3.6.
+
+(d) Not ruled; the specification proposes defaults for each: what "passive" is (a designated
+behaviour of the AI players, a datum of the model or of the metric); adversarial in C as one worst
+case per human and goal, or one adversarial behaviour against all at once; the adversary's
+information (the AI players' information states, or the state); switching once and for good, or
+afresh at each step; with "planned" in C or L the planned policy depends on the metrics, so one
+joint backward induction computes both (unique under the tie rule, D10); whether the basis is set
+for all AI players together or for each; in a modeller's model it concerns the open policies of the
+modeller's own movers (rulings 9, 17).
+
+Applied (13 December 2026): plan decision 13 and Section 5.6; question D9.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
