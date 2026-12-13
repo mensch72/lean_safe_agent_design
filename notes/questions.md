@@ -253,6 +253,8 @@ specification that follows from the answers is `model-design.md`.
   of β_r in the examples of Stage 3.
 - **Sources.** lit-empo-Q2; lit-design-Q2(a); gt-prob-Q2(b); lit-namdp-VQ6; lit-dyncon-D10 and
   the closing remark of its questions.
+- **Answered (13 December 2026; ruling 71).** Not fixed: "don't fix it, rather derive it from
+  suitable axioms". The forms are candidates, studied axiomatically.
 
 ### B3. Cyclic (stationary) examples: exact reproduction, or an event cut with an error bound?
 

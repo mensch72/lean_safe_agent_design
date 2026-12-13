@@ -1871,6 +1871,25 @@ Which robot policy goes with the rescaled L is question B2.
 
 Applied (13 December 2026): plan Section 3.3 and decision 7 (pointers); question B1.
 
+### Ruling 71. The robot's policy on the rescaled scale is derived from axioms (question B2)
+
+Ruled on 13 December 2026, in the user's answers to the questions needed at Stage 3. Asked which
+form the robot's power-law policy takes once L is rescaled (ruling 70): (a) the paper's formula
+applied literally to the rescaled L, (b) the paper's policy with β_r measured on the scale of the
+rescaled L, or (c) the paper's policy with the paper's β_r, the user answered: "don't fix it, rather
+derive it from suitable axioms".
+
+So, as for metrics (ruling 46) and updating rules (ruling 54), the decision rule of the AI players
+is studied axiomatically: (a), (b) and (c) are candidates (in the exact layer (b) and (c) are one
+definition with the exponent as a parameter; (a) is a different family), with candidate axioms on
+decision rules and theorems on which candidates satisfy which axioms and which axioms force which
+form. Candidate axioms to be specified include, for example, invariance of the chosen policy under a
+rescaling of L together with its parameter, dependence on an action only through the law of L at its
+successors, and a choice axiom of Luce's kind; none is required. Until the theorems exist, the trial
+and the examples state which candidate they use.
+
+Applied (13 December 2026): plan task 3.2; question B2.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

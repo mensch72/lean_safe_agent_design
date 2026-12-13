@@ -4791,11 +4791,12 @@ user's choice among the candidates. Until then a formula appears here only as a 
   Amendment (ruling 41, 10 December 2026, on question 1 of `notes/model-design.md`, Section 11.3):
   ρ = 1 is accepted for the candidates that are to satisfy the truncation axiom (rulings 29 and 31),
   and ρ ≠ 1 is kept as a candidate that is known to fail it.
-  Open (question B1; register S3-1): whether the logarithmic scales over ℝ stay the paper's, get the
-  proposed factors 1/ζ, 1/ξ and 1/(ηρ) with each level built on the normalised level below and 1/η
-  on T, or get them for I_h, P and L only. Working default: the exact layer is stated on count-level
-  quantities with natural exponents, which do not depend on the answer; until it is given, the
-  paper's symbols keep the paper's meaning.
+  Decided (ruling 70; question B1; register S3-1): the rescaled scales, each level built on the
+  rescaled level below, with 1/η on T as well; the exact layer is stated on count-level quantities
+  with natural exponents, which cover both scales, and the paper's symbols keep the paper's meaning,
+  the rescaled quantities carrying a mark. The robot's policy on the rescaled scale is not fixed
+  (ruling 71; question B2): the forms (a) to (c) of question B2 are candidates, with candidate
+  axioms on decision rules and theorems on which axioms force which form.
 - 3.3 Invariance of all metrics under relabelling of states, events and goal labels.
 - 3.6 Decision 13: power under a policy model of the AI player that depends on the metrics, actual
   and hypothetical, computed by one backward induction. Two parameters are kept apart: the policy
