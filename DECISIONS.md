@@ -1890,6 +1890,33 @@ and the examples state which candidate they use.
 
 Applied (13 December 2026): plan task 3.2; question B2.
 
+### Ruling 72. Corollary 1 for any initial level of individual power (question C2)
+
+Ruled on 13 December 2026, in the user's answers to the questions needed at Stage 3. Asked whether,
+on the rescaled scale of ruling 70, the "last bit" of Corollary 1 is a binary choice (bound k ≤
+2^(ξ/ζ) − 1) or one rescaled unit (bound k ≤ 2^ξ − 1), the user answered: "generalize it into a
+corollary about any initial level of I". The corollary is stated for an arbitrary initial level x of
+the individual power: reducing one person's power from x to 0 cannot be made up by raising the
+powers of k others, each at x, to any values. By hand, the bound is k ≤ 2^(ξx) − 1 on either scale
+with ξ in that scale's meaning (from k · 2^(−ξx) ≤ 1 − 2^(−ξx)); the two readings of the question
+are the cases x = 1/ζ and x = 1 on the rescaled scale, and the paper's statement the case x = 1 on
+its own. The log-free form is stated with 2^(−ξx) as the quantity; "bit" is kept for a binary
+choice.
+
+Applied (13 December 2026): plan task 3.7; question C2.
+
+### Ruling 73. The examples of the dynamic-consistency note with η = 1 (question C3)
+
+Ruled on 13 December 2026, in the user's answers to the questions needed at Stage 3. The default of
+C3 (which examples, at which stage) is kept, except the scale: the user chose "Use η = 1", so the
+examples are recomputed with η = 1 on the rescaled scale rather than with the note's η = 2. Their
+values are then in general irrational: the examples are stated over ℝ, with closed forms or
+certified bounds in place of the exact rationals, and the exact variant of Tree 1 recomputed in
+Stage 0 (1237/950 against 47/36) is recomputed. The notes themselves are not rewritten; the project
+records the conversion.
+
+Applied (13 December 2026): plan task 3.7 and the design examples (pointer); question C3.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

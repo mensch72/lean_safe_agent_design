@@ -4373,7 +4373,7 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   the dynamic-consistency note: the state-wise power-law rule with β_r = ∞ plays (A, A′),
   although (A, B′) has the lower cost at the root (1237/950 against the rule's 47/36, in an
   exact variant recomputed in Stage 0), so that the rule does not maximise L
-  (default; question C3).
+  (default; question C3; with η = 1 on the rescaled scale the values are recomputed, ruling 73).
   Three pitfalls named in the design document belong with these examples: the count of a human
   who cannot act has a closed form, which is the reference value for (c); uniformisation
   preserves expected discounted values but adds waypoints, and so changes counts; events that
@@ -4828,10 +4828,10 @@ user's choice among the candidates. Until then a formula appears here only as a 
   proof (question E1) (default; question E5). Proposition 9 is not scheduled before the user has
   fixed the reading of its proof, and the framework never states that the power-law policy maximises
   L (default; question E3). Choose the further results and examples with the user (question C3).
-  Open (question C2; register S3-1): if the proposed normalisation of the scales is adopted, "1 bit"
-  in Corollary 1 means either a binary choice, with the bound k ≤ 2^(ξ/ζ) − 1, or one unit of the
-  normalised I_h, with the bound k ≤ 2^ξ − 1. Working default: the corollary is stated in log-free
-  form for a binary choice, with a natural exponent, and "bit" is not used for the normalised unit.
+  Decided (ruling 72; question C2; register S3-1): Corollary 1 is stated for any initial level x of
+  individual power (by hand, the bound k ≤ 2^(ξx) − 1; a binary choice and one rescaled unit are the
+  cases x = 1/ζ and x = 1); "bit" means a binary choice. The examples of the dynamic-consistency
+  note are recomputed with η = 1 on the rescaled scale and stated over ℝ (ruling 73; question C3).
 - 3.9 Bridges to GameTheory, in the separate bridge library (decision 8; Section 7.3): the path law
   and the expected values at the weight 1 on every move (before the batch: at rate 0) of an embedded
   EMPO model agree with those of its image in GameTheory, with `FOSG.Game` as the target and

@@ -576,6 +576,8 @@ adopted).
   Reason: the log-free form is exact over ℚ and does not depend on the name of the unit.
 - *First needed.* Stage 3 (task 3.7).
 - *Sources.* lit-empo-Q3, -D16.
+- *Answered (13 December 2026; ruling 72).* "generalize it into a corollary about any initial
+  level of I": both readings are cases of it.
 
 **C3. Which examples of the dynamic-consistency note become Lean examples, and on which scale?**
 - *Question.* Nothing in that note is proved. Which of its examples should be stated and checked
@@ -592,6 +594,7 @@ adopted).
   between the scales in its note on the materials and does not rewrite the notes.
 - *First needed.* Stage 3.
 - *Sources.* lit-dyncon-Q4, -VQ6, -D3, -M3; lit-traj-VQ (last sentence).
+- *Answered (13 December 2026; ruling 73).* The default, with η = 1 in place of η = 2.
 
 ### Stage 4 (responsibility, steerability, ambiguity, groups)
 
