@@ -1139,6 +1139,7 @@ M3).
   depends on the rule says so.
 - *First needed.* Phase 2 of task 2.19.
 - *Sources.* `notes/parallel-evolution.md`, Sections 2.8, 4.1 and 7.2.
+- *Answered (13 December 2026; ruling 55).* (b), one joint event.
 
 ---
 

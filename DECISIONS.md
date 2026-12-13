@@ -1546,6 +1546,21 @@ aspiration crosses unobserved events), which is part of a candidate decision rul
 Applied (13 December 2026): `notes/questions.md` (C32, C34 to C36); plan task 2.5; the agent of
 tasks 2.5, 2.6 and 2.10 (phase 2) was told; HANDOVER.
 
+### Ruling 55. Simultaneous events of the two components form one joint event (question C37)
+
+Ruled on 13 December 2026. Asked whether, in the independent parallel evolution, events of the two
+components at the same instant are ordered (one counts as just before the other) or form one joint
+event in which neither component sees the other's result of that instant and goals are evaluated
+after both, the user chose "(b) one joint event". This matches ruling 53 (decisions declared
+simultaneous form one event) and the independence of the components.
+
+Consequences: the product of task 2.19 carries the pending draws in its state, so that a tie is
+known when the first of its events is drawn (the variant `parA` of `notes/parallel-evolution.md`,
+Section 2.10, and more); the order of the components is not the rule; the comparison with the
+synchronous product and the examples on ties are stated for the joint event.
+
+Applied (13 December 2026): `notes/questions.md` (C37); the agent of task 2.19 phase 2; HANDOVER.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
