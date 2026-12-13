@@ -2114,13 +2114,12 @@ Phase A of Stage 3 has selected a form for its level.
   with weighted actions: weighted by the actions' volume; ruling 64), which is the limit of the
   rule; under this hypothesis the joint backward induction has exactly one solution (question D10).
 
-  Open (question E4; register EM-1): the hypothetical model "one that might turn harmful" has no
-  agreed formula: the paper's sentence flips the signs of L(s′) and P(s) in logarithmic units, which
-  counts a corrupted future far below its true cost, while the dynamic-consistency note applies the
-  flips to the terms −2^(−L(s′)) and −2^(−η P(s)) of the paper's equation (7). Working default: this
-  policy model is not yet defined as the paper's; a working definition on the count-level cost
-  quantities follows the note, until the user has said whether the paper's sentence needs a
-  correction.
+  Settled (ruling 74 (c); question E4; register EM-1): the model "one that might turn harmful" is
+  the switching basis of rulings 63 and 69, from the planned policy to an adversarial or a reference
+  policy, at most once and for good. The paper's sentence, which flips the signs of L(s′) and P(s)
+  in logarithmic units and so counts a corrupted future far below its true cost, and the
+  dynamic-consistency note's flips of the terms −2^(−L(s′)) and −2^(−η P(s)) of equation (7) are not
+  defined in the framework.
 - **A caution for aspiration-driven AI players.** If the AI player follows an aspiration-based rule,
   the per-step term 2^(−η P(x_u)) of LP depends on its memory and is non-linear in its
   randomisation. Convexity of feasibility sets and the guarantee of Dima et al. (2025) are then no
@@ -2979,12 +2978,9 @@ that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1
     of a policy and, where the rule needs it, a memory update, on a model augmented by a memory type
     (Section 5.11; task 5.1); the aspiration rule is the first example (question C26).
 
-    Open (question E4; register EM-1): the hypothetical policy model "one that might turn harmful"
-    of Section 5.6 has no agreed formula: the EMPO paper's sentence flips the signs of L(s′) and
-    P(s) in logarithmic units, the dynamic-consistency note applies the flips to the terms of the
-    paper's equation (7), and only the user can say whether the paper's sentence needs a correction.
-    Working default: this policy model is not yet defined, and nothing is formalised as the paper's
-    hedge; a working definition on the count-level cost quantities follows the note.
+    Settled (ruling 74 (c); question E4; register EM-1): the hypothetical policy model "one that
+    might turn harmful" of Section 5.6 is the switching basis of rulings 63 and 69; neither
+    sign-flip form (the EMPO paper's sentence, the dynamic-consistency note's reading) is defined.
 
     Amendment (approved in rulings 9, 17 and 25; recorded with the batch of 9 and 10 December 2026):
     each modeller, the analyst and each AI player, holds its own models (rulings 9 and 25). A robot
@@ -4811,11 +4807,9 @@ user's choice among the candidates. Until then a formula appears here only as a 
   tie rule is a parameter of the rule. For β_r = ∞ the default is the uniform distribution on the
   optimal actions. Uniqueness of the joint backward induction is stated under this hypothesis
   (question D10).
-  Open (question E4; register EM-1): the hypothetical policy model "one that might turn harmful" has
-  no agreed formula; the candidates are the paper's sentence read literally and the linear reading
-  that the dynamic-consistency note computes. Working default: this policy model is not yet defined
-  and is not part of the task; nothing is formalised as the paper's hedge until the user has said
-  whether the paper's sentence needs a correction.
+  Settled (ruling 74 (c); question E4; register EM-1): the hypothetical policy model "one that might
+  turn harmful" is the switching basis of rulings 63 and 69 and is part of the task; the sign-flip
+  forms are not defined.
 - 3.7 Selected results of the paper that are within reach. Start with two. (a) The corollary that
   protects a person's last bit of power (Corollary 1: if k ≤ 2^ξ − 1, reducing one person's power
   from 1 bit to 0 cannot be made up by raising k others' powers from 1 bit each to any values).
@@ -4824,8 +4818,8 @@ user's choice among the candidates. Until then a formula appears here only as a 
   paper's equation (1); question E8); as stated, the robot chooses any integer k ≥ 1, so the model
   is not finite, and e^(β_h) is irrational for rational β_h ≠ 0. Propositions 8 and 10 are cyclic
   and contain infinite sums: they are treated as truncations with continuation values or as closed
-  forms (question B3), Proposition 10 only after the user has clarified the per-step term of its
-  proof (question E1) (default; question E5). Proposition 9 is not scheduled before the user has
+  forms (question B3), Proposition 10 with the corrected per-step term −2^(αy) and its proof's
+  approximations redone (ruling 74 (a); question E1) (default; question E5). Proposition 9 is not scheduled before the user has
   fixed the reading of its proof, and the framework never states that the power-law policy maximises
   L (default; question E3). Choose the further results and examples with the user (question C3).
   Decided (ruling 72; question C2; register S3-1): Corollary 1 is stated for any initial level x of
@@ -4859,7 +4853,7 @@ Decision 1 freezes at this checkpoint only if step (g) of task 3.8 has character
 its first domains and question B4 is settled by it; otherwise its freeze stays postponed, and the
 checkpoint note says so. Phase B, for the levels whose form Phase A has delivered: tasks 3.1, 3.2,
 3.3 and 3.6 proved without changes to the core (or with one batched change, explained in the note),
-task 3.6 without the harmful policy model as long as question E4 is open; one worked example over ℚ
+task 3.6 with the harmful policy model as the switching basis (ruling 74); one worked example over ℚ
 with exact numbers. For the stage: a claims audit, which compares the scope of every claim in the
 stage's documents with the Lean statement cited for it; a checkpoint note. Tasks 3.7, 3.9, 3.10
 and 3.11 are not criteria (for task 3.9: question A2, answered).

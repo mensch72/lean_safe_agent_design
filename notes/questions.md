@@ -1551,6 +1551,7 @@ confirm.
 - *Question.* Should A₀ read −2^(αy), or are x and y meant as counts and not as bits?
 - *Default.* Proposition 10 is not scheduled in task 3.7 until this is clarified.
 - *Matters for.* Stage 3 (task 3.7). *Sources.* lit-empo-Q6(a), -D10.
+- *Answered (13 December 2026; ruling 74 (a)).* A typo: −2^(αy); the approximations are redone.
 
 **E2. Composition additivity (I7) under a synchronous product.** AP:155–156; the same step at
 AP:297–298 for (P8) and AP:366 for (T8).
@@ -1621,6 +1622,7 @@ MT:459–465.
   framework never states "the power-law policy maximises L"; Tree 1 becomes a design
   counterexample over ℚ.
 - *Matters for.* Stage 3. *Sources.* lit-dyncon-Q3, -VQ3, -D3, -M4.
+- *Answered (13 December 2026; ruling 74 (b)).* "Check later": the default stands.
 
 **E4. The hedge against corruption: which terms change sign?** AP:636–637; the same sentence
 at LONG:1320–1321.
@@ -1635,6 +1637,8 @@ at LONG:1320–1321.
 - *Default.* The framework defines the corrupted mode on the log-free cost quantities, as the
   note computes it, and does not call it "the paper's" hedge until the user confirms.
 - *Matters for.* Stage 3 (task 3.6). *Sources.* lit-dyncon-Q1, -VQ1, -D1.
+- *Answered (13 December 2026; ruling 74 (c)).* "Switching only": the hedge is the switching
+  basis of rulings 63 and 69; neither sign-flip form is defined.
 
 **E5. Examples that are not finite and acyclic as stated.** MT:143 against MT:431, 443, 446;
 AP:386, 389, 406, 485, 497, 504.

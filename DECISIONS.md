@@ -1917,6 +1917,31 @@ records the conversion.
 
 Applied (13 December 2026): plan task 3.7 and the design examples (pointer); question C3.
 
+### Ruling 74. Questions E1, E3 and E4 on the EMPO paper
+
+Ruled on 13 December 2026, in the user's answers to the questions needed at Stage 3.
+
+(a) E1. Proposition 10's per-step term: the user chose "Typo: 2^(αy)". The term is −2^(αy) with α =
+−ξη and y the individual power in bits, as equations (3) and (7) give. The proof's later
+approximations build on y^α and are to be redone; whether Proposition 10 holds as stated with the
+corrected term is to be checked, and it is not called the paper's result before that. Proposition 10
+may now be scheduled in task 3.7, after its cyclic form is treated (question B3, ruling 50) and
+question E5.
+
+(b) E3. Proposition 9's proof: "Check later". The default stands: Proposition 9 stays out of task
+3.7 until the user fixes its reading; the framework never states that the power-law policy maximises
+L; Tree 1 of the dynamic-consistency note becomes a design counterexample, over ℝ with η = 1 (ruling
+73).
+
+(c) E4. The hedge against corruption: the user chose "Switching only". The hedge is the switching
+basis of rulings 63 and 69 (from the planned policy to an adversarial alternative, "evil", or to the
+reference policy, "defunct", at most once and for good, with a probability per unit of time).
+Neither the sign-flip of the paper's sentence nor the note's flip of the two terms of equation (7)
+is defined in the framework; the finding about the literal reading (a corrupted future counted at
+the reciprocal of its cost) stays a finding of Class E.
+
+Applied (13 December 2026): plan Section 5.6, decision 13, tasks 3.6 and 3.7, Stage 3 checkpoint; questions E1, E3, E4.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
