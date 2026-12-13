@@ -1167,6 +1167,7 @@ register or in `NAMES.md` and can be revised there.
   probability.
 - *First needed.* Stage 2 (trial file 2.1); freeze at Stage 3.
 - *Sources.* lit-design-Q1, -D2; lit-empo-Q5, -VQ, -D1, -M1; lit-dyncon-D6; brief F9, C19.
+- *Answered (13 December 2026).* The default; a waypoint sequence goal is attained only at the end of the sequence.
 
 **D2. The count recursion.**
 - *Question.* Is the "simplified form" of the count recursion in decision 10 and plan:640–642
@@ -1182,6 +1183,7 @@ register or in `NAMES.md` and can be revised there.
   of the count).
 - *Sources.* lit-design-VQ, -D1; lit-traj-D1 (with its corrected resolution); lit-dyncon-D9;
   lit-empo-D6; brief C20.
+- *Answered (13 December 2026).* The default.
 - **After the rulings (rulings 1, 19 and 38; applied with the batch of 9 and 10 December 2026).**
   The default stands. What the recursion presupposes, a human who aims at the next target only, is
   the named Assumption T, "one target at a time", an assumption about the modeller's belief (B5;
@@ -1207,6 +1209,7 @@ register or in `NAMES.md` and can be revised there.
 - *First needed.* Stage 0 (task 0.5); Stage 1 (task 1.2).
 - *Sources.* gt-design-Q2, -VQ3, -D6, -M3; gt-protocol-Q2, -Q3, -D1; gt-note 7; lit-traj-D12;
   lit-resp-D7; rt-core-D1; brief C1, C2.
+- *Answered (13 December 2026).* The default; "Legal" is renamed `IsPolicy` (ruling 61).
 - **After the rulings (rulings 4, 12 and 24; applied with the batch of 9 and 10 December 2026).**
   The answer stands for individual policies: the modeller's own policy and every individual policy
   read the event type and the information state (`Profile`). Added: the believed behaviour of the
@@ -1231,6 +1234,7 @@ register or in `NAMES.md` and can be revised there.
   files; the effect of (b) on the declaration browser and on single-file checks is not measured.
 - *First needed.* Stage 0 (first file of Stage 1).
 - *Sources.* gt-tooling-VQ4, -D1, -M3; gt-design-D5, -M1; gt-note 6; rt-note U4; rt-process-M2.
+- *Answered (13 December 2026).* The default.
 
 **D5. May the core import the responsibility library?**
 - *Question.* Plan Section 8.6 asks to reuse the library's generic-field helpers (for example
@@ -1245,6 +1249,8 @@ register or in `NAMES.md` and can be revised there.
   library for the core is small (rt-core-D8; rt-results-D5).
 - *First needed.* Stage 1.
 - *Sources.* gt-design-VQ2, -M1; rt-note Section 5.3, item 3; gt-note Section 6.3, item 2.
+- *Answered (13 December 2026).* The default; joint analyses of power and responsibility run through the
+  bridge of task 2.3.
 
 **D6. Enumerations and universes of the finite layer (L2).**
 - *Question.* Do finite models carry explicit enumerations and live in universe `Type`, as the
@@ -1261,6 +1267,7 @@ register or in `NAMES.md` and can be revised there.
 - *First needed.* Stage 0 (task 0.5); Stage 1.
 - *Sources.* rt-core-Q4, -D6 (corrected), -D7; rt-results-D2; rt-note Q7; lit-resp-M4;
   gt-prob-D7; brief C16, C17.
+- *Answered (13 December 2026).* The default.
 
 **D7. The canonical tree of a model.**
 - *Question.* Does the unfolding list only successors of non-zero probability, and does it
@@ -1277,6 +1284,7 @@ register or in `NAMES.md` and can be revised there.
 - *First needed.* Stage 2 (trial file 2.3); Stage 4 (task 4.1).
 - *Sources.* rt-core-Q1, -D2, -M1; rt-results-VQ4, -M2; rt-note Q3; lit-resp-D8, -D13;
   brief C15, C26.
+- *Answered (13 December 2026).* The default.
 
 **D8. Recall predicates.**
 - *Question.* The glossary gives one informal definition of perfect recall. May the framework
@@ -1293,6 +1301,7 @@ register or in `NAMES.md` and can be revised there.
 - *First needed.* Stage 2 (trial file 2.3); Stage 4 (task 4.3).
 - *Sources.* gt-protocol-VQ4, -D2, -D3 (corrected), -M2; gt-note 8; lit-design-VQ, -M1;
   lit-resp-D3; rt-core-D10, -M5; brief C3.
+- *Answered (13 December 2026).* The default.
 
 **D9. Decision 13: two separate parameters.**
 - *Question.* Are the policy model under which power is evaluated and the policy that generates
