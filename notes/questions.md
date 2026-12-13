@@ -1451,6 +1451,7 @@ register or in `NAMES.md` and can be revised there.
   Checkpoint 1; never a package-level setting or `--wfail`.
 - *First needed.* Stage 0 (task 0.6).
 - *Sources.* gt-tooling-VQ5, -M1; gt-note 11.
+- *Answered (13 December 2026).* The default.
 
 **D21. A tag in the responsibility library.**
 - *Question.* Will the user tag commit `c3d0ba0` of `responsibility_theory`, as `03a3689` is
@@ -1461,6 +1462,7 @@ register or in `NAMES.md` and can be revised there.
 - *Default.* No action by this project; low priority.
 - *First needed.* Before any change in the library (A3).
 - *Sources.* rt-process-Q4, -VQ5, -D2, -M1.
+- *Answered (13 December 2026).* The default.
 
 **D22. "A law" and "a recursively defined kernel" in the refutation test of L1** (added 12
 December 2026; `notes/two-level-models.md`, Section 6.2, H1).
@@ -1474,6 +1476,7 @@ December 2026; `notes/two-level-models.md`, Section 6.2, H1).
 - *Default.* (a); the trial of task 2.9 also reports the verdict under (b) and (c).
 - *First needed.* Task 2.9 (phase 2).
 - *Sources.* `notes/two-level-models.md`, Sections 2.6 and 6.2.
+- *Answered (13 December 2026).* The default (a).
 
 **D23. Realisability of a coarse player by a believed group** (added 12 December 2026;
 `notes/two-level-models.md`, Section 6.2, H2).
@@ -1491,6 +1494,8 @@ December 2026; `notes/two-level-models.md`, Section 6.2, H1).
   own.
 - *First needed.* Task 2.13 (phase 2); the wording of plan Section 5.1 at the next correction.
 - *Sources.* `notes/two-level-models.md`, Sections 3.2 and 6.2.
+- *Answered (13 December 2026; ruling 68).* (u) only in the analyst's finest model; (j) also in a
+  coarse model and in a robot's finest model.
 
 **D24. Where the trial of task 2.3 takes `GTree.PosProb` from** (added 12 December 2026;
 `notes/responsibility-bridge.md`, Section 7.2, Q1).
@@ -1506,6 +1511,7 @@ December 2026; `notes/two-level-models.md`, Section 6.2, H1).
   `Ix.elems_nodup`); easy to reverse by an import.
 - *First needed.* Task 2.3 (phase 2).
 - *Sources.* `notes/responsibility-bridge.md`, Sections 6, 7.2 and 9.
+- *Answered (13 December 2026).* The default (b).
 
 ---
 

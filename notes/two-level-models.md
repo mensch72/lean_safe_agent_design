@@ -454,6 +454,8 @@ and the statements under both options.
   is pooled from its members' never overstates (reading (j), `realisableJoint_of_pooled`). The
   other options: (j) for believed players and (u) for own movers; both as named properties
   without a default. Only the wording of plan Section 5.1 depends on the answer.
+  *Answered (13 December 2026; ruling 68):* (u) only in the analyst's finest model; (j) also in a
+  coarse model and in a robot's finest model, which need not resolve the members' communication.
 
 ### 6.3 Choices to revisit (made by this note for the trial; easy to reverse)
 

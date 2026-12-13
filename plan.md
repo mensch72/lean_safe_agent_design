@@ -1244,9 +1244,13 @@ and behaviour model then describe the entity as a whole; they are modelling choi
 This has several consequences:
 
 - In a hierarchy, the actor maps (Section 5.9) say which finer players make up the entity. The
-  entity's behaviour at the coarse level should be realisable by its members at the finer level,
-  with their own information and the message actions available to them. Otherwise the coarse model
-  can overstate what the entity can do, and only one-sided bounds hold.
+  entity's behaviour at the coarse level should be realisable by its members at the finer level. In
+  the analyst's finest model the members act on their own information and the message actions
+  available to them (reading (u)); a coarse model, and a robot's finest model, may also give the
+  entity a joint behaviour that pools the members' information (reading (j)), since such a model
+  need not resolve their communication (ruling 68). Where the analyst's finest model does not
+  realise the entity's behaviour, the coarse model can overstate what the entity can do, and only
+  one-sided bounds hold.
 - An entity may combine humans and AI systems. The distinction between AI and non-AI players
   (Section 5.10) then applies to its members at a finer level; at the coarse level, the entity's
   behaviour is described by a behaviour model.

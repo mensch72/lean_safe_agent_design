@@ -56,10 +56,15 @@ committed; brief private `drafts/briefs-2026-12-13/brief-main-domain.md`; progre
 `drafts/task-2.20/`). **Ruling 61**: `Profile.Legal` becomes `IsPolicy` in the Checkpoint 2 core
 batch (a policy is a weighted list over the menu; "legal" only meant "on the menu"). **Ruling
 62**: time refinement in the instant reading (QM2); no round clauses on the main domain (QM1);
-ruling 56's wording corrected to "the first domain is contained in it". **Under way:** the Class
-D questions of the review of (b) to (d), one by one (D1 to D7 done; next D8, recall predicates);
-verdicts in private `REVIEW-bcd-2026-12-13.md`. No agent running. Next: phase 2 of part (e) (the
-files, from the specification, the outcome list and rulings 56 to 62) and phase 2 of task 2.20.
+ruling 56's wording corrected to "the first domain is contained in it". **The Class D questions
+are done** (verdicts in private `REVIEW-bcd-2026-12-13.md`), with rulings 63 (the robot-policy
+basis is part of C and of L: candidates passive, planned, adversarial, switching; the paper's form
+"planned" in both; replaces decision 13's "two parameters"), 64 (tie rule weighted by action
+volume), 65 (optima stated on information states), 66 (the drafts are current but not fixed), 67
+(F(w) and the value-of-information section of the trajectory-power note are both formalised) and
+68 (realisability: (u) in the analyst's finest model, (j) also in coarse models and a robot's
+finest model). No agent running. Next: phase 2 of part (e) (the
+files, from the specification, the outcome list and rulings 56 to 68) and phase 2 of task 2.20.
 
 **13 December, about 10:05 UTC: the Fable usage limit (resets 16 December, 23:00 UTC)** stopped the
 agents of tasks 2.9/2.13 (phase 2: `Hierarchy.lean` with the example and `Entity.lean` compile,

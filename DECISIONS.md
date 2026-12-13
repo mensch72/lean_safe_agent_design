@@ -1800,6 +1800,27 @@ note's material, its statements specified first and checked like the others.
 
 Applied (13 December 2026): plan Section 5.5 (after F(w)); question D17.
 
+### Ruling 68. Realisability by a group: (u) in the analyst's finest model, (j) elsewhere (question D23)
+
+Ruled on 13 December 2026, in the user's review of the Class D questions. Asked which reading of
+realisability the wording of plan Section 5.1 takes when a coarse player stands for a group, (u)
+(each member acts on its own information and the message actions available to it) or (j) (a joint
+behaviour that reads the tuple of the members' information states and so pools their information),
+the user answered: "what i want is that the analyst's finest model only has (u) but that a coarse
+model and also a robot's finest model allows (j) because the communication acts might simply not be
+resolved by those models."
+
+So the reading depends on the model, not on whether a player is believed or one of the modeller's
+own movers: in the analyst's finest model, where communication is resolved into message actions,
+only (u) is admitted; in a coarse model, and in the finest model of a robot (or of any modeller
+other than the analyst), (j) is admitted as well, since such a model need not resolve the members'
+communication. Not ruled, for the specification: when a (j)-behaviour of a coarse model counts as
+justified by the analyst's finest model (presumably when the members realise it there under (u) with
+message actions), and the bounds that hold when it is not (the "one-sided bounds" of Section 5.1).
+The trial's statements under both readings (`notes/two-level-models.md`) stand unchanged.
+
+Applied (13 December 2026): plan Section 5.1; `notes/two-level-models.md` (H2); question D23.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
