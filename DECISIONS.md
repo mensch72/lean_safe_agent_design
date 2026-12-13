@@ -1573,7 +1573,7 @@ stated on both.
 
 **The main domain** (a name to be fixed in `NAMES.md`): event game forms with the world time in the
 state, whose waits are fixed durations 0 or 1, with the goal and policy data and coverage of the
-first domain; the first domain is its part without events of duration 0. The consequences, each
+first domain (coverage replaced by weak coverage, ruling 59); the first domain is its part without events of duration 0. The consequences, each
 by hand and not checked:
 
 1. *The product is the independent parallel evolution `parA` (task 2.19, ties by ruling 55).* The
@@ -1632,6 +1632,30 @@ only; the objects and axioms of the first domain stay unweighted, as in the pape
 
 Applied (13 December 2026): plan task 2.1 (c) (noted; `Trial/Models/Humans.lean`, the objects and
 the weighted axioms follow in phase 2 of part (e)).
+
+### Ruling 59. Weak coverage on the main domain; goal persistence as an axiom
+
+Ruled on 13 December 2026, in the user's review of part (d). The delay leads out of the first domain
+because the new state lies in no goal. The user: "maybe we should think again closely whether we
+really need coverage or whether some weaker form of it would suffice to avoid infinities and avoid
+this issue?" Coverage does two things: it keeps individual power finite (I = −∞ exactly when every
+capability of the human is 0), and it is the paper's (G1). Asked whether to use a weaker condition
+on the main domain, the user said "yes. and make goal persistence also an axiom."
+
+(a) *Weak coverage* (WC) replaces coverage on the main domain (ruling 56): at every state every
+counted human has at least one goal with positive capability; at terminal states this is coverage.
+The domain is then one of admissible pairs of a model and a robot policy. The first domain keeps
+coverage, as the paper's (G1). By hand, not checked: WC is exactly what keeps I finite; it is
+closed under the delay, adding a goal and adding a human (who satisfies it); it is not closed under
+products for goals that are not persistent; under it the printed delay axioms have instances; the
+conflicts of (I7) and (P8) with the levels below remain, since a larger domain adds instances.
+
+(b) *Goal persistence* (GP) is a named axiom, a predicate on models and not a clause of a domain:
+along every play, once a goal's target is reached the play stays in it. Statements are made with and
+without it (ruling 46). By hand, not checked: under (GP), WC is closed under the synchronous product
+and `parA`.
+
+Applied (13 December 2026): the agent of task 2.20 (phase 1, the specification); plan task 2.20.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

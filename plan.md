@@ -4500,7 +4500,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   of part (e) adds a reading of (I7) on `parA` (13 December 2026).
 - 2.20 The main domain (ruling 56): discrete times with events of duration 0. A predicate on
   event game forms with the time in the state and waits fixed at 0 or 1, the goal and policy data
-  and coverage of the first domain; the statements that `parA` (task 2.19), adding a goal and
+  of the first domain, and weak coverage in place of coverage (ruling 59: at every state every
+  counted human has a goal of positive capability); goal persistence as a named axiom (ruling 59); the statements that `parA` (task 2.19), adding a goal and
   adding a human do not lead out of it, and that the first domain is its part without events of
   duration 0; the axioms of part (e) whose wording says "one step later" read in time; the levels
   T and L weighted by time; the candidate axiom of time refinement (inserting an event of duration
