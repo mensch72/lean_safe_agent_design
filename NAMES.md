@@ -280,7 +280,7 @@ or, for the tree view, `Trial/CoreSketch/Views.lean`; the sketch's module in bra
 | policy profile | `Profile S K` (a function of labels to `FinDist K A`) | exists (sketch) |
 | policy of one mover | no type of its own; the part of a `Profile` at that mover's labels | planned (open) |
 | pure profile; replace one mover's or a group's policy | `Profile.pure`, `IsPure`; `Profile.update`, `updateGroup` | exists (sketch) |
-| legal profile; menu condition | `Profile.Legal`, `legalB`; `OnMenu`; `exists_legal` | exists (sketch) |
+| legal profile; menu condition | `Profile.Legal`, `legalB`; `OnMenu`; `exists_legal` | exists (sketch); to be renamed `IsPolicy`, `isPolicyB`, `exists_isPolicy` in the core batch at Checkpoint 2 (ruling 61), with every `Legal…` name of the policy types |
 | state policy; its legality, at every pair or at the draws of a form | `StatePolicy S X K`; `EventGameForm.lift` (of a profile); `StatePolicy.OnMenu`, `Legal`, `LegalAtDraws`; `update`, `updateGroup`, `mapK`, `ReadsInfo` | exists (batch) |
 | believed joint policy of a group (ruling 12); uncorrelated | `InfoPolicy S K`; `EventGameForm.infoTuple`, `liftInfo`; `InfoPolicy.LegalOn`, `Uncorrelated`, `UncorrelatedAtDraws`; `StatePolicy.readsInfo_iff` | exists (batch) |
 | believed players; closing a model with the own policy and believed behaviour | `believed`; `EventGameForm.closeWith`, `closeWith_legal` | exists (batch) |

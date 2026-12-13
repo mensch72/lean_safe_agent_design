@@ -1666,6 +1666,19 @@ stay here, the user chose the default: "Offer to Mathlib", in one batch of modul
 
 Applied (13 December 2026): `notes/questions.md` (B8).
 
+### Ruling 61. "Legal" becomes "IsPolicy" (question D3)
+
+Ruled on 13 December 2026, in the user's review of the Class D questions. The user: "what i don't
+get is the legality thing. how could a policy be illegal? why do we have a concept of legal vs
+illegal actions suddenly?" The predicate only says that a weighted list is a genuine policy: weight
+only on the actions of the menu, and a probability where the menu is not empty; it is a predicate
+because a policy is typed as a plain weighted list over one global action type. Asked whether to
+rename it, the user chose `IsPolicy`. The names `Profile.Legal`, `legalB`, `exists_legal`,
+`StatePolicy.Legal`, `LegalAtDraws`, `InfoPolicy.LegalOn` and the related ones are renamed in the
+one core batch at Checkpoint 2 (with `NAMES.md`); "legal" is not used for it in new text.
+
+Applied (13 December 2026): `NAMES.md` (noted).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
