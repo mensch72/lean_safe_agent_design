@@ -231,6 +231,8 @@ specification that follows from the answers is `model-design.md`.
 - **Sources.** lit-empo-Q1, -D15, -M5; lit-design-Q2(b), -VQ, -D12, -M4; gt-prob-Q2(a), -D1 and
   the verification's remark on its questions; lit-traj-D20; lit-steer-D14; names draft,
   Section 6, item 3; brief C23.
+- **Answered (13 December 2026; ruling 70).** (a): reading A, with 1/η on T; the rest of the
+  default as recommended.
 
 ### B2. Normalisation: which robot policy goes with the normalised L?
 

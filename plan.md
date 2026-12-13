@@ -501,10 +501,11 @@ When computing over the rational numbers, use natural-number values of ζ, ξ an
 exponentiated quantities 2^(I_h) = Σ C^ζ, 2^(−P) = Σ_h (2^(I_h))^(−ξ), and 2^(−L) for ρ = 1, which
 need no logarithms; state the logarithmic versions over ℝ.
 
-Open (question B1; register S3-1): the user has proposed, as probable and not yet decided, to put
-the factors 1/ζ, 1/ξ and 1/(ηρ) in front of I_h, P and L. The alternatives are to adopt this with
-each level built on the normalised level below (and then with the factor 1/η on T), to adopt it as
-worded, or to keep the paper's scales, which have no such factors; which robot policy goes with a
+Decided by ruling 70 (13 December 2026): reading A, each level built on the rescaled level below,
+with the factor 1/η on T as well. Formerly open (question B1; register S3-1): the user had proposed
+to put the factors 1/ζ, 1/ξ and 1/(ηρ) in front of I_h, P and L. The alternatives are to adopt this
+with each level built on the normalised level below (and then with the factor 1/η on T), to adopt it
+as worded, or to keep the paper's scales, which have no such factors; which robot policy goes with a
 normalised L is question B2. Working default, whatever the decision: the equations above stay the
 paper's and its symbols keep the paper's meaning; the exact layer is stated on the quantities
 without logarithms, with natural-number exponents (Σ_g C^ζ; the sum over the humans of its (−a)-th
@@ -1736,8 +1737,8 @@ acyclic one). "Lumpable" without a qualifier is not used.
 Without a fine model, the inputs at the blind spots of a coarse model must be estimated or corrected
 (ruling 16). The trajectory-power note proposes an uninformed correction, F(w) = (w^ζ − 1)/(ζ ln w)
 for w > 1 and F(w) = 1 for w ≤ 1. The formula assumes that the unknown share of resolvable scales is
-uniformly distributed. F needs the logarithm and is therefore defined over ℝ only. The note's section on the
-value of information (its Section 9) is formalised as well, at Stage 3 (ruling 67).
+uniformly distributed. F needs the logarithm and is therefore defined over ℝ only. The note's
+section on the value of information (its Section 9) is formalised as well, at Stage 3 (ruling 67).
 
 **What a metric needs at a coarse step.** Each metric family has its own sufficient statistics for a
 coarse step. They are inputs of the metric's formula at that blind spot of the model, not data of
@@ -2829,13 +2830,14 @@ that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1
    ζ′ = ∞, which need no powers. That the prevention capabilities q are positive is a hypothesis of
    these statements, not a convention for division by zero. *Freezes at Stage 0.*
 
-   Open (question B1; register S3-1): the user has proposed, as probable and not yet decided, to put
-   the factors 1/ζ, 1/ξ and 1/(ηρ) in front of I_h, P and L; the alternatives are to adopt this with
-   each level built on the normalised level below, to adopt it as worded, or to keep the paper's
-   scales (which robot policy goes with a normalised L is question B2). Working default, whatever
-   the decision: the exact layer over the generic field is stated on the quantities without
-   logarithms, with the natural-number exponents listed in Section 3.3, and logarithms and scale
-   factors appear only in the layer over ℝ.
+   Decided by ruling 70 (13 December 2026): reading A, with the factor 1/η on T as well. Formerly
+   open (question B1; register S3-1): the user had proposed to put the factors 1/ζ, 1/ξ and 1/(ηρ)
+   in front of I_h, P and L; the alternatives are to adopt this with each level built on the
+   normalised level below, to adopt it as worded, or to keep the paper's scales (which robot policy
+   goes with a normalised L is question B2). Working default, whatever the decision: the exact layer
+   over the generic field is stated on the quantities without logarithms, with the natural-number
+   exponents listed in Section 3.3, and logarithms and scale factors appear only in the layer over
+   ℝ.
 
    Amendment (approved at Checkpoint 0, 3 December 2026; register WP-2): where a result involves an
    irrational constant, the exact example takes it as a parameter in the field. For example,

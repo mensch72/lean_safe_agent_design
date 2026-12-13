@@ -1853,6 +1853,24 @@ and what "adversarial" means for the alternative in (d) (the minimiser of (b) pe
 
 Applied (13 December 2026): question D9; the phase-2 briefs of part (e) and task 2.20.
 
+### Ruling 70. The rescaled scales, reading A with 1/η on T (question B1)
+
+Ruled on 13 December 2026, in the user's answers to the questions needed at Stage 3. Asked which
+scale the framework's main definitions use, the user chose "Rescaled, A + T": the factors 1/ζ in
+front of I_h, 1/ξ in front of P, 1/η in front of T and the corresponding factor in front of L, each
+level built on the rescaled level below (reading A). Each rescaled quantity is the paper's divided
+by a fixed positive constant once ξ and η change their numerical meaning (ξ = ζ ξ₀, η = ζ ξ₀ η₀ in
+terms of the paper's values ξ₀, η₀), so no ordering changes; a common delay γ of all goals shifts
+every level by ld γ, and a certain trajectory has L = T. The default of B1 holds for the rest: ξ, η
+and ρ keep their letters, with the changed meaning recorded in `NAMES.md`; the paper's symbols keep
+the paper's meaning and the rescaled quantities carry a distinguishing mark (plan rule 5) until
+point (iv) is settled; theorems give the conversion; the exact layer is stated on the quantities
+without logarithms, with natural-number exponents, and covers both scales.
+
+Which robot policy goes with the rescaled L is question B2.
+
+Applied (13 December 2026): plan Section 3.3 and decision 7 (pointers); question B1.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
