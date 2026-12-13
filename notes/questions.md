@@ -1126,6 +1126,20 @@ M3).
 - *Withdrawn (13 December 2026; ruling 54).* Updating rules are candidates, studied axiomatically;
   the options above become candidate axioms, and the results say which candidates satisfy them.
 
+**C37. Ties between the two components of the parallel evolution** (asked 13 December 2026;
+`notes/parallel-evolution.md`, Sections 2.8 and 7.2, QP1).
+- *Question.* When both components of the race product have an event at the same instant (forced
+  events, fixed durations, events of duration 0), which rule applies: an order of the components,
+  or one joint sub-move in which neither component sees the other's result of that instant?
+- *Why it matters.* Under product policies the law after the instant does not depend on the rule.
+  It changes the capability of goal pairs that hold only for an instant, the law under policies
+  that read the other component, and the comparison with the synchronous product.
+- *Options.* (a) an order of the components; (b) one joint sub-move.
+- *Default.* None (rule 36). The note proposes (a); phase 2 builds (a), and every statement that
+  depends on the rule says so.
+- *First needed.* Phase 2 of task 2.19.
+- *Sources.* `notes/parallel-evolution.md`, Sections 2.8, 4.1 and 7.2.
+
 ---
 
 ## 4. Class D: settled by the default unless the user objects
@@ -1859,16 +1873,17 @@ NM:476–478, 584–585 (places as in lit-namdp-D8); `code/empo_tree.py:106–10
 |---|---|---|
 | A | needed at Checkpoint 0 | 4 |
 | B | needed before the core is frozen (Checkpoint 2) | 12 |
-| C | needed at a later stage | 36 |
+| C | needed at a later stage | 37 |
 | D | settled by the default unless the user objects | 24 |
 | E | possible errors or gaps in the papers and notes | 21 |
-| | **Total** | **97** |
+| | **Total** | **98** |
 
 Of these, 83 were found in Stage 0; B9 to B12 were added in Stage 2 (the review of 3 December 2026).
 C30 and C31 were added on 12 December 2026 (the specification of task 2.2), and C32 on the same
 day (tasks 2.8 and 2.16). D22 and D23 were added the same day (the specification of tasks 2.9 and
 2.13), and C33 and D24 (the specification of task 2.3). C34 to C36 were added on 13 December 2026
-(the specification of tasks 2.5, 2.6 and 2.10).
+(the specification of tasks 2.5, 2.6 and 2.10). C37 was added the same day (the specification of
+task 2.19).
 
 Class C by stage: Stage 3: 3 (C1 to C3); Stage 4: 16 (C4 to C16, C30, C31, C33); Stages 3 and
 4: 1 (C17); Stage 5: 5 (C18 to C20, C34, C35); Stage 6: 4 (C21 to C24); Stage 7: 1 (C25); Stage 8: 1 (C36); Stage 9: 5
