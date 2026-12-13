@@ -1065,6 +1065,49 @@ December 2026; `notes/responsibility-bridge.md`, Section 7.2, Q2).
 - *First needed.* Stage 4 (task 4.4).
 - *Sources.* `notes/responsibility-bridge.md`, Sections 3.3 and 7.2; register ST-16.
 
+**C34. Beliefs after events of probability zero** (asked 13 December 2026; `notes/mind.md`,
+Section 7.2, M1; plan L9).
+- *Question.* What is the AI player's belief after an observation to which its model gives the
+  probability zero?
+- *Why it matters.* What holds of each option: under (a) the posterior is unique and every
+  statement holds where the mass is not zero; under (b) normalising yields the zero measure, which
+  is no probability, and any other default is a datum the path law does not give; under (c) the
+  filter theorems hold without restriction and nothing is determined at mass zero; (d) is a datum
+  beyond the path law.
+- *Options.* (a) defined at positive mass only; (b) a default belief; (c) the product form
+  (`IsPosteriorOf`); (d) a conditional probability system.
+- *Default.* None (rule 36). The trial of task 2.5 states everything in form (c), under which no
+  statement depends on the answer.
+- *First needed.* Stage 5.
+- *Sources.* `notes/mind.md`, Sections 2.3 and 7.2; plan L9.
+
+**C35. The belief of an AI player whose memory does not tick** (asked 13 December 2026;
+`notes/mind.md`, Section 7.2, M2).
+- *Question.* If the AI player cannot tell how many moves have passed, a memory value can be
+  reached several times on one history. What is its belief given the memory?
+- *Why it matters.* "The posterior given the memory" is then a ratio of expected visits and not a
+  conditional probability. Question C32 asks the same of aspirations.
+- *Options.* (a) beliefs at the player's own decision points only, with no absent-mindedness for
+  the pair of label and memory as a hypothesis; (b) the ratio of expected visits; (c) the
+  hypothesis that the memory ticks on every statement about beliefs.
+- *Default.* None (rule 36). The trial states everything under the hypothesis `MemTicks`, where
+  the three options agree at the moments that all of them cover.
+- *First needed.* Stage 5.
+- *Sources.* `notes/mind.md`, Sections 2.4 and 7.2.
+
+**C36. Whose model the filter runs on** (asked 13 December 2026; `notes/mind.md`, Section 7.2,
+M3).
+- *Question.* The filter theorem compares a filter with the path law of the form on which it is
+  run. An AI player runs it on the meaning of its code, with its believed behaviour of the others.
+  Are its beliefs then compared with the analyst's path law through an interpretation map, and in
+  which form?
+- *Why it matters.* It fixes what "the AI player's beliefs are exact" means when its model is not
+  the analyst's. A question of scope.
+- *Options.* Not listed yet; Stage 8 proposes them.
+- *Default.* None (rule 36). The trial states exactness for one form only.
+- *First needed.* Stage 8.
+- *Sources.* `notes/mind.md`, Section 7.2.
+
 ---
 
 ## 4. Class D: settled by the default unless the user objects
@@ -1798,18 +1841,19 @@ NM:476–478, 584–585 (places as in lit-namdp-D8); `code/empo_tree.py:106–10
 |---|---|---|
 | A | needed at Checkpoint 0 | 4 |
 | B | needed before the core is frozen (Checkpoint 2) | 12 |
-| C | needed at a later stage | 33 |
+| C | needed at a later stage | 36 |
 | D | settled by the default unless the user objects | 24 |
 | E | possible errors or gaps in the papers and notes | 21 |
-| | **Total** | **94** |
+| | **Total** | **97** |
 
 Of these, 83 were found in Stage 0; B9 to B12 were added in Stage 2 (the review of 3 December 2026).
 C30 and C31 were added on 12 December 2026 (the specification of task 2.2), and C32 on the same
 day (tasks 2.8 and 2.16). D22 and D23 were added the same day (the specification of tasks 2.9 and
-2.13), and C33 and D24 (the specification of task 2.3).
+2.13), and C33 and D24 (the specification of task 2.3). C34 to C36 were added on 13 December 2026
+(the specification of tasks 2.5, 2.6 and 2.10).
 
 Class C by stage: Stage 3: 3 (C1 to C3); Stage 4: 16 (C4 to C16, C30, C31, C33); Stages 3 and
-4: 1 (C17); Stage 5: 3 (C18 to C20); Stage 6: 4 (C21 to C24); Stage 7: 1 (C25); Stage 9: 5
+4: 1 (C17); Stage 5: 5 (C18 to C20, C34, C35); Stage 6: 4 (C21 to C24); Stage 7: 1 (C25); Stage 8: 1 (C36); Stage 9: 5
 (C26 to C29, C32).
 
 Class E by source: EMPO paper 8; responsibility material 3; trajectory-power note 1;

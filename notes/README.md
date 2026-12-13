@@ -30,3 +30,4 @@ in private storage; the citations are kept as provenance. The notes of Stage 0 u
 of plan Version 2 (`Views/SG`, `Views/EFG`, `Views/Macro`, `Hierarchy/`, `Agents/`, `Instances/`,
 `Goals/`); plan Section 7.3 gives the current names, all under `Models/` (`Instances/` is
 `Models/Flows` there: a specific model is not called an instance, plan Section 4.7).
+| `mind.md` | specification of plan tasks 2.5, 2.6 and 2.10: sensors, the Bayes filter in forward form and the posterior in product form, memory as a state component, the filter with the own action as input, hypotheses as a state component; model codes with a separate meaning map and their evaluation by a well-founded relation; an embedded AI player whose decision procedure is a policy and whose choice is reopened; the tests of L1, L2, L3 and L14; open points (13 December 2026) |
