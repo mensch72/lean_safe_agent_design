@@ -644,6 +644,8 @@ responsibility is assessed?**
   decides which moves are flagged, and the register marks the point for the user (ST-16).
   Reason: no change in the library; the library's own plan lists the canonical model of
   simultaneity as open.
+- *After ruling 53 (13 December 2026).* The flag clause of the default is replaced: each
+  decision of an embedded tree is its own event unless the modeller declares a group simultaneous.
 - *First needed.* Stage 4 (task 4.4, Checkpoint 4).
 - *Sources.* rt-results-Q3, -VQ2, -D1; lit-resp-Q6, -VQ5, -D1, -D14, -M1; rt-core-M4; rt-note Q4;
   gt-strands-D8, -M4.
@@ -1070,8 +1072,8 @@ December 2026; `notes/responsibility-bridge.md`, Section 7.2, Q2).
   depends on it, and its examples compute with (a).
 - *First needed.* Stage 4 (task 4.4).
 - *Sources.* `notes/responsibility-bridge.md`, Sections 3.3 and 7.2; register ST-16.
-- *Settled (13 December 2026; ruling 53).* By the definitions: a waypoint ends an event, and by
-  the default of C6 a tree is one event, so only arrivals at outcomes end it; encoded by (c).
+- *Answered (13 December 2026; ruling 53).* Each decision node is its own event by default
+  (reading (d)); the modeller may declare a group of decisions simultaneous, making them one event.
 
 **C34. Beliefs after events of probability zero** (asked 13 December 2026; `notes/mind.md`,
 Section 7.2, M1; plan L9).
