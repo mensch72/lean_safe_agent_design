@@ -15,6 +15,13 @@ back. The agents' commit trailer and branch name in `brief-common.md` are overri
 prompts. If you are the session of `claude/focused-albattani-qeqytd`: do not push there; continue
 from `ccr-bf0cd22b-nf1891`, or ask the user.
 
+**13 December, about 10:05 UTC: the Fable usage limit (resets 16 December, 23:00 UTC)** stopped the
+agents of tasks 2.9/2.13 (phase 2: `Hierarchy.lean` with the example and `Entity.lean` compile,
+untracked, copies in private `drafts/task-2.9/wip/Levels/`) and of tasks 2.5/2.6/2.10 (phase 2 had
+written nothing; phase 1, `notes/mind.md`, is committed, questions C34 to C36). On the user's word
+the session continues on another model; both agents were restarted at once from their briefs and
+`PROGRESS.md` files. Agent commit trailers now name that model.
+
 **Done 13 December, about 10:30 UTC: task 2.3 (the responsibility bridge)** (public
 `Trial/Resp/Unfold.lean`, `Embed.lean`, `Examples.lean`, through the gate; `Unfold.lean` is in the
 audit, the other two are not, since `Embed.lean` has one `sorry`, `roundTrip_renaming`, with a
