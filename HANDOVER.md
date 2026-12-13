@@ -65,7 +65,12 @@ volume), 65 (optima stated on information states), 66 (the drafts are current bu
 68 (realisability: (u) in the analyst's finest model, (j) also in coarse models and a robot's
 finest model). Ruling 69 (the user, on ruling 63's open
 points): passive = an arbitrary reference policy; adversarial per goal in C, minimising L in L;
-switching at most once and for good. **Agents running (13 December, evening):** PE2, part (e)
+switching at most once and for good. **Stage 3 questions answered** (rulings 70 to 74): B1 the
+rescaled scales (reading A, 1/η on T); B2 the robot's policy on that scale derived from axioms, not
+fixed; C2 Corollary 1 for any initial level x (bound k ≤ 2^(ξx) − 1, by hand); C3 the examples with
+η = 1, over ℝ; E1 a typo in Proposition 10's proof (−2^(αy)); E3 later; E4 the hedge against
+corruption is the switching basis only. The other Class C questions are asked when their stage
+comes (the user). **Agents running (13 December, evening):** PE2, part (e)
 phase 2 (brief private `drafts/briefs-2026-12-13/brief-part-e-phase2.md`; public files under
 `Trial/Power/Axioms/`, `Trial/Power/Bases.lean`, `notes/robot-policy-bases.md`; progress private
 `drafts/part-e/phase2/PROGRESS.md`), and MAIN2, task 2.20 phase 2 (brief
