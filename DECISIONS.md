@@ -1573,7 +1573,7 @@ stated on both.
 
 **The main domain** (a name to be fixed in `NAMES.md`): event game forms with the world time in the
 state, whose waits are fixed durations 0 or 1, with the goal and policy data and coverage of the
-first domain (coverage replaced by weak coverage, ruling 59); the first domain is its part without events of duration 0. The consequences, each
+first domain (coverage replaced by weak coverage, ruling 59); the first domain is contained in it (corrected by ruling 62: it is the part with synchronous rounds, coverage and durations 1). The consequences, each
 by hand and not checked:
 
 1. *The product is the independent parallel evolution `parA` (task 2.19, ties by ruling 55).* The
@@ -1678,6 +1678,29 @@ rename it, the user chose `IsPolicy`. The names `Profile.Legal`, `legalB`, `exis
 one core batch at Checkpoint 2 (with `NAMES.md`); "legal" is not used for it in new text.
 
 Applied (13 December 2026): `NAMES.md` (noted).
+
+### Ruling 62. Time refinement in the instant reading (question QM2); no round clauses (QM1)
+
+Ruled on 13 December 2026, on the questions of the specification of task 2.20 (`notes/main-domain.md`).
+
+(a) QM2. Inserting an instant at which nothing happens changes no metric; splitting a wait into two
+with a state in between cannot leave power unchanged if T reads P only at the states where events
+start, since in the middle of a wait the goals are nearer. Asked which form the candidate axiom of
+time refinement takes, the user chose "Instant reading": T reads P at every instant, with the time
+already waited a part of the state (as `parA` keeps it), so that the state inserted by a split is
+the state one unit into the wait; the axiom covers insertion and splitting. This is the reading of
+decision 2 (long-term power as an integral over time). That the split is then invariant is by hand,
+not checked.
+
+(b) QM1. Asked whether every event of the main domain is a synchronous round, the user asked
+whether this is a technicality. Largely it is: no value of a metric changes; what changes is which
+models are admitted (without the round clauses also models in which the players do not all see the
+state when an event starts or do not move in the fixed order, and the products by `parA`, whose
+joint events are two rounds in a row). The working default of the note stands: no round clauses.
+Ruling 56's "the first domain is its part without events of duration 0" is corrected to "the first
+domain is contained in it": it is the part with synchronous rounds, coverage and durations 1.
+
+Applied (13 December 2026): `notes/main-domain.md` (QM1, QM2); ruling 56 (wording); plan task 2.20.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

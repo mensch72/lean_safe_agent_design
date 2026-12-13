@@ -690,6 +690,10 @@ domain, and the conflict of (I7) (in the reading (I7p), on `parA`) with (C2a), (
   strictly with capability, because in the middle of a wait the goal is nearer (M11). On the main
   domain only the first operation exists, so the question matters for any later domain with longer
   or finer waits. Not blocking: (R0) is stated with insertion only, and splitting as a finding.
+- **Answered (13 December 2026, ruling 62).** QM2: the instant reading. T reads P at every
+  instant, with the time already waited a part of the state, so that splitting a wait inserts the
+  state one unit into the wait; the axiom of time refinement covers insertion and splitting. QM1:
+  the working default stands (no round clauses); the first domain is contained in the main domain.
 
 ### 5.3 Choices to revisit (made by this note for the trial; easy to reverse)
 

@@ -111,7 +111,8 @@ stand at the end of their lists.
   their goal and policy data, not a model type beside the core.
   The primary domain for the framework's own results is the main domain (ruling 56): discrete
   times with events of duration 0 (fixed waits 0 or 1, the time in the state, products by the
-  parallel evolution `parA`); the first domain is its part without events of duration 0, and the
+  parallel evolution `parA`); the first domain is contained in it (ruling 62: its part with
+  synchronous rounds, coverage and durations 1), and the
   paper's claims are checked there.
 - **Withdrawn.** A text of 3 December 2026 said that Phase A of Stage 3 needs no core and may begin
   before Stage 2 ends. It contradicted Section 1.2 (no stage before its prerequisites) and principle
@@ -4501,9 +4502,9 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
 - 2.20 The main domain (ruling 56): discrete times with events of duration 0. A predicate on
   event game forms with the time in the state and waits fixed at 0 or 1, the goal and policy data
   of the first domain, and weak coverage in place of coverage (ruling 59: at every state every
-  counted human has a goal of positive capability); goal persistence as a named axiom (ruling 59); the statements that `parA` (task 2.19), adding a goal and
-  adding a human do not lead out of it, and that the first domain is its part without events of
-  duration 0; the axioms of part (e) whose wording says "one step later" read in time; the levels
+  counted human has a goal of positive capability); goal persistence as a named axiom (ruling 59); the
+  statements that `parA` (task 2.19), adding a goal and adding a human do not lead out of it, and
+  that the first domain is contained in it (ruling 62); the axioms of part (e) whose wording says "one step later" read in time; the levels
   T and L weighted by time; the candidate axiom of time refinement (inserting an event of duration
   0 that changes nothing else, or splitting a wait, leaves the metrics unchanged). Open, by hand:
   that capability depending only on the law of the hitting time forces f ∘ F affine in
@@ -4517,6 +4518,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   splitting a wait cannot leave power unchanged under the reading of T per event (question QM2);
   under weak coverage `parA` is partial, and goal persistence restores closure; under weak coverage
   (I6a) forces f = αx^ζ; the conflicts of (I7) remain.
+  Ruling 62: QM2 in the instant reading (T reads P at every instant, the time waited in the state);
+  QM1 by the default, no round clauses; the first domain is contained in the main domain.
 
 *Checkpoint 2 (freeze of the core interface, version 0.1).* Every trial file typechecks against the
 unchanged core, or the core was changed once, in one batch, and everything was checked again (the
