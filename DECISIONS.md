@@ -1524,6 +1524,28 @@ of the model.
 
 Applied (13 December 2026): `notes/questions.md` (C6, C33); HANDOVER.
 
+### Ruling 54. Updating rules are candidates, studied axiomatically (questions C34 to C36, C32)
+
+Ruled on 13 December 2026. Asked what the AI player should do after an observation to which its
+model gives the probability zero, the user answered: "who says that the ai updates like that?
+updating rules are not fixed by the framework, just like decision rules aren't. we study them in
+the same axiomatic way as we study metrics. we need axioms and candidates and theorems for them".
+
+So a rule by which an AI player updates its beliefs, its memory or its model is a parameter of the
+AI player, like its decision rule. Bayesian conditioning (the filter of `notes/mind.md`) is one
+candidate. The method of ruling 46 applies: candidate updating rules, candidate axioms on them, and
+theorems on which candidates satisfy which axioms and which axioms force which rules; no axiom or
+candidate is required or chosen. Consequences: questions C34 (beliefs after observations of
+probability zero), C35 (a memory that does not tick) and C36 (whose model the filter runs on) are
+withdrawn as questions to the user; their options become candidate axioms or readings of axioms
+(defined after observations of probability zero; agreement with conditional probability where the
+observation has positive probability; calibration against another model through an interpretation
+map), and the results say which candidates satisfy them. The same holds for question C32 (how an
+aspiration crosses unobserved events), which is part of a candidate decision rule.
+
+Applied (13 December 2026): `notes/questions.md` (C32, C34 to C36); plan task 2.5; the agent of
+tasks 2.5, 2.6 and 2.10 (phase 2) was told; HANDOVER.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

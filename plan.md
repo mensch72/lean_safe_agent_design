@@ -4296,6 +4296,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   discounting is part of the utility goal (ruling 21).
 - 2.5 World-model updating in the sense of belief updating (Section 5.7): an AI player's memory
   and Bayes filter; model hypotheses ϑ chosen by an initial chance or ambiguity move.
+  Ruling 54: updating rules are candidates, studied axiomatically like metrics and decision
+  rules; the Bayes filter is one candidate, with candidate axioms on updating rules beside it.
 - 2.6 Extension point A: a model code with a meaning map into finite models, inside a mental state;
   a learning update of the code (for example Dirichlet counts).
 - 2.7 Active inference: expected free energy (risk plus ambiguity) of a policy in an agent's own

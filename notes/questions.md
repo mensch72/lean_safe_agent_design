@@ -1054,6 +1054,8 @@ none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
 - *Default.* None (rule 36). No statement of tasks 2.8 and 2.16 depends on it.
 - *First needed.* Stage 9 (task 9.2).
 - *Sources.* `notes/aspiration.md`, Sections 5 and 7.
+- *Withdrawn (13 December 2026; ruling 54).* How an aspiration crosses unobserved events is part
+  of a candidate decision rule; the variants are candidates, and the results say what holds of each.
 
 **C33. The waypoint flag of an embedded tree: which reading of the default of C6** (asked 12
 December 2026; `notes/responsibility-bridge.md`, Section 7.2, Q2).
@@ -1090,6 +1092,8 @@ Section 7.2, M1; plan L9).
   statement depends on the answer.
 - *First needed.* Stage 5.
 - *Sources.* `notes/mind.md`, Sections 2.3 and 7.2; plan L9.
+- *Withdrawn (13 December 2026; ruling 54).* Updating rules are candidates, studied axiomatically;
+  the options above become candidate axioms, and the results say which candidates satisfy them.
 
 **C35. The belief of an AI player whose memory does not tick** (asked 13 December 2026;
 `notes/mind.md`, Section 7.2, M2).
@@ -1104,6 +1108,8 @@ Section 7.2, M1; plan L9).
   the three options agree at the moments that all of them cover.
 - *First needed.* Stage 5.
 - *Sources.* `notes/mind.md`, Sections 2.4 and 7.2.
+- *Withdrawn (13 December 2026; ruling 54).* Updating rules are candidates, studied axiomatically;
+  the options above become candidate axioms, and the results say which candidates satisfy them.
 
 **C36. Whose model the filter runs on** (asked 13 December 2026; `notes/mind.md`, Section 7.2,
 M3).
@@ -1117,6 +1123,8 @@ M3).
 - *Default.* None (rule 36). The trial states exactness for one form only.
 - *First needed.* Stage 8.
 - *Sources.* `notes/mind.md`, Section 7.2.
+- *Withdrawn (13 December 2026; ruling 54).* Updating rules are candidates, studied axiomatically;
+  the options above become candidate axioms, and the results say which candidates satisfy them.
 
 ---
 
