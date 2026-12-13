@@ -3582,6 +3582,14 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   Open (Stage 2, trial of task 2.3): the proofs of `TreeViewWF` and `TreeViewLeaves`, which need
   the library. The design would prove them in Stage 1; the plan keeps them in task 2.3, although
   the library is in this repository since the answer to question A1.
+  Result (task 2.3, 13 December 2026; `notes/responsibility-bridge.md`, Section 10): both are proved in
+  `Trial/Resp/Unfold.lean` against the library's own `GTree`, for every model and every linearly
+  ordered field, together with the statements on terminal leaves, unary nodes and branches of
+  probability zero. The embedding of a tree (`Trial/Resp/Embed.lean`) is well formed; that the
+  round trip is a renaming of the tree under the hypotheses of D7 is stated and open
+  (`roundTrip_renaming`), while their necessity is proved. Degrees agree by the kernel on four
+  embedded library examples (`Trial/Resp/Examples.lean`). L13, L15 and L16 pass with no change
+  to the core or the library.
   Done (task 2.14, 3 December 2026): the data of the bridge type-check against GameTheory at its
   release tag, with three changes (`Trial/GameTheoryBridge.lean`, header).
   Amendment (approved in rulings 4 and 12; recorded with the batch of 9 and 10 December 2026): the

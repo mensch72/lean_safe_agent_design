@@ -21,7 +21,7 @@ evaluates degrees on five library trees and on the toy model's view (Section 4).
 
 Contents: 1. What the step delivers. 2. The unfolding against the library's own types. 3. The
 embedding. 4. The examples and the aliases. 5. Scalars. 6. The build. 7. Open points. 8. What is
-not in this step. 9. Findings.
+not in this step. 9. Findings. 10. Result.
 
 ---
 
@@ -626,3 +626,177 @@ statements on the image, and the second for the round trip. The riskiest proof i
 9. The toy model's degree depends on the opened set: 1/6 with both opened, 0 with the robot closed
    (question C5).
 10. `Climate` dominates the build cost (74 s of 121 s).
+
+---
+
+## 10. Result (13 December 2026)
+
+Phase 2 wrote the three trial files of Section 1. This section records what they contain. Where
+it differs from Sections 1 to 4, this section holds and the difference is listed in 10.4.
+Questions Q1 and Q2 of Section 7.2 are questions D24 and C33 of `notes/questions.md`. D24 is
+taken with its default (b), the copy of `posB` and `PosProb`. C33 has no default: the flag is an
+argument of the embedding, and the examples compute with reading (a).
+
+### 10.1 What compiles
+
+| File | Lines | Imports | `sorry` | Check time |
+|---|---|---|---|---|
+| `Trial/Resp/Unfold.lean` | 1166 | `SafeAgents.Examples.Toy`, `Responsibility.Results.Convention` | 0 | 7 s |
+| `Trial/Resp/Embed.lean` | 1091 | `Trial.Resp.Unfold` | 1 | 7 s |
+| `Trial/Resp/Examples.lean` | 303 | `Trial.Resp.Embed`, `Responsibility.Examples.Fig1`, `Fig1cd`, `Counterexamples`, `Climate` | 0 | 9 s |
+
+Each file passes `scripts/check.sh` (`autoImplicit` off) with no error and no warning other than
+the one `sorry`. The times are for one file with its imports built, `LEAN_NUM_THREADS=2`. The
+files add no axiom and use no `native_decide`. The core, the library and the other trial files are
+unchanged. The gate and the audit were not run in this step (Section 6: the main session adds the
+imports to `Audit/Sketch.lean` once the files are free of `sorry`).
+
+### 10.2 What is proved
+
+**The unfolding (`Unfold.lean`), for every model, opened set, profile and start state, over every
+linearly ordered field.** All five statements of Section 2.2 are proved.
+
+- `treeView_wf`: under `G.WF`, `π.Legal` and `G.NoAbsentMindedness opened x₀` the view satisfies
+  the library's `GTree.WF`. Perfect recall is not used.
+- `treeView_leaves`: under `π.OnMenu` every outcome of the view is a history from x₀.
+- `treeView_terminal`: under `G.WF` and `π.Legal` every outcome of the view ends in a terminal
+  state.
+- `treeView_noUnary`, without hypotheses; `treeView_posProb`, under `G.WF` and `π.Legal`.
+- `mem_occLabels`; the toy model's view: `toy_occLabels`, `toy_treeView_wf` (by the kernel),
+  `toy_treeView_wf_inst` (the instance of `treeView_wf`), 18 leaves, every leaf a history, no
+  unary node, no branch of probability zero.
+
+The proofs follow the plan of Section 2.3: induction on the fuel with the invariant "h is a
+history from x₀ that ends at x". The label part uses the invariant "every label below (h, x) is a
+decision label of a history that extends h" and, in place of the count decomposition, the lemma
+that a label carried by no position is counted zero times (`positionsWithLabel_eq_nil`).
+
+**The embedding (`Embed.lean`).**
+
+- `embed_wf`: `T.WF → (embed T ag wp).WF`, for every flag wp. Only the chance part of `T.WF` is
+  used.
+- `embed_noAbsentMindedness`: `T.WF → NoAbsentMindedness (fun _ => true) .here`. It uses the
+  clause "no label below itself" of `T.WF`.
+- `roundTrip_wf` (not in Section 1.2): for a well-formed tree and a legal profile the round trip
+  is a well-formed tree, over every linearly ordered field. It is `treeView_wf` applied to the two
+  statements above.
+- `embed_treeShaped`, `embed_ambiguityObservesState`, `embed_instantSubmoves`, without
+  hypotheses. For the first, a move of the image is determined by its source and its landing
+  state (`embed_move_ext`).
+- `embed_waypointBeforeEnd_iff` and `embed_waypointBeforeEnd_wpOutcomeChild` (10.4, item 1).
+- `embed_isDecision_iff`; `unfold_embed_wp` and `occLabels_embed_wp` (10.4, item 2).
+- `rtSigHom_injective`, `rtOwner_compat`, `occLabels_embed_form` (every occurring label of the
+  image is `(dec y, label y)`).
+- `Renaming.noUnary_iff`, `Renaming.posProb_iff`.
+- `Renaming.toChain`: if V is a renaming of U along ψ and g, then finitely many steps
+  `ReindexStep` lead from `(U.mapO g).relabel ψ` to V. A step `ReindexStep A B` is
+  `Nonempty (Ctx (SigHom.id S') Reindex A B)`, the library's re-indexing in context.
+- `roundTrip_needs`: for a well-formed tree and a legal profile, if the round trip is a renaming
+  of `T.mapO some`, then T has no branch of probability zero and no unary node. The proof does
+  not depend on any unproved statement.
+
+**The examples (`Examples.lean`), over ℚ, by the kernel.**
+
+| Tree | Proved |
+|---|---|
+| `Throw` | image well formed (instance of `embed_wf`); round trip well formed; 7 positions in both; at all positions: variant 3 backward for {i} and {i, j}, variant 0 backward for {j} agree with the original; at entry 6 of `allPos`, which is the library's `v6`, variant 3 backward for {i, j} is 2 |
+| `Shoot` | image and round trip well formed; 7 positions in both; variant 3 backward and forward and variant 1 backward agree at all positions |
+| `Climate` | image and round trip well formed; equal numbers of positions; variant 3 backward and variant 2 forward agree at all positions |
+| `MinProb.T (1/4) (3/4)` | the same, for variant 3 backward |
+| `MinProb.T 0 1` | the round trip has 3 positions, the tree 7 |
+| `DmuNeg.T` | the round trip has 7 positions, the tree 11; variant 3 backward for {i, j} agrees at the four outcome positions |
+| toy model's view from `s0` | variant 3 forward at the root, undesired outcome set "the play ends in `lose`": 1/6 for {h}, 1/6 for {r} with both opened; 0 for {h} with only h opened |
+
+Variant 3 is taken with `ownerInfo`. The owner map of a round trip is `rtOwner`, which is
+`ag ∘ (rtSigHom T ag wp).f`, and the undesired outcome set is `liftEv T ag ε`. The five aliases of
+Section 4.3 are defined as `abbrev`. In a goal a hypothesis typed with an alias is shown with the
+alias, and a term built from the library's constructors is shown with the library's name.
+
+### 10.3 What is stated and not proved
+
+One statement of `Embed.lean` is `sorry`. It is stated in full.
+
+- `roundTrip_renaming`: `T.WF → PosProb T → T.NoUnary →` for every profile π,
+  `Nonempty (Renaming (rtSigHom T ag wp) (histOutcome T ag) (roundTrip T ag wp π) (T.mapO some))`.
+  Evidence: the kernel checks of 10.2 (equal degrees at all positions on four trees, different
+  sizes on the two trees that violate a hypothesis). The proof plan of Section 3.4 stands. Its
+  cost is in the dependent types: the state is a position x of T, the steps are steps of
+  `x.subtree`, and the target `x.subtree.mapO some` is a constructor only after a case split on
+  `x.subtree`. The helpers `nodeEv` and `landAt` (10.4, item 6) move part of this to lemmas on an
+  arbitrary tree.
+
+`Throw.rt_renaming` in `Examples.lean` is the instance of `roundTrip_renaming` for the
+rock-throwing tree, so it depends on that statement. No other declaration of `Examples.lean` does.
+
+### 10.4 Differences from Sections 1 to 4
+
+1. **`embed_waypointBeforeEnd_iff`.** The statement of Sections 1.2 and 3.3 ("iff wp is true at
+   every node with an outcome node among its children") is false for a chance node with an outcome
+   successor of probability zero: no move lands there, so `WaypointBeforeEnd` asks nothing of the
+   node. The proved statement restricts the condition to successors reached with a weight that is
+   not zero. For trees with `PosProb` the two agree. `wpOutcomeChild` satisfies the condition for
+   every tree.
+2. **Independence of wp.** `treeView_embed_wp` "by `rfl`" does not hold as a proof: the two views
+   have different types (the signature of a view mentions the model), and `rfl` fails even for
+   the unfolding at a fixed list of labels, because the recursion on a variable fuel does not
+   unfold. Proved instead, by induction on the fuel: `occLabels_embed_wp` (the lists of labels are
+   equal) and `unfold_embed_wp` (the unfoldings are equal at every list of labels).
+3. **Arguments.** `roundTrip`, `rtSigHom` and `rtOwner` take wp, for the reason of item 2.
+   `histOutcome` and `liftEv` take `ag`, which the type of the histories mentions.
+4. **`Renaming` is a `Type`**, like the library's `Ctx` and `TIso`, so `roundTrip_renaming` and
+   `roundTrip_needs` speak of `Nonempty (Renaming …)`. `Renaming.toChain` is stated with
+   `Relation.ReflTransGen ReindexStep`.
+5. **`embed_isDecision_iff`** is stated for a charged draw. Without that hypothesis the event type
+   `dec y` is a decision move at every state, because its menu does not depend on the state.
+6. **Helpers.** `pre` and `land` of the embedding are defined through `nodeEv` (the event type of
+   a node's move) and `landAt` (the landing law over the steps of a node), which are functions of
+   a tree and not of a position. `embed_isMove` and `embed_exists_move` describe the moves of the
+   image.
+7. **Where the copies sit.** `posB`, `PosProb`, `height` and `allPos` are in `Unfold.lean`, since
+   its statements and the toy checks use them. `ix_elems_nodup` is in `Embed.lean`.
+8. **Structural statements of the examples.** `rt_wf` is proved by the kernel over ℚ. For every
+   field it follows from `roundTrip_wf`; the instances for a generic K are not written.
+9. **`rtOwner_compat`** is stated with the view's `treeOwner`: the owner of a round-trip label is
+   `player (rtOwner T ag wp l)`.
+10. **Additions.** `roundTrip_wf`, `DmuNeg.rt_Rb_odquws_outcomes`, `toy_treeView_wf_inst`,
+    `embed_waypointBeforeEnd_wpOutcomeChild`, `Throw.allPos_v6`.
+
+### 10.5 Choices to revisit (in addition to Section 7.3)
+
+1. The statements carry `[LinearOrder K]` and `[DecidableEq K]` side by side, as `Views.lean`
+   does. They give two instances of decidable equality on K; one proof (`pos_of_mem_normal`)
+   bridges them with `convert`.
+2. `AllLeaves` and `AllLabels`, the two predicates "every outcome (every decision label) of the
+   tree satisfies P", are local to `Unfold.lean`.
+3. The profile of the round trips in the examples is `Profile.first`; it is never read.
+4. The pointwise statement at `v6` picks the position as entry 6 of `allPos`, with
+   `Throw.allPos_v6` for the original. A position of the round trip is not written as a literal,
+   because its type would need the view in constructor form.
+5. `roundTrip_renaming` compares with `T.mapO some` through `histOutcome` (item 13 of
+   Section 7.3). `liftEv` is false on histories that do not end in an outcome node.
+6. The lemmas on `FinDist.normal` (`charges_of_mem_normal`, `pos_of_mem_normal`, `normal_sum`,
+   `normal_ne_nil_of_charges`, `exists_charges_of_mass`) are in the trial file because the core is
+   frozen for this step.
+
+### 10.6 Findings
+
+1. The tests of L13, L15 and L16 pass: the five statements of the unfolding are proved against
+   the core and the library as they are, and the kernel evaluates the degrees on the toy view and
+   on five round trips. Nothing in the core or in the library had to change.
+2. A chance node with an outcome successor of probability zero separates "has an outcome
+   successor" from "a move lands in an outcome node" (10.4, item 1). Reading (a) of question C33
+   is stated on the first and `WaypointBeforeEnd` on the second.
+3. The independence of the round trip from wp is a theorem by induction, not a definitional
+   equality (10.4, item 2).
+4. The round trip of a well-formed tree is well formed over every linearly ordered field
+   (`roundTrip_wf`), with no hypothesis on unary nodes or zero probabilities.
+5. `roundTrip_needs` holds without `roundTrip_renaming`: the two hypotheses of question D7 are
+   necessary for the round trip to be a renaming, whether or not they are sufficient. That they
+   are sufficient is the unproved statement.
+6. `TreeViewTerminal` uses the label list of the view: a decision move of an opened player whose
+   label were missing from `occLabels` would become a leaf at a state that is not terminal. The
+   proof shows through `mem_occLabels` that this case does not occur.
+7. On `DmuNeg.T`, which has unary nodes, variant 3 backward for {i, j} agrees between the round
+   trip and the tree at the four outcome positions. For this tree and this measure the
+   contraction leaves the outcome degrees unchanged.
+

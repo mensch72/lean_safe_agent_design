@@ -15,6 +15,16 @@ back. The agents' commit trailer and branch name in `brief-common.md` are overri
 prompts. If you are the session of `claude/focused-albattani-qeqytd`: do not push there; continue
 from `ccr-bf0cd22b-nf1891`, or ask the user.
 
+**Done 13 December, about 10:30 UTC: task 2.3 (the responsibility bridge)** (public
+`Trial/Resp/Unfold.lean`, `Embed.lean`, `Examples.lean`, through the gate; `Unfold.lean` is in the
+audit, the other two are not, since `Embed.lean` has one `sorry`, `roundTrip_renaming`, with a
+proof design in private `drafts/task-2.3/PROGRESS.md`; result `notes/responsibility-bridge.md`,
+Section 10; plan decision on views and bridges, "Result (task 2.3 …)"). The specification's
+`embed_waypointBeforeEnd_iff` was false for a chance node with an outcome successor of probability
+zero and is proved in a restricted form (note, Section 10.4). Left to do: remove the superseded
+copy `TreeTarget` from `Trial/CoreSketch/Views.lean`; the entries of `NAMES.md`. Agent (4) (tasks
+2.9 and 2.13) is still running; `Trial/Levels/` stays untracked until its review.
+
 **Takeover (10 December 2026, 15:40 UTC).** The session that worked on the branch
 `ccr-bf0cd22b-nf1891` (in both repositories) ran out of credits and is **not to resume** (the
 user, 10 December 2026). A new session took over; it works on the branch
