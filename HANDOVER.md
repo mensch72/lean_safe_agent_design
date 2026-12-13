@@ -63,8 +63,15 @@ basis is part of C and of L: candidates passive, planned, adversarial, switching
 volume), 65 (optima stated on information states), 66 (the drafts are current but not fixed), 67
 (F(w) and the value-of-information section of the trajectory-power note are both formalised) and
 68 (realisability: (u) in the analyst's finest model, (j) also in coarse models and a robot's
-finest model). No agent running. Next: phase 2 of part (e) (the
-files, from the specification, the outcome list and rulings 56 to 68) and phase 2 of task 2.20.
+finest model). Ruling 69 (the user, on ruling 63's open
+points): passive = an arbitrary reference policy; adversarial per goal in C, minimising L in L;
+switching at most once and for good. **Agents running (13 December, evening):** PE2, part (e)
+phase 2 (brief private `drafts/briefs-2026-12-13/brief-part-e-phase2.md`; public files under
+`Trial/Power/Axioms/`, `Trial/Power/Bases.lean`, `notes/robot-policy-bases.md`; progress private
+`drafts/part-e/phase2/PROGRESS.md`), and MAIN2, task 2.20 phase 2 (brief
+`brief-main-domain-phase2.md`; the five files of `notes/main-domain.md` Section 1; progress private
+`drafts/task-2.20/PROGRESS.md`; `MainReadings.lean` last, on PE2's files). Neither commits in the
+public repository: run the gate (or build their modules by name) when both have reported.
 
 **13 December, about 10:05 UTC: the Fable usage limit (resets 16 December, 23:00 UTC)** stopped the
 agents of tasks 2.9/2.13 (phase 2: `Hierarchy.lean` with the example and `Entity.lean` compile,
