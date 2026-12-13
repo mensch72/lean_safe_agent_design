@@ -47,8 +47,14 @@ review of weaker forms beside the readings ((I7-S), (I7-Z), (I6-E), (I-RK), (I6-
 players that stand for groups (levels P, T, L) and duration-weighted versions of levels T and L,
 still to be written. **Ruling 56**: the main domain (discrete times with events of duration 0,
 products by `parA`) is primary for the framework's results; the paper's claims are checked on the
-first domain; new plan task 2.20. Next: phase 2 of part (e) (the files, from the specification and
-the outcome list); task 2.20; the user's review of the statements of parts (b) to (d).
+first domain; new plan task 2.20. **The user's review of parts (b) to (d) is done** (private
+`drafts/part-e/REVIEW-bcd-2026-12-13.md`): all fine, with rulings 57 (the discount rule is part of
+each general object), 58 (weights of counted players in the modeller's record; first domain
+unweighted), 59 (weak coverage on the main domain; goal persistence a named axiom) and 60 (B8:
+offer general results to Mathlib). **Agent running:** task 2.20 phase 1 (`notes/main-domain.md`,
+untracked; brief private `drafts/briefs-2026-12-13/brief-main-domain.md`, told of ruling 59;
+progress private `drafts/task-2.20/`). Next: phase 2 of part (e) (the files, from the
+specification, the outcome list and rulings 56 to 59), after task 2.20's specification.
 
 **13 December, about 10:05 UTC: the Fable usage limit (resets 16 December, 23:00 UTC)** stopped the
 agents of tasks 2.9/2.13 (phase 2: `Hierarchy.lean` with the example and `Entity.lean` compile,
