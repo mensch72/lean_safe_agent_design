@@ -4174,6 +4174,11 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   of a candidate that takes data at blind spots. For the other orders of aggregation four objects
   per human are added, `ITPObject` and `ILPObject` with their versions of the first domain
   (`notes/model-design.md`, Sections 6.7 and 8.1).
+  Amended by rulings 57 and 58 (13 December 2026, the user's review of the statements of (b) to
+  (d)), not yet applied to the trial files: the discount rule is a component of each general
+  object (for each model, its rule), no longer an input; the weight of a counted player is in the
+  modeller's record of the players (default 1), and the general objects of the levels P, T and L
+  read it; the objects of the first domain stay unweighted.
   (d) The operations on models that the axioms speak about (task 3.8 (b)), each with the statement
   that it does not lead out of the domain; for the product of (I7) and its analogues, each reading
   (question E2).

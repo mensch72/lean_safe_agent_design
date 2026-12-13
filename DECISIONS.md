@@ -1604,6 +1604,35 @@ be checked).
 
 Applied (13 December 2026): plan (the principle on domains, task 2.1 (b), new task 2.20); HANDOVER.
 
+### Ruling 57. The discount rule is part of the object
+
+Ruled on 13 December 2026, in the user's review of the statements of part (c). The general objects
+took the metric's discount rule (`DiscountRule`) as an input beside the world model, the record and
+the policies. The user: "the discount rule is part of the metric so i don't understand why you mention
+it separately". It was an input only because a rule is written in terms of each model's own players
+and states, and an object is one function for all models. Asked whether to make it part of the
+object, the user chose "Fold into object": each general object has a component that gives, for each
+model, its discount rule, and the object no longer takes a rule as an input. "The same rates in all
+models of one modeller" (ruling 20 (ii)) becomes a property of that component. On the first domain
+nothing changes: the discount factors are already parameters of the candidate inside the object.
+
+Applied (13 December 2026): plan task 2.1 (c) (noted; the trial file `Trial/Power/Objects.lean`
+and the statements of part (e) follow in phase 2 of part (e)).
+
+### Ruling 58. The weight of a counted player is in the modeller's record
+
+Ruled on 13 December 2026, in the same review. In coarse models a player may stand for a group of
+humans (task 2.13), so the aggregates over humans need weights, and axioms that deal with them; the
+user: "only for the latter [what we ultimately want, not the paper's reading] we need weights and
+axioms dealing with them". Asked where a counted player's weight lives, the user chose "In the
+record": a weight per counted player in the modeller's record of the other players (`HumanModel`),
+default 1, which the coarse model supplies (how many humans a player stands for); the general
+objects of the levels P, T and L read it; the weighted axioms are written for the general layer
+only; the objects and axioms of the first domain stay unweighted, as in the paper.
+
+Applied (13 December 2026): plan task 2.1 (c) (noted; `Trial/Models/Humans.lean`, the objects and
+the weighted axioms follow in phase 2 of part (e)).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
