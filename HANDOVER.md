@@ -38,15 +38,17 @@ and task 2.19 (b) to (d) phase 2 (`Trial/Parallel/`) are done and committed thro
 container restarted after both finished; Result sections in `notes/mind.md` and
 `notes/parallel-evolution.md` Section 10; plan Result lines; Trial README rows). The audit of
 `Trial` still covers 2220 declarations: every new file has a `sorry` or imports one. Not started:
-tasks 2.4, 2.7, 2.11, 2.15, then 2.18. **The user's review of the statements of part (e) is under
-way** (private `drafts/part-e/REVIEW-2026-12-13.md`): levels C and I done; (C2a) and (I1a) are
-the paper's meaning; (I5) is stated without its vacuous proviso; new readings (I6n) (the user's:
-only goals not yet attained are discounted) and (I7p) ((I7) on `parA`), to be compiled when the
-files of part (e) are written. Section 3 reviewed: Q1 to Q3 fine (source check open); the user
-asked for corrected versions of Proposition 2 beside the original (added, private, Section 3.2 (c):
-(I7-S), (I7-Z), (I6-E), (I-RK), (I6-D)). **Ruling 56**: the main domain (discrete times with
-events of duration 0, products by `parA`) is primary for the framework's results; the paper's
-claims are checked on the first domain; new plan task 2.20. Next in the review: level P.
+tasks 2.4, 2.7, 2.11, 2.15, then 2.18. **The user's review of the statements of part (e) is done**
+(13 December; private `drafts/part-e/REVIEW-2026-12-13.md`, with an "Outcome" list of what phase 2
+compiles): the paper's meaning named for (C2a), (I1a), (P1a), (P4b), (T4a), (T5b), (L3a); new
+readings (I6n) (bookkeeping only) and (I7p) ((I7) on `parA`); corrected forms from the private
+review of weaker forms beside the readings ((I7-S), (I7-Z), (I6-E), (I-RK), (I6-D), (P5-S), (P8-S),
+(P8-Z), (T8-S), (L4-S), (L5-S)) and corrected statements of Proposition 2; weighted versions for
+players that stand for groups (levels P, T, L) and duration-weighted versions of levels T and L,
+still to be written. **Ruling 56**: the main domain (discrete times with events of duration 0,
+products by `parA`) is primary for the framework's results; the paper's claims are checked on the
+first domain; new plan task 2.20. Next: phase 2 of part (e) (the files, from the specification and
+the outcome list); task 2.20; the user's review of the statements of parts (b) to (d).
 
 **13 December, about 10:05 UTC: the Fable usage limit (resets 16 December, 23:00 UTC)** stopped the
 agents of tasks 2.9/2.13 (phase 2: `Hierarchy.lean` with the example and `Entity.lean` compile,
