@@ -15,6 +15,14 @@ back. The agents' commit trailer and branch name in `brief-common.md` are overri
 prompts. If you are the session of `claude/focused-albattani-qeqytd`: do not push there; continue
 from `ccr-bf0cd22b-nf1891`, or ask the user.
 
+**Agents running (13 December, about 10:40 UTC):** (a) tasks 2.9/2.13 phase 2 (finishing:
+result section, the declarations of Section 1.1 not yet written, the `sorry`); (b) tasks
+2.5/2.6/2.10 phase 2 (`Trial/Mind/`); (c) task 2.19 (b) to (d) phase 1, the specification of the
+race product (brief private `drafts/briefs-2026-12-13/brief-parallel.md`, output public
+`notes/parallel-evolution.md`, untracked until reviewed, progress private `drafts/task-2.19/`).
+If this session is gone, restart each from its brief and its private `PROGRESS.md`. Not started:
+tasks 2.4, 2.7, 2.11, 2.15, then 2.18.
+
 **13 December, about 10:05 UTC: the Fable usage limit (resets 16 December, 23:00 UTC)** stopped the
 agents of tasks 2.9/2.13 (phase 2: `Hierarchy.lean` with the example and `Entity.lean` compile,
 untracked, copies in private `drafts/task-2.9/wip/Levels/`) and of tasks 2.5/2.6/2.10 (phase 2 had
