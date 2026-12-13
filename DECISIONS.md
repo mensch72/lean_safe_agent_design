@@ -1749,8 +1749,8 @@ Applied (13 December 2026): plan decision 13 and Section 5.6; question D9.
 Ruled on 13 December 2026, in the user's review of the Class D questions. The default of D10 (the
 tie rule is a parameter of the decision rule, never of the core; for β_r = ∞ the named default is
 the uniform distribution on the actions of largest value) is kept, with the user's change: "keep,
-with "uniform" replaced by "weighted by action volume" in the weighted case". In models with weighted
-actions (step G6 of the path of generalisation) the default puts on each best action a probability
+with "uniform" replaced by "weighted by action volume" in the weighted case". In models with
+weighted actions (step G6 of the path of generalisation) the default puts on each best action a probability
 proportional to its volume; without weights this is the uniform distribution. It is still the limit
 of the rule if the softmax rule weights each action by its volume, π(a) ∝ w_a 2^(β Q(a)); the
 unweighted rule is the case w ≡ 1.
