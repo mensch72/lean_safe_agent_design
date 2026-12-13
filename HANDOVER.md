@@ -42,7 +42,11 @@ tasks 2.4, 2.7, 2.11, 2.15, then 2.18. **The user's review of the statements of 
 way** (private `drafts/part-e/REVIEW-2026-12-13.md`): levels C and I done; (C2a) and (I1a) are
 the paper's meaning; (I5) is stated without its vacuous proviso; new readings (I6n) (the user's:
 only goals not yet attained are discounted) and (I7p) ((I7) on `parA`), to be compiled when the
-files of part (e) are written. Next: Section 3 (Q1 to Q3, first theorems), then levels P, T, L.
+files of part (e) are written. Section 3 reviewed: Q1 to Q3 fine (source check open); the user
+asked for corrected versions of Proposition 2 beside the original (added, private, Section 3.2 (c):
+(I7-S), (I7-Z), (I6-E), (I-RK), (I6-D)). **Ruling 56**: the main domain (discrete times with
+events of duration 0, products by `parA`) is primary for the framework's results; the paper's
+claims are checked on the first domain; new plan task 2.20. Next in the review: level P.
 
 **13 December, about 10:05 UTC: the Fable usage limit (resets 16 December, 23:00 UTC)** stopped the
 agents of tasks 2.9/2.13 (phase 2: `Hierarchy.lean` with the example and `Entity.lean` compile,

@@ -1561,6 +1561,49 @@ synchronous product and the examples on ties are stated for the joint event.
 
 Applied (13 December 2026): `notes/questions.md` (C37); the agent of task 2.19 phase 2; HANDOVER.
 
+### Ruling 56. The main domain: discrete times with events of duration 0; primary for the framework's results
+
+Ruled on 13 December 2026, in the user's review of the statements of part (e). Asked whether
+events of duration 0 can be allowed in the discrete models, the user accepted the four
+consequences listed below and asked to add the domain; asked whether it is primary, the user chose
+"Primary; paper on first": it is the primary domain for the framework's own results, and the first
+domain (the EMPO paper's synchronous stochastic game) stays the domain on which the paper's claims
+are checked, since the paper states them there. Results that differ between the two domains are
+stated on both.
+
+**The main domain** (a name to be fixed in `NAMES.md`): event game forms with the world time in the
+state, whose waits are fixed durations 0 or 1, with the goal and policy data and coverage of the
+first domain; the first domain is its part without events of duration 0. The consequences, each
+by hand and not checked:
+
+1. *The product is the independent parallel evolution `parA` (task 2.19, ties by ruling 55).* The
+   synchronous product leads out of the domain. The user: "parA is the main form of product we use
+   as it is the most realistic one". On the first domain `parA` agrees with the synchronous
+   product (stated in task 2.19, not proved).
+2. *"One step later" is read as "one unit of time later"*: in the strict part of (C3) and in every
+   delay axiom. A sketch: if capability depends only on the law of the time at which a goal is
+   reached, a chance event of duration 0 must commute with a wait, which forces f ∘ F to be
+   affine in the form of Proposition 1, C(s) = f⁻¹(a·E f(C(s′)) + b) at a step of duration 1. The
+   paper's form (f the identity, a = γ_h) satisfies it.
+3. *The values of capabilities fill [0, 1]* (a chance event of duration 0 reaches a goal with any
+   probability), so the gap between γ_h and 1 is gone. Proposition 1 then works on an interval.
+   The reading (I6n) then conflicts with (I2a); the user: (I6n) is "just for bookkeeping anyway, not
+   meant as a serious axiom".
+4. *The levels T and L weight by time*: a state that lasts no time contributes nothing. The user:
+   "T and L must weight by time *anyway* to fulfill the time-refinement axioms we will have".
+   Decision 2 of the plan already aggregates long-term power as a time integral in continuous
+   time. The refinement axiom of ruling 30 does not force this by itself (the response of a part
+   absorbs its inner states); an axiom that a refinement of time (inserting an event of duration 0
+   that changes nothing else, or splitting a wait) leaves the metrics unchanged is added as a
+   candidate.
+
+What it gains: (I7-Z), the parallel evolution with a component decided at once, becomes available
+in the discrete setting, and with separability it gives equation (2) without a delay axiom
+(Proposition Z2 of the private review of weaker forms; whether its proof carries over unchanged is to
+be checked).
+
+Applied (13 December 2026): plan (the principle on domains, task 2.1 (b), new task 2.20); HANDOVER.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

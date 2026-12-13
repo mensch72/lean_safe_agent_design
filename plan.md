@@ -109,6 +109,10 @@ stand at the end of their lists.
 - **Domains** (decision 16). Every axiom and every characterisation names the class of models for
   which it is stated. The EMPO paper's setting is the first domain: a class of event game forms with
   their goal and policy data, not a model type beside the core.
+  The primary domain for the framework's own results is the main domain (ruling 56): discrete
+  times with events of duration 0 (fixed waits 0 or 1, the time in the state, products by the
+  parallel evolution `parA`); the first domain is its part without events of duration 0, and the
+  paper's claims are checked there.
 - **Withdrawn.** A text of 3 December 2026 said that Phase A of Stage 3 needs no core and may begin
   before Stage 2 ends. It contradicted Section 1.2 (no stage before its prerequisites) and principle
   4 of Section 7.1 (trial definitions before proofs), and it led to model types beside the core,
@@ -4489,6 +4493,16 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   needed (a variant to revisit); `InstantSubmoves` fails for `parA`; the rank law needs the actions
   on the components' menus. 18 statements are left as `sorry`. The user's review of the statements
   of part (e) adds a reading of (I7) on `parA` (13 December 2026).
+- 2.20 The main domain (ruling 56): discrete times with events of duration 0. A predicate on
+  event game forms with the time in the state and waits fixed at 0 or 1, the goal and policy data
+  and coverage of the first domain; the statements that `parA` (task 2.19), adding a goal and
+  adding a human do not lead out of it, and that the first domain is its part without events of
+  duration 0; the axioms of part (e) whose wording says "one step later" read in time; the levels
+  T and L weighted by time; the candidate axiom of time refinement (inserting an event of duration
+  0 that changes nothing else, or splitting a wait, leaves the metrics unchanged). Open, by hand:
+  that capability depending only on the law of the hitting time forces f ∘ F affine in
+  Proposition 1; that Proposition Z2 holds on the domain. Status: added under ruling 56 (13
+  December 2026); before Checkpoint 2, since the statements of part (e) are stated on both domains.
 
 *Checkpoint 2 (freeze of the core interface, version 0.1).* Every trial file typechecks against the
 unchanged core, or the core was changed once, in one batch, and everything was checked again (the
