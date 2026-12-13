@@ -1310,6 +1310,8 @@ register or in `NAMES.md` and can be revised there.
   of the metric, once in capability and once in the aggregation of P in L, each with the candidates
   passive, planned (the paper's), adversarial, switching and others. The candidate theorem stands
   for a basis of capability that does not read the planned policy.
+  Ruling 69: passive is an arbitrary reference policy; adversarial per goal in C and minimising L
+  in L; switching happens at most once and for good.
 
 **D10. The tie rule for infinitely strong maximisation (β_r = ∞).**
 - *Question.* Is the rule for β_r = ∞ the uniform distribution on the minimisers, or is the tie

@@ -1821,6 +1821,38 @@ The trial's statements under both readings (`notes/two-level-models.md`) stand u
 
 Applied (13 December 2026): plan Section 5.1; `notes/two-level-models.md` (H2); question D23.
 
+### Ruling 69. The bases of ruling 63: passive, adversarial, switching
+
+Ruled on 13 December 2026, on the points that ruling 63 (d) left to the specification. The user:
+"'passive' should be represented by an arbitrary reference policy. 'adversarial' for C should mean
+per goal, 'adversarial' for L should mean minimizing L. 'switching' should represent the 'turning
+permanently defunct/evil' idea, so it happens at most once and there is no switching back" (inner
+quotation marks changed to single ones).
+
+(a) Passive: a reference policy of the AI players, arbitrary, a parameter of the basis (the
+candidate is one for each reference policy); "doing nothing" is one choice of it, not a datum the
+framework fixes.
+
+(b) Adversarial in C: a worst case per human and goal, C_h^adv(s, g) = min over the AI players'
+policies of C_h(s, g) under that policy; different goals may have different minimisers.
+
+(c) Adversarial in L: at each state s, L^adv(s) is the minimum over the AI players' policies of L(s)
+computed with that policy as the basis of the aggregation; one minimiser for the whole aggregation
+from s, not a minimum taken separately at each later state.
+
+(d) Switching: from the planned policy to a fixed alternative (the reference policy of (a),
+"defunct", or an adversarial one, "evil") at most once and permanently, with a given probability per
+unit of time of switching while not yet switched; whether the switch has happened is part of the
+state of the computation. The switch probability and the alternative are parameters of the basis; on
+the main domain the probability is per unit of time, so an event of duration 0 carries no switch
+(ruling 56).
+
+Still open for the specification: whose information the minimising policies of (b) and (c) read (by
+ruling 65 the AI players' information states, unless the specification shows a reason otherwise),
+and what "adversarial" means for the alternative in (d) (the minimiser of (b) per goal, or of (c)).
+
+Applied (13 December 2026): question D9; the phase-2 briefs of part (e) and task 2.20.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
