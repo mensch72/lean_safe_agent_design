@@ -1719,9 +1719,9 @@ which the robot or the analyst computes the humans' capabilities. Candidates: pa
 policy the robot plans to use; the paper's), adversarial, switching (the planned policy, left for
 the passive or the adversarial one with a given probability per unit of time), and others. Each
 basis gives a separate candidate (ruling 46); the basis is part of the object, as the discount rule
-is (ruling 57), not a free input. Since the objects of part (e) read the planned policy `πr`, a basis
-is a map from the planned policy to the policy evaluated (constant for passive), or a worst case
-over policies (adversarial).
+is (ruling 57), not a free input. Since the objects of part (e) read the planned policy `πr`, a
+basis is a map from the planned policy to the policy evaluated (constant for passive), or a worst
+case over policies (adversarial).
 
 (b) Aggregation. A candidate L, as a function of P, carries a robot-policy basis for the
 aggregation of P over time and uncertainty, with the same candidates.
