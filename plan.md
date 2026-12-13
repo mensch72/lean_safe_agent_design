@@ -4509,6 +4509,14 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   that capability depending only on the law of the hitting time forces f ∘ F affine in
   Proposition 1; that Proposition Z2 holds on the domain. Status: added under ruling 56 (13
   December 2026); before Checkpoint 2, since the statements of part (e) are stated on both domains.
+  Phase 1 (13 December 2026): specification `notes/main-domain.md`. Findings (by hand): without the
+  round clauses the first domain is a strict part of the main domain (ruling 56's "its part without
+  events of duration 0" needs the round clauses and coverage, under which `parA` leads out:
+  question QM1); durations are fixed when an event starts; dependence on the law of the hitting
+  time ((C1c)) with continuity forces C to be a strictly increasing transform of formula (1);
+  splitting a wait cannot leave power unchanged under the reading of T per event (question QM2);
+  under weak coverage `parA` is partial, and goal persistence restores closure; under weak coverage
+  (I6a) forces f = αx^ζ; the conflicts of (I7) remain.
 
 *Checkpoint 2 (freeze of the core interface, version 0.1).* Every trial file typechecks against the
 unchanged core, or the core was changed once, in one batch, and everything was checked again (the
