@@ -15,6 +15,16 @@ back. The agents' commit trailer and branch name in `brief-common.md` are overri
 prompts. If you are the session of `claude/focused-albattani-qeqytd`: do not push there; continue
 from `ccr-bf0cd22b-nf1891`, or ask the user.
 
+**Rulings 50 to 54 (13 December, about 11:00 to 11:40 UTC; the user answered the open questions
+one by one):** 50 no exact module for stationary examples (B3); 51 the unplaced steerability
+results into task 4.5 (C30); 52 a trajectory prevention goal is a trajectory of complements over
+per-event behaviour cells (C31); 53 in an embedded tree each decision is an event by default, the
+modeller may declare simultaneous groups (C33, replaces the flag clause of C6); 54 updating rules
+are candidates, studied axiomatically like metrics and decision rules (C32, C34 to C36 withdrawn).
+Not yet carried into the plan: task 4.5 (rulings 51, 52), task 4.4 (ruling 53). The agent of
+tasks 2.5/2.6/2.10 was told of ruling 54. Open for the user: the review of the statements of task
+2.1 (b) to (e) (private `drafts/part-e/spec-e.md`); no question without a default remains.
+
 **Agents running (13 December, about 10:40 UTC):** (a) tasks 2.9/2.13 phase 2 (finishing:
 result section, the declarations of Section 1.1 not yet written, the `sorry`); (b) tasks
 2.5/2.6/2.10 phase 2 (`Trial/Mind/`); (c) task 2.19 (b) to (d) phase 1, the specification of the
