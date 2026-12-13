@@ -1500,6 +1500,22 @@ definitions agree when each cell of single actions is read as the cell of one-mo
 
 Applied (13 December 2026): `notes/questions.md` (C31); HANDOVER.
 
+### Ruling 53. The waypoint flag of an embedded tree follows from the definitions (question C33)
+
+Ruled on 13 December 2026. Asked which of four readings of the default of C6 the flag of an
+embedded tree takes, the user answered: "i can't judge that as i don't understand it. there must
+be a clear unambiguous way to decide how this is done properly." The main session's derivation: a
+waypoint ends an event; by the default of C6 a whole embedded tree is one event, its inner nodes
+hidden sub-moves; so exactly the arrivals at outcome nodes end the event. The core reads the flag
+from the event type and the state before the move, so the only encoding of this rule is reading
+(c) of C33: a forced closing move inserted before every outcome node, flagged alone. Readings (a),
+(b) and (d) each contradict the rule on trees with a node that has both outcome and other
+children. C33 is therefore settled by the default of C6; only that default (one tree, one event)
+remains open to the user's objection.
+
+Applied (13 December 2026): `notes/questions.md` (C33); HANDOVER. For task 4.4: the embedding of
+`Trial/Resp/Embed.lean` keeps the flag as an argument; the closing-move variant is added there.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

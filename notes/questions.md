@@ -1070,6 +1070,8 @@ December 2026; `notes/responsibility-bridge.md`, Section 7.2, Q2).
   depends on it, and its examples compute with (a).
 - *First needed.* Stage 4 (task 4.4).
 - *Sources.* `notes/responsibility-bridge.md`, Sections 3.3 and 7.2; register ST-16.
+- *Settled (13 December 2026; ruling 53).* By the definitions: a waypoint ends an event, and by
+  the default of C6 a tree is one event, so only arrivals at outcomes end it; encoded by (c).
 
 **C34. Beliefs after events of probability zero** (asked 13 December 2026; `notes/mind.md`,
 Section 7.2, M1; plan L9).
