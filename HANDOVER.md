@@ -3,6 +3,18 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
+**Second takeover (13 December 2026, about 09:00 UTC).** The session on
+`claude/focused-albattani-qeqytd` ran into its usage limit on 12 December at about 19:15 UTC. On
+the user's word ("please inspect the state and continue") the earlier session resumed and works
+again on `ccr-bf0cd22b-nf1891` in both repositories, which now contains everything of
+`claude/focused-albattani-qeqytd` (public: fast-forward to `214e398`; private: a merge). Read
+"the working branch" below as `ccr-bf0cd22b-nf1891`. Agents (3) (task 2.3, phase 2) and (4)
+(tasks 2.9 and 2.13, phase 2) were restarted at 09:15 UTC from their briefs, their `PROGRESS.md`
+and the backups in private `drafts/task-*/wip/`; agent (5) (tasks 2.5, 2.6, 2.10) is still held
+back. The agents' commit trailer and branch name in `brief-common.md` are overridden in their
+prompts. If you are the session of `claude/focused-albattani-qeqytd`: do not push there; continue
+from `ccr-bf0cd22b-nf1891`, or ask the user.
+
 **Takeover (10 December 2026, 15:40 UTC).** The session that worked on the branch
 `ccr-bf0cd22b-nf1891` (in both repositories) ran out of credits and is **not to resume** (the
 user, 10 December 2026). A new session took over; it works on the branch
