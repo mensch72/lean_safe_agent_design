@@ -768,3 +768,115 @@ seconds in scratch). Together 1,800 to 2,500 lines; two to three working runs of
 6. **(I7) on the product** is (PE1) on forms, with a proof by rank induction inside the finite layer
    for clocks (strict in the example: 5/16 against 1/4), and (PE2) needs that no event of duration 0
    is pending at the other component (0 against 1/2 otherwise, evaluated).
+
+---
+
+## 10. Result (phase 2, 13 December 2026)
+
+Ruling 55 answered question QP1 (C37): simultaneous events of the two components form **one joint
+event**, in which neither component sees the other's result of that instant, and goals are
+evaluated after both. Phase 2 built the product with the pending draw in its state, as the ruling
+asks, and kept the clock product with joint instants. Four trial files in `Trial/Parallel/`, about
+1,560 lines; every file compiles against the library as it is, the core unchanged. Marks: [proved]
+in Lean; [stated] with `sorry` (rule 37); [evaluated] by the kernel over ℚ.
+
+### 10.1 What was built
+
+- `Trial/Parallel/Product.lean`: `GameSig.par`; `FinDist.race`, now with a third outcome at a tie
+  (`race_isProb` [proved]); `ParPhase` with eight phases (`fresh`; `pend₁ p`, `pend₂ p`, a
+  component's pending draw; `in₁ q`, `in₂ q`, inside an event with the other's pending draw;
+  `joint₁ old p`, `jointMid new p`, `joint₂ new`, the three stages of a joint event); `ParState`;
+  `parTime`; `EventTimes`; `ParMatched`; **`EventGameForm.parA`**; `Profile.par`,
+  `InfoPolicy.par`, `Meaning.par`, `GoalSet.par`, `HumanModel.par`, `WorldModel.par`. [Proved]:
+  inside component 1's part of a joint event no move is a waypoint (`parA_wp_joint₁`); during
+  and before component 2's part every mover sees component 1 at its state before the instant
+  (`parA_info_joint₂`, `parA_info_jointMid`). [Stated]: `parA_rankLaw`, `parA_timeInState`,
+  `parA_waypointBeforeEnd`, `parA_wf`.
+- `Trial/Parallel/Clocks.lean`: `clockLaw`, `ClockPhase` (`idle`, `joint₁ old`, `joint₂ new`),
+  `EventGameForm.parC` with joint instants; `rateAt`, `ClockLaws`, `OneMoveEvents`, `ClockForm`,
+  `Persistent`, `DecidedAtOnce`. [Proved]: `discount_clockLaw`, `discount_none`,
+  `parC_wp_joint₁`. [Stated]: `parC_rankLaw`, `parC_rates`, `parC_wf`, `parC_gac_terminal_right`,
+  `parC_gac_pair_ge` (PE1), `parC_gac_pair_eq_rate_zero`, `parC_gac_and_add_or`,
+  `parC_gac_decided` (PE2).
+- `Trial/Parallel/Relations.lean`: `lastWaypointBy`, `stateAt`, `statesAt`, `syncTime`,
+  `syncEventTime`. [Proved]: `IsSync.timeInState`, `IsSync.eventTimes` (a member of the first
+  domain with a horizon has the time in the state, with `t = -T` and event times `1 - T`).
+  [Stated]: `parA_sync_round` (c1), `parA_sync_gac` (c1′), `parA_stateAt_prod` (c2),
+  `parA_statesAt_prod` (c2′), `parA_gac_pair_ge` (PE1 on `parA`, over ℝ), `parA_gac_decided`
+  (PE2 on `parA`).
+- `Trial/Parallel/Examples.lean`: Section 10.3 [evaluated], one evaluation at a time; the peak
+  memory of the check was about 6.7 GB.
+
+### 10.2 How the joint event works
+
+At a phase `fresh`, `pend₁` or `pend₂` the race draws both components' next events at once (the
+stored draw, or a fresh draw for the component that moved last). The earlier one moves and the
+loser's draw is stored; at equal event times the pair starts a joint event. Component 1's part
+runs first, with no move a waypoint. At its end the product shows component 1 at its state before
+the instant and stores its landing (`jointMid`). Then component 2's stored draw runs (`joint₂`),
+and its last move lands both components and is the only waypoint of the joint event. The product
+needs no division: `parA` is defined over an ordered ring. Stored data that does not fit the
+component states makes a state terminal: a pending draw that is not a draw of the component state,
+or a joint event whose stored times are out of order. With these guards the four laws of
+Section 10.1 should hold at every state [by hand], not only at the states a play reaches.
+
+### 10.3 What depends on the rule at ties, restated for the joint event
+
+| Item | Under the order of the components (Sections 2.8, 4.1, 6) | Under the joint event (ruling 55) |
+|---|---|---|
+| Law of the pair of states after an instant, product policies | does not depend on the order | the same law [by hand] |
+| `TieExample`, the pair `{s} × {ta}` | 0 (component 1 first) or 1/2 (component 2 first) | **0 in both orders** [evaluated], also as a product of instants in `parC` [evaluated] |
+| `ObserveExample`, a human who reads the other component at the tie | 171/200, above the best blind profile (9/20) | **81/200**: the human sees component 1 before the instant and plays as the blind "later"; the best profile is blind "now", 9/20 [evaluated] |
+| (c1) on the first domain with equal horizons | two events of the product per round; agreement in law and for persistent pair goals only | **one joint event per round**: the next waypoint law of `parA` is that of `syncProd` under product policies [stated] |
+| (c1′) pair goals that hold only at an instant | χ(1) in the product against 0 in `syncProd` | **agreement for all pairs of reach goals** [stated]; `SyncTieExample` was not built, the discrepancy it was to show is gone |
+| (PE2), the proviso | needed: 0 against 1/2 | **still needed**: in `TieExample` the pair is 0 while `C¹(s) C²(r) = 1/2` [evaluated] |
+
+The other numbers of Section 6 are unchanged [evaluated]: the race 1/3 and 2/3; the weighted
+kernel 1/4, 3/8 and 1/8; the pair 5/16 against 1/4; the disjunction 11/16; 3/4 at the rate 0;
+(PE2) 3/8. In `FixedExample` the race at the start gives 1/2 each, with `p2` stored. At the time
+3/2 the stored `p2` runs with the weight 1 and the law `fixed (1/2)`, and the pair is 6561/20000,
+equal to `C¹`.
+
+### 10.4 Which findings of Section 9 change
+
+1. Finding 1 changes. With the joint event, (c) holds as the plan states it: one event of the
+   product is one round of the synchronous product, and pair goals of every reach kind agree. Both
+   are stated, not proved.
+2. Finding 2 stands: the product reads of `D` only `fixed` and `noWait`.
+3. Finding 3 changes. `parA` needs no division; the redraw product of Section 2.4 needed one.
+   `parC` still divides, by the sum of the rates.
+4. Finding 4 changes. The state needs eight phases: the pending draw, the component inside an
+   event, and the three stages of a joint event.
+5. Finding 5 stands (Section 2.11).
+6. Finding 6 stands. The proviso of (PE2) is still needed under the joint event.
+
+New findings:
+
+- **A correction to Section 7.2.** The sentence "with the redraw of `parT` a tie is not known when
+  the first of the two events is drawn" is wrong. The race of Section 2.4 draws both components'
+  next events at once, so a tie is known at the race. The joint rule therefore needs no pending
+  draw across time: the redraw product with joint phases would do, holding component 1's state
+  before the instant and component 2's draw, or a redraw conditioned on the event time, during the
+  joint event only. It would keep the future out of the state between events. `parA` was built as
+  ruling 55 asks; the variant is a choice to revisit.
+- **`InstantSubmoves` fails for `parA`.** Between the two parts of a joint event the next draw,
+  component 2's first draw, changes the state. `parT_instantSubmoves` of Section 1.1 was therefore
+  not stated.
+- **The rank law and `TimeInState` of the product need `ParMatched`.** Off the components' menus a
+  product action of component 2 could land anywhere. The statement `parT_rankLaw` compiled in
+  scratch in phase 1 lacked this hypothesis.
+- **The future is in the state of `parA`.** A pending draw is stored from the race until it runs.
+  State policies, the staged choices and ambiguity movers can read it; the lifts of profiles and
+  of joint policies cannot.
+
+### 10.5 Choices to revisit (phase 2)
+
+1. A joint event pairs the first pending event of each component at the instant. A second event of
+   the same component at the same instant comes after it and sees its result, or forms the next
+   joint event with the other's second event.
+2. Component 1's part comes first inside a joint event. No mover can observe the order.
+3. The pending draw is stored (`parA`) rather than redrawn with joint phases (10.4).
+4. Inconsistent stored data makes a state terminal (10.2).
+5. In `parC` an instant component moves before a clock, and two instants form a joint event.
+6. Not built: `Side`, `parT`, `parA_law`, `liftInfo_par`, `SyncTieExample`. Each is either no
+   longer needed or would test a construction that is not the default.

@@ -33,12 +33,16 @@ Not yet carried into the plan: task 4.5 (rulings 51, 52), task 4.4 (ruling 53). 
 tasks 2.5/2.6/2.10 was told of ruling 54. Open for the user: the review of the statements of task
 2.1 (b) to (e) (private `drafts/part-e/spec-e.md`); no question without a default remains.
 
-**Agents running (13 December, about 13:00 UTC):** (a) tasks 2.5/2.6/2.10 phase 2 (`Trial/Mind/`,
-told of ruling 54); (b) task 2.19 (b) to (d) phase 2 (`Trial/Parallel/`; specification
-`notes/parallel-evolution.md` committed; ties by ruling 55; progress private `drafts/task-2.19/`).
-If this session is gone, restart each from its brief and its private `PROGRESS.md`. Not started:
+**13 December, about 19:50 UTC: no agent running.** Tasks 2.5/2.6/2.10 phase 2 (`Trial/Mind/`)
+and task 2.19 (b) to (d) phase 2 (`Trial/Parallel/`) are done and committed through the gate (the
+container restarted after both finished; Result sections in `notes/mind.md` and
+`notes/parallel-evolution.md` Section 10; plan Result lines; Trial README rows). The audit of
+`Trial` still covers 2220 declarations: every new file has a `sorry` or imports one. Not started:
 tasks 2.4, 2.7, 2.11, 2.15, then 2.18. **The user's review of the statements of part (e) is under
-way** (private `drafts/part-e/REVIEW-2026-12-13.md`: level C done, (C2a) is the paper's meaning).
+way** (private `drafts/part-e/REVIEW-2026-12-13.md`): levels C and I done; (C2a) and (I1a) are
+the paper's meaning; (I5) is stated without its vacuous proviso; new readings (I6n) (the user's:
+only goals not yet attained are discounted) and (I7p) ((I7) on `parA`), to be compiled when the
+files of part (e) are written. Next: Section 3 (Q1 to Q3, first theorems), then levels P, T, L.
 
 **13 December, about 10:05 UTC: the Fable usage limit (resets 16 December, 23:00 UTC)** stopped the
 agents of tasks 2.9/2.13 (phase 2: `Hierarchy.lean` with the example and `Entity.lean` compile,

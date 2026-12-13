@@ -559,3 +559,132 @@ For the note of Checkpoint 2; each is a statement of this note, to be confirmed 
    posterior over finitely many priors for the Dirichlet prior itself (Section 3).
 8. **L2.** `wfB` needs an enumeration of the states; a form whose memory is a list gets its
    well-formedness from a lemma on `augment`, which task 2.16 did not need and does not have.
+
+## Result (phase 2)
+
+### What compiles
+
+`Trial/Mind/Belief.lean` (2,011 lines), `Trial/Mind/Code.lean` (398) and
+`Trial/Mind/Embedded.lean` (416) pass `scripts/check.sh`; the first two are built as modules.
+No axiom, no edit of the core or of another trial file. Checking the three files takes about
+20 s; every kernel evaluation is in the files.
+
+### What is proved
+
+- **Expected rows of Section 1, proved:** `occ_eq`, `normalise_isPosteriorOf`,
+  `normalise_isProb`, `normalise_zero`, `normalise_fold`, `fwdNormal_toFinsupp`,
+  `withMind_memoryOf`, `withMind_rankLaw`, `augment_wf`, `mindPolicy_readsMind`,
+  `mindPolicy_legalAtDraws`, `fwdFree_update`, `augmentInfo_isMove`, `augmentInfo_rankLaw`,
+  `augmentInfo_step`, `withRoot_wf`, `pathLawFrom_withRoot`, `fwd_withRoot`,
+  `mem_reachableBeliefs`, `withCode` and its two `MemoryOf` lemmas, `mem_reachableCodes`,
+  `predictive_isProb`, `gridFilter_isBayes`, `evalInner_eq`, `refers_irrefl_of_wf`,
+  `procPolicy_readsMind`, `step_procPolicy_update`.
+- **Beyond the rows:** `posterior_update` (from `fwd_factor` and `fwdFree_update`),
+  `memTicks_of_recordsView`, `Filter.history_isBayes`, `mass_fibre_occ` and
+  `fibreMass_eq_table` (the fibre mass by the table evaluator), `augmentInfo_wf`,
+  `Reality.perceives`.
+- **Kernel:** `Forgetful` (the posterior depends on the own policy); `Coin` and `Reality`
+  (below); a check of `gridFilter_isBayes` on three hypotheses and three readings.
+
+### Each `sorry`
+
+`occ_eq_pathLaw`, `fwd_eq_viewMass`, `fwd_eq_fibre`, `Filter.exact`, `fwd_factor` (task 5.2, as
+planned); `fibre_mass_le_one`, `perfectRecall_of_recordsView` (marked expected; not proved).
+`Code.lean` and `Embedded.lean` have none. Resting on a `sorry`: `posterior_update` (on
+`fwd_factor`), `bayes_pathConsistent` and `resetAt_pathConsistent` (on `fwd_eq_viewMass`).
+
+### Updating rules (ruling 54; it supersedes Section 7.2 for M1 and M2)
+
+An updating rule is a parameter of the AI player: `UpdateRule` maps the model (form, full state
+policy, sensor), a belief and a reading to a belief; `UpdateRule.run` folds it;
+`Filter.Implements` says that a memory with a meaning carries a rule. Candidates: `bayes`
+(normalised `bayesStep`), `noUpdate`, `predictOnly`, `resetAt b₀`, `partialBayes λ`. Candidate
+axioms, each a `Prop`: `AgreesAtPositive` (M1 (a)), `ProductForm` (M1 (c)), `StaysProb`
+(M1 (b), (d)), `OrderIndependent`, `PathConsistent` (the filter theorem as a property of a
+rule), and `Filter.Ticks` on memories (M2 (c)). M1 and M2 are therefore no longer questions:
+their options are axioms or readings, and the results say which candidates satisfy them.
+
+| | AgreesAtPositive | ProductForm | StaysProb | OrderIndependent | PathConsistent |
+|---|---|---|---|---|---|
+| `bayes` | holds | holds | fails | holds | holds¹ |
+| `resetAt b₀` | holds | holds | holds² | not stated | holds¹ |
+| `noUpdate` | fails | fails³ | holds | holds | fails |
+| `predictOnly` | fails | fails³ | fails | holds | fails |
+| `partialBayes (1/2)` | fails | fails³ | fails | not stated | not stated |
+
+¹ through `fwd_eq_viewMass` (`sorry`). ² for a prior b₀ that is a probability. ³ from
+`productForm_iff_agreesAtPositive`: for non-negative data the two axioms are equivalent for
+every rule. Failures are counterexamples on `Forgetful`, by the kernel. Also proved:
+`partialBayes 1` and `partialBayes 0` have the denotations of `bayes` and `predictOnly`; the
+history filter implements `bayes` and ticks; a memory that some move keeps (the unit memory)
+does not tick. M2 (b) is the definition of `IsBeliefAt` (the ratio of expected visits);
+`fibre_mass_le_one` carries `MemTicks`; `Filter.exact` is stated without it. M2 (a) is not
+stated as a predicate. M3 is unchanged: exactness is stated for one form.
+
+### Differences from Sections 1 to 6
+
+1. `SeesOwnPlay` is stated for every quadruple (e, y, a, x′), not only for moves; with it
+   `fwdFree_update` is an equality of lists.
+2. `fwd_factor` takes the procedure `pol` with `σ e y = pol (mem y) e (G.info r y)` at r's
+   moves instead of `ReadsMind`, and well-formedness with legality at the draws (without them
+   `fwdFree` can charge actions off the menu).
+3. `normalise_zero` needs no non-negativity; `IsBeliefAt` and `Filter.exact` read the belief
+   through `about : X → Y`; `withRoot` takes the root's information, rank, waiting law and flag.
+4. `predictive_isProb` needs one more hypothesis: every counted reading is listed (otherwise the
+   mass is below 1).
+5. `FinModel K D` and `CodeSpec.Bundled C K D`, with D defaulting to `WaitLaw K`.
+6. `gridFilter` is `Counts.learn.withMeaning`, on the states (ϑ, readings left) of `iidWorld`,
+   the model given ϑ; the root gives the start belief (`fwd_withRoot`).
+7. `Coin`: the state is (ϑ, throws left) and the faces are event types of the pre-event kernel.
+   `reachableStates` sorts by well-founded recursion, which the kernel does not evaluate, so
+   `reachableBeliefs` is not evaluated; the examples use explicit state lists checked by
+   `closedB` and the table evaluator (`Staged.table_eq`), and count beliefs over the views.
+   The counts are checked `IsBayes` on `world` from the prior.
+8. `Reality`: world states (ϑ, r₁, r₂, guess) with an enumeration, so `wfB` applies to the
+   world; the forms with the mind get well-formedness from `withMind_wf` and `augmentInfo_wf`.
+   Its code is the pair of counts; the memory on route I is the view. The search for
+   `DecidableEq` of its state products exceeds the default size; one instance is stated.
+
+### Results on the examples
+
+- `Coin` (n = 3): `fwd` and `viewMass` agree on every view and state; the counts are `IsBayes`
+  at every count of at most four throws; 8 views, 4 counts, 4 beliefs; the fibre of the unit
+  memory has mass 5 = n + 2. n = 30: the posterior after 20 heads and 10 tails is
+  59049/59050 for the bias 3/4, by `fwdNormal` (about 1 s). The likelihood of a count by the
+  table at n = 30 (993 states) took about 35 s in the kernel and about 2.6 GB above the
+  baseline; the file keeps n = 10 (4 heads: 42525/524288, about 2 s), smaller by a factor 3.
+- `Reality`: a right guess has probability 3/4 under the procedure, 1/4 under the opposite
+  one, 1/2 under the deviation to `false` after two readings `true`, 3/4 under a deviation at a
+  tie, and 15/32 under `deviateAt` at one state; route M has 1 label at the AI player's move,
+  route I has 4; the tree view of route I is well formed by `Resp.treeView_wf`.
+
+### Choices to revisit
+
+1. `UpdateRule` reads the model; candidate axioms quantify over well-formed forms, policies
+   legal at the draws and non-negative beliefs; `OrderIndependent` assumes commuting forward
+   steps.
+2. The items of the list under Differences, 1, 2, 5 and 6.
+3. Counts as `Multiset Ω` in `Code.lean` (the kernel evaluates the small check), as a pair of
+   numbers in `Coin` and `Reality`.
+4. `urnSpec` on the states (count, readings left), started at (c, N − |c|).
+5. The table example of `Coin` at n = 10.
+
+### Findings
+
+1. Section 9, finding 1, holds: 1 label on route M, 4 on route I.
+2. L14 holds on `Coin` at n = 30: the posterior by `fwdNormal` and the likelihood of a count by
+   the table evaluator, with no listing of paths and no second definition of the path law; the
+   agreement with `pathLawFrom` (`fwd_eq_viewMass`) is checked by the kernel at n = 3 and not
+   proved.
+3. Finding 4 of Section 9 holds: the fibre of the unit memory has mass n + 2, so
+   `fibre_mass_le_one` fails without `MemTicks`.
+4. `Refers` through reachability from the start state: a code read at its own start state
+   refers to itself (`refers_of_start`); so does every count under `urnSpec`
+   (`urnSpec_refers_self`), and no well-founded order has `RefersBelow` for it. Section 3's
+   "c refers to `learn c ω`" holds for reachability in at least one move.
+5. AgreesAtPositive and ProductForm are one axiom for non-negative data; `resetAt b₀` satisfies
+   ProductForm, StaysProb and PathConsistent together; `bayes` fails StaysProb.
+6. L2 holds: forms with list memories get well-formedness from `augment_wf` and
+   `augmentInfo_wf`, both above the core.
+7. `reachableStates` is not evaluated by the kernel; explicit state lists with `closedB` replace
+   it in the examples.

@@ -4328,6 +4328,17 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
 - 2.10 An embedded AI player: a toy reality in which an AI player's sensor reading, memory and model
   code are state components and its decision procedure is plugged in as its policy; reopening its
   choice for a counterfactual.
+  Result (tasks 2.5, 2.6 and 2.10, 13 December 2026; `notes/mind.md`, Result section):
+  `Trial/Mind/Belief.lean`, `Code.lean` and `Embedded.lean`, through the gate. The memory augmented
+  by a belief and its forward update, the posterior as a normalised forward mass, the history filter
+  and a grid filter proved Bayes (`gridFilter_isBayes`); after ruling 54 an updating rule is a
+  parameter (`UpdateRule`), with the candidates `bayes`, `noUpdate`, `predictOnly`, `resetAt` and
+  `partialBayes`, five candidate axioms and a table of which candidate satisfies which (for
+  non-negative data AgreesAtPositive and ProductForm are equivalent). Model codes with meanings,
+  `Refers` by reachability (a code read at its own start state refers to itself, so every count
+  of the urn code does). The embedded player of `Reality`: 1 label at the AI player's move on the
+  route through the mind, 4 on the route through the information. Seven `sorry` remain in
+  `Belief.lean`, five of them planned for task 5.2.
 - 2.11 The measurable layer: type signatures of the same core objects with Mathlib's Markov kernels,
   to check early that the two layers can share their vocabulary.
 - 2.12 The design counterexamples over ℚ, *with proofs* (they are cheap; (a) to (c) justify
@@ -4468,6 +4479,16 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   December 2026); (a) and the states of (b) before Checkpoint 2, since the general type of duration
   law changes the core (ruling 48); the rest before task 3.8 (d) uses a product other than the
   synchronous one.
+  Result ((b) to (d), 13 December 2026; `notes/parallel-evolution.md`, Section 10):
+  `Trial/Parallel/Product.lean`, `Clocks.lean`, `Relations.lean` and `Examples.lean`, through the
+  gate. The product `EventGameForm.parA` stores the pending draw in its state and makes
+  simultaneous events one joint event (ruling 55); the clock product `parC` has joint instants.
+  With the joint event, (c) holds as stated above: one event of the product is one round of the
+  synchronous product, for pair goals of every reach kind (stated). The proviso of (PE2) is still
+  needed (evaluated). Findings: the tie is known at the race, so a pending draw across time is not
+  needed (a variant to revisit); `InstantSubmoves` fails for `parA`; the rank law needs the actions
+  on the components' menus. 18 statements are left as `sorry`. The user's review of the statements
+  of part (e) adds a reading of (I7) on `parA` (13 December 2026).
 
 *Checkpoint 2 (freeze of the core interface, version 0.1).* Every trial file typechecks against the
 unchanged core, or the core was changed once, in one batch, and everything was checked again (the
