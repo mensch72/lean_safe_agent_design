@@ -1657,6 +1657,15 @@ and `parA`.
 
 Applied (13 December 2026): the agent of task 2.20 (phase 1, the specification); plan task 2.20.
 
+### Ruling 60. General results are offered to Mathlib (question B8)
+
+Ruled on 13 December 2026. Asked whether general, game-free results (lemmas on finite distributions
+over ordered fields, rank-based linear systems) are offered to Mathlib, to `GameTheory.Math`, or
+stay here, the user chose the default: "Offer to Mathlib", in one batch of module files (plan rule
+13a); nothing to GameTheory unless its maintainer asks (B7).
+
+Applied (13 December 2026): `notes/questions.md` (B8).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

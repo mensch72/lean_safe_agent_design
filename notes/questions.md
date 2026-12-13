@@ -393,6 +393,8 @@ specification that follows from the answers is `model-design.md`.
 - **First needed.** End of Stage 1.
 - **Sources.** gt-design-Q1, -VQ1, -M2; gt-prob-Q1, -M1, -M2 and the verification's remark on
   question 1; gt-note 4; gt-tooling-M3, -M4.
+- **Answered (13 December 2026, ruling 60).** The default (b): offer to Mathlib in one batch of
+  module files; nothing to GameTheory unless its maintainer asks.
 
 ### B9. The goal measure: given with the goal set, or chosen with the metric?
 
