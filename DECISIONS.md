@@ -1461,6 +1461,45 @@ examples, the trial file against the library's own tree type), Sections 1.6 and 
 `notes/what-belongs-where.md` (entry 49); HANDOVER. The library `Responsibility/` is read and
 built by the trial, never edited.
 
+### Ruling 50. No exact module for stationary examples (question B3)
+
+Ruled on 13 December 2026. Asked whether, besides reproducing stationary (cyclic) examples by an
+event cut with an error bound, an optional exact module outside the core should certify the unique
+non-negative solution of V = c + KV for a fixed policy, the user answered: "Not needed". Stationary
+examples are reproduced only by an event cut with an error bound (option (a) of B3).
+
+Applied (13 December 2026): `notes/questions.md` (B3); HANDOVER. The checkpoint note need not
+propose moving B3.
+
+### Ruling 51. All results of the steerability note not yet placed go into task 4.5 (question C30)
+
+Ruled on 13 December 2026. Asked where Propositions 1, 4, 5, 6, 8, 9(b)–(c), 14 and 15,
+Observation 1 and Remark 1 of the steerability note belong (neither scope of question C16 names
+them; Proposition 7(b) uses Proposition 8(a)), the user answered: "All into task 4.5".
+
+Applied (13 December 2026): `notes/questions.md` (C30); HANDOVER. Plan task 4.5 to be widened
+with the next batch of plan edits.
+
+### Ruling 52. A trajectory prevention goal is a trajectory of complements (question C31)
+
+Ruled on 13 December 2026. Asked what the j-th step of a trajectory prevention goal (c¹, …, cᵏ) is
+when an event has several robot moves or none, the user answered: "make is as analogous to
+trajectory goals as possible, in particular regarding the recursive computability. can we not
+conceive of this as a trajectory of "complements"?" Asked to confirm the reading (step j is the
+j-th event, delimited by the waypoints that trajectory goals use, so that it follows what task 3.8
+settles for question B4; computed by the move-reading automaton, one cell per waypoint move) and
+what "the robot's behaviour in event j lies outside cʲ" means, the user chose "Cells of per-event
+behaviour": the cells partition the robot's whole behaviour within one event (the tuple of its
+moves in that event, possibly empty), as the cells of a trajectory goal partition landing states.
+
+Consequences, to be specified in task 4.5: question D18 (one fixed partition of the robot's single
+actions) is replaced for prevention goals by a partition of per-event behaviours; the automaton of
+`Trial/Steer/Sequential.lean` reads a whole event before it consumes a cell; the hypothesis
+`OneRobotMovePerEvent` is no longer needed for the definition, and on forms that satisfy it the two
+definitions agree when each cell of single actions is read as the cell of one-move behaviours.
+
+Applied (13 December 2026): `notes/questions.md` (C31); HANDOVER.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

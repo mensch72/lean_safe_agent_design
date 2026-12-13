@@ -281,6 +281,8 @@ specification that follows from the answers is `model-design.md`.
   change to the core, so what remains of B3 (whether the optional exact module (b) is built for
   stationary examples) does not affect the freeze of Checkpoint 2; the checkpoint note proposes to
   move it to the examples of Stage 3, as B1 and B2 moved to task 3.2. Not answered by the user.
+- **Answered (13 December 2026; ruling 50).** "Not needed": stationary examples are reproduced
+  only by an event cut with an error bound; no exact module.
 
 ### B4. Which events enter a trajectory goal's event sequence?
 
@@ -804,6 +806,7 @@ responsibility is assessed?**
 - *Default.* None (rule 36). No statement of task 2.2 depends on it.
 - *First needed.* Stage 4 (task 4.5).
 - *Sources.* `notes/steerability.md`, Sections 6.2 and 8.
+- *Answered (13 December 2026; ruling 51).* "All into task 4.5".
 
 **C31. A step of a trajectory prevention goal when an event has several moves of the robot, or
 none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
@@ -816,6 +819,9 @@ none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
   (c), where (a) and (b) agree.
 - *First needed.* Stage 4 (task 4.5).
 - *Sources.* `notes/steerability.md`, Section 6.2.
+- *Answered (13 December 2026; ruling 52).* As a trajectory of complements: step j is the j-th
+  event, delimited as for trajectory goals (B4); the cells partition the robot's whole behaviour
+  within one event, possibly empty.
 
 ### Stages 3 and 4 (bridges to GameTheory)
 
