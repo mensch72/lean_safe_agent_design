@@ -33,13 +33,12 @@ Not yet carried into the plan: task 4.5 (rulings 51, 52), task 4.4 (ruling 53). 
 tasks 2.5/2.6/2.10 was told of ruling 54. Open for the user: the review of the statements of task
 2.1 (b) to (e) (private `drafts/part-e/spec-e.md`); no question without a default remains.
 
-**Agents running (13 December, about 10:40 UTC):** (a) tasks 2.9/2.13 phase 2 (finishing:
-result section, the declarations of Section 1.1 not yet written, the `sorry`); (b) tasks
-2.5/2.6/2.10 phase 2 (`Trial/Mind/`); (c) task 2.19 (b) to (d) phase 1, the specification of the
-race product (brief private `drafts/briefs-2026-12-13/brief-parallel.md`, output public
-`notes/parallel-evolution.md`, untracked until reviewed, progress private `drafts/task-2.19/`).
+**Agents running (13 December, about 13:00 UTC):** (a) tasks 2.5/2.6/2.10 phase 2 (`Trial/Mind/`,
+told of ruling 54); (b) task 2.19 (b) to (d) phase 2 (`Trial/Parallel/`; specification
+`notes/parallel-evolution.md` committed; ties by ruling 55; progress private `drafts/task-2.19/`).
 If this session is gone, restart each from its brief and its private `PROGRESS.md`. Not started:
-tasks 2.4, 2.7, 2.11, 2.15, then 2.18.
+tasks 2.4, 2.7, 2.11, 2.15, then 2.18. **The user's review of the statements of part (e) is under
+way** (private `drafts/part-e/REVIEW-2026-12-13.md`: level C done, (C2a) is the paper's meaning).
 
 **13 December, about 10:05 UTC: the Fable usage limit (resets 16 December, 23:00 UTC)** stopped the
 agents of tasks 2.9/2.13 (phase 2: `Hierarchy.lean` with the example and `Entity.lean` compile,
