@@ -1561,7 +1561,7 @@ synchronous product and the examples on ties are stated for the joint event.
 
 Applied (13 December 2026): `notes/questions.md` (C37); the agent of task 2.19 phase 2; HANDOVER.
 
-### Ruling 56. The main domain: discrete times with events of duration 0; primary for results
+### Ruling 56. The main domain: discrete times with events of duration 0; primary for the framework's results
 
 Ruled on 13 December 2026, in the user's review of the statements of part (e). Asked whether
 events of duration 0 can be allowed in the discrete models, the user accepted the four
