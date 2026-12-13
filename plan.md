@@ -4812,16 +4812,17 @@ user's choice among the candidates. Until then a formula appears here only as a 
   forms are not defined.
 - 3.7 Selected results of the paper that are within reach. Start with two. (a) The corollary that
   protects a person's last bit of power (Corollary 1: if k ≤ 2^ξ − 1, reducing one person's power
-  from 1 bit to 0 cannot be made up by raising k others' powers from 1 bit each to any values).
-  (b) Proposition 7 (the optimal menu size), for a bounded k and with the parameter b = e^(β_h), for
+  from 1 bit to 0 cannot be made up by raising k others' powers from 1 bit each to any values). (b)
+  Proposition 7 (the optimal menu size), for a bounded k and with the parameter b = e^(β_h), for
   which Σ_g C^ζ = k (γ_h b/(b + k − 1))^ζ is computed exactly (the factor γ_h follows from the
   paper's equation (1); question E8); as stated, the robot chooses any integer k ≥ 1, so the model
   is not finite, and e^(β_h) is irrational for rational β_h ≠ 0. Propositions 8 and 10 are cyclic
   and contain infinite sums: they are treated as truncations with continuation values or as closed
   forms (question B3), Proposition 10 with the corrected per-step term −2^(αy) and its proof's
-  approximations redone (ruling 74 (a); question E1) (default; question E5). Proposition 9 is not scheduled before the user has
-  fixed the reading of its proof, and the framework never states that the power-law policy maximises
-  L (default; question E3). Choose the further results and examples with the user (question C3).
+  approximations redone (ruling 74 (a); question E1) (default; question E5). Proposition 9 is not
+  scheduled before the user has fixed the reading of its proof, and the framework never states that
+  the power-law policy maximises L (default; question E3). Choose the further results and examples
+  with the user (question C3).
   Decided (ruling 72; question C2; register S3-1): Corollary 1 is stated for any initial level x of
   individual power (by hand, the bound k ≤ 2^(ξx) − 1; a binary choice and one rescaled unit are the
   cases x = 1/ζ and x = 1); "bit" means a binary choice. The examples of the dynamic-consistency

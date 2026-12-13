@@ -1940,7 +1940,8 @@ Neither the sign-flip of the paper's sentence nor the note's flip of the two ter
 is defined in the framework; the finding about the literal reading (a corrupted future counted at
 the reciprocal of its cost) stays a finding of Class E.
 
-Applied (13 December 2026): plan Section 5.6, decision 13, tasks 3.6 and 3.7, Stage 3 checkpoint; questions E1, E3, E4.
+Applied (13 December 2026): plan Section 5.6, decision 13, tasks 3.6 and 3.7, Stage 3 checkpoint;
+questions E1, E3, E4.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
