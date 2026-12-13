@@ -51,10 +51,15 @@ first domain; new plan task 2.20. **The user's review of parts (b) to (d) is don
 `drafts/part-e/REVIEW-bcd-2026-12-13.md`): all fine, with rulings 57 (the discount rule is part of
 each general object), 58 (weights of counted players in the modeller's record; first domain
 unweighted), 59 (weak coverage on the main domain; goal persistence a named axiom) and 60 (B8:
-offer general results to Mathlib). **Agent running:** task 2.20 phase 1 (`notes/main-domain.md`,
-untracked; brief private `drafts/briefs-2026-12-13/brief-main-domain.md`, told of ruling 59;
-progress private `drafts/task-2.20/`). Next: phase 2 of part (e) (the files, from the
-specification, the outcome list and rulings 56 to 59), after task 2.20's specification.
+offer general results to Mathlib). **Task 2.20 phase 1 is done** (`notes/main-domain.md`,
+committed; brief private `drafts/briefs-2026-12-13/brief-main-domain.md`; progress private
+`drafts/task-2.20/`). **Ruling 61**: `Profile.Legal` becomes `IsPolicy` in the Checkpoint 2 core
+batch (a policy is a weighted list over the menu; "legal" only meant "on the menu"). **Ruling
+62**: time refinement in the instant reading (QM2); no round clauses on the main domain (QM1);
+ruling 56's wording corrected to "the first domain is contained in it". **Under way:** the Class
+D questions of the review of (b) to (d), one by one (D1 to D7 done; next D8, recall predicates);
+verdicts in private `REVIEW-bcd-2026-12-13.md`. No agent running. Next: phase 2 of part (e) (the
+files, from the specification, the outcome list and rulings 56 to 62) and phase 2 of task 2.20.
 
 **13 December, about 10:05 UTC: the Fable usage limit (resets 16 December, 23:00 UTC)** stopped the
 agents of tasks 2.9/2.13 (phase 2: `Hierarchy.lean` with the example and `Entity.lean` compile,
