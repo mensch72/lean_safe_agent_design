@@ -4499,17 +4499,18 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   needed (a variant to revisit); `InstantSubmoves` fails for `parA`; the rank law needs the actions
   on the components' menus. 18 statements are left as `sorry`. The user's review of the statements
   of part (e) adds a reading of (I7) on `parA` (13 December 2026).
-- 2.20 The main domain (ruling 56): discrete times with events of duration 0. A predicate on
-  event game forms with the time in the state and waits fixed at 0 or 1, the goal and policy data
-  of the first domain, and weak coverage in place of coverage (ruling 59: at every state every
-  counted human has a goal of positive capability); goal persistence as a named axiom (ruling 59); the
+- 2.20 The main domain (ruling 56): discrete times with events of duration 0. A predicate on event
+  game forms with the time in the state and waits fixed at 0 or 1, the goal and policy data of the
+  first domain, and weak coverage in place of coverage (ruling 59: at every state every counted
+  human has a goal of positive capability); goal persistence as a named axiom (ruling 59); the
   statements that `parA` (task 2.19), adding a goal and adding a human do not lead out of it, and
-  that the first domain is contained in it (ruling 62); the axioms of part (e) whose wording says "one step later" read in time; the levels
-  T and L weighted by time; the candidate axiom of time refinement (inserting an event of duration
-  0 that changes nothing else, or splitting a wait, leaves the metrics unchanged). Open, by hand:
-  that capability depending only on the law of the hitting time forces f ∘ F affine in
-  Proposition 1; that Proposition Z2 holds on the domain. Status: added under ruling 56 (13
-  December 2026); before Checkpoint 2, since the statements of part (e) are stated on both domains.
+  that the first domain is contained in it (ruling 62); the axioms of part (e) whose wording says
+  "one step later" read in time; the levels T and L weighted by time; the candidate axiom of time
+  refinement (inserting an event of duration 0 that changes nothing else, or splitting a wait,
+  leaves the metrics unchanged). Open, by hand: that capability depending only on the law of the
+  hitting time forces f ∘ F affine in Proposition 1; that Proposition Z2 holds on the domain.
+  Status: added under ruling 56 (13 December 2026); before Checkpoint 2, since the statements of
+  part (e) are stated on both domains.
   Phase 1 (13 December 2026): specification `notes/main-domain.md`. Findings (by hand): without the
   round clauses the first domain is a strict part of the main domain (ruling 56's "its part without
   events of duration 0" needs the round clauses and coverage, under which `parA` leads out:
