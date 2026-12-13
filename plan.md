@@ -4317,6 +4317,14 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   default.
 - 2.9 Hierarchy: a two-level model with a state map, an action refinement into options, and the
   statement that the composed maps commute.
+  Result (tasks 2.9 and 2.13, 13 December 2026; `notes/two-level-models.md`, Section 9):
+  `Trial/Levels/Hierarchy.lean` and `Entity.lean`, through the gate. Elimination in two orders,
+  the commuting square with lumping (for landing laws; a clause on laws of waits fails in the
+  example), the eliminated model as an event game form, an example with two rounds checked by the
+  kernel (one well-formedness evaluation exceeds 15 GB, so the check is split in two); the coarse
+  player for two members, realisability readings (j) and (u) separated by the coin example. As
+  specified, `macroForm_wf` is false (counterexample `LiveExample.not_wf`, a landing law of mass
+  0); it now has the hypothesis `hlive`. Two `sorry` remain: `macroForm_weight`, `macroForm_wf`.
 - 2.10 An embedded AI player: a toy reality in which an AI player's sensor reading, memory and model
   code are state components and its decision procedure is plugged in as its policy; reopening its
   choice for a counterfactual.

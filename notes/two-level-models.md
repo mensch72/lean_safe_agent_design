@@ -22,6 +22,7 @@ state. Numbers at blind spots are inputs of a metric's formula (ruling 16), neve
 
 Contents: 1. What the step delivers. 2. Task 2.9. 3. Task 2.13. 4. Building blocks and locality.
 5. Scalars. 6. Open points. 7. What is not in this step. 8. Findings for the note of Checkpoint 2.
+9. Result (phase 2).
 
 ---
 
@@ -514,3 +515,202 @@ recursion of the first-arrival kernel, `wfB` of the fine form).
 6. Under rulings 12 and 43 a believed joint policy of the members can pool their information, so
    the plan's reading of realisability ("their own information") and the believed-behaviour
    reading differ; the coin example separates them (1 against 1/2; reading H2).
+
+---
+
+## 9. Result (phase 2, 13 December 2026)
+
+Both trial files compile with the options of the build (`scripts/check.sh`). They change nothing in
+the core or in the other trial files. `Hierarchy.lean` has `sorry` (allowed in `Trial/`), so the
+axiom audit does not cover it; `Entity.lean` has none. `Entity.lean` imports
+`Trial.Levels.Hierarchy`; the olean it was checked against was written from the full file with
+`lean -o`, not by `lake build`.
+
+| File | Lines | Declarations | Check | `sorry` |
+|---|---|---|---|---|
+| `Trial/Levels/Hierarchy.lean` | 1,662 | 67 general; `BldgExample`, `LiveExample` | about 140 s, nearly all kernel evaluations | `macroForm_weight`, `macroForm_wf` |
+| `Trial/Levels/Entity.lean` | 1,077 | 41 general; `CoinExample` | about 10 s | none |
+
+### 9.1 What is proved
+
+`Hierarchy.lean`, general part (over a semiring where the statement needs nothing else):
+
+- two orders: `elimKernel_union`, `elimKernel_comm`, `elimConst_union`, `elimConst_comm`,
+  `elimination_comm`;
+- the square: `restrictTo_lump`, `elimKernel_lump`, `elimConst_lump`, `elim_lump_value`;
+- aggregation: `aggregation_ge`, `Unresolvable.elimKernel`, hence `aggregation_elim`;
+- list copies: `restrictToL_toKern`, `elimConstTable_eq`, `exitKernelL_toFinsupp`,
+  `aggKernelL_toKern`, `elimDurL_toFinsupp`;
+- laws of waits: the class `WaitSummary` (operations `cat` and `mix` as data), its instance for
+  `WaitLaw K`, and for a multiplicative weight `WaitLaw.weightOf_cat`,
+  `WaitLaw.weightOf_summaryMix`, `WaitLaw.weightOf_noWait`;
+- the macro form: `macroForm_step`, `macroForm_summarises`; for the check of L7 by evaluation
+  `EventGameForm.wf_of_wfNoHoldB` and `macroForm_hold_wf`;
+- the two paths at the level of forms: `lumpForm_step`, `macro_lump_comm` (landing laws);
+- exactness through the inputs: `linValueRepl_macro`.
+
+`BldgExample` (by the kernel, or from the general part where named): `form_wf`, `formObs_wf`,
+`coarse_wf`; `zeroEntries_eq` (280 of the 376 listed landing entries of `right0` have weight 0,
+none of the other options'); `lump_exact` (every option's closed kernel lumps exactly), `square`
+(from `elimKernel_lump`), `square_evalB`; `two_orders` (from `elimKernel_comm`),
+`two_orders_eval` and `two_orders_eval_right0` (intermediate states against room 0 and against
+the odd times, in either order and against the union, at the 18 round states, all four options);
+`reach_fine` and `reach_coarse` (9/16 at (2, 0), from both positions); `coarse_summarises` (every
+option, at the round states that are not terminal); `kwRound_unresolvable`,
+`kw_not_unresolvable`, `kwRound_not_lumpable`, `disc_fine` (27/256 and 27/512), `disc_agg` and
+`disc_agg_table` (81/1024, their mean); for `formObs`: `kObs_not_unresolvable`,
+`kObs_not_lumpable`, `obs_fine` (1/4 and 1/2), `obs_agg` (9/16), `obs_overstates` (3/8 < 9/16).
+`LiveExample`: `hyps`, `not_wf` (Section 9.6, finding 1).
+
+`Entity.lean`, general part: the readings (`RealisesOutcome`, `RealisesOutcomeW`,
+`RealisesAction`, `RealisableProfile`, `RealisableJoint`, `NoOverstate`, `NoUnderstate`);
+`realisableProfile_joint`; `realisableJoint_of_pooled` (in the form of Section 9.3);
+`summary_value`, `realises_value`, `value_le_of_noUnderstate`, `value_ge_of_noOverstate`;
+`addWith`, `PeopleInputs.fromFine`, `addWith_exact`, `addWith_mean`, `addWith_bracket`,
+`aggPower_bracket`, `humanTerm`, `fleetTerm`, `addWith_fleet`; the checkers `realisesB` (with
+`realisesB_iff`) and `InfoPolicy.legalOnB`.
+
+`CoinExample` (29 fine states, 11 coarse; by the kernel): `fine_wf`, `coarse_wf`; `coarse_max`
+(1), `noMsg_max` (1/2, the 8 pure profiles), `tell_max` (1, 16 profiles in which the first member
+tells the coin), `noMsg_lt_coarse`; `match_realisableJoint` (reading (j) without the message),
+`match_not_realised_pure` (reading (u) fails for the 8 pure profiles),
+`match_realisableProfile_tell` (reading (u) with the message); `noMsg_noUnderstate`,
+`noMsg_not_noOverstate`, `tell_noOverstate`, `tell_noUnderstate`. Not by the kernel:
+`firstArrival_coin` (the first-arrival law from a coin state under any profile, tested with a
+function of the coarse final states, is the iterated mixture of the two members' laws) and from
+it `match_not_realisableProfile` (reading (u) without the message fails for every profile, pure
+or mixed); `#print axioms` shows `propext`, `Classical.choice` and `Quot.sound` for both.
+
+### 9.2 What is left (`sorry`)
+
+- `macroForm_weight`. Not proved. The proof along the definitions needs two inductions on the
+  rank that are not written: the landing marginal of `exitDurL` is `exitKernelL` (denotations),
+  and the exit law of the weighted fine kernel is the image of the joint law of landing and
+  waits, weighted by `δ` of the waits (from `hcat`); `hmix` then cancels the division in
+  `condHold` where the landing weight is not zero, and the non-negative weights make the terms
+  vanish where it is.
+- `macroForm_wf`. Not proved; the statement is corrected (finding 1). Along the definitions,
+  the clause `land_prob` needs an induction on the rank (an exit law from a fine state that is
+  not terminal is a probability when every terminal state is retained), and `hold_wf` an
+  induction through the fuel recursion of `exitDurL` (every charged entry carries a
+  concatenation of laws of fine moves).
+
+### 9.3 Differences from the specification
+
+1. The example has two rounds, not four: 54 fine states (18 round states, 36 intermediate), 9
+   coarse states, 27 cells. With four rounds the kernel did not evaluate the coarse form's
+   well-formedness within 9 GB; with three rounds the clauses without the laws of waits passed
+   in 26 s and the laws exceeded 9 GB. The probability of reaching room 2 is 9/16, not 243/256.
+   The round states are `round t r s` (the specification's `at`); `mid t r s a` lies in a round
+   with t + 1 rounds left; the rank is 2t at round states and 2t + 1 at intermediate states.
+2. `formObs` has no action `walk`: the human reads the position, and a move through a door
+   succeeds with probability 1 from the side next to the door and 1/2 from the far side.
+3. The data of `macroForm` are one structure, `MacroSpec`. `macroForm` is generic in the type of
+   laws through the class `WaitSummary`, with `WaitLaw K` as an instance (the instruction of
+   phase 2); `elimDur` takes values in `Meas K (X × D)`; `condHold` returns `NoWait.noWait`.
+4. `macroForm_weight` is stated for a weight `δ : D → K` that is multiplicative under `cat`,
+   linear under `mix` and 1 at no wait (for `WaitLaw K`, `WaitLaw.weightOf w` is one), with
+   non-negative fine kernels and cell weights. `macroForm_wf` has three hypotheses on `WaitWF`
+   (closure under no wait, `cat` and `mix`) and the hypothesis `hlive` (finding 1).
+5. `Summarises` takes the fine kernel as an argument (`Gc.Summarises kf p σc ys`);
+   `RealisesOutcome` is it for the first-arrival kernel of `Gf.step σf` at the retained states.
+6. `Unresolvable.elimKernel` asks, beyond the image `Meas.map p (μ s) = Meas.pure s` and a
+   saturated set, that the cell weights be supported on their cells and the rank be constant on
+   cells (the induction applies the hypothesis at the states of a reached cell).
+7. `elimTable` and `elimClosedB` are not written: the fuel recursion finishes on the example.
+8. `OptionsReadCells` asks that `rep` be a section of `q` and that the pre-event and landing
+   kernels (denoted, after the cell map), the rank, the refinements, `cellOf`, `term` and `p`
+   read only the cell; it has no clause on information or on the laws of waits, which no
+   statement uses. `macro_lump_comm` compares the landing laws of the two paths, not their laws
+   of waits. The lumped form's data are `MacroSpec.lump` and `StatePolicy.atRep`.
+9. `macroInputs` gives inputs at every coarse step, also where no draw reads them, and the mean
+   continuation under the cell weights as boundary value; the coarse form then collects nothing
+   and passes the factor 1. `linValueRepl_macro` is stated for one option (the coarse policy that
+   always chooses it, the fine policy its refinement) and for retained states given as a
+   predicate closed under the exits; its hypotheses say that the mixed inputs at `p y` are the
+   fine data at `y` (the eliminated constant and the image of the exit law), that a retained
+   state with a terminal image is terminal and has its cell's mean continuation, and that the
+   coarse kernel with inputs obeys the rank law.
+10. `realisableJoint_of_pooled` is stated as: a behaviour of the members that realises the
+    entity's policy in reading (o), reads the state only through the tuple of the members'
+    information states and is legal on the group is a joint policy that realises it. The
+    specification's form (every law of an entity whose information is a function of the tuple
+    is realised) is not stated: the trial has no general description of the members' sub-moves
+    of one event, along which the conditional laws would be built.
+11. Not printed in the specification and needed to compile: `elimKernel_congr`,
+    `elimConst_congr`, `restrictTo_congr`, `restrictTo_elimKernel_union`, `restrictTo_eq_bind`,
+    `Meas.bind_map`, `Meas.map_bind`, `Meas.bind_const`, `exitKeep`, `elimDurStep`,
+    `elimDurStepL`, `EventGameForm.stepHold`, `exitDurL`, `macroKernel`,
+    `EventGameForm.step_toFinsupp'`, `EventGameForm.wfNoHoldB` (Hierarchy); `membersActs`,
+    `elimConst_of_zero`, `summary_value`, the lemmas on `maxD`, `FinDist.expect_const_smul`,
+    `FinDist.expect_list_sum`, `sum_map_flatMap`, `fleetCount_natCast`, an instance
+    `Enum (Option α)`, and in `CoinExample` `sides`, `ind`, `firstArrival_coin` (Entity). The
+    lemma `WaitLaw.weightOf_mix` is named `WaitLaw.weightOf_summaryMix` (the first name is taken
+    in `Trial/Models/Discount.lean`).
+
+### 9.4 The tests
+
+- **L1.** Agreement lemmas (proof lines; hypotheses): `restrictToL_toKern` (3; none),
+  `elimConstTable_eq` (2; the check `linClosedB`), `exitKernelL_toFinsupp` (2; none, from the
+  core's `elimKernelL_toFinsupp`, 8), `elimDurL_toFinsupp` (8; none, the same pattern through
+  `rankFix_rel`), `aggKernelL_toKern` (3; none). No agreement lemma needs a law, none is longer
+  than ten lines, and no table copy is needed, so the refutation condition of L1 does not occur
+  under reading H1. Under its other option (a check counts as a law) one kernel, `elimConst`,
+  has a list copy that needs one; the condition asks for more than two. The fuel recursion
+  finishes on the 54 states; zero-weight entries lengthen the lists (`right0`: 376 listed
+  landing entries against 96 for `right`), and the two orders for `right0` exceed the default
+  limit of heartbeats (about 50 s for the 18 states).
+- **L7.** `coarse_wf` holds by evaluation, with 280 zero-weight entries: zero-weight entries do
+  not make the list layer fail. The general statement needs, beside `hterm`, the hypothesis
+  `hlive`, whose failure the denotation shows as well (a landing law of mass 0), so it is no
+  failure of the list layer (finding 1). The general route (list or denotation) is not recorded,
+  since `macroForm_wf` is not proved.
+- **L2.** 54 states do not reach the test of L2 (task 2.17).
+- **L3.** `CoinExample` has one action type for its three movers; no statement outside the
+  kernel evaluations needed a case split or an injection on it.
+
+### 9.5 Choices to revisit (phase 2; in addition to Section 6.3)
+
+1. The structure `MacroSpec`; the class `WaitSummary` with operations only, its laws hypotheses.
+2. The example's horizon of two rounds; `two_orders_eval` with one evaluation per state (an
+   evaluation over the list of states exceeds 7 GB); the raised limit of heartbeats for `right0`.
+3. The check of L7 split in two evaluations (`wfNoHoldB`, `macroForm_hold_wf`): one evaluation
+   of `wfB` on the coarse form exceeds 15 GB even at two rounds.
+4. `OptionsReadCells` without clauses on information and on the laws of waits.
+5. `macroInputs` at every coarse step; the boundary value as the mean continuation;
+   `linValueRepl_macro` for one option, with its hypotheses as equalities of mixtures.
+6. The hypotheses `hsupp` and `hr` of `Unresolvable.elimKernel`.
+7. The form of `realisableJoint_of_pooled`; the instance `Enum (Option α)` in `Entity.lean`.
+8. The olean of `Hierarchy.lean` for the import of `Entity.lean` written by `lean -o`.
+
+### 9.6 Findings for the note of Checkpoint 2
+
+1. `macroForm_wf` as specified (Section 1.1) fails: `LiveExample` has a fine form whose only
+   state is terminal and a coarse state that is not terminal with the cell weight at that state;
+   all other hypotheses hold (`hyps`), and the landing law of the coarse draw has mass 0
+   (`not_wf`). The statement now asks that the cell weights of a coarse state that is not
+   terminal charge only fine states that are not terminal (`hlive`).
+2. Elimination keeps unresolvability, so aggregation after elimination is exact for cell
+   averages, when the cell weights lie on their cells with image the point mass, the rank is
+   constant on cells and the eliminated set is saturated (`Unresolvable.elimKernel`,
+   `aggregation_elim`; no core change).
+3. Lumping and elimination commute at the level of forms for the landing laws when the data and
+   the refinements read only the cell (`macro_lump_comm`). The laws of waits are a separate
+   matter: in the example the law of chance's move reads the position, which the lumping
+   forgets, so a clause on them in `OptionsReadCells` would fail there.
+4. With the inputs computed from the fine form, the coarse linear value equals the fine value at
+   the retained states (`linValueRepl_macro`) when the mixed inputs at `p y` are the fine data
+   at `y`; for genuine mixtures over a cell this asks that the eliminated constants and the
+   images of the exit laws agree across the cell.
+5. The kernel's memory, not well-formedness, limits the example: one evaluation of `wfB` on the
+   macro form exceeds 15 GB at two rounds, while the split check (the clauses without the laws
+   of waits; the laws at every enumerated triple of a coarse state, an option and a landing
+   state) passes.
+6. On the discounted example the round-level kernel is unresolvable but not exactly lumpable: the
+   values at the two positions are 27/256 and 27/512 and the aggregated value is their mean,
+   81/1024. On `formObs` the aggregated value overstates the cell average (9/16 against 3/8).
+7. On `CoinExample` without the message the coarse maximum 1 is a strict ceiling over the members'
+   pure profiles (1/2); a joint policy realises the matching behaviour (reading (j)), no profile,
+   pure or mixed, does (reading (u)); with the message a profile does. The second member's law
+   does not depend on the coin, and the matching behaviour asks it to choose side c with
+   probability 1 at coin c for both coins.

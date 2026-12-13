@@ -15,6 +15,14 @@ back. The agents' commit trailer and branch name in `brief-common.md` are overri
 prompts. If you are the session of `claude/focused-albattani-qeqytd`: do not push there; continue
 from `ccr-bf0cd22b-nf1891`, or ask the user.
 
+**Done 13 December, about 12:30 UTC: tasks 2.9 and 2.13 (two-level models)** (public
+`Trial/Levels/Hierarchy.lean`, `Entity.lean`; result `notes/two-level-models.md`, Section 9; plan
+task 2.9 "Result"). Through the gate's steps with `Trial/Mind/` left out (it is being written and
+does not compile yet); neither file is in the audit (`Hierarchy.lean` has 2 `sorry`, `Entity.lean`
+imports it). Finding: `macroForm_wf` as specified is false; it now has the hypothesis `hlive`.
+Since the gate builds every file under `Trial/`, run it only when no agent has an unfinished file
+there, or build the modules by name as was done here.
+
 **Rulings 50 to 54 (13 December, about 11:00 to 11:40 UTC; the user answered the open questions
 one by one):** 50 no exact module for stationary examples (B3); 51 the unplaced steerability
 results into task 4.5 (C30); 52 a trajectory prevention goal is a trajectory of complements over
