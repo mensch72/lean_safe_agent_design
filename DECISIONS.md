@@ -1744,6 +1744,36 @@ modeller's own movers (rulings 9, 17).
 
 Applied (13 December 2026): plan decision 13 and Section 5.6; question D9.
 
+### Ruling 64. The tie rule weights by action volume (question D10)
+
+Ruled on 13 December 2026, in the user's review of the Class D questions. The default of D10 (the
+tie rule is a parameter of the decision rule, never of the core; for β_r = ∞ the named default is
+the uniform distribution on the actions of largest value) is kept, with the user's change: "keep,
+with "uniform" replaced by "weighted by action volume" in the weighted case". In models with weighted
+actions (step G6 of the path of generalisation) the default puts on each best action a probability
+proportional to its volume; without weights this is the uniform distribution. It is still the limit
+of the rule if the softmax rule weights each action by its volume, π(a) ∝ w_a 2^(β Q(a)); the
+unweighted rule is the case w ≡ 1.
+
+Applied (13 December 2026): plan decision 13 (amendment of Checkpoint 0) and Section 5.6; question
+D10.
+
+### Ruling 65. Optima on information states (question D11)
+
+Ruled on 13 December 2026, in the user's review of the Class D questions. D11 proposed that the
+theorems on the steerability overseer, the aspiration-driven AI player and brackets of optimal
+values assume that the optimiser observes the state, as the sources do. The user chose instead to
+restate every such result on information states from the start. The optimum ranges over the
+optimiser's policies on its information states; the sources' state-wise results are the special
+case in which the optimiser's information map determines the state; where a result does not carry
+over, the state-wise value is stated as a bound (a ceiling for maxima). Since optima under imperfect
+information range over whole policies and are not taken state by state, the proofs of the sources
+do not carry over as they stand; each result is worked out anew (for instance through the
+optimiser's beliefs about the state, with recall as in D8), and the work reports which results hold
+on information states and which hold only in the special case.
+
+Applied (13 December 2026): plan Sections 5.3 and 5.6 and the aspiration strand; question D11.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

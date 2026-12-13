@@ -1776,9 +1776,10 @@ on the rank: over the ambiguity agent's selections (robust values, and the brack
 over the actions of an optimising mover. For these metrics elimination holds at the level of
 monotone operators, and the metric keeps the finer model or the set-valued inputs described above. A
 state-wise optimum is the value of an optimiser who observes the state.
-Theorems on such optima therefore assume that the optimising mover's information map determines
-the state, as the sources do; without this hypothesis the state-wise value is only a bound,
-because optima under imperfect information range over whole policies (default; question D11). In
+Theorems on such optima are stated on information states (ruling 65; question D11): the optimum
+ranges over the optimising mover's policies on its information states, the sources' state-wise
+results are the special case in which the information map determines the state, and where a result
+does not carry over, the state-wise value is stated as a bound. In
 the steerability strand the capabilities of a fully rational overseer are of this kind, and so is
 the worst-path product M(s) for ζ′ → 0, a recursion with minima and products that is computable
 over every ordered field; it is a second instance beside R_e, and not a linear one
@@ -2103,9 +2104,9 @@ Phase A of Stage 3 has selected a form for its level.
   single-valued map from the values of the available actions to a distribution over them (with,
   where the rule needs it, an update of the agent's memory; design principle 8), and its tie rule
   is a parameter of the rule, not of the core. For β_r = ∞, which the paper uses without a
-  tie rule, the default is the uniform distribution on the actions with the largest Q_r, which is
-  the limit of the rule; under this hypothesis the joint backward induction has exactly one solution
-  (question D10).
+  tie rule, the default is the uniform distribution on the actions with the largest Q_r (in models
+  with weighted actions: weighted by the actions' volume; ruling 64), which is the limit of the
+  rule; under this hypothesis the joint backward induction has exactly one solution (question D10).
 
   Open (question E4; register EM-1): the hypothetical model "one that might turn harmful" has no
   agreed formula: the paper's sentence flips the signs of L(s′) and P(s) in logarithmic units, which
@@ -2172,9 +2173,9 @@ Phase A of Stage 3 has selected a form for its level.
   so they are maximum metrics, not linear ones. The framework defines the capabilities for a given
   believed behaviour of the overseer for each aim, a field of the modeller's record (linear per
   goal; rulings 4 and 19; Section 4.3), and, separately, the optimal values. Theorems on the optimal
-  values assume that the overseer's information map
-  determines the state, which the note's state-wise maxima presuppose; without this hypothesis the
-  state-wise maximum is only a bound. The greedy action is data, with its optimality as a
+  values are stated on the overseer's information states (ruling 65); the note's state-wise maxima
+  are the special case in which the information map determines the state, and otherwise only a
+  bound. The greedy action is data, with its optimality as a
   hypothesis, because the note's "a maximiser" depends on a choice under ties
   (default; questions C12 and D11).
 
@@ -2536,10 +2537,10 @@ locality, from which the unique solution follows by the rank law, is proved in t
 sketch (Appendix A; since Stage 1 in `SafeAgents/`) for policies that put weight only on the menu.
 
 The union over the AI player's actions is taken state by state, as in the aspiration paper, whose
-agent observes the state and the successor. The theorems on feasibility sets therefore carry the
-hypothesis that the AI player's information map determines the state. Without it the state-wise
-sets are only a ceiling (an outer approximation), which is stated separately
-(default; question D11).
+agent observes the state and the successor. The theorems on feasibility sets are
+stated on the AI player's information states (ruling 65; question D11); the state-wise sets are the
+special case in which the information map determines the state, and otherwise only a ceiling (an
+outer approximation), which is stated separately.
 
 Sums of sets are Minkowski sums, and at the terminal states of a truncated model the metric takes
 continuation sets as inputs (ruling 16). Eliminating the AI player's choice nodes gives conv ⋃_{π′}
@@ -2954,16 +2955,18 @@ that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1
     policy model of the AI players that is a function of the power metrics, actual or hypothetical
     (Section 5.6). The robot-policy basis is part of the metric at two places (ruling 63): in
     capability and in the aggregation of P in L, each with the candidates passive, planned,
-    adversarial, switching and others; the paper's form is "planned" in both. Commitments are a separate device: a commitment is a state component that
-    restricts availability (L3). The guarantee of Dima et al. (2025) needs a policy model that does
-    not depend on the AI player's aspiration. *Freezes at Stage 3, revisited at Stage 8.*
+    adversarial, switching and others; the paper's form is "planned" in both. Commitments are a
+    separate device: a commitment is a state component that restricts availability (L3). The
+    guarantee of Dima et al. (2025) needs a policy model that does not depend on the AI player's
+    aspiration. *Freezes at Stage 3, revisited at Stage 8.*
 
     Amendment (approved at Checkpoint 0, 3 December 2026; register EM-6): a decision rule is a
     total, single-valued map from the values of the available actions to a distribution over them,
     and its tie rule is a parameter of the rule, not of the core. For β_r = ∞, which the EMPO paper
     uses without a tie rule, the default is the uniform distribution on the actions with the largest
-    Q_r, which is the limit of the rule; under this hypothesis the joint backward induction of this
-    decision has exactly one solution (question D10).
+    Q_r (with weighted actions: weighted by volume; ruling 64), which is the limit of the rule;
+    under this hypothesis the joint backward induction of this decision has exactly one solution
+    (question D10).
 
     Amendment (approved at Checkpoint 0, 3 December 2026; register HX-5): a decision rule consists
     of a policy and, where the rule needs it, a memory update, on a model augmented by a memory type

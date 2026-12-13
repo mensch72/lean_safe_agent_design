@@ -1322,6 +1322,8 @@ register or in `NAMES.md` and can be revised there.
   Decision rules are total, single-valued maps from values to distributions.
 - *First needed.* Stage 3 (tasks 3.6, 3.7).
 - *Sources.* lit-dyncon-VQ5, -D2; brief C34.
+- *Answered (13 December 2026; ruling 64).* The default, with "uniform" replaced by "weighted by
+  action volume" in models with weighted actions.
 
 **D11. State-wise optimisation assumes an optimiser who observes the state.**
 - *Question.* May the theorems on the steerability overseer, on the aspiration-driven AI player
@@ -1334,6 +1336,8 @@ register or in `NAMES.md` and can be revised there.
   where it fails. Reason: this is what the sources prove.
 - *First needed.* Stage 4 (task 4.5); Stages 6 and 9.
 - *Sources.* lit-steer-VQ8, -M3; lit-dima-VQ5, -M2; lit-namdp-VQ5 (second half), -M2; brief C29.
+- *Answered (13 December 2026; ruling 65).* Not the default: every such result is stated on
+  information states; the state-observed case is the special case, the state-wise value a bound.
 
 **D12. Core vocabulary.**
 - *Question.* "Landing kernel" (design document, trajectory-power note) or "post-event
