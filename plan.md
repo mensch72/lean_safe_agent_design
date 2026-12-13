@@ -1732,7 +1732,8 @@ acyclic one). "Lumpable" without a qualifier is not used.
 Without a fine model, the inputs at the blind spots of a coarse model must be estimated or corrected
 (ruling 16). The trajectory-power note proposes an uninformed correction, F(w) = (w^ζ − 1)/(ζ ln w)
 for w > 1 and F(w) = 1 for w ≤ 1. The formula assumes that the unknown share of resolvable scales is
-uniformly distributed. F needs the logarithm and is therefore defined over ℝ only.
+uniformly distributed. F needs the logarithm and is therefore defined over ℝ only. The note's section on the
+value of information (its Section 9) is formalised as well, at Stage 3 (ruling 67).
 
 **What a metric needs at a coarse step.** Each metric family has its own sufficient statistics for a
 coarse step. They are inputs of the metric's formula at that blind spot of the model, not data of
@@ -5732,7 +5733,8 @@ Ask each question when the stage in brackets begins, together with your proposal
    the weight theorem) and of the steerability note in the literature folder are the current
    versions. Both notes are at hand, so they need not be requested; the copy of the
    trajectory-power note carries draft marks. It defines q and q^ω; no source has a symbol q_h.
-   The copies count as current until the user says otherwise (default; question D16). Until
+   The copies are current but are first drafts, not fixed (ruling 66): a difference from the
+   plan is settled on its merits and reported, not taken as an error of the plan. Until
    then tasks 1.6 and 2.12(a), which draw on the trajectory-power note, use its copy under this
    default.
 6. (Stage 3) Which of the EMPO paper's results to formalise first, and whether to attempt the

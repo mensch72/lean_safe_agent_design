@@ -1561,7 +1561,7 @@ synchronous product and the examples on ties are stated for the joint event.
 
 Applied (13 December 2026): `notes/questions.md` (C37); the agent of task 2.19 phase 2; HANDOVER.
 
-### Ruling 56. The main domain: discrete times with events of duration 0; primary for the framework's results
+### Ruling 56. The main domain: discrete times with events of duration 0; primary for results
 
 Ruled on 13 December 2026, in the user's review of the statements of part (e). Asked whether
 events of duration 0 can be allowed in the discrete models, the user accepted the four
@@ -1573,8 +1573,9 @@ stated on both.
 
 **The main domain** (a name to be fixed in `NAMES.md`): event game forms with the world time in the
 state, whose waits are fixed durations 0 or 1, with the goal and policy data and coverage of the
-first domain (coverage replaced by weak coverage, ruling 59); the first domain is contained in it (corrected by ruling 62: it is the part with synchronous rounds, coverage and durations 1). The consequences, each
-by hand and not checked:
+first domain (coverage replaced by weak coverage, ruling 59); the first domain is contained in it
+(corrected by ruling 62: it is the part with synchronous rounds, coverage and durations 1). The
+consequences, each by hand and not checked:
 
 1. *The product is the independent parallel evolution `parA` (task 2.19, ties by ruling 55).* The
    synchronous product leads out of the domain. The user: "parA is the main form of product we use
@@ -1597,10 +1598,10 @@ by hand and not checked:
    that changes nothing else, or splitting a wait) leaves the metrics unchanged is added as a
    candidate.
 
-What it gains: (I7-Z), the parallel evolution with a component decided at once, becomes available
-in the discrete setting, and with separability it gives equation (2) without a delay axiom
-(Proposition Z2 of the private review of weaker forms; whether its proof carries over unchanged is to
-be checked).
+What it gains: (I7-Z), the parallel evolution with a component decided at once, becomes available in
+the discrete setting, and with separability it gives equation (2) without a delay axiom (Proposition
+Z2 of the private review of weaker forms; whether its proof carries over unchanged is to be
+checked).
 
 Applied (13 December 2026): plan (the principle on domains, task 2.1 (b), new task 2.20); HANDOVER.
 
@@ -1608,13 +1609,14 @@ Applied (13 December 2026): plan (the principle on domains, task 2.1 (b), new ta
 
 Ruled on 13 December 2026, in the user's review of the statements of part (c). The general objects
 took the metric's discount rule (`DiscountRule`) as an input beside the world model, the record and
-the policies. The user: "the discount rule is part of the metric so i don't understand why you mention
-it separately". It was an input only because a rule is written in terms of each model's own players
-and states, and an object is one function for all models. Asked whether to make it part of the
-object, the user chose "Fold into object": each general object has a component that gives, for each
-model, its discount rule, and the object no longer takes a rule as an input. "The same rates in all
-models of one modeller" (ruling 20 (ii)) becomes a property of that component. On the first domain
-nothing changes: the discount factors are already parameters of the candidate inside the object.
+the policies. The user: "the discount rule is part of the metric so i don't understand why you
+mention it separately". It was an input only because a rule is written in terms of each model's own
+players and states, and an object is one function for all models. Asked whether to make it part of
+the object, the user chose "Fold into object": each general object has a component that gives, for
+each model, its discount rule, and the object no longer takes a rule as an input. "The same rates in
+all models of one modeller" (ruling 20 (ii)) becomes a property of that component. On the first
+domain nothing changes: the discount factors are already parameters of the candidate inside the
+object.
 
 Applied (13 December 2026): plan task 2.1 (c) (noted; the trial file `Trial/Power/Objects.lean`
 and the statements of part (e) follow in phase 2 of part (e)).
@@ -1681,7 +1683,8 @@ Applied (13 December 2026): `NAMES.md` (noted).
 
 ### Ruling 62. Time refinement in the instant reading (question QM2); no round clauses (QM1)
 
-Ruled on 13 December 2026, on the questions of the specification of task 2.20 (`notes/main-domain.md`).
+Ruled on 13 December 2026, on the questions of the specification of task 2.20
+(`notes/main-domain.md`).
 
 (a) QM2. Inserting an instant at which nothing happens changes no metric; splitting a wait into two
 with a state in between cannot leave power unchanged if T reads P only at the states where events
@@ -1773,6 +1776,29 @@ optimiser's beliefs about the state, with recall as in D8), and the work reports
 on information states and which hold only in the special case.
 
 Applied (13 December 2026): plan Sections 5.3 and 5.6 and the aspiration strand; question D11.
+
+### Ruling 66. The drafts are current but not fixed (question D16)
+
+Ruled on 13 December 2026, in the user's review of the Class D questions. Asked whether the copies
+of the design document (29 November 2026), the trajectory-power note and the nested-model drafts
+(`paper2.tex`) are current, the user answered: "they are current, but not set in stone. they were
+just first drafts. now we'll do all that properly. that's part of the purpose of this lean project".
+The copies are the current versions. The default of D16 is amended: a difference between the plan
+and a draft is not by that fact an error of the plan. It is recorded and settled on its merits;
+where the formalisation finds a draft wrong or improvable, the formalisation's version stands and
+the finding is reported, as for the paper's claims.
+
+Applied (13 December 2026): plan Section 8 (the rule on copies); question D16.
+
+### Ruling 67. The trajectory-power note: F(w) and the value of information (question D17)
+
+Ruled on 13 December 2026, in the user's review of the Class D questions. Asked whether the
+uninformed correction F(w) and the note's section on the value of information (its Section 9) are
+formalised, the user chose both (the default was F(w) only). F(w) is a definition over ℝ, with F(w)
+= 1 for w ≤ 1; the section on the value of information is formalised at Stage 3 with the rest of the
+note's material, its statements specified first and checked like the others.
+
+Applied (13 December 2026): plan Section 5.5 (after F(w)); question D17.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

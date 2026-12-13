@@ -1351,6 +1351,7 @@ register or in `NAMES.md` and can be revised there.
   "sub-move" as in plan Section 5.1. Reason: the draft of `NAMES.md`; shortest change.
 - *First needed.* Stage 0 (`NAMES.md`); Stage 1.
 - *Sources.* lit-design-Q3, -D5, -D22; names draft, Section 6, items 4 to 6; brief C25.
+- *Answered (13 December 2026).* The default (as in `NAMES.md`); D12 to D15 kept together.
 
 **D13. Name of the count; letters for the field and for kernels.**
 - *Question.* Is the trajectory count called V_h (trajectory-power note) or X_h
@@ -1363,6 +1364,7 @@ register or in `NAMES.md` and can be revised there.
   library, and kernels get descriptive names.
 - *First needed.* Stage 0 (`NAMES.md`).
 - *Sources.* lit-traj-Q4, -D20; rt-core-D13; names draft, Section 6, items 1 and 2; brief C24.
+- *Answered (13 December 2026).* The default.
 
 **D14. Words of the responsibility strand in framework prose.**
 - *Question.* Which word names ε, the set of outcomes whose occurrence is assessed, given that
@@ -1373,6 +1375,7 @@ register or in `NAMES.md` and can be revised there.
 - *Default.* "Undesired outcome set"; "scenario" is reserved for H&H's notion.
 - *First needed.* Stage 0 (`NAMES.md`).
 - *Sources.* lit-resp-Q5, -VQ7, -D16; rt-core-D9.
+- *Answered (13 December 2026).* The default.
 
 **D15. "Guaranteed", and the names of the nested-model strand.**
 - *Question.* Does "guaranteed" keep H&H's meaning (the guaranteed likelihood is a minimum)
@@ -1389,6 +1392,7 @@ register or in `NAMES.md` and can be revised there.
   for probability distributions that are updated. Reason: the mature source keeps its terms.
 - *First needed.* Stage 0 (`NAMES.md`); Stage 6.
 - *Sources.* lit-namdp-Q4, -VQ4, -D10, -D11, -M1; lit-resp-D15; brief C32.
+- *Answered (13 December 2026).* The default.
 
 **D16. Are the copies in the literature folder the current versions?**
 - *Question.* Is the copy of the design document (dated 29 November 2026) the version against
@@ -1401,6 +1405,8 @@ register or in `NAMES.md` and can be revised there.
   differences are treated as discrepancies of the plan.
 - *First needed.* Stage 0 (correction of the plan); plan q5 and q8 at Stages 3 and 6.
 - *Sources.* lit-design-Q4; lit-traj-VQ (new question, first half), -D18; lit-namdp-D12.
+- *Answered (13 December 2026; ruling 66).* Current, but first drafts, not fixed: differences from
+  the plan are settled on their merits.
 
 **D17. Scope within the trajectory-power note.**
 - *Question.* Are the uninformed correction F(w) and the note's section on the value of
@@ -1411,6 +1417,7 @@ register or in `NAMES.md` and can be revised there.
   out.
 - *First needed.* Stage 3.
 - *Sources.* lit-traj-Q5, -VQ, -D15.
+- *Answered (13 December 2026; ruling 67).* Both: F(w) and Section 9.
 
 **D18. Sequences of action cells in prevention goals.**
 - *Question.* The plan speaks of sequences of robot-action cells; the sources have sequences of
@@ -1422,6 +1429,7 @@ register or in `NAMES.md` and can be revised there.
   attained if the robot's action at every step lies outside that step's cell.
 - *First needed.* Stage 2 (trial file 2.2); Stage 4.
 - *Sources.* lit-steer-Q6, -VQ6, -D6.
+- *Answered (13 December 2026).* Replaced by ruling 52 (cells of per-event behaviour).
 
 **D19. Knowledge and common knowledge: import from GameTheory or restate?**
 - *Question.* GameTheory's definitions of knowledge and common knowledge (and its intrinsic
@@ -1432,6 +1440,7 @@ register or in `NAMES.md` and can be revised there.
 - *Default.* Restate when first needed; prove agreement in the bridge library.
 - *First needed.* Stage 5.
 - *Sources.* gt-strands-Q2, -VQ3, -M4; gt-note 10.
+- *Answered (13 December 2026).* The default.
 
 **D20. Do warnings fail the build?**
 - *Question.* Should warnings in the main library fail the build, or be reviewed at checkpoints?
