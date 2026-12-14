@@ -114,6 +114,11 @@ running at the end): rulings 57 and 58 in the trial files (`3d91782`; brief priv
 proposed; the claims audit of Checkpoint 2 with 22 corrections applied (`ef6c7ce`; private
 `drafts/checkpoint-2/claims-audit.md`); an independent count for question 13 on the main domain,
 which disagrees with the first (private `drafts/q13-recount/`).
+**Checkpoint 2 passed, 14 December** (ruling 96): the user approved the freeze; the core
+interface version 0.1 is `SafeAgents` as at `1cf89b5`; note `checkpoints/CHECKPOINT-2.md`.
+**Next**: Stage 3, Phase A (the axioms first, plan Section 7.4); open design points: the
+exchange between L and the steerability term (ruling 91, open), the CIRL example's hard rule
+(ruling 88). History of the checkpoint:
 **Checkpoint 2, 14 December: questions asked** (private `drafts/checkpoint-2/questions.md`). K1
 to K5, K7 and K8 answered: rulings 76 (withMemoryFor and the L15 remedy into the core; **applied**,
 `1f1d161`, gate 1599 / 2232 declarations), 77 (trials of tasks 2.4 and 2.11 before the freeze),

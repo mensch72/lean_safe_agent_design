@@ -2370,6 +2370,15 @@ construction (`Filter`, `Filter.Implements`, `notes/mind.md`), with no change of
 updating rules. On ordinary beliefs the resolved update is the tempered posterior
 b · L^(β_K/β_b), Bayes exactly when β_K = β_b (the note's Section 6.4, by hand).
 
+### Ruling 96. The freeze of the core interface, version 0.1 (question K6 of Checkpoint 2)
+
+Ruled on 14 December 2026, the last question of Checkpoint 2. Shown the note
+`checkpoints/CHECKPOINT-2.md` (every criterion of plan Section 7.4 met; the library `SafeAgents`
+with 1599 constants, no `sorry`, standard axioms only; the trial files with 152 statements left
+with `sorry`), the user chose "Approve the freeze". The core interface version 0.1 is the library
+`SafeAgents` as at commit `1cf89b5` (unchanged since the amendment of ruling 76, `1f1d161`).
+Trial files are not frozen. Stage 3, Phase A (the axioms first) may start.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

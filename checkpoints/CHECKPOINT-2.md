@@ -1,6 +1,7 @@
 # Checkpoint 2: the freeze of the core interface (version 0.1)
 
-14 December 2026. *Status: pending the user's approval of the freeze (question K6).*
+14 December 2026. *Status: approved by the user (ruling 96); the core interface version 0.1 is the
+library `SafeAgents` as at commit `1cf89b5`.*
 
 The criteria are those of `plan.md`, Section 7.4, paragraph "*Checkpoint 2 (freeze of the core
 interface, version 0.1)*", and the paragraph "*What to look for*" after it.
@@ -16,7 +17,7 @@ interface, version 0.1)*", and the paragraph "*What to look for*" after it.
 | A claims audit (rule 34) | Two passes: 22 and 16 corrections, all applied (`4a42f65`) | Section 6 |
 | Awkward spots, the tests of task 0.5, options for L9 | Sections 2 and 3; L9 open until Stage 5 (ruling 79) | Sections 2, 3 |
 | Class B answered, except B1, B2 (moved to task 3.2) and B4 (moved to Stage 3) | All answered (B1 and B2 also, by rulings 70 and 71); the third part of B5 keeps its default (answer to K5) | `notes/questions.md`, Section 2 |
-| The user approves the freeze | Question K6 | Section 7 |
+| The user approves the freeze | Approved (ruling 96) | Section 7 |
 
 ## 2. The representation choices of Section 6.2 and their tests
 
@@ -148,12 +149,12 @@ expected free energy optimises only in its limit of infinite precision. The robo
 of task 2.4 (`Trial/CIRL/Kitchen.lean`) asks below a fixed threshold and otherwise fetches the
 more likely item, a hard rule; it is a trial example and is unchanged.
 
-Left: K6, the approval of the freeze, asked last.
+K6, the approval of the freeze, asked last: approved (ruling 96).
 
-## 8. What freezes, and what was harder than expected
+## 8. What froze, and what was harder than expected
 
-*What freezes* on approval: the interface of the library `SafeAgents` (1599 constants, no
-`sorry`) at the commit of the approval, with the changes of Section 5. Trial files are not
+*What froze*: the interface of the library `SafeAgents` (1599 constants, no `sorry`) at commit
+`1cf89b5`, with the changes of Section 5. Trial files are not
 frozen; their 152 statements with `sorry` are work of Stage 3 and later.
 
 *Harder than expected:*

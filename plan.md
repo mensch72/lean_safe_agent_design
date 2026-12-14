@@ -4684,6 +4684,8 @@ awkward spot (encoding overhead) and how it was resolved, reports the result of 
 0.5 named for each representation choice, and proposes options for L9. The questions of class B are
 answered before the freeze, except those that have moved: B1 and B2 (to task 3.2) and B4 (to the
 axiomatics of Stage 3, with the freeze of decision 1). The user approves the freeze.
+Passed (14 December 2026; ruling 96; `checkpoints/CHECKPOINT-2.md`): the core interface version
+0.1 is the library `SafeAgents` as at commit `1cf89b5`.
 
 *What to look for.* Universe levels when models are stored in states (codes avoid this); beliefs
 after histories of probability zero (L9); dependent action types, and casts between action types;
