@@ -2065,6 +2065,31 @@ time, values filling [0, 1], T and L weighted by time).
 (c) *The first domain* stays the domain on which the paper's claims are checked; results that
 differ are stated on both domains.
 
+### Ruling 83. The domain of ruling 56 is generalised; the domains are named SemiMarkov, Tick and Round
+
+Ruled on 14 December 2026, at Checkpoint 2.
+
+(a) *Generalised.* Asked what becomes of the domain of ruling 56 under ruling 82, the user chose
+"Generalise it": its predicate keeps the goal and policy data and weak coverage, drops the integer
+times and the rule of durations 0 or 1, and becomes the general domain of ruling 82; a statement
+that needs durations 0 or 1 keeps it as a hypothesis. Specification first, then the trial files.
+
+(b) *Names.* The user: "so the names then should be "SemiMarkov" domain, "Tick" domain, and
+"Round" domain."
+
+- The **SemiMarkov domain**: the general domain of ruling 82 (real durations of any law, duration
+  0 included). New.
+- The **Tick domain**: its part with integer times and durations 0 or 1; the domain of ruling 56,
+  until now called "the main domain".
+- The **Round domain**: the EMPO paper's synchronous rounds of duration 1; until now called "the
+  first domain".
+
+Round ⊂ Tick ⊂ SemiMarkov (the first inclusion is ruling 62, to be proved in general under ruling
+81). The Lean names follow (a proposal of the main session, not the user's words): `IsRound` and
+`RoundModel` (were `IsSync`, `SyncModel`), `IsTick` and `TickModel` (were `IsMain`, `MainModel`),
+`IsSemiMarkov` and `SemiMarkovModel` (new). Older texts keep the old names; a dated line says what
+they meant.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
