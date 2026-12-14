@@ -1,0 +1,391 @@
+# Phase A, first step: the reductions of GAC and IP to Q1–Q3 (specification)
+
+Draft of 14 December 2026, written before any proof (plan rule 35), for plan task 3.8 (d), first
+step: the necessity statements of the levels C and I, reduced to the named hypotheses Q1 to Q3
+(rule 8a) and to realisation lemmas, so that the proofs can be done one Lean step at a time
+(rule 39). The statements are those of the trial of task 2.1 (e), as the user reviewed them at
+Checkpoint 2: `SafeAgents.FirstTheoremGAC`, `SafeAgents.FirstTheoremIP`,
+`SafeAgents.FirstTheoremIP4S`, `SafeAgents.FirstTheoremIP34E` (in
+`Trial/Power/Axioms/FirstTheorems.lean`) and `SafeAgents.FirstTheoremIPZ` (in
+`Trial/Power/Axioms/Parallel.lean`); below, names are written without `SafeAgents.`. Codes (Mn)
+refer to `notes/tick-domain.md`, codes (Sn) to `notes/semi-markov-domain.md`. The trial files
+move into `SafeAgents/Power/Axioms` at the start of the phase without rewording (plan task 3.8,
+Phase A); the names below are the trial's and stay. Frame: rulings 46 (no axiom is required),
+82 to 85 (the domains), 96 (the core is frozen); plan rules 8a, 37, 39 and 41. This note puts no
+Lean file into the repository.
+
+**Status marks** (as in `notes/semi-markov-domain.md`). [read off]: read off the cited declaration
+on 14 December 2026, not compiled for this note; [stated in Lean]: a declaration with `sorry`;
+[by hand]: a proof on paper in this note, not checked in Lean; [a sketch]: an argument whose steps
+are named but not all written; [open]; [proposed].
+
+**Words.** A *realised law* is a law `ℓ` of the next capability with `GACStep C 𝒟 ℓ c` for some
+`c`; a *realised profile* is a multiset `m` with `IPAt C I 𝒟 m v` for some `v`. The Round domain is
+`roundDomain ℝ` (`RoundModel.WF`, with coverage: every state lies in a goal of every human).
+
+## 1. Results in brief
+
+| Statement | Status on the Round domain | Uses |
+|---|---|---|
+| `FirstTheoremGAC` | holds as stated [by hand] | Q1 for lotteries; (C1a) not used |
+| `FirstTheoremIP` | parts 1 to 3 fail, part 4 holds emptily [by hand] | – |
+| `FirstTheoremIP4S` | part 1 holds [by hand]; part 2 fails as stated, holds corrected | Q3 |
+| `FirstTheoremIP34E` | holds as stated [by hand]; its hypothesis Q2 (scaling) is not used | Q3 |
+| `FirstTheoremIPZ` | holds emptily: its hypotheses contradict each other [a sketch] | – |
+
+The common cause of the failures is a gap: on the Round domain the capabilities that occur are
+`[0, γ_C] ∪ {1}` with `γ_C < 1` (Section 2), and every realised profile has an entry 1
+(`FindingProfileHasOne`, [stated in Lean]). The representation results ask connected sets of
+values; the gap lets the number of entries 1 dominate everything else (Section 4). On the
+SemiMarkov and Tick domains the values fill `[0, 1]` (`notes/tick-domain.md`, (M6)), and the
+failures of Sections 4 and 5 do not arise there (Section 8).
+
+The named hypotheses, as stated, against the proofs below: `QuasiArithRepLottery` is applied as
+stated, after an extension of the realised laws to all lotteries on `[0, 1]` (Section 3, step
+(H)); `AdditiveOuter` is applied as stated, after an extension of the multipliers (Section 5.1);
+`QuasiArithRepSeq`, `InvariantGeneratorScale` and `InvariantGeneratorShift` are used by no proof of
+this note. The restricted scaling result that `FirstTheoremIP34E` needs is proved directly
+(Section 6, about 250 lines of Lean).
+
+## 2. The values on the Round domain, and the realisation lemmas
+
+Fix `C : RoundGACObject ℝ` with (C2a), (C3), (C4a) and (C5a) on the Round domain. By (C4a) a
+realised law `ℓ` has one capability; call it `Φ ℓ`.
+
+**Models** [proposed; well-formedness to be proved]. All have one human, one robot action, and
+a goal `g₀` that contains every state, for coverage.
+
+- R1, `succModel q` for `q ∈ [0, 1]`: a root `s` moves to the goal state `w` with probability `q`
+  and to the terminal state `z` otherwise; the goal `g = {w}`. The law at `s` for `g` is
+  `q δ₁ + (1 − q) δ₀` ((C3) at `w`; (C2a) at `z`, where the goal is not reached).
+- R2, `lawModel`: for weights `p₁, …, p_k` and values `v₁, …, v_k` in `[0, γ_C] ∪ {1}`, the root
+  moves to `tᵢ` with probability `pᵢ`; `tᵢ` is `w` if `vᵢ = 1`, `z` if `vᵢ = 0`, and otherwise the
+  root of a branch as in R1 with the `qᵢ` of V1 below. The law at the root is `∑ pᵢ δ_{vᵢ}`.
+- R3, `profileModel`: for values `v₁, …, v_n` in `[0, γ_C] ∪ {1}`, the human has `n` actions;
+  action `i` at the root `s` leads to a goal state `wᵢ` of the goal `gᵢ` with probability `qᵢ`,
+  otherwise to `z`; the believed behaviour under `gᵢ` is action `i`; `gᵢ` contains every state if
+  `vᵢ = 1`. The profile at `s` is `{1, v₁, …, v_n}`.
+- R4, `staticModel k`: one state `t`, terminal, in `k ≥ 1` goals. The profile at `t` is `k`
+  entries 1.
+
+**Closure lemmas** of the operations that the axioms use: `RoundModel.addGoal_wf` exists
+[proved in Lean]; `prodStatic_wf` and `gadget_wf` are to be proved (`Gadgets.lean` states
+neither).
+
+**Simulation lemma** `GACSim` [by hand]: if a map `ψ` from the states of `M` reachable from `s`
+to those of `M'` keeps terminality, maps the goal `g` to `g'` (`target g' (ψ x) = target g x`) and
+the step law under `cond h g` to that under `cond h' g'`, then the capabilities agree:
+`C(M', g', ψ x) = C(M, g, x)`. Proof: by induction on the rank; (C3) in the goal, (C2a) at
+terminal states outside it, (C4a) elsewhere, the two laws of the next capability being equal by
+the induction hypothesis. Instances: the old goals under `addGoal` (identity), the pair goals of
+`prodStatic` with a second state in the second goal (`ψ x = (x, t₂)`), the old states under
+`gadget`, and the branches of R2 and R3 against R1.
+
+**Lemma V** [by hand].
+
+- V1. `c(q) := Φ(q δ₁ + (1 − q) δ₀)`, realised by R1, has `c 0 = 0` ((C2a)), `c 1 =: γ_C < 1`
+  (the strict part of (C3)), is strictly increasing (the monotone part of (C5a): mass `q′ − q`
+  moves from 0 to 1) and continuous (the continuous part of (C5a): the two laws are within
+  `|q − q′|` in the Lévy distance, `NearLaw`). So the values `c q` fill `[0, γ_C]`, and
+  `γ_C > 0`.
+- V2. Every law with finite support on `V₀ := [0, γ_C] ∪ {1}` is realised (R2 with V1 and
+  `GACSim`).
+- V3. Every capability lies in `V₀`. By induction on the rank: 1 in the goal, 0 at a terminal
+  state outside it; elsewhere the law `ℓ` at the state lies on `V₀`, and finite chains of raises
+  lead from `δ₀` to `ℓ` and from `ℓ` to `δ₁`, through laws on `V₀`, realised by V2; so
+  `0 = Φ δ₀ ≤ Φ ℓ ≤ Φ δ₁ = γ_C`.
+- V4. Every multiset `{1} + m` with `m` on `V₀` is a realised profile (R3), and every realised
+  profile is of this form (V3 and `FindingProfileHasOne`).
+- V5. With a static second component in `k` goals of the human at its state, the profile of the
+  product `prodStatic` at `(s, t₂)` is `k` copies of the profile at `s`, plus entries 0 (`GACSim`,
+  and (C2a) for the pair goals whose second part does not hold at `t₂`).
+
+## 3. `FirstTheoremGAC`: holds as stated [by hand]
+
+Hypotheses (C1a), (C2a), (C3), (C4a), (C5a), (C6a) on the Round domain, and
+`QuasiArithRepLottery`. (C1a) is not used.
+
+- (A) to (F) are Section 2 (R1, R2, `GACSim`, V1 to V3): `Φ` is defined on all laws on `V₀`,
+  and every capability lies in `V₀`.
+- (G) The hypotheses of the lottery theorem for `Φ` on the laws on `V₀`.
+  Monotone on sure outcomes and continuous along mixtures: (C5a), since `α ℓ₁ + (1 − α) ℓ₂` and
+  `α′ ℓ₁ + (1 − α′) ℓ₂` are within `|α − α′|` in the Lévy distance.
+  Independence. First, *replacement of a common part*: if `μ₁ + ρ`, `μ₂ + ρ`, `μ₁ + ρ′`, `μ₂ + ρ′`
+  are laws on `V₀` and `ρ`, `ρ′` have the same mass, the order of `Φ(μ₁ + ρ)`, `Φ(μ₂ + ρ)` is that
+  of `Φ(μ₁ + ρ′)`, `Φ(μ₂ + ρ′)`. Split `ρ` and `ρ′` into atoms of common weights `w_ij` (a coupling
+  of the two) and apply (C6a) to one atom at a time; every intermediate law lies on `V₀`, so is
+  realised (V2). Second, for laws `ℓ₁`, `ℓ₂` on `V₀` let `M_t = t ℓ₂ + (1 − t) ℓ₁` and
+  `u t = Φ M_t`, continuous on `[0, 1]`. For `s < t`, `M_t` and `M_s` share the part
+  `s ℓ₂ + (1 − t) ℓ₁`; replacing it by `(1 − t + s) ℓ₁` gives `M_{t−s}` and `M_0`. So the sign of
+  `u t − u s` is that of `u (t − s) − u 0`. *Lag-sign lemma*: then this sign `σ(d)` is the same
+  for all `d ∈ (0, 1]`. Proof: the sets `P`, `N`, `Z` where `σ` is positive, negative, zero are
+  closed under sums within `(0, 1]` (for `P`: `u(d + d′) > u d > u 0`), hence `σ(d / k) = σ(d)`,
+  so each is closed under positive rational factors; `P` and `N` are open (continuity); a
+  non-empty open subset of `(0, 1]` closed under rational factors is `(0, 1]`. Finally the order
+  of `Φ ℓ₁`, `Φ ℓ₂` is `σ(1)`, and replacing the common part `(1 − α) ρ` of `α ℓ₁ + (1 − α) ρ`
+  and `α ℓ₂ + (1 − α) ρ` by `(1 − α) ℓ₁` gives `M_0` and `M_α`, of order `σ(α) = σ(1)`: the
+  independence of the lottery theorem.
+- (H) *Extension.* `QuasiArithRepLottery` asks `S.OrdConnected`, and `V₀` is not. Let `T` send a
+  lottery on `[0, 1]` to one on `V₀`, linearly, with `T δ_x = δ_x` on `V₀` and, for
+  `x ∈ (γ_C, 1)`, `T δ_x = ((1 − x) δ_{γ_C} + (x − γ_C) δ₁) / (1 − γ_C)`. Then `Φ ∘ T` meets the
+  hypotheses of `QuasiArithRepLottery` with `S = [0, 1]`: monotone on sure outcomes (raising `x`
+  moves mass upwards), continuous on sure outcomes (on `[0, γ_C]` by (C5a), `δ_x` and `δ_y` being
+  within `|x − y|`; on `[γ_C, 1]` along a mixture) and along mixtures (`T` commutes with
+  mixtures), independent (likewise). The theorem as stated gives `f` and `F`;
+  on `V₀`, `Φ ℓ = F(E_ℓ f)`.
+- (I) *The form.* The expectations of `f` over the lotteries on `[0, 1]` fill `[f 0, f 1]`;
+  `F (f 0) = Φ δ₀ = 0`, `F (f 1) = Φ δ₁ = γ_C < 1`; at a state outside the goal and not terminal,
+  `C = Φ(valueLaw) = F (E f(C(s′)))`, by the identity of the expectation under `valueLaw` with that
+  under the step law. This is `GACForm`.
+
+## 4. `FirstTheoremIP`: parts 1 to 3 fail, part 4 holds emptily
+
+**The lexicographic counter-model** [by hand]. For `C` with (C1a) to (C6a) on the Round domain,
+let `k(m)` be the number of entries 1 of a profile `m`, `S(m) = ∑_{x ∈ m, x ≠ 1} x²`, and
+`lexIP C` the individual power `k(m) + S(m) / (1 + S(m))` of the profile at the state. Then:
+
+- (I1a): a function of the profile.
+- (I2a): raising an entry `x < y` within `[0, γ_C]` raises `S`; raising it to 1 adds 1 to `k` and
+  changes `S / (1 + S)`, which lies in `[0, 1)`, by less than 1. Continuity: for `δ < 1 − γ_C`
+  two profiles within `δ` (`NearProfile`) pair entries 1 with entries 1 (V3), so `k` stays and `S`
+  is continuous.
+- (I3a), even (I3b): the order of the powers is the lexicographic order of `(k, S)`, since
+  `S / (1 + S) < 1`; replacing a common entry adds the same to both `k` or to both `S`.
+- (I4a): with `GACSim` the old goals keep their capabilities under `addGoal`; an entry 0 changes
+  neither `k` nor `S`.
+- (I5a): a transfer within `[0, γ_C]` raises `S` (`x²` is strictly convex); a transfer that ends
+  at 1 raises `k`; no other transfer stays in `V₀`.
+- (I6a): holds for every individual power (`FindingI6aEmpty`, [stated in Lean]).
+- Not separable: the profiles `{1, 1}` (power 2) and `{1, γ_C, …, γ_C}` with `n` entries `γ_C`
+  (power below 2) are realised (V4). A separable form would give `2 f 1 > f 1 + n f γ_C` for all
+  `n`, so `f γ_C ≤ 0 = f 0`, against `StrictMonoOn f`.
+
+So the hypotheses of the first three parts hold and `IPSeparable` fails; `IPConvex` and `IPPower`
+imply the separable form and fail too. Since Q1 for sequences, Q2 and Q3 are true (the checks
+of 14 December 2026 recorded with their statements), `FirstTheoremIP` is false. In Lean,
+`¬ FirstTheoremIP` would need proofs of the three named hypotheses; the finding is stated without
+them (Section 9, step T2). The third part also fails with separability (`FindingIPPowerCounter`,
+[stated in Lean]); the fourth part holds emptily (`ConflictI7Coverage`, [stated in Lean]). The
+docstring of `FirstTheoremIP`, which says that the third and fourth parts are not theorems, leaves
+out that the first two are not either.
+
+**Why the paper's argument fails.** Debreu's theorem (Q1 for sequences) asks a product of
+connected sets; the realised profiles of a size are `{1} × V₀ⁿ`, with `V₀` not connected.
+
+**A possible corrected first part** [a sketch; open]: with (I7-S) added, on the profiles with `k`
+entries 1, Q1 for sequences on `[0, γ_C]ⁿ` (`n ≥ 3` by entries 0 and (I4a)) gives an additive form
+for each `k`; a uniqueness lemma for additive generators (Q1 as stated has no uniqueness clause)
+glues the sizes; (I7-S) with static components (V5) relates the forms for different `k`. The
+lexicographic model fails (I7-S) (`k = 2`: `2 k(m) + T(2S) ≠ k(m) + T(S) + 2` in general,
+`T(S) = S / (1 + S)`), so it does not refute this candidate. Whether the pieces glue is not
+checked (point 1 of Section 11).
+
+## 5. `FirstTheoremIP4S`
+
+### 5.1 Part 1 (`IPLogForm`): holds [by hand]
+
+Hypotheses used: (C2a), (C3), (C4a), (C5a), the separable form `f`, `F`, (I7-S), and
+`AdditiveOuter`; (C1a), (C6a), (I1a) to (I4a) are not used. Let `α = f 1 > 0`.
+
+1. By V5, (I7-S) at `(s, t₂)` with `t₂` in `k` goals reads `F(k X) = F(X) + F(k α)`, where
+   `X = ∑ f` over the profile at `s`. By V4 the values `X` that occur are exactly `[α, ∞)`.
+2. `G(y) := F(α y)` on `[1, ∞)`: `G(k y) = G(y) + G(k)` for integers `k ≥ 1`, and `G 1 = 0`.
+3. Rational, then real multipliers: for integers `p, q ≥ 1` and `y ≥ q`,
+   `G(p y / q) − G(y) = G p − G q`; with
+   `G(r y) − G(y) = G(N r y) − G(N y)` for integers `N` this holds for every `y ≥ 1` with
+   `r y ≥ 1`. By continuity of `F`, `L(r) := G(r y) − G(y)` is defined for real `r > 0`
+   (any `y ≥ max(1, 1/r)`), strictly increasing, and `L(r r′) = L r + L r′`.
+4. `AdditiveOuter` as stated gives `L = λ log₂`, `λ > 0`; so `F(X) = λ log₂(X / α)` on `[α, ∞)`,
+   and `φ = f / α` gives `IPLogForm` (`φ 0 = 0`, `φ 1 = 1`).
+
+### 5.2 Part 2 (`IPLogFormConvex` under (I5a)): fails as stated [by hand]
+
+Counterexample. For `C` with (C1a) to (C6a), write `γ = γ_C`; take an integer
+`k > max(1, γ / (1 − γ))`, `φ x = (x / γ)ᵏ / 2` on `[0, γ]`, affine from `1/2` to `1` on
+`[γ, 1]`, and `I = log₂ ∑ φ(C)`. Every hypothesis holds: the separable form (`F = log₂`), (I1a) to
+(I4a), (I7-S) (`log₂(k′ ∑φ) = log₂ ∑φ + log₂ k′`), and (I5a): a transfer within `[0, γ]` raises
+`∑ φ` (strict convexity of `xᵏ`), one that ends at 1 also (`φ x + φ y < 1`), others leave `V₀`.
+But the profiles `{1, 1}` and `{1, x}` force `λ = 1` and `φ′ = φ` on `[0, γ]` for any `λ`, `φ′`
+of `IPLogFormConvex`; a convex `φ′` with these values has `φ′ 1 ≥ 1/2 + (k / 2γ)(1 − γ) > 1`,
+against `φ′ 1 = 1`. With the paper's capability and `γ_h = 1/4`: `φ x = 8 x²` on `[0, 1/4]`.
+
+### 5.3 Part 2 corrected [by hand]
+
+*Candidate conclusion* [proposed]: `IPLogForm` with `φ` strictly convex on `[0, c]` for every
+capability `c < 1` that occurs (on the Round domain: on `[0, γ_C]`). Proof: (I5a) on the realised
+profiles `{1, x, y}` and continuity give `φ(m − δ) + φ(m + δ) ≥ 2 φ m` on `[0, γ_C]`, so `φ` is
+convex there; if it were affine on a subinterval, a transfer inside it would keep `∑ φ`, against
+(I5a). On the SemiMarkov domain the printed part 2 is expected to hold [a sketch], since there the
+transfers fill `[0, 1]`.
+
+## 6. `FirstTheoremIP34E`: holds as stated [by hand]
+
+Hypotheses used: the paper's capability `paperC γ_h` with `0 < γ_h < 1`, the separable form,
+(I5a), (I7-S), (I-RK) (from either disjunct, `AxiomI6ERandom.irk`, [proved in Lean]) and
+`AdditiveOuter`. `InvariantGeneratorScale` is not used. Write `γ = γ_h`; here `γ_C = γ`.
+
+1. *The gadget.* At the new state `inr 0` of `gadget M s₂ p 0` (`0 < p < 1`) the profile is that
+   at `s₂` times `c = γ p ∈ (0, γ)`, together with `{1, 0, γ (1 − p)}` (the recursion of the
+   paper's capability, `GACSim` on the old states, `gadget_wf`). (I-RK) and the separable form:
+   `∑ f(m) < ∑ f(m′)` implies `∑ f(c m) < ∑ f(c m′)` for realised `m`, `m′`; the added entries
+   cancel.
+2. *Equalities are kept*: if `∑ f(m) = ∑ f(m′)`, perturb one entry in `(0, γ)` and pass to the
+   limit (continuity of `f`).
+3. *Jensen*: for `x, y, z, w ∈ [0, γ]` (profiles `{1, x, y}`, `{1, z, w}`), `f x + f y = f z + f w`
+   implies the same after scaling by `c`. So `ψ_c := f(c · f⁻¹(·))` satisfies Jensen's equation on
+   `[0, f γ]`, is continuous, hence affine; `ψ_c 0 = 0`. So `f(c x) = A(c) f(x)` on `[0, γ]`.
+4. *A half-line Cauchy equation*: `H(u) = log f(γ e^{−u})`, `u ≥ 0`, satisfies
+   `H(u + t) − H(u) = a(t)` for `t > s₀ = −log γ` (take `c = γ e^{−(t − s₀)}`). Shifting by
+   `T > s₀` extends the independence of `u` to all `t ≥ 0`; continuity gives `H` affine. So
+   `f x = β x^ζ` on `[0, γ]` with `ζ > 0`, `β = f(γ) / γ^ζ`.
+5. *The entry 1*: choose `n` and `x ∈ (0, γ)` with `n f x = f 1`; the profiles `{1, 1}` and
+   `{1, x, …, x}` (`n` entries `x`) have equal sums; after the gadget, `f c = n f(c x) = c^ζ f 1`,
+   and `f c = β c^ζ`, so `f 1 = β`. Hence `f = β x^ζ` on `V₀`.
+6. *The outer function*: Section 5.1 (it needs (C2a), (C3), (C4a), (C5a) for `paperC γ`, part of
+   `PaperCSatisfies`, [stated in Lean]) gives `F = λ log₂(· / β)`; so `I = λ log₂ ∑ C^ζ`.
+7. `ζ > 1`: (I5a) on `{1, x, y}` within `[0, γ]` excludes `ζ ≤ 1`.
+
+The docstring's remark that the sure version alone leaves a log-periodic family is not checked
+here.
+
+## 7. `FirstTheoremIPZ`: holds emptily [a sketch]
+
+`IPSumFormGen` covers every human `h` of a member of `coverageDomain`, including one without goals
+(value `F 0`); `coverageDomain` asks coverage only of relevant humans, and `HumanModel.par` makes a
+human relevant in the product only where it is relevant in both components
+(`Trial/Parallel/Product.lean`). Take component 1 with `h` relevant at a terminal state `x₁` that
+lies in `k` goals, and component 2 with one terminal state `r` at which `μ h` has no goals and is
+not relevant. The side conditions of (I7-S) and (I7-Z) hold (for (I7-Z): the goal part of
+`DecidedAtOnceFor` is empty, its event part holds if no draw starts at the terminal state `r`,
+and no event is pending at the terminal state `x₁`). The pair has no goals for
+`h`, so `F 0 = F(k f 1) + F 0` for every `k`, against `StrictMonoOn F (Set.Ioi 0)`. Hence the
+separable form contradicts (I7-S) and (I7-Z) on `coverageDomain`, for every `I`; both parts hold
+emptily. The instance (the two members, the matching, the times, and the product in
+`coverageDomain`) is to be checked in Lean. Also `Real.logb 2 0 = 0`, so the paper's own power
+fails (I7-S) of the general layer at such a pair for `k ≥ 2`.
+
+*Correction* [proposed]: (I7-Z) and (I7-S) of the general layer only for `h` relevant at `x₁` and
+`μ h` relevant at `r`, as the SemiMarkov reading `AxiomI7ZSM` asks `h ∈ σ₁.humans`.
+
+## 8. Domains
+
+**Round** (the paper's claims, ruling 82 (c)): Sections 3 to 6.
+
+**SemiMarkov.** The five statements are about the Round domain as a type (`RoundGACObject`,
+`RoundIPObject` on `RoundModel`), except `FirstTheoremIPZ`, which is on the general layer. On the
+SemiMarkov domain:
+
+- GAC: the claim is `SMFirstTheoremGAC` ((S4), `Trial/Power/SemiMarkovReadings.lean`, line 349)
+  with other readings, (C1c), (C2a), (C3-t), (C4-t), (C5a) for each duration, since (C1c) conflicts
+  with (C3) read at states (M2) and (C4a) with (C3-t) (M3). A step of duration 0 gives `f` [a
+  sketch]: (C1c) makes compound steps of duration 0 equal to their reduced step, which with (C5a)
+  gives the independence of the lottery theorem; the values fill `[0, 1]`, so
+  `QuasiArithRepLottery` applies with `S = [0, 1]` and no extension. Sure steps of durations
+  `d₁ + d₂` multiply the factors, and `AdditiveOuter` (after a change of variable) gives
+  `a_d = aᵈ`.
+- IP, first and second part: the values fill `[0, 1]`; the argument of the paper is expected to
+  hold there [a sketch]. The result differs from the Round domain, so by ruling 82 (c) it is to be
+  stated there; it is not yet stated.
+- `FirstTheoremIP4S`: part 2 as printed is expected to hold (Section 5.3).
+- `FirstTheoremIP34E`: sure waits of every duration give the factors `e^{−ω d}`, which fill
+  `(0, 1]`, so no random gadget is needed ((S5); `FirstTheoremIPZ` (b), once corrected).
+- Weights and readings: individual power is not weighted, and the forms sum over the goals of one
+  human; the positive weights of the counted players (ruling 85 (b)) enter at level P, not here.
+  Neither reading of T is read by GAC or IP. Durations of any law enter GAC only through the
+  hitting-time law.
+
+**Copying by round count, Tick.** Neither helps on the Round domain. A necessity statement does not
+pass to a smaller domain: the axioms on the Round domain constrain fewer situations, so they are
+weaker hypotheses; the failures of Sections 4 and 5 come from the gap that only the Round domain
+has. The copy (ruling 84) carries statements on the Tick domain about objects of the general layer
+(under `AxiomRoundCopy`), not statements about `RoundGACObject`. The Tick domain fills `[0, 1]` as
+the SemiMarkov domain does (M6).
+
+**Claims on the SemiMarkov and Tick domains to amend** (found while reading; [read off]):
+
+- `SMFirstTheoremGAC`, `FindingI6aPowerSM`, `FindingI6dPowerSM`, `SMZ2` and on the Tick domain
+  `TickFirstTheoremGAC`, `FindingI6aPowerWC`, `TickZ2` take no named hypothesis, while their
+  arguments cite Q1 to Q3 (quasi-arithmetic means, the scaling theorem, the logarithmic
+  equation). By rule 8a a theorem that uses a named hypothesis takes it as an argument; as stated,
+  their proofs would have to prove those theorems.
+- `FindingI6dPowerSM` and `SMZ2` quantify over every `C : GACObject ℝ`, with no hypothesis at
+  level C, while their arguments use the paper's capability (a wait multiplies it by the discount;
+  the profile at the pair of a product). For `FindingI6dPowerSM` [a sketch]: with the paper's
+  capability at rate 0 (the probability of reaching the goal), a sure wait changes no capability,
+  so (I6d) holds for every `I` that is a function of the profile, `f x = x + x²` included, unless
+  the profiles `{y}` that the claim asks are not realised (to check). Restate with `C` fixed to
+  the paper's capability with a positive rate, or with level-C hypotheses.
+- `SMZ2`: the sum form applies at admissible situations (`σ.Adm`), while `AxiomI7ZSM` asks only
+  `ParAdm` of the product; whether the product is then admissible is to check.
+
+## 9. Lean steps
+
+Order: F (functional-equation steps on values, without models; plan task 3.8 (d)), R (realisation
+on the Round domain), T (results). Sizes are rough estimates of new lines. Files [proposed]: the
+named hypotheses in `SafeAgents/Axiomatics/Classical` (moved by the move of the trial); the F
+steps, which need Mathlib only, in a file beside it, `SafeAgents/Axiomatics/Steps.lean`; the
+closure lemmas of the operations in `SafeAgents/Models/` beside the operations; R and T in
+`SafeAgents/Power/Axioms/` (`Realise.lean`, `FirstGAC.lean`, `FirstIP.lean`). The layout of the
+move prevails.
+
+| Step | Declarations | Needs | Lines |
+|---|---|---|---|
+| F1 | `lagSign` (Section 3 (G)) | Mathlib | 100 |
+| F2 | `jensen_affine_Icc`: continuous Jensen on an interval is affine | Mathlib | 120 |
+| F3 | `halfLine_affine` (Section 6, step 4) | Mathlib | 100 |
+| F4 | `logOuter_of_multipliers` (Section 5.1, steps 2 to 4) | `AdditiveOuter` | 200 |
+| F5 | lotteries: the extension `T`, the image of the expectations | Mathlib | 200 |
+| F6 | replacement of a common part, by a coupling | F5 | 150 |
+| F7 | transfers give strict convexity (Section 5.3) | Mathlib | 100 |
+| R0 | `prodStatic_wf`, `gadget_wf` | `Models/` | 350 |
+| R1 | R1 to R4 and their well-formedness | R0 | 700 |
+| R2 | `GACSim` and its four instances | R1 | 350 |
+| R3 | V1 to V5 | R1, R2 | 300 |
+| T1 | `FirstTheoremGAC` (a theorem of that statement) | F1, F5, F6, R3 | 300 |
+| T2 | `FindingIPLexCounter`: Section 4 | R3, `FindingI6aEmpty` | 300 |
+| T3 | `logOuter`: C axioms, separable form, (I7-S) give `IPLogForm` | F4, R3 | 200 |
+| T4 | `FindingIP4SConvexCounter`: Section 5.2 | R3 | 250 |
+| T5 | `PaperCSatisfies` (now `sorry`), the paper's capability on gadgets | R2 | 500 |
+| T6 | `FirstTheoremIP34E` | F2, F3, T3, T5 | 350 |
+| T7 | `FindingIPZEmpty`: Section 7, on the general layer | the product | 300 |
+
+Total about 5 000 lines; GAC (F1, F5, F6, R1 to R3, T1) about 2 100. T2 needs `FindingI6aEmpty`
+and `FindingProfileHasOne` (both `sorry` now; about 100 lines). T2 and T4 are stated for every `C`
+with (C1a) to (C6a); that the statements they refute are false needs one such `C`, the paper's
+capability (T5). After review (rule 37): the
+corrected part 2 of Section 5.3 (about 150 lines with F7) and, if wanted, the Round candidate of
+Section 4.
+
+**What would change the plan.** `RoundModel.WF` asks the laws of the form, goal lists without
+repetition, joint laws for the believed behaviours (which may depend on the goal, as R3 uses) and
+coverage [read off]; R1 to R4 are built to meet these. A model that is not well formed changes the
+realisation, not a statement. `addGoal` keeps the targets and believed behaviours of the old goals
+[read off], so `GACSim` applies to it; if it failed for another operation, V5 or step 1 of
+Section 6 would need another argument. A gap in the hand proofs of Sections 3, 5.1 or 6 found in
+Lean makes the statement go back to review with the reason (rule 37); no statement is reworded by
+a proof.
+
+## 10. For review (rule 37)
+
+1. `FirstTheoremIP`: false as stated (Section 4); part 4 holds emptily. The finding T2 states why.
+2. `FirstTheoremIP4S`: part 2 false as stated (Section 5.2); candidate correction in Section 5.3.
+3. `FirstTheoremIPZ`: holds emptily (Section 7); candidate correction there.
+4. `FirstTheoremIP34E` holds with `InvariantGeneratorScale` unused; the statement need not change.
+5. The SemiMarkov and Tick claims of Section 8: named hypotheses as arguments; `C` fixed or
+   constrained in `FindingI6dPowerSM` and `SMZ2`.
+
+## 11. Points for the user
+
+1. **Proposition 2, first part, on the Round domain.** The paper's claim that (I1) to (I4) give
+   the separable form is false there (Section 4), because of the gap in the capabilities; it is
+   expected to hold on the SemiMarkov domain, where ruling 82 (c) asks it to be stated. Options:
+   (a) on the Round domain, record the finding only; the corrected statements keep the separable
+   form as a hypothesis, as `FirstTheoremIP4S` and `FirstTheoremIP34E` already do;
+   (b) as (a), and also state a Round candidate in which (I7-S) is added to (I1) to (I4).
+   Recommendation: (a). The Round statements that follow already assume the separable form, and
+   the proof of (b) is not even sketched to the end.
+2. **The conclusion of part 2 of `FirstTheoremIP4S` on the Round domain.** The inner function
+   cannot be strictly convex on all of `[0, 1]` (Section 5.2). Options: (a) strictly convex on
+   `[0, c]` for every capability `c < 1` that occurs (Section 5.3; holds by hand); (b) no part 2
+   on the Round domain, part 2 only on the SemiMarkov domain. Recommendation: (a): it keeps what
+   (I5) says about the capabilities that occur, and its proof is short.
