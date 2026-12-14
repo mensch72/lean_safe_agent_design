@@ -47,15 +47,16 @@ Not yet carried into the plan: task 4.5 (rulings 51, 52), task 4.4 (ruling 53). 
 tasks 2.5/2.6/2.10 was told of ruling 54. Open for the user: the review of the statements of task
 2.1 (b) to (e) (private `drafts/part-e/spec-e.md`); no question without a default remains.
 
-**13 December, about 19:50 UTC: no agent running.** Tasks 2.5/2.6/2.10 phase 2 (`Trial/Mind/`)
-and task 2.19 (b) to (d) phase 2 (`Trial/Parallel/`) are done and committed through the gate (the
+**13 December, about 19:50 UTC: no agent running.** Tasks 2.5/2.6/2.10 phase 2 (`Trial/Mind/`) and
+task 2.19 (b) to (d) phase 2 (`Trial/Parallel/`) are done and committed through the gate (the
 container restarted after both finished; Result sections in `notes/mind.md` and
 `notes/parallel-evolution.md` Section 10; plan Result lines; Trial README rows). The audit of
 `Trial` still covers 2220 declarations: every new file has a `sorry` or imports one. Not started:
-tasks 2.4, 2.7, 2.11, 2.15, then 2.18. **The user's review of the statements of part (e) is done**
-(13 December; private `drafts/part-e/REVIEW-2026-12-13.md`, with an "Outcome" list of what phase 2
-compiles): the paper's meaning named for (C2a), (I1a), (P1a), (P4b), (T4a), (T5b), (L3a); new
-readings (I6n) (bookkeeping only) and (I7p) ((I7) on `parA`); corrected forms from the private
+tasks 2.4, 2.7, 2.11, 2.15, then 2.18 (later: 2.18 was done on 14 December; the trials of 2.4, 2.7,
+2.11 and 2.15 the user put off, "Not now"). **The user's review of the statements of part (e) is
+done** (13 December; private `drafts/part-e/REVIEW-2026-12-13.md`, with an "Outcome" list of what
+phase 2 compiles): the paper's meaning named for (C2a), (I1a), (P1a), (P4b), (T4a), (T5b), (L3a);
+new readings (I6n) (bookkeeping only) and (I7p) ((I7) on `parA`); corrected forms from the private
 review of weaker forms beside the readings ((I7-S), (I7-Z), (I6-E), (I-RK), (I6-D), (P5-S), (P8-S),
 (P8-Z), (T8-S), (L4-S), (L5-S)) and corrected statements of Proposition 2; weighted versions for
 players that stand for groups (levels P, T, L) and duration-weighted versions of levels T and L,
@@ -64,38 +65,37 @@ products by `parA`) is primary for the framework's results; the paper's claims a
 first domain; new plan task 2.20. **The user's review of parts (b) to (d) is done** (private
 `drafts/part-e/REVIEW-bcd-2026-12-13.md`): all fine, with rulings 57 (the discount rule is part of
 each general object), 58 (weights of counted players in the modeller's record; first domain
-unweighted), 59 (weak coverage on the main domain; goal persistence a named axiom) and 60 (B8:
-offer general results to Mathlib). **Task 2.20 phase 1 is done** (`notes/main-domain.md`,
-committed; brief private `drafts/briefs-2026-12-13/brief-main-domain.md`; progress private
-`drafts/task-2.20/`). **Ruling 61**: `Profile.Legal` becomes `IsPolicy` in the Checkpoint 2 core
-batch (a policy is a weighted list over the menu; "legal" only meant "on the menu"). **Ruling
-62**: time refinement in the instant reading (QM2); no round clauses on the main domain (QM1);
-ruling 56's wording corrected to "the first domain is contained in it". **The Class D questions
-are done** (verdicts in private `REVIEW-bcd-2026-12-13.md`), with rulings 63 (the robot-policy
-basis is part of C and of L: candidates passive, planned, adversarial, switching; the paper's form
-"planned" in both; replaces decision 13's "two parameters"), 64 (tie rule weighted by action
-volume), 65 (optima stated on information states), 66 (the drafts are current but not fixed), 67
-(F(w) and the value-of-information section of the trajectory-power note are both formalised) and
-68 (realisability: (u) in the analyst's finest model, (j) also in coarse models and a robot's
-finest model). Ruling 69 (the user, on ruling 63's open
-points): passive = an arbitrary reference policy; adversarial per goal in C, minimising L in L;
-switching at most once and for good. **Stage 3 questions answered** (rulings 70 to 74): B1 the
-rescaled scales (reading A, 1/η on T); B2 the robot's policy on that scale derived from axioms, not
-fixed; C2 Corollary 1 for any initial level x (bound k ≤ 2^(ξx) − 1, by hand); C3 the examples with
-η = 1, over ℝ; E1 a typo in Proposition 10's proof (−2^(αy)); E3 later; E4 the hedge against
-corruption is the switching basis only. The other Class C questions are asked when their stage
-comes (the user). **Done 14 December: part (e) phase 2 and task 2.20 phase 2**, through the gate
-(GATE-OK; audit unchanged, 1498 and 2220 declarations, since every new file has a `sorry` or imports
-one): `Trial/Power/Axioms/` (13 files, 35 `sorry`), `Trial/Power/Bases.lean` with
-`notes/robot-policy-bases.md`, `Trial/Power/MainDomain.lean`, `MainModel.lean`, `MainReadings.lean`,
-`MainExamples.lean`, `Trial/Parallel/MainProduct.lean` (15 `sorry`); results in the plan (tasks 2.1
-(e), 2.20) and `notes/main-domain.md` Section 8; agents' progress private
-`drafts/part-e/phase2/PROGRESS.md`, `drafts/task-2.20/PROGRESS.md`. PE2's six questions are answered
-(ruling 75: least values as a predicate with ℝ as an instance; the switch drawn jointly with the
-wait; complementary groups in both readings; equal weights only; (T3) at the same time; durations in
-L only through T). **Done 14 December, later: the batch move of task 2.18** (public `a03dcd1`,
-GATE-OK, audit unchanged): `Metrics/Goals.lean` split into `Models/Goals.lean` and
-`Power/Metrics.lean`; ruling 61's rename `Legal` → `IsPolicy` in the core, the examples and the
+unweighted), 59 (weak coverage on the main domain; goal persistence a named axiom) and 60 (B8: offer
+general results to Mathlib). **Task 2.20 phase 1 is done** (`notes/main-domain.md`, committed; brief
+private `drafts/briefs-2026-12-13/brief-main-domain.md`; progress private `drafts/task-2.20/`).
+**Ruling 61**: `Profile.Legal` becomes `IsPolicy` in the Checkpoint 2 core batch (a policy is a
+weighted list over the menu; "legal" only meant "on the menu"). **Ruling 62**: time refinement in
+the instant reading (QM2); no round clauses on the main domain (QM1); ruling 56's wording corrected
+to "the first domain is contained in it". **The Class D questions are done** (verdicts in private
+`REVIEW-bcd-2026-12-13.md`), with rulings 63 (the robot-policy basis is part of C and of L:
+candidates passive, planned, adversarial, switching; the paper's form "planned" in both; replaces
+decision 13's "two parameters"), 64 (tie rule weighted by action volume), 65 (optima stated on
+information states), 66 (the drafts are current but not fixed), 67 (F(w) and the
+value-of-information section of the trajectory-power note are both formalised) and 68
+(realisability: (u) in the analyst's finest model, (j) also in coarse models and a robot's finest
+model). Ruling 69 (the user, on ruling 63's open points): passive = an arbitrary reference policy;
+adversarial per goal in C, minimising L in L; switching at most once and for good. **Stage 3
+questions answered** (rulings 70 to 74): B1 the rescaled scales (reading A, 1/η on T); B2 the
+robot's policy on that scale derived from axioms, not fixed; C2 Corollary 1 for any initial level x
+(bound k ≤ 2^(ξx) − 1, by hand); C3 the examples with η = 1, over ℝ; E1 a typo in Proposition 10's
+proof (−2^(αy)); E3 later; E4 the hedge against corruption is the switching basis only. The other
+Class C questions are asked when their stage comes (the user). **Done 14 December: part (e) phase 2
+and task 2.20 phase 2**, through the gate (GATE-OK; audit unchanged, 1498 and 2220 declarations,
+since every new file has a `sorry` or imports one): `Trial/Power/Axioms/` (13 files, 35 `sorry`),
+`Trial/Power/Bases.lean` with `notes/robot-policy-bases.md`, `Trial/Power/MainDomain.lean`,
+`MainModel.lean`, `MainReadings.lean`, `MainExamples.lean`, `Trial/Parallel/MainProduct.lean` (15
+`sorry`); results in the plan (tasks 2.1 (e), 2.20) and `notes/main-domain.md` Section 8; agents'
+progress private `drafts/part-e/phase2/PROGRESS.md`, `drafts/task-2.20/PROGRESS.md`. PE2's six
+questions are answered (ruling 75: least values as a predicate with ℝ as an instance; the switch
+drawn jointly with the wait; complementary groups in both readings; equal weights only; (T3) at the
+same time; durations in L only through T). **Done 14 December, later: the batch move of task 2.18**
+(public `a03dcd1`, GATE-OK, audit unchanged): `Metrics/Goals.lean` split into `Models/Goals.lean`
+and `Power/Metrics.lean`; ruling 61's rename `Legal` → `IsPolicy` in the core, the examples and the
 trials (`NAMES.md`, Section 5.4); `scripts/check_sources.py` checks the layers; progress private
 `drafts/task-2.18/PROGRESS.md`. This is the second core batch, which the note of Checkpoint 2
 reports. **Done 14 December: the check of Q1 to Q3 against their sources** (report private
@@ -103,12 +103,17 @@ reports. **Done 14 December: the check of Q1 to Q3 against their sources** (repo
 true, but the two forms of Q1 drop uniqueness, `QuasiArithRepLottery` asks an interval that the
 first domain's values are not, `InvariantGeneratorScale` is stronger than its sources, and none of
 the five is met on the first domain as stated; corrected forms (theorems to prove) are in the
-report. **Plan edits**: rulings 51 and 52 in task 4.5, ruling 53 in task 4.4. **Running**: a
-background agent drafts the representation tests of the Checkpoint 2 note (brief private
-`drafts/briefs-2026-12-14/brief-cp2-tests.md`; output private `drafts/checkpoint-2/`). **Next**: the
-claims audit of Checkpoint 2 and the draft note; then proofs of the `sorry`s of the findings and the
-main-domain files. The freeze needs the user's approval. Class B: all answered except B4 (moved to
-Stage 3); the third part of B5 rests on its default, to be confirmed at the checkpoint.
+report. **Plan edits**: rulings 51 and 52 in task 4.5, ruling 53 in task 4.4. **Done**: the draft of
+the representation tests of the Checkpoint 2 note (private
+`drafts/checkpoint-2/representation-tests.md`; verdicts: L15 refuted at 2,440 states, its remedy
+untried; L3 holds with `withMemoryFor`; L10 tested on trees only; the main-domain files make the
+predicate primary, so question 13 is to be stated again). **Running** (14 December), two agents:
+rulings 57 and 58 in the trial files (brief private `drafts/briefs-2026-12-14/brief-r5758.md`) and
+the remedy of L15 in `Trial/Examples/EvalRemedy.lean` (brief `brief-l15.md`); neither touches
+`SafeAgents/`, and neither commits public. **Next**: the claims audit of Checkpoint 2 and the draft
+note; then proofs of the `sorry`s of the findings and the main-domain files. The freeze needs the
+user's approval. Class B: all answered except B4 (moved to Stage 3); the third part of B5 rests on
+its default, to be confirmed at the checkpoint.
 
 **13 December, about 10:05 UTC: a usage limit (resets 16 December, 23:00 UTC)** stopped the
 agents of tasks 2.9/2.13 (phase 2: `Hierarchy.lean` with the example and `Entity.lean` compile,
