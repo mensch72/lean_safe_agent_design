@@ -2247,6 +2247,49 @@ its effect on the world: an incentive not to learn. Remedies to study: (i) the c
 expectation over the observation; (ii) the constraint at the belief before the observation; (iii)
 the effect as a candidate axiom on the value of information, beside ruling 67.
 
+### Ruling 90. The soft, power-constrained assistance rule
+
+Ruled on 14 December 2026, after a discussion with the user (a first record of part of it, made
+before the discussion was finished, was withdrawn the same day). The user's starting points: Stuart
+Russell did not like a hard constraint on L ("i don't know why"); a hard constraint "no decline in
+L" may be impossible to meet, and its discontinuity must not let human power be traded away for
+the assistance of one principal. In the discussion the user ruled: "the robot should actively try
+to prevent a decline in power. and passivity is not definable unambiguously enough for such an
+important role"; "we need also a threshold below which Q is irrelevant and only P counts", the
+threshold being on L; and, of the rule below, "this is fine now!".
+
+(a) *The constraint is on L itself*, not relative to a passive action: declines caused by others
+or by nature count, and the robot acts against them. No decision rule of a robot takes passivity as
+its reference (the passive robot-policy basis among the bases of C and L, ruling 69, is not
+affected).
+
+(b) *The rule.* At a state s, with Q_A(a) the assistance value of the robot's action a for the
+principal (expected utility under the robot's belief):
+
+- ΔL(a) = E[L(s′) | s, a] − L(s);
+- the target τ = min(0, (1/β) log Σ_b exp(β ΔL(b))): "no decline" where some action achieves it,
+  otherwise about the best achievable change (a soft maximum, no maximisation, ruling 88);
+- the shortfall d(a) = max(0, τ − ΔL(a));
+- the margin m(s) = L(s) − L_crit, the weight of assistance w(s) = min(1, max(0, m(s)/h)), and the
+  penalty β_L(s) = β_L · m(s₀) / max(m(s), m_min);
+- π(a) ∝ exp( w(s) · β_A · Q_A(a) − β_L(s) · d(a) + (1 − w(s)) · β_P · ΔL(a) ).
+
+Above L_crit + h it is soft assistance whose shortfalls against the target are traded at a rate of
+at most ε(s) = β_A / β_L(s), which shrinks as L approaches L_crit; in the band assistance fades out
+and the pull to raise L fades in; at or below L_crit the rule depends on ΔL only (Q_A is exactly
+irrelevant) and raises L softly. The rule is continuous in L(s), ΔL and Q_A. Parameters: β, β_A,
+β_L, β_P, L_crit, h, m_min.
+
+(c) *Statements to make* (by the main session; by hand, not checked): the impossibility of strict
+priority of L together with continuity when assistance matters among the actions that meet the
+target (so some trade near the target is unavoidable, and the rule bounds its rate); that the
+traded power does not reach L_crit (the barrier); candidate axioms on such rules (ruling 46), each
+a statement of its own: defined at every state; continuity; Pareto monotonicity in (ΔL, Q_A); a
+bounded exchange rate ε(s) ≤ ε₀; crisis priority (Q_A plays no role where L(s) ≤ L_crit);
+translation invariance in L; a bounded total trade. They belong to the module `Rules/` (the
+constrained assistance-game policy). The assistance values need a normalisation per θ for the
+exchange rate to mean anything (the comparison of utility scales across θ).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
