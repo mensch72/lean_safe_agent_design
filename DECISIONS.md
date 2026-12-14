@@ -2247,6 +2247,24 @@ its effect on the world: an incentive not to learn. Remedies to study: (i) the c
 expectation over the observation; (ii) the constraint at the belief before the observation; (iii)
 the effect as a candidate axiom on the value of information, beside ruling 67.
 
+### Ruling 90. The power constraint is absolute; no passivity baseline
+
+Ruled on 14 December 2026, in a discussion of a hard constraint "no decline in L" (its two
+challenges: it may be impossible to meet, and its discontinuity must not let human power be
+traded for the assistance of one principal). Offered a constraint relative to the robot's passive
+action, the user: "no. the robot should actively try to prevent a decline in power. and passivity
+is not definable unambiguously enough for such an important role".
+
+(a) The constraint is on the change of L itself, ΔL(a) = L(next | a) − L(now), not relative to a
+passive action: declines caused by others or by nature count, and the robot acts against them.
+(b) No decision rule of a robot takes passivity as its reference. The passive robot-policy basis
+among the candidate bases of C and L (ruling 69) is not affected.
+(c) Under consideration, not ruled (proposal of the main session): a soft threshold
+τ = min(0, (1/β) log Σ_b exp(β ΔL(b))) that handles infeasibility without a switch of regimes, and
+the rule π(a) ∝ exp(β_A Q_A(a) + β_L · min(ΔL(a) − τ, 0)) with the bounded exchange rate
+ε = β_A/β_L and a barrier that bounds the accumulated decline; the impossibility of strict priority
+of L together with continuity.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
