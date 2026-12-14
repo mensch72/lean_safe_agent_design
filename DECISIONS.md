@@ -2128,6 +2128,25 @@ member of the Round domain.
 This corrects the parenthesis of ruling 83 (b) ("the first inclusion is ruling 62, to be proved in
 general under ruling 81").
 
+### Ruling 85. The SemiMarkov domain: laws of any type in the record, positive weights, both readings of T
+
+Ruled on 14 December 2026, at Checkpoint 2 (questions 2 to 4 of `notes/semi-markov-domain.md`).
+
+(a) *Laws of any type in the record* ("Generic now"): the modeller's record (`WorldModel`,
+`HumanModel`, the capabilities) is made generic in the type of laws of waiting times, with the
+finite family as the default (rulings 48 (a) and 82 (a)); the objects of part (e) keep the finite
+family until a class of discount weights on laws exists.
+
+(b) *Positive weights*: the SemiMarkov domain asks positive weights of the counted players
+(ruling 58), not unit weights; statements that are unweighted, as in the paper, take unit weights
+as a hypothesis. The Round and Tick domains keep unit weights.
+
+(c) *Both readings of T as candidates*: the per-event reading (each event's start-state power
+counts for its duration; equal to the paper's (4) on the Round domain; changed by splitting a
+wait) and the instant reading (power integrated at every instant, ruling 62; unchanged by
+splitting; on the Round domain not (4) up to a constant) are both candidate metrics, and every
+axiom says for which reading it is stated (ruling 46).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
