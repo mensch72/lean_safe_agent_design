@@ -1983,6 +1983,18 @@ in T.
 
 Applied (14 December 2026): plan task 2.1 (e); `notes/robot-policy-bases.md`, Section 8.
 
+### Ruling 76. Two additions enter the core before the freeze (question K1 of Checkpoint 2)
+
+Ruled on 14 December 2026, at Checkpoint 2. Asked where two results of the Stage 2 tests should go
+(the constructor `GameSig.withMemoryFor` of `Trial/Aspiration/Rule.lean`, which gives memory to a
+given set of movers only, since `GameSig.withMemory` cannot be well formed with a chance draw and
+more than one memory; and the remedy of L15 of `Trial/Examples/EvalRemedy.lean`, a listing of the
+reachable states that the kernel evaluates and a table on a binary trie that agrees with
+`tableValue`), with the options beside the core, into the core now, or after the freeze, the user
+chose "Into the core now": the second core batch is amended with both, `reachableStates` becomes
+the kernel-evaluable listing (its lemmas keep their statements), and every file is checked again
+through the gate before the freeze.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
