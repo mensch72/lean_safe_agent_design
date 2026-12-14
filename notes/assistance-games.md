@@ -353,7 +353,9 @@ start can be computed on the tilted belief; a rule that at every state maximises
 that state under the posterior is a different candidate, and the two can disagree where the
 labels discount differently, as in the example: the mean of exponential discounters with
 different rates is not time-consistent in general. By ruling 54 both are candidate decision
-rules; the trial evaluates both on the example and states no preference. (2) The belief form of
+rules; the trial evaluates both on the example and states no preference. (Since ruling 88, a
+rule that maximises is a reference point or a limit in statements, never the rule of a robot;
+14 December 2026.) (2) The belief form of
 Section 4, which plan task 5.3 needs for "the assistance game as a partially observed Markov
 decision process", carries the tilted belief, a measure that is not the conditional probability;
 this is where L1's question bites.

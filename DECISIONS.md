@@ -2245,7 +2245,8 @@ behaviour model" of ruling 88 for the principal's behaviour as it enters the oth
 belief, L depends on it. Under exact Bayes updating the predictive policy is equivalent to drawing
 θ first and then playing the conditioned behaviour, so every capability is linear in the belief,
 C(z) = Σ_θ b_z(θ) C_θ(x), and its expectation is not moved by learning alone (the posterior is a
-martingale); but P and L are nonlinear in the capabilities, so news about the principal moves the
+martingale, under the AI player's own predictive law and for rules with the martingale property,
+axiom UB2 of `notes/updating-axioms.md`, not for tempered or partial updates); but P and L are nonlinear in the capabilities, so news about the principal moves the
 expected L by a term of Jensen's kind. If "no decline in L" must hold at every next state, an
 action that may reveal bad news about the principal can be ruled out because of the news, not of
 its effect on the world: an incentive not to learn. Remedies to study: (i) the constraint in
