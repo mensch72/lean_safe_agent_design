@@ -4236,11 +4236,10 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   `Trial/Power/Bases.lean` (specification `notes/robot-policy-bases.md`); 35 `sorry` (33 of them
   findings stated as theorems); through the gate. Still not stateable: (T4b), (T4c) and the
   collective power of (P0)'s footnote. Finding: the implication (I1b) ⇒ (I1a) holds on the first
-  domain (proved) but not where an empty profile is realised. Open for the user (no working
-  default): which form of least value the Stage 3 theorems use for adversarial bases; switching on
-  the general layer; how weights enter for complementary groups; whether (P6a) and (P7a) compare
-  unequal weights; whether (T3) means the same time or the same index; whether duration enters L
-  only through T. Ruling 57 is not yet applied to the objects (core batch).
+  domain (proved) but not where an empty profile is realised. The open points (least values,
+  switching during a random wait, complementary groups, unequal weights, (T3) with durations,
+  durations in L) are settled by ruling 75. Ruling 57 is not yet applied to the objects (core
+  batch).
   (f) The tests of the core's shape that Section 6.2 assigns to this task: holding times under L4,
   the recursion for ρ = 1 under L5, path-dependent cells under L6, policies under full observation
   and joint goal-conditioned policies under L11, the joint recursion of decision 13 under L12. They

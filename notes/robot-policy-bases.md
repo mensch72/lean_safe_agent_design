@@ -131,8 +131,8 @@ question 3).
   basis is `LPAt` (`lpAtB_planned`, proved). (L1a) and (L1b) are restated with a basis as a
   parameter (`AxiomL1aB`, `AxiomL1bB`) and equal the readings at the planned basis (proved); the
   candidate of a statistic satisfies (L1a) for its own basis (`SyncLPObject.ofLaw_axiomL1aB`,
-  proved). The adversarial basis of L is not a law of trajectories but a least value over laws, so the
-  readings through `LPAt` do not take it as a parameter; it enters as the named property
+  proved). The adversarial basis of L is not a law of trajectories but a least value over laws, so
+  the readings through `LPAt` do not take it as a parameter; it enters as the named property
   `SyncLPObject.IsAdversarialOf`.
 
 ## 8. Questions without a working default, and choices to revisit
@@ -148,6 +148,10 @@ Questions:
 3. The switching basis on the general layer: the augmented form with the flag, and whether the
    switch during a random wait is drawn jointly with the discount (exact: the stay weight at the
    rate `ω + λ`) or independently (exact only for fixed waits).
+
+*Answered (14 December 2026; ruling 75).* 1: the predicate (form (i)), with the infimum over ℝ as
+its instance. 3: the switch is drawn jointly with the wait (the weight at the rate ω + λ). Question
+2 keeps its working defaults.
 
 Choices to revisit:
 
