@@ -721,7 +721,7 @@ Hypotheses as `parA_isTick` (matching, `ParMatched`, robots and counted humans m
   of a play equals T of the play); `FindingSplitConflictSM` (P, as (M11)). The readings (T2) to
   (T8) and (L5) on paths of P are not stated in phase 2 [open].
 
-### 8.5 `Trial/Power/SemiMarkovExamples.lean` (namespace `SafeAgents.SemiMarkovExample`)
+### 8.5 `Trial/Power/SemiMarkovExamples.lean` (proposed namespace `SemiMarkovExample`)
 
 - `Ungraded` (S1): `isRound` (E or P), `no_time : ¬ ∃ t : X → K, TimeInState WaitLaw.fixed t`
   (P, by `WaitLaw.fixed_inj`), `isSemiMarkov` (P).
