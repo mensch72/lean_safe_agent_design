@@ -1995,6 +1995,14 @@ chose "Into the core now": the second core batch is amended with both, `reachabl
 the kernel-evaluable listing (its lemmas keep their statements), and every file is checked again
 through the gate before the freeze.
 
+### Ruling 77. The trials of tasks 2.4 and 2.11 before the freeze (question K2 of Checkpoint 2)
+
+Ruled on 14 December 2026, at Checkpoint 2. The user had put off the trials of tasks 2.4, 2.7, 2.11
+and 2.15 ("Not now"). Asked whether to freeze without them, although halves of the tests of L1 and
+L3 (task 2.4) and of L4 (task 2.11) belong to them, the user chose "Only 2.4 and 2.11 first": the
+trials of tasks 2.4 (assistance games) and 2.11 (the measurable layer) are made before the freeze;
+those of tasks 2.7 and 2.15 stay put off, and the note of Checkpoint 2 says so.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
