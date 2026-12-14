@@ -4229,6 +4229,18 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   `Findings.lean`, to be proved in Phase A; the eight files compile against the library. Not
   stated, for want of an operation or object in the library: (T4b), (T4c), the collective power of
   the footnote of (P0), and (I7) on the independent parallel evolution (task 2.19).
+  Result (phase 2, 13 and 14 December 2026): the readings, neighbouring statements, corrected forms
+  and findings of the draft in public trial files under `Trial/Power/Axioms/` (thirteen files), with
+  (I7p) and (I7-Z) on `parA`, readings for weighted counted players (ruling 58) and
+  duration-weighted readings of levels T and L; the robot-policy bases of rulings 63 and 69 in
+  `Trial/Power/Bases.lean` (specification `notes/robot-policy-bases.md`); 35 `sorry` (33 of them
+  findings stated as theorems); through the gate. Still not stateable: (T4b), (T4c) and the
+  collective power of (P0)'s footnote. Finding: the implication (I1b) ⇒ (I1a) holds on the first
+  domain (proved) but not where an empty profile is realised. Open for the user (no working
+  default): which form of least value the Stage 3 theorems use for adversarial bases; switching on
+  the general layer; how weights enter for complementary groups; whether (P6a) and (P7a) compare
+  unequal weights; whether (T3) means the same time or the same index; whether duration enters L
+  only through T. Ruling 57 is not yet applied to the objects (core batch).
   (f) The tests of the core's shape that Section 6.2 assigns to this task: holding times under L4,
   the recursion for ρ = 1 under L5, path-dependent cells under L6, policies under full observation
   and joint goal-conditioned policies under L11, the joint recursion of decision 13 under L12. They
@@ -4529,6 +4541,14 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   (I6a) forces f = αx^ζ; the conflicts of (I7) remain.
   Ruling 62: QM2 in the instant reading (T reads P at every instant, the time waited in the state);
   QM1 by the default, no round clauses; the first domain is contained in the main domain.
+  Phase 2 (13 and 14 December 2026; `notes/main-domain.md`, Section 8): five trial files,
+  `Trial/Power/MainDomain.lean` (all proved, among them the inclusion of the first domain),
+  `MainModel.lean`, `Trial/Parallel/MainProduct.lean`, `Trial/Power/MainReadings.lean` (for the
+  planned basis of ruling 63) and `MainExamples.lean`; 15 `sorry`; through the gate. Findings:
+  coverage gives weak coverage only if the goal sets satisfy their laws (corrected form proved); a
+  pair of persistent goals is not persistent in `parA`, and goal persistence restores the closure of
+  weak coverage only at fresh start states (counterexamples by the kernel; corrected forms stated);
+  under the instant reading a split wait leaves the value unchanged (an example).
 
 *Checkpoint 2 (freeze of the core interface, version 0.1).* Every trial file typechecks against the
 unchanged core, or the core was changed once, in one batch, and everything was checked again (the

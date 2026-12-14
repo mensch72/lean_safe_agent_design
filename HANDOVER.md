@@ -70,13 +70,14 @@ rescaled scales (reading A, 1/η on T); B2 the robot's policy on that scale deri
 fixed; C2 Corollary 1 for any initial level x (bound k ≤ 2^(ξx) − 1, by hand); C3 the examples with
 η = 1, over ℝ; E1 a typo in Proposition 10's proof (−2^(αy)); E3 later; E4 the hedge against
 corruption is the switching basis only. The other Class C questions are asked when their stage
-comes (the user). **Agents running (13 December, evening):** PE2, part (e)
-phase 2 (brief private `drafts/briefs-2026-12-13/brief-part-e-phase2.md`; public files under
-`Trial/Power/Axioms/`, `Trial/Power/Bases.lean`, `notes/robot-policy-bases.md`; progress private
-`drafts/part-e/phase2/PROGRESS.md`), and MAIN2, task 2.20 phase 2 (brief
-`brief-main-domain-phase2.md`; the five files of `notes/main-domain.md` Section 1; progress private
-`drafts/task-2.20/PROGRESS.md`; `MainReadings.lean` last, on PE2's files). Neither commits in the
-public repository: run the gate (or build their modules by name) when both have reported.
+comes (the user). **Done 14 December: part (e) phase 2 and task 2.20 phase 2**, through the gate (GATE-OK; audit
+unchanged, 1498 and 2220 declarations, since every new file has a `sorry` or imports one):
+`Trial/Power/Axioms/` (13 files, 35 `sorry`), `Trial/Power/Bases.lean` with
+`notes/robot-policy-bases.md`, `Trial/Power/MainDomain.lean`, `MainModel.lean`, `MainReadings.lean`,
+`MainExamples.lean`, `Trial/Parallel/MainProduct.lean` (15 `sorry`); results in the plan (tasks 2.1
+(e), 2.20) and `notes/main-domain.md` Section 8; agents' progress private
+`drafts/part-e/phase2/PROGRESS.md`, `drafts/task-2.20/PROGRESS.md`. Open for the user: PE2's six
+questions without a default (plan task 2.1 (e) Result) and the choices to revisit of both.
 
 **13 December, about 10:05 UTC: the Fable usage limit (resets 16 December, 23:00 UTC)** stopped the
 agents of tasks 2.9/2.13 (phase 2: `Hierarchy.lean` with the example and `Entity.lean` compile,

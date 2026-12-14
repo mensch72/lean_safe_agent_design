@@ -758,3 +758,115 @@ declarations, 1,550 to 2,350 lines; two working runs of an agent.
    empty because terminal states carry coverage.
 9. **The conflicts of (I7) remain** (M18); under (GP) only the conflict with the strict part of (C3)
    is left, and with the outer transform that (I7-S) forces it is by hand (M16).
+
+---
+
+## 8. Result (phase 2, 14 December 2026)
+
+Five trial files, about 2,820 lines; every file compiles against the library as it is, the core
+unchanged. Marks: [proved] in Lean; [stated] with `sorry` (rule 37); [proposition] a claim stated as
+a `def … : Prop` whose proof is not attempted (no `sorry`); [evaluated] by the kernel over ℚ
+(`decide +kernel`). `MainReadings.lean` imports the helpers of part (e) in
+`Trial/Power/Axioms/Common.lean` (`valueLaw`, `RaisesLaw`, `NearLaw`, `NearList`, `NearProfile`),
+which must be in the library with it.
+
+### 8.1 What compiles
+
+| File | Lines | `sorry` |
+|---|---|---|
+| `Trial/Power/MainDomain.lean` | 609 | 0 |
+| `Trial/Power/MainModel.lean` | 453 | 6 |
+| `Trial/Parallel/MainProduct.lean` | 406 | 7 |
+| `Trial/Power/MainExamples.lean` | 695 | 0 |
+| `Trial/Power/MainReadings.lean` | 659 | 2 |
+| Total | 2,822 | 15 |
+
+### 8.2 What is proved and what is stated
+
+- `MainDomain.lean`. [Proved]: every item of Section 1.1, `isSync_iff_main` included (marked S;
+  it takes the time in the state and the event times as hypotheses, over scalars of characteristic
+  0); `Coverage.weak` with one more hypothesis (8.3, item 1); `WeakCoverage.paper_finite` under
+  the name `WeakCoverage.paper_pos` (the sum of powers of capabilities is positive at every start
+  state, for a legal robot policy and positive weights). Beyond the table: `EventPersistent` and
+  `Persistent.eventPersistent`, `InMainDomain`, `IsSync.startStates`, `IsSync.syncRounds`,
+  `IsSync.mainAdm`, `gac_pos`, `gac_nonneg`, `gacBelow_pos`, `gacBelow_nonneg`,
+  `HumanModel.cap_listed`, `IsMain.cap_nonneg`.
+- `MainModel.lean`. [Proved]: the definitions of Section 1.2, `toGame_hold_waypoint`,
+  `toGame_hold_sub`, `ofSync_toGame`, `ofSync_wf`, `delay_wf`, `insertCopy_wf` and the copy rule
+  `insertCopy_target`. [Stated]: `toWorld_isMain`, `addHuman_weak`, `delay_weak`,
+  `insertCopy_weak` (the last two marked P), and `delay_cap`, `insertCopy_cap` (under formula (1)
+  in time a delay multiplies the capabilities by the factor of its duration, an insertion leaves
+  them unchanged). These proofs need the correspondence between a round of the interpretation and
+  a step of the model (`SyncForm.toGame_nextWaypointAt`) and the laws of the interpretation
+  (`SyncForm.toGame_wf`), statements of the first domain left with `sorry`, and a transfer of
+  capabilities along an embedding of states, which the library does not have.
+- `MainProduct.lean`. [Proved]: `parTime_cast`, `parEventTime_cast`, `FinDist.race_charges`,
+  `parPre_charges`, and `parA_startStates`: the start states of `parA` are the phases `fresh`,
+  `pend₁`, `pend₂` (a claim of Section 2.6). [Stated]: the items of Section 1.3, with
+  `parA_eventPersistent` in place of `parA_persistent` and `parA_weak_of_persistent` read at
+  `parFreshStart` (8.3, items 2 and 3).
+- `MainExamples.lean`. [Evaluated]: models A and B as members (`MainModel`), with the capability
+  1/4 at the root in both and 1/2 at `a`; the three dependences of Section 3.2 (1/4 and 1/4,
+  1/4 and 1/8, 1/8 and 1/8); every number of the tables of Sections 3.4 and 3.5; the pair of
+  Section 2.6 (component capabilities γ_h and γ_h², all four pair capabilities 0);
+  `PendingExample` and `PersistExample` (8.3). `PersistExample.not_persistent` is a theorem.
+- `MainReadings.lean`. The readings are on the general objects of `Trial/Power/Objects.lean`, over
+  situations `MainSit` (a model with the witnesses of `IsMain` and the robot's planned policy,
+  the basis of ruling 63; no other basis is stated here), with `MainSit.par` for the race product
+  and `MainModel.sit` for the type. Every reading of Section 1.4 is a definition, with
+  `EventDuration` (a Prop) for `eventDuration`. [Stated]: `FindingC3StatesC1c` (M2),
+  `FindingC4aC3t` (M3). [Proposition]: `MainFirstTheoremGAC` (M4), `FindingI6nI2aMain` (M7),
+  `FindingI6aPowerWC`, `FindingP5aExpWC` (M8), `MainZ2`, `MainP8Z` (M13). [Proved]:
+  `FindingSplitConflict` (marked S), the inequality ψ(ψ(1)) < ψ(1) on which (M11) rests.
+
+### 8.3 Findings
+
+1. **`Coverage.weak` as stated in Section 1.1 is false.** The capability of a reach goal is its
+   reach probability under its aim only if it has exactly one aim, which the laws of the goal
+   set give. Corrected: coverage gives WC for every robot policy if the goal set of every counted
+   human satisfies its laws [proved].
+2. **Pair goals of persistent goals are not persistent in `parA`** (against Section 1.3,
+   `parA_persistent`, and (M14)). Inside a joint event the end of component 1's part shows
+   component 1 at its state before the instant, so a move from a state of the pair goal can land
+   outside it (`PersistExample.not_persistent` [proved]). Corrected: the pair goal is kept by the
+   events of the product from its start states, `EventPersistent` at `parStart`
+   (`parA_eventPersistent` [stated]). `EventPersistent` reads all start states of the product,
+   reachable or not.
+3. **Under (GP) WC does not pass to every start state of `parA`** (against Section 2.6, "(GP)
+   restores the closure", and (M14)). At a start state with a pending draw the draw of a component
+   is already made, and WC of the component is not asked at its pre-event states: in
+   `PendingExample` both components satisfy WC and (GP), the pair of roots has the pair capability
+   1/2, and at the reachable start state with the human's event pending every pair goal has the
+   capability 0 [evaluated]. The start states of the product also include pairs at which a
+   component is not at a start state. Corrected: WC at `parFreshStart`, the start states with no
+   pending draw and both components at start states (`parA_weak_of_persistent` [stated]). Read as
+   a clause at every start state, WC makes `parA` partial on the main domain also under (GP).
+4. **`syncProd_isMain` needs no hypothesis on the horizons** (against Section 1.3); it needs the
+   round clauses (`SyncRounds`) of both components, since `syncProd` reads their stages, and the
+   owners of simultaneous draws matched (`OwnersMatch`) [stated].
+5. **Under the instant reading of ruling 62 the split of Section 3.5 leaves T unchanged in the
+   example**: the unsplit wait of 2, read at every unit of time with the time already waited in the
+   state, has the inner sum 997/680, that of the split [evaluated]. (M11) is a conflict of the
+   reading at start states, which ruling 62 replaces; the invariance in general is by hand.
+
+### 8.4 Choices to revisit (phase 2)
+
+1. The name of the domain (`IsMain`, "the main domain") is a working name (ruling 56); the file
+   names of Section 1 and the namespace `SafeAgents.MainExample` are as proposed.
+2. Items 2 to 7 of Section 5.3 stand as made there.
+3. The weights of new states: a delay gives its new state the weight 1, as `SyncModel.delay`; an
+   insertion keeps the old weight on the originals. The original of a state in `insertCopy` is
+   `(s, false)` and its copy `(s, true)`; the copy of a state that is not refined is not reached.
+4. `parEventTime` outside a joint event is the later of the winner's event time and the other
+   component's time, so that a component that is behind moves in no time of the product.
+5. `parFreshStart` asks both components to be at start states; a reading at the states reachable
+   from the weight's support would avoid the unreachable pairs, not the pending ones (8.3, item 3).
+6. The readings are on the general objects with one family of discount rules for all situations
+   (`RuleFamily`), fixed with the readings.
+7. The counted humans are the record's relevant humans, the list of `IsMain`, and not empty where
+   an aggregate is read; the last state of a play counts one unit of time.
+8. (R0) is stated at levels C, I, P (at a state and its copy) and L (at the state), with the
+   humans' policies transported (`MainModel.insertHumanPolicy`); its part at level T needs the
+   image of a play in the refined model, which is not defined.
+9. (M11) is stated at level C only, as the inequality it rests on; waits in ℕ are not a domain of
+   the trial.
