@@ -2348,6 +2348,18 @@ observation mass 0 dropped (`lexBayes` of the note, Section 3, UZ5). The other d
 (hypotheses UZ1 and UZ2 only, infinitesimal scalars, ranks, hypothesis testing) stay candidates;
 this fixes the order of work only. L9 stays open until Stage 5 (ruling 79).
 
+### Ruling 94. Dynamic consistency for soft rules: two readings (question Q3 of `notes/updating-axioms.md`)
+
+Ruled on 14 December 2026. Asked which readings of dynamic consistency (UB3 of the note: a plan
+best at the start stays best after every reading, a statement about best choices) the catalogue
+states as candidate axioms, the user chose two: *value consistency* (the value a soft rule reads
+follows one recursion with the rule's belief carried forward, so what it expects at the start is
+the mean of what it computes later; the tilted update has it, the posterior fails it where the
+labels discount at different rates) and *soft-plan consistency* (the soft policy computed at the
+start for the continuation after a reading equals the soft policy computed after it). The
+classical form for an optimising reference rule was not chosen as a candidate axiom of the
+catalogue.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
