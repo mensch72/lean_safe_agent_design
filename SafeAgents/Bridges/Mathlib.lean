@@ -167,10 +167,10 @@ theorem Meas.toPMFOption_bind (d : Meas ℝ α) (k : α → Meas ℝ β) (hd : M
 noncomputable def FinDist.toPMFOption (d : FinDist ℝ α) (h : d.IsSubProb) : PMF (Option α) :=
   d.toFinsupp.toPMFOption h.toFinsupp
 
-/-- **the weighted closed kernel of a real game form, as a `PMF` kernel** with an added
-absorbing state (well-formed game form, a state policy legal at the draws, weights in `[0, 1]`) -/
+/-- **the weighted closed kernel of a real game form, as a `PMF` kernel** with an added absorbing
+state (well-formed game form, a state policy that is a policy at the draws, weights in `[0, 1]`) -/
 noncomputable def EventGameForm.stepAtPMF {S : GameSig} {X D : Type} [WaitWF D]
-    (G : EventGameForm S X ℝ D) (hG : G.WF) {σ : StatePolicy S X ℝ} (hσ : σ.LegalAtDraws G)
+    (G : EventGameForm S X ℝ D) (hG : G.WF) {σ : StatePolicy S X ℝ} (hσ : σ.IsPolicyAtDraws G)
     {w : Move S X → ℝ} (hw : G.UnitWeight w) : Option X → PMF (Option X) :=
   Meas.toPMFKernel (fun x => (G.stepAt w σ x).toFinsupp) (G.stepAt_toFinsupp_isSubProb hG hσ hw)
 

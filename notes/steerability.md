@@ -7,21 +7,37 @@ plan's task 2.2 and task 4.5, Sections 4.4, 4.5, 5.4, 5.5 and 5.7, and the quest
 D11 and D18 are the frame. This note is phase 1 of the task. It contains no Lean. Phase 2 writes
 the trial files after the main session has reviewed this note.
 
+*14 December 2026: paths updated for the batch move of task 2.18, which split
+`SafeAgents/Metrics/Goals.lean` into `SafeAgents/Models/Goals.lean` (goal labels, meaning maps,
+goal specifications, the humans' policy models) and `SafeAgents/Power/Metrics.lean` (first-hit
+probabilities, sequence capabilities, `capability`, with their variants and lemmas); no statement
+and no name changed.*
+
+*14 December 2026: names updated for ruling 61 (task 2.18): `Profile.Legal`, `legalB`,
+`exists_legal`, `StatePolicy.Legal`, `StatePolicy.LegalAtDraws`, `InfoPolicy.LegalOn`,
+`Profile.LegalFor` and the lemmas whose names contained `legal` are now `Profile.IsPolicy`,
+`isPolicyB`, `exists_isPolicy`, `StatePolicy.IsPolicy`, `StatePolicy.IsPolicyAtDraws`,
+`InfoPolicy.IsPolicyOn`, `Profile.IsPolicyFor` and the same names with `isPolicy` (listed in
+`NAMES.md`); no statement changed beyond the names. Where the prose says "legal", it means "a
+policy": on the menu, and a probability where the menu is not empty.*
+
 **Method (ruling 46; plan rule 41).** No axiom is required, kept, dropped, wanted or chosen. The
 note's quantities S_r⁺, S_r, F, F⁰, the greedy variants, R_e and M(s) are candidates (decision 16)
 or derived objects, and their doc comments say which. The note's characterisation of F is a
 statement to be proved in Stage 4 (question C14, the user's decision of 3 December 2026). It is not
 a requirement. Each reading of an axiom is a statement of its own.
 
-Contents: 1. What the step delivers. 2. Part (A). 3. Part (B). 4. Building blocks, locality and
-the test of L12; what the strand reads of `Metrics/Goals.lean`. 5. Scalars. 6. Open points.
+Contents: 1. What the step delivers. 2. Part (A). 3. Part (B). 4. Building blocks, locality and the
+test of L12; what the strand reads of `Models/Goals.lean` and `Power/Metrics.lean`. 5. Scalars. 6.
+Open points.
 7. What is not in this step. 8. Findings for the note of Checkpoint 2.
 
 ---
 
 ## 1. What the step delivers
 
-Two trial files. Neither changes the core, `Metrics/Goals.lean` or any other trial file.
+Two trial files. Neither changes the core, `Models/Goals.lean`, `Power/Metrics.lean` or any other
+trial file.
 
 - `Trial/Steer/Strategic.lean`: part (A), the strategic setting on any finite model.
 - `Trial/Steer/Sequential.lean`: part (B), one robot in a layered sequential model on the core's
@@ -411,14 +427,15 @@ Prop. 3 says nothing about the exact capability.
 | M(s) on the type | `rankFix` with the rank T | `RankLocal` | nothing expected |
 | M(s) on the image (`worstPathStaged`) | a generic `Staged` on `toGame M` with values in `Option C → K`: `none` holds M at round states, and `some c` the pending minimum after the greedy action for c | local if the greedy actions are on the menu and the robot's policy charges menu actions only; the minimum over the charged landing states is read only there; the minimum over an empty list is 1 | the agreement with `worstPath` needs values at most 1 and q > 0. If a stage had to read values beyond the landing states of its move, the test of L12 would fail: a finding |
 
-**What the strand reads of `Metrics/Goals.lean` (task 2.18): nothing.** Prevention goals refer to
-the robot's actions. `seqKernel` and `seqCap` read cells at the landing states of waypoint moves,
-`gac` reads a set of states, and `capability` maps the existing kinds `Meaning.reach` and
-`Meaning.waypoints`. None of them expresses a prevention goal. `GoalSpec`, `GoalPolicy` and
-`AimPolicy` are not used by rule (L6, amendment of ruling 40). The strand reads the following:
+**What the strand reads of `Models/Goals.lean` and `Power/Metrics.lean` (until task 2.18
+`Metrics/Goals.lean`): nothing.** Prevention goals refer to the robot's actions. `seqKernel` and
+`seqCap` read cells at the landing states of waypoint moves, `gac` reads a set of states, and
+`capability` maps the existing kinds `Meaning.reach` and `Meaning.waypoints`. None of them expresses
+a prevention goal. `GoalSpec`, `GoalPolicy` and `AimPolicy` are not used by rule (L6, amendment of
+ruling 40). The strand reads the following:
 
 - from the core: `Move`, `EventGameForm` with `WF`, `wp`, `isTerminal`, `menuAt`; `StatePolicy` with
-  `update`, `OnMenu`, `LegalAtDraws`; `pathLawFrom`; `Staged`, `Staged.Local`, `value_eq`,
+  `update`, `OnMenu`, `IsPolicyAtDraws`; `pathLawFrom`; `Staged`, `Staged.Local`, `value_eq`,
   `value_unique`, `withChoice`, `withChoice_local`, the table evaluator `Staged.table_eq`;
   `linSolve`, `linSolve_eq`, `RankDecreasing`, `rankFix`, `RankLocal`; the operations of `FinDist`;
 - from the trial files: `GoalFamily` (`Trial/Models/Goals.lean`) and `HumanModel.aimed`
@@ -534,8 +551,9 @@ answer or carries a hypothesis under which the options agree.
 - The discounted and stationary recursion (33) and the discussion of Section 12 (register ST-11).
   Also a bounded-rational overseer, values −∞ (no extended reals), attainment variants in part (B),
   examples of Section 11 of the note, and transfer lemmas from ℚ to K.
-- Any change of the core, of `Metrics/Goals.lean`, of `Meaning`, or of the other trial files. The
-  entries of `Trial/README.md`, `NAMES.md` and the audit are made by the main session.
+- Any change of the core, of `Models/Goals.lean` and `Power/Metrics.lean`, of `Meaning`, or of the
+  other trial files. The entries of `Trial/README.md`, `NAMES.md` and the audit are made by the main
+  session.
 
 **Size of phase 2 (estimate).** `Strategic.lean` has about 40 declarations and 450 to 550 lines.
 `Sequential.lean` has about 65 declarations and 900 to 1,100 lines. Locality, defining equations,
@@ -589,7 +607,7 @@ Findings for the note of Checkpoint 2, beyond Section 8:
 2. The test of L12 for this strand passes: the prevention capability and the worst-path product
    are local staged recursions; no core change is needed. The test of L6 passes for goals that
    read actions: an automaton on the generic staged recursion serves, and `seqCap` is not read
-   (task 2.18: the strand reads nothing of `Metrics/Goals.lean`).
+   (task 2.18: the strand reads nothing of `Models/Goals.lean` and `Power/Metrics.lean`).
 3. Choice 4 is kept: the state-reading automaton of the shape test (S3) cannot lose a goal and
    reads only waypoint landings, so the two automata stay apart; a common definition is a point
    for the checkpoint.

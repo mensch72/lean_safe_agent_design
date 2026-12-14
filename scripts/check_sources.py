@@ -6,12 +6,28 @@
    (a file that is not reachable is never built).
 3. No file under SafeAgents/Core/ imports GameTheory, the responsibility library or
    RevealingGoals (import rule of plan Section 7.3).
+4. Imports go downwards only (plan Section 7.3, decision 17; since task 2.18): the core
+   (`Core/`), then `Models/` and `Axiomatics/`, then the strand libraries (`Power/`,
+   `Steerability/`, `CIRL/`, `ActiveInference/`), then `Rules/` and `Bridges/`, then `Examples/`.
+   A file imports modules of its own library and of lower layers only, never of another library
+   of its own layer; the root file SafeAgents.lean imports any. A library folder of SafeAgents/
+   that is not in this list is reported, so that a new library gets its layer here.
 Exit code 1 if a check fails.
 """
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+# The layer of each library folder of SafeAgents/ (check 4): a file may import its own library
+# and libraries of lower layers.
+LAYERS = {
+    'Core': 0,
+    'Models': 1, 'Axiomatics': 1,
+    'Power': 2, 'Steerability': 2, 'CIRL': 2, 'ActiveInference': 2,
+    'Rules': 3, 'Bridges': 3,
+    'Examples': 4,
+}
 
 
 def strip_comments(text):
@@ -63,16 +79,33 @@ def module_of(path):
     return '.'.join(path.relative_to(ROOT).with_suffix('').parts)
 
 
+def library_of(module):
+    """The library folder of a module of SafeAgents (`SafeAgents.Power.Metrics` and the root file
+    `SafeAgents.Power` are in `Power`); None for the root file SafeAgents.lean."""
+    parts = module.split('.')
+    return parts[1] if len(parts) > 1 else None
+
+
 def main():
     files = sorted((ROOT / 'SafeAgents').rglob('*.lean'))
     errors = []
     for f in [ROOT / 'SafeAgents.lean'] + files:
+        own = library_of(module_of(f))
+        if own is not None and own not in LAYERS:
+            errors.append(f'{f.relative_to(ROOT)}: library {own} has no layer in LAYERS')
         for imp in imports(f):
             if imp.startswith(('Trial.', 'wip.')) or imp in ('Trial', 'wip'):
                 errors.append(f'{f.relative_to(ROOT)}: imports {imp}')
             if module_of(f).startswith('SafeAgents.Core.') and \
                     imp.split('.')[0] in ('GameTheory', 'Responsibility', 'RevealingGoals'):
                 errors.append(f'{f.relative_to(ROOT)}: Core file imports {imp}')
+            if own not in LAYERS or imp.split('.')[0] != 'SafeAgents':
+                continue
+            lib = library_of(imp)
+            if lib not in LAYERS:
+                errors.append(f'{f.relative_to(ROOT)}: imports {imp}, of no known library')
+            elif lib != own and LAYERS[lib] >= LAYERS[own]:
+                errors.append(f'{f.relative_to(ROOT)}: imports {imp} ({own} may not import {lib})')
     reached, todo = set(), ['SafeAgents']
     while todo:
         m = todo.pop()

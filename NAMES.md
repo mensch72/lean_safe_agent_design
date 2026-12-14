@@ -10,6 +10,19 @@ Section 1.6) changed the core's names for time and for policies, and it added th
 library that replace `PowerData`; the rows below name the library as it is after that batch.
 "exists (batch)" marks a name that the batch added to the main library.
 
+*14 December 2026: paths updated for the batch move of task 2.18, which split
+`SafeAgents/Metrics/Goals.lean` into `SafeAgents/Models/Goals.lean` (goal labels, meaning maps,
+goal specifications, the humans' policy models) and `SafeAgents/Power/Metrics.lean` (first-hit
+probabilities, sequence capabilities, `capability`, with their variants and lemmas); no statement
+and no name changed.*
+
+*14 December 2026: names updated for ruling 61 (task 2.18): `Profile.Legal`, `legalB`,
+`exists_legal`, `StatePolicy.Legal`, `StatePolicy.LegalAtDraws`, `InfoPolicy.LegalOn`,
+`Profile.LegalFor` and the lemmas whose names contained `legal` are now `Profile.IsPolicy`,
+`isPolicyB`, `exists_isPolicy`, `StatePolicy.IsPolicy`, `StatePolicy.IsPolicyAtDraws`,
+`InfoPolicy.IsPolicyOn`, `Profile.IsPolicyFor` and the same names with `isPolicy` (listed in
+Section 5.4); no statement changed beyond the names.*
+
 Sources are cited by the reference keys of plan Section 11 and by plan sections:
 
 | Short name | Source |
@@ -169,12 +182,12 @@ I_h, P, T, L); EFE is expected free energy; NAMDP and "credal MDP" name the draf
 3. **A literature name keeps its meaning; a modified version gets a new name**, recorded here
    (plan Section 8.1, rule 5).
 4. **Propositions are the reference; a Boolean checker has a suffix `B` and an agreement lemma**
-   `…B_iff` (plan Section 8.1, rule 2): `wfB` with `WF`, `legalB` with `Legal`,
+   `…B_iff` (plan Section 8.1, rule 2): `wfB` with `WF`, `isPolicyB` with `IsPolicy`,
    `isProbB` with `IsProb`, `noAbsentMindednessB` with `NoAbsentMindedness`,
    `rankDecreasingB` with `RankDecreasing`. The responsibility library has the same pattern
    (`GTree.wfB`, `GTree.WF`); there the checker is the definition and the proposition is
    `wfB = true`, while the framework defines the proposition first.
-5. **Laws are predicates on data** (L7): non-negativity, `IsProb`, `IsSubProb`, `WF`, `Legal`,
+5. **Laws are predicates on data** (L7): non-negativity, `IsProb`, `IsSubProb`, `WF`, `IsPolicy`,
    stated with `FinDist.Charges` ("listed with a non-zero weight").
 6. **British spelling** in names and documents. Names of other libraries are quoted unchanged
    (`BehavioralPolicy`, `normalizedDiscountedSum`).
@@ -238,7 +251,8 @@ name.
 ### 5.1 The core, as in the compiled sketch
 
 All names are in namespace `SafeAgents`. "Sketch" means the library `SafeAgents/` (since Stage 1)
-or, for the tree view, `Trial/CoreSketch/Views.lean`; the sketch's module in brackets.
+or, for the tree view, `Trial/CoreSketch/Views.lean`; the sketch's module in brackets, where
+[Models/Goals] and [Power/Metrics] are the two files into which task 2.18 split [Metric].
 
 | Name in the literature (source) | Lean name | Status |
 |---|---|---|
@@ -280,10 +294,10 @@ or, for the tree view, `Trial/CoreSketch/Views.lean`; the sketch's module in bra
 | policy profile | `Profile S K` (a function of labels to `FinDist K A`) | exists (sketch) |
 | policy of one mover | no type of its own; the part of a `Profile` at that mover's labels | planned (open) |
 | pure profile; replace one mover's or a group's policy | `Profile.pure`, `IsPure`; `Profile.update`, `updateGroup` | exists (sketch) |
-| legal profile; menu condition | `Profile.Legal`, `legalB`; `OnMenu`; `exists_legal` | exists (sketch); to be renamed `IsPolicy`, `isPolicyB`, `exists_isPolicy` in the core batch at Checkpoint 2 (ruling 61), with every `Legal…` name of the policy types |
-| state policy; its legality, at every pair or at the draws of a form | `StatePolicy S X K`; `EventGameForm.lift` (of a profile); `StatePolicy.OnMenu`, `Legal`, `LegalAtDraws`; `update`, `updateGroup`, `mapK`, `ReadsInfo` | exists (batch) |
-| believed joint policy of a group (ruling 12); uncorrelated | `InfoPolicy S K`; `EventGameForm.infoTuple`, `liftInfo`; `InfoPolicy.LegalOn`, `Uncorrelated`, `UncorrelatedAtDraws`; `StatePolicy.readsInfo_iff` | exists (batch) |
-| believed players; closing a model with the own policy and believed behaviour | `believed`; `EventGameForm.closeWith`, `closeWith_legal` | exists (batch) |
+| a profile that is a policy (on the menu, a probability where the menu is not empty); menu condition | `Profile.IsPolicy`, `isPolicyB`; `OnMenu`; `exists_isPolicy` | exists (sketch); until task 2.18 `Profile.Legal`, `legalB`, `exists_legal` (ruling 61; Section 5.4) |
+| state policy; being a policy, at every pair or at the draws of a form | `StatePolicy S X K`; `EventGameForm.lift` (of a profile); `StatePolicy.OnMenu`, `IsPolicy`, `IsPolicyAtDraws`; `update`, `updateGroup`, `mapK`, `ReadsInfo` | exists (batch) |
+| believed joint policy of a group (ruling 12); uncorrelated | `InfoPolicy S K`; `EventGameForm.infoTuple`, `liftInfo`; `InfoPolicy.IsPolicyOn`, `Uncorrelated`, `UncorrelatedAtDraws`; `StatePolicy.readsInfo_iff` | exists (batch) |
+| believed players; closing a model with the own policy and believed behaviour | `believed`; `EventGameForm.closeWith`, `closeWith_isPolicy` | exists (batch) |
 | decision rule with memory | `GameSig.withMemory` (the policy side only) | exists (sketch) / planned |
 | closed kernels and the path law, under a state policy and a weight per move | `moveLaw`, `moveLawAt`, `step`, `stepAt`, `pathLaw`, `pathLawFrom` | exists (sketch; state policies and weights since the batch) |
 | reach probability of a prefix | `prefixMass`, `pathWeight`, `PrefixWeightAgrees` (stated) | exists (sketch) |
@@ -292,16 +306,16 @@ or, for the tree view, `Trial/CoreSketch/Views.lean`; the sketch's module in bra
 | minimum or maximum over a mover's actions | `Staged.withChoice`; `gacMinOver`, `gacMaxOver` | exists (sketch) |
 | set-valued recursion (extension point B) | `EventGameForm.hullStaged`, `FinDist.setSum` [Views] | exists (sketch) |
 | continuation value at a terminal state; boundary values of a sequence goal | arguments of the metrics: `cont : X → K`, and for a sequence goal `cont : X → ℕ → K` (by state and number of cells passed); no structure | exists as arguments; the other numbers at blind spots are in the trial (`StepInput`, `StepInputs`, `PeopleInputs`, `Trial/Models/Inputs.lean`) |
-| meaning of a goal label | `Meaning` (`reach`, `waypoints`) [Metric] | exists (sketch) |
-| goal family (all kinds of goals; ruling 8); goal set with volumes (ruling 3) | `GoalFamily Γ A M` (`carrier`, `meaning`, `aims`); `GoalSet Γ A X K` (adds `volume`); `GoalSet.WF`, `GoalSet.listed`, `GoalSet.Unweighted`, `GoalSet.trajectory`, `GoalSet.IsMerge`, `GoalSet.CapBelowVolume`; `GoalFamily.HasIntegral` (`Trial/Models/Goals.lean`) | exists (trial, batch step 5); replaces `GoalSpec Γ X K` (`meaning`, `weight`), which is still declared [Metric] and no longer used |
-| believed behaviour given a goal of h, for each aim; believed behaviour without a goal | the fields `cond` and `joint` of `HumanModel`; `HumanModel.aimed`, `HumanModel.plain`; a leg of a sequence goal: `Leg` [Fin] | exists (trial, batch step 6); replaces `GoalPolicy` and `AimPolicy`, which are still declared [Metric] and no longer used |
-| goal-attainment capability of a reach goal; first hit | `EventGameForm.gac`, `hit`, `gacBelow`; `gac_eq_paper` [Metric] | exists (sketch) |
+| meaning of a goal label | `Meaning` (`reach`, `waypoints`) [Models/Goals] | exists (sketch) |
+| goal family (all kinds of goals; ruling 8); goal set with volumes (ruling 3) | `GoalFamily Γ A M` (`carrier`, `meaning`, `aims`); `GoalSet Γ A X K` (adds `volume`); `GoalSet.WF`, `GoalSet.listed`, `GoalSet.Unweighted`, `GoalSet.trajectory`, `GoalSet.IsMerge`, `GoalSet.CapBelowVolume`; `GoalFamily.HasIntegral` (`Trial/Models/Goals.lean`) | exists (trial, batch step 5); replaces `GoalSpec Γ X K` (`meaning`, `weight`), which is still declared [Models/Goals] and no longer used |
+| believed behaviour given a goal of h, for each aim; believed behaviour without a goal | the fields `cond` and `joint` of `HumanModel`; `HumanModel.aimed`, `HumanModel.plain`; a leg of a sequence goal: `Leg` [Power/Metrics] | exists (trial, batch step 6); replaces `GoalPolicy` and `AimPolicy`, which are still declared [Models/Goals] and no longer used |
+| goal-attainment capability of a reach goal; first hit | `EventGameForm.gac`, `hit`, `gacBelow`; `gac_eq_paper` [Power/Metrics] | exists (sketch) |
 | capability of a trajectory goal | `EventGameForm.seqCap`, `seqKernel` (they take legs since the batch); `capability` (by meaning, with an `AimPolicy`; no longer used); from the record: `HumanModel.capability`, `HumanModel.cap` (`Trial/Models/Humans.lean`) | exists (sketch; trial) |
 | actual goal g_h(x) | none | planned |
 | the world model: an event game form with the importance measure Ψ (ruling 12) | `WorldModel S X K` (extends `EventGameForm`; `importance`); `WorldModel.WF`; `MergedAlong` (`Trial/Models/World.lean`) | exists (trial, batch step 5) |
 | the modeller's record of the other players (rulings 4, 9, 12, 17): own movers, relevant humans, goals, believed behaviour | `HumanModel S F A X K` (a working name) with the fields `own`, `relevant`, `goals`, `cond`, `joint`; `HumanModel.believed`; its laws `HumanModel.WF G fam`; named properties `Uncorrelated`, `UncorrelatedAtDraws`, `Unweighted`, `OthersIgnoreAim`, `OthersAsJoint`, `PaperSetting` (`Trial/Models/Humans.lean`) | exists (trial, batch step 6); replaces `PowerData` with `humans`, `ai`, `goals`, `spec`, `avg`, `stateWeight`, `pol`, which is gone |
 | the metric's discount: a rate with its factor function; the rule for each person and state (ruling 27) | `Discount` (`rate`, `factor`), `Discount.weight`, `Discount.Fits`, `Discount.ofRate`; `DiscountRule` (`rate`, `factor`), `DiscountRule.weight`, `Fits`, `DiscountRule.paper` (`Trial/Power/Objects.lean`); `expFactor`, `WaitLaw.mean`, `WaitLaw.length`, `WaitLaw.SameDiscount`, `hazard_piece` (`Trial/Models/Discount.lean`) | exists (trial, batch steps 4 and 8) |
-| legality of one mover's part of a profile | `Profile.LegalFor`; `Profile.Legal.legalFor`, `Profile.Legal.update` (`Trial/Power/Data.lean`) | exists (trial, task 2.1 (a), added in (b)) |
+| one mover's part of a profile is a policy | `Profile.IsPolicyFor`; `Profile.IsPolicy.isPolicyFor`, `Profile.IsPolicy.update` (`Trial/Power/Data.lean`) | exists (trial, task 2.1 (a), added in (b)) |
 | event (a maximal run of moves that ends with a waypoint move): its kernel, the kernel of the waypoint chain | `EventGameForm.nextWaypointAt`; `nextWaypointAt_eq` (`Trial/Power/Waypoints.lean`) | exists (trial, task 2.1 (b)) |
 | the EMPO paper's stochastic game form Γ; 𝒮^⊤, 𝒜_r(s), 𝒜_h(s), T(s′ \| s, a); s′ ∼ T(s, π) | `SyncForm` with the fields `terminal`, `robotMenu`, `humanMenu`, `trans`, `rank` (no time and no discount factor); a joint action of the humans, `SyncForm.JointAction`; its laws `SyncForm.WF`; `SyncForm.stepLaw` (`Trial/Power/Sync.lean`) | exists (trial, task 2.1 (b), amended in (c)) |
 | the paper's model: Γ with the goal sets 𝒢_h, the believed joint behaviours π_H(g_h) and π⁰_H and the importance measure; coverage (G1) | `SyncModel` with the fields `goals`, `target`, `cond`, `joint`, `weight`; `SyncModel.WF` with the clause `coverage`; `SyncModel.OthersIgnoreGoal`, `OthersAsJoint` (`Trial/Power/Sync.lean`) | exists (trial, task 2.1 (b); batch step 7) |
@@ -313,7 +327,7 @@ or, for the tree view, `Trial/CoreSketch/Views.lean`; the sketch's module in bra
 | the independent product Γ¹ × Γ² of game forms, policies and goals ((I7), (P8), (T8), (L5)): synchronous, conjunction "both at the same time"; a partial operation, considered for components with the same time horizon (the user's ruling, 3 December 2026) | on `SyncModel`s: `SyncModel.prod`, `SyncModel.prodPolicy`; `prod_wf`, `prod_stepLaw`. On event game forms: `GameSig.prod`, `Profile.prod`, `EventGameForm.syncProd`, `syncProdStage`; on the record `Meaning.prod`, `GoalSet.prod`, `InfoPolicy.prod`, `HumanModel.prod`, `WorldModel.syncProd`; for the matching of the movers (ruling 39) `GameSig.IsMatching` and `EventGameForm.OwnersMatch`, with `IsSync.ownersMatch` and `SyncForm.toGame_ownersMatch`; `IsSync.prod` (proved: the product along a matching does not lead out of the predicate), `IsSync.prod_hidden`, `IsSync.prod_nextWaypointAt` (without proof). The law of a pair of independent draws: `FinDist.prod` (`Trial/Power/Operations.lean`) | exists (trial, task 2.1 (d)); the other readings of the product are named in Section 6.4 of `notes/power-axiomatics.md` and not defined; the product on event game forms and on the record is formed along a matching of the movers (ruling 39, 10 December 2026) |
 | the time horizon of a model: the number of steps that remain (all plays from a state have the same length); "one-shot" is horizon 1 | `SyncForm.HasHorizon F T` with `SyncModel.prod_hasHorizon`, `prod_horizon_eq`, `prod_terminal_eq`; on event game forms with a stage map, `EventGameForm.HasHorizon G stage T` with `IsSync.prod_hasHorizon`, `IsSync.prod_horizon_eq`; helpers `SyncModel.prod_jointAction`, `EventGameForm.syncProd_isMove`, `EventGameForm.syncProd_isTerminal`, `FinDist.Charges.of_prod` (`Trial/Power/Operations.lean`) | exists (trial, task 2.1 (d)); all proved |
 | Assumption A of the trajectory-power note (precision): "landing probability at most the weight" | `EventGameForm.LandingBound`; `landingBound_one` (`Trial/Power/Data.lean`) | exists (trial, task 2.1 (a)) |
-| the joint policy of a profile; the uniform distribution on a list | `InfoPolicy.ofProfile`, `ofProfile_legalOn`, `ofProfile_uncorrelated`; `FinDist.uniformOn` (`Trial/Power/Data.lean`) | exists (trial, task 2.1 (a); batch step 8); `GoalPolicy.aimVia` is gone |
+| the joint policy of a profile; the uniform distribution on a list | `InfoPolicy.ofProfile`, `ofProfile_isPolicyOn`, `ofProfile_uncorrelated`; `FinDist.uniformOn` (`Trial/Power/Data.lean`) | exists (trial, task 2.1 (a); batch step 8); `GoalPolicy.aimVia` is gone |
 | tree view (extensive-form view) | `EventGameForm.treeView`, `unfold`, `occLabels`; statements `TreeViewWF`, `TreeViewLeaves` | exists (sketch) |
 | target of the tree view (copy of the library's types) | `TreeTarget.Ix`, `Sig`, `GTree`, `GTree.wfB` | exists (sketch), a temporary copy |
 | data for the GameTheory bridge | `EventGameForm.GTState`, `gtActive`, `gtAvailable`, `gtTerminal`, `gtStepDraw`, `gtStepLand`, `gtActionLaw`, `gtStepLaw`, `gtObserve`, `gtMenu`, `gtRank`; the compilation `toExecution`, `toSignals`, `toInformation`, `toFOSG`, `toBehavioral` (`Trial/GameTheoryBridge.lean`) | exists (trial, task 2.14), compiled against GameTheory |
@@ -373,6 +387,30 @@ Added in Stage 1 (all exist):
 | deterministic holding times: the weight at the rate jω is the j-th power of that at ω | candidate `DeterministicHolding`, a named property of a model like `InstantSubmoves` (`DECISIONS.md`, L4); since the batch a property of the laws `hold` | planned |
 | a form together with criteria | `EventGame` (reserved; the form was called so until 3 December 2026) | reserved |
 
+### 5.4 Renames
+
+Ruling 61 (`DECISIONS.md`), applied in task 2.18 (14 December 2026): "legal" became "is a policy".
+No statement changed beyond the names. The names of GameTheory (`IsLegalJoint`, `LegalOption`,
+`ExecutionProtocol.Legal`) are not ours and keep theirs.
+
+| Old name | New name | File |
+|---|---|---|
+| `Profile.Legal`, `Profile.legalB`, `Profile.legalB_iff` | `Profile.IsPolicy`, `Profile.isPolicyB`, `Profile.isPolicyB_iff` | `SafeAgents/Core/Fin.lean` |
+| `Profile.first_legal`, `Profile.exists_legal`, `Profile.legal_mapK_iff` | `Profile.first_isPolicy`, `Profile.exists_isPolicy`, `Profile.isPolicy_mapK_iff` | `SafeAgents/Core/Fin.lean` |
+| `StatePolicy.Legal`, `StatePolicy.Legal.atDraws`, `StatePolicy.LegalAtDraws`, `StatePolicy.legal_mapK_iff` | `StatePolicy.IsPolicy`, `StatePolicy.IsPolicy.atDraws`, `StatePolicy.IsPolicyAtDraws`, `StatePolicy.isPolicy_mapK_iff` | `SafeAgents/Core/Fin.lean` |
+| `InfoPolicy.LegalOn`; `EventGameForm.closeWith_legal` | `InfoPolicy.IsPolicyOn`; `EventGameForm.closeWith_isPolicy` | `SafeAgents/Core/Fin.lean` |
+| `Toy.prof_legal`, `Toy.humanL_legal`, the private `Toy.lift_legal` | `Toy.prof_isPolicy`, `Toy.humanL_isPolicy`, `Toy.lift_isPolicy` | `SafeAgents/Examples/Toy.lean` |
+| `Profile.LegalFor`, `Profile.Legal.legalFor`, `Profile.Legal.update`, `InfoPolicy.ofProfile_legalOn` | `Profile.IsPolicyFor`, `Profile.IsPolicy.isPolicyFor`, `Profile.IsPolicy.update`, `InfoPolicy.ofProfile_isPolicyOn` | `Trial/Power/Data.lean` |
+| the fields `HumanModel.WF.joint_legal`, `cond_legal`; `HumanModel.aimed_legal`, `plain_legal` | `joint_isPolicy`, `cond_isPolicy`; `HumanModel.aimed_isPolicy`, `plain_isPolicy` | `Trial/Models/Humans.lean` |
+| `SyncForm.toProfile_legal`, `SyncForm.toInfoPolicy_legalOn` | `SyncForm.toProfile_isPolicy`, `SyncForm.toInfoPolicy_isPolicyOn` | `Trial/Power/Sync.lean` |
+| `IsSync.prod_legalOn` | `IsSync.prod_isPolicyOn` | `Trial/Power/Operations.lean` |
+| `SyncReference.Legal` | `SyncReference.IsPolicy` | `Trial/Power/Bases.lean` |
+| `InfoPolicy.legalOnB`, `InfoPolicy.legalOn_of_legalOnB`; `CoinExample.profTell_legal` | `InfoPolicy.isPolicyOnB`, `InfoPolicy.isPolicyOn_of_isPolicyOnB`; `CoinExample.profTell_isPolicy` | `Trial/Levels/Entity.lean` |
+| `Mind.mindPolicy_legalAtDraws`, `Mind.Forgetful.even_legal`, `left_legal` | `Mind.mindPolicy_isPolicyAtDraws`, `Mind.Forgetful.even_isPolicy`, `left_isPolicy` | `Trial/Mind/Belief.lean` |
+| `Mind.Reality.policy_legal`, `policy_legal'`, `profI_legal` | `Mind.Reality.policy_isPolicy`, `policy_isPolicy'`, `profI_isPolicy` | `Trial/Mind/Embedded.lean` |
+| `Design.ExA.polA_legal`, `polB_legal`; `Design.ExS.prof_legal`, `profMatch_legal` | `Design.ExA.polA_isPolicy`, `polB_isPolicy`; `Design.ExS.prof_isPolicy`, `profMatch_isPolicy` | `Trial/Examples/Design.lean` |
+| `Toy.profR_legal` | `Toy.profR_isPolicy` | `Trial/GameTheoryBridge.lean` |
+
 ## 6. Points still open
 
 1. **Letters under normalisation.** If the scales of I_h, P, L (and T, Q_r) are changed, rule 5 of
@@ -389,7 +427,8 @@ Added in Stage 1 (all exist):
 5. **`Profile`.** `SafeAgents.Profile` is a policy profile; `Responsibility.Profile` is a pure
    profile and GameTheory has a third `Profile`. Qualified names are required; a rename is open.
 6. **Module names.** The sketch's module `Meas` holds the finite reference layer and `Metric` the
-   first metrics; plan Section 7.3 maps them to `Core/Dist` and `Metrics/`;
+   first metrics; plan Section 7.3 maps them to `Core/Dist` and `Metrics/` (split by task 2.18
+   into `Models/Goals` and `Power/Metrics`);
    the measurable layer is `Core/Measurable`, so the type name `Meas` stays free for L1.
 7. **Letter of the mover type.** `GameSig.M` clashes with the memory set ℳ of the aspiration
    paper and the component M of the nested-model drafts. Fixed in the sketch; revisit in Stage 1.

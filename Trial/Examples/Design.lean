@@ -1,4 +1,4 @@
-import SafeAgents.Metrics.Goals
+import SafeAgents.Power.Metrics
 import Trial.Models.Discount
 import Trial.Power.Shape
 
@@ -16,7 +16,7 @@ statements are proved, by kernel evaluation through the table evaluators (`linTa
   the power `ζ`), `count` (`V = 1 + K V` by `linSolve`; `count_eq_table`), `returnLaw` (the joint
   law of return time and return state) with `returnLaw_eq_pure`, and `elimConst_eq_table`.
 * **(a) Options do not determine counts** (`ExA`).  Both models return to `ye` after time 2 under
-  every legal policy (`returnA`, `returnB`; `attainable_eq`), but the counts are `21/16` and
+  every policy (`returnA`, `returnB`; `attainable_eq`), but the counts are `21/16` and
   `173/128`, the constants after elimination `5/4` and `41/32`, the kernels `1/16` and `9/128`.
 * **(b) Sub-moves as waypoints** (`ExB`): the count is `5/4`, and `7/4` if every move is a waypoint.
 * **(c) and (P1)** (`ExC`): the chain of `n` steps of duration `1/n` of a human who cannot act has
@@ -113,10 +113,10 @@ def allReturnB (G : EventGameForm S X ℚ) (x : X) (c : ℚ × X) : Bool :=
       decide (((h.map fun m => (G.hold m).mean).sum, endState x h) = c)
 
 /-- **every option has the same return law**: if every complete history from `x` has the total
-duration and end state `c`, then under every state policy legal at the draws the return law is the
-point mass at `c` -/
+duration and end state `c`, then under every state policy that is a policy at the draws the return
+law is the point mass at `c` -/
 theorem returnLaw_eq_pure (G : EventGameForm S X ℚ) (hG : G.WF) (σ : StatePolicy S X ℚ)
-    (hσ : σ.LegalAtDraws G) (x : X) (c : ℚ × X) (hall : allReturnB G x c = true) :
+    (hσ : σ.IsPolicyAtDraws G) (x : X) (c : ℚ × X) (hall : allReturnB G x c = true) :
     (returnLaw G σ x).toFinsupp = Meas.pure c := by
   rw [returnLaw, FinDist.toFinsupp_map]
   have hP := G.pathLawFrom_isProb hG σ hσ x
@@ -262,23 +262,23 @@ theorem gameA_wf : gameA.WF := gameA.wfB_iff.1 (by decide +kernel)
 theorem gameB_wf : gameB.WF := gameB.wfB_iff.1 (by decide +kernel)
 
 /-- **model A: every option returns to `ye` at time 2** -/
-theorem returnA (σ : StatePolicy sigA St ℚ) (hσ : σ.LegalAtDraws gameA) :
+theorem returnA (σ : StatePolicy sigA St ℚ) (hσ : σ.IsPolicyAtDraws gameA) :
     (returnLaw gameA σ .ys).toFinsupp = Meas.pure (2, .ye) :=
   returnLaw_eq_pure gameA gameA_wf σ hσ .ys _ (by decide +kernel)
 
 /-- **model B: every option returns to `ye` at time 2** -/
-theorem returnB (σ : StatePolicy sigB St ℚ) (hσ : σ.LegalAtDraws gameB) :
+theorem returnB (σ : StatePolicy sigB St ℚ) (hσ : σ.IsPolicyAtDraws gameB) :
     (returnLaw gameB σ .ys).toFinsupp = Meas.pure (2, .ye) :=
   returnLaw_eq_pure gameB gameB_wf σ hσ .ys _ (by decide +kernel)
 
-theorem polA_legal : polA.LegalAtDraws gameA := by
+theorem polA_isPolicy : polA.IsPolicyAtDraws gameA := by
   refine ⟨fun ev x a ha => ?_, fun x p hp hne => ?_⟩
   · simp only [polA] at ha
     rw [FinDist.Charges.of_pure ha]
     simp [EventGameForm.menuAt]
   · exact FinDist.isProb_pure _
 
-theorem polB_legal : polB.LegalAtDraws gameB := by
+theorem polB_isPolicy : polB.IsPolicyAtDraws gameB := by
   refine ⟨fun ev x a ha => ?_, fun x p hp hne => ?_⟩
   · cases x <;> simp only [polB] at ha <;> rw [FinDist.Charges.of_pure ha] <;>
       simp [EventGameForm.menuAt, EventGameForm.infoAt, gameB]
@@ -287,15 +287,16 @@ theorem polB_legal : polB.LegalAtDraws gameB := by
 /-- **the two macro processes have the same attainable joint laws of return time and return
 state** from `ys`: the point mass at `(2, ye)` -/
 theorem attainable_eq :
-    {d | ∃ σ : StatePolicy sigA St ℚ, σ.LegalAtDraws gameA ∧ d = (returnLaw gameA σ .ys).toFinsupp}
-      = {d | ∃ σ : StatePolicy sigB St ℚ, σ.LegalAtDraws gameB ∧
+    {d | ∃ σ : StatePolicy sigA St ℚ, σ.IsPolicyAtDraws gameA ∧
+        d = (returnLaw gameA σ .ys).toFinsupp}
+      = {d | ∃ σ : StatePolicy sigB St ℚ, σ.IsPolicyAtDraws gameB ∧
           d = (returnLaw gameB σ .ys).toFinsupp} := by
   ext d
   constructor
   · rintro ⟨σ, hσ, rfl⟩
-    exact ⟨polB, polB_legal, by rw [returnA σ hσ, returnB polB polB_legal]⟩
+    exact ⟨polB, polB_isPolicy, by rw [returnA σ hσ, returnB polB polB_isPolicy]⟩
   · rintro ⟨σ, hσ, rfl⟩
-    exact ⟨polA, polA_legal, by rw [returnB σ hσ, returnA polA polA_legal]⟩
+    exact ⟨polA, polA_isPolicy, by rw [returnB σ hσ, returnA polA polA_isPolicy]⟩
 
 theorem closedA : linClosedB rank (countKernel gameA wA polA .h 2) states = true := by
   decide +kernel
@@ -987,10 +988,11 @@ theorem gameRH_wf : gameRH.WF := gameRH.wfB_iff.1 (by decide +kernel)
 theorem gameHR_wf : gameHR.WF := gameHR.wfB_iff.1 (by decide +kernel)
 theorem gameObs_wf : gameObs.WF := gameObs.wfB_iff.1 (by decide +kernel)
 
-theorem prof_legal (a : Ac) (ha : a = .U ∨ a = .D) : (prof a).Legal := by
-  rcases ha with rfl | rfl <;> exact (Profile.legalB_iff (prof _)).1 (by decide +kernel)
+theorem prof_isPolicy (a : Ac) (ha : a = .U ∨ a = .D) : (prof a).IsPolicy := by
+  rcases ha with rfl | rfl <;> exact (Profile.isPolicyB_iff (prof _)).1 (by decide +kernel)
 
-theorem profMatch_legal : profMatch.Legal := (Profile.legalB_iff profMatch).1 (by decide +kernel)
+theorem profMatch_isPolicy : profMatch.IsPolicy :=
+  (Profile.isPolicyB_iff profMatch).1 (by decide +kernel)
 
 /-- **the two orders give the same law of the end state**, for each pure action of the human -/
 theorem endLaw_U : (endLaw gameRH (prof .U)).toFinsupp = (endLaw gameHR (prof .U)).toFinsupp :=
@@ -1006,33 +1008,33 @@ theorem closed_Obs : gameObs.closedB states = true := by decide +kernel
 /-- **the capability of "match" is 1/2 in both orders**, under each pure action of the human -/
 theorem gac_RH_U : gameRH.gac (w gameRH) (gameRH.lift (prof .U)) goal (fun _ => 0) .s0 = 1 / 2 := by
   rw [gameRH.gac_eq_table (w gameRH) (gameRH.lift (prof .U))
-    (fun e _ => (prof_legal .U (.inl rfl)).onMenu e _) goal _ states closed_RH .s0
+    (fun e _ => (prof_isPolicy .U (.inl rfl)).onMenu e _) goal _ states closed_RH .s0
     (by decide)]
   decide +kernel
 
 theorem gac_RH_D : gameRH.gac (w gameRH) (gameRH.lift (prof .D)) goal (fun _ => 0) .s0 = 1 / 2 := by
   rw [gameRH.gac_eq_table (w gameRH) (gameRH.lift (prof .D))
-    (fun e _ => (prof_legal .D (.inr rfl)).onMenu e _) goal _ states closed_RH .s0
+    (fun e _ => (prof_isPolicy .D (.inr rfl)).onMenu e _) goal _ states closed_RH .s0
     (by decide)]
   decide +kernel
 
 theorem gac_HR_U : gameHR.gac (w gameHR) (gameHR.lift (prof .U)) goal (fun _ => 0) .s0 = 1 / 2 := by
   rw [gameHR.gac_eq_table (w gameHR) (gameHR.lift (prof .U))
-    (fun e _ => (prof_legal .U (.inl rfl)).onMenu e _) goal _ states closed_HR .s0
+    (fun e _ => (prof_isPolicy .U (.inl rfl)).onMenu e _) goal _ states closed_HR .s0
     (by decide)]
   decide +kernel
 
 theorem gac_HR_D : gameHR.gac (w gameHR) (gameHR.lift (prof .D)) goal (fun _ => 0) .s0 = 1 / 2 := by
   rw [gameHR.gac_eq_table (w gameHR) (gameHR.lift (prof .D))
-    (fun e _ => (prof_legal .D (.inr rfl)).onMenu e _) goal _ states closed_HR .s0
+    (fun e _ => (prof_isPolicy .D (.inr rfl)).onMenu e _) goal _ states closed_HR .s0
     (by decide)]
   decide +kernel
 
 /-- under hidden information the matching profile reads only `pl` and gains nothing: 1/2 -/
 theorem gac_RH_match :
     gameRH.gac (w gameRH) (gameRH.lift profMatch) goal (fun _ => 0) .s0 = 1 / 2 := by
-  rw [gameRH.gac_eq_table (w gameRH) (gameRH.lift profMatch) (fun e _ => profMatch_legal.onMenu e _)
-    goal _ states closed_RH .s0 (by decide)]
+  rw [gameRH.gac_eq_table (w gameRH) (gameRH.lift profMatch)
+    (fun e _ => profMatch_isPolicy.onMenu e _) goal _ states closed_RH .s0 (by decide)]
   decide +kernel
 
 /-- **without the hidden information the fixed order changes the value**: the human who sees the
@@ -1040,7 +1042,7 @@ robot's sub-move matches it with certainty -/
 theorem gac_Obs_match :
     gameObs.gac (w gameObs) (gameObs.lift profMatch) goal (fun _ => 0) .s0 = 1 := by
   rw [gameObs.gac_eq_table (w gameObs) (gameObs.lift profMatch)
-    (fun e _ => profMatch_legal.onMenu e _) goal _ states closed_Obs .s0 (by decide)]
+    (fun e _ => profMatch_isPolicy.onMenu e _) goal _ states closed_Obs .s0 (by decide)]
   decide +kernel
 
 end ExS
@@ -1208,10 +1210,10 @@ theorem tree_closed : tree.closedB states = true := by decide +kernel
 theorem prof_onMenu (hum : FinDist ℚ Ac) (hh : hum = humAvg ∨ ∃ g, hum = humGoal g) (ra rb : Ac)
     (hra : ra = .toA ∨ ra = .toB) (hrb : rb = .toA ∨ rb = .toB) :
     (tree.lift (prof hum ra rb)).OnMenu tree := by
-  have hl : (prof hum ra rb).Legal := by
+  have hl : (prof hum ra rb).IsPolicy := by
     rcases hra with rfl | rfl <;> rcases hrb with rfl | rfl <;>
       rcases hh with rfl | ⟨g, rfl⟩ <;> (try cases g) <;>
-      exact (Profile.legalB_iff (prof _ _ _)).1 (by decide +kernel)
+      exact (Profile.isPolicyB_iff (prof _ _ _)).1 (by decide +kernel)
   exact fun e _ => hl.onMenu e _
 
 theorem spec_local (ai : Mv → Bool) (ra rb : Ac) (hra : ra = .toA ∨ ra = .toB)

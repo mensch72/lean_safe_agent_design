@@ -4,6 +4,14 @@ Merged list of the questions raised by the sixteen Stage 0 reports, by the secon
 verifications, and by the draft notes on the two libraries. Duplicates are merged; the ids of all
 sources are kept. Where a verification corrected a report, the corrected form is used.
 
+*14 December 2026: names updated for ruling 61 (task 2.18): `Profile.Legal`, `legalB`,
+`exists_legal`, `StatePolicy.Legal`, `StatePolicy.LegalAtDraws`, `InfoPolicy.LegalOn`,
+`Profile.LegalFor` and the lemmas whose names contained `legal` are now `Profile.IsPolicy`,
+`isPolicyB`, `exists_isPolicy`, `StatePolicy.IsPolicy`, `StatePolicy.IsPolicyAtDraws`,
+`InfoPolicy.IsPolicyOn`, `Profile.IsPolicyFor` and the same names with `isPolicy` (listed in
+`NAMES.md`); no statement changed beyond the names. Where the prose says "legal", it means "a
+policy": on the menu, and a probability where the menu is not empty.*
+
 ## 0. How to read this list
 
 **Classes.** Each question is in exactly one class.
@@ -1222,10 +1230,10 @@ register or in `NAMES.md` and can be revised there.
   read the event type and the information state (`Profile`). Added: the believed behaviour of the
   other players is a joint policy that reads the event type and the tuple of the information states
   of the believed players (`InfoPolicy`), and the machinery runs on policies that read the state
-  (`StatePolicy`), to which both lift. Legality is asked at the draws of the form (`LegalAtDraws`; a
-  working default, `model-design.md`, Section 11.1, item 3). A model is closed with the own policy
-  and the believed behaviour and, where a metric's rule takes one, with a resolution of ambiguity
-  (plan Sections 4.3 and 5.2, L11).
+  (`StatePolicy`), to which both lift. Legality is asked at the draws of the form
+  (`IsPolicyAtDraws`; a working default, `model-design.md`, Section 11.1, item 3). A model is closed
+  with the own policy and the believed behaviour and, where a metric's rule takes one, with a
+  resolution of ambiguity (plan Sections 4.3 and 5.2, L11).
 
 **D4. File format: ordinary files or Lean's module system.**
 - *Question.* Are all framework files ordinary files for now, or is the core written as module

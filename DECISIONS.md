@@ -1680,6 +1680,8 @@ rename it, the user chose `IsPolicy`. The names `Profile.Legal`, `legalB`, `exis
 one core batch at Checkpoint 2 (with `NAMES.md`); "legal" is not used for it in new text.
 
 Applied (13 December 2026): `NAMES.md` (noted).
+Applied (14 December 2026): task 2.18, in the core, the trial files and the documents; every
+rename is listed in `NAMES.md`, Section 5.4.
 
 ### Ruling 62. Time refinement in the instant reading (question QM2); no round clauses (QM1)
 

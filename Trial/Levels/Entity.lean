@@ -74,22 +74,22 @@ def RealisesAction (Gf : EventGameForm Sf X K) (p : X → Xc) (grp : Sf.M → Bo
   ∀ y ∈ ys, ((Gf.eventLaw σf (Gf.rank y + 1) y).map fun ms => act (membersActs grp ms)).toFinsupp
     = (σc ec (p y)).toFinsupp
 
-/-- **reading (u)**: a profile of the members, legal for each member, realises the entity's
+/-- **reading (u)**: a profile of the members, a policy for each member, realises the entity's
 state policy in reading (o), the other movers following `σ₀`: every member reads its own
 information state -/
 def RealisableProfile [PartialOrder K] (Gf : EventGameForm Sf X K) (Gc : EventGameForm Sc Xc K)
     (p : X → Xc) (keep : X → Bool) (grp : Sf.M → Bool) (σ₀ : StatePolicy Sf X K)
     (σc : StatePolicy Sc Xc K) (ys : List X) : Prop :=
-  ∃ π : Profile Sf K, (∀ i, grp i = true → π.LegalFor i) ∧
+  ∃ π : Profile Sf K, (∀ i, grp i = true → π.IsPolicyFor i) ∧
     RealisesOutcome Gf Gc p keep (σ₀.updateGroup grp (Gf.lift π)) σc ys
 
-/-- **reading (j)**: a joint policy of the members, legal on the group, realises the entity's
+/-- **reading (j)**: a joint policy of the members, a policy on the group, realises the entity's
 state policy in reading (o): it reads the tuple of the members' information states (correlated
 believed behaviour, ruling 12) -/
 def RealisableJoint [PartialOrder K] (Gf : EventGameForm Sf X K) (Gc : EventGameForm Sc Xc K)
     (p : X → Xc) (keep : X → Bool) (grp : Sf.M → Bool) (σ₀ : StatePolicy Sf X K)
     (σc : StatePolicy Sc Xc K) (ys : List X) : Prop :=
-  ∃ τ : InfoPolicy Sf K, τ.LegalOn Gf grp ∧
+  ∃ τ : InfoPolicy Sf K, τ.IsPolicyOn Gf grp ∧
     RealisesOutcome Gf Gc p keep (σ₀.updateGroup grp (Gf.liftInfo grp τ)) σc ys
 
 /-- every listed coarse behaviour is realised by a listed fine one -/
@@ -482,9 +482,9 @@ theorem realisesB_iff [DecidableEq K] [DecidableEq Xc] {D : Type} (Gf : EventGam
     elimKernelL_toFinsupp]
   rfl
 
-/-- Boolean check of the legality of a joint policy on a group, on enumerated event types and
+/-- Boolean check that a joint policy is a policy on a group, on enumerated event types and
 states -/
-def InfoPolicy.legalOnB [LinearOrder K] [Enum Sf.E] [Enum X] (τ : InfoPolicy Sf K)
+def InfoPolicy.isPolicyOnB [LinearOrder K] [Enum Sf.E] [Enum X] (τ : InfoPolicy Sf K)
     (G : EventGameForm Sf X K) (grp : Sf.M → Bool) : Bool :=
   ((Enum.elems (α := Sf.E)).all fun e => !grp (Sf.owner e) ||
     (Enum.elems (α := X)).all fun y =>
@@ -492,10 +492,10 @@ def InfoPolicy.legalOnB [LinearOrder K] [Enum Sf.E] [Enum X] (τ : InfoPolicy Sf
   ((Enum.elems (α := X)).all fun x => (G.pre x).support.all fun q =>
     !grp (Sf.owner q.1) || (G.menuAt q.1 q.2).isEmpty || (G.liftInfo grp τ q.1 q.2).isProbB)
 
-theorem InfoPolicy.legalOn_of_legalOnB [LinearOrder K] [Enum Sf.E] [Enum X]
+theorem InfoPolicy.isPolicyOn_of_isPolicyOnB [LinearOrder K] [Enum Sf.E] [Enum X]
     (τ : InfoPolicy Sf K) (G : EventGameForm Sf X K) (grp : Sf.M → Bool)
-    (h : τ.legalOnB G grp = true) : τ.LegalOn G grp := by
-  simp only [InfoPolicy.legalOnB, List.all_eq_true, Bool.or_eq_true, Bool.and_eq_true,
+    (h : τ.isPolicyOnB G grp = true) : τ.IsPolicyOn G grp := by
+  simp only [InfoPolicy.isPolicyOnB, List.all_eq_true, Bool.or_eq_true, Bool.and_eq_true,
     Bool.not_eq_true', FinDist.isProbB_iff, decide_eq_true_eq, List.isEmpty_iff,
     FinDist.mem_support_iff, Enum.forall_mem] at h
   refine ⟨fun e he y a ha => ?_, fun x q hq hg hne => ?_⟩
@@ -898,7 +898,7 @@ theorem noMsg_lt_coarse :
 behaviour of the entity -/
 theorem match_realisableJoint :
     RealisableJoint (fine false) coarse p keep grp (base false) cmatch ys :=
-  ⟨jointMatch, InfoPolicy.legalOn_of_legalOnB _ _ _ (by decide +kernel),
+  ⟨jointMatch, InfoPolicy.isPolicyOn_of_isPolicyOnB _ _ _ (by decide +kernel),
     (realisesB_iff _ _ _ _ _ _ _).1 (by decide +kernel)⟩
 
 /-- **reading (u) without the message, pure profiles**: none of the members' 8 pure profiles
@@ -1020,13 +1020,13 @@ theorem match_not_realisableProfile :
   rw [hu, zero_mul] at h2
   exact zero_ne_one h2
 
-theorem profTell_legal : profTell.Legal := (Profile.legalB_iff _).1 (by decide +kernel)
+theorem profTell_isPolicy : profTell.IsPolicy := (Profile.isPolicyB_iff _).1 (by decide +kernel)
 
 /-- **reading (u) with the message**: the profile in which the first member tells the coin
 realises the matching behaviour of the entity -/
 theorem match_realisableProfile_tell :
     RealisableProfile (fine true) coarse p keep grp (base true) cmatch ys :=
-  ⟨profTell, fun i _ => profTell_legal.legalFor i,
+  ⟨profTell, fun i _ => profTell_isPolicy.isPolicyFor i,
     (realisesB_iff _ _ _ _ _ _ _).1 (by decide +kernel)⟩
 
 /-- **no understatement without the message**: every one of the 8 pure profiles realises one of

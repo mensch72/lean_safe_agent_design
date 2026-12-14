@@ -184,7 +184,7 @@ def visits (x₀ : X) (c : List (Move S X)) : List X := x₀ :: c.map Move.dst
 /-- statement (task 5.2): the occupation measure at `x` is the mass of the complete histories
 from `x₀` that pass through `x` (by the rank law, at most once) -/
 theorem occ_eq_pathLaw [Semiring K] [PartialOrder K] [IsOrderedRing K] [WaitWF D] [DecidableEq X]
-    (G : EventGameForm S X K D) (σ : StatePolicy S X K) (hG : G.WF) (hσ : σ.LegalAtDraws G)
+    (G : EventGameForm S X K D) (σ : StatePolicy S X K) (hG : G.WF) (hσ : σ.IsPolicyAtDraws G)
     (x₀ x : X) :
     occ G σ x₀ x = ((G.pathLawFrom σ x₀).filter fun c => decide (x ∈ visits x₀ c)).mass := by
   sorry
@@ -254,7 +254,7 @@ end Forward
 /-- **the filter theorem, forward form** (statement, task 5.2) -/
 theorem fwd_eq_viewMass [Semiring K] [PartialOrder K] [IsOrderedRing K] [WaitWF D]
     [DecidableEq Ω] [DecidableEq X] (G : EventGameForm S X K D) (σ : StatePolicy S X K)
-    (see : Sensor S X Ω) (hG : G.WF) (hσ : σ.LegalAtDraws G) (x₀ : X) (o : List Ω) (x : X) :
+    (see : Sensor S X Ω) (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) (x₀ : X) (o : List Ω) (x : X) :
     (fwd G σ see (FinDist.pure x₀) o).toFinsupp x = viewMass G σ see x₀ o x := by
   sorry
 
@@ -386,9 +386,9 @@ def fwdPost [Field K] (b₀ : FinDist K X) (o : List Ω) : FinDist K X :=
 
 variable [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- the law of one move is non-negative for a well-formed form and a policy legal at the
+/-- the law of one move is non-negative for a well-formed form and a policy at the
 draws -/
-theorem moveLaw_nonNeg [WaitWF D] (hG : G.WF) (hσ : σ.LegalAtDraws G) (x : X) :
+theorem moveLaw_nonNeg [WaitWF D] (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) (x : X) :
     (G.moveLaw σ x).NonNeg :=
   (G.moveLaw_isSubProb hG hσ x).1
 
@@ -415,7 +415,7 @@ theorem fwdPost_eq (hm : ∀ x, (G.moveLaw σ x).NonNeg) {b₀ : FinDist K X} (h
 
 /-- **normalising after every step and normalising once at the end give the same
 denotation**, for non-negative data -/
-theorem normalise_fold [WaitWF D] (hG : G.WF) (hσ : σ.LegalAtDraws G) {b₀ : FinDist K X}
+theorem normalise_fold [WaitWF D] (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) {b₀ : FinDist K X}
     (hb : b₀.NonNeg) (o : List Ω) :
     (fwdPost G σ see b₀ o).toFinsupp = (normalise (fwd G σ see b₀ o)).toFinsupp := by
   rw [fwdPost_eq G σ see (moveLaw_nonNeg G σ hG hσ) hb]
@@ -559,12 +559,12 @@ theorem fibreMass_eq_table [CommSemiring K] [DecidableEq K] [DecidableEq X] [Dec
   rw [fibreMass, ← Staged.linear_value,
     ← Staged.table_eq (Staged.linear_local G σ hσ _ _ _) 0 xs h x hx]
 
-/-- statement (expected): under `MemTicks`, well-formedness and legality, the mass of a fibre of
-the occupation measure is at most 1 (it is the mass of the complete histories that reach the
-memory `μ`) -/
+/-- statement (expected): under `MemTicks`, well-formedness and a policy at the draws, the mass of a
+fibre of the occupation measure is at most 1 (it is the mass of the complete histories that reach
+the memory `μ`) -/
 theorem fibre_mass_le_one [Field K] [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D]
     [DecidableEq Mem] (G : EventGameForm S X K D) (σ : StatePolicy S X K) (x₀ : X)
-    (mem : X → Mem) (hG : G.WF) (hσ : σ.LegalAtDraws G) (ht : MemTicks G x₀ mem) (μ : Mem) :
+    (mem : X → Mem) (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) (ht : MemTicks G x₀ mem) (μ : Mem) :
     Meas.mass (fibre mem (occ G σ x₀) μ) ≤ 1 := by
   sorry
 
@@ -572,7 +572,7 @@ theorem fibre_mass_le_one [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Wai
 the filter from `x₀` is the fibre of the occupation measure at the readings -/
 theorem fwd_eq_fibre [Semiring K] [PartialOrder K] [IsOrderedRing K] [WaitWF D] [DecidableEq Ω]
     [DecidableEq X] (G : EventGameForm S X K D) (σ : StatePolicy S X K) (see : Sensor S X Ω)
-    (mem : X → List Ω) (x₀ : X) (hG : G.WF) (hσ : σ.LegalAtDraws G)
+    (mem : X → List Ω) (x₀ : X) (hG : G.WF) (hσ : σ.IsPolicyAtDraws G)
     (hr : RecordsView G see mem x₀) (o : List Ω) :
     (fwd G σ see (FinDist.pure x₀) o).toFinsupp = fibre mem (occ G σ x₀) o := by
   sorry
@@ -645,11 +645,11 @@ theorem mindPolicy_readsMind (G : EventGameForm S X K D) (see : Sensor S X Ω)
   simp only [mindPolicy, he, ↓reduceIte]
   rw [hμ, hi]
 
-/-- legality of the procedure from the legality of `pol` on the menus and of σ -/
-theorem mindPolicy_legalAtDraws [Semiring K] [PartialOrder K] (G : EventGameForm S X K D)
+/-- the procedure is a policy at the draws if `pol` is one on the menus and σ is one -/
+theorem mindPolicy_isPolicyAtDraws [Semiring K] [PartialOrder K] (G : EventGameForm S X K D)
     (see : Sensor S X Ω) (upd : Mem → Ω → Mem) (r : S.M) (pol : Mem → S.E → S.B → FinDist K S.A)
-    (σ : StatePolicy S X K) (hpol : ∀ μ, Profile.Legal (pol μ)) (hσ : σ.LegalAtDraws G) :
-    (mindPolicy G r pol σ).LegalAtDraws (withMind G see upd) := by
+    (σ : StatePolicy S X K) (hpol : ∀ μ, Profile.IsPolicy (pol μ)) (hσ : σ.IsPolicyAtDraws G) :
+    (mindPolicy G r pol σ).IsPolicyAtDraws (withMind G see upd) := by
   refine ⟨fun e z a ha => ?_, fun z p hp hne => ?_⟩
   · unfold mindPolicy at ha
     split_ifs at ha with he
@@ -706,7 +706,7 @@ state is the belief given the memory on the form with this memory, under the pol
 not read the memory -/
 theorem Filter.exact [Field K] [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D]
     [DecidableEq Ω] [DecidableEq Mem] (F : Filter Ω Mem K X) (G : EventGameForm S X K D)
-    (σ : StatePolicy S X K) (see : Sensor S X Ω) (hG : G.WF) (hσ : σ.LegalAtDraws G)
+    (σ : StatePolicy S X K) (see : Sensor S X Ω) (hG : G.WF) (hσ : σ.IsPolicyAtDraws G)
     (hF : F.IsBayes G σ see) (x₀ : X) (μ₀ : Mem)
     (h₀ : IsPosteriorOf (F.bel μ₀).toFinsupp (Meas.pure x₀)) :
     IsBeliefAt (withMind G see F.upd) (fun e z => σ e z.1) (x₀, μ₀) Prod.snd Prod.fst F.bel := by
@@ -834,7 +834,7 @@ that `pol` gives to the actions shown -/
 theorem fwd_factor [Field K] [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D] [DecidableEq Ω]
     (G : EventGameForm S X K D) (σ : StatePolicy S X K) (r : S.M) (see : Sensor S X Ω)
     (dec : Ω → Option (S.Label × S.A)) (mem : X → Mem) (upd : Mem → Ω → Mem)
-    (pol : Mem → S.E → S.B → FinDist K S.A) (hG : G.WF) (hσ : σ.LegalAtDraws G)
+    (pol : Mem → S.E → S.B → FinDist K S.A) (hG : G.WF) (hσ : σ.IsPolicyAtDraws G)
     (hsee : SeesOwnPlay G r see dec) (hmem : MemoryOf G see mem upd)
     (hpol : ∀ e, S.owner e = r → ∀ y, σ e y = pol (mem y) e (G.info r y))
     (b : FinDist K X) (μ₀ : Mem) (hb : ∀ x, b.Charges x → mem x = μ₀) (o : List Ω) :
@@ -870,8 +870,8 @@ non-zero mass -/
 theorem posterior_update [Field K] [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D]
     [DecidableEq Ω] (G : EventGameForm S X K D) (σ₁ σ₂ : StatePolicy S X K) (r : S.M)
     (see : Sensor S X Ω) (dec : Ω → Option (S.Label × S.A)) (mem : X → Mem) (upd : Mem → Ω → Mem)
-    (pol₁ pol₂ : Mem → S.E → S.B → FinDist K S.A) (hG : G.WF) (hσ₁ : σ₁.LegalAtDraws G)
-    (hσ₂ : σ₂.LegalAtDraws G) (h₁₂ : ∀ e, S.owner e ≠ r → σ₂ e = σ₁ e)
+    (pol₁ pol₂ : Mem → S.E → S.B → FinDist K S.A) (hG : G.WF) (hσ₁ : σ₁.IsPolicyAtDraws G)
+    (hσ₂ : σ₂.IsPolicyAtDraws G) (h₁₂ : ∀ e, S.owner e ≠ r → σ₂ e = σ₁ e)
     (hsee : SeesOwnPlay G r see dec) (hmem : MemoryOf G see mem upd)
     (hpol₁ : ∀ e, S.owner e = r → ∀ y, σ₁ e y = pol₁ (mem y) e (G.info r y))
     (hpol₂ : ∀ e, S.owner e = r → ∀ y, σ₂ e y = pol₂ (mem y) e (G.info r y))
@@ -1050,22 +1050,22 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D] [Decidable
 /-- **axiom candidate: agreement with conditional probability where the reading has positive
 mass** (M1 (a)) -/
 def AgreesAtPositive (U : UpdateRule S X K D Ω) : Prop :=
-  ∀ G σ see b ω, G.WF → σ.LegalAtDraws G → b.NonNeg → (bayesStep G σ see b ω).mass ≠ 0 →
+  ∀ G σ see b ω, G.WF → σ.IsPolicyAtDraws G → b.NonNeg → (bayesStep G σ see b ω).mass ≠ 0 →
     IsPosteriorOf (U G σ see b ω).toFinsupp (bayesStep G σ see b ω).toFinsupp
 
 /-- **axiom candidate: the product form at every reading** (M1 (c)) -/
 def ProductForm (U : UpdateRule S X K D Ω) : Prop :=
-  ∀ G σ see b ω, G.WF → σ.LegalAtDraws G → b.NonNeg →
+  ∀ G σ see b ω, G.WF → σ.IsPolicyAtDraws G → b.NonNeg →
     IsPosteriorOf (U G σ see b ω).toFinsupp (bayesStep G σ see b ω).toFinsupp
 
 /-- **axiom candidate: a probability after every reading**, also after readings of probability
 zero (M1 (b), (d)) -/
 def StaysProb (U : UpdateRule S X K D Ω) : Prop :=
-  ∀ G σ see b ω, G.WF → σ.LegalAtDraws G → b.IsProb → (U G σ see b ω).IsProb
+  ∀ G σ see b ω, G.WF → σ.IsPolicyAtDraws G → b.IsProb → (U G σ see b ω).IsProb
 
 /-- **axiom candidate: order independence** for two readings whose forward steps commute -/
 def OrderIndependent (U : UpdateRule S X K D Ω) : Prop :=
-  ∀ G σ see b ω₁ ω₂, G.WF → σ.LegalAtDraws G → b.NonNeg →
+  ∀ G σ see b ω₁ ω₂, G.WF → σ.IsPolicyAtDraws G → b.NonNeg →
     (bayesStep G σ see (bayesStep G σ see b ω₁) ω₂).toFinsupp
       = (bayesStep G σ see (bayesStep G σ see b ω₂) ω₁).toFinsupp →
     (U G σ see (U G σ see b ω₁) ω₂).toFinsupp = (U G σ see (U G σ see b ω₂) ω₁).toFinsupp
@@ -1073,7 +1073,7 @@ def OrderIndependent (U : UpdateRule S X K D Ω) : Prop :=
 /-- **axiom candidate: consistency with the path law** (the filter theorem as a property of a
 rule): the run from a start state is a posterior of the law of the state given the view -/
 def PathConsistent (U : UpdateRule S X K D Ω) : Prop :=
-  ∀ G σ see x₀ o, G.WF → σ.LegalAtDraws G →
+  ∀ G σ see x₀ o, G.WF → σ.IsPolicyAtDraws G →
     IsPosteriorOf (U.run G σ see (FinDist.pure x₀) o).toFinsupp (viewLaw G σ see x₀ o).toFinsupp
 
 end Axioms
@@ -1219,7 +1219,7 @@ theorem bayesStep_toFinsupp_zero (G : EventGameForm S X K D) (σ : StatePolicy S
 /-- the run of `resetAt` from a start state is a normalised forward step wherever the view has
 positive mass -/
 theorem resetAt_run [DecidableEq K] (b₀ : FinDist K X) (G : EventGameForm S X K D)
-    (σ : StatePolicy S X K) (see : Sensor S X Ω) (hG : G.WF) (hσ : σ.LegalAtDraws G) (x₀ : X)
+    (σ : StatePolicy S X K) (see : Sensor S X Ω) (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) (x₀ : X)
     (o : List Ω) :
     (fwd G σ see (FinDist.pure x₀) o).mass = 0
       ∨ ((resetAt b₀ : UpdateRule S X K D Ω).run G σ see (FinDist.pure x₀) o).toFinsupp
@@ -1351,7 +1351,7 @@ namespace Forgetful
 /-- a sensor that shows whether the play landed at `sL` -/
 def showsL : Sensor sig St Bool := fun _ _ _ x' => decide (x' = .sL)
 
-theorem even_legal : even.LegalAtDraws game := by
+theorem even_isPolicy : even.IsPolicyAtDraws game := by
   refine ⟨fun e y a _ => ?_, fun _ _ _ _ => ?_⟩
   · cases a <;> simp [EventGameForm.menuAt, sig]
   · show FinDist.IsProb (⟨[(.L, 1 / 2), (.R, 1 / 2)]⟩ : FinDist ℚ Ac)
@@ -1359,7 +1359,7 @@ theorem even_legal : even.LegalAtDraws game := by
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
     rcases hp with rfl | rfl <;> norm_num
 
-theorem left_legal : left.LegalAtDraws game := by
+theorem left_isPolicy : left.IsPolicyAtDraws game := by
   refine ⟨fun e y a _ => ?_, fun _ _ _ _ => FinDist.isProb_pure _⟩
   cases a <;> simp [EventGameForm.menuAt, sig]
 
@@ -1368,7 +1368,7 @@ zero measure -/
 theorem bayes_not_staysProb :
     ¬ StaysProb (bayes : UpdateRule sig St ℚ (WaitLaw ℚ) Bool) := by
   intro h
-  have := (h game left showsL (FinDist.pure .s0) false game_wf left_legal
+  have := (h game left showsL (FinDist.pure .s0) false game_wf left_isPolicy
     (FinDist.isProb_pure _)).2
   revert this
   decide +kernel
@@ -1377,7 +1377,7 @@ theorem bayes_not_staysProb :
 theorem noUpdate_not_agreesAtPositive :
     ¬ AgreesAtPositive (noUpdate : UpdateRule sig St ℚ (WaitLaw ℚ) Unit) := by
   intro h
-  have := h game even blind (FinDist.pure .s0) () game_wf even_legal
+  have := h game even blind (FinDist.pure .s0) () game_wf even_isPolicy
     (FinDist.isProb_pure _).1 (by decide +kernel) .sL
   rw [FinDist.toFinsupp_apply, FinDist.toFinsupp_apply, FinDist.mass_toFinsupp] at this
   revert this
@@ -1387,7 +1387,7 @@ theorem noUpdate_not_agreesAtPositive :
 theorem predictOnly_not_agreesAtPositive :
     ¬ AgreesAtPositive (predictOnly : UpdateRule sig St ℚ (WaitLaw ℚ) Bool) := by
   intro h
-  have := h game even showsL (FinDist.pure .s0) true game_wf even_legal
+  have := h game even showsL (FinDist.pure .s0) true game_wf even_isPolicy
     (FinDist.isProb_pure _).1 (by decide +kernel) .sL
   rw [FinDist.toFinsupp_apply, FinDist.toFinsupp_apply, FinDist.mass_toFinsupp] at this
   revert this
@@ -1397,7 +1397,7 @@ theorem predictOnly_not_agreesAtPositive :
 theorem partialBayes_not_agreesAtPositive :
     ¬ AgreesAtPositive (partialBayes (1 / 2) : UpdateRule sig St ℚ (WaitLaw ℚ) Bool) := by
   intro h
-  have := h game even showsL (FinDist.pure .s0) true game_wf even_legal
+  have := h game even showsL (FinDist.pure .s0) true game_wf even_isPolicy
     (FinDist.isProb_pure _).1 (by decide +kernel) .sL
   rw [FinDist.toFinsupp_apply, FinDist.toFinsupp_apply, FinDist.mass_toFinsupp] at this
   revert this
@@ -1407,7 +1407,7 @@ theorem partialBayes_not_agreesAtPositive :
 theorem noUpdate_not_pathConsistent :
     ¬ PathConsistent (noUpdate : UpdateRule sig St ℚ (WaitLaw ℚ) Unit) := by
   intro h
-  have := h game even blind .s0 [()] game_wf even_legal .s0
+  have := h game even blind .s0 [()] game_wf even_isPolicy .s0
   rw [FinDist.toFinsupp_apply, FinDist.toFinsupp_apply, FinDist.mass_toFinsupp] at this
   revert this
   decide +kernel
@@ -1416,7 +1416,7 @@ theorem noUpdate_not_pathConsistent :
 theorem predictOnly_not_pathConsistent :
     ¬ PathConsistent (predictOnly : UpdateRule sig St ℚ (WaitLaw ℚ) Bool) := by
   intro h
-  have := h game even showsL .s0 [true] game_wf even_legal .sR
+  have := h game even showsL .s0 [true] game_wf even_isPolicy .sR
   rw [FinDist.toFinsupp_apply, FinDist.toFinsupp_apply, FinDist.mass_toFinsupp] at this
   revert this
   decide +kernel
@@ -1426,7 +1426,7 @@ mass zero -/
 theorem predictOnly_not_staysProb :
     ¬ StaysProb (predictOnly : UpdateRule sig St ℚ (WaitLaw ℚ) Bool) := by
   intro h
-  have := (h game left showsL (FinDist.pure .sL) true game_wf left_legal
+  have := (h game left showsL (FinDist.pure .sL) true game_wf left_isPolicy
     (FinDist.isProb_pure _)).2
   revert this
   decide +kernel
@@ -1435,7 +1435,7 @@ theorem predictOnly_not_staysProb :
 theorem partialBayes_not_staysProb :
     ¬ StaysProb (partialBayes (1 / 2) : UpdateRule sig St ℚ (WaitLaw ℚ) Bool) := by
   intro h
-  have := (h game left showsL (FinDist.pure .sL) true game_wf left_legal
+  have := (h game left showsL (FinDist.pure .sL) true game_wf left_isPolicy
     (FinDist.isProb_pure _)).2
   revert this
   decide +kernel
@@ -1686,10 +1686,11 @@ theorem withRoot_pathLaw_some (σ : StatePolicy S (Option X) K) (σ' : StatePoli
 
 end Root
 
-/-- under the rank law and legality, the path law does not depend on fuel beyond the rank -/
+/-- under the rank law and a policy at the draws, the path law does not depend on fuel beyond the
+rank -/
 theorem pathLaw_fuel [Semiring K] [PartialOrder K] [IsOrderedRing K] [NoZeroDivisors K]
     [Nontrivial K] [WaitWF D] (G : EventGameForm S X K D) (σ : StatePolicy S X K) (hG : G.WF)
-    (hσ : σ.LegalAtDraws G) :
+    (hσ : σ.IsPolicyAtDraws G) :
     ∀ n n' x, G.rank x ≤ n → G.rank x ≤ n' →
       (G.pathLaw σ n x).toFinsupp = (G.pathLaw σ n' x).toFinsupp := by
   have hterm : ∀ x, G.rank x = 0 → G.isTerminal x = true := by
@@ -1730,7 +1731,7 @@ theorem pathLawFrom_withRoot [Semiring K] [PartialOrder K] [IsOrderedRing K] [No
     [Nontrivial K] [WaitWF D] (G : EventGameForm S X K D) (e₀ : S.E)
     (priors : S.A → FinDist K X) (rootInfo : S.M → S.B) (rootRank : ℕ)
     (rootHold : Move S (Option X) → D) (rootWp : Bool) (σ : StatePolicy S (Option X) K)
-    (σ' : StatePolicy S X K) (a₀ : S.A) (hG : G.WF) (hσ' : σ'.LegalAtDraws G)
+    (σ' : StatePolicy S X K) (a₀ : S.A) (hG : G.WF) (hσ' : σ'.IsPolicyAtDraws G)
     (hσ : ∀ e y, σ e (some y) = σ' e y) (hroot : σ e₀ none = FinDist.pure a₀)
     (hrank : ∀ x, (priors a₀).Charges x → G.rank x < rootRank) (hpos : 0 < rootRank) :
     ((withRoot G e₀ priors rootInfo rootRank rootHold rootWp).pathLawFrom σ none).toFinsupp

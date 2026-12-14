@@ -11,6 +11,14 @@ and the reopening of its choice for a counterfactual. The frame is plan Sections
 `notes/model-design.md` Sections 0 and 7.3 to 7.5 (rulings 23 and 35), and questions C18 to C20,
 C26 and C32 of `notes/questions.md`.
 
+*14 December 2026: names updated for ruling 61 (task 2.18): `Profile.Legal`, `legalB`,
+`exists_legal`, `StatePolicy.Legal`, `StatePolicy.LegalAtDraws`, `InfoPolicy.LegalOn`,
+`Profile.LegalFor` and the lemmas whose names contained `legal` are now `Profile.IsPolicy`,
+`isPolicyB`, `exists_isPolicy`, `StatePolicy.IsPolicy`, `StatePolicy.IsPolicyAtDraws`,
+`InfoPolicy.IsPolicyOn`, `Profile.IsPolicyFor` and the same names with `isPolicy` (listed in
+`NAMES.md`); no statement changed beyond the names. Where the prose says "legal", it means "a
+policy": on the menu, and a probability where the menu is not empty.*
+
 **Method (ruling 46; plan rule 41).** No axiom is required, kept, dropped, wanted or chosen.
 Filters, memories and learning updates are candidates; the note states what holds of each
 (exactness against the posterior, finiteness of the reachable beliefs, dependence on the AI
@@ -46,7 +54,7 @@ Three files in the Lake library `Trial`, namespace `SafeAgents.Mind`. None chang
 |---|---|
 | `EventGameForm.augment` (`Trial/Aspiration/Rule.lean`) | reused unchanged: the form with a mind is `augment` with the identity at the draw and the sensor at the landing (`withMind`) |
 | `GameSig.withMemoryFor`, `writeMem`, `MemRule` (same file) | not used: there the action writes the memory; a mind's memory is written by perception, in the landing kernel (plan Section 5.10) |
-| `StatePolicy`, `update`, `updateGroup`, `LegalAtDraws` (core) | the decision procedure is a state policy; reopening is `update` |
+| `StatePolicy`, `update`, `updateGroup`, `IsPolicyAtDraws` (core) | the decision procedure is a state policy; reopening is `update` |
 | `Profile`, `lift`, `ReadsInfo`, `PerfectRecall`, `NoAbsentMindedness` (core) | apply to a mind only when the memory is in the information states (Section 2.5, route I) |
 | `linValue`, `linValue_eq` (core) | the occupation measure is a linear metric with values in measures, as `nextWaypointAt` is (`Trial/Power/Waypoints.lean`) |
 | `pathLawFrom`, `prefixMass`, `PrefixWeightAgrees` (core) | the posterior is stated against `pathLawFrom`; `PrefixWeightAgrees` is still open (Stage 1) and is a lemma of the filter theorem |
@@ -90,7 +98,7 @@ Three files in the Lake library `Trial`, namespace `SafeAgents.Mind`. None chang
 | `augment_wf` | the augmented form of a well-formed form is well formed | L2; expected |
 | `mindPolicy G r pol σ` | the state policy on `X × Mem`: `pol μ e (G.info r y)` at the moves of r, `σ e y` elsewhere | plan 5.7: π_r(· \| m_r) |
 | `ReadsMind G r mem σ` | a proposition on any form with a memory component: at the moves of r, σ reads the pre-event state only through the memory and r's information state | |
-| `mindPolicy_readsMind`, `mindPolicy_legalAtDraws` | by construction; legality from the legality of `pol` on the menus and of σ | expected |
+| `mindPolicy_readsMind`, `mindPolicy_isPolicyAtDraws` | by construction; legality from the legality of `pol` on the menus and of σ | expected |
 | `Filter Ω Mem K Y` | a memory with a meaning: `bel : Mem → FinDist K Y` and `upd : Mem → Ω → Mem` | L6 |
 | `Filter.IsBayes` | a proposition: the meaning of the updated memory is a posterior of `bayesStep` applied to the meaning of the memory, for every memory and reading | |
 | `Filter.history` | `Mem = List Ω`, the appending update, `bel = normalise ∘ fwd` | decision 4 |
@@ -145,7 +153,7 @@ Three files in the Lake library `Trial`, namespace `SafeAgents.Mind`. None chang
 | `deviateAt σ e y a` | the state policy that plays the action a at the one pair (e, y) and σ elsewhere | counterfactual |
 | `step_procPolicy_update` | replacing r's procedure changes the closed kernel only at the draws of r (`stepAt_update`) | expected |
 | `Reality.world`, `Reality.game`, `Reality.proc` | the toy reality of Section 4.1: the world, the world with the mind, the procedure | |
-| `Reality.game_wf`, `Reality.policy_legal` | well-formedness and legality | kernel or `augment_wf` |
+| `Reality.game_wf`, `Reality.policy_isPolicy` | well-formedness and legality | kernel or `augment_wf` |
 | `Reality.win`, `Reality.win_opposite`, `Reality.win_deviate` | the probability of a correct guess under the procedure, under another procedure, and under a deviation at one memory | kernel |
 | `Reality.gameI`, `Reality.view`, `Reality.view_wf` | the same reality with the memory in r's information (`augmentInfo`); its tree view with r opened; its well-formedness from `treeView_wf` | task 2.3 |
 | `Reality.labels_M`, `Reality.labels_I` | the numbers of labels at r's decisions in the two forms | kernel |
@@ -574,7 +582,7 @@ No axiom, no edit of the core or of another trial file. Checking the three files
 - **Expected rows of Section 1, proved:** `occ_eq`, `normalise_isPosteriorOf`,
   `normalise_isProb`, `normalise_zero`, `normalise_fold`, `fwdNormal_toFinsupp`,
   `withMind_memoryOf`, `withMind_rankLaw`, `augment_wf`, `mindPolicy_readsMind`,
-  `mindPolicy_legalAtDraws`, `fwdFree_update`, `augmentInfo_isMove`, `augmentInfo_rankLaw`,
+  `mindPolicy_isPolicyAtDraws`, `fwdFree_update`, `augmentInfo_isMove`, `augmentInfo_rankLaw`,
   `augmentInfo_step`, `withRoot_wf`, `pathLawFrom_withRoot`, `fwd_withRoot`,
   `mem_reachableBeliefs`, `withCode` and its two `MemoryOf` lemmas, `mem_reachableCodes`,
   `predictive_isProb`, `gridFilter_isBayes`, `evalInner_eq`, `refers_irrefl_of_wf`,

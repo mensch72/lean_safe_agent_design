@@ -3,6 +3,20 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
+*14 December 2026: paths updated for the batch move of task 2.18, which split
+`SafeAgents/Metrics/Goals.lean` into `SafeAgents/Models/Goals.lean` (goal labels, meaning maps,
+goal specifications, the humans' policy models) and `SafeAgents/Power/Metrics.lean` (first-hit
+probabilities, sequence capabilities, `capability`, with their variants and lemmas); no statement
+and no name changed.*
+
+*14 December 2026: names updated for ruling 61 (task 2.18): `Profile.Legal`, `legalB`,
+`exists_legal`, `StatePolicy.Legal`, `StatePolicy.LegalAtDraws`, `InfoPolicy.LegalOn`,
+`Profile.LegalFor` and the lemmas whose names contained `legal` are now `Profile.IsPolicy`,
+`isPolicyB`, `exists_isPolicy`, `StatePolicy.IsPolicy`, `StatePolicy.IsPolicyAtDraws`,
+`InfoPolicy.IsPolicyOn`, `Profile.IsPolicyFor` and the same names with `isPolicy` (listed in
+`NAMES.md`); no statement changed beyond the names. Where the prose says "legal", it means "a
+policy": on the menu, and a probability where the menu is not empty.*
+
 **Second takeover (13 December 2026, about 09:00 UTC).** The session on
 `claude/focused-albattani-qeqytd` ran into its usage limit on 12 December at about 19:15 UTC. On
 the user's word ("please inspect the state and continue") the earlier session resumed and works
@@ -219,7 +233,8 @@ note reports); 7 statements left for task 9.2; question C32 (no working default,
 **Done 12 December, about 10:00 UTC: task 2.2 (steerability)** (public `Trial/Steer/Strategic.lean`,
 `Trial/Steer/Sequential.lean`, through the gate; specification and result `notes/steerability.md`):
 the tests of L6 and L12 pass without a core change; the strand reads nothing of
-`Metrics/Goals.lean`; 28 statements of the note left as `sorry` for task 4.5; questions C30, C31.
+`Metrics/Goals.lean` (since task 2.18 `Models/Goals.lean` and `Power/Metrics.lean`); 28
+statements of the note left as `sorry` for task 4.5; questions C30, C31.
 
 **Done 12 December, about 08:50 UTC: part (f) of task 2.1, the shape tests** (public
 `Trial/Power/Shape.lean`, through the gate; result in `notes/power-axiomatics.md`, Section 6.5):
@@ -410,7 +425,7 @@ The paths are listed in `.gitignore`; never commit them here.
     `Models/Flows`); the strand libraries `Power`, `Steerability`, `CIRL` next to
     `Responsibility`, each with `Axioms` and `Metrics`. All are folders of the one Lake library
     `SafeAgents`. Files move only in the batch of task 2.18 (one existing file:
-    `Metrics/Goals.lean`).
+    `Metrics/Goals.lean`, split into `Models/Goals.lean` and `Power/Metrics.lean`).
   - **Step protocol** (plan Section 8.7, rules 35 to 40): specification before code; open points are
     asked, not assumed; statements before proofs; nothing that does not compile enters the
     repository (drafts stay outside it, in private storage if they must survive); one step at a
@@ -467,7 +482,7 @@ in Section 6.2 of `notes/power-axiomatics.md`. As a type: the paper's stochastic
 wait for Stage 3 (task 3.1): well-formedness of the image, the image lies in the domain, and the
 correspondence of the waypoint chains (`SyncForm.toGame_nextWaypointAt`); tests by evaluation with
 one and with two humans support them. Part (a) was corrected in this step: `PowerData.WF` now asks
-legality of the human's own part of a goal-conditioned policy (`Profile.LegalFor`). The awkward
+legality of the human's own part of a goal-conditioned policy (`Profile.IsPolicyFor`). The awkward
 spots are in the header of `Trial/Power/Sync.lean`. The user reviews the statements of parts (b) to
 (e) before Checkpoint 2.
 
@@ -553,7 +568,8 @@ Done (public repository):
 - `NAMES.md`: terms, symbols and the map from literature names to Lean names.
 - `SafeAgents/`: the main library. Since Stage 1 it holds the compiled core sketch of Stage 0
   (`Core/Dist`, `Core/Linear`, `Core/Eval`, `Core/Fin`, `Metrics/Goals`, `Bridges/Mathlib`,
-  `Examples/Toy`); `lake build`. The tree view stays in `Trial/CoreSketch/Views.lean` until task
+  `Examples/Toy`; since task 2.18 `Metrics/Goals` is split into `Models/Goals` and
+  `Power/Metrics`); `lake build`. The tree view stays in `Trial/CoreSketch/Views.lean` until task
   2.3 (`lake build Trial`).
 - Tooling: `scripts/check.sh`, `scripts/audit.sh` (textual), `lake build Audit` (semantic axiom
   audit of `SafeAgents` and of the sketch), `scripts/check_sources.py` (import rules,
@@ -849,7 +865,7 @@ choices that compiling forced, for the user.
       property `EventGameForm.OwnersMatch` (the owners of simultaneous draws are matched).
     - Proved there (no `sorry`): `IsSync.prod` (the product of two members of the first domain
       as a predicate is a member), with `IsSync.prod_hidden`, `IsSync.ownersMatch`,
-      `IsSync.prod_gameWF`, `IsSync.prod_legalOn`, `IsSync.prod_dataWF`,
+      `IsSync.prod_gameWF`, `IsSync.prod_isPolicyOn`, `IsSync.prod_dataWF`,
       `EventGameForm.liftInfo_syncProd`, the two statements on the time horizon, and
       `SyncForm.toGame_ownersMatch` (the images of `toGame` satisfy the hypothesis on the
       owners). `NoOwnRecord` and the old counterexample are removed; a new example

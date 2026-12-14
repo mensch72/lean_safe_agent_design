@@ -706,7 +706,7 @@ theorem macroForm_hold_wf [Enum Xc] (G : EventGameForm S X K D) (M : MacroSpec S
   exact h m.y m.a hm.2.1 m.dst
 
 /-- **the macro form is well-formed** (the general statement of the test of L7): the fine form
-is well-formed, every refinement is legal at its draws, every terminal fine state is retained,
+is well-formed, every refinement is a policy at its draws, every terminal fine state is retained,
 the cell weights of the coarse states that are not terminal are probabilities that charge only
 fine states that are not terminal, the menu of options is non-empty without repetitions, the
 deciding mover is a player, the coarse rank falls along the images of the charged exits, and
@@ -714,7 +714,7 @@ the laws of waiting times are closed under concatenation and mixtures.  Without 
 statement fails (`LiveExample.not_wf`). -/
 theorem macroForm_wf [IsStrictOrderedRing K] (G : EventGameForm S X K D)
     (M : MacroSpec S X K Xc C Bc O) (hG : G.WF)
-    (hσ : ∀ o ∈ M.opts, (M.refine o).LegalAtDraws G)
+    (hσ : ∀ o ∈ M.opts, (M.refine o).IsPolicyAtDraws G)
     (hterm : ∀ x, G.isTerminal x = true → M.term x = true)
     (hμ : ∀ xc, M.termC xc = false → (M.μ xc).IsProb)
     (hlive : ∀ xc y, M.termC xc = false → (M.μ xc).Charges y → G.isTerminal y = false)
@@ -1638,7 +1638,7 @@ def spec : MacroSpec sig Unit ℚ Unit Unit Unit Unit where
 /-- **the hypotheses of `macroForm_wf` other than `hlive` hold** (those on the laws of waiting
 times trivially: every law of `Wt` is well formed) -/
 theorem hyps :
-    form.WF ∧ (∀ o ∈ spec.opts, (spec.refine o).LegalAtDraws form) ∧
+    form.WF ∧ (∀ o ∈ spec.opts, (spec.refine o).IsPolicyAtDraws form) ∧
     (∀ x, form.isTerminal x = true → spec.term x = true) ∧
     (∀ xc, spec.termC xc = false → (spec.μ xc).IsProb) ∧
     (spec.opts ≠ [] ∧ spec.opts.Nodup) ∧ sig.kind spec.who = Kind.player ∧

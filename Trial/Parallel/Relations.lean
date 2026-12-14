@@ -125,7 +125,7 @@ theorem parA_sync_round (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
     (hm : EventGameForm.ParMatched W₂.toEventGameForm μ κ)
     (hT₁ : W₁.toEventGameForm.HasHorizon stage₁ T₁)
     (hT₂ : W₂.toEventGameForm.HasHorizon stage₂ T₂) {π₁ : Profile S₁ K} {π₂ : Profile S₂ K}
-    (hπ₁ : π₁.Legal) (hπ₂ : π₂.Legal) {x₁ : X₁} {x₂ : X₂} (hx₁ : stage₁ x₁ = 0)
+    (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy) {x₁ : X₁} {x₂ : X₂} (hx₁ : stage₁ x₁ = 0)
     (hx₂ : stage₂ x₂ = 0) (hT : T₁ x₁ = T₂ x₂) (δ : WaitLaw K → K) (hδ : δ WaitLaw.none = 1) :
     (W₁.toEventGameForm.parA W₂.toEventGameForm μ κ WaitLaw.fixed (syncTime T₁)
         (syncEventTime T₁) (syncTime T₂) (syncEventTime T₂)).nextWaypointAt
@@ -153,7 +153,7 @@ theorem parA_sync_gac (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
     (hm : EventGameForm.ParMatched W₂.toEventGameForm μ κ)
     (hT₁ : W₁.toEventGameForm.HasHorizon stage₁ T₁)
     (hT₂ : W₂.toEventGameForm.HasHorizon stage₂ T₂) {π₁ : Profile S₁ K} {π₂ : Profile S₂ K}
-    (hπ₁ : π₁.Legal) (hπ₂ : π₂.Legal) {x₁ : X₁} {x₂ : X₂} (hx₁ : stage₁ x₁ = 0)
+    (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy) {x₁ : X₁} {x₂ : X₂} (hx₁ : stage₁ x₁ = 0)
     (hx₂ : stage₂ x₂ = 0) (hT : T₁ x₁ = T₂ x₂) (δ : WaitLaw K → K) (hδ : δ WaitLaw.none = 1)
     (g₁ : X₁ → Bool) (g₂ : X₂ → Bool) :
     (W₁.toEventGameForm.parA W₂.toEventGameForm μ κ WaitLaw.fixed (syncTime T₁)
@@ -188,7 +188,7 @@ theorem parA_stateAt_prod (hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : EventGameForm.ParMatched G₂ μ κ) (hG₁ : G₁.WF) (hG₂ : G₂.WF)
     (ht₁ : G₁.TimeInState fixed t₁) (ht₂ : G₂.TimeInState fixed t₂)
     (he₁ : G₁.EventTimes t₁ τ₁) (he₂ : G₂.EventTimes t₂ τ₂) {π₁ : Profile S₁ K}
-    {π₂ : Profile S₂ K} (hπ₁ : π₁.Legal) (hπ₂ : π₂.Legal) {x₁ : X₁} {x₂ : X₂}
+    {π₂ : Profile S₂ K} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy) {x₁ : X₁} {x₂ : X₂}
     (hx : t₁ x₁ = t₂ x₂) (T : K) :
     (((G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).stateAt (parTime t₁ t₂) T
         ((G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).lift (Profile.par S₁ S₂ κ π₁ π₂))
@@ -202,7 +202,7 @@ theorem parA_statesAt_prod (hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : EventGameForm.ParMatched G₂ μ κ) (hG₁ : G₁.WF) (hG₂ : G₂.WF)
     (ht₁ : G₁.TimeInState fixed t₁) (ht₂ : G₂.TimeInState fixed t₂)
     (he₁ : G₁.EventTimes t₁ τ₁) (he₂ : G₂.EventTimes t₂ τ₂) {π₁ : Profile S₁ K}
-    {π₂ : Profile S₂ K} (hπ₁ : π₁.Legal) (hπ₂ : π₂.Legal) {x₁ : X₁} {x₂ : X₂}
+    {π₂ : Profile S₂ K} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy) {x₁ : X₁} {x₂ : X₂}
     (hx : t₁ x₁ = t₂ x₂) (Ts : List K) :
     (((G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).statesAt (parTime t₁ t₂) Ts
         ((G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).lift (Profile.par S₁ S₂ κ π₁ π₂))
@@ -225,7 +225,7 @@ theorem parA_gac_pair_ge (hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : EventGameForm.ParMatched G₂ μ κ) (hG₁ : G₁.WF) (hG₂ : G₂.WF)
     (ht₁ : G₁.TimeInState WaitLaw.fixed t₁) (ht₂ : G₂.TimeInState WaitLaw.fixed t₂)
     (he₁ : G₁.EventTimes t₁ τ₁) (he₂ : G₂.EventTimes t₂ τ₂) {π₁ : Profile S₁ ℝ}
-    {π₂ : Profile S₂ ℝ} (hπ₁ : π₁.Legal) (hπ₂ : π₂.Legal) {g₁ : X₁ → Bool} {g₂ : X₂ → Bool}
+    {π₂ : Profile S₂ ℝ} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy) {g₁ : X₁ → Bool} {g₂ : X₂ → Bool}
     (hp₁ : G₁.Persistent g₁) (hp₂ : G₂.Persistent g₂) {ω : ℝ} (hω : 0 ≤ ω) {x₁ : X₁}
     {x₂ : X₂} (hx : t₁ x₁ = t₂ x₂) :
     G₁.gac (G₁.weight (WaitLaw.discount ω (expFactor ω))) (G₁.lift π₁) g₁ (fun _ => 0) x₁ *
@@ -243,7 +243,7 @@ theorem parA_gac_decided (hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : EventGameForm.ParMatched G₂ μ κ) (hG₁ : G₁.WF) (hG₂ : G₂.WF)
     (ht₁ : G₁.TimeInState WaitLaw.fixed t₁) (ht₂ : G₂.TimeInState WaitLaw.fixed t₂)
     (he₁ : G₁.EventTimes t₁ τ₁) (he₂ : G₂.EventTimes t₂ τ₂) {π₁ : Profile S₁ ℝ}
-    {π₂ : Profile S₂ ℝ} (hπ₁ : π₁.Legal) (hπ₂ : π₂.Legal) (g₁ : X₁ → Bool) {g₂ : X₂ → Bool}
+    {π₂ : Profile S₂ ℝ} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy) (g₁ : X₁ → Bool) {g₂ : X₂ → Bool}
     {r : X₂} (hr : G₂.DecidedAtOnce (fun x => decide (x = r)) g₂ r)
     (hr0 : ∀ p, (G₂.pre r).Charges p → τ₂ p.2 = t₂ r) {x₁ : X₁} (hx : t₁ x₁ = t₂ r)
     (hx₁ : ∀ p, (G₁.pre x₁).Charges p → t₁ x₁ < τ₁ p.2) (ω : ℝ) :

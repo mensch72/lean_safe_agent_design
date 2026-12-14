@@ -18,11 +18,11 @@ unchanged in content, and the data of the toy model are restated for the record.
 * `FinDist.uniformOn`: the uniform weighted list on a list, a probability on a non-empty list
   (`FinDist.uniformOn_isProb`).  Nothing uses it since the goal-averaging measure went
   (ruling 3); it is kept.
-* `Profile.LegalFor`: legality of one mover's part of a profile, with `Profile.Legal.legalFor`
-  and `Profile.Legal.update`.
+* `Profile.IsPolicyFor`: one mover's part of a profile is a policy, with
+  `Profile.IsPolicy.isPolicyFor` and `Profile.IsPolicy.update`.
 * `InfoPolicy.ofProfile`: a profile as a joint policy, in which every mover's law reads its own
-  information state; it is legal on every group if the profile is legal
-  (`InfoPolicy.ofProfile_legalOn`) and uncorrelated (`InfoPolicy.ofProfile_uncorrelated`).  The
+  information state; it is a policy on every group if the profile is a policy
+  (`InfoPolicy.ofProfile_isPolicyOn`) and uncorrelated (`InfoPolicy.ofProfile_uncorrelated`).  The
   specification does not print it; the record of the toy model needs it.
 * `EventGameForm.LandingBound`: Assumption A of the trajectory-power note for a weight on the
   states; it holds for the weight 1 (`EventGameForm.landingBound_one`).
@@ -84,27 +84,27 @@ theorem uniformOn_isProb [Field K] [LinearOrder K] [IsStrictOrderedRing K] {l : 
 
 end FinDist
 
-/-! ### Legality of one mover's part of a profile -/
+/-! ### One mover's part of a profile as a policy -/
 
 namespace Profile
 
 variable {S : GameSig} {K : Type} [Semiring K] [PartialOrder K]
 
-/-- **Legal for the mover `i`**: at the labels of the event types that `i` owns, only actions of
+/-- **A policy for the mover `i`**: at the labels of the event types that `i` owns, only actions of
 the menu are charged, and where the menu is not empty the policy is a probability.  Nothing is
 asked of the other movers' parts. -/
-def LegalFor (π : Profile S K) (i : S.M) : Prop :=
+def IsPolicyFor (π : Profile S K) (i : S.M) : Prop :=
   ∀ e, S.owner e = i → ∀ b,
     (∀ a, (π e b).Charges a → a ∈ S.menu e b) ∧ (S.menu e b ≠ [] → (π e b).IsProb)
 
-/-- a legal profile is legal for every mover -/
-theorem Legal.legalFor {π : Profile S K} (h : π.Legal) (i : S.M) : π.LegalFor i :=
+/-- a profile that is a policy is a policy for every mover -/
+theorem IsPolicy.isPolicyFor {π : Profile S K} (h : π.IsPolicy) (i : S.M) : π.IsPolicyFor i :=
   fun e _ b => ⟨h.onMenu e b, h.prob e b⟩
 
-/-- replacing one mover's part of a legal profile by a part that is legal for that mover gives a
-legal profile -/
-theorem Legal.update {π σ : Profile S K} {i : S.M} (hπ : π.Legal) (hσ : σ.LegalFor i) :
-    (π.update i σ).Legal := by
+/-- replacing one mover's part of a profile that is a policy by a part that is a policy for that
+mover gives a profile that is a policy -/
+theorem IsPolicy.update {π σ : Profile S K} {i : S.M} (hπ : π.IsPolicy) (hσ : σ.IsPolicyFor i) :
+    (π.update i σ).IsPolicy := by
   have key : ∀ e, S.owner e = i → π.update i σ e = σ e := fun e he => by
     simp [Profile.update, he]
   refine ⟨fun e b a ha => ?_, fun e b hne => ?_⟩
@@ -140,9 +140,9 @@ theorem liftInfo_ofProfile (G : EventGameForm S X K) {grp : S.M → Bool} (π : 
     G.liftInfo grp (ofProfile π) e y = π e (G.infoAt e y) := by
   simp [EventGameForm.liftInfo, EventGameForm.infoTuple, ofProfile, he, EventGameForm.infoAt]
 
-/-- a legal profile, as a joint policy, is legal on every group -/
-theorem ofProfile_legalOn [Semiring K] [PartialOrder K] (G : EventGameForm S X K)
-    (grp : S.M → Bool) {π : Profile S K} (hπ : π.Legal) : (ofProfile π).LegalOn G grp := by
+/-- a profile that is a policy, as a joint policy, is a policy on every group -/
+theorem ofProfile_isPolicyOn [Semiring K] [PartialOrder K] (G : EventGameForm S X K)
+    (grp : S.M → Bool) {π : Profile S K} (hπ : π.IsPolicy) : (ofProfile π).IsPolicyOn G grp := by
   refine ⟨fun e he y a ha => ?_, fun x p _ hg hne => ?_⟩
   · rw [liftInfo_ofProfile G π he] at ha
     exact hπ.onMenu e _ a ha
@@ -215,14 +215,14 @@ theorem humanModel_wf : humanModel.WF game GoalSet.toGoalFamily where
     intro _ j hj
     obtain rfl : j = Mv.h := by simpa [humanModel] using hj
     rfl
-  joint_legal := InfoPolicy.ofProfile_legalOn game _ prof_legal
-  cond_legal := by
+  joint_isPolicy := InfoPolicy.ofProfile_isPolicyOn game _ prof_isPolicy
+  cond_isPolicy := by
     intro _ _ _ g _ a ha
     have ha' : a = g := by simpa [humanModel, GoalSet.listed] using ha
     subst ha'
     cases a
-    · exact InfoPolicy.ofProfile_legalOn game _ prof_legal
-    · exact InfoPolicy.ofProfile_legalOn game _ humanL_legal
+    · exact InfoPolicy.ofProfile_isPolicyOn game _ prof_isPolicy
+    · exact InfoPolicy.ofProfile_isPolicyOn game _ humanL_isPolicy
 
 /-- the flat case: every goal of the record has the volume 1 -/
 theorem humanModel_unweighted : humanModel.Unweighted := fun _ _ _ _ _ => rfl

@@ -689,21 +689,22 @@ holds the full map of terms, symbols and Lean names.
   a policy reads (default; question D3).
 - **Policy** (game theorists: **behavioural strategy**). A rule π_i(da | e, b) that gives, for each
   label (e, b) of a move of agent i, a distribution over the actions. A policy can thus act
-  differently at different event types that the agent owns. It is *legal* if at every label it puts
-  weight only on actions of the menu and, where the menu is not empty, is a probability distribution
-  (L11) (default; question D3). A **pure strategy** is the special case without randomisation. A
-  **policy profile** gives a policy to every agent; the policy of one agent, or of a group, can be
-  replaced while the others stay fixed. The responsibility library's `Profile` is a pure profile
-  (one action per information label), not a policy profile (default; question D14). Profiles are for
-  individual policies: the modeller's own policy and individuals (rulings 4 and 12). The behaviour
-  that a modeller believes of the other players is a **joint policy**: at an event, a law of the
-  action given the tuple of the information states of the believed players, "the product of all the
-  information states", and nothing else of the state (ruling 12; `InfoPolicy`); it may be
-  correlated. The machinery of the core reads a **state policy**, a law of the action for each event
-  type and pre-event state (`StatePolicy`), to which a profile and a joint policy lift. A state
-  policy or a joint policy is asked to be legal at the draws of the form only: weight only on the
-  menu, and a probability at every draw that the form makes (`LegalAtDraws`; default;
-  `notes/model-design.md`, Section 11.1, item 3; Sections 3.2 and 3.4 there).
+  differently at different event types that the agent owns. A weighted list of actions is a policy
+  (`IsPolicy`; ruling 61) if at every label it puts weight only on actions of the menu and, where
+  the menu is not empty, is a probability distribution (L11) (default; question D3). A **pure
+  strategy** is the special case without randomisation. A **policy profile** gives a policy to every
+  agent; the policy of one agent, or of a group, can be replaced while the others stay fixed. The
+  responsibility library's `Profile` is a pure profile (one action per information label), not a
+  policy profile (default; question D14). Profiles are for individual policies: the modeller's own
+  policy and individuals (rulings 4 and 12). The behaviour that a modeller believes of the other
+  players is a **joint policy**: at an event, a law of the action given the tuple of the information
+  states of the believed players, "the product of all the information states", and nothing else of
+  the state (ruling 12; `InfoPolicy`); it may be correlated. The machinery of the core reads a
+  **state policy**, a law of the action for each event type and pre-event state (`StatePolicy`), to
+  which a profile and a joint policy lift. A state policy or a joint policy is asked to be a policy
+  at the draws of the form only: weight only on the menu, and a probability at every draw that the
+  form makes (`IsPolicyAtDraws`; default; `notes/model-design.md`, Section 11.1, item 3; Sections
+  3.2 and 3.4 there).
 - **Decision rule.** A policy together with, where the rule needs it, an update of the agent's own
   memory, on a model augmented by a memory type; the aspiration rule, for example, draws the
   action and the next memory state jointly (default; question C26). A tie rule, for example for
@@ -1221,12 +1222,13 @@ probability distribution at every action of the menu; and the rank law holds. A 
 transitions is required only of transitions of non-zero weight. In the finite layer the kernels are
 given as finite lists of weighted points, and their meaning is the finitely supported measure that
 such a list denotes (choice L1 in Section 6.2): the theory is stated for these measures, while the
-laws are checked on the listed points. A policy profile is *legal* if at every label it puts weight
-only on actions of the menu and, where the menu is not empty, is a probability distribution; a state
-policy or a believed joint policy is asked this at the draws of the form only (Section 4.3,
-"Policy"). The label condition and recall (Section 5.2) are not laws of the model: they are named
-properties, which the extensive-form view and single theorems take as hypotheses. The same holds for
-the property that the sub-moves of an event take no time (`InstantSubmoves`).
+laws are checked on the listed points. A profile is a policy profile (`Profile.IsPolicy`) if at
+every label it puts weight only on actions of the menu and, where the menu is not empty, is a
+probability distribution; a state policy or a believed joint policy is asked this at the draws of
+the form only (Section 4.3, "Policy"). The label condition and recall (Section 5.2) are not laws of
+the model: they are named properties, which the extensive-form view and single theorems take as
+hypotheses. The same holds for the property that the sub-moves of an event take no time
+(`InstantSubmoves`).
 
 Open (question B4; register DR-7), reformulated at Checkpoint 1 (the user, 3 December 2026):
 every single-level model contains all of its level's players (decision 14), so the question is
@@ -1437,8 +1439,8 @@ support it such models are admitted as assumed kernels (ruling 34 (3)).
   of the histories that end in a terminal state. Since the batch it is taken under a state policy,
   to which the own policy, the believed behaviour and a resolution of ambiguity lift (L14). It is
   built from the undiscounted law of (e, y) (Section 5.3), and it is a probability distribution when
-  the model is well formed and the policy is legal (a state policy at the draws of the form, Section
-  4.3). In the finite layer, path laws are finite compositions of finite
+  the model is well formed and the state policy is a policy at the draws of the form
+  (`IsPolicyAtDraws`, Section 4.3). In the finite layer, path laws are finite compositions of finite
   kernels. In the measurable layer, they are finite compositions of Mathlib kernels, for example
   via `partialTraj` (Marion 2025). No infinite path spaces and no coinduction are needed.
 
@@ -2230,7 +2232,7 @@ Phase A of Stage 3 has selected a form for its level.
   enumeration; the actions at a label are its menu, in the menu's fixed order; the successors are
   the draws and landings of non-zero weight, each once and in a fixed order; its outcomes are the
   histories, which record the actions. That its output satisfies `GTree.WF` is stated (`TreeViewWF`)
-  under three hypotheses: the model is well formed, the profile is legal, and the label condition
+  under three hypotheses: the model is well formed, the profile is a policy, and the label condition
   holds for the opened players from x₀; perfect recall is not needed. This statement and the
   statement that every leaf is a history from x₀ (`TreeViewLeaves`) hold for the toy model of the
   compiled sketch (Appendix A; since Stage 1 in `SafeAgents/`); in general they are to be proved
@@ -3208,7 +3210,7 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   Pre-event states have the type `X`. Everything lives in the universe `Type`, without universe
   variables. No definition or theorem of the theory asks `X` for a `Fintype`, an enumeration or
   decidable equality: evaluators, checkers and the view ask for decidable equality on `X`, and only
-  the checkers `wfB`, `legalB` and `rankDecreasingB` for an enumeration (L13) (default; question
+  the checkers `wfB`, `isPolicyB` and `rankDecreasingB` for an enumeration (L13) (default; question
   D6).
   *Reason.* It is the layout of the responsibility library's tree type `GTree S O K`; models can
   share states or a signature; no universe argument has to be given by hand. *Rejected.* A `Fintype`
@@ -3345,6 +3347,7 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   `GoalPolicy`, `AimPolicy` and the `capability` built on the last any more, but they are still in
   `Metrics/Goals.lean`, and the note of Checkpoint 1 cites `capability_mapK`. They stay until the
   move of task 2.18, which splits that file (the user: "2 keep"). Nothing new is built on them.
+  Since task 2.18 they are in `Models/Goals.lean`, with `capability` in `Power/Metrics.lean`.
   Open (`notes/model-design.md`, Section 11.1, items 5, 7 and 13): how the record serves goals of
   every kind, how the boundary values of a sequence goal are represented, and the carrier of a goal
   family. Working defaults: a record generic in the type of its goal families; a function of the
@@ -3354,7 +3357,7 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   `FinDist.Charges d a` ("`a` is listed with a non-zero weight"), which needs no decidable equality,
   and every clause about a transition concerns charged draws only. The propositions are the
   reference, and the laws of `WF` and of profiles have Boolean checkers with agreement lemmas
-  (rule 2 of Section 8.1): `wfB_iff`, `legalB_iff`, `isProbB_iff`, `rankDecreasingB_iff`,
+  (rule 2 of Section 8.1): `wfB_iff`, `isPolicyB_iff`, `isProbB_iff`, `rankDecreasingB_iff`,
   `noAbsentMindednessB_iff`, and `mem_histories` for the list of histories; `PerfectRecall`,
   `TreeShaped`, `InstantSubmoves` and `WaypointBeforeEnd` have none yet (Stage 1, where needed).
   Well-formedness of a finite event game form is one predicate, `EventGameForm.WF`, with eight
@@ -3365,9 +3368,9 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   (`RankLaw`). The rank law is the only law on the rank: r(x′) < r(x) for the state x′ after a move
   from x, on transitions of non-zero weight of the undiscounted kernels; pre-event states need no
   rank. Outside well-formedness are named predicates, which a theorem assumes where it needs them,
-  on the histories from a start state `x₀` (default; question D8): that a profile is legal
-  (`Profile.Legal`; L11); the label condition `NoAbsentMindedness who x₀`, which asks only that the
-  labels of the decision moves (moves with at least two actions) of the players in `who` do not
+  on the histories from a start state `x₀` (default; question D8): that a profile is a policy
+  (`Profile.IsPolicy`; L11); the label condition `NoAbsentMindedness who x₀`, which asks only that
+  the labels of the decision moves (moves with at least two actions) of the players in `who` do not
   recur, and nothing of chance, the ambiguity agent, forced moves or closed players; recall at
   decision points (`PerfectRecall`); `TreeShaped`; `InstantSubmoves`; and `WaypointBeforeEnd`.
   *Reason.* One type of kernels serves all uses, each view states exactly what it assumes, and only
@@ -3467,17 +3470,17 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   policy of a mover is the restriction of the profile to the event types that the mover owns, a
   resolution of ambiguity is the policy of the ambiguity agent, and chance has the trivial policy.
   Letting the policy of one mover, or of a group, vary while the rest stays fixed is an update of
-  the profile (`Profile.update`, `updateGroup`). A profile is *legal* (`Profile.Legal`) if at every
-  label only actions of the menu are charged (`OnMenu`) and, where the menu is not empty, the policy
-  is a probability; every signature has a legal profile (`exists_legal`). A state-dependent
-  rule (decision 13) is a profile only if it depends on the state through the information map.
-  *Reason.* Behavioural strategies are primitive (decision 3), a policy must be able to act
-  differently at different event types of one owner, and `OnMenu` at every label makes the staged
-  recursion of L12 local (`Staged.linear_local`). *Rejected.* Policies that read the mover and the
-  information state only; legality only where the menu is not empty (not enough for locality); a
-  probability at every label (no legal profile where a menu is empty). *Test.* Rules of the AI
-  players for decision 13 that do not factor through their information state and cannot be treated
-  under full observation (task 2.1).
+  the profile (`Profile.update`, `updateGroup`). A profile is a policy (`Profile.IsPolicy`) if at
+  every label only actions of the menu are charged (`OnMenu`) and, where the menu is not empty, the
+  policy is a probability; every signature has a profile that is a policy (`exists_isPolicy`). A
+  state-dependent rule (decision 13) is a profile only if it depends on the state through the
+  information map. *Reason.* Behavioural strategies are primitive (decision 3), a policy must be
+  able to act differently at different event types of one owner, and `OnMenu` at every label makes
+  the staged recursion of L12 local (`Staged.linear_local`). *Rejected.* Policies that read the
+  mover and the information state only; the menu condition only where the menu is not empty (not
+  enough for locality); a probability at every label (no profile is a policy where a menu is empty).
+  *Test.* Rules of the AI players for decision 13 that do not factor through their information state
+  and cannot be treated under full observation (task 2.1).
   Open (Stage 2, task 2.1; core-design question 8; question C1): joint goal-conditioned policies for
   profiles of goals are not in the sketch. Default: they are encoded by a chance move that draws the
   profile of goals into the state.
@@ -3488,8 +3491,8 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   believed players (`InfoPolicy`, lifted by `liftInfo`). The open point of core-design question 8
   lapses (Section 5.2; `notes/model-design.md`, Section 3).
   Open (`notes/model-design.md`, Section 11.1, items 3 and 4): where a state policy or a believed
-  policy must be legal, and the conditional laws of a joint policy at prefixes of mass 0. Working
-  defaults: at the draws of the form only (`LegalAtDraws`); the law of that entry alone.
+  policy must be a policy, and the conditional laws of a joint policy at prefixes of mass 0. Working
+  defaults: at the draws of the form only (`IsPolicyAtDraws`); the law of that entry alone.
   Result (task 2.1 (a), 3 December 2026): the goal-averaging measure of Section 5.5 is indexed by
   the state, so the average of a human's goal-conditioned policies is a profile only if the measure
   reads the state through that human's information map (`PowerData.AvgReadsInfo`), and then only
@@ -3524,7 +3527,7 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
 - **L13. Enumerations** (fixed in Stage 0; tested by the trial definitions of Stage 2). A type is
   enumerated by the class `Enum`: a complete list `elems` of its elements, in a fixed order and
   without repetitions (`complete`, `nodup`). No definition or theorem of the theory asks for it;
-  only the checkers `wfB`, `legalB` and `rankDecreasingB` do, and the signature carries no
+  only the checkers `wfB`, `isPolicyB` and `rankDecreasingB` do, and the signature carries no
   enumeration (default; question D6). `Enum.ofFinEnum` turns a Mathlib `FinEnum` into an `Enum`.
   *Reason.* Lean's kernel evaluates checks over a plain list, and models with very many states need
   no enumeration (L2, L15). *Rejected.* `Fintype` (no order); Mathlib's `FinEnum` as the class (its
@@ -3538,15 +3541,15 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   path law `pathLaw` (from a start state: `pathLawFrom`) is a weighted list of histories; with
   enough fuel they end at terminal states (a lemma that it lists exactly the complete histories is
   open, Stage 1), and its denotation is a probability for a well-formed model and a
-  legal profile (`pathLaw_isProb`, `pathLawFrom_isProb`). The reach probability of a node of the
-  extensive-form view is `prefixMass`, the mass of the histories that extend a prefix; `pathWeight`
-  is the product of the weights of the moves. *Reason.* Goals and contributions refer to actions
-  (decision 10), and the extensive-form view needs the probability of reaching each node from the
-  start state. *Rejected.* A law of the state after n moves (it loses its mass at terminal states
-  and forgets the actions). *Test.* A path-level quantity of Stage 2 on a model whose histories
-  cannot be listed, such as the likelihood of an event on a model whose paths meet again (task 2.5);
-  then the path law is defined on the reference layer by recursion on the rank, with the list as its
-  computing form.
+  profile that is a policy (`pathLaw_isProb`, `pathLawFrom_isProb`). The reach probability of a node
+  of the extensive-form view is `prefixMass`, the mass of the histories that extend a prefix;
+  `pathWeight` is the product of the weights of the moves. *Reason.* Goals and contributions refer
+  to actions (decision 10), and the extensive-form view needs the probability of reaching each node
+  from the start state. *Rejected.* A law of the state after n moves (it loses its mass at terminal
+  states and forgets the actions). *Test.* A path-level quantity of Stage 2 on a model whose
+  histories cannot be listed, such as the likelihood of an event on a model whose paths meet again
+  (task 2.5); then the path law is defined on the reference layer by recursion on the rank, with the
+  list as its computing form.
   Open (Stage 1): that the two agree is stated (`PrefixWeightAgrees`), not proved.
   Amendment (approved in ruling 12; recorded with the batch of 9 and 10 December 2026): the path law
   takes a state policy, and so do `moveWeight`, `pathWeight` and `PrefixWeightAgrees`
@@ -3752,8 +3755,9 @@ Lake libraries outside the default build, each with an axiom audit of its own
 The compiled sketch of the finite core made in Stage 0 (Appendix A; since Stage 1 in `SafeAgents/`,
 nine files; L1 to L7, L10 to L16) is the starting point of Stage 1. Its reference layer goes to
 `Core/Dist`, its table evaluator to `Core/Eval`, its game form, profiles, path law and staged
-recursion to `Core/Fin`, its goal labels and first metrics to `Metrics/`, and its tree view and its
-bridges of distributions to `Models/EFG` and `Bridges/Mathlib`; the module names of the sketch are
+recursion to `Core/Fin`, its goal labels and first metrics to `Metrics/` (split by task 2.18
+between `Models/Goals` and `Power/Metrics`), and its tree view and its bridges of distributions to
+`Models/EFG` and `Bridges/Mathlib`; the module names of the sketch are
 not kept. The tree view stays in `Trial/CoreSketch/Views.lean` until task 2.3, because it is
 compiled against a structural copy of the library's tree type, which the main library should not
 carry. Working default for Stage 1: the core files are built in the design's order, the reference
@@ -3798,12 +3802,14 @@ namespaces of the strand libraries are `SafeAgents.Power`, `SafeAgents.Steerabil
 
 **Existing files and the batch move** (task 2.18). Of the modules of the table, these exist since
 Stage 1: `Core/Dist` (three files), `Core/Linear`, `Core/Eval`, `Core/Fin`, `Bridges/Mathlib`,
-`Examples/` (two files) and the file `Metrics/Goals.lean`, which holds goal labels, meaning maps,
+`Examples/` (two files) and the file `Metrics/Goals.lean`, which held goal labels, meaning maps,
 the humans' policy models and the first quantities of the linear machinery (discounted first-hit
-probabilities, sequence capabilities). Only this last file moves: task 2.18 splits it between
-`Models/Goals` and `Power/Metrics`, and the folder `Metrics/` of Stage 1 ceases to exist. Until then
-every document cites the existing files by their present paths, and a text that names `Metrics/`, as
-the paragraph above on the compiled sketch does and as the registers do, means this file.
+probabilities, sequence capabilities). Only this last file moved: task 2.18 (14 December 2026)
+split it between `Models/Goals.lean` and `Power/Metrics.lean`, with the root files
+`SafeAgents/Models.lean` and `SafeAgents/Power.lean`, and the folder `Metrics/` of Stage 1 ceased
+to exist. The declarations kept their names, so those of `Power/Metrics.lean` are in the namespace
+`SafeAgents.EventGameForm`, not in `SafeAgents.Power`. A text that names `Metrics/`, as the
+paragraph above on the compiled sketch does and as the registers do, means this file.
 
 Answered (question A1, 3 December 2026; register DR-2): the responsibility library is the Lake
 library `Responsibility` of this repository, outside the default build (Section 8.6); the first
@@ -4012,9 +4018,9 @@ linear backward-induction machinery that every linear metric will use.
   gains one on `hold` (L4, L7).
 - 1.3 Policies, policy profiles and resolutions of ambiguity; closing a model,
   Q^ω = R^ω ∘ π ∘ L; path laws as finite compositions. A policy reads the label, that is the event
-  type and the owner's information state; a profile is legal if at every label it puts weight
-  only on the menu and, where the menu is not empty, is a probability distribution (L11)
-  (default; question D3). A
+  type and the owner's information state; a profile is a policy (`Profile.IsPolicy`) if at every
+  label it puts weight only on the menu and, where the menu is not empty, is a probability
+  distribution (L11) (default; question D3). A
   resolution of ambiguity is a policy of the ambiguity agent on its information states; the
   extensive-form view resolves ambiguity per history instead (default; question B6). Histories
   record the actions taken, so that path laws and goals can refer to them (Section 5.1).
@@ -4280,7 +4286,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   Done (12 December 2026; specification and result in `notes/steerability.md`):
   `Trial/Steer/Strategic.lean` and `Trial/Steer/Sequential.lean`; the tests of L6 (goals that
   read actions, by an automaton) and L12 (the prevention capability and the worst-path product are
-  local) pass without a core change; the strand reads nothing of `Metrics/Goals.lean` (task 2.18);
+  local) pass without a core change; the strand reads nothing of `Metrics/Goals.lean` (task 2.18;
+  since then `Models/Goals.lean` and `Power/Metrics.lean`);
   the statements of the note are left for task 4.5; questions C30 and C31 have no working default.
 - 2.3 Responsibility: the unfolding into the tree type of `responsibility_theory`, from a start
   state and for a given set of opened movers (default; question C5). It assumes the label
@@ -4292,9 +4299,9 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   (default; question B6). The compiled sketch has the unfolding (L16): it takes the model, the
   opened movers, a profile for the others and the start state; its labels are those that occur
   from the start state, so the label type needs no enumeration; that its output is well formed
-  is stated under the well-formedness of the model, the legality of the profile and the label
-  condition (`TreeViewWF`), and so is that its leaves are histories (`TreeViewLeaves`). The trial
-  file uses the library's own tree type, and the two statements are proved here, once the
+  is stated under the well-formedness of the model, the condition that the profile is a policy and
+  the label condition (`TreeViewWF`), and so is that its leaves are histories (`TreeViewLeaves`).
+  The trial file uses the library's own tree type, and the two statements are proved here, once the
   library is a dependency (Open (Stage 2, trial of task 2.3)).
   Further: one of the library's responsibility degrees applied, unchanged, to an unfolded model,
   with an example over ℚ that the kernel evaluates, as a test of the evaluation route (L15) and
@@ -4387,7 +4394,7 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   coincide are resolved by a fixed order plus hidden information.
   Done (12 December 2026; specification and result in `notes/design-examples.md`):
   `Trial/Examples/Design.lean`, all proved, no core change. (a) With an example of this step (the
-  note's remark is not public): equal return laws under every legal policy, counts 21/16 against
+  note's remark is not public): equal return laws under every policy, counts 21/16 against
   173/128, constants 5/4 against 41/32, kernels 1/16 against 9/128. (b) 5/4 against 7/4 with every
   move a waypoint. (c) The closed form for every n, unbounded without flags, 1 + (gⁿ)² with them.
   The pitfalls: uniformisation keeps GAC (the Laplace identity at every rate) and changes the count
@@ -4458,6 +4465,22 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   of the trial files; and every citation of a moved declaration in the documents, the checkpoint
   notes included, each of which gets a dated line saying that its paths were updated. It is made as
   one commit through the gate, with `scripts/check_cites.py` passing (rules 10, 19 and 30).
+  Done (14 December 2026): `SafeAgents/Metrics/Goals.lean` is split into
+  `SafeAgents/Models/Goals.lean` (`Meaning`, `GoalSpec`, `GoalPolicy`, `AimPolicy`) and
+  `SafeAgents/Power/Metrics.lean` (`hit`; `gac` with `gacBelow`, `gacKernel`, `gacStaged`,
+  `gacTable`, `gacMinOver`, `gacMaxOver`, `gacChoiceTable`; `Leg`, `seqKernel`, `seqConst`,
+  `seqCap`; `capability`; every lemma with its definition, the transfer lemmas included), under
+  the root files `SafeAgents/Models.lean` and `SafeAgents/Power.lean`. No statement and no name
+  changed, so nothing is added to `NAMES.md` as a rename; the trial of task 2.2 found that
+  steerability reads none of the quantities, so they are candidates of `Power`. Check 4 of
+  `scripts/check_sources.py` enforces the layers (the core; `Models/` and `Axiomatics/`; the strand
+  libraries; `Rules/` and `Bridges/`; `Examples/`). The import lines of `Examples/Toy.lean` and of
+  six trial files, and the paths of the documents, were updated on the same day, each document
+  with a dated line. The same batch applied ruling 61: `Profile.Legal`, `legalB` and `exists_legal`
+  are `Profile.IsPolicy`, `isPolicyB` and `exists_isPolicy`, with `StatePolicy.IsPolicy`,
+  `StatePolicy.IsPolicyAtDraws`, `InfoPolicy.IsPolicyOn`, the trial's `Profile.IsPolicyFor` and
+  every lemma whose name contained `legal`, in the core, the trial files and the documents; the
+  docstrings say "a policy" or "on the menu"; `NAMES.md` lists each rename. No statement changed.
 - 2.19 The independent parallel evolution (ruling 47). The user: "two models evolving on the same
   continuous time axis independently side by side, with a race between their decision points
   determining who moves next and in which of the two models." It is the product that the user's
@@ -4670,8 +4693,9 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   (7) The goal is a characterisation; if it is not reached, the result is the impossibility theorems
   and the Pareto front of the candidates over the axioms and their weakenings, and the choice is
   made there. No formula is adopted as a metric before then. The discounted first-hit probabilities
-  and sequence capabilities of `Metrics/Goals.lean` (Stage 1; moved by task 2.18) are quantities of
-  the linear machinery; in Stage 3 they are candidates like any other, not the adopted GAC.
+  and sequence capabilities of `Power/Metrics.lean` (Stage 1, in `Metrics/Goals.lean` until task
+  2.18) are quantities of the linear machinery; in Stage 3 they are candidates like any other, not
+  the adopted GAC.
 
   The necessity proofs share three representation results, used as named hypotheses (rule 8a): (Q1)
   the quasi-arithmetic representation, Φ = F(Σ f(xᵢ)) on finite lists (additive separability) and
@@ -4907,11 +4931,11 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   responsibility. Since the tree type is reused, its responsibility degrees apply to unfolded models
   without any further bridge. The compiled sketch (L16) fixes the arguments (the model, the opened
   movers, a profile for the closed movers, the start state) and states the first two results under
-  the well-formedness of the model, the legality of the profile and the label condition: the output
-  satisfies `GTree.WF` (`TreeViewWF`), and every leaf is a history from x₀ (`TreeViewLeaves`). Both
-  are to be proved in the trial file of task 2.3 (Open (Stage 2, trial of task 2.3)). This task adds
-  the correctness of likelihoods and reach probabilities; for the latter the core defines the
-  probability of a history prefix under the path law (L14).
+  the well-formedness of the model, the condition that the profile is a policy and the label
+  condition: the output satisfies `GTree.WF` (`TreeViewWF`), and every leaf is a history from x₀
+  (`TreeViewLeaves`). Both are to be proved in the trial file of task 2.3 (Open (Stage 2, trial of
+  task 2.3)). This task adds the correctness of likelihoods and reach probabilities; for the latter
+  the core defines the probability of a history prefix under the path law (L14).
 - 4.2 Apply existing theorems of `responsibility_theory` to unfolded models directly, without
   re-proving or copying them. Nearly all of them assume the library's well-formedness `GTree.WF`,
   whose structural part is the label condition of task 4.1, not perfect recall
@@ -5960,19 +5984,21 @@ The finite core was designed in Stage 0 (task 0.5) as Lean files that compile wi
 `v4.36.0`: nine files, with no `sorry` and no added axiom. Section 6.2 records its decisions (L1 to
 L7, L10 to L16). Since the start of Stage 1 the sketch is the main library: its files are the
 modules `SafeAgents.Core.Dist.Meas`, `SafeAgents.Core.Dist.FinDist`, `SafeAgents.Core.Linear`,
-`SafeAgents.Core.Eval`, `SafeAgents.Core.Fin`, `SafeAgents.Metrics.Goals`, `SafeAgents.Examples.Toy`
-and `SafeAgents.Bridges.Mathlib` (in the sketch: `Trial.CoreSketch.Meas`, `Dist`, `Linear`, `Eval`,
+`SafeAgents.Core.Eval`, `SafeAgents.Core.Fin`, the module of the first metrics (since task 2.18
+`SafeAgents.Models.Goals` and `SafeAgents.Power.Metrics`), `SafeAgents.Examples.Toy` and
+`SafeAgents.Bridges.Mathlib` (in the sketch: `Trial.CoreSketch.Meas`, `Dist`, `Linear`, `Eval`,
 `Game`, `Metric`, `Toy` and `Bridges`), to which the batch of 9 and 10 December 2026 added
 `SafeAgents.Core.Wait`; the tree view and the set-valued operator stay in
 `Trial/CoreSketch/Views.lean` until task 2.3. The namespace is `SafeAgents`. The blocks below are
 quoted verbatim from these files as they are after that batch. `Charges` and `toFinsupp` are in
 namespace `FinDist`; `isTerminal`, `IsMove`, `WF` and `Staged` are in namespace `EventGameForm`,
 with the variables `{S : GameSig} {X K : Type} (G : EventGameForm S X K)`; `OnMenu` and `Legal` are
-in namespace `Profile`, and `LegalAtDraws` is in namespace `StatePolicy`. Laws are predicates on the
-data (L7), as well-formedness is in `responsibility_theory` (`GTree.WF`, with the lemmas
-`GTree.wf_decision_iff`, `GTree.wf_chance_iff` and `GTree.wf_ambiguity_iff`). Ids such as (C9) or
-(F8) in the doc comments name the constraints that the core design had to meet; `DECISIONS.md` lists
-them.
+in namespace `Profile`, and `LegalAtDraws` is in namespace `StatePolicy`; since task 2.18 they are
+`Profile.IsPolicy` and `StatePolicy.IsPolicyAtDraws` (ruling 61), and the blocks keep the names of
+that batch. Laws are predicates on the data (L7), as well-formedness is in `responsibility_theory`
+(`GTree.WF`, with the lemmas `GTree.wf_decision_iff`, `GTree.wf_chance_iff` and
+`GTree.wf_ambiguity_iff`). Ids such as (C9) or (F8) in the doc comments name the constraints that
+the core design had to meet; `DECISIONS.md` lists them.
 
 With that batch the type parameter `Rate` and the fields `disc` and `occ` went. The form stores for
 every move the law of its waiting time (`hold : Move S X → WaitLaw K`), and the clauses of
@@ -6256,7 +6282,8 @@ structure Staged (G : EventGameForm S X K) (β γ δ : Type) where
   land : (x : X) → (e : S.E) → (y : X) → (a : S.A) → (X → β) → γ
 ```
 
-Module `SafeAgents.Metrics.Goals`: the meaning of a goal label (L6).
+Module `SafeAgents.Models.Goals` (until task 2.18 part of the module of the first metrics): the
+meaning of a goal label (L6).
 
 ```lean
 /-- the meaning of a goal label -/

@@ -3,6 +3,14 @@
 Draft for `notes/gametheory.md`, 3 December 2026. Status: draft for Checkpoint 0. Nothing in it was
 compiled; the items that need one small build are listed in Section 8.2.
 
+*14 December 2026: names updated for ruling 61 (task 2.18): `Profile.Legal`, `legalB`,
+`exists_legal`, `StatePolicy.Legal`, `StatePolicy.LegalAtDraws`, `InfoPolicy.LegalOn`,
+`Profile.LegalFor` and the lemmas whose names contained `legal` are now `Profile.IsPolicy`,
+`isPolicyB`, `exists_isPolicy`, `StatePolicy.IsPolicy`, `StatePolicy.IsPolicyAtDraws`,
+`InfoPolicy.IsPolicyOn`, `Profile.IsPolicyFor` and the same names with `isPolicy` (listed in
+`NAMES.md`); no statement changed beyond the names. In this note "legal" is mostly GameTheory's
+word (`IsLegalJoint`, `LegalOption`); said of a profile of this library, it means "a policy".*
+
 ## Summary
 
 - **What it is.** A Lean 4 library for finite and discrete game theory by one author, Apache 2.0, on
@@ -1002,7 +1010,7 @@ definable without a subtype of states and without a law on uncharged arguments. 
 trial reports what L7 lacks.
 
 **Existing declarations it builds on.** `EventGameForm`, `EventGameForm.WF`, `Profile`,
-`Profile.Legal`, `EventGameForm.mapK`, `EventGameForm.pathLawFrom`, `EventGameForm.endState`
+`Profile.IsPolicy`, `EventGameForm.mapK`, `EventGameForm.pathLawFrom`, `EventGameForm.endState`
 (`SafeAgents/Core/Fin.lean`); `Meas.toPMFReal` (`SafeAgents/Bridges/Mathlib.lean`); the toy model
 `Toy.game` and `Toy.prof` (`SafeAgents/Examples/Toy.lean`); the sketch data named above. Considered
 and not used: `EventGameForm.stepAtPMF`, which is the closed kernel with an added absorbing state,

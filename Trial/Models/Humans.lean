@@ -59,16 +59,16 @@ abbrev HumanModel.believed (H : HumanModel S F A X K) : S.M → Bool :=
 /-! ## Section 6.2: its laws
 
 Stated for a form, and used at the form inside the world model (Section 4.2).  They read the goal
-families through `fam` and ask nothing of a volume; legality is that of Section 3.4. -/
+families through `fam` and ask nothing of a volume; being a policy is as in Section 3.4. -/
 
 structure HumanModel.WF [Semiring K] [PartialOrder K] (G : EventGameForm S X K)
     (fam : F → GoalFamily Γ A M) (H : HumanModel S F A X K) : Prop where
   own_player : ∀ i, H.own i = true → S.kind i = Kind.player
   relevant_nodup : ∀ x, (H.relevant x).Nodup
   relevant_believed : ∀ x, ∀ h ∈ H.relevant x, H.believed h = true
-  joint_legal : H.joint.LegalOn G H.believed
-  cond_legal : ∀ x, ∀ h ∈ H.relevant x, ∀ g, (fam (H.goals h)).carrier g →
-    ∀ a ∈ (fam (H.goals h)).aims g, (H.cond h a).LegalOn G H.believed
+  joint_isPolicy : H.joint.IsPolicyOn G H.believed
+  cond_isPolicy : ∀ x, ∀ h ∈ H.relevant x, ∀ g, (fam (H.goals h)).carrier g →
+    ∀ a ∈ (fam (H.goals h)).aims g, (H.cond h a).IsPolicyOn G H.believed
 
 /-- the policy under which the model is evaluated while `h` aims at `a` -/
 def HumanModel.aimed (H : HumanModel S F A X K) (G : EventGameForm S X K) (π : Profile S K)
@@ -80,17 +80,17 @@ def HumanModel.plain (H : HumanModel S F A X K) (G : EventGameForm S X K) (π : 
     StatePolicy S X K :=
   G.closeWith H.own π H.joint
 
-theorem HumanModel.aimed_legal [Semiring K] [PartialOrder K] {G : EventGameForm S X K}
+theorem HumanModel.aimed_isPolicy [Semiring K] [PartialOrder K] {G : EventGameForm S X K}
     {fam : F → GoalFamily Γ A M} {H : HumanModel S F A X K} (hH : H.WF G fam) {π : Profile S K}
-    (hπ : π.Legal) {x : X} {h : S.M} (hh : h ∈ H.relevant x) {g : Γ}
+    (hπ : π.IsPolicy) {x : X} {h : S.M} (hh : h ∈ H.relevant x) {g : Γ}
     (hg : (fam (H.goals h)).carrier g) {a : A} (ha : a ∈ (fam (H.goals h)).aims g) :
-    (H.aimed G π h a).LegalAtDraws G :=
-  G.closeWith_legal H.own hπ (hH.cond_legal x h hh g hg a ha)
+    (H.aimed G π h a).IsPolicyAtDraws G :=
+  G.closeWith_isPolicy H.own hπ (hH.cond_isPolicy x h hh g hg a ha)
 
-theorem HumanModel.plain_legal [Semiring K] [PartialOrder K] {G : EventGameForm S X K}
+theorem HumanModel.plain_isPolicy [Semiring K] [PartialOrder K] {G : EventGameForm S X K}
     {fam : F → GoalFamily Γ A M} {H : HumanModel S F A X K} (hH : H.WF G fam) {π : Profile S K}
-    (hπ : π.Legal) : (H.plain G π).LegalAtDraws G :=
-  G.closeWith_legal H.own hπ hH.joint_legal
+    (hπ : π.IsPolicy) : (H.plain G π).IsPolicyAtDraws G :=
+  G.closeWith_isPolicy H.own hπ hH.joint_isPolicy
 
 /-! ## Section 6.3: named properties
 
@@ -168,7 +168,7 @@ that is relevant at some state (Section 6.6). -/
 
 /-- the record is uncorrelated at the draws: the joint law, and the law under every aim of a goal
 in the carrier of a human who is relevant at some state (draws exist only at states that are
-not terminal); as `OthersIgnoreAim` and `cond_legal` are restricted -/
+not terminal); as `OthersIgnoreAim` and `cond_isPolicy` are restricted -/
 def HumanModel.UncorrelatedAtDraws [Semiring K] (H : HumanModel S F A X K)
     (G : EventGameForm S X K) (fam : F → GoalFamily Γ A M) : Prop :=
   H.joint.UncorrelatedAtDraws G H.believed ∧

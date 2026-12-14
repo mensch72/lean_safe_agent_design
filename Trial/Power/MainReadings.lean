@@ -11,7 +11,7 @@ The specification is `notes/main-domain.md`, Sections 1.4, 3 and 4, with rulings
 domain (`MainSit`): a model with the witnesses of `IsMain`, and the robot's profile.  The profile
 is the robot's planned policy, the basis of the readings under ruling 63; the other bases are
 stated in `Trial/Power/Bases.lean`, not here.  A situation is admissible (`MainSit.Adm`) if the
-clauses of `IsMain` hold, the profile is legal and weak coverage holds under it.  The discount
+clauses of `IsMain` hold, the profile is a policy and weak coverage holds under it.  The discount
 rule, which every general object takes, is fixed with the readings (`RuleFamily`).
 
 The helpers for laws and sequences of values (`valueLaw`, `RaisesLaw`, `NearLaw`, `NearList`,
@@ -128,10 +128,10 @@ namespace MainSit
 
 variable {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **an admissible situation**: the clauses of the main domain, a legal profile, and weak
-coverage under it -/
+/-- **an admissible situation**: the clauses of the main domain, a profile that is a policy, and
+weak coverage under it -/
 def Adm (σ : MainSit K) : Prop :=
-  IsMain σ.W σ.H σ.r σ.humans σ.start σ.t σ.τ ∧ σ.π.Legal ∧
+  IsMain σ.W σ.H σ.r σ.humans σ.start σ.t σ.τ ∧ σ.π.IsPolicy ∧
     WeakCoverage σ.W σ.H σ.π σ.humans σ.start
 
 /-- the set of states of the goal `g` of `h` -/

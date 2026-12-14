@@ -242,11 +242,11 @@ theorem foldl_pmax_apply {α : Type} (F : α → Q → K) (q : Q) :
 
 end AutoOpt
 
-/-- **The state-wise maximum is a ceiling** (D11): for a family of policies legal at the draws of
-a well-formed form, the value under the family is at most the optimum -/
+/-- **The state-wise maximum is a ceiling** (D11): for a family of policies that are policies at
+the draws of a well-formed form, the value under the family is at most the optimum -/
 theorem autoStaged_le_autoOpt [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     (G : EventGameForm S X K D) [WaitWF D] (hG : G.WF) (τ : Q → StatePolicy S X K)
-    (hτ : ∀ q, (τ q).LegalAtDraws G) (next : Q → Move S X → Option Q) (acc : Q → Bool)
+    (hτ : ∀ q, (τ q).IsPolicyAtDraws G) (next : Q → Move S X → Option Q) (acc : Q → Bool)
     (who : S.M → Bool) (x : X) (q : Q) :
     (autoStaged G τ next acc).value 0 x q ≤ (autoOpt G τ next acc who).value 0 x q := by
   refine rankFix_rel (fun f g : Q → K => ∀ q, f q ≤ g q) G.rank (fun _ _ => le_rfl)
@@ -381,10 +381,10 @@ theorem prevCapOpt_eq [Semiring K] [LinearOrder K] (G : EventGameForm S X K D) (
   unfold prevCapOpt prevOptValue
   rw [autoOpt_eq G hG τ hτ _ _ _ 0 x]
 
-/-- **the state-wise maximum is a ceiling** (D11): for every family legal at the draws -/
+/-- **the state-wise maximum is a ceiling** (D11): for every family that is a policy at the draws -/
 theorem prevCap_le_prevCapOpt [Field K] [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D]
     (G : EventGameForm S X K D) (hG : G.WF) (h r : S.M) (cellOf : S.A → C)
-    (τ : PrevState C → StatePolicy S X K) (hτ : ∀ q, (τ q).LegalAtDraws G) (g : List C)
+    (τ : PrevState C → StatePolicy S X K) (hτ : ∀ q, (τ q).IsPolicyAtDraws G) (g : List C)
     (x : X) : prevCap G r cellOf τ g x ≤ prevCapOpt G h r cellOf τ g x :=
   autoStaged_le_autoOpt G hG τ hτ _ _ _ x (true, g)
 
@@ -392,11 +392,11 @@ theorem prevCap_le_prevCapOpt [Field K] [LinearOrder K] [IsStrictOrderedRing K] 
 its moves, a family of state policies of `h` that read its information attains the optimum -/
 theorem prevCapOpt_attained [Field K] [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D]
     (G : EventGameForm S X K D) (hG : G.WF) (h r : S.M) (cellOf : S.A → C)
-    (τ : PrevState C → StatePolicy S X K) (hτ : ∀ q, (τ q).LegalAtDraws G)
+    (τ : PrevState C → StatePolicy S X K) (hτ : ∀ q, (τ q).IsPolicyAtDraws G)
     (hinj : ∀ x x' p p', (G.pre x).Charges p → (G.pre x').Charges p' → S.owner p.1 = h →
       S.owner p'.1 = h → G.info h p.2 = G.info h p'.2 → p.2 = p'.2)
     (g : List C) (x : X) :
-    ∃ τ' : PrevState C → StatePolicy S X K, (∀ q, (τ' q).LegalAtDraws G) ∧
+    ∃ τ' : PrevState C → StatePolicy S X K, (∀ q, (τ' q).IsPolicyAtDraws G) ∧
       (∀ q, (τ' q).ReadsInfo G fun i => decide (i = h)) ∧
       (∀ q e, S.owner e ≠ h → τ' q e = τ q e) ∧
       prevCap G r cellOf τ' g x = prevCapOpt G h r cellOf τ g x := by
@@ -1323,7 +1323,7 @@ end LayeredModel
 /-- **the automaton value is the probability of the accepted histories** under the core's path
 law, for a family that does not depend on the automaton state (L6, L14) -/
 theorem autoValue_eq_pathLaw [Field K] [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D]
-    (G : EventGameForm S X K D) (hG : G.WF) (σ : StatePolicy S X K) (hσ : σ.LegalAtDraws G)
+    (G : EventGameForm S X K D) (hG : G.WF) (σ : StatePolicy S X K) (hσ : σ.IsPolicyAtDraws G)
     (next : Q → Move S X → Option Q) (acc : Q → Bool) (x : X) (q : Q) :
     (autoStaged G (fun _ => σ) next acc).value 0 x q
       = ((G.pathLawFrom σ x).filter (autoAccepts next acc q)).mass := by

@@ -99,7 +99,7 @@ structure IsMain [Ring K] [PartialOrder K] (W : WorldModel S X K)
     (start : X → Bool) (t τ : X → ℤ) : Prop where
   /-- the game form is well-formed -/
   gameWF : W.toEventGameForm.WF
-  /-- the laws of the record (with legality at the draws) and of its goal sets -/
+  /-- the laws of the record (its joint policies are policies at the draws) and of its goal sets -/
   dataWF : H.WF W.toEventGameForm GoalSet.toGoalFamily ∧ ∀ h ∈ humans, (H.goals h).WF
   /-- the flat case: every goal has the volume 1 -/
   flat : H.Unweighted
@@ -388,9 +388,9 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K] {W : WorldModel S X K
   {t τ : X → ℤ}
 
 /-- **adding a reach goal keeps the clauses of the main domain**: the new goal has the volume 1,
-and the believed joint policy for it is legal on the believed players -/
+and the believed joint policy for it is a policy on the believed players -/
 theorem IsMain.addGoal (hM : IsMain W H r humans start t τ) (h : S.M) (tg : X → Bool)
-    {σ : InfoPolicy S K} (hσ : σ.LegalOn W.toEventGameForm H.believed) :
+    {σ : InfoPolicy S K} (hσ : σ.IsPolicyOn W.toEventGameForm H.believed) :
     IsMain W (H.addGoal h (Meaning.reach tg) 1 σ) r humans start t τ where
   gameWF := hM.gameWF
   dataWF := ⟨HumanModel.addGoal_wf hM.dataWF.1 h _ 1 hσ, fun i hi =>
@@ -466,8 +466,8 @@ theorem expect_moveLawAt (w : Move S X → K) (σ : StatePolicy S X K) (x : X) (
   simp [moveLawAt, FinDist.reweight, FinDist.expect, List.map_map, Function.comp_def]
 
 /-- **a capability below the start state is not negative**, for weights in `[0, 1]`, a policy
-legal at the draws and a continuation that is not negative -/
-theorem gacBelow_nonneg (hG : G.WF) (hσ : σ.LegalAtDraws G) {w : Move S X → K}
+at the draws and a continuation that is not negative -/
+theorem gacBelow_nonneg (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) {w : Move S X → K}
     (hw : G.UnitWeight w) {cont : X → K} (hc : ∀ x, 0 ≤ cont x) :
     ∀ x, 0 ≤ G.gacBelow w σ g cont x := by
   intro x
@@ -488,9 +488,9 @@ theorem gacBelow_nonneg (hG : G.WF) (hσ : σ.LegalAtDraws G) {w : Move S X → 
       exact ih _ (hx ▸ hr) _ rfl
 
 /-- **a capability with positive weights is positive where the reach probability is**: below
-the start state, under a policy legal at the draws, with weights in `(0, 1]` and the
+the start state, under a policy at the draws, with weights in `(0, 1]` and the
 continuation 0 -/
-theorem gacBelow_pos (hG : G.WF) (hσ : σ.LegalAtDraws G) {w : Move S X → K}
+theorem gacBelow_pos (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) {w : Move S X → K}
     (hw : G.UnitWeight w) (hpos : ∀ m, G.IsMove m → 0 < w m) :
     ∀ x, 0 < G.gacBelow (fun _ => 1) σ g (fun _ => 0) x → 0 < G.gacBelow w σ g (fun _ => 0) x := by
   have hw1 : G.UnitWeight fun _ => (1 : K) := fun _ _ => ⟨zero_le_one, le_rfl⟩
@@ -531,7 +531,7 @@ theorem gacBelow_pos (hG : G.WF) (hσ : σ.LegalAtDraws G) {w : Move S X → K}
     · exact gacBelow_nonneg hG hσ hw (fun _ => le_rfl) _
 
 /-- **the capability with positive weights is positive where the reach probability is** -/
-theorem gac_pos (hG : G.WF) (hσ : σ.LegalAtDraws G) {w : Move S X → K} (hw : G.UnitWeight w)
+theorem gac_pos (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) {w : Move S X → K} (hw : G.UnitWeight w)
     (hpos : ∀ m, G.IsMove m → 0 < w m) (x : X)
     (h1 : 0 < G.gac (fun _ => 1) σ g (fun _ => 0) x) : 0 < G.gac w σ g (fun _ => 0) x := by
   unfold gac at h1 ⊢
@@ -540,7 +540,7 @@ theorem gac_pos (hG : G.WF) (hσ : σ.LegalAtDraws G) {w : Move S X → K} (hw :
   · exact gacBelow_pos hG hσ hw hpos x h1
 
 /-- the capability is not negative -/
-theorem gac_nonneg (hG : G.WF) (hσ : σ.LegalAtDraws G) {w : Move S X → K} (hw : G.UnitWeight w)
+theorem gac_nonneg (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) {w : Move S X → K} (hw : G.UnitWeight w)
     (x : X) : 0 ≤ G.gac w σ g (fun _ => 0) x := by
   unfold gac
   split_ifs
@@ -567,8 +567,8 @@ theorem HumanModel.cap_listed {G : EventGameForm S X K} {w : Move S X → K} {π
   funext x
   simp only [HumanModel.cap, hl, GoalSet.listed, HumanModel.capability]
 
-/-- the capability of a listed reach goal under a legal robot policy is not negative -/
-theorem IsMain.cap_nonneg (hM : IsMain W H r humans start t τ) {π : Profile S K} (hπ : π.Legal)
+/-- the capability of a listed reach goal under a robot policy that is a policy is not negative -/
+theorem IsMain.cap_nonneg (hM : IsMain W H r humans start t τ) {π : Profile S K} (hπ : π.IsPolicy)
     {w : Move S X → K} (hw : W.toEventGameForm.UnitWeight w) {h : S.M} (hh : h ∈ humans)
     {goals : List Γ} {target : Γ → X → Bool} {volume : Γ → K}
     (hl : H.goals h = GoalSet.listed goals target volume) {g : Γ} (hg : g ∈ goals) (x : X) :
@@ -576,17 +576,17 @@ theorem IsMain.cap_nonneg (hM : IsMain W H r humans start t τ) {π : Profile S 
   have hc : (H.goals h).carrier g := by rw [hl]; exact hg
   have hr : h ∈ H.relevant x := by rw [hM.relevant_eq]; exact hh
   have ha : g ∈ (H.goals h).aims g := by rw [hl]; exact List.mem_singleton_self g
-  have hσ := H.aimed_legal hM.dataWF.1 hπ hr hc ha
+  have hσ := H.aimed_isPolicy hM.dataWF.1 hπ hr hc ha
   rw [HumanModel.cap_listed hl]
   exact EventGameForm.gac_nonneg hM.gameWF hσ hw x
 
 /-- **under weak coverage the paper's sum of powers of capabilities is positive at every start
-state** (`notes/main-domain.md`, (M5)): for a legal robot policy under which weak coverage holds,
-weights in `(0, 1]` (the paper's discount factors) and every exponent `ζ`, the sum over the listed
-goals of a counted human of the capabilities to the power `ζ` is positive, so its logarithm, the
-paper's individual power, is finite -/
+state** (`notes/main-domain.md`, (M5)): for a robot policy that is a policy and under which weak
+coverage holds, weights in `(0, 1]` (the paper's discount factors) and every exponent `ζ`, the sum
+over the listed goals of a counted human of the capabilities to the power `ζ` is positive, so its
+logarithm, the paper's individual power, is finite -/
 theorem WeakCoverage.paper_pos (hM : IsMain W H r humans start t τ) {π : Profile S K}
-    (hπ : π.Legal) (hwc : WeakCoverage W H π humans start) {w : Move S X → K}
+    (hπ : π.IsPolicy) (hwc : WeakCoverage W H π humans start) {w : Move S X → K}
     (hw : W.toEventGameForm.UnitWeight w) (hpos : ∀ m, W.IsMove m → 0 < w m) (ζ : ℕ) {h : S.M}
     (hh : h ∈ humans) {goals : List Γ} {target : Γ → X → Bool} {volume : Γ → K}
     (hl : H.goals h = GoalSet.listed goals target volume) {x : X} (hx : start x = true) :
@@ -595,7 +595,7 @@ theorem WeakCoverage.paper_pos (hM : IsMain W H r humans start t τ) {π : Profi
   have hg : g ∈ goals := by rw [hl] at hgc; exact hgc
   have hr : h ∈ H.relevant x := by rw [hM.relevant_eq]; exact hh
   have ha : g ∈ (H.goals h).aims g := by rw [hl]; exact List.mem_singleton_self g
-  have hσ := H.aimed_legal hM.dataWF.1 hπ hr hgc ha
+  have hσ := H.aimed_isPolicy hM.dataWF.1 hπ hr hgc ha
   have hp : 0 < H.cap W.toEventGameForm w π h (fun _ _ => 0) g x := by
     rw [HumanModel.cap_listed hl] at h1 ⊢
     exact EventGameForm.gac_pos hM.gameWF hσ hw hpos x h1

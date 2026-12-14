@@ -206,11 +206,11 @@ noncomputable def paperGAC : GACObject ℝ :=
   ⟨fun {_ _ _ _} W H d π h g x =>
     H.cap W.toEventGameForm (d.weight W.toEventGameForm (some h)) π h (fun _ _ => 0) g x⟩
 
-/-- **the coverage domain of the general layer**: well-formed world models, legal profiles, and
-records whose goal sets of each human are finite lists of reach goals with themselves as aims,
-such that every state lies in a goal of every relevant human (coverage (G1)) -/
+/-- **the coverage domain of the general layer**: well-formed world models, profiles that are
+policies, and records whose goal sets of each human are finite lists of reach goals with themselves
+as aims, such that every state lies in a goal of every relevant human (coverage (G1)) -/
 def coverageDomain : GenDomain ℝ := fun _ Γ _ W H π =>
-  W.WF ∧ π.Legal ∧
+  W.WF ∧ π.IsPolicy ∧
   (∀ h, ∃ gl : List Γ, gl.Nodup ∧ ∀ g, (H.goals h).carrier g ↔ g ∈ gl) ∧
   (∀ h g, (H.goals h).carrier g →
     (∃ tg, (H.goals h).meaning g = Meaning.reach tg) ∧ (H.goals h).aims g = [g]) ∧

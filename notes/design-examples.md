@@ -7,6 +7,12 @@ of laws of waiting times. The frame is plan Section 7.4, Stage 2, tasks 2.12 and
 working default, so the step may start (rule 36). No axiom is required, kept or chosen (ruling 46;
 rule 41): each example states what holds in one model and what fails in another.
 
+*14 December 2026: paths updated for the batch move of task 2.18, which split
+`SafeAgents/Metrics/Goals.lean` into `SafeAgents/Models/Goals.lean` (goal labels, meaning maps,
+goal specifications, the humans' policy models) and `SafeAgents/Power/Metrics.lean` (first-hit
+probabilities, sequence capabilities, `capability`, with their variants and lemmas); no statement
+and no name changed.*
+
 Contents: 1. What the step delivers. 2. The objects of the examples. 3. Task 2.12, examples (a)
 to (d). 4. Task 2.12, the three pitfalls. 5. Task 2.17, the grid model. 6. Open points, with
 working defaults. 7. What is not in this step. 8. Result (added after the files).
@@ -15,8 +21,8 @@ working defaults. 7. What is not in this step. 8. Result (added after the files)
 
 ## 1. What the step delivers
 
-Two trial files in the Lake library `Trial`. Neither changes the core, `Metrics/Goals.lean` or
-another trial file.
+Two trial files in the Lake library `Trial`. Neither changes the core, `Models/Goals.lean`,
+`Power/Metrics.lean` or another trial file.
 
 - `Trial/Examples/Design.lean` (task 2.12): the local objects of Section 2; the models of
   examples (a) to (d) and of the three pitfalls, each a generated or listed event game form over
@@ -45,7 +51,7 @@ Existing declarations used: `EventGameForm` with `hold`, `wp` and `rank`; `Stage
 `Staged.linear`, `Staged.withChoice`; `linSolve`, `linTable`, `linTable_eq`, `linClosedB`; the
 elimination `elimConst`, `elimKernel` with the list form `elimKernelL` and its agreement lemma
 `elimKernelL_toFinsupp` (`SafeAgents/Core/Linear.lean`, `Eval.lean`); `gac`, `gac_eq_table`,
-`gacStaged` (`Metrics/Goals.lean`); `reachableStates`, `closedB`, `closedB_reachableStates`,
+`gacStaged` (`Power/Metrics.lean`); `reachableStates`, `closedB`, `closedB_reachableStates`,
 `Staged.table_eq`; the weight `WaitLaw.discount ω χ` of a law (`Core/Wait.lean`); and, for
 example (d), the joint recursion of decision 13 of the shape tests, `Shape.JointSpec`,
 `Shape.joint`, `Shape.jointValue`, `Shape.inducedRule` and `Shape.joint_local`
@@ -231,8 +237,9 @@ default W = 40, T = 70; the file states the number).
 
 - No metric of the library: the count, the aimed value, the return law and the rule are objects of
   the examples (the user, 3 December 2026).
-- No change of the core, of `Metrics/Goals.lean`, or of another trial file; no table indexed by
-  layers or by a search tree (task 2.17: a later change, if the lookup dominates).
+- No change of the core, of `Models/Goals.lean` and `Power/Metrics.lean`, or of another trial file;
+  no table indexed by layers or by a search tree (task 2.17: a later change, if the lookup
+  dominates).
 - No statement on the waypoints of trajectory goals that would decide question B4.
 - The note's example with waiting steps (K > 0), the soft rule and the information examples of the
   dynamic-consistency note (question C3: Stage 3 and later).

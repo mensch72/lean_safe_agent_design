@@ -5,6 +5,14 @@ rulings 63 and 69 (the bases), 65 (optima on information states), 56 and 62 (the
 its instant reading) and 74 (c) (the hedge against corruption) in `DECISIONS.md`; the abstract
 objects of `Trial/Power/Objects.lean`; the readings of part (e) in `Trial/Power/Axioms/`.
 
+*14 December 2026: names updated for ruling 61 (task 2.18): `Profile.Legal`, `legalB`,
+`exists_legal`, `StatePolicy.Legal`, `StatePolicy.LegalAtDraws`, `InfoPolicy.LegalOn`,
+`Profile.LegalFor` and the lemmas whose names contained `legal` are now `Profile.IsPolicy`,
+`isPolicyB`, `exists_isPolicy`, `StatePolicy.IsPolicy`, `StatePolicy.IsPolicyAtDraws`,
+`InfoPolicy.IsPolicyOn`, `Profile.IsPolicyFor` and the same names with `isPolicy` (listed in
+`NAMES.md`); no statement changed beyond the names. Where the prose says "legal", it means "a
+policy": on the menu, and a probability where the menu is not empty.*
+
 **Method (ruling 46).** No basis is wanted or chosen. Each basis gives a separate candidate of C,
 or of L as a function of P, and each is stated as a definition or a named property of its own.
 Where a point has a working default, this note takes it and says so; the points without one are
@@ -171,7 +179,7 @@ defined, and `Bases.lean` states none.
 
 | Name | What |
 |---|---|
-| `SyncReference`, `SyncReference.Legal` | a reference policy of every model; its legality |
+| `SyncReference`, `SyncReference.IsPolicy` | a reference policy of every model; its legality |
 | `SyncModel.withSwitch`, `.switchPolicy`, `.switchLaw` | the switch flag; switching behaviour |
 | `SyncGACObject.planned`, `.passive`, `.switching` | the bases of C that are maps |
 | `SyncGACObject.IsAdversarialOf`, `.IsSwitchEvilOf` | the adversarial bases, as named properties |

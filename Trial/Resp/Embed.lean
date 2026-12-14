@@ -975,10 +975,10 @@ abbrev roundTrip (π : Profile (embSig T ag) K) :
       (List (Move (embSig T ag) (Path T))) K :=
   treeView (embed T ag wp) (fun _ => true) π .here
 
-/-- **the round trip of a well-formed tree is a well-formed tree**, for every legal profile and
-every ordered field: `treeView_wf` with `embed_wf` and `embed_noAbsentMindedness` -/
+/-- **the round trip of a well-formed tree is a well-formed tree**, for every profile that is a
+policy and every ordered field: `treeView_wf` with `embed_wf` and `embed_noAbsentMindedness` -/
 theorem roundTrip_wf [LinearOrder K] [IsStrictOrderedRing K] (hT : T.WF)
-    (π : Profile (embSig T ag) K) (hπ : π.Legal) : (roundTrip T ag wp π).WF :=
+    (π : Profile (embSig T ag) K) (hπ : π.IsPolicy) : (roundTrip T ag wp π).WF :=
   treeView_wf _ _ π _ (embed_wf T ag wp hT) hπ (embed_noAbsentMindedness T ag wp hT)
 
 /-- the information state of the owner at a decision node is the node's label -/
@@ -1074,11 +1074,11 @@ theorem roundTrip_renaming [LinearOrder K] [IsStrictOrderedRing K] (hT : T.WF)
       (T.mapO some)) := by
   sorry
 
-/-- **the two hypotheses are needed**: if the round trip of a well-formed tree, for a legal
-profile, is a renaming of the tree, then the tree has no branch of probability zero and no unary
+/-- **the two hypotheses are needed**: if the round trip of a well-formed tree, for a profile that
+is a policy, is a renaming of the tree, then the tree has no branch of probability zero and no unary
 node -/
 theorem roundTrip_needs [LinearOrder K] [IsStrictOrderedRing K] (hT : T.WF)
-    (π : Profile (embSig T ag) K) (hπ : π.Legal)
+    (π : Profile (embSig T ag) K) (hπ : π.IsPolicy)
     (r : Nonempty (Renaming (rtSigHom T ag wp) (histOutcome T ag) (roundTrip T ag wp π)
       (T.mapO some))) :
     PosProb T ∧ T.NoUnary := by

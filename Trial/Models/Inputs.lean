@@ -236,7 +236,7 @@ def EventGameForm.StepsSubProb [Semiring K] [PartialOrder K] [Zero V] (G : Event
 /-- with it, one step of the model with inputs is a sub-probability -/
 theorem EventGameForm.replStep_isSubProb [Semiring K] [PartialOrder K] [IsOrderedRing K]
     [Zero V] (G : EventGameForm S X K) (hG : G.WF) {σ : StatePolicy S X K}
-    (hσ : σ.LegalAtDraws G) {w : Move S X → K} {I : StepInputs S X K V}
+    (hσ : σ.IsPolicyAtDraws G) {w : Move S X → K} {I : StepInputs S X K V}
     (hI : G.StepsSubProb w I) (x : X) : (G.replStep w I σ x).IsSubProb :=
   FinDist.IsSubProb.bind (G.pre_isSubProb hG x) fun p hp hw =>
     FinDist.IsSubProb.bind

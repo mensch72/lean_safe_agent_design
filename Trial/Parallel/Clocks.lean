@@ -1,5 +1,5 @@
 import Trial.Parallel.Product
-import SafeAgents.Metrics.Goals
+import SafeAgents.Power.Metrics
 
 /-!
 # The parallel product of forms whose waits are clocks or instants (plan task 2.19 (b), (d))
@@ -202,7 +202,7 @@ theorem parC_wf (hμ : GameSig.IsMatching S₁ S₂ μ κ) (hm : ParMatched G₂
 pair goal is that of the first goal if the second state is in the second goal, else 0 -/
 theorem parC_gac_terminal_right (hμ : GameSig.IsMatching S₁ S₂ μ κ) (hm : ParMatched G₂ μ κ)
     (hc₁ : G₁.ClockForm Λ₁ inst₁) (hc₂ : G₂.ClockForm Λ₂ inst₂) {π₁ : Profile S₁ K}
-    {π₂ : Profile S₂ K} (hπ₁ : π₁.Legal) (hπ₂ : π₂.Legal) (ω : K) (χ : K → K) (g₁ : X₁ → Bool)
+    {π₂ : Profile S₂ K} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy) (ω : K) (χ : K → K) (g₁ : X₁ → Bool)
     (g₂ : X₂ → Bool) (x₁ : X₁) (r : X₂) (hr : G₂.isTerminal r = true) :
     (parC G₁ G₂ μ κ clockLaw Λ₁ inst₁ Λ₂ inst₂).gac
         ((parC G₁ G₂ μ κ clockLaw Λ₁ inst₁ Λ₂ inst₂).weight (WaitLaw.discount ω χ))
@@ -216,7 +216,7 @@ theorem parC_gac_terminal_right (hμ : GameSig.IsMatching S₁ S₂ μ κ) (hm :
 capability of a pair of persistent goals is at least the product of the capabilities -/
 theorem parC_gac_pair_ge (hμ : GameSig.IsMatching S₁ S₂ μ κ) (hm : ParMatched G₂ μ κ)
     (hc₁ : G₁.ClockForm Λ₁ inst₁) (hc₂ : G₂.ClockForm Λ₂ inst₂) {π₁ : Profile S₁ K}
-    {π₂ : Profile S₂ K} (hπ₁ : π₁.Legal) (hπ₂ : π₂.Legal) {g₁ : X₁ → Bool} {g₂ : X₂ → Bool}
+    {π₂ : Profile S₂ K} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy) {g₁ : X₁ → Bool} {g₂ : X₂ → Bool}
     (hp₁ : G₁.Persistent g₁) (hp₂ : G₂.Persistent g₂) {ω : K} (hω : 0 ≤ ω) (χ : K → K)
     (x₁ : X₁) (x₂ : X₂) :
     G₁.gac (G₁.weight (WaitLaw.discount ω χ)) (G₁.lift π₁) g₁ (fun _ => 0) x₁ *
@@ -230,7 +230,7 @@ theorem parC_gac_pair_ge (hμ : GameSig.IsMatching S₁ S₂ μ κ) (hm : ParMat
 /-- **(PE1), the equality case**: at the rate 0 the two sides are equal -/
 theorem parC_gac_pair_eq_rate_zero (hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : ParMatched G₂ μ κ) (hc₁ : G₁.ClockForm Λ₁ inst₁) (hc₂ : G₂.ClockForm Λ₂ inst₂)
-    {π₁ : Profile S₁ K} {π₂ : Profile S₂ K} (hπ₁ : π₁.Legal) (hπ₂ : π₂.Legal)
+    {π₁ : Profile S₁ K} {π₂ : Profile S₂ K} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy)
     {g₁ : X₁ → Bool} {g₂ : X₂ → Bool} (hp₁ : G₁.Persistent g₁) (hp₂ : G₂.Persistent g₂)
     (χ : K → K) (x₁ : X₁) (x₂ : X₂) :
     G₁.gac (G₁.weight (WaitLaw.discount 0 χ)) (G₁.lift π₁) g₁ (fun _ => 0) x₁ *
@@ -245,7 +245,7 @@ theorem parC_gac_pair_eq_rate_zero (hμ : GameSig.IsMatching S₁ S₂ μ κ)
 the disjunction add up to the sum of the capabilities -/
 theorem parC_gac_and_add_or (hμ : GameSig.IsMatching S₁ S₂ μ κ) (hm : ParMatched G₂ μ κ)
     (hc₁ : G₁.ClockForm Λ₁ inst₁) (hc₂ : G₂.ClockForm Λ₂ inst₂) {π₁ : Profile S₁ K}
-    {π₂ : Profile S₂ K} (hπ₁ : π₁.Legal) (hπ₂ : π₂.Legal) {g₁ : X₁ → Bool} {g₂ : X₂ → Bool}
+    {π₂ : Profile S₂ K} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy) {g₁ : X₁ → Bool} {g₂ : X₂ → Bool}
     (hp₁ : G₁.Persistent g₁) (hp₂ : G₂.Persistent g₂) (ω : K) (χ : K → K) (x₁ : X₁)
     (x₂ : X₂) :
     (parC G₁ G₂ μ κ clockLaw Λ₁ inst₁ Λ₂ inst₂).gac
@@ -265,7 +265,7 @@ state is not an instant (no event of duration 0 is pending), the capabilities mu
 first goal -/
 theorem parC_gac_decided (hμ : GameSig.IsMatching S₁ S₂ μ κ) (hm : ParMatched G₂ μ κ)
     (hc₁ : G₁.ClockForm Λ₁ inst₁) (hc₂ : G₂.ClockForm Λ₂ inst₂) {π₁ : Profile S₁ K}
-    {π₂ : Profile S₂ K} (hπ₁ : π₁.Legal) (hπ₂ : π₂.Legal) (g₁ : X₁ → Bool) {g₂ : X₂ → Bool}
+    {π₂ : Profile S₂ K} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy) (g₁ : X₁ → Bool) {g₂ : X₂ → Bool}
     {r : X₂} (hr : G₂.DecidedAtOnce inst₂ g₂ r) {x₁ : X₁} (hx₁ : inst₁ x₁ = false) (ω : K)
     (χ : K → K) :
     (parC G₁ G₂ μ κ clockLaw Λ₁ inst₁ Λ₂ inst₂).gac

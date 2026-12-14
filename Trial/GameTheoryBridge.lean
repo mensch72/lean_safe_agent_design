@@ -6,9 +6,9 @@ import GameTheory.Protocol.Backward
 /-!
 # Trial bridge into GameTheory (plan task 2.14)
 
-A real event game form, from a start state, is compiled into a factored-observation stochastic
-game of GameTheory (`GameTheory.Languages.FOSG.Game`): for real scalars, without discounting, with
-a set of opened movers and a legal profile that closes all others ("resolved ambiguity" is the
+A real event game form, from a start state, is compiled into a factored-observation stochastic game
+of GameTheory (`GameTheory.Languages.FOSG.Game`): for real scalars, without discounting, with a set
+of opened movers and a profile that is a policy and closes all others ("resolved ambiguity" is the
 case in which the ambiguity agent is not opened).  The specification is Addendum 2 of
 `notes/gametheory.md`.  GameTheory is pinned at its release tag `v4.36.0`.
 
@@ -31,8 +31,8 @@ case in which the ambiguity agent is not opened).  The specification is Addendum
 * **L7 (laws on charged draws only) suffices.**  GameTheory asks for `step` and `progress` at
   every state that is not terminal.  The pending moves `(x, e, y)` that no draw of `G.pre x`
   produces are declared terminal (`gtTerminal`); then the clauses `pre_nonneg`, `pre_mass`,
-  `menu_ok`, `land_prob` and `rank_lt` of `EventGameForm.WF`, with the legality of the closing
-  profile, give every proof field.  No subtype of states and no law on uncharged arguments is
+  `menu_ok`, `land_prob` and `rank_lt` of `EventGameForm.WF`, with the closing profile being a
+  policy, give every proof field.  No subtype of states and no law on uncharged arguments is
   needed.  The clauses `chance_forced` and `hold_wf` are not used.
 * **L3 (one action type; the menu a function of the label) suffices.**  `Action` is `S.A` for
   every mover, and GameTheory's menu, a function of the information state, is the menu of the
@@ -159,10 +159,10 @@ theorem _root_.SafeAgents.FinDist.charges_of_mem_support_toPMFReal {α : Type}
 
 variable (G : EventGameForm S X ℝ)
 
-/-- **L7.** At every protocol state that is not terminal, the transition law of a legal joint
-action is a probability.  The laws used are those of `WF` (on charged draws only) and the
-legality of the closing profile. -/
-theorem gtStepLaw_isProb (hG : G.WF) (opened : S.M → Bool) {π : Profile S ℝ} (hπ : π.Legal)
+/-- **L7.** At every protocol state that is not terminal, the transition law of a joint action
+that GameTheory calls legal (`IsLegalJoint`) is a probability.  The laws used are those of `WF`
+(on charged draws only) and that the closing profile is a policy. -/
+theorem gtStepLaw_isProb (hG : G.WF) (opened : S.M → Bool) {π : Profile S ℝ} (hπ : π.IsPolicy)
     (s : GTState S X) (joint : S.M → Option S.A)
     (h : ¬ G.gtTerminal s ∧
       IsLegalJoint (Action := fun _ : S.M => S.A) (gtActive opened s) (G.gtAvailable s) joint) :
@@ -191,7 +191,7 @@ theorem gtStepLaw_isProb (hG : G.WF) (opened : S.M → Bool) {π : Profile S ℝ
 /-- the execution protocol of a real game form from a start state, with the movers `opened` open
 and all others closed by the profile `π` -/
 noncomputable def toExecution (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ)
-    (hπ : π.Legal) (x₀ : X) : ExecutionProtocol.{0, 0, 0} S.M where
+    (hπ : π.IsPolicy) (x₀ : X) : ExecutionProtocol.{0, 0, 0} S.M where
   State := GTState S X
   Action := fun _ => S.A
   init := .inl x₀
@@ -221,7 +221,7 @@ noncomputable def toExecution (hG : G.WF) (opened : S.M → Bool) (π : Profile 
 
 /-- a state in the support of a step of the protocol is charged by the weighted list -/
 theorem toExecution_step_charges (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ)
-    (hπ : π.Legal) (x₀ : X) {s t : GTState S X} {joint : S.M → Option S.A}
+    (hπ : π.IsPolicy) (x₀ : X) {s t : GTState S X} {joint : S.M → Option S.A}
     (hl : (G.toExecution hG opened π hπ x₀).Legal s joint)
     (ht : t ∈ ((G.toExecution hG opened π hπ x₀).step s ⟨joint, hl⟩).support) :
     (G.gtStepLaw π s joint).Charges t :=
@@ -231,7 +231,7 @@ theorem toExecution_step_charges (hG : G.WF) (opened : S.M → Bool) (π : Profi
 /-- a pending move that a step of the protocol reaches is charged by the pre-event kernel of its
 source state -/
 theorem toExecution_step_inr (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ)
-    (hπ : π.Legal) (x₀ : X) {s : GTState S X} {x y : X} {e : S.E} {joint : S.M → Option S.A}
+    (hπ : π.IsPolicy) (x₀ : X) {s : GTState S X} {x y : X} {e : S.E} {joint : S.M → Option S.A}
     (hl : (G.toExecution hG opened π hπ x₀).Legal s joint)
     (ht : (Sum.inr (x, e, y) : GTState S X) ∈
       ((G.toExecution hG opened π hπ x₀).step s ⟨joint, hl⟩).support) :
@@ -253,7 +253,7 @@ theorem toExecution_step_inr (hG : G.WF) (opened : S.M → Bool) (π : Profile S
 
 /-- a pending move that a history reaches is charged by the pre-event kernel of its source -/
 theorem toExecution_trace_inr (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ)
-    (hπ : π.Legal) (x₀ : X) {s : (G.toExecution hG opened π hπ x₀).State}
+    (hπ : π.IsPolicy) (x₀ : X) {s : (G.toExecution hG opened π hπ x₀).State}
     (trace : ExecutionProtocol.Trace (G.toExecution hG opened π hπ x₀) s) {x y : X} {e : S.E}
     (hs : s = Sum.inr (x, e, y)) : (G.pre x).Charges (e, y) := by
   cases trace with
@@ -267,7 +267,8 @@ theorem toExecution_trace_inr (hG : G.WF) (opened : S.M → Bool) (π : Profile 
 /-- the signals of the compiled protocol: no public signal; the private signal of a mover is its
 observation of the state reached, which overwrites its information state -/
 noncomputable def toSignals (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ)
-    (hπ : π.Legal) (x₀ : X) : InfoSignals.{0, 0, 0, 0, 0, 0} (G.toExecution hG opened π hπ x₀) where
+    (hπ : π.IsPolicy) (x₀ : X) :
+    InfoSignals.{0, 0, 0, 0, 0, 0} (G.toExecution hG opened π hπ x₀) where
   PublicSignal := Unit
   PrivateSignal := fun _ => S.B × Option S.E
   initialPublic := ()
@@ -279,7 +280,7 @@ noncomputable def toSignals (hG : G.WF) (opened : S.M → Bool) (π : Profile S 
   pushInfo := fun _ _ _ priv _ => priv
 
 /-- the information state after a history is the observation of the state it reaches -/
-theorem toSignals_infoOf (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ) (hπ : π.Legal)
+theorem toSignals_infoOf (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ) (hπ : π.IsPolicy)
     (x₀ : X) (i : S.M) {s : (G.toExecution hG opened π hπ x₀).State}
     (trace : ExecutionProtocol.Trace (G.toExecution hG opened π hπ x₀) s) :
     (G.toSignals hG opened π hπ x₀).infoOf i trace = G.gtObserve opened i s := by
@@ -288,7 +289,7 @@ theorem toSignals_infoOf (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ
 /-- the information model of the compiled protocol: the menu is a function of the information
 state, which records the event type at which the mover is asked to move (C1) -/
 noncomputable def toInformation (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ)
-    (hπ : π.Legal) (x₀ : X) :
+    (hπ : π.IsPolicy) (x₀ : X) :
     InformationModel.{0, 0, 0, 0, 0, 0} (G.toExecution hG opened π hπ x₀) where
   toInfoSignals := G.toSignals hG opened π hπ x₀
   menu := fun _ info => gtMenu S info
@@ -325,7 +326,7 @@ noncomputable def toInformation (hG : G.WF) (opened : S.M → Bool) (π : Profil
           intro h; cases h
 
 /-- **the compiled game**: a factored-observation stochastic game of GameTheory -/
-noncomputable def toFOSG (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ) (hπ : π.Legal)
+noncomputable def toFOSG (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ) (hπ : π.IsPolicy)
     (x₀ : X) : GameTheory.Languages.FOSG.Game.{0, 0, 0, 0, 0, 0} S.M where
   execution := G.toExecution hG opened π hπ x₀
   information := G.toInformation hG opened π hπ x₀
@@ -334,7 +335,7 @@ noncomputable def toFOSG (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ
 
 /-- **S1.** In every protocol state at most one mover is active. -/
 theorem toExecution_active_subsingleton (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ)
-    (hπ : π.Legal) (x₀ : X) (s : GTState S X) :
+    (hπ : π.IsPolicy) (x₀ : X) (s : GTState S X) :
     {i | (G.toExecution hG opened π hπ x₀).active s i}.Subsingleton := by
   intro i hi j hj
   rcases s with x | ⟨x, e, y⟩
@@ -342,12 +343,12 @@ theorem toExecution_active_subsingleton (hG : G.WF) (opened : S.M → Bool) (π 
   · exact hi.1.trans hj.1.symm
 
 instance toExecution_finiteMovers (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ)
-    (hπ : π.Legal) (x₀ : X) : (G.toExecution hG opened π hπ x₀).FiniteMovers :=
+    (hπ : π.IsPolicy) (x₀ : X) : (G.toExecution hG opened π hπ x₀).FiniteMovers :=
   ExecutionProtocol.FiniteMovers.of_subsingleton _
     (G.toExecution_active_subsingleton hG opened π hπ x₀)
 
 /-- every realised step of the protocol lowers `gtRank` (from `RankLaw`, a clause of `WF`) -/
-theorem gtRank_lt (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ) (hπ : π.Legal)
+theorem gtRank_lt (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ) (hπ : π.IsPolicy)
     (x₀ : X)
     (source target : GTState S X)
     (h : (G.toExecution hG opened π hπ x₀).Successor target source) :
@@ -378,14 +379,14 @@ theorem gtRank_lt (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ) (hπ 
 
 /-- **S2** (G8). Play of the compiled protocol is well founded. -/
 theorem toExecution_wellFoundedPlay (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ)
-    (hπ : π.Legal) (x₀ : X) : (G.toExecution hG opened π hπ x₀).WellFoundedPlay :=
+    (hπ : π.IsPolicy) (x₀ : X) : (G.toExecution hG opened π hπ x₀).WellFoundedPlay :=
   ExecutionProtocol.wellFoundedPlay_of_rank G.gtRank (G.gtRank_lt hG opened π hπ x₀)
 
-/-- the behavioural policy of GameTheory that a legal profile of the framework induces: at an
-information state with a pending event type, the profile's law on the menu; "do not move"
+/-- the behavioural policy of GameTheory that a profile of the framework that is a policy induces:
+at an information state with a pending event type, the profile's law on the menu; "do not move"
 otherwise -/
 noncomputable def toBehavioral (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ)
-    (hπ : π.Legal) (x₀ : X) (σ : Profile S ℝ) (hσ : σ.Legal) (i : S.M) :
+    (hπ : π.IsPolicy) (x₀ : X) (σ : Profile S ℝ) (hσ : σ.IsPolicy) (i : S.M) :
     (G.toInformation hG opened π hπ x₀).BehavioralPolicy i := fun info =>
   match info with
   | (_, none) => PMF.pure ⟨none, rfl⟩
@@ -402,12 +403,12 @@ noncomputable def toBehavioral (hG : G.WF) (opened : S.M → Bool) (π : Profile
           simp only [gtMenu, h, ↓reduceIte]
           exact ⟨a, hσ.onMenu e b a (FinDist.charges_of_mem_support_toPMFReal _ ha), rfl⟩⟩
 
-/-- **S3** (the state half of G6). For a legal profile `σ` that agrees with the closing profile at
-the moves of the movers that are not opened, and for `n` at least twice the rank of the start
-state, the law of the state after `n` steps of the compiled game is the image of the path law of
-the framework under "the state at the end of the history". -/
-theorem toFOSG_stateLaw (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ) (hπ : π.Legal)
-    (x₀ : X) (σ : Profile S ℝ) (hσ : σ.Legal)
+/-- **S3** (the state half of G6). For a profile `σ` that is a policy and agrees with the closing
+profile at the moves of the movers that are not opened, and for `n` at least twice the rank of the
+start state, the law of the state after `n` steps of the compiled game is the image of the path law
+of the framework under "the state at the end of the history". -/
+theorem toFOSG_stateLaw (hG : G.WF) (opened : S.M → Bool) (π : Profile S ℝ) (hπ : π.IsPolicy)
+    (x₀ : X) (σ : Profile S ℝ) (hσ : σ.IsPolicy)
     (hagree : ∀ e b, opened (S.owner e) = false → σ e b = π e b)
     (n : ℕ) (hn : 2 * G.rank x₀ ≤ n) (x : X) :
     (((G.toInformation hG opened π hπ x₀).runBehavioral
@@ -433,17 +434,17 @@ noncomputable def profR : Profile sig ℝ := prof.mapK castR
 theorem gameR_wf : gameR.WF :=
   (EventGameForm.wf_mapK_iff game castR Rat.cast_strictMono).2 game_wf
 
-theorem profR_legal : profR.Legal :=
-  (Profile.legal_mapK_iff castR Rat.cast_strictMono prof).2 prof_legal
+theorem profR_isPolicy : profR.IsPolicy :=
+  (Profile.isPolicy_mapK_iff castR Rat.cast_strictMono prof).2 prof_isPolicy
 
 /-- **the toy model as a game of GameTheory**: from `s0`, with the human and the robot opened;
 the ambiguity agent and chance are closed by the toy profile ("resolved ambiguity") -/
 noncomputable def fosg : GameTheory.Languages.FOSG.Game Mv :=
-  gameR.toFOSG gameR_wf opened profR profR_legal St.s0
+  gameR.toFOSG gameR_wf opened profR profR_isPolicy St.s0
 
 /-- its play is well founded -/
 theorem fosg_wellFoundedPlay : fosg.execution.WellFoundedPlay :=
-  gameR.toExecution_wellFoundedPlay gameR_wf opened profR profR_legal St.s0
+  gameR.toExecution_wellFoundedPlay gameR_wf opened profR profR_isPolicy St.s0
 
 end Toy
 

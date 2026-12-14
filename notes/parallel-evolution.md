@@ -10,6 +10,12 @@ core since 12 December 2026 (`SafeAgents/Core/Wait.lean`, `EventGameForm`, `Time
 `WaitWF`). This note is phase 1 of parts (b) to (d). It puts no Lean file into the repository; phase
 2 writes the trial files after the main session has reviewed it.
 
+*14 December 2026: paths updated for the batch move of task 2.18, which split
+`SafeAgents/Metrics/Goals.lean` into `SafeAgents/Models/Goals.lean` (goal labels, meaning maps,
+goal specifications, the humans' policy models) and `SafeAgents/Power/Metrics.lean` (first-hit
+probabilities, sequence capabilities, `capability`, with their variants and lemmas); no statement
+and no name changed.*
+
 **Method (ruling 46; plan rule 41).** No axiom is required, kept, dropped, wanted or chosen. This
 note states what holds, what fails and what is open on the product, with the counterexample where
 something fails. Each reading of a condition is a statement of its own.
@@ -52,17 +58,17 @@ findings.
 
 ## 1. What phase 2 delivers
 
-Four trial files in a new folder `Trial/Parallel/`. None changes the core, `Metrics/Goals.lean` or
-another trial file. General declarations are in the namespace `SafeAgents`, so that they can move to
-`Models/Domains` (the operations on models, plan Section 7.3) unchanged; the examples are in
-`SafeAgents.ParallelExample`. The names are proposals, fixed in phase 2 and entered in `NAMES.md` by
-the main session.
+Four trial files in a new folder `Trial/Parallel/`. None changes the core, `Models/Goals.lean`,
+`Power/Metrics.lean` or another trial file. General declarations are in the namespace `SafeAgents`,
+so that they can move to `Models/Domains` (the operations on models, plan Section 7.3) unchanged;
+the examples are in `SafeAgents.ParallelExample`. The names are proposals, fixed in phase 2 and
+entered in `NAMES.md` by the main session.
 
 - `Trial/Parallel/Product.lean`: the signature, the phase, the product with the world time in the
   state (`parT`), its laws, and the record. Imports `Trial.Power.Operations` (`GameSig.IsMatching`,
   `FinDist.prod`, `Meaning`, `GoalSet`, `InfoPolicy.prod` as the pattern).
 - `Trial/Parallel/Clocks.lean`: the product of forms whose waits are clocks or instants (`parC`),
-  and (d) on it. Imports `Trial.Parallel.Product` and `SafeAgents.Metrics.Goals`.
+  and (d) on it. Imports `Trial.Parallel.Product` and `SafeAgents.Power.Metrics`.
 - `Trial/Parallel/Relations.lean`: (c), and (d) on `parT`. Imports `Trial.Parallel.Product`,
   `Trial.Power.Operations` (`IsSync`, `syncProd`, `HasHorizon`, `nextWaypointAt`) and
   `Trial.Models.Discount` (`expFactor`, `WaitLaw.fixed_wf`).
@@ -730,8 +736,9 @@ order made the state `(G2, P)`, which holds the pair for an instant (Section 2.8
   (Stage 7), and the closure of the piecewise-deterministic class in Lean (task 7.3).
 - The joint rule at ties (question QP1); clocks with sub-moves; pairs of sequence goals; more than
   two components; the variant `parA` unless a use appears.
-- Any change of the core, of `Metrics/Goals.lean` or of other trial files; the entries in
-  `Trial/README.md`, `NAMES.md`, the plan and the audit, which the main session makes.
+- Any change of the core, of `Models/Goals.lean` and `Power/Metrics.lean` or of other trial files;
+  the entries in `Trial/README.md`, `NAMES.md`, the plan and the audit, which the main session
+  makes.
 
 **Size of phase 2 (estimate).** `Product.lean`: about 30 declarations, 600 to 800 lines, most of it
 the laws of `condOn` and `race` and the case analysis of `parT_wf`. `Clocks.lean`: about 18

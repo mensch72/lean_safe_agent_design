@@ -25,9 +25,9 @@ Layout, in the style of `GTree S O K` of the responsibility library:
   event type and a pre-event state.  A profile lifts to one (`EventGameForm.lift`); a joint
   policy of a group, which reads the tuple of the members' information states (`InfoPolicy`),
   lifts by `EventGameForm.liftInfo`; `EventGameForm.closeWith` closes a model with believed
-  behaviour and an own profile.  Legality is relative to a form (`StatePolicy.Legal`), and the
-  laws that need a probability ask it at the draws of the form only
-  (`StatePolicy.LegalAtDraws`).
+  behaviour and an own profile.  Being a policy is relative to a form (`StatePolicy.IsPolicy`), and
+  the laws that need a probability ask it at the draws of the form only
+  (`StatePolicy.IsPolicyAtDraws`).
 * `moveLaw`, `step`, `pathLaw` close the model under a state policy.  They are built from
   `bind`, `map` and `reweight` only, so their denotations are given by the agreement lemmas of
   `Dist.lean`.
@@ -443,23 +443,23 @@ def mapK {L : Type} (φ : K → L) (π : Profile S K) : Profile S L := fun e b =
 /-- at every label, only actions of the menu are charged -/
 def OnMenu [Zero K] (π : Profile S K) : Prop := ∀ e b a, (π e b).Charges a → a ∈ S.menu e b
 
-/-- **A legal profile**: at every label only actions of the menu are charged, and where the menu
-is not empty the policy is a probability. -/
-structure Legal [Semiring K] [PartialOrder K] (π : Profile S K) : Prop where
+/-- **A profile that is a policy**: at every label only actions of the menu are charged, and where
+the menu is not empty the policy is a probability. -/
+structure IsPolicy [Semiring K] [PartialOrder K] (π : Profile S K) : Prop where
   /-- only actions of the menu are charged, at every label -/
   onMenu : π.OnMenu
   /-- a probability where the menu is not empty -/
   prob : ∀ e b, S.menu e b ≠ [] → (π e b).IsProb
 
-/-- Boolean checker for `Legal` on enumerated event types and information states -/
-def legalB [Semiring K] [LinearOrder K] [Enum S.E] [Enum S.B] (π : Profile S K) : Bool :=
+/-- Boolean checker for `IsPolicy` on enumerated event types and information states -/
+def isPolicyB [Semiring K] [LinearOrder K] [Enum S.E] [Enum S.B] (π : Profile S K) : Bool :=
   (Enum.elems (α := S.E)).all fun e => (Enum.elems (α := S.B)).all fun b =>
     ((π e b).support.all fun a => decide (a ∈ S.menu e b)) &&
       ((S.menu e b).isEmpty || (π e b).isProbB)
 
-theorem legalB_iff [Semiring K] [LinearOrder K] [Enum S.E] [Enum S.B] (π : Profile S K) :
-    π.legalB = true ↔ π.Legal := by
-  simp only [legalB, List.all_eq_true, Bool.or_eq_true, Bool.and_eq_true, FinDist.isProbB_iff,
+theorem isPolicyB_iff [Semiring K] [LinearOrder K] [Enum S.E] [Enum S.B] (π : Profile S K) :
+    π.isPolicyB = true ↔ π.IsPolicy := by
+  simp only [isPolicyB, List.all_eq_true, Bool.or_eq_true, Bool.and_eq_true, FinDist.isProbB_iff,
     decide_eq_true_eq, List.isEmpty_iff, FinDist.mem_support_iff, Enum.forall_mem]
   constructor
   · intro h
@@ -473,10 +473,10 @@ def first [Zero K] [One K] : Profile S K := fun e b =>
   | [] => FinDist.zero
   | a :: _ => FinDist.pure a
 
-/-- **every signature has a legal profile**, so theorems with the hypothesis `Legal` are not
-vacuous for any game form -/
-theorem first_legal [Semiring K] [PartialOrder K] [IsOrderedRing K] :
-    (first : Profile S K).Legal := by
+/-- **every signature has a profile that is a policy**, so theorems with the hypothesis `IsPolicy`
+are not vacuous for any game form -/
+theorem first_isPolicy [Semiring K] [PartialOrder K] [IsOrderedRing K] :
+    (first : Profile S K).IsPolicy := by
   constructor
   · intro e b a ha
     obtain ⟨w, hw, -⟩ := ha
@@ -493,8 +493,8 @@ theorem first_legal [Semiring K] [PartialOrder K] [IsOrderedRing K] :
     · next h => exact absurd h hne
     · exact FinDist.isProb_pure _
 
-theorem exists_legal [Semiring K] [PartialOrder K] [IsOrderedRing K] :
-    ∃ π : Profile S K, π.Legal := ⟨first, first_legal⟩
+theorem exists_isPolicy [Semiring K] [PartialOrder K] [IsOrderedRing K] :
+    ∃ π : Profile S K, π.IsPolicy := ⟨first, first_isPolicy⟩
 
 end Profile
 
@@ -540,28 +540,28 @@ charged -/
 def OnMenu [Zero K] (σ : StatePolicy S X K) (G : EventGameForm S X K D) : Prop :=
   ∀ e y a, (σ e y).Charges a → a ∈ G.menuAt e y
 
-/-- **A legal state policy** of a form: on the menu, and a probability at every pair of an event
-type and a pre-event state whose menu is not empty -/
-structure Legal [Semiring K] [PartialOrder K] (σ : StatePolicy S X K)
+/-- **A state policy that is a policy** of a form: on the menu, and a probability at every pair of
+an event type and a pre-event state whose menu is not empty -/
+structure IsPolicy [Semiring K] [PartialOrder K] (σ : StatePolicy S X K)
     (G : EventGameForm S X K D) : Prop where
   /-- only actions of the menu are charged, at every pair -/
   onMenu : σ.OnMenu G
   /-- a probability where the menu is not empty -/
   prob : ∀ e y, G.menuAt e y ≠ [] → (σ e y).IsProb
 
-/-- **Legal at the draws** of a form: on the menu at every pair, and a probability at every draw
+/-- **A policy at the draws** of a form: on the menu at every pair, and a probability at every draw
 that the form makes from some state, where the menu is not empty.  The laws of the closed
 kernels ask this. -/
-structure LegalAtDraws [Semiring K] [PartialOrder K] (σ : StatePolicy S X K)
+structure IsPolicyAtDraws [Semiring K] [PartialOrder K] (σ : StatePolicy S X K)
     (G : EventGameForm S X K D) : Prop where
   /-- only actions of the menu are charged, at every pair -/
   onMenu : σ.OnMenu G
   /-- a probability at every draw of the form whose menu is not empty -/
   prob : ∀ x p, (G.pre x).Charges p → G.menuAt p.1 p.2 ≠ [] → (σ p.1 p.2).IsProb
 
-/-- a legal state policy is legal at the draws -/
-theorem Legal.atDraws [Semiring K] [PartialOrder K] {σ : StatePolicy S X K}
-    {G : EventGameForm S X K D} (h : σ.Legal G) : σ.LegalAtDraws G :=
+/-- a state policy that is a policy of the form is a policy at its draws -/
+theorem IsPolicy.atDraws [Semiring K] [PartialOrder K] {σ : StatePolicy S X K}
+    {G : EventGameForm S X K D} (h : σ.IsPolicy G) : σ.IsPolicyAtDraws G :=
   ⟨h.onMenu, fun _ p _ hne => h.prob p.1 p.2 hne⟩
 
 /-- replace the policies of a group of movers -/
@@ -645,10 +645,10 @@ namespace InfoPolicy
 
 variable {S : GameSig} {X K D : Type}
 
-/-- **a joint policy legal on a group**: its lift is on the menu at every pair of an event type
-of the group and a pre-event state, and a probability at the draws of the form that belong to
-the group, where the menu is not empty -/
-structure LegalOn [Semiring K] [PartialOrder K] (τ : InfoPolicy S K) (G : EventGameForm S X K D)
+/-- **a joint policy that is a policy on a group**: its lift is on the menu at every pair of an
+event type of the group and a pre-event state, and a probability at the draws of the form that
+belong to the group, where the menu is not empty -/
+structure IsPolicyOn [Semiring K] [PartialOrder K] (τ : InfoPolicy S K) (G : EventGameForm S X K D)
     (grp : S.M → Bool) : Prop where
   /-- only actions of the menu are charged, at the group's event types -/
   onMenu : ∀ e, grp (S.owner e) = true → ∀ y a,
@@ -679,12 +679,12 @@ theorem Uncorrelated.atDraws [Semiring K] {τ : InfoPolicy S K} {grp : S.M → B
 
 end InfoPolicy
 
-/-- **a closed model is legal at the draws**, for a legal own profile and a joint policy legal on
-the believed players -/
-theorem EventGameForm.closeWith_legal {S : GameSig} {X K D : Type} [Semiring K] [PartialOrder K]
-    (G : EventGameForm S X K D) (own : S.M → Bool) {π : Profile S K} (hπ : π.Legal)
-    {τ : InfoPolicy S K} (hτ : τ.LegalOn G (believed S own)) :
-    (G.closeWith own π τ).LegalAtDraws G := by
+/-- **the state policy of a closed model is a policy at the draws**, for an own profile that is a
+policy and a joint policy that is a policy on the believed players -/
+theorem EventGameForm.closeWith_isPolicy {S : GameSig} {X K D : Type} [Semiring K] [PartialOrder K]
+    (G : EventGameForm S X K D) (own : S.M → Bool) {π : Profile S K} (hπ : π.IsPolicy)
+    {τ : InfoPolicy S K} (hτ : τ.IsPolicyOn G (believed S own)) :
+    (G.closeWith own π τ).IsPolicyAtDraws G := by
   refine ⟨fun e y a ha => ?_, fun x p hp hne => ?_⟩
   · unfold EventGameForm.closeWith at ha
     split_ifs at ha with h
@@ -772,7 +772,7 @@ theorem pre_isSubProb [WaitWF D] (hG : G.WF) (x : X) : (G.pre x).IsSubProb := by
 
 /-- the inner stage of a move (the owner's action, then the landing) is a probability at every
 charged draw -/
-theorem moveInner_isProb [WaitWF D] (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.LegalAtDraws G)
+theorem moveInner_isProb [WaitWF D] (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.IsPolicyAtDraws G)
     {x : X}
     {p : S.E × X} (hch : (G.pre x).Charges p) :
     ((σ p.1 p.2).bind fun a =>
@@ -781,38 +781,39 @@ theorem moveInner_isProb [WaitWF D] (hG : G.WF) {σ : StatePolicy S X K} (hσ : 
     fun q hq hqw => (hG.land_prob x p hch q.1 (hσ.onMenu _ _ q.1 ⟨q.2, hq, hqw⟩)).map _
 
 /-- at a non-terminal state the undiscounted law of one move is a probability -/
-theorem moveLaw_isProb [WaitWF D] (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.LegalAtDraws G)
+theorem moveLaw_isProb [WaitWF D] (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.IsPolicyAtDraws G)
     {x : X}
     (ht : G.isTerminal x = false) : (G.moveLaw σ x).IsProb :=
   FinDist.IsProb.bind ⟨hG.pre_nonneg x, (hG.pre_mass x).resolve_left (by simp [ht])⟩
     fun p hp hw => G.moveInner_isProb hG hσ ⟨p.2, hp, hw⟩
 
 /-- the closed undiscounted kernel is a probability at every non-terminal state -/
-theorem step_isProb [WaitWF D] (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.LegalAtDraws G) {x : X}
-    (ht : G.isTerminal x = false) : (G.step σ x).IsProb :=
+theorem step_isProb [WaitWF D] (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.IsPolicyAtDraws G)
+    {x : X} (ht : G.isTerminal x = false) : (G.step σ x).IsProb :=
   (G.moveLaw_isProb hG hσ ht).map _
 
 /-- the undiscounted law of one move is a sub-probability (mass zero at terminal states) -/
-theorem moveLaw_isSubProb [WaitWF D] (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.LegalAtDraws G)
+theorem moveLaw_isSubProb [WaitWF D] (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.IsPolicyAtDraws G)
     (x : X) :
     (G.moveLaw σ x).IsSubProb :=
   FinDist.IsSubProb.bind (G.pre_isSubProb hG x)
     fun p hp hw => (G.moveInner_isProb hG hσ ⟨p.2, hp, hw⟩).isSubProb
 
 /-- the weighted law of one move is a sub-probability, for weights in `[0, 1]` -/
-theorem moveLawAt_isSubProb [WaitWF D] (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.LegalAtDraws G)
-    {w : Move S X → K} (hw : G.UnitWeight w) (x : X) : (G.moveLawAt w σ x).IsSubProb :=
+theorem moveLawAt_isSubProb [WaitWF D] (hG : G.WF) {σ : StatePolicy S X K}
+    (hσ : σ.IsPolicyAtDraws G) {w : Move S X → K} (hw : G.UnitWeight w) (x : X) :
+    (G.moveLawAt w σ x).IsSubProb :=
   FinDist.IsSubProb.reweight (G.moveLaw_isSubProb hG hσ x) fun p hp hne =>
     hw p.1 (G.moveLaw_charges hσ.onMenu ⟨p.2, hp, hne⟩).2.1
 
 /-- **the weighted closed kernel is a sub-probability**, on the data and on the reference
 layer -/
-theorem stepAt_isSubProb [WaitWF D] (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.LegalAtDraws G)
+theorem stepAt_isSubProb [WaitWF D] (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.IsPolicyAtDraws G)
     {w : Move S X → K} (hw : G.UnitWeight w) (x : X) : (G.stepAt w σ x).IsSubProb :=
   (G.moveLawAt_isSubProb hG hσ hw x).map _
 
 theorem stepAt_toFinsupp_isSubProb [WaitWF D] (hG : G.WF) {σ : StatePolicy S X K}
-    (hσ : σ.LegalAtDraws G)
+    (hσ : σ.IsPolicyAtDraws G)
     {w : Move S X → K} (hw : G.UnitWeight w) (x : X) :
     Meas.IsSubProb (G.stepAt w σ x).toFinsupp :=
   (G.stepAt_isSubProb hG hσ hw x).toFinsupp
@@ -878,11 +879,11 @@ def pathLaw (σ : StatePolicy S X K) : ℕ → X → FinDist K (List (Move S X))
 def pathLawFrom (σ : StatePolicy S X K) (x : X) : FinDist K (List (Move S X)) :=
   G.pathLaw σ (G.rank x) x
 
-/-- the path law of a well-formed game form under a state policy legal at the draws is a
-probability, for every fuel -/
+/-- the path law of a well-formed game form under a state policy that is a policy at the draws is
+a probability, for every fuel -/
 theorem pathLaw_isProb [PartialOrder K] [IsOrderedRing K] [WaitWF D] (hG : G.WF)
     (σ : StatePolicy S X K)
-    (hσ : σ.LegalAtDraws G) : ∀ n x, (G.pathLaw σ n x).IsProb := by
+    (hσ : σ.IsPolicyAtDraws G) : ∀ n x, (G.pathLaw σ n x).IsProb := by
   intro n
   induction n with
   | zero => intro x; exact FinDist.isProb_pure _
@@ -907,7 +908,7 @@ theorem pathLaw_isProb [PartialOrder K] [IsOrderedRing K] [WaitWF D] (hG : G.WF)
 /-- the denoted path law from a state is a probability measure on histories -/
 theorem pathLawFrom_isProb [PartialOrder K] [IsOrderedRing K] [WaitWF D] (hG : G.WF)
     (σ : StatePolicy S X K)
-    (hσ : σ.LegalAtDraws G) (x : X) : Meas.IsProb (G.pathLawFrom σ x).toFinsupp :=
+    (hσ : σ.IsPolicyAtDraws G) (x : X) : Meas.IsProb (G.pathLawFrom σ x).toFinsupp :=
   (G.pathLaw_isProb hG σ hσ _ x).toFinsupp
 
 /-! #### The path law lists exactly the complete histories -/
@@ -1000,10 +1001,10 @@ theorem pathLaw_charges_of [NoZeroDivisors K] [Nontrivial K] (σ : StatePolicy S
       · simp only [List.length_cons] at hl; omega
       · exact fun m' hm' => hact m' (List.mem_cons_of_mem _ hm')
 
-/-- a non-terminal state of a well-formed game form has a move, under a state policy legal at
-the draws -/
+/-- a non-terminal state of a well-formed game form has a move, under a state policy that is a
+policy at the draws -/
 theorem exists_move [PartialOrder K] [IsOrderedRing K] [Nontrivial K] [WaitWF D] (hG : G.WF)
-    {σ : StatePolicy S X K} (hσ : σ.LegalAtDraws G) {x : X} (ht : G.isTerminal x = false) :
+    {σ : StatePolicy S X K} (hσ : σ.IsPolicyAtDraws G) {x : X} (ht : G.isTerminal x = false) :
     ∃ m, G.IsMove m ∧ m.src = x := by
   have : ∃ q ∈ (G.moveLaw σ x).entries, q.2 ≠ 0 := by
     by_contra hc
@@ -1020,7 +1021,7 @@ theorem exists_move [PartialOrder K] [IsOrderedRing K] [Nontrivial K] [WaitWF D]
 /-- **The path law lists exactly the complete histories**: those that end at a terminal state
 and whose actions the state policy charges. -/
 theorem charges_pathLawFrom_iff [PartialOrder K] [IsOrderedRing K] [NoZeroDivisors K]
-    [Nontrivial K] [WaitWF D] (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.LegalAtDraws G) (x : X)
+    [Nontrivial K] [WaitWF D] (hG : G.WF) {σ : StatePolicy S X K} (hσ : σ.IsPolicyAtDraws G) (x : X)
     (h : List (Move S X)) :
     (G.pathLawFrom σ x).Charges h ↔ G.IsHistory x h ∧ G.isTerminal (endState x h) = true ∧
       ∀ m ∈ h, (σ m.e m.y).Charges m.a := by
@@ -1058,7 +1059,7 @@ def pathWeight [DecidableEq X] (σ : StatePolicy S X K) (h : List (Move S X)) : 
 product of the weights of its moves -/
 def PrefixWeightAgrees [PartialOrder K] [WaitWF D] [DecidableEq X] (σ : StatePolicy S X K)
     (x₀ : X) : Prop :=
-  G.WF → σ.LegalAtDraws G → ∀ h, G.IsHistory x₀ h → G.prefixMass σ x₀ h = G.pathWeight σ h
+  G.WF → σ.IsPolicyAtDraws G → ∀ h, G.IsHistory x₀ h → G.prefixMass σ x₀ h = G.pathWeight σ h
 
 end Closed
 
@@ -1609,14 +1610,14 @@ namespace Profile
 
 variable {S : GameSig}
 
-/-- legality transfers along a strictly monotone ring homomorphism, both ways -/
+/-- being on the menu transfers along an injective ring homomorphism, both ways -/
 theorem onMenu_mapK_iff {K L : Type} [Semiring K] [Semiring L] (φ : K →+* L)
     (hφ : Function.Injective φ) (π : Profile S K) : (π.mapK φ).OnMenu ↔ π.OnMenu :=
   forall_congr' fun e => forall_congr' fun b => forall_congr' fun a =>
     imp_congr (FinDist.charges_mapK_iff φ (map_zero φ) hφ (π e b) a) Iff.rfl
 
-theorem legal_mapK_iff {K L : Type} [Semiring K] [LinearOrder K] [Semiring L] [PartialOrder L]
-    (φ : K →+* L) (hφ : StrictMono φ) (π : Profile S K) : (π.mapK φ).Legal ↔ π.Legal := by
+theorem isPolicy_mapK_iff {K L : Type} [Semiring K] [LinearOrder K] [Semiring L] [PartialOrder L]
+    (φ : K →+* L) (hφ : StrictMono φ) (π : Profile S K) : (π.mapK φ).IsPolicy ↔ π.IsPolicy := by
   constructor
   · intro h
     exact ⟨(onMenu_mapK_iff φ hφ.injective π).1 h.onMenu,
@@ -1638,11 +1639,11 @@ theorem onMenu_mapK_iff {K L : Type} [Semiring K] [Semiring L] (φ : K →+* L)
   forall_congr' fun e => forall_congr' fun y => forall_congr' fun a =>
     imp_congr (FinDist.charges_mapK_iff φ (map_zero φ) hφ (σ e y) a) Iff.rfl
 
-/-- legality of a state policy transfers along a strictly monotone ring homomorphism, both
+/-- that a state policy is a policy transfers along a strictly monotone ring homomorphism, both
 ways -/
-theorem legal_mapK_iff {K L : Type} [Semiring K] [LinearOrder K] [Semiring L] [PartialOrder L]
+theorem isPolicy_mapK_iff {K L : Type} [Semiring K] [LinearOrder K] [Semiring L] [PartialOrder L]
     (φ : K →+* L) (hφ : StrictMono φ) (σ : StatePolicy S X K) (G : EventGameForm S X K) :
-    (σ.mapK φ).Legal (G.mapK φ) ↔ σ.Legal G := by
+    (σ.mapK φ).IsPolicy (G.mapK φ) ↔ σ.IsPolicy G := by
   constructor
   · intro h
     exact ⟨(onMenu_mapK_iff φ hφ.injective σ G).1 h.onMenu,

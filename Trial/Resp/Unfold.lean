@@ -167,12 +167,12 @@ def treeView [Field K] [DecidableEq K] [DecidableEq X] (G : EventGameForm S X K)
 
 variable [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X]
 
-/-- **Well-formedness of the view**: the model is well formed, the profile is legal, and the
+/-- **Well-formedness of the view**: the model is well formed, the profile is a policy, and the
 label condition holds for the opened players from `x₀` (question D8); perfect recall is not
 needed -/
 def TreeViewWF (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K) (x₀ : X) :
     Prop :=
-  G.WF → π.Legal → G.NoAbsentMindedness opened x₀ → (treeView G opened π x₀).WF
+  G.WF → π.IsPolicy → G.NoAbsentMindedness opened x₀ → (treeView G opened π x₀).WF
 
 /-- **Every leaf is a history** from `x₀`; only the profile's menus are needed -/
 def TreeViewLeaves (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K) (x₀ : X) :
@@ -183,7 +183,7 @@ def TreeViewLeaves (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profi
 /-- **Every leaf is a whole play**: the history ends in a terminal state -/
 def TreeViewTerminal (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K) (x₀ : X) :
     Prop :=
-  G.WF → π.Legal → ∀ (q : Responsibility.Path (treeView G opened π x₀)) (h : List (Move S X)),
+  G.WF → π.IsPolicy → ∀ (q : Responsibility.Path (treeView G opened π x₀)) (h : List (Move S X)),
     q.outcome? = some h → G.isTerminal (EventGameForm.endState x₀ h) = true
 
 /-- **No unary node** (question D7), without hypotheses -/
@@ -194,7 +194,7 @@ def TreeViewNoUnary (G : EventGameForm S X K) (opened : S.M → Bool) (π : Prof
 /-- **No branch of probability zero** (question D7) -/
 def TreeViewPosProb (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K) (x₀ : X) :
     Prop :=
-  G.WF → π.Legal → PosProb (treeView G opened π x₀)
+  G.WF → π.IsPolicy → PosProb (treeView G opened π x₀)
 
 /-! ### Proofs -/
 
@@ -537,7 +537,7 @@ theorem isTerminal_of_rank_zero (G : EventGameForm S X K) (hG : G.WF) {x : X}
 
 omit [IsStrictOrderedRing K] in
 theorem unfold_terminal (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K)
-    (hG : G.WF) (hπ : π.Legal) (x₀ : X) :
+    (hG : G.WF) (hπ : π.IsPolicy) (x₀ : X) :
     ∀ n h x, G.IsHistory x₀ h → EventGameForm.endState x₀ h = x → G.rank x ≤ n →
       AllLeaves (fun h' => G.isTerminal (EventGameForm.endState x₀ h') = true)
         (unfold G opened π (occLabels G opened x₀) n h x)
@@ -641,7 +641,8 @@ theorem unfold_terminal (G : EventGameForm S X K) (opened : S.M → Bool) (π : 
 end Terminal
 
 omit [IsStrictOrderedRing K] in
-/-- every leaf of the view of a well-formed model under a legal profile is a whole play -/
+/-- every leaf of the view of a well-formed model under a profile that is a policy is a whole play
+-/
 theorem treeView_terminal (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K)
     (x₀ : X) : TreeViewTerminal G opened π x₀ := by
   intro hG hπ q h hq
@@ -701,7 +702,7 @@ theorem mkAmbiguity_posB {d : Responsibility.GTree Sg O K} (hd : posB d = true) 
       | some x => exact h x (List.mem_of_getElem? hx)
 
 theorem unfold_posB (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K)
-    (hG : G.WF) (hπ : π.Legal) (occ : List S.Label) :
+    (hG : G.WF) (hπ : π.IsPolicy) (occ : List S.Label) :
     ∀ n h x, posB (unfold G opened π occ n h x) = true
   | 0, _, _ => rfl
   | n + 1, h, x => by
@@ -760,7 +761,8 @@ theorem unfold_posB (G : EventGameForm S X K) (opened : S.M → Bool) (π : Prof
 
 end Pos
 
-/-- the view of a well-formed model under a legal profile has no branch of probability zero -/
+/-- the view of a well-formed model under a profile that is a policy has no branch of probability
+zero -/
 theorem treeView_posProb (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K)
     (x₀ : X) : TreeViewPosProb G opened π x₀ :=
   fun hG hπ => unfold_posB G opened π hG hπ _ _ _ _
@@ -952,7 +954,7 @@ def ViewLabel (G : EventGameForm S X K) (opened : S.M → Bool) (x₀ : X) (occ 
   ∃ h', G.IsHistory x₀ (h ++ h') ∧ l.1 ∈ G.decisionLabels opened h'
 
 theorem unfold_wf (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K)
-    (hG : G.WF) (hπ : π.Legal) (x₀ : X) (hna : G.NoAbsentMindedness opened x₀) :
+    (hG : G.WF) (hπ : π.IsPolicy) (x₀ : X) (hna : G.NoAbsentMindedness opened x₀) :
     ∀ n h x, G.IsHistory x₀ h → EventGameForm.endState x₀ h = x →
       (unfold G opened π (occLabels G opened x₀) n h x).WF ∧
         AllLabels (ViewLabel G opened x₀ (occLabels G opened x₀) h)
@@ -1103,7 +1105,8 @@ theorem unfold_wf (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profil
 
 end WFView
 
-/-- **the view of a well-formed model under a legal profile is a well-formed tree**, if no label
+/-- **the view of a well-formed model under a profile that is a policy is a well-formed tree**, if
+no label
 recurs along a history among the decision moves of the opened players (question D8) -/
 theorem treeView_wf (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K) (x₀ : X) :
     TreeViewWF G opened π x₀ :=
@@ -1133,7 +1136,7 @@ theorem toy_treeView_wf : (treeView game opened prof .s0).WF := by decide +kerne
 /-- the same as an instance of `treeView_wf`; the label condition for the opened players is
 checked by the kernel -/
 theorem toy_treeView_wf_inst : (treeView game opened prof .s0).WF :=
-  treeView_wf game opened prof .s0 game_wf prof_legal
+  treeView_wf game opened prof .s0 game_wf prof_isPolicy
     ((game.noAbsentMindednessB_iff game_wf.rank_lt opened .s0).1 (by decide +kernel))
 
 /-- 18 leaves: two selections of the ambiguity agent times nine histories -/

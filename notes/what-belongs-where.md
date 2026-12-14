@@ -9,6 +9,12 @@ the user's answers to the four questions of Section 7. Line numbers are those of
 handover), `fb45020` (the trial file of the first domain) and the commit that adds this sentence
 (the notes).
 
+*14 December 2026: paths updated for the batch move of task 2.18, which split
+`SafeAgents/Metrics/Goals.lean` into `SafeAgents/Models/Goals.lean` (goal labels, meaning maps,
+goal specifications, the humans' policy models) and `SafeAgents/Power/Metrics.lean` (first-hit
+probabilities, sequence capabilities, `capability`, with their variants and lemmas); no statement
+and no name changed.*
+
 Added on 4 December 2026, and not applied either: ruling 8 of Section 1 with Section 5.1 (the
 types of goals are common to all strand libraries), the correction at the head of Section 4 (time),
 and rulings 9 to 11 of Section 1 (everything beside the dynamics is per robot; decision
@@ -674,13 +680,14 @@ Added after the review:
       11.2).
     - Not affected: the product on the first domain as a type (`SyncModel.prod`), where the
       humans of both components have the same indices already.
-40. **`GoalSpec`, `GoalPolicy`, `AimPolicy` and the core's `capability` stay in the main library
-    for now** (10 December 2026). Since step 8 of the batch nothing outside their own file
-    (`SafeAgents/Metrics/Goals.lean`) uses them: a goal family and a goal set replace
-    `GoalSpec`, the believed behaviour is a field of the modeller's record, and the capability
-    of a goal is read from the record. The main session asked whether they leave the main
-    library now, or stay until the trial layer is moved into it (plan task 2.18), and gave
-    "stay" as the working default. The user: "2 keep."
+40. **`GoalSpec`, `GoalPolicy`, `AimPolicy` and the core's `capability` stay in the main library for
+    now** (10 December 2026). Since step 8 of the batch nothing outside their own file
+    (`SafeAgents/Metrics/Goals.lean`; since task 2.18 `SafeAgents/Models/Goals.lean`, with
+    `capability` in `SafeAgents/Power/Metrics.lean`) uses them: a goal family and a goal set replace
+    `GoalSpec`, the believed behaviour is a field of the modeller's record, and the capability of a
+    goal is read from the record. The main session asked whether they leave the main library now, or
+    stay until the trial layer is moved into it (plan task 2.18), and gave "stay" as the working
+    default. The user: "2 keep."
     - Recorded: they stay where they are until task 2.18, which splits that file. Nothing new
       is built on them.
 41. **ρ = 1 for the candidates that are to satisfy the truncation axiom** (10 December 2026).
@@ -1104,7 +1111,7 @@ does not mean one model common to all agents; goal sets and policies are per rob
     is to be common to the libraries, and what only power metrics read leaves it: the list of the
     humans counted and, after the answers, the goal measure and the state weight.
   - A meaning has two kinds in the code, a state set and a sequence of waypoint cells (L6;
-    `SafeAgents/Metrics/Goals.lean`). Prevention goals need meanings given by sets of history
+    `SafeAgents/Models/Goals.lean`). Prevention goals need meanings given by sets of history
     prefixes, since they refer to actions, and these are "not yet in the design" (plan 1533). A
     meaning of the type of a utility function does not exist.
   - Section 5.5 says that undesired outcomes of the responsibility strand "are not human goals"
@@ -1187,9 +1194,10 @@ is class 4 of Section 2, "W" class 1.
 - `SafeAgents/Core/Fin.lean`: `preAt` (129); `moveLawAt` (483), `stepAt` (495); `Staged.linear`
   (1049), `linConst` (1080), `linKernel` (1084), `linValue` (1090); `mapK` (1150); with their
   lemmas.
-- `SafeAgents/Metrics/Goals.lean`: `gacBelow` (65), `gac` (70), `gacKernel` (74), `gacStaged` (108),
-  `gacTable` (118); `gacMinOver` (140), `gacMaxOver` (145), `gacChoiceTable` (150); `seqKernel`
-  (260), `seqCap` (276), `capability` (322); with their lemmas on tables and on changes of scalars.
+- `SafeAgents/Metrics/Goals.lean` (since task 2.18 `SafeAgents/Power/Metrics.lean`): `gacBelow`
+  (65), `gac` (70), `gacKernel` (74), `gacStaged` (108), `gacTable` (118); `gacMinOver` (140),
+  `gacMaxOver` (145), `gacChoiceTable` (150); `seqKernel` (260), `seqCap` (276), `capability` (322);
+  with their lemmas on tables and on changes of scalars.
 - `SafeAgents/Bridges/Mathlib.lean`: `stepAtPMF` (172).
 - `SafeAgents/Examples/Toy.lean`: the game form (67–84) and every value computed from it.
 - `Trial/Power/`: `nextWaypointAt` (`Waypoints.lean` 32); `SyncForm.toGame` and what is stated about
@@ -1211,8 +1219,9 @@ is class 4 of Section 2, "W" class 1.
 - The waypoint flag. The glossary gives both readings in one entry: "A state at which progress
   towards goals is counted" and "saying whether it ends an event" (plan 483–485). How goals are
   attained through the stored flag is decided in core-design question 5 (plan 2798–2800), in `hit`
-  (`SafeAgents/Metrics/Goals.lean` 55) and in question C25 ("the waypoint flag is data of each move,
-  so the core allows both", `notes/questions.md` 757–758).
+  (`SafeAgents/Metrics/Goals.lean` 55; since task 2.18 `SafeAgents/Power/Metrics.lean`) and in
+  question C25 ("the waypoint flag is data of each move, so the core allows both",
+  `notes/questions.md` 757–758).
 - No entry calls the waypoint flag, the rank or the terminal hazard a parameter of a metric.
 
 ### 6.5 The word "instance" for a specific model or a class of models
@@ -1270,8 +1279,9 @@ at every hit and contain no use of the word for a model. The list below is that 
   that depends on a metric, by design.
 - Decision 2 and task 3.1 (d), κ = (1 − γ_r)/ω_r. These quantities of a metric read time between
   events, which only the durations of the world model can supply (Section 4).
-- File placement. `Meaning`, `GoalSpec`, `GoalPolicy` and `AimPolicy` stand in
-  `SafeAgents/Metrics/Goals.lean` with metrics; task 2.18 already splits that file.
+- File placement. `Meaning`, `GoalSpec`, `GoalPolicy` and `AimPolicy` stood in
+  `SafeAgents/Metrics/Goals.lean` with metrics; task 2.18 split that file, and they stand in
+  `SafeAgents/Models/Goals.lean`.
 
 ### 6.8 What was read, and what was not
 
@@ -1469,10 +1479,10 @@ the behaviour primitives and on where time lives.
    L2, L4, L6, L7, L11, tasks 1.2, 2.1, 2.4, 3.1, 3.5, 7.2 and 7.4, requirements R9 and R11, Section
    7.3, Appendix A; `DECISIONS.md` (L2, L4, core-design questions 6 to 8); `NAMES.md`;
    `notes/questions.md` (C1, C25); a new "What changed" entry of the plan.
-3. Core: `SafeAgents/Core/Fin.lean` (event rates or duration labels, after the answer on Section
-   4, in place of `Rate`, `disc`, `occ`; the laws; `InstantSubmoves`; the definitions of Section
-   6.3), then `SafeAgents/Metrics/Goals.lean`, `SafeAgents/Bridges/Mathlib.lean` and
-   `SafeAgents/Examples/Toy.lean`.
+3. Core: `SafeAgents/Core/Fin.lean` (event rates or duration labels, after the answer on Section 4,
+   in place of `Rate`, `disc`, `occ`; the laws; `InstantSubmoves`; the definitions of Section 6.3),
+   then `SafeAgents/Models/Goals.lean`, `SafeAgents/Power/Metrics.lean`,
+   `SafeAgents/Bridges/Mathlib.lean` and `SafeAgents/Examples/Toy.lean`.
 4. Trial files: `Trial/Power/Data.lean` (the record without averaging and with the two primitives;
    state weight and the list of humans after the answers; the type of the record common to the
    libraries and renamed, ruling 8; one record per modeller, ruling 9), `Waypoints.lean`,

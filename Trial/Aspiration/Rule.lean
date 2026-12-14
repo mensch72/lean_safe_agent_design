@@ -272,24 +272,24 @@ section Guarantee
 variable [Field K] [LinearOrder K] [AddCommGroup V] [Module K V] [IsStrictOrderedRing K]
 
 /-- **completeness with history-dependent policies**: the feasibility set at `x₀` is the set of the
-values at `(x₀, [])` of the free movers' history-dependent legal policies, for singleton
+values at `(x₀, [])` of the free movers' history-dependent policies on the menu, for singleton
 continuation sets (statement; task 9.2).  No hypothesis like `SourceDetermined` is needed: the
 history records the source. -/
 theorem feas_eq_values_hist [WaitWF D] {G : EventGameForm S X K D} (hG : G.WF)
-    (P : SetSpec G V) (hσ : P.σ.LegalAtDraws G) (contV : X → V)
+    (P : SetSpec G V) (hσ : P.σ.IsPolicyAtDraws G) (contV : X → V)
     (hcont : ∀ x, P.cont x = {contV x}) (x₀ : X) :
-    P.feas x₀ = {u | ∃ pol : List (Move S X) → StatePolicy S X K, (∀ h, (pol h).LegalAtDraws G) ∧
+    P.feas x₀ = {u | ∃ pol : List (Move S X) → StatePolicy S X K, (∀ h, (pol h).IsPolicyAtDraws G) ∧
       u = (AspRule.ofHistory x₀ (fun _ => Set.univ) pol).value P contV (x₀, [])} := by
   sorry
 
-/-- **the guarantee** (plan Section 5.11, test case 2): if the aspiration meets the feasibility
-set at `x₀`, some history-dependent legal policy of the free movers has its value at `x₀` in the
+/-- **the guarantee** (plan Section 5.11, test case 2): if the aspiration meets the feasibility set
+at `x₀`, some history-dependent policy on the menu of the free movers has its value at `x₀` in the
 aspiration.  As an existence statement it needs neither memory nor propagation; it follows from
 `feas_eq_values_hist`, and the convexity of the aspiration is not used. -/
 theorem guarantee [WaitWF D] {G : EventGameForm S X K D} (hG : G.WF) (P : SetSpec G V)
-    (hσ : P.σ.LegalAtDraws G) (contV : X → V) (hcont : ∀ x, P.cont x = {contV x}) (x₀ : X)
+    (hσ : P.σ.IsPolicyAtDraws G) (contV : X → V) (hcont : ∀ x, P.cont x = {contV x}) (x₀ : X)
     (ℰ₀ : Set V) (hmeet : (ℰ₀ ∩ P.feas x₀).Nonempty) :
-    ∃ pol : List (Move S X) → StatePolicy S X K, (∀ h, (pol h).LegalAtDraws G) ∧
+    ∃ pol : List (Move S X) → StatePolicy S X K, (∀ h, (pol h).IsPolicyAtDraws G) ∧
       (AspRule.ofHistory x₀ (fun _ => Set.univ) pol).value P contV (x₀, []) ∈ ℰ₀ := by
   obtain ⟨u, hu, hf⟩ := hmeet
   rw [feas_eq_values_hist hG P hσ contV hcont x₀] at hf
@@ -301,7 +301,7 @@ inside the family's set at `x₀` there is a rule, with aspiration sets as label
 in the aspiration (statement; from the three existence statements of the splits and
 `AspRule.value_mem`; task 9.2) -/
 theorem exists_rule [WaitWF D] {G : EventGameForm S X K D} (hG : G.WF) (P : SetSpec G V)
-    (hσ : P.σ.LegalAtDraws G) (contV : X → V) (hcont : ∀ x, P.cont x = {contV x})
+    (hσ : P.σ.IsPolicyAtDraws G) (contV : X → V) (hcont : ∀ x, P.cont x = {contV x})
     {F : Family G V} (hF : P.SelfSupporting F) (hst : ∀ x, Convex K (F.st x))
     (hpend : ∀ x e y, Convex K (F.pend x e y)) (hact : ∀ x e y a, Convex K (F.act x e y a))
     (x₀ : X) (ℰ : Set V) (hℰ : ℰ ⊆ F.st x₀) (hne : ℰ.Nonempty) :

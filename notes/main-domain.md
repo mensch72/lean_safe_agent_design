@@ -10,6 +10,12 @@ and `notes/model-design.md`, Sections 2, 3.3, 8.1 to 8.4 and 8.7. This note is p
 Lean file into the repository; phase 2 writes the trial files after the main session has reviewed
 it.
 
+*14 December 2026: paths updated for the batch move of task 2.18, which split
+`SafeAgents/Metrics/Goals.lean` into `SafeAgents/Models/Goals.lean` (goal labels, meaning maps,
+goal specifications, the humans' policy models) and `SafeAgents/Power/Metrics.lean` (first-hit
+probabilities, sequence capabilities, `capability`, with their variants and lemmas); no statement
+and no name changed.*
+
 **Method (ruling 46; plan rule 41).** No axiom is required, kept, dropped, wanted or chosen. This
 note states what holds, what fails and what is open on the main domain, with the example where
 something fails. Each reading of a condition is a statement of its own. Where a point has a working
@@ -61,10 +67,10 @@ what is not in this step; 7, findings.
 
 ## 1. What phase 2 delivers
 
-Five trial files. None changes the core, `Metrics/Goals.lean` or another trial file. General
-declarations are in the namespace `SafeAgents`; the examples are in `SafeAgents.MainExample`. The
-names are proposals, fixed in phase 2 and entered in `NAMES.md` by the main session; the name of the
-domain itself is open (ruling 56: "a name to be fixed in `NAMES.md`").
+Five trial files. None changes the core, `Models/Goals.lean`, `Power/Metrics.lean` or another trial
+file. General declarations are in the namespace `SafeAgents`; the examples are in
+`SafeAgents.MainExample`. The names are proposals, fixed in phase 2 and entered in `NAMES.md` by the
+main session; the name of the domain itself is open (ruling 56: "a name to be fixed in `NAMES.md`").
 
 **When a test passes** (as in `notes/steerability.md`): if its statements can be written and proved
 against the core as it is. A statement that needs a change of the core is a finding for the note of
@@ -718,9 +724,9 @@ domain, and the conflict of (I7) (in the reading (I7p), on `parA`) with (C2a), (
   beyond the remark in (M10).
 - The waits in ℕ or on a finer grid as a domain; decision 2's continuous time (Stage 7).
 - Goals of trajectories as data (task 2.2), for the reading of (GP) on them.
-- Any change of the core, of `Metrics/Goals.lean`, of other trial files or of the drafts of part
-  (e); the entries in `Trial/README.md`, `NAMES.md`, the plan, `DECISIONS.md` (ruling 59) and the
-  audit, which the main session makes.
+- Any change of the core, of `Models/Goals.lean` and `Power/Metrics.lean`, of other trial files or
+  of the drafts of part (e); the entries in `Trial/README.md`, `NAMES.md`, the plan, `DECISIONS.md`
+  (ruling 59) and the audit, which the main session makes.
 
 **Size of phase 2 (estimate).** `MainDomain.lean`: about 15 declarations, 300 to 450 lines (the
 inclusion and `addGoal` are proofs by clauses). `MainModel.lean`: about 12 declarations, 400 to

@@ -8,6 +8,14 @@ C6, D6, D7 and D8, and the registers ST-16, WP-5 and CO-4. The library is the ve
 1 of the task and contains no Lean. Phase 2 writes the trial files once the main session has
 reviewed this note.
 
+*14 December 2026: names updated for ruling 61 (task 2.18): `Profile.Legal`, `legalB`,
+`exists_legal`, `StatePolicy.Legal`, `StatePolicy.LegalAtDraws`, `InfoPolicy.LegalOn`,
+`Profile.LegalFor` and the lemmas whose names contained `legal` are now `Profile.IsPolicy`,
+`isPolicyB`, `exists_isPolicy`, `StatePolicy.IsPolicy`, `StatePolicy.IsPolicyAtDraws`,
+`InfoPolicy.IsPolicyOn`, `Profile.IsPolicyFor` and the same names with `isPolicy` (listed in
+`NAMES.md`); no statement changed beyond the names. Where the prose says "legal", it means "a
+policy": on the menu, and a probability where the menu is not empty.*
+
 **Method (ruling 46; plan rule 41).** No axiom is required, kept, dropped, wanted or chosen. The
 variants 0 to 4 of Heitzig and Hiller (`RF.lean`) are candidates. The step states what holds of
 them on embedded and unfolded trees and never which of them is preferred. The degrees depend on
@@ -79,13 +87,13 @@ K is a linearly ordered field (`[Field K] [LinearOrder K] [IsStrictOrderedRing K
 | `mkChance d l`, `mkAmbiguity d l` | a chance node from a list of (weight, subtree) pairs, an ambiguity node from a list of subtrees: `d` for the empty list, the subtree itself for one entry, otherwise a node with index shape `.fin (length − 1)` | `Views.lean` (in `TreeTarget`) |
 | `unfold G opened π occ n h x` | for fuel n, a history h and a state x: a `GTree (treeSig S occ) (List (Move S X)) K` | `Views.lean` |
 | `treeView G opened π x₀` | `unfold` with `occ = occLabels G opened x₀`, fuel `rank x₀`, the empty history and the state x₀ | `Views.lean`; L16 |
-| `TreeViewWF G opened π x₀` | statement: `G.WF → π.Legal → G.NoAbsentMindedness opened x₀ → (treeView G opened π x₀).WF` | `Views.lean`; D8 |
+| `TreeViewWF G opened π x₀` | statement: `G.WF → π.IsPolicy → G.NoAbsentMindedness opened x₀ → (treeView G opened π x₀).WF` | `Views.lean`; D8 |
 | `TreeViewLeaves G opened π x₀` | statement: `π.OnMenu →` for every position q of the view with `q.outcome? = some h`, `G.IsHistory x₀ h` | `Views.lean`, with a weaker hypothesis |
-| `TreeViewTerminal G opened π x₀` | statement: `G.WF → π.Legal →` for every such h, `G.isTerminal (endState x₀ h)` (every leaf is a whole play) | new |
+| `TreeViewTerminal G opened π x₀` | statement: `G.WF → π.IsPolicy →` for every such h, `G.isTerminal (endState x₀ h)` (every leaf is a whole play) | new |
 | `TreeViewNoUnary G opened π x₀` | statement, without hypotheses: `(treeView G opened π x₀).NoUnary` | D7 |
-| `TreeViewPosProb G opened π x₀` | statement: `G.WF → π.Legal → (treeView G opened π x₀).PosProb` (the predicate's source: question Q1) | D7 |
+| `TreeViewPosProb G opened π x₀` | statement: `G.WF → π.IsPolicy → (treeView G opened π x₀).PosProb` (the predicate's source: question Q1) | D7 |
 | `treeView_wf`, `treeView_leaves`, `treeView_terminal`, `treeView_noUnary`, `treeView_posProb` | the proofs of the five statements, for every G, opened set, π and x₀ | Section 2.3 |
-| `Toy.opened`, `toy_occLabels`, `toy_treeView_wf`, `toy_treeView_leaves` | the toy model's view as in `Views.lean`, against the library's types; `toy_treeView_wf` by kernel and as an instance of `treeView_wf` (`game_wf`, `prof_legal`, `game_noAbsentMindedness`) | `Views.lean` |
+| `Toy.opened`, `toy_occLabels`, `toy_treeView_wf`, `toy_treeView_leaves` | the toy model's view as in `Views.lean`, against the library's types; `toy_treeView_wf` by kernel and as an instance of `treeView_wf` (`game_wf`, `prof_isPolicy`, `game_noAbsentMindedness`) | `Views.lean` |
 
 `Path.outcome?` (`Responsibility/Axioms/Basic.lean`) replaces the copy's `leaves`, because the
 library has no list of leaves. The statements then speak of positions, which are the library's
@@ -122,7 +130,7 @@ T is a `Responsibility.GTree S O K` with an owner map `ag : Responsibility.Owner
 | `Renaming.toChain` | a renaming decomposes: `(U.mapO g).relabel ψ` reaches V by finitely many single steps `Ctx (SigHom.id S) Reindex` | links to the library's (Relabel), (OCon), (Reindex) |
 | `Renaming.noUnary_iff`, `Renaming.posProb_iff` | a renaming preserves `NoUnary` and `PosProb` in both directions | Section 3.5 |
 | `roundTrip_renaming` | `T.WF → T.PosProb → T.NoUnary →` for every profile π: `Renaming (rtSigHom T ag) (histOutcome T) (treeView (embed T ag wp) (fun _ => true) π .here) (T.mapO some)` | ruling 49; D7 |
-| `roundTrip_needs` | `T.WF → π.Legal →` if the round trip is a renaming of `T.mapO some`, then `T.PosProb ∧ T.NoUnary` | Section 3.5 |
+| `roundTrip_needs` | `T.WF → π.IsPolicy →` if the round trip is a renaming of `T.mapO some`, then `T.PosProb ∧ T.NoUnary` | Section 3.5 |
 | `treeView_embed_wp` | the round trip does not depend on wp (by `rfl`) | Section 3.3 |
 
 ### 1.3 Declarations of `Trial/Resp/Examples.lean`
@@ -176,21 +184,21 @@ is `rank x₀`.
 
 ### 2.2 The statements
 
-- `TreeViewWF`: under `G.WF`, `π.Legal` and `G.NoAbsentMindedness opened x₀` (the label
+- `TreeViewWF`: under `G.WF`, `π.IsPolicy` and `G.NoAbsentMindedness opened x₀` (the label
   condition, question D8), the view satisfies `GTree.WF`. Perfect recall is not needed. The order
   must fit the field (`IsStrictOrderedRing`); with an arbitrary `LinearOrder` on ℚ the statement
   is false (the Stage 0 check recorded in `Views.lean`).
 - `TreeViewLeaves`: under `π.OnMenu` alone, every outcome of the view is a history from x₀.
-  `Views.lean` assumed `G.WF` and `π.Legal`; only `OnMenu` is used, since `IsMove` asks that the
+  `Views.lean` assumed `G.WF` and `π.IsPolicy`; only `OnMenu` is used, since `IsMove` asks that the
   draw and the landing be charged and that the action be on the menu, and a closed player's action
   comes from the support of its policy.
-- `TreeViewTerminal` (new): under `G.WF` and `π.Legal` every outcome h of the view is a whole play,
-  `G.isTerminal (endState x₀ h)`. The round trip uses it: the outcome of an embedded tree is read
-  at the end of the history (Section 3.4).
+- `TreeViewTerminal` (new): under `G.WF` and `π.IsPolicy` every outcome h of the view is a whole
+  play, `G.isTerminal (endState x₀ h)`. The round trip uses it: the outcome of an embedded tree is
+  read at the end of the history (Section 3.4).
 - `TreeViewNoUnary` holds without hypotheses. `mkChance` and `mkAmbiguity` make a node only from
   two or more entries, and a decision node arises only at a decision move (`isDecision`: menu
   length at least 2).
-- `TreeViewPosProb` holds under `G.WF` and `π.Legal`. `FinDist.normal` lists each point of the
+- `TreeViewPosProb` holds under `G.WF` and `π.IsPolicy`. `FinDist.normal` lists each point of the
   support once with its total weight, and that weight is positive when the listed weights are
   non-negative. Without non-negativity a total weight can be 0 (entries that cancel), so the
   hypotheses are needed.
@@ -212,10 +220,10 @@ the invariant that h is a history from x₀ ending at x (`G.IsHistory x₀ h`, `
    `FinDist.toFinsupp_normal`.
 2. **Chance part of `TreeViewWF`, and `TreeViewPosProb`.** A chance node comes from `mkChance`
    over `d.normal.entries` with d among `G.pre x`, `G.land e y a` and `π e b`. Its weights are
-   non-negative by `pre_nonneg`, `land_prob` and `Legal.prob`, and they sum to `d.mass`, which
+   non-negative by `pre_nonneg`, `land_prob` and `IsPolicy.prob`, and they sum to `d.mass`, which
    equals one: for d = `G.pre x` by `pre_mass`, since a terminal state gives a leaf; for the
-   landing by `land_prob`; for the policy by `Legal.prob`, since the menu of a charged draw is not
-   empty (`menu_ok`).
+   landing by `land_prob`; for the policy by `IsPolicy.prob`, since the menu of a charged draw is
+   not empty (`menu_ok`).
 3. **Label part of `TreeViewWF`.** Every decision node of `unfold … n h x` carries the label of a
    decision move of an opened player at the end of some history h ++ h′ from x₀. If a node with
    label l had a descendant with label l, both labels would occur on one history from x₀. That
@@ -227,7 +235,7 @@ the invariant that h is a history from x₀ ending at x (`G.IsHistory x₀ h`, `
    for chance and forced moves) or from the policy's support (`OnMenu`).
 5. **`TreeViewTerminal`.** Add `rank x ≤ n` to the invariant. A leaf arises at fuel 0, where the
    rank is 0 and no move is possible, or where a list of successors is empty. Under `G.WF` and
-   `π.Legal` both cases force `isTerminal`: a non-terminal state has a charged draw (mass 1), a
+   `π.IsPolicy` both cases force `isTerminal`: a non-terminal state has a charged draw (mass 1), a
    non-empty menu and a landing of mass 1. The remaining cases (an index outside the menu, a label
    outside `occ`) cannot occur, by `mem_occLabels` and the length of the action type.
 6. **`TreeViewNoUnary`.** Structural, as said above.
@@ -343,7 +351,7 @@ the labels y of decision nodes of T with at least two actions.
 
 U always satisfies `NoUnary` (`treeView_noUnary`) and, for legal π, `PosProb`
 (`treeView_posProb` with `embed_wf`). A renaming preserves both in both directions, and so does
-`mapO`. Hence `roundTrip_needs`: under `T.WF` and `π.Legal`, if U is a renaming of `T.mapO some`,
+`mapO`. Hence `roundTrip_needs`: under `T.WF` and `π.IsPolicy`, if U is a renaming of `T.mapO some`,
 then T satisfies `PosProb` and `NoUnary`. Without them the round trip is a smaller tree. A branch
 of probability zero is dropped, because `normal` lists the support only, and a node with a single
 successor is contracted. The examples of Section 4 measure this. Of `MinProb.T 0 1` 3 of 7
@@ -656,12 +664,12 @@ imports to `Audit/Sketch.lean` once the files are free of `sorry`).
 **The unfolding (`Unfold.lean`), for every model, opened set, profile and start state, over every
 linearly ordered field.** All five statements of Section 2.2 are proved.
 
-- `treeView_wf`: under `G.WF`, `π.Legal` and `G.NoAbsentMindedness opened x₀` the view satisfies
+- `treeView_wf`: under `G.WF`, `π.IsPolicy` and `G.NoAbsentMindedness opened x₀` the view satisfies
   the library's `GTree.WF`. Perfect recall is not used.
 - `treeView_leaves`: under `π.OnMenu` every outcome of the view is a history from x₀.
-- `treeView_terminal`: under `G.WF` and `π.Legal` every outcome of the view ends in a terminal
+- `treeView_terminal`: under `G.WF` and `π.IsPolicy` every outcome of the view ends in a terminal
   state.
-- `treeView_noUnary`, without hypotheses; `treeView_posProb`, under `G.WF` and `π.Legal`.
+- `treeView_noUnary`, without hypotheses; `treeView_posProb`, under `G.WF` and `π.IsPolicy`.
 - `mem_occLabels`; the toy model's view: `toy_occLabels`, `toy_treeView_wf` (by the kernel),
   `toy_treeView_wf_inst` (the instance of `treeView_wf`), 18 leaves, every leaf a history, no
   unary node, no branch of probability zero.

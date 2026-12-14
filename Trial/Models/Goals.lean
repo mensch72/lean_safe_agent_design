@@ -1,4 +1,4 @@
-import SafeAgents.Metrics.Goals
+import SafeAgents.Power.Metrics
 import Trial.Models.World
 
 /-!
@@ -8,8 +8,8 @@ The specification is `notes/model-design.md`, Section 5, and `GoalSet.trajectory
 Section 4.1: goal families of every kind; goal sets with volume, listed and of trajectories; the
 integral over a goal family; the merge of two goal sets; capability at most volume.
 
-* Section 5.3 (legs, `seqKernel`, `seqConst`, `seqCap`) is the core's
-  (`SafeAgents/Metrics/Goals.lean`).  The capability of a sequence is defined leg by leg, under
+* Section 5.3 (legs, `seqKernel`, `seqConst`, `seqCap`) is the main library's
+  (`SafeAgents/Power/Metrics.lean`).  The capability of a sequence is defined leg by leg, under
   Assumption T ("one target at a time", ruling 19): an assumption of the modeller's belief, cited
   by every statement that rests on it; it is not a hypothesis in Lean, since the record has no
   belief for a whole sequence (Section 5.3).
@@ -23,8 +23,9 @@ integral over a goal family; the merge of two goal sets; capability at most volu
   `mass_filter_scale` (to state and prove `GoalSet.trajectory_scale`).  The specification gives
   no names for `GoalSet.listed_hasIntegral` (Section 5.4) and for item 2 of Section 5.5
   (`GoalSet.trajectory_volume_of_mergedAlong`, `GoalSet.trajectory_carrier_of_mergedAlong`).
-* `GoalSet` and `GoalFamily` live beside the core's `GoalSpec`, which nothing uses since step 8
-  of the batch; its removal from the main library waits for step 1 (Section 10.4).
+* `GoalSet` and `GoalFamily` live beside `GoalSpec` (`SafeAgents/Models/Goals.lean`), which nothing
+  uses since step 8 of the batch; its removal from the main library waits for step 1 (Section
+  10.4).
 -/
 
 namespace SafeAgents

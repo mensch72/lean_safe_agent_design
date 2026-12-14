@@ -1,5 +1,5 @@
 import Trial.Power.Axioms.L
-import SafeAgents.Metrics.Goals
+import SafeAgents.Power.Metrics
 
 /-!
 # Trial: robot-policy bases of C and of L (rulings 63 and 69)
@@ -22,9 +22,9 @@ alternative at most once and for good, with a probability per unit of time (swit
   On the general layer the probability of staying unswitched during a move is the discount
   weight of its wait at the switch rate (`switchStay`); an event with no wait, or of duration 0,
   carries no switch (`switchStay_none`, `switchStay_fixed_zero`).
-* **The minimiser reads the AI players' information states** (ruling 65): on the general layer
-  the minimum ranges over legal profiles, which are laws per event type and information state.
-  On the first domain the robot's policy reads the state, the special case.  The state-wise
+* **The minimiser reads the AI players' information states** (ruling 65): on the general layer the
+  minimum ranges over the profiles that are policies, which are laws per event type and information
+  state. On the first domain the robot's policy reads the state, the special case.  The state-wise
   minimum of the library is a lower bound (`gacMinOver_le_profile`, stated).
 * By ruling 74 (c) the switching basis is the only model of the hedge against a robot that turns
   adversarial or stops acting; no other form of it is defined here.
@@ -45,8 +45,9 @@ abbrev SyncReference (K : Type) : Type 1 :=
   ∀ ⦃n : ℕ⦄ ⦃St Ar Ah Γ : Type⦄, SyncModel n St Ar Ah Γ K → St → FinDist K Ar
 
 /-- the reference policy is a policy of every model -/
-def SyncReference.Legal [Semiring K] [PartialOrder K] (ρ : SyncReference K) : Prop :=
-  ∀ ⦃n : ℕ⦄ ⦃St Ar Ah Γ : Type⦄ (M : SyncModel n St Ar Ah Γ K), IsPolicy M.robotMenu (ρ M)
+def SyncReference.IsPolicy [Semiring K] [PartialOrder K] (ρ : SyncReference K) : Prop :=
+  ∀ ⦃n : ℕ⦄ ⦃St Ar Ah Γ : Type⦄ (M : SyncModel n St Ar Ah Γ K),
+    SafeAgents.IsPolicy M.robotMenu (ρ M)
 
 /-- **a list of policies of the robot for every model** (the form (ii) of the least value) -/
 abbrev SyncPolicyList (K : Type) : Type 1 :=
@@ -281,13 +282,13 @@ abbrev Reference (K : Type) : Type 1 :=
 def GACObject.passive (C : GACObject K) (ρ : Reference K) : GACObject K :=
   ⟨fun {_ _ _ _} W H d _ h g x => C.val W H d (ρ W) h g x⟩
 
-/-- **`B` is the adversarial basis of `C` on the general layer** (rulings 65 and 69 (b)): the
-least value over the legal profiles, which are laws per event type and information state, so the
-minimiser reads the information states of the movers it replaces -/
+/-- **`B` is the adversarial basis of `C` on the general layer** (rulings 65 and 69 (b)): the least
+value over the profiles that are policies, which are laws per event type and information state, so
+the minimiser reads the information states of the movers it replaces -/
 def GACObject.IsAdversarialOf [Semiring K] [PartialOrder K] (C B : GACObject K) : Prop :=
   ∀ {S : GameSig} {Γ A X : Type} (W : WorldModel S X K) (H : HumanModel S (GoalSet Γ A X K) A X K)
     (d : DiscountRule S X K) (π : Profile S K) (h : S.M) (g : Γ) (x : X) (v : K),
-    IsLeast ((fun σ => C.val W H d σ h g x) '' {σ : Profile S K | σ.Legal}) v →
+    IsLeast ((fun σ => C.val W H d σ h g x) '' {σ : Profile S K | σ.IsPolicy}) v →
       B.val W H d π h g x = v
 
 /-- **the probability of staying unswitched during a wait**, for a switch with the rate and
@@ -310,14 +311,14 @@ theorem switchStay_fixed_zero [Field K] (sw : Discount K) (h0 : sw.factor 0 = 1)
 
 /-- **the state-wise minimum is a lower bound of the adversarial capability** (ruling 65): the
 capability with the action stage of the modeller's own movers replaced by the minimum over their
-menus at each state is at most the capability under every legal profile.
+menus at each state is at most the capability under every profile that is a policy.
 
-Status: stated; the proof compares the two staged recursions state by state (every legal profile
-gives, at each state, a mixture of the actions of the menu). -/
+Status: stated; the proof compares the two staged recursions state by state (every profile that is a
+policy gives, at each state, a mixture of the actions of the menu). -/
 theorem gacMinOver_le_profile [Field K] [LinearOrder K] [IsStrictOrderedRing K] {S : GameSig}
     {Γ A X : Type} (W : WorldModel S X K) (H : HumanModel S (GoalSet Γ A X K) A X K)
     (w : Move S X → K) (π σ : Profile S K) (h : S.M) (a : A) (tg : X → Bool) (x : X)
-    (hW : W.WF) (hw : ∀ m, 0 ≤ w m) (hσ : σ.Legal) :
+    (hW : W.WF) (hw : ∀ m, 0 ≤ w m) (hσ : σ.IsPolicy) :
     W.toEventGameForm.gacMinOver H.own w (H.aimed W.toEventGameForm π h a) tg (fun _ => 0) x
       ≤ W.toEventGameForm.gac w (H.aimed W.toEventGameForm σ h a) tg (fun _ => 0) x := by
   sorry

@@ -1,12 +1,9 @@
-import SafeAgents.Core.Fin
+import SafeAgents.Models.Goals
 
 /-!
-# Goals above the core, and the goal-attainment capability (GAC)
+# The goal-attainment capability (GAC) and the capability of waypoint sequences
 
-Goal labels are a type `Γ` fixed before the state type; meanings are separate maps (F9, L6).
-The core does not mention goals: a metric receives the meaning as an argument.
-
-Both goal types have semantics:
+The quantities of the two goal types of `SafeAgents/Models/Goals.lean` (`Meaning`):
 
 * a **reach goal** `g : X → Bool` (a set of states, first-hit semantics): `gac`.  The goal is
   attained by the first *waypoint* move that lands in `g` (F2), or at once if the start state is
@@ -22,34 +19,14 @@ discounting, usually `G.weight δ`), take continuation values read at terminal s
 (C10), are defined by the
 reference solver `linSolve` on denotations, and are evaluated by the table evaluator
 (`gac_eq_table`, `seqCap_eq_table`).
+
+Part `Metrics` of the strand library `Power` (plan Section 7.3, decision 17).  Every formula here
+is a candidate: no characterisation selects it yet.  The trial of task 2.2 found that the
+steerability strand reads none of them.  Moved here from `SafeAgents/Metrics/Goals.lean` by task
+2.18, with the statements and names unchanged; the names stay in `SafeAgents.EventGameForm`.
 -/
 
 namespace SafeAgents
-
-/-! ### Labels and meaning maps -/
-
-/-- the meaning of a goal label -/
-inductive Meaning (X : Type) : Type
-  /-- a reach goal: a set of states, attained at the first waypoint in it (EMPO paper) -/
-  | reach (target : X → Bool)
-  /-- a waypoint-sequence goal: cells to be visited in this order at successive waypoints
-  (a plain waypoint sequence is the case of one-point cells) -/
-  | waypoints (cells : List (X → Bool))
-
-/-- goal labels `Γ` (fixed before `X`) with their meanings and weights (F9) -/
-structure GoalSpec (Γ : Type) (X : Type) (K : Type) where
-  /-- the meaning map -/
-  meaning : Γ → Meaning X
-  /-- the weight of a goal label: a general function into `K` -/
-  weight : Γ → K
-
-/-- a goal-conditioned policy model: one profile per goal label; only the part of the human in
-question is read (decision 6) -/
-abbrev GoalPolicy (S : GameSig) (Γ : Type) (K : Type) : Type := Γ → Profile S K
-
-/-- an aiming map: a profile per next target cell (C22); a goal-conditioned policy that aims at
-the next target only is `fun γ => aim (next target of γ)` -/
-abbrev AimPolicy (S : GameSig) (X : Type) (K : Type) : Type := (X → Bool) → Profile S K
 
 namespace EventGameForm
 
@@ -72,7 +49,7 @@ noncomputable def gacBelow (w : Move S X → K) (σ : StatePolicy S X K) (g : X 
 
 /-- **Goal-attainment capability** for the reach goal `g` with the weight `w` of every move
 under the state policy `σ`, with first-hit semantics; `cont` is read only at terminal states
-(C10). -/
+(C10).  A candidate. -/
 noncomputable def gac (w : Move S X → K) (σ : StatePolicy S X K) (g : X → Bool) (cont : X → K)
     (x : X) : K :=
   if g x then 1 else G.gacBelow w σ g cont x
@@ -145,7 +122,8 @@ theorem gac_eq_table [CommSemiring K] [DecidableEq K] [DecidableEq X] (G : Event
   rw [← gacStaged_value, Staged.table_eq (G.gacStaged_local w σ hσ g cont) 0 xs h x hx]
 
 /-- GAC with the action stage of the movers in `who` replaced by the minimum over their menu
-(for the ambiguity agent: the minimum over resolutions that may depend on the state) -/
+(for the ambiguity agent: the minimum over resolutions that may depend on the state); a
+candidate -/
 def gacMinOver [Semiring K] [LinearOrder K] (who : S.M → Bool) (w : Move S X → K)
     (σ : StatePolicy S X K) (g : X → Bool) (cont : X → K) (x : X) : K :=
   if g x then 1 else ((G.gacStaged w σ g cont).withChoice who min).value 0 x
@@ -293,7 +271,8 @@ def seqConst (len : ℕ) (cont : X → ℕ → K) (s : X × ℕ) : K :=
   if len ≤ s.2 then 1 else if G.isTerminal s.1 then cont s.1 s.2 else 0
 
 /-- **The capability of a waypoint-sequence goal**, leg by leg: the weighted probability that the
-successive waypoints lie in the cells of the successive legs, each under the policy of its leg -/
+successive waypoints lie in the cells of the successive legs, each under the policy of its leg; a
+candidate -/
 noncomputable def seqCap (w : Move S X → K) (legs : List (Leg S X K)) (cont : X → ℕ → K)
     (x : X) : K :=
   linSolve (fun s : X × ℕ => G.rank s.1) (G.seqConst legs.length cont)
@@ -349,7 +328,8 @@ theorem seqSolve_eq (hG : G.RankLaw) (w : Move S X → K) (legs : List (Leg S X 
 
 /-- **the capability of a goal label's meaning** (F9: both goal types), under an aiming map: a
 reach goal is aimed at as a single cell; a sequence goal has a leg for every cell, under the
-lifted policy for that cell; the continuation value does not read the number of cells passed -/
+lifted policy for that cell; the continuation value does not read the number of cells passed; a
+candidate -/
 noncomputable def capability (w : Move S X → K) (aim : AimPolicy S X K) (cont : X → K) :
     Meaning X → X → K
   | .reach g => G.gac w (G.lift (aim g)) g cont

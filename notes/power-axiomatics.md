@@ -8,6 +8,20 @@ paper already states its setting and axioms; they are formalised from the paper 
 restated here. This note holds the work plan, the codes of axioms that are not in the paper, the
 findings, and, last, the candidates.
 
+*14 December 2026: paths updated for the batch move of task 2.18, which split
+`SafeAgents/Metrics/Goals.lean` into `SafeAgents/Models/Goals.lean` (goal labels, meaning maps,
+goal specifications, the humans' policy models) and `SafeAgents/Power/Metrics.lean` (first-hit
+probabilities, sequence capabilities, `capability`, with their variants and lemmas); no statement
+and no name changed.*
+
+*14 December 2026: names updated for ruling 61 (task 2.18): `Profile.Legal`, `legalB`,
+`exists_legal`, `StatePolicy.Legal`, `StatePolicy.LegalAtDraws`, `InfoPolicy.LegalOn`,
+`Profile.LegalFor` and the lemmas whose names contained `legal` are now `Profile.IsPolicy`,
+`isPolicyB`, `exists_isPolicy`, `StatePolicy.IsPolicy`, `StatePolicy.IsPolicyAtDraws`,
+`InfoPolicy.IsPolicyOn`, `Profile.IsPolicyFor` and the same names with `isPolicy` (listed in
+`NAMES.md`); no statement changed beyond the names. Where the prose says "legal", it means "a
+policy": on the menu, and a probability where the menu is not empty.*
+
 ## 1. Work plan (statements in Stage 2, proofs in Stage 3)
 
 **Order of stages.** Nothing here starts before Stage 2 (plan Section 7.2). An earlier version of
@@ -383,7 +397,7 @@ changed.
 | Part | Then (Sections 6.1 to 6.4) | Now | Where |
 |---|---|---|---|
 | (a) | `PowerData` with `WF`, `Flat`, `AvgReadsInfo`; `GoalPolicy.aimVia`; the toy data | `WorldModel`, `GoalSet`, `HumanModel` with their laws; the flat case is `Unweighted`; the toy data are a record, `Toy.humanModel`, with its laws proved | `Trial/Models/World.lean`, `Goals.lean`, `Humans.lean`; `Trial/Power/Data.lean`; model design, Sections 4 to 6 |
-| (a) | `Profile.LegalFor`, `LandingBound`, `FinDist.uniformOn` | unchanged in content; `uniformOn` is no longer used | `Trial/Power/Data.lean` |
+| (a) | `Profile.IsPolicyFor`, `LandingBound`, `FinDist.uniformOn` | unchanged in content; `uniformOn` is no longer used | `Trial/Power/Data.lean` |
 | (b) | `SyncModel` with a policy for each human and goal; `toGame` with the arguments `factor` and `mass`; `toPowerData`; `IsSync G D r stage` | `SyncModel` with the humans' believed joint laws and a weight on the states; `toGame` without those arguments, a round has the duration 1; `toWorld`, `toHumanModel`; `IsSync W H r humans stage` with new clauses (who counts, listed goal sets, time) | `Trial/Power/Sync.lean`; model design, Sections 3.3, 8.2, 8.3 |
 | (c) | twelve objects on a form with `PowerData`, with profiles and an aiming map | twelve objects on a world model with a record, each with a discount rule of the metric (`DiscountRule`); `GACObjectAt` for models with blind spots; four objects per human for the other orders of aggregation | `Trial/Power/Objects.lean`; model design, Sections 8.1, 6.7 |
 | (d) | operations on `SyncModel` with policies per human; `PowerData.addGoal`, `PowerData.prod` | the same operations with joint laws; `HumanModel.addGoal`, `HumanModel.prod`, `WorldModel.syncProd` | `Trial/Power/Operations.lean`; model design, Section 8.4 |
@@ -427,7 +441,7 @@ no answer.
 **What the step delivers.**
 
 1. One file, `Trial/Power/Data.lean`, in the Lake library `Trial`. It imports
-   `SafeAgents.Metrics.Goals` and nothing else. It contains data, laws on the data as named
+   `SafeAgents.Power.Metrics` and nothing else. It contains data, laws on the data as named
    predicates, and a few statements about them; it contains no metric and no formula of a metric
    (plan decision 16). Scalars are generic: a law that needs an order asks for an ordered semiring,
    and only the uniform distribution asks for a field.
@@ -446,7 +460,7 @@ no answer.
   Γ that is fixed before the state type (plan L6).
 - `GoalPolicy S Γ K`: one profile per goal label, of which only the part of the human in question is
   read; and `AimPolicy S X K`: one profile per target cell (question B5).
-- `Profile S K` with `Profile.Legal`; `EventGameForm` with `EventGameForm.WF`; the weighted lists
+- `Profile S K` with `Profile.IsPolicy`; `EventGameForm` with `EventGameForm.WF`; the weighted lists
   `FinDist` with `FinDist.ofFn`, `FinDist.IsProb`, `FinDist.Charges` and `FinDist.toFinsupp`.
 
 **New declarations.**
@@ -454,7 +468,7 @@ no answer.
 | Declaration | Content | Existing declarations considered |
 |---|---|---|
 | `PowerData S Γ X K` | the data beside the game form, as one record: `humans`, the list of the players whose power is measured; `ai`, the AI players; `goals`, the list of goal labels 𝒢_h of each human; `spec`, the meaning map and the goal weights; `avg`, the goal-averaging measure of each human at each state; `stateWeight`, the weight w of each human on the states; `pol`, the goal-conditioned policies | none bundles them; part (b) needs "event game forms with their goal and policy data" as the models of a domain, so a record is needed. Its fields reuse `GoalSpec`, `GoalPolicy` and `FinDist` |
-| `PowerData.WF` | the laws on the data: no repetition in the lists; humans and AI players are movers of kind `player`, and no human is an AI player; goal weights and state weights are not negative; the goal-averaging measure is a probability that charges labels of 𝒢_h only; of the goal-conditioned policy of a listed label, the part of the human who holds the goal is legal (`Profile.LegalFor`; corrected in part (b), see the result of Section 6.2) | `EventGameForm.WF` is the model for the form (a structure of named clauses); it says nothing about goals |
+| `PowerData.WF` | the laws on the data: no repetition in the lists; humans and AI players are movers of kind `player`, and no human is an AI player; goal weights and state weights are not negative; the goal-averaging measure is a probability that charges labels of 𝒢_h only; of the goal-conditioned policy of a listed label, the part of the human who holds the goal is legal (`Profile.IsPolicyFor`; corrected in part (b), see the result of Section 6.2) | `EventGameForm.WF` is the model for the form (a structure of named clauses); it says nothing about goals |
 | `PowerData.Flat` | the flat case: weight 1 for every listed label, the uniform goal-averaging measure on 𝒢_h, and state weight 1 | none |
 | `FinDist.uniformOn` | the weighted list that gives each entry of a list the weight 1/n, n the length of the list; with the statement that it is a probability on a non-empty list over an ordered field | `FinDist.ofFn`, on which it is built; the core has no uniform distribution |
 | `EventGameForm.LandingBound` | Assumption A of the trajectory-power note for a weight w on the states: at every charged draw of a waypoint move and for every action of its menu, the landing kernel gives no state more than its weight | the clauses of `EventGameForm.WF`, which have the same shape (laws on charged draws, L7) but no weight |
@@ -534,7 +548,7 @@ question E12.
 
 **Result (3 December 2026).** `Trial/Power/Data.lean` compiles with the options of the build,
 without `sorry`. Differences from the specification above: the file imports
-`SafeAgents.Examples.Toy` (which imports `SafeAgents.Metrics.Goals`), because the data for the toy
+`SafeAgents.Examples.Toy` (which imports `SafeAgents.Power.Metrics`), because the data for the toy
 model need it; and one lemma was added, `Meas.apply_le_one` (a point of a probability measure
 has weight at most 1), for the statement that `LandingBound` holds for the weight 1. Awkward spots,
 recorded in the file's header for the note of Checkpoint 2: (i) the goal-averaging measure is
@@ -659,7 +673,7 @@ with `stepLaw` by evaluation: a test that the map does what statement 4 says.
 
 **Existing declarations it builds on, and those considered.**
 
-- `EventGameForm`, `GameSig`, `Kind`, `Profile`, `Profile.Legal`, `FinDist`, `Meas`; the data of
+- `EventGameForm`, `GameSig`, `Kind`, `Profile`, `Profile.IsPolicy`, `FinDist`, `Meas`; the data of
   part (a), `PowerData` with `PowerData.WF` and `PowerData.Flat`; `Meaning.reach`.
 - `EventGameForm.linValue`, the linear metric with values in a module: the kernel of the waypoint
   chain is an instance of it, with the measures on the states as the module. The core's `stepAt` is
@@ -708,14 +722,14 @@ with `stepLaw` by evaluation: a test that the map does what statement 4 says.
 
 **Result (3 December 2026).** `Trial/Power/Waypoints.lean` (no `sorry`) and `Trial/Power/Sync.lean`
 compile with the options of the build. Proved: the defining equation of `nextWaypointAt`; statement
-2 (`SyncForm.toProfile_legal`); of statement 3, flatness (`SyncModel.toPowerData_flat`). Stated with
-`sorry`: statement 1 (`SyncForm.toGame_wf`, `toGame_instantSubmoves`, `toGame_waypointBeforeEnd`),
-the rest of statement 3 (`SyncModel.toPowerData_wf`, `toGame_isSync`) and statement 4
-(`SyncForm.toGame_nextWaypointAt`). Tests by evaluation over ℚ (`SyncExample`): with one human, and
-with two humans whose actions the transition kernel treats differently, the path law of the image,
-read at the state in which play ends, equals the image of `stepLaw` (1/2 and 37/120 for the first
-terminal state); the rank of the image passes the check of the table evaluator on the listed states.
-The tests support statements 1 and 4 and do not prove them.
+2 (`SyncForm.toProfile_isPolicy`); of statement 3, flatness (`SyncModel.toPowerData_flat`). Stated
+with `sorry`: statement 1 (`SyncForm.toGame_wf`, `toGame_instantSubmoves`,
+`toGame_waypointBeforeEnd`), the rest of statement 3 (`SyncModel.toPowerData_wf`, `toGame_isSync`)
+and statement 4 (`SyncForm.toGame_nextWaypointAt`). Tests by evaluation over ℚ (`SyncExample`): with
+one human, and with two humans whose actions the transition kernel treats differently, the path law
+of the image, read at the state in which play ends, equals the image of `stepLaw` (1/2 and 37/120
+for the first terminal state); the rank of the image passes the check of the table evaluator on the
+listed states. The tests support statements 1 and 4 and do not prove them.
 
 Differences from the specification above. (i) A state inside a round has a draw only if it is valid
 (`SyncForm.validMid`: the round began in a state that is not terminal, and the recorded actions are
@@ -726,9 +740,9 @@ draws), and the predicate `IsPolicy` (a policy on a menu, as a function of the s
 (iii) **Part (a) is corrected**: `PowerData.WF` asked that the goal-conditioned policy of a listed
 label be a legal profile. Of such a policy only the part of the human who holds the goal is read,
 and in the paper's data only that part is a policy, so statement 3 would have been false. The law
-now asks legality of that part, `Profile.LegalFor`, a new definition in `Trial/Power/Data.lean`,
-with `Profile.Legal.legalFor` and `Profile.Legal.update` (a part that is legal for a mover can be
-put into a legal profile).
+now asks legality of that part, `Profile.IsPolicyFor`, a new definition in `Trial/Power/Data.lean`,
+with `Profile.IsPolicy.isPolicyFor` and `Profile.IsPolicy.update` (a part that is legal for a mover
+can be put into a legal profile).
 
 Awkward spots, recorded in the header of `Trial/Power/Sync.lean` for the note of Checkpoint 2:
 states inside a round that no play reaches; no enumeration of the states of the image, so no Boolean
@@ -851,7 +865,7 @@ equivalence `SyncForm.okPrefix_iff`.
 - `SyncModel`, `EventGameForm`, `PowerData`, `Profile`, `AimPolicy`, `Move`; histories as lists of
   moves from a start state, as in `EventGameForm.pathLawFrom`.
 - The formulas of the compiled sketch, `EventGameForm.gac` and `EventGameForm.capability`
-  (`SafeAgents/Metrics/Goals.lean`): not used, since they are formulas (candidates under decision
+  (`SafeAgents/Power/Metrics.lean`): not used, since they are formulas (candidates under decision
   16). Their arguments are a rate, a profile, a set of states or a list of cells, continuation
   values and a state. To write one of them as an object of the second column, these have to be built
   from the game form, the data and the policy model; that is work of Stage 3 (Phase B) and is not
@@ -1055,7 +1069,7 @@ formalised in part (e) on value sequences, as (T5) to (T7) are printed.
 **Existing declarations it builds on, and those considered.**
 
 - `SyncModel`, `SyncForm.WF`, `SyncForm.JointAction`, `SyncForm.stepLaw`, `IsPolicy`;
-  `EventGameForm`, `GameSig`, `PowerData`, `IsSync`, `Profile`, `Profile.LegalFor`,
+  `EventGameForm`, `GameSig`, `PowerData`, `IsSync`, `Profile`, `Profile.IsPolicyFor`,
   `EventGameForm.nextWaypointAt`; `FinDist.bind`, `FinDist.map`, `FinDist.uniformOn`; `Meas.bind`
   and `Meas.map` for the product of two measures.
 - `GameSig.withMemory`, the one existing operation on signatures: it changes the action type only
@@ -1254,7 +1268,7 @@ behaviour for the current aim; model design, Section 5.3).
 - Two instances: `Q = Option ℕ` with the listed cells of a sequence goal (`none` when the goal is
   lost), and `Q = List X`, the waypoints reached so far, with which every goal that is a set of
   finite waypoint sequences is a goal of this kind. Statement: for the first, the value at
-  `some 0` is `seqCap` of `Metrics/Goals.lean` with the same legs (it may stay without proof; it
+  `some 0` is `seqCap` of `Power/Metrics.lean` with the same legs (it may stay without proof; it
   checks the encoding, not the shape).
 
 What it tests: whether a waypoint-sequence goal that is not a linear system on states and numbers

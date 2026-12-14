@@ -1,4 +1,4 @@
-import SafeAgents.Metrics.Goals
+import SafeAgents.Power.Metrics
 
 /-!
 # A toy model over `ℚ`
@@ -134,14 +134,14 @@ def states : List St := [.s0, .s1, .sL, .sR, .sM, .sU, .win, .lose]
 
 theorem game_wf : game.WF := game.wfB_iff.1 (by decide +kernel)
 
-theorem prof_legal : prof.Legal := (Profile.legalB_iff prof).1 (by decide +kernel)
+theorem prof_isPolicy : prof.IsPolicy := (Profile.isPolicyB_iff prof).1 (by decide +kernel)
 
 /-- the state policy of `prof` charges menu actions only -/
-private theorem lift_onMenu : (game.lift prof).OnMenu game := fun e _ => prof_legal.onMenu e _
+private theorem lift_onMenu : (game.lift prof).OnMenu game := fun e _ => prof_isPolicy.onMenu e _
 
-/-- the state policy of `prof` is legal at the draws -/
-private theorem lift_legal : (game.lift prof).LegalAtDraws game :=
-  ⟨lift_onMenu, fun _ p _ hne => prof_legal.prob p.1 _ hne⟩
+/-- the state policy of `prof` is a policy at the draws -/
+private theorem lift_isPolicy : (game.lift prof).IsPolicyAtDraws game :=
+  ⟨lift_onMenu, fun _ p _ hne => prof_isPolicy.prob p.1 _ hne⟩
 
 /-- the check of the table evaluator: every move lands later in `states` and lowers the rank -/
 theorem game_closed : game.closedB states = true := by decide +kernel
@@ -162,7 +162,7 @@ theorem game_noAbsentMindedness : game.NoAbsentMindedness (fun _ => true) .s0 :=
 
 /-- the denoted path law is a probability measure on histories (general theorem) -/
 theorem game_pathLaw_isProb : Meas.IsProb (game.pathLawFrom (game.lift prof) .s0).toFinsupp :=
-  game.pathLawFrom_isProb game_wf (game.lift prof) lift_legal .s0
+  game.pathLawFrom_isProb game_wf (game.lift prof) lift_isPolicy .s0
 
 /-- the path law lists nine histories -/
 theorem game_pathLaw_length : (game.pathLawFrom (game.lift prof) .s0).entries.length = 9 := by
@@ -222,13 +222,13 @@ theorem gacMax_s0 :
 /-- varying one mover's policy while the others stay fixed: the human always plays `L` -/
 def humanL : Profile sig ℚ := Profile.pure fun _ _ => Ac.L
 
-theorem humanL_legal : (prof.update Mv.h humanL).Legal :=
-  (Profile.legalB_iff (prof.update Mv.h humanL)).1 (by decide +kernel)
+theorem humanL_isPolicy : (prof.update Mv.h humanL).IsPolicy :=
+  (Profile.isPolicyB_iff (prof.update Mv.h humanL)).1 (by decide +kernel)
 
 theorem gac_s0_humanL :
     game.gac w₉ (game.lift (prof.update Mv.h humanL)) goal (fun _ => 0) .s0 = 729 / 4000 := by
   rw [game.gac_eq_table w₉ (game.lift (prof.update Mv.h humanL))
-    (fun e _ => humanL_legal.onMenu e _) goal _ states game_closed .s0 (by decide)]
+    (fun e _ => humanL_isPolicy.onMenu e _) goal _ states game_closed .s0 (by decide)]
   decide +kernel
 
 /-- the defining equation instantiated at `s0` (from the general theorem, not by evaluation) -/

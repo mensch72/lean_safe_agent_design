@@ -1,4 +1,4 @@
-import SafeAgents.Metrics.Goals
+import SafeAgents.Power.Metrics
 import SafeAgents.Bridges.Mathlib
 import Trial.Models.Discount
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
@@ -539,7 +539,7 @@ theorem seqPolicy_onMenu (G : EventGameForm S X K D) (legs : List (Leg S X K))
       exact hlegs l (List.mem_of_getElem? hl) e y a ha
 
 /-- (S3) **the encoding checks**: the value of the automaton of a sequence goal at `some 0` is
-`seqCap` of `Metrics/Goals.lean` with the same legs -/
+`seqCap` of `Power/Metrics.lean` with the same legs -/
 theorem autoCap_seq (G : EventGameForm S X K D) (hG : G.RankLaw) (w : Move S X → K)
     (legs : List (Leg S X K)) (hlegs : ∀ l ∈ legs, l.1.OnMenu G) (cont : X → ℕ → K) (x : X) :
     (autoCap G w (seqPolicy legs) (seqNext legs) (seqAcc legs) (seqAutoCont cont)).value 0 x

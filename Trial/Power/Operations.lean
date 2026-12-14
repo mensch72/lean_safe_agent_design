@@ -80,31 +80,29 @@ sub-move, and the images of `toGame` satisfy its hypothesis on the owners
   `FinDist.Charges.of_prod`, `FinDist.NonNeg.map`, `FinDist.NonNeg.prod` and
   `FinDist.IsProb.prod` (proved); `SyncMover.atStage`, the mover of the sub-move of a stage in
   an image `toGame`.
-* **Statements, proved**: `SyncModel.addGoal_wf` (adding a goal does not lead out of the domain,
-  if the new law is a joint law); `SyncModel.addHuman_stepLaw` (the step law reads the actions
-  of the old humans only); `SyncModel.delay_form_wf` (a delay keeps the laws of the form);
-  `SyncModel.delay_not_wf`: **a delay leads out of the first domain**, because the new state
-  lies in no goal, against coverage (G1); and, on the time horizon, `SyncModel.prod_hasHorizon`
-  (the product of two models with horizons has the smaller horizon),
-  `SyncModel.prod_horizon_eq` (equal horizons are kept along a play),
-  `SyncModel.prod_terminal_eq` (with equal horizons both components stop together), with the
-  helper `SyncModel.prod_jointAction`; and the same for the predicate,
+* **Statements, proved**: `SyncModel.addGoal_wf` (adding a goal does not lead out of the domain, if
+  the new law is a joint law); `SyncModel.addHuman_stepLaw` (the step law reads the actions of the
+  old humans only); `SyncModel.delay_form_wf` (a delay keeps the laws of the form);
+  `SyncModel.delay_not_wf`: **a delay leads out of the first domain**, because the new state lies in
+  no goal, against coverage (G1); and, on the time horizon, `SyncModel.prod_hasHorizon` (the product
+  of two models with horizons has the smaller horizon), `SyncModel.prod_horizon_eq` (equal horizons
+  are kept along a play), `SyncModel.prod_terminal_eq` (with equal horizons both components stop
+  together), with the helper `SyncModel.prod_jointAction`; and the same for the predicate,
   `IsSync.prod_hasHorizon` and `IsSync.prod_horizon_eq`, with the helpers
-  `EventGameForm.syncProd_isMove` (a move of the product is a pair of moves of the components,
-  if the owners of simultaneous draws are matched) and `EventGameForm.syncProd_isTerminal`.  On
-  the matching: `GameSig.IsMatching.injective`, `GameSig.IsMatching.id`, `IsSync.ownersMatch`,
+  `EventGameForm.syncProd_isMove` (a move of the product is a pair of moves of the components, if
+  the owners of simultaneous draws are matched) and `EventGameForm.syncProd_isTerminal`.  On the
+  matching: `GameSig.IsMatching.injective`, `GameSig.IsMatching.id`, `IsSync.ownersMatch`,
   `SyncForm.toGame_ownersMatch` (with `SyncForm.toGame_pre_fst`), **`IsSync.prod_hidden`** (the
-  clause `hidden` holds for the product along a matching), and **`IsSync.prod`** (the product
-  does not lead out of the first domain), with `IsSync.prod_gameWF` (the laws of the form),
-  `IsSync.prod_legalOn` and `IsSync.prod_dataWF` (the laws of the record), and the helpers
-  `EventGameForm.syncProd_pre_charges`, `EventGameForm.syncProd_menuAt`, `syncProdStage_of_eq`
-  and `syncProdStage_eq_zero`.  On the record:
-  `GoalSet.addGoal_wf` and
-  `HumanModel.addGoal_wf` (the laws are kept), `GoalSet.listed_addGoal` and
-  `GoalSet.listed_prod` (listed goal sets stay listed), **`IsSync.addGoal`** (adding a reach
-  goal of volume 1 with a legal believed joint policy does not lead out of the first domain),
-  `EventGameForm.liftInfo_syncProd` (the lift of a product of joint policies is the product of
-  the lifts), and `SyncExample.syncProd_not_hidden_of_not_injective` (see above).
+  clause `hidden` holds for the product along a matching), and **`IsSync.prod`** (the product does
+  not lead out of the first domain), with `IsSync.prod_gameWF` (the laws of the form),
+  `IsSync.prod_isPolicyOn` and `IsSync.prod_dataWF` (the laws of the record), and the helpers
+  `EventGameForm.syncProd_pre_charges`, `EventGameForm.syncProd_menuAt`, `syncProdStage_of_eq` and
+  `syncProdStage_eq_zero`.  On the record: `GoalSet.addGoal_wf` and `HumanModel.addGoal_wf` (the
+  laws are kept), `GoalSet.listed_addGoal` and `GoalSet.listed_prod` (listed goal sets stay listed),
+  **`IsSync.addGoal`** (adding a reach goal of volume 1 with a believed joint policy that is a
+  policy does not lead out of the first domain), `EventGameForm.liftInfo_syncProd` (the lift of a
+  product of joint policies is the product of the lifts), and
+  `SyncExample.syncProd_not_hidden_of_not_injective` (see above).
 * **Statements, without proof** (`sorry`; Stage 3, plan task 3.8 (b)): `SyncModel.addHuman_wf`,
   `SyncModel.prod_wf`, `SyncModel.prod_stepLaw` (independence, for two joint laws),
   `IsSync.prod_nextWaypointAt` (independence at the level of the waypoint chain, without
@@ -144,7 +142,7 @@ which is not a reach goal; the sequential composition.  No operation is defined 
 * **The product of two joint policies** (`InfoPolicy.prod`) is empty at the pairs of event types
   whose owners are not matched or are not both believed players.  No draw of a product has such
   a pair where the owners of simultaneous draws are matched, and a law that charged actions
-  there could not be legal on the believed players: the menu of the product is the product of
+  there could not be a policy on the believed players: the menu of the product is the product of
   the two menus only where the owners are matched.
 * **The matching is a pair of maps with a named property**, and not a bijection of the two types
   of movers: a mover of the second component may be matched with nobody, if it is no player.
@@ -633,16 +631,16 @@ def HumanModel.addGoal (H : HumanModel S (GoalSet Γ A X K) A X K) (h : S.M) (m 
     | none => σ
   joint := H.joint
 
-/-- the laws of the record are kept, if the new joint policy is legal on the believed players -/
+/-- the laws of the record are kept, if the new joint policy is a policy on the believed players -/
 theorem HumanModel.addGoal_wf [Semiring K] [PartialOrder K] {G : EventGameForm S X K}
     {H : HumanModel S (GoalSet Γ A X K) A X K} (hH : H.WF G GoalSet.toGoalFamily) (h : S.M)
-    (m : Meaning X) (v : K) {σ : InfoPolicy S K} (hσ : σ.LegalOn G H.believed) :
+    (m : Meaning X) (v : K) {σ : InfoPolicy S K} (hσ : σ.IsPolicyOn G H.believed) :
     (H.addGoal h m v σ).WF G GoalSet.toGoalFamily where
   own_player := hH.own_player
   relevant_nodup := hH.relevant_nodup
   relevant_believed := hH.relevant_believed
-  joint_legal := hH.joint_legal
-  cond_legal := by
+  joint_isPolicy := hH.joint_isPolicy
+  cond_isPolicy := by
     intro x i hi g hg a ha
     cases a with
     | none => exact hσ
@@ -654,14 +652,14 @@ theorem HumanModel.addGoal_wf [Semiring K] [PartialOrder K] {G : EventGameForm S
       | some g =>
         have ha' : a ∈ (H.goals i).aims g := by
           simpa [HumanModel.addGoal, GoalSet.addGoal, GoalSet.toGoalFamily] using ha
-        exact hH.cond_legal x i hi g hg a ha'
+        exact hH.cond_isPolicy x i hi g hg a ha'
 
 /-- **Adding a reach goal does not lead out of the first domain**: the new goal has the volume 1,
-and the believed joint policy for it is legal on the believed players. -/
+and the believed joint policy for it is a policy on the believed players. -/
 theorem IsSync.addGoal [Field K] [LinearOrder K] [IsStrictOrderedRing K] {W : WorldModel S X K}
     {H : HumanModel S (GoalSet Γ Γ X K) Γ X K} {r : S.M} {humans : List S.M} {stage : X → ℕ}
     (hWH : IsSync W H r humans stage) (h : S.M) (t : X → Bool) {σ : InfoPolicy S K}
-    (hσ : σ.LegalOn W.toEventGameForm H.believed) :
+    (hσ : σ.IsPolicyOn W.toEventGameForm H.believed) :
     IsSync W (H.addGoal h (Meaning.reach t) 1 σ) r humans stage where
   gameWF := hWH.gameWF
   dataWF := ⟨HumanModel.addGoal_wf hWH.dataWF.1 h _ 1 hσ, fun i hi =>
@@ -1204,18 +1202,18 @@ theorem IsSync.prod_gameWF (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
       EventGameForm.syncProd_isMove W₁.toEventGameForm W₂.toEventGameForm stage₁ stage₂ hμ hm
     exact g₁.hold_wf _ hm1
 
-/-- **The product of two joint policies that are legal on the believed players is legal on the
-believed players of the product**, for two members of the first domain and a matching of their
+/-- **The product of two joint policies that are policies on the believed players is a policy on
+the believed players of the product**, for two members of the first domain and a matching of their
 movers that sends the robot to the robot.  At a draw of a believed player of the product both
 owners are believed players of their components, so the law is the product of two
 probabilities; and an action that the product charges lies on both menus. -/
-theorem IsSync.prod_legalOn (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
+theorem IsSync.prod_isPolicyOn (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
     (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂) (hmk : GameSig.IsMatching S₁ S₂ μ κ) (hr : μ r₁ = r₂)
     (hμ : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂)
     {τ₁ : InfoPolicy S₁ K} {τ₂ : InfoPolicy S₂ K}
-    (hτ₁ : τ₁.LegalOn W₁.toEventGameForm (believed S₁ H₁.own))
-    (hτ₂ : τ₂.LegalOn W₂.toEventGameForm (believed S₂ H₂.own)) :
-    (InfoPolicy.prod μ κ H₁.own H₂.own τ₁ τ₂).LegalOn
+    (hτ₁ : τ₁.IsPolicyOn W₁.toEventGameForm (believed S₁ H₁.own))
+    (hτ₂ : τ₂.IsPolicyOn W₂.toEventGameForm (believed S₂ H₂.own)) :
+    (InfoPolicy.prod μ κ H₁.own H₂.own τ₁ τ₂).IsPolicyOn
       (W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂)
       (believed (S₁.prod S₂) fun i => H₁.own i && H₂.own (μ i)) := by
   refine ⟨fun e _ y a ha => ?_, fun x p hp hb _ => ?_⟩
@@ -1267,8 +1265,8 @@ theorem IsSync.prod_legalOn (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
 
 /-- **The laws of the record hold for the product of two members of the first domain** along a
 matching that sends the robot to the robot and the humans to the humans in their listed order.
-A human counts in the product only where its match counts, which gives the legality of the
-conditional policies of the product from that of both components. -/
+A human counts in the product only where its match counts, which shows that the conditional
+policies of the product are policies, since those of both components are. -/
 theorem IsSync.prod_dataWF (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
     (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂) (hmk : GameSig.IsMatching S₁ S₂ μ κ) (hr : μ r₁ = r₂)
     (hh : humans₁.map μ = humans₂)
@@ -1288,13 +1286,13 @@ theorem IsSync.prod_dataWF (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
     have hk : S₁.kind h = Kind.player ∧ H₁.own h = false := by simpa [believed] using hb
     show believed (S₁.prod S₂) (fun i => H₁.own i && H₂.own (μ i)) h = true
     simp [believed, GameSig.prod, hk.1, hk.2]
-  · exact IsSync.prod_legalOn h₁ h₂ hmk hr hμ d₁.joint_legal d₂.joint_legal
+  · exact IsSync.prod_isPolicyOn h₁ h₂ hmk hr hμ d₁.joint_isPolicy d₂.joint_isPolicy
   · obtain ⟨hm1, hm2⟩ := List.mem_filter.1 hh'
     have hm2' : μ h ∈ H₂.relevant x.2 := of_decide_eq_true hm2
     have ha' : (a.1, a.2) ∈ ((H₁.goals h).aims g.1).zip ((H₂.goals (μ h)).aims g.2) := ha
     obtain ⟨a1, a2⟩ := List.of_mem_zip ha'
-    exact IsSync.prod_legalOn h₁ h₂ hmk hr hμ (d₁.cond_legal x.1 h hm1 g.1 hg.1 a.1 a1)
-      (d₂.cond_legal x.2 (μ h) hm2' g.2 hg.2 a.2 a2)
+    exact IsSync.prod_isPolicyOn h₁ h₂ hmk hr hμ (d₁.cond_isPolicy x.1 h hm1 g.1 hg.1 a.1 a1)
+      (d₂.cond_isPolicy x.2 (μ h) hm2' g.2 hg.2 a.2 a2)
   · have hmem₂ : μ h ∈ humans₂ := hh ▸ List.mem_map_of_mem hmem
     have w₁ := h₁.dataWF.2 h hmem
     have w₂ := h₂.dataWF.2 (μ h) hmem₂
@@ -1475,11 +1473,11 @@ theorem syncProd_not_hidden_of_not_injective :
 
 end SyncExample
 
-/-- **Independence, for the predicate**, without discounting: at a pair of states at which
-rounds start, and under a product of legal profiles, the kernel of the waypoint chain of the
-product is the product of the two kernels.  With a weight on the moves the kernel of a round of
-the product is the weight of a duration of 1 times this product (`notes/model-design.md`,
-Section 2.11). -/
+/-- **Independence, for the predicate**, without discounting: at a pair of states at which rounds
+start, and under a product of profiles that are policies, the kernel of the waypoint chain of the
+product is the product of the two kernels.  With a weight on the moves the kernel of a round of the
+product is the weight of a duration of 1 times this product (`notes/model-design.md`, Section 2.11).
+-/
 theorem IsSync.prod_nextWaypointAt {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Semiring K]
     [PartialOrder K] {W₁ : WorldModel S₁ X₁ K} {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
     {W₂ : WorldModel S₂ X₂ K} {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K}
@@ -1488,7 +1486,8 @@ theorem IsSync.prod_nextWaypointAt {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ 
     (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁) (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂)
     (hn : humans₁.length = humans₂.length)
     (hμ : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂)
-    {π₁ : Profile S₁ K} {π₂ : Profile S₂ K} (hπ₁ : π₁.Legal) (hπ₂ : π₂.Legal) {x₁ : X₁} {x₂ : X₂}
+    {π₁ : Profile S₁ K} {π₂ : Profile S₂ K} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy)
+    {x₁ : X₁} {x₂ : X₂}
     (hx₁ : stage₁ x₁ = 0) (hx₂ : stage₂ x₂ = 0) :
     (W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂).nextWaypointAt (fun _ => 1)
         ((W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂).lift (π₁.prod π₂))

@@ -47,8 +47,8 @@ metric is defined.
 * Proved: `SyncForm.okPrefix_iff`; `SyncForm.prodJoint_isJoint`; `SyncState.info_hidden`,
   `info_no_robot_action`, `info_tuple_determines`; `SyncForm.toGame_hold_waypoint`,
   `toGame_hold_sub`, `toGame_hold_wf`, `toGame_instantSubmoves` (the sub-moves of the image take
-  no time, with no hypothesis); `SyncForm.toProfile_legal`; `SyncForm.recorded_infoTuple`;
-  `SyncForm.toInfoPolicy_onMenu`, `toInfoPolicy_legalOn`; `SyncModel.toHumanModel_unweighted`;
+  no time, with no hypothesis); `SyncForm.toProfile_isPolicy`; `SyncForm.recorded_infoTuple`;
+  `SyncForm.toInfoPolicy_onMenu`, `toInfoPolicy_isPolicyOn`; `SyncModel.toHumanModel_unweighted`;
   `SyncModel.toHumanModel_wf` (the laws of the record, given `SyncForm.ProbAtDraws` for the joint
   laws); `SyncModel.OthersAsJoint.ignoreGoal`.
 * Without proof (`sorry`; Stage 3, plan task 3.1): `SyncForm.toGame_wf`,
@@ -69,8 +69,8 @@ metric is defined.
   reads it.  `IsSync` asks `hidden` of the movers other than the owner of the sub-move, which
   forms without the record satisfy too.  `SyncModel`, its laws, `IsJoint`, `stepLaw`,
   `prodJoint`, `dropHuman` and the "others" properties do not read it.
-* *Choices of Section 11.1 followed as recommended there*: the conditional law at a prefix of mass
-  0 is the law of that entry alone (item 4); legality at the draws (item 3); equality of laws is
+* *Choices of Section 11.1 followed as recommended there*: the conditional law at a prefix of mass 0
+  is the law of that entry alone (item 4); being a policy at the draws (item 3); equality of laws is
   literal in `IsSync` (item 11); the "others" properties are stated on the joint laws (item 20).
 * *Names.*  The specification prints `sig2 F`, `info'` and `subs`; here they are `F.sig`,
   `SyncState.info` and `SyncState.subs`.  The functions of a form that the specification prints
@@ -513,11 +513,11 @@ def toProfile [One K] (F : SyncForm n St Ar Ah K) (πr : St → FinDist K Ar)
   | .human h => (πh h b.1).map SyncAct.h
   | .chance => FinDist.pure SyncAct.go
 
-/-- **Statement 2.**  Policies on the menus are carried to a legal profile. -/
-theorem toProfile_legal [Semiring K] [PartialOrder K] [IsOrderedRing K]
+/-- **Statement 2.**  Policies on the menus are carried to a profile that is a policy. -/
+theorem toProfile_isPolicy [Semiring K] [PartialOrder K] [IsOrderedRing K]
     (F : SyncForm n St Ar Ah K) {πr : St → FinDist K Ar} {πh : Fin n → St → FinDist K Ah}
     (hr : IsPolicy F.robotMenu πr) (hh : ∀ h, IsPolicy (F.humanMenu h) (πh h)) :
-    (F.toProfile πr πh).Legal := by
+    (F.toProfile πr πh).IsPolicy := by
   refine ⟨fun e b a ha => ?_, fun e b hne => ?_⟩
   · cases e with
     | robot =>
@@ -598,10 +598,10 @@ theorem toInfoPolicy_onMenu [DivisionRing K] [DecidableEq K] (F : SyncForm n St 
     obtain ⟨a', ha', rfl⟩ := FinDist.charges_map_iff.1 ha
     exact List.mem_map.2 ⟨a', FinDist.condNext_charges_mem ha', rfl⟩
 
-/-- given `ProbAtDraws`, the interpreted policy is legal on the believed players -/
-theorem toInfoPolicy_legalOn [DivisionRing K] [DecidableEq K] [PartialOrder K]
+/-- given `ProbAtDraws`, the interpreted policy is a policy on the believed players -/
+theorem toInfoPolicy_isPolicyOn [DivisionRing K] [DecidableEq K] [PartialOrder K]
     (F : SyncForm n St Ar Ah K) {ν : St → FinDist K (List Ah)} (h : F.ProbAtDraws ν) :
-    (F.toInfoPolicy ν).LegalOn F.toGame (syncBelieved F) :=
+    (F.toInfoPolicy ν).IsPolicyOn F.toGame (syncBelieved F) :=
   ⟨fun e he y a ha => toInfoPolicy_onMenu F ν e he y a ha, fun x p hp hg _ => h x p hp hg⟩
 
 end SyncForm
@@ -723,13 +723,13 @@ theorem toHumanModel_wf [Field K] [DecidableEq K] [PartialOrder K]
   relevant_believed := fun _ h hh => by
     obtain ⟨j, -, rfl⟩ := List.mem_map.1 hh
     simp [HumanModel.believed, believed, toHumanModel]
-  joint_legal := M.toSyncForm.toInfoPolicy_legalOn hj
-  cond_legal := fun _ h hh g hg a ha => by
+  joint_isPolicy := M.toSyncForm.toInfoPolicy_isPolicyOn hj
+  cond_isPolicy := fun _ h hh g hg a ha => by
     obtain ⟨j, -, rfl⟩ := List.mem_map.1 hh
     have hg' : g ∈ M.goals j := hg
     have ha' : a = g := by simpa [toHumanModel, GoalSet.listed] using ha
     subst ha'
-    exact M.toSyncForm.toInfoPolicy_legalOn (hc j a hg')
+    exact M.toSyncForm.toInfoPolicy_isPolicyOn (hc j a hg')
 
 end SyncModel
 
@@ -746,7 +746,7 @@ structure IsSync {S : GameSig} {Γ X K : Type} [Semiring K] [PartialOrder K]
     (humans : List S.M) (stage : X → ℕ) : Prop where
   /-- the game form is well-formed -/
   gameWF : W.toEventGameForm.WF
-  /-- the laws of the record (with legality at the draws) and of its goal sets -/
+  /-- the laws of the record (its joint policies are policies at the draws) and of its goal sets -/
   dataWF : H.WF W.toEventGameForm GoalSet.toGoalFamily ∧ ∀ h ∈ humans, (H.goals h).WF
   /-- the flat case: every goal has the volume 1 -/
   flat : H.Unweighted

@@ -288,9 +288,9 @@ theorem mix_isProb : mix.IsProb := by
   simp only [mix, List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl <;> norm_num
 
-/-- legality of the closed reality, for every procedure with probabilities as values -/
-theorem policy_legal' (p : ℕ × ℕ → List Bool → sig.E → sig.B → FinDist ℚ Bool)
-    (hp : ∀ c m e b, (p c m e b).IsProb) : (policy p).LegalAtDraws game := by
+/-- the closed reality is a policy at the draws, for every procedure with probabilities as values -/
+theorem policy_isPolicy' (p : ℕ × ℕ → List Bool → sig.E → sig.B → FinDist ℚ Bool)
+    (hp : ∀ c m e b, (p c m e b).IsProb) : (policy p).IsPolicyAtDraws game := by
   refine ⟨fun e y a ha => ?_, fun x q _ _ => ?_⟩
   · cases e
     · change (FinDist.pure true : FinDist ℚ Bool).Charges a at ha
@@ -314,7 +314,7 @@ theorem proc_isProb (c : ℕ × ℕ) (m : List Bool) (e : sig.E) (b : sig.B) :
   · exact FinDist.isProb_pure _
   · exact mix_isProb
 
-theorem policy_legal : (policy proc).LegalAtDraws game := policy_legal' proc proc_isProb
+theorem policy_isPolicy : (policy proc).IsPolicyAtDraws game := policy_isPolicy' proc proc_isProb
 
 /-- the guess is right at the end state -/
 def correct : Option W → Bool
@@ -373,7 +373,7 @@ theorem majority_isProb (μ : List Bool) : (majority μ).IsProb := by
   · exact FinDist.isProb_pure _
   · exact mix_isProb
 
-theorem profI_legal : profI.Legal := by
+theorem profI_isPolicy : profI.IsPolicy := by
   refine ⟨fun e b a ha => ?_, fun e b _ => ?_⟩
   · obtain ⟨b, μ⟩ := b
     cases e
@@ -400,7 +400,7 @@ def view := Resp.treeView gameI opened profI (none, [])
 
 /-- its well-formedness, from `treeView_wf`; the label condition is checked by the kernel -/
 theorem view_wf : view.WF :=
-  Resp.treeView_wf gameI opened profI (none, []) gameI_wf profI_legal
+  Resp.treeView_wf gameI opened profI (none, []) gameI_wf profI_isPolicy
     ((gameI.noAbsentMindednessB_iff gameI_wf.rank_lt opened _).1 (by decide +kernel))
 
 /-- **one label on route M**: the AI player's information shows nothing, so the tree has one

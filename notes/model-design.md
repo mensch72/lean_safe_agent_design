@@ -20,6 +20,20 @@ came after this version. The batch that applies the specification is described i
 it was started on 9 December 2026 (ruling 37), and its nine steps are done: Section 10.4 says
 what each step chose where this note is silent, and what it found.
 
+*14 December 2026: paths updated for the batch move of task 2.18, which split
+`SafeAgents/Metrics/Goals.lean` into `SafeAgents/Models/Goals.lean` (goal labels, meaning maps,
+goal specifications, the humans' policy models) and `SafeAgents/Power/Metrics.lean` (first-hit
+probabilities, sequence capabilities, `capability`, with their variants and lemmas); no statement
+and no name changed.*
+
+*14 December 2026: names updated for ruling 61 (task 2.18): `Profile.Legal`, `legalB`,
+`exists_legal`, `StatePolicy.Legal`, `StatePolicy.LegalAtDraws`, `InfoPolicy.LegalOn`,
+`Profile.LegalFor` and the lemmas whose names contained `legal` are now `Profile.IsPolicy`,
+`isPolicyB`, `exists_isPolicy`, `StatePolicy.IsPolicy`, `StatePolicy.IsPolicyAtDraws`,
+`InfoPolicy.IsPolicyOn`, `Profile.IsPolicyFor` and the same names with `isPolicy` (listed in
+`NAMES.md`); no statement changed beyond the names. Where the prose says "legal", it means "a
+policy": on the menu, and a probability where the menu is not empty.*
+
 **Revised for ruling 38 (10 December 2026): there are no time units.** Time is one real
 variable on a single scale for the whole project, and a duration is a non-negative real number.
 Versions up to 2.3 gave each model a time unit, stated fixed durations as whole numbers of it
@@ -492,7 +506,7 @@ def UnitWeight [PartialOrder K] (w : Move S X → K) : Prop :=
   ∀ m, G.IsMove m → 0 ≤ w m ∧ w m ≤ 1
 
 theorem moveLawAt_isSubProb [PartialOrder K] [IsOrderedRing K] (hG : G.WF)
-    {σ : StatePolicy S X K} (hσ : σ.LegalAtDraws G) {w : Move S X → K} (hw : G.UnitWeight w)
+    {σ : StatePolicy S X K} (hσ : σ.IsPolicyAtDraws G) {w : Move S X → K} (hw : G.UnitWeight w)
     (x : X) : (G.moveLawAt w σ x).IsSubProb
 
 noncomputable def linValue [AddCommMonoid V] [Module K V] (w : Move S X → K)
@@ -509,7 +523,7 @@ theorem linValue_eq [AddCommMonoid V] [Module K V] (hG : G.RankLaw) (w : Move S 
 
 **[proved in scratch]** (both theorems, and `stepAt_isSubProb`). σ is a policy that reads the
 pre-event state (Section 3.2); `G.moveLaw σ x` is the law of one move without discounting;
-`LegalAtDraws` is the one notion of legality of this note (Section 3.4).
+`IsPolicyAtDraws` is the one notion of legality of this note (Section 3.4).
 
 **The decision, and what it costs.** The machinery takes a weight w for every move, and the
 world model's `hold` is read in one place, `weight`.
@@ -826,13 +840,13 @@ the mixture is finite and there are no cycles, by the rank law.
 | `InstantSubmoves` (through `disc = 1`) | on `hold`, for the moves that do not end an event (Section 2.5) |
 | `preAt ω x` | goes |
 | `moveLawAt ω π x`, `stepAt ω π` | `moveLawAt w σ x`, `stepAt w σ`: reweightings of `moveLaw` |
-| `moveLawAt_isSubProb`, `stepAt_isSubProb`, `stepAt_toFinsupp_isSubProb` | with the hypothesis `G.UnitWeight w`, and legality at the draws in place of `Legal` (Section 3.4) |
+| `moveLawAt_isSubProb`, `stepAt_isSubProb`, `stepAt_toFinsupp_isSubProb` | with the hypothesis `G.UnitWeight w`, and legality at the draws in place of `IsPolicy` (Section 3.4) |
 | `moveLawAt_updateGroup`, `stepAt_updateGroup`, `stepAt_update`, `moveLawAt_charges` | w in place of ω; no hypothesis on w |
 | `Staged.linear`, `linConst`, `linKernel`, `linValue`, `linKernel_rankDecreasing`, `linValue_eq`, `Staged.linear_step`, `Staged.linear_value` | without a rate; `linValue w` is the wrapper of Section 2.6 |
 | `mapK`, `wf_mapK_iff` | `hold` is mapped by `WaitLaw.mapK`; `WaitLaw.wf_mapK_iff` and `isProb_map_iff` are new core lemmas |
 | `moveLawAt_mapK`, `stepAt_mapK`, `linValue_mapK`, `Staged.linear_withChoice_step_mapK` | with weights w, w′ and `∀ m, w′ m = φ (w m)` |
 | `moveWeight`, `pathWeight`, `PrefixWeightAgrees` and their `mapK` lemmas | take a state policy (they read the policy, not the rate) |
-| `Metrics/Goals.lean`: `gacBelow`, `gac`, `gacKernel`, `gacStaged`, `gacTable`, `gacMinOver`, `gacMaxOver`, `gacChoiceTable`, `seqKernel`, `seqConst`, `seqCap`, `capability` and their lemmas | w in place of ω; `seqKernel` and `seqCap` take legs (Section 5.3); `seqConst` takes boundary values by the number of cells passed (Section 7.2) |
+| `Power/Metrics.lean`: `gacBelow`, `gac`, `gacKernel`, `gacStaged`, `gacTable`, `gacMinOver`, `gacMaxOver`, `gacChoiceTable`, `seqKernel`, `seqConst`, `seqCap`, `capability` and their lemmas | w in place of ω; `seqKernel` and `seqCap` take legs (Section 5.3); `seqConst` takes boundary values by the number of cells passed (Section 7.2) |
 | `Bridges/Mathlib.lean`: `stepAtPMF` | with `hw : G.UnitWeight w` and a state policy that is legal at the draws |
 | `Examples/Toy.lean`: `disc`, `occ` | `hold` (`fixed 1` on the move that ends the event, `none` before); under `WaitLaw.discount 0 fun _ => 9/10` the same values at the states between events; inside the event the values carry the factor of the move that ends it (`gac` at `sL` and `sR`: 9/20 and 9/25, formerly 1/2 and 2/5) |
 | `Trial/Power/Waypoints.lean`: `nextWaypointAt ω π`, `nextWaypointAt_eq` | `nextWaypointAt w σ`; the same equation |
@@ -1035,7 +1049,7 @@ def weight (δ : D → K) : Move S X → K := fun m => δ (G.hold m)
 So `EventGameForm S X K` still means the form with the finite family, and every file that writes it
 is unchanged. A metric reads a law only through a weight function `D → K`, as before (Section 2.6);
 the machinery reads only the weights of moves, `w : Move S X → K`, and is generic in `D`
-(`Core/Fin.lean` up to the change of scalars, with `Staged.value_map`; `Metrics/Goals.lean` except
+(`Core/Fin.lean` up to the change of scalars, with `Staged.value_map`; `Power/Metrics.lean` except
 its six `_mapK` lemmas).
 
 **What the core asks of `D`.** Two classes, each asked only by the statements that use it:
@@ -1161,7 +1175,7 @@ are results about one instance, not requirements of the framework.
 | `InstantSubmoves` | `NoWait.noWait` in place of `WaitLaw.none`; asks `[NoWait D]` in place of `[One K]` |
 | `TimeInState` | new named predicate |
 | `NoWait`, `WaitWF`, the two instances of the finite family, `WaitLaw.noWait_eq`, `WaitLaw.waitWF_iff`, `WaitLaw.decWaitWF` | new, in `Core/Wait.lean` |
-| `Core/Fin.lean` up to the change of scalars, and `Staged.value_map`; `Metrics/Goals.lean` except its six `_mapK` lemmas | generic in `D` (variables and binders; `Staged.value_map` in two law types `D`, `D'`) |
+| `Core/Fin.lean` up to the change of scalars, and `Staged.value_map`; `Power/Metrics.lean` except its six `_mapK` lemmas | generic in `D` (variables and binders; `Staged.value_map` in two law types `D`, `D'`) |
 | `mapK`, `wf_mapK_iff`, the `_mapK` lemmas | unchanged, for the finite family |
 | `EventGameForm.stepAtPMF` | generic in `D`, with `[WaitWF D]` |
 | `Bridges/Mathlib.lean` | the instances for `ProbabilityMeasure ℝ≥0`, `ProbabilityMeasure.fixedWait`, `laplaceWeight` and its six lemmas |
@@ -1320,7 +1334,7 @@ example : (condNext bothSame [true] [true, false]).entries = [(true, 1), (false,
   information unchanged, gets {L: 1} at the tuple without records and {R: 1} once human 0 has
   recorded L. So an interpreted product is not `Uncorrelated` over all tuples. The property that
   it has is stated at the draws of the form, as legality is: `UncorrelatedAtDraws` (Section 3.5).
-- *Legality.* The core's `Legal` of today cannot be asked of an interpreted joint law. The one
+- *Legality.* The core's `IsPolicy` of today cannot be asked of an interpreted joint law. The one
   notion of this note is stated in Section 3.4.
 
 **Alternatives considered.** (a) A law over histories ("reads the group's information and its
@@ -1340,15 +1354,15 @@ pre-event state, and is a probability at every draw that the form makes from som
 the menu is not empty.
 
 ```lean
-structure _root_.SpecP.StatePolicy.LegalAtDraws [PartialOrder K] (σ : StatePolicy S X K)
+structure _root_.SpecP.StatePolicy.IsPolicyAtDraws [PartialOrder K] (σ : StatePolicy S X K)
     (G : EventGameForm S X K) : Prop where
   onMenu : σ.OnMenu G
   prob : ∀ x p, (G.pre x).Charges p → G.menuAt p.1 p.2 ≠ [] → (σ p.1 p.2).IsProb
 
-theorem _root_.SpecP.StatePolicy.Legal.atDraws [PartialOrder K] {σ : StatePolicy S X K}
-    {G : EventGameForm S X K} (h : σ.Legal G) : σ.LegalAtDraws G
+theorem _root_.SpecP.StatePolicy.IsPolicy.atDraws [PartialOrder K] {σ : StatePolicy S X K}
+    {G : EventGameForm S X K} (h : σ.IsPolicy G) : σ.IsPolicyAtDraws G
 
-structure _root_.SpecP.InfoPolicy.LegalOn {S : GameSig} {X K : Type} [Semiring K]
+structure _root_.SpecP.InfoPolicy.IsPolicyOn {S : GameSig} {X K : Type} [Semiring K]
     [PartialOrder K] (τ : InfoPolicy S K) (G : EventGameForm S X K) (grp : S.M → Bool) :
     Prop where
   onMenu : ∀ e, grp (S.owner e) = true → ∀ y a,
@@ -1359,21 +1373,21 @@ structure _root_.SpecP.InfoPolicy.LegalOn {S : GameSig} {X K : Type} [Semiring K
 
 **[proved in scratch]** (the theorem).
 
-- *Why not the core's `Legal` of today.* It asks a probability at every pair (e, y) with a
+- *Why not the core's `IsPolicy` of today.* It asks a probability at every pair (e, y) with a
   non-empty menu, also where the form has no draw: a human's event at a state where another
   human is to move, or at a terminal state. No interpretation of a joint law is a probability
   there by itself (the Lean review, item 10).
-- *`Legal` implies it* (`Legal.atDraws`). So a profile of individual policies that is legal in
+- *`IsPolicy` implies it* (`IsPolicy.atDraws`). So a profile of individual policies that is legal in
   today's sense, lifted to a state policy, is legal at the draws.
-- *`InfoPolicy.LegalOn G grp`* is the same notion for a believed policy and its group: mass on
+- *`InfoPolicy.IsPolicyOn G grp`* is the same notion for a believed policy and its group: mass on
   the menu at every pair whose event is the group's, a probability at the group's draws. The
   laws of the record ask it (Section 6.2).
 - *What was re-proved with it* (**[proved in scratch]**): the law of a move and the discounted
   law of a move and of a step are sub-probabilities (`moveLaw_isSubProb`, `moveLawAt_isSubProb`,
-  `stepAt_isSubProb`, Section 2.6); a closed policy is legal at the draws (`closeWith_legal`
-  below; `aimed_legal`, `plain_legal`, Section 6.2). The defining equation of a linear value
+  `stepAt_isSubProb`, Section 2.6); a closed policy is legal at the draws (`closeWith_isPolicy`
+  below; `aimed_isPolicy`, `plain_isPolicy`, Section 6.2). The defining equation of a linear value
   (`linValue_eq`) and `moveLaw_charges` need only the first half, mass on the menu.
-- *What was not re-proved with it.* The port proves with `Legal`: that the law of a move is a
+- *What was not re-proved with it.* The port proves with `IsPolicy`: that the law of a move is a
   probability at a state that is not terminal (`moveLaw_isProb`, `step_isProb`), the laws of
   paths (`pathLaw` and `pathLawFrom` are probabilities; the mass of a prefix is the weight of
   the path), and the Mathlib bridge. Each reads the policy only at draws that the form makes,
@@ -1391,10 +1405,10 @@ def closeWith (G : EventGameForm S X K) (own : S.M → Bool) (π : Profile S K)
   if believed S own (S.owner e) = true then G.liftInfo (believed S own) τ e y
   else π e (G.infoAt e y)
 
-theorem EventGameForm.closeWith_legal {S : GameSig} {X K : Type} [Semiring K] [PartialOrder K]
-    (G : EventGameForm S X K) (own : S.M → Bool) {π : Profile S K} (hπ : π.Legal)
-    {τ : InfoPolicy S K} (hτ : τ.LegalOn G (believed S own)) :
-    (G.closeWith own π τ).LegalAtDraws G
+theorem EventGameForm.closeWith_isPolicy {S : GameSig} {X K : Type} [Semiring K] [PartialOrder K]
+    (G : EventGameForm S X K) (own : S.M → Bool) {π : Profile S K} (hπ : π.IsPolicy)
+    {τ : InfoPolicy S K} (hτ : τ.IsPolicyOn G (believed S own)) :
+    (G.closeWith own π τ).IsPolicyAtDraws G
 ```
 
 **[proved in scratch]** `own` says which movers are the modeller's own (ruling 17); it replaces
@@ -1454,14 +1468,14 @@ mover of the group, the law of the action is a function of that mover's own info
 
 ### 3.6 What changes in the files
 
-- Core: `StatePolicy`, `lift`, `OnMenu`, `Legal` (relative to the form) and `LegalAtDraws`
-  (Section 3.4), with `updateGroup`,
-  `update`, `mapK` and the companions of `onMenu_mapK_iff` and `legal_mapK_iff`; `InfoPolicy`,
-  `liftInfo`, `ReadsInfo`; `closeWith`. The machinery is defined on state policies. By signature
-  48 declarations of `Core/Fin.lean` take a profile today (52 with those that take it through a
-  `variable`); it enters in `moveLaw`, `moveLawAt`, `moveWeight` and `Staged.linear`. `Profile`
-  stays, for own policies and for individuals. The Lean review ported `Core/Fin.lean` and
-  `Metrics/Goals.lean` with every proof kept.
+- Core: `StatePolicy`, `lift`, `OnMenu`, `IsPolicy` (relative to the form) and `IsPolicyAtDraws`
+  (Section 3.4), with `updateGroup`, `update`, `mapK` and the companions of `onMenu_mapK_iff` and
+  `isPolicy_mapK_iff`; `InfoPolicy`, `liftInfo`, `ReadsInfo`; `closeWith`. The machinery is defined
+  on state policies. By signature 48 declarations of `Core/Fin.lean` take a profile today (52 with
+  those that take it through a `variable`); it enters in `moveLaw`, `moveLawAt`, `moveWeight` and
+  `Staged.linear`. `Profile` stays, for own policies and for individuals. The Lean review ported
+  `Core/Fin.lean` and `Metrics/Goals.lean` (since task 2.18 `Models/Goals.lean` and
+  `Power/Metrics.lean`) with every proof kept.
 - First domain: `SyncForm.sig` (the information states), `toGame.info`, `toProfile` (an
   individual policy reads the first component), the clause `hidden` of `IsSync` (for movers
   other than the owner of the sub-move) and its uses in `Trial/Power/Operations.lean`.
@@ -1782,7 +1796,7 @@ property and changes the count by the factor p₀^(ζ−1) for each event.
 - `GoalSpec` (with `weight`) is replaced by `GoalSet`.
 - `GoalPolicy`, `AimPolicy` and `GoalPolicy.aimVia` (the last in `Trial/Power/Data.lean`) go:
   the believed behaviour for an aim label stands in the record. Eight declarations of
-  `Metrics/Goals.lean` take an aiming map today.
+  `Metrics/Goals.lean` (since task 2.18 `Power/Metrics.lean`) take an aiming map today.
 - `seqKernel` and `seqCap` take legs; `seqConst` takes the boundary values by the number of
   cells passed; `capability` reads the meaning and the aims of a goal (Section 6.4).
 
@@ -1832,9 +1846,9 @@ structure HumanModel.WF [Semiring K] [PartialOrder K] (G : EventGameForm S X K)
   own_player : ∀ i, H.own i = true → S.kind i = Kind.player
   relevant_nodup : ∀ x, (H.relevant x).Nodup
   relevant_believed : ∀ x, ∀ h ∈ H.relevant x, H.believed h = true
-  joint_legal : H.joint.LegalOn G H.believed
-  cond_legal : ∀ x, ∀ h ∈ H.relevant x, ∀ g, (fam (H.goals h)).carrier g →
-    ∀ a ∈ (fam (H.goals h)).aims g, (H.cond h a).LegalOn G H.believed
+  joint_isPolicy : H.joint.IsPolicyOn G H.believed
+  cond_isPolicy : ∀ x, ∀ h ∈ H.relevant x, ∀ g, (fam (H.goals h)).carrier g →
+    ∀ a ∈ (fam (H.goals h)).aims g, (H.cond h a).IsPolicyOn G H.believed
 
 def HumanModel.aimed (H : HumanModel S F A X K) (G : EventGameForm S X K) (π : Profile S K)
     (h : S.M) (a : A) : StatePolicy S X K :=
@@ -1850,7 +1864,7 @@ def HumanModel.plain (H : HumanModel S F A X K) (G : EventGameForm S X K) (π : 
 Legality is that of Section 3.4. With the laws, the policy under which a metric evaluates the
 model is legal at the draws: `H.aimed G π h a`, the model closed with π_r and π_H(a), for every
 aim of every goal of a relevant human; and `H.plain G π`, the model closed with π_r and π⁰_H
-(`HumanModel.aimed_legal`, `HumanModel.plain_legal`, **[proved in scratch]**). The
+(`HumanModel.aimed_isPolicy`, `HumanModel.plain_isPolicy`, **[proved in scratch]**). The
 well-formedness of the goal sets is a separate clause for records over goal sets
 (`GoalSet.WF`).
 
@@ -1972,7 +1986,7 @@ def HumanModel.PaperSetting [DecidableEq S.M] [Semiring K] (H : HumanModel S F A
 
 - *What is quantified.* The joint law, and the law under every aim of a goal in the carrier of
   a human who is relevant at some state, as in `OthersIgnoreAim` and in the legality of the
-  record (`cond_legal`). States that are terminal need no clause: the form makes no draw there.
+  record (`cond_isPolicy`). States that are terminal need no clause: the form makes no draw there.
   Version 2.2 asked it of every human and every label. Then a model of the paper's form could
   fail `PaperSetting` through a correlated law at a label that is no goal of anyone, which the
   laws of the first domain do not constrain (the check of Version 2.2, finding 7).
@@ -2559,7 +2573,7 @@ def EventGameForm.StepsSubProb [Semiring K] [PartialOrder K] [Zero V] (G : Event
 
 theorem EventGameForm.replStep_isSubProb [Semiring K] [PartialOrder K] [IsOrderedRing K]
     [Zero V] (G : EventGameForm S X K) (hG : G.WF) {σ : StatePolicy S X K}
-    (hσ : σ.LegalAtDraws G) {w : Move S X → K} {I : StepInputs S X K V}
+    (hσ : σ.IsPolicyAtDraws G) {w : Move S X → K} {I : StepInputs S X K V}
     (hI : G.StepsSubProb w I) (x : X) : (G.replStep w I σ x).IsSubProb
 
 structure EventGameForm.LandsBelow [Semiring K] [PartialOrder K] [Zero V]
@@ -3157,9 +3171,9 @@ def ProbAtDraws [DivisionRing K] [DecidableEq K] [PartialOrder K] (F : SyncForm 
   ∀ x p, ((toGame F).pre x).Charges p → syncBelieved F p.1 = true →
     ((toGame F).liftInfo (syncBelieved F) (toInfoPolicy F ν) p.1 p.2).IsProb
 
-theorem toInfoPolicy_legalOn [DivisionRing K] [DecidableEq K] [PartialOrder K]
+theorem toInfoPolicy_isPolicyOn [DivisionRing K] [DecidableEq K] [PartialOrder K]
     (F : SyncForm n St Ar Ah K) {ν : St → FinDist K (List Ah)} (h : ProbAtDraws F ν) :
-    (toInfoPolicy F ν).LegalOn (toGame F) (syncBelieved F)
+    (toInfoPolicy F ν).IsPolicyOn (toGame F) (syncBelieved F)
 
 theorem SyncModel.toHumanModel_wf [Field K] [DecidableEq K] [PartialOrder K]
     (M : SyncModel n St Ar Ah Γ K) (hj : ProbAtDraws M.toSyncForm M.joint)
@@ -3278,7 +3292,7 @@ counts. It is in the library with the clauses of the table (`Trial/Power/Sync.le
 | `addHuman M menu goals' target' cond' joint'` | takes the joint laws of the n + 1 humans | under each of them the law of the actions of the first n humans is the old law (a marginal law, as in `dropHuman`); for the laws conditioned on a goal of the new human the old model has nothing to compare with, so the hypothesis there is "as under the old `joint`" (`OthersAsJoint` of the first domain, Section 8.2) |
 | `delay M s₀ ar ah` | at the new state every joint law is the point mass on the joint action in which each human plays `ah` | none |
 | `prod M₁ M₂` | `cond` and `joint` are products: two independent draws of joint actions, zipped | `prod_stepLaw` for two joint laws needs `IsJoint` for both: the zip cuts lists of unequal length (the mathematics review, item 9: with one human and a list of length 2 the product law gives (1, 1) and the product of the laws (2, 1)) |
-| `HumanModel.addGoal H h m v σ` | the volume v in place of the weight; σ a believed joint policy for the new aim; no `avg'` | σ is legal on the believed players (`LegalOn`) |
+| `HumanModel.addGoal H h m v σ` | the volume v in place of the weight; σ a believed joint policy for the new aim; no `avg'` | σ is legal on the believed players (`IsPolicyOn`) |
 | `GameSig.prod S₁ S₂`, `Profile.prod`, `syncProdStage` | the movers of the product, and their kinds, are those of the first component (ruling 39); event types, information states and actions are pairs; the owner of a pair of event types is the owner of the first; menus are products | none |
 | `EventGameForm.syncProd G₁ G₂ μ stage₁ stage₂` | μ is the matching (below): the information of a mover i at a pair of states is the pair of the information of i in the first component and of μ(i) in the second; the draws, the landing, the waypoint flag and the rank as before; `hold` of the first component (Section 2.11) | a move of the product is a pair of moves of the components if the owners of simultaneous draws are matched (below) |
 | `HumanModel.prod μ κ H₁ H₂`, with `WorldModel.syncProd` | a mover is the modeller's own if it is own in the first component and its match is own in the second; a human counts at a pair of states if it counts at the first state and its match counts at the second; a goal of h is a pair of a goal of h and a goal of μ(h); `cond` and `joint` are products; the world model has the product of the two weights | see below |
@@ -3355,7 +3369,7 @@ so the statement no longer excludes the images of `toGame`.
 - *The other clauses.* Three points of their proofs. The laws of the form need the property
   of the owners, through the menus (`IsSync.prod_gameWF`). A human counts in the product only
   where its match counts, which gives the legality of the conditional policies of the product
-  from that of both components (`IsSync.prod_legalOn`, `IsSync.prod_dataWF`). And a chance
+  from that of both components (`IsSync.prod_isPolicyOn`, `IsSync.prod_dataWF`). And a chance
   draw of the product has a single action, because both of the chance draws that it pairs
   have one. **[proved in the library]**
 - *What the statement does not say.* It is about membership. That the kernel of a round of
@@ -3375,7 +3389,7 @@ of the zipped sequence is the product of the two volumes exactly if p₀ = p₀�
 
 | Statements | Today | After |
 |---|---|---|
-| `SyncForm.okPrefix_iff`, `toProfile_legal`; `delay_form_wf`, `delay_not_wf`; `prod_jointAction`, `prod_hasHorizon`, `prod_horizon_eq`, `prod_terminal_eq`; `FinDist.Charges.of_prod`, `syncProd_isMove`, `syncProd_isTerminal`; `IsSync.prod_hasHorizon`, `IsSync.prod_horizon_eq`; the lemmas of `Trial/Power/Data.lean` that are not about the record | proved | unchanged in content |
+| `SyncForm.okPrefix_iff`, `toProfile_isPolicy`; `delay_form_wf`, `delay_not_wf`; `prod_jointAction`, `prod_hasHorizon`, `prod_horizon_eq`, `prod_terminal_eq`; `FinDist.Charges.of_prod`, `syncProd_isMove`, `syncProd_isTerminal`; `IsSync.prod_hasHorizon`, `IsSync.prod_horizon_eq`; the lemmas of `Trial/Power/Data.lean` that are not about the record | proved | unchanged in content |
 | `toPowerData_flat`; `addGoal_wf`; the toy data | proved | restated for the record (`toHumanModel_unweighted`, a statement of the batch that is not in the scratch files; the clause on policies); `powerData_avgReadsInfo` goes |
 | the examples by computation (`stepLaw_zero`, `pathLaw_eq_stepLaw`, `game_closed`, `pathLaw_eq_stepLaw2`, `stepLaw2_zero`) | proved | restated with `prodJoint`; the example of Section 3.1 is added |
 | `toGame_wf`, `toGame_waypointBeforeEnd`, `toPowerData_wf`, `toGame_isSync` | open | restated without `factor` and `mass`, for `toHumanModel` and the new `IsSync`. `toPowerData_wf` becomes `toHumanModel_wf`, **[proved in scratch]** given `ProbAtDraws` (Section 8.2). `toGame_isSync` needs its clause `dataWF`, and so in addition the open obligation that `IsJoint` gives `ProbAtDraws` |
@@ -3881,9 +3895,9 @@ this list only.
 
 - `moveWeight`, `pathWeight`, `PrefixWeightAgrees` and their lemmas on change of scalars take a
   state policy.
-- Legality is relative to a form in every lemma (`σ.Legal G`), and the lemmas that need a
-  probability ask it at the draws (`σ.LegalAtDraws G`, Section 3.4); state policies get the
-  companions of `onMenu_mapK_iff` and `legal_mapK_iff`, and `updateGroup`, `update`, `mapK`.
+- Legality is relative to a form in every lemma (`σ.IsPolicy G`), and the lemmas that need a
+  probability ask it at the draws (`σ.IsPolicyAtDraws G`, Section 3.4); state policies get the
+  companions of `onMenu_mapK_iff` and `isPolicy_mapK_iff`, and `updateGroup`, `update`, `mapK`.
 - New lemmas of the core: `expect_mul_const`, `expect_const_mul`, `isProb_map_iff`,
   `WaitLaw.wf_mapK_iff`; the Boolean checker of well-formed laws.
 - The interpretation of a joint law divides, so `toInfoPolicy` and `toHumanModel` need a
@@ -3903,8 +3917,8 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
 | Step | Files | What |
 |---|---|---|
 | 1. Plan and registers (one commit, rule 40) | `plan.md`, `DECISIONS.md`, `NAMES.md`, the registers | the texts of Sections 10.1 and 10.2 |
-| 2. Time (one commit) | new `SafeAgents/Core/Wait.lean`; `Core/Fin.lean`; `Metrics/Goals.lean`; `Bridges/Mathlib.lean`; `Examples/Toy.lean`; `Trial/CoreSketch/Views.lean`; `Trial/GameTheoryBridge.lean`; `Trial/Power/*.lean` as far as needed to compile | the family of laws; the field `hold` on moves; a weight per move in place of the rate (Section 2.12) |
-| 3. Policies (one commit) | the same files | `StatePolicy`, `lift`, `LegalAtDraws`, `InfoPolicy`, `liftInfo`, `closeWith`; the machinery on state policies; `seqCap` with legs and with boundary values by the number of cells passed |
+| 2. Time (one commit) | new `SafeAgents/Core/Wait.lean`; `Core/Fin.lean`; `Metrics/Goals.lean` (since task 2.18 `Models/Goals.lean`, `Power/Metrics.lean`); `Bridges/Mathlib.lean`; `Examples/Toy.lean`; `Trial/CoreSketch/Views.lean`; `Trial/GameTheoryBridge.lean`; `Trial/Power/*.lean` as far as needed to compile | the family of laws; the field `hold` on moves; a weight per move in place of the rate (Section 2.12) |
+| 3. Policies (one commit) | the same files | `StatePolicy`, `lift`, `IsPolicyAtDraws`, `InfoPolicy`, `liftInfo`, `closeWith`; the machinery on state policies; `seqCap` with legs and with boundary values by the number of cells passed |
 | 4. The metric's weights | new `Trial/Models/Discount.lean` | the mean duration, `expFactor`, the fit, `SameDiscount`, the statements of Section 2 (`WaitLaw.discount` is in the core, see below) |
 | 5. World model and goals | new `Trial/Models/World.lean`, `Trial/Models/Goals.lean` | Sections 4 and 5 |
 | 6. The record and the inputs | new `Trial/Models/Humans.lean`, `Trial/Models/Inputs.lean` | Sections 6 and 7 |
@@ -3933,7 +3947,7 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
     it follows and the names that this note does not print. `seqCap_nil` is the core's.
     `GoalSet` and `GoalFamily` stand beside the core's `GoalSpec` until step 7.
   - Step 3 keeps profiles where only individuals act: `AimPolicy` and `GoalPolicy` of
-    `Metrics/Goals.lean`, the staged hull of `Trial/CoreSketch/Views.lean` and the bridge into
+    `Models/Goals.lean`, the staged hull of `Trial/CoreSketch/Views.lean` and the bridge into
     `GameTheory` are stated for profiles. `Leg` is a pair of a state policy and a cell;
     `believed` is a top-level function; `expect_mul_const`, `expect_const_mul` and
     `isProb_map_iff` stand in `Core/Wait.lean`. Section 3.3 was held back for step 7. The
@@ -3962,7 +3976,7 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
   - Step 8, first half: the abstract objects are in the library in the form of Section 8.1
     (`Trial/Power/Objects.lean`), and `PowerData` is gone.
     - *`Trial/Power/Data.lean` keeps its name* and holds what is not about the record
-      (`Meas.apply_le_one`, `Profile.LegalFor` with its two lemmas, Assumption A) and the toy
+      (`Meas.apply_le_one`, `Profile.IsPolicyFor` with its two lemmas, Assumption A) and the toy
       data as a record. `FinDist.uniformOn` is kept, though nothing uses it.
     - *A name that this note does not print:* `InfoPolicy.ofProfile π`, a profile as a joint
       policy in which every mover's law reads its own information state. It is legal on every
@@ -3970,13 +3984,13 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
     - *The toy record's `joint`*, the believed behaviour when no goal is conditioned on, is the
       profile `Toy.prof`. The data of part (a) had a goal-averaging measure in this place,
       which ruling 3 removed; the toy needs some value here, and this one is a choice.
-    - *Left in the main library:* `GoalSpec`, `GoalPolicy`, `AimPolicy` and the core's
-      `capability` with `capability_mapK` (`SafeAgents/Metrics/Goals.lean`). Section 5.7 says
-      that they go, and the table above lets `GoalSpec` go with its last user. Nothing outside
-      that file uses them any more. They are not removed here, because Checkpoint 1 cites
-      `capability_mapK` and decision records name the other three; removing them is for step
-      1, with the user's confirmation. (The user has since ruled that they stay until task 2.18
-      of the plan: ruling 40, 10 December 2026.)
+    - *Left in the main library:* `GoalSpec`, `GoalPolicy`, `AimPolicy` and the core's `capability`
+      with `capability_mapK` (`SafeAgents/Models/Goals.lean`; the last two in
+      `SafeAgents/Power/Metrics.lean`). Section 5.7 says that they go, and the table above lets
+      `GoalSpec` go with its last user. Nothing outside these files uses them any more. They are not
+      removed here, because Checkpoint 1 cites `capability_mapK` and decision records name the other
+      three; removing them is for step 1, with the user's confirmation. (The user has since ruled
+      that they stay until task 2.18 of the plan: ruling 40, 10 December 2026.)
   - Step 8, second half: the operations on the record are in the library
     (`Trial/Power/Operations.lean`; Section 8.4).
     - *Proved there:* `IsSync.addGoal`, which Section 8.5 listed as open; the laws of a record
@@ -4041,13 +4055,13 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
     - *Also for ruling 38:* the last sentences on time units in `what-belongs-where.md` (the
       readings under ruling 27, Section 4, and item 9 of Section 9) and in `model-families.md`
       (Section 3.6 and two rows) are marked as superseded or rewritten.
-- *How far this is tested.* The Lean review ported `Core/Fin.lean` and `Metrics/Goals.lean`
-  through steps 2 and 3 in the shape of Version 1 (a law for each draw, a weight function on
-  laws), with every proof kept. Version 2 attaches the law to the move and passes a weight per
-  move. That was compiled as a layer on the reviewer's port (Section 2.6) and not as a port of
-  the core, so the size of step 2 in the new shape is an estimate. The linear value with a
-  replacement at a step (Section 7.2) is compiled as a definition, and its defining equation is
-  proved in scratch (`linValueRepl_eq`, Section 7.2).
+- *How far this is tested.* The Lean review ported `Core/Fin.lean` and `Metrics/Goals.lean` (since
+  task 2.18 `Models/Goals.lean` and `Power/Metrics.lean`) through steps 2 and 3 in the shape of
+  Version 1 (a law for each draw, a weight function on laws), with every proof kept. Version 2
+  attaches the law to the move and passes a weight per move. That was compiled as a layer on the
+  reviewer's port (Section 2.6) and not as a port of the core, so the size of step 2 in the new
+  shape is an estimate. The linear value with a replacement at a step (Section 7.2) is compiled as a
+  definition, and its defining equation is proved in scratch (`linValueRepl_eq`, Section 7.2).
 - *What depends on the user's answers* (Section 11.3): the first question decides one clause of
   the laws of the record. The order does not depend on the answers. (This sentence is of
   Version 2.1, whose first question, on the players other than h, ruling 26 answered. Of the
@@ -4086,11 +4100,11 @@ Items 16 to 20 were new in Version 2.1. Item 17 is no longer a decision of the n
    state. The data of the replacement candidate at skipped steps do not enter through the
    weight (Section 7.2).
 3. **Where a believed policy must be legal.** At the draws of the form, and only there; this
-   version has this one notion (`LegalAtDraws`, Section 3.4). The core's `Legal` asks a
+   version has this one notion (`IsPolicyAtDraws`, Section 3.4). The core's `IsPolicy` asks a
    probability at every pair of an event type and a state with a non-empty menu, and no
-   interpretation of a joint law gives one there (Section 3.3). The alternative keeps `Legal` and
+   interpretation of a joint law gives one there (Section 3.3). The alternative keeps `IsPolicy` and
    gives every interpretation a default law at such pairs. The lemmas of the port that are stated
-   with `Legal` are restated in the batch.
+   with `IsPolicy` are restated in the batch.
 4. **The conditional laws at prefixes of mass 0** (Section 3.3): the law of that entry alone
    (recommended). With factors of mass 1, menus without repetitions and prefixes of the mover's
    own length, a product then stays the product at every prefix.
@@ -4283,8 +4297,8 @@ Not settled, or not honoured as stated:
       domain, and that the number of moves that `othersLaw` reads is enough (Sections 6.3, 8.2;
       **[one route]**);
     - that the interpreted product is uncorrelated at the draws (Section 3.5; **[checked]**);
-    - the lemmas of the port that ask `Legal` (the law of a move and of a step are probabilities,
-      the laws of paths, the bridge to Mathlib), restated with `LegalAtDraws` (**[one route]**);
+    - the lemmas of the port that ask `IsPolicy` (the law of a move and of a step are probabilities,
+      the laws of paths, the bridge to Mathlib), restated with `IsPolicyAtDraws` (**[one route]**);
     - the landing bound with the data of the replacement candidate, under `LandsBelow`
       (Section 7.2; **[one route]**); the defining equation of the linear value with replaced
       steps, and the values with no data, are now **[proved in scratch]**;
@@ -4430,12 +4444,12 @@ specification does not resolve it.
 | 2. The ruling, read literally, admits only products in the first domain | the own sub-move in the information state | 3.3 |
 | 3. A property over histories needs a start state, which `IsSync` has not | the property is dropped | 3.3, 8.3 |
 | 4. "For every group" holds for subgroups only | the statement went with the property | 3.3 |
-| 5. `HumanModel.WF` did not compile | compiled, with `LegalOn` and `believed` defined | 6.2 |
+| 5. `HumanModel.WF` did not compile | compiled, with `IsPolicyOn` and `believed` defined | 6.2 |
 | 6. `WaitPiece.mapK` was not defined | defined (the reviewer's port) | 2.3 |
 | 7. Ten snippets failed for missing binders | every snippet of this version is checked against the compiled files | the header |
 | 8. Missing hypotheses: an ordered ring; 0 ≤ ω | added | 2.3, 2.7 |
 | 9. The integral fails for ζ = 0 and for boundary values other than 0 | hypotheses added | 5.4 |
-| 10. The interpretation of a joint law is not legal at every pair of an event type and a state | one notion of legality, at the draws (`LegalAtDraws`); the laws of the interpreted record are proved from the hypothesis `ProbAtDraws`, which is not yet proved from `IsJoint` | 3.4, 8.2, 11.2 |
+| 10. The interpretation of a joint law is not legal at every pair of an event type and a state | one notion of legality, at the draws (`IsPolicyAtDraws`); the laws of the interpreted record are proved from the hypothesis `ProbAtDraws`, which is not yet proved from `IsJoint` | 3.4, 8.2, 11.2 |
 | 11. `CapBelowVolume` over all states forces volumes of at least 1 | stated on a set of states | 5.6 |
 | 12. Six inaccurate counts of declarations | corrected | 2.12, 3.6 |
 | 13. Changes of the code that were not listed | listed | 10.3 |
@@ -4487,7 +4501,7 @@ changed what it did, Section 14 says so.
 
 | Finding | What Version 2.1 does | Section |
 |---|---|---|
-| 1. Two notions of legality; the laws of the record of the first domain were not claimed | one notion, at the draws (`LegalAtDraws`); `closeWith_legal`, `aimed_legal` and `plain_legal` are proved for it; `toHumanModel_wf` is proved from `ProbAtDraws`. Departed: `ProbAtDraws` is not proved from `IsJoint`, and the port's lemmas with `Legal` are not proved again | 3.4, 6.2, 8.2, 11.2 |
+| 1. Two notions of legality; the laws of the record of the first domain were not claimed | one notion, at the draws (`IsPolicyAtDraws`); `closeWith_isPolicy`, `aimed_isPolicy` and `plain_isPolicy` are proved for it; `toHumanModel_wf` is proved from `ProbAtDraws`. Departed: `ProbAtDraws` is not proved from `IsJoint`, and the port's lemmas with `IsPolicy` are not proved again | 3.4, 6.2, 8.2, 11.2 |
 | 2. One rate (ruling 20): γ a free argument of every object; γ_h against γ_r; ω in no signature | a record `Discount` (rate and factor) for each place of discounting; `TPObject` and `LPObject` take two; in a generic field the tie of two factors (`FactorsTied`, `Discount.Tied`); "one rate for each place" is a reading, put to the user | 2.1, 2.7, 8.1, 11.3 |
 | 3. Ruling 16 only partly in the types: fields without a reader; no slot for what is collected inside a step; the factor needs support and can exceed 1; no row for a human left to chance | the input at a skipped step is a replacement (c*, K*), with readers (`linValueRepl`, `gacRepl`); the factor form is the special case; the row is added. Departed: the inputs for a player that stands for several people and for an absent human have no reader, and a sequence goal has no slot for a replacement | 7.2, 11.2 |
 | 4. Rulings 11 and 13 to 15 narrower than ruled: two models side by side not examined; `Link` typed for one case; "consistent" and "contained" not defined; indices swapped between the two notes | two models neither of which contains the other are worked out on paper and checked with a script; `Link` covers a fine model beneath a state, beneath an action, and two models side by side; both words defined datum by datum; one convention for the indices | 9; `model-families.md` 7, 8 |

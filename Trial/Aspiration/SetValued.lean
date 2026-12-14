@@ -352,10 +352,10 @@ theorem updateGroup_onMenu {σ τ : StatePolicy S X K} (g : S.M → Bool)
 
 /-- **Soundness**: the linear value under the policy that plays `τ` at the free movers' moves and
 `σ` elsewhere, with a continuation value in the continuation sets, lies in the feasibility set at
-every state.  `τ` is legal at the draws; the menus of the free movers' charged draws are
+every state.  `τ` is a policy at the draws; the menus of the free movers' charged draws are
 non-empty (a clause of `WF`). -/
 theorem linear_mem_feas [IsStrictOrderedRing K] (hG : G.RankLaw) (hσ : P.σ.OnMenu G)
-    (τ : StatePolicy S X K) (hτ : τ.LegalAtDraws G)
+    (τ : StatePolicy S X K) (hτ : τ.IsPolicyAtDraws G)
     (hmenu : ∀ x p, (G.pre x).Charges p → P.free (S.owner p.1) = true → G.menuAt p.1 p.2 ≠ [])
     (contV : X → V) (hcont : ∀ x, contV x ∈ P.cont x) (x : X) :
     (Staged.linear G (P.σ.updateGroup P.free τ) P.cm P.κ contV).value 0 x ∈ P.feas x := by
@@ -482,11 +482,11 @@ def refFamily (R : List (StatePolicy S X K)) (contV : X → V) : Family G V wher
 
 /-- **the reference hulls are self-supporting**, for a list of any length and with no assumption
 on their dimension (the paper's "It is immediate" of Section 3; its nondegeneracy assumption of
-Section 4.1 is not used).  Each member plays `σ` at the other movers' moves and is legal at the
-draws of the free movers. -/
+Section 4.1 is not used).  Each member plays `σ` at the other movers' moves and is a policy at
+the draws of the free movers. -/
 theorem refFamily_selfSupporting [IsStrictOrderedRing K] (hG : G.RankLaw) (hσ : P.σ.OnMenu G)
     (R : List (StatePolicy S X K))
-    (hR : ∀ π ∈ R, ∃ τ : StatePolicy S X K, π = P.σ.updateGroup P.free τ ∧ τ.LegalAtDraws G)
+    (hR : ∀ π ∈ R, ∃ τ : StatePolicy S X K, π = P.σ.updateGroup P.free τ ∧ τ.IsPolicyAtDraws G)
     (hmenu : ∀ x p, (G.pre x).Charges p → P.free (S.owner p.1) = true → G.menuAt p.1 p.2 ≠ [])
     (contV : X → V) (hcont : ∀ x, contV x ∈ P.cont x) (hconv : ∀ x, Convex K (P.cont x)) :
     P.SelfSupporting (P.refFamily R contV) where
@@ -579,16 +579,16 @@ pre-event state, can make every choice that the set-valued recursion makes -/
 def SourceDetermined (G : EventGameForm S X K D) : Prop :=
   ∀ m m', G.IsMove m → G.IsMove m' → m.y = m'.y → m.src = m'.src
 
-/-- a pure state policy on the menu: legal, and a single action wherever the menu is not empty -/
+/-- a pure state policy on the menu: a policy, and a single action wherever the menu is not empty -/
 def PureOn (G : EventGameForm S X K D) (τ : StatePolicy S X K) : Prop :=
-  τ.Legal G ∧ ∀ e y, G.menuAt e y ≠ [] → ∃ a, τ e y = FinDist.pure a
+  τ.IsPolicy G ∧ ∀ e y, G.menuAt e y ≠ [] → ∃ a, τ e y = FinDist.pure a
 
 /-- **Lemma 1** of the paper (Section 3): the feasibility set is the convex hull of the values of
 the pure Markov policies, for singleton continuation sets, non-negative factors, and pre-event
 states that determine the source (statement; task 9.2).  Without `SourceDetermined` two sources
 that draw the same pending move must share the law of a state policy there. -/
 theorem SetSpec.feas_eq_convexHull_pure [IsStrictOrderedRing K] [WaitWF D]
-    {G : EventGameForm S X K D} (P : SetSpec G V) (hG : G.WF) (hσ : P.σ.LegalAtDraws G)
+    {G : EventGameForm S X K D} (P : SetSpec G V) (hG : G.WF) (hσ : P.σ.IsPolicyAtDraws G)
     (hκ : ∀ m, 0 ≤ P.κ m) (contV : X → V) (hcont : ∀ x, P.cont x = {contV x})
     (hsrc : SourceDetermined G) (x : X) :
     P.feas x = convexHull K {u | ∃ τ, PureOn G τ ∧
@@ -638,7 +638,7 @@ theorem exists_drawSplit [IsStrictOrderedRing K] [WaitWF D] (hG : G.WF) {F : Fam
 
 /-- a split of the move exists for every non-empty aspiration inside the set of a pending move
 (statement; at a free mover's move the points of one action are merged by convexity) -/
-theorem exists_actSplit [IsStrictOrderedRing K] [WaitWF D] (hG : G.WF) (hσ : P.σ.LegalAtDraws G)
+theorem exists_actSplit [IsStrictOrderedRing K] [WaitWF D] (hG : G.WF) (hσ : P.σ.IsPolicyAtDraws G)
     {F : Family G V} (hF : P.SelfSupporting F) (hconv : ∀ x e y a, Convex K (F.act x e y a))
     (x : X) (p : S.E × X) (hp : (G.pre x).Charges p) (ℰ : Set V) (hℰ : ℰ ⊆ F.pend x p.1 p.2)
     (hne : ℰ.Nonempty) : ∃ q ℰ', P.ActSplit F x p.1 p.2 ℰ q ℰ' := by

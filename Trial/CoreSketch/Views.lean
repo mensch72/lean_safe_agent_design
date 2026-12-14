@@ -193,18 +193,18 @@ def treeView [Field K] [DecidableEq K] [DecidableEq X] (opened : S.M → Bool) (
   G.unfold opened π (G.occLabels opened x₀) (G.rank x₀) [] x₀
 
 /-- **Well-formedness of the view** (statement, not proved).  Hypotheses: the game form is
-well-formed, the profile is legal, and no absent-mindedness of the opened players holds from the
+well-formed, the profile is a policy, and no absent-mindedness of the opened players holds from the
 start state.  Perfect recall is not needed.  The order must fit the field operations
 (`IsStrictOrderedRing`): with an arbitrary `LinearOrder` on `ℚ` the statement is false (Stage 0
 check: an order that swaps `2` and `-1`). -/
 def TreeViewWF [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq X]
     (opened : S.M → Bool) (π : Profile S K) (x₀ : X) : Prop :=
-  G.WF → π.Legal → G.NoAbsentMindedness opened x₀ → (G.treeView opened π x₀).wfB = true
+  G.WF → π.IsPolicy → G.NoAbsentMindedness opened x₀ → (G.treeView opened π x₀).wfB = true
 
 /-- **Every leaf of the view is a history** from the start state (statement, not proved). -/
 def TreeViewLeaves [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq X]
     (opened : S.M → Bool) (π : Profile S K) (x₀ : X) : Prop :=
-  G.WF → π.Legal → ∀ h ∈ (G.treeView opened π x₀).leaves, G.IsHistory x₀ h
+  G.WF → π.IsPolicy → ∀ h ∈ (G.treeView opened π x₀).leaves, G.IsHistory x₀ h
 
 /-
 Further statements of the view, to be written against the real library (comments only, since

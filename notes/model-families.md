@@ -8,6 +8,14 @@ Status: a working note of 4 December 2026, on paper only, revised with Versions 
 stand in the way of several models of partial scope. It does not design a hierarchy, which
 stays the work of Stage 6 (plan Section 5.9, provisional under decision 14).
 
+*14 December 2026: names updated for ruling 61 (task 2.18): `Profile.Legal`, `legalB`,
+`exists_legal`, `StatePolicy.Legal`, `StatePolicy.LegalAtDraws`, `InfoPolicy.LegalOn`,
+`Profile.LegalFor` and the lemmas whose names contained `legal` are now `Profile.IsPolicy`,
+`isPolicyB`, `exists_isPolicy`, `StatePolicy.IsPolicy`, `StatePolicy.IsPolicyAtDraws`,
+`InfoPolicy.IsPolicyOn`, `Profile.IsPolicyFor` and the same names with `isPolicy` (listed in
+`NAMES.md`); no statement changed beyond the names. Where the prose says "legal", it means "a
+policy": on the menu, and a probability where the menu is not empty.*
+
 What is tested, and how far:
 
 - the user's own example of two levels (Section 3): derived by hand; the count of Section 3.3
@@ -226,7 +234,7 @@ Sections 2.6 and 2.7).
 | Need | Where it comes from | In `model-design.md` |
 |---|---|---|
 | (i) boundary values as an argument of every linear formula | the core's argument `cont` | there today; kept (Section 7.2) |
-| (ii) a conditioned joint policy for a goal label without a target in the model | `HumanModel.cond` is a function on all labels; the meaning can be a set of states that is empty | expressible; the law `cond_legal` speaks only of the goals in the carrier of the goal set, so such a label must be in the carrier, with a volume, or the law must speak of more labels |
+| (ii) a conditioned joint policy for a goal label without a target in the model | `HumanModel.cond` is a function on all labels; the meaning can be a set of states that is empty | expressible; the law `cond_isPolicy` speaks only of the goals in the carrier of the goal set, so such a label must be in the carrier, with a volume, or the law must speak of more labels |
 | (iii) the exit map | a link: a hand-over at each exit of M₁, a point mass on a state of M₀ | outside the single-level types; the type `Link` shows the shape (Section 9.1); Stage 6 |
 | (iv) believed behaviour while the next target is c, exits included | `HumanModel.cond h c`, for the aim label c | there (Sections 5.3 and 6.1) |
 | (v) the same human in two models | labels: a map from the movers of each model into one vocabulary | outside the single-level types; `relevant` lists movers of its own model |
