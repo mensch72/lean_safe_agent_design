@@ -1799,8 +1799,9 @@ theorem fwd_withRoot [Semiring K] [DecidableEq Ω] (G : EventGameForm S X K D) (
 
 Two hypotheses with the biases 1/4 and 3/4 and the prior 1/2 each; after the root, n throws
 each show heads or tails.  The state of `world` is (ϑ, number of throws left); a throw is a
-chance draw of the event type `heads` or `tails`.  The examples use explicit lists of states:
-`reachableStates` sorts by well-founded recursion, which the kernel does not evaluate. -/
+chance draw of the event type `heads` or `tails`.  The examples use explicit lists of states,
+written when `reachableStates` sorted by well-founded recursion, which the kernel did not
+evaluate; since ruling 76 it is a listing by rank that the kernel evaluates. -/
 
 namespace Coin
 

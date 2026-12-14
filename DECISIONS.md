@@ -1998,6 +1998,16 @@ chose "Into the core now": the second core batch is amended with both, `reachabl
 the kernel-evaluable listing (its lemmas keep their statements), and every file is checked again
 through the gate before the freeze.
 
+Applied (14 December 2026; `notes/model-design.md`, Section 2.15): `GameSig.withMemoryFor` with
+its lemma and `Move.forgetMem` in `SafeAgents/Core/Fin.lean` (the trial copy removed); in
+`SafeAgents/Core/Eval.lean` the trie and `tableValueT` with `tableValueT_eq` (`tableValue` stays the
+specification) and the listing by rank `rankSearch` in place of `reachNew`, `reachAux`, `reach`,
+`reachSorted`; `reachableStates` is the listing by rank, kernel-evaluable, with optional key and
+depth; `mem_reachableStates`, `closedB_reachableStates` and `Staged.table_eq_reachable` keep their
+statements, `reachableStates_nodup` is new, `closedB_of_closedL` replaces `closedB_of_sorted`.
+No `sorry` and no axiom added; through the gate (1599 declarations in the core, 2232 in the
+audited trial files); `Trial/Examples/EvalRemedy.lean` keeps the grid checks.
+
 ### Ruling 77. The trials of tasks 2.4 and 2.11 before the freeze (question K2 of Checkpoint 2)
 
 Ruled on 14 December 2026, at Checkpoint 2. The user had put off the trials of tasks 2.4, 2.7, 2.11

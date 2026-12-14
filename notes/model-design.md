@@ -1185,6 +1185,191 @@ are results about one instance, not requirements of the framework.
 | `Bridges/Mathlib.lean` | the instances for `ProbabilityMeasure ℝ≥0`, `ProbabilityMeasure.fixedWait`, `laplaceWeight` and its six lemmas |
 | `Trial/`, `Examples/`, `Audit/` | unchanged |
 
+### 2.15 The amendment of ruling 76 (14 December 2026)
+
+Ruling 76 (question K1 of Checkpoint 2): two results of the Stage 2 tests enter the second core
+batch before the freeze, and every file is checked again through the gate. This section specifies
+the change before the code (plan rule 35). The code changes in the two core files and in the two
+trial files that the additions come from; the other files that use the changed declarations stay
+as they are, up to dated comments (`Trial/Examples/Grid.lean`, `Trial/Mind/Belief.lean`). No
+statement changes its form beyond two optional arguments of `reachableStates` and the two
+implicit arguments that its three lemmas take for them.
+
+**(a) Memory for a given set of movers** (from `Trial/Aspiration/Rule.lean`, plan task 2.16).
+`GameSig.withMemory S Mem mems` pairs every action of every mover with every memory of `mems`, so
+a form over it with a charged chance draw is well formed only if `mems` has one element (the
+finding `GameSig.withMemory_not_wf`). The variant pairs only the actions of the movers in `who`:
+
+```lean
+@[reducible] def GameSig.withMemoryFor (S : GameSig) (who : S.M → Bool) (Mem : Type)
+    [DecidableEq Mem] (mems : List Mem) (μ₀ : Mem) : GameSig :=
+  { S with
+    A := S.A × Mem
+    decA := inferInstance
+    menu := fun e b =>
+      if who (S.owner e) then (S.menu e b).product mems else (S.menu e b).map fun a => (a, μ₀) }
+
+theorem GameSig.withMemoryFor_menu_length (S : GameSig) (who : S.M → Bool) (Mem : Type)
+    [DecidableEq Mem] (mems : List Mem) (μ₀ : Mem) (e : S.E) (b : S.B)
+    (h : who (S.owner e) = false) :
+    ((S.withMemoryFor who Mem mems μ₀).menu e b).length = (S.menu e b).length
+
+def Move.forgetMem {who : S.M → Bool} {Mem : Type} [DecidableEq Mem] {mems : List Mem}
+    {μ₀ : Mem} (m : Move (S.withMemoryFor who Mem mems μ₀) (X × Mem)) : Move S X :=
+  ⟨m.src.1, m.e, m.y.1, m.a.1, m.dst.1⟩
+```
+
+The three move unchanged into `Core/Fin.lean`: the first two beside `GameSig.withMemory`, the
+third after `Move`. The trial keeps the finding (`GameSig.withMemory_menu_length`,
+`GameSig.withMemory_not_wf`, whose comment points at the core's variant) and `writeMem` and
+`MemRule`, now on the core's variant.
+
+**(b) The remedy of L15** (from `Trial/Examples/EvalRemedy.lean`, plan task 2.17;
+`notes/design-examples.md`, Section 8.1). On the grid of 2,440 states the test of L15 applied on
+both counts: `reachableStates` does not evaluate in the kernel (its sort `List.mergeSort` is
+defined by well-founded recursion), and the lookups dominate the table. The trial's remedy passed
+the test; it enters `Core/Eval.lean` and `Core/Fin.lean` as proposed in that file's header.
+
+*The table* (`Core/Eval.lean`, section `Table`). `tableValue` stays the evaluator of the agreement
+lemmas, that is, the specification; a table on a binary trie of buckets is added, with its
+agreement for every key and every number of bits:
+
+```lean
+inductive Trie (α : Type) where
+  | nil
+  | node (b : List α) (l r : Trie α)
+
+def Trie.ins (a : α) : ℕ → ℕ → Trie α → Trie α     -- file `a` under the key `k`, `d` bits of it
+def Trie.bucket : ℕ → ℕ → Trie α → List α          -- the bucket of the key `k`, `d` bits of it
+theorem Trie.bucket_ins_self (a : α) : ∀ d k (t : Trie α),
+    (t.ins a d k).bucket d k = a :: t.bucket d k
+theorem Trie.bucket_ins (a : α) : ∀ d k k' (t : Trie α),
+    (t.ins a d k).bucket d k' = a :: t.bucket d k' ∨ (t.ins a d k).bucket d k' = t.bucket d k'
+
+def lookT (bot : X → β) (key : X → ℕ) (d : ℕ) (t : Trie (X × β)) (y : X) : β :=
+  lookupD bot (t.bucket d (key y)) y
+theorem lookT_ins (bot : X → β) (key : X → ℕ) (d : ℕ) (x : X) (v : β) (t : Trie (X × β))
+    (y : X) :
+    lookT bot key d (t.ins (x, v) d (key x)) y = if y = x then v else lookT bot key d t y
+def tableTrie (F : X → (X → β) → β) (bot : X → β) (key : X → ℕ) (d : ℕ) :
+    List X → Trie (X × β)                          -- the entries of `tableFix`, filed by key
+def tableValueT (F : X → (X → β) → β) (bot : X → β) (key : X → ℕ) (d : ℕ) (xs : List X)
+    (x : X) : β :=
+  lookT bot key d (tableTrie F bot key d xs) x
+theorem lookT_tableTrie (F : X → (X → β) → β) (bot : X → β) (key : X → ℕ) (d : ℕ) :
+    ∀ xs, lookT bot key d (tableTrie F bot key d xs) = lookupD bot (tableFix F bot xs)
+theorem tableValueT_eq (F : X → (X → β) → β) (bot : X → β) (key : X → ℕ) (d : ℕ)
+    (xs : List X) : tableValueT F bot key d xs = tableValue F bot xs
+```
+
+An example evaluates `tableValueT` and rewrites with `tableValueT_eq` into the agreement lemmas
+(`tableValue_eq`, `linTable_eq`, `Staged.table_eq`, `gac_eq_table` and the others); no variant of
+`linTable` or `gacTable` on the trie is added. With `key = rank` the buckets are the rank layers;
+with a key injective on the listed states each bucket holds one entry (a search tree of depth
+`d`); `d = 0` gives back the present list.
+
+*The listing* (`Core/Eval.lean`, section `Reach`). The search frontier by frontier with a sort
+gives way to a search by rounds of decreasing rank, a structural recursion on the fuel
+`rank x₀ + 1`: each round lists the pending states of its rank and adds their successors not yet
+seen to the pending states, so the output is in decreasing rank without a sort. The seen states are
+kept in a trie. (The rounds of the search are not those of the Round domain.)
+
+```lean
+variable {X : Type} [DecidableEq X] (succ : X → List X) (rank : X → ℕ) (key : X → ℕ) (d : ℕ)
+
+def addNew : Trie X → List X → List X × Trie X     -- the states not seen, each once; the seen set
+def rounds : ℕ → List X → Trie X → List X
+  | 0, _, _ => []
+  | n + 1, p, s =>
+      let now := p.filter fun y => rank y = n
+      let r := addNew key d s (now.flatMap succ)
+      now ++ rounds n (p.filter (fun y => rank y ≠ n) ++ r.1) r.2
+def rankSearch (x₀ : X) : List X :=
+  rounds succ rank key d (rank x₀ + 1) [x₀] (Trie.nil.ins x₀ d (key x₀))
+def ClosedL : List X → Prop                        -- every successor of a listed state is listed
+  | [] => True                                     -- later and has a lower rank
+  | x :: xs => (∀ z ∈ succ x, z ∈ xs ∧ rank z < rank x) ∧ ClosedL xs
+def Seen (s : Trie X) (y : X) : Prop := y ∈ s.bucket d (key y)
+
+theorem rankSearch_nodup (x₀ : X) : (rankSearch succ rank key d x₀).Nodup
+theorem start_mem_rankSearch (x₀ : X) : x₀ ∈ rankSearch succ rank key d x₀
+theorem rankSearch_closed (hs : ∀ x, ∀ y ∈ succ x, rank y < rank x) (x₀ : X) :
+    ClosedL succ rank (rankSearch succ rank key d x₀)
+theorem mem_rankSearch (hs : ∀ x, ∀ y ∈ succ x, rank y < rank x) (x₀ y : X) :
+    y ∈ rankSearch succ rank key d x₀ ↔ Relation.ReflTransGen (fun a b => b ∈ succ a) x₀ y
+```
+
+with the lemmas they rest on: `seen_ins`, `addNew_cons_of_seen`, `addNew_cons_of_not_seen`,
+`addNew_spec`, `addNew_nodup`, `closedL_append`, `ClosedL.mem`, `rounds_next_rank`,
+`rounds_sound`, `rounds_complete`, `rounds_closed`, `rounds_rank`, `rounds_nodup`. Removed from
+the section, with nothing outside the two core files that uses them **[checked]** (a search of
+`SafeAgents/`, `Trial/` and `Audit/`): `reachNew`, `reachAux`, `reach`, `reachSorted`,
+`mem_reachNew`, `subset_reachAux`, `reachAux_sound`, `reachAux_closed`, `mem_reach`,
+`reach_closed`, `mem_reachSorted`, `reachSorted_closed`, `reachSorted_pairwise`,
+`sorted_closed_tail`.
+
+*For a game form* (`Core/Fin.lean`, section `Reachable`):
+
+```lean
+def reachableStates (G : EventGameForm S X K D) (x₀ : X) (key : X → ℕ := fun _ => 0)
+    (d : ℕ := 0) : List X :=
+  rankSearch G.succStates G.rank key d x₀
+
+theorem closedB_of_closedL (G : EventGameForm S X K D) :
+    ∀ L : List X, ClosedL G.succStates G.rank L → G.closedB L = true
+theorem mem_reachableStates {G : EventGameForm S X K D} (hG : G.RankLaw) {key : X → ℕ} {d : ℕ}
+    (x₀ y : X) : y ∈ G.reachableStates x₀ key d ↔ Relation.ReflTransGen G.Succ x₀ y
+theorem closedB_reachableStates {G : EventGameForm S X K D} (hG : G.RankLaw) {key : X → ℕ}
+    {d : ℕ} (x₀ : X) : G.closedB (G.reachableStates x₀ key d) = true
+theorem Staged.table_eq_reachable {G : EventGameForm S X K D} (hG : G.RankLaw) {β γ δ : Type}
+    {T : Staged G β γ δ} (hT : T.Local) (bot : X → β) {key : X → ℕ} {d : ℕ} (x₀ x : X)
+    (hx : Relation.ReflTransGen G.Succ x₀ x) :
+    tableValue T.step bot (G.reachableStates x₀ key d) x = T.value bot x
+theorem reachableStates_nodup (G : EventGameForm S X K D) {key : X → ℕ} {d : ℕ} (x₀ : X) :
+    (G.reachableStates x₀ key d).Nodup
+```
+
+`closedB_of_closedL` replaces `closedB_of_sorted`, which asked the rank law, a list sorted by
+decreasing rank and closed under successors; the new lemma needs no rank law, since `ClosedL`
+carries the ranks. `mem_reachableStates`, `closedB_reachableStates` and `Staged.table_eq_reachable`
+keep their statements, now for every key and every `d`; the two are implicit, so every present call
+(`SafeAgents/Examples/Toy.lean`, `Trial/Examples/Grid.lean`, `Trial/Mind/Belief.lean`,
+`Trial/Mind/Code.lean`) stays valid with the defaults. `reachableStates_nodup` is new. The order
+within a rank may differ from that of `reachSorted`; no statement reads it. With the defaults the
+seen set is one list, as in the present search, and the listing evaluates in the kernel
+**[checked]** (on the toy model, by `decide +kernel`, in a scratch file).
+
+*The trial file.* `Trial/Examples/EvalRemedy.lean` keeps what is not in the core: the key `code`,
+the grid checks `grid_reach_eq_states`, `grid_closed`, `grid_gac_start` and `grid_small_gac`,
+rewritten against the core's names (`reachableStates (code 40) 12` for `reachByRank`,
+`tableValueT_eq` for the variants), and the measurements in its header. Its other declarations go:
+the trie, the table and the listing with their lemmas move to the core under the same names (without
+the namespace `EvalRemedy`); `reachByRank` is now `reachableStates`, and `closedB_reachByRank`,
+`mem_reachByRank`, `reachByRank_nodup`, `start_mem_reachByRank` are covered by
+`closedB_reachableStates`, `mem_reachableStates`, `reachableStates_nodup`,
+`start_mem_rankSearch`; `mem_reachByRank_iff` (agreement with `reachableStates` as a set) is void;
+`Staged.tableT_eq_reachByRank` and the variants `linTableT`, `linTableT_eq`,
+`linTableT_eq_linSolve`, `gacTableT`, `gacTableT_eq`, `gac_eq_tableT`, `gac_eq_reachByRank` are
+`tableValueT_eq` followed by a lemma of the core.
+
+**Cost** (the proposal's estimate): about 330 lines in place of about 160, no new axiom, no
+`sorry`; the proofs take under a second; an example that wants speed chooses a key and a number of
+bits.
+
+**Result** (14 December 2026; applied as specified; through the gate).
+`lake build`, `lake build Trial Audit` and `scripts/audit.sh` pass; no `sorry` and no axiom was
+added (the trial files keep their 123 `sorry`), and the audit reaches only `propext`,
+`Classical.choice` and `Quot.sound` (1599 constants in `SafeAgents.*`, before 1498; 2232 in the
+audited modules of `Trial.*`, before 2391). In the index of the source text the core has 694
+declarations (before 669): 38 added (34 from `EvalRemedy.lean`, with the two constructors of
+`Trie` besides, the three of (a), and `reachableStates_nodup`) and 15 removed (the 14 of section
+`Reach` and `closedB_of_sorted`). `EvalRemedy.lean` keeps 5 of its 53 declarations; of
+the 48 others 34 are in the core and 14 are covered by it, as listed above. Lines: `Core/Eval.lean`
+356 → 566 (the trie and the table 92, the listing 253 in place of 145), `Core/Fin.lean` 1657 →
+1687 (26 for (a)); `EvalRemedy.lean` 577 → 100. **[measured]** The file `EvalRemedy.lean` takes
+70 s in the build (in the trial 90 to 110 s), and the kernel listing of the 2,440 states 23 s net
+of the imports (one run; in the trial 26 to 50 s).
+
 ## 3. Joint policies (rulings 4, 12, 17, 18)
 
 ### 3.1 The mathematics

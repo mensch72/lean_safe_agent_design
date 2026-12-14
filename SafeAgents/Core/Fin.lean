@@ -90,6 +90,25 @@ def GameSig.withMemory (S : GameSig) (Mem : Type) [DecidableEq Mem] (mems : List
     decA := inferInstance
     menu := fun e b => (S.menu e b).product mems }
 
+/-- the signature whose actions carry a memory for the movers in `who` only: their actions are
+paired with the memories of `mems`, the actions of the other movers carry `μ₀` (ruling 76).
+`withMemory` makes a chance menu `mems.length` times as long, so a form over it with a charged
+chance draw is well formed only for one memory; this variant keeps the other movers' menus. -/
+@[reducible] def GameSig.withMemoryFor (S : GameSig) (who : S.M → Bool) (Mem : Type)
+    [DecidableEq Mem] (mems : List Mem) (μ₀ : Mem) : GameSig :=
+  { S with
+    A := S.A × Mem
+    decA := inferInstance
+    menu := fun e b =>
+      if who (S.owner e) then (S.menu e b).product mems else (S.menu e b).map fun a => (a, μ₀) }
+
+/-- in `withMemoryFor` the menus of the other movers keep their length, so chance stays forced -/
+theorem GameSig.withMemoryFor_menu_length (S : GameSig) (who : S.M → Bool) (Mem : Type)
+    [DecidableEq Mem] (mems : List Mem) (μ₀ : Mem) (e : S.E) (b : S.B)
+    (h : who (S.owner e) = false) :
+    ((S.withMemoryFor who Mem mems μ₀).menu e b).length = (S.menu e b).length := by
+  simp [h]
+
 /-- One move with everything that happened in it: source state, event type, pre-event state,
 action and landing state.  Histories are lists of moves, so goals and contributions can refer to
 actions (C30, C31). -/
@@ -105,6 +124,13 @@ structure Move (S : GameSig) (X : Type) where
   /-- the landing state -/
   dst : X
   deriving DecidableEq
+
+/-- the move of the underlying signature and states, of a move over `GameSig.withMemoryFor` on
+states with a memory component: the memories are dropped -/
+def Move.forgetMem {S : GameSig} {X : Type} {who : S.M → Bool} {Mem : Type} [DecidableEq Mem]
+    {mems : List Mem} {μ₀ : Mem} (m : Move (S.withMemoryFor who Mem mems μ₀) (X × Mem)) :
+    Move S X :=
+  ⟨m.src.1, m.e, m.y.1, m.a.1, m.dst.1⟩
 
 /-- The finite event game form over the signature `S`, states `X`, scalars `K` and the type `D`
 of the laws of waiting times (ruling 48; by default the finite family `WaitLaw K`).  The fields
@@ -1236,43 +1262,47 @@ theorem succStates_rank {G : EventGameForm S X K D} (hG : G.RankLaw) :
 
 variable [DecidableEq X]
 
-/-- **the states reachable from `x₀`**, each once, sorted by decreasing rank: the list for the
-table evaluator -/
-def reachableStates (G : EventGameForm S X K D) (x₀ : X) : List X :=
-  reachSorted G.succStates G.rank x₀
+/-- **the states reachable from `x₀`**, each once, in decreasing rank: the list for the table
+evaluator, by the listing `rankSearch` of `SafeAgents/Core/Eval.lean`, which the kernel evaluates.
+The seen states are kept in a trie by `d` bits of `key`; by default one list. -/
+def reachableStates (G : EventGameForm S X K D) (x₀ : X) (key : X → ℕ := fun _ => 0)
+    (d : ℕ := 0) : List X :=
+  rankSearch G.succStates G.rank key d x₀
 
-/-- the list holds exactly the states reachable from `x₀` -/
-theorem mem_reachableStates {G : EventGameForm S X K D} (hG : G.RankLaw) (x₀ y : X) :
-    y ∈ G.reachableStates x₀ ↔ Relation.ReflTransGen G.Succ x₀ y := by
-  rw [reachableStates, mem_reachSorted (G.succStates_rank hG)]
+/-- the list holds exactly the states reachable from `x₀` (for every key and every `d`) -/
+theorem mem_reachableStates {G : EventGameForm S X K D} (hG : G.RankLaw) {key : X → ℕ} {d : ℕ}
+    (x₀ y : X) : y ∈ G.reachableStates x₀ key d ↔ Relation.ReflTransGen G.Succ x₀ y := by
+  rw [reachableStates, mem_rankSearch (G.succStates_rank hG)]
   have : (fun a b => b ∈ G.succStates a) = G.Succ := by
     funext a b; exact propext (G.mem_succStates a b)
   rw [this]
 
-/-- a list sorted by decreasing rank and closed under successors passes the check of the
-table -/
-theorem closedB_of_sorted {G : EventGameForm S X K D} (hG : G.RankLaw) :
-    ∀ L : List X, L.Pairwise (fun a b => G.rank b ≤ G.rank a) →
-      (∀ y ∈ L, ∀ z ∈ G.succStates y, z ∈ L) → G.closedB L = true
-  | [], _, _ => rfl
-  | a :: xs, hP, hcl => by
-    obtain ⟨h1, h2, h3⟩ := sorted_closed_tail (G.succStates_rank hG) _ hP hcl a xs rfl
-    simp only [closedB, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq]
-    refine ⟨fun m hm => ?_, closedB_of_sorted hG xs h3 h2⟩
-    obtain ⟨hsrc, hm'⟩ := (G.mem_moves' a m).1 hm
-    exact ⟨h1 _ (List.mem_map.2 ⟨m, hm, rfl⟩), hsrc ▸ hG m hm'⟩
+/-- the list holds every state once -/
+theorem reachableStates_nodup (G : EventGameForm S X K D) {key : X → ℕ} {d : ℕ} (x₀ : X) :
+    (G.reachableStates x₀ key d).Nodup :=
+  rankSearch_nodup x₀
 
-/-- **the list of reachable states passes the check of the table** -/
-theorem closedB_reachableStates {G : EventGameForm S X K D} (hG : G.RankLaw) (x₀ : X) :
-    G.closedB (G.reachableStates x₀) = true :=
-  closedB_of_sorted hG _ (reachSorted_pairwise _ _) (reachSorted_closed (G.succStates_rank hG) x₀)
+/-- a list in which every successor of a listed state is listed later and of lower rank passes
+the check of the table; no rank law is needed -/
+theorem closedB_of_closedL (G : EventGameForm S X K D) :
+    ∀ L : List X, ClosedL G.succStates G.rank L → G.closedB L = true
+  | [], _ => rfl
+  | x :: xs, h => by
+    simp only [closedB, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq]
+    exact ⟨fun m hm => h.1 m.dst (List.mem_map.2 ⟨m, hm, rfl⟩), closedB_of_closedL G xs h.2⟩
+
+/-- **the list of reachable states passes the check of the table** (for every key and every
+`d`) -/
+theorem closedB_reachableStates {G : EventGameForm S X K D} (hG : G.RankLaw) {key : X → ℕ}
+    {d : ℕ} (x₀ : X) : G.closedB (G.reachableStates x₀ key d) = true :=
+  closedB_of_closedL G _ (rankSearch_closed (G.succStates_rank hG) x₀)
 
 /-- the table over the reachable states computes every local staged recursion at every state
-reachable from `x₀` -/
+reachable from `x₀` (for every key and every `d`) -/
 theorem Staged.table_eq_reachable {G : EventGameForm S X K D} (hG : G.RankLaw)
-    {β γ δ : Type} {T : Staged G β γ δ} (hT : T.Local) (bot : X → β) (x₀ x : X)
-    (hx : Relation.ReflTransGen G.Succ x₀ x) :
-    tableValue T.step bot (G.reachableStates x₀) x = T.value bot x :=
+    {β γ δ : Type} {T : Staged G β γ δ} (hT : T.Local) (bot : X → β) {key : X → ℕ} {d : ℕ}
+    (x₀ x : X) (hx : Relation.ReflTransGen G.Succ x₀ x) :
+    tableValue T.step bot (G.reachableStates x₀ key d) x = T.value bot x :=
   Staged.table_eq hT bot _ (closedB_reachableStates hG x₀) x ((mem_reachableStates hG x₀ x).2 hx)
 
 end Reachable

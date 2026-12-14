@@ -28,6 +28,11 @@ as long, the table 22 times, `closed` 26 times: a lookup scans the table up to t
 about two rows.  The list `reachableStates` does not evaluate in the kernel: the reduction gets
 stuck at its sort (`List.mergeSort`, defined by well-founded recursion); its search alone
 (`reach`) took 65 s on the grid with 185 states.
+
+*14 December 2026 (ruling 76): the timings above are those of task 2.17.  `reachableStates` is now
+the core's listing by rank, which the kernel evaluates, with the table on a trie `tableValueT`
+beside it; `Examples/EvalRemedy.lean` checks both on this grid.  The statements of this file are
+unchanged.*
 -/
 
 namespace SafeAgents

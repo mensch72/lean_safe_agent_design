@@ -26,6 +26,11 @@ Section 5.4); no statement changed beyond the names.*
 *14 December 2026: renamed by ruling 83: "first domain" is now the Round domain, "main domain" the
 Tick domain; `IsSync`, `IsMain` are now `IsRound`, `IsTick`.*
 
+*14 December 2026: ruling 76 amended the core (`notes/model-design.md`, Section 2.15):
+`GameSig.withMemoryFor` with its lemma and `Move.forgetMem` came from the trial, the table on a
+trie `tableValueT` was added, and the listing `rankSearch` replaced `reach` and `reachSorted`
+(Section 5.4).*
+
 Sources are cited by the reference keys of plan Section 11 and by plan sections:
 
 | Short name | Source |
@@ -272,6 +277,7 @@ or, for the tree view, `Trial/CoreSketch/Views.lean`; the sketch's module in bra
 | solution of V = c + KV on a rank | `linSolve rank c k`, `linStep`, `RankDecreasing`; recursion `rankFix`, `RankLocal` [Linear] | exists (sketch) |
 | elimination; lumping | `elimKernel`, `elimConst`, `elimination`; `linSolve_lump` [Linear] | exists (sketch) |
 | table evaluator and its agreement lemma (L15) | `tableValue`, `tableValue_eq`, `ReadsBelow`, `linTable`, `linClosedB` [Eval] | exists (sketch) |
+| table on a binary trie of buckets, by `d` bits of a key; its agreement with `tableValue` (L15; ruling 76) | `Trie` (`ins`, `bucket`), `lookT`, `tableTrie`, `tableValueT`, `tableValueT_eq` [Eval] | exists (since ruling 76) |
 | movers N | field `GameSig.M` | exists (sketch); the letter is open (Section 6) |
 | kind of a mover | `Kind` with `player`, `chance`, `ambiguity`; `GameSig.kind` | exists (sketch) |
 | event types E; owner o(e) | fields `GameSig.E`, `GameSig.owner` | exists (sketch) |
@@ -302,6 +308,7 @@ or, for the tree view, `Trial/CoreSketch/Views.lean`; the sketch's module in bra
 | believed joint policy of a group (ruling 12); uncorrelated | `InfoPolicy S K`; `EventGameForm.infoTuple`, `liftInfo`; `InfoPolicy.IsPolicyOn`, `Uncorrelated`, `UncorrelatedAtDraws`; `StatePolicy.readsInfo_iff` | exists (batch) |
 | believed players; closing a model with the own policy and believed behaviour | `believed`; `EventGameForm.closeWith`, `closeWith_isPolicy` | exists (batch) |
 | decision rule with memory | `GameSig.withMemory` (the policy side only) | exists (sketch) / planned |
+| memory for a given set of movers; the move without the memory | `GameSig.withMemoryFor`, `withMemoryFor_menu_length`; `Move.forgetMem` [Fin] | exists (since ruling 76; from `Trial/Aspiration/Rule.lean`) |
 | closed kernels and the path law, under a state policy and a weight per move | `moveLaw`, `moveLawAt`, `step`, `stepAt`, `pathLaw`, `pathLawFrom` | exists (sketch; state policies and weights since the batch) |
 | reach probability of a prefix | `prefixMass`, `pathWeight`, `PrefixWeightAgrees` (stated) | exists (sketch) |
 | stages of a move; recursion on the rank | `Staged` (`draw`, `act`, `land`), `Staged.value`, `Staged.Local` | exists (sketch) |
@@ -348,7 +355,7 @@ Added in Stage 1 (all exist):
 | truncation as elimination, with continuation values | `truncation`, `linSolve_restrictTo_closed` [Linear] |
 | powers of a kernel; the cut after n events with continuation values u | `kPow`; `cutSolve c k u n` [Linear] |
 | exact error, geometric bound, drift bounds of the event cut (task 1.10) | `cutSolve_error`, `cutSolve_abs_error_range`, `cutSolve_le_of_drift`, `cutSolve_tail_le` [Linear] |
-| reachable states, listed once each; sorted by decreasing rank | `reach`, `reachSorted` [Eval]; for a game form `succStates`, `reachableStates` [Fin] |
+| reachable states, listed once each, in decreasing rank by rounds of the search (not those of the Round domain) | `rankSearch` (`rounds`, `addNew`, `Seen`, `ClosedL`) [Eval]; for a game form `succStates`, `reachableStates`, `reachableStates_nodup`, `closedB_of_closedL` [Fin]; until ruling 76 `reach`, `reachSorted` (Section 5.4) |
 | closed kernel under a weight in [0, 1] is a sub-probability | `EventGameForm.stepAt_isSubProb` (hypothesis `UnitWeight`) [Fin] |
 | deviation lemma (kernel level) | `EventGameForm.stepAt_updateGroup`, `step_update` [Fin] |
 | soundness and completeness of the path law | `EventGameForm.pathLaw_sound`, `charges_pathLawFrom_iff` [Fin] |
@@ -437,6 +444,21 @@ with it.
 | `parA_isMain`, `syncProd_isMain` | `parA_isTick`, `syncProd_isTick` | `Trial/Parallel/TickProduct.lean` (was `MainProduct.lean`) |
 | `MainSit`, `MainGACStep`, `MainGACForm`, `MainFirstTheoremGAC`, `MainIPAt`, `MainIPSumForm`, `MainPPAt`, `MainPPSumForm`, `MainTPAt`, `MainTPAtW`, `MainZ2`, `MainP8Z`; `AxiomC1cMain` and the other readings with the suffix `Main`, `FindingI6nI2aMain` | `TickSit`, `TickGACStep`, `TickGACForm`, `TickFirstTheoremGAC`, `TickIPAt`, `TickIPSumForm`, `TickPPAt`, `TickPPSumForm`, `TickTPAt`, `TickTPAtW`, `TickZ2`, `TickP8Z`; `AxiomC1cTick` and the others with the suffix `Tick`, `FindingI6nI2aTick` | `Trial/Power/TickReadings.lean` (was `MainReadings.lean`) |
 | `MainExample` | `TickExample` | `Trial/Power/TickExamples.lean` (was `MainExamples.lean`) |
+
+Ruling 76 (`DECISIONS.md`), applied on 14 December 2026 (`notes/model-design.md`, Section 2.15):
+the listing of the reachable states was replaced, and three declarations moved from the trial into
+the core under their names. `mem_reachableStates`, `closedB_reachableStates` and
+`Staged.table_eq_reachable` keep their statements, for every key and `d` (implicit arguments);
+`reachableStates` takes the optional `key` and `d`.
+
+| Old name | New name | File |
+|---|---|---|
+| `reachNew`, `reachAux`, `reach`, `reachSorted` | `addNew`, `rounds`, `rankSearch` (with `Seen`, `ClosedL`) | `SafeAgents/Core/Eval.lean` |
+| `mem_reach`, `mem_reachSorted`; `reach_closed`, `reachSorted_closed`, `reachSorted_pairwise`, `sorted_closed_tail`; `mem_reachNew`, `subset_reachAux`, `reachAux_sound`, `reachAux_closed` | `mem_rankSearch`; `rankSearch_closed` (`ClosedL`), `rankSearch_nodup`; the lemmas of `addNew` and `rounds` | `SafeAgents/Core/Eval.lean` |
+| `EventGameForm.closedB_of_sorted` | `EventGameForm.closedB_of_closedL` | `SafeAgents/Core/Fin.lean` |
+| `GameSig.withMemoryFor`, `GameSig.withMemoryFor_menu_length`, `Move.forgetMem` (trial) | the same names in the core | `SafeAgents/Core/Fin.lean` (were in `Trial/Aspiration/Rule.lean`) |
+| `EvalRemedy.Trie` and its lemmas, `EvalRemedy.tableValueT`, `EvalRemedy.rankSearch` and the other names of the trie, the table and the listing | the same names without `EvalRemedy` | `SafeAgents/Core/Eval.lean` (were in `Trial/Examples/EvalRemedy.lean`) |
+| `EvalRemedy.reachByRank G key d x₀`, `closedB_reachByRank`, `mem_reachByRank`, `reachByRank_nodup` | `G.reachableStates x₀ key d`, `closedB_reachableStates`, `mem_reachableStates`, `reachableStates_nodup` | `SafeAgents/Core/Fin.lean` |
 
 ## 6. Points still open
 

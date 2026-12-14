@@ -20,7 +20,8 @@ in the other trial files.
   9.2): `feas_eq_values_hist`, `exists_rule`.
 * **L3: a finding.**  `GameSig.withMemory` makes chance menus `|mems|` long, so a form over it
   with a charged chance draw is well-formed only if `|mems| = 1` (`GameSig.withMemory_not_wf`);
-  the variant `GameSig.withMemoryFor` pairs only the free movers' actions; `writeMem`,
+  the variant `GameSig.withMemoryFor` pairs only the free movers' actions (written here, in the
+  core since ruling 76 with `withMemoryFor_menu_length` and `Move.forgetMem`); `writeMem`,
   `writeMem_rankLaw`, `MemRule` with `value_eq`.
 * **Example.**  `Ex.rule` reaches the aspiration `(3/4, 1/2)` (`Ex.rule_value` by the kernel,
   `Ex.rule_value_mem`, `Ex.rule_value_feas`).
@@ -321,7 +322,10 @@ theorem GameSig.withMemory_menu_length (S : GameSig) (Mem : Type) [DecidableEq M
   List.length_product _ _
 
 /-- **finding for L3**: a form over `GameSig.withMemory` with a charged draw of a chance move is
-well-formed only if the memory list has exactly one element (`WF.chance_forced`) -/
+well-formed only if the memory list has exactly one element (`WF.chance_forced`).  The variant
+`GameSig.withMemoryFor` of the core (ruling 76; it came from this file) keeps the menus of the
+movers without memory (`GameSig.withMemoryFor_menu_length`), and the rest of this section uses
+it. -/
 theorem GameSig.withMemory_not_wf (S : GameSig) (Mem : Type) [DecidableEq Mem] (mems : List Mem)
     {X' : Type} [Semiring K] [PartialOrder K] [WaitWF D]
     (G' : EventGameForm (S.withMemory Mem mems) X' K D) (x : X') (p : S.E × X')
@@ -331,29 +335,6 @@ theorem GameSig.withMemory_not_wf (S : GameSig) (Mem : Type) [DecidableEq Mem] (
   have h1 := hG.chance_forced x p hp hch
   have h2 := GameSig.withMemory_menu_length S Mem mems p.1 (G'.infoAt p.1 p.2)
   exact hm (Nat.eq_one_of_mul_eq_one_left (h2.symm.trans h1))
-
-/-- **the variant of the trial**: only the actions of the movers in `who` are paired with the
-memories of `mems`; the actions of the other movers carry `μ₀`.  No core change: `GameSig` is a
-plain structure. -/
-@[reducible] def GameSig.withMemoryFor (S : GameSig) (who : S.M → Bool) (Mem : Type)
-    [DecidableEq Mem] (mems : List Mem) (μ₀ : Mem) : GameSig :=
-  { S with
-    A := S.A × Mem
-    decA := inferInstance
-    menu := fun e b =>
-      if who (S.owner e) then (S.menu e b).product mems else (S.menu e b).map fun a => (a, μ₀) }
-
-/-- in the variant the menus of the other movers keep their length, so chance stays forced -/
-theorem GameSig.withMemoryFor_menu_length (S : GameSig) (who : S.M → Bool) (Mem : Type)
-    [DecidableEq Mem] (mems : List Mem) (μ₀ : Mem) (e : S.E) (b : S.B)
-    (h : who (S.owner e) = false) :
-    ((S.withMemoryFor who Mem mems μ₀).menu e b).length = (S.menu e b).length := by
-  simp [h]
-
-/-- the move of the underlying form of a form over the variant -/
-def Move.forgetMem {who : S.M → Bool} {Mem : Type} [DecidableEq Mem] {mems : List Mem} {μ₀ : Mem}
-    (m : Move (S.withMemoryFor who Mem mems μ₀) (X × Mem)) : Move S X :=
-  ⟨m.src.1, m.e, m.y.1, m.a.1, m.dst.1⟩
 
 /-- **the form whose actions write memory**: the landing writes the memory carried by the action
 of a mover in `who`; after a move of another mover it applies the update `other`, which is part of

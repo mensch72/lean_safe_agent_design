@@ -647,6 +647,8 @@ stated as a predicate. M3 is unchanged: exactness is stated for one form.
    `reachableStates` sorts by well-founded recursion, which the kernel does not evaluate, so
    `reachableBeliefs` is not evaluated; the examples use explicit state lists checked by
    `closedB` and the table evaluator (`Staged.table_eq`), and count beliefs over the views.
+   (14 December 2026: since ruling 76 `reachableStates` is a listing by rank that the kernel
+   evaluates; the examples keep their lists.)
    The counts are checked `IsBayes` on `world` from the prior.
 8. `Reality`: world states (ϑ, r₁, r₂, guess) with an enumeration, so `wfB` applies to the
    world; the forms with the mind get well-formedness from `withMind_wf` and `augmentInfo_wf`.
@@ -695,4 +697,5 @@ stated as a predicate. M3 is unchanged: exactness is stated for one form.
 6. L2 holds: forms with list memories get well-formedness from `augment_wf` and
    `augmentInfo_wf`, both above the core.
 7. `reachableStates` is not evaluated by the kernel; explicit state lists with `closedB` replace
-   it in the examples.
+   it in the examples. (14 December 2026: since ruling 76 the kernel evaluates it; the examples
+   keep their lists.)

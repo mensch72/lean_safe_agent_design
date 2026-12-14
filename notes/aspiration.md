@@ -310,6 +310,9 @@ trial file changed. `Rule.lean` imports `SetValued.lean`, which imports
   equation (`MemRule.value_eq`), with one projection of moves (`Move.forgetMem`) and no case split
   on the action type beyond the policy. The core's `withMemory` would need the restriction to a
   set of movers to serve as L3 says; whether to change it is the main session's batch question.
+  (14 December 2026: by ruling 76 `GameSig.withMemoryFor`, `withMemoryFor_menu_length` and
+  `Move.forgetMem` are in the core, `SafeAgents/Core/Fin.lean`, beside `withMemory`; the finding
+  and `writeMem`, `MemRule` stay in the trial; `notes/model-design.md`, Section 2.15.)
 
 Proved: the auxiliary lemmas on weighted Minkowski sums; `value_induction` (induction on the rank
 for a local staged recursion); locality, `feas_eq`, `feas_unique`, the monotonicity of the

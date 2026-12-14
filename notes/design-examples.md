@@ -322,3 +322,15 @@ header has the full table of measurements and the proposed change of `Core/Eval.
   at acceptable cost, and the lookups take about half of the table instead of dominating it. The
   rank layers gain little here, since the grid's layers are as wide as a scan of the present
   table. The kernel stays slow per step (about 0.2 ms per level of the trie).
+
+**In the core (ruling 76, 14 December 2026).** The remedy is now in the core, as the file's header
+proposed (`notes/model-design.md`, Section 2.15): the trie, `tableValueT` and `tableValueT_eq` in
+`SafeAgents/Core/Eval.lean` (section `Table`), the listing `rankSearch` with its lemmas in place of
+`reach` and `reachSorted` (section `Reach`), and `reachableStates G x₀ key d` is the listing, with
+`key` and `d` optional (by default one list for the seen states). `mem_reachableStates`,
+`closedB_reachableStates` and `Staged.table_eq_reachable` keep their statements, for every key and
+`d`; `reachableStates_nodup` is new. So `reachableStates` evaluates in the kernel, and the finding
+above about it holds for the earlier search only. The trial file keeps the checks on the grid,
+against the core's names (`reachByRank G key d x₀` is now `reachableStates G x₀ key d`; the table
+of GAC on a trie is `gac_eq_table` followed by `tableValueT_eq`), and the measurements, which were
+made before the move.
