@@ -13,7 +13,8 @@ hypothesis". Further sources: rulings 38, 46 to 48, 55, 56, 58, 59, 62, 75 and 8
 2.14, 3.3 and 8; the core (`SafeAgents/Core/Wait.lean`, `SafeAgents/Core/Fin.lean`,
 `SafeAgents/Bridges/Mathlib.lean`); the Tick files (`Trial/Power/TickDomain.lean`,
 `TickModel.lean`, `TickReadings.lean`, `TickExamples.lean`, `Trial/Parallel/TickProduct.lean`).
-This note is phase 1. It puts no Lean file into the repository.
+This note is phase 1. It puts no Lean file into the repository. *14 December 2026*: the user's
+answers to its questions (rulings 84 and 85) are in Section 11, which prevails where it differs.
 
 **Method (ruling 46; plan rule 41).** No axiom is required, kept, dropped, wanted or chosen. The
 note states what holds, what fails and what is open, with the example where something fails.
@@ -41,7 +42,8 @@ the state of the event a units of time after it started, the time waited being p
 of the Tick note; (PE1) to (PE3) those of `notes/parallel-evolution.md`. (S1) to (S9) are this
 note's results.
 
-Contents: 1, summary; 2 to 8, points 1 to 7 of the task; 9, open points; 10, findings.
+Contents: 1, summary; 2 to 8, points 1 to 7 of the task; 9, open points; 10, findings; 11, the
+answers of 14 December 2026 (rulings 84 and 85) and what they change for phase 2.
 
 ---
 
@@ -797,3 +799,146 @@ What stays `sorry`: the rows marked S; the claims stated as `Prop` (`SMFirstTheo
 Lines for `DECISIONS.md` (for the main session): none until Q1 to Q4 are answered. If Q1 is
 answered (a), ruling 83 (b)'s parenthesis would read: "the first inclusion holds for the members
 with a time function; every member of the Round domain is in the SemiMarkov domain (ruling 81)".
+
+---
+
+## 11. Answers of 14 December 2026 (rulings 84 and 85)
+
+Added on 14 December 2026, before the trial files of phase 2 (plan rule 35). The user answered
+Q1 by ruling 84 ("Also prove the copying now"), Q2 by ruling 85 (c) (option (c), both readings),
+Q3 by ruling 85 (b) (option (b), positive weights) and Q4 by ruling 85 (a) (option (b) for the
+record, the finite family for the objects). This section says what changes in Sections 2.3, 3.2,
+5, 6.3 and 8; where it differs from them, it prevails. Sections 1 to 10 keep their phase-1 text.
+
+### 11.1 Section 2.3: positive weights (w2)
+
+- `IsSemiMarkov` has the clause `posWeights : H.PosWeights` in place of `unitWeights`
+  (ruling 58: a counted player may stand for several humans). The Round and Tick domains keep
+  `unitWeights`.
+- `IsTick.toSemiMarkov` and `IsRound.toSemiMarkov` need `0 < 1` in the scalars
+  (`[ZeroLEOneClass K] [NeZero (1 : K)]`): unit weights are positive weights.
+  `isTick_iff_semiMarkov` and `isRound_iff_semiMarkov` gain the conjunct `H.UnitWeights`.
+- Statements that are unweighted, as in the paper, take `H.UnitWeights` as a hypothesis. On the
+  situations of Section 8.4 the levels C and I read no weight; the readings carried over from the
+  Tick files at the levels P, T and L (the paper's unweighted readings) ask `σ.H.UnitWeights` in
+  their realisation predicates and in the axioms on situations. The weighted readings stay those
+  of `Trial/Power/Axioms/Weighted.lean`, which can be read on `semiMarkovDomain` with
+  `PosWeights`.
+
+### 11.2 Section 3.2: the record generic in the type of laws (2a)
+
+- `WorldModel S X K D` with the default `D := WaitLaw K` (`Trial/Models/World.lean`);
+  `WorldModel.WF` asks `[WaitWF D]`; `WorldModel.meanDuration` reads `WaitLaw.mean` and stays at
+  the default.
+- The functions of `HumanModel` take `EventGameForm S X K D` (`Trial/Models/Humans.lean`):
+  `WF`, `aimed`, `plain`, the two policy lemmas, `eventLaw`, `EventStart`, `othersLaw`,
+  `OthersIgnoreAim`, `OthersAsJoint`, `UncorrelatedAtDraws`, `PaperSetting`, `capability` and
+  `cap`; `TrajectoryGoals` and `GoalSet.trajectory` take `WorldModel S X K D`.
+- What must follow, as far as the SemiMarkov files need it: the predicates of the Tick files that
+  read no law (`WeakCoverage`, `GoalsPersistent`, `Coverage.weak`, `HumanModel.cap_addGoal_some`,
+  `HumanModel.cap_listed`, `WeakCoverage.addGoal`, `GoalsPersistent.addGoal`) and
+  `HumanModel.addGoal_wf` become generic in `D`.
+- `IsSemiMarkov` is stated for every `D` with `[NoWait D] [WaitWF D]`, with `sub` reading
+  `hold m = NoWait.noWait`; `SemiMarkovForm` is its part on the form, `Timed` takes
+  `fixed : K → D`.
+- At `WaitLaw K` stay: the objects of part (e), `RuleFamily`, `GenDomain` (so
+  `semiMarkovDomain : GenDomain K` is the domain at the finite family), the situations and
+  readings of Section 8.4, `SemiMarkovModel` (its laws are in the finite family), `IsTick`,
+  `IsRound`. No statement changes its meaning at the default.
+
+### 11.3 Section 5: the inclusions and the copying by round count (ruling 84)
+
+- (a) `IsRound.toSemiMarkov` and `isRound_iff_semiMarkov` for every member (Section 5.2, with
+  11.1); (b) `IsRound.toTick'` for the members with a time function (Section 5.3), with
+  `HasHorizon.unitTime` for the old route.
+- (c) **The copying by round count** (new file `Trial/Power/RoundCopy.lean`). The copy of a form
+  has the states `X × ℕ`: a state and the number of rounds so far. Its draws, menus, information,
+  laws of waiting and rank are those of the state; a move that ends an event raises the count by
+  1, a sub-move keeps it (`EventGameForm.roundCopy`, `WorldModel.roundCopy`). The record's goals
+  read the state (`GoalSet.comap`, `HumanModel.roundCopy`); its joint policies read information
+  states, which the copy keeps. On a member of the Round domain the count is the round count and
+  the copy is in the Tick domain with the time `t (x, n) = n` and the event time `n + 1`
+  (`IsRound.roundCopy_isTick`), whether or not the member has a time function: the copy of (S1)
+  is in the Tick domain.
+- **The metrics are unchanged** (proved in `Trial/Power/RoundCopy.lean`). The copy is an exact
+  lumping along `Prod.fst`: the law of a move at `(x, n)` is the law at `x` with the counts
+  attached (`roundCopy_moveLaw`), so every linear metric with data read through the projection of
+  the moves has at `(x, n)` its value at `x` (`roundCopy_linValue`, by the core's
+  `linSolve_lump_toKern`). Proved for every weight and every count `n`: GAC (`roundCopy_gac`),
+  the capability of a waypoint sequence (`roundCopy_seqCap`), the record's capabilities of both
+  kinds of goals (`HumanModel.roundCopy_cap`), the image of the path law (`roundCopy_pathLaw`),
+  and the concrete forms of Section 11.4 (`SMConcrete.smC_roundCopy`, `smIP_roundCopy`,
+  `smPP_roundCopy`, `smTPEv_roundCopy`, `smTPInst_roundCopy`, `smLP_roundCopy`): T along a
+  history of the copy equals T along its image under `Move.fst`; L, which reads the path law, is
+  unchanged since the path law of the copy has the path law of the state as its image. The
+  hypothesis is `SMConcrete.CopyOK`: the rank law, and policies of the listed goals' aims on the
+  menus (not derived from the well-formedness of the record); the counted humans at `(x, n)` are
+  those at `x`.
+- **The abstract objects.** For an object of part (e) invariance under the copying is not a
+  theorem: an object is any function on models. It is the named candidate axiom
+  `AxiomRoundCopy` (the conjunction of `AxiomRoundCopyC`, `…I`, `…P`, `…T`, `…L`: on the members
+  of the Round domain with a robot policy, `RoundMember`, the values at `(x, n)` are those at `x`,
+  T along the image of the history; a definition, not an axiom of Lean). Proved: the copy of a
+  member with a robot policy is an admissible situation of the Tick domain (`RoundCopy.sit`,
+  `RoundCopy.sit_adm`, without the candidate axiom), and under it its values are the member's
+  (`RoundCopy.reaches`); so every statement on the Tick domain about the values at admissible
+  situations reaches every member of the Round domain.
+
+### 11.4 Section 6.3: both readings of T (ruling 85 (c))
+
+- The per-event reading T_ev and the instant reading T_inst are both candidates; every axiom of
+  the levels T and L says for which it is stated, by the suffix `Ev` or `Inst` of its name (ruling
+  46). Q2's recommendation (a) is withdrawn.
+- **Per event**: T_ev is a function of the event pairs (value of P, duration); `AxiomT1wEv`,
+  `AxiomT0wEv`, `AxiomTMergeEv` (the merge of Section 6.3) and (T8) as `AxiomT8wEv`; (M11) as
+  `FindingSplitConflictSM` (with the strict part of (C3-t) the split of a wait changes T_ev).
+- **Instant**: T_inst is unchanged by splitting a wait: (R0) for the split at level T,
+  `AxiomR0SplitInst`; with the insertion (`AxiomR0SM`) at the levels C, I, P and L. The readings
+  (T2) to (T8) and (L5) on paths of P stay open (Section 6.3).
+- **L** reads T, so the axioms of L carry the suffix of the reading of T that they read.
+- **The concrete forms** (Section 8.4, the paper's formulas on the general layer, over ℝ):
+  `smIP`, `smPP`; `smTPEv`, with the durations read from the laws through a weight δ on laws:
+  γ_r^(t_k − t_0)·[d_k] becomes the product of the weights of the earlier events times
+  (1 − δ(ℓ_k))/(1 − γ_r), which is Section 6.3's formula where δ(fixed d) = γ_r^d and the
+  paper's (4) on the Round domain; `smTPInst`, P integrated over the instants of each wait of a
+  fixed duration d, read from its law, with the instant state of age u after the event's actions
+  (Section 6.4), where the capability is χ_h(d − u) times the expectation over the landing of 1 in
+  the goal and the capability elsewhere; `smLP`, −ld E 2^(−ρT) for either reading.
+
+### 11.5 Section 8: the trial files
+
+- **8.1**: `IsSemiMarkov`, `SemiMarkovForm`, `Timed`, `SemiMarkovAdm`, `InSemiMarkovDomain` are
+  generic in `D` (11.2); `semiMarkovDomain` is at `WaitLaw K`; `posWeights` (11.1). Proved, as
+  listed there: the inclusions, `IsRound.toTick'`, `HasHorizon.unitTime`, `IsSemiMarkov.addGoal`,
+  `IsSemiMarkov.cap_nonneg`, `WeakCoverage.paper_pos'`.
+- **8.2**: as listed, except: `wait` reads the round state and the landing,
+  `wait : RoundState St Ar Ah → St → WaitLaw K`, which holds the state, the robot's action and
+  the humans' actions of 8.2's signature; `splitWait`, `splitWait_wf` and `splitWait_weak` are
+  not written (open); `toTick0` (a `TickModel` with the same game) serves `delay_wf` and
+  `insertCopy_wf`. The record of `SemiMarkovModel` gives every human the weight 1, so its image
+  meets `posWeights` with `0 < 1`.
+- **8.3**: as listed, with `posWeights` of the product from the first component.
+- **8.4**: WC on products is asked through the admissibility at given start states
+  (`SemiMarkovSit.AdmAt`; `ParAdm` with `parFreshStart`; WC at the start states of the plays from
+  the fresh pair for T and L) in place of a field `wc`, as in the fix of Section 10, item 1, in the
+  Tick files (`TickSit.AdmAt`, `TickSit.ParAdm`); unit weights in the unweighted readings
+  (11.1); the axioms of the levels T and L in two readings (11.4): per event `SMTPAtEv`,
+  `AxiomT1wEv`, `AxiomT0wEv`, `AxiomTMergeEv`, `AxiomT8wEv`, `AxiomL5wEv`; instant
+  `AxiomR0SplitInst` and `AxiomL0SplitInst`, stated on the laws of the split (`TimedSit.SplitOf`)
+  since `splitWait` is not written; `AxiomR0SM` for the insertion at the levels C, I, P and L.
+  The concrete forms of 11.4 are `SMConcrete.smC`, `smIP`, `aggr`, `smPP`, `evFold`, `tv`,
+  `smTPEv`, `instCap`, `instP`, `expWeight`, `instTerm`, `smTPInst`, `smLP`. `AxiomC1cLaplace`
+  (V) is not stated.
+- **8.5**: `Ungraded` (S1) is proved a member of the Round domain by its clauses, not through the
+  type, whose statement `RoundModel.toGame_isRound` is `sorry`; with `no_time` and
+  `isSemiMarkov` (P).
+- **8.5**, further: `Clock` (`isSemiMarkov`, `not_timed`) and `SplitRound` (the four sums and
+  the inequality of their ratios, by `decide`) as listed.
+- **New, 8.6** `Trial/Power/RoundCopy.lean` (11.3): the copying, `IsRound.roundCopy_isTick`,
+  `SemiMarkovExample.Ungraded.copy_isTick`, the invariance of GAC, the capabilities and the
+  concrete forms (P), `AxiomRoundCopy` (a candidate axiom, a definition), `RoundCopy.sit_adm`
+  and `RoundCopy.reaches` (P).
+- Section 10, item 1, is fixed in the Tick files: `TickSit.Adm` keeps its meaning; `AxiomI7Z`,
+  `AxiomP8Z`, `AxiomT8w` and `AxiomL5w` ask of the product WC at `parFreshStart` (and, for T and
+  L, at the start states of the plays from the fresh pair) in place of WC at every `parStart`
+  state, a change of their scope to the products that (M13) uses.

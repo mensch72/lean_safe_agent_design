@@ -22,6 +22,20 @@ the Tick domain: `IsTick` repeats the record clauses of `IsRound`, which now inc
 (`unitWeights`), so every reading here is the paper's unweighted reading; the weighted forms are
 those of `Trial/Power/Axioms/Weighted.lean`.
 
+*14 December 2026, the finding of `notes/semi-markov-domain.md`, Section 10, item 1* (fixed as
+its Section 11.5 says).  `TickSit.par` has the start states `parStart`, so the admissibility of a
+product (`(σ₁.par σ₂ μ κ).Adm`) asked weak coverage at every start state of the product, with a
+pending draw or with a component inside an event, reachable or not, where the closure gives none
+(`parA_weak_of_persistent` gives it at `parFreshStart`; `TickExample.PendingExample` fails at a
+pending start state).  Now `TickSit.AdmAt σ wc` asks weak coverage at the states `wc`;
+`TickSit.Adm σ` is `σ.AdmAt σ.start`, as before; and `TickSit.ParAdm` is the admissibility of a
+product with weak coverage at `parFreshStart`.  **The scope changed** of `AxiomI7Z` and `AxiomP8Z`
+(the hypothesis `(σ₁.par σ₂ μ κ).Adm` became `σ₁.ParAdm σ₂ μ κ`) and of `AxiomT8w` and `AxiomL5w`
+(the same, and weak coverage of the product at the start states of its plays from the pair,
+`playStarts`, where T and L read P): they speak of more products, those that (M13) uses.  The
+claims `TickZ2` and `TickP8Z`, which take `AxiomI7Z` and `AxiomP8Z` as hypotheses, change with
+them.  No other reading changed.
+
 The helpers for laws and sequences of values (`valueLaw`, `RaisesLaw`, `NearLaw`, `NearList`,
 `NearProfile`) are those of `Trial/Power/Axioms/Common.lean`.  Every reading is a predicate of its
 own (ruling 46); a claim whose argument in the specification is a sketch or cites a theorem is
@@ -30,8 +44,9 @@ a theorem, without proof.
 
 ## What is here
 
-* The situations: `TickSit` (`Adm`, `target`, `law`, `capv`, `ipv`, `ppv`, `tpv`,
-  `lpv`), `TickSit.par` (the race product of two situations), `TickModel.sit`.
+* The situations: `TickSit` (`AdmAt`, `Adm`, `target`, `law`, `capv`, `ipv`, `ppv`, `tpv`,
+  `lpv`, `playStarts`), `TickSit.par` (the race product of two situations) and `TickSit.ParAdm`
+  (its admissibility), `TickModel.sit`.
 * Level C: `EventGameForm.startSeq`, `EventGameForm.hitTime`, `TickSit.hitTimeLaw`,
   `TickSit.EventDuration`, `TickSit.nextLaw`, `TickSit.AttainedNow`, `TickGACStep`;
   `AxiomC1cTick`, `AxiomC2aTick`, `AxiomC3Tick` (at states), `AxiomC3t` (in time),
@@ -134,11 +149,15 @@ namespace TickSit
 
 variable {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **an admissible situation**: the clauses of the Tick domain, a profile that is a policy, and
-weak coverage under it -/
-def Adm (σ : TickSit K) : Prop :=
+/-- **an admissible situation, with weak coverage at the states `wc`**: the clauses of the Tick
+domain, a profile that is a policy, and weak coverage under it at the states `wc` -/
+def AdmAt (σ : TickSit K) (wc : σ.X → Bool) : Prop :=
   IsTick σ.W σ.H σ.r σ.humans σ.start σ.t σ.τ ∧ σ.π.IsPolicy ∧
-    WeakCoverage σ.W σ.H σ.π σ.humans σ.start
+    WeakCoverage σ.W σ.H σ.π σ.humans wc
+
+/-- **an admissible situation**: the clauses of the Tick domain, a profile that is a policy, and
+weak coverage under it at the start states -/
+def Adm (σ : TickSit K) : Prop := σ.AdmAt σ.start
 
 /-- the set of states of the goal `g` of `h` -/
 def target (σ : TickSit K) (h : σ.S.M) (g : σ.Γ) : σ.X → Bool :=
@@ -197,6 +216,12 @@ def IsPlay (σ : TickSit K) (x : σ.X) (hist : List (Move σ.S σ.X)) : Prop :=
   σ.start x = true ∧ σ.W.IsHistory x hist ∧
     σ.W.isTerminal (EventGameForm.endState x hist) = true
 
+open Classical in
+/-- **the start states on the plays from `x`**: the states at which T and L, along the plays
+from `x`, read P -/
+noncomputable def playStarts (σ : TickSit K) (x : σ.X) : σ.X → Bool := fun y =>
+  decide (∃ hist, σ.IsPlay x hist ∧ y ∈ σ.W.startSeq x hist)
+
 /-- **the race product of two situations** along a matching: the product of `TickProduct.lean`
 with its witnesses (`parStart`, `parTime`, `parEventTime`) and the product profile -/
 def par (σ₁ σ₂ : TickSit K) (μ : σ₁.S.M → σ₂.S.M) (κ : σ₂.S.M → σ₁.S.M) : TickSit K where
@@ -212,6 +237,15 @@ def par (σ₁ σ₂ : TickSit K) (μ : σ₁.S.M → σ₂.S.M) (κ : σ₂.S.M
   t := parTime σ₁.t σ₂.t
   τ := parEventTime σ₁.t σ₁.τ σ₂.t σ₂.τ
   π := Profile.par σ₁.S σ₂.S κ σ₁.π σ₂.π
+
+/-- **an admissible race product** (`notes/semi-markov-domain.md`, Sections 10 and 11.5): the
+clauses of the Tick domain at the witnesses of the product, the product profile a policy, and weak
+coverage at the start states with no pending draw and both components at start states
+(`parFreshStart`), where the closure gives it under goal persistence
+(`parA_weak_of_persistent`); not at every start state of the product (`TickSit.Adm` of the
+product), where it can fail (`TickExample.PendingExample`) -/
+def ParAdm (σ₁ σ₂ : TickSit K) (μ : σ₁.S.M → σ₂.S.M) (κ : σ₂.S.M → σ₁.S.M) : Prop :=
+  (σ₁.par σ₂ μ κ).AdmAt (parFreshStart σ₁.start σ₂.start)
 
 end TickSit
 
@@ -462,18 +496,18 @@ def DecidedPair (σ₁ σ₂ : TickSit K) (x₁ : σ₁.X) (r : σ₂.X) : Prop 
     σ₂.EventDuration r 0 ∧ σ₂.W.isTerminal r = false ∧
     ∀ m, σ₂.W.IsMove m → m.src = r → σ₂.W.isTerminal m.dst = true
 
-/-- **(I7-Z) on the Tick domain**: on the race product with a component decided at once, at the
-states of the proviso, the individual powers add -/
+/-- **(I7-Z) on the Tick domain**: on an admissible race product (`ParAdm`) with a component
+decided at once, at the states of the proviso, the individual powers add -/
 def AxiomI7Z (I : IPObject K) : Prop :=
   ∀ (σ₁ σ₂ : TickSit K) (μ : σ₁.S.M → σ₂.S.M) (κ : σ₂.S.M → σ₁.S.M) (h : σ₁.S.M) (x₁ : σ₁.X)
-    (r : σ₂.X), σ₁.Adm → σ₂.Adm → (σ₁.par σ₂ μ κ).Adm → h ∈ σ₁.humans → DecidedPair σ₁ σ₂ x₁ r →
+    (r : σ₂.X), σ₁.Adm → σ₂.Adm → σ₁.ParAdm σ₂ μ κ → h ∈ σ₁.humans → DecidedPair σ₁ σ₂ x₁ r →
     (σ₁.par σ₂ μ κ).ipv I h (x₁, r, .fresh) = σ₁.ipv I h x₁ + σ₂.ipv I (μ h) r
 
 /-- **(P8-Z) on the Tick domain**: with one counted human, on the same products, the aggregates
 add -/
 def AxiomP8Z (P : PPObject K) : Prop :=
   ∀ (σ₁ σ₂ : TickSit K) (μ : σ₁.S.M → σ₂.S.M) (κ : σ₂.S.M → σ₁.S.M) (h : σ₁.S.M) (x₁ : σ₁.X)
-    (r : σ₂.X), σ₁.Adm → σ₂.Adm → (σ₁.par σ₂ μ κ).Adm → σ₁.humans = [h] →
+    (r : σ₂.X), σ₁.Adm → σ₂.Adm → σ₁.ParAdm σ₂ μ κ → σ₁.humans = [h] →
     DecidedPair σ₁ σ₂ x₁ r →
     (σ₁.par σ₂ μ κ).ppv P (x₁, r, .fresh) = σ₁.ppv P x₁ + σ₂.ppv P r
 
@@ -596,12 +630,14 @@ def parHist₂ {S₁ S₂ : GameSig} {X₁ X₂ : Type} {κ : S₂.M → S₁.M}
     | _, _ => none
 
 /-- **(T8-w)**: with one counted human, two components of one unit of time at their states, at
-the same time, and an admissible race product: T of a play of the product is the sum of T of
-the two component plays -/
+the same time, and an admissible race product with weak coverage at the start states of its plays
+from the pair: T of a play of the product is the sum of T of the two component plays -/
 def AxiomT8w (T : TPObject K) : Prop :=
   ∀ (σ₁ σ₂ : TickSit K) (μ : σ₁.S.M → σ₂.S.M) (κ : σ₂.S.M → σ₁.S.M) (h : σ₁.S.M) (x₁ : σ₁.X)
     (x₂ : σ₂.X) (hist : List (Move (σ₁.par σ₂ μ κ).S (σ₁.par σ₂ μ κ).X)),
-    σ₁.Adm → σ₂.Adm → (σ₁.par σ₂ μ κ).Adm → σ₁.humans = [h] → σ₂.humans = [μ h] →
+    σ₁.Adm → σ₂.Adm → σ₁.ParAdm σ₂ μ κ →
+    WeakCoverage (σ₁.par σ₂ μ κ).W (σ₁.par σ₂ μ κ).H (σ₁.par σ₂ μ κ).π σ₁.humans
+      ((σ₁.par σ₂ μ κ).playStarts (x₁, x₂, .fresh)) → σ₁.humans = [h] → σ₂.humans = [μ h] →
     OneUnitAt σ₁ x₁ → OneUnitAt σ₂ x₂ → σ₁.t x₁ = σ₂.t x₂ →
     (σ₁.par σ₂ μ κ).IsPlay (x₁, x₂, .fresh) hist →
     (σ₁.par σ₂ μ κ).tpv T (x₁, x₂, .fresh) hist
@@ -610,7 +646,9 @@ def AxiomT8w (T : TPObject K) : Prop :=
 /-- **(L5-w)**: under the conditions of (T8-w), L at the pair of states is the sum -/
 def AxiomL5w (L : LPObject K) : Prop :=
   ∀ (σ₁ σ₂ : TickSit K) (μ : σ₁.S.M → σ₂.S.M) (κ : σ₂.S.M → σ₁.S.M) (h : σ₁.S.M) (x₁ : σ₁.X)
-    (x₂ : σ₂.X), σ₁.Adm → σ₂.Adm → (σ₁.par σ₂ μ κ).Adm → σ₁.humans = [h] →
+    (x₂ : σ₂.X), σ₁.Adm → σ₂.Adm → σ₁.ParAdm σ₂ μ κ →
+    WeakCoverage (σ₁.par σ₂ μ κ).W (σ₁.par σ₂ μ κ).H (σ₁.par σ₂ μ κ).π σ₁.humans
+      ((σ₁.par σ₂ μ κ).playStarts (x₁, x₂, .fresh)) → σ₁.humans = [h] →
     σ₂.humans = [μ h] → OneUnitAt σ₁ x₁ → OneUnitAt σ₂ x₂ → σ₁.t x₁ = σ₂.t x₂ →
     (σ₁.par σ₂ μ κ).lpv L (x₁, x₂, .fresh) = σ₁.lpv L x₁ + σ₂.lpv L x₂
 

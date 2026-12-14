@@ -639,7 +639,7 @@ def HumanModel.addGoal (H : HumanModel S (GoalSet Γ A X K) A X K) (h : S.M) (m 
   weight := H.weight
 
 /-- the laws of the record are kept, if the new joint policy is a policy on the believed players -/
-theorem HumanModel.addGoal_wf [Semiring K] [PartialOrder K] {G : EventGameForm S X K}
+theorem HumanModel.addGoal_wf {D : Type} [Semiring K] [PartialOrder K] {G : EventGameForm S X K D}
     {H : HumanModel S (GoalSet Γ A X K) A X K} (hH : H.WF G GoalSet.toGoalFamily) (h : S.M)
     (m : Meaning X) (v : K) {σ : InfoPolicy S K} (hσ : σ.IsPolicyOn G H.believed) :
     (H.addGoal h m v σ).WF G GoalSet.toGoalFamily where

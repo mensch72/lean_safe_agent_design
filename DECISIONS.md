@@ -2128,6 +2128,15 @@ member of the Round domain.
 This corrects the parenthesis of ruling 83 (b) ("the first inclusion is ruling 62, to be proved in
 general under ruling 81").
 
+Applied (14 December 2026; `notes/semi-markov-domain.md`, Section 11): (a) `IsRound.toSemiMarkov`,
+`isRound_iff_semiMarkov`; (b) `IsRound.toTick'` (a time function in place of `HasHorizon`); (c)
+`Trial/Power/RoundCopy.lean`: `IsRound.roundCopy_isTick` (time = round count), invariance of the
+linear values, GAC, sequence capabilities, capabilities and the path law at every count, and of the
+concrete readings of P, T (both readings) and L under `CopyOK` (the rank law and aim policies on
+the menus, a hypothesis); for the abstract objects the candidate axiom `AxiomRoundCopy`, under
+which `RoundCopy.reaches` carries every statement on the Tick domain to the Round domain. No
+`sorry` in these (checked: their axioms are `propext`, `Classical.choice`, `Quot.sound`).
+
 ### Ruling 85. The SemiMarkov domain: laws of any type in the record, positive weights, both readings of T
 
 Ruled on 14 December 2026, at Checkpoint 2 (questions 2 to 4 of `notes/semi-markov-domain.md`).
@@ -2146,6 +2155,13 @@ counts for its duration; equal to the paper's (4) on the Round domain; changed b
 wait) and the instant reading (power integrated at every instant, ruling 62; unchanged by
 splitting; on the Round domain not (4) up to a constant) are both candidate metrics, and every
 axiom says for which reading it is stated (ruling 46).
+
+Applied (14 December 2026): (a) `WorldModel S X K D` and the functions of `HumanModel` generic in
+`D` (default `WaitLaw K`); (b) `IsSemiMarkov` asks positive weights, the unweighted readings take
+unit weights as a hypothesis; (c) the readings of T and L with the suffixes `Ev` and `Inst`.
+`Trial/Power/SemiMarkov{Domain,Model,Readings,Examples}.lean`, `Trial/Parallel/SemiMarkovProduct.lean`;
+16 new `sorry` (139 in all), statements of phase 2 not yet proved. The weak coverage of `TickSit.par`
+corrected (`TickSit.ParAdm`; scope of `AxiomI7Z`, `AxiomP8Z`, `AxiomT8w`, `AxiomL5w` changed).
 
 ### Ruling 86. Assistance games: discounts on laws, both beliefs as candidates, the test bars
 

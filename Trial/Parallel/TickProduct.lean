@@ -47,7 +47,9 @@ the first component's clock.
   start state of the product: a start state with a pending draw holds a draw of a component, at
   which weak coverage of the component is not asked (`TickExample.PendingExample`); and the start
   states of the product include pairs at which a component is not at a start state.  The
-  statement is therefore made at `parFreshStart`.
+  statement is therefore made at `parFreshStart`.  *14 December 2026*: the readings of products
+  on the Tick domain now ask weak coverage there (`TickSit.ParAdm` in
+  `Trial/Power/TickReadings.lean`, whose header names the axioms whose scope changed).
 * `syncProd_isTick` needs no hypothesis on the horizons: the first component's clock gives the
   clauses at every pair.  Equal horizons are what makes the product keep the second component's
   time.

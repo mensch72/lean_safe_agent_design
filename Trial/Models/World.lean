@@ -44,15 +44,22 @@ theorem MergedAlong.mass_filter [Semiring K] {p : X → Y} {Ψ : FinDist K X} {�
 The abstract objects and the domains take the world model; the laws of a record (Section 6.2),
 the closed policies and the capability are stated for a form and used at the form inside the world
 model (`W.toEventGameForm`).  The world model's own datum, Ψ, is read by the trajectory goal set
-and by `HumanModel.TrajectoryGoals` only. -/
+and by `HumanModel.TrajectoryGoals` only.
 
-/-- a world model: an event game form with the importance measure Ψ on its states -/
-structure WorldModel (S : GameSig) (X K : Type) extends EventGameForm S X K where
+*14 December 2026, ruling 85 (a)*: the record is generic in the type `D` of the laws of waiting
+times, by default the finite family `WaitLaw K`; at the default every statement means what it
+meant.  The mean duration of a move reads `WaitLaw.mean` and stays at the default. -/
+
+/-- a world model: an event game form with the importance measure Ψ on its states.  It is generic
+in the type `D` of the laws of waiting times, with the core's default, the finite family
+(ruling 85 (a)). -/
+structure WorldModel (S : GameSig) (X K : Type) (D : Type := WaitLaw K) extends
+    EventGameForm S X K D where
   importance : FinDist K X
 
 /-- the laws of a world model: those of the form, and weights that are not negative -/
-structure WorldModel.WF {S : GameSig} {X K : Type} [Semiring K] [PartialOrder K]
-    (W : WorldModel S X K) : Prop where
+structure WorldModel.WF {S : GameSig} {X K D : Type} [Semiring K] [PartialOrder K] [WaitWF D]
+    (W : WorldModel S X K D) : Prop where
   form : W.toEventGameForm.WF
   importance_nonneg : W.importance.NonNeg
 

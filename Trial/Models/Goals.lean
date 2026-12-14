@@ -30,7 +30,7 @@ integral over a goal family; the merge of two goal sets; capability at most volu
 
 namespace SafeAgents
 
-variable {S : GameSig} {X Y K Γ Γ' A C F M V : Type}
+variable {S : GameSig} {X Y K D Γ Γ' A C F M V : Type}
 
 /-! ## Section 5.1: goal families of every kind
 
@@ -74,7 +74,7 @@ def GoalSet.Unweighted [One K] (𝒢 : GoalSet Γ A X K) : Prop :=
   ∀ g, 𝒢.carrier g → 𝒢.volume g = 1
 
 /-- the trajectory goal set of a world model: sequences of cells; the aims are the cells -/
-def GoalSet.trajectory [DivisionRing K] [LT K] (W : WorldModel S X K) (cell : C → X → Bool)
+def GoalSet.trajectory [DivisionRing K] [LT K] (W : WorldModel S X K D) (cell : C → X → Bool)
     (p₀ : K) : GoalSet (List C) C X K where
   carrier := fun l => ∀ c ∈ l, 0 < (W.importance.filter (cell c)).mass
   meaning := fun l => Meaning.waypoints (l.map cell)
@@ -82,7 +82,7 @@ def GoalSet.trajectory [DivisionRing K] [LT K] (W : WorldModel S X K) (cell : C 
   volume := fun l => (l.map fun c => (W.importance.filter (cell c)).mass / p₀).prod
 
 theorem GoalSet.trajectory_wf [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (W : WorldModel S X K) (cell : C → X → Bool) {p₀ : K} (hp : 0 < p₀) :
+    (W : WorldModel S X K D) (cell : C → X → Bool) {p₀ : K} (hp : 0 < p₀) :
     (GoalSet.trajectory W cell p₀).WF := by
   refine ⟨fun l hl => ?_, fun l t _ h => ?_, fun l cells _ h => ?_⟩
   · show 0 < (l.map fun c => (W.importance.filter (cell c)).mass / p₀).prod
@@ -101,14 +101,14 @@ It has the volume 1 (by definition) and the capability 1 (`EventGameForm.seqCap_
 core). -/
 
 /-- the empty sequence has the volume 1 -/
-example [Field K] [LinearOrder K] (W : WorldModel S X K) (cell : C → X → Bool) (p₀ : K) :
+example [Field K] [LinearOrder K] (W : WorldModel S X K D) (cell : C → X → Bool) (p₀ : K) :
     (GoalSet.trajectory W cell p₀).volume [] = 1 := by
   simp [GoalSet.trajectory]
 
 /-! ### Section 4.1: only the pair (Ψ, p₀) up to a common positive factor matters -/
 
 /-- the same importance measure with every weight multiplied by `c` -/
-def WorldModel.scale [Mul K] (W : WorldModel S X K) (c : K) : WorldModel S X K :=
+def WorldModel.scale [Mul K] (W : WorldModel S X K D) (c : K) : WorldModel S X K D :=
   { W with importance := W.importance.reweight fun _ => c }
 
 theorem mass_filter_scale [Semiring K] (d : FinDist K X) (B : X → Bool) (c : K) :
@@ -126,7 +126,7 @@ theorem mass_filter_scale [Semiring K] (d : FinDist K X) (B : X → Bool) (c : K
 
 /-- only the pair (Ψ, p₀) up to a common positive factor matters -/
 theorem GoalSet.trajectory_scale [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (W : WorldModel S X K) (cell : C → X → Bool) (p₀ : K) {c : K} (hc : 0 < c) :
+    (W : WorldModel S X K D) (cell : C → X → Bool) (p₀ : K) {c : K} (hc : 0 < c) :
     GoalSet.trajectory (W.scale c) cell (p₀ * c) = GoalSet.trajectory W cell p₀ := by
   have hm : ∀ a, ((W.scale c).importance.filter (cell a)).mass
       = (W.importance.filter (cell a)).mass * c := fun a => mass_filter_scale _ _ _
@@ -190,7 +190,7 @@ structure GoalSet.IsMerge [AddCommMonoid K] (m : Γ → Γ') (𝒢 : GoalSet Γ 
 /-- item 2 of Section 5.5, the volumes: if `Ψ'` is merged from `Ψ` along `p`, the trajectory goal
 set of the single coarse states and that of their preimages have the same volumes -/
 theorem GoalSet.trajectory_volume_of_mergedAlong [Field K] [LinearOrder K] [DecidableEq Y]
-    (W : WorldModel S X K) (W' : WorldModel S Y K) (p : X → Y)
+    (W : WorldModel S X K D) (W' : WorldModel S Y K D) (p : X → Y)
     (h : MergedAlong p W.importance W'.importance) (p₀ : K) (l : List Y) :
     (GoalSet.trajectory W' (fun s y => decide (y = s)) p₀).volume l
       = (GoalSet.trajectory W (fun y x => decide (p x = y)) p₀).volume l := by
@@ -203,7 +203,7 @@ theorem GoalSet.trajectory_volume_of_mergedAlong [Field K] [LinearOrder K] [Deci
 
 /-- item 2 of Section 5.5, the carriers -/
 theorem GoalSet.trajectory_carrier_of_mergedAlong [Field K] [LinearOrder K] [DecidableEq Y]
-    (W : WorldModel S X K) (W' : WorldModel S Y K) (p : X → Y)
+    (W : WorldModel S X K D) (W' : WorldModel S Y K D) (p : X → Y)
     (h : MergedAlong p W.importance W'.importance) (p₀ : K) (l : List Y) :
     (GoalSet.trajectory W' (fun s y => decide (y = s)) p₀).carrier l
       ↔ (GoalSet.trajectory W (fun y x => decide (p x = y)) p₀).carrier l := by

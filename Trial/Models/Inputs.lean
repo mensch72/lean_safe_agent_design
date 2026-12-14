@@ -27,11 +27,13 @@ and the named property `WithinInfo` (Section 7.3).  Sections 7.1, 7.4 and 7.5 ha
 * Not printed in the specification and needed to compile: `replConst_none`, `replKernel_none`
   and `replKernel_rankDecreasing` (steps of the proofs of `linValueRepl_none` and
   `linValueRepl_eq`); `seqCapRepl_none` is named by the specification.
+* *14 December 2026, ruling 85 (a)*: the forms here are of every type `D` of laws of waiting
+  times, as those of the record (`Trial/Models/Humans.lean`); at the default nothing changes.
 -/
 
 namespace SafeAgents
 
-variable {S : GameSig} {X K V F A : Type}
+variable {S : GameSig} {X K D V F A : Type}
 
 /-! ## Section 7.2: the replacement candidate
 
@@ -48,7 +50,7 @@ structure StepInput (X K V : Type) where
 
 /-- the step that the model itself gives: nothing is collected inside, and the landing law is
 weighted move by move -/
-def EventGameForm.ownStep [Semiring K] [Zero V] (G : EventGameForm S X K) (w : Move S X → K)
+def EventGameForm.ownStep [Semiring K] [Zero V] (G : EventGameForm S X K D) (w : Move S X → K)
     (x : X) (e : S.E) (y : X) (a : S.A) : StepInput X K V :=
   ⟨0, (G.land e y a).reweight fun x' => w ⟨x, e, y, a, x'⟩⟩
 
@@ -64,7 +66,7 @@ def StepInputs.none [Zero V] : StepInputs S X K V where
   boundary := fun _ _ => 0
 
 /-- the step that an evaluation uses: the input where there is one, else the model's own -/
-def EventGameForm.stepWith [Semiring K] [Zero V] (G : EventGameForm S X K) (w : Move S X → K)
+def EventGameForm.stepWith [Semiring K] [Zero V] (G : EventGameForm S X K D) (w : Move S X → K)
     (I : StepInputs S X K V) (x : X) (e : S.E) (y : X) (a : S.A) : StepInput X K V :=
   (I.step x e y a).getD (G.ownStep w x e y a)
 
@@ -77,14 +79,14 @@ with the arrival terms `cm = hit`, `κ = 1 − hit` is `B`.  The number handed a
 equation (1) is `B`. -/
 
 /-- the kernel of the linear system with inputs: the factor `κ` is read at the landing -/
-def EventGameForm.replKernel [Semiring K] [Zero V] (G : EventGameForm S X K) (w : Move S X → K)
+def EventGameForm.replKernel [Semiring K] [Zero V] (G : EventGameForm S X K D) (w : Move S X → K)
     (I : StepInputs S X K V) (σ : StatePolicy S X K) (κ : Move S X → K) : FinKernel K X X :=
   fun x => (G.pre x).bind fun p => (σ p.1 p.2).bind fun a =>
     (G.stepWith w I x p.1 p.2 a).kern.reweight fun x' => κ ⟨x, p.1, p.2, a, x'⟩
 
 /-- the constant of the linear system with inputs -/
 def EventGameForm.replConst [Semiring K] [AddCommMonoid V] [Module K V]
-    (G : EventGameForm S X K) (w : Move S X → K) (I : StepInputs S X K V)
+    (G : EventGameForm S X K D) (w : Move S X → K) (I : StepInputs S X K V)
     (σ : StatePolicy S X K) (cm : Move S X → V) (x : X) : V :=
   (if G.isTerminal x then I.boundary x 0 else 0)
     + (G.pre x).expect fun p => (σ p.1 p.2).expect fun a =>
@@ -93,12 +95,12 @@ def EventGameForm.replConst [Semiring K] [AddCommMonoid V] [Module K V]
 
 /-- a linear value with inputs at skipped steps and at exits -/
 noncomputable def EventGameForm.linValueRepl [Semiring K] [AddCommMonoid V] [Module K V]
-    (G : EventGameForm S X K) (w : Move S X → K) (I : StepInputs S X K V)
+    (G : EventGameForm S X K D) (w : Move S X → K) (I : StepInputs S X K V)
     (σ : StatePolicy S X K) (cm : Move S X → V) (κ : Move S X → K) : X → V :=
   linSolve G.rank (G.replConst w I σ cm) (G.replKernel w I σ κ).toKern
 
 /-- the capability of a state-set goal with inputs: the general form of equation (1) -/
-noncomputable def EventGameForm.gacRepl [Semiring K] (G : EventGameForm S X K)
+noncomputable def EventGameForm.gacRepl [Semiring K] (G : EventGameForm S X K D)
     (w : Move S X → K) (I : StepInputs S X K K) (σ : StatePolicy S X K) (g : X → Bool) (x : X) :
     K :=
   if g x then 1
@@ -113,14 +115,14 @@ value of Section 2.6 with the boundary values 0. -/
 
 /-- named hypothesis on the inputs: the kernel of every input charges only states of lower
 rank -/
-def EventGameForm.InputsLower [Semiring K] (G : EventGameForm S X K)
+def EventGameForm.InputsLower [Semiring K] (G : EventGameForm S X K D)
     (I : StepInputs S X K V) : Prop :=
   ∀ x e y a s, I.step x e y a = some s → ∀ x', s.kern.Charges x' → G.rank x' < G.rank x
 
 /-- needed to compile (a step of the proof of `linValueRepl_eq`): under `InputsLower` the kernel
 with inputs charges only states of lower rank -/
 theorem EventGameForm.replKernel_rankDecreasing [Semiring K] [Zero V]
-    (G : EventGameForm S X K) (hG : G.RankLaw) {σ : StatePolicy S X K} (hσ : σ.OnMenu G)
+    (G : EventGameForm S X K D) (hG : G.RankLaw) {σ : StatePolicy S X K} (hσ : σ.OnMenu G)
     (w : Move S X → K) {I : StepInputs S X K V} (hI : G.InputsLower I) (κ : Move S X → K) :
     RankDecreasingL G.rank (G.replKernel w I σ κ) := by
   have key : ∀ x, ∀ p ∈ (G.replKernel w I σ κ x).entries, p.2 ≠ 0 →
@@ -147,7 +149,7 @@ theorem EventGameForm.replKernel_rankDecreasing [Semiring K] [Zero V]
 /-- **the defining equation** of the linear value with replaced steps: at a step, what the
 input collects, plus the kernel of the input applied to the arrival terms of the move -/
 theorem EventGameForm.linValueRepl_eq [Semiring K] [AddCommMonoid V] [Module K V]
-    (G : EventGameForm S X K) (hG : G.RankLaw) {σ : StatePolicy S X K} (hσ : σ.OnMenu G)
+    (G : EventGameForm S X K D) (hG : G.RankLaw) {σ : StatePolicy S X K} (hσ : σ.OnMenu G)
     (w : Move S X → K) {I : StepInputs S X K V} (hI : G.InputsLower I) (cm : Move S X → V)
     (κ : Move S X → K) (x : X) :
     G.linValueRepl w I σ cm κ x
@@ -165,7 +167,7 @@ theorem EventGameForm.linValueRepl_eq [Semiring K] [AddCommMonoid V] [Module K V
 /-- needed to compile (a step of the proof of `linValueRepl_none`): with no inputs the constant
 is the one of Section 2.6 -/
 theorem EventGameForm.replConst_none [Semiring K] [AddCommMonoid V] [Module K V]
-    (G : EventGameForm S X K) (w : Move S X → K) (σ : StatePolicy S X K) (cm : Move S X → V) :
+    (G : EventGameForm S X K D) (w : Move S X → K) (σ : StatePolicy S X K) (cm : Move S X → V) :
     G.replConst w (StepInputs.none : StepInputs S X K V) σ cm
       = G.linConst σ (fun m => w m • cm m) fun _ => 0 := by
   funext x
@@ -174,7 +176,7 @@ theorem EventGameForm.replConst_none [Semiring K] [AddCommMonoid V] [Module K V]
 
 /-- needed to compile (a step of the proof of `linValueRepl_none`): with no inputs the kernel is
 the one of Section 2.6 -/
-theorem EventGameForm.replKernel_none [Semiring K] [Zero V] (G : EventGameForm S X K)
+theorem EventGameForm.replKernel_none [Semiring K] [Zero V] (G : EventGameForm S X K D)
     (w : Move S X → K) (σ : StatePolicy S X K) (κ : Move S X → K) :
     (G.replKernel w (StepInputs.none : StepInputs S X K V) σ κ).toKern
       = (G.linKernel σ fun m => w m * κ m).toKern := by
@@ -185,7 +187,7 @@ theorem EventGameForm.replKernel_none [Semiring K] [Zero V] (G : EventGameForm S
 
 /-- with no inputs the linear value with replaced steps is the linear value of Section 2.6 -/
 theorem EventGameForm.linValueRepl_none [Semiring K] [AddCommMonoid V] [Module K V]
-    (G : EventGameForm S X K) (w : Move S X → K) (σ : StatePolicy S X K) (cm : Move S X → V)
+    (G : EventGameForm S X K D) (w : Move S X → K) (σ : StatePolicy S X K) (cm : Move S X → V)
     (κ : Move S X → K) :
     G.linValueRepl w (StepInputs.none : StepInputs S X K V) σ cm κ
       = G.linValue w σ cm κ fun _ => 0 := by
@@ -193,7 +195,7 @@ theorem EventGameForm.linValueRepl_none [Semiring K] [AddCommMonoid V] [Module K
   rw [replConst_none, replKernel_none]
 
 /-- with no inputs the capability of a state-set goal is `gac` with the boundary values 0 -/
-theorem EventGameForm.gacRepl_none [Semiring K] (G : EventGameForm S X K) (w : Move S X → K)
+theorem EventGameForm.gacRepl_none [Semiring K] (G : EventGameForm S X K D) (w : Move S X → K)
     (σ : StatePolicy S X K) (g : X → Bool) :
     G.gacRepl w StepInputs.none σ g = G.gac w σ g fun _ => 0 := by
   funext x
@@ -207,12 +209,12 @@ A weight `wt` on the model's own landing law `P` and a contribution `c` beside i
 that `P` charges; the contribution is not scaled by the weight. -/
 
 /-- the factor form: a weight on the model's own landing law, and a contribution -/
-def EventGameForm.factorStep [Semiring K] (G : EventGameForm S X K) (c : V) (wt : X → K)
+def EventGameForm.factorStep [Semiring K] (G : EventGameForm S X K D) (c : V) (wt : X → K)
     (e : S.E) (y : X) (a : S.A) : StepInput X K V :=
   ⟨c, (G.land e y a).reweight wt⟩
 
 /-- the model's own step is the factor form with the model's own weight and no contribution -/
-theorem EventGameForm.factorStep_own [Semiring K] [Zero V] (G : EventGameForm S X K)
+theorem EventGameForm.factorStep_own [Semiring K] [Zero V] (G : EventGameForm S X K D)
     (w : Move S X → K) (x : X) (e : S.E) (y : X) (a : S.A) :
     G.factorStep (0 : V) (fun x' => w ⟨x, e, y, a, x'⟩) e y a = G.ownStep w x e y a := rfl
 
@@ -224,18 +226,18 @@ sub-probability (`UnitWeight` is sufficient for the model's own steps, not neces
 of mass at most 1; the bound of Section 5.6 is `Ψ({x′})/p₀`. -/
 
 /-- the one-step kernel of a model with inputs -/
-def EventGameForm.replStep [Semiring K] [Zero V] (G : EventGameForm S X K) (w : Move S X → K)
+def EventGameForm.replStep [Semiring K] [Zero V] (G : EventGameForm S X K D) (w : Move S X → K)
     (I : StepInputs S X K V) (σ : StatePolicy S X K) : FinKernel K X X := fun x =>
   (G.pre x).bind fun p => (σ p.1 p.2).bind fun a => (G.stepWith w I x p.1 p.2 a).kern
 
 /-- named hypothesis: every step that an evaluation uses has a kernel of mass at most 1 -/
-def EventGameForm.StepsSubProb [Semiring K] [PartialOrder K] [Zero V] (G : EventGameForm S X K)
+def EventGameForm.StepsSubProb [Semiring K] [PartialOrder K] [Zero V] (G : EventGameForm S X K D)
     (w : Move S X → K) (I : StepInputs S X K V) : Prop :=
   ∀ x e y a, (G.stepWith w I x e y a).kern.IsSubProb
 
 /-- with it, one step of the model with inputs is a sub-probability -/
 theorem EventGameForm.replStep_isSubProb [Semiring K] [PartialOrder K] [IsOrderedRing K]
-    [Zero V] (G : EventGameForm S X K) (hG : G.WF) {σ : StatePolicy S X K}
+    [Zero V] [WaitWF D] (G : EventGameForm S X K D) (hG : G.WF) {σ : StatePolicy S X K}
     (hσ : σ.IsPolicyAtDraws G) {w : Move S X → K} {I : StepInputs S X K V}
     (hI : G.StepsSubProb w I) (x : X) : (G.replStep w I σ x).IsSubProb :=
   FinDist.IsSubProb.bind (G.pre_isSubProb hG x) fun p hp hw =>
@@ -247,7 +249,7 @@ theorem EventGameForm.replStep_isSubProb [Semiring K] [PartialOrder K] [IsOrdere
 step that ends an event has a kernel below the bound, and a step that does not end one has a
 kernel of mass at most 1 -/
 structure EventGameForm.LandsBelow [Semiring K] [PartialOrder K] [Zero V]
-    (G : EventGameForm S X K) (w : Move S X → K) (I : StepInputs S X K V) (bound : X → K) :
+    (G : EventGameForm S X K D) (w : Move S X → K) (I : StepInputs S X K V) (bound : X → K) :
     Prop where
   ending : ∀ x e y a, G.wp e y = true →
     ∀ x', (G.stepWith w I x e y a).kern.toFinsupp x' ≤ bound x'
@@ -262,7 +264,7 @@ candidate. -/
 
 /-- the kernel of a sequence goal with inputs: a replaced step keeps the waypoint flag of its
 draw, and what an input collects inside the step is not read -/
-def EventGameForm.seqKernelRepl [Semiring K] (G : EventGameForm S X K) (w : Move S X → K)
+def EventGameForm.seqKernelRepl [Semiring K] (G : EventGameForm S X K D) (w : Move S X → K)
     (I : StepInputs S X K K) (legs : List (EventGameForm.Leg S X K)) :
     FinKernel K (X × ℕ) (X × ℕ) := fun s =>
   match legs[s.2]? with
@@ -273,7 +275,7 @@ def EventGameForm.seqKernelRepl [Semiring K] (G : EventGameForm S X K) (w : Move
           (x', if G.wp p.1 p.2 then s.2 + 1 else s.2)
 
 /-- the capability of a sequence goal with inputs -/
-noncomputable def EventGameForm.seqCapRepl [Semiring K] (G : EventGameForm S X K)
+noncomputable def EventGameForm.seqCapRepl [Semiring K] (G : EventGameForm S X K D)
     (w : Move S X → K) (I : StepInputs S X K K) (legs : List (EventGameForm.Leg S X K))
     (x : X) : K :=
   linSolve (fun s : X × ℕ => G.rank s.1) (G.seqConst legs.length I.boundary)
@@ -281,7 +283,7 @@ noncomputable def EventGameForm.seqCapRepl [Semiring K] (G : EventGameForm S X K
 
 /-- with no inputs it is `seqCap` (Section 5.3) with the boundary values 0 (named in Section 7.2;
 needed for `capabilityRepl_none`) -/
-theorem EventGameForm.seqCapRepl_none [Semiring K] (G : EventGameForm S X K)
+theorem EventGameForm.seqCapRepl_none [Semiring K] (G : EventGameForm S X K D)
     (w : Move S X → K) (legs : List (EventGameForm.Leg S X K)) :
     G.seqCapRepl w StepInputs.none legs = G.seqCap w legs fun _ _ => 0 := by
   funext x
@@ -301,7 +303,7 @@ theorem EventGameForm.seqCapRepl_none [Semiring K] (G : EventGameForm S X K)
 equation (1).  A state-set goal reads the replaced steps and the boundary values; a sequence
 goal reads the kernels of the replaced steps and the boundary values -/
 noncomputable def HumanModel.capabilityRepl [Semiring K] (H : HumanModel S F A X K)
-    (G : EventGameForm S X K) (w : Move S X → K) (I : StepInputs S X K K) (π : Profile S K)
+    (G : EventGameForm S X K D) (w : Move S X → K) (I : StepInputs S X K K) (π : Profile S K)
     (h : S.M) : Meaning X → List A → X → K
   | .reach t, [a] => G.gacRepl w I (H.aimed G π h a) t
   | .waypoints cells, as => G.seqCapRepl w I ((as.map (H.aimed G π h)).zip cells)
@@ -309,7 +311,7 @@ noncomputable def HumanModel.capabilityRepl [Semiring K] (H : HumanModel S F A X
 
 /-- with no inputs it is the capability of Section 6.4 with the boundary values 0 -/
 theorem HumanModel.capabilityRepl_none [Semiring K] (H : HumanModel S F A X K)
-    (G : EventGameForm S X K) (w : Move S X → K) (π : Profile S K) (h : S.M) (μ : Meaning X)
+    (G : EventGameForm S X K D) (w : Move S X → K) (π : Profile S K) (h : S.M) (μ : Meaning X)
     (as : List A) :
     H.capabilityRepl G w StepInputs.none π h μ as
       = H.capability G w π h (fun _ _ => 0) μ as := by
@@ -348,7 +350,7 @@ def atBelief [Semiring K] [AddCommMonoid V] [Module K V] (b : FinDist K X) (v : 
 
 /-- named property, reading (Section 7.3, ruling 23): the belief lies within one information
 state of the mover `i` -/
-def EventGameForm.WithinInfo [Zero K] (G : EventGameForm S X K) (i : S.M) (b : FinDist K X) :
+def EventGameForm.WithinInfo [Zero K] (G : EventGameForm S X K D) (i : S.M) (b : FinDist K X) :
     Prop :=
   ∀ x x', b.Charges x → b.Charges x' → G.info i x = G.info i x'
 

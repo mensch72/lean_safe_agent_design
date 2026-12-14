@@ -36,6 +36,12 @@ policy (`TickAdm`).  Goal persistence is a named predicate on models, not a clau
   paper's sum of powers of capabilities is positive at every start state, so its logarithm is
   finite).
 
+*14 December 2026, ruling 85 (a)*: the predicates here that read no law of waiting times
+(`WeakCoverage`, `GoalsPersistent`, `Coverage.weak`, `HumanModel.cap_addGoal_some`,
+`HumanModel.cap_listed`, `WeakCoverage.addGoal`, `GoalsPersistent.addGoal`) take world models of
+every type `D` of laws, for the SemiMarkov domain (`Trial/Power/SemiMarkovDomain.lean`); at the
+default they mean what they meant.  `IsTick` stays at the finite family.
+
 *14 December 2026, ruling 58* (`notes/model-design.md`, Sections 6.8 and 8.1a): the record has a
 weight for each counted player.  `IsRound` asks unit weights (the Round domain stays unweighted),
 and `IsTick`, which repeats the record clauses of `IsRound`, asks them too (`unitWeights`); a
@@ -144,7 +150,7 @@ def Coverage (H : HumanModel S (GoalSet Γ Γ X K) Γ X K) (humans : List S.M)
 /-- **weak coverage** (ruling 59 (a)): at every start state every counted human has a goal that
 is reached with positive probability under the robot's policy `π` and the believed behaviour for
 that goal (the capability with the weight 1 and the continuation 0) -/
-def WeakCoverage [Semiring K] [PartialOrder K] (W : WorldModel S X K)
+def WeakCoverage [Semiring K] [PartialOrder K] (W : WorldModel S X K D)
     (H : HumanModel S (GoalSet Γ Γ X K) Γ X K) (π : Profile S K) (humans : List S.M)
     (start : X → Bool) : Prop :=
   ∀ h ∈ humans, ∀ x, start x = true → ∃ g, (H.goals h).carrier g ∧
@@ -163,7 +169,7 @@ def InTickDomain [Ring K] [PartialOrder K] (W : WorldModel S X K)
 
 /-- **goal persistence** (GP, ruling 59 (b)), a predicate on models: the target of every goal of
 every counted human is persistent (every move from a state in it lands in it) -/
-def GoalsPersistent [Zero K] (W : WorldModel S X K)
+def GoalsPersistent [Zero K] (W : WorldModel S X K D)
     (H : HumanModel S (GoalSet Γ Γ X K) Γ X K) (humans : List S.M) : Prop :=
   ∀ h ∈ humans, ∀ g, (H.goals h).carrier g → ∀ t, (H.goals h).meaning g = Meaning.reach t →
     W.toEventGameForm.Persistent t
@@ -293,7 +299,7 @@ end Inclusion
 /-- **coverage gives weak coverage**, for every robot policy: a goal that contains the state has
 the capability 1 under every weight (its reach goal has one aim, by the laws of the goal set) -/
 theorem Coverage.weak [Semiring K] [PartialOrder K] [ZeroLEOneClass K] [NeZero (1 : K)]
-    {W : WorldModel S X K} {H : HumanModel S (GoalSet Γ Γ X K) Γ X K} {humans : List S.M}
+    {W : WorldModel S X K D} {H : HumanModel S (GoalSet Γ Γ X K) Γ X K} {humans : List S.M}
     {start : X → Bool} (hc : Coverage H humans start) (hg : ∀ h ∈ humans, (H.goals h).WF)
     (π : Profile S K) : WeakCoverage W H π humans start := by
   intro h hh x hx
@@ -377,7 +383,7 @@ section AddGoal
 /-- **the capability of an old goal is unchanged by adding a goal** -/
 theorem HumanModel.cap_addGoal_some [Semiring K] {A : Type}
     (H : HumanModel S (GoalSet Γ A X K) A X K) (i : S.M) (m : Meaning X) (v : K)
-    (σ : InfoPolicy S K) (G : EventGameForm S X K) (w : Move S X → K) (π : Profile S K)
+    (σ : InfoPolicy S K) (G : EventGameForm S X K D) (w : Move S X → K) (π : Profile S K)
     (h : S.M) (cont : X → ℕ → K) (g : Γ) :
     (H.addGoal i m v σ).cap G w π h cont (some g) = H.cap G w π h cont g := by
   have ha : ∀ a, (H.addGoal i m v σ).aimed G π h (some a) = H.aimed G π h a := fun _ => rfl
@@ -437,9 +443,9 @@ theorem IsTick.addGoal (hM : IsTick W H r humans start t τ) (h : S.M) (tg : X �
 
 omit [IsStrictOrderedRing K] in
 /-- **adding a goal keeps weak coverage**: the old goals keep their capabilities -/
-theorem WeakCoverage.addGoal {π : Profile S K} (hw : WeakCoverage W H π humans start) (h : S.M)
-    (m : Meaning X) (v : K) (σ : InfoPolicy S K) :
-    WeakCoverage W (H.addGoal h m v σ) π humans start := by
+theorem WeakCoverage.addGoal {W : WorldModel S X K D} {π : Profile S K}
+    (hw : WeakCoverage W H π humans start) (h : S.M) (m : Meaning X) (v : K)
+    (σ : InfoPolicy S K) : WeakCoverage W (H.addGoal h m v σ) π humans start := by
   intro i hi x hx
   obtain ⟨g, hg, hpos⟩ := hw i hi x hx
   refine ⟨some g, hg, ?_⟩
@@ -448,8 +454,9 @@ theorem WeakCoverage.addGoal {π : Profile S K} (hw : WeakCoverage W H π humans
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- **adding a persistent goal keeps goal persistence** -/
-theorem GoalsPersistent.addGoal (hp : GoalsPersistent W H humans) (h : S.M) {tg : X → Bool}
-    (htg : W.toEventGameForm.Persistent tg) (v : K) (σ : InfoPolicy S K) :
+theorem GoalsPersistent.addGoal {W : WorldModel S X K D} (hp : GoalsPersistent W H humans)
+    (h : S.M) {tg : X → Bool} (htg : W.toEventGameForm.Persistent tg) (v : K)
+    (σ : InfoPolicy S K) :
     GoalsPersistent W (H.addGoal h (Meaning.reach tg) v σ) humans := by
   intro i hi g hg t' hm
   cases g with
@@ -573,7 +580,7 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K] {W : WorldModel S X K
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- the capability of a listed goal is the capability of its reach goal under the policy of its
 one aim -/
-theorem HumanModel.cap_listed {G : EventGameForm S X K} {w : Move S X → K} {π : Profile S K}
+theorem HumanModel.cap_listed {G : EventGameForm S X K D} {w : Move S X → K} {π : Profile S K}
     {h : S.M} {goals : List Γ} {target : Γ → X → Bool} {volume : Γ → K}
     (hl : H.goals h = GoalSet.listed goals target volume) (g : Γ) :
     H.cap G w π h (fun _ _ => 0) g = G.gac w (H.aimed G π h g) (target g) fun _ => 0 := by
