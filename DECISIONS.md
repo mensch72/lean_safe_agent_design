@@ -2204,6 +2204,40 @@ statements, never as the rule of a robot. A combined rule's statements that use 
 side's and the assistance side's model of the principal (who is also counted in L) assume that the
 two come from one behaviour model.
 
+### Ruling 89. The unconditioned joint policy follows the robot's belief about the principal
+
+Ruled on 14 December 2026, in the discussion of ruling 88. The user: "we could solve the
+compatibility thing by requiring that the unconditioned pi_H is always updated so that its marginal
+on the principal coincides with the robot's current beliefs about the principal's utility function
+and resulting behavior"; asked to record it with the precisions below: "yes, record both".
+
+(a) *The requirement.* In a decision rule that combines the power metrics with an assistance game,
+the modeller's unconditioned joint policy π⁰_H (ruling 22) is updated with the robot's belief: its
+marginal on the principal is the predictive behaviour π⁰_principal(a | s) = Σ_θ b(θ) P(a | θ, s).
+The conditioned policies π_H(g) of the principal's own goals are not touched: a capability is a
+counterfactual ("if they aimed at g"), not a prediction. This replaces the hypothesis "one
+behaviour model" of ruling 88 for the principal's behaviour as it enters the others' capabilities.
+
+(b) *Precisions* (by the main session):
+1. *The belief is the posterior*, not the tilted belief of ruling 86 (b): the tilt is a valuation
+   weight, not a probability of θ.
+2. *The belief is in the state*: for π⁰ to follow it along future branches, L is computed on the
+   belief form (`beliefPolicy` of `notes/assistance-games.md`, Section 4.2, is this predictive law),
+   on a larger state space.
+3. *Marginal or joint*: if the others' behaviour also depends on θ, the joint π⁰ is the θ-mixture of
+   the conditioned joint behaviours, not only a joint with the right marginal.
+
+(c) *Open point: the constraint sees learning* (by hand, not checked). With π⁰ following the
+belief, L depends on it. Under exact Bayes updating the predictive policy is equivalent to drawing
+θ first and then playing the conditioned behaviour, so every capability is linear in the belief,
+C(z) = Σ_θ b_z(θ) C_θ(x), and its expectation is not moved by learning alone (the posterior is a
+martingale); but P and L are nonlinear in the capabilities, so news about the principal moves the
+expected L by a term of Jensen's kind. If "no decline in L" must hold at every next state, an
+action that may reveal bad news about the principal can be ruled out because of the news, not of
+its effect on the world: an incentive not to learn. Remedies to study: (i) the constraint in
+expectation over the observation; (ii) the constraint at the belief before the observation; (iii)
+the effect as a candidate axiom on the value of information, beside ruling 67.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
