@@ -19,7 +19,9 @@ Representation choices are working defaults, easy to reverse (Section 7.3).
 (another build was running); the signatures below were written against the declarations as read
 in the files named, and are unchecked. Statements marked *by hand* were derived on paper;
 *expected* means: to be proved in phase 2; *task 5.2* or *task 5.3* means: stays `sorry` in
-`Trial/`. The words of ruling 83 are used: the SemiMarkov, Tick and Round domains.
+`Trial/`. The words of ruling 83 are used: the SemiMarkov, Tick and Round domains. The results of
+phase 2 (14 December 2026) are added at the ends of Sections 4.4, 4.5, 5.3, 6.5 and 9, marked
+*phase 2*; there the claims are compiled or checked by the kernel unless marked otherwise.
 
 Contents: 0. What the step delivers. 1. The utility label, the utility goals and the prior. 2. The
 AI player's belief. 3. The value. 4. The L1 half-test. 5. The L3 half-test. 6. The trial files of
@@ -448,6 +450,53 @@ the menu entries of r on route A; the number of r's labels on route I (`Resp.occ
 values of the two rules of Section 3.3 per carrier; the kernel time. The scaled example
 `Kitchen.many n` (Section 6.4) gives the growth for n = 4 and n = 8.
 
+**Results (phase 2).** The checks for one round are in `Trial/CIRL/Kitchen.lean`. For four and
+eight rounds the values and counts were computed with `#eval`; the kernel checks marked
+"n = 4" were run with `scripts/check.sh` on a separate file, outside the build, for the reasons
+of time and memory given below.
+
+| | C0 (P1) | C1a (P2) | C1b (P2) | C2 |
+|---|---|---|---|---|
+| `IsTilted` | proved | proved (`rfl`) | false: kernel counterexample; holds along the reachable states (kernel, n = 1) | proved |
+| `RespectsMeaning` | from `IsTilted` | from `IsTilted` | false: kernel counterexample | from `IsTilted` |
+| congruence lemmas | `memValue_congr` (39 lines), `beliefValue_congr` (67 lines) apply | apply | do not apply | apply |
+| kernel evaluates the values | n = 1; n = 4 fails (over 12 GB after 39 s) | n = 1, 4; n = 8 fails (killed for memory at 13.5 GB, after about 2 minutes) | n = 1, 4; n = 8 fails (over 12 GB after 62 s) | no (noncomputable) |
+| reachable states, n = 1 / 4 / 8 | 64 / 4096 / – | 48 / 306 / 1252 | 60 / 426 / 1684 | – |
+| distinct (world state, meaning) | 46 / 266 / – | 46 / 266 / 1012 | 46 / 266 / 1012 | – |
+| ordered pairs with one world state and meaning, unequal memories | 36 / 173020 / – | 0 / 0 / 0 | 24 / 600 / 3888 | – |
+
+Both congruence lemmas are for one operation, `linValue`, by induction on the rank; they need
+the rank law, legality, `RespectsMeaning` and `ReadsMeaning`, and no law of the model (no
+non-negativity, no mass). C1b's equal meanings in unequal lists occur only at the fetch and after
+it, once the robot has asked: the revealing hint makes the meaning a point mass, while the joint
+weights of the paths differ. The world has 31 / 88 / 192 reachable states.
+
+The values are equal for C0, C1a, C1b, route A and, for `plainRule`, the closed model without
+memory, wherever they were computed (the value of the game, then the values of tea and coffee):
+
+| n | `tiltRule` | `plainRule` |
+|---|---|---|
+| 1 | 2671/5280 (17/24, 267/880) | 81/160 (45/64, 99/320) |
+| 4 | 6396491/33792000 (15143/49152, 1588113/22528000) | 754029/4096000 (9477/32768, 323433/4096000) |
+| 8 | 9848178665893/184549376000000 (106860133/1073741824, 1329771972411/184549376000000) | 43530544362573/838860800000000 (206021961/2147483648, 6583760209521/838860800000000) |
+
+By the kernel: n = 1 for all carriers, both rules, the label route, route A (through
+`routeA_start`, proved for every n) and the closed model; n = 4 the value of the game under
+`tiltRule` and the value of tea for C1a and C1b, and the value under `plainRule` for C1b. The
+rest by `#eval`.
+
+- **P3 (route A).** `mems` lists 16 / 82 / 254 beliefs; each of the robot's two decisions has
+  2 · |`mems`| menu entries (32 / 164 / 508). The clamp never acts at the states route M reaches
+  (`invM_step`, every n). The kernel evaluates route A's own table for one round in about 23 s a
+  label; the build uses `routeA_start` instead.
+- **P4 (route I, C1a shown to the robot).** The robot's labels (`Resp.occLabels`): 14 / 27 / 65
+  for n = 1 / 2 / 4, against 9 / 13 / 21 on route M (the world only); n = 1 by the kernel. The
+  listing enumerates histories; n = 8 was not run.
+- **Kernel time and memory.** The build of `Kitchen.lean` with all checks for one round takes
+  about 70 s, with a peak of 7.6 GB. For n = 4: C1a 25 s for the value of the game, 13 s for one
+  label; C1b 35 s and 23 s, with a peak of 10.1 GB; the counts of states and pairs 7 s and 13 s,
+  F4's count for C1b 51 s. Time is not the limit; memory is.
+
 ### 4.5 What refutes L1
 
 **Options for reading "needs".** (a) Statements only: a statement cannot be written or proved at
@@ -488,6 +537,26 @@ reinforcement learning game of Hadfield-Menell et al. (2016), where only the hum
 hidden. The belief form of a general partially observed model has joint beliefs as its states,
 whose support moves with the hidden state; it is task 5.3's, and this trial tests it only through
 C1b's joint lists on an observed world. The note of Checkpoint 2 should say so.
+
+**Verdict (phase 2).** L1 holds for task 2.4's setting: none of F1 to F4 is met.
+
+- **F1, not met.** Every statement of Section 6 that the trial needs is written for C1a (and C0)
+  and proved, except the two left `sorry` as planned: `beliefValue_eq_mean`, with kernel
+  instances at every state reachable in one round (C1a under both rules, C1b under `tiltRule`),
+  and `cirlStep_exact` (task 5.3). For C1b `IsTilted` and `RespectsMeaning` are false (kernel
+  counterexamples): its update reads the world component of the joint list, which its meaning
+  forgets. F1 asks for a failure with C1a and C1b.
+- **F2, not met.** Two congruence lemmas, for one operation (`linValue`), neither needing a law of
+  the model; none for `moveLaw`, the table evaluator, `pathLaw` or the tree view.
+- **F3, not met.** Every value the kernel evaluated is equal for C0, C1a and C1b, and equal to
+  route A and the closed model; `#eval` gives the same for C0 at n = 4 and for n = 8.
+- **F4, not met.** Its first half holds: C1b reaches one belief as two lists at one world state
+  (24, 600 and 3888 ordered pairs for n = 1, 4, 8). Its second half does not: the kernel
+  evaluation of `many 8` fails for C1a as well as for C1b, for memory; at this size the limit is
+  the evaluator's, not the carrier's.
+
+Recorded, not counted: the kernel's memory limit at n = 8 for every carrier and at n = 4 for C0;
+C0's pairs (option (c)); C1b's failure of `IsTilted` away from its reachable states (rule 37).
 
 ## 5. The L3 half-test
 
@@ -565,6 +634,26 @@ proved by the menus' definition and the likelihoods by the behaviour's definitio
 possibly one in the statement that the reward is 0 away from the fetch, if the reward is written
 by a match on actions and not on events. Class D: one or two, in `routeA_eq_routeM` and in the
 legality of the rule on `withMemoryFor` for every n. So L3 is expected to hold.
+
+**Results (phase 2).** The three files hold 77 statements. The search finds `obtain ⟨` in 14,
+`rcases` in 1, `cases` in 9, `split` or `split_ifs` in 10, `rintro` in 2, and no `injection`,
+`noConfusion`, `Prod.mk.injEq` or `Prod.ext`. By hand, the cases and splits are on events,
+phases, labels, options and ownership (`Ev`, `Phase`, `Item`, `Option Item`, `own`), and the
+legality over `Act` is decided on the menus' lists by `decide`; the destructurings are of moves,
+draws, pairs of states and memberships, except the two of class D:
+
+| Class | Statements | Count |
+|---|---|---|
+| A | the data `menu`, `next`, `waitOf`, `itemOf`, `cond`, `hintLaw`, `decideOn`, `plainProfile` (definitions) | not counted |
+| B | `reward_eq_zero` (the reward tests `itemOf m.a`) | 1, reported |
+| C | none | 0 |
+| D | `tiltMemRule_onMenu` (it destructures the charged pair of an action and a belief); `routeA_eq_routeM` (`Move.forgetMem` and the two parts of the action at the landing) | 2 |
+
+**Verdict (phase 2).** L3 holds: two statements need class C or D, not more than three, as
+expected. Two corrections to Section 5.2: statement 3 is false as written for the bystander,
+whose likelihood is 1/2 under each label; the trial proves "the same under each label"
+(`lik_eq`). Statement 4 is proved for every n (`invM_step`), and with it the agreement of the
+routes at the start (`routeA_start`).
 
 ## 6. The trial files of phase 2
 
@@ -743,6 +832,23 @@ Phase 2 adds to this table, for every statement, its L3 classes (Section 5.3) an
 congruence lemmas it needs and their lengths (Section 4.4). Rule 37 applies: a statement that
 fails is reported with its counterexample, not weakened silently.
 
+**Status in phase 2.** As expected, except where stated; L3 classes in brackets.
+
+| Statement | Status |
+|---|---|
+| `utilValue_eq`, `utilValue_ofReach`, `utilWeight_unitWeight` | proved (the last with a bound 1 on the discount of the pieces) |
+| `utilValue_eq_pathLaw`, `cirlStep_exact` | `sorry` (tasks 5.2, 5.3) |
+| `withLabel_hypFixed`, `withLabel_wf`, `labelValue_withLabel`, `value_atPrior` | proved |
+| `beliefForm_wf`, `beliefPolicy_onMenu`, `memPolicy_onMenu` | proved |
+| `histFilter_isTilted`, `tiltFilter_isTilted`, `measFilter_isTilted` | proved |
+| `jointFilter_isTilted` | false (`jointFilter_not_isTilted`); along the reachable states, kernel (`jointFilter_tilted_reach`) |
+| `RespectsMeaning` | C0, C1a, C2 from `respectsMeaning_of_isTilted`; C1b false (`jointFilter_not_respectsMeaning`) |
+| `memValue_congr`, `beliefValue_congr` | proved, 39 and 67 lines |
+| `beliefValue_eq_mean` | `sorry`; kernel instances at every state of one round (`reduction_C1a_tilt`, `reduction_C1a_plain`, `reduction_C1b_tilt`) |
+| `tiltMemRule_onMenu`, `routeA_eq_routeM` | proved under `DrawKeeps`, with the clamp onto `mems` (D, D) |
+| the four statements for every n | `cond_onMenu`, `reward_eq_zero` (B), `lik_eq` (corrected), `invM_step` |
+| checks 1 to 6 | 1: `wf`, by hand for every n; 2 to 5: kernel, n = 1; 6: in part, outside the build (Section 4.4) |
+
 ## 7. Open points
 
 ### 7.1 Open points with a working default (the step uses the default)
@@ -843,6 +949,25 @@ For the note of Checkpoint 2; each is a statement of this note, to be confirmed 
    reads waits through `EventGameForm.weight`). The row's direction, the discount inside the
    goal, is what this note does.
 
+*Phase 2.* Finding 1 is resolved by ruling 85 (a). Finding 2 stands: the trial states
+`finDistDecEq`, by the entries, a candidate for the core. Findings 3 to 5 stand; finding 6 is
+resolved, the row of `notes/what-belongs-where.md` is updated. New:
+
+7. **C1b is not `IsTilted` and does not respect meanings** (Section 6.5 expected `IsTilted`):
+   the joint step reads the world component, which the meaning forgets; from a joint belief at
+   another world state it gives the zero measure. It holds along the states C1b reaches, so its
+   values agree, but by evaluation, not by the congruence lemmas.
+8. **The belief form reads the normalised meaning** in its predictive law and its final value;
+   otherwise the reduction fails at memories whose meaning does not have mass one. The reduction
+   needs non-negative data.
+9. **Route A needs a clamp.** `MemRule.OnMenu` asks legality at every memory, so the rule clamps
+   the written belief onto `mems`; at the states route M reaches the clamp never acts.
+10. **`plainRule` needs the posterior somewhere.** The example's world records the last hint
+    after an `ask`, so that the posterior is a function of the world state (`postOf`, equal to
+    `postFilter`'s memory along the reachable states, kernel, n = 1). With `postFilter`,
+    `beliefPolicy` is the predictive law of ruling 89 (b).
+11. **The kernel's limit is memory.** At n = 8 every carrier fails; C0 fails at n = 4.
+
 ## 10. Answers of 14 December 2026 (ruling 86)
 
 Added on 14 December 2026, before the trial files of phase 2 (plan rule 35). The user answered
@@ -865,10 +990,11 @@ Both rules are candidate updating rules of the AI player (ruling 54); neither is
 
 - **The tilted rule** `tiltStep` (Section 6.3): reweight by the likelihood, the weight of the
   wait and the stopping factor of each label, then normalise. Its carriers are C0, C1a and C1b
-  (`histFilter`, `tiltFilter`, `jointFilter`), each `IsTilted`. It goes with **the value from the
-  start**: the value of the belief form under the tilted belief is the mean, over the meaning of
-  the memory, of the per-label values (`beliefValue_eq_mean`), so a rule that is best for this
-  value at the start stays best later (time-consistent).
+  (`histFilter`, `tiltFilter`, `jointFilter`); C0 and C1a are `IsTilted`, C1b only along the
+  states it reaches (phase 2: Section 9, finding 7). It goes with **the value from the start**:
+  the value of the belief form under the tilted belief is the mean, over the meaning of the
+  memory, of the per-label values (`beliefValue_eq_mean`), so a rule that is best for this value
+  at the start stays best later (time-consistent).
 - **The posterior rule** `cirlStep` (Section 2): reweight by the likelihood only, then normalise;
   the conditional probability of the label given what r has perceived (`IsUtilBelief`,
   `cirlStep_exact`). Its carrier is `postFilter` (a `FinDist` in the shape of the prior). It goes

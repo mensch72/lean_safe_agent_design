@@ -404,6 +404,11 @@ Added in Stage 1 (all exist):
 | the measurable layer: the form, a law at almost every move, a finite form embedded | `KernelForm`, `KernelForm.ForAEMove`, `EventGameForm.toKernelForm`, `Meas.toMeasure` | exists (trial, task 2.11): `Trial/Measurable/Form.lean`, `Embed.lean`; not fixed |
 | ruling 34's interface: the joint law of draw and wait, the occupation kernel | `KernelForm.kappa`, `KernelForm.holdKernel`, `Occupation` | exists (trial, task 2.11); not fixed |
 | the exponential wait, the rest of a wait, the race on the age | `expWait`, `restLaw`, `race`, `raceKernel` | exists (trial, task 2.11): `Trial/Measurable/Clock.lean`; not fixed |
+| a utility label's meaning and family; exponential discount as a named property | `UtilMeaning`, `UtilFamily`, `ExpAt`, `LaplaceAt` | exists (trial, task 2.4): `Trial/CIRL/Utility.lean`; not fixed |
+| an assistance game and its value; the label as a state component | `Assist`, `Assist.value`, `utilValue`, `meanValue`; `withLabel`, `byLabel`, `labelValue` | exists (trial, task 2.4): `Trial/CIRL/Utility.lean`; not fixed |
+| the two candidate updating rules of the AI player (ruling 86 (b)) | `cirlStep` (posterior), `tiltStep` (tilted), with `lik`, `tilt` | exists (trial, task 2.4): `Trial/CIRL/Belief.lean`; not fixed |
+| the belief form, its values, the carriers of a belief | `beliefForm`, `beliefPolicy`, `memPolicy`, `beliefValue`, `memValue`; `histFilter`, `tiltFilter`, `jointFilter`, `measFilter`, `postFilter`; `IsTilted`, `RespectsMeaning`, `ReadsMeaning` | exists (trial, task 2.4): `Trial/CIRL/Belief.lean`; not fixed |
+| route A with beliefs: a rule that writes its belief with its action | `tiltMemRule`, `otherTilt`, `routeAValue`, `DrawKeeps`, `clampTo`, `UtilMeaning.pullMem` | exists (trial, task 2.4): `Trial/CIRL/Belief.lean`; not fixed |
 
 ### 5.4 Renames
 
