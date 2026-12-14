@@ -113,14 +113,23 @@ running at the end): rulings 57 and 58 in the trial files (`3d91782`; brief priv
 (`ee4a3ad`; audit now 2391 declarations in `Trial`), which passes the test, the core change only
 proposed; the claims audit of Checkpoint 2 with 22 corrections applied (`ef6c7ce`; private
 `drafts/checkpoint-2/claims-audit.md`); an independent count for question 13 on the main domain,
-which disagrees with the first (private `drafts/q13-recount/`). **Checkpoint 2 is prepared, not
-frozen**: draft note and questions K1 to K8 in private `drafts/checkpoint-2/`
-(`CHECKPOINT-2-draft.md`, `questions.md`), to be asked one at a time; the freeze needs the user's
-approval. Not started before the approval: the proofs of Phase A (Stage 3), by plan Section 7.1,
-point 8. **Next**: the claims audit of Checkpoint 2 and the draft note; then proofs of the `sorry`s
-of the findings and the main-domain files. The freeze needs the user's approval. Class B: all
-answered except B4 (moved to Stage 3); the third part of B5 rests on its default, to be confirmed at
-the checkpoint.
+which disagrees with the first (private `drafts/q13-recount/`). **Checkpoint 2, 14 December: questions asked** (private `drafts/checkpoint-2/questions.md`). K1
+to K5, K7 and K8 answered: rulings 76 (withMemoryFor and the L15 remedy into the core before the
+freeze), 77 (trials of tasks 2.4 and 2.11 before the freeze), 78 (domains as a type), 79 (L9 open
+until Stage 5), 80 (the review of part (e) stands), B5 (third part keeps its default), 81 (K8:
+prove the inclusion of the Round domain in the domain of results for all members, before the
+freeze). **Ruling 82 corrects ruling 56**: all framework results are stated on the general domain
+(real durations of any law, duration 0 included); the user had meant that domain when asked about
+duration 0. **Ruling 83**: the domain of ruling 56 is generalised into it; names: SemiMarkov
+domain (general), Tick domain (integer times, durations 0 or 1; was "main domain", `IsMain`), Round
+domain (the paper's; was "first domain", `IsSync`). **Running** (briefs private
+`drafts/briefs-2026-12-14/`, `common-rules.md`, `brief-rn83.md`, `brief-sm83.md`): agent RN83, the
+renames in `Trial/` and the documents (not `DECISIONS.md`, not this file); agent SM83, the
+specification `notes/semi-markov-domain.md`. **Then**: gate and commit RN83; review SM83 and ask
+the user its open points; phase 2 of the SemiMarkov domain with the inclusion of ruling 81;
+ruling 76 (core amendment, through the gate); ruling 77; the checkpoint note; last, K6 (approve the
+freeze). The freeze needs the user's approval. Not started before it: the proofs of Phase A
+(Stage 3), by plan Section 7.1, point 8.
 
 **13 December, about 10:05 UTC: a usage limit (resets 16 December, 23:00 UTC)** stopped the
 agents of tasks 2.9/2.13 (phase 2: `Hierarchy.lean` with the example and `Entity.lean` compile,
