@@ -43,7 +43,7 @@ points; 8, what is not in this step; 9, findings.
 ## 0. What the step delivers
 
 Four files in the Lake library `Trial`, folder `Trial/Measurable/` (Section 6), in the root
-namespace `SafeAgents`; the example has the namespace `SafeAgents.ClockExample`. Plan Section 7.3
+namespace `SafeAgents`; the example has the proposed namespace `ClockExample`. Plan Section 7.3
 names the module of Stage 7 `Core/Measurable`; the trial takes the folder name from it. Nothing
 changes the core or another trial file. The files import `SafeAgents.Bridges.Mathlib` (which
 imports all of Mathlib through `SafeAgents/Core/Dist/Meas.lean`) and `SafeAgents.Power.Metrics`,
@@ -892,7 +892,7 @@ the pinned Mathlib has no moment generating function of the law]); `discount_clo
 finite family's weight of the piece `clock Λ`, `WaitPiece.discount ω χ (.clock Λ)` for any χ,
 is that Laplace weight (P).
 
-**The timed clock** (namespace `SafeAgents.ClockExample`) [proposed]:
+**The timed clock** (proposed namespace `ClockExample`) [proposed]:
 
 - the signature: one mover of kind chance, one event type, one information state, one action;
 - the states `Bool × ℝ`: `(false, s)` waits, `(true, s)` is after the event; `t` and `τ` are
