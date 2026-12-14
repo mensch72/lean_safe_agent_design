@@ -27,7 +27,7 @@ as the abstract objects of Section 8.1 (step 8).
   (positivity, a hypothesis of the weighted readings, not a law of `WF`); the laws are
   unchanged.
 * Nothing here reads how a simultaneous selection of a round is written: no information map of the
-  first domain is read, and question 3 of Section 11.3 (the trace) stays open.
+  Round domain is read, and question 3 of Section 11.3 (the trace) stays open.
 -/
 
 namespace SafeAgents

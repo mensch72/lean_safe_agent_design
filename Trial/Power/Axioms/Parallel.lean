@@ -28,8 +28,8 @@ now read the record's weights.
   component is decided at once at its root `r` (`DecidedAtOnceFor`: a single event of duration 0
   that lands at terminal states, and every goal that contains `r` contains every state after it),
   at states of the first component with no event of duration 0 pending.  The suffix `Gen` sets
-  them apart from the readings of the same forms on the main domain
-  (`Trial/Power/MainReadings.lean`).
+  them apart from the readings of the same forms on the Tick domain
+  (`Trial/Power/TickReadings.lean`).
 * **(I6-D)**, `AxiomI6D`: a wait of any real duration: if `I(x₂) < I(x₂')`, and `x₁`, `x₁'` wait
   the same duration under nobody's influence and then move to `x₂`, `x₂'` for sure, each lying
   in a goal of its own, then `I(x₁) < I(x₁')`.

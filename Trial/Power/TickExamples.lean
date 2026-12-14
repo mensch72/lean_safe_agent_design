@@ -1,14 +1,14 @@
-import Trial.Power.MainModel
+import Trial.Power.TickModel
 
 /-!
-# Trial: examples of the main domain (plan task 2.20)
+# Trial: examples of the Tick domain (plan task 2.20)
 
-The specification is `notes/main-domain.md`, Sections 1.5, 2.6, 3.2, 3.4 and 3.5, with ruling 62.
+The specification is `notes/tick-domain.md`, Sections 1.5, 2.6, 3.2, 3.4 and 3.5, with ruling 62.
 Every number is evaluated by the kernel, over ℚ, with one human, γ_h = γ_r = 1/2, ζ = 2 and
 ξ = η = ρ = 1 where the levels are read.
 
 * `Commute`: the models A (chance first, then a round of duration 1) and B (a round of duration 1,
-  then chance), as models of the main domain (`MainModel`): formula (1) in time gives the root the
+  then chance), as models of the Tick domain (`TickModel`): formula (1) in time gives the root the
   capability 1/4 in both; and the commutation of point 4 for three dependences, as numbers.
 * `Levels`: the time-weighted T of model E and of its commuted form E′, the per-state reading,
   the insertion of a copy of duration 0 (R0) and the splitting of a wait (Section 3.5); the
@@ -24,7 +24,7 @@ Every number is evaluated by the kernel, over ℚ, with one human, γ_h = γ_r =
 
 namespace SafeAgents
 
-namespace MainExample
+namespace TickExample
 
 /-! ### Commutation (point 4) -/
 
@@ -46,7 +46,7 @@ def χ : ℚ → ℚ := fun d => if d = 0 then 1 else if d = 1 then 1 / 2 else 0
 
 /-- the parts that models A and B share: one human, trivial menus, the goal `g` -/
 def common (terminal : St → Bool) (trans : St → Unit → List Unit → FinDist ℚ St)
-    (rank : St → ℕ) (dur : St → Bool) (clock : St → ℤ) : MainModel 1 St Unit Unit Unit ℚ where
+    (rank : St → ℕ) (dur : St → Bool) (clock : St → ℤ) : TickModel 1 St Unit Unit Unit ℚ where
   terminal := terminal
   robotMenu := fun _ => [()]
   humanMenu := fun _ _ => [()]
@@ -62,7 +62,7 @@ def common (terminal : St → Bool) (trans : St → Unit → List Unit → FinDi
 
 /-- **model A**: chance first (duration 0), to `a` or `b` with 1/2 each; then a round of
 duration 1 to `g` from `a`, to `o` from `b` -/
-def A : MainModel 1 St Unit Unit Unit ℚ :=
+def A : TickModel 1 St Unit Unit Unit ℚ :=
   common (fun x => match x with
       | .s => false
       | .a => false
@@ -89,7 +89,7 @@ def A : MainModel 1 St Unit Unit Unit ℚ :=
 
 /-- **model B**: a round of duration 1 to `u`, then chance (duration 0) to `g` or `o` with 1/2
 each -/
-def B : MainModel 1 St Unit Unit Unit ℚ :=
+def B : TickModel 1 St Unit Unit Unit ℚ :=
   common (fun x => match x with
       | .s => false
       | .u => false
@@ -110,16 +110,16 @@ def B : MainModel 1 St Unit Unit Unit ℚ :=
       | _ => 1)
 
 /-- the only profile: every mover plays its one action -/
-def pol (M : MainModel 1 St Unit Unit Unit ℚ) : Profile M.toSyncForm.sig ℚ :=
-  M.toSyncForm.toProfile (fun _ => FinDist.pure ()) fun _ _ => FinDist.pure ()
+def pol (M : TickModel 1 St Unit Unit Unit ℚ) : Profile M.toRoundForm.sig ℚ :=
+  M.toRoundForm.toProfile (fun _ => FinDist.pure ()) fun _ _ => FinDist.pure ()
 
 /-- the states of the image of model A, by decreasing rank -/
-def statesA : List (SyncState St Unit Unit) :=
+def statesA : List (RoundState St Unit Unit) :=
   [.round .s, .mid .s () [], .mid .s () [()], .round .a, .mid .a () [], .mid .a () [()],
     .round .b, .mid .b () [], .mid .b () [()], .round .g, .round .o]
 
 /-- the states of the image of model B, by decreasing rank -/
-def statesB : List (SyncState St Unit Unit) :=
+def statesB : List (RoundState St Unit Unit) :=
   [.round .s, .mid .s () [], .mid .s () [()], .round .u, .mid .u () [], .mid .u () [()],
     .round .g, .round .o]
 
@@ -690,6 +690,6 @@ theorem not_persistent : ¬ P.Persistent pair := by
 
 end PersistExample
 
-end MainExample
+end TickExample
 
 end SafeAgents

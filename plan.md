@@ -107,16 +107,14 @@ stand at the end of their lists.
   their consequences). Task 2.1 defines no metric formula; it is the trial of the statements of
   Phase A.
 - **Domains** (decision 16). Every axiom and every characterisation names the class of models for
-  which it is stated. The EMPO paper's setting is the first domain: a class of event game forms with
+  which it is stated. The EMPO paper's setting is the Round domain: a class of event game forms with
   their goal and policy data, not a model type beside the core.
-  The primary domain for the framework's own results is the main domain (ruling 56): discrete
-  times with events of duration 0 (fixed waits 0 or 1, the time in the state, products by the
-  parallel evolution `parA`); the first domain is contained in it (ruling 62: its part with
-  synchronous rounds, coverage and durations 1), and the
-  paper's claims are checked there.
-  Corrected by ruling 82 (14 December 2026): the framework's results are stated on the general
-  domain, event game forms with real durations of any law, duration 0 included; the domain of
-  ruling 56 is not the primary one, and what becomes of it is open.
+  The primary domain for the framework's own results is the SemiMarkov domain (rulings 82 and
+  83): event game forms with real durations of any law, duration 0 included. Its part with integer
+  times and durations 0 or 1 is the Tick domain (ruling 56, which had made it primary; corrected by
+  ruling 82 and generalised by ruling 83 (a)). The Round domain is contained in the Tick domain
+  (ruling 62: its part with synchronous rounds, coverage and durations 1), and the paper's claims
+  are checked there.
 - **Withdrawn.** A text of 3 December 2026 said that Phase A of Stage 3 needs no core and may begin
   before Stage 2 ends. It contradicted Section 1.2 (no stage before its prerequisites) and principle
   4 of Section 7.1 (trial definitions before proofs), and it led to model types beside the core,
@@ -124,7 +122,7 @@ stand at the end of their lists.
   7.2).
 - **Libraries** (decision 17). A library `Models` holds what is model-like above the core, and each
   strand gets a library of its own, `Power`, `Steerability` and `CIRL`, with the parts `Axioms` and
-  `Metrics`. In the table of Section 7.3 the module `Views/SG` is now `Models/Sync`, `Goals/` is
+  `Metrics`. In the table of Section 7.3 the module `Views/SG` is now `Models/Round`, `Goals/` is
   `Models/Goals`, and the row `Metrics/` (metrics of strands without a library) is replaced by a
   library of the same form for the strand of Stage 9, `ActiveInference`. Files move in one batch
   (task 2.18); until then existing files are cited by their present paths.
@@ -206,11 +204,11 @@ to which Version 3 adds questions 11 to 13.
   world model, goal families and goal sets, the modeller's record, the inputs at blind spots, the
   metric's weights) are trial files in `Trial/Models/` and `Trial/Power/`; what of them moves into
   the library is settled with task 2.18. Two points that the batch met were decided by the user on
-  10 December 2026. The first domain as a predicate is not closed under the product of models as
+  10 December 2026. The Round domain as a predicate is not closed under the product of models as
   the trial first defined it; the product is therefore formed along a matching of the movers, the
   robot with the robot and the humans in their listed order (ruling 39; decision 16; question 15 of
   Section 10). The specification and the trial have this product since that day, with the proof
-  that the product of two members is a member (`IsSync.prod`). And `GoalSpec`, `GoalPolicy`,
+  that the product of two members is a member (`IsRound.prod`). And `GoalSpec`, `GoalPolicy`,
   `AimPolicy` and the `capability` built on them, which nothing uses any more, stay in the main
   library until task 2.18 (ruling 40; L6).
 
@@ -541,7 +539,7 @@ holds the full map of terms, symbols and Lean names.
   its own models, and every model is one modeller's: its world model, goal sets for the humans, the
   relevant humans and the beliefs about behaviour (rulings 9 and 25: "per modeller"). In a
   modeller's model the *own movers* are those whose policy is open, the argument of the metrics (for
-  the analyst those whose policies the analyst varies, decision 13; in the first domain the one
+  the analyst those whose policies the analyst varies, decision 13; in the Round domain the one
   robot), and the *believed players* are all other players, humans and AI players alike: a robot
   models other robots as it models humans (ruling 17). Chance and the ambiguity agent are not
   believed players. That the line runs between the own movers and all other players is a reading of
@@ -876,7 +874,7 @@ holds the full map of terms, symbols and Lean names.
 - **Goal volume** (formerly *goal weight*). The weight with which a goal enters the integral over
   goals in individual power and in counts. It is a measure on the goals of a human that is not a
   probability (ruling 3); state-set goals and trajectory goals carry one, goals of the utility kind
-  do not (ruling 21). In the first domain every goal has the volume 1 (ruling 12). There is no goal
+  do not (ruling 21). In the Round domain every goal has the volume 1 (ruling 12). There is no goal
   averaging and no goal-averaging measure (rulings 3 and 4): the behaviour of the other players is
   believed directly, given a goal or not (Section 4.3, "Goal-conditioned policy").
 - **Prevention capability** q(c), q(s, a_r). In the steerability strand the letter q names two
@@ -1060,7 +1058,7 @@ holds the full map of terms, symbols and Lean names.
   theorems are stated. The term is that of social choice theory, where an axiom may be stated, for
   example, for profiles of linear orders only. An axiom that applies an operation to a model
   presupposes that the operation does not lead out of the domain; whether it does is a statement to
-  be proved. The first domain is the EMPO paper's setting under its coverage condition (G1): finite
+  be proved. The Round domain is the EMPO paper's setting under its coverage condition (G1): finite
   acyclic event game forms with synchronous rounds of equal length, one robot and a state that
   everyone observes at the start of each round, with goal sets that cover the states. No discount
   factor belongs to a domain of the power strand (the user's ruling, 3 December 2026): a discount
@@ -1069,11 +1067,11 @@ holds the full map of terms, symbols and Lean names.
   and counts alike. The models carry durations, as every world model does (rulings 1 and 20): the
   move that ends a round has the duration 1, and the moves before it take no time (ruling 38;
   `notes/model-design.md`, Section 2.11). Found in step 8 of the batch: the product of two models of
-  the first domain, as first defined, need not satisfy the predicate that describes the domain. The
+  the Round domain, as first defined, need not satisfy the predicate that describes the domain. The
   user's repair (ruling 39, 10 December 2026): the product is formed along a matching of the movers,
   the robot with the robot and the humans in their listed order (decision 16;
   `notes/model-design.md`, Section 11.1, item 21). For this product the trial proves that the
-  product of two members is a member (`IsSync.prod`). The set on
+  product of two members is a member (`IsRound.prod`). The set on
   which a function is defined is not called its domain in this plan.
 - **Strand library** (decision 17). The library of one strand, with its parts `Axioms` and
   `Metrics`: `Power`, `Steerability` and `CIRL` now, and one for the strand of a later stage when
@@ -1983,7 +1981,7 @@ belief about anyone's actual goal. There is no goal averaging (ruling 3). A metr
 the goals of a human with their volumes: the contribution of a goal g with the volume μ(g) > 0 and
 the capability C(g) is μ(g)·(C(g)/μ(g))^ζ = μ(g)^(1−ζ)·C(g)^ζ (`notes/model-design.md`, Section
 5.4). In the flat case every volume is 1, as in the paper, whose sum is unweighted (a uniform
-probability weight would shift I_h by −log₂ of the number of goals and break I_h ≥ 0); in the first
+probability weight would shift I_h by −log₂ of the number of goals and break I_h ≥ 0); in the Round
 domain every goal has the volume 1 (ruling 12). For a trajectory goal the volume is the product of
 Ψ(cell)/p₀ over its cells, so that the note's weight (Ψ(A)/p₀)^(1−ζ) of a target set A is the factor
 μ^(1−ζ) of a contribution. Of the amendment GO-3 of Checkpoint 0 the *goal weight* is thus replaced
@@ -2026,7 +2024,7 @@ Phase A of Stage 3 has selected a form for its level.
   is 1[s ∈ g], and those of the LP sum are derived from it (under the time integral: κ · 2^(−η
   P(s))). Proving this is the "embedding theorem" of Stage 3.
 
-  The embedding theorem (task 3.1) is a statement about models of the first domain, which are given
+  The embedding theorem (task 3.1) is a statement about models of the Round domain, which are given
   directly with π_H(g_h) and π⁰_H. The paper's setting is the special case `PaperSetting` of the
   modeller's record: the believed behaviour is uncorrelated at the draws, and for every relevant
   human h the players other than h do not react to the aim of h; the second part alone is not enough
@@ -2996,7 +2994,7 @@ that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1
     modeller's model the open policies are those of the modeller's own movers, the argument of its
     metrics, and every other player's behaviour, human or robot, is believed and stands in the
     modeller's record (Section 4.1, "Modeller; own movers; believed players"). For the analyst the
-    own movers are those whose policies the analyst varies; in the first domain this is the one
+    own movers are those whose policies the analyst varies; in the Round domain this is the one
     robot. Working default: this reading.
 14. **Analyst, AI players and non-AI players; hierarchical models** (provisional, 1 December 2026).
     Sections 5.9 and 5.10. *Levels and maps freeze at Stage 6; the representation of codes freezes
@@ -3061,7 +3059,7 @@ that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1
     Every axiom and every characterisation is stated for a *domain* (Section 4.7): a class 𝒟 of
     models, each with the data the metric reads. An axiom has the form "for all models in 𝒟, …", and
     a characterisation the form "if Φ satisfies the axioms on 𝒟, then Φ agrees with the form F on
-    𝒟". Work begins on a small domain and changes it step by step, mostly by widening. The first
+    𝒟". Work begins on a small domain and changes it step by step, mostly by widening. The Round
     domain of the power strand is the EMPO paper's setting under its coverage condition (discrete
     time with steps of equal length, a state that everyone observes at each step, many humans and
     one robot, finite and acyclic, goal sets that cover the states); it is a class of event game
@@ -3090,27 +3088,27 @@ that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1
 
     Amendment (approved in rulings 2, 20 and 38; recorded with the batch of 9 and 10 December 2026):
     a domain is a set of pairs of a world model and the modeller's record of the other players, and
-    a model of the first domain carries durations: the move that ends a round has the law `fixed 1`,
+    a model of the Round domain carries durations: the move that ends a round has the law `fixed 1`,
     the duration 1, and the moves before it the law `none` (Section 5.6; `notes/model-design.md`,
     Sections 2.11 and 8.2).
 
     Found in step 8 of the batch (`notes/model-design.md`, Section 11.1, item 21; question 15 of
-    Section 10): the first domain as a predicate is not closed under the product of two models as
+    Section 10): the Round domain as a predicate is not closed under the product of two models as
     defined. The product of two signatures has pairs of movers. A pair that mixes the roles, such as
     a human of one component with the robot of the other, is a player of the product that never
     moves, and its information changes at a sub-move that it does not own as soon as a human's
     information state records its own sub-move (design principle 1 of Section 5.1). This contradicts
     the clause of the predicate by which nobody but the owner of a sub-move learns from it; a
-    counterexample was proved in the trial as it stood then (`SyncExample.syncProd_not_hidden`,
+    counterexample was proved in the trial as it stood then (`RoundExample.syncProd_not_hidden`,
     which went with that product). Alternatives: (a) ask
     the clause of the robot and the listed humans only; (b) form the product along a matching of the
     movers, the robot with the robot and the humans in their listed order; (c) leave both and state
-    the axioms about products on the first domain as a type, where the product is not affected.
+    the axioms about products on the Round domain as a type, where the product is not affected.
     Recommended: (b). Decided (the user, 10 December 2026; ruling 39): (b). The product has the
     movers of the first component, and no player of it is a pair that mixes the roles. Applied on
     the same day: the specification (`notes/model-design.md`, Sections 8.3 and 8.4) and
     `Trial/Power/Operations.lean` have this product. Proved in the trial: the clause holds for it
-    (`IsSync.prod_hidden`), and the product of two members is a member (`IsSync.prod`), for a
+    (`IsRound.prod_hidden`), and the product of two members is a member (`IsRound.prod`), for a
     matching that sends the robot to the robot and the listed humans to the listed humans in order
     and under which the owners of simultaneous draws are matched. For the movers of the kind chance
     the last is a hypothesis of its own, because the predicate admits several of them.
@@ -3697,7 +3695,7 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
 |---|---|---|---|---|
 | 0 Set-up | Make the choices that every file depends on; check the plan against its sources | Repository builds with the chosen versions; notes on the two libraries and on the materials; the plan corrected from the register of discrepancies | Decisions 7, 8; L1–L8 and L10–L17 recorded | Builds; single-file checks work; user answers the questions of class A and approves the version plan |
 | 1 Finite core | Single-level finite model and linear machinery | Unique solution of V = c + KV; the generic recursion on the rank; the table evaluator with its agreement lemma; elimination and its transitivity; two aggregation lemmas; bounds for the event cut; transfer lemmas | Decisions 3, 12 (decision 1: postponed to Stage 3 at Checkpoint 1) | No `sorry`; generic field (the bridges into Mathlib's types excepted); examples over ℚ checked |
-| 2 Trial definitions | Test the core against every intended use | All trial files typecheck; the design counterexamples of task 2.12 proved; the axioms of the power strand stated on their first domain (task 2.1); the files in the layout of Section 7.3 (task 2.18) | Core interface v0.1; decision 17; the representation of domains (decision 16) | No core change needed, or one batched change; user reviews the statements of task 2.1 and approves freeze |
+| 2 Trial definitions | Test the core against every intended use | All trial files typecheck; the design counterexamples of task 2.12 proved; the axioms of the power strand stated on their Round domain (task 2.1); the files in the layout of Section 7.3 (task 2.18) | Core interface v0.1; decision 17; the representation of domains (decision 16) | No core change needed, or one batched change; user reviews the statements of task 2.1 and approves freeze |
 | 3 EMPO | Power metrics end to end: axioms first, formulas later | Phase A, from the axioms stated in Stage 2: characterisations or impossibility theorems, the weight theorem; Phase B: the selected forms, the embedding of the paper's setting, LP recursion, invariance under relabelling | Decisions 6, 10, 13, 16; decision 1 once the count is characterised (Checkpoint 3) | Phase A before Phase B; proved without core change |
 | 4 Responsibility, steerability | Reuse the responsibility library; add steerability | Unfolding into its tree type; its theorems applied directly; invariance of the waypoint chain and of the linear metrics under reordering hidden sub-moves (not of responsibility, for which the order is data of the model); prevention capabilities, with the recursion R_e as a bound | Decisions 5, 9 | Existing theorems applied, not re-proved or copied |
 | 5 Beliefs, assistance games | Exact beliefs, learning, several AI players | Bayes filter = posterior; assistance game as a POMDP; model codes; sharing examples | Decision 4; L9; the representation of codes (default, to be confirmed; register HX-4) | Filter theorem over the generic field |
@@ -3737,7 +3735,7 @@ module table, extended by the layers of decision 17.
 | `Models/Agents` | Memories and filters of AI players; model codes (extension point A); interpretation maps; in two parts, a finite one, which Stage 5 uses, and a measurable one | finite part: `Core/Fin` only; measurable part: `Core/Fin`, `Core/Measurable` |
 | `Models/Goals` | Goal labels and meaning maps (L6), for reach goals and waypoint-sequence goals: goal families, and goal sets with volumes (rulings 3, 8 and 21); the modeller's record of the other players (decision 6): the believed joint behaviours for each aim and without a goal; shared by the strand libraries | `Core/Fin` |
 | `Models/Domains` | Domains (decision 16): classes of event game forms with their goal and policy data, each with the statements that the named operations do not lead out of it; the operations on models that axioms speak about (products, prepending, adding a human, a goal or a final state, splitting and merging) | `Core/Fin`, `Models/Goals` |
-| `Models/Sync` | The first domain: synchronous rounds of equal length, a state that everyone observes at each step, one robot; the EMPO paper's stochastic game form (terminating) and its interpretation as an event game form | `Core/Fin`, `Models/Domains` |
+| `Models/Round` | The Round domain: synchronous rounds of equal length, a state that everyone observes at each step, one robot; the EMPO paper's stochastic game form (terminating) and its interpretation as an event game form | `Core/Fin`, `Models/Domains` |
 | `Axiomatics/` | `Axiomatics/Classical`: established theorems as named hypotheses (rule 8a), each with its source, shared by all strands; the representation results Q1 to Q3 (task 3.8) | Mathlib |
 | `Power` | The power metrics of EMPO (GAC, IP, PP, TP, LP, the trajectory count). `Power/Axioms`: the abstract objects of the levels and of the count; the paper's axioms as predicates on a domain; necessity, independence and impossibility theorems (Phase A of Stage 3). `Power/Metrics`: formulas, as rows of the verdict matrix or as the forms the axioms select, with their sufficiency proofs and consequences (Phase B) | `Power/Axioms`: `Models/`, `Axiomatics/Classical`; `Power/Metrics`: `Core/Fin`, `Models/`, and `Power/Axioms` from Phase A on |
 | `Steerability` | The same two parts for steerability (Stage 4): `Steerability/Axioms` (for example the characterisation of the fleet aggregate F, question C14), `Steerability/Metrics` | `Models/`, `Axiomatics/Classical` |
@@ -3747,7 +3745,7 @@ module table, extended by the layers of decision 17.
 | `Bridges/Mathlib` | Bridges of finite distributions into Mathlib's `Convexity.StdSimplex` and, for real scalars, into `PMF` (task 1.11); part of the main library, outside `Core/` | `Core/Dist`, Mathlib |
 | `RevealingGoals` (copied) | The goal-revelation paper's Lean development, copied from its repository at commit 56efe0f (MIT licence) as a Lake library outside the default build; it compiles unchanged under this project's versions; later it may be renamed or rebased on the core, each change recorded in its README (task 3.10) | Mathlib |
 | `Bridges/RevealingGoals` | Planned (task 3.10): bridge theorems into `RevealingGoals` (its `Game`, capability, individual power, `KlyubinEmpowerment`); a Lake library of its own, outside the default build | `Power/Metrics`, `RevealingGoals` |
-| `Bridges/GameTheory` | Bridge theorems into GameTheory's types, for real scalars, discount rate 0 (with the batch: the weight 1 on every move, and uncorrelated behaviour), a fixed start state and resolved ambiguity; the target for sequential models is `FOSG.Game`, never `Stochastic.Game`; a Lake library of its own, outside the default build (question A2, answered) | `Core/Fin`, `Models/Sync`, `Bridges/Mathlib`, GameTheory at a pinned release tag |
+| `Bridges/GameTheory` | Bridge theorems into GameTheory's types, for real scalars, discount rate 0 (with the batch: the weight 1 on every move, and uncorrelated behaviour), a fixed start state and resolved ambiguity; the target for sequential models is `FOSG.Game`, never `Stochastic.Game`; a Lake library of its own, outside the default build (question A2, answered) | `Core/Fin`, `Models/Round`, `Bridges/Mathlib`, GameTheory at a pinned release tag |
 | `Examples/` | Exact examples: the EMPO paper's situations, small economies on finite grids, the Heitzig–Hiller figures (they exist in the responsibility library and are reused from there) | all |
 | `Trial/` | Trial definitions (Stage 2); a Lake library of its own, outside the default build; not imported by the root file or by any file of the main library (checked by script, task 0.6) | all |
 
@@ -3793,7 +3791,7 @@ a characterisation selects it, and its docstring says which it is.
 `Models/` holds every type of model other than the event game form, with the constructions that
 relate it to the event game form, and the model-like data that metrics read (the user, 3 December
 2026; question 12 of Section 10). Which modules this covers is this plan's reading (default): the
-special cases and classes of models (`Models/Sync`, `Models/Flows`), the views (`Models/EFG`,
+special cases and classes of models (`Models/Round`, `Models/Flows`), the views (`Models/EFG`,
 `Models/Macro`), the hierarchies (`Models/Hierarchy`), the models of the players (`Models/Goals` for
 the humans, `Models/Agents` for the AI players), and the domains with the operations on models
 (`Models/Domains`). Earlier versions of this plan and the Stage 0 notes call these modules
@@ -4167,7 +4165,7 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   sets with volumes, and the modeller's record of the other players with the relevant humans and the
   believed joint behaviours for each aim and without a goal; the goal weights, the goal-averaging
   measure and `PowerData.stateWeight` go (`notes/model-design.md`, Sections 4 to 6).
-  (b) The first domain (decision 16), the EMPO paper's setting under its coverage condition (G1),
+  (b) The Round domain (decision 16), the EMPO paper's setting under its coverage condition (G1),
   written in both representations: as a predicate on event game forms with the goal and policy data
   of (a), and as a type of its own, the paper's stochastic game form built on the core's
   distributions, with its interpretation map into event game forms and the statement that the map
@@ -4175,16 +4173,16 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   chain (task 3.1 (f), without proof). The trial reports, for each representation, the code that (c)
   to (e) need beyond the mathematical statement (casts, transport lemmas, auxiliary definitions);
   the choice is made on that basis at Checkpoint 2 (question 13 of Section 10).
-  Done (3 December 2026): `Trial/Power/Waypoints.lean` and `Trial/Power/Sync.lean`, specified in
-  Section 6.2 of `notes/power-axiomatics.md`: the type `SyncModel` with its interpretation, the
-  predicate `IsSync`, and the correspondence as the statement `SyncForm.toGame_nextWaypointAt`.
+  Done (3 December 2026): `Trial/Power/Waypoints.lean` and `Trial/Power/Round.lean`, specified in
+  Section 6.2 of `notes/power-axiomatics.md`: the type `RoundModel` with its interpretation, the
+  predicate `IsRound`, and the correspondence as the statement `RoundForm.toGame_nextWaypointAt`.
   Amended with (c) (3 December 2026; Section 6.3 of the note): the paper's game form as a type
   carries no time data. Amended by the user's ruling of the same day: a discount factor is a
   parameter that may or may not occur in a power metric, neither a datum of a model nor a parameter
-  of the domain; the same holds for the occupation mass of one step. The predicate is `IsSync G D r
+  of the domain; the same holds for the occupation mass of one step. The predicate is `IsRound G D r
   stage`, without a clause on discount weights or occupation, and the interpretation map takes the
   time model of its image as two arguments.
-  Amended by the batch (rulings 2, 12, 20 and 38; its step 7): a model of the first domain carries
+  Amended by the batch (rulings 2, 12, 20 and 38; its step 7): a model of the Round domain carries
   durations (the law `fixed 1` on the move that ends a round, `none` before it) and is given
   directly with π_H(g_h) and π⁰_H, and the interpretation map takes no time data as arguments
   (`toGame F`; `notes/model-design.md`, Sections 2.11 and 8.2).
@@ -4193,43 +4191,43 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   also written for event game forms in general, so that the core is known to carry them when the
   domain widens.
   Done (3 December 2026): `Trial/Power/Objects.lean`, specified in Section 6.3 of
-  `notes/power-axiomatics.md`: six types on the models of the first domain as a type, and six on
-  event game forms with data, which serve as the general signatures and as the objects of the first
+  `notes/power-axiomatics.md`: six types on the models of the Round domain as a type, and six on
+  event game forms with data, which serve as the general signatures and as the objects of the Round
   domain as a predicate.
   Amended by the batch (rulings 12, 27, 30 and 36; its step 8): an object is a function of a world
   model, the modeller's record of the other players, the metric's discount rule (`DiscountRule`) and
   the own policy, stated for models without exits and without blind spots; `GACObjectAt` is the form
   of a candidate that takes data at blind spots. For the other orders of aggregation four objects
-  per human are added, `ITPObject` and `ILPObject` with their versions of the first domain
+  per human are added, `ITPObject` and `ILPObject` with their versions of the Round domain
   (`notes/model-design.md`, Sections 6.7 and 8.1).
   Amended by rulings 57 and 58 (13 December 2026, the user's review of the statements of (b) to
   (d)), not yet applied to the trial files: the discount rule is a component of each general
   object (for each model, its rule), no longer an input; the weight of a counted player is in the
   modeller's record of the players (default 1), and the general objects of the levels P, T and L
-  read it; the objects of the first domain stay unweighted.
+  read it; the objects of the Round domain stay unweighted.
   (d) The operations on models that the axioms speak about (task 3.8 (b)), each with the statement
   that it does not lead out of the domain; for the product of (I7) and its analogues, each reading
   (question E2).
   Done (3 December 2026): `Trial/Power/Operations.lean`, specified in Section 6.4 of
   `notes/power-axiomatics.md`: adding a goal, adding a human, a delay (proved to lead out of the
-  first domain) and the synchronous product. The product is a partial operation (the user's ruling,
+  Round domain) and the synchronous product. The product is a partial operation (the user's ruling,
   3 December 2026, on question E2: products are considered only for components with the same time
   horizon): the definitions are total, a time horizon is a predicate in both representations
-  (`SyncForm.HasHorizon`, `EventGameForm.HasHorizon`), and it is proved in both that the product of
+  (`RoundForm.HasHorizon`, `EventGameForm.HasHorizon`), and it is proved in both that the product of
   two models with horizons has the smaller horizon and that equal horizons are kept along a play.
   Two other readings of the product are named and not defined. The operations on value profiles are
   left to (e).
   Amended by the batch (rulings 4, 12 and 19; its step 8): the operations act on the record. Adding
-  a goal (`HumanModel.addGoal`) is proved to stay in the first domain as a predicate
-  (`IsSync.addGoal`). The synchronous product of two records is defined (`HumanModel.prod`, with
-  `WorldModel.syncProd`). Found there: the product of two members of the first domain as a
+  a goal (`HumanModel.addGoal`) is proved to stay in the Round domain as a predicate
+  (`IsRound.addGoal`). The synchronous product of two records is defined (`HumanModel.prod`, with
+  `WorldModel.syncProd`). Found there: the product of two members of the Round domain as a
   predicate, as first defined, need not be a member. The user chose the repair (ruling 39, 10
   December 2026; decision 16): the product is formed along a matching of the movers. Done on the
   same day: Sections 8.3 and 8.4 of the specification are revised for it (rule 35), and the product
   of the general layer in `Trial/Power/Operations.lean` is formed along a matching, with the proof
-  that it does not lead out of the first domain as a predicate (`IsSync.prod`, with
-  `IsSync.prod_hidden`). Still without proof: that the kernel of a round of the product is the
-  product of the two kernels (`IsSync.prod_nextWaypointAt`; task 3.8 (b)). The product on the first
+  that it does not lead out of the Round domain as a predicate (`IsRound.prod`, with
+  `IsRound.prod_hidden`). Still without proof: that the kernel of a round of the product is the
+  product of the two kernels (`IsRound.prod_nextWaypointAt`; task 3.8 (b)). The product on the Round
   domain as a type was not affected (`notes/model-design.md`, Sections 8.3 and 8.4).
   (e) The paper's 35 axioms as predicates on the abstract objects and the domain (task 3.8 (c)); the
   representation results Q1 to Q3 as named hypotheses (rule 8a); and the statements of the first
@@ -4239,7 +4237,7 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   its clause on averaging, and every other axiom as printed (ruling 22). Part (e) is specified on
   the types of the batch, which is complete (`notes/model-design.md`, Section 10.4). The product
   along a matching of the movers (ruling 39; decision 16) is in the trial since 10 December 2026,
-  so the axioms about products can be stated on the first domain as a predicate as well as on the
+  so the axioms about products can be stated on the Round domain as a predicate as well as on the
   type.
   Draft (private `drafts/part-e/`, 11 and 12 December 2026, after ruling 46 and the user's "all
   these findings should of course be formalised in lean"): every reading of an axiom is a
@@ -4254,7 +4252,7 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   duration-weighted readings of levels T and L; the robot-policy bases of rulings 63 and 69 in
   `Trial/Power/Bases.lean` (specification `notes/robot-policy-bases.md`); 35 `sorry` (33 of them
   findings stated as theorems); through the gate. Still not stateable: (T4b), (T4c) and the
-  collective power of (P0)'s footnote. Finding: the implication (I1b) ⇒ (I1a) holds on the first
+  collective power of (P0)'s footnote. Finding: the implication (I1b) ⇒ (I1a) holds on the Round
   domain (proved, `ReadingRelationsIFirst`); where an empty profile is realised it can fail (by
   hand, not stated). The open points (least values,
   switching during a random wait, complementary groups, unequal weights, (T3) with durations,
@@ -4263,8 +4261,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   `rule : RuleFamily K`, a discount rule for every world model, and its value takes no rule; "the
   same rates in all models of one modeller" is `RuleFamily.SameAlong` along a correspondence of
   players and states; `HumanModel` has a weight per counted player, with `UnitWeights` for the
-  default 1 and `PosWeights` as a hypothesis where positivity is needed; the first and the main
-  domain ask unit weights (`IsSync`, `IsMain`), and so does (P8-Z) on the general layer; the
+  default 1 and `PosWeights` as a hypothesis where positivity is needed; the Round and the Tick
+  domain ask unit weights (`IsRound`, `IsTick`), and so does (P8-Z) on the general layer; the
   weighted readings of `Weighted.lean` are linked to the record's weights and have general-layer
   forms. Check of Q1 to Q3 against their sources (14 December 2026; rule 8a): the five named
   hypotheses of `FirstTheorems.lean` are true. `QuasiArithRepSeq` and `QuasiArithRepLottery` follow
@@ -4276,7 +4274,7 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   sources (Nagumo 1930; Hardy, Littlewood and Pólya 1934, Theorem 84), which assume invariance on
   (0, ∞) under all factors; it is true (by hand). `InvariantGeneratorShift` is Nagumo's theorem;
   `AdditiveOuter` follows from Cauchy's equation by an elementary step (a monotone additive map is
-  linear). As stated, none of the five is met on the first domain. The forms the domain delivers are
+  linear). As stated, none of the five is met on the Round domain. The forms the domain delivers are
   theorems to prove rather than named hypotheses: uniqueness of an additive generator (two variables
   suffice), scaling invariance with factors in (0, b) on [0, a], and the logarithm from multipliers
   whose logarithms generate a dense submonoid. In Phase A they are to replace the present
@@ -4531,7 +4529,7 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   determining who moves next and in which of the two models." It is the product that the user's
   world model calls for: the times at which a human can decide are set by nature (a threshold of a
   dynamical variable, or an event rate that depends on the state). The synchronous product of the
-  first domain is its special case with common steps of one duration; the sequential composition and
+  Round domain is its special case with common steps of one duration; the sequential composition and
   the serial product are not products in this sense (ruling 47). Not yet defined anywhere. (a) *A
   general type of duration law (ruling 48).* The user: "the framework must use a fully general type
   of duration law. the current world time can easily be assumed part of the state since models are
@@ -4564,7 +4562,7 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   age of a pending wait is the current time minus the time at which it began); the race; the
   information of the movers; simultaneous events (events of duration 0, ties): an order of the
   components or one joint sub-move; goals g¹ × g²; goal-wise product policies. (c) *State:* on
-  models of the first domain with equal horizons it is the synchronous product; sampled at common
+  models of the Round domain with equal horizons it is the synchronous product; sampled at common
   ticks under product policies, its law at the ticks is the product of the sampled components
   (ruling 47 (d); the private review of weaker forms, Section 2.10, by hand and checked by
   computation). (d) *The composition axioms on it* (private review of weaker forms, Section 2.10; by
@@ -4588,21 +4586,21 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   `parA_rankLaw` takes `ParMatched`). 18 statements are left as `sorry`. The user's review of the
   statements
   of part (e) adds a reading of (I7) on `parA` (13 December 2026).
-- 2.20 The main domain (ruling 56): discrete times with events of duration 0. *Not the primary
+- 2.20 The Tick domain (ruling 56): discrete times with events of duration 0. *Not the primary
   domain since ruling 82 (14 December 2026); its fate is open.* A predicate on event
   game forms with the time in the state and waits fixed at 0 or 1, the goal and policy data of the
-  first domain, and weak coverage in place of coverage (ruling 59: at every state every counted
+  Round domain, and weak coverage in place of coverage (ruling 59: at every state every counted
   human has a goal of positive capability); goal persistence as a named axiom (ruling 59); the
   statements that `parA` (task 2.19), adding a goal and adding a human do not lead out of it, and
-  that the first domain is contained in it (ruling 62); the axioms of part (e) whose wording says
+  that the Round domain is contained in it (ruling 62); the axioms of part (e) whose wording says
   "one step later" read in time; the levels T and L weighted by time; the candidate axiom of time
   refinement (inserting an event of duration 0 that changes nothing else, or splitting a wait,
   leaves the metrics unchanged). Open, by hand: that capability depending only on the law of the
   hitting time forces f ∘ F affine in Proposition 1; that Proposition Z2 holds on the domain.
   Status: added under ruling 56 (13 December 2026); before Checkpoint 2, since the statements of
   part (e) are stated on both domains.
-  Phase 1 (13 December 2026): specification `notes/main-domain.md`. Findings (by hand): without the
-  round clauses the first domain is a strict part of the main domain (ruling 56's "its part without
+  Phase 1 (13 December 2026): specification `notes/tick-domain.md`. Findings (by hand): without the
+  round clauses the Round domain is a strict part of the Tick domain (ruling 56's "its part without
   events of duration 0" needs the round clauses and coverage, under which `parA` leads out:
   question QM1); durations are fixed when an event starts; dependence on the law of the hitting
   time ((C1c)) with continuity forces C to be a strictly increasing transform of formula (1);
@@ -4610,12 +4608,12 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   under weak coverage `parA` is partial, and goal persistence restores closure; under weak coverage
   (I6a) forces f = αx^ζ; the conflicts of (I7) remain.
   Ruling 62: QM2 in the instant reading (T reads P at every instant, the time waited in the state);
-  QM1 by the default, no round clauses; the first domain is contained in the main domain.
-  Phase 2 (13 and 14 December 2026; `notes/main-domain.md`, Section 8): five trial files,
-  `Trial/Power/MainDomain.lean` (all proved, among them the inclusion of the members of the first
-  domain with a time horizon, `IsSync.toMain`),
-  `MainModel.lean`, `Trial/Parallel/MainProduct.lean`, `Trial/Power/MainReadings.lean` (for the
-  planned basis of ruling 63) and `MainExamples.lean`; 15 `sorry`; through the gate. Findings:
+  QM1 by the default, no round clauses; the Round domain is contained in the Tick domain.
+  Phase 2 (13 and 14 December 2026; `notes/tick-domain.md`, Section 8): five trial files,
+  `Trial/Power/TickDomain.lean` (all proved, among them the inclusion of the members of the Round
+  domain with a time horizon, `IsRound.toTick`),
+  `TickModel.lean`, `Trial/Parallel/TickProduct.lean`, `Trial/Power/TickReadings.lean` (for the
+  planned basis of ruling 63) and `TickExamples.lean`; 15 `sorry`; through the gate. Findings:
   coverage gives weak coverage only if the goal sets satisfy their laws (corrected form proved); a
   pair of persistent goals is not persistent in `parA`, and goal persistence restores the closure of
   weak coverage only at fresh start states (counterexamples by the kernel; corrected forms stated);
@@ -4664,7 +4662,7 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   decision 15 fixes them: everything over the generic field where possible (domain, abstract
   objects, operations, axioms, sufficiency, algebraic steps), necessity over ℝ. Steps, in this
   order; the statements of (a) to (c) are those of the trial of task 2.1:
-  (a) The first domain (decision 16): the paper's setting S-ADT under its coverage condition, that
+  (a) The Round domain (decision 16): the paper's setting S-ADT under its coverage condition, that
   is, discrete time, steps of equal length, a state that everyone observes at each step, many humans
   and one robot, a finite acyclic stochastic game form with terminal states, goal sets with coverage
   (G1). No discount factor belongs to the domain (the user's ruling, 3 December 2026; Section 4.7):
@@ -4673,7 +4671,7 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   a model type beside the core. That the paper's metrics on it agree with the framework's is task
   3.1 (Phase B).
   Amended by the batch (rulings 2, 12, 22 and 28; decision 16): a domain is a set of pairs of a
-  world model and the modeller's record; the models of the first domain are given directly with
+  world model and the modeller's record; the models of the Round domain are given directly with
   π_H(g_h) and π⁰_H, every goal has the volume 1, the move that ends a step has the law `fixed 1`,
   and the paper's candidate is defined on the models with a constant population.
   (b) The abstract objects: each level as a function on the models of the domain, with no formula
@@ -4782,7 +4780,7 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   proposes the statements (a) to (e) below; an independent check re-derived its proofs by hand
   and corrected two statements and several gaps (both private). Their conclusions are checked on
   random examples in exact arithmetic; none is a theorem yet (rule 7). Setting, for all of them:
-  two finite acyclic models of the first domain with one human; their synchronous product, in
+  two finite acyclic models of the Round domain with one human; their synchronous product, in
   which a component that has ended stays at its last state and the human's policy for a pair of
   goals is the product of the two component policies (one reading of the product, task 3.8 (b));
   equation (1) with one γ_h in (0, 1]; equation (2) with ζ ≥ 1. Δ_I = I(s¹, s²) − I(s¹) − I(s²) is
@@ -4848,12 +4846,12 @@ user's choice among the candidates. Until then a formula appears here only as a 
   special case; GAC, IP and PP agree; LP agrees under per-event aggregation (ρ = 1). The paper's
   goals are reach goals (sets of states, attained at the first visit). The statement fixes six
   points (Section 5.6). (a) The rank is derived from the paper's acyclicity; in examples over ℚ it
-  is supplied explicitly. (b) The models of the first domain are given directly with π_H(g_h) and
+  is supplied explicitly. (b) The models of the Round domain are given directly with π_H(g_h) and
   π⁰_H; the paper's setting is the special case `PaperSetting`: the believed behaviour is
   uncorrelated at the draws, and the players other than h do not react to the aim of h (rulings 4,
   12 and 22; Section 5.6). The earlier point (b), the product hypothesis with a chance sub-move for
   correlated behaviour, is overtaken. (c) There is no goal-averaging measure (ruling 3); the weight
-  of a goal is its volume, 1 for every goal of the first domain (ruling 12). (d) The continuation
+  of a goal is its volume, 1 for every goal of the Round domain (ruling 12). (d) The continuation
   value of GAC at a terminal state s is 1[s ∈ g], and those of the LP sum are derived from it; under
   the time integral of decision 2 the theorem reads "occupation form = κ · per-event form", with κ =
   (1 − γ_r)/ω_r. (e) The paper's results are stated for one discount factor γ_h common to all
@@ -4938,7 +4936,7 @@ user's choice among the candidates. Until then a formula appears here only as a 
   directed information ≤ `KlyubinEmpowerment`) applies to the project's IP. Part (b) starts after
   task 3.8 (h) has begun, with its statements put to the user first (rule 37).
 
-*Checkpoint 3.* Phase A: the first domain, the abstract objects, the operations and the paper's
+*Checkpoint 3.* Phase A: the Round domain, the abstract objects, the operations and the paper's
 axioms in the library, as reviewed at Checkpoint 2; the necessity results for the levels GAC, IP and
 PP, each with its domain and its realisation lemmas; question E2 settled by a theorem (an
 impossibility, or a corrected axiom with its proof); tasks 3.4 and 3.5; the user's choices recorded.
@@ -5903,7 +5901,7 @@ Ask each question when the stage in brackets begins, together with your proposal
     (ruling 42), and then withdrawn: no axiom is required, the table is a result (ruling 46). The
     third is answered (ruling 43): yes, the record. The batch was started before
     any was answered (ruling 37).
-15. (Stage 2, task 2.1 (d) and (e)) How the product of two models is repaired on the first domain as
+15. (Stage 2, task 2.1 (d) and (e)) How the product of two models is repaired on the Round domain as
     a predicate (decision 16, with the alternatives). Recommended: form the product along a matching
     of the movers. Answered (the user, 10 December 2026; ruling 39): along a matching of the movers.
 

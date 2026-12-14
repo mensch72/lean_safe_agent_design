@@ -34,10 +34,13 @@ and no name changed.*
 `NAMES.md`); no statement changed beyond the names. Where the prose says "legal", it means "a
 policy": on the menu, and a probability where the menu is not empty.*
 
+*14 December 2026: renamed by ruling 83: "first domain" is now the Round domain, "main domain" the
+Tick domain; `IsSync`, `IsMain` are now `IsRound`, `IsTick`.*
+
 **Revised for ruling 38 (10 December 2026): there are no time units.** Time is one real
 variable on a single scale for the whole project, and a duration is a non-negative real number.
 Versions up to 2.3 gave each model a time unit, stated fixed durations as whole numbers of it
-(`units`), tied the factors of two models to each other, and let a round of the first domain
+(`units`), tied the factors of two models to each other, and let a round of the Round domain
 take "one time unit". The user had not asked for any of this (the ruling says how it came in).
 
 - *What is rewritten*: Sections 2.1, 2.3, 2.4, 2.7 to 2.9, 2.11, 4.2 and 8.1 to 8.3, and items
@@ -47,12 +50,12 @@ take "one time unit". The user had not asked for any of this (the ruling says ho
   factors: both are given the same rate and the same function.
 - *What stays*: the duration belongs to the whole move; the discount factor of a move with the
   duration D at the rate ω is E e^(−ωD); the machinery takes a factor per move as an argument.
-- *The library follows*: `SafeAgents/Core/Wait.lean`, the toy example and the first domain.
+- *The library follows*: `SafeAgents/Core/Wait.lean`, the toy example and the Round domain.
   The statements of Sections 2.3, 2.4 and 2.7 to 2.9 are proved in
   `Trial/Models/Discount.lean` (step 4 of the batch).
 - *Marks.* The world model of Section 4.2 and the records of Sections 8.1 and 8.2 are in the
   library in the new form (`Trial/Models/World.lean`, `Trial/Power/Objects.lean`,
-  `Trial/Power/Sync.lean`; steps 5, 7 and 8 of the batch).
+  `Trial/Power/Round.lean`; steps 5, 7 and 8 of the batch).
 - *The record of the earlier checks*, Sections 12 to 15, speaks of the time unit, of `units`,
   of `FactorFits` and of tied factors as they stood in those versions.
 
@@ -77,7 +80,7 @@ How to read it.
   - Folder `lean-scratch-v2/`, written for this specification: `V2Time` (Sections 2.4, 2.7 to
     2.9), `V2Form` (Sections 2.5, 2.6, 3.2, 3.4, 3.5, 4.2, 5.3, 7.2), `V2Goals` (Sections 5,
     6), `V2Sync` (Sections 3.3, 8.2), `V2Objects` (Sections 2.5, 7, 8.1, 9.1: the discount
-    rule and the objects), `V21Sync` (Section 8.2, the laws of the record of the first domain)
+    rule and the objects), `V21Sync` (Section 8.2, the laws of the record of the Round domain)
     and `V21More` (Sections 2.8, 3.5, 6.3 and 7.2: the versions of `SameDiscount` for two
     units, `UncorrelatedAtDraws` and `PaperSetting`, the replacement candidate at blind spots
     with its defining equation, and the small statements of Section 7.3); and `V3Orders`
@@ -106,7 +109,7 @@ How to read it.
   model; x a state; (e, y) a draw, that is an event type and a pre-event state; a an action;
   m = (x; e, y, a, x′) a move; σ a state policy; d a duration, on the one time scale; ω a
   discount rate of a metric, per unit of time (ω_h in equation (1), ω_r in equation (4)); χ its
-  factor function, where χ d stands for e^(−ωd) (Section 2.7); ν a joint law of the first
+  factor function, where χ d stands for e^(−ωd) (Section 2.7); ν a joint law of the Round
   domain, one law of the humans' joint action for each state (the two declarations `IsJoint`
   and `stepLaw`, quoted from the port, write σ for it).
 - Two groups are kept apart. The **believed players** of a record are the movers of the kind
@@ -139,7 +142,7 @@ How to read it.
   the metrics, π_r. The behaviour of every other player,
   human or robot, is believed and stands in the record, as π_H(g_h) and π⁰_H; these are the
   believed players. For the analyst the
-  own movers are those whose policies the analyst varies (decision 13); in the first domain this is
+  own movers are those whose policies the analyst varies (decision 13); in the Round domain this is
   the one robot.
 - **Who is a human** may depend on the state, and a robot may be unsure of it. The relevant
   humans are therefore a function of the state (Section 6), and the uncertainty is part of the
@@ -620,7 +623,7 @@ it stands for d ↦ e^(−ωd) is a hypothesis (`Discount.Fits`, Section 8.1, ov
 numbers).
 
 - *What an example over the rational numbers states.* It needs χ at the durations that occur
-  only. In the first domain every round has the duration 1 (Section 2.11), and χ 1 is the
+  only. In the Round domain every round has the duration 1 (Section 2.11), and χ 1 is the
   paper's γ.
 - *Sums of durations.* A function χ : K → K with χ 0 = 1 and χ (a + b) = χ a · χ b for all
   a, b ≥ 0 exists over the real numbers (`expFactor ω`). Over the rational numbers there are
@@ -644,7 +647,7 @@ the robot one and every human the other (`DiscountRule.paper`).
 
 - The factor function χ is read by the pieces `fixed` and `cut`. The rate ω itself is read by
   the pieces `clock` and `cut`, and by `length`. In a model whose laws are made of `fixed`
-  only, as in the first domain, the rate does not occur.
+  only, as in the Round domain, the rate does not occur.
 - In the paper's candidate the capability of equation (1) reads the humans' entry, (ω_h, χ_h);
   so do GAC, IP, the count and PP, which are built from it. TP and LP read in addition the
   robot's entry, (ω_r, χ_r), for the sum of equation (4) (Section 6.6). Other candidates may
@@ -733,7 +736,7 @@ theorem clock_split [Field K] (ω : K) (χ : K → K) {Λ d s : K} (hs : s ≠ 1
   **[proved in the library]** The first needs the equation χ (a + b) = χ a · χ b for the two
   durations (Section 2.7), which `expFactor ω` satisfies; the second holds for every χ. Over
   the real numbers they give `fixed_seq_sameDiscount` and `clock_split_sameDiscount`.
-- `InstantSubmoves` and the clauses of the first domain keep literal equality
+- `InstantSubmoves` and the clauses of the Round domain keep literal equality
   (`= WaitLaw.none`, `= WaitLaw.fixed 1`), which the images of the interpretation satisfy by
   definition.
 - *Withdrawn with the time units:* `SameDiscountTied` and `SameDiscountReal`, the versions for
@@ -808,14 +811,14 @@ the mixture is finite and there are no cycles, by the rank law.
   against {3/8, 3/8} (the mathematics review, item 12).
 - The conditional probabilities depend on the behaviour at the eliminated states (Section 1.3).
 
-### 2.11 The first domain, and products
+### 2.11 The Round domain, and products
 
-- In the first domain the move that ends a round has the law `fixed 1`, the sub-moves before it
+- In the Round domain the move that ends a round has the law `fixed 1`, the sub-moves before it
   `none` (`toGame_hold_waypoint`, `toGame_hold_sub`, `toGame_hold_wf`, `toGame_instantSubmoves`,
   **[proved in scratch]** for the interpretation of Section 8.2, with no hypothesis).
-- Every round of a model of the first domain has the duration 1 on the one time scale
+- Every round of a model of the Round domain has the duration 1 on the one time scale
   (ruling 38): this is a clause of the interpretation (`toGame`, Section 8.2) and of the
-  predicate `IsSync` (Section 8.3). The paper's factor per step, γ, is the factor of the
+  predicate `IsRound` (Section 8.3). The paper's factor per step, γ, is the factor of the
   duration 1: χ 1 for a factor function χ, and e^(−ω) for a rate ω over the real numbers. A
   domain whose rounds have another duration d is the same with `fixed d`; it is not specified
   here.
@@ -850,11 +853,11 @@ the mixture is finite and there are no cycles, by the rank law.
 | `Bridges/Mathlib.lean`: `stepAtPMF` | with `hw : G.UnitWeight w` and a state policy that is legal at the draws |
 | `Examples/Toy.lean`: `disc`, `occ` | `hold` (`fixed 1` on the move that ends the event, `none` before); under `WaitLaw.discount 0 fun _ => 9/10` the same values at the states between events; inside the event the values carry the factor of the move that ends it (`gac` at `sL` and `sR`: 9/20 and 9/25, formerly 1/2 and 2/5) |
 | `Trial/Power/Waypoints.lean`: `nextWaypointAt ω π`, `nextWaypointAt_eq` | `nextWaypointAt w σ`; the same equation |
-| `Trial/Power/Sync.lean`: `toGame F factor mass` and its statements | `toGame F` (Section 8.2); no hypotheses on `factor` and `mass`; `toGame_nextWaypointAt` with the factor δ(`fixed 1`) |
-| `Trial/Power/Operations.lean`: `syncProd`; `IsSync.prod_nextWaypointAt` | `hold` of the first component; the statement without discounting |
+| `Trial/Power/Round.lean`: `toGame F factor mass` and its statements | `toGame F` (Section 8.2); no hypotheses on `factor` and `mass`; `toGame_nextWaypointAt` with the factor δ(`fixed 1`) |
+| `Trial/Power/Operations.lean`: `syncProd`; `IsRound.prod_nextWaypointAt` | `hold` of the first component; the statement without discounting |
 
 Corrections of the counts of Version 1 (the Lean review, item 12): the fields `occ` are also
-filled in `Trial/Power/Sync.lean` and read in `Trial/Power/Operations.lean`; of the 141
+filled in `Trial/Power/Round.lean` and read in `Trial/Power/Operations.lean`; of the 141
 declarations of `Core/Fin.lean`, 24 have no parameter `Rate`; the table of Version 1 named 32
 declarations with a rate, not 27, and five of them change in substance (`EventGameForm`, `WF`,
 `InstantSubmoves`, `mapK`, `wf_mapK_iff`).
@@ -1066,9 +1069,10 @@ class WaitWF (D : Type) where
   `[DecidablePred (WaitWF.WF : D → Prop)]`; the twelve statements that assume `G.WF` ask `[WaitWF
   D]`, and so does `PrefixWeightAgrees`.
 - `InstantSubmoves` reads `G.hold m = NoWait.noWait` and asks `[NoWait D]`, no order on `K`:
-  `toGame_instantSubmoves` of `Trial/Power/Sync.lean` holds over a semiring. With one class for both
-  fields, whose instance for the finite family needs `[PartialOrder K]` (for `WaitLaw.WF`), that
-  statement does not elaborate over a semiring **[checked]** (a Lean experiment with such a class).
+  `toGame_instantSubmoves` of `Trial/Power/Round.lean` holds over a semiring. With one class for
+  both fields, whose instance for the finite family needs `[PartialOrder K]` (for `WaitLaw.WF`),
+  that statement does not elaborate over a semiring **[checked]** (a Lean experiment with such a
+  class).
 - The finite family is an instance of both: `noWait` is `WaitLaw.none` (over `[One K]`), `WF` is
   `WaitLaw.WF` (over `[Semiring K] [PartialOrder K]`), and well-formedness is decidable over a
   linear order through `WaitLaw.wfB_iff` (`WaitLaw.decWaitWF`). The equations `WaitLaw.noWait_eq`
@@ -1088,7 +1092,7 @@ from its source to its landing state (`fixed` is `WaitLaw.fixed` for the finite 
 sub-move leaves the time unchanged. Under `InstantSubmoves` a sub-move has the law `NoWait.noWait`,
 for the finite family `WaitLaw.none`, which is not `WaitLaw.fixed 0`; the fixed duration on every
 move would, with `InstantSubmoves`, exclude every form of the finite family with a sub-move (the
-toy, the first domain) **[proved in scratch]**. A model is brought into this form by splitting its
+toy, the Round domain) **[proved in scratch]**. A model is brought into this form by splitting its
 states by the times at which they are reached and its moves by their durations: the toy reaches
 `lose` at the times 1 and 3 and has no time function without the split **[proved in scratch]**. The
 age of a pending wait is then the current time minus the time at which the wait began, read from the
@@ -1245,7 +1249,7 @@ correlation at one point.
   same action for sure. The joint policy reads information states only. So the earlier draw must
   be in the tuple of information states.
 - Today nobody's information changes inside an event (`toGame.info := fun _ x => x.base`, and
-  the clause `hidden` of `IsSync` holds of every mover). Then only products can be written: for
+  the clause `hidden` of `IsRound` holds of every mover). Then only products can be written: for
   today's interpretation "reads the information states" and "is a product" are equivalent
   (**[proved in scratch]**, the Lean review, `toGame_readsInfo_iff_uncorrelated`).
 - **The repair: every mover's information state records its own sub-move of the current event,
@@ -1264,16 +1268,16 @@ correlation at one point.
   item 16). (Confirmed by the user on 10 December 2026: ruling 43.)
 
 ```lean
-def info' : SyncMover n → SyncState St Ar Ah → St × Option Ah
+def info' : RoundMover n → RoundState St Ar Ah → St × Option Ah
   | .human k, y => (y.base, (subs y)[k.val]?)
   | _, y => (y.base, none)
 
-@[reducible] def sig2 (F : SyncForm n St Ar Ah K) [DecidableEq St] [DecidableEq Ar]
+@[reducible] def sig2 (F : RoundForm n St Ar Ah K) [DecidableEq St] [DecidableEq Ar]
     [DecidableEq Ah] : GameSig where
-  M := SyncMover n
-  E := SyncMover n
+  M := RoundMover n
+  E := RoundMover n
   B := St × Option Ah
-  A := SyncAct Ar Ah
+  A := RoundAct Ar Ah
   kind := F.sig.kind
   owner := id
   menu := fun e b => F.sig.menu e b.1
@@ -1283,8 +1287,8 @@ def info' : SyncMover n → SyncState St Ar Ah → St × Option Ah
 information; the robot and chance learn nothing inside a round, and nobody learns the robot's
 action; the tuple of the humans' information states determines the state of the round and the
 sub-moves made (`info'_hidden`, `info'_no_robot_action`, `info'_tuple_determines`, by the Lean
-review; `recorded_infoTuple`). **[proved in the library]** (`Trial/Power/Sync.lean`, step 7 of
-the batch, where `info'` is `SyncState.info` and `sig2 F` is `F.sig`; Section 10.4).
+review; `recorded_infoTuple`). **[proved in the library]** (`Trial/Power/Round.lean`, step 7 of
+the batch, where `info'` is `RoundState.info` and `sig2 F` is `F.sig`; Section 10.4).
 
 **The conditional laws.** A joint law d of the humans' joint action becomes, move by move, the
 law of the next entry given the earlier ones. Where the earlier ones have the mass 0, the law of
@@ -1476,8 +1480,8 @@ mover of the group, the law of the action is a function of that mover's own info
   `Staged.linear`. `Profile` stays, for own policies and for individuals. The Lean review ported
   `Core/Fin.lean` and `Metrics/Goals.lean` (since task 2.18 `Models/Goals.lean` and
   `Power/Metrics.lean`) with every proof kept.
-- First domain: `SyncForm.sig` (the information states), `toGame.info`, `toProfile` (an
-  individual policy reads the first component), the clause `hidden` of `IsSync` (for movers
+- Round domain: `RoundForm.sig` (the information states), `toGame.info`, `toProfile` (an
+  individual policy reads the first component), the clause `hidden` of `IsRound` (for movers
   other than the owner of the sub-move) and its uses in `Trial/Power/Operations.lean`.
 - Design principle 1 ("a correlated joint choice needs a chance sub-move") and requirement R6
   are reworded (Section 10.1).
@@ -1617,7 +1621,7 @@ def GoalSet.Unweighted [One K] (𝒢 : GoalSet Γ A X K) : Prop :=
 **[compiled]**
 
 - *Listed state-set goals*: finitely many labels, each with a target set and a volume. The aim
-  of a goal is the goal. In the first domain every volume is 1 (ruling 12).
+  of a goal is the goal. In the Round domain every volume is 1 (ruling 12).
 - *The trajectory goal set of a world model*, with cells indexed by labels C and the precision
   p₀: the goals are the finite sequences of cells of positive measure; the volume of a sequence
   is the product of Ψ(cell)/p₀ over its cells; its aims are its cells. It is well-formed for
@@ -1654,7 +1658,7 @@ def GoalSet.Unweighted [One K] (𝒢 : GoalSet Γ A X K) : Prop :=
 
 The capability of a sequence goal is derived leg by leg. A leg is the policy in force while a
 cell is the next target, with that cell. (The word "stage" is kept for the stage of a round in
-the first domain and for the stages of the plan.)
+the Round domain and for the stages of the plan.)
 
 ```lean
 abbrev Leg (S : GameSig) (X K : Type) : Type := StatePolicy S X K × (X → Bool)
@@ -1939,15 +1943,15 @@ theorem HumanModel.OthersAsJoint.ignoreAim [DecidableEq S.M] [Semiring K]
   other human does in the event is the same in both orders. **[checked]** (script
   `others_marginal.py`: this example, and the marginal law in every order of the sub-moves for
   1644 random laws, exact).
-- **In the first domain** the two properties are statements about the believed joint laws
+- **In the Round domain** the two properties are statements about the believed joint laws
   themselves: the marginal law of the actions of the humans other than h (`OthersIgnoreGoal`
-  and `OthersAsJoint` of a `SyncModel`, Section 8.2). That the property of the interpreted
-  record is equivalent to the one of the first domain is not proved; it is an obligation of the
+  and `OthersAsJoint` of a `RoundModel`, Section 8.2). That the property of the interpreted
+  record is equivalent to the one of the Round domain is not proved; it is an obligation of the
   batch (Section 11.2). **[one route]**
 - *A limit.* The players other than h include the modeller's own movers, chance and the
   ambiguity agent. Where a player sees inside an event what h has done, its action depends on
   the aim of h through the action of h, and the property fails although the player's rule is
-  the same. In the first domain the sub-moves are hidden and this does not arise. A property
+  the same. In the Round domain the sub-moves are hidden and this does not arise. A property
   for forms with visible sub-moves is not designed.
 
 ```lean
@@ -1964,7 +1968,7 @@ def HumanModel.TrajectoryGoals [DivisionRing K] [LT K]
 ```
 
 **[compiled]** *Uncorrelated*; *unweighted* (every goal of every relevant human has the volume
-1; the first domain); and *trajectory goals with one yardstick* (Sections 4.2 and 5.2).
+1; the Round domain); and *trajectory goals with one yardstick* (Sections 4.2 and 5.2).
 
 **The paper's setting, as a property of a record.**
 
@@ -1991,7 +1995,7 @@ def HumanModel.PaperSetting [DecidableEq S.M] [Semiring K] (H : HumanModel S F A
   record (`cond_isPolicy`). States that are terminal need no clause: the form makes no draw there.
   Version 2.2 asked it of every human and every label. Then a model of the paper's form could
   fail `PaperSetting` through a correlated law at a label that is no goal of anyone, which the
-  laws of the first domain do not constrain (the check of Version 2.2, finding 7).
+  laws of the Round domain do not constrain (the check of Version 2.2, finding 7).
 
 The paper's equation (1) reads a product: the policy of h for its goal, and one policy of the
 others that does not depend on that goal. Inside the framework this is two properties together:
@@ -2034,7 +2038,7 @@ and `AvgReadsInfo`, goes without a successor (ruling 3); `stateWeight` goes (Sec
 
 The candidate metrics are those of equations (1) to (5) of the paper (plan Section 3.3), with
 the pair "π_h(g_h), π_{−h}" replaced by π_H(g_h), and with π⁰_H where the paths are generated.
-In the paper's setting, which is the first domain (states s, terminal states 𝒮^⊤, goals that are
+In the paper's setting, which is the Round domain (states s, terminal states 𝒮^⊤, goals that are
 sets of states, every step of the duration 1):
 
 ```text
@@ -2082,7 +2086,7 @@ sets of states, every step of the duration 1):
   argument at s′".
 - The paper does not consider a changing population, so the domain of this candidate is
   restricted to models with a constant population: the argument names the same humans at every
-  state (in the first domain one list, by default all humans). ℋ in (3) is then that one list,
+  state (in the Round domain one list, by default all humans). ℋ in (3) is then that one list,
   and the question below does not arise.
 - **Candidates for a varying population.** Three are named; none is chosen.
   - (A) *All humans, alive or not.* The sum in (3) runs, at every state, over every human that
@@ -2145,7 +2149,7 @@ not choosing, since goals can be attained after death (ruling 46).
   that axiom, where the kernels may change because the dead human no longer acts while the other
   humans' terms keep their law, (A), (B) and (C) all fail (a death raises L where the living
   human was believed to choose noisily, or to walk into a worse state).
-- Beyond the first domain, this note gives the general form of (1) only: a weight for each move
+- Beyond the Round domain, this note gives the general form of (1) only: a weight for each move
   in place of γ_h for each step (Section 2.6), a sequence goal leg by leg (Section 6.4), and
   the numbers at blind spots in the replacement candidate (Section 7.2). The sum of (2) becomes
   the integral over the goal set with its volumes (Section 5.4).
@@ -2193,7 +2197,7 @@ humans a and b of equal power at step 1, raising a's power at step 0 and lowerin
 **The orders.** Four things are aggregated: the goals g, the humans h, the time t and the
 trajectories u. Goals come first in every order here, since a capability is one goal's and
 individual power aggregates one human's goals at one state. Along a trajectory s_≥t, in the
-notation of the first domain, a human's discounted powerlessness and individual trajectory power
+notation of the Round domain, a human's discounted powerlessness and individual trajectory power
 are
 
 ```text
@@ -2254,7 +2258,7 @@ death" fails as it does for (B); and the motive of ruling 36 needs later cohorts
 the proposed axiom "the unborn do not count" forbids.
 
 **Types** (Section 8.1). The objects per human, `ITPObject` and `ILPObject` and their versions of
-the first domain, are new and **[compiled]**. The aggregates across humans in the orders (t h u)
+the Round domain, are new and **[compiled]**. The aggregates across humans in the orders (t h u)
 and (t u h) have the types of `TPObject` and `LPObject`, which do not force a level to read the
 level below. The orders through lives do not have the paper's chain GAC, IP, PP, TP, LP, so the
 paper's axioms (P0), (T1) and (L1), which say that each level reads only what the level below
@@ -2321,10 +2325,10 @@ def HumanModel.PosWeights [Zero K] [LT K] (H : HumanModel S F A X K) : Prop :=
   GAC, IP and the count have no use for it. The types do not forbid it, since every object takes
   the whole record, and no property says that an object ignores the weight: no statement needs
   one.
-- *The first domain stays unweighted*, as in the paper. A `SyncModel` has no weights; its record
-  `toHumanModel` gives every mover the weight 1 (`toHumanModel_unitWeights`), and the first
-  domain as a predicate asks this (the new clause `IsSync.unitWeights`). So does the main
-  domain, which repeats the record clauses of the first (`IsMain.unitWeights`; ruling 56).
+- *The Round domain stays unweighted*, as in the paper. A `RoundModel` has no weights; its record
+  `toHumanModel` gives every mover the weight 1 (`toHumanModel_unitWeights`), and the Round
+  domain as a predicate asks this (the new clause `IsRound.unitWeights`). So does the Tick
+  domain, which repeats the record clauses of the Round domain (`IsTick.unitWeights`; ruling 56).
 - *Operations.* Adding a goal keeps the weights. The products of two records (`HumanModel.prod`,
   `HumanModel.par`) take the weights of the first component, whose movers are those of the
   product: a matched pair of players stands for one group of humans, so the weights are not
@@ -2337,7 +2341,7 @@ def HumanModel.PosWeights [Zero K] [LT K] (H : HumanModel S F A X K) : Prop :=
   `weight : S.M → K := fun _ => 1`, only if `One K` is available where the structure is
   declared. `HumanModel` would then take `[One K]`, and so would every declaration that names
   the type, among them some that ask nothing of K today: `HumanModel.believed`, `aimed`,
-  `plain`, the structure `MainSit`, `GenDomain`, records over goal families without volume.
+  `plain`, the structure `TickSit`, `GenDomain`, records over goal families without volume.
   Recommended: no default in Lean. Every builder of a record states the weight (all builders of
   the trial give 1), and the property `UnitWeights` names the default. The name `Unweighted` is
   taken: `HumanModel.Unweighted` says that every goal of every relevant human has the volume 1
@@ -2345,7 +2349,7 @@ def HumanModel.PosWeights [Zero K] [LT K] (H : HumanModel S F A X K) : Prop :=
 - (c) *Positivity as a law, or as a hypothesis.* As a clause of `HumanModel.WF` every proof of
   the laws would have to show 0 < 1, which does not follow from the instances of `WF`
   (`[Semiring K] [PartialOrder K]`: the order need not fit the ring), so the existing proofs
-  (`SyncModel.toHumanModel_wf` and the operations) would need stronger instances. The laws are
+  (`RoundModel.toHumanModel_wf` and the operations) would need stronger instances. The laws are
   those an evaluation needs, and an evaluation needs no positive weights. Recommended: a named
   property, `PosWeights` (positive at the counted players), a hypothesis of the statements that
   need it, the weighted readings of Section 8.1a.
@@ -2356,7 +2360,7 @@ def HumanModel.PosWeights [Zero K] [LT K] (H : HumanModel S F A X K) : Prop :=
   order where the structure is declared, as in (b).
 
 **[compiled]** in the library (`Trial/Models/Humans.lean`; the builders in
-`Trial/Power/Data.lean`, `Trial/Power/Sync.lean`, `Trial/Power/Operations.lean` and
+`Trial/Power/Data.lean`, `Trial/Power/Round.lean`, `Trial/Power/Operations.lean` and
 `Trial/Parallel/Product.lean`); `toHumanModel_unitWeights`, `prod_unitWeights` and
 `par_unitWeights` are **[proved in the library]**.
 
@@ -2521,7 +2525,7 @@ mention of the replacement in this note and in `model-families.md` refers to thi
   C(t) = 1 in both, but C(x) = B(t) is 0 in M and 1/2 in M′. Cut at t, the model with the number
   C(t) = 1 there gives C(x) = 1 for both; with B(t) it gives 0 and 1/2. **[proved on paper]**
   (this computation); the check found it with exact arithmetic.
-- *In the first domain C suffices.* Its targets are sets of round states, and every move into a
+- *In the Round domain C suffices.* Its targets are sets of round states, and every move into a
   round state is the chance move that ends the round, a waypoint move. So hit = 1 wherever a
   move lands in the target, and B is never read there.
 
@@ -2908,7 +2912,7 @@ the action and the next aspiration jointly (question C26).
    (passive or adversarial; plan decision 13), then with ρ = 1 the constraint LP ≥ ℓ is the
    one-sided aspiration E Σ_u γ_r^(u−t) 2^(−η P(x_u)) ≤ 2^(−ℓ), which holds at the state where it
    is given (question C27 asks whether a bound at every reachable state is wanted instead; question
-   B1 concerns the normalisation of ℓ). That form is the first domain's; outside it the form of (4)
+   B1 concerns the normalisation of ℓ). That form is the Round domain's; outside it the form of (4)
    in Section 6.6 replaces it, and in continuous models the integral over real time (plan
    decision 2; Section 2.13).
 5. *Not knowing the present state* (ruling 23; open). The guarantee is at a state. The plan's
@@ -2947,7 +2951,7 @@ this. Nothing here is compiled or proved.
 formalisation, a function of its history; item 3 agrees and adds that the robot's own models do
 not hold it. Task 2.16, the trial of the rule, is unchanged.
 
-## 8. The abstract objects, the first domain, the operations, the paper, two axioms
+## 8. The abstract objects, the Round domain, the operations, the paper, two axioms
 
 ### 8.1 The abstract objects
 
@@ -3049,31 +3053,31 @@ structure GACObjectAt (K : Type) (D : GameSig → Type → Type) where
     HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → (S.M → Γ → D S X) →
       Profile S K → S.M → Γ → X → K
 
-structure SyncGACObject (K : Type) where
+structure RoundGACObject (K : Type) where
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → Γ → St → K
-structure SyncIPObject (K : Type) where
+    RoundModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → Γ → St → K
+structure RoundIPObject (K : Type) where
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → K
-structure SyncCountObject (K : Type) where
+    RoundModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → K
+structure RoundCountObject (K : Type) where
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → K
-structure SyncPPObject (K : Type) where
+    RoundModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → K
+structure RoundPPObject (K : Type) where
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → K
-structure SyncTPObject (K : Type) where
+    RoundModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → K
+structure RoundTPObject (K : Type) where
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → List St → K
-structure SyncLPObject (K : Type) where
+    RoundModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → List St → K
+structure RoundLPObject (K : Type) where
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → K
+    RoundModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → K
 ```
 
 **[compiled]** in the library (the twelve objects and `GACObjectAt`; step 8).
 
 For the other orders of aggregation (Section 6.7, ruling 36) four objects per human are added: a
 human's power along one trajectory and over time and trajectories, with their versions of the
-first domain. The aggregates across humans in those orders have the types of `TPObject` and
+Round domain. The aggregates across humans in those orders have the types of `TPObject` and
 `LPObject`.
 
 ```lean
@@ -3085,12 +3089,12 @@ structure ILPObject (K : Type) where
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
     HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K → Profile S K →
       S.M → X → K
-structure SyncITPObject (K : Type) where
+structure RoundITPObject (K : Type) where
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → List St → K
-structure SyncILPObject (K : Type) where
+    RoundModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → List St → K
+structure RoundILPObject (K : Type) where
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → K
+    RoundModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → K
 ```
 
 **[compiled]** in the library (step 8; before in the scratch file `V3Orders`). As in `LPObject`,
@@ -3100,12 +3104,12 @@ the second profile of `ILPObject` generates the law of the paths.
   rule, the modeller's own policy, then what it evaluates. Every object takes the whole rule;
   which entries it reads is its own (in the paper's candidate GAC, IP, the count and PP read
   the humans' entry, TP and LP in addition the robot's; Section 2.7).
-- The objects of the first domain take no discount rule: every round of every model of that
+- The objects of the Round domain take no discount rule: every round of every model of that
   domain has the duration 1 (Section 2.11), so the factors of a round are fixed with the
-  object. Their signatures are those of today with the new `SyncModel`.
+  object. Their signatures are those of today with the new `RoundModel`.
 - *The aggregating objects take the humans whose power counts* (ruling 12): PP, TP and LP an
   argument of type X → List S.M, by default the record's field `relevant`; their versions of
-  the first domain, whose population is constant, one list of type List (Fin n). Which of
+  the Round domain, whose population is constant, one list of type List (Fin n). Which of
   those humans an object sums at which state is the rule of its candidate, (A), (B) or (C) of
   Section 6.6 (ruling 28; the combination is a reading). Version 2.1 gave PP, TP and LP one
   list and used it at every later state, which fixed candidate (C); Version 2.2 removed the
@@ -3142,8 +3146,8 @@ noncomputable example [Field K] {Γ A : Type} (W : WorldModel S X K)
 
 Ruling 57: the metric's discount rule is a component of each general object, which gives, for
 each model, its rule; `val` no longer takes a rule. "The same rates in all models of one
-modeller" (ruling 20 (ii)) is a property of that component. The objects of the first domain
-(`SyncGACObject` and the others) are unchanged: they take no rule. Ruling 58: the general objects
+modeller" (ruling 20 (ii)) is a property of that component. The objects of the Round domain
+(`RoundGACObject` and the others) are unchanged: they take no rule. Ruling 58: the general objects
 of the levels P, T and L may read the weights of the record (Section 6.8).
 
 ```lean
@@ -3191,7 +3195,7 @@ The other eight general objects (`IPObject`, `CountObject`, `PPObject`, `TPObjec
 **Choices.**
 
 - (a) *On what the component depends.* Three forms: (a1) the types only,
-  `∀ S X, DiscountRule S X K` (the family that `Trial/Power/MainReadings.lean` fixed with its
+  `∀ S X, DiscountRule S X K` (the family that `Trial/Power/TickReadings.lean` fixed with its
   readings, also named `RuleFamily`); (a2) the world model; (a3) the world model and the record.
   Recommended: (a2). A rule speaks of persons and states, which the world model fixes, and a
   rate that depends on the state (ruling 27) may read what the model says of a state. It does
@@ -3218,17 +3222,17 @@ The other eight general objects (`IPObject`, `CountObject`, `PPObject`, `TPObjec
   rule, but no statement needs it, so no property says it.
 
 **The weights in the levels P, T and L** (ruling 58). The readings of the paper's axioms are
-unweighted, as the paper is. The main domain asks unit weights (`IsMain.unitWeights`), so the
-readings of `Trial/Power/MainReadings.lean` read P, T and L at the weights 1 without a further
+unweighted, as the paper is. The Tick domain asks unit weights (`IsTick.unitWeights`), so the
+readings of `Trial/Power/TickReadings.lean` read P, T and L at the weights 1 without a further
 hypothesis; the one reading of P on the general domain, (P8-Z), asks `UnitWeights` of both
 records. The weighted readings are written for the general layer:
 `WPPAtGen`, `WTPAtGen` and `WLPAtGen` (`Trial/Power/Axioms/Weighted.lean`) are the realised
 weighted profiles with the record's weights, under `PosWeights`, and the readings of the
-namespace `Weighted` apply to them. The weighted objects of the first domain as a type
-(`SyncWPPObject`, `SyncWTPObject`, `SyncWLPObject`) keep their explicit weights
+namespace `Weighted` apply to them. The weighted objects of the Round domain as a type
+(`RoundWPPObject`, `RoundWTPObject`, `RoundWLPObject`) keep their explicit weights
 `wt : Fin n → K`. The link: these are the weights of the counted players in the interpreted
 record with those weights, `M.toHumanModelW wt` (`toHumanModelW_weight`); with the weights 1
-it is the record of the first domain (`toHumanModelW_one`); and admissible weights
+it is the record of the Round domain (`toHumanModelW_one`); and admissible weights
 (`WeightsOK wt`) are the positive weights of that record, for a nonempty type of states
 (`weightsOK_iff`).
 
@@ -3236,18 +3240,18 @@ it is the record of the first domain (`toHumanModelW_one`); and admissible weigh
 
 - `Trial/Power/Objects.lean`: the nine general objects; new `RuleFamily`,
   `DiscountRule.AgreeAlong`, `RuleFamily.SameAlong`, `RuleFamily.paper`, `paper_sameAlong`.
-- `Trial/Power/MainReadings.lean`: its own `RuleFamily` goes, and every reading and claim loses
+- `Trial/Power/TickReadings.lean`: its own `RuleFamily` goes, and every reading and claim loses
   the argument ρ (`capv` to `lpv`, `tickSeq`, the levels C to L, `AxiomR0`). They ask nothing
-  of the weights, which are 1 on the main domain.
-- `Trial/Power/MainDomain.lean`: `IsMain` has the clause `unitWeights`; `IsSync.toMain`,
-  `isSync_iff_main` and `IsMain.addGoal` keep their form.
+  of the weights, which are 1 on the Tick domain.
+- `Trial/Power/TickDomain.lean`: `IsTick` has the clause `unitWeights`; `IsRound.toTick`,
+  `isRound_iff_tick` and `IsTick.addGoal` keep their form.
 - `Trial/Power/Axioms/Parallel.lean`: (I7p), (I7-S), (I7-Z), (P8-Z), (I6-D), `IPSumFormGen`,
   `IPSeparableGen` and `IPPaperFormGen` lose the pair `dr dh`; `paperGAC` takes a rule family;
   `FirstTheoremIPZ` reads `paperGAC (RuleFamily.paper dr (Discount.ofRate ω))`; (P8-Z) asks
   unit weights. `GenDomain` moves to `Trial/Power/Axioms/Common.lean`.
 - `Trial/Power/Bases.lean`: `GACObject.passive` keeps the rule of C; `GACObject.IsAdversarialOf`
   compares the values of B and C and asks that B has the rule of C.
-- `Trial/Models/Humans.lean` and the builders of records (Section 6.8); `IsSync` has the clause
+- `Trial/Models/Humans.lean` and the builders of records (Section 6.8); `IsRound` has the clause
   `unitWeights`.
 - `Trial/Power/Axioms/Weighted.lean`: the link and the weighted realisations on the general
   layer.
@@ -3255,7 +3259,7 @@ it is the record of the first domain (`toHumanModelW_one`); and admissible weigh
 **Meaning.** Where an axiom quantified over a rule, or fixed one (the paper's pair, the family of
 the readings), and evaluated the object at it, it now reads the object's own rule. An object
 evaluated at one fixed rule is an object with that rule, and conversely, so these statements say
-what they said. Three statements change their scope: (1) `IsSync` and `IsMain` ask unit
+what they said. Three statements change their scope: (1) `IsRound` and `IsTick` ask unit
 weights; the records they admit are the former records with the weight 1 added, so the
 readings on these domains say what they said; (2) (P8-Z) on the general domain asks unit
 weights of both records; for records with other weights, which did not exist before, it says
@@ -3266,10 +3270,10 @@ rule).
 **[compiled]** in the library (`Trial/Power/Objects.lean` and the files above);
 `paper_sameAlong` and the three statements of the link are **[proved in the library]**.
 
-### 8.2 The first domain as a type, and its interpretation
+### 8.2 The Round domain as a type, and its interpretation
 
 ```lean
-structure SyncModel (n : ℕ) (St Ar Ah Γ K : Type) extends SyncForm n St Ar Ah K where
+structure RoundModel (n : ℕ) (St Ar Ah Γ K : Type) extends RoundForm n St Ar Ah K where
   goals : Fin n → List Γ
   target : Γ → St → Bool
   cond : Fin n → Γ → St → FinDist K (List Ah)
@@ -3278,18 +3282,18 @@ structure SyncModel (n : ℕ) (St Ar Ah Γ K : Type) extends SyncForm n St Ar Ah
 
 def countingWeight [One K] (states : List St) : FinDist K St := ⟨states.map fun s => (s, 1)⟩
 
-def IsJoint [Semiring K] [PartialOrder K] (F : SyncForm n St Ar Ah K)
+def IsJoint [Semiring K] [PartialOrder K] (F : RoundForm n St Ar Ah K)
     (σ : St → FinDist K (List Ah)) : Prop :=
   ∀ s, F.terminal s = false →
     (σ s).IsProb ∧ ∀ as, (σ s).Charges as → F.JointAction s as
 
-def stepLaw [Mul K] (F : SyncForm n St Ar Ah K) (πr : St → FinDist K Ar)
+def stepLaw [Mul K] (F : RoundForm n St Ar Ah K) (πr : St → FinDist K Ar)
     (σ : St → FinDist K (List Ah)) (s : St) : FinDist K St :=
   (πr s).bind fun ar => (σ s).bind fun as => F.trans s ar as
 ```
 
 **[compiled]** (`IsJoint` and `stepLaw` stand in the port, file `SpecSync`, and write σ for a
-joint law; this note writes ν.) A model of the first domain is given directly with the two
+joint law; this note writes ν.) A model of the Round domain is given directly with the two
 kinds of believed behaviour (rulings 4 and 22): `cond h g`, which is π_H(g_h), the joint law of
 the humans' joint action while h has the goal g; and `joint`, which is π⁰_H. Each is one law of
 the joint action per state (Section 3.1). Goals are state-set goals with the volume 1, so the
@@ -3301,32 +3305,32 @@ consistency requirement.
 - The laws: the form is well-formed; no goal is listed twice; `joint` and every `cond h g` of a
   listed goal satisfy `IsJoint`; coverage. The product of individual policies on their menus is
   a joint law (`prodJoint_isJoint`), and the step law of a product is today's term
-  (`stepLaw_prodJoint`, by `rfl`). **[proved in the library]** (`Trial/Power/Sync.lean`,
+  (`stepLaw_prodJoint`, by `rfl`). **[proved in the library]** (`Trial/Power/Round.lean`,
   step 7).
 - **The interpretation** `toGame F` is today's, with two changes: the information map is
   `info'` over the signature `sig2 F` (Section 3.3), and
-  `hold := fun m => if m.e = SyncMover.chance then WaitLaw.fixed 1 else WaitLaw.none`. It has
+  `hold := fun m => if m.e = RoundMover.chance then WaitLaw.fixed 1 else WaitLaw.none`. It has
   no further arguments. **[compiled]**; the statements on `hold` and `InstantSubmoves` are
   **[proved in the library]** (Section 2.11; step 7).
 
 ```lean
-def recorded (F : SyncForm n St Ar Ah K) (t : (sig2 F).M → Option (sig2 F).B) : List Ah :=
-  (List.finRange n).filterMap fun j => (t (SyncMover.human j)).bind Prod.snd
+def recorded (F : RoundForm n St Ar Ah K) (t : (sig2 F).M → Option (sig2 F).B) : List Ah :=
+  (List.finRange n).filterMap fun j => (t (RoundMover.human j)).bind Prod.snd
 
-def toInfoPolicy [DivisionRing K] [DecidableEq K] (F : SyncForm n St Ar Ah K)
+def toInfoPolicy [DivisionRing K] [DecidableEq K] (F : RoundForm n St Ar Ah K)
     (ν : St → FinDist K (List Ah)) : InfoPolicy (sig2 F) K := fun e t =>
   match e with
   | .human k =>
-      match t (SyncMover.human k) with
-      | some b => (condNext (ν b.1) (recorded F t) (F.humanMenu k b.1)).map SyncAct.h
+      match t (RoundMover.human k) with
+      | some b => (condNext (ν b.1) (recorded F t) (F.humanMenu k b.1)).map RoundAct.h
       | none => FinDist.zero
   | _ => FinDist.zero
 
-def SyncModel.toHumanModel [Field K] [DecidableEq K] (M : SyncModel n St Ar Ah Γ K) :
-    HumanModel (sig2 M.toSyncForm) (GoalSet Γ Γ (SyncState St Ar Ah) K) Γ
-      (SyncState St Ar Ah) K where
-  own := fun i => decide (i = SyncMover.robot)
-  relevant := fun _ => (List.finRange n).map SyncMover.human
+def RoundModel.toHumanModel [Field K] [DecidableEq K] (M : RoundModel n St Ar Ah Γ K) :
+    HumanModel (sig2 M.toRoundForm) (GoalSet Γ Γ (RoundState St Ar Ah) K) Γ
+      (RoundState St Ar Ah) K where
+  own := fun i => decide (i = RoundMover.robot)
+  relevant := fun _ => (List.finRange n).map RoundMover.human
   goals := fun i =>
     match i with
     | .human h => GoalSet.listed (M.goals h)
@@ -3334,17 +3338,17 @@ def SyncModel.toHumanModel [Field K] [DecidableEq K] (M : SyncModel n St Ar Ah �
     | _ => GoalSet.listed [] (fun _ _ => false) fun _ => 1
   cond := fun i g =>
     match i with
-    | .human h => toInfoPolicy M.toSyncForm (M.cond h g)
-    | _ => toInfoPolicy M.toSyncForm M.joint
-  joint := toInfoPolicy M.toSyncForm M.joint
+    | .human h => toInfoPolicy M.toRoundForm (M.cond h g)
+    | _ => toInfoPolicy M.toRoundForm M.joint
+  joint := toInfoPolicy M.toRoundForm M.joint
 
-def SyncModel.toWorld [Semiring K] (M : SyncModel n St Ar Ah Γ K) :
-    WorldModel (sig2 M.toSyncForm) (SyncState St Ar Ah) K :=
-  { toGame M.toSyncForm with importance := M.weight.map SyncState.round }
+def RoundModel.toWorld [Semiring K] (M : RoundModel n St Ar Ah Γ K) :
+    WorldModel (sig2 M.toRoundForm) (RoundState St Ar Ah) K :=
+  { toGame M.toRoundForm with importance := M.weight.map RoundState.round }
 
-example [Semiring K] (M : SyncModel n St Ar Ah Γ K) :
-    M.toWorld.toEventGameForm = toGame M.toSyncForm ∧
-      M.toWorld.importance = M.weight.map SyncState.round :=
+example [Semiring K] (M : RoundModel n St Ar Ah Γ K) :
+    M.toWorld.toEventGameForm = toGame M.toRoundForm ∧
+      M.toWorld.importance = M.weight.map RoundState.round :=
   ⟨rfl, rfl⟩
 ```
 
@@ -3354,36 +3358,36 @@ the tuple of the humans' information states: human k draws from the conditional 
 given the recorded sub-moves (Section 3.3). The record of a model: the robot is the modeller's
 own mover; the relevant humans are the n humans at every state.
 
-**The map to a world model.** `toWorld` carries the weight of a model of the first domain to the
-states at which a round starts (`SyncState.round`) (the example, by `rfl`). Every round has the
+**The map to a world model.** `toWorld` carries the weight of a model of the Round domain to the
+states at which a round starts (`RoundState.round`) (the example, by `rfl`). Every round has the
 duration 1, by the field `hold` of `toGame` (Section 2.11). Version 2.1 took Ψ as an argument and
-said that a model of the first domain has no weight on its states; that contradicted ruling 25 and
+said that a model of the Round domain has no weight on its states; that contradicted ruling 25 and
 is corrected. The pair of `M.toWorld` and `M.toHumanModel` is the image of M in the general layer.
-The objects of the first domain do not read the weight: the goals are listed, with the volume 1.
+The objects of the Round domain do not read the weight: the goals are listed, with the volume 1.
 
 **The laws of the record.** `toHumanModel` satisfies the laws of Section 6.2 as printed, given
 one hypothesis:
 
 ```lean
-abbrev syncBelieved (F : SyncForm n St Ar Ah K) : (sig2 F).M → Bool :=
-  believed (sig2 F) fun i => decide (i = SyncMover.robot)
+abbrev roundBelieved (F : RoundForm n St Ar Ah K) : (sig2 F).M → Bool :=
+  believed (sig2 F) fun i => decide (i = RoundMover.robot)
 
-def ProbAtDraws [DivisionRing K] [DecidableEq K] [PartialOrder K] (F : SyncForm n St Ar Ah K)
+def ProbAtDraws [DivisionRing K] [DecidableEq K] [PartialOrder K] (F : RoundForm n St Ar Ah K)
     (ν : St → FinDist K (List Ah)) : Prop :=
-  ∀ x p, ((toGame F).pre x).Charges p → syncBelieved F p.1 = true →
-    ((toGame F).liftInfo (syncBelieved F) (toInfoPolicy F ν) p.1 p.2).IsProb
+  ∀ x p, ((toGame F).pre x).Charges p → roundBelieved F p.1 = true →
+    ((toGame F).liftInfo (roundBelieved F) (toInfoPolicy F ν) p.1 p.2).IsProb
 
 theorem toInfoPolicy_isPolicyOn [DivisionRing K] [DecidableEq K] [PartialOrder K]
-    (F : SyncForm n St Ar Ah K) {ν : St → FinDist K (List Ah)} (h : ProbAtDraws F ν) :
-    (toInfoPolicy F ν).IsPolicyOn (toGame F) (syncBelieved F)
+    (F : RoundForm n St Ar Ah K) {ν : St → FinDist K (List Ah)} (h : ProbAtDraws F ν) :
+    (toInfoPolicy F ν).IsPolicyOn (toGame F) (roundBelieved F)
 
-theorem SyncModel.toHumanModel_wf [Field K] [DecidableEq K] [PartialOrder K]
-    (M : SyncModel n St Ar Ah Γ K) (hj : ProbAtDraws M.toSyncForm M.joint)
-    (hc : ∀ h, ∀ g ∈ M.goals h, ProbAtDraws M.toSyncForm (M.cond h g)) :
-    M.toHumanModel.WF (toGame M.toSyncForm) GoalSet.toGoalFamily
+theorem RoundModel.toHumanModel_wf [Field K] [DecidableEq K] [PartialOrder K]
+    (M : RoundModel n St Ar Ah Γ K) (hj : ProbAtDraws M.toRoundForm M.joint)
+    (hc : ∀ h, ∀ g ∈ M.goals h, ProbAtDraws M.toRoundForm (M.cond h g)) :
+    M.toHumanModel.WF (toGame M.toRoundForm) GoalSet.toGoalFamily
 ```
 
-**[proved in the library]** (`Trial/Power/Sync.lean`, step 7; before in scratch, file
+**[proved in the library]** (`Trial/Power/Round.lean`, step 7; before in scratch, file
 `V21Sync`). Exactly what is and is not claimed:
 
 - *Proved without a hypothesis:* an interpreted policy puts mass only on the menus
@@ -3391,7 +3395,7 @@ theorem SyncModel.toHumanModel_wf [Field K] [DecidableEq K] [PartialOrder K]
 - *The hypothesis* `ProbAtDraws`: at every draw of a human's sub-move that the form makes, the
   conditional law is a probability.
 - *Not proved:* that `IsJoint` gives `ProbAtDraws` (stated in the library without proof,
-  `SyncForm.probAtDraws_of_isJoint`). The argument: at a draw the recorded
+  `RoundForm.probAtDraws_of_isJoint`). The argument: at a draw the recorded
   sub-moves are menu actions of the humans before k; the conditional law, or at a prefix of
   mass 0 the law of the entry alone, sums to 1 over the menu of k because the joint law is a
   probability that charges joint actions only. **[checked]** (script `others_marginal.py`: no
@@ -3399,21 +3403,21 @@ theorem SyncModel.toHumanModel_wf [Field K] [DecidableEq K] [PartialOrder K]
   is the one open obligation between `IsJoint` and the laws of the record; it belongs to the
   batch (Section 11.2).
 
-**The two properties of Section 6.3 in the first domain.**
+**The two properties of Section 6.3 in the Round domain.**
 
 ```lean
 def dropHuman (h : Fin n) (d : FinDist K (List Ah)) : FinDist K (List Ah) :=
   d.map fun as => as.eraseIdx h.val
 
-def SyncModel.OthersIgnoreGoal [Semiring K] (M : SyncModel n St Ar Ah Γ K) (h : Fin n) : Prop :=
+def RoundModel.OthersIgnoreGoal [Semiring K] (M : RoundModel n St Ar Ah Γ K) (h : Fin n) : Prop :=
   ∀ g ∈ M.goals h, ∀ g' ∈ M.goals h, ∀ s, M.terminal s = false →
     (dropHuman h (M.cond h g s)).toFinsupp = (dropHuman h (M.cond h g' s)).toFinsupp
 
-def SyncModel.OthersAsJoint [Semiring K] (M : SyncModel n St Ar Ah Γ K) (h : Fin n) : Prop :=
+def RoundModel.OthersAsJoint [Semiring K] (M : RoundModel n St Ar Ah Γ K) (h : Fin n) : Prop :=
   ∀ g ∈ M.goals h, ∀ s, M.terminal s = false →
     (dropHuman h (M.cond h g s)).toFinsupp = (dropHuman h (M.joint s)).toFinsupp
 
-theorem SyncModel.OthersAsJoint.ignoreGoal [Semiring K] {M : SyncModel n St Ar Ah Γ K}
+theorem RoundModel.OthersAsJoint.ignoreGoal [Semiring K] {M : RoundModel n St Ar Ah Γ K}
     {h : Fin n} (hM : M.OthersAsJoint h) : M.OthersIgnoreGoal h
 
 def bothUnlike : FinDist ℚ (List Bool) := ⟨[([true, false], 1/2), ([false, true], 1/2)]⟩
@@ -3429,18 +3433,18 @@ example : (dropHuman (0 : Fin 2) bothSame).toFinsupp
 actions of the humans other than h. The two properties compare these laws at every state that
 is not terminal: between two goals of h, and between a goal of h and no condition. They are
 stated on the joint laws themselves, so no order of sub-moves occurs in them. The first part of
-`PaperSetting` reads, in the first domain: every law `cond h g s`, for a relevant human h and
+`PaperSetting` reads, in the Round domain: every law `cond h g s`, for a relevant human h and
 a goal g of h, and every law `joint s` is the product of its marginals; the interpretation of
 a product is uncorrelated at the draws (**[checked]**, Section 3.3). The example: the two laws
 of Section 6.3, (L, L) or (R, R) and (L, R) or (R, L), give the other human the same law. That
 the general properties of the interpreted record are equivalent to these is an obligation of
 the batch (Section 11.2).
 
-### 8.3 The first domain as a predicate
+### 8.3 The Round domain as a predicate
 
-`IsSync W H r humans stage`. The list of the players of a round is an argument beside the robot
+`IsRound W H r humans stage`. The list of the players of a round is an argument beside the robot
 r, because the order of the sub-moves is a fact about the form and not about whom the modeller
-counts. It is in the library with the clauses of the table (`Trial/Power/Sync.lean`, step 7).
+counts. It is in the library with the clauses of the table (`Trial/Power/Round.lean`, step 7).
 
 | Clause | After |
 |---|---|
@@ -3462,7 +3466,7 @@ counts. It is in the library with the clauses of the table (`Trial/Power/Sync.le
   it was meant to say is said of the owners of charged draws by `owner_robot`, `owner_human`
   and `owner_chance`.
 - Version 1 added a clause on what the joint policies read, over histories "from the start
-  state", which `IsSync` does not have. It is dropped: the policies read the tuple of
+  state", which `IsRound` does not have. It is dropped: the policies read the tuple of
   information states by their type (Section 3.2).
 - *Found in step 8: with the clause `hidden` as it stands, the product of two members, as the
   library first defined it, need not be a member.* The signature of that product had pairs of
@@ -3471,19 +3475,19 @@ counts. It is in the library with the clauses of the table (`Trial/Power/Sync.le
   these pairs too. Where a human's information state records its own sub-move (Section 3.3),
   the information of such a pair changes with the sub-move of that human. **[proved in the
   library]** as it stood then (commit `51a084c`), for the product of the example of
-  `Trial/Power/Sync.lean` with itself (`SyncExample.syncProd_not_hidden`). This was the second
+  `Trial/Power/Round.lean` with itself (`RoundExample.syncProd_not_hidden`). This was the second
   clause to fail on the pairs of a product; the first is the clause of Version 1 above. What
   to change was put to the user, who decided for the product along a matching of the movers
   (ruling 39, 10 December 2026; Section 11.1, item 21).
 - *The product along a matching* (Section 8.4) has the movers of the first component, so no
   mover of it is a pair. `hidden` holds for the product of two members with the same number
   of humans where different movers are matched with different movers and the owners of
-  simultaneous draws are matched (`IsSync.prod_hidden`, Section 8.4). **[proved in the
+  simultaneous draws are matched (`IsRound.prod_hidden`, Section 8.4). **[proved in the
   library]** Where two movers are matched with one it can fail: in the product of the example
-  of `Trial/Power/Sync.lean` with itself along the map that sends chance to the human, the
+  of `Trial/Power/Round.lean` with itself along the map that sends chance to the human, the
   information of chance changes with the humans' sub-move
-  (`SyncExample.syncProd_not_hidden_of_not_injective`). **[proved in the library]** The
-  product of two models of the first domain as a type was never affected: there the humans of
+  (`RoundExample.syncProd_not_hidden_of_not_injective`). **[proved in the library]** The
+  product of two models of the Round domain as a type was never affected: there the humans of
   both components have the same indices.
 
 ### 8.4 The operations
@@ -3491,7 +3495,7 @@ counts. It is in the library with the clauses of the table (`Trial/Power/Sync.le
 | Operation | After | Hypotheses of its statements |
 |---|---|---|
 | `addGoal M h t σ` | σ is the joint law of the humans while h has the new goal | `IsJoint` for σ |
-| `addHuman M menu goals' target' cond' joint'` | takes the joint laws of the n + 1 humans | under each of them the law of the actions of the first n humans is the old law (a marginal law, as in `dropHuman`); for the laws conditioned on a goal of the new human the old model has nothing to compare with, so the hypothesis there is "as under the old `joint`" (`OthersAsJoint` of the first domain, Section 8.2) |
+| `addHuman M menu goals' target' cond' joint'` | takes the joint laws of the n + 1 humans | under each of them the law of the actions of the first n humans is the old law (a marginal law, as in `dropHuman`); for the laws conditioned on a goal of the new human the old model has nothing to compare with, so the hypothesis there is "as under the old `joint`" (`OthersAsJoint` of the Round domain, Section 8.2) |
 | `delay M s₀ ar ah` | at the new state every joint law is the point mass on the joint action in which each human plays `ah` | none |
 | `prod M₁ M₂` | `cond` and `joint` are products: two independent draws of joint actions, zipped | `prod_stepLaw` for two joint laws needs `IsJoint` for both: the zip cuts lists of unequal length (the mathematics review, item 9: with one human and a list of length 2 the product law gives (1, 1) and the product of the laws (2, 1)) |
 | `HumanModel.addGoal H h m v σ` | the volume v in place of the weight; σ a believed joint policy for the new aim; no `avg'` | σ is legal on the believed players (`IsPolicyOn`) |
@@ -3504,14 +3508,14 @@ the fifth since step 8, and the last three in the form of ruling 39 since the ch
 followed the revision for it. What that file chose where this table is silent is listed in
 Section 10.4.
 
-**Adding a goal to a record** does not lead out of the first domain as a predicate, for a reach
-goal of volume 1 whose believed joint policy is legal on the believed players (`IsSync.addGoal`).
+**Adding a goal to a record** does not lead out of the Round domain as a predicate, for a reach
+goal of volume 1 whose believed joint policy is legal on the believed players (`IsRound.addGoal`).
 **[proved in the library]**
 
 **A matching of the movers (ruling 39).** The product of two models has the movers of the first
 component. A *matching* says with which mover of the second component each of them is matched:
 a map μ from the movers of the first signature to those of the second, and a map κ back. Both
-are data; in the product of two models of the first domain as a type both are the identity.
+are data; in the product of two models of the Round domain as a type both are the identity.
 Three relations are a named property of the two maps (`GameSig.IsMatching`):
 
 - κ(μ(i)) = i for every mover i of the first component, so different movers are matched with
@@ -3532,15 +3536,15 @@ and a draw of the second have owners i and μ(i). Under it a move of the product
 moves of the components, made at a common stage (`EventGameForm.syncProd_isMove`), and the
 statements on the time horizon of a product use this. **[proved in the library]**
 
-For two members of the first domain, with the robots r₁ and r₂ and the lists humans₁ and
+For two members of the Round domain, with the robots r₁ and r₂ and the lists humans₁ and
 humans₂, the property holds if μ(r₁) = r₂, if μ applied to humans₁ gives humans₂, and if the
-owners of simultaneous chance draws are matched (`IsSync.ownersMatch`). **[proved in the
+owners of simultaneous chance draws are matched (`IsRound.ownersMatch`). **[proved in the
 library]** The second hypothesis says that both members have the same number of humans and
 that these are matched in their listed order, as (I7) pairs them. The third is needed because
-`IsSync` admits several movers of the kind chance; where each component has one, as every
+`IsRound` admits several movers of the kind chance; where each component has one, as every
 image of `toGame` has, it says that μ matches the two. For the images of two forms with the
 same number of humans the property holds with the identity as μ
-(`SyncForm.toGame_ownersMatch`). **[proved in the library]**
+(`RoundForm.toGame_ownersMatch`). **[proved in the library]**
 
 **The product of two records.** A joint policy of the product reads a tuple of information
 states that is indexed by the movers of the first component. The entry of a believed player i
@@ -3554,33 +3558,33 @@ at every pair of event types whose owners are matched and both believed, and the
 elsewhere (`EventGameForm.liftInfo_syncProd`). The product of two listed goal sets is listed
 (`GoalSet.listed_prod`). Both **[proved in the library]**.
 
-**The product and the first domain as a predicate.** Take two members of the first domain and
+**The product and the Round domain as a predicate.** Take two members of the Round domain and
 a matching with the three relations, with μ(r₁) = r₂, with μ applied to humans₁ giving humans₂,
 and with the owners of simultaneous draws matched (`EventGameForm.OwnersMatch`; by the last
 paragraph it is enough for this that the owners of simultaneous chance draws are matched).
 Then the product is a member: its robot is r₁, its humans are humans₁, and its stage map is
-`syncProdStage` (`IsSync.prod`). **[proved in the library]** The hypothesis of the earlier
+`syncProdStage` (`IsRound.prod`). **[proved in the library]** The hypothesis of the earlier
 statement, that nobody's information state records its own sub-move (`NoOwnRecord`), is gone,
 so the statement no longer excludes the images of `toGame`.
 
-- *The clause `hidden`* (`IsSync.prod_hidden`, which ruling 39 asked to be proved). Let i be
+- *The clause `hidden`* (`IsRound.prod_hidden`, which ruling 39 asked to be proved). Let i be
   a mover other than the owner o of a sub-move of the product. In the first component i
   learns nothing from it. In the second component the sub-move is owned by μ(o), and
   μ(i) ≠ μ(o) by the first relation, so μ(i) learns nothing either. **[proved in the
   library]**
 - *The other clauses.* Three points of their proofs. The laws of the form need the property
-  of the owners, through the menus (`IsSync.prod_gameWF`). A human counts in the product only
+  of the owners, through the menus (`IsRound.prod_gameWF`). A human counts in the product only
   where its match counts, which gives the legality of the conditional policies of the product
-  from that of both components (`IsSync.prod_isPolicyOn`, `IsSync.prod_dataWF`). And a chance
+  from that of both components (`IsRound.prod_isPolicyOn`, `IsRound.prod_dataWF`). And a chance
   draw of the product has a single action, because both of the chance draws that it pairs
   have one. **[proved in the library]**
 - *What the statement does not say.* It is about membership. That the kernel of a round of
-  the product is the product of the two kernels (`IsSync.prod_nextWaypointAt`) is stated
-  without proof, and so are the laws and the step law of the product on the first domain as
+  the product is the product of the two kernels (`IsRound.prod_nextWaypointAt`) is stated
+  without proof, and so are the laws and the step law of the product on the Round domain as
   a type (`prod_wf`, `prod_stepLaw`).
 
 **Volumes under the product.** For listed goal sets the volume of a pair of goals is the product
-of the volumes; in the first domain it is 1. For trajectory goal sets this is a statement with
+of the volumes; in the Round domain it is 1. For trajectory goal sets this is a statement with
 hypotheses (the mathematics review, item 8): the product model has the measure Ψ₁ × Ψ₂ and
 cells that are products of cells; a goal of its trajectory goal set is a sequence of pairs of
 cells; a pair of sequences is such a goal only if the two have the same length; and the volume
@@ -3591,14 +3595,14 @@ of the zipped sequence is the product of the two volumes exactly if p₀ = p₀�
 
 | Statements | Today | After |
 |---|---|---|
-| `SyncForm.okPrefix_iff`, `toProfile_isPolicy`; `delay_form_wf`, `delay_not_wf`; `prod_jointAction`, `prod_hasHorizon`, `prod_horizon_eq`, `prod_terminal_eq`; `FinDist.Charges.of_prod`, `syncProd_isMove`, `syncProd_isTerminal`; `IsSync.prod_hasHorizon`, `IsSync.prod_horizon_eq`; the lemmas of `Trial/Power/Data.lean` that are not about the record | proved | unchanged in content |
+| `RoundForm.okPrefix_iff`, `toProfile_isPolicy`; `delay_form_wf`, `delay_not_wf`; `prod_jointAction`, `prod_hasHorizon`, `prod_horizon_eq`, `prod_terminal_eq`; `FinDist.Charges.of_prod`, `syncProd_isMove`, `syncProd_isTerminal`; `IsRound.prod_hasHorizon`, `IsRound.prod_horizon_eq`; the lemmas of `Trial/Power/Data.lean` that are not about the record | proved | unchanged in content |
 | `toPowerData_flat`; `addGoal_wf`; the toy data | proved | restated for the record (`toHumanModel_unweighted`, a statement of the batch that is not in the scratch files; the clause on policies); `powerData_avgReadsInfo` goes |
 | the examples by computation (`stepLaw_zero`, `pathLaw_eq_stepLaw`, `game_closed`, `pathLaw_eq_stepLaw2`, `stepLaw2_zero`) | proved | restated with `prodJoint`; the example of Section 3.1 is added |
-| `toGame_wf`, `toGame_waypointBeforeEnd`, `toPowerData_wf`, `toGame_isSync` | open | restated without `factor` and `mass`, for `toHumanModel` and the new `IsSync`. `toPowerData_wf` becomes `toHumanModel_wf`, **[proved in scratch]** given `ProbAtDraws` (Section 8.2). `toGame_isSync` needs its clause `dataWF`, and so in addition the open obligation that `IsJoint` gives `ProbAtDraws` |
+| `toGame_wf`, `toGame_waypointBeforeEnd`, `toPowerData_wf`, `toGame_isRound` | open | restated without `factor` and `mass`, for `toHumanModel` and the new `IsRound`. `toPowerData_wf` becomes `toHumanModel_wf`, **[proved in scratch]** given `ProbAtDraws` (Section 8.2). `toGame_isRound` needs its clause `dataWF`, and so in addition the open obligation that `IsJoint` gives `ProbAtDraws` |
 | `toGame_instantSubmoves` | open | **[proved in scratch]** (Section 2.11) |
 | `toGame_nextWaypointAt` | open | restated: the factor is δ(`fixed 1`), the policy a joint law with `IsJoint` |
 | `nextWaypointAt_eq` | proved | the same equation with w and σ |
-| `addHuman_wf`, `addHuman_stepLaw`, `prod_wf`, `prod_stepLaw`, `IsSync.addGoal`, `IsSync.prod`, `IsSync.prod_nextWaypointAt` | open | restated with the hypotheses of Section 8.4; the last without discounting |
+| `addHuman_wf`, `addHuman_stepLaw`, `prod_wf`, `prod_stepLaw`, `IsRound.addGoal`, `IsRound.prod`, `IsRound.prod_nextWaypointAt` | open | restated with the hypotheses of Section 8.4; the last without discounting |
 | `FinDist.uniformOn`, `uniformOn_isProb` | proved | no longer used; kept (step 8) |
 
 In the library after step 8 (`Trial/Power/Data.lean`, which keeps its name): the lemmas of that
@@ -3606,7 +3610,7 @@ file that are not about the record, unchanged in content, and the toy data as a 
 (`Toy.humanModel`), with its laws (`humanModel_wf`), the flat case (`humanModel_unweighted`) and
 Assumption A for the weight 1 (`game_landingBound`), all **[proved in the library]**. The record
 `PowerData`, its laws, `AvgReadsInfo` and `GoalPolicy.aimVia` are gone. Of the statements of the
-row before the last, `addHuman_stepLaw` (step 7), `IsSync.addGoal` (step 8) and `IsSync.prod`
+row before the last, `addHuman_stepLaw` (step 7), `IsRound.addGoal` (step 8) and `IsRound.prod`
 (with the hypotheses on the matching of Section 8.4, after ruling 39) are proved in the
 library; the others are stated without proof.
 
@@ -3628,12 +3632,12 @@ library; the others are stated without proof.
   (ruling 12), so the paper's setting is the special case `PaperSetting` (Section 6.3): the
   believed behaviour is uncorrelated at the draws, and for every relevant human h the players
   other than h do not react to the aim of h, at every state that is not terminal and for the
-  aims of the goals in the carrier. In the first domain the second part is `OthersIgnoreGoal`
+  aims of the goals in the carrier. In the Round domain the second part is `OthersIgnoreGoal`
   (Section 8.2). No law relates π_H(g_h) to π⁰_H (ruling 26).
 - **The population.** The paper's candidate is defined on models with a constant population
   (ruling 28; Section 6.6): the humans whose power counts, an argument (ruling 12), are the
   same at every state.
-- **The embedding theorem** (task 3.1) is a statement about models of the first domain, which
+- **The embedding theorem** (task 3.1) is a statement about models of the Round domain, which
   are given directly with π_H(g_h) and π⁰_H (Section 8.2).
 - Version 1 said that π_ℋ(s, g) "is admitted as it stands". That sentence is withdrawn (the
   conformance review, item 8).
@@ -3663,10 +3667,10 @@ Write y(s) = 2^(−ηP(s)) for the term of the sum in (4), and V(s) = 2^(−L(s)
   paper's candidate it names the capabilities and 2^(−L). *Reading, to be confirmed by the
   user:* B counts as one of the metric's own quantities: equation (1) in its general form
   computes it, and C is read off it. It is needed
-  beyond the first domain: where the move into a target state t is no waypoint move, (1) reads
+  beyond the Round domain: where the move into a target state t is no waypoint move, (1) reads
   B(t), and C(t) = 1 does not determine it (the example of Section 7.2: equal C at the cut,
   different C before it).
-- *The first domain is unaffected.* Every move into one of its states ends a round and is a
+- *The Round domain is unaffected.* Every move into one of its states ends a round and is a
   waypoint move, so B is never read inside a target, and the datum with C alone, as the ruling
   names it, suffices there.
 
@@ -3701,7 +3705,7 @@ terminal and given these data.
 equation (4).
 
 1. If ρ = 1 or ρ = 0, the candidate metric (1) to (5) satisfies the truncation axiom and the
-   refinement axiom on models of the first domain, where (1) to (5) are written. Equation (1)
+   refinement axiom on models of the Round domain, where (1) to (5) are written. Equation (1)
    in its general form (Section 7.2) satisfies both on every domain of models whose play ends,
    with the datum D, which contains B; with C in place of B it fails (Section 7.2).
 2. If γ_r > 0 and ρ ∉ {0, 1}, the truncation axiom fails for L on every domain that contains the
@@ -3715,7 +3719,7 @@ equation (4).
    the example in "Which equations, separately" below adds a second goal.
 3. If γ_r = 0, both axioms hold for every ρ, on the same domains as in 1.
 
-*(R), the richness used.* The domain contains models of the first domain over the real numbers
+*(R), the richness used.* The domain contains models of the Round domain over the real numbers
 with: one human, whose goal set has one goal, and that goal contains every state; one action
 for the robot and one for the human at every state; chance moves that go to two states with the
 probabilities p and 1 − p, for the one p in (0, 1) that the proof names; and deterministic
@@ -3790,13 +3794,13 @@ in (4) is A_n = Σ_{u < n} γ_r^u, and A_2 < A_3 < A_4 since γ_r > 0.
 **[proved on paper]** (this section) and **[checked]** with a script (`truncation_rho.py`, in
 private storage):
 
-- ρ = 1: on 300 random models of the first domain that are trees, with one human, one action
+- ρ = 1: on 300 random models of the Round domain that are trees, with one human, one action
   for the robot (so that (5) is not exercised), goal-dependent believed laws, a trivial goal and
   two random goals, and a random cut, the value computed from the truncation and the
   continuation data equals the value in the full model at all 1441 states before the cut
   (exact arithmetic; ζ = 2, ξ = η = 1, so that y is rational);
 - π_r from (5), by the check of Version 2.2 with its own code: on 150 random models of the
-  first domain whose paths may merge, with 2 humans, 3 goals each, correlated goal-dependent
+  Round domain whose paths may merge, with 2 humans, 3 goals each, correlated goal-dependent
   laws, 1 or 2 actions for the robot and random cuts, C, y, V and π_r agree at all 3420 states
   compared, for ρ = 1, for ρ = 2 with the datum (E S, E S²), and for γ_r = 0 with ρ = 2, −1
   and 3;
@@ -3862,7 +3866,7 @@ hypothesis that statements cite), or a ruling.
 | 2.7, 6.6 | The discounted length of a wait (`WaitLaw.length`) as the way the sum of (4) reads durations | proposed for the general form of (4); not decided |
 | 2.7, 8.1 | Discounting as a rule with a rate for each person and state; two rates in the paper's candidate | ruling 27 for the place of the rates; ruling 20 (ii): one rule for all models of a modeller; the rule itself is each candidate's; how a state-dependent rate at a coarse state relates to the finer states is a later consistency requirement (a reading of ruling 27) |
 | 2.8 | `SameDiscount`: two waiting-time laws count as the same if they have the same weight at every rate and factor | defined through the weight of the candidates of Section 6.6; a candidate that discounts otherwise needs its own equivalence |
-| 2.11, 8.1 | The objects of the first domain take no discount rule: their factors are fixed in the object, every round having the duration 1 | design of the types of the first domain, for the paper's candidate |
+| 2.11, 8.1 | The objects of the Round domain take no discount rule: their factors are fixed in the object, every round having the duration 1 | design of the types of the Round domain, for the paper's candidate |
 | 3.4 | The modeller's own movers follow π, the believed players the record | decision 13, and a reading of ruling 17 |
 | 5.3 | A goal is attained at a waypoint only; the capability is 1 inside the target | choice of the paper's candidate, equation (1) |
 | 5.3 | Assumption T: the believed behaviour for a leg does not depend on later targets | named assumption of the modeller's belief (ruling 19) |
@@ -4042,7 +4046,7 @@ L-items.
 | Decision 11, horizons | the sentence on the hazard is restated for weights, with its hypotheses | 1 | 2.9 |
 | Decision 13, policy model of the AI players | the open policies are those of the modeller's own movers; every other player's behaviour, human or robot, is believed | 9, 17 | 3.4, 6.1 |
 | Decision 14 (provisional) | rulings 9 to 11, 13 to 18 and 23 to 25 are recorded with it | 9 to 11, 13 to 18, 23 to 25 | 0, 1, 7, 9 |
-| Decision 16, domains | a domain is a set of pairs of a world model and a record; a model of the first domain carries durations | 2 | 8.2 |
+| Decision 16, domains | a domain is a set of pairs of a world model and a record; a model of the Round domain carries durations | 2 | 8.2 |
 | Decision 17, with task 2.18 | the list of what moves to `Models/` names the new types | 8 | 5.7, 6.5 |
 | Question C22, the working default | overtaken: models of partial scope must be natively possible. Items 1 to 3 of plan Section 5.9 are marked as not meeting rulings 11 and 16 and are designed anew at Stage 6 | 11, 16 | 9 |
 | Glossary: "Continuation value", "Aiming map", "Policy", "Closing a model", "Hierarchical model" | reworded (Section 10.2) | | |
@@ -4104,7 +4108,7 @@ this list only.
   `WaitLaw.wf_mapK_iff`; the Boolean checker of well-formed laws.
 - The interpretation of a joint law divides, so `toInfoPolicy` and `toHumanModel` need a
   division ring.
-- `SyncExample.game` and `game2` (`Trial/Power/Sync.lean`) change with `toGame`; Version 1 had
+- `RoundExample.game` and `game2` (`Trial/Power/Round.lean`) change with `toGame`; Version 1 had
   them in no table.
 
 The counts of Version 1 that were inaccurate are corrected in Sections 2.12 and 3.6 (the Lean
@@ -4124,7 +4128,7 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
 | 4. The metric's weights | new `Trial/Models/Discount.lean` | the mean duration, `expFactor`, the fit, `SameDiscount`, the statements of Section 2 (`WaitLaw.discount` is in the core, see below) |
 | 5. World model and goals | new `Trial/Models/World.lean`, `Trial/Models/Goals.lean` | Sections 4 and 5 |
 | 6. The record and the inputs | new `Trial/Models/Humans.lean`, `Trial/Models/Inputs.lean` | Sections 6 and 7 |
-| 7. The first domain (one commit) | `Trial/Power/Sync.lean`; `Objects.lean` and `Operations.lean` as far as needed to compile | Sections 8.2 and 8.3; `Trial/Power/Data.lean` and `GoalSpec` go with their last user |
+| 7. The Round domain (one commit) | `Trial/Power/Round.lean`; `Objects.lean` and `Operations.lean` as far as needed to compile | Sections 8.2 and 8.3; `Trial/Power/Data.lean` and `GoalSpec` go with their last user |
 | 8. Objects, then operations | `Trial/Power/Objects.lean`; `Operations.lean` | Sections 8.1, 8.4, 8.5 |
 | 9. Notes and handover | `notes/power-axiomatics.md`, `Trial/README.md`, `HANDOVER.md` | brought in line |
 
@@ -4154,26 +4158,26 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
     `believed` is a top-level function; `expect_mul_const`, `expect_const_mul` and
     `isProb_map_iff` stand in `Core/Wait.lean`. Section 3.3 was held back for step 7. The
     independent review of step 3 did not finish.
-  - Step 7 is in the library (`Trial/Power/Sync.lean`), ported from a draft that compiled on
+  - Step 7 is in the library (`Trial/Power/Round.lean`), ported from a draft that compiled on
     the reviewer's port of the core.
-    - *Names.* `sig2 F` is `F.sig`; `info'` and `subs` are `SyncState.info` and
-      `SyncState.subs`; the functions that take a form first (`toGame`, `IsJoint`, `stepLaw`,
-      `toInfoPolicy`, `recorded`, `ProbAtDraws`) stand in the namespace `SyncForm`;
+    - *Names.* `sig2 F` is `F.sig`; `info'` and `subs` are `RoundState.info` and
+      `RoundState.subs`; the functions that take a form first (`toGame`, `IsJoint`, `stepLaw`,
+      `toInfoPolicy`, `recorded`, `ProbAtDraws`) stand in the namespace `RoundForm`;
       `prefixMass`, `coordMass` and `condNext` stand in the namespace `FinDist`.
     - *Proved there:* the statements of Sections 3.3 and 8.2 that were proved in scratch,
       among them `toGame_instantSubmoves` and `toHumanModel_wf` (given `ProbAtDraws`).
       *Stated without proof:* `toGame_wf`, `toGame_waypointBeforeEnd`,
-      `probAtDraws_of_isJoint`, `toGame_nextWaypointAt`, `toGame_isSync`.
-    - *The data of part (a) are replaced.* `SyncModel.toPowerData` and its statements are
+      `probAtDraws_of_isJoint`, `toGame_nextWaypointAt`, `toGame_isRound`.
+    - *The data of part (a) are replaced.* `RoundModel.toPowerData` and its statements are
       gone; `Trial/Power/Data.lean` (`PowerData`) stays until step 8 replaces its last user,
       the abstract objects on event game forms.
     - *`Trial/Power/Operations.lean`, as far as needed to compile.* The operations on a
-      `SyncModel` are in the form of Section 8.4. Chosen there, where Section 8.4 is silent:
+      `RoundModel` are in the form of Section 8.4. Chosen there, where Section 8.4 is silent:
       the new state of a delay gets the weight 1, as under the counting measure;
       `addHuman_stepLaw` is stated for any joint law of the n + 1 humans, with the law of the
       actions of the first n humans as its hypothesis, and is now proved; `prod_stepLaw` is
       stated at pairs of states of which neither is terminal. The operations on `PowerData`
-      and the two closure statements that used them (`IsSync.addGoal`, `IsSync.prod`, both
+      and the two closure statements that used them (`IsRound.addGoal`, `IsRound.prod`, both
       without proof) are taken out until step 8 defines the operations on the record.
   - Step 8, first half: the abstract objects are in the library in the form of Section 8.1
     (`Trial/Power/Objects.lean`), and `PowerData` is gone.
@@ -4195,11 +4199,11 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
       that they stay until task 2.18 of the plan: ruling 40, 10 December 2026.)
   - Step 8, second half: the operations on the record are in the library
     (`Trial/Power/Operations.lean`; Section 8.4).
-    - *Proved there:* `IsSync.addGoal`, which Section 8.5 listed as open; the laws of a record
+    - *Proved there:* `IsRound.addGoal`, which Section 8.5 listed as open; the laws of a record
       and of a goal set under an added goal; that listed goal sets stay listed under an added
       goal and under the product; `EventGameForm.liftInfo_syncProd`.
-    - *A finding:* the product of two members of the first domain as a predicate need not be a
-      member (Section 8.3). `IsSync.prod` therefore has the hypothesis `NoOwnRecord` for both
+    - *A finding:* the product of two members of the Round domain as a predicate need not be a
+      member (Section 8.3). `IsRound.prod` therefore has the hypothesis `NoOwnRecord` for both
       components; it is stated without proof. The user decides how to repair this (Section
       11.1, item 21). (Decided on 10 December 2026, ruling 39: the product is formed along a
       matching of the movers.)
@@ -4212,25 +4216,25 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
       for the product along a matching see Section 8.4 and the next entry.)
   - Ruling 39 applied (10 December 2026): the product in `Trial/Power/Operations.lean` is
     formed along a matching of the movers (Sections 8.3 and 8.4).
-    - *Proved there:* `IsSync.prod`, which was stated without proof and with the hypothesis
-      `NoOwnRecord`; `IsSync.prod_hidden`; `IsSync.ownersMatch`;
+    - *Proved there:* `IsRound.prod`, which was stated without proof and with the hypothesis
+      `NoOwnRecord`; `IsRound.prod_hidden`; `IsRound.ownersMatch`;
       `EventGameForm.liftInfo_syncProd` and the two statements on the time horizon of a
-      product, again for this product; `SyncForm.toGame_ownersMatch`.
-    - *Gone:* `EventGameForm.NoOwnRecord` and `SyncExample.syncProd_not_hidden`, with the
+      product, again for this product; `RoundForm.toGame_ownersMatch`.
+    - *Gone:* `EventGameForm.NoOwnRecord` and `RoundExample.syncProd_not_hidden`, with the
       product that they were about. In their place the example
-      `SyncExample.syncProd_not_hidden_of_not_injective` shows that `IsSync.prod_hidden` needs
+      `RoundExample.syncProd_not_hidden_of_not_injective` shows that `IsRound.prod_hidden` needs
       a matching under which different movers have different matches.
     - *Chosen there, where the ruling is silent:* a matching is two maps with a named
       property, not a bijection, because a mover of the second component that is no player
       may be matched with nobody; the movers of the kind chance are matched like all
       others, and that the owners of simultaneous draws are matched is a hypothesis
-      (`EventGameForm.OwnersMatch`), which holds in the first domain under the hypotheses of
+      (`EventGameForm.OwnersMatch`), which holds in the Round domain under the hypotheses of
       Section 8.4; a mover is the modeller's own in the product if it is own in the first
       component and its match is own in the second; a human counts at a pair of states if it
       counts at the first and its match counts at the second; the product of two joint
       policies is the empty law at the pairs of event types whose owners are not matched or
       not both believed players.
-    - *Still without proof:* `IsSync.prod_nextWaypointAt`, and on the first domain as a type
+    - *Still without proof:* `IsRound.prod_nextWaypointAt`, and on the Round domain as a type
       `addHuman_wf`, `prod_wf` and `prod_stepLaw`.
   - Step 9: `notes/power-axiomatics.md` keeps its Sections 6.1 to 6.4 as the record of 3
     December 2026 and has a new Section 6.0, which says what the batch changed under parts (a)
@@ -4340,7 +4344,7 @@ Items 16 to 20 were new in Version 2.1. Item 17 is no longer a decision of the n
     follows from the first, e^(−ωd), and nothing is to choose. With other numbers, such as
     fractions, the factors are given beside the rate. The alternative, a rule with rates only,
     cannot compute e^(−ωd) in a general field of numbers.
-11. **Equality of laws** in `InstantSubmoves` and `IsSync`: literal (recommended; the images of
+11. **Equality of laws** in `InstantSubmoves` and `IsRound`: literal (recommended; the images of
     `toGame` satisfy it by definition). `SameDiscount` (Section 2.8) is for summaries; it is
     stated over the real numbers (recommended), since over the rational numbers no factor
     function turns all sums of durations into products (Section 2.7).
@@ -4394,9 +4398,9 @@ Items 16 to 20 were new in Version 2.1. Item 17 is no longer a decision of the n
     alternative changes the default law away from the draws.
 20. **The "others" properties are stated event by event**: through the law of what the players
     other than h do in one event (Section 6.3), and not sub-move by sub-move, because the order of
-    hidden sub-moves has no meaning. In the first domain they are statements about the marginal of
+    hidden sub-moves has no meaning. In the Round domain they are statements about the marginal of
     the believed joint law.
-21. **The first domain as a predicate, under products** (new; found in step 8 of the batch,
+21. **The Round domain as a predicate, under products** (new; found in step 8 of the batch,
     Section 8.3). The product of two signatures has pairs of movers. A pair that mixes the
     roles, such as a human of one component with the robot of the other, is a player of the
     product that never moves. The clause `hidden` ("nobody but the owner of a sub-move learns
@@ -4410,16 +4414,16 @@ Items 16 to 20 were new in Version 2.1. Item 17 is no longer a decision of the n
       as (I7) pairs them. No mixed pair exists; `hidden` holds for the product as it stands
       (**[one route]**: for a matching that is injective); and the product of joint policies
       needs no helper movers. `GameSig.prod` and what is built on it change.
-    - (c) *Leave both, and state axioms about products on the first domain as a type*, where
-      the humans of both components have the same indices. `IsSync.prod` then keeps the
+    - (c) *Leave both, and state axioms about products on the Round domain as a type*, where
+      the humans of both components have the same indices. `IsRound.prod` then keeps the
       hypothesis that excludes recorded sub-moves.
     - Recommended: (b). The mixed pairs have now made two clauses false (Section 8.3), and
       they are not players of the game that the product is meant to be.
     - **Decided by the user: (b)** (ruling 39, 10 December 2026). Sections 8.3 and 8.4 are
       revised for it, and the library has followed (plan rule 35; Section 10.4, "Ruling 39
       applied"). That `hidden` holds for the product along a matching, and that the product
-      of two members is a member, are **[proved in the library]** (`IsSync.prod_hidden`,
-      `IsSync.prod`).
+      of two members is a member, are **[proved in the library]** (`IsRound.prod_hidden`,
+      `IsRound.prod`).
 
 ### 11.2 Readings, and what is not settled
 
@@ -4449,7 +4453,7 @@ Readings, to be corrected if wrong:
 - *Ruling 39*: the ruling names the robot and the humans. It is read as a matching of all
   movers of the first component, those of the kind chance included, given as a map with a map
   back. That the owners of simultaneous chance draws are matched is then a hypothesis of the
-  statements on the product, and not a consequence of the first domain (Section 8.4).
+  statements on the product, and not a consequence of the Round domain (Section 8.4).
 
 Not settled, or not honoured as stated:
 
@@ -4495,7 +4499,7 @@ Not settled, or not honoured as stated:
 14. *Obligations of the batch in Lean*, each stated here and not proved:
     - that `IsJoint` gives `ProbAtDraws`, the one hypothesis of `toHumanModel_wf` (Section 8.2;
       **[checked]**);
-    - that the "others" properties of the interpreted record are equivalent to those of the first
+    - that the "others" properties of the interpreted record are equivalent to those of the Round
       domain, and that the number of moves that `othersLaw` reads is enough (Sections 6.3, 8.2;
       **[one route]**);
     - that the interpreted product is uncorrelated at the draws (Section 3.5; **[checked]**);
@@ -4615,12 +4619,12 @@ specification does not resolve it.
 | Finding | What the specification does now | Section |
 |---|---|---|
 | 1. A joint policy read the whole state; ruling 12 asks the tuple of information states, as a law or by type | `InfoPolicy`: by type | 3.2 |
-| 2. The device for correlation (a later sub-move reads the earlier ones) could not live under ruling 12 as worded | the own sub-move is part of the owner's information state in the first domain (a choice, Section 11.1, item 16) | 3.3, 11.1 |
+| 2. The device for correlation (a later sub-move reads the earlier ones) could not live under ruling 12 as worded | the own sub-move is part of the owner's information state in the Round domain (a choice, Section 11.1, item 16) | 3.3, 11.1 |
 | 3. The hierarchy was excluded and "nothing" concluded, against rulings 13, 14 and 16; no inputs for skipped steps and group players; no datum for where a model starts | numbers at blind spots, in a form that each candidate fixes (ruling 30), with the replacement of a step as one candidate; a fine model beneath a coarse step and two models side by side examined on paper; links named; the batch not started | 7.2, 7.3, 9, 10 |
 | 4. The aiming map was moved into the believed behaviour without saying so | said: it is believed behaviour (ruling 19), indexed by aim labels | 5.3 |
 | 5. The time unit was a field of nothing; γ "per time unit" | `unit`, a field of the world model; γ stands for e^(−ωu) (`FactorFits` over the real numbers, the tie of two factors in a generic field); that the number s agrees in its two places is a named property, not a law | 2.3, 2.4, 2.7 |
 | 6. Utility goals could not use the common record | goal families without volume; the record is generic in the kind of family | 5.1, 6.1 |
-| 7. "World model" was the form with Ψ, but everything took the bare form; Ψ was frozen into volumes | the objects take the world model, the first domain has a map to one (`SyncModel.toWorld`); the laws of the record and the capability read the form inside it; the trajectory goal set is built from the world model; (Ψ, p₀) up to a factor | 4, 6.2, 8.1, 8.2 |
+| 7. "World model" was the form with Ψ, but everything took the bare form; Ψ was frozen into volumes | the objects take the world model, the Round domain has a map to one (`RoundModel.toWorld`); the laws of the record and the capability read the form inside it; the trajectory goal set is built from the world model; (Ψ, p₀) up to a factor | 4, 6.2, 8.1, 8.2 |
 | 8. "The paper's π_ℋ is admitted as it stands" was false of its index; (C1) speaks of an average | settled by ruling 22: the equations stand, written with π_H(g_h) and π⁰_H; a policy for a profile of goals is no datum; (C1) is formalised without its averaging clause | 6.6, 8.6 |
 | 9. `cond h g` for whole sequences had no reader; nothing related `cond` to `joint` | `cond` is indexed by aims; `OthersIgnoreAim`, `OthersAsJoint` | 5.3, 6.3 |
 | 10. Data without a place: the belief about the present state; who is alive; other robots; the resolution of ambiguity; storage | the belief is a separate item of the modeller's state and a metric stays a function of the state (ruling 23); no rule for ambiguity is fixed (ruling 24); other robots are believed (ruling 17); who is counted is the rule of each candidate (ruling 28). Storage: open | 6.6, 7.3, 7.4, 11.2 |
@@ -4642,9 +4646,9 @@ specification does not resolve it.
 
 | Finding | What the specification does now | Section |
 |---|---|---|
-| 1. The new clause of `IsSync` on the players is false in every product | dropped; the owners of charged draws say it | 8.3 |
-| 2. The ruling, read literally, admits only products in the first domain | the own sub-move in the information state | 3.3 |
-| 3. A property over histories needs a start state, which `IsSync` has not | the property is dropped | 3.3, 8.3 |
+| 1. The new clause of `IsRound` on the players is false in every product | dropped; the owners of charged draws say it | 8.3 |
+| 2. The ruling, read literally, admits only products in the Round domain | the own sub-move in the information state | 3.3 |
+| 3. A property over histories needs a start state, which `IsRound` has not | the property is dropped | 3.3, 8.3 |
 | 4. "For every group" holds for subgroups only | the statement went with the property | 3.3 |
 | 5. `HumanModel.WF` did not compile | compiled, with `IsPolicyOn` and `believed` defined | 6.2 |
 | 6. `WaitPiece.mapK` was not defined | defined (the reviewer's port) | 2.3 |
@@ -4661,7 +4665,7 @@ specification does not resolve it.
 
 | Ruling | Where it is taken up |
 |---|---|
-| 12, what a joint policy reads; who counts; volume 1 and no exits in the first domain | Sections 3.2, 6.1, 7.1, 8 |
+| 12, what a joint policy reads; who counts; volume 1 and no exits in the Round domain | Sections 3.2, 6.1, 7.1, 8 |
 | 13, a model is a summary of a part of reality | Sections 1.1, 7.3, 9 |
 | 14, nothing is applied before the specification is right | the header; Section 10 |
 | 15, no constraint between two models of one modeller | Sections 1.4, 5.5, 9.3 |
@@ -4703,16 +4707,16 @@ changed what it did, Section 14 says so.
 
 | Finding | What Version 2.1 does | Section |
 |---|---|---|
-| 1. Two notions of legality; the laws of the record of the first domain were not claimed | one notion, at the draws (`IsPolicyAtDraws`); `closeWith_isPolicy`, `aimed_isPolicy` and `plain_isPolicy` are proved for it; `toHumanModel_wf` is proved from `ProbAtDraws`. Departed: `ProbAtDraws` is not proved from `IsJoint`, and the port's lemmas with `IsPolicy` are not proved again | 3.4, 6.2, 8.2, 11.2 |
+| 1. Two notions of legality; the laws of the record of the Round domain were not claimed | one notion, at the draws (`IsPolicyAtDraws`); `closeWith_isPolicy`, `aimed_isPolicy` and `plain_isPolicy` are proved for it; `toHumanModel_wf` is proved from `ProbAtDraws`. Departed: `ProbAtDraws` is not proved from `IsJoint`, and the port's lemmas with `IsPolicy` are not proved again | 3.4, 6.2, 8.2, 11.2 |
 | 2. One rate (ruling 20): γ a free argument of every object; γ_h against γ_r; ω in no signature | a record `Discount` (rate and factor) for each place of discounting; `TPObject` and `LPObject` take two; in a generic field the tie of two factors (`FactorsTied`, `Discount.Tied`); "one rate for each place" is a reading, put to the user | 2.1, 2.7, 8.1, 11.3 |
 | 3. Ruling 16 only partly in the types: fields without a reader; no slot for what is collected inside a step; the factor needs support and can exceed 1; no row for a human left to chance | the input at a skipped step is a replacement (c*, K*), with readers (`linValueRepl`, `gacRepl`); the factor form is the special case; the row is added. Departed: the inputs for a player that stands for several people and for an absent human have no reader, and a sequence goal has no slot for a replacement | 7.2, 11.2 |
 | 4. Rulings 11 and 13 to 15 narrower than ruled: two models side by side not examined; `Link` typed for one case; "consistent" and "contained" not defined; indices swapped between the two notes | two models neither of which contains the other are worked out on paper and checked with a script; `Link` covers a fine model beneath a state, beneath an action, and two models side by side; both words defined datum by datum; one convention for the indices | 9; `model-families.md` 7, 8 |
 | 5. The list of plan passages of Version 1 itself was gone | restored, with the missing ranges | 10.1, 10.2 |
 | 6. Section 11 incomplete; the questions not in plain words | items 16 to 20 of Section 11.1; items 13 to 20 of Section 11.2; the questions rewritten | 11 |
 | 7. Readings stated as settled | marked as readings where they stand, and collected | 0, 1.4, 5.1, 5.5, 6.1, 11.2 |
-| 8. The first domain had no map to a world model; "signatures of today"; "the laws take the world model" against "relative to a form" | `SyncModel.toWorld`, with the time unit 1; the sentence on the signatures corrected; one statement: the objects take the world model, the laws of the record read the form inside it | 4.2, 6.2, 8.1, 8.2 |
+| 8. The Round domain had no map to a world model; "signatures of today"; "the laws take the world model" against "relative to a form" | `RoundModel.toWorld`, with the time unit 1; the sentence on the signatures corrected; one statement: the objects take the world model, the laws of the record read the form inside it | 4.2, 6.2, 8.1, 8.2 |
 | 9. Names with two meanings; "instances" for models | `believed` for the believed players, `Leg` and `aimed` for sequences, `boundary` for boundary values, θ for the hazard factor, ν for joint laws, t′ in equation (4), π′ for a second profile; "random models", "random pairs" | the header; throughout |
-| 10. The two "others" properties depended on the order of hidden sub-moves | stated through the law of what the players other than h do in one event; in the first domain through marginal laws. Departed: the equivalence of the two forms is not proved | 6.3, 8.2, 11.2 |
+| 10. The two "others" properties depended on the order of hidden sub-moves | stated through the law of what the players other than h do in one event; in the Round domain through marginal laws. Departed: the equivalence of the two forms is not proved | 6.3, 8.2, 11.2 |
 | 11. Named but not defined; may an aimed behaviour read the elapsed time; `Link.exit`; the second clause of `InstantSubmoves` | "the race at x is stated coherently" and "the cells are a partition" are defined in words, "contained" datum by datum; the link is redesigned; the second clause is said. Departed: the elapsed time is open | 2.3, 2.5, 5.2, 9.1, 11.2 |
 | 12. Section 12 overstated in four rows; one sentence of Section 10.3 | the rows and the sentence are corrected | 10.3, 12 |
 
@@ -4782,7 +4786,7 @@ decision asked, or leaves it open; the reason is given.
 | G5. The belief: L(b), the separate item, the wording | L(b) = −log₂ E_{s ∼ b} 2^(−L(s)); L removed from the quantities without a value at b; the belief is a separate item of the modeller's state; "input of an evaluation" is marked as the note's wording; Sections 1.2, 7.1, 7.3, 10, 12 and 13 agree | 1.2, 7.1, 7.3 |
 | G6. The list of humans inside (4): the metric's choice; its source | superseded by ruling 28: no object takes a list, and the candidates (A), (B) and (C) are named. The reading "count only the humans alive now" came from a background remark of the user, not from ruling 12, as Version 2.1 said; the sentence is gone from this note. Version 2.2 left it in `model-families.md` (Section 3.4) and removed the argument of ruling 12; Version 2.3 corrects both (Section 15) | 6.6, 8.1, 11.1 |
 | G7. The merge inequality for ζ < 0 needs C_i > 0 | said, with the example | 5.5 |
-| G8. Consistency of the text and the scratch files | `Inputs` and its readers are gone from the scratch files and the note; declarations without a reader are listed in the header; each object printed once and the stale sentence dropped; the reference to Section 9.2 fixed; the table headers of Section 12 say "now"; "players other than h" says whom it includes; item 10 of Section 11.1 in plain words; the first domain has its weight, with the counting measure as default (ruling 25); the scratch files compiled again in the order of their imports | header, 7.2, 8.1, 8.2, 11.1, 12 |
+| G8. Consistency of the text and the scratch files | `Inputs` and its readers are gone from the scratch files and the note; declarations without a reader are listed in the header; each object printed once and the stale sentence dropped; the reference to Section 9.2 fixed; the table headers of Section 12 say "now"; "players other than h" says whom it includes; item 10 of Section 11.1 in plain words; the Round domain has its weight, with the counting measure as default (ruling 25); the scratch files compiled again in the order of their imports | header, 7.2, 8.1, 8.2, 11.1, 12 |
 
 ### 14.2 Rulings 26 to 31
 
@@ -4805,7 +4809,7 @@ decision asked, or leaves it open; the reason is given.
   a model, since the sum in (4) contains its first term, which is positive; the smallest pair of
   models is given in Section 8.7.
 - In the scratch files: the discount rule and the objects without a list, and `GACObjectAt`
-  (`V2Objects`); the weight of a model of the first domain (`V2Sync`); the defining equation of
+  (`V2Objects`); the weight of a model of the Round domain (`V2Sync`); the defining equation of
   the replacement, its values with no data, `LandsBelow`, `seqCapRepl`, `capabilityRepl` and
   `PaperSetting` (`V21More`).
 - New scripts in private storage, folder `v2-scripts/`: `truncation_rho.py` (Section 8.7) and
@@ -4822,14 +4826,14 @@ decision asked, or leaves it open; the reason is given. No decision is departed 
 
 | Decision | What Version 2.3 does | Section |
 |---|---|---|
-| K1. Across a boundary, (1) reads B, the value below the target, not C; correct 7.2, 8.7 and the summary; the first domain is unaffected; B is one of the metric's own quantities (ruling 31 (a)) | B is in the continuation datum D; 7.2 says that the formula reads hit + (1 − hit) · B at arrival, that `boundary` is B, gives the counterexample, and says why the first domain needs only C; the theorem of 8.7 claims (1) to (5) on the first domain and the general (1) on every domain with B; the splice check names the case of an entry state in the target, which the check of Version 2.2 covered; the summary with K10 | 7.2, 8.7 |
+| K1. Across a boundary, (1) reads B, the value below the target, not C; correct 7.2, 8.7 and the summary; the Round domain is unaffected; B is one of the metric's own quantities (ruling 31 (a)) | B is in the continuation datum D; 7.2 says that the formula reads hit + (1 − hit) · B at arrival, that `boundary` is B, gives the counterexample, and says why the Round domain needs only C; the theorem of 8.7 claims (1) to (5) on the Round domain and the general (1) on every domain with B; the splice check names the case of an entry state in the target, which the check of Version 2.2 covered; the summary with K10 | 7.2, 8.7 |
 | K2. The data at blind spots are per human and goal; make the type of `GACObjectAt` say so, compile, correct the stated case | `GACObjectAt` takes an argument of type S.M → Γ → D S X; the replacement candidate takes `StepInputs` for each human and goal, with the example of two goals at one exit; compiled again with the files that import it | 7.2, 8.1, 11.1 (item 8) |
 | K3. `model-families.md` still read the list of humans at the state of evaluation (ruling 12, "third answer"); replace by ruling 28 | the sentence is replaced: which humans are summed at which state is the rule of each candidate, (A), (B) or (C); Section 14.1 says where Version 2.2 left it | 14.1; `model-families.md` 3.4 |
 | K4. Ruling 20 (ii) stands: a rate per unit of real time, the same rate rule in all models of one modeller; ruling 27 adds dependence on the human and the state; only the coarse-against-fine reading of a state-dependent rate is a later requirement | said so, with the user's words of ruling 20 (ii), in 2.1, 2.7, 6.6, 7.1, 8.1, 9.3 and 11.2, in the table of 1.2 and in 8.8; `model-families.md` 3.6 likewise; the summary with K10 | 1.2, 2.1, 2.7, 6.6, 7.1, 8.1, 8.8, 9.3, 11.2; `model-families.md` 3.6 |
-| K5. Restore ruling 12: the relevant humans are a field and an argument of the aggregating metrics; the candidates' rules (A), (B), (C) act within it; mark the combination as a reading | PP, TP and LP take an argument of type X → List S.M, by default `relevant`, and their first-domain versions one list; (A), (B) and (C) are stated within the argument; the combination is marked as a reading in 6.6, 8.1, 11.1 and 11.2; compiled; the summary with K10 | 1.2, 6.6, 7.1, 8.1, 8.6, 11.1 (item 14), 11.2 (item 7), 12.2 |
+| K5. Restore ruling 12: the relevant humans are a field and an argument of the aggregating metrics; the candidates' rules (A), (B), (C) act within it; mark the combination as a reading | PP, TP and LP take an argument of type X → List S.M, by default `relevant`, and their Round-domain versions one list; (A), (B) and (C) are stated within the argument; the combination is marked as a reading in 6.6, 8.1, 11.1 and 11.2; compiled; the summary with K10 | 1.2, 6.6, 7.1, 8.1, 8.6, 11.1 (item 14), 11.2 (item 7), 12.2 |
 | K6. The summary's "(1) to (3) and (5) satisfy both axioms" is wrong with π_r from (5); use the check's wording; check the long note | the summary takes the check's wording (with K10); 8.7 now says the same explicitly, with the check's example (π_r(r)(b) = 64/65 against 188/191), and item 2 of the theorem names π_r and what reads it | 8.7 |
 | K7. Restrict `UncorrelatedAtDraws` as `OthersIgnoreAim` is restricted; compile; restate `PaperSetting` | `HumanModel.UncorrelatedAtDraws` takes the goal family and asks only the joint law and the laws under the aims of goals in the carrier of relevant humans; draws exist only at states that are not terminal; `PaperSetting` restated with it; a record uncorrelated at every tuple is uncorrelated at the draws, proved; compiled | 3.5, 6.3, 8.2 |
-| K8. Complete the table of 8.8; cite ruling 20 (ii) in the 2.7 row; reconcile item 7 of 11.1 with 8.8 | rows added for 2.8 (`SameDiscount`), 2.11 and 8.1 (the first-domain objects with their factors fixed), 5.4 (the count kernel with K = 0 where Ψ({x′}) = 0), 8.6 ((C1) without its averaging clause, the other axioms as printed; ruling 22 (i)), 9.2 item 3 (the joined system, hand-overs as instant moves that are no waypoints) and `model-families.md` 3.4; the 2.7 row cites ruling 20 (ii); item 7 of 11.1 calls the boundary values by state and cells passed data of the replacement candidate | 8.8, 11.1 (item 7) |
+| K8. Complete the table of 8.8; cite ruling 20 (ii) in the 2.7 row; reconcile item 7 of 11.1 with 8.8 | rows added for 2.8 (`SameDiscount`), 2.11 and 8.1 (the Round-domain objects with their factors fixed), 5.4 (the count kernel with K = 0 where Ψ({x′}) = 0), 8.6 ((C1) without its averaging clause, the other axioms as printed; ruling 22 (i)), 9.2 item 3 (the joined system, hand-overs as instant moves that are no waypoints) and `model-families.md` 3.4; the 2.7 row cites ruling 20 (ii); item 7 of 11.1 calls the boundary values by state and cells passed data of the replacement candidate | 8.8, 11.1 (item 7) |
 | K9. Minor points: question 1 of 11.3; ηρ > 0 for (B); the commit of Version 2.1; what the [checked] claim for ρ = 1 covers; supp K* ⊆ supp P; refinement as uniqueness of the joined system | question 1 asks only whether to accept ρ = 1; the table of 6.6 and question 2 say "for ηρ > 0"; `4abc979` in the header and in Section 14; the script's claim names trees, one human and no choice of the robot, and the check's own run, which covers π_r from (5), is cited; the factor form needs inclusion of the supports (7.2, 11.1); the proof of 8.7 argues by the unique solution of the joined system, well founded by the rank of M | header, 6.6, 7.2, 8.7, 11.1 (item 17), 11.3, 14 |
 | K10. The summary: every text correction of the check; the missing rulings; at most four pages; one plain sentence each for "draw", "waypoint" and B; safe rendering | rewritten with all corrections of the check, rulings 16 (brackets), 20 (ii), 22 (i) and (ii) and 26, and the corrections of K1 and K4 to K7; 1989 words of prose, 2149 counted with the mathematics; `\lbrace 0,1\rbrace`, no `\,`, no asterisk and no underscore after a non-letter in inline maths, display maths in `$$` blocks on lines of their own, without blank lines inside | `model-design-summary.md` |
 

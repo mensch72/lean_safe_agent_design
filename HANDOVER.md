@@ -66,7 +66,7 @@ first domain; new plan task 2.20. **The user's review of parts (b) to (d) is don
 `drafts/part-e/REVIEW-bcd-2026-12-13.md`): all fine, with rulings 57 (the discount rule is part of
 each general object), 58 (weights of counted players in the modeller's record; first domain
 unweighted), 59 (weak coverage on the main domain; goal persistence a named axiom) and 60 (B8: offer
-general results to Mathlib). **Task 2.20 phase 1 is done** (`notes/main-domain.md`, committed; brief
+general results to Mathlib). **Task 2.20 phase 1 is done** (`notes/tick-domain.md`, committed; brief
 private `drafts/briefs-2026-12-13/brief-main-domain.md`; progress private `drafts/task-2.20/`).
 **Ruling 61**: `Profile.Legal` becomes `IsPolicy` in the Checkpoint 2 core batch (a policy is a
 weighted list over the menu; "legal" only meant "on the menu"). **Ruling 62**: time refinement in
@@ -89,7 +89,7 @@ and task 2.20 phase 2**, through the gate (GATE-OK; audit unchanged, 1498 and 22
 since every new file has a `sorry` or imports one): `Trial/Power/Axioms/` (13 files, 35 `sorry`),
 `Trial/Power/Bases.lean` with `notes/robot-policy-bases.md`, `Trial/Power/MainDomain.lean`,
 `MainModel.lean`, `MainReadings.lean`, `MainExamples.lean`, `Trial/Parallel/MainProduct.lean` (15
-`sorry`); results in the plan (tasks 2.1 (e), 2.20) and `notes/main-domain.md` Section 8; agents'
+`sorry`); results in the plan (tasks 2.1 (e), 2.20) and `notes/tick-domain.md` Section 8; agents'
 progress private `drafts/part-e/phase2/PROGRESS.md`, `drafts/task-2.20/PROGRESS.md`. PE2's six
 questions are answered (ruling 75: least values as a predicate with ℝ as an instance; the switch
 drawn jointly with the wait; complementary groups in both readings; equal weights only; (T3) at the

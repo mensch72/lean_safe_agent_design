@@ -1,4 +1,4 @@
-import Trial.Power.Sync
+import Trial.Power.Round
 
 /-!
 # Trial: the abstract objects of the power metrics (step 8 of the batch)
@@ -31,23 +31,23 @@ is here, and nothing here is a metric.
   goal; `ITPObject` and `ILPObject`, a human's power along one trajectory and over time and
   trajectories (ruling 36).  The objects of the levels P, T and L may read the record's weights
   (ruling 58).
-* **On the models of the first domain as a type** (`SyncModel`): `SyncGACObject`,
-  `SyncIPObject`, `SyncCountObject`, `SyncPPObject`, `SyncTPObject`, `SyncLPObject`,
-  `SyncITPObject`, `SyncILPObject`.  They take no discount rule: every round of every model of
-  the first domain has the duration 1, so the factors of a round are fixed with the object.
+* **On the models of the Round domain as a type** (`RoundModel`): `RoundGACObject`,
+  `RoundIPObject`, `RoundCountObject`, `RoundPPObject`, `RoundTPObject`, `RoundLPObject`,
+  `RoundITPObject`, `RoundILPObject`.  They take no discount rule: every round of every model of
+  the Round domain has the duration 1, so the factors of a round are fixed with the object.
 
 Each object is a structure with one field, `val`, a function of the model for all types of
 states, actions and labels.  The values lie in the scalars of the model (plan decision 15).
 
 ## What the arguments are
 
-* **The modeller's own policy** is the parameter of plan decision 13: on a `SyncModel` the
+* **The modeller's own policy** is the parameter of plan decision 13: on a `RoundModel` the
   robot's policy, on the general layer a profile, of which the parts of the modeller's own movers
   are read.  `LPObject` and `ILPObject` take a second profile, which generates the law of the
   paths (`H.plain W.toEventGameForm π′`).
 * **The humans whose power counts** (ruling 12) are an argument of the aggregating objects: on
   the general layer a function of the state, by default the record's field `relevant`; in the
-  first domain, whose population is constant, one list.  Which of them an object sums at which
+  Round domain, whose population is constant, one list.  Which of them an object sums at which
   state is the rule of its candidate (ruling 28).
 * **Every general object has a whole discount rule for each model**; which entries it reads is
   its own.  Before ruling 57 the rule was an argument of `val`; a statement that fixed or
@@ -75,7 +75,7 @@ states, actions and labels.  The values lie in the scalars of the model (plan de
   every statement carry that proof.
 * **The two lists differ in their arguments** (the rule component, the second profile,
   histories in place of lists of states), so part (e) needs, for the predicate, the definitions
-  that fix these arguments in the first domain.
+  that fix these arguments in the Round domain.
 * **Structures that differ only in their arguments.**  A structure is used instead of a plain
   function type because a variable of a function type with implicit arguments is elaborated with
   its implicit arguments filled in at once.
@@ -285,64 +285,64 @@ structure ILPObject (K : Type) where
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
     HumanModel S (GoalSet Γ A X K) A X K → Profile S K → Profile S K → S.M → X → K
 
-/-! ### On the models of the first domain as a type -/
+/-! ### On the models of the Round domain as a type -/
 
-/-- **The goal-attainment capability as an abstract object** on the models of the first domain:
+/-- **The goal-attainment capability as an abstract object** on the models of the Round domain:
 `val M πr h g s` stands for the paper's `C_h^g(s)` in the model `M` under the robot's policy
 `πr`. -/
-structure SyncGACObject (K : Type) where
+structure RoundGACObject (K : Type) where
   /-- the value, for every model -/
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → Γ → St → K
+    RoundModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → Γ → St → K
 
-/-- **Individual power as an abstract object** on the models of the first domain:
+/-- **Individual power as an abstract object** on the models of the Round domain:
 `val M πr h s` stands for the paper's `I_h(s)`. -/
-structure SyncIPObject (K : Type) where
+structure RoundIPObject (K : Type) where
   /-- the value, for every model -/
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → K
+    RoundModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → K
 
-/-- **The trajectory count as an abstract object** on the models of the first domain:
+/-- **The trajectory count as an abstract object** on the models of the Round domain:
 `val M πr h s` stands for the count `V_h(s)` of the trajectory-power note. -/
-structure SyncCountObject (K : Type) where
+structure RoundCountObject (K : Type) where
   /-- the value, for every model -/
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → K
+    RoundModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → K
 
-/-- **Present aggregate power as an abstract object** on the models of the first domain:
+/-- **Present aggregate power as an abstract object** on the models of the Round domain:
 `val M πr who s` stands for the paper's `P(s)`, for the humans `who` whose power counts. -/
-structure SyncPPObject (K : Type) where
+structure RoundPPObject (K : Type) where
   /-- the value, for every model -/
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → K
+    RoundModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → K
 
-/-- **Trajectory-specific aggregate power as an abstract object** on the models of the first
+/-- **Trajectory-specific aggregate power as an abstract object** on the models of the Round
 domain: `val M πr who s rest` stands for the paper's `T(s_{≥t})`, for the trajectory that starts
 in `s` and continues with the states `rest`. -/
-structure SyncTPObject (K : Type) where
+structure RoundTPObject (K : Type) where
   /-- the value, for every model -/
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → List St → K
+    RoundModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → List St → K
 
-/-- **Long-term aggregate power as an abstract object** on the models of the first domain:
+/-- **Long-term aggregate power as an abstract object** on the models of the Round domain:
 `val M πr who s` stands for the paper's `L(s)`. -/
-structure SyncLPObject (K : Type) where
+structure RoundLPObject (K : Type) where
   /-- the value, for every model -/
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → K
+    RoundModel n St Ar Ah Γ K → (St → FinDist K Ar) → List (Fin n) → St → K
 
-/-- **Individual trajectory power as an abstract object** on the models of the first domain:
+/-- **Individual trajectory power as an abstract object** on the models of the Round domain:
 `val M πr h s rest`. -/
-structure SyncITPObject (K : Type) where
+structure RoundITPObject (K : Type) where
   /-- the value, for every model -/
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → List St → K
+    RoundModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → List St → K
 
-/-- **Individual long-term power as an abstract object** on the models of the first domain:
+/-- **Individual long-term power as an abstract object** on the models of the Round domain:
 `val M πr h s`. -/
-structure SyncILPObject (K : Type) where
+structure RoundILPObject (K : Type) where
   /-- the value, for every model -/
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → K
+    RoundModel n St Ar Ah Γ K → (St → FinDist K Ar) → Fin n → St → K
 
 end SafeAgents

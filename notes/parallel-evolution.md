@@ -2,8 +2,8 @@
 
 Draft of 13 December 2026, written before the trial files of the task (plan rule 35). The frame is
 plan task 2.19 (Section 7.4, Stage 2), rulings 47 and 48 (`DECISIONS.md`;
-`notes/what-belongs-where.md`, entries 47 and 48), the first domain and its synchronous product
-(task 2.1 (b), (d); `Trial/Power/Sync.lean`, `Trial/Power/Operations.lean`,
+`notes/what-belongs-where.md`, entries 47 and 48), the Round domain and its synchronous product
+(task 2.1 (b), (d); `Trial/Power/Round.lean`, `Trial/Power/Operations.lean`,
 `EventGameForm.syncProd`, ruling 39), and `notes/model-design.md`, Sections 2.2, 2.3, 2.7, 2.11,
 2.13, 2.14 and 9. Part (a) of the task, the type `D` of laws as a parameter of the form, is in the
 core since 12 December 2026 (`SafeAgents/Core/Wait.lean`, `EventGameForm`, `TimeInState`, `NoWait`,
@@ -15,6 +15,9 @@ core since 12 December 2026 (`SafeAgents/Core/Wait.lean`, `EventGameForm`, `Time
 goal specifications, the humans' policy models) and `SafeAgents/Power/Metrics.lean` (first-hit
 probabilities, sequence capabilities, `capability`, with their variants and lemmas); no statement
 and no name changed.*
+
+*14 December 2026: renamed by ruling 83: "first domain" is now the Round domain, "main domain" the
+Tick domain; `IsSync`, `IsMain` are now `IsRound`, `IsTick`.*
 
 **Method (ruling 46; plan rule 41).** No axiom is required, kept, dropped, wanted or chosen. This
 note states what holds, what fails and what is open on the product, with the counterexample where
@@ -70,7 +73,7 @@ entered in `NAMES.md` by the main session.
 - `Trial/Parallel/Clocks.lean`: the product of forms whose waits are clocks or instants (`parC`),
   and (d) on it. Imports `Trial.Parallel.Product` and `SafeAgents.Power.Metrics`.
 - `Trial/Parallel/Relations.lean`: (c), and (d) on `parT`. Imports `Trial.Parallel.Product`,
-  `Trial.Power.Operations` (`IsSync`, `syncProd`, `HasHorizon`, `nextWaypointAt`) and
+  `Trial.Power.Operations` (`IsRound`, `syncProd`, `HasHorizon`, `nextWaypointAt`) and
   `Trial.Models.Discount` (`expFactor`, `WaitLaw.fixed_wf`).
 - `Trial/Parallel/Examples.lean`: the examples of Section 6. Imports the three files.
 
@@ -138,9 +141,9 @@ P*: compiled in scratch as the definition below; phase 2 restates it and adds th
 | Proposed name | Type, in words | Mark |
 |---|---|---|
 | `EventGameForm.stateAt G t T σ x₀` | the law of the state at the time T: the landing state of the last waypoint move with landing time at most T on the play from x₀ under σ (x₀ if there is none); events at T are read | P |
-| `syncTime T`, `syncEventTime T` | for a horizon `T : X → ℕ`: the time `-(T x)` and the event time `1 - T y` | P |
-| `IsSync.timeInState`, `IsSync.eventTimes` | a member of the first domain with a horizon has the time in the state and event times with these two functions | P |
-| `parT_sync_two_events` | **(c1)** on the first domain, equal horizons, product policies: two events of the product from `(x₁, x₂, φ)`, φ `start` or `ended snd`, have the law of one round of `syncProd`, mapped to `(z₁, z₂, ended snd)`, for every weight with `δ (fixed 0) = 1` and `δ NoWait.noWait = 1` | S |
+| `roundTime T`, `roundEventTime T` | for a horizon `T : X → ℕ`: the time `-(T x)` and the event time `1 - T y` | P |
+| `IsRound.timeInState`, `IsRound.eventTimes` | a member of the Round domain with a horizon has the time in the state and event times with these two functions | P |
+| `parT_sync_two_events` | **(c1)** on the Round domain, equal horizons, product policies: two events of the product from `(x₁, x₂, φ)`, φ `start` or `ended snd`, have the law of one round of `syncProd`, mapped to `(z₁, z₂, ended snd)`, for every weight with `δ (fixed 0) = 1` and `δ NoWait.noWait = 1` | S |
 | `parT_sync_gac_persistent` | **(c1′)** under the same hypotheses, the capabilities of a pair of persistent goals agree at round states | S |
 | `parT_stateAt_prod` | **(c2)** under product policies, from a start pair with equal times: the law of the pair of component states at the time T is the product of the components' laws at T | S |
 | `parT_stateAt_prod_list` | **(c2′)** the same for the joint law at finitely many times T₁ ≤ … ≤ Tₙ | S |
@@ -155,7 +158,7 @@ P*: compiled in scratch as the definition below; phase 2 restates it and adds th
 | `FixedExample` | Section 6.2: the wait given its age | E, [evaluated in scratch] |
 | `TieExample` | Section 6.3: the order of the components at a tie changes a capability | E, [evaluated in scratch] |
 | `ObserveExample` | Section 6.4: a mover who sees the other component's landing at a tie | E, [evaluated in scratch] |
-| `SyncTieExample` | Section 4.1: on two members of the first domain a non-persistent pair goal has the capability χ(1) in the product and 0 in `syncProd` | E |
+| `RoundTieExample` | Section 4.1: on two members of the Round domain a non-persistent pair goal has the capability χ(1) in the product and 0 in `syncProd` | E |
 
 ---
 
@@ -252,8 +255,8 @@ structure EventTimes [Zero K] [LE K] (G : EventGameForm S X K D) (t τ : X → K
   not_past : ∀ x p, (G.pre x).Charges p → t x ≤ τ p.2
 ```
 
-[compiled in scratch]. `τ` is separate from `t` because in the first domain a draw does not change
-the state (`IsSync.draw_same`): the pre-event state of a round's first draw is the round state, at
+[compiled in scratch]. `τ` is separate from `t` because in the Round domain a draw does not change
+the state (`IsRound.draw_same`): the pre-event state of a round's first draw is the round state, at
 the time k, and its event time is k + 1. Forms whose every event is one move and whose pre-event
 states record the time of the event have `τ = t`.
 
@@ -457,16 +460,16 @@ for its composite laws, is not needed with the time in the state: it is again a 
 
 ## 4. Statements of (c)
 
-### 4.1 The first domain and the synchronous product
+### 4.1 The Round domain and the synchronous product
 
-Members of the first domain have no time in the state, but with a horizon `T`
+Members of the Round domain have no time in the state, but with a horizon `T`
 (`EventGameForm.HasHorizon stage T`; the waypoint move lowers T by 1, sub-moves keep it) the
-functions `t x = -(T x)` and `τ y = 1 - T y` give `TimeInState` (with `IsSync.time`, every round has
-`fixed 1`) and `EventTimes` (with `IsSync.draw_same`) [by hand; `IsSync.timeInState`,
-`IsSync.eventTimes`, P]. Two members with equal horizons at the start have equal times.
+functions `t x = -(T x)` and `τ y = 1 - T y` give `TimeInState` (with `IsRound.time`, every round
+has `fixed 1`) and `EventTimes` (with `IsRound.draw_same`) [by hand; `IsRound.timeInState`,
+`IsRound.eventTimes`, P]. Two members with equal horizons at the start have equal times.
 
-**(c1) `parT_sync_two_events`** [proposed; by hand]. Hypotheses: `IsSync W₁ H₁ r₁ humans₁ stage₁`,
-`IsSync W₂ H₂ r₂ humans₂ stage₂`, equal numbers of humans, `OwnersMatch`, `IsMatching μ κ`,
+**(c1) `parT_sync_two_events`** [proposed; by hand]. Hypotheses: `IsRound W₁ H₁ r₁ humans₁ stage₁`,
+`IsRound W₂ H₂ r₂ humans₂ stage₂`, equal numbers of humans, `OwnersMatch`, `IsMatching μ κ`,
 `ParMatched`, horizons `T₁`, `T₂`, round states x₁, x₂ (stage 0) with `T₁ x₁ = T₂ x₂`, legal
 profiles π₁, π₂, φ ∈ {`start`, `ended snd`}, and a weight function δ with `δ (fixed 0) = 1` and
 `δ NoWait.noWait = 1` (for `WaitLaw.discount ω χ`: `χ 0 = 1`). Then
@@ -481,7 +484,7 @@ with `P` the product `parT`, `Sy` the product `syncProd`, `σ = P.lift (Profile.
 time; by the order, component 1 makes its whole round (laws `none` on the sub-moves, `fixed 1` on
 the landing), then component 2 (`none`, then `fixed 0`), and the weight `δ (fixed 1) · δ (fixed 0)`
 is the factor `δ (fixed 1)` of a round of `syncProd`; under product policies the two rounds are
-independent, as in `syncProd` (whose own statement, `IsSync.prod_nextWaypointAt`, is still without
+independent, as in `syncProd` (whose own statement, `IsRound.prod_nextWaypointAt`, is still without
 proof). From `(z₁, z₂, ended snd)` the next two events are again a round of each, so the statement
 iterates.
 
@@ -490,22 +493,22 @@ the capability of g¹ × g² at `(x₁, x₂, start)` in `P` equals that at `(x�
 pair holds at the waypoint between the two rounds of one time, it holds after the second as well,
 with the same weight.
 
-**In which sense, and what fails** (against the plan's "on models of the first domain with equal
+**In which sense, and what fails** (against the plan's "on models of the Round domain with equal
 horizons it is the synchronous product"):
 
 - The two are different forms: other event types (`S₁.E ⊕ S₂.E` against pairs), other states (the
   product passes through `(z₁, x₂, ended fst)`, component 1 at round k + 1 and component 2 at round
   k), twice the number of events per round, and other information at the sub-moves.
-- *Non-persistent pair goals*: `SyncTieExample`, two members of the first domain with one round
+- *Non-persistent pair goals*: `RoundTieExample`, two members of the Round domain with one round
   each, g¹ the round-1 states of component 1, g² the round-0 state of component 2: the product
   attains the pair at `(z₁, x₂, ended fst)` with the weight χ(1), `syncProd` never (0) [by hand; the
   mechanism is `TieExample`, evaluated in scratch].
 - *Policies that read the other component*: in the product the movers of component 2 see component
   1's landing of the same round before their sub-moves; in `syncProd` the two rounds are
   simultaneous and inside a round a mover learns nothing from another's sub-move (clause `hidden` of
-  `IsSync`), so they see component 1 at the start of the round. `ObserveExample` (Section 6.4) gives
-  171/200 against 9/20 for the best policy that does not read it [evaluated in scratch, on forms
-  with one move per event].
+  `IsRound`), so they see component 1 at the start of the round. `ObserveExample` (Section 6.4)
+  gives 171/200 against 9/20 for the best policy that does not read it [evaluated in scratch, on
+  forms with one move per event].
 
 So the statement that holds is (c1), with (c1′); with the joint rule of question QP1 the comparison
 is open.
@@ -752,7 +755,7 @@ seconds in scratch). Together 1,800 to 2,500 lines; two to three working runs of
 
 ## 9. Findings
 
-1. **(c) holds in a narrower sense than the plan states.** On the first domain with equal horizons
+1. **(c) holds in a narrower sense than the plan states.** On the Round domain with equal horizons
    the product agrees with `syncProd` in the law of the round states under product policies (c1) and
    on persistent pair goals (c1′). With the order at ties it differs for non-persistent pair goals
    (χ(1) against 0) and for policies that read the other component (171/200 against 9/20,
@@ -805,8 +808,8 @@ in Lean; [stated] with `sorry` (rule 37); [evaluated] by the kernel over ℚ.
   `parC_wp_joint₁`. [Stated]: `parC_rankLaw`, `parC_rates`, `parC_wf`, `parC_gac_terminal_right`,
   `parC_gac_pair_ge` (PE1), `parC_gac_pair_eq_rate_zero`, `parC_gac_and_add_or`,
   `parC_gac_decided` (PE2).
-- `Trial/Parallel/Relations.lean`: `lastWaypointBy`, `stateAt`, `statesAt`, `syncTime`,
-  `syncEventTime`. [Proved]: `IsSync.timeInState`, `IsSync.eventTimes` (a member of the first
+- `Trial/Parallel/Relations.lean`: `lastWaypointBy`, `stateAt`, `statesAt`, `roundTime`,
+  `roundEventTime`. [Proved]: `IsRound.timeInState`, `IsRound.eventTimes` (a member of the Round
   domain with a horizon has the time in the state, with `t = -T` and event times `1 - T`).
   [Stated]: `parA_sync_round` (c1), `parA_sync_gac` (c1′), `parA_stateAt_prod` (c2),
   `parA_statesAt_prod` (c2′), `parA_gac_pair_ge` (PE1 on `parA`, over ℝ), `parA_gac_decided`
@@ -834,8 +837,8 @@ Section 10.1 should hold at every state [by hand], not only at the states a play
 | Law of the pair of states after an instant, product policies | does not depend on the order | the same law [by hand] |
 | `TieExample`, the pair `{s} × {ta}` | 0 (component 1 first) or 1/2 (component 2 first) | **0 in both orders** [evaluated], also as a product of instants in `parC` [evaluated] |
 | `ObserveExample`, a human who reads the other component at the tie | 171/200, above the best blind profile (9/20) | **81/200**: the human sees component 1 before the instant and plays as the blind "later"; the best profile is blind "now", 9/20 [evaluated] |
-| (c1) on the first domain with equal horizons | two events of the product per round; agreement in law and for persistent pair goals only | **one joint event per round**: the next waypoint law of `parA` is that of `syncProd` under product policies [stated] |
-| (c1′) pair goals that hold only at an instant | χ(1) in the product against 0 in `syncProd` | **agreement for all pairs of reach goals** [stated]; `SyncTieExample` was not built, the discrepancy it was to show is gone |
+| (c1) on the Round domain with equal horizons | two events of the product per round; agreement in law and for persistent pair goals only | **one joint event per round**: the next waypoint law of `parA` is that of `syncProd` under product policies [stated] |
+| (c1′) pair goals that hold only at an instant | χ(1) in the product against 0 in `syncProd` | **agreement for all pairs of reach goals** [stated]; `RoundTieExample` was not built, the discrepancy it was to show is gone |
 | (PE2), the proviso | needed: 0 against 1/2 | **still needed**: in `TieExample` the pair is 0 while `C¹(s) C²(r) = 1/2` [evaluated] |
 
 The other numbers of Section 6 are unchanged [evaluated]: the race 1/3 and 2/3; the weighted
@@ -885,5 +888,5 @@ New findings:
 3. The pending draw is stored (`parA`) rather than redrawn with joint phases (10.4).
 4. Inconsistent stored data makes a state terminal (10.2).
 5. In `parC` an instant component moves before a clock, and two instants form a joint event.
-6. Not built: `Side`, `parT`, `parA_law`, `liftInfo_par`, `SyncTieExample`. Each is either no
+6. Not built: `Side`, `parT`, `parA_law`, `liftInfo_par`, `RoundTieExample`. Each is either no
    longer needed or would test a construction that is not the default.

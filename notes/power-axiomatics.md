@@ -22,6 +22,9 @@ and no name changed.*
 `NAMES.md`); no statement changed beyond the names. Where the prose says "legal", it means "a
 policy": on the menu, and a probability where the menu is not empty.*
 
+*14 December 2026: renamed by ruling 83: "first domain" is now the Round domain, "main domain" the
+Tick domain; `IsSync`, `IsMain` are now `IsRound`, `IsTick`.*
+
 ## 1. Work plan (statements in Stage 2, proofs in Stage 3)
 
 **Order of stages.** Nothing here starts before Stage 2 (plan Section 7.2). An earlier version of
@@ -33,7 +36,7 @@ to A9 are Phase A of Stage 3: they prove the reviewed statements and do not rewo
 37). No formula is adopted as a metric before step A8. The paper is `main_text.tex` and
 `appendix.tex` of the private copy.
 
-**The first domain (S-ADT)** (plan decision 16). The paper's setting under its coverage condition:
+**The Round domain (S-ADT)** (plan decision 16). The paper's setting under its coverage condition:
 discrete time with steps of equal length; a state that everyone observes at each step (policies read
 the state; within a step the players move simultaneously); many humans and one robot; finite and
 acyclic, with terminal states; for each human h a set 𝒢_h of reach goals (sets of states) with
@@ -52,12 +55,12 @@ carry no durations.
 
 *Changed by the batch of the model design (10 December 2026; rulings 1, 2, 20, 27 and 38; Section
 6.0).* A world model now gives every move the law of its duration, on the one time scale of the
-project. In the first domain the move that ends a round has the duration 1 and every sub-move
+project. In the Round domain the move that ends a round has the duration 1 and every sub-move
 takes no time. Rates and factor functions remain the metric's and are no datum of a model.
 
 | Step | Deliverable | Plan | Needs |
 |---|---|---|---|
-| A1 | The first domain in both representations; the interpretation map into `EventGameForm` and the statement that it carries policy profiles and path laws over, at the level of the waypoint chain | task 2.1 (b) | the core (`Core/Dist`, `Core/Fin`); the data of task 2.1 (a) |
+| A1 | The Round domain in both representations; the interpretation map into `EventGameForm` and the statement that it carries policy profiles and path laws over, at the level of the waypoint chain | task 2.1 (b) | the core (`Core/Dist`, `Core/Fin`); the data of task 2.1 (a) |
 | A2 | The abstract objects, without formulas: GAC as a function of (model, profile, human, goal, state); IP, PP, TP, LP as functions of models (whether a level reads only the level below is an axiom, (I1), (P0), (T1), (L1), not part of the type) | task 2.1 (c) | A1 |
 | A3 | The operations the axioms use, each with the statement that the domain is closed under it: adding an unreachable goal (I4); discounting all capabilities alike (I6, P5, T7, L4); transfers (I5, P6); adding an all-powerful human or a final state (P4, T4); prepending (T5); swapping (T6); independent products of game forms and policies with conjunction goals (I7, P8, T8, L5), in each reading named in Section 2 | task 2.1 (d) | A1, A2 |
 | A4 | The 35 axioms as printed, (C1)–(C6), (I1)–(I7), (P0)–(P8), (T1)–(T8), (L1)–(L5), as predicates on the abstract objects and the domain; ambiguities named, each reading with its own code; Q1 to Q3 as named hypotheses; the statements of the first theorems (the GAC form from (C1)–(C6), necessity at the IP level, the (C3)/(I7) conflict) | task 2.1 (e) | A2, A3 |
@@ -398,30 +401,30 @@ changed.
 |---|---|---|---|
 | (a) | `PowerData` with `WF`, `Flat`, `AvgReadsInfo`; `GoalPolicy.aimVia`; the toy data | `WorldModel`, `GoalSet`, `HumanModel` with their laws; the flat case is `Unweighted`; the toy data are a record, `Toy.humanModel`, with its laws proved | `Trial/Models/World.lean`, `Goals.lean`, `Humans.lean`; `Trial/Power/Data.lean`; model design, Sections 4 to 6 |
 | (a) | `Profile.IsPolicyFor`, `LandingBound`, `FinDist.uniformOn` | unchanged in content; `uniformOn` is no longer used | `Trial/Power/Data.lean` |
-| (b) | `SyncModel` with a policy for each human and goal; `toGame` with the arguments `factor` and `mass`; `toPowerData`; `IsSync G D r stage` | `SyncModel` with the humans' believed joint laws and a weight on the states; `toGame` without those arguments, a round has the duration 1; `toWorld`, `toHumanModel`; `IsSync W H r humans stage` with new clauses (who counts, listed goal sets, time) | `Trial/Power/Sync.lean`; model design, Sections 3.3, 8.2, 8.3 |
+| (b) | `RoundModel` with a policy for each human and goal; `toGame` with the arguments `factor` and `mass`; `toPowerData`; `IsRound G D r stage` | `RoundModel` with the humans' believed joint laws and a weight on the states; `toGame` without those arguments, a round has the duration 1; `toWorld`, `toHumanModel`; `IsRound W H r humans stage` with new clauses (who counts, listed goal sets, time) | `Trial/Power/Round.lean`; model design, Sections 3.3, 8.2, 8.3 |
 | (c) | twelve objects on a form with `PowerData`, with profiles and an aiming map | twelve objects on a world model with a record, each with a discount rule of the metric (`DiscountRule`); `GACObjectAt` for models with blind spots; four objects per human for the other orders of aggregation | `Trial/Power/Objects.lean`; model design, Sections 8.1, 6.7 |
-| (d) | operations on `SyncModel` with policies per human; `PowerData.addGoal`, `PowerData.prod` | the same operations with joint laws; `HumanModel.addGoal`, `HumanModel.prod`, `WorldModel.syncProd` | `Trial/Power/Operations.lean`; model design, Section 8.4 |
+| (d) | operations on `RoundModel` with policies per human; `PowerData.addGoal`, `PowerData.prod` | the same operations with joint laws; `HumanModel.addGoal`, `HumanModel.prod`, `WorldModel.syncProd` | `Trial/Power/Operations.lean`; model design, Section 8.4 |
 
 **Statements.** Proved in the library since the batch: the laws of the record of the image
 (`toHumanModel_wf`, given that the interpreted joint laws are probabilities at the draws); that
-the sub-moves of the image take no time; `addGoal_wf`; `addHuman_stepLaw`; `IsSync.addGoal`,
-adding a reach goal does not lead out of the first domain as a predicate; and, after ruling 39,
-`IsSync.prod`, the product along a matching does not lead out of it either. Still without proof:
-`toGame_wf`, `toGame_waypointBeforeEnd`, `toGame_nextWaypointAt`, `toGame_isSync`,
-`addHuman_wf`, `prod_wf`, `prod_stepLaw`, `IsSync.prod_nextWaypointAt`, and one new obligation,
+the sub-moves of the image take no time; `addGoal_wf`; `addHuman_stepLaw`; `IsRound.addGoal`,
+adding a reach goal does not lead out of the Round domain as a predicate; and, after ruling 39,
+`IsRound.prod`, the product along a matching does not lead out of it either. Still without proof:
+`toGame_wf`, `toGame_waypointBeforeEnd`, `toGame_nextWaypointAt`, `toGame_isRound`,
+`addHuman_wf`, `prod_wf`, `prod_stepLaw`, `IsRound.prod_nextWaypointAt`, and one new obligation,
 `probAtDraws_of_isJoint`.
 
-**A finding on the product (part (d)), and its repair.** The product of two members of the first
+**A finding on the product (part (d)), and its repair.** The product of two members of the Round
 domain as a predicate, as the batch first defined it, need not be a member. The signature of
 that product had pairs of movers, also pairs that never move, such as a human of one component
 with the robot of the other; the clause `hidden` fails for such a pair once a human's
 information state records its own sub-move, which the image `toGame` now does so that
 correlated joint laws can be written move by move. It was proved for an example in the trial
-as it stood then. The product of two models of the first domain as a type is not affected. The
+as it stood then. The product of two models of the Round domain as a type is not affected. The
 repairs, with a recommendation, are item 21 of Section 11.1 of the model design. The user
 decided (ruling 39, 10 December 2026): the product is formed along a matching of the movers,
 the robot with the robot and the humans in their listed order. The trial has this product
-since that day, and for it the product of two members is proved to be a member (`IsSync.prod`;
+since that day, and for it the product of two members is proved to be a member (`IsRound.prod`;
 model design, Section 8.4). For step A4: the axioms about products, (I7), (P8), (T8) and (L5),
 can now be stated on the predicate as well as on the type.
 
@@ -531,7 +534,7 @@ question E12.
 
 - Every metric and every ingredient of one: GAC, the hitting function q^ω, the count kernel, the
   count (plan decision 16; they are test objects after the axioms of their level).
-- The models of a domain, that is, a game form together with a `PowerData`, and the first domain:
+- The models of a domain, that is, a game form together with a `PowerData`, and the Round domain:
   part (b).
 - The profile under which a human's capability is evaluated (the human's goal-conditioned policy,
   the other humans' averaged policies, the AI players' policy model): a derived object, of parts (c)
@@ -559,7 +562,7 @@ state-indexed one in the paper's setting; (ii) in the toy model the human's move
 with a deterministic landing, so `LandingBound` holds there only for weights that are at least 1 on
 the states it lands in, which is the difference from the note's form recorded above.
 
-### 6.2 Part (b): the first domain in both representations (3 December 2026)
+### 6.2 Part (b): the Round domain in both representations (3 December 2026)
 
 *Kept as written on 3 December 2026; the types have changed since (Section 6.0).*
 
@@ -578,7 +581,7 @@ project's; the user reviews the statements of this part before Checkpoint 2.
    states. It is a linear metric with values in measures (`EventGameForm.linValue`), so it needs no
    new solver; its defining equation is stated.
 
-2. `Sync.lean`: the paper's setting, written twice, and the map between the two writings.
+2. `Round.lean`: the paper's setting, written twice, and the map between the two writings.
 
 3. A report in the headers and in `HANDOVER.md`: awkward spots. The comparison of the two
    representations by the code that parts (c) to (e) need (question 13 of plan Section 10) is
@@ -586,32 +589,32 @@ project's; the user reviews the statements of this part before Checkpoint 2.
 
 **The representation as a type** (the paper's stochastic game form, on the core's distributions).
 
-- `SyncForm n St Ar Ah K`: n humans and one robot; `terminal`, the set 𝒮^⊤; `robotMenu` and
+- `RoundForm n St Ar Ah K`: n humans and one robot; `terminal`, the set 𝒮^⊤; `robotMenu` and
   `humanMenu`, the action sets 𝒜_r(s) and 𝒜_h(s) as lists; `trans`, the transition kernel T(s′ | s,
   a), which takes the robot's action and the list of the humans' actions in the order of the humans;
   `rank`, which witnesses that the form is acyclic. The form has no time and no discount factor, as
   in the paper (amended with part (c) and by the user's ruling; Section 6.3).
-- `SyncForm.WF`: the menus of a state that is not terminal are non-empty and without repetition;
+- `RoundForm.WF`: the menus of a state that is not terminal are non-empty and without repetition;
   `trans` is a probability at the actions of the menus and lowers the rank. The laws need no
   decidable equality (amended with part (c); Section 6.3).
-- `SyncModel`: a `SyncForm` with the data that the metrics read: `goals`, the labels of the goal set
-  𝒢_h of each human; `target`, the set of states of each label; `humanPol`, the goal-conditioned
-  policy π_h(s, g_h) of each human. `SyncModel.WF` adds: no label is listed twice; the policies are
+- `RoundModel`: a `RoundForm` with the data that the metrics read: `goals`, the labels of the goal
+  set 𝒢_h of each human; `target`, the set of states of each label; `humanPol`, the goal-conditioned
+  policy π_h(s, g_h) of each human. `RoundModel.WF` adds: no label is listed twice; the policies are
   probabilities on the menu; and coverage (G1), every state lies in a goal of every human. The
   robot's policy is not part of the model: it is the parameter of decision 13.
-- `SyncForm.stepLaw`: the law of the next state under a robot policy and one policy per human, the
+- `RoundForm.stepLaw`: the law of the next state under a robot policy and one policy per human, the
   product over the players' actions composed with `trans`. This is the paper's s′ ∼ T(s, π).
 
 **The interpretation map** (from the type into event game forms with their data).
 
-- The signature `SyncForm.sig`: the movers are the robot, the humans and chance (`SyncMover n`);
+- The signature `RoundForm.sig`: the movers are the robot, the humans and chance (`RoundMover n`);
   there is one event type per mover; the information states are the paper's states (everyone
   observes the state of the round and nothing else); the actions are the sum of the robot's actions,
-  the humans' actions and chance's single action (`SyncAct`), because the core has one action type
+  the humans' actions and chance's single action (`RoundAct`), because the core has one action type
   for all movers (L3).
-- The states `SyncState`: a state of the paper at the start of a round, or a state of the paper with
-  the robot's action and the actions of the humans who have moved so far.
-- `SyncForm.toGame F factor mass`: from the start of a round the robot moves, then each human in
+- The states `RoundState`: a state of the paper at the start of a round, or a state of the paper
+  with the robot's action and the actions of the humans who have moved so far.
+- `RoundForm.toGame F factor mass`: from the start of a round the robot moves, then each human in
   turn, then chance lands by `trans`; every sub-move records its action with probability 1; only the
   landing is a waypoint; the first move of a round is discounted by `factor`, the others are not;
   the occupation kernel puts `mass` on the state at the start of the round. `factor` and `mass` are
@@ -622,16 +625,16 @@ project's; the user reviews the statements of this part before Checkpoint 2.
   discount weights of the image (the embedding theorem of task 3.1). With the scalars as rates,
   `factor` the identity and `mass` constantly 1 is the case "one step, one unit": the rate is then
   the discount factor of one step. The rates are a type, as in the core.
-- `SyncForm.toProfile`: a robot policy and one policy per human, as a profile.
-  `SyncModel.toPowerData`: the data of part (a), flat, with reach goals.
+- `RoundForm.toProfile`: a robot policy and one policy per human, as a profile.
+  `RoundModel.toPowerData`: the data of part (a), flat, with reach goals.
 
 **The representation as a predicate** (on event game forms with the data of part (a)).
 
-`IsSync G D r stage`, for a robot r and a map `stage` from the states into the natural numbers (0 at
-the start of a round, k after k sub-moves of the round); `InSyncDomain G D` says that such r and
+`IsRound G D r stage`, for a robot r and a map `stage` from the states into the natural numbers (0
+at the start of a round, k after k sub-moves of the round); `InRoundDomain G D` says that such r and
 `stage` exist. The predicate says nothing about the discount weights and the occupation kernel of
 the game form: a discount factor is neither a datum of a model nor a parameter of the domain (the
-user's ruling; Section 6.3), so these fields are data that the first domain does not constrain and
+user's ruling; Section 6.3), so these fields are data that the Round domain does not constrain and
 that its axioms do not mention. With n the number of listed humans, the clauses are:
 
 1. `G.WF`, `D.WF` and `D.Flat`;
@@ -649,7 +652,7 @@ that its axioms do not mention. With n the number of listed humans, the clauses 
 7. *reach goals with coverage (G1)*: the meaning of every listed label is a reach goal, and every
    state of stage 0 lies in the target of a listed label of every human.
 
-The parameters r and `stage` are kept outside the existential quantifier in `IsSync`, because the
+The parameters r and `stage` are kept outside the existential quantifier in `IsRound`, because the
 axioms of part (e) must be able to name the states at which rounds start and the robot. The clauses
 on the round are stated on charged draws and on moves only (the pattern of plan L7), so states that
 no play reaches are not constrained beyond their stage.
@@ -662,7 +665,7 @@ no play reaches are not constrained beyond their stage.
    (`EventGameForm.WaypointBeforeEnd`).
 2. Policies that are probabilities on the menus are carried to a legal profile.
 3. The data of a well-formed model are well-formed and flat, and the image lies in the domain:
-   `IsSync` holds for the image, with the robot and the number of sub-moves made, under every time
+   `IsRound` holds for the image, with the robot and the number of sub-moves made, under every time
    model with which the image is well-formed.
 4. *The correspondence at the level of the waypoint chain* (task 3.1, point (f)): from the start of
    a round at a state s that is not terminal, `nextWaypointAt` of the image under the image of the
@@ -679,10 +682,10 @@ with `stepLaw` by evaluation: a test that the map does what statement 4 says.
   chain is an instance of it, with the measures on the states as the module. The core's `stepAt` is
   the kernel of single moves, not of events.
 - `EventGameForm.InstantSubmoves` and `EventGameForm.WaypointBeforeEnd`: existing named predicates
-  that the image satisfies (statement 1). The predicate `IsSync` does not imply them.
+  that the image satisfies (statement 1). The predicate `IsRound` does not imply them.
   `InstantSubmoves` speaks of the discount weights, which the domain does not constrain (the user's
   ruling). `WaypointBeforeEnd` fails for a member that ends inside a round (found in part (d);
-  Section 6.4, where the question whether `IsSync` should ask it is recorded).
+  Section 6.4, where the question whether `IsRound` should ask it is recorded).
 - The states of the trial bridge of task 2.14 (`EventGameForm.GTState`), which have the same pattern
   (a state, or a state with a pending move); they belong to a different construction and are not
   reused.
@@ -709,8 +712,8 @@ with `stepLaw` by evaluation: a test that the map does what statement 4 says.
 
 - Every metric (decision 16). The abstract objects are part (c), the operations part (d), the axioms
   part (e).
-- The converse of statement 3: that every member of `InSyncDomain` has, up to a renaming of its
-  states, the waypoint chain of the image of a `SyncModel`. The plan does not ask for it; if the
+- The converse of statement 3: that every member of `InRoundDomain` has, up to a renaming of its
+  states, the waypoint chain of the image of a `RoundModel`. The plan does not ask for it; if the
   predicate is chosen at Checkpoint 2, the realisation lemmas of Stage 3 will show whether it is
   needed.
 - Joint policies of the humans that are not products, and human policies that depend on the other
@@ -720,19 +723,19 @@ with `stepLaw` by evaluation: a test that the map does what statement 4 says.
 - The proofs of statements 1, 3 and 4 where they are not short (task 3.1, point (f), which has a
   time box).
 
-**Result (3 December 2026).** `Trial/Power/Waypoints.lean` (no `sorry`) and `Trial/Power/Sync.lean`
+**Result (3 December 2026).** `Trial/Power/Waypoints.lean` (no `sorry`) and `Trial/Power/Round.lean`
 compile with the options of the build. Proved: the defining equation of `nextWaypointAt`; statement
-2 (`SyncForm.toProfile_isPolicy`); of statement 3, flatness (`SyncModel.toPowerData_flat`). Stated
-with `sorry`: statement 1 (`SyncForm.toGame_wf`, `toGame_instantSubmoves`,
-`toGame_waypointBeforeEnd`), the rest of statement 3 (`SyncModel.toPowerData_wf`, `toGame_isSync`)
-and statement 4 (`SyncForm.toGame_nextWaypointAt`). Tests by evaluation over ℚ (`SyncExample`): with
-one human, and with two humans whose actions the transition kernel treats differently, the path law
-of the image, read at the state in which play ends, equals the image of `stepLaw` (1/2 and 37/120
-for the first terminal state); the rank of the image passes the check of the table evaluator on the
-listed states. The tests support statements 1 and 4 and do not prove them.
+2 (`RoundForm.toProfile_isPolicy`); of statement 3, flatness (`RoundModel.toPowerData_flat`). Stated
+with `sorry`: statement 1 (`RoundForm.toGame_wf`, `toGame_instantSubmoves`,
+`toGame_waypointBeforeEnd`), the rest of statement 3 (`RoundModel.toPowerData_wf`, `toGame_isRound`)
+and statement 4 (`RoundForm.toGame_nextWaypointAt`). Tests by evaluation over ℚ (`RoundExample`):
+with one human, and with two humans whose actions the transition kernel treats differently, the path
+law of the image, read at the state in which play ends, equals the image of `stepLaw` (1/2 and
+37/120 for the first terminal state); the rank of the image passes the check of the table evaluator
+on the listed states. The tests support statements 1 and 4 and do not prove them.
 
 Differences from the specification above. (i) A state inside a round has a draw only if it is valid
-(`SyncForm.validMid`: the round began in a state that is not terminal, and the recorded actions are
+(`RoundForm.validMid`: the round began in a state that is not terminal, and the recorded actions are
 actions of the menus); otherwise the image of a well-formed form would not be well-formed, because
 `EventGameForm.WF` speaks of every state with a charged draw and the paper's laws speak of the
 actions of the menus only. (ii) A helper, `FinDist.sequence` (the law of a list of independent
@@ -744,7 +747,7 @@ now asks legality of that part, `Profile.IsPolicyFor`, a new definition in `Tria
 with `Profile.IsPolicy.isPolicyFor` and `Profile.IsPolicy.update` (a part that is legal for a mover
 can be put into a legal profile).
 
-Awkward spots, recorded in the header of `Trial/Power/Sync.lean` for the note of Checkpoint 2:
+Awkward spots, recorded in the header of `Trial/Power/Round.lean` for the note of Checkpoint 2:
 states inside a round that no play reaches; no enumeration of the states of the image, so no Boolean
 check of its well-formedness; a signature that depends on the model; a predicate that needs the
 robot, the stage map and the discount factor as arguments; the sum type of actions; the filler for
@@ -756,9 +759,9 @@ above the result describes the part as amended; the result paragraphs describe i
 committed. Section 6.3 says what was changed and why. With part (c): the form carries no time data,
 and its laws need no decidable equality. By the ruling, which is recorded there: the discount factor
 and the occupation mass of one step, which part (c) had made parameters of the domain, are not part
-of the domain; `IsSync` and `InSyncDomain` lost these parameters and the clause on discount weights
-and occupation; `SyncForm.toGame` keeps `factor` and `mass` as the time model of its image. The six
-statements without proof are otherwise the same statements.
+of the domain; `IsRound` and `InRoundDomain` lost these parameters and the clause on discount
+weights and occupation; `RoundForm.toGame` keeps `factor` and `mass` as the time model of its image.
+The six statements without proof are otherwise the same statements.
 
 ### 6.3 Part (c): the abstract objects (3 December 2026)
 
@@ -777,45 +780,45 @@ formula and no statement. And an amendment to part (b), which the work on this s
 **The objects.** An abstract object is a function on the models of a domain, without a formula (plan
 decision 16). Each object is a structure with one field, `val`.
 
-| Level | On the models of the first domain as a type | On event game forms with the data of part (a) |
+| Level | On the models of the Round domain as a type | On event game forms with the data of part (a) |
 |---|---|---|
-| GAC | `SyncGACObject K`: `val M πr h g s` | `GACObject Rate K`: `val G D π h g x` |
-| IP | `SyncIPObject K`: `val M πr h s` | `IPObject Rate K`: `val G D π h x` |
-| the trajectory count | `SyncCountObject K`: `val M πr h s` | `CountObject Rate K`: `val G D aim π h x` |
-| PP | `SyncPPObject K`: `val M πr s` | `PPObject Rate K`: `val G D π x` |
-| TP | `SyncTPObject K`: `val M πr s rest` | `TPObject Rate K`: `val G D π x hist` |
-| LP | `SyncLPObject K`: `val M πr s` | `LPObject Rate K`: `val G D π ρ x` |
+| GAC | `RoundGACObject K`: `val M πr h g s` | `GACObject Rate K`: `val G D π h g x` |
+| IP | `RoundIPObject K`: `val M πr h s` | `IPObject Rate K`: `val G D π h x` |
+| the trajectory count | `RoundCountObject K`: `val M πr h s` | `CountObject Rate K`: `val G D aim π h x` |
+| PP | `RoundPPObject K`: `val M πr s` | `PPObject Rate K`: `val G D π x` |
+| TP | `RoundTPObject K`: `val M πr s rest` | `TPObject Rate K`: `val G D π x hist` |
+| LP | `RoundLPObject K`: `val M πr s` | `LPObject Rate K`: `val G D π ρ x` |
 
-In the first column M is a `SyncModel n St Ar Ah Γ K`, for every number n of humans and all types of
-states, actions and goal labels; πr is a policy of the robot (`St → FinDist K Ar`), h a human (`Fin
-n`), g a goal label, s a state, and `rest` the list of the later states of a trajectory that starts
-in s. In the second column G is an `EventGameForm S X Rate K` and D a `PowerData S Γ X K`, for every
-signature S and all types of goal labels and states; π and ρ are profiles, h a mover, g a goal
-label, x a state, `hist` a history from x (a list of moves, as in the core's path law), and `aim` an
-aiming map (`AimPolicy`). All values lie in K.
+In the first column M is a `RoundModel n St Ar Ah Γ K`, for every number n of humans and all types
+of states, actions and goal labels; πr is a policy of the robot (`St → FinDist K Ar`), h a human
+(`Fin n`), g a goal label, s a state, and `rest` the list of the later states of a trajectory that
+starts in s. In the second column G is an `EventGameForm S X Rate K` and D a `PowerData S Γ X K`,
+for every signature S and all types of goal labels and states; π and ρ are profiles, h a mover, g a
+goal label, x a state, `hist` a history from x (a list of moves, as in the core's path law), and
+`aim` an aiming map (`AimPolicy`). All values lie in K.
 
 **What "a function on the models of the domain" is in each representation.** As a type: a function
-on all `SyncModel`s; the axioms of part (e) speak about the well-formed ones. As a predicate: a
-function on all event game forms with data; the axioms for the domain `InSyncDomain` speak about
+on all `RoundModel`s; the axioms of part (e) speak about the well-formed ones. As a predicate: a
+function on all event game forms with data; the axioms for the domain `InRoundDomain` speak about
 its members, and nothing is said about the values elsewhere. The second column is therefore also
 what the plan asks for under "signatures for event game forms in general": these types do not change
-when the domain widens, whereas the types of the first column belong to the first domain.
+when the domain widens, whereas the types of the first column belong to the Round domain.
 
 **The arguments.**
 
 - *The policy of the AI players* is the policy model under which power is evaluated (decision 13).
-  On a `SyncModel` it is the robot's policy. On an event game form it is a profile of which the
+  On a `RoundModel` it is the robot's policy. On an event game form it is a profile of which the
   parts of the AI players are read, in the way in which `PowerData.pol` is a profile of which the
   part of one human is read.
 - *The policy that generates the path law* is the second parameter of decision 13. `LPObject` takes
-  it as a profile of its own, ρ. In the first domain it is determined by the model and the robot's
+  it as a profile of its own, ρ. In the Round domain it is determined by the model and the robot's
   policy (the robot plays its policy and each human the average of the goal-conditioned policies
   over the goals), and the paper evaluates power under the actual policy, which is the case in which
-  the two parameters coincide. `SyncLPObject` therefore has one policy argument, as in the paper.
+  the two parameters coincide. `RoundLPObject` therefore has one policy argument, as in the paper.
 - *The aiming map* is an argument of `CountObject`. The count is first treated on the narrower
   domain of step G0 (trees with singleton goals; Section 3), where the goal-conditioned policies
-  induce the aiming map (`GoalPolicy.aimVia`), so `SyncCountObject` has no such argument and has the
-  type of `SyncIPObject`; the two differ in the axioms stated for them.
+  induce the aiming map (`GoalPolicy.aimVia`), so `RoundCountObject` has no such argument and has
+  the type of `RoundIPObject`; the two differ in the axioms stated for them.
 - *No rate.* The paper's γ_h and γ_r are constants of the forms of its metrics (γ_h is chosen
   together with the form of the capability, and γ_r comes with the forms of TP that its proposition
   derives); they are not data of a model, and not parameters of the domain either (the user's
@@ -824,8 +827,8 @@ when the domain widens, whereas the types of the first column belong to the firs
 
 **The amendment to part (b).** Points (i) and (ii) are superseded by a ruling of the user, recorded
 here; point (iii) stands. (i) *The discount factor of one step* and (ii) *the occupation mass.* In
-part (b) as first committed both were fields of `SyncForm`. Part (c) as committed took them out of
-the form and made them parameters of the domain, `IsSync G D r stage γ κ` and `InSyncDomain γ κ G
+part (b) as first committed both were fields of `RoundForm`. Part (c) as committed took them out of
+the form and made them parameters of the domain, `IsRound G D r stage γ κ` and `InRoundDomain γ κ G
 D`, with a clause that fixed the discount weights and the occupation of a member (clause 6 of
 Section 6.2). The argument was that a factor which is a datum of a model does not fit (C4) under
 either reading of Section 2, way out (d), and that a form of LP under the time integral of decision
@@ -836,10 +839,10 @@ might not show up in power metrics. it has no meaning otherwise as we have no ut
 rewards (except in assistance games, where there might be a discount factor that is part of the
 human's preference model). take it out of the domain." So γ_h is neither a datum of a model nor a
 parameter of the domain, and the same holds for γ_r and for the occupation mass of one step. What
-stands of (i): `SyncForm` has no rates. What is withdrawn: the parameters γ and κ of `IsSync` and
-`InSyncDomain`, and clause 6. The predicate is `IsSync G D r stage`; the discount weights and the
-occupation kernel of an event game form are data that the first domain does not constrain.
-`SyncForm.toGame` keeps `factor` and `mass` as arguments, because an event game form has these
+stands of (i): `RoundForm` has no rates. What is withdrawn: the parameters γ and κ of `IsRound` and
+`InRoundDomain`, and clause 6. The predicate is `IsRound G D r stage`; the discount weights and the
+occupation kernel of an event game form are data that the Round domain does not constrain.
+`RoundForm.toGame` keeps `factor` and `mass` as arguments, because an event game form has these
 fields and the map must fill them: they are the time model that the interpretation gives the image,
 and they matter only for the embedding theorem of task 3.1. The concern of (ii) is about candidates
 under the time integral and not about the domain; it belongs to Phase B. The ruling names assistance
@@ -847,22 +850,22 @@ games as the exception: there a discount factor may be part of the human's prefe
 is a matter of the assistance-game strand and not of this note.
 
 *Open after the ruling, for part (e), and not settled here.* On an event game form a formula of the
-framework reads the discount weights of the game form at a rate. In the first domain as a predicate
+framework reads the discount weights of the game form at a rate. In the Round domain as a predicate
 these weights are now unconstrained. An axiom or a candidate with a discount parameter is then
 either written so that it does not read them (its factor is its own parameter, applied once per
 round), or stated for the images of the interpretation under a given time model. The type
 representation does not have this choice to make.
 
-(iii) *Laws without decidable equality.* `SyncForm.WF` and `SyncModel.WF` took an instance of
+(iii) *Laws without decidable equality.* `RoundForm.WF` and `RoundModel.WF` took an instance of
 decidable equality on the humans' actions, because a joint action was defined through a Boolean
 check. An axiom of part (e) quantifies over all models and would have had to carry the instance. A
-joint action is now defined by a proposition (`SyncForm.OkPrefix`, `SyncForm.JointAction`); the
-Boolean check `SyncForm.okPrefix`, which the interpretation evaluates, is kept, with the proved
-equivalence `SyncForm.okPrefix_iff`.
+joint action is now defined by a proposition (`RoundForm.OkPrefix`, `RoundForm.JointAction`); the
+Boolean check `RoundForm.okPrefix`, which the interpretation evaluates, is kept, with the proved
+equivalence `RoundForm.okPrefix_iff`.
 
 **Existing declarations it builds on, and those considered.**
 
-- `SyncModel`, `EventGameForm`, `PowerData`, `Profile`, `AimPolicy`, `Move`; histories as lists of
+- `RoundModel`, `EventGameForm`, `PowerData`, `Profile`, `AimPolicy`, `Move`; histories as lists of
   moves from a start state, as in `EventGameForm.pathLawFrom`.
 - The formulas of the compiled sketch, `EventGameForm.gac` and `EventGameForm.capability`
   (`SafeAgents/Power/Metrics.lean`): not used, since they are formulas (candidates under decision
@@ -883,17 +886,17 @@ equivalence `SyncForm.okPrefix_iff`.
   proof changes one level and keeps the others.
 - *A structure with one field*, not a plain function type: a variable of a function type with
   implicit arguments is elaborated with these arguments filled in at once, which a structure avoids.
-- *A trajectory is a first state and the list of what follows*: the later states on a `SyncModel`,
+- *A trajectory is a first state and the list of what follows*: the later states on a `RoundModel`,
   the moves on an event game form. The paper's s_{≥t} is never empty.
 - *The types of the first column follow the paper*; the further arguments of the framework (the
   path-law profile, the aiming map, histories) are in the second column only. Part (e) therefore
-  needs, for the predicate, the definitions that fix these arguments in the first domain; this is
+  needs, for the predicate, the definitions that fix these arguments in the Round domain; this is
   counted in the comparison of the two representations.
 
 **What the step leaves out.**
 
 - Every formula, the axioms (part (e)) and the operations (part (d)).
-- The definitions that fix arguments in the first domain: the profile under which the capability of
+- The definitions that fix arguments in the Round domain: the profile under which the capability of
   a human for a goal is evaluated, the path-law profile with the humans' averages over their goals,
   the induced aiming map. They are stated in part (e), where they are first used.
 - A map from the objects of the second column to those of the first along the interpretation of part
@@ -904,16 +907,16 @@ equivalence `SyncForm.okPrefix_iff`.
   policy in this task.
 
 **Result (3 December 2026).** `Trial/Power/Objects.lean` compiles with the options of the build; it
-has the twelve types of the table, no formula, no statement and no `sorry`. `Trial/Power/Sync.lean`
+has the twelve types of the table, no formula, no statement and no `sorry`. `Trial/Power/Round.lean`
 is amended as described above and compiles; its six statements without proof are the same
-statements, now with the factor and the mass as arguments, and `SyncForm.okPrefix_iff` is proved.
+statements, now with the factor and the mass as arguments, and `RoundForm.okPrefix_iff` is proved.
 The tests by evaluation of part (b) pass unchanged. A check outside the repository: an axiom of part
 (e), (C3), was written on both lists of types and compiles (for the type, without an instance of
-decidable equality; for the predicate, with the witnesses of `IsSync` as arguments). No difference
+decidable equality; for the predicate, with the witnesses of `IsRound` as arguments). No difference
 from the specification. Awkward spots, recorded in the header of `Trial/Power/Objects.lean` for the
 note of Checkpoint 2: an object is defined also outside the domain, where no axiom speaks about it;
 the two lists differ in their arguments, so part (e) needs definitions that fix the path-law profile
-and the aiming map in the first domain; twelve structures that differ only in their arguments.
+and the aiming map in the Round domain; twelve structures that differ only in their arguments.
 `Trial/Power/Objects.lean` is not in the axiom audit of the trial files, because it imports a file
 with `sorry`; it has no theorem.
 
@@ -930,7 +933,7 @@ which were written after the answer and before the code for it). The choices of 
 Lean are the project's; the user reviews the statements of this part before Checkpoint 2.
 
 **What the step delivers.** One file, `Trial/Power/Operations.lean`, with the operations in both
-representations of the first domain, each with the statement that it does not lead out of the
+representations of the Round domain, each with the statement that it does not lead out of the
 domain, or with the statement that it does.
 
 **Which operations the printed axioms apply to models.** Four: adding a goal (I4), adding a human
@@ -945,13 +948,13 @@ domain realise are closed under the operation. That is a realisation statement (
 read every level in this way, on value profiles ("a single Φ across all games", AP:49; "this is to
 hold across games and any number of humans", AP:252).
 
-**The operations on a `SyncModel`** (the representation as a type).
+**The operations on a `RoundModel`** (the representation as a type).
 
-- `SyncModel.addGoal M h t pol`: a new goal label for the human h, with the target t and the
+- `RoundModel.addGoal M h t pol`: a new goal label for the human h, with the target t and the
   goal-conditioned policy `pol`. The label type becomes `Option Γ`; the new label is `none`. The
   operation adds any goal; (I4) applies it where the new goal has capability 0. Statement
   `addGoal_wf`: the result is well-formed if `pol` is a policy on the menu of h.
-- `SyncModel.addHuman M menu goals' target' pol'`: a further human, the last one, whose action the
+- `RoundModel.addHuman M menu goals' target' pol'`: a further human, the last one, whose action the
   transition kernel does not read (a bystander), with its own menu, goal labels, targets and
   policies. The label type becomes `Γ ⊕ Γ'`. The text of (P4) does not say how a human is added; the
   bystander is the reading in which the other humans' situations are unchanged. Statements
@@ -959,14 +962,14 @@ hold across games and any number of humans", AP:252).
   state is not terminal, labels listed once, policies on the menu, coverage) and `addHuman_stepLaw`
   (the law of the next state does not read the policy of the added human, if that policy is a
   probability).
-- `SyncModel.delay M s₀ ar ah`: a new state before the state s₀, not terminal, in no goal, leading
+- `RoundModel.delay M s₀ ar ah`: a new state before the state s₀, not terminal, in no goal, leading
   to s₀ for sure; the state type becomes `Option St`. This is the example in the footnote of (I6)
   (MT:251), and the model-level counterpart of "discounting all capabilities alike". `delayPolicy`
   extends a policy of the robot. Statements `delay_form_wf` (the laws of the form hold) and
-  `delay_not_wf`: **the delay leads out of the first domain** as soon as there is a human, because
+  `delay_not_wf`: **the delay leads out of the Round domain** as soon as there is a human, because
   the new state lies in no goal, against coverage (G1). This is the report that plan decision 16 (b)
   asks for, and it is the model-level form of the first of the two points to check of Section 1.
-- `SyncModel.prod M₁ M₂` for two models with the same number of humans: states, actions and goal
+- `RoundModel.prod M₁ M₂` for two models with the same number of humans: states, actions and goal
   labels are pairs; the transitions are independent (`FinDist.prod`, the law of a pair of
   independent draws, a new helper); a goal is a pair of goals, attained where both are attained at
   the same time; the policy of a human for a pair of goals is the product of the two policies;
@@ -978,7 +981,7 @@ hold across games and any number of humans", AP:252).
 
 - `PowerData.addGoal D h m w pol avg'`: the game form is not changed; the data get a new label
   `none` for the mover h with its meaning, weight and policy; the goal-averaging measure of h is
-  given anew, because it must charge the new label. Statement `IsSync.addGoal`: adding a reach goal
+  given anew, because it must charge the new label. Statement `IsRound.addGoal`: adding a reach goal
   with weight 1 and the uniform goal-averaging measure on the enlarged list does not lead out of the
   domain.
 - The product: `GameSig.prod` (movers, event types, information states and actions are pairs; menus
@@ -986,13 +989,13 @@ hold across games and any number of humans", AP:252).
   their sub-move of the same stage at once; a state in which the components are at different stages
   has no draw, so the stage maps are arguments); `syncProdStage` (the stage map of the product);
   `PowerData.prod` (humans paired in the listed order, pairs of goals, products of the weights, of
-  the goal-averaging measures and of the policies). Statements `IsSync.prod` (for two members of the
-  domain with the same number of humans, the product is a member) and `IsSync.prod_nextWaypointAt`
-  (independence at the level of the waypoint chain, at a rate at which no charged draw of either
-  component is discounted: at a pair of states at which rounds start and under a product of legal
-  profiles, the kernel of the product is the product of the two kernels; without the hypothesis the
-  statement would depend on the discount weights of the product, which the domain does not
-  determine).
+  the goal-averaging measures and of the policies). Statements `IsRound.prod` (for two members of
+  the domain with the same number of humans, the product is a member) and
+  `IsRound.prod_nextWaypointAt` (independence at the level of the waypoint chain, at a rate at which
+  no charged draw of either component is discounted: at a pair of states at which rounds start and
+  under a product of legal profiles, the kernel of the product is the product of the two kernels;
+  without the hypothesis the statement would depend on the discount weights of the product, which
+  the domain does not determine).
 - Not written for the predicate: adding a human and the delay. Each changes the game form by a whole
   round: new states for every stage of the round, and the event types of the movers, which a member
   of the domain does not name, as further witnesses. The product is the example on which the cost of
@@ -1007,12 +1010,12 @@ hold across games and any number of humans", AP:252).
   steps remains in both components. There both components stop at the same step, so the question
   when the product stops, which this section had left open, does not arise.
 - *A partial operation in Lean* is a total function together with a hypothesis. The definitions
-  `SyncModel.prod` and `EventGameForm.syncProd` are total and stay as they are: at a pair of states
+  `RoundModel.prod` and `EventGameForm.syncProd` are total and stay as they are: at a pair of states
   with different horizons, which no play from a pair with equal horizons reaches, their value is
   immaterial (there the product stops as soon as one component stops, which is the literal reading
   of the printed policy formula π(s¹, s²)(a¹, a²) = π¹(s¹)(a¹) π²(s²)(a²), MT:253). The hypothesis
   "the horizons agree" is carried by the statements that need it and by the axioms (I7), (P8), (T8)
-  and (L5) of part (e). The closure statements `prod_wf` and `IsSync.prod` and the independence
+  and (L5) of part (e). The closure statements `prod_wf` and `IsRound.prod` and the independence
   statements hold for all pairs of members and are stated without it. "One-shot" in (T8) and (L5) is
   horizon 1.
 - *Dropped:* the product that runs until both components have stopped, in which a stopped component
@@ -1020,7 +1023,7 @@ hold across games and any number of humans", AP:252).
   considered.
 - *Named, not defined:* the conjunction "each goal attained while it is relevant" (way out (e) of
   Section 2). It is not a set of states of the product, so it is not a reach goal: it leads out of
-  the first domain and needs goals given by sets of history prefixes (plan task 2.2).
+  the Round domain and needs goals given by sets of history prefixes (plan task 2.2).
 - *Not an operation of the composition axioms:* the sequential composition (way out (c)), by
   ruling 47 (11 December 2026). Attaching a model at the terminal states of another refines the
   boundary data of a truncated model (truncation and refinement, rulings 29 to 31). Section 2
@@ -1030,33 +1033,33 @@ hold across games and any number of humans", AP:252).
 - The undiscounted case (way out (b)) is a weakening of an axiom, not another operation.
 
 **The time horizon** (added with the user's ruling on the product, before the code for it). *As a
-type:* `SyncForm.HasHorizon F T`, for a map T from the states into the natural numbers, the number
+type:* `RoundForm.HasHorizon F T`, for a map T from the states into the natural numbers, the number
 of steps that remain: a state is terminal exactly where T is 0, and every charged transition from a
 state that is not terminal, at actions of the menus, lowers T by exactly one. All plays of a
 well-formed form from a state s then have T(s) steps. A horizon is a special rank: it drops by
 exactly one and vanishes exactly at the terminal states, whereas the rank of a form only witnesses
-that the form is acyclic. Not every member of the first domain has a horizon, since the plays from
-one state may have different lengths. The product is therefore partial on the first domain in two
+that the form is acyclic. Not every member of the Round domain has a horizon, since the plays from
+one state may have different lengths. The product is therefore partial on the Round domain in two
 respects: both components must have a horizon, and the horizons must agree at the pair of states.
-Statements: `SyncModel.prod_hasHorizon` (if M₁ has the horizon T₁ and M₂ the horizon T₂, the product
-has the horizon min(T₁(s¹), T₂(s²)), so the models with a horizon are closed under the product);
-`SyncModel.prod_horizon_eq` (from a pair of states with T₁(s¹) = T₂(s²) that is not terminal, every
-charged transition at actions of the menus leads to a pair with equal horizons, so a play from such
-a pair stays among such pairs); `SyncModel.prod_terminal_eq` (at a pair with equal horizons the
-product is terminal exactly where each component is: both stop together).
+Statements: `RoundModel.prod_hasHorizon` (if M₁ has the horizon T₁ and M₂ the horizon T₂, the
+product has the horizon min(T₁(s¹), T₂(s²)), so the models with a horizon are closed under the
+product); `RoundModel.prod_horizon_eq` (from a pair of states with T₁(s¹) = T₂(s²) that is not
+terminal, every charged transition at actions of the menus leads to a pair with equal horizons, so a
+play from such a pair stays among such pairs); `RoundModel.prod_terminal_eq` (at a pair with equal
+horizons the product is terminal exactly where each component is: both stop together).
 
 *As a predicate:* `EventGameForm.HasHorizon G stage T`, for an event game form with a stage map: a
 state at which a round starts is terminal exactly where T is 0; a move that is not a waypoint does
 not change T (the horizon is constant inside a round); a waypoint move lowers T by exactly one; and
 no play ends inside a round (`G.WaypointBeforeEnd`), without which T would not count the rounds that
-remain. Statements: `IsSync.prod_hasHorizon` (for two members of the domain with the same number of
+remain. Statements: `IsRound.prod_hasHorizon` (for two members of the domain with the same number of
 humans and the horizons T₁ and T₂, `syncProd` has the horizon min(T₁(x¹), T₂(x²)) for the stage map
-of the product) and `IsSync.prod_horizon_eq` (a move of the product from a pair with equal horizons
+of the product) and `IsRound.prod_horizon_eq` (a move of the product from a pair with equal horizons
 leads to a pair with equal horizons). Each statement was checked by hand before it was written; the
 argument for the predicate uses that in two members with the same number of humans the moves of a
 common stage are waypoints in both or in neither.
 
-Left out: the statement that the image of a form with a horizon under `SyncForm.toGame` has a
+Left out: the statement that the image of a form with a horizon under `RoundForm.toGame` has a
 horizon in the second sense (it would follow from `toGame_waypointBeforeEnd`); "one-shot" as a named
 predicate, which part (e) states as horizon 1.
 
@@ -1068,8 +1071,8 @@ formalised in part (e) on value sequences, as (T5) to (T7) are printed.
 
 **Existing declarations it builds on, and those considered.**
 
-- `SyncModel`, `SyncForm.WF`, `SyncForm.JointAction`, `SyncForm.stepLaw`, `IsPolicy`;
-  `EventGameForm`, `GameSig`, `PowerData`, `IsSync`, `Profile`, `Profile.IsPolicyFor`,
+- `RoundModel`, `RoundForm.WF`, `RoundForm.JointAction`, `RoundForm.stepLaw`, `IsPolicy`;
+  `EventGameForm`, `GameSig`, `PowerData`, `IsRound`, `Profile`, `Profile.IsPolicyFor`,
   `EventGameForm.nextWaypointAt`; `FinDist.bind`, `FinDist.map`, `FinDist.uniformOn`; `Meas.bind`
   and `Meas.map` for the product of two measures.
 - `GameSig.withMemory`, the one existing operation on signatures: it changes the action type only
@@ -1078,7 +1081,7 @@ formalised in part (e) on value sequences, as (T5) to (T7) are printed.
   lists is written directly, since a pair is not a list.
 - A product of event game forms that interleaves the components (one component moves per event):
   Section 2 names it as the event-level view of the same continuous product. Not used: its rounds
-  are not of the form that the first domain fixes (one move of each mover).
+  are not of the form that the Round domain fixes (one move of each mover).
 
 **Choices of representation, each with its reason.**
 
@@ -1088,7 +1091,7 @@ formalised in part (e) on value sequences, as (T5) to (T7) are printed.
   its image.
 - *`addGoal` on the data gives the goal-averaging measure anew*, and its closure statement is for
   the flat case, where the measure is uniform. How a non-uniform measure should charge a new label
-  is not a matter of the first domain.
+  is not a matter of the Round domain.
 - *The kind of a pair of movers is that of the first*. In a product of synchronous rounds only pairs
   of movers of the same kind own a charged draw; the kind of the other pairs is never read.
 - *The discount weights and the occupation of the product are those of the first component.* This
@@ -1108,17 +1111,17 @@ formalised in part (e) on value sequences, as (T5) to (T7) are printed.
 - The proofs of the closure statements where they are not short (Stage 3, task 3.8 (b)).
 
 **Result (3 December 2026).** `Trial/Power/Operations.lean` compiles with the options of the build.
-Proved: `SyncModel.addGoal_wf`, `SyncModel.delay_form_wf` and `SyncModel.delay_not_wf`. Stated with
-`sorry`: `SyncModel.addHuman_wf`, `SyncModel.addHuman_stepLaw`, `SyncModel.prod_wf`,
-`SyncModel.prod_stepLaw`, `IsSync.addGoal`, `IsSync.prod`, `IsSync.prod_nextWaypointAt`. Each of the
-seven was checked by hand before it was written (the closure statements clause by clause, the
+Proved: `RoundModel.addGoal_wf`, `RoundModel.delay_form_wf` and `RoundModel.delay_not_wf`. Stated
+with `sorry`: `RoundModel.addHuman_wf`, `RoundModel.addHuman_stepLaw`, `RoundModel.prod_wf`,
+`RoundModel.prod_stepLaw`, `IsRound.addGoal`, `IsRound.prod`, `IsRound.prod_nextWaypointAt`. Each of
+the seven was checked by hand before it was written (the closure statements clause by clause, the
 independence statements by an argument); none is tested by evaluation.
 
-Differences from the specification: `SyncModel.addGoal_wf` and `SyncModel.delay_form_wf` are proved
-(the specification asked for statements only); otherwise none.
+Differences from the specification: `RoundModel.addGoal_wf` and `RoundModel.delay_form_wf` are
+proved (the specification asked for statements only); otherwise none.
 
 What the product costs in each representation, counted in the file without docstrings. As a type: 2
-definitions (`SyncModel.prod`, `prodPolicy`), 13 lines; 2 statements, 10 lines. As a predicate: 5
+definitions (`RoundModel.prod`, `prodPolicy`), 13 lines; 2 statements, 10 lines. As a predicate: 5
 definitions (`GameSig.prod`, `Profile.prod`, `syncProdStage`, `EventGameForm.syncProd`,
 `PowerData.prod`), 38 lines; 2 statements, 22 lines. `FinDist.prod` (2 lines) serves both. Adding a
 goal: 12 lines and a proved statement as a type; 20 lines and a statement without proof as a
@@ -1133,37 +1136,37 @@ product come from the first component, by an arbitrary choice; adding a goal to 
 goal-averaging measure.
 
 **Found in this step, about part (b), and not changed here.** Section 6.2 says that the predicate
-`IsSync` does not repeat `EventGameForm.InstantSubmoves` and `EventGameForm.WaypointBeforeEnd`
+`IsRound` does not repeat `EventGameForm.InstantSubmoves` and `EventGameForm.WaypointBeforeEnd`
 because its clauses 3 and 6 imply them. For `WaypointBeforeEnd` this is wrong: no clause asks that a
 state inside a round has a draw, so a member of the domain can end in the middle of a round (an
 example with one round, in which the state after the robot's move has no draw, satisfies every
-clause; argued by hand, not shown in Lean). The image of a `SyncModel` does not do this. The
+clause; argued by hand, not shown in Lean). The image of a `RoundModel` does not do this. The
 statements of this part hold with and without such members (checked by hand). To be settled as an
-amendment of part (b): add the clause `G.WaypointBeforeEnd` to `IsSync`, or correct the sentence and
-keep the wider domain.
+amendment of part (b): add the clause `G.WaypointBeforeEnd` to `IsRound`, or correct the sentence
+and keep the wider domain.
 
 **Amended by the user's ruling on the discount factor (3 December 2026; Section 6.3).** The text of
 this section above the result describes the part as amended; the result paragraphs describe it as
-first committed, except for the counts, which are those of the amended file. `IsSync.addGoal` and
-`IsSync.prod` no longer carry a factor and a mass. `IsSync.prod_nextWaypointAt` was the equation
+first committed, except for the counts, which are those of the amended file. `IsRound.addGoal` and
+`IsRound.prod` no longer carry a factor and a mass. `IsRound.prod_nextWaypointAt` was the equation
 "γ(ω) times the kernel of the product is the product of the two kernels" and is now stated for a
 rate at which neither component is discounted (two more hypotheses; 14 lines, was 12). That the
 discount weights and the occupation of the product are those of the first component was justified by
 "both components have the same"; it is now an arbitrary choice and is listed as an awkward spot of
 the predicate representation. The sentence of Section 6.2 about `InstantSubmoves` and
-`WaypointBeforeEnd` is corrected there: with clause 6 withdrawn, `IsSync` implies neither. Still
-open as an amendment of part (b): whether `IsSync` should ask `G.WaypointBeforeEnd`; until it is
+`WaypointBeforeEnd` is corrected there: with clause 6 withdrawn, `IsRound` implies neither. Still
+open as an amendment of part (b): whether `IsRound` should ask `G.WaypointBeforeEnd`; until it is
 settled the wider domain stands.
 
 **Result of the step on the time horizon (3 December 2026).** The file compiles with the options of
 the build and has the seven statements without proof that it had before. New and proved, as a type:
-`SyncForm.HasHorizon` (definition); `SyncModel.prod_hasHorizon`, `SyncModel.prod_horizon_eq`,
-`SyncModel.prod_terminal_eq`; helpers `SyncModel.prod_jointAction` (a joint action of the product is
-a pair of joint actions) and `FinDist.Charges.of_prod`. New and proved, as a predicate:
-`EventGameForm.HasHorizon` (definition); `IsSync.prod_hasHorizon`, `IsSync.prod_horizon_eq`; helpers
-`EventGameForm.syncProd_isMove` (a move of the product is a pair of moves of the components at a
-common stage) and `EventGameForm.syncProd_isTerminal`. Difference from the specification: it asked
-for statements, with proofs where short; all are proved. The definitions `SyncModel.prod` and
+`RoundForm.HasHorizon` (definition); `RoundModel.prod_hasHorizon`, `RoundModel.prod_horizon_eq`,
+`RoundModel.prod_terminal_eq`; helpers `RoundModel.prod_jointAction` (a joint action of the product
+is a pair of joint actions) and `FinDist.Charges.of_prod`. New and proved, as a predicate:
+`EventGameForm.HasHorizon` (definition); `IsRound.prod_hasHorizon`, `IsRound.prod_horizon_eq`;
+helpers `EventGameForm.syncProd_isMove` (a move of the product is a pair of moves of the components
+at a common stage) and `EventGameForm.syncProd_isTerminal`. Difference from the specification: it
+asked for statements, with proofs where short; all are proved. The definitions `RoundModel.prod` and
 `EventGameForm.syncProd` are unchanged; their docstrings and the header say that the product is a
 partial operation. Counted without docstrings: as a type, a definition of 4 lines, 3 statements with
 proofs in 40 lines, helpers in 18 lines; as a predicate, a definition of 6 lines, 2 statements with
@@ -1173,7 +1176,7 @@ has `WaypointBeforeEnd`; a member without one need not).
 
 For part (e): the axioms (I7), (P8), (T8) and (L5) quantify over two models with horizons and a pair
 of states at which the horizons agree; "one-shot" in (T8) and (L5) is horizon 1 at the state. Not
-every member of the first domain has a horizon, so these axioms speak about a part of the domain;
+every member of the Round domain has a horizon, so these axioms speak about a part of the domain;
 whether the realisation lemmas of Stage 3 find enough products there is a matter of task 3.8.
 
 ### 6.5 Part (f): the shape tests, and the comparison of the representations (12 December 2026)
@@ -1190,7 +1193,7 @@ statements before Checkpoint 2.
    is in the namespace `Shape`, and its doc comment says that it is a shape test and not a
    definition of a metric (plan task 2.1 (f)). Phase A of Stage 3 does not use them. The file
    changes nothing in the core and nothing in the other trial files.
-2. The comparison of the two representations of the first domain that question 13 of plan
+2. The comparison of the two representations of the Round domain that question 13 of plan
    Section 10 asks for ("The comparison" below).
 3. A paragraph "Result" in this section, and the findings for the note of Checkpoint 2.
 
@@ -1330,7 +1333,7 @@ this, the predicate is taken. Parts (c) and (d) exist in both representations
 (`Trial/Power/Objects.lean`, `Trial/Power/Operations.lean`). Part (e) exists on the type only
 (private `drafts/part-e/`). The comparison therefore:
 
-1. classifies every declaration of parts (c) and (d), and of the parts of `Trial/Power/Sync.lean`
+1. classifies every declaration of parts (c) and (d), and of the parts of `Trial/Power/Round.lean`
    that they use, as a mathematical statement, a cast, a transport lemma or an auxiliary
    definition, for each representation, and counts declarations and lines without doc comments;
 2. writes a sample of part (e) on the predicate, privately beside the draft: the readings of the
@@ -1377,21 +1380,21 @@ continuation 0 below the rank; `argmaxRule` serves only the examples.
 
 **Result of the comparison (12 December 2026; counted by an agent, not checked independently).**
 Every declaration of parts (c) and (d), with the parts of
-`Trial/Power/Sync.lean` and `Waypoints.lean` that they use, and a compiled sample of part (e) on
+`Trial/Power/Round.lean` and `Waypoints.lean` that they use, and a compiled sample of part (e) on
 the predicate (the readings of the level C and of (L5), 25 predicates) against the same
 predicates on the type, was classified as a mathematical statement, a cast, a transport lemma,
 or an auxiliary definition or helper lemma, and counted in lines of code without comments.
 Code beyond the mathematical statements, type against predicate: 49 against 420 lines with
 helper lemmas, 36 against 90 without them, 36 against 42 in definitions alone. The difference
 lies in part (d): the predicate proves closure under adding a goal and under the product along
-a matching clause by clause (`IsSync.addGoal`, `IsSync.prod`, with helper lemmas that take the
+a matching clause by clause (`IsRound.addGoal`, `IsRound.prod`, with helper lemmas that take the
 moves of a product apart), where the type has most clauses by construction and states
-`SyncModel.prod_wf` without proof. In part (e) the auxiliary definitions correspond one to one
+`RoundModel.prod_wf` without proof. In part (e) the auxiliary definitions correspond one to one
 (31 against 33 lines), and the statements on the predicate are 70 % longer: every situation
-carries the witnesses of `IsSync` and the clauses `h ∈ humans`, `stage x = 0`, (L5) a matching
+carries the witnesses of `IsRound` and the clauses `h ∈ humans`, `stage x = 0`, (L5) a matching
 with four hypotheses, and every object the metric's discount rule. Applied as worded, the
 criterion gives the type. What would change it: the interpretation of the type in the general
-layer (325 lines of `Sync.lean`, five statements without proof), which parts (c) to (e) of the
+layer (325 lines of `Round.lean`, five statements without proof), which parts (c) to (e) of the
 type need as soon as an axiom on the type is applied to an object of the general layer, such
 as a candidate of Stage 3; counted to the type, the totals are 374 against 420 before those
 open proofs. Further: the open proofs on the type (`prod_wf`, `addHuman_wf`, `prod_stepLaw`);

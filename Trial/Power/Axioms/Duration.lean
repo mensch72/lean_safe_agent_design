@@ -3,16 +3,16 @@ import Trial.Power.Axioms.T
 /-!
 # Trial: the levels T and L weighted by duration
 
-On the main domain T weights the values of P by time: a state that lasts no time contributes
+On the Tick domain T weights the values of P by time: a state that lasts no time contributes
 nothing (ruling 56 (4)); in the instant reading (ruling 62 (a)) T reads P at every instant, so a
 pair `(x, d)` of a value and a duration means "P has the value `x` for the time `d`".  The
 readings here are stated on a realised relation `R : List (K × K) → K → Prop` between sequences
 of pairs (value of P, duration) and values of T, so that they apply on every domain; durations
 are elements of the field.
 
-* **Instances.**  On the first domain every duration is 1 (`TPAtUnit`), and the reading (T1) on
-  pairs is (T1a) (`Duration.axiomT1_unit_iff`).  On the main domain, with durations 0 or 1, the
-  readings of `Trial/Power/MainReadings.lean` on tick sequences are the instances.
+* **Instances.**  On the Round domain every duration is 1 (`TPAtUnit`), and the reading (T1) on
+  pairs is (T1a) (`Duration.axiomT1_unit_iff`).  On the Tick domain, with durations 0 or 1, the
+  readings of `Trial/Power/TickReadings.lean` on tick sequences are the instances.
 * **Readings** (namespace `Duration`, each a predicate of its own): (T0) an entry of duration 0
   can be removed; (T1) one function of the pairs; `AxiomTSplit` splitting an entry
   `(x, d₁ + d₂)` into `(x, d₁)`, `(x, d₂)`; (T2) to (T7) in the forms of `T.lean`, with
@@ -114,16 +114,16 @@ def AxiomLSplit (RL : Meas K (List (K × K)) → K → Prop) : Prop :=
   ∀ (ℓ : Meas K (List (K × K))) (sp : List (K × K) → List (K × K)) (v v' : K),
     (∀ ps, Refines ps (sp ps)) → RL ℓ v → RL (Finsupp.mapDomain sp ℓ) v' → v = v'
 
-/-! ### The first domain, and tick sequences -/
+/-! ### The Round domain, and tick sequences -/
 
-/-- **the realised pairs on the first domain**: every duration is 1 -/
-def TPAtUnit (P : SyncPPObject K) (T : SyncTPObject K) (𝒟 : SyncDomain K) (ps : List (K × K))
+/-- **the realised pairs on the Round domain**: every duration is 1 -/
+def TPAtUnit (P : RoundPPObject K) (T : RoundTPObject K) (𝒟 : RoundDomain K) (ps : List (K × K))
     (v : K) : Prop :=
   TPAt P T 𝒟 (ps.map Prod.fst) v ∧ ∀ p ∈ ps, p.2 = 1
 
 omit [IsStrictOrderedRing K] in
-/-- **on the first domain (T1) on pairs is (T1a)** -/
-theorem axiomT1_unit_iff (P : SyncPPObject K) (T : SyncTPObject K) (𝒟 : SyncDomain K) :
+/-- **on the Round domain (T1) on pairs is (T1a)** -/
+theorem axiomT1_unit_iff (P : RoundPPObject K) (T : RoundTPObject K) (𝒟 : RoundDomain K) :
     AxiomT1 (TPAtUnit P T 𝒟) ↔ AxiomT1a P T 𝒟 := by
   constructor
   · intro h xs v v' hv hv'

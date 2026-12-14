@@ -9,22 +9,22 @@ players under which a value is computed: the planned policy itself (the EMPO pap
 reference policy (passive), the worst case (adversarial), or the planned policy left for a fixed
 alternative at most once and for good, with a probability per unit of time (switching).
 
-* **Bases that are maps** are operations on objects (`SyncGACObject.planned`, `.passive`,
-  `.switching`; `SyncLBasis.planned`, `.passive`, `.switching`), so every reading of part (e)
+* **Bases that are maps** are operations on objects (`RoundGACObject.planned`, `.passive`,
+  `.switching`; `RoundLBasis.planned`, `.passive`, `.switching`), so every reading of part (e)
   applies to the candidate they give.
 * **Bases that are worst cases** are named properties relating two objects: `B` is adversarial
-  for `C` if it takes the least value wherever one exists (`SyncGACObject.IsAdversarialOf`,
-  `.IsSwitchEvilOf`, `SyncLPObject.IsAdversarialOf`, `GACObject.IsAdversarialOf`).  Over a
+  for `C` if it takes the least value wherever one exists (`RoundGACObject.IsAdversarialOf`,
+  `.IsSwitchEvilOf`, `RoundLPObject.IsAdversarialOf`, `GACObject.IsAdversarialOf`).  Over a
   generic ordered field a least value over randomised policies need not exist; the forms over a
   finite list of policies (`adversarialOver`) and over the real numbers (`adversarialInf`) are
   defined beside it.
-* **The switch flag** is a component of the state of the computation (`SyncModel.withSwitch`).
+* **The switch flag** is a component of the state of the computation (`RoundModel.withSwitch`).
   On the general layer the probability of staying unswitched during a move is the discount
   weight of its wait at the switch rate (`switchStay`); an event with no wait, or of duration 0,
   carries no switch (`switchStay_none`, `switchStay_fixed_zero`).
 * **The minimiser reads the AI players' information states** (ruling 65): on the general layer the
   minimum ranges over the profiles that are policies, which are laws per event type and information
-  state. On the first domain the robot's policy reads the state, the special case.  The state-wise
+  state. On the Round domain the robot's policy reads the state, the special case.  The state-wise
   minimum of the library is a lower bound (`gacMinOver_le_profile`, stated).
 * By ruling 74 (c) the switching basis is the only model of the hedge against a robot that turns
   adversarial or stops acting; no other form of it is defined here.
@@ -32,7 +32,7 @@ alternative at most once and for good, with a probability per unit of time (swit
   rule is a part of the object.  `GACObject.passive` keeps the rule of `C`;
   `GACObject.IsAdversarialOf` compares the values of `B` and `C` without a rule argument and asks
   that `B` has the rule of `C` (before, both were evaluated at one rule given as an input), a
-  change of scope.  The bases on the first domain are unchanged.
+  change of scope.  The bases on the Round domain are unchanged.
 
 The readings of level C and L in `Trial/Power/Axioms/` are those for the planned basis
 (`forBasisC_planned`, `lpAtB_planned`, `axiomL1aB_planned`, `axiomL1bB_planned`).
@@ -42,23 +42,23 @@ namespace SafeAgents
 
 variable {K : Type} {n : ℕ}
 
-/-! ### Reference policies and the switch flag on the first domain -/
+/-! ### Reference policies and the switch flag on the Round domain -/
 
-/-- **a reference policy of the AI players** on the first domain: a policy of the robot for every
+/-- **a reference policy of the AI players** on the Round domain: a policy of the robot for every
 model.  It is arbitrary; "doing nothing" is one choice of it. -/
-abbrev SyncReference (K : Type) : Type 1 :=
-  ∀ ⦃n : ℕ⦄ ⦃St Ar Ah Γ : Type⦄, SyncModel n St Ar Ah Γ K → St → FinDist K Ar
+abbrev RoundReference (K : Type) : Type 1 :=
+  ∀ ⦃n : ℕ⦄ ⦃St Ar Ah Γ : Type⦄, RoundModel n St Ar Ah Γ K → St → FinDist K Ar
 
 /-- the reference policy is a policy of every model -/
-def SyncReference.IsPolicy [Semiring K] [PartialOrder K] (ρ : SyncReference K) : Prop :=
-  ∀ ⦃n : ℕ⦄ ⦃St Ar Ah Γ : Type⦄ (M : SyncModel n St Ar Ah Γ K),
+def RoundReference.IsPolicy [Semiring K] [PartialOrder K] (ρ : RoundReference K) : Prop :=
+  ∀ ⦃n : ℕ⦄ ⦃St Ar Ah Γ : Type⦄ (M : RoundModel n St Ar Ah Γ K),
     SafeAgents.IsPolicy M.robotMenu (ρ M)
 
 /-- **a list of policies of the robot for every model** (the form (ii) of the least value) -/
-abbrev SyncPolicyList (K : Type) : Type 1 :=
-  ∀ ⦃n : ℕ⦄ ⦃St Ar Ah Γ : Type⦄, SyncModel n St Ar Ah Γ K → List (St → FinDist K Ar)
+abbrev RoundPolicyList (K : Type) : Type 1 :=
+  ∀ ⦃n : ℕ⦄ ⦃St Ar Ah Γ : Type⦄, RoundModel n St Ar Ah Γ K → List (St → FinDist K Ar)
 
-namespace SyncModel
+namespace RoundModel
 
 variable {St Ar Ah Γ : Type}
 
@@ -66,10 +66,10 @@ variable {St Ar Ah Γ : Type}
 the switch has happened).  A step from an unswitched state lands at a switched copy with
 probability `p` and at an unswitched one with `1 − p`; a step from a switched state stays
 switched.  Menus, goals, believed behaviour and rank read the first component; the weight sits on
-the unswitched states.  Each step of the first domain takes one unit of time, so `p` is the
+the unswitched states.  Each step of the Round domain takes one unit of time, so `p` is the
 probability per unit of time. -/
-def withSwitch [Ring K] (M : SyncModel n St Ar Ah Γ K) (p : K) :
-    SyncModel n (St × Bool) Ar Ah Γ K where
+def withSwitch [Ring K] (M : RoundModel n St Ar Ah Γ K) (p : K) :
+    RoundModel n (St × Bool) Ar Ah Γ K where
   terminal := fun x => M.terminal x.1
   robotMenu := fun x => M.robotMenu x.1
   humanMenu := fun h x => M.humanMenu h x.1
@@ -90,120 +90,120 @@ def switchPolicy (πr α : St → FinDist K Ar) : St × Bool → FinDist K Ar :=
 /-- **the law of the trajectories under switching**, read on the original states: from `s`
 unswitched, under the switching behaviour, with the believed behaviour of the humans without a
 goal -/
-def switchLaw [Ring K] (M : SyncModel n St Ar Ah Γ K) (p : K) (πr α : St → FinDist K Ar)
+def switchLaw [Ring K] (M : RoundModel n St Ar Ah Γ K) (p : K) (πr α : St → FinDist K Ar)
     (s : St) : FinDist K (List St) :=
   ((M.withSwitch p).restLaw (switchPolicy πr α) (M.withSwitch p).joint (s, false)).map
     (List.map Prod.fst)
 
-end SyncModel
+end RoundModel
 
-/-! ### The bases of C on the first domain -/
+/-! ### The bases of C on the Round domain -/
 
-namespace SyncGACObject
+namespace RoundGACObject
 
 /-- **the planned basis**: the object itself, evaluated under the planned policy -/
-def planned (C : SyncGACObject K) : SyncGACObject K := C
+def planned (C : RoundGACObject K) : RoundGACObject K := C
 
 /-- **the passive basis** for the reference policy `ρ`: the value under `ρ`, whatever the
 planned policy -/
-def passive (C : SyncGACObject K) (ρ : SyncReference K) : SyncGACObject K :=
+def passive (C : RoundGACObject K) (ρ : RoundReference K) : RoundGACObject K :=
   ⟨fun {_ _ _ _ _} M _ h g s => C.val M (ρ M) h g s⟩
 
 /-- **the switching basis to the reference policy** ("defunct"), with the probability `p` per
 unit of time: the value on the model with the switch flag, under the switching behaviour, from
 the unswitched copy of the state -/
-def switching [Ring K] (C : SyncGACObject K) (p : K) (ρ : SyncReference K) : SyncGACObject K :=
+def switching [Ring K] (C : RoundGACObject K) (p : K) (ρ : RoundReference K) : RoundGACObject K :=
   ⟨fun {_ _ _ _ _} M πr h g s =>
-    C.val (M.withSwitch p) (SyncModel.switchPolicy πr (ρ M)) h g (s, false)⟩
+    C.val (M.withSwitch p) (RoundModel.switchPolicy πr (ρ M)) h g (s, false)⟩
 
 /-- the values of `C` for `h`, `g` and `s` over the robot's policies of the model -/
-def advValues [Semiring K] [PartialOrder K] {St Ar Ah Γ : Type} (C : SyncGACObject K)
-    (M : SyncModel n St Ar Ah Γ K) (h : Fin n) (g : Γ) (s : St) : Set K :=
+def advValues [Semiring K] [PartialOrder K] {St Ar Ah Γ : Type} (C : RoundGACObject K)
+    (M : RoundModel n St Ar Ah Γ K) (h : Fin n) (g : Γ) (s : St) : Set K :=
   (fun σ => C.val M σ h g s) '' {σ | IsPolicy M.robotMenu σ}
 
 /-- **`B` is the adversarial basis of `C`** (ruling 69 (b)), in the form (i): for each human,
 goal and state at which the values of `C` over the robot's policies have a least value, `B` takes
 it; different goals may have different minimisers -/
-def IsAdversarialOf [Semiring K] [PartialOrder K] (C B : SyncGACObject K) : Prop :=
-  ∀ {n : ℕ} {St Ar Ah Γ : Type} (M : SyncModel n St Ar Ah Γ K) (πr : St → FinDist K Ar)
+def IsAdversarialOf [Semiring K] [PartialOrder K] (C B : RoundGACObject K) : Prop :=
+  ∀ {n : ℕ} {St Ar Ah Γ : Type} (M : RoundModel n St Ar Ah Γ K) (πr : St → FinDist K Ar)
     (h : Fin n) (g : Γ) (s : St) (v : K), IsLeast (C.advValues M h g s) v → B.val M πr h g s = v
 
 /-- **`B` is the switching basis of `C` to an adversarial alternative** ("evil"), with the
 probability `p` per unit of time: per human, goal and state, the least value over the
 alternatives `σ` of the switching value (working default for the open point of ruling 69) -/
-def IsSwitchEvilOf [Ring K] [PartialOrder K] (C B : SyncGACObject K) (p : K) : Prop :=
-  ∀ {n : ℕ} {St Ar Ah Γ : Type} (M : SyncModel n St Ar Ah Γ K) (πr : St → FinDist K Ar)
+def IsSwitchEvilOf [Ring K] [PartialOrder K] (C B : RoundGACObject K) (p : K) : Prop :=
+  ∀ {n : ℕ} {St Ar Ah Γ : Type} (M : RoundModel n St Ar Ah Γ K) (πr : St → FinDist K Ar)
     (h : Fin n) (g : Γ) (s : St) (v : K),
-    IsLeast ((fun σ => C.val (M.withSwitch p) (SyncModel.switchPolicy πr σ) h g (s, false)) ''
+    IsLeast ((fun σ => C.val (M.withSwitch p) (RoundModel.switchPolicy πr σ) h g (s, false)) ''
       {σ | IsPolicy M.robotMenu σ}) v → B.val M πr h g s = v
 
 /-- **the form (ii)**: the least value over a list of policies given for every model (0 for an
 empty list) -/
-def adversarialOver [LinearOrder K] [Zero K] (C : SyncGACObject K) (Φ : SyncPolicyList K) :
-    SyncGACObject K :=
+def adversarialOver [LinearOrder K] [Zero K] (C : RoundGACObject K) (Φ : RoundPolicyList K) :
+    RoundGACObject K :=
   ⟨fun {_ _ _ _ _} M _ h g s => (((Φ M).map fun σ => C.val M σ h g s).min?).getD 0⟩
 
 /-- **the form (iii)**: the infimum over the real numbers -/
-noncomputable def adversarialInf (C : SyncGACObject ℝ) : SyncGACObject ℝ :=
+noncomputable def adversarialInf (C : RoundGACObject ℝ) : RoundGACObject ℝ :=
   ⟨fun {_ _ _ _ _} M _ h g s => sInf (C.advValues M h g s)⟩
 
 /-- the infimum is the adversarial basis in the form (i) -/
-theorem adversarialInf_isAdversarial (C : SyncGACObject ℝ) :
+theorem adversarialInf_isAdversarial (C : RoundGACObject ℝ) :
     C.IsAdversarialOf C.adversarialInf :=
   fun _ _ _ _ _ _ hv => hv.csInf_eq
 
-end SyncGACObject
+end RoundGACObject
 
 /-- **a reading of level C for a basis**: the reading `A` of the candidate that the basis `β`
 gives -/
-def ForBasisC (A : SyncGACObject K → SyncDomain K → Prop)
-    (β : SyncGACObject K → SyncGACObject K) (C : SyncGACObject K) (𝒟 : SyncDomain K) : Prop :=
+def ForBasisC (A : RoundGACObject K → RoundDomain K → Prop)
+    (β : RoundGACObject K → RoundGACObject K) (C : RoundGACObject K) (𝒟 : RoundDomain K) : Prop :=
   A (β C) 𝒟
 
 /-- **the readings of level C are those of the planned basis** -/
-theorem forBasisC_planned (A : SyncGACObject K → SyncDomain K → Prop) (C : SyncGACObject K)
-    (𝒟 : SyncDomain K) : ForBasisC A SyncGACObject.planned C 𝒟 ↔ A C 𝒟 :=
+theorem forBasisC_planned (A : RoundGACObject K → RoundDomain K → Prop) (C : RoundGACObject K)
+    (𝒟 : RoundDomain K) : ForBasisC A RoundGACObject.planned C 𝒟 ↔ A C 𝒟 :=
   Iff.rfl
 
-/-! ### The bases of the aggregation in L on the first domain -/
+/-! ### The bases of the aggregation in L on the Round domain -/
 
 /-- **a basis of the aggregation in L**: for every model, planned policy and state, the law of
 the trajectories along which the values of T are aggregated -/
-structure SyncLBasis (K : Type) where
+structure RoundLBasis (K : Type) where
   /-- the law of the trajectories -/
-  law : ∀ {n : ℕ} {St Ar Ah Γ : Type}, SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → St →
+  law : ∀ {n : ℕ} {St Ar Ah Γ : Type}, RoundModel n St Ar Ah Γ K → (St → FinDist K Ar) → St →
     FinDist K (List St)
 
-namespace SyncLBasis
+namespace RoundLBasis
 
 /-- **the planned basis**: the law under the planned policy and the believed behaviour of the
 humans without a goal -/
-def planned [One K] [Mul K] : SyncLBasis K :=
+def planned [One K] [Mul K] : RoundLBasis K :=
   ⟨fun {_ _ _ _ _} M πr s => M.restLaw πr M.joint s⟩
 
 /-- **the passive basis** for the reference policy `ρ` -/
-def passive [One K] [Mul K] (ρ : SyncReference K) : SyncLBasis K :=
+def passive [One K] [Mul K] (ρ : RoundReference K) : RoundLBasis K :=
   ⟨fun {_ _ _ _ _} M _ s => M.restLaw (ρ M) M.joint s⟩
 
 /-- **the switching basis to the reference policy** ("defunct"), with the probability `p` per
 unit of time -/
-def switching [Ring K] (p : K) (ρ : SyncReference K) : SyncLBasis K :=
+def switching [Ring K] (p : K) (ρ : RoundReference K) : RoundLBasis K :=
   ⟨fun {_ _ _ _ _} M πr s => M.switchLaw p πr (ρ M) s⟩
 
-end SyncLBasis
+end RoundLBasis
 
 /-- **the candidate L of a statistic of laws with a basis**: `Φ` of the law of the values of T
 over the basis's law of trajectories; T keeps its own basis of C (the planned policy) -/
-noncomputable def SyncLPObject.ofLaw [Semiring K] (T : SyncTPObject K) (Φ : Meas K K → K)
-    (β : SyncLBasis K) : SyncLPObject K :=
+noncomputable def RoundLPObject.ofLaw [Semiring K] (T : RoundTPObject K) (Φ : Meas K K → K)
+    (β : RoundLBasis K) : RoundLPObject K :=
   ⟨fun {_ _ _ _ _} M πr who s => Φ (valueLaw (β.law M πr s) fun rest => T.val M πr who s rest)⟩
 
 /-- **`B` is the adversarial basis of the statistic `Φ`** (ruling 69 (c)): at each state, the
 least value over the robot's policies `σ` of `Φ` of the law of T under `σ`; one minimiser for the
 whole aggregation from the state -/
-def SyncLPObject.IsAdversarialOf [Semiring K] [PartialOrder K] (T : SyncTPObject K)
-    (Φ : Meas K K → K) (B : SyncLPObject K) : Prop :=
-  ∀ {n : ℕ} {St Ar Ah Γ : Type} (M : SyncModel n St Ar Ah Γ K) (πr : St → FinDist K Ar)
+def RoundLPObject.IsAdversarialOf [Semiring K] [PartialOrder K] (T : RoundTPObject K)
+    (Φ : Meas K K → K) (B : RoundLPObject K) : Prop :=
+  ∀ {n : ℕ} {St Ar Ah Γ : Type} (M : RoundModel n St Ar Ah Γ K) (πr : St → FinDist K Ar)
     (who : List (Fin n)) (s : St) (v : K),
     IsLeast ((fun σ => Φ (valueLaw (M.restLaw σ M.joint s) fun rest => T.val M πr who s rest)) ''
       {σ | IsPolicy M.robotMenu σ}) v → B.val M πr who s = v
@@ -211,9 +211,9 @@ def SyncLPObject.IsAdversarialOf [Semiring K] [PartialOrder K] (T : SyncTPObject
 /-- **`B` is the switching basis of `Φ` to an adversarial alternative**, with the probability
 `p` per unit of time: one minimiser of the alternative for the whole aggregation from the state
 (working default for the open point of ruling 69) -/
-def SyncLPObject.IsSwitchEvilOf [Ring K] [PartialOrder K] (T : SyncTPObject K)
-    (Φ : Meas K K → K) (p : K) (B : SyncLPObject K) : Prop :=
-  ∀ {n : ℕ} {St Ar Ah Γ : Type} (M : SyncModel n St Ar Ah Γ K) (πr : St → FinDist K Ar)
+def RoundLPObject.IsSwitchEvilOf [Ring K] [PartialOrder K] (T : RoundTPObject K)
+    (Φ : Meas K K → K) (p : K) (B : RoundLPObject K) : Prop :=
+  ∀ {n : ℕ} {St Ar Ah Γ : Type} (M : RoundModel n St Ar Ah Γ K) (πr : St → FinDist K Ar)
     (who : List (Fin n)) (s : St) (v : K),
     IsLeast ((fun σ => Φ (valueLaw (M.switchLaw p πr σ s) fun rest => T.val M πr who s rest)) ''
       {σ | IsPolicy M.robotMenu σ}) v → B.val M πr who s = v
@@ -224,30 +224,30 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **`LPAt` with a basis**: in some admissible situation, the law of the value of T over the
 basis's law of trajectories is `ℓ`, and the value of L is `v` -/
-def LPAtB (T : SyncTPObject K) (L : SyncLPObject K) (𝒟 : SyncDomain K) (β : SyncLBasis K)
+def LPAtB (T : RoundTPObject K) (L : RoundLPObject K) (𝒟 : RoundDomain K) (β : RoundLBasis K)
     (ℓ : Meas K K) (v : K) : Prop :=
-  ∃ (n : ℕ) (St Ar Ah Γ : Type) (M : SyncModel n St Ar Ah Γ K) (πr : St → FinDist K Ar)
+  ∃ (n : ℕ) (St Ar Ah Γ : Type) (M : RoundModel n St Ar Ah Γ K) (πr : St → FinDist K Ar)
     (who : List (Fin n)) (s : St), Adm 𝒟 M πr ∧ who.Nodup ∧ who ≠ [] ∧
     valueLaw (β.law M πr s) (fun rest => T.val M πr who s rest) = ℓ ∧
     L.val M πr who s = v
 
 omit [IsStrictOrderedRing K] in
 /-- **the realised laws of L are those of the planned basis** -/
-theorem lpAtB_planned (T : SyncTPObject K) (L : SyncLPObject K) (𝒟 : SyncDomain K) :
-    LPAtB T L 𝒟 SyncLBasis.planned = LPAt T L 𝒟 :=
+theorem lpAtB_planned (T : RoundTPObject K) (L : RoundLPObject K) (𝒟 : RoundDomain K) :
+    LPAtB T L 𝒟 RoundLBasis.planned = LPAt T L 𝒟 :=
   rfl
 
 /-- **Axiom (L1), reading (L1a), for a basis**: equal realised laws of T under the basis give
 equal values of L -/
-def AxiomL1aB (T : SyncTPObject K) (L : SyncLPObject K) (𝒟 : SyncDomain K) (β : SyncLBasis K) :
+def AxiomL1aB (T : RoundTPObject K) (L : RoundLPObject K) (𝒟 : RoundDomain K) (β : RoundLBasis K) :
     Prop :=
   ∀ (ℓ : Meas K K) (v v' : K), LPAtB T L 𝒟 β ℓ v → LPAtB T L 𝒟 β ℓ v' → v = v'
 
 /-- **Axiom (L1), reading (L1b), for a basis**: two situations of one model with the same law
 of T under the basis have the same value of L -/
-def AxiomL1bB (T : SyncTPObject K) (L : SyncLPObject K) (𝒟 : SyncDomain K) (β : SyncLBasis K) :
+def AxiomL1bB (T : RoundTPObject K) (L : RoundLPObject K) (𝒟 : RoundDomain K) (β : RoundLBasis K) :
     Prop :=
-  ∀ {n : ℕ} {St Ar Ah Γ : Type} (M : SyncModel n St Ar Ah Γ K) (π₁ π₂ : St → FinDist K Ar)
+  ∀ {n : ℕ} {St Ar Ah Γ : Type} (M : RoundModel n St Ar Ah Γ K) (π₁ π₂ : St → FinDist K Ar)
     (who₁ who₂ : List (Fin n)) (s₁ s₂ : St), Adm 𝒟 M π₁ → Adm 𝒟 M π₂ →
     who₁.Nodup → who₁ ≠ [] → who₂.Nodup → who₂ ≠ [] →
     valueLaw (β.law M π₁ s₁) (fun rest => T.val M π₁ who₁ s₁ rest)
@@ -256,20 +256,20 @@ def AxiomL1bB (T : SyncTPObject K) (L : SyncLPObject K) (𝒟 : SyncDomain K) (�
 
 omit [IsStrictOrderedRing K] in
 /-- (L1a) for the planned basis is the reading (L1a) -/
-theorem axiomL1aB_planned (T : SyncTPObject K) (L : SyncLPObject K) (𝒟 : SyncDomain K) :
-    AxiomL1aB T L 𝒟 SyncLBasis.planned ↔ AxiomL1a T L 𝒟 :=
+theorem axiomL1aB_planned (T : RoundTPObject K) (L : RoundLPObject K) (𝒟 : RoundDomain K) :
+    AxiomL1aB T L 𝒟 RoundLBasis.planned ↔ AxiomL1a T L 𝒟 :=
   Iff.rfl
 
 omit [IsStrictOrderedRing K] in
 /-- (L1b) for the planned basis is the reading (L1b) -/
-theorem axiomL1bB_planned (T : SyncTPObject K) (L : SyncLPObject K) (𝒟 : SyncDomain K) :
-    AxiomL1bB T L 𝒟 SyncLBasis.planned ↔ AxiomL1b T L 𝒟 :=
+theorem axiomL1bB_planned (T : RoundTPObject K) (L : RoundLPObject K) (𝒟 : RoundDomain K) :
+    AxiomL1bB T L 𝒟 RoundLBasis.planned ↔ AxiomL1b T L 𝒟 :=
   Iff.rfl
 
 omit [IsStrictOrderedRing K] in
 /-- **the candidate of a statistic satisfies (L1a) for its own basis** -/
-theorem SyncLPObject.ofLaw_axiomL1aB (T : SyncTPObject K) (Φ : Meas K K → K) (β : SyncLBasis K)
-    (𝒟 : SyncDomain K) : AxiomL1aB T (SyncLPObject.ofLaw T Φ β) 𝒟 β := by
+theorem RoundLPObject.ofLaw_axiomL1aB (T : RoundTPObject K) (Φ : Meas K K → K) (β : RoundLBasis K)
+    (𝒟 : RoundDomain K) : AxiomL1aB T (RoundLPObject.ofLaw T Φ β) 𝒟 β := by
   rintro ℓ v v' ⟨_, _, _, _, _, M, πr, who, s, -, -, -, hℓ, rfl⟩
     ⟨_, _, _, _, _, M', πr', who', s', -, -, -, hℓ', rfl⟩
   show Φ _ = Φ _

@@ -920,7 +920,7 @@ def valid (M : LayeredModel K St Ah Ar C) (s : St) (ah : Ah) : Bool :=
 left, the overseer's sub-move (not a waypoint) lands in the intermediate state; then the robot's
 sub-move (a waypoint), which does not see the overseer's action, lands by the joint kernel; where
 T(s) = 0 only the robot moves, landing in the terminal state.  The waypoint moves take the fixed
-duration 1 and the overseer's sub-move no time, as in `Trial/Power/Sync.lean`. -/
+duration 1 and the overseer's sub-move no time, as in `Trial/Power/Round.lean`. -/
 def toGame [Semiring K] (M : LayeredModel K St Ah Ar C) :
     EventGameForm M.toSig (StepState St Ah) K where
   info := fun _ y => y.base

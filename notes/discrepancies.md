@@ -4,6 +4,9 @@ Working list for correcting `/home/user/lean_safe_agent_design/plan.md`. It merg
 "Discrepancies with plan.md" of the sixteen Stage 0 reports (232 rows) and those missed points of
 their verifications that are themselves discrepancies between the plan and a source.
 
+*14 December 2026: renamed by ruling 83: "first domain" is now the Round domain, "main domain" the
+Tick domain; `IsSync`, `IsMain` are now `IsRound`, `IsTick`.*
+
 ## 0. How to read this register
 
 **Rules applied.**
@@ -729,7 +732,7 @@ ids and leave the details to the reports.
   function into K (HANDOVER). The embedding theorem (task 3.1) names both.
 - **Edit:** plan:656–657, 691–696, 989–991, 1228, 1276–1277.
 - **After the rulings (rulings 3, 4, 12 and 22; question B9):** overtaken. (i) The weight of a goal
-  is its volume, given with the goal set (`GoalSet.volume`); in the first domain it is 1 for every
+  is its volume, given with the goal set (`GoalSet.volume`); in the Round domain it is 1 for every
   goal. (ii) There is no goal averaging and no goal-averaging measure: the modeller's record gives
   the two believed behaviours π_H(g_h) and π⁰_H directly (plan Section 5.5, decision 6; question
   C1).

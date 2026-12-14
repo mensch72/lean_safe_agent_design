@@ -1,4 +1,4 @@
-import Trial.Power.Sync
+import Trial.Power.Round
 
 /-!
 # Trial: the operations on models that the axioms speak about (plan task 2.1 (d))
@@ -15,30 +15,30 @@ sequences; whether the realised values are closed under them is a matter of part
 
 ## State after step 8 of the batch, and after ruling 39
 
-* **On a `SyncModel`**, in the form of Section 8.4: a believed behaviour is a joint law of the
+* **On a `RoundModel`**, in the form of Section 8.4: a believed behaviour is a joint law of the
   humans' joint action, so `addGoal` takes the joint law while the human has the new goal,
   `addHuman` takes the joint laws of the `n + 1` humans, `delay` puts the point mass on one joint
   action at the new state, and the laws of `prod` are products (`prodJointLaw`).
 * **On the general layer**: the product of signatures, profiles and event game forms, and the
-  statements about the time horizon, are stated with the `IsSync` of step 7.  Step 8 added the
+  statements about the time horizon, are stated with the `IsRound` of step 7.  Step 8 added the
   operations on the record of the other players (`HumanModel`), which replace those on
-  `PowerData`: adding a goal, proved not to lead out of the first domain (`IsSync.addGoal`),
+  `PowerData`: adding a goal, proved not to lead out of the Round domain (`IsRound.addGoal`),
   and the product of two records with the product of two world models.  Since ruling 39 the
   product is formed along a matching of the movers.
 * *14 December 2026, ruling 58* (`notes/model-design.md`, Section 6.8): the record has a weight
   for each counted player.  Adding a goal keeps the weights; the product of two records takes
   the weights of the first component (a matched pair stands for one group of humans), and has
   unit weights if the first component has (`HumanModel.prod_unitWeights`, proved).
-  `IsSync.addGoal` and `IsSync.prod` prove the new clause `IsSync.unitWeights`; no statement
+  `IsRound.addGoal` and `IsRound.prod` prove the new clause `IsRound.unitWeights`; no statement
   changed its form.
 
 ## The product along a matching of the movers (ruling 39)
 
 Step 8 defined the product of two signatures with pairs of movers.  Among them were pairs that
 own no move, such as the pair of a human of one component and the robot of the other.  The
-clause `hidden` of `IsSync` speaks of every mover other than the owner of a sub-move, so also of
+clause `hidden` of `IsRound` speaks of every mover other than the owner of a sub-move, so also of
 these pairs; and where a human's information state records its own sub-move, as it does in the
-image `SyncForm.toGame` (`notes/model-design.md`, Section 3.3), the information of such a pair
+image `RoundForm.toGame` (`notes/model-design.md`, Section 3.3), the information of such a pair
 changed with the sub-move of that human.  So the product of two members was not always a member
 (proved for the product of the example with itself in this file as it stood at commit
 `51a084c`).  The user decided for the product along a matching (ruling 39, 10 December 2026;
@@ -53,29 +53,29 @@ Sections 8.3, 8.4 and 11.1, item 21, of the specification):
 * the menu of a move of the product reads the information of the owner of the first event type
   and of its match, so it is the product of the two menus where the owners of the two event
   types are matched; that they are at all simultaneous draws is the named property
-  `EventGameForm.OwnersMatch`, which holds in the first domain if the robot is matched with the
+  `EventGameForm.OwnersMatch`, which holds in the Round domain if the robot is matched with the
   robot, the humans with the humans in their listed order, and the owners of simultaneous
-  chance draws with each other (`IsSync.ownersMatch`).
+  chance draws with each other (`IsRound.ownersMatch`).
 
-`IsSync.prod_hidden` proves the clause `hidden` for this product, for an injective `μ` under
+`IsRound.prod_hidden` proves the clause `hidden` for this product, for an injective `μ` under
 which the owners of simultaneous draws are matched, with no hypothesis on what an information
-state records; `SyncExample.syncProd_not_hidden_of_not_injective` shows that the clause can fail
-where two movers are matched with one.  **`IsSync.prod` is proved**: the product of two members
-of the first domain along a matching that sends the robot to the robot and the humans to the
+state records; `RoundExample.syncProd_not_hidden_of_not_injective` shows that the clause can fail
+where two movers are matched with one.  **`IsRound.prod` is proved**: the product of two members
+of the Round domain along a matching that sends the robot to the robot and the humans to the
 humans in their listed order, and under which the owners of simultaneous draws are matched, is
 a member.  It no longer has the hypothesis that nobody's information state records its own
 sub-move, and the images of `toGame` satisfy its hypothesis on the owners
-(`SyncForm.toGame_ownersMatch`, with the identity as the matching).  The product of two
-`SyncModel`s was never affected: there the humans of both components have the same indices.
+(`RoundForm.toGame_ownersMatch`, with the identity as the matching).  The product of two
+`RoundModel`s was never affected: there the humans of both components have the same indices.
 
 ## What is here
 
-* **On a `SyncModel`** (the first domain as a type): `SyncModel.addGoal`, `SyncModel.addHuman` (a
-  bystander: the transition kernel does not read its action), `SyncModel.delay` (a state before a
-  given state, in no goal: the example in the footnote of (I6)) with `SyncModel.delayPolicy`,
-  `SyncModel.prod` with `SyncModel.prodPolicy` and `SyncModel.prodJointLaw`, and
-  `SyncForm.HasHorizon` (a time horizon: the number of steps that remain).
-* **On the general layer** (the first domain as a predicate): `GameSig.prod`, `Profile.prod`,
+* **On a `RoundModel`** (the Round domain as a type): `RoundModel.addGoal`, `RoundModel.addHuman` (a
+  bystander: the transition kernel does not read its action), `RoundModel.delay` (a state before a
+  given state, in no goal: the example in the footnote of (I6)) with `RoundModel.delayPolicy`,
+  `RoundModel.prod` with `RoundModel.prodPolicy` and `RoundModel.prodJointLaw`, and
+  `RoundForm.HasHorizon` (a time horizon: the number of steps that remain).
+* **On the general layer** (the Round domain as a predicate): `GameSig.prod`, `Profile.prod`,
   `EventGameForm.syncProd`, `syncProdStage`, and `EventGameForm.HasHorizon`; for the matching,
   the properties `GameSig.IsMatching` and `EventGameForm.OwnersMatch`; on the record,
   `GoalSet.addGoal` and `HumanModel.addGoal`, and for the product `Meaning.prod`,
@@ -84,34 +84,34 @@ sub-move, and the images of `toGame` satisfy its hypothesis on the owners
   round and the event types of the movers as witnesses.
 * **Helpers**: `FinDist.prod`, the law of a pair of independent draws, with
   `FinDist.Charges.of_prod`, `FinDist.NonNeg.map`, `FinDist.NonNeg.prod` and
-  `FinDist.IsProb.prod` (proved); `SyncMover.atStage`, the mover of the sub-move of a stage in
+  `FinDist.IsProb.prod` (proved); `RoundMover.atStage`, the mover of the sub-move of a stage in
   an image `toGame`.
-* **Statements, proved**: `SyncModel.addGoal_wf` (adding a goal does not lead out of the domain, if
-  the new law is a joint law); `SyncModel.addHuman_stepLaw` (the step law reads the actions of the
-  old humans only); `SyncModel.delay_form_wf` (a delay keeps the laws of the form);
-  `SyncModel.delay_not_wf`: **a delay leads out of the first domain**, because the new state lies in
-  no goal, against coverage (G1); and, on the time horizon, `SyncModel.prod_hasHorizon` (the product
-  of two models with horizons has the smaller horizon), `SyncModel.prod_horizon_eq` (equal horizons
-  are kept along a play), `SyncModel.prod_terminal_eq` (with equal horizons both components stop
-  together), with the helper `SyncModel.prod_jointAction`; and the same for the predicate,
-  `IsSync.prod_hasHorizon` and `IsSync.prod_horizon_eq`, with the helpers
+* **Statements, proved**: `RoundModel.addGoal_wf` (adding a goal does not lead out of the domain, if
+  the new law is a joint law); `RoundModel.addHuman_stepLaw` (the step law reads the actions of the
+  old humans only); `RoundModel.delay_form_wf` (a delay keeps the laws of the form);
+  `RoundModel.delay_not_wf`: **a delay leads out of the Round domain**, because the new state lies
+  in no goal, against coverage (G1); and, on the time horizon, `RoundModel.prod_hasHorizon` (the
+  product of two models with horizons has the smaller horizon), `RoundModel.prod_horizon_eq` (equal
+  horizons are kept along a play), `RoundModel.prod_terminal_eq` (with equal horizons both
+  components stop together), with the helper `RoundModel.prod_jointAction`; and the same for the
+  predicate, `IsRound.prod_hasHorizon` and `IsRound.prod_horizon_eq`, with the helpers
   `EventGameForm.syncProd_isMove` (a move of the product is a pair of moves of the components, if
   the owners of simultaneous draws are matched) and `EventGameForm.syncProd_isTerminal`.  On the
-  matching: `GameSig.IsMatching.injective`, `GameSig.IsMatching.id`, `IsSync.ownersMatch`,
-  `SyncForm.toGame_ownersMatch` (with `SyncForm.toGame_pre_fst`), **`IsSync.prod_hidden`** (the
-  clause `hidden` holds for the product along a matching), and **`IsSync.prod`** (the product does
-  not lead out of the first domain), with `IsSync.prod_gameWF` (the laws of the form),
-  `IsSync.prod_isPolicyOn` and `IsSync.prod_dataWF` (the laws of the record), and the helpers
+  matching: `GameSig.IsMatching.injective`, `GameSig.IsMatching.id`, `IsRound.ownersMatch`,
+  `RoundForm.toGame_ownersMatch` (with `RoundForm.toGame_pre_fst`), **`IsRound.prod_hidden`** (the
+  clause `hidden` holds for the product along a matching), and **`IsRound.prod`** (the product does
+  not lead out of the Round domain), with `IsRound.prod_gameWF` (the laws of the form),
+  `IsRound.prod_isPolicyOn` and `IsRound.prod_dataWF` (the laws of the record), and the helpers
   `EventGameForm.syncProd_pre_charges`, `EventGameForm.syncProd_menuAt`, `syncProdStage_of_eq` and
   `syncProdStage_eq_zero`.  On the record: `GoalSet.addGoal_wf` and `HumanModel.addGoal_wf` (the
   laws are kept), `GoalSet.listed_addGoal` and `GoalSet.listed_prod` (listed goal sets stay listed),
-  **`IsSync.addGoal`** (adding a reach goal of volume 1 with a believed joint policy that is a
-  policy does not lead out of the first domain), `EventGameForm.liftInfo_syncProd` (the lift of a
+  **`IsRound.addGoal`** (adding a reach goal of volume 1 with a believed joint policy that is a
+  policy does not lead out of the Round domain), `EventGameForm.liftInfo_syncProd` (the lift of a
   product of joint policies is the product of the lifts), and
-  `SyncExample.syncProd_not_hidden_of_not_injective` (see above).
-* **Statements, without proof** (`sorry`; Stage 3, plan task 3.8 (b)): `SyncModel.addHuman_wf`,
-  `SyncModel.prod_wf`, `SyncModel.prod_stepLaw` (independence, for two joint laws),
-  `IsSync.prod_nextWaypointAt` (independence at the level of the waypoint chain, without
+  `RoundExample.syncProd_not_hidden_of_not_injective` (see above).
+* **Statements, without proof** (`sorry`; Stage 3, plan task 3.8 (b)): `RoundModel.addHuman_wf`,
+  `RoundModel.prod_wf`, `RoundModel.prod_stepLaw` (independence, for two joint laws),
+  `IsRound.prod_nextWaypointAt` (independence at the level of the waypoint chain, without
   discounting).
 
 ## The product is a partial operation (question E2)
@@ -152,12 +152,12 @@ which is not a reach goal; the sequential composition.  No operation is defined 
   the two menus only where the owners are matched.
 * **The matching is a pair of maps with a named property**, and not a bijection of the two types
   of movers: a mover of the second component may be matched with nobody, if it is no player.
-* **Movers of the kind chance are matched like all others.**  `IsSync` admits several of them in
+* **Movers of the kind chance are matched like all others.**  `IsRound` admits several of them in
   one form, so that the owners of simultaneous chance draws are matched is a hypothesis
-  (`EventGameForm.OwnersMatch`, or the last hypothesis of `IsSync.ownersMatch`).
+  (`EventGameForm.OwnersMatch`, or the last hypothesis of `IsRound.ownersMatch`).
 * **The own movers and the humans who count, in a product**: a mover is own if it is own in the
   first component and its match is own in the second; a human counts at a pair of states if it
-  counts at the first state and its match counts at the second.  In the first domain, with the
+  counts at the first state and its match counts at the second.  In the Round domain, with the
   robots matched and the humans matched in their listed order, these are the robot and the
   listed humans of the first component.
 
@@ -177,7 +177,7 @@ which is not a reach goal; the sequential composition.  No operation is defined 
   component; `κ` finds them (`InfoPolicy.prod`, `EventGameForm.liftInfo_syncProd`).
 * **The law of the waiting time of a move of the product** is that of the move of the first
   component (`notes/model-design.md`, Section 2.11).  A move of the product is a pair of moves at
-  a common stage, and in the first domain the two laws agree (the duration 1 on the move that ends
+  a common stage, and in the Round domain the two laws agree (the duration 1 on the move that ends
   a round, no wait before); outside it the choice is arbitrary.  The type representation has no
   such field.
 * **The time horizon in each representation.**  The predicate needs the clause that no play ends
@@ -224,7 +224,7 @@ theorem IsProb.prod [Semiring K] [PartialOrder K] [IsOrderedRing K] {d : FinDist
 
 end FinDist
 
-namespace SyncForm
+namespace RoundForm
 
 variable {n : ℕ} {St Ar Ah K : Type}
 
@@ -233,16 +233,16 @@ is terminal exactly where `T` is 0, and every charged transition from a state th
 terminal, at actions of the menus, lowers `T` by exactly one; so all plays of a well-formed form
 from a state have the same length.  A horizon is a special rank: the rank of a form only
 witnesses that the form is acyclic.  Not every form has a horizon. -/
-structure HasHorizon [Zero K] (F : SyncForm n St Ar Ah K) (T : St → ℕ) : Prop where
+structure HasHorizon [Zero K] (F : RoundForm n St Ar Ah K) (T : St → ℕ) : Prop where
   /-- a state is terminal exactly where no step remains -/
   terminal_iff : ∀ s, F.terminal s = true ↔ T s = 0
   /-- every transition takes exactly one step -/
   step : ∀ s, F.terminal s = false → ∀ ar ∈ F.robotMenu s, ∀ as, F.JointAction s as →
     ∀ s', (F.trans s ar as).Charges s' → T s' + 1 = T s
 
-end SyncForm
+end RoundForm
 
-namespace SyncModel
+namespace RoundModel
 
 variable {n : ℕ} {St Ar Ah Γ K : Type}
 
@@ -250,9 +250,9 @@ variable {n : ℕ} {St Ar Ah Γ K : Type}
 
 /-- **Adding a goal** for the human `h`: the new label is `none`, with the target `t`; `σ` is
 the joint law of the humans while `h` has the new goal; the old labels are `some g`. -/
-def addGoal (M : SyncModel n St Ar Ah Γ K) (h : Fin n) (t : St → Bool)
-    (σ : St → FinDist K (List Ah)) : SyncModel n St Ar Ah (Option Γ) K where
-  toSyncForm := M.toSyncForm
+def addGoal (M : RoundModel n St Ar Ah Γ K) (h : Fin n) (t : St → Bool)
+    (σ : St → FinDist K (List Ah)) : RoundModel n St Ar Ah (Option Γ) K where
+  toRoundForm := M.toRoundForm
   goals := fun i => (M.goals i).map some ++ if i = h then [none] else []
   target := fun g s =>
     match g with
@@ -265,9 +265,9 @@ def addGoal (M : SyncModel n St Ar Ah Γ K) (h : Fin n) (t : St → Bool)
   joint := M.joint
   weight := M.weight
 
-theorem addGoal_wf [Semiring K] [PartialOrder K] (M : SyncModel n St Ar Ah Γ K) (hM : M.WF)
+theorem addGoal_wf [Semiring K] [PartialOrder K] (M : RoundModel n St Ar Ah Γ K) (hM : M.WF)
     (h : Fin n) (t : St → Bool) {σ : St → FinDist K (List Ah)}
-    (hσ : M.toSyncForm.IsJoint σ) : (M.addGoal h t σ).WF := by
+    (hσ : M.toRoundForm.IsJoint σ) : (M.addGoal h t σ).WF := by
   refine ⟨hM.form, fun i => ?_, fun i g hg => ?_, hM.joint_joint, fun i s => ?_⟩
   · have h1 : ((M.goals i).map some).Nodup :=
       (hM.goals_nodup i).map (Option.some_injective _)
@@ -293,10 +293,10 @@ human is the last one, with the menu `menu` and the goal labels `goals'` with th
 `target'`.  The labels of the old humans are `Sum.inl g`.  `cond'` and `joint'` are the joint
 laws of the `n + 1` humans, given anew: a believed behaviour is a law of the whole joint
 action. -/
-def addHuman {Γ' : Type} (M : SyncModel n St Ar Ah Γ K) (menu : St → List Ah)
+def addHuman {Γ' : Type} (M : RoundModel n St Ar Ah Γ K) (menu : St → List Ah)
     (goals' : List Γ') (target' : Γ' → St → Bool)
     (cond' : Fin (n + 1) → Γ ⊕ Γ' → St → FinDist K (List Ah))
-    (joint' : St → FinDist K (List Ah)) : SyncModel (n + 1) St Ar Ah (Γ ⊕ Γ') K where
+    (joint' : St → FinDist K (List Ah)) : RoundModel (n + 1) St Ar Ah (Γ ⊕ Γ') K where
   terminal := M.terminal
   robotMenu := M.robotMenu
   humanMenu := fun h s => if hh : h.val < n then M.humanMenu ⟨h.val, hh⟩ s else menu s
@@ -312,17 +312,17 @@ def addHuman {Γ' : Type} (M : SyncModel n St Ar Ah Γ K) (menu : St → List Ah
   joint := joint'
   weight := M.weight
 
-/-- adding a human does not lead out of the first domain, if the new laws are joint laws of the
+/-- adding a human does not lead out of the Round domain, if the new laws are joint laws of the
 form with the added human -/
-theorem addHuman_wf {Γ' : Type} [Semiring K] [PartialOrder K] (M : SyncModel n St Ar Ah Γ K)
+theorem addHuman_wf {Γ' : Type} [Semiring K] [PartialOrder K] (M : RoundModel n St Ar Ah Γ K)
     (hM : M.WF) {menu : St → List Ah} {goals' : List Γ'} {target' : Γ' → St → Bool}
     {cond' : Fin (n + 1) → Γ ⊕ Γ' → St → FinDist K (List Ah)}
     {joint' : St → FinDist K (List Ah)}
     (hmenu : ∀ s, M.terminal s = false → menu s ≠ [] ∧ (menu s).Nodup)
     (hgoals : goals'.Nodup)
     (hcond : ∀ h, ∀ g ∈ (M.addHuman menu goals' target' cond' joint').goals h,
-      (M.addHuman menu goals' target' cond' joint').toSyncForm.IsJoint (cond' h g))
-    (hjoint : (M.addHuman menu goals' target' cond' joint').toSyncForm.IsJoint joint')
+      (M.addHuman menu goals' target' cond' joint').toRoundForm.IsJoint (cond' h g))
+    (hjoint : (M.addHuman menu goals' target' cond' joint').toRoundForm.IsJoint joint')
     (hcov : ∀ s, ∃ g ∈ goals', target' g s = true) :
     (M.addHuman menu goals' target' cond' joint').WF := by
   sorry
@@ -330,7 +330,7 @@ theorem addHuman_wf {Γ' : Type} [Semiring K] [PartialOrder K] (M : SyncModel n 
 /-- **the step law reads the actions of the old humans only**: under a joint law `ν'` of the
 `n + 1` humans whose law of the actions of the first `n` humans is `ν`, the step law of the model
 with the added human is the step law of the old model under `ν` -/
-theorem addHuman_stepLaw {Γ' : Type} [Semiring K] (M : SyncModel n St Ar Ah Γ K)
+theorem addHuman_stepLaw {Γ' : Type} [Semiring K] (M : RoundModel n St Ar Ah Γ K)
     (menu : St → List Ah) (goals' : List Γ') (target' : Γ' → St → Bool)
     (cond' : Fin (n + 1) → Γ ⊕ Γ' → St → FinDist K (List Ah))
     (joint' : St → FinDist K (List Ah)) (πr : St → FinDist K Ar)
@@ -351,8 +351,8 @@ goal, and leads to `s₀` for sure, whatever the players do; `ar` and `ah` are t
 at the new state, and every joint law there is the point mass on the joint action in which each
 human plays `ah`.  The new state gets the weight 1, as under the counting measure (the
 specification does not say). -/
-def delay [One K] (M : SyncModel n St Ar Ah Γ K) (s₀ : St) (ar : Ar) (ah : Ah) :
-    SyncModel n (Option St) Ar Ah Γ K where
+def delay [One K] (M : RoundModel n St Ar Ah Γ K) (s₀ : St) (ar : Ar) (ah : Ah) :
+    RoundModel n (Option St) Ar Ah Γ K where
   terminal := fun
     | none => false
     | some s => M.terminal s
@@ -388,8 +388,8 @@ def delayPolicy [One K] (πr : St → FinDist K Ar) (ar : Ar) : Option St → Fi
 
 /-- a delay keeps the laws of the form -/
 theorem delay_form_wf [Semiring K] [PartialOrder K] [IsOrderedRing K]
-    (M : SyncModel n St Ar Ah Γ K) (hM : M.WF) (s₀ : St) (ar : Ar) (ah : Ah) :
-    (M.delay s₀ ar ah).toSyncForm.WF := by
+    (M : RoundModel n St Ar Ah Γ K) (hM : M.WF) (s₀ : St) (ar : Ar) (ah : Ah) :
+    (M.delay s₀ ar ah).toRoundForm.WF := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · rintro (_ | s) hs
     · exact ⟨by simp [delay], by simp [delay]⟩
@@ -407,9 +407,9 @@ theorem delay_form_wf [Semiring K] [PartialOrder K] [IsOrderedRing K]
     · obtain ⟨s'', h'', rfl⟩ := FinDist.charges_map_iff.1 hs'
       exact hM.form.rank_lt s hs a ha as has s'' h''
 
-/-- **A delay leads out of the first domain**: the new state lies in no goal, against coverage
+/-- **A delay leads out of the Round domain**: the new state lies in no goal, against coverage
 (G1), as soon as there is a human. -/
-theorem delay_not_wf [Semiring K] [PartialOrder K] (M : SyncModel n St Ar Ah Γ K) (s₀ : St)
+theorem delay_not_wf [Semiring K] [PartialOrder K] (M : RoundModel n St Ar Ah Γ K) (s₀ : St)
     (ar : Ar) (ah : Ah) (hn : 0 < n) : ¬ (M.delay s₀ ar ah).WF := by
   intro h
   obtain ⟨g, -, hg⟩ := h.coverage ⟨0, hn⟩ none
@@ -432,12 +432,12 @@ the humans are products (`prodJointLaw`), and the weight on the states is the pr
 weights.
 
 The product is a partial operation (the user's ruling, 3 December 2026): it is considered at
-pairs of states with the same time horizon (`SyncForm.HasHorizon`), where both components stop at
+pairs of states with the same time horizon (`RoundForm.HasHorizon`), where both components stop at
 the same step (`prod_terminal_eq`).  The definition is total; at a pair with different horizons,
 which no play from a pair with equal horizons reaches (`prod_horizon_eq`), it stops as soon as
 one component stops, and its value there is immaterial. -/
-def prod [Mul K] (M₁ : SyncModel n St₁ Ar₁ Ah₁ Γ₁ K) (M₂ : SyncModel n St₂ Ar₂ Ah₂ Γ₂ K) :
-    SyncModel n (St₁ × St₂) (Ar₁ × Ar₂) (Ah₁ × Ah₂) (Γ₁ × Γ₂) K where
+def prod [Mul K] (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K) (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) :
+    RoundModel n (St₁ × St₂) (Ar₁ × Ar₂) (Ah₁ × Ah₂) (Γ₁ × Γ₂) K where
   terminal := fun s => M₁.terminal s.1 || M₂.terminal s.2
   robotMenu := fun s => (M₁.robotMenu s.1).product (M₂.robotMenu s.2)
   humanMenu := fun h s => (M₁.humanMenu h s.1).product (M₂.humanMenu h s.2)
@@ -454,9 +454,9 @@ def prod [Mul K] (M₁ : SyncModel n St₁ Ar₁ Ah₁ Γ₁ K) (M₂ : SyncMode
 def prodPolicy {A₁ A₂ : Type} [Mul K] (π₁ : St₁ → FinDist K A₁) (π₂ : St₂ → FinDist K A₂) :
     St₁ × St₂ → FinDist K (A₁ × A₂) := fun s => (π₁ s.1).prod (π₂ s.2)
 
-/-- **The product does not lead out of the first domain.** -/
+/-- **The product does not lead out of the Round domain.** -/
 theorem prod_wf [Semiring K] [PartialOrder K] [IsOrderedRing K]
-    (M₁ : SyncModel n St₁ Ar₁ Ah₁ Γ₁ K) (M₂ : SyncModel n St₂ Ar₂ Ah₂ Γ₂ K) (h₁ : M₁.WF)
+    (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K) (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) (h₁ : M₁.WF)
     (h₂ : M₂.WF) : (M₁.prod M₂).WF := by
   sorry
 
@@ -464,10 +464,10 @@ theorem prod_wf [Semiring K] [PartialOrder K] [IsOrderedRing K]
 humans, the step law of the product is the product of the step laws, at a pair of states of
 which neither is terminal.  Both laws must be joint laws (`IsJoint`), because the zip cuts lists
 of unequal length. -/
-theorem prod_stepLaw [CommSemiring K] [PartialOrder K] (M₁ : SyncModel n St₁ Ar₁ Ah₁ Γ₁ K)
-    (M₂ : SyncModel n St₂ Ar₂ Ah₂ Γ₂ K) (π₁ : St₁ → FinDist K Ar₁) (π₂ : St₂ → FinDist K Ar₂)
+theorem prod_stepLaw [CommSemiring K] [PartialOrder K] (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K)
+    (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) (π₁ : St₁ → FinDist K Ar₁) (π₂ : St₂ → FinDist K Ar₂)
     {ν₁ : St₁ → FinDist K (List Ah₁)} {ν₂ : St₂ → FinDist K (List Ah₂)}
-    (h₁ : M₁.toSyncForm.IsJoint ν₁) (h₂ : M₂.toSyncForm.IsJoint ν₂) (s : St₁ × St₂)
+    (h₁ : M₁.toRoundForm.IsJoint ν₁) (h₂ : M₂.toRoundForm.IsJoint ν₂) (s : St₁ × St₂)
     (hs : (M₁.prod M₂).terminal s = false) :
     ((M₁.prod M₂).stepLaw (prodPolicy π₁ π₂) (prodJointLaw ν₁ ν₂) s).toFinsupp
       = ((M₁.stepLaw π₁ ν₁ s.1).prod (M₂.stepLaw π₂ ν₂ s.2)).toFinsupp := by
@@ -476,8 +476,8 @@ theorem prod_stepLaw [CommSemiring K] [PartialOrder K] (M₁ : SyncModel n St₁
 /-! ### The time horizon: the product is a partial operation -/
 
 /-- a joint action of the humans in the product is a pair of joint actions -/
-theorem prod_jointAction [Mul K] (M₁ : SyncModel n St₁ Ar₁ Ah₁ Γ₁ K)
-    (M₂ : SyncModel n St₂ Ar₂ Ah₂ Γ₂ K) {s : St₁ × St₂} {as : List (Ah₁ × Ah₂)}
+theorem prod_jointAction [Mul K] (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K)
+    (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) {s : St₁ × St₂} {as : List (Ah₁ × Ah₂)}
     (h : (M₁.prod M₂).JointAction s as) :
     M₁.JointAction s.1 (as.map Prod.fst) ∧ M₂.JointAction s.2 (as.map Prod.snd) := by
   obtain ⟨hlen, hle, hmem⟩ := h
@@ -492,8 +492,8 @@ theorem prod_jointAction [Mul K] (M₁ : SyncModel n St₁ Ar₁ Ah₁ Γ₁ K)
 
 /-- **The models with a time horizon are closed under the product**: the horizon of the product
 is the smaller of the two. -/
-theorem prod_hasHorizon [Semiring K] (M₁ : SyncModel n St₁ Ar₁ Ah₁ Γ₁ K)
-    (M₂ : SyncModel n St₂ Ar₂ Ah₂ Γ₂ K) {T₁ : St₁ → ℕ} {T₂ : St₂ → ℕ}
+theorem prod_hasHorizon [Semiring K] (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K)
+    (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) {T₁ : St₁ → ℕ} {T₂ : St₂ → ℕ}
     (h₁ : M₁.HasHorizon T₁) (h₂ : M₂.HasHorizon T₂) :
     (M₁.prod M₂).HasHorizon fun s => min (T₁ s.1) (T₂ s.2) := by
   refine ⟨fun s => ?_, fun s hs ar har as has s' hs' => ?_⟩
@@ -513,8 +513,8 @@ theorem prod_hasHorizon [Semiring K] (M₁ : SyncModel n St₁ Ar₁ Ah₁ Γ₁
 /-- **Equal horizons are kept along a play**: from a pair of states with the same time horizon
 that is not terminal, every charged transition at actions of the menus leads to a pair with the
 same time horizon. -/
-theorem prod_horizon_eq [Semiring K] (M₁ : SyncModel n St₁ Ar₁ Ah₁ Γ₁ K)
-    (M₂ : SyncModel n St₂ Ar₂ Ah₂ Γ₂ K) {T₁ : St₁ → ℕ} {T₂ : St₂ → ℕ}
+theorem prod_horizon_eq [Semiring K] (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K)
+    (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) {T₁ : St₁ → ℕ} {T₂ : St₂ → ℕ}
     (h₁ : M₁.HasHorizon T₁) (h₂ : M₂.HasHorizon T₂) {s : St₁ × St₂} (hT : T₁ s.1 = T₂ s.2)
     (hs : (M₁.prod M₂).terminal s = false) {ar : Ar₁ × Ar₂}
     (har : ar ∈ (M₁.prod M₂).robotMenu s) {as : List (Ah₁ × Ah₂)}
@@ -531,8 +531,8 @@ theorem prod_horizon_eq [Semiring K] (M₁ : SyncModel n St₁ Ar₁ Ah₁ Γ₁
 /-- **With the same time horizon both components stop together**, and the product stops with
 them: the question whether a product stops with the first or with the last component does not
 arise. -/
-theorem prod_terminal_eq [Semiring K] (M₁ : SyncModel n St₁ Ar₁ Ah₁ Γ₁ K)
-    (M₂ : SyncModel n St₂ Ar₂ Ah₂ Γ₂ K) {T₁ : St₁ → ℕ} {T₂ : St₂ → ℕ}
+theorem prod_terminal_eq [Semiring K] (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K)
+    (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) {T₁ : St₁ → ℕ} {T₂ : St₂ → ℕ}
     (h₁ : M₁.HasHorizon T₁) (h₂ : M₂.HasHorizon T₂) {s : St₁ × St₂} (hT : T₁ s.1 = T₂ s.2) :
     (M₁.prod M₂).terminal s = M₁.terminal s.1 ∧ M₁.terminal s.1 = M₂.terminal s.2 := by
   have h : M₁.terminal s.1 = M₂.terminal s.2 := by
@@ -541,7 +541,7 @@ theorem prod_terminal_eq [Semiring K] (M₁ : SyncModel n St₁ Ar₁ Ah₁ Γ�
   show (M₁.terminal s.1 || M₂.terminal s.2) = M₁.terminal s.1
   rw [← h, Bool.or_self]
 
-end SyncModel
+end RoundModel
 
 /-! ### On the general layer: adding a goal to a record ((I4)) -/
 
@@ -661,13 +661,13 @@ theorem HumanModel.addGoal_wf [Semiring K] [PartialOrder K] {G : EventGameForm S
           simpa [HumanModel.addGoal, GoalSet.addGoal, GoalSet.toGoalFamily] using ha
         exact hH.cond_isPolicy x i hi g hg a ha'
 
-/-- **Adding a reach goal does not lead out of the first domain**: the new goal has the volume 1,
+/-- **Adding a reach goal does not lead out of the Round domain**: the new goal has the volume 1,
 and the believed joint policy for it is a policy on the believed players. -/
-theorem IsSync.addGoal [Field K] [LinearOrder K] [IsStrictOrderedRing K] {W : WorldModel S X K}
+theorem IsRound.addGoal [Field K] [LinearOrder K] [IsStrictOrderedRing K] {W : WorldModel S X K}
     {H : HumanModel S (GoalSet Γ Γ X K) Γ X K} {r : S.M} {humans : List S.M} {stage : X → ℕ}
-    (hWH : IsSync W H r humans stage) (h : S.M) (t : X → Bool) {σ : InfoPolicy S K}
+    (hWH : IsRound W H r humans stage) (h : S.M) (t : X → Bool) {σ : InfoPolicy S K}
     (hσ : σ.IsPolicyOn W.toEventGameForm H.believed) :
-    IsSync W (H.addGoal h (Meaning.reach t) 1 σ) r humans stage where
+    IsRound W (H.addGoal h (Meaning.reach t) 1 σ) r humans stage where
   gameWF := hWH.gameWF
   dataWF := ⟨HumanModel.addGoal_wf hWH.dataWF.1 h _ 1 hσ, fun i hi =>
     GoalSet.addGoal_wf (hWH.dataWF.2 i hi) fun _ => zero_lt_one⟩
@@ -783,7 +783,7 @@ its match `μ i` in the second.  The stage maps are arguments, because a state i
 components are at different stages must have no draw.  The product is a partial operation,
 considered at pairs of states with the same time horizon (`EventGameForm.HasHorizon`); at other
 pairs it stops as soon as one component stops.  The law of the waiting time of a move is that of
-the move of the first component: in the first domain the two laws agree; outside it the choice
+the move of the first component: in the Round domain the two laws agree; outside it the choice
 is arbitrary (`notes/model-design.md`, Section 2.11). -/
 def syncProd [Semiring K] (G₁ : EventGameForm S₁ X₁ K) (G₂ : EventGameForm S₂ X₂ K)
     (μ : S₁.M → S₂.M) (stage₁ : X₁ → ℕ) (stage₂ : X₂ → ℕ) :
@@ -809,24 +809,24 @@ def OwnersMatch [Zero K] (G₁ : EventGameForm S₁ X₁ K) (G₂ : EventGameFor
 
 end EventGameForm
 
-/-- the mover of the sub-move of a stage in an image `SyncForm.toGame`: the robot, then the
+/-- the mover of the sub-move of a stage in an image `RoundForm.toGame`: the robot, then the
 humans in their order, then chance -/
-def SyncMover.atStage (n : ℕ) : ℕ → SyncMover n
+def RoundMover.atStage (n : ℕ) : ℕ → RoundMover n
   | 0 => .robot
   | k + 1 => if h : k < n then .human ⟨k, h⟩ else .chance
 
-namespace SyncForm
+namespace RoundForm
 
 variable {n : ℕ} {St Ar Ah K : Type} [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
 
 /-- in an image `toGame` the event type of a draw, which is its owner, is given by the stage -/
-theorem toGame_pre_fst [Semiring K] (F : SyncForm n St Ar Ah K) {x : SyncState St Ar Ah}
-    {p : F.sig.E × SyncState St Ar Ah} (hp : (F.toGame.pre x).Charges p) :
-    p.1 = SyncMover.atStage n x.stage := by
+theorem toGame_pre_fst [Semiring K] (F : RoundForm n St Ar Ah K) {x : RoundState St Ar Ah}
+    {p : F.sig.E × RoundState St Ar Ah} (hp : (F.toGame.pre x).Charges p) :
+    p.1 = RoundMover.atStage n x.stage := by
   cases x with
   | round s =>
     have h : (if F.terminal s then FinDist.zero
-        else FinDist.pure ((SyncMover.robot : SyncMover n), SyncState.round s)).Charges p := hp
+        else FinDist.pure ((RoundMover.robot : RoundMover n), RoundState.round s)).Charges p := hp
     split at h
     · obtain ⟨w, hw, -⟩ := h
       cases hw
@@ -835,17 +835,17 @@ theorem toGame_pre_fst [Semiring K] (F : SyncForm n St Ar Ah K) {x : SyncState S
   | mid s ar as =>
     have h : (if F.validMid s ar as then
           if h : as.length < n then
-            FinDist.pure ((SyncMover.human ⟨as.length, h⟩ : SyncMover n), SyncState.mid s ar as)
-          else FinDist.pure ((SyncMover.chance : SyncMover n), SyncState.mid s ar as)
+            FinDist.pure ((RoundMover.human ⟨as.length, h⟩ : RoundMover n), RoundState.mid s ar as)
+          else FinDist.pure ((RoundMover.chance : RoundMover n), RoundState.mid s ar as)
         else FinDist.zero).Charges p := hp
     split at h
     · split at h
       · rename_i hlt
         rw [FinDist.Charges.of_pure h]
-        simp [SyncMover.atStage, SyncState.stage, hlt]
+        simp [RoundMover.atStage, RoundState.stage, hlt]
       · rename_i hlt
         rw [FinDist.Charges.of_pure h]
-        simp [SyncMover.atStage, SyncState.stage, hlt]
+        simp [RoundMover.atStage, RoundState.stage, hlt]
     · obtain ⟨w, hw, -⟩ := h
       cases hw
 
@@ -853,13 +853,13 @@ theorem toGame_pre_fst [Semiring K] (F : SyncForm n St Ar Ah K) {x : SyncState S
 are matched by the identity**: the hypothesis on the owners in the statements on the product
 holds for the images of `toGame`. -/
 theorem toGame_ownersMatch [Semiring K] {St' Ar' Ah' : Type} [DecidableEq St'] [DecidableEq Ar']
-    [DecidableEq Ah'] (F₁ : SyncForm n St Ar Ah K) (F₂ : SyncForm n St' Ar' Ah' K) :
-    F₁.toGame.OwnersMatch F₂.toGame id SyncState.stage SyncState.stage := by
+    [DecidableEq Ah'] (F₁ : RoundForm n St Ar Ah K) (F₂ : RoundForm n St' Ar' Ah' K) :
+    F₁.toGame.OwnersMatch F₂.toGame id RoundState.stage RoundState.stage := by
   intro x₁ x₂ p₁ p₂ hst hp₁ hp₂
   show p₂.1 = p₁.1
   rw [toGame_pre_fst F₁ hp₁, toGame_pre_fst F₂ hp₂, hst]
 
-end SyncForm
+end RoundForm
 
 /-! ### On the general layer: the synchronous product of two records ((I7), (P8), (T8), (L5)) -/
 
@@ -1004,7 +1004,7 @@ def WorldModel.syncProd [Semiring K] (W₁ : WorldModel S₁ X₁ K) (W₂ : Wor
 
 end Prod
 
-/-! ### Moves of the product, and the matching of the owners in the first domain -/
+/-! ### Moves of the product, and the matching of the owners in the Round domain -/
 
 /-- a draw of the product is a pair of draws of the components, made at a common stage -/
 theorem EventGameForm.syncProd_pre_charges {S₁ S₂ : GameSig} {X₁ X₂ K : Type} [Semiring K]
@@ -1071,7 +1071,7 @@ theorem EventGameForm.syncProd_isTerminal {S₁ S₂ : GameSig} {X₁ X₂ K : T
   rcases (G₁.pre x.1).entries with _ | ⟨a, l⟩ <;> rcases (G₂.pre x.2).entries with _ | ⟨b, l'⟩ <;>
     simp
 
-section FirstDomain
+section RoundDomain
 
 variable {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Semiring K] [PartialOrder K]
   {W₁ : WorldModel S₁ X₁ K} {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
@@ -1079,12 +1079,12 @@ variable {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Semiring K] [Pa
   {r₁ : S₁.M} {r₂ : S₂.M} {humans₁ : List S₁.M} {humans₂ : List S₂.M}
   {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ} {μ : S₁.M → S₂.M}
 
-/-- **In the first domain the owners of simultaneous draws are matched** if the robot is matched
+/-- **In the Round domain the owners of simultaneous draws are matched** if the robot is matched
 with the robot, the humans with the humans in their listed order, and the owners of simultaneous
-chance draws with each other.  The last hypothesis is needed because `IsSync` admits several
+chance draws with each other.  The last hypothesis is needed because `IsRound` admits several
 movers of the kind chance; where each component has one, it says that `μ` matches the two. -/
-theorem IsSync.ownersMatch (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
-    (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂) (hr : μ r₁ = r₂) (hh : humans₁.map μ = humans₂)
+theorem IsRound.ownersMatch (h₁ : IsRound W₁ H₁ r₁ humans₁ stage₁)
+    (h₂ : IsRound W₂ H₂ r₂ humans₂ stage₂) (hr : μ r₁ = r₂) (hh : humans₁.map μ = humans₂)
     (hc : ∀ x₁ x₂ p₁ p₂, (W₁.pre x₁).Charges p₁ → (W₂.pre x₂).Charges p₂ →
       stage₁ x₁ = humans₁.length + 1 → stage₂ x₂ = humans₁.length + 1 →
       S₂.owner p₂.1 = μ (S₁.owner p₁.1)) :
@@ -1103,14 +1103,14 @@ theorem IsSync.ownersMatch (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
     · have hk' : stage₁ x₁ = humans₁.length + 1 := by omega
       exact hc x₁ x₂ p₁ p₂ hp₁ hp₂ hk' (hst ▸ hk')
 
-/-- **The clause `hidden` of the first domain holds for the product along a matching** (ruling
+/-- **The clause `hidden` of the Round domain holds for the product along a matching** (ruling
 39): inside a round of the product nobody but the owner of a sub-move learns anything from it,
 if different movers are matched with different movers and the owners of simultaneous draws are
 matched.  A mover `i` other than the owner `o` learns nothing in the first component; its match
 `μ i` learns nothing in the second, where the sub-move is owned by `μ o ≠ μ i`.  No hypothesis
 on what an information state records is needed. -/
-theorem IsSync.prod_hidden (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
-    (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂) (hn : humans₁.length = humans₂.length)
+theorem IsRound.prod_hidden (h₁ : IsRound W₁ H₁ r₁ humans₁ stage₁)
+    (h₂ : IsRound W₂ H₂ r₂ humans₂ stage₂) (hn : humans₁.length = humans₂.length)
     (hinj : Function.Injective μ)
     (hμ : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂)
     (i : (S₁.prod S₂).M) (m : Move (S₁.prod S₂) (X₁ × X₂))
@@ -1139,7 +1139,7 @@ theorem IsSync.prod_hidden (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
   show (W₁.info i m.dst.1, W₂.info (μ i) m.dst.2) = (W₁.info i m.src.1, W₂.info (μ i) m.src.2)
   rw [e1, e2]
 
-end FirstDomain
+end RoundDomain
 
 section Closure
 
@@ -1150,12 +1150,12 @@ variable {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K] [Linea
   {humans₁ : List S₁.M} {humans₂ : List S₂.M} {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ}
   {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M}
 
-/-- **The laws of the form hold for the product of two members of the first domain**, where the
+/-- **The laws of the form hold for the product of two members of the Round domain**, where the
 owners of simultaneous draws are matched and a mover is matched with a mover of its kind.  The
 menu of a draw of the product is the product of the two menus, because the owners are matched;
 a chance draw of the product has a single action, because both chance draws have one. -/
-theorem IsSync.prod_gameWF (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
-    (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂) (hk : ∀ i, S₂.kind (μ i) = S₁.kind i)
+theorem IsRound.prod_gameWF (h₁ : IsRound W₁ H₁ r₁ humans₁ stage₁)
+    (h₂ : IsRound W₂ H₂ r₂ humans₂ stage₂) (hk : ∀ i, S₂.kind (μ i) = S₁.kind i)
     (hμ : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂) :
     (W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂).WF := by
   have g₁ := h₁.gameWF
@@ -1220,12 +1220,12 @@ theorem IsSync.prod_gameWF (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
     exact g₁.hold_wf _ hm1
 
 /-- **The product of two joint policies that are policies on the believed players is a policy on
-the believed players of the product**, for two members of the first domain and a matching of their
+the believed players of the product**, for two members of the Round domain and a matching of their
 movers that sends the robot to the robot.  At a draw of a believed player of the product both
 owners are believed players of their components, so the law is the product of two
 probabilities; and an action that the product charges lies on both menus. -/
-theorem IsSync.prod_isPolicyOn (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
-    (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂) (hmk : GameSig.IsMatching S₁ S₂ μ κ) (hr : μ r₁ = r₂)
+theorem IsRound.prod_isPolicyOn (h₁ : IsRound W₁ H₁ r₁ humans₁ stage₁)
+    (h₂ : IsRound W₂ H₂ r₂ humans₂ stage₂) (hmk : GameSig.IsMatching S₁ S₂ μ κ) (hr : μ r₁ = r₂)
     (hμ : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂)
     {τ₁ : InfoPolicy S₁ K} {τ₂ : InfoPolicy S₂ K}
     (hτ₁ : τ₁.IsPolicyOn W₁.toEventGameForm (believed S₁ H₁.own))
@@ -1280,12 +1280,12 @@ theorem IsSync.prod_isPolicyOn (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
       (hτ₁.prob x.1 (p.1.1, p.2.1) c1 hb1 (h₁.gameWF.menu_ok x.1 _ c1).1)
       (hτ₂.prob x.2 (p.1.2, p.2.2) c2 hb2 (h₂.gameWF.menu_ok x.2 _ c2).1)
 
-/-- **The laws of the record hold for the product of two members of the first domain** along a
+/-- **The laws of the record hold for the product of two members of the Round domain** along a
 matching that sends the robot to the robot and the humans to the humans in their listed order.
 A human counts in the product only where its match counts, which shows that the conditional
 policies of the product are policies, since those of both components are. -/
-theorem IsSync.prod_dataWF (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
-    (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂) (hmk : GameSig.IsMatching S₁ S₂ μ κ) (hr : μ r₁ = r₂)
+theorem IsRound.prod_dataWF (h₁ : IsRound W₁ H₁ r₁ humans₁ stage₁)
+    (h₂ : IsRound W₂ H₂ r₂ humans₂ stage₂) (hmk : GameSig.IsMatching S₁ S₂ μ κ) (hr : μ r₁ = r₂)
     (hh : humans₁.map μ = humans₂)
     (hμ : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂) :
     (HumanModel.prod μ κ H₁ H₂).WF
@@ -1303,12 +1303,12 @@ theorem IsSync.prod_dataWF (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
     have hk : S₁.kind h = Kind.player ∧ H₁.own h = false := by simpa [believed] using hb
     show believed (S₁.prod S₂) (fun i => H₁.own i && H₂.own (μ i)) h = true
     simp [believed, GameSig.prod, hk.1, hk.2]
-  · exact IsSync.prod_isPolicyOn h₁ h₂ hmk hr hμ d₁.joint_isPolicy d₂.joint_isPolicy
+  · exact IsRound.prod_isPolicyOn h₁ h₂ hmk hr hμ d₁.joint_isPolicy d₂.joint_isPolicy
   · obtain ⟨hm1, hm2⟩ := List.mem_filter.1 hh'
     have hm2' : μ h ∈ H₂.relevant x.2 := of_decide_eq_true hm2
     have ha' : (a.1, a.2) ∈ ((H₁.goals h).aims g.1).zip ((H₂.goals (μ h)).aims g.2) := ha
     obtain ⟨a1, a2⟩ := List.of_mem_zip ha'
-    exact IsSync.prod_isPolicyOn h₁ h₂ hmk hr hμ (d₁.cond_isPolicy x.1 h hm1 g.1 hg.1 a.1 a1)
+    exact IsRound.prod_isPolicyOn h₁ h₂ hmk hr hμ (d₁.cond_isPolicy x.1 h hm1 g.1 hg.1 a.1 a1)
       (d₂.cond_isPolicy x.2 (μ h) hm2' g.2 hg.2 a.2 a2)
   · have hmem₂ : μ h ∈ humans₂ := hh ▸ List.mem_map_of_mem hmem
     have w₁ := h₁.dataWF.2 h hmem
@@ -1327,22 +1327,22 @@ theorem IsSync.prod_dataWF (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
       rw [e₁, e₂] at hm'
       simp [Meaning.prod] at hm'
 
-/-- **The synchronous product along a matching does not lead out of the first domain** (ruling
+/-- **The synchronous product along a matching does not lead out of the Round domain** (ruling
 39), for two members and a matching of their movers that sends the robot to the robot and the
 humans to the humans in their listed order, and under which the owners of simultaneous draws are
-matched (`IsSync.ownersMatch`).  No hypothesis on what an information state records is needed,
-so the statement does not exclude the images of `SyncForm.toGame`. -/
-theorem IsSync.prod (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁) (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂)
+matched (`IsRound.ownersMatch`).  No hypothesis on what an information state records is needed,
+so the statement does not exclude the images of `RoundForm.toGame`. -/
+theorem IsRound.prod (h₁ : IsRound W₁ H₁ r₁ humans₁ stage₁) (h₂ : IsRound W₂ H₂ r₂ humans₂ stage₂)
     (hmk : GameSig.IsMatching S₁ S₂ μ κ) (hr : μ r₁ = r₂) (hh : humans₁.map μ = humans₂)
     (hμ : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂) :
-    IsSync (W₁.syncProd W₂ μ stage₁ stage₂) (HumanModel.prod μ κ H₁ H₂) r₁ humans₁
+    IsRound (W₁.syncProd W₂ μ stage₁ stage₂) (HumanModel.prod μ κ H₁ H₂) r₁ humans₁
       (syncProdStage stage₁ stage₂ (humans₁.length + 2)) := by
   have hn : humans₁.length = humans₂.length := by rw [← hh, List.length_map]
   have hmem₂ : ∀ h ∈ humans₁, μ h ∈ humans₂ := fun h hmem => hh ▸ List.mem_map_of_mem hmem
   have hbad : humans₁.length + 2 ≠ 0 := by omega
   refine
-    { gameWF := IsSync.prod_gameWF h₁ h₂ hmk.kind_eq hμ
-      dataWF := IsSync.prod_dataWF h₁ h₂ hmk hr hh hμ
+    { gameWF := IsRound.prod_gameWF h₁ h₂ hmk.kind_eq hμ
+      dataWF := IsRound.prod_dataWF h₁ h₂ hmk hr hh hμ
       flat := ?_
       unitWeights := HumanModel.prod_unitWeights h₁.unitWeights
       robot := ?_
@@ -1356,7 +1356,7 @@ theorem IsSync.prod (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁) (h₂ : Is
       wp_iff := ?_
       stage_next := ?_
       observed := ?_
-      hidden := fun i m hm hw hi => IsSync.prod_hidden h₁ h₂ hn hmk.injective hμ i m hm hw hi
+      hidden := fun i m hm hw hi => IsRound.prod_hidden h₁ h₂ hn hmk.injective hμ i m hm hw hi
       reach := ?_
       coverage := ?_
       time := ?_ }
@@ -1457,11 +1457,11 @@ theorem IsSync.prod (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁) (h₂ : Is
 
 end Closure
 
-namespace SyncExample
+namespace RoundExample
 
 /-- the map on the movers of the example that sends chance to the human, and every other mover
 to itself: the human and chance are matched with one mover -/
-def chanceToHuman : SyncMover 1 → SyncMover 1
+def chanceToHuman : RoundMover 1 → RoundMover 1
   | .chance => .human 0
   | i => i
 
@@ -1469,39 +1469,39 @@ def chanceToHuman : SyncMover 1 → SyncMover 1
 the example with itself along `chanceToHuman`, take the pair of the humans' sub-moves.  Chance
 is a mover of the product that does not own this move, and its information changes with it: in
 the second component it has the information of the human, which records the human's own
-sub-move.  So `IsSync.prod_hidden` needs its hypothesis that `μ` is injective. -/
+sub-move.  So `IsRound.prod_hidden` needs its hypothesis that `μ` is injective. -/
 theorem syncProd_not_hidden_of_not_injective :
     ∃ (i : (form.sig.prod form.sig).M)
       (m : Move (form.sig.prod form.sig)
-        (SyncState (Fin 3) Bool Bool × SyncState (Fin 3) Bool Bool)),
-      (game.syncProd game chanceToHuman SyncState.stage SyncState.stage).IsMove m ∧
-        (game.syncProd game chanceToHuman SyncState.stage SyncState.stage).wp m.e m.y = false ∧
+        (RoundState (Fin 3) Bool Bool × RoundState (Fin 3) Bool Bool)),
+      (game.syncProd game chanceToHuman RoundState.stage RoundState.stage).IsMove m ∧
+        (game.syncProd game chanceToHuman RoundState.stage RoundState.stage).wp m.e m.y = false ∧
         i ≠ (form.sig.prod form.sig).owner m.e ∧
-        (game.syncProd game chanceToHuman SyncState.stage SyncState.stage).info i m.dst
-          ≠ (game.syncProd game chanceToHuman SyncState.stage SyncState.stage).info i m.src :=
-  ⟨SyncMover.chance,
-    ⟨(.mid 0 false [], .mid 0 false []), (SyncMover.human 0, SyncMover.human 0),
-      (.mid 0 false [], .mid 0 false []), (SyncAct.h false, SyncAct.h false),
+        (game.syncProd game chanceToHuman RoundState.stage RoundState.stage).info i m.dst
+          ≠ (game.syncProd game chanceToHuman RoundState.stage RoundState.stage).info i m.src :=
+  ⟨RoundMover.chance,
+    ⟨(.mid 0 false [], .mid 0 false []), (RoundMover.human 0, RoundMover.human 0),
+      (.mid 0 false [], .mid 0 false []), (RoundAct.h false, RoundAct.h false),
       (.mid 0 false [false], .mid 0 false [false])⟩,
     by decide +kernel, by decide +kernel,
     by
-      show (SyncMover.chance : SyncMover 1) ≠ SyncMover.human 0
+      show (RoundMover.chance : RoundMover 1) ≠ RoundMover.human 0
       decide,
     by decide +kernel⟩
 
-end SyncExample
+end RoundExample
 
 /-- **Independence, for the predicate**, without discounting: at a pair of states at which rounds
 start, and under a product of profiles that are policies, the kernel of the waypoint chain of the
 product is the product of the two kernels.  With a weight on the moves the kernel of a round of the
 product is the weight of a duration of 1 times this product (`notes/model-design.md`, Section 2.11).
 -/
-theorem IsSync.prod_nextWaypointAt {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Semiring K]
+theorem IsRound.prod_nextWaypointAt {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Semiring K]
     [PartialOrder K] {W₁ : WorldModel S₁ X₁ K} {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
     {W₂ : WorldModel S₂ X₂ K} {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K}
     {r₁ : S₁.M} {r₂ : S₂.M} {humans₁ : List S₁.M} {humans₂ : List S₂.M}
     {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ} {μ : S₁.M → S₂.M}
-    (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁) (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂)
+    (h₁ : IsRound W₁ H₁ r₁ humans₁ stage₁) (h₂ : IsRound W₂ H₂ r₂ humans₂ stage₂)
     (hn : humans₁.length = humans₂.length)
     (hμ : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂)
     {π₁ : Profile S₁ K} {π₂ : Profile S₂ K} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy)
@@ -1531,14 +1531,14 @@ structure EventGameForm.HasHorizon {S : GameSig} {X K : Type} [Zero K]
   /-- no play ends inside a round -/
   whole : G.WaypointBeforeEnd
 
-/-- **The members of the first domain with a time horizon are closed under the product**: the
+/-- **The members of the Round domain with a time horizon are closed under the product**: the
 horizon of the product is the smaller of the two. -/
-theorem IsSync.prod_hasHorizon {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Semiring K]
+theorem IsRound.prod_hasHorizon {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Semiring K]
     [PartialOrder K] {W₁ : WorldModel S₁ X₁ K} {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
     {W₂ : WorldModel S₂ X₂ K} {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K}
     {r₁ : S₁.M} {r₂ : S₂.M} {humans₁ : List S₁.M} {humans₂ : List S₂.M}
     {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ} {μ : S₁.M → S₂.M}
-    (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁) (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂)
+    (h₁ : IsRound W₁ H₁ r₁ humans₁ stage₁) (h₂ : IsRound W₂ H₂ r₂ humans₂ stage₂)
     (hn : humans₁.length = humans₂.length)
     (hμ : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂)
     {T₁ : X₁ → ℕ} {T₂ : X₂ → ℕ} (hT₁ : W₁.toEventGameForm.HasHorizon stage₁ T₁)
@@ -1599,12 +1599,12 @@ theorem IsSync.prod_hasHorizon {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : 
 
 /-- **Equal horizons are kept along a play**, for the predicate: a move of the product from a
 pair of states with the same time horizon leads to a pair with the same time horizon. -/
-theorem IsSync.prod_horizon_eq {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Semiring K]
+theorem IsRound.prod_horizon_eq {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Semiring K]
     [PartialOrder K] {W₁ : WorldModel S₁ X₁ K} {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
     {W₂ : WorldModel S₂ X₂ K} {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K}
     {r₁ : S₁.M} {r₂ : S₂.M} {humans₁ : List S₁.M} {humans₂ : List S₂.M}
     {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ} {μ : S₁.M → S₂.M}
-    (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁) (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂)
+    (h₁ : IsRound W₁ H₁ r₁ humans₁ stage₁) (h₂ : IsRound W₂ H₂ r₂ humans₂ stage₂)
     (hn : humans₁.length = humans₂.length)
     (hμ : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂)
     {T₁ : X₁ → ℕ} {T₂ : X₂ → ℕ} (hT₁ : W₁.toEventGameForm.HasHorizon stage₁ T₁)

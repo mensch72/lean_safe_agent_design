@@ -1,35 +1,35 @@
 import Trial.Parallel.Relations
 
 /-!
-# Trial: the main domain as a predicate (plan task 2.20)
+# Trial: the Tick domain as a predicate (plan task 2.20)
 
-The specification is `notes/main-domain.md`, Sections 1.1, 2 and 3.7, with rulings 56, 59 and 62.
-The main domain is the domain of event game forms with the world time in the state whose waits
-are fixed durations 0 or 1, with the goal and policy data of the first domain (`IsSync`,
-`Trial/Power/Sync.lean`), and with weak coverage in place of coverage (ruling 59 (a)).  Since weak
+The specification is `notes/tick-domain.md`, Sections 1.1, 2 and 3.7, with rulings 56, 59 and 62.
+The Tick domain is the domain of event game forms with the world time in the state whose waits
+are fixed durations 0 or 1, with the goal and policy data of the Round domain (`IsRound`,
+`Trial/Power/Round.lean`), and with weak coverage in place of coverage (ruling 59 (a)).  Since weak
 coverage reads the robot's policy, the domain is one of admissible pairs of a model and a robot
-policy (`MainAdm`).  Goal persistence is a named predicate on models, not a clause of the domain
-(ruling 59 (b)).  The name of the domain is a working name (ruling 56: to be fixed in `NAMES.md`).
+policy (`TickAdm`).  Goal persistence is a named predicate on models, not a clause of the domain
+(ruling 59 (b)).  The name of the domain is that of ruling 83 (until then a working name).
 
 ## What is here
 
 * `EventGameForm.StartStates`: the states at which an event starts (waypoint moves land there,
   sub-moves do not).
-* `IsMain W H r humans start t τ`: the clauses on the record (those of `IsSync`), the start
+* `IsTick W H r humans start t τ`: the clauses on the record (those of `IsRound`), the start
   states, the time `t` in the state, waypoint moves of duration 0 or 1, instantaneous sub-moves,
   and the event times `τ`.  No round clause (ruling 62 (b)) and no coverage clause.
-* `Coverage`, `WeakCoverage`, `MainAdm`, `InMainDomain`; `GoalsPersistent` (goal persistence, the
+* `Coverage`, `WeakCoverage`, `TickAdm`, `InTickDomain`; `GoalsPersistent` (goal persistence, the
   form `Persistent` of `Trial/Parallel/Clocks.lean` for every goal of every counted human), and
   `EventGameForm.EventPersistent`, the weaker form that reads only events from start states.
-* `SyncRounds`: the round clauses of `IsSync`, as a predicate of their own.
+* `RoundClauses`: the round clauses of `IsRound`, as a predicate of their own.
 
 ## Statements
 
-* Proved: `IsMain.timeInState`, `IsMain.hold_mem` (a waypoint move has the law `fixed 0` or
-  `fixed 1`); `IsSync.toMain` (the first domain with a horizon is contained in the main domain),
-  `Coverage.weak`, `IsSync.mainAdm`; `isSync_iff_main` (the first domain with a time in the
-  state is exactly the main domain with the round clauses, coverage and durations 1);
-  `Persistent.eventPersistent`; `HumanModel.cap_addGoal_some`, `IsMain.addGoal`,
+* Proved: `IsTick.timeInState`, `IsTick.hold_mem` (a waypoint move has the law `fixed 0` or
+  `fixed 1`); `IsRound.toTick` (the Round domain with a horizon is contained in the Tick domain),
+  `Coverage.weak`, `IsRound.tickAdm`; `isRound_iff_tick` (the Round domain with a time in the
+  state is exactly the Tick domain with the round clauses, coverage and durations 1);
+  `Persistent.eventPersistent`; `HumanModel.cap_addGoal_some`, `IsTick.addGoal`,
   `WeakCoverage.addGoal`, `GoalsPersistent.addGoal`; `EventGameForm.gacBelow_nonneg`,
   `EventGameForm.gacBelow_pos`, `EventGameForm.gac_pos` (a capability with positive weights is
   positive where the reach probability is), and `WeakCoverage.paper_pos` (under weak coverage the
@@ -37,17 +37,17 @@ policy (`MainAdm`).  Goal persistence is a named predicate on models, not a clau
   finite).
 
 *14 December 2026, ruling 58* (`notes/model-design.md`, Sections 6.8 and 8.1a): the record has a
-weight for each counted player.  `IsSync` asks unit weights (the first domain stays unweighted),
-and `IsMain`, which repeats the record clauses of `IsSync`, asks them too (`unitWeights`); a
-change of scope of both domains, by which the readings on the main domain stay the paper's
+weight for each counted player.  `IsRound` asks unit weights (the Round domain stays unweighted),
+and `IsTick`, which repeats the record clauses of `IsRound`, asks them too (`unitWeights`); a
+change of scope of both domains, by which the readings on the Tick domain stay the paper's
 unweighted readings.  The statements here keep their form.
 
 ## Choices to revisit
 
-* `IsMain` repeats the record clauses of `IsSync` instead of being defined through it.
-* The main domain asks unit weights; a main domain with weighted players (coarse models) is not
+* `IsTick` repeats the record clauses of `IsRound` instead of being defined through it.
+* The Tick domain asks unit weights; a Tick domain with weighted players (coarse models) is not
   defined.
-* The witnesses `start`, `t`, `τ` are arguments of `IsMain`, as `stage` is of `IsSync`; the time
+* The witnesses `start`, `t`, `τ` are arguments of `IsTick`, as `stage` is of `IsRound`; the time
   and the event times are integers, cast into the scalars.
 * Weak coverage reads the capability with the weight 1 (the reach probability) and the
   continuation 0, at the start states only.
@@ -97,12 +97,12 @@ end EventGameForm
 
 /-! ### The predicate -/
 
-/-- **The main domain as a predicate** on a world model and a record of listed state-set goals:
-the record clauses of the first domain, the start states `start`, the time `t` in the state, waits
+/-- **The Tick domain as a predicate** on a world model and a record of listed state-set goals:
+the record clauses of the Round domain, the start states `start`, the time `t` in the state, waits
 of 0 or 1 units of time at the moves that end an event, instantaneous sub-moves, and the event
 times `τ` (the duration of an event is fixed when it starts).  No round clause and no coverage
 clause: weak coverage, which reads the robot's policy, is `WeakCoverage`. -/
-structure IsMain [Ring K] [PartialOrder K] (W : WorldModel S X K)
+structure IsTick [Ring K] [PartialOrder K] (W : WorldModel S X K)
     (H : HumanModel S (GoalSet Γ Γ X K) Γ X K) (r : S.M) (humans : List S.M)
     (start : X → Bool) (t τ : X → ℤ) : Prop where
   /-- the game form is well-formed -/
@@ -150,16 +150,16 @@ def WeakCoverage [Semiring K] [PartialOrder K] (W : WorldModel S X K)
   ∀ h ∈ humans, ∀ x, start x = true → ∃ g, (H.goals h).carrier g ∧
     0 < H.cap W.toEventGameForm (fun _ => 1) π h (fun _ _ => 0) g x
 
-/-- **the admissible pairs of the main domain**: a model with witnesses of `IsMain`, and a robot
+/-- **the admissible pairs of the Tick domain**: a model with witnesses of `IsTick`, and a robot
 policy under which weak coverage holds -/
-def MainAdm [Ring K] [PartialOrder K] (W : WorldModel S X K)
+def TickAdm [Ring K] [PartialOrder K] (W : WorldModel S X K)
     (H : HumanModel S (GoalSet Γ Γ X K) Γ X K) (π : Profile S K) : Prop :=
-  ∃ r humans start t τ, IsMain W H r humans start t τ ∧ WeakCoverage W H π humans start
+  ∃ r humans start t τ, IsTick W H r humans start t τ ∧ WeakCoverage W H π humans start
 
-/-- **membership of a model in the main domain**, without the robot's policy -/
-def InMainDomain [Ring K] [PartialOrder K] (W : WorldModel S X K)
+/-- **membership of a model in the Tick domain**, without the robot's policy -/
+def InTickDomain [Ring K] [PartialOrder K] (W : WorldModel S X K)
     (H : HumanModel S (GoalSet Γ Γ X K) Γ X K) : Prop :=
-  ∃ r humans start t τ, IsMain W H r humans start t τ
+  ∃ r humans start t τ, IsTick W H r humans start t τ
 
 /-- **goal persistence** (GP, ruling 59 (b)), a predicate on models: the target of every goal of
 every counted human is persistent (every move from a state in it lands in it) -/
@@ -168,11 +168,11 @@ def GoalsPersistent [Zero K] (W : WorldModel S X K)
   ∀ h ∈ humans, ∀ g, (H.goals h).carrier g → ∀ t, (H.goals h).meaning g = Meaning.reach t →
     W.toEventGameForm.Persistent t
 
-/-- **the round clauses of the first domain**, as a predicate of their own: a draw does not
+/-- **the round clauses of the Round domain**, as a predicate of their own: a draw does not
 change the state; the robot moves first, then each human in the listed order, then chance; only
 the landing of chance ends a round; the state is observed at the start of each round; inside a
 round nobody but the owner of a sub-move learns from it -/
-structure SyncRounds [Zero K] (W : WorldModel S X K) (r : S.M) (humans : List S.M)
+structure RoundClauses [Zero K] (W : WorldModel S X K) (r : S.M) (humans : List S.M)
     (stage : X → ℕ) : Prop where
   /-- a draw does not change the state -/
   draw_same : ∀ x p, (W.pre x).Charges p → p.2 = x
@@ -205,12 +205,12 @@ variable [Ring K] [PartialOrder K] {W : WorldModel S X K} {H : HumanModel S (Goa
   {r : S.M} {humans : List S.M} {start : X → Bool} {t τ : X → ℤ}
 
 /-- the time is in the state -/
-theorem IsMain.timeInState (h : IsMain W H r humans start t τ) :
+theorem IsTick.timeInState (h : IsTick W H r humans start t τ) :
     W.toEventGameForm.TimeInState WaitLaw.fixed fun x => (t x : K) :=
   h.time
 
 /-- **a move that ends an event has the law `fixed 0` or `fixed 1`** -/
-theorem IsMain.hold_mem (h : IsMain W H r humans start t τ) {m : Move S X} (hm : W.IsMove m)
+theorem IsTick.hold_mem (h : IsTick W H r humans start t τ) {m : Move S X} (hm : W.IsMove m)
     (hw : W.wp m.e m.y = true) : W.hold m = WaitLaw.fixed 0 ∨ W.hold m = WaitLaw.fixed 1 := by
   have e : W.hold m = WaitLaw.fixed ((t m.dst : K) - (t m.src : K)) := (h.time m hm).1 hw
   rw [e]
@@ -224,15 +224,15 @@ end Basic
 theorem WaitLaw.fixed_inj [One K] {a b : K} (h : WaitLaw.fixed a = WaitLaw.fixed b) : a = b := by
   simpa [WaitLaw.fixed, FinDist.pure] using h
 
-/-! ### The inclusion of the first domain -/
+/-! ### The inclusion of the Round domain -/
 
 section Inclusion
 
 variable [Ring K] [PartialOrder K] {W : WorldModel S X K} {H : HumanModel S (GoalSet Γ Γ X K) Γ X K}
   {r : S.M} {humans : List S.M} {stage : X → ℕ}
 
-/-- in a member of the first domain a round starts exactly where a waypoint move lands -/
-theorem IsSync.startStates (h : IsSync W H r humans stage) :
+/-- in a member of the Round domain a round starts exactly where a waypoint move lands -/
+theorem IsRound.startStates (h : IsRound W H r humans stage) :
     W.toEventGameForm.StartStates fun x => stage x == 0 := by
   refine ⟨fun m hm hw => ?_, fun m hm hw => ?_⟩
   · have h1 := (h.wp_iff m.src (m.e, m.y) hm.1).1 hw
@@ -247,12 +247,12 @@ theorem IsSync.startStates (h : IsSync W H r humans stage) :
     simp only [h1, ↓reduceIte] at h2
     simp [h2]
 
-/-- **the first domain with a time horizon is contained in the main domain** (ruling 62): the
+/-- **the Round domain with a time horizon is contained in the Tick domain** (ruling 62): the
 start states are the states of stage 0, the time is minus the number of rounds that remain, and
 an event ends one unit of time after it starts -/
-theorem IsSync.toMain [IsOrderedRing K] {T : X → ℕ} (h : IsSync W H r humans stage)
+theorem IsRound.toTick [IsOrderedRing K] {T : X → ℕ} (h : IsRound W H r humans stage)
     (hT : W.toEventGameForm.HasHorizon stage T) :
-    IsMain W H r humans (fun x => stage x == 0) (fun x => -(T x : ℤ))
+    IsTick W H r humans (fun x => stage x == 0) (fun x => -(T x : ℤ))
       fun y => 1 - (T y : ℤ) where
   gameWF := h.gameWF
   dataWF := h.dataWF
@@ -264,27 +264,27 @@ theorem IsSync.toMain [IsOrderedRing K] {T : X → ℕ} (h : IsSync W H r humans
   reach := h.reach
   starts := h.startStates
   time := by
-    have e : (fun x => (((-(T x : ℤ)) : ℤ) : K)) = syncTime T := by
-      funext x; simp [syncTime]
+    have e : (fun x => (((-(T x : ℤ)) : ℤ) : K)) = roundTime T := by
+      funext x; simp [roundTime]
     rw [e]
     exact h.timeInState hT
   unit := fun m hm hw => Or.inr (by have := hT.step m hm hw; omega)
   sub := fun m hm hw => by simp [h.time m hm, hw]
   events := by
-    have e1 : (fun x => (((-(T x : ℤ)) : ℤ) : K)) = syncTime T := by
-      funext x; simp [syncTime]
-    have e2 : (fun y => (((1 - (T y : ℤ)) : ℤ) : K)) = syncEventTime T := by
-      funext y; simp [syncEventTime]
+    have e1 : (fun x => (((-(T x : ℤ)) : ℤ) : K)) = roundTime T := by
+      funext x; simp [roundTime]
+    have e2 : (fun y => (((1 - (T y : ℤ)) : ℤ) : K)) = roundEventTime T := by
+      funext y; simp [roundEventTime]
     rw [e1, e2]
     exact h.eventTimes hT
 
-/-- the round clauses of a member of the first domain -/
-theorem IsSync.syncRounds (h : IsSync W H r humans stage) : SyncRounds W r humans stage :=
+/-- the round clauses of a member of the Round domain -/
+theorem IsRound.roundClauses (h : IsRound W H r humans stage) : RoundClauses W r humans stage :=
   ⟨h.draw_same, h.stage_le, h.owner_robot, h.owner_human, h.owner_chance, h.wp_iff,
     h.stage_next, h.observed, h.hidden⟩
 
-/-- coverage of a member of the first domain, at its start states -/
-theorem IsSync.coverage' (h : IsSync W H r humans stage) :
+/-- coverage of a member of the Round domain, at its start states -/
+theorem IsRound.coverage' (h : IsRound W H r humans stage) :
     Coverage H humans fun x => stage x == 0 :=
   fun i hi x hx => h.coverage i hi x (by simpa using hx)
 
@@ -305,25 +305,25 @@ theorem Coverage.weak [Semiring K] [PartialOrder K] [ZeroLEOneClass K] [NeZero (
   rw [e]
   exact zero_lt_one
 
-/-- **a member of the first domain with a horizon is admissible with every robot policy** -/
-theorem IsSync.mainAdm [Ring K] [PartialOrder K] [IsOrderedRing K] [Nontrivial K]
+/-- **a member of the Round domain with a horizon is admissible with every robot policy** -/
+theorem IsRound.tickAdm [Ring K] [PartialOrder K] [IsOrderedRing K] [Nontrivial K]
     {W : WorldModel S X K} {H : HumanModel S (GoalSet Γ Γ X K) Γ X K} {r : S.M}
-    {humans : List S.M} {stage T : X → ℕ} (h : IsSync W H r humans stage)
-    (hT : W.toEventGameForm.HasHorizon stage T) (π : Profile S K) : MainAdm W H π :=
-  ⟨r, humans, _, _, _, h.toMain hT, h.coverage'.weak h.dataWF.2 π⟩
+    {humans : List S.M} {stage T : X → ℕ} (h : IsRound W H r humans stage)
+    (hT : W.toEventGameForm.HasHorizon stage T) (π : Profile S K) : TickAdm W H π :=
+  ⟨r, humans, _, _, _, h.toTick hT, h.coverage'.weak h.dataWF.2 π⟩
 
-/-- **the first domain with a time in the state is the main domain with the round clauses,
+/-- **the Round domain with a time in the state is the Tick domain with the round clauses,
 coverage and durations 1** (ruling 62 (b)): given a time `t` in the state and event times `τ`, a
-model is a member of the first domain with the stage map `stage` exactly if it satisfies the
-clauses of the main domain with the start states of stage 0, coverage there, the round clauses,
+model is a member of the Round domain with the stage map `stage` exactly if it satisfies the
+clauses of the Tick domain with the start states of stage 0, coverage there, the round clauses,
 and every event lasts one unit of time -/
-theorem isSync_iff_main [Ring K] [PartialOrder K] [CharZero K] {W : WorldModel S X K}
+theorem isRound_iff_tick [Ring K] [PartialOrder K] [CharZero K] {W : WorldModel S X K}
     {H : HumanModel S (GoalSet Γ Γ X K) Γ X K} {r : S.M} {humans : List S.M} {stage : X → ℕ}
     {t τ : X → ℤ} (ht : W.toEventGameForm.TimeInState WaitLaw.fixed fun x => (t x : K))
     (he : W.toEventGameForm.EventTimes (fun x => (t x : K)) fun y => (τ y : K)) :
-    IsSync W H r humans stage ↔
-      IsMain W H r humans (fun x => stage x == 0) t τ ∧ Coverage H humans (fun x => stage x == 0) ∧
-        SyncRounds W r humans stage ∧
+    IsRound W H r humans stage ↔
+      IsTick W H r humans (fun x => stage x == 0) t τ ∧ Coverage H humans (fun x => stage x == 0) ∧
+        RoundClauses W r humans stage ∧
         ∀ m, W.IsMove m → W.wp m.e m.y = true → t m.dst = t m.src + 1 := by
   have one : ∀ m, W.IsMove m → W.wp m.e m.y = true →
       W.hold m = WaitLaw.fixed 1 → t m.dst = t m.src + 1 := fun m hm hw h1 => by
@@ -339,7 +339,7 @@ theorem isSync_iff_main [Ring K] [PartialOrder K] [CharZero K] {W : WorldModel S
       fun m hm hw => one m hm hw (by simp [h.time m hm, hw])
     refine ⟨⟨h.gameWF, h.dataWF, h.flat, h.unitWeights, h.robot, h.relevant_eq, h.listed,
       h.reach, h.startStates, ht, fun m hm hw => Or.inr (hone m hm hw),
-      fun m hm hw => by simp [h.time m hm, hw], he⟩, h.coverage', h.syncRounds, hone⟩
+      fun m hm hw => by simp [h.time m hm, hw], he⟩, h.coverage', h.roundClauses, hone⟩
   · rintro ⟨hM, hc, hr, hone⟩
     exact {
       gameWF := hM.gameWF
@@ -399,11 +399,11 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K] {W : WorldModel S X K
   {H : HumanModel S (GoalSet Γ Γ X K) Γ X K} {r : S.M} {humans : List S.M} {start : X → Bool}
   {t τ : X → ℤ}
 
-/-- **adding a reach goal keeps the clauses of the main domain**: the new goal has the volume 1,
+/-- **adding a reach goal keeps the clauses of the Tick domain**: the new goal has the volume 1,
 and the believed joint policy for it is a policy on the believed players -/
-theorem IsMain.addGoal (hM : IsMain W H r humans start t τ) (h : S.M) (tg : X → Bool)
+theorem IsTick.addGoal (hM : IsTick W H r humans start t τ) (h : S.M) (tg : X → Bool)
     {σ : InfoPolicy S K} (hσ : σ.IsPolicyOn W.toEventGameForm H.believed) :
-    IsMain W (H.addGoal h (Meaning.reach tg) 1 σ) r humans start t τ where
+    IsTick W (H.addGoal h (Meaning.reach tg) 1 σ) r humans start t τ where
   gameWF := hM.gameWF
   dataWF := ⟨HumanModel.addGoal_wf hM.dataWF.1 h _ 1 hσ, fun i hi =>
     GoalSet.addGoal_wf (hM.dataWF.2 i hi) fun _ => zero_lt_one⟩
@@ -581,7 +581,7 @@ theorem HumanModel.cap_listed {G : EventGameForm S X K} {w : Move S X → K} {π
   simp only [HumanModel.cap, hl, GoalSet.listed, HumanModel.capability]
 
 /-- the capability of a listed reach goal under a robot policy that is a policy is not negative -/
-theorem IsMain.cap_nonneg (hM : IsMain W H r humans start t τ) {π : Profile S K} (hπ : π.IsPolicy)
+theorem IsTick.cap_nonneg (hM : IsTick W H r humans start t τ) {π : Profile S K} (hπ : π.IsPolicy)
     {w : Move S X → K} (hw : W.toEventGameForm.UnitWeight w) {h : S.M} (hh : h ∈ humans)
     {goals : List Γ} {target : Γ → X → Bool} {volume : Γ → K}
     (hl : H.goals h = GoalSet.listed goals target volume) {g : Γ} (hg : g ∈ goals) (x : X) :
@@ -594,11 +594,11 @@ theorem IsMain.cap_nonneg (hM : IsMain W H r humans start t τ) {π : Profile S 
   exact EventGameForm.gac_nonneg hM.gameWF hσ hw x
 
 /-- **under weak coverage the paper's sum of powers of capabilities is positive at every start
-state** (`notes/main-domain.md`, (M5)): for a robot policy that is a policy and under which weak
+state** (`notes/tick-domain.md`, (M5)): for a robot policy that is a policy and under which weak
 coverage holds, weights in `(0, 1]` (the paper's discount factors) and every exponent `ζ`, the sum
 over the listed goals of a counted human of the capabilities to the power `ζ` is positive, so its
 logarithm, the paper's individual power, is finite -/
-theorem WeakCoverage.paper_pos (hM : IsMain W H r humans start t τ) {π : Profile S K}
+theorem WeakCoverage.paper_pos (hM : IsTick W H r humans start t τ) {π : Profile S K}
     (hπ : π.IsPolicy) (hwc : WeakCoverage W H π humans start) {w : Move S X → K}
     (hw : W.toEventGameForm.UnitWeight w) (hpos : ∀ m, W.IsMove m → 0 < w m) (ζ : ℕ) {h : S.M}
     (hh : h ∈ humans) {goals : List Γ} {target : Γ → X → Bool} {volume : Γ → K}

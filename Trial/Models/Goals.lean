@@ -58,7 +58,7 @@ structure GoalSet.WF [Zero K] [LT K] (𝒢 : GoalSet Γ A X K) : Prop where
 
 /-! ## Section 5.2: the two kinds with volume
 
-In the first domain every volume is 1 (ruling 12).  The cells and `p₀` are parameters of the goal
+In the Round domain every volume is 1 (ruling 12).  The cells and `p₀` are parameters of the goal
 set, and `Ψ` is the weight of the modeller's world model: every model of every modeller has its
 own yardstick (ruling 25). -/
 

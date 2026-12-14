@@ -447,7 +447,7 @@ theorem exact_fit_mean_nonneg {Λ d : ℝ} (hΛ : 0 < Λ) (hd : 0 < d) :
 /-! ## Section 2.8: when two laws count as the same
 
 Proposed (Section 2.8): `SameDiscount`, the same standard weight at every rate, over the real
-numbers.  The clauses of `InstantSubmoves` and of the first domain keep literal equality
+numbers.  The clauses of `InstantSubmoves` and of the Round domain keep literal equality
 (Section 11.1, item 11).  The identities behind the two examples hold in every field: the first
 for a factor function that turns the sum of the two durations into the product, the second for
 every factor function. -/

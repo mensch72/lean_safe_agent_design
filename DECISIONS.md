@@ -1699,7 +1699,7 @@ rename is listed in `NAMES.md`, Section 5.4.
 ### Ruling 62. Time refinement in the instant reading (question QM2); no round clauses (QM1)
 
 Ruled on 13 December 2026, on the questions of the specification of task 2.20
-(`notes/main-domain.md`).
+(`notes/tick-domain.md`).
 
 (a) QM2. Inserting an instant at which nothing happens changes no metric; splitting a wait into two
 with a state in between cannot leave power unchanged if T reads P only at the states where events
@@ -1718,7 +1718,7 @@ joint events are two rounds in a row). The working default of the note stands: n
 Ruling 56's "the first domain is its part without events of duration 0" is corrected to "the first
 domain is contained in it": it is the part with synchronous rounds, coverage and durations 1.
 
-Applied (13 December 2026): `notes/main-domain.md` (QM1, QM2); ruling 56 (wording); plan task 2.20.
+Applied (13 December 2026): `notes/tick-domain.md` (QM1, QM2); ruling 56 (wording); plan task 2.20.
 
 ### Ruling 63. The robot-policy basis of C and of L are candidates (question D9)
 
@@ -2089,6 +2089,14 @@ Round ⊂ Tick ⊂ SemiMarkov (the first inclusion is ruling 62, to be proved in
 `RoundModel` (were `IsSync`, `SyncModel`), `IsTick` and `TickModel` (were `IsMain`, `MainModel`),
 `IsSemiMarkov` and `SemiMarkovModel` (new). Older texts keep the old names; a dated line says what
 they meant.
+
+Applied (14 December 2026): the trial files and current documents renamed: `IsSync` → `IsRound`,
+`IsMain` → `IsTick` and related names (474 declarations; `SyncRounds` → `RoundClauses`), files
+`Trial/Power/Round.lean`, `Tick{Domain,Model,Readings,Examples}.lean`,
+`Trial/Parallel/TickProduct.lean`, `notes/tick-domain.md`; prose "first domain" → Round domain,
+"main domain" → Tick domain (plan Section 1.6: the primary domain is the SemiMarkov domain);
+`NAMES.md` Section 5.4; the synchronous product keeps `syncProd`. No statement changed; `sorry`
+count 123 unchanged. The rulings above keep the old names.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

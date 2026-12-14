@@ -12,6 +12,9 @@ sources are kept. Where a verification corrected a report, the corrected form is
 `NAMES.md`); no statement changed beyond the names. Where the prose says "legal", it means "a
 policy": on the menu, and a probability where the menu is not empty.*
 
+*14 December 2026: renamed by ruling 83: "first domain" is now the Round domain, "main domain" the
+Tick domain; `IsSync`, `IsMain` are now `IsRound`, `IsTick`.*
+
 ## 0. How to read this list
 
 **Classes.** Each question is in exactly one class.
@@ -437,7 +440,7 @@ specification that follows from the answers is `model-design.md`.
   (e) of task 2.1.
 - **Sources.** `what-belongs-where.md`, Sections 3 and 7; plan:690–696, 1645–1657; C1.
 - **Applied (the batch of 9 and 10 December 2026).** `GoalSet.volume` (`Trial/Models/Goals.lean`);
-  in the first domain every goal has the volume 1 (ruling 12). That volumes add up when goals are
+  in the Round domain every goal has the volume 1 (ruling 12). That volumes add up when goals are
   merged is a named property of two goal sets (`GoalSet.IsMerge`) and no law of the type, which is a
   reading (`model-design.md`, Section 11.2). The trial no longer reads `GoalSpec.weight` (plan
   Section 5.5).
@@ -485,7 +488,7 @@ specification that follows from the answers is `model-design.md`.
   one independent policy per agent?
 - **Why it matters.** It decides the type of the two primitives. In the event game form a profile
   gives one policy per mover; a correlated choice needs a chance sub-move that draws a
-  recommendation for each mover (plan:1059–1062). In the first domain written as a type, a
+  recommendation for each mover (plan:1059–1062). In the Round domain written as a type, a
   correlated joint policy needs a different law of the next state.
 - **Options.** (a) Independent: one policy per agent. (b) Possibly correlated.
 - **Recommended default.** (a), the plan's default so far (C1, part (i)); the paper has a joint
@@ -572,7 +575,7 @@ trial definitions of Stage 2 can be written.
   the believed players and may be correlated; no chance move is needed (rulings 4 and 12; B11). The
   paper's policy for a whole profile of goals is no datum, and averaging it is one named way of
   obtaining the two (ruling 22). No relation between the two is a law (ruling 26). On (iii): a goal
-  set carries a volume for each goal (B9), and in the first domain every goal has the volume 1
+  set carries a volume for each goal (B9), and in the Round domain every goal has the volume 1
   (ruling 12). The embedding theorem (task 3.1) is stated with these data: `cond` and `joint` of
   `HumanModel`, `InfoPolicy`, `GoalSet.volume` (plan Sections 3.3, 5.5 and 5.6, decision 6).
 
@@ -1616,7 +1619,7 @@ AP:297–298 for (P8) and AP:366 for (T8).
   a partial operation, considered for two models with the same time horizon; in Lean the definitions
   stay total and the hypothesis is carried by the statements that need it and by the axioms (I7),
   (P8), (T8), (L5); "one-shot" in (T8) and (L5) is horizon 1 (`notes/power-axiomatics.md`, Section
-  6.4; `SyncForm.HasHorizon` and `EventGameForm.HasHorizon` in `Trial/Power/Operations.lean`).
+  6.4; `RoundForm.HasHorizon` and `EventGameForm.HasHorizon` in `Trial/Power/Operations.lean`).
 - *Matters for.* Stage 3 (task 3.8). *Sources.* lit-empo-Q6(b), -D11.
 
 **E3. Proof of Proposition 9 (commitments).** AP:423–424; AP:445–448 and 458; statement at

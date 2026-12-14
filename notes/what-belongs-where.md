@@ -6,7 +6,7 @@ no register entry is changed by it. The batch that applies it is listed in Secti
 the user's answers to the four questions of Section 7. Line numbers are those of commit `520b97e`;
 "plan n" is line n of `plan.md`. One item of the batch is applied, item 5 of Section 8 (the word
 "instance"), because it depends on none of the four questions: commits `010964c` (plan and
-handover), `fb45020` (the trial file of the first domain) and the commit that adds this sentence
+handover), `fb45020` (the trial file of the Round domain) and the commit that adds this sentence
 (the notes).
 
 *14 December 2026: paths updated for the batch move of task 2.18, which split
@@ -14,6 +14,9 @@ handover), `fb45020` (the trial file of the first domain) and the commit that ad
 goal specifications, the humans' policy models) and `SafeAgents/Power/Metrics.lean` (first-hit
 probabilities, sequence capabilities, `capability`, with their variants and lemmas); no statement
 and no name changed.*
+
+*14 December 2026: renamed by ruling 83: "first domain" is now the Round domain, "main domain" the
+Tick domain; `IsSync`, `IsMain` are now `IsRound`, `IsTick`.*
 
 Added on 4 December 2026, and not applied either: ruling 8 of Section 1 with Section 5.1 (the
 types of goals are common to all strand libraries), the correction at the head of Section 4 (time),
@@ -96,7 +99,7 @@ Added after the review:
     - A metric is in general a function of one modeller's model, which may be a whole hierarchy
       of world models with the modeller's goal sets, relevant humans and belief about behaviour.
       A metric that reads one level is the special case. It is the only case that the
-      specification (`model-design.md`) and the present axiomatics cover (task 2.1, the first
+      specification (`model-design.md`) and the present axiomatics cover (task 2.1, the Round
       domain, the axioms of the paper).
     - The example is a local refinement beneath one coarse step. The plan's present hierarchy
       (global levels, total state maps) says of itself that it does not express local sub-models
@@ -138,7 +141,7 @@ Added after the review:
     - *The relevant humans* are a field of the modeller's record, a function of the state, and
       in addition an argument of the metrics that aggregate over humans: agreed.
     - *The 35 axioms* are stated first for models without exits: yes.
-    - *The first domain*: every goal has the volume 1: yes.
+    - *The Round domain*: every goal has the volume 1: yes.
 13. **What a model of a robot is, seen from the analyst's side** (4 December 2026; put to the
     user as this review's picture and confirmed: "yours is the right picture"). Every model
     that a robot holds is described by two independent things.
@@ -211,7 +214,7 @@ Added after the review:
       4 and in the answers to questions 3 and 4 of Section 7.
     - Hence the modeller's record does not separate open from believed behaviour by "who is
       an AI player". It says which movers are the modeller's own. For the analyst, the open
-      movers are those whose policies the analyst varies (decision 13); in the first domain
+      movers are those whose policies the analyst varies (decision 13); in the Round domain
       this is the one robot, as before.
     - Whether an agent is a human, and so whether its power counts, is something a robot may
       be unsure of. Reading: it is then a feature of the states, so that the relevant humans,
@@ -490,7 +493,7 @@ Added after the review:
       candidate is adopted only when axioms force it or a use cannot proceed without it, with the
       reason recorded.
     - P3 *Flexible for later extensions* (ruled). Types as general as the theory needs; special
-      settings (the first domain, the paper's setting) are named subclasses or assumptions, not
+      settings (the Round domain, the paper's setting) are named subclasses or assumptions, not
       the definition; a choice that a later extension would have to undo is avoided, and where a
       choice is made the extension point is named.
     - P4 *Generality stops at vacuity* (proposal; rulings 29 to 31). A freedom that would make
@@ -636,7 +639,7 @@ Added after the review:
       of a move with the duration D is E e^(−ωD).
     - Revised on 10 December 2026: the introduction (Definitions 4.6 and 7.2);
       `model-design.md` (its header lists the sections); `SafeAgents/Core/Wait.lean`, the toy
-      example and the first domain. Still to revise: the drafts of the batch (steps 4 to 8) and
+      example and the Round domain. Still to revise: the drafts of the batch (steps 4 to 8) and
       the plan passages of batch step 1.
     - How an exact computation over a field without an exponential function is given the
       factors of its moves is a technical choice. The revision proposes: a duration is a number
@@ -651,26 +654,26 @@ Added after the review:
       follow. What is required is only that no play is infinite. Definition 4.7 of the
       introduction now says so.
 39. **The product of two models is formed along a matching of the movers** (10 December 2026).
-    The batch found that the first domain as a predicate is not closed under the product of two
+    The batch found that the Round domain as a predicate is not closed under the product of two
     models as the library defines it (`model-design.md`, Section 11.1, item 21): the product of
     two signatures has pairs of movers, and a pair that mixes the roles, such as a human of one
     component with the robot of the other, breaks the clause that nobody but the owner of a
     sub-move learns from it. The main session put three repairs to the user: (a) ask the clause
     of the robot and the listed humans only; (b) form the product along a matching of the
-    movers; (c) leave both, and state the axioms about products on the first domain as a type.
+    movers; (c) leave both, and state the axioms about products on the Round domain as a type.
     It recommended (b). The user: "1b."
     - Recorded: the product of two models has the movers of the first component; the robot is
       matched with the robot, and the humans with the humans in their listed order, as axiom
       (I7) pairs them. No player of the product is a pair that mixes the roles.
     - What follows: `GameSig.prod` and what is built on it change (the product of event game
       forms, of joint policies, of records and of world models, and the statement
-      `IsSync.prod`). The specification is revised first (its Sections 8.3 and 8.4; plan rule
+      `IsRound.prod`). The specification is revised first (its Sections 8.3 and 8.4; plan rule
       35), then `Trial/Power/Operations.lean`.
     - Applied (10 December 2026): Sections 8.3 and 8.4 of the specification are revised, and
       `Trial/Power/Operations.lean` has the product in this form. Proved in the library: the
-      clause holds for the product along a matching (`IsSync.prod_hidden`), and the product of
-      two members of the first domain as a predicate is a member (`IsSync.prod`). The
-      hypothesis `NoOwnRecord` is gone. The hypotheses of `IsSync.prod`: the matching sends the
+      clause holds for the product along a matching (`IsRound.prod_hidden`), and the product of
+      two members of the Round domain as a predicate is a member (`IsRound.prod`). The
+      hypothesis `NoOwnRecord` is gone. The hypotheses of `IsRound.prod`: the matching sends the
       robot to the robot and the listed humans to the listed humans in order, and the owners
       of simultaneous draws are matched. For the movers of the kind chance the last is a
       hypothesis of its own, because the predicate admits several of them
@@ -678,7 +681,7 @@ Added after the review:
     - Read by the main session, to be corrected if wrong: the ruling names the robot and the
       humans; the movers of the kind chance are matched as well (`model-design.md`, Section
       11.2).
-    - Not affected: the product on the first domain as a type (`SyncModel.prod`), where the
+    - Not affected: the product on the Round domain as a type (`RoundModel.prod`), where the
       humans of both components have the same indices already.
 40. **`GoalSpec`, `GoalPolicy`, `AimPolicy` and the core's `capability` stay in the main library for
     now** (10 December 2026). Since step 8 of the batch nothing outside their own file
@@ -762,11 +765,11 @@ Added after the review:
     action of the round in one move, with either the members no longer players, their power
     then an input, or a new kind of mover in the core. Recommended: (a). The user: "a."
     - Recorded: (a). This is what the library has since step 7 of the batch
-      (`SyncState.info`, `Trial/Power/Sync.lean`); it was a choice of the specification
+      (`RoundState.info`, `Trial/Power/Round.lean`); it was a choice of the specification
       (Section 11.1, item 16) and is now a ruling.
     - The cost, as put to the user: an information state then holds an entry that is
       bookkeeping and not knowledge; and it is what made the product of models fail on the
-      first domain as a predicate, which ruling 39 repairs.
+      Round domain as a predicate, which ruling 39 repairs.
     - Status, as put to the user: for the example "both go or both stay" the library proves
       that the game written with records gives back the joint law; the general statement is
       checked by computation on random laws and stands in the library without proof.
@@ -869,7 +872,7 @@ field has no exponential, so E[e^(−ωτ)] cannot be computed from a stored dur
 layer stored the result for each rate instead of the duration ("In the finite layer holding times
 enter only through the discount weights and the occupation kernels", plan 1230–1231). A convenience
 of the computation thus defined the world model. The same confusion produced a discount factor and
-an occupation mass as parameters of the first domain (part (c) of task 2.1; undone in commit
+an occupation mass as parameters of the Round domain (part (c) of task 2.1; undone in commit
 `08953be`) and the goal-averaging measure as "explicit model data" (plan 694).
 
 ## 2. The classes
@@ -922,7 +925,7 @@ discount factor in an assistance game is part of that goal, not of the world mod
 | Who is an AI player; goal sets with their meanings; π_h(g_h), π_{−h}(g_h), π_H | the modeller's model of the humans (a robot's, or the analyst's; ruling 9) | one record `PowerData` in the trial, with a probability for averaging over goals | averaging out, the two primitives in; the type of the record is common to all strand libraries (`Models/Goals`), under a name that does not say "power"; a record is one modeller's (Sections 5 and 5.1) |
 | Whose power counts | argument or parameter of a metric: "a normative choice, made outside the formal model" (plan 407–408); "a normative input" (plan 4814–4815); per robot (ruling 9) | field `humans` of `PowerData` | the list becomes an argument of the metrics that aggregate over it, or stays a part of the modeller's model of the humans from which it is read (ruling 9; the specification compares the two) |
 | The policy of the AI players under which power is evaluated; the aiming map | argument of a metric | as it should be (decision 13); of the aiming map the glossary says it "is neither a new primitive of the model nor only a derived object" (plan 606–607) | none; the class of the aiming map is to be said plainly |
-| γ_h, γ_r (ω_h, ω_r), κ; ζ, ξ, η, ρ | parameters of a metric | rates are "listed by the model" (plan 1456; `DECISIONS.md` 145, 153); γ and κ were parameters of the first domain until commit `08953be` | out of every model and every domain |
+| γ_h, γ_r (ω_h, ω_r), κ; ζ, ξ, η, ρ | parameters of a metric | rates are "listed by the model" (plan 1456; `DECISIONS.md` 145, 153); γ and κ were parameters of the Round domain until commit `08953be` | out of every model and every domain |
 | Values at terminal states (continuation values) | an argument of a single-level formula (corrected with ruling 11; before: parameters of a metric) | the code has them as an argument `cont` of each metric (`NAMES.md` 284), which is what ruling 11 needs; the text says "truncated models carry continuation values" (plan 4755–4756) and lists them under `Core/Fin` (plan 3114) | keep the argument; reword "carry" |
 | State weight w = Ψ/p₀ | Ψ: world model; p₀: a specification of the goal set (the user, 4 December 2026; Section 7, question 2) | `PowerData.stateWeight`, per human; "Finite models store only the weight" (plan 1636; glossary, plan 685) | after the answer |
 | Goal measure: the volume of a goal, with which a metric integrates over goals | the modeller's model of the humans, given with the goal set (the user, 4 December 2026; Section 7, question 1) | `GoalSpec.weight`, a general function into the scalars | after the answer |
@@ -1035,14 +1038,15 @@ replaced by the formulas above, with ω and γ as the metric's two parameters.
   statements that need them.
 - `InstantSubmoves` is stated on durations (the label "no time"), not through `disc = 1`
   (`SafeAgents/Core/Fin.lean` 358–362).
-- The first domain: the first move of a round takes one time step, its sub-moves take none. The
+- The Round domain: the first move of a round takes one time step, its sub-moves take none. The
   sentences "the models carry no durations" (plan 872–873) and "carries no time data" (plan 3546)
-  are then to be corrected: a model of the first domain carries durations, and it carries no
+  are then to be corrected: a model of the Round domain carries durations, and it carries no
   discount factor.
-- `SyncForm.toGame` loses its arguments `factor` and `mass` (`Trial/Power/Sync.lean` 268, 423–431).
+- `RoundForm.toGame` loses its arguments `factor` and `mass` (`Trial/Power/Round.lean` 268,
+  423–431).
 - The product of two game forms no longer takes discount weights and an occupation "from the first
   component", which the trial file calls an arbitrary choice (`Trial/Power/Operations.lean` 69–70,
-  472). Expected, and to be checked in the batch: in the first domain the durations of the two
+  472). Expected, and to be checked in the batch: in the Round domain the durations of the two
   components agree move by move, so nothing is left to choose.
 - The terminal hazard: "the count with the hazard is the count at the discount rate ω_h + λ_∂" (plan
   2505, 4212; question C25) becomes a statement about a metric's rule, namely that the count with
@@ -1072,8 +1076,8 @@ replaced by the formulas above, with ω and γ as the metric's two parameters.
   where the paper writes π_ℋ).
 - Removed from the trial files: `avg`, `avg_prob`, `avg_goals`, `Flat.avg_uniform` and
   `AvgReadsInfo` (`Trial/Power/Data.lean` 158, 185–187, 200–201, 208–209), with their uses
-  (`Trial/Power/Sync.lean` 351, 489; `Trial/Power/Operations.lean` 402–418, 508) and the remark that
-  "the humans average over their goals" (`Trial/Power/Objects.lean` 35).
+  (`Trial/Power/Round.lean` 351, 489; `Trial/Power/Operations.lean` 402–418, 508) and the remark
+  that "the humans average over their goals" (`Trial/Power/Objects.lean` 35).
 - With them the awkward spot "the goal-averaging measure is indexed by the state" disappears (header
   of `Trial/Power/Data.lean`; L11, plan 2926–2930): a profile reads information states by its type.
 - The open point of L11 that encodes joint goal-conditioned policies "by a chance move that draws
@@ -1178,9 +1182,9 @@ is class 4 of Section 2, "W" class 1.
 | 8 | `DECISIONS.md` 143–153 | "the model must supply `disc` at every rate a metric uses"; "the model must then list these rates itself" | W lists the rates of M |
 | 9 | plan 3872 | "the core keeps one rate per human" | M in the core |
 | 10 | `SafeAgents/Examples/Toy.lean` 67, 81–84 | the toy model fixes a discount of 9/10 | M in an example of W |
-| 11 | `Trial/Power/Sync.lean` 268, 423–431; plan 3549–3550 | `toGame F factor mass`: the interpretation takes "the time model of its image" as two arguments | M as arguments of a construction of W |
+| 11 | `Trial/Power/Round.lean` 268, 423–431; plan 3549–3550 | `toGame F factor mass`: the interpretation takes "the time model of its image" as two arguments | M as arguments of a construction of W |
 | 12 | plan 690–696; 2384–2390; `NAMES.md` 90, 290; `notes/questions.md` 375–397 | the goal-averaging measure, "explicit model data", a probability | not a concept; behaviour primitives instead |
-| 13 | `Trial/Power/Data.lean` 158, 185–187, 200–201, 208–209; `Sync.lean` 351, 489; `Operations.lean` 402–418, 508; `Objects.lean` 35 | `avg`, `avg_prob`, `avg_goals`, `Flat.avg_uniform`, `AvgReadsInfo` | to be removed |
+| 13 | `Trial/Power/Data.lean` 158, 185–187, 200–201, 208–209; `Round.lean` 351, 489; `Operations.lean` 402–418, 508; `Objects.lean` 35 | `avg`, `avg_prob`, `avg_goals`, `Flat.avg_uniform`, `AvgReadsInfo` | to be removed |
 | 14 | plan 2795–2796 (L6); 2926–2930 (L11); 3524; 3849; 3866–3868 | the same concept in results and tasks | to be reworded |
 | 15 | plan 2376–2378 (decision 6) | "there is no separate behaviour map"; "models without it use the goal average" | the behaviour of the others is a primitive |
 | 16 | plan 679–689; 3525; `NAMES.md` 132; `Trial/Power/Data.lean` 162, 189, 203 | the state weight w = Ψ/p₀: "normative inputs", yet "Finite models store only w" | question 2 |
@@ -1200,9 +1204,9 @@ is class 4 of Section 2, "W" class 1.
   with their lemmas on tables and on changes of scalars.
 - `SafeAgents/Bridges/Mathlib.lean`: `stepAtPMF` (172).
 - `SafeAgents/Examples/Toy.lean`: the game form (67–84) and every value computed from it.
-- `Trial/Power/`: `nextWaypointAt` (`Waypoints.lean` 32); `SyncForm.toGame` and what is stated about
-  it; `EventGameForm.syncProd`; `IsSync.prod_nextWaypointAt`, which commit `08953be` states at a
-  rate where neither component is discounted.
+- `Trial/Power/`: `nextWaypointAt` (`Waypoints.lean` 32); `RoundForm.toGame` and what is stated
+  about it; `EventGameForm.syncProd`; `IsRound.prod_nextWaypointAt`, which commit `08953be` states
+  at a rate where neither component is discounted.
 
 ### 6.4 Wording that presupposes discounting inside the world model
 
@@ -1244,7 +1248,7 @@ at every hit and contain no use of the word for a model. The list below is that 
   instances and views"; task 7.3). "The discrete instance" of the measurable layer: 3067, 3117,
   4199. Requirement R3, "a finite, computable instance": 4722.
 - `HANDOVER.md` 142; `notes/README.md` 21; `notes/power-axiomatics.md` 333, 368, 435, 552;
-  `Trial/Power/Sync.lean` 514, 544, 546. In `notes/discrepancies.md`, `notes/gametheory.md` and
+  `Trial/Power/Round.lean` 514, 544, 546. In `notes/discrepancies.md`, `notes/gametheory.md` and
   `notes/materials.md` the hits were counted, not read (10, 4 and 7 lines with the word in any
   sense).
 - The other hits in the plan (42 lines in all) and those in `DECISIONS.md` mean an instance of the
@@ -1253,7 +1257,7 @@ at every hit and contain no use of the word for a model. The list below is that 
 ### 6.6 Other contradictions
 
 - Durations. The glossary has "Holding time" as a term of the model (plan 453), while the entry
-  "Domain" says of the first domain "the models carry no durations" (plan 872–873). In the finite
+  "Domain" says of the Round domain "the models carry no durations" (plan 872–873). In the finite
   layer time exists today only as `disc` and `occ`; once these go, the finite world model has no
   time data at all unless the duration is stored (Section 4).
 - The aiming map. Its class is left open: "neither a new primitive of the model nor only a derived
@@ -1403,7 +1407,7 @@ for the answers. In `questions.md` they are B9 to B12, in this order.
    - The plan's default so far is independence (question C1): independent hidden moves give product
      distributions only, and a correlated choice needs a chance sub-move that draws a recommendation
      for each mover (design principle 1, plan 1059–1062). In the event game form a profile gives one
-     policy per mover; in the first domain written as a type, a correlated joint policy would need a
+     policy per mover; in the Round domain written as a type, a correlated joint policy would need a
      different law of the next state.
    - **Answered (the user, 4 December 2026): they may be correlated.** A coarse-grained model may
      not resolve some of the possibilities of correlation that the agents have. Only on the
@@ -1415,8 +1419,8 @@ for the answers. In `questions.md` they are B9 to B12, in this order.
        hypothesis of the embedding theorem that the paper's joint human policy is a product (plan
        Section 5.6) are superseded: the paper's π_ℋ(s, g) is admitted as it stands. The product of
        per-agent policies is the special case, and a named property.
-     - In the first domain written as a type, the law of the next state takes a law on the humans'
-       action profiles in place of one policy per human (`SyncForm.stepLaw`).
+     - In the Round domain written as a type, the law of the next state takes a law on the humans'
+       action profiles in place of one policy per human (`RoundForm.stepLaw`).
      - In the event game form a profile gives every mover a policy that reads its own information
        only, which yields products. A joint policy of a group needs more: within an event a later
        sub-move of the group may depend on the group's earlier sub-moves. This is an addition to
@@ -1486,7 +1490,7 @@ the behaviour primitives and on where time lives.
 4. Trial files: `Trial/Power/Data.lean` (the record without averaging and with the two primitives;
    state weight and the list of humans after the answers; the type of the record common to the
    libraries and renamed, ruling 8; one record per modeller, ruling 9), `Waypoints.lean`,
-   `Sync.lean` (`toGame` without `factor` and `mass`), `Objects.lean`, `Operations.lean`; the
+   `Round.lean` (`toGame` without `factor` and `mass`), `Objects.lean`, `Operations.lean`; the
    sections of `notes/power-axiomatics.md` that specify them.
 5. The word "instance": `Models/Instances` gets a name for what it holds (flows; diffusions later),
    and the prose says "model", "class of models" or "example" (Section 6.5). Done first (3 December
@@ -1512,7 +1516,7 @@ holds, subject to the user's review. The differences:
    Section 4 speaks of discount weights that are at most 1, this is a condition under which a
    statement holds (for the cut clock: the fit of the survival factor to the rate and the
    length), and no world model is excluded for failing it.
-5. **Ruling 12 in the first domain.** A joint policy that reads the tuple of the information
+5. **Ruling 12 in the Round domain.** A joint policy that reads the tuple of the information
    states can correlate the humans' actions of one round only if each mover's information state
    records that mover's own sub-move of the round. Without this, the literal ruling admits only
    products. Version 2 adds the own sub-move to the owner's information state.
@@ -1544,7 +1548,7 @@ Version 2 (conformance and mathematics; Version 2.1 itself has not yet been chec
    it first stated this.) *Superseded by ruling 38: there is no time unit and so no tie; in a
    generic field the metric gives one rate with one factor function for all models.*
 10. **Legality of a believed policy** is one notion: at the draws of the form. For the record of
-    the first domain one clause remains unproved (that the interpreted laws are probabilities
+    the Round domain one clause remains unproved (that the interpreted laws are probabilities
     at the draws).
 11. **"The others do not react to the goal of h"** is a property of the joint law of an event,
     stated through the marginal law of the actions of all players but h. The order of the

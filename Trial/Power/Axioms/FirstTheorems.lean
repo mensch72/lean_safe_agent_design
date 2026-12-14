@@ -12,13 +12,13 @@ Everything here is a `def … : Prop`: a statement, neither assumed nor proved.
   `AdditiveOuter` (Q3).  They are written from the standard statements and from the form in
   which the EMPO paper uses them.  They were checked against their sources on 14 December 2026
   (plan task 2.1 (e)): all five are true; the corrections the check proposes (uniqueness in Q1,
-  no `OrdConnected`, restricted forms that the first domain delivers) are for Phase A.
+  no `OrdConnected`, restricted forms that the Round domain delivers) are for Phase A.
 * **Forms**: `GACForm` (Proposition 1 of the EMPO paper), `IPSeparable`, `IPConvex`, `IPPower`,
   `IPPaperForm` (the four claims of its Proposition 2), and `IPLogForm`, `IPLogFormConvex` (the
   family that the composition with a static component leaves).
 * **Statements of first theorems**: `FirstTheoremGAC`, `FirstTheoremIP`: Propositions 1 and 2
   of the EMPO paper, each with the readings named in its doc comment.  The paper's claims are
-  stated, not endorsed: `Findings.lean` states which parts fail on the first domain.
+  stated, not endorsed: `Findings.lean` states which parts fail on the Round domain.
 * **Corrected statements of Proposition 2** (the user's review of 13 December 2026: kept beside
   the original, with other axioms where the original does not hold or holds emptily):
   `FirstTheoremIP4S` (part 4 with (I7-S)), `FirstTheoremIP34E` (parts 3 and 4 with (I7-S) and
@@ -147,102 +147,102 @@ def AdditiveOuter : Prop :=
 and otherwise `F (E f (C(s′)))`, for continuous strictly increasing `f` on `[0, 1]` and `F` on
 `[f 0, f 1]` with `F (f 0) = 0` and `F (f 1) < 1`.  The sets on which `f` and `F` are continuous
 and increasing are a choice of this file; the EMPO paper does not name them. -/
-def GACForm (C : SyncGACObject ℝ) (𝒟 : SyncDomain ℝ) : Prop :=
+def GACForm (C : RoundGACObject ℝ) (𝒟 : RoundDomain ℝ) : Prop :=
   ∃ f F : ℝ → ℝ, ContinuousOn f (Set.Icc 0 1) ∧ StrictMonoOn f (Set.Icc 0 1) ∧
     ContinuousOn F (Set.Icc (f 0) (f 1)) ∧ StrictMonoOn F (Set.Icc (f 0) (f 1)) ∧
     F (f 0) = 0 ∧ F (f 1) < 1 ∧
-    ∀ {n : ℕ} {St Ar Ah Γ : Type} (M : SyncModel n St Ar Ah Γ ℝ) (πr : St → FinDist ℝ Ar)
+    ∀ {n : ℕ} {St Ar Ah Γ : Type} (M : RoundModel n St Ar Ah Γ ℝ) (πr : St → FinDist ℝ Ar)
       (h : Fin n) (g : Γ) (s : St), Adm 𝒟 M πr → g ∈ M.goals h →
       C.val M πr h g s =
         if M.target g s then 1 else if M.terminal s then 0
         else F ((M.stepLaw πr (M.cond h g) s).expect fun s' => f (C.val M πr h g s'))
 
 /-- **Statement of the first theorem at the level C** (Proposition 1 of the EMPO paper), with the
-readings (C1a), (C2a), (C3), (C4a), (C5a), (C6a): on the first domain over the real numbers they
+readings (C1a), (C2a), (C3), (C4a), (C5a), (C6a): on the Round domain over the real numbers they
 imply the form `GACForm`; the expected-utility representation enters as a named hypothesis.  The
 same claim with other readings is another statement. -/
 def FirstTheoremGAC : Prop :=
-  QuasiArithRepLottery → ∀ C : SyncGACObject ℝ,
-    AxiomC1a C (firstDomain ℝ) → AxiomC2a C (firstDomain ℝ) → AxiomC3 C (firstDomain ℝ) →
-    AxiomC4a C (firstDomain ℝ) → AxiomC5a C (firstDomain ℝ) → AxiomC6a C (firstDomain ℝ) →
-    GACForm C (firstDomain ℝ)
+  QuasiArithRepLottery → ∀ C : RoundGACObject ℝ,
+    AxiomC1a C (roundDomain ℝ) → AxiomC2a C (roundDomain ℝ) → AxiomC3 C (roundDomain ℝ) →
+    AxiomC4a C (roundDomain ℝ) → AxiomC5a C (roundDomain ℝ) → AxiomC6a C (roundDomain ℝ) →
+    GACForm C (roundDomain ℝ)
 
 /-! ### The forms of individual power (Proposition 2) -/
 
 /-- individual power is `F` of the sum of `f` of the capabilities, on the domain -/
-def IPSumForm (C : SyncGACObject ℝ) (I : SyncIPObject ℝ) (𝒟 : SyncDomain ℝ) (f F : ℝ → ℝ) :
+def IPSumForm (C : RoundGACObject ℝ) (I : RoundIPObject ℝ) (𝒟 : RoundDomain ℝ) (f F : ℝ → ℝ) :
     Prop :=
-  ∀ {n : ℕ} {St Ar Ah Γ : Type} (M : SyncModel n St Ar Ah Γ ℝ) (πr : St → FinDist ℝ Ar)
+  ∀ {n : ℕ} {St Ar Ah Γ : Type} (M : RoundModel n St Ar Ah Γ ℝ) (πr : St → FinDist ℝ Ar)
     (h : Fin n) (s : St), Adm 𝒟 M πr →
     I.val M πr h s = F (((M.goals h).map fun g => f (C.val M πr h g s)).sum)
 
 /-- **first claim of Proposition 2**: separable, with continuous strictly increasing `f` on
 `[0, 1]`, `f 0 = 0`, and `F` on the positive reals -/
-def IPSeparable (C : SyncGACObject ℝ) (I : SyncIPObject ℝ) (𝒟 : SyncDomain ℝ) : Prop :=
+def IPSeparable (C : RoundGACObject ℝ) (I : RoundIPObject ℝ) (𝒟 : RoundDomain ℝ) : Prop :=
   ∃ f F : ℝ → ℝ, ContinuousOn f (Set.Icc 0 1) ∧ StrictMonoOn f (Set.Icc 0 1) ∧ f 0 = 0 ∧
     ContinuousOn F (Set.Ioi 0) ∧ StrictMonoOn F (Set.Ioi 0) ∧ IPSumForm C I 𝒟 f F
 
 /-- **second claim**: moreover `f` is strictly convex -/
-def IPConvex (C : SyncGACObject ℝ) (I : SyncIPObject ℝ) (𝒟 : SyncDomain ℝ) : Prop :=
+def IPConvex (C : RoundGACObject ℝ) (I : RoundIPObject ℝ) (𝒟 : RoundDomain ℝ) : Prop :=
   ∃ f F : ℝ → ℝ, ContinuousOn f (Set.Icc 0 1) ∧ StrictMonoOn f (Set.Icc 0 1) ∧ f 0 = 0 ∧
     StrictConvexOn ℝ (Set.Icc 0 1) f ∧
     ContinuousOn F (Set.Ioi 0) ∧ StrictMonoOn F (Set.Ioi 0) ∧ IPSumForm C I 𝒟 f F
 
 /-- **third claim**: `f x = α x^ζ` with `ζ > 1` and `α > 0` -/
-def IPPower (C : SyncGACObject ℝ) (I : SyncIPObject ℝ) (𝒟 : SyncDomain ℝ) : Prop :=
+def IPPower (C : RoundGACObject ℝ) (I : RoundIPObject ℝ) (𝒟 : RoundDomain ℝ) : Prop :=
   ∃ (α ζ : ℝ) (F : ℝ → ℝ), 0 < α ∧ 1 < ζ ∧
     ContinuousOn F (Set.Ioi 0) ∧ StrictMonoOn F (Set.Ioi 0) ∧
     IPSumForm C I 𝒟 (fun x => α * x ^ ζ) F
 
 /-- **fourth claim**: `I_h(s) = λ ld ∑_g C_h^g(s)^ζ` with `λ > 0` and `ζ > 1` -/
-def IPPaperForm (C : SyncGACObject ℝ) (I : SyncIPObject ℝ) (𝒟 : SyncDomain ℝ) : Prop :=
+def IPPaperForm (C : RoundGACObject ℝ) (I : RoundIPObject ℝ) (𝒟 : RoundDomain ℝ) : Prop :=
   ∃ lam ζ : ℝ, 0 < lam ∧ 1 < ζ ∧
-    ∀ {n : ℕ} {St Ar Ah Γ : Type} (M : SyncModel n St Ar Ah Γ ℝ) (πr : St → FinDist ℝ Ar)
+    ∀ {n : ℕ} {St Ar Ah Γ : Type} (M : RoundModel n St Ar Ah Γ ℝ) (πr : St → FinDist ℝ Ar)
       (h : Fin n) (s : St), Adm 𝒟 M πr →
       I.val M πr h s = lam * Real.logb 2 (((M.goals h).map fun g => C.val M πr h g s ^ ζ).sum)
 
 /-- **Statement of the necessity theorem at the level I, as the EMPO paper claims it**
 (Proposition 2), with the readings (C1a) to (C6a) as in `FirstTheoremGAC` and (I1a), (I2a),
-(I3a), (I4a), (I5a), (I6a), (I7), on the first domain over the real numbers: (I1)–(I4) give
+(I3a), (I4a), (I5a), (I6a), (I7), on the Round domain over the real numbers: (I1)–(I4) give
 separability, (I5) convexity, (I6) the power form, (I7) the logarithm.  The same claim with other
 readings is another statement.
 
 Status (by hand; `Findings.lean`): the third and fourth parts are not theorems as they
-stand.  On the first domain (I6a) asks nothing
+stand.  On the Round domain (I6a) asks nothing
 (`FindingI6aEmpty`), and a counter-model satisfies (I1a) to (I6a) without the power form
 (`FindingIPPowerCounter`); the hypotheses of the fourth part contradict each other
 (`ConflictI7Coverage`), so that part holds emptily. -/
 def FirstTheoremIP : Prop :=
   QuasiArithRepSeq → InvariantGeneratorScale → AdditiveOuter →
-  ∀ (C : SyncGACObject ℝ) (I : SyncIPObject ℝ),
-    AxiomC1a C (firstDomain ℝ) → AxiomC2a C (firstDomain ℝ) → AxiomC3 C (firstDomain ℝ) →
-    AxiomC4a C (firstDomain ℝ) → AxiomC5a C (firstDomain ℝ) → AxiomC6a C (firstDomain ℝ) →
-    AxiomI1a C I (firstDomain ℝ) → AxiomI2a C I (firstDomain ℝ) →
-    AxiomI3a C I (firstDomain ℝ) → AxiomI4a C I (firstDomain ℝ) →
-    IPSeparable C I (firstDomain ℝ) ∧
-    (AxiomI5a C I (firstDomain ℝ) → IPConvex C I (firstDomain ℝ) ∧
-      (AxiomI6a C I (firstDomain ℝ) → IPPower C I (firstDomain ℝ) ∧
-        (AxiomI7 I (firstDomain ℝ) → IPPaperForm C I (firstDomain ℝ))))
+  ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ),
+    AxiomC1a C (roundDomain ℝ) → AxiomC2a C (roundDomain ℝ) → AxiomC3 C (roundDomain ℝ) →
+    AxiomC4a C (roundDomain ℝ) → AxiomC5a C (roundDomain ℝ) → AxiomC6a C (roundDomain ℝ) →
+    AxiomI1a C I (roundDomain ℝ) → AxiomI2a C I (roundDomain ℝ) →
+    AxiomI3a C I (roundDomain ℝ) → AxiomI4a C I (roundDomain ℝ) →
+    IPSeparable C I (roundDomain ℝ) ∧
+    (AxiomI5a C I (roundDomain ℝ) → IPConvex C I (roundDomain ℝ) ∧
+      (AxiomI6a C I (roundDomain ℝ) → IPPower C I (roundDomain ℝ) ∧
+        (AxiomI7 I (roundDomain ℝ) → IPPaperForm C I (roundDomain ℝ))))
 
 /-! ### Corrected statements of Proposition 2 -/
 
 /-- **the family that the composition with a static component leaves**: individual power is
 `λ ld ∑_g φ(C^g)` with `λ > 0` and `φ` continuous and strictly increasing on `[0, 1]`,
 `φ 0 = 0`, `φ 1 = 1` -/
-def IPLogForm (C : SyncGACObject ℝ) (I : SyncIPObject ℝ) (𝒟 : SyncDomain ℝ) : Prop :=
+def IPLogForm (C : RoundGACObject ℝ) (I : RoundIPObject ℝ) (𝒟 : RoundDomain ℝ) : Prop :=
   ∃ (lam : ℝ) (φ : ℝ → ℝ), 0 < lam ∧ ContinuousOn φ (Set.Icc 0 1) ∧
     StrictMonoOn φ (Set.Icc 0 1) ∧ φ 0 = 0 ∧ φ 1 = 1 ∧
     IPSumForm C I 𝒟 φ fun y => lam * Real.logb 2 y
 
 /-- **the same family with `φ` strictly convex** -/
-def IPLogFormConvex (C : SyncGACObject ℝ) (I : SyncIPObject ℝ) (𝒟 : SyncDomain ℝ) : Prop :=
+def IPLogFormConvex (C : RoundGACObject ℝ) (I : RoundIPObject ℝ) (𝒟 : RoundDomain ℝ) : Prop :=
   ∃ (lam : ℝ) (φ : ℝ → ℝ), 0 < lam ∧ ContinuousOn φ (Set.Icc 0 1) ∧
     StrictMonoOn φ (Set.Icc 0 1) ∧ φ 0 = 0 ∧ φ 1 = 1 ∧ StrictConvexOn ℝ (Set.Icc 0 1) φ ∧
     IPSumForm C I 𝒟 φ fun y => lam * Real.logb 2 y
 
 /-- **Part 4 of Proposition 2, corrected with (I7-S)**: with the readings of the level C as in
 `FirstTheoremIP`, (I1a) to (I4a) and the separable form (the first part), composition with a
-static component fixes the outer function: individual power is `λ ld ∑_g φ(C^g)` on the first
+static component fixes the outer function: individual power is `λ ld ∑_g φ(C^g)` on the Round
 domain over the real numbers, for some `φ` with `φ 0 = 0` and `φ 1 = 1`; with (I5a), `φ` is
 strictly convex.  The inner function is left free; the EMPO paper's is `φ x = x^ζ`.
 
@@ -253,14 +253,14 @@ the static components close under multiplication by `k`; the logarithmic equatio
 multipliers (named hypothesis Q3) gives `F = λ ld (· / f(1))`. -/
 def FirstTheoremIP4S : Prop :=
   AdditiveOuter →
-  ∀ (C : SyncGACObject ℝ) (I : SyncIPObject ℝ),
-    AxiomC1a C (firstDomain ℝ) → AxiomC2a C (firstDomain ℝ) → AxiomC3 C (firstDomain ℝ) →
-    AxiomC4a C (firstDomain ℝ) → AxiomC5a C (firstDomain ℝ) → AxiomC6a C (firstDomain ℝ) →
-    AxiomI1a C I (firstDomain ℝ) → AxiomI2a C I (firstDomain ℝ) →
-    AxiomI3a C I (firstDomain ℝ) → AxiomI4a C I (firstDomain ℝ) →
-    IPSeparable C I (firstDomain ℝ) → AxiomI7S I (firstDomain ℝ) →
-    IPLogForm C I (firstDomain ℝ) ∧
-      (AxiomI5a C I (firstDomain ℝ) → IPLogFormConvex C I (firstDomain ℝ))
+  ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ),
+    AxiomC1a C (roundDomain ℝ) → AxiomC2a C (roundDomain ℝ) → AxiomC3 C (roundDomain ℝ) →
+    AxiomC4a C (roundDomain ℝ) → AxiomC5a C (roundDomain ℝ) → AxiomC6a C (roundDomain ℝ) →
+    AxiomI1a C I (roundDomain ℝ) → AxiomI2a C I (roundDomain ℝ) →
+    AxiomI3a C I (roundDomain ℝ) → AxiomI4a C I (roundDomain ℝ) →
+    IPSeparable C I (roundDomain ℝ) → AxiomI7S I (roundDomain ℝ) →
+    IPLogForm C I (roundDomain ℝ) ∧
+      (AxiomI5a C I (roundDomain ℝ) → IPLogFormConvex C I (roundDomain ℝ))
 
 /-- **Parts 3 and 4 of Proposition 2, corrected with (I7-S) and a delay gadget**: for the EMPO
 paper's capability with `γ_h ∈ (0, 1)`, the separable form, (I5a), (I7-S), and the random
@@ -274,10 +274,10 @@ only, a log-periodic family of inner functions remains, so the statement with `A
 place of the disjunction is not expected to hold. -/
 def FirstTheoremIP34E : Prop :=
   InvariantGeneratorScale → AdditiveOuter →
-  ∀ (γh : ℝ) (I : SyncIPObject ℝ), 0 < γh → γh < 1 →
-    IPSeparable (paperC γh) I (firstDomain ℝ) → AxiomI5a (paperC γh) I (firstDomain ℝ) →
-    AxiomI7S I (firstDomain ℝ) →
-    (AxiomI6ERandom I (firstDomain ℝ) ∨ AxiomIRK I (firstDomain ℝ)) →
-    IPPaperForm (paperC γh) I (firstDomain ℝ)
+  ∀ (γh : ℝ) (I : RoundIPObject ℝ), 0 < γh → γh < 1 →
+    IPSeparable (paperC γh) I (roundDomain ℝ) → AxiomI5a (paperC γh) I (roundDomain ℝ) →
+    AxiomI7S I (roundDomain ℝ) →
+    (AxiomI6ERandom I (roundDomain ℝ) ∨ AxiomIRK I (roundDomain ℝ)) →
+    IPPaperForm (paperC γh) I (roundDomain ℝ)
 
 end SafeAgents

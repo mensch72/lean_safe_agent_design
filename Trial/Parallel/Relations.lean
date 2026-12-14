@@ -2,22 +2,22 @@ import Trial.Parallel.Clocks
 import Trial.Models.Discount
 
 /-!
-# The parallel product: the first domain, sampling, and (I7) on `parA` (task 2.19 (c), (d))
+# The parallel product: the Round domain, sampling, and (I7) on `parA` (task 2.19 (c), (d))
 
 Specification: `notes/parallel-evolution.md`, Sections 1.3, 4 and 5, with ties by ruling 55: the
-events of two members of the first domain with equal horizons tie at every round, so every event
+events of two members of the Round domain with equal horizons tie at every round, so every event
 of the product is one joint event of a round of each component, and only its end is a waypoint.
 
 ## Definitions
 
 * `EventGameForm.lastWaypointBy`, `stateAt`, `statesAt`: the state at a time, and the joint law of
   the states at finitely many times (events at the time are read).
-* `syncTime`, `syncEventTime`: the time and the event time of a member of the first domain with a
+* `roundTime`, `roundEventTime`: the time and the event time of a member of the Round domain with a
   horizon.
 
 ## Statements
 
-* Proved: `IsSync.timeInState`, `IsSync.eventTimes` (a member of the first domain with a horizon
+* Proved: `IsRound.timeInState`, `IsRound.eventTimes` (a member of the Round domain with a horizon
   has the time in the state and event times).
 * Stated, without proof: `parA_sync_round` ((c1): one event of the product is one round of the
   synchronous product), `parA_sync_gac` ((c1′): the capabilities of pairs of reach goals agree),
@@ -51,24 +51,24 @@ def statesAt [Semiring K] [LinearOrder K] (G : EventGameForm S X K D) (t : X →
 
 end EventGameForm
 
-/-! ### The first domain with a horizon -/
+/-! ### The Round domain with a horizon -/
 
-/-- the time of a member of the first domain with the horizon `T`: minus the rounds that remain -/
-def syncTime {X K : Type} [Ring K] (T : X → ℕ) (x : X) : K := -(T x : K)
+/-- the time of a member of the Round domain with the horizon `T`: minus the rounds that remain -/
+def roundTime {X K : Type} [Ring K] (T : X → ℕ) (x : X) : K := -(T x : K)
 
-/-- the event time of a member of the first domain: the end of the round -/
-def syncEventTime {X K : Type} [Ring K] (T : X → ℕ) (y : X) : K := 1 - (T y : K)
+/-- the event time of a member of the Round domain: the end of the round -/
+def roundEventTime {X K : Type} [Ring K] (T : X → ℕ) (y : X) : K := 1 - (T y : K)
 
-section Sync
+section Round
 
 variable {S : GameSig} {Γ X K : Type} [Ring K] [PartialOrder K] {W : WorldModel S X K}
   {H : HumanModel S (GoalSet Γ Γ X K) Γ X K} {r : S.M} {humans : List S.M} {stage : X → ℕ}
   {T : X → ℕ}
 
-/-- **a member of the first domain with a horizon has the time in the state** -/
-theorem IsSync.timeInState (h : IsSync W H r humans stage)
+/-- **a member of the Round domain with a horizon has the time in the state** -/
+theorem IsRound.timeInState (h : IsRound W H r humans stage)
     (hT : W.toEventGameForm.HasHorizon stage T) :
-    W.toEventGameForm.TimeInState WaitLaw.fixed (syncTime T) := by
+    W.toEventGameForm.TimeInState WaitLaw.fixed (roundTime T) := by
   intro m hm
   refine ⟨fun hw => ?_, fun hw => ?_⟩
   · rw [h.time m hm]
@@ -79,13 +79,13 @@ theorem IsSync.timeInState (h : IsSync W H r humans stage)
     rw [hs]
     congr 1
     abel
-  · simp only [syncTime, hT.inside m hm hw]
+  · simp only [roundTime, hT.inside m hm hw]
 
-/-- **a member of the first domain with a horizon has event times**: a round ends one step after
+/-- **a member of the Round domain with a horizon has event times**: a round ends one step after
 it starts, and its draws do not change the state -/
-theorem IsSync.eventTimes [IsOrderedRing K] (h : IsSync W H r humans stage)
+theorem IsRound.eventTimes [IsOrderedRing K] (h : IsRound W H r humans stage)
     (hT : W.toEventGameForm.HasHorizon stage T) :
-    W.toEventGameForm.EventTimes (syncTime T) (syncEventTime T) := by
+    W.toEventGameForm.EventTimes (roundTime T) (roundEventTime T) := by
   refine ⟨fun m hm hw => ?_, fun m hm hw p hp => ?_, fun x p hp => ?_⟩
   · have hy : m.y = m.src := h.draw_same m.src (m.e, m.y) hm.1
     have hs : (T m.src : K) = (T m.dst : K) + 1 := by
@@ -95,15 +95,15 @@ theorem IsSync.eventTimes [IsOrderedRing K] (h : IsSync W H r humans stage)
     abel
   · have hy : m.y = m.src := h.draw_same m.src (m.e, m.y) hm.1
     have hp' : p.2 = m.dst := h.draw_same m.dst p hp
-    simp only [syncEventTime, hp', hy, hT.inside m hm hw]
+    simp only [roundEventTime, hp', hy, hT.inside m hm hw]
   · have hp' : p.2 = x := h.draw_same x p hp
     show -(T x : K) ≤ 1 - (T p.2 : K)
     rw [hp', sub_eq_neg_add]
     exact le_add_of_nonneg_right zero_le_one
 
-end Sync
+end Round
 
-/-! ### (c1): the first domain and the synchronous product -/
+/-! ### (c1): the Round domain and the synchronous product -/
 
 section Round
 
@@ -115,11 +115,11 @@ variable {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K] [Linea
   {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M} {T₁ : X₁ → ℕ} {T₂ : X₂ → ℕ}
 
 /-- **(c1) one event of the product is one round of the synchronous product**: on two members of
-the first domain with equal horizons, under product policies and a weight under which no wait
+the Round domain with equal horizons, under product policies and a weight under which no wait
 weighs 1, the law of the next waypoint of the product from a pair of round states is that of the
 synchronous product (ruling 55: the two rounds form one joint event) -/
-theorem parA_sync_round (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
-    (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂) (hn : humans₁.length = humans₂.length)
+theorem parA_sync_round (h₁ : IsRound W₁ H₁ r₁ humans₁ stage₁)
+    (h₂ : IsRound W₂ H₂ r₂ humans₂ stage₂) (hn : humans₁.length = humans₂.length)
     (hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (ho : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂)
     (hm : EventGameForm.ParMatched W₂.toEventGameForm μ κ)
@@ -127,12 +127,12 @@ theorem parA_sync_round (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
     (hT₂ : W₂.toEventGameForm.HasHorizon stage₂ T₂) {π₁ : Profile S₁ K} {π₂ : Profile S₂ K}
     (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy) {x₁ : X₁} {x₂ : X₂} (hx₁ : stage₁ x₁ = 0)
     (hx₂ : stage₂ x₂ = 0) (hT : T₁ x₁ = T₂ x₂) (δ : WaitLaw K → K) (hδ : δ WaitLaw.none = 1) :
-    (W₁.toEventGameForm.parA W₂.toEventGameForm μ κ WaitLaw.fixed (syncTime T₁)
-        (syncEventTime T₁) (syncTime T₂) (syncEventTime T₂)).nextWaypointAt
-        ((W₁.toEventGameForm.parA W₂.toEventGameForm μ κ WaitLaw.fixed (syncTime T₁)
-          (syncEventTime T₁) (syncTime T₂) (syncEventTime T₂)).weight δ)
-        ((W₁.toEventGameForm.parA W₂.toEventGameForm μ κ WaitLaw.fixed (syncTime T₁)
-          (syncEventTime T₁) (syncTime T₂) (syncEventTime T₂)).lift
+    (W₁.toEventGameForm.parA W₂.toEventGameForm μ κ WaitLaw.fixed (roundTime T₁)
+        (roundEventTime T₁) (roundTime T₂) (roundEventTime T₂)).nextWaypointAt
+        ((W₁.toEventGameForm.parA W₂.toEventGameForm μ κ WaitLaw.fixed (roundTime T₁)
+          (roundEventTime T₁) (roundTime T₂) (roundEventTime T₂)).weight δ)
+        ((W₁.toEventGameForm.parA W₂.toEventGameForm μ κ WaitLaw.fixed (roundTime T₁)
+          (roundEventTime T₁) (roundTime T₂) (roundEventTime T₂)).lift
           (Profile.par S₁ S₂ κ π₁ π₂))
         (x₁, x₂, .fresh)
       = Meas.map (fun z => (z.1, z.2, .fresh))
@@ -146,8 +146,8 @@ theorem parA_sync_round (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
 /-- **(c1′) the capabilities of pairs of reach goals agree** with those of the synchronous
 product at pairs of round states, under the hypotheses of (c1) (no persistence is needed: inside
 a joint event nothing is a waypoint) -/
-theorem parA_sync_gac (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
-    (h₂ : IsSync W₂ H₂ r₂ humans₂ stage₂) (hn : humans₁.length = humans₂.length)
+theorem parA_sync_gac (h₁ : IsRound W₁ H₁ r₁ humans₁ stage₁)
+    (h₂ : IsRound W₂ H₂ r₂ humans₂ stage₂) (hn : humans₁.length = humans₂.length)
     (hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (ho : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂)
     (hm : EventGameForm.ParMatched W₂.toEventGameForm μ κ)
@@ -156,12 +156,12 @@ theorem parA_sync_gac (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁)
     (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy) {x₁ : X₁} {x₂ : X₂} (hx₁ : stage₁ x₁ = 0)
     (hx₂ : stage₂ x₂ = 0) (hT : T₁ x₁ = T₂ x₂) (δ : WaitLaw K → K) (hδ : δ WaitLaw.none = 1)
     (g₁ : X₁ → Bool) (g₂ : X₂ → Bool) :
-    (W₁.toEventGameForm.parA W₂.toEventGameForm μ κ WaitLaw.fixed (syncTime T₁)
-        (syncEventTime T₁) (syncTime T₂) (syncEventTime T₂)).gac
-        ((W₁.toEventGameForm.parA W₂.toEventGameForm μ κ WaitLaw.fixed (syncTime T₁)
-          (syncEventTime T₁) (syncTime T₂) (syncEventTime T₂)).weight δ)
-        ((W₁.toEventGameForm.parA W₂.toEventGameForm μ κ WaitLaw.fixed (syncTime T₁)
-          (syncEventTime T₁) (syncTime T₂) (syncEventTime T₂)).lift
+    (W₁.toEventGameForm.parA W₂.toEventGameForm μ κ WaitLaw.fixed (roundTime T₁)
+        (roundEventTime T₁) (roundTime T₂) (roundEventTime T₂)).gac
+        ((W₁.toEventGameForm.parA W₂.toEventGameForm μ κ WaitLaw.fixed (roundTime T₁)
+          (roundEventTime T₁) (roundTime T₂) (roundEventTime T₂)).weight δ)
+        ((W₁.toEventGameForm.parA W₂.toEventGameForm μ κ WaitLaw.fixed (roundTime T₁)
+          (roundEventTime T₁) (roundTime T₂) (roundEventTime T₂)).lift
           (Profile.par S₁ S₂ κ π₁ π₂))
         (fun x => g₁ x.1 && g₂ x.2.1) (fun _ => 0) (x₁, x₂, .fresh)
       = (W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂).gac

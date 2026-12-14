@@ -21,6 +21,9 @@ and no name changed.*
 `NAMES.md`); no statement changed beyond the names. Where the prose says "legal", it means "a
 policy": on the menu, and a probability where the menu is not empty.*
 
+*14 December 2026: renamed by ruling 83: "first domain" is now the Round domain, "main domain" the
+Tick domain; `IsSync`, `IsMain` are now `IsRound`, `IsTick`.*
+
 **Method (ruling 46; plan rule 41).** No axiom is required, kept, dropped, wanted or chosen. The
 note's quantities S_r⁺, S_r, F, F⁰, the greedy variants, R_e and M(s) are candidates (decision 16)
 or derived objects, and their doc comments say which. The note's characterisation of F is a
@@ -270,7 +273,7 @@ these parts:
 - information: both movers see the round state, and the robot does not see a_h. The robot's
   policy reads its information (π_r(s)). The weight of a move is not read (no discounting in the
   note). The law of the waiting time is the fixed duration 1 on waypoint moves and no wait on the
-  overseer's sub-move, as in `Trial/Power/Sync.lean`.
+  overseer's sub-move, as in `Trial/Power/Round.lean`.
 
 **The order of the sub-moves matters for the optimum.** For linear values under policies that read
 information states, the order of hidden sub-moves has no meaning (`notes/model-design.md`,

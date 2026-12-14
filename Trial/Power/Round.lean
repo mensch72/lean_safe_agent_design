@@ -2,65 +2,65 @@ import Trial.Models.Humans
 import Trial.Power.Waypoints
 
 /-!
-# Trial: the first domain (step 7 of the batch)
+# Trial: the Round domain (step 7 of the batch)
 
 The specification is `notes/model-design.md`, Sections 8.2 and 8.3, with Section 3.3 (a
 simultaneous selection written move by move) and Section 2.11 (the durations of the image).  The
-first domain of the power strand is the EMPO paper's setting under its coverage condition (G1):
+Round domain of the power strand is the EMPO paper's setting under its coverage condition (G1):
 discrete time with rounds of equal length, a state that everyone observes at each round, many
 humans and one robot, finite and acyclic, goal sets that cover the states (plan decision 16).  It
-is written twice: as a type (`SyncModel`) and as a predicate on the general layer (`IsSync`).  No
+is written twice: as a type (`RoundModel`) and as a predicate on the general layer (`IsRound`).  No
 metric is defined.
 
 ## What is here
 
-* **As a type.**  `SyncForm`, the paper's stochastic game form on the core's weighted lists, with
-  its laws `SyncForm.WF`.  `SyncModel`, the form with the goal sets, the two kinds of believed
+* **As a type.**  `RoundForm`, the paper's stochastic game form on the core's weighted lists, with
+  its laws `RoundForm.WF`.  `RoundModel`, the form with the goal sets, the two kinds of believed
   behaviour of the humans (rulings 4 and 22) and the weight on the states (ruling 25): `cond h g`
   is the joint law of the humans' joint action while `h` has the goal `g`, and `joint` is the
   joint law when no goal is conditioned on, each one law per state.  Its laws are
-  `SyncModel.WF`, among them coverage (G1).
-* **Joint laws.**  `SyncForm.IsJoint`, `SyncForm.stepLaw` (the paper's law of the next state under
+  `RoundModel.WF`, among them coverage (G1).
+* **Joint laws.**  `RoundForm.IsJoint`, `RoundForm.stepLaw` (the paper's law of the next state under
   a robot policy and a joint law of the humans), `prodJoint` (the product of individual
-  policies), `SyncForm.prodJoint_isJoint`.
+  policies), `RoundForm.prodJoint_isJoint`.
 * **The conditional laws of the sub-moves** (Section 3.3): `FinDist.prefixMass`,
   `FinDist.coordMass`, `FinDist.condNext`.
-* **The interpretation.**  `SyncForm.sig`, `SyncForm.toGame`, `SyncForm.toProfile`,
-  `SyncForm.toInfoPolicy`; `SyncModel.toWorld` and `SyncModel.toHumanModel`, whose pair is the
+* **The interpretation.**  `RoundForm.sig`, `RoundForm.toGame`, `RoundForm.toProfile`,
+  `RoundForm.toInfoPolicy`; `RoundModel.toWorld` and `RoundModel.toHumanModel`, whose pair is the
   image of a model in the general layer.  A round is the robot's move, each human's move in turn
   and the landing of chance; only the landing is a waypoint.  Within a round a human's
-  information state records that human's own sub-move and nobody else's (`SyncState.info`), so
+  information state records that human's own sub-move and nobody else's (`RoundState.info`), so
   that a joint law, which reads the tuple of the humans' information states, can be written move
   by move.
 * **Time** (ruling 38: no model has a time unit).  The landing, which ends a round, has the fixed
   duration 1 (`WaitLaw.fixed 1`) and every sub-move before it takes no time (`WaitLaw.none`):
   the paper counts time in rounds, so every round has the duration 1.  A discount factor is a
   parameter of a metric, not of a model and not of the domain (ruling of 3 December 2026).
-* **As a predicate.**  `IsSync W H r humans stage` on a world model and a record of listed
+* **As a predicate.**  `IsRound W H r humans stage` on a world model and a record of listed
   state-set goals, for a robot `r`, the list `humans` of the players of a round and a stage map;
-  `InSyncDomain W H`.
-* **The two "others" properties of the first domain**: `SyncModel.OthersIgnoreGoal`,
-  `SyncModel.OthersAsJoint`, stated on the joint laws through `dropHuman`.
+  `InRoundDomain W H`.
+* **The two "others" properties of the Round domain**: `RoundModel.OthersIgnoreGoal`,
+  `RoundModel.OthersAsJoint`, stated on the joint laws through `dropHuman`.
 
 ## Statements
 
-* Proved: `SyncForm.okPrefix_iff`; `SyncForm.prodJoint_isJoint`; `SyncState.info_hidden`,
-  `info_no_robot_action`, `info_tuple_determines`; `SyncForm.toGame_hold_waypoint`,
+* Proved: `RoundForm.okPrefix_iff`; `RoundForm.prodJoint_isJoint`; `RoundState.info_hidden`,
+  `info_no_robot_action`, `info_tuple_determines`; `RoundForm.toGame_hold_waypoint`,
   `toGame_hold_sub`, `toGame_hold_wf`, `toGame_instantSubmoves` (the sub-moves of the image take
-  no time, with no hypothesis); `SyncForm.toProfile_isPolicy`; `SyncForm.recorded_infoTuple`;
-  `SyncForm.toInfoPolicy_onMenu`, `toInfoPolicy_isPolicyOn`; `SyncModel.toHumanModel_unweighted`;
-  `SyncModel.toHumanModel_unitWeights`; `SyncModel.toHumanModel_wf` (the laws of the record, given
-  `SyncForm.ProbAtDraws` for the joint laws); `SyncModel.OthersAsJoint.ignoreGoal`.
-* *14 December 2026, ruling 58* (`notes/model-design.md`, Section 6.8): the first domain stays
-  unweighted.  The record `toHumanModel` gives every mover the weight 1, and `IsSync` has the new
+  no time, with no hypothesis); `RoundForm.toProfile_isPolicy`; `RoundForm.recorded_infoTuple`;
+  `RoundForm.toInfoPolicy_onMenu`, `toInfoPolicy_isPolicyOn`; `RoundModel.toHumanModel_unweighted`;
+  `RoundModel.toHumanModel_unitWeights`; `RoundModel.toHumanModel_wf` (the laws of the record, given
+  `RoundForm.ProbAtDraws` for the joint laws); `RoundModel.OthersAsJoint.ignoreGoal`.
+* *14 December 2026, ruling 58* (`notes/model-design.md`, Section 6.8): the Round domain stays
+  unweighted.  The record `toHumanModel` gives every mover the weight 1, and `IsRound` has the new
   clause `unitWeights` (the counted players have the weight 1), a change of its scope: a record
-  with other weights is not a member.  `SyncModel.toGame_isSync` keeps its form.
-* Without proof (`sorry`; Stage 3, plan task 3.1): `SyncForm.toGame_wf`,
-  `SyncForm.toGame_waypointBeforeEnd`, `SyncForm.probAtDraws_of_isJoint` (the one open
-  obligation between `IsJoint` and the laws of the record), `SyncForm.toGame_nextWaypointAt` (the
-  correspondence at the level of the waypoint chain), `SyncModel.toGame_isSync`.
-  `SyncModel.toGame_inSyncDomain` follows from the last.
-* Tests by evaluation (`SyncExample`): with one human and with two humans whose actions the
+  with other weights is not a member.  `RoundModel.toGame_isRound` keeps its form.
+* Without proof (`sorry`; Stage 3, plan task 3.1): `RoundForm.toGame_wf`,
+  `RoundForm.toGame_waypointBeforeEnd`, `RoundForm.probAtDraws_of_isJoint` (the one open
+  obligation between `IsJoint` and the laws of the record), `RoundForm.toGame_nextWaypointAt` (the
+  correspondence at the level of the waypoint chain), `RoundModel.toGame_isRound`.
+  `RoundModel.toGame_inRoundDomain` follows from the last.
+* Tests by evaluation (`RoundExample`): with one human and with two humans whose actions the
   transition kernel treats differently, the path law of the image under the interpreted joint
   law, read at the state in which play ends, is the image of the step law; so it is for the
   correlated law of Section 3.1 ("both choose alike"), which no product gives; and the rank of
@@ -70,30 +70,30 @@ metric is defined.
 
 * *Reading* (Section 11.3, question 3, not answered; Section 11.1, item 16, recommended there):
   within a round a human's information state records its own sub-move.  Only the interpretation
-  reads it.  `IsSync` asks `hidden` of the movers other than the owner of the sub-move, which
-  forms without the record satisfy too.  `SyncModel`, its laws, `IsJoint`, `stepLaw`,
+  reads it.  `IsRound` asks `hidden` of the movers other than the owner of the sub-move, which
+  forms without the record satisfy too.  `RoundModel`, its laws, `IsJoint`, `stepLaw`,
   `prodJoint`, `dropHuman` and the "others" properties do not read it.
 * *Choices of Section 11.1 followed as recommended there*: the conditional law at a prefix of mass 0
   is the law of that entry alone (item 4); being a policy at the draws (item 3); equality of laws is
-  literal in `IsSync` (item 11); the "others" properties are stated on the joint laws (item 20).
+  literal in `IsRound` (item 11); the "others" properties are stated on the joint laws (item 20).
 * *Names.*  The specification prints `sig2 F`, `info'` and `subs`; here they are `F.sig`,
-  `SyncState.info` and `SyncState.subs`.  The functions of a form that the specification prints
+  `RoundState.info` and `RoundState.subs`.  The functions of a form that the specification prints
   with the form as first argument (`toGame F`, `IsJoint F ν`, `stepLaw F πr ν`,
-  `toInfoPolicy F ν`, `recorded F t`, `ProbAtDraws F ν`) stand in the namespace `SyncForm`.
+  `toInfoPolicy F ν`, `recorded F t`, `ProbAtDraws F ν`) stand in the namespace `RoundForm`.
   `prefixMass`, `coordMass` and `condNext` stand in the namespace `FinDist`.
 
 ## Awkward spots
 
 * **States inside a round that no play reaches.**  `EventGameForm.WF` speaks of every state that
   has a charged draw, and the paper's laws speak of the actions of the menus only.  A state
-  inside a round therefore has a draw only if it is valid (`SyncForm.validMid`): the recorded
+  inside a round therefore has a draw only if it is valid (`RoundForm.validMid`): the recorded
   actions are actions of the menus.  The check costs decidable equality on states and actions.
 * **The states of the image cannot be enumerated**, because a state inside a round holds a list
   of actions.  The Boolean checker of well-formedness (`EventGameForm.wfB`) needs an enumeration,
   so the well-formedness of an image comes from `toGame_wf` and not from evaluation.
 * **The signature depends on the model**, since the menus are part of the signature.
 * **The predicate needs witnesses.**  The start of a round, the robot and the order of the
-  sub-moves are not determined by a world model in a way a statement can name, so `IsSync` takes
+  sub-moves are not determined by a world model in a way a statement can name, so `IsRound` takes
   the robot, the list of the players of a round and the stage map as arguments.
 * **One action type** (plan L3): the actions of the image are a sum type, and the landing kernel
   is zero at the combinations that mix the summands.
@@ -179,10 +179,10 @@ end FinDist
 /-! ### The representation as a type: the paper's stochastic game form -/
 
 /-- **The EMPO paper's stochastic game form**, with one robot and `n` humans, on the core's
-weighted lists.  All fields are data; the laws are `SyncForm.WF`.  As in the paper, the form has
+weighted lists.  All fields are data; the laws are `RoundForm.WF`.  As in the paper, the form has
 no time and no discount factor: a discount factor is a parameter that may occur in a metric,
 not a part of a model and not a parameter of the domain (the user's ruling, 3 December 2026). -/
-structure SyncForm (n : ℕ) (St Ar Ah K : Type) where
+structure RoundForm (n : ℕ) (St Ar Ah K : Type) where
   /-- the terminal states `𝒮^⊤` -/
   terminal : St → Bool
   /-- the robot's actions `𝒜_r(s)` -/
@@ -206,13 +206,13 @@ def prodJoint {n : ℕ} {St Ah K : Type} [One K] [Mul K] (πh : Fin n → St →
     St → FinDist K (List Ah) :=
   fun s => FinDist.sequence ((List.finRange n).map fun h => πh h s)
 
-namespace SyncForm
+namespace RoundForm
 
 variable {n : ℕ} {St Ar Ah K : Type}
 
 section Laws
 
-variable (F : SyncForm n St Ar Ah K)
+variable (F : RoundForm n St Ar Ah K)
 
 /-- the listed actions are actions of the first humans, in their order, each from its menu -/
 def OkPrefix (s : St) (as : List Ah) : Prop :=
@@ -261,12 +261,12 @@ end Laws
 
 /-- **The law of the next state** under a robot policy and a joint law of the humans: the paper's
 `s′ ∼ T(s, π)`. -/
-def stepLaw [Mul K] (F : SyncForm n St Ar Ah K) (πr : St → FinDist K Ar)
+def stepLaw [Mul K] (F : RoundForm n St Ar Ah K) (πr : St → FinDist K Ar)
     (ν : St → FinDist K (List Ah)) (s : St) : FinDist K St :=
   (πr s).bind fun ar => (ν s).bind fun as => F.trans s ar as
 
 /-- the step law of a product of individual policies, written out (question C1) -/
-theorem stepLaw_prodJoint [Semiring K] (F : SyncForm n St Ar Ah K) (πr : St → FinDist K Ar)
+theorem stepLaw_prodJoint [Semiring K] (F : RoundForm n St Ar Ah K) (πr : St → FinDist K Ar)
     (πh : Fin n → St → FinDist K Ah) (s : St) :
     F.stepLaw πr (prodJoint πh) s = (πr s).bind fun ar =>
       (FinDist.sequence ((List.finRange n).map fun h => πh h s)).bind fun as => F.trans s ar as :=
@@ -274,7 +274,7 @@ theorem stepLaw_prodJoint [Semiring K] (F : SyncForm n St Ar Ah K) (πr : St →
 
 /-- the product of policies on the menus is a joint law -/
 theorem prodJoint_isJoint [Semiring K] [PartialOrder K] [IsOrderedRing K]
-    (F : SyncForm n St Ar Ah K) (hF : F.WF) {πh : Fin n → St → FinDist K Ah}
+    (F : RoundForm n St Ar Ah K) (hF : F.WF) {πh : Fin n → St → FinDist K Ah}
     (hh : ∀ h, IsPolicy (F.humanMenu h) (πh h)) : F.IsJoint (prodJoint πh) := by
   intro s hs
   refine ⟨FinDist.sequence_isProb _ fun d hd => ?_, fun as has => ?_⟩
@@ -288,20 +288,20 @@ theorem prodJoint_isJoint [Semiring K] [PartialOrder K] [IsOrderedRing K]
     rw [List.getElem?_map, List.getElem?_eq_getElem hlt, List.getElem_finRange]
     simp
 
-end SyncForm
+end RoundForm
 
 /-! ### The interpretation: movers, actions, states, information -/
 
 /-- the movers of the interpreted game form: the robot, the humans, chance.  There is one event
 type per mover, so this is also the type of event types. -/
-inductive SyncMover (n : ℕ) : Type
+inductive RoundMover (n : ℕ) : Type
   | robot
   | human (h : Fin n)
   | chance
   deriving DecidableEq
 
 /-- the actions of the interpreted game form (the core has one action type for all movers, L3) -/
-inductive SyncAct (Ar Ah : Type) : Type
+inductive RoundAct (Ar Ah : Type) : Type
   | r (a : Ar)
   | h (a : Ah)
   | go
@@ -309,34 +309,34 @@ inductive SyncAct (Ar Ah : Type) : Type
 
 /-- the states of the interpreted game form: a state of the paper at the start of a round, or
 inside a round, with the robot's action and the actions of the humans who have moved -/
-inductive SyncState (St Ar Ah : Type) : Type
+inductive RoundState (St Ar Ah : Type) : Type
   | round (s : St)
   | mid (s : St) (ar : Ar) (as : List Ah)
   deriving DecidableEq
 
-namespace SyncState
+namespace RoundState
 
 variable {n : ℕ} {St Ar Ah : Type}
 
 /-- the state of the paper in which the round began -/
-def base : SyncState St Ar Ah → St
+def base : RoundState St Ar Ah → St
   | round s => s
   | mid s _ _ => s
 
 /-- the number of sub-moves made in the round -/
-def stage : SyncState St Ar Ah → ℕ
+def stage : RoundState St Ar Ah → ℕ
   | round _ => 0
   | mid _ _ as => as.length + 1
 
 /-- the humans' sub-moves recorded in a state -/
-def subs : SyncState St Ar Ah → List Ah
+def subs : RoundState St Ar Ah → List Ah
   | round _ => []
   | mid _ _ as => as
 
 /-- **the information map with the own sub-move** (`info'` in the specification): human `k` sees
 the state in which the round began and, once it has moved, its own action; the robot and chance
 see the state in which the round began -/
-def info : SyncMover n → SyncState St Ar Ah → St × Option Ah
+def info : RoundMover n → RoundState St Ar Ah → St × Option Ah
   | .human k, y => (y.base, y.subs[k.val]?)
   | _, y => (y.base, none)
 
@@ -350,13 +350,13 @@ theorem info_hidden (k : Fin n) (s : St) (ar : Ar) (as : List Ah) (ah : Ah)
   · rw [List.getElem?_eq_none (by simp; omega), List.getElem?_eq_none (by omega)]
 
 /-- the robot and chance learn nothing inside a round, and nobody learns the robot's action -/
-theorem info_no_robot_action (i : SyncMover n) (s : St) (ar ar' : Ar) (as : List Ah) :
+theorem info_no_robot_action (i : RoundMover n) (s : St) (ar ar' : Ar) (as : List Ah) :
     info i (mid s ar as) = info i (mid s ar' as) := by
   cases i <;> rfl
 
 /-- the tuple of the humans' information states determines the state in which the round began and
 the recorded sub-moves -/
-theorem info_tuple_determines (k₀ : Fin n) (y y' : SyncState St Ar Ah)
+theorem info_tuple_determines (k₀ : Fin n) (y y' : RoundState St Ar Ah)
     (hy : y.subs.length ≤ n) (hy' : y'.subs.length ≤ n)
     (h : ∀ k : Fin n, info (.human k) y = info (.human k) y') :
     y.base = y'.base ∧ y.subs = y'.subs := by
@@ -365,7 +365,7 @@ theorem info_tuple_determines (k₀ : Fin n) (y y' : SyncState St Ar Ah)
   · exact (Prod.mk.inj (h ⟨i, hi⟩)).2
   · rw [List.getElem?_eq_none (by omega), List.getElem?_eq_none (by omega)]
 
-end SyncState
+end RoundState
 
 /-! ### The interpretation: the game form, profiles and joint laws -/
 
@@ -403,87 +403,87 @@ theorem filterMap_finRange_getElem? {α : Type} (n : ℕ) (as : List α) (h : as
   rw [e, r]
   exact filterMap_range_getElem? n as h
 
-namespace SyncForm
+namespace RoundForm
 
 variable {n : ℕ} {St Ar Ah K : Type} [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
 
 /-- **the signature of the interpreted game form** (`sig2` in the specification): an information
 state is the state of the paper in which the round began and the mover's own sub-move of the
 round, if it has made one; a menu reads the first component -/
-@[reducible] def sig (F : SyncForm n St Ar Ah K) : GameSig where
-  M := SyncMover n
-  E := SyncMover n
+@[reducible] def sig (F : RoundForm n St Ar Ah K) : GameSig where
+  M := RoundMover n
+  E := RoundMover n
   B := St × Option Ah
-  A := SyncAct Ar Ah
+  A := RoundAct Ar Ah
   kind := fun
     | .chance => Kind.chance
     | _ => Kind.player
   owner := id
   menu := fun
-    | .robot, b => (F.robotMenu b.1).map SyncAct.r
-    | .human h, b => (F.humanMenu h b.1).map SyncAct.h
-    | .chance, _ => [SyncAct.go]
+    | .robot, b => (F.robotMenu b.1).map RoundAct.r
+    | .human h, b => (F.humanMenu h b.1).map RoundAct.h
+    | .chance, _ => [RoundAct.go]
 
 /-- a state inside a round is *valid* if its round began in a state that is not terminal and the
 recorded actions are actions of the menus.  Only valid states have a draw, so the laws of the
 paper's form, which speak of the actions of the menus only, give the laws of the game form. -/
-def validMid (F : SyncForm n St Ar Ah K) (s : St) (ar : Ar) (as : List Ah) : Bool :=
+def validMid (F : RoundForm n St Ar Ah K) (s : St) (ar : Ar) (as : List Ah) : Bool :=
   !F.terminal s && decide (ar ∈ F.robotMenu s) && F.okPrefix s as
 
 /-- **The paper's stochastic game form as an event game form** (plan Section 5.6): from the start
 of a round the robot moves, then each human in turn, then chance lands by the transition kernel.
 Every sub-move records its action; a human's information state records its own sub-move
-(`SyncState.info`); only the landing is a waypoint.  The landing, which ends the round, has the
+(`RoundState.info`); only the landing is a waypoint.  The landing, which ends the round, has the
 duration 1 and the sub-moves before it take no time (`notes/model-design.md`, Section 2.11): the
 paper counts time in rounds, so every round has the duration 1. -/
-def toGame [Semiring K] (F : SyncForm n St Ar Ah K) :
-    EventGameForm F.sig (SyncState St Ar Ah) K where
-  info := SyncState.info
+def toGame [Semiring K] (F : RoundForm n St Ar Ah K) :
+    EventGameForm F.sig (RoundState St Ar Ah) K where
+  info := RoundState.info
   pre := fun
     | .round s =>
-        if F.terminal s then FinDist.zero else FinDist.pure (SyncMover.robot, .round s)
+        if F.terminal s then FinDist.zero else FinDist.pure (RoundMover.robot, .round s)
     | .mid s ar as =>
         if F.validMid s ar as then
-          if h : as.length < n then FinDist.pure (SyncMover.human ⟨as.length, h⟩, .mid s ar as)
-          else FinDist.pure (SyncMover.chance, .mid s ar as)
+          if h : as.length < n then FinDist.pure (RoundMover.human ⟨as.length, h⟩, .mid s ar as)
+          else FinDist.pure (RoundMover.chance, .mid s ar as)
         else FinDist.zero
   land := fun e y a =>
     match e, y, a with
     | .robot, .round s, .r ar => FinDist.pure (.mid s ar [])
     | .human _, .mid s ar as, .h ah => FinDist.pure (.mid s ar (as ++ [ah]))
-    | .chance, .mid s ar as, .go => (F.trans s ar as).map SyncState.round
+    | .chance, .mid s ar as, .go => (F.trans s ar as).map RoundState.round
     | _, _, _ => FinDist.zero
-  hold := fun m => if m.e = SyncMover.chance then WaitLaw.fixed 1 else WaitLaw.none
-  wp := fun e _ => decide (e = SyncMover.chance)
+  hold := fun m => if m.e = RoundMover.chance then WaitLaw.fixed 1 else WaitLaw.none
+  wp := fun e _ => decide (e = RoundMover.chance)
   rank := fun
     | .round s => (n + 2) * F.rank s + (n + 1)
     | .mid s _ as => (n + 2) * F.rank s + (n - as.length)
 
 /-- the move that ends a round has the duration 1 -/
-theorem toGame_hold_waypoint [Semiring K] (F : SyncForm n St Ar Ah K)
-    (m : Move F.sig (SyncState St Ar Ah)) (h : F.toGame.wp m.e m.y = true) :
+theorem toGame_hold_waypoint [Semiring K] (F : RoundForm n St Ar Ah K)
+    (m : Move F.sig (RoundState St Ar Ah)) (h : F.toGame.wp m.e m.y = true) :
     F.toGame.hold m = WaitLaw.fixed 1 := by
-  have : m.e = SyncMover.chance := by simpa [toGame] using h
+  have : m.e = RoundMover.chance := by simpa [toGame] using h
   simp [toGame, this]
 
 /-- the sub-moves before it take no time -/
-theorem toGame_hold_sub [Semiring K] (F : SyncForm n St Ar Ah K)
-    (m : Move F.sig (SyncState St Ar Ah)) (h : F.toGame.wp m.e m.y = false) :
+theorem toGame_hold_sub [Semiring K] (F : RoundForm n St Ar Ah K)
+    (m : Move F.sig (RoundState St Ar Ah)) (h : F.toGame.wp m.e m.y = false) :
     F.toGame.hold m = WaitLaw.none := by
-  have : m.e ≠ SyncMover.chance := by simpa [toGame] using h
+  have : m.e ≠ RoundMover.chance := by simpa [toGame] using h
   simp [toGame, this]
 
 /-- the law of the waiting time of every move of the image is well-formed -/
 theorem toGame_hold_wf [Semiring K] [PartialOrder K] [IsOrderedRing K]
-    (F : SyncForm n St Ar Ah K) (m : Move F.sig (SyncState St Ar Ah)) :
+    (F : RoundForm n St Ar Ah K) (m : Move F.sig (RoundState St Ar Ah)) :
     (F.toGame.hold m).WF := by
-  by_cases h : m.e = SyncMover.chance
+  by_cases h : m.e = RoundMover.chance
   · simp only [toGame, h, ite_true]; exact WaitLaw.fixed_wf zero_le_one
   · simp only [toGame, h, ite_false]; exact WaitLaw.none_wf
 
 /-- **Statement 1, continued.**  The sub-moves of the image are instantaneous, with no
 hypothesis. -/
-theorem toGame_instantSubmoves [Semiring K] (F : SyncForm n St Ar Ah K) :
+theorem toGame_instantSubmoves [Semiring K] (F : RoundForm n St Ar Ah K) :
     F.toGame.InstantSubmoves := by
   intro m hm hwp
   refine ⟨toGame_hold_sub F m hwp, ?_⟩
@@ -491,7 +491,7 @@ theorem toGame_instantSubmoves [Semiring K] (F : SyncForm n St Ar Ah K) :
   obtain ⟨-, -, hland⟩ := hm
   intro p hp
   simp only at hland hwp hp ⊢
-  have hdst : ∃ s ar as, dst = SyncState.mid s ar as := by
+  have hdst : ∃ s ar as, dst = RoundState.mid s ar as := by
     obtain ⟨w, hw, -⟩ := hland
     cases e with
     | chance => simp [toGame] at hwp
@@ -510,16 +510,16 @@ theorem toGame_instantSubmoves [Semiring K] (F : SyncForm n St Ar Ah K) :
 
 /-- **A robot policy and one policy per human, as a profile** of the interpreted game form: an
 individual policy reads the first component of the information state -/
-def toProfile [One K] (F : SyncForm n St Ar Ah K) (πr : St → FinDist K Ar)
+def toProfile [One K] (F : RoundForm n St Ar Ah K) (πr : St → FinDist K Ar)
     (πh : Fin n → St → FinDist K Ah) : Profile F.sig K := fun e b =>
   match e with
-  | .robot => (πr b.1).map SyncAct.r
-  | .human h => (πh h b.1).map SyncAct.h
-  | .chance => FinDist.pure SyncAct.go
+  | .robot => (πr b.1).map RoundAct.r
+  | .human h => (πh h b.1).map RoundAct.h
+  | .chance => FinDist.pure RoundAct.go
 
 /-- **Statement 2.**  Policies on the menus are carried to a profile that is a policy. -/
 theorem toProfile_isPolicy [Semiring K] [PartialOrder K] [IsOrderedRing K]
-    (F : SyncForm n St Ar Ah K) {πr : St → FinDist K Ar} {πh : Fin n → St → FinDist K Ah}
+    (F : RoundForm n St Ar Ah K) {πr : St → FinDist K Ar} {πh : Fin n → St → FinDist K Ah}
     (hr : IsPolicy F.robotMenu πr) (hh : ∀ h, IsPolicy (F.humanMenu h) (πh h)) :
     (F.toProfile πr πh).IsPolicy := by
   refine ⟨fun e b a ha => ?_, fun e b hne => ?_⟩
@@ -541,81 +541,81 @@ theorem toProfile_isPolicy [Semiring K] [PartialOrder K] [IsOrderedRing K]
 /-! #### A joint law of the humans as a policy that reads the tuple of information states -/
 
 /-- the sub-moves that a tuple of information states records, in the order of the humans -/
-def recorded (F : SyncForm n St Ar Ah K) (t : F.sig.M → Option F.sig.B) : List Ah :=
-  (List.finRange n).filterMap fun j => (t (SyncMover.human j)).bind Prod.snd
+def recorded (F : RoundForm n St Ar Ah K) (t : F.sig.M → Option F.sig.B) : List Ah :=
+  (List.finRange n).filterMap fun j => (t (RoundMover.human j)).bind Prod.snd
 
 /-- **a joint law per state, as a policy of the humans**: human `k` draws from the conditional law
 of entry `k` given the recorded sub-moves -/
-def toInfoPolicy [DivisionRing K] [DecidableEq K] (F : SyncForm n St Ar Ah K)
+def toInfoPolicy [DivisionRing K] [DecidableEq K] (F : RoundForm n St Ar Ah K)
     (ν : St → FinDist K (List Ah)) : InfoPolicy F.sig K := fun e t =>
   match e with
   | .human k =>
-      match t (SyncMover.human k) with
-      | some b => (FinDist.condNext (ν b.1) (F.recorded t) (F.humanMenu k b.1)).map SyncAct.h
+      match t (RoundMover.human k) with
+      | some b => (FinDist.condNext (ν b.1) (F.recorded t) (F.humanMenu k b.1)).map RoundAct.h
       | none => FinDist.zero
   | _ => FinDist.zero
 
-end SyncForm
+end RoundForm
 
-/-- the believed players of the first domain: all players but the robot -/
-abbrev syncBelieved {n : ℕ} {St Ar Ah K : Type} [DecidableEq St] [DecidableEq Ar]
-    [DecidableEq Ah] (F : SyncForm n St Ar Ah K) : F.sig.M → Bool :=
-  believed F.sig fun i => decide (i = SyncMover.robot)
+/-- the believed players of the Round domain: all players but the robot -/
+abbrev roundBelieved {n : ℕ} {St Ar Ah K : Type} [DecidableEq St] [DecidableEq Ar]
+    [DecidableEq Ah] (F : RoundForm n St Ar Ah K) : F.sig.M → Bool :=
+  believed F.sig fun i => decide (i = RoundMover.robot)
 
-namespace SyncForm
+namespace RoundForm
 
 variable {n : ℕ} {St Ar Ah K : Type} [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
 
 /-- at a state of a round with `as.length ≤ n`, the tuple of the humans' information states
 records exactly the sub-moves made -/
-theorem recorded_infoTuple [Semiring K] (F : SyncForm n St Ar Ah K) (s : St) (ar : Ar)
+theorem recorded_infoTuple [Semiring K] (F : RoundForm n St Ar Ah K) (s : St) (ar : Ar)
     (as : List Ah) (has : as.length ≤ n) :
-    F.recorded (F.toGame.infoTuple (syncBelieved F) (SyncState.mid s ar as)) = as := by
+    F.recorded (F.toGame.infoTuple (roundBelieved F) (RoundState.mid s ar as)) = as := by
   unfold recorded
-  have hb : ∀ j : Fin n, syncBelieved F (SyncMover.human j) = true := fun j => by
+  have hb : ∀ j : Fin n, roundBelieved F (RoundMover.human j) = true := fun j => by
     simp [believed]
-  have step : ∀ j : Fin n, (F.toGame.infoTuple (syncBelieved F) (SyncState.mid s ar as)
-      (SyncMover.human j)).bind Prod.snd = as[j.val]? := fun j => by
-    simp [EventGameForm.infoTuple, hb j, toGame, SyncState.info, SyncState.subs]
+  have step : ∀ j : Fin n, (F.toGame.infoTuple (roundBelieved F) (RoundState.mid s ar as)
+      (RoundMover.human j)).bind Prod.snd = as[j.val]? := fun j => by
+    simp [EventGameForm.infoTuple, hb j, toGame, RoundState.info, RoundState.subs]
   simp only [step]
   exact filterMap_finRange_getElem? n as has
 
 /-- **the hypothesis of the laws of the record**: at the draws of the humans the interpreted
 policy is a probability -/
-def ProbAtDraws [DivisionRing K] [DecidableEq K] [PartialOrder K] (F : SyncForm n St Ar Ah K)
+def ProbAtDraws [DivisionRing K] [DecidableEq K] [PartialOrder K] (F : RoundForm n St Ar Ah K)
     (ν : St → FinDist K (List Ah)) : Prop :=
-  ∀ x p, (F.toGame.pre x).Charges p → syncBelieved F p.1 = true →
-    (F.toGame.liftInfo (syncBelieved F) (F.toInfoPolicy ν) p.1 p.2).IsProb
+  ∀ x p, (F.toGame.pre x).Charges p → roundBelieved F p.1 = true →
+    (F.toGame.liftInfo (roundBelieved F) (F.toInfoPolicy ν) p.1 p.2).IsProb
 
 /-- the interpreted policy is on the menu at every pair of a human's event type and a state -/
-theorem toInfoPolicy_onMenu [DivisionRing K] [DecidableEq K] (F : SyncForm n St Ar Ah K)
-    (ν : St → FinDist K (List Ah)) (e : F.sig.E) (he : syncBelieved F e = true)
-    (y : SyncState St Ar Ah) (a : F.sig.A)
-    (ha : (F.toGame.liftInfo (syncBelieved F) (F.toInfoPolicy ν) e y).Charges a) :
+theorem toInfoPolicy_onMenu [DivisionRing K] [DecidableEq K] (F : RoundForm n St Ar Ah K)
+    (ν : St → FinDist K (List Ah)) (e : F.sig.E) (he : roundBelieved F e = true)
+    (y : RoundState St Ar Ah) (a : F.sig.A)
+    (ha : (F.toGame.liftInfo (roundBelieved F) (F.toInfoPolicy ν) e y).Charges a) :
     a ∈ F.toGame.menuAt e y := by
   cases e with
   | robot => simp [believed] at he
   | chance => simp [believed] at he
   | human k =>
-    have hb : syncBelieved F (SyncMover.human k) = true := he
+    have hb : roundBelieved F (RoundMover.human k) = true := he
     simp only [EventGameForm.liftInfo, EventGameForm.infoTuple, toInfoPolicy, hb, ite_true] at ha
     obtain ⟨a', ha', rfl⟩ := FinDist.charges_map_iff.1 ha
     exact List.mem_map.2 ⟨a', FinDist.condNext_charges_mem ha', rfl⟩
 
 /-- given `ProbAtDraws`, the interpreted policy is a policy on the believed players -/
 theorem toInfoPolicy_isPolicyOn [DivisionRing K] [DecidableEq K] [PartialOrder K]
-    (F : SyncForm n St Ar Ah K) {ν : St → FinDist K (List Ah)} (h : F.ProbAtDraws ν) :
-    (F.toInfoPolicy ν).IsPolicyOn F.toGame (syncBelieved F) :=
+    (F : RoundForm n St Ar Ah K) {ν : St → FinDist K (List Ah)} (h : F.ProbAtDraws ν) :
+    (F.toInfoPolicy ν).IsPolicyOn F.toGame (roundBelieved F) :=
   ⟨fun e he y a ha => toInfoPolicy_onMenu F ν e he y a ha, fun x p hp hg _ => h x p hp hg⟩
 
-end SyncForm
+end RoundForm
 
 /-! ### The model: the form with the data that the metrics read -/
 
-/-- **A model of the first domain, as a type**: the paper's stochastic game form with the goal
+/-- **A model of the Round domain, as a type**: the paper's stochastic game form with the goal
 sets, the two kinds of believed behaviour of the humans, and the weight on the states.  The
 robot's policy is not part of the model; it is the parameter of decision 13. -/
-structure SyncModel (n : ℕ) (St Ar Ah Γ K : Type) extends SyncForm n St Ar Ah K where
+structure RoundModel (n : ℕ) (St Ar Ah Γ K : Type) extends RoundForm n St Ar Ah K where
   /-- the labels of the goal set `𝒢_h` of each human -/
   goals : Fin n → List Γ
   /-- the set of states of each goal label: a reach goal -/
@@ -629,7 +629,7 @@ structure SyncModel (n : ℕ) (St Ar Ah Γ K : Type) extends SyncForm n St Ar Ah
   /-- the model's weight on its states (ruling 25); its default is the counting measure -/
   weight : FinDist K St
 
-/-- the counting measure on a list of states: the default weight of a model of the first
+/-- the counting measure on a list of states: the default weight of a model of the Round
 domain -/
 def countingWeight {St K : Type} [One K] (states : List St) : FinDist K St :=
   ⟨states.map fun s => (s, 1)⟩
@@ -640,49 +640,49 @@ def dropHuman {n : ℕ} {Ah K : Type} (h : Fin n) (d : FinDist K (List Ah)) :
     FinDist K (List Ah) :=
   d.map fun as => as.eraseIdx h.val
 
-namespace SyncModel
+namespace RoundModel
 
 variable {n : ℕ} {St Ar Ah Γ K : Type}
 
-/-- **The laws of a model of the first domain**, with the coverage condition (G1).  Nothing is
+/-- **The laws of a model of the Round domain**, with the coverage condition (G1).  Nothing is
 asked of `weight`. -/
-structure WF [Semiring K] [PartialOrder K] (M : SyncModel n St Ar Ah Γ K) : Prop where
+structure WF [Semiring K] [PartialOrder K] (M : RoundModel n St Ar Ah Γ K) : Prop where
   /-- the laws of the form -/
-  form : M.toSyncForm.WF
+  form : M.toRoundForm.WF
   /-- no goal label of a human is listed twice -/
   goals_nodup : ∀ h, (M.goals h).Nodup
   /-- the believed behaviour under every listed goal is a joint law -/
-  cond_joint : ∀ h, ∀ g ∈ M.goals h, M.toSyncForm.IsJoint (M.cond h g)
+  cond_joint : ∀ h, ∀ g ∈ M.goals h, M.toRoundForm.IsJoint (M.cond h g)
   /-- so is the believed behaviour when no goal is conditioned on -/
-  joint_joint : M.toSyncForm.IsJoint M.joint
+  joint_joint : M.toRoundForm.IsJoint M.joint
   /-- **coverage (G1)**: every state lies in a goal of every human -/
   coverage : ∀ h s, ∃ g ∈ M.goals h, M.target g s = true
 
 /-- **the humans other than `h` do not react to the goal of `h`** -/
-def OthersIgnoreGoal [Semiring K] (M : SyncModel n St Ar Ah Γ K) (h : Fin n) : Prop :=
+def OthersIgnoreGoal [Semiring K] (M : RoundModel n St Ar Ah Γ K) (h : Fin n) : Prop :=
   ∀ g ∈ M.goals h, ∀ g' ∈ M.goals h, ∀ s, M.terminal s = false →
     (dropHuman h (M.cond h g s)).toFinsupp = (dropHuman h (M.cond h g' s)).toFinsupp
 
 /-- **the humans other than `h` behave as under the law that is not conditioned** -/
-def OthersAsJoint [Semiring K] (M : SyncModel n St Ar Ah Γ K) (h : Fin n) : Prop :=
+def OthersAsJoint [Semiring K] (M : RoundModel n St Ar Ah Γ K) (h : Fin n) : Prop :=
   ∀ g ∈ M.goals h, ∀ s, M.terminal s = false →
     (dropHuman h (M.cond h g s)).toFinsupp = (dropHuman h (M.joint s)).toFinsupp
 
-theorem OthersAsJoint.ignoreGoal [Semiring K] {M : SyncModel n St Ar Ah Γ K} {h : Fin n}
+theorem OthersAsJoint.ignoreGoal [Semiring K] {M : RoundModel n St Ar Ah Γ K} {h : Fin n}
     (hM : M.OthersAsJoint h) : M.OthersIgnoreGoal h :=
   fun g hg g' hg' s hs => (hM g hg s hs).trans (hM g' hg' s hs).symm
 
 variable [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
 
-/-- **the record of a model of the first domain**: the robot is the modeller's own mover; the
+/-- **the record of a model of the Round domain**: the robot is the modeller's own mover; the
 relevant humans are the `n` humans at every state; every goal is a listed state-set goal with
 the volume 1, attained at the start of a round, and its aim is the goal; a joint law becomes a
 policy that reads the tuple of the humans' information states -/
-def toHumanModel [Field K] [DecidableEq K] (M : SyncModel n St Ar Ah Γ K) :
-    HumanModel M.toSyncForm.sig (GoalSet Γ Γ (SyncState St Ar Ah) K) Γ
-      (SyncState St Ar Ah) K where
-  own := fun i => decide (i = SyncMover.robot)
-  relevant := fun _ => (List.finRange n).map SyncMover.human
+def toHumanModel [Field K] [DecidableEq K] (M : RoundModel n St Ar Ah Γ K) :
+    HumanModel M.toRoundForm.sig (GoalSet Γ Γ (RoundState St Ar Ah) K) Γ
+      (RoundState St Ar Ah) K where
+  own := fun i => decide (i = RoundMover.robot)
+  relevant := fun _ => (List.finRange n).map RoundMover.human
   goals := fun i =>
     match i with
     | .human h => GoalSet.listed (M.goals h)
@@ -690,68 +690,68 @@ def toHumanModel [Field K] [DecidableEq K] (M : SyncModel n St Ar Ah Γ K) :
     | _ => GoalSet.listed [] (fun _ _ => false) fun _ => 1
   cond := fun i g =>
     match i with
-    | .human h => M.toSyncForm.toInfoPolicy (M.cond h g)
-    | _ => M.toSyncForm.toInfoPolicy M.joint
-  joint := M.toSyncForm.toInfoPolicy M.joint
+    | .human h => M.toRoundForm.toInfoPolicy (M.cond h g)
+    | _ => M.toRoundForm.toInfoPolicy M.joint
+  joint := M.toRoundForm.toInfoPolicy M.joint
   weight := fun _ => 1
 
-/-- **the world model of a model of the first domain**: the interpreted form, and the weight of
+/-- **the world model of a model of the Round domain**: the interpreted form, and the weight of
 the model on the states at which a round starts.  Every round has the duration 1, by the field
 `hold` of `toGame`. -/
-def toWorld [Semiring K] (M : SyncModel n St Ar Ah Γ K) :
-    WorldModel M.toSyncForm.sig (SyncState St Ar Ah) K :=
-  { M.toSyncForm.toGame with importance := M.weight.map SyncState.round }
+def toWorld [Semiring K] (M : RoundModel n St Ar Ah Γ K) :
+    WorldModel M.toRoundForm.sig (RoundState St Ar Ah) K :=
+  { M.toRoundForm.toGame with importance := M.weight.map RoundState.round }
 
-example [Semiring K] (M : SyncModel n St Ar Ah Γ K) :
-    M.toWorld.toEventGameForm = M.toSyncForm.toGame ∧
-      M.toWorld.importance = M.weight.map SyncState.round :=
+example [Semiring K] (M : RoundModel n St Ar Ah Γ K) :
+    M.toWorld.toEventGameForm = M.toRoundForm.toGame ∧
+      M.toWorld.importance = M.weight.map RoundState.round :=
   ⟨rfl, rfl⟩
 
 /-- **Statement 3 (the flat case).**  Every goal of the record has the volume 1. -/
-theorem toHumanModel_unweighted [Field K] [DecidableEq K] (M : SyncModel n St Ar Ah Γ K) :
+theorem toHumanModel_unweighted [Field K] [DecidableEq K] (M : RoundModel n St Ar Ah Γ K) :
     M.toHumanModel.Unweighted := by
   intro x h hh g _
   obtain ⟨j, -, rfl⟩ := List.mem_map.1 hh
   rfl
 
-/-- **the first domain is unweighted** (ruling 58): every mover of the record has the weight 1 -/
-theorem toHumanModel_unitWeights [Field K] [DecidableEq K] (M : SyncModel n St Ar Ah Γ K) :
+/-- **the Round domain is unweighted** (ruling 58): every mover of the record has the weight 1 -/
+theorem toHumanModel_unitWeights [Field K] [DecidableEq K] (M : RoundModel n St Ar Ah Γ K) :
     M.toHumanModel.UnitWeights :=
   fun _ _ _ => rfl
 
 /-- **Statement 3 (the laws of the record)**, given that the interpreted joint laws are
-probabilities at the draws of the humans (`SyncForm.ProbAtDraws`). -/
+probabilities at the draws of the humans (`RoundForm.ProbAtDraws`). -/
 theorem toHumanModel_wf [Field K] [DecidableEq K] [PartialOrder K]
-    (M : SyncModel n St Ar Ah Γ K) (hj : M.toSyncForm.ProbAtDraws M.joint)
-    (hc : ∀ h, ∀ g ∈ M.goals h, M.toSyncForm.ProbAtDraws (M.cond h g)) :
-    M.toHumanModel.WF M.toSyncForm.toGame GoalSet.toGoalFamily where
+    (M : RoundModel n St Ar Ah Γ K) (hj : M.toRoundForm.ProbAtDraws M.joint)
+    (hc : ∀ h, ∀ g ∈ M.goals h, M.toRoundForm.ProbAtDraws (M.cond h g)) :
+    M.toHumanModel.WF M.toRoundForm.toGame GoalSet.toGoalFamily where
   own_player := fun i hi => by
-    have : i = SyncMover.robot := by simpa [toHumanModel] using hi
+    have : i = RoundMover.robot := by simpa [toHumanModel] using hi
     subst this; rfl
   relevant_nodup := fun _ =>
     (List.nodup_finRange n).map fun a b h => by cases h; rfl
   relevant_believed := fun _ h hh => by
     obtain ⟨j, -, rfl⟩ := List.mem_map.1 hh
     simp [HumanModel.believed, believed, toHumanModel]
-  joint_isPolicy := M.toSyncForm.toInfoPolicy_isPolicyOn hj
+  joint_isPolicy := M.toRoundForm.toInfoPolicy_isPolicyOn hj
   cond_isPolicy := fun _ h hh g hg a ha => by
     obtain ⟨j, -, rfl⟩ := List.mem_map.1 hh
     have hg' : g ∈ M.goals j := hg
     have ha' : a = g := by simpa [toHumanModel, GoalSet.listed] using ha
     subst ha'
-    exact M.toSyncForm.toInfoPolicy_isPolicyOn (hc j a hg')
+    exact M.toRoundForm.toInfoPolicy_isPolicyOn (hc j a hg')
 
-end SyncModel
+end RoundModel
 
 /-! ### The representation as a predicate -/
 
-/-- **The first domain as a predicate** on a world model and a record of state-set goals: the
+/-- **The Round domain as a predicate** on a world model and a record of state-set goals: the
 EMPO paper's setting under its coverage condition.  `r` is the robot, `humans` the list of the
 players of a round in the order of their sub-moves, and `stage x` the number of sub-moves made in
 the round of `x` (0 at the start of a round).  The clauses on the round speak of charged draws
 and of moves only.  No clause speaks of discounting: a discount factor is a parameter of a
 metric, not of the domain. -/
-structure IsSync {S : GameSig} {Γ X K : Type} [Semiring K] [PartialOrder K]
+structure IsRound {S : GameSig} {Γ X K : Type} [Semiring K] [PartialOrder K]
     (W : WorldModel S X K) (H : HumanModel S (GoalSet Γ Γ X K) Γ X K) (r : S.M)
     (humans : List S.M) (stage : X → ℕ) : Prop where
   /-- the game form is well-formed -/
@@ -801,33 +801,33 @@ structure IsSync {S : GameSig} {Γ X K : Type} [Semiring K] [PartialOrder K]
   /-- **time**: a move that ends a round has the duration 1, every other move takes no time -/
   time : ∀ m, W.IsMove m → W.hold m = if W.wp m.e m.y then WaitLaw.fixed 1 else WaitLaw.none
 
-/-- **Membership in the first domain**: the witnesses are the robot, the players of a round and
+/-- **Membership in the Round domain**: the witnesses are the robot, the players of a round and
 the stage map. -/
-def InSyncDomain {S : GameSig} {Γ X K : Type} [Semiring K] [PartialOrder K]
+def InRoundDomain {S : GameSig} {Γ X K : Type} [Semiring K] [PartialOrder K]
     (W : WorldModel S X K) (H : HumanModel S (GoalSet Γ Γ X K) Γ X K) : Prop :=
-  ∃ r humans stage, IsSync W H r humans stage
+  ∃ r humans stage, IsRound W H r humans stage
 
 /-! ### Statements without proof: the map into the domain, and the correspondence -/
 
-namespace SyncForm
+namespace RoundForm
 
 variable {n : ℕ} {St Ar Ah K : Type} [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
 
 /-- **Statement 1.**  The image of a well-formed form is a well-formed event game form. -/
 theorem toGame_wf [Semiring K] [PartialOrder K] [IsOrderedRing K]
-    (F : SyncForm n St Ar Ah K) (hF : F.WF) : F.toGame.WF := by
+    (F : RoundForm n St Ar Ah K) (hF : F.WF) : F.toGame.WF := by
   sorry
 
 /-- **Statement 1, continued.**  Every play ends with a waypoint move. -/
 theorem toGame_waypointBeforeEnd [Semiring K] [PartialOrder K] [IsOrderedRing K]
-    (F : SyncForm n St Ar Ah K) (hF : F.WF) : F.toGame.WaypointBeforeEnd := by
+    (F : RoundForm n St Ar Ah K) (hF : F.WF) : F.toGame.WaypointBeforeEnd := by
   sorry
 
 /-- **The open obligation between `IsJoint` and the laws of the record**
 (`notes/model-design.md`, Sections 8.2 and 11.2): at every draw of a human's sub-move the
 conditional law of a joint law is a probability. -/
 theorem probAtDraws_of_isJoint [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (F : SyncForm n St Ar Ah K) (hF : F.WF) {ν : St → FinDist K (List Ah)}
+    (F : RoundForm n St Ar Ah K) (hF : F.WF) {ν : St → FinDist K (List Ah)}
     (hν : F.IsJoint ν) : F.ProbAtDraws ν := by
   sorry
 
@@ -838,41 +838,41 @@ every move given by a weight function `δ` on laws of waiting times that gives n
 1, is the weight of the duration 1 times the image of the paper's law of the next state.  The
 humans' part `πh` of the profile is not read: the humans are believed players. -/
 theorem toGame_nextWaypointAt [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (F : SyncForm n St Ar Ah K) (hF : F.WF) (δ : WaitLaw K → K) (hδ : δ WaitLaw.none = 1)
+    (F : RoundForm n St Ar Ah K) (hF : F.WF) (δ : WaitLaw K → K) (hδ : δ WaitLaw.none = 1)
     {πr : St → FinDist K Ar} (hr : IsPolicy F.robotMenu πr) (πh : Fin n → St → FinDist K Ah)
     {ν : St → FinDist K (List Ah)} (hν : F.IsJoint ν) (s : St) :
     F.toGame.nextWaypointAt (F.toGame.weight δ)
-        (F.toGame.closeWith (fun i => decide (i = SyncMover.robot)) (F.toProfile πr πh)
-          (F.toInfoPolicy ν)) (SyncState.round s)
+        (F.toGame.closeWith (fun i => decide (i = RoundMover.robot)) (F.toProfile πr πh)
+          (F.toInfoPolicy ν)) (RoundState.round s)
       = if F.terminal s then 0
-        else δ (WaitLaw.fixed 1) • ((F.stepLaw πr ν s).map SyncState.round).toFinsupp := by
+        else δ (WaitLaw.fixed 1) • ((F.stepLaw πr ν s).map RoundState.round).toFinsupp := by
   sorry
 
-end SyncForm
+end RoundForm
 
-namespace SyncModel
+namespace RoundModel
 
 variable {n : ℕ} {St Ar Ah Γ K : Type} [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
 
 /-- **Statement 3, continued: the image lies in the domain.**  The witnesses are the robot, the
 humans in their order and the number of sub-moves made.  Its clause on the laws of the record
-needs `SyncForm.probAtDraws_of_isJoint`. -/
-theorem toGame_isSync [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (M : SyncModel n St Ar Ah Γ K) (hM : M.WF) :
-    IsSync M.toWorld M.toHumanModel SyncMover.robot ((List.finRange n).map SyncMover.human)
-      SyncState.stage := by
+needs `RoundForm.probAtDraws_of_isJoint`. -/
+theorem toGame_isRound [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (M : RoundModel n St Ar Ah Γ K) (hM : M.WF) :
+    IsRound M.toWorld M.toHumanModel RoundMover.robot ((List.finRange n).map RoundMover.human)
+      RoundState.stage := by
   sorry
 
-/-- the image of a well-formed model is a member of the first domain -/
-theorem toGame_inSyncDomain [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (M : SyncModel n St Ar Ah Γ K) (hM : M.WF) : InSyncDomain M.toWorld M.toHumanModel :=
-  ⟨_, _, _, M.toGame_isSync hM⟩
+/-- the image of a well-formed model is a member of the Round domain -/
+theorem toGame_inRoundDomain [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (M : RoundModel n St Ar Ah Γ K) (hM : M.WF) : InRoundDomain M.toWorld M.toHumanModel :=
+  ⟨_, _, _, M.toGame_isRound hM⟩
 
-end SyncModel
+end RoundModel
 
 /-! ### Examples -/
 
-namespace SyncExample
+namespace RoundExample
 
 /-- two humans who both choose `true` with probability 1/2 and both `false` with probability
 1/2 (the example of Section 3.1 of the specification; `true` stands for L) -/
@@ -901,7 +901,7 @@ example (s t : Fin 3) : (countingWeight (K := ℚ) [s, t]).entries = [(s, 1), (t
 /-- one robot and one human; from state 0 each chooses a side; state 1 is reached with
 probability 2/3 if the sides agree and 1/3 otherwise, state 2 with the rest; 1 and 2 are
 terminal -/
-def form : SyncForm 1 (Fin 3) Bool Bool ℚ where
+def form : RoundForm 1 (Fin 3) Bool Bool ℚ where
   terminal := fun s => decide (s ≠ 0)
   robotMenu := fun _ => [false, true]
   humanMenu := fun _ _ => [false, true]
@@ -910,7 +910,7 @@ def form : SyncForm 1 (Fin 3) Bool Bool ℚ where
   rank := fun s => if s = 0 then 1 else 0
 
 /-- the image of `form` -/
-def game : EventGameForm form.sig (SyncState (Fin 3) Bool Bool) ℚ :=
+def game : EventGameForm form.sig (RoundState (Fin 3) Bool Bool) ℚ :=
   form.toGame
 
 /-- the robot mixes evenly -/
@@ -930,10 +930,10 @@ interpreted joint law), read at the state in which play ends, is the image of th
 the next state (the example has one round, so the play ends at the next waypoint) -/
 theorem pathLaw_eq_stepLaw :
     ((game.pathLawFrom
-        (game.closeWith (fun i => decide (i = SyncMover.robot))
+        (game.closeWith (fun i => decide (i = RoundMover.robot))
           (form.toProfile robotPol humanPol) (form.toInfoPolicy (prodJoint humanPol)))
-        (SyncState.round 0)).map (EventGameForm.endState (SyncState.round 0))).toFinsupp
-      = ((form.stepLaw robotPol (prodJoint humanPol) 0).map SyncState.round).toFinsupp :=
+        (RoundState.round 0)).map (EventGameForm.endState (RoundState.round 0))).toFinsupp
+      = ((form.stepLaw robotPol (prodJoint humanPol) 0).map RoundState.round).toFinsupp :=
   (FinDist.equivB_iff _ _).1 (by decide +kernel)
 
 /-- every move from the listed states lands later in the list and lowers the rank (the check of
@@ -946,7 +946,7 @@ theorem game_closed :
 
 /-- two humans, to test the order of their sub-moves: the transition kernel is not symmetric in
 the two humans' actions -/
-def form2 : SyncForm 2 (Fin 3) Bool Bool ℚ where
+def form2 : RoundForm 2 (Fin 3) Bool Bool ℚ where
   terminal := fun s => decide (s ≠ 0)
   robotMenu := fun _ => [false, true]
   humanMenu := fun _ _ => [false, true]
@@ -957,7 +957,7 @@ def form2 : SyncForm 2 (Fin 3) Bool Bool ℚ where
   rank := fun s => if s = 0 then 1 else 0
 
 /-- the image of `form2` -/
-def game2 : EventGameForm form2.sig (SyncState (Fin 3) Bool Bool) ℚ :=
+def game2 : EventGameForm form2.sig (RoundState (Fin 3) Bool Bool) ℚ :=
   form2.toGame
 
 /-- the two humans play differently -/
@@ -967,10 +967,10 @@ def humanPol2 : Fin 2 → Fin 3 → FinDist ℚ Bool := fun h _ =>
 /-- the same comparison with two humans -/
 theorem pathLaw_eq_stepLaw2 :
     ((game2.pathLawFrom
-        (game2.closeWith (fun i => decide (i = SyncMover.robot))
+        (game2.closeWith (fun i => decide (i = RoundMover.robot))
           (form2.toProfile robotPol humanPol2) (form2.toInfoPolicy (prodJoint humanPol2)))
-        (SyncState.round 0)).map (EventGameForm.endState (SyncState.round 0))).toFinsupp
-      = ((form2.stepLaw robotPol (prodJoint humanPol2) 0).map SyncState.round).toFinsupp :=
+        (RoundState.round 0)).map (EventGameForm.endState (RoundState.round 0))).toFinsupp
+      = ((form2.stepLaw robotPol (prodJoint humanPol2) 0).map RoundState.round).toFinsupp :=
   (FinDist.equivB_iff _ _).1 (by decide +kernel)
 
 /-- the law of the next state with two humans, as a number: state 1 has probability 37/120 -/
@@ -983,12 +983,12 @@ theorem stepLaw2_zero : (form2.stepLaw robotPol (prodJoint humanPol2) 0).toFinsu
 again the image of the step law (the chain rule, in this example) -/
 theorem pathLaw_eq_stepLaw_bothSame :
     ((game2.pathLawFrom
-        (game2.closeWith (fun i => decide (i = SyncMover.robot))
+        (game2.closeWith (fun i => decide (i = RoundMover.robot))
           (form2.toProfile robotPol humanPol2) (form2.toInfoPolicy fun _ => bothSame))
-        (SyncState.round 0)).map (EventGameForm.endState (SyncState.round 0))).toFinsupp
-      = ((form2.stepLaw robotPol (fun _ => bothSame) 0).map SyncState.round).toFinsupp :=
+        (RoundState.round 0)).map (EventGameForm.endState (RoundState.round 0))).toFinsupp
+      = ((form2.stepLaw robotPol (fun _ => bothSame) 0).map RoundState.round).toFinsupp :=
   (FinDist.equivB_iff _ _).1 (by decide +kernel)
 
-end SyncExample
+end RoundExample
 
 end SafeAgents

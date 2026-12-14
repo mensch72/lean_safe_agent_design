@@ -1,10 +1,10 @@
-# The main domain: specification of task 2.20 (draft)
+# The Tick domain: specification of task 2.20 (draft)
 
 Draft of 13 December 2026, written before the trial files of the task (plan rule 35). The frame is
 plan task 2.20 and rulings 56 and 59 (`DECISIONS.md`; ruling 59, weak coverage and goal
 persistence, was given by the user while this note was written and is entered by the main
-session), with rulings 5, 30, 39, 46, 55 and decisions 2 and 16 of the plan; the first domain
-(`IsSync`, `Trial/Power/Sync.lean`; the operations of `Trial/Power/Operations.lean`); the
+session), with rulings 5, 30, 39, 46, 55 and decisions 2 and 16 of the plan; the Round domain
+(`IsRound`, `Trial/Power/Round.lean`; the operations of `Trial/Power/Operations.lean`); the
 parallel evolution `EventGameForm.parA` (task 2.19; `notes/parallel-evolution.md`, Section 10);
 and `notes/model-design.md`, Sections 2, 3.3, 8.1 to 8.4 and 8.7. This note is phase 1. It puts no
 Lean file into the repository; phase 2 writes the trial files after the main session has reviewed
@@ -16,19 +16,22 @@ goal specifications, the humans' policy models) and `SafeAgents/Power/Metrics.le
 probabilities, sequence capabilities, `capability`, with their variants and lemmas); no statement
 and no name changed.*
 
+*14 December 2026: renamed by ruling 83: "first domain" is now the Round domain, "main domain" the
+Tick domain; `IsSync`, `IsMain` are now `IsRound`, `IsTick`.*
+
 **Method (ruling 46; plan rule 41).** No axiom is required, kept, dropped, wanted or chosen. This
-note states what holds, what fails and what is open on the main domain, with the example where
+note states what holds, what fails and what is open on the Tick domain, with the example where
 something fails. Each reading of a condition is a statement of its own. Where a point has a working
 default, the note takes it and says so (Section 5.1); choices it had to make are in Section 5.3.
 
 **The task in the user's words** (ruling 56): event game forms "with the world time in the state",
-waits "fixed durations 0 or 1", the goal and policy data of the first domain; "T and L must weight
+waits "fixed durations 0 or 1", the goal and policy data of the Round domain; "T and L must weight
 by time *anyway* to fulfill the time-refinement axioms we will have"; "parA is the main form of
-product we use as it is the most realistic one". Ruling 59 (a): the main domain does not ask
+product we use as it is the most realistic one". Ruling 59 (a): the Tick domain does not ask
 coverage but weak coverage; (b): goal persistence is a named axiom, not a clause of the domain.
 
 **Words.** A *start state* is a state at which an event starts: every waypoint move lands at one,
-no sub-move does (in the first domain: the states of stage 0). The *duration* of an event is the
+no sub-move does (in the Round domain: the states of stage 0). The *duration* of an event is the
 time between its start state and the landing of its waypoint move. A *tick* of a play is a unit
 interval [k, k + 1) of time; the state *at the tick* is the start state that the play occupies
 during it, the last start state with time k. A *copy* of a start state x is a new state with x's
@@ -50,7 +53,7 @@ Section 1: P, to be proved in phase 2; S, stated, may stay `sorry` (rule 37) and
 evaluated by the kernel; V, an optional variant.
 
 **Labels.** The reading codes ((C1c), (I6a), (T7c), …) are those of the statements of part (e)
-(plan task 2.1 (e)); each is restated in words where it is used. Readings on the main domain have
+(plan task 2.1 (e)); each is restated in words where it is used. Readings on the Tick domain have
 the suffix -t ("read in time") or -w ("weighted by time"); (T0-w) and (R0) are new. (PE1) to (PE3)
 are the labels of `notes/parallel-evolution.md`: (PE1) for persistent goals the capability of the
 pair is at least the product of the capabilities; (PE2) if one component is decided at once, the
@@ -59,7 +62,7 @@ Z2 of ruling 56: separability and (I7-Z) give equation (2) on coverage models. (
 this note's results. (A-I) is the separable form of level I, I = F(Σ_g f(C^g)) (the first claim of
 Proposition 2); (A-P) that of level P.
 
-Contents: 1, what phase 2 delivers; 2, the domain, its inclusion of the first domain, closure; 3,
+Contents: 1, what phase 2 delivers; 2, the domain, its inclusion of the Round domain, closure; 3,
 points 3 to 8 of the task, and goal persistence; 4, what changes in part (e); 5, open points; 6,
 what is not in this step; 7, findings.
 
@@ -69,63 +72,63 @@ what is not in this step; 7, findings.
 
 Five trial files. None changes the core, `Models/Goals.lean`, `Power/Metrics.lean` or another trial
 file. General declarations are in the namespace `SafeAgents`; the examples are in
-`SafeAgents.MainExample`. The names are proposals, fixed in phase 2 and entered in `NAMES.md` by the
+`SafeAgents.TickExample`. The names are proposals, fixed in phase 2 and entered in `NAMES.md` by the
 main session; the name of the domain itself is open (ruling 56: "a name to be fixed in `NAMES.md`").
 
 **When a test passes** (as in `notes/steerability.md`): if its statements can be written and proved
 against the core as it is. A statement that needs a change of the core is a finding for the note of
 Checkpoint 2.
 
-### 1.1 `Trial/Power/MainDomain.lean`: the predicate
+### 1.1 `Trial/Power/TickDomain.lean`: the predicate
 
-Imports `Trial.Parallel.Relations` (`IsSync`, `HasHorizon`, `syncTime`, `EventTimes`) and
+Imports `Trial.Parallel.Relations` (`IsRound`, `HasHorizon`, `roundTime`, `EventTimes`) and
 `Trial.Parallel.Clocks` (`Persistent`).
 
 | Proposed name | Type, in words | Mark |
 |---|---|---|
 | `EventGameForm.StartStates G start` | Prop: every waypoint move lands at a state with `start = true`, every sub-move at one with `start = false` | P [compiled in scratch] |
-| `IsMain W H r humans start t τ` | Prop on a world model, a record of state-set goals, the robot, the counted humans, the start states, the time `t : X → ℤ` and the event time `τ : X → ℤ`: the clauses of Section 2.1 | P [compiled in scratch] |
+| `IsTick W H r humans start t τ` | Prop on a world model, a record of state-set goals, the robot, the counted humans, the start states, the time `t : X → ℤ` and the event time `τ : X → ℤ`: the clauses of Section 2.1 | P [compiled in scratch] |
 | `Coverage H humans start` | Prop: every start state lies in a reach goal of every counted human | P [compiled in scratch] |
 | `WeakCoverage W H π humans start` | Prop: at every start state every counted human has a goal whose capability with weight 1 (the reach probability) under π and the believed behaviour for it is positive | P [compiled in scratch] |
-| `MainAdm W H π` | Prop: an admissible pair (model, robot policy) of the main domain: `IsMain` for some witnesses, and `WeakCoverage` | P [compiled in scratch] |
+| `TickAdm W H π` | Prop: an admissible pair (model, robot policy) of the Tick domain: `IsTick` for some witnesses, and `WeakCoverage` | P [compiled in scratch] |
 | `GoalsPersistent W H humans` | Prop: (GP), `Persistent` for the target of every goal of every counted human | P [compiled in scratch] |
-| `IsMain.timeInState`, `IsMain.hold_mem` | the time is in the state; a waypoint move has the law `fixed 0` or `fixed 1` | P |
-| `IsSync.toMain` | `IsSync` with `HasHorizon stage T` gives `IsMain` with start = stage 0, t = −T, τ = 1 − T | P [compiled in scratch, statement] |
+| `IsTick.timeInState`, `IsTick.hold_mem` | the time is in the state; a waypoint move has the law `fixed 0` or `fixed 1` | P |
+| `IsRound.toTick` | `IsRound` with `HasHorizon stage T` gives `IsTick` with start = stage 0, t = −T, τ = 1 − T | P [compiled in scratch, statement] |
 | `Coverage.weak` | coverage gives WC for every policy of the robot | P [compiled in scratch, statement] |
-| `SyncRounds W r humans stage` | Prop: the round clauses of `IsSync` (`draw_same`, the stage clauses, `wp_iff`, `stage_next`, `observed`, `hidden`) | P |
-| `isSync_iff_main` | `IsSync` with a time in the state ↔ `IsMain` ∧ `Coverage` ∧ `SyncRounds` ∧ every waypoint move of duration 1 | S |
-| `IsMain.addGoal`, `WeakCoverage.addGoal`, `GoalsPersistent.addGoal` | adding a reach goal (`HumanModel.addGoal`) keeps the clauses and WC, and (GP) if the new target is persistent | P |
+| `RoundClauses W r humans stage` | Prop: the round clauses of `IsRound` (`draw_same`, the stage clauses, `wp_iff`, `stage_next`, `observed`, `hidden`) | P |
+| `isRound_iff_tick` | `IsRound` with a time in the state ↔ `IsTick` ∧ `Coverage` ∧ `RoundClauses` ∧ every waypoint move of duration 1 | S |
+| `IsTick.addGoal`, `WeakCoverage.addGoal`, `GoalsPersistent.addGoal` | adding a reach goal (`HumanModel.addGoal`) keeps the clauses and WC, and (GP) if the new target is persistent | P |
 | `WeakCoverage.paper_finite` | under WC the paper's sum Σ_g (C^g)^ζ is positive at every start state, so (2) and (3) are finite | P |
 
-### 1.2 `Trial/Power/MainModel.lean`: the type, and the operations that change states
+### 1.2 `Trial/Power/TickModel.lean`: the type, and the operations that change states
 
 The general layer has no operation that adds a human, a state or a copy (the header of
-`Trial/Power/Operations.lean` says why for the first). As for the first domain, they are written on
-a type: `MainModel` extends `SyncModel` by a duration and a time on the round states.
+`Trial/Power/Operations.lean` says why for the first). As for the Round domain, they are written on
+a type: `TickModel` extends `RoundModel` by a duration and a time on the round states.
 
 | Proposed name | Type, in words | Mark |
 |---|---|---|
-| `MainModel n St Ar Ah Γ K` | `SyncModel` with `dur : St → Bool` (true: duration 1) and `clock : St → ℤ` | P |
-| `MainModel.toWorld`, `MainModel.toHumanModel` | the interpretation: `SyncForm.toGame` with `hold` of the chance landing `fixed (dur x)` | P |
-| `MainModel.WF`, `toWorld_isMain` | the laws of the type; its image satisfies `IsMain` (statement 3 of the first domain, for this type) | S |
-| `MainModel.ofSync` | a first-domain model with every duration 1 and the time −T | P |
-| `addHuman`, `addHuman_weak` | a bystander, as `SyncModel.addHuman`; WC holds if the new human satisfies it and the old humans' believed laws keep their marginals | S |
+| `TickModel n St Ar Ah Γ K` | `RoundModel` with `dur : St → Bool` (true: duration 1) and `clock : St → ℤ` | P |
+| `TickModel.toWorld`, `TickModel.toHumanModel` | the interpretation: `RoundForm.toGame` with `hold` of the chance landing `fixed (dur x)` | P |
+| `TickModel.WF`, `toWorld_isTick` | the laws of the type; its image satisfies `IsTick` (statement 3 of the Round domain, for this type) | S |
+| `TickModel.ofRound` | a Round-domain model with every duration 1 and the time −T | P |
+| `addHuman`, `addHuman_weak` | a bystander, as `RoundModel.addHuman`; WC holds if the new human satisfies it and the old humans' believed laws keep their marginals | S |
 | `delay d`, `delay_weak` | a new state in no goal, with an event of duration d ∈ {0, 1} to s₀; it keeps WC | P |
 | `insertCopy A`, `insertCopy_weak` | the time refinement (R0): before each start state x with `A x`, an event of duration 0 with one outcome, to a copy of x that has x's round | P |
 
-### 1.3 `Trial/Parallel/MainProduct.lean`: products on the main domain
+### 1.3 `Trial/Parallel/TickProduct.lean`: products on the Tick domain
 
 | Proposed name | Type, in words | Mark |
 |---|---|---|
-| `parA_isMain` | `parA` of two members along a matching (robots and the counted humans matched, `ParMatched`) satisfies `IsMain`, with `parTime` and the winner's event time | S |
+| `parA_isTick` | `parA` of two members along a matching (robots and the counted humans matched, `ParMatched`) satisfies `IsTick`, with `parTime` and the winner's event time | S |
 | `parA_weak_of_persistent` | under (GP) in both components, WC of both gives WC of the product | S |
 | `parA_persistent` | pair goals of persistent goals are persistent in the product | S |
 | `parA_static_cap` | a component without events: the capability of g¹ × g² is C^{g¹}·1(t² ∈ g²) | S |
-| `parA_decided_cap` | (PE2) on the main domain: a component decided at once multiplies the capabilities, at states whose next event has duration 1 | S |
-| `parA_pair_ge` | (PE1) on the main domain: for persistent goals, the capability of the pair is at least the product, with the weight γ_h^d | S |
-| `syncProd_isMain` | `syncProd` of two members with the same horizon satisfies `IsMain` with the first component's clock | S |
+| `parA_decided_cap` | (PE2) on the Tick domain: a component decided at once multiplies the capabilities, at states whose next event has duration 1 | S |
+| `parA_pair_ge` | (PE1) on the Tick domain: for persistent goals, the capability of the pair is at least the product, with the weight γ_h^d | S |
+| `syncProd_isTick` | `syncProd` of two members with the same horizon satisfies `IsTick` with the first component's clock | S |
 
-### 1.4 `Trial/Power/MainReadings.lean`: the readings of part (e) on the main domain
+### 1.4 `Trial/Power/TickReadings.lean`: the readings of part (e) on the Tick domain
 
 Stated on the general objects of `Trial/Power/Objects.lean`, so that the file depends on public
 files only (Section 5.1). Every item is a `def … : Prop`, or a statement that names such defs.
@@ -133,18 +136,18 @@ files only (Section 5.1). Every item is a `def … : Prop`, or a statement that 
 | Proposed name | Type, in words | Mark |
 |---|---|---|
 | `eventDuration`, `hitTime` | the duration of the event from a start state; the first time at which a play's start state lies in the target | P |
-| `AxiomC1cMain`, `AxiomC3t`, `AxiomC4t` | the capability depends only on the law of the hitting time; (C3) with "not attained surely at the present time"; one dependence for each duration | P |
-| `MainGACForm` | f(C(s)) = E a^(τ_g − t(s)), f continuous, strictly increasing, f(0) = 0, f(1) = 1, 0 < a < 1 | P |
+| `AxiomC1cTick`, `AxiomC3t`, `AxiomC4t` | the capability depends only on the law of the hitting time; (C3) with "not attained surely at the present time"; one dependence for each duration | P |
+| `TickGACForm` | f(C(s)) = E a^(τ_g − t(s)), f continuous, strictly increasing, f(0) = 0, f(1) = 1, 0 < a < 1 | P |
 | `FindingC3StatesC1c`, `FindingC4aC3t` | (M2), (M3) | S |
-| `MainFirstTheoremGAC` | (M4): the readings of Section 3.2 give `MainGACForm` | S |
+| `TickFirstTheoremGAC` | (M4): the readings of Section 3.2 give `TickGACForm` | S |
 | `tickSeq` | the values of P at the ticks of a play (a list of moves) | P |
 | `AxiomT0w`, `AxiomT1w` … `AxiomT8w`, `AxiomL5w` | (T0-w), (T1-w) to (T8-w), (L5-w) of Section 3.4 | P |
 | `AxiomR0` | the refinement candidate: `insertCopy` leaves C, I, P, T, L unchanged | P |
 | `FindingSplitConflict` | (M11), on the variant with waits in ℕ | S |
-| `FindingI6nI2aMain`, `FindingI6aPowerWC`, `FindingP5aExpWC` | (M7), (M8) | S |
-| `MainZ2`, `MainP8Z` | (M13): (PE3) and (P8-Z) on the main domain | S |
+| `FindingI6nI2aTick`, `FindingI6aPowerWC`, `FindingP5aExpWC` | (M7), (M8) | S |
+| `TickZ2`, `TickP8Z` | (M13): (PE3) and (P8-Z) on the Tick domain | S |
 
-### 1.5 `Trial/Power/MainExamples.lean`
+### 1.5 `Trial/Power/TickExamples.lean`
 
 The examples of Section 3 (E), each number [evaluated in scratch]: the commutation of point 4 for
 three dependences (Section 3.2); the time-weighted T and L of model E and of its commuted form E′
@@ -157,7 +160,7 @@ pair of components for which WC fails in `parA` (Section 2.6).
 
 ### 2.1 The clauses
 
-| Clause | First domain (`IsSync`) | Main domain (`IsMain`, [proposed]) |
+| Clause | Round domain (`IsRound`) | Tick domain (`IsTick`, [proposed]) |
 |---|---|---|
 | laws of form and record (`gameWF`, `dataWF`), `flat`, `robot` (one robot), `relevant_eq`, `listed`, `reach` | yes | the same |
 | rounds: `draw_same`, the stage clauses, `wp_iff`, `stage_next`, `observed`, `hidden` | yes | not asked (Section 2.5) |
@@ -165,12 +168,12 @@ pair of components for which WC fails in `parA` (Section 2.6).
 | coverage (G1) at start states | yes | not asked (ruling 59 (a)) |
 | weak coverage (WC) at start states | follows from coverage | asked; it reads the robot's policy |
 | time | waypoint moves `fixed 1`, sub-moves `none` | `t : X → ℤ` in the state (`TimeInState`); waypoint moves of duration 0 or 1; sub-moves `none` |
-| event times | `EventTimes` holds (`IsSync.eventTimes`, proved) | a witness `τ` with `EventTimes` |
+| event times | `EventTimes` holds (`IsRound.eventTimes`, proved) | a witness `τ` with `EventTimes` |
 
 The clauses are the brief's list: the time in the state, waits 0 or 1, the goal and policy data and
-the believed behaviour of the first domain, one robot, and (ruling 59) WC in place of coverage.
+the believed behaviour of the Round domain, one robot, and (ruling 59) WC in place of coverage.
 Since WC reads the robot's policy, the domain is one of admissible pairs (model, robot policy),
-`MainAdm`. The definitions elaborate [compiled in scratch].
+`TickAdm`. The definitions elaborate [compiled in scratch].
 
 **The duration is fixed when the event starts.** `EventTimes` asks that the event time is a
 function of the pre-event state and is kept through the sub-moves (`keep`); `parA` takes it as a
@@ -181,7 +184,7 @@ domain, and putting the outcome into an intermediate state to restore the clause
 
 ### 2.2 What the time in the state gives: formula (1) in time
 
-**(M1)** [by hand]. On the main domain the paper's equation (1), read with the duration d ∈ {0, 1}
+**(M1)** [by hand]. On the Tick domain the paper's equation (1), read with the duration d ∈ {0, 1}
 of the event from s, is C(s) = 1 if s ∈ g, 0 at a terminal state outside g, and otherwise
 γ_h^d·E C(s′) over the next start state s′. Equivalently C^g(s) = E γ_h^(τ_g − t(s)), with τ_g
 the first time at which a start state of the play lies in g (γ_h^∞ = 0). At an event of duration
@@ -212,7 +215,7 @@ reachable, since the time is in the state and the state at each tick is a new on
   under WC I takes every real value. For an I that is not of the form F(Σ f(C)) with an outer
   logarithm, finiteness does not need WC (I = k + S/(1 + S) is finite at the profile of zeros).
 - WC is the domain that the appendix's function Φ has, ⋃_n [0, γ_h]ⁿ ∖ {0}ⁿ (profiles without
-  the profile of zeros); on the main domain the entries lie in [0, 1].
+  the profile of zeros); on the Tick domain the entries lie in [0, 1].
 - **Profiles that occur under WC** [by hand]: at start states, every finite multiset of values in
   [0, 1] with a positive entry. Positive entries come from an event of duration 0 with outcomes in
   the goals, and a dead outcome that reaches the first goal after N units of time, the
@@ -221,21 +224,21 @@ reachable, since the time is in the state and the state at each tick is a new on
 - WC is asked at start states only (Section 5.1); inside an event the actions already chosen may
   make every goal unreachable, and no metric is read there.
 
-### 2.5 The inclusion of the first domain
+### 2.5 The inclusion of the Round domain
 
-- **(M17)** [by hand; statement compiled in scratch]. `IsSync W H r humans stage` with
-  `HasHorizon stage T` gives `IsMain W H r humans (stage = 0) (−T) (1 − T)`: the clauses of the
-  record are those of `IsSync`; `StartStates` follows from `stage_next`; the time and the event
-  times are `IsSync.timeInState` and `IsSync.eventTimes` (proved in
+- **(M17)** [by hand; statement compiled in scratch]. `IsRound W H r humans stage` with
+  `HasHorizon stage T` gives `IsTick W H r humans (stage = 0) (−T) (1 − T)`: the clauses of the
+  record are those of `IsRound`; `StartStates` follows from `stage_next`; the time and the event
+  times are `IsRound.timeInState` and `IsRound.eventTimes` (proved in
   `Trial/Parallel/Relations.lean`), cast from ℤ; coverage gives WC (`Coverage.weak`). A member of
-  the first domain without a time in the state (a state reached by plays with different numbers of
+  the Round domain without a time in the state (a state reached by plays with different numbers of
   rounds) is not a member until the time is added to its states.
-- **The part of the main domain without events of duration 0 is larger than the first domain**
+- **The part of the Tick domain without events of duration 0 is larger than the Round domain**
   [by hand]. It contains forms whose events are not synchronous rounds (the robot need not move
   first; nobody need observe the state), the products by `parA` (two moves of each mover in a joint
   event), and models with WC and without coverage. With the round clauses and coverage the equality
-  holds (`isSync_iff_main`, S): `IsSync` with a time in the state is exactly `IsMain` ∧ `Coverage`
-  ∧ `SyncRounds` ∧ every waypoint move of duration 1.
+  holds (`isRound_iff_tick`, S): `IsRound` with a time in the state is exactly `IsTick` ∧ `Coverage`
+  ∧ `RoundClauses` ∧ every waypoint move of duration 1.
 - **With the round clauses as part of the domain, `parA` leads out of it** [by hand]: a joint event
   has two moves of the robot, of each human and of chance in one round (against the stage clauses);
   the race's draw changes the phase (against `draw_same`); the phase, which holds the pending draw,
@@ -246,14 +249,14 @@ reachable, since the time is in the state and the state at each tick is a new on
 
 ### 2.6 Closure
 
-The clauses of `IsMain` and WC are listed separately, since ruling 59 makes WC fail where the
+The clauses of `IsTick` and WC are listed separately, since ruling 59 makes WC fail where the
 clauses hold.
 
-| Operation | Clauses of `IsMain` | WC | Hypotheses | Status |
+| Operation | Clauses of `IsTick` | WC | Hypotheses | Status |
 |---|---|---|---|---|
-| adding a reach goal | kept | kept | the new believed law legal (as `IsSync.addGoal`) | [by hand] |
-| adding a human (bystander, on `MainModel`) | kept | kept if the new human satisfies it | the new laws are joint laws; the old humans' believed laws keep their marginals | [by hand] |
-| a delay of duration 1 or 0 (a new state in no goal) | kept | kept: C(s₀) = γ_h^d·C(s) > 0, and with (C2a) for every C | none | [by hand]; on the first domain it leads out (`delay_not_wf`) |
+| adding a reach goal | kept | kept | the new believed law legal (as `IsRound.addGoal`) | [by hand] |
+| adding a human (bystander, on `TickModel`) | kept | kept if the new human satisfies it | the new laws are joint laws; the old humans' believed laws keep their marginals | [by hand] |
+| a delay of duration 1 or 0 (a new state in no goal) | kept | kept: C(s₀) = γ_h^d·C(s) > 0, and with (C2a) for every C | none | [by hand]; on the Round domain it leads out (`delay_not_wf`) |
 | inserting a copy of duration 0 (R0) | kept | kept | the copy rule | [by hand] |
 | splitting a wait | leads out (times not whole), except 1 = 0 + 1, which is the insertion | — | — | [by hand] |
 | `parA` | kept | **not kept** for goals that are not persistent; kept under (GP), with a component without events, or with a component decided at once | movers matched (ruling 39), robots and counted humans matched, `ParMatched`; no horizon condition; event times are whole numbers by the predicate | [by hand]; needs the statements of task 2.19 left as `sorry` |
@@ -287,10 +290,11 @@ Notes on the table:
   two rounds of a pair of states have different durations it runs the second component at the
   first one's pace, so the second component's capabilities in the product are not its own. It keeps
   both components' times iff at every reachable pair of start states the two durations agree (as on
-  the first domain). In this sense, and only in it, it leads out of the main domain.
+  the Round domain). In this sense, and only in it, it leads out of the Tick domain.
 - **Decision 16 (b)** asks that an operation does not lead out of its domain. Under ruling 59
-  `parA` is a partial operation on the main domain, as the synchronous product is on the first
-  (ruling 5); the composition axioms quantify over pairs whose product is admissible (Section 5.1).
+  `parA` is a partial operation on the Tick domain, as the synchronous product is on the Round
+  domain (ruling 5); the composition axioms quantify over pairs whose product is admissible
+  (Section 5.1).
 
 ---
 
@@ -301,7 +305,7 @@ Notes on the table:
 - **(C3-t)**, the strict part of (C3) read in time: C^g(s) = 1 if g is attained at time t(s) with
   probability 1 (s ∈ g, or every play reaches g by events of duration 0), and C^g(s) < 1 otherwise.
   Formula (1) in time satisfies it for γ_h < 1 [by hand].
-- **(M2)** [by hand]. *(C1c) and the strict part of (C3) read at states conflict on the main
+- **(M2)** [by hand]. *(C1c) and the strict part of (C3) read at states conflict on the Tick
   domain.* (C1c): the capability depends only on the law of the time at which the goal is first
   reached, in any two situations. A state s ∉ g whose one event, of duration 0, leads into g has
   the hitting time 0 surely, as a state in g has; (C1c) and (C3) give C(s) = 1, the strict part at
@@ -315,7 +319,7 @@ Notes on the table:
 - The delay axioms. Their wording speaks of capabilities, so it is unchanged; what changes is the
   footnote's example and the operations:
 
-| Axiom | First domain | Main domain |
+| Axiom | Round domain | Tick domain |
 |---|---|---|
 | (I6a), (P5a): every capability at s₁ is γ times that at s₂ | the footnote: s₁ → s₂ deterministically, one step | s₁ → s₂ by an event of duration 1 (factor γ_h under (1)); an event of duration 0 gives the factor 1; a random number D of units gives E γ_h^D, every value in (0, 1) |
 | (I6e), (P5e): on realised profiles | profiles scaled by γ, or shifted by ζ ld γ | the same; the profiles are those of Section 2.4 |
@@ -328,7 +332,7 @@ Notes on the table:
 
 ### 3.2 Hitting-time dependence forces f ∘ F linear (point 4)
 
-**(M4)** [a sketch; one step cited]. *On the main domain, let C satisfy (C1c), (C2a), (C3-t),
+**(M4)** [a sketch; one step cited]. *On the Tick domain, let C satisfy (C1c), (C2a), (C3-t),
 (C4-t) and (C5a) (the dependence of (C4) is continuous and strictly increasing), and let the laws
 below be realised. Then there are f, continuous and strictly increasing on [0, 1] with f(0) = 0
 and f(1) = 1, and a ∈ (0, 1), with*
@@ -364,7 +368,7 @@ the reduction of compound events of duration 0, the commutation). (C1a), "the la
 trajectories in two models on one type of states", does not compare A and B, whose trajectories
 pass through different states; (C1d) neither. With (C4b), one dependence for each model, the same
 holds with f and a for each model where A and B lie in one model [a sketch]. Realisation: the laws
-of steps 2 to 5 are realised on the main domain (events of duration 0 with any probabilities;
+of steps 2 to 5 are realised on the Tick domain (events of duration 0 with any probabilities;
 values filling [0, 1], Section 3.3). By (M2) the strict part of (C3) cannot be read at states
 here.
 
@@ -392,18 +396,18 @@ The second row satisfies Proposition 1's conditions (F(f(0)) = 0, F(f(1)) = 1/2 
   of the domain, not for the profile at a given state; (PE3)'s proof needs a change for it
   (Section 3.6).
 - **Proposition 1** works on an interval: the realised values are [0, 1], so the representation of
-  lotteries applies on the laws on [0, 1], not on [0, γ] only; on the main domain it is (M4).
+  lotteries applies on the laws on [0, 1], not on [0, γ] only; on the Tick domain it is (M4).
 - **(I2)**: (I2a) (continuous jointly in all entries) and (I2b) (in one entry) have content on all
   of [0, 1]: a goal whose capability approaches 1 from below and a goal that is attained now are
   near.
 - **(M7)** [by hand, from a sketch of the lexicographic form]. *(I6n) conflicts with (I2a) on the
-  main domain.* (I6n): write a profile as 1ᵏ + x with k entries 1 and the entries of x below 1;
+  Tick domain.* (I6n): write a profile as 1ᵏ + x with k entries 1 and the entries of x below 1;
   scaling x by γ keeps the order of powers. With (I1a) (one dependence on the multiset of
   capabilities), (I2a), (I4b) (an entry 0 changes nothing) and scaled profiles realised for every
   small γ (Section 2.4), (I6n) gives I(1ᵏ + x) < I(1ᵏ′ + x′) whenever k < k′ [a sketch]. Take
   k = 1, k′ = 2, x = (y, y), x′ empty: I(1, y, y) < I(1, 1) for all y < 1, but by (I2a)
   I(1, y, y) → I(1, 1, 1) > I(1, 1, 0) = I(1, 1) as y → 1. Under WC k = 0 is allowed and the same
-  argument runs with (y, y) against (1). With the gap of the first domain, I = k + S/(1 + S),
+  argument runs with (y, y) against (1). With the gap of the Round domain, I = k + S/(1 + S),
   S = Σ x^ζ, satisfies (I1a) to (I5a) and (I6n) [by hand, earlier].
 - **(M8)** [by hand; the scaling and translation theorems cited]. *Under WC the printed delay
   axioms have content.* With (1) and (2):
@@ -413,7 +417,7 @@ The second row satisfies Proposition 1's conditions (F(f(0)) = 0, F(f(1)) = 1/2 
     is kept under every scaling; by the scaling theorem (Roberts 1980, which the paper cites;
     Aczél 1966, Section 3.1) [cited] f is a·x^r + b, −a·x^(−r) + b or a·ln x + b on (0, 1];
     f(0) = 0 (from (I4b)) and continuity at 0 leave f = αx^ζ (with (I5), ζ > 1). The third claim
-    of Proposition 2 then follows from the printed (I6), which on the first domain is empty. For a
+    of Proposition 2 then follows from the printed (I6), which on the Round domain is empty. For a
     C of the form (M4) with f not a power the premise "every capability γ times" is realised only
     for special profiles [open].
   - (P5a): the same gadget scales every capability of every counted human; with (2) every I_h moves
@@ -422,8 +426,8 @@ The second row satisfies Proposition 1's conditions (F(f(0)) = 0, F(f(1)) = 1/2 
     WC [cited]. The paper's (3) satisfies it (P moves by ξδ).
   - (I6d), (P5d): the delay is in the domain, with the factor γ_h and its powers only. With (A-I)
     the sure case: f(γ_h x) = κ·f(x), which leaves the log-periodic family
-    f(x) = x^ζ·Θ(log_{γ_h} x), Θ of period 1 [a sketch, the first-domain argument with sure
-    gadgets, by hand, earlier, on the main domain's profiles]; for P, invariance under the shifts
+    f(x) = x^ζ·Θ(log_{γ_h} x), Θ of period 1 [a sketch, the Round-domain argument with sure
+    gadgets, by hand, earlier, on the Tick domain's profiles]; for P, invariance under the shifts
     by multiples of λζ ld γ_h [a sketch].
   - (T7c) and (L4b) stay empty: the premise asks the scaling at every state of the plays, terminal
     states included, and at a terminal state WC is coverage, so some goal has capability 1 there,
@@ -437,7 +441,7 @@ their times t_u and durations d_u (a terminal state counting one unit, Section 5
 T(s_{≥t}) = −ld Σ_u γ_r^(t_u − t_t)·[d_u]·2^(−η P(s_u)),  [d] = 1 + γ_r + … + γ_r^(d−1),
 
 so [0] = 0 and [1] = 1: T = −ld Σ_k γ_r^k·2^(−η P(x_{t+k})) over the ticks k, x_τ the state at the
-tick. L = −ld E (Σ …)^ρ, with this inner sum. On the first domain every d_u is 1 and t_u − t_t =
+tick. L = −ld E (Σ …)^ρ, with this inner sum. On the Round domain every d_u is 1 and t_u − t_t =
 u − t: the paper's (4) exactly [by hand]. Decision 2 (ρ = 1, ∫ e^(−ω_r τ) 2^(−η P(x_τ)) dτ in
 continuous time): for a P constant on each tick the integral is the tick sum times
 (1 − γ_r)/ω_r with γ_r = e^(−ω_r), so T and L (ρ = 1) differ from it by the constant
@@ -451,7 +455,7 @@ continuous time): for a P constant on each tick the integral is the tick sum tim
 - With d ∈ {0, 1}, (T1-w) and (T0-w) together say that T depends only on the tick sequence
   (P(x_{t+k}))_k [by hand]. On waits in ℕ one would add the merge
   Φ(a ++ (x, d + d′) :: b) = Φ(a ++ (x, d) :: (x, d′) :: b).
-- **(T2-w)** to **(T8-w)**: the first-domain statements (T2) to (T8) applied to the tick
+- **(T2-w)** to **(T8-w)**: the Round-domain statements (T2) to (T8) applied to the tick
   sequence: continuity and monotonicity in each tick value; independence of a common value at the
   same tick (the same time, not the same index of state); (T4-w) a final tick with a value that
   grows without bound; (T5-w) prepending a tick (prepending a state of duration 0 changes nothing,
@@ -465,7 +469,7 @@ continuous time): for a P constant on each tick the integral is the tick sum tim
 
 **What the paper's formulas do** [by hand]: (4) in time-weighted form satisfies (T0-w), (T1-w),
 (T2-w), (T3-w), (T5-w), (T6-w) (γ_r < 1) and (T7-w) (adding δ to every value adds ηδ), and (T4-w)
-(the last term tends to 0); it fails (T8-w) for the reason it fails (T8a) on the first domain (the
+(the last term tends to 0); it fails (T8-w) for the reason it fails (T8a) on the Round domain (the
 models A and A × A have unit durations and the same tick sequences), and L fails (L5-w) with it.
 (4) read per state (every state weighted 1, γ_r to the power of its index) fails (T0-w).
 
@@ -489,7 +493,7 @@ L are not (Section 3.5, (M12)).
 
 **(R0), insertion** [proposed]. The operation `insertCopy A` on a member: before each start state x
 with `A x` an event of duration 0 with one outcome (singleton menus, the robot's and the humans'
-actions of the inserted round fixed as in `SyncModel.delay`), to a copy x̂ of x that has x's round,
+actions of the inserted round fixed as in `RoundModel.delay`), to a copy x̂ of x that has x's round,
 time and goal membership; the robot's policy, the believed laws and the weights are transported to
 x̂. (R0): in the refined model with the transported policy, C, I and P at x and at x̂ equal C, I and
 P at x in the original, T of the image of a play equals T of the play, L at x is unchanged, and so
@@ -507,14 +511,14 @@ is the robot's policy where it is computed by (5).
   (1) at duration 0; the profiles agree; x has duration 0 and contributes nothing; the robot's
   values agree where (7) is read with [d] (V(s) = [d]·U(s) + γ_r^d·E V(s′)). *(4) read per state
   fails (R0)* (example below).
-- **(M11)** [by hand]. *Splitting a wait.* On the main domain a wait of 1 splits only into 0 + 1,
+- **(M11)** [by hand]. *Splitting a wait.* On the Tick domain a wait of 1 splits only into 0 + 1,
   which is the insertion; a split into halves leads out (times not whole). On the variant with waits
   in ℕ, splitting a wait of n ≥ 2 by a copy is an operation, and it changes T for every chain of
   levels with (C3-t), strict monotonicity of the dependence on sure laws ((C5c)), (I2), (P2) and
   (T2): for a goal attained surely at the end of the wait, with ψ the dependence at a sure event
   of duration 1, C(x) = ψ(ψ(1)) < ψ(1) = C(x′), since ψ(1) < 1 and ψ is strictly increasing; hence
   P(x′) > P(x), and by the merge and (T2) T rises. The candidate as worded by ruling 56 ("or
-  splitting a wait") therefore holds on the main domain only because it reduces to insertion there.
+  splitting a wait") therefore holds on the Tick domain only because it reduces to insertion there.
 - **(M12)** [by hand]. *Commuting an event of duration 0 with a wait is not a refinement*: it keeps
   the law of the hitting time and so C at the root (by (C1c)), but it reveals the outcome a unit of
   time earlier, which changes P at the ticks and so T and L (models E and E′ of Section 3.4).
@@ -531,16 +535,16 @@ is the robot's policy where it is computed by (5).
 | a wait of 2 from x to y (waits in ℕ), C^{G₁}(x) = 1/4 | 209/136 | — |
 | the same wait split by a copy x′ at time 1, C^{G₁}(x′) = 1/2 | 997/680 | — |
 
-### 3.6 (I7-Z), (PE3) and (P8-Z) on the main domain (point 8)
+### 3.6 (I7-Z), (PE3) and (P8-Z) on the Tick domain (point 8)
 
-- **(M13)** [by hand]. *(PE2) holds on the main domain*: for Γ² decided at once at r² (one event of
+- **(M13)** [by hand]. *(PE2) holds on the Tick domain*: for Γ² decided at once at r² (one event of
   duration 0, static outcomes t²) and a state s¹ whose next event has duration 1 (or that is
   terminal), C^{g¹×g²}(s¹, r²) = C^{g¹}(s¹)·C^{g²}(r²) for every g¹, persistent or not, under (1)
   in time. The event of r² happens at time t, before s¹'s; if r² ∈ g² all states of Γ² are in g²;
   otherwise C^{g²}(r²) = Pr(t² ∈ g²), with no discount since the duration is 0. The proviso is
   needed as in continuous time: with an event of duration 0 also at s¹ the joint event of ruling 55
   gives 0 against 1/2 for g¹ = {s¹} (task 2.19, `TieExample`).
-- **(PE3) carries over, with γ_h in place of the rate** [by hand]. *On the main domain (A-I) and
+- **(PE3) carries over, with γ_h in place of the rate** [by hand]. *On the Tick domain (A-I) and
   (I7-Z) (I(s¹, r²) = I(s¹) + I(r²) on `parA` with Γ² decided at once, at the states s¹ of the
   proviso) imply I = λ ld Σ_g C^ζ on every realised profile; with (I5), ζ > 1.* The proof's steps:
   1. Profiles at the states s¹ of the proviso. In continuous time a clock gives every value in
@@ -572,10 +576,10 @@ is the robot's policy where it is computed by (5).
 **(GP)** [proposed]: along every play, once a goal's target is reached the play stays in it. Read
 from every state, this is `Persistent` (`Trial/Parallel/Clocks.lean`: every move from a state in
 the target lands in it) for every goal of every counted human, `GoalsPersistent`
-[compiled in scratch]. The first domain's form, a goal set whose every legal round from a
+[compiled in scratch]. The Round domain's form, a goal set whose every legal round from a
 non-terminal state in a goal lands in it, is this on the interpretation, since a sub-move keeps the
 round state (statement for phase 2, S). `Persistent` is taken as the form: it is on event game
-forms, so it covers the main domain and `parA`. A weaker reading, (GP-π), asks it only along plays
+forms, so it covers the Tick domain and `parA`. A weaker reading, (GP-π), asks it only along plays
 of positive probability under the robot's policy and the believed behaviour for that goal; it is a
 predicate on admissible pairs, and the closure below holds with it too.
 
@@ -587,13 +591,13 @@ predicate on admissible pairs, and the closure below holds with it too.
 - **(M14)** [by hand]. *Under (GP), WC is closed under `parA` and the synchronous product* (Section
   2.6), and pair goals of persistent goals are persistent; (GP) is kept by adding a persistent goal,
   by the delay (moves from goal states are unchanged) and by `insertCopy` (the copy rule).
-- **(M15)** [by hand, from (PE1)]. *(PE1) holds on the main domain*: for persistent goals and
+- **(M15)** [by hand, from (PE1)]. *(PE1) holds on the Tick domain*: for persistent goals and
   product policies, C^{g¹×g²} = E γ_h^(max(τ₁, τ₂)) ≥ E γ_h^(τ₁ + τ₂) = C^{g¹}·C^{g²}
   (independence), with equality iff almost surely one of the two times is 0 or never (γ_h < 1).
   So (2) violates (I7) on `parA` also for persistent goals when γ_h < 1, and satisfies it there
   when γ_h = 1 (then the capabilities multiply), which violates (C3-t).
 - **(M16)** [by hand]. *What (GP) does to the conflicts of (I7) with the levels below.* The conflict
-  on the first domain (no C and I satisfy (C2a), (C3w), (C4a), (I1a), (I2a), (I4a) and (I7o), with
+  on the Round domain (no C and I satisfy (C2a), (C3w), (C4a), (I1a), (I2a), (I4a) and (I7o), with
   the models A, B and B × B) has no instance among (GP) models: in B the goal {s} is left at the
   next step. What remains on (GP) models is the conflict with the strict part of (C3): a root with
   a goals of all states and k goals whose set is the one final state (reached after one unit of
@@ -609,7 +613,7 @@ predicate on admissible pairs, and the closure below holds with it too.
 ### 3.8 The conflicts of (I7) remain
 
 **(M18)** [by hand]. The models A, B and B × B satisfy coverage, have unit durations and agree with
-their products by `parA` (task 2.19 (c), stated, not proved), so they are members of the main
+their products by `parA` (task 2.19 (c), stated, not proved), so they are members of the Tick
 domain, and the conflict of (I7) (in the reading (I7p), on `parA`) with (C2a), (C3w), (C4-t),
 (I1a), (I2a), (I4a) holds there: a larger domain adds instances and removes none (decision 16
 (a)). (C4-t) suffices since only events of duration 1 occur. The same holds for the reading with
@@ -617,11 +621,11 @@ domain, and the conflict of (I7) (in the reading (I7p), on `parA`) with (C2a), (
 
 ---
 
-## 4. Which statements of part (e) change on the main domain
+## 4. Which statements of part (e) change on the Tick domain
 
-"Paper" is the paper's formula read on the main domain ((1) in time, (2), (3), (4) time-weighted).
+"Paper" is the paper's formula read on the Tick domain ((1) in time, (2), (3), (4) time-weighted).
 
-| Axiom | Reading on the first domain | Reading on the main domain | Paper there |
+| Axiom | Reading on the Round domain | Reading on the Tick domain | Paper there |
 |---|---|---|---|
 | (C1c) law of the hitting time | as stated | the same; the hitting time is a time | satisfies |
 | (C1a) law of the trajectories, one type of states | as stated | the same; it does not compare a model with its refinement | satisfies |
@@ -667,50 +671,50 @@ domain, and the conflict of (I7) (in the reading (I7p), on `parA`) with (C2a), (
 | Point | Working default | Source |
 |---|---|---|
 | Clauses of the domain | the brief's list: record, one robot, time, waits 0 or 1, event times, start states, WC; no round clauses | the brief; ruling 59 |
-| Where WC is asked | at start states | coverage of the first domain (stage 0) |
+| Where WC is asked | at start states | coverage of the Round domain (stage 0) |
 | WC, which capability | the reach probability (weight 1) under the robot's policy and the believed behaviour for the goal | ruling 59 (a); equal to "positive capability" under (C2a) |
 | Durations | fixed when an event starts (`EventTimes`) | `parA`'s hypotheses |
-| Time | `t : X → ℤ`, cast to K | the first domain's time −T |
-| The duration of a terminal state in T | one unit | the paper's (4) on the first domain |
+| Time | `t : X → ℤ`, cast to K | the Round domain's time −T |
+| The duration of a terminal state in T | one unit | the paper's (4) on the Round domain |
 | "One-shot" in (T8), (L5) | every play from the state ends one unit of time later | ruling 56 point 2 |
 | (T0-w) | part of the duration-weighted reading | ruling 56 point 4: "a state that lasts no time contributes nothing" |
 | Composition axioms under WC | for pairs whose product is admissible | ruling 5 (the synchronous product is partial); decision 16 (b) |
 | (GP), its form | `Persistent` for every goal of every counted human; (GP-π) a second reading | ruling 59 (b) |
-| Operations that add states or humans | on the type `MainModel` | as `SyncModel.addHuman`, `SyncModel.delay` |
-| Where the readings of part (e) on the main domain live | a public trial file over the general objects | the statements of part (e) are not trial files yet |
+| Operations that add states or humans | on the type `TickModel` | as `RoundModel.addHuman`, `RoundModel.delay` |
+| Where the readings of part (e) on the Tick domain live | a public trial file over the general objects | the statements of part (e) are not trial files yet |
 
 ### 5.2 Questions without a working default (rule 36)
 
-- **QM1. Should the main domain ask that every event is a synchronous round** (the robot moves
+- **QM1. Should the Tick domain ask that every event is a synchronous round** (the robot moves
   first, then each human once, then chance; everyone sees the state when a round starts)? Ruling
-  56 says both that the first domain is the main domain's part without events of duration 0 and
+  56 says both that the Round domain is the Tick domain's part without events of duration 0 and
   that the product is `parA`. With synchronous rounds the first statement holds exactly, but `parA`
   as built (a joint event is two rounds in a row, and the product's state holds a pending draw that
   nobody sees) is outside the domain, and a simpler product in rounds would be needed. Without them
-  (the brief's list, used here) `parA` stays inside, and the first domain is a strict part of the
-  events of duration 1. Not blocking: phase 2 states both predicates (`IsMain`, and `IsMain` with
-  `SyncRounds`).
+  (the brief's list, used here) `parA` stays inside, and the Round domain is a strict part of the
+  events of duration 1. Not blocking: phase 2 states both predicates (`IsTick`, and `IsTick` with
+  `RoundClauses`).
 - **QM2. What should the refinement axiom say about splitting a wait?** Adding an instant at which
   nothing happens changes no metric of the paper's formulas in time-weighted form. Cutting a long
   wait into two shorter ones, with a state in between, cannot leave power unchanged if power grows
-  strictly with capability, because in the middle of a wait the goal is nearer (M11). On the main
+  strictly with capability, because in the middle of a wait the goal is nearer (M11). On the Tick
   domain only the first operation exists, so the question matters for any later domain with longer
   or finer waits. Not blocking: (R0) is stated with insertion only, and splitting as a finding.
 - **Answered (13 December 2026, ruling 62).** QM2: the instant reading. T reads P at every
   instant, with the time already waited a part of the state, so that splitting a wait inserts the
   state one unit into the wait; the axiom of time refinement covers insertion and splitting. QM1:
-  the working default stands (no round clauses); the first domain is contained in the main domain.
+  the working default stands (no round clauses); the Round domain is contained in the Tick domain.
 
 ### 5.3 Choices to revisit (made by this note for the trial; easy to reverse)
 
-1. The file names of Section 1 and the namespace `SafeAgents.MainExample`.
-2. `IsMain` repeats the clauses of `IsSync` on the record instead of being defined through it.
-3. The witnesses `start`, `t`, `τ` as arguments of `IsMain`, as `stage` is of `IsSync`.
+1. The file names of Section 1 and the namespace `SafeAgents.TickExample`.
+2. `IsTick` repeats the clauses of `IsRound` on the record instead of being defined through it.
+3. The witnesses `start`, `t`, `τ` as arguments of `IsTick`, as `stage` is of `IsRound`.
 4. `WeakCoverage` with the weight 1 and the continuation 0 at terminal states.
-5. `MainModel` with `dur : St → Bool`, not a law.
+5. `TickModel` with `dur : St → Bool`, not a law.
 6. The tick reading of T (each unit of time weighted γ_r^k), not the integral of decision 2, which
    differs by a constant.
-7. `insertCopy` with the inserted round's actions given as arguments, as in `SyncModel.delay`.
+7. `insertCopy` with the inserted round's actions given as arguments, as in `RoundModel.delay`.
 
 ---
 
@@ -718,9 +722,9 @@ domain, and the conflict of (I7) (in the reading (I7p), on `parA`) with (C2a), (
 
 - The product in rounds of Section 2.5 (QM1); a variant of `parA` without the pending draw (task
   2.19, Section 10.5); products of more than two components.
-- The proofs of the statements of task 2.19 that `parA_isMain` needs (`parA_wf`, `parA_rankLaw`,
+- The proofs of the statements of task 2.19 that `parA_isTick` needs (`parA_wf`, `parA_rankLaw`,
   `parA_timeInState`, `parA_waypointBeforeEnd`).
-- The metrics of levels I to L on `parA` as objects, and the robot's policy (5) on the main domain
+- The metrics of levels I to L on `parA` as objects, and the robot's policy (5) on the Tick domain
   beyond the remark in (M10).
 - The waits in ℕ or on a finer grid as a domain; decision 2's continuous time (Stage 7).
 - Goals of trajectories as data (task 2.2), for the reading of (GP) on them.
@@ -728,11 +732,11 @@ domain, and the conflict of (I7) (in the reading (I7p), on `parA`) with (C2a), (
   of the drafts of part (e); the entries in `Trial/README.md`, `NAMES.md`, the plan, `DECISIONS.md`
   (ruling 59) and the audit, which the main session makes.
 
-**Size of phase 2 (estimate).** `MainDomain.lean`: about 15 declarations, 300 to 450 lines (the
-inclusion and `addGoal` are proofs by clauses). `MainModel.lean`: about 12 declarations, 400 to
-600 lines (the interpretation and three operations, mostly statements). `MainProduct.lean`: about 7
+**Size of phase 2 (estimate).** `TickDomain.lean`: about 15 declarations, 300 to 450 lines (the
+inclusion and `addGoal` are proofs by clauses). `TickModel.lean`: about 12 declarations, 400 to
+600 lines (the interpretation and three operations, mostly statements). `TickProduct.lean`: about 7
 statements, 150 to 250 lines, most with `sorry` (they rest on the sorried lemmas of task 2.19).
-`MainReadings.lean`: about 25 definitions and statements, 400 to 600 lines. `MainExamples.lean`:
+`TickReadings.lean`: about 25 definitions and statements, 400 to 600 lines. `TickExamples.lean`:
 about 25 declarations, 300 to 450 lines of data and kernel evaluations. Together about 85
 declarations, 1,550 to 2,350 lines; two working runs of an agent.
 
@@ -740,7 +744,7 @@ declarations, 1,550 to 2,350 lines; two working runs of an agent.
 
 ## 7. Findings
 
-1. **The first domain is a strict part of the main domain's events of duration 1** (Section 2.5).
+1. **The Round domain is a strict part of the Tick domain's events of duration 1** (Section 2.5).
    Ruling 56's "its part without events of duration 0" holds only with the round clauses and
    coverage, and with the round clauses `parA` leads out (QM1).
 2. **Durations must be fixed when an event starts** (Section 2.1): `parA`'s `EventTimes` needs it;
@@ -755,7 +759,7 @@ declarations, 1,550 to 2,350 lines; two working runs of an agent.
    event lasts one unit of time, a goal not containing it has capability at most γ_h. (PE3)'s proof
    needs one change for it and then carries over (M13).
 6. **Splitting a wait fails for every strictly monotone chain** where it is an operation (waits in
-   ℕ), and is the insertion on the main domain (M11); waits in ℕ and in {0, 1} differ for T and L
+   ℕ), and is the insertion on the Tick domain (M11); waits in ℕ and in {0, 1} differ for T and L
    (Section 2.3). Commuting an event of duration 0 with a wait keeps C and changes T and L (M12).
 7. **Under ruling 59 `parA` is partial** (WC fails for goals that are not persistent), against the
    letter of decision 16 (b); (GP) restores the closure (M14).
@@ -772,7 +776,7 @@ declarations, 1,550 to 2,350 lines; two working runs of an agent.
 Five trial files, about 2,820 lines; every file compiles against the library as it is, the core
 unchanged. Marks: [proved] in Lean; [stated] with `sorry` (rule 37); [proposition] a claim stated as
 a `def … : Prop` whose proof is not attempted (no `sorry`); [evaluated] by the kernel over ℚ
-(`decide +kernel`). `MainReadings.lean` imports the helpers of part (e) in
+(`decide +kernel`). `TickReadings.lean` imports the helpers of part (e) in
 `Trial/Power/Axioms/Common.lean` (`valueLaw`, `RaisesLaw`, `NearLaw`, `NearList`, `NearProfile`),
 which must be in the library with it.
 
@@ -780,50 +784,50 @@ which must be in the library with it.
 
 | File | Lines | `sorry` |
 |---|---|---|
-| `Trial/Power/MainDomain.lean` | 609 | 0 |
-| `Trial/Power/MainModel.lean` | 453 | 6 |
-| `Trial/Parallel/MainProduct.lean` | 406 | 7 |
-| `Trial/Power/MainExamples.lean` | 695 | 0 |
-| `Trial/Power/MainReadings.lean` | 659 | 2 |
+| `Trial/Power/TickDomain.lean` | 609 | 0 |
+| `Trial/Power/TickModel.lean` | 453 | 6 |
+| `Trial/Parallel/TickProduct.lean` | 406 | 7 |
+| `Trial/Power/TickExamples.lean` | 695 | 0 |
+| `Trial/Power/TickReadings.lean` | 659 | 2 |
 | Total | 2,822 | 15 |
 
 ### 8.2 What is proved and what is stated
 
-- `MainDomain.lean`. [Proved]: every item of Section 1.1, `isSync_iff_main` included (marked S;
+- `TickDomain.lean`. [Proved]: every item of Section 1.1, `isRound_iff_tick` included (marked S;
   it takes the time in the state and the event times as hypotheses, over scalars of characteristic
   0); `Coverage.weak` with one more hypothesis (8.3, item 1); `WeakCoverage.paper_finite` under
   the name `WeakCoverage.paper_pos` (with weak coverage, the sum over the listed goals of a
   counted human of the capabilities to a natural power ζ is positive at every start state, for a
   profile that is a policy and move weights in (0, 1]). Beyond the table: `EventPersistent` and
-  `Persistent.eventPersistent`, `InMainDomain`, `IsSync.startStates`, `IsSync.syncRounds`,
-  `IsSync.mainAdm`, `gac_pos`, `gac_nonneg`, `gacBelow_pos`, `gacBelow_nonneg`,
-  `HumanModel.cap_listed`, `IsMain.cap_nonneg`.
-- `MainModel.lean`. [Proved]: the definitions of Section 1.2, `toGame_hold_waypoint`,
-  `toGame_hold_sub`, `ofSync_toGame`, `ofSync_wf`, `delay_wf`, `insertCopy_wf` and the copy rule
-  `insertCopy_target`. [Stated]: `toWorld_isMain`, `addHuman_weak`, `delay_weak`,
+  `Persistent.eventPersistent`, `InTickDomain`, `IsRound.startStates`, `IsRound.roundClauses`,
+  `IsRound.tickAdm`, `gac_pos`, `gac_nonneg`, `gacBelow_pos`, `gacBelow_nonneg`,
+  `HumanModel.cap_listed`, `IsTick.cap_nonneg`.
+- `TickModel.lean`. [Proved]: the definitions of Section 1.2, `toGame_hold_waypoint`,
+  `toGame_hold_sub`, `ofRound_toGame`, `ofRound_wf`, `delay_wf`, `insertCopy_wf` and the copy rule
+  `insertCopy_target`. [Stated]: `toWorld_isTick`, `addHuman_weak`, `delay_weak`,
   `insertCopy_weak` (the last two marked P), and `delay_cap`, `insertCopy_cap` (under formula (1)
   in time a delay multiplies the capabilities by the factor of its duration, an insertion leaves
   them unchanged). These proofs need the correspondence between a round of the interpretation and
-  a step of the model (`SyncForm.toGame_nextWaypointAt`) and the laws of the interpretation
-  (`SyncForm.toGame_wf`), statements of the first domain left with `sorry`, and a transfer of
+  a step of the model (`RoundForm.toGame_nextWaypointAt`) and the laws of the interpretation
+  (`RoundForm.toGame_wf`), statements of the Round domain left with `sorry`, and a transfer of
   capabilities along an embedding of states, which the library does not have.
-- `MainProduct.lean`. [Proved]: `parTime_cast`, `parEventTime_cast`, `FinDist.race_charges`,
+- `TickProduct.lean`. [Proved]: `parTime_cast`, `parEventTime_cast`, `FinDist.race_charges`,
   `parPre_charges`, and `parA_startStates`: the start states of `parA` are the phases `fresh`,
   `pend₁`, `pend₂` (a claim of Section 2.6). [Stated]: the items of Section 1.3, with
   `parA_eventPersistent` in place of `parA_persistent` and `parA_weak_of_persistent` read at
   `parFreshStart` (8.3, items 2 and 3).
-- `MainExamples.lean`. [Evaluated]: models A and B as members (`MainModel`), with the capability
+- `TickExamples.lean`. [Evaluated]: models A and B as members (`TickModel`), with the capability
   1/4 at the root in both and 1/2 at `a`; the three dependences of Section 3.2 (1/4 and 1/4,
   1/4 and 1/8, 1/8 and 1/8); every number of the tables of Sections 3.4 and 3.5; the pair of
   Section 2.6 (component capabilities γ_h and γ_h², all four pair capabilities 0);
   `PendingExample` and `PersistExample` (8.3). `PersistExample.not_persistent` is a theorem.
-- `MainReadings.lean`. The readings are on the general objects of `Trial/Power/Objects.lean`, over
-  situations `MainSit` (a model with the witnesses of `IsMain` and the robot's planned policy,
-  the basis of ruling 63; no other basis is stated here), with `MainSit.par` for the race product
-  and `MainModel.sit` for the type. Every reading of Section 1.4 is a definition, with
+- `TickReadings.lean`. The readings are on the general objects of `Trial/Power/Objects.lean`, over
+  situations `TickSit` (a model with the witnesses of `IsTick` and the robot's planned policy,
+  the basis of ruling 63; no other basis is stated here), with `TickSit.par` for the race product
+  and `TickModel.sit` for the type. Every reading of Section 1.4 is a definition, with
   `EventDuration` (a Prop) for `eventDuration`. [Stated]: `FindingC3StatesC1c` (M2),
-  `FindingC4aC3t` (M3). [Proposition]: `MainFirstTheoremGAC` (M4), `FindingI6nI2aMain` (M7),
-  `FindingI6aPowerWC`, `FindingP5aExpWC` (M8), `MainZ2`, `MainP8Z` (M13). [Proved]:
+  `FindingC4aC3t` (M3). [Proposition]: `TickFirstTheoremGAC` (M4), `FindingI6nI2aTick` (M7),
+  `FindingI6aPowerWC`, `FindingP5aExpWC` (M8), `TickZ2`, `TickP8Z` (M13). [Proved]:
   `FindingSplitConflict` (marked S), the inequality ψ(ψ(1)) < ψ(1) on which (M11) rests.
 
 ### 8.3 Findings
@@ -847,9 +851,9 @@ which must be in the library with it.
    capability 0 [evaluated]. The start states of the product also include pairs at which a
    component is not at a start state. Corrected: WC at `parFreshStart`, the start states with no
    pending draw and both components at start states (`parA_weak_of_persistent` [stated]). Read as
-   a clause at every start state, WC makes `parA` partial on the main domain also under (GP).
-4. **`syncProd_isMain` needs no hypothesis on the horizons** (against Section 1.3); it needs the
-   round clauses (`SyncRounds`) of both components, since `syncProd` reads their stages, and the
+   a clause at every start state, WC makes `parA` partial on the Tick domain also under (GP).
+4. **`syncProd_isTick` needs no hypothesis on the horizons** (against Section 1.3); it needs the
+   round clauses (`RoundClauses`) of both components, since `syncProd` reads their stages, and the
    owners of simultaneous draws matched (`OwnersMatch`) [stated].
 5. **Under the instant reading of ruling 62 the split of Section 3.5 leaves T unchanged in the
    example**: the unsplit wait of 2, read at every unit of time with the time already waited in the
@@ -858,10 +862,11 @@ which must be in the library with it.
 
 ### 8.4 Choices to revisit (phase 2)
 
-1. The name of the domain (`IsMain`, "the main domain") is a working name (ruling 56); the file
-   names of Section 1 and the namespace `SafeAgents.MainExample` are as proposed.
+1. The name of the domain (`IsMain`, "the main domain") was a working name (ruling 56); ruling 83
+   names it the Tick domain (`IsTick`), and the file names of Section 1 and the namespace
+   `SafeAgents.TickExample` follow.
 2. Items 2 to 7 of Section 5.3 stand as made there.
-3. The weights of new states: a delay gives its new state the weight 1, as `SyncModel.delay`; an
+3. The weights of new states: a delay gives its new state the weight 1, as `RoundModel.delay`; an
    insertion keeps the old weight on the originals. The original of a state in `insertCopy` is
    `(s, false)` and its copy `(s, true)`; the copy of a state that is not refined is not reached.
 4. `parEventTime` outside a joint event is the later of the winner's event time and the other
@@ -870,10 +875,10 @@ which must be in the library with it.
    from the weight's support would avoid the unreachable pairs, not the pending ones (8.3, item 3).
 6. The readings are on the general objects with one family of discount rules for all situations
    (`RuleFamily`), fixed with the readings.
-7. The counted humans are the record's relevant humans, the list of `IsMain`, and not empty where
+7. The counted humans are the record's relevant humans, the list of `IsTick`, and not empty where
    an aggregate is read; the last state of a play counts one unit of time.
 8. (R0) is stated at levels C, I, P (at a state and its copy) and L (at the state), with the
-   humans' policies transported (`MainModel.insertHumanPolicy`); its part at level T needs the
+   humans' policies transported (`TickModel.insertHumanPolicy`); its part at level T needs the
    image of a play in the refined model, which is not defined.
 9. (M11) is stated at level C only, as the inequality it rests on; waits in ℕ are not a domain of
    the trial.

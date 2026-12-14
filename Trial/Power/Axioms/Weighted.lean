@@ -4,7 +4,7 @@ import Trial.Power.Axioms.L
 # Trial: the axioms of aggregation across humans for weighted players
 
 In a coarse model a player that stands for a group of humans carries a weight (ruling 58: the
-weights are in the modeller's record, default 1; the first domain is unweighted).  This file
+weights are in the modeller's record, default 1; the Round domain is unweighted).  This file
 states weighted versions of the axioms of level P, and of those of the levels T and L that
 aggregate across humans.
 
@@ -12,18 +12,18 @@ aggregate across humans.
   Sections 6.8 and 8.1a).  The record has a weight for each counted player (`HumanModel.weight`),
   which the general objects of the levels P, T and L may read.  On the general layer the
   realised weighted profiles take the record's weights (`WPPAtGen`, `WTPAtGen`, `WLPAtGen`, under
-  `HumanModel.PosWeights`), and the readings of the namespace `Weighted` apply to them.  The first
-  domain is unweighted, so its weighted objects (`SyncWPPObject`, `SyncWTPObject`,
-  `SyncWLPObject`) keep the weights as an explicit argument `wt : Fin n → K`.  **The link**: `wt`
+  `HumanModel.PosWeights`), and the readings of the namespace `Weighted` apply to them.  The Round
+  domain is unweighted, so its weighted objects (`RoundWPPObject`, `RoundWTPObject`,
+  `RoundWLPObject`) keep the weights as an explicit argument `wt : Fin n → K`.  **The link**: `wt`
   are the weights of the counted players of the interpreted record with those weights,
-  `M.toHumanModelW wt` (`toHumanModelW_weight`); with the weights 1 it is the record of the first
+  `M.toHumanModelW wt` (`toHumanModelW_weight`); with the weights 1 it is the record of the Round
   domain (`toHumanModelW_one`); admissible weights (`WeightsOK`) are the positive weights of that
   record (`weightsOK_iff`).  The unweighted object of a weighted one is its value at the weights 1
   (`atUnit`); the readings of `P.lean`, `T.lean` and `L.lean` apply to it.
 * **Which axioms.**  Where T reads P and L reads T (the order of `T.lean` and `L.lean`), the
   weights enter through P only.  Where the aggregate across humans is taken last, it has the type
-  of T or L and reads the individual trajectory powers (`SyncITPObject`) or the individual
-  long-term powers (`SyncILPObject`); its axioms are those of level P with that input.  So one
+  of T or L and reads the individual trajectory powers (`RoundITPObject`) or the individual
+  long-term powers (`RoundILPObject`); its axioms are those of level P with that input.  So one
   list of readings on realised *weighted profiles*, multisets of pairs (weight, value), serves
   the three levels: with `WPPAt` (pairs of a weight and an individual power), `WTPAt` (pairs of
   a weight and an individual trajectory power along a possible play) and `WLPAt` (pairs of a
@@ -35,7 +35,7 @@ aggregate across humans.
 * **Proved**: `Weighted.axiomP1a_atUnit` (the weighted (P1a) gives (P1a) for the unweighted
   object), `Weighted.axiomSplit_eq`; the link (`toHumanModelW_weight`, `toHumanModelW_one`,
   `weightsOK_iff`).
-* *Scope.* The readings on profiles, and those on models of the first domain, are unchanged; the
+* *Scope.* The readings on profiles, and those on models of the Round domain, are unchanged; the
   realisations on the general layer are new.
 -/
 
@@ -46,37 +46,37 @@ variable {K : Type}
 /-! ### Weighted objects -/
 
 /-- **present aggregate power with weights**: `val M πr wt who s`, the weights `wt` of the
-humans being those of the record `M.toHumanModelW wt` (`SyncModel.toHumanModelW_weight`) -/
-structure SyncWPPObject (K : Type) where
+humans being those of the record `M.toHumanModelW wt` (`RoundModel.toHumanModelW_weight`) -/
+structure RoundWPPObject (K : Type) where
   /-- the value, for every model -/
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → (Fin n → K) → List (Fin n) → St → K
+    RoundModel n St Ar Ah Γ K → (St → FinDist K Ar) → (Fin n → K) → List (Fin n) → St → K
 
 /-- **the aggregate across humans along a trajectory, with weights** (the order in which the
 aggregate across humans is taken after the aggregate along the trajectory) -/
-structure SyncWTPObject (K : Type) where
+structure RoundWTPObject (K : Type) where
   /-- the value, for every model -/
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → (Fin n → K) → List (Fin n) → St →
+    RoundModel n St Ar Ah Γ K → (St → FinDist K Ar) → (Fin n → K) → List (Fin n) → St →
       List St → K
 
 /-- **the aggregate across humans of long-term power, with weights** (the order in which the
 aggregate across humans is taken last) -/
-structure SyncWLPObject (K : Type) where
+structure RoundWLPObject (K : Type) where
   /-- the value, for every model -/
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
-    SyncModel n St Ar Ah Γ K → (St → FinDist K Ar) → (Fin n → K) → List (Fin n) → St → K
+    RoundModel n St Ar Ah Γ K → (St → FinDist K Ar) → (Fin n → K) → List (Fin n) → St → K
 
 /-- the unweighted object: the value at the weights 1 -/
-def SyncWPPObject.atUnit [One K] (P : SyncWPPObject K) : SyncPPObject K :=
+def RoundWPPObject.atUnit [One K] (P : RoundWPPObject K) : RoundPPObject K :=
   ⟨fun {_ _ _ _ _} M πr who s => P.val M πr (fun _ => 1) who s⟩
 
 /-- the unweighted object: the value at the weights 1 -/
-def SyncWTPObject.atUnit [One K] (T : SyncWTPObject K) : SyncTPObject K :=
+def RoundWTPObject.atUnit [One K] (T : RoundWTPObject K) : RoundTPObject K :=
   ⟨fun {_ _ _ _ _} M πr who s rest => T.val M πr (fun _ => 1) who s rest⟩
 
 /-- the unweighted object: the value at the weights 1 -/
-def SyncWLPObject.atUnit [One K] (L : SyncWLPObject K) : SyncLPObject K :=
+def RoundWLPObject.atUnit [One K] (L : RoundWLPObject K) : RoundLPObject K :=
   ⟨fun {_ _ _ _ _} M πr who s => L.val M πr (fun _ => 1) who s⟩
 
 /-- admissible weights are positive -/
@@ -84,14 +84,14 @@ def WeightsOK [Zero K] [LT K] {n : ℕ} (wt : Fin n → K) : Prop := ∀ h, 0 < 
 
 /-! ### The link with the record's weights (ruling 58) -/
 
-namespace SyncModel
+namespace RoundModel
 
 variable {n : ℕ} {St Ar Ah Γ : Type} [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
 
-/-- **the interpreted record with weights**: the record of the first domain (`toHumanModel`),
+/-- **the interpreted record with weights**: the record of the Round domain (`toHumanModel`),
 with the weight `wt h` for the human `h`; the robot and chance keep the weight 1 -/
-def toHumanModelW [Field K] [DecidableEq K] (M : SyncModel n St Ar Ah Γ K) (wt : Fin n → K) :
-    HumanModel M.toSyncForm.sig (GoalSet Γ Γ (SyncState St Ar Ah) K) Γ (SyncState St Ar Ah) K :=
+def toHumanModelW [Field K] [DecidableEq K] (M : RoundModel n St Ar Ah Γ K) (wt : Fin n → K) :
+    HumanModel M.toRoundForm.sig (GoalSet Γ Γ (RoundState St Ar Ah) K) Γ (RoundState St Ar Ah) K :=
   { M.toHumanModel with
     weight := fun i =>
       match i with
@@ -99,12 +99,12 @@ def toHumanModelW [Field K] [DecidableEq K] (M : SyncModel n St Ar Ah Γ K) (wt 
       | _ => 1 }
 
 /-- the explicit weights are the record's weights of the humans -/
-theorem toHumanModelW_weight [Field K] [DecidableEq K] (M : SyncModel n St Ar Ah Γ K)
-    (wt : Fin n → K) (h : Fin n) : (M.toHumanModelW wt).weight (SyncMover.human h) = wt h :=
+theorem toHumanModelW_weight [Field K] [DecidableEq K] (M : RoundModel n St Ar Ah Γ K)
+    (wt : Fin n → K) (h : Fin n) : (M.toHumanModelW wt).weight (RoundMover.human h) = wt h :=
   rfl
 
-/-- with the weights 1 it is the record of the first domain -/
-theorem toHumanModelW_one [Field K] [DecidableEq K] (M : SyncModel n St Ar Ah Γ K) :
+/-- with the weights 1 it is the record of the Round domain -/
+theorem toHumanModelW_one [Field K] [DecidableEq K] (M : RoundModel n St Ar Ah Γ K) :
     M.toHumanModelW (fun _ => 1) = M.toHumanModel := by
   simp only [toHumanModelW, toHumanModel, HumanModel.mk.injEq, true_and]
   funext i
@@ -113,17 +113,17 @@ theorem toHumanModelW_one [Field K] [DecidableEq K] (M : SyncModel n St Ar Ah Γ
 /-- admissible weights are the positive weights of the interpreted record (for a type of states
 that is not empty, since the counted players are read at a state) -/
 theorem weightsOK_iff [Field K] [DecidableEq K] [LT K] [Nonempty St]
-    (M : SyncModel n St Ar Ah Γ K) (wt : Fin n → K) :
+    (M : RoundModel n St Ar Ah Γ K) (wt : Fin n → K) :
     WeightsOK wt ↔ (M.toHumanModelW wt).PosWeights := by
   constructor
   · intro hw x h hh
     obtain ⟨j, -, rfl⟩ := List.mem_map.1 hh
     exact hw j
   · intro hw j
-    exact hw (SyncState.round (Classical.arbitrary St)) (SyncMover.human j)
+    exact hw (RoundState.round (Classical.arbitrary St)) (RoundMover.human j)
       (List.mem_map.2 ⟨j, List.mem_finRange j, rfl⟩)
 
-end SyncModel
+end RoundModel
 
 /-- **the weighted profile** of the counted humans: the multiset of the pairs of a weight and a
 value -/
@@ -137,27 +137,27 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **the weighted aggregate against the weighted profile of individual powers, as far as the
 models of the domain realise it** -/
-def WPPAt (I : SyncIPObject K) (P : SyncWPPObject K) (𝒟 : SyncDomain K) (m : Multiset (K × K))
+def WPPAt (I : RoundIPObject K) (P : RoundWPPObject K) (𝒟 : RoundDomain K) (m : Multiset (K × K))
     (v : K) : Prop :=
-  ∃ (n : ℕ) (St Ar Ah Γ : Type) (M : SyncModel n St Ar Ah Γ K) (πr : St → FinDist K Ar)
+  ∃ (n : ℕ) (St Ar Ah Γ : Type) (M : RoundModel n St Ar Ah Γ K) (πr : St → FinDist K Ar)
     (wt : Fin n → K) (who : List (Fin n)) (s : St),
     Adm 𝒟 M πr ∧ WeightsOK wt ∧ who.Nodup ∧ who ≠ [] ∧
     wProfile wt who (fun h => I.val M πr h s) = m ∧ P.val M πr wt who s = v
 
 /-- **the weighted aggregate along a trajectory against the weighted profile of individual
 trajectory powers**, along possible plays -/
-def WTPAt (I : SyncITPObject K) (T : SyncWTPObject K) (𝒟 : SyncDomain K) (m : Multiset (K × K))
+def WTPAt (I : RoundITPObject K) (T : RoundWTPObject K) (𝒟 : RoundDomain K) (m : Multiset (K × K))
     (v : K) : Prop :=
-  ∃ (n : ℕ) (St Ar Ah Γ : Type) (M : SyncModel n St Ar Ah Γ K) (πr : St → FinDist K Ar)
+  ∃ (n : ℕ) (St Ar Ah Γ : Type) (M : RoundModel n St Ar Ah Γ K) (πr : St → FinDist K Ar)
     (wt : Fin n → K) (who : List (Fin n)) (s : St) (rest : List St),
     Adm 𝒟 M πr ∧ WeightsOK wt ∧ who.Nodup ∧ who ≠ [] ∧ M.IsPlay s rest ∧
     wProfile wt who (fun h => I.val M πr h s rest) = m ∧ T.val M πr wt who s rest = v
 
 /-- **the weighted long-term aggregate against the weighted profile of individual long-term
 powers** -/
-def WLPAt (I : SyncILPObject K) (L : SyncWLPObject K) (𝒟 : SyncDomain K) (m : Multiset (K × K))
+def WLPAt (I : RoundILPObject K) (L : RoundWLPObject K) (𝒟 : RoundDomain K) (m : Multiset (K × K))
     (v : K) : Prop :=
-  ∃ (n : ℕ) (St Ar Ah Γ : Type) (M : SyncModel n St Ar Ah Γ K) (πr : St → FinDist K Ar)
+  ∃ (n : ℕ) (St Ar Ah Γ : Type) (M : RoundModel n St Ar Ah Γ K) (πr : St → FinDist K Ar)
     (wt : Fin n → K) (who : List (Fin n)) (s : St),
     Adm 𝒟 M πr ∧ WeightsOK wt ∧ who.Nodup ∧ who ≠ [] ∧
     wProfile wt who (fun h => I.val M πr h s) = m ∧ L.val M πr wt who s = v
@@ -311,9 +311,9 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 /-- **(P0a) for weighted players**: two situations with the same number of humans, the same
 counted humans and the same weights, in which every counted human has the same individual power,
 have the same aggregate -/
-def AxiomP0a (I : SyncIPObject K) (P : SyncWPPObject K) (𝒟 : SyncDomain K) : Prop :=
-  ∀ {n : ℕ} {St Ar Ah Γ : Type} (M : SyncModel n St Ar Ah Γ K) (πr : St → FinDist K Ar)
-    (s : St) {St' Ar' Ah' Γ' : Type} (M' : SyncModel n St' Ar' Ah' Γ' K)
+def AxiomP0a (I : RoundIPObject K) (P : RoundWPPObject K) (𝒟 : RoundDomain K) : Prop :=
+  ∀ {n : ℕ} {St Ar Ah Γ : Type} (M : RoundModel n St Ar Ah Γ K) (πr : St → FinDist K Ar)
+    (s : St) {St' Ar' Ah' Γ' : Type} (M' : RoundModel n St' Ar' Ah' Γ' K)
     (πr' : St' → FinDist K Ar') (s' : St') (wt : Fin n → K) (who : List (Fin n)),
     Adm 𝒟 M πr → Adm 𝒟 M' πr' → WeightsOK wt → who.Nodup → who ≠ [] →
     (∀ h ∈ who, I.val M πr h s = I.val M' πr' h s') →
@@ -321,13 +321,13 @@ def AxiomP0a (I : SyncIPObject K) (P : SyncWPPObject K) (𝒟 : SyncDomain K) : 
 
 /-- **(P8b) for weighted players**: one counted player, of any weight; for the product of two
 models with the same weights, the aggregate of the product is the sum of the aggregates -/
-def AxiomP8b (P : SyncWPPObject K) (𝒟 : SyncDomain K) : Prop :=
+def AxiomP8b (P : RoundWPPObject K) (𝒟 : RoundDomain K) : Prop :=
   ∀ {n : ℕ} {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type}
-    (M₁ : SyncModel n St₁ Ar₁ Ah₁ Γ₁ K) (π₁ : St₁ → FinDist K Ar₁)
-    (M₂ : SyncModel n St₂ Ar₂ Ah₂ Γ₂ K) (π₂ : St₂ → FinDist K Ar₂) (wt : Fin n → K) (h : Fin n)
+    (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K) (π₁ : St₁ → FinDist K Ar₁)
+    (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) (π₂ : St₂ → FinDist K Ar₂) (wt : Fin n → K) (h : Fin n)
     (s₁ : St₁) (s₂ : St₂),
     Adm 𝒟 M₁ π₁ → Adm 𝒟 M₂ π₂ → 𝒟 (M₁.prod M₂) → WeightsOK wt → SameHorizon M₁ M₂ s₁ s₂ →
-    P.val (M₁.prod M₂) (SyncModel.prodPolicy π₁ π₂) wt [h] (s₁, s₂)
+    P.val (M₁.prod M₂) (RoundModel.prodPolicy π₁ π₂) wt [h] (s₁, s₂)
       = P.val M₁ π₁ wt [h] s₁ + P.val M₂ π₂ wt [h] s₂
 
 end Models
@@ -340,7 +340,7 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- a realised profile of the unweighted object is a realised weighted profile with the
 weights 1 -/
-theorem ppAt_atUnit {I : SyncIPObject K} {P : SyncWPPObject K} {𝒟 : SyncDomain K}
+theorem ppAt_atUnit {I : RoundIPObject K} {P : RoundWPPObject K} {𝒟 : RoundDomain K}
     {m : Multiset K} {v : K} (h : PPAt I P.atUnit 𝒟 m v) :
     WPPAt I P 𝒟 (m.map fun x => ((1 : K), x)) v := by
   obtain ⟨n, St, Ar, Ah, Γ, M, πr, who, s, hA, hnd, hne, hm, hv⟩ := h
@@ -350,7 +350,7 @@ theorem ppAt_atUnit {I : SyncIPObject K} {P : SyncWPPObject K} {𝒟 : SyncDomai
   rfl
 
 /-- **the weighted (P1a) gives (P1a) for the unweighted object** -/
-theorem axiomP1a_atUnit {I : SyncIPObject K} {P : SyncWPPObject K} {𝒟 : SyncDomain K}
+theorem axiomP1a_atUnit {I : RoundIPObject K} {P : RoundWPPObject K} {𝒟 : RoundDomain K}
     (h : AxiomP1a (WPPAt I P 𝒟)) : SafeAgents.AxiomP1a I P.atUnit 𝒟 :=
   fun _ _ _ hv hv' => h _ _ _ (ppAt_atUnit hv) (ppAt_atUnit hv')
 
