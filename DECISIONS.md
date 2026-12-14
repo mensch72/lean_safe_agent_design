@@ -2163,6 +2163,16 @@ to you as it sounds like a mere technicalit[y]"); the main session takes the bar
 (Sections 4.5 and 5.3: L1 refuted by F1 to F4; L3 refuted if more than three statements need
 case splits on the constructors of the action type or the splitting of memory-carrying actions).
 
+### Ruling 87. The measurable layer: a law of the wait per move (question MS1)
+
+Ruled on 14 December 2026, at Checkpoint 2 (question MS1 of `notes/measurable-layer.md`). On the
+measurable layer the law of a wait may depend on the action and on the landing: each whole move
+carries its own law, as on the finite layer (ruling 20). The pre-event kernel κ and the occupation
+kernel of ruling 34 are derived, and exist for the finest models (where the wait is fixed before
+the action); ruling 34's description of continuous dynamics through κ is read in that sense.
+Plan Section 5.1, task 7.1 and the row `Core/Measurable` of Section 7.3, which describe the layer
+by κ only, are to be reworded accordingly.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
