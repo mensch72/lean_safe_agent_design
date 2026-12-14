@@ -107,13 +107,20 @@ report. **Plan edits**: rulings 51 and 52 in task 4.5, ruling 53 in task 4.4. **
 the representation tests of the Checkpoint 2 note (private
 `drafts/checkpoint-2/representation-tests.md`; verdicts: L15 refuted at 2,440 states, its remedy
 untried; L3 holds with `withMemoryFor`; L10 tested on trees only; the main-domain files make the
-predicate primary, so question 13 is to be stated again). **Running** (14 December), two agents:
-rulings 57 and 58 in the trial files (brief private `drafts/briefs-2026-12-14/brief-r5758.md`) and
-the remedy of L15 in `Trial/Examples/EvalRemedy.lean` (brief `brief-l15.md`); neither touches
-`SafeAgents/`, and neither commits public. **Next**: the claims audit of Checkpoint 2 and the draft
-note; then proofs of the `sorry`s of the findings and the main-domain files. The freeze needs the
-user's approval. Class B: all answered except B4 (moved to Stage 3); the third part of B5 rests on
-its default, to be confirmed at the checkpoint.
+predicate primary, so question 13 is to be stated again). **Done later on 14 December** (no agent
+running at the end): rulings 57 and 58 in the trial files (`3d91782`; brief private
+`drafts/briefs-2026-12-14/brief-r5758.md`); the remedy of L15 in `Trial/Examples/EvalRemedy.lean`
+(`ee4a3ad`; audit now 2391 declarations in `Trial`), which passes the test, the core change only
+proposed; the claims audit of Checkpoint 2 with 22 corrections applied (`ef6c7ce`; private
+`drafts/checkpoint-2/claims-audit.md`); an independent count for question 13 on the main domain,
+which disagrees with the first (private `drafts/q13-recount/`). **Checkpoint 2 is prepared, not
+frozen**: draft note and questions K1 to K8 in private `drafts/checkpoint-2/`
+(`CHECKPOINT-2-draft.md`, `questions.md`), to be asked one at a time; the freeze needs the user's
+approval. Not started before the approval: the proofs of Phase A (Stage 3), by plan Section 7.1,
+point 8. **Next**: the claims audit of Checkpoint 2 and the draft note; then proofs of the `sorry`s
+of the findings and the main-domain files. The freeze needs the user's approval. Class B: all
+answered except B4 (moved to Stage 3); the third part of B5 rests on its default, to be confirmed at
+the checkpoint.
 
 **13 December, about 10:05 UTC: a usage limit (resets 16 December, 23:00 UTC)** stopped the
 agents of tasks 2.9/2.13 (phase 2: `Hierarchy.lean` with the example and `Entity.lean` compile,
