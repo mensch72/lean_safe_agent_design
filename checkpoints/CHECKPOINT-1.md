@@ -23,7 +23,9 @@ policy": on the menu, and a probability where the menu is not empty.*
 *14 December 2026: the line numbers of `SafeAgents/Core/Fin.lean` cited here were updated after
 the amendment of ruling 76 (`notes/model-design.md`, Section 2.15). The three lemmas of
 `reachSorted` cited under task 1.12 are replaced (a dated line there names the replacements); no
-other cited statement changed.*
+other cited statement changed, except that the two lemmas of the game form under task 1.12
+now hold for every key and every `d` (implicit arguments; the defaults give the earlier
+statements).*
 
 ## 1. The criteria of Checkpoint 1
 
@@ -175,7 +177,8 @@ a non-zero weight (`FinDist.Charges`).
   `reachSorted_pairwise` and `reachSorted_closed` by `SafeAgents.rankSearch_closed`
   (`SafeAgents/Core/Eval.lean:545`) (every successor of a listed state is listed later and of
   lower rank), and the duplicates are excluded by a theorem, `SafeAgents.rankSearch_nodup`
-  (`SafeAgents/Core/Eval.lean:537`). The two lemmas of the game form keep their statements.*
+  (`SafeAgents/Core/Eval.lean:537`). The two lemmas of the game form keep their
+  statements, now for every key and every `d`.*
 
 Findings 3 to 6 of the independent design check of Stage 0 (`DECISIONS.md`, Section 3a) are
 resolved by the items above. Finding 7 (checkers for `PerfectRecall`, `TreeShaped`,

@@ -626,7 +626,7 @@ project's; the user reviews the statements of this part before Checkpoint 2.
   `factor` the identity and `mass` constantly 1 is the case "one step, one unit": the rate is then
   the discount factor of one step. The rates are a type, as in the core.
 - `RoundForm.toProfile`: a robot policy and one policy per human, as a profile.
-  `RoundModel.toPowerData`: the data of part (a), flat, with reach goals.
+  `SyncModel.toPowerData` (removed since): the data of part (a), flat, with reach goals.
 
 **The representation as a predicate** (on event game forms with the data of part (a)).
 
@@ -725,14 +725,15 @@ with `stepLaw` by evaluation: a test that the map does what statement 4 says.
 
 **Result (3 December 2026).** `Trial/Power/Waypoints.lean` (no `sorry`) and `Trial/Power/Round.lean`
 compile with the options of the build. Proved: the defining equation of `nextWaypointAt`; statement
-2 (`RoundForm.toProfile_isPolicy`); of statement 3, flatness (`RoundModel.toPowerData_flat`). Stated
-with `sorry`: statement 1 (`RoundForm.toGame_wf`, `toGame_instantSubmoves`,
-`toGame_waypointBeforeEnd`), the rest of statement 3 (`RoundModel.toPowerData_wf`, `toGame_isRound`)
-and statement 4 (`RoundForm.toGame_nextWaypointAt`). Tests by evaluation over ℚ (`RoundExample`):
-with one human, and with two humans whose actions the transition kernel treats differently, the path
-law of the image, read at the state in which play ends, equals the image of `stepLaw` (1/2 and
-37/120 for the first terminal state); the rank of the image passes the check of the table evaluator
-on the listed states. The tests support statements 1 and 4 and do not prove them.
+2 (`RoundForm.toProfile_isPolicy`); of statement 3, flatness (then `SyncModel.toPowerData_flat`).
+Stated with `sorry`: statement 1 (`RoundForm.toGame_wf`, `toGame_instantSubmoves`,
+`toGame_waypointBeforeEnd`), the rest of statement 3 (then `SyncModel.toPowerData_wf`,
+`toGame_isRound`) and statement 4 (`RoundForm.toGame_nextWaypointAt`). Tests by evaluation over ℚ
+(`RoundExample`): with one human, and with two humans whose actions the transition kernel treats
+differently, the path law of the image, read at the state in which play ends, equals the image of
+`stepLaw` (1/2 and 37/120 for the first terminal state); the rank of the image passes the check of
+the table evaluator on the listed states. The tests support statements 1 and 4 and do not prove
+them.
 
 Differences from the specification above. (i) A state inside a round has a draw only if it is valid
 (`RoundForm.validMid`: the round began in a state that is not terminal, and the recorded actions are

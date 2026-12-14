@@ -541,11 +541,11 @@ C1b's joint lists on an observed world. The note of Checkpoint 2 should say so.
 **Verdict (phase 2).** L1 holds for task 2.4's setting: none of F1 to F4 is met.
 
 - **F1, not met.** Every statement of Section 6 that the trial needs is written for C1a (and C0)
-  and proved, except the two left `sorry` as planned: `beliefValue_eq_mean`, with kernel
-  instances at every state reachable in one round (C1a under both rules, C1b under `tiltRule`),
-  and `cirlStep_exact` (task 5.3). For C1b `IsTilted` and `RespectsMeaning` are false (kernel
-  counterexamples): its update reads the world component of the joint list, which its meaning
-  forgets. F1 asks for a failure with C1a and C1b.
+  and proved, except the three left `sorry` as planned: `utilValue_eq_pathLaw` (task 5.2),
+  `beliefValue_eq_mean`, with kernel instances at every state reachable in one round (C1a under both
+  rules, C1b under `tiltRule`), and `cirlStep_exact` (task 5.3). For C1b `IsTilted` and
+  `RespectsMeaning` are false (kernel counterexamples): its update reads the world component of the
+  joint list, which its meaning forgets. F1 asks for a failure with C1a and C1b.
 - **F2, not met.** Two congruence lemmas, for one operation (`linValue`), neither needing a law of
   the model; none for `moveLaw`, the table evaluator, `pathLaw` or the tree view.
 - **F3, not met.** Every value the kernel evaluated is equal for C0, C1a and C1b, and equal to
@@ -955,8 +955,8 @@ resolved, the row of `notes/what-belongs-where.md` is updated. New:
 
 7. **C1b is not `IsTilted` and does not respect meanings** (Section 6.5 expected `IsTilted`):
    the joint step reads the world component, which the meaning forgets; from a joint belief at
-   another world state it gives the zero measure. It holds along the states C1b reaches, so its
-   values agree, but by evaluation, not by the congruence lemmas.
+   another world state it gives the zero measure. It holds along the states C1b reaches in one round
+   (kernel), so its values agree, but by evaluation, not by the congruence lemmas.
 8. **The belief form reads the normalised meaning** in its predictive law and its final value;
    otherwise the reduction fails at memories whose meaning does not have mass one. The reduction
    needs non-negative data.
@@ -991,10 +991,11 @@ Both rules are candidate updating rules of the AI player (ruling 54); neither is
 - **The tilted rule** `tiltStep` (Section 6.3): reweight by the likelihood, the weight of the
   wait and the stopping factor of each label, then normalise. Its carriers are C0, C1a and C1b
   (`histFilter`, `tiltFilter`, `jointFilter`); C0 and C1a are `IsTilted`, C1b only along the
-  states it reaches (phase 2: Section 9, finding 7). It goes with **the value from the start**:
-  the value of the belief form under the tilted belief is the mean, over the meaning of the
-  memory, of the per-label values (`beliefValue_eq_mean`), so a rule that is best for this value
-  at the start stays best later (time-consistent).
+  states it reaches (kernel, one round; phase 2: Section 9, finding 7). It goes with **the value
+  from the start**: the value of the belief form under the tilted belief is the mean, over the
+  meaning of the memory, of the per-label values (`beliefValue_eq_mean`, a statement with kernel
+  instances for one round), so a rule that is best for this value at the start stays best later
+  (time-consistent).
 - **The posterior rule** `cirlStep` (Section 2): reweight by the likelihood only, then normalise;
   the conditional probability of the label given what r has perceived (`IsUtilBelief`,
   `cirlStep_exact`). Its carrier is `postFilter` (a `FinDist` in the shape of the prior). It goes

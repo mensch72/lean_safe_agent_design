@@ -113,9 +113,11 @@ stand at the end of their lists.
   83): event game forms with real durations of any law, duration 0 included. Its part with integer
   times and durations 0 or 1 is the Tick domain (ruling 56, which had made it primary; corrected by
   ruling 82 and generalised by ruling 83 (a)). Every member of the Round domain is in the
-  SemiMarkov domain; those with a time in the state are in the Tick domain (ruling 62: its part
-  with synchronous rounds, coverage and durations 1), and the copy of any member by round count is
-  in it with the metrics unchanged (ruling 84). The paper's claims are checked on the Round domain.
+  SemiMarkov domain (`IsRound.toSemiMarkov`); those with a time in the state are in the Tick
+  domain (`IsRound.toTick'`; ruling 62: its part with synchronous rounds, coverage and durations
+  1), and the copy of any member by round count is in it (`IsRound.roundCopy_isTick`) with the
+  concrete metrics unchanged; for the abstract objects that is the candidate axiom
+  `AxiomRoundCopy` (ruling 84). The paper's claims are checked on the Round domain.
 - **Withdrawn.** A text of 3 December 2026 said that Phase A of Stage 3 needs no core and may begin
   before Stage 2 ends. It contradicted Section 1.2 (no stage before its prerequisites) and principle
   4 of Section 7.1 (trial definitions before proofs), and it led to model types beside the core,
@@ -3106,7 +3108,7 @@ that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1
     moves, and its information changes at a sub-move that it does not own as soon as a human's
     information state records its own sub-move (design principle 1 of Section 5.1). This contradicts
     the clause of the predicate by which nobody but the owner of a sub-move learns from it; a
-    counterexample was proved in the trial as it stood then (`RoundExample.syncProd_not_hidden`,
+    counterexample was proved in the trial as it stood then (then `SyncExample.syncProd_not_hidden`,
     which went with that product). Alternatives: (a) ask
     the clause of the robot and the listed humans only; (b) form the product along a matching of the
     movers, the robot with the robot and the humans in their listed order; (c) leave both and state
@@ -3213,8 +3215,8 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   belief trial's half of the test is passed, none of F1 to F4 is met. Beliefs are components of
   states as weighted lists, with decidable equality by entries (`finDistDecEq`, proposed for the
   core); the carrier C1b reaches one belief as two lists (only after `ask`), and its filter is
-  tilted only along its reachable states; the limit of the kernel checks at n = 8 is memory, for
-  every carrier.
+  tilted along its reachable states (by the kernel, one round), not in general; the limit of the
+  kernel checks at n = 8 is memory, for every carrier that evaluates.
 - **L2. States and carriers** (fixed in Stage 0; tested by the trial definitions of Stage 2). States
   are an opaque type whose components are read through functions, not a record with fixed fields;
   optional components (actual goals, codes, sensors) are then just more functions. States `X`,
@@ -3301,7 +3303,7 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   given beside the rate where the scalars have no exponential.
   Result (task 2.11, 14 December 2026; `notes/measurable-layer.md`; ruling 87): the second half of
   the test is passed, the measurable layer shares the shape with the law of the waiting time per
-  whole move.
+  whole move, with the qualifications of ruling 87 (the path law is untested).
 - **L5. Values** (fixed in Stage 0; tested by the trial definitions of Stage 2). The linear solution
   operator `linSolve rank c k : X → V`, for a kernel `k : Kern K X X` of the reference layer, has
   values in a module over the scalars (`[Semiring K] [AddCommMonoid V] [Module K V]`), so that
@@ -3598,7 +3600,8 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   the number of listed states, dominates; the remedy to test then is a table indexed by rank layers
   or a search tree.
   Open (Stage 1): a function that lists the reachable states in an order the table accepts, with a
-  proof that its output passes `closedB`.
+  proof that its output passes `closedB`. Answered by ruling 76: `reachableStates` lists by rank,
+  and `closedB_reachableStates` proves the check.
   Result (task 2.17, 12 December 2026): the test applies on both counts. On a grid with 2,440 states
   the lookups take about 35 of the 60 s of the table, and `reachableStates` does not evaluate in the
   kernel (its sort is defined by well-founded recursion). Remedy tried (14 December 2026;
@@ -3608,8 +3611,8 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   table on such a trie agrees with `tableValue` for every key (proved). With a search tree the
   lookups take 23 to 37 s against 61 to 73 s, and the table of GAC 50 to 73 s against 85 to 118 s
   (two or three runs each, on a machine whose speed drifted); rank layers gain little. The test is
-  passed by the listing and the search tree; the change of `Core/Eval.lean` and `Core/Fin.lean` is
-  proposed, not made (question for Checkpoint 2).
+  passed by the listing and the search tree; both are in `Core/Eval.lean` and `Core/Fin.lean`
+  since ruling 76 (`rankSearch`, `tableValueT`, `reachableStates`).
 - **L16. Views and bridges** (fixed in Stage 0; tested by the trial definitions of Stage 2). Views
   are rooted functions above the core. The tree view `treeView` unfolds a game form from a start
   state, for a set of opened movers and a profile, into the responsibility library's tree type
@@ -4390,8 +4393,10 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   discounting is part of the utility goal (ruling 21).
   Done (14 December 2026; specification and result in `notes/assistance-games.md`; ruling 86):
   `Trial/CIRL/Utility.lean`, `Belief.lean` and `Kitchen.lean`; three statements are left with
-  `sorry` (the note's statements 5.2 and 5.3, and the reduction of the belief value to the mean
-  value, checked by the kernel at the states reachable in one round). The task's halves of the
+  `sorry` (the statements of plan tasks 5.2 and 5.3, `utilValue_eq_pathLaw` and
+  `cirlStep_exact`, and the reduction of the belief value to the mean value,
+  `beliefValue_eq_mean`, checked by the kernel at the states reached in one round for C1a under
+  both rules and C1b under `tiltRule`). The task's halves of the
   tests of L1 and L3 are passed by the bars of ruling 86 (c).
 - 2.5 World-model updating in the sense of belief updating (Section 5.7): an AI player's memory
   and Bayes filter; model hypotheses ϑ chosen by an initial chance or ambiguity move.
@@ -4522,8 +4527,9 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   of GAC 60 s, about 35 s of it the lookups, so the lookup dominates. `reachableStates` (task 1.12)
   does not evaluate in the kernel: its sort `List.mergeSort` is defined by well-founded recursion,
   and the search alone took 65 s on 185 states; the file uses a generated list, whose check holds by
-  the general theorem. Remedy (14 December 2026): `Trial/Examples/EvalRemedy.lean`; the listing by
-  rank evaluates in the kernel, and the search tree halves the table's lookups (L15).
+  the general theorem. Remedy (14 December 2026): `Trial/Examples/EvalRemedy.lean`, in the core
+  since ruling 76; the listing by rank evaluates in the kernel, and the search tree halves the
+  table's lookups (L15).
 - 2.18 The batch move into the layout of Section 7.3 (decision 17), after the trials of tasks 2.1
   and 2.2 and before the checkpoint (questions 11 and 12 of Section 10 are answered). One existing
   file moves: `Metrics/Goals.lean` is split. Goal labels, meaning maps, goal specifications and the

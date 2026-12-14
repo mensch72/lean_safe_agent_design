@@ -1360,15 +1360,15 @@ bits.
 `lake build`, `lake build Trial Audit` and `scripts/audit.sh` pass; no `sorry` and no axiom was
 added (the trial files keep their 123 `sorry`), and the audit reaches only `propext`,
 `Classical.choice` and `Quot.sound` (1599 constants in `SafeAgents.*`, before 1498; 2232 in the
-audited modules of `Trial.*`, before 2391). In the index of the source text the core has 694
-declarations (before 669): 38 added (34 from `EvalRemedy.lean`, with the two constructors of
-`Trie` besides, the three of (a), and `reachableStates_nodup`) and 15 removed (the 14 of section
-`Reach` and `closedB_of_sorted`). `EvalRemedy.lean` keeps 5 of its 53 declarations; of
-the 48 others 34 are in the core and 14 are covered by it, as listed above. Lines: `Core/Eval.lean`
-356 → 566 (the trie and the table 92, the listing 253 in place of 145), `Core/Fin.lean` 1657 →
-1687 (26 for (a)); `EvalRemedy.lean` 577 → 100. **[measured]** The file `EvalRemedy.lean` takes
-70 s in the build (in the trial 90 to 110 s), and the kernel listing of the 2,440 states 23 s net
-of the imports (one run; in the trial 26 to 50 s).
+audited modules of `Trial.*`, before 2391). In the index of the source text the main library has 694
+declarations (before 669), the core 541 (before 516): 38 added (34 from `EvalRemedy.lean`, with the
+two constructors of `Trie` besides, the three of (a), and `reachableStates_nodup`) and 15 removed
+(the 14 of section `Reach` and `closedB_of_sorted`). `EvalRemedy.lean` keeps 5 of its 53
+declarations; of the 48 others 34 are in the core and 14 are covered by it, as listed above. Lines:
+`Core/Eval.lean` 356 → 566 (the trie and the table 92, the listing 253 in place of 145),
+`Core/Fin.lean` 1657 → 1687 (26 for (a)); `EvalRemedy.lean` 577 → 100. **[measured]** The file
+`EvalRemedy.lean` takes 70 s in the build (in the trial 90 to 110 s), and the kernel listing of the
+2,440 states 23 s net of the imports (one run; in the trial 26 to 50 s).
 
 ## 3. Joint policies (rulings 4, 12, 17, 18)
 
@@ -3660,7 +3660,7 @@ counts. It is in the library with the clauses of the table (`Trial/Power/Round.l
   these pairs too. Where a human's information state records its own sub-move (Section 3.3),
   the information of such a pair changes with the sub-move of that human. **[proved in the
   library]** as it stood then (commit `51a084c`), for the product of the example of
-  `Trial/Power/Round.lean` with itself (`RoundExample.syncProd_not_hidden`). This was the second
+  `Trial/Power/Round.lean` with itself (then `SyncExample.syncProd_not_hidden`). This was the second
   clause to fail on the pairs of a product; the first is the clause of Version 1 above. What
   to change was put to the user, who decided for the product along a matching of the movers
   (ruling 39, 10 December 2026; Section 11.1, item 21).
@@ -4353,9 +4353,9 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
       among them `toGame_instantSubmoves` and `toHumanModel_wf` (given `ProbAtDraws`).
       *Stated without proof:* `toGame_wf`, `toGame_waypointBeforeEnd`,
       `probAtDraws_of_isJoint`, `toGame_nextWaypointAt`, `toGame_isRound`.
-    - *The data of part (a) are replaced.* `RoundModel.toPowerData` and its statements are
-      gone; `Trial/Power/Data.lean` (`PowerData`) stays until step 8 replaces its last user,
-      the abstract objects on event game forms.
+    - *The data of part (a) are replaced.* `SyncModel.toPowerData` (so named then) and its
+      statements are gone; `Trial/Power/Data.lean` (`PowerData`) stays until step 8 replaces its
+      last user, the abstract objects on event game forms.
     - *`Trial/Power/Operations.lean`, as far as needed to compile.* The operations on a
       `RoundModel` are in the form of Section 8.4. Chosen there, where Section 8.4 is silent:
       the new state of a delay gets the weight 1, as under the counting measure;
@@ -4405,7 +4405,7 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
       `NoOwnRecord`; `IsRound.prod_hidden`; `IsRound.ownersMatch`;
       `EventGameForm.liftInfo_syncProd` and the two statements on the time horizon of a
       product, again for this product; `RoundForm.toGame_ownersMatch`.
-    - *Gone:* `EventGameForm.NoOwnRecord` and `RoundExample.syncProd_not_hidden`, with the
+    - *Gone:* `EventGameForm.NoOwnRecord` and `SyncExample.syncProd_not_hidden`, with the
       product that they were about. In their place the example
       `RoundExample.syncProd_not_hidden_of_not_injective` shows that `IsRound.prod_hidden` needs
       a matching under which different movers have different matches.

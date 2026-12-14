@@ -303,9 +303,10 @@ header has the full table of measurements and the proposed change of `Core/Eval.
 - **The listing** `reachByRank G key d x₀` runs one round for each rank from `rank x₀` down to 0
   (structural recursion on the fuel `rank x₀ + 1`): it lists the pending states of that rank and
   adds their successors not yet seen, so the output is in decreasing rank without a sort. The seen
-  states are kept in a binary trie of buckets keyed by `key : X → ℕ` (`d` bits). Proved: exactly
-  the reachable states, each once, every successor later and of lower rank; under the rank law it
-  passes `closedB` and has the members of `reachableStates`. On the grid it is `Grid.states`.
+  states are kept in a binary trie of buckets keyed by `key : X → ℕ` (`d` bits). Proved: each
+  state once; under the rank law exactly the reachable states, every successor later and of lower
+  rank, so it passes `closedB` and has the members of `reachableStates`. On the grid it is
+  `Grid.states`.
 - **The table** `tableValueT F bot key d xs` files the entries of `tableFix` in the same kind of
   trie and equals `tableValue F bot xs` for every key and `d` (proved), so the agreement lemmas
   carry over. The key `rank` gives the table indexed by rank layers, an injective key a search

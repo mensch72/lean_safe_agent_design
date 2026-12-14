@@ -2004,9 +2004,10 @@ its lemma and `Move.forgetMem` in `SafeAgents/Core/Fin.lean` (the trial copy rem
 specification) and the listing by rank `rankSearch` in place of `reachNew`, `reachAux`, `reach`,
 `reachSorted`; `reachableStates` is the listing by rank, kernel-evaluable, with optional key and
 depth; `mem_reachableStates`, `closedB_reachableStates` and `Staged.table_eq_reachable` keep their
-statements, `reachableStates_nodup` is new, `closedB_of_closedL` replaces `closedB_of_sorted`.
-No `sorry` and no axiom added; through the gate (1599 declarations in the core, 2232 in the
-audited trial files); `Trial/Examples/EvalRemedy.lean` keeps the grid checks.
+statements (now for every key and `d`, implicit arguments), `reachableStates_nodup` is new,
+`closedB_of_closedL` replaces `closedB_of_sorted`. No `sorry` and no axiom added; through the gate
+(1599 constants in `SafeAgents.*`, 2232 in the audited trial modules);
+`Trial/Examples/EvalRemedy.lean` keeps the grid checks.
 
 ### Ruling 77. The trials of tasks 2.4 and 2.11 before the freeze (question K2 of Checkpoint 2)
 
