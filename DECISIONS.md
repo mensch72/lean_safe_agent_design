@@ -2147,6 +2147,22 @@ wait) and the instant reading (power integrated at every instant, ruling 62; unc
 splitting; on the Round domain not (4) up to a constant) are both candidate metrics, and every
 axiom says for which reading it is stated (ruling 46).
 
+### Ruling 86. Assistance games: discounts on laws, both beliefs as candidates, the test bars
+
+Ruled on 14 December 2026, at Checkpoint 2 (questions AG1 to AG3 of `notes/assistance-games.md`).
+
+(a) *AG1, the human's own discount*: any weight per law of a wait ("Any weight on laws");
+"exponential" is a named property (`ExpAt`, `LaplaceAt`) that a statement asks where it needs it.
+
+(b) *AG3, the belief when goals discount differently*: both the tilted belief (valued from the
+start; time-consistent) and the posterior (valued from each state; time-inconsistent) are
+candidate updating rules (ruling 54); the plan says which result uses which (task 5.3).
+
+(c) *AG2, the bars of the L1 and L3 half-tests*: delegated by the user ("i delegate this decision
+to you as it sounds like a mere technicalit[y]"); the main session takes the bars of the note
+(Sections 4.5 and 5.3: L1 refuted by F1 to F4; L3 refuted if more than three statements need
+case splits on the constructors of the action type or the splitting of memory-carrying actions).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
