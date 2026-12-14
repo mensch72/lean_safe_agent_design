@@ -2339,6 +2339,15 @@ minimum-relative-entropy update given the evidence), the user chose "Decision ru
 88 is about how a robot chooses actions; an updating rule defined by an optimum over beliefs is a
 candidate like the others (ruling 54).
 
+### Ruling 93. Zeros: lexicographic beliefs first (question Q2 of `notes/updating-axioms.md`)
+
+Ruled on 14 December 2026. Asked which device for observations of probability zero task 2.5
+formalises first, the user chose "Lexicographic beliefs": a belief is a finite list of
+distributions consulted in order, each level updated by Bayes, the levels that give the
+observation mass 0 dropped (`lexBayes` of the note, Section 3, UZ5). The other devices
+(hypotheses UZ1 and UZ2 only, infinitesimal scalars, ranks, hypothesis testing) stay candidates;
+this fixes the order of work only. L9 stays open until Stage 5 (ruling 79).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
