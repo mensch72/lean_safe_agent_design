@@ -112,9 +112,10 @@ stand at the end of their lists.
   The primary domain for the framework's own results is the SemiMarkov domain (rulings 82 and
   83): event game forms with real durations of any law, duration 0 included. Its part with integer
   times and durations 0 or 1 is the Tick domain (ruling 56, which had made it primary; corrected by
-  ruling 82 and generalised by ruling 83 (a)). The Round domain is contained in the Tick domain
-  (ruling 62: its part with synchronous rounds, coverage and durations 1), and the paper's claims
-  are checked there.
+  ruling 82 and generalised by ruling 83 (a)). Every member of the Round domain is in the
+  SemiMarkov domain; those with a time in the state are in the Tick domain (ruling 62: its part
+  with synchronous rounds, coverage and durations 1), and the copy of any member by round count is
+  in it with the metrics unchanged (ruling 84). The paper's claims are checked on the Round domain.
 - **Withdrawn.** A text of 3 December 2026 said that Phase A of Stage 3 needs no core and may begin
   before Stage 2 ends. It contradicted Section 1.2 (no stage before its prerequisites) and principle
   4 of Section 7.1 (trial definitions before proofs), and it led to model types beside the core,
@@ -4616,7 +4617,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   statements
   of part (e) adds a reading of (I7) on `parA` (13 December 2026).
 - 2.20 The Tick domain (ruling 56): discrete times with events of duration 0. *Not the primary
-  domain since ruling 82 (14 December 2026); its fate is open.* A predicate on event
+  domain since ruling 82 (14 December 2026); by ruling 83 it is the part of the SemiMarkov domain
+  with integer times and durations 0 or 1.* A predicate on event
   game forms with the time in the state and waits fixed at 0 or 1, the goal and policy data of the
   Round domain, and weak coverage in place of coverage (ruling 59: at every state every counted
   human has a goal of positive capability); goal persistence as a named axiom (ruling 59); the
@@ -4647,6 +4649,13 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   pair of persistent goals is not persistent in `parA`, and goal persistence restores the closure of
   weak coverage only at fresh start states (counterexamples by the kernel; corrected forms stated);
   under the instant reading a split wait leaves the value unchanged (an example).
+  The SemiMarkov domain (rulings 82 to 85; specification `notes/semi-markov-domain.md`). Phase 2
+  (14 December 2026; Section 11 of the note): `Trial/Power/SemiMarkovDomain.lean`,
+  `SemiMarkovModel.lean`, `SemiMarkovReadings.lean`, `SemiMarkovExamples.lean`,
+  `Trial/Parallel/SemiMarkovProduct.lean` and `Trial/Power/RoundCopy.lean`; the record generic in
+  the type of laws (ruling 85 (a)); positive weights (85 (b)); both readings of T and L (85 (c));
+  the inclusions and the copying by round count of ruling 84 proved without `sorry`; 16 new
+  statements left with `sorry`; through the gate.
 
 *Checkpoint 2 (freeze of the core interface, version 0.1).* Every trial file typechecks against the
 unchanged core, or the core was changed once, in one batch, and everything was checked again (the
