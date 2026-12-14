@@ -116,7 +116,13 @@ proposed; the claims audit of Checkpoint 2 with 22 corrections applied (`ef6c7ce
 which disagrees with the first (private `drafts/q13-recount/`).
 **Checkpoint 2 passed, 14 December** (ruling 96): the user approved the freeze; the core
 interface version 0.1 is `SafeAgents` as at `1cf89b5`; note `checkpoints/CHECKPOINT-2.md`.
-**Next**: Stage 3, Phase A (the axioms first, plan Section 7.4); open design points: the
+**Stage 3, Phase A started** (the user: "go on autonomously unless i need to decide anything").
+Plan task 3.8 aligned with rulings 82 to 85 (`9a40d9b`). **Running** (private briefs
+`drafts/briefs-2026-12-15/`, with `common-rules.md`): agent S3M, step 1 of Phase A, the move of
+the reviewed definitions of the power strand into `SafeAgents/Models/`, `Power/Axioms`,
+`Axiomatics/Classical` (specification `notes/phase-a-move.md`, then the move; Lean; the core is
+frozen); agent S3P, notes only, `notes/phase-a-gac-ip.md`, the plan of the first necessity proofs
+(GAC, then IP, reduced to Q1 to Q3). Then: gate and commit S3M; the proofs step by step. Open design points: the
 exchange between L and the steerability term (ruling 91, open), the CIRL example's hard rule
 (ruling 88). History of the checkpoint:
 **Checkpoint 2, 14 December: questions asked** (private `drafts/checkpoint-2/questions.md`). K1
