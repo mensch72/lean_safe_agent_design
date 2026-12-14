@@ -2294,6 +2294,40 @@ translation invariance in L; a bounded total trade. They belong to the module `R
 constrained assistance-game policy). The assistance values need a normalisation per θ for the
 exchange rate to mean anything (the comparison of utility scales across θ).
 
+### Ruling 91. Steerability as the secondary constraint: a cap on the unpreventable mass
+
+Ruled on 14 December 2026, after a discussion with the user. The user: "The primary constraint is
+power. The secondary constraint is steerability"; asked whether to bound steerability from below or
+a measure of non-steerability from above, and objected to the main session's first answer (that the
+two are equivalent as hard bounds): "assume the robot's action set can change over time, then being
+able to prevent a fixed number of actions and not being able to prevent a fixed number of actions is
+not the same". To the proposal below: "yes, and lexicographic", and "yes" to recording it.
+
+(a) *A cap on what cannot be prevented.* The secondary constraint bounds from above the mass of the
+robot's cells that the overseer cannot prevent: per robot the deficit
+D_r = Σ_{c ∈ C(s)} (q(c)^(−1/ζ′) − 1), for the fleet the additive quantity M = Σ_r (2^(−ξ′ S_r) − 1)
+of F⁰, which is 0 at full steerability. Not a floor on a count of preventable cells: where the set
+C(s) of the robot's cells changes, such a floor is met by adding harmless preventable actions and
+makes a robot that prevents declines keep and seek actions, and resist their removal; a cap on the
+unpreventable mass gives a cell with q(c) = 1 weight 0 and no reason to keep any action. The note's
+S_r = −ζ′ log₂(1 + D_r) is of this kind, so a floor on S_r is such a cap; a floor on F is not (F of
+n fully steerable robots is −(log₂ n)/ξ′). This concerns the constraint; F stays the default
+aggregate of the metric (question C14).
+
+(b) *Cells that cannot be prevented at all come first, lexicographically*: the unpreventable mass is
+the pair (the number of cells with q(c) = 0, D over the other cells), ordered lexicographically, so
+that the constraint still tells further losses apart where S_r = −∞.
+
+(c) *Exact zeros*: the user expects that "there will always be a small probability that an action
+cannot be taken simply out of environmental dynamics, so exact zeros might not even occur". Then
+the first component is 0, and a cell with q(c) ≈ ε gives S_r ≈ log₂ ε. Models can still have exact
+zeros (deterministic or coarsened models, the finite examples), so (b) is part of the definition.
+Noted: such q(c) credit the overseer with the environment's failures, and the values then depend
+on a noise level that is not well known (halving ε lowers S_r by one bit).
+
+Open: the exchange between L and the steerability term (strict priority of L and continuity cannot
+hold together, ruling 90 (c)), and whether the steerability term gives way where L ≤ L_crit.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

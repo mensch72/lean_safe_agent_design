@@ -136,12 +136,10 @@ ruling 87: the wait law per whole move, κ and O derived; L4 second half passed)
 session's initiative, the user may ask to remove it), 89 (π⁰_H's marginal on the principal follows
 the robot's predictive belief) and 90 (the soft, power-constrained assistance rule: absolute
 constraint on L, no passivity baseline, crisis threshold L_crit below which Q is irrelevant,
-candidate axioms; agreed after discussion, "this is fine now!"). **Discussion open** (nothing
-recorded): steerability as the secondary constraint; the main session answered that a hard floor
-on S and a cap on a non-steerability mass are equivalent, and that the choice is where the zero
-sits (F of n perfectly steerable robots is −(log₂ n)/ξ′, so a floor on F caps the fleet size; the
-mass M of F⁰ has its zero at full steerability), how it adds over robots, and the scale of a soft
-shortfall; asked the user which zero. Do not record before the user agrees. **Then**: the
+candidate axioms; agreed after discussion, "this is fine now!"). Ruling 91 (steerability as the secondary constraint: a cap on the
+unpreventable mass, D_r per robot and M for the fleet, with the cells of q = 0 first,
+lexicographically). **Discussion open** (nothing recorded): axioms for updating rules (full support
+of transitions and of priors; literature to import). Do not record before the user agrees. **Then**: the
 remaining plan lines for rulings 76 to 90 (task 2.20 and 2.1 (b) SemiMarkov lines, L9 note, the
 Q13 result); a sweep of the plan for robot rules that maximise (for the checkpoint note); the
 checkpoint note (private `drafts/checkpoint-2/`); last, K6 (approve the freeze). The freeze needs
