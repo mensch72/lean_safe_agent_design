@@ -2159,9 +2159,9 @@ axiom says for which reading it is stated (ruling 46).
 Applied (14 December 2026): (a) `WorldModel S X K D` and the functions of `HumanModel` generic in
 `D` (default `WaitLaw K`); (b) `IsSemiMarkov` asks positive weights, the unweighted readings take
 unit weights as a hypothesis; (c) the readings of T and L with the suffixes `Ev` and `Inst`.
-`Trial/Power/SemiMarkov{Domain,Model,Readings,Examples}.lean`, `Trial/Parallel/SemiMarkovProduct.lean`;
-16 new `sorry` (139 in all), statements of phase 2 not yet proved. The weak coverage of `TickSit.par`
-corrected (`TickSit.ParAdm`; scope of `AxiomI7Z`, `AxiomP8Z`, `AxiomT8w`, `AxiomL5w` changed).
+`Trial/Power/SemiMarkov{Domain,Model,Readings,Examples}.lean`,
+`Trial/Parallel/SemiMarkovProduct.lean`; 16 new `sorry` (139 in all), statements of phase 2 not yet
+proved. The weak coverage of `TickSit.par` corrected (`TickSit.ParAdm`; scope of `AxiomI7Z`, `AxiomP8Z`, `AxiomT8w`, `AxiomL5w` changed).
 
 ### Ruling 86. Assistance games: discounts on laws, both beliefs as candidates, the test bars
 
