@@ -4352,6 +4352,10 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   imports the library (read and built, never edited) in place of the structural copy `TreeTarget`
   of `Trial/CoreSketch/Views.lean`, and `TreeViewWF` and `TreeViewLeaves` are stated against the
   library's own tree type.
+  Result (13 December 2026): under L16 (Section 6.2, "Result (task 2.3 …)") and in
+  `notes/responsibility-bridge.md`, Section 10; `Trial/Resp/Unfold.lean`, `Embed.lean` (one
+  `sorry`, `roundTrip_renaming`) and `Examples.lean`. Left: the superseded copy `TreeTarget` in
+  `Trial/CoreSketch/Views.lean`.
 - 2.4 Assistance games: the optional utility label; the AI player's belief as a conditional
   probability; the value as an expected discounted sum. Utility goals are a goal family without a
   volume, the prior over them is a probability that belongs to `CIRL`, and the human's own
