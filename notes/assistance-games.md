@@ -23,7 +23,8 @@ in the files named, and are unchecked. Statements marked *by hand* were derived 
 
 Contents: 0. What the step delivers. 1. The utility label, the utility goals and the prior. 2. The
 AI player's belief. 3. The value. 4. The L1 half-test. 5. The L3 half-test. 6. The trial files of
-phase 2. 7. Open points. 8. What is not in this step. 9. Findings so far.
+phase 2. 7. Open points. 8. What is not in this step. 9. Findings so far. 10. Answers of 14
+December 2026 (ruling 86).
 
 ---
 
@@ -841,6 +842,60 @@ For the note of Checkpoint 2; each is a statement of this note, to be confirmed 
    "today takes its discount from the game form"; the form has no discount weight now (the core
    reads waits through `EventGameForm.weight`). The row's direction, the discount inside the
    goal, is what this note does.
+
+## 10. Answers of 14 December 2026 (ruling 86)
+
+Added on 14 December 2026, before the trial files of phase 2 (plan rule 35). The user answered
+AG1 by ruling 86 (a) (option (a)), AG3 by ruling 86 (b) (option (c)), and delegated AG2, for
+which the main session took option (a) (ruling 86 (c)). This section says what changes in
+Sections 2, 3, 4.5, 5.3, 6 and 9; where it differs from them, it prevails. Sections 0 to 9 keep
+their phase-1 text.
+
+### 10.1 AG1: the human's own discount is any weight on laws
+
+No change to Section 3.2: `UtilMeaning.disc : D → K` is any weight on laws of waits, for laws of
+any type; exponential discounting is the named property `ExpAt` (the finite family) or
+`LaplaceAt` (Mathlib's laws), asked only by the statements that need it
+(`utilWeight_unitWeight`, for the sub-probability lemmas of the core). One rate for all labels of
+a human (option (c)) is not a law, so the waits tilt the belief, as in the example.
+
+### 10.2 AG3: two candidate updating rules, and which value each goes with
+
+Both rules are candidate updating rules of the AI player (ruling 54); neither is preferred.
+
+- **The tilted rule** `tiltStep` (Section 6.3): reweight by the likelihood, the weight of the
+  wait and the stopping factor of each label, then normalise. Its carriers are C0, C1a and C1b
+  (`histFilter`, `tiltFilter`, `jointFilter`), each `IsTilted`. It goes with **the value from the
+  start**: the value of the belief form under the tilted belief is the mean, over the meaning of
+  the memory, of the per-label values (`beliefValue_eq_mean`), so a rule that is best for this
+  value at the start stays best later (time-consistent).
+- **The posterior rule** `cirlStep` (Section 2): reweight by the likelihood only, then normalise;
+  the conditional probability of the label given what r has perceived (`IsUtilBelief`,
+  `cirlStep_exact`). Its carrier is `postFilter` (a `FinDist` in the shape of the prior). It goes
+  with **the value from each state**: at a state z with the posterior b, the mean over b of the
+  per-label values from z (`meanValue`). Where the labels discount differently a rule that
+  maximises this at every state is not time-consistent (Section 3.3; the example, Section 6.4).
+
+The decision rules of the example are `tiltRule` (reads the tilted belief) and `plainRule` (reads
+the posterior); both are candidates. Which result of plan task 5.3 uses which rule is the plan's
+text (ruling 86 (b)); the trial states, for each statement, which rule it is about.
+
+### 10.3 AG2: the bars as written
+
+L1 is refuted by one of F1 to F4 of Section 4.5; L3 is refuted if more than three statements of
+the new files need class C or D of Section 5.3. The counts are filled in Sections 4.4 and 5.3
+after the files have been written, by the search described there and by hand; the files are not
+changed to meet the bars.
+
+### 10.4 What else has changed since phase 1
+
+- `GameSig.withMemoryFor`, its lemma `withMemoryFor_menu_length` and `Move.forgetMem` are in the
+  core (`SafeAgents/Core/Fin.lean`, ruling 76); route A imports them from there. Finding 4 stays
+  a line for the plan: L3's text can name `withMemoryFor`.
+- The record is generic in the type of laws (ruling 85 (a)): `HumanModel.aimed` takes a form
+  `EventGameForm S X K D`, so finding 1 is resolved and `Assist.closed` is `H.aimed`.
+- `reachableStates` is the kernel-evaluable listing by rank (ruling 76), so the kernel checks of
+  Section 6.4 list the states with it where the states have decidable equality.
 
 ## References
 
