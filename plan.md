@@ -3468,6 +3468,11 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   policy profile (question C19). And where the main measure of the responsibility library, which
   needs the probability of reaching each node from the root, is applied to an unfolded model, the
   library's own convention binds: a node counts as reachable only with positive probability.
+  Decided (ruling 79, Checkpoint 2): L9 stays open until Stage 5, where task 5.2 compares an
+  updating rule with the posterior; the trial files keep option (c) meanwhile. By ruling 54 the
+  options are no choice of how an AI player updates; candidate axioms for readings of
+  probability zero are in `notes/updating-axioms.md`, Section 3, and lexicographic beliefs, related
+  to option (d) (the note's UZ5), are formalised first (ruling 93).
 - **L10. Kinds of movers** (fixed in Stage 0; tested by the trial definitions of Stage 2). Every
   mover has a kind, `Kind` with the cases `player`, `chance` and `ambiguity` (`GameSig.kind : M →
   Kind`); the kind does not separate AI players from non-AI players. The owner of a move is a
@@ -4314,7 +4319,9 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   recursion of decision 13 is local under two hypotheses on the rule and believed behaviour on the
   menu, and what depends on the
   source state of a move is the induced rule. The comparison of the two representations: applied
-  as worded, the criterion of question 13 gives the type (Section 10, question 13).
+  as worded, the criterion of question 13 gives the type (Section 10, question 13). On the Tick
+  domain two counts disagreed; ruling 78 (Checkpoint 2) keeps the type, and the checkpoint note
+  states both counts.
   GAC, the trajectory count, IP, PP, TP, LP, the exact layer and the power-law policy are not
   defined here (the user, 3 December 2026). They enter in Stage 3 after the axioms of their level
   (Phase B), as the forms the axioms select or as candidates in a verdict matrix; the questions
@@ -5940,7 +5947,8 @@ Ask each question when the stage in brackets begins, together with your proposal
     there. Result (12 December 2026; `notes/power-axiomatics.md`, Section 6.5): applied as worded,
     the criterion gives the type (code beyond the statements, type against predicate: 49 against
     420 lines with helper lemmas, 36 against 90 without); what would change it is listed there,
-    chiefly the interpretation of the type in the general layer.
+    chiefly the interpretation of the type in the general layer. Decided at Checkpoint 2 (ruling
+    78): the type; on the Tick domain two counts disagreed, and the checkpoint note states both.
 14. (Stage 2, before task 2.1 (e) is closed) The three questions of `notes/model-design.md`, Section
     11.3: whether ρ = 1 is accepted for the candidates that are to satisfy the truncation axiom
     (rulings 29 and 31; recommended: yes, with ρ ≠ 1 kept as a candidate known to fail it); which of
