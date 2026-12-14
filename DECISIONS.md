@@ -2014,6 +2014,15 @@ neither total compares like with like. Asked which, the user chose "Keep the typ
 representation of domains, as recorded; the note of Checkpoint 2 states both counts and that the
 main-domain files mix the two.
 
+### Ruling 79. L9 stays open until Stage 5 (question K4 of Checkpoint 2)
+
+Ruled on 14 December 2026, at Checkpoint 2. L9 (what "the posterior" means after a history of
+probability zero) is needed only where a theorem compares an updating rule with the posterior
+(task 5.2, the reduction of an assistance game to a POMDP); by ruling 54 it is no choice of how an
+AI player updates. The user agreed to leave it open until Stage 5: the note of Checkpoint 2 lists
+the four options, and the trial files keep the product form ("is a posterior", which says nothing
+at probability zero) meanwhile.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
