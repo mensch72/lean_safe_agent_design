@@ -293,3 +293,32 @@ fuel, without a proof that it finds all of them (the count kernel is defined on 
 missed target would change the object, not the proofs); (P3) is stated for the two pure actions
 of the human only; (P2) is truncated after one fictitious event; the factor function is constant
 in all examples; (d) imports the shape tests (`Trial/Power/Shape.lean`).
+
+### 8.1 The remedy of L15 (14 December 2026)
+
+Added after the trial file `Trial/Examples/EvalRemedy.lean`, which tries the remedy that L15 names
+for the two findings above; the core is unchanged, no `sorry`, standard axioms only. The file's
+header has the full table of measurements and the proposed change of `Core/Eval.lean`.
+
+- **The listing** `reachByRank G key d x₀` runs one round for each rank from `rank x₀` down to 0
+  (structural recursion on the fuel `rank x₀ + 1`): it lists the pending states of that rank and
+  adds their successors not yet seen, so the output is in decreasing rank without a sort. The seen
+  states are kept in a binary trie of buckets keyed by `key : X → ℕ` (`d` bits). Proved: exactly
+  the reachable states, each once, every successor later and of lower rank; under the rank law it
+  passes `closedB` and has the members of `reachableStates`. On the grid it is `Grid.states`.
+- **The table** `tableValueT F bot key d xs` files the entries of `tableFix` in the same kind of
+  trie and equals `tableValue F bot xs` for every key and `d` (proved), so the agreement lemmas
+  carry over. The key `rank` gives the table indexed by rank layers, an injective key a search
+  tree with one entry per bucket.
+- **Measured** on the grid with 2,440 states (wall clock of variants with one statement each, net
+  of the imports, two or three runs with a large spread): the listing evaluates in the kernel in
+  26 to 50 s (before: not at all), so the check `closedB` (63 to 65 s) becomes a theorem; the table
+  of GAC takes 50 to 73 s with the search tree against 85 to 118 s, its lookups 23 to 37 s against
+  61 to 73 s, and with the rank layers 71 s and 53 s; listing and table together 79 to 119 s. By
+  `#eval` the listing takes 49 to 87 ms against 1.5 to 2.6 s, and on 17,600 states 0.40 to 0.51 s
+  against 87 to 102 s. On the grid with 185 states the kernel evaluations of both routes take 1
+  to 4 s, except `reachableStates`, which fails after 11 s.
+- **Verdict.** The test of L15 is passed by the listing and the search tree: the list is produced
+  at acceptable cost, and the lookups take about half of the table instead of dominating it. The
+  rank layers gain little here, since the grid's layers are as wide as a scan of the present
+  table. The kernel stays slow per step (about 0.2 ms per level of the trie).

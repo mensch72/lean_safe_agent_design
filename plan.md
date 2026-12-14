@@ -3578,10 +3578,17 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   or a search tree.
   Open (Stage 1): a function that lists the reachable states in an order the table accepts, with a
   proof that its output passes `closedB`.
-  Result (task 2.17, 12 December 2026): the test applies on both counts. On a grid with 2,440
-  states the lookups take about 35 of the 60 s of the table, and `reachableStates` does not
-  evaluate in the kernel (its sort is defined by well-founded recursion). The remedy is still to
-  be tried (task 2.17).
+  Result (task 2.17, 12 December 2026): the test applies on both counts. On a grid with 2,440 states
+  the lookups take about 35 of the 60 s of the table, and `reachableStates` does not evaluate in the
+  kernel (its sort is defined by well-founded recursion). Remedy tried (14 December 2026;
+  `Trial/Examples/EvalRemedy.lean`, `notes/design-examples.md`, Section 8.1): a listing by rounds of
+  decreasing rank, with the seen states in a binary trie, evaluates in the kernel (2,440 states in
+  26 to 50 s), lists each reachable state once and passes `closedB` under the rank law (proved); a
+  table on such a trie agrees with `tableValue` for every key (proved). With a search tree the
+  lookups take 23 to 37 s against 61 to 73 s, and the table of GAC 50 to 73 s against 85 to 118 s
+  (two or three runs each, on a machine whose speed drifted); rank layers gain little. The test is
+  passed by the listing and the search tree; the change of `Core/Eval.lean` and `Core/Fin.lean` is
+  proposed, not made (question for Checkpoint 2).
 - **L16. Views and bridges** (fixed in Stage 0; tested by the trial definitions of Stage 2). Views
   are rooted functions above the core. The tree view `treeView` unfolds a game form from a start
   state, for a set of opened movers and a profile, into the responsibility library's tree type
@@ -4484,8 +4491,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   of GAC 60 s, about 35 s of it the lookups, so the lookup dominates. `reachableStates` (task 1.12)
   does not evaluate in the kernel: its sort `List.mergeSort` is defined by well-founded recursion,
   and the search alone took 65 s on 185 states; the file uses a generated list, whose check holds by
-  the general theorem. Open: the remedy, a table indexed by layers of the rank or by a search tree,
-  and a listing of the reachable states that the kernel evaluates.
+  the general theorem. Remedy (14 December 2026): `Trial/Examples/EvalRemedy.lean`; the listing by
+  rank evaluates in the kernel, and the search tree halves the table's lookups (L15).
 - 2.18 The batch move into the layout of Section 7.3 (decision 17), after the trials of tasks 2.1
   and 2.2 and before the checkpoint (questions 11 and 12 of Section 10 are answered). One existing
   file moves: `Metrics/Goals.lean` is split. Goal labels, meaning maps, goal specifications and the
