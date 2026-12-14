@@ -1144,7 +1144,8 @@ Its components are:
   through nothing else (ruling 34 (1)). *Read with ruling 87 (14 December 2026): as on the finite
   layer, the law of a wait belongs to the whole move (ruling 20), and may depend on the action and
   the landing; κ and O are derived from the move laws, and describe the motion fully only for the
-  finest models, where the wait is fixed before the action.* O holds no rate: a metric with the rate ω reads O_ω(x; dz) =
+  finest models, where the wait is fixed before the action.* O holds no rate: a metric with the
+  rate ω reads O_ω(x; dz) =
   ∫ e^(−ωs) O(x; ds, dz), and only quantities that accumulate between events need it. The state
   spaces are standard Borel, because conditional laws are needed, and the two kernels satisfy named
   properties: measurability, agreement of the two, time consistency, no accumulation of events
@@ -5211,7 +5212,8 @@ not counts, because it adds waypoints.
   rank-bounded termination. The state spaces are standard Borel, and the core reads the laws of
   motion only through the pre-event kernel κ and the occupation kernel O, which has no rate, under
   named properties (ruling 87: the form stores a law of the wait per whole move, as the finite layer
-  does; κ and O are derived from it): measurability, agreement of the two, time consistency, no accumulation of events
+  does; κ and O are derived from it): measurability, agreement of the two, time consistency, no
+  accumulation of events
   (ruling 34 (1); their form is proposed, `notes/model-design.md`, Section 2.13). Diffusions are
   admitted as assumed kernels from this task on: a model posits κ and O with the named properties
   without constructing them (ruling 34 (3)).
