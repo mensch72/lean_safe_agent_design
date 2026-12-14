@@ -1020,3 +1020,31 @@ and 4.
    embedded finite form is standard Borel when its states are countable (a countable discrete
    space is); the embedding of Section 3 needs no such hypothesis, and only the disintegration
    asks it.
+
+---
+
+## 10. Answer of 14 December 2026 (ruling 87)
+
+Added on 14 December 2026, before the trial files of phase 2 (plan rule 35). The user answered
+MS1 by ruling 87, option (a): on the measurable layer the law of a wait may depend on the action
+and on the landing, and each whole move carries its own law, as on the finite layer (ruling 20);
+κ and the occupation kernel of ruling 34 are derived, and exist for the finest models, where the
+wait is fixed before the action. Where this section differs from Sections 1 to 9, it prevails;
+those sections keep their phase-1 text.
+
+1. **The design stands.** Option (f1) was the working default of the trial (Section 2.3): `hold :
+   Move S X → D` is a field, κ (`kappa`) and the occupation kernel (`Occupation`) are definitions
+   on the forms with `HoldOnDraws h`, which are the finest models of ruling 20. Qualification 1 of
+   Section 5.5 is now the ruling, not a question: a form without `HoldOnDraws` has no κ by design,
+   and that is not a failure under R2. R2 asks κ of the finest models only.
+2. **The core since phase 1.** Ruling 76 added `GameSig.withMemoryFor`, its lemma and
+   `Move.forgetMem` (`Core/Fin.lean`) and the trie, `tableValueT` and the listing `rankSearch`
+   under `reachableStates` (`Core/Eval.lean`) [read off]. No declaration of the table of Section 0
+   changed its statement: `Move` keeps its five fields, and `EventGameForm`, `WF`, the policies,
+   `moveLaw`, `pathLaw`, `linValue`, `linSolve` and `rankFix` are as phase 1 read them. The table
+   evaluator and `reachableStates` have no counterpart (Section 8). The design needs no change.
+3. **The plan.** The rewording that ruling 87 asks of plan Section 5.1, task 7.1 and the row
+   `Core/Measurable` of Section 7.3 is already in the plan (a dated sentence in each). Two
+   sentences still read "only through κ and O" (Section 5.1, "and through nothing else"; task
+   7.1, "reads the laws of motion only through"); under ruling 87 they hold for the finest models
+   only, and the coarse models are read through the law of each move. The main session words it.
