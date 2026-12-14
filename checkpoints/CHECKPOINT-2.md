@@ -153,8 +153,9 @@ K6, the approval of the freeze, asked last: approved (ruling 96).
 
 ## 8. What froze, and what was harder than expected
 
-*What froze*: the interface of the library `SafeAgents` (1599 constants, no `sorry`) at commit
-`1cf89b5`, with the changes of Section 5. Trial files are not
+*What froze*: the interface of the core, `SafeAgents/Core/`, as at commit `1cf89b5`, with the
+changes of Section 5 (the library `SafeAgents` then had 1599 constants and no `sorry`); the other
+folders of `SafeAgents` grow in Stage 3. Trial files are not
 frozen; their 152 statements with `sorry` are work of Stage 3 and later.
 
 *Harder than expected:*

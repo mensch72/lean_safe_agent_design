@@ -2378,6 +2378,10 @@ with 1599 constants, no `sorry`, standard axioms only; the trial files with 152 
 with `sorry`), the user chose "Approve the freeze". The core interface version 0.1 is the library
 `SafeAgents` as at commit `1cf89b5` (unchanged since the amendment of ruling 76, `1f1d161`).
 Trial files are not frozen. Stage 3, Phase A (the axioms first) may start.
+Precision by the main session (14 December 2026): the frozen interface is that of the core,
+`SafeAgents/Core/` (plan Section 7.3; changes after the freeze by the procedure of plan Section
+9.3); the other folders of `SafeAgents` (`Models/`, `Power/`, `Bridges/`, `Examples/`) grow in
+Stage 3 as the plan says, without changing the core.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
