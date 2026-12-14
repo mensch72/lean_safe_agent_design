@@ -2095,7 +2095,9 @@ that needs durations 0 or 1 keeps it as a hypothesis. Specification first, then 
   first domain".
 
 Round ⊂ Tick ⊂ SemiMarkov (the first inclusion is ruling 62, to be proved in general under ruling
-81). The Lean names follow (a proposal of the main session, not the user's words): `IsRound` and
+81). *Corrected by ruling 84: Round ⊂ Tick holds for the members with a time in
+the state; every member is in the SemiMarkov domain and its copy by round count in the Tick
+domain.* The Lean names follow (a proposal of the main session, not the user's words): `IsRound` and
 `RoundModel` (were `IsSync`, `SyncModel`), `IsTick` and `TickModel` (were `IsMain`, `MainModel`),
 `IsSemiMarkov` and `SemiMarkovModel` (new). Older texts keep the old names; a dated line says what
 they meant.
@@ -2107,6 +2109,24 @@ Applied (14 December 2026): the trial files and current documents renamed: `IsSy
 "main domain" → Tick domain (plan Section 1.6: the primary domain is the SemiMarkov domain);
 `NAMES.md` Section 5.4; the synchronous product keeps `syncProd`. No statement changed; `sorry`
 count 123 unchanged. The rulings above keep the old names.
+
+### Ruling 84. The inclusions of the Round domain, and the copying by round count
+
+Ruled on 14 December 2026, at Checkpoint 2 (question 1 of `notes/semi-markov-domain.md`). Some
+members of the Round domain have no time in the state (a state reached after one round and after
+two), so they are not in the Tick domain (example (S1) of that note). Told what is lost (only the
+statements that need durations 0 or 1 miss such members; every framework result is stated on the
+SemiMarkov domain), the user chose "Also prove the copying now":
+
+(a) every member of the Round domain is in the SemiMarkov domain (the inclusion of ruling 81);
+(b) Round ⊂ Tick for the members with a time in the state;
+(c) before the freeze, the copying of the states by round count (state × number of rounds so far)
+is stated and proved: the copy of a member of the Round domain is in the Tick domain, and the
+metrics are unchanged by the copying, so that every statement on the Tick domain reaches every
+member of the Round domain.
+
+This corrects the parenthesis of ruling 83 (b) ("the first inclusion is ruling 62, to be proved in
+general under ruling 81").
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
