@@ -128,14 +128,25 @@ ruling 56 is generalised; names SemiMarkov (general), Tick (integer times, durat
 state; the copying by round count with metric invariance, proved before the freeze), 85 (record
 generic in the law type; positive weights on SemiMarkov; both readings of T as candidates), 86
 (assistance games: discounts on laws, tilted belief and posterior both candidates, test bars
-delegated to the main session). **Running** (briefs private `drafts/briefs-2026-12-14/`, with
-`common-rules.md`): agent SM2, phase 2 of the SemiMarkov domain (`brief-sm2.md`; Lean, edits the
-record); agent MS77, specification of task 2.11 (`brief-ms77.md`; notes only). **Then**: gate and
-commit SM2; phase 2 of task 2.4 (after SM2, since it builds on the record); review MS77, its
-questions to the user, its phase 2; plan lines for rulings 76 to 86; the checkpoint note; last, K6
-(approve the freeze). The freeze needs the user's approval. Not started before it: the proofs of
-Phase A (Stage 3), by plan Section 7.1, point 8, except those the user asked before the freeze
-(rulings 81, 84).
+delegated to the main session). **Applied**: SM2 (`6e004b9`, SemiMarkov domain, the record
+generic in `D`, `Trial/Power/RoundCopy.lean`), MS2 (`c9be051`, `Trial/Measurable/`, task 2.11;
+ruling 87: the wait law per whole move, κ and O derived; L4 second half passed), AG2 (`cb121ba`,
+`Trial/CIRL/`, task 2.4; L1 and L3 halves passed by the bars of ruling 86 (c)); plan lines for
+2.4, 2.11, L1, L3, L4. Rulings 88 (no robot optimises; assistance is soft; recorded on the main
+session's initiative, the user may ask to remove it), 89 (π⁰_H's marginal on the principal follows
+the robot's predictive belief) and 90 (the soft, power-constrained assistance rule: absolute
+constraint on L, no passivity baseline, crisis threshold L_crit below which Q is irrelevant,
+candidate axioms; agreed after discussion, "this is fine now!"). **Discussion open** (nothing
+recorded): steerability as the secondary constraint; the main session answered that a hard floor
+on S and a cap on a non-steerability mass are equivalent, and that the choice is where the zero
+sits (F of n perfectly steerable robots is −(log₂ n)/ξ′, so a floor on F caps the fleet size; the
+mass M of F⁰ has its zero at full steerability), how it adds over robots, and the scale of a soft
+shortfall; asked the user which zero. Do not record before the user agrees. **Then**: the
+remaining plan lines for rulings 76 to 90 (task 2.20 and 2.1 (b) SemiMarkov lines, L9 note, the
+Q13 result); a sweep of the plan for robot rules that maximise (for the checkpoint note); the
+checkpoint note (private `drafts/checkpoint-2/`); last, K6 (approve the freeze). The freeze needs
+the user's approval. Not started before it: the proofs of Phase A (Stage 3), by plan Section 7.1,
+point 8, except those the user asked before the freeze (rulings 81, 84).
 
 **13 December, about 10:05 UTC: a usage limit (resets 16 December, 23:00 UTC)** stopped the
 agents of tasks 2.9/2.13 (phase 2: `Hierarchy.lean` with the example and `Entity.lean` compile,

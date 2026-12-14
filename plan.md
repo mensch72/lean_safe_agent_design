@@ -305,8 +305,9 @@ end-to-end work packages that test the core one application at a time.
   examples with an event cut and an error bound (the working default; requirement R11 stands), to
   add, outside the rank-based core and for fixed policies only, a certificate of uniqueness for
   stationary examples, or to admit cyclic models in the core.
-- Continuous laws of motion (ruling 34). The core reads them only through the pre-event kernel and
-  an occupation kernel without a rate (Section 5.1); the class that is built is that of
+- Continuous laws of motion (ruling 34). The core reads them through the laws of the whole moves,
+  from which the pre-event kernel κ and an occupation kernel without a rate are derived (Section
+  5.1; ruling 87); the class that is built is that of
   piecewise-deterministic Markov processes with players (task 7.3). Stochastic differential
   equations (diffusions) are admitted at Stage 7 as assumed kernels: a model posits the two kernels
   with their named properties, without constructing them, and only their construction waits until
@@ -1287,8 +1288,9 @@ fixed profile and resolution, and every linear metric, is then a backward induct
 every other instance of the recursion on the rank over the stages of a move (Section 5.4). Not
 every metric is of this kind: where information sets are not trivial, the optima in the
 responsibility measures range over information-consistent profiles of the whole tree
-(Section 5.4). Continuous time enters only through κ and the occupation kernel O, which has no rate
-(ruling 34 (1)), derived from the laws of the whole moves (ruling 87). The core therefore needs no theory of continuous-time stochastic processes; only
+(Section 5.4). Continuous time enters only through κ and the occupation kernel O, which has no
+rate (ruling 34 (1)), derived from the laws of the whole moves (ruling 87). The core therefore
+needs no theory of continuous-time stochastic processes; only
 the construction of κ and O from a stochastic differential equation would, and until the libraries
 support it such models are admitted as assumed kernels (ruling 34 (3)).
 
@@ -3206,6 +3208,12 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   Open (core-design question 1): is `α →₀ K` the reference and the weighted list the data of a
   model, although operations, laws and some kernels then exist on both layers? Default: yes; decided
   again after task 2.9.
+  Result (task 2.4, 14 December 2026; `notes/assistance-games.md`, Sections 4.5 and 9): the
+  belief trial's half of the test is passed, none of F1 to F4 is met. Beliefs are components of
+  states as weighted lists, with decidable equality by entries (`finDistDecEq`, proposed for the
+  core); the carrier C1b reaches one belief as two lists (only after `ask`), and its filter is
+  tilted only along its reachable states; the limit of the kernel checks at n = 8 is memory, for
+  every carrier.
 - **L2. States and carriers** (fixed in Stage 0; tested by the trial definitions of Stage 2). States
   are an opaque type whose components are read through functions, not a record with fixed fields;
   optional components (actual goals, codes, sensors) are then just more functions. States `X`,
@@ -3251,6 +3259,10 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   movers, serves: the rule that writes memory is written on it with one projection of moves and
   no case split on the action type beyond the policy. Restricting `withMemory` to a set of movers
   is a change of the core, for the second batch that the note of Checkpoint 2 reports.
+  Result (task 2.4, 14 December 2026; `notes/assistance-games.md`, Section 5.3): the half of the
+  test is passed. Of the 77 statements of the trial none needs a case split on the constructors of
+  the action type, and two split an action of `withMemoryFor` into its parts (the bar is more
+  than three).
 - **L4. Rates and kernels** (fixed in Stage 0; tested by the trial definitions of Stage 2). A model
   stores the undiscounted pre-event kernel R⁰ (`pre : X → FinDist K (E × X)`), a probability kernel
   from a state to the pairs of an event type and a pre-event state, and, for every discount rate ω,
@@ -3286,6 +3298,9 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   which the metric computes from the law of the move; durations in the field of the values; the
   discount the metric's rule for each person and state (`DiscountRule`), with the factor function
   given beside the rate where the scalars have no exponential.
+  Result (task 2.11, 14 December 2026; `notes/measurable-layer.md`; ruling 87): the second half of
+  the test is passed, the measurable layer shares the shape with the law of the waiting time per
+  whole move.
 - **L5. Values** (fixed in Stage 0; tested by the trial definitions of Stage 2). The linear solution
   operator `linSolve rank c k : X → V`, for a kernel `k : Kern K X X` of the reference layer, has
   values in a module over the scalars (`[Semiring K] [AddCommMonoid V] [Module K V]`), so that
@@ -3730,7 +3745,7 @@ module table, extended by the layers of decision 17.
 | `Core/Fin` | Finite event game form, with the law of the waiting time of every move; policies (profiles, state policies, believed joint policies); closing a model; path laws; boundary values as arguments; the generic recursion on the rank over the stages of a move | `Core/Linear`, `Core/Eval`, `Core/Wait` |
 | `Core/Sets` | Extension point B: convex sets of value vectors, the Minkowski recursion with explicit stages (state; drawn event type and pre-event state; action), set-valued elimination, inner and outer approximations, self-supporting families | `Core/Linear`, `Core/Fin` (the stages of a move), Mathlib convexity |
 | `Core/Measurable` | Measurable event game form on standard Borel spaces with a law of the wait per whole move (ruling 87); the pre-event kernels into ℝ≥0 × E × X and the occupation kernel without a rate derived from it, with their named properties (ruling 34); landing kernels; rank-bounded termination; path law by finite kernel composition | Mathlib probability |
-| `Core/Agree` | The finite layer as the discrete case of the measurable one, via the pre-event kernel and the occupation kernel | `Core/Fin`, `Core/Measurable` |
+| `Core/Agree` | The finite layer as the discrete case of the measurable one, by sums of point masses of the finite denotation with the same laws of the waiting times | `Core/Fin`, `Core/Measurable` |
 | `Models/Flows` | Flows with hazard and threshold events: piecewise-deterministic Markov processes with players, the only class built (ruling 34). Diffusions are admitted as assumed kernels from task 7.1 on; their construction via Feynman–Kac gets a module of its own, `Models/Diffusions`, when task 7.6 reaches it | `Core/Measurable`; for `Models/Diffusions` also what task 7.6 finds in the pinned Mathlib or in packages for stochastic calculus |
 | `Models/EFG` | The extensive-form view: unfolding from a start state, for a given set of opened movers; truncation into `GTree`; labels (event type, information state) from the information maps; the label condition and the recall predicates | `Core/Fin`, single modules of `responsibility_theory` |
 | `responsibility_theory` (reused) | Its Lean sources, copied unchanged into this repository as the Lake library `Responsibility` (outside the default build) and imported module by module; aliases connect its names to the framework's (Section 8.6) | the framework's own pins |
@@ -4372,6 +4387,11 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   probability; the value as an expected discounted sum. Utility goals are a goal family without a
   volume, the prior over them is a probability that belongs to `CIRL`, and the human's own
   discounting is part of the utility goal (ruling 21).
+  Done (14 December 2026; specification and result in `notes/assistance-games.md`; ruling 86):
+  `Trial/CIRL/Utility.lean`, `Belief.lean` and `Kitchen.lean`; three statements are left with
+  `sorry` (the note's statements 5.2 and 5.3, and the reduction of the belief value to the mean
+  value, checked by the kernel at the states reachable in one round). The task's halves of the
+  tests of L1 and L3 are passed by the bars of ruling 86 (c).
 - 2.5 World-model updating in the sense of belief updating (Section 5.7): an AI player's memory
   and Bayes filter; model hypotheses ϑ chosen by an initial chance or ambiguity move.
   Ruling 54: updating rules are candidates, studied axiomatically like metrics and decision
@@ -4423,6 +4443,11 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   `Belief.lean`, five of them planned for task 5.2.
 - 2.11 The measurable layer: type signatures of the same core objects with Mathlib's Markov kernels,
   to check early that the two layers can share their vocabulary.
+  Done (14 December 2026; specification and result in `notes/measurable-layer.md`; ruling 87):
+  `Trial/Measurable/Form.lean`, `Embed.lean` and `Clock.lean` without `sorry`, and
+  `Trial/Measurable/Stated.lean` with ten statements left with `sorry`; the law of the waiting
+  time is one per whole move. The second half of the test of L4 is passed, with the
+  qualifications of ruling 87.
 - 2.12 The design counterexamples over ℚ, *with proofs* (they are cheap; (a) to (c) justify
   decision 1, and (d) bears on decision 13): (a) options do not determine counts: two models
   whose macro processes on the retained states have the same attainable joint laws of return
@@ -5218,8 +5243,9 @@ not counts, because it adds waypoints.
   admitted as assumed kernels from this task on: a model posits κ and O with the named properties
   without constructing them (ruling 34 (3)).
 - 7.2 Agreement: the finite layer is the discrete case of the measurable layer (for real scalars),
-  via the pre-event kernel and the occupation kernel; a metric's discounted kernels are derived on
-  both sides.
+  by sums of point masses of the finite denotation with the same laws of the waiting times
+  (`notes/measurable-layer.md`, Section 3); a metric's discounted kernels are derived on both
+  sides.
 - 7.3 Flows (`Models/Flows`): flows with hazard and threshold events (piecewise-deterministic
   processes), the only class that is built for now (ruling 34 (2)); the proposition on flows from
   the trajectory-power note. The task builds the class with players (modes, locally Lipschitz vector

@@ -2180,6 +2180,10 @@ to you as it sounds like a mere technicalit[y]"); the main session takes the bar
 (Sections 4.5 and 5.3: L1 refuted by F1 to F4; L3 refuted if more than three statements need
 case splits on the constructors of the action type or the splitting of memory-carrying actions).
 
+Applied 14 December 2026: `Trial/CIRL/Utility.lean`, `Belief.lean` and `Kitchen.lean`; results in
+`notes/assistance-games.md`, Sections 4.4 to 6.5 and 9; the halves of the tests of L1 and L3 are
+passed by these bars.
+
 ### Ruling 87. The measurable layer: a law of the wait per move (question MS1)
 
 Ruled on 14 December 2026, at Checkpoint 2 (question MS1 of `notes/measurable-layer.md`). On the
