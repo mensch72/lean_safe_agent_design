@@ -2193,8 +2193,8 @@ by κ only, are to be reworded accordingly.
 Applied (14 December 2026; task 2.11, phase 2; `notes/measurable-layer.md`, Sections 10 and 11):
 `Trial/Measurable/Form.lean`, `Embed.lean`, `Clock.lean` (no `sorry`), `Stated.lean` (10 `sorry`);
 `hold` per whole move; `kappa` and `Occupation` for the forms whose wait is fixed before the action
-(`HoldOnDraws`). The second half of the test of L4 is passed: none of R1 to R5 holds; qualifications:
-κ only for the finest models, the embedding of values (E5) takes measurable weights (read by the
+(`HoldOnDraws`). The second half of the test of L4 is passed: none of R1 to R5 holds;
+qualifications: κ only for the finest models, the embedding of values (E5) takes measurable weights (read by the
 main session as a cost of the layer, not a refutation, as the note's Section 5.4 lists such costs),
 the path law untested (`measurable_cons` and E6 open).
 
