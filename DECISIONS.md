@@ -1943,6 +1943,34 @@ the reciprocal of its cost) stays a finding of Class E.
 Applied (13 December 2026): plan Section 5.6, decision 13, tasks 3.6 and 3.7, Stage 3 checkpoint;
 questions E1, E3, E4.
 
+### Ruling 75. The open points of part (e) phase 2: least values, switching, weights, durations
+
+Ruled on 14 December 2026, on the questions without a working default that part (e) phase 2 left
+(plan task 2.1 (e), Result; `notes/robot-policy-bases.md`, Section 8).
+
+(a) Least values. The theorems of Stage 3 state adversarial bases with the predicate "v is the least
+value" (form (i)); the infimum over ℝ is its instance where it exists (proved:
+`adversarialInf_isAdversarial`); the least value over a finite list of policies only where a model
+supplies one.
+
+(b) Switching during a random wait. The switch is drawn jointly with the wait, like a competing
+clock: the weight of a move with neither a switch nor the end of the discount is the discount weight
+at the rate ω + λ, E e^(−(ω+λ)d), exact for every law of waits.
+
+(c) W1. For groups whose members complement each other, the plain split and the split with a law for
+the parts' values are both candidate axioms (ruling 46); theorems state which they use.
+
+(d) W2. The transfer axiom (P6a) and the limited trade-off (P7a) compare entries of equal weight
+only, for now; versions for unequal weights are added if a result needs them.
+
+(e) D1. (T3) for durations compares a shared entry at the same clock time (the entries before it of
+equal total duration).
+
+(f) D2. Duration enters L only through T: L reads the law of T, and the time weighting happens once,
+in T.
+
+Applied (14 December 2026): plan task 2.1 (e); `notes/robot-policy-bases.md`, Section 8.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
