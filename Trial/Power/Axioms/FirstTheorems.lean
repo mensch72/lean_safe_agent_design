@@ -10,8 +10,9 @@ Everything here is a `def … : Prop`: a statement, neither assumed nor proved.
 * **Named hypotheses** (plan rule 8a), with Mathlib's types only: `QuasiArithRepSeq` and
   `QuasiArithRepLottery` (Q1), `InvariantGeneratorScale` and `InvariantGeneratorShift` (Q2),
   `AdditiveOuter` (Q3).  They are written from the standard statements and from the form in
-  which the EMPO paper uses them.  **None has been checked against its source**; rule 8a asks a
-  second reader to do that before any use.
+  which the EMPO paper uses them.  They were checked against their sources on 14 December 2026
+  (plan task 2.1 (e)): all five are true; the corrections the check proposes (uniqueness in Q1,
+  no `OrdConnected`, restricted forms that the first domain delivers) are for Phase A.
 * **Forms**: `GACForm` (Proposition 1 of the EMPO paper), `IPSeparable`, `IPConvex`, `IPPower`,
   `IPPaperForm` (the four claims of its Proposition 2), and `IPLogForm`, `IPLogFormConvex` (the
   family that the composition with a static component leaves).
@@ -37,7 +38,10 @@ strictly increasing `fᵢ` and `F`.
 Source: G. Debreu, "Topological methods in cardinal utility theory", in K. J. Arrow, S. Karlin
 and P. Suppes (eds.), *Mathematical Methods in the Social Sciences 1959*, Stanford University
 Press, 1960, Theorem 3 (for a continuous complete preorder on a product of at least three
-connected separable spaces with independent factors).  Not checked against the source. -/
+connected separable spaces with independent factors).  Checked (14 December 2026): implied by
+that theorem (seen in Cowles Foundation Discussion Paper No. 76, 1959), which asks more than two
+essential factors and independence of every subset of factors; its uniqueness clause is not
+stated here. -/
 def QuasiArithRepSeq : Prop :=
   ∀ (n : ℕ), 3 ≤ n → ∀ (S : Set ℝ), S.OrdConnected → ∀ (Φ : (Fin n → ℝ) → ℝ),
     ContinuousOn Φ {x | ∀ i, x i ∈ S} →
@@ -67,7 +71,8 @@ the ordering) has the form `Φ ℓ = F (E_ℓ f)` with continuous strictly incre
 Source: J. von Neumann and O. Morgenstern, *Theory of Games and Economic Behavior*, 2nd edition,
 Princeton University Press, 1947, Appendix; in the form for mixture sets, I. N. Herstein and
 J. Milnor, "An axiomatic approach to measurable utility", *Econometrica* 21 (1953), Theorem 8.
-Not checked against the source. -/
+Checked (14 December 2026; the source seen in secondary accounts only): implied by Theorem 8;
+`S.OrdConnected` is not needed, and the uniqueness clause is not stated here. -/
 def QuasiArithRepLottery : Prop :=
   ∀ (S : Set ℝ), S.OrdConnected → ∀ (Φ : (ℝ →₀ ℝ) → ℝ),
     (∀ x ∈ S, ∀ y ∈ S, x < y → Φ (Finsupp.single x 1) < Φ (Finsupp.single y 1)) →
@@ -91,7 +96,11 @@ or a logarithm, up to an affine change.
 Source: the EMPO paper cites K. W. S. Roberts, "Possibility theorems with interpersonally
 comparable welfare levels", *Review of Economic Studies* 47 (1980); the functional equation is
 of the type `f (c x) = A c · f x + B c`, J. Aczél, *Lectures on Functional Equations and Their
-Applications*, Academic Press, 1966, Section 3.1.  Not checked against the source. -/
+Applications*, Academic Press, 1966, Section 3.1 (not seen).  Checked (14 December 2026):
+stronger than the results seen (M. Nagumo, "Über eine Klasse der Mittelwerte", *Japanese Journal
+of Mathematics* 7 (1930), §6; G. H. Hardy, J. E. Littlewood, G. Pólya, *Inequalities*, 1934,
+Theorem 84), which assume invariance on (0, ∞) under all factors; true by a direct argument, not
+yet in Lean. -/
 def InvariantGeneratorScale : Prop :=
   ∀ f : ℝ → ℝ, ContinuousOn f (Set.Ioc 0 1) → StrictMonoOn f (Set.Ioc 0 1) →
     (∀ (n : ℕ) (x y : Fin n → ℝ) (c : ℝ), (∀ i, x i ∈ Set.Ioc (0 : ℝ) 1) →
@@ -107,8 +116,8 @@ adding a negative number to all entries keeps the ordering of the sums `∑ f (x
 an exponential function, up to an affine change.
 
 Source: J. Pfanzagl, "A general theory of measurement: applications to utility", *Naval
-Research Logistics Quarterly* 6 (1959), as cited by the EMPO paper.  Not checked against the
-source. -/
+Research Logistics Quarterly* 6 (1959), as cited by the EMPO paper (not seen).  Checked (14
+December 2026): implied by Nagumo (1930), §6, "Satz", on the same domain. -/
 def InvariantGeneratorShift : Prop :=
   ∀ f : ℝ → ℝ, Continuous f → StrictMono f →
     (∀ (n : ℕ) (x y : Fin n → ℝ) (d : ℝ), d < 0 →
@@ -124,8 +133,9 @@ def InvariantGeneratorShift : Prop :=
 sums is a positive multiple of the logarithm to the base 2.
 
 Source: Cauchy's logarithmic equation under monotonicity; J. Aczél, *Lectures on Functional
-Equations and Their Applications*, Academic Press, 1966, Section 2.1.  Not checked against the
-source. -/
+Equations and Their Applications*, Academic Press, 1966, Section 2.1 (not seen).  Checked (14
+December 2026): follows from Cauchy, *Cours d'analyse* (1821), Chapter V, §1, by an elementary
+step (a monotone additive map is linear). -/
 def AdditiveOuter : Prop :=
   ∀ G : ℝ → ℝ, StrictMonoOn G (Set.Ioi 0) →
     (∀ x y : ℝ, 0 < x → 0 < y → G (x * y) = G x + G y) →
