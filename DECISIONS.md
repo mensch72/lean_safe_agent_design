@@ -2003,6 +2003,17 @@ L3 (task 2.4) and of L4 (task 2.11) belong to them, the user chose "Only 2.4 and
 trials of tasks 2.4 (assistance games) and 2.11 (the measurable layer) are made before the freeze;
 those of tasks 2.7 and 2.15 stay put off, and the note of Checkpoint 2 says so.
 
+### Ruling 78. The representation of domains: the type (question 13; K3 of Checkpoint 2)
+
+Ruled on 14 December 2026, at Checkpoint 2. The criterion of question 13 (less code beyond the
+statements; on a tie, the predicate) gave the type on the first domain (12 December). On the main
+domain, whose files use the predicate `IsMain` for most parts and the type `MainModel` for the
+operations that add states, two counts disagreed (one about a tie, an independent one the type
+smaller in every variant; on the two parts written both ways the type smaller as well), and
+neither total compares like with like. Asked which, the user chose "Keep the type": the type is the
+representation of domains, as recorded; the note of Checkpoint 2 states both counts and that the
+main-domain files mix the two.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
