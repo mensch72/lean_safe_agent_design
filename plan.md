@@ -4245,7 +4245,21 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   domain (proved) but not where an empty profile is realised. The open points (least values,
   switching during a random wait, complementary groups, unequal weights, (T3) with durations,
   durations in L) are settled by ruling 75. Ruling 57 is not yet applied to the objects (core
-  batch).
+  batch). Check of Q1 to Q3 against their sources (14 December 2026; rule 8a): the five named
+  hypotheses of `FirstTheorems.lean` are true. `QuasiArithRepSeq` and `QuasiArithRepLottery` follow
+  from Debreu's theorem (1960) and from Herstein and Milnor's (1953; seen in secondary accounts
+  only) but drop the uniqueness of the representation, which the necessity proof of the IP level
+  uses (one generator f for all lengths and goals, f(0) = 0); the `OrdConnected` hypothesis of
+  `QuasiArithRepLottery` is not needed and excludes the realised values [0, γ] ∪ {1}.
+  `InvariantGeneratorScale` (invariance on (0, 1] under factors in (0, 1)) is stronger than its
+  sources (Nagumo 1930; Hardy, Littlewood and Pólya 1934, Theorem 84), which assume invariance on
+  (0, ∞) under all factors; it is true (by hand). `InvariantGeneratorShift` is Nagumo's theorem;
+  `AdditiveOuter` follows from Cauchy's equation by an elementary step (a monotone additive map is
+  linear). As stated, none of the five is met on the first domain. The forms the domain delivers are
+  theorems to prove rather than named hypotheses: uniqueness of an additive generator (two variables
+  suffice), scaling invariance with factors in (0, b) on [0, a], and the logarithm from multipliers
+  whose logarithms generate a dense submonoid. In Phase A they are to replace the present
+  hypotheses.
   (f) The tests of the core's shape that Section 6.2 assigns to this task: holding times under L4,
   the recursion for ρ = 1 under L5, path-dependent cells under L6, policies under full observation
   and joint goal-conditioned policies under L11, the joint recursion of decision 13 under L12. They
@@ -4964,9 +4978,11 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   the two moves exchanges the values (an inference, not yet a Lean theorem). For responsibility,
   reordering is a property per measure, group and group-information model, to be stated as an axiom
   in the library's own repository, and the order of sub-moves is data of a responsibility model.
-  Open (question C6; register ST-16): which moves of an embedded tree carry the waypoint flag, and
-  so what "within an event" covers there; no source decides this. Working default: the moves that
-  land in an outcome node, so that a whole embedded tree is one event.
+  Decided by ruling 53 (questions C6 and C33; register ST-16): by default every decision node of an
+  embedded tree is its own event (every move is a waypoint); the modeller may declare a group of
+  decisions simultaneous, which makes the group one event. "Within an event" therefore covers a
+  declared simultaneous group, so the order dependence of some responsibility measures concerns
+  declared groups only; between events the order is part of the model.
   The statement stands for profiles. For a believed joint policy a reordering of the hidden
   sub-moves permutes the conditional laws of the joint law, so the statement is extended to believed
   joint policies or kept for profiles (rulings 4 and 12; `notes/model-design.md`, Section 3.3). The
@@ -4991,6 +5007,13 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   action is data, with its optimality as a hypothesis (default; questions C12 and D11). Agreement
   with the steerability note is stated under the hypothesis of the chosen reading of its equation
   (11); in every reading histories record the actions taken, and prevention goals refer to them.
+  Decided by ruling 52 (question C31): step j of a trajectory prevention goal (c¹, …, cᵏ) is the
+  j-th event, delimited by the waypoints that trajectory goals use; the cells cʲ partition the
+  robot's whole behaviour within one event (the tuple of its moves in that event, possibly empty),
+  and the automaton reads a whole event before it consumes a cell. On forms with one robot move per
+  event the definition agrees with the one by single actions (`OneRobotMovePerEvent` is then a
+  hypothesis of the agreement, not of the definition); for prevention goals this replaces the fixed
+  partition of single actions of question D18.
   Open (question C11; register ST-2): equation (11) of the note is the probability of the goal only
   if the robot's action is a function of the state or does not influence the successor. Readings:
   (i) robot actions that are a function of the state; (ii) a state that records the action the robot
@@ -5002,7 +5025,9 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   the note's Propositions 2, 3, 7 and 9(a) and its equation (16) only, or also the results that link
   steerability to human power (the note's Theorem 1 and Propositions 10 to 13). Working default: the
   narrow scope for Checkpoint 4; the links to human power are a later, optional task once Stage 3 is
-  done.
+  done. Decided by ruling 51 (question C30): Propositions 1, 4, 5, 6, 8, 9(b)–(c), 14 and 15,
+  Observation 1 and Remark 1 of the note also belong to this task (Proposition 7(b) uses
+  Proposition 8(a)).
 - 4.6 Ambiguity: rectangular ambiguity; the reduction of ambiguity over trajectories to a hidden
   initial ambiguity move, as a theorem about metrics under fixed policies. For responsibility the
   reduction does not preserve every value: not for the responsibility paper's variants 0 and 1,

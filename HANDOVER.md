@@ -84,16 +84,33 @@ rescaled scales (reading A, 1/η on T); B2 the robot's policy on that scale deri
 fixed; C2 Corollary 1 for any initial level x (bound k ≤ 2^(ξx) − 1, by hand); C3 the examples with
 η = 1, over ℝ; E1 a typo in Proposition 10's proof (−2^(αy)); E3 later; E4 the hedge against
 corruption is the switching basis only. The other Class C questions are asked when their stage
-comes (the user). **Done 14 December: part (e) phase 2 and task 2.20 phase 2**, through the gate (GATE-OK; audit
-unchanged, 1498 and 2220 declarations, since every new file has a `sorry` or imports one):
-`Trial/Power/Axioms/` (13 files, 35 `sorry`), `Trial/Power/Bases.lean` with
+comes (the user). **Done 14 December: part (e) phase 2 and task 2.20 phase 2**, through the gate
+(GATE-OK; audit unchanged, 1498 and 2220 declarations, since every new file has a `sorry` or imports
+one): `Trial/Power/Axioms/` (13 files, 35 `sorry`), `Trial/Power/Bases.lean` with
 `notes/robot-policy-bases.md`, `Trial/Power/MainDomain.lean`, `MainModel.lean`, `MainReadings.lean`,
 `MainExamples.lean`, `Trial/Parallel/MainProduct.lean` (15 `sorry`); results in the plan (tasks 2.1
 (e), 2.20) and `notes/main-domain.md` Section 8; agents' progress private
-`drafts/part-e/phase2/PROGRESS.md`, `drafts/task-2.20/PROGRESS.md`. Open for the user: PE2's six
-questions without a default (plan task 2.1 (e) Result) and the choices to revisit of both.
+`drafts/part-e/phase2/PROGRESS.md`, `drafts/task-2.20/PROGRESS.md`. PE2's six questions are answered
+(ruling 75: least values as a predicate with ℝ as an instance; the switch drawn jointly with the
+wait; complementary groups in both readings; equal weights only; (T3) at the same time; durations in
+L only through T). **Done 14 December, later: the batch move of task 2.18** (public `a03dcd1`,
+GATE-OK, audit unchanged): `Metrics/Goals.lean` split into `Models/Goals.lean` and
+`Power/Metrics.lean`; ruling 61's rename `Legal` → `IsPolicy` in the core, the examples and the
+trials (`NAMES.md`, Section 5.4); `scripts/check_sources.py` checks the layers; progress private
+`drafts/task-2.18/PROGRESS.md`. This is the second core batch, which the note of Checkpoint 2
+reports. **Done 14 December: the check of Q1 to Q3 against their sources** (report private
+`reviews/2026-12-14-q1q3/report.md`; result in plan task 2.1 (e)): the five named hypotheses are
+true, but the two forms of Q1 drop uniqueness, `QuasiArithRepLottery` asks an interval that the
+first domain's values are not, `InvariantGeneratorScale` is stronger than its sources, and none of
+the five is met on the first domain as stated; corrected forms (theorems to prove) are in the
+report. **Plan edits**: rulings 51 and 52 in task 4.5, ruling 53 in task 4.4. **Running**: a
+background agent drafts the representation tests of the Checkpoint 2 note (brief private
+`drafts/briefs-2026-12-14/brief-cp2-tests.md`; output private `drafts/checkpoint-2/`). **Next**: the
+claims audit of Checkpoint 2 and the draft note; then proofs of the `sorry`s of the findings and the
+main-domain files. The freeze needs the user's approval. Class B: all answered except B4 (moved to
+Stage 3); the third part of B5 rests on its default, to be confirmed at the checkpoint.
 
-**13 December, about 10:05 UTC: the Fable usage limit (resets 16 December, 23:00 UTC)** stopped the
+**13 December, about 10:05 UTC: a usage limit (resets 16 December, 23:00 UTC)** stopped the
 agents of tasks 2.9/2.13 (phase 2: `Hierarchy.lean` with the example and `Entity.lean` compile,
 untracked, copies in private `drafts/task-2.9/wip/Levels/`) and of tasks 2.5/2.6/2.10 (phase 2 had
 written nothing; phase 1, `notes/mind.md`, is committed, questions C34 to C36). On the user's word

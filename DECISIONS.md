@@ -1477,8 +1477,8 @@ Ruled on 13 December 2026. Asked where Propositions 1, 4, 5, 6, 8, 9(b)–(c), 1
 Observation 1 and Remark 1 of the steerability note belong (neither scope of question C16 names
 them; Proposition 7(b) uses Proposition 8(a)), the user answered: "All into task 4.5".
 
-Applied (13 December 2026): `notes/questions.md` (C30); HANDOVER. Plan task 4.5 to be widened
-with the next batch of plan edits.
+Applied (13 December 2026): `notes/questions.md` (C30); HANDOVER. Plan task 4.5 widened (14
+December 2026).
 
 ### Ruling 52. A trajectory prevention goal is a trajectory of complements (question C31)
 
@@ -1498,7 +1498,8 @@ actions) is replaced for prevention goals by a partition of per-event behaviours
 `OneRobotMovePerEvent` is no longer needed for the definition, and on forms that satisfy it the two
 definitions agree when each cell of single actions is read as the cell of one-move behaviours.
 
-Applied (13 December 2026): `notes/questions.md` (C31); HANDOVER.
+Applied (13 December 2026): `notes/questions.md` (C31); HANDOVER. Plan task 4.5 (14 December
+2026).
 
 ### Ruling 53. In an embedded tree each decision is an event by default (questions C33, C6)
 
@@ -1522,7 +1523,8 @@ flag as an argument, and the declared simultaneous groups are that argument. For
 for some responsibility measures concerns declared groups only; between events the order is part
 of the model.
 
-Applied (13 December 2026): `notes/questions.md` (C6, C33); HANDOVER.
+Applied (13 December 2026): `notes/questions.md` (C6, C33); HANDOVER. Plan task 4.4 (14 December
+2026).
 
 ### Ruling 54. Updating rules are candidates, studied axiomatically (questions C34 to C36, C32)
 
