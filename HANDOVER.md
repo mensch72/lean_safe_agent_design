@@ -138,8 +138,11 @@ the robot's predictive belief) and 90 (the soft, power-constrained assistance ru
 constraint on L, no passivity baseline, crisis threshold L_crit below which Q is irrelevant,
 candidate axioms; agreed after discussion, "this is fine now!"). Ruling 91 (steerability as the secondary constraint: a cap on the
 unpreventable mass, D_r per robot and M for the fleet, with the cells of q = 0 first,
-lexicographically). **Discussion open** (nothing recorded): axioms for updating rules (full support
-of transitions and of priors; literature to import). Do not record before the user agrees. **Then**: the
+lexicographically). **Running**: agent UPD1 (private brief `drafts/briefs-2026-12-14/brief-upd1.md`,
+notes only): the new note `notes/updating-axioms.md`, a catalogue of candidate axioms on updating
+rules with checked references, at the user's request ("yes, and also use axioms that would allow
+for or suggest probabilistic dependency graphs (richardson)"). Nothing of it is a ruling; do not
+record before the user agrees. **Then**: the
 remaining plan lines for rulings 76 to 90 (task 2.20 and 2.1 (b) SemiMarkov lines, L9 note, the
 Q13 result); a sweep of the plan for robot rules that maximise (for the checkpoint note); the
 checkpoint note (private `drafts/checkpoint-2/`); last, K6 (approve the freeze). The freeze needs
