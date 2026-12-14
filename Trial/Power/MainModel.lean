@@ -36,6 +36,8 @@ fixed duration of its round.
   of the last five need the correspondence between a round of the image and a step of the model
   (`SyncForm.toGame_nextWaypointAt`, a statement of the first domain) and a transfer of the
   capability along the embedding of the old states; neither is in the library.
+* *14 December 2026, ruling 58*: `IsMain` has the clause `unitWeights`, which the image meets
+  (`SyncModel.toHumanModel_unitWeights`); `toWorld_isMain` keeps its form.
 
 ## Choices to revisit
 

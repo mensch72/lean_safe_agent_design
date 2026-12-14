@@ -36,9 +36,17 @@ policy (`MainAdm`).  Goal persistence is a named predicate on models, not a clau
   paper's sum of powers of capabilities is positive at every start state, so its logarithm is
   finite).
 
+*14 December 2026, ruling 58* (`notes/model-design.md`, Sections 6.8 and 8.1a): the record has a
+weight for each counted player.  `IsSync` asks unit weights (the first domain stays unweighted),
+and `IsMain`, which repeats the record clauses of `IsSync`, asks them too (`unitWeights`); a
+change of scope of both domains, by which the readings on the main domain stay the paper's
+unweighted readings.  The statements here keep their form.
+
 ## Choices to revisit
 
 * `IsMain` repeats the record clauses of `IsSync` instead of being defined through it.
+* The main domain asks unit weights; a main domain with weighted players (coarse models) is not
+  defined.
 * The witnesses `start`, `t`, `τ` are arguments of `IsMain`, as `stage` is of `IsSync`; the time
   and the event times are integers, cast into the scalars.
 * Weak coverage reads the capability with the weight 1 (the reach probability) and the
@@ -103,6 +111,8 @@ structure IsMain [Ring K] [PartialOrder K] (W : WorldModel S X K)
   dataWF : H.WF W.toEventGameForm GoalSet.toGoalFamily ∧ ∀ h ∈ humans, (H.goals h).WF
   /-- the flat case: every goal has the volume 1 -/
   flat : H.Unweighted
+  /-- **unweighted players**: every counted player stands for one human (ruling 58) -/
+  unitWeights : H.UnitWeights
   /-- the robot is the modeller's one own mover -/
   robot : ∀ i, H.own i = true ↔ i = r
   /-- who counts: the same humans at every state -/
@@ -247,6 +257,7 @@ theorem IsSync.toMain [IsOrderedRing K] {T : X → ℕ} (h : IsSync W H r humans
   gameWF := h.gameWF
   dataWF := h.dataWF
   flat := h.flat
+  unitWeights := h.unitWeights
   robot := h.robot
   relevant_eq := h.relevant_eq
   listed := h.listed
@@ -326,14 +337,15 @@ theorem isSync_iff_main [Ring K] [PartialOrder K] [CharZero K] {W : WorldModel S
   · intro h
     have hone : ∀ m, W.IsMove m → W.wp m.e m.y = true → t m.dst = t m.src + 1 :=
       fun m hm hw => one m hm hw (by simp [h.time m hm, hw])
-    refine ⟨⟨h.gameWF, h.dataWF, h.flat, h.robot, h.relevant_eq, h.listed, h.reach,
-      h.startStates, ht, fun m hm hw => Or.inr (hone m hm hw),
+    refine ⟨⟨h.gameWF, h.dataWF, h.flat, h.unitWeights, h.robot, h.relevant_eq, h.listed,
+      h.reach, h.startStates, ht, fun m hm hw => Or.inr (hone m hm hw),
       fun m hm hw => by simp [h.time m hm, hw], he⟩, h.coverage', h.syncRounds, hone⟩
   · rintro ⟨hM, hc, hr, hone⟩
     exact {
       gameWF := hM.gameWF
       dataWF := hM.dataWF
       flat := hM.flat
+      unitWeights := hM.unitWeights
       robot := hM.robot
       relevant_eq := hM.relevant_eq
       listed := hM.listed
@@ -400,6 +412,7 @@ theorem IsMain.addGoal (hM : IsMain W H r humans start t τ) (h : S.M) (tg : X �
     cases g with
     | none => rfl
     | some g => exact hM.flat x i hi g hg
+  unitWeights := hM.unitWeights
   robot := hM.robot
   relevant_eq := hM.relevant_eq
   listed := by

@@ -4,9 +4,10 @@ import Trial.Power.Sync
 # Trial: the abstract objects of the power metrics (step 8 of the batch)
 
 The specification is `notes/model-design.md`, Section 8.1, with Section 6.7 for the objects per
-human of the other orders of aggregation.  A level of a metric first exists as an *abstract
-object*: a function on the models of a domain, without a formula (plan decision 16).  The axioms
-of part (e) are predicates on these objects.  No formula is here, and nothing here is a metric.
+human of the other orders of aggregation and Section 8.1a for rulings 57 and 58.  A level of a
+metric first exists as an *abstract object*: a function on the models of a domain, without a
+formula (plan decision 16).  The axioms of part (e) are predicates on these objects.  No formula
+is here, and nothing here is a metric.
 
 ## What is here
 
@@ -18,11 +19,18 @@ of part (e) are predicates on these objects.  No formula is here, and nothing he
   `DiscountRule.paper` is the rule of the paper's candidate, one pair for the robot and one for
   all humans.  A rule is the metric's, the same in all models of one modeller (ruling 20 (ii));
   no model is mentioned in `Fits`.
+* **The rule is part of the object** (ruling 57, 14 December 2026): `RuleFamily`, a rule for
+  each world model, is the field `rule` of every general object.  "The same rates in all models
+  of one modeller" (ruling 20 (ii)) is `RuleFamily.SameAlong`, a relation between the rules of
+  two models along the modeller's correspondence of players and states (`DiscountRule.AgreeAlong`);
+  the paper's family `RuleFamily.paper` satisfies it along every correspondence.
 * **On the general layer**: `GACObject`, `IPObject`, `CountObject`, `PPObject`, `TPObject`,
-  `LPObject`, each a function of a world model, a record over goal sets with volume, a discount
-  rule and the modeller's own policy, and then of what it evaluates; `GACObjectAt` for models
-  with blind spots (ruling 30), whose data are given for each human and goal; `ITPObject` and
-  `ILPObject`, a human's power along one trajectory and over time and trajectories (ruling 36).
+  `LPObject`, each with its rule and a value that is a function of a world model, a record over
+  goal sets with volume and the modeller's own policy, and then of what it evaluates;
+  `GACObjectAt` for models with blind spots (ruling 30), whose data are given for each human and
+  goal; `ITPObject` and `ILPObject`, a human's power along one trajectory and over time and
+  trajectories (ruling 36).  The objects of the levels P, T and L may read the record's weights
+  (ruling 58).
 * **On the models of the first domain as a type** (`SyncModel`): `SyncGACObject`,
   `SyncIPObject`, `SyncCountObject`, `SyncPPObject`, `SyncTPObject`, `SyncLPObject`,
   `SyncITPObject`, `SyncILPObject`.  They take no discount rule: every round of every model of
@@ -41,7 +49,10 @@ states, actions and labels.  The values lie in the scalars of the model (plan de
   the general layer a function of the state, by default the record's field `relevant`; in the
   first domain, whose population is constant, one list.  Which of them an object sums at which
   state is the rule of its candidate (ruling 28).
-* **Every general object takes the whole discount rule**; which entries it reads is its own.
+* **Every general object has a whole discount rule for each model**; which entries it reads is
+  its own.  Before ruling 57 the rule was an argument of `val`; a statement that fixed or
+  quantified over that argument now reads the object's `rule`, and says the same (an object at a
+  fixed rule is an object with that rule).
 
 ## Readings and choices
 
@@ -53,15 +64,18 @@ states, actions and labels.  The values lie in the scalars of the model (plan de
 * Open (Section 6.7): the axioms of the orders through lives, their treatment of births and
   deaths, and which factor they use.  None of this is decided by a type here.
 * `DiscountRule.paper_fits` is a small statement that the specification does not print.
+* Ruling 57, choices of Section 8.1a: the rule reads the world model only, not the record (a);
+  "the same rates" is stated per modeller, along a correspondence, and per object only for the
+  paper's family (d).  The rules of the levels of one candidate are not tied by a property.
 
 ## Awkward spots
 
 * **An object is a function on all models**, also on those outside a domain, where no axiom
   speaks about it.  The alternative, a function that takes a proof of membership, would make
   every statement carry that proof.
-* **The two lists differ in their arguments** (the discount rule, the second profile, histories
-  in place of lists of states), so part (e) needs, for the predicate, the definitions that fix
-  these arguments in the first domain.
+* **The two lists differ in their arguments** (the rule component, the second profile,
+  histories in place of lists of states), so part (e) needs, for the predicate, the definitions
+  that fix these arguments in the first domain.
 * **Structures that differ only in their arguments.**  A structure is used instead of a plain
   function type because a variable of a function type with implicit arguments is elaborated with
   its implicit arguments filled in at once.
@@ -135,89 +149,141 @@ theorem DiscountRule.paper_fits {S : GameSig} {X : Type} {dr dh : Discount ℝ} 
   | none => exact hr t ht
   | some _ => exact hh t ht
 
-/-! ### On the general layer -/
+/-! ### The rule of an object, for each model (ruling 57) -/
 
-/-- **The goal-attainment capability as an abstract object**: `val W H d π h g x` is the
+/-- **a discount rule for each world model** (ruling 57): the component `rule` of every general
+object, the metric's rule in each model, written in terms of that model's players and states.  It
+reads the world model, not the record (Section 8.1a, choice (a)). -/
+abbrev RuleFamily (K : Type) : Type 1 :=
+  ∀ ⦃S : GameSig⦄ ⦃X : Type⦄, WorldModel S X K → DiscountRule S X K
+
+/-- **two rules agree along a map of the persons and a map of the states**: the rate and the
+factor function of a person at a state are those of its image at the image state (the robot is
+sent to the robot) -/
+def DiscountRule.AgreeAlong {S₁ S₂ : GameSig} {X₁ X₂ : Type} (d₁ : DiscountRule S₁ X₁ K)
+    (d₂ : DiscountRule S₂ X₂ K) (μ : S₁.M → S₂.M) (ψ : X₁ → X₂) : Prop :=
+  ∀ i x, d₁.rate i x = d₂.rate (i.map μ) (ψ x) ∧ d₁.factor i x = d₂.factor (i.map μ) (ψ x)
+
+/-- **the same rates in two models of one modeller** (ruling 20 (ii)), along the modeller's
+correspondence between them, a map `μ` of the players and a map `ψ` of the states: the property
+of the rule component, stated per modeller (Section 8.1a, choice (d)) -/
+def RuleFamily.SameAlong (ρ : RuleFamily K) {S₁ S₂ : GameSig} {X₁ X₂ : Type}
+    (W₁ : WorldModel S₁ X₁ K) (W₂ : WorldModel S₂ X₂ K) (μ : S₁.M → S₂.M) (ψ : X₁ → X₂) :
+    Prop :=
+  (ρ W₁).AgreeAlong (ρ W₂) μ ψ
+
+/-- **the family of the paper's candidate**: the paper's rule, one pair for the robot and one for
+all humans, in every model -/
+def RuleFamily.paper (dr dh : Discount K) : RuleFamily K :=
+  fun _ _ _ => DiscountRule.paper dr dh
+
+/-- **the paper's family has the same rates along every correspondence** -/
+theorem RuleFamily.paper_sameAlong (dr dh : Discount K) {S₁ S₂ : GameSig} {X₁ X₂ : Type}
+    (W₁ : WorldModel S₁ X₁ K) (W₂ : WorldModel S₂ X₂ K) (μ : S₁.M → S₂.M) (ψ : X₁ → X₂) :
+    (RuleFamily.paper dr dh).SameAlong W₁ W₂ μ ψ := by
+  intro i x
+  cases i <;> exact ⟨rfl, rfl⟩
+
+/-! ### On the general layer
+
+Each general object has two fields: `rule`, its discount rule for each model (ruling 57), and
+`val`, its value, which no longer takes a rule.  The objects of the levels P, T and L may read the
+weights of the record (ruling 58). -/
+
+/-- **The goal-attainment capability as an abstract object**: `val W H π h g x` is the
 capability of the human `h` for the goal `g` at the state `x`, under the own policy `π`. -/
 structure GACObject (K : Type) where
+  /-- the discount rule, for every world model -/
+  rule : RuleFamily K
   /-- the value, for every model -/
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K → S.M → Γ → X → K
+    HumanModel S (GoalSet Γ A X K) A X K → Profile S K → S.M → Γ → X → K
 
-/-- **Individual power as an abstract object**: `val W H d π h x`. -/
+/-- **Individual power as an abstract object**: `val W H π h x`. -/
 structure IPObject (K : Type) where
+  /-- the discount rule, for every world model -/
+  rule : RuleFamily K
   /-- the value, for every model -/
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K → S.M → X → K
+    HumanModel S (GoalSet Γ A X K) A X K → Profile S K → S.M → X → K
 
-/-- **The trajectory count as an abstract object**: `val W H d π h x`.  It is polymorphic in the
+/-- **The trajectory count as an abstract object**: `val W H π h x`.  It is polymorphic in the
 labels; statements about the count on trajectory goals take `HumanModel.TrajectoryGoals` as a
 hypothesis.  It has the type of `IPObject`; the two differ in the axioms stated for them. -/
 structure CountObject (K : Type) where
+  /-- the discount rule, for every world model -/
+  rule : RuleFamily K
   /-- the value, for every model -/
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K → S.M → X → K
+    HumanModel S (GoalSet Γ A X K) A X K → Profile S K → S.M → X → K
 
-/-- **Present aggregate power as an abstract object**: `val W H d π who x`, for the humans
-`who` whose power counts (ruling 12). -/
+/-- **Present aggregate power as an abstract object**: `val W H π who x`, for the humans `who`
+whose power counts (ruling 12); it may read the record's weights (ruling 58). -/
 structure PPObject (K : Type) where
+  /-- the discount rule, for every world model -/
+  rule : RuleFamily K
   /-- the value, for every model -/
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K →
-      (X → List S.M) → X → K
+    HumanModel S (GoalSet Γ A X K) A X K → Profile S K → (X → List S.M) → X → K
 
-/-- **Trajectory-specific aggregate power as an abstract object**: `val W H d π who x hist`, for
+/-- **Trajectory-specific aggregate power as an abstract object**: `val W H π who x hist`, for
 the history `hist` from the state `x`. -/
 structure TPObject (K : Type) where
+  /-- the discount rule, for every world model -/
+  rule : RuleFamily K
   /-- the value, for every model -/
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K →
-      (X → List S.M) → X → List (Move S X) → K
+    HumanModel S (GoalSet Γ A X K) A X K → Profile S K → (X → List S.M) → X →
+      List (Move S X) → K
 
-/-- **Long-term aggregate power as an abstract object**: `val W H d π π′ who x`.  The first
+/-- **Long-term aggregate power as an abstract object**: `val W H π π′ who x`.  The first
 profile is the own policy under which the capabilities are evaluated; the second generates the
 law of the paths, `H.plain W.toEventGameForm π′` (plan decision 13). -/
 structure LPObject (K : Type) where
+  /-- the discount rule, for every world model -/
+  rule : RuleFamily K
   /-- the value, for every model -/
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K → Profile S K →
-      (X → List S.M) → X → K
+    HumanModel S (GoalSet Γ A X K) A X K → Profile S K → Profile S K → (X → List S.M) → X → K
 
 /-- **An object for models with blind spots**: the candidate fixes the type `D` of the data that
 it takes there (ruling 30); the data are given for each human and goal, since they depend on the
 believed behaviour under the goal, on its target and on the human's rate.  The replacement
 candidate takes `StepInputs S X K K` for each human and goal. -/
 structure GACObjectAt (K : Type) (D : GameSig → Type → Type) where
+  /-- the discount rule, for every world model -/
+  rule : RuleFamily K
   /-- the value, for every model -/
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → (S.M → Γ → D S X) →
-      Profile S K → S.M → Γ → X → K
+    HumanModel S (GoalSet Γ A X K) A X K → (S.M → Γ → D S X) → Profile S K → S.M → Γ → X → K
 
 /-- **what a general object evaluates for a goal of a human, as a term**: the capability under
-the record's policies for the aims, with the weight that the rule `d` gives for the human -/
-noncomputable example [Field K] {Γ A : Type} (W : WorldModel S X K)
-    (H : HumanModel S (GoalSet Γ A X K) A X K) (d : DiscountRule S X K) (π : Profile S K)
-    (h : S.M) (g : Γ) : X → K :=
-  H.cap W.toEventGameForm (d.weight W.toEventGameForm (some h)) π h (fun _ _ => 0) g
+the record's policies for the aims, with the weight that the object's rule gives for the human
+in the model -/
+noncomputable example [Field K] {Γ A : Type} (C : GACObject K) (W : WorldModel S X K)
+    (H : HumanModel S (GoalSet Γ A X K) A X K) (π : Profile S K) (h : S.M) (g : Γ) : X → K :=
+  H.cap W.toEventGameForm ((C.rule W).weight W.toEventGameForm (some h)) π h (fun _ _ => 0) g
 
 /-! ### The objects per human of the other orders of aggregation (Section 6.7, ruling 36) -/
 
 /-- **Individual trajectory power as an abstract object**: one human's power along one
-trajectory, `val W H d π h x hist`. -/
+trajectory, `val W H π h x hist`. -/
 structure ITPObject (K : Type) where
+  /-- the discount rule, for every world model -/
+  rule : RuleFamily K
   /-- the value, for every model -/
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K →
-      S.M → X → List (Move S X) → K
+    HumanModel S (GoalSet Γ A X K) A X K → Profile S K → S.M → X → List (Move S X) → K
 
 /-- **Individual long-term power as an abstract object**: one human's power over time and over
-the trajectories, `val W H d π π′ h x`; the second profile generates the law of the paths, as in
+the trajectories, `val W H π π′ h x`; the second profile generates the law of the paths, as in
 `LPObject`. -/
 structure ILPObject (K : Type) where
+  /-- the discount rule, for every world model -/
+  rule : RuleFamily K
   /-- the value, for every model -/
   val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
-    HumanModel S (GoalSet Γ A X K) A X K → DiscountRule S X K → Profile S K → Profile S K →
-      S.M → X → K
+    HumanModel S (GoalSet Γ A X K) A X K → Profile S K → Profile S K → S.M → X → K
 
 /-! ### On the models of the first domain as a type -/
 

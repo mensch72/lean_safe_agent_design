@@ -1833,6 +1833,8 @@ robots included.
   on. It
   generates the law of the paths in the equations for long-term power and for the robot's
   policy (Section 6.6).
+- *Added by ruling 58 (14 December 2026):* `weight h`, how many humans the counted player h
+  stands for, by default 1 (Section 6.8).
 
 `cond h a` for an aim that h does not have is a belief about what would happen if h had it. In
 the analyst's finest model, too, the family is the analyst's assumption; the actual behaviour
@@ -2289,6 +2291,74 @@ References of this section (not in the plan's list):
   <https://doi.org/10.1017/S0953820800005288>
 - McKerlie, D. (1989) 'Equality and time', *Ethics*, 99(3), pp. 475–491.
 - Temkin, L.S. (1993) *Inequality*. Oxford University Press.
+
+### 6.8 The weight of a counted player (ruling 58; 14 December 2026)
+
+In a coarse model one player may stand for a group of humans (plan task 2.13); the aggregates
+over humans then need weights. Ruling 58 puts the weight in the modeller's record: one number for
+each counted player, by default 1, which the coarse model supplies (how many humans the player
+stands for).
+
+```lean
+structure HumanModel (S : GameSig) (F A X K : Type) where
+  own : S.M → Bool
+  relevant : X → List S.M
+  goals : S.M → F
+  cond : S.M → A → InfoPolicy S K
+  joint : InfoPolicy S K
+  weight : S.M → K
+
+def HumanModel.UnitWeights [One K] (H : HumanModel S F A X K) : Prop :=
+  ∀ x, ∀ h ∈ H.relevant x, H.weight h = 1
+
+def HumanModel.PosWeights [Zero K] [LT K] (H : HumanModel S F A X K) : Prop :=
+  ∀ x, ∀ h ∈ H.relevant x, 0 < H.weight h
+```
+
+- `weight h` is the number of humans that the player h stands for, a scalar. It is read only
+  where h is counted (`relevant`); the field is given for every mover, which keeps it simple.
+- *Who reads it.* The general objects of the levels P, T and L may read it (Section 8.1a).
+  GAC, IP and the count have no use for it. The types do not forbid it, since every object takes
+  the whole record, and no property says that an object ignores the weight: no statement needs
+  one.
+- *The first domain stays unweighted*, as in the paper. A `SyncModel` has no weights; its record
+  `toHumanModel` gives every mover the weight 1 (`toHumanModel_unitWeights`), and the first
+  domain as a predicate asks this (the new clause `IsSync.unitWeights`). So does the main
+  domain, which repeats the record clauses of the first (`IsMain.unitWeights`; ruling 56).
+- *Operations.* Adding a goal keeps the weights. The products of two records (`HumanModel.prod`,
+  `HumanModel.par`) take the weights of the first component, whose movers are those of the
+  product: a matched pair of players stands for one group of humans, so the weights are not
+  multiplied as the volumes of a pair of goals are. With unit weights in the first component the
+  product has unit weights (`HumanModel.prod_unitWeights`, `HumanModel.par_unitWeights`).
+
+**Choices.**
+
+- (b) *A default value in Lean, or a property.* Lean gives a field a default,
+  `weight : S.M → K := fun _ => 1`, only if `One K` is available where the structure is
+  declared. `HumanModel` would then take `[One K]`, and so would every declaration that names
+  the type, among them some that ask nothing of K today: `HumanModel.believed`, `aimed`,
+  `plain`, the structure `MainSit`, `GenDomain`, records over goal families without volume.
+  Recommended: no default in Lean. Every builder of a record states the weight (all builders of
+  the trial give 1), and the property `UnitWeights` names the default. The name `Unweighted` is
+  taken: `HumanModel.Unweighted` says that every goal of every relevant human has the volume 1
+  (Section 6.3).
+- (c) *Positivity as a law, or as a hypothesis.* As a clause of `HumanModel.WF` every proof of
+  the laws would have to show 0 < 1, which does not follow from the instances of `WF`
+  (`[Semiring K] [PartialOrder K]`: the order need not fit the ring), so the existing proofs
+  (`SyncModel.toHumanModel_wf` and the operations) would need stronger instances. The laws are
+  those an evaluation needs, and an evaluation needs no positive weights. Recommended: a named
+  property, `PosWeights` (positive at the counted players), a hypothesis of the statements that
+  need it, the weighted readings of Section 8.1a.
+- *Not taken.* A weight that depends on the state (`S.M → X → K`), for a group whose size
+  changes: ruling 58 speaks of a weight per player, and who counts at a state is `relevant`.
+  Natural numbers: a coarse model may give an expected or fractional number of humans, and the
+  weighted readings divide by the total weight in K. Positive scalars as a subtype: it needs an
+  order where the structure is declared, as in (b).
+
+**[compiled]** in the library (`Trial/Models/Humans.lean`; the builders in
+`Trial/Power/Data.lean`, `Trial/Power/Sync.lean`, `Trial/Power/Operations.lean` and
+`Trial/Parallel/Product.lean`); `toHumanModel_unitWeights`, `prod_unitWeights` and
+`par_unitWeights` are **[proved in the library]**.
 
 ## 7. What an evaluation takes
 
@@ -2881,6 +2951,10 @@ not hold it. Task 2.16, the trial of the rule, is unchanged.
 
 ### 8.1 The abstract objects
 
+*Amended by ruling 57 (14 December 2026):* the rule is no longer an input of an object but its
+component `rule`, a rule for each world model, and the general objects of the levels P, T and L
+may read the record's weights (ruling 58); Section 8.1a. The signatures below are those before.
+
 **How an object takes discounting** (ruling 27). Discount rates are the metric's, never data of
 a world model. A general object takes a discount rule for the model: for the robot (`none`)
 and for each human (`some h`), at each state, a rate per unit of time and its factor function
@@ -3063,6 +3137,134 @@ noncomputable example [Field K] {Γ A : Type} (W : WorldModel S X K)
   take `TrajectoryGoals` as a hypothesis. (In Version 1 the count read `H.cond h [c]`, which
   type-checks only for labels that are lists; the Lean review, item 14. Aim labels remove
   this.)
+
+### 8.1a The discount rule as a part of the object (rulings 57 and 58; 14 December 2026)
+
+Ruling 57: the metric's discount rule is a component of each general object, which gives, for
+each model, its rule; `val` no longer takes a rule. "The same rates in all models of one
+modeller" (ruling 20 (ii)) is a property of that component. The objects of the first domain
+(`SyncGACObject` and the others) are unchanged: they take no rule. Ruling 58: the general objects
+of the levels P, T and L may read the weights of the record (Section 6.8).
+
+```lean
+abbrev RuleFamily (K : Type) : Type 1 :=
+  ∀ ⦃S : GameSig⦄ ⦃X : Type⦄, WorldModel S X K → DiscountRule S X K
+
+structure GACObject (K : Type) where
+  rule : RuleFamily K
+  val : ∀ {S : GameSig} {Γ A X : Type}, WorldModel S X K →
+    HumanModel S (GoalSet Γ A X K) A X K → Profile S K → S.M → Γ → X → K
+
+def DiscountRule.AgreeAlong {S₁ S₂ : GameSig} {X₁ X₂ : Type} (d₁ : DiscountRule S₁ X₁ K)
+    (d₂ : DiscountRule S₂ X₂ K) (μ : S₁.M → S₂.M) (ψ : X₁ → X₂) : Prop :=
+  ∀ i x, d₁.rate i x = d₂.rate (i.map μ) (ψ x) ∧ d₁.factor i x = d₂.factor (i.map μ) (ψ x)
+
+def RuleFamily.SameAlong (ρ : RuleFamily K) {S₁ S₂ : GameSig} {X₁ X₂ : Type}
+    (W₁ : WorldModel S₁ X₁ K) (W₂ : WorldModel S₂ X₂ K) (μ : S₁.M → S₂.M) (ψ : X₁ → X₂) :
+    Prop :=
+  (ρ W₁).AgreeAlong (ρ W₂) μ ψ
+
+def RuleFamily.paper (dr dh : Discount K) : RuleFamily K :=
+  fun _ _ _ => DiscountRule.paper dr dh
+
+theorem RuleFamily.paper_sameAlong (dr dh : Discount K) {S₁ S₂ : GameSig} {X₁ X₂ : Type}
+    (W₁ : WorldModel S₁ X₁ K) (W₂ : WorldModel S₂ X₂ K) (μ : S₁.M → S₂.M) (ψ : X₁ → X₂) :
+    (RuleFamily.paper dr dh).SameAlong W₁ W₂ μ ψ
+```
+
+The other eight general objects (`IPObject`, `CountObject`, `PPObject`, `TPObject`, `LPObject`,
+`GACObjectAt`, `ITPObject`, `ILPObject`) change in the same way: the field `rule` first, and
+`val` without the argument of type `DiscountRule S X K`.
+
+- `C.rule W` is the metric's rule in the world model W, written in terms of W's players and
+  states. The object is the level of the metric as a whole, its rule and its values. The term
+  of Section 8.1 becomes
+  `H.cap W.toEventGameForm ((C.rule W).weight W.toEventGameForm (some h)) π h (fun _ _ => 0) g`.
+- `AgreeAlong` compares two rules along a map μ of the persons (the robot to the robot,
+  `Option.map`) and a map ψ of the states: the rate and the factor function of a person at a
+  state are those of its image at the image state. `SameAlong` asks this of the rules that a
+  family gives two world models.
+- The paper's family `RuleFamily.paper dr dh` gives every model the rule of Section 8.1, one
+  pair for the robot and one for all humans; it has the same rates along every map
+  (`paper_sameAlong`).
+
+**Choices.**
+
+- (a) *On what the component depends.* Three forms: (a1) the types only,
+  `∀ S X, DiscountRule S X K` (the family that `Trial/Power/MainReadings.lean` fixed with its
+  readings, also named `RuleFamily`); (a2) the world model; (a3) the world model and the record.
+  Recommended: (a2). A rule speaks of persons and states, which the world model fixes, and a
+  rate that depends on the state (ruling 27) may read what the model says of a state. It does
+  not read the record: the record is the modeller's belief about the other players (their
+  behaviour, their goals, and since ruling 58 their weights), and a rate is the metric's
+  (ruling 27), not a consequence of a belief. Moreover an operation that changes only the
+  record, such as adding a goal, keeps the rule, so an axiom that compares a model before and
+  after such a change compares values under one rule without a further hypothesis. (a1) would
+  give two world models with the same types one rule; nothing asks for that, and "for each
+  model" (ruling 57) is read more directly by (a2).
+- (d) *"The same rates in all models of one modeller", per object or per modeller.* An object
+  is one function for the models of all modellers. The players and states of two models of one
+  modeller are tied only by the modeller's correspondence between them: a map of the players,
+  which may send the members of a group to the coarse player that stands for them, and a map of
+  the states. Recommended: per modeller, as the relation `SameAlong` between the rules of two
+  models along such a correspondence. The family of a modeller's models is not a type of the
+  trial (Section 9.1), so the correspondence is an argument. Per object, without a
+  correspondence, only the special case can be stated in which nothing depends on the model,
+  the state or the human: the paper's family, which satisfies the relation along every
+  correspondence. How a rate that depends on the state is read at a coarse state against the
+  finer states that it summarises stays a consistency requirement for later (ruling 27);
+  `SameAlong` asks equality at corresponding states, the strict reading.
+- *Not tied:* the rules of the levels of one candidate. The levels of one metric would share one
+  rule, but no statement needs it, so no property says it.
+
+**The weights in the levels P, T and L** (ruling 58). The readings of the paper's axioms are
+unweighted, as the paper is. The main domain asks unit weights (`IsMain.unitWeights`), so the
+readings of `Trial/Power/MainReadings.lean` read P, T and L at the weights 1 without a further
+hypothesis; the one reading of P on the general domain, (P8-Z), asks `UnitWeights` of both
+records. The weighted readings are written for the general layer:
+`WPPAtGen`, `WTPAtGen` and `WLPAtGen` (`Trial/Power/Axioms/Weighted.lean`) are the realised
+weighted profiles with the record's weights, under `PosWeights`, and the readings of the
+namespace `Weighted` apply to them. The weighted objects of the first domain as a type
+(`SyncWPPObject`, `SyncWTPObject`, `SyncWLPObject`) keep their explicit weights
+`wt : Fin n → K`. The link: these are the weights of the counted players in the interpreted
+record with those weights, `M.toHumanModelW wt` (`toHumanModelW_weight`); with the weights 1
+it is the record of the first domain (`toHumanModelW_one`); and admissible weights
+(`WeightsOK wt`) are the positive weights of that record, for a nonempty type of states
+(`weightsOK_iff`).
+
+**Statements whose form changes.**
+
+- `Trial/Power/Objects.lean`: the nine general objects; new `RuleFamily`,
+  `DiscountRule.AgreeAlong`, `RuleFamily.SameAlong`, `RuleFamily.paper`, `paper_sameAlong`.
+- `Trial/Power/MainReadings.lean`: its own `RuleFamily` goes, and every reading and claim loses
+  the argument ρ (`capv` to `lpv`, `tickSeq`, the levels C to L, `AxiomR0`). They ask nothing
+  of the weights, which are 1 on the main domain.
+- `Trial/Power/MainDomain.lean`: `IsMain` has the clause `unitWeights`; `IsSync.toMain`,
+  `isSync_iff_main` and `IsMain.addGoal` keep their form.
+- `Trial/Power/Axioms/Parallel.lean`: (I7p), (I7-S), (I7-Z), (P8-Z), (I6-D), `IPSumFormGen`,
+  `IPSeparableGen` and `IPPaperFormGen` lose the pair `dr dh`; `paperGAC` takes a rule family;
+  `FirstTheoremIPZ` reads `paperGAC (RuleFamily.paper dr (Discount.ofRate ω))`; (P8-Z) asks
+  unit weights. `GenDomain` moves to `Trial/Power/Axioms/Common.lean`.
+- `Trial/Power/Bases.lean`: `GACObject.passive` keeps the rule of C; `GACObject.IsAdversarialOf`
+  compares the values of B and C and asks that B has the rule of C.
+- `Trial/Models/Humans.lean` and the builders of records (Section 6.8); `IsSync` has the clause
+  `unitWeights`.
+- `Trial/Power/Axioms/Weighted.lean`: the link and the weighted realisations on the general
+  layer.
+
+**Meaning.** Where an axiom quantified over a rule, or fixed one (the paper's pair, the family of
+the readings), and evaluated the object at it, it now reads the object's own rule. An object
+evaluated at one fixed rule is an object with that rule, and conversely, so these statements say
+what they said. Three statements change their scope: (1) `IsSync` and `IsMain` ask unit
+weights; the records they admit are the former records with the weight 1 added, so the
+readings on these domains say what they said; (2) (P8-Z) on the general domain asks unit
+weights of both records; for records with other weights, which did not exist before, it says
+nothing, and weighted objects are judged by the weighted readings; (3)
+`GACObject.IsAdversarialOf` asks B to have the rule of C (before, both were evaluated at one
+rule).
+
+**[compiled]** in the library (`Trial/Power/Objects.lean` and the files above);
+`paper_sameAlong` and the three statements of the link are **[proved in the library]**.
 
 ### 8.2 The first domain as a type, and its interpretation
 

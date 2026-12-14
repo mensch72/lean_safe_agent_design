@@ -1622,6 +1622,10 @@ object.
 
 Applied (13 December 2026): plan task 2.1 (c) (noted; the trial file `Trial/Power/Objects.lean`
 and the statements of part (e) follow in phase 2 of part (e)).
+Applied (14 December 2026): a field `rule : RuleFamily K` (one rule for each world model) in the
+nine general objects of `Trial/Power/Objects.lean`, whose values take no rule; the same rates as
+`RuleFamily.SameAlong`, along a correspondence of players and states; the objects of the first
+domain unchanged (`notes/model-design.md`, Section 8.1a).
 
 ### Ruling 58. The weight of a counted player is in the modeller's record
 
@@ -1636,6 +1640,10 @@ only; the objects and axioms of the first domain stay unweighted, as in the pape
 
 Applied (13 December 2026): plan task 2.1 (c) (noted; `Trial/Models/Humans.lean`, the objects and
 the weighted axioms follow in phase 2 of part (e)).
+Applied (14 December 2026): a field `weight` of `HumanModel` (every builder gives 1; the predicate
+`UnitWeights`), positivity as the hypothesis `PosWeights`; `IsSync` and `IsMain` ask unit weights;
+the explicit weights of `Weighted.lean` linked to the record's (`notes/model-design.md`, Section
+6.8).
 
 ### Ruling 59. Weak coverage on the main domain; goal persistence as an axiom
 

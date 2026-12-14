@@ -32,6 +32,9 @@ the first component's clock.
   `parA_weak_of_persistent` (weak coverage at the start states with no pending draw),
   `parA_static_cap` (a component without events), `parA_decided_cap` ((PE2) on the main domain),
   `parA_pair_ge` ((PE1) on the main domain), `syncProd_isMain`.
+* *14 December 2026, ruling 58*: `IsMain` has the clause `unitWeights`; the products' records take
+  the weights of the first component (`HumanModel.par_unitWeights`, `HumanModel.prod_unitWeights`),
+  so `parA_isMain` and `syncProd_isMain` keep their form.
 
 ## Findings
 

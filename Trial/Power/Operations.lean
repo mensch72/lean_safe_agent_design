@@ -25,6 +25,12 @@ sequences; whether the realised values are closed under them is a matter of part
   `PowerData`: adding a goal, proved not to lead out of the first domain (`IsSync.addGoal`),
   and the product of two records with the product of two world models.  Since ruling 39 the
   product is formed along a matching of the movers.
+* *14 December 2026, ruling 58* (`notes/model-design.md`, Section 6.8): the record has a weight
+  for each counted player.  Adding a goal keeps the weights; the product of two records takes
+  the weights of the first component (a matched pair stands for one group of humans), and has
+  unit weights if the first component has (`HumanModel.prod_unitWeights`, proved).
+  `IsSync.addGoal` and `IsSync.prod` prove the new clause `IsSync.unitWeights`; no statement
+  changed its form.
 
 ## The product along a matching of the movers (ruling 39)
 
@@ -630,6 +636,7 @@ def HumanModel.addGoal (H : HumanModel S (GoalSet Γ A X K) A X K) (h : S.M) (m 
     | some a => H.cond i a
     | none => σ
   joint := H.joint
+  weight := H.weight
 
 /-- the laws of the record are kept, if the new joint policy is a policy on the believed players -/
 theorem HumanModel.addGoal_wf [Semiring K] [PartialOrder K] {G : EventGameForm S X K}
@@ -669,6 +676,7 @@ theorem IsSync.addGoal [Field K] [LinearOrder K] [IsStrictOrderedRing K] {W : Wo
     cases g with
     | none => rfl
     | some g => exact hWH.flat x i hi g hg
+  unitWeights := hWH.unitWeights
   robot := hWH.robot
   relevant_eq := hWH.relevant_eq
   listed := by
@@ -966,7 +974,8 @@ theorem EventGameForm.liftInfo_syncProd [Semiring K] (G₁ : EventGameForm S₁ 
 it is own in the first component and its match is own in the second; a human counts at a pair of
 states if it counts at the first state and its match counts at the second; a goal of `h` is a
 pair of a goal of `h` and a goal of its match (`GoalSet.prod`); the believed joint policies are
-products (`InfoPolicy.prod`). -/
+products (`InfoPolicy.prod`); the weight of a player is its weight in the first component (a
+matched pair stands for one group of humans; ruling 58). -/
 def HumanModel.prod [Mul K] (μ : S₁.M → S₂.M) (κ : S₂.M → S₁.M)
     (H₁ : HumanModel S₁ (GoalSet Γ₁ A₁ X₁ K) A₁ X₁ K)
     (H₂ : HumanModel S₂ (GoalSet Γ₂ A₂ X₂ K) A₂ X₂ K) :
@@ -976,6 +985,14 @@ def HumanModel.prod [Mul K] (μ : S₁.M → S₂.M) (κ : S₂.M → S₁.M)
   goals := fun i => (H₁.goals i).prod (H₂.goals (μ i))
   cond := fun i a => InfoPolicy.prod μ κ H₁.own H₂.own (H₁.cond i a.1) (H₂.cond (μ i) a.2)
   joint := InfoPolicy.prod μ κ H₁.own H₂.own H₁.joint H₂.joint
+  weight := H₁.weight
+
+/-- with unit weights in the first component the product has unit weights (ruling 58) -/
+theorem HumanModel.prod_unitWeights [Mul K] [One K] {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M}
+    {H₁ : HumanModel S₁ (GoalSet Γ₁ A₁ X₁ K) A₁ X₁ K}
+    {H₂ : HumanModel S₂ (GoalSet Γ₂ A₂ X₂ K) A₂ X₂ K} (h₁ : H₁.UnitWeights) :
+    (HumanModel.prod μ κ H₁ H₂).UnitWeights :=
+  fun x h hh => h₁ x.1 h (List.mem_filter.1 hh).1
 
 /-- **the world model of a synchronous product**: the product of the two forms along the
 matching, with the product of the two weights on the states (Section 8.4) -/
@@ -1327,6 +1344,7 @@ theorem IsSync.prod (h₁ : IsSync W₁ H₁ r₁ humans₁ stage₁) (h₂ : Is
     { gameWF := IsSync.prod_gameWF h₁ h₂ hmk.kind_eq hμ
       dataWF := IsSync.prod_dataWF h₁ h₂ hmk hr hh hμ
       flat := ?_
+      unitWeights := HumanModel.prod_unitWeights h₁.unitWeights
       robot := ?_
       relevant_eq := ?_
       listed := ?_

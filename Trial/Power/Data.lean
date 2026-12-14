@@ -26,9 +26,9 @@ unchanged in content, and the data of the toy model are restated for the record.
   specification does not print it; the record of the toy model needs it.
 * `EventGameForm.LandingBound`: Assumption A of the trajectory-power note for a weight on the
   states; it holds for the weight 1 (`EventGameForm.landingBound_one`).
-* The record for the toy model of task 1.8 (`Toy.humanModel`), with its laws
-  (`Toy.humanModel_wf`), the flat case (`Toy.humanModel_unweighted`) and Assumption A
-  (`Toy.game_landingBound`).
+* The record for the toy model of task 1.8 (`Toy.humanModel`; its one human has the weight 1,
+  ruling 58), with its laws (`Toy.humanModel_wf`), the flat case (`Toy.humanModel_unweighted`)
+  and Assumption A (`Toy.game_landingBound`).
 
 Everything is proved; the file has no `sorry`.
 
@@ -204,6 +204,7 @@ def humanModel : HumanModel sig (GoalSet Goal Goal St ℚ) Goal St ℚ where
     | .win => InfoPolicy.ofProfile prof
     | .lose => InfoPolicy.ofProfile (prof.update Mv.h humanL)
   joint := InfoPolicy.ofProfile prof
+  weight := fun _ => 1
 
 theorem humanModel_wf : humanModel.WF game GoalSet.toGoalFamily where
   own_player := by

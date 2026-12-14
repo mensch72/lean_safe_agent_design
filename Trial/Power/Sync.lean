@@ -49,8 +49,12 @@ metric is defined.
   `toGame_hold_sub`, `toGame_hold_wf`, `toGame_instantSubmoves` (the sub-moves of the image take
   no time, with no hypothesis); `SyncForm.toProfile_isPolicy`; `SyncForm.recorded_infoTuple`;
   `SyncForm.toInfoPolicy_onMenu`, `toInfoPolicy_isPolicyOn`; `SyncModel.toHumanModel_unweighted`;
-  `SyncModel.toHumanModel_wf` (the laws of the record, given `SyncForm.ProbAtDraws` for the joint
-  laws); `SyncModel.OthersAsJoint.ignoreGoal`.
+  `SyncModel.toHumanModel_unitWeights`; `SyncModel.toHumanModel_wf` (the laws of the record, given
+  `SyncForm.ProbAtDraws` for the joint laws); `SyncModel.OthersAsJoint.ignoreGoal`.
+* *14 December 2026, ruling 58* (`notes/model-design.md`, Section 6.8): the first domain stays
+  unweighted.  The record `toHumanModel` gives every mover the weight 1, and `IsSync` has the new
+  clause `unitWeights` (the counted players have the weight 1), a change of its scope: a record
+  with other weights is not a member.  `SyncModel.toGame_isSync` keeps its form.
 * Without proof (`sorry`; Stage 3, plan task 3.1): `SyncForm.toGame_wf`,
   `SyncForm.toGame_waypointBeforeEnd`, `SyncForm.probAtDraws_of_isJoint` (the one open
   obligation between `IsJoint` and the laws of the record), `SyncForm.toGame_nextWaypointAt` (the
@@ -689,6 +693,7 @@ def toHumanModel [Field K] [DecidableEq K] (M : SyncModel n St Ar Ah Γ K) :
     | .human h => M.toSyncForm.toInfoPolicy (M.cond h g)
     | _ => M.toSyncForm.toInfoPolicy M.joint
   joint := M.toSyncForm.toInfoPolicy M.joint
+  weight := fun _ => 1
 
 /-- **the world model of a model of the first domain**: the interpreted form, and the weight of
 the model on the states at which a round starts.  Every round has the duration 1, by the field
@@ -708,6 +713,11 @@ theorem toHumanModel_unweighted [Field K] [DecidableEq K] (M : SyncModel n St Ar
   intro x h hh g _
   obtain ⟨j, -, rfl⟩ := List.mem_map.1 hh
   rfl
+
+/-- **the first domain is unweighted** (ruling 58): every mover of the record has the weight 1 -/
+theorem toHumanModel_unitWeights [Field K] [DecidableEq K] (M : SyncModel n St Ar Ah Γ K) :
+    M.toHumanModel.UnitWeights :=
+  fun _ _ _ => rfl
 
 /-- **Statement 3 (the laws of the record)**, given that the interpreted joint laws are
 probabilities at the draws of the humans (`SyncForm.ProbAtDraws`). -/
@@ -750,6 +760,8 @@ structure IsSync {S : GameSig} {Γ X K : Type} [Semiring K] [PartialOrder K]
   dataWF : H.WF W.toEventGameForm GoalSet.toGoalFamily ∧ ∀ h ∈ humans, (H.goals h).WF
   /-- the flat case: every goal has the volume 1 -/
   flat : H.Unweighted
+  /-- **unweighted players**: every counted player stands for one human (ruling 58) -/
+  unitWeights : H.UnitWeights
   /-- the robot is the modeller's one own mover -/
   robot : ∀ i, H.own i = true ↔ i = r
   /-- who counts: the players of a round, at every state -/

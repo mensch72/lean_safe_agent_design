@@ -28,6 +28,11 @@ alternative at most once and for good, with a probability per unit of time (swit
   minimum of the library is a lower bound (`gacMinOver_le_profile`, stated).
 * By ruling 74 (c) the switching basis is the only model of the hedge against a robot that turns
   adversarial or stops acting; no other form of it is defined here.
+* *14 December 2026, ruling 57* (`notes/model-design.md`, Section 8.1a): on the general layer the
+  rule is a part of the object.  `GACObject.passive` keeps the rule of `C`;
+  `GACObject.IsAdversarialOf` compares the values of `B` and `C` without a rule argument and asks
+  that `B` has the rule of `C` (before, both were evaluated at one rule given as an input), a
+  change of scope.  The bases on the first domain are unchanged.
 
 The readings of level C and L in `Trial/Power/Axioms/` are those for the planned basis
 (`forBasisC_planned`, `lpAtB_planned`, `axiomL1aB_planned`, `axiomL1bB_planned`).
@@ -278,18 +283,23 @@ end Readings
 abbrev Reference (K : Type) : Type 1 :=
   ∀ ⦃S : GameSig⦄ ⦃X : Type⦄, WorldModel S X K → Profile S K
 
-/-- **the passive basis on the general layer**: the value under the reference profile -/
-def GACObject.passive (C : GACObject K) (ρ : Reference K) : GACObject K :=
-  ⟨fun {_ _ _ _} W H d _ h g x => C.val W H d (ρ W) h g x⟩
+/-- **the passive basis on the general layer**: the value under the reference profile; the
+discount rule is that of `C` (a basis changes the behaviour of the AI players, not the rule) -/
+def GACObject.passive (C : GACObject K) (ρ : Reference K) : GACObject K where
+  rule := C.rule
+  val := fun {_ _ _ _} W H _ h g x => C.val W H (ρ W) h g x
 
-/-- **`B` is the adversarial basis of `C` on the general layer** (rulings 65 and 69 (b)): the least
-value over the profiles that are policies, which are laws per event type and information state, so
-the minimiser reads the information states of the movers it replaces -/
+/-- **`B` is the adversarial basis of `C` on the general layer** (rulings 65 and 69 (b)): `B` has
+the rule of `C`, and its value is the least value of `C` over the profiles that are policies,
+which are laws per event type and information state, so the minimiser reads the information
+states of the movers it replaces.  (Before ruling 57 both were evaluated at one rule given as an
+input; the clause on the rule takes its place.) -/
 def GACObject.IsAdversarialOf [Semiring K] [PartialOrder K] (C B : GACObject K) : Prop :=
+  (∀ {S : GameSig} {X : Type} (W : WorldModel S X K), B.rule W = C.rule W) ∧
   ∀ {S : GameSig} {Γ A X : Type} (W : WorldModel S X K) (H : HumanModel S (GoalSet Γ A X K) A X K)
-    (d : DiscountRule S X K) (π : Profile S K) (h : S.M) (g : Γ) (x : X) (v : K),
-    IsLeast ((fun σ => C.val W H d σ h g x) '' {σ : Profile S K | σ.IsPolicy}) v →
-      B.val W H d π h g x = v
+    (π : Profile S K) (h : S.M) (g : Γ) (x : X) (v : K),
+    IsLeast ((fun σ => C.val W H σ h g x) '' {σ : Profile S K | σ.IsPolicy}) v →
+      B.val W H π h g x = v
 
 /-- **the probability of staying unswitched during a wait**, for a switch with the rate and
 factor function `sw` per unit of time: the discount weight of the wait at the switch rate

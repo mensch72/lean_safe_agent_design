@@ -13,7 +13,8 @@ file has what the predicates need besides the models (`SyncModel`), the objects
 ## What is here
 
 * `SyncDomain`, `firstDomain`, `SubDomain`, `Adm`: a domain, and the pairs of a model and a
-  policy of the robot over which every axiom quantifies;
+  policy of the robot over which every axiom quantifies; `GenDomain`, a domain on the general
+  layer (moved here from `Parallel.lean` on 14 December 2026, for `Weighted.lean`);
 * `SyncForm.restLaw`, `SyncForm.IsPlay`, `SyncForm.reachProb`: the law of the trajectories from a
   state, the possible trajectories, and the probability that a set of states is reached;
 * `valueLaw`, `RaisesLaw`, `cdf`, `NearLaw`, `NearList`, `NearProfile`: the law of a value, and
@@ -38,9 +39,9 @@ file has what the predicates need besides the models (`SyncModel`), the objects
 * Each level has one relation that says what the models of the domain realise: `GACStep`,
   `IPAt`, `PPAt`, `TPAt`, `LPAt`.  "The value depends only on the input" is read as: two
   realised pairs with equal inputs have equal values (pooled over all models of the domain).
-* The objects of the first domain take no discount rule.  On the general layer the objects still
-  take the discount rule as an input; ruling 57 (the rule is a part of the object) is applied
-  later, and the statements here keep the current types.
+* The objects of the first domain take no discount rule.  On the general layer the rule is a
+  part of each object (ruling 57, applied on 14 December 2026; `notes/model-design.md`, Section
+  8.1a): the statements read the object's `rule` where they read a rule.
 -/
 
 namespace SafeAgents
@@ -63,6 +64,13 @@ variable {K : Type}
 /-- the domain `𝒟` is a part of the domain `𝒟'` -/
 def SubDomain (𝒟 𝒟' : SyncDomain K) : Prop :=
   ∀ ⦃n : ℕ⦄ ⦃St Ar Ah Γ : Type⦄ (M : SyncModel n St Ar Ah Γ K), 𝒟 M → 𝒟' M
+
+/-- **A domain on the general layer**: a class of triples of a world model, a record whose goal
+sets are over the labels (aims are labels, as for listed goals) and a profile, for all
+signatures, labels and states.  The binders are strict-implicit, as in `SyncDomain`. -/
+abbrev GenDomain (K : Type) : Type 1 :=
+  ∀ ⦃S : GameSig⦄ ⦃Γ X : Type⦄, WorldModel S X K → HumanModel S (GoalSet Γ Γ X K) Γ X K →
+    Profile S K → Prop
 
 /-- **An admissible pair**: a model of the domain and a policy of its robot.  The axioms of the
 EMPO paper quantify over all goals and all policies; here the believed behaviour of the humans

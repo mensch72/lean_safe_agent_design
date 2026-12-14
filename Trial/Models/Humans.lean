@@ -22,6 +22,10 @@ as the abstract objects of Section 8.1 (step 8).
 * No law relates `cond` to `joint`, nor the policies of two aims (ruling 26): `OthersIgnoreAim`,
   `OthersAsJoint`, `Uncorrelated`, `UncorrelatedAtDraws`, `Unweighted`, `TrajectoryGoals` and
   `PaperSetting` are named properties, hypotheses of the statements that need them.
+* *14 December 2026, ruling 58* (Section 6.8): the field `weight`, how many humans a counted
+  player stands for, with the properties `UnitWeights` (the default 1) and `PosWeights`
+  (positivity, a hypothesis of the weighted readings, not a law of `WF`); the laws are
+  unchanged.
 * Nothing here reads how a simultaneous selection of a round is written: no information map of the
   first domain is read, and question 3 of Section 11.3 (the trace) stays open.
 -/
@@ -37,7 +41,10 @@ variable {S : GameSig} {X K Γ A C F M : Type}
 metrics that aggregate over humans, Section 8.1).  `goals h`: the goal family of `h`, of the type
 `F`.  `cond h a`: π_H(a), the believed joint policy of the believed players while `h` aims at `a`,
 including the behaviour of `h` itself.  `joint`: π⁰_H, the believed joint policy when no goal is
-conditioned on.  `HumanModel` is a working name (see the header).
+conditioned on.  `weight h`: how many humans the counted player `h` stands for (ruling 58),
+supplied by a coarse model; by default 1, which every builder states (Lean gives no default, since
+it would need `One K` wherever the type is named; Section 6.8).  `HumanModel` is a working name
+(see the header).
 
 - Reading (Section 9.3): one record belongs to one modeller, one record for each of its models.
 - Reading (Section 0, ruling 17): only the policy of the modeller's own movers (`own`) is open;
@@ -51,6 +58,7 @@ structure HumanModel (S : GameSig) (F A X K : Type) where
   goals : S.M → F
   cond : S.M → A → InfoPolicy S K
   joint : InfoPolicy S K
+  weight : S.M → K
 
 /-- the believed players: the movers whose behaviour the record states -/
 abbrev HumanModel.believed (H : HumanModel S F A X K) : S.M → Bool :=
@@ -153,6 +161,16 @@ def HumanModel.Uncorrelated [Semiring K] (H : HumanModel S F A X K) : Prop :=
 /-- goal sets with volume: every goal of every relevant human has the volume 1 -/
 def HumanModel.Unweighted [One K] (H : HumanModel S (GoalSet Γ A X K) A X K) : Prop :=
   ∀ x, ∀ h ∈ H.relevant x, (H.goals h).Unweighted
+
+/-- **unit weights** (ruling 58): every counted player stands for one human, the default and the
+paper's case.  (`Unweighted` is about the volumes of the goals.) -/
+def HumanModel.UnitWeights [One K] (H : HumanModel S F A X K) : Prop :=
+  ∀ x, ∀ h ∈ H.relevant x, H.weight h = 1
+
+/-- **positive weights**: every counted player has a positive weight; a hypothesis of the
+statements that need it (the weighted readings), not a law (Section 6.8) -/
+def HumanModel.PosWeights [Zero K] [LT K] (H : HumanModel S F A X K) : Prop :=
+  ∀ x, ∀ h ∈ H.relevant x, 0 < H.weight h
 
 /-- the goal sets are the trajectory goal sets of the world model, with one yardstick -/
 def HumanModel.TrajectoryGoals [DivisionRing K] [LT K]

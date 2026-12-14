@@ -8,11 +8,18 @@ weights are in the modeller's record, default 1; the first domain is unweighted)
 states weighted versions of the axioms of level P, and of those of the levels T and L that
 aggregate across humans.
 
-* **Where the weights are.**  Neither the first domain nor the record of the trial has a weight
-  of a human, so the weights are an explicit argument `wt : Fin n → K` of the weighted objects
-  (`SyncWPPObject`, `SyncWTPObject`, `SyncWLPObject`), standing for the record's weights;
-  admissible weights are positive (`WeightsOK`).  The unweighted object of a weighted one is its
-  value at the weights 1 (`atUnit`); the readings of `P.lean`, `T.lean` and `L.lean` apply to it.
+* **Where the weights are** (ruling 58, applied on 14 December 2026; `notes/model-design.md`,
+  Sections 6.8 and 8.1a).  The record has a weight for each counted player (`HumanModel.weight`),
+  which the general objects of the levels P, T and L may read.  On the general layer the
+  realised weighted profiles take the record's weights (`WPPAtGen`, `WTPAtGen`, `WLPAtGen`, under
+  `HumanModel.PosWeights`), and the readings of the namespace `Weighted` apply to them.  The first
+  domain is unweighted, so its weighted objects (`SyncWPPObject`, `SyncWTPObject`,
+  `SyncWLPObject`) keep the weights as an explicit argument `wt : Fin n → K`.  **The link**: `wt`
+  are the weights of the counted players of the interpreted record with those weights,
+  `M.toHumanModelW wt` (`toHumanModelW_weight`); with the weights 1 it is the record of the first
+  domain (`toHumanModelW_one`); admissible weights (`WeightsOK`) are the positive weights of that
+  record (`weightsOK_iff`).  The unweighted object of a weighted one is its value at the weights 1
+  (`atUnit`); the readings of `P.lean`, `T.lean` and `L.lean` apply to it.
 * **Which axioms.**  Where T reads P and L reads T (the order of `T.lean` and `L.lean`), the
   weights enter through P only.  Where the aggregate across humans is taken last, it has the type
   of T or L and reads the individual trajectory powers (`SyncITPObject`) or the individual
@@ -26,7 +33,10 @@ aggregate across humans.
   group of weight `w₁ + w₂` against two groups of weights `w₁` and `w₂`; (P0a) and (P8b) on
   models.  (P6a) and (P7a) compare entries of equal weight.
 * **Proved**: `Weighted.axiomP1a_atUnit` (the weighted (P1a) gives (P1a) for the unweighted
-  object), `Weighted.axiomSplit_eq`.
+  object), `Weighted.axiomSplit_eq`; the link (`toHumanModelW_weight`, `toHumanModelW_one`,
+  `weightsOK_iff`).
+* *Scope.* The readings on profiles, and those on models of the first domain, are unchanged; the
+  realisations on the general layer are new.
 -/
 
 namespace SafeAgents
@@ -36,7 +46,7 @@ variable {K : Type}
 /-! ### Weighted objects -/
 
 /-- **present aggregate power with weights**: `val M πr wt who s`, the weights `wt` of the
-humans being those of the modeller's record -/
+humans being those of the record `M.toHumanModelW wt` (`SyncModel.toHumanModelW_weight`) -/
 structure SyncWPPObject (K : Type) where
   /-- the value, for every model -/
   val : ∀ {n : ℕ} {St Ar Ah Γ : Type},
@@ -71,6 +81,49 @@ def SyncWLPObject.atUnit [One K] (L : SyncWLPObject K) : SyncLPObject K :=
 
 /-- admissible weights are positive -/
 def WeightsOK [Zero K] [LT K] {n : ℕ} (wt : Fin n → K) : Prop := ∀ h, 0 < wt h
+
+/-! ### The link with the record's weights (ruling 58) -/
+
+namespace SyncModel
+
+variable {n : ℕ} {St Ar Ah Γ : Type} [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
+
+/-- **the interpreted record with weights**: the record of the first domain (`toHumanModel`),
+with the weight `wt h` for the human `h`; the robot and chance keep the weight 1 -/
+def toHumanModelW [Field K] [DecidableEq K] (M : SyncModel n St Ar Ah Γ K) (wt : Fin n → K) :
+    HumanModel M.toSyncForm.sig (GoalSet Γ Γ (SyncState St Ar Ah) K) Γ (SyncState St Ar Ah) K :=
+  { M.toHumanModel with
+    weight := fun i =>
+      match i with
+      | .human h => wt h
+      | _ => 1 }
+
+/-- the explicit weights are the record's weights of the humans -/
+theorem toHumanModelW_weight [Field K] [DecidableEq K] (M : SyncModel n St Ar Ah Γ K)
+    (wt : Fin n → K) (h : Fin n) : (M.toHumanModelW wt).weight (SyncMover.human h) = wt h :=
+  rfl
+
+/-- with the weights 1 it is the record of the first domain -/
+theorem toHumanModelW_one [Field K] [DecidableEq K] (M : SyncModel n St Ar Ah Γ K) :
+    M.toHumanModelW (fun _ => 1) = M.toHumanModel := by
+  simp only [toHumanModelW, toHumanModel, HumanModel.mk.injEq, true_and]
+  funext i
+  cases i <;> rfl
+
+/-- admissible weights are the positive weights of the interpreted record (for a type of states
+that is not empty, since the counted players are read at a state) -/
+theorem weightsOK_iff [Field K] [DecidableEq K] [LT K] [Nonempty St]
+    (M : SyncModel n St Ar Ah Γ K) (wt : Fin n → K) :
+    WeightsOK wt ↔ (M.toHumanModelW wt).PosWeights := by
+  constructor
+  · intro hw x h hh
+    obtain ⟨j, -, rfl⟩ := List.mem_map.1 hh
+    exact hw j
+  · intro hw j
+    exact hw (SyncState.round (Classical.arbitrary St)) (SyncMover.human j)
+      (List.mem_map.2 ⟨j, List.mem_finRange j, rfl⟩)
+
+end SyncModel
 
 /-- **the weighted profile** of the counted humans: the multiset of the pairs of a weight and a
 value -/
@@ -110,6 +163,50 @@ def WLPAt (I : SyncILPObject K) (L : SyncWLPObject K) (𝒟 : SyncDomain K) (m :
     wProfile wt who (fun h => I.val M πr h s) = m ∧ L.val M πr wt who s = v
 
 end Realised
+
+/-! ### Realised weighted profiles on the general layer, with the record's weights -/
+
+section RealisedGen
+
+variable [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **the weighted aggregate against the weighted profile of individual powers on the general
+layer**: in some triple of the domain whose counted players have positive weights, at some state
+with counted players, the pairs of the record's weight and the individual power -/
+def WPPAtGen (I : IPObject K) (P : PPObject K) (𝒟 : GenDomain K) (m : Multiset (K × K))
+    (v : K) : Prop :=
+  ∃ (S : GameSig) (Γ X : Type) (W : WorldModel S X K) (H : HumanModel S (GoalSet Γ Γ X K) Γ X K)
+    (π : Profile S K) (x : X),
+    𝒟 W H π ∧ H.PosWeights ∧ (H.relevant x).Nodup ∧ H.relevant x ≠ [] ∧
+    (((H.relevant x).map fun h => (H.weight h, I.val W H π h x) : List (K × K)) :
+      Multiset (K × K)) = m ∧
+    P.val W H π H.relevant x = v
+
+/-- **the weighted aggregate along a trajectory on the general layer**: the pairs of the record's
+weight and the individual trajectory power along a play from the state, for the players counted
+there -/
+def WTPAtGen (I : ITPObject K) (T : TPObject K) (𝒟 : GenDomain K) (m : Multiset (K × K))
+    (v : K) : Prop :=
+  ∃ (S : GameSig) (Γ X : Type) (W : WorldModel S X K) (H : HumanModel S (GoalSet Γ Γ X K) Γ X K)
+    (π : Profile S K) (x : X) (hist : List (Move S X)),
+    𝒟 W H π ∧ H.PosWeights ∧ (H.relevant x).Nodup ∧ H.relevant x ≠ [] ∧
+    W.IsHistory x hist ∧ W.isTerminal (EventGameForm.endState x hist) = true ∧
+    (((H.relevant x).map fun h => (H.weight h, I.val W H π h x hist) : List (K × K)) :
+      Multiset (K × K)) = m ∧
+    T.val W H π H.relevant x hist = v
+
+/-- **the weighted long-term aggregate on the general layer**: the pairs of the record's weight
+and the individual long-term power; the paths are generated by the same profile -/
+def WLPAtGen (I : ILPObject K) (L : LPObject K) (𝒟 : GenDomain K) (m : Multiset (K × K))
+    (v : K) : Prop :=
+  ∃ (S : GameSig) (Γ X : Type) (W : WorldModel S X K) (H : HumanModel S (GoalSet Γ Γ X K) Γ X K)
+    (π : Profile S K) (x : X),
+    𝒟 W H π ∧ H.PosWeights ∧ (H.relevant x).Nodup ∧ H.relevant x ≠ [] ∧
+    (((H.relevant x).map fun h => (H.weight h, I.val W H π π h x) : List (K × K)) :
+      Multiset (K × K)) = m ∧
+    L.val W H π π H.relevant x = v
+
+end RealisedGen
 
 /-! ### Readings on realised weighted profiles -/
 

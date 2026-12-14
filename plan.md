@@ -4244,8 +4244,15 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   collective power of (P0)'s footnote. Finding: the implication (I1b) ⇒ (I1a) holds on the first
   domain (proved) but not where an empty profile is realised. The open points (least values,
   switching during a random wait, complementary groups, unequal weights, (T3) with durations,
-  durations in L) are settled by ruling 75. Ruling 57 is not yet applied to the objects (core
-  batch). Check of Q1 to Q3 against their sources (14 December 2026; rule 8a): the five named
+  durations in L) are settled by ruling 75. Rulings 57 and 58 are applied (14 December 2026;
+  `notes/model-design.md`, Sections 6.8 and 8.1a): each general object has a component
+  `rule : RuleFamily K`, a discount rule for every world model, and its value takes no rule; "the
+  same rates in all models of one modeller" is `RuleFamily.SameAlong` along a correspondence of
+  players and states; `HumanModel` has a weight per counted player, with `UnitWeights` for the
+  default 1 and `PosWeights` as a hypothesis where positivity is needed; the first and the main
+  domain ask unit weights (`IsSync`, `IsMain`), and so does (P8-Z) on the general layer; the
+  weighted readings of `Weighted.lean` are linked to the record's weights and have general-layer
+  forms. Check of Q1 to Q3 against their sources (14 December 2026; rule 8a): the five named
   hypotheses of `FirstTheorems.lean` are true. `QuasiArithRepSeq` and `QuasiArithRepLottery` follow
   from Debreu's theorem (1960) and from Herstein and Milnor's (1953; seen in secondary accounts
   only) but drop the uniqueness of the representation, which the necessity proof of the IP level

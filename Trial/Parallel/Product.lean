@@ -31,7 +31,9 @@ of the joint event is a waypoint.  The product reads of `D` only `fixed` and `No
 
 * Proved: `FinDist.race_isProb`; `parA_wp_joint₁`, `parA_info_joint₂`, `parA_info_jointMid`
   (inside a joint event nothing is a waypoint before the last move, and component 1 is shown at
-  its state before the instant).
+  its state before the instant); `HumanModel.par_unitWeights` (14 December 2026, ruling 58: the
+  record of the product takes the weights of the first component, so it has unit weights if
+  that component has).
 * Stated, without proof: `parA_rankLaw`, `parA_timeInState`, `parA_waypointBeforeEnd`,
   `parA_wf`.
 
@@ -361,7 +363,7 @@ def GoalSet.par {P : Type} [Mul K] (𝒢₁ : GoalSet Γ₁ A₁ X₁ K) (𝒢�
 
 /-- **the record of the parallel product along a matching**, as `HumanModel.prod`: own movers
 own in both components, relevant humans relevant in both, pairs of goals, goal-wise product
-policies -/
+policies, the weights of the first component (ruling 58) -/
 def HumanModel.par [Mul K] (μ : S₁.M → S₂.M) (κ : S₂.M → S₁.M)
     (H₁ : HumanModel S₁ (GoalSet Γ₁ A₁ X₁ K) A₁ X₁ K)
     (H₂ : HumanModel S₂ (GoalSet Γ₂ A₂ X₂ K) A₂ X₂ K) :
@@ -372,6 +374,14 @@ def HumanModel.par [Mul K] (μ : S₁.M → S₂.M) (κ : S₂.M → S₁.M)
   goals := fun i => (H₁.goals i).par (H₂.goals (μ i))
   cond := fun i a => InfoPolicy.par κ H₁.own H₂.own (H₁.cond i a.1) (H₂.cond (μ i) a.2)
   joint := InfoPolicy.par κ H₁.own H₂.own H₁.joint H₂.joint
+  weight := H₁.weight
+
+/-- with unit weights in the first component the product has unit weights (ruling 58) -/
+theorem HumanModel.par_unitWeights [Mul K] [One K] {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M}
+    {H₁ : HumanModel S₁ (GoalSet Γ₁ A₁ X₁ K) A₁ X₁ K}
+    {H₂ : HumanModel S₂ (GoalSet Γ₂ A₂ X₂ K) A₂ X₂ K} (h₁ : H₁.UnitWeights) :
+    (HumanModel.par μ κ H₁ H₂).UnitWeights :=
+  fun x h hh => h₁ x.1 h (List.mem_filter.1 hh).1
 
 /-- **the world model of the parallel product**: the product with the laws of the finite family,
 and the product of the two weights at the phase `fresh` -/
