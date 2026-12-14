@@ -593,7 +593,8 @@ does not cover them.
   14 statements of the note are left for task 4.5; kernel-evaluated examples.
 - `Trial/Steer/Sequential.lean` (part (B)): proved are locality, the defining equations and
   uniqueness of the move-reading automaton and of its optimum, the value as the mass of the
-  accepted histories under the path law (`autoValue_eq_pathLaw`), the recursions R_e and the pair
+  accepted histories under the path law for a state policy that ignores the automaton state
+  (`autoValue_eq_pathLaw`), the recursions R_e and the pair
   (R_e, R_0) as one linear system over K × K, the worst-path product (locality, equation), and, for
   the image of the note's model under reading (iii), well-formedness (`toGame_wf`), layering, one
   robot move per event and the observation of the state; 14 statements are left for task 4.5

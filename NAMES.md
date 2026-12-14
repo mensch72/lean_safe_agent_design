@@ -379,10 +379,10 @@ Added in Stage 1 (all exist):
 | bridge theorems to GameTheory | a Lake library of its own (plan Section 7.3, `Bridges/GameTheory`) | planned (A2) |
 | files that import `Responsibility.*` | a Lake library of its own; no name yet | planned (A1 answered) |
 | established theorems used as named hypotheses (rule 8a) | `Axiomatics/Classical`, one `def … : Prop` each, named after the theorem (for example `VNMTheorem`, `DebreuSeparability`), with its source; listed here with the theorems that use them | planned (decision 15) |
-| representation results Q1 to Q3 (task 3.8) | candidates `QuasiArithRep`, `InvariantGenerator`, `AdditiveOuter` | planned, not fixed |
+| representation results Q1 to Q3 (task 3.8) | candidates `QuasiArithRep`, `InvariantGenerator`, `AdditiveOuter` | exists (trial, task 2.1 (e)): `QuasiArithRepSeq`, `QuasiArithRepLottery`, `InvariantGeneratorScale`, `InvariantGeneratorShift`, `AdditiveOuter` (`Trial/Power/Axioms/FirstTheorems.lean`); not fixed |
 | hit probability, discounted hitting function | candidates `hit`, `discHit` (`hit` is taken in the sketch by the reach-goal predicate) | planned, not fixed |
-| prevention capability, steerability, prevention recursion, fleet aggregates | candidates `prevCap`, `steer`, `prevRec`, `fleet…` | planned, not fixed |
-| aspiration, fulfilment, feasibility sets, reference hull | candidates `asp`, `Fulfils`, `feasible`, `feasibleAct`, `refHull` | planned, not fixed |
+| prevention capability, steerability, prevention recursion, fleet aggregates | candidates `prevCap`, `steer`, `prevRec`, `fleet…` | exists (trial, task 2.2): `prevCap`, `prevRec` (`Trial/Steer/Sequential.lean`), `steer`, `fleet`, `fleet0Count` (`Trial/Steer/Strategic.lean`); not fixed |
+| aspiration, fulfilment, feasibility sets, reference hull | candidates `asp`, `Fulfils`, `feasible`, `feasibleAct`, `refHull` | the trial uses `feas`, `feasAct`, `feasPend`, `refFamily`, `SelfSupporting` (`Trial/Aspiration/SetValued.lean`); the candidates are not declared; not fixed |
 | the EMPO metrics I_h, P, T, L, Q_r, the trajectory count V_h, the scale constants and exponents | none (the sketch has only `gac`) | planned |
 | criteria over a form: per-step and terminal vectors in K^d (rewards, evaluation metrics, the term c of a linear metric) | candidate `Criteria` (plan Section 5.1, principle 9) | planned, not fixed |
 | deterministic holding times: the weight at the rate jω is the j-th power of that at ω | candidate `DeterministicHolding`, a named property of a model like `InstantSubmoves` (`DECISIONS.md`, L4); since the batch a property of the laws `hold` | planned |

@@ -3333,6 +3333,9 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   `PowerData` of `Trial/Power/Data.lean`, with the humans, the AI players, the goal labels of each
   human, the goal-averaging measure and the goal-conditioned policies; `GoalSpec`, `GoalPolicy` and
   `AimPolicy` are reused unchanged.
+  Amended by step 8 of the batch: `PowerData` is gone; the record of the other players
+  (`HumanModel`, `Trial/Models/Humans.lean`) and the world model (`Trial/Models/World.lean`)
+  replace it, and the weight w is Ψ/p₀ (`notes/model-design.md`, Section 4.2).
   Open (core-design question 5): does landing in the goal after a sub-move count as a hit? Default:
   no; after the start state only waypoint moves count as visits (decision 1). Separately, the
   capability at a start state in the goal is 1, the indicator at the start state (Section 5.5).
@@ -4242,7 +4245,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   `Trial/Power/Bases.lean` (specification `notes/robot-policy-bases.md`); 35 `sorry` (33 of them
   findings stated as theorems); through the gate. Still not stateable: (T4b), (T4c) and the
   collective power of (P0)'s footnote. Finding: the implication (I1b) ⇒ (I1a) holds on the first
-  domain (proved) but not where an empty profile is realised. The open points (least values,
+  domain (proved, `ReadingRelationsIFirst`); where an empty profile is realised it can fail (by
+  hand, not stated). The open points (least values,
   switching during a random wait, complementary groups, unequal weights, (T3) with durations,
   durations in L) are settled by ruling 75. Rulings 57 and 58 are applied (14 December 2026;
   `notes/model-design.md`, Sections 6.8 and 8.1a): each general object has a component
@@ -4276,7 +4280,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   joint policy on the tuple of the information states (rulings 4 and 12).
   Done (12 December 2026; specification and result in `notes/power-axiomatics.md`, Section 6.5):
   `Trial/Power/Shape.lean`, five shape tests, all passed against the core as it is; the joint
-  recursion of decision 13 is local under two hypotheses on the rule, and what depends on the
+  recursion of decision 13 is local under two hypotheses on the rule and believed behaviour on the
+  menu, and what depends on the
   source state of a move is the induced rule. The comparison of the two representations: applied
   as worded, the criterion of question 13 gives the type (Section 10, question 13).
   GAC, the trajectory count, IP, PP, TP, LP, the exact layer and the power-law policy are not
@@ -4366,7 +4371,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   Done (12 December 2026; specification and result in `notes/aspiration.md`):
   `Trial/Aspiration/SetValued.lean`; the set-valued recursion is local, with its defining equation
   and uniqueness, and `hullStaged` is its special case (the test of L12 passes); the feasibility
-  sets are convex, not empty and sound; self-supporting families lie inside them, and the
+  sets are convex when the continuation sets are, not empty when those and the free movers' menus
+  at charged draws are, and sound; self-supporting families lie inside them, and the
   reference hulls of any finite list of policies are self-supporting without an assumption of
   nondegeneracy; five statements (Lemma 1 of the aspiration paper, the converse of
   `mix_subset_convexHull`, the existence of the three propagation steps) are left for task 9.2.
@@ -4376,8 +4382,9 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   statement that the composed maps commute.
   Result (tasks 2.9 and 2.13, 13 December 2026; `notes/two-level-models.md`, Section 9):
   `Trial/Levels/Hierarchy.lean` and `Entity.lean`, through the gate. Elimination in two orders,
-  the commuting square with lumping (for landing laws; a clause on laws of waits fails in the
-  example), the eliminated model as an event game form, an example with two rounds checked by the
+  the commuting square with lumping (for landing laws; a clause on laws of waits would fail in the
+  example, by hand), the eliminated model as an event game form, an example with two rounds
+  checked by the
   kernel (one well-formedness evaluation exceeds 15 GB, so the check is split in two); the coarse
   player for two members, realisability readings (j) and (u) separated by the coin example. As
   specified, `macroForm_wf` is false (counterexample `LiveExample.not_wf`, a landing law of mass
@@ -4390,8 +4397,10 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   by a belief and its forward update, the posterior as a normalised forward mass, the history filter
   and a grid filter proved Bayes (`gridFilter_isBayes`); after ruling 54 an updating rule is a
   parameter (`UpdateRule`), with the candidates `bayes`, `noUpdate`, `predictOnly`, `resetAt` and
-  `partialBayes`, five candidate axioms and a table of which candidate satisfies which (for
-  non-negative data AgreesAtPositive and ProductForm are equivalent). Model codes with meanings,
+  `partialBayes`, five candidate axioms and a table of which candidate satisfies which (two
+  entries, `bayes_pathConsistent` and `resetAt_pathConsistent`, rest on the open
+  `fwd_eq_viewMass`; for non-negative data AgreesAtPositive and ProductForm are equivalent). Model
+  codes with meanings,
   `Refers` by reachability (a code read at its own start state refers to itself, so every count
   of the urn code does). The embedded player of `Reality`: 1 label at the AI player's move on the
   route through the mind, 4 on the route through the information. Seven `sorry` remain in
@@ -4417,7 +4426,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   `Trial/Examples/Design.lean`, all proved, no core change. (a) With an example of this step (the
   note's remark is not public): equal return laws under every policy, counts 21/16 against
   173/128, constants 5/4 against 41/32, kernels 1/16 against 9/128. (b) 5/4 against 7/4 with every
-  move a waypoint. (c) The closed form for every n, unbounded without flags, 1 + (gⁿ)² with them.
+  move a waypoint. (c) The closed form for every n, unbounded without flags, 1 + (gⁿ)² with them
+  (n ≥ 1).
   The pitfalls: uniformisation keeps GAC (the Laplace identity at every rate) and changes the count
   from 5/4 to 11/8; both orders of coincident events with hidden information give GAC 1/2, 1 if
   the human observes. (d) The rule plays (A, A′) with cost 47/36; (A, B′) has 1237/950, the least
@@ -4441,8 +4451,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   well-formed real game form, with every proof field of GameTheory's structures proved; one
   statement, on the law of the state, is left without proof. L3, L4 and L7 need no change; the
   file's header lists the findings and the awkward spots.
-  Amended by the batch (rulings 4 and 12): the bridge is about profiles, and that the behaviour is
-  uncorrelated is a hypothesis of it (L16).
+  Amended by the batch (rulings 4 and 12): the bridge is about profiles, so the behaviour it
+  compiles is uncorrelated by its type; no hypothesis `Uncorrelated` is taken (L16).
 - 2.15 World-model updating in the sense of model revision (Section 5.7): one coarse state–action
   pair delegated to a sub-model, with its guarantee and ceiling, that is the lower and the upper
   bound over the unresolved choices, computed from the sub-model and not stored: inputs of the
@@ -4556,11 +4566,13 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   `Trial/Parallel/Product.lean`, `Clocks.lean`, `Relations.lean` and `Examples.lean`, through the
   gate. The product `EventGameForm.parA` stores the pending draw in its state and makes
   simultaneous events one joint event (ruling 55); the clock product `parC` has joint instants.
-  With the joint event, (c) holds as stated above: one event of the product is one round of the
-  synchronous product, for pair goals of every reach kind (stated). The proviso of (PE2) is still
-  needed (evaluated). Findings: the tie is known at the race, so a pending draw across time is not
-  needed (a variant to revisit); `InstantSubmoves` fails for `parA`; the rank law needs the actions
-  on the components' menus. 18 statements are left as `sorry`. The user's review of the statements
+  With the joint event, (c) is stated as above: one event of the product is one round of the
+  synchronous product, for pair goals of every reach kind (`parA_sync_round`, `parA_sync_gac`;
+  without proof). The proviso of (PE2) is still needed (evaluated). Findings: the tie is known at
+  the race, so a pending draw across time is not needed (a variant to revisit); `InstantSubmoves`
+  fails for `parA` (by hand); the rank law needs the actions on the components' menus (by hand;
+  `parA_rankLaw` takes `ParMatched`). 18 statements are left as `sorry`. The user's review of the
+  statements
   of part (e) adds a reading of (I7) on `parA` (13 December 2026).
 - 2.20 The main domain (ruling 56): discrete times with events of duration 0. A predicate on event
   game forms with the time in the state and waits fixed at 0 or 1, the goal and policy data of the
@@ -4585,7 +4597,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   Ruling 62: QM2 in the instant reading (T reads P at every instant, the time waited in the state);
   QM1 by the default, no round clauses; the first domain is contained in the main domain.
   Phase 2 (13 and 14 December 2026; `notes/main-domain.md`, Section 8): five trial files,
-  `Trial/Power/MainDomain.lean` (all proved, among them the inclusion of the first domain),
+  `Trial/Power/MainDomain.lean` (all proved, among them the inclusion of the members of the first
+  domain with a time horizon, `IsSync.toMain`),
   `MainModel.lean`, `Trial/Parallel/MainProduct.lean`, `Trial/Power/MainReadings.lean` (for the
   planned basis of ruling 63) and `MainExamples.lean`; 15 `sorry`; through the gate. Findings:
   coverage gives weak coverage only if the goal sets satisfy their laws (corrected form proved); a

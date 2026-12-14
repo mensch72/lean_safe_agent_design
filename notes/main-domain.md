@@ -792,8 +792,9 @@ which must be in the library with it.
 - `MainDomain.lean`. [Proved]: every item of Section 1.1, `isSync_iff_main` included (marked S;
   it takes the time in the state and the event times as hypotheses, over scalars of characteristic
   0); `Coverage.weak` with one more hypothesis (8.3, item 1); `WeakCoverage.paper_finite` under
-  the name `WeakCoverage.paper_pos` (the sum of powers of capabilities is positive at every start
-  state, for a legal robot policy and positive weights). Beyond the table: `EventPersistent` and
+  the name `WeakCoverage.paper_pos` (with weak coverage, the sum over the listed goals of a
+  counted human of the capabilities to a natural power ζ is positive at every start state, for a
+  profile that is a policy and move weights in (0, 1]). Beyond the table: `EventPersistent` and
   `Persistent.eventPersistent`, `InMainDomain`, `IsSync.startStates`, `IsSync.syncRounds`,
   `IsSync.mainAdm`, `gac_pos`, `gac_nonneg`, `gacBelow_pos`, `gacBelow_nonneg`,
   `HumanModel.cap_listed`, `IsMain.cap_nonneg`.
