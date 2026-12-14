@@ -4731,6 +4731,14 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   world model and the modeller's record; the models of the Round domain are given directly with
   π_H(g_h) and π⁰_H, every goal has the volume 1, the move that ends a step has the law `fixed 1`,
   and the paper's candidate is defined on the models with a constant population.
+  Amended at Checkpoint 2 (rulings 82 to 85): the framework's own results, characterisations
+  included, are stated on the SemiMarkov domain; the paper's claims are checked on the Round
+  domain, and results that differ are stated on both (ruling 82 (c)). A statement on the Tick
+  domain reaches every member of the Round domain through the copying by round count (ruling 84;
+  for the abstract objects under the candidate axiom `AxiomRoundCopy`). The SemiMarkov domain asks
+  positive weights; unweighted statements take unit weights as a hypothesis, and T and L have two
+  readings, per event and per instant (ruling 85). Step (d)'s order of work follows (6) of the
+  workflow below: the paper's setting first, then the SemiMarkov domain.
   (b) The abstract objects: each level as a function on the models of the domain, with no formula
   (task 2.1 (c)); that a level reads only what the level below delivers is an axiom ((I1), (P0),
   (T1), (L1)), not part of its type. And the operations on models that the axioms speak about
