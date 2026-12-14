@@ -113,7 +113,8 @@ running at the end): rulings 57 and 58 in the trial files (`3d91782`; brief priv
 (`ee4a3ad`; audit now 2391 declarations in `Trial`), which passes the test, the core change only
 proposed; the claims audit of Checkpoint 2 with 22 corrections applied (`ef6c7ce`; private
 `drafts/checkpoint-2/claims-audit.md`); an independent count for question 13 on the main domain,
-which disagrees with the first (private `drafts/q13-recount/`). **Checkpoint 2, 14 December: questions asked** (private `drafts/checkpoint-2/questions.md`). K1
+which disagrees with the first (private `drafts/q13-recount/`).
+**Checkpoint 2, 14 December: questions asked** (private `drafts/checkpoint-2/questions.md`). K1
 to K5, K7 and K8 answered: rulings 76 (withMemoryFor and the L15 remedy into the core before the
 freeze), 77 (trials of tasks 2.4 and 2.11 before the freeze), 78 (domains as a type), 79 (L9 open
 until Stage 5), 80 (the review of part (e) stands), B5 (third part keeps its default), 81 (K8:
