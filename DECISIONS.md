@@ -2330,6 +2330,15 @@ on a noise level that is not well known (halving ε lowers S_r by one bit).
 Open: the exchange between L and the steerability term (strict priority of L and continuity cannot
 hold together, ruling 90 (c)), and whether the steerability term gives way where L ≤ L_crit.
 
+### Ruling 92. Ruling 88 concerns decision rules only (question Q1 of `notes/updating-axioms.md`)
+
+Ruled on 14 December 2026. Asked whether ruling 88 ("no robot optimises") also constrains updating
+rules, some of which are defined by an optimisation (the minimum-relative-entropy update, the
+update of a probabilistic dependency graph to its best distributions; Bayes is itself the
+minimum-relative-entropy update given the evidence), the user chose "Decision rules only": ruling
+88 is about how a robot chooses actions; an updating rule defined by an optimum over beliefs is a
+candidate like the others (ruling 54).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
