@@ -1141,7 +1141,10 @@ Its components are:
   domain D; Cox processes, in which an event intensity is itself a component of Z. In the measurable
   layer the core reads the laws of motion through κ and the *occupation kernel* O(x; ds, dz), the
   expected time that the state spends in each region at each time after x before the next event, and
-  through nothing else (ruling 34 (1)). O holds no rate: a metric with the rate ω reads O_ω(x; dz) =
+  through nothing else (ruling 34 (1)). *Read with ruling 87 (14 December 2026): as on the finite
+  layer, the law of a wait belongs to the whole move (ruling 20), and may depend on the action and
+  the landing; κ and O are derived from the move laws, and describe the motion fully only for the
+  finest models, where the wait is fixed before the action.* O holds no rate: a metric with the rate ω reads O_ω(x; dz) =
   ∫ e^(−ωs) O(x; ds, dz), and only quantities that accumulate between events need it. The state
   spaces are standard Borel, because conditional laws are needed, and the two kernels satisfy named
   properties: measurability, agreement of the two, time consistency, no accumulation of events
@@ -1284,7 +1287,7 @@ every other instance of the recursion on the rank over the stages of a move (Sec
 every metric is of this kind: where information sets are not trivial, the optima in the
 responsibility measures range over information-consistent profiles of the whole tree
 (Section 5.4). Continuous time enters only through κ and the occupation kernel O, which has no rate
-(ruling 34 (1)). The core therefore needs no theory of continuous-time stochastic processes; only
+(ruling 34 (1)), derived from the laws of the whole moves (ruling 87). The core therefore needs no theory of continuous-time stochastic processes; only
 the construction of κ and O from a stochastic differential equation would, and until the libraries
 support it such models are admitted as assumed kernels (ruling 34 (3)).
 
@@ -3725,7 +3728,7 @@ module table, extended by the layers of decision 17.
 | `Core/Wait` | The laws of waiting times (rulings 20 and 38): pieces (a fixed duration, a clock, a cut clock), laws as finite mixtures of finite sequences of pieces, their well-formedness with a Boolean checker, the weight of a law under a weight of its pieces | `Core/Dist` |
 | `Core/Fin` | Finite event game form, with the law of the waiting time of every move; policies (profiles, state policies, believed joint policies); closing a model; path laws; boundary values as arguments; the generic recursion on the rank over the stages of a move | `Core/Linear`, `Core/Eval`, `Core/Wait` |
 | `Core/Sets` | Extension point B: convex sets of value vectors, the Minkowski recursion with explicit stages (state; drawn event type and pre-event state; action), set-valued elimination, inner and outer approximations, self-supporting families | `Core/Linear`, `Core/Fin` (the stages of a move), Mathlib convexity |
-| `Core/Measurable` | Measurable event game form on standard Borel spaces; pre-event kernels into ℝ≥0 × E × X and the occupation kernel without a rate, with their named properties (ruling 34); landing kernels; rank-bounded termination; path law by finite kernel composition | Mathlib probability |
+| `Core/Measurable` | Measurable event game form on standard Borel spaces with a law of the wait per whole move (ruling 87); the pre-event kernels into ℝ≥0 × E × X and the occupation kernel without a rate derived from it, with their named properties (ruling 34); landing kernels; rank-bounded termination; path law by finite kernel composition | Mathlib probability |
 | `Core/Agree` | The finite layer as the discrete case of the measurable one, via the pre-event kernel and the occupation kernel | `Core/Fin`, `Core/Measurable` |
 | `Models/Flows` | Flows with hazard and threshold events: piecewise-deterministic Markov processes with players, the only class built (ruling 34). Diffusions are admitted as assumed kernels from task 7.1 on; their construction via Feynman–Kac gets a module of its own, `Models/Diffusions`, when task 7.6 reaches it | `Core/Measurable`; for `Models/Diffusions` also what task 7.6 finds in the pinned Mathlib or in packages for stochastic calculus |
 | `Models/EFG` | The extensive-form view: unfolding from a start state, for a given set of opened movers; truncation into `GTree`; labels (event type, information state) from the information maps; the label condition and the recall predicates | `Core/Fin`, single modules of `responsibility_theory` |
@@ -5207,7 +5210,8 @@ not counts, because it adds waypoints.
 - 7.1 The measurable event game form with Mathlib kernels; the path law by finite composition;
   rank-bounded termination. The state spaces are standard Borel, and the core reads the laws of
   motion only through the pre-event kernel κ and the occupation kernel O, which has no rate, under
-  named properties: measurability, agreement of the two, time consistency, no accumulation of events
+  named properties (ruling 87: the form stores a law of the wait per whole move, as the finite layer
+  does; κ and O are derived from it): measurability, agreement of the two, time consistency, no accumulation of events
   (ruling 34 (1); their form is proposed, `notes/model-design.md`, Section 2.13). Diffusions are
   admitted as assumed kernels from this task on: a model posits κ and O with the named properties
   without constructing them (ruling 34 (3)).
