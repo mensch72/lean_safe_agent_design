@@ -696,6 +696,9 @@ The agents' prompts and paths refer to `/home/user/stage0/`, hence the link.
 - Never touch `responsibility_theory`; the live copy of the library is `Responsibility/` here
   (plan Section 8.6). Build it with `lake build Responsibility`, one Lean process at a time.
 - One Lean build at a time; memory is 15 GB (plan Section 8.2); `LEAN_NUM_THREADS=2`.
+- Run the citation check as `python3 scripts/check_cites.py --lib SafeAgents --lib Trial`: the
+  notes cite namespaces of trial files (`SafeAgents.CIRL`, `SafeAgents.Mind`, …), which an index
+  of `SafeAgents` alone reports as unknown (20 false problems on 14 December 2026).
 - Commit Lean changes only through `scripts/gate.sh` (full build, `Trial`, `Audit`, textual
   audit): `scripts/gate.sh && git add … && git commit …`. A pushed commit once broke the build
   because `&&` after a pipeline without `pipefail` always succeeds.
