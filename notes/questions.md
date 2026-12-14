@@ -343,6 +343,9 @@ specification that follows from the answers is `model-design.md`.
   admitted wherever it is used: convenient, and not perfectly realistic. The third part keeps its
   default (no exemption is needed), and how an actual goal that is a trajectory goal is stored in
   the state stays open (plan Sections 4.3 and 5.6, decision 6).
+- **Answered (14 December 2026, at Checkpoint 2).** The third part: the default, no exemption (the
+  rule of L6 concerns stored labels only); how an actual trajectory goal is stored stays open for
+  Stage 3 with decision 6.
 
 ### B6. Is ambiguity resolved per state or per history?
 

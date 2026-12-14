@@ -2023,6 +2023,14 @@ AI player updates. The user agreed to leave it open until Stage 5: the note of C
 the four options, and the trial files keep the product form ("is a posterior", which says nothing
 at probability zero) meanwhile.
 
+### Ruling 80. The review of part (e) stands for its compiled form (question K7 of Checkpoint 2)
+
+Ruled on 14 December 2026, at Checkpoint 2. Shown the three statements whose scope rulings 57 and
+58 changed after the review of 13 December (`IsSync` and `IsMain` ask unit weights; (P8-Z) on the
+general layer asks unit weights in both records; the adversarial basis asks the rule of the object
+it is a basis of), the user chose "All three fine". The review of part (e) stands for the compiled
+form; the note of Checkpoint 2 lists the three.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
