@@ -3,6 +3,9 @@ import Trial.CoreSketch.Views
 import Trial.Examples.Design
 import Trial.Examples.EvalRemedy
 import Trial.Examples.Grid
+import Trial.Measurable.Clock
+import Trial.Measurable.Embed
+import Trial.Measurable.Form
 import Trial.Models.Discount
 import Trial.Models.Inputs
 import Trial.Power.Data

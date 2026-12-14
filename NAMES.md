@@ -401,6 +401,9 @@ Added in Stage 1 (all exist):
 | criteria over a form: per-step and terminal vectors in K^d (rewards, evaluation metrics, the term c of a linear metric) | candidate `Criteria` (plan Section 5.1, principle 9) | planned, not fixed |
 | deterministic holding times: the weight at the rate jω is the j-th power of that at ω | candidate `DeterministicHolding`, a named property of a model like `InstantSubmoves` (`DECISIONS.md`, L4); since the batch a property of the laws `hold` | planned |
 | a form together with criteria | `EventGame` (reserved; the form was called so until 3 December 2026) | reserved |
+| the measurable layer: the form, a law at almost every move, a finite form embedded | `KernelForm`, `KernelForm.ForAEMove`, `EventGameForm.toKernelForm`, `Meas.toMeasure` | exists (trial, task 2.11): `Trial/Measurable/Form.lean`, `Embed.lean`; not fixed |
+| ruling 34's interface: the joint law of draw and wait, the occupation kernel | `KernelForm.kappa`, `KernelForm.holdKernel`, `Occupation` | exists (trial, task 2.11); not fixed |
+| the exponential wait, the rest of a wait, the race on the age | `expWait`, `restLaw`, `race`, `raceKernel` | exists (trial, task 2.11): `Trial/Measurable/Clock.lean`; not fixed |
 
 ### 5.4 Renames
 

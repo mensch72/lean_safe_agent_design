@@ -1048,3 +1048,98 @@ those sections keep their phase-1 text.
    sentences still read "only through κ and O" (Section 5.1, "and through nothing else"; task
    7.1, "reads the laws of motion only through"); under ruling 87 they hold for the finest models
    only, and the coarse models are read through the law of each move. The main session words it.
+
+---
+
+## 11. Result of phase 2 (14 December 2026)
+
+The four files of Section 6.1 are written; `lake build Trial.Measurable.Clock
+Trial.Measurable.Stated` passes [checked]. `Form.lean` (738 lines), `Embed.lean` (401) and
+`Clock.lean` (377) have no `sorry`; `Stated.lean` (125) has 10, one per statement it lists.
+
+### 11.1 What is proved, against Section 6.5
+
+- **Proved (P as planned)** [checked]: every item of the row P except two; `linValue_local` is
+  named `linOp_local` (the one-step operator is `linOp`), and E10 on the embedded form
+  `lift_toKernelForm_measurableIn` (`lift_measurableIn` is the general lemma). Beyond the list: `toMeasure_eq_sum`,
+  `ae_toMeasure_iff`, `lintegral_toMeasure_bind` and `_map`, `isSFiniteKernel_of_discrete`,
+  `kappa_condKernel` (every finite κ on a standard Borel space is `kappa h` of the form with
+  `pre := κ.fst`), `laplaceWeight_timeInState`, `ae_moveLaw`, `expMeasure_singleton`.
+- **Marked P, not proved** (reported as not run): `measurable_cons` and E6 `pathLaw_toKernelForm`,
+  now statements of `Stated.lean`. Without `measurable_cons` the path law of Section 2.7 may be
+  the junk value 0 from its first step; the path law is not part of the shape (σ1 to σ5).
+- **S**: the eight statements of Section 6.5, with `WaitLaw.toMeasure` defined (a cut clock is
+  `expWait Λ` conditioned on `[0, d)`; a sequence the image of the product under the sum).
+
+### 11.2 The half-test (Section 5.3), as found
+
+| Item | Finite | Counterpart found | Class |
+|---|---|---|---|
+| σ1 | `pre` | `pre : Kernel X (S.E × X)` | kernel |
+| σ1 | `isTerminal` | `IsTerminal` (`pre x = 0`); E2 proves they agree | renamed |
+| σ1 | `pre_nonneg`, `pre_mass` | none; `pre_mass` at every state (Mathlib's class) | none; kernel |
+| σ2 | `hold`, `NoWait`, `WaitWF`, `weight` | the same | same |
+| σ2 | `WF.hold_wf` | `ForAEMove` of the same | a.e. |
+| σ3 | `info`, `wp`, `rank` | the same; measurability in `MeasurableData` | same |
+| σ3 | `land e y a` | `land e (y, a)`; one kernel `landKernel` | kernel |
+| σ3 | `IsMove`, `RankLaw`, clauses of `WF` | `ForAEMove`, `RankLaw`, clauses a.e. | a.e. |
+| σ4 | `UnitWeight`, `laplaceWeight_unitWeight` | the same, a.e. | a.e. |
+| σ4 | `moveLaw`, `moveLawAt`, `step`, `stepAt` | kernels; `moveLawAt` by a density | kernel |
+| σ4 | `linValue`, `linValue_eq` | `rankFix` of `linOp`, an integral | kernel |
+| σ4 | `gacBelow`, `gac` | the same bodies | same |
+| σ4 | `OnMenu`, `IsPolicy`, `IsPolicyAtDraws` | in `KernelForm`; the last a.e. | renamed |
+| σ5 | `TimeInState`, `InstantSubmoves`, `EventTimes` | the same, a.e.; `Timed` | a.e. |
+| σ5 | `DrawOnly` | `HoldOnDraws h` | renamed |
+| σ5 | `Shape.weight_timeInState` | `weight_timeInState` (a.e.) | same |
+| — | none | `holdKernel`, `kappa`, `Occupation` | new |
+
+Against the expectation: `pre_mass` holds at every state (not a.e.), and `linValue` is not the
+finite body (`linSolve` of `linConst` and `linKernel`) but `rankFix` of a one-step operator that
+integrates against `moveLaw`; E7 proves the two equal.
+
+- **Ruling 34's interface** [checked]: `kappa h := G.pre ⊗ₖ holdKernel h`; `kappa_fst`
+  (s-finite `pre`, measurable `h`); `kappa_disintegrate` and `kappa_condKernel` (standard Borel
+  states, countable event types, finite κ). `Occupation.Agrees` reads `kappa` and `lebNN`; no
+  rate.
+- **The embedding** [checked]: E1 to E5 and E7 to E10. E4 and E7 need `hG` and `hσ` only, for
+  the signs; E7 also a complete `V`. E5 needs `Measurable w` besides: `Move S X` is not discrete
+  for an uncountable discrete `X`, and `Kernel.withDensity` is 0 for a weight that is not
+  measurable; with countable states every weight is measurable. E9 needs countable `X`, `S.E`,
+  `S.A`, not `S.B`.
+- **Continuous laws with the time in the state** [checked]: `ClockExample.form` is a
+  `KernelForm` with `wf`, `measurableData`, `timed`; `durationLaw_eq` (the duration from a
+  waiting state has the law `expMeasure Λ`); `gac_eq` (GAC Λ/(Λ + ω) for 0 < Λ, 0 ≤ ω);
+  `raceKernel` from the age, `d` and Λ only, with `restLaw_dirac` and `raceKernel_fixed`.
+
+### 11.3 Reported, not counted
+
+- **Duplicated definitions with the same bodies**: twelve, the eleven of finding 6 and
+  `infoTuple`.
+- **Hypotheses from junk values** (finding 4): s-finite landing kernels (`[∀ e, IsSFiniteKernel
+  (G.land e)]`) for `lintegral_moveLaw`, `ae_moveLaw` and every value lemma; s-finite `pre` for
+  `lintegral_moveLaw` and `kappa_fst`; `Measurable G.rank` for `linValue_eq`, `linValue_unique`,
+  `linValue_eq'`, `gacBelow_eq`; measurable weights that are not negative for `linValue_eq'` and
+  E5; `σ.MeasurableIn` for `toKernel_apply`; `[CompleteSpace V]` for E7. Countability: `S.A` for
+  the policy kernel, `S.E` for `landKernel`.
+- **Deviations from Section 2** [checked]: `Meas.toMeasure` is `Measure.sum` over all points (equal
+  to the finite sum, `toMeasure_eq_sum`) and sits in `Form.lean`; the policy kernel has the
+  source `S.E × X`, `landKernel` the source `(S.E × X) × S.A`; `moveLaw` is the image of
+  `Kernel.id ×ₖ stages σ` under `moveOf`.
+
+### 11.4 Verdict
+
+None of R1 to R5 holds [checked, with one reading by hand]. R1: every datum and machine of the
+list has a counterpart of the same role, and the law of the wait is a measurable `hold` of the
+whole move. R2: `kappa`, `kappa_fst` and `kappa_disintegrate` are proved, for the finest models
+(ruling 87). R3: no statement needs a rate; the weight of a timed move is `e^(−ω d)` of its
+duration. R4: E4, E5 and E7 hold; E5's `Measurable w` is the cost of a junk value, reported
+under Section 5.4 and automatic for countable states [by hand: if R4's "beyond the discrete
+σ-algebra and the countability of the signature's carriers" is read strictly, this hypothesis is
+beyond them for uncountable states; the main session decides]. R5: the timed clock and the race
+are written and their values proved.
+
+**L4 holds for the measurable layer**, and the second half of its test is passed, with the
+qualifications of Section 5.5 (the first is now ruling 87) and these: E5 takes measurable
+weights; `measurable_cons` and E6 are not proved, so the path law is untested; the race's
+identity with the race of the two rests (`raceKernel_eq_race`) and memorylessness are statements
+only.
