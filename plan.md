@@ -114,6 +114,9 @@ stand at the end of their lists.
   parallel evolution `parA`); the first domain is contained in it (ruling 62: its part with
   synchronous rounds, coverage and durations 1), and the
   paper's claims are checked there.
+  Corrected by ruling 82 (14 December 2026): the framework's results are stated on the general
+  domain, event game forms with real durations of any law, duration 0 included; the domain of
+  ruling 56 is not the primary one, and what becomes of it is open.
 - **Withdrawn.** A text of 3 December 2026 said that Phase A of Stage 3 needs no core and may begin
   before Stage 2 ends. It contradicted Section 1.2 (no stage before its prerequisites) and principle
   4 of Section 7.1 (trial definitions before proofs), and it led to model types beside the core,
@@ -4585,7 +4588,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   `parA_rankLaw` takes `ParMatched`). 18 statements are left as `sorry`. The user's review of the
   statements
   of part (e) adds a reading of (I7) on `parA` (13 December 2026).
-- 2.20 The main domain (ruling 56): discrete times with events of duration 0. A predicate on event
+- 2.20 The main domain (ruling 56): discrete times with events of duration 0. *Not the primary
+  domain since ruling 82 (14 December 2026); its fate is open.* A predicate on event
   game forms with the time in the state and waits fixed at 0 or 1, the goal and policy data of the
   first domain, and weak coverage in place of coverage (ruling 59: at every state every counted
   human has a goal of positive capability); goal persistence as a named axiom (ruling 59); the

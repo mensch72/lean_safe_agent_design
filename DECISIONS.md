@@ -1607,6 +1607,9 @@ checked).
 
 Applied (13 December 2026): plan (the principle on domains, task 2.1 (b), new task 2.20); HANDOVER.
 
+*Corrected (14 December 2026) by ruling 82: the framework's results are stated on the general
+domain, which allows duration 0; the domain above is not the primary one.*
+
 ### Ruling 57. The discount rule is part of the object
 
 Ruled on 13 December 2026, in the user's review of the statements of part (c). The general objects
@@ -2030,6 +2033,37 @@ Ruled on 14 December 2026, at Checkpoint 2. Shown the three statements whose sco
 general layer asks unit weights in both records; the adversarial basis asks the rule of the object
 it is a basis of), the user chose "All three fine". The review of part (e) stands for the compiled
 form; the note of Checkpoint 2 lists the three.
+
+### Ruling 81. The first domain inside the domain of results: proved before the freeze (question K8 of Checkpoint 2)
+
+Ruled on 14 December 2026, at Checkpoint 2. Shown that Lean proves the inclusion of the first
+domain in the domain of ruling 56 only for members with a time horizon (`IsSync.toMain`), the user
+chose: "prove it before the freeze". The inclusion is proved for all members of the first domain,
+not only after their time is put into the state, before Checkpoint 2 is frozen. Its target domain
+is changed by ruling 82: the domain on which the framework's results are stated.
+
+### Ruling 82. The framework's results are stated on the general domain, which allows duration 0 (correction of ruling 56)
+
+Ruled on 14 December 2026, at Checkpoint 2, when asked for names of the two domains. Told that the
+domain of ruling 56 has integer times and fixed durations 0 or 1, the user: "then we had a
+misunderstanding. all framework results must be stated in the *general* domain. i had meant that
+that domain must allow for duration zero!"
+
+(a) *The domain of results.* All results of the framework are stated on the general domain: event
+game forms whose durations are real numbers with laws of any type (rulings 38 and 48), duration 0
+included, with their goal and policy data. The question of ruling 56 ("can events of duration 0
+be allowed in the discrete models") was read as being about the discrete models; the user meant
+the general domain. The core already allows duration 0 (`WaitPiece.fixed 0`, `NoWait`); the core
+does not change.
+
+(b) *The domain of ruling 56* (integer times, fixed durations 0 or 1; `IsMain`, task 2.20) is not
+the primary domain. What becomes of it is open (the next question of Checkpoint 2), and so is the
+scope of what was ruled for it: weak coverage and goal persistence (ruling 59), the instant reading
+of time refinement (ruling 62), and consequences 2 to 4 of ruling 56 ("one step later" read in
+time, values filling [0, 1], T and L weighted by time).
+
+(c) *The first domain* stays the domain on which the paper's claims are checked; results that
+differ are stated on both domains.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
