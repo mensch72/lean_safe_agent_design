@@ -2189,6 +2189,21 @@ the action); ruling 34's description of continuous dynamics through κ is read i
 Plan Section 5.1, task 7.1 and the row `Core/Measurable` of Section 7.3, which describe the layer
 by κ only, are to be reworded accordingly.
 
+### Ruling 88. No robot optimises; assistance is soft
+
+Ruled on 14 December 2026, in a discussion of decision rules that combine the power metrics with
+assistance games (soft assistance of a principal constrained by no decline in L). The user: "the
+assistance does *not* optimize. none of our robots will be allowed to optimize. it's a *soft*
+assistance". Also stated in the same discussion: L protects humanity from large-scale loss of
+control, while the assistance serves a single principal.
+
+Consequences for the plan (by the main session, to be checked against each task): every decision
+rule of a robot in the framework is soft (for example the Boltzmann "power-law" policy, aspiration
+and satisficing rules); a rule that maximises appears only as a reference point or a limit in
+statements, never as the rule of a robot. A combined rule's statements that use both the power
+side's and the assistance side's model of the principal (who is also counted in L) assume that the
+two come from one behaviour model.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
