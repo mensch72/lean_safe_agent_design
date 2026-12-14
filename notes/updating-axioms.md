@@ -772,6 +772,10 @@ The ✗ of `noUpdate`, `predictOnly` and `partialBayes (1/2)` under UB1 rest on 
 
 ## 10. Points for the user
 
+*Answered on 14 December 2026: Q1 by ruling 92 (ruling 88 concerns decision rules only), Q2 by
+ruling 93 (lexicographic beliefs first), Q3 by ruling 94 (value consistency and soft-plan
+consistency), Q4 by ruling 95 (a memory with a meaning).*
+
 - **Q1. Ruling 88 and updating rules defined by an optimisation (Section 7).** Options:
   (a) ruling 88 concerns decision rules only; updating rules defined by an optimisation are
   candidates like the others; (b) such rules are admitted where the optimum has a closed form

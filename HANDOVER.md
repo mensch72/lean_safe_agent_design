@@ -142,8 +142,7 @@ lexicographically). **Done**: agent UPD1, `notes/updating-axioms.md` (`556e456`)
 axioms on updating rules in six groups, 16 characterisation statements, references checked
 (those not checked are marked). Its questions Q1 to Q4 (ruling 88 and updating rules defined by
 an optimisation; which zero device task 2.5 formalises first; dynamic consistency for soft
-rules; where belief states as PDGs sit) are put to the user one at a time; nothing is recorded
-before the user agrees. Second pass of the claims audit done, 16 corrections applied (`4a42f65`;
+rules; where belief states as PDGs sit) were answered: rulings 92 to 95. Second pass of the claims audit done, 16 corrections applied (`4a42f65`;
 private `drafts/checkpoint-2/claims-audit-2.md`). **Then**: the
 remaining plan lines for rulings 76 to 90 (task 2.20 and 2.1 (b) SemiMarkov lines, L9 note, the
 Q13 result); a sweep of the plan for robot rules that maximise (for the checkpoint note); the

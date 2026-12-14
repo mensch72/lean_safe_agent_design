@@ -2360,6 +2360,16 @@ start for the continuation after a reading equals the soft policy computed after
 classical form for an optimising reference rule was not chosen as a candidate axiom of the
 catalogue.
 
+### Ruling 95. Belief states as dependency graphs: a memory with a meaning (question Q4 of `notes/updating-axioms.md`)
+
+Ruled on 14 December 2026. Asked where belief states that are probabilistic dependency graphs
+(Richardson and Halpern: weighted conditional distributions that may conflict, updated by adding
+one and resolving) sit, the user chose "Memory with a meaning": the AI player's memory holds the
+graph, and its meaning is the graph's resolved distribution, through the existing filter
+construction (`Filter`, `Filter.Implements`, `notes/mind.md`), with no change of the type of
+updating rules. On ordinary beliefs the resolved update is the tempered posterior
+b · L^(β_K/β_b), Bayes exactly when β_K = β_b (the note's Section 6.4, by hand).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
