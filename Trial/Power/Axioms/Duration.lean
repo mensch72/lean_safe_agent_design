@@ -50,7 +50,23 @@ sequence have the same value.
 
 Status [by hand]: split every entry `(x, k)` into `k` entries `(x, 1)` and remove the entries
 `(x, 0)`; every step keeps the value, and both sequences end at the sequence of their ticks, each
-with duration 1. -/
+with duration 1.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `R`: the realised relation between sequences of pairs (value of P, duration) and values of T
+* `hc`: the domain realises the steps (`ClosedUnderSteps R`: removing an instant and splitting
+  an entry keep a sequence realised)
+* `h0`: the reading (T0), an entry of duration 0 contributes nothing
+* `hs`: the split reading, `(x, d₁ + d₂)` and `(x, d₁), (x, d₂)` give the same value
+* `h1`: the reading (T1) on pairs, T is one function of the sequence of pairs
+* `ps`, `qs`: two sequences of pairs (value, duration in ℕ)
+* `v`, `v'`: the values of T realised with `ps` and with `qs`
+* `ht`: `ps` and `qs` have the same tick sequence (`ticksOf`: each value once per unit of time)
+* `hv`: `R` relates `ps`, its durations cast to `K` (`castDur`), to `v`
+* `hv'`: `R` relates `qs`, cast likewise, to `v'`
+
+The result is `v = v'`. -/
 theorem FindingTicks (R : List (K × K) → K → Prop) (hc : ClosedUnderSteps R) (h0 : AxiomT0 R)
     (hs : AxiomTSplit R) (h1 : AxiomT1 R) (ps qs : List (K × ℕ)) (v v' : K)
     (ht : ticksOf ps = ticksOf qs) (hv : R (castDur ps) v) (hv' : R (castDur qs) v') :

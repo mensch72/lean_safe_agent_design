@@ -59,7 +59,20 @@ variable {f : ℝ → ℝ}
 `0 < γ₀ ≤ 1`, `0 ≤ c ≤ 1`, and `f x + f y = 2 f z` implies `f (c x) + f (c y) = 2 f (c z)` for
 `x, y, z ∈ [0, γ₀]`, then `f (c x) = a f x` on `[0, γ₀]` for some `a`.  `ψ_c = f (c g (·))`, with
 `g` the inverse of `f` on `[0, γ₀]` (continuous, through `OrderIso.continuous`), satisfies
-Jensen's equation on `[0, f γ₀]`, so F2 makes it affine, and `ψ_c 0 = 0`. -/
+Jensen's equation on `[0, f γ₀]`, so F2 makes it affine, and `ψ_c 0 = 0`.
+
+
+* `f`: the inner function of the sum form
+* `γ₀`: the right end of the interval `[0, γ₀]` (in the proof, `γ_C`)
+* `c`: the factor
+* `hγ₀`, `hγ₀1`: `0 < γ₀ ≤ 1`
+* `hc0`, `hc1`: `0 ≤ c ≤ 1`
+* `hfc`: `f` is continuous on `[0, 1]`
+* `hfm`: `f` is strictly increasing on `[0, 1]`
+* `hf0`: `f 0 = 0`
+* `hpair`: for `x, y, z ∈ [0, γ₀]`, `f x + f y = 2 f z` gives `f (c x) + f (c y) = 2 f (c z)`
+
+The result: some `a` has `f (c x) = a f x` for every `x ∈ [0, γ₀]`. -/
 private theorem ip34E_mul_of_pairs {γ₀ c : ℝ} (hγ₀ : 0 < γ₀) (hγ₀1 : γ₀ ≤ 1) (hc0 : 0 ≤ c)
     (hc1 : c ≤ 1) (hfc : ContinuousOn f (Icc 0 1)) (hfm : StrictMonoOn f (Icc 0 1))
     (hf0 : f 0 = 0)
@@ -124,7 +137,20 @@ private theorem ip34E_mul_of_pairs {γ₀ c : ℝ} (hγ₀ : 0 < γ₀) (hγ₀1
 /-- **step 4, on values**: if `f` is continuous and strictly increasing on `[0, 1]`, `f 0 = 0`,
 and for every factor `c ∈ (0, γ)` there is `a` with `f (c x) = a f x` on `[0, γ₀]`, then
 `f x = β x^ζ` on `(0, γ₀]` with `β > 0`.  F3 for `H u = log f (γ₀ e^{−u})` on `[0, ∞)` with
-`s₀ = −log γ`: the factor `c = e^{−t}` gives `H (u + t) = log a + H u`. -/
+`s₀ = −log γ`: the factor `c = e^{−t}` gives `H (u + t) = log a + H u`.
+
+
+* `f`: the inner function of the sum form
+* `γ`: the bound of the factors (in the proof, `γ_h`)
+* `γ₀`: the right end of the interval (in the proof, `γ_C`)
+* `hγ0`, `hγ1`: `0 < γ ≤ 1`
+* `hγ₀`, `hγ₀1`: `0 < γ₀ ≤ 1`
+* `hfc`: `f` is continuous on `[0, 1]`
+* `hfm`: `f` is strictly increasing on `[0, 1]`
+* `hf0`: `f 0 = 0`
+* `hmul`: for every `c ∈ (0, γ)` some `a` has `f (c x) = a f x` on `[0, γ₀]`
+
+The result: some `β > 0` and `ζ` have `f x = β x^ζ` for every `x ∈ (0, γ₀]`. -/
 private theorem ip34E_power {γ γ₀ : ℝ} (hγ0 : 0 < γ) (hγ1 : γ ≤ 1) (hγ₀ : 0 < γ₀)
     (hγ₀1 : γ₀ ≤ 1)
     (hfc : ContinuousOn f (Icc 0 1)) (hfm : StrictMonoOn f (Icc 0 1)) (hf0 : f 0 = 0)
@@ -186,7 +212,19 @@ section Model
 variable {γ : ℝ} {I : RoundIPObject ℝ} {f F : ℝ → ℝ}
 
 /-- the power at the root of R3 for the values `vs` on `V₀` under a sum form:
-`F (f 1 + ∑ f vs)` (`profileModel_capProfile`) -/
+`F (f 1 + ∑ f vs)` (`profileModel_capProfile`).
+
+
+* `γ`: the human's discount factor `γ_h` of the paper's capability `paperC γ`
+* `I`: the individual power object on the Round domain over ℝ
+* `f`, `F`: the inner and the outer function of the sum form
+* `hγ0`, `hγ1`: `0 < γ < 1`
+* `hsum`: the sum form `I = F(∑ f(C))` with `C = paperC γ` on the Round domain (`IPSumForm`)
+* `vs`: the list of capabilities realised by R3 (`profileModel vs (gacInv (paperC γ))`)
+* `hvs`: its entries lie in `V₀ = gacValues (paperC γ)`
+
+The result: `I` of human 0 at the root of R3, under the robot's one action (`unitPolicy`), is
+`F (f 1 + ∑ f vs)`. -/
 private theorem ip34E_val_root (hγ0 : 0 < γ) (hγ1 : γ < 1)
     (hsum : IPSumForm (paperC γ) I (roundDomain ℝ) f F) {vs : List ℝ}
     (hvs : ∀ v ∈ vs, v ∈ gacValues (paperC γ)) :
@@ -199,7 +237,21 @@ private theorem ip34E_val_root (hγ0 : 0 < γ) (hγ1 : γ < 1)
 
 /-- the power at the new state `inr 0` of the gadget with `q = 0` before the root of R3 under a
 sum form: the profile `{1} + vs` scaled by `γ_h p`, with `1`, `0` and `γ_h (1 − p)`
-(`capProfile_paperC_gadget`) -/
+(`capProfile_paperC_gadget`).
+
+
+* `γ`: the human's discount factor `γ_h` of the paper's capability `paperC γ`
+* `I`: the individual power object on the Round domain over ℝ
+* `f`, `F`: the inner and the outer function of the sum form
+* `hγ0`, `hγ1`: `0 < γ < 1`
+* `hsum`: the sum form `I = F(∑ f(C))` with `C = paperC γ` on the Round domain (`IPSumForm`)
+* `vs`: the list of capabilities realised by R3
+* `hvs`: its entries lie in `V₀`
+* `p`: the probability of the gadget (`RoundModel.gadget` with `q = 0`)
+* `hp0`, `hp1`: `0 ≤ p ≤ 1`
+
+The result: `I` of human 0 at `inr 0` is
+`F (f (γ p) + ∑ f (γ p vs) + (f 1 + f 0 + f (γ (1 − p))))`. -/
 private theorem ip34E_val_gadget (hγ0 : 0 < γ) (hγ1 : γ < 1)
     (hsum : IPSumForm (paperC γ) I (roundDomain ℝ) f F) {vs : List ℝ}
     (hvs : ∀ v ∈ vs, v ∈ gacValues (paperC γ)) {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
@@ -218,12 +270,31 @@ private theorem ip34E_val_gadget (hγ0 : 0 < γ) (hγ1 : γ < 1)
     Function.comp_def, mul_zero, add_zero, sub_zero, mul_one]
   ring
 
-/-- `f ≥ 0` on `[0, 1]` -/
+/-- `f ≥ 0` on `[0, 1]`.
+
+
+* `f`: the function
+* `hfm`: `f` is strictly increasing on `[0, 1]`
+* `hf0`: `f 0 = 0`
+* `x`: the point
+* `hx`: `x ∈ [0, 1]`
+
+The result is `0 ≤ f x`. -/
 private theorem ip34E_nonneg (hfm : StrictMonoOn f (Icc 0 1)) (hf0 : f 0 = 0) {x : ℝ}
     (hx : x ∈ Icc (0 : ℝ) 1) : 0 ≤ f x :=
   hf0 ▸ hfm.monotoneOn ⟨le_rfl, zero_le_one⟩ hx hx.1
 
-/-- the sum of `f (c ·)` over a list on `[0, 1]` is non-negative, `0 ≤ c ≤ 1` -/
+/-- the sum of `f (c ·)` over a list on `[0, 1]` is non-negative, `0 ≤ c ≤ 1`.
+
+* `f`: the function
+* `hfm`: `f` is strictly increasing on `[0, 1]`
+* `hf0`: `f 0 = 0`
+* `c`: the factor
+* `hc0`, `hc1`: `0 ≤ c ≤ 1`
+* `vs`: the list
+* `hvs`: its entries lie in `[0, 1]`
+
+The result is `0 ≤ ∑_{x ∈ vs} f (c x)`. -/
 private theorem ip34E_sum_nonneg (hfm : StrictMonoOn f (Icc 0 1)) (hf0 : f 0 = 0) {c : ℝ}
     (hc0 : 0 ≤ c) (hc1 : c ≤ 1) {vs : List ℝ} (hvs : ∀ v ∈ vs, v ∈ Icc (0 : ℝ) 1) :
     0 ≤ (vs.map fun x => f (c * x)).sum :=
@@ -234,7 +305,25 @@ private theorem ip34E_sum_nonneg (hfm : StrictMonoOn f (Icc 0 1)) (hf0 : f 0 = 0
 
 /-- **step 1**: the gadget with `p = c / γ_h` and `q = 0` before the root of R3, (I-RK) and the
 sum form: for lists `vs`, `ws` on `V₀` and `c ∈ (0, γ_h)`, `∑ f vs < ∑ f ws` implies
-`∑ f (c vs) < ∑ f (c ws)` -/
+`∑ f (c vs) < ∑ f (c ws)`.
+
+
+* `γ`: the human's discount factor `γ_h` of the paper's capability `paperC γ`
+* `I`: the individual power object on the Round domain over ℝ
+* `f`, `F`: the inner and the outer function of the sum form
+* `hγ0`, `hγ1`: `0 < γ < 1`
+* `hfm`: `f` is strictly increasing on `[0, 1]`
+* `hf0`: `f 0 = 0`
+* `hFm`: `F` is strictly increasing on the positive reals
+* `hsum`: the sum form `I = F(∑ f(C))` with `C = paperC γ` on the Round domain (`IPSumForm`)
+* `hRK`: (I-RK) for `I` on the Round domain (`AxiomIRK`)
+* `vs`, `ws`: two lists of capabilities
+* `hvs`, `hws`: their entries lie in `V₀ = gacValues (paperC γ)`
+* `c`: the factor
+* `hc0`, `hcγ`: `0 < c < γ`
+* `hlt`: `∑ f vs < ∑ f ws`
+
+The result is `∑_{x ∈ vs} f (c x) < ∑_{x ∈ ws} f (c x)`. -/
 private theorem ip34E_scale_lt (hγ0 : 0 < γ) (hγ1 : γ < 1)
     (hfm : StrictMonoOn f (Icc 0 1)) (hf0 : f 0 = 0) (hFm : StrictMonoOn F (Ioi 0))
     (hsum : IPSumForm (paperC γ) I (roundDomain ℝ) f F) (hRK : AxiomIRK I (roundDomain ℝ))
@@ -271,7 +360,26 @@ private theorem ip34E_scale_lt (hγ0 : 0 < γ) (hγ1 : γ < 1)
   linarith
 
 /-- **step 2**: the order `≤` is kept: an equality is approached by adding an entry `ε → 0` on
-one side (continuity of `f` at 0) -/
+one side (continuity of `f` at 0).
+
+
+* `γ`: the human's discount factor `γ_h` of the paper's capability `paperC γ`
+* `I`: the individual power object on the Round domain over ℝ
+* `f`, `F`: the inner and the outer function of the sum form
+* `hγ0`, `hγ1`: `0 < γ < 1`
+* `hfc`: `f` is continuous on `[0, 1]`
+* `hfm`: `f` is strictly increasing on `[0, 1]`
+* `hf0`: `f 0 = 0`
+* `hFm`: `F` is strictly increasing on the positive reals
+* `hsum`: the sum form `I = F(∑ f(C))` with `C = paperC γ` on the Round domain (`IPSumForm`)
+* `hRK`: (I-RK) for `I` on the Round domain (`AxiomIRK`)
+* `vs`, `ws`: two lists of capabilities
+* `hvs`, `hws`: their entries lie in `V₀ = gacValues (paperC γ)`
+* `c`: the factor
+* `hc0`, `hcγ`: `0 < c < γ`
+* `hle`: `∑ f vs ≤ ∑ f ws`
+
+The result is `∑_{x ∈ vs} f (c x) ≤ ∑_{x ∈ ws} f (c x)`. -/
 private theorem ip34E_scale_le (hγ0 : 0 < γ) (hγ1 : γ < 1) (hfc : ContinuousOn f (Icc 0 1))
     (hfm : StrictMonoOn f (Icc 0 1)) (hf0 : f 0 = 0) (hFm : StrictMonoOn F (Ioi 0))
     (hsum : IPSumForm (paperC γ) I (roundDomain ℝ) f F) (hRK : AxiomIRK I (roundDomain ℝ))
@@ -304,7 +412,26 @@ private theorem ip34E_scale_le (hγ0 : 0 < γ) (hγ1 : γ < 1) (hfc : Continuous
   rw [Real.dist_eq, hf0, sub_zero] at this
   linarith [le_abs_self (f (c * ε))]
 
-/-- **step 2, equalities**: `∑ f vs = ∑ f ws` implies `∑ f (c vs) = ∑ f (c ws)` -/
+/-- **step 2, equalities**: `∑ f vs = ∑ f ws` implies `∑ f (c vs) = ∑ f (c ws)`.
+
+
+* `γ`: the human's discount factor `γ_h` of the paper's capability `paperC γ`
+* `I`: the individual power object on the Round domain over ℝ
+* `f`, `F`: the inner and the outer function of the sum form
+* `hγ0`, `hγ1`: `0 < γ < 1`
+* `hfc`: `f` is continuous on `[0, 1]`
+* `hfm`: `f` is strictly increasing on `[0, 1]`
+* `hf0`: `f 0 = 0`
+* `hFm`: `F` is strictly increasing on the positive reals
+* `hsum`: the sum form `I = F(∑ f(C))` with `C = paperC γ` on the Round domain (`IPSumForm`)
+* `hRK`: (I-RK) for `I` on the Round domain (`AxiomIRK`)
+* `vs`, `ws`: two lists of capabilities
+* `hvs`, `hws`: their entries lie in `V₀ = gacValues (paperC γ)`
+* `c`: the factor
+* `hc0`, `hcγ`: `0 < c < γ`
+* `heq`: `∑ f vs = ∑ f ws`
+
+The result is `∑_{x ∈ vs} f (c x) = ∑_{x ∈ ws} f (c x)`. -/
 private theorem ip34E_scale_eq (hγ0 : 0 < γ) (hγ1 : γ < 1) (hfc : ContinuousOn f (Icc 0 1))
     (hfm : StrictMonoOn f (Icc 0 1)) (hf0 : f 0 = 0) (hFm : StrictMonoOn F (Ioi 0))
     (hsum : IPSumForm (paperC γ) I (roundDomain ℝ) f F) (hRK : AxiomIRK I (roundDomain ℝ))
@@ -323,7 +450,10 @@ random version of (I6-E), which contains it) give the EMPO paper's formula (2),
 `I = λ log₂ ∑ C^ζ` with `λ > 0` and `ζ > 1`, given `AdditiveOuter`.  `InvariantGeneratorScale`
 is not used.  Steps 1 to 4 are `ip34E_scale_lt`, `ip34E_scale_eq`, `ip34E_mul_of_pairs` and
 `ip34E_power` (`f = β x^ζ` on `(0, γ_C]`); then the outer function by T3 (`logOuter`, step 6),
-`ζ > 1` by F7 (`strictConvexOn_of_logForm`, step 7), `f 1 = β` (step 5), and `LemmaV3`. -/
+`ζ > 1` by F7 (`strictConvexOn_of_logForm`, step 7), `f 1 = β` (step 5), and `LemmaV3`.
+
+
+It has no parameters; the result is the claim `FirstTheoremIP34E`. -/
 theorem firstTheoremIP34E : FirstTheoremIP34E := by
   intro _ hAO γ I hγ0 hγ1 hsep hI5 h7 hE
   have hRK : AxiomIRK I (roundDomain ℝ) := by

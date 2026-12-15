@@ -62,7 +62,13 @@ goal-attainment capability of the record (`HumanModel.cap`: first-hit semantics,
 terminal states outside the goal) under the policy that closes the model with the believed
 behaviour for `a`, each move weighted by the human's discount of its waiting time; the goals of
 other kinds are read as the record reads them, with boundary values 0.  The rule is the
-family `ρ`; the paper's is `RuleFamily.paper dr dh`. -/
+family `ρ`; the paper's is `RuleFamily.paper dr dh`.
+In a formula: `C_h^g(x)` is `H.cap` at `x` with the weight per move `(ρ W).weight` for the human `h`
+(`E[e^{−ω_h T_m}]` for the wait `T_m` of the move `m`) and the continuation 0.
+
+* `ρ`: the rule family, a discount rule for each world model (the object's field `rule`)
+
+The result is an object of the capability on the general layer over ℝ, with the rule `ρ`. -/
 noncomputable def paperGAC (ρ : RuleFamily ℝ) : GACObject ℝ where
   rule := ρ
   val := fun {_ _ _ _} W H π h g x =>
@@ -85,7 +91,14 @@ component with one terminal state `r` at which `μ h` has no goals and is not re
 has no goals for `h`, and (I7-S) and (I7-Z) give `F 0 = F (k f 1) + F 0` for every `k`, against
 `StrictMonoOn F (Set.Ioi 0)`; the finding is `FindingIPZEmpty` (`Trial/Power/Axioms/Counters.lean`,
 step T7).  Kept as stated (rule 37);
-the corrected statement is `FirstTheoremIPZRel`. -/
+the corrected statement is `FirstTheoremIPZRel`.
+The claim has no parameters; inside it, the named hypothesis Q3 (`AdditiveOuter`) comes first,
+then for every object `I` of individual power on the general layer, every rate `ω > 0` of the
+humans and every discount `dr` of the robot, with `C = paperGAC (RuleFamily.paper dr
+(Discount.ofRate ω))` and the domain `coverageDomain`: (a) the separable form (`IPSeparableGen`)
+and (I7-Z) (`AxiomI7ZGen`) give formula (2) with `ζ > 0` (`IPPaperFormGen C I coverageDomain 0`);
+(b) the separable form, (I7-S) (`AxiomI7SGen`) and (I6-D) (`AxiomI6D`) give the same.  Its
+conclusion is the conjunction of (a) and (b). -/
 def FirstTheoremIPZ : Prop :=
   AdditiveOuter →
   ∀ (I : IPObject ℝ) (ω : ℝ) (dr : Discount ℝ), 0 < ω →
@@ -99,7 +112,21 @@ def FirstTheoremIPZ : Prop :=
 `notes/power-axiomatics.md`, Section 2): `AxiomI7ZGen` where `h` is relevant at `x₁` in the
 first component and `μ h` is relevant at `r` in the second, so that `h` is relevant at the pair
 in the product (`HumanModel.par`), as the reading on the SemiMarkov domain asks `h ∈ σ₁.humans`
-(`AxiomI7ZSM`). -/
+(`AxiomI7ZSM`).
+In a formula: for two members `(W₁, H₁, π₁)`, `(W₂, H₂, π₂)` of `𝒟` with a matching `μ`, `κ` of
+their movers (`GameSig.IsMatching`, `ParMatched`), times in the state `t₁`, `t₂` and event times
+`τ₁`, `τ₂`, a human `h` of the first, a state `x₁` at which every pending draw has an event time
+after `t₁ x₁`, and a state `r` of the second with the same time at which the second is decided at
+once for `μ h` (`DecidedAtOnceFor`): if `h ∈ H₁.relevant x₁`, `μ h ∈ H₂.relevant r` and the parallel
+evolution `W₁.par W₂ μ κ t₁ τ₁ t₂ τ₂` with the product record and profile lies in `𝒟`, then `I_h(x₁,
+r, fresh) = I_h(x₁) + I_{μ h}(r)`.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `I`: individual power on the general layer (level I), the object the axiom constrains
+* `𝒟`: the domain on the general layer on which the axiom is asked
+
+The result is the proposition that `I` meets (I7-Zr) on `𝒟`. -/
 def AxiomI7ZGenRel (I : IPObject K) (𝒟 : GenDomain K) : Prop :=
   ∀ {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ : Type} [DecidableEq X₁] [DecidableEq X₂]
     (W₁ : WorldModel S₁ X₁ K) (H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K)
@@ -124,7 +151,18 @@ def AxiomI7ZGenRel (I : IPObject K) (𝒟 : GenDomain K) : Prop :=
 /-- **(I7-Sr), (I7-S) on the general layer, for relevant humans** (`notes/phase-a-gac-ip.md`,
 Section 7; the code in `notes/power-axiomatics.md`, Section 2): `AxiomI7SGen` where `h` is
 relevant at `x₁` in the first component and `μ h` is relevant at `x₂` in the second, as in
-`AxiomI7ZGenRel`. -/
+`AxiomI7ZGenRel`.
+In a formula: as in `AxiomI7ZGenRel`, with the second component static (every state terminal) and
+any state `x₂` of the same time as `x₁` in place of `r` (no condition on pending draws): if `h ∈
+H₁.relevant x₁`, `μ h ∈ H₂.relevant x₂` and the parallel evolution with the product record and
+profile lies in `𝒟`, then `I_h(x₁, x₂, fresh) = I_h(x₁) + I_{μ h}(x₂)`.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `I`: individual power on the general layer (level I), the object the axiom constrains
+* `𝒟`: the domain on the general layer on which the axiom is asked
+
+The result is the proposition that `I` meets (I7-Sr) on `𝒟`. -/
 def AxiomI7SGenRel (I : IPObject K) (𝒟 : GenDomain K) : Prop :=
   ∀ {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ : Type} [DecidableEq X₁] [DecidableEq X₂]
     (W₁ : WorldModel S₁ X₁ K) (H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K)
@@ -149,7 +187,18 @@ def AxiomI7SGenRel (I : IPObject K) (𝒟 : GenDomain K) : Prop :=
 `IPPaperFormGen` asked only of a human relevant at the state.  On `coverageDomain` such a human
 has a goal that contains the state, of capability 1 under `paperGAC` (`gac` is 1 in the goal),
 so the sum is at least 1 [by hand].  At a sum 0 formula (2) has no value (`log₂ 0` is undefined;
-`Real.logb 2 0 = 0` is a convention of Lean). -/
+`Real.logb 2 0 = 0` is a convention of Lean).
+In a formula: there are `λ > 0` and `ζ > ζ₀` with `I_h(x) = λ log₂ ∑_{g ∈ gl} C_h^g(x)^ζ` for every
+member `(W, H, π)` of `𝒟`, every human `h` relevant at `x`, and the list `gl` without repetitions of
+the goal labels of `h`.
+
+* `C`: the goal-attainment capability on the general layer (level C)
+* `I`: individual power on the general layer (level I), whose form is claimed
+* `𝒟`: the domain on the general layer on which the form is claimed
+* `ζ₀`: the lower bound of the exponent `ζ`
+
+The result is the proposition that `I` has the paper's form for relevant humans on `𝒟`, for some
+`λ` and `ζ > ζ₀`. -/
 def IPPaperFormGenRel (C : GACObject ℝ) (I : IPObject ℝ) (𝒟 : GenDomain ℝ) (ζ₀ : ℝ) : Prop :=
   ∃ lam ζ : ℝ, 0 < lam ∧ ζ₀ < ζ ∧
     ∀ {S : GameSig} {Γ X : Type} (W : WorldModel S X ℝ)
@@ -177,7 +226,12 @@ leaves `F 0` free (`F` is asked on the positive reals only), the value at a move
 or with all its capabilities 0 (the robot among them), where formula (2) has no value; and the
 restricted (I7-Z) and (I7-S) speak only of relevant humans, whose sums are at least `f 1`, so `F`
 is fixed on `[f 1, ∞)` only.  A conclusion at every positive sum would fail: a human that is not
-relevant can have a sum in `(0, f 1)`, where `F` is free.  `F 0 = 0` is not assumed. -/
+relevant can have a sum in `(0, f 1)`, where `F` is free.  `F 0 = 0` is not assumed.
+The claim has no parameters; inside it, as in `FirstTheoremIPZ`: Q3 (`AdditiveOuter`), then for
+every `I`, every rate `ω > 0` and robot discount `dr`, with `C = paperGAC (RuleFamily.paper dr
+(Discount.ofRate ω))` on `coverageDomain`: (a) the separable form and (I7-Zr) (`AxiomI7ZGenRel`)
+give `IPPaperFormGenRel C I coverageDomain 0`; (b) the separable form, (I7-Sr) (`AxiomI7SGenRel`)
+and (I6-D) give the same.  Its conclusion is the conjunction of (a) and (b). -/
 def FirstTheoremIPZRel : Prop :=
   AdditiveOuter →
   ∀ (I : IPObject ℝ) (ω : ℝ) (dr : Discount ℝ), 0 < ω →

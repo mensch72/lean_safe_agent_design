@@ -105,14 +105,27 @@ variable {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **(M2): (C1c) and the strict part of (C3) read at states conflict on the Tick domain**.  A
 start state outside the goal whose one event, of duration 0, leads into the goal has the hitting
-time 0, as a state in the goal has. -/
+time 0, as a state in the goal has.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `C`: the capability object on the general layer (level C)
+
+The result: if `C` meets (C1c) on the Tick domain (`AxiomC1cTick`), it fails (C3) read at states
+(`AxiomC3Tick`). -/
 theorem FindingC3StatesC1c (C : GACObject K) :
     AxiomC1cTick C → ¬ AxiomC3Tick C := by
   sorry
 
 /-- **(M3): (C4a), one dependence for all durations, conflicts with (C3-t)**.  A state with a
 sure event of duration 0 and a state with a sure event of duration 1 to the same state of
-capability 1 have the same law of the next capability. -/
+capability 1 have the same law of the next capability.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `C`: the capability object on the general layer (level C)
+
+The result: if `C` meets (C4a) on the Tick domain (`AxiomC4aTick`), it fails (C3-t) (`AxiomC3t`). -/
 theorem FindingC4aC3t (C : GACObject K) :
     AxiomC4aTick C → ¬ AxiomC3t C := by
   sorry
@@ -121,7 +134,12 @@ theorem FindingC4aC3t (C : GACObject K) :
 (C4-t) and (C5a) give the form `TickGACForm`.  The argument of the specification is a sketch and
 cites the theorem on quasi-arithmetic means (step 2 of (M4), the steps of duration 0, whose
 values fill `[0, 1]`), which enters as the named hypothesis `QuasiArithRepLottery` (plan rule 8a;
-added 15 December 2026). -/
+added 15 December 2026).
+The claim has no parameters; inside it, the named hypothesis Q1 for lotteries
+(`QuasiArithRepLottery`) comes first, then for every capability object `C` on the general layer
+over ℝ the readings (C1c), (C2a), (C3-t), (C4-t) and (C5a) on the Tick domain (`AxiomC1cTick`,
+`AxiomC2aTick`, `AxiomC3t`, `AxiomC4t`, `AxiomC5aTick`).  Its conclusion is the form of (M4),
+`TickGACForm C`. -/
 def TickFirstTheoremGAC : Prop :=
   QuasiArithRepLottery →
   ∀ (C : GACObject ℝ), AxiomC1cTick C → AxiomC2aTick C →
@@ -133,7 +151,15 @@ state of every admissible situation.  This is `TickGACForm` with `f x = x^(1/s)`
 `s = 1` is the EMPO paper's capability with `γ_h = a`.  The claims of the levels I and P below
 are stated on it, the form below them (plan task 3.8 (d)): for `f` of `TickGACForm` not a
 power, a wait multiplies `f(C)` by its factor but not `C`, and `TickZ2` fails [a sketch]
-(`notes/phase-a-gac-ip.md`, Section 12). -/
+(`notes/phase-a-gac-ip.md`, Section 12).
+In a formula: there are `s > 0` and `a ∈ (0, 1)` with `C_h^g(x) = (E[a^(τ_g − t(x))])^s` for every
+admissible situation `σ` of the Tick domain, every human `h` and goal `g` of `h` (`IsGoal`) and
+every start state `x`; the expectation is over the law of the hitting time (`hitTimeLaw`, an integer
+number of units), a play that does not hit the goal counting 0.
+
+* `C`: the capability object on the general layer over ℝ, whose form is claimed
+
+The result is the proposition that `C` has this form for some `s` and `a`. -/
 def TickGACPowForm (C : GACObject ℝ) : Prop :=
   ∃ (s a : ℝ), 0 < s ∧ 0 < a ∧ a < 1 ∧
     ∀ (σ : TickSit ℝ) (h : σ.S.M) (g : σ.Γ) (x : σ.X), σ.Adm → σ.IsGoal h g →
@@ -147,7 +173,11 @@ def TickGACPowForm (C : GACObject ℝ) : Prop :=
 /-- **(M7): (I6n) conflicts with (I2a) on the Tick domain**, as a claim: with (I1a), (I4b) and
 scaled profiles realised, and the profiles `(1, y, y)` for `y` in `(0, 1)`, `(1, 1, 1)` and
 `(1, 1)` realised, no individual power satisfies (I2a) and (I6n).  The argument of the
-specification is a sketch of the lexicographic form. -/
+specification is a sketch of the lexicographic form.
+The claim has no parameters; inside it, for every capability object `C` and individual power `I`
+on the general layer over ℝ, the hypotheses are (I1a) and (I4b) on the Tick domain
+(`AxiomI1aTick`, `AxiomI4bTick`), `ScaledRealised`, and the realised profiles named above
+(`TickIPAt`).  Its conclusion: (I2a) and (I6n) (`AxiomI2aTick`, `AxiomI6nTick`) do not both hold. -/
 def FindingI6nI2aTick : Prop :=
   ∀ (C : GACObject ℝ) (I : IPObject ℝ), AxiomI1aTick C I →
     AxiomI4bTick C I → ScaledRealised C I →
@@ -164,7 +194,12 @@ met only for special profiles [open].  The argument of the specification cites t
 theorem; no named hypothesis is taken for it: the scaling step is to be proved directly, as in
 `notes/phase-a-gac-ip.md`, Section 6, steps 2 to 4, with F2 and F3
 (`SafeAgents/Axiomatics/Steps.lean`); the trial's `InvariantGeneratorScale` is excluded (rule 8a,
-ruling 99). -/
+ruling 99).
+The claim has no parameters; inside it, for every capability object `C`, individual power `I` and
+functions `f`, `F` over ℝ, the hypotheses are: `C` has the form `TickGACPowForm`, `I` the sum
+form (A-I) `I = F(∑ f(C))` (`TickIPSumForm C I f F`), (I6a) on the Tick domain (`AxiomI6aTick`),
+`ScaledRealised`, and every profile `{y}` with `y ∈ (0, 1]` is realised.  Its conclusion: there
+are `α` and `ζ > 0` with `f x = α x^ζ` on `[0, 1]`. -/
 def FindingI6aPowerWC : Prop :=
   ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ), TickGACPowForm C →
     TickIPSumForm C I f F → AxiomI6aTick C I → ScaledRealised C I →
@@ -176,7 +211,14 @@ def FindingI6aPowerWC : Prop :=
 /-- **formula (2) on the Tick domain** (added 15 December 2026, for review, rule 37):
 `I = λ ld ∑ C^ζ` with `λ > 0` and `ζ > 1` on every realised profile, the conclusion of `TickZ2`
 (with (I5a)); the form of the level I below the claims of the level P (plan task 3.8 (d)), as
-`IPPaperForm` is on the Round domain. -/
+`IPPaperForm` is on the Round domain.
+In a formula: there are `λ > 0` and `ζ > 1` with `v = λ log₂ ∑_{a ∈ m} a^ζ` for every realised pair
+(`TickIPAt C I m v`) of a profile `m` of capabilities and an individual power `v`.
+
+* `C`: the capability object on the general layer over ℝ (level C)
+* `I`: the individual power object over ℝ (level I), whose form is claimed
+
+The result is the proposition that `I` has formula (2) on the realised profiles. -/
 def TickIPPaperForm (C : GACObject ℝ) (I : IPObject ℝ) : Prop :=
   ∃ lam ζ : ℝ, 0 < lam ∧ 1 < ζ ∧ ∀ (m : Multiset ℝ) (v : ℝ), TickIPAt C I m v →
     v = lam * Real.logb 2 (m.map fun a => a ^ ζ).sum
@@ -193,7 +235,13 @@ translation step is to be proved directly, by the shift equation on a half-line 
 `notes/phase-a-gac-ip.md`, Section 6, does; the continuity of `f` that it needs is part of
 `TickPPSumForm` since its correction of 15 December 2026.  `InvariantGeneratorShift` is not
 taken: it asks `f` strictly increasing on the line, which `TickPPSumForm` does not give
-(`notes/phase-a-gac-ip.md`, Section 12). -/
+(`notes/phase-a-gac-ip.md`, Section 12).
+The claim has no parameters; inside it, for every `C`, `I`, aggregate `P` and functions `f`, `F`
+over ℝ, the hypotheses are: `TickGACPowForm C`, `TickIPPaperForm C I`, the sum form (A-P)
+`P = F(∑ f(I_h))` (`TickPPSumForm I P f F`), (P5a) (`AxiomP5aTick C P`), and the realised
+profiles of individual powers are closed under shifts by every `δ < 0` (`TickPPAt`).  Its
+conclusion: `f` is affine, `f x = a x + b`, or exponential, `f x = a e^(r x) + b`, for some
+`a ≠ 0`, `b`, `r`. -/
 def FindingP5aExpWC : Prop :=
   ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (f F : ℝ → ℝ), TickGACPowForm C →
     TickIPPaperForm C I → TickPPSumForm I P f F → AxiomP5aTick C P →
@@ -209,7 +257,18 @@ counted human of the first component is `F (∑ f(C))` over its goals in the pro
 `TickIPSumForm` gives this only where the product is admissible (`Adm`: weak coverage at every
 `parStart` state), which a `ParAdm` product need not be (`TickExample.PendingExample`); whether
 the products of (M13) are is open in general (`notes/semi-markov-domain.md`, Section 10,
-item 1). -/
+item 1).
+In a formula: for admissible situations `σ₁`, `σ₂` of the Tick domain with a matching `μ`, `κ` of
+movers whose race product is admissible (`ParAdm`), a counted human `h` of `σ₁`, a pair `(x₁, r)` of
+the proviso (`DecidedPair`) and the list `gl` without repetitions of the goals of `h` in the
+product: `I_h(x₁, r, fresh) = F(∑_{g ∈ gl} f(C_h^g(x₁, r, fresh)))` in the product `σ₁.par σ₂ μ κ`.
+
+* `C`: the capability object on the general layer over ℝ (level C)
+* `I`: the individual power object over ℝ (level I), whose form is claimed
+* `f`: the inner function, applied to each capability
+* `F`: the outer function, applied to the sum
+
+The result is the proposition that `I` has the sum form with `f`, `F` at those pairs. -/
 def TickIPSumFormPar (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ) : Prop :=
   ∀ (σ₁ σ₂ : TickSit ℝ) (μ : σ₁.S.M → σ₂.S.M) (κ : σ₂.S.M → σ₁.S.M) (h : σ₁.S.M) (x₁ : σ₁.X)
     (r : σ₂.X) (gl : List (σ₁.par σ₂ μ κ).Γ), σ₁.Adm → σ₂.Adm → σ₁.ParAdm σ₂ μ κ →
@@ -227,7 +286,12 @@ Section 12), as for `SMZ2`: the level C as the form `TickGACPowForm` (plan task 
 which the capabilities at the pair multiply [by hand]; and the sum form at the `ParAdm` products
 of `AxiomI7Z`, `TickIPSumFormPar`.  `TickIPSumForm` asked `F` strictly increasing on the whole
 line until 15 December 2026, against the conclusion where profiles `{y}` with `y` near 0 are
-realised; corrected to the positive reals (ruling 100). -/
+realised; corrected to the positive reals (ruling 100).
+The claim has no parameters; inside it, the named hypothesis Q3 (`AdditiveOuter`) comes first,
+then for every `C`, `I`, `f`, `F` over ℝ: `TickGACPowForm C`, the sum form (`TickIPSumForm`), the
+sum form at the pairs (`TickIPSumFormPar`), (I7-Z) (`AxiomI7Z I`) and (I5a) (`AxiomI5aTick C I`).
+Its conclusion is formula (2): there are `λ > 0` and `ζ > 1` with `v = λ log₂ ∑_{a ∈ m} a^ζ` for
+every realised pair `(m, v)`. -/
 def TickZ2 : Prop :=
   AdditiveOuter →
   ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ), TickGACPowForm C →
@@ -239,7 +303,17 @@ def TickZ2 : Prop :=
 37): at the states of the proviso of every `ParAdm` race product of admissible situations with
 one counted human, the aggregate is `Ψ` of the individual power.  A relation asked at admissible
 situations (`Adm`) gives this only where the product is admissible, which a `ParAdm` product
-need not be (`TickExample.PendingExample`); as `TickIPSumFormPar` at the level I. -/
+need not be (`TickExample.PendingExample`); as `TickIPSumFormPar` at the level I.
+In a formula: for admissible situations `σ₁`, `σ₂` of the Tick domain, a matching `μ`, `κ` whose
+race product is admissible (`ParAdm`), the single counted human `h` of `σ₁` and a pair `(x₁, r)` of
+the proviso (`DecidedPair`): `P(x₁, r, fresh) = Ψ(I_h(x₁, r, fresh))` in the product
+`σ₁.par σ₂ μ κ`.
+
+* `I`: the individual power object over ℝ (level I)
+* `P`: the aggregate object over ℝ (level P)
+* `Ψ`: the function of the individual power that gives the aggregate
+
+The result is the proposition that `P = Ψ(I)` at those pairs. -/
 def TickPPOfIPPar (I : IPObject ℝ) (P : PPObject ℝ) (Ψ : ℝ → ℝ) : Prop :=
   ∀ (σ₁ σ₂ : TickSit ℝ) (μ : σ₁.S.M → σ₂.S.M) (κ : σ₂.S.M → σ₁.S.M) (h : σ₁.S.M) (x₁ : σ₁.X)
     (r : σ₂.X), σ₁.Adm → σ₂.Adm → σ₁.ParAdm σ₂ μ κ → σ₁.humans = [h] →
@@ -253,7 +327,12 @@ the individual powers fill the whole line.  Stated on the forms below (plan task
 the states of the proviso fill the line and those of the second component an interval `(0, λ)`
 (`notes/tick-domain.md`, Section 3.6) [a sketch]; and the relation at the `ParAdm` products of
 `AxiomP8Z`, `TickPPOfIPPar`, since the relation asked here at admissible situations does not
-reach them. -/
+reach them.
+The claim has no parameters; inside it, for every `C`, `I`, `P` and `Ψ : ℝ → ℝ`, the hypotheses
+are: `TickGACPowForm C`, `TickIPPaperForm C I`, `P(x) = Ψ(I_h(x))` at every start state `x` of
+every admissible situation with the single counted human `h`, the same at the pairs of the race
+products (`TickPPOfIPPar I P Ψ`), (I7-Z) (`AxiomI7Z I`), (P8-Z) (`AxiomP8Z P`) and `Ψ`
+continuous.  Its conclusion: there is `μ` with `P(x) = μ I_h(x)` at all those states. -/
 def TickP8Z : Prop :=
   ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (Ψ : ℝ → ℝ), TickGACPowForm C →
     TickIPPaperForm C I →

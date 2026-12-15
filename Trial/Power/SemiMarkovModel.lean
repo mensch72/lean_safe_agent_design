@@ -4,12 +4,11 @@ import SafeAgents.Power.Axioms.Objects
 import Trial.Power.TickModel
 
 /-!
-# Trial: the SemiMarkov domain as a type, and the operations that change states (plan tasks 2.20
+# Trial: the SemiMarkov domain as a type, and the operations that change states
 
-Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
-file, unchanged, to `SafeAgents/Models/Domains/SemiMarkovModel.lean`. What stays here: the theorems
-whose proofs are left as `sorry`.
-and 2.1 (b))
+Plan tasks 2.20 and 2.1 (b).  Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and
+the proved theorems of this file, unchanged, to `SafeAgents/Models/Domains/SemiMarkovModel.lean`.
+What stays here: the theorems whose proofs are left as `sorry`.
 
 The specification is `notes/semi-markov-domain.md`, Sections 8.2 and 11.5.  As for the Tick
 domain (`Trial/Power/TickModel.lean`), the operations that add a human or a state are written on
@@ -62,7 +61,19 @@ variable {n : ℕ} {St Ar Ah Γ K : Type}
 variable [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
 
 /-- **the image lies in the SemiMarkov domain**: the witnesses are the robot, the humans in their
-order and the states of stage 0 -/
+order and the states of stage 0.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
+  actions, which the interpreted signature needs
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[DecidableEq K]`: decidable equality of the scalars, which the record `toHumanModel` needs
+* `M`: the model of the SemiMarkov domain (as a type)
+* `hM`: the laws of `M` (`M.WF`)
+
+The result is `IsSemiMarkov` of the image (`M.toWorld`, `M.toHumanModel`), with the robot, the
+humans in their order and the start states of stage 0. -/
 theorem toWorld_isSemiMarkov [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
     (M : SemiMarkovModel n St Ar Ah Γ K) (hM : M.WF) :
     IsSemiMarkov M.toWorld M.toHumanModel RoundMover.robot
@@ -70,7 +81,23 @@ theorem toWorld_isSemiMarkov [Field K] [LinearOrder K] [IsStrictOrderedRing K] [
   sorry
 
 /-- **with a clock the image is timed**: the time of a state is the clock at the state at which
-its round began, the event time the clock there plus the duration -/
+its round began, the event time the clock there plus the duration.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
+  actions, which the interpreted signature needs
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `M`: the model of the SemiMarkov domain (as a type)
+* `hM`: the laws of `M` (`M.WF`)
+* `dur`: the duration of the round from each state
+* `clock`: the time at each state
+* `hc`: `dur` and `clock` are a clock of `M` (`HasClock`: durations not negative, the clock rises by
+  the duration along every round)
+
+The result is `Timed` of the form of the image with the fixed waits `WaitLaw.fixed`, the time
+`clock x.base` at a state `x` (`base`: the state at which its round began) and the event time
+`clock y.base + dur y.base` at a pre-event state `y`. -/
 theorem toWorld_timed [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     (M : SemiMarkovModel n St Ar Ah Γ K) (hM : M.WF) {dur clock : St → K}
     (hc : M.HasClock dur clock) :
@@ -80,7 +107,39 @@ theorem toWorld_timed [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-! ### Adding a human -/
 
-/-- **adding a human keeps weak coverage**, under the hypotheses of `TickModel.addHuman_weak` -/
+/-- **adding a human keeps weak coverage**, under the hypotheses of `TickModel.addHuman_weak`.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
+  actions, which the interpreted signature needs
+* `Γ'`: the goal labels of the new human
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[DecidableEq K]`: decidable equality of the scalars, which the record `toHumanModel` needs
+* `M`: the model with `n` humans
+* `hM`: the laws of `M` (`M.WF`)
+* `menu`: the new human's menu at each state
+* `goals'`: the new human's goal labels
+* `target'`: the set of states of each new goal label
+* `cond'`: the joint law of the `n + 1` humans' actions while a human has a goal (old or new)
+* `joint'`: the joint law of the `n + 1` humans' actions when no goal is conditioned on
+* `M'`: the model with the new human
+* `hM'`: `M'` is `M.addHuman menu goals' target' cond' joint'`
+* `hM'wf`: the laws of `M'`
+* `πr`: the robot's policy, a finite law of its action at each state
+* `hr`: `πr` is a policy on the robot's menu (`IsPolicy M.robotMenu πr`)
+* `πh`: the policy of each human at each state of `M`, the humans' part of the profile
+  `toProfile πr πh` [inferred: the capability reads the record's believed laws for the humans]
+* `πh'`: the policy of each of the `n + 1` humans in `M'`
+* `hmarg`: the old marginals are kept: for every old human `h`, goal `g` of `h` and state `s` that
+  is not terminal, the law of the first `n` actions under `cond' h (inl g) s` is `M.cond h g s`
+* `hw`: weak coverage of `M` under `πr` and `πh`: at every state of stage 0 (the start of a round)
+  every human has a goal with a positive capability (weight 1, continuation 0)
+* `hnew`: the new human (`Fin.last n`) satisfies it in `M'`: at every state of stage 0 some new goal
+  has a positive capability (weight 1, continuation 0)
+
+The result is weak coverage of `M'` under `πr` and `πh'` for all `n + 1` humans at the states of
+stage 0. -/
 theorem addHuman_weak {Γ' : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     [DecidableEq K] (M : SemiMarkovModel n St Ar Ah Γ K) (hM : M.WF) {menu : St → List Ah}
     {goals' : List Γ'} {target' : Γ' → St → Bool}
@@ -103,7 +162,31 @@ theorem addHuman_weak {Γ' : Type} [Field K] [LinearOrder K] [IsStrictOrderedRin
 
 /-! ### A delay -/
 
-/-- **a delay keeps weak coverage**, as `TickModel.delay_weak` -/
+/-- **a delay keeps weak coverage**, as `TickModel.delay_weak`.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
+  actions, which the interpreted signature needs
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[DecidableEq K]`: decidable equality of the scalars, which the record `toHumanModel` needs
+* `M`: the model of the SemiMarkov domain (as a type)
+* `hM`: the laws of `M` (`M.WF`)
+* `s₀`: the state before which the delay is put
+* `ar`: the robot's single action at the new state
+* `ah`: each human's single action at the new state
+* `l`: the law of the wait of the new round
+* `πr`: the robot's policy, a finite law of its action at each state
+* `hr`: `πr` is a policy on the robot's menu (`IsPolicy M.robotMenu πr`)
+* `πh`: the policy of each human at each state of `M`, the humans' part of the profile
+  `toProfile πr πh` [inferred: the capability reads the record's believed laws for the humans]
+* `πh'`: the policy of each human on the states `Option St` of the delayed model
+* `hw`: weak coverage of `M` under `πr` and `πh`: at every state of stage 0 (the start of a round)
+  every human has a goal with a positive capability (weight 1, continuation 0)
+
+The result is weak coverage of `M.delay s₀ ar ah l` under the robot's policy
+`TickModel.delayPolicy πr ar` (the point mass on `ar` at the new state, `πr` elsewhere) and
+`πh'`, at the states of stage 0. -/
 theorem delay_weak [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
     (M : SemiMarkovModel n St Ar Ah Γ K) (hM : M.WF) (s₀ : St) (ar : Ar) (ah : Ah) (l : WaitLaw K)
     {πr : St → FinDist K Ar} (hr : IsPolicy M.robotMenu πr) (πh : Fin n → St → FinDist K Ah)
@@ -117,7 +200,38 @@ theorem delay_weak [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableE
 
 /-- **the capabilities after a delay**: with a weight under which no wait weighs 1, the capability
 of every goal at the new state is the weight of the law of the delay times the capability at
-`s₀`; at the old states it is the old capability -/
+`s₀`; at the old states it is the old capability.
+In a formula, with `C` the capability (`HumanModel.cap`, weight `toWorld.weight δ`, continuation 0)
+of `M` under `πr`, `πh`, and `C'` that of the delayed model under `TickModel.delayPolicy πr ar`,
+`πh'`: `C'_h^g(none) = δ(…) · C_h^g(s₀)` and `C'_h^g(some s) = C_h^g(s)`, at the starts of rounds.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
+  actions, which the interpreted signature needs
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[DecidableEq K]`: decidable equality of the scalars, which the record `toHumanModel` needs
+* `M`: the model of the SemiMarkov domain (as a type)
+* `hM`: the laws of `M` (`M.WF`)
+* `s₀`: the state before which the delay is put
+* `ar`: the robot's single action at the new state
+* `ah`: each human's single action at the new state
+* `l`: the law of the wait of the new round
+* `πr`: the robot's policy, a finite law of its action at each state
+* `hr`: `πr` is a policy on the robot's menu (`IsPolicy M.robotMenu πr`)
+* `πh`: the policy of each human at each state of `M`, the humans' part of the profile
+  `toProfile πr πh` [inferred: the capability reads the record's believed laws for the humans]
+* `πh'`: the policy of each human on the states `Option St` of the delayed model
+* `δ`: the discount weight of a law of waiting time; a move weighs `δ` of the law of its wait
+  (`toWorld.weight δ`)
+* `hδ`: no wait weighs 1, `δ WaitLaw.none = 1`
+* `h`: the human
+* `g`: the goal label
+* `s`: a state of `M`
+
+The result is the conjunction of the two equations: at the start of the round at the new state
+`none`, the new capability is `δ l`, the weight of the law of the delay, times the old one at the
+start of the round at `s₀`; at `some s` it is the old one at `s`. -/
 theorem delay_cap [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
     (M : SemiMarkovModel n St Ar Ah Γ K) (hM : M.WF) (s₀ : St) (ar : Ar) (ah : Ah) (l : WaitLaw K)
     {πr : St → FinDist K Ar} (hr : IsPolicy M.robotMenu πr) (πh : Fin n → St → FinDist K Ah)
@@ -141,7 +255,30 @@ theorem delay_cap [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq
 
 /-! ### The time refinement: inserting a copy -/
 
-/-- **inserting copies keeps weak coverage**, with the transported robot policy -/
+/-- **inserting copies keeps weak coverage**, with the transported robot policy.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
+  actions, which the interpreted signature needs
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[DecidableEq K]`: decidable equality of the scalars, which the record `toHumanModel` needs
+* `M`: the model of the SemiMarkov domain (as a type)
+* `hM`: the laws of `M` (`M.WF`)
+* `A`: the states to refine (a copy is inserted before each start state `s` with `A s`)
+* `ar`: the robot's single action at an inserted round
+* `ah`: each human's single action at an inserted round
+* `πr`: the robot's policy, a finite law of its action at each state
+* `hr`: `πr` is a policy on the robot's menu (`IsPolicy M.robotMenu πr`)
+* `πh`: the policy of each human at each state of `M`, the humans' part of the profile
+  `toProfile πr πh` [inferred: the capability reads the record's believed laws for the humans]
+* `πh'`: the policy of each human on the states `St × Bool` of the refined model
+* `hw`: weak coverage of `M` under `πr` and `πh`: at every state of stage 0 (the start of a round)
+  every human has a goal with a positive capability (weight 1, continuation 0)
+
+The result is weak coverage of `M.insertCopy A ar ah` under the robot's policy
+`TickModel.insertPolicy A πr ar` (the single action `ar` at an inserted round) and `πh'`, at the
+states of stage 0. -/
 theorem insertCopy_weak [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
     (M : SemiMarkovModel n St Ar Ah Γ K) (hM : M.WF) (A : St → Bool) (ar : Ar) (ah : Ah)
     {πr : St → FinDist K Ar} (hr : IsPolicy M.robotMenu πr) (πh : Fin n → St → FinDist K Ah)
@@ -155,7 +292,37 @@ theorem insertCopy_weak [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Decid
 
 /-- **(R0) at the level of capabilities**: with a weight under which no wait and the wait of
 duration 0 weigh 1, the capability of every goal at the original and at the copy of a state
-equals the old capability at the state -/
+equals the old capability at the state.
+In a formula, with `C` and `C'` the capabilities (weight `toWorld.weight δ`, continuation 0) of `M`
+under `πr`, `πh` and of the refined model under `TickModel.insertPolicy A πr ar`, `πh'`: `C'_h^g((s,
+b)) = C_h^g(s)` at the starts of rounds, for `b` false (the original) and true (the copy).
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
+  actions, which the interpreted signature needs
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[DecidableEq K]`: decidable equality of the scalars, which the record `toHumanModel` needs
+* `M`: the model of the SemiMarkov domain (as a type)
+* `hM`: the laws of `M` (`M.WF`)
+* `A`: the states to refine (a copy is inserted before each start state `s` with `A s`)
+* `ar`: the robot's single action at an inserted round
+* `ah`: each human's single action at an inserted round
+* `πr`: the robot's policy, a finite law of its action at each state
+* `hr`: `πr` is a policy on the robot's menu (`IsPolicy M.robotMenu πr`)
+* `πh`: the policy of each human at each state of `M`, the humans' part of the profile
+  `toProfile πr πh` [inferred: the capability reads the record's believed laws for the humans]
+* `πh'`: the policy of each human on the states `St × Bool` of the refined model
+* `δ`: the discount weight of a law of waiting time; a move weighs `δ` of the law of its wait
+  (`toWorld.weight δ`)
+* `hδ`: no wait weighs 1, `δ WaitLaw.none = 1`
+* `hδ0`: the wait of duration 0 weighs 1, `δ (WaitLaw.fixed 0) = 1`
+* `h`: the human
+* `g`: the goal label
+* `s`: a state of `M`
+* `b`: the copy flag (`false` the original of `s`, `true` its copy)
+
+The result is that equation. -/
 theorem insertCopy_cap [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
     (M : SemiMarkovModel n St Ar Ah Γ K) (hM : M.WF) (A : St → Bool) (ar : Ar) (ah : Ah)
     {πr : St → FinDist K Ar} (hr : IsPolicy M.robotMenu πr) (πh : Fin n → St → FinDist K Ah)

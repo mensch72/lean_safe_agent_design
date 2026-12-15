@@ -56,7 +56,32 @@ capability with the action stage of the modeller's own movers replaced by the mi
 menus at each state is at most the capability under every profile that is a policy.
 
 Status: stated; the proof compares the two staged recursions state by state (every profile that is a
-policy gives, at each state, a mixture of the actions of the menu). -/
+policy gives, at each state, a mixture of the actions of the menu).
+
+In a formula: `C_min(x) ≤ C_σ(x)`, where `C_min` is `gacMinOver` with the own movers' action
+stage replaced by the minimum over their menus (the believed players following `π_H(a)` of `h`)
+and `C_σ` is `gac` under the closed policy in which the own movers follow `σ`; both with the
+weight `w`, the reach goal `tg` and continuation 0 at terminal states.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `S`: the signature of the game (movers, event types, information states, actions)
+* `Γ`, `A`, `X`: the goal labels, the aims and the states
+* `W`: the world model, whose event game form is evaluated
+* `H`: the modeller's record of the other players, with goal sets as goal families
+* `w`: the weight of every move (the metric's discounting)
+* `π`: the profile given to `H.aimed` on the left; the minimum replaces the action stage of the
+  own movers there [inferred: so `π` is read only at the other movers' events]
+* `σ`: the profile of the own movers on the right, any profile that is a policy
+* `h`: the human whose aim is conditioned on
+* `a`: the aim of `h`
+* `tg`: the reach goal, the indicator of its set of states
+* `x`: the state at which the two capabilities are compared
+* `hW`: the world model satisfies its laws (`WorldModel.WF`)
+* `hw`: no move has a negative weight
+* `hσ`: `σ` is a policy (only menu actions, a probability where the menu is not empty)
+
+The result: the minimum-based capability at `x` is at most the capability under `σ`. -/
 theorem gacMinOver_le_profile [Field K] [LinearOrder K] [IsStrictOrderedRing K] {S : GameSig}
     {Γ A X : Type} (W : WorldModel S X K) (H : HumanModel S (GoalSet Γ A X K) A X K)
     (w : Move S X → K) (π σ : Profile S K) (h : S.M) (a : A) (tg : X → Bool) (x : X)

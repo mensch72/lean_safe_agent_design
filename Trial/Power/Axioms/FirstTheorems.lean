@@ -55,7 +55,12 @@ Applications*, Academic Press, 1966, Section 3.1 (not seen).  Checked (14 Decemb
 stronger than the results seen (M. Nagumo, "Über eine Klasse der Mittelwerte", *Japanese Journal
 of Mathematics* 7 (1930), §6; G. H. Hardy, J. E. Littlewood, G. Pólya, *Inequalities*, 1934,
 Theorem 84), which assume invariance on (0, ∞) under all factors; true by a direct argument, not
-yet in Lean. -/
+yet in Lean.
+The claim has no parameters; inside it, for every `f : ℝ → ℝ` the hypotheses are: `f` is
+continuous and strictly increasing on `(0, 1]`, and for every `n`, all `x, y ∈ (0, 1]ⁿ` and every
+factor `c ∈ (0, 1)`, `∑ᵢ f(xᵢ) < ∑ᵢ f(yᵢ)` gives `∑ᵢ f(c xᵢ) < ∑ᵢ f(c yᵢ)`.  The conclusion: on
+`(0, 1]`, `f x = a x^r + b`, or `f x = −a x^(−r) + b`, with `a, r > 0`, or `f x = a ln x + b`
+with `a > 0`. -/
 def InvariantGeneratorScale : Prop :=
   ∀ f : ℝ → ℝ, ContinuousOn f (Set.Ioc 0 1) → StrictMonoOn f (Set.Ioc 0 1) →
     (∀ (n : ℕ) (x y : Fin n → ℝ) (c : ℝ), (∀ i, x i ∈ Set.Ioc (0 : ℝ) 1) →
@@ -85,7 +90,13 @@ the third, whose forms are separable; this finding is `FindingIPLexCounter`
 separability: (I6a) asks nothing there (`FindingI6aEmpty`), and a counter-model satisfies (I1a) to
 (I6a) without the power form (`FindingIPPowerCounter`).  The hypotheses of the fourth part
 contradict each other (`ConflictI7Coverage`), so that part holds emptily.  The Round candidate for
-the first part, with (I7-S) added, is `FirstTheoremIP7S` (ruling 97). -/
+the first part, with (I7-S) added, is `FirstTheoremIP7S` (ruling 97).
+The claim has no parameters; inside it, the named hypotheses Q1 (`QuasiArithRepSeq`), Q2
+(`InvariantGeneratorScale`) and Q3 (`AdditiveOuter`) come first, then the capability `C` (the
+level C) and the individual power `I` (the level I) on the Round domain over ℝ, the readings
+(C1a), (C2a), (C3), (C4a), (C5a), (C6a) of the level C and the axioms (I1a) to (I4a).  Its
+conclusion is nested: `IPSeparable`, and with (I5a) `IPConvex`, and with (I6a) further `IPPower`,
+and with (I7) further `IPPaperForm`. -/
 def FirstTheoremIP : Prop :=
   QuasiArithRepSeq → InvariantGeneratorScale → AdditiveOuter →
   ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ),
@@ -110,7 +121,11 @@ Status [a sketch; open] (`notes/phase-a-gac-ip.md`, Section 4): on the realised 
 form for each `k`; a uniqueness lemma for additive generators (Q1 as stated has no uniqueness
 clause) glues the sizes, and (I7-S) with static components relates the forms for different `k`.
 Whether the pieces glue is not checked.  The lexicographic counter-model of `FirstTheoremIP`
-fails (I7-S), so it does not refute this statement. -/
+fails (I7-S), so it does not refute this statement.
+The claim has no parameters; inside it, the named hypothesis Q1 (`QuasiArithRepSeq`) comes first,
+then the capability `C` and the individual power `I` on the Round domain over ℝ, the readings
+(C1a) to (C6a) of the level C (as in `FirstTheoremIP`), the axioms (I1a) to (I4a) and (I7-S)
+(`AxiomI7S`).  Its conclusion is the separable form, `IPSeparable`. -/
 def FirstTheoremIP7S : Prop :=
   QuasiArithRepSeq →
   ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ),
@@ -176,7 +191,11 @@ SemiMarkov domain, where it is expected to hold [a sketch] and is not yet stated
 domain the conclusion of ruling 98 is stated in `FirstTheoremIP4SRound`.
 
 Proved in Lean (`SafeAgents/Power/Axioms/FirstIP.lean`): the first part (step T3,
-`ipLogForm_of_separable`), and `FirstTheoremIP4SRound` as `firstTheoremIP4SRound`. -/
+`ipLogForm_of_separable`), and `FirstTheoremIP4SRound` as `firstTheoremIP4SRound`.
+The claim has no parameters; inside it, the named hypothesis Q3 (`AdditiveOuter`) comes first,
+then the capability `C` and the individual power `I` on the Round domain over ℝ, the readings
+(C1a) to (C6a) of the level C, the axioms (I1a) to (I4a), the separable form (`IPSeparable`) and
+(I7-S).  Its conclusion is `IPLogForm`, and with (I5a) `IPLogFormConvex`. -/
 def FirstTheoremIP4S : Prop :=
   AdditiveOuter →
   ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ),
@@ -199,7 +218,12 @@ random gadgets realise every factor in `(0, γ_h)`, so the ordering kept by ever
 `FirstTheoremIP4S`.  With the sure version of (I6-E) only, a log-periodic family of inner functions
 remains, so the statement with `AxiomI6ESure` in place of the disjunction is not expected to hold.
 Proved in Lean as `firstTheoremIP34E` (`Trial/Power/Axioms/FirstIP34E.lean`, step T6), without
-`InvariantGeneratorScale`. -/
+`InvariantGeneratorScale`.
+The claim has no parameters; inside it, the named hypotheses Q2 (`InvariantGeneratorScale`) and
+Q3 (`AdditiveOuter`) come first, then the human's discount factor `γh ∈ (0, 1)` of the paper's
+capability `paperC γh` and the individual power `I` on the Round domain over ℝ, the separable
+form, (I5a), (I7-S), and the random version of (I6-E) (`AxiomI6ERandom`) or (I-RK) (`AxiomIRK`).
+Its conclusion is the paper's formula (2), `IPPaperForm (paperC γh) I`. -/
 def FirstTheoremIP34E : Prop :=
   InvariantGeneratorScale → AdditiveOuter →
   ∀ (γh : ℝ) (I : RoundIPObject ℝ), 0 < γh → γh < 1 →

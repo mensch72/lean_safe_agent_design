@@ -199,7 +199,27 @@ variable {n : ℕ} {St Ar Ah Γ K : Type}
 /-! ### Adding a human ((P4)) -/
 
 /-- adding a human does not lead out of the Round domain, if the new laws are joint laws of the
-form with the added human -/
+form with the added human.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars
+* `Γ'`: the goal labels of the new human
+* `[Semiring K]`, `[PartialOrder K]`: the arithmetic and order of a probability
+* `M`: the model of the Round domain with `n` humans
+* `hM`: the laws of `M` (`M.WF`)
+* `menu`: the new human's menu at each state
+* `goals'`: the new human's goal labels
+* `target'`: the set of states of each new goal label
+* `cond'`: the joint law of the `n + 1` humans' actions while a human has a goal (old or new)
+* `joint'`: the joint law of the `n + 1` humans' actions when no goal is conditioned on
+* `hmenu`: at every state that is not terminal the new menu is not empty and has no repetitions
+* `hgoals`: the new goal labels have no repetitions
+* `hcond`: every `cond' h g`, for a goal `g` of `h` in the new model, is a joint law of its form
+  (`IsJoint`: a probability on joint actions at every state that is not terminal)
+* `hjoint`: `joint'` is a joint law of the new form
+* `hcov`: coverage for the new human: every state lies in one of its goals
+
+The result is `(M.addHuman menu goals' target' cond' joint').WF`. -/
 theorem addHuman_wf {Γ' : Type} [Semiring K] [PartialOrder K] (M : RoundModel n St Ar Ah Γ K)
     (hM : M.WF) {menu : St → List Ah} {goals' : List Γ'} {target' : Γ' → St → Bool}
     {cond' : Fin (n + 1) → Γ ⊕ Γ' → St → FinDist K (List Ah)}
@@ -217,7 +237,18 @@ theorem addHuman_wf {Γ' : Type} [Semiring K] [PartialOrder K] (M : RoundModel n
 
 variable {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type}
 
-/-- **The product does not lead out of the Round domain.** -/
+/-- **The product does not lead out of the Round domain.**.
+
+* `n`: the number of humans of both models
+* `K`: the scalars
+* `St₁`, `Ar₁`, `Ah₁`, `Γ₁`: the states, the robot's actions, the humans' actions and the goal
+  labels of the first model
+* `St₂`, `Ar₂`, `Ah₂`, `Γ₂`: the same of the second model
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered semiring
+* `M₁`, `M₂`: the two models of the Round domain
+* `h₁`, `h₂`: the laws of `M₁` and of `M₂`
+
+The result is `(M₁.prod M₂).WF`. -/
 theorem prod_wf [Semiring K] [PartialOrder K] [IsOrderedRing K]
     (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K) (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) (h₁ : M₁.WF)
     (h₂ : M₂.WF) : (M₁.prod M₂).WF := by
@@ -226,7 +257,23 @@ theorem prod_wf [Semiring K] [PartialOrder K] [IsOrderedRing K]
 /-- **Independence**: under a product of robot policies and a product of two joint laws of the
 humans, the step law of the product is the product of the step laws, at a pair of states of
 which neither is terminal.  Both laws must be joint laws (`IsJoint`), because the zip cuts lists
-of unequal length. -/
+of unequal length.
+In a formula: `T_{1×2}((s₁, s₂), π₁ ⊗ π₂, ν₁ ⊗ ν₂) = T₁(s₁, π₁, ν₁) ⊗ T₂(s₂, π₂, ν₂)` as finite
+measures, with `prodPolicy` and `prodJointLaw` on the left.
+
+* `n`: the number of humans of both models
+* `K`: the scalars
+* `St₁`, `Ar₁`, `Ah₁`, `Γ₁`, `St₂`, `Ar₂`, `Ah₂`, `Γ₂`: the states, the robot's and the humans'
+  actions and the goal labels of the two models
+* `[CommSemiring K]`, `[PartialOrder K]`: commutative products of weights and their order
+* `M₁`, `M₂`: the two models of the Round domain
+* `π₁`, `π₂`: the robot's policies in the two models
+* `ν₁`, `ν₂`: the joint laws of the humans of the two models, per state
+* `h₁`, `h₂`: `ν₁` and `ν₂` are joint laws of their forms (`IsJoint`)
+* `s`: the pair of states
+* `hs`: `s` is not terminal in the product (neither component is)
+
+The result is that equation of the denotations (`toFinsupp`). -/
 theorem prod_stepLaw [CommSemiring K] [PartialOrder K] (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K)
     (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) (π₁ : St₁ → FinDist K Ar₁) (π₂ : St₂ → FinDist K Ar₂)
     {ν₁ : St₁ → FinDist K (List Ah₁)} {ν₂ : St₂ → FinDist K (List Ah₂)}
@@ -243,7 +290,8 @@ end RoundModel
 namespace RoundExample
 
 /-- the map on the movers of the example that sends chance to the human, and every other mover
-to itself: the human and chance are matched with one mover -/
+to itself: the human and chance are matched with one mover.
+It has no parameters.  The result is a map `RoundMover 1 → RoundMover 1`, the matching `μ`. -/
 def chanceToHuman : RoundMover 1 → RoundMover 1
   | .chance => .human 0
   | i => i
@@ -252,7 +300,10 @@ def chanceToHuman : RoundMover 1 → RoundMover 1
 the example with itself along `chanceToHuman`, take the pair of the humans' sub-moves.  Chance
 is a mover of the product that does not own this move, and its information changes with it: in
 the second component it has the information of the human, which records the human's own
-sub-move.  So `IsRound.prod_hidden` needs its hypothesis that `μ` is injective. -/
+sub-move.  So `IsRound.prod_hidden` needs its hypothesis that `μ` is injective.
+It has no parameters.  The result: there are a mover `i` and a move `m` of the synchronous
+product of `game` with itself along `chanceToHuman` such that `m` is a move, not a waypoint move,
+`i` does not own it, and the information of `i` at `m.dst` differs from that at `m.src`. -/
 theorem syncProd_not_hidden_of_not_injective :
     ∃ (i : (form.sig.prod form.sig).M)
       (m : Move (form.sig.prod form.sig)
@@ -278,7 +329,29 @@ end RoundExample
 start, and under a product of profiles that are policies, the kernel of the waypoint chain of the
 product is the product of the two kernels.  With a weight on the moves the kernel of a round of the
 product is the weight of a duration of 1 times this product (`notes/model-design.md`, Section 2.11).
--/
+In a formula: `N_{1×2}((x₁, x₂), ·) = N₁(x₁, ·) ⊗ N₂(x₂, ·)` with `N` the kernel of the waypoint
+chain (`nextWaypointAt`) under the weight 1, the product side under the lift of `π₁.prod π₂`.
+
+* `S₁`, `S₂`: the signatures of the two world models
+* `Γ₁`, `Γ₂`: their goal labels, which are also the aims
+* `X₁`, `X₂`: their states
+* `K`: the scalars
+* `[Semiring K]`, `[PartialOrder K]`: the arithmetic and order of the laws
+* `W₁`, `W₂`: the two world models
+* `H₁`, `H₂`: their records, with goal sets of state-set goals
+* `r₁`, `r₂`: the robots
+* `humans₁`, `humans₂`: the players of a round of each, in the order of their sub-moves
+* `stage₁`, `stage₂`: the number of sub-moves made in the round of each state
+* `μ`: the matching of the movers of the first with those of the second
+* `h₁`, `h₂`: both are in the Round domain (`IsRound`) with these witnesses
+* `hn`: the two have the same number of players in a round
+* `hμ`: the owners of simultaneous draws are matched by `μ` (`OwnersMatch`)
+* `π₁`, `π₂`: the profiles of the two
+* `hπ₁`, `hπ₂`: both are policies
+* `x₁`, `x₂`: the two states
+* `hx₁`, `hx₂`: rounds start at both (stage 0)
+
+The result is that equation of finite measures on `X₁ × X₂`. -/
 theorem IsRound.prod_nextWaypointAt {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Semiring K]
     [PartialOrder K] {W₁ : WorldModel S₁ X₁ K} {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
     {W₂ : WorldModel S₂ X₂ K} {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K}

@@ -97,7 +97,23 @@ weights of the record (ruling 58). -/
 
 /-- **what a general object evaluates for a goal of a human, as a term**: the capability under
 the record's policies for the aims, with the weight that the object's rule gives for the human
-in the model -/
+in the model.  In a formula: `x ↦ C_h^g(x)`, the capability (`HumanModel.cap`) for the goal `g`
+of `h` under the own policy `π`, with the weight per move of the rule `C.rule W` for `h` and the
+continuation 0 at terminal states.
+
+* `S`: the signature of the model (movers, event types, information states, actions)
+* `X`: the states
+* `K`: the scalars
+* `[Field K]`: the scalars form a field (the discount weights need one)
+* `Γ`, `A`: the goal labels and the aims
+* `C`: the general object of the capability, read for its discount rule only
+* `W`: the world model
+* `H`: the modeller's record, with goal sets as goal families
+* `π`: the own policy, the profile of the modeller's own movers
+* `h`: the human whose goal it is
+* `g`: the goal label
+
+The result is the capability of `h` for `g` as a function of the state, `X → K`. -/
 noncomputable example [Field K] {Γ A : Type} (C : GACObject K) (W : WorldModel S X K)
     (H : HumanModel S (GoalSet Γ A X K) A X K) (π : Profile S K) (h : S.M) (g : Γ) : X → K :=
   H.cap W.toEventGameForm ((C.rule W).weight W.toEventGameForm (some h)) π h (fun _ _ => 0) g

@@ -32,23 +32,80 @@ namespace SafeAgents.Toy
 
 open SafeAgents
 
-inductive Mv | h | r | ch | amb
+/-- **The movers** of the toy: the human, the robot, chance and the ambiguity agent.  The result
+is a type with four elements. -/
+inductive Mv
+  /-- the human -/
+  | h
+  /-- the robot -/
+  | r
+  /-- chance -/
+  | ch
+  /-- the ambiguity agent -/
+  | amb
   deriving DecidableEq, Repr
 
-inductive Ev | eAmb | eR | eH | eCh
+/-- **The event types** of the toy, one per mover.  The result is a type with four elements. -/
+inductive Ev
+  /-- the ambiguity move at `s0`, owned by the ambiguity agent -/
+  | eAmb
+  /-- the robot's move at `s1` -/
+  | eR
+  /-- the human's move at `sL` or `sR` -/
+  | eH
+  /-- the chance move at `sM` or `sU` -/
+  | eCh
   deriving DecidableEq, Repr
 
-inductive St | s0 | s1 | sL | sR | sM | sU | win | lose
+/-- **The states** of the toy (see the module docstring).  The result is a type with eight
+elements. -/
+inductive St
+  /-- the start, where the ambiguity agent selects the law of the door -/
+  | s0
+  /-- the door is open: the robot moves -/
+  | s1
+  /-- the robot has played `L`; the human moves -/
+  | sL
+  /-- the robot has played `R`; the human moves (it cannot tell `sR` from `sL`) -/
+  | sR
+  /-- the choices matched: chance moves -/
+  | sM
+  /-- the choices did not match: chance moves -/
+  | sU
+  /-- the goal, a terminal state -/
+  | win
+  /-- the loss, a terminal state -/
+  | lose
   deriving DecidableEq, Repr
 
-inductive Ac | a0 | a1 | L | R | go
+/-- **The actions** of the toy, one type for all movers.  The result is a type with five
+elements. -/
+inductive Ac
+  /-- the ambiguity agent's selection: the door opens with probability 1/2 -/
+  | a0
+  /-- the ambiguity agent's selection: the door opens with probability 1/4 -/
+  | a1
+  /-- left, for the robot or the human -/
+  | L
+  /-- right, for the robot or the human -/
+  | R
+  /-- chance's single action -/
+  | go
   deriving DecidableEq, Repr
 
+/-- The list of all event types (`Enum`), which the Boolean checkers run through.  The result is
+the instance `Enum Ev`. -/
 instance : Enum Ev := ⟨[.eAmb, .eR, .eH, .eCh], fun e => by cases e <;> decide, by decide⟩
+/-- The list of all states (`Enum`), which the Boolean checkers run through.  The result is the
+instance `Enum St`. -/
 instance : Enum St :=
   ⟨[.s0, .s1, .sL, .sR, .sM, .sU, .win, .lose], fun x => by cases x <;> decide, by decide⟩
 
-/-- the signature: information states are states (what the mover sees of the state) -/
+/-- The signature: information states are states (what the mover sees of the state).  Movers
+`Mv`, event types `Ev`, information states `St`, actions `Ac`; the human and the robot are
+players, `ch` chance and `amb` the ambiguity agent; each event type is owned by one mover; the
+menus are `[a0, a1]` for `eAmb`, `[L, R]` for `eR` and `eH`, `[go]` for `eCh`.  It has no
+parameters; the result is a game signature. -/
 @[reducible] def sig : GameSig where
   M := Mv
   E := Ev
@@ -70,7 +127,10 @@ instance : Enum St :=
     | .eH, _ => [.L, .R]
     | .eCh, _ => [.go]
 
-/-- the game form over `ℚ` -/
+/-- The game form over `ℚ`: the event game form of the module docstring, with the human's
+information map identifying `sR` with `sL`, the landing laws listed there, no wait at the robot's
+sub-move and the fixed duration 1 at every other move.  It has no parameters; the result is an
+event game form over `sig` with states `St` and scalars `ℚ`. -/
 def game : EventGameForm sig St ℚ where
   info := fun
     | .h, .sR => .sL        -- the human cannot tell `sR` from `sL`
@@ -113,27 +173,33 @@ def game : EventGameForm sig St ℚ where
     | .win => 0
     | .lose => 0
 
-/-- a profile: the ambiguity agent selects `a0`; the robot mixes evenly; the human plays `L` with
-probability 2/3; chance takes its single action -/
+/-- A profile: the ambiguity agent selects `a0`; the robot mixes evenly; the human plays `L` with
+probability 2/3; chance takes its single action.  It has no parameters; the result is a profile
+over `ℚ`. -/
 def prof : Profile sig ℚ := fun
   | .eAmb, _ => FinDist.pure .a0
   | .eR, _ => ⟨[(.L, 1 / 2), (.R, 1 / 2)]⟩
   | .eH, _ => ⟨[(.L, 2 / 3), (.R, 1 / 3)]⟩
   | .eCh, _ => FinDist.pure .go
 
-/-- the reach goal `{win}` -/
+/-- The reach goal `{win}`, as its indicator.  It has no parameters. -/
 def goal : St → Bool := fun x => decide (x = St.win)
 
 /-- the weight of a move under the metric that gives a duration of 1 the factor 9/10 -/
 local notation "w₉" => game.weight (WaitLaw.discount 0 fun _ => 9 / 10)
 
-/-- the states, successors after their predecessors: the list the table evaluator fills -/
+/-- The states, successors after their predecessors: the list the table evaluator fills.  It has no
+parameters. -/
 def states : List St := [.s0, .s1, .sL, .sR, .sM, .sU, .win, .lose]
 
 /-! ### Laws, checked by the kernel -/
 
+/-- The game form satisfies its laws (`EventGameForm.WF`), checked by the Boolean checker
+`wfB` in the kernel. -/
 theorem game_wf : game.WF := game.wfB_iff.1 (by decide +kernel)
 
+/-- The profile is a policy (on the menus, a probability at every label), checked by the Boolean
+checker in the kernel. -/
 theorem prof_isPolicy : prof.IsPolicy := (Profile.isPolicyB_iff prof).1 (by decide +kernel)
 
 /-- the state policy of `prof` charges menu actions only -/
@@ -182,8 +248,14 @@ theorem gac_s0 : game.gac w₉ (game.lift prof) goal (fun _ => 0) .s0 = 729 / 40
   rw [game.gac_eq_table w₉ (game.lift prof) lift_onMenu goal _ states game_closed .s0 (by decide)]
   decide +kernel
 
-/-- the value holds over every ordered field `K`, by the transfer lemma, for the images of the
-weights -/
+/-- The value holds over every ordered field `K`, by the transfer lemma, for the images of the
+weights.
+
+* `K`: the target scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field
+
+The result is that the GAC from `s0` of the form, weights and policy cast from `ℚ` to `K` is
+`729/4000`. -/
 theorem gac_s0_K (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K] :
     (game.mapK (Rat.castHom K)).gac (fun m => Rat.castHom K (w₉ m))
       ((game.lift prof).mapK (Rat.castHom K)) goal (fun _ => 0) .s0 = 729 / 4000 := by
@@ -199,6 +271,7 @@ theorem gac_sL : game.gac w₉ (game.lift prof) goal (fun _ => 0) .sL = 9 / 20 :
   rw [game.gac_eq_table w₉ (game.lift prof) lift_onMenu goal _ states game_closed .sL (by decide)]
   decide +kernel
 
+/-- The value at `sR`: `9/25`, 9/10 of the earlier form's `2/5` (see `gac_sL`). -/
 theorem gac_sR : game.gac w₉ (game.lift prof) goal (fun _ => 0) .sR = 9 / 25 := by
   rw [game.gac_eq_table w₉ (game.lift prof) lift_onMenu goal _ states game_closed .sR (by decide)]
   decide +kernel
@@ -219,12 +292,15 @@ theorem gacMax_s0 :
     (by decide)]
   decide +kernel
 
-/-- varying one mover's policy while the others stay fixed: the human always plays `L` -/
+/-- Varying one mover's policy while the others stay fixed: the human always plays `L`.  It has no
+parameters; the result is the pure profile with the action `L` at every label. -/
 def humanL : Profile sig ℚ := Profile.pure fun _ _ => Ac.L
 
+/-- The profile `prof` with the human's part replaced by `humanL` is a policy. -/
 theorem humanL_isPolicy : (prof.update Mv.h humanL).IsPolicy :=
   (Profile.isPolicyB_iff (prof.update Mv.h humanL)).1 (by decide +kernel)
 
+/-- With the human always playing `L`, the GAC of `{win}` from `s0` is still `729/4000`. -/
 theorem gac_s0_humanL :
     game.gac w₉ (game.lift (prof.update Mv.h humanL)) goal (fun _ => 0) .s0 = 729 / 4000 := by
   rw [game.gac_eq_table w₉ (game.lift (prof.update Mv.h humanL))
@@ -241,12 +317,14 @@ example : game.gacBelow w₉ (game.lift prof) goal (fun _ => 0) .s0
 
 /-! ### A waypoint-sequence goal -/
 
-/-- the cells: `s1`, then `sM` or `sU`, then `win` -/
+/-- The cells: `s1`, then `sM` or `sU`, then `win`.  It has no parameters; the result is a list of
+three sets of states, as indicators. -/
 def cells : List (St → Bool) :=
   [fun x => decide (x = St.s1), fun x => decide (x = St.sM) || decide (x = St.sU),
     fun x => decide (x = St.win)]
 
-/-- the pairs (state, number of cells passed), successors after their predecessors -/
+/-- The pairs (state, number of cells passed), successors after their predecessors.  It has no
+parameters. -/
 def seqStates : List (St × ℕ) := states.flatMap fun x => (List.range 4).map fun i => (x, i)
 
 /-- the capability of the waypoint-sequence goal from `s0` is `729/4000`, with the state policy

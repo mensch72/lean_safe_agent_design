@@ -20,23 +20,53 @@ namespace SafeAgents.LumpingExample
 
 open SafeAgents
 
-inductive St | x0 | a1 | b1 | e | d1 | d2
+/-- **The states** of the example (see the module docstring).  The result is a type with six
+elements. -/
+inductive St
+  /-- the start; it moves to `a1` only -/
+  | x0
+  /-- the state of the cell `{a1, b1}` that `x0` reaches; it moves to `e` -/
+  | a1
+  /-- the state of the cell `{a1, b1}` that `x0` does not reach; it moves to `d1` or `d2` -/
+  | b1
+  /-- an end state, after `a1` -/
+  | e
+  /-- an end state, after `b1` -/
+  | d1
+  /-- the other end state after `b1` -/
+  | d2
   deriving DecidableEq, Repr
 
-inductive Cell | c0 | c1 | ce | cd1 | cd2
+/-- **The cells** of the aggregation.  The result is a type with five elements. -/
+inductive Cell
+  /-- the cell `{x0}` -/
+  | c0
+  /-- the cell `{a1, b1}`, with the weights 1/2 and 1/2 -/
+  | c1
+  /-- the cell `{e}` -/
+  | ce
+  /-- the cell `{d1}` -/
+  | cd1
+  /-- the cell `{d2}` -/
+  | cd2
   deriving DecidableEq, Repr
 
+/-- The rank of the states: 2 at `x0`, 1 at `a1` and `b1`, 0 at the end states; every move of `k`
+lowers it.  The result is a function from states to `ℕ`. -/
 def rank : St → ℕ
   | .x0 => 2
   | .a1 => 1
   | .b1 => 1
   | _ => 0
 
+/-- The rank of the cells: 2 at `{x0}`, 1 at `{a1, b1}`, 0 at the end cells.  The result is a
+function from cells to `ℕ`. -/
 def cellRank : Cell → ℕ
   | .c0 => 2
   | .c1 => 1
   | _ => 0
 
+/-- The cell of each state.  The result is a function from states to cells. -/
 def cell : St → Cell
   | .x0 => .c0
   | .a1 => .c1
@@ -45,14 +75,17 @@ def cell : St → Cell
   | .d1 => .cd1
   | .d2 => .cd2
 
-/-- the count kernel, with per-event factor `1/2` -/
+/-- The count kernel, with per-event factor `1/2`: each listed move has the weight 1/2, the end
+states have none.  It has no parameters; the result is a finite kernel from `St` to `St` over
+`ℚ`. -/
 def k : FinKernel ℚ St St
   | .x0 => ⟨[(.a1, 1 / 2)]⟩
   | .a1 => ⟨[(.e, 1 / 2)]⟩
   | .b1 => ⟨[(.d1, 1 / 2), (.d2, 1 / 2)]⟩
   | _ => FinDist.zero
 
-/-- the cell weights -/
+/-- The cell weights: the point mass in each singleton cell, `1/2 · a1 + 1/2 · b1` in
+`{a1, b1}`.  The result is a function from cells to weighted lists of states. -/
 def wt : Cell → FinDist ℚ St
   | .c0 => FinDist.pure .x0
   | .c1 => ⟨[(.a1, 1 / 2), (.b1, 1 / 2)]⟩
@@ -60,19 +93,30 @@ def wt : Cell → FinDist ℚ St
   | .cd1 => FinDist.pure .d1
   | .cd2 => FinDist.pure .d2
 
-/-- the aggregated kernel, as a list -/
+/-- The aggregated kernel, as a list: from a cell, draw a state by the cell weight, take a move of
+`k` and record the cell of its landing state.  It has no parameters; the result is a finite
+kernel from cells to cells. -/
 def kAgg : FinKernel ℚ Cell Cell := fun s => (wt s).bind fun x => (k x).map cell
 
+/-- The list `kAgg` denotes the aggregated kernel `aggKernel` of the core, for the cell map `cell`,
+the weights `wt` and the kernel `k`. -/
 theorem kAgg_toKern : kAgg.toKern = aggKernel cell (fun s => (wt s).toFinsupp) k.toKern := by
   funext s
   simp only [kAgg, FinKernel.toKern, aggKernel, FinDist.toFinsupp_bind, FinDist.toFinsupp_map]
 
+/-- The states, successors after their predecessors, for the table evaluator.  It has no
+parameters. -/
 def states : List St := [.x0, .a1, .b1, .e, .d1, .d2]
 
+/-- The cells, successors after their predecessors, for the table evaluator.  It has no
+parameters. -/
 def cells : List Cell := [.c0, .c1, .ce, .cd1, .cd2]
 
+/-- The check of the table evaluator on `k`: every move lands later in `states` and lowers `rank`,
+decided in the kernel. -/
 theorem k_closed : linClosedB rank k states = true := by decide +kernel
 
+/-- The same check for `kAgg` on `cells` with `cellRank`. -/
 theorem kAgg_closed : linClosedB cellRank kAgg cells = true := by decide +kernel
 
 /-- the count from `x0`: `1 + 1/2 · (1 + 1/2) = 7/4` -/

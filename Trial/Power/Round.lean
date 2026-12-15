@@ -119,6 +119,20 @@ variable {n : ℕ} {St Ar Ah Γ K : Type}
 
 variable [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
 
+/-- **the world model of a model of the Round domain**: its form is the image of the round form,
+`M.toRoundForm.toGame`, and its importance Ψ is the model's weight on the states that start a
+round.
+
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`: the paper's states, the robot's actions and the humans' actions
+* `Γ`: the goal labels
+* `K`: the scalars
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
+  actions, which the interpreted signature needs
+* `[Semiring K]`: the scalars form a semiring
+* `M`: the model of the Round domain
+
+The result is the conjunction of the two equations, both by definition. -/
 example [Semiring K] (M : RoundModel n St Ar Ah Γ K) :
     M.toWorld.toEventGameForm = M.toRoundForm.toGame ∧
       M.toWorld.importance = M.weight.map RoundState.round :=
@@ -132,19 +146,55 @@ namespace RoundForm
 
 variable {n : ℕ} {St Ar Ah K : Type} [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
 
-/-- **Statement 1.**  The image of a well-formed form is a well-formed event game form. -/
+/-- **Statement 1.**  The image of a well-formed form is a well-formed event game form.
+
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`: the paper's states, the robot's actions and the humans' actions
+* `K`: the scalars
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
+  actions, which the interpreted signature needs
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered semiring
+* `F`: the form of the Round domain (its image `F.toGame` is an event game form)
+* `hF`: the laws of the form (`F.WF`)
+
+The result is `F.toGame.WF`. -/
 theorem toGame_wf [Semiring K] [PartialOrder K] [IsOrderedRing K]
     (F : RoundForm n St Ar Ah K) (hF : F.WF) : F.toGame.WF := by
   sorry
 
-/-- **Statement 1, continued.**  Every play ends with a waypoint move. -/
+/-- **Statement 1, continued.**  Every play ends with a waypoint move.
+
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`: the paper's states, the robot's actions and the humans' actions
+* `K`: the scalars
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
+  actions, which the interpreted signature needs
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered semiring
+* `F`: the form of the Round domain (its image `F.toGame` is an event game form)
+* `hF`: the laws of the form (`F.WF`)
+
+The result is `F.toGame.WaypointBeforeEnd`. -/
 theorem toGame_waypointBeforeEnd [Semiring K] [PartialOrder K] [IsOrderedRing K]
     (F : RoundForm n St Ar Ah K) (hF : F.WF) : F.toGame.WaypointBeforeEnd := by
   sorry
 
 /-- **The open obligation between `IsJoint` and the laws of the record**
 (`notes/model-design.md`, Sections 8.2 and 11.2): at every draw of a human's sub-move the
-conditional law of a joint law is a probability. -/
+conditional law of a joint law is a probability.
+
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`: the paper's states, the robot's actions and the humans' actions
+* `K`: the scalars
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
+  actions, which the interpreted signature needs
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `F`: the form of the Round domain (its image `F.toGame` is an event game form)
+* `hF`: the laws of the form (`F.WF`)
+* `ν`: the joint law of the humans' joint action at each state
+* `hν`: `ν` is a joint law of the form (`IsJoint`: a probability on joint actions at every state
+  that is not terminal)
+
+The result is `F.ProbAtDraws ν`. -/
 theorem probAtDraws_of_isJoint [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     (F : RoundForm n St Ar Ah K) (hF : F.WF) {ν : St → FinDist K (List Ah)}
     (hν : F.IsJoint ν) : F.ProbAtDraws ν := by
@@ -155,7 +205,30 @@ theorem probAtDraws_of_isJoint [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 state that is not terminal, the kernel of the waypoint chain of the image, with the weight of
 every move given by a weight function `δ` on laws of waiting times that gives no wait the weight
 1, is the weight of the duration 1 times the image of the paper's law of the next state.  The
-humans' part `πh` of the profile is not read: the humans are believed players. -/
+humans' part `πh` of the profile is not read: the humans are believed players.
+In a formula: `N((round s), ·) = 0` if `s` is terminal, else `δ(fixed 1) · (round)_* T(s, πr, ν)`,
+with `N` the kernel of the waypoint chain (`nextWaypointAt`) of the image under the weight
+`F.toGame.weight δ` and the policy that closes the image with the robot as the own mover
+(`closeWith`), and `T` the paper's law of the next state (`stepLaw`).
+
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`: the paper's states, the robot's actions and the humans' actions
+* `K`: the scalars
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
+  actions, which the interpreted signature needs
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `F`: the form of the Round domain (its image `F.toGame` is an event game form)
+* `hF`: the laws of the form (`F.WF`)
+* `δ`: the weight of a law of waiting time; a move weighs `δ` of the law of its wait
+* `hδ`: no wait weighs 1, `δ WaitLaw.none = 1`
+* `πr`: the robot's policy, a finite law of its action at each state
+* `hr`: `πr` is a policy on the robot's menu
+* `πh`: the policy of each human (not read)
+* `ν`: the joint law of the humans' joint action at each state
+* `hν`: `ν` is a joint law of the form (`IsJoint`)
+* `s`: the paper's state at which the round starts
+
+The result is that equation of finite measures on the states of the image. -/
 theorem toGame_nextWaypointAt [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     (F : RoundForm n St Ar Ah K) (hF : F.WF) (δ : WaitLaw K → K) (hδ : δ WaitLaw.none = 1)
     {πr : St → FinDist K Ar} (hr : IsPolicy F.robotMenu πr) (πh : Fin n → St → FinDist K Ah)
@@ -175,14 +248,40 @@ variable {n : ℕ} {St Ar Ah Γ K : Type} [DecidableEq St] [DecidableEq Ar] [Dec
 
 /-- **Statement 3, continued: the image lies in the domain.**  The witnesses are the robot, the
 humans in their order and the number of sub-moves made.  Its clause on the laws of the record
-needs `RoundForm.probAtDraws_of_isJoint`. -/
+needs `RoundForm.probAtDraws_of_isJoint`.
+
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`: the paper's states, the robot's actions and the humans' actions
+* `Γ`: the goal labels
+* `K`: the scalars
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
+  actions, which the interpreted signature needs
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `M`: the model of the Round domain (as a type)
+* `hM`: the laws of `M` (`M.WF`)
+
+The result is `IsRound` of the image (`M.toWorld`, `M.toHumanModel`) with the robot, the humans
+in their order and the stage `RoundState.stage`. -/
 theorem toGame_isRound [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     (M : RoundModel n St Ar Ah Γ K) (hM : M.WF) :
     IsRound M.toWorld M.toHumanModel RoundMover.robot ((List.finRange n).map RoundMover.human)
       RoundState.stage := by
   sorry
 
-/-- the image of a well-formed model is a member of the Round domain -/
+/-- the image of a well-formed model is a member of the Round domain.
+
+
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`: the paper's states, the robot's actions and the humans' actions
+* `Γ`: the goal labels
+* `K`: the scalars
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
+  actions, which the interpreted signature needs
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `M`: the model of the Round domain (as a type)
+* `hM`: the laws of `M` (`M.WF`)
+
+The result is `InRoundDomain M.toWorld M.toHumanModel`. -/
 theorem toGame_inRoundDomain [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     (M : RoundModel n St Ar Ah Γ K) (hM : M.WF) : InRoundDomain M.toWorld M.toHumanModel :=
   ⟨_, _, _, M.toGame_isRound hM⟩
@@ -194,10 +293,12 @@ end RoundModel
 namespace RoundExample
 
 /-- two humans who both choose `true` with probability 1/2 and both `false` with probability
-1/2 (the example of Section 3.1 of the specification; `true` stands for L) -/
+1/2 (the example of Section 3.1 of the specification; `true` stands for L).
+It has no parameters; the result is a weighted list of the joint actions of the two humans. -/
 def bothSame : FinDist ℚ (List Bool) := ⟨[([true, true], 1/2), ([false, false], 1/2)]⟩
 
-/-- two humans who choose unlike: (L, R) or (R, L) with probability 1/2 each -/
+/-- two humans who choose unlike: (L, R) or (R, L) with probability 1/2 each.
+It has no parameters; the result is a weighted list of the joint actions of the two humans. -/
 def bothUnlike : FinDist ℚ (List Bool) := ⟨[([true, false], 1/2), ([false, true], 1/2)]⟩
 
 example : (FinDist.condNext bothSame [] [true, false]).entries = [(true, 1/2), (false, 1/2)] := by
@@ -219,7 +320,9 @@ example (s t : Fin 3) : (countingWeight (K := ℚ) [s, t]).entries = [(s, 1), (t
 
 /-- one robot and one human; from state 0 each chooses a side; state 1 is reached with
 probability 2/3 if the sides agree and 1/3 otherwise, state 2 with the rest; 1 and 2 are
-terminal -/
+terminal.
+It has no parameters; the result is a form of the Round domain with one human, the states
+`Fin 3`, the actions `Bool` and the scalars ℚ. -/
 def form : RoundForm 1 (Fin 3) Bool Bool ℚ where
   terminal := fun s => decide (s ≠ 0)
   robotMenu := fun _ => [false, true]
@@ -228,17 +331,21 @@ def form : RoundForm 1 (Fin 3) Bool Bool ℚ where
     if as = [ar] then ⟨[(1, 2 / 3), (2, 1 / 3)]⟩ else ⟨[(1, 1 / 3), (2, 2 / 3)]⟩
   rank := fun s => if s = 0 then 1 else 0
 
-/-- the image of `form` -/
+/-- the image of `form`.
+It has no parameters; the result is the event game form `form.toGame`. -/
 def game : EventGameForm form.sig (RoundState (Fin 3) Bool Bool) ℚ :=
   form.toGame
 
-/-- the robot mixes evenly -/
+/-- the robot mixes evenly: `false` and `true` with probability 1/2 each at every state.  It has
+no parameters; the result is a policy of the robot, `Fin 3 → FinDist ℚ Bool`. -/
 def robotPol : Fin 3 → FinDist ℚ Bool := fun _ => ⟨[(false, 1 / 2), (true, 1 / 2)]⟩
 
-/-- the human chooses the first side with probability 2/3 -/
+/-- the human chooses the first side with probability 2/3.  It has no parameters; the result is a
+policy for each human, `Fin 1 → Fin 3 → FinDist ℚ Bool`. -/
 def humanPol : Fin 1 → Fin 3 → FinDist ℚ Bool := fun _ _ => ⟨[(false, 2 / 3), (true, 1 / 3)]⟩
 
-/-- the paper's law of the next state from state 0: states 1 and 2 with probability 1/2 each -/
+/-- the paper's law of the next state from state 0: states 1 and 2 with probability 1/2 each.
+It has no parameters; the result is that equation of the denotations. -/
 theorem stepLaw_zero : (form.stepLaw robotPol (prodJoint humanPol) 0).toFinsupp
     = (⟨[(1, 1 / 2), (2, 1 / 2)]⟩ : FinDist ℚ (Fin 3)).toFinsupp :=
   (FinDist.equivB_iff _ _).1 (by decide +kernel)
@@ -246,7 +353,8 @@ theorem stepLaw_zero : (form.stepLaw robotPol (prodJoint humanPol) 0).toFinsupp
 /-- **the map does what statement 4 says, in this example**: the path law of the image from the
 start of the round, under the closed policy (the robot follows its policy, the human the
 interpreted joint law), read at the state in which play ends, is the image of the paper's law of
-the next state (the example has one round, so the play ends at the next waypoint) -/
+the next state (the example has one round, so the play ends at the next waypoint).
+It has no parameters; the result is that equation of the denotations. -/
 theorem pathLaw_eq_stepLaw :
     ((game.pathLawFrom
         (game.closeWith (fun i => decide (i = RoundMover.robot))
@@ -256,7 +364,8 @@ theorem pathLaw_eq_stepLaw :
   (FinDist.equivB_iff _ _).1 (by decide +kernel)
 
 /-- every move from the listed states lands later in the list and lowers the rank (the check of
-the table evaluator, here a test of the rank of the image) -/
+the table evaluator, here a test of the rank of the image).
+It has no parameters; the result is that the Boolean check `closedB` returns `true`. -/
 theorem game_closed :
     game.closedB
       [.round 0, .mid 0 false [], .mid 0 true [], .mid 0 false [false], .mid 0 false [true],
@@ -264,7 +373,8 @@ theorem game_closed :
   decide +kernel
 
 /-- two humans, to test the order of their sub-moves: the transition kernel is not symmetric in
-the two humans' actions -/
+the two humans' actions.
+It has no parameters; the result is a form of the Round domain with two humans. -/
 def form2 : RoundForm 2 (Fin 3) Bool Bool ℚ where
   terminal := fun s => decide (s ≠ 0)
   robotMenu := fun _ => [false, true]
@@ -275,15 +385,18 @@ def form2 : RoundForm 2 (Fin 3) Bool Bool ℚ where
     else ⟨[(1, 1 / 5), (2, 4 / 5)]⟩
   rank := fun s => if s = 0 then 1 else 0
 
-/-- the image of `form2` -/
+/-- the image of `form2`.
+It has no parameters; the result is the event game form `form2.toGame`. -/
 def game2 : EventGameForm form2.sig (RoundState (Fin 3) Bool Bool) ℚ :=
   form2.toGame
 
-/-- the two humans play differently -/
+/-- the two humans play differently: human 0 chooses `false` with probability 2/3, human 1 with
+probability 1/4.  It has no parameters; the result is a policy for each human. -/
 def humanPol2 : Fin 2 → Fin 3 → FinDist ℚ Bool := fun h _ =>
   if h = 0 then ⟨[(false, 2 / 3), (true, 1 / 3)]⟩ else ⟨[(false, 1 / 4), (true, 3 / 4)]⟩
 
-/-- the same comparison with two humans -/
+/-- the same comparison with two humans.
+It has no parameters; the result is that equation of the denotations. -/
 theorem pathLaw_eq_stepLaw2 :
     ((game2.pathLawFrom
         (game2.closeWith (fun i => decide (i = RoundMover.robot))
@@ -292,14 +405,16 @@ theorem pathLaw_eq_stepLaw2 :
       = ((form2.stepLaw robotPol (prodJoint humanPol2) 0).map RoundState.round).toFinsupp :=
   (FinDist.equivB_iff _ _).1 (by decide +kernel)
 
-/-- the law of the next state with two humans, as a number: state 1 has probability 37/120 -/
+/-- the law of the next state with two humans, as a number: state 1 has probability 37/120.
+It has no parameters; the result is that equation of the denotations. -/
 theorem stepLaw2_zero : (form2.stepLaw robotPol (prodJoint humanPol2) 0).toFinsupp
     = (⟨[(1, 37 / 120), (2, 83 / 120)]⟩ : FinDist ℚ (Fin 3)).toFinsupp :=
   (FinDist.equivB_iff _ _).1 (by decide +kernel)
 
 /-- **a correlated joint law**: the two humans choose alike, (L, L) or (R, R) with probability
 1/2 each, which no product gives; the path law of the image under the interpreted joint law is
-again the image of the step law (the chain rule, in this example) -/
+again the image of the step law (the chain rule, in this example).
+It has no parameters; the result is that equation of the denotations. -/
 theorem pathLaw_eq_stepLaw_bothSame :
     ((game2.pathLawFrom
         (game2.closeWith (fun i => decide (i = RoundMover.robot))
