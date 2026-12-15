@@ -139,9 +139,11 @@ instances, `gacCurve`, `gacGap` (γ_C), `gacValues` (V₀) and `LemmaV1` to `Lem
 `FindingProfileHasOne`; V5 holds for every well-formed second component. Next: T1 to T7.
 **T1 done (15 December, agent S3G)**: `FirstTheoremGAC` (Proposition 1 on the Round domain)
 is proved as stated, `firstTheoremGAC` in the new `Power/Axioms/FirstGAC.lean`, the claim moved
-there unchanged; (C1a) unused; standard axioms. **Running** (private briefs
-`drafts/briefs-2026-12-15/brief-s3{g,i,t,s}.md`): S3I, T3 and the
-corrected part 2 (`FirstTheoremIP4SRound` moves to a new `Power/Axioms/FirstIP.lean`); S3T, T5
+there unchanged; (C1a) unused; standard axioms. **T3 and the corrected part 2 done (15 December,
+agent S3I)**: `logOuter` and `ipLogForm_of_separable` (T3), `firstTheoremIP4SRound`
+(ruling 98 proved) in the new `Power/Axioms/FirstIP.lean`, the three statements moved there
+unchanged; `FirstTheoremIP4S` stays in the trial (its part 2 is false on the Round domain).
+**Running** (private briefs `drafts/briefs-2026-12-15/brief-s3{t,s}.md`): S3T, T5
 (`PaperCSatisfies`, proved in the trial, `Trial/Power/Axioms/PaperC.lean`, since the paper's
 formulas stay there until Phase B); S3S, the statements of T2, T4 and T7 in a new
 `Trial/Power/Axioms/Counters.lean`, for review by the main session before their proofs (rule 37).

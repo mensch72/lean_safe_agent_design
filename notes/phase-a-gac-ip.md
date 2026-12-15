@@ -29,7 +29,7 @@ are named but not all written; [open]; [proposed].
 |---|---|---|
 | `FirstTheoremGAC` | holds as stated [proved in Lean: `firstTheoremGAC`] | Q1 for lotteries; (C1a) not used |
 | `FirstTheoremIP` | parts 1 to 3 fail, part 4 holds emptily [by hand] | – |
-| `FirstTheoremIP4S` | part 1 holds [by hand]; part 2 fails as stated, holds corrected | Q3 |
+| `FirstTheoremIP4S` | part 1 holds [proved in Lean]; part 2 fails as stated, holds corrected [proved in Lean: `firstTheoremIP4SRound`] | Q3 |
 | `FirstTheoremIP34E` | holds as stated [by hand]; its hypothesis Q2 (scaling) is not used | Q3 |
 | `FirstTheoremIPZ` | holds emptily: its hypotheses contradict each other [a sketch] | – |
 
@@ -184,7 +184,7 @@ checked (point 1 of Section 11). By ruling 97 the candidate is stated on the Rou
 
 ## 5. `FirstTheoremIP4S`
 
-### 5.1 Part 1 (`IPLogForm`): holds [by hand]
+### 5.1 Part 1 (`IPLogForm`): holds [proved in Lean]
 
 Hypotheses used: (C2a), (C3), (C4a), (C5a), the separable form `f`, `F`, (I7-S), and
 `AdditiveOuter`; (C1a), (C6a), (I1a) to (I4a) are not used. Let `α = f 1 > 0`.
@@ -211,7 +211,7 @@ But the profiles `{1, 1}` and `{1, x}` force `λ = 1` and `φ′ = φ` on `[0, �
 of `IPLogFormConvex`; a convex `φ′` with these values has `φ′ 1 ≥ 1/2 + (k / 2γ)(1 − γ) > 1`,
 against `φ′ 1 = 1`. With the paper's capability and `γ_h = 1/4`: `φ x = 8 x²` on `[0, 1/4]`.
 
-### 5.3 Part 2 corrected [by hand]
+### 5.3 Part 2 corrected [proved in Lean]
 
 *Candidate conclusion* [adopted for the Round domain, ruling 98]: `IPLogForm` with `φ` strictly convex on `[0, c]` for every
 capability `c < 1` that occurs (on the Round domain: on `[0, γ_C]`). Proof: (I5a) on the realised
@@ -346,7 +346,7 @@ move prevails.
 | R3 | V1 to V5 [proved] | R1, R2 | 300 |
 | T1 | `FirstTheoremGAC`, the theorem `firstTheoremGAC` [proved] | F1, F5, F6, R3 | 266 |
 | T2 | `FindingIPLexCounter`: Section 4 | R3, `FindingI6aEmpty` | 300 |
-| T3 | `logOuter`: C axioms, separable form, (I7-S) give `IPLogForm` | F4, R3 | 200 |
+| T3 | `logOuter`: C axioms, separable form, (I7-S) give `IPLogForm` [proved] | F4, R3 | 170 |
 | T4 | `FindingIP4SConvexCounter`: Section 5.2 | R3 | 250 |
 | T5 | `PaperCSatisfies` (now `sorry`), the paper's capability on gadgets | R2 | 500 |
 | T6 | `FirstTheoremIP34E` | F2, F3, T3, T5 | 350 |
@@ -422,11 +422,32 @@ the goal that is not terminal the law of the next capability is a lottery on `V�
 expectation of `f` is that under the step law (`valueLaw_sum_mul`). No departure from Section 3
 beyond those of F5 recorded above.
 
+T3 and the corrected part 2 of Section 5.3 are in `SafeAgents/Power/Axioms/FirstIP.lean` (15
+December 2026; standard axioms; 330 lines), with `RealisedCap`, `IPLogFormConvexRealised` and
+`FirstTheoremIP4SRound`, moved there from the trial unchanged (rule 37), and the theorem
+`firstTheoremIP4SRound : FirstTheoremIP4SRound`; (C1a), (C6a) and (I1a) to (I4a) are not used.
+`FirstTheoremIP4S` stays in the trial: its second part is false on the Round domain (Section 5.2).
+
+- T3: `logOuter` takes (C2a), (C3), (C4a), (C5a) for any `C`, the inner and outer functions of a
+  sum form with the properties of `IPSeparable` (as arguments, so that T6 keeps its `f`), (I7-S)
+  and `AdditiveOuter`; it gives `F X = λ log₂ (X / f 1)` on `[f 1, ∞)` and the sum form with
+  `φ = f / f 1` and the outer function `λ log₂`. `ipLogForm_of_separable` is the form `IPLogForm`.
+  Section 5.1 is followed: step 1 is `sepSum_mul_static` ((I7-S) at the root of R3 composed with
+  R4 in `k` goals, V5); every `X ≥ f 1` is a realised sum, with equal entries in `[0, γ_C]`
+  (`exists_list_sum_eq`, by V1 and the intermediate value theorem); steps 2 to 4 are F4. The sums
+  over the realised profiles are at least `f 1` (`le_sum_capProfile`, by V4).
+- The corrected part 2: by `strictConvexOn_of_logForm`, with (I5a) the inner function of any
+  `IPLogForm` is strictly convex on `[0, γ_C]`: F7 on the profiles `{1, x, y}` and
+  `{1, x − δ, y + δ}` (V4), since `λ > 0` and `log₂` is strictly increasing;
+  `ipLogFormConvexRealised_of_logForm` gives `IPLogFormConvexRealised`, as every capability
+  `c < 1` that occurs lies in `[0, γ_C]` (V3). The route is that of F7 recorded above, not the
+  limit and the affine pieces of Section 5.3; no other departure.
+
 Total about 5 000 lines; GAC (F1, F5, F6, R1 to R3, T1) about 2 100. T2 needs `FindingI6aEmpty`
 and `FindingProfileHasOne` (both `sorry` now; about 100 lines). T2 and T4 are stated for every `C`
 with (C1a) to (C6a); that the statements they refute are false needs one such `C`, the paper's
-capability (T5). After review (rule 37): the corrected part 2 of Section 5.3 (about 150 lines with
-F7) and the Round candidate of Section 4 (ruling 97; a statement, its proof open).
+capability (T5). The corrected part 2 of Section 5.3 is proved (about 65 lines with F7; the T3
+paragraph above); the Round candidate of Section 4 (ruling 97) is a statement, its proof open.
 
 **What would change the plan.** `RoundModel.WF` asks the laws of the form, goal lists without
 repetition, joint laws for the believed behaviours (which may depend on the goal, as R3 uses) and

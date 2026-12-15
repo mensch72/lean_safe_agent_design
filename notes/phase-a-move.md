@@ -350,3 +350,6 @@ moved twice.
 - 15 December 2026, step T1 of Phase A: the claim `FirstTheoremGAC` is proved and has moved,
   unchanged, to `SafeAgents/Power/Axioms/FirstGAC.lean`, with the theorem `firstTheoremGAC`; it
   is no longer among the claims that stay (Section 3).
+- 15 December 2026, step T3 of Phase A: `RealisedCap`, `IPLogFormConvexRealised` and the claim
+  `FirstTheoremIP4SRound` have moved, unchanged, to `SafeAgents/Power/Axioms/FirstIP.lean`, with
+  the theorem `firstTheoremIP4SRound`; `FirstTheoremIP4S` stays in the trial.

@@ -26,3 +26,4 @@ import SafeAgents.Power.Axioms.SemiMarkovReadings
 import SafeAgents.Power.Axioms.Weighted
 import SafeAgents.Power.Axioms.Realise
 import SafeAgents.Power.Axioms.FirstGAC
+import SafeAgents.Power.Axioms.FirstIP

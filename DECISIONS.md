@@ -2411,6 +2411,9 @@ kept for the SemiMarkov domain, where it is expected to hold (a sketch).
 
 Applied (15 December 2026): `FirstTheoremIP4SRound` with `RealisedCap` and
 `IPLogFormConvexRealised` (`Trial/Power/Axioms/FirstTheorems.lean`), beside `FirstTheoremIP4S`.
+Proved (15 December 2026, step T3 of Phase A): `firstTheoremIP4SRound : FirstTheoremIP4SRound`,
+under `AdditiveOuter`, standard axioms; the three statements moved unchanged (rule 37) to
+`SafeAgents/Power/Axioms/FirstIP.lean`; `FirstTheoremIP4S` stays in the trial.
 
 ### Ruling 99. The named hypotheses in `Axiomatics/Classical` (point 3 of Section 9 of `notes/phase-a-move.md`)
 

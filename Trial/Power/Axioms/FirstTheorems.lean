@@ -1,3 +1,4 @@
+import SafeAgents.Power.Axioms.FirstIP
 import SafeAgents.Power.Axioms.FirstTheorems
 import Trial.Power.Axioms.Paper
 
@@ -34,7 +35,8 @@ Everything here is a `def … : Prop`: a statement, neither assumed nor proved.
   `FirstTheoremIP4S` (part 4 with (I7-S)), `FirstTheoremIP34E` (parts 3 and 4 with (I7-S) and
   (I6-E) or (I-RK)); `FirstTheoremIP7S`, the Round candidate for part 1 with (I7-S) (ruling 97);
   `FirstTheoremIP4SRound`, `FirstTheoremIP4S` with the conclusion of ruling 98 in its second
-  part; `FirstTheoremIPZ` and its corrected form `FirstTheoremIPZRel`, on the parallel
+  part, proved and moved to the library with `RealisedCap` and `IPLogFormConvexRealised`
+  (`SafeAgents/Power/Axioms/FirstIP.lean`, step T3); `FirstTheoremIPZ` and its corrected form `FirstTheoremIPZRel`, on the parallel
   evolution, are in `Trial/Power/Axioms/Parallel.lean`.
 -/
 
@@ -134,7 +136,10 @@ Status of the second part (by hand; `notes/phase-a-gac-ip.md`, Section 5.2): fal
 the Round domain.  No capability between `γ_C` and 1 occurs, so (I5a) says nothing of `φ` there,
 and a counterexample meets every hypothesis.  By ruling 98 this printed conclusion is kept for the
 SemiMarkov domain, where it is expected to hold [a sketch] and is not yet stated; on the Round
-domain the conclusion of ruling 98 is stated in `FirstTheoremIP4SRound`. -/
+domain the conclusion of ruling 98 is stated in `FirstTheoremIP4SRound`.
+
+Proved in Lean (`SafeAgents/Power/Axioms/FirstIP.lean`): the first part (step T3,
+`ipLogForm_of_separable`), and `FirstTheoremIP4SRound` as `firstTheoremIP4SRound`. -/
 def FirstTheoremIP4S : Prop :=
   AdditiveOuter →
   ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ),
@@ -145,45 +150,6 @@ def FirstTheoremIP4S : Prop :=
     IPSeparable C I (roundDomain ℝ) → AxiomI7S I (roundDomain ℝ) →
     IPLogForm C I (roundDomain ℝ) ∧
       (AxiomI5a C I (roundDomain ℝ) → IPLogFormConvex C I (roundDomain ℝ))
-
-/-- **a capability that occurs on the domain**: the value of `C` for a goal of a human at a state
-of an admissible pair -/
-def RealisedCap (C : RoundGACObject ℝ) (𝒟 : RoundDomain ℝ) (c : ℝ) : Prop :=
-  ∃ (n : ℕ) (St Ar Ah Γ : Type) (M : RoundModel n St Ar Ah Γ ℝ) (πr : St → FinDist ℝ Ar)
-    (h : Fin n) (g : Γ) (s : St), Adm 𝒟 M πr ∧ g ∈ M.goals h ∧ C.val M πr h g s = c
-
-/-- **the family of `IPLogForm` with `φ` strictly convex where it matters** (ruling 98): `φ` is
-strictly convex on `[0, c]` for every capability `c < 1` that occurs on the domain.  On the Round
-domain the capabilities below 1 that occur fill `[0, γ_C]` with `γ_C < 1`
-(`notes/phase-a-gac-ip.md`, Section 2, by hand), so there this is strict convexity on
-`[0, γ_C]`. -/
-def IPLogFormConvexRealised (C : RoundGACObject ℝ) (I : RoundIPObject ℝ) (𝒟 : RoundDomain ℝ) :
-    Prop :=
-  ∃ (lam : ℝ) (φ : ℝ → ℝ), 0 < lam ∧ ContinuousOn φ (Set.Icc 0 1) ∧
-    StrictMonoOn φ (Set.Icc 0 1) ∧ φ 0 = 0 ∧ φ 1 = 1 ∧
-    (∀ c : ℝ, RealisedCap C 𝒟 c → c < 1 → StrictConvexOn ℝ (Set.Icc 0 c) φ) ∧
-    IPSumForm C I 𝒟 φ fun y => lam * Real.logb 2 y
-
-/-- **Part 4 of Proposition 2, corrected with (I7-S), with the conclusion of ruling 98 in its
-second part**: `FirstTheoremIP4S` on the Round domain with `φ` strictly convex on `[0, c]` for
-every capability `c < 1` that occurs (`IPLogFormConvexRealised`), that is on `[0, γ_C]`, in place
-of all of `[0, 1]`.  The printed second part is kept in `FirstTheoremIP4S`, for the SemiMarkov
-domain.  For review (rule 37).
-
-Status [by hand] (`notes/phase-a-gac-ip.md`, Sections 5.1 and 5.3): the first part as in
-`FirstTheoremIP4S`; for the second, (I5a) on the realised profiles `{1, x, y}` and continuity give
-`φ(m − δ) + φ(m + δ) ≥ 2 φ(m)` on `[0, γ_C]`, so `φ` is convex there, and an affine piece would
-let a transfer inside it keep `∑ φ`, against (I5a). -/
-def FirstTheoremIP4SRound : Prop :=
-  AdditiveOuter →
-  ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ),
-    AxiomC1a C (roundDomain ℝ) → AxiomC2a C (roundDomain ℝ) → AxiomC3 C (roundDomain ℝ) →
-    AxiomC4a C (roundDomain ℝ) → AxiomC5a C (roundDomain ℝ) → AxiomC6a C (roundDomain ℝ) →
-    AxiomI1a C I (roundDomain ℝ) → AxiomI2a C I (roundDomain ℝ) →
-    AxiomI3a C I (roundDomain ℝ) → AxiomI4a C I (roundDomain ℝ) →
-    IPSeparable C I (roundDomain ℝ) → AxiomI7S I (roundDomain ℝ) →
-    IPLogForm C I (roundDomain ℝ) ∧
-      (AxiomI5a C I (roundDomain ℝ) → IPLogFormConvexRealised C I (roundDomain ℝ))
 
 /-- **Parts 3 and 4 of Proposition 2, corrected with (I7-S) and a delay gadget**: for the EMPO
 paper's capability with `γ_h ∈ (0, 1)`, the separable form, (I5a), (I7-S), and the random
