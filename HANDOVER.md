@@ -120,12 +120,17 @@ interface version 0.1 is `SafeAgents` as at `1cf89b5`; note `checkpoints/CHECKPO
 into 37 library modules (`Axiomatics/Classical`, `Models/`, `Models/Domains/`, `Power/Axioms/`),
 unchanged (checked by the main session: 904 declaration blocks identical to their committed trial
 texts); gate 4040 declarations in `SafeAgents.*`, 2316 in `Trial.*`; note `notes/phase-a-move.md`;
-plan layout table amended (Section 7.3). Open from the move: whether the four named hypotheses in
+plan layout table amended (Section 7.3). Decided after the move: the four named hypotheses in
 `Axiomatics/Classical`, implied by their sources but not stated exactly as there (rule 8a), stay
 until Phase A replaces them (ruling 99). Next: S3P's findings on the trial
 statements: **done** in four rounds (agent S3Q, `a89de42`, `82fe893`, `bb8161e` and the
 commit after; `notes/phase-a-gac-ip.md`, Section 12; rulings 100 and the Applied lines after it).
 Next: the proofs step by step (`notes/phase-a-gac-ip.md`, Section 9: R0 to R3, then T1 to T7).
+**F4 to F6 done (15 December, agent S3L)**: F4 `logOuter_of_multipliers` in
+`Axiomatics/Steps.lean`; F5 `lotteryRep_gap` (the map `T` is `gapRetract`) and F6
+`replace_common_part`, with the second part of item (G), `lotteryIndep_of_replace`, in the new
+`Axiomatics/Lotteries.lean`; standard axioms, the named hypotheses as arguments; the note's
+Section 9 updated. All F steps are now proved. **Running**: agent S3R, R0 to R3.
 **Stage 3, Phase A started** (the user: "go on autonomously unless i need to decide anything").
 Plan task 3.8 aligned with rulings 82 to 85 (`9a40d9b`). **Running** (private briefs
 `drafts/briefs-2026-12-15/`, with `common-rules.md`): agent S3M, step 1 of Phase A, the move of

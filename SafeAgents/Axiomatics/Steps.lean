@@ -4,14 +4,18 @@ import Mathlib.Basic.Sign.Basic
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Order.DenselyOrdered
+import Mathlib.Topology.Algebra.Order.Archimedean
+import SafeAgents.Axiomatics.Classical
 
 /-!
-# Functional-equation steps on values: F1, F2, F3 and F7
+# Functional-equation steps on values: F1, F2, F3, F4 and F7
 
 The steps of the necessity proofs of Phase A that need no model (`notes/phase-a-gac-ip.md`,
 Section 9; plan task 3.8 (d)): statements on real functions, with Mathlib only, over ℝ
-(decision 15). The results on models apply them through the realisation lemmas (the note's
-steps R); no statement here speaks of models, capabilities or axioms.
+(decision 15); F4 also takes the named hypothesis `AdditiveOuter` (`Axiomatics/Classical`) as an
+argument (rule 8a). The results on models apply them through the realisation lemmas (the note's
+steps R); no statement here speaks of models, capabilities or axioms. The steps on lotteries, F5
+and F6, are in `Axiomatics/Lotteries`.
 
 * **F1** `lagSign`, with `lagSign_le_iff` (the note's Section 3, item (G), the lag-sign lemma):
   if `u` is continuous on `[0, 1]` and the sign of `u t − u s` is that of `u (t − s) − u 0` for
@@ -21,6 +25,10 @@ steps R); no statement here speaks of models, capabilities or axioms.
   there is affine there. For step T6 (the note's Section 6, step 3), and for F3.
 * **F3** `halfLine_affine` (Section 6, step 4): `H` continuous on `[0, ∞)` such that, for every
   `t > s₀`, `H (u + t) − H u` does not depend on `u ≥ 0`, is affine on `[0, ∞)`. For step T6.
+* **F4** `logOuter_of_multipliers` (Section 5.1, steps 2 to 4): `F` continuous and strictly
+  increasing on `[α, ∞)`, `α > 0`, with `F (k X) = F X + F (k α)` for integers `k ≥ 1` and
+  `X ≥ α`, is `λ log₂ (· / α)` there with `λ > 0`, given `AdditiveOuter`. For steps T3 and T6
+  (Section 6, step 6); `logOuter_of_multipliers_one` is the case `α = 1`, in the note's `G`.
 * **F7** `strictConvexOn_Icc_of_transfer` (Section 5.3, as adopted by ruling 98): `φ` continuous
   on `[a, b]` such that every spreading transfer within `[a, b]` between two distinct entries
   raises `φ x + φ y` is strictly convex on `[a, b]`. For the corrected part 2 of
@@ -29,15 +37,16 @@ steps R); no statement here speaks of models, capabilities or axioms.
   on an interval (midpoint convexity and continuity give convexity), used by F7.
 
 **Status**: every result is proved in Lean, with the standard axioms only (`propext`,
-`Classical.choice`, `Quot.sound`).
+`Classical.choice`, `Quot.sound`); F4 under its named hypothesis, taken as an argument.
 
 **Mathlib and what is new.** Mathlib has neither Jensen's theorem on midpoint-convex functions nor
 a result on Jensen's equation, and its Cauchy equation (`map_real_smul`: a continuous additive map
-between real vector spaces is linear) asks additivity on the whole line, not on a half-line. All
-statements here are new; the proofs use Mathlib's extreme value theorem
-(`IsCompact.exists_isMaxOn`), its reduction of convexity to pairs `x < y`
-(`LinearOrder.convexOn_of_lt`, `LinearOrder.strictConvexOn_of_lt`), `SignType.sign`, `Nat.floor`
-and limits within an interval.
+between real vector spaces is linear) asks additivity on the whole line, not on a half-line, and
+not for integer multipliers only. All statements here are new; the proofs use Mathlib's extreme
+value theorem (`IsCompact.exists_isMaxOn`), its reduction of convexity to pairs `x < y`
+(`LinearOrder.convexOn_of_lt`, `LinearOrder.strictConvexOn_of_lt`), `SignType.sign`, `Nat.floor`,
+limits within an interval, and for F4 the density of the rationals (`Rat.denseRange_cast`) with
+`Continuous.ext_on`.
 
 **Proofs.** One maximum principle serves F2 and F7: a function `g` continuous on `[x, y]`, with
 `g x ≤ 0`, `g y ≤ 0` and `2 g ((p + q) / 2) ≤ g p + g q` for `p < q`, is at most 0 on `[x, y]`
@@ -49,7 +58,9 @@ F7 differs from the sketch of the note's Section 5.3 (convexity from a limit, th
 piece): one transfer and one limit at the midpoint give strict midpoint convexity, and the strict
 maximum principle gives strict convexity. F1 follows the note, directly: multiples `k h` keep
 the sign of `h` (sums of lags with one sign), and a multiple of `e / n` close to `d` has the sign
-of `d` when that sign is not 0 (continuity), so `e` has it too.
+of `d` when that sign is not 0 (continuity), so `e` has it too. F4 takes the rational
+multipliers first, then the real ones by continuity, so that `G (a b) = G a + G b` for
+`a, b ≥ 1`; then `G (x m) − G m`, for any `m ≥ 1` with `x m ≥ 1`, extends `G` to `(0, ∞)`.
 -/
 
 namespace SafeAgents
@@ -470,5 +481,144 @@ theorem lagSign_le_iff {u : ℝ → ℝ} (hu : ContinuousOn u (Icc 0 1))
     {d d' : ℝ} (hd : d ∈ Ioc (0 : ℝ) 1) (hd' : d' ∈ Ioc (0 : ℝ) 1) :
     u 0 ≤ u d ↔ u 0 ≤ u d' := by
   rw [← sub_nonneg, ← sign_nonneg_iff, lagSign hu hlag hd hd', sign_nonneg_iff, sub_nonneg]
+
+/-! ### F4: the logarithmic outer function from integer multipliers -/
+
+/-- `G 1 = 0`, from the multiplier `1` -/
+private theorem logOuter_map_one {G : ℝ → ℝ}
+    (hmul : ∀ k : ℕ, 1 ≤ k → ∀ y : ℝ, 1 ≤ y → G (k * y) = G y + G k) : G 1 = 0 := by
+  have h := hmul 1 le_rfl 1 le_rfl
+  rw [Nat.cast_one, one_mul] at h
+  linarith
+
+/-- the rational multipliers `p / q ≥ 1`, with `p` and `q` natural numbers -/
+private theorem logOuter_mul_ratio {G : ℝ → ℝ}
+    (hmul : ∀ k : ℕ, 1 ≤ k → ∀ y : ℝ, 1 ≤ y → G (k * y) = G y + G k)
+    {p q : ℕ} (hq : 1 ≤ q) (hpq : (1 : ℝ) ≤ p / q) {a : ℝ} (ha : 1 ≤ a) :
+    G (a * (p / q)) = G a + G (p / q) := by
+  have hq0 : (0 : ℝ) < q := by exact_mod_cast hq
+  have hqp : (q : ℝ) ≤ p := by rwa [le_div_iff₀ hq0, one_mul] at hpq
+  have hq1 : (1 : ℝ) ≤ q := by exact_mod_cast hq
+  have hp : 1 ≤ p := by exact_mod_cast hq1.trans hqp
+  have e1 := hmul q hq (a * (p / q)) (one_le_mul_of_one_le_of_one_le ha hpq)
+  have e2 := hmul p hp a ha
+  have e3 := hmul q hq (p / q) hpq
+  have e4 := hmul p hp 1 le_rfl
+  rw [show (q : ℝ) * (a * (p / q)) = p * a by field_simp] at e1
+  rw [show (q : ℝ) * (p / q) = p * 1 by field_simp] at e3
+  have := logOuter_map_one hmul
+  linarith
+
+/-- the real multipliers: `G (a b) = G a + G b` for `a, b ≥ 1`, by continuity from the rational
+ones (the rationals are dense, `Rat.denseRange_cast`) -/
+private theorem logOuter_mul {G : ℝ → ℝ} (hc : ContinuousOn G (Ici 1))
+    (hmul : ∀ k : ℕ, 1 ≤ k → ∀ y : ℝ, 1 ≤ y → G (k * y) = G y + G k)
+    {a b : ℝ} (ha : 1 ≤ a) (hb : 1 ≤ b) : G (a * b) = G a + G b := by
+  have hm : Continuous fun t : ℝ => max t 1 := continuous_id.max continuous_const
+  have hc₁ : Continuous fun t : ℝ => G (a * max t 1) :=
+    hc.comp_continuous (continuous_const.mul hm)
+      fun t => one_le_mul_of_one_le_of_one_le ha (le_max_right t 1)
+  have hc₂ : Continuous fun t : ℝ => G a + G (max t 1) :=
+    continuous_const.add (hc.comp_continuous hm fun t => le_max_right t 1)
+  have hext := Continuous.ext_on (Rat.denseRange_cast (𝕜 := ℝ)) hc₁ hc₂ (by
+    rintro _ ⟨r, rfl⟩
+    rcases le_or_gt (r : ℝ) 1 with hr | hr
+    · simp only [max_eq_right hr, mul_one, logOuter_map_one hmul, add_zero]
+    · simp only [max_eq_left hr.le]
+      have hr0 : 0 < r := by exact_mod_cast (zero_lt_one.trans hr)
+      obtain ⟨p, hp⟩ := Int.eq_ofNat_of_zero_le (Rat.num_nonneg.2 hr0.le)
+      have hrpq : (r : ℝ) = p / r.den := by
+        rw [Rat.cast_def, hp]
+        push_cast
+        rfl
+      rw [hrpq] at hr ⊢
+      exact logOuter_mul_ratio hmul (Nat.one_le_iff_ne_zero.2 r.den_nz) hr.le ha)
+  have := congrFun hext b
+  simpa only [max_eq_left hb] using this
+
+/-- **F4 on `[1, ∞)`: integer multipliers give the logarithm**: if `G` is continuous and strictly
+increasing on `[1, ∞)` and `G (k y) = G y + G k` for every integer `k ≥ 1` and every `y ≥ 1`, then
+`G y = λ log₂ y` on `[1, ∞)` for some `λ > 0`, given the named hypothesis `AdditiveOuter` (Q3,
+taken as an argument, rule 8a).
+
+`notes/phase-a-gac-ip.md`, Section 5.1, steps 3 and 4, in the note's `G`; the form in `F` is
+`logOuter_of_multipliers`. Not in Mathlib, whose Cauchy equations (`map_real_smul`) ask
+additivity on a whole group. New here: the statement and the proof, which takes the limits in
+another order than the note's step 3: the rational multipliers `p / q ≥ 1` (integer multipliers
+on both sides), then the real ones by continuity and the density of the rationals
+(`Rat.denseRange_cast`, `Continuous.ext_on`), so `G (a b) = G a + G b` for `a, b ≥ 1`; then
+`L x = G (x m) − G m`, the same for every `m ≥ 1` with `x m ≥ 1`, extends `G` to `(0, ∞)`,
+strictly increasing with `L (x y) = L x + L y`, and `AdditiveOuter` applies to `L`. -/
+theorem logOuter_of_multipliers_one (hAO : AdditiveOuter) {G : ℝ → ℝ}
+    (hc : ContinuousOn G (Ici 1)) (hmono : StrictMonoOn G (Ici 1))
+    (hmul : ∀ k : ℕ, 1 ≤ k → ∀ y : ℝ, 1 ≤ y → G (k * y) = G y + G k) :
+    ∃ lam : ℝ, 0 < lam ∧ ∀ y : ℝ, 1 ≤ y → G y = lam * Real.logb 2 y := by
+  have hG1 := logOuter_map_one hmul
+  -- for `x > 0`, the multiplier `max 1 x⁻¹ ≥ 1` lifts `x` into `[1, ∞)`
+  have hn : ∀ x : ℝ, 0 < x → 1 ≤ x * max 1 x⁻¹ := fun x hx => by
+    calc (1 : ℝ) = x * x⁻¹ := (mul_inv_cancel₀ hx.ne').symm
+      _ ≤ x * max 1 x⁻¹ := mul_le_mul_of_nonneg_left (le_max_right _ _) hx.le
+  -- the extension `L x = G (x m) − G m`, the same for every admissible `m`
+  obtain ⟨L, hL⟩ : ∃ L : ℝ → ℝ, L = fun x => G (x * max 1 x⁻¹) - G (max 1 x⁻¹) := ⟨_, rfl⟩
+  have hLm : ∀ x m : ℝ, 0 < x → 1 ≤ m → 1 ≤ x * m → L x = G (x * m) - G m := by
+    intro x m hx hm hxm
+    have e1 := logOuter_mul hc hmul (hn x hx) hm
+    have e2 := logOuter_mul hc hmul hxm (le_max_left 1 x⁻¹)
+    rw [show x * m * max 1 x⁻¹ = x * max 1 x⁻¹ * m by ring] at e2
+    rw [hL]
+    linarith
+  have hLmul : ∀ x y : ℝ, 0 < x → 0 < y → L (x * y) = L x + L y := by
+    intro x y hx hy
+    have hmx := le_max_left 1 x⁻¹
+    have hmy := le_max_left 1 y⁻¹
+    have hxy : x * y * (max 1 x⁻¹ * max 1 y⁻¹) = x * max 1 x⁻¹ * (y * max 1 y⁻¹) := by ring
+    have e := hLm (x * y) (max 1 x⁻¹ * max 1 y⁻¹) (mul_pos hx hy)
+      (one_le_mul_of_one_le_of_one_le hmx hmy)
+      (by rw [hxy]; exact one_le_mul_of_one_le_of_one_le (hn x hx) (hn y hy))
+    rw [e, hxy, logOuter_mul hc hmul (hn x hx) (hn y hy), logOuter_mul hc hmul hmx hmy,
+      hLm x _ hx hmx (hn x hx), hLm y _ hy hmy (hn y hy)]
+    ring
+  have hLmono : StrictMonoOn L (Ioi 0) := by
+    intro x hx y hy hxy
+    have hmx := le_max_left 1 x⁻¹
+    have hxm := hn x hx
+    have hym : x * max 1 x⁻¹ < y * max 1 x⁻¹ :=
+      mul_lt_mul_of_pos_right hxy (zero_lt_one.trans_le hmx)
+    rw [hLm x _ hx hmx hxm, hLm y _ (lt_trans hx hxy) hmx (hxm.trans hym.le)]
+    have := hmono (mem_Ici.2 hxm) (mem_Ici.2 (hxm.trans hym.le)) hym
+    linarith
+  obtain ⟨lam, hlam, hlog⟩ := hAO L hLmono hLmul
+  refine ⟨lam, hlam, fun y hy => ?_⟩
+  have := hLm y 1 (zero_lt_one.trans_le hy) le_rfl (by rwa [mul_one])
+  rw [mul_one, hG1, sub_zero] at this
+  rw [← this, hlog y (zero_lt_one.trans_le hy)]
+
+/-- **F4: the logarithmic outer function from integer multipliers**: if `α > 0`, `F` is continuous
+and strictly increasing on `[α, ∞)` and `F (k X) = F X + F (k α)` for every integer `k ≥ 1` and
+every `X ≥ α`, then `F X = λ log₂ (X / α)` on `[α, ∞)` for some `λ > 0`, given the named
+hypothesis `AdditiveOuter` (Q3, taken as an argument, rule 8a).
+
+Step F4 of `notes/phase-a-gac-ip.md`, Section 9; Section 5.1, steps 2 to 4. In step T3,
+`α = f 1` and `X` ranges over the sums of `f` over the realised profiles, which fill `[α, ∞)`
+(V4); (I7-S) with a static component in `k` goals gives the hypothesis (step 1), and the
+conclusion with `φ = f / α` is `IPLogForm`. In step T6 (Section 6, step 6) `α = β`. Not in
+Mathlib. New here: the statement; the proof applies `logOuter_of_multipliers_one` to
+`G y = F (α y)` (step 2). -/
+theorem logOuter_of_multipliers (hAO : AdditiveOuter) {F : ℝ → ℝ} {α : ℝ} (hα : 0 < α)
+    (hc : ContinuousOn F (Ici α)) (hmono : StrictMonoOn F (Ici α))
+    (hmul : ∀ k : ℕ, 1 ≤ k → ∀ X : ℝ, α ≤ X → F (k * X) = F X + F (k * α)) :
+    ∃ lam : ℝ, 0 < lam ∧ ∀ X : ℝ, α ≤ X → F X = lam * Real.logb 2 (X / α) := by
+  have hmaps : MapsTo (fun y => α * y) (Ici 1) (Ici α) := fun y hy => by
+    simpa using mul_le_mul_of_nonneg_left (mem_Ici.1 hy) hα.le
+  obtain ⟨lam, hlam, hG⟩ := logOuter_of_multipliers_one (G := fun y => F (α * y)) hAO
+    (hc.comp (by fun_prop) hmaps)
+    (fun x hx y hy hxy => hmono (hmaps hx) (hmaps hy) (mul_lt_mul_of_pos_left hxy hα))
+    (fun k hk y hy => by
+      have := hmul k hk (α * y) (hmaps hy)
+      show F (α * (k * y)) = F (α * y) + F (α * k)
+      rw [show α * (k * y) = k * (α * y) by ring, this, mul_comm α k])
+  refine ⟨lam, hlam, fun X hX => ?_⟩
+  have := hG (X / α) (by rwa [le_div_iff₀ hα, one_mul])
+  rwa [mul_div_cancel₀ X hα.ne'] at this
 
 end SafeAgents

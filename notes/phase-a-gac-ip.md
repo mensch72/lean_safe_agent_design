@@ -334,9 +334,9 @@ move prevails.
 | F1 | `lagSign`, `lagSign_le_iff`, `sign_sub_eq_of_lt_iff` (Section 3 (G)) [proved] | Mathlib | 145 |
 | F2 | `jensen_affine_Icc`: continuous Jensen on an interval is affine [proved] | Mathlib | 35 |
 | F3 | `halfLine_affine` (Section 6, step 4) [proved] | F2 | 40 |
-| F4 | `logOuter_of_multipliers` (Section 5.1, steps 2 to 4) | `AdditiveOuter` | 200 |
-| F5 | lotteries: the extension `T`, the image of the expectations | Mathlib | 200 |
-| F6 | replacement of a common part, by a coupling | F5 | 150 |
+| F4 | `logOuter_of_multipliers` (Section 5.1, steps 2 to 4) [proved] | `AdditiveOuter` | 140 |
+| F5 | lotteries: `T` (`gapRetract`), `lotteryRep_gap` [proved] | `QuasiArithRepLottery` | 270 |
+| F6 | `replace_common_part`, `lotteryIndep_of_replace` [proved] | F1, F5 | 270 |
 | F7 | `strictConvexOn_Icc_of_transfer` (Section 5.3) [proved] | Mathlib | 55 |
 | R0 | `prodStatic_wf`, `gadget_wf` | `Models/` | 350 |
 | R1 | R1 to R4 and their well-formedness | R0 | 700 |
@@ -357,12 +357,40 @@ through F2 (one shift by `T > max s₀ 0` gives Jensen's equation on every `[0, 
 transfer and one limit at the midpoint, then the strict maximum principle, not the route of
 Section 5.3, and also gives step 7 of Section 6 (`ζ > 1`). Without continuity F7 fails (by hand:
 `x² + A x` with `A` additive and not linear). Step T6, step 3, still has to supply the continuity
-of `ψ_c` before F2 applies. Total about 5 000 lines; GAC (F1, F5, F6, R1 to R3, T1) about 2 100. T2 needs `FindingI6aEmpty`
+of `ψ_c` before F2 applies.
+
+F4 is appended to `SafeAgents/Axiomatics/Steps.lean`, F5 and F6 are in
+`SafeAgents/Axiomatics/Lotteries.lean` (15 December 2026; standard axioms; the named hypotheses
+are arguments, rule 8a; `Lotteries.lean` has 705 lines, 110 of them shared lemmas on the mass,
+the expectation and mixtures).
+
+- F4, `logOuter_of_multipliers`: for `α > 0`, `F` continuous and strictly increasing on `[α, ∞)`
+  with `F (k X) = F X + F (k α)` for integers `k ≥ 1` and `X ≥ α` is `λ log₂ (· / α)` there,
+  `λ > 0`; `logOuter_of_multipliers_one` is the form in `G`. Step 3 is taken in the other order:
+  the rational multipliers, then the real ones by density, give `G (a b) = G a + G b` on
+  `[1, ∞)`, and then `L x = G (x m) − G m` (any `m ≥ 1` with `x m ≥ 1`). T3 applies it with
+  `α = f 1`, the hypothesis being (I7-S) with V5 on the sums `X ≥ α` that V4 realises.
+- F5, `lotteryRep_gap`: given `QuasiArithRepLottery`, for `a ≤ b < c` a `Φ` with its four
+  hypotheses on `V = [a, b] ∪ {c}` (continuity on the sure outcomes asked on `[a, b]` only) has
+  the form `Φ ℓ = F (E_ℓ f)` on the lotteries on `V`, with `f` on `[a, c]` and `F` on
+  `[f a, f c]` (for `a = 0`, `b = γ_C`, `c = 1`, the sets of `GACForm`). `T` is `gapRetract`
+  (linear, `gapRetract_eq_self`, `gapRetract_mem`), item (I) is `lotteryExp_image_Icc`. Unlike
+  item (H), `Φ ∘ T` is increasing on `[γ_C, 1]` by the independence (`mix_strictMonoOn`), not by
+  raising the mass on 1, so T1 needs the monotone part of (C5a) between sure outcomes only.
+- F6, `replace_common_part`: the replacement of one atom, for non-negative `μ₁`, `μ₂` (the form
+  of (C6a)), gives that of a common part by any part of the same mass; the coupling is built one
+  atom at a time, the weight `min (ρ x) (ρ' y)` moving from `x` to `y`. Also proved, the second
+  part of item (G), `lotteryIndep_of_replace`: with F1 and continuity along mixtures, the
+  replacement gives the independence of `QuasiArithRepLottery`. So T1 supplies, for `Φ` the
+  capability of a law on `V₀` (each realised, V2): the monotone part of (C5a) between sure
+  outcomes, its continuous part on the sure outcomes in `[0, γ_C]` and along mixtures, and
+  (C6a); F6 and F5 then give `f` and `F`.
+
+Total about 5 000 lines; GAC (F1, F5, F6, R1 to R3, T1) about 2 100. T2 needs `FindingI6aEmpty`
 and `FindingProfileHasOne` (both `sorry` now; about 100 lines). T2 and T4 are stated for every `C`
 with (C1a) to (C6a); that the statements they refute are false needs one such `C`, the paper's
-capability (T5). After review (rule 37): the
-corrected part 2 of Section 5.3 (about 150 lines with F7) and the Round candidate of Section 4
-(ruling 97; a statement, its proof open).
+capability (T5). After review (rule 37): the corrected part 2 of Section 5.3 (about 150 lines with
+F7) and the Round candidate of Section 4 (ruling 97; a statement, its proof open).
 
 **What would change the plan.** `RoundModel.WF` asks the laws of the form, goal lists without
 repetition, joint laws for the believed behaviours (which may depend on the goal, as R3 uses) and
