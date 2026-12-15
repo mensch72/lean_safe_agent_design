@@ -97,6 +97,36 @@ the field a binder.
 
 ## 5. Status
 
-Design only; the implementation is under way (`tools/browser/`). What it does not do: semantic
-implication between predicates, the content of proofs, or anything the compiled terms do not
-show.
+Implemented in `tools/browser/` (15 December 2026; `tools/browser/README.md`). The libraries
+`SafeAgents`, `Trial` and `Responsibility` are dumped (the last has 15,230 listed declarations
+and 924 generated names, not about 23,000); `RevealingGoals` is configured but dumped only on
+request. What it does not do: semantic implication between predicates, the content of proofs,
+or anything the compiled terms do not show.
+
+## 6. Changes made in the implementation
+
+Each with its reason; the rest is as above.
+
+- **Heads** look also through `∃` and through a nested `∀`/`→` (the conclusion of an implication
+  inside a hypothesis), marked like `¬`, `∧` and `↔`: many statements of the trial are
+  existential ("some model of the domain ..."), and their predicate would otherwise be hidden.
+- **Predicates** include structures and classes valued in `Prop`: the domains `IsRound`,
+  `IsTick`, `IsSemiMarkov` are such structures, not definitions.
+- **Verdict subject**: the head of the first explicit argument, or (per matrix,
+  `"subject": "lastRow"`) of the last explicit argument whose head is a row, since an axiom of
+  the level I takes the capability object and the IP object, and is about the second. A subject
+  with constant parameters is a row of its own (`quwods(ownerInfos)`, `quwods(groupRecalls)`):
+  the information model changes the function, and one cell for both showed contradictions that
+  were none. Operations (functions that take an `RF`, such as `RF.closure`) are not rows.
+- **`cites`** are of two kinds: citations as `scripts/check_cites.py` reads them, and mentions
+  (a name in backticks that is the unique full name or the unique ending of a declaration name),
+  since rulings and notes mostly name declarations without their namespace. Mentions are marked
+  as such.
+- **`decls.json`** holds the libraries marked `declsJson` (`SafeAgents`, `Trial`), which the
+  citation checker resolves; the responsibility library is in its shard only (27 MB).
+- **Cache**: the raw dump of a library is reused while its compiled modules and `Dump.lean` are
+  unchanged, so a rebuild after a change to `SafeAgents` starts one Lean process.
+- **Hierarchies of predicates** draw by default only theorems with a single premise among the
+  predicates of the type, with positive conclusions, after transitive reduction; the full
+  hypergraph of the predicates on `RF` (148 predicates, about 500 edges) is unreadable, and the
+  logic view shows every theorem around one predicate.

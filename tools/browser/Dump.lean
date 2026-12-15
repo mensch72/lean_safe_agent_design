@@ -231,10 +231,18 @@ def argHeads (env : Environment) (c : Name) (args : Array Expr) : Json :=
     | some h => (shown h).toString
     | none => ""
 
+/-- The body under leading `fun` binders: an argument of type `InfoModels K` elaborates to
+`fun {I} [DecidableEq I] ↦ ownerInfos ℚ`. -/
+partial def lamBody : Expr → Expr
+  | .lam _ _ b _ => lamBody b
+  | .mdata _ b => lamBody b
+  | e => e
+
 /-- A constant parameter: an application of a constant that is not a type former to types
-only (`ownerInfos ℚ`); numerals and other terms are not parameters. -/
+only (`ownerInfos ℚ`), possibly under `fun` binders; numerals and other terms are not
+parameters. -/
 def param? (env : Environment) (b : Expr) : Option String := do
-  let b := b.consumeMData
+  let b := lamBody b
   let c ← b.getAppFn.consumeMData.constName?
   if isTypeFormer env c then none
   let types := (explicitArgs env c b.getAppArgs).all fun x =>

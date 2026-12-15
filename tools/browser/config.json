@@ -67,7 +67,7 @@
     {
       "id": "responsibility",
       "title": "Responsibility functions × axioms",
-      "about": "Rows: the candidate responsibility functions (definitions whose value is an `RF` and that take no `RF`; with their constant parameters, such as the information model); columns: the axioms, predicates `RF K → Prop` in the namespace `Responsibility.RF`. A cell is filled by a theorem that concludes `P (f …)` or `¬ P (f …)`.",
+      "about": "Rows: the candidate responsibility functions (definitions whose value is an `RF` and that take no `RF`; with their constant parameters, such as the information model); columns: the axioms, predicates `RF K → Prop` in the namespace `Responsibility.RF`. A cell is filled by a theorem that concludes `P (f …)` or `¬ P (f …)`. The row `f(p)` holds the theorems about `f` at the constant parameter `p` (such as `ownerInfos`); the row `f` alone, those for a variable parameter (every information model, often under hypotheses).",
       "rows": {"library": "Responsibility", "kinds": ["def", "abbrev"], "resultType": ["Responsibility.RF"],
                "argsExclude": ["Responsibility.RF"]},
       "columns": {"library": "Responsibility", "kinds": ["def", "abbrev"], "namespace": "Responsibility.RF", "sort": "Prop",
@@ -77,7 +77,7 @@
       "id": "power",
       "subject": "lastRow",
       "title": "Power metrics × axioms",
-      "about": "Rows: candidate metrics, definitions whose value is an abstract object of a level (`RoundGACObject`, `RoundIPObject`, ...); columns: the axioms (`Axiom…`, predicates on such objects); the subject of a cell is the last argument of the axiom that is such an object (the IP object of (I1a), not the capability it is built on). Empty until Phase B of Stage 3 defines metrics as such objects.",
+      "about": "Rows: candidate metrics, definitions whose value is an abstract object of a level (`RoundGACObject`, `RoundIPObject`, ...); columns: the axioms (`Axiom…`, predicates on such objects); the subject of a cell is the last argument of the axiom that is such an object (the IP object of (I1a), not the capability it is built on). The cells so far come from the findings on the EMPO paper's formulas and the counterexamples, most with `sorry` and under hypotheses on the parameters; Phase B of Stage 3 adds metrics defined as such objects.",
       "rows": {"library": ["SafeAgents", "Trial"], "kinds": ["def", "abbrev"],
                "resultType": ["SafeAgents.GACObject", "SafeAgents.IPObject", "SafeAgents.CountObject",
                               "SafeAgents.PPObject", "SafeAgents.TPObject", "SafeAgents.LPObject",
