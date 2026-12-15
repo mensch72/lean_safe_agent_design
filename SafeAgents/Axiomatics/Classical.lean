@@ -31,7 +31,15 @@ Press, 1960, Theorem 3 (for a continuous complete preorder on a product of at le
 connected separable spaces with independent factors).  Checked (14 December 2026): implied by
 that theorem (seen in Cowles Foundation Discussion Paper No. 76, 1959), which asks more than two
 essential factors and independence of every subset of factors; its uniqueness clause is not
-stated here. -/
+stated here.
+
+The claim has no parameters; inside it, for every length `n ≥ 3`, every interval `S`
+(`S.OrdConnected`) and every function `Φ` on the points `x : Fin n → ℝ` with entries in `S`, the
+hypotheses are: `Φ` is continuous on `Sⁿ`; replacing the entry `i` by a larger value `b > a`
+raises `Φ`; and whether `Φ` ranks `x` below `y` when both have the entry `i` equal to `a` does not
+depend on `a` (the independence of the coordinate `i`).  The conclusion: there are functions
+`fᵢ` (`f i`), continuous and strictly increasing on `S`, and `F`, continuous and strictly
+increasing on the set of the sums `∑ᵢ fᵢ (xᵢ)`, with `Φ x = F (∑ᵢ fᵢ (xᵢ))` on `Sⁿ`. -/
 def QuasiArithRepSeq : Prop :=
   ∀ (n : ℕ), 3 ≤ n → ∀ (S : Set ℝ), S.OrdConnected → ∀ (Φ : (Fin n → ℝ) → ℝ),
     ContinuousOn Φ {x | ∀ i, x i ∈ S} →
@@ -49,7 +57,13 @@ def QuasiArithRepSeq : Prop :=
         {x | ∀ i, x i ∈ S}) ∧
       ∀ x : Fin n → ℝ, (∀ i, x i ∈ S) → Φ x = F (Finset.univ.sum fun i => f i (x i))
 
-/-- the lotteries with finite support on the set `S`: non-negative weights of total 1 -/
+/-- the lotteries with finite support on the set `S`: non-negative weights of total 1.
+Mathematically the finitely supported probability distributions `ℓ = ∑_x ℓ(x) δ_x` on the real
+line with every outcome of positive weight in `S`.
+
+* `S`: the set of real outcomes (in Q1, an interval) on which the lotteries live
+
+The result is the set of such lotteries, as finitely supported functions `ℝ →₀ ℝ`. -/
 def finLotteries (S : Set ℝ) : Set (ℝ →₀ ℝ) :=
   {ℓ | (∀ x, 0 ≤ ℓ x) ∧ (ℓ.sum fun _ w => w) = 1 ∧ ∀ x ∈ ℓ.support, x ∈ S}
 
@@ -62,7 +76,16 @@ Source: J. von Neumann and O. Morgenstern, *Theory of Games and Economic Behavio
 Princeton University Press, 1947, Appendix; in the form for mixture sets, I. N. Herstein and
 J. Milnor, "An axiomatic approach to measurable utility", *Econometrica* 21 (1953), Theorem 8.
 Checked (14 December 2026; the source seen in secondary accounts only): implied by Theorem 8;
-`S.OrdConnected` is not needed, and the uniqueness clause is not stated here. -/
+`S.OrdConnected` is not needed, and the uniqueness clause is not stated here.
+
+The claim has no parameters; inside it, for every interval `S` and every function `Φ` on the
+finitely supported real functions (read on `finLotteries S`), the hypotheses are: on the sure
+outcomes `δ_x` (`Finsupp.single x 1`), `Φ` is strictly increasing and continuous in `x ∈ S`; for
+two lotteries `ℓ₁`, `ℓ₂` on `S`, `α ↦ Φ (α ℓ₁ + (1 - α) ℓ₂)` is continuous on `[0, 1]`; and for
+lotteries `ℓ₁`, `ℓ₂`, `ρ` on `S` and `α ∈ (0, 1)`, `Φ ℓ₁ ≤ Φ ℓ₂` exactly when
+`Φ (α ℓ₁ + (1 - α) ρ) ≤ Φ (α ℓ₂ + (1 - α) ρ)` (independence).  The conclusion: there are `f`,
+continuous and strictly increasing on `S`, and `F`, continuous and strictly increasing on the set
+of the expectations `E_ℓ f = ∑_x ℓ(x) f(x)`, with `Φ ℓ = F (E_ℓ f)` for every lottery on `S`. -/
 def QuasiArithRepLottery : Prop :=
   ∀ (S : Set ℝ), S.OrdConnected → ∀ (Φ : (ℝ →₀ ℝ) → ℝ),
     (∀ x ∈ S, ∀ y ∈ S, x < y → Φ (Finsupp.single x 1) < Φ (Finsupp.single y 1)) →
@@ -85,7 +108,13 @@ an exponential function, up to an affine change.
 
 Source: J. Pfanzagl, "A general theory of measurement: applications to utility", *Naval
 Research Logistics Quarterly* 6 (1959), as cited by the EMPO paper (not seen).  Checked (14
-December 2026): implied by Nagumo (1930), §6, "Satz", on the same domain. -/
+December 2026): implied by Nagumo (1930), §6, "Satz", on the same domain.
+
+The claim has no parameters; inside it, for every continuous strictly increasing `f : ℝ → ℝ`,
+the hypothesis is: for every `n`, all points `x`, `y` of `ℝⁿ` and every `d < 0`, if
+`∑ᵢ f (xᵢ) < ∑ᵢ f (yᵢ)` then `∑ᵢ f (xᵢ + d) < ∑ᵢ f (yᵢ + d)` (a shift of all entries by `d`
+keeps the strict ordering).  The conclusion: for some `a > 0`, `b` and `r > 0`, `f` is `a x + b`,
+or `a e^{r x} + b`, or `-a e^{-r x} + b`. -/
 def InvariantGeneratorShift : Prop :=
   ∀ f : ℝ → ℝ, Continuous f → StrictMono f →
     (∀ (n : ℕ) (x y : Fin n → ℝ) (d : ℝ), d < 0 →
@@ -103,7 +132,11 @@ sums is a positive multiple of the logarithm to the base 2.
 Source: Cauchy's logarithmic equation under monotonicity; J. Aczél, *Lectures on Functional
 Equations and Their Applications*, Academic Press, 1966, Section 2.1 (not seen).  Checked (14
 December 2026): follows from Cauchy, *Cours d'analyse* (1821), Chapter V, §1, by an elementary
-step (a monotone additive map is linear). -/
+step (a monotone additive map is linear).
+
+The claim has no parameters; inside it, for every `G : ℝ → ℝ`, the hypotheses are: `G` is
+strictly increasing on the positive reals, and `G (x y) = G x + G y` for all `x, y > 0`.  The
+conclusion: there is `λ > 0` (`lam`) with `G x = λ log₂ x` for every `x > 0`. -/
 def AdditiveOuter : Prop :=
   ∀ G : ℝ → ℝ, StrictMonoOn G (Set.Ioi 0) →
     (∀ x y : ℝ, 0 < x → 0 < y → G (x * y) = G x + G y) →

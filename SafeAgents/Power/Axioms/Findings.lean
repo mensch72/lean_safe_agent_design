@@ -22,51 +22,116 @@ namespace SafeAgents
 
 /-- **the aggregate has the exponential inner function of Proposition 4**: on realised pairs,
 `P = F(∑_h 2^(−ξ I_h))` for some `ξ > 0` and some `F` strictly decreasing on the positive reals;
-`F` is left free.  The EMPO paper's `P` has it with `F(y) = −ld y`. -/
+`F` is left free.  The EMPO paper's `P` has it with `F(y) = −ld y`.  "On realised pairs": for
+every multiset `m` of individual powers and aggregate `v` that some admissible situation of `𝒟`
+realises (`PPAt I P 𝒟 m v`), `v = F (∑_{x ∈ m} 2^(−ξ x))`.
+
+* `I`: individual power (level I), whose values are aggregated
+* `P`: present aggregate power (level P), whose form is claimed
+* `𝒟`: the domain (a class of models of the Round domain) on which the form is claimed
+
+The result is the proposition that `P` has this form on `𝒟` for some `ξ` and `F`. -/
 def PPExpForm (I : RoundIPObject ℝ) (P : RoundPPObject ℝ) (𝒟 : RoundDomain ℝ) : Prop :=
   ∃ (ξ : ℝ) (F : ℝ → ℝ), 0 < ξ ∧ StrictAntiOn F (Set.Ioi 0) ∧
     ∀ (m : Multiset ℝ) (v : ℝ), PPAt I P 𝒟 m v → v = F (m.map fun x => (2 : ℝ) ^ (-(ξ * x))).sum
 
 /-- on realised pairs, trajectory-specific power is the function `Φ` of the sequence of present
-aggregate power -/
+aggregate power: for every sequence `xs` of values of `P` along a possible trajectory and value
+`v` of `T` that some admissible situation of `𝒟` realises (`TPAt P T 𝒟 xs v`), `v = Φ xs`.
+
+* `P`: present aggregate power (level P), whose sequence is read
+* `T`: trajectory-specific power (level T), whose form is claimed
+* `𝒟`: the domain on which the form is claimed
+* `Φ`: the function of sequences of reals that `T` is claimed to be
+
+The result is the proposition that `T` is `Φ` of the sequence of `P` on `𝒟`. -/
 def TPOfSeq (P : RoundPPObject ℝ) (T : RoundTPObject ℝ) (𝒟 : RoundDomain ℝ)
     (Φ : List ℝ → ℝ) : Prop :=
   ∀ (xs : List ℝ) (v : ℝ), TPAt P T 𝒟 xs v → v = Φ xs
 
-/-- **the first form of Proposition 5**: `T = λ ∑_u γ_r^u P(s_u)`, `λ > 0`, `γ_r ∈ (0, 1)` -/
+/-- **the first form of Proposition 5**: `T = λ ∑_u γ_r^u P(s_u)`, `λ > 0`, `γ_r ∈ (0, 1)`, on
+realised pairs (`TPOfSeq` with the discounted sum `discSum`).
+
+* `P`: present aggregate power (level P)
+* `T`: trajectory-specific power (level T), whose form is claimed
+* `𝒟`: the domain on which the form is claimed
+
+The result is the proposition that `T` has this form on `𝒟` for some `λ` and `γ_r`. -/
 def TPFirstForm (P : RoundPPObject ℝ) (T : RoundTPObject ℝ) (𝒟 : RoundDomain ℝ) : Prop :=
   ∃ lam γ : ℝ, 0 < lam ∧ 0 < γ ∧ γ < 1 ∧ TPOfSeq P T 𝒟 fun xs => lam * discSum γ xs
 
-/-- **the second form of Proposition 5**: `T = λ ld ∑_u γ_r^u 2^(−η P(s_u))` with `η < 0` -/
+/-- **the second form of Proposition 5**: `T = λ ld ∑_u γ_r^u 2^(−η P(s_u))` with `η < 0`, and
+`λ > 0`, `γ_r ∈ (0, 1)`, on realised pairs (`TPOfSeq`).
+
+* `P`: present aggregate power (level P)
+* `T`: trajectory-specific power (level T), whose form is claimed
+* `𝒟`: the domain on which the form is claimed
+
+The result is the proposition that `T` has this form on `𝒟` for some `λ`, `γ_r` and `η`. -/
 def TPSecondForm (P : RoundPPObject ℝ) (T : RoundTPObject ℝ) (𝒟 : RoundDomain ℝ) : Prop :=
   ∃ lam γ η : ℝ, 0 < lam ∧ 0 < γ ∧ γ < 1 ∧ η < 0 ∧
     TPOfSeq P T 𝒟 fun xs => lam * Real.logb 2 (discSum γ (xs.map fun x => (2 : ℝ) ^ (-(η * x))))
 
 /-- **the third form of Proposition 5**: `T = −λ ld ∑_u γ_r^u 2^(−η P(s_u))` with `η > 0`; the
-EMPO paper's `T` (its equation (4)) is this form with `λ = 1` -/
+EMPO paper's `T` (its equation (4)) is this form with `λ = 1`; also `λ > 0`, `γ_r ∈ (0, 1)`, on
+realised pairs (`TPOfSeq`).
+
+* `P`: present aggregate power (level P)
+* `T`: trajectory-specific power (level T), whose form is claimed
+* `𝒟`: the domain on which the form is claimed
+
+The result is the proposition that `T` has this form on `𝒟` for some `λ`, `γ_r` and `η`. -/
 def TPThirdForm (P : RoundPPObject ℝ) (T : RoundTPObject ℝ) (𝒟 : RoundDomain ℝ) : Prop :=
   ∃ lam γ η : ℝ, 0 < lam ∧ 0 < γ ∧ γ < 1 ∧ 0 < η ∧
     TPOfSeq P T 𝒟 fun xs =>
       -(lam * Real.logb 2 (discSum γ (xs.map fun x => (2 : ℝ) ^ (-(η * x)))))
 
 /-- on realised pairs, long-term power is the function `Ψ` of the law of trajectory-specific
-power -/
+power: for every law `ℓ` of the value of `T` over the trajectories and value `v` of `L` that some
+admissible situation of `𝒟` realises (`LPAt T L 𝒟 ℓ v`), `v = Ψ ℓ`.
+
+* `T`: trajectory-specific power (level T), whose law is read
+* `L`: long-term power (level L), whose form is claimed
+* `𝒟`: the domain on which the form is claimed
+* `Ψ`: the function of finite measures on ℝ (laws of values) that `L` is claimed to be
+
+The result is the proposition that `L` is `Ψ` of the law of `T` on `𝒟`. -/
 def LPOfLaw (T : RoundTPObject ℝ) (L : RoundLPObject ℝ) (𝒟 : RoundDomain ℝ)
     (Ψ : Meas ℝ ℝ → ℝ) : Prop :=
   ∀ (ℓ : Meas ℝ ℝ) (v : ℝ), LPAt T L 𝒟 ℓ v → v = Ψ ℓ
 
 /-- **the first form of Proposition 6**: `L = λ E T`.  The EMPO paper names no sign of `λ`;
-`λ ≠ 0` is asked here, since `λ = 0` gives the constant `0`. -/
+`λ ≠ 0` is asked here, since `λ = 0` gives the constant `0`.  `E T` is the expectation
+`∑_x ℓ(x) x` of the law `ℓ` of `T` (`LPOfLaw`).
+
+* `T`: trajectory-specific power (level T)
+* `L`: long-term power (level L), whose form is claimed
+* `𝒟`: the domain on which the form is claimed
+
+The result is the proposition that `L` has this form on `𝒟` for some `λ`. -/
 def LPFirstForm (T : RoundTPObject ℝ) (L : RoundLPObject ℝ) (𝒟 : RoundDomain ℝ) : Prop :=
   ∃ lam : ℝ, lam ≠ 0 ∧ LPOfLaw T L 𝒟 fun ℓ => lam * ℓ.sum fun x w => w * x
 
-/-- **the second form of Proposition 6**: `L = λ ld E 2^(−ρT)` with `ρ < 0`, `λ ≠ 0` -/
+/-- **the second form of Proposition 6**: `L = λ ld E 2^(−ρT)` with `ρ < 0`, `λ ≠ 0`, on
+realised pairs (`LPOfLaw`).
+
+* `T`: trajectory-specific power (level T)
+* `L`: long-term power (level L), whose form is claimed
+* `𝒟`: the domain on which the form is claimed
+
+The result is the proposition that `L` has this form on `𝒟` for some `λ` and `ρ`. -/
 def LPSecondForm (T : RoundTPObject ℝ) (L : RoundLPObject ℝ) (𝒟 : RoundDomain ℝ) : Prop :=
   ∃ lam ρ : ℝ, lam ≠ 0 ∧ ρ < 0 ∧
     LPOfLaw T L 𝒟 fun ℓ => lam * Real.logb 2 (ℓ.sum fun x w => w * (2 : ℝ) ^ (-(ρ * x)))
 
 /-- **the third form of Proposition 6**: `L = −λ ld E 2^(−ρT)` with `ρ > 0`, `λ ≠ 0`; the
-EMPO paper's `L` is this form with `λ = 1` -/
+EMPO paper's `L` is this form with `λ = 1`; on realised pairs (`LPOfLaw`).
+
+* `T`: trajectory-specific power (level T)
+* `L`: long-term power (level L), whose form is claimed
+* `𝒟`: the domain on which the form is claimed
+
+The result is the proposition that `L` has this form on `𝒟` for some `λ` and `ρ`. -/
 def LPThirdForm (T : RoundTPObject ℝ) (L : RoundLPObject ℝ) (𝒟 : RoundDomain ℝ) : Prop :=
   ∃ lam ρ : ℝ, lam ≠ 0 ∧ 0 < ρ ∧
     LPOfLaw T L 𝒟 fun ℓ => -(lam * Real.logb 2 (ℓ.sum fun x w => w * (2 : ℝ) ^ (-(ρ * x))))
@@ -81,7 +146,14 @@ section Relations
 variable (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 omit [IsStrictOrderedRing K] in
-/-- **implications between the readings at the level C, on every domain** -/
+/-- **implications between the readings at the level C, on every domain**: for every domain `𝒟`
+and capability `C`, (C1c) and (C1d) each imply (C1a), (C1a) implies (C1b), (C3) implies (C3w),
+(C4a) implies (C4c), (C4c) implies (C4b), (C6c) implies (C6a), and (C6a) implies (C6b).
+
+* `K`: the scalars of the models and of the values
+* `[Field K]`, `[LinearOrder K]`: the operations and the order of the scalars
+
+The result is the conjunction of the eight implications. -/
 theorem ReadingRelationsC :
     ∀ (𝒟 : RoundDomain K) (C : RoundGACObject K),
       (AxiomC1c C 𝒟 → AxiomC1a C 𝒟) ∧ (AxiomC1d C 𝒟 → AxiomC1a C 𝒟) ∧
@@ -115,7 +187,13 @@ theorem ReadingRelationsC :
     exact h μ₁ μ₂ p x x' c₁ c₂ c₁' c₂' hp h1 h2 h3 h4
 
 omit [IsStrictOrderedRing K] in
-/-- **implications between the readings at the level I, on every domain** -/
+/-- **implications between the readings at the level I, on every domain**: for every domain `𝒟`,
+capability `C` and individual power `I`, (I1a) implies (I1c), and (I7) implies (I7o).
+
+* `K`: the scalars of the models and of the values
+* `[Field K]`, `[LinearOrder K]`: the operations and the order of the scalars
+
+The result is the conjunction of the two implications. -/
 theorem ReadingRelationsI :
     ∀ (𝒟 : RoundDomain K) (C : RoundGACObject K) (I : RoundIPObject K),
       (AxiomI1a C I 𝒟 → AxiomI1c C I 𝒟) ∧ (AxiomI7 I 𝒟 → AxiomI7o I 𝒟) := by
@@ -132,7 +210,13 @@ theorem ReadingRelationsI :
 omit [IsStrictOrderedRing K] in
 /-- **(I1b) implies (I1a) on the Round domain.**  (I1b) says nothing about the empty profile,
 so on a domain that realises it (a human without goals) the implication can fail; on the Round
-domain coverage makes every realised profile non-empty. -/
+domain coverage makes every realised profile non-empty.
+
+* `K`: the scalars of the models and of the values
+* `[Field K]`, `[LinearOrder K]`: the operations and the order of the scalars
+
+The result is, for every capability `C` and individual power `I`, that (I1b) for `C` and `I` on
+the Round domain (`roundDomain K`) implies (I1a) there. -/
 theorem ReadingRelationsIFirst :
     ∀ (C : RoundGACObject K) (I : RoundIPObject K),
       AxiomI1b C I (roundDomain K) → AxiomI1a C I (roundDomain K) := by
@@ -146,7 +230,14 @@ theorem ReadingRelationsIFirst :
   exact h m m v v' hm hm rfl h1 h2
 
 omit [IsStrictOrderedRing K] in
-/-- **implications between the readings at the level P, on every domain** -/
+/-- **implications between the readings at the level P, on every domain**: for every domain `𝒟`,
+individual power `I` and aggregate `P`, (P1b) implies (P1a), (P1a) implies (P1c) and (P0a), (P7a)
+implies (P7b), (P8b) implies (P8a), and (P8a) implies (P8o).
+
+* `K`: the scalars of the models and of the values
+* `[Field K]`, `[LinearOrder K]`: the operations and the order of the scalars
+
+The result is the conjunction of the six implications. -/
 theorem ReadingRelationsP :
     ∀ (𝒟 : RoundDomain K) (I : RoundIPObject K) (P : RoundPPObject K),
       (AxiomP1b I P 𝒟 → AxiomP1a I P 𝒟) ∧ (AxiomP1a I P 𝒟 → AxiomP1c I P 𝒟) ∧
@@ -180,7 +271,14 @@ theorem ReadingRelationsP :
     exact h M₁ π₁ M₂ π₂ s₁ s₂ hM₁ hM₂ hD ⟨T₁, T₂, hT₁, hT₂, e₁.trans e₂.symm⟩
 
 omit [IsStrictOrderedRing K] in
-/-- **implications between the readings at the level T, on every domain** -/
+/-- **implications between the readings at the level T, on every domain**: for every domain `𝒟`,
+aggregate `P` and trajectory-specific power `T`, (T1c) implies (T1a), (T1a) implies (T1d), (T5b)
+implies (T5a), (T7a) implies (T7d), and (T8a) implies (T8c).
+
+* `K`: the scalars of the models and of the values
+* `[Field K]`, `[LinearOrder K]`: the operations and the order of the scalars
+
+The result is the conjunction of the five implications. -/
 theorem ReadingRelationsT :
     ∀ (𝒟 : RoundDomain K) (P : RoundPPObject K) (T : RoundTPObject K),
       (AxiomT1c P T 𝒟 → AxiomT1a P T 𝒟) ∧ (AxiomT1a P T 𝒟 → AxiomT1d P T 𝒟) ∧
@@ -207,7 +305,14 @@ theorem ReadingRelationsT :
     exact h M₁ π₁ M₂ π₂ s₁ s₂ rest₁ rest₂ hM₁ hM₂ hD hO₁ hO₂ hp₁ hp₂
 
 omit [IsStrictOrderedRing K] in
-/-- **implications between the readings at the level L, on every domain** -/
+/-- **implications between the readings at the level L, on every domain**: for every domain `𝒟`,
+trajectory-specific power `T` and long-term power `L`, (L1a) implies (L1b), and (L5a) implies
+(L5c).
+
+* `K`: the scalars of the models and of the values
+* `[Field K]`, `[LinearOrder K]`: the operations and the order of the scalars
+
+The result is the conjunction of the two implications. -/
 theorem ReadingRelationsL :
     ∀ (𝒟 : RoundDomain K) (T : RoundTPObject K) (L : RoundLPObject K),
       (AxiomL1a T L 𝒟 → AxiomL1b T L 𝒟) ∧ (AxiomL5a L 𝒟 → AxiomL5c L 𝒟) := by
@@ -231,7 +336,14 @@ variable (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 /-- **Every realised profile has an entry 1, and no entry above 1** [proved].  By coverage
 (G1) some goal of the human contains the state, and by (C3w) its capability is 1.  So no
 realised profile lies in a set of profiles without an entry 1, such as the set on which the
-EMPO paper defines the dependence in its proof of Proposition 2. -/
+EMPO paper defines the dependence in its proof of Proposition 2.
+
+* `K`: the scalars of the models and of the values
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+
+The result is, for every capability `C`, individual power `I` and realised pair `(m, v)` of the
+Round domain (`IPAt`, `m` the multiset of capabilities of a human at a state, `v` the individual
+power), that (C3w) on the Round domain gives `1 ∈ m` and `x ≤ 1` for every `x ∈ m`. -/
 theorem FindingProfileHasOne :
     ∀ (C : RoundGACObject K) (I : RoundIPObject K) (m : Multiset K) (v : K),
       AxiomC3w C (roundDomain K) → IPAt C I (roundDomain K) m v → 1 ∈ m ∧ ∀ x ∈ m, x ≤ 1 := by
@@ -246,7 +358,13 @@ theorem FindingProfileHasOne :
 
 /-- **(I6a) holds for every individual power on a part of the Round domain** [proved].  The
 premise asks `1 = γ C^g(s₂)` for a goal `g` that contains `s₁`, so `C^g(s₂) = 1/γ > 1`, which
-(C3w) excludes. -/
+(C3w) excludes.
+
+* `K`: the scalars of the models and of the values
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+
+The result is, for every domain `𝒟`, capability `C` and individual power `I`, that if `𝒟` is a
+part of the Round domain (`SubDomain`) and (C3w) holds on `𝒟`, then (I6a) holds on `𝒟`. -/
 theorem FindingI6aEmpty :
     ∀ (𝒟 : RoundDomain K) (C : RoundGACObject K) (I : RoundIPObject K),
       SubDomain 𝒟 (roundDomain K) → AxiomC3w C 𝒟 → AxiomI6a C I 𝒟 := by

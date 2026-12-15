@@ -70,7 +70,15 @@ open Set Filter Topology
 /-! ### The maximum principle for midpoint-convex functions -/
 
 /-- **maximum principle**: a function continuous on `[x, y]`, at most 0 at both ends, with
-`2 g ((p + q) / 2) ≤ g p + g q` for `p < q` in `[x, y]`, is at most 0 on `[x, y]` -/
+`2 g ((p + q) / 2) ≤ g p + g q` for `p < q` in `[x, y]`, is at most 0 on `[x, y]`.
+
+* `g`: the real function
+* `x`, `y`: the ends of the interval
+* `hg`: `g` is continuous on `[x, y]`
+* `hx`, `hy`: `g x ≤ 0` and `g y ≤ 0`
+* `hmid`: midpoint convexity of `g` on `[x, y]`, in the form above
+
+The result is `g z ≤ 0` for every `z ∈ [x, y]`. -/
 private theorem nonpos_of_midpoint_Icc {g : ℝ → ℝ} {x y : ℝ} (hg : ContinuousOn g (Icc x y))
     (hx : g x ≤ 0) (hy : g y ≤ 0)
     (hmid : ∀ p ∈ Icc x y, ∀ q ∈ Icc x y, p < q → 2 * g ((p + q) / 2) ≤ g p + g q) :
@@ -100,7 +108,15 @@ private theorem nonpos_of_midpoint_Icc {g : ℝ → ℝ} {x y : ℝ} (hg : Conti
     linarith
 
 /-- **strict maximum principle**: as `nonpos_of_midpoint_Icc` with a strict midpoint inequality;
-then the function is negative inside `[x, y]` -/
+then the function is negative inside `[x, y]`.
+
+* `g`: the real function
+* `x`, `y`: the ends of the interval
+* `hg`: `g` is continuous on `[x, y]`
+* `hx`, `hy`: `g x ≤ 0` and `g y ≤ 0`
+* `hmid`: strict midpoint convexity: `2 g ((p + q) / 2) < g p + g q` for `p < q` in `[x, y]`
+
+The result is `g z < 0` for every `z ∈ (x, y)`. -/
 private theorem neg_of_strict_midpoint_Ioo {g : ℝ → ℝ} {x y : ℝ}
     (hg : ContinuousOn g (Icc x y)) (hx : g x ≤ 0) (hy : g y ≤ 0)
     (hmid : ∀ p ∈ Icc x y, ∀ q ∈ Icc x y, p < q → 2 * g ((p + q) / 2) < g p + g q) :
@@ -122,7 +138,14 @@ private theorem neg_of_strict_midpoint_Ioo {g : ℝ → ℝ} {x y : ℝ}
 
 /-! ### The gap between a function and its chord -/
 
-/-- the gap between `f` at `z` and the chord of `f` over `[x, y]` -/
+/-- the gap between `f` at `z` and the chord of `f` over `[x, y]`:
+`f z − (f x + (f y − f x) / (y − x) · (z − x))`.
+
+* `f`: the real function
+* `x`, `y`: the ends of the chord
+* `z`: the point at which the gap is taken
+
+The result is the real number above. -/
 private noncomputable def chordGap (f : ℝ → ℝ) (x y z : ℝ) : ℝ :=
   f z - (f x + (f y - f x) / (y - x) * (z - x))
 
@@ -135,7 +158,13 @@ private theorem chordGap_right (f : ℝ → ℝ) {x y : ℝ} (hxy : x ≠ y) : c
   field_simp
   ring
 
-/-- the chord is affine, so the gap has the midpoint defect of `f` -/
+/-- the chord is affine, so the gap has the midpoint defect of `f`.
+
+* `f`: the real function
+* `x`, `y`: the ends of the chord
+* `p`, `q`: the two points whose midpoint is taken
+
+The result is the equation of the midpoint defects of `chordGap f x y` and of `f`. -/
 private theorem chordGap_mid (f : ℝ → ℝ) (x y p q : ℝ) :
     2 * chordGap f x y ((p + q) / 2) - (chordGap f x y p + chordGap f x y q) =
       2 * f ((p + q) / 2) - (f p + f q) := by
@@ -168,7 +197,14 @@ convex there.
 
 Classical (J. L. W. V. Jensen, *Acta Mathematica* 30 (1906); the source not seen); not in
 Mathlib, which derives convexity from slopes or derivatives. New here: the statement and the proof
-(the maximum principle applied to the gap between `f` and a chord). -/
+(the maximum principle applied to the gap between `f` and a chord).
+
+* `f`: the real function
+* `a`, `b`: the ends of the interval
+* `hf`: `f` is continuous on `[a, b]`
+* `hmid`: midpoint convexity on `[a, b]`, in the form above
+
+The result is that `f` is convex on `[a, b]` (Mathlib's `ConvexOn`). -/
 theorem convexOn_Icc_of_midpoint {f : ℝ → ℝ} {a b : ℝ} (hf : ContinuousOn f (Icc a b))
     (hmid : ∀ x ∈ Icc a b, ∀ y ∈ Icc a b, x < y → 2 * f ((x + y) / 2) ≤ f x + f y) :
     ConvexOn ℝ (Icc a b) f := by
@@ -190,7 +226,14 @@ theorem convexOn_Icc_of_midpoint {f : ℝ → ℝ} {a b : ℝ} (hf : ContinuousO
 `[a, b]` with `2 f ((x + y) / 2) < f x + f y` for `x < y` in `[a, b]` is strictly convex there.
 
 The strict form of `convexOn_Icc_of_midpoint`; not in Mathlib. New here: the statement and the
-proof (the strict maximum principle applied to the gap between `f` and a chord). -/
+proof (the strict maximum principle applied to the gap between `f` and a chord).
+
+* `f`: the real function
+* `a`, `b`: the ends of the interval
+* `hf`: `f` is continuous on `[a, b]`
+* `hmid`: strict midpoint convexity on `[a, b]`, in the form above
+
+The result is that `f` is strictly convex on `[a, b]` (Mathlib's `StrictConvexOn`). -/
 theorem strictConvexOn_Icc_of_midpoint {f : ℝ → ℝ} {a b : ℝ} (hf : ContinuousOn f (Icc a b))
     (hmid : ∀ x ∈ Icc a b, ∀ y ∈ Icc a b, x < y → 2 * f ((x + y) / 2) < f x + f y) :
     StrictConvexOn ℝ (Icc a b) f := by
@@ -217,7 +260,14 @@ continuous on `[a, b]` and `f ((x + y) / 2) = (f x + f y) / 2` for `x, y ∈ [a,
 Step F2 of `notes/phase-a-gac-ip.md`, Section 9; used in Section 6, step 3 (for
 `ψ_c = f (c · f⁻¹ (·))` on `[0, f γ]`), and here for F3. Classical; not in Mathlib. New here: the
 statement and the proof (the maximum principle for the gap between `f` and its chord over
-`[a, b]`, and for its negative). -/
+`[a, b]`, and for its negative).
+
+* `f`: the real function
+* `a`, `b`: the ends of the interval
+* `hf`: `f` is continuous on `[a, b]`
+* `hJ`: Jensen's equation on `[a, b]`
+
+The result is the existence of `c` and `d` with `f x = c x + d` on `[a, b]`. -/
 theorem jensen_affine_Icc {f : ℝ → ℝ} {a b : ℝ} (hf : ContinuousOn f (Icc a b))
     (hJ : ∀ x ∈ Icc a b, ∀ y ∈ Icc a b, f ((x + y) / 2) = (f x + f y) / 2) :
     ∃ c d : ℝ, ∀ x ∈ Icc a b, f x = c * x + d := by
@@ -254,7 +304,14 @@ Step F3 of `notes/phase-a-gac-ip.md`, Section 9; Section 6, step 4, with
 gives this one at once. Not in Mathlib: its Cauchy equation (`map_real_smul`) asks additivity on
 the whole line. New here: the statement and the proof (with one `T > max s₀ 0`,
 `H (u + t) − H u = H t − H 0` for all `t ≥ 0`; hence Jensen's equation on every `[0, R]`, and F2,
-`jensen_affine_Icc`). -/
+`jensen_affine_Icc`).
+
+* `H`: the real function
+* `s₀`: the threshold above which the shifts `t` are taken
+* `hH`: `H` is continuous on `[0, ∞)`
+* `hshift`: for `t > s₀` and `u, v ≥ 0`, `H (u + t) − H u = H (v + t) − H v`
+
+The result is the existence of `a` and `b` with `H u = a u + b` for every `u ≥ 0`. -/
 theorem halfLine_affine {H : ℝ → ℝ} {s₀ : ℝ} (hH : ContinuousOn H (Ici 0))
     (hshift : ∀ t, s₀ < t → ∀ u, 0 ≤ u → ∀ v, 0 ≤ v → H (u + t) - H u = H (v + t) - H v) :
     ∃ a b : ℝ, ∀ u, 0 ≤ u → H u = a * u + b := by
@@ -298,7 +355,14 @@ hypothesis, in the order of the binders of `AxiomI5a`. Continuity is needed (by 
 convex). Not in Mathlib. New here: the statement
 and the proof (one transfer from `w = (3 p + q) / 4` outwards, and the limit at the midpoint of
 the transfers from points between `w` and the midpoint to `w`, give
-`2 φ ((p + q) / 2) < φ p + φ q`; then `strictConvexOn_Icc_of_midpoint`). -/
+`2 φ ((p + q) / 2) < φ p + φ q`; then `strictConvexOn_Icc_of_midpoint`).
+
+* `φ`: the real function
+* `a`, `b`: the ends of the interval
+* `hφ`: `φ` is continuous on `[a, b]`
+* `htr`: every spreading transfer raises the sum, in the form above
+
+The result is that `φ` is strictly convex on `[a, b]`. -/
 theorem strictConvexOn_Icc_of_transfer {φ : ℝ → ℝ} {a b : ℝ} (hφ : ContinuousOn φ (Icc a b))
     (htr : ∀ x y δ : ℝ, x < y → 0 < δ → a ≤ x - δ → y + δ ≤ b →
       φ x + φ y < φ (x - δ) + φ (y + δ)) :
@@ -341,7 +405,13 @@ theorem strictConvexOn_Icc_of_transfer {φ : ℝ → ℝ} {a b : ℝ} (hφ : Con
 
 /-! ### F1: the lag-sign lemma -/
 
-/-- two numbers of one sign have a sum of that sign -/
+/-- two numbers of one sign have a sum of that sign.
+
+* `a`, `b`: the two real numbers
+* `σ`: the sign (`SignType`: negative, zero or positive)
+* `ha`, `hb`: `a` and `b` have the sign `σ`
+
+The result is that `a + b` has the sign `σ`. -/
 private theorem sign_add_eq {a b : ℝ} {σ : SignType} (ha : SignType.sign a = σ)
     (hb : SignType.sign b = σ) : SignType.sign (a + b) = σ := by
   rcases lt_trichotomy a 0 with h | h | h
@@ -358,7 +428,15 @@ private theorem sign_add_eq {a b : ℝ} {σ : SignType} (ha : SignType.sign a = 
     rw [sign_eq_one_iff] at hb ⊢
     linarith
 
-/-- the multiples `k h` keep the sign of the lag `h` (sums of lags of one sign) -/
+/-- the multiples `k h` keep the sign of the lag `h` (sums of lags of one sign).
+
+* `u`: the real function on `[0, 1]`
+* `hlag`: the lag condition of `lagSign`
+* `h`: the lag
+* `hh`: `h > 0`
+
+The result is, for every natural `k ≥ 1` with `k h ≤ 1`, that `u (k h) − u 0` has the sign of
+`u h − u 0`. -/
 private theorem lagSign_mul {u : ℝ → ℝ}
     (hlag : ∀ s t : ℝ, 0 ≤ s → s < t → t ≤ 1 →
       SignType.sign (u t - u s) = SignType.sign (u (t - s) - u 0))
@@ -378,7 +456,12 @@ private theorem lagSign_mul {u : ℝ → ℝ}
       ring]
     exact sign_add_eq hs (ih hkh)
 
-/-- a number closer to `b` than `b` is to 0 has the sign of `b` -/
+/-- a number closer to `b` than `b` is to 0 has the sign of `b`.
+
+* `a`, `b`: the two real numbers
+* `h`: `|a − b| < |b|`
+
+The result is that `a` and `b` have the same sign. -/
 private theorem sign_eq_of_abs_sub_lt {a b : ℝ} (h : |a - b| < |b|) :
     SignType.sign a = SignType.sign b := by
   rcases lt_trichotomy b 0 with hb | hb | hb
@@ -389,7 +472,18 @@ private theorem sign_eq_of_abs_sub_lt {a b : ℝ} (h : |a - b| < |b|) :
   · rw [abs_of_pos hb] at h
     rw [sign_pos hb, sign_pos (by linarith [(abs_lt.1 h).1])]
 
-/-- a sign other than 0 at one lag `d` spreads to every lag `e` in `(0, 1]` -/
+/-- a sign other than 0 at one lag `d` spreads to every lag `e` in `(0, 1]`.
+
+* `u`: the real function on `[0, 1]`
+* `hu`: `u` is continuous on `[0, 1]`
+* `hlag`: the lag condition of `lagSign`
+* `d`: the lag whose sign is known
+* `hd`: `d ∈ (0, 1]`
+* `hne`: the sign of `u d − u 0` is not 0
+* `e`: the other lag
+* `he`: `e ∈ (0, 1]`
+
+The result is that `u e − u 0` has the sign of `u d − u 0`. -/
 private theorem lagSign_spread {u : ℝ → ℝ} (hu : ContinuousOn u (Icc 0 1))
     (hlag : ∀ s t : ℝ, 0 ≤ s → s < t → t ≤ 1 →
       SignType.sign (u t - u s) = SignType.sign (u (t - s) - u 0))
@@ -446,7 +540,15 @@ Step F1 of `notes/phase-a-gac-ip.md`, Section 9; Section 3, item (G), with
 `u t = Φ (t ℓ₂ + (1 − t) ℓ₁)`. Not in Mathlib (`SignType.sign` is Mathlib's). New here: the
 statement and the proof, which follows the note: the multiples of a lag keep its sign, and a
 multiple of `e / n` close to `d` has the sign of `d` when that sign is not 0 (continuity), so
-`σ e = σ d`; the sets of positive and negative sign are thus empty or all of `(0, 1]`. -/
+`σ e = σ d`; the sets of positive and negative sign are thus empty or all of `(0, 1]`.
+
+* `u`: the real function on `[0, 1]`
+* `hu`: `u` is continuous on `[0, 1]`
+* `hlag`: the lag condition: for `0 ≤ s < t ≤ 1`, `u t − u s` has the sign of `u (t − s) − u 0`
+* `d`, `d'`: two lags
+* `hd`, `hd'`: `d, d' ∈ (0, 1]`
+
+The result is that `u d − u 0` and `u d' − u 0` have the same sign (`SignType.sign`). -/
 theorem lagSign {u : ℝ → ℝ} (hu : ContinuousOn u (Icc 0 1))
     (hlag : ∀ s t : ℝ, 0 ≤ s → s < t → t ≤ 1 →
       SignType.sign (u t - u s) = SignType.sign (u (t - s) - u 0))
@@ -461,7 +563,13 @@ theorem lagSign {u : ℝ → ℝ} (hu : ContinuousOn u (Icc 0 1))
 /-- **the lag condition from two orderings**: if `a < b ↔ c < d` and `b < a ↔ d < c`, the signs
 of `b − a` and `d − c` agree. The form in which a replacement of a common part, read in both
 directions (as (C6a) gives it), yields the hypothesis of `lagSign`, with `a = u s`, `b = u t`,
-`c = u 0`, `d = u (t − s)`. -/
+`c = u 0`, `d = u (t − s)`.
+
+* `a`, `b`, `c`, `d`: the four real numbers; `b − a` and `d − c` are compared
+* `h₁`: `a < b` if and only if `c < d`
+* `h₂`: `b < a` if and only if `d < c`
+
+The result is that `b − a` and `d − c` have the same sign. -/
 theorem sign_sub_eq_of_lt_iff {a b c d : ℝ} (h₁ : a < b ↔ c < d) (h₂ : b < a ↔ d < c) :
     SignType.sign (b - a) = SignType.sign (d - c) := by
   rcases lt_trichotomy a b with h | h | h
@@ -474,7 +582,15 @@ theorem sign_sub_eq_of_lt_iff {a b c d : ℝ} (h₁ : a < b ↔ c < d) (h₂ : b
 
 /-- **F1 as an order**: under the hypotheses of `lagSign`, `u 0 ≤ u d ↔ u 0 ≤ u d'` for
 `d, d' ∈ (0, 1]`; the form in which the independence of `QuasiArithRepLottery` reads it (the
-note's Section 3, item (G), with `d = 1` and `d' = α`). -/
+note's Section 3, item (G), with `d = 1` and `d' = α`).
+
+* `u`: the real function on `[0, 1]`
+* `hu`: `u` is continuous on `[0, 1]`
+* `hlag`: the lag condition of `lagSign`
+* `d`, `d'`: two lags
+* `hd`, `hd'`: `d, d' ∈ (0, 1]`
+
+The result is `u 0 ≤ u d ↔ u 0 ≤ u d'`. -/
 theorem lagSign_le_iff {u : ℝ → ℝ} (hu : ContinuousOn u (Icc 0 1))
     (hlag : ∀ s t : ℝ, 0 ≤ s → s < t → t ≤ 1 →
       SignType.sign (u t - u s) = SignType.sign (u (t - s) - u 0))
@@ -484,14 +600,29 @@ theorem lagSign_le_iff {u : ℝ → ℝ} (hu : ContinuousOn u (Icc 0 1))
 
 /-! ### F4: the logarithmic outer function from integer multipliers -/
 
-/-- `G 1 = 0`, from the multiplier `1` -/
+/-- `G 1 = 0`, from the multiplier `1`.
+
+* `G`: the real function on `[1, ∞)`
+* `hmul`: `G (k y) = G y + G k` for every natural `k ≥ 1` and every `y ≥ 1`
+
+The result is `G 1 = 0`. -/
 private theorem logOuter_map_one {G : ℝ → ℝ}
     (hmul : ∀ k : ℕ, 1 ≤ k → ∀ y : ℝ, 1 ≤ y → G (k * y) = G y + G k) : G 1 = 0 := by
   have h := hmul 1 le_rfl 1 le_rfl
   rw [Nat.cast_one, one_mul] at h
   linarith
 
-/-- the rational multipliers `p / q ≥ 1`, with `p` and `q` natural numbers -/
+/-- the rational multipliers `p / q ≥ 1`, with `p` and `q` natural numbers.
+
+* `G`: the real function on `[1, ∞)`
+* `hmul`: `G (k y) = G y + G k` for every natural `k ≥ 1` and every `y ≥ 1`
+* `p`, `q`: the numerator and the denominator
+* `hq`: `q ≥ 1`
+* `hpq`: `p / q ≥ 1`
+* `a`: the point that is multiplied
+* `ha`: `a ≥ 1`
+
+The result is `G (a · p / q) = G a + G (p / q)`. -/
 private theorem logOuter_mul_ratio {G : ℝ → ℝ}
     (hmul : ∀ k : ℕ, 1 ≤ k → ∀ y : ℝ, 1 ≤ y → G (k * y) = G y + G k)
     {p q : ℕ} (hq : 1 ≤ q) (hpq : (1 : ℝ) ≤ p / q) {a : ℝ} (ha : 1 ≤ a) :
@@ -510,7 +641,15 @@ private theorem logOuter_mul_ratio {G : ℝ → ℝ}
   linarith
 
 /-- the real multipliers: `G (a b) = G a + G b` for `a, b ≥ 1`, by continuity from the rational
-ones (the rationals are dense, `Rat.denseRange_cast`) -/
+ones (the rationals are dense, `Rat.denseRange_cast`).
+
+* `G`: the real function on `[1, ∞)`
+* `hc`: `G` is continuous on `[1, ∞)`
+* `hmul`: `G (k y) = G y + G k` for every natural `k ≥ 1` and every `y ≥ 1`
+* `a`, `b`: the two factors
+* `ha`, `hb`: `a ≥ 1` and `b ≥ 1`
+
+The result is `G (a b) = G a + G b`. -/
 private theorem logOuter_mul {G : ℝ → ℝ} (hc : ContinuousOn G (Ici 1))
     (hmul : ∀ k : ℕ, 1 ≤ k → ∀ y : ℝ, 1 ≤ y → G (k * y) = G y + G k)
     {a b : ℝ} (ha : 1 ≤ a) (hb : 1 ≤ b) : G (a * b) = G a + G b := by
@@ -548,7 +687,15 @@ another order than the note's step 3: the rational multipliers `p / q ≥ 1` (in
 on both sides), then the real ones by continuity and the density of the rationals
 (`Rat.denseRange_cast`, `Continuous.ext_on`), so `G (a b) = G a + G b` for `a, b ≥ 1`; then
 `L x = G (x m) − G m`, the same for every `m ≥ 1` with `x m ≥ 1`, extends `G` to `(0, ∞)`,
-strictly increasing with `L (x y) = L x + L y`, and `AdditiveOuter` applies to `L`. -/
+strictly increasing with `L (x y) = L x + L y`, and `AdditiveOuter` applies to `L`.
+
+* `hAO`: the named hypothesis Q3 (`AdditiveOuter`)
+* `G`: the real function on `[1, ∞)`
+* `hc`: `G` is continuous on `[1, ∞)`
+* `hmono`: `G` is strictly increasing on `[1, ∞)`
+* `hmul`: `G (k y) = G y + G k` for every natural `k ≥ 1` and every `y ≥ 1`
+
+The result is the existence of `λ > 0` (`lam`) with `G y = λ log₂ y` for every `y ≥ 1`. -/
 theorem logOuter_of_multipliers_one (hAO : AdditiveOuter) {G : ℝ → ℝ}
     (hc : ContinuousOn G (Ici 1)) (hmono : StrictMonoOn G (Ici 1))
     (hmul : ∀ k : ℕ, 1 ≤ k → ∀ y : ℝ, 1 ≤ y → G (k * y) = G y + G k) :
@@ -603,7 +750,17 @@ Step F4 of `notes/phase-a-gac-ip.md`, Section 9; Section 5.1, steps 2 to 4. In s
 (V4); (I7-S) with a static component in `k` goals gives the hypothesis (step 1), and the
 conclusion with `φ = f / α` is `IPLogForm`. In step T6 (Section 6, step 6) `α = β`. Not in
 Mathlib. New here: the statement; the proof applies `logOuter_of_multipliers_one` to
-`G y = F (α y)` (step 2). -/
+`G y = F (α y)` (step 2).
+
+* `hAO`: the named hypothesis Q3 (`AdditiveOuter`)
+* `F`: the real function on `[α, ∞)`, the outer function
+* `α`: the left end of the half-line (in step T3, `f 1`)
+* `hα`: `α > 0`
+* `hc`: `F` is continuous on `[α, ∞)`
+* `hmono`: `F` is strictly increasing on `[α, ∞)`
+* `hmul`: `F (k X) = F X + F (k α)` for every natural `k ≥ 1` and every `X ≥ α`
+
+The result is the existence of `λ > 0` (`lam`) with `F X = λ log₂ (X / α)` for every `X ≥ α`. -/
 theorem logOuter_of_multipliers (hAO : AdditiveOuter) {F : ℝ → ℝ} {α : ℝ} (hα : 0 < α)
     (hc : ContinuousOn F (Ici α)) (hmono : StrictMonoOn F (Ici α))
     (hmul : ∀ k : ℕ, 1 ≤ k → ∀ X : ℝ, α ≤ X → F (k * X) = F X + F (k * α)) :

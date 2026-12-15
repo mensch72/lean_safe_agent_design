@@ -24,11 +24,25 @@ section Static
 
 variable {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type}
 
-/-- **a static model**: every state is terminal, so no event ever happens -/
+/-- **a static model**: every state is terminal, so no event ever happens.
+
+* `K`, `n`, `St`, `Ar`, `Ah`, `Γ`: the parameters of the model (implicit): the scalars, the number
+  of humans, the states, the robot's actions, the humans' actions, the goal labels
+* `M`: the model of the Round domain
+
+The result is the proposition that every state of `M` is terminal. -/
 def IsStatic {St Ar Ah Γ : Type} (M : RoundModel n St Ar Ah Γ K) : Prop :=
   ∀ s, M.terminal s = true
 
-/-- the number of goals of the human `h` that contain the state `s` -/
+/-- the number of goals of the human `h` that contain the state `s`: `|{g ∈ 𝒢_h : s ∈ g}|`,
+counted in the list `M.goals h` (with repetitions, if any).
+
+* `K`, `n`, `St`, `Ar`, `Ah`, `Γ`: the parameters of the model (implicit), as in `IsStatic`
+* `M`: the model of the Round domain
+* `h`: the human whose goals are counted
+* `s`: the state
+
+The result is a natural number. -/
 def goalCount {St Ar Ah Γ : Type} (M : RoundModel n St Ar Ah Γ K) (h : Fin n) (s : St) : ℕ :=
   ((M.goals h).filter fun g => M.target g s).length
 
@@ -36,7 +50,19 @@ def goalCount {St Ar Ah Γ : Type} (M : RoundModel n St Ar Ah Γ K) (h : Fin n) 
 component moves, the second stays at its state; a goal is a pair of goals, attained where the
 first part holds at the first state and the second part at the second; the believed behaviour
 of the humans and the robot's menus are those of the first component; the weight on the states
-is the product of the weights -/
+is the product of the weights.  Mathematically the product model `M₁ × M₂` on the states
+`St₁ × St₂` with the goal labels `Γ₁ × Γ₂`, `(g₁, g₂)` attained at `(s₁, s₂)` when `g₁` is at `s₁`
+and `g₂` at `s₂`.
+
+* `K`, `n`: the scalars and the number of humans, common to both models (implicit)
+* `St₁`, `Ar₁`, `Ah₁`, `Γ₁`: the states, actions of the robot and of the humans, and goal labels
+  of the first model (implicit)
+* `St₂`, `Ar₂`, `Ah₂`, `Γ₂`: the same of the second model (implicit); only `St₂` and `Γ₂` are read
+* `[Mul K]`: the product of weights, for the weight on the pairs of states
+* `M₁`: the first component, which moves
+* `M₂`: the second component, which stays at its state (meant to be static)
+
+The result is a model of the Round domain on the pairs of states. -/
 def prodStatic [Mul K] (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K) (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) :
     RoundModel n (St₁ × St₂) Ar₁ Ah₁ (Γ₁ × Γ₂) K where
   terminal := fun s => M₁.terminal s.1
@@ -50,14 +76,31 @@ def prodStatic [Mul K] (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K) (M₂ : R
   joint := fun s => M₁.joint s.1
   weight := M₁.weight.prod M₂.weight
 
-/-- the robot's policy on the product with a static model: that of the first component -/
+/-- the robot's policy on the product with a static model: that of the first component, read at
+the first state of the pair.
+
+* `K`: the scalars (implicit)
+* `St₁`, `Ar₁`: the states and the robot's actions of the first component (implicit)
+* `St₂`: the states of the second component (implicit)
+* `π₁`: the robot's policy on the first component
+
+The result is a policy on the pairs of states, `(s₁, s₂) ↦ π₁ s₁`. -/
 def staticPolicy {St₂ : Type} (π₁ : St₁ → FinDist K Ar₁) : St₁ × St₂ → FinDist K Ar₁ :=
   fun s => π₁ s.1
 
 /-- **the product with a static model does not lead out of the Round domain**: the laws of the
 form and the believed behaviours are those of the first component, the goal lists are products of
 lists without repetitions, and a pair of goals that contain the two states covers the pair.  The
-second component need not be static. -/
+second component need not be static.
+
+* `K`, `n`: the scalars and the number of humans (implicit)
+* `St₁`, `Ar₁`, `Ah₁`, `Γ₁`, `St₂`, `Ar₂`, `Ah₂`, `Γ₂`: the parameters of the two models
+  (implicit), as in `prodStatic`
+* `[Semiring K]`, `[PartialOrder K]`: the operations and order of the weights that `WF` reads
+* `M₁`, `M₂`: the two components
+* `h₁`, `h₂`: `M₁` and `M₂` satisfy the laws of the Round domain (`WF`)
+
+The result is that `M₁.prodStatic M₂` satisfies the laws of the Round domain. -/
 theorem prodStatic_wf [Semiring K] [PartialOrder K] (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K)
     (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) (h₁ : M₁.WF) (h₂ : M₂.WF) : (M₁.prodStatic M₂).WF := by
   refine ⟨⟨fun s hs => h₁.form.robotMenu_ok s.1 hs, fun s hs => h₁.form.humanMenu_ok s.1 hs,
@@ -85,7 +128,18 @@ state `inr 2` with probability `1 − p − q`; from `inr 1` it moves to `s₀` 
 `ah` are the single actions at the new states, and every joint law there is the point mass on
 the joint action in which each human plays `ah`.  Every human has three new goals `inr i`, each
 attained at the new state `inr i` only; the believed behaviour under a new goal at an old state
-is that under no goal.  The new states get the weight 1, as in `RoundModel.delay`. -/
+is that under no goal.  The new states get the weight 1, as in `RoundModel.delay`.
+
+* `K`, `n`, `St`, `Ar`, `Ah`, `Γ`: the parameters of the model (implicit), as in `IsStatic`
+* `[Ring K]`: the operations of the weights; `1 − p − q` needs a subtraction
+* `M`: the model to which the gadget is added
+* `s₀`: the old state before which the gadget delays
+* `p`: the probability of moving from `inr 0` to `s₀` at once
+* `q`: the probability of moving from `inr 0` to `inr 1`, which moves to `s₀` one step later
+* `ar`: the robot's single action at the new states
+* `ah`: each human's single action at the new states
+
+The result is a model on the states `St ⊕ Fin 3` with the goal labels `Γ ⊕ Fin 3`. -/
 def gadget [Ring K] (M : RoundModel n St Ar Ah Γ K) (s₀ : St) (p q : K) (ar : Ar) (ah : Ah) :
     RoundModel n (St ⊕ Fin 3) Ar Ah (Γ ⊕ Fin 3) K where
   terminal := fun
@@ -123,13 +177,30 @@ def gadget [Ring K] (M : RoundModel n St Ar Ah Γ K) (s₀ : St) (p q : K) (ar :
     | .inr _ => FinDist.pure (List.replicate n ah)
   weight := ⟨[(.inr 0, 1), (.inr 1, 1), (.inr 2, 1)] ++ (M.weight.map Sum.inl).entries⟩
 
-/-- the robot's policy on the model with a gadget -/
+/-- the robot's policy on the model with a gadget: `πr` at the old states, the point mass on
+`ar` at the new ones.
+
+* `K`: the scalars (implicit)
+* `St`, `Ar`: the states and the robot's actions of the old model (implicit)
+* `[One K]`: the weight 1 of the point mass
+* `πr`: the robot's policy on the old model
+* `ar`: the robot's single action at the new states
+
+The result is a policy on the states `St ⊕ Fin 3`. -/
 def gadgetPolicy [One K] (πr : St → FinDist K Ar) (ar : Ar) : St ⊕ Fin 3 → FinDist K Ar
   | .inl s => πr s
   | .inr _ => FinDist.pure ar
 
 /-- the joint action in which every human plays `ah` is a joint action at a state whose human
-menus are `[ah]` -/
+menus are `[ah]`.
+
+* `K`, `n`, `St`, `Ar`, `Ah`, `Γ`: the parameters of the model (implicit), as in `IsStatic`
+* `M`: the model
+* `s`: the state
+* `ah`: the action
+* `hm`: every human's menu at `s` is `[ah]`
+
+The result is that `List.replicate n ah` is a joint action at `s` (`JointAction`). -/
 theorem jointAction_replicate (M : RoundModel n St Ar Ah Γ K) (s : St) (ah : Ah)
     (hm : ∀ h, M.humanMenu h s = [ah]) : M.toRoundForm.JointAction s (List.replicate n ah) := by
   refine ⟨List.length_replicate, by simp, fun h a ha => ?_⟩
@@ -139,7 +210,19 @@ theorem jointAction_replicate (M : RoundModel n St Ar Ah Γ K) (s : St) (ah : Ah
   · cases ha; exact List.mem_singleton.2 rfl
 
 /-- **the delay gadget does not lead out of the Round domain** if its probabilities are those of
-a law: `0 ≤ p`, `0 ≤ q`, `p + q ≤ 1`.  The new states are covered by the new goals. -/
+a law: `0 ≤ p`, `0 ≤ q`, `p + q ≤ 1`.  The new states are covered by the new goals.
+
+* `K`, `n`, `St`, `Ar`, `Ah`, `Γ`: the parameters of the model (implicit), as in `IsStatic`
+* `[Ring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: the weights form an ordered ring
+* `M`: the model
+* `hM`: `M` satisfies the laws of the Round domain (`WF`)
+* `s₀`: the state before which the gadget delays
+* `p`, `q`: the two probabilities of the gadget
+* `hp`, `hq`: `0 ≤ p` and `0 ≤ q`
+* `hpq`: `p + q ≤ 1`
+* `ar`, `ah`: the single actions of the robot and of each human at the new states
+
+The result is that `M.gadget s₀ p q ar ah` satisfies the laws of the Round domain. -/
 theorem gadget_wf [Ring K] [PartialOrder K] [IsOrderedRing K] (M : RoundModel n St Ar Ah Γ K)
     (hM : M.WF) (s₀ : St) {p q : K} (hp : 0 ≤ p) (hq : 0 ≤ q) (hpq : p + q ≤ 1) (ar : Ar)
     (ah : Ah) : (M.gadget s₀ p q ar ah).WF := by

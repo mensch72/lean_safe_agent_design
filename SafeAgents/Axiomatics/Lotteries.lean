@@ -60,44 +60,87 @@ open Set
 
 /-! ### Mass, expectation, mixtures -/
 
-/-- the mass `∑ₓ ℓ x` is additive -/
+/-- the mass `∑ₓ ℓ x` is additive: `|ℓ₁ + ℓ₂| = |ℓ₁| + |ℓ₂|`, the mass of a finitely supported
+weight `ℓ` being its total weight `ℓ.sum fun _ w => w`.
+
+* `ℓ₁`, `ℓ₂`: the two finitely supported weights on the real line that are added
+
+The result is the equation of the mass of the sum with the sum of the masses. -/
 theorem lotteryMass_add (ℓ₁ ℓ₂ : ℝ →₀ ℝ) :
     ((ℓ₁ + ℓ₂).sum fun _ w => w) = (ℓ₁.sum fun _ w => w) + ℓ₂.sum fun _ w => w :=
   Finsupp.sum_add_index' (fun _ => rfl) fun _ _ _ => rfl
 
-/-- the mass of a difference -/
+/-- the mass of a difference: `|ℓ₁ - ℓ₂| = |ℓ₁| - |ℓ₂|`.
+
+* `ℓ₁`, `ℓ₂`: the finitely supported weights; `ℓ₂` is subtracted from `ℓ₁`
+
+The result is the equation of the mass of the difference with the difference of the masses. -/
 theorem lotteryMass_sub (ℓ₁ ℓ₂ : ℝ →₀ ℝ) :
     ((ℓ₁ - ℓ₂).sum fun _ w => w) = (ℓ₁.sum fun _ w => w) - ℓ₂.sum fun _ w => w :=
   Finsupp.sum_sub_index fun _ _ _ => rfl
 
-/-- the mass is homogeneous -/
+/-- the mass is homogeneous: `|r ℓ| = r |ℓ|`.
+
+* `r`: the real factor
+* `ℓ`: the finitely supported weight that is scaled
+
+The result is the equation of the mass of `r • ℓ` with `r` times the mass of `ℓ`. -/
 theorem lotteryMass_smul (r : ℝ) (ℓ : ℝ →₀ ℝ) :
     ((r • ℓ).sum fun _ w => w) = r * ℓ.sum fun _ w => w := by
   rw [Finsupp.sum_smul_index' fun _ => rfl, Finsupp.mul_sum]
   rfl
 
-/-- the mass of one atom -/
+/-- the mass of one atom: the weight `w δ_x` (`Finsupp.single x w`) has mass `w`.
+
+* `x`: the point of the atom
+* `w`: its weight
+
+The result is the equation of the mass with `w`. -/
 theorem lotteryMass_single (x w : ℝ) : ((Finsupp.single x w).sum fun _ v => v) = w :=
   Finsupp.sum_single_index rfl
 
-/-- the expectation `∑ₓ ℓ x · f x` is additive in the lottery -/
+/-- the expectation `∑ₓ ℓ x · f x` is additive in the lottery:
+`E_{ℓ₁ + ℓ₂} f = E_{ℓ₁} f + E_{ℓ₂} f`.
+
+* `f`: the real function whose expectation is taken
+* `ℓ₁`, `ℓ₂`: the finitely supported weights that are added
+
+The result is the equation of the expectation under the sum with the sum of the expectations. -/
 theorem lotteryExp_add (f : ℝ → ℝ) (ℓ₁ ℓ₂ : ℝ →₀ ℝ) :
     ((ℓ₁ + ℓ₂).sum fun x w => w * f x) =
       (ℓ₁.sum fun x w => w * f x) + ℓ₂.sum fun x w => w * f x :=
   Finsupp.sum_add_index' (fun _ => zero_mul _) fun _ _ _ => add_mul _ _ _
 
-/-- the expectation is homogeneous in the lottery -/
+/-- the expectation is homogeneous in the lottery: `E_{r ℓ} f = r E_ℓ f`.
+
+* `f`: the real function whose expectation is taken
+* `r`: the real factor
+* `ℓ`: the finitely supported weight that is scaled
+
+The result is the equation of the expectation under `r • ℓ` with `r` times that under `ℓ`. -/
 theorem lotteryExp_smul (f : ℝ → ℝ) (r : ℝ) (ℓ : ℝ →₀ ℝ) :
     ((r • ℓ).sum fun x w => w * f x) = r * ℓ.sum fun x w => w * f x := by
   rw [Finsupp.sum_smul_index' fun _ => zero_mul _, Finsupp.mul_sum]
   simp only [smul_eq_mul, mul_assoc]
 
-/-- the expectation under one atom -/
+/-- the expectation under one atom: `E_{w δ_x} f = w f(x)`.
+
+* `f`: the real function whose expectation is taken
+* `x`: the point of the atom
+* `w`: its weight
+
+The result is the equation of the expectation with `w * f x`. -/
 theorem lotteryExp_single (f : ℝ → ℝ) (x w : ℝ) :
     ((Finsupp.single x w).sum fun y v => v * f y) = w * f x :=
   Finsupp.sum_single_index (zero_mul _)
 
-/-- a sure outcome in `S` is a lottery on `S` -/
+/-- a sure outcome in `S` is a lottery on `S`: `δ_x ∈ finLotteries S`.
+
+* `S`: the set of outcomes
+* `x`: the outcome
+* `hx`: `x` is in `S`
+
+The result is that the point mass at `x` (`Finsupp.single x 1`) is a lottery on `S`. -/
 theorem single_mem_finLotteries {S : Set ℝ} {x : ℝ} (hx : x ∈ S) :
     Finsupp.single x 1 ∈ finLotteries S := by
   refine ⟨fun z => ?_, lotteryMass_single x 1, fun z hz => ?_⟩
@@ -107,7 +150,15 @@ theorem single_mem_finLotteries {S : Set ℝ} {x : ℝ} (hx : x ∈ S) :
     rw [Finset.mem_singleton] at this
     exact this ▸ hx
 
-/-- a mixture `α ℓ₁ + (1 − α) ℓ₂`, `α ∈ [0, 1]`, of two lotteries on `S` is one -/
+/-- a mixture `α ℓ₁ + (1 − α) ℓ₂`, `α ∈ [0, 1]`, of two lotteries on `S` is one.
+
+* `S`: the set of outcomes
+* `ℓ₁`, `ℓ₂`: the two lotteries that are mixed
+* `h₁`, `h₂`: `ℓ₁` and `ℓ₂` are lotteries on `S`
+* `α`: the weight of `ℓ₁` in the mixture
+* `hα`: `α ∈ [0, 1]`
+
+The result is that the mixture is a lottery on `S`. -/
 theorem mix_mem_finLotteries {S : Set ℝ} {ℓ₁ ℓ₂ : ℝ →₀ ℝ} (h₁ : ℓ₁ ∈ finLotteries S)
     (h₂ : ℓ₂ ∈ finLotteries S) {α : ℝ} (hα : α ∈ Icc (0 : ℝ) 1) :
     α • ℓ₁ + (1 - α) • ℓ₂ ∈ finLotteries S := by
@@ -122,7 +173,12 @@ theorem mix_mem_finLotteries {S : Set ℝ} {ℓ₁ ℓ₂ : ℝ →₀ ℝ} (h�
     · exact s₁ z (Finsupp.support_smul h)
     · exact s₂ z (Finsupp.support_smul h)
 
-/-- a lottery on `S` is a lottery on every larger set -/
+/-- a lottery on `S` is a lottery on every larger set.
+
+* `S`, `T`: the smaller and the larger set of outcomes
+* `h`: `S ⊆ T`
+
+The result is the inclusion `finLotteries S ⊆ finLotteries T`. -/
 theorem finLotteries_mono {S T : Set ℝ} (h : S ⊆ T) : finLotteries S ⊆ finLotteries T :=
   fun _ hℓ => ⟨hℓ.1, hℓ.2.1, fun x hx => h (hℓ.2.2 x hx)⟩
 
@@ -132,7 +188,17 @@ theorem finLotteries_mono {S T : Set ℝ} (h : S ⊆ T) : finLotteries S ⊆ fin
 
 A standard step towards the expected-utility theorem; not in Mathlib. Used by F5 on `[b, c]`. New
 here: the statement and the proof (`M_t` beats `M_0 = ℓ₂` by independence with the common part
-`ℓ₂`, and `M_s`, `s < t`, is the mixture of `ℓ₂` and `M_t` with weight `s / t` on `M_t`). -/
+`ℓ₂`, and `M_s`, `s < t`, is the mixture of `ℓ₂` and `M_t` with weight `s / t` on `M_t`).
+
+* `S`: the set of outcomes
+* `Φ`: the real function of lotteries (the preference's value)
+* `hind`: the independence of `QuasiArithRepLottery` on `S`: for lotteries `ℓ₁`, `ℓ₂`, `ρ` on `S`
+  and `α ∈ (0, 1)`, `Φ ℓ₁ ≤ Φ ℓ₂` if and only if `Φ (α ℓ₁ + (1 - α) ρ) ≤ Φ (α ℓ₂ + (1 - α) ρ)`
+* `ℓ₁`, `ℓ₂`: the better and the worse lottery
+* `h₁`, `h₂`: `ℓ₁` and `ℓ₂` are lotteries on `S`
+* `h`: `Φ ℓ₂ < Φ ℓ₁`
+
+The result is that `t ↦ Φ (t ℓ₁ + (1 − t) ℓ₂)` is strictly increasing on `[0, 1]`. -/
 theorem mix_strictMonoOn {S : Set ℝ} {Φ : (ℝ →₀ ℝ) → ℝ}
     (hind : ∀ ℓ₁ ∈ finLotteries S, ∀ ℓ₂ ∈ finLotteries S, ∀ ρ ∈ finLotteries S,
       ∀ α ∈ Ioo (0 : ℝ) 1,
@@ -170,7 +236,12 @@ theorem mix_strictMonoOn {S : Set ℝ} {Φ : (ℝ →₀ ℝ) → ℝ}
 
 /-- **the image `T δ_x` of a sure outcome**: `δ_x` outside `(b, c)`; for `x ∈ (b, c)`, the mixture
 `t δ_c + (1 − t) δ_b` with `t = (x − b) / (c − b)`, whose mean is `x` (the note's Section 3,
-item (H), with `b = γ_C`, `c = 1`) -/
+item (H), with `b = γ_C`, `c = 1`).
+
+* `b`, `c`: the ends of the gap `(b, c)`
+* `x`: the outcome whose image is taken
+
+The result is a finitely supported weight on ℝ, a lottery on `{x}` or on `{b, c}`. -/
 noncomputable def gapLottery (b c x : ℝ) : ℝ →₀ ℝ :=
   if b < x ∧ x < c then
     ((x - b) / (c - b)) • Finsupp.single c 1 + (1 - (x - b) / (c - b)) • Finsupp.single b 1
@@ -179,20 +250,44 @@ noncomputable def gapLottery (b c x : ℝ) : ℝ →₀ ℝ :=
 /-- **the map `T` of the note's Section 3, item (H)**: the linear map on finitely supported
 weights with `T δ_x = gapLottery b c x`, an instance of Mathlib's `Finsupp.linearCombination`.
 For `a ≤ b < c` it maps the lotteries on `[a, c]` to lotteries on `[a, b] ∪ {c}`
-(`gapRetract_mem`) and fixes these (`gapRetract_eq_self`). -/
+(`gapRetract_mem`) and fixes these (`gapRetract_eq_self`).  Mathematically
+`T ℓ = ∑ₓ ℓ(x) T δ_x`.
+
+* `b`, `c`: the ends of the gap `(b, c)` whose points are spread to `b` and `c`
+
+The result is a real-linear map from the finitely supported weights on ℝ to themselves. -/
 noncomputable def gapRetract (b c : ℝ) : (ℝ →₀ ℝ) →ₗ[ℝ] ℝ →₀ ℝ :=
   Finsupp.linearCombination ℝ (gapLottery b c)
 
-/-- `T δ_x` -/
+/-- `T δ_x`: the image of a sure outcome under `gapRetract b c` is `gapLottery b c x`.
+
+* `b`, `c`: the ends of the gap
+* `x`: the outcome
+
+The result is the equation `T δ_x = gapLottery b c x`. -/
 theorem gapRetract_single (b c x : ℝ) :
     gapRetract b c (Finsupp.single x 1) = gapLottery b c x := by
   rw [gapRetract, Finsupp.linearCombination_single, one_smul]
 
-/-- outside `(b, c)`, `T δ_x = δ_x` -/
+/-- outside `(b, c)`, `T δ_x = δ_x`.
+
+* `b`, `c`: the ends of the gap
+* `x`: the outcome
+* `h`: `x` is not in `(b, c)`
+
+The result is the equation `gapLottery b c x = δ_x`. -/
 theorem gapLottery_of_not {b c x : ℝ} (h : ¬(b < x ∧ x < c)) :
     gapLottery b c x = Finsupp.single x 1 := ite_eq_right h
 
-/-- on `[b, c]`, `T δ_x` is the mixture of `δ_c` and `δ_b` with weight `(x − b) / (c − b)` -/
+/-- on `[b, c]`, `T δ_x` is the mixture of `δ_c` and `δ_b` with weight `(x − b) / (c − b)`
+(also at the ends `x = b` and `x = c`, where the mixture is `δ_b` or `δ_c`).
+
+* `b`, `c`: the ends of the gap
+* `x`: the outcome
+* `hbc`: `b < c`
+* `hx`: `x ∈ [b, c]`
+
+The result is the equation of `gapLottery b c x` with that mixture. -/
 theorem gapLottery_Icc {b c x : ℝ} (hbc : b < c) (hx : x ∈ Icc b c) :
     gapLottery b c x =
       ((x - b) / (c - b)) • Finsupp.single c 1 + (1 - (x - b) / (c - b)) • Finsupp.single b 1 := by
@@ -206,7 +301,13 @@ theorem gapLottery_Icc {b c x : ℝ} (hbc : b < c) (hx : x ∈ Icc b c) :
       have : x - b ≠ 0 := sub_ne_zero.2 hbc.ne'
       simp [div_self this]
 
-/-- `T` fixes the weights with no point in `(b, c)`, so the lotteries on `[a, b] ∪ {c}` -/
+/-- `T` fixes the weights with no point in `(b, c)`, so the lotteries on `[a, b] ∪ {c}`.
+
+* `b`, `c`: the ends of the gap
+* `ℓ`: the finitely supported weight
+* `h`: no point of the support of `ℓ` lies in `(b, c)`
+
+The result is the equation `gapRetract b c ℓ = ℓ`. -/
 theorem gapRetract_eq_self {b c : ℝ} {ℓ : ℝ →₀ ℝ} (h : ∀ x ∈ ℓ.support, ¬(b < x ∧ x < c)) :
     gapRetract b c ℓ = ℓ := by
   rw [gapRetract, Finsupp.linearCombination_apply]
@@ -214,7 +315,13 @@ theorem gapRetract_eq_self {b c : ℝ} {ℓ : ℝ →₀ ℝ} (h : ∀ x ∈ ℓ
   refine Finsupp.sum_congr fun x hx => ?_
   rw [gapLottery_of_not (h x hx), Finsupp.smul_single_one]
 
-/-- `T` commutes with mixtures (it is linear) -/
+/-- `T` commutes with mixtures (it is linear).
+
+* `b`, `c`: the ends of the gap
+* `α`: the weight of `ℓ₁` in the mixture (any real)
+* `ℓ₁`, `ℓ₂`: the finitely supported weights that are mixed
+
+The result is `T (α ℓ₁ + (1 − α) ℓ₂) = α T ℓ₁ + (1 − α) T ℓ₂`. -/
 theorem gapRetract_mix (b c α : ℝ) (ℓ₁ ℓ₂ : ℝ →₀ ℝ) :
     gapRetract b c (α • ℓ₁ + (1 - α) • ℓ₂) =
       α • gapRetract b c ℓ₁ + (1 - α) • gapRetract b c ℓ₂ := by
@@ -259,7 +366,15 @@ private theorem gapLottery_support {a b c : ℝ} (hab : a ≤ b) {x : ℝ} (hx :
     · exact Or.inl ⟨hx.1, hzb⟩
     · exact Or.inr (le_antisymm hx.2 (not_lt.1 fun h2 => h ⟨hzb, h2⟩))
 
-/-- `T` maps the lotteries on `[a, c]` to lotteries on `[a, b] ∪ {c}`, for `a ≤ b < c` -/
+/-- `T` maps the lotteries on `[a, c]` to lotteries on `[a, b] ∪ {c}`, for `a ≤ b < c`.
+
+* `a`, `b`, `c`: the lower end of the outcomes, and the ends of the gap
+* `hab`: `a ≤ b`
+* `hbc`: `b < c`
+* `ℓ`: the lottery that is mapped
+* `hℓ`: `ℓ` is a lottery on `[a, c]`
+
+The result is that `gapRetract b c ℓ` is a lottery on `[a, b] ∪ {c}`. -/
 theorem gapRetract_mem {a b c : ℝ} (hab : a ≤ b) (hbc : b < c) {ℓ : ℝ →₀ ℝ}
     (hℓ : ℓ ∈ finLotteries (Icc a c)) : gapRetract b c ℓ ∈ finLotteries (Icc a b ∪ {c}) := by
   obtain ⟨hn, hm, hs⟩ := hℓ
@@ -284,7 +399,14 @@ theorem gapRetract_mem {a b c : ℝ} (hab : a ≤ b) (hbc : b < c) {ℓ : ℝ �
 The note's Section 3, item (I), with `[a, c] = [0, 1]`: it turns the sets on which
 `QuasiArithRepLottery` gives `F` continuous and strictly increasing into the interval of
 `GACForm`. Not in Mathlib. New here: the statement and the proof (bounds from `f a ≤ f x ≤ f c`;
-every value is the expectation under a mixture of `δ_a` and `δ_c`). -/
+every value is the expectation under a mixture of `δ_a` and `δ_c`).
+
+* `f`: the real function whose expectations are taken
+* `a`, `c`: the ends of the interval of outcomes
+* `hac`: `a ≤ c`
+* `hf`: `f` is monotone on `[a, c]`
+
+The result is the equation of the image set with `[f a, f c]`. -/
 theorem lotteryExp_image_Icc {f : ℝ → ℝ} {a c : ℝ} (hac : a ≤ c) (hf : MonotoneOn f (Icc a c)) :
     (fun ℓ : ℝ →₀ ℝ => ℓ.sum fun x w => w * f x) '' finLotteries (Icc a c) =
       Icc (f a) (f c) := by
@@ -396,7 +518,21 @@ Step F5 of `notes/phase-a-gac-ip.md`, Section 9; Section 3, items (H) and (I). `
 `gapRetract b c` and `S = [a, c]`, and `lotteryExp_image_Icc` gives the interval of `F`. For step
 T1 with `a = 0`, `b = γ_C`, `c = 1` and `Φ` the capability of a realised law (`GACForm`); the
 independence comes from `lotteryIndep_of_replace` (F6). Not in Mathlib. New here: the statement
-and the proof. -/
+and the proof.
+
+* `hQ`: the named hypothesis Q1 for lotteries (`QuasiArithRepLottery`)
+* `a`, `b`, `c`: the outcomes are `V = [a, b] ∪ {c}`, with the gap `(b, c)`
+* `hab`: `a ≤ b`
+* `hbc`: `b < c`
+* `Φ`: the real function of lotteries whose form is found
+* `hmono`: `Φ` is strictly increasing on the sure outcomes `δ_x`, `x ∈ V`
+* `hcont`: `x ↦ Φ δ_x` is continuous on `[a, b]`
+* `hmix`: `α ↦ Φ (α ℓ₁ + (1 − α) ℓ₂)` is continuous on `[0, 1]` for lotteries `ℓ₁`, `ℓ₂` on `V`
+* `hind`: independence on `V`: for lotteries `ℓ₁`, `ℓ₂`, `ρ` on `V` and `α ∈ (0, 1)`,
+  `Φ ℓ₁ ≤ Φ ℓ₂` if and only if `Φ (α ℓ₁ + (1 − α) ρ) ≤ Φ (α ℓ₂ + (1 − α) ρ)`
+
+The result is the existence of `f` and `F` as above with `Φ ℓ = F (E_ℓ f)` for every lottery
+`ℓ` on `V`. -/
 theorem lotteryRep_gap (hQ : QuasiArithRepLottery) {a b c : ℝ} (hab : a ≤ b) (hbc : b < c)
     {Φ : (ℝ →₀ ℝ) → ℝ}
     (hmono : ∀ x ∈ Icc a b ∪ {c}, ∀ y ∈ Icc a b ∪ {c}, x < y →
@@ -447,7 +583,13 @@ private theorem eq_zero_of_mass_eq_zero {ρ : ℝ →₀ ℝ} (hρ : ∀ z, 0 �
   by_contra hne
   exact (mass_pos_of_ne_zero hρ hne).ne' h
 
-/-- the support of a sum of two non-negative measures is the union of the supports -/
+/-- the support of a sum of two non-negative measures is the union of the supports.
+
+* `μ`, `ν`: the two finitely supported weights
+* `hμ`, `hν`: their weights are non-negative
+* `z`: the point
+
+The result is that `z` is in the support of `μ + ν` exactly when it is in one of the two. -/
 private theorem mem_support_add_iff {μ ν : ℝ →₀ ℝ} (hμ : ∀ z, 0 ≤ μ z) (hν : ∀ z, 0 ≤ ν z)
     (z : ℝ) : z ∈ (μ + ν).support ↔ z ∈ μ.support ∨ z ∈ ν.support := by
   simp only [Finsupp.mem_support_iff, Finsupp.add_apply, ne_eq,
@@ -468,7 +610,15 @@ private theorem support_right_of_add_mem {S : Set ℝ} {μ ν : ℝ →₀ ℝ} 
     (hν : ∀ z, 0 ≤ ν z) (h : μ + ν ∈ finLotteries S) : ∀ z ∈ ν.support, z ∈ S :=
   fun z hz => h.2.2 z ((mem_support_add_iff hμ hν z).2 (Or.inr hz))
 
-/-- one atom of weight `w ≤ ρ x` taken out of `ρ` at `x` -/
+/-- one atom of weight `w ≤ ρ x` taken out of `ρ` at `x` leaves non-negative weights.
+
+* `ρ`: the finitely supported weight
+* `hρ`: its weights are non-negative
+* `x`: the point of the atom
+* `w`: the weight taken out
+* `hw`: `w ≤ ρ x`
+
+The result is that every weight of `ρ − w δ_x` is non-negative. -/
 private theorem sub_single_nonneg {ρ : ℝ →₀ ℝ} (hρ : ∀ z, 0 ≤ ρ z) {x w : ℝ} (hw : w ≤ ρ x) :
     ∀ z, 0 ≤ (ρ - Finsupp.single x w) z := by
   intro z
@@ -497,7 +647,15 @@ private theorem support_sub_single_ssubset {ρ : ℝ →₀ ℝ} {x : ℝ} (hx :
   rw [Finsupp.mem_support_iff, Finsupp.sub_apply, Finsupp.single_eq_same, sub_self] at this
   exact this rfl
 
-/-- F6 by induction on the sizes of the two supports -/
+/-- F6 by induction on the sizes of the two supports: `replace_common_part` for the common parts
+`ρ`, `ρ'` whose supports have at most `N` points together.
+
+* `S`: the set of outcomes
+* `Φ`: the real function of lotteries
+* `hrep`: the replacement of one atom, as in `replace_common_part`
+
+The result is, for every bound `N` and all `μ₁`, `μ₂`, `ρ`, `ρ'` with the hypotheses of
+`replace_common_part` and `|supp ρ| + |supp ρ'| ≤ N`, the conclusion of that theorem. -/
 private theorem replace_aux {S : Set ℝ} {Φ : (ℝ →₀ ℝ) → ℝ}
     (hrep : ∀ (μ₁ μ₂ : ℝ →₀ ℝ) (p x x' : ℝ), 0 < p → (∀ z, 0 ≤ μ₁ z) → (∀ z, 0 ≤ μ₂ z) →
       μ₁ + Finsupp.single x p ∈ finLotteries S → μ₂ + Finsupp.single x p ∈ finLotteries S →
@@ -605,7 +763,21 @@ with `S = [0, γ_C] ∪ {1}`, where every lottery on `S` is realised (V2), so th
 hypothesis. Not in Mathlib. New here: the statement and the proof, by a coupling built one atom
 at a time: the weight `min (ρ x) (ρ' y)` moves from a point `x` of `ρ` to a point `y` of `ρ'`,
 and one of the two supports shrinks; the intermediate laws are lotteries on `S` since all parts
-are non-negative. -/
+are non-negative.
+
+* `S`: the set of outcomes
+* `Φ`: the real function of lotteries
+* `hrep`: the replacement of one atom: for non-negative `μ₁`, `μ₂`, `p > 0` and points `x`, `x'`
+  with the four laws `μᵢ + p δ_x`, `μᵢ + p δ_{x'}` lotteries on `S`,
+  `Φ (μ₁ + p δ_x) < Φ (μ₂ + p δ_x)` if and only if `Φ (μ₁ + p δ_{x'}) < Φ (μ₂ + p δ_{x'})`
+* `μ₁`, `μ₂`: the two parts that differ
+* `ρ`, `ρ'`: the common part and its replacement
+* `hμ₁`, `hμ₂`, `hρ`, `hρ'`: the weights of `μ₁`, `μ₂`, `ρ`, `ρ'` are non-negative
+* `hm`: `ρ` and `ρ'` have the same mass
+* `h₁`, `h₂`: `μ₁ + ρ` and `μ₂ + ρ` are lotteries on `S`
+* `h₁'`, `h₂'`: `μ₁ + ρ'` and `μ₂ + ρ'` are lotteries on `S`
+
+The result is `Φ (μ₁ + ρ) < Φ (μ₂ + ρ) ↔ Φ (μ₁ + ρ') < Φ (μ₂ + ρ')`. -/
 theorem replace_common_part {S : Set ℝ} {Φ : (ℝ →₀ ℝ) → ℝ}
     (hrep : ∀ (μ₁ μ₂ : ℝ →₀ ℝ) (p x x' : ℝ), 0 < p → (∀ z, 0 ≤ μ₁ z) → (∀ z, 0 ≤ μ₂ z) →
       μ₁ + Finsupp.single x p ∈ finLotteries S → μ₂ + Finsupp.single x p ∈ finLotteries S →
@@ -634,7 +806,14 @@ and `α ∈ (0, 1)`, `Φ ℓ₁ ≤ Φ ℓ₂` if and only if `Φ (α ℓ₁ + (
 `(1 − t + s) ℓ₁` (F6) gives the lag condition of F1, so the sign of `u d − u 0` is that of
 `u 1 − u 0` (`lagSign_le_iff`); replacing the common part `(1 − α) ρ` by `(1 − α) ℓ₁` gives
 `M_0` and `M_α`. For step T1, with F5. Not in Mathlib. New here: the statement and the proof,
-which follows the note. -/
+which follows the note.
+
+* `S`: the set of outcomes
+* `Φ`: the real function of lotteries
+* `hrep`: the replacement of one atom, as in `replace_common_part`
+* `hmix`: `α ↦ Φ (α ℓ₁ + (1 − α) ℓ₂)` is continuous on `[0, 1]` for lotteries `ℓ₁`, `ℓ₂` on `S`
+
+The result is the independence hypothesis of `QuasiArithRepLottery` on `S`, as stated above. -/
 theorem lotteryIndep_of_replace {S : Set ℝ} {Φ : (ℝ →₀ ℝ) → ℝ}
     (hrep : ∀ (μ₁ μ₂ : ℝ →₀ ℝ) (p x x' : ℝ), 0 < p → (∀ z, 0 ≤ μ₁ z) → (∀ z, 0 ≤ μ₂ z) →
       μ₁ + Finsupp.single x p ∈ finLotteries S → μ₂ + Finsupp.single x p ∈ finLotteries S →
