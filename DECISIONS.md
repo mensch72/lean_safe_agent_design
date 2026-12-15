@@ -2450,6 +2450,11 @@ Applied under the standing rule (15 December 2026; third round, level P): `Findi
 on `SMGACPowForm`/`TickGACPowForm` and formula (2) (`SMIPPaperForm`, `TickIPPaperForm`); `SMP8Z`
 and `TickP8Z` take `P = Ψ(I)` at the products of (P8-Z) (`SMPPOfIPPar`, `TickPPOfIPPar`).
 
+Applied under the standing rule (15 December 2026; the same slip as ruling 100; fourth round):
+`SMPPSumForm` and `TickPPSumForm` ask `Continuous f` and `StrictMonoOn F` on the set of the sums
+over the realised profiles, not `StrictMono F` on the whole line; the EMPO paper's P meets the
+corrected form (`f x = −2^(−ξ x)`, `F y = −ld(−y)` on the negative sums) [by hand].
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

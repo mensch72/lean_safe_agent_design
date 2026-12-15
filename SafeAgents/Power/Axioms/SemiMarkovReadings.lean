@@ -364,9 +364,17 @@ def AxiomP5aSM (C : GACObject K) (P : PPObject K) : Prop :=
       σ'.capv C h g x₁' = γ * σ'.capv C h g x₂') →
     σ.ppv P x₂ < σ'.ppv P x₂' → σ.ppv P x₁ < σ'.ppv P x₁'
 
-/-- the additive form (A-P) on the domain -/
+/-- the additive form (A-P) on the domain: `P = F (∑_h f(I_h))` on realised profiles, with `f`
+continuous on the line (the individual powers range over it) and `F` strictly increasing on the
+set of the sums that the realised profiles give.  The EMPO paper's `P` has it with
+`f x = −2^(−ξ x)` and `F y = −ld(−y)` on the negative sums.  Corrected 15 December 2026 (standing
+rule, `HANDOVER.md`, Section 7; the same slip as ruling 100): the moved text asked `StrictMono F`
+on the whole line and nothing of `f`; the paper's `F`, unbounded as `y → 0⁻`, is not
+strictly increasing on the whole line. -/
 def SMPPSumForm (I : IPObject ℝ) (P : PPObject ℝ) (f F : ℝ → ℝ) : Prop :=
-  StrictMono F ∧ ∀ (m : Multiset ℝ) (v : ℝ), SMPPAt I P m v → v = F (m.map f).sum
+  Continuous f ∧
+    StrictMonoOn F {y | ∃ (m : Multiset ℝ) (v : ℝ), SMPPAt I P m v ∧ (m.map f).sum = y} ∧
+    ∀ (m : Multiset ℝ) (v : ℝ), SMPPAt I P m v → v = F (m.map f).sum
 
 /-! ### (I7-Z), (PE3) and (P8-Z) on the timed part -/
 

@@ -182,10 +182,10 @@ counted human alike, and `SMIPPaperForm`, under which it moves every `I_h` by th
 (`notes/tick-domain.md`, Section 3.3, (M8); `notes/semi-markov-domain.md`, Section 6.1, (S5)).
 No named hypothesis: the translation step is to be proved directly, by the shift equation on a
 half-line (F3, `halfLine_affine` in `SafeAgents/Axiomatics/Steps.lean`), as step 4 of
-`notes/phase-a-gac-ip.md`, Section 6, does.  The translation theorem `InvariantGeneratorShift`
-is not taken: it asks `f` continuous and strictly increasing on the line, which `SMPPSumForm`
-does not give.  Nor does it give the continuity that F3 asks; whether the realised profiles give
-it is open (`notes/phase-a-gac-ip.md`, Section 12). -/
+`notes/phase-a-gac-ip.md`, Section 6, does; the continuity of `f` that it needs is part of
+`SMPPSumForm` since its correction of 15 December 2026.  The translation theorem
+`InvariantGeneratorShift` is not taken: it asks `f` strictly increasing on the line, which
+`SMPPSumForm` does not give (`notes/phase-a-gac-ip.md`, Section 12). -/
 def FindingP5aExpSM : Prop :=
   ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (f F : ℝ → ℝ), SMGACPowForm C →
     SMIPPaperForm C I → SMPPSumForm I P f F → AxiomP5aSM C P →

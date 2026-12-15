@@ -123,7 +123,9 @@ texts); gate 4040 declarations in `SafeAgents.*`, 2316 in `Trial.*`; note `notes
 plan layout table amended (Section 7.3). Open from the move: whether the four named hypotheses in
 `Axiomatics/Classical`, implied by their sources but not stated exactly as there (rule 8a), stay
 until Phase A replaces them (ruling 99). Next: S3P's findings on the trial
-statements, then the proofs step by step (`notes/phase-a-gac-ip.md`, Section 9).
+statements: **done** in four rounds (agent S3Q, `a89de42`, `82fe893`, `bb8161e` and the
+commit after; `notes/phase-a-gac-ip.md`, Section 12; rulings 100 and the Applied lines after it).
+Next: the proofs step by step (`notes/phase-a-gac-ip.md`, Section 9: R0 to R3, then T1 to T7).
 **Stage 3, Phase A started** (the user: "go on autonomously unless i need to decide anything").
 Plan task 3.8 aligned with rulings 82 to 85 (`9a40d9b`). **Running** (private briefs
 `drafts/briefs-2026-12-15/`, with `common-rules.md`): agent S3M, step 1 of Phase A, the move of

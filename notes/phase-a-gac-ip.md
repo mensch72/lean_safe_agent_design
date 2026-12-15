@@ -405,7 +405,7 @@ a proof.
 ## 12. Record: the statements repaired (15 December 2026)
 
 The trial statements of Sections 4 to 8 and of rulings 97 and 98, repaired as statements only (no
-proof; a claim is a `def … : Prop` and adds no `sorry`). [checked], after each of the three
+proof; a claim is a `def … : Prop` and adds no `sorry`). [checked], after each of the four
 rounds below: `lake build Trial` completed; the warnings "declaration uses `sorry`" are 152, as
 before. The other marks are those of this note.
 
@@ -525,8 +525,29 @@ settled in the second round, under the same standing rule.
   `P = Ψ(I)` at the pairs of the proviso of every `ParAdm` product of (P8-Z); `SMP8Z` and
   `TickP8Z` take it.
 
-**Open, not settled by the rounds above.** The direct translation step, like F3, needs `f`
-continuous, and `SMPPSumForm` and `TickPPSumForm` give no regularity of `f` (only `F` strictly
-increasing). Whether the realised profiles force it (they compare sums of profiles of every
-size) is not examined; otherwise the claims need it as a hypothesis or in the forms, a choice
-for review (rule 37).
+**Open after the third round.** The direct translation step, like F3, needs `f` continuous, and
+`SMPPSumForm` and `TickPPSumForm` gave no regularity of `f` (only `F` strictly increasing).
+
+**Repaired, fourth round (15 December 2026)**, under the standing rule; the same slip as ruling
+100, in the library forms of (A-P), which this round alone changes in `SafeAgents/`.
+
+- *The slip* [by hand]: `SMPPSumForm` and `TickPPSumForm` asked `StrictMono F` on the whole line
+  and nothing of `f`. Written with `F` increasing, the EMPO paper's `P = −ld ∑_h 2^(−ξ I_h)` has
+  `f x = −2^(−ξ x)` and `F y = −ld(−y)` on the negative sums; that `F` is unbounded as `y → 0⁻`,
+  so no `F` strictly increasing on the whole line agrees with it there. That the paper's `P` has
+  no other such representation (`f` unique up to a positive factor, since the profiles have
+  different sizes) is [a sketch].
+- *The repair*: both forms now ask `Continuous f` (the individual powers range over the line,
+  and Q1, `QuasiArithRepSeq`, delivers continuous inner functions) and `StrictMonoOn F S`, with
+  `S` the set of the sums `(m.map f).sum` over the realised profiles (`SMPPAt`, `TickPPAt`). No
+  ruling or plan passage prescribes another form of (A-P); the Round form `PPExpForm` fixes the
+  inner function and asks `F` strictly decreasing on the positive reals.
+- *The paper's `P` meets the repaired form* [by hand]: on the domain the counted humans are the
+  relevant ones (`relevant_eq`), so `P = −ld ∑_h 2^(−ξ I_h)` over the profile. `f x = −2^(−ξ x)`
+  is continuous; every realised profile is non-empty (`humans ≠ []`), so its sum is negative,
+  `S ⊆ (−∞, 0)`; there `F y = −ld(−y)` is strictly increasing, and `F (∑_h f(I_h)) = P`.
+- *Trial users*: `FindingP5aExpSM` and `FindingP5aExpWC` are unchanged as statements; their
+  docstrings say that the continuity that F3 needs is now part of the form, and that
+  `InvariantGeneratorShift` is still not taken, since the form does not give `f` strictly
+  increasing. No other declaration uses the two forms. The change is listed in
+  `notes/phase-a-move.md`, Section 10.

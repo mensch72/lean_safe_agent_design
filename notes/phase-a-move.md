@@ -342,3 +342,8 @@ moved twice.
 
 - 15 December 2026, ruling 100: `SMIPSumForm` and `TickIPSumForm` ask `F` continuous and strictly
   increasing on the positive reals, not `StrictMono F` on the whole line (a slip of the trial).
+- 15 December 2026, under the standing rule (`HANDOVER.md`, Section 7; the same slip as ruling
+  100): `SMPPSumForm` and `TickPPSumForm` ask `f` continuous on the line and `F` strictly
+  increasing on the set of the sums of the realised profiles, not `StrictMono F` on the whole line
+  with nothing of `f`, which the EMPO paper's `P` cannot meet (`notes/phase-a-gac-ip.md`,
+  Section 12).

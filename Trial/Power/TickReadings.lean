@@ -190,9 +190,9 @@ coverage, and the shifts are realised.  Stated on the forms below (plan task 3.8
 specification cites the translation theorem; no named hypothesis is taken for it: the
 translation step is to be proved directly, by the shift equation on a half-line (F3,
 `halfLine_affine` in `SafeAgents/Axiomatics/Steps.lean`), as step 4 of
-`notes/phase-a-gac-ip.md`, Section 6, does.  `InvariantGeneratorShift` is not taken: it asks `f`
-continuous and strictly increasing on the line, which `TickPPSumForm` does not give.  Nor does
-it give the continuity that F3 asks; whether the realised profiles give it is open
+`notes/phase-a-gac-ip.md`, Section 6, does; the continuity of `f` that it needs is part of
+`TickPPSumForm` since its correction of 15 December 2026.  `InvariantGeneratorShift` is not
+taken: it asks `f` strictly increasing on the line, which `TickPPSumForm` does not give
 (`notes/phase-a-gac-ip.md`, Section 12). -/
 def FindingP5aExpWC : Prop :=
   ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (f F : ℝ → ℝ), TickGACPowForm C →
