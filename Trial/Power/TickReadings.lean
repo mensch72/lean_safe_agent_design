@@ -1,3 +1,4 @@
+import SafeAgents.Axiomatics.Classical
 import SafeAgents.Power.Axioms.TickReadings
 import Trial.Parallel.TickProduct
 import Trial.Power.TickModel
@@ -114,8 +115,11 @@ theorem FindingC4aC3t (C : GACObject K) :
 
 /-- **(M4), the first theorem at level C on the Tick domain**, as a claim: (C1c), (C2a), (C3-t),
 (C4-t) and (C5a) give the form `TickGACForm`.  The argument of the specification is a sketch and
-cites the theorem on quasi-arithmetic means. -/
+cites the theorem on quasi-arithmetic means (step 2 of (M4), the steps of duration 0, whose
+values fill `[0, 1]`), which enters as the named hypothesis `QuasiArithRepLottery` (plan rule 8a;
+added 15 December 2026). -/
 def TickFirstTheoremGAC : Prop :=
+  QuasiArithRepLottery →
   ∀ (C : GACObject ℝ), AxiomC1cTick C → AxiomC2aTick C →
     AxiomC3t C → AxiomC4t C → AxiomC5aTick C → TickGACForm C
 
@@ -156,8 +160,15 @@ def FindingP5aExpWC : Prop :=
 
 /-- **(M13), (PE3) on the Tick domain**, as a claim: (A-I) with (I7-Z) and (I5a) give
 `I = λ ld Σ C^ζ` with `ζ > 1` on every realised profile.  The argument (the change of step 2:
-the inner function is first multiplicative on `(0, γ_h]`) is by hand. -/
+the inner function is first multiplicative on `(0, γ_h]`) is by hand; its step 3, the outer
+function, is the logarithmic equation, which enters as the named hypothesis `AdditiveOuter`
+(plan rule 8a; added 15 December 2026).  Open (`notes/phase-a-gac-ip.md`, Section 12): as for
+`SMZ2`, the argument uses the EMPO paper's capability, which no hypothesis gives, and the sum
+form at products that `AxiomI7Z` asks only to be `ParAdm`; and `TickIPSumForm` asks `F` strictly
+increasing on the whole line, against the conclusion where profiles `{y}` with `y` near 0 are
+realised [by hand]. -/
 def TickZ2 : Prop :=
+  AdditiveOuter →
   ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ),
     TickIPSumForm C I f F → AxiomI7Z I → AxiomI5aTick C I →
     ∃ lam ζ : ℝ, 0 < lam ∧ 1 < ζ ∧ ∀ (m : Multiset ℝ) (v : ℝ), TickIPAt C I m v →

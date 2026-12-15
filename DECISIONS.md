@@ -2396,6 +2396,9 @@ for the different numbers of entries 1 glue is not checked. The counter-model fa
 does not refute the candidate. On the SemiMarkov domain the first part is stated as ruling 82 (c)
 asks.
 
+Applied (15 December 2026): `FirstTheoremIP4SRound` with `RealisedCap` and
+`IPLogFormConvexRealised` (`Trial/Power/Axioms/FirstTheorems.lean`), beside `FirstTheoremIP4S`.
+
 ### Ruling 98. The conclusion of the second part of Proposition 2 on the Round domain (point 2 of Section 11 of `notes/phase-a-gac-ip.md`)
 
 Ruled on 15 December 2026. Shown that on the Round domain the inner function of `FirstTheoremIP4S`
@@ -2405,6 +2408,9 @@ every hypothesis), the user chose "Convex where it matters": on the Round domain
 is the logarithmic form with `φ` strictly convex on `[0, c]` for every capability `c < 1` that
 occurs, that is on `[0, γ_C]` (the note's Section 5.3, a proof by hand). The printed conclusion is
 kept for the SemiMarkov domain, where it is expected to hold (a sketch).
+
+Applied (15 December 2026): `FirstTheoremIP7S` (`Trial/Power/Axioms/FirstTheorems.lean`), a
+statement; its proof is open.
 
 ### Ruling 99. The named hypotheses in `Axiomatics/Classical` (point 3 of Section 9 of `notes/phase-a-move.md`)
 

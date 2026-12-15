@@ -93,8 +93,13 @@ theorem FindingC4aC3tSM (C : GACObject K) :
   sorry
 
 /-- **(S4), the first theorem at level C on the timed part**, as a claim; it needs the events of
-every duration that the domain has -/
+every duration that the domain has.  The argument [a sketch] (`notes/phase-a-gac-ip.md`,
+Section 8) applies the lottery representation to the steps of duration 0, whose values fill
+`[0, 1]`, and the logarithmic equation, after a change of variable, to the factors of the sure
+steps (`a_d = a^d`); both enter as named hypotheses (plan rule 8a), `QuasiArithRepLottery` and
+`AdditiveOuter` (added 15 December 2026). -/
 def SMFirstTheoremGAC : Prop :=
+  QuasiArithRepLottery → AdditiveOuter →
   ∀ (C : GACObject ℝ), AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSM C →
     AxiomC5aSM C → SMGACForm C
 
@@ -135,8 +140,17 @@ def FindingP5aExpSM : Prop :=
 
 /-! ### (I7-Z), (PE3) and (P8-Z) on the timed part -/
 
-/-- **(M13), (PE3) on the domain**, as a claim -/
+/-- **(M13), (PE3) on the domain**, as a claim.  The outer function is fixed by the logarithmic
+equation, as in step 3 of (M13) (`notes/tick-domain.md`, Section 3.6), which enters as the named
+hypothesis `AdditiveOuter` (plan rule 8a; added 15 December 2026).  Open
+(`notes/phase-a-gac-ip.md`, Sections 8 and 12): the argument uses the EMPO paper's capability,
+which no hypothesis gives, and the sum form at the products, which `SMIPSumForm` gives at
+admissible situations (`Adm`) and `AxiomI7ZSM` asks only at `ParAdm` products.  Moreover
+`SMIPSumForm` asks `F` strictly increasing on the whole line [by hand]: where the profiles `{y}`
+with `y` near 0 are realised, `F (f y)` stays bounded and `λ ld y^ζ` does not, so there the
+conclusion contradicts that hypothesis. -/
 def SMZ2 : Prop :=
+  AdditiveOuter →
   ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ),
     SMIPSumForm C I f F → AxiomI7ZSM I → AxiomI5aSM C I →
     ∃ lam ζ : ℝ, 0 < lam ∧ 1 < ζ ∧ ∀ (m : Multiset ℝ) (v : ℝ), SMIPAt C I m v →

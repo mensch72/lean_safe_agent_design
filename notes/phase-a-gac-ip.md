@@ -400,3 +400,71 @@ a proof.
    on the Round domain, part 2 only on the SemiMarkov domain. Recommendation: (a): it keeps what
    (I5) says about the capabilities that occur, and its proof is short.
    *Decided* (ruling 98, 15 December 2026): (a).
+
+## 12. Record: the statements repaired (15 December 2026)
+
+The trial statements of Sections 4 to 8 and of rulings 97 and 98, repaired as statements only (no
+proof; a claim is a `def … : Prop` and adds no `sorry`). [checked]: `lake build Trial` completed;
+the warnings "declaration uses `sorry`" are 152, as before. The other marks are those of this note.
+
+**Repaired.**
+
+- `FirstTheoremIP` (`Trial/Power/Axioms/FirstTheorems.lean`): the docstring says that the first
+  and second parts fail too (Section 4), and names `FirstTheoremIP7S`; the statement is unchanged.
+- `FirstTheoremIP7S` (new, ruling 97): `QuasiArithRepSeq`, (C1a) to (C6a), (I1a) to (I4a) and
+  (I7-S) give `IPSeparable` on the Round domain; open [a sketch]. Q1 for sequences is the only
+  named hypothesis that the sketch of Section 4 uses.
+- `FirstTheoremIP4S`: the docstring says that its second part is false on the Round domain
+  (Section 5.2) and is kept for the SemiMarkov domain (ruling 98); the statement is unchanged.
+  `FirstTheoremIP4SRound` (new, ruling 98): the same hypotheses, the first part unchanged, the
+  second part `IPLogFormConvexRealised`: `φ` strictly convex on `[0, c]` for every `c < 1` with
+  `RealisedCap C 𝒟 c` (a capability of a goal at a state of an admissible pair).
+- `FirstTheoremIPZ` (`Trial/Power/Axioms/Parallel.lean`): the docstring says that it holds
+  emptily (Section 7); the statement is unchanged. `AxiomI7ZGenRel`, `AxiomI7SGenRel` (new):
+  `AxiomI7ZGen`, `AxiomI7SGen` with `h ∈ H₁.relevant x₁` and `μ h ∈ H₂.relevant r` (or `x₂`);
+  `FirstTheoremIPZRel` (new): `FirstTheoremIPZ` with these two in place of the unrestricted ones.
+- Named hypotheses (rule 8a, ruling 99) added as arguments: `SMFirstTheoremGAC`
+  (`QuasiArithRepLottery`, `AdditiveOuter`; Section 8), `TickFirstTheoremGAC`
+  (`QuasiArithRepLottery`; (M4), step 2; durations 0 and 1 need no logarithmic equation), `SMZ2`
+  and `TickZ2` (`AdditiveOuter`; (M13), step 3). `Trial/Power/TickReadings.lean` now imports
+  `SafeAgents.Axiomatics.Classical`.
+
+**Not repaired: choices for review (rule 37).**
+
+1. *Q2 in `FindingI6aPowerSM`, `FindingI6aPowerWC`, `FindingI6dPowerSM`.* Their arguments ((M8),
+   (S5)) cite the scaling theorem only; the separable form is a hypothesis and the outer function
+   is not fixed, so neither Q1 nor Q3 enters. The trial's Q2, `InvariantGeneratorScale`, is no
+   named hypothesis (rule 8a, ruling 99). Options: (a) take it as an argument, as `FirstTheoremIP`
+   and `FirstTheoremIP34E` do; (b) none, the step to be proved directly, as steps 2 to 4 of
+   Section 6 do on the Round domain with F2 and F3.
+2. *Level C of `FindingI6dPowerSM` and `SMZ2`.* The readings of the level C on the SemiMarkov
+   domain do not suffice [a sketch]: for `g` continuous and strictly increasing on `[0, 1]` with
+   `g 0 = 0`, `g 1 = 1`, the capability `C = g⁻¹(E a^(τ_g − t))` satisfies (C1c), (C2a), (C3-t),
+   (C4-t) and (C5a) (it has `SMGACForm` with `f = g`); a sure wait multiplies `g(C)`, not `C`, by
+   `a^d`, so `I = ∑ g(C)²` meets the hypotheses of `FindingI6dPowerSM` with the inner function
+   `g²`, which for `g x = (x + x²) / 2` is no power. For `SMZ2` the profile at a pair is likewise
+   multiplicative in `g(C)`. Options: (a) `C` fixed to the paper's capability with a positive
+   rate (Section 8); (b) those readings and `f` of `SMGACForm` a power. The same gap is in
+   `TickZ2`, whose argument (M13) uses (1) in time, and, where the premise of (I6a) is realised
+   only for special profiles ((M8), [open]), in `FindingI6aPowerSM` and `FindingI6aPowerWC`.
+3. *`Adm` against `ParAdm` in `SMZ2`.* Step 2 of (M13) reads the sum form at the fresh pair of a
+   product; `SMIPSumForm` gives it at situations with weak coverage at every `parStart` state,
+   `AxiomI7ZSM` asks weak coverage only at `parFreshStart`. Options: (a) a further hypothesis, the
+   sum form at the fresh pairs of the `ParAdm` products of (I7-Z); (b) a lemma that the products
+   the proof uses are admissible (by hand for components with one draw at each start state, open
+   in general: `notes/semi-markov-domain.md`, Section 10, item 1). `TickZ2` has the same gap.
+4. *The outer function of `SMIPSumForm` and `TickIPSumForm`* [by hand]. Both ask `StrictMono F`
+   on the whole line. With `f` continuous and `f 0 = 0`, `F (f y)` stays bounded for `y` near 0,
+   while the conclusion of `SMZ2` and `TickZ2` gives the profile `{y}` the power `λ ζ ld y`;
+   wherever such profiles are realised (under weak coverage, for the paper's capability), the
+   conclusion contradicts the hypothesis, and the two claims can hold only where their hypotheses
+   fail. A sum form with `F` strictly increasing on `(0, ∞)` only, as `IPSeparable` has, would
+   avoid this; the two forms are library definitions (rule 37).
+5. *`F 0` in `FirstTheoremIPZRel`* [a sketch]: the separable form leaves `F 0` free, the value at
+   a mover without goals or with all its capabilities 0 (the robot among them), and the restricted
+   (I7-Z) speaks only of humans relevant at both states; formula (2) gives such movers 0. A power
+   equal to formula (2) where the sum is positive and to another constant elsewhere meets the
+   hypotheses of part (a) if formula (2) does, and fails its conclusion. Options: the conclusion
+   for relevant humans only, or `F 0 = 0` among the hypotheses.
+6. *Names and codes.* `FirstTheoremIP7S` is ruling 97's; the other new names are chosen here. The
+   restricted axioms have no code in Section 2 of `notes/power-axiomatics.md` yet.
