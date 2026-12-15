@@ -30,7 +30,12 @@ namespace SafeAgents
 
 /-- A complete enumeration of a type, in a fixed order and without repetitions (as Mathlib's
 `FinEnum`, but a plain list, so that the kernel evaluates checks over it).  Only Boolean checkers
-ask for it; no definition of the theory does. -/
+ask for it; no definition of the theory does.  Mathematically a listing `α = {a₁, …, aₙ}` of a
+finite type with the `aᵢ` distinct.
+
+* `α`: the type that is enumerated
+
+An instance is the list `elems` with the two facts below. -/
 class Enum (α : Type) where
   /-- all elements, in a fixed order -/
   elems : List α
@@ -39,32 +44,67 @@ class Enum (α : Type) where
   /-- no element is listed twice, so sums over `elems` do not depend on the instance -/
   nodup : elems.Nodup
 
+/-- A property holds for every listed element iff it holds for every element.
+
+* `α`: the enumerated type
+* `[Enum α]`: its enumeration
+* `p`: the property of the elements of `α`
+
+The result is `(∀ a ∈ elems, p a) ↔ ∀ a, p a`. -/
 theorem Enum.forall_mem {α : Type} [Enum α] {p : α → Prop} :
     (∀ a ∈ (Enum.elems : List α), p a) ↔ ∀ a, p a :=
   ⟨fun h a => h a (Enum.complete a), fun h a _ => h a⟩
 
+/-- The enumeration `[()]` of `Unit`. -/
 instance : Enum Unit := ⟨[()], fun _ => List.mem_singleton.2 rfl, List.nodup_singleton _⟩
 
+/-- The enumeration `[false, true]` of `Bool`. -/
 instance : Enum Bool := ⟨[false, true], fun b => by cases b <;> decide, by decide⟩
 
+/-- The enumeration `[0, 1, …, n - 1]` of `Fin n` (`List.finRange`).
+
+* `n`: the number of elements -/
 instance (n : ℕ) : Enum (Fin n) := ⟨List.finRange n, List.mem_finRange, List.nodup_finRange n⟩
 
+/-- The enumeration of a product, in lexicographic order (`List.product`).
+
+* `α`, `β`: the two factors
+* `[Enum α]`, `[Enum β]`: their enumerations -/
 instance {α β : Type} [Enum α] [Enum β] : Enum (α × β) :=
   ⟨(Enum.elems : List α).product Enum.elems,
     fun p => List.mem_product.2 ⟨Enum.complete p.1, Enum.complete p.2⟩,
     Enum.nodup.product Enum.nodup⟩
 
 /-- every `FinEnum` of Mathlib is an `Enum` (not an instance: the two classes would give two
-enumerations of `Bool` and `Fin n`) -/
+enumerations of `Bool` and `Fin n`)
+
+* `α`: the type
+* `[FinEnum α]`: Mathlib's enumeration of it
+
+The result is the enumeration `FinEnum.toList α`. -/
 @[reducible] def Enum.ofFinEnum (α : Type) [FinEnum α] : Enum α :=
   ⟨FinEnum.toList α, FinEnum.mem_toList, FinEnum.nodup_toList⟩
 
-/-- A finite weighted list of points of `α` with weights in `K`. -/
+/-- A finite weighted list of points of `α` with weights in `K`: the list
+`[(a₁, w₁), …, (aₙ, wₙ)]`, which denotes the finite measure `∑ᵢ wᵢ δ_{aᵢ}` (`toFinsupp`).  A
+point may be listed several times (its weights then add up) and with weight 0.
+
+* `K`: the scalars, the type of the weights (as in `Meas`)
+* `α`: the points, the outcomes
+
+The result is the type of such lists; `FinDist.mk` makes one from its `entries`. -/
 @[ext] structure FinDist (K : Type) (α : Type) where
   /-- the listed points with their weights, in a fixed order -/
   entries : List (α × K)
 
-/-- A finite kernel given by data: one weighted list per source point. -/
+/-- A finite kernel given by data: one weighted list per source point, the data form of
+`Kern K α β` (`FinKernel.toKern`).
+
+* `K`: the scalars, the type of the weights
+* `α`: the source points (for example the current state)
+* `β`: the outcomes (for example the next state)
+
+The result is the type of the functions `α → FinDist K β`. -/
 abbrev FinKernel (K : Type) (α β : Type) : Type := α → FinDist K β
 
 namespace FinDist
@@ -73,109 +113,326 @@ variable {K L α β γ V W : Type}
 
 /-! ### Operations -/
 
-/-- the zero measure (no listed point) -/
+/-- the zero measure (no listed point): the empty list, denoting `0`.
+
+* `K`: the scalars
+* `α`: the points
+
+The result is the weighted list `[]`. -/
 def zero : FinDist K α := ⟨[]⟩
 
-/-- the point mass at `a` -/
+/-- the point mass at `a`: the list `[(a, 1)]`, denoting `δ_a`.
+
+* `K`: the scalars
+* `α`: the points
+* `[One K]`: the weight 1
+* `a`: the point that gets all the weight
+
+The result is a weighted list on `α`. -/
 def pure [One K] (a : α) : FinDist K α := ⟨[(a, 1)]⟩
 
-/-- sequential composition: draw `a` from `d`, then draw from `f a`; weights multiply -/
+/-- sequential composition: draw `a` from `d`, then draw from `f a`; weights multiply.  For each
+entry `(a, w)` of `d` and each entry `(b, v)` of `f a`, in this order, the entry `(b, w * v)`;
+it denotes `∑_a d(a) • f(a)` (`toFinsupp_bind`).
+
+* `K`: the scalars
+* `α`, `β`: the points of the first and of the second draw
+* `[Mul K]`: weights are multiplied
+* `d`: the weighted list of the first draw
+* `f`: the kernel given by data (`FinKernel K α β`) of the second draw
+
+The result is a weighted list on `β`. -/
 def bind [Mul K] (d : FinDist K α) (f : α → FinDist K β) : FinDist K β :=
   ⟨d.entries.flatMap fun p => (f p.1).entries.map fun q => (q.1, p.2 * q.2)⟩
 
-/-- the image under a function -/
+/-- the image under a function: each entry `(a, w)` becomes `(f a, w)`; it denotes the image
+measure `f_* d`.
+
+* `K`: the scalars
+* `α`, `β`: the old and the new points
+* `f`: the map from `α` to `β`
+* `d`: the weighted list that is moved
+
+The result is a weighted list on `β`. -/
 def map (f : α → β) (d : FinDist K α) : FinDist K β :=
   ⟨d.entries.map fun p => (f p.1, p.2)⟩
 
 /-- multiply the weight of every listed point `a` by `g a` (a density; used for discounting and
-killing) -/
+killing): each entry `(a, w)` becomes `(a, w * g a)`.
+
+* `K`: the scalars
+* `α`: the points
+* `[Mul K]`: weights are multiplied
+* `g`: the density, the factor `g a` for each point
+* `d`: the weighted list that is reweighted
+
+The result is a weighted list on `α`. -/
 def reweight [Mul K] (g : α → K) (d : FinDist K α) : FinDist K α :=
   ⟨d.entries.map fun p => (p.1, p.2 * g p.1)⟩
 
-/-- keep the listed points that satisfy `p` -/
+/-- keep the listed points that satisfy `p`: it denotes the restriction of `d` to the set
+`{a | p a}`.
+
+* `K`: the scalars
+* `α`: the points
+* `p`: the test on the points, as a Boolean function
+* `d`: the weighted list
+
+The result is the sublist of the entries of `d` whose point passes `p`. -/
 def filter (p : α → Bool) (d : FinDist K α) : FinDist K α :=
   ⟨d.entries.filter fun q => p q.1⟩
 
-/-- the sum of two measures -/
+/-- the sum of two measures: the concatenation of the two lists, denoting `d + d'`.
+
+* `K`: the scalars
+* `α`: the points
+* `d`, `d'`: the two weighted lists
+
+The result is the list of the entries of `d` followed by those of `d'`. -/
 def add (d d' : FinDist K α) : FinDist K α := ⟨d.entries ++ d'.entries⟩
 
-/-- the weighted list of a weight function on a list of points -/
+/-- the weighted list of a weight function on a list of points: `[(a, f a) | a ∈ xs]`, denoting
+`∑_{a ∈ xs} f(a) δ_a` (a point listed twice in `xs` counts twice).
+
+* `K`: the scalars
+* `α`: the points
+* `xs`: the points to list, in order
+* `f`: the weight of each point
+
+The result is a weighted list on `α`. -/
 def ofFn (xs : List α) (f : α → K) : FinDist K α := ⟨xs.map fun a => (a, f a)⟩
 
-/-- change of scalars along `φ` -/
+/-- change of scalars along `φ`: each entry `(a, w)` becomes `(a, φ w)`.
+
+* `K`: the old scalars
+* `L`: the new scalars
+* `α`: the points
+* `φ`: the function applied to each weight (any function; the agreement lemma
+  `toFinsupp_mapK` asks for a ring homomorphism)
+* `d`: the weighted list with weights in `K`
+
+The result is a weighted list on `α` with weights in `L`. -/
 def mapK (φ : K → L) (d : FinDist K α) : FinDist L α :=
   ⟨d.entries.map fun p => (p.1, φ p.2)⟩
 
-/-- the total mass -/
+/-- the total mass: the sum `∑ᵢ wᵢ` of the listed weights.
+
+* `K`: the scalars
+* `α`: the points
+* `[AddMonoid K]`: weights are added
+* `d`: the weighted list
+
+The result is an element of `K`. -/
 def mass [AddMonoid K] (d : FinDist K α) : K := (d.entries.map Prod.snd).sum
 
-/-- module-valued expectation `∑ a, d a • f a` (C14) -/
+/-- module-valued expectation `∑ a, d a • f a` (C14): the sum `∑ᵢ wᵢ • f(aᵢ)` over the
+entries; it is the expectation of the denotation (`expect_toFinsupp`).
+
+* `K`: the scalars
+* `α`: the points
+* `V`: the values of the integrand
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `d`: the weighted list
+* `f`: the integrand, from `α` to `V`
+
+The result is the weighted sum, an element of `V`. -/
 def expect [Semiring K] [AddCommMonoid V] [Module K V] (d : FinDist K α) (f : α → V) : V :=
   (d.entries.map fun p => p.2 • f p.1).sum
 
-/-- the total weight of the point `a`, computed (the denotation at `a`: `toFinsupp_apply`) -/
+/-- the total weight of the point `a`, computed (the denotation at `a`: `toFinsupp_apply`): the
+sum of the weights of the entries of `d` at `a`.
+
+* `K`: the scalars
+* `α`: the points
+* `[DecidableEq α]`: points are compared, to find the entries at `a`
+* `[AddMonoid K]`: weights are added
+* `d`: the weighted list
+* `a`: the point
+
+The result is an element of `K`. -/
 def weight [DecidableEq α] [AddMonoid K] (d : FinDist K α) (a : α) : K :=
   ((d.entries.filter fun p => p.1 = a).map Prod.snd).sum
 
-/-- the listed points -/
+/-- the listed points, in order, with repetitions and with the points of weight 0.
+
+* `K`: the scalars
+* `α`: the points
+* `d`: the weighted list
+
+The result is a list of points. -/
 def points (d : FinDist K α) : List α := d.entries.map Prod.fst
 
 /-- `a` is listed with a non-zero weight.  This is the '≠ 0' proposition in which the laws of a
-model are stated; it needs no decidable equality. -/
+model are stated; it needs no decidable equality.  It says that some entry `(a, w)` of `d` has
+`w ≠ 0` (other entries at `a` may cancel it in the denotation).
+
+* `K`: the scalars
+* `α`: the points
+* `[Zero K]`: the weight 0
+* `d`: the weighted list
+* `a`: the point
+
+The result is the proposition `∃ w, (a, w) ∈ d.entries ∧ w ≠ 0`. -/
 def Charges [Zero K] (d : FinDist K α) (a : α) : Prop := ∃ w, (a, w) ∈ d.entries ∧ w ≠ 0
 
-/-- the computable support: the listed points of non-zero weight, in listed order (C15, C26) -/
+/-- the computable support: the listed points of non-zero weight, in listed order (C15, C26),
+with repetitions; `a ∈ d.support ↔ d.Charges a` (`mem_support_iff`).
+
+* `K`: the scalars
+* `α`: the points
+* `[Zero K]`: the weight 0
+* `[DecidableEq K]`: weights are compared with 0
+* `d`: the weighted list
+
+The result is a list of points. -/
 def support [Zero K] [DecidableEq K] (d : FinDist K α) : List α :=
   (d.entries.filter fun p => p.2 ≠ 0).map Prod.fst
 
 /-- the canonical form: each point of the support once, with its total weight, in the order of
 `List.dedup` (which keeps the *last* occurrence of each point).  This is what the tree view
-lists. -/
+lists.  The total weight of a listed point can be 0, when its listed weights cancel.
+
+* `K`: the scalars
+* `α`: the points
+* `[DecidableEq α]`: points are compared, to merge their entries
+* `[AddMonoid K]`: weights are added
+* `[DecidableEq K]`: weights are compared with 0
+* `d`: the weighted list
+
+The result is a weighted list denoting the same measure (`toFinsupp_normal`). -/
 def normal [DecidableEq α] [AddMonoid K] [DecidableEq K] (d : FinDist K α) : FinDist K α :=
   ⟨d.support.dedup.map fun a => (a, d.weight a)⟩
 
 /-! ### Laws of the data, with Boolean checkers (F8, L7) -/
 
-/-- all listed weights are non-negative -/
+/-- all listed weights are non-negative: `0 ≤ w` for every entry `(a, w)`.
+
+* `K`: the scalars
+* `α`: the points
+* `[Zero K]`, `[LE K]`: the weight 0 and the order on weights
+* `d`: the weighted list
+
+The result is a proposition. -/
 def NonNeg [Zero K] [LE K] (d : FinDist K α) : Prop := ∀ p ∈ d.entries, 0 ≤ p.2
 
-/-- a probability distribution: non-negative listed weights of total mass one -/
+/-- a probability distribution: non-negative listed weights of total mass one.
+
+* `K`: the scalars
+* `α`: the points
+* `[AddMonoid K]`, `[One K]`, `[LE K]`: weights are added, compared, and the mass with 1
+* `d`: the weighted list
+
+The result is the proposition `d.NonNeg ∧ d.mass = 1`. -/
 def IsProb [AddMonoid K] [One K] [LE K] (d : FinDist K α) : Prop := d.NonNeg ∧ d.mass = 1
 
-/-- a sub-probability distribution: non-negative listed weights of total mass at most one -/
+/-- a sub-probability distribution: non-negative listed weights of total mass at most one.
+
+* `K`: the scalars
+* `α`: the points
+* `[AddMonoid K]`, `[One K]`, `[LE K]`: weights are added, compared, and the mass with 1
+* `d`: the weighted list
+
+The result is the proposition `d.NonNeg ∧ d.mass ≤ 1`. -/
 def IsSubProb [AddMonoid K] [One K] [LE K] (d : FinDist K α) : Prop := d.NonNeg ∧ d.mass ≤ 1
 
-/-- Boolean checker for `NonNeg` -/
+/-- Boolean checker for `NonNeg`.
+
+* `K`: the scalars
+* `α`: the points
+* `[Zero K]`, `[LinearOrder K]`: the weight 0 and a decidable order on weights
+* `d`: the weighted list
+
+The result is `true` iff every listed weight is `≥ 0` (`nonNegB_iff`). -/
 def nonNegB [Zero K] [LinearOrder K] (d : FinDist K α) : Bool :=
   d.entries.all fun p => decide (0 ≤ p.2)
 
-/-- Boolean checker for `IsProb` -/
+/-- Boolean checker for `IsProb`.
+
+* `K`: the scalars
+* `α`: the points
+* `[AddMonoid K]`, `[One K]`, `[LinearOrder K]`: weights are added and decidably compared
+* `d`: the weighted list
+
+The result is `true` iff `d` is a probability distribution (`isProbB_iff`). -/
 def isProbB [AddMonoid K] [One K] [LinearOrder K] (d : FinDist K α) : Bool :=
   d.nonNegB && decide (d.mass = 1)
 
-/-- Boolean checker for `IsSubProb` -/
+/-- Boolean checker for `IsSubProb`.
+
+* `K`: the scalars
+* `α`: the points
+* `[AddMonoid K]`, `[One K]`, `[LinearOrder K]`: weights are added and decidably compared
+* `d`: the weighted list
+
+The result is `true` iff `d` is a sub-probability distribution (`isSubProbB_iff`). -/
 def isSubProbB [AddMonoid K] [One K] [LinearOrder K] (d : FinDist K α) : Bool :=
   d.nonNegB && decide (d.mass ≤ 1)
 
+/-- The checker `nonNegB` decides `NonNeg`.
+
+* `K`: the scalars
+* `α`: the points
+* `[Zero K]`, `[LinearOrder K]`: the weight 0 and a decidable order on weights
+* `d`: the weighted list
+
+The result is `d.nonNegB = true ↔ d.NonNeg`. -/
 theorem nonNegB_iff [Zero K] [LinearOrder K] (d : FinDist K α) : d.nonNegB = true ↔ d.NonNeg := by
   simp [nonNegB, NonNeg, List.all_eq_true]
 
+/-- The checker `isProbB` decides `IsProb`.
+
+* `K`: the scalars
+* `α`: the points
+* `[AddMonoid K]`, `[One K]`, `[LinearOrder K]`: weights are added and decidably compared
+* `d`: the weighted list
+
+The result is `d.isProbB = true ↔ d.IsProb`. -/
 theorem isProbB_iff [AddMonoid K] [One K] [LinearOrder K] (d : FinDist K α) :
     d.isProbB = true ↔ d.IsProb := by
   simp [isProbB, IsProb, nonNegB_iff]
 
+/-- The checker `isSubProbB` decides `IsSubProb`.
+
+* `K`: the scalars
+* `α`: the points
+* `[AddMonoid K]`, `[One K]`, `[LinearOrder K]`: weights are added and decidably compared
+* `d`: the weighted list
+
+The result is `d.isSubProbB = true ↔ d.IsSubProb`. -/
 theorem isSubProbB_iff [AddMonoid K] [One K] [LinearOrder K] (d : FinDist K α) :
     d.isSubProbB = true ↔ d.IsSubProb := by
   simp [isSubProbB, IsSubProb, nonNegB_iff]
 
+/-- `IsProb` is decided by its checker `isProbB` (so `decide` proves it for concrete data).
+
+* `K`: the scalars
+* `α`: the points
+* `[AddMonoid K]`, `[One K]`, `[LinearOrder K]`: weights are added and decidably compared
+* `d`: the weighted list -/
 instance [AddMonoid K] [One K] [LinearOrder K] (d : FinDist K α) : Decidable d.IsProb :=
   decidable_of_iff _ d.isProbB_iff
 
-/-- agreement of the computable support with the proposition -/
+/-- agreement of the computable support with the proposition.
+
+* `K`: the scalars
+* `α`: the points
+* `[Zero K]`, `[DecidableEq K]`: weights are compared with 0
+* `d`: the weighted list
+* `a`: the point
+
+The result is `a ∈ d.support ↔ d.Charges a`. -/
 theorem mem_support_iff [Zero K] [DecidableEq K] (d : FinDist K α) (a : α) :
     a ∈ d.support ↔ d.Charges a := by
   simp [support, Charges]
 
+/-- `Charges` is decided by membership in the computable support (`mem_support_iff`).
+
+* `K`: the scalars
+* `α`: the points
+* `[Zero K]`, `[DecidableEq K]`: weights are compared with 0
+* `[DecidableEq α]`: points are compared, for the membership
+* `d`: the weighted list
+* `a`: the point -/
 instance [Zero K] [DecidableEq K] [DecidableEq α] (d : FinDist K α) (a : α) :
     Decidable (d.Charges a) :=
   decidable_of_iff _ (d.mem_support_iff a)
