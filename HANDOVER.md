@@ -155,7 +155,10 @@ distance (`abs_expect_sub_le_of_nearLaw`). **Wave 2 done** (private briefs
 `firstTheoremIPZ` (`FirstTheoremIPZ` holds emptily); T6 (S3E) `firstTheoremIP34E` in the new
 `Trial/Power/Axioms/FirstIP34E.lean`, without `InvariantGeneratorScale`; standard axioms
 throughout; (C1a) and (C6a) are not used in T2, T4, T6. So every step of the note's Section 9 is proved; the
-Round candidate `FirstTheoremIP7S` (ruling 97) is still a statement, its proof open. A proved
+Round candidate `FirstTheoremIP7S` (ruling 97) is still a statement, its proof open (`f610772`).
+**Running** (private brief `brief-s3n.md`): agent S3N, notes only, the plan of the proofs of the
+GAC and IP statements still `sorry` in `Trial/Power/Axioms/Findings.lean` and an analysis of
+`FirstTheoremIP7S`, in the new `notes/phase-a-ip-findings.md`. A proved
 claim `X : Prop` gets the theorem `x` (first letter in lower case), e.g.
 `firstTheoremGAC : FirstTheoremGAC`.
 **Stage 3, Phase A started** (the user: "go on autonomously unless i need to decide anything").
