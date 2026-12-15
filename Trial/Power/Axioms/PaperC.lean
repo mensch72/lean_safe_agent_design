@@ -35,7 +35,13 @@ namespace FinDist
 
 variable {α : Type}
 
-/-- a probability charges some point -/
+/-- a probability charges some point.
+
+* `α`: the points
+* `d`: the weighted list over ℝ
+* `hd`: `d` is a probability (weights `≥ 0`, total mass 1)
+
+The result: some point `a` is charged by `d` (an entry with a weight other than 0). -/
 theorem exists_charges_of_isProb {d : FinDist ℝ α} (hd : d.IsProb) : ∃ a, d.Charges a := by
   by_contra hne
   have hne : ∀ a, ¬ d.Charges a := not_exists.1 hne
@@ -49,7 +55,16 @@ theorem exists_charges_of_isProb {d : FinDist ℝ α} (hd : d.IsProb) : ∃ a, d
   exact one_ne_zero h0
 
 /-- for non-negative weights and a non-negative integrand, the expectation is 0 exactly if the
-integrand is 0 at the charged points -/
+integrand is 0 at the charged points.
+
+* `α`: the points
+* `d`: the weighted list over ℝ
+* `hd`: the weights of `d` are not negative
+* `f`: the integrand
+* `hf`: `f` is not negative
+
+The result: `E_d[f] = 0` if and only if `f` is 0 at the point of every entry of `d` with a weight
+other than 0. -/
 theorem expect_eq_zero_iff {d : FinDist ℝ α} (hd : d.NonNeg) {f : α → ℝ} (hf : ∀ a, 0 ≤ f a) :
     d.expect f = 0 ↔ ∀ p ∈ d.entries, p.2 ≠ 0 → f p.1 = 0 := by
   unfold FinDist.expect
@@ -70,7 +85,16 @@ theorem expect_eq_zero_iff {d : FinDist ℝ α} (hd : d.NonNeg) {f : α → ℝ}
     · simp [hp0]
     · simp [h p hp hp0]
 
-/-- the expectation under a probability of an integrand bounded above -/
+/-- the expectation under a probability of an integrand bounded above.
+
+* `α`: the points
+* `d`: the weighted list over ℝ
+* `hd`: `d` is a probability
+* `f`: the integrand
+* `b`: the bound
+* `hf`: `f a ≤ b` for every `a`
+
+The result is `E_d[f] ≤ b`. -/
 theorem expect_le_of_isProb {d : FinDist ℝ α} (hd : d.IsProb) {f : α → ℝ} {b : ℝ}
     (hf : ∀ a, f a ≤ b) : d.expect f ≤ b := by
   rw [← expect_toFinsupp]
@@ -78,7 +102,16 @@ theorem expect_le_of_isProb {d : FinDist ℝ α} (hd : d.IsProb) {f : α → ℝ
         Meas.expect_mono hd.1.toFinsupp fun a _ => hf a
     _ = b := by rw [expect_const, mass_toFinsupp, hd.2, one_mul]
 
-/-- the expectation under a probability of an integrand bounded below -/
+/-- the expectation under a probability of an integrand bounded below.
+
+* `α`: the points
+* `d`: the weighted list over ℝ
+* `hd`: `d` is a probability
+* `f`: the integrand
+* `b`: the bound
+* `hf`: `b ≤ f a` for every `a`
+
+The result is `b ≤ E_d[f]`. -/
 theorem le_expect_of_isProb {d : FinDist ℝ α} (hd : d.IsProb) {f : α → ℝ} {b : ℝ}
     (hf : ∀ a, b ≤ f a) : b ≤ d.expect f := by
   rw [← expect_toFinsupp]
@@ -95,13 +128,37 @@ namespace RoundModel
 variable {n : ℕ} {St Ar Ah Γ : Type} {M : RoundModel n St Ar Ah Γ ℝ} {π : St → FinDist ℝ Ar}
   {ν : St → FinDist ℝ (List Ah)}
 
-/-- a state that is not terminal has a positive rank -/
+/-- a state that is not terminal has a positive rank.
+
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `ν`: the joint law of the humans' joint action at each state
+* `hM`: the laws of `M` (`M.WF`)
+* `hπ`: `π` is a policy on the robot's menu
+* `hν`: `ν` is a joint law of the form (`IsJoint`)
+* `s`: the state
+* `hs`: `s` is not terminal
+
+The result is `0 < M.rank s`. -/
 theorem rank_pos (hM : M.WF) (hπ : IsPolicy M.robotMenu π) (hν : M.toRoundForm.IsJoint ν)
     {s : St} (hs : M.terminal s = false) : 0 < M.rank s := by
   obtain ⟨y, hy⟩ := FinDist.exists_charges_of_isProb (stepLaw_isProb hM hπ hν hs)
   exact Nat.zero_lt_of_lt (stepLaw_rank_lt hM hπ hν hs hy)
 
-/-- the law of the trajectories, cut after any number of steps, is a probability -/
+/-- the law of the trajectories, cut after any number of steps, is a probability.
+
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `ν`: the joint law of the humans' joint action at each state
+* `hM`: the laws of `M` (`M.WF`)
+* `hπ`: `π` is a policy on the robot's menu
+* `hν`: `ν` is a joint law of the form (`IsJoint`)
+
+The result: for every cut `k` and start state `s`, `M.restLawAux π ν k s` is a probability. -/
 theorem restLawAux_isProb (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
     (hν : M.toRoundForm.IsJoint ν) : ∀ k s, (M.restLawAux π ν k s).IsProb
   | 0, _ => FinDist.isProb_pure _
@@ -113,12 +170,36 @@ theorem restLawAux_isProb (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
     · simp only [RoundForm.restLawAux, hs, ↓reduceIte]
       exact FinDist.isProb_pure _
 
-/-- the law of the trajectories is a probability -/
+/-- the law of the trajectories is a probability.
+
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `ν`: the joint law of the humans' joint action at each state
+* `hM`: the laws of `M` (`M.WF`)
+* `hπ`: `π` is a policy on the robot's menu
+* `hν`: `ν` is a joint law of the form (`IsJoint`)
+* `s`: the start state
+
+The result: `M.restLaw π ν s` is a probability. -/
 theorem restLaw_isProb (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
     (hν : M.toRoundForm.IsJoint ν) (s : St) : (M.restLaw π ν s).IsProb :=
   restLawAux_isProb hM hπ hν _ s
 
-/-- one more step of the cut changes nothing once the cut reaches the rank -/
+/-- one more step of the cut changes nothing once the cut reaches the rank.
+
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `ν`: the joint law of the humans' joint action at each state
+* `hM`: the laws of `M` (`M.WF`)
+* `hπ`: `π` is a policy on the robot's menu
+* `hν`: `ν` is a joint law of the form (`IsJoint`)
+
+The result: for every `k ≥ M.rank s`, the cuts after `k + 1` and after `k` steps from `s` have
+the same denotation. -/
 theorem restLawAux_succ (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
     (hν : M.toRoundForm.IsJoint ν) :
     ∀ k s, M.rank s ≤ k →
@@ -140,7 +221,19 @@ theorem restLawAux_succ (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
       exact congrArg _ (ih y (by omega))
     · rw [RoundForm.restLawAux_terminal _ _ _ _ hs, RoundForm.restLawAux_terminal _ _ _ _ hs]
 
-/-- a cut at or beyond the rank denotes the law of the trajectories -/
+/-- a cut at or beyond the rank denotes the law of the trajectories.
+
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `ν`: the joint law of the humans' joint action at each state
+* `hM`: the laws of `M` (`M.WF`)
+* `hπ`: `π` is a policy on the robot's menu
+* `hν`: `ν` is a joint law of the form (`IsJoint`)
+
+The result: for every `k ≥ M.rank s`, the cut after `k` steps from `s` and `M.restLaw π ν s` have
+the same denotation. -/
 theorem restLawAux_eq_restLaw (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
     (hν : M.toRoundForm.IsJoint ν) :
     ∀ k s, M.rank s ≤ k → (M.restLawAux π ν k s).toFinsupp = (M.restLaw π ν s).toFinsupp := by
@@ -158,7 +251,23 @@ theorem restLawAux_eq_restLaw (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
 
 /-- **the law of the trajectories, one step at a time**: at a state that is not terminal, an
 expectation over the trajectories is the expectation over the next state of the expectation over
-the trajectories from there -/
+the trajectories from there.
+In a formula: `E_{rest ∼ R(s)}[F(rest)] = E_{y ∼ T(s)} E_{rest ∼ R(y)}[F(y :: rest)]`, with `R`
+the law of the trajectories (`restLaw`) and `T` the law of the next state (`stepLaw`).
+
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `ν`: the joint law of the humans' joint action at each state
+* `hM`: the laws of `M` (`M.WF`)
+* `hπ`: `π` is a policy on the robot's menu
+* `hν`: `ν` is a joint law of the form (`IsJoint`)
+* `s`: the state
+* `hs`: `s` is not terminal
+* `F`: the integrand, a function of the list of the later states
+
+The result is that equation. -/
 theorem expect_restLaw_step (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
     (hν : M.toRoundForm.IsJoint ν) {s : St} (hs : M.terminal s = false) (F : List St → ℝ) :
     (M.restLaw π ν s).expect F =
@@ -177,7 +286,15 @@ end RoundModel
 /-! ### The EMPO paper's capability -/
 
 /-- the value of a trajectory for the EMPO paper's capability: `γ^u` for the first index `u` at
-which the trajectory is in the set `t`, and 0 if it never is -/
+which the trajectory is in the set `t`, and 0 if it never is.
+In a formula: `hitValue γ t l = γ^u` with `u` the least index of `l` in `t`, else 0.
+
+* `St`: the states
+* `γ`: the discount factor
+* `t`: the set of states, as an indicator
+* `l`: the trajectory, a list of states
+
+The result is a real number. -/
 noncomputable def hitValue {St : Type} (γ : ℝ) (t : St → Bool) (l : List St) : ℝ :=
   (l.findIdx? t).elim 0 fun u => γ ^ u
 
@@ -185,12 +302,39 @@ section HitValue
 
 variable {St : Type} {γ : ℝ} {t : St → Bool}
 
+/-- **the empty trajectory has the value 0**.
+
+* `St`: the states
+* `γ`: the discount factor
+* `t`: the set of states, as an indicator
+
+The result is `hitValue γ t [] = 0`. -/
 theorem hitValue_nil : hitValue γ t [] = 0 := rfl
 
+/-- **a trajectory that starts in `t` has the value 1**.
+
+* `St`: the states
+* `γ`: the discount factor
+* `t`: the set of states, as an indicator
+* `a`: the first state
+* `ha`: `a` lies in `t`
+* `l`: the rest of the trajectory
+
+The result is `hitValue γ t (a :: l) = 1`. -/
 theorem hitValue_cons_of_true {a : St} (ha : t a = true) (l : List St) :
     hitValue γ t (a :: l) = 1 := by
   simp [hitValue, List.findIdx?_cons, ha]
 
+/-- **a trajectory that starts outside `t` has `γ` times the value of its rest**.
+
+* `St`: the states
+* `γ`: the discount factor
+* `t`: the set of states, as an indicator
+* `a`: the first state
+* `ha`: `a` does not lie in `t`
+* `l`: the rest of the trajectory
+
+The result is `hitValue γ t (a :: l) = γ * hitValue γ t l`. -/
 theorem hitValue_cons_of_false {a : St} (ha : t a = false) (l : List St) :
     hitValue γ t (a :: l) = γ * hitValue γ t l := by
   simp only [hitValue, List.findIdx?_cons, ha, Bool.false_eq_true, ↓reduceIte]
@@ -198,6 +342,14 @@ theorem hitValue_cons_of_false {a : St} (ha : t a = false) (l : List St) :
   | none => simp
   | some u => simp [pow_succ']
 
+/-- **the value of a trajectory is not negative** for `γ ≥ 0`.
+
+* `St`: the states
+* `γ`: the discount factor
+* `t`: the set of states, as an indicator
+* `hγ0`: `0 ≤ γ`
+
+The result: `0 ≤ hitValue γ t l` for every trajectory `l`. -/
 theorem hitValue_nonneg (hγ0 : 0 ≤ γ) : ∀ l : List St, 0 ≤ hitValue γ t l
   | [] => le_refl _
   | a :: l => by
@@ -205,6 +357,14 @@ theorem hitValue_nonneg (hγ0 : 0 ≤ γ) : ∀ l : List St, 0 ≤ hitValue γ t
     · rw [hitValue_cons_of_false ha]; exact mul_nonneg hγ0 (hitValue_nonneg hγ0 l)
     · rw [hitValue_cons_of_true ha]; exact zero_le_one
 
+/-- **the value of a trajectory is at most 1** for `0 ≤ γ ≤ 1`.
+
+* `St`: the states
+* `γ`: the discount factor
+* `t`: the set of states, as an indicator
+* `hγ0`, `hγ1`: `0 ≤ γ ≤ 1`
+
+The result: `hitValue γ t l ≤ 1` for every trajectory `l`. -/
 theorem hitValue_le_one (hγ0 : 0 ≤ γ) (hγ1 : γ ≤ 1) : ∀ l : List St, hitValue γ t l ≤ 1
   | [] => zero_le_one
   | a :: l => by
@@ -214,7 +374,15 @@ theorem hitValue_le_one (hγ0 : 0 ≤ γ) (hγ1 : γ ≤ 1) : ∀ l : List St, h
         zero_le_one).trans_eq (one_mul 1)
     · rw [hitValue_cons_of_true ha]
 
-/-- for `γ > 0` the value of a trajectory is 0 exactly if the trajectory never visits `t` -/
+/-- for `γ > 0` the value of a trajectory is 0 exactly if the trajectory never visits `t`.
+
+* `St`: the states
+* `γ`: the discount factor
+* `t`: the set of states, as an indicator
+* `hγ`: `0 < γ`
+
+The result: for every trajectory `l`, `hitValue γ t l = 0` if and only if no state of `l` lies in
+`t`. -/
 theorem hitValue_eq_zero_iff (hγ : 0 < γ) :
     ∀ l : List St, hitValue γ t l = 0 ↔ l.any t = false
   | [] => by simp [hitValue_nil]
@@ -232,13 +400,39 @@ section PaperC
 variable {γ : ℝ} {n : ℕ} {St Ar Ah Γ : Type} {M : RoundModel n St Ar Ah Γ ℝ}
   {π : St → FinDist ℝ Ar} {h : Fin n} {g : Γ}
 
-/-- the EMPO paper's capability is the expectation of `hitValue` over the trajectories -/
+/-- the EMPO paper's capability is the expectation of `hitValue` over the trajectories.
+
+* `γ`: the human's discount factor `γ_h`
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `h`: the human
+* `g`: the goal label
+* `s`: the state
+
+The result is `C_h^g(s) = E_{rest}[hitValue γ (target g) (s :: rest)]`, the expectation under
+`M.restLaw π (M.cond h g) s`. -/
 theorem paperC_val (s : St) :
     (paperC γ).val M π h g s =
       (M.restLaw π (M.cond h g) s).expect fun rest => hitValue γ (M.target g) (s :: rest) :=
   rfl
 
-/-- **in the goal the EMPO paper's capability is 1** -/
+/-- **in the goal the EMPO paper's capability is 1**.
+
+* `γ`: the human's discount factor `γ_h`
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `h`: the human
+* `g`: the goal label
+* `hM`: `(M, π)` is an admissible pair of the Round domain (`Adm`)
+* `hg`: `g` is a goal of `h` in `M`
+* `s`: the state
+* `hs`: `s` lies in the goal
+
+The result is `C_h^g(s) = 1`. -/
 theorem paperC_target (hM : Adm (roundDomain ℝ) M π) (hg : g ∈ M.goals h) {s : St}
     (hs : M.target g s = true) : (paperC γ).val M π h g s = 1 := by
   rw [paperC_val]
@@ -246,14 +440,43 @@ theorem paperC_target (hM : Adm (roundDomain ℝ) M π) (hg : g ∈ M.goals h) {
   rw [← FinDist.mass_eq_expect]
   exact (RoundModel.restLaw_isProb hM.1 hM.2 (hM.1.cond_joint h g hg) s).2
 
-/-- **at a terminal state outside the goal the EMPO paper's capability is 0** -/
+/-- **at a terminal state outside the goal the EMPO paper's capability is 0**.
+
+* `γ`: the human's discount factor `γ_h`
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `h`: the human
+* `g`: the goal label
+* `s`: the state
+* `hs`: `s` is terminal
+* `ht`: `s` does not lie in the goal
+
+The result is `C_h^g(s) = 0`. -/
 theorem paperC_terminal {s : St} (hs : M.terminal s = true) (ht : M.target g s = false) :
     (paperC γ).val M π h g s = 0 := by
   rw [paperC_val, RoundForm.restLaw, RoundForm.restLawAux_terminal _ _ _ _ hs,
     FinDist.expect_pure, hitValue_cons_of_false ht, hitValue_nil, mul_zero]
 
 /-- **the recursion of the EMPO paper's capability**: outside the goal and the terminal states,
-`C(s) = γ_h E C(s′)`, the expectation over the next state -/
+`C(s) = γ_h E C(s′)`, the expectation over the next state.
+
+* `γ`: the human's discount factor `γ_h`
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `h`: the human
+* `g`: the goal label
+* `hM`: `(M, π)` is an admissible pair of the Round domain (`Adm`)
+* `hg`: `g` is a goal of `h` in `M`
+* `s`: the state
+* `hs`: `s` is not terminal
+* `ht`: `s` does not lie in the goal
+
+The result is `C_h^g(s) = γ E_{s' ∼ T(s)}[C_h^g(s')]`, with `T` the law of the next state under
+`π` and `M.cond h g`. -/
 theorem paperC_step (hM : Adm (roundDomain ℝ) M π) (hg : g ∈ M.goals h) {s : St}
     (hs : M.terminal s = false) (ht : M.target g s = false) :
     (paperC γ).val M π h g s =
@@ -262,13 +485,41 @@ theorem paperC_step (hM : Adm (roundDomain ℝ) M π) (hg : g ∈ M.goals h) {s 
   simp only [hitValue_cons_of_false ht, FinDist.expect_const_mul]
   rfl
 
-/-- the EMPO paper's capability is non-negative for `γ_h ≥ 0` -/
+/-- the EMPO paper's capability is non-negative for `γ_h ≥ 0`.
+
+* `γ`: the human's discount factor `γ_h`
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `h`: the human
+* `g`: the goal label
+* `hM`: `(M, π)` is an admissible pair of the Round domain (`Adm`)
+* `hg`: `g` is a goal of `h` in `M`
+* `hγ0`: `0 ≤ γ`
+* `s`: the state
+
+The result is `0 ≤ C_h^g(s)`. -/
 theorem paperC_nonneg (hM : Adm (roundDomain ℝ) M π) (hg : g ∈ M.goals h) (hγ0 : 0 ≤ γ)
     (s : St) : 0 ≤ (paperC γ).val M π h g s :=
   FinDist.le_expect_of_isProb (RoundModel.restLaw_isProb hM.1 hM.2 (hM.1.cond_joint h g hg) s)
     fun _ => hitValue_nonneg hγ0 _
 
-/-- the EMPO paper's capability is at most 1 for `0 ≤ γ_h ≤ 1` -/
+/-- the EMPO paper's capability is at most 1 for `0 ≤ γ_h ≤ 1`.
+
+* `γ`: the human's discount factor `γ_h`
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `h`: the human
+* `g`: the goal label
+* `hM`: `(M, π)` is an admissible pair of the Round domain (`Adm`)
+* `hg`: `g` is a goal of `h` in `M`
+* `hγ0`, `hγ1`: `0 ≤ γ ≤ 1`
+* `s`: the state
+
+The result is `C_h^g(s) ≤ 1`. -/
 theorem paperC_le_one (hM : Adm (roundDomain ℝ) M π) (hg : g ∈ M.goals h) (hγ0 : 0 ≤ γ)
     (hγ1 : γ ≤ 1) (s : St) : (paperC γ).val M π h g s ≤ 1 :=
   FinDist.expect_le_of_isProb (RoundModel.restLaw_isProb hM.1 hM.2 (hM.1.cond_joint h g hg) s)
@@ -277,7 +528,15 @@ theorem paperC_le_one (hM : Adm (roundDomain ℝ) M π) (hg : g ∈ M.goals h) (
 end PaperC
 
 /-- **the realised laws of the EMPO paper's capability**: a realised law `ℓ` with the capability
-`c` is a probability on `[0, 1]`, and `c = γ_h E_ℓ x` -/
+`c` is a probability on `[0, 1]`, and `c = γ_h E_ℓ x`.
+
+* `γ`: the human's discount factor
+* `hγ0`, `hγ1`: `0 ≤ γ ≤ 1`
+* `ℓ`: the law of the capability at the next state, a finite measure on ℝ
+* `c`: the capability at the state
+* `hℓ`: the pair `(ℓ, c)` is realised (`GACStep (paperC γ) (roundDomain ℝ) ℓ c`)
+
+The result: `c = γ E_ℓ[x]`, `ℓ` is a probability, and its support lies in `[0, 1]`. -/
 theorem paperC_gacStep {γ : ℝ} (hγ0 : 0 ≤ γ) (hγ1 : γ ≤ 1) {ℓ : Meas ℝ ℝ} {c : ℝ}
     (hℓ : GACStep (paperC γ) (roundDomain ℝ) ℓ c) :
     c = γ * Meas.expect ℓ (fun x => x) ∧ Meas.IsProb ℓ ∧ ∀ x ∈ ℓ.support, 0 ≤ x ∧ x ≤ 1 := by
@@ -293,14 +552,25 @@ theorem paperC_gacStep {γ : ℝ} (hγ0 : 0 ≤ γ) (hγ1 : γ ≤ 1) {ℓ : Mea
 
 section Levy
 
-/-- the mean of a law plus a point mass -/
+/-- the mean of a law plus a point mass.
+In a formula: `E_{μ + p δ_x}[y] = E_μ[y] + p x`.
+
+* `μ`: the finite measure on ℝ
+* `x`: the point of the added mass
+* `p`: the weight of the added mass
+
+The result is that equation. -/
 theorem Meas.expect_id_add_single (μ : Meas ℝ ℝ) (x p : ℝ) :
     Meas.expect (μ + Finsupp.single x p) (fun y => y) = Meas.expect μ (fun y => y) + p * x := by
   rw [Meas.expect_add]
   congr 1
   simp [Meas.expect, Finsupp.sum_single_index]
 
-/-- a unit step is monotone -/
+/-- a unit step is monotone.
+
+* `y`: the point of the step
+
+The result: `t ↦ 1[y ≤ t]` is monotone. -/
 theorem unitStep_monotone (y : ℝ) : Monotone fun t : ℝ => if y ≤ t then (1 : ℝ) else 0 := by
   intro t t' htt'
   dsimp only
@@ -310,7 +580,13 @@ theorem unitStep_monotone (y : ℝ) : Monotone fun t : ℝ => if y ≤ t then (1
   · exact zero_le_one
   · exact le_refl _
 
-/-- the integral of a unit step at `y` over `[a, b]`, for `a < y ≤ b` -/
+/-- the integral of a unit step at `y` over `[a, b]`, for `a < y ≤ b`.
+
+* `a`, `b`: the ends of the interval
+* `y`: the point of the step
+* `hay`, `hyb`: `a < y ≤ b`
+
+The result is `∫_a^b 1[y ≤ t] dt = b − y`. -/
 theorem integral_unitStep {a b y : ℝ} (hay : a < y) (hyb : y ≤ b) :
     ∫ t in a..b, (if y ≤ t then (1 : ℝ) else 0) = b - y := by
   rw [intervalIntegral.integral_of_le (hay.le.trans hyb)]
@@ -328,7 +604,12 @@ theorem integral_unitStep {a b y : ℝ} (hay : a < y) (hyb : y ≤ b) :
     MeasureTheory.measureReal_def, MeasureTheory.Measure.restrict_apply measurableSet_Ici, hs,
     Real.volume_Icc, ENNReal.toReal_ofReal (sub_nonneg.2 hyb)]
 
-/-- the distribution function of a non-negative measure is monotone -/
+/-- the distribution function of a non-negative measure is monotone.
+
+* `ℓ`: the finite measure on ℝ
+* `hℓ`: its weights are not negative
+
+The result: `cdf ℓ`, `t ↦ ℓ((−∞, t])`, is monotone. -/
 theorem cdf_monotone {ℓ : Meas ℝ ℝ} (hℓ : Meas.NonNeg ℓ) : Monotone (cdf ℓ) := by
   intro t t' htt'
   simp only [cdf, Finsupp.sum]
@@ -340,7 +621,16 @@ theorem cdf_monotone {ℓ : Meas ℝ ℝ} (hℓ : Meas.NonNeg ℓ) : Monotone (c
   · exact le_refl _
 
 /-- for a law of mass 1 on `[0, 1]` and a shift `|c| ≤ 1/2`, the integral of the shifted
-distribution function over `[-1, 2]` is `2 + c` minus the mean -/
+distribution function over `[-1, 2]` is `2 + c` minus the mean.
+In a formula: `∫_{−1}^{2} F_ℓ(t + c) dt = 2 + c − E_ℓ[x]`, with `F_ℓ = cdf ℓ`.
+
+* `ℓ`: the finite measure on ℝ
+* `hm`: its mass is 1
+* `hs`: its support lies in `[0, 1]`
+* `c`: the shift
+* `hc0`, `hc1`: `−1/2 ≤ c ≤ 1/2`
+
+The result is that equation. -/
 theorem integral_cdf_shift {ℓ : Meas ℝ ℝ} (hm : Meas.mass ℓ = 1)
     (hs : ∀ x ∈ ℓ.support, 0 ≤ x ∧ x ≤ 1) {c : ℝ} (hc0 : -(1 / 2) ≤ c) (hc1 : c ≤ 1 / 2) :
     ∫ t in (-1 : ℝ)..2, cdf ℓ (t + c) = 2 + c - Meas.expect ℓ (fun x => x) := by
@@ -370,7 +660,16 @@ theorem integral_cdf_shift {ℓ : Meas ℝ ℝ} (hm : Meas.mass ℓ = 1)
           exact Finset.sum_congr rfl fun x _ => by ring
     _ = 2 + c - Meas.expect ℓ (fun x => x) := by rw [hm', he, one_mul]
 
-/-- **two laws on `[0, 1]` within `δ ≤ 1/2` in the Lévy distance have means within `4 δ`** -/
+/-- **two laws on `[0, 1]` within `δ ≤ 1/2` in the Lévy distance have means within `4 δ`**.
+
+* `ℓ`, `ℓ'`: the two finite measures on ℝ
+* `hℓ`, `hℓ'`: both are probabilities
+* `hs`, `hs'`: their supports lie in `[0, 1]`
+* `δ`: the Lévy distance bound
+* `hδ0`, `hδ1`: `0 ≤ δ ≤ 1/2`
+* `hnear`: `ℓ` and `ℓ'` are within `δ` in the Lévy distance (`NearLaw δ ℓ ℓ'`)
+
+The result is `|E_ℓ'[x] − E_ℓ[x]| ≤ 4 δ`. -/
 theorem abs_expect_sub_le_of_nearLaw {ℓ ℓ' : Meas ℝ ℝ} (hℓ : Meas.IsProb ℓ)
     (hℓ' : Meas.IsProb ℓ') (hs : ∀ x ∈ ℓ.support, 0 ≤ x ∧ x ≤ 1)
     (hs' : ∀ x ∈ ℓ'.support, 0 ≤ x ∧ x ≤ 1) {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1 / 2)
@@ -412,13 +711,22 @@ section Axioms
 variable {γ : ℝ}
 
 /-- **(C1a)**: the EMPO paper's capability reads the law of the trajectories and the goal's set
-of states only -/
+of states only.
+
+* `γ`: the human's discount factor (any real number)
+
+The result is `AxiomC1a (paperC γ) (roundDomain ℝ)`. -/
 theorem paperC_axiomC1a (γ : ℝ) : AxiomC1a (paperC γ) (roundDomain ℝ) := by
   intro n₁ n₂ St Ar₁ Ah₁ Γ₁ Ar₂ Ah₂ Γ₂ M₁ π₁ h₁ g₁ M₂ π₂ h₂ g₂ s _ _ _ _ ht hr
   rw [paperC_val, paperC_val, ← FinDist.expect_toFinsupp, hr, ht, FinDist.expect_toFinsupp]
 
 /-- **(C2a)** for `γ_h > 0`: the capability is 0 exactly if the goal is reached with
-probability 0 -/
+probability 0.
+
+* `γ`: the human's discount factor
+* `hγ`: `0 < γ`
+
+The result is `AxiomC2a (paperC γ) (roundDomain ℝ)`. -/
 theorem paperC_axiomC2a (hγ : 0 < γ) : AxiomC2a (paperC γ) (roundDomain ℝ) := by
   intro n St Ar Ah Γ M π h g s hM hg
   have hd := RoundModel.restLaw_isProb hM.1 hM.2 (hM.1.cond_joint h g hg) s
@@ -436,7 +744,12 @@ theorem paperC_axiomC2a (hγ : 0 < γ) : AxiomC2a (paperC γ) (roundDomain ℝ) 
   rw [key]
   exact ⟨fun h0 => by rw [h0]; exact lt_irrefl 0, fun h0 => le_antisymm (not_lt.1 h0) hr0⟩
 
-/-- **(C3)** for `0 ≤ γ_h < 1`: 1 in the goal, at most `γ_h` outside it -/
+/-- **(C3)** for `0 ≤ γ_h < 1`: 1 in the goal, at most `γ_h` outside it.
+
+* `γ`: the human's discount factor
+* `hγ0`, `hγ1`: `0 ≤ γ < 1`
+
+The result is `AxiomC3 (paperC γ) (roundDomain ℝ)`. -/
 theorem paperC_axiomC3 (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) : AxiomC3 (paperC γ) (roundDomain ℝ) := by
   intro n St Ar Ah Γ M π h g s hM hg
   refine ⟨paperC_target hM hg, fun ht => ?_⟩
@@ -451,11 +764,21 @@ theorem paperC_axiomC3 (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) : AxiomC3 (paperC γ) (
   · rw [paperC_terminal hs ht]
     exact zero_lt_one
 
-/-- **(C4a)** for `0 ≤ γ_h ≤ 1`: the capability is `γ_h` times the mean of the realised law -/
+/-- **(C4a)** for `0 ≤ γ_h ≤ 1`: the capability is `γ_h` times the mean of the realised law.
+
+* `γ`: the human's discount factor
+* `hγ0`, `hγ1`: `0 ≤ γ ≤ 1`
+
+The result is `AxiomC4a (paperC γ) (roundDomain ℝ)`. -/
 theorem paperC_axiomC4a (hγ0 : 0 ≤ γ) (hγ1 : γ ≤ 1) : AxiomC4a (paperC γ) (roundDomain ℝ) :=
   fun _ _ _ hc hc' => (paperC_gacStep hγ0 hγ1 hc).1.trans (paperC_gacStep hγ0 hγ1 hc').1.symm
 
-/-- the monotone part of (C5a) for `0 < γ_h ≤ 1` -/
+/-- the monotone part of (C5a) for `0 < γ_h ≤ 1`.
+
+* `γ`: the human's discount factor
+* `hγ0`, `hγ1`: `0 < γ ≤ 1`
+
+The result is `GACRaises (paperC γ) (roundDomain ℝ)`. -/
 theorem paperC_gacRaises (hγ0 : 0 < γ) (hγ1 : γ ≤ 1) : GACRaises (paperC γ) (roundDomain ℝ) := by
   rintro ℓ ℓ' c c' hc hc' ⟨μ, p, x, y, hp, hxy, rfl, rfl⟩
   rw [(paperC_gacStep hγ0.le hγ1 hc).1, (paperC_gacStep hγ0.le hγ1 hc').1,
@@ -464,7 +787,12 @@ theorem paperC_gacRaises (hγ0 : 0 < γ) (hγ1 : γ ≤ 1) : GACRaises (paperC �
   exact mul_lt_mul_of_pos_left (by linarith) hγ0
 
 /-- the continuous part of (C5a) for `0 < γ_h ≤ 1`: within `δ = min (1/2) (ε/8)` in the Lévy
-distance the means differ by at most `ε/2` -/
+distance the means differ by at most `ε/2`.
+
+* `γ`: the human's discount factor
+* `hγ0`, `hγ1`: `0 < γ ≤ 1`
+
+The result is `GACContLaw (paperC γ) (roundDomain ℝ)`. -/
 theorem paperC_gacContLaw (hγ0 : 0 < γ) (hγ1 : γ ≤ 1) :
     GACContLaw (paperC γ) (roundDomain ℝ) := by
   intro ℓ c hc ε hε
@@ -481,11 +809,21 @@ theorem paperC_gacContLaw (hγ0 : 0 < γ) (hγ1 : γ ≤ 1) :
         exact mul_le_mul_of_nonneg_left (min_le_right _ _) (by norm_num)
     _ < ε := by linarith
 
-/-- **(C5a)** for `0 < γ_h ≤ 1` -/
+/-- **(C5a)** for `0 < γ_h ≤ 1`.
+
+* `γ`: the human's discount factor
+* `hγ0`, `hγ1`: `0 < γ ≤ 1`
+
+The result is `AxiomC5a (paperC γ) (roundDomain ℝ)`. -/
 theorem paperC_axiomC5a (hγ0 : 0 < γ) (hγ1 : γ ≤ 1) : AxiomC5a (paperC γ) (roundDomain ℝ) :=
   ⟨paperC_gacRaises hγ0 hγ1, paperC_gacContLaw hγ0 hγ1⟩
 
-/-- **(C6a)** for `0 < γ_h ≤ 1`: the capability is affine in the realised law -/
+/-- **(C6a)** for `0 < γ_h ≤ 1`: the capability is affine in the realised law.
+
+* `γ`: the human's discount factor
+* `hγ0`, `hγ1`: `0 < γ ≤ 1`
+
+The result is `AxiomC6a (paperC γ) (roundDomain ℝ)`. -/
 theorem paperC_axiomC6a (hγ0 : 0 < γ) (hγ1 : γ ≤ 1) : AxiomC6a (paperC γ) (roundDomain ℝ) := by
   intro μ₁ μ₂ p x x' c₁ c₂ c₁' c₂' _ h₁ h₂ h₁' h₂'
   rw [(paperC_gacStep hγ0.le hγ1 h₁).1, (paperC_gacStep hγ0.le hγ1 h₂).1,
@@ -500,7 +838,10 @@ end Axioms
 
 /-- **The EMPO paper's capability satisfies (C1a), (C2a), (C3), (C4a), (C5a) and (C6a)** for
 `γ_h ∈ (0, 1)`: outside the goal and the terminal states `C(s) = γ_h E C(s′)` (`paperC_step`),
-so the capability of a realised law `ℓ` is `γ_h` times its mean (`paperC_gacStep`). -/
+so the capability of a realised law `ℓ` is `γ_h` times its mean (`paperC_gacStep`).
+
+It has no parameters; inside it, for every `γh ∈ (0, 1)`, the conclusion is that `paperC γh`
+meets (C1a), (C2a), (C3), (C4a), (C5a) and (C6a) on the Round domain over ℝ. -/
 theorem PaperCSatisfies :
     ∀ γh : ℝ, 0 < γh → γh < 1 →
       AxiomC1a (paperC γh) (roundDomain ℝ) ∧ AxiomC2a (paperC γh) (roundDomain ℝ) ∧
@@ -519,13 +860,38 @@ section Gadget
 variable {γ : ℝ} {n : ℕ} {St Ar Ah Γ : Type} {M : RoundModel n St Ar Ah Γ ℝ}
   {π : St → FinDist ℝ Ar} {s₀ : St} {p q : ℝ} {ar : Ar} {ah : Ah} {h : Fin n}
 
-/-- the model with a gadget and its robot's policy are an admissible pair of the Round domain -/
+/-- the model with a gadget and its robot's policy are an admissible pair of the Round domain.
+
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `p`, `q`: the probabilities of the gadget (to `s₀` at once, and through `inr 1`)
+* `hM`: `(M, π)` is an admissible pair of the Round domain (`Adm`)
+* `s₀`: the old state before which the gadget delays
+* `hp`, `hq`, `hpq`: `p ≥ 0`, `q ≥ 0`, `p + q ≤ 1`
+* `ar`, `ah`: the robot's and each human's single action at the new states
+
+The result: `(M.gadget s₀ p q ar ah, gadgetPolicy π ar)` is admissible (`Adm`). -/
 theorem gadget_adm (hM : Adm (roundDomain ℝ) M π) (s₀ : St) (hp : 0 ≤ p) (hq : 0 ≤ q)
     (hpq : p + q ≤ 1) (ar : Ar) (ah : Ah) :
     Adm (roundDomain ℝ) (M.gadget s₀ p q ar ah) (RoundModel.gadgetPolicy π ar) :=
   ⟨M.gadget_wf hM.1 s₀ hp hq hpq ar ah, gadgetPolicy_isPolicy hM.2 s₀ p q ar ah⟩
 
-/-- the step law at the new state `inr 0` of the gadget, as an expectation -/
+/-- the step law at the new state `inr 0` of the gadget, as an expectation.
+
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `s₀`: the old state before which the gadget delays
+* `p`, `q`: the probabilities of the gadget
+* `ar`, `ah`: the single actions at the new states
+* `h`: the human whose believed behaviour is read
+* `g'`: the goal label of the gadget model (old `inl g` or new `inr j`)
+* `F`: the integrand, a function of the states of the gadget model
+
+The result is `E[F] = p F(inl s₀) + q F(inr 1) + (1 − p − q) F(inr 2)`. -/
 theorem gadget_expect_stepLaw_zero (g' : Γ ⊕ Fin 3) (F : St ⊕ Fin 3 → ℝ) :
     ((M.gadget s₀ p q ar ah).stepLaw (RoundModel.gadgetPolicy π ar)
       ((M.gadget s₀ p q ar ah).cond h g') (.inr 0)).expect F =
@@ -535,7 +901,20 @@ theorem gadget_expect_stepLaw_zero (g' : Γ ⊕ Fin 3) (F : St ⊕ Fin 3 → ℝ
       FinDist.expect_bind, FinDist.expect_pure]
     simp [FinDist.expect, add_assoc]
 
-/-- the step law at the new state `inr 1` of the gadget, as an expectation -/
+/-- the step law at the new state `inr 1` of the gadget, as an expectation.
+
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `s₀`: the old state before which the gadget delays
+* `p`, `q`: the probabilities of the gadget
+* `ar`, `ah`: the single actions at the new states
+* `h`: the human whose believed behaviour is read
+* `g'`: the goal label of the gadget model (old `inl g` or new `inr j`)
+* `F`: the integrand, a function of the states of the gadget model
+
+The result is `E[F] = F(inl s₀)`. -/
 theorem gadget_expect_stepLaw_one (g' : Γ ⊕ Fin 3) (F : St ⊕ Fin 3 → ℝ) :
     ((M.gadget s₀ p q ar ah).stepLaw (RoundModel.gadgetPolicy π ar)
       ((M.gadget s₀ p q ar ah).cond h g') (.inr 1)).expect F = F (.inl s₀) := by
@@ -543,7 +922,25 @@ theorem gadget_expect_stepLaw_one (g' : Γ ⊕ Fin 3) (F : St ⊕ Fin 3 → ℝ)
     FinDist.expect_bind]
 
 /-- **the old goals keep their capabilities at the old states of the gadget** (`GACSim.gadget`
-with `PaperCSatisfies`) -/
+with `PaperCSatisfies`).
+
+* `γ`: the human's discount factor
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `p`, `q`: the probabilities of the gadget (to `s₀` at once, and through `inr 1`)
+* `h`: the human
+* `hγ0`, `hγ1`: `0 < γ < 1`
+* `hM`: `(M, π)` is an admissible pair of the Round domain (`Adm`)
+* `s₀`: the old state before which the gadget delays
+* `hp`, `hq`, `hpq`: `p ≥ 0`, `q ≥ 0`, `p + q ≤ 1`
+* `ar`, `ah`: the robot's and each human's single action at the new states
+* `g`: an old goal label
+* `hg`: `g` is a goal of `h` in `M`
+* `x`: an old state
+
+The result: the capability of `inl g` at `inl x` in the gadget model is `C_h^g(x)` in `M`. -/
 theorem paperC_gadget_old (hγ0 : 0 < γ) (hγ1 : γ < 1) (hM : Adm (roundDomain ℝ) M π)
     (s₀ : St) (hp : 0 ≤ p) (hq : 0 ≤ q) (hpq : p + q ≤ 1) (ar : Ar) (ah : Ah) {g : Γ}
     (hg : g ∈ M.goals h) (x : St) :
@@ -553,7 +950,24 @@ theorem paperC_gadget_old (hγ0 : 0 < γ) (hγ1 : γ < 1) (hM : Adm (roundDomain
     (paperC_axiomC4a hγ0.le hγ1.le) hM s₀ hp hq hpq ar ah hg x
 
 /-- **the new goals have the capability 0 at the old states of the gadget**: no old state leads to
-a new one ((C2a)) -/
+a new one ((C2a)).
+
+* `γ`: the human's discount factor
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `p`, `q`: the probabilities of the gadget (to `s₀` at once, and through `inr 1`)
+* `h`: the human
+* `hγ0`: `0 < γ`
+* `hM`: `(M, π)` is an admissible pair of the Round domain (`Adm`)
+* `s₀`: the old state before which the gadget delays
+* `hp`, `hq`, `hpq`: `p ≥ 0`, `q ≥ 0`, `p + q ≤ 1`
+* `ar`, `ah`: the robot's and each human's single action at the new states
+* `j`: the new goal `inr j`
+* `x`: an old state
+
+The result: the capability of `inr j` at `inl x` in the gadget model is 0. -/
 theorem paperC_gadget_new_old (hγ0 : 0 < γ) (hM : Adm (roundDomain ℝ) M π) (s₀ : St)
     (hp : 0 ≤ p) (hq : 0 ≤ q) (hpq : p + q ≤ 1) (ar : Ar) (ah : Ah) (j : Fin 3) (x : St) :
     (paperC γ).val (M.gadget s₀ p q ar ah) (RoundModel.gadgetPolicy π ar) h (.inr j) (.inl x) =
@@ -573,7 +987,24 @@ theorem paperC_gadget_new_old (hγ0 : 0 < γ) (hM : Adm (roundDomain ℝ) M π) 
     obtain ⟨s', -, rfl⟩ := FinDist.charges_map_iff.1 hz₂
     exact ⟨s', rfl⟩
 
-/-- an old goal at the new state `inr 1` of the gadget: `γ_h C(s₀)` -/
+/-- an old goal at the new state `inr 1` of the gadget: `γ_h C(s₀)`.
+
+* `γ`: the human's discount factor
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `p`, `q`: the probabilities of the gadget (to `s₀` at once, and through `inr 1`)
+* `h`: the human
+* `hγ0`, `hγ1`: `0 < γ < 1`
+* `hM`: `(M, π)` is an admissible pair of the Round domain (`Adm`)
+* `s₀`: the old state before which the gadget delays
+* `hp`, `hq`, `hpq`: `p ≥ 0`, `q ≥ 0`, `p + q ≤ 1`
+* `ar`, `ah`: the robot's and each human's single action at the new states
+* `g`: an old goal label
+* `hg`: `g` is a goal of `h` in `M`
+
+The result: the capability of `inl g` at `inr 1` is `γ C_h^g(s₀)`. -/
 theorem paperC_gadget_one_old (hγ0 : 0 < γ) (hγ1 : γ < 1) (hM : Adm (roundDomain ℝ) M π)
     (s₀ : St) (hp : 0 ≤ p) (hq : 0 ≤ q) (hpq : p + q ≤ 1) (ar : Ar) (ah : Ah) {g : Γ}
     (hg : g ∈ M.goals h) :
@@ -585,7 +1016,24 @@ theorem paperC_gadget_one_old (hγ0 : 0 < γ) (hγ1 : γ < 1) (hM : Adm (roundDo
   rw [paperC_step hA hg' rfl rfl, gadget_expect_stepLaw_one,
     paperC_gadget_old hγ0 hγ1 hM s₀ hp hq hpq ar ah hg]
 
-/-- **an old goal at the new state `inr 0` of the gadget**: `γ_h (p + γ_h q) C(s₀)` -/
+/-- **an old goal at the new state `inr 0` of the gadget**: `γ_h (p + γ_h q) C(s₀)`.
+
+* `γ`: the human's discount factor
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `p`, `q`: the probabilities of the gadget (to `s₀` at once, and through `inr 1`)
+* `h`: the human
+* `hγ0`, `hγ1`: `0 < γ < 1`
+* `hM`: `(M, π)` is an admissible pair of the Round domain (`Adm`)
+* `s₀`: the old state before which the gadget delays
+* `hp`, `hq`, `hpq`: `p ≥ 0`, `q ≥ 0`, `p + q ≤ 1`
+* `ar`, `ah`: the robot's and each human's single action at the new states
+* `g`: an old goal label
+* `hg`: `g` is a goal of `h` in `M`
+
+The result: the capability of `inl g` at `inr 0` is `γ (p + γ q) C_h^g(s₀)`. -/
 theorem paperC_gadget_zero_old (hγ0 : 0 < γ) (hγ1 : γ < 1) (hM : Adm (roundDomain ℝ) M π)
     (s₀ : St) (hp : 0 ≤ p) (hq : 0 ≤ q) (hpq : p + q ≤ 1) (ar : Ar) (ah : Ah) {g : Γ}
     (hg : g ∈ M.goals h) :
@@ -602,7 +1050,23 @@ theorem paperC_gadget_zero_old (hγ0 : 0 < γ) (hγ1 : γ < 1) (hM : Adm (roundD
   ring
 
 /-- **the new goals at the new state `inr 0` of the gadget**: `1`, `γ_h q` and
-`γ_h (1 − p − q)` -/
+`γ_h (1 − p − q)`.
+
+* `γ`: the human's discount factor
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `p`, `q`: the probabilities of the gadget (to `s₀` at once, and through `inr 1`)
+* `h`: the human
+* `hγ0`: `0 < γ`
+* `hM`: `(M, π)` is an admissible pair of the Round domain (`Adm`)
+* `s₀`: the old state before which the gadget delays
+* `hp`, `hq`, `hpq`: `p ≥ 0`, `q ≥ 0`, `p + q ≤ 1`
+* `ar`, `ah`: the robot's and each human's single action at the new states
+
+The result: at `inr 0` the capabilities of `inr 0`, `inr 1` and `inr 2` are `1`, `γ q` and
+`γ (1 − p − q)`. -/
 theorem paperC_gadget_zero_new (hγ0 : 0 < γ) (hM : Adm (roundDomain ℝ) M π) (s₀ : St)
     (hp : 0 ≤ p) (hq : 0 ≤ q) (hpq : p + q ≤ 1) (ar : Ar) (ah : Ah) :
     (paperC γ).val (M.gadget s₀ p q ar ah) (RoundModel.gadgetPolicy π ar) h (.inr 0) (.inr 0) =
@@ -632,7 +1096,23 @@ theorem paperC_gadget_zero_new (hγ0 : 0 < γ) (hM : Adm (roundDomain ℝ) M π)
 
 /-- **the profile at the new state `inr 0` of the gadget** (step 1 of Section 6 of the note):
 the profile at `s₀` scaled by `γ_h (p + γ_h q)`, together with `1`, `γ_h q` and
-`γ_h (1 − p − q)` -/
+`γ_h (1 − p − q)`.
+
+* `γ`: the human's discount factor
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `p`, `q`: the probabilities of the gadget (to `s₀` at once, and through `inr 1`)
+* `hγ0`, `hγ1`: `0 < γ < 1`
+* `hM`: `(M, π)` is an admissible pair of the Round domain (`Adm`)
+* `s₀`: the old state before which the gadget delays
+* `hp`, `hq`, `hpq`: `p ≥ 0`, `q ≥ 0`, `p + q ≤ 1`
+* `ar`, `ah`: the robot's and each human's single action at the new states
+* `h`: the human
+
+The result: the profile of capabilities of `h` at `inr 0` (`capProfile`) is the profile at `s₀`
+scaled by `γ (p + γ q)`, plus the entries `1`, `γ q` and `γ (1 − p − q)`. -/
 theorem capProfile_paperC_gadget (hγ0 : 0 < γ) (hγ1 : γ < 1) (hM : Adm (roundDomain ℝ) M π)
     (s₀ : St) (hp : 0 ≤ p) (hq : 0 ≤ q) (hpq : p + q ≤ 1) (ar : Ar) (ah : Ah) (h : Fin n) :
     capProfile (paperC γ) (M.gadget s₀ p q ar ah) (RoundModel.gadgetPolicy π ar) h (.inr 0) =

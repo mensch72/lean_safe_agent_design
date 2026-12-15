@@ -70,13 +70,21 @@ structure GameSig where
   B : Type
   /-- actions, one type for all movers (L3; C6) -/
   A : Type
-  /-- equality of movers is decidable -/
+  /-- equality of movers is decidable
+
+  * `self`: the signature -/
   [decM : DecidableEq M]
-  /-- equality of event types is decidable -/
+  /-- equality of event types is decidable
+
+  * `self`: the signature -/
   [decE : DecidableEq E]
-  /-- equality of information states is decidable -/
+  /-- equality of information states is decidable
+
+  * `self`: the signature -/
   [decB : DecidableEq B]
-  /-- equality of actions is decidable -/
+  /-- equality of actions is decidable
+
+  * `self`: the signature -/
   [decA : DecidableEq A]
   /-- the kind of each mover -/
   kind : M → Kind
@@ -406,6 +414,9 @@ def histories [DecidableEq K] : ℕ → X → List (List (Move S X))
 * `S`, `X`, `K`, `D`: the signature, states, scalars and laws of waiting times
 * `G`: the game form
 * `[Zero K]`, `[DecidableEq K]`: weights are compared with 0
+* `n`: the bound on the number of moves
+* `x`: the start state
+* `h`: the list of moves
 
 The result is `h ∈ G.histories n x ↔ G.IsHistory x h ∧ h.length ≤ n` for all `n`, `x`, `h`. -/
 theorem mem_histories [DecidableEq K] :
@@ -440,6 +451,8 @@ theorem mem_histories [DecidableEq K] :
 * `G`: the game form
 * `[Zero K]`: the weight 0
 * `hG`: `G` obeys the rank law
+* `h`: the history
+* `x`: its start state
 
 The result is `h.length ≤ G.rank x` for every history `h` from every state `x`. -/
 theorem isHistory_length_le (hG : G.RankLaw) :
@@ -521,21 +534,51 @@ transition is restricted to draws listed with a non-zero weight (C9).
 
 The result is a proposition, the conjunction of the fields below. -/
 structure WF [PartialOrder K] [WaitWF D] : Prop where
-  /-- pre-event weights are non-negative -/
+  /-- pre-event weights are non-negative
+
+  * `S`, `X`, `K`, `D`, `G`, `[Semiring K]`, `[PartialOrder K]`, `[WaitWF D]`: as in `WF`
+  * `self`: the proof of well-formedness
+  * `x`: the state -/
   pre_nonneg : ∀ x, (G.pre x).NonNeg
-  /-- a state is terminal or its pre-event kernel has total mass one -/
+  /-- a state is terminal or its pre-event kernel has total mass one
+
+  * `S`, `X`, `K`, `D`, `G`, `[Semiring K]`, `[PartialOrder K]`, `[WaitWF D]`: as in `WF`
+  * `self`: the proof of well-formedness
+  * `x`: the state -/
   pre_mass : ∀ x, G.isTerminal x = true ∨ (G.pre x).mass = 1
-  /-- the menu of a charged draw is non-empty and has no repetitions -/
+  /-- the menu of a charged draw is non-empty and has no repetitions
+
+  * `S`, `X`, `K`, `D`, `G`, `[Semiring K]`, `[PartialOrder K]`, `[WaitWF D]`: as in `WF`
+  * `self`: the proof of well-formedness
+  * `x`: the state
+  * `p`: the draw `(e, y)` -/
   menu_ok : ∀ x p, (G.pre x).Charges p →
     G.menuAt p.1 p.2 ≠ [] ∧ (G.menuAt p.1 p.2).Nodup
-  /-- chance has a single action -/
+  /-- chance has a single action
+
+  * `S`, `X`, `K`, `D`, `G`, `[Semiring K]`, `[PartialOrder K]`, `[WaitWF D]`: as in `WF`
+  * `self`: the proof of well-formedness
+  * `x`: the state
+  * `p`: the draw `(e, y)` -/
   chance_forced : ∀ x p, (G.pre x).Charges p →
     S.kind (S.owner p.1) = Kind.chance → (G.menuAt p.1 p.2).length = 1
-  /-- the landing kernel of a charged draw and an available action is a probability -/
+  /-- the landing kernel of a charged draw and an available action is a probability
+
+  * `S`, `X`, `K`, `D`, `G`, `[Semiring K]`, `[PartialOrder K]`, `[WaitWF D]`: as in `WF`
+  * `self`: the proof of well-formedness
+  * `x`: the state
+  * `p`: the draw `(e, y)` -/
   land_prob : ∀ x p, (G.pre x).Charges p → ∀ a ∈ G.menuAt p.1 p.2, (G.land p.1 p.2 a).IsProb
-  /-- the rank law (F3) -/
+  /-- the rank law (F3)
+
+  * `S`, `X`, `K`, `D`, `G`, `[Semiring K]`, `[PartialOrder K]`, `[WaitWF D]`: as in `WF`
+  * `self`: the proof of well-formedness -/
   rank_lt : G.RankLaw
-  /-- the law of the waiting time of every move is well-formed -/
+  /-- the law of the waiting time of every move is well-formed
+
+  * `S`, `X`, `K`, `D`, `G`, `[Semiring K]`, `[PartialOrder K]`, `[WaitWF D]`: as in `WF`
+  * `self`: the proof of well-formedness
+  * `m`: the move -/
   hold_wf : ∀ m, G.IsMove m → WaitWF.WF (G.hold m)
 
 /-- Boolean checker for `WF` on enumerated states: one conjunct per clause
@@ -545,7 +588,7 @@ structure WF [PartialOrder K] [WaitWF D] : Prop where
 * `[Semiring K]`, `[LinearOrder K]`: the scalars, with a decidable order
 * `[Enum X]`: the enumeration of the states
 * `[WaitWF D]`: the well-formedness of the laws of waiting times
-* `[DecidablePred (WaitWF.WF : D → Prop)]`: it is decidable
+* `[DecidablePred WaitWF.WF]`: it is decidable (the predicate `WaitWF.WF : D → Prop`)
 
 The result is `true` iff `G` is well formed (`wfB_iff`). -/
 def wfB [LinearOrder K] [Enum X] [WaitWF D] [DecidablePred (WaitWF.WF : D → Prop)] : Bool :=
@@ -568,7 +611,7 @@ def wfB [LinearOrder K] [Enum X] [WaitWF D] [DecidablePred (WaitWF.WF : D → Pr
 * `[Semiring K]`, `[LinearOrder K]`: the scalars, with a decidable order
 * `[Enum X]`: the enumeration of the states
 * `[WaitWF D]`: the well-formedness of the laws of waiting times
-* `[DecidablePred (WaitWF.WF : D → Prop)]`: it is decidable
+* `[DecidablePred WaitWF.WF]`: it is decidable (the predicate `WaitWF.WF : D → Prop`)
 
 The result is `G.wfB = true ↔ G.WF`. -/
 theorem wfB_iff [LinearOrder K] [Enum X] [WaitWF D] [DecidablePred (WaitWF.WF : D → Prop)] :
@@ -593,7 +636,7 @@ theorem wfB_iff [LinearOrder K] [Enum X] [WaitWF D] [DecidablePred (WaitWF.WF : 
 * `[Semiring K]`, `[LinearOrder K]`: the scalars, with a decidable order
 * `[Enum X]`: the enumeration of the states
 * `[WaitWF D]`: the well-formedness of the laws of waiting times
-* `[DecidablePred (WaitWF.WF : D → Prop)]`: it is decidable -/
+* `[DecidablePred WaitWF.WF]`: it is decidable (the predicate `WaitWF.WF : D → Prop`) -/
 instance [LinearOrder K] [Enum X] [WaitWF D] [DecidablePred (WaitWF.WF : D → Prop)] :
     Decidable G.WF :=
   decidable_of_iff _ G.wfB_iff
@@ -678,7 +721,6 @@ adversary (C7).  A named predicate, outside `WF`; the views and metrics of ambig
 
 * `S`, `X`, `K`, `D`: the signature, states, scalars and laws of waiting times
 * `G`: the game form
-* `[Zero K]`: the weight 0 (a section assumption, not used)
 
 The result is the proposition: `G.info i` is injective for every ambiguity mover `i`. -/
 def AmbiguityObservesState : Prop :=
@@ -890,9 +932,17 @@ the menu is not empty the policy is a probability.
 
 The result is a proposition, the conjunction of the two fields. -/
 structure IsPolicy [Semiring K] [PartialOrder K] (π : Profile S K) : Prop where
-  /-- only actions of the menu are charged, at every label -/
+  /-- only actions of the menu are charged, at every label
+
+  * `S`, `K`, `[Semiring K]`, `[PartialOrder K]`, `π`: as in `IsPolicy`
+  * `self`: the proof that `π` is a policy -/
   onMenu : π.OnMenu
-  /-- a probability where the menu is not empty -/
+  /-- a probability where the menu is not empty
+
+  * `S`, `K`, `[Semiring K]`, `[PartialOrder K]`, `π`: as in `IsPolicy`
+  * `self`: the proof that `π` is a policy
+  * `e`: the event type
+  * `b`: the information state -/
   prob : ∀ e b, S.menu e b ≠ [] → (π e b).IsProb
 
 /-- Boolean checker for `IsPolicy` on enumerated event types and information states
@@ -1070,9 +1120,17 @@ an event type and a pre-event state whose menu is not empty
 The result is a proposition, the conjunction of the two fields. -/
 structure IsPolicy [Semiring K] [PartialOrder K] (σ : StatePolicy S X K)
     (G : EventGameForm S X K D) : Prop where
-  /-- only actions of the menu are charged, at every pair -/
+  /-- only actions of the menu are charged, at every pair
+
+  * `S`, `X`, `K`, `D`, `[Semiring K]`, `[PartialOrder K]`, `σ`, `G`: as in `IsPolicy`
+  * `self`: the proof that `σ` is a policy of `G` -/
   onMenu : σ.OnMenu G
-  /-- a probability where the menu is not empty -/
+  /-- a probability where the menu is not empty
+
+  * `S`, `X`, `K`, `D`, `[Semiring K]`, `[PartialOrder K]`, `σ`, `G`: as in `IsPolicy`
+  * `self`: the proof that `σ` is a policy of `G`
+  * `e`: the event type
+  * `y`: the pre-event state -/
   prob : ∀ e y, G.menuAt e y ≠ [] → (σ e y).IsProb
 
 /-- **A policy at the draws** of a form: on the menu at every pair, and a probability at every draw
@@ -1087,9 +1145,17 @@ kernels ask this.
 The result is a proposition, the conjunction of the two fields. -/
 structure IsPolicyAtDraws [Semiring K] [PartialOrder K] (σ : StatePolicy S X K)
     (G : EventGameForm S X K D) : Prop where
-  /-- only actions of the menu are charged, at every pair -/
+  /-- only actions of the menu are charged, at every pair
+
+  * `S`, `X`, `K`, `D`, `[Semiring K]`, `[PartialOrder K]`, `σ`, `G`: as in `IsPolicyAtDraws`
+  * `self`: the proof that `σ` is a policy at the draws of `G` -/
   onMenu : σ.OnMenu G
-  /-- a probability at every draw of the form whose menu is not empty -/
+  /-- a probability at every draw of the form whose menu is not empty
+
+  * `S`, `X`, `K`, `D`, `[Semiring K]`, `[PartialOrder K]`, `σ`, `G`: as in `IsPolicyAtDraws`
+  * `self`: the proof that `σ` is a policy at the draws of `G`
+  * `x`: the state
+  * `p`: the draw `(e, y)` -/
   prob : ∀ x p, (G.pre x).Charges p → G.menuAt p.1 p.2 ≠ [] → (σ p.1 p.2).IsProb
 
 /-- a state policy that is a policy of the form is a policy at its draws
@@ -1266,10 +1332,19 @@ belong to the group, where the menu is not empty
 The result is a proposition, the conjunction of the two fields. -/
 structure IsPolicyOn [Semiring K] [PartialOrder K] (τ : InfoPolicy S K) (G : EventGameForm S X K D)
     (grp : S.M → Bool) : Prop where
-  /-- only actions of the menu are charged, at the group's event types -/
+  /-- only actions of the menu are charged, at the group's event types
+
+  * `S`, `X`, `K`, `D`, `[Semiring K]`, `[PartialOrder K]`, `τ`, `G`, `grp`: as in `IsPolicyOn`
+  * `self`: the proof that `τ` is a policy on `grp`
+  * `e`: the event type -/
   onMenu : ∀ e, grp (S.owner e) = true → ∀ y a,
     (G.liftInfo grp τ e y).Charges a → a ∈ G.menuAt e y
-  /-- a probability at the group's draws whose menu is not empty -/
+  /-- a probability at the group's draws whose menu is not empty
+
+  * `S`, `X`, `K`, `D`, `[Semiring K]`, `[PartialOrder K]`, `τ`, `G`, `grp`: as in `IsPolicyOn`
+  * `self`: the proof that `τ` is a policy on `grp`
+  * `x`: the state
+  * `p`: the draw `(e, y)` -/
   prob : ∀ x p, (G.pre x).Charges p → grp (S.owner p.1) = true → G.menuAt p.1 p.2 ≠ [] →
     (G.liftInfo grp τ p.1 p.2).IsProb
 
@@ -1795,6 +1870,8 @@ a probability, for every fuel
 * `hG`: `G` is well formed
 * `σ`: the state policy
 * `hσ`: `σ` is a policy at the draws of `G`
+* `n`: the fuel
+* `x`: the start state
 
 The result is `(G.pathLaw σ n x).IsProb` for every `n` and `x`. -/
 theorem pathLaw_isProb [PartialOrder K] [IsOrderedRing K] [WaitWF D] (hG : G.WF)
@@ -1860,6 +1937,8 @@ theorem endState_cons (x : X) (m : Move S X) (h : List (Move S X)) :
 * `G`: the game form
 * `[Semiring K]`: the scalars form a semiring
 * `hG`: `G` obeys the rank law
+* `h`: the history
+* `x`: its start state
 
 The result is `G.rank (endState x h) + h.length ≤ G.rank x` for every history `h` from `x`. -/
 theorem rank_endState_add_length (hG : G.RankLaw) :
@@ -1898,6 +1977,9 @@ state or uses all the fuel, and whose actions the state policy charges
 * `[Semiring K]`: the scalars form a semiring
 * `σ`: the state policy
 * `hσ`: `σ` charges menu actions only
+* `n`: the fuel
+* `x`: the start state
+* `h`: the charged list of moves
 
 The result is: for all `n`, `x`, `h` charged by `G.pathLaw σ n x`, `h` is a history from `x`
 that ends terminal or has length `n`, and `σ` charges each of its actions. -/
@@ -1937,6 +2019,9 @@ actions the state policy charges is charged by the path law
 * `[Semiring K]`, `[NoZeroDivisors K]`, `[Nontrivial K]`: a semiring without zero divisors,
   with `0 ≠ 1`
 * `σ`: the state policy
+* `n`: the fuel
+* `x`: the start state
+* `h`: the history
 
 The result is: for all `n`, `x`, `h` that is a history from `x` ending at a terminal state, with
 `h.length ≤ n` and charged actions, `(G.pathLaw σ n x).Charges h`. -/
@@ -2166,12 +2251,32 @@ def value (T : Staged G β γ δ) (bot : X → β) : X → β := rankFix G.rank 
 
 The result is a proposition, the conjunction of the three fields. -/
 structure Local [Zero K] (T : Staged G β γ δ) : Prop where
-  /-- the draw stage reads `q` only at the charged draws `(e, y)` of `G.pre x` -/
+  /-- the draw stage reads `q` only at the charged draws `(e, y)` of `G.pre x`
+
+  * `S`, `X`, `K`, `D`, `G`, `β`, `γ`, `δ`, `[Zero K]`, `T`: as in `Local`
+  * `self`: the proof that `T` is local
+  * `x`: the state
+  * `q`, `q'`: two arguments of the draw stage -/
   draw : ∀ x q q', (∀ p, (G.pre x).Charges p → q p.1 p.2 = q' p.1 p.2) →
     T.draw x q = T.draw x q'
-  /-- the action stage reads `q` only at the actions of the menu at `(e, y)` -/
+  /-- the action stage reads `q` only at the actions of the menu at `(e, y)`
+
+  * `S`, `X`, `K`, `D`, `G`, `β`, `γ`, `δ`, `[Zero K]`, `T`: as in `Local`
+  * `self`: the proof that `T` is local
+  * `x`: the state
+  * `e`: the event type
+  * `y`: the pre-event state
+  * `q`, `q'`: two arguments of the action stage -/
   act : ∀ x e y q q', (∀ a ∈ G.menuAt e y, q a = q' a) → T.act x e y q = T.act x e y q'
-  /-- the landing stage reads `v` only at the charged landing states of `G.land e y a` -/
+  /-- the landing stage reads `v` only at the charged landing states of `G.land e y a`
+
+  * `S`, `X`, `K`, `D`, `G`, `β`, `γ`, `δ`, `[Zero K]`, `T`: as in `Local`
+  * `self`: the proof that `T` is local
+  * `x`: the state
+  * `e`: the event type
+  * `y`: the pre-event state
+  * `a`: the action
+  * `v`, `v'`: two arguments of the landing stage -/
   land : ∀ x e y a v v', (∀ x', (G.land e y a).Charges x' → v x' = v' x') →
     T.land x e y a v = T.land x e y a v'
 
@@ -2260,6 +2365,8 @@ def withChoice (T : Staged G β γ γ) (who : S.M → Bool) (op : γ → γ → 
 * `α`: the elements of the list
 * `op`: the binary operation
 * `q`, `q'`: the two functions folded
+* `l`: the list
+* `i`: the start of the fold
 
 The result is: for every list `l` and start `i`, if `q = q'` on `l`, the two folds are equal. -/
 theorem foldl_op_congr {α : Type} (op : γ → γ → γ) (q q' : α → γ) :
@@ -2329,6 +2436,7 @@ def closedB [Zero K] [DecidableEq K] [DecidableEq X] (G : EventGameForm S X K D)
 * `β`, `γ`, `δ`: the values of states, state–action pairs and pending moves
 * `T`: the combinators
 * `hT`: `T` is local
+* `xs`: the listed states
 
 The result is `G.closedB xs = true → ReadsBelow G.rank T.step xs` for every `xs`. -/
 theorem Staged.readsBelow [Zero K] [DecidableEq K] [DecidableEq X]
@@ -2406,7 +2514,7 @@ variable [Zero K] [DecidableEq K]
 /-- `y` is a successor of `x`: some move leads from `x` to `y`
 
 * `S`, `X`, `K`, `D`: the signature, states, scalars and laws of waiting times
-* `[Zero K]`, `[DecidableEq K]`: weights are compared with 0
+* `[Zero K]`: the weight 0
 * `G`: the game form
 * `x`, `y`: the two states
 
@@ -2444,6 +2552,8 @@ theorem mem_succStates (G : EventGameForm S X K D) (x y : X) :
 * `[Zero K]`, `[DecidableEq K]`: weights are compared with 0
 * `G`: the game form
 * `hG`: `G` obeys the rank law
+* `x`: the state
+* `y`: a listed successor of `x`
 
 The result is `G.rank y < G.rank x` for every `y ∈ G.succStates x`. -/
 theorem succStates_rank {G : EventGameForm S X K D} (hG : G.RankLaw) :
@@ -2512,6 +2622,7 @@ the check of the table; no rank law is needed
 * `[Zero K]`, `[DecidableEq K]`: weights are compared with 0
 * `[DecidableEq X]`: states are compared
 * `G`: the game form
+* `L`: the list
 
 The result is `ClosedL G.succStates G.rank L → G.closedB L = true` for every list `L`. -/
 theorem closedB_of_closedL (G : EventGameForm S X K D) :
@@ -2958,6 +3069,8 @@ theorem step_mapK {K L : Type} [Semiring K] [Semiring L] (G : EventGameForm S X 
 * `G`: the game form over `K`
 * `φ`: the ring homomorphism from `K` to `L`
 * `σ`: the state policy over `K`
+* `n`: the fuel
+* `x`: the start state
 
 The result is `(G.mapK φ).pathLaw (σ.mapK φ) n x = (G.pathLaw σ n x).mapK φ` for all `n`, `x`.
 -/
@@ -3125,6 +3238,8 @@ theorem Staged.value_map {L D' : Type} {G : EventGameForm S X K D} {G' : EventGa
 * `f`: the map from `γ` to `γ'`
 * `hop`: `f (op a b) = op' (f a) (f b)`
 * `q`: the function folded
+* `l`: the list
+* `i`: the start of the fold
 
 The result is: for every list `l` and start `i`, `f` of the fold of `op` is the fold of `op'` of
 `f ∘ q` from `f i`. -/

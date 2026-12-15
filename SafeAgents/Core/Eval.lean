@@ -88,7 +88,6 @@ def tableValue (F : X → (X → β) → β) (bot : X → β) (xs : List X) (x :
 
 * `X`: the states
 * `β`: the values
-* `[DecidableEq X]`: states are compared (not used by the predicate itself)
 * `rank`: the rank of each state
 * `F`: the one-step operator
 
@@ -107,6 +106,7 @@ exceeds its rank.
 * `rank`: the rank of each state
 * `F`: the one-step operator
 * `bot`: the default values
+* `xs`: the listed states
 
 The result is: for every list `xs` with `ReadsBelow rank F xs`, every `x ∈ xs` and every fuel
 `n > rank x`, `rankRec F bot n x = tableValue F bot xs x`. -/
@@ -164,6 +164,7 @@ other states
 * `rank`: the rank of each state
 * `F`: the one-step operator
 * `bot`: the default values
+* `xs`: the listed states
 
 The result is: for every `xs` with `ReadsBelow rank F xs` and every `x ∈ xs`,
 `rankFix rank F bot x = F x (rankFix rank F bot)`. -/
@@ -232,6 +233,9 @@ def bucket : ℕ → ℕ → Trie α → List α
 
 * `α`: the entries
 * `a`: the entry filed
+* `d`: the number of bits of the key read
+* `k`: the key
+* `t`: the trie
 
 The result is `(t.ins a d k).bucket d k = a :: t.bucket d k` for all `d`, `k`, `t`. -/
 theorem bucket_ins_self (a : α) :
@@ -247,6 +251,10 @@ theorem bucket_ins_self (a : α) :
 
 * `α`: the entries
 * `a`: the entry filed
+* `d`: the number of bits of the key read
+* `k`: the key under which `a` is filed
+* `k'`: the key whose bucket is read
+* `t`: the trie
 
 The result is: for all `d`, `k`, `k'`, `t`, the bucket of `k'` after filing `a` under `k` is
 `a ::` the old bucket, or the old bucket. -/
@@ -346,6 +354,7 @@ def tableValueT (F : X → (X → β) → β) (bot : X → β) (key : X → ℕ)
 * `bot`: the default values
 * `key`: the key of each state
 * `d`: the number of bits of the key read
+* `xs`: the listed states
 
 The result is `lookT bot key d (tableTrie F bot key d xs) = lookupD bot (tableFix F bot xs)`
 for every list `xs`. -/
@@ -513,6 +522,7 @@ def linClosedB [DecidableEq X] [DecidableEq K] (rank : X → ℕ) (k : FinKernel
 * `rank`: the rank of each state
 * `k`: the kernel given by data
 * `c`: the constant
+* `xs`: the listed states
 
 The result is `linClosedB rank k xs = true → ReadsBelow rank (linStepL c k) xs` for every
 `xs`. -/
@@ -720,7 +730,6 @@ def rankSearch (x₀ : X) : List X :=
 /-- every successor of a listed state is listed later and has a lower rank
 
 * `X`: the states
-* `[DecidableEq X]`: states are compared (not used by the predicate itself)
 * `succ`: the successors of each state
 * `rank`: the rank of each state
 
@@ -732,7 +741,6 @@ def ClosedL : List X → Prop
 /-- `y` is in the seen set `s`
 
 * `X`: the states
-* `[DecidableEq X]`: states are compared
 * `key`: the key of each state
 * `d`: the number of bits of the key read
 * `s`: the seen set, a trie of states
@@ -800,6 +808,8 @@ the old one with them.
 * `[DecidableEq X]`: states are compared
 * `key`: the key of each state
 * `d`: the number of bits of the key read
+* `l`: the candidate states
+* `s`: the seen set
 
 The result is, for every list `l` and seen set `s`: `y` is listed iff `y ∈ l` and `y` was not
 seen; `y` is seen afterwards iff it was seen before or is listed. -/
@@ -835,6 +845,8 @@ theorem addNew_spec : ∀ (l : List X) (s : Trie X),
 * `[DecidableEq X]`: states are compared
 * `key`: the key of each state
 * `d`: the number of bits of the key read
+* `l`: the candidate states
+* `s`: the seen set
 
 The result is `(addNew key d s l).1.Nodup` for every list `l` and seen set `s`. -/
 theorem addNew_nodup : ∀ (l : List X) (s : Trie X), (addNew key d s l).1.Nodup
@@ -856,6 +868,8 @@ closed.
 * `X`: the states
 * `succ`: the successors of each state
 * `rank`: the rank of each state
+* `l₁`: the states listed first
+* `l₂`: the closed list after them
 
 The result is: for all `l₁`, `l₂`, if every successor `z` of a state `y ∈ l₁` is in `l₂` with
 `rank z < rank y`, and `ClosedL succ rank l₂`, then `ClosedL succ rank (l₁ ++ l₂)`. -/
@@ -874,6 +888,7 @@ omit [DecidableEq X] in
 * `X`: the states
 * `succ`: the successors of each state
 * `rank`: the rank of each state
+* `L`: the closed list
 
 The result is: for every list `L` with `ClosedL succ rank L`, `y ∈ L` and `z ∈ succ y` give
 `z ∈ L`. -/
@@ -897,6 +912,7 @@ theorem ClosedL.mem : ∀ {L : List X}, ClosedL succ rank L → ∀ y ∈ L, ∀
 * `p`: the pending states
 * `s`: the seen set
 * `hr`: every pending state has rank `≤ n`
+* `y`: a state pending for the next round
 
 The result is that every state pending for the next round has rank `< n`. -/
 theorem rounds_next_rank (hs : ∀ x, ∀ y ∈ succ x, rank y < rank x) (n : ℕ) (p : List X)
@@ -928,6 +944,9 @@ output
 * `d`: the number of bits of the key read
 * `P`: the property of states
 * `hP`: successors of a state with `P` have `P`
+* `n`: the fuel, the number of rounds left
+* `p`: the pending states
+* `s`: the seen set
 
 The result is: for every fuel `n`, pending states `p` with `P` and seen set `s`, every listed
 state has `P`. -/
@@ -955,6 +974,9 @@ theorem rounds_sound (P : X → Prop) (hP : ∀ y, P y → ∀ z ∈ succ y, P z
 * `key`: the key of each state
 * `d`: the number of bits of the key read
 * `hs`: every successor step lowers the rank
+* `n`: the fuel, the number of rounds left
+* `p`: the pending states
+* `s`: the seen set
 
 The result is: for every fuel `n`, pending states `p` of rank `< n` and seen set `s`, every
 `y ∈ p` is in `rounds succ rank key d n p s`. -/
@@ -978,6 +1000,9 @@ theorem rounds_complete (hs : ∀ x, ∀ y ∈ succ x, rank y < rank x) :
 * `key`: the key of each state
 * `d`: the number of bits of the key read
 * `hs`: every successor step lowers the rank
+* `n`: the fuel, the number of rounds left
+* `p`: the pending states
+* `s`: the seen set
 
 The result is: for every fuel `n`, pending states `p` of rank `< n` and seen set `s` whose seen
 states of rank `< n` are pending, the output is `ClosedL succ rank`. -/
@@ -1010,6 +1035,10 @@ theorem rounds_closed (hs : ∀ x, ∀ y ∈ succ x, rank y < rank x) :
 * `rank`: the rank of each state
 * `key`: the key of each state
 * `d`: the number of bits of the key read
+* `n`: the fuel, the number of rounds left
+* `p`: the pending states
+* `s`: the seen set
+* `y`: a listed state
 
 The result is `rank y < n` for every `y ∈ rounds succ rank key d n p s`. -/
 theorem rounds_rank : ∀ n (p : List X) (s : Trie X), ∀ y ∈ rounds succ rank key d n p s, rank y < n
@@ -1032,6 +1061,9 @@ theorem rounds_rank : ∀ n (p : List X) (s : Trie X), ∀ y ∈ rounds succ ran
 * `rank`: the rank of each state
 * `key`: the key of each state
 * `d`: the number of bits of the key read
+* `n`: the fuel, the number of rounds left
+* `p`: the pending states
+* `s`: the seen set
 
 The result is: for every fuel `n`, pending states `p` without repetitions and seen set `s` that
 holds them, `(rounds succ rank key d n p s).Nodup`. -/

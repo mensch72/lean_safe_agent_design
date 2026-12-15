@@ -80,8 +80,8 @@ variable {n : ℕ} {St Ar Ah K : Type}
 
 /-- at a terminal state no further state follows.
 
-* `n`, `St`, `Ar`, `Ah`: the number of humans, the states, the robot's and the humans' actions
-  of the model (implicit)
+* `n`, `St`, `Ar`, `Ah`, `K`: the number of humans, the states, the robot's and the humans'
+  actions and the scalars of the model (implicit)
 * `[One K]`, `[Mul K]`: the 1 and the product of the weights
 * `F`: the round form
 * `πr`: the robot's policy
@@ -99,8 +99,8 @@ theorem restLawAux_terminal [One K] [Mul K] (F : RoundForm n St Ar Ah K)
 /-- at a terminal state the probability of reaching a set is 1 or 0, as the state lies in it or
 not.
 
-* `n`, `St`, `Ar`, `Ah`: the number of humans, the states, the robot's and the humans' actions
-  of the model (implicit)
+* `n`, `St`, `Ar`, `Ah`, `K`: the number of humans, the states, the robot's and the humans'
+  actions and the scalars of the model (implicit)
 * `[Semiring K]`: the arithmetic of the weights
 * `F`: the round form
 * `πr`: the robot's policy
@@ -118,8 +118,8 @@ theorem reachProb_terminal [Semiring K] (F : RoundForm n St Ar Ah K) (πr : St �
 /-- under the point masses on a robot action and on a joint action, the step law denotes the
 transition law at these actions.
 
-* `n`, `St`, `Ar`, `Ah`: the number of humans, the states, the robot's and the humans' actions
-  of the model (implicit)
+* `n`, `St`, `Ar`, `Ah`, `K`: the number of humans, the states, the robot's and the humans'
+  actions and the scalars of the model (implicit)
 * `[Semiring K]`: the arithmetic of the weights
 * `F`: the round form
 * `ar`: the robot's action, played surely
@@ -137,8 +137,8 @@ theorem stepLaw_pure_toFinsupp [Semiring K] (F : RoundForm n St Ar Ah K) (ar : A
 
 /-- a one-human joint action is the action of that human, from its menu.
 
-* `n`, `St`, `Ar`, `Ah`: the number of humans, the states, the robot's and the humans' actions
-  of the model (implicit)
+* `St`, `Ar`, `Ah`, `K`: the states, the robot's and the humans' actions and the scalars of
+  the model (implicit)
 * `F`: a round form with one human
 * `s`: the state
 * `a`: the human's action (implicit)
@@ -155,8 +155,8 @@ theorem jointAction_singleton (F : RoundForm 1 St Ar Ah K) (s : St) {a : Ah}
 /-- the point mass on the action `a` of the one human is a joint law if `a` is on the menu at
 every state that is not terminal.
 
-* `n`, `St`, `Ar`, `Ah`: the number of humans, the states, the robot's and the humans' actions
-  of the model (implicit)
+* `St`, `Ar`, `Ah`, `K`: the states, the robot's and the humans' actions and the scalars of
+  the model (implicit)
 * `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: the weights form an ordered semiring
 * `F`: a round form with one human
 * `a`: the human's action at each state (implicit)

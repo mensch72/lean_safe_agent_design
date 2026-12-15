@@ -39,9 +39,16 @@ An instance is the list `elems` with the two facts below. -/
 class Enum (α : Type) where
   /-- all elements, in a fixed order -/
   elems : List α
-  /-- the enumeration is complete -/
+  /-- the enumeration is complete
+
+  * `α`: the enumerated type
+  * `self`: the enumeration
+  * `a`: the element -/
   complete : ∀ a, a ∈ elems
-  /-- no element is listed twice, so sums over `elems` do not depend on the instance -/
+  /-- no element is listed twice, so sums over `elems` do not depend on the instance
+
+  * `α`: the enumerated type
+  * `self`: the enumeration -/
   nodup : elems.Nodup
 
 /-- A property holds for every listed element iff it holds for every element.
@@ -845,7 +852,7 @@ theorem Charges.of_pure [Zero K] [One K] {a b : α} (h : (pure a : FinDist K α)
 * `K`: the scalars
 * `α`: the points
 * `[Zero K]`, `[One K]`: the weights 0 and 1
-* `[NeZero (1 : K)]`: `1 ≠ 0` in `K`
+* `[NeZero 1]`: `(1 : K) ≠ 0`
 * `a`: the point
 
 The result is `(pure a).Charges a`. -/

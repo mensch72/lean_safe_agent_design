@@ -291,6 +291,7 @@ namespace RoundExample
 
 /-- the map on the movers of the example that sends chance to the human, and every other mover
 to itself: the human and chance are matched with one mover.
+
 It has no parameters.  The result is a map `RoundMover 1 → RoundMover 1`, the matching `μ`. -/
 def chanceToHuman : RoundMover 1 → RoundMover 1
   | .chance => .human 0
@@ -301,6 +302,7 @@ the example with itself along `chanceToHuman`, take the pair of the humans' sub-
 is a mover of the product that does not own this move, and its information changes with it: in
 the second component it has the information of the human, which records the human's own
 sub-move.  So `IsRound.prod_hidden` needs its hypothesis that `μ` is injective.
+
 It has no parameters.  The result: there are a mover `i` and a move `m` of the synchronous
 product of `game` with itself along `chanceToHuman` such that `m` is a move, not a waypoint move,
 `i` does not own it, and the information of `i` at `m.dst` differs from that at `m.src`. -/

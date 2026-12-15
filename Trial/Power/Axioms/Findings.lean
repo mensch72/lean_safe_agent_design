@@ -120,6 +120,7 @@ theorem ConflictP8CoverageArch (K : Type) [Field K] [LinearOrder K] [IsStrictOrd
 /-- **The conflict between (C3) and (I7), as the plan words it**: no capability and individual
 power satisfy (C1a) to (C6a) with (C3), (CM), (I1a) to (I6a) and (I7o).  On the Round domain it
 follows from `ConflictI7Coverage`, which has fewer hypotheses [by hand].
+
 It has no parameters; the result: no capability `C` and individual power `I` on the Round domain
 over ℝ satisfy (C1a) to (C6a), (CM), (I1a) to (I6a) and (I7o) together. -/
 theorem ConflictC3I7 :
@@ -139,6 +140,7 @@ conflict of `ConflictI7Coverage` does not arise and the strict part of (C3) is w
 contradicts.  The named hypothesis Q1 (`QuasiArithRepSeq`, rule 8a) was added on 15 December 2026,
 since the only argument found uses it (`notes/phase-a-ip-findings.md`, Section 2.6); whether the
 statement holds without it is open.
+
 The claim has no parameters; inside it, the named hypothesis Q1 (`QuasiArithRepSeq`) comes first.
 Its conclusion: no capability `C` and individual power `I` on the part of the Round domain over ℝ
 with absorbing goals (`absorbingDomain`) satisfy (C1a) to (C6a), (CM), (I1a) to (I6a) and (I7o)
@@ -237,6 +239,7 @@ end Delay
 four one-shot models whose roots have the profiles `(1, 9/25, 0)`, `(1, 1/5, 1/5)`,
 `(1, 9/50, 0)`, `(1, 1/10, 1/10)`].  With `PaperCSatisfies` this makes the third part of
 `FirstTheoremIP` false.
+
 It has no parameters; the result: the readings (I1a) to (I6a) hold for `paperC (1/2)` and
 `counterI (1/2)` on the Round domain over ℝ, and the power form (`IPPower`) fails. -/
 theorem FindingIPPowerCounter :
@@ -252,6 +255,7 @@ theorem FindingIPPowerCounter :
 /-- **`P'` satisfies (P0a) to (P4a), (P5a), (P6a), (P7a) and has no exponential inner function**
 [by hand: at terminal states in `k_h` goals `I_h = ld k_h`; `P'(3,3) > P'(2,8)` but
 `P'(12,12) < P'(8,32)`].  So the second claim of Proposition 4 fails on the Round domain.
+
 It has no parameters; inside it, for every `γh ∈ (0, 1)` and `ζ > 1`, the conclusion is that
 `counterP γh ζ` meets (P0a) to (P4a), (P5a), (P6a) and (P7a) with the paper's `paperIP γh ζ` and
 `paperC γh` on the Round domain over ℝ, and has no exponential inner function (`¬ PPExpForm`). -/
@@ -272,6 +276,7 @@ theorem FindingPPExpCounter :
 and, shifted by `δ = −2`, give `(ld 3, ld 3)` and `(1, 3)`, also realised; `P'` orders the first
 pair one way and the shifted pair the other.  So (P5e), unlike (P5a), is not empty on the Round
 domain.
+
 It has no parameters; inside it, for every `γh ∈ (0, 1)` and `ζ > 1`, the conclusion is that
 `counterP γh ζ` fails (P5e) with `paperIP γh ζ` on the Round domain over ℝ. -/
 theorem FindingP5eExcludesCounter :
@@ -286,6 +291,7 @@ theorem FindingP5eExcludesCounter :
 (C3w), so by (I1a) and (P1a) the same `P`, which (P8a) makes `0`.  Both plays have the sequence
 `(0, 0)`, and (T8a) gives `Φ(0, 0) = 2 Φ(0, 0)`, so `Φ(0, 0) = 0`; the second and third forms
 give `± λ ld(1 + γ_r) ≠ 0`.
+
 It has no parameters; inside it, for every `C`, `I`, `P`, `T` on the Round domain over ℝ, the
 hypotheses are (C3w), (I1a), (P1a), (P8a) and (T8a).  Its conclusion: `T` has neither the second
 nor the third form of Proposition 5 against `P` (`TPSecondForm`, `TPThirdForm`). -/
@@ -301,6 +307,7 @@ Proposition 5** [by hand].  In `A` and `A × A` the law of `T` is the point mass
 value `τ` (as in `FindingT8aForms`), so `L(A × A) = L(A)`, and (L5a) gives `L(A) = 0`; each form
 of Proposition 6 then gives `τ = 0`, which the second and third forms of Proposition 5
 exclude.
+
 It has no parameters; inside it, for every `C`, `I`, `P`, `T`, `L` on the Round domain over ℝ,
 the hypotheses are (C3w), (I1a), (P1a), (P8a), (L5a) and one of the three forms of Proposition 6
 for `L` against `T` (`LPFirstForm`, `LPSecondForm`, `LPThirdForm`).  Its conclusion: `T` has
@@ -320,6 +327,7 @@ state each form is a multiple of `P`, so where `P` adds at pairs of terminal sta
 gives), every form satisfies (T8b).  (T8b) fixes the outer transform only at the values that `P`
 takes at terminal states, a discrete set for one human: the transform is left free
 elsewhere.
+
 It has no parameters; inside it, for every `P` and `T` on the Round domain over ℝ, the hypotheses
 are (P8a) and one of the three forms of Proposition 5 for `T` against `P`.  Its conclusion is
 (T8b) for `T`. -/
@@ -333,6 +341,7 @@ theorem FindingT8bForms :
 sequence has realised extensions by arbitrarily large final values [by hand]: the first form
 changes by `λ γ_r^n y`, the second by at least `λ ld(1 + γ_r^n 2^(−η y) / S)`, both without
 bound in `y`.
+
 It has no parameters; inside it, for every `P` and `T` on the Round domain over ℝ, the hypotheses
 are: some realised sequence `xs` (`TPAt`) has realised extensions `xs ++ [y]` with `y` above
 every bound, and (T4a).  Its conclusion: `T` has neither the first nor the second form of
@@ -347,6 +356,7 @@ theorem FindingT4aForms :
 
 /-- **(T4a) and (T8a) together admit no form of Proposition 5** under the hypotheses of
 `FindingT8aForms` and `FindingT4aForms` [by hand: the conjunction of the two].
+
 It has no parameters; inside it, for every `C`, `I`, `P`, `T` on the Round domain over ℝ, the
 hypotheses are those of `FindingT8aForms` and of `FindingT4aForms`.  Its conclusion: `T` has none
 of the three forms of Proposition 5. -/
@@ -365,6 +375,7 @@ theorem FindingT4aT8aNoForm :
 `c > 0`, the first form puts `(c)` below `(c, c)`; shifted by `δ = −c` both become sequences of
 zeros with the value `0`.  The second and third forms satisfy (T7a); every form satisfies
 (T7d).
+
 It has no parameters; inside it, for every `P`, `T` on the Round domain over ℝ and `c > 0`, the
 hypotheses are: the sequences `(c)`, `(c, c)`, `(0)` and `(0, 0)` of values of `P` are realised
 (`TPAt`), and `T` has the first form of Proposition 5.  Its conclusion: `T` fails (T7a). -/
@@ -379,6 +390,7 @@ theorem FindingT7aExcludesFirst :
 
 /-- **The EMPO paper's individual power satisfies (I1a) to (I5a)** in the paper's ranges [read:
 `0^ζ = 0` gives (I4a), `ζ > 1` gives (I5a)]; (I6a) holds emptily (`FindingI6aEmpty`).
+
 It has no parameters; inside it, for every `γh ∈ (0, 1)` and `ζ > 1`, the conclusion is that
 `paperIP γh ζ` meets (I1a) to (I5a) with `paperC γh` on the Round domain over ℝ. -/
 theorem PaperISatisfies :
@@ -394,6 +406,7 @@ theorem PaperISatisfies :
 profiles `(1)` (power `0`) and `(1, 1)` (power `1`) have the same relative frequencies; for
 (I7o), in the model `B` (goals `{s}` and `{t}`) and in `B × B` the power at the root is
 `ld(1 + γ_h^ζ)`, not twice that].
+
 It has no parameters; inside it, for every `γh ∈ (0, 1)` and `ζ > 1`, the conclusion is that
 `paperIP γh ζ` fails (I1b) and (I7o) on the Round domain over ℝ. -/
 theorem PaperIFails :
@@ -405,6 +418,7 @@ theorem PaperIFails :
 /-- **The EMPO paper's individual power fails (I6n)** [by hand]: with `S = ∑ x^ζ` over the goals
 not yet attained, it is `ld(k + S)`, which scales to `ld(k + γ^ζ S)`; the pairs `(k, S) = (2, 0)`
 and `(1, 1.2)` give `2 < 2.2`, and at `γ^ζ = 1/2` they give `2 > 1.6`.
+
 It has no parameters; inside it, for every `γh ∈ (0, 1)` and `ζ > 1`, the conclusion is that
 `paperIP γh ζ` fails (I6n) with `paperC γh` on the Round domain over ℝ. -/
 theorem PaperIFailsI6n :
@@ -416,6 +430,7 @@ theorem PaperIFailsI6n :
 (I-RK)** [by hand]: a static component in which the human lies in `k` goals multiplies the sum
 `∑ C^ζ` by `k`; a gadget with factor `c = γ_h (p + q γ_h)` turns the sum `S` at the state after
 it into `1 + (γ_h q)^ζ + (γ_h r)^ζ + c^ζ S`, strictly increasing in `S`.
+
 It has no parameters; inside it, for every `γh ∈ (0, 1)` and `ζ > 1`, the conclusion is that
 `paperIP γh ζ` meets (I7-S), the random version of (I6-E) and (I-RK) on the Round domain over ℝ. -/
 theorem PaperICorrected :
@@ -427,6 +442,7 @@ theorem PaperICorrected :
 /-- **The EMPO paper's aggregate satisfies (P0a), (P1a), (P5e), (P6a) and (P7a)** in the paper's
 ranges [read: a shift by `δ` adds `ξ δ` to `P`; `2^(−ξx)` is strictly convex; for (P7a) take
 `x₂ − x₁ ≥ 1/ξ`].
+
 It has no parameters; inside it, for every `γh ∈ (0, 1)`, `ζ > 1` and `ξ > 0`, the conclusion is
 that `paperPP γh ζ ξ` meets (P0a), (P1a), (P5e), (P6a) and (P7a) with `paperIP γh ζ` on the Round
 domain over ℝ. -/
@@ -441,6 +457,7 @@ theorem PaperPSatisfies :
 
 /-- **The EMPO paper's aggregate fails (P1b) and (P8o)** [by hand: for (P1b), the profiles `(x)`
 and `(x, x)` give `ξ x` and `ξ x − 1`; for (P8o), for one human `P = ξ I`, and (I7o) fails].
+
 It has no parameters; inside it, for every `γh ∈ (0, 1)`, `ζ > 1` and `ξ > 0`, the conclusion is
 that `paperPP γh ζ ξ` fails (P1b) and (P8o) on the Round domain over ℝ. -/
 theorem PaperPFails :
@@ -452,6 +469,7 @@ theorem PaperPFails :
 /-- **The EMPO paper's aggregate satisfies the corrected forms (P5-S), (P5-SC) and (P8-S)**
 [by hand]: with (I7-S) for its individual power, a static component in which every counted human
 lies in `k` goals adds `ld k` to every individual power, hence `ξ ld k` to `P`.
+
 It has no parameters; inside it, for every `γh ∈ (0, 1)`, `ζ > 1` and `ξ > 0`, the conclusion is
 that `paperPP γh ζ ξ` meets (P5-S), (P5-SC) and (P8-S) on the Round domain over ℝ. -/
 theorem PaperPCorrected :
@@ -463,6 +481,7 @@ theorem PaperPCorrected :
 /-- **The EMPO paper's trajectory-specific and long-term power fail (T8a) and (L5a)** [by hand:
 in `A` and `A × A`, `T = −ld(1 + γ_r)` and `L = T`, where (T8a) and (L5a) ask for twice
 that].
+
 It has no parameters; inside it, for all parameters in the paper's ranges (`PaperRange`), the
 conclusion is that `paperTP` fails (T8a) and `paperLP` fails (L5a) on the Round domain over ℝ. -/
 theorem PaperTLFail :
@@ -474,6 +493,7 @@ theorem PaperTLFail :
 /-- **The EMPO paper's trajectory-specific and long-term power satisfy (T8b) and (L5b)** [by
 hand: on a trajectory of one state `T = η P` and `L = T`, and at a pair of terminal states the
 paper's `P` adds, since the pair lies in `k₁ k₂` goals].
+
 It has no parameters; inside it, for all parameters in the paper's ranges (`PaperRange`), the
 conclusion is that `paperTP` meets (T8b) and `paperLP` meets (L5b) on the Round domain over ℝ. -/
 theorem PaperTLTerminal :
@@ -486,6 +506,7 @@ theorem PaperTLTerminal :
 (T8-S), (L4-S), (L4-SC) and (L5-S)** [by hand]: along a play of a product with a static
 component, `P` is raised by the same amount `c` at every state, so `T` is raised by `η c`, and
 so is `L`.
+
 It has no parameters; inside it, for all parameters in the paper's ranges (`PaperRange`), the
 conclusion is that `paperTP` meets (T8-S) and `paperLP` meets (L4-S), (L4-SC) and (L5-S) on the
 Round domain over ℝ. -/
@@ -500,6 +521,7 @@ theorem PaperTLCorrected :
 /-- **The EMPO paper's long-term power fails (L2b)** [a sketch; stated, not claimed]: a branch
 of probability `ε` with many humans of power `0` moves `E 2^(−ρT)` by an unbounded amount, and
 `RoundModel.addGoal` and `addHuman` realise such laws.
+
 The claim has no parameters; inside it, for all parameters in the paper's ranges (`PaperRange`),
 its conclusion is that `paperLP` fails (L2b) with `paperTP` on the Round domain over ℝ. -/
 def PaperL2bFails : Prop :=
@@ -509,6 +531,7 @@ def PaperL2bFails : Prop :=
 /-- **The EMPO paper's long-term power fails (L3b)** [a sketch; stated, not claimed]: two
 trajectories of the same probability `z` and different values of `T`; that the four laws are
 realised is not checked.
+
 The claim has no parameters; inside it, for all parameters in the paper's ranges (`PaperRange`),
 its conclusion is that `paperLP` fails (L3b) with `paperTP` on the Round domain over ℝ. -/
 def PaperL3bFails : Prop :=
@@ -529,7 +552,7 @@ claimed]: by induction on the rank, the capability at a state is fixed by the la
 trajectories from it and the set of states of the goal.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 
 The result is the proposition: every capability `C` with (C2a), (C3w) and (C4a) on the Round
 domain over `K` meets (C1a). -/

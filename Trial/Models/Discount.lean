@@ -53,7 +53,10 @@ variable {K L : Type}
 
 Rates and durations are measured on the one time scale (ruling 38). -/
 
-/-- the counterexample of the specification: `Λ = d = 1`, `s = 9/10` give the mean `−8` -/
+/-- the counterexample of the specification: `Λ = d = 1`, `s = 9/10` give the mean `−8`.
+The piece is `WaitPiece.cut Λ d s`, a clock of rate `Λ` given that it rings before `d`, with the
+survival probability `s`; the numbers do not fit (over ℝ, `s` would be `e^(−1)`), so the mean is
+negative.  It has no parameters; the result is the equation `mean = −8` over ℚ. -/
 example : (WaitPiece.cut (1 : ℚ) 1 (9 / 10)).mean = -8 := by
   norm_num [WaitPiece.mean]
 
@@ -65,21 +68,36 @@ multiplicative: it gives a sequence the product and a mixture the average of the
 factor function `χ`, where `χ d` stands for `e^(−ωd)`. -/
 
 /-- the counterexample of the specification: `Λ = 1`, `ω = 1/10`, `s = 9/10` and the factor
-`1/2` give the weight 5 -/
+`1/2` give the weight 5.  The piece is `WaitPiece.cut Λ d s` with `Λ = d = 1`, the metric's
+rate is `ω` and its factor function `χ` is constant `1/2`.  It has no parameters; the result is
+the equation `discount ω χ = 5` over ℚ. -/
 example : (WaitPiece.cut (1 : ℚ) 1 (9 / 10)).discount (1 / 10) (fun _ => 1 / 2) = 5 := by
   norm_num [WaitPiece.discount]
 
 /-- the toy values: the duration 1 has the weight 9/10 under the factor 9/10, and "no wait" the
-weight 1 -/
+weight 1.  It has no parameters; the result is the equation for the fixed duration 1 at the
+rate 0 and the constant factor 9/10. -/
 example : (WaitLaw.fixed 1 : WaitLaw ℚ).discount 0 (fun _ => 9 / 10) = 9 / 10 :=
   WaitLaw.discount_fixed _ _ _
 
+/-- "no wait" (`WaitLaw.none`) has the weight 1 at the rate 0 and the constant factor 9/10.
+It has no parameters; the result is the equation `discount = 1` over ℚ. -/
 example : (WaitLaw.none : WaitLaw ℚ).discount 0 (fun _ => 9 / 10) = 1 :=
   WaitLaw.discount_none _ _
 
 /-! ### The discounted length -/
 
-/-- the length of a fixed duration `d` is `(1 − χ d)/ω` -/
+/-- the length of a fixed duration `d` is `(1 − χ d)/ω`: the discounted length
+`(1 − discount ω χ)/ω` of the law that waits exactly `d`; over ℝ with `χ = expFactor ω` it is
+`∫₀^d e^(−ωt) dt`.
+
+* `K`: the scalars, the model's field
+* `[Field K]`: the division by `ω`
+* `ω`: the metric's rate
+* `d`: the fixed duration
+* `χ`: the metric's factor function, `χ d` standing for `e^(−ωd)`
+
+The result is the equation `length ω χ = (1 − χ d)/ω`. -/
 example [Field K] (ω d : K) (χ : K → K) :
     (WaitLaw.fixed d : WaitLaw K).length ω χ = (1 - χ d) / ω := by
   simp [WaitLaw.length, WaitLaw.discount_fixed]
@@ -91,7 +109,14 @@ Decision 11 restated for weights: a hazard of the rate `lam` acts as the change 
 strike within `d`.  Law by law and move by move the identity is checked by the mathematics
 reviews, not in Lean; it does not extend to the discounted length of a step. -/
 
-/-- over the real numbers the changed weight is the standard weight of the rate `ω + lam` -/
+/-- over the real numbers the changed weight is the standard weight of the rate `ω + lam`:
+since `e^(−ωd) · e^(−lam·d) = e^(−(ω + lam)d)`, the factor function `χ θ` is `expFactor (ω + lam)`.
+
+* `ω`: the metric's rate
+* `lam`: the rate of the terminal hazard
+* `p`: the piece of a law of a waiting time whose weight is taken
+
+The result is the equation of the two weights of `p` at the rate `ω + lam`. -/
 example (ω lam : ℝ) (p : WaitPiece ℝ) :
     p.discount (ω + lam) (fun d => expFactor ω d * expFactor lam d)
       = p.discount (ω + lam) (expFactor (ω + lam)) := by

@@ -118,6 +118,7 @@ Section 8) applies the lottery representation to the steps of duration 0, whose 
 `[0, 1]`, and the logarithmic equation, after a change of variable, to the factors of the sure
 steps (`a_d = a^d`); both enter as named hypotheses (plan rule 8a), `QuasiArithRepLottery` and
 `AdditiveOuter` (added 15 December 2026).
+
 The claim has no parameters; inside it, the named hypotheses Q1 for lotteries
 (`QuasiArithRepLottery`) and Q3 (`AdditiveOuter`) come first, then for every capability object
 `C` on the general layer over ℝ the readings (C1c), (C2a), (C3-t), (C4-t) and (C5a) on the timed
@@ -154,6 +155,7 @@ def SMGACPowForm (C : GACObject ℝ) : Prop :=
 /-! ### Level I -/
 
 /-- **(M7) on the domain**, as a claim: (I6n) conflicts with (I2a).
+
 The claim has no parameters; inside it, for every capability object `C` and individual power `I`
 on the general layer over ℝ, the hypotheses are: (I1a) and (I4b) on the domain (`AxiomI1aSM`,
 `AxiomI4bSM`), the scaled profiles are realised (`ScaledRealisedSM`), and the profiles `{1, y,
@@ -175,6 +177,7 @@ is met only for special profiles [open].  No named hypothesis: the scaling step 
 directly, as in `notes/phase-a-gac-ip.md`, Section 6, steps 2 to 4, with F2 and F3
 (`SafeAgents/Axiomatics/Steps.lean`); the trial's `InvariantGeneratorScale` is excluded (rule 8a,
 ruling 99).
+
 The claim has no parameters; inside it, for every capability object `C`, individual power `I` and
 functions `f`, `F` over ℝ, the hypotheses are: `C` has the form `SMGACPowForm`, `I` the sum form
 (A-I) `I = F(∑ f(C))` (`SMIPSumForm C I f F`), (I6a) on the domain (`AxiomI6aSM`), the scaled
@@ -195,6 +198,7 @@ multiplies its capabilities by `a^(s d)`.  Without it the claim fails [a sketch]
 directly, as in `notes/phase-a-gac-ip.md`, Section 6, steps 2 to 4, with F2 and F3
 (`SafeAgents/Axiomatics/Steps.lean`); the trial's `InvariantGeneratorScale` is excluded (rule 8a,
 ruling 99).
+
 The claim has no parameters; inside it, for every `C`, `I`, `f`, `F` over ℝ, the hypotheses are:
 `SMGACPowForm C`, the sum form `SMIPSumForm C I f F`, (I6d) (`AxiomI6dSM I`), and every profile
 `{y}` with `y ∈ (0, 1]` is realised.  Its conclusion: there are `α` and `ζ > 0` with `f x = α
@@ -233,6 +237,7 @@ half-line (F3, `halfLine_affine` in `SafeAgents/Axiomatics/Steps.lean`), as step
 `SMPPSumForm` since its correction of 15 December 2026.  The translation theorem
 `InvariantGeneratorShift` is not taken: it asks `f` strictly increasing on the line, which
 `SMPPSumForm` does not give (`notes/phase-a-gac-ip.md`, Section 12).
+
 The claim has no parameters; inside it, for every `C`, `I`, aggregate `P` and functions `f`, `F`
 over ℝ, the hypotheses are: `SMGACPowForm C`, `SMIPPaperForm C I`, the sum form (A-P) `P = F(∑
 f(I_h))` (`SMPPSumForm I P f F`), (P5a) (`AxiomP5aSM C P`), and the realised profiles of
@@ -282,6 +287,7 @@ hypothesis `AdditiveOuter` (plan rule 8a; added 15 December 2026).  Added the sa
 `SMIPSumForm` gives it only at admissible ones (`Adm`).  Until 15 December 2026 `SMIPSumForm`
 asked `F` strictly increasing on the whole line, which made this claim hold only emptily where
 profiles `{y}` with `y` near 0 are realised; corrected to the positive reals (ruling 100).
+
 The claim has no parameters; inside it, the named hypothesis Q3 (`AdditiveOuter`) comes first,
 then for every `C`, `I`, `f`, `F` over ℝ: `SMGACPowForm C`, the sum form (`SMIPSumForm`), the sum
 form at the pairs (`SMIPSumFormPar`), (I7-Z) on the domain (`AxiomI7ZSM I`) and (I5a)
@@ -322,6 +328,7 @@ under which the individual powers at the states of the proviso fill the line and
 second component an interval `(0, λ)` (`notes/tick-domain.md`, Section 3.6) [a sketch]; and the
 relation at the `ParAdm` products of `AxiomP8ZSM`, `SMPPOfIPPar`, since the relation asked here
 at admissible situations does not reach them.
+
 The claim has no parameters; inside it, for every `C`, `I`, `P` and `Ψ : ℝ → ℝ`, the hypotheses
 are: `SMGACPowForm C`, `SMIPPaperForm C I`, `P(x) = Ψ(I_h(x))` at every start state `x` of every
 admissible situation with unit weights and the single counted human `h`, the same at the pairs of

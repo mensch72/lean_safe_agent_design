@@ -74,6 +74,8 @@ exceeds the rank of `x`.
 * `F`: the one-step operator
 * `h`: `F` is local for `rank`
 * `bot`: the starting values
+* `n`, `m`: two fuels above the rank of `x`
+* `x`: the state
 
 The result is: for all fuels `n`, `m` above `rank x`, `rankRec F bot n x = rankRec F bot m x`. -/
 theorem rankRec_stable {rank : X → ℕ} {F : X → (X → β) → β} (h : RankLocal rank F)
@@ -141,6 +143,8 @@ theorem rankFix_unique {rank : X → ℕ} {F : X → (X → β) → β} (h : Ran
 * `bot`, `bot'`: the two starting values
 * `hbot`: `R (bot x) (bot' x)` at every state
 * `hF`: `F` and `F'` preserve `R`: related old values give related new values
+* `n`: the fuel
+* `x`: the state
 
 The result is `R (rankRec F bot n x) (rankRec F' bot' n x)` for every fuel `n` and state `x`. -/
 theorem rankRec_rel {γ : Type} (R : β → γ → Prop) {F : X → (X → β) → β}
@@ -676,6 +680,7 @@ def cutSolve {K V : Type} [Semiring K] [AddCommMonoid V] [Module K V] (c : X →
 * `F`: the one-step operator
 * `bot`: the starting values
 * `j`: the first number of steps
+* `i`: the second number of steps
 
 The result is `rankRec F (rankRec F bot j) i = rankRec F bot (i + j)` for every `i`. -/
 theorem rankRec_add {F : X → (X → β) → β} (bot : X → β) (j : ℕ) :
@@ -693,6 +698,7 @@ theorem rankRec_add {F : X → (X → β) → β} (bot : X → β) (j : ℕ) :
 * `F`: the one-step operator
 * `v`: the fixed point
 * `hv`: `v x = F x v` at every state
+* `n`: the number of steps
 
 The result is `rankRec F v n = v` for every `n`. -/
 theorem rankRec_fixed {F : X → (X → β) → β} {v : X → β} (hv : ∀ x, v x = F x v) :
@@ -732,6 +738,8 @@ their starts.
 * `c`: the constant
 * `k`: the kernel
 * `v`, `w`: the two starting values
+* `n`: the number of steps
+* `x`: the state
 
 The result is: after `n` steps, the difference at `x` is `kPow k n (v − w) x`. -/
 theorem rankRec_linStep_sub (c : X → V) (k : Kern K X X) (v w : X → V) :
@@ -820,6 +828,8 @@ theorem abs_expect_le {d : Meas K X} (hd : Meas.NonNeg d) {f : X → K} {R : K}
 * `f`: the function carried back
 * `R`: the bound on `f`
 * `hf`: `|f a| ≤ R` at every state
+* `n`: the power
+* `x`: the state
 
 The result is `|kPow k n f x| ≤ q ^ n * R` for every `n` and `x`. -/
 theorem abs_kPow_le {k : Kern K X X} (hk : ∀ x, Meas.NonNeg (k x)) {q : K} (hq0 : 0 ≤ q)
@@ -923,6 +933,8 @@ theorem expect_mul_left (d : Meas K X) (a : K) (f : X → K) :
 * `a`: the factor of the bound on `w`
 * `ha`: `0 ≤ a`
 * `hw`: `w y ≤ a * u y` at every state
+* `n`: the power
+* `x`: the state
 
 The result is `kPow k n w x ≤ θ ^ n * a * u x` for every `n` and `x`. -/
 theorem kPow_le_of_drift {k : Kern K X X} (hk : ∀ x, Meas.NonNeg (k x)) {u : X → K} {θ : K}
@@ -952,6 +964,8 @@ theorem kPow_le_of_drift {k : Kern K X X} (hk : ∀ x, Meas.NonNeg (k x)) {u : X
 * `θ`: the drift factor
 * `hθ0`, `hθ1`: `0 ≤ θ < 1`
 * `hu`: `E_{k x}[u] ≤ θ * u x` at every state
+* `j`: the number of steps, from the values 0
+* `x`: the state
 
 The result is `rankRec (linStep c k) 0 j x ≤ (1 - θ)⁻¹ * u x` for every `j` and `x`. -/
 theorem cutSolve_le_of_drift {k : Kern K X X} (hk : ∀ x, Meas.NonNeg (k x)) {c u : X → K}
@@ -1401,7 +1415,8 @@ theorem elimination_subtype (h : RankDecreasing rank k) (c : X → V) :
 * `k`: the kernel
 * `h`: `k` lowers the rank
 * `Z₁`, `Z₂`: the first and the larger eliminated set
-* `[DecidablePred (· ∈ Z₁)]`, `[DecidablePred (· ∈ Z₂)]`: membership in `Z₁`, `Z₂` is decidable
+* `[DecidablePred fun x ↦ x ∈ Z₁]`, `[DecidablePred fun x ↦ x ∈ Z₂]`: membership in `Z₁`,
+  `Z₂` is decidable (written `(· ∈ Z₁)`, `(· ∈ Z₂)` in the source)
 * `h₁₂`: `Z₁ ⊆ Z₂`
 
 The result is `elimKernel rank (elimKernel rank k Z₁) Z₂ = elimKernel rank k Z₂`. -/
@@ -1432,7 +1447,8 @@ theorem elimKernel_trans (h : RankDecreasing rank k) (Z₁ Z₂ : Set X) [Decida
 * `[Semiring K]`: the scalars form a semiring
 * `k`: the kernel
 * `Z₁`, `Z₂`: the smaller and the larger set of targets
-* `[DecidablePred (· ∈ Z₁)]`, `[DecidablePred (· ∈ Z₂)]`: membership in `Z₁`, `Z₂` is decidable
+* `[DecidablePred fun x ↦ x ∈ Z₁]`, `[DecidablePred fun x ↦ x ∈ Z₂]`: membership in `Z₁`,
+  `Z₂` is decidable (written `(· ∈ Z₁)`, `(· ∈ Z₂)` in the source)
 * `h₁₂`: `Z₁ ⊆ Z₂`
 
 The result is `restrictTo (restrictTo k Z₂) Z₁ = restrictTo k Z₁`. -/
@@ -1455,7 +1471,8 @@ paths inside `Z₂` is first arrival outside `Z₁`, cut to `Z₂`
 * `k`: the kernel
 * `h`: `k` lowers the rank
 * `Z₁`, `Z₂`: the eliminated set and the larger set of targets
-* `[DecidablePred (· ∈ Z₁)]`, `[DecidablePred (· ∈ Z₂)]`: membership in `Z₁`, `Z₂` is decidable
+* `[DecidablePred fun x ↦ x ∈ Z₁]`, `[DecidablePred fun x ↦ x ∈ Z₂]`: membership in `Z₁`,
+  `Z₂` is decidable (written `(· ∈ Z₁)`, `(· ∈ Z₂)` in the source)
 * `h₁₂`: `Z₁ ⊆ Z₂`
 
 The result is `elimKernel rank (restrictTo k Z₂) Z₁ = restrictTo (elimKernel rank k Z₁) Z₂`. -/
@@ -1501,7 +1518,8 @@ constant of eliminating `Z₂` at once (with `elimKernel_trans`, the whole syste
 * `k`: the kernel
 * `h`: `k` lowers the rank
 * `Z₁`, `Z₂`: the first and the larger eliminated set
-* `[DecidablePred (· ∈ Z₁)]`, `[DecidablePred (· ∈ Z₂)]`: membership in `Z₁`, `Z₂` is decidable
+* `[DecidablePred fun x ↦ x ∈ Z₁]`, `[DecidablePred fun x ↦ x ∈ Z₂]`: membership in `Z₁`,
+  `Z₂` is decidable (written `(· ∈ Z₁)`, `(· ∈ Z₂)` in the source)
 * `h₁₂`: `Z₁ ⊆ Z₂`
 * `c`: the constant
 

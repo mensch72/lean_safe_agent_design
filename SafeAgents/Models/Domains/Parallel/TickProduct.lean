@@ -5,8 +5,9 @@ import SafeAgents.Models.Domains.Tick
 
 The race product `parA` of two members of the Tick domain, along a matching that sends the robot to
 the robot and the counted humans to the counted humans, with the time `parTime` (the later of the
-two component times) and the event time of the winner (`parEventTime`); the synchronous product
-`syncProd` with the first component's clock. The statements not yet proved are trial statements.
+two component times) and the event time of the winner (`parEventTime`). The synchronous product
+with the first component's clock, `EventGameForm.syncProd`, is not in this file but in
+`SafeAgents/Models/Domains/Operations.lean`. The statements not yet proved are trial statements.
 
 Moved from `Trial/Parallel/TickProduct.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with
 names, statements, proofs and documentation comments unchanged. Specification:

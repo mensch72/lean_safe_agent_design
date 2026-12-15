@@ -135,6 +135,7 @@ theorem FindingC4aC3t (C : GACObject K) :
 cites the theorem on quasi-arithmetic means (step 2 of (M4), the steps of duration 0, whose
 values fill `[0, 1]`), which enters as the named hypothesis `QuasiArithRepLottery` (plan rule 8a;
 added 15 December 2026).
+
 The claim has no parameters; inside it, the named hypothesis Q1 for lotteries
 (`QuasiArithRepLottery`) comes first, then for every capability object `C` on the general layer
 over ℝ the readings (C1c), (C2a), (C3-t), (C4-t) and (C5a) on the Tick domain (`AxiomC1cTick`,
@@ -174,6 +175,7 @@ def TickGACPowForm (C : GACObject ℝ) : Prop :=
 scaled profiles realised, and the profiles `(1, y, y)` for `y` in `(0, 1)`, `(1, 1, 1)` and
 `(1, 1)` realised, no individual power satisfies (I2a) and (I6n).  The argument of the
 specification is a sketch of the lexicographic form.
+
 The claim has no parameters; inside it, for every capability object `C` and individual power `I`
 on the general layer over ℝ, the hypotheses are (I1a) and (I4b) on the Tick domain
 (`AxiomI1aTick`, `AxiomI4bTick`), `ScaledRealised`, and the realised profiles named above
@@ -195,6 +197,7 @@ theorem; no named hypothesis is taken for it: the scaling step is to be proved d
 `notes/phase-a-gac-ip.md`, Section 6, steps 2 to 4, with F2 and F3
 (`SafeAgents/Axiomatics/Steps.lean`); the trial's `InvariantGeneratorScale` is excluded (rule 8a,
 ruling 99).
+
 The claim has no parameters; inside it, for every capability object `C`, individual power `I` and
 functions `f`, `F` over ℝ, the hypotheses are: `C` has the form `TickGACPowForm`, `I` the sum
 form (A-I) `I = F(∑ f(C))` (`TickIPSumForm C I f F`), (I6a) on the Tick domain (`AxiomI6aTick`),
@@ -236,6 +239,7 @@ translation step is to be proved directly, by the shift equation on a half-line 
 `TickPPSumForm` since its correction of 15 December 2026.  `InvariantGeneratorShift` is not
 taken: it asks `f` strictly increasing on the line, which `TickPPSumForm` does not give
 (`notes/phase-a-gac-ip.md`, Section 12).
+
 The claim has no parameters; inside it, for every `C`, `I`, aggregate `P` and functions `f`, `F`
 over ℝ, the hypotheses are: `TickGACPowForm C`, `TickIPPaperForm C I`, the sum form (A-P)
 `P = F(∑ f(I_h))` (`TickPPSumForm I P f F`), (P5a) (`AxiomP5aTick C P`), and the realised
@@ -287,6 +291,7 @@ which the capabilities at the pair multiply [by hand]; and the sum form at the `
 of `AxiomI7Z`, `TickIPSumFormPar`.  `TickIPSumForm` asked `F` strictly increasing on the whole
 line until 15 December 2026, against the conclusion where profiles `{y}` with `y` near 0 are
 realised; corrected to the positive reals (ruling 100).
+
 The claim has no parameters; inside it, the named hypothesis Q3 (`AdditiveOuter`) comes first,
 then for every `C`, `I`, `f`, `F` over ℝ: `TickGACPowForm C`, the sum form (`TickIPSumForm`), the
 sum form at the pairs (`TickIPSumFormPar`), (I7-Z) (`AxiomI7Z I`) and (I5a) (`AxiomI5aTick C I`).
@@ -328,6 +333,7 @@ the states of the proviso fill the line and those of the second component an int
 (`notes/tick-domain.md`, Section 3.6) [a sketch]; and the relation at the `ParAdm` products of
 `AxiomP8Z`, `TickPPOfIPPar`, since the relation asked here at admissible situations does not
 reach them.
+
 The claim has no parameters; inside it, for every `C`, `I`, `P` and `Ψ : ℝ → ℝ`, the hypotheses
 are: `TickGACPowForm C`, `TickIPPaperForm C I`, `P(x) = Ψ(I_h(x))` at every start state `x` of
 every admissible situation with the single counted human `h`, the same at the pairs of the race

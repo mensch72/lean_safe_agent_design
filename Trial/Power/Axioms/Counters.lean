@@ -28,21 +28,38 @@ namespace SafeAgents
 
 /-! ### Step T2: the lexicographic power (Section 4) -/
 
-/-- **`k(m)`, the number of entries 1 of a profile** (`notes/phase-a-gac-ip.md`, Section 4) -/
+/-- **`k(m)`, the number of entries 1 of a profile** (`notes/phase-a-gac-ip.md`, Section 4).
+
+* `m`: the profile, a multiset of capabilities
+
+The result is the number of entries of `m` equal to 1. -/
 noncomputable def lexOnes (m : Multiset ℝ) : ℕ := m.count 1
 
-/-- **`S(m)`, the sum of the squares of the entries of a profile other than 1** -/
+/-- **`S(m)`, the sum of the squares of the entries of a profile other than 1**.
+
+* `m`: the profile, a multiset of capabilities
+
+The result is the sum of `x²` over the entries `x ≠ 1` of `m`. -/
 noncomputable def lexSquares (m : Multiset ℝ) : ℝ :=
   ((m.filter fun x => x ≠ 1).map fun x => x ^ 2).sum
 
 /-- **the lexicographic power of a profile**, `k(m) + S(m) / (1 + S(m))`.  Since
 `S / (1 + S) ∈ [0, 1)` for `S ≥ 0`, it orders the profiles as the pairs `(k(m), S(m))`
-lexicographically. -/
+lexicographically.
+
+* `m`: the profile, a multiset of capabilities
+
+The result is the real number `lexOnes m + lexSquares m / (1 + lexSquares m)`. -/
 noncomputable def lexPower (m : Multiset ℝ) : ℝ :=
   lexOnes m + lexSquares m / (1 + lexSquares m)
 
 /-- **the lexicographic individual power** (`notes/phase-a-gac-ip.md`, Section 4): `lexPower` of
-the profile of capabilities of the human at the state (`capProfile`) -/
+the profile of capabilities of the human at the state (`capProfile`).
+
+* `C`: the capability, a Round capability object over ℝ
+
+The result is the Round individual power that sends a model `M`, a robot policy `πr`, a human `h`
+and a state `s` to `lexPower (capProfile C M πr h s)`. -/
 noncomputable def lexIP (C : RoundGACObject ℝ) : RoundIPObject ℝ :=
   ⟨fun M πr h s => lexPower (capProfile C M πr h s)⟩
 
@@ -51,14 +68,24 @@ noncomputable def lexIP (C : RoundGACObject ℝ) : RoundIPObject ℝ :=
 The parts of the docstring of `FindingIPLexCounter`, one helper each (`lexI1a` to `lexI6a`,
 `lexNotSeparable`), on facts about `lexPower` that hold for every profile. -/
 
-/-- one entry more: `k` rises by 1 if it is 1 -/
+/-- one entry more: `k` rises by 1 if it is 1.
+
+* `a`: the new entry
+* `m`: the profile
+
+The result: `lexOnes (a ::ₘ m)` is `lexOnes m`, plus 1 if `a = 1`. -/
 private theorem lexOnes_cons (a : ℝ) (m : Multiset ℝ) :
     lexOnes (a ::ₘ m) = lexOnes m + if a = 1 then 1 else 0 := by
   unfold lexOnes
   rw [Multiset.count_cons]
   by_cases h : a = 1 <;> simp [h, eq_comm]
 
-/-- one entry more: `S` rises by its square if it is not 1 -/
+/-- one entry more: `S` rises by its square if it is not 1.
+
+* `a`: the new entry
+* `m`: the profile
+
+The result: `lexSquares (a ::ₘ m)` is `lexSquares m`, plus `a²` if `a ≠ 1`. -/
 private theorem lexSquares_cons (a : ℝ) (m : Multiset ℝ) :
     lexSquares (a ::ₘ m) = lexSquares m + if a = 1 then 0 else a ^ 2 := by
   unfold lexSquares
@@ -67,26 +94,52 @@ private theorem lexSquares_cons (a : ℝ) (m : Multiset ℝ) :
   · simp [h]
   · simp [h, add_comm]
 
+/-- `S(m) ≥ 0`.
+
+* `m`: the profile
+
+The result: `0 ≤ lexSquares m`. -/
 private theorem lexSquares_nonneg (m : Multiset ℝ) : 0 ≤ lexSquares m :=
   Multiset.sum_nonneg fun x hx => by
     obtain ⟨y, -, rfl⟩ := Multiset.mem_map.1 hx
     exact sq_nonneg y
 
-/-- `S / (1 + S) < 1` for `S ≥ 0` -/
+/-- `S / (1 + S) < 1` for `S ≥ 0`.
+
+* `S`: the real number
+* `hS`: the hypothesis `0 ≤ S`
+
+The result: `S / (1 + S) < 1`. -/
 private theorem lexFrac_lt_one {S : ℝ} (hS : 0 ≤ S) : S / (1 + S) < 1 := by
   rw [div_lt_one (by linarith)]
   linarith
 
+/-- `S / (1 + S) ≥ 0` for `S ≥ 0`.
+
+* `S`: the real number
+* `hS`: the hypothesis `0 ≤ S`
+
+The result: `0 ≤ S / (1 + S)`. -/
 private theorem lexFrac_nonneg {S : ℝ} (hS : 0 ≤ S) : 0 ≤ S / (1 + S) :=
   div_nonneg hS (by linarith)
 
-/-- `S ↦ S / (1 + S)` is strictly increasing on `[0, ∞)` -/
+/-- `S ↦ S / (1 + S)` is strictly increasing on `[0, ∞)`.
+
+* `S`, `S'`: the two real numbers
+* `hS`, `hS'`: the hypotheses `0 ≤ S` and `0 ≤ S'`
+
+The result: `S / (1 + S) < S' / (1 + S')` if and only if `S < S'`. -/
 private theorem lexFrac_lt_iff {S S' : ℝ} (hS : 0 ≤ S) (hS' : 0 ≤ S') :
     S / (1 + S) < S' / (1 + S') ↔ S < S' := by
   rw [div_lt_div_iff₀ (by linarith) (by linarith)]
   constructor <;> intro h <;> nlinarith
 
-/-- `S ↦ S / (1 + S)` is 1-Lipschitz on `[0, ∞)` -/
+/-- `S ↦ S / (1 + S)` is 1-Lipschitz on `[0, ∞)`.
+
+* `S`, `S'`: the two real numbers
+* `hS`, `hS'`: the hypotheses `0 ≤ S` and `0 ≤ S'`
+
+The result: `|S' / (1 + S') − S / (1 + S)| ≤ |S' − S|`. -/
 private theorem lexFrac_abs_sub_le {S S' : ℝ} (hS : 0 ≤ S) (hS' : 0 ≤ S') :
     |S' / (1 + S') - S / (1 + S)| ≤ |S' - S| := by
   have e : S' / (1 + S') - S / (1 + S) = (S' - S) / ((1 + S') * (1 + S)) := by
@@ -95,7 +148,14 @@ private theorem lexFrac_abs_sub_le {S S' : ℝ} (hS : 0 ≤ S) (hS' : 0 ≤ S') 
   rw [e, abs_div, abs_of_pos (by positivity : (0 : ℝ) < (1 + S') * (1 + S))]
   exact div_le_self (abs_nonneg _) (by nlinarith)
 
-/-- `k + S / (1 + S)` orders the pairs `(k, S)` lexicographically -/
+/-- `k + S / (1 + S)` orders the pairs `(k, S)` lexicographically.
+
+* `k`, `k'`: the two natural numbers (numbers of entries 1)
+* `S`, `S'`: the two real numbers (sums of squares)
+* `hS`, `hS'`: the hypotheses `0 ≤ S` and `0 ≤ S'`
+
+The result: `k + S / (1 + S) < k' + S' / (1 + S')` if and only if `k < k'`, or `k = k'` and
+`S < S'`. -/
 private theorem lexOrder_lt_iff (k k' : ℕ) {S S' : ℝ} (hS : 0 ≤ S) (hS' : 0 ≤ S') :
     (k : ℝ) + S / (1 + S) < k' + S' / (1 + S') ↔ k < k' ∨ (k = k' ∧ S < S') := by
   have h1 := lexFrac_lt_one hS
@@ -113,26 +173,52 @@ private theorem lexOrder_lt_iff (k k' : ℕ) {S S' : ℝ} (hS : 0 ≤ S) (hS' : 
     · exact absurd hk (lt_asymm h)
     · exact absurd hk (lt_irrefl _)
 
+/-- the lexicographic power orders the profiles as the pairs `(k, S)` (`lexOrder_lt_iff`).
+
+* `m`, `m'`: the two profiles
+
+The result: `lexPower m < lexPower m'` if and only if `lexOnes m < lexOnes m'`, or the two are
+equal and `lexSquares m < lexSquares m'`. -/
 private theorem lexPower_lt_iff (m m' : Multiset ℝ) :
     lexPower m < lexPower m' ↔
       lexOnes m < lexOnes m' ∨ (lexOnes m = lexOnes m' ∧ lexSquares m < lexSquares m') :=
   lexOrder_lt_iff _ _ (lexSquares_nonneg m) (lexSquares_nonneg m')
 
-/-- a common entry does not change the order of two powers -/
+/-- a common entry does not change the order of two powers.
+
+* `z`: the common entry
+* `r`, `r'`: the two profiles without it
+
+The result: `lexPower (z ::ₘ r) < lexPower (z ::ₘ r')` if and only if `lexPower r < lexPower r'`. -/
 private theorem lexPower_cons_lt_iff (z : ℝ) (r r' : Multiset ℝ) :
     lexPower (z ::ₘ r) < lexPower (z ::ₘ r') ↔ lexPower r < lexPower r' := by
   rw [lexPower_lt_iff, lexPower_lt_iff, lexOnes_cons, lexOnes_cons, lexSquares_cons,
     lexSquares_cons]
   simp only [add_lt_add_iff_right, add_left_inj]
 
-/-- an entry 0 changes neither `k` nor `S` -/
+/-- an entry 0 changes neither `k` nor `S`.
+
+* `m`: the profile
+
+The result: `lexPower (0 ::ₘ m) = lexPower m`. -/
 private theorem lexPower_zero_cons (m : Multiset ℝ) : lexPower (0 ::ₘ m) = lexPower m := by
   unfold lexPower
   rw [lexOnes_cons, lexSquares_cons]
   simp
 
 /-- two lists on `[0, γ] ∪ {1}` within `δ ≤ 1 − γ` entry by entry have entries 1 at the same
-places, and their sums `S` differ by at most `2 δ` per entry -/
+places, and their sums `S` differ by at most `2 δ` per entry.
+
+* `γ`: the upper end of the interval of entries other than 1
+* `δ`: the bound on the distance of paired entries
+* `hδ`: the hypothesis `δ ≤ 1 − γ`
+* `xs`, `ys`: the two lists
+* `h`: the hypothesis that `xs` and `ys` have the same length and paired entries differ by less than
+  `δ`
+* `hx`, `hy`: the hypotheses that the entries of `xs` and of `ys` lie in `[0, γ] ∪ {1}`
+
+The result: the two lists, as multisets, have the same `lexOnes`, and their `lexSquares` differ
+by at most `2 δ` times the length of `xs`. -/
 private theorem lexNear {γ δ : ℝ} (hδ : δ ≤ 1 - γ) {xs ys : List ℝ}
     (h : List.Forall₂ (fun x y => |x - y| < δ) xs ys)
     (hx : ∀ x ∈ xs, x ∈ Set.Icc 0 γ ∪ {1}) (hy : ∀ y ∈ ys, y ∈ Set.Icc 0 γ ∪ {1}) :
@@ -178,14 +264,34 @@ section LexProof
 
 variable {C : RoundGACObject ℝ}
 
-/-- the realised power of `lexIP C` is `lexPower` of the profile -/
+/-- the realised power of `lexIP C` is `lexPower` of the profile.
+
+* `C`: the capability, a Round capability object over ℝ
+* `𝒟`: the Round domain
+* `m`: the profile
+* `v`: the power
+* `h`: the hypothesis that the profile `m` with the power `v` is realised by `lexIP C` on `𝒟`
+  (`IPAt`)
+
+The result: `v = lexPower m`. -/
 private theorem lexIPAt_eq {𝒟 : RoundDomain ℝ} {m : Multiset ℝ} {v : ℝ}
     (h : IPAt C (lexIP C) 𝒟 m v) : v = lexPower m := by
   obtain ⟨n, St, Ar, Ah, Γ, M, πr, hh, s, -, hcap, hv⟩ := h
   rw [← hv, ← hcap]
   rfl
 
-/-- the entries of a realised profile lie in `V₀` (`LemmaV3`) -/
+/-- the entries of a realised profile lie in `V₀` (`LemmaV3`).
+
+* `C`: the capability, a Round capability object over ℝ
+* `h2`, `h3`, `h4`, `h5`: the hypotheses that `C` satisfies (C2a), (C3), (C4a) and (C5a) on the
+  Round domain
+* `I`: the individual power
+* `m`: the profile
+* `v`: the power
+* `h`: the hypothesis that the profile `m` with the power `v` is realised by `I` on the Round domain
+  (`IPAt`)
+
+The result: every entry of `m` lies in `gacValues C`, that is in `[0, γ_C] ∪ {1}`. -/
 private theorem lexIPAt_mem (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h4 : AxiomC4a C (roundDomain ℝ)) (h5 : AxiomC5a C (roundDomain ℝ))
     {I : RoundIPObject ℝ} {m : Multiset ℝ} {v : ℝ} (h : IPAt C I (roundDomain ℝ) m v) :
@@ -195,7 +301,19 @@ private theorem lexIPAt_mem (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C 
   obtain ⟨g, hg, rfl⟩ := List.mem_map.1 (Multiset.mem_coe.1 hx)
   exact LemmaV3 h2 h3 h4 h5 hM hg s
 
-/-- under a sum form, a realised power is `F` of the sum of `f` over the profile -/
+/-- under a sum form, a realised power is `F` of the sum of `f` over the profile.
+
+* `C`: the capability, a Round capability object over ℝ
+* `I`: the individual power
+* `𝒟`: the Round domain
+* `f`: the inner function of the sum form
+* `F`: the outer function of the sum form
+* `hsum`: the hypothesis that `I` has the sum form with `f` and `F` for `C` on `𝒟` (`IPSumForm`)
+* `m`: the profile
+* `v`: the power
+* `h`: the hypothesis that the profile `m` with the power `v` is realised by `I` on `𝒟` (`IPAt`)
+
+The result: `v = F (∑ f(x) over the entries x of m)`. -/
 private theorem lexIPAt_sumForm {I : RoundIPObject ℝ} {𝒟 : RoundDomain ℝ} {f F : ℝ → ℝ}
     (hsum : IPSumForm C I 𝒟 f F) {m : Multiset ℝ} {v : ℝ} (h : IPAt C I 𝒟 m v) :
     v = F (m.map f).sum := by
@@ -203,12 +321,22 @@ private theorem lexIPAt_sumForm {I : RoundIPObject ℝ} {𝒟 : RoundDomain ℝ}
   rw [hsum M πr hh s hM, capProfile, Multiset.map_coe, Multiset.sum_coe, List.map_map]
   rfl
 
-/-- **(I1a)**: the power is a function of the profile -/
+/-- **(I1a)**: the power is a function of the profile.
+
+* `C`: the capability, a Round capability object over ℝ
+
+The result: `lexIP C` satisfies (I1a) for `C` on the Round domain. -/
 private theorem lexI1a : AxiomI1a C (lexIP C) (roundDomain ℝ) :=
   fun _ _ _ h h' => (lexIPAt_eq h).trans (lexIPAt_eq h').symm
 
 /-- the monotone part of (I2a): raising an entry within `[0, γ_C]` raises `S`, raising it to 1
-raises `k` -/
+raises `k`.
+
+* `C`: the capability, a Round capability object over ℝ
+* `h2`, `h3`, `h4`, `h5`: the hypotheses that `C` satisfies (C2a), (C3), (C4a) and (C5a) on the
+  Round domain
+
+The result: `lexIP C` is increasing for `C` on the Round domain (`IPIncreasing`). -/
 private theorem lexIncreasing (h2 : AxiomC2a C (roundDomain ℝ))
     (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
     (h5 : AxiomC5a C (roundDomain ℝ)) : IPIncreasing C (lexIP C) (roundDomain ℝ) := by
@@ -227,7 +355,19 @@ private theorem lexIncreasing (h2 : AxiomC2a C (roundDomain ℝ))
     nlinarith
 
 /-- the continuous part of (I2a): for `δ ≤ 1 − γ_C` and `δ (2 n + 2) ≤ ε`, `n` the size of the
-profile, `k` stays and `S` moves by at most `2 n δ < ε` (`lexNear`) -/
+profile, `k` stays and `S` moves by at most `2 n δ < ε` (`lexNear`).
+
+* `C`: the capability, a Round capability object over ℝ
+* `h2`, `h3`, `h4`, `h5`: the hypotheses that `C` satisfies (C2a), (C3), (C4a) and (C5a) on the
+  Round domain
+* `m`: the profile
+* `v`: its power
+* `hm`: the hypothesis that `m` with the power `v` is realised by `lexIP C` on the Round domain
+* `ε`: the bound on the change of the power
+* `hε`: the hypothesis `0 < ε`
+
+The result: some `δ > 0` is such that every profile `m'` with a power `v'`, realised by `lexIP C`
+and within `δ` of `m` (`NearProfile`), has `|v' − v| < ε`. -/
 private theorem lexContinuous (h2 : AxiomC2a C (roundDomain ℝ))
     (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
     (h5 : AxiomC5a C (roundDomain ℝ)) (m : Multiset ℝ) (v : ℝ)
@@ -253,20 +393,35 @@ private theorem lexContinuous (h2 : AxiomC2a C (roundDomain ℝ))
     (hS.trans_lt ?_)
   linarith
 
-/-- **(I2a)** -/
+/-- **(I2a)**.
+
+* `C`: the capability, a Round capability object over ℝ
+* `h2`, `h3`, `h4`, `h5`: the hypotheses that `C` satisfies (C2a), (C3), (C4a) and (C5a) on the
+  Round domain
+
+The result: `lexIP C` satisfies (I2a) for `C` on the Round domain. -/
 private theorem lexI2a (h2 : AxiomC2a C (roundDomain ℝ))
     (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
     (h5 : AxiomC5a C (roundDomain ℝ)) : AxiomI2a C (lexIP C) (roundDomain ℝ) :=
   ⟨lexIncreasing h2 h3 h4 h5, lexContinuous h2 h3 h4 h5⟩
 
-/-- **(I3a)**, for profiles of any sizes (`lexPower_cons_lt_iff`) -/
+/-- **(I3a)**, for profiles of any sizes (`lexPower_cons_lt_iff`).
+
+* `C`: the capability, a Round capability object over ℝ
+
+The result: `lexIP C` satisfies (I3a) for `C` on the Round domain. -/
 private theorem lexI3a : AxiomI3a C (lexIP C) (roundDomain ℝ) := by
   intro r₁ r₂ z z' v₁ v₂ v₁' v₂' _ h1 h2 h1' h2'
   rw [lexIPAt_eq h1, lexIPAt_eq h2, lexIPAt_eq h1', lexIPAt_eq h2', lexPower_cons_lt_iff,
     lexPower_cons_lt_iff]
 
 /-- **(I4a)**: the old goals keep their capabilities (`GACSim.addGoal`), and the new one adds an
-entry 0 -/
+entry 0.
+
+* `C`: the capability, a Round capability object over ℝ
+* `h2`, `h3`, `h4`: the hypotheses that `C` satisfies (C2a), (C3) and (C4a) on the Round domain
+
+The result: `lexIP C` satisfies (I4a) for `C` on the Round domain. -/
 private theorem lexI4a (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h4 : AxiomC4a C (roundDomain ℝ)) : AxiomI4a C (lexIP C) (roundDomain ℝ) := by
   intro n St Ar Ah Γ M πr h t σ s hM hD h0
@@ -284,7 +439,13 @@ private theorem lexI4a (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roun
   rw [hcap, lexPower_zero_cons]
 
 /-- **(I5a)**: entries are at most 1; a transfer that ends at 1 raises `k`, any other keeps `k`
-and raises `S` -/
+and raises `S`.
+
+* `C`: the capability, a Round capability object over ℝ
+* `h2`, `h3`, `h4`, `h5`: the hypotheses that `C` satisfies (C2a), (C3), (C4a) and (C5a) on the
+  Round domain
+
+The result: `lexIP C` satisfies (I5a) for `C` on the Round domain. -/
 private theorem lexI5a (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h4 : AxiomC4a C (roundDomain ℝ)) (h5 : AxiomC5a C (roundDomain ℝ)) :
     AxiomI5a C (lexIP C) (roundDomain ℝ) := by
@@ -305,14 +466,25 @@ private theorem lexI5a (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roun
     simp only [hyd, ite_false, add_zero, true_and]
     nlinarith
 
-/-- **(I6a)**, as for every individual power (`FindingI6aEmpty`) -/
+/-- **(I6a)**, as for every individual power (`FindingI6aEmpty`).
+
+* `C`: the capability, a Round capability object over ℝ
+* `h3`: the hypothesis that `C` satisfies (C3) on the Round domain
+
+The result: `lexIP C` satisfies (I6a) for `C` on the Round domain. -/
 private theorem lexI6a (h3 : AxiomC3 C (roundDomain ℝ)) : AxiomI6a C (lexIP C) (roundDomain ℝ) :=
   FindingI6aEmpty ℝ (roundDomain ℝ) C (lexIP C) (fun _ _ _ _ _ _ hM => hM)
     ((ReadingRelationsC ℝ (roundDomain ℝ) C).2.2.2.1 h3)
 
 /-- **not separable**: `{1, 1}` has the power 2, `{1, γ_C, …, γ_C}` with `n` entries `γ_C` a
 power below 2 (`LemmaV4` realises both), so a sum form would give `n f(γ_C) < f(1)` for every
-`n` -/
+`n`.
+
+* `C`: the capability, a Round capability object over ℝ
+* `h2`, `h3`, `h4`, `h5`: the hypotheses that `C` satisfies (C2a), (C3), (C4a) and (C5a) on the
+  Round domain
+
+The result: `lexIP C` does not have the separable form for `C` on the Round domain. -/
 private theorem lexNotSeparable (h2 : AxiomC2a C (roundDomain ℝ))
     (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
     (h5 : AxiomC5a C (roundDomain ℝ)) : ¬ IPSeparable C (lexIP C) (roundDomain ℝ) := by
@@ -379,7 +551,11 @@ power below 2, so a separable form would give `n f(γ_C) < f(1)` for every `n`, 
 The hypotheses hold for the EMPO paper's capability (`PaperCSatisfies`); with it and the three
 statements that `FirstTheoremIP` assumes (true by the checks of 14 December 2026, not proved in
 Lean), `FirstTheoremIP` is false.  `lexIP` fails (I7-S), so it does not refute
-`FirstTheoremIP7S`. -/
+`FirstTheoremIP7S`.
+
+The claim has no parameters.  Inside it, `C` is a Round capability object over ℝ; the hypotheses
+are (C1a), (C2a), (C3), (C4a), (C5a) and (C6a) for `C` on the Round domain, in this order, and
+the conclusion is the conjunction of (I1a) to (I6a) for `lexIP C` and of `¬ IPSeparable`. -/
 theorem FindingIPLexCounter :
     ∀ C : RoundGACObject ℝ,
       AxiomC1a C (roundDomain ℝ) → AxiomC2a C (roundDomain ℝ) → AxiomC3 C (roundDomain ℝ) →
@@ -395,19 +571,34 @@ theorem FindingIPLexCounter :
 /-! ### Step T4: a counterexample to the second part of `FirstTheoremIP4S` (Section 5.2) -/
 
 /-- **the exponent `k` of the counterexample**: an integer `k > max(1, γ / (1 − γ))`, here
-`⌊γ / (1 − γ)⌋₊ + 2` -/
+`⌊γ / (1 − γ)⌋₊ + 2`.
+
+* `γ`: the capability gap `γ_C`, a real number in `(0, 1)` where it is used
+
+The result is the natural number `⌊γ / (1 − γ)⌋₊ + 2`. -/
 noncomputable def convexCounterExp (γ : ℝ) : ℕ := ⌊γ / (1 - γ)⌋₊ + 2
 
 /-- **the inner function of the counterexample**: `φ x = (x / γ)ᵏ / 2` up to `γ`, with
 `k = convexCounterExp γ`, and affine from `1/2` at `γ` to `1` at `1` above it.  For `0 < γ < 1`
 it is continuous and strictly increasing on `[0, 1]`, with `φ 0 = 0` and `φ 1 = 1`, and strictly
 convex on `[0, γ]`; its slope at `γ` from the left, `k / (2 γ)`, exceeds the slope
-`1 / (2 (1 − γ))` of its affine part, so it is not convex on `[0, 1]` [by hand]. -/
+`1 / (2 (1 − γ))` of its affine part, so it is not convex on `[0, 1]` [by hand].
+
+* `γ`: the capability gap `γ_C`, the point where the two pieces meet
+* `x`: the argument, a capability
+
+The result is `(x / γ)ᵏ / 2` if `x ≤ γ`, with `k = convexCounterExp γ`, and
+`(1 + (x − γ) / (1 − γ)) / 2` otherwise. -/
 noncomputable def convexCounterInner (γ x : ℝ) : ℝ :=
   if x ≤ γ then (x / γ) ^ convexCounterExp γ / 2 else (1 + (x - γ) / (1 - γ)) / 2
 
 /-- **the counterexample** of `notes/phase-a-gac-ip.md`, Section 5.2: `log₂ ∑_g φ(C^g)` with
-`φ = convexCounterInner γ_C` (`gacGap`) -/
+`φ = convexCounterInner γ_C` (`gacGap`).
+
+* `C`: the capability, a Round capability object over ℝ
+
+The result is the Round individual power `ldSumIP C φ`, `log₂` of the sum of
+`φ = convexCounterInner (gacGap C)` over the profile. -/
 noncomputable def convexCounterIP (C : RoundGACObject ℝ) : RoundIPObject ℝ :=
   ldSumIP C (convexCounterInner (gacGap C))
 
@@ -423,12 +614,21 @@ open Set
 
 variable {γ : ℝ}
 
-/-- the exponent `k` is at least 2 -/
+/-- the exponent `k` is at least 2.
+
+* `γ`: the real number
+
+The result: `2 ≤ convexCounterExp γ`. -/
 private theorem convexCounterExp_two_le (γ : ℝ) : 2 ≤ convexCounterExp γ := by
   unfold convexCounterExp
   omega
 
-/-- `k (1 − γ) > γ`, that is `k > γ / (1 − γ)` -/
+/-- `k (1 − γ) > γ`, that is `k > γ / (1 − γ)`.
+
+* `γ`: the real number
+* `hγ1`: the hypothesis `γ < 1`
+
+The result: `γ < convexCounterExp γ · (1 − γ)`. -/
 private theorem convexCounterExp_gt (hγ1 : γ < 1) : γ < (convexCounterExp γ : ℝ) * (1 - γ) := by
   have h1 : 0 < 1 - γ := by linarith
   have h2 : γ / (1 - γ) < (convexCounterExp γ : ℝ) := by
@@ -438,31 +638,63 @@ private theorem convexCounterExp_gt (hγ1 : γ < 1) : γ < (convexCounterExp γ 
     linarith
   rwa [div_lt_iff₀ h1] at h2
 
-/-- `φ x = (x / γ)ᵏ / 2` for `x ≤ γ` -/
+/-- `φ x = (x / γ)ᵏ / 2` for `x ≤ γ`.
+
+* `γ`: the point where the two pieces meet
+* `x`: the argument
+* `hx`: the hypothesis `x ≤ γ`
+
+The result: `convexCounterInner γ x = (x / γ) ^ convexCounterExp γ / 2`. -/
 private theorem convexCounterInner_of_le {x : ℝ} (hx : x ≤ γ) :
     convexCounterInner γ x = (x / γ) ^ convexCounterExp γ / 2 :=
   ite_eq_left hx
 
-/-- `φ x = (1 + (x − γ) / (1 − γ)) / 2` for `x > γ` -/
+/-- `φ x = (1 + (x − γ) / (1 − γ)) / 2` for `x > γ`.
+
+* `γ`: the point where the two pieces meet
+* `x`: the argument
+* `hx`: the hypothesis `γ < x`
+
+The result: `convexCounterInner γ x = (1 + (x − γ) / (1 − γ)) / 2`. -/
 private theorem convexCounterInner_of_gt {x : ℝ} (hx : γ < x) :
     convexCounterInner γ x = (1 + (x - γ) / (1 - γ)) / 2 :=
   ite_eq_right (not_le.2 hx)
 
-/-- `φ 0 = 0` -/
+/-- `φ 0 = 0`.
+
+* `γ`: the point where the two pieces meet
+* `hγ0`: the hypothesis `0 < γ`
+
+The result: `convexCounterInner γ 0 = 0`. -/
 private theorem convexCounterInner_zero (hγ0 : 0 < γ) : convexCounterInner γ 0 = 0 := by
   have hk : convexCounterExp γ ≠ 0 := by have := convexCounterExp_two_le γ; omega
   rw [convexCounterInner_of_le hγ0.le, zero_div, zero_pow hk, zero_div]
 
-/-- `φ γ = 1/2` -/
+/-- `φ γ = 1/2`.
+
+* `γ`: the point where the two pieces meet
+* `hγ0`: the hypothesis `0 < γ`
+
+The result: `convexCounterInner γ γ = 1 / 2`. -/
 private theorem convexCounterInner_gap (hγ0 : 0 < γ) : convexCounterInner γ γ = 1 / 2 := by
   rw [convexCounterInner_of_le le_rfl, div_self hγ0.ne', one_pow]
 
-/-- `φ 1 = 1` -/
+/-- `φ 1 = 1`.
+
+* `γ`: the point where the two pieces meet
+* `hγ1`: the hypothesis `γ < 1`
+
+The result: `convexCounterInner γ 1 = 1`. -/
 private theorem convexCounterInner_one (hγ1 : γ < 1) : convexCounterInner γ 1 = 1 := by
   rw [convexCounterInner_of_gt hγ1, div_self (sub_ne_zero.2 hγ1.ne')]
   norm_num
 
-/-- `φ` is continuous: the two pieces agree at `γ` -/
+/-- `φ` is continuous: the two pieces agree at `γ`.
+
+* `γ`: the point where the two pieces meet
+* `hγ0`: the hypothesis `0 < γ`
+
+The result: `convexCounterInner γ` is continuous. -/
 private theorem convexCounterInner_continuous (hγ0 : 0 < γ) :
     Continuous (convexCounterInner γ) := by
   show Continuous fun x => if x ≤ γ then (x / γ) ^ convexCounterExp γ / 2
@@ -471,7 +703,12 @@ private theorem convexCounterInner_continuous (hγ0 : 0 < γ) :
   intro x hx
   rw [hx, div_self hγ0.ne', one_pow, sub_self, zero_div, add_zero]
 
-/-- `φ` is strictly increasing on `[0, 1]` -/
+/-- `φ` is strictly increasing on `[0, 1]`.
+
+* `γ`: the point where the two pieces meet
+* `hγ0`, `hγ1`: the hypotheses `0 < γ` and `γ < 1`
+
+The result: `convexCounterInner γ` is strictly increasing on `[0, 1]`. -/
 private theorem convexCounterInner_strictMonoOn (hγ0 : 0 < γ) (hγ1 : γ < 1) :
     StrictMonoOn (convexCounterInner γ) (Icc 0 1) := by
   intro x hx y hy hxy
@@ -493,21 +730,45 @@ private theorem convexCounterInner_strictMonoOn (hγ0 : 0 < γ) (hγ1 : γ < 1) 
       have : (x - γ) / (1 - γ) < (y - γ) / (1 - γ) := div_lt_div_of_pos_right (by linarith) h1
       linarith
 
-/-- `φ ≥ 0` on `[0, 1]` -/
+/-- `φ ≥ 0` on `[0, 1]`.
+
+* `γ`: the point where the two pieces meet
+* `hγ0`, `hγ1`: the hypotheses `0 < γ` and `γ < 1`
+* `x`: the argument
+* `hx`: the hypothesis `x ∈ [0, 1]`
+
+The result: `0 ≤ convexCounterInner γ x`. -/
 private theorem convexCounterInner_nonneg (hγ0 : 0 < γ) (hγ1 : γ < 1) {x : ℝ}
     (hx : x ∈ Icc 0 1) : 0 ≤ convexCounterInner γ x := by
   have := (convexCounterInner_strictMonoOn hγ0 hγ1).monotoneOn (left_mem_Icc.2 zero_le_one) hx
     hx.1
   rwa [convexCounterInner_zero hγ0] at this
 
-/-- `φ ≤ 1/2` on `[0, γ]` -/
+/-- `φ ≤ 1/2` on `[0, γ]`.
+
+* `γ`: the point where the two pieces meet
+* `hγ0`, `hγ1`: the hypotheses `0 < γ` and `γ < 1`
+* `x`: the argument
+* `hx`: the hypothesis `x ∈ [0, γ]`
+
+The result: `convexCounterInner γ x ≤ 1 / 2`. -/
 private theorem convexCounterInner_le_half (hγ0 : 0 < γ) (hγ1 : γ < 1) {x : ℝ}
     (hx : x ∈ Icc 0 γ) : convexCounterInner γ x ≤ 1 / 2 := by
   rw [← convexCounterInner_gap hγ0]
   exact (convexCounterInner_strictMonoOn hγ0 hγ1).monotoneOn ⟨hx.1, hx.2.trans hγ1.le⟩
     ⟨hγ0.le, hγ1.le⟩ hx.2
 
-/-- **a transfer within `[0, ∞)` raises `∑ xᵏ`** for `k ≥ 2` (strict convexity) -/
+/-- **a transfer within `[0, ∞)` raises `∑ xᵏ`** for `k ≥ 2` (strict convexity).
+
+* `k`: the exponent
+* `hk`: the hypothesis `2 ≤ k`
+* `a`, `b`: the two numbers, `a` the smaller
+* `d`: the amount transferred from `a` to `b`
+* `had`: the hypothesis `0 ≤ a − d`
+* `hab`: the hypothesis `a < b`
+* `hd`: the hypothesis `0 < d`
+
+The result: `aᵏ + bᵏ < (a − d)ᵏ + (b + d)ᵏ`. -/
 private theorem convexCounter_pow_transfer {k : ℕ} (hk : 2 ≤ k) {a b d : ℝ} (had : 0 ≤ a - d)
     (hab : a < b) (hd : 0 < d) : a ^ k + b ^ k < (a - d) ^ k + (b + d) ^ k := by
   have hc := strictConvexOn_pow hk
@@ -520,7 +781,18 @@ private theorem convexCounter_pow_transfer {k : ℕ} (hk : 2 ≤ k) {a b d : ℝ
   have h3 := (div_lt_div_iff_of_pos_right hd).1 (h1.trans h2)
   linarith
 
-/-- **a transfer within `[0, γ]` raises `φ x + φ y`** -/
+/-- **a transfer within `[0, γ]` raises `φ x + φ y`**.
+
+* `γ`: the point where the two pieces meet
+* `hγ0`: the hypothesis `0 < γ`
+* `x`, `y`: the two capabilities, `x` the smaller
+* `δ`: the amount transferred from `x` to `y`
+* `hxd`: the hypothesis `0 ≤ x − δ`
+* `hxy`: the hypothesis `x < y`
+* `hδ`: the hypothesis `0 < δ`
+* `hyd`: the hypothesis `y + δ ≤ γ`
+
+The result: `φ x + φ y < φ (x − δ) + φ (y + δ)` for `φ = convexCounterInner γ`. -/
 private theorem convexCounterInner_transfer (hγ0 : 0 < γ) {x y δ : ℝ} (hxd : 0 ≤ x - δ)
     (hxy : x < y) (hδ : 0 < δ) (hyd : y + δ ≤ γ) :
     convexCounterInner γ x + convexCounterInner γ y <
@@ -534,7 +806,13 @@ private theorem convexCounterInner_transfer (hγ0 : 0 < γ) {x y δ : ℝ} (hxd 
 
 /-- **the left slope of `φ` at `γ` exceeds the slope of its affine part**: some `t ∈ [0, γ)` has
 `(φ γ − φ t) (1 − γ) > (φ 1 − φ γ) (γ − t)`; here `t = γ / (1 + a)`, `a = (k (1 − γ) − γ) / k`,
-by Bernoulli's inequality `(1 + a)ᵏ ≥ 1 + k a` -/
+by Bernoulli's inequality `(1 + a)ᵏ ≥ 1 + k a`.
+
+* `γ`: the point where the two pieces meet
+* `hγ0`, `hγ1`: the hypotheses `0 < γ` and `γ < 1`
+
+The result: some `t` with `0 ≤ t < γ` has `(γ − t) / 2 < (1/2 − (t / γ)ᵏ / 2) (1 − γ)`, with
+`k = convexCounterExp γ`. -/
 private theorem convexCounter_slope (hγ0 : 0 < γ) (hγ1 : γ < 1) :
     ∃ t : ℝ, 0 ≤ t ∧ t < γ ∧
       1 / 2 * (γ - t) < (1 / 2 - (t / γ) ^ convexCounterExp γ / 2) * (1 - γ) := by
@@ -577,13 +855,30 @@ private theorem convexCounter_slope (hγ0 : 0 < γ) (hγ1 : γ < 1) :
 
 variable {C : RoundGACObject ℝ}
 
-/-- the sum form of the counterexample, with `f = φ` and `F = log₂` -/
+/-- the sum form of the counterexample, with `f = φ` and `F = log₂`.
+
+* `C`: the capability, a Round capability object over ℝ
+* `𝒟`: the Round domain
+
+The result: `convexCounterIP C` has the sum form for `C` on `𝒟` (`IPSumForm`), with the inner
+function `convexCounterInner (gacGap C)` and the outer function `log₂`. -/
 private theorem convexCounterIP_sumForm (C : RoundGACObject ℝ) (𝒟 : RoundDomain ℝ) :
     IPSumForm C (convexCounterIP C) 𝒟 (convexCounterInner (gacGap C)) (Real.logb 2) :=
   fun _ _ _ _ _ => rfl
 
 /-- **the realised profiles of the counterexample**: their entries lie in `V₀`, the sum of `φ`
-over them is at least `φ 1 = 1` (`LemmaV4`), and the power is `log₂` of this sum -/
+over them is at least `φ 1 = 1` (`LemmaV4`), and the power is `log₂` of this sum.
+
+* `C`: the capability, a Round capability object over ℝ
+* `h2`, `h3`, `h4`, `h5`: the hypotheses that `C` satisfies (C2a), (C3), (C4a) and (C5a) on the
+  Round domain
+* `m`: the profile
+* `v`: the power
+* `hmv`: the hypothesis that `m` with the power `v` is realised by `convexCounterIP C` on the Round
+  domain (`IPAt`)
+
+The result: the entries of `m` lie in `gacValues C`, the sum `X` of `φ` over `m` is at least 1,
+and `v = log₂ X`, with `φ = convexCounterInner (gacGap C)`. -/
 private theorem convexCounter_ipAt (h2 : AxiomC2a C (roundDomain ℝ))
     (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
     (h5 : AxiomC5a C (roundDomain ℝ)) {m : Multiset ℝ} {v : ℝ}
@@ -604,13 +899,32 @@ private theorem convexCounter_ipAt (h2 : AxiomC2a C (roundDomain ℝ))
       exact convexCounterInner_nonneg hγ0 hγ1 (gacValues_bounds h3 (hV x hx))
     linarith
 
-/-- a value of `V₀` below 1 lies in `[0, γ_C]` -/
+/-- a value of `V₀` below 1 lies in `[0, γ_C]`.
+
+* `C`: the capability, a Round capability object over ℝ
+* `x`: the value
+* `hx`: the hypothesis `x ∈ gacValues C`
+* `h1`: the hypothesis `x < 1`
+
+The result: `x ∈ [0, gacGap C]`. -/
 private theorem convexCounter_mem_Icc {x : ℝ} (hx : x ∈ gacValues C) (h1 : x < 1) :
     x ∈ Icc 0 (gacGap C) :=
   hx.resolve_right (ne_of_lt h1)
 
 /-- sums of `f` over two lists that are within `δ` entry by entry, on a set where `f` moves by
-less than `η` within `δ`, differ by at most `η` times the length -/
+less than `η` within `δ`, differ by at most `η` times the length.
+
+* `f`: the function summed
+* `s`: the set on which the entries lie
+* `δ`: the bound on the distance of paired entries
+* `η`: the bound on the change of `f`
+* `hf`: the hypothesis that `f` moves by less than `η` between points of `s` within `δ`
+* `xs`, `ys`: the two lists
+* `hn`: the hypothesis that `xs` and `ys` have the same length and paired entries within `δ`
+  (`NearList`)
+
+The result: if the entries of `xs` and of `ys` lie in `s`, then
+`|∑ f(ys) − ∑ f(xs)| ≤ length xs · η`. -/
 private theorem convexCounter_sum_near {f : ℝ → ℝ} {s : Set ℝ} {δ η : ℝ}
     (hf : ∀ x ∈ s, ∀ y ∈ s, dist x y < δ → dist (f x) (f y) < η) {xs ys : List ℝ}
     (hn : NearList δ xs ys) :
@@ -632,7 +946,21 @@ private theorem convexCounter_sum_near {f : ℝ → ℝ} {s : Set ℝ} {δ η : 
       _ ≤ |f y - f x| + |(ys.map f).sum - (xs.map f).sum| := abs_add_le _ _
       _ ≤ (xs.length + 1) * η := by linarith
 
-/-- the profile at a state of a static model in `k` goals: the sum of `φ` is `k` -/
+/-- the profile at a state of a static model in `k` goals: the sum of `φ` is `k`.
+
+* `C`: the capability, a Round capability object over ℝ
+* `h2`, `h3`, `h5`: the hypotheses that `C` satisfies (C2a), (C3) and (C5a) on the Round domain
+* `n`: the number of humans
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, and the goals
+* `M`: the Round model
+* `π`: the robot policy, a distribution over the robot's actions at each state
+* `hM`: the hypothesis that `M` with `π` lies in the Round domain (`Adm`)
+* `hst`: the hypothesis that `M` is static (`IsStatic`)
+* `h`: the human
+* `t`: the state
+
+The result: the sum of `φ(C^g)` over the goals `g` of `h` at `t`, with
+`φ = convexCounterInner (gacGap C)`, is the number of goals of `h` containing `t` (`goalCount`). -/
 private theorem convexCounter_sum_static (h2 : AxiomC2a C (roundDomain ℝ))
     (h3 : AxiomC3 C (roundDomain ℝ)) (h5 : AxiomC5a C (roundDomain ℝ)) {n : ℕ}
     {St Ar Ah Γ : Type} {M : RoundModel n St Ar Ah Γ ℝ} {π : St → FinDist ℝ Ar}
@@ -681,7 +1009,12 @@ at `t = γ / (1 + a)` with `a = (k (1 − γ) − γ) / k`, the slope of `φ` ov
 So the hypotheses of `FirstTheoremIP4S` hold and the conclusion of its second part fails; with
 `PaperCSatisfies` and `AdditiveOuter` (true, not proved in Lean), `FirstTheoremIP4S` is false.
 `convexCounterIP C` satisfies `IPLogFormConvexRealised` (`φ` is strictly convex on `[0, γ]`), so
-it does not refute `FirstTheoremIP4SRound`, the statement of ruling 98. -/
+it does not refute `FirstTheoremIP4SRound`, the statement of ruling 98.
+
+The claim has no parameters.  Inside it, `C` is a Round capability object over ℝ; the hypotheses
+are (C1a), (C2a), (C3), (C4a), (C5a) and (C6a) for `C` on the Round domain, in this order, and
+the conclusion is the conjunction of `IPSeparable`, (I1a) to (I5a) and (I7-S) for
+`convexCounterIP C`, and of `¬ IPLogFormConvex`. -/
 theorem FindingIP4SConvexCounter :
     ∀ C : RoundGACObject ℝ,
       AxiomC1a C (roundDomain ℝ) → AxiomC2a C (roundDomain ℝ) → AxiomC3 C (roundDomain ℝ) →
@@ -844,7 +1177,10 @@ theorem FindingIP4SConvexCounter :
 /-! ### Step T7: the hypotheses of `FirstTheoremIPZ` contradict each other (Section 7) -/
 
 /-- the signature of the instance of `FindingIPZEmpty`: one mover (the human), no event types,
-so that no model over it has a draw -/
+so that no model over it has a draw.
+
+It has no parameters.  The result is the signature with one mover, no event types, one information
+state and one action, every menu empty. -/
 private abbrev ipzEmptySig : GameSig where
   M := Unit
   E := Empty
@@ -854,7 +1190,11 @@ private abbrev ipzEmptySig : GameSig where
   owner := fun e => e.elim
   menu := fun _ _ => []
 
-/-- the world model of both components: one state, no draws -/
+/-- the world model of both components: one state, no draws.
+
+It has no parameters.  The result is the world model over `ipzEmptySig` with the one state `()`,
+no pre-event laws, landings or waiting laws, every move a waypoint, rank 0 and the importance the
+zero distribution. -/
 private def ipzEmptyWorld : WorldModel ipzEmptySig Unit ℝ where
   info := fun _ _ => ()
   pre := fun _ => FinDist.zero
@@ -865,7 +1205,14 @@ private def ipzEmptyWorld : WorldModel ipzEmptySig Unit ℝ where
   importance := FinDist.zero
 
 /-- the record of a component: the human has the goals `0, …, n − 1`, each the reach goal of
-every state, and is relevant where `rel` says -/
+every state, and is relevant where `rel` says.
+
+* `n`: the number of goals of the human
+* `rel`: the list of humans relevant at each state (`[()]` for relevant, `[]` for not)
+
+The result is the record of the humans over `ipzEmptySig`: no human is owned, every human has the
+listed goals `0, …, n − 1`, each the reach goal of every state with volume 1, and the weight
+of the human is 1. -/
 private def ipzEmptyRecord (n : ℕ) (rel : List Unit) :
     HumanModel ipzEmptySig (GoalSet ℕ ℕ Unit ℝ) ℕ Unit ℝ where
   own := fun _ => false
@@ -875,41 +1222,75 @@ private def ipzEmptyRecord (n : ℕ) (rel : List Unit) :
   joint := fun e _ => e.elim
   weight := fun _ => 1
 
-/-- the profile of a component (there are no event types) -/
+/-- the profile of a component (there are no event types).
+
+It has no parameters; the result is the profile over `ipzEmptySig` with no events to act at. -/
 private def ipzEmptyProfile : Profile ipzEmptySig ℝ := fun e _ => e.elim
 
 section IPZEmpty
 
 variable {S : GameSig} {X : Type}
 
-/-- without event types every state is terminal -/
+/-- without event types every state is terminal.
+
+* `S`, `X`: the signature and the states
+* `hE`: the hypothesis that `S` has no event types
+* `G`: the event game form
+* `x`: the state
+
+The result: `G.isTerminal x = true`. -/
 private theorem ipzEmpty_terminal (hE : S.E → False) (G : EventGameForm S X ℝ) (x : X) :
     G.isTerminal x = true := by
   unfold EventGameForm.isTerminal
   rw [List.isEmpty_iff, List.eq_nil_iff_forall_not_mem]
   exact fun p _ => hE p.1.1
 
-/-- without event types a world model with weights that are not negative is well formed -/
+/-- without event types a world model with weights that are not negative is well formed.
+
+* `S`, `X`: the signature and the states
+* `hE`: the hypothesis that `S` has no event types
+* `W`: the world model
+* `hi`: the hypothesis that the importance of `W` is not negative
+
+The result: `W` is well formed (`WorldModel.WF`). -/
 private theorem ipzEmpty_wf (hE : S.E → False) (W : WorldModel S X ℝ)
     (hi : W.importance.NonNeg) : W.WF :=
   ⟨⟨fun _ p _ => (hE p.1.1).elim, fun x => Or.inl (ipzEmpty_terminal hE _ x),
     fun _ p _ => (hE p.1).elim, fun _ p _ => (hE p.1).elim, fun _ p _ => (hE p.1).elim,
     fun m _ => (hE m.e).elim, fun m _ => (hE m.e).elim⟩, hi⟩
 
-/-- without event types every profile is a policy -/
+/-- without event types every profile is a policy.
+
+* `S`: the signature
+* `hE`: the hypothesis that `S` has no event types
+* `π`: the profile
+
+The result: `π` is a policy (`Profile.IsPolicy`). -/
 private theorem ipzEmpty_isPolicy (hE : S.E → False) (π : Profile S ℝ) : π.IsPolicy :=
   ⟨fun e => (hE e).elim, fun e => (hE e).elim⟩
 
 end IPZEmpty
 
-/-- the signature of the instance has no event types -/
+/-- the signature of the instance has no event types.
+
+It has no parameters; the result: `ipzEmptySig.E` is empty. -/
 private theorem ipzEmpty_sigE : ipzEmptySig.E → False := fun e => e.elim
 
-/-- nor has the signature of the product -/
+/-- nor has the signature of the product.
+
+It has no parameters; the result: the event types of the product signature
+`GameSig.par ipzEmptySig ipzEmptySig id` are empty. -/
 private theorem ipzEmpty_parE : (GameSig.par ipzEmptySig ipzEmptySig id).E → False :=
   fun e => Sum.elim ipzEmpty_sigE ipzEmpty_sigE e
 
-/-- a component lies in the coverage domain if the human has a goal wherever it is relevant -/
+/-- a component lies in the coverage domain if the human has a goal wherever it is relevant.
+
+* `n`: the number of goals of the human
+* `rel`: the list of relevant humans
+* `h`: the hypothesis that `rel = []` or `0 < n`
+
+The result: `ipzEmptyWorld` with `ipzEmptyRecord n rel` and `ipzEmptyProfile` lies in
+`coverageDomain`. -/
 private theorem ipzEmpty_mem (n : ℕ) (rel : List Unit) (h : rel = [] ∨ 0 < n) :
     coverageDomain ipzEmptyWorld (ipzEmptyRecord n rel) ipzEmptyProfile := by
   refine ⟨ipzEmpty_wf ipzEmpty_sigE _ fun p hp => ?_, ipzEmpty_isPolicy ipzEmpty_sigE _,
@@ -920,11 +1301,20 @@ private theorem ipzEmpty_mem (n : ℕ) (rel : List Unit) (h : rel = [] ∨ 0 < n
     · simp [ipzEmptyRecord, h] at hi
     · exact ⟨0, _, List.mem_range.2 h, rfl, rfl⟩
 
-/-- the product of the instance, with all times 0 -/
+/-- the product of the instance, with all times 0.
+
+It has no parameters.  The result is the product world model `ipzEmptyWorld.par ipzEmptyWorld`
+matched by the identity, with the times and event times of both components 0. -/
 private noncomputable abbrev ipzEmptyPar :=
   ipzEmptyWorld.par ipzEmptyWorld id id (fun _ => (0 : ℝ)) (fun _ => 0) (fun _ => 0) fun _ => 0
 
-/-- the product lies in the coverage domain: no draws, no goals, no relevant humans -/
+/-- the product lies in the coverage domain: no draws, no goals, no relevant humans.
+
+* `n`: the number of goals of the human in the first component
+
+The result: the product `ipzEmptyPar`, with the product of `ipzEmptyRecord n [()]` (the human
+relevant) and `ipzEmptyRecord 0 []` (no goals, not relevant) and the product of the two profiles,
+lies in `coverageDomain`. -/
 private theorem ipzEmpty_par_mem (n : ℕ) :
     coverageDomain ipzEmptyPar (HumanModel.par id id (ipzEmptyRecord n [()])
       (ipzEmptyRecord 0 [])) (Profile.par ipzEmptySig ipzEmptySig id ipzEmptyProfile
@@ -938,24 +1328,49 @@ private theorem ipzEmpty_par_mem (n : ℕ) :
   · obtain ⟨-, h⟩ := List.mem_filter.1 hi
     simp [ipzEmptyRecord] at h
 
-/-- a side condition on the components: the time is in the state -/
+/-- a side condition on the components: the time is in the state.
+
+* `t`: the time at the state
+
+The result: the form of `ipzEmptyWorld` has the time in the state for `WaitLaw.fixed` and `t`
+(`TimeInState`). -/
 private theorem ipzEmpty_timeInState (t : Unit → ℝ) :
     ipzEmptyWorld.toEventGameForm.TimeInState WaitLaw.fixed t :=
   fun m _ => (ipzEmpty_sigE m.e).elim
 
-/-- a side condition on the components: the event times -/
+/-- a side condition on the components: the event times.
+
+* `t`: the time at the state
+* `τ`: the event time at the state
+
+The result: the form of `ipzEmptyWorld` satisfies `EventTimes` for `t` and `τ`. -/
 private theorem ipzEmpty_eventTimes (t τ : Unit → ℝ) :
     ipzEmptyWorld.toEventGameForm.EventTimes t τ :=
   ⟨fun m _ => (ipzEmpty_sigE m.e).elim, fun m _ => (ipzEmpty_sigE m.e).elim,
     fun _ p _ => (ipzEmpty_sigE p.1).elim⟩
 
-/-- the second component is decided at once for a human without goals -/
+/-- the second component is decided at once for a human without goals.
+
+* `j`: the human whose goals are read
+* `t`: the time at the state
+* `τ`: the event time at the state
+* `r`: the state at which the goals are decided
+
+The result: `DecidedAtOnceFor ipzEmptyWorld (ipzEmptyRecord 0 []) j t τ r`. -/
 private theorem ipzEmpty_decided (j : Unit) (t τ : Unit → ℝ) (r : Unit) :
     DecidedAtOnceFor ipzEmptyWorld (ipzEmptyRecord 0 []) j t τ r :=
   ⟨fun g hg => by simp [ipzEmptyRecord, GoalSet.listed] at hg,
     fun p _ => (ipzEmpty_sigE p.1).elim⟩
 
-/-- the capability of every goal of the instance is 1 at its state (`gac` is 1 in the goal) -/
+/-- the capability of every goal of the instance is 1 at its state (`gac` is 1 in the goal).
+
+* `ρ`: the family of rules of the capability `paperGAC ρ`
+* `n`: the number of goals of the human
+* `rel`: the list of relevant humans
+* `g`: the goal
+
+The result: the capability `paperGAC ρ` of goal `g` of the human at the state `()`, in
+`ipzEmptyWorld` with `ipzEmptyRecord n rel` and `ipzEmptyProfile`, is 1. -/
 private theorem ipzEmpty_cap (ρ : RuleFamily ℝ) (n : ℕ) (rel : List Unit) (g : ℕ) :
     (paperGAC ρ).val ipzEmptyWorld (ipzEmptyRecord n rel) ipzEmptyProfile () g () = 1 := by
   simp [paperGAC, HumanModel.cap, HumanModel.capability, ipzEmptyRecord, GoalSet.listed,
@@ -988,7 +1403,12 @@ has the goals `0, …, k − 1` in the first component and none in the second (`
 
 The corrected statement `FirstTheoremIPZRel` asks (I7-Zr) and (I7-Sr) only where `μ h` is
 relevant in the second component, which excludes this instance; this finding says nothing of
-it. -/
+it.
+
+The claim has no parameters.  Inside it, `ρ` is a family of rules and `I` a general-layer
+individual power over ℝ; the hypothesis is that `I` has the separable form for `paperGAC ρ` on
+`coverageDomain` (`IPSeparableGen`), and the conclusion is that (I7-Z) and (I7-S) of the general
+layer both fail for `I` on `coverageDomain`. -/
 theorem FindingIPZEmpty :
     ∀ (ρ : RuleFamily ℝ) (I : IPObject ℝ),
       IPSeparableGen (paperGAC ρ) I coverageDomain →
@@ -1048,7 +1468,9 @@ theorem FindingIPZEmpty :
 /-- **`FirstTheoremIPZ` holds emptily** (step T7; `notes/phase-a-gac-ip.md`, Section 7)
 [proved]: its capability is `paperGAC` of the paper's family of rules, so by `FindingIPZEmpty`
 the separable form excludes (I7-Z) and (I7-S) on `coverageDomain`, and both parts hold for want
-of their hypotheses; `AdditiveOuter`, `0 < ω` and (I6-D) are not used. -/
+of their hypotheses; `AdditiveOuter`, `0 < ω` and (I6-D) are not used.
+
+It has no parameters; the result is the claim `FirstTheoremIPZ`. -/
 theorem firstTheoremIPZ : FirstTheoremIPZ := by
   intro _ I ω dr _
   exact ⟨fun hs hz => ((FindingIPZEmpty _ I hs).1 hz).elim,

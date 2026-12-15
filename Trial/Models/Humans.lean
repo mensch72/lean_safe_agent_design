@@ -44,11 +44,30 @@ variable {S : GameSig} {X K D Γ A C F M : Type}
 /-! ### The record serves goal families with and without volume (Section 5.1) -/
 
 /-- a record over goal families without volume: nothing of a volume is needed (goals of the
-utility kind, whose kind of meaning `M` is designed in task 2.4) -/
+utility kind, whose kind of meaning `M` is designed in task 2.4).
+
+* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
+  the form
+* `Γ`, `A`, `M`: the goal labels, the aims and the kind of meaning of the goal families
+* `H`: the record, whose goal families are of type `GoalFamily Γ A M`
+* `[Semiring K]`, `[PartialOrder K]`: the arithmetic and order in which being a policy is stated
+* `G`: the event game form at which the laws of the record are asked
+
+The result is the proposition `H.WF G id`: the goal families are read as they are. -/
 example (H : HumanModel S (GoalFamily Γ A M) A X K) [Semiring K] [PartialOrder K]
     (G : EventGameForm S X K D) : Prop := H.WF G id
 
-/-- a record over goal sets with volume: its laws read the goal sets through the base type -/
+/-- a record over goal sets with volume: its laws read the goal sets through the base type.
+
+* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
+  the form
+* `Γ`, `A`: the goal labels and the aims of the goal sets
+* `H`: the record, whose goal families are goal sets `GoalSet Γ A X K` (with volume)
+* `[Semiring K]`, `[PartialOrder K]`: the arithmetic and order in which being a policy is stated
+* `G`: the event game form at which the laws of the record are asked
+
+The result is the proposition `H.WF G GoalSet.toGoalFamily`: each goal set is read through its
+goal family, without its volume. -/
 example (H : HumanModel S (GoalSet Γ A X K) A X K) [Semiring K] [PartialOrder K]
     (G : EventGameForm S X K D) : Prop := H.WF G GoalSet.toGoalFamily
 

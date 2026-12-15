@@ -40,13 +40,37 @@ section TwoOrders
 
 variable {K V : Type} [Semiring K] [AddCommMonoid V] [Module K V] {rank : X → ℕ} {k : Kern K X X}
 
-/-- the first-arrival kernel depends on the eliminated set only, not on the decision procedure -/
+/-- the first-arrival kernel depends on the eliminated set only, not on the decision procedure.
+
+* `X`: the states
+* `K`: the scalars, the weights of the kernel
+* `[Semiring K]`: the sums and products of the kernels
+* `rank`: the rank of each state, the order of the recursion
+* `k`: the kernel
+* `Z`, `Z'`: the two sets
+* `[DecidablePred (· ∈ Z)]`, `[DecidablePred (· ∈ Z')]`: membership is decidable
+* `hZ`: `Z` and `Z'` have the same elements
+
+The result is `elimKernel rank k Z = elimKernel rank k Z'`. -/
 theorem elimKernel_congr (Z Z' : Set X) [DecidablePred (· ∈ Z)] [DecidablePred (· ∈ Z')]
     (hZ : ∀ x, x ∈ Z ↔ x ∈ Z') : elimKernel rank k Z = elimKernel rank k Z' := by
   obtain rfl : Z = Z' := Set.ext hZ
   congr
 
-/-- the same for the eliminated constant -/
+/-- the same for the eliminated constant.
+
+* `X`: the states
+* `K`: the scalars, the weights of the kernel
+* `V`: the values
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `rank`: the rank of each state, the order of the recursion
+* `k`: the kernel
+* `c`: the constant
+* `Z`, `Z'`: the two sets
+* `[DecidablePred (· ∈ Z)]`, `[DecidablePred (· ∈ Z')]`: membership is decidable
+* `hZ`: `Z` and `Z'` have the same elements
+
+The result is `elimConst rank c k Z = elimConst rank c k Z'`. -/
 theorem elimConst_congr (c : X → V) (Z Z' : Set X) [DecidablePred (· ∈ Z)]
     [DecidablePred (· ∈ Z')] (hZ : ∀ x, x ∈ Z ↔ x ∈ Z') :
     elimConst rank c k Z = elimConst rank c k Z' := by
@@ -54,7 +78,18 @@ theorem elimConst_congr (c : X → V) (Z Z' : Set X) [DecidablePred (· ∈ Z)]
   congr
 
 /-- **eliminating `Z₁` and then `Z₂`** gives the kernel of eliminating `Z₁ ∪ Z₂` at once, for any
-two sets: the first elimination never charges `Z₁` -/
+two sets: the first elimination never charges `Z₁`.
+
+* `X`: the states
+* `K`: the scalars, the weights of the kernel
+* `[Semiring K]`: the sums and products of the kernels
+* `rank`: the rank of each state, the order of the recursion
+* `k`: the kernel
+* `h`: `k` lowers the rank (`RankDecreasing`)
+* `Z₁`, `Z₂`: the two eliminated sets
+* `[DecidablePred (· ∈ Z₁)]`, `[DecidablePred (· ∈ Z₂)]`: membership is decidable
+
+The result is `elimKernel rank (elimKernel rank k Z₁) Z₂ = elimKernel rank k (Z₁ ∪ Z₂)`. -/
 theorem elimKernel_union (h : RankDecreasing rank k) (Z₁ Z₂ : Set X) [DecidablePred (· ∈ Z₁)]
     [DecidablePred (· ∈ Z₂)] :
     elimKernel rank (elimKernel rank k Z₁) Z₂ = elimKernel rank k (Z₁ ∪ Z₂) := by
@@ -72,7 +107,18 @@ theorem elimKernel_union (h : RankDecreasing rank k) (Z₁ Z₂ : Set X) [Decida
       exact ih (rank y) hlt y rfl
     · simp [hz2, hy1]
 
-/-- **elimination in either order** gives the same kernel -/
+/-- **elimination in either order** gives the same kernel.
+
+* `X`: the states
+* `K`: the scalars, the weights of the kernel
+* `[Semiring K]`: the sums and products of the kernels
+* `rank`: the rank of each state, the order of the recursion
+* `k`: the kernel
+* `h`: `k` lowers the rank (`RankDecreasing`)
+* `Z₁`, `Z₂`: the two eliminated sets
+* `[DecidablePred (· ∈ Z₁)]`, `[DecidablePred (· ∈ Z₂)]`: membership is decidable
+
+The result is the equation of the kernels of eliminating `Z₁` then `Z₂` and `Z₂` then `Z₁`. -/
 theorem elimKernel_comm (h : RankDecreasing rank k) (Z₁ Z₂ : Set X) [DecidablePred (· ∈ Z₁)]
     [DecidablePred (· ∈ Z₂)] :
     elimKernel rank (elimKernel rank k Z₁) Z₂ = elimKernel rank (elimKernel rank k Z₂) Z₁ := by
@@ -80,7 +126,19 @@ theorem elimKernel_comm (h : RankDecreasing rank k) (Z₁ Z₂ : Set X) [Decidab
   exact elimKernel_congr _ _ fun x => by rw [Set.union_comm]
 
 /-- restricting the eliminated kernel to `Z₂` or to `Z₁ ∪ Z₂` is the same: it never charges
-`Z₁` -/
+`Z₁`.
+
+* `X`: the states
+* `K`: the scalars, the weights of the kernel
+* `[Semiring K]`: the sums and products of the kernels
+* `rank`: the rank of each state, the order of the recursion
+* `k`: the kernel
+* `h`: `k` lowers the rank (`RankDecreasing`)
+* `Z₁`, `Z₂`: the two eliminated sets
+* `[DecidablePred (· ∈ Z₁)]`, `[DecidablePred (· ∈ Z₂)]`: membership is decidable
+
+The result is `restrictTo (elimKernel rank k Z₁) Z₂ = restrictTo (elimKernel rank k Z₁) (Z₁ ∪ Z₂)`.
+-/
 theorem restrictTo_elimKernel_union (h : RankDecreasing rank k) (Z₁ Z₂ : Set X)
     [DecidablePred (· ∈ Z₁)] [DecidablePred (· ∈ Z₂)] :
     restrictTo (elimKernel rank k Z₁) Z₂ = restrictTo (elimKernel rank k Z₁) (Z₁ ∪ Z₂) := by
@@ -92,7 +150,20 @@ theorem restrictTo_elimKernel_union (h : RankDecreasing rank k) (Z₁ Z₂ : Set
   · have hb1 := (elimKernel_support Z₁ h x b (Finsupp.mem_support_iff.2 hb)).1
     by_cases hz : b ∈ Z₂ <;> simp [hz, hb1]
 
-/-- **the constant of the two-step elimination** is the constant of eliminating `Z₁ ∪ Z₂` -/
+/-- **the constant of the two-step elimination** is the constant of eliminating `Z₁ ∪ Z₂`.
+
+* `X`: the states
+* `K`: the scalars, the weights of the kernel
+* `V`: the values
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `rank`: the rank of each state, the order of the recursion
+* `k`: the kernel
+* `h`: `k` lowers the rank (`RankDecreasing`)
+* `Z₁`, `Z₂`: the two eliminated sets
+* `[DecidablePred (· ∈ Z₁)]`, `[DecidablePred (· ∈ Z₂)]`: membership is decidable
+* `c`: the constant
+
+The result is the equation of the two eliminated constants. -/
 theorem elimConst_union (h : RankDecreasing rank k) (Z₁ Z₂ : Set X) [DecidablePred (· ∈ Z₁)]
     [DecidablePred (· ∈ Z₂)] (c : X → V) :
     elimConst rank (elimConst rank c k Z₁) (elimKernel rank k Z₁) Z₂
@@ -101,7 +172,20 @@ theorem elimConst_union (h : RankDecreasing rank k) (Z₁ Z₂ : Set X) [Decidab
     restrictTo_elimKernel_union h Z₁ Z₂]
   rfl
 
-/-- the constant of elimination in either order is the same -/
+/-- the constant of elimination in either order is the same.
+
+* `X`: the states
+* `K`: the scalars, the weights of the kernel
+* `V`: the values
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `rank`: the rank of each state, the order of the recursion
+* `k`: the kernel
+* `h`: `k` lowers the rank (`RankDecreasing`)
+* `Z₁`, `Z₂`: the two eliminated sets
+* `[DecidablePred (· ∈ Z₁)]`, `[DecidablePred (· ∈ Z₂)]`: membership is decidable
+* `c`: the constant
+
+The result is the equation of the constants of eliminating `Z₁` then `Z₂` and `Z₂` then `Z₁`. -/
 theorem elimConst_comm (h : RankDecreasing rank k) (Z₁ Z₂ : Set X) [DecidablePred (· ∈ Z₁)]
     [DecidablePred (· ∈ Z₂)] (c : X → V) :
     elimConst rank (elimConst rank c k Z₁) (elimKernel rank k Z₁) Z₂
@@ -109,7 +193,21 @@ theorem elimConst_comm (h : RankDecreasing rank k) (Z₁ Z₂ : Set X) [Decidabl
   rw [elimConst_union h, elimConst_union h]
   exact elimConst_congr c _ _ fun x => by rw [Set.union_comm]
 
-/-- **the two-step eliminated system has the full solution**, in either order -/
+/-- **the two-step eliminated system has the full solution**, in either order.
+
+* `X`: the states
+* `K`: the scalars, the weights of the kernel
+* `V`: the values
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `rank`: the rank of each state, the order of the recursion
+* `k`: the kernel
+* `h`: `k` lowers the rank (`RankDecreasing`)
+* `Z₁`, `Z₂`: the two eliminated sets
+* `[DecidablePred (· ∈ Z₁)]`, `[DecidablePred (· ∈ Z₂)]`: membership is decidable
+* `c`: the constant
+
+The result is the equation: the solution of the system eliminated in two steps is
+`linSolve rank c k`. -/
 theorem elimination_comm (h : RankDecreasing rank k) (Z₁ Z₂ : Set X) [DecidablePred (· ∈ Z₁)]
     [DecidablePred (· ∈ Z₂)] (c : X → V) :
     linSolve rank (elimConst rank (elimConst rank c k Z₁) (elimKernel rank k Z₁) Z₂)
@@ -125,20 +223,57 @@ section Square
 
 variable {K V : Type} [Semiring K] [AddCommMonoid V] [Module K V]
 
-/-- the eliminated set is a union of cells of `p`: membership is read through `p` -/
+/-- the eliminated set is a union of cells of `p`: membership is read through `p`, `Z = p⁻¹(Z′)`.
+
+* `X`, `Y`: the fine states and the cells
+* `p`: the lumping, the cell of each state
+* `Z`: the set of states
+* `Z'`: the set of cells
+
+The result is the proposition `∀ x, x ∈ Z ↔ p x ∈ Z'`. -/
 def Saturated (p : X → Y) (Z : Set X) (Z' : Set Y) : Prop := ∀ x, x ∈ Z ↔ p x ∈ Z'
 
+/-- binding an image measure is binding the measure with the composed kernel.
+
+* `K`: the scalars
+* `[Semiring K]`: the arithmetic of the measures
+* `α`, `β`, `γ`: the outcomes of `d`, of its image and of the kernel
+* `f`: the map
+* `d`: the measure
+* `g`: the kernel
+
+The result is `(f_* d) >>= g = d >>= (g ∘ f)`. -/
 theorem Meas.bind_map {α β γ : Type} (f : α → β) (d : Meas K α) (g : β → Meas K γ) :
     Meas.bind (Meas.map f d) g = Meas.bind d fun a => g (f a) := by
   rw [Meas.map_eq_bind, Meas.bind_assoc]
   simp only [Meas.pure_bind]
 
+/-- the image of a bind is the bind of the images.
+
+* `K`: the scalars
+* `[Semiring K]`: the arithmetic of the measures
+* `α`, `β`, `γ`: the outcomes of `d`, of the kernel and of the image
+* `f`: the map
+* `d`: the measure
+* `g`: the kernel
+
+The result is `f_* (d >>= g) = d >>= (f_* ∘ g)`. -/
 theorem Meas.map_bind {α β γ : Type} (f : β → γ) (d : Meas K α) (g : α → Meas K β) :
     Meas.map f (Meas.bind d g) = Meas.bind d fun a => Meas.map f (g a) := by
   rw [Meas.map_eq_bind, Meas.bind_assoc]
   simp only [← Meas.map_eq_bind]
 
-/-- restriction as a composition -/
+/-- restriction as a composition: `restrictTo k Z x = k x >>= (y ↦ [y ∈ Z] δ_y)`.
+
+* `X`: the states
+* `K`: the scalars, the weights of the kernel
+* `[Semiring K]`: the sums and products of the kernels
+* `k`: the kernel
+* `Z`: the set into which the transitions are kept
+* `[DecidablePred (· ∈ Z)]`: membership is decidable
+* `x`: the state
+
+The result is the equation of the two measures. -/
 theorem restrictTo_eq_bind (k : Kern K X X) (Z : Set X) [DecidablePred (· ∈ Z)] (x : X) :
     restrictTo k Z x = Meas.bind (k x) fun y => if y ∈ Z then Meas.pure y else 0 := by
   classical
@@ -159,7 +294,20 @@ theorem restrictTo_eq_bind (k : Kern K X X) (Z : Set X) [DecidablePred (· ∈ Z
       simp [hy, Meas.pure, hyb]
     · simp [hy]
 
-/-- **lumping commutes with restriction** to a saturated set -/
+/-- **lumping commutes with restriction** to a saturated set.
+
+* `X`, `Y`: the fine states and the cells
+* `K`: the scalars
+* `[Semiring K]`: the sums and products of the kernels
+* `p`: the lumping
+* `k`, `k'`: the fine and the coarse kernel
+* `hp`: the lumping is exact, `p_* (k x) = k' (p x)`
+* `Z`, `Z'`: the fine and the coarse set
+* `[DecidablePred (· ∈ Z)]`, `[DecidablePred (· ∈ Z')]`: membership is decidable
+* `hZ`: `Z` is saturated, `Z = p⁻¹(Z′)`
+* `x`: the fine state
+
+The result is `p_* (restrictTo k Z x) = restrictTo k' Z' (p x)`. -/
 theorem restrictTo_lump (p : X → Y) {k : Kern K X X} {k' : Kern K Y Y}
     (hp : ∀ x, Meas.map p (k x) = k' (p x)) (Z : Set X) (Z' : Set Y) [DecidablePred (· ∈ Z)]
     [DecidablePred (· ∈ Z')] (hZ : Saturated p Z Z') (x : X) :
@@ -175,7 +323,22 @@ theorem restrictTo_lump (p : X → Y) {k : Kern K X X} {k' : Kern K Y Y}
 
 /-- **the commuting square**: under exact lumping and a saturated eliminated set, eliminating on
 the fine states and then lumping gives the kernel of lumping and then eliminating on the coarse
-states -/
+states.
+
+* `X`, `Y`: the fine states and the cells
+* `K`: the scalars
+* `[Semiring K]`: the sums and products of the kernels
+* `p`: the lumping, the cell of each fine state
+* `rank`, `rank'`: the fine and the coarse rank
+* `k`, `k'`: the fine and the coarse kernel
+* `hk`, `hk'`: both kernels lower their rank
+* `hp`: the lumping is exact, `p_* (k x) = k' (p x)` at every `x`
+* `Z`, `Z'`: the eliminated fine and coarse states
+* `[DecidablePred (· ∈ Z)]`, `[DecidablePred (· ∈ Z')]`: membership is decidable
+* `hZ`: `Z` is saturated, `Z = p⁻¹(Z′)`
+* `x`: the fine state
+
+The result is `p_* (elimKernel rank k Z x) = elimKernel rank' k' Z' (p x)`. -/
 theorem elimKernel_lump (p : X → Y) {rank : X → ℕ} {rank' : Y → ℕ} {k : Kern K X X}
     {k' : Kern K Y Y} (hk : RankDecreasing rank k) (hk' : RankDecreasing rank' k')
     (hp : ∀ x, Meas.map p (k x) = k' (p x)) (Z : Set X) (Z' : Set Y)
@@ -195,7 +358,23 @@ theorem elimKernel_lump (p : X → Y) {rank : X → ℕ} {rank' : Y → ℕ} {k 
     · simp only [hz, (hZ y).not.1 hz, ↓reduceIte, Meas.pure_bind]
 
 /-- the square for the constants: the eliminated constant of `c' ∘ p` is the coarse eliminated
-constant composed with `p` -/
+constant composed with `p`.
+
+* `X`, `Y`: the fine states and the cells
+* `K`: the scalars
+* `V`: the values
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `p`: the lumping, the cell of each fine state
+* `rank`, `rank'`: the fine and the coarse rank
+* `k`, `k'`: the fine and the coarse kernel
+* `hk`, `hk'`: both kernels lower their rank
+* `hp`: the lumping is exact, `p_* (k x) = k' (p x)` at every `x`
+* `Z`, `Z'`: the eliminated fine and coarse states
+* `[DecidablePred (· ∈ Z)]`, `[DecidablePred (· ∈ Z')]`: membership is decidable
+* `hZ`: `Z` is saturated
+* `c'`: the constant on the cells
+
+The result is `elimConst rank (c' ∘ p) k Z = elimConst rank' c' k' Z' ∘ p`. -/
 theorem elimConst_lump (p : X → Y) {rank : X → ℕ} {rank' : Y → ℕ} {k : Kern K X X}
     {k' : Kern K Y Y} (hk : RankDecreasing rank k) (hk' : RankDecreasing rank' k')
     (hp : ∀ x, Meas.map p (k x) = k' (p x)) (Z : Set X) (Z' : Set Y)
@@ -205,7 +384,24 @@ theorem elimConst_lump (p : X → Y) {rank : X → ℕ} {rank' : Y → ℕ} {k :
     (restrictTo_lump p hp Z Z' hZ)
 
 /-- the square for values: the solution of the eliminated coarse system at `p x` is the fine
-solution at `x` (both paths give the full solution) -/
+solution at `x` (both paths give the full solution).  No saturation is needed.
+
+* `X`, `Y`: the fine states and the cells
+* `K`: the scalars
+* `V`: the values
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `p`: the lumping, the cell of each fine state
+* `rank`, `rank'`: the fine and the coarse rank
+* `k`, `k'`: the fine and the coarse kernel
+* `hk`, `hk'`: both kernels lower their rank
+* `hp`: the lumping is exact, `p_* (k x) = k' (p x)` at every `x`
+* `Z`, `Z'`: the eliminated fine and coarse states
+* `[DecidablePred (· ∈ Z)]`, `[DecidablePred (· ∈ Z')]`: membership is decidable
+* `c'`: the constant on the cells
+* `x`: the fine state
+
+The result is the equation of the coarse eliminated solution at `p x` and the fine eliminated
+solution of `c' ∘ p` at `x`. -/
 theorem elim_lump_value (p : X → Y) {rank : X → ℕ} {rank' : Y → ℕ} {k : Kern K X X}
     {k' : Kern K Y Y} (hk : RankDecreasing rank k) (hk' : RankDecreasing rank' k')
     (hp : ∀ x, Meas.map p (k x) = k' (p x)) (Z : Set X) (Z' : Set Y)
@@ -223,7 +419,30 @@ section Aggregation
 
 /-- **one-sided bound of aggregation from above**: if a larger kernel `ku ≥ k` is unresolvable,
 its aggregated system bounds the cell averages of the solution of `k` from above (the mirror of
-`aggregation_le`) -/
+`aggregation_le`).  In a formula, `E_{μ s}[V_k] ≤ V^{agg}_{ku}(s)`.
+
+* `X`, `Y`: the fine states and the cells
+* `K`, `V`: the scalars and the values
+* `[Semiring K]`, `[PartialOrder K]`, `[AddCommMonoid V]`, `[PartialOrder V]`,
+  `[IsOrderedAddMonoid V]`, `[Module K V]`, `[PosSMulMono K V]`, `[SMulPosMono K V]`: ordered
+  scalars and an ordered module, products with non-negative factors keeping the order
+* `p`: the lumping
+* `μ`: the cell weights, a measure on the states of each cell
+* `hμ`: the cell weights have no negative weight
+* `k`, `ku`: the kernel and the larger kernel
+* `rank`: the fine rank
+* `hku`: `ku` lowers the rank
+* `hn`: `k` has no negative weight
+* `hle`: `k x ≤ ku x` at every `x`
+* `hU`: `ku` is unresolvable for `p` and `μ`
+* `rank'`: the rank of the cells
+* `hagg`: the aggregated kernel of `ku` lowers `rank'`
+* `c`: the constant
+* `hc`: `c` is not negative
+* `s`: the cell
+
+The result is the inequality between the cell average of the solution of `k` and the aggregated
+solution of `ku` at `s`. -/
 theorem aggregation_ge {K V : Type} [Semiring K] [PartialOrder K] [AddCommMonoid V]
     [PartialOrder V] [IsOrderedAddMonoid V] [Module K V] [PosSMulMono K V] [SMulPosMono K V]
     (p : X → Y) (μ : Y → Meas K X) (hμ : ∀ s, Meas.NonNeg (μ s)) {k ku : Kern K X X}
@@ -237,7 +456,25 @@ theorem aggregation_ge {K V : Type} [Semiring K] [PartialOrder K] [AddCommMonoid
 variable {K V : Type} [Semiring K] [AddCommMonoid V] [Module K V]
 
 /-- **elimination keeps unresolvability**, for cell weights supported on their cells with image
-the point mass, a saturated eliminated set and a rank constant on cells -/
+the point mass, a saturated eliminated set and a rank constant on cells.
+
+* `X`, `Y`: the fine states and the cells
+* `K`: the scalars
+* `[Semiring K]`: the sums and products of the kernels
+* `p`: the lumping
+* `μ`: the cell weights
+* `rank`: the fine rank
+* `k`: the kernel
+* `hk`: `k` lowers the rank
+* `hU`: `k` is unresolvable (`k x = (p_* k x) >>= μ`)
+* `hμ`: the image of each cell weight is the point mass at its cell
+* `hsupp`: each cell weight charges only states of its cell
+* `hr`: the rank is constant on cells
+* `Z`, `Z'`: the eliminated fine and coarse states
+* `[DecidablePred (· ∈ Z)]`, `[DecidablePred (· ∈ Z')]`: membership is decidable
+* `hZ`: `Z` is saturated
+
+The result is that the first-arrival kernel `elimKernel rank k Z` is unresolvable. -/
 theorem Unresolvable.elimKernel (p : X → Y) (μ : Y → Meas K X) {rank : X → ℕ} {k : Kern K X X}
     (hk : RankDecreasing rank k) (hU : Unresolvable p μ k)
     (hμ : ∀ s, Meas.map p (μ s) = Meas.pure s) (hsupp : ∀ s, ∀ y ∈ (μ s).support, p y = s)
@@ -285,7 +522,29 @@ theorem Unresolvable.elimKernel (p : X → Y) (μ : Y → Meas K X) {rank : X �
       _ = _ := by rw [← hE]
 
 /-- **aggregation after elimination** (Lemma 14 after elimination): under these hypotheses the
-cell averages of the fine solution solve the aggregated eliminated system -/
+cell averages of the fine solution solve the aggregated eliminated system.
+
+* `X`, `Y`: the fine states and the cells
+* `K`, `V`: the scalars and the values
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `p`: the lumping
+* `μ`: the cell weights
+* `rank`: the fine rank
+* `k`: the kernel
+* `hk`: `k` lowers the rank
+* `hU`: `k` is unresolvable
+* `hμ`: the image of each cell weight is the point mass at its cell
+* `hsupp`: each cell weight charges only states of its cell
+* `hr`: the rank is constant on cells
+* `Z`, `Z'`: the eliminated fine and coarse states
+* `[DecidablePred (· ∈ Z)]`, `[DecidablePred (· ∈ Z')]`: membership is decidable
+* `hZ`: `Z` is saturated
+* `rank'`: the rank of the cells
+* `hagg`: the aggregated eliminated kernel lowers `rank'`
+* `c`: the constant
+
+The result is the equation `s ↦ E_{μ s}[linSolve rank c k]` `=` the solution of the aggregated
+eliminated system. -/
 theorem aggregation_elim (p : X → Y) (μ : Y → Meas K X) {rank : X → ℕ} {k : Kern K X X}
     (hk : RankDecreasing rank k) (hU : Unresolvable p μ k)
     (hμ : ∀ s, Meas.map p (μ s) = Meas.pure s) (hsupp : ∀ s, ∀ y ∈ (μ s).support, p y = s)
@@ -310,17 +569,43 @@ section Lists
 
 variable {K V : Type} [Semiring K] [AddCommMonoid V] [Module K V]
 
-/-- restriction depends on the set only, not on the decision procedure -/
+/-- restriction depends on the set only, not on the decision procedure.
+
+* `X`: the states
+* `K`: the scalars, the weights of the kernel
+* `[Semiring K]`: the sums and products of the kernels
+* `k`: the kernel
+* `Z`, `Z'`: the two sets
+* `[DecidablePred (· ∈ Z)]`, `[DecidablePred (· ∈ Z')]`: membership is decidable
+* `hZ`: `Z` and `Z'` have the same elements
+
+The result is `restrictTo k Z = restrictTo k Z'`. -/
 theorem restrictTo_congr (k : Kern K X X) (Z Z' : Set X) [DecidablePred (· ∈ Z)]
     [DecidablePred (· ∈ Z')] (hZ : ∀ x, x ∈ Z ↔ x ∈ Z') : restrictTo k Z = restrictTo k Z' := by
   obtain rfl : Z = Z' := Set.ext hZ
   congr
 
-/-- list copy of `restrictTo`: keep the listed transitions into the states `keep` -/
+/-- list copy of `restrictTo`: keep the listed transitions into the states `keep`.
+
+* `X`: the states
+* `K`: the scalars, the weights of the kernel
+* `[Semiring K]`: the sums and products of the kernels
+* `k`: the kernel given by data
+* `keep`: the states into which the transitions are kept
+
+The result is a kernel given by data. -/
 def restrictToL (k : FinKernel K X X) (keep : X → Bool) : FinKernel K X X :=
   fun x => (k x).filter keep
 
-/-- **agreement: restriction** (no law) -/
+/-- **agreement: restriction** (no law).
+
+* `X`: the states
+* `K`: the scalars, the weights of the kernel
+* `[Semiring K]`: the sums and products of the kernels
+* `k`: the kernel given by data
+* `keep`: the states into which the transitions are kept
+
+The result is `(restrictToL k keep).toKern = restrictTo k.toKern {y | keep y = true}`. -/
 theorem restrictToL_toKern (k : FinKernel K X X) (keep : X → Bool) :
     (restrictToL k keep).toKern = restrictTo k.toKern {y | keep y = true} := by
   funext x
@@ -328,12 +613,41 @@ theorem restrictToL_toKern (k : FinKernel K X X) (keep : X → Bool) :
   simp [FinKernel.toKern, restrictToL, FinDist.toFinsupp_filter, restrictTo, Finsupp.filter_apply]
 
 /-- the eliminated constant, evaluated by the table on the restricted list kernel; `keep` marks
-the retained states -/
+the retained states.
+
+* `X`: the states
+* `K`: the scalars, the weights of the kernel
+* `V`: the values
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `[DecidableEq X]`: the lookup in the table
+* `c`: the constant
+* `k`: the kernel given by data
+* `keep`: the retained states
+* `xs`: the states of the table, in decreasing rank
+* `x`: the state
+
+The result is the eliminated constant at `x`, an element of `V`. -/
 def elimConstTable [DecidableEq X] (c : X → V) (k : FinKernel K X X) (keep : X → Bool)
     (xs : List X) (x : X) : V :=
   linTable c (restrictToL k fun y => !keep y) xs x
 
-/-- **agreement: eliminated constant**, after the check `linClosedB` (no law) -/
+/-- **agreement: eliminated constant**, after the check `linClosedB` (no law).
+
+* `X`: the states
+* `K`: the scalars, the weights of the kernel
+* `V`: the values
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `[DecidableEq X]`, `[DecidableEq K]`: the table and the check
+* `rank`: the rank
+* `c`: the constant
+* `k`: the kernel given by data
+* `keep`: the retained states
+* `xs`: the states of the table
+* `h`: the restricted kernel is closed on `xs` and lowers the rank (`linClosedB`)
+* `x`: the state
+* `hx`: `x ∈ xs`
+
+The result is `elimConstTable c k keep xs x = elimConst rank c k.toKern {y | keep y = false} x`. -/
 theorem elimConstTable_eq [DecidableEq X] [DecidableEq K] {rank : X → ℕ} (c : X → V)
     (k : FinKernel K X X) (keep : X → Bool) (xs : List X)
     (h : linClosedB rank (restrictToL k fun y => !keep y) xs = true) (x : X) (hx : x ∈ xs) :
@@ -342,42 +656,129 @@ theorem elimConstTable_eq [DecidableEq X] [DecidableEq K] {rank : X → ℕ} (c 
     restrictTo_congr _ _ {y | keep y = false} fun y => by simp]
 
 /-- the states of the cell of `x` that are not terminal: what an option starting at `x`
-eliminates (`cellOf` ignores the time, ruling 48) -/
+eliminates (`cellOf` ignores the time, ruling 48).
+
+* `X`: the states
+* `C`: the cells
+* `[DecidableEq C]`: equality of cells
+* `cellOf`: the cell of each state
+* `term`: the terminal states
+* `x`: the start state of the option
+
+The result is the set `{y | cellOf y = cellOf x ∧ term y = false}`. -/
 def exitSet {C : Type} [DecidableEq C] (cellOf : X → C) (term : X → Bool) (x : X) : Set X :=
   {y | cellOf y = cellOf x ∧ term y = false}
 
+/-- membership in `exitSet` is decidable.
+
+* `X`: the states
+* `C`: the cells
+* `[DecidableEq C]`: equality of cells
+* `cellOf`: the cell of each state
+* `term`: the terminal states
+* `x`: the start state of the option
+
+The result is a decision procedure for `· ∈ exitSet cellOf term x`. -/
 instance {C : Type} [DecidableEq C] (cellOf : X → C) (term : X → Bool) (x : X) :
     DecidablePred (· ∈ exitSet cellOf term x) :=
   fun y => inferInstanceAs (Decidable (cellOf y = cellOf x ∧ term y = false))
 
 /-- **the termination of an option**: the law of the first arrival at a state of another cell or
-at a terminal state, from `x` (a set that depends on the source) -/
+at a terminal state, from `x` (a set that depends on the source):
+`exitKernel x = elimKernel rank k (exitSet cellOf term x) x`.
+
+* `X`: the states
+* `K`: the scalars, the weights of the kernel
+* `[Semiring K]`: the sums and products of the kernels
+* `C`: the cells
+* `[DecidableEq C]`: equality of cells
+* `rank`: the rank
+* `k`: the kernel
+* `cellOf`: the cell of each state
+* `term`: the terminal states
+
+The result is a kernel on `X`. -/
 noncomputable def exitKernel {C : Type} [DecidableEq C] (rank : X → ℕ) (k : Kern K X X)
     (cellOf : X → C) (term : X → Bool) : Kern K X X :=
   fun x => elimKernel rank k (exitSet cellOf term x) x
 
-/-- the retained states of an option that starts at `x` -/
+/-- the retained states of an option that starts at `x`: another cell, or terminal.
+
+* `X`: the states
+* `C`: the cells
+* `[DecidableEq C]`: equality of cells
+* `cellOf`: the cell of each state
+* `term`: the terminal states
+* `x`: the start state of the option
+* `y`: the state tested
+
+The result is `true` iff `y` is retained. -/
 def exitKeep {C : Type} [DecidableEq C] (cellOf : X → C) (term : X → Bool) (x : X) (y : X) :
     Bool :=
   !decide (cellOf y = cellOf x) || term y
 
-/-- list copy of `exitKernel`, by the existing fuel recursion `elimKernelL` -/
+/-- list copy of `exitKernel`, by the existing fuel recursion `elimKernelL`.
+
+* `X`: the states
+* `K`: the scalars, the weights of the kernel
+* `[Semiring K]`: the sums and products of the kernels
+* `C`: the cells
+* `[DecidableEq C]`: equality of cells
+* `rank`: the rank
+* `k`: the kernel given by data
+* `cellOf`: the cell of each state
+* `term`: the terminal states
+
+The result is a kernel given by data. -/
 def exitKernelL {C : Type} [DecidableEq C] (rank : X → ℕ) (k : FinKernel K X X)
     (cellOf : X → C) (term : X → Bool) : FinKernel K X X :=
   fun x => elimKernelL rank k (exitKeep cellOf term x) x
 
-/-- **agreement: termination of an option** (no law; from `elimKernelL_toFinsupp`) -/
+/-- **agreement: termination of an option** (no law; from `elimKernelL_toFinsupp`).
+
+* `X`: the states
+* `K`: the scalars, the weights of the kernel
+* `[Semiring K]`: the sums and products of the kernels
+* `C`: the cells
+* `[DecidableEq C]`: equality of cells
+* `rank`: the rank
+* `k`: the kernel given by data
+* `cellOf`: the cell of each state
+* `term`: the terminal states
+* `x`: the start state
+
+The result is the equation
+`(exitKernelL rank k cellOf term x).toFinsupp = exitKernel rank k.toKern cellOf term x`. -/
 theorem exitKernelL_toFinsupp {C : Type} [DecidableEq C] (rank : X → ℕ) (k : FinKernel K X X)
     (cellOf : X → C) (term : X → Bool) (x : X) :
     (exitKernelL rank k cellOf term x).toFinsupp = exitKernel rank k.toKern cellOf term x := by
   rw [exitKernelL, elimKernelL_toFinsupp, exitKernel]
   exact congrFun (elimKernel_congr _ _ fun y => by simp [exitKeep, exitSet]) x
 
-/-- list copy of `aggKernel`: the cell weights bound with the image of the kernel -/
+/-- list copy of `aggKernel`: the cell weights bound with the image of the kernel,
+`s ↦ μ s >>= (x ↦ p_* k x)`.
+
+* `X`, `Y`: the fine states and the cells
+* `K`: the scalars
+* `[Semiring K]`: the sums and products of the kernels
+* `p`: the lumping
+* `μ`: the cell weights, as weighted lists
+* `k`: the kernel given by data
+
+The result is a kernel on the cells given by data. -/
 def aggKernelL (p : X → Y) (μ : Y → FinDist K X) (k : FinKernel K X X) : FinKernel K Y Y :=
   fun s => (μ s).bind fun x => (k x).map p
 
-/-- **agreement: aggregated kernel** (no law) -/
+/-- **agreement: aggregated kernel** (no law).
+
+* `X`, `Y`: the fine states and the cells
+* `K`: the scalars
+* `[Semiring K]`: the sums and products of the kernels
+* `p`: the lumping
+* `μ`: the cell weights
+* `k`: the kernel given by data
+
+The result is `(aggKernelL p μ k).toKern = aggKernel p (μ ·).toFinsupp k.toKern`. -/
 theorem aggKernelL_toKern (p : X → Y) (μ : Y → FinDist K X) (k : FinKernel K X X) :
     (aggKernelL p μ k).toKern = aggKernel p (fun s => (μ s).toFinsupp) k.toKern := by
   funext s
@@ -394,14 +795,24 @@ The class asks for exactly these, as data; the laws they obey are hypotheses of 
 that use them.  The finite family `WaitLaw K` is an instance (`seq` and `mix`); probability
 measures on `[0, ∞)` carry the same operations (convolution and mixture). -/
 
-/-- the operations on laws of waiting times that the summary of a stretch needs -/
+/-- the operations on laws of waiting times that the summary of a stretch needs.
+
+* `K`: the scalars, the weights of a mixture
+* `D`: the laws of waiting times
+
+The result is the class of the two operations. -/
 class WaitSummary (K : Type) (D : Type) where
   /-- the two waits one after another, independently -/
   cat : D → D → D
   /-- the mixture of the listed laws with the listed weights -/
   mix : FinDist K D → D
 
-/-- the finite family: concatenation is `WaitLaw.seq`, mixture is `WaitLaw.mix` -/
+/-- the finite family: concatenation is `WaitLaw.seq`, mixture is `WaitLaw.mix`.
+
+* `K`: the scalars
+* `[Mul K]`: the products of probabilities in `seq` and `mix`
+
+The result is the instance for `WaitLaw K`. -/
 instance {K : Type} [Mul K] : WaitSummary K (WaitLaw K) :=
   ⟨WaitLaw.seq, fun d => WaitLaw.mix d id⟩
 
@@ -409,7 +820,14 @@ section WeightLaws
 
 variable {K : Type} [CommSemiring K]
 
-/-- a multiplicative weight of the finite family is multiplicative under concatenation -/
+/-- a multiplicative weight of the finite family is multiplicative under concatenation.
+
+* `K`: the scalars
+* `[CommSemiring K]`: commutative products
+* `w`: the weight of a law of waiting times of the finite family on each piece
+* `a`, `b`: the two laws
+
+The result is `weightOf w (cat a b) = weightOf w a * weightOf w b`. -/
 theorem WaitLaw.weightOf_cat (w : WaitPiece K → K) (a b : WaitLaw K) :
     WaitLaw.weightOf w (WaitSummary.cat (K := K) a b)
       = WaitLaw.weightOf w a * WaitLaw.weightOf w b := by
@@ -419,14 +837,27 @@ theorem WaitLaw.weightOf_cat (w : WaitPiece K → K) (a b : WaitLaw K) :
   rw [FinDist.expect_map, ← FinDist.expect_const_mul]
   simp [List.map_append, List.prod_append]
 
-/-- a multiplicative weight of the finite family is linear under mixtures -/
+/-- a multiplicative weight of the finite family is linear under mixtures.
+
+* `K`: the scalars
+* `[CommSemiring K]`: commutative products
+* `w`: the weight of a law of waiting times of the finite family on each piece
+* `d`: the weighted list of laws
+
+The result is `weightOf w (mix d) = E_d[weightOf w]`. -/
 theorem WaitLaw.weightOf_summaryMix (w : WaitPiece K → K) (d : FinDist K (WaitLaw K)) :
     WaitLaw.weightOf w (WaitSummary.mix d) = d.expect (WaitLaw.weightOf w) := by
   show (d.bind id).expect _ = _
   rw [FinDist.expect_bind]
   rfl
 
-/-- a multiplicative weight of the finite family gives no wait the weight one -/
+/-- a multiplicative weight of the finite family gives no wait the weight one.
+
+* `K`: the scalars
+* `[CommSemiring K]`: commutative products
+* `w`: the weight of a law of waiting times of the finite family on each piece
+
+The result is `weightOf w noWait = 1`. -/
 theorem WaitLaw.weightOf_noWait (w : WaitPiece K → K) :
     WaitLaw.weightOf w (NoWait.noWait : WaitLaw K) = 1 := by
   simp [WaitLaw.weightOf, WaitLaw.none]
@@ -440,7 +871,19 @@ section Dur
 variable {K D : Type} [Semiring K] [WaitSummary K D]
 
 /-- one step of the joint first-arrival law: go to the landing state with its law; continue if it
-is eliminated, concatenating the laws, else stop -/
+is eliminated, concatenating the laws, else stop.
+
+* `X`: the states
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `[Semiring K]`, `[WaitSummary K D]`: the arithmetic, and the concatenation of laws
+* `k1`: the one-step law of the landing state and the law of the waiting time of the move
+* `Z`: the eliminated states
+* `[DecidablePred (· ∈ Z)]`: membership is decidable
+* `x`: the state
+* `v`: the joint first-arrival law from each state, used at the eliminated landing states
+
+The result is a measure on the pairs (state, law of waiting time). -/
 noncomputable def elimDurStep (k1 : X → Meas K (X × D)) (Z : Set X) [DecidablePred (· ∈ Z)]
     (x : X) (v : X → Meas K (X × D)) : Meas K (X × D) :=
   Meas.bind (k1 x) fun q =>
@@ -448,24 +891,69 @@ noncomputable def elimDurStep (k1 : X → Meas K (X × D)) (Z : Set X) [Decidabl
     else Meas.pure q
 
 /-- **the joint first-arrival law** of the landing state and the law of the waiting time along
-the stretch, for a one-step kernel `k1` of landing states with the laws of their moves -/
+the stretch, for a one-step kernel `k1` of landing states with the laws of their moves: the
+fixed point of `elimDurStep` by recursion on the rank.
+
+* `X`: the states
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `[Semiring K]`, `[WaitSummary K D]`: the arithmetic, and the concatenation of laws
+* `rank`: the rank
+* `k1`: the one-step law of the landing state and the law of the move
+* `Z`: the eliminated states
+* `[DecidablePred (· ∈ Z)]`: membership is decidable
+
+The result is, from each state, a measure on the pairs (first retained state, law of the waiting
+time of the stretch). -/
 noncomputable def elimDur (rank : X → ℕ) (k1 : X → Meas K (X × D)) (Z : Set X)
     [DecidablePred (· ∈ Z)] : X → Meas K (X × D) :=
   rankFix rank (elimDurStep k1 Z) fun _ => 0
 
-/-- list form of one step of the joint first-arrival law -/
+/-- list form of one step of the joint first-arrival law.
+
+* `X`: the states
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `[Semiring K]`, `[WaitSummary K D]`: the arithmetic, and the concatenation of laws
+* `k1`: the one-step law given by data
+* `keep`: the retained states
+* `x`: the state
+* `v`: the joint law from each state, used at the states not retained
+
+The result is a weighted list of pairs (state, law of waiting time). -/
 def elimDurStepL (k1 : FinKernel K X (X × D)) (keep : X → Bool) (x : X)
     (v : FinKernel K X (X × D)) : FinDist K (X × D) :=
   (k1 x).bind fun q =>
     if keep q.1 then FinDist.pure q
     else (v q.1).map fun r => (r.1, WaitSummary.cat (K := K) q.2 r.2)
 
-/-- list copy of the joint first-arrival law, by the fuel recursion -/
+/-- list copy of the joint first-arrival law, by the fuel recursion.
+
+* `X`: the states
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `[Semiring K]`, `[WaitSummary K D]`: the arithmetic, and the concatenation of laws
+* `rank`: the rank
+* `k1`: the one-step law given by data
+* `keep`: the retained states
+
+The result is a kernel given by data from the states to the pairs (state, law). -/
 def elimDurL (rank : X → ℕ) (k1 : FinKernel K X (X × D)) (keep : X → Bool) :
     FinKernel K X (X × D) :=
   rankFix rank (elimDurStepL k1 keep) fun _ => FinDist.zero
 
-/-- **agreement: joint first-arrival law** (no law; through `rankFix_rel`) -/
+/-- **agreement: joint first-arrival law** (no law; through `rankFix_rel`).
+
+* `X`: the states
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `[Semiring K]`, `[WaitSummary K D]`: the arithmetic, and the concatenation of laws
+* `rank`: the rank
+* `k1`: the one-step law given by data
+* `keep`: the retained states
+* `x`: the state
+
+The result is `(elimDurL rank k1 keep x).toFinsupp = elimDur rank k1 {y | keep y = false} x`. -/
 theorem elimDurL_toFinsupp (rank : X → ℕ) (k1 : FinKernel K X (X × D)) (keep : X → Bool)
     (x : X) :
     (elimDurL rank k1 keep x).toFinsupp
@@ -479,12 +967,37 @@ theorem elimDurL_toFinsupp (rank : X → ℕ) (k1 : FinKernel K X (X × D)) (kee
       · simp [hq, FinDist.toFinsupp_pure]
       · simp [hq, FinDist.toFinsupp_map, hv]) x
 
-/-- the one-step kernel of landing states with the laws of their moves, of a closed form -/
+/-- the one-step kernel of landing states with the laws of their moves, of a closed form:
+the image of `G.moveLaw σ x` under `m ↦ (m.dst, G.hold m)`.
+
+* `X`: the states
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `[Semiring K]`, `[WaitSummary K D]`: the arithmetic, and the concatenation of laws
+* `S`: the signature
+* `G`: the form
+* `σ`: the state policy that closes it
+
+The result is a kernel given by data from the states to the pairs (state, law). -/
 def EventGameForm.stepHold {S : GameSig} (G : EventGameForm S X K D) (σ : StatePolicy S X K) :
     FinKernel K X (X × D) :=
   fun x => (G.moveLaw σ x).map fun m => (m.dst, G.hold m)
 
-/-- the joint law of the exit of an option and its waits, by the fuel recursion -/
+/-- the joint law of the exit of an option and its waits, by the fuel recursion
+(`elimDurL` with the retained states `exitKeep`).
+
+* `X`: the states
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `[Semiring K]`, `[WaitSummary K D]`: the arithmetic, and the concatenation of laws
+* `C`: the cells
+* `[DecidableEq C]`: equality of cells
+* `rank`: the rank
+* `k1`: the one-step law given by data
+* `cellOf`: the cell of each state
+* `term`: the terminal states
+
+The result is a kernel given by data from the states to the pairs (exit state, law). -/
 def exitDurL {C : Type} [DecidableEq C] (rank : X → ℕ) (k1 : FinKernel K X (X × D))
     (cellOf : X → C) (term : X → Bool) : FinKernel K X (X × D) :=
   fun x => elimDurL rank k1 (exitKeep cellOf term x) x
@@ -499,14 +1012,35 @@ variable {S : GameSig} {K D : Type}
 
 /-- the law of the waits given the landing `y`, for a joint law of landing and waits: the
 mixture of the listed laws landing at `y`, with their conditional weights; no wait where the
-weight of `y` is zero (model-design Section 2.10) -/
+weight of `y` is zero (model-design Section 2.10).  In a formula, with `l` the listed laws of
+the entries `(y, ·)` of `d`, the result is `mix (l / mass l)`, or `noWait` if `mass l = 0`.
+
+* `Y`: the landing states
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `[Field K]`, `[DecidableEq K]`: the division and the test of mass 0
+* `[DecidableEq Y]`: the filter of the entries at `y`
+* `[NoWait D]`, `[WaitSummary K D]`: the law of no wait and the mixture
+* `d`: the joint law of landing and waits
+* `y`: the landing state given
+
+The result is a law of waiting time. -/
 def condHold [Field K] [DecidableEq K] [DecidableEq Y] [NoWait D] [WaitSummary K D]
     (d : FinDist K (Y × D)) (y : Y) : D :=
   let l := (d.filter fun q => decide (q.1 = y)).map Prod.snd
   if l.mass = 0 then NoWait.noWait else WaitSummary.mix (l.reweight fun _ => l.mass⁻¹)
 
 /-- the signature of the macro form: the movers of `S` with their kinds, one event type owned by
-`who`, information states `Bc`, the options `O` as actions, the menu `opts` at every label -/
+`who`, information states `Bc`, the options `O` as actions, the menu `opts` at every label.
+
+* `S`: the fine signature, whose movers and kinds are kept
+* `who`: the owner of the single event type (the deciding player)
+* `Bc`: the coarse information states
+* `O`: the options
+* `[DecidableEq Bc]`, `[DecidableEq O]`: as a signature asks
+* `opts`: the menu of options
+
+The result is a signature. -/
 def macroSig (S : GameSig) (who : S.M) (Bc O : Type) [DecidableEq Bc] [DecidableEq O]
     (opts : List O) : GameSig where
   M := S.M
@@ -519,7 +1053,17 @@ def macroSig (S : GameSig) (who : S.M) (Bc O : Type) [DecidableEq Bc] [Decidable
 
 /-- the data of an elimination of a form into a macro form: the deciding player, its options and
 their refinements, the cells that end an option, the terminal fine states, the state map, the
-cell weights, the coarse information, terminal states and rank -/
+cell weights, the coarse information, terminal states and rank.
+
+* `S`: the fine signature
+* `X`: the fine states
+* `K`: the scalars
+* `Xc`: the coarse states
+* `C`: the cells that end an option
+* `Bc`: the coarse information states
+* `O`: the options
+
+The result is the type of such data. -/
 structure MacroSpec (S : GameSig) (X K Xc C Bc O : Type) where
   /-- the player who chooses the option -/
   who : S.M
@@ -549,7 +1093,20 @@ variable {X Xc C Bc O : Type} [Field K] [DecidableEq K] [DecidableEq C] [Decidab
 draw of the single event type; the landing law of the option `o` is the mixture by the cell
 weights of the images under `p` of the exit law of the fine form closed under `refine o`; the
 waiting-time law of a coarse move is the conditional mixture of the concatenated laws along the
-stretch, given the coarse landing state; every coarse move is a waypoint move -/
+stretch, given the coarse landing state; every coarse move is a waypoint move.
+
+* `S`: the fine signature
+* `X`, `Xc`: the fine and the coarse states
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `C`, `Bc`, `O`: the cells that end an option, the coarse information states and the options
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
+  `[DecidableEq O]`: the division of the conditional laws, and the comparisons of the list copies
+* `[NoWait D]`, `[WaitSummary K D]`: the law of no wait, and the concatenation and mixture of laws
+* `G`: the fine form
+* `M`: the data of the elimination
+
+The result is a form over `macroSig S M.who Bc O M.opts` on the coarse states. -/
 def EventGameForm.macroForm (G : EventGameForm S X K D) (M : MacroSpec S X K Xc C Bc O) :
     EventGameForm (macroSig S M.who Bc O M.opts) Xc K D where
   info := M.infoC
@@ -562,7 +1119,22 @@ def EventGameForm.macroForm (G : EventGameForm S X K D) (M : MacroSpec S X K Xc 
   wp _ _ := true
   rank := M.rankC
 
-/-- the reference kernel of the macro form under a law over options, given by the fine form -/
+/-- the reference kernel of the macro form under a law over options, given by the fine form:
+0 at a terminal coarse state, else `law xc >>= (o ↦ μ xc >>= (y ↦ p_* exitKernel_o y))`.
+
+* `S`: the fine signature
+* `X`, `Xc`: the fine and the coarse states
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `C`, `Bc`, `O`: the cells that end an option, the coarse information states and the options
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
+  `[DecidableEq O]`: the division of the conditional laws, and the comparisons of the list copies
+* `[NoWait D]`, `[WaitSummary K D]`: the law of no wait, and the concatenation and mixture of laws
+* `G`: the fine form
+* `M`: the data of the elimination
+* `law`: the law over options at each coarse state
+
+The result is a kernel on the coarse states. -/
 noncomputable def macroKernel (G : EventGameForm S X K D) (M : MacroSpec S X K Xc C Bc O)
     (law : Xc → Meas K (macroSig S M.who Bc O M.opts).A) : Kern K Xc Xc := fun xc =>
   if M.termC xc then 0 else
@@ -570,7 +1142,22 @@ noncomputable def macroKernel (G : EventGameForm S X K D) (M : MacroSpec S X K X
       Meas.map M.p (exitKernel G.rank (G.step (M.refine o)).toKern M.cellOf M.term y)
 
 /-- **the closed kernel of the macro form** is the mixture, by the law over options, of the
-options' mixed and lumped exit kernels of the fine form (denotations) -/
+options' mixed and lumped exit kernels of the fine form (denotations).
+
+* `S`: the fine signature
+* `X`, `Xc`: the fine and the coarse states
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `C`, `Bc`, `O`: the cells that end an option, the coarse information states and the options
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
+  `[DecidableEq O]`: the division of the conditional laws, and the comparisons of the list copies
+* `[NoWait D]`, `[WaitSummary K D]`: the law of no wait, and the concatenation and mixture of laws
+* `G`: the fine form
+* `M`: the data of the elimination
+* `σc`: the coarse state policy, a law over options
+* `xc`: the coarse state
+
+The result is the equation of the closed kernel of the macro form at `xc` and `macroKernel`. -/
 theorem macroForm_step (G : EventGameForm S X K D) (M : MacroSpec S X K Xc C Bc O)
     (σc : StatePolicy (macroSig S M.who Bc O M.opts) Xc K) (xc : Xc) :
     ((G.macroForm M).step σc xc).toFinsupp
@@ -596,11 +1183,33 @@ variable {S Sc : GameSig} {K D Xc : Type} [Semiring K]
 
 /-- **a coarse form summarises a fine first-arrival kernel** at the listed retained fine states
 (named property, the consistent case of ruling 15): the image under `p` of the fine first-arrival
-kernel is the coarse closed kernel at `p y` (denotations) -/
+kernel is the coarse closed kernel at `p y` (denotations).
+
+* `X`, `Xc`: the fine and the coarse states
+* `Sc`: the coarse signature
+* `K`: the scalars
+* `D`: the laws of waiting times of the coarse form
+* `[Semiring K]`: the arithmetic of the kernels
+* `Gc`: the coarse form
+* `kf`: the fine first-arrival kernel
+* `p`: the state map
+* `σc`: the coarse state policy
+* `ys`: the retained fine states at which the summary is asked
+
+The result is the proposition `∀ y ∈ ys, p_* (kf y) = Gc.step σc (p y)`. -/
 def EventGameForm.Summarises (Gc : EventGameForm Sc Xc K D) (kf : Kern K X X) (p : X → Xc)
     (σc : StatePolicy Sc Xc K) (ys : List X) : Prop :=
   ∀ y ∈ ys, Meas.map p (kf y) = (Gc.step σc (p y)).toFinsupp
 
+/-- binding with a constant kernel scales it by the mass.
+
+* `K`: the scalars
+* `[Semiring K]`: the arithmetic of the measures
+* `α`, `β`: the outcomes of `d` and of `m`
+* `d`: the measure
+* `m`: the constant kernel's measure
+
+The result is `d >>= (fun _ => m) = mass d • m`. -/
 theorem Meas.bind_const {α β : Type} (d : Meas K α) (m : Meas K β) :
     Meas.bind d (fun _ => m) = Meas.mass d • m := by
   simp [Meas.bind, Meas.mass, Finsupp.sum, Finset.sum_smul]
@@ -615,7 +1224,27 @@ variable {X Xc C Bc O : Type} [Field K] [DecidableEq K] [DecidableEq C] [Decidab
 
 /-- **the macro form summarises the fine form** for an option at the listed fine states, where
 the images of the option's exit laws agree at the states that the cell weights charge, the cell
-weights have mass one, and the listed states are not terminal in the coarse form -/
+weights have mass one, and the listed states are not terminal in the coarse form.
+
+* `S`: the fine signature
+* `X`, `Xc`: the fine and the coarse states
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `C`, `Bc`, `O`: the cells that end an option, the coarse information states and the options
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
+  `[DecidableEq O]`: the division of the conditional laws, and the comparisons of the list copies
+* `[NoWait D]`, `[WaitSummary K D]`: the law of no wait, and the concatenation and mixture of laws
+* `G`: the fine form
+* `M`: the data of the elimination
+* `o`: the option
+* `ys`: the listed fine states
+* `hlump`: at every `y ∈ ys`, the image of the exit law of `o` is the same from every state that
+  the cell weight of `p y` charges as from `y`
+* `hmass`: the cell weight of `p y` has mass 1
+* `hnt`: `p y` is not terminal in the coarse form
+
+The result is `Summarises` for the macro form, the exit kernel of `o`, `p`, the policy that
+always chooses `o`, and `ys`. -/
 theorem macroForm_summarises (G : EventGameForm S X K D) (M : MacroSpec S X K Xc C Bc O) (o : O)
     (ys : List X)
     (hlump : ∀ y ∈ ys, ∀ y' ∈ (M.μ (M.p y)).toFinsupp.support,
@@ -638,7 +1267,30 @@ theorem macroForm_summarises (G : EventGameForm S X K D) (M : MacroSpec S X K Xc
 
 /-- **the weighted macro form**: for a weight of laws that is multiplicative under concatenation,
 linear under mixtures and one at no wait, and non-negative fine weights, the weighted closed
-kernel of the macro form is the mixture of the lumped exit kernels of the weighted fine kernel -/
+kernel of the macro form is the mixture of the lumped exit kernels of the weighted fine kernel.
+
+* `S`: the fine signature
+* `X`, `Xc`: the fine and the coarse states
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `C`, `Bc`, `O`: the cells that end an option, the coarse information states and the options
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
+  `[DecidableEq O]`: the division of the conditional laws, and the comparisons of the list copies
+* `[NoWait D]`, `[WaitSummary K D]`: the law of no wait, and the concatenation and mixture of laws
+* `G`: the fine form
+* `M`: the data of the elimination
+* `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field
+* `δ`: the weight of a law of waiting time (the metric's discount)
+* `hcat`: `δ` is multiplicative under concatenation
+* `hmix`: `δ` is linear under mixtures
+* `hnone`: `δ noWait = 1`
+* `hnn`: the fine closed kernels of the options have no negative weight
+* `hμ`: the cell weights have no negative weight
+* `σc`: the coarse state policy
+* `xc`: the coarse state
+
+The result is the equation of the weighted closed kernel of the macro form at `xc` and the
+mixture of the lumped exit kernels of the weighted fine kernels. -/
 theorem macroForm_weight [LinearOrder K] [IsStrictOrderedRing K] (G : EventGameForm S X K D)
     (M : MacroSpec S X K Xc C Bc O) (δ : D → K)
     (hcat : ∀ a b, δ (WaitSummary.cat (K := K) a b) = δ a * δ b)
@@ -667,7 +1319,14 @@ section WFChecks
 
 variable {S : GameSig} {X K D : Type}
 
-/-- the clauses of `wfB` except the last one (the laws of waiting times) -/
+/-- the clauses of `wfB` except the last one (the laws of waiting times).
+
+* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
+* `[Semiring K]`, `[LinearOrder K]`: the arithmetic and the order of the checks
+* `[Enum X]`: the states, enumerated
+* `G`: the form
+
+The result is `true` iff the clauses pass at every enumerated state. -/
 def EventGameForm.wfNoHoldB [Semiring K] [LinearOrder K] [Enum X] (G : EventGameForm S X K D) :
     Bool :=
   ((Enum.elems (α := X)).all fun x => (G.pre x).nonNegB) &&
@@ -681,7 +1340,17 @@ def EventGameForm.wfNoHoldB [Semiring K] [LinearOrder K] [Enum X] (G : EventGame
   ((Enum.elems (α := X)).all fun x => (G.moves x).all fun m =>
     decide (G.rank m.dst < G.rank m.src))
 
-/-- well-formedness from the check without the laws of waiting times and a proof for these -/
+/-- well-formedness from the check without the laws of waiting times and a proof for these.
+
+* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
+* `[Semiring K]`, `[LinearOrder K]`: as in `wfNoHoldB`
+* `[Enum X]`: the states, enumerated
+* `[WaitWF D]`: the well-formedness of the laws of waiting times
+* `G`: the form
+* `h`: the check `wfNoHoldB` passes
+* `hh`: the law of waiting time of every move is well formed
+
+The result is `G.WF`. -/
 theorem EventGameForm.wf_of_wfNoHoldB [Semiring K] [LinearOrder K] [Enum X] [WaitWF D]
     (G : EventGameForm S X K D) (h : G.wfNoHoldB = true)
     (hh : ∀ m, G.IsMove m → WaitWF.WF (G.hold m)) : G.WF := by
@@ -696,7 +1365,26 @@ variable {Xc C Bc O : Type} [Field K] [LinearOrder K] [DecidableEq C] [Decidable
   [DecidablePred (WaitWF.WF : D → Prop)]
 
 /-- the laws of waiting times of the macro form are well-formed at its moves, if they are at
-every enumerated triple of a coarse state, an option of the menu and a landing state -/
+every enumerated triple of a coarse state, an option of the menu and a landing state.
+
+* `S`: the fine signature
+* `X`, `Xc`: the fine and the coarse states
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `C`, `Bc`, `O`: the cells that end an option, the coarse information states and the options
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
+  `[DecidableEq O]`: as in `macroForm`
+* `[LinearOrder K]`: the order of the weights
+* `[NoWait D]`, `[WaitSummary K D]`: the law of no wait, and the concatenation and mixture
+* `[WaitWF D]`, `[DecidablePred WaitWF.WF]`: the well-formedness of laws, decidable
+* `[Enum Xc]`: the coarse states, enumerated
+* `G`: the fine form
+* `M`: the data of the elimination
+* `h`: the check of the laws at every enumerated triple passes
+* `m`: the coarse move
+* `hm`: `m` is a move of the macro form
+
+The result is that the law of waiting time of `m` is well formed. -/
 theorem macroForm_hold_wf [Enum Xc] (G : EventGameForm S X K D) (M : MacroSpec S X K Xc C Bc O)
     (h : ((Enum.elems (α := Xc)).all fun y => M.opts.all fun o => (Enum.elems (α := Xc)).all
       fun d => decide (WaitWF.WF ((G.macroForm M).hold ⟨y, (), y, o, d⟩))) = true)
@@ -711,7 +1399,33 @@ the cell weights of the coarse states that are not terminal are probabilities th
 fine states that are not terminal, the menu of options is non-empty without repetitions, the
 deciding mover is a player, the coarse rank falls along the images of the charged exits, and
 the laws of waiting times are closed under concatenation and mixtures.  Without `hlive` the
-statement fails (`LiveExample.not_wf`). -/
+statement fails (`LiveExample.not_wf`).
+
+* `S`: the fine signature
+* `X`, `Xc`: the fine and the coarse states
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `C`, `Bc`, `O`: the cells that end an option, the coarse information states and the options
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
+  `[DecidableEq O]`: as in `macroForm`
+* `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field
+* `[NoWait D]`, `[WaitSummary K D]`: the law of no wait, and the concatenation and mixture
+* `[WaitWF D]`, `[DecidablePred WaitWF.WF]`: the well-formedness of laws, decidable
+* `G`: the fine form
+* `M`: the data of the elimination
+* `hG`: `G` is well formed
+* `hσ`: every refinement of a listed option is a policy at the draws of `G`
+* `hterm`: every terminal fine state ends an option (`M.term`)
+* `hμ`: the cell weight of every coarse state that is not terminal is a probability
+* `hlive`: those cell weights charge only fine states that are not terminal
+* `hopts`: the menu of options is not empty and has no repetitions
+* `hwho`: the deciding mover is a player
+* `hrank`: the coarse rank falls along the images of the charged exits
+* `hnone`: no wait is a well-formed law
+* `hcat`: concatenation keeps well-formedness
+* `hmix`: a mixture with probability weights of well-formed laws is well formed
+
+The result is `(G.macroForm M).WF`. -/
 theorem macroForm_wf [IsStrictOrderedRing K] (G : EventGameForm S X K D)
     (M : MacroSpec S X K Xc C Bc O) (hG : G.WF)
     (hσ : ∀ o ∈ M.opts, (M.refine o).IsPolicyAtDraws G)

@@ -40,7 +40,18 @@ variable {S : GameSig} {X Y K D Γ Γ' A C F M V : Type}
 It has the volume 1 (by definition) and the capability 1 (`EventGameForm.seqCap_nil`, in the
 core). -/
 
-/-- the empty sequence has the volume 1 -/
+/-- the empty sequence has the volume 1: the volume `∏ᵢ Ψ(cell cᵢ) / p₀` of the trajectory goal
+set is the empty product at `[]`.
+
+* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
+  the world model
+* `C`: the cell labels
+* `[Field K]`, `[LinearOrder K]`: the division by `p₀` and the order in which positivity is stated
+* `W`: the world model, read for its importance measure Ψ
+* `cell`: the set of states of each cell label, as its indicator
+* `p₀`: the reference mass, by which the mass of each cell is divided
+
+The result is the equation `volume [] = 1`, by definition. -/
 example [Field K] [LinearOrder K] (W : WorldModel S X K D) (cell : C → X → Bool) (p₀ : K) :
     (GoalSet.trajectory W cell p₀).volume [] = 1 := by
   simp [GoalSet.trajectory]

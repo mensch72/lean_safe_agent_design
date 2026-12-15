@@ -310,6 +310,7 @@ inductive Goal
 `Mv.h` counts at every state; two listed reach goals with the volume 1.  With the aim `win` the
 believed players play as in `prof`, with the aim `lose` the human plays always `L`; when no goal
 is conditioned on they play as in `prof`.
+
 It has no parameters.  The result is a record over the toy model's signature `sig` and states
 `St`, with goal sets over the labels `Goal` and the scalars ℚ. -/
 def humanModel : HumanModel sig (GoalSet Goal Goal St ℚ) Goal St ℚ where
@@ -350,10 +351,12 @@ theorem humanModel_wf : humanModel.WF game GoalSet.toGoalFamily where
     · exact InfoPolicy.ofProfile_isPolicyOn game _ humanL_isPolicy
 
 /-- the flat case: every goal of the record has the volume 1.
+
 It has no parameters; the result is `humanModel.Unweighted`. -/
 theorem humanModel_unweighted : humanModel.Unweighted := fun _ _ _ _ _ => rfl
 
 /-- Assumption A holds in the toy model for the weight 1 on every state (the flat case).
+
 It has no parameters; the result is `game.LandingBound (fun _ => 1)`. -/
 theorem game_landingBound : game.LandingBound fun _ => 1 :=
   game.landingBound_one game_wf

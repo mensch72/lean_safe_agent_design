@@ -31,20 +31,40 @@ namespace TickExample
 namespace Commute
 
 /-- the states: the root `s`; `a`, `b` after chance in model A; `u` after the wait in model B;
-the goal state `g` and the other end `o` -/
+the goal state `g` and the other end `o`.
+
+It has no parameters; the result is a type with six states. -/
 inductive St : Type
+  /-- the root -/
   | s
+  /-- after chance in model A, before the round to `g` -/
   | a
+  /-- after chance in model A, before the round to `o` -/
   | b
+  /-- after the wait in model B -/
   | u
+  /-- the goal state, terminal -/
   | g
+  /-- the other end, terminal -/
   | o
   deriving DecidableEq, Repr
 
-/-- the factor of a fixed duration: γ_h = 1/2 per unit of time -/
+/-- the factor of a fixed duration: γ_h = 1/2 per unit of time.
+
+It has no parameters; the result is a function `ℚ → ℚ` (0 outside the durations 0 and 1). -/
 def χ : ℚ → ℚ := fun d => if d = 0 then 1 else if d = 1 then 1 / 2 else 0
 
-/-- the parts that models A and B share: one human, trivial menus, the goal `g` -/
+/-- the parts that models A and B share: one human, trivial menus, the goal `g`.
+
+* `terminal`: the terminal states
+* `trans`: the transition kernel, the law of the next state from a state, the robot's action and the
+  humans' actions
+* `rank`: the rank of each state, a bound on the number of rounds that remain
+* `dur`: the duration of the round from each state (`true` for one unit of time)
+* `clock`: the time at each state, an integer
+
+The result is a model of the Tick domain with one human, the states `St`, one action each and the
+scalars ℚ. -/
 def common (terminal : St → Bool) (trans : St → Unit → List Unit → FinDist ℚ St)
     (rank : St → ℕ) (dur : St → Bool) (clock : St → ℤ) : TickModel 1 St Unit Unit Unit ℚ where
   terminal := terminal
@@ -61,7 +81,9 @@ def common (terminal : St → Bool) (trans : St → Unit → List Unit → FinDi
   clock := clock
 
 /-- **model A**: chance first (duration 0), to `a` or `b` with 1/2 each; then a round of
-duration 1 to `g` from `a`, to `o` from `b` -/
+duration 1 to `g` from `a`, to `o` from `b`.
+
+It has no parameters; the result is a model of the Tick domain with one human. -/
 def A : TickModel 1 St Unit Unit Unit ℚ :=
   common (fun x => match x with
       | .s => false
@@ -88,7 +110,9 @@ def A : TickModel 1 St Unit Unit Unit ℚ :=
       | _ => 0)
 
 /-- **model B**: a round of duration 1 to `u`, then chance (duration 0) to `g` or `o` with 1/2
-each -/
+each.
+
+It has no parameters; the result is a model of the Tick domain with one human. -/
 def B : TickModel 1 St Unit Unit Unit ℚ :=
   common (fun x => match x with
       | .s => false
@@ -109,16 +133,24 @@ def B : TickModel 1 St Unit Unit Unit ℚ :=
       | .s => 0
       | _ => 1)
 
-/-- the only profile: every mover plays its one action -/
+/-- the only profile: every mover plays its one action.
+
+* `M`: the model, with one action for the robot and for the human
+
+The result is a profile of the interpreted signature. -/
 def pol (M : TickModel 1 St Unit Unit Unit ℚ) : Profile M.toRoundForm.sig ℚ :=
   M.toRoundForm.toProfile (fun _ => FinDist.pure ()) fun _ _ => FinDist.pure ()
 
-/-- the states of the image of model A, by decreasing rank -/
+/-- the states of the image of model A, by decreasing rank.
+
+It has no parameters; the result is a list of states of the image. -/
 def statesA : List (RoundState St Unit Unit) :=
   [.round .s, .mid .s () [], .mid .s () [()], .round .a, .mid .a () [], .mid .a () [()],
     .round .b, .mid .b () [], .mid .b () [()], .round .g, .round .o]
 
-/-- the states of the image of model B, by decreasing rank -/
+/-- the states of the image of model B, by decreasing rank.
+
+It has no parameters; the result is a list of states of the image. -/
 def statesB : List (RoundState St Unit Unit) :=
   [.round .s, .mid .s () [], .mid .s () [()], .round .u, .mid .u () [], .mid .u () [()],
     .round .g, .round .o]
@@ -145,10 +177,19 @@ example : A.toGame.gacTable (A.toGame.weight (WaitLaw.discount 0 χ)) (A.toGame.
 
 /-- the capability at the root of model A (chance first) and B (wait first), given the
 dependence `one` at a sure step of duration 1 and the dependence `mean` at a step of duration 0
-on the law with mass 1/2 on each of two values -/
+on the law with mass 1/2 on each of two values.
+
+* `one`: the dependence of the capability on the capability after a sure step of duration 1
+* `mean`: the dependence at a step of duration 0 on the law with mass 1/2 on each of two values
+
+The result is `mean (one 1) (one 0)`, the capability at the root of model A, a rational number. -/
 def capA (one : ℚ → ℚ) (mean : ℚ → ℚ → ℚ) : ℚ := mean (one 1) (one 0)
 
-/-- the same for model B -/
+/-- the same for model B.
+
+* `one`, `mean`: the two dependences, as in `capA`
+
+The result is `one (mean 1 0)`, the capability at the root of model B, a rational number. -/
 def capB (one : ℚ → ℚ) (mean : ℚ → ℚ → ℚ) : ℚ := one (mean 1 0)
 
 /-- formula (1) in time: the two orders agree -/
@@ -169,14 +210,30 @@ end Commute
 
 namespace Levels
 
-/-- 2^(−P) for one human with ξ = 1, ζ = 2 and the capabilities (1, c) of two goals -/
+/-- 2^(−P) for one human with ξ = 1, ζ = 2 and the capabilities (1, c) of two goals.
+
+* `c`: the capability of the second goal
+
+The result is `1 / (1 + c²)`, a rational number. -/
 def expNegP (c : ℚ) : ℚ := 1 / (1 + c ^ 2)
 
-/-- the time-weighted inner sum of T: entries (value of 2^(−ηP), start time, time spent) -/
+/-- the time-weighted inner sum of T: entries (value of 2^(−ηP), start time, time spent).
+In a formula: `∑_{(v, t₀, d) ∈ xs} (∑_{k < d} γ^(t₀ + k)) v`.
+
+* `γ`: the factor per unit of time
+* `xs`: the entries, each the value of `2^(−ηP)`, the start time and the time spent
+
+The result is the sum, a rational number. -/
 def tSum (γ : ℚ) (xs : List (ℚ × ℕ × ℕ)) : ℚ :=
   (xs.map fun e => ((List.range e.2.2).map fun k => γ ^ (e.2.1 + k)).sum * e.1).sum
 
-/-- the inner sum read per state (every state one index) -/
+/-- the inner sum read per state (every state one index).
+In a formula: `∑_i γ^i xs_i`.
+
+* `γ`: the factor per index
+* `xs`: the values of `2^(−ηP)`, one per state
+
+The result is the sum, a rational number. -/
 def iSum (γ : ℚ) (xs : List ℚ) : ℚ :=
   ((List.range xs.length).zip xs |>.map fun e => γ ^ e.1 * e.2).sum
 
@@ -214,7 +271,15 @@ example : tSum (1 / 2) [(expNegP (1 / 4), 0, 0), (expNegP (1 / 4), 0, 1),
   decide +kernel
 
 /-- the capability `k` units of time into a wait of `n` units before a step of capability `c`,
-under formula (1) in time -/
+under formula (1) in time.
+In a formula: `γ^(n − k) c`.
+
+* `γ`: the factor per unit of time
+* `c`: the capability after the wait
+* `n`: the length of the wait, in units of time
+* `k`: the time already spent in the wait
+
+The result is the capability, a rational number. -/
 def capIn (γ c : ℚ) (n k : ℕ) : ℚ := γ ^ (n - k) * c
 
 /-- **splitting a wait** (waits in ℕ): a wait of 2 from `x` to `y`, read at the start states,
@@ -234,20 +299,35 @@ end Levels
 
 /-! ### Components for the race product -/
 
-/-- the movers of a component: one human and chance -/
+/-- the movers of a component: one human and chance.
+
+It has no parameters; the result is a type with two movers. -/
 inductive Mv : Type
+  /-- the human -/
   | human
+  /-- chance -/
   | chance
   deriving DecidableEq, Repr
 
-/-- the actions -/
+/-- the actions.
+
+It has no parameters; the result is a type with three actions. -/
 inductive Act : Type
+  /-- the human's action α -/
   | α
+  /-- the human's action β -/
   | β
+  /-- chance's one action -/
   | go
   deriving DecidableEq, Repr
 
-/-- the signature of a component with information states `B` -/
+/-- the signature of a component with information states `B`.
+
+* `B`: the information states (the states of the component)
+* `[DecidableEq B]`: information states can be compared
+
+The result is a signature with the movers and event types `Mv` and the actions `Act`; the human
+has the menu `α`, `β`, chance the menu `go`. -/
 def sig (B : Type) [DecidableEq B] : GameSig where
   M := Mv
   E := Mv
@@ -261,7 +341,13 @@ def sig (B : Type) [DecidableEq B] : GameSig where
     | .human => [.α, .β]
     | .chance => [.go]
 
-/-- the profile of a component in which the human plays `c` -/
+/-- the profile of a component in which the human plays `c`.
+
+* `B`: the information states of the component
+* `[DecidableEq B]`: information states can be compared
+* `c`: the human's action
+
+The result is a profile of `sig B`: the point mass on `c` for the human, on `go` for chance. -/
 def pol (B : Type) [DecidableEq B] (c : Act) : Profile (sig B) ℚ := fun e _ => match e with
   | .human => FinDist.pure c
   | .chance => FinDist.pure .go
@@ -271,40 +357,61 @@ def pol (B : Type) [DecidableEq B] (c : Act) : Profile (sig B) ℚ := fun e _ =>
 namespace WCPair
 
 /-- component 1: at `s1` (time 0) the human chooses α (to `a1`) or β (to `b1`), at time 1;
-then chance leads `a1` to `tH1` and `b1` to `tG1`, at time 2 -/
+then chance leads `a1` to `tH1` and `b1` to `tG1`, at time 2.
+
+It has no parameters; the result is a type with five states. -/
 inductive St1 : Type
+  /-- the root, at time 0 -/
   | s1
+  /-- after α, at time 1 -/
   | a1
+  /-- after β, at time 1 -/
   | b1
+  /-- the end reached from `b1`, at time 2 -/
   | tG1
+  /-- the end reached from `a1`, at time 2 -/
   | tH1
   deriving DecidableEq, Repr
 
-/-- component 2: the same with one more unit of time first (`s2` to `u2`) -/
+/-- component 2: the same with one more unit of time first (`s2` to `u2`).
+
+It has no parameters; the result is a type with six states. -/
 inductive St2 : Type
+  /-- the root, at time 0 -/
   | s2
+  /-- after the first unit of time, at time 1 -/
   | u2
+  /-- after α -/
   | a2
+  /-- after β -/
   | b2
+  /-- the end reached from `b2` -/
   | tG2
+  /-- the end reached from `a2` -/
   | tH2
   deriving DecidableEq, Repr
 
-/-- the times of component 1 -/
+/-- the times of component 1.
+
+It has no parameters; the result is the time at each state, a function to ℚ. -/
 def t1 : St1 → ℚ := fun s => match s with
   | .s1 => 0
   | .a1 => 1
   | .b1 => 1
   | _ => 2
 
-/-- the event times of component 1 -/
+/-- the event times of component 1.
+
+It has no parameters; the result is the event time at each pre-event state, a function to ℚ. -/
 def τ1 : St1 → ℚ := fun s => match s with
   | .s1 => 1
   | .a1 => 2
   | .b1 => 2
   | _ => 0
 
-/-- the times of component 2 -/
+/-- the times of component 2.
+
+It has no parameters; the result is the time at each state, a function to ℚ. -/
 def t2 : St2 → ℚ := fun s => match s with
   | .s2 => 0
   | .u2 => 1
@@ -312,7 +419,9 @@ def t2 : St2 → ℚ := fun s => match s with
   | .b2 => 2
   | _ => 3
 
-/-- the event times of component 2 -/
+/-- the event times of component 2.
+
+It has no parameters; the result is the event time at each pre-event state, a function to ℚ. -/
 def τ2 : St2 → ℚ := fun s => match s with
   | .s2 => 1
   | .u2 => 2
@@ -320,7 +429,9 @@ def τ2 : St2 → ℚ := fun s => match s with
   | .b2 => 3
   | _ => 0
 
-/-- component 1 -/
+/-- component 1.
+
+It has no parameters; the result is an event game form on `sig St1` over ℚ. -/
 def G1 : EventGameForm (sig St1) St1 ℚ where
   info := fun _ x => x
   pre := fun x => match x with
@@ -342,7 +453,9 @@ def G1 : EventGameForm (sig St1) St1 ℚ where
     | .b1 => 1
     | _ => 0
 
-/-- component 2 -/
+/-- component 2.
+
+It has no parameters; the result is an event game form on `sig St2` over ℚ. -/
 def G2 : EventGameForm (sig St2) St2 ℚ where
   info := fun _ x => x
   pre := fun x => match x with
@@ -367,19 +480,29 @@ def G2 : EventGameForm (sig St2) St2 ℚ where
     | .b2 => 1
     | _ => 0
 
-/-- the goal G of component 1 -/
+/-- the goal G of component 1.
+
+It has no parameters; the result is the indicator of its set of states. -/
 def G1g : St1 → Bool := fun x => decide (x = .a1 ∨ x = .tG1)
 
-/-- the goal H of component 1 -/
+/-- the goal H of component 1.
+
+It has no parameters; the result is the indicator of its set of states. -/
 def H1g : St1 → Bool := fun x => decide (x = .b1 ∨ x = .tH1)
 
-/-- the goal G of component 2 -/
+/-- the goal G of component 2.
+
+It has no parameters; the result is the indicator of its set of states. -/
 def G2g : St2 → Bool := fun x => decide (x = .a2 ∨ x = .tG2)
 
-/-- the goal H of component 2 -/
+/-- the goal H of component 2.
+
+It has no parameters; the result is the indicator of its set of states. -/
 def H2g : St2 → Bool := fun x => decide (x = .b2 ∨ x = .tH2)
 
-/-- the factor of a fixed duration: 1/2 per unit of time -/
+/-- the factor of a fixed duration: 1/2 per unit of time.
+
+It has no parameters; the result is a function `ℚ → ℚ` (0 outside the durations 0, 1 and 2). -/
 def χ : ℚ → ℚ := fun d => if d = 0 then 1 else if d = 1 then 1 / 2 else if d = 2 then 1 / 4
   else 0
 
@@ -402,13 +525,18 @@ example : G2.gacTable (fun _ => 1) (G2.lift (pol St2 .α)) G2g (fun _ => 0)
       [.s2, .u2, .a2, .b2, .tG2, .tH2] .s2 = 1 := by
   decide +kernel
 
-/-- the race product -/
+/-- the race product.
+
+It has no parameters; the result is the event game form `parA` of the two components along the
+identity matching, with their times and event times. -/
 def P : EventGameForm (GameSig.par (sig St1) (sig St2) id) (ParState (sig St1) (sig St2) St1 St2)
     ℚ :=
   EventGameForm.parA G1 G2 id id WaitLaw.fixed t1 τ1 t2 τ2
 
 /-- the states of the product reached from the pair of roots, by decreasing rank (at the times 1
-and 2 the two events form a joint event) -/
+and 2 the two events form a joint event).
+
+It has no parameters; the result is a list of states of the product. -/
 def states : List (ParState (sig St1) (sig St2) St1 St2) :=
   [(.s1, .s2, .fresh), (.s1, .s2, .jointMid .a1 (.chance, .s2)),
     (.s1, .s2, .jointMid .b1 (.chance, .s2)), (.a1, .u2, .fresh), (.b1, .u2, .fresh),
@@ -419,7 +547,15 @@ def states : List (ParState (sig St1) (sig St2) St1 St2) :=
 example : P.closedB states = true := by decide +kernel
 
 /-- the capability of a pair goal at the pair of roots, under the product of the believed
-behaviours `c₁` and `c₂`, as a reach probability -/
+behaviours `c₁` and `c₂`, as a reach probability.
+
+* `g₁`: the goal of component 1
+* `c₁`: the human's believed action in component 1
+* `g₂`: the goal of component 2
+* `c₂`: the human's believed action in component 2
+
+The result is the reach probability of the pair goal at `(s1, s2, fresh)` (`gacTable` with the
+weight 1), a rational number. -/
 def pairCap (g₁ : St1 → Bool) (c₁ : Act) (g₂ : St2 → Bool) (c₂ : Act) : ℚ :=
   P.gacTable (fun _ => 1) (P.lift (Profile.par (sig St1) (sig St2) id (pol St1 c₁) (pol St2 c₂)))
     (fun x => g₁ x.1 && g₂ x.2.1) (fun _ => 0) states (.s1, .s2, .fresh)
@@ -439,37 +575,56 @@ namespace PendingExample
 /-- component 1: at `x` (time 0) chance draws the human's event at `y` or chance's event at `y'`,
 each with 1/2, both of duration 1; at `y` the human's α leads to `sα` and β to `sβ`; at `y'`
 chance leads to `gG`.  The goal G is {`sα`, `gG`}, the goal H is {`sβ`}; the believed behaviour is
-β for G and α for H.  Every goal state is terminal, so both goals are persistent. -/
+β for G and α for H.  Every goal state is terminal, so both goals are persistent.
+
+It has no parameters; the result is a type with six states. -/
 inductive St1 : Type
+  /-- the root, at time 0 -/
   | x
+  /-- the state of the human's event -/
   | y
+  /-- the state of chance's event -/
   | y'
+  /-- after the human's α, in the goal G -/
   | sα
+  /-- after the human's β, in the goal H -/
   | sβ
+  /-- after chance's event, in the goal G -/
   | gG
   deriving DecidableEq, Repr
 
-/-- component 2: an event of duration 0 from `z` to `w`; its goal is {`z`, `w`} -/
+/-- component 2: an event of duration 0 from `z` to `w`; its goal is {`z`, `w`}.
+
+It has no parameters; the result is a type with three states. -/
 inductive St2 : Type
+  /-- the root -/
   | z
+  /-- the pre-event state of the event from `z` -/
   | q
+  /-- the end of the event -/
   | w
   deriving DecidableEq, Repr
 
-/-- the times of component 1 -/
+/-- the times of component 1.
+
+It has no parameters; the result is the time at each state, a function to ℚ. -/
 def t1 : St1 → ℚ := fun s => match s with
   | .sα => 1
   | .sβ => 1
   | .gG => 1
   | _ => 0
 
-/-- the event times of component 1 -/
+/-- the event times of component 1.
+
+It has no parameters; the result is the event time at each pre-event state, a function to ℚ. -/
 def τ1 : St1 → ℚ := fun s => match s with
   | .y => 1
   | .y' => 1
   | _ => 0
 
-/-- component 1 -/
+/-- component 1.
+
+It has no parameters; the result is an event game form on `sig St1` over ℚ. -/
 def G1 : EventGameForm (sig St1) St1 ℚ where
   info := fun _ s => s
   pre := fun s => match s with
@@ -487,7 +642,9 @@ def G1 : EventGameForm (sig St1) St1 ℚ where
     | .x => 1
     | _ => 0
 
-/-- component 2 -/
+/-- component 2.
+
+It has no parameters; the result is an event game form on `sig St2` over ℚ. -/
 def G2 : EventGameForm (sig St2) St2 ℚ where
   info := fun _ s => s
   pre := fun s => match s with
@@ -502,16 +659,24 @@ def G2 : EventGameForm (sig St2) St2 ℚ where
     | .z => 1
     | _ => 0
 
-/-- the goal G of component 1 -/
+/-- the goal G of component 1.
+
+It has no parameters; the result is the indicator of its set of states. -/
 def Gg : St1 → Bool := fun s => decide (s = .sα ∨ s = .gG)
 
-/-- the goal H of component 1 -/
+/-- the goal H of component 1.
+
+It has no parameters; the result is the indicator of its set of states. -/
 def Hg : St1 → Bool := fun s => decide (s = .sβ)
 
-/-- the goal of component 2 -/
+/-- the goal of component 2.
+
+It has no parameters; the result is the indicator of its set of states. -/
 def g2 : St2 → Bool := fun s => decide (s = .z ∨ s = .w)
 
-/-- the states of component 1 -/
+/-- the states of component 1.
+
+It has no parameters; the result is a list of states of component 1. -/
 def states1 : List St1 := [.x, .sα, .sβ, .gG]
 
 /-- every goal is kept by every move from the listed states (they are all the states that are
@@ -527,12 +692,17 @@ example : G1.gacTable (fun _ => 1) (G1.lift (pol St1 .β)) Gg (fun _ => 0) state
     Gg .sα = true ∧ Hg .sβ = true ∧ Gg .gG = true := by
   decide +kernel
 
-/-- the race product -/
+/-- the race product.
+
+It has no parameters; the result is the event game form `parA` of the two components along the
+identity matching, with their times and event times. -/
 def P : EventGameForm (GameSig.par (sig St1) (sig St2) id) (ParState (sig St1) (sig St2) St1 St2)
     ℚ :=
   EventGameForm.parA G1 G2 id id WaitLaw.fixed t1 τ1 (fun _ => 0) fun _ => 0
 
-/-- the states of the product reached from the pair of roots, by decreasing rank -/
+/-- the states of the product reached from the pair of roots, by decreasing rank.
+
+It has no parameters; the result is a list of states of the product. -/
 def states : List (ParState (sig St1) (sig St2) St1 St2) :=
   [(.x, .z, .fresh), (.x, .w, .pend₁ (.human, .y)), (.x, .w, .pend₁ (.chance, .y')),
     (.sα, .w, .fresh), (.sβ, .w, .fresh), (.gG, .w, .fresh)]
@@ -547,7 +717,14 @@ example : (P.pre (.x, .z, .fresh)).points =
     (P.pre (.x, .z, .fresh)).entries.map Prod.snd = [1 / 2, 1 / 2] := by
   decide +kernel
 
-/-- the capability of a pair goal under the product of the believed behaviours -/
+/-- the capability of a pair goal under the product of the believed behaviours.
+
+* `g₁`: the goal of component 1, paired with the goal `g2` of component 2
+* `c`: the human's believed action in component 1
+* `s`: the state of the product
+
+The result is the reach probability of the pair goal at `s` (`gacTable` with the weight 1), a
+rational number. -/
 def pairCap (g₁ : St1 → Bool) (c : Act) (s : ParState (sig St1) (sig St2) St1 St2) : ℚ :=
   P.gacTable (fun _ => 1) (P.lift (Profile.par (sig St1) (sig St2) id (pol St1 c) (pol St2 .go)))
     (fun x => g₁ x.1 && g2 x.2.1) (fun _ => 0) states s
@@ -564,7 +741,9 @@ end PendingExample
 
 namespace PersistExample
 
-/-- a signature with chance alone -/
+/-- a signature with chance alone.
+
+It has no parameters; the result is a signature whose one mover is chance. -/
 def sigC : GameSig where
   M := Unit
   E := Unit
@@ -574,41 +753,60 @@ def sigC : GameSig where
   owner := id
   menu := fun _ _ => [()]
 
-/-- component 1: from `old` a sub-move to `y1`, then the end of the event at `x1` (time 1) -/
+/-- component 1: from `old` a sub-move to `y1`, then the end of the event at `x1` (time 1).
+
+It has no parameters; the result is a type with three states. -/
 inductive St1 : Type
+  /-- the root, at time 0 -/
   | old
+  /-- after the sub-move -/
   | y1
+  /-- the end of the event, at time 1 -/
   | x1
   deriving DecidableEq, Repr
 
-/-- component 2: one event from `z` to `w` (time 1) -/
+/-- component 2: one event from `z` to `w` (time 1).
+
+It has no parameters; the result is a type with two states. -/
 inductive St2 : Type
+  /-- the root, at time 0 -/
   | z
+  /-- the end of the event, at time 1 -/
   | w
   deriving DecidableEq, Repr
 
-/-- the times of component 1 -/
+/-- the times of component 1.
+
+It has no parameters; the result is the time at each state, a function to ℚ. -/
 def t1 : St1 → ℚ := fun s => match s with
   | .x1 => 1
   | _ => 0
 
-/-- the event times of component 1 -/
+/-- the event times of component 1.
+
+It has no parameters; the result is the event time at each pre-event state, a function to ℚ. -/
 def τ1 : St1 → ℚ := fun s => match s with
   | .old => 1
   | .y1 => 1
   | _ => 0
 
-/-- the times of component 2 -/
+/-- the times of component 2.
+
+It has no parameters; the result is the time at each state, a function to ℚ. -/
 def t2 : St2 → ℚ := fun s => match s with
   | .w => 1
   | _ => 0
 
-/-- the event times of component 2 -/
+/-- the event times of component 2.
+
+It has no parameters; the result is the event time at each pre-event state, a function to ℚ. -/
 def τ2 : St2 → ℚ := fun s => match s with
   | .z => 1
   | _ => 0
 
-/-- component 1: the draw at `old` is a sub-move, the draw at `y1` ends the event -/
+/-- component 1: the draw at `old` is a sub-move, the draw at `y1` ends the event.
+
+It has no parameters; the result is an event game form on `sigC` over ℚ. -/
 def G1 : EventGameForm sigC St1 ℚ where
   info := fun _ _ => ()
   pre := fun s => match s with
@@ -626,7 +824,9 @@ def G1 : EventGameForm sigC St1 ℚ where
     | .y1 => 1
     | _ => 0
 
-/-- component 2 -/
+/-- component 2.
+
+It has no parameters; the result is an event game form on `sigC` over ℚ. -/
 def G2 : EventGameForm sigC St2 ℚ where
   info := fun _ _ => ()
   pre := fun s => match s with
@@ -641,10 +841,14 @@ def G2 : EventGameForm sigC St2 ℚ where
     | .z => 1
     | _ => 0
 
-/-- the goal of component 1: {`y1`, `x1`} -/
+/-- the goal of component 1: {`y1`, `x1`}.
+
+It has no parameters; the result is the indicator of its set of states. -/
 def g1 : St1 → Bool := fun s => decide (s ≠ .old)
 
-/-- the goal of component 2: every state -/
+/-- the goal of component 2: every state.
+
+It has no parameters; the result is the indicator of its set of states. -/
 def g2 : St2 → Bool := fun _ => true
 
 /-- both goals are persistent (every move of a component, from any state, is listed) -/
@@ -653,24 +857,36 @@ example : ([St1.old, .y1, .x1].all fun s => (G1.moves s).all fun m => !g1 m.src 
     ([St2.z, .w].all fun s => (G2.moves s).all fun m => !g2 m.src || g2 m.dst) = true := by
   decide +kernel
 
-/-- the goal of component 1 is persistent: no move lands at `old` -/
+/-- the goal of component 1 is persistent: no move lands at `old`.
+
+It has no parameters; the result is `G1.Persistent g1`. -/
 theorem g1_persistent : G1.Persistent g1 := by
   rintro ⟨s, ⟨⟩, y, ⟨⟩, d⟩ ⟨-, -, hl⟩ -
   revert hl
   cases s <;> cases y <;> cases d <;> decide +kernel
 
-/-- the goal of component 2 is persistent -/
+/-- the goal of component 2 is persistent.
+
+It has no parameters; the result is `G2.Persistent g2`. -/
 theorem g2_persistent : G2.Persistent g2 := fun _ _ _ => rfl
 
-/-- the race product -/
+/-- the race product.
+
+It has no parameters; the result is the event game form `parA` of the two components along the
+identity matching, with their times and event times. -/
 def P : EventGameForm (GameSig.par sigC sigC id) (ParState sigC sigC St1 St2) ℚ :=
   EventGameForm.parA G1 G2 id id WaitLaw.fixed t1 τ1 t2 τ2
 
-/-- the pair goal -/
+/-- the pair goal.
+
+It has no parameters; the result is the indicator `x ↦ g1 x.1 && g2 x.2.1` on the states of the
+product. -/
 def pair : ParState sigC sigC St1 St2 → Bool := fun x => g1 x.1 && g2 x.2.1
 
 /-- the move that ends component 1's part of the joint event at time 1: from a state in the pair
-goal (component 1 at `y1`) to the state that shows component 1 at `old` -/
+goal (component 1 at `y1`) to the state that shows component 1 at `old`.
+
+It has no parameters; the result is a move of the product. -/
 def m : Move (GameSig.par sigC sigC id) (ParState sigC sigC St1 St2) :=
   ⟨(.y1, .z, .joint₁ .old ((), .z)), .inl (), (.y1, .z, .joint₁ .old ((), .z)), .inl (),
     (.old, .z, .jointMid .x1 ((), .z))⟩
@@ -681,7 +897,9 @@ example : (P.pre (.old, .z, .fresh)).points = [(.inl (), (.old, .z, .joint₁ .o
       = [(.y1, .z, .joint₁ .old ((), .z))] := by
   decide +kernel
 
-/-- **the pair of persistent goals is not persistent in the product** -/
+/-- **the pair of persistent goals is not persistent in the product**.
+
+It has no parameters; the result is `¬ P.Persistent pair`. -/
 theorem not_persistent : ¬ P.Persistent pair := by
   intro hp
   have h := hp m (by decide +kernel) (by decide +kernel)

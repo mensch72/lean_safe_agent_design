@@ -92,6 +92,7 @@ has no goals for `h`, and (I7-S) and (I7-Z) give `F 0 = F (k f 1) + F 0` for eve
 `StrictMonoOn F (Set.Ioi 0)`; the finding is `FindingIPZEmpty` (`Trial/Power/Axioms/Counters.lean`,
 step T7).  Kept as stated (rule 37);
 the corrected statement is `FirstTheoremIPZRel`.
+
 The claim has no parameters; inside it, the named hypothesis Q3 (`AdditiveOuter`) comes first,
 then for every object `I` of individual power on the general layer, every rate `ω > 0` of the
 humans and every discount `dr` of the robot, with `C = paperGAC (RuleFamily.paper dr
@@ -122,7 +123,7 @@ evolution `W₁.par W₂ μ κ t₁ τ₁ t₂ τ₂` with the product record an
 r, fresh) = I_h(x₁) + I_{μ h}(r)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: individual power on the general layer (level I), the object the axiom constrains
 * `𝒟`: the domain on the general layer on which the axiom is asked
 
@@ -158,7 +159,7 @@ H₁.relevant x₁`, `μ h ∈ H₂.relevant x₂` and the parallel evolution wi
 profile lies in `𝒟`, then `I_h(x₁, x₂, fresh) = I_h(x₁) + I_{μ h}(x₂)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: individual power on the general layer (level I), the object the axiom constrains
 * `𝒟`: the domain on the general layer on which the axiom is asked
 
@@ -227,6 +228,7 @@ or with all its capabilities 0 (the robot among them), where formula (2) has no 
 restricted (I7-Z) and (I7-S) speak only of relevant humans, whose sums are at least `f 1`, so `F`
 is fixed on `[f 1, ∞)` only.  A conclusion at every positive sum would fail: a human that is not
 relevant can have a sum in `(0, f 1)`, where `F` is free.  `F 0 = 0` is not assumed.
+
 The claim has no parameters; inside it, as in `FirstTheoremIPZ`: Q3 (`AdditiveOuter`), then for
 every `I`, every rate `ω > 0` and robot discount `dr`, with `C = paperGAC (RuleFamily.paper dr
 (Discount.ofRate ω))` on `coverageDomain`: (a) the separable form and (I7-Zr) (`AxiomI7ZGenRel`)

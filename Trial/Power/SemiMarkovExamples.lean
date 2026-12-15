@@ -31,6 +31,7 @@ namespace SemiMarkovExample
 namespace Ungraded
 
 /-- the movers: the robot, the human and chance.
+
 It has no parameters; the result is a type with three movers. -/
 inductive Mv : Type
   /-- the robot, the modeller's own mover -/
@@ -42,6 +43,7 @@ inductive Mv : Type
   deriving DecidableEq, Repr
 
 /-- the states at which a round starts.
+
 It has no parameters; the result is a type with three states. -/
 inductive Base : Type
   /-- the start state `a` -/
@@ -54,6 +56,7 @@ inductive Base : Type
 
 /-- the states: those at which a round starts, those after the robot's sub-move (`a1`, `b1`) and
 those after the human's (`a2`, `b2`).
+
 It has no parameters; the result is a type with seven states. -/
 inductive St : Type
   /-- the start of a round at `a` -/
@@ -110,6 +113,7 @@ def next : St → List St
   | .c => []
 
 /-- the signature: everyone observes the state at which the round started.
+
 It has no parameters; the result is a signature with the movers and event types `Mv`, the
 information states `Base` and the one action `()`. -/
 @[reducible] def sig : GameSig where
@@ -125,6 +129,7 @@ information states `Base` and the one action `()`. -/
 
 /-- the form: the robot, then the human, then chance; chance lands from a at b or c with 1/2
 each, from b at c; the landing of chance waits one unit, the sub-moves none.
+
 It has no parameters; the result is a world model on the states `St` over ℚ, with the importance
 Ψ the point mass at `a`. -/
 def W : WorldModel sig St ℚ where
@@ -149,6 +154,7 @@ def W : WorldModel sig St ℚ where
 
 /-- the record: the robot is the modeller's own mover; the human, of weight 1, has the reach
 goal of all states and plays its one action.
+
 It has no parameters; the result is a record over the signature `sig`, with the one goal label
 `()`. -/
 def H : HumanModel sig (GoalSet Unit Unit St ℚ) Unit St ℚ where
@@ -222,6 +228,7 @@ theorem dataWF : H.WF W.toEventGameForm GoalSet.toGoalFamily ∧
   · simp [H, GoalSet.listed] at h
 
 /-- **(S1) is a member of the Round domain**, with the robot, the one human and the stages.
+
 It has no parameters; the result is `IsRound W H Mv.robot [Mv.human] stage`. -/
 theorem isRound : IsRound W H Mv.robot [Mv.human] stage where
   gameWF := gameWF
@@ -263,6 +270,7 @@ theorem isRound : IsRound W H Mv.robot [Mv.human] stage where
 
 /-- **(S1) has no time function**: no `t` with the time in the state, since the two plays from
 a reach c after one round and after two.
+
 It has no parameters; the result is that no `t : St → ℚ` is a time in the state with the fixed
 waits (`TimeInState WaitLaw.fixed t`). -/
 theorem no_time : ¬ ∃ t : St → ℚ, W.toEventGameForm.TimeInState WaitLaw.fixed t := by
@@ -324,6 +332,7 @@ theorem no_horizon {T : St → ℕ} : ¬ W.toEventGameForm.HasHorizon stage T :=
   not_isTick (isRound.toTick hT)
 
 /-- **(S1) is a member of the SemiMarkov domain**.
+
 It has no parameters; the result is `IsSemiMarkov W H Mv.robot [Mv.human]` with the start states
 of stage 0. -/
 theorem isSemiMarkov : IsSemiMarkov W H Mv.robot [Mv.human] fun x => stage x == 0 :=
@@ -336,6 +345,7 @@ end Ungraded
 namespace Clock
 
 /-- the states: the start `s` and the end `t`.
+
 It has no parameters; the result is a type with two states. -/
 inductive St : Type
   /-- the start state -/
@@ -349,6 +359,7 @@ result is an instance of `Enum St`. -/
 instance : Enum St := ⟨[.s, .t], fun x => by cases x <;> decide, by decide⟩
 
 /-- the signature of (S1), with the states as information.
+
 It has no parameters; the result is a signature with the movers `Ungraded.Mv` and the information
 states `St`. -/
 @[reducible] def sig : GameSig where
@@ -363,6 +374,7 @@ states `St`. -/
   menu := fun _ _ => [()]
 
 /-- the form: one event of chance from `s` to `t`, which waits for a clock of rate 1.
+
 It has no parameters; the result is a world model on the states `St` over ℚ, with the importance
 Ψ the point mass at `s`. -/
 def W : WorldModel sig St ℚ where
@@ -379,6 +391,7 @@ def W : WorldModel sig St ℚ where
   importance := FinDist.pure .s
 
 /-- the record: the robot is the modeller's own mover, and nobody counts.
+
 It has no parameters; the result is a record over `sig` with no counted human. -/
 def H : HumanModel sig (GoalSet Unit Unit St ℚ) Unit St ℚ where
   own := fun i => decide (i = Ungraded.Mv.robot)
@@ -393,6 +406,7 @@ parameters; the result is that proposition. -/
 theorem gameWF : W.toEventGameForm.WF := W.toEventGameForm.wfB_iff.1 (by decide +kernel)
 
 /-- **a member of the SemiMarkov domain whose event waits for a clock**.
+
 It has no parameters; the result is `IsSemiMarkov W H Ungraded.Mv.robot []` with every state a
 start state. -/
 theorem isSemiMarkov : IsSemiMarkov W H Ungraded.Mv.robot [] fun _ => true where
@@ -411,6 +425,7 @@ theorem isSemiMarkov : IsSemiMarkov W H Ungraded.Mv.robot [] fun _ => true where
   sub := fun _ _ h => absurd h (by simp [W])
 
 /-- **no time is in the state**: the wait of the one event is a clock, not a fixed piece.
+
 It has no parameters; the result is that no pair `t`, `τ` makes the form timed with the fixed
 waits (`Timed WaitLaw.fixed t τ`). -/
 theorem not_timed : ¬ ∃ t τ : St → ℚ, W.toEventGameForm.Timed WaitLaw.fixed t τ := by
@@ -427,6 +442,7 @@ end Clock
 namespace SplitRound
 
 /-- the factor of a duration, γ^d with γ = 1/4, for the durations of the example.
+
 It has no parameters; the result is a function `ℚ → ℚ`, the factor of each duration (0 outside
 the durations 0, 1/2 and 1). -/
 def χ : ℚ → ℚ := fun d => if d = 0 then 1 else if d = 1 / 2 then 1 / 2 else if d = 1 then 1 / 4

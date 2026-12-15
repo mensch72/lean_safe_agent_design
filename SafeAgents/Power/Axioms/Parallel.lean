@@ -35,8 +35,7 @@ those of the second and `κ` leads back; `t₁`, `t₂` are the times at the sta
 event times (`EventTimes`); `h` is the human (a mover of the first signature); `x₁`, `x₂` are the
 two states, of the same time.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `I`: individual power on the general layer (level I), the object the axiom constrains
 * `𝒟`: the domain on the general layer (a class of triples) on which the axiom is asked
 
@@ -63,8 +62,7 @@ def AxiomI7p (I : IPObject K) (𝒟 : GenDomain K) : Prop :=
 /-- **(I7-S) on the general layer**: (I7p) where every state of the second world model is
 terminal, so that nothing happens in it.  The bound variables are those of `AxiomI7p`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `I`: individual power on the general layer (level I), the object the axiom constrains
 * `𝒟`: the domain on the general layer on which the axiom is asked
 
@@ -93,8 +91,7 @@ is a reach goal for which the form is decided at once at `r` (`EventGameForm.Dec
 is not terminal, every move from it lands at a terminal state, and a goal that holds at `r`
 holds at every landing state), and the draws at `r` have duration 0.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`: the scalars, a field (implicit)
 * `S`, `Γ`, `X`: the signature, the goal labels and the states of the component (implicit)
 * `[DecidableEq X]`: equality of states is decidable, for the goal `x = r`
 * `W`: the world model of the component
@@ -120,8 +117,7 @@ component at which no event of duration 0 is pending (every draw there has an ev
 the time of `x₁`).  The bound variables are those of `AxiomI7p`, with the state `r` of the second
 component in place of `x₂`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `I`: individual power on the general layer (level I), the object the axiom constrains
 * `𝒟`: the domain on the general layer on which the axiom is asked
 
@@ -154,8 +150,7 @@ reading, ruling 58); then so do those of the product (`HumanModel.par_unitWeight
 variables are those of `AxiomI7ZGen`; the counted humans are `fun _ => [h]` (one human at every
 state).
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `P`: present aggregate power on the general layer (level P), the object the axiom constrains
 * `𝒟`: the domain on the general layer on which the axiom is asked
 
@@ -186,8 +181,7 @@ def AxiomP8ZGen (P : PPObject K) (𝒟 : GenDomain K) : Prop :=
 `x₁` is not terminal, every draw at it is an event of chance, and every move from it is a
 waypoint move with the fixed wait `d` that lands at `x₂`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`: the scalars, a field (implicit)
 * `S`, `X`: the signature and the states of the form (implicit)
 * `[One K]`: the weight 1, which the form's laws use
 * `G`: the event game form
@@ -210,8 +204,7 @@ structure EventGameForm.WaitsThen {S : GameSig} {X : Type} [One K]
 /-- **`x` lies in a goal of its own** (the placement E): one goal of `h` is the reach goal of the
 single state `x`, and every other goal of `h` is a reach goal that does not contain `x`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`: the scalars (implicit)
 * `S`, `Γ`, `X`: the signature, the goal labels and the states (implicit)
 * `[DecidableEq X]`: equality of states is decidable, for the goal `y = x`
 * `H`: the record of the humans, with their goal sets
@@ -235,8 +228,7 @@ Inside the statement: `W`, `H`, `π` (signature `S`, labels `Γ`, states `X`) an
 (`S'`, `Γ'`, `X'`) are the two triples; `h` and `h'` the humans; `x₁ → x₂` and `x₁' → x₂'` the
 waits; `d` their common duration.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `I`: individual power on the general layer (level I), the object the axiom constrains
 * `𝒟`: the domain on the general layer on which the axiom is asked
 

@@ -429,8 +429,13 @@ def roles(decls, by_name):
         entries, issues = parse_argdoc(d.get("doc", ""), args, start)
         for a, e in zip(args, entries):
             a.append(e)
-        parent = by_name.get(d["name"].rsplit(".", 1)[0]) if k == "constructor" else None
-        if k == "field" or (parent is not None and "fieldArgs" in parent):
+        prefix, _, last = d["name"].rpartition(".")
+        parent = by_name.get(prefix)
+        # the projection of a field of a structure in `Prop` is dumped as a theorem
+        proj = (parent is not None and k == "theorem"
+                and last in [f[0] for f in parent.get("fieldArgs", [])])
+        if k == "field" or proj or (k == "constructor" and parent is not None
+                                    and "fieldArgs" in parent):
             need = []                    # a projection, or the constructor of a structure
         else:
             need = range(start, len(args))

@@ -24,15 +24,21 @@ Keep this file current: update it whenever the state changes, and push.
   user's review). Later waves: U2, U6, U9, U10, U13, then U8, U14, then U11 (order in Section 7).
 - **Under way: the retrofit of ruling 102** (docstring lists of every argument, every field
   and constructor with a docstring; each docstring says what the object is mathematically, as the
-  model docstrings of `Meas`, `Kern`, `Meas.pure`, `Meas.map`, `Meas.expect` do). Four agents,
-  disjoint files (private briefs `retrofit-common.md`, `retrofit-assign.md`): DOC1
-  `SafeAgents/Core` (frozen: docstrings only), DOC2 `Models`, `Bridges`, `Examples`, DOC3 the
-  first half of `Power/Axioms` and `Power/Metrics.lean`, DOC4 the second half and `Axiomatics`.
-  Their progress: private `drafts/task-doc<n>/PROGRESS.md` and `wip.patch`. Every file passes
-  `scripts/check_doc_only.py` (code tokens equal to `HEAD` after removing comments). The main
-  session gates snapshots in a worktree and commits them as batches. Then `Trial` by the same
-  split; never `Responsibility`. Track coverage with `tools/browser/build.py` and
-  `scripts/check_argdocs.py --counts`. New code follows ruling 102 at once.
+  model docstrings of `Meas`, `Kern`, `Meas.pure`, `Meas.map`, `Meas.expect` do). Agents on
+  disjoint files (private briefs `retrofit-common.md`, `retrofit-assign.md`; progress in private
+  `drafts/task-doc<n>/PROGRESS.md` and `wip.patch`): DOC1 `SafeAgents/Core` (frozen: docstrings
+  only), DOC2 `Models`, `Bridges`, `Examples` (done), DOC3 first half of `Power/Axioms` and
+  `Power/Metrics.lean` (done), DOC4 second half and `Axiomatics` (done), DOC5 `Trial/Power`
+  (done), DOC6 `Trial/Mind`, `Levels`, `CoreSketch`, `Models`, DOC7 `Trial/Resp`, `Steer`,
+  `Aspiration`, DOC8 `Trial/CIRL`, `Measurable`, `Examples`, `Parallel`; DOCFIX corrects the
+  entries of DOC2's and DOC3's files that name no argument (section instances such as
+  `[IsStrictOrderedRing K]` are arguments of a `def` only if its body uses them; list exactly what
+  `#check @Name` shows). Every file passes `scripts/check_doc_only.py` (code tokens equal to
+  `HEAD` after removing comments). The main session gates snapshots in the worktree
+  `/home/user/lsad-gate` and commits them as batches ("Ruling 102 retrofit: batch N"; batches 1
+  to 4 are in). Coverage: `tools/browser/build.py`, then `scripts/check_argdocs.py --counts`
+  (at batch 4: 16,346 of 30,180 arguments without an entry, most in files not yet done; fields of
+  structures in `Prop` are no longer counted as theorems). New code follows ruling 102 at once.
 - **Done:** ruling 103, `FirstTheoremIPRound` stated (trial) with its proof from `FirstTheoremIP7S`.
   The user: do not launch the next wave now (15 December 2026).
 - **Open for the user:** the review of `FirstTheoremIPRound` (rule 37); the review of

@@ -111,8 +111,7 @@ variable {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 /-- **an admissible situation, with weak coverage at the states `wc`**: the clauses of the Tick
 domain, a profile that is a policy, and weak coverage under it at the states `wc`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `σ`: the situation
 * `wc`: the states at which weak coverage is asked
 
@@ -124,8 +123,7 @@ def AdmAt (σ : TickSit K) (wc : σ.X → Bool) : Prop :=
 /-- **an admissible situation**: the clauses of the Tick domain, a profile that is a policy, and
 weak coverage under it at the start states (`AdmAt` at `σ.start`).
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `σ`: the situation
 
 The result is the proposition that `σ` is admissible. -/
@@ -133,7 +131,7 @@ def Adm (σ : TickSit K) : Prop := σ.AdmAt σ.start
 
 /-- the set of states of the goal `g` of `h` (none if `g` is not a reach goal).
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`: the scalars (implicit)
 * `σ`: the situation
 * `h`: the human
 * `g`: the goal label
@@ -144,7 +142,7 @@ def target (σ : TickSit K) (h : σ.S.M) (g : σ.Γ) : σ.X → Bool :=
 
 /-- the goal `g` is a goal of the counted human `h`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`: the scalars (implicit)
 * `σ`: the situation
 * `h`: the human
 * `g`: the goal label
@@ -156,7 +154,7 @@ def IsGoal (σ : TickSit K) (h : σ.S.M) (g : σ.Γ) : Prop :=
 /-- **the law of the histories** from `x` under the robot's profile and the believed behaviour
 of the humans when `h` pursues `g`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`: the scalars, a field (implicit)
 * `σ`: the situation
 * `h`: the human whose goal is pursued
 * `g`: the goal
@@ -169,7 +167,7 @@ def law (σ : TickSit K) (h : σ.S.M) (g : σ.Γ) (x : σ.X) : FinDist K (List (
 /-- **the law of the hitting time** of the goal `g` of `h` from `x`: the image of `law` under
 `hitTime`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`: the scalars, a field (implicit)
 * `σ`: the situation
 * `h`: the human
 * `g`: the goal
@@ -182,7 +180,7 @@ def hitTimeLaw (σ : TickSit K) (h : σ.S.M) (g : σ.Γ) (x : σ.X) : FinDist K 
 /-- **the law of the next start state** from `x` when `h` pursues `g`: the landing state of the
 first move that ends an event (`x` itself if there is none).
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`: the scalars, a field (implicit)
 * `σ`: the situation
 * `h`: the human
 * `g`: the goal
@@ -195,7 +193,7 @@ def nextLaw (σ : TickSit K) (h : σ.S.M) (g : σ.Γ) (x : σ.X) : FinDist K σ.
 /-- **the duration of the event from a start state**: every draw at `x` has the duration `d`
 (its event time minus the time of `x`).
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`: the scalars, a field (implicit)
 * `σ`: the situation
 * `x`: the state
 * `d`: the duration, an integer
@@ -207,7 +205,7 @@ def EventDuration (σ : TickSit K) (x : σ.X) (d : ℤ) : Prop :=
 /-- **the goal is attained surely at the present time**: the hitting time is 0 on every history
 that the law charges.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`: the scalars, a field (implicit)
 * `σ`: the situation
 * `h`: the human
 * `g`: the goal
@@ -220,7 +218,7 @@ def AttainedNow (σ : TickSit K) (h : σ.S.M) (g : σ.Γ) (x : σ.X) : Prop :=
 /-- the capability of an object in the situation: `C.val` at the situation's world model, record
 and profile.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`: the scalars (implicit)
 * `σ`: the situation
 * `C`: the capability object (level C)
 * `h`: the human
@@ -234,7 +232,7 @@ def capv (σ : TickSit K) (C : GACObject K) (h : σ.S.M) (g : σ.Γ) (x : σ.X) 
 
 /-- the individual power of an object in the situation.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`: the scalars (implicit)
 * `σ`: the situation
 * `I`: the individual power object (level I)
 * `h`: the human
@@ -247,7 +245,7 @@ def ipv (σ : TickSit K) (I : IPObject K) (h : σ.S.M) (x : σ.X) : K :=
 /-- the present aggregate power of an object in the situation, over the counted humans (the
 record's `relevant`).
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`: the scalars (implicit)
 * `σ`: the situation
 * `P`: the aggregate object (level P)
 * `x`: the state
@@ -258,7 +256,7 @@ def ppv (σ : TickSit K) (P : PPObject K) (x : σ.X) : K :=
 
 /-- the trajectory-specific aggregate power of an object along a history.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`: the scalars (implicit)
 * `σ`: the situation
 * `T`: the trajectory-specific object (level T)
 * `x`: the state the history starts from
@@ -271,7 +269,7 @@ def tpv (σ : TickSit K) (T : TPObject K) (x : σ.X)
 
 /-- the long-term aggregate power of an object; the paths are generated by the same profile.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`: the scalars (implicit)
 * `σ`: the situation
 * `L`: the long-term object (level L)
 * `x`: the state
@@ -282,7 +280,7 @@ def lpv (σ : TickSit K) (L : LPObject K) (x : σ.X) : K :=
 
 /-- `hist` is a play from the start state `x`: a history that ends at a terminal state.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`: the scalars, a field (implicit)
 * `σ`: the situation
 * `x`: the state the play starts from
 * `hist`: the moves of the play
@@ -297,7 +295,7 @@ open Classical in
 /-- **the start states on the plays from `x`**: the states at which T and L, along the plays
 from `x`, read P.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`: the scalars, a field (implicit)
 * `σ`: the situation
 * `x`: the state the plays start from
 
@@ -309,7 +307,7 @@ noncomputable def playStarts (σ : TickSit K) (x : σ.X) : σ.X → Bool := fun 
 with its witnesses (`parStart`, `parTime`, `parEventTime`) and the product profile.  The robot
 and the counted humans are those of the first situation; the goal labels are pairs.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `σ₁`, `σ₂`: the two situations
 * `μ`: the matching of the movers of the first with those of the second
 * `κ`: the way back, from the movers of the second to those of the first
@@ -336,7 +334,7 @@ coverage at the start states with no pending draw and both components at start s
 (`parA_weak_of_persistent`); not at every start state of the product (`TickSit.Adm` of the
 product), where it can fail (`TickExample.PendingExample`).
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `σ₁`, `σ₂`: the two situations
 * `μ`, `κ`: the matching of movers and its way back
 
@@ -385,8 +383,7 @@ it**: in some admissible situation, for a goal of a counted human, at a start st
 goal that is not terminal and whose event has the duration `d`, the law of the capability at the
 next start state is `ℓ` and the capability is `c`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `C`: the capability object (level C)
 * `d`: the duration of the event
 * `ℓ`: the law of the capability at the next start state, a finite measure on the scalars
@@ -404,8 +401,7 @@ counted in units of time, in any two situations: for goals `g₁`, `g₂` of cou
 `h₂` at start states `x₁`, `x₂` of admissible situations `σ₁`, `σ₂`, equal laws of the hitting
 time give equal capabilities.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `C`: the capability object (level C) that the axiom constrains
 
 The result is the proposition that `C` meets (C1c) on the Tick domain. -/
@@ -420,8 +416,7 @@ def AxiomC1cTick (C : GACObject K) : Prop :=
 probability 0 (the capability with the weight 1), at the start states, for the goals of the
 counted humans, in every admissible situation.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `C`: the capability object (level C) that the axiom constrains
 
 The result is the proposition that `C` meets (C2a) on the Tick domain. -/
@@ -434,8 +429,7 @@ def AxiomC2aTick (C : GACObject K) : Prop :=
 /-- **(C3) read at states**: in the goal the capability is 1, outside it below 1 (at the start
 states, for the goals of the counted humans, in every admissible situation).
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `C`: the capability object (level C) that the axiom constrains
 
 The result is the proposition that `C` meets (C3) at states on the Tick domain. -/
@@ -449,8 +443,7 @@ def AxiomC3Tick (C : GACObject K) : Prop :=
 present time, and below 1 elsewhere (at the start states, for the goals of the counted humans,
 in every admissible situation).
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `C`: the capability object (level C) that the axiom constrains
 
 The result is the proposition that `C` meets (C3-t). -/
@@ -464,8 +457,7 @@ def AxiomC3t (C : GACObject K) : Prop :=
 situations, whatever the duration of the event: two realised steps (`TickGACStep`) with the
 same law `ℓ`, of durations `d` and `d'`, have the same capability.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `C`: the capability object (level C) that the axiom constrains
 
 The result is the proposition that `C` meets (C4a) on the Tick domain. -/
@@ -476,8 +468,7 @@ def AxiomC4aTick (C : GACObject K) : Prop :=
 /-- **(C4-t)**: one dependence on the law of the next capability for each duration: two realised
 steps with the same duration `d` and law `ℓ` have the same capability.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `C`: the capability object (level C) that the axiom constrains
 
 The result is the proposition that `C` meets (C4-t). -/
@@ -488,8 +479,7 @@ def AxiomC4t (C : GACObject K) : Prop :=
 shift of mass upwards, `RaisesLaw`) and continuous for the Lévy distance (`NearLaw`), on the
 realised steps of duration `d`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `C`: the capability object (level C) that the axiom constrains
 
 The result is the proposition that `C` meets (C5a) on the Tick domain. -/
@@ -524,8 +514,7 @@ def TickGACForm (C : GACObject ℝ) : Prop :=
 it**: in some admissible situation, a counted human with the listed goals `goals` has at some
 start state the multiset `m` of capabilities and the individual power `v`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `C`: the capability object (level C)
 * `I`: the individual power object (level I)
 * `m`: the profile of capabilities, a multiset of scalars
@@ -541,8 +530,7 @@ def TickIPAt (C : GACObject K) (I : IPObject K) (m : Multiset K) (v : K) :
 
 /-- **(I1a) on the Tick domain**: equal realised profiles give equal power (`TickIPAt`).
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `C`: the capability object (level C)
 * `I`: the individual power object (level I) that the axiom constrains
 
@@ -554,8 +542,7 @@ def AxiomI1aTick (C : GACObject K) (I : IPObject K) : Prop :=
 entries, at every realised profile (the values fill `[0, 1]`, Section 3.3); the nearness of two
 profiles is `NearProfile`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `C`: the capability object (level C)
 * `I`: the individual power object (level I) that the axiom constrains
 
@@ -569,8 +556,7 @@ def AxiomI2aTick (C : GACObject K) (I : IPObject K) : Prop :=
 /-- **(I4b) on the Tick domain**: one more entry 0 does not change the power (on realised
 profiles).
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `C`: the capability object (level C)
 * `I`: the individual power object (level I) that the axiom constrains
 
@@ -582,8 +568,7 @@ def AxiomI4bTick (C : GACObject K) (I : IPObject K) : Prop :=
 attainable one increases power: for `x < y` and `δ > 0`, the realised profile
 `{x − δ, y + δ} + r` has more power than `{x, y} + r`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `C`: the capability object (level C)
 * `I`: the individual power object (level I) that the axiom constrains
 
@@ -598,8 +583,7 @@ def AxiomI5aTick (C : GACObject K) (I : IPObject K) : Prop :=
 a random wait).  Inside: `σ`, `σ'` are admissible situations, `h`, `h'` counted humans, and
 `γ ∈ (0, 1)` the factor.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `C`: the capability object (level C)
 * `I`: the individual power object (level I) that the axiom constrains
 
@@ -615,8 +599,7 @@ def AxiomI6aTick (C : GACObject K) (I : IPObject K) : Prop :=
 profiles `k · {1} + x` and `k' · {1} + x'` (`x`, `x'` with entries below 1) and their scalings
 `k · {1} + γ x`, `k' · {1} + γ x'` by `γ ∈ (0, 1)`, the order of the powers is kept.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `C`: the capability object (level C)
 * `I`: the individual power object (level I) that the axiom constrains
 
@@ -633,8 +616,7 @@ def AxiomI6nTick (C : GACObject K) (I : IPObject K) : Prop :=
 /-- **scaled profiles are realised**: with a realised profile, every scaling of it by a factor in
 `(0, 1)` is realised (under weak coverage, by a delay with a random wait, Section 2.4).
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `C`: the capability object (level C)
 * `I`: the individual power object (level I)
 
@@ -665,8 +647,7 @@ def TickIPSumForm (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ) : P
 domain realises it**: in some admissible situation with counted humans, at some start state,
 the multiset of the individual powers of the counted humans is `m` and the aggregate is `v`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `I`: the individual power object (level I)
 * `P`: the aggregate object (level P)
 * `m`: the profile of individual powers, a multiset
@@ -682,8 +663,7 @@ times; the order of the aggregates is kept.  Inside: `σ`, `σ'` are admissible 
 counted humans, the capabilities at `x₁` are `γ` times those at `x₂` (and at `x₁'` those at
 `x₂'`), `γ ∈ (0, 1)`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `C`: the capability object (level C)
 * `P`: the aggregate object (level P) that the axiom constrains
 
@@ -722,7 +702,7 @@ def TickPPSumForm (I : IPObject ℝ) (P : PPObject ℝ) (f F : ℝ → ℝ) : Pr
 event has duration 0 and lands at terminal states) and component 1's next event has duration 1,
 at the same time: the states of the proviso of (PE2).
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`: the scalars, a field (implicit)
 * `σ₁`, `σ₂`: the two situations
 * `x₁`: the start state of the first
 * `r`: the start state of the second, at which it is decided at once
@@ -738,8 +718,7 @@ decided at once, at the states of the proviso, the individual powers add: for ad
 `σ₁`, `σ₂`, the matching `μ`, `κ`, a counted human `h` of `σ₁` and a `DecidedPair` `(x₁, r)`,
 `I_h` at `(x₁, r, fresh)` in the product is `I_h(x₁) + I_{μ h}(r)`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `I`: the individual power object (level I) that the axiom constrains
 
 The result is the proposition that `I` meets (I7-Z) on the Tick domain. -/
@@ -751,8 +730,7 @@ def AxiomI7Z (I : IPObject K) : Prop :=
 /-- **(P8-Z) on the Tick domain**: with one counted human, on the same products, the aggregates
 add: with `σ₁.humans = [h]`, `P` at `(x₁, r, fresh)` in the product is `P(x₁) + P(r)`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `P`: the aggregate object (level P) that the axiom constrains
 
 The result is the proposition that `P` meets (P8-Z) on the Tick domain. -/
@@ -767,7 +745,7 @@ def AxiomP8Z (P : PPObject K) : Prop :=
 /-- **the values at the start states of a play with their durations**: the duration of a start
 state is the time to the next one; the last (terminal) state counts one unit.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`: the scalars (implicit)
 * `X`: the states (implicit)
 * `v`: the value read at each state (for example P)
 * `t`: the time at the states
@@ -781,7 +759,7 @@ def tickPairs {X : Type} (v : X → K) (t : X → ℤ) : List X → List (K × �
 /-- **the tick sequence**: each value repeated once for each unit of time of its state; a state
 of duration 0 contributes nothing.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`: the scalars (implicit)
 * `ps`: the pairs (value, duration)
 
 The result is the list of the values, each repeated as often as its duration. -/
@@ -790,7 +768,7 @@ def ticks (ps : List (K × ℕ)) : List K := ps.flatMap fun p => List.replicate 
 /-- **the values of P at the ticks of a play** (the instant reading of ruling 62, with waits of
 0 or 1).
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`: the scalars (implicit)
 * `P`: the aggregate object (level P)
 * `σ`: the situation
 * `x`: the state the play starts from
@@ -805,7 +783,7 @@ def tickSeq (P : PPObject K) (σ : TickSit K) (x : σ.X)
 domain realises it**: some play of some admissible situation with counted humans has the pairs
 `ps` and the value `v` of T.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `P`: the aggregate object (level P)
 * `T`: the trajectory-specific object (level T)
 * `ps`: the pairs (value of P, duration) along the play
@@ -820,7 +798,7 @@ def TickTPAtW (P : PPObject K) (T : TPObject K) (ps : List (K × ℕ)) (v : K) :
 /-- the same against the tick sequence: some realised pairs `ps` (`TickTPAtW`) have the tick
 sequence `xs` and the value `v` of T.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `P`: the aggregate object (level P)
 * `T`: the trajectory-specific object (level T)
 * `xs`: the tick sequence of the values of P
@@ -834,7 +812,7 @@ def TickTPAt (P : PPObject K) (T : TPObject K) (xs : List K) (v : K) :
 /-- **(T1-w)**: T is one function of the pairs (value of P, duration): equal realised pairs give
 equal values of T.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `P`: the aggregate object (level P)
 * `T`: the trajectory-specific object (level T) that the axiom constrains
 
@@ -845,7 +823,7 @@ def AxiomT1w (P : PPObject K) (T : TPObject K) : Prop :=
 /-- **(T0-w)**: a state of duration 0 contributes nothing: removing a pair `(x, 0)` from
 realised pairs leaves the value of T unchanged.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `P`: the aggregate object (level P)
 * `T`: the trajectory-specific object (level T) that the axiom constrains
 
@@ -857,7 +835,7 @@ def AxiomT0w (P : PPObject K) (T : TPObject K) : Prop :=
 /-- **(T2-w)**: strictly increasing in one tick value, continuous jointly in the tick values
 (nearness of sequences `NearList`), on realised tick sequences.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `P`: the aggregate object (level P)
 * `T`: the trajectory-specific object (level T) that the axiom constrains
 
@@ -872,7 +850,7 @@ def AxiomT2w (P : PPObject K) (T : TPObject K) : Prop :=
 `a`, `a'` of the same length, the order of T at `a ++ z :: b` and `a' ++ z :: b'` is that at
 `a ++ z' :: b` and `a' ++ z' :: b'`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `P`: the aggregate object (level P)
 * `T`: the trajectory-specific object (level T) that the axiom constrains
 
@@ -886,7 +864,7 @@ def AxiomT3w (P : PPObject K) (T : TPObject K) : Prop :=
 /-- **(T4-w)**: a final tick with a value that grows without bound changes T less and less: for
 every `ε > 0` there is a bound `B` above which appending a tick `y` changes T by less than `ε`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `P`: the aggregate object (level P)
 * `T`: the trajectory-specific object (level T) that the axiom constrains
 
@@ -898,7 +876,7 @@ def AxiomT4w (P : PPObject K) (T : TPObject K) : Prop :=
 /-- **(T5-w)**: prepending a tick keeps the order: the order of T at `xs` and `ys` is that at
 `z :: xs` and `z :: ys`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `P`: the aggregate object (level P)
 * `T`: the trajectory-specific object (level T) that the axiom constrains
 
@@ -910,7 +888,7 @@ def AxiomT5w (P : PPObject K) (T : TPObject K) : Prop :=
 /-- **(T6-w)**: moving power to the first tick increases T: for `x < y`, T at `y :: x :: zs`
 exceeds T at `x :: y :: zs`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `P`: the aggregate object (level P)
 * `T`: the trajectory-specific object (level T) that the axiom constrains
 
@@ -922,7 +900,7 @@ def AxiomT6w (P : PPObject K) (T : TPObject K) : Prop :=
 /-- **(T7-w)**: shifting every tick value by `δ < 0` keeps the order (strict, from the
 unshifted to the shifted sequences).
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `P`: the aggregate object (level P)
 * `T`: the trajectory-specific object (level T) that the axiom constrains
 
@@ -935,7 +913,7 @@ def AxiomT7w (P : PPObject K) (T : TPObject K) : Prop :=
 /-- **one unit of time at a state**: every play from `x` ends at the time of `x` plus 1, after
 any events of duration 0 (the reading of "one-shot" of ruling 56).
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`: the scalars, a field (implicit)
 * `σ`: the situation
 * `x`: the state
 
@@ -980,7 +958,7 @@ the same time, and an admissible race product with weak coverage at the start st
 from the pair: T of a play of the product is the sum of T of the two component plays
 (`parHist₁`, `parHist₂`).
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `T`: the trajectory-specific object (level T) that the axiom constrains
 
 The result is the proposition that `T` meets (T8-w). -/
@@ -998,7 +976,7 @@ def AxiomT8w (T : TPObject K) : Prop :=
 /-- **(L5-w)**: under the conditions of (T8-w), L at the pair of states is the sum of L at the
 two states.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `L`: the long-term object (level L) that the axiom constrains
 
 The result is the proposition that `L` meets (L5-w). -/
@@ -1034,8 +1012,7 @@ the original, and so is L at the state.  The part at level T is not stated (see 
 Inside: `M` is the model, `A` the states before which the copy is inserted, `ar`, `ah` the single
 actions at the copies, and `πr`, `πh` the policies; `(s, b)` is a state of the refined model.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `[DecidableEq K]`: decidable equality of the scalars, which `TickModel.sit` needs
 * `C`, `I`, `P`, `L`: the objects of the levels C, I, P and L that the axiom constrains
 

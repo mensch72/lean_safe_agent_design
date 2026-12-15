@@ -237,8 +237,7 @@ of the Round domain (`RoundMember`), every human `h`, goal `g`, state `x` and ro
 the capability on the copy (`W.roundCopy`, `H.roundCopy`) at `(x, n)` is that on the member at
 `x`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `C`: the goal-attainment capability on the general layer (level C)
 
 The result is the proposition that `C` is unchanged by the copy on the Round domain. -/
@@ -249,8 +248,7 @@ def AxiomRoundCopyC (C : GACObject K) : Prop :=
 
 /-- **level I** of the candidate axiom: as `AxiomRoundCopyC`, for individual power at `(x, n)`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `I`: individual power on the general layer (level I)
 
 The result is the proposition that `I` is unchanged by the copy on the Round domain. -/
@@ -262,8 +260,7 @@ def AxiomRoundCopyI (I : IPObject K) : Prop :=
 /-- **level P**, with the counted humans of the record (`relevant`): as `AxiomRoundCopyC`, for
 present aggregate power at `(x, n)`.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `P`: present aggregate power on the general layer (level P)
 
 The result is the proposition that `P` is unchanged by the copy on the Round domain. -/
@@ -276,8 +273,7 @@ def AxiomRoundCopyP (P : PPObject K) : Prop :=
 `(x, n)` after the history `hist` of moves of the copy is that on the member at `x` after the
 history with the counts left out (`hist.map Move.fst`).
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `T`: trajectory-specific power on the general layer (level T)
 
 The result is the proposition that `T` is unchanged by the copy on the Round domain. -/
@@ -290,8 +286,7 @@ def AxiomRoundCopyT (T : TPObject K) : Prop :=
 /-- **level L** of the candidate axiom: as `AxiomRoundCopyC`, for long-term power at `(x, n)`,
 with the same profile `π` in both places where `L` takes one.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `L`: long-term power on the general layer (level L)
 
 The result is the proposition that `L` is unchanged by the copy on the Round domain. -/
@@ -304,8 +299,7 @@ def AxiomRoundCopyL (L : LPObject K) : Prop :=
 T and L, the values of the objects on the copy of a member of the Round domain are those on the
 member.
 
-* `K`, `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars, an ordered field
-  (implicit)
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `C`, `I`, `P`, `T`, `L`: the abstract objects of the five levels (capability, individual power,
   present aggregate, trajectory-specific and long-term power)
 
@@ -320,7 +314,6 @@ def AxiomRoundCopy (C : GACObject K) (I : IPObject K) (P : PPObject K) (T : TPOb
 `n + 1`, and the start states those `(x, n)` with `stage x = 0`.
 
 * `S`, `X`, `K`: the signature, the states and the scalars of the member (implicit)
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
 * `[DecidableEq X]`: equality of states is decidable, which the situation carries
 * `Γ`: the goal labels (implicit)
 * `W`: the world model of the member

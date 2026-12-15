@@ -294,10 +294,12 @@ namespace RoundExample
 
 /-- two humans who both choose `true` with probability 1/2 and both `false` with probability
 1/2 (the example of Section 3.1 of the specification; `true` stands for L).
+
 It has no parameters; the result is a weighted list of the joint actions of the two humans. -/
 def bothSame : FinDist ℚ (List Bool) := ⟨[([true, true], 1/2), ([false, false], 1/2)]⟩
 
 /-- two humans who choose unlike: (L, R) or (R, L) with probability 1/2 each.
+
 It has no parameters; the result is a weighted list of the joint actions of the two humans. -/
 def bothUnlike : FinDist ℚ (List Bool) := ⟨[([true, false], 1/2), ([false, true], 1/2)]⟩
 
@@ -321,6 +323,7 @@ example (s t : Fin 3) : (countingWeight (K := ℚ) [s, t]).entries = [(s, 1), (t
 /-- one robot and one human; from state 0 each chooses a side; state 1 is reached with
 probability 2/3 if the sides agree and 1/3 otherwise, state 2 with the rest; 1 and 2 are
 terminal.
+
 It has no parameters; the result is a form of the Round domain with one human, the states
 `Fin 3`, the actions `Bool` and the scalars ℚ. -/
 def form : RoundForm 1 (Fin 3) Bool Bool ℚ where
@@ -332,6 +335,7 @@ def form : RoundForm 1 (Fin 3) Bool Bool ℚ where
   rank := fun s => if s = 0 then 1 else 0
 
 /-- the image of `form`.
+
 It has no parameters; the result is the event game form `form.toGame`. -/
 def game : EventGameForm form.sig (RoundState (Fin 3) Bool Bool) ℚ :=
   form.toGame
@@ -345,6 +349,7 @@ policy for each human, `Fin 1 → Fin 3 → FinDist ℚ Bool`. -/
 def humanPol : Fin 1 → Fin 3 → FinDist ℚ Bool := fun _ _ => ⟨[(false, 2 / 3), (true, 1 / 3)]⟩
 
 /-- the paper's law of the next state from state 0: states 1 and 2 with probability 1/2 each.
+
 It has no parameters; the result is that equation of the denotations. -/
 theorem stepLaw_zero : (form.stepLaw robotPol (prodJoint humanPol) 0).toFinsupp
     = (⟨[(1, 1 / 2), (2, 1 / 2)]⟩ : FinDist ℚ (Fin 3)).toFinsupp :=
@@ -354,6 +359,7 @@ theorem stepLaw_zero : (form.stepLaw robotPol (prodJoint humanPol) 0).toFinsupp
 start of the round, under the closed policy (the robot follows its policy, the human the
 interpreted joint law), read at the state in which play ends, is the image of the paper's law of
 the next state (the example has one round, so the play ends at the next waypoint).
+
 It has no parameters; the result is that equation of the denotations. -/
 theorem pathLaw_eq_stepLaw :
     ((game.pathLawFrom
@@ -365,6 +371,7 @@ theorem pathLaw_eq_stepLaw :
 
 /-- every move from the listed states lands later in the list and lowers the rank (the check of
 the table evaluator, here a test of the rank of the image).
+
 It has no parameters; the result is that the Boolean check `closedB` returns `true`. -/
 theorem game_closed :
     game.closedB
@@ -374,6 +381,7 @@ theorem game_closed :
 
 /-- two humans, to test the order of their sub-moves: the transition kernel is not symmetric in
 the two humans' actions.
+
 It has no parameters; the result is a form of the Round domain with two humans. -/
 def form2 : RoundForm 2 (Fin 3) Bool Bool ℚ where
   terminal := fun s => decide (s ≠ 0)
@@ -386,6 +394,7 @@ def form2 : RoundForm 2 (Fin 3) Bool Bool ℚ where
   rank := fun s => if s = 0 then 1 else 0
 
 /-- the image of `form2`.
+
 It has no parameters; the result is the event game form `form2.toGame`. -/
 def game2 : EventGameForm form2.sig (RoundState (Fin 3) Bool Bool) ℚ :=
   form2.toGame
@@ -396,6 +405,7 @@ def humanPol2 : Fin 2 → Fin 3 → FinDist ℚ Bool := fun h _ =>
   if h = 0 then ⟨[(false, 2 / 3), (true, 1 / 3)]⟩ else ⟨[(false, 1 / 4), (true, 3 / 4)]⟩
 
 /-- the same comparison with two humans.
+
 It has no parameters; the result is that equation of the denotations. -/
 theorem pathLaw_eq_stepLaw2 :
     ((game2.pathLawFrom
@@ -406,6 +416,7 @@ theorem pathLaw_eq_stepLaw2 :
   (FinDist.equivB_iff _ _).1 (by decide +kernel)
 
 /-- the law of the next state with two humans, as a number: state 1 has probability 37/120.
+
 It has no parameters; the result is that equation of the denotations. -/
 theorem stepLaw2_zero : (form2.stepLaw robotPol (prodJoint humanPol2) 0).toFinsupp
     = (⟨[(1, 37 / 120), (2, 83 / 120)]⟩ : FinDist ℚ (Fin 3)).toFinsupp :=
@@ -414,6 +425,7 @@ theorem stepLaw2_zero : (form2.stepLaw robotPol (prodJoint humanPol2) 0).toFinsu
 /-- **a correlated joint law**: the two humans choose alike, (L, L) or (R, R) with probability
 1/2 each, which no product gives; the path law of the image under the interpreted joint law is
 again the image of the step law (the chain rule, in this example).
+
 It has no parameters; the result is that equation of the denotations. -/
 theorem pathLaw_eq_stepLaw_bothSame :
     ((game2.pathLawFrom

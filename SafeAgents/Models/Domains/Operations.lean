@@ -801,7 +801,8 @@ data; this is the named property of their relations.
 
 The result is a proposition, the conjunction of the fields. -/
 structure GameSig.IsMatching (S₁ S₂ : GameSig) (μ : S₁.M → S₂.M) (κ : S₂.M → S₁.M) : Prop where
-  /-- different movers are matched with different movers -/
+  /-- the map back undoes the matching: `κ (μ i) = i` for every mover `i` of `S₁`; hence
+  different movers are matched with different movers (`GameSig.IsMatching.injective`) -/
   back_to : ∀ i, κ (μ i) = i
   /-- every player of the second signature is matched -/
   to_back : ∀ j, S₂.kind j = Kind.player → μ (κ j) = j
