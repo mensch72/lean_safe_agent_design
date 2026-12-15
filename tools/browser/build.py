@@ -316,6 +316,411 @@ def plain(via):
     return all(c == "∧" for c in via)
 
 
+# ---- Arguments and their roles (ruling 102 of DECISIONS.md) --------------------------------
+#
+# An argument of the dump is `[name, kind, type, links, head]` (kind `e` explicit, `i` implicit,
+# `s` strict implicit, `c` instance; name `""` for an anonymous binder). `roles` appends the
+# entry of the docstring's argument list as a sixth element (`""` if there is none); a field of
+# `fieldArgs` has its own docstring there already.
+
+ITEM = re.compile(r"^\s*[*+-]\s+(.*)$")
+ENTRY = re.compile(r"^((?:`[^`]+`\s*(?:,|\band\b)?\s*)+)(?::|—|–|-)\s*(.*)$", re.S)
+RESULT = re.compile(r"^\s*(?:[*+-]\s+)?(?:the result|result\b|returns\b|the value\b)", re.I)
+INST_NAME = re.compile(r"inst(_\d+)?")
+
+
+def norm(s):
+    return " ".join(s.split())
+
+
+def list_items(doc):
+    """The items of the Markdown lists of a docstring (outside code blocks), with their
+    continuation lines joined."""
+    items, cur, code = [], None, False
+    for line in doc.split("\n"):
+        if line.strip().startswith("```"):
+            code, cur = not code, None
+            continue
+        if code:
+            continue
+        m = ITEM.match(line)
+        if m:
+            cur = [m.group(1)]
+            items.append(cur)
+        elif cur is not None and line.strip() and line[:1] in (" ", "\t"):
+            cur.append(line.strip())
+        else:
+            cur = None
+    return [" ".join(x).strip() for x in items]
+
+
+def result_sentence(doc):
+    """The sentence of a docstring on the result ("The result is ..."), or ""."""
+    for part in re.split(r"(?<=[.!?])\s+|\n\s*\n", doc):
+        if RESULT.match(part):
+            return norm(re.sub(r"^\s*[*+-]\s+", "", part))
+    return ""
+
+
+def first_sentence(doc):
+    d = norm(doc)
+    m = re.match(r"(.+?[.!?])(?=\s|$)", d)
+    s = m.group(1) if m else d
+    return s if len(s) <= 240 else s[:240] + " …"
+
+
+def anonymous_inst(a):
+    return a[1] == "c" and (not a[0] or INST_NAME.fullmatch(a[0]))
+
+
+def arg_label(a):
+    """How the page and the checker name an argument: its binder name, or `[type]` for an
+    instance without a name of its own."""
+    return f"[{a[2]}]" if anonymous_inst(a) else a[0] or "(anonymous)"
+
+
+def parse_argdoc(doc, args, start=0):
+    """The entries of a docstring's argument list for `args[start:]`: one text per argument
+    (`""` without an entry), and the cases that do not fit the convention."""
+    entries, issues = [""] * len(args), []
+    named = {}
+    for i in range(start, len(args)):
+        if args[i][0] and not anonymous_inst(args[i]):
+            named.setdefault(args[i][0], i)
+    insts = [i for i in range(start, len(args)) if args[i][1] == "c"]
+    for item in list_items(doc or ""):
+        m = ENTRY.match(item)
+        if not m:
+            continue
+        text = m.group(2).strip()
+        for tok in re.findall(r"`([^`]+)`", m.group(1)):
+            t, hit = tok.strip(), None
+            if t.startswith("[") and t.endswith("]"):
+                inner = norm(t[1:-1])
+                if ":" in inner:                       # `[h : C x]`
+                    nm, inner = (x.strip() for x in inner.split(":", 1))
+                    hit = named.get(nm)
+                if hit is None:
+                    free = [i for i in insts if not entries[i]]
+                    exact = [i for i in free if norm(args[i][2]) == inner]
+                    cls = inner.split()[:1]
+                    same = [i for i in insts if norm(args[i][2]).split()[:1] == cls]
+                    hit = exact[0] if exact else same[0] if len(same) == 1 else None
+            else:
+                hit = named.get(t)
+            if hit is None:
+                issues.append(f"`{t}`: no argument of this name or class")
+            elif entries[hit]:
+                issues.append(f"`{t}`: a second entry for the same argument")
+            else:
+                entries[hit] = text
+    return entries, issues
+
+
+def roles(decls, by_name):
+    """Add the docstring entries to the arguments and record, per declaration, the arguments
+    that the convention asks an entry for and that have none (`argMissing`), the sentence on the
+    result (`resDoc`) and the cases that do not fit (`argIssues`)."""
+    for d in decls:
+        if "args" not in d:
+            continue
+        k, args = d["kind"], d["args"]
+        start = d.get("nParams", 0) if k == "constructor" else 0
+        entries, issues = parse_argdoc(d.get("doc", ""), args, start)
+        for a, e in zip(args, entries):
+            a.append(e)
+        parent = by_name.get(d["name"].rsplit(".", 1)[0]) if k == "constructor" else None
+        if k == "field" or (parent is not None and "fieldArgs" in parent):
+            need = []                    # a projection, or the constructor of a structure
+        else:
+            need = range(start, len(args))
+        missing = [arg_label(args[i]) for i in need if not args[i][5]]
+        missing += [f"field {f[0]}" for f in d.get("fieldArgs", []) if not f[5]]
+        for c in d.get("ctorArgs", []):
+            ents, _ = parse_argdoc(c[1], c[2])
+            for a, e in zip(c[2], ents):
+                a.append(e)
+        d["argNeed"] = len(need) + len(d.get("fieldArgs", []))
+        d["argMissing"] = missing
+        d["resDoc"] = result_sentence(d.get("doc", ""))
+        if issues:
+            d["argIssues"] = issues
+    return decls
+
+
+# ---- Source text, highlighted and linked ---------------------------------------------------
+#
+# The links of the source text come from the `.ilean` file that Lean writes beside each compiled
+# module: the position of every reference to a constant, as the elaborator resolved it
+# (namespaces, `open`, dotted access, `simp` lemmas), the information the editor uses for
+# "go to definition". Names in backticks in comments are resolved by name: among the constants
+# that the enclosing declaration uses (`consts` of the dump), then those the file uses, then the
+# project's declarations, each only if exactly one name matches.
+
+KEYWORDS = set("""
+theorem lemma def abbrev instance structure class inductive where extends deriving namespace
+section end open variable universe import noncomputable private protected partial unsafe mutual
+example axiom opaque fun let have show from by at with match if then else do return calc for in
+obtain intro intros exact apply refine rw rwa simp simp_all simpa simp_rw omega decide constructor
+cases rcases induction use unfold norm_num linarith nlinarith positivity field_simp ring ring_nf
+aesop tauto contradiction exfalso rintro ext funext congr gcongr specialize subst by_contra
+by_cases push_neg split_ifs split left right convert change exacts all_goals any_goals first try
+repeat next case haveI letI set notation infixl infixr prefix postfix macro syntax scoped local
+attribute export termination_by decreasing_by Type Prop Sort sorry fun_prop norm_cast push_cast
+exact_mod_cast filter_upwards refine' nomatch nofun suffices assumption trivial native_decide only
+using generalizing
+""".split())
+NOTATION = {"ℝ": "Real", "ℚ": "Rat", "ℕ": "Nat", "ℤ": "Int", "ℂ": "Complex"}
+_ST = "A-Za-z_\u00c0-\u024f\u0370-\u039f\u03a1\u03a2\u03a4-\u03ba\u03bc-\u03ff\u1f00-\u1fff" \
+      "\u2100-\u214f\U0001d400-\U0001d7ff"
+_RE = _ST + "0-9'!?\u2070-\u209c\u1d62-\u1d6a"
+_PART = f"(?:«[^»]*»|[{_ST}][{_RE}]*)"
+IDENT = re.compile(f"{_PART}(?:\\.{_PART})*")
+TOKEN = re.compile(f"(?P<id>{_PART}(?:\\.{_PART})*)|(?P<str>\"(?:\\\\.|[^\"\\\\])*\"?)"
+                   f"|(?P<chr>'(?:\\\\.|[^\\\\'])')|(?P<note>[ℝℚℕℤℂ])")
+PRIVATE = re.compile(r"^_private\.(?:.*?)\.\d+\.")
+
+
+def user_name(n):
+    return PRIVATE.sub("", n)
+
+
+def utf16_columns(line):
+    """Map from UTF-16 offsets (the columns of `.ilean`) to character offsets, or None if
+    they agree."""
+    if all(ord(c) < 0x10000 for c in line):
+        return None
+    m, u = {}, 0
+    for i, c in enumerate(line):
+        m[u] = i
+        u += 2 if ord(c) >= 0x10000 else 1
+    m[u] = len(line)
+    return m
+
+
+def scan(lines):
+    """Comments (`c`; `d` for documentation comments), strings (`s`), keywords (`k`) and the
+    identifiers of the code, per line: lists of [start, end, class]; nested `/- -/` counted."""
+    out, ids = [], []
+    depth, kind = 0, "c"
+    for s in lines:
+        spans, idl, i, n = [], [], 0, len(s)
+        while i < n:
+            if depth:
+                j = i
+                while j < n and depth:
+                    if s.startswith("/-", j):
+                        depth, j = depth + 1, j + 2
+                    elif s.startswith("-/", j):
+                        depth, j = depth - 1, j + 2
+                    else:
+                        j += 1
+                spans.append([i, j, kind])
+                i = j
+                continue
+            if s.startswith("--", i):
+                spans.append([i, n, "c"])
+                break
+            if s.startswith("/-", i):
+                kind = "d" if s.startswith(("/--", "/-!"), i) else "c"
+                depth = 1
+                j = i + 2
+                while j < n and depth:
+                    if s.startswith("/-", j):
+                        depth, j = depth + 1, j + 2
+                    elif s.startswith("-/", j):
+                        depth, j = depth - 1, j + 2
+                    else:
+                        j += 1
+                spans.append([i, j, kind])
+                i = j
+                continue
+            m = TOKEN.match(s, i)
+            if not m or (m.group("chr") and i and IDENT.match(s[i - 1])):
+                i += 1
+                continue
+            if m.group("id"):
+                w = m.group("id")
+                if w in KEYWORDS:
+                    spans.append([i, m.end(), "k"])
+                else:
+                    idl.append([i, m.end(), w])
+            elif m.group("note"):
+                idl.append([i, m.end(), m.group("note")])
+            else:
+                spans.append([i, m.end(), "s"])
+            i = m.end()
+        out.append(spans)
+        ids.append(idl)
+    return out, ids
+
+
+def overlay(base, links):
+    """Non-overlapping spans: the links, and the base spans outside them (a keyword that a link
+    touches is dropped; a comment is cut around the links in it)."""
+    if not links:
+        return base
+    out = list(links)
+    for a, b, cls in base:
+        cut = [(x[0], x[1]) for x in links if x[0] < b and x[1] > a]
+        if not cut:
+            out.append([a, b, cls])
+        elif cls in ("c", "d"):
+            p = a
+            for x, y in sorted(cut):
+                if x > p:
+                    out.append([p, x, cls])
+                p = max(p, y)
+            if p < b:
+                out.append([p, b, cls])
+    return sorted(out)
+
+
+class Resolver:
+    """Names of the project for the links of the source: the listed declarations, by full name
+    and by ending."""
+
+    def __init__(self, decls, generated):
+        self.listed = {d["name"] for d in decls}
+        self.known = self.listed | set(generated)
+        self.ending = {}
+        for n in self.listed:
+            parts = n.split(".")
+            for k in range(1, len(parts)):
+                self.ending.setdefault(".".join(parts[k:]), set()).add(n)
+
+    def target(self, name, project):
+        """The listed declaration a project constant belongs to (a generated name such as
+        `Foo.rec` to `Foo`), or the name itself for a constant outside the project."""
+        if not project and name not in self.known:
+            return name, False
+        n = name
+        while n and n not in self.listed:
+            n = n.rpartition(".")[0]
+        return (n or None), True
+
+    def by_name(self, tok, *candidates):
+        short = len(tok) <= 2              # `F`, `f`: by full name only, never by ending
+        for cs in candidates:
+            hit = {c for c in cs if c == tok or (not short and c.endswith("." + tok))}
+            if len(hit) == 1:
+                c = hit.pop()
+                return self.target(c, c in self.known)
+            if hit:
+                return None, False
+        if tok in self.listed:
+            return tok, True
+        hit = self.ending.get(tok, ()) if not short else ()
+        return (next(iter(hit)), True) if len(hit) == 1 else (None, False)
+
+
+def source_payload(module, text, ilean, file_decls, res, project_prefixes):
+    """The source of one module for the page: its lines, the spans per line
+    (`[start, end, class]`, links `[start, end, "l", target]`), the targets (`[name, 1]` for a
+    declaration of the project, `[name, 0]` for a constant outside it) and the declarations with
+    their lines. Columns count characters."""
+    lines = text.split("\n")
+    base, idents = scan(lines)
+    targets, tindex = [], {}
+
+    def tid(name, project):
+        key = (name, project)
+        if key not in tindex:
+            tindex[key] = len(targets)
+            targets.append([name, 1 if project else 0])
+        return tindex[key]
+
+    links = [[] for _ in lines]
+    file_consts = set()
+    refs = (ilean or {}).get("references", {})
+    for key, v in refs.items():
+        try:
+            c = json.loads(key).get("c")
+        except ValueError:
+            c = None
+        if not c:
+            continue
+        project = any(c["m"] == p or c["m"].startswith(p + ".") for p in project_prefixes)
+        name, project = res.target(user_name(c["n"]), project)
+        if not name:
+            continue
+        file_consts.add(name)
+        ranges = [u[:4] for u in v.get("usages", [])]
+        if v.get("definition"):
+            ranges.append(v["definition"][:4])
+        for l0, c0, l1, c1 in ranges:
+            if l0 != l1 or l0 >= len(lines):
+                continue
+            m = utf16_columns(lines[l0])
+            a, b = (c0, c1) if m is None else (m.get(c0, c0), m.get(c1, c1))
+            links[l0].append([a, b, "l", tid(name, project)])
+    decl_at = []
+    for d in file_decls:
+        if d.get("firstLine"):
+            decl_at.append((d["firstLine"] - 1, d["lastLine"] - 1, d))
+    for ln, s in enumerate(lines):
+        for a, b, w in idents[ln]:
+            if w in NOTATION and not any(x[0] < b and x[1] > a for x in links[ln]):
+                links[ln].append([a, b, "l", tid(NOTATION[w], False)])
+        for a, b, cls in base[ln]:
+            if cls not in ("c", "d"):
+                continue
+            for m in re.finditer(r"`([^`\n]+)`", s[a:b]):
+                tok = m.group(1).strip()
+                if not IDENT.fullmatch(tok):
+                    continue
+                enclosing = [d.get("consts", []) for f, l, d in decl_at if f <= ln <= l]
+                name, project = res.by_name(tok, *enclosing, file_consts)
+                if name:
+                    x = a + m.start(1)
+                    links[ln].append([x, x + len(m.group(1)), "l", tid(name, project)])
+    spans = []
+    for ln in range(len(lines)):
+        ls = sorted(links[ln])
+        keep, end = [], -1
+        for x in ls:                                     # first of overlapping references
+            if x[0] >= end and x[1] > x[0]:
+                keep.append(x)
+                end = x[1]
+        spans.append(overlay(base[ln], keep))
+    decl_lines = [[d["name"], d["firstLine"], d.get("line", d["firstLine"]), d["lastLine"]]
+                  for d in file_decls if d.get("firstLine")]
+    return {"lines": lines, "spans": spans, "targets": targets, "decls": decl_lines}
+
+
+def write_sources(out, libs, decls, generated):
+    """`data/src/<module>.js` for every module of a library whose sources are shown."""
+    folder = out / "data" / "src"
+    folder.mkdir(parents=True, exist_ok=True)
+    res = Resolver(decls, generated)
+    by_module = {}
+    for d in decls:
+        by_module.setdefault(d["module"], []).append(d)
+    written, total = set(), 0
+    for name, (raw, _) in libs.items():
+        if not LIBRARIES.get(name, {}).get("sources", True):
+            continue
+        for m in raw["modules"]:
+            src = REPO / module_file(m)
+            if not src.is_file():
+                continue
+            il = OLEAN_DIR / (module_file(m)[:-len(".lean")] + ".ilean")
+            ilean = json.loads(il.read_text(encoding="utf-8")) if il.is_file() else None
+            payload = source_payload(m, src.read_text(encoding="utf-8"), ilean,
+                                     by_module.get(m, []), res, PROJECT)
+            payload["ilean"] = ilean is not None
+            data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+            data = data.replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+            text = f"window.__browserSrc({json.dumps(m)},{data});\n"
+            (folder / f"{m}.js").write_text(text, encoding="utf-8")
+            written.add(f"{m}.js")
+            total += len(text.encode())
+    for old in folder.glob("*.js"):
+        if old.name not in written:
+            old.unlink()
+    return len(written), total
+
+
 # ---- Derived edges: claims and verdicts ----------------------------------------------------
 
 def claims_of(decls, by_name):
@@ -634,7 +1039,7 @@ def cite(d):
     return f"`{d['name']}` (`{where}`)"
 
 
-def write_summary(path, meta, decls, generated, warnings, arch, ledger, matrices):
+def write_summary(path, meta, decls, generated, warnings, arch, ledger, matrices, all_decls=()):
     kinds = {}
     files = {}
     for d in decls:
@@ -695,8 +1100,95 @@ def write_summary(path, meta, decls, generated, warnings, arch, ledger, matrices
     out += ["", "## Verdict matrices", "", "| Matrix | Rows | Columns | Filled cells |", "|---|---:|---:|---:|"]
     out += [f"| {m['title']} | {len(m['rows'])} | {len(m['columns'])} | {len(m['cells'])} |"
             for m in matrices]
+    out += argument_summary(decls, all_decls)
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
     return len(direct), len(indirect), len(added)
+
+
+def argument_summary(decls, all_decls):
+    """The coverage of the argument documentation (ruling 102), per library and per file."""
+    def count(ds):
+        ds = [d for d in ds if "args" in d]
+        need = sum(d["argNeed"] for d in ds)
+        miss = sum(len(d["argMissing"]) for d in ds)
+        no_role = sum(1 for d in ds for a in argument_list(d) if not a[5] and not a[4])
+        return len(ds), need, miss, no_role, sum(1 for d in ds if d["argMissing"])
+
+    out = ["", "## Argument documentation (ruling 102)", ""]
+    out.append("Arguments that the convention asks a docstring entry for: every argument of a "
+               "declaration (implicit, instance and section variables included), the arguments "
+               "of a constructor after the parameters, and every field of a structure (its own "
+               "docstring); projections and the constructor of a structure need none. \"Without "
+               "a role\" counts those that have neither an entry nor a head constant in their "
+               "type whose docstring could stand in. `scripts/check_argdocs.py` lists them.")
+    out += ["", "| Library | Declarations | Arguments | Without an entry | Without a role | "
+            "Declarations with a gap |", "|---|---:|---:|---:|---:|---:|"]
+    libs = {}
+    for d in all_decls or decls:
+        libs.setdefault(d.get("lib", "?"), []).append(d)
+    for lib, ds in libs.items():
+        n, need, miss, no_role, gaps = count(ds)
+        out.append(f"| {lib} | {n} | {need} | {miss} | {no_role} | {gaps} |" if n else
+                   f"| {lib} | not recorded (cached dump of an earlier `Dump.lean`) | | | | |")
+    files = {}
+    for d in decls:
+        files.setdefault(d["file"], []).append(d)
+    out += ["", "| File | Arguments | Without an entry | Without a role |", "|---|---:|---:|---:|"]
+    for f, ds in sorted(files.items()):
+        _, need, miss, no_role, _ = count(ds)
+        out.append(f"| `{f}` | {need} | {miss} | {no_role} |")
+    issues = [(d, x) for d in decls for x in d.get("argIssues", [])]
+    out += ["", f"### Entries that do not fit the convention ({len(issues)})", ""]
+    out += [f"- {cite(d)}: {x}" for d, x in issues[:200]] or ["None."]
+    return out
+
+
+def argument_list(d):
+    """The arguments of a record that need an entry (see `roles`), with the fields."""
+    k, args = d["kind"], d.get("args", [])
+    if k == "field" or d["argNeed"] == 0:
+        return []
+    start = d.get("nParams", 0) if k == "constructor" else 0
+    return args[start:] + d.get("fieldArgs", [])
+
+
+def for_json(d):
+    """A record for `decls.json`: without the used constants and the links of printed types
+    (the page has them in its shards)."""
+    d = {k: v for k, v in d.items() if k not in ("consts", "typeLinks")}
+    strip = lambda a: a[:3] + [[]] + a[4:]
+    for k in ("args", "fieldArgs"):
+        if k in d:
+            d[k] = [strip(a) for a in d[k]]
+    if "res" in d:
+        d["res"] = [d["res"][0], [], d["res"][2]]
+    if "ctorArgs" in d:
+        d["ctorArgs"] = [[c[0], c[1], [strip(a) for a in c[2]]] for c in d["ctorArgs"]]
+    return d
+
+
+def link_tables(mine, head_docs, known):
+    """For the shard of a library: the first sentence of the documentation of each head constant
+    of an argument type (`heads`), and the linked constants that are not declarations of the
+    project (`ext`, linked to the Mathlib documentation)."""
+    heads, ext = set(), set()
+
+    def see(a):
+        if a[4]:
+            heads.add(a[4])
+        ext.update(x[2] for x in a[3] if x[2] not in known)
+
+    for d in mine:
+        for a in d.get("args", []) + d.get("fieldArgs", []):
+            see(a)
+        for c in d.get("ctorArgs", []):
+            for a in c[2]:
+                see(a)
+        if "res" in d:
+            ext.update(x[2] for x in d["res"][1] if x[2] not in known)
+        ext.update(x[2] for x in d.get("typeLinks", []) if x[2] not in known)
+    return {"heads": {h: first_sentence(head_docs[h]) for h in sorted(heads) if h in head_docs},
+            "ext": sorted(ext)}
 
 
 # ---- Main ----------------------------------------------------------------------------------
@@ -779,17 +1271,21 @@ def main():
         json_libs = [n for n in libs if LIBRARIES[n].get("declsJson")]
 
     warnings = [w for _, info in libs.values() for w in info["warnings"]]
-    decls, generated = [], []
+    decls, generated, all_generated = [], [], []
     for name, (raw, _) in libs.items():
         for d in raw["decls"]:
             d["lib"] = name
         decls += raw["decls"]
+        all_generated += raw["generated"]
         if name in json_libs:
             generated += raw["generated"]
     decls = enrich(decls)
     by_name = {}
     for d in decls:
         by_name.setdefault(d["name"], d)
+    roles(decls, by_name)
+    n_src, src_bytes = write_sources(out, libs, decls, all_generated)
+    known = {d["name"] for d in decls} | set(all_generated)
 
     ledger = claims_of(decls, by_name)
     matrices = verdict_matrices(decls)
@@ -837,8 +1333,8 @@ def main():
 
     # decls.json: one record per line, so that diffs between two builds stay readable.
     lines = ["{", '"meta": ' + json.dumps(meta, ensure_ascii=False) + ",", '"decls": [']
-    lines += [json.dumps(compact(d), ensure_ascii=False, sort_keys=True) + ("," if i + 1 < len(json_decls) else "")
-              for i, d in enumerate(json_decls)]
+    lines += [json.dumps(compact(for_json(d)), ensure_ascii=False, sort_keys=True)
+              + ("," if i + 1 < len(json_decls) else "") for i, d in enumerate(json_decls)]
     lines += ["],", '"generated": ' + json.dumps(generated, ensure_ascii=False), "}"]
     (out / "decls.json").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -847,9 +1343,11 @@ def main():
     for old in (out / "data").glob("*.js"):
         if old.stem not in libs:
             old.unlink()
-    for name in libs:
-        payload = {"decls": [compact({k: v for k, v in d.items() if k not in ("lib", "file")})
-                             for d in decls if d["lib"] == name]}
+    for name, (raw, _) in libs.items():
+        mine = [d for d in decls if d["lib"] == name]
+        payload = {"decls": [compact({k: v for k, v in d.items() if k not in ("lib", "file", "consts")})
+                             for d in mine]}
+        payload.update(link_tables(mine, raw.get("headDocs", {}), known))
         text = shard_js(name, payload)
         (out / "data" / f"{name}.js").write_text(text, encoding="utf-8")
         shard_sizes[name] = len(text.encode())
@@ -864,6 +1362,8 @@ def main():
                          "modules": len(raw["modules"]), "stale": len(info["stale"]),
                          "seconds": info.get("seconds"), "peakMB": info.get("peakMB"),
                          "bytes": shard_sizes[name], "cachedOnly": bool(info.get("cachedOnly")),
+                         "sources": conf.get("sources", True),
+                         "args": any("args" in d for d in raw["decls"]),
                          "made": info.get("made")})
     page_meta = {k: v for k, v in meta.items() if k not in ("sources", "modules", "files", "kinds")}
     page_meta.update(libraries=lib_info, warnings=warnings,
@@ -879,7 +1379,7 @@ def main():
     (out / "index.html").write_text(page, encoding="utf-8")
 
     n_direct, n_indirect, n_added = write_summary(out / "summary.md", meta, json_decls, generated,
-                                                  warnings, arch, ledger, matrices)
+                                                  warnings, arch, ledger, matrices, decls)
 
     for w in warnings:
         print(f"warning: {w}")
@@ -892,7 +1392,12 @@ def main():
     print(f"layer check: {len(arch['problems'])} problems; claims: {len(ledger)}; verdict cells: "
           + ", ".join(f"{m['id']} {len(m['cells'])}" for m in matrices)
           + f"; document references: {len(refs)} in {len(docs)} documents")
-    print(f"wrote {out / 'index.html'}, {out / 'data'}/*.js, {out / 'decls.json'}, {out / 'summary.md'}")
+    need = sum(d.get("argNeed", 0) for d in json_decls)
+    miss = sum(len(d.get("argMissing", [])) for d in json_decls)
+    print(f"arguments ({', '.join(json_libs)}): {need} that need an entry, {miss} without one; "
+          f"sources of {n_src} modules, {src_bytes / 1e6:.1f} MB")
+    print(f"wrote {out / 'index.html'}, {out / 'data'}/*.js, {out / 'data' / 'src'}/*.js, "
+          f"{out / 'decls.json'}, {out / 'summary.md'}")
     return 1 if args.strict and n_added else 0
 
 

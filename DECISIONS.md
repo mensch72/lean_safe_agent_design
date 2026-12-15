@@ -2495,6 +2495,11 @@ docstrings only, with a check that every compiled declaration is unchanged), the
 `Responsibility`, a copy never edited, is not. The browser shows each argument's role from the
 list, or else from the docstring of its type, marked as such.
 
+Applied (15 December 2026, agent BRW2): the browser shows each declaration's whole source with
+names linked from the compiler's `.ilean` references, the module file view, and "Arguments and
+result" with the roles of ruling 102 (fallback: the type head's docstring, marked); docstrings are
+rendered as Markdown; `scripts/check_argdocs.py` lists the parameters without an entry.
+
 ### Ruling 103. A combined first theorem of IP on the Round domain (point 3 of Section 8 of `notes/phase-a-ip-findings.md`)
 
 Ruled on 15 December 2026. The user chose S3N's recommendation (a): `FirstTheoremIPRound`, parts 1

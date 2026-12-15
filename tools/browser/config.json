@@ -23,7 +23,7 @@
      "declsJson": false,
      "about": "the responsibility library of Heitzig and Hiller, migrated unchanged"},
     {"name": "RevealingGoals", "namespace": "RevealingGoals", "default": false, "load": false,
-     "declsJson": false,
+     "declsJson": false, "sources": false,
      "about": "the copied goal-revelation development; dumped only on request"}
   ],
 

@@ -24,6 +24,7 @@ The output is one JSON object with the fields
   `imports`    for every given module, the modules it imports directly,
   `decls`      one record per declaration written in a source file (see `record` below), one per
                line,
+  `headDocs`   the documentation of the head constants of argument types (`argsRecord`),
   `generated`  names of declarations that Lean generated without a source position of their own
                (recursors, `injEq`, `eq_def`, ...); they exist but cannot be cited by line.
 
@@ -154,15 +155,6 @@ def kindOf (env : Environment) (n : Name) (ci : ConstantInfo) : String :=
   | .opaqueInfo _ => "opaque"
   | .recInfo _ => "recursor"
   | .quotInfo _ => "quotient"
-
-/-- Pretty-printed type, cut after `cfg.cap` characters. The flag says whether it was cut. -/
-def typeString (cfg : Config) (e : Expr) : MetaM (String × Bool) := do
-  let s ← try
-      pure ((← ppExpr e).pretty (width := 100))
-    catch _ =>
-      pure "<pretty-printing failed>"
-  if s.length ≤ cfg.cap then return (s, false)
-  return ((s.take cfg.cap).toString ++ " …", true)
 
 /-- Source file of a module, relative to the repository root. -/
 def fileOf (mod : Name) : String :=
@@ -427,18 +419,182 @@ def analysis (env : Environment) (n : Name) (ci : ConstantInfo) : MetaM (List (S
   if isInstanceCore env n then out := out ++ (← instanceRecord env ci.type)
   return out
 
+/-! ### Arguments, with names, kinds, types and links
+
+A pretty-printed type comes with *links*: `[start, end, constant]` for the text of the output
+(counted in characters) that denotes a constant, read from the tags of the pretty-printer, the
+same information the editor uses for hovering. The text of a notation (`→₀`, `•`, `≤`) is linked
+to the head constant of the application it prints. -/
+
+/-- The constant a tag of the pretty-printer output denotes: the constant itself, or the head
+constant of an application (for the text of a notation); none for variables and sorts. -/
+def tagConst (infos : PrettyPrinter.InfoPerPos) (n : Nat) : Option Name :=
+  match infos.get? n with
+  | some (.ofTermInfo ti) =>
+    let e := ti.expr.consumeMData
+    match e with
+    | .const c _ => some c
+    | _ => e.getAppFn.consumeMData.constName?
+  | _ => none
+
+/-- Text that is never linked on its own: blanks, brackets and separators. -/
+def plainChar (ch : Char) : Bool := " \n()[]{},:".contains ch
+
+/-- The text of a tagged output, with its length and the links of its pieces. -/
+partial def flatten (infos : PrettyPrinter.InfoPerPos) (link : Option Name) :
+    Widget.TaggedText (Nat × Nat) → StateM (String × Nat × Array (Nat × Nat × Name)) Unit
+  | .text s => modify fun (acc, len, ls) =>
+    let len' := len + s.length
+    -- the link covers the text without the blanks and brackets around it (`(WaitLaw ` → `WaitLaw`)
+    let cs := s.toList
+    let lead := (cs.takeWhile plainChar).length
+    let trail := (cs.reverse.takeWhile plainChar).length
+    match link with
+    | some c =>
+      (acc ++ s, len', if lead < cs.length then ls.push (len + lead, len' - trail, c) else ls)
+    | none => (acc ++ s, len', ls)
+  | .append xs => xs.forM (flatten infos link)
+  | .tag (n, _) t => flatten infos (tagConst infos n) t
+
+/-- Pretty-printed expression with its links, cut after `cap` characters (the flag says whether
+it was cut); in the local context of the caller, so that bound variables print by name. -/
+def ppLinkedRaw (cap : Nat) (e : Expr) : MetaM (String × Array (Nat × Nat × Name) × Bool) := do
+  try
+    let f ← ppExprWithInfos e
+    let tt := Widget.TaggedText.prettyTagged f.fmt (w := 100)
+    let ((), (s, len, ls)) := (flatten f.infos none tt).run ("", 0, #[])
+    let cut := len > cap
+    let s := if cut then (s.take cap).toString ++ " …" else s
+    return (s, ls.filter fun (_, b, _) => b ≤ cap, cut)
+  catch _ => return ("<pretty-printing failed>", #[], false)
+
+def linksJson (ls : Array (Nat × Nat × Name)) : Json :=
+  Json.arr (ls.map fun (a, b, c) => Json.arr #[toJson a, toJson b, toJson (shown c).toString])
+
+def ppLinked (cap : Nat) (e : Expr) : MetaM (String × Json × Bool) := do
+  let (s, ls, cut) ← ppLinkedRaw cap e
+  return (s, linksJson ls, cut)
+
+/-- The kind of a binder: `e` explicit, `i` implicit, `s` strict implicit, `c` instance. -/
+def binderKind : BinderInfo → String
+  | .default => "e"
+  | .implicit => "i"
+  | .strictImplicit => "s"
+  | .instImplicit => "c"
+
+/-- The head constant of a type that is not a function type (`Meas` for `Meas K α`). -/
+def headOf (t : Expr) : Option Name :=
+  match t.consumeMData with
+  | .forallE .. => none
+  | t => t.getAppFn.consumeMData.constName?
+
+/-- One argument: `[name, kind, type, links, head]`; the name is `""` for an anonymous binder
+(an instance written `[Zero K]`, an arrow `A → B`), the head is `""` if there is none. -/
+def argJson (cap : Nat) (name : Name) (bi : BinderInfo) (t : Expr) :
+    MetaM (Json × Option Name) := do
+  -- `(D : Type := WaitLaw K)` has the type `optParam Type (WaitLaw K)`: shown as `Type := WaitLaw K`
+  let (t, dflt) := if t.isOptParam then (t.appFn!.appArg!, some t.appArg!)
+    else (t.cleanupAnnotations, none)
+  let (s, ls, _) ← ppLinkedRaw cap t
+  let (s, ls) ← match dflt with
+    | some v => do
+      let (s2, ls2, _) ← ppLinkedRaw cap v
+      let k := s.length + 4
+      pure (s ++ " := " ++ s2, ls ++ ls2.map fun (a, b, c) => (a + k, b + k, c))
+    | none => pure (s, ls)
+  let ls := linksJson ls
+  let h := headOf t
+  let nm := if name.hasMacroScopes then "" else name.toString
+  return (Json.arr #[toJson nm, toJson (binderKind bi), toJson s, ls,
+    toJson ((h.map fun c => (shown c).toString).getD "")], h)
+
+/-- The arguments of a type in order, as `argJson`, and the result `[type, links, head]`, with
+the head constants seen. The binders are read from the type itself, so their names are those of
+the source, also where the printed type drops them (`(K : Type) → Type → [Zero K] → Type` has
+the binders `K`, `α` and an instance). With `stopAtArrow`, the arguments end before the first
+explicit anonymous binder, which belongs to a result type `A → B` written after the colon. The
+first `skip` binders (the parameters of a constructor) are left out. -/
+def argsOf (cap : Nat) (type : Expr) (stopAtArrow : Bool) (skip : Nat := 0) :
+    MetaM (Array Json × Json × Array Name) := do
+  let mut n : Nat := 0
+  let mut e := type
+  repeat
+    match e with
+    | .mdata _ b => e := b
+    | .forallE nm _ b bi =>
+      if stopAtArrow && bi.isExplicit && nm.hasMacroScopes then break
+      n := n + 1
+      e := b
+    | _ => break
+  forallBoundedTelescope type (some n) fun xs body => do
+    let mut out : Array Json := #[]
+    let mut heads : Array Name := #[]
+    for x in xs.extract skip xs.size do
+      let d ← x.fvarId!.getDecl
+      let (j, h) ← argJson cap d.userName d.binderInfo d.type
+      out := out.push j
+      if let some h := h then heads := heads.push h
+    let (s, ls, _) ← ppLinked cap body
+    let h := headOf body
+    if let some h := h then heads := heads.push h
+    return (out, Json.arr #[toJson s, ls, toJson ((h.map fun c => (shown c).toString).getD "")],
+      heads)
+
+/-- The arguments of a declaration (`args`, `res`); for a structure its fields (`fieldArgs`:
+`[name, kind, type, links, head, doc]` per direct field that is not a parent); for an inductive
+type its constructors (`ctorArgs`: `[name, doc, arguments after the parameters]`); for a
+constructor the number of parameters (`nParams`). -/
+def argsRecord (env : Environment) (cap : Nat) (n : Name) (ci : ConstantInfo) :
+    MetaM (List (String × Json) × Array Name) := do
+  let (as, res, hs) ← argsOf cap ci.type (stopAtArrow := !(ci matches .ctorInfo _))
+  let mut heads := hs
+  let mut out : List (String × Json) := [("args", Json.arr as), ("res", res)]
+  if let .ctorInfo v := ci then out := out ++ [("nParams", toJson v.numParams)]
+  if let .inductInfo v := ci then
+    if let some info := getStructureInfo? env n then
+      if let some cc := v.ctors.head?.bind env.find? then
+        let (fs, fhs) ← forallTelescope cc.type fun xs _ => do
+          let mut fs : Array Json := #[]
+          let mut fhs : Array Name := #[]
+          let ys := xs.extract v.numParams xs.size
+          for h : i in [0:ys.size] do
+            let fname := info.fieldNames.getD i Name.anonymous
+            if (isSubobjectField? env n fname).isSome then continue
+            let d ← ys[i].fvarId!.getDecl
+            let (j, h) ← argJson cap fname d.binderInfo d.type
+            let doc := (← findDocString? env (n ++ fname)).getD ""
+            fs := fs.push (match j with | .arr a => .arr (a.push (toJson doc)) | j => j)
+            if let some h := h then fhs := fhs.push h
+          return (fs, fhs)
+        out := out ++ [("fieldArgs", Json.arr fs)]
+        heads := heads ++ fhs
+    else
+      let mut cs : Array Json := #[]
+      for c in v.ctors do
+        let some cc := env.find? c | continue
+        let (cas, _, chs) ← argsOf cap cc.type false (skip := v.numParams)
+        let doc := (← findDocString? env c).getD ""
+        cs := cs.push (Json.arr #[toJson c.componentsRev.head!.toString, toJson doc,
+          Json.arr cas])
+        heads := heads ++ chs
+      out := out ++ [("ctorArgs", Json.arr cs)]
+  return (out, heads)
+
 /-- The JSON record of one listed declaration.
 
 `line` is the line of the declared name (the line to cite); `firstLine` to `lastLine` is the whole
 declaration, including its documentation comment and attributes. `usesType` and `usesBody` list
 the other known declarations that the type, respectively the definition body or proof, refers
 to. `scalars` lists the concrete scalar types in the type, `scalarsBody` those in the body of a
-definition (not recorded for proofs). `axioms` is what `#print axioms` reports. The structural
-records follow (`analysis`). -/
-def record (env : Environment) (sc : Scope) (n : Name) (ci : ConstantInfo) : MetaM Json := do
+definition (not recorded for proofs). `axioms` is what `#print axioms` reports. `typeLinks` are
+the links of the printed type (`ppLinked`); `consts` every constant that the type and the value
+use, at most 600, for the resolution of names in the source text. The structural records follow
+(`analysis`, `argsRecord`); the second component are the head constants of the argument types. -/
+def record (env : Environment) (sc : Scope) (n : Name) (ci : ConstantInfo) :
+    MetaM (Json × Array Name) := do
   let cfg := sc.cfg
   let kind := kindOf env n ci
-  let (type, cut) ← typeString cfg ci.type
+  let (type, typeLinks, cut) ← ppLinked cfg.cap ci.type
   let mod := match env.getModuleIdxFor? n with
     | some idx => env.header.moduleNames[idx.toNat]!
     | none => Name.anonymous
@@ -449,6 +605,7 @@ def record (env : Environment) (sc : Scope) (n : Name) (ci : ConstantInfo) : Met
     ("name", toJson (shown n).toString),
     ("kind", toJson kind),
     ("type", toJson type),
+    ("typeLinks", typeLinks),
     ("module", toJson mod.toString),
     ("file", toJson (fileOf mod)),
     ("usesType", toJson ((listedUses env sc n typeConsts).map (·.toString))),
@@ -467,10 +624,19 @@ def record (env : Environment) (sc : Scope) (n : Name) (ci : ConstantInfo) : Met
       ("lastLine", toJson r.range.endPos.line)]
   if let some doc ← findDocString? env n then
     fields := fields ++ [("doc", toJson doc)]
+  -- every constant the type and the value use (for the resolution of names in the source)
+  let consts := ((typeConsts ++ bodyConsts).filter fun c => !(shown c).isInternalDetail)
+  let consts := (consts.foldl (init := (({} : NameSet), #[])) fun (s, a) c =>
+    if s.contains c then (s, a) else (s.insert c, a.push c)).2
+  fields := fields ++ [("consts", nameStrs (consts.extract 0 600))]
+  let mut heads : Array Name := #[]
   if cfg.analysis then
     let extra ← try analysis env n ci catch _ => pure [("analysisFailed", toJson true)]
     fields := fields ++ extra
-  return Json.mkObj fields
+    let (ar, hs) ← try argsRecord env 1000 n ci catch _ => pure ([("argsFailed", toJson true)], #[])
+    fields := fields ++ ar
+    heads := hs
+  return (Json.mkObj fields, heads)
 
 def usage : String :=
   "usage: lake env lean --run tools/browser/Dump.lean <out.json> [--root <Namespace>] " ++
@@ -554,15 +720,23 @@ unsafe def main (args : List String) : IO UInt32 := do
   let batch := 400
   let mut i := 0
   let mut first := true
+  let mut heads : NameSet := {}
   while i < listed.size do
     let part := listed.extract i (i + batch)
-    let act : MetaM (Array Json) := part.mapM fun (n, ci) => record env sc n ci
+    let act : MetaM (Array (Json × Array Name)) := part.mapM fun (n, ci) => record env sc n ci
     let (records, _) ← (act.run' {} {}).toIO ctx { env }
-    for r in records do
+    for (r, hs) in records do
       h.putStrLn ((if first then "" else ",") ++ r.compress)
       first := false
+      heads := hs.foldl (·.insert ·) heads
     i := i + batch
-  h.putStrLn ("],\"generated\":" ++ (toJson (generated.qsort (· < ·))).compress ++ "}")
+  -- The documentation of the head constants of argument types (role "from the type").
+  let mut docs : Array (String × Json) := #[]
+  for c in heads.toArray.qsort Name.lt do
+    if let some doc ← findDocString? env c then
+      docs := docs.push ((shown c).toString, toJson (doc.take 1000).toString)
+  h.putStrLn ("],\"headDocs\":" ++ (Json.mkObj docs.toList).compress)
+  h.putStrLn (",\"generated\":" ++ (toJson (generated.qsort (· < ·))).compress ++ "}")
   h.flush
   IO.println s!"{listed.size} declarations and {generated.size} generated names \
     ({if cfg.byModule then "by module" else s!"under {cfg.root}"}) written to {cfg.out}"

@@ -127,16 +127,13 @@ level C of `FirstTheoremIP`, (I1a) to (I4a) and (I7-S), individual power has the
 that occurs (ruling 98).  Unlike `FirstTheoremIP4SRound`, the separable form is not a hypothesis:
 `FirstTheoremIP7S` supplies it.
 
-* `QuasiArithRepSeq`: Q1, the quasi-arithmetic representation (a named hypothesis, rule 8a)
-* `AdditiveOuter`: Q3, the additive outer function (a named hypothesis)
-* `C`: the capability (the level C), `I`: the individual power (the level I)
-* the hypotheses `AxiomC1a` to `AxiomC6a`, `AxiomC3`: the readings of the level C on the Round
-  domain over ℝ; `AxiomI1a` to `AxiomI4a`, `AxiomI7S`: the axioms of the level I
-
-The result is `IPLogForm`, and with (I5a) `IPLogFormConvexRealised`.  Status [stated, for review
-(rule 37)]: it follows from `FirstTheoremIP7S` and `firstTheoremIP4SRound`
-(`firstTheoremIPRound_of_IP7S` below), so it is proved once `FirstTheoremIP7S` is (steps U12 to
-U14 of `notes/phase-a-ip-findings.md`). -/
+The claim has no parameters; inside it, the named hypotheses Q1 (`QuasiArithRepSeq`) and Q3
+(`AdditiveOuter`, rule 8a) come first, then the capability `C` (the level C) and the individual
+power `I` (the level I), the readings of the level C on the Round domain over ℝ, and the axioms
+(I1a) to (I4a) and (I7-S).  Its conclusion is `IPLogForm`, and with (I5a) `IPLogFormConvexRealised`.
+Status [stated, for review (rule 37)]: it follows from `FirstTheoremIP7S` and
+`firstTheoremIP4SRound` (`firstTheoremIPRound_of_IP7S` below), so it is proved once
+`FirstTheoremIP7S` is (steps U12 to U14 of `notes/phase-a-ip-findings.md`). -/
 def FirstTheoremIPRound : Prop :=
   QuasiArithRepSeq → AdditiveOuter →
   ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ),

@@ -72,7 +72,31 @@ ul.results li.sel a { background: var(--sel); }
   font: 13px/1.5 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
 }
 .pane p { margin: 4px 0; }
+.pane pre.src { white-space: pre; overflow-wrap: normal; padding: 6px 0; line-height: 1.45; }
+pre.src .ln { display: inline-block; width: 4.2em; padding-right: 12px; text-align: right; color: var(--muted); user-select: none; }
+pre.src .row { display: block; padding-right: 11px; }
+pre.src .row.hl { background: var(--sel); }
+pre.src .k { color: var(--c4); font-weight: 600; }
+pre.src .c { color: var(--muted); font-style: italic; }
+pre.src .d { color: var(--c3); }
+pre.src .s { color: var(--c2); }
+pre.src a, .lt a { color: var(--link); text-decoration: none; }
+pre.src a:hover, .lt a:hover { text-decoration: underline; }
+pre.src a.ext, .lt a.ext { color: var(--c5); }
+.lt { font: 13px/1.5 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; white-space: pre-wrap; }
+table.args { width: 100%; }
+table.args td:nth-child(2) { min-width: 16em; }
+table.args td.bk { white-space: nowrap; font: 13px ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+.role-none { color: var(--warn); font-size: 13px; }
+.role-type { color: var(--muted); }
 .doc { white-space: pre-wrap; }
+.md p { margin: 4px 0; }
+.md ul, .md ol { margin: 2px 0 4px; padding-left: 22px; }
+.md code, td code { font: 13px ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; background: var(--panel); padding: 0 2px; border-radius: 3px; }
+.md code a { color: var(--link); }
+.md pre { white-space: pre; overflow-wrap: normal; }
+.md h4, .md h5 { margin: 10px 0 4px; }
+.moddoc { border-left: 3px solid var(--line); padding-left: 10px; margin: 6px 0 12px; }
 ul.names { list-style: none; margin: 0; padding: 0; columns: 2 320px; }
 ul.names li, ul.plain li { overflow-wrap: anywhere; }
 ul.plain { margin: 2px 0; padding-left: 18px; }
@@ -180,6 +204,8 @@ svg.graph marker path { fill: var(--c6); }
           <input type="checkbox" id="onlyScalar"> concrete scalars only</label>
         <label title="Depends on sorryAx or on an axiom other than the standard ones">
           <input type="checkbox" id="onlyAxiom"> sorry or added axioms only</label>
+        <label title="an argument (or field) without an entry in the argument list of the docstring (ruling 102)">
+          <input type="checkbox" id="onlyNoRole"> arguments without a role</label>
       </div>
       <div class="count" id="count"></div>
       <ul class="results" id="results"></ul>
@@ -260,6 +286,175 @@ svg.graph marker path { fill: var(--c6); }
     return f;
   }
 
+  // ---- linked text and source ----------------------------------------------------------
+  function docsUrl(n) {
+    return 'https://leanprover-community.github.io/mathlib4_docs/find/?pattern=' + encodeURIComponent(n) + '#doc';
+  }
+  function constLink(n, text, project) {   // a declaration of the project, or Mathlib's documentation
+    if (project === undefined) project = !EXT[n];
+    var a = el('a', project ? null : 'ext', text);
+    a.href = project ? href('decl', n) : docsUrl(n);
+    a.title = n + (project ? '' : ' (Mathlib or Lean documentation)');
+    return a;
+  }
+  function linkedText(text, links, cls) {  // links: [start, end, constant], counted in characters
+    var chars = Array.from(text), box = el('span', cls === undefined ? 'lt' : cls), p = 0;
+    (links || []).forEach(function (x) {
+      if (x[0] < p) return;
+      if (x[0] > p) box.appendChild(document.createTextNode(chars.slice(p, x[0]).join('')));
+      box.appendChild(constLink(x[2], chars.slice(x[0], x[1]).join('')));
+      p = x[1];
+    });
+    if (p < chars.length) box.appendChild(document.createTextNode(chars.slice(p).join('')));
+    return box;
+  }
+  // ---- Markdown of docstrings ------------------------------------------------------------
+  // A small renderer for the Markdown of docstrings: paragraphs, headings, lists (`-`, `*`, `+`,
+  // numbered; nested by indentation), fenced code, `**bold**`, `*italic*`, `_italic_`, code
+  // spans, `[text](url)` and `$…$` (kept as monospace text). It builds DOM nodes with text
+  // nodes only, so no text of a docstring is ever read as HTML. A code span that is exactly the
+  // name of a declaration (in full, relative to the namespaces of `ctx`, or as the unique ending
+  // of a loaded declaration) links to it; a Mathlib name the shards know links to its docs.
+  var ENDS = null;
+  function endings() {
+    if (ENDS) return ENDS;
+    ENDS = M();
+    DECLS.forEach(function (d) {
+      var ps = d.name.split('.');
+      for (var k = 1; k < ps.length; k++) {
+        var e = ps.slice(k).join('.');
+        if (!ENDS[e]) ENDS[e] = [d.name]; else if (ENDS[e].length < 2 && ENDS[e][0] !== d.name) ENDS[e].push(d.name);
+      }
+    });
+    return ENDS;
+  }
+  function resolveName(t, ctx) {
+    if (!/^[^\s()\[\]{},:;`$]+$/.test(t) || /^[0-9.]+$/.test(t)) return null;
+    if (byName[t]) return [t, true];
+    if (ctx) {
+      var ps = ctx.split('.');
+      for (var k = ps.length; k > 0; k--) { var c = ps.slice(0, k).join('.') + '.' + t; if (byName[c]) return [c, true]; }
+    }
+    var e = Array.from(t).length > 2 ? endings()[t] : null;   // not for short names such as `F`, `f`
+    if (e && e.length === 1) return [e[0], true];
+    if (EXT[t]) return [t, false];
+    return null;
+  }
+  var INLINE = /(`+)([\s\S]*?[^`])\1(?!`)|\*\*(?=\S)([\s\S]*?\S)\*\*|__(?=\S)([\s\S]*?\S)__|\*(?=[^\s*])([^*]*?[^\s*])\*|(?<![A-Za-z0-9_])_(?=[^\s_])([^_]*?[^\s_])_(?![A-Za-z0-9_])|\[([^\]]+)\]\(([^)\s]+)\)|\$\$?[^$]+?\$\$?/g;
+  function mdInline(text, parent, ctx) {
+    var p = 0, m;
+    INLINE.lastIndex = 0;
+    var re = new RegExp(INLINE.source, 'g');
+    while ((m = re.exec(text))) {
+      if (m.index > p) parent.appendChild(document.createTextNode(text.slice(p, m.index)));
+      if (m[1]) {
+        var t = m[2].trim(), code = el('code', null, t), r = resolveName(t, ctx);
+        parent.appendChild(r ? add(el('code'), constLink(r[0], t, r[1])) : code);
+      } else if (m[3] || m[4]) mdInline(m[3] || m[4], parent.appendChild(el('b')), ctx);
+      else if (m[5] || m[6]) mdInline(m[5] || m[6], parent.appendChild(el('i')), ctx);
+      else if (m[7]) {
+        if (/^(https?:\/\/|#)/.test(m[8])) { var a = el('a'); a.href = m[8]; mdInline(m[7], a, ctx); parent.appendChild(a); }
+        else parent.appendChild(document.createTextNode(m[0]));
+      } else parent.appendChild(el('code', 'math', m[0]));
+      p = m.index + m[0].length;
+    }
+    if (p < text.length) parent.appendChild(document.createTextNode(text.slice(p)));
+    return parent;
+  }
+  var ITEM_RE = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+  function md(text, ctx) {
+    var lines = String(text || '').replace(/\r/g, '').split('\n'), out = el('div', 'md'), para = [], stack = [], i = 0;
+    function flush() { if (para.length) { mdInline(para.join(' '), out.appendChild(el('p')), ctx); para = []; } }
+    while (i < lines.length) {
+      var ln = lines[i], fence = ln.match(/^\s*(```+|~~~+)/);
+      if (fence) {
+        flush(); stack = [];
+        var code = [];
+        for (i++; i < lines.length && lines[i].trim().indexOf(fence[1]) !== 0; i++) code.push(lines[i]);
+        i++;
+        out.appendChild(el('pre', null, code.join('\n')));
+        continue;
+      }
+      if (!ln.trim()) {
+        flush(); i++;
+        if (!(i < lines.length && (ITEM_RE.test(lines[i]) || /^\s+\S/.test(lines[i])))) stack = [];
+        continue;
+      }
+      var h = ln.match(/^\s*(#{1,6})\s+(.*)$/);
+      if (h) { flush(); stack = []; mdInline(h[2].replace(/\s+#+\s*$/, ''), out.appendChild(el(h[1].length <= 2 ? 'h4' : 'h5')), ctx); i++; continue; }
+      var li = ln.match(ITEM_RE);
+      if (li) {
+        flush();
+        var ind = li[1].length, ordered = /\d/.test(li[2]);
+        while (stack.length && (stack[stack.length - 1].ind > ind ||
+               (stack[stack.length - 1].ind === ind && stack[stack.length - 1].ordered !== ordered))) stack.pop();
+        var top = stack[stack.length - 1];
+        if (!top || top.ind < ind) {
+          var list = el(ordered ? 'ol' : 'ul');
+          if (ordered && parseInt(li[2], 10) !== 1) list.start = parseInt(li[2], 10);
+          (top && top.last ? top.last : out).appendChild(list);
+          top = { ind: ind, ordered: ordered, list: list, last: null };
+          stack.push(top);
+        }
+        var parts = [li[3]];
+        for (i++; i < lines.length && /^\s+\S/.test(lines[i]) && !ITEM_RE.test(lines[i]) && !/^\s*(```|~~~)/.test(lines[i]); i++) parts.push(lines[i].trim());
+        top.last = mdInline(parts.join(' '), top.list.appendChild(el('li')), ctx);
+        continue;
+      }
+      if (stack.length && /^\s+\S/.test(ln)) {     // an indented paragraph inside a list item
+        mdInline(ln.trim(), stack[stack.length - 1].last.appendChild(el('p')), ctx); i++; continue;
+      }
+      stack = [];
+      para.push(ln.trim()); i++;
+    }
+    flush();
+    return out;
+  }
+
+  window.__browserSrc = function (m, payload) { SRC[m] = payload; };
+  function loadSrc(m, cb) {             // the source of a module: data/src/<module>.js
+    if (SRC[m] || SRC[m] === null) { cb(SRC[m]); return; }
+    if (srcLoading[m]) { srcLoading[m].push(cb); return; }
+    srcLoading[m] = [cb];
+    var s = document.createElement('script');
+    s.src = 'data/src/' + encodeURIComponent(m) + '.js';
+    function done() {
+      if (!SRC[m]) SRC[m] = null;
+      var cbs = srcLoading[m]; delete srcLoading[m];
+      cbs.forEach(function (f) { f(SRC[m]); });
+    }
+    s.onload = done; s.onerror = done;
+    document.head.appendChild(s);
+  }
+  // Lines `from` to `to` (1-based, inclusive) of a module's source, highlighted and linked; the
+  // first line of each declaration gets the anchor `L<line>`; `mark` lines are highlighted.
+  function sourceBlock(src, from, to, mark) {
+    var pre = el('pre', 'src'), first = M();
+    src.decls.forEach(function (x) { first[x[1]] = x[0]; });
+    for (var ln = from; ln <= to && ln <= src.lines.length; ln++) {
+      var row = el('span', 'row' + (mark && ln >= mark[0] && ln <= mark[1] ? ' hl' : ''));
+      if (first[ln]) { row.id = 'L' + ln; row.title = first[ln]; }
+      row.appendChild(el('span', 'ln', String(ln)));
+      var chars = Array.from(src.lines[ln - 1]), p = 0;
+      (src.spans[ln - 1] || []).forEach(function (x) {
+        if (x[0] > p) row.appendChild(document.createTextNode(chars.slice(p, x[0]).join('')));
+        var t = chars.slice(x[0], x[1]).join('');
+        if (x[2] === 'l') { var tg = src.targets[x[3]]; row.appendChild(constLink(tg[0], t, tg[1] === 1)); }
+        else row.appendChild(el('span', x[2], t));
+        p = Math.max(p, x[1]);
+      });
+      if (p < chars.length) row.appendChild(document.createTextNode(chars.slice(p).join('')));
+      row.appendChild(document.createTextNode('\n'));
+      pre.appendChild(row);
+    }
+    return pre;
+  }
+  function srcMissing(m) {
+    var lib = LIBS.filter(function (l) { return m === l.name || m.indexOf(l.name + '.') === 0; })[0];
+    return el('p', 'note', lib && lib.sources === false ? 'The sources of ' + lib.name + ' are not shown (config.json).' :
+      'Could not load data/src/' + m + '.js (built by tools/browser/build.py beside the page).');
+  }
+
   // ---- declarations of the loaded libraries --------------------------------------------
   var DECLS = [], byName = M(), loaded = M(), loading = M(), R = null, TG = null;
 
@@ -283,7 +478,11 @@ svg.graph marker path { fill: var(--c6); }
     d.isClaim = d.isPred && !(d.tArgs || []).length;
     d.isMap = (k === 'def' || k === 'abbrev' || k === 'opaque') && (d.tRes || []).length > 0;
   }
+  var HEADS = M(), EXT = M(), SRC = M(), srcLoading = M();
   window.__browserShard = function (lib, payload) {
+    var hs = payload.heads || {};
+    Object.keys(hs).forEach(function (h) { HEADS[h] = hs[h]; });
+    (payload.ext || []).forEach(function (x) { EXT[x] = 1; });
     payload.decls.forEach(function (d) {
       prep(d, lib);
       d.id = DECLS.length;
@@ -291,7 +490,7 @@ svg.graph marker path { fill: var(--c6); }
       if (!(d.name in byName)) byName[d.name] = d;
     });
     loaded[lib] = true;
-    R = null; TG = null;
+    R = null; TG = null; ENDS = null;
   };
   function loadLib(lib, cb) {
     if (loaded[lib]) { if (cb) cb(); return; }
@@ -651,9 +850,9 @@ svg.graph marker path { fill: var(--c6); }
 
   // ---- view 1: declarations ------------------------------------------------------------
   var q = $('q'), deep = $('deep'), libSel = $('libsel'), fileSel = $('file');
-  var onlyScalar = $('onlyScalar'), onlyAxiom = $('onlyAxiom');
+  var onlyScalar = $('onlyScalar'), onlyAxiom = $('onlyAxiom'), onlyNoRole = $('onlyNoRole');
   var kindChecks = M(), showAll = false, selected = null, moduleFilter = '';
-  [q, deep, libSel, fileSel, onlyScalar, onlyAxiom].forEach(function (c) {
+  [q, deep, libSel, fileSel, onlyScalar, onlyAxiom, onlyNoRole].forEach(function (c) {
     c.addEventListener(c === q ? 'input' : 'change', function () {
       if (c === libSel) fileOptions();
       refresh();
@@ -705,6 +904,7 @@ svg.graph marker path { fill: var(--c6); }
     if (fileSel.value && d.file !== fileSel.value) return false;
     if (onlyScalar.checked && !d.hasScalar) return false;
     if (onlyAxiom.checked && d.addedAxioms.length === 0) return false;
+    if (onlyNoRole.checked && !(d.argMissing || []).length) return false;
     for (var i = 0; i < terms.length; i++) {
       var t = terms[i];
       if (d.lname.indexOf(t) >= 0) continue;
@@ -826,6 +1026,70 @@ svg.graph marker path { fill: var(--c6); }
     detail.appendChild(ul);
   }
 
+  var KIND_WORDS = { e: 'explicit', i: 'implicit', s: 'strict implicit', c: 'instance' };
+  function binderText(a) {               // the binder as written: (x), {x}, ⦃x⦄, [C x] or [h : C x]
+    var anon = a[1] === 'c' && (!a[0] || /^inst(_\d+)?$/.test(a[0]));
+    if (a[1] === 'c') return anon ? '[' + a[2] + ']' : '[' + a[0] + ' : …]';
+    var n = a[0] || '_';
+    return a[1] === 'i' ? '{' + n + '}' : a[1] === 's' ? '⦃' + n + '⦄' : '(' + n + ')';
+  }
+  function roleCell(entry, head, extra, ctx, block) {   // ruling 102: the docstring entry, else the type's head
+    var td = el('td');
+    if (entry) td.appendChild(block ? md(entry, ctx) : mdInline(entry, el('span'), ctx));
+    else if (extra) td.appendChild(el('span', 'role-type', extra));
+    else if (head && HEADS[head]) add(td, el('span', 'role-type', '(from the type) '), mdInline(HEADS[head], el('span'), head));
+    else td.appendChild(el('span', 'role-none', 'no role given'));
+    return td;
+  }
+  // Arguments `[name, kind, type, links, head, entry]`; with opts.field, the fields of a structure
+  // (`entry` is then the field's own docstring, the name links to the projection).
+  function argTable(args, opts) {
+    opts = opts || {};
+    var t = el('table', 'grid args');
+    add(t, add(el('tr'), el('th', null, opts.field ? 'field' : 'binder'), el('th', null, 'type'), el('th', null, 'role')));
+    args.forEach(function (a, i) {
+      var tr = el('tr'), b = el('td', 'bk');
+      if (opts.field) b.appendChild(nameLink(opts.field + '.' + a[0], 'decl', a[0]));
+      else b.textContent = binderText(a);
+      b.title = KIND_WORDS[a[1]] + (opts.field ? ' field' : ' argument') + ' ' + (i + 1);
+      var entry = a[5];
+      var extra = !entry && opts.params && i < opts.params ? 'a parameter of the type (see its docstring)' : null;
+      add(tr, b, add(el('td'), linkedText(a[2], a[3])), roleCell(entry, a[4], extra, opts.ctx, !!opts.field));
+      t.appendChild(tr);
+    });
+    if (opts.res) {
+      var tr = el('tr'), r = opts.res;
+      add(tr, el('td', 'bk', 'result'), add(el('td'), linkedText(r[0], r[1])),
+        roleCell(opts.resDoc, r[2] === 'Prop' ? '' : r[2], null, opts.ctx));
+      t.appendChild(tr);
+    }
+    return t;
+  }
+  function argumentsSection(d) {
+    var args = d.args || [];
+    h3('Arguments (' + args.length + ') and result');
+    detail.appendChild(argTable(args, { res: d.res, resDoc: d.resDoc, params: d.kind === 'constructor' ? d.nParams : 0, ctx: d.name }));
+    var miss = d.argMissing || [];
+    if (miss.length) detail.appendChild(el('p', 'note', 'Without an entry in the docstring (ruling 102): ' + miss.join(', ') + '.'));
+    if ((d.argIssues || []).length) detail.appendChild(el('p', 'warn', 'Entries that do not fit: ' + d.argIssues.join('; ') + '.'));
+  }
+  function sourceSection(d) {
+    h3('Source');
+    var box = el('div');
+    detail.appendChild(box);
+    if (!d.firstLine) { box.appendChild(el('p', 'note', 'No source range recorded.')); return; }
+    box.appendChild(el('p', 'note', 'loading the source …'));
+    loadSrc(d.module, function (src) {
+      box.textContent = '';
+      if (!src) { box.appendChild(srcMissing(d.module)); return; }
+      var inFile = el('a', null, 'in the whole file'); inFile.href = href('arch', d.module + '|' + d.name);
+      add(box, add(el('p', 'note'), 'Lines ' + d.firstLine + ' to ' + d.lastLine + ' of ' + d.file + '; names link to their ' +
+        'declarations, Mathlib and Lean names (other colour) to their documentation' +
+        (src.ilean ? '' : ' (no reference data of the compiler for this file: only names in comments are linked)') + '; ', inFile, '.'));
+      box.appendChild(sourceBlock(src, d.firstLine, d.lastLine));
+    });
+  }
+
   RENDER.decl = function (name) {
     if (!DECLS.length && !Object.keys(loaded).length) { detail.textContent = ''; return; }
     var d = name ? byName[name] : null;
@@ -872,9 +1136,11 @@ svg.graph marker path { fill: var(--c6); }
     if (views.childNodes.length) detail.appendChild(views);
 
     h3(d.kind === 'theorem' ? 'Statement' : 'Type');
-    detail.appendChild(el('pre', null, d.type));
+    detail.appendChild(add(el('pre'), d.typeLinks ? linkedText(d.type, d.typeLinks, '') : d.type));
     if (d.typeCut) detail.appendChild(el('p', 'note', 'Cut after ' + META.cap + ' characters; see the source.'));
-    if (d.doc) { h3('Documentation comment'); detail.appendChild(el('p', 'doc', d.doc)); }
+    if (d.doc) { h3('Documentation comment'); detail.appendChild(md(d.doc, d.name)); }
+    if (d.args || d.res) argumentsSection(d);
+    sourceSection(d);
 
     // status
     h3('Status and axioms');
@@ -902,7 +1168,7 @@ svg.graph marker path { fill: var(--c6); }
     if ((d.tInsts || []).length) parts.push('instances of ' + uniq(d.tInsts).map(short).join(', '));
     if (parts.length) { h3('Binders'); detail.appendChild(el('p', 'note', parts.join('; ') + '.')); }
     headList('Hypotheses (' + (d.tHyps || []).length + ')', d.tHyps);
-    if ((d.tArgs || []).length) {
+    if (!d.args && !d.res && (d.tArgs || []).length) {
       h3('Explicit arguments (' + d.tArgs.length + ')');
       var ol = el('ol', 'plain');
       d.tArgs.forEach(function (hs) {
@@ -920,7 +1186,11 @@ svg.graph marker path { fill: var(--c6); }
     nameList('Used in the definitions of', R.partOf[d.name]);
 
     // structure, constructors, instances
-    if (d.fields) {
+    if (d.fieldArgs) {
+      nameList('Extends', d.parents);
+      h3('Fields (' + d.fieldArgs.length + ')');
+      detail.appendChild(argTable(d.fieldArgs, { field: d.name, ctx: d.name }));
+    } else if (d.fields) {
       nameList('Extends', d.parents);
       h3('Fields (' + d.fields.length + ')');
       var tb = el('table', 'grid');
@@ -936,7 +1206,16 @@ svg.graph marker path { fill: var(--c6); }
       detail.appendChild(tb);
     }
     nameList('Extended by', R.children[d.name]);
-    if (d.ctors) {
+    if (d.ctorArgs) {
+      h3('Constructors (' + d.ctorArgs.length + ')');
+      d.ctorArgs.forEach(function (c) {
+        var hd = el('h4');
+        add(hd, nameLink(d.name + '.' + c[0], 'decl', c[0]));
+        detail.appendChild(hd);
+        detail.appendChild(c[1] ? md(c[1], d.name) : el('p', 'role-none', 'no docstring'));
+        if (c[2].length) detail.appendChild(argTable(c[2], { ctx: d.name }));
+      });
+    } else if (d.ctors) {
       h3('Constructors (' + d.ctors.length + ')');
       var tc = el('table', 'grid');
       d.ctors.forEach(function (c) {
@@ -1058,7 +1337,8 @@ svg.graph marker path { fill: var(--c6); }
   RENDER.arch = function (arg) {
     var box = $('arch');
     box.textContent = '';
-    if (arg && MODS[arg]) return archModule(box, MODS[arg]);
+    var at = (arg || '').split('|');
+    if (at[0] && MODS[at[0]]) return archModule(box, MODS[at[0]], at[1]);
     if (arg && FOLDERS[arg]) return archFolder(box, FOLDERS[arg]);
     add(box, el('h2', null, 'Architecture: folders and their imports'));
     box.appendChild(el('p', 'note', 'Each box is a folder of a library (its modules collapsed); an ' +
@@ -1199,7 +1479,7 @@ svg.graph marker path { fill: var(--c6); }
     });
     box.appendChild(t);
   }
-  function archModule(box, m) {
+  function archModule(box, m, focus) {
     var back = el('a', null, '← folder ' + m.folder); back.href = href('arch', m.folder);
     add(box, add(el('p'), back), el('h2', null, 'Module ' + m.name));
     var lst = el('a', null, 'list its declarations');
@@ -1225,6 +1505,29 @@ svg.graph marker path { fill: var(--c6); }
     box.appendChild(legend([['c1', 'imports'], ['c2', 'imported by'], ['bad', 'against the layer rule']]));
     var gb = el('div'); box.appendChild(gb);
     drawGraph(gb, nodes, edges, { onClick: function (id) { if (MODS[id]) go('arch', id); } });
+    var sb = el('div');
+    add(box, el('h3', null, 'Source'), sb);
+    loadSrc(m.name, function (src) {
+      if (!src) { sb.appendChild(srcMissing(m.name)); return; }
+      var dl = el('p', 'note');
+      add(dl, src.lines.length + ' lines, ' + src.decls.length + ' declarations: ');
+      src.decls.forEach(function (x, i) {
+        var a = el('a', null, short(x[0])); a.href = href('arch', m.name + '|' + x[0]);
+        add(dl, i ? ', ' : '', a);
+      });
+      sb.appendChild(dl);
+      var text = src.lines.join('\n'), mre = /\/-!([\s\S]*?)-\//g, mm, ns = '';
+      var nsm = text.match(/^namespace\s+(\S+)/m); if (nsm) ns = nsm[1];
+      while ((mm = mre.exec(text))) {
+        var md0 = md(mm[1].replace(/^\n/, ''), ns ? ns + '.x' : '');
+        md0.className += ' moddoc';
+        sb.appendChild(md0);
+      }
+      var mark = null;
+      src.decls.forEach(function (x) { if (x[0] === focus) mark = [x[1], x[3]]; });
+      sb.appendChild(sourceBlock(src, 1, src.lines.length, mark));
+      if (mark) { var r = document.getElementById('L' + mark[0]); if (r) r.scrollIntoView({ block: 'start' }); }
+    });
   }
 
   // ---- view 3: types -------------------------------------------------------------------

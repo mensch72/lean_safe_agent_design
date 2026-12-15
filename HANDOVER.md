@@ -11,10 +11,11 @@ Keep this file current: update it whenever the state changes, and push.
   T4, T6, T7 last, `f610772`). `notes/phase-a-ip-findings.md` (agent S3N, `42213c8`) plans the
   proofs of the remaining level-C and level-I findings and of `FirstTheoremIP7S`: all hold
   [by hand]; Lean steps U1 to U17.
-- **Running.** Agent BRW2 (private brief `drafts/briefs-2026-12-15/brief-brw2.md`, progress
-  `drafts/task-brw2/PROGRESS.md`): the browser shows each declaration's whole source with names
-  linked, and every argument with its role (ruling 102); `scripts/check_argdocs.py`. If it
-  stopped, resume it from its PROGRESS file; its output `tools/browser/out/` is not committed.
+- **Browser done** (agent BRW2): each declaration's whole source with names linked (from the
+  `.ilean` references), a file view per module, "Arguments and result" with the roles of ruling
+  102, docstrings rendered as Markdown; `scripts/check_argdocs.py` (`--counts`, `--file`,
+  `--strict`). Coverage of ruling 102 at the start: SafeAgents 14,299 of 14,507 parameters
+  without an entry, Trial 15,595 of 15,673. `tools/browser/out/data/` is ignored (large).
 - **Ready, not launched** (to save credits; private briefs in `drafts/briefs-2026-12-15/`, with
   `common-rules.md` and `wave3-common.md`): wave 3 of Phase A, steps U1 (`brief-s3u1.md`), U3+U7
   (`brief-s3u3.md`), U4+U5+U15 (`brief-s3u4.md`), U12 (`brief-s3u12.md`) of

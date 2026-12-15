@@ -130,3 +130,38 @@ Each with its reason; the rest is as above.
   predicates of the type, with positive conclusions, after transitive reduction; the full
   hypergraph of the predicates on `RF` (148 predicates, about 500 edges) is unreadable, and the
   logic view shows every theorem around one predicate.
+
+## 7. Source text and argument roles (15 December 2026)
+
+Asked by the user on 15 December 2026: show the source of each declaration "like in the
+responsibility browser, where the whole code for an item is shown with all keywords linked", and
+say what every argument is ("Meas is of Type `(K : Type) → Type → [Zero K] → Type`, but what are
+those four things?"). What changed, and why:
+
+- **Source.** The panel of a declaration has a section SOURCE with its whole text (documentation
+  comment, attributes, declaration), highlighted and linked; the module view of the architecture
+  shows the whole file, each declaration anchored. The text is read from the source files, the
+  only place where the browser reads them (the graph stays read from the compiled terms).
+- **Links from the compiler, not from a guess.** The links of the source are the references that
+  Lean itself records in the `.ilean` file of each compiled module (position → constant, after
+  namespaces, `open` and dotted access). This is more exact than matching tokens against the
+  constants a declaration uses, which the plan had in mind; those constants (`consts`, read from
+  the type and the value) are recorded too and serve the names in backticks in comments, which
+  the compiler does not resolve, linked only where one name matches. In printed types the links
+  come from the tags of the pretty-printer.
+- **Arguments.** The section ARGUMENTS replaces EXPLICIT ARGUMENTS: every argument with its
+  binder name (taken from the binder telescope, since the printed type drops non-dependent
+  names), kind, linked type and role. The role is the entry of the docstring's argument list
+  (ruling 102), else the first sentence of the docstring of the type's head constant, marked as
+  such, else "no role given"; so a missing entry is visible, not hidden.
+- **Coverage.** A filter "arguments without a role", counts per library and per file in
+  `summary.md`, and `scripts/check_argdocs.py` (per file, the arguments without an entry; exit
+  code 1 with `--strict`) let the retrofit of the docstrings be tracked.
+- **Cost.** One `ppExprWithInfos` per argument: the dumps take longer (`tools/browser/README.md`);
+  the sources are one small script per module, loaded when shown, so the page stays light.
+- **Docstrings as Markdown** (asked the same day: the documentation comment showed raw `**…**`,
+  `*…*` and backticks): a small renderer in the page (paragraphs, headings, lists, fenced code,
+  bold, italic, code spans, links, `$…$` as monospace) for every docstring the page shows. It
+  builds text nodes only, so no docstring is read as HTML; a code span that is exactly a
+  declaration name links to it (short names such as `F` only by full name, since they are
+  usually variables).

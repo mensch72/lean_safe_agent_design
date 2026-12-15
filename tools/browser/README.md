@@ -25,12 +25,15 @@ Output, in `tools/browser/out/`:
 |---|---|
 | `index.html` | the page with the project data (modules, imports, claims, verdicts, documents) |
 | `data/<library>.js` | the declarations of one library, loaded by the page when needed |
+| `data/src/<module>.js` | the source text of one module with its highlighting and links, loaded when shown |
 | `decls.json` | the records of `SafeAgents` and `Trial` (`declsJson`); read by `check_cites.py` |
-| `summary.md` | counts; concrete scalars; `sorry` and added axioms; layers; claims; verdicts |
+| `summary.md` | counts; concrete scalars; `sorry` and added axioms; layers; claims; verdicts; argument documentation |
 
 After a refactoring, the usual sequence is `lake build`, `tools/browser/build.py`, then
 `scripts/check_cites.py --lib SafeAgents --lib Trial` (with `--fix` to rewrite line numbers that
-moved).
+moved); `scripts/check_argdocs.py` lists, per file, the arguments without an entry in their
+docstring (ruling 102; `--strict` exits with code 1 if there are any, `--counts` for one line
+per file).
 
 All of these are generated: never edit them by hand. They are committed at checkpoints only
 (rule 18); the shard of the responsibility library is large (below).
@@ -96,9 +99,11 @@ and:
 ## The views
 
 1. **Declarations.** The list with search and filters, as before, over the loaded libraries.
-   The panel of a declaration shows its statement, documentation, status (proved, `sorry`, added
-   axiom), the binder telescope of its type (hypotheses with their predicate heads and polarity,
-   explicit arguments, conclusion or result type), and every edge in both directions: parents,
+   The panel of a declaration shows its statement (names linked), documentation, its
+   **arguments** (below), its **source** (the whole text from the documentation comment and the
+   attributes to the end of the declaration, highlighted, names linked; below), status (proved,
+   `sorry`, added axiom), the binder telescope of its type (hypotheses with their predicate heads
+   and polarity, conclusion or result type), and every edge in both directions: parents,
    fields, children, constructors, instances of and for it, the functions from and into a type,
    the predicates on it, the theorems that conclude it, its negation or assume it, the claims a
    theorem settles, the verdict cells, the uses and users, and the document sections that cite
@@ -106,7 +111,8 @@ and:
 2. **Architecture.** The import graph collapsed to folders, with the number of imports on each
    arrow, the counts of modules, declarations, theorems and `sorry`, and the layer check (a matrix
    of the layered folders; an import against the rule is red). A folder opens into its modules,
-   a module into its imports and importers. This view needs no library to be loaded.
+   a module into its imports and importers and its whole source text, each declaration anchored
+   (`#arch:Module|Name` marks one and scrolls to it). This view needs no library to be loaded.
 3. **Types.** The entity-relationship graph of structures, classes, inductive types and
    definitions of types: `extends`, `field` (with the field names), constructor arguments, `map`
    (a function from one type to another, with its name), instances (type → class), and
@@ -146,6 +152,12 @@ has a source position of its own, the fields of the earlier dump:
   `NNReal`, `ENNReal`, `EReal` in the type, in the body of a definition, and the declarations
   through which they enter the type;
 - `axioms`: what `#print axioms` reports; `private` for private declarations;
+- `typeLinks`: the links of the printed type (`[start, end, constant]`, in characters);
+  `consts`: the constants that the type and the value use (at most 600; raw dump only);
+- `args`: the arguments `[name, kind, type, links, head]` (kind `e`, `i`, `s`, `c`), `res` the
+  result `[type, links, head]`; `fieldArgs` (with the field's docstring), `ctorArgs`
+  (`[name, docstring, arguments]`) and `nParams` of a constructor; `headDocs` (top level of the
+  raw dump) the docstrings of the head constants of argument types;
 
 and the new structural records, read from the elaborated terms (types, constructor types,
 structure and instance information), never from the printed text:
@@ -169,9 +181,75 @@ the result, the explicit domains and the explicit arguments of an applied type f
 2. Declarations that Lean generates without a source position are listed by name only, under
 `generated`.
 
-Derived by `build.py`: `usedBy`, `scalarsVia`; the claims and the theorems that settle them; the
+Derived by `build.py`: `usedBy`, `scalarsVia`; the docstring entry of each argument (a sixth
+element), `argNeed`, `argMissing`, `argIssues`, `resDoc` (above); the claims and the theorems that settle them; the
 verdict cells; the folders, import edges and the layer check; the citations and mentions of the
 documents.
+
+## Arguments and their roles
+
+The section ARGUMENTS lists every argument of a declaration in order: implicit, strict implicit,
+instance and explicit, section variables included, each with its binder as in the source
+(`(d)`, `{K}`, `⦃x⦄`, `[Zero K]`), its type as Lean prints it with the names linked, and its
+role. The binders are read from the telescope of the type, so their names are the source's also
+where the printed type drops them (`Meas : (K : Type) → Type → [Zero K] → Type` has the binders
+`K`, `α` and `[Zero K]`). The arguments end before an anonymous explicit binder (an arrow of a
+result type `A → B` after the colon); the rest is the result, the last row. A constructor lists
+its parameters too, marked as such.
+
+The role of an argument is, in this order: (a) its entry in the argument list of the docstring
+(ruling 102 of `DECISIONS.md`); (b) the first sentence of the docstring of the head constant of
+its type, marked "(from the type)" (the head of `Meas K α` is `Meas`; a function type has none);
+otherwise "no role given". The result row shows the docstring's sentence on the result. Fields of
+a structure are listed the same way, with the field's own docstring as its role; the
+constructors of an inductive type with their docstrings and their arguments after the
+parameters.
+
+Parsing (`roles` in `build.py`): a list item (`*`, `-` or `+`, continuation lines indented) that
+begins with one or more names in backticks, separated by commas or "and", then `:` or a dash, is
+an entry for each of them: a binder name, or an instance in brackets, matched by its printed type
+(`` `[Zero K]` ``), else by its class if exactly one instance argument has that class, or by a
+name (`` `[h : C x]` ``). The sentence on the result is the first sentence that begins with "The
+result", "Result", "Returns" or "The value". A name that is no argument, or a second entry for an
+argument, is reported (`argIssues`, in `summary.md` and in the panel). Instance binders that Lean
+named `inst` count as anonymous.
+
+The filter "arguments without a role" keeps the declarations with an argument (or a field)
+without an entry. `summary.md` counts, per library and per file, the arguments that need an entry
+(all arguments; for a constructor those after the parameters; every field; projections and the
+constructor of a structure need none), those without an entry, and those without any role.
+
+## Source and links
+
+`data/src/<module>.js` holds the lines of a module with spans per line: comments, documentation
+comments, strings, keywords and links. The links are those the compiler resolved: Lake writes
+beside each compiled module an `.ilean` file with the position of every reference to a constant
+(the data of the editor's "go to definition"), after namespaces, `open`, dotted access
+(`d.sum` is `Finsupp.sum`) and the lemmas of `simp [..]`. A constant of a project module links to
+its declaration in the page (a generated name such as `Foo.rec` to `Foo`), any other to the
+Mathlib documentation (`.../mathlib4_docs/find/?pattern=NAME#doc`). The declared name of each
+declaration links to itself. Names in backticks in comments are resolved by name, and only where
+the result is unique: among the constants that the enclosing declaration uses (`consts` of the
+dump, read from the type and the value), then those the file refers to, then the declarations of
+the project by full name or ending (an ending only for names of three characters or more, so
+that a variable such as `F` stays unlinked). `ℕ`, `ℤ`, `ℚ`, `ℝ`, `ℂ` link to `Nat`, `Int`, `Rat`, `Real`,
+`Complex` (a fixed table). Not linked: local variables and binders, other notation (`→₀`, `∑`,
+`•`), attributes, namespaces in `namespace` and `open`, and names in comments that are not unique.
+In printed types (the statement, the arguments) the pretty-printer's own tags give the links, and
+the text of a notation links to the head constant it prints (`•` to `HSMul.hSMul`).
+
+## Docstrings
+
+Docstrings are shown as Markdown wherever they appear (the documentation comment of a
+declaration, the module docstrings above the source of the module view, the docstrings of fields
+and constructors, the roles of the arguments): paragraphs, headings, lists with `-`, `*`, `+` or
+numbers (nested by indentation), fenced code blocks, `**bold**`, `*italic*`, `_italic_`, code
+spans, `[text](url)` (only `http`, `https` and `#` addresses) and `$…$`, which stays monospace
+text. The renderer in `template.html` builds the page from text nodes, so no docstring text is
+read as HTML. A code span that is exactly a name links to its declaration: by full name,
+relative to the namespaces of the declaration shown, or as the unique ending of a loaded
+declaration (three characters or more); a Mathlib or Lean name that the loaded shards link
+elsewhere links to its documentation.
 
 ## Verdicts
 
@@ -195,17 +273,18 @@ the field being a binder.
 
 | Library | Modules | Declarations | Lean process | Peak memory | Shard |
 |---|---:|---:|---|---|---:|
-| `SafeAgents` | 54 | 1,958 | 8 to 16 s | 8.5 GB | 3.1 MB |
-| `Trial` | 52 | 3,044 | 10 to 14 s | 8.6 GB | 3.8 MB |
-| `Responsibility` | 342 | 15,230 | 33 to 52 s | 8.8 GB | 28 MB |
+| `SafeAgents` | 58 | 2,134 | 20 to 22 s | 8.5 GB | 5.5 MB |
+| `Trial` | 55 | 3,183 | 23 to 26 s | 8.6 GB | 7.1 MB |
+| `Responsibility` | 342 | 15,230 | 88 to 96 s | 8.8 GB | 47 MB |
 
-The counts of `SafeAgents` and `Trial` are of the build of that day, while files moved from one to
-the other; times are of the Lean process alone, peaks per process.
+Times are of the Lean process alone, peaks per process. Since the arguments are recorded (one
+pretty-printing with links per argument) the dumps take about twice as long as before and the
+shards are about 1.7 times as large.
 
 The peak is the resident size, most of it memory-mapped `.olean` files of Mathlib (about 6.6 GB).
 From cached dumps the Python part takes about 1.5 s, and the up-to-date check
 (`lake build --no-build`) about 15 s more; `decls.json` of `SafeAgents` and `Trial` is about
-7.5 MB, `index.html` about 1 MB. The page loads `SafeAgents` and `Trial` at start; the
+10.6 MB, `index.html` about 1 MB; the sources of the 455 modules (`data/src/`) 20.5 MB in all. The page loads `SafeAgents` and `Trial` at start; the
 responsibility shard is loaded on request.
 
 ## Known limits
@@ -232,6 +311,11 @@ responsibility shard is loaded on request.
 - Module system: the dump was tested on one small file with a `module` header (earlier version);
   the structural records were not tested on module files.
 - The axiom lists rely on the data Lean v4.36.0 stores in each `.olean`.
+- The source view shows the files as they are on disk; if a file changed after it was compiled,
+  the links of its `.ilean` file can be off. A file without `.ilean` gets only the links of
+  comments. The sources of `RevealingGoals` are not shown (`"sources": false`).
+- Argument types are cut after 1,000 characters. An instance argument that the docstring names by
+  a class that several instance arguments have is not matched.
 - Source links work once the branch is pushed, and point to the right lines only if the pushed
   files are the ones that were compiled.
 
