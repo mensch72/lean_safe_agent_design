@@ -1,0 +1,99 @@
+{
+  "_comment": [
+    "Configuration of the project browser (tools/browser/build.py); see README.md in this folder.",
+    "Only this file is written by hand; everything else the browser shows is read from the",
+    "compiled terms or from the documents."
+  ],
+  "repo": "https://github.com/mensch72/lean_safe_agent_design",
+  "fallbackBranch": "main",
+  "standardAxioms": ["propext", "Classical.choice", "Quot.sound"],
+  "typeCap": 4000,
+  "minFreeGb": 3.0,
+  "lock": "/tmp/lean.lock",
+  "project": ["SafeAgents", "Trial", "Responsibility", "RevealingGoals"],
+
+  "libraries": [
+    {"name": "SafeAgents", "namespace": "SafeAgents", "default": true, "load": true,
+     "declsJson": true,
+     "about": "the main library: core, models, strand libraries, bridges, examples"},
+    {"name": "Trial", "namespace": "SafeAgents", "default": true, "load": true,
+     "declsJson": true,
+     "about": "trial definitions (Stage 2); outside the default build"},
+    {"name": "Responsibility", "namespace": "Responsibility", "default": true, "load": false,
+     "declsJson": false,
+     "about": "the responsibility library of Heitzig and Hiller, migrated unchanged"},
+    {"name": "RevealingGoals", "namespace": "RevealingGoals", "default": false, "load": false,
+     "declsJson": false,
+     "about": "the copied goal-revelation development; dumped only on request"}
+  ],
+
+  "folders": {
+    "_comment": [
+      "Folders of the architecture view: a module belongs to the folder given by its first",
+      "`depth` components (a library's root file to the library itself). The layers are those",
+      "of plan Section 7.3 and scripts/check_sources.py: a module may import modules of its own",
+      "folder and of lower layers, never of another folder of its own layer; `rootImportsAny`",
+      "lists the root files exempt from this. `forbidden` lists module prefixes that a module",
+      "under the first prefix must not import."
+    ],
+    "depth": 2,
+    "layers": {
+      "SafeAgents.Core": 0,
+      "SafeAgents.Models": 1, "SafeAgents.Axiomatics": 1,
+      "SafeAgents.Power": 2, "SafeAgents.Steerability": 2, "SafeAgents.CIRL": 2,
+      "SafeAgents.ActiveInference": 2,
+      "SafeAgents.Rules": 3, "SafeAgents.Bridges": 3,
+      "SafeAgents.Examples": 4
+    },
+    "rootImportsAny": ["SafeAgents"],
+    "forbidden": [
+      ["SafeAgents", "Trial"],
+      ["SafeAgents", "wip"],
+      ["SafeAgents.Core", "GameTheory"],
+      ["SafeAgents.Core", "Responsibility"],
+      ["SafeAgents.Core", "RevealingGoals"],
+      ["Responsibility", "SafeAgents"],
+      ["Responsibility", "Trial"]
+    ],
+    "external": ["Mathlib", "GameTheory", "Batteries", "Aesop", "Qq", "Init", "Lean", "Std"]
+  },
+
+  "hierarchies": {
+    "_comment": "Types between which the maps of the hierarchies view are drawn (regular expressions on full names).",
+    "modelTypes": ["(Model|Form|Game|GTree|Tree|Domain|Object|Hierarchy|View)$"]
+  },
+
+  "verdicts": [
+    {
+      "id": "responsibility",
+      "title": "Responsibility functions × axioms",
+      "about": "Rows: the candidate responsibility functions (definitions whose value is an `RF`); columns: the axioms, predicates `RF K → Prop` in the namespace `Responsibility.RF`. A cell is filled by a theorem that concludes `P (f …)` or `¬ P (f …)`.",
+      "rows": {"library": "Responsibility", "kinds": ["def", "abbrev"], "resultType": ["Responsibility.RF"]},
+      "columns": {"library": "Responsibility", "kinds": ["def", "abbrev"], "namespace": "Responsibility.RF", "sort": "Prop",
+                  "args": [["Responsibility.RF"]]}
+    },
+    {
+      "id": "power",
+      "title": "Power metrics × axioms",
+      "about": "Rows: candidate metrics, definitions whose value is an abstract object of a level (`RoundGACObject`, `RoundIPObject`, ...); columns: the axioms (`Axiom…`, predicates on such objects). Empty until Phase B of Stage 3 defines metrics as such objects.",
+      "rows": {"library": ["SafeAgents", "Trial"], "kinds": ["def", "abbrev"],
+               "resultType": ["SafeAgents.GACObject", "SafeAgents.IPObject", "SafeAgents.CountObject",
+                              "SafeAgents.PPObject", "SafeAgents.TPObject", "SafeAgents.LPObject",
+                              "SafeAgents.GACObjectAt", "SafeAgents.ITPObject", "SafeAgents.ILPObject",
+                              "SafeAgents.RoundGACObject", "SafeAgents.RoundIPObject",
+                              "SafeAgents.RoundCountObject", "SafeAgents.RoundPPObject",
+                              "SafeAgents.RoundTPObject", "SafeAgents.RoundLPObject",
+                              "SafeAgents.RoundITPObject", "SafeAgents.RoundILPObject"]},
+      "columns": {"library": ["SafeAgents", "Trial"], "kinds": ["def", "abbrev"], "pattern": "^SafeAgents\\.Axiom[A-Z]",
+                  "sort": "Prop"}
+    }
+  ],
+
+  "documents": {
+    "_comment": "Documents scanned for citations and mentions of declarations (globs relative to the repository root). Sections are headings; in the files of `tasks`, also list items that start with a task number.",
+    "include": ["*.md", "notes/*.md", "checkpoints/*.md", "Trial/README.md", "tools/browser/README.md"],
+    "exclude": ["LICENSE", "NOTICE"],
+    "tasks": ["plan.md"],
+    "mentions": true
+  }
+}
