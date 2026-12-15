@@ -244,7 +244,7 @@ Hypotheses used: the paper's capability `paperC γ_h` with `0 < γ_h < 1`, the s
    `{1, x, …, x}` (`n` entries `x`) have equal sums; after the gadget, `f c = n f(c x) = c^ζ f 1`,
    and `f c = β c^ζ`, so `f 1 = β`. Hence `f = β x^ζ` on `V₀`.
 6. *The outer function*: Section 5.1 (it needs (C2a), (C3), (C4a), (C5a) for `paperC γ`, part of
-   `PaperCSatisfies`, [stated in Lean]) gives `F = λ log₂(· / β)`; so `I = λ log₂ ∑ C^ζ`.
+   `PaperCSatisfies`, [proved in Lean, in the trial]) gives `F = λ log₂(· / β)`; so `I = λ log₂ ∑ C^ζ`.
 7. `ζ > 1`: (I5a) on `{1, x, y}` within `[0, γ]` excludes `ζ ≤ 1`.
 
 The docstring's remark that the sure version alone leaves a log-periodic family is not checked
@@ -349,7 +349,7 @@ move prevails.
 | T2 | `FindingIPLexCounter`, with `lexIP`: Section 4 [stated] | R3, `FindingI6aEmpty` | 300 |
 | T3 | `logOuter`: C axioms, separable form, (I7-S) give `IPLogForm` [proved] | F4, R3 | 170 |
 | T4 | `FindingIP4SConvexCounter`, with `convexCounterIP`: Section 5.2 [stated] | R3 | 250 |
-| T5 | `PaperCSatisfies` (now `sorry`), the paper's capability on gadgets | R2 | 500 |
+| T5 | `PaperCSatisfies`, the paper's capability on gadgets [proved] | R2 | 660 |
 | T6 | `FirstTheoremIP34E` | F2, F3, T3, T5 | 350 |
 | T7 | `FindingIPZEmpty`: Section 7, on the general layer [stated] | the product | 300 |
 
@@ -443,6 +443,25 @@ December 2026; standard axioms; 330 lines), with `RealisedCap`, `IPLogFormConvex
   `ipLogFormConvexRealised_of_logForm` gives `IPLogFormConvexRealised`, as every capability
   `c < 1` that occurs lies in `[0, γ_C]` (V3). The route is that of F7 recorded above, not the
   limit and the affine pieces of Section 5.3; no other departure.
+
+T5 is in the trial file `Trial/Power/Axioms/PaperC.lean` (15 December 2026; standard axioms;
+660 lines), with `PaperCSatisfies`, moved there from `Trial/Power/Axioms/Findings.lean` unchanged
+(rule 37), and proved; it stays in the trial with the paper's formulas until Phase B
+(`notes/phase-a-move.md`). `paperC` is the expectation of `hitValue` (`γ_h^τ`, or 0) over the
+trajectories; the law of the trajectories splits one step at a time
+(`RoundModel.expect_restLaw_step`: a cut at the rank or beyond denotes the law), so `paperC_step`
+gives `C(s) = γ_h E C(s′)` outside the goal and the terminal states, and a realised law `ℓ` is a
+probability on `[0, 1]` with the capability `γ_h E_ℓ x` (`paperC_gacStep`). From this (C4a), the
+monotone part of (C5a) and (C6a); (C1a) from the definition, (C2a) since `γ_h^τ > 0`, (C3) since
+the capability is at most `γ_h` outside the goal. The continuous part of (C5a) is not read off:
+two laws on `[0, 1]` within `δ ≤ 1/2` in the Lévy distance have means within `4 δ`
+(`abs_expect_sub_le_of_nearLaw`, by integrating the distribution functions over `[-1, 2]`), so
+`δ = min (1/2) (ε/8)` serves. For T6 (Section 6, step 1), `paperC_gadget_zero_old`,
+`paperC_gadget_zero_new` and `capProfile_paperC_gadget` take `gadget M s₀ p q` with any `q`: the
+profile at `inr 0` is that at `s₀` scaled by `γ_h (p + γ_h q)`, together with `1`, `γ_h q` and
+`γ_h (1 − p − q)`; for `q = 0`, the scale `γ_h p` and `{1, 0, γ_h (1 − p)}` of step 1. The old
+states keep their capabilities by `GACSim.gadget` with `PaperCSatisfies` (the only use of R2), and
+the new goals have the capability 0 there ((C2a)). No other departure.
 
 Total about 5 000 lines; GAC (F1, F5, F6, R1 to R3, T1) about 2 100. T2 needs `FindingI6aEmpty`
 and `FindingProfileHasOne` (both proved, 15 December 2026, and moved to

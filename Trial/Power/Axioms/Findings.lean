@@ -1,5 +1,6 @@
 import SafeAgents.Power.Axioms.Findings
 import Trial.Power.Axioms.FirstTheorems
+import Trial.Power.Axioms.PaperC
 
 /-!
 # Trial: the findings of part (e) as statements
@@ -281,15 +282,6 @@ theorem FindingT7aExcludesFirst :
   sorry
 
 /-! ### What the EMPO paper's formulas satisfy and fail -/
-
-/-- **The EMPO paper's capability satisfies (C1a), (C2a), (C3), (C4a), (C5a) and (C6a)** for
-`γ_h ∈ (0, 1)` [read: outside the goal and the terminal states `C(s) = γ_h E C(s′)`]. -/
-theorem PaperCSatisfies :
-    ∀ γh : ℝ, 0 < γh → γh < 1 →
-      AxiomC1a (paperC γh) (roundDomain ℝ) ∧ AxiomC2a (paperC γh) (roundDomain ℝ) ∧
-      AxiomC3 (paperC γh) (roundDomain ℝ) ∧ AxiomC4a (paperC γh) (roundDomain ℝ) ∧
-      AxiomC5a (paperC γh) (roundDomain ℝ) ∧ AxiomC6a (paperC γh) (roundDomain ℝ) := by
-  sorry
 
 /-- **The EMPO paper's individual power satisfies (I1a) to (I5a)** in the paper's ranges [read:
 `0^ζ = 0` gives (I4a), `ζ > 1` gives (I5a)]; (I6a) holds emptily (`FindingI6aEmpty`). -/

@@ -355,3 +355,6 @@ moved twice.
   the theorem `firstTheoremIP4SRound`; `FirstTheoremIP4S` stays in the trial.
 - 15 December 2026: `FindingProfileHasOne` and `FindingI6aEmpty` are proved (agent S3S) and have
   moved, with their statements unchanged, to `SafeAgents/Power/Axioms/Findings.lean`.
+- 15 December 2026, step T5 of Phase A: `PaperCSatisfies` is proved and has moved, with its
+  statement unchanged, within the trial to `Trial/Power/Axioms/PaperC.lean`; it stays in the trial
+  with the paper's formulas (Section 1, group 3) until Phase B.
