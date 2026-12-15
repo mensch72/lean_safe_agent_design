@@ -128,7 +128,8 @@ svg.graph .edge.k5 { stroke: var(--c5); }
 svg.graph .edge.neg { stroke-dasharray: 5 3; }
 svg.graph .edge.bad { stroke: var(--bad); stroke-width: 2.2; }
 svg.graph .edge:hover { stroke-width: 3; }
-svg.graph .elabel { fill: var(--muted); font-size: 10px; }
+svg.graph .elabel { fill: var(--muted); font-size: 10px; paint-order: stroke; stroke: var(--bg);
+  stroke-width: 3px; }
 svg.graph marker path { fill: var(--c6); }
 .matrix { overflow: auto; max-height: 70vh; border: 1px solid var(--line); }
 .matrix table { border-collapse: collapse; font-size: 12px; }
@@ -601,8 +602,10 @@ svg.graph marker path { fill: var(--c6); }
       if (opts.onEdge) path.addEventListener('click', function () { opts.onEdge(x.e); });
       svg.appendChild(path);
       if (showLabels && x.e.label) {
+        // at the middle of the middle segment, between the boxes
         var m = pts[Math.floor(pts.length / 2)], m0 = pts[Math.max(0, Math.floor(pts.length / 2) - 1)];
-        var lt = sv('text', { 'class': 'elabel', x: 0.3 * m0.x + 0.7 * m.x + 4, y: 0.3 * m0.y + 0.7 * m.y - 2 });
+        var y0 = m0.real ? side(m0, m) : m0.y, y1 = m.real ? side(m, m0) : m.y;
+        var lt = sv('text', { 'class': 'elabel', x: (m0.x + m.x) / 2 + 4, y: (y0 + y1) / 2 + 3 });
         lt.textContent = x.e.label.length > 28 ? x.e.label.slice(0, 27) + '…' : x.e.label;
         svg.appendChild(lt);
       }
@@ -776,11 +779,16 @@ svg.graph marker path { fill: var(--c6); }
     var s = el('span');
     if (e[1] < 0) add(s, el('b', 'bad', '¬ '));
     s.appendChild(nameLink(e[0]));
-    var args = (e[3] || []).filter(function (x) { return x; });
-    if (args.length) {
-      var first = e[4] ? nameLink(args[0], 'decl', shortAll(e[4])) : null;
-      add(s, el('span', 'note', ' of '), sep((first ? [first] : []).concat(args.slice(first ? 1 : 0, 3).map(function (x) { return nameLink(x); }))));
-    }
+    // e[4]: the skeletons of the arguments, one per entry of e[3] (older dumps: one string for
+    // the first argument with a head)
+    var heads = e[3] || [], sks = e[4], items = [];
+    heads.forEach(function (x, i) {
+      if (!x || items.length >= 3) return;
+      var sk = Array.isArray(sks) ? sks[i] : (items.length === 0 ? sks : null);
+      items.push(typeof sk === 'string' && sk && sk !== x ? nameLink(x, 'decl', shortAll(sk))
+                                                          : nameLink(x));
+    });
+    if (items.length) add(s, el('span', 'note', ' of '), sep(items));
     if (e[2]) { var v = el('span', 'via', '(via ' + e[2] + ')'); v.title = 'reached through these connectives'; s.appendChild(v); }
     return s;
   }
@@ -1527,7 +1535,8 @@ svg.graph marker path { fill: var(--c6); }
     box.appendChild(el('p', 'note', 'A claim is a definition X : Prop without explicit arguments (binders of ' +
       'types and instances allowed). A theorem whose conclusion is X (or ¬ X, directly or as a conjunct) ' +
       'proves (refutes) it; with further hypotheses it settles it only conditionally. Read from the compiled ' +
-      'types of all libraries in the build, loaded or not.'));
+      'types of all libraries in the build, loaded or not. Named hypotheses (`Axiomatics/Classical`, rule 8a) ' +
+      'and axioms (names beginning with Axiom) are listed as assumed, not open, unless a theorem settles them.'));
     var counts = M();
     P.claims.forEach(function (c) { counts[c.status] = (counts[c.status] || 0) + 1; });
     var bar = el('div', 'toolbar'), s = el('select'), l = el('select');
@@ -1542,7 +1551,7 @@ svg.graph marker path { fill: var(--c6); }
     add(bar, 'Status: ', s, ' Library: ', l);
     box.appendChild(bar);
     var t = el('table', 'grid'), h = el('tr');
-    ['Claim', 'Library', 'Status', 'Settled by'].forEach(function (x) { h.appendChild(el('th', null, x)); });
+    ['Statement', 'Role', 'Library', 'Status', 'Settled by'].forEach(function (x) { h.appendChild(el('th', null, x)); });
     t.appendChild(h);
     var shown = 0;
     P.claims.forEach(function (c) {
@@ -1556,7 +1565,8 @@ svg.graph marker path { fill: var(--c6); }
           x.status !== 'proved' ? el('span', 'flag axiom', x.status) : null);
       });
       if (c.settledBy.length > 8) add(td, ' … ' + c.settledBy.length);
-      add(tr, add(el('td'), nameLink(c.claim)), el('td', null, c.lib), el('td', 'st-' + c.status, c.status), td);
+      add(tr, add(el('td'), nameLink(c.claim)), el('td', null, c.role || 'claim'), el('td', null, c.lib),
+        el('td', 'st-' + c.status, c.status), td);
       t.appendChild(tr);
     });
     box.appendChild(t);
@@ -1610,7 +1620,7 @@ svg.graph marker path { fill: var(--c6); }
 
   // ---- view 6: verdicts ----------------------------------------------------------------
   var verdictState = { hideEmpty: true };
-  var SYMBOL = { holds: '✓', fails: '✗', 'holds (sorry)': '✓?', 'fails (sorry)': '✗?', conditional: '◐', both: '‼' };
+  var SYMBOL = { holds: '✓', fails: '✗', 'holds (sorry)': '✓?', 'fails (sorry)': '✗?', conditional: '()', both: '‼' };
   function cellState(es) {
     var firm = es.filter(function (e) { return !e[2] && e[3] === 'proved'; });
     if (firm.some(function (e) { return e[1] > 0; }) && firm.some(function (e) { return e[1] < 0; })) return 'both';
@@ -1618,6 +1628,14 @@ svg.graph marker path { fill: var(--c6); }
     var loose = es.filter(function (e) { return !e[2]; });
     if (loose.length) return loose[0][1] > 0 ? 'holds (sorry)' : 'fails (sorry)';
     return 'conditional';
+  }
+  // the symbol of a cell; a conditional one shows its polarities in parentheses, `?` if no
+  // proof of it is free of sorry
+  function cellSymbol(s, es) {
+    if (s !== 'conditional') return SYMBOL[s];
+    var pos = es.some(function (e) { return e[1] > 0; }), neg = es.some(function (e) { return e[1] < 0; });
+    var open = !es.some(function (e) { return e[3] === 'proved'; });
+    return '(' + (pos ? '✓' : '') + (neg ? '✗' : '') + (open ? '?' : '') + ')';
   }
   RENDER.verdicts = function (arg) {
     var box = $('verdicts');
@@ -1635,8 +1653,8 @@ svg.graph marker path { fill: var(--c6); }
     box.appendChild(el('p', 'note', m.about));
     box.appendChild(el('p', 'note', 'A verdict is a theorem whose conclusion, after the binders of types and ' +
       'instances, is P (s …) or ¬ P (s …) with P a column and s a row (directly or as a conjunct); with ' +
-      'further hypotheses it is conditional. ✓ holds, ✗ fails, ✓? ✗? with sorry, ◐ only conditional, ‼ ' +
-      'proofs of both. Click a cell for its theorems.'));
+      'further hypotheses it is conditional. ✓ holds, ✗ fails, ✓? ✗? with sorry, (✓) (✗) only under ' +
+      'hypotheses (with ? if only with sorry), ‼ proofs of both. Click a cell for its theorems.'));
     var bar = el('div', 'toolbar'), lab = el('label'), cb = el('input');
     cb.type = 'checkbox'; cb.checked = verdictState.hideEmpty;
     cb.onchange = function () { verdictState.hideEmpty = cb.checked; route(); };
@@ -1674,7 +1692,7 @@ svg.graph marker path { fill: var(--c6); }
         if (!es) { td = el('td', null, ''); }
         else {
           var s = cellState(es);
-          td = el('td', s === 'holds' ? 'holds' : s === 'fails' ? 'fails' : s === 'both' ? 'both' : s === 'conditional' ? 'cond' : 'sorry', SYMBOL[s]);
+          td = el('td', s === 'holds' ? 'holds' : s === 'fails' ? 'fails' : s === 'both' ? 'both' : s === 'conditional' ? 'cond' : 'sorry', cellSymbol(s, es));
           td.title = shortAll(r) + ' × ' + lastOf(c) + ': ' + s + ' (' + es.length + ' theorem' + (es.length > 1 ? 's' : '') + ')';
           td.onclick = function () { go('verdicts', m.id + '|' + r + '|' + c); };
           if (parts[1] === r && parts[2] === c) td.className += ' picked';

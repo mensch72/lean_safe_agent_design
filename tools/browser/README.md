@@ -195,13 +195,17 @@ the field being a binder.
 
 | Library | Modules | Declarations | Lean process | Peak memory | Shard |
 |---|---:|---:|---|---|---:|
-| `SafeAgents` | 17 | 759 | 8 to 16 s | 8.4 GB | 1.5 MB |
-| `Trial` | 64 | 4,243 | 14 s | 8.5 GB | 5.2 MB |
-| `Responsibility` | 342 | 15,230 | 52 s | 8.8 GB | 27 MB |
+| `SafeAgents` | 54 | 1,958 | 8 to 16 s | 8.5 GB | 3.1 MB |
+| `Trial` | 52 | 3,044 | 10 to 14 s | 8.6 GB | 3.8 MB |
+| `Responsibility` | 342 | 15,230 | 33 to 52 s | 8.8 GB | 28 MB |
+
+The counts of `SafeAgents` and `Trial` are of the build of that day, while files moved from one to
+the other; times are of the Lean process alone, peaks per process.
 
 The peak is the resident size, most of it memory-mapped `.olean` files of Mathlib (about 6.6 GB).
-The Python part takes about 4 s for the three libraries; `decls.json` of `SafeAgents` and `Trial`
-is about 7.5 MB, `index.html` about 1 MB. The page loads `SafeAgents` and `Trial` at start; the
+From cached dumps the Python part takes about 1.5 s, and the up-to-date check
+(`lake build --no-build`) about 15 s more; `decls.json` of `SafeAgents` and `Trial` is about
+7.5 MB, `index.html` about 1 MB. The page loads `SafeAgents` and `Trial` at start; the
 responsibility shard is loaded on request.
 
 ## Known limits

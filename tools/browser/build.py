@@ -351,7 +351,18 @@ def claims_of(decls, by_name):
         else:
             st = "open"
         d = by_name[c]
-        ledger.append({"claim": c, "lib": d["lib"], "status": st, "settledBy": ss})
+        # Not every closed proposition is a claim: the named hypotheses of rule 8a and the
+        # axioms of a level are assumed, not to be settled (the main session, 15 December 2026).
+        last = c.rsplit(".", 1)[-1]
+        if d.get("module", "").startswith("SafeAgents.Axiomatics.Classical"):
+            role = "named hypothesis"
+        elif last.startswith("Axiom"):
+            role = "axiom"
+        else:
+            role = "claim"
+        if role != "claim" and st == "open":
+            st = "assumed"
+        ledger.append({"claim": c, "lib": d["lib"], "role": role, "status": st, "settledBy": ss})
     return ledger
 
 
