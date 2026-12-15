@@ -129,7 +129,10 @@ frozen; stopped by container restarts on 15 December and resumed from its privat
 Round: strict convexity on `[0, c]` for each capability `c < 1` that occurs). S3P's findings on
 the trial statements (missing Q1 to Q3 hypotheses, level-C hypotheses, `σ.Adm` against
 `ParAdm`, the docstring of `FirstTheoremIP`) wait until S3M has moved those files. Then: gate and
-commit S3M; the proofs step by step (note Section 9). Open design points: the
+commit S3M; the proofs step by step (note Section 9). **Running** also, from 15 December: agent
+S3F, the steps F1 to F3 and F7 of the note's Section 9 (Mathlib only), in the new file
+`SafeAgents/Axiomatics/Steps.lean`, not yet imported by any root file (private brief
+`drafts/briefs-2026-12-15/brief-s3f.md`, progress `drafts/task-s3f/PROGRESS.md`). Open design points: the
 exchange between L and the steerability term (ruling 91, open), the CIRL example's hard rule
 (ruling 88). History of the checkpoint:
 **Checkpoint 2, 14 December: questions asked** (private `drafts/checkpoint-2/questions.md`). K1
