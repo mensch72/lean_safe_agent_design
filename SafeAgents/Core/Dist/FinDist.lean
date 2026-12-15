@@ -443,24 +443,85 @@ section Semiring
 
 variable [Semiring K] [AddCommMonoid V] [Module K V]
 
+/-- The expectation under the empty list is 0.
+
+* `K`: the scalars
+* `α`: the points
+* `V`: the values of the integrand
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `f`: the integrand, from `α` to `V`
+
+The result is `zero.expect f = 0`. -/
 @[simp] theorem expect_zero (f : α → V) : (zero : FinDist K α).expect f = 0 := rfl
 
+/-- The expectation under a point mass is the value at the point.
+
+* `K`: the scalars
+* `α`: the points
+* `V`: the values of the integrand
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `a`: the point that carries the mass
+* `f`: the integrand, from `α` to `V`
+
+The result is `(pure a).expect f = f a`. -/
 @[simp] theorem expect_pure (a : α) (f : α → V) : (pure a : FinDist K α).expect f = f a := by
   simp [expect, pure]
 
+/-- Change of variables: the expectation under an image is that of the composed integrand.
+
+* `K`: the scalars
+* `α`, `β`: the old and the new points
+* `V`: the values of the integrand
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `g`: the map from `α` to `β`
+* `d`: the weighted list on `α`
+* `f`: the integrand on the new points, from `β` to `V`
+
+The result is `(d.map g).expect f = d.expect fun a => f (g a)`. -/
 theorem expect_map (g : α → β) (d : FinDist K α) (f : β → V) :
     (d.map g).expect f = d.expect fun a => f (g a) := by
   simp [expect, map, List.map_map, Function.comp_def]
 
+/-- The expectation is additive in the weighted list.
+
+* `K`: the scalars
+* `α`: the points
+* `V`: the values of the integrand
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `d`, `d'`: the two weighted lists
+* `f`: the integrand, from `α` to `V`
+
+The result is `(d.add d').expect f = d.expect f + d'.expect f`. -/
 theorem expect_add (d d' : FinDist K α) (f : α → V) :
     (d.add d').expect f = d.expect f + d'.expect f := by
   simp [expect, add]
 
+/-- The expectation after reweighting is the expectation of the density times the integrand.
+
+* `K`: the scalars
+* `α`: the points
+* `V`: the values of the integrand
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `g`: the density
+* `d`: the weighted list
+* `f`: the integrand, from `α` to `V`
+
+The result is `(d.reweight g).expect f = d.expect fun a => g a • f a`. -/
 theorem expect_reweight (g : α → K) (d : FinDist K α) (f : α → V) :
     (d.reweight g).expect f = d.expect fun a => g a • f a := by
   simp [expect, reweight, List.map_map, Function.comp_def, mul_smul]
 
-/-- the expectation of a composition is the iterated expectation -/
+/-- the expectation of a composition is the iterated expectation (Fubini).
+
+* `K`: the scalars
+* `α`, `β`: the points of the first and of the second draw
+* `V`: the values of the integrand
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `d`: the weighted list of the first draw
+* `g`: the kernel given by data of the second draw
+* `f`: the integrand on the second points, from `β` to `V`
+
+The result is `(d.bind g).expect f = d.expect fun a => (g a).expect f`. -/
 theorem expect_bind (d : FinDist K α) (g : α → FinDist K β) (f : β → V) :
     (d.bind g).expect f = d.expect fun a => (g a).expect f := by
   obtain ⟨l⟩ := d
@@ -474,15 +535,42 @@ theorem expect_bind (d : FinDist K α) (g : α → FinDist K β) (f : β → V) 
     rw [List.smul_sum]
     simp [List.map_map, Function.comp_def, mul_smul]
 
+/-- The total mass is the expectation of the constant 1.
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`: the scalars form a semiring
+* `d`: the weighted list
+
+The result is `d.mass = d.expect fun _ => 1`. -/
 theorem mass_eq_expect (d : FinDist K α) : d.mass = d.expect fun _ => (1 : K) := by
   simp [mass, expect]
 
-/-- expectation is additive in the integrand -/
+/-- expectation is additive in the integrand.
+
+* `K`: the scalars
+* `α`: the points
+* `V`: the values of the integrands
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `d`: the weighted list
+* `f`, `g`: the two integrands, from `α` to `V`
+
+The result is `d.expect (f + g) = d.expect f + d.expect g` (pointwise sum). -/
 theorem expect_add_fun (d : FinDist K α) (f g : α → V) :
     (d.expect fun a => f a + g a) = d.expect f + d.expect g := by
   simp only [expect, smul_add, List.sum_map_add]
 
-/-- the expectation reads the integrand only at points listed with a non-zero weight -/
+/-- the expectation reads the integrand only at points listed with a non-zero weight.
+
+* `K`: the scalars
+* `α`: the points
+* `V`: the values of the integrands
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `d`: the weighted list
+* `f`, `g`: the two integrands, from `α` to `V`
+* `h`: `f a = g a` at the point `a` of every entry `(a, w)` of `d` with `w ≠ 0`
+
+The result is `d.expect f = d.expect g`. -/
 theorem expect_congr (d : FinDist K α) (f g : α → V)
     (h : ∀ p ∈ d.entries, p.2 ≠ 0 → f p.1 = g p.1) : d.expect f = d.expect g := by
   unfold expect
@@ -493,13 +581,39 @@ theorem expect_congr (d : FinDist K α) (f g : α → V)
   · simp [hw]
   · rw [h p hp hw]
 
+/-- A point mass has total mass 1.
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`: the scalars form a semiring
+* `a`: the point
+
+The result is `(pure a).mass = 1`. -/
 theorem mass_pure (a : α) : (pure a : FinDist K α).mass = 1 := by simp [mass, pure]
 
+/-- The total mass of a composition is the expected total mass of the continuation.
+
+* `K`: the scalars
+* `α`, `β`: the points of the first and of the second draw
+* `[Semiring K]`: the scalars form a semiring
+* `d`: the weighted list of the first draw
+* `f`: the kernel given by data of the second draw
+
+The result is `(d.bind f).mass = d.expect fun a => (f a).mass`. -/
 theorem mass_bind (d : FinDist K α) (f : α → FinDist K β) :
     (d.bind f).mass = d.expect fun a => (f a).mass := by
   rw [mass_eq_expect, expect_bind]; simp [mass_eq_expect]
 
-/-- the computed weight of a point is an expectation -/
+/-- the computed weight of a point is an expectation: that of the indicator of the point.
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`: the scalars form a semiring
+* `[DecidableEq α]`: points are compared
+* `d`: the weighted list
+* `a`: the point
+
+The result is `d.weight a = d.expect fun b => if b = a then 1 else 0`. -/
 theorem weight_eq_expect [DecidableEq α] (d : FinDist K α) (a : α) :
     d.weight a = d.expect fun b => if b = a then (1 : K) else 0 := by
   obtain ⟨l⟩ := d
@@ -514,7 +628,18 @@ theorem weight_eq_expect [DecidableEq α] (d : FinDist K α) (a : α) :
 end Semiring
 
 /-- For non-negative weights the computable support is the set of points of non-zero total
-weight. -/
+weight.
+
+* `K`: the scalars
+* `α`: the points
+* `[DecidableEq α]`: points are compared
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a linearly ordered field
+  (positive weights do not cancel)
+* `d`: the weighted list
+* `h`: the listed weights of `d` are non-negative
+* `a`: the point
+
+The result is `a ∈ d.support ↔ d.weight a ≠ 0`. -/
 theorem mem_support_iff_weight [DecidableEq α] [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     (d : FinDist K α) (h : d.NonNeg) (a : α) : a ∈ d.support ↔ d.weight a ≠ 0 := by
   obtain ⟨l⟩ := d
@@ -544,6 +669,14 @@ theorem mem_support_iff_weight [DecidableEq α] [Field K] [LinearOrder K] [IsStr
       · have hne : ∀ x, (a, x) ≠ p := fun x hx => hpa' (by rw [← hx])
         simpa [List.filter_cons, hpa, hpa', hp0, hne] using ih'
 
+/-- A point mass is a probability distribution.
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered semiring
+* `a`: the point
+
+The result is `(pure a).IsProb`. -/
 theorem isProb_pure [Semiring K] [PartialOrder K] [IsOrderedRing K] (a : α) :
     (pure a : FinDist K α).IsProb := by
   refine ⟨?_, mass_pure a⟩
@@ -552,7 +685,18 @@ theorem isProb_pure [Semiring K] [PartialOrder K] [IsOrderedRing K] (a : α) :
   subst hp
   exact zero_le_one
 
-/-- composition preserves the probability law of the data -/
+/-- composition preserves the probability law of the data.
+
+* `K`: the scalars
+* `α`, `β`: the points of the first and of the second draw
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered semiring
+* `d`: the weighted list of the first draw
+* `f`: the kernel given by data of the second draw
+* `hd`: `d` is a probability distribution
+* `hf`: `f a` is a probability distribution at the point `a` of every entry `(a, w)` of `d`
+  with `w ≠ 0`
+
+The result is `(d.bind f).IsProb`. -/
 theorem IsProb.bind [Semiring K] [PartialOrder K] [IsOrderedRing K] {d : FinDist K α}
     {f : α → FinDist K β} (hd : d.IsProb) (hf : ∀ p ∈ d.entries, p.2 ≠ 0 → (f p.1).IsProb) :
     (d.bind f).IsProb := by
@@ -570,6 +714,17 @@ theorem IsProb.bind [Semiring K] [PartialOrder K] [IsOrderedRing K] {d : FinDist
 
 /-! Membership in the entries of the operations. -/
 
+/-- The entries of a composition: one per entry of `d` and entry of its continuation.
+
+* `K`: the scalars
+* `α`, `β`: the points of the first and of the second draw
+* `[Mul K]`: weights are multiplied
+* `d`: the weighted list of the first draw
+* `f`: the kernel given by data of the second draw
+* `q`: the entry, a point of `β` with a weight
+
+The result is `q ∈ (d.bind f).entries ↔ ∃ p ∈ d.entries, ∃ r ∈ (f p.1).entries,
+q = (r.1, p.2 * r.2)`. -/
 theorem mem_entries_bind [Mul K] {d : FinDist K α} {f : α → FinDist K β} {q : β × K} :
     q ∈ (d.bind f).entries ↔ ∃ p ∈ d.entries, ∃ r ∈ (f p.1).entries, q = (r.1, p.2 * r.2) := by
   simp only [FinDist.bind, List.mem_flatMap, List.mem_map]
@@ -577,6 +732,15 @@ theorem mem_entries_bind [Mul K] {d : FinDist K α} {f : α → FinDist K β} {q
   · rintro ⟨p, hp, r, hr, rfl⟩; exact ⟨p, hp, r, hr, rfl⟩
   · rintro ⟨p, hp, r, hr, rfl⟩; exact ⟨p, hp, r, hr, rfl⟩
 
+/-- The entries of an image: the moved entries of `d`.
+
+* `K`: the scalars
+* `α`, `β`: the old and the new points
+* `g`: the map from `α` to `β`
+* `d`: the weighted list on `α`
+* `q`: the entry, a point of `β` with a weight
+
+The result is `q ∈ (d.map g).entries ↔ ∃ p ∈ d.entries, q = (g p.1, p.2)`. -/
 theorem mem_entries_map {g : α → β} {d : FinDist K α} {q : β × K} :
     q ∈ (d.map g).entries ↔ ∃ p ∈ d.entries, q = (g p.1, p.2) := by
   simp only [FinDist.map, List.mem_map]
@@ -584,6 +748,16 @@ theorem mem_entries_map {g : α → β} {d : FinDist K α} {q : β × K} :
   · rintro ⟨p, hp, rfl⟩; exact ⟨p, hp, rfl⟩
   · rintro ⟨p, hp, rfl⟩; exact ⟨p, hp, rfl⟩
 
+/-- The entries after reweighting: those of `d` with the weight multiplied by the density.
+
+* `K`: the scalars
+* `α`: the points
+* `[Mul K]`: weights are multiplied
+* `g`: the density
+* `d`: the weighted list
+* `q`: the entry, a point with a weight
+
+The result is `q ∈ (d.reweight g).entries ↔ ∃ p ∈ d.entries, q = (p.1, p.2 * g p.1)`. -/
 theorem mem_entries_reweight [Mul K] {g : α → K} {d : FinDist K α} {q : α × K} :
     q ∈ (d.reweight g).entries ↔ ∃ p ∈ d.entries, q = (p.1, p.2 * g p.1) := by
   simp only [FinDist.reweight, List.mem_map]
@@ -591,7 +765,17 @@ theorem mem_entries_reweight [Mul K] {g : α → K} {d : FinDist K α} {q : α �
   · rintro ⟨p, hp, rfl⟩; exact ⟨p, hp, rfl⟩
   · rintro ⟨p, hp, rfl⟩; exact ⟨p, hp, rfl⟩
 
-/-- a point charged by a composition is charged by a continuation at a charged point -/
+/-- a point charged by a composition is charged by a continuation at a charged point.
+
+* `K`: the scalars
+* `α`, `β`: the points of the first and of the second draw
+* `[MulZeroClass K]`: weights are multiplied, with `0 * w = w * 0 = 0`
+* `d`: the weighted list of the first draw
+* `f`: the kernel given by data of the second draw
+* `b`: the second point
+* `h`: `d.bind f` charges `b`
+
+The result is `∃ a, d.Charges a ∧ (f a).Charges b`. -/
 theorem Charges.of_bind [MulZeroClass K] {d : FinDist K α} {f : α → FinDist K β} {b : β}
     (h : (d.bind f).Charges b) : ∃ a, d.Charges a ∧ (f a).Charges b := by
   obtain ⟨w, hw, hne⟩ := h
@@ -600,13 +784,35 @@ theorem Charges.of_bind [MulZeroClass K] {d : FinDist K α} {f : α → FinDist 
   obtain ⟨rfl, rfl⟩ := hq
   exact ⟨p.1, ⟨p.2, hp, left_ne_zero_of_mul hne⟩, ⟨r.2, hr, right_ne_zero_of_mul hne⟩⟩
 
-/-- without zero divisors, charged points compose -/
+/-- without zero divisors, charged points compose.
+
+* `K`: the scalars
+* `α`, `β`: the points of the first and of the second draw
+* `[MulZeroClass K]`, `[NoZeroDivisors K]`: a product of non-zero weights is non-zero
+* `d`: the weighted list of the first draw
+* `f`: the kernel given by data of the second draw
+* `a`: the first point
+* `b`: the second point
+* `ha`: `d` charges `a`
+* `hb`: `f a` charges `b`
+
+The result is `(d.bind f).Charges b`. -/
 theorem charges_bind [MulZeroClass K] [NoZeroDivisors K] {d : FinDist K α} {f : α → FinDist K β}
     {a : α} {b : β} (ha : d.Charges a) (hb : (f a).Charges b) : (d.bind f).Charges b := by
   obtain ⟨w, hw, hw0⟩ := ha
   obtain ⟨v, hv, hv0⟩ := hb
   exact ⟨w * v, mem_entries_bind.2 ⟨(a, w), hw, (b, v), hv, rfl⟩, mul_ne_zero hw0 hv0⟩
 
+/-- An image charges exactly the images of the charged points.
+
+* `K`: the scalars
+* `α`, `β`: the old and the new points
+* `[Zero K]`: the weight 0
+* `g`: the map from `α` to `β`
+* `d`: the weighted list on `α`
+* `b`: the new point
+
+The result is `(d.map g).Charges b ↔ ∃ a, d.Charges a ∧ g a = b`. -/
 theorem charges_map_iff [Zero K] {g : α → β} {d : FinDist K α} {b : β} :
     (d.map g).Charges b ↔ ∃ a, d.Charges a ∧ g a = b := by
   constructor
@@ -618,16 +824,45 @@ theorem charges_map_iff [Zero K] {g : α → β} {d : FinDist K α} {b : β} :
   · rintro ⟨a, ⟨w, hw, hne⟩, rfl⟩
     exact ⟨w, mem_entries_map.2 ⟨(a, w), hw, rfl⟩, hne⟩
 
+/-- A point mass charges its point only.
+
+* `K`: the scalars
+* `α`: the points
+* `[Zero K]`, `[One K]`: the weights 0 and 1
+* `a`: the point of the point mass
+* `b`: the charged point
+* `h`: `pure a` charges `b`
+
+The result is `b = a`. -/
 theorem Charges.of_pure [Zero K] [One K] {a b : α} (h : (pure a : FinDist K α).Charges b) :
     b = a := by
   obtain ⟨w, hw, -⟩ := h
   simp only [pure, List.mem_singleton, Prod.mk.injEq] at hw
   exact hw.1
 
+/-- A point mass charges its point (when `1 ≠ 0`).
+
+* `K`: the scalars
+* `α`: the points
+* `[Zero K]`, `[One K]`: the weights 0 and 1
+* `[NeZero (1 : K)]`: `1 ≠ 0` in `K`
+* `a`: the point
+
+The result is `(pure a).Charges a`. -/
 theorem charges_pure [Zero K] [One K] [NeZero (1 : K)] (a : α) : (pure a : FinDist K α).Charges a :=
   ⟨1, List.mem_singleton.2 rfl, one_ne_zero⟩
 
-/-- a point charged after reweighting was charged before -/
+/-- a point charged after reweighting was charged before.
+
+* `K`: the scalars
+* `α`: the points
+* `[MulZeroClass K]`: weights are multiplied, with `0 * w = 0`
+* `g`: the density
+* `d`: the weighted list
+* `a`: the point
+* `h`: `d.reweight g` charges `a`
+
+The result is `d.Charges a`. -/
 theorem charges_reweight [MulZeroClass K] {g : α → K} {d : FinDist K α} {a : α}
     (h : (d.reweight g).Charges a) : d.Charges a := by
   obtain ⟨w, hw, hne⟩ := h
@@ -636,7 +871,16 @@ theorem charges_reweight [MulZeroClass K] {g : α → K} {d : FinDist K α} {a :
   obtain ⟨rfl, rfl⟩ := hq
   exact ⟨p.2, hp, fun h0 => hne (by rw [h0, zero_mul])⟩
 
-/-- the image of a probability is a probability -/
+/-- the image of a probability is a probability.
+
+* `K`: the scalars
+* `α`, `β`: the old and the new points
+* `[AddMonoid K]`, `[One K]`, `[LE K]`: weights are added and compared
+* `d`: the weighted list on `α`
+* `h`: `d` is a probability distribution
+* `g`: the map from `α` to `β`
+
+The result is `(d.map g).IsProb`. -/
 theorem IsProb.map [AddMonoid K] [One K] [LE K] {d : FinDist K α} (h : d.IsProb) (g : α → β) :
     (d.map g).IsProb := by
   refine ⟨?_, ?_⟩
@@ -647,11 +891,29 @@ theorem IsProb.map [AddMonoid K] [One K] [LE K] {d : FinDist K α} (h : d.IsProb
       simp [mass, FinDist.map, List.map_map, Function.comp_def]
     rw [this]; exact h.2
 
+/-- A probability distribution is a sub-probability distribution.
+
+* `K`: the scalars
+* `α`: the points
+* `[AddMonoid K]`, `[One K]`, `[Preorder K]`: weights are added and compared (reflexively)
+* `d`: the weighted list
+* `h`: `d` is a probability distribution
+
+The result is `d.IsSubProb`. -/
 theorem IsProb.isSubProb [AddMonoid K] [One K] [Preorder K] {d : FinDist K α} (h : d.IsProb) :
     d.IsSubProb :=
   ⟨h.1, h.2.le⟩
 
-/-- the image of a sub-probability is a sub-probability -/
+/-- the image of a sub-probability is a sub-probability.
+
+* `K`: the scalars
+* `α`, `β`: the old and the new points
+* `[AddMonoid K]`, `[One K]`, `[LE K]`: weights are added and compared
+* `d`: the weighted list on `α`
+* `h`: `d` is a sub-probability distribution
+* `g`: the map from `α` to `β`
+
+The result is `(d.map g).IsSubProb`. -/
 theorem IsSubProb.map [AddMonoid K] [One K] [LE K] {d : FinDist K α} (h : d.IsSubProb)
     (g : α → β) : (d.map g).IsSubProb := by
   refine ⟨fun q hq => ?_, ?_⟩
@@ -661,7 +923,18 @@ theorem IsSubProb.map [AddMonoid K] [One K] [LE K] {d : FinDist K α} (h : d.IsS
       simp [mass, FinDist.map, List.map_map, Function.comp_def]
     rw [this]; exact h.2
 
-/-- composition preserves the sub-probability law -/
+/-- composition preserves the sub-probability law.
+
+* `K`: the scalars
+* `α`, `β`: the points of the first and of the second draw
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered semiring
+* `d`: the weighted list of the first draw
+* `f`: the kernel given by data of the second draw
+* `hd`: `d` is a sub-probability distribution
+* `hf`: `f a` is a sub-probability distribution at the point `a` of every entry `(a, w)` of
+  `d` with `w ≠ 0`
+
+The result is `(d.bind f).IsSubProb`. -/
 theorem IsSubProb.bind [Semiring K] [PartialOrder K] [IsOrderedRing K] {d : FinDist K α}
     {f : α → FinDist K β} (hd : d.IsSubProb)
     (hf : ∀ p ∈ d.entries, p.2 ≠ 0 → (f p.1).IsSubProb) : (d.bind f).IsSubProb := by
@@ -679,7 +952,17 @@ theorem IsSubProb.bind [Semiring K] [PartialOrder K] [IsOrderedRing K] {d : FinD
     · simpa [smul_eq_mul] using mul_le_mul_of_nonneg_left (hf p hp hw).2 (hd.1 p hp)
 
 /-- reweighting by a density in `[0, 1]` (discounting, killing) preserves the sub-probability
-law -/
+law.
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered semiring
+* `d`: the weighted list
+* `g`: the density
+* `hd`: `d` is a sub-probability distribution
+* `hg`: `0 ≤ g a ≤ 1` at the point `a` of every entry `(a, w)` of `d` with `w ≠ 0`
+
+The result is `(d.reweight g).IsSubProb`. -/
 theorem IsSubProb.reweight [Semiring K] [PartialOrder K] [IsOrderedRing K] {d : FinDist K α}
     {g : α → K} (hd : d.IsSubProb) (hg : ∀ p ∈ d.entries, p.2 ≠ 0 → 0 ≤ g p.1 ∧ g p.1 ≤ 1) :
     (d.reweight g).IsSubProb := by
@@ -704,40 +987,129 @@ for moving `mapK` through a construction; statements of the theory use `toFinsup
 
 section Transfer
 
+/-- Expectation commutes with a change of scalars along a ring homomorphism.
+
+* `K`, `L`: the old and the new scalars
+* `α`: the points
+* `[Semiring K]`, `[Semiring L]`: both scalar types are semirings
+* `φ`: the ring homomorphism from `K` to `L`
+* `d`: the weighted list with weights in `K`
+* `f`: the integrand, from `α` to `K`
+
+The result is `(d.mapK φ).expect (φ ∘ f) = φ (d.expect f)`. -/
 theorem expect_mapK_scalar [Semiring K] [Semiring L] (φ : K →+* L) (d : FinDist K α)
     (f : α → K) : (d.mapK φ).expect (fun a => φ (f a)) = φ (d.expect f) := by
   simp [expect, mapK, map_list_sum, List.map_map, Function.comp_def]
 
+/-- A change of scalars along a ring homomorphism commutes with composition, as lists.
+
+* `K`, `L`: the old and the new scalars
+* `α`, `β`: the points of the first and of the second draw
+* `[Semiring K]`, `[Semiring L]`: both scalar types are semirings
+* `φ`: the ring homomorphism from `K` to `L`
+* `d`: the weighted list of the first draw
+* `f`: the kernel given by data of the second draw
+
+The result is `(d.bind f).mapK φ = (d.mapK φ).bind fun a => (f a).mapK φ`. -/
 theorem mapK_bind [Semiring K] [Semiring L] (φ : K →+* L) (d : FinDist K α)
     (f : α → FinDist K β) : (d.bind f).mapK φ = (d.mapK φ).bind fun a => (f a).mapK φ := by
   ext1
   simp [bind, mapK, List.map_flatMap, List.flatMap_map, List.map_map, Function.comp_def]
 
+/-- A change of scalars commutes with an image, as lists.
+
+* `K`, `L`: the old and the new scalars
+* `α`, `β`: the old and the new points
+* `φ`: the function applied to the weights
+* `g`: the map from `α` to `β`
+* `d`: the weighted list
+
+The result is `(d.map g).mapK φ = (d.mapK φ).map g`. -/
 theorem mapK_map (φ : K → L) (g : α → β) (d : FinDist K α) :
     (d.map g).mapK φ = (d.mapK φ).map g := by
   ext1; simp [map, mapK, List.map_map, Function.comp_def]
 
+/-- A change of scalars that keeps 1 keeps a point mass.
+
+* `K`, `L`: the old and the new scalars
+* `α`: the points
+* `[One K]`, `[One L]`: the weight 1 on both sides
+* `φ`: the function applied to the weights
+* `h1`: `φ 1 = 1`
+* `a`: the point
+
+The result is `(pure a).mapK φ = pure a`. -/
 theorem mapK_pure [One K] [One L] (φ : K → L) (h1 : φ 1 = 1) (a : α) :
     (pure a : FinDist K α).mapK φ = pure a := by
   ext1; simp [pure, mapK, h1]
 
+/-- A change of scalars commutes with a restriction, as lists.
+
+* `K`, `L`: the old and the new scalars
+* `α`: the points
+* `φ`: the function applied to the weights
+* `p`: the Boolean test on the points
+* `d`: the weighted list
+
+The result is `(d.filter p).mapK φ = (d.mapK φ).filter p`. -/
 theorem mapK_filter (φ : K → L) (p : α → Bool) (d : FinDist K α) :
     (d.filter p).mapK φ = (d.mapK φ).filter p := by
   ext1; simp [filter, mapK, List.filter_map, Function.comp_def]
 
+/-- The weight of a point after a change of scalars is the image of its weight.
+
+* `K`, `L`: the old and the new scalars
+* `α`: the points
+* `[DecidableEq α]`: points are compared
+* `[Semiring K]`, `[Semiring L]`: both scalar types are semirings
+* `φ`: the ring homomorphism from `K` to `L`
+* `d`: the weighted list
+* `a`: the point
+
+The result is `(d.mapK φ).weight a = φ (d.weight a)`. -/
 theorem weight_mapK [DecidableEq α] [Semiring K] [Semiring L] (φ : K →+* L) (d : FinDist K α)
     (a : α) : (d.mapK φ).weight a = φ (d.weight a) := by
   simp [weight, mapK, map_list_sum, List.map_map, List.filter_map, Function.comp_def]
 
+/-- A change of scalars commutes with reweighting (the density is mapped too), as lists.
+
+* `K`, `L`: the old and the new scalars
+* `α`: the points
+* `[Semiring K]`, `[Semiring L]`: both scalar types are semirings
+* `φ`: the ring homomorphism from `K` to `L`
+* `g`: the density, with values in `K`
+* `d`: the weighted list
+
+The result is `(d.reweight g).mapK φ = (d.mapK φ).reweight (φ ∘ g)`. -/
 theorem mapK_reweight [Semiring K] [Semiring L] (φ : K →+* L) (g : α → K) (d : FinDist K α) :
     (d.reweight g).mapK φ = (d.mapK φ).reweight fun a => φ (g a) := by
   ext1; simp [reweight, mapK, List.map_map, Function.comp_def]
 
+/-- The total mass after a change of scalars is the image of the total mass.
+
+* `K`, `L`: the old and the new scalars
+* `α`: the points
+* `[Semiring K]`, `[Semiring L]`: both scalar types are semirings
+* `φ`: the ring homomorphism from `K` to `L`
+* `d`: the weighted list
+
+The result is `(d.mapK φ).mass = φ d.mass`. -/
 theorem mass_mapK [Semiring K] [Semiring L] (φ : K →+* L) (d : FinDist K α) :
     (d.mapK φ).mass = φ d.mass := by
   simp [mass, mapK, map_list_sum, List.map_map, Function.comp_def]
 
-/-- along an injective map fixing zero, the charged points are unchanged -/
+/-- along an injective map fixing zero, the charged points are unchanged.
+
+* `K`, `L`: the old and the new scalars
+* `α`: the points
+* `[Zero K]`, `[Zero L]`: the weight 0 on both sides
+* `φ`: the function applied to the weights
+* `h0`: `φ 0 = 0`
+* `hφ`: `φ` is injective
+* `d`: the weighted list
+* `a`: the point
+
+The result is `(d.mapK φ).Charges a ↔ d.Charges a`. -/
 theorem charges_mapK_iff [Zero K] [Zero L] (φ : K → L) (h0 : φ 0 = 0)
     (hφ : Function.Injective φ) (d : FinDist K α) (a : α) : (d.mapK φ).Charges a ↔ d.Charges a := by
   constructor
@@ -749,6 +1121,17 @@ theorem charges_mapK_iff [Zero K] [Zero L] (φ : K → L) (h0 : φ 0 = 0)
   · rintro ⟨w, hw, hne⟩
     exact ⟨φ w, List.mem_map.2 ⟨(a, w), hw, rfl⟩, fun h => hne (hφ (h.trans h0.symm))⟩
 
+/-- Along a strictly monotone ring homomorphism non-negativity is preserved and reflected.
+
+* `K`, `L`: the old and the new scalars
+* `α`: the points
+* `[Semiring K]`, `[LinearOrder K]`: `K` is a linearly ordered semiring
+* `[Semiring L]`, `[PartialOrder L]`: `L` is a partially ordered semiring
+* `φ`: the ring homomorphism from `K` to `L`
+* `hφ`: `φ` is strictly monotone
+* `d`: the weighted list
+
+The result is `(d.mapK φ).NonNeg ↔ d.NonNeg`. -/
 theorem nonNeg_mapK_iff [Semiring K] [LinearOrder K] [Semiring L] [PartialOrder L] (φ : K →+* L)
     (hφ : StrictMono φ) (d : FinDist K α) : (d.mapK φ).NonNeg ↔ d.NonNeg := by
   have h0 : ∀ w : K, 0 ≤ φ w ↔ 0 ≤ w := fun w => by
@@ -759,8 +1142,18 @@ theorem nonNeg_mapK_iff [Semiring K] [LinearOrder K] [Semiring L] [PartialOrder 
     obtain ⟨p, hp, rfl⟩ := List.mem_map.1 hq
     exact (h0 p.2).2 (hn p hp)
 
-/-- **Transfer lemma for the laws of the data.**  Along a strictly monotone ring homomorphism a
-weighted list is a probability distribution iff its image is. -/
+/-- **Transfer lemma for the laws of the data.** Along a strictly monotone ring homomorphism a
+weighted list is a probability distribution iff its image is.
+
+* `K`, `L`: the old and the new scalars
+* `α`: the points
+* `[Semiring K]`, `[LinearOrder K]`: `K` is a linearly ordered semiring
+* `[Semiring L]`, `[PartialOrder L]`: `L` is a partially ordered semiring
+* `φ`: the ring homomorphism from `K` to `L` (for example `ℚ → ℝ`)
+* `hφ`: `φ` is strictly monotone
+* `d`: the weighted list
+
+The result is `(d.mapK φ).IsProb ↔ d.IsProb`. -/
 theorem isProb_mapK_iff [Semiring K] [LinearOrder K] [Semiring L] [PartialOrder L] (φ : K →+* L)
     (hφ : StrictMono φ) (d : FinDist K α) : (d.mapK φ).IsProb ↔ d.IsProb := by
   have h0 : ∀ w : K, 0 ≤ φ w ↔ 0 ≤ w := fun w => by
@@ -787,31 +1180,87 @@ section Semiring
 
 variable [Semiring K] [AddCommMonoid V] [Module K V]
 
-/-- **the denotation** of a weighted list: its finitely supported weight function -/
+/-- **the denotation** of a weighted list: its finitely supported weight function.  The list
+`[(a₁, w₁), …, (aₙ, wₙ)]` denotes `∑ᵢ wᵢ δ_{aᵢ}`, the measure whose weight at `a` is the sum of
+the weights listed at `a` (`toFinsupp_apply`).
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`: weights are added (and `δ_a` has weight 1)
+* `d`: the weighted list
+
+The result is the finite measure `Meas K α` that `d` stands for. -/
 def toFinsupp (d : FinDist K α) : Meas K α := d.expect fun a => Finsupp.single a (1 : K)
 
-/-- **agreement: expectation** -/
+/-- **agreement: expectation**: the expectation computed on the list is that of its denotation.
+
+* `K`: the scalars
+* `α`: the points
+* `V`: the values of the integrand
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `d`: the weighted list
+* `f`: the integrand, from `α` to `V`
+
+The result is `Meas.expect d.toFinsupp f = d.expect f`. -/
 theorem expect_toFinsupp (d : FinDist K α) (f : α → V) :
     Meas.expect d.toFinsupp f = d.expect f := by
   rw [Meas.expect_eq_linearCombination, toFinsupp, expect, map_list_sum, List.map_map]
   simp [expect, Function.comp_def, Finsupp.linearCombination_single]
 
+/-- The empty list denotes the zero measure.
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`: the scalars form a semiring
+
+The result is `zero.toFinsupp = 0`. -/
 @[simp] theorem toFinsupp_zero : (zero : FinDist K α).toFinsupp = 0 := rfl
 
-/-- **agreement: point mass** -/
+/-- **agreement: point mass**
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`: the scalars form a semiring
+* `a`: the point
+
+The result is `(pure a).toFinsupp = Meas.pure a`. -/
 theorem toFinsupp_pure (a : α) : (pure a : FinDist K α).toFinsupp = Meas.pure a := expect_pure a _
 
-/-- **agreement: composition** -/
+/-- **agreement: composition**
+
+* `K`: the scalars
+* `α`, `β`: the points of the first and of the second draw
+* `[Semiring K]`: the scalars form a semiring
+* `d`: the weighted list of the first draw
+* `k`: the kernel given by data of the second draw
+
+The result is `(d.bind k).toFinsupp = Meas.bind d.toFinsupp fun a => (k a).toFinsupp`. -/
 theorem toFinsupp_bind (d : FinDist K α) (k : α → FinDist K β) :
     (d.bind k).toFinsupp = Meas.bind d.toFinsupp fun a => (k a).toFinsupp := by
   rw [toFinsupp, expect_bind, Meas.bind_eq_expect, expect_toFinsupp]; rfl
 
-/-- **agreement: image** -/
+/-- **agreement: image**
+
+* `K`: the scalars
+* `α`, `β`: the old and the new points
+* `[Semiring K]`: the scalars form a semiring
+* `f`: the map from `α` to `β`
+* `d`: the weighted list on `α`
+
+The result is `(d.map f).toFinsupp = Meas.map f d.toFinsupp`. -/
 theorem toFinsupp_map (f : α → β) (d : FinDist K α) :
     (d.map f).toFinsupp = Meas.map f d.toFinsupp := by
   rw [toFinsupp, expect_map, Meas.map_eq_bind, Meas.bind_eq_expect, expect_toFinsupp]; rfl
 
-/-- **agreement: density** -/
+/-- **agreement: density**
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`: the scalars form a semiring
+* `g`: the density
+* `d`: the weighted list
+
+The result is `(d.reweight g).toFinsupp = Meas.reweight g d.toFinsupp`. -/
 theorem toFinsupp_reweight (g : α → K) (d : FinDist K α) :
     (d.reweight g).toFinsupp = Meas.reweight g d.toFinsupp := by
   rw [toFinsupp, expect_reweight, Meas.reweight, Meas.bind_eq_expect, expect_toFinsupp]
@@ -819,11 +1268,26 @@ theorem toFinsupp_reweight (g : α → K) (d : FinDist K α) :
   funext a
   rw [Finsupp.smul_single, smul_eq_mul, mul_one]
 
-/-- **agreement: sum** -/
+/-- **agreement: sum**
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`: the scalars form a semiring
+* `d`, `d'`: the two weighted lists
+
+The result is `(d.add d').toFinsupp = d.toFinsupp + d'.toFinsupp`. -/
 theorem toFinsupp_add (d d' : FinDist K α) :
     (d.add d').toFinsupp = d.toFinsupp + d'.toFinsupp := expect_add d d' _
 
-/-- **agreement: restriction** -/
+/-- **agreement: restriction**: filtering the list restricts the measure to `{a | p a}`.
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`: the scalars form a semiring
+* `p`: the Boolean test on the points
+* `d`: the weighted list
+
+The result is `(d.filter p).toFinsupp = d.toFinsupp.filter fun a => p a = true`. -/
 theorem toFinsupp_filter (p : α → Bool) (d : FinDist K α) :
     (d.filter p).toFinsupp = d.toFinsupp.filter fun a => p a = true := by
   obtain ⟨l⟩ := d
@@ -834,11 +1298,27 @@ theorem toFinsupp_filter (p : α → Bool) (d : FinDist K α) :
     simp only [Finsupp.smul_single, smul_eq_mul, mul_one] at ih
     by_cases h : p q.1 = true <;> simp [h, ih, Finsupp.filter_add]
 
-/-- **agreement: total mass** -/
+/-- **agreement: total mass**
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`: the scalars form a semiring
+* `d`: the weighted list
+
+The result is `Meas.mass d.toFinsupp = d.mass`. -/
 theorem mass_toFinsupp (d : FinDist K α) : Meas.mass d.toFinsupp = d.mass := by
   rw [Meas.mass_eq_expect, expect_toFinsupp, mass_eq_expect]
 
-/-- **agreement: weight of a point** -/
+/-- **agreement: weight of a point**
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`: the scalars form a semiring
+* `[DecidableEq α]`: points are compared, for the computed weight
+* `d`: the weighted list
+* `a`: the point
+
+The result is `d.toFinsupp a = d.weight a`. -/
 theorem toFinsupp_apply [DecidableEq α] (d : FinDist K α) (a : α) :
     d.toFinsupp a = d.weight a := by
   rw [weight_eq_expect, toFinsupp, expect, expect, ← Finsupp.applyAddHom_apply a,
@@ -848,7 +1328,16 @@ theorem toFinsupp_apply [DecidableEq α] (d : FinDist K α) (a : α) :
   intro p _
   simp [Finsupp.single_apply]
 
-/-- a point of the support of the denotation is listed with a non-zero weight -/
+/-- a point of the support of the denotation is listed with a non-zero weight.
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`: the scalars form a semiring
+* `d`: the weighted list
+* `a`: the point
+* `h`: `a` has a non-zero weight in the denotation of `d`
+
+The result is `d.Charges a`. -/
 theorem charges_of_mem_support {d : FinDist K α} {a : α} (h : a ∈ d.toFinsupp.support) :
     d.Charges a := by
   classical
@@ -863,14 +1352,31 @@ theorem charges_of_mem_support {d : FinDist K α} {a : α} (h : a ∈ d.toFinsup
   by_contra hw0
   exact hne ⟨p.2, hpa ▸ hp1, hw0⟩
 
-/-- composition, denoted, depends only on the continuations at charged points -/
+/-- composition, denoted, depends only on the continuations at charged points.
+
+* `K`: the scalars
+* `α`, `β`: the points of the first and of the second draw
+* `[Semiring K]`: the scalars form a semiring
+* `d`: the weighted list of the first draw
+* `f`, `g`: two kernels given by data of the second draw
+* `h`: `f a` and `g a` have the same denotation at every point `a` charged by `d`
+
+The result is `(d.bind f).toFinsupp = (d.bind g).toFinsupp`. -/
 theorem toFinsupp_bind_congr (d : FinDist K α) {f g : α → FinDist K β}
     (h : ∀ a, d.Charges a → (f a).toFinsupp = (g a).toFinsupp) :
     (d.bind f).toFinsupp = (d.bind g).toFinsupp := by
   rw [toFinsupp_bind, toFinsupp_bind, Meas.bind_eq_expect, Meas.bind_eq_expect]
   exact Meas.expect_congr fun a ha => h a (charges_of_mem_support ha)
 
-/-- **agreement: change of scalars** -/
+/-- **agreement: change of scalars**
+
+* `K`, `L`: the old and the new scalars
+* `α`: the points
+* `[Semiring K]`, `[Semiring L]`: both scalar types are semirings
+* `φ`: the ring homomorphism from `K` to `L`
+* `d`: the weighted list
+
+The result is `(d.mapK φ).toFinsupp = Meas.mapK φ d.toFinsupp`. -/
 theorem toFinsupp_mapK [Semiring L] (φ : K →+* L) (d : FinDist K α) :
     (d.mapK φ).toFinsupp = Meas.mapK φ d.toFinsupp := by
   ext a
@@ -885,6 +1391,15 @@ end Semiring
 
 /-! Laws: the laws of the data imply the laws of the denotation. -/
 
+/-- Non-negative listed weights give a non-negative denotation.
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered semiring
+* `d`: the weighted list
+* `h`: the listed weights of `d` are non-negative
+
+The result is `Meas.NonNeg d.toFinsupp`. -/
 theorem NonNeg.toFinsupp [Semiring K] [PartialOrder K] [IsOrderedRing K] {d : FinDist K α}
     (h : d.NonNeg) : Meas.NonNeg d.toFinsupp := by
   classical
@@ -895,25 +1410,69 @@ theorem NonNeg.toFinsupp [Semiring K] [PartialOrder K] [IsOrderedRing K] {d : Fi
   obtain ⟨p, hp, rfl⟩ := List.mem_map.1 hw
   exact h p (List.mem_filter.1 hp).1
 
+/-- A probability distribution as data denotes a probability measure.
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered semiring
+* `d`: the weighted list
+* `h`: `d` is a probability distribution (as data)
+
+The result is `Meas.IsProb d.toFinsupp`. -/
 theorem IsProb.toFinsupp [Semiring K] [PartialOrder K] [IsOrderedRing K] {d : FinDist K α}
     (h : d.IsProb) : Meas.IsProb d.toFinsupp :=
   ⟨h.1.toFinsupp, by rw [mass_toFinsupp]; exact h.2⟩
 
+/-- A sub-probability distribution as data denotes a sub-probability measure.
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered semiring
+* `d`: the weighted list
+* `h`: `d` is a sub-probability distribution (as data)
+
+The result is `Meas.IsSubProb d.toFinsupp`. -/
 theorem IsSubProb.toFinsupp [Semiring K] [PartialOrder K] [IsOrderedRing K] {d : FinDist K α}
     (h : d.IsSubProb) : Meas.IsSubProb d.toFinsupp :=
   ⟨h.1.toFinsupp, by rw [mass_toFinsupp]; exact h.2⟩
 
 /-- the converse of `IsProb.toFinsupp` for non-negative weights (without them, weights of
-opposite sign can cancel in the denotation) -/
+opposite sign can cancel in the denotation)
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered semiring
+* `d`: the weighted list
+* `hd`: the listed weights of `d` are non-negative
+
+The result is `d.IsProb ↔ Meas.IsProb d.toFinsupp`. -/
 theorem isProb_iff_toFinsupp [Semiring K] [PartialOrder K] [IsOrderedRing K] {d : FinDist K α}
     (hd : d.NonNeg) : d.IsProb ↔ Meas.IsProb d.toFinsupp :=
   ⟨IsProb.toFinsupp, fun h => ⟨hd, by rw [← mass_toFinsupp]; exact h.2⟩⟩
 
+/-- The sub-probability law of the data and of the denotation agree for non-negative weights.
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered semiring
+* `d`: the weighted list
+* `hd`: the listed weights of `d` are non-negative
+
+The result is `d.IsSubProb ↔ Meas.IsSubProb d.toFinsupp`. -/
 theorem isSubProb_iff_toFinsupp [Semiring K] [PartialOrder K] [IsOrderedRing K]
     {d : FinDist K α} (hd : d.NonNeg) : d.IsSubProb ↔ Meas.IsSubProb d.toFinsupp :=
   ⟨IsSubProb.toFinsupp, fun h => ⟨hd, by rw [← mass_toFinsupp]; exact h.2⟩⟩
 
-/-- for non-negative weights, `Charges` is the support of the denotation -/
+/-- for non-negative weights, `Charges` is the support of the denotation.
+
+* `K`: the scalars
+* `α`: the points
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is a linearly ordered field
+* `d`: the weighted list
+* `h`: the listed weights of `d` are non-negative
+* `a`: the point
+
+The result is `a ∈ d.toFinsupp.support ↔ d.Charges a`. -/
 theorem mem_support_toFinsupp_iff [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     (d : FinDist K α) (h : d.NonNeg) (a : α) : a ∈ d.toFinsupp.support ↔ d.Charges a := by
   classical
@@ -927,6 +1486,17 @@ section EqCheck
 
 variable [Semiring K] [DecidableEq α]
 
+/-- A point that is not listed has weight 0.
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`: the scalars form a semiring
+* `[DecidableEq α]`: points are compared
+* `d`: the weighted list
+* `a`: the point
+* `h`: `a` is not among the listed points of `d`
+
+The result is `d.weight a = 0`. -/
 theorem weight_eq_zero_of_not_mem_points (d : FinDist K α) (a : α) (h : a ∉ d.points) :
     d.weight a = 0 := by
   have : d.entries.filter (fun p => p.1 = a) = [] := by
@@ -938,11 +1508,29 @@ theorem weight_eq_zero_of_not_mem_points (d : FinDist K α) (a : α) (h : a ∉ 
   simp [weight, this]
 
 /-- Boolean checker: two weighted lists denote the same measure (compares the weights at the
-listed points only; no enumeration of `α`) -/
+listed points only; no enumeration of `α`)
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`: weights are added
+* `[DecidableEq α]`: points are compared
+* `[DecidableEq K]`: weights are compared
+* `d`, `d'`: the two weighted lists
+
+The result is `true` iff `d.weight a = d'.weight a` at every point `a` listed in `d` or `d'`. -/
 def equivB [DecidableEq K] (d d' : FinDist K α) : Bool :=
   (d.points ++ d'.points).all fun a => decide (d.weight a = d'.weight a)
 
-/-- **agreement: equality of denotations is decided on the listed points** -/
+/-- **agreement: equality of denotations is decided on the listed points**
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`: weights are added
+* `[DecidableEq α]`: points are compared
+* `[DecidableEq K]`: weights are compared
+* `d`, `d'`: the two weighted lists
+
+The result is `equivB d d' = true ↔ d.toFinsupp = d'.toFinsupp`. -/
 theorem equivB_iff [DecidableEq K] (d d' : FinDist K α) :
     equivB d d' = true ↔ d.toFinsupp = d'.toFinsupp := by
   rw [Finsupp.ext_iff]
@@ -964,6 +1552,17 @@ section Normal
 
 variable [Semiring K] [DecidableEq α]
 
+/-- A point that is not charged has weight 0.
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`: the scalars form a semiring
+* `[DecidableEq α]`: points are compared
+* `d`: the weighted list
+* `a`: the point
+* `h`: `d` does not charge `a`
+
+The result is `d.weight a = 0`. -/
 theorem weight_eq_zero_of_not_charges (d : FinDist K α) (a : α) (h : ¬ d.Charges a) :
     d.weight a = 0 := by
   unfold weight
@@ -975,6 +1574,18 @@ theorem weight_eq_zero_of_not_charges (d : FinDist K α) (a : α) (h : ¬ d.Char
   by_contra hw0
   exact h ⟨p.2, hpa ▸ hp1, hw0⟩
 
+/-- The weight of a point in the list of a weight function on a list without repetitions.
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`: the scalars form a semiring
+* `[DecidableEq α]`: points are compared
+* `l`: the listed points
+* `hl`: `l` has no repetitions
+* `f`: the weight function
+* `a`: the point
+
+The result is `(ofFn l f).weight a = if a ∈ l then f a else 0`. -/
 theorem weight_ofFn_nodup (l : List α) (hl : l.Nodup) (f : α → K) (a : α) :
     (ofFn l f).weight a = if a ∈ l then f a else 0 := by
   induction l with
@@ -991,7 +1602,16 @@ theorem weight_ofFn_nodup (l : List α) (hl : l.Nodup) (f : α → K) (a : α) :
       simp [hba, hab, ih']
 
 /-- **agreement: canonical form**: `normal` lists the same measure, so the tree view, which
-reads `normal`, shows the denotation of the data -/
+reads `normal`, shows the denotation of the data
+
+* `K`: the scalars
+* `α`: the points
+* `[Semiring K]`: the scalars form a semiring
+* `[DecidableEq α]`: points are compared
+* `[DecidableEq K]`: weights are compared with 0
+* `d`: the weighted list
+
+The result is `d.normal.toFinsupp = d.toFinsupp`. -/
 theorem toFinsupp_normal [DecidableEq K] (d : FinDist K α) :
     d.normal.toFinsupp = d.toFinsupp := by
   ext a
@@ -1007,7 +1627,15 @@ end Normal
 
 end FinDist
 
-/-- the denotation of a kernel given by data -/
+/-- the denotation of a kernel given by data: each `k x` is replaced by its denotation.
+
+* `K`: the scalars
+* `α`: the source points
+* `β`: the outcomes
+* `[Semiring K]`: the scalars form a semiring
+* `k`: the kernel given by data
+
+The result is the finite kernel `Kern K α β`, `x ↦ (k x).toFinsupp`. -/
 noncomputable def FinKernel.toKern {K α β : Type} [Semiring K] (k : FinKernel K α β) :
     Kern K α β := fun x => (k x).toFinsupp
 

@@ -54,12 +54,12 @@ a non-zero weight (`FinDist.Charges`).
 
 - **1.1 Finite distributions.** Two layers (L1): `Meas K α = α →₀ K` with kernels, and weighted
   lists `FinDist` with the denotation `FinDist.toFinsupp`; agreement lemmas for each operation
-  (for example `SafeAgents.FinDist.toFinsupp_bind` (`SafeAgents/Core/Dist/FinDist.lean:805`),
-  `SafeAgents.FinDist.expect_toFinsupp` (`SafeAgents/Core/Dist/FinDist.lean:794`),
-  `SafeAgents.FinDist.toFinsupp_mapK` (`SafeAgents/Core/Dist/FinDist.lean:874`)); the laws as
+  (for example `SafeAgents.FinDist.toFinsupp_bind` (`SafeAgents/Core/Dist/FinDist.lean:1238`),
+  `SafeAgents.FinDist.expect_toFinsupp` (`SafeAgents/Core/Dist/FinDist.lean:1205`),
+  `SafeAgents.FinDist.toFinsupp_mapK` (`SafeAgents/Core/Dist/FinDist.lean:1380`)); the laws as
   predicates, with the converses under non-negativity,
-  `SafeAgents.FinDist.isProb_iff_toFinsupp` (`SafeAgents/Core/Dist/FinDist.lean:908`) and
-  `SafeAgents.FinDist.isSubProb_iff_toFinsupp` (`SafeAgents/Core/Dist/FinDist.lean:912`).
+  `SafeAgents.FinDist.isProb_iff_toFinsupp` (`SafeAgents/Core/Dist/FinDist.lean:1449`) and
+  `SafeAgents.FinDist.isSubProb_iff_toFinsupp` (`SafeAgents/Core/Dist/FinDist.lean:1462`).
 - **1.2 The event game form** and its well-formedness `EventGameForm.WF`, with a checker,
   `SafeAgents.EventGameForm.wfB_iff` (`SafeAgents/Core/Fin.lean:327`); as in the sketch of Stage 0.
 - **1.3 Profiles and closing a model.** For a well-formed form and a legal profile the closed
@@ -120,11 +120,11 @@ a non-zero weight (`FinDist.Charges`).
   `SafeAgents.EventGameForm.pathWeight_mapK` (`SafeAgents/Core/Fin.lean:1538`); linear values,
   `SafeAgents.EventGameForm.linValue_mapK` (`SafeAgents/Core/Fin.lean:1548`); staged values,
   `SafeAgents.EventGameForm.Staged.value_map` (`SafeAgents/Core/Fin.lean:1574`); the metrics,
-  `SafeAgents.EventGameForm.gacMinOver_mapK` (`SafeAgents/Power/Metrics.lean:221`) and
-  `SafeAgents.EventGameForm.gacMaxOver_mapK` (`SafeAgents/Power/Metrics.lean:234`) (monotone φ
+  `SafeAgents.EventGameForm.gacMinOver_mapK` (`SafeAgents/Power/Metrics.lean:547`) and
+  `SafeAgents.EventGameForm.gacMaxOver_mapK` (`SafeAgents/Power/Metrics.lean:577`) (monotone φ
   between linear orders), `SafeAgents.EventGameForm.seqCap_mapK`
-  (`SafeAgents/Power/Metrics.lean:341`) and `SafeAgents.EventGameForm.capability_mapK`
-  (`SafeAgents/Power/Metrics.lean:375`).
+  (`SafeAgents/Power/Metrics.lean:822`) and `SafeAgents.EventGameForm.capability_mapK`
+  (`SafeAgents/Power/Metrics.lean:871`).
 - **1.8 Exact examples over ℚ.** `Examples/Toy`: two players, chance and an ambiguity move; exact
   values by the table evaluator on the list of reachable states
   (`SafeAgents.Toy.game_reachable_closed` (`SafeAgents/Examples/Toy.lean:151`)), and their

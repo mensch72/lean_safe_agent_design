@@ -14,78 +14,186 @@ namespace SafeAgents
 
 variable {S₁ S₂ : GameSig} {X₁ X₂ K D : Type}
 
-/-- the clock of rate `Λ` in the finite family -/
+/-- The clock of rate `Λ` in the finite family: the law of an exponential waiting time with rate
+`Λ`, as the point mass on the one-piece sequence `[clock Λ]`.
+
+* `K`: the scalars
+* `[One K]`: the weight 1 of the point mass
+* `Λ`: the rate
+
+The result is a law of a waiting time. -/
 def clockLaw {K : Type} [One K] (Λ : K) : WaitLaw K := FinDist.pure [WaitPiece.clock Λ]
 
-/-- the standard weight of a clock -/
+/-- The standard weight of a clock: `E[e^(−ωτ)] = Λ/(Λ + ω)` for `τ` exponential of rate `Λ`.
+
+* `K`: the scalars
+* `[Field K]`: the division
+* `ω`: the rate of the metric
+* `χ`: the factor function (not read by a clock)
+* `Λ`: the rate of the clock
+
+The result is `WaitLaw.discount ω χ (clockLaw Λ) = Λ / (Λ + ω)`. -/
 theorem discount_clockLaw [Field K] (ω : K) (χ : K → K) (Λ : K) :
     WaitLaw.discount ω χ (clockLaw Λ) = Λ / (Λ + ω) := by
   simp [WaitLaw.discount, WaitLaw.weightOf, clockLaw, WaitPiece.discount]
 
-/-- the standard weight of no wait -/
+/-- The standard weight of no wait is 1.
+
+* `K`: the scalars
+* `[Field K]`: the division
+* `ω`: the rate of the metric
+* `χ`: the factor function
+
+The result is `WaitLaw.discount ω χ WaitLaw.none = 1`. -/
 theorem discount_none [Field K] (ω : K) (χ : K → K) :
     WaitLaw.discount ω χ (WaitLaw.none : WaitLaw K) = 1 := by
   simp [WaitLaw.discount, WaitLaw.weightOf, WaitLaw.none]
 
-/-- the phase of a state of the clock product: no joint instant (`idle`); a joint instant, at the
+/-- The phase of a state of the clock product: no joint instant (`idle`); a joint instant, at the
 pre-event state of component 1's move (`joint₁ old`, component 1's state before the instant), or
-at component 2's turn (`joint₂ new`, component 1's landing) -/
+at component 2's turn (`joint₂ new`, component 1's landing).
+
+* `X₁`: the states of component 1
+
+The result is the type of phases. -/
 inductive ClockPhase (X₁ : Type) : Type
+  /-- no joint instant is in progress -/
   | idle
+  /-- a joint instant, at the pre-event state of component 1's move
+
+  * `old`: component 1's state before the instant -/
   | joint₁ (old : X₁)
+  /-- a joint instant, at component 2's turn
+
+  * `new`: component 1's landing state, applied when component 2 has moved -/
   | joint₂ (new : X₁)
   deriving DecidableEq
 
-/-- the states of the clock product -/
+/-- The states of the clock product: a state of each component and the phase.
+
+* `X₁`, `X₂`: the states of the two components
+
+The result is the type `X₁ × X₂ × ClockPhase X₁`. -/
 abbrev ClockState (X₁ X₂ : Type) : Type := X₁ × X₂ × ClockPhase X₁
 
 namespace EventGameForm
 
 variable {S : GameSig} {X : Type}
 
-/-- the rate of a form at a state, 0 at a terminal state -/
+/-- The rate of a form at a state, 0 at a terminal state.
+
+* `K`, `D`, `S`, `X`: the scalars, the laws of waiting times, the signature and the states
+* `[Zero K]`: the rate 0
+* `G`: the event game form, read for its terminal states
+* `Λ`: the rate at each state
+* `x`: the state
+
+The result is `Λ x`, or 0 if `x` is terminal. -/
 def rateAt [Zero K] (G : EventGameForm S X K D) (Λ : X → K) (x : X) : K :=
   if G.isTerminal x then 0 else Λ x
 
-/-- **the clock laws of a form**: at an instant state no wait, else the clock of the state's
-rate -/
+/-- **The clock laws of a form**: at an instant state no wait, else the clock of the state's
+rate.
+
+* `K`, `D`, `S`, `X`: the scalars, the laws of waiting times, the signature and the states
+* `[Zero K]`: the 0 that "charged" refers to
+* `[NoWait D]`: the law of no wait in `D`
+* `G`: the event game form
+* `clock`: the law in `D` of the clock of each rate
+* `Λ`: the rate at each state
+* `inst`: the instant states
+
+The result is a proposition: every move from `x` has the law `noWait` if `inst x`, else
+`clock (Λ x)`. -/
 def ClockLaws [Zero K] [NoWait D] (G : EventGameForm S X K D) (clock : K → D) (Λ : X → K)
     (inst : X → Bool) : Prop :=
   ∀ m, G.IsMove m → G.hold m = if inst m.src then NoWait.noWait else clock (Λ m.src)
 
-/-- every move of the form ends an event -/
+/-- Every move of the form ends an event.
+
+* `K`, `D`, `S`, `X`: the scalars, the laws of waiting times, the signature and the states
+* `[Zero K]`: the 0 that "charged" refers to
+* `G`: the event game form
+
+The result is a proposition. -/
 def OneMoveEvents [Zero K] (G : EventGameForm S X K D) : Prop :=
   ∀ m, G.IsMove m → G.wp m.e m.y = true
 
-/-- **a component of the clock product**: well-formed, one move per event, the clock laws of the
-finite family, and a positive rate at every timed state that is not terminal -/
+/-- **A component of the clock product**: well-formed, one move per event, the clock laws of the
+finite family, and a positive rate at every timed state that is not terminal.
+
+* `K`, `S`, `X`: the scalars, the signature and the states (the laws are the finite family)
+* `[Field K]`, `[LinearOrder K]`: an ordered field
+* `G`: the event game form
+* `Λ`: the rate at each state
+* `inst`: the instant states
+
+The result is a proposition, the conjunction of the fields. -/
 structure ClockForm [Field K] [LinearOrder K] (G : EventGameForm S X K) (Λ : X → K)
     (inst : X → Bool) : Prop where
+  /-- the form is well-formed -/
   wf : G.WF
+  /-- every move ends an event -/
   oneMove : G.OneMoveEvents
+  /-- the waits are the clock laws of the finite family -/
   laws : G.ClockLaws clockLaw Λ inst
+  /-- at every timed state that is not terminal the rate is positive -/
   rate_pos : ∀ x, inst x = false → G.isTerminal x = false → 0 < Λ x
 
-/-- a goal is **persistent** if every move from a state in it lands in it -/
+/-- A goal is **persistent** if every move from a state in it lands in it.
+
+* `K`, `D`, `S`, `X`: the scalars, the laws of waiting times, the signature and the states
+* `[Zero K]`: the 0 that "charged" refers to
+* `G`: the event game form
+* `g`: the goal, a set of states as its indicator
+
+The result is a proposition. -/
 def Persistent [Zero K] (G : EventGameForm S X K D) (g : X → Bool) : Prop :=
   ∀ m, G.IsMove m → g m.src = true → g m.dst = true
 
-/-- **a form decided at once** at `r` for the goal `g`: `r` is an instant state that is not
+/-- **A form decided at once** at `r` for the goal `g`: `r` is an instant state that is not
 terminal, every move from `r` lands at a terminal state, and if `r` is in `g` so is every landing
-of `r` -/
+of `r`.
+
+* `K`, `D`, `S`, `X`: the scalars, the laws of waiting times, the signature and the states
+* `[Zero K]`: the 0 that "charged" refers to
+* `G`: the event game form
+* `inst`: the instant states
+* `g`: the goal
+* `r`: the state at which the form is decided
+
+The result is a proposition, the conjunction of the fields. -/
 structure DecidedAtOnce [Zero K] (G : EventGameForm S X K D) (inst : X → Bool) (g : X → Bool)
     (r : X) : Prop where
+  /-- `r` is an instant state -/
   instant : inst r = true
+  /-- `r` is not terminal -/
   not_terminal : G.isTerminal r = false
+  /-- every move from `r` lands at a terminal state -/
   lands_terminal : ∀ m, G.IsMove m → m.src = r → G.isTerminal m.dst = true
+  /-- if `r` is in `g`, every move from `r` lands in `g` -/
   goal_kept : g r = true → ∀ m, G.IsMove m → m.src = r → g m.dst = true
 
 end EventGameForm
 
 namespace EventGameForm
 
-/-- **the parallel product of forms whose waits are clocks or instants**: an instant component
-moves first; two instants form one joint event; else the race of the two clocks -/
+/-- **The parallel product of forms whose waits are clocks or instants**: an instant component
+moves first; two instants form one joint event; else the race of the two clocks.  In the race
+component `i` moves with probability `Λᵢ/(Λ₁ + Λ₂)` and the wait is the clock of the total rate.
+
+* `S₁`, `S₂`, `X₁`, `X₂`: the signatures and the states of the two components
+* `K`, `D`: the scalars and the laws of waiting times
+* `[Field K]`, `[DecidableEq K]`: the division of the rates and the test of the total rate 0
+* `[NoWait D]`: the law of no wait in `D`
+* `G₁`, `G₂`: the two event game forms
+* `μ`: the mover of component 2 whose information a mover of the product reads there
+* `κ`: the matching: the mover of the product that owns an event type of component 2
+* `clock`: the law in `D` of the clock of each rate
+* `Λ₁`, `Λ₂`: the rates of the two components at their states
+* `inst₁`, `inst₂`: the instant states of the two components
+
+The result is an event game form over `GameSig.par S₁ S₂ κ` with states `ClockState X₁ X₂`. -/
 def parC [Field K] [DecidableEq K] [NoWait D] (G₁ : EventGameForm S₁ X₁ K D)
     (G₂ : EventGameForm S₂ X₂ K D) (μ : S₁.M → S₂.M) (κ : S₂.M → S₁.M) (clock : K → D)
     (Λ₁ : X₁ → K) (inst₁ : X₁ → Bool) (Λ₂ : X₂ → K) (inst₂ : X₂ → Bool) :
@@ -137,7 +245,17 @@ variable [Field K] [DecidableEq K] [NoWait D] (G₁ : EventGameForm S₁ X₁ K 
   (G₂ : EventGameForm S₂ X₂ K D) (μ : S₁.M → S₂.M) (κ : S₂.M → S₁.M) (clock : K → D)
   (Λ₁ : X₁ → K) (inst₁ : X₁ → Bool) (Λ₂ : X₂ → K) (inst₂ : X₂ → Bool)
 
-/-- in a joint instant component 1's move is not a waypoint (goals are evaluated after both) -/
+/-- In a joint instant component 1's move is not a waypoint (goals are evaluated after both).
+
+* `S₁`, `S₂`, `X₁`, `X₂`, `K`, `D`: as in `parC`
+* `[Field K]`, `[DecidableEq K]`, `[NoWait D]`: as in `parC`
+* `G₁`, `G₂`, `μ`, `κ`, `clock`, `Λ₁`, `inst₁`, `Λ₂`, `inst₂`: the data of `parC`
+* `e`: an event type of component 1
+* `y₁`: component 1's pre-event state
+* `x₂`: component 2's state
+* `old`: component 1's state before the instant
+
+The result is that the waypoint flag of `parC` at `(y₁, x₂, joint₁ old)` is `false`. -/
 @[simp] theorem parC_wp_joint₁ (e : S₁.E) (y₁ : X₁) (x₂ : X₂) (old : X₁) :
     (parC G₁ G₂ μ κ clock Λ₁ inst₁ Λ₂ inst₂).wp (Sum.inl e) (y₁, x₂, .joint₁ old) = false := rfl
 

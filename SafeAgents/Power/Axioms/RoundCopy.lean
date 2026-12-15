@@ -52,7 +52,7 @@ variable [Semiring K] {V : Type} [AddCommMonoid V] [Module K V]
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the waiting laws (implicit)
 * `G`: the event game form
 * `[Semiring K]`: the operations of the weights
-* `hG`: `G` satisfies the rank law (`RankLaw`: the plays end)
+* `hG`: `G` satisfies the rank law (`RankLaw`: every move lowers the rank)
 * `σ`: the state policy of the movers on the form
 * `hσ`: `σ` charges actions of the menus of `G` only
 * `w`: the weight of every move (on the copy, read at `m.fst`)

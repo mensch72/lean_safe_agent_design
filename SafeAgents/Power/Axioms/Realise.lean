@@ -22,7 +22,23 @@ namespace RoundModel
 variable {n : ℕ} {St Ar Ah Γ K : Type}
 
 /-- a state charged by the step law at a state that is not terminal has a lower rank, for a
-policy on the menus and a joint law -/
+policy on the menus and a joint law.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars of the model (implicit)
+* `[Semiring K]`, `[PartialOrder K]`: the arithmetic and order of the weights
+* `M`: the model (implicit)
+* `hM`: `M` satisfies the laws of the Round domain (`WF`)
+* `π`: the robot's policy (implicit)
+* `hπ`: `π` is a policy on the robot's menus
+* `ν`: the joint law of the humans' joint action at each state (implicit)
+* `hν`: `ν` is a joint law (`IsJoint`)
+* `s`: the state (implicit)
+* `hs`: `s` is not terminal
+* `y`: the next state (implicit)
+* `hy`: the step law `M.stepLaw π ν s` charges `y`
+
+The result is `M.rank y < M.rank s`. -/
 theorem stepLaw_rank_lt [Semiring K] [PartialOrder K] {M : RoundModel n St Ar Ah Γ K}
     (hM : M.WF) {π : St → FinDist K Ar} (hπ : IsPolicy M.robotMenu π)
     {ν : St → FinDist K (List Ah)} (hν : M.toRoundForm.IsJoint ν) {s : St}
@@ -33,7 +49,21 @@ theorem stepLaw_rank_lt [Semiring K] [PartialOrder K] {M : RoundModel n St Ar Ah
   exact hM.form.rank_lt s hs ar ((hπ s).1 ar har) as ((hν s hs).2 as has) y hy₂
 
 /-- the step law at a state that is not terminal is a probability, for a policy on the menus and
-a joint law -/
+a joint law.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars of the model (implicit)
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: the weights form an ordered semiring
+* `M`: the model (implicit)
+* `hM`: `M` satisfies the laws of the Round domain
+* `π`: the robot's policy (implicit)
+* `hπ`: `π` is a policy on the robot's menus
+* `ν`: the joint law of the humans (implicit)
+* `hν`: `ν` is a joint law
+* `s`: the state (implicit)
+* `hs`: `s` is not terminal
+
+The result is that `M.stepLaw π ν s` is a probability (`IsProb`). -/
 theorem stepLaw_isProb [Semiring K] [PartialOrder K] [IsOrderedRing K]
     {M : RoundModel n St Ar Ah Γ K} (hM : M.WF) {π : St → FinDist K Ar}
     (hπ : IsPolicy M.robotMenu π) {ν : St → FinDist K (List Ah)} (hν : M.toRoundForm.IsJoint ν)
@@ -48,28 +78,73 @@ namespace RoundForm
 
 variable {n : ℕ} {St Ar Ah K : Type}
 
-/-- at a terminal state no further state follows -/
+/-- at a terminal state no further state follows.
+
+* `n`, `St`, `Ar`, `Ah`: the number of humans, the states, the robot's and the humans' actions
+  of the model (implicit)
+* `[One K]`, `[Mul K]`: the 1 and the product of the weights
+* `F`: the round form
+* `πr`: the robot's policy
+* `ν`: the joint law of the humans
+* `k`: the bound on the number of further steps
+* `s`: the state (implicit)
+* `hs`: `s` is terminal
+
+The result is that the law of the following states (`restLawAux`) is the point mass on `[]`. -/
 theorem restLawAux_terminal [One K] [Mul K] (F : RoundForm n St Ar Ah K)
     (πr : St → FinDist K Ar) (ν : St → FinDist K (List Ah)) (k : ℕ) {s : St}
     (hs : F.terminal s = true) : F.restLawAux πr ν k s = FinDist.pure [] := by
   cases k <;> simp [restLawAux, hs]
 
 /-- at a terminal state the probability of reaching a set is 1 or 0, as the state lies in it or
-not -/
+not.
+
+* `n`, `St`, `Ar`, `Ah`: the number of humans, the states, the robot's and the humans' actions
+  of the model (implicit)
+* `[Semiring K]`: the arithmetic of the weights
+* `F`: the round form
+* `πr`: the robot's policy
+* `ν`: the joint law of the humans
+* `t`: the set of states to reach
+* `s`: the state (implicit)
+* `hs`: `s` is terminal
+
+The result is `F.reachProb πr ν t s = if t s then 1 else 0`. -/
 theorem reachProb_terminal [Semiring K] (F : RoundForm n St Ar Ah K) (πr : St → FinDist K Ar)
     (ν : St → FinDist K (List Ah)) (t : St → Bool) {s : St} (hs : F.terminal s = true) :
     F.reachProb πr ν t s = if t s then 1 else 0 := by
   simp [reachProb, restLaw, restLawAux_terminal F πr ν _ hs]
 
 /-- under the point masses on a robot action and on a joint action, the step law denotes the
-transition law at these actions -/
+transition law at these actions.
+
+* `n`, `St`, `Ar`, `Ah`: the number of humans, the states, the robot's and the humans' actions
+  of the model (implicit)
+* `[Semiring K]`: the arithmetic of the weights
+* `F`: the round form
+* `ar`: the robot's action, played surely
+* `ν`: the joint law of the humans
+* `as`: the joint action of the humans
+* `s`: the state
+* `hν`: `ν s` is the point mass on `as`
+
+The result is the equation of the two laws as finite measures (`toFinsupp`). -/
 theorem stepLaw_pure_toFinsupp [Semiring K] (F : RoundForm n St Ar Ah K) (ar : Ar)
     (ν : St → FinDist K (List Ah)) (as : List Ah) (s : St) (hν : ν s = FinDist.pure as) :
     (F.stepLaw (fun _ => FinDist.pure ar) ν s).toFinsupp = (F.trans s ar as).toFinsupp := by
   rw [stepLaw, hν, FinDist.toFinsupp_bind, FinDist.toFinsupp_pure, Meas.pure_bind,
     FinDist.toFinsupp_bind, FinDist.toFinsupp_pure, Meas.pure_bind]
 
-/-- a one-human joint action is the action of that human, from its menu -/
+/-- a one-human joint action is the action of that human, from its menu.
+
+* `n`, `St`, `Ar`, `Ah`: the number of humans, the states, the robot's and the humans' actions
+  of the model (implicit)
+* `F`: a round form with one human
+* `s`: the state
+* `a`: the human's action (implicit)
+* `ha`: `a` is on the human's menu at `s`
+
+The result is that `[a]` is a joint action at `s`. -/
 theorem jointAction_singleton (F : RoundForm 1 St Ar Ah K) (s : St) {a : Ah}
     (ha : a ∈ F.humanMenu 0 s) : F.JointAction s [a] := by
   refine ⟨rfl, le_refl _, fun h a' ha' => ?_⟩
@@ -78,7 +153,16 @@ theorem jointAction_singleton (F : RoundForm 1 St Ar Ah K) (s : St) {a : Ah}
   exact ha' ▸ ha
 
 /-- the point mass on the action `a` of the one human is a joint law if `a` is on the menu at
-every state that is not terminal -/
+every state that is not terminal.
+
+* `n`, `St`, `Ar`, `Ah`: the number of humans, the states, the robot's and the humans' actions
+  of the model (implicit)
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: the weights form an ordered semiring
+* `F`: a round form with one human
+* `a`: the human's action at each state (implicit)
+* `ha`: `a s` is on the menu at every state `s` that is not terminal
+
+The result is that `s ↦ δ_{[a s]}` is a joint law (`IsJoint`). -/
 theorem isJoint_pure_singleton [Semiring K] [PartialOrder K] [IsOrderedRing K]
     (F : RoundForm 1 St Ar Ah K) {a : St → Ah}
     (ha : ∀ s, F.terminal s = false → a s ∈ F.humanMenu 0 s) :
@@ -88,20 +172,52 @@ theorem isJoint_pure_singleton [Semiring K] [PartialOrder K] [IsOrderedRing K]
 
 end RoundForm
 
-/-- the policy of a robot with the one action `()` -/
+/-- the policy of a robot with the one action `()`.
+
+* `St`: the states (implicit)
+* `K`: the scalars (implicit)
+* `[One K]`: the weight 1 of the point mass
+
+The result is the policy that plays `()` surely at every state. -/
 def unitPolicy {St K : Type} [One K] : St → FinDist K Unit := fun _ => FinDist.pure ()
 
+/-- **`unitPolicy` is a policy** on every menu that offers `()` alone.
+
+* `St`: the states (implicit)
+* `K`: the scalars (implicit)
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: the weights form an ordered semiring
+* `menu`: the robot's menu at each state
+* `hm`: the menu is `[()]` at every state
+
+The result is `IsPolicy menu unitPolicy`. -/
 theorem unitPolicy_isPolicy {St K : Type} [Semiring K] [PartialOrder K] [IsOrderedRing K]
     (menu : St → List Unit) (hm : ∀ s, menu s = [()]) : IsPolicy menu (unitPolicy (K := K)) :=
   fun s => ⟨fun a _ => by rw [hm s]; exact List.mem_singleton.2 rfl,
     fun _ => FinDist.isProb_pure _⟩
 
-/-- the denotation of a list of two weighted points -/
+/-- the denotation of a list of two weighted points.
+
+* `K`: the scalars (implicit)
+* `α`: the outcomes (implicit)
+* `[Semiring K]`: the arithmetic of the weights
+* `a`, `b`: the two points
+* `p`, `r`: their weights
+
+The result is the equation of the denotation with `p δ_a + r δ_b`. -/
 theorem FinDist.toFinsupp_pair {K α : Type} [Semiring K] (a b : α) (p r : K) :
     (⟨[(a, p), (b, r)]⟩ : FinDist K α).toFinsupp = Finsupp.single a p + Finsupp.single b r := by
   simp [FinDist.toFinsupp, FinDist.expect, Finsupp.smul_single]
 
-/-- a list of two weighted points with weights `q` and `1 - q`, `0 ≤ q ≤ 1`, is a probability -/
+/-- a list of two weighted points with weights `q` and `1 - q`, `0 ≤ q ≤ 1`, is a probability.
+
+* `K`: the scalars (implicit)
+* `α`: the outcomes (implicit)
+* `[Ring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: the weights form an ordered ring
+* `a`, `b`: the two points
+* `q`: the weight of `a` (implicit)
+* `hq0`, `hq1`: `0 ≤ q` and `q ≤ 1`
+
+The result is that the list is a probability (`IsProb`). -/
 theorem FinDist.isProb_pair {K α : Type} [Ring K] [PartialOrder K] [IsOrderedRing K] (a b : α)
     {q : K} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) : (⟨[(a, q), (b, 1 - q)]⟩ : FinDist K α).IsProb := by
   refine ⟨fun e he => ?_, by simp [FinDist.mass]⟩
@@ -113,17 +229,27 @@ theorem FinDist.isProb_pair {K α : Type} [Ring K] [PartialOrder K] [IsOrderedRi
 /-! ### R1: one step that reaches the goal with probability `q` -/
 
 /-- the states of the realisation R1: the root, the goal state, and the terminal state outside the
-goal -/
+goal.
+
+The result is the type of the three states; its constructors are below. -/
 inductive SuccSt : Type
+  /-- the root, where the one step starts -/
   | root
+  /-- the goal state, terminal -/
   | win
+  /-- the terminal state outside the goal -/
   | lose
   deriving DecidableEq
 
 /-- **The realisation R1** (`notes/phase-a-gac-ip.md`, Section 2): one human, one robot action;
 the root moves to the goal state `win` with probability `q` and to the terminal state `lose`
 otherwise.  The label `some ()` is the goal `{win}`, the label `none` the goal of all states (for
-coverage). -/
+coverage).
+The robot and the human each have the single action `()`; the goal labels are `Option Unit`.
+
+* `q`: the probability of reaching `win` from the root
+
+The result is a model of the Round domain over ℝ with one human. -/
 def succModel (q : ℝ) : RoundModel 1 SuccSt Unit Unit (Option Unit) ℝ where
   terminal := fun
     | .root => false
@@ -146,7 +272,12 @@ def succModel (q : ℝ) : RoundModel 1 SuccSt Unit Unit (Option Unit) ℝ where
   joint := fun _ => FinDist.pure [()]
   weight := countingWeight [.root, .win, .lose]
 
-/-- **R1 lies in the Round domain** for `0 ≤ q ≤ 1` -/
+/-- **R1 lies in the Round domain** for `0 ≤ q ≤ 1`.
+
+* `q`: the probability of R1 (implicit)
+* `hq0`, `hq1`: `0 ≤ q` and `q ≤ 1`
+
+The result is that `succModel q` satisfies the laws of the Round domain (`WF`). -/
 theorem succModel_wf {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) : (succModel q).WF := by
   have hj : (succModel q).toRoundForm.IsJoint fun _ => FinDist.pure [()] :=
     (succModel q).toRoundForm.isJoint_pure_singleton (a := fun _ => ())
@@ -163,23 +294,40 @@ theorem succModel_wf {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) : (succModel q).W
       rcases hw with ⟨rfl, -⟩ | ⟨rfl, -⟩ <;> simp [succModel]
     all_goals simp [succModel] at hs
 
-/-- the robot's policy of R1 is a policy -/
+/-- the robot's policy of R1 is a policy.
+
+* `q`: the probability of R1
+
+The result is that `unitPolicy` is a policy on the robot's menus of `succModel q`. -/
 theorem succModel_isPolicy (q : ℝ) : IsPolicy (succModel q).robotMenu (unitPolicy (K := ℝ)) :=
   unitPolicy_isPolicy _ fun _ => rfl
 
-/-- R1 with its robot's policy is an admissible pair of the Round domain -/
+/-- R1 with its robot's policy is an admissible pair of the Round domain.
+
+* `q`: the probability of R1 (implicit)
+* `hq0`, `hq1`: `0 ≤ q` and `q ≤ 1`
+
+The result is `Adm (roundDomain ℝ) (succModel q) unitPolicy`. -/
 theorem succModel_adm {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
     Adm (roundDomain ℝ) (succModel q) unitPolicy :=
   ⟨succModel_wf hq0 hq1, succModel_isPolicy q⟩
 
-/-- the step law at the root of R1 under the goal `{win}`, denoted -/
+/-- the step law at the root of R1 under the goal `{win}`, denoted.
+
+* `q`: the probability of R1
+
+The result is that the step law at the root denotes `q δ_win + (1 − q) δ_lose`. -/
 theorem succModel_stepLaw (q : ℝ) :
     ((succModel q).stepLaw unitPolicy ((succModel q).cond 0 (some ())) .root).toFinsupp =
       Finsupp.single SuccSt.win q + Finsupp.single SuccSt.lose (1 - q) := by
   exact (RoundForm.stepLaw_pure_toFinsupp (succModel q).toRoundForm ()
     ((succModel q).cond 0 (some ())) [()] .root rfl).trans (FinDist.toFinsupp_pair _ _ _ _)
 
-/-- the probability of reaching the goal `{win}` from the root of R1 is `q` -/
+/-- the probability of reaching the goal `{win}` from the root of R1 is `q`.
+
+* `q`: the probability of R1
+
+The result is `reachProb … (target (some ())) .root = q`. -/
 theorem succModel_reachProb (q : ℝ) :
     (succModel q).reachProb unitPolicy ((succModel q).cond 0 (some ()))
       ((succModel q).target (some ())) .root = q := by
@@ -194,22 +342,39 @@ theorem succModel_reachProb (q : ℝ) :
 /-! ### R2: one step to a given law of values -/
 
 /-- the states of the realisation R2: the root, the goal state, the terminal state outside the
-goal, and the root `br q` of a branch as in R1 for each `q ∈ [0, 1]` -/
+goal, and the root `br q` of a branch as in R1 for each `q ∈ [0, 1]`.
+
+The result is the type of these states; its constructors are below. -/
 inductive LawSt : Type
+  /-- the root, where the step to the law of values starts -/
   | root
+  /-- the goal state, terminal -/
   | win
+  /-- the terminal state outside the goal -/
   | lose
+  /-- the root of a branch as in R1, which reaches `win` with the probability `q ∈ [0, 1]` -/
   | br (q : Set.Icc (0 : ℝ) 1)
 
 /-- the state to which the root of R2 moves for the value `v`: the goal state for `v = 1`, the
-branch with the probability `qOf v` otherwise -/
+branch with the probability `qOf v` otherwise.
+
+* `qOf`: the choice of a probability for each value (in `LemmaV2`, `gacInv C`)
+* `v`: the value (a capability)
+
+The result is a state of R2. -/
 noncomputable def lawLeaf (qOf : ℝ → Set.Icc (0 : ℝ) 1) (v : ℝ) : LawSt :=
   if v = 1 then .win else .br (qOf v)
 
 /-- **The realisation R2** (`notes/phase-a-gac-ip.md`, Section 2): one human, one robot action;
 the root moves with the weight `ℓ v` to `lawLeaf qOf v`, for each `v` of the support of `ℓ`; the
 branch `br q` moves to the goal state with probability `q` and to `lose` otherwise.  The labels
-are those of R1. -/
+are those of R1.
+The weights of the states are 1 at `root`, `win` and `lose`.
+
+* `ℓ`: the law of the values of the next capability to be realised, a finite measure on ℝ
+* `qOf`: the probability chosen for each value, so that `br (qOf v)` has the capability `v`
+
+The result is a model of the Round domain over ℝ with one human. -/
 noncomputable def lawModel (ℓ : Meas ℝ ℝ) (qOf : ℝ → Set.Icc (0 : ℝ) 1) :
     RoundModel 1 LawSt Unit Unit (Option Unit) ℝ where
   terminal := fun
@@ -237,7 +402,14 @@ noncomputable def lawModel (ℓ : Meas ℝ ℝ) (qOf : ℝ → Set.Icc (0 : ℝ)
   joint := fun _ => FinDist.pure [()]
   weight := ⟨[(.root, 1), (.win, 1), (.lose, 1)]⟩
 
-/-- the transition law at the root of R2 denotes the image of `ℓ` under `lawLeaf qOf` -/
+/-- the transition law at the root of R2 denotes the image of `ℓ` under `lawLeaf qOf`.
+
+* `ℓ`: the law of values of R2
+* `qOf`: the probability chosen for each value
+* `ar`: the robot's action (the only one, `()`)
+* `as`: the humans' joint action
+
+The result is the equation of the transition law at the root with `Meas.map (lawLeaf qOf) ℓ`. -/
 theorem lawModel_trans_root (ℓ : Meas ℝ ℝ) (qOf : ℝ → Set.Icc (0 : ℝ) 1) (ar : Unit)
     (as : List Unit) :
     ((lawModel ℓ qOf).trans .root ar as).toFinsupp = Meas.map (lawLeaf qOf) ℓ := by
@@ -245,7 +417,13 @@ theorem lawModel_trans_root (ℓ : Meas ℝ ℝ) (qOf : ℝ → Set.Icc (0 : ℝ
     Finsupp.smul_single, smul_eq_mul, mul_one, Finset.sum_map_toList]
   rfl
 
-/-- **R2 lies in the Round domain** if `ℓ` is a probability -/
+/-- **R2 lies in the Round domain** if `ℓ` is a probability.
+
+* `ℓ`: the law of values of R2 (implicit)
+* `hℓ`: `ℓ` is a probability (`Meas.IsProb`)
+* `qOf`: the probability chosen for each value
+
+The result is that `lawModel ℓ qOf` satisfies the laws of the Round domain. -/
 theorem lawModel_wf {ℓ : Meas ℝ ℝ} (hℓ : Meas.IsProb ℓ) (qOf : ℝ → Set.Icc (0 : ℝ) 1) :
     (lawModel ℓ qOf).WF := by
   have hj : (lawModel ℓ qOf).toRoundForm.IsJoint fun _ => FinDist.pure [()] :=
@@ -276,7 +454,13 @@ theorem lawModel_wf {ℓ : Meas ℝ ℝ} (hℓ : Meas.IsProb ℓ) (qOf : ℝ →
       simp only [lawModel, List.mem_cons, Prod.mk.injEq, List.not_mem_nil, or_false] at hw
       rcases hw with ⟨rfl, -⟩ | ⟨rfl, -⟩ <;> simp [lawModel]
 
-/-- R2 with its robot's policy is an admissible pair of the Round domain -/
+/-- R2 with its robot's policy is an admissible pair of the Round domain.
+
+* `ℓ`: the law of values of R2 (implicit)
+* `hℓ`: `ℓ` is a probability
+* `qOf`: the probability chosen for each value
+
+The result is `Adm (roundDomain ℝ) (lawModel ℓ qOf) unitPolicy`. -/
 theorem lawModel_adm {ℓ : Meas ℝ ℝ} (hℓ : Meas.IsProb ℓ) (qOf : ℝ → Set.Icc (0 : ℝ) 1) :
     Adm (roundDomain ℝ) (lawModel ℓ qOf) unitPolicy :=
   ⟨lawModel_wf hℓ qOf, unitPolicy_isPolicy _ fun _ => rfl⟩
@@ -284,10 +468,17 @@ theorem lawModel_adm {ℓ : Meas ℝ ℝ} (hℓ : Meas.IsProb ℓ) (qOf : ℝ �
 /-! ### R3: one step at which the human chooses the goal it pursues -/
 
 /-- the states of the realisation R3 for `k` values: the root, the terminal state outside the
-goals, and a goal state `win i` for each value -/
+goals, and a goal state `win i` for each value.
+
+* `k`: the number of values (in R3, `vs.length`)
+
+The result is the type of these states; its constructors are below. -/
 inductive ProfSt (k : ℕ) : Type
+  /-- the root, where the human chooses the goal it pursues -/
   | root
+  /-- the terminal state outside the goals -/
   | lose
+  /-- the goal state of the entry `i`, terminal -/
   | win (i : Fin k)
   deriving DecidableEq
 
@@ -296,7 +487,13 @@ the human's actions are `none` and `some i` for each entry `i` of `vs`.  The lab
 goal of all states, the label `some i` the goal `{win i}`, or the goal of all states if
 `vs[i] = 1`; the believed behaviour under a goal is the action of the same name.  At the root the
 action `some i` leads to `win i` with probability `qOf vs[i]` and to `lose` otherwise; the action
-`none` leads to `lose`. -/
+`none` leads to `lose`.
+The weights of the states are 1 at `root` and `lose`.
+
+* `vs`: the list of the capabilities to be realised, one goal `some i` for each entry
+* `qOf`: the probability chosen for each value, as in R2
+
+The result is a model of the Round domain over ℝ with one human. -/
 noncomputable def profileModel (vs : List ℝ) (qOf : ℝ → Set.Icc (0 : ℝ) 1) :
     RoundModel 1 (ProfSt vs.length) Unit (Option (Fin vs.length)) (Option (Fin vs.length)) ℝ where
   terminal := fun
@@ -321,7 +518,12 @@ noncomputable def profileModel (vs : List ℝ) (qOf : ℝ → Set.Icc (0 : ℝ) 
   joint := fun _ => FinDist.pure [none]
   weight := ⟨[(.root, 1), (.lose, 1)]⟩
 
-/-- **R3 lies in the Round domain** -/
+/-- **R3 lies in the Round domain**.
+
+* `vs`: the list of the values of R3
+* `qOf`: the probability chosen for each value
+
+The result is that `profileModel vs qOf` satisfies the laws of the Round domain. -/
 theorem profileModel_wf (vs : List ℝ) (qOf : ℝ → Set.Icc (0 : ℝ) 1) :
     (profileModel vs qOf).WF := by
   have hmenu : ∀ (g : Option (Fin vs.length)) (s : ProfSt vs.length),
@@ -354,7 +556,12 @@ theorem profileModel_wf (vs : List ℝ) (qOf : ℝ → Set.Icc (0 : ℝ) 1) :
     all_goals simp [profileModel] at hs
   · exact List.nodup_cons.2 ⟨by simp, (List.nodup_finRange _).map (Option.some_injective _)⟩
 
-/-- R3 with its robot's policy is an admissible pair of the Round domain -/
+/-- R3 with its robot's policy is an admissible pair of the Round domain.
+
+* `vs`: the list of the values of R3
+* `qOf`: the probability chosen for each value
+
+The result is `Adm (roundDomain ℝ) (profileModel vs qOf) unitPolicy`. -/
 theorem profileModel_adm (vs : List ℝ) (qOf : ℝ → Set.Icc (0 : ℝ) 1) :
     Adm (roundDomain ℝ) (profileModel vs qOf) unitPolicy :=
   ⟨profileModel_wf vs qOf, unitPolicy_isPolicy _ fun _ => rfl⟩
@@ -362,7 +569,14 @@ theorem profileModel_adm (vs : List ℝ) (qOf : ℝ → Set.Icc (0 : ℝ) 1) :
 /-! ### R4: a static model -/
 
 /-- **The realisation R4** (`notes/phase-a-gac-ip.md`, Section 2): one state, terminal, which
-lies in each of the `k` goals of every one of the `n` humans -/
+lies in each of the `k` goals of every one of the `n` humans.
+
+* `K`: the scalars
+* `[One K]`: the weight 1 of the point masses and of the state
+* `n`: the number of humans
+* `k`: the number of goals of each human
+
+The result is a model of the Round domain on the single state `()`. -/
 def staticModel (K : Type) [One K] (n k : ℕ) : RoundModel n Unit Unit Unit (Fin k) K where
   terminal := fun _ => true
   robotMenu := fun _ => [()]
@@ -375,7 +589,15 @@ def staticModel (K : Type) [One K] (n k : ℕ) : RoundModel n Unit Unit Unit (Fi
   joint := fun _ => FinDist.pure (List.replicate n ())
   weight := ⟨[((), 1)]⟩
 
-/-- **R4 lies in the Round domain** if it has a goal -/
+/-- **R4 lies in the Round domain** if it has a goal.
+
+* `K`: the scalars (implicit)
+* `[Semiring K]`, `[PartialOrder K]`: the arithmetic and order of the weights
+* `n`: the number of humans
+* `k`: the number of goals (implicit)
+* `hk`: `0 < k`
+
+The result is that `staticModel K n k` satisfies the laws of the Round domain. -/
 theorem staticModel_wf {K : Type} [Semiring K] [PartialOrder K] (n : ℕ) {k : ℕ} (hk : 0 < k) :
     (staticModel K n k).WF where
   form := ⟨fun _ hs => by simp [staticModel] at hs, fun _ hs => by simp [staticModel] at hs,
@@ -385,11 +607,24 @@ theorem staticModel_wf {K : Type} [Semiring K] [PartialOrder K] (n : ℕ) {k : �
   joint_joint := fun _ hs => by simp [staticModel] at hs
   coverage := fun _ _ => ⟨⟨0, hk⟩, List.mem_finRange _, rfl⟩
 
-/-- R4 is static -/
+/-- R4 is static.
+
+* `K`: the scalars
+* `[One K]`: the weight 1
+* `n`, `k`: the numbers of humans and of goals
+
+The result is `(staticModel K n k).IsStatic`. -/
 theorem staticModel_isStatic (K : Type) [One K] (n k : ℕ) : (staticModel K n k).IsStatic :=
   fun _ => rfl
 
-/-- the state of R4 lies in all `k` goals of every human -/
+/-- the state of R4 lies in all `k` goals of every human.
+
+* `K`: the scalars
+* `[One K]`: the weight 1
+* `n`, `k`: the numbers of humans and of goals
+* `h`: the human
+
+The result is `(staticModel K n k).goalCount h () = k`. -/
 theorem staticModel_goalCount (K : Type) [One K] (n k : ℕ) (h : Fin n) :
     (staticModel K n k).goalCount h () = k := by
   simp [RoundModel.goalCount, staticModel]
@@ -400,14 +635,45 @@ section Sim
 
 variable {C : RoundGACObject ℝ}
 
-/-- **the capability is 1 in the goal** ((C3)) -/
+/-- **the capability is 1 in the goal** ((C3)).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h3`: (C3) for `C` on the Round domain
+* `n`, `St`, `Ar`, `Ah`, `Γ`: the number of humans, the states, the robot's and the humans'
+  actions, and the goal labels of the model (implicit)
+* `M`: the model (implicit)
+* `π`: the robot's policy (implicit)
+* `h`: the human (implicit)
+* `g`: the goal (implicit)
+* `s`: the state (implicit)
+* `hM`: `(M, π)` is an admissible pair of the Round domain
+* `hg`: `g` is a goal of `h`
+* `ht`: `s` is in the goal `g`
+
+The result is `C.val M π h g s = 1`. -/
 theorem gac_target (h3 : AxiomC3 C (roundDomain ℝ)) {n : ℕ} {St Ar Ah Γ : Type}
     {M : RoundModel n St Ar Ah Γ ℝ} {π : St → FinDist ℝ Ar} {h : Fin n} {g : Γ} {s : St}
     (hM : Adm (roundDomain ℝ) M π) (hg : g ∈ M.goals h) (ht : M.target g s = true) :
     C.val M π h g s = 1 :=
   (h3 M π h g s hM hg).1 ht
 
-/-- **the capability is 0 at a terminal state outside the goal** ((C2a)) -/
+/-- **the capability is 0 at a terminal state outside the goal** ((C2a)).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `n`, `St`, `Ar`, `Ah`, `Γ`: the number of humans, the states, the robot's and the humans'
+  actions, and the goal labels of the model (implicit)
+* `M`: the model (implicit)
+* `π`: the robot's policy (implicit)
+* `h`: the human (implicit)
+* `g`: the goal (implicit)
+* `s`: the state (implicit)
+* `hM`: `(M, π)` is an admissible pair of the Round domain
+* `hg`: `g` is a goal of `h`
+* `hs`: `s` is terminal
+* `ht`: `s` is not in the goal `g`
+
+The result is `C.val M π h g s = 0`. -/
 theorem gac_terminal (h2 : AxiomC2a C (roundDomain ℝ)) {n : ℕ} {St Ar Ah Γ : Type}
     {M : RoundModel n St Ar Ah Γ ℝ} {π : St → FinDist ℝ Ar} {h : Fin n} {g : Γ} {s : St}
     (hM : Adm (roundDomain ℝ) M π) (hg : g ∈ M.goals h) (hs : M.terminal s = true)
@@ -422,7 +688,29 @@ the states of `R` that are not terminal and lie outside the goal, map the step l
 `cond h g` to that under `cond h' g'`; let `R` contain the states that these step laws charge.
 Then the capabilities agree on `R`.  By induction on the rank: (C3) in the goal, (C2a) at the
 terminal states outside it, (C4a) elsewhere, the two laws of the next capability being equal by
-the induction hypothesis. -/
+the induction hypothesis.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `n`, `St`, `Ar`, `Ah`, `Γ`: the number of humans, the states, the robot's and the humans'
+  actions, and the goal labels of the model (implicit)
+* `M`, `π`, `h`, `g`: the first model, its robot's policy, the human and the goal (implicit)
+* `n'`, `St'`, `Ar'`, `Ah'`, `Γ'`: the parameters of the second model (implicit)
+* `M'`, `π'`, `h'`, `g'`: the second model, its robot's policy, the human and the goal
+  (implicit)
+* `hM`, `hM'`: `(M, π)` and `(M', π')` are admissible pairs of the Round domain
+* `hg`, `hg'`: `g` is a goal of `h` in `M`, and `g'` of `h'` in `M'`
+* `R`: the set of states of `M` on which the capabilities are compared
+* `ψ`: the map of the states of `M` to those of `M'`
+* `hterm`: `ψ` keeps terminality on `R`
+* `htarget`: `ψ` maps the goal `g` to `g'` on `R`
+* `hstep`: at the states of `R` not terminal and outside `g`, the step law of `M'` under
+  `cond h' g'` at `ψ x` is the image under `ψ` of that of `M` under `cond h g` at `x`
+* `hclosed`: these step laws charge states of `R` only
+
+The result is `C.val M' π' h' g' (ψ x) = C.val M π h g x` for every `x ∈ R`. -/
 theorem GACSim (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h4 : AxiomC4a C (roundDomain ℝ)) {n : ℕ} {St Ar Ah Γ : Type}
     {M : RoundModel n St Ar Ah Γ ℝ} {π : St → FinDist ℝ Ar} {h : Fin n} {g : Γ} {n' : ℕ}
@@ -462,7 +750,27 @@ theorem GACSim (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain 
   · rw [gac_target h3 hM' hg' ((htarget x hx).trans hta), gac_target h3 hM hg hta]
 
 /-- **`GACSim`, first instance: the old goals under `addGoal`** keep their capabilities at every
-state (the map is the identity) -/
+state (the map is the identity).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `n`, `St`, `Ar`, `Ah`, `Γ`: the number of humans, the states, the robot's and the humans'
+  actions, and the goal labels of the model (implicit)
+* `M`: the model (implicit)
+* `π`: the robot's policy (implicit)
+* `hM`: `(M, π)` is an admissible pair of the Round domain
+* `h₀`: the human who gets the new goal
+* `t`: the target of the new goal
+* `σ`: the joint law of the humans while `h₀` has the new goal (implicit)
+* `hσ`: `σ` is a joint law
+* `h`: the human whose old goal is compared (implicit)
+* `g`: the old goal (implicit)
+* `hg`: `g` is a goal of `h` in `M`
+* `x`: the state
+
+The result is `C.val (M.addGoal h₀ t σ) π h (some g) x = C.val M π h g x`. -/
 theorem GACSim.addGoal (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h4 : AxiomC4a C (roundDomain ℝ)) {n : ℕ} {St Ar Ah Γ : Type}
     {M : RoundModel n St Ar Ah Γ ℝ} {π : St → FinDist ℝ Ar} (hM : Adm (roundDomain ℝ) M π)
@@ -474,7 +782,19 @@ theorem GACSim.addGoal (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roun
     (fun _ _ => rfl) (fun _ _ _ _ => by rw [Meas.map, Finsupp.mapDomain_id]; rfl)
     (fun _ _ _ _ _ _ => trivial) x trivial
 
-/-- the robot's policy on the product with a static model is a policy -/
+/-- the robot's policy on the product with a static model is a policy.
+
+* `K`: the scalars (implicit)
+* `[Semiring K]`, `[PartialOrder K]`: the arithmetic and order of the weights
+* `n`: the number of humans, common to both components (implicit)
+* `St₁`, `Ar₁`, `Ah₁`, `Γ₁`, `St₂`, `Ar₂`, `Ah₂`, `Γ₂`: the states, actions and goal labels of
+  the two components (implicit)
+* `M₁`: the first component (implicit)
+* `M₂`: the second component
+* `π₁`: the robot's policy on the first component (implicit)
+* `hπ`: `π₁` is a policy on the robot's menus of `M₁`
+
+The result is that `RoundModel.staticPolicy π₁` is a policy on the menus of the product. -/
 theorem staticPolicy_isPolicy {K : Type} [Semiring K] [PartialOrder K] {n : ℕ}
     {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type} {M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K}
     (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) {π₁ : St₁ → FinDist K Ar₁}
@@ -483,7 +803,22 @@ theorem staticPolicy_isPolicy {K : Type} [Semiring K] [PartialOrder K] {n : ℕ}
   fun s => hπ s.1
 
 /-- the step law of the product with a static model at a pair of states is that of the first
-component, with the second state kept -/
+component, with the second state kept.
+
+* `K`: the scalars (implicit)
+* `[Semiring K]`: the arithmetic of the weights
+* `n`: the number of humans, common to both components (implicit)
+* `St₁`, `Ar₁`, `Ah₁`, `Γ₁`, `St₂`, `Ar₂`, `Ah₂`, `Γ₂`: the states, actions and goal labels of
+  the two components (implicit)
+* `M₁`, `M₂`: the two components
+* `π₁`: the robot's policy on the first component
+* `h`: the human
+* `g`: the pair goal
+* `x`: the state of the first component
+* `t₂`: the state of the second component
+
+The result is the equation of the step law of the product at `(x, t₂)` with the image of that of
+`M₁` at `x` under `s ↦ (s, t₂)`. -/
 theorem prodStatic_stepLaw {K : Type} [Semiring K] {n : ℕ}
     {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type} (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K)
     (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) (π₁ : St₁ → FinDist K Ar₁) (h : Fin n) (g : Γ₁ × Γ₂)
@@ -494,7 +829,27 @@ theorem prodStatic_stepLaw {K : Type} [Semiring K] {n : ℕ}
     FinDist.map, List.map_flatMap, List.map_map, Function.comp_def]
 
 /-- **`GACSim`, second instance: the pair goals of `prodStatic`** whose second goal contains the
-second state have the capabilities of the first goal (`ψ x = (x, t₂)`) -/
+second state have the capabilities of the first goal (`ψ x = (x, t₂)`).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `n`: the number of humans, common to both components (implicit)
+* `St₁`, `Ar₁`, `Ah₁`, `Γ₁`, `St₂`, `Ar₂`, `Ah₂`, `Γ₂`: the states, actions and goal labels of
+  the two components (implicit)
+* `M₁`, `M₂`: the two components (implicit)
+* `π₁`: the robot's policy on the first component (implicit)
+* `hM₁`: `(M₁, π₁)` is an admissible pair of the Round domain
+* `hM₂`: `M₂` satisfies the laws of the Round domain
+* `h`: the human (implicit)
+* `g₁`, `g₂`: the two parts of the pair goal (implicit)
+* `hg₁`, `hg₂`: they are goals of `h` in `M₁` and `M₂`
+* `t₂`: the state of the second component (implicit)
+* `ht₂`: `t₂` is in the goal `g₂`
+* `x`: the state of the first component
+
+The result is the equation of the capability of `(g₁, g₂)` at `(x, t₂)` with that of `g₁` at `x`. -/
 theorem GACSim.prodStatic (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h4 : AxiomC4a C (roundDomain ℝ)) {n : ℕ} {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type}
     {M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ ℝ} {M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ ℝ}
@@ -509,7 +864,20 @@ theorem GACSim.prodStatic (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (r
     (fun x _ _ _ => by rw [prodStatic_stepLaw, FinDist.toFinsupp_map])
     (fun _ _ _ _ _ _ => trivial) x trivial
 
-/-- the robot's policy on the model with a gadget is a policy -/
+/-- the robot's policy on the model with a gadget is a policy.
+
+* `K`: the scalars (implicit)
+* `[Ring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: the weights form an ordered ring
+* `n`, `St`, `Ar`, `Ah`, `Γ`: the number of humans, the states, the robot's and the humans'
+  actions, and the goal labels of the model (implicit)
+* `M`: the model (implicit)
+* `π`: the robot's policy (implicit)
+* `hπ`: `π` is a policy on the robot's menus of `M`
+* `s₀`: the state before which the gadget delays
+* `p`, `q`: the probabilities of the gadget
+* `ar`, `ah`: the single actions of the robot and of the humans at the new states
+
+The result is that `RoundModel.gadgetPolicy π ar` is a policy on the menus of the gadget model. -/
 theorem gadgetPolicy_isPolicy {K : Type} [Ring K] [PartialOrder K] [IsOrderedRing K] {n : ℕ}
     {St Ar Ah Γ : Type} {M : RoundModel n St Ar Ah Γ K} {π : St → FinDist K Ar}
     (hπ : IsPolicy M.robotMenu π) (s₀ : St) (p q : K) (ar : Ar) (ah : Ah) :
@@ -519,7 +887,21 @@ theorem gadgetPolicy_isPolicy {K : Type} [Ring K] [PartialOrder K] [IsOrderedRin
   · exact ⟨fun a ha => (FinDist.Charges.of_pure ha) ▸ List.mem_singleton.2 rfl,
       fun _ => FinDist.isProb_pure _⟩
 
-/-- the step law of the model with a gadget at an old state is that of the model -/
+/-- the step law of the model with a gadget at an old state is that of the model.
+
+* `K`: the scalars (implicit)
+* `[Ring K]`: the arithmetic of the weights
+* `n`, `St`, `Ar`, `Ah`, `Γ`: the number of humans, the states, the robot's and the humans'
+  actions, and the goal labels of the model (implicit)
+* `M`: the model
+* `π`: the robot's policy
+* `s₀`, `p`, `q`, `ar`, `ah`: the data of the gadget, as in `RoundModel.gadget`
+* `h`: the human
+* `g`: the old goal
+* `x`: the old state
+
+The result is the equation of the step law at `inl x` with the image of that of `M` at `x`
+under `Sum.inl`. -/
 theorem gadget_stepLaw {K : Type} [Ring K] {n : ℕ} {St Ar Ah Γ : Type}
     (M : RoundModel n St Ar Ah Γ K) (π : St → FinDist K Ar) (s₀ : St) (p q : K) (ar : Ar)
     (ah : Ah) (h : Fin n) (g : Γ) (x : St) :
@@ -530,7 +912,28 @@ theorem gadget_stepLaw {K : Type} [Ring K] {n : ℕ} {St Ar Ah Γ : Type}
     FinDist.map, List.map_flatMap, List.map_map, Function.comp_def]
 
 /-- **`GACSim`, third instance: the old states under `gadget`** keep the capabilities of the old
-goals (`ψ = Sum.inl`) -/
+goals (`ψ = Sum.inl`).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `n`, `St`, `Ar`, `Ah`, `Γ`: the number of humans, the states, the robot's and the humans'
+  actions, and the goal labels of the model (implicit)
+* `M`: the model (implicit)
+* `π`: the robot's policy (implicit)
+* `hM`: `(M, π)` is an admissible pair of the Round domain
+* `s₀`: the state before which the gadget delays
+* `p`, `q`: the probabilities of the gadget (implicit)
+* `hp`, `hq`: `0 ≤ p` and `0 ≤ q`
+* `hpq`: `p + q ≤ 1`
+* `ar`, `ah`: the single actions at the new states
+* `h`: the human (implicit)
+* `g`: the old goal (implicit)
+* `hg`: `g` is a goal of `h` in `M`
+* `x`: the old state
+
+The result is the equation of the capability of `inl g` at `inl x` with that of `g` at `x`. -/
 theorem GACSim.gadget (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h4 : AxiomC4a C (roundDomain ℝ)) {n : ℕ} {St Ar Ah Γ : Type}
     {M : RoundModel n St Ar Ah Γ ℝ} {π : St → FinDist ℝ Ar} (hM : Adm (roundDomain ℝ) M π)
@@ -545,11 +948,22 @@ theorem GACSim.gadget (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (round
     (fun _ _ _ _ _ _ => trivial) x trivial
 
 /-- **The capability curve** `c(q)` of `LemmaV1`: the capability of the goal `{win}` at the root
-of R1 -/
+of R1.
+
+* `C`: the capability object (level C) on the Round domain over ℝ
+* `q`: the probability of R1
+
+The result is the real number `C.val (succModel q) unitPolicy 0 (some ()) .root`. -/
 noncomputable def gacCurve (C : RoundGACObject ℝ) (q : ℝ) : ℝ :=
   C.val (succModel q) unitPolicy 0 (some ()) .root
 
-/-- the image of the step law of R1 under a map that sends `win` and `lose` to `w` and `z` -/
+/-- the image of the step law of R1 under a map that sends `win` and `lose` to `w` and `z`.
+
+* `X`: the target states (implicit)
+* `q`: the probability of R1
+* `ψ`: the map of the states of R1
+
+The result is the equation of the image with `q δ_{ψ win} + (1 − q) δ_{ψ lose}`. -/
 theorem map_succModel_stepLaw {X : Type} (q : ℝ) (ψ : SuccSt → X) :
     Meas.map ψ ((succModel q).stepLaw unitPolicy ((succModel q).cond 0 (some ()))
       .root).toFinsupp = Finsupp.single (ψ .win) q + Finsupp.single (ψ .lose) (1 - q) := by
@@ -557,7 +971,18 @@ theorem map_succModel_stepLaw {X : Type} (q : ℝ) (ψ : SuccSt → X) :
     Finsupp.mapDomain_single]
 
 /-- **`GACSim`, fourth instance (R2 against R1)**: the branch `br q` of R2 has the capability
-`gacCurve C q` -/
+`gacCurve C q`.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `ℓ`: the law of values of R2 (implicit)
+* `hℓ`: `ℓ` is a probability
+* `qOf`: the probability chosen for each value
+* `q`: the branch, a probability in `[0, 1]`
+
+The result is the equation of the capability of `{win}` at `br q` with `gacCurve C q`. -/
 theorem GACSim.lawBranch (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h4 : AxiomC4a C (roundDomain ℝ)) {ℓ : Meas ℝ ℝ} (hℓ : Meas.IsProb ℓ)
     (qOf : ℝ → Set.Icc (0 : ℝ) 1) (q : Set.Icc (0 : ℝ) 1) :
@@ -576,7 +1001,19 @@ theorem GACSim.lawBranch (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (ro
   all_goals simp [succModel] at hx
 
 /-- **`GACSim`, fourth instance (R3 against R1)**: the goal `some i` of R3 with `vs[i] ≠ 1` has at
-the root the capability `gacCurve C (qOf vs[i])` -/
+the root the capability `gacCurve C (qOf vs[i])`.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `vs`: the list of the values of R3
+* `qOf`: the probability chosen for each value
+* `i`: the entry
+* `hi`: `vs[i] ≠ 1`
+
+The result is the equation of the capability of `some i` at the root with
+`gacCurve C (qOf vs[i])`. -/
 theorem GACSim.profileBranch (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h4 : AxiomC4a C (roundDomain ℝ)) (vs : List ℝ) (qOf : ℝ → Set.Icc (0 : ℝ) 1)
     (i : Fin vs.length) (hi : vs[i] ≠ 1) :
@@ -606,7 +1043,15 @@ section V
 variable {C : RoundGACObject ℝ}
 
 /-- **R1 realises the law `q δ₁ + (1 − q) δ₀`** of the next capability at its root ((C3) at
-`win`, (C2a) at `lose`) -/
+`win`, (C2a) at `lose`).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `q`: the probability of R1 (implicit)
+* `hq0`, `hq1`: `0 ≤ q` and `q ≤ 1`
+
+The result is the equation of the law of the next capability with `successLaw q`. -/
 theorem succModel_valueLaw (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
     valueLaw ((succModel q).stepLaw unitPolicy ((succModel q).cond 0 (some ())) .root)
@@ -616,25 +1061,50 @@ theorem succModel_valueLaw (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (
     gac_terminal h2 (succModel_adm hq0 hq1) (by simp [succModel]) rfl rfl]
   rfl
 
-/-- R1 realises the step from the law `q δ₁ + (1 − q) δ₀` to `gacCurve C q` -/
+/-- R1 realises the step from the law `q δ₁ + (1 − q) δ₀` to `gacCurve C q`.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `q`: the probability of R1 (implicit)
+* `hq0`, `hq1`: `0 ≤ q` and `q ≤ 1`
+
+The result is `GACStep C (roundDomain ℝ) (successLaw q) (gacCurve C q)`. -/
 theorem gacCurve_gacStep (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
     GACStep C (roundDomain ℝ) (successLaw q) (gacCurve C q) :=
   ⟨1, SuccSt, Unit, Unit, Option Unit, succModel q, unitPolicy, 0, some (), .root,
     succModel_adm hq0 hq1, by simp [succModel], rfl, rfl, succModel_valueLaw h2 h3 hq0 hq1, rfl⟩
 
-/-- `gacCurve C 0 = 0` ((C2a): from the root of R1 with `q = 0` the goal is not reached) -/
+/-- `gacCurve C 0 = 0` ((C2a): from the root of R1 with `q = 0` the goal is not reached).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+
+The result is `gacCurve C 0 = 0`. -/
 theorem gacCurve_zero (h2 : AxiomC2a C (roundDomain ℝ)) : gacCurve C 0 = 0 :=
   (h2 (succModel 0) unitPolicy 0 (some ()) .root (succModel_adm le_rfl zero_le_one)
     (by simp [succModel])).2 (by rw [succModel_reachProb]; exact lt_irrefl 0)
 
-/-- `gacCurve C q < 1` (the strict part of (C3)) -/
+/-- `gacCurve C q < 1` (the strict part of (C3)).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h3`: (C3) for `C` on the Round domain
+* `q`: the probability (implicit)
+* `hq0`, `hq1`: `0 ≤ q` and `q ≤ 1`
+
+The result is `gacCurve C q < 1`. -/
 theorem gacCurve_lt_one (h3 : AxiomC3 C (roundDomain ℝ)) {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
     gacCurve C q < 1 :=
   (h3 (succModel q) unitPolicy 0 (some ()) .root (succModel_adm hq0 hq1)
     (by simp [succModel])).2 rfl
 
-/-- moving the mass `q' − q` from 0 to 1 raises `q δ₁ + (1 − q) δ₀` to `q' δ₁ + (1 − q') δ₀` -/
+/-- moving the mass `q' − q` from 0 to 1 raises `q δ₁ + (1 − q) δ₀` to `q' δ₁ + (1 − q') δ₀`.
+
+* `q`, `q'`: the two probabilities (implicit)
+* `h`: `q < q'`
+
+The result is `RaisesLaw (successLaw q) (successLaw q')`. -/
 theorem raisesLaw_successLaw {q q' : ℝ} (h : q < q') :
     RaisesLaw (successLaw q) (successLaw q') := by
   refine ⟨Finsupp.single 1 q + Finsupp.single 0 (1 - q'), q' - q, 0, 1, sub_pos.2 h,
@@ -644,13 +1114,25 @@ theorem raisesLaw_successLaw {q q' : ℝ} (h : q < q') :
   · rw [add_right_comm, ← Finsupp.single_add, show q + (q' - q) = q' by ring]
     rfl
 
-/-- **`gacCurve C` is strictly increasing on `[0, 1]`** (the monotone part of (C5a)) -/
+/-- **`gacCurve C` is strictly increasing on `[0, 1]`** (the monotone part of (C5a)).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+
+The result is that `gacCurve C` is strictly increasing on `[0, 1]`. -/
 theorem gacCurve_strictMonoOn (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h5 : AxiomC5a C (roundDomain ℝ)) : StrictMonoOn (gacCurve C) (Set.Icc 0 1) :=
   fun _ ha _ hb hab => h5.1 _ _ _ _ (gacCurve_gacStep h2 h3 ha.1 ha.2)
     (gacCurve_gacStep h2 h3 hb.1 hb.2) (raisesLaw_successLaw hab)
 
-/-- the distribution function of `q δ₁ + (1 − q) δ₀` -/
+/-- the distribution function of `q δ₁ + (1 − q) δ₀`.
+
+* `q`: the weight of 1
+* `t`: the point at which the distribution function is read
+
+The result is `cdf (successLaw q) t` as a sum of two cases. -/
 theorem cdf_successLaw (q t : ℝ) :
     cdf (successLaw q) t = (if 1 ≤ t then q else 0) + (if 0 ≤ t then 1 - q else 0) := by
   rw [cdf, successLaw, Finsupp.sum_add_index' (fun _ => by simp)
@@ -658,7 +1140,13 @@ theorem cdf_successLaw (q t : ℝ) :
     Finsupp.sum_single_index (by simp)]
 
 /-- the laws `q δ₁ + (1 − q) δ₀` and `q' δ₁ + (1 − q') δ₀` are within `δ` in the Lévy distance if
-`|q' − q| < δ` -/
+`|q' − q| < δ`.
+
+* `q`, `q'`, `δ`: the two probabilities and the distance (implicit)
+* `hq0`, `hq1`: `0 ≤ q` and `q ≤ 1`
+* `h`: `|q' − q| < δ`
+
+The result is `NearLaw δ (successLaw q) (successLaw q')`. -/
 theorem nearLaw_successLaw {q q' δ : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (h : |q' - q| < δ) :
     NearLaw δ (successLaw q) (successLaw q') := by
   intro t
@@ -666,7 +1154,14 @@ theorem nearLaw_successLaw {q q' δ : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (h : 
   obtain ⟨h₁, h₂⟩ := abs_lt.1 h
   constructor <;> split_ifs <;> linarith
 
-/-- **`gacCurve C` is continuous on `[0, 1]`** (the continuous part of (C5a)) -/
+/-- **`gacCurve C` is continuous on `[0, 1]`** (the continuous part of (C5a)).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+
+The result is that `gacCurve C` is continuous on `[0, 1]`. -/
 theorem gacCurve_continuousOn (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h5 : AxiomC5a C (roundDomain ℝ)) : ContinuousOn (gacCurve C) (Set.Icc 0 1) := by
   refine Metric.continuousOn_iff.2 fun b hb ε hε => ?_
@@ -675,15 +1170,31 @@ theorem gacCurve_continuousOn (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 
   rw [Real.dist_eq] at hab ⊢
   exact H _ _ (gacCurve_gacStep h2 h3 ha.1 ha.2) (nearLaw_successLaw hb.1 hb.2 hab)
 
-/-- **`γ_C`**: the capability one step before a sure success, `gacCurve C 1` -/
+/-- **`γ_C`**: the capability one step before a sure success, `gacCurve C 1`.
+
+* `C`: the capability object (level C) on the Round domain over ℝ
+
+The result is the real number `γ_C`. -/
 noncomputable def gacGap (C : RoundGACObject ℝ) : ℝ := gacCurve C 1
 
-/-- **the capabilities `V₀ = [0, γ_C] ∪ {1}`** that occur on the Round domain (`LemmaV3`) -/
+/-- **the capabilities `V₀ = [0, γ_C] ∪ {1}`** that occur on the Round domain (`LemmaV3`).
+
+* `C`: the capability object (level C) on the Round domain over ℝ
+
+The result is the set `V₀` of reals. -/
 noncomputable def gacValues (C : RoundGACObject ℝ) : Set ℝ := Set.Icc 0 (gacGap C) ∪ {1}
 
 /-- **Lemma V1** (`notes/phase-a-gac-ip.md`, Section 2): `c q = gacCurve C q`, realised by R1
 for the law `q δ₁ + (1 − q) δ₀`, has `c 0 = 0`, `0 < c 1 = γ_C < 1`, is strictly increasing and
-continuous on `[0, 1]`, and its values fill `[0, γ_C]`. -/
+continuous on `[0, 1]`, and its values fill `[0, γ_C]`.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+
+The result is the conjunction of these facts, with `GACStep C (roundDomain ℝ) (successLaw q)
+(gacCurve C q)` for every `q ∈ [0, 1]`. -/
 theorem LemmaV1 (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h5 : AxiomC5a C (roundDomain ℝ)) :
     gacCurve C 0 = 0 ∧ 0 < gacGap C ∧ gacGap C < 1 ∧
@@ -701,22 +1212,49 @@ theorem LemmaV1 (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain
     rw [h0] at h₁ h₂
     exact Set.Subset.antisymm h₁ h₂
 
-/-- `0 < γ_C < 1` -/
+/-- `0 < γ_C < 1`.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+
+The result is `0 < γ_C`. -/
 theorem gacGap_pos (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h5 : AxiomC5a C (roundDomain ℝ)) : 0 < gacGap C :=
   (LemmaV1 h2 h3 h5).2.1
 
+/-- `γ_C < 1` (the strict part of (C3), at `q = 1`).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h3`: (C3) for `C` on the Round domain
+
+The result is `gacGap C < 1`. -/
 theorem gacGap_lt_one (h3 : AxiomC3 C (roundDomain ℝ)) : gacGap C < 1 :=
   gacCurve_lt_one h3 zero_le_one le_rfl
 
 open Classical in
 /-- **a probability `q ∈ [0, 1]` with `gacCurve C q = v`**, where there is one, and 0
-otherwise -/
+otherwise.
+
+* `C`: the capability object (level C) on the Round domain over ℝ
+* `v`: the value
+
+The result is a probability in `[0, 1]` (classical choice). -/
 noncomputable def gacInv (C : RoundGACObject ℝ) (v : ℝ) : Set.Icc (0 : ℝ) 1 :=
   if h : ∃ q ∈ Set.Icc (0 : ℝ) 1, gacCurve C q = v then ⟨h.choose, h.choose_spec.1⟩
   else ⟨0, Set.left_mem_Icc.2 zero_le_one⟩
 
-/-- `gacInv C` is a right inverse of `gacCurve C` on `[0, γ_C]` (`LemmaV1`) -/
+/-- `gacInv C` is a right inverse of `gacCurve C` on `[0, γ_C]` (`LemmaV1`).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `v`: the value (implicit)
+* `hv`: `v ∈ [0, γ_C]`
+
+The result is `gacCurve C (gacInv C v) = v`. -/
 theorem gacCurve_gacInv (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h5 : AxiomC5a C (roundDomain ℝ)) {v : ℝ} (hv : v ∈ Set.Icc 0 (gacGap C)) :
     gacCurve C (gacInv C v).1 = v := by
@@ -727,17 +1265,45 @@ theorem gacCurve_gacInv (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (rou
   split_ifs
   exact hex.choose_spec.2
 
-/-- the values of `[0, γ_C]` are not 1 -/
+/-- the values of `[0, γ_C]` are not 1.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h3`: (C3) for `C` on the Round domain
+* `v`: the value (implicit)
+* `hv`: `v ∈ [0, γ_C]`
+
+The result is `v ≠ 1`. -/
 theorem gacValues_ne_one (h3 : AxiomC3 C (roundDomain ℝ)) {v : ℝ}
     (hv : v ∈ Set.Icc 0 (gacGap C)) : v ≠ 1 :=
   fun h => absurd (h ▸ hv.2) (not_le.2 (gacGap_lt_one h3))
 
+/-- `0 ∈ V₀`.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+
+The result is `0 ∈ gacValues C`. -/
 theorem zero_mem_gacValues (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h5 : AxiomC5a C (roundDomain ℝ)) : (0 : ℝ) ∈ gacValues C :=
   Or.inl ⟨le_rfl, (gacGap_pos h2 h3 h5).le⟩
 
+/-- `1 ∈ V₀`.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+
+The result is `1 ∈ gacValues C`. -/
 theorem one_mem_gacValues : (1 : ℝ) ∈ gacValues C := Or.inr rfl
 
+/-- the values of `V₀` lie in `[0, 1]`.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h3`: (C3) for `C` on the Round domain
+* `v`: the value (implicit)
+* `hv`: `v ∈ V₀`
+
+The result is `0 ≤ v ∧ v ≤ 1`. -/
 theorem gacValues_bounds (h3 : AxiomC3 C (roundDomain ℝ)) {v : ℝ} (hv : v ∈ gacValues C) :
     0 ≤ v ∧ v ≤ 1 := by
   rcases hv with hv | hv
@@ -746,7 +1312,18 @@ theorem gacValues_bounds (h3 : AxiomC3 C (roundDomain ℝ)) {v : ℝ} (hv : v �
     exact ⟨zero_le_one, le_rfl⟩
 
 /-- **R2 realises every law on `V₀`**: at the root of `lawModel ℓ (gacInv C)` the law of the
-next capability is `ℓ` -/
+next capability is `ℓ`.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `ℓ`: the law to be realised (implicit)
+* `hℓ`: `ℓ` is a probability
+* `hs`: every value charged by `ℓ` lies in `V₀` (`gacValues C`)
+
+The result is the equation of the law of the next capability at the root with `ℓ`. -/
 theorem lawModel_valueLaw (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h4 : AxiomC4a C (roundDomain ℝ)) (h5 : AxiomC5a C (roundDomain ℝ)) {ℓ : Meas ℝ ℝ}
     (hℓ : Meas.IsProb ℓ) (hs : ∀ v ∈ ℓ.support, v ∈ gacValues C) :
@@ -772,7 +1349,18 @@ theorem lawModel_valueLaw (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (r
     exact gac_target h3 (lawModel_adm hℓ _) (by simp [lawModel]) rfl
 
 /-- **Lemma V2** (`notes/phase-a-gac-ip.md`, Section 2): every law with finite support on `V₀`
-is realised (R2 with `LemmaV1` and `GACSim`) -/
+is realised (R2 with `LemmaV1` and `GACSim`).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `ℓ`: the law (implicit)
+* `hℓ`: `ℓ` is a probability
+* `hs`: every value charged by `ℓ` lies in `V₀`
+
+The result is the existence of `c` with `GACStep C (roundDomain ℝ) ℓ c`. -/
 theorem LemmaV2 (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h4 : AxiomC4a C (roundDomain ℝ)) (h5 : AxiomC5a C (roundDomain ℝ)) {ℓ : Meas ℝ ℝ}
     (hℓ : Meas.IsProb ℓ) (hs : ∀ v ∈ ℓ.support, v ∈ gacValues C) :
@@ -782,16 +1370,31 @@ theorem LemmaV2 (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain
 
 /-! #### Chains of raises (for `LemmaV3`) -/
 
-/-- the total mass of a sum of two measures -/
+/-- the total mass of a sum of two measures.
+
+* `d`, `e`: the two finite measures on ℝ
+
+The result is `mass (d + e) = mass d + mass e`. -/
 theorem Meas.mass_add' (d e : Meas ℝ ℝ) : Meas.mass (d + e) = Meas.mass d + Meas.mass e :=
   Finsupp.sum_add_index' (fun _ => rfl) fun _ _ _ => rfl
 
-/-- the total mass of a point mass with the weight `w` -/
+/-- the total mass of a point mass with the weight `w`.
+
+* `x`: the point
+* `w`: the weight
+
+The result is `mass (w δ_x) = w`. -/
 theorem Meas.mass_single' (x w : ℝ) : Meas.mass (Finsupp.single x w) = w :=
   Finsupp.sum_single_index rfl
 
 /-- the measure of a list of weights at values: non-negative, of the total weight, and supported
-by the values -/
+by the values.
+
+* `V`: the set of values
+* `f`: the value of each triple
+
+The result is, for every list `L` of triples `(w, ·, ·)` with `w > 0` and `f t ∈ V`, that
+`∑_{t ∈ L} w_t δ_{f t}` is non-negative, of mass `∑ w_t`, and supported in `V`. -/
 theorem listMeas_facts (V : Set ℝ) (f : ℝ × ℝ × ℝ → ℝ) :
     ∀ L : List (ℝ × ℝ × ℝ), (∀ t ∈ L, 0 < t.1 ∧ f t ∈ V) →
       Meas.NonNeg (L.map fun t => Finsupp.single (f t) t.1).sum ∧
@@ -813,7 +1416,18 @@ theorem listMeas_facts (V : Set ℝ) (f : ℝ × ℝ × ℝ → ℝ) :
 /-- **a chain of raises**: if the realised laws on `V` are realised, a law that arises from
 another by moving each of finitely many atoms `(w, x)` to `(w, y)` with `x ≤ y` within `V` has a
 capability at least as large ((C4a) for the atoms that stay, the monotone part of (C5a) for the
-others; every intermediate law lies on `V`) -/
+others; every intermediate law lies on `V`).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `𝒟`: the domain (implicit)
+* `h4`: (C4a) for `C` on `𝒟`
+* `h5`: the monotone part of (C5a) (`GACRaises`) on `𝒟`
+* `V`: the set of values
+* `hreal`: every probability with support in `V` is realised (`GACStep` for some `c`)
+
+The result is, for every list `L` of atoms `(w, x, y)` (`w > 0`, `x ≤ y`, both in `V`) and every
+non-negative `μ` on `V` with total mass 1 together, that the capability `c` of
+`μ + ∑ w δ_x` is at most the capability `c'` of `μ + ∑ w δ_y`. -/
 theorem gacStep_le_of_chain {𝒟 : RoundDomain ℝ} (h4 : AxiomC4a C 𝒟) (h5 : GACRaises C 𝒟)
     (V : Set ℝ)
     (hreal : ∀ ℓ : Meas ℝ ℝ, Meas.IsProb ℓ → (∀ v ∈ ℓ.support, v ∈ V) → ∃ c, GACStep C 𝒟 ℓ c) :
@@ -861,7 +1475,20 @@ theorem gacStep_le_of_chain {𝒟 : RoundDomain ℝ} (h4 : AxiomC4a C 𝒟) (h5 
     exact h₁.trans h₂
 
 /-- **the bounds of the capability on the laws of `V₀`**: `0 = Φ δ₀ ≤ Φ ℓ ≤ Φ δ₁ = γ_C`, by the
-chains of raises from `δ₀` to `ℓ` and from `ℓ` to `δ₁` (`gacStep_le_of_chain`) -/
+chains of raises from `δ₀` to `ℓ` and from `ℓ` to `δ₁` (`gacStep_le_of_chain`).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `ℓ`: the law (implicit)
+* `hℓ`: `ℓ` is a probability
+* `hs`: every value charged by `ℓ` lies in `V₀`
+* `c`: the capability (implicit)
+* `hc`: `GACStep C (roundDomain ℝ) ℓ c`
+
+The result is `c ∈ [0, γ_C]`. -/
 theorem gacStep_bounds (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h4 : AxiomC4a C (roundDomain ℝ)) (h5 : AxiomC5a C (roundDomain ℝ)) {ℓ : Meas ℝ ℝ}
     (hℓ : Meas.IsProb ℓ) (hs : ∀ v ∈ ℓ.support, v ∈ gacValues C) {c : ℝ}
@@ -915,7 +1542,21 @@ theorem gacStep_bounds (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roun
         exact gacCurve_gacStep h2 h3 zero_le_one le_rfl)
 
 /-- the law of the next capability at a state of an admissible pair that is not terminal is a
-probability -/
+probability.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`: the number of humans, the states, the robot's and the humans'
+  actions, and the goal labels of the model (implicit)
+* `M`: the model (implicit)
+* `π`: the robot's policy (implicit)
+* `hM`: `(M, π)` is an admissible pair of the Round domain
+* `h`: the human (implicit)
+* `g`: the goal (implicit)
+* `hg`: `g` is a goal of `h`
+* `s`: the state (implicit)
+* `hs`: `s` is not terminal
+* `v`: the values at the states (for example the capability)
+
+The result is that `valueLaw (M.stepLaw π (M.cond h g) s) v` is a probability. -/
 theorem valueLaw_isProb {n : ℕ} {St Ar Ah Γ : Type} {M : RoundModel n St Ar Ah Γ ℝ}
     {π : St → FinDist ℝ Ar} (hM : Adm (roundDomain ℝ) M π) {h : Fin n} {g : Γ}
     (hg : g ∈ M.goals h) {s : St} (hs : M.terminal s = false) (v : St → ℝ) :
@@ -925,7 +1566,24 @@ theorem valueLaw_isProb {n : ℕ} {St Ar Ah Γ : Type} {M : RoundModel n St Ar A
 /-- **Lemma V3** (`notes/phase-a-gac-ip.md`, Section 2): every capability on the Round domain
 lies in `V₀ = [0, γ_C] ∪ {1}`.  By induction on the rank: 1 in the goal, 0 at a terminal state
 outside it, and elsewhere the law of the next capability lies on `V₀`, so the capability lies
-in `[0, γ_C]` (`gacStep_bounds`). -/
+in `[0, γ_C]` (`gacStep_bounds`).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `n`, `St`, `Ar`, `Ah`, `Γ`: the number of humans, the states, the robot's and the humans'
+  actions, and the goal labels of the model (implicit)
+* `M`: the model (implicit)
+* `π`: the robot's policy (implicit)
+* `hM`: `(M, π)` is an admissible pair of the Round domain
+* `h`: the human (implicit)
+* `g`: the goal (implicit)
+* `hg`: `g` is a goal of `h`
+* `s`: the state
+
+The result is `C.val M π h g s ∈ gacValues C`. -/
 theorem LemmaV3 (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h4 : AxiomC4a C (roundDomain ℝ)) (h5 : AxiomC5a C (roundDomain ℝ)) {n : ℕ}
     {St Ar Ah Γ : Type} {M : RoundModel n St Ar Ah Γ ℝ} {π : St → FinDist ℝ Ar}
@@ -949,7 +1607,18 @@ theorem LemmaV3 (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain
 
 /-- **R3 realises every profile `{1} + vs` on `V₀`** at its root: the goal of all states has the
 capability 1, the goal `some i` the capability `vs[i]` (`GACSim.profileBranch` and `LemmaV1`, or
-(C3) if `vs[i] = 1`) -/
+(C3) if `vs[i] = 1`).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `vs`: the list of the values
+* `hvs`: every entry of `vs` lies in `V₀`
+
+The result is the equation of the profile of capabilities at the root of
+`profileModel vs (gacInv C)` with `1 ::ₘ vs`. -/
 theorem profileModel_capProfile (h2 : AxiomC2a C (roundDomain ℝ))
     (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
     (h5 : AxiomC5a C (roundDomain ℝ)) (vs : List ℝ) (hvs : ∀ v ∈ vs, v ∈ gacValues C) :
@@ -975,7 +1644,17 @@ theorem profileModel_capProfile (h2 : AxiomC2a C (roundDomain ℝ))
 
 /-- **Lemma V4** (`notes/phase-a-gac-ip.md`, Section 2): every multiset `{1} + m` with `m` on
 `V₀` is a realised profile (R3), and every realised profile is of this form (coverage, (C3) and
-`LemmaV3`) -/
+`LemmaV3`).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `I`: the individual power object (level I)
+
+The result is the conjunction: every `1 ::ₘ m` with `m` on `V₀` is realised (`IPAt` with some
+`v`), and every realised profile is `1 ::ₘ m'` with `m'` on `V₀`. -/
 theorem LemmaV4 (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h4 : AxiomC4a C (roundDomain ℝ)) (h5 : AxiomC5a C (roundDomain ℝ)) (I : RoundIPObject ℝ) :
     (∀ m : Multiset ℝ, (∀ x ∈ m, x ∈ gacValues C) → ∃ v, IPAt C I (roundDomain ℝ) (1 ::ₘ m) v) ∧
@@ -999,7 +1678,24 @@ theorem LemmaV4 (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain
 
 /-- **a goal that no state of an invariant set reaches is reached with probability 0**: if the
 states of `R` lie outside `t` and `R` contains the states that the step laws at its states that
-are not terminal charge, then from a state of `R` the probability of reaching `t` is 0 -/
+are not terminal charge, then from a state of `R` the probability of reaching `t` is 0.
+
+* `n`, `St`, `Ar`, `Ah`: the number of humans, the states, the robot's and the humans' actions
+  of the model (implicit)
+* `K`: the scalars (implicit)
+* `[Semiring K]`: the arithmetic of the weights
+* `F`: the round form
+* `πr`: the robot's policy
+* `ν`: the joint law of the humans
+* `t`: the set of states to reach
+* `R`: the invariant set
+* `hR`: the states of `R` lie outside `t`
+* `hclosed`: the step laws at the states of `R` that are not terminal charge states of `R`
+  only
+* `s`: the start state (implicit)
+* `hs`: `s ∈ R`
+
+The result is `F.reachProb πr ν t s = 0`. -/
 theorem RoundForm.reachProb_eq_zero_of_invariant {n : ℕ} {St Ar Ah K : Type} [Semiring K]
     (F : RoundForm n St Ar Ah K) (πr : St → FinDist K Ar) (ν : St → FinDist K (List Ah))
     (t : St → Bool) (R : St → Prop) (hR : ∀ x, R x → t x = false)
@@ -1036,7 +1732,25 @@ theorem RoundForm.reachProb_eq_zero_of_invariant {n : ℕ} {St Ar Ah K : Type} [
     simp [hall]
 
 /-- **the pair goals of `prodStatic` whose second goal does not contain the second state have the
-capability 0** ((C2a): the second component never moves) -/
+capability 0** ((C2a): the second component never moves).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `n`: the number of humans, common to both components (implicit)
+* `St₁`, `Ar₁`, `Ah₁`, `Γ₁`, `St₂`, `Ar₂`, `Ah₂`, `Γ₂`: the states, actions and goal labels of
+  the two components (implicit)
+* `M₁`, `M₂`: the two components (implicit)
+* `π₁`: the robot's policy on the first component (implicit)
+* `hM₁`: `(M₁, π₁)` is an admissible pair of the Round domain
+* `hM₂`: `M₂` satisfies the laws of the Round domain
+* `h`: the human (implicit)
+* `g₁`, `g₂`: the two parts of the pair goal (implicit)
+* `hg₁`, `hg₂`: they are goals of `h` in `M₁` and `M₂`
+* `t₂`: the state of the second component (implicit)
+* `ht₂`: `t₂` is not in the goal `g₂`
+* `x`: the state of the first component
+
+The result is the equation of the capability of `(g₁, g₂)` at `(x, t₂)` with 0. -/
 theorem prodStatic_gac_off (h2 : AxiomC2a C (roundDomain ℝ)) {n : ℕ}
     {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type} {M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ ℝ}
     {M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ ℝ} {π₁ : St₁ → FinDist ℝ Ar₁}
@@ -1058,7 +1772,15 @@ theorem prodStatic_gac_off (h2 : AxiomC2a C (roundDomain ℝ)) {n : ℕ}
     obtain ⟨z', -, rfl⟩ := FinDist.charges_map_iff.1 hz
     rfl
 
-/-- the multiset of a list of values `a` or 0, by a test: `k` entries `a` and the rest 0 -/
+/-- the multiset of a list of values `a` or 0, by a test: `k` entries `a` and the rest 0.
+
+* `α`: the elements of the list (implicit)
+* `l`: the list
+* `T`: the test
+* `a`: the value where the test holds
+
+The result is the equation of the multiset with `k • {a}` plus `|l| − k` zeros, `k` the number
+of entries that pass the test. -/
 theorem coe_map_ite {α : Type} (l : List α) (T : α → Bool) (a : ℝ) :
     ((l.map fun b => if T b then a else 0 : List ℝ) : Multiset ℝ) =
       (l.filter T).length • ({a} : Multiset ℝ) +
@@ -1080,7 +1802,15 @@ theorem coe_map_ite {α : Type} (l : List α) (T : α → Bool) (a : ℝ) :
         List.length_cons, Nat.succ_sub hle, Multiset.replicate_succ, Multiset.add_cons]
 
 /-- the multiset of the values over a product of two lists, `c` of the first entry where the
-test holds of the second and 0 otherwise -/
+test holds of the second and 0 otherwise.
+
+* `α`, `β`: the elements of the two lists (implicit)
+* `l₁`, `l₂`: the two lists
+* `T`: the test on the second entry
+* `c`: the value of the first entry
+
+The result is the equation of the multiset with `k` copies of the values `c` over `l₁`, plus
+zeros, `k` the number of entries of `l₂` that pass the test. -/
 theorem coe_map_product_ite {α β : Type} (l₁ : List α) (l₂ : List β) (T : β → Bool)
     (c : α → ℝ) :
     (((l₁.product l₂).map fun g => if T g.2 then c g.1 else 0 : List ℝ) : Multiset ℝ) =
@@ -1105,7 +1835,24 @@ theorem coe_map_product_ite {α β : Type} (l₁ : List α) (l₂ : List β) (T 
 `prodStatic` at `(s, t₂)` is `k` copies of the profile at `s`, `k` the number of the goals of
 the human that contain `t₂`, plus entries 0 (`GACSim.prodStatic` for the pair goals whose second
 goal contains `t₂`, `prodStatic_gac_off` for the others).  The second component need not be
-static: the product never moves it. -/
+static: the product never moves it.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `n`: the number of humans, common to both components (implicit)
+* `St₁`, `Ar₁`, `Ah₁`, `Γ₁`, `St₂`, `Ar₂`, `Ah₂`, `Γ₂`: the states, actions and goal labels of
+  the two components (implicit)
+* `M₁`, `M₂`: the two components (implicit)
+* `π₁`: the robot's policy on the first component (implicit)
+* `hM₁`: `(M₁, π₁)` is an admissible pair of the Round domain
+* `hM₂`: `M₂` satisfies the laws of the Round domain
+* `h`: the human
+* `s`: the state of the first component
+* `t₂`: the state of the second component
+
+The result is the equation of the two profiles (`capProfile`). -/
 theorem LemmaV5 (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h4 : AxiomC4a C (roundDomain ℝ)) {n : ℕ} {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type}
     {M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ ℝ} {M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ ℝ}

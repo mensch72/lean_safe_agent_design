@@ -43,7 +43,14 @@ open Set
 /-! ### Corrected statements of Proposition 2 -/
 
 /-- **a capability that occurs on the domain**: the value of `C` for a goal of a human at a state
-of an admissible pair -/
+of an admissible pair.
+
+* `C`: the capability object (level C)
+* `𝒟`: the domain
+* `c`: the value
+
+The result is the proposition that `c = C_h^g(s)` for some admissible pair `(M, πr)` of `𝒟`, goal
+`g` of a human `h` and state `s`. -/
 def RealisedCap (C : RoundGACObject ℝ) (𝒟 : RoundDomain ℝ) (c : ℝ) : Prop :=
   ∃ (n : ℕ) (St Ar Ah Γ : Type) (M : RoundModel n St Ar Ah Γ ℝ) (πr : St → FinDist ℝ Ar)
     (h : Fin n) (g : Γ) (s : St), Adm 𝒟 M πr ∧ g ∈ M.goals h ∧ C.val M πr h g s = c
@@ -52,7 +59,16 @@ def RealisedCap (C : RoundGACObject ℝ) (𝒟 : RoundDomain ℝ) (c : ℝ) : Pr
 strictly convex on `[0, c]` for every capability `c < 1` that occurs on the domain.  On the Round
 domain the capabilities below 1 that occur fill `[0, γ_C]` with `γ_C < 1`
 (`notes/phase-a-gac-ip.md`, Section 2; `LemmaV1`, `LemmaV3`), so there this is strict convexity on
-`[0, γ_C]`. -/
+`[0, γ_C]`.
+That is: `λ > 0`, `φ` continuous and strictly increasing on `[0, 1]` with `φ 0 = 0`, `φ 1 = 1`,
+strictly convex on `[0, c]` for every `c < 1` with `RealisedCap C 𝒟 c`, and
+`IPSumForm C I 𝒟 φ (λ ld ·)`.
+
+* `C`: the capability object (level C)
+* `I`: the individual power object (level I), whose form is claimed
+* `𝒟`: the domain on which the form is claimed
+
+The result is the proposition that `I` has this form on `𝒟` for some `λ` and `φ`. -/
 def IPLogFormConvexRealised (C : RoundGACObject ℝ) (I : RoundIPObject ℝ) (𝒟 : RoundDomain ℝ) :
     Prop :=
   ∃ (lam : ℝ) (φ : ℝ → ℝ), 0 < lam ∧ ContinuousOn φ (Set.Icc 0 1) ∧
@@ -67,7 +83,17 @@ section Sums
 variable {C : RoundGACObject ℝ} {I : RoundIPObject ℝ}
 
 /-- the sum of `f` over the capabilities of the goals of `h` at `s` is the sum of `f` over the
-profile `capProfile` -/
+profile `capProfile`.
+
+* `C`: the capability object (level C)
+* `n`, `St`, `Ar`, `Ah`, `Γ`: the parameters of the model (implicit)
+* `M`: the model
+* `πr`: the robot's policy
+* `h`: the human
+* `s`: the state
+* `f`: the function summed
+
+The result is the equation of the two sums. -/
 theorem sum_goals_eq_capProfile (C : RoundGACObject ℝ) {n : ℕ} {St Ar Ah Γ : Type}
     (M : RoundModel n St Ar Ah Γ ℝ) (πr : St → FinDist ℝ Ar) (h : Fin n) (s : St)
     (f : ℝ → ℝ) :
@@ -76,13 +102,31 @@ theorem sum_goals_eq_capProfile (C : RoundGACObject ℝ) {n : ℕ} {St Ar Ah Γ 
   rw [capProfile, Multiset.map_coe, Multiset.sum_coe, List.map_map]
   rfl
 
-/-- **a sum form gives the power of every realised profile**: `v = F (∑_{x ∈ m} f x)` -/
+/-- **a sum form gives the power of every realised profile**: `v = F (∑_{x ∈ m} f x)`.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `I`: the individual power object (level I) on the Round domain over ℝ (implicit)
+* `𝒟`: the domain (implicit)
+* `f`, `F`: the inner and the outer function of the sum form (implicit)
+* `hsum`: `IPSumForm C I 𝒟 f F`
+* `m`: the profile (implicit)
+* `v`: the power (implicit)
+* `hmv`: `(m, v)` is realised on `𝒟` (`IPAt`)
+
+The result is `v = F (∑_{x ∈ m} f x)`. -/
 theorem IPSumForm.ipAt {𝒟 : RoundDomain ℝ} {f F : ℝ → ℝ} (hsum : IPSumForm C I 𝒟 f F)
     {m : Multiset ℝ} {v : ℝ} (hmv : IPAt C I 𝒟 m v) : v = F ((m.map f).sum) := by
   obtain ⟨n, St, Ar, Ah, Γ, M, π, h, s, hM, rfl, rfl⟩ := hmv
   rw [hsum M π h s hM, sum_goals_eq_capProfile]
 
-/-- the profile at the state of R4 is `k` entries 1 ((C3)) -/
+/-- the profile at the state of R4 is `k` entries 1 ((C3)).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h3`: (C3) for `C` on the Round domain
+* `k`: the number of goals of R4 (implicit)
+* `hk`: `0 < k`
+
+The result is `capProfile C (staticModel ℝ 1 k) unitPolicy 0 () = k · {1}`. -/
 theorem staticModel_capProfile (h3 : AxiomC3 C (roundDomain ℝ)) {k : ℕ} (hk : 0 < k) :
     capProfile C (staticModel ℝ 1 k) unitPolicy 0 () = Multiset.replicate k 1 := by
   have hA : Adm (roundDomain ℝ) (staticModel ℝ 1 k) unitPolicy :=
@@ -102,7 +146,13 @@ section T3
 
 variable {C : RoundGACObject ℝ} {I : RoundIPObject ℝ}
 
-/-- `0 < f 1` for `f` strictly increasing on `[0, 1]` with `f 0 = 0` -/
+/-- `0 < f 1` for `f` strictly increasing on `[0, 1]` with `f 0 = 0`.
+
+* `f`: the real function (implicit)
+* `hfm`: `f` is strictly increasing on `[0, 1]`
+* `hf0`: `f 0 = 0`
+
+The result is `0 < f 1`. -/
 private theorem pos_one_of_strictMonoOn {f : ℝ → ℝ} (hfm : StrictMonoOn f (Icc 0 1))
     (hf0 : f 0 = 0) : 0 < f 1 := by
   rw [← hf0]
@@ -111,7 +161,20 @@ private theorem pos_one_of_strictMonoOn {f : ℝ → ℝ} (hfm : StrictMonoOn f 
 /-- **the sums of `f` over the realised profiles fill `[f 1, ∞)`**: every `X ≥ f 1` is `f 1` plus
 the sum of `f` over a list of values in `[0, γ_C]` (`N` equal entries, `f γ_C > 0` by
 `LemmaV1`, and the intermediate value theorem); with `LemmaV4` the profile `{1} + vs` is
-realised -/
+realised.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `f`: the inner function (implicit)
+* `hfc`: `f` is continuous on `[0, 1]`
+* `hfm`: `f` is strictly increasing on `[0, 1]`
+* `hf0`: `f 0 = 0`
+* `X`: the target sum (implicit)
+* `hX`: `f 1 ≤ X`
+
+The result is a list `vs` with entries in `[0, γ_C]` and `f 1 + ∑_{v ∈ vs} f v = X`. -/
 theorem exists_list_sum_eq (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h5 : AxiomC5a C (roundDomain ℝ)) {f : ℝ → ℝ} (hfc : ContinuousOn f (Icc 0 1))
     (hfm : StrictMonoOn f (Icc 0 1)) (hf0 : f 0 = 0) {X : ℝ} (hX : f 1 ≤ X) :
@@ -142,7 +205,24 @@ theorem exists_list_sum_eq (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (
 /-- **(I7-S) with a static component in `k` goals** (`notes/phase-a-gac-ip.md`, Section 5.1,
 step 1): at the root of R3 for values `vs` on `V₀`, composed with R4 with `k` goals
 (`LemmaV5`: the profile is `k` copies of `{1} + vs`), (I7-S) and the sum form give
-`F (k X) = F X + F (k f 1)` for the sum `X` of `f` over `{1} + vs` -/
+`F (k X) = F X + F (k f 1)` for the sum `X` of `f` over `{1} + vs`.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `I`: the individual power object (level I) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `f`, `F`: the inner and the outer function (implicit)
+* `hf0`: `f 0 = 0`
+* `hsum`: `IPSumForm C I (roundDomain ℝ) f F`
+* `h7`: (I7-S) for `I` on the Round domain
+* `vs`: the values of R3 (implicit)
+* `hvs`: every entry of `vs` lies in `V₀`
+* `k`: the number of goals of R4 (implicit)
+* `hk`: `1 ≤ k`
+
+The result is `F (k X) = F X + F (k f 1)` with `X = f 1 + ∑_{v ∈ vs} f v`. -/
 theorem sepSum_mul_static (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h4 : AxiomC4a C (roundDomain ℝ)) (h5 : AxiomC5a C (roundDomain ℝ)) {f F : ℝ → ℝ}
     (hf0 : f 0 = 0) (hsum : IPSumForm C I (roundDomain ℝ) f F)
@@ -166,7 +246,24 @@ theorem sepSum_mul_static (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (r
     Multiset.map_replicate, Multiset.sum_replicate, hf0, nsmul_eq_mul, mul_add] using e
 
 /-- the sum of `f` over the profile at a state of an admissible pair is at least `f 1`: the
-profile is `{1} + m'` with `m'` on `V₀` (`LemmaV4`), where `f ≥ f 0 = 0` -/
+profile is `{1} + m'` with `m'` on `V₀` (`LemmaV4`), where `f ≥ f 0 = 0`.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `f`: the function summed (implicit)
+* `hfm`: `f` is monotone on `[0, 1]`
+* `hf0`: `f 0 = 0`
+* `n`, `St`, `Ar`, `Ah`, `Γ`: the parameters of the model (implicit)
+* `M`: the model (implicit)
+* `πr`: the robot's policy (implicit)
+* `hM`: `(M, πr)` is an admissible pair of the Round domain
+* `h`: the human
+* `s`: the state
+
+The result is `f 1 ≤ ∑_{x ∈ capProfile C M πr h s} f x`. -/
 theorem le_sum_capProfile (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h4 : AxiomC4a C (roundDomain ℝ)) (h5 : AxiomC5a C (roundDomain ℝ)) {f : ℝ → ℝ}
     (hfm : MonotoneOn f (Icc 0 1)) (hf0 : f 0 = 0) {n : ℕ} {St Ar Ah Γ : Type}
@@ -194,7 +291,24 @@ Step T3 of the note's Section 9. F4 (`logOuter_of_multipliers`) with `α = f 1`;
 (`sepSum_mul_static`), every `X ≥ f 1` being a realised sum (`exists_list_sum_eq`); the sums
 over realised profiles are at least `f 1` (`le_sum_capProfile`). (C1a), (C6a) and (I1a) to (I4a)
 are not used. For any `C` with the four readings, the EMPO paper's capability included (step T6,
-Section 6, step 6). -/
+Section 6, step 6).
+
+* `hAO`: the named hypothesis Q3 (`AdditiveOuter`)
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `I`: the individual power object (level I) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `f`, `F`: the inner and the outer function of the sum form (implicit)
+* `hfc`, `hfm`: `f` is continuous and strictly increasing on `[0, 1]`
+* `hf0`: `f 0 = 0`
+* `hFc`, `hFm`: `F` is continuous and strictly increasing on `(0, ∞)`
+* `hsum`: `IPSumForm C I (roundDomain ℝ) f F`
+* `h7`: (I7-S) for `I` on the Round domain
+
+The result is `λ > 0` with `F X = λ log₂ (X / f 1)` for `X ≥ f 1` and the sum form with `f / f 1`
+and `λ log₂`. -/
 theorem logOuter (hAO : AdditiveOuter) (h2 : AxiomC2a C (roundDomain ℝ))
     (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
     (h5 : AxiomC5a C (roundDomain ℝ)) {f F : ℝ → ℝ} (hfc : ContinuousOn f (Icc 0 1))
@@ -217,7 +331,19 @@ theorem logOuter (hAO : AdditiveOuter) (h2 : AxiomC2a C (roundDomain ℝ))
   rw [List.sum_map_mul_right]
 
 /-- **T3 in the form `IPLogForm`**: (C2a), (C3), (C4a), (C5a), the separable form and (I7-S) give
-`IPLogForm` on the Round domain, with `φ = f / f 1` (`logOuter`); given `AdditiveOuter` -/
+`IPLogForm` on the Round domain, with `φ = f / f 1` (`logOuter`); given `AdditiveOuter`.
+
+* `hAO`: the named hypothesis Q3 (`AdditiveOuter`)
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `I`: the individual power object (level I) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `hsep`: the separable form `IPSeparable C I (roundDomain ℝ)`
+* `h7`: (I7-S) for `I` on the Round domain
+
+The result is `IPLogForm C I (roundDomain ℝ)`. -/
 theorem ipLogForm_of_separable (hAO : AdditiveOuter) (h2 : AxiomC2a C (roundDomain ℝ))
     (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
     (h5 : AxiomC5a C (roundDomain ℝ)) (hsep : IPSeparable C I (roundDomain ℝ))
@@ -241,7 +367,22 @@ variable {C : RoundGACObject ℝ} {I : RoundIPObject ℝ}
 with (C2a), (C3), (C4a), (C5a) on the Round domain and (I5a), the inner function `φ` of every
 logarithmic form (`IPLogForm`) is strictly convex on `[0, γ_C]`.  (I5a) on the realised profiles
 `{1, x, y}` and `{1, x − δ, y + δ}` (`LemmaV4`) gives the hypothesis of F7
-(`strictConvexOn_Icc_of_transfer`), since `λ > 0` and `log₂` is strictly increasing. -/
+(`strictConvexOn_Icc_of_transfer`), since `λ > 0` and `log₂` is strictly increasing.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `I`: the individual power object (level I) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `hI5`: (I5a) for `C` and `I` on the Round domain
+* `lam`, `φ`: the factor and the inner function of the logarithmic form (implicit)
+* `hlam`: `0 < λ`
+* `hφc`, `hφm`: `φ` is continuous and strictly increasing on `[0, 1]`
+* `hφ0`, `hφ1`: `φ 0 = 0` and `φ 1 = 1`
+* `hsum`: `IPSumForm C I (roundDomain ℝ) φ (λ ld ·)`
+
+The result is that `φ` is strictly convex on `[0, γ_C]`. -/
 theorem strictConvexOn_of_logForm (h2 : AxiomC2a C (roundDomain ℝ))
     (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
     (h5 : AxiomC5a C (roundDomain ℝ)) (hI5 : AxiomI5a C I (roundDomain ℝ)) {lam : ℝ}
@@ -283,7 +424,18 @@ theorem strictConvexOn_of_logForm (h2 : AxiomC2a C (roundDomain ℝ))
 
 /-- **the corrected second part in the form `IPLogFormConvexRealised`**: with (I5a), every
 `IPLogForm` is one with `φ` strictly convex on `[0, c]` for every capability `c < 1` that
-occurs, since such `c` lies in `[0, γ_C]` (`LemmaV3`) -/
+occurs, since such `c` lies in `[0, γ_C]` (`LemmaV3`).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `I`: the individual power object (level I) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `hI5`: (I5a) for `C` and `I` on the Round domain
+* `hlog`: `IPLogForm C I (roundDomain ℝ)`
+
+The result is `IPLogFormConvexRealised C I (roundDomain ℝ)`. -/
 theorem ipLogFormConvexRealised_of_logForm (h2 : AxiomC2a C (roundDomain ℝ))
     (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
     (h5 : AxiomC5a C (roundDomain ℝ)) (hI5 : AxiomI5a C I (roundDomain ℝ))
@@ -309,7 +461,13 @@ The proof by hand (`notes/phase-a-gac-ip.md`, Sections 5.1 and 5.3; in Lean F7 r
 step on affine pieces): the first part as in `FirstTheoremIP4S`; for the second, (I5a) on the
 realised profiles `{1, x, y}` and continuity give `φ(m − δ) + φ(m + δ) ≥ 2 φ(m)` on `[0, γ_C]`,
 so `φ` is convex there, and an affine piece would let a transfer inside it keep `∑ φ`, against
-(I5a). -/
+(I5a).
+
+The claim has no parameters; inside it, the named hypothesis Q3 (`AdditiveOuter`, rule 8a) comes
+first, then the capability `C` (the level C) and the individual power `I` (the level I), the
+readings (C1a) to (C6a) of the level C on the Round domain over ℝ, the axioms (I1a) to (I4a), the
+separable form `IPSeparable` and (I7-S).  Its conclusion is `IPLogForm`, and with (I5a)
+`IPLogFormConvexRealised`. -/
 def FirstTheoremIP4SRound : Prop :=
   AdditiveOuter →
   ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ),
@@ -323,7 +481,10 @@ def FirstTheoremIP4SRound : Prop :=
 
 /-- **`FirstTheoremIP4SRound` holds** (proved in Lean; the claim of ruling 98): the first part is
 T3 (`ipLogForm_of_separable`), the second `ipLogFormConvexRealised_of_logForm`.  (C1a), (C6a)
-and (I1a) to (I4a) are not used. -/
+and (I1a) to (I4a) are not used.
+
+The theorem has no parameters; it proves the claim `FirstTheoremIP4SRound`, whose hypotheses
+are named there. -/
 theorem firstTheoremIP4SRound : FirstTheoremIP4SRound := by
   intro hAO C I _ h2 h3 h4 h5 _ _ _ _ _ hsep h7
   have hlog := ipLogForm_of_separable hAO h2 h3 h4 h5 hsep h7

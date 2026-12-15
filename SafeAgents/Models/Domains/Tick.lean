@@ -22,24 +22,49 @@ variable {S : GameSig} {Γ X K D : Type}
 
 namespace EventGameForm
 
-/-- **the start states** of a form: every waypoint move lands at a state with `start = true`,
-every sub-move at one with `start = false` -/
+/-- **The start states** of a form: every waypoint move lands at a state with `start = true`,
+every sub-move at one with `start = false`.  Mathematically `start` is the indicator of the set
+of states at which events begin.
+
+* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
+* `[Zero K]`: the 0 that "charged" (in `IsMove`) refers to
+* `G`: the event game form
+* `start`: the claimed start states, as an indicator
+
+The result is a proposition, the conjunction of the two fields. -/
 structure StartStates [Zero K] (G : EventGameForm S X K D) (start : X → Bool) : Prop where
   /-- a move that ends an event lands at a start state -/
   wp_lands : ∀ m, G.IsMove m → G.wp m.e m.y = true → start m.dst = true
   /-- a move inside an event does not -/
   sub_lands : ∀ m, G.IsMove m → G.wp m.e m.y = false → start m.dst = false
 
-/-- **a goal is kept by events from start states**: along every history from a start state in
+/-- **A goal is kept by events from start states**: along every history from a start state in
 `g` whose last move is the first waypoint move, the landing state of that move is in `g`.  The
 form of goal persistence that reads events only; `Persistent` (every move from a state in `g`
-lands in `g`) implies it (`Persistent.eventPersistent`). -/
+lands in `g`) implies it (`Persistent.eventPersistent`).
+
+* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
+* `[Zero K]`: the 0 that "charged" refers to
+* `G`: the event game form
+* `start`: the start states
+* `g`: the goal, a set of states as its indicator
+
+The result is a proposition. -/
 def EventPersistent [Zero K] (G : EventGameForm S X K D) (start g : X → Bool) : Prop :=
   ∀ x, start x = true → g x = true → ∀ (h : List (Move S X)) (m : Move S X),
     G.IsHistory x (h ++ [m]) → (∀ m' ∈ h, G.wp m'.e m'.y = false) → G.wp m.e m.y = true →
       g m.dst = true
 
-/-- along a history from a state in a persistent goal every move lands in the goal -/
+/-- Along a history from a state in a persistent goal every move lands in the goal.  Stated for
+every history `l` from every state `x` in `g`.
+
+* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
+* `[Zero K]`: the 0 that "charged" refers to
+* `G`: the event game form
+* `g`: the goal
+* `hp`: the hypothesis that `g` is persistent in `G`
+
+The result is that every move of `l` lands in `g`. -/
 theorem Persistent.mem_of_history [Zero K] {G : EventGameForm S X K D} {g : X → Bool}
     (hp : G.Persistent g) :
     ∀ (l : List (Move S X)) (x : X), G.IsHistory x l → g x = true → ∀ m ∈ l, g m.dst = true
@@ -51,7 +76,16 @@ theorem Persistent.mem_of_history [Zero K] {G : EventGameForm S X K D} {g : X �
       · exact hd
       · exact Persistent.mem_of_history hp l m'.dst hl hd m hm
 
-/-- **persistence implies persistence along events** -/
+/-- **Persistence implies persistence along events.**
+
+* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
+* `[Zero K]`: the 0 that "charged" refers to
+* `G`: the event game form
+* `g`: the goal
+* `hp`: the hypothesis that `g` is persistent in `G`
+* `start`: any choice of start states
+
+The result is `G.EventPersistent start g`. -/
 theorem Persistent.eventPersistent [Zero K] {G : EventGameForm S X K D} {g : X → Bool}
     (hp : G.Persistent g) (start : X → Bool) : G.EventPersistent start g :=
   fun x _ hx h m hh _ _ => hp.mem_of_history (h ++ [m]) x hh hx m (by simp)
@@ -64,7 +98,22 @@ end EventGameForm
 the record clauses of the Round domain, the start states `start`, the time `t` in the state, waits
 of 0 or 1 units of time at the moves that end an event, instantaneous sub-moves, and the event
 times `τ` (the duration of an event is fixed when it starts).  No round clause and no coverage
-clause: weak coverage, which reads the robot's policy, is `WeakCoverage`. -/
+clause: weak coverage, which reads the robot's policy, is `WeakCoverage`.
+
+* `S`: the signature
+* `Γ`: the goal labels, which are also the aims
+* `X`: the states
+* `K`: the scalars
+* `[Ring K]`, `[PartialOrder K]`: the arithmetic (integer times are cast to `K`) and the order
+* `W`: the world model
+* `H`: the record, with goal sets of state-set goals
+* `r`: the robot
+* `humans`: the counted humans
+* `start`: the start states, at which events begin
+* `t`: the world time of each state, an integer
+* `τ`: the event time of each pre-event state: the time at which the event that it starts ends
+
+The result is a proposition, the conjunction of the fields. -/
 structure IsTick [Ring K] [PartialOrder K] (W : WorldModel S X K)
     (H : HumanModel S (GoalSet Γ Γ X K) Γ X K) (r : S.M) (humans : List S.M)
     (start : X → Bool) (t τ : X → ℤ) : Prop where
@@ -97,29 +146,62 @@ structure IsTick [Ring K] [PartialOrder K] (W : WorldModel S X K)
   /-- **the event times**: the duration of an event is fixed when it starts -/
   events : W.toEventGameForm.EventTimes (fun x => (t x : K)) fun y => (τ y : K)
 
-/-- **coverage (G1) at the start states**: every start state lies in a reach goal of every
-counted human -/
+/-- **Coverage (G1) at the start states**: every start state lies in a reach goal of every
+counted human.
+
+* `S`, `Γ`, `X`, `K`: the signature, the goal labels, the states and the scalars
+* `H`: the record
+* `humans`: the counted humans
+* `start`: the start states
+
+The result is a proposition. -/
 def Coverage (H : HumanModel S (GoalSet Γ Γ X K) Γ X K) (humans : List S.M)
     (start : X → Bool) : Prop :=
   ∀ h ∈ humans, ∀ x, start x = true → ∃ g, (H.goals h).carrier g ∧
     ∃ t, (H.goals h).meaning g = Meaning.reach t ∧ t x = true
 
-/-- **membership of a model in the Tick domain**, without the robot's policy -/
+/-- **Membership of a model in the Tick domain**, without the robot's policy:
+`∃ r humans start t τ, IsTick W H r humans start t τ`.
+
+* `S`, `Γ`, `X`, `K`: the signature, the goal labels, the states and the scalars
+* `[Ring K]`, `[PartialOrder K]`: as in `IsTick`
+* `W`: the world model
+* `H`: the record
+
+The result is a proposition. -/
 def InTickDomain [Ring K] [PartialOrder K] (W : WorldModel S X K)
     (H : HumanModel S (GoalSet Γ Γ X K) Γ X K) : Prop :=
   ∃ r humans start t τ, IsTick W H r humans start t τ
 
-/-- **goal persistence** (GP, ruling 59 (b)), a predicate on models: the target of every goal of
-every counted human is persistent (every move from a state in it lands in it) -/
+/-- **Goal persistence** (GP, ruling 59 (b)), a predicate on models: the target of every goal of
+every counted human is persistent (every move from a state in it lands in it).
+
+* `S`, `Γ`, `X`, `K`, `D`: the signature, the goal labels, the states, the scalars and the laws
+  of waiting times
+* `[Zero K]`: the 0 that "charged" refers to
+* `W`: the world model
+* `H`: the record
+* `humans`: the counted humans
+
+The result is a proposition. -/
 def GoalsPersistent [Zero K] (W : WorldModel S X K D)
     (H : HumanModel S (GoalSet Γ Γ X K) Γ X K) (humans : List S.M) : Prop :=
   ∀ h ∈ humans, ∀ g, (H.goals h).carrier g → ∀ t, (H.goals h).meaning g = Meaning.reach t →
     W.toEventGameForm.Persistent t
 
-/-- **the round clauses of the Round domain**, as a predicate of their own: a draw does not
+/-- **The round clauses of the Round domain**, as a predicate of their own: a draw does not
 change the state; the robot moves first, then each human in the listed order, then chance; only
 the landing of chance ends a round; the state is observed at the start of each round; inside a
-round nobody but the owner of a sub-move learns from it -/
+round nobody but the owner of a sub-move learns from it.
+
+* `S`, `X`, `K`: the signature, the states and the scalars
+* `[Zero K]`: the 0 that "charged" refers to
+* `W`: the world model
+* `r`: the robot
+* `humans`: the players of a round, in the order of their sub-moves
+* `stage`: the number of sub-moves made in the round of each state
+
+The result is a proposition, the conjunction of the fields. -/
 structure RoundClauses [Zero K] (W : WorldModel S X K) (r : S.M) (humans : List S.M)
     (stage : X → ℕ) : Prop where
   /-- a draw does not change the state -/
@@ -152,12 +234,29 @@ section Basic
 variable [Ring K] [PartialOrder K] {W : WorldModel S X K} {H : HumanModel S (GoalSet Γ Γ X K) Γ X K}
   {r : S.M} {humans : List S.M} {start : X → Bool} {t τ : X → ℤ}
 
-/-- the time is in the state -/
+/-- The time is in the state: a member of the Tick domain has the time `t` in the state.
+
+* `S`, `Γ`, `X`, `K`: the signature, the goal labels, the states and the scalars
+* `[Ring K]`, `[PartialOrder K]`: as in `IsTick`
+* `W`, `H`, `r`, `humans`, `start`, `t`, `τ`: the data of `IsTick`
+* `h`: the hypothesis `IsTick W H r humans start t τ`
+
+The result is `TimeInState` of the form with the fixed laws and the time `t` cast to `K`. -/
 theorem IsTick.timeInState (h : IsTick W H r humans start t τ) :
     W.toEventGameForm.TimeInState WaitLaw.fixed fun x => (t x : K) :=
   h.time
 
-/-- **a move that ends an event has the law `fixed 0` or `fixed 1`** -/
+/-- **A move that ends an event has the law `fixed 0` or `fixed 1`.**
+
+* `S`, `Γ`, `X`, `K`: the signature, the goal labels, the states and the scalars
+* `[Ring K]`, `[PartialOrder K]`: as in `IsTick`
+* `W`, `H`, `r`, `humans`, `start`, `t`, `τ`: the data of `IsTick`
+* `h`: the hypothesis `IsTick W H r humans start t τ`
+* `m`: a move
+* `hm`: the hypothesis that `m` is a move of `W`
+* `hw`: the hypothesis that `m` is a waypoint move
+
+The result is `W.hold m = WaitLaw.fixed 0 ∨ W.hold m = WaitLaw.fixed 1`. -/
 theorem IsTick.hold_mem (h : IsTick W H r humans start t τ) {m : Move S X} (hm : W.IsMove m)
     (hw : W.wp m.e m.y = true) : W.hold m = WaitLaw.fixed 0 ∨ W.hold m = WaitLaw.fixed 1 := by
   have e : W.hold m = WaitLaw.fixed ((t m.dst : K) - (t m.src : K)) := (h.time m hm).1 hw
@@ -168,7 +267,14 @@ theorem IsTick.hold_mem (h : IsTick W H r humans start t τ) {m : Move S X} (hm 
 
 end Basic
 
-/-- the law of a fixed duration determines the duration -/
+/-- The law of a fixed duration determines the duration.
+
+* `K`: the scalars
+* `[One K]`: the weight 1 of the point mass
+* `a`, `b`: two durations
+* `h`: the hypothesis `WaitLaw.fixed a = WaitLaw.fixed b`
+
+The result is `a = b`. -/
 theorem WaitLaw.fixed_inj [One K] {a b : K} (h : WaitLaw.fixed a = WaitLaw.fixed b) : a = b := by
   simpa [WaitLaw.fixed, FinDist.pure] using h
 
@@ -179,7 +285,14 @@ section Inclusion
 variable [Ring K] [PartialOrder K] {W : WorldModel S X K} {H : HumanModel S (GoalSet Γ Γ X K) Γ X K}
   {r : S.M} {humans : List S.M} {stage : X → ℕ}
 
-/-- in a member of the Round domain a round starts exactly where a waypoint move lands -/
+/-- In a member of the Round domain a round starts exactly where a waypoint move lands.
+
+* `S`, `Γ`, `X`, `K`: the signature, the goal labels, the states and the scalars
+* `[Ring K]`, `[PartialOrder K]`: the arithmetic and order of the laws
+* `W`, `H`, `r`, `humans`, `stage`: the data of `IsRound`
+* `h`: the hypothesis `IsRound W H r humans stage`
+
+The result is that the states of stage 0 are the start states of the form. -/
 theorem IsRound.startStates (h : IsRound W H r humans stage) :
     W.toEventGameForm.StartStates fun x => stage x == 0 := by
   refine ⟨fun m hm hw => ?_, fun m hm hw => ?_⟩
@@ -195,9 +308,19 @@ theorem IsRound.startStates (h : IsRound W H r humans stage) :
     simp only [h1, ↓reduceIte] at h2
     simp [h2]
 
-/-- **the Round domain with a time horizon is contained in the Tick domain** (ruling 62): the
+/-- **The Round domain with a time horizon is contained in the Tick domain** (ruling 62): the
 start states are the states of stage 0, the time is minus the number of rounds that remain, and
-an event ends one unit of time after it starts -/
+an event ends one unit of time after it starts.
+
+* `S`, `Γ`, `X`, `K`: the signature, the goal labels, the states and the scalars
+* `[Ring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: an ordered ring
+* `W`, `H`, `r`, `humans`, `stage`: the data of `IsRound`
+* `T`: the number of rounds that remain at each state (the horizon)
+* `h`: the hypothesis `IsRound W H r humans stage`
+* `hT`: the hypothesis that `T` is a horizon of the form for `stage` (`HasHorizon`)
+
+The result is `IsTick` with the start states `stage x = 0`, the time `−T x` and the event times
+`1 − T y`. -/
 theorem IsRound.toTick [IsOrderedRing K] {T : X → ℕ} (h : IsRound W H r humans stage)
     (hT : W.toEventGameForm.HasHorizon stage T) :
     IsTick W H r humans (fun x => stage x == 0) (fun x => -(T x : ℤ))
@@ -226,23 +349,52 @@ theorem IsRound.toTick [IsOrderedRing K] {T : X → ℕ} (h : IsRound W H r huma
     rw [e1, e2]
     exact h.eventTimes hT
 
-/-- the round clauses of a member of the Round domain -/
+/-- The round clauses of a member of the Round domain.
+
+* `S`, `Γ`, `X`, `K`: the signature, the goal labels, the states and the scalars
+* `[Ring K]`, `[PartialOrder K]`: the arithmetic and order of the laws
+* `W`, `H`, `r`, `humans`, `stage`: the data of `IsRound`
+* `h`: the hypothesis `IsRound W H r humans stage`
+
+The result is `RoundClauses W r humans stage`. -/
 theorem IsRound.roundClauses (h : IsRound W H r humans stage) : RoundClauses W r humans stage :=
   ⟨h.draw_same, h.stage_le, h.owner_robot, h.owner_human, h.owner_chance, h.wp_iff,
     h.stage_next, h.observed, h.hidden⟩
 
-/-- coverage of a member of the Round domain, at its start states -/
+/-- Coverage of a member of the Round domain, at its start states.
+
+* `S`, `Γ`, `X`, `K`: the signature, the goal labels, the states and the scalars
+* `[Ring K]`, `[PartialOrder K]`: the arithmetic and order of the laws
+* `W`, `H`, `r`, `humans`, `stage`: the data of `IsRound`
+* `h`: the hypothesis `IsRound W H r humans stage`
+
+The result is `Coverage` at the states of stage 0. -/
 theorem IsRound.coverage' (h : IsRound W H r humans stage) :
     Coverage H humans fun x => stage x == 0 :=
   fun i hi x hx => h.coverage i hi x (by simpa using hx)
 
 end Inclusion
 
-/-- **the Round domain with a time in the state is the Tick domain with the round clauses,
+/-- **The Round domain with a time in the state is the Tick domain with the round clauses,
 coverage and durations 1** (ruling 62 (b)): given a time `t` in the state and event times `τ`, a
 model is a member of the Round domain with the stage map `stage` exactly if it satisfies the
 clauses of the Tick domain with the start states of stage 0, coverage there, the round clauses,
-and every event lasts one unit of time -/
+and every event lasts one unit of time.
+
+* `S`, `Γ`, `X`, `K`: the signature, the goal labels, the states and the scalars
+* `[Ring K]`, `[PartialOrder K]`, `[CharZero K]`: the arithmetic, the order, and the
+  characteristic 0 that tells the durations 0 and 1 apart after the cast
+* `W`: the world model
+* `H`: the record
+* `r`: the robot
+* `humans`: the players of a round
+* `stage`: the stage map
+* `t`: the time in the state
+* `τ`: the event times
+* `ht`: the hypothesis that `t` is a time in the state of the form
+* `he`: the hypothesis that `τ` are the event times for `t` (`EventTimes`)
+
+The result is the equivalence. -/
 theorem isRound_iff_tick [Ring K] [PartialOrder K] [CharZero K] {W : WorldModel S X K}
     {H : HumanModel S (GoalSet Γ Γ X K) Γ X K} {r : S.M} {humans : List S.M} {stage : X → ℕ}
     {t τ : X → ℤ} (ht : W.toEventGameForm.TimeInState WaitLaw.fixed fun x => (t x : K))
@@ -304,8 +456,19 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K] {W : WorldModel S X K
   {H : HumanModel S (GoalSet Γ Γ X K) Γ X K} {r : S.M} {humans : List S.M} {start : X → Bool}
   {t τ : X → ℤ}
 
-/-- **adding a reach goal keeps the clauses of the Tick domain**: the new goal has the volume 1,
-and the believed joint policy for it is a policy on the believed players -/
+/-- **Adding a reach goal keeps the clauses of the Tick domain**: the new goal has the volume 1,
+and the believed joint policy for it is a policy on the believed players.
+
+* `S`, `Γ`, `X`, `K`: the signature, the goal labels, the states and the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field
+* `W`, `H`, `r`, `humans`, `start`, `t`, `τ`: the data of `IsTick`
+* `hM`: the hypothesis `IsTick W H r humans start t τ`
+* `h`: the human who gets the new goal
+* `tg`: the target of the new reach goal
+* `σ`: the believed joint policy while `h` aims at the new goal
+* `hσ`: the hypothesis that `σ` is a policy on the believed players of `W`
+
+The result is `IsTick` of the record with the goal added (`HumanModel.addGoal`). -/
 theorem IsTick.addGoal (hM : IsTick W H r humans start t τ) (h : S.M) (tg : X → Bool)
     {σ : InfoPolicy S K} (hσ : σ.IsPolicyOn W.toEventGameForm H.believed) :
     IsTick W (H.addGoal h (Meaning.reach tg) 1 σ) r humans start t τ where
@@ -341,7 +504,21 @@ theorem IsTick.addGoal (hM : IsTick W H r humans start t τ) (h : S.M) (tg : X �
   events := hM.events
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- **adding a persistent goal keeps goal persistence** -/
+/-- **Adding a persistent goal keeps goal persistence.**
+
+* `S`, `Γ`, `X`, `K`, `D`: the signature, the goal labels, the states, the scalars and the laws
+  of waiting times
+* `[Field K]`: the arithmetic of the scalars
+* `H`, `humans`: the record and the counted humans
+* `W`: the world model
+* `hp`: the hypothesis `GoalsPersistent W H humans`
+* `h`: the human who gets the new goal
+* `tg`: the target of the new reach goal
+* `htg`: the hypothesis that `tg` is persistent in the form of `W`
+* `v`: the volume of the new goal
+* `σ`: the believed joint policy for the new goal
+
+The result is `GoalsPersistent` of the record with the goal added. -/
 theorem GoalsPersistent.addGoal {W : WorldModel S X K D} (hp : GoalsPersistent W H humans)
     (h : S.M) {tg : X → Bool} (htg : W.toEventGameForm.Persistent tg) (v : K)
     (σ : InfoPolicy S K) :
@@ -364,8 +541,19 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D]
   {G : EventGameForm S X K D} {σ : StatePolicy S X K} {g : X → Bool}
 
 omit [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D] in
-/-- the expectation of a function along the weighted law of one move, written over the entries of
-the undiscounted law -/
+/-- The expectation of a function along the weighted law of one move, written over the entries of
+the undiscounted law: `E_{moveLawAt w σ x}[f] = ∑_{(m, p)} p · w(m) · f(m)` over the entries of
+`moveLaw σ x`.
+
+* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
+* `[Field K]`: the arithmetic of the scalars
+* `G`: the event game form
+* `w`: the weight of each move
+* `σ`: the state policy
+* `x`: the start state
+* `f`: the function of the move whose expectation is taken
+
+The result is the equality of the expectation with the sum over the entries. -/
 theorem expect_moveLawAt (w : Move S X → K) (σ : StatePolicy S X K) (x : X) (f : Move S X → K) :
     (G.moveLawAt w σ x).expect f
       = ((G.moveLaw σ x).entries.map fun p => p.2 * w p.1 * f p.1).sum := by

@@ -34,26 +34,56 @@ open Set
 
 /-! ### Lotteries, distribution functions and the Lévy distance -/
 
-/-- the lotteries on `S` are the probability laws supported by `S` -/
+/-- the lotteries on `S` are the probability laws supported by `S`.
+
+* `S`: the set of outcomes (implicit)
+* `ℓ`: the finite measure on ℝ (implicit)
+
+The result is `ℓ ∈ finLotteries S ↔ Meas.IsProb ℓ ∧ ∀ v ∈ supp ℓ, v ∈ S`. -/
 theorem mem_finLotteries_iff {S : Set ℝ} {ℓ : Meas ℝ ℝ} :
     ℓ ∈ finLotteries S ↔ Meas.IsProb ℓ ∧ ∀ v ∈ ℓ.support, v ∈ S :=
   ⟨fun h => ⟨⟨h.1, h.2.1⟩, h.2.2⟩, fun h => ⟨h.1.1, h.1.2, h.2⟩⟩
 
-/-- the distribution function is additive in the measure -/
+/-- the distribution function is additive in the measure.
+`F_{ℓ₁ + ℓ₂}(t) = F_{ℓ₁}(t) + F_{ℓ₂}(t)`, `F_ℓ(t) = ℓ((−∞, t])`.
+
+* `ℓ₁`, `ℓ₂`: the two finite measures on ℝ
+* `t`: the point
+
+The result is the equation of the two values. -/
 theorem cdf_add (ℓ₁ ℓ₂ : Meas ℝ ℝ) (t : ℝ) : cdf (ℓ₁ + ℓ₂) t = cdf ℓ₁ t + cdf ℓ₂ t :=
   Finsupp.sum_add_index' (fun _ => by simp) fun _ _ _ => by split_ifs <;> simp
 
-/-- the distribution function is homogeneous in the measure -/
+/-- the distribution function is homogeneous in the measure.
+
+* `r`: the real factor
+* `ℓ`: the finite measure on ℝ
+* `t`: the point
+
+The result is `cdf (r • ℓ) t = r * cdf ℓ t`. -/
 theorem cdf_smul (r : ℝ) (ℓ : Meas ℝ ℝ) (t : ℝ) : cdf (r • ℓ) t = r * cdf ℓ t := by
   rw [cdf, cdf, Finsupp.sum_smul_index' fun _ => by simp, Finsupp.mul_sum]
   refine Finsupp.sum_congr fun x _ => ?_
   split_ifs <;> simp
 
-/-- the distribution function of one atom -/
+/-- the distribution function of one atom.
+
+* `x`: the point of the atom
+* `w`: its weight
+* `t`: the point at which the distribution function is read
+
+The result is `cdf (w δ_x) t = if x ≤ t then w else 0`. -/
 theorem cdf_single (x w t : ℝ) : cdf (Finsupp.single x w) t = if x ≤ t then w else 0 :=
   Finsupp.sum_single_index (by simp)
 
-/-- the distribution function of a non-negative measure is monotone -/
+/-- the distribution function of a non-negative measure is monotone.
+
+* `ℓ`: the finite measure on ℝ (implicit)
+* `hℓ`: its weights are non-negative
+* `t`, `t'`: the two points (implicit)
+* `h`: `t ≤ t'`
+
+The result is `cdf ℓ t ≤ cdf ℓ t'`. -/
 theorem cdf_mono {ℓ : Meas ℝ ℝ} (hℓ : ∀ z, 0 ≤ ℓ z) {t t' : ℝ} (h : t ≤ t') :
     cdf ℓ t ≤ cdf ℓ t' :=
   Finset.sum_le_sum fun x _ => by
@@ -64,7 +94,14 @@ theorem cdf_mono {ℓ : Meas ℝ ℝ} (hℓ : ∀ z, 0 ≤ ℓ z) {t t' : ℝ} (
     · exact hℓ x
     · exact le_rfl
 
-/-- the distribution function of a lottery takes values in `[0, 1]` -/
+/-- the distribution function of a lottery takes values in `[0, 1]`.
+
+* `S`: the set of outcomes (implicit)
+* `ℓ`: the lottery (implicit)
+* `hℓ`: `ℓ` is a lottery on `S`
+* `t`: the point
+
+The result is `cdf ℓ t ∈ [0, 1]`. -/
 theorem cdf_mem_Icc {S : Set ℝ} {ℓ : Meas ℝ ℝ} (hℓ : ℓ ∈ finLotteries S) (t : ℝ) :
     cdf ℓ t ∈ Icc 0 1 := by
   refine ⟨Finset.sum_nonneg fun x _ => ?_, ?_⟩
@@ -79,7 +116,12 @@ theorem cdf_mem_Icc {S : Set ℝ} {ℓ : Meas ℝ ℝ} (hℓ : ℓ ∈ finLotter
           · exact hℓ.1 x
       _ = 1 := hℓ.2.1
 
-/-- two sure outcomes `δ_x`, `δ_y` with `|y − x| < δ` are within `δ` in the Lévy distance -/
+/-- two sure outcomes `δ_x`, `δ_y` with `|y − x| < δ` are within `δ` in the Lévy distance.
+
+* `x`, `y`, `δ`: the two outcomes and the distance (implicit)
+* `h`: `|y − x| < δ`
+
+The result is `NearLaw δ δ_x δ_y`. -/
 theorem nearLaw_single {x y δ : ℝ} (h : |y - x| < δ) :
     NearLaw δ (Finsupp.single x 1) (Finsupp.single y 1) := by
   intro t
@@ -88,7 +130,14 @@ theorem nearLaw_single {x y δ : ℝ} (h : |y - x| < δ) :
   constructor <;> split_ifs <;> linarith
 
 /-- a measure whose distribution function is within `δ` of that of a non-negative `ℓ`, at
-every point, is within `δ` of `ℓ` in the Lévy distance -/
+every point, is within `δ` of `ℓ` in the Lévy distance.
+
+* `ℓ`, `ℓ'`: the two finite measures on ℝ (implicit)
+* `hℓ`: the weights of `ℓ` are non-negative
+* `δ`: the distance (implicit)
+* `h`: `|F_{ℓ'}(t) − F_ℓ(t)| ≤ δ` at every `t`
+
+The result is `NearLaw δ ℓ ℓ'`. -/
 theorem nearLaw_of_cdf {ℓ ℓ' : Meas ℝ ℝ} (hℓ : ∀ z, 0 ≤ ℓ z) {δ : ℝ}
     (h : ∀ t, |cdf ℓ' t - cdf ℓ t| ≤ δ) : NearLaw δ ℓ ℓ' := by
   intro t
@@ -99,7 +148,16 @@ theorem nearLaw_of_cdf {ℓ ℓ' : Meas ℝ ℝ} (hℓ : ∀ z, 0 ≤ ℓ z) {δ
   · linarith [cdf_mono hℓ (show t ≤ t + δ by linarith)]
 
 /-- the mixtures `α ℓ₁ + (1 − α) ℓ₂` and `β ℓ₁ + (1 − β) ℓ₂` of two lotteries, `α ∈ [0, 1]`,
-are within `δ` in the Lévy distance if `|β − α| < δ` -/
+are within `δ` in the Lévy distance if `|β − α| < δ`.
+
+* `S`: the set of outcomes (implicit)
+* `ℓ₁`, `ℓ₂`: the two lotteries (implicit)
+* `h₁`, `h₂`: they are lotteries on `S`
+* `α`, `β`, `δ`: the two weights and the distance (implicit)
+* `hα`: `α ∈ [0, 1]`
+* `h`: `|β − α| < δ`
+
+The result is `NearLaw δ (α ℓ₁ + (1 − α) ℓ₂) (β ℓ₁ + (1 − β) ℓ₂)`. -/
 theorem nearLaw_mix {S : Set ℝ} {ℓ₁ ℓ₂ : Meas ℝ ℝ} (h₁ : ℓ₁ ∈ finLotteries S)
     (h₂ : ℓ₂ ∈ finLotteries S) {α β δ : ℝ} (hα : α ∈ Icc (0 : ℝ) 1) (h : |β - α| < δ) :
     NearLaw δ (α • ℓ₁ + (1 - α) • ℓ₂) (β • ℓ₁ + (1 - β) • ℓ₂) := by
@@ -124,18 +182,41 @@ variable {C : RoundGACObject ℝ}
 open Classical in
 /-- **the capability of a law `ℓ` of the next capability** (`Φ ℓ` of `notes/phase-a-gac-ip.md`,
 Section 2): the capability of some realised step with this law, and 0 if there is none. By (C4a)
-it does not depend on the step (`gacOfLaw_eq`). -/
+it does not depend on the step (`gacOfLaw_eq`).
+
+* `C`: the capability object (level C) on the Round domain over ℝ
+* `ℓ`: the law of the next capability, a finite measure on ℝ
+
+The result is the real number `Φ ℓ` (chosen classically). -/
 noncomputable def gacOfLaw (C : RoundGACObject ℝ) (ℓ : Meas ℝ ℝ) : ℝ :=
   if h : ∃ c, GACStep C (roundDomain ℝ) ℓ c then h.choose else 0
 
-/-- by (C4a), a realised step with the law `ℓ` has the capability `gacOfLaw C ℓ` -/
+/-- by (C4a), a realised step with the law `ℓ` has the capability `gacOfLaw C ℓ`.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h4`: (C4a) for `C` on the Round domain
+* `ℓ`: the law (implicit)
+* `c`: the capability (implicit)
+* `h`: `GACStep C (roundDomain ℝ) ℓ c`
+
+The result is `gacOfLaw C ℓ = c`. -/
 theorem gacOfLaw_eq (h4 : AxiomC4a C (roundDomain ℝ)) {ℓ : Meas ℝ ℝ} {c : ℝ}
     (h : GACStep C (roundDomain ℝ) ℓ c) : gacOfLaw C ℓ = c := by
   have hex : ∃ c, GACStep C (roundDomain ℝ) ℓ c := ⟨c, h⟩
   rw [gacOfLaw, dite_eq_left hex]
   exact h4 _ _ _ hex.choose_spec h
 
-/-- **every lottery on `V₀` is realised** (`LemmaV2`), with the capability `gacOfLaw C ℓ` -/
+/-- **every lottery on `V₀` is realised** (`LemmaV2`), with the capability `gacOfLaw C ℓ`.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `ℓ`: the law (implicit)
+* `hℓ`: `ℓ` is a lottery on `V₀` (`gacValues C`)
+
+The result is `GACStep C (roundDomain ℝ) ℓ (gacOfLaw C ℓ)`. -/
 theorem gacOfLaw_gacStep (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
     (h4 : AxiomC4a C (roundDomain ℝ)) (h5 : AxiomC5a C (roundDomain ℝ)) {ℓ : Meas ℝ ℝ}
     (hℓ : ℓ ∈ finLotteries (gacValues C)) :
@@ -145,7 +226,17 @@ theorem gacOfLaw_gacStep (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (ro
 
 /-- **continuity of `Φ` along a family of realised laws** (the continuous part of (C5a)): if the
 laws `L x`, `x ∈ S`, are realised and `L x`, `L y` are within `δ` in the Lévy distance whenever
-`|y − x| < δ`, then `x ↦ Φ (L x)` is continuous on `S` -/
+`|y − x| < δ`, then `x ↦ Φ (L x)` is continuous on `S`.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: the continuous part of (C5a) (`GACContLaw`) on the Round domain
+* `S`: the set of parameters (implicit)
+* `L`: the family of laws, one for each parameter (implicit)
+* `hreal`: every `L x`, `x ∈ S`, is realised (`GACStep` for some `c`)
+* `hnear`: `NearLaw δ (L x) (L y)` whenever `|y − x| < δ`, for `x, y ∈ S`
+
+The result is that `x ↦ gacOfLaw C (L x)` is continuous on `S`. -/
 theorem gacOfLaw_continuousOn (h4 : AxiomC4a C (roundDomain ℝ))
     (h5 : GACContLaw C (roundDomain ℝ)) {S : Set ℝ} {L : ℝ → Meas ℝ ℝ}
     (hreal : ∀ x ∈ S, ∃ c, GACStep C (roundDomain ℝ) (L x) c)
@@ -166,7 +257,18 @@ and (C2a) to (C6a) on the Round domain, the capability of a law on `V₀ = [0, �
 `[f 0, f 1]`. The hypotheses of `lotteryRep_gap` (F5) for `Φ` on `V₀`: the monotone part of
 (C5a) between sure outcomes, its continuous part on the sure outcomes in `[0, γ_C]`
 (`nearLaw_single`) and along mixtures (`nearLaw_mix`), and the independence from (C6a) by
-`lotteryIndep_of_replace` (F6); every lottery on `V₀` is realised (`LemmaV2`). -/
+`lotteryIndep_of_replace` (F6); every lottery on `V₀` is realised (`LemmaV2`).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `hQ`: the named hypothesis Q1 for lotteries (`QuasiArithRepLottery`)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `h6`: (C6a) for `C` on the Round domain
+
+The result is the existence of `f` and `F` as above with `gacOfLaw C ℓ = F (E_ℓ f)` for every
+lottery `ℓ` on `V₀`. -/
 theorem gacOfLaw_rep (hQ : QuasiArithRepLottery) (h2 : AxiomC2a C (roundDomain ℝ))
     (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
     (h5 : AxiomC5a C (roundDomain ℝ)) (h6 : AxiomC6a C (roundDomain ℝ)) :
@@ -208,14 +310,26 @@ end Phi
 /-- **Statement of the first theorem at the level C** (Proposition 1 of the EMPO paper), with the
 readings (C1a), (C2a), (C3), (C4a), (C5a), (C6a): on the Round domain over the real numbers they
 imply the form `GACForm`; the expected-utility representation enters as a named hypothesis.  The
-same claim with other readings is another statement. -/
+same claim with other readings is another statement.
+
+The claim has no parameters; inside it, the named hypothesis Q1 for lotteries
+(`QuasiArithRepLottery`, rule 8a) comes first, then the capability `C` (the level C) and the
+readings (C1a), (C2a), (C3), (C4a), (C5a) and (C6a) of the level C on the Round domain over ℝ.
+Its conclusion is `GACForm C (roundDomain ℝ)`. -/
 def FirstTheoremGAC : Prop :=
   QuasiArithRepLottery → ∀ C : RoundGACObject ℝ,
     AxiomC1a C (roundDomain ℝ) → AxiomC2a C (roundDomain ℝ) → AxiomC3 C (roundDomain ℝ) →
     AxiomC4a C (roundDomain ℝ) → AxiomC5a C (roundDomain ℝ) → AxiomC6a C (roundDomain ℝ) →
     GACForm C (roundDomain ℝ)
 
-/-- the expectation under the law of a value is the expectation of that value -/
+/-- the expectation under the law of a value is the expectation of that value.
+
+* `α`: the outcomes (implicit)
+* `d`: the finite law on the outcomes
+* `v`: the value of each outcome
+* `f`: the function whose expectation is taken
+
+The result is `E_{valueLaw d v} f = E_d (f ∘ v)`. -/
 theorem valueLaw_sum_mul {α : Type} (d : FinDist ℝ α) (v : α → ℝ) (f : ℝ → ℝ) :
     ((valueLaw d v).sum fun x w => w * f x) = d.expect fun a => f (v a) := by
   have := FinDist.expect_toFinsupp (d.map v) f
@@ -228,7 +342,10 @@ step T1 of `notes/phase-a-gac-ip.md`, Section 9; Section 3, items (A) to (I)): g
 `gacOfLaw_rep` gives `f` and `F` on the lotteries on `V₀`; `F (f 0) = Φ δ₀ = c 0 = 0` and
 `F (f 1) = Φ δ₁ = γ_C < 1` (`LemmaV1`); at a state outside the goal that is not terminal the law of
 the next capability is a lottery on `V₀` (`LemmaV3`), realised there, and its expectation of `f`
-is that under the step law (`valueLaw_sum_mul`). -/
+is that under the step law (`valueLaw_sum_mul`).
+
+The theorem has no parameters; it proves the claim `FirstTheoremGAC`, whose hypotheses are
+named there. -/
 theorem firstTheoremGAC : FirstTheoremGAC := by
   intro hQ C _ h2 h3 h4 h5 h6
   obtain ⟨f, F, hfc, hfm, hFc, hFm, hrep⟩ := gacOfLaw_rep hQ h2 h3 h4 h5 h6

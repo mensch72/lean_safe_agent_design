@@ -18,19 +18,52 @@ namespace EventGameForm
 
 variable {S : GameSig} {X K D : Type}
 
-/-- the landing state of the last waypoint move of a history whose landing time is at most `T`;
-the start state if there is none -/
+/-- The landing state of the last waypoint move of a history whose landing time is at most `T`;
+the start state if there is none.  With the time `t` in the state, it is the state at the time
+`T` along the history.
+
+* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
+* `[LE K]`, `[DecidableRel (α := K) (· ≤ ·)]`: the order of times, decidable
+* `G`: the event game form, read for its waypoint flags
+* `t`: the time at each state
+* `T`: the time asked
+* `x₀`: the start state of the history
+* `h`: the history, a list of moves
+
+The result is a state. -/
 def lastWaypointBy [LE K] [DecidableRel (α := K) (· ≤ ·)] (G : EventGameForm S X K D)
     (t : X → K) (T : K) (x₀ : X) (h : List (Move S X)) : X :=
   ((h.filter fun m => G.wp m.e m.y && decide (t m.dst ≤ T)).getLast?.map Move.dst).getD x₀
 
-/-- **the law of the state at the time `T`** from `x₀` under `σ`, with the time `t` in the
-state: the landing state of the last waypoint move at or before `T` -/
+/-- **The law of the state at the time `T`** from `x₀` under `σ`, with the time `t` in the
+state: the landing state of the last waypoint move at or before `T`.  Mathematically the image
+of the law of the complete paths from `x₀` (`pathLawFrom`) under `lastWaypointBy`.
+
+* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
+* `[Semiring K]`, `[LinearOrder K]`: the arithmetic of the weights and the order of times
+* `G`: the event game form
+* `t`: the time at each state
+* `T`: the time asked
+* `σ`: the state policy
+* `x₀`: the start state
+
+The result is a weighted list of states. -/
 def stateAt [Semiring K] [LinearOrder K] (G : EventGameForm S X K D) (t : X → K) (T : K)
     (σ : StatePolicy S X K) (x₀ : X) : FinDist K X :=
   (G.pathLawFrom σ x₀).map (G.lastWaypointBy t T x₀)
 
-/-- **the joint law of the states at the times `Ts`** -/
+/-- **The joint law of the states at the times `Ts`**: the image of the law of the complete paths
+from `x₀` under the map that reads the state at each time of `Ts`.
+
+* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
+* `[Semiring K]`, `[LinearOrder K]`: the arithmetic of the weights and the order of times
+* `G`: the event game form
+* `t`: the time at each state
+* `Ts`: the times asked, in order
+* `σ`: the state policy
+* `x₀`: the start state
+
+The result is a weighted list of lists of states, one entry per time of `Ts`. -/
 def statesAt [Semiring K] [LinearOrder K] (G : EventGameForm S X K D) (t : X → K) (Ts : List K)
     (σ : StatePolicy S X K) (x₀ : X) : FinDist K (List X) :=
   (G.pathLawFrom σ x₀).map fun h => Ts.map fun T => G.lastWaypointBy t T x₀ h
@@ -39,10 +72,24 @@ end EventGameForm
 
 /-! ### The Round domain with a horizon -/
 
-/-- the time of a member of the Round domain with the horizon `T`: minus the rounds that remain -/
+/-- The time of a member of the Round domain with the horizon `T`: minus the rounds that remain.
+
+* `X`, `K`: the states and the scalars
+* `[Ring K]`: the negation and the cast of naturals
+* `T`: the number of rounds that remain at each state
+* `x`: the state
+
+The result is `−T x` in `K`. -/
 def roundTime {X K : Type} [Ring K] (T : X → ℕ) (x : X) : K := -(T x : K)
 
-/-- the event time of a member of the Round domain: the end of the round -/
+/-- The event time of a member of the Round domain: the end of the round, `1 − T y`.
+
+* `X`, `K`: the states and the scalars
+* `[Ring K]`: the subtraction and the cast of naturals
+* `T`: the number of rounds that remain at each state
+* `y`: the pre-event state
+
+The result is `1 − T y` in `K`. -/
 def roundEventTime {X K : Type} [Ring K] (T : X → ℕ) (y : X) : K := 1 - (T y : K)
 
 section Round
@@ -51,7 +98,16 @@ variable {S : GameSig} {Γ X K : Type} [Ring K] [PartialOrder K] {W : WorldModel
   {H : HumanModel S (GoalSet Γ Γ X K) Γ X K} {r : S.M} {humans : List S.M} {stage : X → ℕ}
   {T : X → ℕ}
 
-/-- **a member of the Round domain with a horizon has the time in the state** -/
+/-- **A member of the Round domain with a horizon has the time in the state.**
+
+* `S`, `Γ`, `X`, `K`: the signature, the goal labels, the states and the scalars
+* `[Ring K]`, `[PartialOrder K]`: the arithmetic and order of the laws
+* `W`, `H`, `r`, `humans`, `stage`: the data of `IsRound`
+* `T`: the number of rounds that remain at each state
+* `h`: the hypothesis `IsRound W H r humans stage`
+* `hT`: the hypothesis that `T` is a horizon for `stage`
+
+The result is `TimeInState` with the fixed laws and the time `roundTime T`. -/
 theorem IsRound.timeInState (h : IsRound W H r humans stage)
     (hT : W.toEventGameForm.HasHorizon stage T) :
     W.toEventGameForm.TimeInState WaitLaw.fixed (roundTime T) := by
@@ -67,8 +123,17 @@ theorem IsRound.timeInState (h : IsRound W H r humans stage)
     abel
   · simp only [roundTime, hT.inside m hm hw]
 
-/-- **a member of the Round domain with a horizon has event times**: a round ends one step after
-it starts, and its draws do not change the state -/
+/-- **A member of the Round domain with a horizon has event times**: a round ends one step after
+it starts, and its draws do not change the state.
+
+* `S`, `Γ`, `X`, `K`: the signature, the goal labels, the states and the scalars
+* `[Ring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: an ordered ring
+* `W`, `H`, `r`, `humans`, `stage`: the data of `IsRound`
+* `T`: the number of rounds that remain at each state
+* `h`: the hypothesis `IsRound W H r humans stage`
+* `hT`: the hypothesis that `T` is a horizon for `stage`
+
+The result is `EventTimes` with the times `roundTime T` and `roundEventTime T`. -/
 theorem IsRound.eventTimes [IsOrderedRing K] (h : IsRound W H r humans stage)
     (hT : W.toEventGameForm.HasHorizon stage T) :
     W.toEventGameForm.EventTimes (roundTime T) (roundEventTime T) := by

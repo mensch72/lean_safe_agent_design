@@ -23,31 +23,59 @@ namespace ParPhase
 
 variable {E₁ Y₁ E₂ Y₂ : Type}
 
-/-- the phases at which an event of the product starts: no event is under way -/
+/-- The phases at which an event of the product starts: no event is under way (`fresh`, `pend₁`,
+`pend₂`).
+
+* `E₁`, `Y₁`, `E₂`, `Y₂`: the event types and states of the two components
+
+The result is a function from phases to Booleans. -/
 def isStart : ParPhase E₁ Y₁ E₂ Y₂ → Bool
   | fresh => true
   | pend₁ _ => true
   | pend₂ _ => true
   | _ => false
 
-/-- the phase at which both components draw afresh -/
+/-- The phase at which both components draw afresh: `true` exactly at `fresh`.
+
+* `E₁`, `Y₁`, `E₂`, `Y₂`: the event types and states of the two components
+
+The result is a function from phases to Booleans. -/
 def isFresh : ParPhase E₁ Y₁ E₂ Y₂ → Bool
   | fresh => true
   | _ => false
 
 end ParPhase
 
-/-- **the start states of the product**: the phases `fresh`, `pend₁`, `pend₂` -/
+/-- **The start states of the product**: the phases `fresh`, `pend₁`, `pend₂`.
+
+* `S₁`, `S₂`, `X₁`, `X₂`: the signatures and the states of the two components
+* `x`: the product state
+
+The result is a Boolean. -/
 def parStart (x : ParState S₁ S₂ X₁ X₂) : Bool := x.2.2.isStart
 
-/-- the start states of the product at which no draw is pending and both components are at start
-states -/
+/-- The start states of the product at which no draw is pending and both components are at start
+states.
+
+* `S₁`, `S₂`, `X₁`, `X₂`: the signatures and the states of the two components
+* `start₁`, `start₂`: the start states of the two components
+* `x`: the product state
+
+The result is a Boolean. -/
 def parFreshStart (start₁ : X₁ → Bool) (start₂ : X₂ → Bool) (x : ParState S₁ S₂ X₁ X₂) : Bool :=
   start₁ x.1 && start₂ x.2.1 && x.2.2.isFresh
 
-/-- **the event time of a pre-event state of the product**: the winner's event time against the
+/-- **The event time of a pre-event state of the product**: the winner's event time against the
 other component's time; in component 1's part of a joint event the later of the two event times;
-in component 2's part the later of component 1's landing time and component 2's event time -/
+in component 2's part the later of component 1's landing time and component 2's event time.
+
+* `S₁`, `S₂`, `X₁`, `X₂`, `K`: the signatures, the component states and the scalars
+* `[LinearOrder K]`: the maximum of times
+* `t₁`, `τ₁`: the times and event times of component 1
+* `t₂`, `τ₂`: the times and event times of component 2
+* `y`: the pre-event state of the product
+
+The result is an element of `K`. -/
 def parEventTime [LinearOrder K] (t₁ τ₁ : X₁ → K) (t₂ τ₂ : X₂ → K)
     (y : ParState S₁ S₂ X₁ X₂) : K :=
   match y.2.2 with
@@ -61,13 +89,29 @@ section Cast
 
 variable [Ring K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- the time of the product commutes with the cast of integer times -/
+/-- The time of the product commutes with the cast of integer times.
+
+* `S₁`, `S₂`, `X₁`, `X₂`, `K`: the signatures, the component states and the scalars
+* `[Ring K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered ring, in which the cast
+  keeps the order
+* `t₁`, `t₂`: the integer times of the two components
+* `x`: the product state
+
+The result is the equality of `parTime` of the cast times with the cast of `parTime`. -/
 theorem parTime_cast (t₁ : X₁ → ℤ) (t₂ : X₂ → ℤ) (x : ParState S₁ S₂ X₁ X₂) :
     parTime (fun x => (t₁ x : K)) (fun x => (t₂ x : K)) x = ((parTime t₁ t₂ x : ℤ) : K) := by
   obtain ⟨x₁, x₂, φ⟩ := x
   cases φ <;> simp [parTime]
 
-/-- the event time of the product commutes with the cast of integer times -/
+/-- The event time of the product commutes with the cast of integer times.
+
+* `S₁`, `S₂`, `X₁`, `X₂`, `K`: the signatures, the component states and the scalars
+* `[Ring K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered ring
+* `t₁`, `τ₁`: the integer times and event times of component 1
+* `t₂`, `τ₂`: the integer times and event times of component 2
+* `y`: the pre-event state of the product
+
+The result is the equality of `parEventTime` of the cast times with the cast of `parEventTime`. -/
 theorem parEventTime_cast (t₁ τ₁ : X₁ → ℤ) (t₂ τ₂ : X₂ → ℤ) (y : ParState S₁ S₂ X₁ X₂) :
     parEventTime (fun x => (t₁ x : K)) (fun x => (τ₁ x : K)) (fun x => (t₂ x : K))
         (fun x => (τ₂ x : K)) y = ((parEventTime t₁ τ₁ t₂ τ₂ y : ℤ) : K) := by
@@ -76,7 +120,16 @@ theorem parEventTime_cast (t₁ τ₁ : X₁ → ℤ) (t₂ τ₂ : X₂ → ℤ
 
 end Cast
 
-/-- **the parallel product of two world models with integer times**, cast into the scalars -/
+/-- **The parallel product of two world models with integer times**, cast into the scalars.
+
+* `S₁`, `S₂`, `X₁`, `X₂`, `K`: the signatures, the component states and the scalars
+* `[Ring K]`, `[LinearOrder K]`, `[DecidableEq X₁]`, `[DecidableEq X₂]`: as in `WorldModel.par`
+* `W₁`, `W₂`: the world models of the two components
+* `μ`, `κ`: the matching
+* `t₁`, `τ₁`: the integer times and event times of component 1
+* `t₂`, `τ₂`: the integer times and event times of component 2
+
+The result is `WorldModel.par` with the times cast to `K`. -/
 abbrev WorldModel.parZ [Ring K] [LinearOrder K] [DecidableEq X₁] [DecidableEq X₂]
     (W₁ : WorldModel S₁ X₁ K) (W₂ : WorldModel S₂ X₂ K) (μ : S₁.M → S₂.M) (κ : S₂.M → S₁.M)
     (t₁ τ₁ : X₁ → ℤ) (t₂ τ₂ : X₂ → ℤ) :
@@ -86,13 +139,29 @@ abbrev WorldModel.parZ [Ring K] [LinearOrder K] [DecidableEq X₁] [DecidableEq 
 
 /-! ### The draws and the start states of the race product -/
 
-/-- the empty law charges no point -/
+/-- The empty law charges no point.
+
+* `K`: the scalars
+* `[Zero K]`: the 0 that "charged" refers to
+* `α`: the points
+* `a`: a point
+
+The result is `¬ FinDist.zero.Charges a`. -/
 theorem FinDist.not_charges_zero [Zero K] {α : Type} (a : α) :
     ¬ (FinDist.zero : FinDist K α).Charges a := by
   rintro ⟨w, hw, -⟩
   simp [FinDist.zero] at hw
 
-/-- **a point charged by a race** is a win of one side or a tie -/
+/-- **A point charged by a race** is a win of one side or a tie.
+
+* `K`: the scalars
+* `[Semiring K]`, `[LinearOrder K]`: the arithmetic of the weights and the order of the times
+* `α`, `β`, `γ`: the draws of each law and the outcomes
+* `d₁`, `d₂`, `τ₁`, `τ₂`, `win₁`, `win₂`, `tie`: the data of `FinDist.race`
+* `c`: an outcome
+* `h`: the hypothesis that the race charges `c`
+
+The result is that `c` is `win₁ a q`, `win₂ b q` or `tie a b` for some draws. -/
 theorem FinDist.race_charges [Semiring K] [LinearOrder K] {α β γ : Type} {d₁ : FinDist K α}
     {d₂ : FinDist K β} {τ₁ : α → K} {τ₂ : β → K} {win₁ : α → Option β → γ}
     {win₂ : β → Option α → γ} {tie : α → β → γ} {c : γ}
@@ -117,8 +186,20 @@ section Draws
 variable {D : Type} [Ring K] [LinearOrder K] [DecidableEq X₁] [DecidableEq X₂]
   {G₁ : EventGameForm S₁ X₁ K D} {G₂ : EventGameForm S₂ X₂ K D} {t₁ τ₁ : X₁ → K} {τ₂ : X₂ → K}
 
-/-- **the draws of the product are inside events**: a draw of component 1 has a phase `in₁` or
-`joint₁`, a draw of component 2 a phase `in₂` or `joint₂` -/
+/-- **The draws of the product are inside events**: a draw of component 1 has a phase `in₁` or
+`joint₁`, a draw of component 2 a phase `in₂` or `joint₂`.
+
+* `S₁`, `S₂`, `X₁`, `X₂`, `K`, `D`: the signatures, the component states, the scalars and the
+  laws of waiting times
+* `[Ring K]`, `[LinearOrder K]`, `[DecidableEq X₁]`, `[DecidableEq X₂]`: as in `parPre`
+* `G₁`, `G₂`: the two forms
+* `t₁`, `τ₁`: the times and event times of component 1
+* `τ₂`: the event times of component 2
+* `x`: a product state
+* `p`: a draw (event type, pre-event state)
+* `h`: the hypothesis that `parPre` charges `p` at `x`
+
+The result is the disjunction of the four cases. -/
 theorem parPre_charges {x : ParState S₁ S₂ X₁ X₂}
     {p : (S₁.E ⊕ S₂.E) × ParState S₁ S₂ X₁ X₂} (h : (parPre G₁ G₂ t₁ τ₁ τ₂ x).Charges p) :
     (∃ e q, p.1 = .inl e ∧ p.2.2.2 = .in₁ q) ∨
@@ -169,8 +250,21 @@ theorem parPre_charges {x : ParState S₁ S₂ X₁ X₂}
 
 variable [NoWait D] {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M} {fixed : K → D} {t₂ : X₂ → K}
 
-/-- **the start states of the race product** are the phases `fresh`, `pend₁`, `pend₂`: a move
-that ends an event of the product lands at one, a move inside an event does not -/
+/-- **The start states of the race product** are the phases `fresh`, `pend₁`, `pend₂`: a move
+that ends an event of the product lands at one, a move inside an event does not.
+
+* `S₁`, `S₂`, `X₁`, `X₂`, `K`, `D`: the signatures, the component states, the scalars and the
+  laws of waiting times
+* `[Ring K]`, `[LinearOrder K]`, `[DecidableEq X₁]`, `[DecidableEq X₂]`: as in `parA`
+* `G₁`, `G₂`: the two forms
+* `t₁`, `τ₁`: the times and event times of component 1
+* `τ₂`: the event times of component 2
+* `[NoWait D]`: the law of no wait in `D`
+* `μ`, `κ`: the matching
+* `fixed`: the law of a fixed duration
+* `t₂`: the times of component 2
+
+The result is `StartStates parStart` of `G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂`. -/
 theorem parA_startStates :
     (G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).StartStates parStart := by
   have key : ∀ m : Move (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂),

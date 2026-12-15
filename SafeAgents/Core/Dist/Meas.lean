@@ -63,6 +63,9 @@ variable [Semiring K] [AddCommMonoid V] [Module K V]
 
 /-- **The point mass** `δ_a`: weight 1 at `a`, 0 elsewhere (a sure outcome).
 
+* `K`: the scalars (as in `Meas`)
+* `α`: the outcomes
+* `[Semiring K]`: the weight 1 (the operations of this section need a semiring)
 * `a`: the outcome that gets all the weight
 
 The result is a finite measure on `α`. -/
@@ -71,6 +74,9 @@ def pure (a : α) : Meas K α := Finsupp.single a 1
 /-- **The image measure** `f_* d`: the weight of each outcome `a` moves to `f a`, so
 `(map f d)(B) = d(f⁻¹(B))`.
 
+* `K`: the scalars (as in `Meas`)
+* `α`, `β`: the old and the new outcomes
+* `[Semiring K]`: the scalars form a semiring (weights moved to the same outcome are added)
 * `f`: the map from the old outcomes `α` to the new outcomes `β`
 * `d`: the finite measure on `α` that is moved
 
@@ -81,6 +87,11 @@ def map (f : α → β) (d : Meas K α) : Meas K β := Finsupp.mapDomain f d
 with nonzero weight (C14).  For a probability distribution and `V = K` this is the expected value
 `E_d[f]`; `V` may be any module over `K`, so vectors of values are averaged too.
 
+* `K`: the scalars (as in `Meas`)
+* `α`: the outcomes
+* `V`: the values of the integrand
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`, so
+  values are added and multiplied by weights
 * `d`: the finite measure that weights the outcomes
 * `f`: the function whose values are averaged, from the outcomes `α` to `V`
 
