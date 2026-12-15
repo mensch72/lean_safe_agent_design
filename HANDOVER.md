@@ -153,7 +153,8 @@ distance (`abs_expect_sub_le_of_nearLaw`). **Running, wave 2** (private briefs
 `drafts/briefs-2026-12-15/brief-s3{e,x,y,z}.md` with `wave2-common.md`): S3E, T6
 (`firstTheoremIP34E` in a new `Trial/Power/Axioms/FirstIP34E.lean`); S3X, S3Y, S3Z, the proofs
 of T2, T4 and T7 in `Trial/Power/Axioms/Counters.lean` (S3Z also `firstTheoremIPZ`, which holds
-emptily); each develops in a private scratch file and inserts its proof in one edit. A proved
+emptily). **T7 done (agent S3Z)**: `FindingIPZEmpty` and `firstTheoremIPZ` proved, standard
+axioms; T2 (S3X) is proved too and waits to be gated with T4. Each develops in a private scratch file and inserts its proof in one edit. A proved
 claim `X : Prop` gets the theorem `x` (first letter in lower case), e.g.
 `firstTheoremGAC : FirstTheoremGAC`.
 **Stage 3, Phase A started** (the user: "go on autonomously unless i need to decide anything").

@@ -74,8 +74,10 @@ paper's family of rules, on the coverage domain: (a) the separable form and (I7-
 formula (2) with `ζ > 0`; (b) the separable form, (I7-S) and (I6-D) give the same, without events
 of duration 0.
 
-Status [a sketch] (`notes/phase-a-gac-ip.md`, Section 7): **holds emptily**, since its hypotheses
-contradict each other.  `IPSumFormGen` covers every mover of a member of `coverageDomain`, one
+Status [proved in Lean: `firstTheoremIPZ`, from `FindingIPZEmpty`, both in
+`Trial/Power/Axioms/Counters.lean`] (`notes/phase-a-gac-ip.md`, Section 7): **holds emptily**,
+since its hypotheses contradict each other.
+`IPSumFormGen` covers every mover of a member of `coverageDomain`, one
 without goals included (value `F 0`), while `coverageDomain` asks coverage only of relevant humans
 and `HumanModel.par` makes a human relevant in the product only where it is relevant in both
 components.  With `h` relevant at a terminal state `x₁` that lies in `k` goals, and a second

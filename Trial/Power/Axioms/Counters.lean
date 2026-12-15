@@ -7,8 +7,8 @@ import Trial.Power.Axioms.Parallel
 
 Steps T2, T4 and T7 of `notes/phase-a-gac-ip.md`, Section 9: the findings of Sections 4, 5.2 and
 7 of that note, stated for review (plan rule 37) before any proof; reviewed by the main session
-on 15 December 2026 (the note's Section 9). The three theorems have `sorry` proofs; the
-definitions they use are complete.
+on 15 December 2026 (the note's Section 9). T7 is proved, with `firstTheoremIPZ` below it; T2
+and T4 have `sorry` proofs. The definitions they use are complete.
 
 * `lexIP` (with `lexOnes`, `lexSquares`, `lexPower`): the lexicographic power
   `k(m) + S(m) / (1 + S(m))` of the profile `m` at the state (Section 4).
@@ -132,12 +132,130 @@ theorem FindingIP4SConvexCounter :
 
 /-! ### Step T7: the hypotheses of `FirstTheoremIPZ` contradict each other (Section 7) -/
 
+/-- the signature of the instance of `FindingIPZEmpty`: one mover (the human), no event types,
+so that no model over it has a draw -/
+private abbrev ipzEmptySig : GameSig where
+  M := Unit
+  E := Empty
+  B := Unit
+  A := Unit
+  kind := fun _ => Kind.player
+  owner := fun e => e.elim
+  menu := fun _ _ => []
+
+/-- the world model of both components: one state, no draws -/
+private def ipzEmptyWorld : WorldModel ipzEmptySig Unit ℝ where
+  info := fun _ _ => ()
+  pre := fun _ => FinDist.zero
+  land := fun _ _ _ => FinDist.zero
+  hold := fun m => m.e.elim
+  wp := fun _ _ => true
+  rank := fun _ => 0
+  importance := FinDist.zero
+
+/-- the record of a component: the human has the goals `0, …, n − 1`, each the reach goal of
+every state, and is relevant where `rel` says -/
+private def ipzEmptyRecord (n : ℕ) (rel : List Unit) :
+    HumanModel ipzEmptySig (GoalSet ℕ ℕ Unit ℝ) ℕ Unit ℝ where
+  own := fun _ => false
+  relevant := fun _ => rel
+  goals := fun _ => GoalSet.listed (List.range n) (fun _ _ => true) fun _ => 1
+  cond := fun _ _ e _ => e.elim
+  joint := fun e _ => e.elim
+  weight := fun _ => 1
+
+/-- the profile of a component (there are no event types) -/
+private def ipzEmptyProfile : Profile ipzEmptySig ℝ := fun e _ => e.elim
+
+section IPZEmpty
+
+variable {S : GameSig} {X : Type}
+
+/-- without event types every state is terminal -/
+private theorem ipzEmpty_terminal (hE : S.E → False) (G : EventGameForm S X ℝ) (x : X) :
+    G.isTerminal x = true := by
+  unfold EventGameForm.isTerminal
+  rw [List.isEmpty_iff, List.eq_nil_iff_forall_not_mem]
+  exact fun p _ => hE p.1.1
+
+/-- without event types a world model with weights that are not negative is well formed -/
+private theorem ipzEmpty_wf (hE : S.E → False) (W : WorldModel S X ℝ)
+    (hi : W.importance.NonNeg) : W.WF :=
+  ⟨⟨fun _ p _ => (hE p.1.1).elim, fun x => Or.inl (ipzEmpty_terminal hE _ x),
+    fun _ p _ => (hE p.1).elim, fun _ p _ => (hE p.1).elim, fun _ p _ => (hE p.1).elim,
+    fun m _ => (hE m.e).elim, fun m _ => (hE m.e).elim⟩, hi⟩
+
+/-- without event types every profile is a policy -/
+private theorem ipzEmpty_isPolicy (hE : S.E → False) (π : Profile S ℝ) : π.IsPolicy :=
+  ⟨fun e => (hE e).elim, fun e => (hE e).elim⟩
+
+end IPZEmpty
+
+/-- the signature of the instance has no event types -/
+private theorem ipzEmpty_sigE : ipzEmptySig.E → False := fun e => e.elim
+
+/-- nor has the signature of the product -/
+private theorem ipzEmpty_parE : (GameSig.par ipzEmptySig ipzEmptySig id).E → False :=
+  fun e => Sum.elim ipzEmpty_sigE ipzEmpty_sigE e
+
+/-- a component lies in the coverage domain if the human has a goal wherever it is relevant -/
+private theorem ipzEmpty_mem (n : ℕ) (rel : List Unit) (h : rel = [] ∨ 0 < n) :
+    coverageDomain ipzEmptyWorld (ipzEmptyRecord n rel) ipzEmptyProfile := by
+  refine ⟨ipzEmpty_wf ipzEmpty_sigE _ fun p hp => ?_, ipzEmpty_isPolicy ipzEmpty_sigE _,
+    fun _ => ⟨List.range n, List.nodup_range, fun _ => Iff.rfl⟩,
+    fun _ g _ => ⟨⟨_, rfl⟩, rfl⟩, fun x i hi => ?_⟩
+  · simp [ipzEmptyWorld, FinDist.zero] at hp
+  · rcases h with h | h
+    · simp [ipzEmptyRecord, h] at hi
+    · exact ⟨0, _, List.mem_range.2 h, rfl, rfl⟩
+
+/-- the product of the instance, with all times 0 -/
+private noncomputable abbrev ipzEmptyPar :=
+  ipzEmptyWorld.par ipzEmptyWorld id id (fun _ => (0 : ℝ)) (fun _ => 0) (fun _ => 0) fun _ => 0
+
+/-- the product lies in the coverage domain: no draws, no goals, no relevant humans -/
+private theorem ipzEmpty_par_mem (n : ℕ) :
+    coverageDomain ipzEmptyPar (HumanModel.par id id (ipzEmptyRecord n [()])
+      (ipzEmptyRecord 0 [])) (Profile.par ipzEmptySig ipzEmptySig id ipzEmptyProfile
+        ipzEmptyProfile) := by
+  refine ⟨ipzEmpty_wf ipzEmpty_parE _ fun p hp => ?_, ipzEmpty_isPolicy ipzEmpty_parE _,
+    fun _ => ⟨[], List.nodup_nil, fun g => ?_⟩, fun _ g hg => ?_, fun x i hi => ?_⟩
+  · simp [ipzEmptyPar, WorldModel.par, ipzEmptyWorld, FinDist.prod, FinDist.bind, FinDist.map,
+      FinDist.zero] at hp
+  · simp [HumanModel.par, GoalSet.par, ipzEmptyRecord, GoalSet.listed]
+  · simp [HumanModel.par, GoalSet.par, ipzEmptyRecord, GoalSet.listed] at hg
+  · obtain ⟨-, h⟩ := List.mem_filter.1 hi
+    simp [ipzEmptyRecord] at h
+
+/-- a side condition on the components: the time is in the state -/
+private theorem ipzEmpty_timeInState (t : Unit → ℝ) :
+    ipzEmptyWorld.toEventGameForm.TimeInState WaitLaw.fixed t :=
+  fun m _ => (ipzEmpty_sigE m.e).elim
+
+/-- a side condition on the components: the event times -/
+private theorem ipzEmpty_eventTimes (t τ : Unit → ℝ) :
+    ipzEmptyWorld.toEventGameForm.EventTimes t τ :=
+  ⟨fun m _ => (ipzEmpty_sigE m.e).elim, fun m _ => (ipzEmpty_sigE m.e).elim,
+    fun _ p _ => (ipzEmpty_sigE p.1).elim⟩
+
+/-- the second component is decided at once for a human without goals -/
+private theorem ipzEmpty_decided (j : Unit) (t τ : Unit → ℝ) (r : Unit) :
+    DecidedAtOnceFor ipzEmptyWorld (ipzEmptyRecord 0 []) j t τ r :=
+  ⟨fun g hg => by simp [ipzEmptyRecord, GoalSet.listed] at hg,
+    fun p _ => (ipzEmpty_sigE p.1).elim⟩
+
+/-- the capability of every goal of the instance is 1 at its state (`gac` is 1 in the goal) -/
+private theorem ipzEmpty_cap (ρ : RuleFamily ℝ) (n : ℕ) (rel : List Unit) (g : ℕ) :
+    (paperGAC ρ).val ipzEmptyWorld (ipzEmptyRecord n rel) ipzEmptyProfile () g () = 1 := by
+  simp [paperGAC, HumanModel.cap, HumanModel.capability, ipzEmptyRecord, GoalSet.listed,
+    EventGameForm.gac]
+
 /-- **The separable form excludes (I7-Z) and (I7-S) on the coverage domain** (step T7;
-`notes/phase-a-gac-ip.md`, Section 7) [by hand]: on the general layer, for every family of rules
+`notes/phase-a-gac-ip.md`, Section 7) [proved]: on the general layer, for every family of rules
 `ρ` and every individual power `I`, if `I` has the separable form for `paperGAC ρ` on
 `coverageDomain`, then (I7-Z) fails there, and so does (I7-S).  So both parts of
 `FirstTheoremIPZ`, whose capability is the case `ρ = RuleFamily.paper dr (Discount.ofRate ω)`,
-hold emptily.
+hold emptily (`firstTheoremIPZ`).
 
 `IPSumFormGen` covers every mover, one without goals included (the value `F 0`), while
 `coverageDomain` asks coverage only of relevant humans, and `HumanModel.par` makes a human
@@ -150,7 +268,12 @@ the side conditions of both axioms hold (the goal part of `DecidedAtOnceFor` is 
 others speak only of moves and draws; the times are 0).  The pair has no goals for
 `h`, so either axiom gives `F 0 = F (k f 1) + F 0`, that is `F (k f 1) = 0` for `k = 1` and
 `k = 2`, against `StrictMonoOn F (Set.Ioi 0)`, since `f 1 > f 0 = 0`.  Since `Real.logb 2 0 = 0`,
-the EMPO paper's power itself fails (I7-S) of the general layer at such a pair for `k ≥ 2`.
+the EMPO paper's power itself fails (I7-S) of the general layer at such a pair for `k ≥ 2`
+[by hand].
+
+In the proof the signature has no event types (`ipzEmptySig`), so that no model over it has a
+draw, and the well-formedness of the product is checked directly, without `parA_wf`; the human
+has the goals `0, …, k − 1` in the first component and none in the second (`ipzEmptyRecord`).
 
 The corrected statement `FirstTheoremIPZRel` asks (I7-Zr) and (I7-Sr) only where `μ h` is
 relevant in the second component, which excludes this instance; this finding says nothing of
@@ -159,6 +282,65 @@ theorem FindingIPZEmpty :
     ∀ (ρ : RuleFamily ℝ) (I : IPObject ℝ),
       IPSeparableGen (paperGAC ρ) I coverageDomain →
         ¬ AxiomI7ZGen I coverageDomain ∧ ¬ AxiomI7SGen I coverageDomain := by
-  sorry
+  intro ρ I ⟨f, F, _, hf, hf0, _, hF, hsum⟩
+  have hf1 : 0 < f 1 := by
+    have := hf ⟨le_refl (0 : ℝ), zero_le_one⟩ ⟨zero_le_one, le_refl (1 : ℝ)⟩ zero_lt_one
+    rwa [hf0] at this
+  -- the power in a component: `F` of `n` times `f 1`
+  have hcomp : ∀ n rel, (rel = [] ∨ 0 < n) →
+      I.val ipzEmptyWorld (ipzEmptyRecord n rel) ipzEmptyProfile () () = F (n * f 1) := by
+    intro n rel h
+    rw [hsum ipzEmptyWorld (ipzEmptyRecord n rel) ipzEmptyProfile () () (List.range n)
+      (ipzEmpty_mem n rel h) List.nodup_range fun _ => Iff.rfl]
+    simp [ipzEmpty_cap]
+  -- the power in the product: `F 0`, the human has no goals there
+  have hpar : ∀ n, I.val ipzEmptyPar
+      (HumanModel.par id id (ipzEmptyRecord n [()]) (ipzEmptyRecord 0 []))
+      (Profile.par ipzEmptySig ipzEmptySig id ipzEmptyProfile ipzEmptyProfile) ()
+      ((), (), .fresh) = F 0 := by
+    intro n
+    rw [hsum _ _ _ () _ [] (ipzEmpty_par_mem n) List.nodup_nil fun g => by
+      simp [HumanModel.par, GoalSet.par, ipzEmptyRecord, GoalSet.listed]]
+    simp
+  -- `F (k f 1) = 0` for `k = 1` and `k = 2` contradicts the strict monotonicity of `F`
+  have key : (∀ k : ℕ, 0 < k → F (k * f 1) = 0) → False := by
+    intro h
+    have h1 := h 1 one_pos
+    have h2 := h 2 two_pos
+    have : F ((1 : ℕ) * f 1) < F ((2 : ℕ) * f 1) :=
+      hF (by simp [Set.mem_Ioi]; positivity) (by simp [Set.mem_Ioi]; positivity)
+        (by push_cast; linarith)
+    linarith
+  constructor
+  · intro hZ
+    refine key fun k hk => ?_
+    have := hZ ipzEmptyWorld (ipzEmptyRecord k [()]) ipzEmptyProfile ipzEmptyWorld
+      (ipzEmptyRecord 0 []) ipzEmptyProfile id id (fun _ => 0) (fun _ => 0) (fun _ => 0)
+      (fun _ => 0) () () () (ipzEmpty_mem k [()] (Or.inr hk)) (ipzEmpty_mem 0 [] (Or.inl rfl))
+      (GameSig.IsMatching.id _) (fun _ p _ => (ipzEmpty_sigE p.1).elim)
+      (ipzEmpty_timeInState _) (ipzEmpty_timeInState _) (ipzEmpty_eventTimes _ _)
+      (ipzEmpty_eventTimes _ _) (ipzEmpty_decided _ _ _ _) rfl
+      (fun p _ => (ipzEmpty_sigE p.1).elim) (ipzEmpty_par_mem k)
+    rw [hpar, hcomp k _ (Or.inr hk), hcomp 0 _ (Or.inl rfl)] at this
+    simpa using this
+  · intro hS
+    refine key fun k hk => ?_
+    have := hS ipzEmptyWorld (ipzEmptyRecord k [()]) ipzEmptyProfile ipzEmptyWorld
+      (ipzEmptyRecord 0 []) ipzEmptyProfile id id (fun _ => 0) (fun _ => 0) (fun _ => 0)
+      (fun _ => 0) () () () (ipzEmpty_mem k [()] (Or.inr hk)) (ipzEmpty_mem 0 [] (Or.inl rfl))
+      (GameSig.IsMatching.id _) (fun _ p _ => (ipzEmpty_sigE p.1).elim)
+      (ipzEmpty_timeInState _) (ipzEmpty_timeInState _) (ipzEmpty_eventTimes _ _)
+      (ipzEmpty_eventTimes _ _) (ipzEmpty_terminal ipzEmpty_sigE _) rfl (ipzEmpty_par_mem k)
+    rw [hpar, hcomp k _ (Or.inr hk), hcomp 0 _ (Or.inl rfl)] at this
+    simpa using this
+
+/-- **`FirstTheoremIPZ` holds emptily** (step T7; `notes/phase-a-gac-ip.md`, Section 7)
+[proved]: its capability is `paperGAC` of the paper's family of rules, so by `FindingIPZEmpty`
+the separable form excludes (I7-Z) and (I7-S) on `coverageDomain`, and both parts hold for want
+of their hypotheses; `AdditiveOuter`, `0 < ω` and (I6-D) are not used. -/
+theorem firstTheoremIPZ : FirstTheoremIPZ := by
+  intro _ I ω dr _
+  exact ⟨fun hs hz => ((FindingIPZEmpty _ I hs).1 hz).elim,
+    fun hs hs' _ => ((FindingIPZEmpty _ I hs).2 hs').elim⟩
 
 end SafeAgents

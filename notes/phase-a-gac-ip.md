@@ -31,7 +31,7 @@ are named but not all written; [open]; [proposed].
 | `FirstTheoremIP` | parts 1 to 3 fail, part 4 holds emptily [by hand] | – |
 | `FirstTheoremIP4S` | part 1 holds [proved in Lean]; part 2 fails as stated, holds corrected [proved in Lean: `firstTheoremIP4SRound`] | Q3 |
 | `FirstTheoremIP34E` | holds as stated [by hand]; its hypothesis Q2 (scaling) is not used | Q3 |
-| `FirstTheoremIPZ` | holds emptily: its hypotheses contradict each other [by hand; stated in Lean, `FindingIPZEmpty`] | – |
+| `FirstTheoremIPZ` | holds emptily: its hypotheses contradict each other [proved in Lean: `FindingIPZEmpty`, `firstTheoremIPZ`] | – |
 
 The common cause of the failures is a gap: on the Round domain the capabilities that occur are
 `[0, γ_C] ∪ {1}` with `γ_C < 1` (Section 2), and every realised profile has an entry 1
@@ -250,8 +250,7 @@ Hypotheses used: the paper's capability `paperC γ_h` with `0 < γ_h < 1`, the s
 The docstring's remark that the sure version alone leaves a log-periodic family is not checked
 here.
 
-## 7. `FirstTheoremIPZ`: holds emptily [by hand; the instance checked against the definitions
-by agent S3S, 15 December 2026; stated in Lean as `FindingIPZEmpty`]
+## 7. `FirstTheoremIPZ`: holds emptily [proved in Lean: `FindingIPZEmpty`, `firstTheoremIPZ`]
 
 `IPSumFormGen` covers every human `h` of a member of `coverageDomain`, including one without goals
 (value `F 0`); `coverageDomain` asks coverage only of relevant humans, and `HumanModel.par` makes a
@@ -351,7 +350,7 @@ move prevails.
 | T4 | `FindingIP4SConvexCounter`, with `convexCounterIP`: Section 5.2 [stated] | R3 | 250 |
 | T5 | `PaperCSatisfies`, the paper's capability on gadgets [proved] | R2 | 660 |
 | T6 | `FirstTheoremIP34E` | F2, F3, T3, T5 | 350 |
-| T7 | `FindingIPZEmpty`: Section 7, on the general layer [stated] | the product | 300 |
+| T7 | `FindingIPZEmpty`, `firstTheoremIPZ`: Section 7, general layer [proved] | the product | 180 |
 
 F1 to F3 and F7 are in `SafeAgents/Axiomatics/Steps.lean` (15 December 2026; 474 lines with the
 shared part: a maximum principle, the gap to the chord, and Jensen's theorem on an interval,
@@ -462,6 +461,18 @@ profile at `inr 0` is that at `s₀` scaled by `γ_h (p + γ_h q)`, together wit
 `γ_h (1 − p − q)`; for `q = 0`, the scale `γ_h p` and `{1, 0, γ_h (1 − p)}` of step 1. The old
 states keep their capabilities by `GACSim.gadget` with `PaperCSatisfies` (the only use of R2), and
 the new goals have the capability 0 there ((C2a)). No other departure.
+
+T7 is in `Trial/Power/Axioms/Counters.lean` (15 December 2026; standard axioms; about 180 lines),
+with `FindingIPZEmpty` proved as stated (rule 37) and, below it, the theorem
+`firstTheoremIPZ : FirstTheoremIPZ`, which holds emptily (`AdditiveOuter` and (I6-D) are not
+used). The instance is that of Section 7 with the times 0, in one form: the signature has no
+event types (`ipzEmptySig`), so no model over it, the product included, has a draw, and the
+well-formedness of the product, its policy, the terminal states and the side conditions of (I7-Z)
+and (I7-S) follow from the empty type of draws; `parA_wf`, a trial `sorry`, is not used. Both
+components have one state; the human has the goals `0, …, k − 1` in the first, where it is
+relevant, and no goal in the second, where it is not (`ipzEmptyRecord`); so the product has no
+goal and no relevant human for it. `gac` is 1 in the goal, so the sums are `k f 1`, 0 and 0, and
+`k = 1`, `k = 2` give the contradiction. No other departure.
 
 Total about 5 000 lines; GAC (F1, F5, F6, R1 to R3, T1) about 2 100. T2 needs `FindingI6aEmpty`
 and `FindingProfileHasOne` (both proved, 15 December 2026, and moved to
