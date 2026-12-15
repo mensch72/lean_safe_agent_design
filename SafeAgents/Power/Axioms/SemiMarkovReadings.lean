@@ -334,9 +334,12 @@ def ScaledRealisedSM (C : GACObject K) (I : IPObject K) : Prop :=
   ∀ (m : Multiset K) (v γ : K), SMIPAt C I m v → 0 < γ → γ < 1 →
     ∃ w, SMIPAt C I (m.map fun a => γ * a) w
 
-/-- the additive form (A-I) on the domain -/
+/-- the additive form (A-I) on the domain: `f` continuous on `[0, 1]`, `f 0 = 0`, and `F`
+continuous and strictly increasing on the positive reals (corrected 15 December 2026, ruling 100:
+the moved text asked `StrictMono F` on the whole line) -/
 def SMIPSumForm (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ) : Prop :=
-  ContinuousOn f (Set.Icc 0 1) ∧ f 0 = 0 ∧ StrictMono F ∧
+  ContinuousOn f (Set.Icc 0 1) ∧ f 0 = 0 ∧ ContinuousOn F (Set.Ioi 0) ∧
+    StrictMonoOn F (Set.Ioi 0) ∧
     ∀ (m : Multiset ℝ) (v : ℝ), SMIPAt C I m v → v = F (m.map f).sum
 
 /-- **(I6d) on the domain**: a sure wait of every duration `d ≥ 0` keeps the order of the

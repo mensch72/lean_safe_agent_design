@@ -145,10 +145,10 @@ equation, as in step 3 of (M13) (`notes/tick-domain.md`, Section 3.6), which ent
 hypothesis `AdditiveOuter` (plan rule 8a; added 15 December 2026).  Open
 (`notes/phase-a-gac-ip.md`, Sections 8 and 12): the argument uses the EMPO paper's capability,
 which no hypothesis gives, and the sum form at the products, which `SMIPSumForm` gives at
-admissible situations (`Adm`) and `AxiomI7ZSM` asks only at `ParAdm` products.  Moreover
-`SMIPSumForm` asks `F` strictly increasing on the whole line [by hand]: where the profiles `{y}`
-with `y` near 0 are realised, `F (f y)` stays bounded and `λ ld y^ζ` does not, so there the
-conclusion contradicts that hypothesis. -/
+admissible situations (`Adm`) and `AxiomI7ZSM` asks only at `ParAdm` products.  Until
+15 December 2026 `SMIPSumForm` asked `F` strictly increasing on the whole line, which made this
+claim hold only emptily where profiles `{y}` with `y` near 0 are realised; corrected to the
+positive reals (ruling 100). -/
 def SMZ2 : Prop :=
   AdditiveOuter →
   ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ),

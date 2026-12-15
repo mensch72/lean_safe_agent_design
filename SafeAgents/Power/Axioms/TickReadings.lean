@@ -339,9 +339,12 @@ def ScaledRealised (C : GACObject K) (I : IPObject K) : Prop :=
     ∃ w, TickIPAt C I (m.map fun a => γ * a) w
 
 /-- **the additive form (A-I)** on the Tick domain: `I = F (Σ f(C))` on realised profiles, with
-`f` continuous on `[0, 1]`, `f 0 = 0`, and `F` strictly increasing -/
+`f` continuous on `[0, 1]`, `f 0 = 0`, and `F` continuous and strictly increasing on the positive
+reals (corrected 15 December 2026, ruling 100: the moved text asked `StrictMono F` on the whole
+line) -/
 def TickIPSumForm (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ) : Prop :=
-  ContinuousOn f (Set.Icc 0 1) ∧ f 0 = 0 ∧ StrictMono F ∧
+  ContinuousOn f (Set.Icc 0 1) ∧ f 0 = 0 ∧ ContinuousOn F (Set.Ioi 0) ∧
+    StrictMonoOn F (Set.Ioi 0) ∧
     ∀ (m : Multiset ℝ) (v : ℝ), TickIPAt C I m v → v = F (m.map f).sum
 
 /-! ### Level P -/

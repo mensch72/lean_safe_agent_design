@@ -2424,6 +2424,18 @@ docstrings that say how each follows from its source, until Phase A replaces the
 domain delivers (plan task 2.1 (e)). `InvariantGeneratorScale`, stronger than its sources, stays in
 `Trial/`.
 
+### Ruling 100. The outer function of the sum forms on the SemiMarkov and Tick domains
+
+Ruled on 15 December 2026. Asked why `SMIPSumForm` and `TickIPSumForm` asked `F` strictly
+increasing on the whole real line, the main session found a drafting slip of the trial of 14
+December (the Round form `IPSeparable` asks it on the positive reals only, as the paper does);
+with it, `SMZ2` and `TickZ2`, whose conclusion is logarithmic, could hold only emptily. The user
+chose "Correct the library": both definitions now ask `ContinuousOn F (Ioi 0)` and
+`StrictMonoOn F (Ioi 0)` (`SafeAgents/Power/Axioms/SemiMarkovReadings.lean`,
+`SafeAgents/Power/Axioms/TickReadings.lean`; gate passed). The user added a standing rule: "in
+similar cases, always repair things properly immediately without asking" (`HANDOVER.md`,
+Section 7).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

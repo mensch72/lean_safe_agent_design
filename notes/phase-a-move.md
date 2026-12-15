@@ -337,3 +337,8 @@ moved twice.
    Both still hold, since what they name stays in the trial; they can be reworded when it moves. The
    header of each new module names the trial files it came from. The headers of the reduced trial
    files are kept and describe what they held before; their inserted paragraph says what moved.
+
+## 10. Changes after the move
+
+- 15 December 2026, ruling 100: `SMIPSumForm` and `TickIPSumForm` ask `F` continuous and strictly
+  increasing on the positive reals, not `StrictMono F` on the whole line (a slip of the trial).

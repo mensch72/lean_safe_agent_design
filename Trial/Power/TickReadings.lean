@@ -164,9 +164,9 @@ the inner function is first multiplicative on `(0, γ_h]`) is by hand; its step 
 function, is the logarithmic equation, which enters as the named hypothesis `AdditiveOuter`
 (plan rule 8a; added 15 December 2026).  Open (`notes/phase-a-gac-ip.md`, Section 12): as for
 `SMZ2`, the argument uses the EMPO paper's capability, which no hypothesis gives, and the sum
-form at products that `AxiomI7Z` asks only to be `ParAdm`; and `TickIPSumForm` asks `F` strictly
-increasing on the whole line, against the conclusion where profiles `{y}` with `y` near 0 are
-realised [by hand]. -/
+form at products that `AxiomI7Z` asks only to be `ParAdm`.  `TickIPSumForm` asked `F` strictly
+increasing on the whole line until 15 December 2026, against the conclusion where profiles `{y}`
+with `y` near 0 are realised; corrected to the positive reals (ruling 100). -/
 def TickZ2 : Prop :=
   AdditiveOuter →
   ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ),
