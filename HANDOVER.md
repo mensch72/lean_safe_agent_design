@@ -133,7 +133,7 @@ commit S3M; the proofs step by step (note Section 9). **Running** also, from 15 
 S3F, the steps F1 to F3 and F7 of the note's Section 9 (Mathlib only), in the new file
 `SafeAgents/Axiomatics/Steps.lean`: **done** (`b7d3609`, through the gate, 1628 declarations
 in `SafeAgents.*`; imported by the new folder root `SafeAgents/Axiomatics.lean`). **Side project** (the user, 15 December): the project browser,
-design `notes/browser-design.md` (`a679ae6`); agent BRW implements it in `tools/browser/` (restarted after a container restart; private
+design `notes/browser-design.md` (`a679ae6`); agent BRW implements it in `tools/browser/` (it survived the container restart; a second copy started by mistake stopped at once; private
 brief `drafts/briefs-2026-12-15/brief-browser.md`, progress `drafts/task-browser/PROGRESS.md`). Open design points: the
 exchange between L and the steerability term (ruling 91, open), the CIRL example's hard rule
 (ruling 88). History of the checkpoint:
