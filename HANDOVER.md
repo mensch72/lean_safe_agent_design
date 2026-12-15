@@ -121,8 +121,8 @@ into 37 library modules (`Axiomatics/Classical`, `Models/`, `Models/Domains/`, `
 unchanged (checked by the main session: 904 declaration blocks identical to their committed trial
 texts); gate 4040 declarations in `SafeAgents.*`, 2316 in `Trial.*`; note `notes/phase-a-move.md`;
 plan layout table amended (Section 7.3). Open from the move: whether the four named hypotheses in
-`Axiomatics/Classical`, implied by their sources but not stated exactly as there (rule 8a), may
-stay until Phase A replaces them (a question for the user). Next: S3P's findings on the trial
+`Axiomatics/Classical`, implied by their sources but not stated exactly as there (rule 8a), stay
+until Phase A replaces them (ruling 99). Next: S3P's findings on the trial
 statements, then the proofs step by step (`notes/phase-a-gac-ip.md`, Section 9).
 **Stage 3, Phase A started** (the user: "go on autonomously unless i need to decide anything").
 Plan task 3.8 aligned with rulings 82 to 85 (`9a40d9b`). **Running** (private briefs

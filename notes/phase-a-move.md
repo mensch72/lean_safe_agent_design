@@ -327,6 +327,7 @@ moved twice.
    their replacement in Phase A by the forms the domain delivers. `InvariantGeneratorScale` stays in
    `Trial/` (rule 8a, Section 1). To decide: whether these four may stay in `Axiomatics/Classical`
    in this form until then.
+   *Decided* (ruling 99, 15 December 2026): they stay in this form until then.
 4. **Examples later** (Section 8).
 5. **Library comments that name trial files, unchanged by rule 37.** Two documentation comments of
    moved declarations point into the trial: the section heading over `HumanModel.capability` in

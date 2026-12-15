@@ -2406,6 +2406,18 @@ is the logarithmic form with `φ` strictly convex on `[0, c]` for every capabili
 occurs, that is on `[0, γ_C]` (the note's Section 5.3, a proof by hand). The printed conclusion is
 kept for the SemiMarkov domain, where it is expected to hold (a sketch).
 
+### Ruling 99. The named hypotheses in `Axiomatics/Classical` (point 3 of Section 9 of `notes/phase-a-move.md`)
+
+Ruled on 15 December 2026. Shown that four of the named hypotheses moved into the library
+(`QuasiArithRepSeq`, `QuasiArithRepLottery`, `AdditiveOuter`, `InvariantGeneratorShift`) are
+implied by their sources rather than stated exactly as there, as rule 8a asks (the two
+`QuasiArithRep` forms leave out the uniqueness clause, the lottery form asks `OrdConnected`, which
+its source does not need, and `AdditiveOuter` follows from Cauchy's result by an elementary step),
+the user chose "Keep until replaced": they stay in `Axiomatics/Classical` in this form, with
+docstrings that say how each follows from its source, until Phase A replaces them by the forms the
+domain delivers (plan task 2.1 (e)). `InvariantGeneratorScale`, stronger than its sources, stays in
+`Trial/`.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
