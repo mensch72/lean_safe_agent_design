@@ -13,3 +13,4 @@
 /tools/browser/out/dump.raw.json
 /tools/browser/.cache/
 
+__pycache__/
