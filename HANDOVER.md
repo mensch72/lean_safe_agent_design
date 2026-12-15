@@ -22,11 +22,17 @@ Keep this file current: update it whenever the state changes, and push.
   `notes/phase-a-ip-findings.md`, Section 7; and S3K (`brief-s3k.md`), the statements of ruling
   101 (axioms (CD-t), (CF-t), claims, verdict matrix, the nine restated statements; for the
   user's review). Later waves: U2, U6, U9, U10, U13, then U8, U14, then U11 (order in Section 7).
-- **To do after BRW2:** the retrofit of ruling 102 (docstring lists of every argument, every
-  field and constructor with a docstring): `SafeAgents` first, the frozen core included
-  (docstrings only; check that every compiled declaration is unchanged, e.g. by comparing the
-  browser's dumps before and after), then `Trial`; never `Responsibility`. Track it with
-  `scripts/check_argdocs.py`. New code follows ruling 102 at once (add to the agents' rules).
+- **Under way: the retrofit of ruling 102** (docstring lists of every argument, every field
+  and constructor with a docstring; each docstring says what the object is mathematically, as the
+  model docstrings of `Meas`, `Kern`, `Meas.pure`, `Meas.map`, `Meas.expect` do). Four agents,
+  disjoint files (private briefs `retrofit-common.md`, `retrofit-assign.md`): DOC1
+  `SafeAgents/Core` (frozen: docstrings only), DOC2 `Models`, `Bridges`, `Examples`, DOC3 the
+  first half of `Power/Axioms` and `Power/Metrics.lean`, DOC4 the second half and `Axiomatics`.
+  Their progress: private `drafts/task-doc<n>/PROGRESS.md` and `wip.patch`. Every file passes
+  `scripts/check_doc_only.py` (code tokens equal to `HEAD` after removing comments). The main
+  session gates snapshots in a worktree and commits them as batches. Then `Trial` by the same
+  split; never `Responsibility`. Track coverage with `tools/browser/build.py` and
+  `scripts/check_argdocs.py --counts`. New code follows ruling 102 at once.
 - **Done:** ruling 103, `FirstTheoremIPRound` stated (trial) with its proof from `FirstTheoremIP7S`.
   The user: do not launch the next wave now (15 December 2026).
 - **Open for the user:** the review of `FirstTheoremIPRound` (rule 37); the review of
