@@ -406,8 +406,8 @@ def verdict_matrices(decls):
                 i = at[0] if spec.get("subject", "first") == "first" else at[-1]
                 row = (e[4][i] if len(e) > 4 else "") or args[i]
                 subjects.setdefault(args[i], set()).add(row)
-                    cells.setdefault(f"{row}|{head}", []).append(
-                        [t["name"], pol, 1 if t.get("tHyps") else 0, status(t)])
+                cells.setdefault(f"{row}|{head}", []).append(
+                    [t["name"], pol, 1 if t.get("tHyps") else 0, status(t)])
         rows = []
         for h in heads:
             rows += sorted(subjects.get(h, {h}), key=lambda r: (r != h, r))
