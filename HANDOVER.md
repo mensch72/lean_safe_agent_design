@@ -137,8 +137,10 @@ instances, `gacCurve`, `gacGap` (γ_C), `gacValues` (V₀) and `LemmaV1` to `Lem
 `Power/Axioms/Realise.lean`; the axioms of level C are arguments; gate 4392 declarations in
 `SafeAgents.*`. Departures from the note (listed in its Section 9): V4 needs no
 `FindingProfileHasOne`; V5 holds for every well-formed second component. Next: T1 to T7.
-**Running** (private briefs `drafts/briefs-2026-12-15/brief-s3{g,i,t,s}.md`): S3G, T1
-(`FirstTheoremGAC` moves to a new `Power/Axioms/FirstGAC.lean` with its proof); S3I, T3 and the
+**T1 done (15 December, agent S3G)**: `FirstTheoremGAC` (Proposition 1 on the Round domain)
+is proved as stated, `firstTheoremGAC` in the new `Power/Axioms/FirstGAC.lean`, the claim moved
+there unchanged; (C1a) unused; standard axioms. **Running** (private briefs
+`drafts/briefs-2026-12-15/brief-s3{g,i,t,s}.md`): S3I, T3 and the
 corrected part 2 (`FirstTheoremIP4SRound` moves to a new `Power/Axioms/FirstIP.lean`); S3T, T5
 (`PaperCSatisfies`, proved in the trial, `Trial/Power/Axioms/PaperC.lean`, since the paper's
 formulas stay there until Phase B); S3S, the statements of T2, T4 and T7 in a new

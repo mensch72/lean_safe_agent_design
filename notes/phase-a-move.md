@@ -347,3 +347,6 @@ moved twice.
   increasing on the set of the sums of the realised profiles, not `StrictMono F` on the whole line
   with nothing of `f`, which the EMPO paper's `P` cannot meet (`notes/phase-a-gac-ip.md`,
   Section 12).
+- 15 December 2026, step T1 of Phase A: the claim `FirstTheoremGAC` is proved and has moved,
+  unchanged, to `SafeAgents/Power/Axioms/FirstGAC.lean`, with the theorem `firstTheoremGAC`; it
+  is no longer among the claims that stay (Section 3).

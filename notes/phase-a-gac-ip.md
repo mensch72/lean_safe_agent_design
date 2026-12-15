@@ -27,7 +27,7 @@ are named but not all written; [open]; [proposed].
 
 | Statement | Status on the Round domain | Uses |
 |---|---|---|
-| `FirstTheoremGAC` | holds as stated [by hand] | Q1 for lotteries; (C1a) not used |
+| `FirstTheoremGAC` | holds as stated [proved in Lean: `firstTheoremGAC`] | Q1 for lotteries; (C1a) not used |
 | `FirstTheoremIP` | parts 1 to 3 fail, part 4 holds emptily [by hand] | – |
 | `FirstTheoremIP4S` | part 1 holds [by hand]; part 2 fails as stated, holds corrected | Q3 |
 | `FirstTheoremIP34E` | holds as stated [by hand]; its hypothesis Q2 (scaling) is not used | Q3 |
@@ -102,7 +102,7 @@ the induction hypothesis. Instances: the old goals under `addGoal` (identity), t
   product `prodStatic` at `(s, t₂)` is `k` copies of the profile at `s`, plus entries 0 (`GACSim`,
   and (C2a) for the pair goals whose second part does not hold at `t₂`).
 
-## 3. `FirstTheoremGAC`: holds as stated [by hand]
+## 3. `FirstTheoremGAC`: holds as stated [proved in Lean]
 
 Hypotheses (C1a), (C2a), (C3), (C4a), (C5a), (C6a) on the Round domain, and
 `QuasiArithRepLottery`. (C1a) is not used.
@@ -344,7 +344,7 @@ move prevails.
 | R1 | R1 to R4 and their well-formedness [proved] | R0 | 700 |
 | R2 | `GACSim` and its four instances [proved] | R1 | 350 |
 | R3 | V1 to V5 [proved] | R1, R2 | 300 |
-| T1 | `FirstTheoremGAC` (a theorem of that statement) | F1, F5, F6, R3 | 300 |
+| T1 | `FirstTheoremGAC`, the theorem `firstTheoremGAC` [proved] | F1, F5, F6, R3 | 266 |
 | T2 | `FindingIPLexCounter`: Section 4 | R3, `FindingI6aEmpty` | 300 |
 | T3 | `logOuter`: C axioms, separable form, (I7-S) give `IPLogForm` | F4, R3 | 200 |
 | T4 | `FindingIP4SConvexCounter`: Section 5.2 | R3 | 250 |
@@ -407,6 +407,20 @@ The axioms of the level C are arguments.
   and (C4a), V2 to V4 all four. V4 takes the entry 1 from coverage and (C3), not from
   `FindingProfileHasOne`. V5 holds for every well-formed second component, static or not, with
   `k = goalCount h t₂`, since the product never moves it.
+
+T1 is in `SafeAgents/Power/Axioms/FirstGAC.lean` (15 December 2026; standard axioms; 266 lines),
+with `FirstTheoremGAC`, moved there from the trial unchanged (rule 37), and the theorem
+`firstTheoremGAC : FirstTheoremGAC`; the proof follows Section 3, and (C1a) is not used. `Φ` is
+`gacOfLaw`: the capability of a realised step with the law, the same for all steps by (C4a)
+(`gacOfLaw_eq`), and 0 for a law not realised; every lottery on `V₀` is realised (V2).
+`gacOfLaw_rep` checks the hypotheses of F5 for `Φ` on `V₀` (item (G)): the monotone part of (C5a)
+between sure outcomes only, as F5 says; its continuous part through the Lévy distance, on the sure
+outcomes in `[0, γ_C]` (`nearLaw_single`) and along mixtures, whose distribution functions differ
+by at most `|α − α′|` (`nearLaw_mix`); and (C6a) on the four realised laws as the hypothesis of
+F6. Item (I): `F (f 0) = Φ δ₀ = c 0 = 0` and `F (f 1) = Φ δ₁ = γ_C < 1` (V1); at a state outside
+the goal that is not terminal the law of the next capability is a lottery on `V₀` (V3), and its
+expectation of `f` is that under the step law (`valueLaw_sum_mul`). No departure from Section 3
+beyond those of F5 recorded above.
 
 Total about 5 000 lines; GAC (F1, F5, F6, R1 to R3, T1) about 2 100. T2 needs `FindingI6aEmpty`
 and `FindingProfileHasOne` (both `sorry` now; about 100 lines). T2 and T4 are stated for every `C`

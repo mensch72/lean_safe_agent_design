@@ -24,8 +24,9 @@ Everything here is a `def … : Prop`: a statement, neither assumed nor proved.
 * **Forms**: `GACForm` (Proposition 1 of the EMPO paper), `IPSeparable`, `IPConvex`, `IPPower`,
   `IPPaperForm` (the four claims of its Proposition 2), and `IPLogForm`, `IPLogFormConvex` (the
   family that the composition with a static component leaves).
-* **Statements of first theorems**: `FirstTheoremGAC`, `FirstTheoremIP`: Propositions 1 and 2
-  of the EMPO paper, each with the readings named in its doc comment.  The paper's claims are
+* **Statements of first theorems**: `FirstTheoremIP`, Proposition 2 of the EMPO paper, with the
+  readings named in its doc comment; Proposition 1, `FirstTheoremGAC`, is proved and has moved to
+  the library (`SafeAgents/Power/Axioms/FirstGAC.lean`, step T1).  The paper's claims are
   stated, not endorsed: `notes/phase-a-gac-ip.md` (Sections 4 to 7) and `Findings.lean` state
   which parts fail on the Round domain.
 * **Corrected statements of Proposition 2** (the user's review of 13 December 2026: kept beside
@@ -62,18 +63,6 @@ def InvariantGeneratorScale : Prop :=
     (∃ a b r : ℝ, 0 < a ∧ 0 < r ∧ ∀ x ∈ Set.Ioc (0 : ℝ) 1, f x = a * x ^ r + b) ∨
     (∃ a b r : ℝ, 0 < a ∧ 0 < r ∧ ∀ x ∈ Set.Ioc (0 : ℝ) 1, f x = -a * x ^ (-r) + b) ∨
     (∃ a b : ℝ, 0 < a ∧ ∀ x ∈ Set.Ioc (0 : ℝ) 1, f x = a * Real.log x + b)
-
-/-! ### The form of the capability (Proposition 1) -/
-
-/-- **Statement of the first theorem at the level C** (Proposition 1 of the EMPO paper), with the
-readings (C1a), (C2a), (C3), (C4a), (C5a), (C6a): on the Round domain over the real numbers they
-imply the form `GACForm`; the expected-utility representation enters as a named hypothesis.  The
-same claim with other readings is another statement. -/
-def FirstTheoremGAC : Prop :=
-  QuasiArithRepLottery → ∀ C : RoundGACObject ℝ,
-    AxiomC1a C (roundDomain ℝ) → AxiomC2a C (roundDomain ℝ) → AxiomC3 C (roundDomain ℝ) →
-    AxiomC4a C (roundDomain ℝ) → AxiomC5a C (roundDomain ℝ) → AxiomC6a C (roundDomain ℝ) →
-    GACForm C (roundDomain ℝ)
 
 /-! ### The forms of individual power (Proposition 2) -/
 
