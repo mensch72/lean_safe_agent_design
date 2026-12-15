@@ -1,27 +1,18 @@
-import Trial.Power.Axioms.I
+import SafeAgents.Models.Domains.Basic
+import SafeAgents.Power.Axioms.Common
+import SafeAgents.Power.Axioms.Gadgets
+import SafeAgents.Power.Axioms.Objects
 
 /-!
-# Trial: the axioms (P0) to (P8) of present aggregate power
+# The axioms (P0) to (P8) of present aggregate power
 
-Part (e) of plan task 2.1, level P.  The predicates take `C : RoundGACObject K` (only for (P5)),
-`I : RoundIPObject K`, `P : RoundPPObject K` and a domain.  Every reading is a predicate of its own
-with a lettered name (ruling 46); no axiom of this level has one reading only.  Of the readings,
-the user takes (P1a) and (P4b) for the meaning of the EMPO paper.
+The predicates take `C : RoundGACObject K` (only for (P5)), `I : RoundIPObject K`, `P :
+RoundPPObject K` and a domain. Every reading is a predicate of its own with a lettered name (ruling
+46); no axiom of this level has one reading only. Of the readings, the user takes (P1a) and (P4b)
+for the meaning of the EMPO paper.
 
-* **Neighbouring statements**: (P5d), the delay with the operation `RoundModel.delay`; (P8o),
-  (P8) for one-shot products.  The alternative way of reading a dependence is compiled for (P7a)
-  as `AxiomP7aOn`.
-* **Corrected forms** (new axioms beside the readings): (P5-S) and its cardinal form (P5-SC),
-  with a static component in which every counted human lies in the same number of goals; (P8-S),
-  (P8) with a static component.  (P8-Z), on the parallel evolution, is in
-  `Trial/Power/Axioms/Parallel.lean`; the versions for weighted players are in
-  `Trial/Power/Axioms/Weighted.lean`.
-
-The set of humans of the EMPO paper is read as the list `who` of the humans whose power counts
-(ruling 12): a list without repetitions that is not empty.  Which list a candidate uses is part
-of the candidate (ruling 28); the predicates ask the axiom for every such list.  The collective
-power of groups of humans, which the EMPO paper names as an alternative basis of (P0), cannot be
-stated: the trial has no object of collective power and no collective goal.
+Moved from `Trial/Power/Axioms/P.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
+statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e), level P.
 -/
 
 namespace SafeAgents

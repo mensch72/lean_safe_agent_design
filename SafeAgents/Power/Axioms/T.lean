@@ -1,27 +1,19 @@
-import Trial.Power.Axioms.P
+import SafeAgents.Models.Domains.Basic
+import SafeAgents.Power.Axioms.Common
+import SafeAgents.Power.Axioms.Gadgets
+import SafeAgents.Power.Axioms.Objects
 
 /-!
-# Trial: the axioms (T1) to (T8) of trajectory-specific aggregate power
+# The axioms (T1) to (T8) of trajectory-specific aggregate power
 
-Part (e) of plan task 2.1, level T.  The predicates take `P : RoundPPObject K`,
-`T : RoundTPObject K`, a domain, and `C : RoundGACObject K` for (T7c).  In the EMPO paper, (T1)
-makes T a function `Φ` of the sequence of the values of P along the trajectory, and (T2), (T3),
-(T5), (T6), (T7) are stated for `Φ`.  Here `Φ(x) = v` is the relation `TPAt P T 𝒟 x v`: some
-possible trajectory of some admissible situation has the sequence `x` of values of `P` and the
-value `v` of `T`.
+The predicates take `P : RoundPPObject K`, `T : RoundTPObject K`, a domain, and `C : RoundGACObject
+K` for (T7c). In the EMPO paper, (T1) makes T a function `Φ` of the sequence of the values of P
+along the trajectory, and (T2), (T3), (T5), (T6), (T7) are stated for `Φ`. Here `Φ(x) = v` is the
+relation `TPAt P T 𝒟 x v`: some possible trajectory of some admissible situation has the sequence
+`x` of values of `P` and the value `v` of `T`.
 
-Every reading is a predicate of its own with a lettered name (ruling 46); (T6) has one reading
-and the bare name.  Of the readings, the user takes (T4a) and (T5b) for the meaning of the EMPO
-paper.  The neighbouring statement (T8b), additivity at pairs of terminal states, keeps its code.
-The corrected form (T8-S), (T8) with a static second component, is a new axiom beside the
-readings.  The readings (T4b) and (T4c), on models, need an operation that makes a terminal
-state non-terminal and adds a final state after it; the trial has none, so they are not stated.
-The duration-weighted versions are in `Trial/Power/Axioms/Duration.lean`, the versions for
-weighted players in `Trial/Power/Axioms/Weighted.lean`.
-
-These axioms are those of the order of aggregation in which `T` reads the aggregate `P` across
-humans.  For the objects per human of the other orders (`RoundITPObject`; ruling 36) another
-wording is needed.
+Moved from `Trial/Power/Axioms/T.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
+statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e), level T.
 -/
 
 namespace SafeAgents

@@ -1,31 +1,14 @@
-import Trial.Power.Axioms.Common
+import SafeAgents.Models.Domains.Operations
 
 /-!
-# Trial: the operations of the corrected forms of part (e) on the Round domain as a type
+# Two operations of the corrected forms of the axioms
 
-The corrected forms of the composition and delay axioms (the user's review of the statements of
-part (e), 13 December 2026) need two operations on `RoundModel` that `Trial/Power/Operations.lean`
-does not have.  They are defined here, beside the axioms that use them; nothing is proved about
-them.
+The corrected forms of the composition and delay axioms (the user's review of 13 December 2026) need
+two operations on `RoundModel` that `SafeAgents/Models/Domains/Operations.lean` does not have. They
+are defined here, beside the axioms that use them; nothing is proved about them.
 
-* **A static component.**  `RoundModel.IsStatic`: every state is terminal, so nothing ever happens.
-  `RoundModel.prodStatic M₁ M₂`: the product of a model with a static one.  The second component
-  stays at its state; a goal is a pair of goals, attained where the first part holds at the
-  state of the first component and the second part at the state of the second.
-  `RoundModel.prod` does not give this product: it stops as soon as one component stops, so with
-  a static component every pair of states would be terminal.  `RoundModel.staticPolicy` is the
-  robot's policy on the product, which reads the first component only.
-  `RoundModel.goalCount M h s`: the number of goals of `h` that contain `s` (the number `k` of
-  (P5-S), (P5-SC), (L4-S), (L4-SC)).
-* **A delay gadget** (`RoundModel.gadget`): before a state `s₀`, a new state `inr 0` moves under
-  nobody's influence to `s₀` with probability `p`, to a new state `inr 1` with probability `q`
-  (from which it moves to `s₀` for sure), and to a new terminal state `inr 2` (a dead end) with
-  probability `1 − p − q`.  Each new state lies in a new goal of its own, for every human (the
-  placement E, which keeps coverage (G1)).  A *sure* gadget has `p = 1` and `q = 0`; chains of
-  sure gadgets arise by applying the operation again at its new state.  `RoundModel.gadgetPolicy`
-  is the robot's policy on the model with a gadget.  The operation `RoundModel.delay` is the
-  sure gadget without the new goal, and it leads out of the Round domain
-  (`RoundModel.delay_not_wf`); the gadget does not.
+Moved from `Trial/Power/Axioms/Gadgets.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with
+names, statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e).
 -/
 
 namespace SafeAgents

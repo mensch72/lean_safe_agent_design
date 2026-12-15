@@ -1,32 +1,18 @@
-import Trial.Power.Axioms.C
-import Trial.Power.Axioms.Gadgets
+import SafeAgents.Models.Domains.Basic
+import SafeAgents.Power.Axioms.Common
+import SafeAgents.Power.Axioms.Gadgets
+import SafeAgents.Power.Axioms.Objects
 
 /-!
-# Trial: the axioms (I1) to (I7) of individual power
+# The axioms (I1) to (I7) of individual power
 
-Part (e) of plan task 2.1, level I.  The predicates take `C : RoundGACObject K`,
-`I : RoundIPObject K` and a domain.  Every reading is a predicate of its own (ruling 46):
-(I1a) to (I1c), (I2a), (I2b), (I3a) to (I3c), (I4a) to (I4c), (I5a), (I5b), (I6a), (I6e),
-(I6n); (I7) has one reading on the synchronous product and the bare name.  Of the readings of
-(I1), the user takes (I1a) for the meaning of the EMPO paper.
+The predicates take `C : RoundGACObject K`, `I : RoundIPObject K` and a domain. Every reading is a
+predicate of its own (ruling 46): (I1a) to (I1c), (I2a), (I2b), (I3a) to (I3c), (I4a) to (I4c),
+(I5a), (I5b), (I6a), (I6e), (I6n); (I7) has one reading on the synchronous product and the bare
+name. Of the readings of (I1), the user takes (I1a) for the meaning of the EMPO paper.
 
-* **(I5) without its proviso.**  The printed proviso, that after the transfer the less
-  attainable goal is still at most as attainable as the other, is vacuous
-  (`x − δ < x < y < y + δ`).  `AxiomI5a` and `AxiomI5b`
-  are stated without it; `AxiomI5aPrinted` and `AxiomI5bPrinted` keep it, and the two forms are
-  equivalent (`axiomI5a_iff_printed`, `axiomI5b_iff_printed`, proved).
-* **(I6n)** (the user's reading, for bookkeeping): "every capability" are those of the goals
-  not yet attained.  A profile is written as `k` entries 1 and the rest below 1, and the rest is
-  scaled.
-* **Neighbouring statements**: (I6d), the delay with the operation `RoundModel.delay`; (I7o),
-  (I7) for one-shot products.  The alternative way of reading a dependence is compiled for
-  (I6e) as `AxiomI6eOn`.
-* **Corrected forms** (new axioms beside the readings, which they do not replace): (I7-S),
-  composition with a static component (`RoundModel.prodStatic`); (I6-E), a delay gadget with
-  new goals (`RoundModel.gadget`), in a random and a sure version; (I-RK), invariance under a
-  common risk (a gadget with a dead end and no second path).  The forms on the general layer,
-  (I7p) and (I7-Z) on the parallel evolution and (I6-D), a wait of any real duration, are in
-  `Trial/Power/Axioms/Parallel.lean`.
+Moved from `Trial/Power/Axioms/I.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
+statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e), level I.
 -/
 
 namespace SafeAgents

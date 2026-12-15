@@ -1,9 +1,15 @@
-import Trial.Power.Axioms.L
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import SafeAgents.Power.Axioms.C
+import SafeAgents.Power.Axioms.I
+import SafeAgents.Power.Axioms.L
+import SafeAgents.Power.Axioms.T
+import Trial.Power.Operations
 
 /-!
 # Trial: the formulas of the EMPO paper as abstract objects, and two counter-models
+
+Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
+file, unchanged, to `SafeAgents/Power/Axioms/Common.lean`. What stays here: the paper's formulas and
+what reads them (Phase B).
 
 The formulas (1) to (4) of the EMPO paper and its long-term power, as objects of the Round
 domain over the real numbers (`paperC`, `paperI`, `paperP`, `paperT`, `paperL`, and `paperIP` to
@@ -15,10 +21,6 @@ functions; `Trial/Power/Axioms/Findings.lean` states what each satisfies and fai
 namespace SafeAgents
 
 /-! ### The EMPO paper's formulas as objects -/
-
-/-- the discounted sum `∑_u γ^u x_u` of a sequence -/
-def discSum {K : Type} [Semiring K] (γ : K) (xs : List K) : K :=
-  (xs.mapIdx fun u x => γ ^ u * x).sum
 
 /-- **The EMPO paper's capability** (its equation (1) on the Round domain): the expectation of
 `γ_h^τ` under the robot's policy and the believed behaviour given the goal, with `τ` the first

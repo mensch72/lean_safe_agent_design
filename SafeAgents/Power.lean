@@ -1,7 +1,26 @@
 /-
 Root import file of the strand library `Power` (plan Section 7.3, decision 17): the power metrics,
-in the parts `Power/Axioms` and `Power/Metrics`.  Its files import the core, `Models/` and other
-files of `Power/` only (checked by `scripts/check_sources.py`).  The part `Power/Axioms` has no
-file in the library yet.
+in the parts `Power/Axioms` and `Power/Metrics`.  Its files import the core, `Models/`,
+`Axiomatics/` and other files of `Power/` only (checked by `scripts/check_sources.py`).  The part
+`Power/Axioms` holds what Phase A moved there from the trial (`notes/phase-a-move.md`).
 -/
 import SafeAgents.Power.Metrics
+import SafeAgents.Power.Axioms.Common
+import SafeAgents.Power.Axioms.Gadgets
+import SafeAgents.Power.Axioms.Objects
+import SafeAgents.Power.Axioms.P
+import SafeAgents.Power.Axioms.L
+import SafeAgents.Power.Axioms.Bases
+import SafeAgents.Power.Axioms.C
+import SafeAgents.Power.Axioms.Capability
+import SafeAgents.Power.Axioms.Domains
+import SafeAgents.Power.Axioms.T
+import SafeAgents.Power.Axioms.Duration
+import SafeAgents.Power.Axioms.I
+import SafeAgents.Power.Axioms.Findings
+import SafeAgents.Power.Axioms.FirstTheorems
+import SafeAgents.Power.Axioms.Parallel
+import SafeAgents.Power.Axioms.TickReadings
+import SafeAgents.Power.Axioms.RoundCopy
+import SafeAgents.Power.Axioms.SemiMarkovReadings
+import SafeAgents.Power.Axioms.Weighted

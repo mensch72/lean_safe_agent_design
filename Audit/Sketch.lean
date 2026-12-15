@@ -10,7 +10,6 @@ import Trial.Models.Discount
 import Trial.Models.Inputs
 import Trial.Power.Data
 import Trial.Power.Shape
-import Trial.Power.Waypoints
 import Trial.Resp.Unfold
 
 /-! Axiom audit of the trial definitions (`Trial/`), which are outside the main library: the same

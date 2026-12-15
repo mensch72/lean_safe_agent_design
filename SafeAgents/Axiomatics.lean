@@ -4,3 +4,4 @@ model (plan task 3.8 (d)) and, from the move of Phase A on, the established theo
 named hypotheses (`Axiomatics/Classical`, rule 8a).
 -/
 import SafeAgents.Axiomatics.Steps
+import SafeAgents.Axiomatics.Classical

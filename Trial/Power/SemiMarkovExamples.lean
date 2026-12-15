@@ -1,4 +1,7 @@
-import Trial.Power.SemiMarkovDomain
+import SafeAgents.Power.Axioms.Common
+import SafeAgents.Power.Axioms.Domains
+import SafeAgents.Power.Axioms.Objects
+import Trial.Parallel.Relations
 
 /-!
 # Trial: examples of the SemiMarkov domain (plan tasks 2.20 and 2.1 (b))

@@ -1,49 +1,18 @@
-import Trial.Power.TickDomain
-import Trial.Power.Axioms.Common
+import SafeAgents.Models.Domains.Tick
 
 /-!
-# Trial: the SemiMarkov domain as a predicate (plan tasks 2.20 and 2.1 (b))
+# The SemiMarkov domain as a predicate
 
-The specification is `notes/semi-markov-domain.md`, Sections 2, 5, 8.1 and 11, with rulings 82
-to 85.  The SemiMarkov domain is the domain on which the framework's results are stated (ruling
-82): event game forms whose waits have laws of any type, duration 0 included, with the goal and
-policy data of the Tick domain (`IsTick`, `Trial/Power/TickDomain.lean`) and positive weights of
-the counted players (ruling 85 (b)).  It has no time: the time in the state is the named
-predicate `EventGameForm.Timed`, a hypothesis of the statements that read times (option (1b) of
-the specification).  Weak coverage is asked of admissible pairs, as on the Tick domain
-(`SemiMarkovAdm`).
+The domain on which the framework's results are stated (ruling 82): event game forms whose waits
+have laws of any type, duration 0 included, with the goal and policy data of the Tick domain and
+positive weights of the counted players (ruling 85 (b)) (`IsSemiMarkov`, `InSemiMarkovDomain`); the
+time in the state is the named predicate `EventGameForm.Timed`; and the inclusions Round ⊂ Tick ⊂
+SemiMarkov. The admissible pairs, with weak coverage, and the domain on the general layer
+(`SemiMarkovAdm`, `semiMarkovDomain`) are in `SafeAgents/Power/Axioms/Domains.lean`.
 
-## What is here
-
-* `EventGameForm.SemiMarkovForm`: the clauses on the form (well-formed, start states, sub-moves
-  without wait), for every type `D` of laws with `NoWait` and `WaitWF`.
-* `IsSemiMarkov W H r humans start`, for every such `D` (ruling 85 (a)): the clauses of `IsTick`
-  but the time, the durations 0 or 1 and the event times; `posWeights` in place of `unitWeights`.
-* `EventGameForm.Timed`: the time in the state with event times; `EventGameForm.UnitTime`: an
-  integer time that rises by 1 at every waypoint move and is kept by sub-moves.
-* `SemiMarkovAdm`, `InSemiMarkovDomain`, and `semiMarkovDomain : GenDomain K`, the domain at the
-  finite family of laws, on which the objects of part (e) are read.
-
-## Statements
-
-* Proved: `IsSemiMarkov.form`, `EventGameForm.Timed.time_le` (time does not fall along a waypoint
-  move); the inclusions `IsTick.toSemiMarkov`, `IsTick.timed`, `TickAdm.toSemiMarkov`,
-  `isTick_iff_semiMarkov` (the Tick domain is the SemiMarkov domain with unit weights, the time in
-  the state and durations 0 or 1); `IsRound.toSemiMarkov`, `IsRound.semiMarkovAdm`,
-  `isRound_iff_semiMarkov` (every member of the Round domain is in the SemiMarkov domain, with no
-  horizon and no time: ruling 84 (a)); `HasHorizon.unitTime`, `IsRound.toTick'` (a member of the
-  Round domain with a time function is in the Tick domain: ruling 84 (b)); `IsSemiMarkov.addGoal`,
-  `IsSemiMarkov.cap_nonneg`, `WeakCoverage.paper_pos'`.  No `sorry`.
-* The members of the Round domain without a time function (example (S1),
-  `Trial/Power/SemiMarkovExamples.lean`) reach the Tick domain through their copies by round
-  count (`Trial/Power/RoundCopy.lean`, ruling 84 (c)).
-
-## Choices to revisit
-
-* The time is a hypothesis (`Timed`), not a clause (the specification, Section 9.2, item 1).
-* `sub` (no wait on sub-moves) and not the core's `InstantSubmoves`, which `parA` fails.
-* `IsSemiMarkov` keeps `flat` (goals of volume 1) and the listed reach goals of the Tick domain.
-* The inclusions need `0 < 1` in the scalars, since unit weights must be positive weights.
+Moved from `Trial/Power/SemiMarkovDomain.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with
+names, statements, proofs and documentation comments unchanged. Specification:
+`notes/semi-markov-domain.md`, Sections 2, 5, 8.1 and 11, with rulings 82 to 85.
 -/
 
 namespace SafeAgents
@@ -139,22 +108,10 @@ theorem IsSemiMarkov.form [Semiring K] [PartialOrder K] [NoWait D] [WaitWF D]
     W.toEventGameForm.SemiMarkovForm start :=
   ⟨h.gameWF, h.starts, h.sub⟩
 
-/-- **the admissible pairs of the SemiMarkov domain**: a model with witnesses of `IsSemiMarkov`,
-and a robot policy under which weak coverage holds -/
-def SemiMarkovAdm [Semiring K] [PartialOrder K] [NoWait D] [WaitWF D] (W : WorldModel S X K D)
-    (H : HumanModel S (GoalSet Γ Γ X K) Γ X K) (π : Profile S K) : Prop :=
-  ∃ r humans start, IsSemiMarkov W H r humans start ∧ WeakCoverage W H π humans start
-
 /-- **membership of a model in the SemiMarkov domain**, without the robot's policy -/
 def InSemiMarkovDomain [Semiring K] [PartialOrder K] [NoWait D] [WaitWF D]
     (W : WorldModel S X K D) (H : HumanModel S (GoalSet Γ Γ X K) Γ X K) : Prop :=
   ∃ r humans start, IsSemiMarkov W H r humans start
-
-/-- **the SemiMarkov domain on the general layer**, at the finite family of laws (on which the
-objects of part (e) are read, ruling 85 (a)): a robot profile that is a policy and an admissible
-pair -/
-def semiMarkovDomain (K : Type) [Semiring K] [PartialOrder K] : GenDomain K :=
-  fun _ _ _ W H π => π.IsPolicy ∧ SemiMarkovAdm W H π
 
 /-! ### Tick ⊂ SemiMarkov -/
 
@@ -182,12 +139,6 @@ theorem IsTick.toSemiMarkov [ZeroLEOneClass K] [NeZero (1 : K)]
 theorem IsTick.timed (h : IsTick W H r humans start t τ) :
     W.toEventGameForm.Timed WaitLaw.fixed (fun x => (t x : K)) fun y => (τ y : K) :=
   ⟨h.time, h.events⟩
-
-/-- **the admissible pairs of the Tick domain are admissible pairs of the SemiMarkov domain** -/
-theorem TickAdm.toSemiMarkov [ZeroLEOneClass K] [NeZero (1 : K)] {π : Profile S K}
-    (h : TickAdm W H π) : SemiMarkovAdm W H π := by
-  obtain ⟨r, humans, start, t, τ, hT, hw⟩ := h
-  exact ⟨r, humans, start, hT.toSemiMarkov, hw⟩
 
 /-- **the Tick domain is the SemiMarkov domain with unit weights, the time in the state and
 durations 0 or 1** -/
@@ -225,11 +176,6 @@ theorem IsRound.toSemiMarkov [ZeroLEOneClass K] [NeZero (1 : K)]
   reach := h.reach
   starts := h.startStates
   sub := fun m hm hw => by simp [h.time m hm, hw]
-
-/-- **a member of the Round domain is admissible with every robot policy** -/
-theorem IsRound.semiMarkovAdm [ZeroLEOneClass K] [NeZero (1 : K)]
-    (h : IsRound W H r humans stage) (π : Profile S K) : SemiMarkovAdm W H π :=
-  ⟨r, humans, _, h.toSemiMarkov, h.coverage'.weak h.dataWF.2 π⟩
 
 /-- **the Round domain is the SemiMarkov domain with unit weights, coverage, the round clauses
 and durations 1**, for every member, with no time in the state -/
@@ -350,40 +296,6 @@ theorem IsSemiMarkov.addGoal (hM : IsSemiMarkov W H r humans start) (h : S.M) (t
     | some g => exact hM.reach i hi g hg
   starts := hM.starts
   sub := hM.sub
-
-/-- the capability of a listed reach goal under a robot policy that is a policy is not negative -/
-theorem IsSemiMarkov.cap_nonneg (hM : IsSemiMarkov W H r humans start) {π : Profile S K}
-    (hπ : π.IsPolicy) {w : Move S X → K} (hw : W.toEventGameForm.UnitWeight w) {h : S.M}
-    (hh : h ∈ humans) {goals : List Γ} {target : Γ → X → Bool} {volume : Γ → K}
-    (hl : H.goals h = GoalSet.listed goals target volume) {g : Γ} (hg : g ∈ goals) (x : X) :
-    0 ≤ H.cap W.toEventGameForm w π h (fun _ _ => 0) g x := by
-  have hc : (H.goals h).carrier g := by rw [hl]; exact hg
-  have hr : h ∈ H.relevant x := by rw [hM.relevant_eq]; exact hh
-  have ha : g ∈ (H.goals h).aims g := by rw [hl]; exact List.mem_singleton_self g
-  have hσ := H.aimed_isPolicy hM.dataWF.1 hπ hr hc ha
-  rw [HumanModel.cap_listed hl]
-  exact EventGameForm.gac_nonneg hM.gameWF hσ hw x
-
-/-- **under weak coverage the paper's sum of powers of capabilities is positive at every start
-state** of a member of the SemiMarkov domain, as `WeakCoverage.paper_pos` on the Tick domain -/
-theorem WeakCoverage.paper_pos' (hM : IsSemiMarkov W H r humans start) {π : Profile S K}
-    (hπ : π.IsPolicy) (hwc : WeakCoverage W H π humans start) {w : Move S X → K}
-    (hw : W.toEventGameForm.UnitWeight w) (hpos : ∀ m, W.IsMove m → 0 < w m) (ζ : ℕ) {h : S.M}
-    (hh : h ∈ humans) {goals : List Γ} {target : Γ → X → Bool} {volume : Γ → K}
-    (hl : H.goals h = GoalSet.listed goals target volume) {x : X} (hx : start x = true) :
-    0 < (goals.map fun g => (H.cap W.toEventGameForm w π h (fun _ _ => 0) g x) ^ ζ).sum := by
-  obtain ⟨g, hgc, h1⟩ := hwc h hh x hx
-  have hg : g ∈ goals := by rw [hl] at hgc; exact hgc
-  have hr : h ∈ H.relevant x := by rw [hM.relevant_eq]; exact hh
-  have ha : g ∈ (H.goals h).aims g := by rw [hl]; exact List.mem_singleton_self g
-  have hσ := H.aimed_isPolicy hM.dataWF.1 hπ hr hgc ha
-  have hp : 0 < H.cap W.toEventGameForm w π h (fun _ _ => 0) g x := by
-    rw [HumanModel.cap_listed hl] at h1 ⊢
-    exact EventGameForm.gac_pos hM.gameWF hσ hw hpos x h1
-  refine lt_of_lt_of_le (pow_pos hp ζ) (List.single_le_sum (fun z hz => ?_) _
-    (List.mem_map.2 ⟨g, hg, rfl⟩))
-  obtain ⟨g', hg', rfl⟩ := List.mem_map.1 hz
-  exact pow_nonneg (hM.cap_nonneg hπ hw hh hl hg' x) ζ
 
 end AddGoal
 

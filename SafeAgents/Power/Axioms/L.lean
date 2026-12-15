@@ -1,26 +1,15 @@
-import Trial.Power.Axioms.T
+import SafeAgents.Power.Axioms.P
 
 /-!
-# Trial: the axioms (L1) to (L5) of long-term aggregate power
+# The axioms (L1) to (L5) of long-term aggregate power
 
-Part (e) of plan task 2.1, level L.  The predicates take `T : RoundTPObject K`,
-`L : RoundLPObject K`, a domain, and `C : RoundGACObject K` for (L4b).  The law of the
-trajectories from `s` is `M.restLaw πr M.joint s`: the robot's policy and the believed behaviour
-of the humans that is not conditioned on a goal (the planned basis of rulings 63 and 69; the
-statements for other bases are in `Trial/Power/Bases.lean`).
+The predicates take `T : RoundTPObject K`, `L : RoundLPObject K`, a domain, and `C : RoundGACObject
+K` for (L4b). The law of the trajectories from `s` is `M.restLaw πr M.joint s`: the robot's policy
+and the believed behaviour of the humans that is not conditioned on a goal (the planned basis of
+rulings 63 and 69; the statements for other bases are in `SafeAgents/Power/Axioms/Bases.lean`).
 
-Every reading is a predicate of its own with a lettered name (ruling 46).  Of the readings of
-(L3), the user takes (L3a) for the meaning of the EMPO paper.  Neighbouring statements that keep
-their codes: (L2b), continuity for the weak convergence of all laws; (L5b), additivity at pairs
-of terminal states.  Corrected forms (new axioms beside the readings): (L4-S) and its cardinal
-form (L4-SC), with a static component in which every counted human lies in the same number of
-goals; (L5-S), (L5) with a static component.  The duration-weighted versions are in
-`Trial/Power/Axioms/Duration.lean`, the versions for weighted players in
-`Trial/Power/Axioms/Weighted.lean`.
-
-These axioms are those of the order of aggregation in which `L` reads `T` across humans.  For
-the objects per human of the other orders (`RoundILPObject`; ruling 36) another wording is
-needed.
+Moved from `Trial/Power/Axioms/L.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
+statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e), level L.
 -/
 
 namespace SafeAgents

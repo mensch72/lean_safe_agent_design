@@ -1,21 +1,18 @@
-import Trial.Power.Axioms.Common
+import SafeAgents.Models.Domains.Basic
+import SafeAgents.Power.Axioms.Common
+import SafeAgents.Power.Axioms.Objects
 
 /-!
-# Trial: the axioms (C1) to (C6) of the goal-attainment capability
+# The axioms (C1) to (C6) of the goal-attainment capability
 
-Part (e) of plan task 2.1, level C.  Each axiom of the EMPO paper at this level is a predicate on
-an abstract object `C : RoundGACObject K` and a domain `𝒟 : RoundDomain K`; every reading is a
-predicate of its own (ruling 46).  An axiom with one reading has the bare name (`AxiomC3`); an
-axiom with several readings has one lettered predicate per reading and no bare name.
-Neighbouring statements that are not readings keep their codes: (C3w) and (CM).
+Each axiom of the EMPO paper at this level is a predicate on an abstract object `C : RoundGACObject
+K` and a domain `𝒟 : RoundDomain K`; every reading is a predicate of its own (ruling 46). An axiom
+with one reading has the bare name (`AxiomC3`); an axiom with several readings has one lettered
+predicate per reading and no bare name. Neighbouring statements that are not readings keep their
+codes: (C3w) and (CM).
 
-The policy under which the capability of human `h` for goal `g` is evaluated consists of the
-robot's policy and the believed behaviour of the humans given that `h` pursues `g`; in a model
-`M` the latter is the joint law `M.cond h g` (rulings 4 and 22), so the law of the next state is
-`M.stepLaw πr (M.cond h g) s`.
-
-Of the readings of (C2), the user takes (C2a) for the meaning of the EMPO paper.  The statements
-for the robot-policy bases of rulings 63 and 69 are in `Trial/Power/Bases.lean`.
+Moved from `Trial/Power/Axioms/C.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
+statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e), level C.
 -/
 
 namespace SafeAgents

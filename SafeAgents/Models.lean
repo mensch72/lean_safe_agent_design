@@ -5,3 +5,20 @@ the model-like data that metrics read.  Its files import the core and other file
 only (checked by `scripts/check_sources.py`).
 -/
 import SafeAgents.Models.Goals
+import SafeAgents.Models.Discount
+import SafeAgents.Models.World
+import SafeAgents.Models.GoalSets
+import SafeAgents.Models.Humans
+import SafeAgents.Models.Round
+import SafeAgents.Models.Domains.Basic
+import SafeAgents.Models.Domains.Operations
+import SafeAgents.Models.Domains.Parallel.Product
+import SafeAgents.Models.Domains.Parallel.Clocks
+import SafeAgents.Models.Domains.Parallel.Relations
+import SafeAgents.Models.Domains.Tick
+import SafeAgents.Models.Domains.Parallel.TickProduct
+import SafeAgents.Models.Domains.RoundCopy
+import SafeAgents.Models.Domains.SemiMarkov
+import SafeAgents.Models.Domains.TickModel
+import SafeAgents.Models.Domains.SemiMarkovModel
+import SafeAgents.Models.Waypoints

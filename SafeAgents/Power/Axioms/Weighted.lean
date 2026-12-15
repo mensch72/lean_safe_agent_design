@@ -1,42 +1,15 @@
-import Trial.Power.Axioms.L
+import SafeAgents.Power.Axioms.P
 
 /-!
-# Trial: the axioms of aggregation across humans for weighted players
+# The axioms of aggregation across humans for weighted players
 
 In a coarse model a player that stands for a group of humans carries a weight (ruling 58: the
-weights are in the modeller's record, default 1; the Round domain is unweighted).  This file
-states weighted versions of the axioms of level P, and of those of the levels T and L that
-aggregate across humans.
+weights are in the modeller's record, default 1; the Round domain is unweighted). Here are the
+weighted versions of the axioms of level P, and of those of the levels T and L that aggregate across
+humans.
 
-* **Where the weights are** (ruling 58, applied on 14 December 2026; `notes/model-design.md`,
-  Sections 6.8 and 8.1a).  The record has a weight for each counted player (`HumanModel.weight`),
-  which the general objects of the levels P, T and L may read.  On the general layer the
-  realised weighted profiles take the record's weights (`WPPAtGen`, `WTPAtGen`, `WLPAtGen`, under
-  `HumanModel.PosWeights`), and the readings of the namespace `Weighted` apply to them.  The Round
-  domain is unweighted, so its weighted objects (`RoundWPPObject`, `RoundWTPObject`,
-  `RoundWLPObject`) keep the weights as an explicit argument `wt : Fin n → K`.  **The link**: `wt`
-  are the weights of the counted players of the interpreted record with those weights,
-  `M.toHumanModelW wt` (`toHumanModelW_weight`); with the weights 1 it is the record of the Round
-  domain (`toHumanModelW_one`); admissible weights (`WeightsOK`) are the positive weights of that
-  record (`weightsOK_iff`).  The unweighted object of a weighted one is its value at the weights 1
-  (`atUnit`); the readings of `P.lean`, `T.lean` and `L.lean` apply to it.
-* **Which axioms.**  Where T reads P and L reads T (the order of `T.lean` and `L.lean`), the
-  weights enter through P only.  Where the aggregate across humans is taken last, it has the type
-  of T or L and reads the individual trajectory powers (`RoundITPObject`) or the individual
-  long-term powers (`RoundILPObject`); its axioms are those of level P with that input.  So one
-  list of readings on realised *weighted profiles*, multisets of pairs (weight, value), serves
-  the three levels: with `WPPAt` (pairs of a weight and an individual power), `WTPAt` (pairs of
-  a weight and an individual trajectory power along a possible play) and `WLPAt` (pairs of a
-  weight and an individual long-term power).
-* **Readings** (namespace `Weighted`, each a predicate of its own): (P1a), (P1b), (P2), (P3a),
-  (P3b), (P4b), (P5e), (P6a), (P7a) on weighted profiles; `AxiomSplit` and `AxiomSplitWith`, a
-  group of weight `w₁ + w₂` against two groups of weights `w₁` and `w₂`; (P0a) and (P8b) on
-  models.  (P6a) and (P7a) compare entries of equal weight.
-* **Proved**: `Weighted.axiomP1a_atUnit` (the weighted (P1a) gives (P1a) for the unweighted
-  object), `Weighted.axiomSplit_eq`; the link (`toHumanModelW_weight`, `toHumanModelW_one`,
-  `weightsOK_iff`).
-* *Scope.* The readings on profiles, and those on models of the Round domain, are unchanged; the
-  realisations on the general layer are new.
+Moved from `Trial/Power/Axioms/Weighted.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with
+names, statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e).
 -/
 
 namespace SafeAgents

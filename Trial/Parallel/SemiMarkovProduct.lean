@@ -1,5 +1,6 @@
-import Trial.Power.SemiMarkovDomain
 import Trial.Parallel.TickProduct
+import SafeAgents.Power.Axioms.Common
+import SafeAgents.Power.Axioms.Objects
 
 /-!
 # Trial: the parallel products on the SemiMarkov domain (plan tasks 2.20 and 2.1 (b))

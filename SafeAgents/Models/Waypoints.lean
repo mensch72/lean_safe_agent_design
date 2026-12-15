@@ -1,23 +1,16 @@
 import SafeAgents.Core.Fin
 
 /-!
-# Trial: the kernel of the waypoint chain (plan task 2.1 (b))
+# The kernel of the waypoint chain
 
-The specification is Section 6.2 of `notes/power-axiomatics.md`.
+An event is a maximal run of moves that ends with a waypoint move. `EventGameForm.nextWaypointAt w σ
+x` is the law of the landing state of the first waypoint move from `x` under the state policy `σ`,
+every move weighted by `w`, written with the core's `EventGameForm.linValue`;
+`EventGameForm.nextWaypointAt_eq` is its defining equation.
 
-An *event* is a maximal run of moves that ends with a waypoint move.  The core has the kernel of
-single moves (`EventGameForm.stepAt`) but no named kernel of events.  This file adds it:
-`EventGameForm.nextWaypointAt w σ x` is the law of the landing state of the first waypoint move
-from `x` under the state policy `σ`, every move weighted by `w`.  For weights in `[0, 1]` it is a
-measure on the states of total mass at most 1; with the weight 1 on every move it is the
-undiscounted kernel.
-
-It is a linear metric with values in the measures on the states (`EventGameForm.linValue`, whose
-values may lie in any module): a waypoint move contributes the point mass at its landing state
-and ends the recursion, and every other move passes the value of its landing state on.  No new
-solver is needed.
-
-Not here: a computable form for the table evaluator.
+Moved from `Trial/Power/Waypoints.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
+statements, proofs and documentation comments unchanged. Specification: `notes/power-axiomatics.md`,
+Section 6.2.
 -/
 
 namespace SafeAgents

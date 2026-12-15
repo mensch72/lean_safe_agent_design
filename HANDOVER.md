@@ -116,6 +116,14 @@ proposed; the claims audit of Checkpoint 2 with 22 corrections applied (`ef6c7ce
 which disagrees with the first (private `drafts/q13-recount/`).
 **Checkpoint 2 passed, 14 December** (ruling 96): the user approved the freeze; the core
 interface version 0.1 is `SafeAgents` as at `1cf89b5`; note `checkpoints/CHECKPOINT-2.md`.
+**Phase A, step 1 done (15 December)**: the move of 914 reviewed declarations of the power strand
+into 37 library modules (`Axiomatics/Classical`, `Models/`, `Models/Domains/`, `Power/Axioms/`),
+unchanged (checked by the main session: 904 declaration blocks identical to their committed trial
+texts); gate 4040 declarations in `SafeAgents.*`, 2316 in `Trial.*`; note `notes/phase-a-move.md`;
+plan layout table amended (Section 7.3). Open from the move: whether the four named hypotheses in
+`Axiomatics/Classical`, implied by their sources but not stated exactly as there (rule 8a), may
+stay until Phase A replaces them (a question for the user). Next: S3P's findings on the trial
+statements, then the proofs step by step (`notes/phase-a-gac-ip.md`, Section 9).
 **Stage 3, Phase A started** (the user: "go on autonomously unless i need to decide anything").
 Plan task 3.8 aligned with rulings 82 to 85 (`9a40d9b`). **Running** (private briefs
 `drafts/briefs-2026-12-15/`, with `common-rules.md`): agent S3M, step 1 of Phase A, the move of

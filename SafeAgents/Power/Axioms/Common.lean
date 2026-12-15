@@ -1,84 +1,22 @@
-import Trial.Power.Objects
-import Trial.Power.Operations
+import SafeAgents.Models.Domains.Operations
 
 /-!
-# Trial: what the files of the axioms of part (e) share
+# What the axioms of the power strand share
 
-Part (e) of plan task 2.1 states the axioms of the EMPO paper as predicates on the abstract
-objects of `Trial/Power/Objects.lean`, every reading a predicate of its own (ruling 46).  This
-file has what the predicates need besides the models (`RoundModel`), the objects
-(`RoundGACObject` and the others) and the operations (`RoundModel.addGoal`, `addHuman`, `delay`,
-`prod`, `prodPolicy`, `RoundForm.HasHorizon`).  Nothing here is a metric.
+The trajectories of a round form and their laws (`RoundForm.restLaw`, `RoundForm.IsPlay`,
+`RoundForm.reachProb`, `RoundForm.hitLaw`), the laws of values and their comparisons (`valueLaw`,
+`RaisesLaw`, `cdf`, `NearLaw`, `DominatesLaw`, `NearList`, `NearProfile`), `SameHorizon`, the
+one-shot situations (`OneShotAt`, `OneShot`), `OnInputs`, and the discounted sum of a sequence
+(`discSum`). Nothing here is a metric.
 
-## What is here
-
-* `RoundDomain`, `roundDomain`, `SubDomain`, `Adm`: a domain, and the pairs of a model and a
-  policy of the robot over which every axiom quantifies; `GenDomain`, a domain on the general
-  layer (moved here from `Parallel.lean` on 14 December 2026, for `Weighted.lean`);
-* `RoundForm.restLaw`, `RoundForm.IsPlay`, `RoundForm.reachProb`: the law of the trajectories from a
-  state, the possible trajectories, and the probability that a set of states is reached;
-* `valueLaw`, `RaisesLaw`, `cdf`, `NearLaw`, `NearList`, `NearProfile`: the law of a value, and
-  the relations between laws, sequences and profiles of values in which "strictly increasing" and
-  "continuous" are written;
-* `RoundForm.hitLaw`: the law of the first time at which a set of states is visited;
-* `DominatesLaw`: first-order stochastic dominance, for a reading of "strictly increasing";
-* `SameHorizon`, `OneShotAt`, `OneShot`: the hypotheses on time horizons of the axioms about
-  products (ruling 5);
-* `OnInputs`: the alternative way of reading a dependence, as one function on a named set of
-  inputs in place of the pairs of inputs and values that models of the domain realise.
-
-## Conventions of the files of the axioms
-
-* Every predicate is stated over a linearly ordered field `K`; continuity is written with ε and
-  δ.  Logarithms and real powers occur only over ℝ (`FirstTheorems.lean`, `Findings.lean`).
-* An axiom with one reading keeps the bare name (`AxiomC3`); an axiom with two or more readings
-  has only lettered predicates (`AxiomC4a`, `AxiomC4b`), none of them a default.  Statements
-  compiled beside an axiom that are not readings of it keep codes of their own ((C3w), (CM),
-  (I6d), (I7o), (P5d), (P8o), (T8b), (L2b), (L5b)); corrected forms carry a suffix ((I7-S) is
-  `AxiomI7S`).  The suffix `On` marks the reading with `OnInputs`.
-* Each level has one relation that says what the models of the domain realise: `GACStep`,
-  `IPAt`, `PPAt`, `TPAt`, `LPAt`.  "The value depends only on the input" is read as: two
-  realised pairs with equal inputs have equal values (pooled over all models of the domain).
-* The objects of the Round domain take no discount rule.  On the general layer the rule is a
-  part of each object (ruling 57, applied on 14 December 2026; `notes/model-design.md`, Section
-  8.1a): the statements read the object's `rule` where they read a rule.
+Moved from `Trial/Power/Axioms/Common.lean` and `Trial/Power/Axioms/Paper.lean` in Phase A, step 1
+(`notes/phase-a-move.md`), with names, statements, proofs and documentation comments unchanged.
+Specification: plan task 2.1 (e).
 -/
 
 namespace SafeAgents
 
-/-! ### Domains and admissible pairs -/
-
-/-- **A domain**: a class of models of the type `RoundModel`, for all numbers of humans and all
-types of states, actions and labels.  The binders are strict-implicit, so that `𝒟 M` can be
-written and `𝒟` can be passed on as it is. -/
-abbrev RoundDomain (K : Type) : Type 1 :=
-  ∀ ⦃n : ℕ⦄ ⦃St Ar Ah Γ : Type⦄, RoundModel n St Ar Ah Γ K → Prop
-
-/-- **The Round domain as a type**: the models that satisfy the laws `RoundModel.WF`, among them
-coverage (G1). -/
-def roundDomain (K : Type) [Semiring K] [PartialOrder K] : RoundDomain K :=
-  fun _ _ _ _ _ M => M.WF
-
 variable {K : Type}
-
-/-- the domain `𝒟` is a part of the domain `𝒟'` -/
-def SubDomain (𝒟 𝒟' : RoundDomain K) : Prop :=
-  ∀ ⦃n : ℕ⦄ ⦃St Ar Ah Γ : Type⦄ (M : RoundModel n St Ar Ah Γ K), 𝒟 M → 𝒟' M
-
-/-- **A domain on the general layer**: a class of triples of a world model, a record whose goal
-sets are over the labels (aims are labels, as for listed goals) and a profile, for all
-signatures, labels and states.  The binders are strict-implicit, as in `RoundDomain`. -/
-abbrev GenDomain (K : Type) : Type 1 :=
-  ∀ ⦃S : GameSig⦄ ⦃Γ X : Type⦄, WorldModel S X K → HumanModel S (GoalSet Γ Γ X K) Γ X K →
-    Profile S K → Prop
-
-/-- **An admissible pair**: a model of the domain and a policy of its robot.  The axioms of the
-EMPO paper quantify over all goals and all policies; here the believed behaviour of the humans
-is part of the model (`cond` and `joint`, rulings 4, 22 and 26), and the robot's policy is the
-parameter (plan decision 13). -/
-def Adm [Semiring K] [PartialOrder K] (𝒟 : RoundDomain K) {n : ℕ} {St Ar Ah Γ : Type}
-    (M : RoundModel n St Ar Ah Γ K) (πr : St → FinDist K Ar) : Prop :=
-  𝒟 M ∧ IsPolicy M.robotMenu πr
 
 /-! ### Trajectories -/
 
@@ -194,5 +132,13 @@ statement about one function on a named set of inputs, not only about the inputs
 the domain realise. -/
 def OnInputs {α : Type} (R : α → K → Prop) (S : Set α) (Q : (α → K) → Prop) : Prop :=
   ∃ Φ : α → K, (∀ x v, R x v → x ∈ S ∧ Φ x = v) ∧ Q Φ
+
+end SafeAgents
+
+namespace SafeAgents
+
+/-- the discounted sum `∑_u γ^u x_u` of a sequence -/
+def discSum {K : Type} [Semiring K] (γ : K) (xs : List K) : K :=
+  (xs.mapIdx fun u x => γ ^ u * x).sum
 
 end SafeAgents

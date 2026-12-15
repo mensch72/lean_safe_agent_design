@@ -1,18 +1,16 @@
 import SafeAgents.Core.Fin
-import Trial.Models.Discount
+import SafeAgents.Models.Discount
 
 /-!
-# Trial: the world model (step 5 of the batch)
+# The world model
 
-The specification is `notes/model-design.md`, Section 4, as revised for ruling 38: the importance
-measure Ψ and the consistency of two weights (`MergedAlong`, Section 4.1); the world model as a
-record beside the event game form, with its laws and the mean duration of a move (Section 4.2).
-A world model has no time unit: time is measured on one scale in all models.
+The importance measure Ψ and the consistency of two weights (`MergedAlong`); the world model as a
+record beside the event game form, with its laws (`WorldModel.WF`) and the mean duration of a move.
+A world model has no time unit: time is measured on one scale in all models (ruling 38).
 
-* `GoalSet.trajectory_scale` (Section 4.1) needs the trajectory goal set and is in
-  `Trial/Models/Goals.lean`.
-* Choice of Section 11.1 that this file follows, as recommended there: Ψ is a weighted list, in a
-  record that extends the game form and is not a field of it (item 12).
+Moved from `Trial/Models/World.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with names,
+statements, proofs and documentation comments unchanged. Specification: `notes/model-design.md`,
+Section 4.
 -/
 
 namespace SafeAgents

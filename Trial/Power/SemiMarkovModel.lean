@@ -1,8 +1,14 @@
-import Trial.Power.SemiMarkovDomain
+import SafeAgents.Models.Domains.SemiMarkovModel
+import SafeAgents.Power.Axioms.Common
+import SafeAgents.Power.Axioms.Objects
 import Trial.Power.TickModel
 
 /-!
 # Trial: the SemiMarkov domain as a type, and the operations that change states (plan tasks 2.20
+
+Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
+file, unchanged, to `SafeAgents/Models/Domains/SemiMarkovModel.lean`. What stays here: the theorems
+whose proofs are left as `sorry`.
 and 2.1 (b))
 
 The specification is `notes/semi-markov-domain.md`, Sections 8.2 and 11.5.  As for the Tick
@@ -49,84 +55,11 @@ action and the humans' actions) and the landing.  Its interpretation is the imag
 
 namespace SafeAgents
 
-/-- a change of the state of the paper and of the recorded sub-moves of a state of a round -/
-def RoundState.map {St St' Ar Ah : Type} (f : St → St') (g : List Ah → List Ah) :
-    RoundState St Ar Ah → RoundState St' Ar Ah
-  | .round s => .round (f s)
-  | .mid s ar as => .mid (f s) ar (g as)
-
-/-- **A model of the SemiMarkov domain, as a type**: a model of the Round domain with the law of
-the wait of every round -/
-structure SemiMarkovModel (n : ℕ) (St Ar Ah Γ K : Type) extends RoundModel n St Ar Ah Γ K where
-  /-- the law of the wait of the round, read at the state before the landing of chance (the state
-  at which the round began, the robot's action, the humans' actions) and at the landing -/
-  wait : RoundState St Ar Ah → St → WaitLaw K
-
 namespace SemiMarkovModel
 
 variable {n : ℕ} {St Ar Ah Γ K : Type}
 
-/-- **The laws of a model of the SemiMarkov domain**: those of a model of the Round domain
-without coverage (weak coverage takes its place, as on the Tick domain), and well-formed laws of
-the waits -/
-structure WF [Semiring K] [PartialOrder K] (M : SemiMarkovModel n St Ar Ah Γ K) : Prop where
-  /-- the laws of the form -/
-  form : M.toRoundForm.WF
-  /-- no goal label of a human is listed twice -/
-  goals_nodup : ∀ h, (M.goals h).Nodup
-  /-- the believed behaviour under every listed goal is a joint law -/
-  cond_joint : ∀ h, ∀ g ∈ M.goals h, M.toRoundForm.IsJoint (M.cond h g)
-  /-- so is the believed behaviour when no goal is conditioned on -/
-  joint_joint : M.toRoundForm.IsJoint M.joint
-  /-- the laws of the waits are well-formed -/
-  wait_wf : ∀ y s', (M.wait y s').WF
-
-/-- **a clock**: the wait of the round from `s` has the fixed duration `dur s ≥ 0`, and `clock`
-rises by it along every transition -/
-structure HasClock [Semiring K] [PartialOrder K] (M : SemiMarkovModel n St Ar Ah Γ K)
-    (dur clock : St → K) : Prop where
-  /-- durations are not negative -/
-  dur_nonneg : ∀ s, 0 ≤ dur s
-  /-- the clock rises by the duration -/
-  clock_step : ∀ s, M.terminal s = false → ∀ ar ∈ M.robotMenu s, ∀ as,
-    M.toRoundForm.JointAction s as → ∀ s', (M.trans s ar as).Charges s' →
-      clock s' = clock s + dur s
-  /-- the wait of the round from `s` is fixed at its start -/
-  wait_eq : ∀ s ar as s', M.wait (.mid s ar as) s' = WaitLaw.fixed (dur s)
-
 variable [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
-
-/-- **the interpreted game form**: the image `RoundForm.toGame` of the form, in which the landing
-of chance has the law of the wait of its round, and every other move takes no time -/
-def toGame [Semiring K] (M : SemiMarkovModel n St Ar Ah Γ K) :
-    EventGameForm M.toRoundForm.sig (RoundState St Ar Ah) K :=
-  { M.toRoundForm.toGame with
-    hold := fun m =>
-      if m.e = RoundMover.chance then M.wait m.src m.dst.base else WaitLaw.none }
-
-/-- the world model: the interpreted form and the weight on the states at which a round starts -/
-def toWorld [Semiring K] (M : SemiMarkovModel n St Ar Ah Γ K) :
-    WorldModel M.toRoundForm.sig (RoundState St Ar Ah) K :=
-  { M.toGame with importance := M.weight.map RoundState.round }
-
-/-- the record: that of its model of the Round domain -/
-def toHumanModel [Field K] [DecidableEq K] (M : SemiMarkovModel n St Ar Ah Γ K) :
-    HumanModel M.toRoundForm.sig (GoalSet Γ Γ (RoundState St Ar Ah) K) Γ (RoundState St Ar Ah) K :=
-  M.toRoundModel.toHumanModel
-
-/-- the move that ends a round has the law of the wait of the round -/
-theorem toGame_hold_waypoint [Semiring K] (M : SemiMarkovModel n St Ar Ah Γ K)
-    (m : Move M.toRoundForm.sig (RoundState St Ar Ah)) (h : M.toGame.wp m.e m.y = true) :
-    M.toGame.hold m = M.wait m.src m.dst.base := by
-  have : m.e = RoundMover.chance := by simpa [toGame, RoundForm.toGame] using h
-  simp [toGame, this]
-
-/-- the sub-moves before it take no time -/
-theorem toGame_hold_sub [Semiring K] (M : SemiMarkovModel n St Ar Ah Γ K)
-    (m : Move M.toRoundForm.sig (RoundState St Ar Ah)) (h : M.toGame.wp m.e m.y = false) :
-    M.toGame.hold m = WaitLaw.none := by
-  have : m.e ≠ RoundMover.chance := by simpa [toGame, RoundForm.toGame] using h
-  simp [toGame, this]
 
 /-- **the image lies in the SemiMarkov domain**: the witnesses are the robot, the humans in their
 order and the states of stage 0 -/
@@ -145,81 +78,7 @@ theorem toWorld_timed [Field K] [LinearOrder K] [IsStrictOrderedRing K]
       fun y => clock y.base + dur y.base := by
   sorry
 
-/-! ### The models of the Round and Tick domains -/
-
-/-- **a model of the Round domain** as a model of the SemiMarkov domain: every wait has the
-duration 1; no horizon is needed -/
-def ofRound [One K] (M : RoundModel n St Ar Ah Γ K) : SemiMarkovModel n St Ar Ah Γ K :=
-  { M with wait := fun _ _ => WaitLaw.fixed 1 }
-
-/-- on a model of the Round domain the interpretation is the image of `RoundForm.toGame` -/
-theorem ofRound_toGame [Semiring K] (M : RoundModel n St Ar Ah Γ K) :
-    (ofRound M).toGame = M.toRoundForm.toGame := rfl
-
-omit [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah] in
-/-- a well-formed model of the Round domain gives a well-formed model of the SemiMarkov domain -/
-theorem ofRound_wf [Semiring K] [PartialOrder K] [IsOrderedRing K] {M : RoundModel n St Ar Ah Γ K}
-    (hM : M.WF) : (ofRound M).WF :=
-  ⟨hM.form, hM.goals_nodup, hM.cond_joint, hM.joint_joint,
-    fun _ _ => WaitLaw.fixed_wf zero_le_one⟩
-
-/-- **a model of the Tick domain** as a model of the SemiMarkov domain: the wait of the round from
-`s` has the fixed duration of the round -/
-def ofTick [One K] [Zero K] (M : TickModel n St Ar Ah Γ K) : SemiMarkovModel n St Ar Ah Γ K :=
-  { M.toRoundModel with wait := fun y _ => WaitLaw.fixed (if M.dur y.base then 1 else 0) }
-
-/-- on a model of the Tick domain the interpretation is `TickModel.toGame` -/
-theorem ofTick_toGame [Semiring K] (M : TickModel n St Ar Ah Γ K) :
-    (ofTick M).toGame = M.toGame := rfl
-
-omit [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah] in
-/-- a well-formed model of the Tick domain gives a well-formed model of the SemiMarkov domain -/
-theorem ofTick_wf [Semiring K] [PartialOrder K] [IsOrderedRing K] {M : TickModel n St Ar Ah Γ K}
-    (hM : M.WF) : (ofTick M).WF :=
-  ⟨hM.form, hM.goals_nodup, hM.cond_joint, hM.joint_joint, fun _ _ =>
-    WaitLaw.fixed_wf (by split_ifs <;> simp)⟩
-
-omit [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah] in
-/-- a model of the Tick domain has a clock: its durations and its time, cast into the scalars -/
-theorem ofTick_hasClock [Ring K] [PartialOrder K] [IsOrderedRing K]
-    {M : TickModel n St Ar Ah Γ K} (hM : M.WF) :
-    (ofTick M).HasClock (fun s => (M.durZ s : K)) fun s => (M.clock s : K) where
-  dur_nonneg := fun s => by unfold TickModel.durZ; split_ifs <;> simp
-  clock_step := fun s hs ar har as has s' hs' => by
-    have := hM.clock_step s hs ar har as has s' hs'
-    simp only [this, Int.cast_add]
-  wait_eq := fun s ar as s' => by
-    simp only [ofTick, TickModel.durZ, RoundState.base]
-    split_ifs with hd <;> simp [hd]
-
-/-! ### A model of the Tick domain with no time
-
-The laws of the round structure of the operations are those of the Tick domain: a model of the
-SemiMarkov domain read as a model of the Tick domain whose rounds all have the duration 0 and
-whose clock is 0 meets the law of the clock, so `TickModel.delay_wf` and `TickModel.insertCopy_wf`
-give the laws of the round structure. -/
-
-/-- the model of the Tick domain with the round structure of `M`, every duration 0 and the clock
-0 -/
-def toTick0 (M : SemiMarkovModel n St Ar Ah Γ K) : TickModel n St Ar Ah Γ K :=
-  { M.toRoundModel with dur := fun _ => false, clock := fun _ => 0 }
-
-omit [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah] in
-theorem toTick0_wf [Semiring K] [PartialOrder K] {M : SemiMarkovModel n St Ar Ah Γ K}
-    (hM : M.WF) : M.toTick0.WF :=
-  ⟨hM.form, hM.goals_nodup, hM.cond_joint, hM.joint_joint, fun _ _ _ _ _ _ _ _ => by
-    simp [toTick0, TickModel.durZ]⟩
-
 /-! ### Adding a human -/
-
-/-- **adding a human** whose actions the transition kernel and the waits do not read (a
-bystander), as `RoundModel.addHuman` -/
-def addHuman {Γ' : Type} (M : SemiMarkovModel n St Ar Ah Γ K) (menu : St → List Ah)
-    (goals' : List Γ') (target' : Γ' → St → Bool)
-    (cond' : Fin (n + 1) → Γ ⊕ Γ' → St → FinDist K (List Ah))
-    (joint' : St → FinDist K (List Ah)) : SemiMarkovModel (n + 1) St Ar Ah (Γ ⊕ Γ') K :=
-  { M.toRoundModel.addHuman menu goals' target' cond' joint' with
-    wait := fun y s' => M.wait (y.map id (List.take n)) s' }
 
 /-- **adding a human keeps weak coverage**, under the hypotheses of `TickModel.addHuman_weak` -/
 theorem addHuman_weak {Γ' : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
@@ -243,28 +102,6 @@ theorem addHuman_weak {Γ' : Type} [Field K] [LinearOrder K] [IsStrictOrderedRin
   sorry
 
 /-! ### A delay -/
-
-/-- **a delay before the state `s₀`**: a new state `none` in no goal, whose round has the single
-actions `ar` and `ah`, waits with the law `l` and leads to `s₀` for sure (as `RoundModel.delay`) -/
-def delay [One K] (M : SemiMarkovModel n St Ar Ah Γ K) (s₀ : St) (ar : Ar) (ah : Ah)
-    (l : WaitLaw K) : SemiMarkovModel n (Option St) Ar Ah Γ K :=
-  { M.toRoundModel.delay s₀ ar ah with
-    wait := fun y s' =>
-      match y.base, s' with
-      | some _, some s' => M.wait (y.map (fun s => s.getD s₀) id) s'
-      | _, _ => l }
-
-omit [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah] in
-/-- **a delay keeps the laws** if its law is well-formed -/
-theorem delay_wf [Semiring K] [PartialOrder K] [IsOrderedRing K]
-    {M : SemiMarkovModel n St Ar Ah Γ K} (hM : M.WF) (s₀ : St) (ar : Ar) (ah : Ah)
-    {l : WaitLaw K} (hl : l.WF) : (M.delay s₀ ar ah l).WF := by
-  have h := TickModel.delay_wf (toTick0_wf hM) s₀ ar ah false
-  refine ⟨h.form, h.goals_nodup, h.cond_joint, h.joint_joint, fun y s' => ?_⟩
-  simp only [delay]
-  split
-  · exact hM.wait_wf _ _
-  · exact hl
 
 /-- **a delay keeps weak coverage**, as `TickModel.delay_weak` -/
 theorem delay_weak [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
@@ -303,33 +140,6 @@ theorem delay_cap [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq
   sorry
 
 /-! ### The time refinement: inserting a copy -/
-
-/-- **inserting a copy** (the time refinement (R0)): before each start state `s` with `A s` an
-event of duration 0 with one outcome to a copy `(s, true)` of `s`, as `TickModel.insertCopy`; the
-copy has the waits of `s` -/
-def insertCopy [One K] [Zero K] (M : SemiMarkovModel n St Ar Ah Γ K) (A : St → Bool) (ar : Ar)
-    (ah : Ah) : SemiMarkovModel n (St × Bool) Ar Ah Γ K :=
-  { (M.toTick0.insertCopy A ar ah).toRoundModel with
-    wait := fun y s' =>
-      if TickModel.refined A y.base then WaitLaw.fixed 0 else M.wait (y.map Prod.fst id) s'.1 }
-
-omit [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah] in
-/-- **the copy rule**: the original and the copy of a state lie in the goals of the state -/
-theorem insertCopy_target [One K] [Zero K] (M : SemiMarkovModel n St Ar Ah Γ K) (A : St → Bool)
-    (ar : Ar) (ah : Ah) (g : Γ) (s : St) (b : Bool) :
-    (M.insertCopy A ar ah).target g (s, b) = M.target g s := rfl
-
-omit [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah] in
-/-- **inserting copies keeps the laws** -/
-theorem insertCopy_wf [Semiring K] [PartialOrder K] [IsOrderedRing K]
-    {M : SemiMarkovModel n St Ar Ah Γ K} (hM : M.WF) (A : St → Bool) (ar : Ar) (ah : Ah) :
-    (M.insertCopy A ar ah).WF := by
-  have h := TickModel.insertCopy_wf (toTick0_wf hM) A ar ah
-  refine ⟨h.form, h.goals_nodup, h.cond_joint, h.joint_joint, fun y s' => ?_⟩
-  simp only [insertCopy]
-  split_ifs
-  · exact WaitLaw.fixed_wf le_rfl
-  · exact hM.wait_wf _ _
 
 /-- **inserting copies keeps weak coverage**, with the transported robot policy -/
 theorem insertCopy_weak [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
