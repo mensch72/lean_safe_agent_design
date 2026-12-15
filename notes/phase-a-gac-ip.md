@@ -330,13 +330,13 @@ move prevails.
 
 | Step | Declarations | Needs | Lines |
 |---|---|---|---|
-| F1 | `lagSign` (Section 3 (G)) | Mathlib | 100 |
-| F2 | `jensen_affine_Icc`: continuous Jensen on an interval is affine | Mathlib | 120 |
-| F3 | `halfLine_affine` (Section 6, step 4) | Mathlib | 100 |
+| F1 | `lagSign`, `lagSign_le_iff`, `sign_sub_eq_of_lt_iff` (Section 3 (G)) [proved] | Mathlib | 145 |
+| F2 | `jensen_affine_Icc`: continuous Jensen on an interval is affine [proved] | Mathlib | 35 |
+| F3 | `halfLine_affine` (Section 6, step 4) [proved] | F2 | 40 |
 | F4 | `logOuter_of_multipliers` (Section 5.1, steps 2 to 4) | `AdditiveOuter` | 200 |
 | F5 | lotteries: the extension `T`, the image of the expectations | Mathlib | 200 |
 | F6 | replacement of a common part, by a coupling | F5 | 150 |
-| F7 | transfers give strict convexity (Section 5.3) | Mathlib | 100 |
+| F7 | `strictConvexOn_Icc_of_transfer` (Section 5.3) [proved] | Mathlib | 55 |
 | R0 | `prodStatic_wf`, `gadget_wf` | `Models/` | 350 |
 | R1 | R1 to R4 and their well-formedness | R0 | 700 |
 | R2 | `GACSim` and its four instances | R1 | 350 |
@@ -349,7 +349,14 @@ move prevails.
 | T6 | `FirstTheoremIP34E` | F2, F3, T3, T5 | 350 |
 | T7 | `FindingIPZEmpty`: Section 7, on the general layer | the product | 300 |
 
-Total about 5 000 lines; GAC (F1, F5, F6, R1 to R3, T1) about 2 100. T2 needs `FindingI6aEmpty`
+F1 to F3 and F7 are in `SafeAgents/Axiomatics/Steps.lean` (15 December 2026; 474 lines with the
+shared part: a maximum principle, the gap to the chord, and Jensen's theorem on an interval,
+`convexOn_Icc_of_midpoint` and `strictConvexOn_Icc_of_midpoint`, which Mathlib lacks). F3 goes
+through F2 (one shift by `T > max s₀ 0` gives Jensen's equation on every `[0, R]`); F7 takes one
+transfer and one limit at the midpoint, then the strict maximum principle, not the route of
+Section 5.3, and also gives step 7 of Section 6 (`ζ > 1`). Without continuity F7 fails (by hand:
+`x² + A x` with `A` additive and not linear). Step T6, step 3, still has to supply the continuity
+of `ψ_c` before F2 applies. Total about 5 000 lines; GAC (F1, F5, F6, R1 to R3, T1) about 2 100. T2 needs `FindingI6aEmpty`
 and `FindingProfileHasOne` (both `sorry` now; about 100 lines). T2 and T4 are stated for every `C`
 with (C1a) to (C6a); that the statements they refute are false needs one such `C`, the paper's
 capability (T5). After review (rule 37): the
