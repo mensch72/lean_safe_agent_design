@@ -137,6 +137,14 @@ instances, `gacCurve`, `gacGap` (γ_C), `gacValues` (V₀) and `LemmaV1` to `Lem
 `Power/Axioms/Realise.lean`; the axioms of level C are arguments; gate 4392 declarations in
 `SafeAgents.*`. Departures from the note (listed in its Section 9): V4 needs no
 `FindingProfileHasOne`; V5 holds for every well-formed second component. Next: T1 to T7.
+**Running** (private briefs `drafts/briefs-2026-12-15/brief-s3{g,i,t,s}.md`): S3G, T1
+(`FirstTheoremGAC` moves to a new `Power/Axioms/FirstGAC.lean` with its proof); S3I, T3 and the
+corrected part 2 (`FirstTheoremIP4SRound` moves to a new `Power/Axioms/FirstIP.lean`); S3T, T5
+(`PaperCSatisfies`, proved in the trial, `Trial/Power/Axioms/PaperC.lean`, since the paper's
+formulas stay there until Phase B); S3S, the statements of T2, T4 and T7 in a new
+`Trial/Power/Axioms/Counters.lean`, for review by the main session before their proofs (rule 37).
+Then T6 (needs T3 and T5) and the proofs of T2, T4, T7. A proved claim `X : Prop` gets the
+theorem `x` (first letter in lower case), e.g. `firstTheoremGAC : FirstTheoremGAC`.
 **Stage 3, Phase A started** (the user: "go on autonomously unless i need to decide anything").
 Plan task 3.8 aligned with rulings 82 to 85 (`9a40d9b`). **Running** (private briefs
 `drafts/briefs-2026-12-15/`, with `common-rules.md`): agent S3M, step 1 of Phase A, the move of
