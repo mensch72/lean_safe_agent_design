@@ -2396,6 +2396,16 @@ for the different numbers of entries 1 glue is not checked. The counter-model fa
 does not refute the candidate. On the SemiMarkov domain the first part is stated as ruling 82 (c)
 asks.
 
+### Ruling 98. The conclusion of the second part of Proposition 2 on the Round domain (point 2 of Section 11 of `notes/phase-a-gac-ip.md`)
+
+Ruled on 15 December 2026. Shown that on the Round domain the inner function of `FirstTheoremIP4S`
+part 2 cannot be strictly convex on all of `[0, 1]` (the note's Section 5.2, by hand: no
+capability between `γ_C` and 1 occurs, so (I5) says nothing there, and a counterexample meets
+every hypothesis), the user chose "Convex where it matters": on the Round domain the conclusion
+is the logarithmic form with `φ` strictly convex on `[0, c]` for every capability `c < 1` that
+occurs, that is on `[0, γ_C]` (the note's Section 5.3, a proof by hand). The printed conclusion is
+kept for the SemiMarkov domain, where it is expected to hold (a sketch).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

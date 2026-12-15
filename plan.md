@@ -4741,6 +4741,8 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   workflow below: the paper's setting first, then the SemiMarkov domain.
   On the Round domain (I1) to (I4) do not give the separable form; the finding is recorded and a
   candidate with (I7-S) added is stated, open (ruling 97; `notes/phase-a-gac-ip.md`, Section 4).
+  The second part concludes there strict convexity on `[0, c]` for every capability `c < 1` that
+  occurs, the printed form on the SemiMarkov domain (ruling 98).
   (b) The abstract objects: each level as a function on the models of the domain, with no formula
   (task 2.1 (c)); that a level reads only what the level below delivers is an axiom ((I1), (P0),
   (T1), (L1)), not part of its type. And the operations on models that the axioms speak about

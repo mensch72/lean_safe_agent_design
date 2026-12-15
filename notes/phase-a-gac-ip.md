@@ -211,7 +211,7 @@ against `φ′ 1 = 1`. With the paper's capability and `γ_h = 1/4`: `φ x = 8 x
 
 ### 5.3 Part 2 corrected [by hand]
 
-*Candidate conclusion* [proposed]: `IPLogForm` with `φ` strictly convex on `[0, c]` for every
+*Candidate conclusion* [adopted for the Round domain, ruling 98]: `IPLogForm` with `φ` strictly convex on `[0, c]` for every
 capability `c < 1` that occurs (on the Round domain: on `[0, γ_C]`). Proof: (I5a) on the realised
 profiles `{1, x, y}` and continuity give `φ(m − δ) + φ(m + δ) ≥ 2 φ m` on `[0, γ_C]`, so `φ` is
 convex there; if it were affine on a subinterval, a transfer inside it would keep `∑ φ`, against
@@ -392,3 +392,4 @@ a proof.
    `[0, c]` for every capability `c < 1` that occurs (Section 5.3; holds by hand); (b) no part 2
    on the Round domain, part 2 only on the SemiMarkov domain. Recommendation: (a): it keeps what
    (I5) says about the capabilities that occur, and its proof is short.
+   *Decided* (ruling 98, 15 December 2026): (a).
