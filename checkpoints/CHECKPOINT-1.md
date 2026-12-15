@@ -54,12 +54,12 @@ a non-zero weight (`FinDist.Charges`).
 
 - **1.1 Finite distributions.** Two layers (L1): `Meas K α = α →₀ K` with kernels, and weighted
   lists `FinDist` with the denotation `FinDist.toFinsupp`; agreement lemmas for each operation
-  (for example `SafeAgents.FinDist.toFinsupp_bind` (`SafeAgents/Core/Dist/FinDist.lean:548`),
-  `SafeAgents.FinDist.expect_toFinsupp` (`SafeAgents/Core/Dist/FinDist.lean:537`),
-  `SafeAgents.FinDist.toFinsupp_mapK` (`SafeAgents/Core/Dist/FinDist.lean:617`)); the laws as
+  (for example `SafeAgents.FinDist.toFinsupp_bind` (`SafeAgents/Core/Dist/FinDist.lean:805`),
+  `SafeAgents.FinDist.expect_toFinsupp` (`SafeAgents/Core/Dist/FinDist.lean:794`),
+  `SafeAgents.FinDist.toFinsupp_mapK` (`SafeAgents/Core/Dist/FinDist.lean:874`)); the laws as
   predicates, with the converses under non-negativity,
-  `SafeAgents.FinDist.isProb_iff_toFinsupp` (`SafeAgents/Core/Dist/FinDist.lean:651`) and
-  `SafeAgents.FinDist.isSubProb_iff_toFinsupp` (`SafeAgents/Core/Dist/FinDist.lean:655`).
+  `SafeAgents.FinDist.isProb_iff_toFinsupp` (`SafeAgents/Core/Dist/FinDist.lean:908`) and
+  `SafeAgents.FinDist.isSubProb_iff_toFinsupp` (`SafeAgents/Core/Dist/FinDist.lean:912`).
 - **1.2 The event game form** and its well-formedness `EventGameForm.WF`, with a checker,
   `SafeAgents.EventGameForm.wfB_iff` (`SafeAgents/Core/Fin.lean:327`); as in the sketch of Stage 0.
 - **1.3 Profiles and closing a model.** For a well-formed form and a legal profile the closed
