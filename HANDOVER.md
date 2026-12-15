@@ -132,7 +132,9 @@ the trial statements (missing Q1 to Q3 hypotheses, level-C hypotheses, `σ.Adm` 
 commit S3M; the proofs step by step (note Section 9). **Running** also, from 15 December: agent
 S3F, the steps F1 to F3 and F7 of the note's Section 9 (Mathlib only), in the new file
 `SafeAgents/Axiomatics/Steps.lean`, not yet imported by any root file (private brief
-`drafts/briefs-2026-12-15/brief-s3f.md`, progress `drafts/task-s3f/PROGRESS.md`). Open design points: the
+`drafts/briefs-2026-12-15/brief-s3f.md`, progress `drafts/task-s3f/PROGRESS.md`). **Side project** (the user, 15 December): the project browser,
+design `notes/browser-design.md` (`a679ae6`); agent BRW implements it in `tools/browser/` (private
+brief `drafts/briefs-2026-12-15/brief-browser.md`, progress `drafts/task-browser/PROGRESS.md`). Open design points: the
 exchange between L and the steerability term (ruling 91, open), the CIRL example's hard rule
 (ruling 88). History of the checkpoint:
 **Checkpoint 2, 14 December: questions asked** (private `drafts/checkpoint-2/questions.md`). K1
