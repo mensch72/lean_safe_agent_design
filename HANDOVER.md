@@ -726,6 +726,11 @@ The agents' prompts and paths refer to `/home/user/stage0/`, hence the link.
 
 - No axiom is required, kept, dropped, wanted or chosen (ruling 46; plan rule 41; see the top of
   this file). The user has had to repeat this many times; do not make them repeat it again.
+- Defects with a proper repair (the user, 15 December 2026: "in similar cases, always repair
+  things properly immediately without asking"): a drafting slip, a statement that holds only
+  emptily by mistake, a missing hypothesis that the plan or a ruling already settles, and the like
+  are repaired at once and reported afterwards; ask only where the repair is a genuine choice that
+  no rule, ruling or the plan settles.
 - `notes/normative-parameters.md` (the user, 10 December 2026): whenever a theorem, or a result
   on paper, proves a functional form that leaves a parameter, a function or another normative
   choice free, update its row in the same commit, naming the theorem and its status.
