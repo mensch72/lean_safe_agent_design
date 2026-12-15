@@ -130,7 +130,13 @@ Next: the proofs step by step (`notes/phase-a-gac-ip.md`, Section 9: R0 to R3, t
 `Axiomatics/Steps.lean`; F5 `lotteryRep_gap` (the map `T` is `gapRetract`) and F6
 `replace_common_part`, with the second part of item (G), `lotteryIndep_of_replace`, in the new
 `Axiomatics/Lotteries.lean`; standard axioms, the named hypotheses as arguments; the note's
-Section 9 updated. All F steps are now proved. **Running**: agent S3R, R0 to R3.
+Section 9 updated. All F steps are now proved. **R0 to R3 done (15 December, agent S3R)**: the
+closure lemmas `prodStatic_wf`, `gadget_wf` in `Power/Axioms/Gadgets.lean` (beside the
+operations; `Models/` cannot import that layer); the models R1 to R4, `GACSim` with five
+instances, `gacCurve`, `gacGap` (γ_C), `gacValues` (V₀) and `LemmaV1` to `LemmaV5` in the new
+`Power/Axioms/Realise.lean`; the axioms of level C are arguments; gate 4392 declarations in
+`SafeAgents.*`. Departures from the note (listed in its Section 9): V4 needs no
+`FindingProfileHasOne`; V5 holds for every well-formed second component. Next: T1 to T7.
 **Stage 3, Phase A started** (the user: "go on autonomously unless i need to decide anything").
 Plan task 3.8 aligned with rulings 82 to 85 (`9a40d9b`). **Running** (private briefs
 `drafts/briefs-2026-12-15/`, with `common-rules.md`): agent S3M, step 1 of Phase A, the move of

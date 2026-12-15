@@ -52,8 +52,9 @@ this note. The restricted scaling result that `FirstTheoremIP34E` needs is prove
 Fix `C : RoundGACObject ℝ` with (C2a), (C3), (C4a) and (C5a) on the Round domain. By (C4a) a
 realised law `ℓ` has one capability; call it `Φ ℓ`.
 
-**Models** [proposed; well-formedness to be proved]. All have one human, one robot action, and
-a goal `g₀` that contains every state, for coverage.
+**Models** [proved in Lean, with their well-formedness: `SafeAgents/Power/Axioms/Realise.lean`;
+the departures in Lean are listed in Section 9]. All have one human, one robot action, and a
+goal `g₀` that contains every state, for coverage.
 
 - R1, `succModel q` for `q ∈ [0, 1]`: a root `s` moves to the goal state `w` with probability `q`
   and to the terminal state `z` otherwise; the goal `g = {w}`. The law at `s` for `g` is
@@ -68,11 +69,11 @@ a goal `g₀` that contains every state, for coverage.
 - R4, `staticModel k`: one state `t`, terminal, in `k ≥ 1` goals. The profile at `t` is `k`
   entries 1.
 
-**Closure lemmas** of the operations that the axioms use: `RoundModel.addGoal_wf` exists
-[proved in Lean]; `prodStatic_wf` and `gadget_wf` are to be proved (`Gadgets.lean` states
-neither).
+**Closure lemmas** of the operations that the axioms use: `RoundModel.addGoal_wf`,
+`RoundModel.prodStatic_wf` and `RoundModel.gadget_wf` [proved in Lean; the last two in
+`Gadgets.lean`, beside their operations].
 
-**Simulation lemma** `GACSim` [by hand]: if a map `ψ` from the states of `M` reachable from `s`
+**Simulation lemma** `GACSim` [proved in Lean, in the form of Section 9]: if a map `ψ` from the states of `M` reachable from `s`
 to those of `M'` keeps terminality, maps the goal `g` to `g'` (`target g' (ψ x) = target g x`) and
 the step law under `cond h g` to that under `cond h' g'`, then the capabilities agree:
 `C(M', g', ψ x) = C(M, g, x)`. Proof: by induction on the rank; (C3) in the goal, (C2a) at
@@ -81,7 +82,7 @@ the induction hypothesis. Instances: the old goals under `addGoal` (identity), t
 `prodStatic` with a second state in the second goal (`ψ x = (x, t₂)`), the old states under
 `gadget`, and the branches of R2 and R3 against R1.
 
-**Lemma V** [by hand].
+**Lemma V** [proved in Lean: `LemmaV1` to `LemmaV5`].
 
 - V1. `c(q) := Φ(q δ₁ + (1 − q) δ₀)`, realised by R1, has `c 0 = 0` ((C2a)), `c 1 =: γ_C < 1`
   (the strict part of (C3)), is strictly increasing (the monotone part of (C5a): mass `q′ − q`
@@ -95,7 +96,8 @@ the induction hypothesis. Instances: the old goals under `addGoal` (identity), t
   lead from `δ₀` to `ℓ` and from `ℓ` to `δ₁`, through laws on `V₀`, realised by V2; so
   `0 = Φ δ₀ ≤ Φ ℓ ≤ Φ δ₁ = γ_C`.
 - V4. Every multiset `{1} + m` with `m` on `V₀` is a realised profile (R3), and every realised
-  profile is of this form (V3 and `FindingProfileHasOne`).
+  profile is of this form (V3, with the entry 1 from coverage and (C3); `FindingProfileHasOne`
+  is not needed).
 - V5. With a static second component in `k` goals of the human at its state, the profile of the
   product `prodStatic` at `(s, t₂)` is `k` copies of the profile at `s`, plus entries 0 (`GACSim`,
   and (C2a) for the pair goals whose second part does not hold at `t₂`).
@@ -338,10 +340,10 @@ move prevails.
 | F5 | lotteries: `T` (`gapRetract`), `lotteryRep_gap` [proved] | `QuasiArithRepLottery` | 270 |
 | F6 | `replace_common_part`, `lotteryIndep_of_replace` [proved] | F1, F5 | 270 |
 | F7 | `strictConvexOn_Icc_of_transfer` (Section 5.3) [proved] | Mathlib | 55 |
-| R0 | `prodStatic_wf`, `gadget_wf` | `Models/` | 350 |
-| R1 | R1 to R4 and their well-formedness | R0 | 700 |
-| R2 | `GACSim` and its four instances | R1 | 350 |
-| R3 | V1 to V5 | R1, R2 | 300 |
+| R0 | `prodStatic_wf`, `gadget_wf` [proved] | `Models/` | 350 |
+| R1 | R1 to R4 and their well-formedness [proved] | R0 | 700 |
+| R2 | `GACSim` and its four instances [proved] | R1 | 350 |
+| R3 | V1 to V5 [proved] | R1, R2 | 300 |
 | T1 | `FirstTheoremGAC` (a theorem of that statement) | F1, F5, F6, R3 | 300 |
 | T2 | `FindingIPLexCounter`: Section 4 | R3, `FindingI6aEmpty` | 300 |
 | T3 | `logOuter`: C axioms, separable form, (I7-S) give `IPLogForm` | F4, R3 | 200 |
@@ -385,6 +387,26 @@ the expectation and mixtures).
   capability of a law on `V₀` (each realised, V2): the monotone part of (C5a) between sure
   outcomes, its continuous part on the sure outcomes in `[0, γ_C]` and along mixtures, and
   (C6a); F6 and F5 then give `f` and `F`.
+
+R0 is in `SafeAgents/Power/Axioms/Gadgets.lean` (about 100 lines), beside `prodStatic` and
+`gadget`, which the move placed there; `SafeAgents/Models/` cannot import that layer. R1 to R3
+are in `SafeAgents/Power/Axioms/Realise.lean` (15 December 2026; standard axioms; 1 135 lines).
+The axioms of the level C are arguments.
+
+- R1: `succModel`, `lawModel`, `profileModel`, `staticModel`, each with `_wf` (and `_adm`, or
+  `staticModel_isStatic`). The goal `g₀` is `none`. `lawModel ℓ qOf` takes a probability law `ℓ`
+  with finite support; every value `v ≠ 1`, 0 included, leads to a branch `br q`, `q ∈ [0, 1]`,
+  so every state has a probability law. `profileModel` gives the human one more action, `none`,
+  believed under `g₀`, so that its menu is not empty when `n = 0`.
+- R2: `GACSim` asks the agreement on a set `R` of states that contains the states charged by the
+  step laws from `R`, and the step laws only at states outside the goal that are not terminal.
+  Instances: `GACSim.addGoal`, `GACSim.prodStatic`, `GACSim.gadget`, and for the branches
+  `GACSim.lawBranch` (R2) and `GACSim.profileBranch` (R3); each takes `R` all states.
+- R3: `LemmaV1` to `LemmaV5`, with `gacCurve` (`c`), `gacGap` (`γ_C`), `gacValues` (`V₀`) and
+  `gacInv`, a right inverse of `c` on `[0, γ_C]`. V1 uses (C2a), (C3) and (C5a), V5 (C2a), (C3)
+  and (C4a), V2 to V4 all four. V4 takes the entry 1 from coverage and (C3), not from
+  `FindingProfileHasOne`. V5 holds for every well-formed second component, static or not, with
+  `k = goalCount h t₂`, since the product never moves it.
 
 Total about 5 000 lines; GAC (F1, F5, F6, R1 to R3, T1) about 2 100. T2 needs `FindingI6aEmpty`
 and `FindingProfileHasOne` (both `sorry` now; about 100 lines). T2 and T4 are stated for every `C`

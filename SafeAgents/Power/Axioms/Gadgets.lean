@@ -5,7 +5,8 @@ import SafeAgents.Models.Domains.Operations
 
 The corrected forms of the composition and delay axioms (the user's review of 13 December 2026) need
 two operations on `RoundModel` that `SafeAgents/Models/Domains/Operations.lean` does not have. They
-are defined here, beside the axioms that use them; nothing is proved about them.
+are defined here, beside the axioms that use them, with their closure lemmas `prodStatic_wf` and
+`gadget_wf` (Phase A, step R0 of `notes/phase-a-gac-ip.md`, Section 9).
 
 Moved from `Trial/Power/Axioms/Gadgets.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with
 names, statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e).
@@ -52,6 +53,23 @@ def prodStatic [Mul K] (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K) (M₂ : R
 /-- the robot's policy on the product with a static model: that of the first component -/
 def staticPolicy {St₂ : Type} (π₁ : St₁ → FinDist K Ar₁) : St₁ × St₂ → FinDist K Ar₁ :=
   fun s => π₁ s.1
+
+/-- **the product with a static model does not lead out of the Round domain**: the laws of the
+form and the believed behaviours are those of the first component, the goal lists are products of
+lists without repetitions, and a pair of goals that contain the two states covers the pair.  The
+second component need not be static. -/
+theorem prodStatic_wf [Semiring K] [PartialOrder K] (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K)
+    (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) (h₁ : M₁.WF) (h₂ : M₂.WF) : (M₁.prodStatic M₂).WF := by
+  refine ⟨⟨fun s hs => h₁.form.robotMenu_ok s.1 hs, fun s hs => h₁.form.humanMenu_ok s.1 hs,
+    fun s hs ar har as has => (h₁.form.trans_prob s.1 hs ar har as has).map _,
+    fun s hs ar har as has s' hs' => ?_⟩, fun h => (h₁.goals_nodup h).product (h₂.goals_nodup h),
+    fun h g hg => ?_, fun s hs => h₁.joint_joint s.1 hs, fun h s => ?_⟩
+  · obtain ⟨s'', hs'', rfl⟩ := FinDist.charges_map_iff.1 hs'
+    exact h₁.form.rank_lt s.1 hs ar har as has s'' hs''
+  · exact fun s hs => h₁.cond_joint h g.1 (List.mem_product.1 hg).1 s.1 hs
+  · obtain ⟨g₁, hg₁, ht₁⟩ := h₁.coverage h s.1
+    obtain ⟨g₂, hg₂, ht₂⟩ := h₂.coverage h s.2
+    exact ⟨(g₁, g₂), List.pair_mem_product.2 ⟨hg₁, hg₂⟩, by simp [prodStatic, ht₁, ht₂]⟩
 
 end Static
 
@@ -109,6 +127,87 @@ def gadget [Ring K] (M : RoundModel n St Ar Ah Γ K) (s₀ : St) (p q : K) (ar :
 def gadgetPolicy [One K] (πr : St → FinDist K Ar) (ar : Ar) : St ⊕ Fin 3 → FinDist K Ar
   | .inl s => πr s
   | .inr _ => FinDist.pure ar
+
+/-- the joint action in which every human plays `ah` is a joint action at a state whose human
+menus are `[ah]` -/
+theorem jointAction_replicate (M : RoundModel n St Ar Ah Γ K) (s : St) (ah : Ah)
+    (hm : ∀ h, M.humanMenu h s = [ah]) : M.toRoundForm.JointAction s (List.replicate n ah) := by
+  refine ⟨List.length_replicate, by simp, fun h a ha => ?_⟩
+  rw [hm h]
+  rw [List.getElem?_replicate] at ha
+  split_ifs at ha
+  · cases ha; exact List.mem_singleton.2 rfl
+
+/-- **the delay gadget does not lead out of the Round domain** if its probabilities are those of
+a law: `0 ≤ p`, `0 ≤ q`, `p + q ≤ 1`.  The new states are covered by the new goals. -/
+theorem gadget_wf [Ring K] [PartialOrder K] [IsOrderedRing K] (M : RoundModel n St Ar Ah Γ K)
+    (hM : M.WF) (s₀ : St) {p q : K} (hp : 0 ≤ p) (hq : 0 ≤ q) (hpq : p + q ≤ 1) (ar : Ar)
+    (ah : Ah) : (M.gadget s₀ p q ar ah).WF := by
+  have hj : ∀ (i : Fin 3), (M.gadget s₀ p q ar ah).toRoundForm.JointAction (.inr i)
+      (List.replicate n ah) := fun i =>
+    (M.gadget s₀ p q ar ah).jointAction_replicate _ ah fun _ => rfl
+  have hpure : ∀ (i : Fin 3) (x : St ⊕ Fin 3), x = .inr i →
+      (M.gadget s₀ p q ar ah).terminal x = false →
+      (FinDist.pure (List.replicate n ah) : FinDist K (List Ah)).IsProb ∧
+        ∀ as, (FinDist.pure (List.replicate n ah) : FinDist K (List Ah)).Charges as →
+          (M.gadget s₀ p q ar ah).toRoundForm.JointAction x as := by
+    rintro i x rfl -
+    exact ⟨FinDist.isProb_pure _, fun as has => (FinDist.Charges.of_pure has) ▸ hj i⟩
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩
+  · rintro (s | i) hs
+    · exact hM.form.robotMenu_ok s hs
+    · exact ⟨List.cons_ne_nil _ _, List.nodup_singleton _⟩
+  · rintro (s | i) hs h
+    · exact hM.form.humanMenu_ok s hs h
+    · exact ⟨List.cons_ne_nil _ _, List.nodup_singleton _⟩
+  · rintro (s | i) hs a ha as has
+    · exact (hM.form.trans_prob s hs a ha as has).map _
+    · fin_cases i
+      · refine ⟨fun e he => ?_, ?_⟩
+        · simp only [gadget, Fin.zero_eta, Fin.isValue, ↓reduceIte, List.mem_cons,
+            List.not_mem_nil, or_false] at he
+          rcases he with rfl | rfl | rfl
+          · exact hp
+          · exact hq
+          · show (0 : K) ≤ 1 - p - q
+            rw [sub_sub]; exact sub_nonneg.2 hpq
+        · simp [gadget, FinDist.mass]
+      · exact FinDist.isProb_pure _
+      · simp [gadget] at hs
+  · rintro (s | i) hs a ha as has x hx
+    · obtain ⟨s', hs', rfl⟩ := FinDist.charges_map_iff.1 hx
+      exact hM.form.rank_lt s hs a ha as has s' hs'
+    · fin_cases i
+      · obtain ⟨w, hw, -⟩ := hx
+        simp only [gadget, Fin.zero_eta, Fin.isValue, ↓reduceIte, List.mem_cons,
+          Prod.mk.injEq, List.not_mem_nil, or_false] at hw
+        rcases hw with ⟨rfl, -⟩ | ⟨rfl, -⟩ | ⟨rfl, -⟩ <;> simp [gadget]
+      · have := FinDist.Charges.of_pure hx
+        subst this
+        simp [gadget]
+      · simp [gadget] at hs
+  · intro h
+    simp only [gadget]
+    refine List.nodup_append.2 ⟨(hM.goals_nodup h).map Sum.inl_injective, by simp, ?_⟩
+    intro a ha b hb
+    obtain ⟨g, -, rfl⟩ := List.mem_map.1 ha
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hb
+    rcases hb with rfl | rfl | rfl <;> simp
+  · intro h g hg
+    simp only [gadget, List.mem_append, List.mem_map, List.mem_cons, List.not_mem_nil,
+      or_false] at hg
+    rintro (s | i) hs
+    · rcases hg with ⟨g', hg', rfl⟩ | rfl | rfl | rfl
+      · exact hM.cond_joint h g' hg' s hs
+      all_goals exact hM.joint_joint s hs
+    · rcases hg with ⟨g', -, rfl⟩ | rfl | rfl | rfl <;> exact hpure i _ rfl hs
+  · rintro (s | i) hs
+    · exact hM.joint_joint s hs
+    · exact hpure i _ rfl hs
+  · rintro h (s | i)
+    · obtain ⟨g, hg, hgs⟩ := hM.coverage h s
+      exact ⟨.inl g, by simp [gadget, hg], hgs⟩
+    · exact ⟨.inr i, by fin_cases i <;> simp [gadget], by simp [gadget]⟩
 
 end Gadget
 

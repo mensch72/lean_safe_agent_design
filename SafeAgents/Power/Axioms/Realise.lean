@@ -1,0 +1,1135 @@
+import SafeAgents.Power.Axioms.C
+import SafeAgents.Power.Axioms.I
+
+/-!
+# Realisation on the Round domain
+
+Steps R1 to R3 of `notes/phase-a-gac-ip.md`, Section 9 (the closure lemmas of step R0,
+`RoundModel.prodStatic_wf` and `RoundModel.gadget_wf`, are beside their operations in
+`SafeAgents/Power/Axioms/Gadgets.lean`). The four realising models of Section 2 of the note,
+with their well-formedness: `succModel` (R1), `lawModel` (R2), `profileModel` (R3) and
+`staticModel` (R4); the simulation lemma `GACSim` with its instances; and the facts `LemmaV1` to
+`LemmaV5`, on the Round domain `roundDomain ℝ` under the readings (C2a), (C3), (C4a) and (C5a).
+Specification: `notes/phase-a-gac-ip.md`, Section 2.
+-/
+
+namespace SafeAgents
+
+/-! ### Laws of the step of a model of the Round domain -/
+
+namespace RoundModel
+
+variable {n : ℕ} {St Ar Ah Γ K : Type}
+
+/-- a state charged by the step law at a state that is not terminal has a lower rank, for a
+policy on the menus and a joint law -/
+theorem stepLaw_rank_lt [Semiring K] [PartialOrder K] {M : RoundModel n St Ar Ah Γ K}
+    (hM : M.WF) {π : St → FinDist K Ar} (hπ : IsPolicy M.robotMenu π)
+    {ν : St → FinDist K (List Ah)} (hν : M.toRoundForm.IsJoint ν) {s : St}
+    (hs : M.terminal s = false) {y : St} (hy : (M.stepLaw π ν s).Charges y) :
+    M.rank y < M.rank s := by
+  obtain ⟨ar, har, hy₁⟩ := FinDist.Charges.of_bind hy
+  obtain ⟨as, has, hy₂⟩ := FinDist.Charges.of_bind hy₁
+  exact hM.form.rank_lt s hs ar ((hπ s).1 ar har) as ((hν s hs).2 as has) y hy₂
+
+/-- the step law at a state that is not terminal is a probability, for a policy on the menus and
+a joint law -/
+theorem stepLaw_isProb [Semiring K] [PartialOrder K] [IsOrderedRing K]
+    {M : RoundModel n St Ar Ah Γ K} (hM : M.WF) {π : St → FinDist K Ar}
+    (hπ : IsPolicy M.robotMenu π) {ν : St → FinDist K (List Ah)} (hν : M.toRoundForm.IsJoint ν)
+    {s : St} (hs : M.terminal s = false) : (M.stepLaw π ν s).IsProb :=
+  FinDist.IsProb.bind ((hπ s).2 (hM.form.robotMenu_ok s hs).1) fun p hp hp0 =>
+    FinDist.IsProb.bind (hν s hs).1 fun q hq hq0 =>
+      hM.form.trans_prob s hs p.1 ((hπ s).1 p.1 ⟨p.2, hp, hp0⟩) q.1 ((hν s hs).2 q.1 ⟨q.2, hq, hq0⟩)
+
+end RoundModel
+
+namespace RoundForm
+
+variable {n : ℕ} {St Ar Ah K : Type}
+
+/-- at a terminal state no further state follows -/
+theorem restLawAux_terminal [One K] [Mul K] (F : RoundForm n St Ar Ah K)
+    (πr : St → FinDist K Ar) (ν : St → FinDist K (List Ah)) (k : ℕ) {s : St}
+    (hs : F.terminal s = true) : F.restLawAux πr ν k s = FinDist.pure [] := by
+  cases k <;> simp [restLawAux, hs]
+
+/-- at a terminal state the probability of reaching a set is 1 or 0, as the state lies in it or
+not -/
+theorem reachProb_terminal [Semiring K] (F : RoundForm n St Ar Ah K) (πr : St → FinDist K Ar)
+    (ν : St → FinDist K (List Ah)) (t : St → Bool) {s : St} (hs : F.terminal s = true) :
+    F.reachProb πr ν t s = if t s then 1 else 0 := by
+  simp [reachProb, restLaw, restLawAux_terminal F πr ν _ hs]
+
+/-- under the point masses on a robot action and on a joint action, the step law denotes the
+transition law at these actions -/
+theorem stepLaw_pure_toFinsupp [Semiring K] (F : RoundForm n St Ar Ah K) (ar : Ar)
+    (ν : St → FinDist K (List Ah)) (as : List Ah) (s : St) (hν : ν s = FinDist.pure as) :
+    (F.stepLaw (fun _ => FinDist.pure ar) ν s).toFinsupp = (F.trans s ar as).toFinsupp := by
+  rw [stepLaw, hν, FinDist.toFinsupp_bind, FinDist.toFinsupp_pure, Meas.pure_bind,
+    FinDist.toFinsupp_bind, FinDist.toFinsupp_pure, Meas.pure_bind]
+
+/-- a one-human joint action is the action of that human, from its menu -/
+theorem jointAction_singleton (F : RoundForm 1 St Ar Ah K) (s : St) {a : Ah}
+    (ha : a ∈ F.humanMenu 0 s) : F.JointAction s [a] := by
+  refine ⟨rfl, le_refl _, fun h a' ha' => ?_⟩
+  obtain rfl : h = 0 := Subsingleton.elim h 0
+  simp only [Fin.val_zero, List.getElem?_cons_zero, Option.some.injEq] at ha'
+  exact ha' ▸ ha
+
+/-- the point mass on the action `a` of the one human is a joint law if `a` is on the menu at
+every state that is not terminal -/
+theorem isJoint_pure_singleton [Semiring K] [PartialOrder K] [IsOrderedRing K]
+    (F : RoundForm 1 St Ar Ah K) {a : St → Ah}
+    (ha : ∀ s, F.terminal s = false → a s ∈ F.humanMenu 0 s) :
+    F.IsJoint fun s => FinDist.pure [a s] := fun s hs =>
+  ⟨FinDist.isProb_pure _, fun _ has => (FinDist.Charges.of_pure has) ▸
+    F.jointAction_singleton s (ha s hs)⟩
+
+end RoundForm
+
+/-- the policy of a robot with the one action `()` -/
+def unitPolicy {St K : Type} [One K] : St → FinDist K Unit := fun _ => FinDist.pure ()
+
+theorem unitPolicy_isPolicy {St K : Type} [Semiring K] [PartialOrder K] [IsOrderedRing K]
+    (menu : St → List Unit) (hm : ∀ s, menu s = [()]) : IsPolicy menu (unitPolicy (K := K)) :=
+  fun s => ⟨fun a _ => by rw [hm s]; exact List.mem_singleton.2 rfl,
+    fun _ => FinDist.isProb_pure _⟩
+
+/-- the denotation of a list of two weighted points -/
+theorem FinDist.toFinsupp_pair {K α : Type} [Semiring K] (a b : α) (p r : K) :
+    (⟨[(a, p), (b, r)]⟩ : FinDist K α).toFinsupp = Finsupp.single a p + Finsupp.single b r := by
+  simp [FinDist.toFinsupp, FinDist.expect, Finsupp.smul_single]
+
+/-- a list of two weighted points with weights `q` and `1 - q`, `0 ≤ q ≤ 1`, is a probability -/
+theorem FinDist.isProb_pair {K α : Type} [Ring K] [PartialOrder K] [IsOrderedRing K] (a b : α)
+    {q : K} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) : (⟨[(a, q), (b, 1 - q)]⟩ : FinDist K α).IsProb := by
+  refine ⟨fun e he => ?_, by simp [FinDist.mass]⟩
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+  rcases he with rfl | rfl
+  · exact hq0
+  · exact sub_nonneg.2 hq1
+
+/-! ### R1: one step that reaches the goal with probability `q` -/
+
+/-- the states of the realisation R1: the root, the goal state, and the terminal state outside the
+goal -/
+inductive SuccSt : Type
+  | root
+  | win
+  | lose
+  deriving DecidableEq
+
+/-- **The realisation R1** (`notes/phase-a-gac-ip.md`, Section 2): one human, one robot action;
+the root moves to the goal state `win` with probability `q` and to the terminal state `lose`
+otherwise.  The label `some ()` is the goal `{win}`, the label `none` the goal of all states (for
+coverage). -/
+def succModel (q : ℝ) : RoundModel 1 SuccSt Unit Unit (Option Unit) ℝ where
+  terminal := fun
+    | .root => false
+    | _ => true
+  robotMenu := fun _ => [()]
+  humanMenu := fun _ _ => [()]
+  trans := fun x _ _ =>
+    match x with
+    | .root => ⟨[(.win, q), (.lose, 1 - q)]⟩
+    | _ => FinDist.zero
+  rank := fun
+    | .root => 1
+    | _ => 0
+  goals := fun _ => [some (), none]
+  target := fun g x =>
+    match g with
+    | some _ => decide (x = .win)
+    | none => true
+  cond := fun _ _ _ => FinDist.pure [()]
+  joint := fun _ => FinDist.pure [()]
+  weight := countingWeight [.root, .win, .lose]
+
+/-- **R1 lies in the Round domain** for `0 ≤ q ≤ 1` -/
+theorem succModel_wf {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) : (succModel q).WF := by
+  have hj : (succModel q).toRoundForm.IsJoint fun _ => FinDist.pure [()] :=
+    (succModel q).toRoundForm.isJoint_pure_singleton (a := fun _ => ())
+      fun _ _ => List.mem_singleton.2 rfl
+  refine ⟨⟨fun _ _ => ⟨List.cons_ne_nil _ _, List.nodup_singleton _⟩,
+    fun _ _ _ => ⟨List.cons_ne_nil _ _, List.nodup_singleton _⟩, ?_, ?_⟩,
+    fun _ => by simp [succModel], fun _ _ _ => hj, hj, fun _ _ => ⟨none, by simp [succModel], rfl⟩⟩
+  · rintro (_ | _ | _) hs ar _ as _
+    · exact FinDist.isProb_pair _ _ hq0 hq1
+    all_goals simp [succModel] at hs
+  · rintro (_ | _ | _) hs ar _ as _ y hy
+    · obtain ⟨w, hw, -⟩ := hy
+      simp only [succModel, List.mem_cons, Prod.mk.injEq, List.not_mem_nil, or_false] at hw
+      rcases hw with ⟨rfl, -⟩ | ⟨rfl, -⟩ <;> simp [succModel]
+    all_goals simp [succModel] at hs
+
+/-- the robot's policy of R1 is a policy -/
+theorem succModel_isPolicy (q : ℝ) : IsPolicy (succModel q).robotMenu (unitPolicy (K := ℝ)) :=
+  unitPolicy_isPolicy _ fun _ => rfl
+
+/-- R1 with its robot's policy is an admissible pair of the Round domain -/
+theorem succModel_adm {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
+    Adm (roundDomain ℝ) (succModel q) unitPolicy :=
+  ⟨succModel_wf hq0 hq1, succModel_isPolicy q⟩
+
+/-- the step law at the root of R1 under the goal `{win}`, denoted -/
+theorem succModel_stepLaw (q : ℝ) :
+    ((succModel q).stepLaw unitPolicy ((succModel q).cond 0 (some ())) .root).toFinsupp =
+      Finsupp.single SuccSt.win q + Finsupp.single SuccSt.lose (1 - q) := by
+  exact (RoundForm.stepLaw_pure_toFinsupp (succModel q).toRoundForm ()
+    ((succModel q).cond 0 (some ())) [()] .root rfl).trans (FinDist.toFinsupp_pair _ _ _ _)
+
+/-- the probability of reaching the goal `{win}` from the root of R1 is `q` -/
+theorem succModel_reachProb (q : ℝ) :
+    (succModel q).reachProb unitPolicy ((succModel q).cond 0 (some ()))
+      ((succModel q).target (some ())) .root = q := by
+  have hr : (succModel q).restLaw unitPolicy ((succModel q).cond 0 (some ())) .root =
+      ((succModel q).stepLaw unitPolicy ((succModel q).cond 0 (some ())) .root).bind
+        fun s' => (FinDist.pure []).map fun rest => s' :: rest := rfl
+  rw [RoundForm.reachProb, hr, FinDist.expect_bind]
+  simp only [RoundForm.stepLaw, FinDist.expect_bind, FinDist.expect_map, FinDist.expect_pure,
+    unitPolicy]
+  simp [succModel, FinDist.expect, FinDist.pure]
+
+/-! ### R2: one step to a given law of values -/
+
+/-- the states of the realisation R2: the root, the goal state, the terminal state outside the
+goal, and the root `br q` of a branch as in R1 for each `q ∈ [0, 1]` -/
+inductive LawSt : Type
+  | root
+  | win
+  | lose
+  | br (q : Set.Icc (0 : ℝ) 1)
+
+/-- the state to which the root of R2 moves for the value `v`: the goal state for `v = 1`, the
+branch with the probability `qOf v` otherwise -/
+noncomputable def lawLeaf (qOf : ℝ → Set.Icc (0 : ℝ) 1) (v : ℝ) : LawSt :=
+  if v = 1 then .win else .br (qOf v)
+
+/-- **The realisation R2** (`notes/phase-a-gac-ip.md`, Section 2): one human, one robot action;
+the root moves with the weight `ℓ v` to `lawLeaf qOf v`, for each `v` of the support of `ℓ`; the
+branch `br q` moves to the goal state with probability `q` and to `lose` otherwise.  The labels
+are those of R1. -/
+noncomputable def lawModel (ℓ : Meas ℝ ℝ) (qOf : ℝ → Set.Icc (0 : ℝ) 1) :
+    RoundModel 1 LawSt Unit Unit (Option Unit) ℝ where
+  terminal := fun
+    | .root => false
+    | .br _ => false
+    | _ => true
+  robotMenu := fun _ => [()]
+  humanMenu := fun _ _ => [()]
+  trans := fun x _ _ =>
+    match x with
+    | .root => ⟨ℓ.support.toList.map fun v => (lawLeaf qOf v, ℓ v)⟩
+    | .br q => ⟨[(.win, q.1), (.lose, 1 - q.1)]⟩
+    | _ => FinDist.zero
+  rank := fun
+    | .root => 2
+    | .br _ => 1
+    | _ => 0
+  goals := fun _ => [some (), none]
+  target := fun g x =>
+    match g, x with
+    | some _, .win => true
+    | some _, _ => false
+    | none, _ => true
+  cond := fun _ _ _ => FinDist.pure [()]
+  joint := fun _ => FinDist.pure [()]
+  weight := ⟨[(.root, 1), (.win, 1), (.lose, 1)]⟩
+
+/-- the transition law at the root of R2 denotes the image of `ℓ` under `lawLeaf qOf` -/
+theorem lawModel_trans_root (ℓ : Meas ℝ ℝ) (qOf : ℝ → Set.Icc (0 : ℝ) 1) (ar : Unit)
+    (as : List Unit) :
+    ((lawModel ℓ qOf).trans .root ar as).toFinsupp = Meas.map (lawLeaf qOf) ℓ := by
+  simp only [lawModel, FinDist.toFinsupp, FinDist.expect, List.map_map, Function.comp_def,
+    Finsupp.smul_single, smul_eq_mul, mul_one, Finset.sum_map_toList]
+  rfl
+
+/-- **R2 lies in the Round domain** if `ℓ` is a probability -/
+theorem lawModel_wf {ℓ : Meas ℝ ℝ} (hℓ : Meas.IsProb ℓ) (qOf : ℝ → Set.Icc (0 : ℝ) 1) :
+    (lawModel ℓ qOf).WF := by
+  have hj : (lawModel ℓ qOf).toRoundForm.IsJoint fun _ => FinDist.pure [()] :=
+    (lawModel ℓ qOf).toRoundForm.isJoint_pure_singleton (a := fun _ => ())
+      fun _ _ => List.mem_singleton.2 rfl
+  refine ⟨⟨fun _ _ => ⟨List.cons_ne_nil _ _, List.nodup_singleton _⟩,
+    fun _ _ _ => ⟨List.cons_ne_nil _ _, List.nodup_singleton _⟩, ?_, ?_⟩,
+    fun _ => by simp [lawModel], fun _ _ _ => hj, hj, fun _ _ => ⟨none, by simp [lawModel], rfl⟩⟩
+  · rintro (_ | _ | _ | q) hs ar _ as _
+    · refine ⟨fun e he => ?_, ?_⟩
+      · obtain ⟨v, -, rfl⟩ := List.mem_map.1 he
+        exact (Meas.nonNeg_iff ℓ).1 hℓ.1 v
+      · simp only [lawModel, FinDist.mass, List.map_map, Function.comp_def,
+          Finset.sum_map_toList]
+        exact hℓ.2
+    · simp [lawModel] at hs
+    · simp [lawModel] at hs
+    · exact FinDist.isProb_pair _ _ q.2.1 q.2.2
+  · rintro (_ | _ | _ | q) hs ar _ as _ y hy
+    · obtain ⟨w, hw, -⟩ := hy
+      simp only [lawModel, List.mem_map, Prod.mk.injEq] at hw
+      obtain ⟨v, -, rfl, -⟩ := hw
+      unfold lawLeaf
+      split_ifs <;> simp [lawModel]
+    · simp [lawModel] at hs
+    · simp [lawModel] at hs
+    · obtain ⟨w, hw, -⟩ := hy
+      simp only [lawModel, List.mem_cons, Prod.mk.injEq, List.not_mem_nil, or_false] at hw
+      rcases hw with ⟨rfl, -⟩ | ⟨rfl, -⟩ <;> simp [lawModel]
+
+/-- R2 with its robot's policy is an admissible pair of the Round domain -/
+theorem lawModel_adm {ℓ : Meas ℝ ℝ} (hℓ : Meas.IsProb ℓ) (qOf : ℝ → Set.Icc (0 : ℝ) 1) :
+    Adm (roundDomain ℝ) (lawModel ℓ qOf) unitPolicy :=
+  ⟨lawModel_wf hℓ qOf, unitPolicy_isPolicy _ fun _ => rfl⟩
+
+/-! ### R3: one step at which the human chooses the goal it pursues -/
+
+/-- the states of the realisation R3 for `k` values: the root, the terminal state outside the
+goals, and a goal state `win i` for each value -/
+inductive ProfSt (k : ℕ) : Type
+  | root
+  | lose
+  | win (i : Fin k)
+  deriving DecidableEq
+
+/-- **The realisation R3** (`notes/phase-a-gac-ip.md`, Section 2): one human, one robot action;
+the human's actions are `none` and `some i` for each entry `i` of `vs`.  The label `none` is the
+goal of all states, the label `some i` the goal `{win i}`, or the goal of all states if
+`vs[i] = 1`; the believed behaviour under a goal is the action of the same name.  At the root the
+action `some i` leads to `win i` with probability `qOf vs[i]` and to `lose` otherwise; the action
+`none` leads to `lose`. -/
+noncomputable def profileModel (vs : List ℝ) (qOf : ℝ → Set.Icc (0 : ℝ) 1) :
+    RoundModel 1 (ProfSt vs.length) Unit (Option (Fin vs.length)) (Option (Fin vs.length)) ℝ where
+  terminal := fun
+    | .root => false
+    | _ => true
+  robotMenu := fun _ => [()]
+  humanMenu := fun _ _ => none :: (List.finRange vs.length).map some
+  trans := fun x _ as =>
+    match x, as with
+    | .root, [some i] => ⟨[(.win i, (qOf vs[i]).1), (.lose, 1 - (qOf vs[i]).1)]⟩
+    | .root, _ => FinDist.pure .lose
+    | _, _ => FinDist.zero
+  rank := fun
+    | .root => 1
+    | _ => 0
+  goals := fun _ => none :: (List.finRange vs.length).map some
+  target := fun g x =>
+    match g with
+    | none => true
+    | some i => if vs[i] = 1 then true else decide (x = .win i)
+  cond := fun _ g _ => FinDist.pure [g]
+  joint := fun _ => FinDist.pure [none]
+  weight := ⟨[(.root, 1), (.lose, 1)]⟩
+
+/-- **R3 lies in the Round domain** -/
+theorem profileModel_wf (vs : List ℝ) (qOf : ℝ → Set.Icc (0 : ℝ) 1) :
+    (profileModel vs qOf).WF := by
+  have hmenu : ∀ (g : Option (Fin vs.length)) (s : ProfSt vs.length),
+      g ∈ (profileModel vs qOf).humanMenu 0 s := fun g _ => by
+    cases g <;> simp [profileModel]
+  refine ⟨⟨fun _ _ => ⟨List.cons_ne_nil _ _, List.nodup_singleton _⟩,
+    fun _ _ _ => ⟨List.cons_ne_nil _ _, ?_⟩, ?_, ?_⟩, fun _ => ?_,
+    fun _ g _ => (profileModel vs qOf).toRoundForm.isJoint_pure_singleton (a := fun _ => g)
+      fun s _ => hmenu g s,
+    (profileModel vs qOf).toRoundForm.isJoint_pure_singleton (a := fun _ => none)
+      fun s _ => hmenu none s, fun _ _ => ⟨none, by simp [profileModel], rfl⟩⟩
+  · exact List.nodup_cons.2 ⟨by simp, (List.nodup_finRange _).map (Option.some_injective _)⟩
+  · rintro (_ | _ | _) hs ar _ as has
+    · obtain ⟨hl, -⟩ := has
+      match as, hl with
+      | [none], _ => exact FinDist.isProb_pure _
+      | [some i], _ => exact FinDist.isProb_pair _ _ (qOf vs[i]).2.1 (qOf vs[i]).2.2
+    all_goals simp [profileModel] at hs
+  · rintro (_ | _ | _) hs ar _ as has y hy
+    · obtain ⟨hl, -⟩ := has
+      match as, hl with
+      | [none], _ =>
+        obtain rfl := FinDist.Charges.of_pure hy
+        simp [profileModel]
+      | [some i], _ =>
+        obtain ⟨w, hw, -⟩ := hy
+        simp only [profileModel, List.mem_cons, Prod.mk.injEq, List.not_mem_nil,
+          or_false] at hw
+        rcases hw with ⟨rfl, -⟩ | ⟨rfl, -⟩ <;> simp [profileModel]
+    all_goals simp [profileModel] at hs
+  · exact List.nodup_cons.2 ⟨by simp, (List.nodup_finRange _).map (Option.some_injective _)⟩
+
+/-- R3 with its robot's policy is an admissible pair of the Round domain -/
+theorem profileModel_adm (vs : List ℝ) (qOf : ℝ → Set.Icc (0 : ℝ) 1) :
+    Adm (roundDomain ℝ) (profileModel vs qOf) unitPolicy :=
+  ⟨profileModel_wf vs qOf, unitPolicy_isPolicy _ fun _ => rfl⟩
+
+/-! ### R4: a static model -/
+
+/-- **The realisation R4** (`notes/phase-a-gac-ip.md`, Section 2): one state, terminal, which
+lies in each of the `k` goals of every one of the `n` humans -/
+def staticModel (K : Type) [One K] (n k : ℕ) : RoundModel n Unit Unit Unit (Fin k) K where
+  terminal := fun _ => true
+  robotMenu := fun _ => [()]
+  humanMenu := fun _ _ => [()]
+  trans := fun _ _ _ => FinDist.zero
+  rank := fun _ => 0
+  goals := fun _ => List.finRange k
+  target := fun _ _ => true
+  cond := fun _ _ _ => FinDist.pure (List.replicate n ())
+  joint := fun _ => FinDist.pure (List.replicate n ())
+  weight := ⟨[((), 1)]⟩
+
+/-- **R4 lies in the Round domain** if it has a goal -/
+theorem staticModel_wf {K : Type} [Semiring K] [PartialOrder K] (n : ℕ) {k : ℕ} (hk : 0 < k) :
+    (staticModel K n k).WF where
+  form := ⟨fun _ hs => by simp [staticModel] at hs, fun _ hs => by simp [staticModel] at hs,
+    fun _ hs => by simp [staticModel] at hs, fun _ hs => by simp [staticModel] at hs⟩
+  goals_nodup := fun _ => List.nodup_finRange k
+  cond_joint := fun _ _ _ _ hs => by simp [staticModel] at hs
+  joint_joint := fun _ hs => by simp [staticModel] at hs
+  coverage := fun _ _ => ⟨⟨0, hk⟩, List.mem_finRange _, rfl⟩
+
+/-- R4 is static -/
+theorem staticModel_isStatic (K : Type) [One K] (n k : ℕ) : (staticModel K n k).IsStatic :=
+  fun _ => rfl
+
+/-- the state of R4 lies in all `k` goals of every human -/
+theorem staticModel_goalCount (K : Type) [One K] (n k : ℕ) (h : Fin n) :
+    (staticModel K n k).goalCount h () = k := by
+  simp [RoundModel.goalCount, staticModel]
+
+/-! ### The simulation lemma -/
+
+section Sim
+
+variable {C : RoundGACObject ℝ}
+
+/-- **the capability is 1 in the goal** ((C3)) -/
+theorem gac_target (h3 : AxiomC3 C (roundDomain ℝ)) {n : ℕ} {St Ar Ah Γ : Type}
+    {M : RoundModel n St Ar Ah Γ ℝ} {π : St → FinDist ℝ Ar} {h : Fin n} {g : Γ} {s : St}
+    (hM : Adm (roundDomain ℝ) M π) (hg : g ∈ M.goals h) (ht : M.target g s = true) :
+    C.val M π h g s = 1 :=
+  (h3 M π h g s hM hg).1 ht
+
+/-- **the capability is 0 at a terminal state outside the goal** ((C2a)) -/
+theorem gac_terminal (h2 : AxiomC2a C (roundDomain ℝ)) {n : ℕ} {St Ar Ah Γ : Type}
+    {M : RoundModel n St Ar Ah Γ ℝ} {π : St → FinDist ℝ Ar} {h : Fin n} {g : Γ} {s : St}
+    (hM : Adm (roundDomain ℝ) M π) (hg : g ∈ M.goals h) (hs : M.terminal s = true)
+    (ht : M.target g s = false) : C.val M π h g s = 0 := by
+  refine (h2 M π h g s hM hg).2 ?_
+  rw [RoundForm.reachProb_terminal _ _ _ _ hs, ht]
+  simp
+
+/-- **The simulation lemma `GACSim`** (`notes/phase-a-gac-ip.md`, Section 2): let `ψ` map the
+states of `M` in a set `R` to those of `M'`, keep terminality, map the goal `g` to `g'`, and, at
+the states of `R` that are not terminal and lie outside the goal, map the step law under
+`cond h g` to that under `cond h' g'`; let `R` contain the states that these step laws charge.
+Then the capabilities agree on `R`.  By induction on the rank: (C3) in the goal, (C2a) at the
+terminal states outside it, (C4a) elsewhere, the two laws of the next capability being equal by
+the induction hypothesis. -/
+theorem GACSim (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    (h4 : AxiomC4a C (roundDomain ℝ)) {n : ℕ} {St Ar Ah Γ : Type}
+    {M : RoundModel n St Ar Ah Γ ℝ} {π : St → FinDist ℝ Ar} {h : Fin n} {g : Γ} {n' : ℕ}
+    {St' Ar' Ah' Γ' : Type} {M' : RoundModel n' St' Ar' Ah' Γ' ℝ} {π' : St' → FinDist ℝ Ar'}
+    {h' : Fin n'} {g' : Γ'} (hM : Adm (roundDomain ℝ) M π) (hM' : Adm (roundDomain ℝ) M' π')
+    (hg : g ∈ M.goals h) (hg' : g' ∈ M'.goals h') (R : St → Prop) (ψ : St → St')
+    (hterm : ∀ x, R x → M'.terminal (ψ x) = M.terminal x)
+    (htarget : ∀ x, R x → M'.target g' (ψ x) = M.target g x)
+    (hstep : ∀ x, R x → M.terminal x = false → M.target g x = false →
+      (M'.stepLaw π' (M'.cond h' g') (ψ x)).toFinsupp =
+        Meas.map ψ (M.stepLaw π (M.cond h g) x).toFinsupp)
+    (hclosed : ∀ x, R x → M.terminal x = false → M.target g x = false →
+      ∀ y, (M.stepLaw π (M.cond h g) x).Charges y → R y) :
+    ∀ x, R x → C.val M' π' h' g' (ψ x) = C.val M π h g x := by
+  suffices H : ∀ k x, M.rank x = k → R x → C.val M' π' h' g' (ψ x) = C.val M π h g x from
+    fun x hx => H _ x rfl hx
+  intro k
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+  intro x hk hx
+  cases hta : M.target g x
+  · cases hte : M.terminal x
+    · have hℓ : valueLaw (M'.stepLaw π' (M'.cond h' g') (ψ x)) (C.val M' π' h' g') =
+          valueLaw (M.stepLaw π (M.cond h g) x) (C.val M π h g) := by
+        simp only [valueLaw, FinDist.toFinsupp_map]
+        rw [hstep x hx hte hta, Meas.map_map]
+        unfold Meas.map
+        refine Finsupp.mapDomain_congr fun y hy => ?_
+        have hc := FinDist.charges_of_mem_support hy
+        exact ih _ (hk ▸ RoundModel.stepLaw_rank_lt hM.1 hM.2 (hM.1.cond_joint h g hg) hte hc) y
+          rfl (hclosed x hx hte hta y hc)
+      exact h4 _ _ _ ⟨n', St', Ar', Ah', Γ', M', π', h', g', ψ x, hM', hg',
+        (htarget x hx).trans hta, (hterm x hx).trans hte, hℓ, rfl⟩
+        ⟨n, St, Ar, Ah, Γ, M, π, h, g, x, hM, hg, hta, hte, rfl, rfl⟩
+    · rw [gac_terminal h2 hM' hg' ((hterm x hx).trans hte) ((htarget x hx).trans hta),
+        gac_terminal h2 hM hg hte hta]
+  · rw [gac_target h3 hM' hg' ((htarget x hx).trans hta), gac_target h3 hM hg hta]
+
+/-- **`GACSim`, first instance: the old goals under `addGoal`** keep their capabilities at every
+state (the map is the identity) -/
+theorem GACSim.addGoal (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    (h4 : AxiomC4a C (roundDomain ℝ)) {n : ℕ} {St Ar Ah Γ : Type}
+    {M : RoundModel n St Ar Ah Γ ℝ} {π : St → FinDist ℝ Ar} (hM : Adm (roundDomain ℝ) M π)
+    (h₀ : Fin n) (t : St → Bool) {σ : St → FinDist ℝ (List Ah)} (hσ : M.toRoundForm.IsJoint σ)
+    {h : Fin n} {g : Γ} (hg : g ∈ M.goals h) (x : St) :
+    C.val (M.addGoal h₀ t σ) π h (some g) x = C.val M π h g x :=
+  GACSim h2 h3 h4 hM ⟨M.addGoal_wf hM.1 h₀ t hσ, hM.2⟩ hg
+    (List.mem_append_left _ (List.mem_map_of_mem hg)) (fun _ => True) id (fun _ _ => rfl)
+    (fun _ _ => rfl) (fun _ _ _ _ => by rw [Meas.map, Finsupp.mapDomain_id]; rfl)
+    (fun _ _ _ _ _ _ => trivial) x trivial
+
+/-- the robot's policy on the product with a static model is a policy -/
+theorem staticPolicy_isPolicy {K : Type} [Semiring K] [PartialOrder K] {n : ℕ}
+    {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type} {M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K}
+    (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) {π₁ : St₁ → FinDist K Ar₁}
+    (hπ : IsPolicy M₁.robotMenu π₁) :
+    IsPolicy (M₁.prodStatic M₂).robotMenu (RoundModel.staticPolicy π₁) :=
+  fun s => hπ s.1
+
+/-- the step law of the product with a static model at a pair of states is that of the first
+component, with the second state kept -/
+theorem prodStatic_stepLaw {K : Type} [Semiring K] {n : ℕ}
+    {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type} (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K)
+    (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) (π₁ : St₁ → FinDist K Ar₁) (h : Fin n) (g : Γ₁ × Γ₂)
+    (x : St₁) (t₂ : St₂) :
+    (M₁.prodStatic M₂).stepLaw (RoundModel.staticPolicy π₁) ((M₁.prodStatic M₂).cond h g)
+      (x, t₂) = (M₁.stepLaw π₁ (M₁.cond h g.1) x).map fun s => (s, t₂) := by
+  simp [RoundForm.stepLaw, RoundModel.prodStatic, RoundModel.staticPolicy, FinDist.bind,
+    FinDist.map, List.map_flatMap, List.map_map, Function.comp_def]
+
+/-- **`GACSim`, second instance: the pair goals of `prodStatic`** whose second goal contains the
+second state have the capabilities of the first goal (`ψ x = (x, t₂)`) -/
+theorem GACSim.prodStatic (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    (h4 : AxiomC4a C (roundDomain ℝ)) {n : ℕ} {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type}
+    {M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ ℝ} {M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ ℝ}
+    {π₁ : St₁ → FinDist ℝ Ar₁} (hM₁ : Adm (roundDomain ℝ) M₁ π₁) (hM₂ : M₂.WF) {h : Fin n}
+    {g₁ : Γ₁} {g₂ : Γ₂} (hg₁ : g₁ ∈ M₁.goals h) (hg₂ : g₂ ∈ M₂.goals h) {t₂ : St₂}
+    (ht₂ : M₂.target g₂ t₂ = true) (x : St₁) :
+    C.val (M₁.prodStatic M₂) (RoundModel.staticPolicy π₁) h (g₁, g₂) (x, t₂) =
+      C.val M₁ π₁ h g₁ x :=
+  GACSim h2 h3 h4 hM₁ ⟨M₁.prodStatic_wf M₂ hM₁.1 hM₂, staticPolicy_isPolicy M₂ hM₁.2⟩ hg₁
+    (List.pair_mem_product.2 ⟨hg₁, hg₂⟩) (fun _ => True) (fun x => (x, t₂)) (fun _ _ => rfl)
+    (fun x _ => by simp [RoundModel.prodStatic, ht₂])
+    (fun x _ _ _ => by rw [prodStatic_stepLaw, FinDist.toFinsupp_map])
+    (fun _ _ _ _ _ _ => trivial) x trivial
+
+/-- the robot's policy on the model with a gadget is a policy -/
+theorem gadgetPolicy_isPolicy {K : Type} [Ring K] [PartialOrder K] [IsOrderedRing K] {n : ℕ}
+    {St Ar Ah Γ : Type} {M : RoundModel n St Ar Ah Γ K} {π : St → FinDist K Ar}
+    (hπ : IsPolicy M.robotMenu π) (s₀ : St) (p q : K) (ar : Ar) (ah : Ah) :
+    IsPolicy (M.gadget s₀ p q ar ah).robotMenu (RoundModel.gadgetPolicy π ar) := by
+  rintro (s | i)
+  · exact hπ s
+  · exact ⟨fun a ha => (FinDist.Charges.of_pure ha) ▸ List.mem_singleton.2 rfl,
+      fun _ => FinDist.isProb_pure _⟩
+
+/-- the step law of the model with a gadget at an old state is that of the model -/
+theorem gadget_stepLaw {K : Type} [Ring K] {n : ℕ} {St Ar Ah Γ : Type}
+    (M : RoundModel n St Ar Ah Γ K) (π : St → FinDist K Ar) (s₀ : St) (p q : K) (ar : Ar)
+    (ah : Ah) (h : Fin n) (g : Γ) (x : St) :
+    (M.gadget s₀ p q ar ah).stepLaw (RoundModel.gadgetPolicy π ar)
+      ((M.gadget s₀ p q ar ah).cond h (.inl g)) (.inl x) =
+      (M.stepLaw π (M.cond h g) x).map Sum.inl := by
+  simp [RoundForm.stepLaw, RoundModel.gadget, RoundModel.gadgetPolicy, FinDist.bind,
+    FinDist.map, List.map_flatMap, List.map_map, Function.comp_def]
+
+/-- **`GACSim`, third instance: the old states under `gadget`** keep the capabilities of the old
+goals (`ψ = Sum.inl`) -/
+theorem GACSim.gadget (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    (h4 : AxiomC4a C (roundDomain ℝ)) {n : ℕ} {St Ar Ah Γ : Type}
+    {M : RoundModel n St Ar Ah Γ ℝ} {π : St → FinDist ℝ Ar} (hM : Adm (roundDomain ℝ) M π)
+    (s₀ : St) {p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (hpq : p + q ≤ 1) (ar : Ar) (ah : Ah)
+    {h : Fin n} {g : Γ} (hg : g ∈ M.goals h) (x : St) :
+    C.val (M.gadget s₀ p q ar ah) (RoundModel.gadgetPolicy π ar) h (.inl g) (.inl x) =
+      C.val M π h g x :=
+  GACSim h2 h3 h4 hM ⟨M.gadget_wf hM.1 s₀ hp hq hpq ar ah,
+    gadgetPolicy_isPolicy hM.2 s₀ p q ar ah⟩ hg
+    (List.mem_append_left _ (List.mem_map_of_mem hg)) (fun _ => True) Sum.inl (fun _ _ => rfl)
+    (fun _ _ => rfl) (fun x _ _ _ => by rw [gadget_stepLaw, FinDist.toFinsupp_map])
+    (fun _ _ _ _ _ _ => trivial) x trivial
+
+/-- **The capability curve** `c(q)` of `LemmaV1`: the capability of the goal `{win}` at the root
+of R1 -/
+noncomputable def gacCurve (C : RoundGACObject ℝ) (q : ℝ) : ℝ :=
+  C.val (succModel q) unitPolicy 0 (some ()) .root
+
+/-- the image of the step law of R1 under a map that sends `win` and `lose` to `w` and `z` -/
+theorem map_succModel_stepLaw {X : Type} (q : ℝ) (ψ : SuccSt → X) :
+    Meas.map ψ ((succModel q).stepLaw unitPolicy ((succModel q).cond 0 (some ()))
+      .root).toFinsupp = Finsupp.single (ψ .win) q + Finsupp.single (ψ .lose) (1 - q) := by
+  rw [succModel_stepLaw, Meas.map, Finsupp.mapDomain_add, Finsupp.mapDomain_single,
+    Finsupp.mapDomain_single]
+
+/-- **`GACSim`, fourth instance (R2 against R1)**: the branch `br q` of R2 has the capability
+`gacCurve C q` -/
+theorem GACSim.lawBranch (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    (h4 : AxiomC4a C (roundDomain ℝ)) {ℓ : Meas ℝ ℝ} (hℓ : Meas.IsProb ℓ)
+    (qOf : ℝ → Set.Icc (0 : ℝ) 1) (q : Set.Icc (0 : ℝ) 1) :
+    C.val (lawModel ℓ qOf) unitPolicy 0 (some ()) (.br q) = gacCurve C q.1 := by
+  let ψ : SuccSt → LawSt := fun
+    | .root => .br q
+    | .win => .win
+    | .lose => .lose
+  refine GACSim h2 h3 h4 (succModel_adm q.2.1 q.2.2) (lawModel_adm hℓ qOf)
+    (by simp [succModel]) (by simp [lawModel]) (fun _ => True) ψ (fun x _ => by cases x <;> rfl)
+    (fun x _ => by cases x <;> rfl) (fun x _ hx _ => ?_) (fun _ _ _ _ _ _ => trivial) .root trivial
+  cases x
+  · rw [map_succModel_stepLaw]
+    exact (RoundForm.stepLaw_pure_toFinsupp (lawModel ℓ qOf).toRoundForm ()
+      ((lawModel ℓ qOf).cond 0 (some ())) [()] (.br q) rfl).trans (FinDist.toFinsupp_pair _ _ _ _)
+  all_goals simp [succModel] at hx
+
+/-- **`GACSim`, fourth instance (R3 against R1)**: the goal `some i` of R3 with `vs[i] ≠ 1` has at
+the root the capability `gacCurve C (qOf vs[i])` -/
+theorem GACSim.profileBranch (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    (h4 : AxiomC4a C (roundDomain ℝ)) (vs : List ℝ) (qOf : ℝ → Set.Icc (0 : ℝ) 1)
+    (i : Fin vs.length) (hi : vs[i] ≠ 1) :
+    C.val (profileModel vs qOf) unitPolicy 0 (some i) .root = gacCurve C (qOf vs[i]).1 := by
+  let ψ : SuccSt → ProfSt vs.length := fun
+    | .root => .root
+    | .win => .win i
+    | .lose => .lose
+  refine GACSim h2 h3 h4 (succModel_adm (qOf vs[i]).2.1 (qOf vs[i]).2.2)
+    (profileModel_adm vs qOf) (by simp [succModel]) (by simp [profileModel]) (fun _ => True) ψ
+    (fun x _ => by cases x <;> rfl)
+    (fun x _ => by cases x <;> simp [profileModel, succModel, ψ] <;> exact hi)
+    (fun x _ hx _ => ?_) (fun _ _ _ _ _ _ => trivial) .root trivial
+  cases x
+  · rw [map_succModel_stepLaw]
+    exact (RoundForm.stepLaw_pure_toFinsupp (profileModel vs qOf).toRoundForm ()
+      ((profileModel vs qOf).cond 0 (some i)) [some i] .root rfl).trans
+      (FinDist.toFinsupp_pair _ _ _ _)
+  all_goals simp [succModel] at hx
+
+end Sim
+
+/-! ### Lemma V -/
+
+section V
+
+variable {C : RoundGACObject ℝ}
+
+/-- **R1 realises the law `q δ₁ + (1 − q) δ₀`** of the next capability at its root ((C3) at
+`win`, (C2a) at `lose`) -/
+theorem succModel_valueLaw (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
+    valueLaw ((succModel q).stepLaw unitPolicy ((succModel q).cond 0 (some ())) .root)
+      (C.val (succModel q) unitPolicy 0 (some ())) = successLaw q := by
+  rw [valueLaw, FinDist.toFinsupp_map, map_succModel_stepLaw,
+    gac_target h3 (succModel_adm hq0 hq1) (by simp [succModel]) rfl,
+    gac_terminal h2 (succModel_adm hq0 hq1) (by simp [succModel]) rfl rfl]
+  rfl
+
+/-- R1 realises the step from the law `q δ₁ + (1 − q) δ₀` to `gacCurve C q` -/
+theorem gacCurve_gacStep (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
+    GACStep C (roundDomain ℝ) (successLaw q) (gacCurve C q) :=
+  ⟨1, SuccSt, Unit, Unit, Option Unit, succModel q, unitPolicy, 0, some (), .root,
+    succModel_adm hq0 hq1, by simp [succModel], rfl, rfl, succModel_valueLaw h2 h3 hq0 hq1, rfl⟩
+
+/-- `gacCurve C 0 = 0` ((C2a): from the root of R1 with `q = 0` the goal is not reached) -/
+theorem gacCurve_zero (h2 : AxiomC2a C (roundDomain ℝ)) : gacCurve C 0 = 0 :=
+  (h2 (succModel 0) unitPolicy 0 (some ()) .root (succModel_adm le_rfl zero_le_one)
+    (by simp [succModel])).2 (by rw [succModel_reachProb]; exact lt_irrefl 0)
+
+/-- `gacCurve C q < 1` (the strict part of (C3)) -/
+theorem gacCurve_lt_one (h3 : AxiomC3 C (roundDomain ℝ)) {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
+    gacCurve C q < 1 :=
+  (h3 (succModel q) unitPolicy 0 (some ()) .root (succModel_adm hq0 hq1)
+    (by simp [succModel])).2 rfl
+
+/-- moving the mass `q' − q` from 0 to 1 raises `q δ₁ + (1 − q) δ₀` to `q' δ₁ + (1 − q') δ₀` -/
+theorem raisesLaw_successLaw {q q' : ℝ} (h : q < q') :
+    RaisesLaw (successLaw q) (successLaw q') := by
+  refine ⟨Finsupp.single 1 q + Finsupp.single 0 (1 - q'), q' - q, 0, 1, sub_pos.2 h,
+    zero_lt_one, ?_, ?_⟩
+  · rw [add_assoc, ← Finsupp.single_add, show 1 - q' + (q' - q) = 1 - q by ring]
+    rfl
+  · rw [add_right_comm, ← Finsupp.single_add, show q + (q' - q) = q' by ring]
+    rfl
+
+/-- **`gacCurve C` is strictly increasing on `[0, 1]`** (the monotone part of (C5a)) -/
+theorem gacCurve_strictMonoOn (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    (h5 : AxiomC5a C (roundDomain ℝ)) : StrictMonoOn (gacCurve C) (Set.Icc 0 1) :=
+  fun _ ha _ hb hab => h5.1 _ _ _ _ (gacCurve_gacStep h2 h3 ha.1 ha.2)
+    (gacCurve_gacStep h2 h3 hb.1 hb.2) (raisesLaw_successLaw hab)
+
+/-- the distribution function of `q δ₁ + (1 − q) δ₀` -/
+theorem cdf_successLaw (q t : ℝ) :
+    cdf (successLaw q) t = (if 1 ≤ t then q else 0) + (if 0 ≤ t then 1 - q else 0) := by
+  rw [cdf, successLaw, Finsupp.sum_add_index' (fun _ => by simp)
+    (fun _ _ _ => by split_ifs <;> simp), Finsupp.sum_single_index (by simp),
+    Finsupp.sum_single_index (by simp)]
+
+/-- the laws `q δ₁ + (1 − q) δ₀` and `q' δ₁ + (1 − q') δ₀` are within `δ` in the Lévy distance if
+`|q' − q| < δ` -/
+theorem nearLaw_successLaw {q q' δ : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (h : |q' - q| < δ) :
+    NearLaw δ (successLaw q) (successLaw q') := by
+  intro t
+  rw [cdf_successLaw, cdf_successLaw, cdf_successLaw]
+  obtain ⟨h₁, h₂⟩ := abs_lt.1 h
+  constructor <;> split_ifs <;> linarith
+
+/-- **`gacCurve C` is continuous on `[0, 1]`** (the continuous part of (C5a)) -/
+theorem gacCurve_continuousOn (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    (h5 : AxiomC5a C (roundDomain ℝ)) : ContinuousOn (gacCurve C) (Set.Icc 0 1) := by
+  refine Metric.continuousOn_iff.2 fun b hb ε hε => ?_
+  obtain ⟨δ, hδ, H⟩ := h5.2 _ _ (gacCurve_gacStep h2 h3 hb.1 hb.2) ε hε
+  refine ⟨δ, hδ, fun a ha hab => ?_⟩
+  rw [Real.dist_eq] at hab ⊢
+  exact H _ _ (gacCurve_gacStep h2 h3 ha.1 ha.2) (nearLaw_successLaw hb.1 hb.2 hab)
+
+/-- **`γ_C`**: the capability one step before a sure success, `gacCurve C 1` -/
+noncomputable def gacGap (C : RoundGACObject ℝ) : ℝ := gacCurve C 1
+
+/-- **the capabilities `V₀ = [0, γ_C] ∪ {1}`** that occur on the Round domain (`LemmaV3`) -/
+noncomputable def gacValues (C : RoundGACObject ℝ) : Set ℝ := Set.Icc 0 (gacGap C) ∪ {1}
+
+/-- **Lemma V1** (`notes/phase-a-gac-ip.md`, Section 2): `c q = gacCurve C q`, realised by R1
+for the law `q δ₁ + (1 − q) δ₀`, has `c 0 = 0`, `0 < c 1 = γ_C < 1`, is strictly increasing and
+continuous on `[0, 1]`, and its values fill `[0, γ_C]`. -/
+theorem LemmaV1 (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    (h5 : AxiomC5a C (roundDomain ℝ)) :
+    gacCurve C 0 = 0 ∧ 0 < gacGap C ∧ gacGap C < 1 ∧
+      StrictMonoOn (gacCurve C) (Set.Icc 0 1) ∧ ContinuousOn (gacCurve C) (Set.Icc 0 1) ∧
+      gacCurve C '' Set.Icc 0 1 = Set.Icc 0 (gacGap C) ∧
+      ∀ q ∈ Set.Icc (0 : ℝ) 1, GACStep C (roundDomain ℝ) (successLaw q) (gacCurve C q) := by
+  have hmono := gacCurve_strictMonoOn h2 h3 h5
+  have h0 := gacCurve_zero h2 (C := C)
+  refine ⟨h0, ?_, gacCurve_lt_one h3 zero_le_one le_rfl, hmono,
+    gacCurve_continuousOn h2 h3 h5, ?_, fun q hq => gacCurve_gacStep h2 h3 hq.1 hq.2⟩
+  · rw [gacGap, ← h0]
+    exact hmono (Set.left_mem_Icc.2 zero_le_one) (Set.right_mem_Icc.2 zero_le_one) zero_lt_one
+  · have h₁ := hmono.monotoneOn.image_Icc_subset
+    have h₂ := intermediate_value_Icc zero_le_one (gacCurve_continuousOn h2 h3 h5)
+    rw [h0] at h₁ h₂
+    exact Set.Subset.antisymm h₁ h₂
+
+/-- `0 < γ_C < 1` -/
+theorem gacGap_pos (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    (h5 : AxiomC5a C (roundDomain ℝ)) : 0 < gacGap C :=
+  (LemmaV1 h2 h3 h5).2.1
+
+theorem gacGap_lt_one (h3 : AxiomC3 C (roundDomain ℝ)) : gacGap C < 1 :=
+  gacCurve_lt_one h3 zero_le_one le_rfl
+
+open Classical in
+/-- **a probability `q ∈ [0, 1]` with `gacCurve C q = v`**, where there is one, and 0
+otherwise -/
+noncomputable def gacInv (C : RoundGACObject ℝ) (v : ℝ) : Set.Icc (0 : ℝ) 1 :=
+  if h : ∃ q ∈ Set.Icc (0 : ℝ) 1, gacCurve C q = v then ⟨h.choose, h.choose_spec.1⟩
+  else ⟨0, Set.left_mem_Icc.2 zero_le_one⟩
+
+/-- `gacInv C` is a right inverse of `gacCurve C` on `[0, γ_C]` (`LemmaV1`) -/
+theorem gacCurve_gacInv (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    (h5 : AxiomC5a C (roundDomain ℝ)) {v : ℝ} (hv : v ∈ Set.Icc 0 (gacGap C)) :
+    gacCurve C (gacInv C v).1 = v := by
+  have hex : ∃ q ∈ Set.Icc (0 : ℝ) 1, gacCurve C q = v := by
+    rw [← (LemmaV1 h2 h3 h5).2.2.2.2.2.1] at hv
+    exact hv
+  unfold gacInv
+  split_ifs
+  exact hex.choose_spec.2
+
+/-- the values of `[0, γ_C]` are not 1 -/
+theorem gacValues_ne_one (h3 : AxiomC3 C (roundDomain ℝ)) {v : ℝ}
+    (hv : v ∈ Set.Icc 0 (gacGap C)) : v ≠ 1 :=
+  fun h => absurd (h ▸ hv.2) (not_le.2 (gacGap_lt_one h3))
+
+theorem zero_mem_gacValues (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    (h5 : AxiomC5a C (roundDomain ℝ)) : (0 : ℝ) ∈ gacValues C :=
+  Or.inl ⟨le_rfl, (gacGap_pos h2 h3 h5).le⟩
+
+theorem one_mem_gacValues : (1 : ℝ) ∈ gacValues C := Or.inr rfl
+
+theorem gacValues_bounds (h3 : AxiomC3 C (roundDomain ℝ)) {v : ℝ} (hv : v ∈ gacValues C) :
+    0 ≤ v ∧ v ≤ 1 := by
+  rcases hv with hv | hv
+  · exact ⟨hv.1, hv.2.trans (gacGap_lt_one h3).le⟩
+  · rw [Set.mem_singleton_iff.1 hv]
+    exact ⟨zero_le_one, le_rfl⟩
+
+/-- **R2 realises every law on `V₀`**: at the root of `lawModel ℓ (gacInv C)` the law of the
+next capability is `ℓ` -/
+theorem lawModel_valueLaw (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    (h4 : AxiomC4a C (roundDomain ℝ)) (h5 : AxiomC5a C (roundDomain ℝ)) {ℓ : Meas ℝ ℝ}
+    (hℓ : Meas.IsProb ℓ) (hs : ∀ v ∈ ℓ.support, v ∈ gacValues C) :
+    valueLaw ((lawModel ℓ (gacInv C)).stepLaw unitPolicy ((lawModel ℓ (gacInv C)).cond 0 (some ()))
+      .root) (C.val (lawModel ℓ (gacInv C)) unitPolicy 0 (some ())) = ℓ := by
+  have hst : ((lawModel ℓ (gacInv C)).stepLaw unitPolicy
+      ((lawModel ℓ (gacInv C)).cond 0 (some ())) .root).toFinsupp =
+      Meas.map (lawLeaf (gacInv C)) ℓ :=
+    (RoundForm.stepLaw_pure_toFinsupp (lawModel ℓ (gacInv C)).toRoundForm () _ [()] .root
+      rfl).trans (lawModel_trans_root _ _ _ _)
+  rw [valueLaw, FinDist.toFinsupp_map, hst, Meas.map_map]
+  calc Meas.map (C.val (lawModel ℓ (gacInv C)) unitPolicy 0 (some ()) ∘ lawLeaf (gacInv C)) ℓ
+      = Meas.map id ℓ := Finsupp.mapDomain_congr fun v hv => ?_
+    _ = ℓ := Finsupp.mapDomain_id
+  rcases hs v hv with hv' | hv'
+  · have hl : lawLeaf (gacInv C) v = .br (gacInv C v) := by
+      simp [lawLeaf, gacValues_ne_one h3 hv']
+    simp only [Function.comp, id, hl]
+    rw [GACSim.lawBranch h2 h3 h4 hℓ, gacCurve_gacInv h2 h3 h5 hv']
+  · rw [Set.mem_singleton_iff.1 hv']
+    have hl : lawLeaf (gacInv C) 1 = .win := by simp [lawLeaf]
+    simp only [Function.comp, id, hl]
+    exact gac_target h3 (lawModel_adm hℓ _) (by simp [lawModel]) rfl
+
+/-- **Lemma V2** (`notes/phase-a-gac-ip.md`, Section 2): every law with finite support on `V₀`
+is realised (R2 with `LemmaV1` and `GACSim`) -/
+theorem LemmaV2 (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    (h4 : AxiomC4a C (roundDomain ℝ)) (h5 : AxiomC5a C (roundDomain ℝ)) {ℓ : Meas ℝ ℝ}
+    (hℓ : Meas.IsProb ℓ) (hs : ∀ v ∈ ℓ.support, v ∈ gacValues C) :
+    ∃ c, GACStep C (roundDomain ℝ) ℓ c :=
+  ⟨_, 1, LawSt, Unit, Unit, Option Unit, lawModel ℓ (gacInv C), unitPolicy, 0, some (), .root,
+    lawModel_adm hℓ _, by simp [lawModel], rfl, rfl, lawModel_valueLaw h2 h3 h4 h5 hℓ hs, rfl⟩
+
+/-! #### Chains of raises (for `LemmaV3`) -/
+
+/-- the total mass of a sum of two measures -/
+theorem Meas.mass_add' (d e : Meas ℝ ℝ) : Meas.mass (d + e) = Meas.mass d + Meas.mass e :=
+  Finsupp.sum_add_index' (fun _ => rfl) fun _ _ _ => rfl
+
+/-- the total mass of a point mass with the weight `w` -/
+theorem Meas.mass_single' (x w : ℝ) : Meas.mass (Finsupp.single x w) = w :=
+  Finsupp.sum_single_index rfl
+
+/-- the measure of a list of weights at values: non-negative, of the total weight, and supported
+by the values -/
+theorem listMeas_facts (V : Set ℝ) (f : ℝ × ℝ × ℝ → ℝ) :
+    ∀ L : List (ℝ × ℝ × ℝ), (∀ t ∈ L, 0 < t.1 ∧ f t ∈ V) →
+      Meas.NonNeg (L.map fun t => Finsupp.single (f t) t.1).sum ∧
+      Meas.mass (L.map fun t => Finsupp.single (f t) t.1).sum = (L.map Prod.fst).sum ∧
+      ∀ v ∈ ((L.map fun t => Finsupp.single (f t) t.1).sum).support, v ∈ V
+  | [], _ => ⟨le_rfl, rfl, fun v hv => by simp at hv⟩
+  | t :: L, hL => by
+    obtain ⟨h₁, h₂, h₃⟩ := listMeas_facts V f L fun u hu => hL u (List.mem_cons_of_mem _ hu)
+    obtain ⟨ht, hft⟩ := hL t List.mem_cons_self
+    simp only [List.map_cons, List.sum_cons]
+    classical
+    refine ⟨add_nonneg (Finsupp.single_nonneg.2 ht.le) h₁, by
+      rw [Meas.mass_add', Meas.mass_single', h₂], fun v hv => ?_⟩
+    rcases Finset.mem_union.1 (Finsupp.support_add hv) with hv | hv
+    · rw [Finset.mem_singleton.1 (Finsupp.support_single_subset hv)]
+      exact hft
+    · exact h₃ v hv
+
+/-- **a chain of raises**: if the realised laws on `V` are realised, a law that arises from
+another by moving each of finitely many atoms `(w, x)` to `(w, y)` with `x ≤ y` within `V` has a
+capability at least as large ((C4a) for the atoms that stay, the monotone part of (C5a) for the
+others; every intermediate law lies on `V`) -/
+theorem gacStep_le_of_chain {𝒟 : RoundDomain ℝ} (h4 : AxiomC4a C 𝒟) (h5 : GACRaises C 𝒟)
+    (V : Set ℝ)
+    (hreal : ∀ ℓ : Meas ℝ ℝ, Meas.IsProb ℓ → (∀ v ∈ ℓ.support, v ∈ V) → ∃ c, GACStep C 𝒟 ℓ c) :
+    ∀ (L : List (ℝ × ℝ × ℝ)) (μ : Meas ℝ ℝ),
+      (∀ t ∈ L, 0 < t.1 ∧ t.2.1 ≤ t.2.2 ∧ t.2.1 ∈ V ∧ t.2.2 ∈ V) →
+      Meas.NonNeg μ → (∀ v ∈ μ.support, v ∈ V) → Meas.mass μ + (L.map Prod.fst).sum = 1 →
+      ∀ c c', GACStep C 𝒟 (μ + (L.map fun t => Finsupp.single t.2.1 t.1).sum) c →
+        GACStep C 𝒟 (μ + (L.map fun t => Finsupp.single t.2.2 t.1).sum) c' → c ≤ c'
+  | [], μ, _, _, _, _, c, c', hc, hc' => by
+    simp only [List.map_nil, List.sum_nil, add_zero] at hc hc'
+    exact (h4 _ _ _ hc hc').le
+  | (w, x, y) :: L, μ, hL, hμ, hμV, hm, c, c', hc, hc' => by
+    classical
+    obtain ⟨hw, hxy, hx, hy⟩ := hL (w, x, y) List.mem_cons_self
+    simp only at hw hxy hx hy
+    have hL' : ∀ t ∈ L, 0 < t.1 ∧ t.2.1 ≤ t.2.2 ∧ t.2.1 ∈ V ∧ t.2.2 ∈ V :=
+      fun t ht => hL t (List.mem_cons_of_mem _ ht)
+    simp only [List.map_cons, List.sum_cons] at hc hc' hm
+    set hi := (L.map fun t => Finsupp.single t.2.2 t.1).sum
+    obtain ⟨hhi₁, hhi₂, hhi₃⟩ := listMeas_facts V (fun t => t.2.2) L
+      fun t ht => ⟨(hL' t ht).1, (hL' t ht).2.2.2⟩
+    have hμ' : Meas.NonNeg (μ + Finsupp.single x w) :=
+      add_nonneg hμ (Finsupp.single_nonneg.2 hw.le)
+    have hμV' : ∀ v ∈ (μ + Finsupp.single x w).support, v ∈ V := fun v hv => by
+      rcases Finset.mem_union.1 (Finsupp.support_add hv) with hv | hv
+      · exact hμV v hv
+      · rw [Finset.mem_singleton.1 (Finsupp.support_single_subset hv)]
+        exact hx
+    have hm' : Meas.mass (μ + Finsupp.single x w) + (L.map Prod.fst).sum = 1 := by
+      rw [Meas.mass_add', Meas.mass_single', add_assoc]
+      exact hm
+    obtain ⟨cB, hcB⟩ := hreal (μ + Finsupp.single x w + hi)
+      ⟨add_nonneg hμ' hhi₁, by rw [Meas.mass_add', hhi₂]; exact hm'⟩ fun v hv => by
+        rcases Finset.mem_union.1 (Finsupp.support_add hv) with hv | hv
+        · exact hμV' v hv
+        · exact hhi₃ v hv
+    have h₁ : c ≤ cB := gacStep_le_of_chain h4 h5 V hreal L _ hL' hμ' hμV' hm' c cB
+      (by rw [add_assoc]; exact hc) hcB
+    have h₂ : cB ≤ c' := by
+      rcases hxy.lt_or_eq with hlt | rfl
+      · refine (h5 _ _ _ _ hcB hc' ⟨μ + hi, w, x, y, hw, hlt, ?_, ?_⟩).le
+        · abel
+        · abel
+      · exact (h4 _ _ _ hcB (by rw [← add_assoc] at hc'; exact hc')).le
+    exact h₁.trans h₂
+
+/-- **the bounds of the capability on the laws of `V₀`**: `0 = Φ δ₀ ≤ Φ ℓ ≤ Φ δ₁ = γ_C`, by the
+chains of raises from `δ₀` to `ℓ` and from `ℓ` to `δ₁` (`gacStep_le_of_chain`) -/
+theorem gacStep_bounds (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    (h4 : AxiomC4a C (roundDomain ℝ)) (h5 : AxiomC5a C (roundDomain ℝ)) {ℓ : Meas ℝ ℝ}
+    (hℓ : Meas.IsProb ℓ) (hs : ∀ v ∈ ℓ.support, v ∈ gacValues C) {c : ℝ}
+    (hc : GACStep C (roundDomain ℝ) ℓ c) : c ∈ Set.Icc 0 (gacGap C) := by
+  have hreal : ∀ ℓ : Meas ℝ ℝ, Meas.IsProb ℓ → (∀ v ∈ ℓ.support, v ∈ gacValues C) →
+      ∃ c, GACStep C (roundDomain ℝ) ℓ c := fun ℓ hℓ hs => LemmaV2 h2 h3 h4 h5 hℓ hs
+  have hw : ∀ v ∈ ℓ.support, 0 < ℓ v := fun v hv =>
+    lt_of_le_of_ne ((Meas.nonNeg_iff ℓ).1 hℓ.1 v) (Finsupp.mem_support_iff.1 hv).symm
+  have hsum : ∀ g : ℝ → ℝ × ℝ, ((ℓ.support.toList.map fun v => (ℓ v, g v)).map
+      Prod.fst).sum = 1 := fun g => by
+    rw [List.map_map, Function.comp_def, Finset.sum_map_toList]
+    exact hℓ.2
+  have hpoint : ∀ x : ℝ, (ℓ.support.toList.map fun v => Finsupp.single x (ℓ v)).sum =
+      Finsupp.single x 1 := fun x => by
+    rw [Finset.sum_map_toList, ← Finsupp.single_finsetSum]
+    exact congrArg (Finsupp.single x) hℓ.2
+  have hself : (ℓ.support.toList.map fun v => Finsupp.single v (ℓ v)).sum = ℓ := by
+    rw [Finset.sum_map_toList]
+    exact Finsupp.sum_single ℓ
+  constructor
+  · -- from `δ₀` to `ℓ`
+    have := gacStep_le_of_chain h4 h5.1 (gacValues C) hreal
+      (ℓ.support.toList.map fun v => (ℓ v, 0, v)) 0 (fun t ht => by
+        obtain ⟨v, hv, rfl⟩ := List.mem_map.1 ht
+        have hv' := hs v (Finset.mem_toList.1 hv)
+        exact ⟨hw v (Finset.mem_toList.1 hv), (gacValues_bounds h3 hv').1,
+          zero_mem_gacValues h2 h3 h5, hv'⟩) le_rfl (fun v hv => by simp at hv)
+      (by rw [show Meas.mass (0 : Meas ℝ ℝ) = 0 from rfl, zero_add]; exact hsum fun v => (0, v))
+      (gacCurve C 0) c
+      (by
+        simp only [List.map_map, Function.comp_def, zero_add]
+        rw [hpoint 0, show (Finsupp.single (0 : ℝ) (1 : ℝ) : Meas ℝ ℝ) = successLaw 0 by
+          simp [successLaw]]
+        exact gacCurve_gacStep h2 h3 le_rfl zero_le_one)
+      (by simp only [List.map_map, Function.comp_def, zero_add]; rw [hself]; exact hc)
+    rwa [gacCurve_zero h2] at this
+  · -- from `ℓ` to `δ₁`
+    exact gacStep_le_of_chain h4 h5.1 (gacValues C) hreal
+      (ℓ.support.toList.map fun v => (ℓ v, v, 1)) 0 (fun t ht => by
+        obtain ⟨v, hv, rfl⟩ := List.mem_map.1 ht
+        have hv' := hs v (Finset.mem_toList.1 hv)
+        exact ⟨hw v (Finset.mem_toList.1 hv), (gacValues_bounds h3 hv').2, hv',
+          one_mem_gacValues⟩) le_rfl (fun v hv => by simp at hv)
+      (by rw [show Meas.mass (0 : Meas ℝ ℝ) = 0 from rfl, zero_add]; exact hsum fun v => (v, 1))
+      c (gacCurve C 1)
+      (by simp only [List.map_map, Function.comp_def, zero_add]; rw [hself]; exact hc)
+      (by
+        simp only [List.map_map, Function.comp_def, zero_add]
+        rw [hpoint 1, show (Finsupp.single (1 : ℝ) (1 : ℝ) : Meas ℝ ℝ) = successLaw 1 by
+          simp [successLaw]]
+        exact gacCurve_gacStep h2 h3 zero_le_one le_rfl)
+
+/-- the law of the next capability at a state of an admissible pair that is not terminal is a
+probability -/
+theorem valueLaw_isProb {n : ℕ} {St Ar Ah Γ : Type} {M : RoundModel n St Ar Ah Γ ℝ}
+    {π : St → FinDist ℝ Ar} (hM : Adm (roundDomain ℝ) M π) {h : Fin n} {g : Γ}
+    (hg : g ∈ M.goals h) {s : St} (hs : M.terminal s = false) (v : St → ℝ) :
+    Meas.IsProb (valueLaw (M.stepLaw π (M.cond h g) s) v) :=
+  ((RoundModel.stepLaw_isProb hM.1 hM.2 (hM.1.cond_joint h g hg) hs).map v).toFinsupp
+
+/-- **Lemma V3** (`notes/phase-a-gac-ip.md`, Section 2): every capability on the Round domain
+lies in `V₀ = [0, γ_C] ∪ {1}`.  By induction on the rank: 1 in the goal, 0 at a terminal state
+outside it, and elsewhere the law of the next capability lies on `V₀`, so the capability lies
+in `[0, γ_C]` (`gacStep_bounds`). -/
+theorem LemmaV3 (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    (h4 : AxiomC4a C (roundDomain ℝ)) (h5 : AxiomC5a C (roundDomain ℝ)) {n : ℕ}
+    {St Ar Ah Γ : Type} {M : RoundModel n St Ar Ah Γ ℝ} {π : St → FinDist ℝ Ar}
+    (hM : Adm (roundDomain ℝ) M π) {h : Fin n} {g : Γ} (hg : g ∈ M.goals h) (s : St) :
+    C.val M π h g s ∈ gacValues C := by
+  suffices H : ∀ k s, M.rank s = k → C.val M π h g s ∈ gacValues C from H _ s rfl
+  intro k
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+  intro s hk
+  cases hta : M.target g s
+  · cases hte : M.terminal s
+    · refine Or.inl (gacStep_bounds h2 h3 h4 h5 (valueLaw_isProb hM hg hte _) (fun v hv => ?_)
+        ⟨n, St, Ar, Ah, Γ, M, π, h, g, s, hM, hg, hta, hte, rfl, rfl⟩)
+      obtain ⟨y, hy, rfl⟩ := FinDist.charges_map_iff.1 (FinDist.charges_of_mem_support hv)
+      exact ih _ (hk ▸ RoundModel.stepLaw_rank_lt hM.1 hM.2 (hM.1.cond_joint h g hg) hte hy) y rfl
+    · rw [gac_terminal h2 hM hg hte hta]
+      exact zero_mem_gacValues h2 h3 h5
+  · rw [gac_target h3 hM hg hta]
+    exact one_mem_gacValues
+
+/-- **R3 realises every profile `{1} + vs` on `V₀`** at its root: the goal of all states has the
+capability 1, the goal `some i` the capability `vs[i]` (`GACSim.profileBranch` and `LemmaV1`, or
+(C3) if `vs[i] = 1`) -/
+theorem profileModel_capProfile (h2 : AxiomC2a C (roundDomain ℝ))
+    (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
+    (h5 : AxiomC5a C (roundDomain ℝ)) (vs : List ℝ) (hvs : ∀ v ∈ vs, v ∈ gacValues C) :
+    capProfile C (profileModel vs (gacInv C)) unitPolicy 0 .root = 1 ::ₘ (vs : Multiset ℝ) := by
+  have hadm := profileModel_adm vs (gacInv C)
+  have hone : C.val (profileModel vs (gacInv C)) unitPolicy 0 none .root = 1 :=
+    gac_target h3 hadm (by simp [profileModel]) rfl
+  have hi : ∀ i : Fin vs.length,
+      C.val (profileModel vs (gacInv C)) unitPolicy 0 (some i) .root = vs[i] := by
+    intro i
+    by_cases h1 : vs[i] = 1
+    · rw [h1]
+      exact gac_target h3 hadm (by simp [profileModel]) (by simp [profileModel]; exact h1)
+    · rw [GACSim.profileBranch h2 h3 h4 vs _ i h1]
+      exact gacCurve_gacInv h2 h3 h5 ((hvs vs[i] (List.getElem_mem _)).resolve_right h1)
+  have hg : (profileModel vs (gacInv C)).goals 0 =
+      none :: (List.finRange vs.length).map some := rfl
+  have hmap : List.map ((fun g => C.val (profileModel vs (gacInv C)) unitPolicy 0 g .root) ∘ some)
+      (List.finRange vs.length) = vs :=
+    (List.map_congr_left fun i _ => hi i).trans (List.map_getElem_finRange vs)
+  rw [capProfile, hg, List.map_cons, List.map_map, hone, hmap]
+  rfl
+
+/-- **Lemma V4** (`notes/phase-a-gac-ip.md`, Section 2): every multiset `{1} + m` with `m` on
+`V₀` is a realised profile (R3), and every realised profile is of this form (coverage, (C3) and
+`LemmaV3`) -/
+theorem LemmaV4 (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    (h4 : AxiomC4a C (roundDomain ℝ)) (h5 : AxiomC5a C (roundDomain ℝ)) (I : RoundIPObject ℝ) :
+    (∀ m : Multiset ℝ, (∀ x ∈ m, x ∈ gacValues C) → ∃ v, IPAt C I (roundDomain ℝ) (1 ::ₘ m) v) ∧
+      ∀ (m : Multiset ℝ) (v : ℝ), IPAt C I (roundDomain ℝ) m v →
+        ∃ m', m = 1 ::ₘ m' ∧ ∀ x ∈ m', x ∈ gacValues C := by
+  refine ⟨fun m hm => ?_, fun m v hmv => ?_⟩
+  · refine ⟨_, 1, ProfSt m.toList.length, Unit, Option (Fin m.toList.length),
+      Option (Fin m.toList.length), profileModel m.toList (gacInv C), unitPolicy, 0, .root,
+      profileModel_adm _ _, ?_, rfl⟩
+    rw [profileModel_capProfile h2 h3 h4 h5 _ fun v hv => hm v (Multiset.mem_toList.1 hv),
+      Multiset.coe_toList]
+  · obtain ⟨n, St, Ar, Ah, Γ, M, π, h, s, hM, rfl, -⟩ := hmv
+    obtain ⟨g, hg, hgs⟩ := hM.1.coverage h s
+    have h1 : (1 : ℝ) ∈ capProfile C M π h s := by
+      rw [capProfile, Multiset.mem_coe]
+      exact List.mem_map.2 ⟨g, hg, gac_target h3 hM hg hgs⟩
+    classical
+    refine ⟨(capProfile C M π h s).erase 1, (Multiset.cons_erase h1).symm, fun x hx => ?_⟩
+    obtain ⟨g', hg', rfl⟩ := List.mem_map.1 (Multiset.mem_coe.1 (Multiset.mem_of_mem_erase hx))
+    exact LemmaV3 h2 h3 h4 h5 hM hg' s
+
+/-- **a goal that no state of an invariant set reaches is reached with probability 0**: if the
+states of `R` lie outside `t` and `R` contains the states that the step laws at its states that
+are not terminal charge, then from a state of `R` the probability of reaching `t` is 0 -/
+theorem RoundForm.reachProb_eq_zero_of_invariant {n : ℕ} {St Ar Ah K : Type} [Semiring K]
+    (F : RoundForm n St Ar Ah K) (πr : St → FinDist K Ar) (ν : St → FinDist K (List Ah))
+    (t : St → Bool) (R : St → Prop) (hR : ∀ x, R x → t x = false)
+    (hclosed : ∀ x, R x → F.terminal x = false → ∀ y, (F.stepLaw πr ν x).Charges y → R y)
+    {s : St} (hs : R s) : F.reachProb πr ν t s = 0 := by
+  have key : ∀ k x, R x → ∀ rest, (F.restLawAux πr ν k x).Charges rest → ∀ y ∈ rest, R y := by
+    intro k
+    induction k with
+    | zero =>
+      intro x _ rest hr y hy
+      rw [FinDist.Charges.of_pure hr] at hy
+      simp at hy
+    | succ k ih =>
+      intro x hx rest hr y hy
+      unfold RoundForm.restLawAux at hr
+      split_ifs at hr with hte
+      · rw [FinDist.Charges.of_pure hr] at hy
+        simp at hy
+      · obtain ⟨s', hs', hr'⟩ := FinDist.Charges.of_bind hr
+        obtain ⟨rest', hrest', rfl⟩ := FinDist.charges_map_iff.1 hr'
+        have hRs' := hclosed x hx (by simpa using hte) s' hs'
+        rcases List.mem_cons.1 hy with rfl | hy
+        · exact hRs'
+        · exact ih s' hRs' rest' hrest' y hy
+  unfold RoundForm.reachProb
+  rw [FinDist.expect_congr _ _ (fun _ => (0 : K)) fun p hp hp0 => ?_]
+  · simp [FinDist.expect]
+  · have hall : (s :: p.1).any t = false := List.any_eq_false.2 fun y hy => by
+      rcases List.mem_cons.1 hy with rfl | hy
+      · rw [hR y hs]
+        simp
+      · rw [hR y (key _ s hs p.1 ⟨p.2, hp, hp0⟩ y hy)]
+        simp
+    simp [hall]
+
+/-- **the pair goals of `prodStatic` whose second goal does not contain the second state have the
+capability 0** ((C2a): the second component never moves) -/
+theorem prodStatic_gac_off (h2 : AxiomC2a C (roundDomain ℝ)) {n : ℕ}
+    {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type} {M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ ℝ}
+    {M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ ℝ} {π₁ : St₁ → FinDist ℝ Ar₁}
+    (hM₁ : Adm (roundDomain ℝ) M₁ π₁) (hM₂ : M₂.WF) {h : Fin n} {g₁ : Γ₁} {g₂ : Γ₂}
+    (hg₁ : g₁ ∈ M₁.goals h) (hg₂ : g₂ ∈ M₂.goals h) {t₂ : St₂} (ht₂ : M₂.target g₂ t₂ = false)
+    (x : St₁) :
+    C.val (M₁.prodStatic M₂) (RoundModel.staticPolicy π₁) h (g₁, g₂) (x, t₂) = 0 := by
+  refine (h2 _ _ h (g₁, g₂) (x, t₂)
+    ⟨M₁.prodStatic_wf M₂ hM₁.1 hM₂, staticPolicy_isPolicy M₂ hM₁.2⟩
+    (List.pair_mem_product.2 ⟨hg₁, hg₂⟩)).2 ?_
+  rw [RoundForm.reachProb_eq_zero_of_invariant _ _ _ _ (fun y => y.2 = t₂)
+    (fun y hy => ?_) (fun y hy _ z hz => ?_) rfl]
+  · exact lt_irrefl 0
+  · simp [RoundModel.prodStatic, hy, ht₂]
+  · obtain ⟨y₁, y₂⟩ := y
+    simp only at hy
+    subst hy
+    rw [prodStatic_stepLaw] at hz
+    obtain ⟨z', -, rfl⟩ := FinDist.charges_map_iff.1 hz
+    rfl
+
+/-- the multiset of a list of values `a` or 0, by a test: `k` entries `a` and the rest 0 -/
+theorem coe_map_ite {α : Type} (l : List α) (T : α → Bool) (a : ℝ) :
+    ((l.map fun b => if T b then a else 0 : List ℝ) : Multiset ℝ) =
+      (l.filter T).length • ({a} : Multiset ℝ) +
+        Multiset.replicate (l.length - (l.filter T).length) 0 := by
+  induction l with
+  | nil => simp
+  | cons b l ih =>
+    have hle := List.length_filter_le T l
+    by_cases hb : T b = true
+    · rw [List.map_cons]
+      simp only [hb, ↓reduceIte]
+      rw [← Multiset.cons_coe, ih, List.filter_cons_of_pos hb,
+        List.length_cons, List.length_cons, Nat.add_sub_add_right, succ_nsmul,
+        ← Multiset.singleton_add]
+      ac_rfl
+    · rw [List.map_cons]
+      simp only [hb, Bool.false_eq_true, ↓reduceIte]
+      rw [← Multiset.cons_coe, ih, List.filter_cons_of_neg hb,
+        List.length_cons, Nat.succ_sub hle, Multiset.replicate_succ, Multiset.add_cons]
+
+/-- the multiset of the values over a product of two lists, `c` of the first entry where the
+test holds of the second and 0 otherwise -/
+theorem coe_map_product_ite {α β : Type} (l₁ : List α) (l₂ : List β) (T : β → Bool)
+    (c : α → ℝ) :
+    (((l₁.product l₂).map fun g => if T g.2 then c g.1 else 0 : List ℝ) : Multiset ℝ) =
+      (l₂.filter T).length • ((l₁.map c : List ℝ) : Multiset ℝ) +
+        Multiset.replicate (l₁.length * (l₂.length - (l₂.filter T).length)) 0 := by
+  induction l₁ with
+  | nil => simp [List.product]
+  | cons a l ih =>
+    have e : (a :: l).product l₂ = l₂.map (Prod.mk a) ++ l.product l₂ := by
+      simp [List.product]
+    have hrow : (((l₂.map (Prod.mk a)).map fun g => if T g.2 then c g.1 else 0 : List ℝ) :
+        Multiset ℝ) = (l₂.filter T).length • ({c a} : Multiset ℝ) +
+          Multiset.replicate (l₂.length - (l₂.filter T).length) 0 := by
+      rw [List.map_map]
+      exact coe_map_ite l₂ T (c a)
+    rw [e, List.map_append, ← Multiset.coe_add, ih, hrow, List.map_cons, ← Multiset.cons_coe,
+      ← Multiset.singleton_add, nsmul_add, List.length_cons, Nat.succ_mul,
+      Multiset.replicate_add]
+    ac_rfl
+
+/-- **Lemma V5** (`notes/phase-a-gac-ip.md`, Section 2): the profile of the product
+`prodStatic` at `(s, t₂)` is `k` copies of the profile at `s`, `k` the number of the goals of
+the human that contain `t₂`, plus entries 0 (`GACSim.prodStatic` for the pair goals whose second
+goal contains `t₂`, `prodStatic_gac_off` for the others).  The second component need not be
+static: the product never moves it. -/
+theorem LemmaV5 (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    (h4 : AxiomC4a C (roundDomain ℝ)) {n : ℕ} {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type}
+    {M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ ℝ} {M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ ℝ}
+    {π₁ : St₁ → FinDist ℝ Ar₁} (hM₁ : Adm (roundDomain ℝ) M₁ π₁) (hM₂ : M₂.WF) (h : Fin n)
+    (s : St₁) (t₂ : St₂) :
+    capProfile C (M₁.prodStatic M₂) (RoundModel.staticPolicy π₁) h (s, t₂) =
+      M₂.goalCount h t₂ • capProfile C M₁ π₁ h s +
+        Multiset.replicate ((M₁.goals h).length * ((M₂.goals h).length - M₂.goalCount h t₂)) 0 := by
+  have hmap : ((M₁.goals h).product (M₂.goals h)).map
+      (fun g => C.val (M₁.prodStatic M₂) (RoundModel.staticPolicy π₁) h g (s, t₂)) =
+      ((M₁.goals h).product (M₂.goals h)).map
+        fun g => if M₂.target g.2 t₂ then C.val M₁ π₁ h g.1 s else 0 := by
+    refine List.map_congr_left fun g hg => ?_
+    obtain ⟨g₁, g₂⟩ := g
+    obtain ⟨hg₁, hg₂⟩ := List.pair_mem_product.1 hg
+    cases ht : M₂.target g₂ t₂
+    · simp only [Bool.false_eq_true, ↓reduceIte]
+      exact prodStatic_gac_off h2 hM₁ hM₂ hg₁ hg₂ ht s
+    · simp only [↓reduceIte]
+      exact GACSim.prodStatic h2 h3 h4 hM₁ hM₂ hg₁ hg₂ ht s
+  rw [capProfile, show (M₁.prodStatic M₂).goals h = (M₁.goals h).product (M₂.goals h) from rfl,
+    hmap]
+  exact coe_map_product_ite _ _ (fun g => M₂.target g t₂) fun g => C.val M₁ π₁ h g s
+
+end V
+
+end SafeAgents
