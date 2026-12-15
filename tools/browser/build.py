@@ -31,7 +31,6 @@ import importlib.util
 import json
 import os
 import re
-import resource
 import subprocess
 import sys
 import tempfile
@@ -123,7 +122,7 @@ def available_gb():
 def lean_environment():
     env = dict(os.environ)
     env["PATH"] = str(Path.home() / ".elan" / "bin") + os.pathsep + env.get("PATH", "")
-    env.setdefault("LEAN_NUM_THREADS", "1")
+    env.setdefault("LEAN_NUM_THREADS", "2")
     return env
 
 
@@ -142,9 +141,12 @@ def lean_lock():
             fcntl.flock(f, fcntl.LOCK_UN)
 
 
-def not_current(modules):
+def not_current(modules, args):
     """The modules whose compiled form is not current, according to Lake (it compares content
-    hashes of the sources and of everything they import; `--no-build` compiles nothing)."""
+    hashes of the sources and of everything they import; `--no-build` compiles nothing). With
+    `--no-lake` Lake is not asked and every module counts as not checked."""
+    if args.no_lake:
+        return list(modules)
     cmd = ["lake", "build", "--no-build", *("+" + m for m in modules)]
     try:
         with lean_lock():
@@ -170,16 +172,19 @@ def run_dump(modules, raw_path, options):
     try:
         with lean_lock():
             start = time.time()
-            r = subprocess.run(cmd, cwd=REPO, env=lean_environment())
+            p = subprocess.Popen(cmd, cwd=REPO, env=lean_environment())
+            # The resource usage of this process and its children alone (`lake env` waits for
+            # Lean), not the running maximum over all children of this script.
+            _, code, usage = os.wait4(p.pid, 0)
+            p.returncode = os.waitstatus_to_exitcode(code)
             seconds = time.time() - start
     except OSError as e:
         fail(f"cannot run lake ({e})")
     finally:
         os.unlink(module_file_list)
-    if r.returncode != 0:
-        fail(f"the dump failed with exit code {r.returncode}")
-    peak_mb = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024
-    return seconds, peak_mb
+    if p.returncode != 0:
+        fail(f"the dump failed with exit code {p.returncode}")
+    return seconds, usage.ru_maxrss / 1024
 
 
 def fingerprint(modules, options):
@@ -212,13 +217,17 @@ def obtain_library(name, args):
     modules, warnings = find_modules(name, args.from_source)
     if not modules:
         fail(f"no compiled modules of {name} found; run `lake build {name}` first")
-    stale = not_current(modules)
-    if stale and not args.allow_stale:
+    stale = not_current(modules, args)
+    if stale and not args.allow_stale and not args.no_lake:
         fail(f"the compiled form of {', '.join(stale[:5])}{' ...' if len(stale) > 5 else ''} "
              f"({name}) is not current; run `lake build {name}` first "
              "(or pass --allow-stale to describe the last compiled state)")
-    warnings += [f"{m}: the compiled module is not current; its records describe the last "
-                 "compiled state" for m in stale]
+    if args.no_lake:
+        warnings.append(f"{name}: not checked against the sources (--no-lake); the records "
+                        "describe the last compiled state")
+    else:
+        warnings += [f"{m}: the compiled module is not current; its records describe the last "
+                     "compiled state" for m in stale]
     options = dump_options(lib)
     fp = fingerprint(modules, options)
     raw_path, info_path = CACHE / f"{name}.raw.json", CACHE / f"{name}.info.json"
@@ -319,7 +328,8 @@ def claims_of(decls, by_name):
     for t in decls:
         if t["kind"] != "theorem":
             continue
-        for head, pol, via, _args in t.get("tConcl", []):
+        for e in t.get("tConcl", []):
+            head, pol, via = e[:3]
             if head in claims and plain(via):
                 settles.setdefault(head, []).append(
                     {"thm": t["name"], "pol": pol, "cond": bool(t.get("tHyps")), "status": status(t)})
@@ -364,6 +374,8 @@ def selects(spec, d):
         return False
     if "args" in spec and d.get("tArgs", []) != spec["args"]:
         return False
+    if "argsExclude" in spec and set(spec["argsExclude"]) & {h for a in d.get("tArgs", []) for h in a}:
+        return False
     return True
 
 
@@ -371,20 +383,34 @@ def verdict_matrices(decls):
     """For each configured matrix: the rows, the columns and the cells. A verdict is a theorem
     whose conclusion (after the binders of types and instances, directly or as a conjunct) is
     `P s …` or `¬ P s …` with P a column and the head of its first explicit argument s a row;
-    with further hypotheses it is conditional."""
+    with further hypotheses it is conditional. With `"subject": "lastRow"` the subject is the
+    last explicit argument whose head is a row (for axioms that take the objects of several
+    levels). If s has constant parameters (`odrsuw (ownerInfos ℚ)`), the row is s with them
+    (`odrsuw(ownerInfos)`): the configured row `odrsuw` then stands for its instances."""
     out = []
     for spec in CONFIG["verdicts"]:
-        rows = [d["name"] for d in decls if selects(spec["rows"], d)]
+        heads = [d["name"] for d in decls if selects(spec["rows"], d)]
         cols = [d["name"] for d in decls if selects(spec["columns"], d)]
-        rset, cset = set(rows), set(cols)
-        cells = {}
+        rset, cset = set(heads), set(cols)
+        cells, subjects = {}, {}
         for t in decls:
             if t["kind"] != "theorem":
                 continue
-            for head, pol, via, args in t.get("tConcl", []):
-                if head in cset and plain(via) and args and args[0] in rset:
-                    cells.setdefault(f"{args[0]}|{head}", []).append(
+            for e in t.get("tConcl", []):
+                head, pol, via, args = e[:4]
+                if head not in cset or not plain(via):
+                    continue
+                at = [i for i, a in enumerate(args) if a in rset]
+                if not at or (spec.get("subject", "first") == "first" and at[0] != 0):
+                    continue
+                i = at[0] if spec.get("subject", "first") == "first" else at[-1]
+                row = (e[4][i] if len(e) > 4 else "") or args[i]
+                subjects.setdefault(args[i], set()).add(row)
+                    cells.setdefault(f"{row}|{head}", []).append(
                         [t["name"], pol, 1 if t.get("tHyps") else 0, status(t)])
+        rows = []
+        for h in heads:
+            rows += sorted(subjects.get(h, {h}), key=lambda r: (r != h, r))
         out.append({"id": spec["id"], "title": spec["title"], "about": spec.get("about", ""),
                     "rows": rows, "columns": cols, "cells": cells})
     return out
@@ -677,8 +703,8 @@ def legacy_modules(args):
         raw = json.loads(Path(args.dump).read_text(encoding="utf-8"))
         return raw, {"stale": [], "warnings": [], "reused": True}
     modules = args.modules
-    stale = not_current(modules)
-    if stale and not args.allow_stale:
+    stale = not_current(modules, args)
+    if stale and not args.allow_stale and not args.no_lake:
         fail(f"the compiled form of {', '.join(stale)} is not current; run `lake build` first "
              "(or pass --allow-stale to describe the last compiled state)")
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -711,6 +737,9 @@ def main():
     ap.add_argument("--branch", help="branch (or commit) for the source links")
     ap.add_argument("--allow-stale", action="store_true",
                     help="continue when Lake reports compiled modules that are not current")
+    ap.add_argument("--no-lake", action="store_true",
+                    help="do not ask Lake whether the compiled modules are current (while another "
+                         "process changes the tree); the output is marked as not checked")
     ap.add_argument("--min-free-gb", type=float, default=MIN_FREE_GB,
                     help="refuse to start Lean with less available memory (0 disables the check)")
     ap.add_argument("--strict", action="store_true",

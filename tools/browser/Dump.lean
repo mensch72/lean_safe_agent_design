@@ -231,10 +231,33 @@ def argHeads (env : Environment) (c : Name) (args : Array Expr) : Json :=
     | some h => (shown h).toString
     | none => ""
 
+/-- A constant parameter: an application of a constant that is not a type former to types
+only (`ownerInfos ℚ`); numerals and other terms are not parameters. -/
+def param? (env : Environment) (b : Expr) : Option String := do
+  let b := b.consumeMData
+  let c ← b.getAppFn.consumeMData.constName?
+  if isTypeFormer env c then none
+  let types := (explicitArgs env c b.getAppArgs).all fun x =>
+    match x.consumeMData.getAppFn.consumeMData with
+    | .const d _ => isTypeFormer env d
+    | .fvar _ | .bvar _ => true
+    | _ => false
+  if types then some (shown c).toString else none
+
+/-- The subject of an argument with its constant parameters: for `odrsuw (ownerInfos ℚ)` the
+string `odrsuw(ownerInfos)`; `""` if the argument has no constant head or no parameters. -/
+def skeleton (env : Environment) (a : Expr) : String := Id.run do
+  let a := a.consumeMData
+  let some h := a.getAppFn.consumeMData.constName? | return ""
+  let inner := (explicitArgs env h a.getAppArgs).filterMap (param? env)
+  if inner.isEmpty then return ""
+  return s!"{shown h}({", ".intercalate inner.toList})"
+
 /-- The named predicates a proposition is about: its head, looking through `¬` (which flips the
 polarity), `∧`, `↔`, `∃` and a `∀`/`→` (the conclusion of a nested implication), each marked in
-`via`. Each entry is `[head, polarity, via, heads of the explicit arguments]`; a proposition whose
-head is a variable gives nothing. -/
+`via`. Each entry is `[head, polarity, via, heads of the explicit arguments]`, with a fifth
+element, the `skeleton`s of the explicit arguments, if one of them has constant parameters; a
+proposition whose head is a variable gives nothing. -/
 partial def propHeads (env : Environment) (e : Expr) (neg : Bool) (via : String)
     (acc : Array Json) : Array Json :=
   let mark (c : String) := if (via.splitOn c).length > 1 then via else via ++ c
@@ -254,8 +277,10 @@ partial def propHeads (env : Environment) (e : Expr) (neg : Bool) (via : String)
       | .lam _ _ b _ => propHeads env b neg (mark "∃") acc
       | _ => acc
     | some c, _ =>
-      acc.push (Json.arr #[toJson (shown c).toString, toJson (if neg then -1 else (1 : Int)),
-        toJson via, argHeads env c args])
+      let entry := #[toJson (shown c).toString, toJson (if neg then -1 else (1 : Int)),
+        toJson via, argHeads env c args]
+      let sks := (explicitArgs env c args).map (skeleton env)
+      acc.push (Json.arr (if sks.any (· != "") then entry.push (toJson sks) else entry))
     | none, _ => acc
 
 def safely (x : MetaM Bool) : MetaM Bool := try x catch _ => pure false

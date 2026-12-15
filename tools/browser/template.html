@@ -232,6 +232,9 @@ svg.graph marker path { fill: var(--c6); }
     }
     return name;
   }
+  function shortAll(s) {           // every name in a string such as a subject with parameters
+    return s.replace(/[^\s(),]+/g, function (n) { return short(n); });
+  }
   function lastOf(name) { var i = name.lastIndexOf('.'); return i < 0 ? name : name.slice(i + 1); }
   function uniq(a) { var s = M(), o = []; a.forEach(function (x) { if (!s[x]) { s[x] = 1; o.push(x); } }); return o; }
   function flat(a) { return [].concat.apply([], a || []); }
@@ -272,9 +275,10 @@ svg.graph marker path { fill: var(--c6); }
     d.lname = d.name.toLowerCase();
     d.last = d.lname.slice(d.lname.lastIndexOf('.') + 1);
     var k = d.kind;
-    d.isType = k === 'structure' || k === 'class' || k === 'inductive' ||
+    var inductive = k === 'structure' || k === 'class' || k === 'inductive';
+    d.isType = (inductive && d.tSort !== 'Prop') ||
       ((k === 'def' || k === 'abbrev' || k === 'opaque') && d.tSort === 'Type');
-    d.isPred = (k === 'def' || k === 'abbrev' || k === 'opaque' || k === 'axiom') && d.tSort === 'Prop';
+    d.isPred = (inductive || k === 'def' || k === 'abbrev' || k === 'opaque' || k === 'axiom') && d.tSort === 'Prop';
     d.isClaim = d.isPred && !(d.tArgs || []).length;
     d.isMap = (k === 'def' || k === 'abbrev' || k === 'opaque') && (d.tRes || []).length > 0;
   }
@@ -355,7 +359,7 @@ svg.graph marker path { fill: var(--c6); }
     Object.keys(m.cells).forEach(function (key) {
       var rc = key.split('|');
       m.cells[key].forEach(function (e) { push(verdictsByName, e[0], [m.id, rc[0], rc[1], e]); });
-      push(verdictsByName, rc[0], [m.id, rc[0], rc[1], null]);
+      push(verdictsByName, rc[0].split('(')[0], [m.id, rc[0], rc[1], null]);
       push(verdictsByName, rc[1], [m.id, rc[0], rc[1], null]);
     });
   });
@@ -598,7 +602,7 @@ svg.graph marker path { fill: var(--c6); }
       svg.appendChild(path);
       if (showLabels && x.e.label) {
         var m = pts[Math.floor(pts.length / 2)], m0 = pts[Math.max(0, Math.floor(pts.length / 2) - 1)];
-        var lt = sv('text', { 'class': 'elabel', x: (m.x + m0.x) / 2 + 4, y: (m.y + m0.y) / 2 });
+        var lt = sv('text', { 'class': 'elabel', x: 0.3 * m0.x + 0.7 * m.x + 4, y: 0.3 * m0.y + 0.7 * m.y - 2 });
         lt.textContent = x.e.label.length > 28 ? x.e.label.slice(0, 27) + '…' : x.e.label;
         svg.appendChild(lt);
       }
@@ -773,7 +777,10 @@ svg.graph marker path { fill: var(--c6); }
     if (e[1] < 0) add(s, el('b', 'bad', '¬ '));
     s.appendChild(nameLink(e[0]));
     var args = (e[3] || []).filter(function (x) { return x; });
-    if (args.length) add(s, el('span', 'note', ' of '), sep(args.slice(0, 3).map(function (x) { return nameLink(x); })));
+    if (args.length) {
+      var first = e[4] ? nameLink(args[0], 'decl', shortAll(e[4])) : null;
+      add(s, el('span', 'note', ' of '), sep((first ? [first] : []).concat(args.slice(first ? 1 : 0, 3).map(function (x) { return nameLink(x); }))));
+    }
     if (e[2]) { var v = el('span', 'via', '(via ' + e[2] + ')'); v.title = 'reached through these connectives'; s.appendChild(v); }
     return s;
   }
@@ -979,7 +986,7 @@ svg.graph marker path { fill: var(--c6); }
       h3('Verdict cells (' + cells.length + ')');
       var uv = el('ul', 'names');
       cells.slice(0, 400).forEach(function (v) {
-        var li = el('li'), x = el('a', 'nm', short(v[1]) + ' × ' + lastOf(v[2]));
+        var li = el('li'), x = el('a', 'nm', shortAll(v[1]) + ' × ' + lastOf(v[2]));
         x.href = href('verdicts', v[0] + '|' + v[1] + '|' + v[2]);
         li.appendChild(x);
         uv.appendChild(li);
@@ -1083,8 +1090,10 @@ svg.graph marker path { fill: var(--c6); }
     // the layer check
     add(box, el('h3', null, 'Layer check (' + P.arch.problems.length + ' problem(s))'));
     var lay = META.folders.layers;
-    var lf = Object.keys(lay).sort(function (a, b) { return lay[a] - lay[b] || (a < b ? -1 : 1); });
-    box.appendChild(el('p', 'note', 'Layers (plan Section 7.3): a module may import its own folder and folders of lower ' +
+    var lf = Object.keys(lay).filter(function (f) { return FOLDERS[f]; })
+      .sort(function (a, b) { return lay[a] - lay[b] || (a < b ? -1 : 1); });
+    box.appendChild(el('p', 'note', 'Layers (plan Section 7.3; the table shows the folders that exist, the row ' +
+      'importing the column; · marks a forbidden cell): a module may import its own folder and folders of lower ' +
       'layers, never another folder of its own layer. The root files ' + META.folders.rootImportsAny.join(', ') +
       ' may import any. Forbidden in any case: ' + META.folders.forbidden.map(function (x) { return x[0] + ' → ' + x[1]; }).join('; ') + '.'));
     var t = el('table', 'grid'), hr = el('tr');
@@ -1407,39 +1416,94 @@ svg.graph marker path { fill: var(--c6); }
         { onClick: function (id) { go('types', id); }, empty: 'No maps between model types in the loaded libraries.' });
     }
   };
+  var predState = { multi: false, neg: false, reduce: true };
   function predicateGraph(gb, type, inLib) {
     var Rr = index();
+    var bar = el('div', 'toolbar');
+    [['multi', 'also theorems with several such premises'], ['neg', 'also negated conclusions (P ⇒ ¬ Q)'],
+     ['reduce', 'transitive reduction (leave out P → R when P → Q → R is drawn)']].forEach(function (o) {
+      var lab = el('label'), cb = el('input');
+      cb.type = 'checkbox'; cb.checked = predState[o[0]];
+      cb.onchange = function () { predState[o[0]] = cb.checked; route(); };
+      add(lab, cb, ' ' + o[1]);
+      bar.appendChild(lab);
+    });
+    gb.appendChild(bar);
     var preds = uniq(Rr.predOn[type] || []).filter(function (n) { return inLib(byName[n]); });
     var ps = M();
     preds.forEach(function (n) { ps[n] = 1; });
     var E = M();
-    function edge(a, b, neg, thm, kind) {
-      var key = a + '|' + b + '|' + (neg ? 1 : 0), x = E[key] || (E[key] = { from: a, to: b, neg: neg, thms: [], kind: kind });
+    function edge(a, b, neg, thm, kind, extra) {
+      var key = a + '|' + b + '|' + (neg ? 1 : 0), x = E[key] || (E[key] = { from: a, to: b, neg: neg, thms: [], kind: kind, extra: [] });
       if (x.thms.length < 20) x.thms.push(thm);
+      (extra || []).forEach(function (h) { if (x.extra.indexOf(h) < 0 && x.extra.length < 6) x.extra.push(h); });
+      if (kind === 'thm' && x.kind !== 'thm') x.kind = 'thm';
     }
+    var direct = function (e) { return !/[→∃]/.test(e[2]); };
     DECLS.forEach(function (d) {
       if (d.kind === 'theorem') {
-        var hs = (d.tHyps || []).filter(function (e) { return ps[e[0]] && e[1] > 0 && !/[→∃]/.test(e[2]); });
-        var cs = (d.tConcl || []).filter(function (e) { return ps[e[0]] && !/[→∃]/.test(e[2]); });
-        hs.forEach(function (h) { cs.forEach(function (c) { if (h[0] !== c[0] || c[1] < 0) edge(h[0], c[0], c[1] < 0, d.name, 'thm'); }); });
-        // an equivalence: both directions
+        var hs = uniq((d.tHyps || []).filter(function (e) { return ps[e[0]] && e[1] > 0 && direct(e); }).map(function (e) { return e[0]; }));
+        var others = uniq((d.tHyps || []).filter(function (e) { return !ps[e[0]]; }).map(function (e) { return short(e[0]); }));
+        var cs = (d.tConcl || []).filter(function (e) { return ps[e[0]] && direct(e) && (predState.neg || e[1] > 0); });
+        if (hs.length === 1 || (hs.length > 1 && predState.multi)) {
+          hs.forEach(function (h) {
+            cs.forEach(function (c) {
+              if (h !== c[0] || c[1] < 0) edge(h, c[0], c[1] < 0, d.name, hs.length > 1 ? 'multi' : 'thm', others);
+            });
+          });
+        }
         var iff = cs.filter(function (c) { return c[2].indexOf('↔') >= 0 && c[1] > 0; });
-        if (iff.length === 2 && iff[0][0] !== iff[1][0]) { edge(iff[0][0], iff[1][0], false, d.name, 'iff'); edge(iff[1][0], iff[0][0], false, d.name, 'iff'); }
+        if (!hs.length && iff.length === 2 && iff[0][0] !== iff[1][0]) {
+          edge(iff[0][0], iff[1][0], false, d.name, 'iff'); edge(iff[1][0], iff[0][0], false, d.name, 'iff');
+        }
       }
-      if (ps[d.name]) (d.defProp || []).forEach(function (e) { if (ps[e[0]] && e[2].indexOf('↔') < 0) edge(d.name, e[0], e[1] < 0, 'definition', 'def'); });
+      if (ps[d.name]) (d.defProp || []).forEach(function (e) {
+        if (ps[e[0]] && e[2].indexOf('↔') < 0 && e[1] > 0 && e[0] !== d.name) edge(d.name, e[0], false, 'definition', 'def');
+      });
     });
+    var list = Object.keys(E).map(function (k) { return E[k]; });
+    var dropped = 0;
+    if (predState.reduce) {
+      var adj = M();
+      list.forEach(function (x) { if (!x.neg) push(adj, x.from, x); });
+      list = list.filter(function (x) {
+        if (x.neg) return true;
+        var seen = M(), stack = [];
+        (adj[x.from] || []).forEach(function (y) { if (y !== x) stack.push(y.to); });
+        while (stack.length) {
+          var v = stack.pop();
+          if (v === x.to) { dropped++; return false; }
+          if (seen[v]) continue;
+          seen[v] = 1;
+          (adj[v] || []).forEach(function (y) { stack.push(y.to); });
+        }
+        return true;
+      });
+    }
     var used = M();
-    var edges = Object.keys(E).map(function (k) {
-      var x = E[k]; used[x.from] = used[x.to] = 1;
-      return { from: x.from, to: x.to, cls: (x.kind === 'def' ? 'k6' : x.kind === 'iff' ? 'k5' : 'k1') + (x.neg ? ' neg' : ''),
-        label: x.thms.length > 1 ? x.thms.length + ' theorems' : short(x.thms[0]), title: (x.neg ? '¬ ' : '') + x.thms.map(short).join(', ') };
+    var edges = list.map(function (x) {
+      used[x.from] = used[x.to] = 1;
+      var cls = { def: 'k6', iff: 'k5', multi: 'k3', thm: 'k1' }[x.kind] + (x.neg ? ' neg' : '');
+      return { from: x.from, to: x.to, cls: cls, thm: x.thms[0],
+        label: x.kind === 'def' ? 'def' : x.thms.length > 1 ? x.thms.length + ' theorems' : lastOf(x.thms[0]),
+        title: short(x.from) + (x.neg ? ' ⇒ ¬ ' : ' ⇒ ') + short(x.to) + ': ' + x.thms.map(short).join(', ') +
+          (x.extra.length ? ' (with further hypotheses: ' + x.extra.join(', ') + ')' : '') };
     });
-    gb.appendChild(legend([['c1', 'theorem: hypothesis ⇒ conclusion'], ['c5', 'equivalence'], ['c6', 'definition'], ['c1', 'conclusion negated', true]]));
-    var nodes = preds.map(function (n) { return { id: n, label: short(n), cls: used[n] ? '' : 'ext', title: n }; });
-    drawGraph(gb, nodes, edges, { onClick: function (id) { go('logic', id); },
-      onEdge: function (e) { var t = e.title.replace(/^¬ /, '').split(', ')[0]; if (t && t !== 'definition') go('decl', (byName[t] ? t : PREFIXES.map(function (p) { return p + t; }).filter(function (n) { return byName[n]; })[0]) || t); },
-      empty: 'No predicate of the loaded libraries takes an argument of type ' + type + '.',
-      note: preds.length + ' predicates on ' + short(type) });
+    gb.appendChild(legend([['c1', 'theorem: P ⇒ Q'], ['c3', 'one of several premises'], ['c5', 'equivalence'],
+      ['c6', 'P is defined as a conjunction with Q'], ['c1', 'P ⇒ ¬ Q', true]]));
+    var nodes = preds.filter(function (n) { return used[n]; }).map(function (n) { return { id: n, label: short(n), title: n }; });
+    var g2 = el('div'); gb.appendChild(g2);
+    drawGraph(g2, nodes, edges, { flip: true, onClick: function (id) { go('logic', id); },
+      onEdge: function (e) { if (e.thm && byName[e.thm]) go('decl', e.thm); },
+      empty: 'No theorem of the loaded libraries connects two predicates on ' + short(type) + ' in this way.',
+      note: preds.length + ' predicates on ' + short(type) + (dropped ? '; ' + dropped + ' edges implied by others left out' : '') });
+    var lonely = preds.filter(function (n) { return !used[n]; });
+    if (lonely.length) {
+      add(gb, el('h3', null, 'Predicates on ' + short(type) + ' without such edges (' + lonely.length + ')'));
+      var ul = el('ul', 'names');
+      lonely.forEach(function (n) { var li = el('li'); li.appendChild(nameLink(n, 'logic')); ul.appendChild(li); });
+      gb.appendChild(ul);
+    }
   }
 
   // ---- view 5: logic -------------------------------------------------------------------
@@ -1602,7 +1666,7 @@ svg.graph marker path { fill: var(--c6); }
     th.appendChild(hr); t.appendChild(th);
     var tb = el('tbody');
     rows.forEach(function (r) {
-      var tr = el('tr'), rh = el('th', null, short(r));
+      var tr = el('tr'), rh = el('th', null, shortAll(r));
       rh.title = r;
       tr.appendChild(rh);
       cols.forEach(function (c) {
@@ -1611,7 +1675,7 @@ svg.graph marker path { fill: var(--c6); }
         else {
           var s = cellState(es);
           td = el('td', s === 'holds' ? 'holds' : s === 'fails' ? 'fails' : s === 'both' ? 'both' : s === 'conditional' ? 'cond' : 'sorry', SYMBOL[s]);
-          td.title = short(r) + ' × ' + lastOf(c) + ': ' + s + ' (' + es.length + ' theorem' + (es.length > 1 ? 's' : '') + ')';
+          td.title = shortAll(r) + ' × ' + lastOf(c) + ': ' + s + ' (' + es.length + ' theorem' + (es.length > 1 ? 's' : '') + ')';
           td.onclick = function () { go('verdicts', m.id + '|' + r + '|' + c); };
           if (parts[1] === r && parts[2] === c) td.className += ' picked';
         }
@@ -1624,7 +1688,8 @@ svg.graph marker path { fill: var(--c6); }
     box.appendChild(wrap);
     if (parts[1] && parts[2]) {
       var es = m.cells[parts[1] + '|' + parts[2]] || [];
-      add(info, el('h3', null, short(parts[1]) + ' × ' + lastOf(parts[2]) + ': ' + (es.length ? cellState(es) : 'empty')));
+      add(info, el('h3', null, shortAll(parts[1]) + ' × ' + lastOf(parts[2]) + ': ' + (es.length ? cellState(es) : 'empty')));
+      add(info, add(el('p', 'note'), 'Row ', nameLink(parts[1].split('(')[0]), ', column ', nameLink(parts[2]), '.'));
       var ul = el('ul', 'plain');
       es.forEach(function (e) {
         var li = el('li');
@@ -1709,7 +1774,7 @@ svg.graph marker path { fill: var(--c6); }
   renderLibs();
   var initial = LIBS.filter(function (l) { return l.load; }).map(function (l) { return l.name; });
   // A link to a declaration of a library that is not loaded by default loads that library too.
-  var h0 = decodeURIComponent(location.hash.slice(1).replace(/^decl:/, ''));
+  var h0 = decodeURIComponent(location.hash.slice(1)).replace(/^(decl|types|logic|hier):(preds:)?/, '').split('|')[0];
   libOfName(h0).forEach(function (l) { if (initial.indexOf(l) < 0 && !LIB[l].load && LIBS.filter(function (x) { return x.namespace === LIB[l].namespace; }).length === 1) initial.push(l); });
   loadAll(initial, function () { afterLoad(); refresh(); route(); });
 })();
