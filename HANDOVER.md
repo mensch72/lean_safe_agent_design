@@ -149,9 +149,13 @@ by the main session (rule 37; the note's Section 9); `FindingProfileHasOne` and 
 proved and moved to the library. **T5 done (agent S3T)**: `PaperCSatisfies` proved, in the trial
 (`Trial/Power/Axioms/PaperC.lean`; the paper's formulas stay there until Phase B), with the
 gadget lemmas for T6; the continuous part of (C5a) needed an estimate of means by the Lévy
-distance (`abs_expect_sub_le_of_nearLaw`). Next: T6 (`FirstTheoremIP34E`, from T3 and T5) and
-the proofs of T2, T4, T7. A proved claim `X : Prop` gets the
-theorem `x` (first letter in lower case), e.g. `firstTheoremGAC : FirstTheoremGAC`.
+distance (`abs_expect_sub_le_of_nearLaw`). **Running, wave 2** (private briefs
+`drafts/briefs-2026-12-15/brief-s3{e,x,y,z}.md` with `wave2-common.md`): S3E, T6
+(`firstTheoremIP34E` in a new `Trial/Power/Axioms/FirstIP34E.lean`); S3X, S3Y, S3Z, the proofs
+of T2, T4 and T7 in `Trial/Power/Axioms/Counters.lean` (S3Z also `firstTheoremIPZ`, which holds
+emptily); each develops in a private scratch file and inserts its proof in one edit. A proved
+claim `X : Prop` gets the theorem `x` (first letter in lower case), e.g.
+`firstTheoremGAC : FirstTheoremGAC`.
 **Stage 3, Phase A started** (the user: "go on autonomously unless i need to decide anything").
 Plan task 3.8 aligned with rulings 82 to 85 (`9a40d9b`). **Running** (private briefs
 `drafts/briefs-2026-12-15/`, with `common-rules.md`): agent S3M, step 1 of Phase A, the move of
