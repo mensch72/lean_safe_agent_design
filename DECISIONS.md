@@ -2436,6 +2436,14 @@ chose "Correct the library": both definitions now ask `ContinuousOn F (Ioi 0)` a
 similar cases, always repair things properly immediately without asking" (`HANDOVER.md`,
 Section 7).
 
+Applied under the standing rule (15 December 2026; `notes/phase-a-gac-ip.md`, Section 12, second
+round): no Q2 hypothesis in `FindingI6aPowerSM`, `FindingI6aPowerWC`, `FindingI6dPowerSM` (the
+scaling step to be proved directly; rule 8a, ruling 99); level C as `SMGACPowForm` and
+`TickGACPowForm` ("fixed" read as `f` a power; `f = id` is the case `s = 1`) in those three and in
+`SMZ2`, `TickZ2`; the sum form at the products of (I7-Z) (`SMIPSumFormPar`, `TickIPSumFormPar`) in
+`SMZ2`, `TickZ2`; `FirstTheoremIPZRel` concludes `IPPaperFormGenRel` (relevant humans only, no
+`F 0 = 0`); codes (I7-Zr), (I7-Sr) proposed.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

@@ -41,13 +41,15 @@ T that they read.
   `startTimesLaw`, `SplitOf`); `EventGameForm.hitTimeIn` (the hitting time in the scalars).
 * Level C: `SMGACStep`, `AxiomC1cSM`, `AxiomC2aSM`, `AxiomC3SM`, `AxiomC3tSM`, `AxiomC4aSM`,
   `AxiomC4tSM`, `AxiomC5aSM`, `SMGACForm` (with `Real.rpow`); `FindingC3StatesC1cSM`,
-  `FindingC4aC3tSM`, `SMFirstTheoremGAC` (the claim (S4)).
+  `FindingC4aC3tSM`, `SMFirstTheoremGAC` (the claim (S4)); `SMGACPowForm` (that form with `f` a
+  power, the level below the claims of the level I and (PE3)).
 * Levels I and P: `SMIPAt`, `AxiomI1aSM`, `AxiomI2aSM`, `AxiomI4bSM`, `AxiomI5aSM`,
   `AxiomI6aSM`, `AxiomI6nSM`, `ScaledRealisedSM`, `SMIPSumForm`, `FindingI6nI2aSM`,
   `FindingI6aPowerSM`, `AxiomI6dSM` (a sure wait of every duration, `AxiomI6D` on
   `semiMarkovDomain`), `FindingI6dPowerSM` (the claim (S5)); `SMPPAt`, `AxiomP5aSM`,
   `SMPPSumForm`, `FindingP5aExpSM`.
-* Products: `DecidedPairSM`, `AxiomI7ZSM`, `AxiomP8ZSM`, `SMZ2`, `SMP8Z`.
+* Products: `DecidedPairSM`, `AxiomI7ZSM`, `AxiomP8ZSM`, `SMIPSumFormPar` (the sum form at the
+  pairs of `AxiomI7ZSM`), `SMZ2`, `SMP8Z`.
 * Levels T and L, per event: `eventPairs`, `SMTPAtEv`; `AxiomT1wEv`, `AxiomT0wEv`,
   `AxiomTMergeEv`, `OneEventAt`, `AxiomT8wEv`, `AxiomL5wEv`; instant: `AxiomR0SplitInst`,
   `AxiomL0SplitInst`.  The readings (T2) to (T8) and (L5) on paths of P under the instant reading
@@ -64,7 +66,9 @@ T that they read.
 * Proved: `FindingSplitConflictSM`.
 * Stated, without proof: `FindingC3StatesC1cSM`, `FindingC4aC3tSM`.
 * Stated as propositions: `SMFirstTheoremGAC`, `FindingI6nI2aSM`, `FindingI6aPowerSM`,
-  `FindingI6dPowerSM`, `FindingP5aExpSM`, `SMZ2`, `SMP8Z`.
+  `FindingI6dPowerSM`, `FindingP5aExpSM`, `SMZ2`, `SMP8Z`.  Since 15 December 2026
+  (`notes/phase-a-gac-ip.md`, Section 12) `FindingI6aPowerSM`, `FindingI6dPowerSM` and `SMZ2`
+  take `SMGACPowForm`, and `SMZ2` also `SMIPSumFormPar`.
 
 ## Choices to revisit
 
@@ -103,6 +107,21 @@ def SMFirstTheoremGAC : Prop :=
   ∀ (C : GACObject ℝ), AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSM C →
     AxiomC5aSM C → SMGACForm C
 
+/-- **the form of (S4) with `f` a power** (added 15 December 2026, for review, rule 37): the
+capability is the `s`-th power of formula (1) in time, `C = (E a^(τ_g − t))^s`, at every start
+state of every admissible timed situation.  This is `SMGACForm` with `f x = x^(1/s)` [by hand];
+`s = 1` is the EMPO paper's capability with `γ_h = a`.  The claims of the levels I and (PE3)
+below are stated on it, the form below them (plan task 3.8 (d)): for `f` of `SMGACForm` not a
+power, a wait multiplies `f(C)` by its factor but not `C`, and `FindingI6dPowerSM` and `SMZ2`
+fail [a sketch] (`notes/phase-a-gac-ip.md`, Section 12). -/
+def SMGACPowForm (C : GACObject ℝ) : Prop :=
+  ∃ (s a : ℝ), 0 < s ∧ 0 < a ∧ a < 1 ∧
+    ∀ (σ : TimedSit ℝ) (h : σ.S.M) (g : σ.Γ) (x : σ.X), σ.Adm → σ.IsGoal h g →
+      σ.start x = true →
+      σ.capv C h g x = ((σ.hitTimeLaw h g x).expect fun o => match o with
+        | some k => Real.rpow a k
+        | none => 0) ^ s
+
 /-! ### Level I -/
 
 /-- **(M7) on the domain**, as a claim: (I6n) conflicts with (I2a) -/
@@ -113,17 +132,32 @@ def FindingI6nI2aSM : Prop :=
     (∃ v, SMIPAt C I {1, 1, 1} v) → (∃ v, SMIPAt C I {1, 1} v) →
     ¬ (AxiomI2aSM C I ∧ AxiomI6nSM C I)
 
-/-- **(M8) at level I on the domain**, as a claim: (I6a) with (A-I) gives the power form -/
+/-- **(M8) at level I on the domain**, as a claim: (I6a) with (A-I) gives the power form.  The
+level C enters as the form `SMGACPowForm` (plan task 3.8 (d); added 15 December 2026): the
+argument scales every capability of a state alike by a wait before it (`notes/tick-domain.md`,
+Section 3.3, (M8); `notes/semi-markov-domain.md`, Section 6.1, (S5)), which a wait does where
+`C` is a power of formula (1) in time; for `f` of `SMGACForm` not a power the premise of (I6a)
+is met only for special profiles [open].  No named hypothesis: the scaling step is to be proved
+directly, as in `notes/phase-a-gac-ip.md`, Section 6, steps 2 to 4, with F2 and F3
+(`SafeAgents/Axiomatics/Steps.lean`); the trial's `InvariantGeneratorScale` is excluded (rule 8a,
+ruling 99). -/
 def FindingI6aPowerSM : Prop :=
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ),
+  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ), SMGACPowForm C →
     SMIPSumForm C I f F → AxiomI6aSM C I → ScaledRealisedSM C I →
     (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, SMIPAt C I {y} v) →
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
 /-- **(S5)**, as a claim: with (A-I), (I6d) and the sure waits of every duration whose factors
-fill `(0, 1]`, the inner function is a power -/
+fill `(0, 1]`, the inner function is a power.  The level C enters as the form `SMGACPowForm`
+(plan task 3.8 (d); added 15 December 2026): a sure wait of duration `d` before a state
+multiplies its capabilities by `a^(s d)`.  Without it the claim fails [a sketch]: with
+`C = g⁻¹(E a^(τ_g − t))`, `g x = (x + x²) / 2`, and `I = ∑ g(C)²`, the inner function is `g²`
+(`notes/phase-a-gac-ip.md`, Section 12).  No named hypothesis: the scaling step is to be proved
+directly, as in `notes/phase-a-gac-ip.md`, Section 6, steps 2 to 4, with F2 and F3
+(`SafeAgents/Axiomatics/Steps.lean`); the trial's `InvariantGeneratorScale` is excluded (rule 8a,
+ruling 99). -/
 def FindingI6dPowerSM : Prop :=
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ),
+  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ), SMGACPowForm C →
     SMIPSumForm C I f F → AxiomI6dSM I →
     (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, SMIPAt C I {y} v) →
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
@@ -140,19 +174,33 @@ def FindingP5aExpSM : Prop :=
 
 /-! ### (I7-Z), (PE3) and (P8-Z) on the timed part -/
 
+/-- **the sum form at the pairs of (I7-Z)** (added 15 December 2026, for review, rule 37): at the
+states of the proviso of every `ParAdm` race product of admissible timed situations, the power
+of a counted human of the first component is `F (∑ f(C))` over its goals in the product.
+`SMIPSumForm` gives this only where the product is admissible (`Adm`: weak coverage at every
+`parStart` state), which a `ParAdm` product need not be; whether the products of (M13) are is
+open in general (`notes/semi-markov-domain.md`, Section 10, item 1). -/
+def SMIPSumFormPar (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ) : Prop :=
+  ∀ (σ₁ σ₂ : TimedSit ℝ) (μ : σ₁.S.M → σ₂.S.M) (κ : σ₂.S.M → σ₁.S.M) (h : σ₁.S.M) (x₁ : σ₁.X)
+    (r : σ₂.X) (d : ℝ) (gl : List (σ₁.par σ₂ μ κ).Γ), σ₁.Adm → σ₂.Adm →
+    σ₁.ParAdm σ₂ μ κ → h ∈ σ₁.humans → DecidedPairSM σ₁ σ₂ x₁ r d → gl.Nodup →
+    (∀ g, ((σ₁.par σ₂ μ κ).H.goals h).carrier g ↔ g ∈ gl) →
+    (σ₁.par σ₂ μ κ).ipv I h (x₁, r, .fresh)
+      = F (gl.map fun g => f ((σ₁.par σ₂ μ κ).capv C h g (x₁, r, .fresh))).sum
+
 /-- **(M13), (PE3) on the domain**, as a claim.  The outer function is fixed by the logarithmic
 equation, as in step 3 of (M13) (`notes/tick-domain.md`, Section 3.6), which enters as the named
-hypothesis `AdditiveOuter` (plan rule 8a; added 15 December 2026).  Open
-(`notes/phase-a-gac-ip.md`, Sections 8 and 12): the argument uses the EMPO paper's capability,
-which no hypothesis gives, and the sum form at the products, which `SMIPSumForm` gives at
-admissible situations (`Adm`) and `AxiomI7ZSM` asks only at `ParAdm` products.  Until
-15 December 2026 `SMIPSumForm` asked `F` strictly increasing on the whole line, which made this
-claim hold only emptily where profiles `{y}` with `y` near 0 are realised; corrected to the
-positive reals (ruling 100). -/
+hypothesis `AdditiveOuter` (plan rule 8a; added 15 December 2026).  Added the same day
+(`notes/phase-a-gac-ip.md`, Section 12): the level C as the form `SMGACPowForm` (plan task
+3.8 (d)), under which the capabilities at the pair multiply, `C^(g₁ × g₂) = C^(g₁) · C^(g₂)`
+[by hand]; and the sum form at the `ParAdm` products of `AxiomI7ZSM`, `SMIPSumFormPar`, since
+`SMIPSumForm` gives it only at admissible ones (`Adm`).  Until 15 December 2026 `SMIPSumForm`
+asked `F` strictly increasing on the whole line, which made this claim hold only emptily where
+profiles `{y}` with `y` near 0 are realised; corrected to the positive reals (ruling 100). -/
 def SMZ2 : Prop :=
   AdditiveOuter →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ),
-    SMIPSumForm C I f F → AxiomI7ZSM I → AxiomI5aSM C I →
+  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ), SMGACPowForm C →
+    SMIPSumForm C I f F → SMIPSumFormPar C I f F → AxiomI7ZSM I → AxiomI5aSM C I →
     ∃ lam ζ : ℝ, 0 < lam ∧ 1 < ζ ∧ ∀ (m : Multiset ℝ) (v : ℝ), SMIPAt C I m v →
       v = lam * Real.logb 2 (m.map fun a => a ^ ζ).sum
 

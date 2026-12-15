@@ -289,6 +289,23 @@ question, 3 December 2026; notes, not checked.)
   - (C1)–(C6) are to be restated for goals with their own hazard; whether (CF), (CR), (CD) and
     the IP-level characterisation survive is to be checked.
 
+**(I7-Z) and (I7-S) for relevant humans** (15 December 2026; proposed, for review under rule 37;
+`notes/phase-a-gac-ip.md`, Sections 7 and 12). On the general layer the separable form covers
+every mover, while `coverageDomain` asks coverage only of relevant humans and the product record
+makes a human relevant at a pair only where it is relevant in both components; with (I7-Z) or
+(I7-S) as stated, the separable form then gives `F 0 = F(k f(1)) + F 0` for every `k`, so
+`FirstTheoremIPZ` holds emptily [a sketch].
+
+- **(I7-Zr) (I7-Z) for relevant humans.** (I7-Z) on the parallel evolution, asked only where `h`
+  is relevant at `x₁` in the first component and `μ h` at `r` in the second, as the SemiMarkov
+  reading `AxiomI7ZSM` asks `h ∈ σ₁.humans`. Lean: `AxiomI7ZGenRel`
+  (`Trial/Power/Axioms/Parallel.lean`).
+- **(I7-Sr) (I7-S) for relevant humans.** (I7-S) on the general layer, with the same restriction
+  at `x₁` and `x₂`. Lean: `AxiomI7SGenRel`.
+
+Both enter `FirstTheoremIPZRel`, whose conclusion is formula (2) for relevant humans
+(`IPPaperFormGenRel`); open.
+
 **Later: axioms on IP without goals** (the user, 3 December 2026). At some point, a further set of
 axioms that states properties of IP directly, as a function of the game form, the human's policy
 model and the state, without reference to goals. Purpose: to check which of them distinguish the

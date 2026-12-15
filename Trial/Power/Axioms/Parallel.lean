@@ -11,7 +11,8 @@ file, unchanged, to `SafeAgents/Models/Domains/Basic.lean` and
 `SafeAgents/Power/Axioms/Parallel.lean`. What stays here: the claims (`def … : Prop`), which move
 once proved and the paper's formulas and what reads them (Phase B). Added on 15 December 2026,
 for review (rule 37): the corrected statement `FirstTheoremIPZRel` of `notes/phase-a-gac-ip.md`,
-Section 7, with its axioms `AxiomI7ZGenRel` and `AxiomI7SGenRel`.
+Section 7, with its axioms `AxiomI7ZGenRel` and `AxiomI7SGenRel` and its conclusion
+`IPPaperFormGenRel`.
 
 The parallel evolution `parA` of task 2.19 (`Trial/Parallel/Product.lean`: two world models side
 by side on one time axis, ties as one joint event, ruling 55) gives (I7) a reading on the general
@@ -46,7 +47,8 @@ now read the record's weights.
   separable form and (I7-Z) give the formula (2) on the coverage domain (`coverageDomain`); the
   second route is (I7-S) with (I6-D), without events of duration 0.  It holds emptily; its
   corrected form, `FirstTheoremIPZRel`, asks (I7-Z) and (I7-S) only for humans relevant in both
-  components (`AxiomI7ZGenRel`, `AxiomI7SGenRel`).
+  components (`AxiomI7ZGenRel`, `AxiomI7SGenRel`, codes (I7-Zr) and (I7-Sr)) and concludes
+  formula (2) for relevant humans (`IPPaperFormGenRel`).
 -/
 
 namespace SafeAgents
@@ -90,10 +92,11 @@ def FirstTheoremIPZ : Prop :=
     (IPSeparableGen C I coverageDomain → AxiomI7SGen I coverageDomain →
       AxiomI6D I coverageDomain → IPPaperFormGen C I coverageDomain 0)
 
-/-- **(I7-Z) for relevant humans** (`notes/phase-a-gac-ip.md`, Section 7): `AxiomI7ZGen` where
-`h` is relevant at `x₁` in the first component and `μ h` is relevant at `r` in the second, so
-that `h` is relevant at the pair in the product (`HumanModel.par`), as the reading on the
-SemiMarkov domain asks `h ∈ σ₁.humans` (`AxiomI7ZSM`). -/
+/-- **(I7-Zr), (I7-Z) for relevant humans** (`notes/phase-a-gac-ip.md`, Section 7; the code in
+`notes/power-axiomatics.md`, Section 2): `AxiomI7ZGen` where `h` is relevant at `x₁` in the
+first component and `μ h` is relevant at `r` in the second, so that `h` is relevant at the pair
+in the product (`HumanModel.par`), as the reading on the SemiMarkov domain asks `h ∈ σ₁.humans`
+(`AxiomI7ZSM`). -/
 def AxiomI7ZGenRel (I : IPObject K) (𝒟 : GenDomain K) : Prop :=
   ∀ {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ : Type} [DecidableEq X₁] [DecidableEq X₂]
     (W₁ : WorldModel S₁ X₁ K) (H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K)
@@ -115,9 +118,10 @@ def AxiomI7ZGenRel (I : IPObject K) (𝒟 : GenDomain K) : Prop :=
         h (x₁, r, .fresh)
       = I.val W₁ H₁ π₁ h x₁ + I.val W₂ H₂ π₂ (μ h) r
 
-/-- **(I7-S) on the general layer, for relevant humans** (`notes/phase-a-gac-ip.md`, Section 7):
-`AxiomI7SGen` where `h` is relevant at `x₁` in the first component and `μ h` is relevant at `x₂`
-in the second, as in `AxiomI7ZGenRel`. -/
+/-- **(I7-Sr), (I7-S) on the general layer, for relevant humans** (`notes/phase-a-gac-ip.md`,
+Section 7; the code in `notes/power-axiomatics.md`, Section 2): `AxiomI7SGen` where `h` is
+relevant at `x₁` in the first component and `μ h` is relevant at `x₂` in the second, as in
+`AxiomI7ZGenRel`. -/
 def AxiomI7SGenRel (I : IPObject K) (𝒟 : GenDomain K) : Prop :=
   ∀ {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ : Type} [DecidableEq X₁] [DecidableEq X₂]
     (W₁ : WorldModel S₁ X₁ K) (H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K)
@@ -138,10 +142,24 @@ def AxiomI7SGenRel (I : IPObject K) (𝒟 : GenDomain K) : Prop :=
         h (x₁, x₂, .fresh)
       = I.val W₁ H₁ π₁ h x₁ + I.val W₂ H₂ π₂ (μ h) x₂
 
+/-- **formula (2) for relevant humans** (added 15 December 2026, for review, rule 37):
+`IPPaperFormGen` asked only of a human relevant at the state.  On `coverageDomain` such a human
+has a goal that contains the state, of capability 1 under `paperGAC` (`gac` is 1 in the goal),
+so the sum is at least 1 [by hand].  At a sum 0 formula (2) has no value (`log₂ 0` is undefined;
+`Real.logb 2 0 = 0` is a convention of Lean). -/
+def IPPaperFormGenRel (C : GACObject ℝ) (I : IPObject ℝ) (𝒟 : GenDomain ℝ) (ζ₀ : ℝ) : Prop :=
+  ∃ lam ζ : ℝ, 0 < lam ∧ ζ₀ < ζ ∧
+    ∀ {S : GameSig} {Γ X : Type} (W : WorldModel S X ℝ)
+      (H : HumanModel S (GoalSet Γ Γ X ℝ) Γ X ℝ) (π : Profile S ℝ) (h : S.M) (x : X)
+      (gl : List Γ), 𝒟 W H π → h ∈ H.relevant x → gl.Nodup →
+      (∀ g, (H.goals h).carrier g ↔ g ∈ gl) →
+      I.val W H π h x = lam * Real.logb 2 ((gl.map fun g => C.val W H π h g x ^ ζ).sum)
+
 /-- **Proposition 2 corrected in the world model with continuous time, for relevant humans**
 (`notes/phase-a-gac-ip.md`, Section 7, the correction proposed there): `FirstTheoremIPZ` with
 (I7-Z) and (I7-S) asked only for humans relevant in both components (`AxiomI7ZGenRel`,
-`AxiomI7SGenRel`).  For review (rule 37).
+`AxiomI7SGenRel`), and formula (2) concluded only for relevant humans (`IPPaperFormGenRel`).
+For review (rule 37).
 
 The argument intended [by hand]: (a) with a component decided at once whose root lies in the goal
 of all its states and one further goal holds at an outcome of probability `p ∈ (0, 1)`, the
@@ -151,19 +169,19 @@ equation (named hypothesis Q3) gives `F = λ ld (· / α)`.  (b) every wait mult
 capabilities of the other goals by `e^(−ω d)`, which fills `(0, 1]`.  With (I5) on the general
 layer, `ζ > 1`; that form of (I5) is not stated here.
 
-Open [a sketch, 15 December 2026]: the separable form leaves `F 0` free (`F` is asked on the
-positive reals only), the value at a mover without goals or with all its capabilities 0 (the
-robot among them), and the restricted (I7-Z) speaks only of humans relevant at both states, whose
-sums are positive by coverage; formula (2) gives such movers `λ ld 0 = 0`.  So a power equal to
-formula (2) where the sum is positive and to a constant other than 0 elsewhere meets the
-hypotheses of (a) if formula (2) does, and fails its conclusion. -/
+Why the conclusion is for relevant humans [a sketch, 15 December 2026]: the separable form
+leaves `F 0` free (`F` is asked on the positive reals only), the value at a mover without goals
+or with all its capabilities 0 (the robot among them), where formula (2) has no value; and the
+restricted (I7-Z) and (I7-S) speak only of relevant humans, whose sums are at least `f 1`, so `F`
+is fixed on `[f 1, ∞)` only.  A conclusion at every positive sum would fail: a human that is not
+relevant can have a sum in `(0, f 1)`, where `F` is free.  `F 0 = 0` is not assumed. -/
 def FirstTheoremIPZRel : Prop :=
   AdditiveOuter →
   ∀ (I : IPObject ℝ) (ω : ℝ) (dr : Discount ℝ), 0 < ω →
     let C := paperGAC (RuleFamily.paper dr (Discount.ofRate ω))
     (IPSeparableGen C I coverageDomain → AxiomI7ZGenRel I coverageDomain →
-      IPPaperFormGen C I coverageDomain 0) ∧
+      IPPaperFormGenRel C I coverageDomain 0) ∧
     (IPSeparableGen C I coverageDomain → AxiomI7SGenRel I coverageDomain →
-      AxiomI6D I coverageDomain → IPPaperFormGen C I coverageDomain 0)
+      AxiomI6D I coverageDomain → IPPaperFormGenRel C I coverageDomain 0)
 
 end SafeAgents

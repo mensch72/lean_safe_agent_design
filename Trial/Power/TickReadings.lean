@@ -56,11 +56,14 @@ a theorem, without proof.
   `TickSit.EventDuration`, `TickSit.nextLaw`, `TickSit.AttainedNow`, `TickGACStep`;
   `AxiomC1cTick`, `AxiomC2aTick`, `AxiomC3Tick` (at states), `AxiomC3t` (in time),
   `AxiomC4aTick` (one dependence), `AxiomC4t` (one for each duration), `AxiomC5aTick`,
-  `TickGACForm`; `FindingC3StatesC1c` (M2), `FindingC4aC3t` (M3), `TickFirstTheoremGAC` (M4).
+  `TickGACForm`; `FindingC3StatesC1c` (M2), `FindingC4aC3t` (M3), `TickFirstTheoremGAC` (M4);
+  `TickGACPowForm` (that form with `f` a power, the level below `FindingI6aPowerWC` and
+  `TickZ2`).
 * Level I and P: `TickIPAt`, `AxiomI1aTick`, `AxiomI2aTick`, `AxiomI4bTick`, `AxiomI5aTick`,
   `AxiomI6aTick`, `AxiomI6nTick`, `ScaledRealised`, `TickIPSumForm`, `AxiomI7Z`; `TickPPAt`,
   `AxiomP5aTick`, `TickPPSumForm`, `AxiomP8Z`; `FindingI6nI2aTick` (M7), `FindingI6aPowerWC`,
-  `FindingP5aExpWC` (M8), `TickZ2`, `TickP8Z` (M13).
+  `FindingP5aExpWC` (M8), `TickIPSumFormPar` (the sum form at the pairs of `AxiomI7Z`),
+  `TickZ2`, `TickP8Z` (M13).
 * Level T and L: `tickPairs`, `ticks`, `tickSeq`, `TickTPAtW`, `TickTPAt`; `AxiomT0w`,
   `AxiomT1w`, `AxiomT2w` … `AxiomT7w`, `OneUnitAt`, `parHist₁`, `parHist₂`, `AxiomT8w`,
   `AxiomL5w`.
@@ -123,6 +126,21 @@ def TickFirstTheoremGAC : Prop :=
   ∀ (C : GACObject ℝ), AxiomC1cTick C → AxiomC2aTick C →
     AxiomC3t C → AxiomC4t C → AxiomC5aTick C → TickGACForm C
 
+/-- **the form of (M4) with `f` a power** (added 15 December 2026, for review, rule 37): the
+capability is the `s`-th power of formula (1) in time, `C = (E a^(τ_g − t))^s`, at every start
+state of every admissible situation.  This is `TickGACForm` with `f x = x^(1/s)` [by hand];
+`s = 1` is the EMPO paper's capability with `γ_h = a`.  The claims of the level I and (PE3)
+below are stated on it, the form below them (plan task 3.8 (d)): for `f` of `TickGACForm` not a
+power, a wait multiplies `f(C)` by its factor but not `C`, and `TickZ2` fails [a sketch]
+(`notes/phase-a-gac-ip.md`, Section 12). -/
+def TickGACPowForm (C : GACObject ℝ) : Prop :=
+  ∃ (s a : ℝ), 0 < s ∧ 0 < a ∧ a < 1 ∧
+    ∀ (σ : TickSit ℝ) (h : σ.S.M) (g : σ.Γ) (x : σ.X), σ.Adm → σ.IsGoal h g →
+      σ.start x = true →
+      σ.capv C h g x = ((σ.hitTimeLaw h g x).expect fun o => match o with
+        | some k => a ^ k.toNat
+        | none => 0) ^ s
+
 /-! ### Level I -/
 
 /-- **(M7): (I6n) conflicts with (I2a) on the Tick domain**, as a claim: with (I1a), (I4b) and
@@ -137,9 +155,17 @@ def FindingI6nI2aTick : Prop :=
     ¬ (AxiomI2aTick C I ∧ AxiomI6nTick C I)
 
 /-- **(M8) at level I: under weak coverage (I6a) with (A-I) gives the power form**, as a claim:
-the inner function is `α x^ζ` on `[0, 1]`.  The argument cites the scaling theorem. -/
+the inner function is `α x^ζ` on `[0, 1]`.  The level C enters as the form `TickGACPowForm`
+(plan task 3.8 (d); added 15 December 2026): the gadget of (M8) (`notes/tick-domain.md`,
+Section 3.3), a random wait before a state, scales every capability of the state alike where `C`
+is a power of formula (1) in time; for `f` of `TickGACForm` not a power the premise of (I6a) is
+met only for special profiles [open].  The argument of the specification cites the scaling
+theorem; no named hypothesis is taken for it: the scaling step is to be proved directly, as in
+`notes/phase-a-gac-ip.md`, Section 6, steps 2 to 4, with F2 and F3
+(`SafeAgents/Axiomatics/Steps.lean`); the trial's `InvariantGeneratorScale` is excluded (rule 8a,
+ruling 99). -/
 def FindingI6aPowerWC : Prop :=
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ),
+  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ), TickGACPowForm C →
     TickIPSumForm C I f F → AxiomI6aTick C I → ScaledRealised C I →
     (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, TickIPAt C I {y} v) →
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
@@ -158,19 +184,35 @@ def FindingP5aExpWC : Prop :=
 
 /-! ### (I7-Z), (PE3) and (P8-Z) on the Tick domain -/
 
+/-- **the sum form at the pairs of (I7-Z)** (added 15 December 2026, for review, rule 37): at the
+states of the proviso of every `ParAdm` race product of admissible situations, the power of a
+counted human of the first component is `F (∑ f(C))` over its goals in the product.
+`TickIPSumForm` gives this only where the product is admissible (`Adm`: weak coverage at every
+`parStart` state), which a `ParAdm` product need not be (`TickExample.PendingExample`); whether
+the products of (M13) are is open in general (`notes/semi-markov-domain.md`, Section 10,
+item 1). -/
+def TickIPSumFormPar (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ) : Prop :=
+  ∀ (σ₁ σ₂ : TickSit ℝ) (μ : σ₁.S.M → σ₂.S.M) (κ : σ₂.S.M → σ₁.S.M) (h : σ₁.S.M) (x₁ : σ₁.X)
+    (r : σ₂.X) (gl : List (σ₁.par σ₂ μ κ).Γ), σ₁.Adm → σ₂.Adm → σ₁.ParAdm σ₂ μ κ →
+    h ∈ σ₁.humans → DecidedPair σ₁ σ₂ x₁ r → gl.Nodup →
+    (∀ g, ((σ₁.par σ₂ μ κ).H.goals h).carrier g ↔ g ∈ gl) →
+    (σ₁.par σ₂ μ κ).ipv I h (x₁, r, .fresh)
+      = F (gl.map fun g => f ((σ₁.par σ₂ μ κ).capv C h g (x₁, r, .fresh))).sum
+
 /-- **(M13), (PE3) on the Tick domain**, as a claim: (A-I) with (I7-Z) and (I5a) give
 `I = λ ld Σ C^ζ` with `ζ > 1` on every realised profile.  The argument (the change of step 2:
 the inner function is first multiplicative on `(0, γ_h]`) is by hand; its step 3, the outer
 function, is the logarithmic equation, which enters as the named hypothesis `AdditiveOuter`
-(plan rule 8a; added 15 December 2026).  Open (`notes/phase-a-gac-ip.md`, Section 12): as for
-`SMZ2`, the argument uses the EMPO paper's capability, which no hypothesis gives, and the sum
-form at products that `AxiomI7Z` asks only to be `ParAdm`.  `TickIPSumForm` asked `F` strictly
-increasing on the whole line until 15 December 2026, against the conclusion where profiles `{y}`
-with `y` near 0 are realised; corrected to the positive reals (ruling 100). -/
+(plan rule 8a; added 15 December 2026).  Added the same day (`notes/phase-a-gac-ip.md`,
+Section 12), as for `SMZ2`: the level C as the form `TickGACPowForm` (plan task 3.8 (d)), under
+which the capabilities at the pair multiply [by hand]; and the sum form at the `ParAdm` products
+of `AxiomI7Z`, `TickIPSumFormPar`.  `TickIPSumForm` asked `F` strictly increasing on the whole
+line until 15 December 2026, against the conclusion where profiles `{y}` with `y` near 0 are
+realised; corrected to the positive reals (ruling 100). -/
 def TickZ2 : Prop :=
   AdditiveOuter →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ),
-    TickIPSumForm C I f F → AxiomI7Z I → AxiomI5aTick C I →
+  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ), TickGACPowForm C →
+    TickIPSumForm C I f F → TickIPSumFormPar C I f F → AxiomI7Z I → AxiomI5aTick C I →
     ∃ lam ζ : ℝ, 0 < lam ∧ 1 < ζ ∧ ∀ (m : Multiset ℝ) (v : ℝ), TickIPAt C I m v →
       v = lam * Real.logb 2 (m.map fun a => a ^ ζ).sum
 

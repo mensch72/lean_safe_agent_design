@@ -301,7 +301,8 @@ has. The copy (ruling 84) carries statements on the Tick domain about objects of
 (under `AxiomRoundCopy`), not statements about `RoundGACObject`. The Tick domain fills `[0, 1]` as
 the SemiMarkov domain does (M6).
 
-**Claims on the SemiMarkov and Tick domains to amend** (found while reading; [read off]):
+**Claims on the SemiMarkov and Tick domains to amend** (found while reading; [read off]; amended
+as Section 12 records):
 
 - `SMFirstTheoremGAC`, `FindingI6aPowerSM`, `FindingI6dPowerSM`, `SMZ2` and on the Tick domain
   `TickFirstTheoremGAC`, `FindingI6aPowerWC`, `TickZ2` take no named hypothesis, while their
@@ -404,8 +405,9 @@ a proof.
 ## 12. Record: the statements repaired (15 December 2026)
 
 The trial statements of Sections 4 to 8 and of rulings 97 and 98, repaired as statements only (no
-proof; a claim is a `def … : Prop` and adds no `sorry`). [checked]: `lake build Trial` completed;
-the warnings "declaration uses `sorry`" are 152, as before. The other marks are those of this note.
+proof; a claim is a `def … : Prop` and adds no `sorry`). [checked], after each of the two rounds
+below: `lake build Trial` completed; the warnings "declaration uses `sorry`" are 152, as before.
+The other marks are those of this note.
 
 **Repaired.**
 
@@ -429,7 +431,7 @@ the warnings "declaration uses `sorry`" are 152, as before. The other marks are 
   and `TickZ2` (`AdditiveOuter`; (M13), step 3). `Trial/Power/TickReadings.lean` now imports
   `SafeAgents.Axiomatics.Classical`.
 
-**Not repaired: choices for review (rule 37).**
+**Choices put for review (rule 37)**, settled in the second round below.
 
 1. *Q2 in `FindingI6aPowerSM`, `FindingI6aPowerWC`, `FindingI6dPowerSM`.* Their arguments ((M8),
    (S5)) cite the scaling theorem only; the separable form is a hypothesis and the outer function
@@ -468,3 +470,40 @@ the warnings "declaration uses `sorry`" are 152, as before. The other marks are 
    for relevant humans only, or `F 0 = 0` among the hypotheses.
 6. *Names and codes.* `FirstTheoremIP7S` is ruling 97's; the other new names are chosen here. The
    restricted axioms have no code in Section 2 of `notes/power-axiomatics.md` yet.
+
+**Repaired, second round (15 December 2026).** The choices above, settled by the main session
+under the standing rule of `HANDOVER.md`, Section 7; item 4 by ruling 100.
+
+- *Q2* (item 1, option (b)): `FindingI6aPowerSM`, `FindingI6aPowerWC` and `FindingI6dPowerSM`
+  take no named hypothesis for the scaling step; their docstrings say that it is to be proved
+  directly, as steps 2 to 4 of Section 6 do with F2 and F3 (`SafeAgents/Axiomatics/Steps.lean`).
+- *Level C* (item 2, option (b)): `SMGACPowForm` and `TickGACPowForm` (new):
+  `C = (E a^(τ_g − t))^s` with `s > 0` and `0 < a < 1` at the start states of admissible
+  situations, which is `SMGACForm` (`TickGACForm`) with `f x = x^(1/s)` [by hand]; `s = 1` is the
+  EMPO paper's capability. `FindingI6aPowerSM`, `FindingI6dPowerSM`, `SMZ2`, `FindingI6aPowerWC`
+  and `TickZ2` take it (plan task 3.8 (d): each level on the forms below it). "Fixed" is read as
+  "a power": the counter-model of item 2 needs `f` not a power, and with `C` a power of formula
+  (1) in time a wait scales `C` and the capabilities at a pair of (I7-Z) multiply [a sketch].
+  `f = id` is the case `s = 1`, the form that (CF), (CR) and (CD) of
+  `notes/power-axiomatics.md`, Section 2, select on the Round domain.
+- *`Adm` against `ParAdm`* (item 3, option (a)): `SMIPSumFormPar` and `TickIPSumFormPar` (new):
+  the sum form at the pairs of the proviso of every `ParAdm` product of (I7-Z), over the goals
+  of the human in the product. `SMZ2` and `TickZ2` take it.
+- *The outer function* (item 4): ruling 100 corrected `SMIPSumForm` and `TickIPSumForm` in the
+  library; no trial statement changed for it.
+- *`F 0`* (item 5, the first option): `IPPaperFormGenRel` (new), formula (2) for relevant humans
+  only, is the conclusion of both parts of `FirstTheoremIPZRel`; `F 0 = 0` is not assumed. On
+  `coverageDomain` a relevant human has a goal that contains the state, of capability 1 (`gac` is
+  1 in the goal), so its sum is at least `f 1` [by hand]. A conclusion at every positive sum
+  would fail [a sketch]: a human that is not relevant can have a sum in `(0, f 1)`, where (I7-Zr)
+  and (I7-Sr) leave `F` free.
+- *Codes* (item 6): (I7-Zr) for `AxiomI7ZGenRel` and (I7-Sr) for `AxiomI7SGenRel`, in
+  `notes/power-axiomatics.md`, Section 2.
+
+**Found, not repaired** (level P, outside the first theorems of GAC and IP). `FindingP5aExpSM`
+and `FindingP5aExpWC` cite the translation theorem, the named hypothesis
+`InvariantGeneratorShift` (rule 8a), and do not take it; it asks `f` continuous and strictly
+increasing on the line, which `SMPPSumForm` and `TickPPSumForm` do not give, so taking it needs a
+choice of hypotheses on `f`. These two and `SMP8Z`, `TickP8Z` take no form of the levels below
+(plan task 3.8 (d)); `SMP8Z` and `TickP8Z` ask `P = Ψ(I)` at `Adm` situations, while
+`AxiomP8ZSM` and `AxiomP8Z` speak of `ParAdm` products, the gap of item 3.
