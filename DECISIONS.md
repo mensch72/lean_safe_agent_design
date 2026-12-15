@@ -2397,7 +2397,8 @@ does not refute the candidate. On the SemiMarkov domain the first part is stated
 asks.
 
 Applied (15 December 2026): `FirstTheoremIP7S` (`Trial/Power/Axioms/FirstTheorems.lean`), a
-statement; its proof is open.
+statement; its proof is open. The finding is proved (15 December 2026, step T2 of Phase A):
+`FindingIPLexCounter` (`Trial/Power/Axioms/Counters.lean`), as stated, standard axioms.
 
 ### Ruling 98. The conclusion of the second part of Proposition 2 on the Round domain (point 2 of Section 11 of `notes/phase-a-gac-ip.md`)
 
@@ -2413,7 +2414,10 @@ Applied (15 December 2026): `FirstTheoremIP4SRound` with `RealisedCap` and
 `IPLogFormConvexRealised` (`Trial/Power/Axioms/FirstTheorems.lean`), beside `FirstTheoremIP4S`.
 Proved (15 December 2026, step T3 of Phase A): `firstTheoremIP4SRound : FirstTheoremIP4SRound`,
 under `AdditiveOuter`, standard axioms; the three statements moved unchanged (rule 37) to
-`SafeAgents/Power/Axioms/FirstIP.lean`; `FirstTheoremIP4S` stays in the trial.
+`SafeAgents/Power/Axioms/FirstIP.lean`; `FirstTheoremIP4S` stays in the trial. The counterexample
+of the note's Section 5.2 is proved (15 December 2026, step T4): `FindingIP4SConvexCounter`
+(`Trial/Power/Axioms/Counters.lean`), as stated, standard axioms; its last step takes one chord,
+by Bernoulli's inequality, in place of the left slope at `γ_C`.
 
 ### Ruling 99. The named hypotheses in `Axiomatics/Classical` (point 3 of Section 9 of `notes/phase-a-move.md`)
 

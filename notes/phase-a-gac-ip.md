@@ -28,9 +28,9 @@ are named but not all written; [open]; [proposed].
 | Statement | Status on the Round domain | Uses |
 |---|---|---|
 | `FirstTheoremGAC` | holds as stated [proved in Lean: `firstTheoremGAC`] | Q1 for lotteries; (C1a) not used |
-| `FirstTheoremIP` | parts 1 to 3 fail, part 4 holds emptily [by hand] | – |
-| `FirstTheoremIP4S` | part 1 holds [proved in Lean]; part 2 fails as stated, holds corrected [proved in Lean: `firstTheoremIP4SRound`] | Q3 |
-| `FirstTheoremIP34E` | holds as stated [by hand]; its hypothesis Q2 (scaling) is not used | Q3 |
+| `FirstTheoremIP` | parts 1 to 3 fail [proved in Lean: `FindingIPLexCounter`], part 4 holds emptily [by hand] | – |
+| `FirstTheoremIP4S` | part 1 holds [proved in Lean]; part 2 fails as stated [proved in Lean: `FindingIP4SConvexCounter`], holds corrected [proved in Lean: `firstTheoremIP4SRound`] | Q3 |
+| `FirstTheoremIP34E` | holds as stated [proved in Lean: `firstTheoremIP34E`]; its hypothesis Q2 (scaling) is not used | Q3 |
 | `FirstTheoremIPZ` | holds emptily: its hypotheses contradict each other [proved in Lean: `FindingIPZEmpty`, `firstTheoremIPZ`] | – |
 
 The common cause of the failures is a gap: on the Round domain the capabilities that occur are
@@ -142,9 +142,10 @@ Hypotheses (C1a), (C2a), (C3), (C4a), (C5a), (C6a) on the Round domain, and
 
 ## 4. `FirstTheoremIP`: parts 1 to 3 fail, part 4 holds emptily
 
-**The lexicographic counter-model** [by hand]. For `C` with (C1a) to (C6a) on the Round domain,
-let `k(m)` be the number of entries 1 of a profile `m`, `S(m) = ∑_{x ∈ m, x ≠ 1} x²`, and
-`lexIP C` the individual power `k(m) + S(m) / (1 + S(m))` of the profile at the state. Then:
+**The lexicographic counter-model** [proved in Lean: `FindingIPLexCounter`]. For `C` with (C1a) to
+(C6a) on the Round domain, let `k(m)` be the number of entries 1 of a profile `m`,
+`S(m) = ∑_{x ∈ m, x ≠ 1} x²`, and `lexIP C` the individual power `k(m) + S(m) / (1 + S(m))` of the
+profile at the state. Then:
 
 - (I1a): a function of the profile.
 - (I2a): raising an entry `x < y` within `[0, γ_C]` raises `S`; raising it to 1 adds 1 to `k` and
@@ -200,7 +201,8 @@ Hypotheses used: (C2a), (C3), (C4a), (C5a), the separable form `f`, `F`, (I7-S),
 4. `AdditiveOuter` as stated gives `L = λ log₂`, `λ > 0`; so `F(X) = λ log₂(X / α)` on `[α, ∞)`,
    and `φ = f / α` gives `IPLogForm` (`φ 0 = 0`, `φ 1 = 1`).
 
-### 5.2 Part 2 (`IPLogFormConvex` under (I5a)): fails as stated [by hand]
+### 5.2 Part 2 (`IPLogFormConvex` under (I5a)): fails as stated [proved in Lean:
+`FindingIP4SConvexCounter`]
 
 Counterexample. For `C` with (C1a) to (C6a), write `γ = γ_C`; take an integer
 `k > max(1, γ / (1 − γ))`, `φ x = (x / γ)ᵏ / 2` on `[0, γ]`, affine from `1/2` to `1` on
@@ -220,7 +222,7 @@ convex there; if it were affine on a subinterval, a transfer inside it would kee
 (I5a). On the SemiMarkov domain the printed part 2 is expected to hold [a sketch], since there the
 transfers fill `[0, 1]`.
 
-## 6. `FirstTheoremIP34E`: holds as stated [by hand]
+## 6. `FirstTheoremIP34E`: holds as stated [proved in Lean: `firstTheoremIP34E`]
 
 Hypotheses used: the paper's capability `paperC γ_h` with `0 < γ_h < 1`, the separable form,
 (I5a), (I7-S), (I-RK) (from either disjunct, `AxiomI6ERandom.irk`, [proved in Lean]) and
@@ -345,11 +347,11 @@ move prevails.
 | R2 | `GACSim` and its four instances [proved] | R1 | 350 |
 | R3 | V1 to V5 [proved] | R1, R2 | 300 |
 | T1 | `FirstTheoremGAC`, the theorem `firstTheoremGAC` [proved] | F1, F5, F6, R3 | 266 |
-| T2 | `FindingIPLexCounter`, with `lexIP`: Section 4 [stated] | R3, `FindingI6aEmpty` | 300 |
+| T2 | `FindingIPLexCounter`, with `lexIP`: Section 4 [proved] | R3, `FindingI6aEmpty` | 310 |
 | T3 | `logOuter`: C axioms, separable form, (I7-S) give `IPLogForm` [proved] | F4, R3 | 170 |
-| T4 | `FindingIP4SConvexCounter`, with `convexCounterIP`: Section 5.2 [stated] | R3 | 250 |
+| T4 | `FindingIP4SConvexCounter`, with `convexCounterIP`: Section 5.2 [proved] | R3 | 396 |
 | T5 | `PaperCSatisfies`, the paper's capability on gadgets [proved] | R2 | 660 |
-| T6 | `FirstTheoremIP34E` | F2, F3, T3, T5 | 350 |
+| T6 | `FirstTheoremIP34E`, the theorem `firstTheoremIP34E` [proved] | F2, F3, F7, T3, T5 | 407 |
 | T7 | `FindingIPZEmpty`, `firstTheoremIPZ`: Section 7, general layer [proved] | the product | 180 |
 
 F1 to F3 and F7 are in `SafeAgents/Axiomatics/Steps.lean` (15 December 2026; 474 lines with the
@@ -358,8 +360,8 @@ shared part: a maximum principle, the gap to the chord, and Jensen's theorem on 
 through F2 (one shift by `T > max s₀ 0` gives Jensen's equation on every `[0, R]`); F7 takes one
 transfer and one limit at the midpoint, then the strict maximum principle, not the route of
 Section 5.3, and also gives step 7 of Section 6 (`ζ > 1`). Without continuity F7 fails (by hand:
-`x² + A x` with `A` additive and not linear). Step T6, step 3, still has to supply the continuity
-of `ψ_c` before F2 applies.
+`x² + A x` with `A` additive and not linear). Step T6, step 3, supplies the continuity of `ψ_c`
+that F2 needs (the T6 paragraph below).
 
 F4 is appended to `SafeAgents/Axiomatics/Steps.lean`, F5 and F6 are in
 `SafeAgents/Axiomatics/Lotteries.lean` (15 December 2026; standard axioms; the named hypotheses
@@ -462,6 +464,48 @@ profile at `inr 0` is that at `s₀` scaled by `γ_h (p + γ_h q)`, together wit
 states keep their capabilities by `GACSim.gadget` with `PaperCSatisfies` (the only use of R2), and
 the new goals have the capability 0 there ((C2a)). No other departure.
 
+T2 is in `Trial/Power/Axioms/Counters.lean` (15 December 2026; standard axioms; about 310 lines),
+with `FindingIPLexCounter` proved as stated (rule 37); (C1a) and (C6a) are not used. Section 4 is
+followed, one helper per part (`lexI1a` to `lexI6a`, `lexNotSeparable`), on facts about
+`lexPower` that hold for every profile: `k + S / (1 + S)` orders the pairs `(k, S)`
+lexicographically, and a common entry adds the same to both `k` or to both `S`
+(`lexPower_cons_lt_iff`; so (I3a) holds for profiles of any sizes, which is (I3b)). A realised
+power is `lexPower` of the profile, whose entries lie in `V₀` (`LemmaV3`); `LemmaV4` realises
+`{1, 1}` and `{1, γ_C, …, γ_C}`. The continuity in (I2a) takes `δ ≤ 1 − γ_C` with
+`δ (2 n + 2) ≤ ε`, `n` the size of the profile: `k` stays, `S` moves by at most `2 δ` per entry
+(`lexNear`), and `S ↦ S / (1 + S)` is 1-Lipschitz on `[0, ∞)`. (I5a) uses only that no entry
+exceeds 1: a transfer that ends at 1 raises `k`, any other keeps `k` and raises `S` by
+`2 δ (y − x) + 2 δ²`. (I4a) takes the joint law of the new goal, which `GACSim.addGoal` asks, from
+the well-formedness of the model with it. No other departure.
+
+T4 is in `Trial/Power/Axioms/Counters.lean` (15 December 2026; standard axioms; 396 lines),
+with `FindingIP4SConvexCounter` proved as stated (rule 37); (C1a) and (C6a) are not used.
+Section 5.2 is followed. The realised profiles are read off by `LemmaV4` (`convexCounter_ipAt`:
+the entries lie in `V₀`, the power is `log₂ ∑ φ`, and the sum is at least `φ 1 = 1`). The
+continuity in (I2a) is the uniform continuity of `φ` on `[0, 1]` with that of `log₂` at the sum;
+(I4a) is `GACSim.addGoal`, the joint law of the new goal taken from the well-formedness of the
+model with it; in (I7-S) `LemmaV5` gives `k′ X` at the pair, and the static component has the sum
+`k′` ((C3) in its goals, (C2a) outside them). (I5a): within `[0, γ]` by two adjacent slopes of
+the strictly convex `xᵏ` (`strictConvexOn_pow`), and a transfer that ends at 1 by
+`φ x < φ y ≤ 1/2`. One departure, in the last part: in place of the slope `k / (2 γ)` of `φ` at
+`γ` from the left, a limit, one chord serves: at `t = γ / (1 + a)`, `a = (k (1 − γ) − γ) / k`,
+the slope of `φ` over `[t, γ]` exceeds `1 / (2 (1 − γ))`, the slope of `φ′` over `[γ, 1]`, by
+Bernoulli's inequality `(1 + a)ᵏ ≥ 1 + k a` (`convexCounter_slope`); so the convexity of `φ′` is
+used at `t`, `γ` and 1 only. No other departure.
+
+T6 is in the trial file `Trial/Power/Axioms/FirstIP34E.lean` (15 December 2026; standard axioms;
+407 lines), with the theorem `firstTheoremIP34E : FirstTheoremIP34E`; the claim stays in
+`Trial/Power/Axioms/FirstTheorems.lean` with `paperC` until Phase B. `InvariantGeneratorScale` is
+not used, nor (C1a) and (C6a); of the disjunction only (I-RK). Section 6 is followed. Step 1 is
+the gadget with `q = 0` before the root of R3 for lists on `V₀`, with `capProfile_paperC_gadget`;
+step 2 adds an entry `ε → 0` on one side instead of perturbing one; step 3 takes Jensen's equation
+for `ψ_c` from the pairs `{x, y}`, `{z, z}`, and the continuity of `ψ_c` that F2 needs from the
+inverse of `f` on `[0, γ_C]`, an order isomorphism onto `[0, f γ_C]` and so continuous
+(`OrderIso.continuous`); step 4 is F3 with `s₀ = −log γ_h`. `γ_C = γ_h` is not used: steps 3 and
+4 work on `[0, γ_C]`. Step 6 (T3) comes before step 7, which takes F7 through
+`strictConvexOn_of_logForm` and one midpoint, `φ (γ_C / 2) < φ γ_C / 2`, so `2^ζ > 2`; step 5
+compares `{1}` with the equal entries of `exists_list_sum_eq`. No other departure.
+
 T7 is in `Trial/Power/Axioms/Counters.lean` (15 December 2026; standard axioms; about 180 lines),
 with `FindingIPZEmpty` proved as stated (rule 37) and, below it, the theorem
 `firstTheoremIPZ : FirstTheoremIPZ`, which holds emptily (`AdditiveOuter` and (I6-D) are not
@@ -474,16 +518,16 @@ relevant, and no goal in the second, where it is not (`ipzEmptyRecord`); so the 
 goal and no relevant human for it. `gac` is 1 in the goal, so the sums are `k f 1`, 0 and 0, and
 `k = 1`, `k = 2` give the contradiction. No other departure.
 
-Total about 5 000 lines; GAC (F1, F5, F6, R1 to R3, T1) about 2 100. T2 needs `FindingI6aEmpty`
-and `FindingProfileHasOne` (both proved, 15 December 2026, and moved to
+Total about 5 000 lines; GAC (F1, F5, F6, R1 to R3, T1) about 2 100. T2 needs `FindingI6aEmpty` and
+`FindingProfileHasOne` (both proved, 15 December 2026, and moved to
 `SafeAgents/Power/Axioms/Findings.lean`). The statements of T2, T4 and T7 are in
-`Trial/Power/Axioms/Counters.lean`, reviewed by the main session (15 December 2026, rule 37):
-they say what Sections 4, 5.2 and 7 mean, and none is vacuous (T2 and T4 hold for every `C` with
-(C1a) to (C6a), the paper's capability among them by T5; T7's hypothesis holds for some `I`);
-T7 is stated for every family of rules, which `FirstTheoremIPZ` is a case of. T2 and T4 are stated for every `C`
-with (C1a) to (C6a); that the statements they refute are false needs one such `C`, the paper's
-capability (T5). The corrected part 2 of Section 5.3 is proved (about 65 lines with F7; the T3
-paragraph above); the Round candidate of Section 4 (ruling 97) is a statement, its proof open.
+`Trial/Power/Axioms/Counters.lean`, reviewed by the main session (15 December 2026, rule 37) and
+proved as stated: they say what Sections 4, 5.2 and 7 mean, and none is vacuous (T2 and T4 hold for
+every `C` with (C1a) to (C6a), the paper's capability among them by T5; T7's hypothesis holds for
+some `I`). T7 is stated for every family of rules, which `FirstTheoremIPZ` is a case of. That the
+statements T2 and T4 refute are false needs one such `C`, the paper's capability (T5). The corrected
+part 2 of Section 5.3 is proved (about 65 lines with F7; the T3 paragraph above); the Round
+candidate of Section 4 (ruling 97) is a statement, its proof open.
 
 **What would change the plan.** `RoundModel.WF` asks the laws of the form, goal lists without
 repetition, joint laws for the believed behaviours (which may depend on the goal, as R3 uses) and

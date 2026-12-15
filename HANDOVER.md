@@ -149,12 +149,13 @@ by the main session (rule 37; the note's Section 9); `FindingProfileHasOne` and 
 proved and moved to the library. **T5 done (agent S3T)**: `PaperCSatisfies` proved, in the trial
 (`Trial/Power/Axioms/PaperC.lean`; the paper's formulas stay there until Phase B), with the
 gadget lemmas for T6; the continuous part of (C5a) needed an estimate of means by the Lévy
-distance (`abs_expect_sub_le_of_nearLaw`). **Running, wave 2** (private briefs
-`drafts/briefs-2026-12-15/brief-s3{e,x,y,z}.md` with `wave2-common.md`): S3E, T6
-(`firstTheoremIP34E` in a new `Trial/Power/Axioms/FirstIP34E.lean`); S3X, S3Y, S3Z, the proofs
-of T2, T4 and T7 in `Trial/Power/Axioms/Counters.lean` (S3Z also `firstTheoremIPZ`, which holds
-emptily). **T7 done (agent S3Z)**: `FindingIPZEmpty` and `firstTheoremIPZ` proved, standard
-axioms; T2 (S3X) is proved too and waits to be gated with T4. Each develops in a private scratch file and inserts its proof in one edit. A proved
+distance (`abs_expect_sub_le_of_nearLaw`). **Wave 2 done** (private briefs
+`drafts/briefs-2026-12-15/brief-s3{e,x,y,z}.md` with `wave2-common.md`): T2 (agent S3X), T4
+(S3Y) and T7 (S3Z) proved as stated in `Trial/Power/Axioms/Counters.lean`, with
+`firstTheoremIPZ` (`FirstTheoremIPZ` holds emptily); T6 (S3E) `firstTheoremIP34E` in the new
+`Trial/Power/Axioms/FirstIP34E.lean`, without `InvariantGeneratorScale`; standard axioms
+throughout; (C1a) and (C6a) are not used in T2, T4, T6. So every step of the note's Section 9 is proved; the
+Round candidate `FirstTheoremIP7S` (ruling 97) is still a statement, its proof open. A proved
 claim `X : Prop` gets the theorem `x` (first letter in lower case), e.g.
 `firstTheoremGAC : FirstTheoremGAC`.
 **Stage 3, Phase A started** (the user: "go on autonomously unless i need to decide anything").

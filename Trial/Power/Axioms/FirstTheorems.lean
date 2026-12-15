@@ -74,18 +74,18 @@ def InvariantGeneratorScale : Prop :=
 separability, (I5) convexity, (I6) the power form, (I7) the logarithm.  The same claim with other
 readings is another statement.
 
-Status (by hand; `notes/phase-a-gac-ip.md`, Section 4; `Findings.lean`): on the Round domain
-none of the four parts is a theorem as it stands; since the three statements it assumes are true
-(the checks of 14 December 2026), it is false.  The capabilities that occur are `[0, γ_C] ∪ {1}`
-with `γ_C < 1`, and for every `C` with (C1a) to (C6a) the lexicographic power
-`k(m) + S(m) / (1 + S(m))` of the profile `m` (`k(m)` its number of entries 1, `S(m)` the sum of
-the squares of its other entries) satisfies (I1a) to (I6a) and is not separable.  So the first
-part fails, and with it the second and the third, whose forms are separable; this finding is
-`FindingIPLexCounter` (`Trial/Power/Axioms/Counters.lean`, step T2).  The third part fails also
-with separability: (I6a) asks nothing there (`FindingI6aEmpty`), and a counter-model satisfies
-(I1a) to (I6a) without the power form (`FindingIPPowerCounter`).  The hypotheses of the fourth
-part contradict each other (`ConflictI7Coverage`), so that part holds emptily.  The Round
-candidate for the first part, with (I7-S) added, is `FirstTheoremIP7S` (ruling 97). -/
+Status (by hand; `notes/phase-a-gac-ip.md`, Section 4; `Findings.lean`): on the Round domain none of
+the four parts is a theorem as it stands; since the three statements it assumes are true (the checks
+of 14 December 2026), it is false.  The capabilities that occur are `[0, γ_C] ∪ {1}` with `γ_C < 1`,
+and for every `C` with (C1a) to (C6a) the lexicographic power `k(m) + S(m) / (1 + S(m))` of the
+profile `m` (`k(m)` its number of entries 1, `S(m)` the sum of the squares of its other entries)
+satisfies (I1a) to (I6a) and is not separable.  So the first part fails, and with it the second and
+the third, whose forms are separable; this finding is `FindingIPLexCounter`
+(`Trial/Power/Axioms/Counters.lean`, step T2, proved in Lean).  The third part fails also with
+separability: (I6a) asks nothing there (`FindingI6aEmpty`), and a counter-model satisfies (I1a) to
+(I6a) without the power form (`FindingIPPowerCounter`).  The hypotheses of the fourth part
+contradict each other (`ConflictI7Coverage`), so that part holds emptily.  The Round candidate for
+the first part, with (I7-S) added, is `FirstTheoremIP7S` (ruling 97). -/
 def FirstTheoremIP : Prop :=
   QuasiArithRepSeq → InvariantGeneratorScale → AdditiveOuter →
   ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ),
@@ -132,8 +132,8 @@ rank), so (I7-S) reads `F(k X) = F(X) + F(k f(1))` on the values `X` of `∑ f` 
 the static components close under multiplication by `k`; the logarithmic equation on these
 multipliers (named hypothesis Q3) gives `F = λ ld (· / f(1))`.
 
-Status of the second part (by hand; `notes/phase-a-gac-ip.md`, Section 5.2): false as stated on
-the Round domain.  No capability between `γ_C` and 1 occurs, so (I5a) says nothing of `φ` there,
+Status of the second part (proved in Lean; `notes/phase-a-gac-ip.md`, Section 5.2): false as stated
+on the Round domain.  No capability between `γ_C` and 1 occurs, so (I5a) says nothing of `φ` there,
 and a counterexample meets every hypothesis (`FindingIP4SConvexCounter`,
 `Trial/Power/Axioms/Counters.lean`, step T4).  By ruling 98 this printed conclusion is kept for the
 SemiMarkov domain, where it is expected to hold [a sketch] and is not yet stated; on the Round
@@ -156,12 +156,14 @@ def FirstTheoremIP4S : Prop :=
 paper's capability with `γ_h ∈ (0, 1)`, the separable form, (I5a), (I7-S), and the random
 version of (I6-E) or (I-RK) give the EMPO paper's formula (2), `λ > 0` and `ζ > 1` left.
 
-Status [by hand]: a gadget with factor `c` multiplies the profile at the state after it by `c`
-and adds entries fixed by the gadget; the random gadgets realise every factor in `(0, γ_h)`, so
-the ordering kept by every such factor forces `f(c x) = c^ζ f(x)` on the capabilities that occur,
-and (I7-S) fixes the outer function as in `FirstTheoremIP4S`.  With the sure version of (I6-E)
-only, a log-periodic family of inner functions remains, so the statement with `AxiomI6ESure` in
-place of the disjunction is not expected to hold. -/
+Status [proved in Lean, see the end; the remark on the sure version by hand]: a gadget with factor
+`c` multiplies the profile at the state after it by `c` and adds entries fixed by the gadget; the
+random gadgets realise every factor in `(0, γ_h)`, so the ordering kept by every such factor forces
+`f(c x) = c^ζ f(x)` on the capabilities that occur, and (I7-S) fixes the outer function as in
+`FirstTheoremIP4S`.  With the sure version of (I6-E) only, a log-periodic family of inner functions
+remains, so the statement with `AxiomI6ESure` in place of the disjunction is not expected to hold.
+Proved in Lean as `firstTheoremIP34E` (`Trial/Power/Axioms/FirstIP34E.lean`, step T6), without
+`InvariantGeneratorScale`. -/
 def FirstTheoremIP34E : Prop :=
   InvariantGeneratorScale → AdditiveOuter →
   ∀ (γh : ℝ) (I : RoundIPObject ℝ), 0 < γh → γh < 1 →
