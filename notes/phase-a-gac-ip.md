@@ -405,9 +405,9 @@ a proof.
 ## 12. Record: the statements repaired (15 December 2026)
 
 The trial statements of Sections 4 to 8 and of rulings 97 and 98, repaired as statements only (no
-proof; a claim is a `def … : Prop` and adds no `sorry`). [checked], after each of the two rounds
-below: `lake build Trial` completed; the warnings "declaration uses `sorry`" are 152, as before.
-The other marks are those of this note.
+proof; a claim is a `def … : Prop` and adds no `sorry`). [checked], after each of the three
+rounds below: `lake build Trial` completed; the warnings "declaration uses `sorry`" are 152, as
+before. The other marks are those of this note.
 
 **Repaired.**
 
@@ -500,10 +500,33 @@ under the standing rule of `HANDOVER.md`, Section 7; item 4 by ruling 100.
 - *Codes* (item 6): (I7-Zr) for `AxiomI7ZGenRel` and (I7-Sr) for `AxiomI7SGenRel`, in
   `notes/power-axiomatics.md`, Section 2.
 
-**Found, not repaired** (level P, outside the first theorems of GAC and IP). `FindingP5aExpSM`
-and `FindingP5aExpWC` cite the translation theorem, the named hypothesis
+**Found in the second round** (level P, outside the first theorems of GAC and IP).
+`FindingP5aExpSM` and `FindingP5aExpWC` cite the translation theorem, the named hypothesis
 `InvariantGeneratorShift` (rule 8a), and do not take it; it asks `f` continuous and strictly
 increasing on the line, which `SMPPSumForm` and `TickPPSumForm` do not give, so taking it needs a
 choice of hypotheses on `f`. These two and `SMP8Z`, `TickP8Z` take no form of the levels below
 (plan task 3.8 (d)); `SMP8Z` and `TickP8Z` ask `P = Ψ(I)` at `Adm` situations, while
 `AxiomP8ZSM` and `AxiomP8Z` speak of `ParAdm` products, the gap of item 3.
+
+**Repaired, third round (15 December 2026).** The level P as its counterpart at the level I was
+settled in the second round, under the same standing rule.
+
+- *No named hypothesis* (as Q2): `FindingP5aExpSM` and `FindingP5aExpWC` take none; their
+  docstrings say that the translation step is to be proved directly, by the shift equation on a
+  half-line (F3, `halfLine_affine`), as step 4 of Section 6 does, and that
+  `InvariantGeneratorShift` is not taken since the forms of (A-P) do not give its hypotheses on
+  `f`.
+- *The forms below* (as the level C in the second round): `SMIPPaperForm` and `TickIPPaperForm`
+  (new), formula (2) with `λ > 0` and `ζ > 1` on every realised profile, the conclusion of `SMZ2`
+  and `TickZ2`. `FindingP5aExpSM`, `FindingP5aExpWC`, `SMP8Z` and `TickP8Z` take it with
+  `SMGACPowForm` (`TickGACPowForm`). Under both, one wait moves every `I_h` by the same `δ < 0`
+  ((M8)), and the powers at the states of the proviso fill the line ((M13)) [a sketch].
+- *`Adm` against `ParAdm`* (as item 3): `SMPPOfIPPar` and `TickPPOfIPPar` (new), the relation
+  `P = Ψ(I)` at the pairs of the proviso of every `ParAdm` product of (P8-Z); `SMP8Z` and
+  `TickP8Z` take it.
+
+**Open, not settled by the rounds above.** The direct translation step, like F3, needs `f`
+continuous, and `SMPPSumForm` and `TickPPSumForm` give no regularity of `f` (only `F` strictly
+increasing). Whether the realised profiles force it (they compare sums of profiles of every
+size) is not examined; otherwise the claims need it as a hypothesis or in the forms, a choice
+for review (rule 37).

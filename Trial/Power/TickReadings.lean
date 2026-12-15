@@ -57,13 +57,14 @@ a theorem, without proof.
   `AxiomC1cTick`, `AxiomC2aTick`, `AxiomC3Tick` (at states), `AxiomC3t` (in time),
   `AxiomC4aTick` (one dependence), `AxiomC4t` (one for each duration), `AxiomC5aTick`,
   `TickGACForm`; `FindingC3StatesC1c` (M2), `FindingC4aC3t` (M3), `TickFirstTheoremGAC` (M4);
-  `TickGACPowForm` (that form with `f` a power, the level below `FindingI6aPowerWC` and
-  `TickZ2`).
+  `TickGACPowForm` (that form with `f` a power, the level below `FindingI6aPowerWC`, `TickZ2`
+  and the claims of the level P).
 * Level I and P: `TickIPAt`, `AxiomI1aTick`, `AxiomI2aTick`, `AxiomI4bTick`, `AxiomI5aTick`,
   `AxiomI6aTick`, `AxiomI6nTick`, `ScaledRealised`, `TickIPSumForm`, `AxiomI7Z`; `TickPPAt`,
-  `AxiomP5aTick`, `TickPPSumForm`, `AxiomP8Z`; `FindingI6nI2aTick` (M7), `FindingI6aPowerWC`,
-  `FindingP5aExpWC` (M8), `TickIPSumFormPar` (the sum form at the pairs of `AxiomI7Z`),
-  `TickZ2`, `TickP8Z` (M13).
+  `AxiomP5aTick`, `TickPPSumForm`, `AxiomP8Z`; `TickIPPaperForm` (formula (2), the level below
+  the claims of the level P); `FindingI6nI2aTick` (M7), `FindingI6aPowerWC`, `FindingP5aExpWC`
+  (M8), `TickIPSumFormPar` (the sum form at the pairs of `AxiomI7Z`), `TickPPOfIPPar`
+  (`P = Ψ(I)` at the pairs of `AxiomP8Z`), `TickZ2`, `TickP8Z` (M13).
 * Level T and L: `tickPairs`, `ticks`, `tickSeq`, `TickTPAtW`, `TickTPAt`; `AxiomT0w`,
   `AxiomT1w`, `AxiomT2w` … `AxiomT7w`, `OneUnitAt`, `parHist₁`, `parHist₂`, `AxiomT8w`,
   `AxiomL5w`.
@@ -129,8 +130,8 @@ def TickFirstTheoremGAC : Prop :=
 /-- **the form of (M4) with `f` a power** (added 15 December 2026, for review, rule 37): the
 capability is the `s`-th power of formula (1) in time, `C = (E a^(τ_g − t))^s`, at every start
 state of every admissible situation.  This is `TickGACForm` with `f x = x^(1/s)` [by hand];
-`s = 1` is the EMPO paper's capability with `γ_h = a`.  The claims of the level I and (PE3)
-below are stated on it, the form below them (plan task 3.8 (d)): for `f` of `TickGACForm` not a
+`s = 1` is the EMPO paper's capability with `γ_h = a`.  The claims of the levels I and P below
+are stated on it, the form below them (plan task 3.8 (d)): for `f` of `TickGACForm` not a
 power, a wait multiplies `f(C)` by its factor but not `C`, and `TickZ2` fails [a sketch]
 (`notes/phase-a-gac-ip.md`, Section 12). -/
 def TickGACPowForm (C : GACObject ℝ) : Prop :=
@@ -172,12 +173,30 @@ def FindingI6aPowerWC : Prop :=
 
 /-! ### Level P -/
 
+/-- **formula (2) on the Tick domain** (added 15 December 2026, for review, rule 37):
+`I = λ ld ∑ C^ζ` with `λ > 0` and `ζ > 1` on every realised profile, the conclusion of `TickZ2`
+(with (I5a)); the form of the level I below the claims of the level P (plan task 3.8 (d)), as
+`IPPaperForm` is on the Round domain. -/
+def TickIPPaperForm (C : GACObject ℝ) (I : IPObject ℝ) : Prop :=
+  ∃ lam ζ : ℝ, 0 < lam ∧ 1 < ζ ∧ ∀ (m : Multiset ℝ) (v : ℝ), TickIPAt C I m v →
+    v = lam * Real.logb 2 (m.map fun a => a ^ ζ).sum
+
 /-- **(M8) at level P: under weak coverage (P5a) with (A-P) leaves `f^P` affine or
-exponential**, as a claim; the argument cites the translation theorem.  The range of the
-individual powers is the whole line under weak coverage, and the shifts are realised. -/
+exponential**, as a claim.  The range of the individual powers is the whole line under weak
+coverage, and the shifts are realised.  Stated on the forms below (plan task 3.8 (d); added
+15 December 2026): `TickGACPowForm`, with one `a` for every human, so that the gadget of (M8)
+(`notes/tick-domain.md`, Section 3.3) scales every capability of every counted human alike, and
+`TickIPPaperForm`, under which it moves every `I_h` by the same `δ < 0`.  The argument of the
+specification cites the translation theorem; no named hypothesis is taken for it: the
+translation step is to be proved directly, by the shift equation on a half-line (F3,
+`halfLine_affine` in `SafeAgents/Axiomatics/Steps.lean`), as step 4 of
+`notes/phase-a-gac-ip.md`, Section 6, does.  `InvariantGeneratorShift` is not taken: it asks `f`
+continuous and strictly increasing on the line, which `TickPPSumForm` does not give.  Nor does
+it give the continuity that F3 asks; whether the realised profiles give it is open
+(`notes/phase-a-gac-ip.md`, Section 12). -/
 def FindingP5aExpWC : Prop :=
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (f F : ℝ → ℝ),
-    TickPPSumForm I P f F → AxiomP5aTick C P →
+  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (f F : ℝ → ℝ), TickGACPowForm C →
+    TickIPPaperForm C I → TickPPSumForm I P f F → AxiomP5aTick C P →
     (∀ (m : Multiset ℝ) (v δ : ℝ), TickPPAt I P m v → δ < 0 →
       ∃ w, TickPPAt I P (m.map fun a => a + δ) w) →
     ∃ a b r : ℝ, a ≠ 0 ∧ ((∀ x, f x = a * x + b) ∨ ∀ x, f x = a * Real.exp (r * x) + b)
@@ -216,13 +235,30 @@ def TickZ2 : Prop :=
     ∃ lam ζ : ℝ, 0 < lam ∧ 1 < ζ ∧ ∀ (m : Multiset ℝ) (v : ℝ), TickIPAt C I m v →
       v = lam * Real.logb 2 (m.map fun a => a ^ ζ).sum
 
+/-- **the relation `P = Ψ(I)` at the pairs of (P8-Z)** (added 15 December 2026, for review, rule
+37): at the states of the proviso of every `ParAdm` race product of admissible situations with
+one counted human, the aggregate is `Ψ` of the individual power.  A relation asked at admissible
+situations (`Adm`) gives this only where the product is admissible, which a `ParAdm` product
+need not be (`TickExample.PendingExample`); as `TickIPSumFormPar` at the level I. -/
+def TickPPOfIPPar (I : IPObject ℝ) (P : PPObject ℝ) (Ψ : ℝ → ℝ) : Prop :=
+  ∀ (σ₁ σ₂ : TickSit ℝ) (μ : σ₁.S.M → σ₂.S.M) (κ : σ₂.S.M → σ₁.S.M) (h : σ₁.S.M) (x₁ : σ₁.X)
+    (r : σ₂.X), σ₁.Adm → σ₂.Adm → σ₁.ParAdm σ₂ μ κ → σ₁.humans = [h] →
+    DecidedPair σ₁ σ₂ x₁ r →
+    (σ₁.par σ₂ μ κ).ppv P (x₁, r, .fresh) = Ψ ((σ₁.par σ₂ μ κ).ipv I h (x₁, r, .fresh))
+
 /-- **(M13), (P8-Z) on the Tick domain**, as a claim: with one counted human, if the aggregate is
 a function of the individual power and (P8-Z) holds, the aggregate is `μ I`; under weak coverage
-the individual powers fill the whole line -/
+the individual powers fill the whole line.  Stated on the forms below (plan task 3.8 (d); added
+15 December 2026): `TickGACPowForm` and `TickIPPaperForm`, under which the individual powers at
+the states of the proviso fill the line and those of the second component an interval `(0, λ)`
+(`notes/tick-domain.md`, Section 3.6) [a sketch]; and the relation at the `ParAdm` products of
+`AxiomP8Z`, `TickPPOfIPPar`, since the relation asked here at admissible situations does not
+reach them. -/
 def TickP8Z : Prop :=
-  ∀ (I : IPObject ℝ) (P : PPObject ℝ) (Ψ : ℝ → ℝ),
+  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (Ψ : ℝ → ℝ), TickGACPowForm C →
+    TickIPPaperForm C I →
     (∀ (σ : TickSit ℝ) (h : σ.S.M) (x : σ.X), σ.Adm → σ.humans = [h] → σ.start x = true →
-      σ.ppv P x = Ψ (σ.ipv I h x)) →
+      σ.ppv P x = Ψ (σ.ipv I h x)) → TickPPOfIPPar I P Ψ →
     AxiomI7Z I → AxiomP8Z P → ContinuousOn Ψ Set.univ →
     ∃ μ : ℝ, ∀ (σ : TickSit ℝ) (h : σ.S.M) (x : σ.X), σ.Adm → σ.humans = [h] →
       σ.start x = true → σ.ppv P x = μ * σ.ipv I h x

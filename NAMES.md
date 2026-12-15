@@ -406,6 +406,8 @@ Added in Stage 1 (all exist):
 | the GAC form with `f` a power, `C = (E a^(τ−t))^s`, on the SemiMarkov and Tick domains | `SMGACPowForm`, `TickGACPowForm` | exists (trial): `Trial/Power/SemiMarkovReadings.lean`, `Trial/Power/TickReadings.lean` |
 | the sum form of IP at the pairs of (I7-Z) | `SMIPSumFormPar`, `TickIPSumFormPar` | exists (trial): same files |
 | formula (2) of the paper for relevant humans only | `IPPaperFormGenRel` | exists (trial): `Trial/Power/Axioms/Parallel.lean` |
+| formula (2) on the realised profiles of the SemiMarkov and Tick domains (the level below P) | `SMIPPaperForm`, `TickIPPaperForm` | exists (trial): `Trial/Power/SemiMarkovReadings.lean`, `Trial/Power/TickReadings.lean` |
+| `P = Ψ(I)` at the pairs of (P8-Z) | `SMPPOfIPPar`, `TickPPOfIPPar` | exists (trial): same files |
 | representation results Q1 to Q3 (task 3.8) | candidates `QuasiArithRep`, `InvariantGenerator`, `AdditiveOuter` | exists (task 2.1 (e)): `QuasiArithRepSeq`, `QuasiArithRepLottery`, `InvariantGeneratorShift`, `AdditiveOuter` (library, Phase A: `SafeAgents/Axiomatics/Classical.lean`); `InvariantGeneratorScale` (trial: `Trial/Power/Axioms/FirstTheorems.lean`; stronger than its sources, so no named hypothesis by rule 8a); not fixed |
 | hit probability, discounted hitting function | candidates `hit`, `discHit` (`hit` is taken in the sketch by the reach-goal predicate) | planned, not fixed |
 | prevention capability, steerability, prevention recursion, fleet aggregates | candidates `prevCap`, `steer`, `prevRec`, `fleet…` | exists (trial, task 2.2): `prevCap`, `prevRec` (`Trial/Steer/Sequential.lean`), `steer`, `fleet`, `fleet0Count` (`Trial/Steer/Strategic.lean`); not fixed |

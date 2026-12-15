@@ -2444,6 +2444,12 @@ scaling step to be proved directly; rule 8a, ruling 99); level C as `SMGACPowFor
 `SMZ2`, `TickZ2`; `FirstTheoremIPZRel` concludes `IPPaperFormGenRel` (relevant humans only, no
 `F 0 = 0`); codes (I7-Zr), (I7-Sr) proposed.
 
+Applied under the standing rule (15 December 2026; third round, level P): `FindingP5aExpSM` and
+`FindingP5aExpWC` take no named hypothesis (the translation step direct, by F3;
+`InvariantGeneratorShift` is not fed by the (A-P) forms); they and `SMP8Z`, `TickP8Z` are stated
+on `SMGACPowForm`/`TickGACPowForm` and formula (2) (`SMIPPaperForm`, `TickIPPaperForm`); `SMP8Z`
+and `TickP8Z` take `P = Ψ(I)` at the products of (P8-Z) (`SMPPOfIPPar`, `TickPPOfIPPar`).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
