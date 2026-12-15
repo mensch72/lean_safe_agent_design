@@ -4739,6 +4739,8 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   positive weights; unweighted statements take unit weights as a hypothesis, and T and L have two
   readings, per event and per instant (ruling 85). Step (d)'s order of work follows (6) of the
   workflow below: the paper's setting first, then the SemiMarkov domain.
+  On the Round domain (I1) to (I4) do not give the separable form; the finding is recorded and a
+  candidate with (I7-S) added is stated, open (ruling 97; `notes/phase-a-gac-ip.md`, Section 4).
   (b) The abstract objects: each level as a function on the models of the domain, with no formula
   (task 2.1 (c)); that a level reads only what the level below delivers is an axiom ((I1), (P0),
   (T1), (L1)), not part of its type. And the operations on models that the axioms speak about

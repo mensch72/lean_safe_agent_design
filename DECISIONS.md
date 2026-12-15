@@ -2383,6 +2383,19 @@ Precision by the main session (14 December 2026): the frozen interface is that o
 9.3); the other folders of `SafeAgents` (`Models/`, `Power/`, `Bridges/`, `Examples/`) grow in
 Stage 3 as the plan says, without changing the core.
 
+### Ruling 97. The first part of Proposition 2 on the Round domain (point 1 of Section 11 of `notes/phase-a-gac-ip.md`)
+
+Ruled on 15 December 2026. Shown that on the Round domain (I1) to (I4) do not give the separable
+form (the lexicographic counter-model `k(m) + S(m) / (1 + S(m))` of the note's Section 4, by hand:
+the capabilities that occur leave a gap below 1, so Debreu's theorem does not apply), the user
+chose "Also a repaired candidate": the finding is recorded on the Round domain, the corrected
+statements keep the separable form as a hypothesis (as `FirstTheoremIP4S` and
+`FirstTheoremIP34E` do), and a Round candidate is stated in which (I7-S) is added to (I1) to (I4).
+The candidate is open: its proof is a sketch (the note's Section 4), and whether the additive forms
+for the different numbers of entries 1 glue is not checked. The counter-model fails (I7-S), so it
+does not refute the candidate. On the SemiMarkov domain the first part is stated as ruling 82 (c)
+asks.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

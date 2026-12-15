@@ -178,7 +178,7 @@ for each `k`; a uniqueness lemma for additive generators (Q1 as stated has no un
 glues the sizes; (I7-S) with static components (V5) relates the forms for different `k`. The
 lexicographic model fails (I7-S) (`k = 2`: `2 k(m) + T(2S) ≠ k(m) + T(S) + 2` in general,
 `T(S) = S / (1 + S)`), so it does not refute this candidate. Whether the pieces glue is not
-checked (point 1 of Section 11).
+checked (point 1 of Section 11). By ruling 97 the candidate is stated on the Round domain.
 
 ## 5. `FirstTheoremIP4S`
 
@@ -353,8 +353,8 @@ Total about 5 000 lines; GAC (F1, F5, F6, R1 to R3, T1) about 2 100. T2 needs `F
 and `FindingProfileHasOne` (both `sorry` now; about 100 lines). T2 and T4 are stated for every `C`
 with (C1a) to (C6a); that the statements they refute are false needs one such `C`, the paper's
 capability (T5). After review (rule 37): the
-corrected part 2 of Section 5.3 (about 150 lines with F7) and, if wanted, the Round candidate of
-Section 4.
+corrected part 2 of Section 5.3 (about 150 lines with F7) and the Round candidate of Section 4
+(ruling 97; a statement, its proof open).
 
 **What would change the plan.** `RoundModel.WF` asks the laws of the form, goal lists without
 repetition, joint laws for the believed behaviours (which may depend on the goal, as R3 uses) and
@@ -384,6 +384,9 @@ a proof.
    (b) as (a), and also state a Round candidate in which (I7-S) is added to (I1) to (I4).
    Recommendation: (a). The Round statements that follow already assume the separable form, and
    the proof of (b) is not even sketched to the end.
+   *Decided* (ruling 97, 15 December 2026): (b). The candidate is stated with the name
+   `FirstTheoremIP7S`, a statement only (after step T2 of Section 9); it stays open until the
+   gluing is checked.
 2. **The conclusion of part 2 of `FirstTheoremIP4S` on the Round domain.** The inner function
    cannot be strictly convex on all of `[0, 1]` (Section 5.2). Options: (a) strictly convex on
    `[0, c]` for every capability `c < 1` that occurs (Section 5.3; holds by hand); (b) no part 2
