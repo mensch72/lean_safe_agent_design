@@ -2495,6 +2495,16 @@ docstrings only, with a check that every compiled declaration is unchanged), the
 `Responsibility`, a copy never edited, is not. The browser shows each argument's role from the
 list, or else from the docstring of its type, marked as such.
 
+### Ruling 103. A combined first theorem of IP on the Round domain (point 3 of Section 8 of `notes/phase-a-ip-findings.md`)
+
+Ruled on 15 December 2026. The user chose S3N's recommendation (a): `FirstTheoremIPRound`, parts 1
+and 4 of Proposition 2 on the Round domain from the named hypotheses Q1 and Q3 only (the readings
+of the level C, (I1a) to (I4a), (I7-S) give `IPLogForm`; with (I5a) `IPLogFormConvexRealised`),
+without the separable form as a hypothesis. Applied: stated in
+`Trial/Power/Axioms/FirstTheorems.lean` (for review, rule 37) with
+`firstTheoremIPRound_of_IP7S : FirstTheoremIP7S → FirstTheoremIPRound` (standard axioms); it is
+proved once `FirstTheoremIP7S` is (U12 to U14). The user asked not to launch the next wave now.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

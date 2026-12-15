@@ -26,8 +26,9 @@ Keep this file current: update it whenever the state changes, and push.
   (docstrings only; check that every compiled declaration is unchanged, e.g. by comparing the
   browser's dumps before and after), then `Trial`; never `Responsibility`. Track it with
   `scripts/check_argdocs.py`. New code follows ruling 102 at once (add to the agents' rules).
-- **Open for the user:** S3N's point 3 (`notes/phase-a-ip-findings.md`, Section 8: a combined
-  Round corollary of `FirstTheoremIP7S` and `firstTheoremIP4SRound`, recommended); the review of
+- **Done:** ruling 103, `FirstTheoremIPRound` stated (trial) with its proof from `FirstTheoremIP7S`.
+  The user: do not launch the next wave now (15 December 2026).
+- **Open for the user:** the review of `FirstTheoremIPRound` (rule 37); the review of
   the Q1 hypothesis added to `ConflictC3I7Absorbing`; later the review of S3K's statements.
 
 *14 December 2026: paths updated for the batch move of task 2.18, which split

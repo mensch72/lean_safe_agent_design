@@ -120,6 +120,45 @@ def FirstTheoremIP7S : Prop :=
     AxiomI3a C I (roundDomain ℝ) → AxiomI4a C I (roundDomain ℝ) →
     AxiomI7S I (roundDomain ℝ) → IPSeparable C I (roundDomain ℝ)
 
+/-- **Parts 1 and 4 of Proposition 2 on the Round domain, from named hypotheses only** (ruling
+103; `notes/phase-a-ip-findings.md`, Section 8, point 3): with Q1 and Q3, the readings of the
+level C of `FirstTheoremIP`, (I1a) to (I4a) and (I7-S), individual power has the logarithmic form
+`λ ld ∑_g φ(C^g)`; with (I5a), `φ` is strictly convex on `[0, c]` for every capability `c < 1`
+that occurs (ruling 98).  Unlike `FirstTheoremIP4SRound`, the separable form is not a hypothesis:
+`FirstTheoremIP7S` supplies it.
+
+* `QuasiArithRepSeq`: Q1, the quasi-arithmetic representation (a named hypothesis, rule 8a)
+* `AdditiveOuter`: Q3, the additive outer function (a named hypothesis)
+* `C`: the capability (the level C), `I`: the individual power (the level I)
+* the hypotheses `AxiomC1a` to `AxiomC6a`, `AxiomC3`: the readings of the level C on the Round
+  domain over ℝ; `AxiomI1a` to `AxiomI4a`, `AxiomI7S`: the axioms of the level I
+
+The result is `IPLogForm`, and with (I5a) `IPLogFormConvexRealised`.  Status [stated, for review
+(rule 37)]: it follows from `FirstTheoremIP7S` and `firstTheoremIP4SRound`
+(`firstTheoremIPRound_of_IP7S` below), so it is proved once `FirstTheoremIP7S` is (steps U12 to
+U14 of `notes/phase-a-ip-findings.md`). -/
+def FirstTheoremIPRound : Prop :=
+  QuasiArithRepSeq → AdditiveOuter →
+  ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ),
+    AxiomC1a C (roundDomain ℝ) → AxiomC2a C (roundDomain ℝ) → AxiomC3 C (roundDomain ℝ) →
+    AxiomC4a C (roundDomain ℝ) → AxiomC5a C (roundDomain ℝ) → AxiomC6a C (roundDomain ℝ) →
+    AxiomI1a C I (roundDomain ℝ) → AxiomI2a C I (roundDomain ℝ) →
+    AxiomI3a C I (roundDomain ℝ) → AxiomI4a C I (roundDomain ℝ) →
+    AxiomI7S I (roundDomain ℝ) →
+    IPLogForm C I (roundDomain ℝ) ∧
+      (AxiomI5a C I (roundDomain ℝ) → IPLogFormConvexRealised C I (roundDomain ℝ))
+
+/-- `FirstTheoremIPRound` from `FirstTheoremIP7S`: the separable form that `FirstTheoremIP7S`
+gives is the hypothesis of `firstTheoremIP4SRound`.
+
+* `h7S`: the Round candidate `FirstTheoremIP7S` (ruling 97), not yet proved
+
+The result is `FirstTheoremIPRound`. -/
+theorem firstTheoremIPRound_of_IP7S (h7S : FirstTheoremIP7S) : FirstTheoremIPRound := by
+  intro hQ1 hAO C I h1 h2 h3 h4 h5 h6 i1 i2 i3 i4 i7
+  exact firstTheoremIP4SRound hAO C I h1 h2 h3 h4 h5 h6 i1 i2 i3 i4
+    (h7S hQ1 C I h1 h2 h3 h4 h5 h6 i1 i2 i3 i4 i7) i7
+
 /-- **Part 4 of Proposition 2, corrected with (I7-S)**: with the readings of the level C as in
 `FirstTheoremIP`, (I1a) to (I4a) and the separable form (the first part), composition with a
 static component fixes the outer function: individual power is `λ ld ∑_g φ(C^g)` on the Round

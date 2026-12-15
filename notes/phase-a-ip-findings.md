@@ -399,6 +399,9 @@ Phase B; library once proved otherwise):
    corollary (about 15 lines, library, after U14); (b) leave the two theorems apart.
    Recommendation: (a): it is the Round form of parts 1 and 4 of Proposition 2 from named
    hypotheses only.
+   *Decided* (ruling 103, 15 December 2026): (a). Stated as `FirstTheoremIPRound`
+   (`Trial/Power/Axioms/FirstTheorems.lean`), with `firstTheoremIPRound_of_IP7S`, its proof from
+   `FirstTheoremIP7S`; it moves to the library with U14.
 
 ## 9. Not covered: the statements of the levels P, T and L
 
