@@ -121,8 +121,15 @@ Plan task 3.8 aligned with rulings 82 to 85 (`9a40d9b`). **Running** (private br
 `drafts/briefs-2026-12-15/`, with `common-rules.md`): agent S3M, step 1 of Phase A, the move of
 the reviewed definitions of the power strand into `SafeAgents/Models/`, `Power/Axioms`,
 `Axiomatics/Classical` (specification `notes/phase-a-move.md`, then the move; Lean; the core is
-frozen); agent S3P, notes only, `notes/phase-a-gac-ip.md`, the plan of the first necessity proofs
-(GAC, then IP, reduced to Q1 to Q3). Then: gate and commit S3M; the proofs step by step. Open design points: the
+frozen; stopped by container restarts on 15 December and resumed from its private
+`drafts/task-s3m/PROGRESS.md`). Agent S3P is done (`24a75e8`, notes only,
+`notes/phase-a-gac-ip.md`, the plan of the first necessity proofs: `FirstTheoremGAC` holds;
+`FirstTheoremIP` parts 1 to 3 fail on the Round domain). Its two points answered: rulings 97
+(Proposition 2 part 1 on Round: the finding, and a candidate with (I7-S), open) and 98 (part 2 on
+Round: strict convexity on `[0, c]` for each capability `c < 1` that occurs). S3P's findings on
+the trial statements (missing Q1 to Q3 hypotheses, level-C hypotheses, `σ.Adm` against
+`ParAdm`, the docstring of `FirstTheoremIP`) wait until S3M has moved those files. Then: gate and
+commit S3M; the proofs step by step (note Section 9). Open design points: the
 exchange between L and the steerability term (ruling 91, open), the CIRL example's hard rule
 (ruling 88). History of the checkpoint:
 **Checkpoint 2, 14 December: questions asked** (private `drafts/checkpoint-2/questions.md`). K1
