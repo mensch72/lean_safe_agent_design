@@ -3,6 +3,33 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
+## Resume here (15 December 2026, evening; the user's credits are running low)
+
+- **State.** Branch `ccr-bf0cd22b-nf1891`, last code commit `6567987` (gate passed: 4436
+  declarations in `SafeAgents.*`, 2316 audited in `Trial.*`). Phase A, plan task 3.8 (d): every
+  step of `notes/phase-a-gac-ip.md`, Section 9, is proved (GAC and IP on the Round domain; T2,
+  T4, T6, T7 last, `f610772`). `notes/phase-a-ip-findings.md` (agent S3N, `42213c8`) plans the
+  proofs of the remaining level-C and level-I findings and of `FirstTheoremIP7S`: all hold
+  [by hand]; Lean steps U1 to U17.
+- **Running.** Agent BRW2 (private brief `drafts/briefs-2026-12-15/brief-brw2.md`, progress
+  `drafts/task-brw2/PROGRESS.md`): the browser shows each declaration's whole source with names
+  linked, and every argument with its role (ruling 102); `scripts/check_argdocs.py`. If it
+  stopped, resume it from its PROGRESS file; its output `tools/browser/out/` is not committed.
+- **Ready, not launched** (to save credits; private briefs in `drafts/briefs-2026-12-15/`, with
+  `common-rules.md` and `wave3-common.md`): wave 3 of Phase A, steps U1 (`brief-s3u1.md`), U3+U7
+  (`brief-s3u3.md`), U4+U5+U15 (`brief-s3u4.md`), U12 (`brief-s3u12.md`) of
+  `notes/phase-a-ip-findings.md`, Section 7; and S3K (`brief-s3k.md`), the statements of ruling
+  101 (axioms (CD-t), (CF-t), claims, verdict matrix, the nine restated statements; for the
+  user's review). Later waves: U2, U6, U9, U10, U13, then U8, U14, then U11 (order in Section 7).
+- **To do after BRW2:** the retrofit of ruling 102 (docstring lists of every argument, every
+  field and constructor with a docstring): `SafeAgents` first, the frozen core included
+  (docstrings only; check that every compiled declaration is unchanged, e.g. by comparing the
+  browser's dumps before and after), then `Trial`; never `Responsibility`. Track it with
+  `scripts/check_argdocs.py`. New code follows ruling 102 at once (add to the agents' rules).
+- **Open for the user:** S3N's point 3 (`notes/phase-a-ip-findings.md`, Section 8: a combined
+  Round corollary of `FirstTheoremIP7S` and `firstTheoremIP4SRound`, recommended); the review of
+  the Q1 hypothesis added to `ConflictC3I7Absorbing`; later the review of S3K's statements.
+
 *14 December 2026: paths updated for the batch move of task 2.18, which split
 `SafeAgents/Metrics/Goals.lean` into `SafeAgents/Models/Goals.lean` (goal labels, meaning maps,
 goal specifications, the humans' policy models) and `SafeAgents/Power/Metrics.lean` (first-hit
