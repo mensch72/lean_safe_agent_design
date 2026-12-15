@@ -81,7 +81,8 @@ and `HumanModel.par` makes a human relevant in the product only where it is rele
 components.  With `h` relevant at a terminal state `x₁` that lies in `k` goals, and a second
 component with one terminal state `r` at which `μ h` has no goals and is not relevant, the pair
 has no goals for `h`, and (I7-S) and (I7-Z) give `F 0 = F (k f 1) + F 0` for every `k`, against
-`StrictMonoOn F (Set.Ioi 0)`; this instance is to be checked in Lean.  Kept as stated (rule 37);
+`StrictMonoOn F (Set.Ioi 0)`; the finding is `FindingIPZEmpty` (`Trial/Power/Axioms/Counters.lean`,
+step T7).  Kept as stated (rule 37);
 the corrected statement is `FirstTheoremIPZRel`. -/
 def FirstTheoremIPZ : Prop :=
   AdditiveOuter →

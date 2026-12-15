@@ -124,23 +124,6 @@ section Delay
 
 variable (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **Every realised profile has an entry 1, and no entry above 1** [by hand].  By coverage
-(G1) some goal of the human contains the state, and by (C3w) its capability is 1.  So no
-realised profile lies in a set of profiles without an entry 1, such as the set on which the
-EMPO paper defines the dependence in its proof of Proposition 2. -/
-theorem FindingProfileHasOne :
-    ∀ (C : RoundGACObject K) (I : RoundIPObject K) (m : Multiset K) (v : K),
-      AxiomC3w C (roundDomain K) → IPAt C I (roundDomain K) m v → 1 ∈ m ∧ ∀ x ∈ m, x ≤ 1 := by
-  sorry
-
-/-- **(I6a) holds for every individual power on a part of the Round domain** [by hand].  The
-premise asks `1 = γ C^g(s₂)` for a goal `g` that contains `s₁`, so `C^g(s₂) = 1/γ > 1`, which
-(C3w) excludes. -/
-theorem FindingI6aEmpty :
-    ∀ (𝒟 : RoundDomain K) (C : RoundGACObject K) (I : RoundIPObject K),
-      SubDomain 𝒟 (roundDomain K) → AxiomC3w C 𝒟 → AxiomI6a C I 𝒟 := by
-  sorry
-
 /-- **(I6e) holds for every individual power on the Round domain** [by hand]: every realised
 profile has an entry 1 (`FindingProfileHasOne`), and the scaled profile `γ m` has none, so it
 is never realised. -/

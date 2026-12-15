@@ -143,10 +143,12 @@ there unchanged; (C1a) unused; standard axioms. **T3 and the corrected part 2 do
 agent S3I)**: `logOuter` and `ipLogForm_of_separable` (T3), `firstTheoremIP4SRound`
 (ruling 98 proved) in the new `Power/Axioms/FirstIP.lean`, the three statements moved there
 unchanged; `FirstTheoremIP4S` stays in the trial (its part 2 is false on the Round domain).
-**Running** (private briefs `drafts/briefs-2026-12-15/brief-s3{t,s}.md`): S3T, T5
-(`PaperCSatisfies`, proved in the trial, `Trial/Power/Axioms/PaperC.lean`, since the paper's
-formulas stay there until Phase B); S3S, the statements of T2, T4 and T7 in a new
-`Trial/Power/Axioms/Counters.lean`, for review by the main session before their proofs (rule 37).
+**Statements of T2, T4, T7 done (agent S3S)** in the new `Trial/Power/Axioms/Counters.lean`
+(`FindingIPLexCounter`, `FindingIP4SConvexCounter`, `FindingIPZEmpty`, proofs `sorry`), reviewed
+by the main session (rule 37; the note's Section 9); `FindingProfileHasOne` and `FindingI6aEmpty`
+proved and moved to the library. **Running** (private brief
+`drafts/briefs-2026-12-15/brief-s3t.md`): S3T, T5 (`PaperCSatisfies`, proved in the trial,
+`Trial/Power/Axioms/PaperC.lean`, since the paper's formulas stay there until Phase B).
 Then T6 (needs T3 and T5) and the proofs of T2, T4, T7. A proved claim `X : Prop` gets the
 theorem `x` (first letter in lower case), e.g. `firstTheoremGAC : FirstTheoremGAC`.
 **Stage 3, Phase A started** (the user: "go on autonomously unless i need to decide anything").

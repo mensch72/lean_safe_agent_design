@@ -36,8 +36,8 @@ Everything here is a `def … : Prop`: a statement, neither assumed nor proved.
   (I6-E) or (I-RK)); `FirstTheoremIP7S`, the Round candidate for part 1 with (I7-S) (ruling 97);
   `FirstTheoremIP4SRound`, `FirstTheoremIP4S` with the conclusion of ruling 98 in its second
   part, proved and moved to the library with `RealisedCap` and `IPLogFormConvexRealised`
-  (`SafeAgents/Power/Axioms/FirstIP.lean`, step T3); `FirstTheoremIPZ` and its corrected form `FirstTheoremIPZRel`, on the parallel
-  evolution, are in `Trial/Power/Axioms/Parallel.lean`.
+  (`SafeAgents/Power/Axioms/FirstIP.lean`, step T3); `FirstTheoremIPZ` and its corrected form
+  `FirstTheoremIPZRel`, on the parallel evolution, are in `Trial/Power/Axioms/Parallel.lean`.
 -/
 
 namespace SafeAgents
@@ -80,12 +80,12 @@ none of the four parts is a theorem as it stands; since the three statements it 
 with `γ_C < 1`, and for every `C` with (C1a) to (C6a) the lexicographic power
 `k(m) + S(m) / (1 + S(m))` of the profile `m` (`k(m)` its number of entries 1, `S(m)` the sum of
 the squares of its other entries) satisfies (I1a) to (I6a) and is not separable.  So the first
-part fails, and with it the second and the third, whose forms are separable; this finding is not
-yet stated in Lean.  The third part fails also with separability: (I6a) asks nothing there
-(`FindingI6aEmpty`), and a counter-model satisfies (I1a) to (I6a) without the power form
-(`FindingIPPowerCounter`).  The hypotheses of the fourth part contradict each other
-(`ConflictI7Coverage`), so that part holds emptily.  The Round candidate for the first part, with
-(I7-S) added, is `FirstTheoremIP7S` (ruling 97). -/
+part fails, and with it the second and the third, whose forms are separable; this finding is
+`FindingIPLexCounter` (`Trial/Power/Axioms/Counters.lean`, step T2).  The third part fails also
+with separability: (I6a) asks nothing there (`FindingI6aEmpty`), and a counter-model satisfies
+(I1a) to (I6a) without the power form (`FindingIPPowerCounter`).  The hypotheses of the fourth
+part contradict each other (`ConflictI7Coverage`), so that part holds emptily.  The Round
+candidate for the first part, with (I7-S) added, is `FirstTheoremIP7S` (ruling 97). -/
 def FirstTheoremIP : Prop :=
   QuasiArithRepSeq → InvariantGeneratorScale → AdditiveOuter →
   ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ),
@@ -134,7 +134,8 @@ multipliers (named hypothesis Q3) gives `F = λ ld (· / f(1))`.
 
 Status of the second part (by hand; `notes/phase-a-gac-ip.md`, Section 5.2): false as stated on
 the Round domain.  No capability between `γ_C` and 1 occurs, so (I5a) says nothing of `φ` there,
-and a counterexample meets every hypothesis.  By ruling 98 this printed conclusion is kept for the
+and a counterexample meets every hypothesis (`FindingIP4SConvexCounter`,
+`Trial/Power/Axioms/Counters.lean`, step T4).  By ruling 98 this printed conclusion is kept for the
 SemiMarkov domain, where it is expected to hold [a sketch] and is not yet stated; on the Round
 domain the conclusion of ruling 98 is stated in `FirstTheoremIP4SRound`.
 

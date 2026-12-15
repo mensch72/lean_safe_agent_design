@@ -353,3 +353,5 @@ moved twice.
 - 15 December 2026, step T3 of Phase A: `RealisedCap`, `IPLogFormConvexRealised` and the claim
   `FirstTheoremIP4SRound` have moved, unchanged, to `SafeAgents/Power/Axioms/FirstIP.lean`, with
   the theorem `firstTheoremIP4SRound`; `FirstTheoremIP4S` stays in the trial.
+- 15 December 2026: `FindingProfileHasOne` and `FindingI6aEmpty` are proved (agent S3S) and have
+  moved, with their statements unchanged, to `SafeAgents/Power/Axioms/Findings.lean`.

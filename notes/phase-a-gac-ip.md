@@ -31,11 +31,11 @@ are named but not all written; [open]; [proposed].
 | `FirstTheoremIP` | parts 1 to 3 fail, part 4 holds emptily [by hand] | – |
 | `FirstTheoremIP4S` | part 1 holds [proved in Lean]; part 2 fails as stated, holds corrected [proved in Lean: `firstTheoremIP4SRound`] | Q3 |
 | `FirstTheoremIP34E` | holds as stated [by hand]; its hypothesis Q2 (scaling) is not used | Q3 |
-| `FirstTheoremIPZ` | holds emptily: its hypotheses contradict each other [a sketch] | – |
+| `FirstTheoremIPZ` | holds emptily: its hypotheses contradict each other [by hand; stated in Lean, `FindingIPZEmpty`] | – |
 
 The common cause of the failures is a gap: on the Round domain the capabilities that occur are
 `[0, γ_C] ∪ {1}` with `γ_C < 1` (Section 2), and every realised profile has an entry 1
-(`FindingProfileHasOne`, [stated in Lean]). The representation results ask connected sets of
+(`FindingProfileHasOne`, [proved in Lean]). The representation results ask connected sets of
 values; the gap lets the number of entries 1 dominate everything else (Section 4). On the
 SemiMarkov and Tick domains the values fill `[0, 1]` (`notes/tick-domain.md`, (M6)), and the
 failures of Sections 4 and 5 do not arise there (Section 8).
@@ -157,7 +157,7 @@ let `k(m)` be the number of entries 1 of a profile `m`, `S(m) = ∑_{x ∈ m, x 
   neither `k` nor `S`.
 - (I5a): a transfer within `[0, γ_C]` raises `S` (`x²` is strictly convex); a transfer that ends
   at 1 raises `k`; no other transfer stays in `V₀`.
-- (I6a): holds for every individual power (`FindingI6aEmpty`, [stated in Lean]).
+- (I6a): holds for every individual power (`FindingI6aEmpty`, [proved in Lean]).
 - Not separable: the profiles `{1, 1}` (power 2) and `{1, γ_C, …, γ_C}` with `n` entries `γ_C`
   (power below 2) are realised (V4). A separable form would give `2 f 1 > f 1 + n f γ_C` for all
   `n`, so `f γ_C ≤ 0 = f 0`, against `StrictMonoOn f`.
@@ -250,7 +250,8 @@ Hypotheses used: the paper's capability `paperC γ_h` with `0 < γ_h < 1`, the s
 The docstring's remark that the sure version alone leaves a log-periodic family is not checked
 here.
 
-## 7. `FirstTheoremIPZ`: holds emptily [a sketch]
+## 7. `FirstTheoremIPZ`: holds emptily [by hand; the instance checked against the definitions
+by agent S3S, 15 December 2026; stated in Lean as `FindingIPZEmpty`]
 
 `IPSumFormGen` covers every human `h` of a member of `coverageDomain`, including one without goals
 (value `F 0`); `coverageDomain` asks coverage only of relevant humans, and `HumanModel.par` makes a
@@ -345,12 +346,12 @@ move prevails.
 | R2 | `GACSim` and its four instances [proved] | R1 | 350 |
 | R3 | V1 to V5 [proved] | R1, R2 | 300 |
 | T1 | `FirstTheoremGAC`, the theorem `firstTheoremGAC` [proved] | F1, F5, F6, R3 | 266 |
-| T2 | `FindingIPLexCounter`: Section 4 | R3, `FindingI6aEmpty` | 300 |
+| T2 | `FindingIPLexCounter`, with `lexIP`: Section 4 [stated] | R3, `FindingI6aEmpty` | 300 |
 | T3 | `logOuter`: C axioms, separable form, (I7-S) give `IPLogForm` [proved] | F4, R3 | 170 |
-| T4 | `FindingIP4SConvexCounter`: Section 5.2 | R3 | 250 |
+| T4 | `FindingIP4SConvexCounter`, with `convexCounterIP`: Section 5.2 [stated] | R3 | 250 |
 | T5 | `PaperCSatisfies` (now `sorry`), the paper's capability on gadgets | R2 | 500 |
 | T6 | `FirstTheoremIP34E` | F2, F3, T3, T5 | 350 |
-| T7 | `FindingIPZEmpty`: Section 7, on the general layer | the product | 300 |
+| T7 | `FindingIPZEmpty`: Section 7, on the general layer [stated] | the product | 300 |
 
 F1 to F3 and F7 are in `SafeAgents/Axiomatics/Steps.lean` (15 December 2026; 474 lines with the
 shared part: a maximum principle, the gap to the chord, and Jensen's theorem on an interval,
@@ -444,7 +445,12 @@ December 2026; standard axioms; 330 lines), with `RealisedCap`, `IPLogFormConvex
   limit and the affine pieces of Section 5.3; no other departure.
 
 Total about 5 000 lines; GAC (F1, F5, F6, R1 to R3, T1) about 2 100. T2 needs `FindingI6aEmpty`
-and `FindingProfileHasOne` (both `sorry` now; about 100 lines). T2 and T4 are stated for every `C`
+and `FindingProfileHasOne` (both proved, 15 December 2026, and moved to
+`SafeAgents/Power/Axioms/Findings.lean`). The statements of T2, T4 and T7 are in
+`Trial/Power/Axioms/Counters.lean`, reviewed by the main session (15 December 2026, rule 37):
+they say what Sections 4, 5.2 and 7 mean, and none is vacuous (T2 and T4 hold for every `C` with
+(C1a) to (C6a), the paper's capability among them by T5; T7's hypothesis holds for some `I`);
+T7 is stated for every family of rules, which `FirstTheoremIPZ` is a case of. T2 and T4 are stated for every `C`
 with (C1a) to (C6a); that the statements they refute are false needs one such `C`, the paper's
 capability (T5). The corrected part 2 of Section 5.3 is proved (about 65 lines with F7; the T3
 paragraph above); the Round candidate of Section 4 (ruling 97) is a statement, its proof open.

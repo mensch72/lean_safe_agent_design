@@ -9,7 +9,8 @@ import SafeAgents.Power.Axioms.T
 The forms that the findings speak about (`PPExpForm`; `TPOfSeq` and the three forms of T; `LPOfLaw`
 and the three forms of L), and the implications between readings that are proved
 (`ReadingRelationsC`, `ReadingRelationsI`, `ReadingRelationsIFirst`, `ReadingRelationsP`,
-`ReadingRelationsT`, `ReadingRelationsL`). The findings not yet proved are trial statements.
+`ReadingRelationsT`, `ReadingRelationsL`), and two findings on the Round domain proved in Phase A,
+`FindingProfileHasOne` and `FindingI6aEmpty`. The findings not yet proved are trial statements.
 
 Moved from `Trial/Power/Axioms/Findings.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with
 names, statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e).
@@ -219,5 +220,46 @@ theorem ReadingRelationsL :
     exact h M₁ π₁ M₂ π₂ s₁ s₂ hM₁ hM₂ hD hO₁ hO₂
 
 end Relations
+
+/-! ### Two findings on the Round domain, proved (moved from `Trial/Power/Axioms/Findings.lean`,
+15 December 2026) -/
+
+section Profile
+
+variable (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **Every realised profile has an entry 1, and no entry above 1** [proved].  By coverage
+(G1) some goal of the human contains the state, and by (C3w) its capability is 1.  So no
+realised profile lies in a set of profiles without an entry 1, such as the set on which the
+EMPO paper defines the dependence in its proof of Proposition 2. -/
+theorem FindingProfileHasOne :
+    ∀ (C : RoundGACObject K) (I : RoundIPObject K) (m : Multiset K) (v : K),
+      AxiomC3w C (roundDomain K) → IPAt C I (roundDomain K) m v → 1 ∈ m ∧ ∀ x ∈ m, x ≤ 1 := by
+  intro C I m v h3 ⟨n, St, Ar, Ah, Γ, M, π, h, s, hM, hm, _⟩
+  subst hm
+  obtain ⟨g, hg, hgs⟩ := hM.1.coverage h s
+  refine ⟨Multiset.mem_coe.2 (List.mem_map.2 ⟨g, hg, (h3 M π h g s hM hg).1 hgs⟩), fun x hx => ?_⟩
+  obtain ⟨g', hg', rfl⟩ := List.mem_map.1 (Multiset.mem_coe.1 hx)
+  cases ht : M.target g' s
+  · linarith [(h3 M π h g' s hM hg').2 ht]
+  · linarith [(h3 M π h g' s hM hg').1 ht]
+
+/-- **(I6a) holds for every individual power on a part of the Round domain** [proved].  The
+premise asks `1 = γ C^g(s₂)` for a goal `g` that contains `s₁`, so `C^g(s₂) = 1/γ > 1`, which
+(C3w) excludes. -/
+theorem FindingI6aEmpty :
+    ∀ (𝒟 : RoundDomain K) (C : RoundGACObject K) (I : RoundIPObject K),
+      SubDomain 𝒟 (roundDomain K) → AxiomC3w C 𝒟 → AxiomI6a C I 𝒟 := by
+  intro 𝒟 C I hsub h3 n St Ar Ah Γ M πr h s₁ s₂ _ _ _ _ _ M' πr' h' s₁' s₂' γ hM _ hγ hγ1 hs _ _
+  obtain ⟨g, hg, hgs⟩ := (hsub M hM.1).coverage h s₁
+  have h1 := hs g hg
+  rw [(h3 M πr h g s₁ hM hg).1 hgs] at h1
+  have hle : C.val M πr h g s₂ ≤ 1 := by
+    cases ht : M.target g s₂
+    · exact (h3 M πr h g s₂ hM hg).2 ht
+    · exact ((h3 M πr h g s₂ hM hg).1 ht).le
+  nlinarith
+
+end Profile
 
 end SafeAgents
