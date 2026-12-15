@@ -159,7 +159,10 @@ Round candidate `FirstTheoremIP7S` (ruling 97) is still a statement, its proof o
 **S3N done** (private brief `brief-s3n.md`; notes only): `notes/phase-a-ip-findings.md`, the plan
 of the proofs of the GAC and IP statements still `sorry` in `Trial/Power/Axioms/Findings.lean`
 and of `FirstTheoremIP7S`: all hold as stated [by hand]; `ConflictC3I7Absorbing` needs Q1;
-Lean steps U1 to U17 (about 2 100 lines without U16, U17). A proved
+Lean steps U1 to U17 (about 2 100 lines without U16, U17). Its points 1 and 2 applied under the
+standing rule (the docstring of `ConflictI7CoverageArch`; Q1 added to `ConflictC3I7Absorbing`).
+Rulings 101 (level C on SemiMarkov/Tick: axioms (CD-t), (CF-t) and candidates, the nine statements
+restated) and 102 (every argument's role in the docstring, retrofit `SafeAgents` then `Trial`). A proved
 claim `X : Prop` gets the theorem `x` (first letter in lower case), e.g.
 `firstTheoremGAC : FirstTheoremGAC`.
 **Stage 3, Phase A started** (the user: "go on autonomously unless i need to decide anything").

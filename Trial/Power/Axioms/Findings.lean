@@ -50,11 +50,14 @@ theorem ConflictI7Coverage (K : Type) [Field K] [LinearOrder K] [IsStrictOrdered
       AxiomI4a C I (roundDomain K) ∧ AxiomI7o I (roundDomain K) := by
   sorry
 
-/-- **The conflict of (I7) under coverage, with (C1a) in place of (C4a), over an Archimedean
-field** [by hand], with the products `Bⁿ`: the argument ends with `n Φ(1, c) ≤ Φ(1, 1)` for all
-`n` and `Φ(1, c) > 0`, which needs the field to be Archimedean; it passes from the profile
-`(1, 0)` to `(1)` by (I4a), for which the capabilities of the old goals must stay, which (C1a)
-gives. -/
+/-- **The conflict of (I7) under coverage, with (C1a) in place of (C4a)** [by hand;
+`notes/phase-a-ip-findings.md`, Sections 2.1, 2.2 and 2.4].  Take the models `B` (goals `{s}`,
+`{t}`) and `X` (goals `{s, t}`, `{t}`) of two states `s → t`.  (C1a) gives `B` and `X` the same
+capability `c` of the goal `{t}` at `s`, and `B × B`, `B × X` the same capability `d` of the goal
+`({t}, {t})` at `(s, s)`; so `Φ(B) = Φ(X)` by (I1a), and (I7o) gives
+`Φ{1, 0, 0, d} = Φ{1, 0, e, d}` with `e ≠ 0` by (C2a), against the monotone part of (I2a).
+`[Archimedean K]` and (I4a) are not used.  (The earlier argument, through the products `Bⁿ` and
+`n Φ(1, c) ≤ Φ(1, 1)`, needed `c > 0`, which (C1a), (C2a) and (C3w) do not give.) -/
 theorem ConflictI7CoverageArch (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     [Archimedean K] :
     ¬ ∃ (C : RoundGACObject K) (I : RoundIPObject K),
@@ -105,9 +108,11 @@ theorem ConflictC3I7 :
 /-- **The conflict between (C3) and (I7) where goals are absorbing** [a sketch; stated, not
 claimed]: the same statement on the part of the Round domain with absorbing goals, where the
 conflict of `ConflictI7Coverage` does not arise and the strict part of (C3) is what (I7o)
-contradicts. -/
+contradicts.  The named hypothesis Q1 (`QuasiArithRepSeq`, rule 8a) was added on 15 December 2026,
+since the only argument found uses it (`notes/phase-a-ip-findings.md`, Section 2.6); whether the
+statement holds without it is open. -/
 def ConflictC3I7Absorbing : Prop :=
-  ¬ ∃ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ),
+  QuasiArithRepSeq → ¬ ∃ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ),
     AxiomC1a C (absorbingDomain ℝ) ∧ AxiomC2a C (absorbingDomain ℝ) ∧
     AxiomC3 C (absorbingDomain ℝ) ∧ AxiomC4a C (absorbingDomain ℝ) ∧
     AxiomC5a C (absorbingDomain ℝ) ∧ AxiomC6a C (absorbingDomain ℝ) ∧

@@ -383,6 +383,7 @@ Phase B; library once proved otherwise):
    docstring. Recommendation: (a). The statement is true, and the Lean proof shows which
    hypotheses it uses; a second statement adds nothing the proof does not show. The docstring of
    `ConflictP8CoverageArch` refers to this one and would follow.
+   *Applied* (15 December 2026, under the standing rule of `HANDOVER.md`, Section 7): (a).
 2. **`ConflictC3I7Absorbing`.** The only argument found (Section 2.6) uses Q1, which the statement
    does not name (rule 8a), and its Lean proof needs the realisation lemmas on the absorbing part
    of the Round domain (U16, U17, about 900 lines). Options: (a) add `QuasiArithRepSeq →` to the
@@ -390,6 +391,7 @@ Phase B; library once proved otherwise):
    findings are proved; (b) as (a), and schedule U16 and U17 in Phase A; (c) leave it as it is.
    Recommendation: (a). The hypothesis is what the argument uses; the generalisation of the
    realisation layer is large, and only this statement needs it now.
+   *Applied* (15 December 2026, under the standing rule): (a); U16 and U17 are deferred.
 3. **A combined first theorem on the Round domain.** `FirstTheoremIP7S` and the proved
    `FirstTheoremIP4SRound` together give: with Q1 and `AdditiveOuter`, the axioms of the level C,
    (I1a) to (I4a) and (I7-S), the individual power is `λ ld ∑ φ`, and with (I5a) `φ` is strictly

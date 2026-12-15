@@ -2462,6 +2462,39 @@ Applied under the standing rule (15 December 2026; the same slip as ruling 100; 
 over the realised profiles, not `StrictMono F` on the whole line; the EMPO paper's P meets the
 corrected form (`f x = −2^(−ξ x)`, `F y = −ld(−y)` on the negative sums) [by hand].
 
+### Ruling 101. The selection of the level-C form on the SemiMarkov and Tick domains: axioms and candidates
+
+Ruled on 15 December 2026. Asked whether "the further axioms that fix f and F" of plan task
+3.8 (d) mean `f = id` only or `f` a power (the reading of the second round under ruling 100,
+`SMGACPowForm`, `TickGACPowForm`), the user answered: "as everything else, we must use an
+axiomatic approach here with axioms and candidates, instead of settling on one candidate only."
+Shown a proposal, the user chose "Axioms, then restate": (1) candidate axioms that select `f`,
+with new codes: (CD-t), a sure wait of duration `d` before a situation multiplies the capability
+by a factor that depends on `d` only; (CF-t), an independent risk `1 − p` of failure at the start
+multiplies it by `p`; (2) the claims that the axioms of the level C with (CD-t) give the power
+form (`SMGACPowForm`, `TickGACPowForm`; by hand, `f(u v) = f(u) f(v)`) and with (CF-t) give
+`f = id`, the EMPO paper's capability (by hand); (3) a verdict matrix of the candidates (`f = id`;
+powers with `s ≠ 1`; `f` not a power) against (CD-t), (CF-t) and (CR); (4) the nine statements
+of the levels I and P that assume `SMGACPowForm` or `TickGACPowForm` (`FindingI6aPowerSM`,
+`FindingI6dPowerSM`, `SMZ2`, `FindingP5aExpSM`, `SMP8Z`, `FindingI6aPowerWC`, `TickZ2`,
+`FindingP5aExpWC`, `TickP8Z`) restated with (CD-t) in place of the assumed form. All of it comes
+to the user's review (rule 37) before any proof; the two forms stay as candidates.
+
+### Ruling 102. The role of every argument is documented in the docstring
+
+Ruled on 15 December 2026. The user asked to "read the lean code and be told by inline doc what
+the role of every argument to everything is", and asked for the emerging standard. Shown that
+neither style guide prescribes a form (the Lean core guide: "Docstrings may assume that parameter
+names in the corresponding signature are in scope. They may be referred to by name."; Mathlib:
+"each field should have a docstring"), that neither mentions comments at binders, and that the
+editor's hover and doc-gen4 show docstrings only, the user chose "Docstring list": every
+docstring names each parameter in backticks with its role, in a list (`` * `K`: the scalars, … ``),
+and says what the result is; every structure field and every constructor gets its own docstring.
+New code follows it; the libraries are retrofitted, `SafeAgents` first (the frozen core included,
+docstrings only, with a check that every compiled declaration is unchanged), then `Trial`;
+`Responsibility`, a copy never edited, is not. The browser shows each argument's role from the
+list, or else from the docstring of its type, marked as such.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
