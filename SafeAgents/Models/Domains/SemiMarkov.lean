@@ -204,7 +204,7 @@ weights are positive).
 * `S`, `Γ`, `X`, `K`: the signature, the goal labels, the states and the scalars
 * `[Ring K]`, `[PartialOrder K]`: as in `IsTick`
 * `W`, `H`, `r`, `humans`, `start`, `t`, `τ`: the data of `IsTick`
-* `[ZeroLEOneClass K]`, `[NeZero 1]`: `0 ≤ 1` and `1 ≠ 0`, which give `0 < 1`
+* `[ZeroLEOneClass K]`, `[NeZero (1 : K)]`: `0 ≤ 1` and `1 ≠ 0`, which give `0 < 1`
 * `h`: the hypothesis `IsTick W H r humans start t τ`
 
 The result is `IsSemiMarkov W H r humans start`. -/
@@ -239,7 +239,7 @@ durations 0 or 1.**
 * `S`, `Γ`, `X`, `K`: the signature, the goal labels, the states and the scalars
 * `[Ring K]`, `[PartialOrder K]`: as in `IsTick`
 * `W`, `H`, `r`, `humans`, `start`, `t`, `τ`: the data of `IsTick`
-* `[ZeroLEOneClass K]`, `[NeZero 1]`: `0 ≤ 1` and `1 ≠ 0`
+* `[ZeroLEOneClass K]`, `[NeZero (1 : K)]`: `0 ≤ 1` and `1 ≠ 0`
 
 The result is the equivalence of `IsTick` with `IsSemiMarkov`, unit weights, `Timed` and waits
 of 0 or 1 at the waypoint moves. -/
@@ -269,7 +269,7 @@ states of stage 0; no horizon and no time are needed.
 * `S`, `Γ`, `X`, `K`: the signature, the goal labels, the states and the scalars
 * `[Ring K]`, `[PartialOrder K]`: the arithmetic and order of the laws
 * `W`, `H`, `r`, `humans`, `stage`: the data of `IsRound`
-* `[ZeroLEOneClass K]`, `[NeZero 1]`: `0 ≤ 1` and `1 ≠ 0`
+* `[ZeroLEOneClass K]`, `[NeZero (1 : K)]`: `0 ≤ 1` and `1 ≠ 0`
 * `h`: the hypothesis `IsRound W H r humans stage`
 
 The result is `IsSemiMarkov` with the start states `stage x = 0`. -/
@@ -292,7 +292,7 @@ and durations 1**, for every member, with no time in the state.
 * `S`, `Γ`, `X`, `K`: the signature, the goal labels, the states and the scalars
 * `[Ring K]`, `[PartialOrder K]`: the arithmetic and order of the laws
 * `W`, `H`, `r`, `humans`, `stage`: the data of `IsRound`
-* `[ZeroLEOneClass K]`, `[NeZero 1]`: `0 ≤ 1` and `1 ≠ 0`
+* `[ZeroLEOneClass K]`, `[NeZero (1 : K)]`: `0 ≤ 1` and `1 ≠ 0`
 
 The result is the equivalence. -/
 theorem isRound_iff_semiMarkov [ZeroLEOneClass K] [NeZero (1 : K)] :

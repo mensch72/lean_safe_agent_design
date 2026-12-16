@@ -249,8 +249,8 @@ one is stored and it is a draw of the component state, else a fresh draw.
 
 * `S₁`, `S₂`, `X₁`, `X₂`, `K`, `D`: the signatures, the component states, the scalars and the
   laws of waiting times
-* `[Ring K]`, `[LinearOrder K]`, `[DecidableEq X₁]`, `[DecidableEq X₂]`: section variables (the
-  arithmetic and order of times, decidable equality of states)
+* `[Ring K]`, `[LinearOrder K]`, `[DecidableEq X₁]`: section variables (the arithmetic and
+  order of times, decidable equality of the states of component 1)
 * `G₁`: the first form
 * `x`: the product state
 
@@ -263,7 +263,8 @@ def parLaw₁ (G₁ : EventGameForm S₁ X₁ K D) (x : ParState S₁ S₂ X₁ 
 /-- The law of component 2's draws at a product state where a race is run (as `parLaw₁`).
 
 * `S₁`, `S₂`, `X₁`, `X₂`, `K`, `D`: as in `parLaw₁`
-* `[Ring K]`, `[LinearOrder K]`, `[DecidableEq X₁]`, `[DecidableEq X₂]`: as in `parLaw₁`
+* `[Ring K]`, `[LinearOrder K]`, `[DecidableEq X₂]`: section variables (the arithmetic and
+  order of times, decidable equality of the states of component 2)
 * `G₂`: the second form
 * `x`: the product state
 
@@ -313,7 +314,6 @@ part of a joint event shows component 1 at its state before the instant and stor
 the end of the joint event shows both landings.
 
 * `S₁`, `S₂`, `X₁`, `X₂`, `K`, `D`: as in `parLaw₁`
-* `[Ring K]`, `[LinearOrder K]`, `[DecidableEq X₁]`, `[DecidableEq X₂]`: as in `parLaw₁`
 * `G₁`, `G₂`: the two forms
 
 The result is a function of the event type, the pre-event state and the action, giving a
@@ -337,7 +337,6 @@ def parLand (G₁ : EventGameForm S₁ X₁ K D) (G₂ : EventGameForm S₂ X₂
 1's part of a joint event (goals are evaluated after both parts).
 
 * `S₁`, `S₂`, `X₁`, `X₂`, `K`, `D`: as in `parLaw₁`
-* `[Ring K]`, `[LinearOrder K]`, `[DecidableEq X₁]`, `[DecidableEq X₂]`: as in `parLaw₁`
 * `G₁`, `G₂`: the two forms
 
 The result is a function of the event type and the pre-event state, giving a Boolean. -/
@@ -350,7 +349,6 @@ def parWp (G₁ : EventGameForm S₁ X₁ K D) (G₂ : EventGameForm S₂ X₂ K
 second part of a joint event.
 
 * `S₁`, `S₂`, `X₁`, `X₂`, `K`, `D`: as in `parLaw₁`
-* `[Ring K]`, `[LinearOrder K]`, `[DecidableEq X₁]`, `[DecidableEq X₂]`: as in `parLaw₁`
 * `G₁`, `G₂`: the two forms
 * `x`: the product state
 

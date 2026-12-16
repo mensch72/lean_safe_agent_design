@@ -711,8 +711,7 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 `π.IsPolicy ∧ ∃ r humans stage, IsRound W H r humans stage`.
 
 * `S`, `X`, `K`: the signature, the states and the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field (section
-  variables)
+* `[Field K]`, `[LinearOrder K]`: a field with a linear order (section variables)
 * `Γ`: the goal labels
 * `W`: the world model
 * `H`: the record

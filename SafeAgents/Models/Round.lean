@@ -603,7 +603,8 @@ recorded actions are actions of the menus.  Only valid states have a draw, so th
 paper's form, which speak of the actions of the menus only, give the laws of the game form.
 
 * `n`, `St`, `Ar`, `Ah`, `K`: as in `sig`
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality
+* `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of the robot's and the humans'
+  actions
 * `F`: the form
 * `s`: the state in which the round began
 * `ar`: the robot's action

@@ -182,8 +182,6 @@ duration 1; no horizon is needed.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
   humans' actions, the goal labels and the scalars
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
-  actions, which the interpreted signature needs
 * `[One K]`: the weight 1 of the fixed law
 * `M`: the model of the Round domain
 
@@ -224,8 +222,6 @@ theorem ofRound_wf [Semiring K] [PartialOrder K] [IsOrderedRing K] {M : RoundMod
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
   humans' actions, the goal labels and the scalars
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
-  actions, which the interpreted signature needs
 * `[One K]`, `[Zero K]`: the durations 1 and 0
 * `M`: the model of the Tick domain
 
@@ -294,8 +290,6 @@ give the laws of the round structure. -/
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
   humans' actions, the goal labels and the scalars
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality (section
-  variables)
 * `M`: the model of the SemiMarkov domain
 
 The result is a model of the Tick domain. -/
@@ -324,8 +318,6 @@ bystander), as `RoundModel.addHuman`.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
   humans' actions, the goal labels and the scalars
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
-  actions, which the interpreted signature needs
 * `Γ'`: the goal labels of the new human
 * `M`: the model
 * `menu`: the new human's menu at each state
@@ -349,8 +341,6 @@ actions `ar` and `ah`, waits with the law `l` and leads to `s₀` for sure (as `
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
   humans' actions, the goal labels and the scalars
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
-  actions, which the interpreted signature needs
 * `[One K]`: the weight 1 of the sure transition
 * `M`: the model
 * `s₀`: the state before which the delay is put
@@ -399,8 +389,6 @@ copy has the waits of `s`.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
   humans' actions, the goal labels and the scalars
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
-  actions, which the interpreted signature needs
 * `[One K]`, `[Zero K]`: the weight 1 and the duration 0
 * `M`: the model
 * `A`: the states to refine

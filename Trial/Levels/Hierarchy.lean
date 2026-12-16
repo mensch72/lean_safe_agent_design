@@ -589,7 +589,6 @@ theorem restrictTo_congr (k : Kern K X X) (Z Z' : Set X) [DecidablePred (· ∈ 
 
 * `X`: the states
 * `K`: the scalars, the weights of the kernel
-* `[Semiring K]`: the sums and products of the kernels
 * `k`: the kernel given by data
 * `keep`: the states into which the transitions are kept
 
@@ -973,7 +972,7 @@ the image of `G.moveLaw σ x` under `m ↦ (m.dst, G.hold m)`.
 * `X`: the states
 * `K`: the scalars
 * `D`: the laws of waiting times
-* `[Semiring K]`, `[WaitSummary K D]`: the arithmetic, and the concatenation of laws
+* `[Semiring K]`: the arithmetic of the kernel
 * `S`: the signature
 * `G`: the form
 * `σ`: the state policy that closes it
@@ -1096,9 +1095,9 @@ waiting-time law of a coarse move is the conditional mixture of the concatenated
 stretch, given the coarse landing state; every coarse move is a waypoint move.
 
 * `S`: the fine signature
-* `X`, `Xc`: the fine and the coarse states
 * `K`: the scalars
 * `D`: the laws of waiting times
+* `X`, `Xc`: the fine and the coarse states
 * `C`, `Bc`, `O`: the cells that end an option, the coarse information states and the options
 * `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
   `[DecidableEq O]`: the division of the conditional laws, and the comparisons of the list copies
@@ -1123,13 +1122,12 @@ def EventGameForm.macroForm (G : EventGameForm S X K D) (M : MacroSpec S X K Xc 
 0 at a terminal coarse state, else `law xc >>= (o ↦ μ xc >>= (y ↦ p_* exitKernel_o y))`.
 
 * `S`: the fine signature
-* `X`, `Xc`: the fine and the coarse states
 * `K`: the scalars
 * `D`: the laws of waiting times
+* `X`, `Xc`: the fine and the coarse states
 * `C`, `Bc`, `O`: the cells that end an option, the coarse information states and the options
-* `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
-  `[DecidableEq O]`: the division of the conditional laws, and the comparisons of the list copies
-* `[NoWait D]`, `[WaitSummary K D]`: the law of no wait, and the concatenation and mixture of laws
+* `[Field K]`, `[DecidableEq C]`, `[DecidableEq Bc]`, `[DecidableEq O]`: the division of the
+  conditional laws, and the comparisons of the list copies
 * `G`: the fine form
 * `M`: the data of the elimination
 * `law`: the law over options at each coarse state
@@ -1145,9 +1143,9 @@ noncomputable def macroKernel (G : EventGameForm S X K D) (M : MacroSpec S X K X
 options' mixed and lumped exit kernels of the fine form (denotations).
 
 * `S`: the fine signature
-* `X`, `Xc`: the fine and the coarse states
 * `K`: the scalars
 * `D`: the laws of waiting times
+* `X`, `Xc`: the fine and the coarse states
 * `C`, `Bc`, `O`: the cells that end an option, the coarse information states and the options
 * `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
   `[DecidableEq O]`: the division of the conditional laws, and the comparisons of the list copies
@@ -1185,10 +1183,11 @@ variable {S Sc : GameSig} {K D Xc : Type} [Semiring K]
 (named property, the consistent case of ruling 15): the image under `p` of the fine first-arrival
 kernel is the coarse closed kernel at `p y` (denotations).
 
-* `X`, `Xc`: the fine and the coarse states
+* `X`: the fine states
 * `Sc`: the coarse signature
 * `K`: the scalars
 * `D`: the laws of waiting times of the coarse form
+* `Xc`: the coarse states
 * `[Semiring K]`: the arithmetic of the kernels
 * `Gc`: the coarse form
 * `kf`: the fine first-arrival kernel
@@ -1227,9 +1226,9 @@ the images of the option's exit laws agree at the states that the cell weights c
 weights have mass one, and the listed states are not terminal in the coarse form.
 
 * `S`: the fine signature
-* `X`, `Xc`: the fine and the coarse states
 * `K`: the scalars
 * `D`: the laws of waiting times
+* `X`, `Xc`: the fine and the coarse states
 * `C`, `Bc`, `O`: the cells that end an option, the coarse information states and the options
 * `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
   `[DecidableEq O]`: the division of the conditional laws, and the comparisons of the list copies
@@ -1270,16 +1269,16 @@ linear under mixtures and one at no wait, and non-negative fine weights, the wei
 kernel of the macro form is the mixture of the lumped exit kernels of the weighted fine kernel.
 
 * `S`: the fine signature
-* `X`, `Xc`: the fine and the coarse states
 * `K`: the scalars
 * `D`: the laws of waiting times
+* `X`, `Xc`: the fine and the coarse states
 * `C`, `Bc`, `O`: the cells that end an option, the coarse information states and the options
 * `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
   `[DecidableEq O]`: the division of the conditional laws, and the comparisons of the list copies
 * `[NoWait D]`, `[WaitSummary K D]`: the law of no wait, and the concatenation and mixture of laws
+* `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field
 * `G`: the fine form
 * `M`: the data of the elimination
-* `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field
 * `δ`: the weight of a law of waiting time (the metric's discount)
 * `hcat`: `δ` is multiplicative under concatenation
 * `hmix`: `δ` is linear under mixtures
@@ -1368,15 +1367,16 @@ variable {Xc C Bc O : Type} [Field K] [LinearOrder K] [DecidableEq C] [Decidable
 every enumerated triple of a coarse state, an option of the menu and a landing state.
 
 * `S`: the fine signature
-* `X`, `Xc`: the fine and the coarse states
+* `X`: the fine states
 * `K`: the scalars
 * `D`: the laws of waiting times
+* `Xc`: the coarse states
 * `C`, `Bc`, `O`: the cells that end an option, the coarse information states and the options
-* `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
-  `[DecidableEq O]`: as in `macroForm`
+* `[Field K]`: the field of scalars, as in `macroForm`
 * `[LinearOrder K]`: the order of the weights
+* `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`, `[DecidableEq O]`: as in `macroForm`
 * `[NoWait D]`, `[WaitSummary K D]`: the law of no wait, and the concatenation and mixture
-* `[WaitWF D]`, `[DecidablePred WaitWF.WF]`: the well-formedness of laws, decidable
+* `[WaitWF D]`, `[DecidablePred (WaitWF.WF : D → Prop)]`: the well-formedness of laws, decidable
 * `[Enum Xc]`: the coarse states, enumerated
 * `G`: the fine form
 * `M`: the data of the elimination
@@ -1402,15 +1402,17 @@ the laws of waiting times are closed under concatenation and mixtures.  Without 
 statement fails (`LiveExample.not_wf`).
 
 * `S`: the fine signature
-* `X`, `Xc`: the fine and the coarse states
+* `X`: the fine states
 * `K`: the scalars
 * `D`: the laws of waiting times
+* `Xc`: the coarse states
 * `C`, `Bc`, `O`: the cells that end an option, the coarse information states and the options
-* `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
-  `[DecidableEq O]`: as in `macroForm`
-* `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field
+* `[Field K]`: the field of scalars, as in `macroForm`
+* `[LinearOrder K]`: the order of the weights
+* `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`, `[DecidableEq O]`: as in `macroForm`
 * `[NoWait D]`, `[WaitSummary K D]`: the law of no wait, and the concatenation and mixture
-* `[WaitWF D]`, `[DecidablePred WaitWF.WF]`: the well-formedness of laws, decidable
+* `[WaitWF D]`, `[DecidablePred (WaitWF.WF : D → Prop)]`: the well-formedness of laws, decidable
+* `[IsStrictOrderedRing K]`: with `[LinearOrder K]`, an ordered field
 * `G`: the fine form
 * `M`: the data of the elimination
 * `hG`: `G` is well formed
@@ -1537,10 +1539,9 @@ theorem lumpForm_step [Semiring K] (G : EventGameForm S X K D) (q : X → Y) (re
 /-- the data of the elimination for the lumped form: read at the representatives; the cell
 weights sent to the cells.
 
-* `S`: the fine signature
 * `X`, `Y`: the fine states and the cells of the lumping
+* `S`: the fine signature
 * `K`: the scalars
-* `D`: the laws of waiting times
 * `Xc`, `C`, `Bc`, `O`: the coarse states, the cells that end an option, the coarse information
   states and the options
 * `M`: the data of the elimination of the fine form
@@ -1567,8 +1568,8 @@ map), the rank, the refinements of the options, the cells that end an option, th
 states and the state map.  (No clause on information or on the laws of waiting times: the
 statements below need none.)
 
-* `S`: the fine signature
 * `X`, `Y`: the fine states and the cells of the lumping
+* `S`: the fine signature
 * `K`: the scalars
 * `D`: the laws of waiting times
 * `Xc`, `C`, `Bc`, `O`: the coarse states, the cells that end an option, the coarse information
@@ -1608,8 +1609,8 @@ variable {Xc C Bc O : Type} [Field K] [DecidableEq K] [DecidableEq C] [Decidable
 and the form's data read only the cell, the macro form of the fine form and the macro form of
 the lumped form have the same landing laws (denotations; from `elimKernel_lump`).
 
-* `S`: the fine signature
 * `X`, `Y`: the fine states and the cells of the lumping
+* `S`: the fine signature
 * `K`: the scalars
 * `D`: the laws of waiting times
 * `Xc`, `C`, `Bc`, `O`: the coarse states, the cells that end an option, the coarse information
@@ -1671,13 +1672,12 @@ continuation `cont`: at the option `o`, what the metric collects along the stret
 eliminated constant) and the image of the first-arrival kernel of the weighted kernel, both
 mixed by the cell weights; at the exits, the mean of the continuation.
 
-* `S`: the fine signature
 * `X`: the fine states
+* `S`: the fine signature
 * `K`, `V`: the scalars and the values
 * `Xc`, `C`, `Bc`, `O`: the coarse states, the cells that end an option, the coarse information
   states and the options
-* `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
-  `[DecidableEq O]`: as in `macroForm`
+* `[Field K]`, `[DecidableEq C]`, `[DecidableEq Bc]`, `[DecidableEq O]`: as in `macroKernel`
 * `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over `K`
 * `G`: the fine form (default laws of waiting times)
 * `M`: the data of the elimination
@@ -1705,8 +1705,8 @@ closed under the exits, the mixed inputs at `p y` are the fine data at `y`, a re
 with a terminal image is terminal, and the continuation there is its mean over the cell
 weights.
 
-* `S`: the fine signature
 * `X`: the fine states
+* `S`: the fine signature
 * `K`, `V`: the scalars and the values
 * `Xc`, `C`, `Bc`, `O`: the coarse states, the cells that end an option, the coarse information
   states and the options
@@ -2203,8 +2203,11 @@ theorem form_wf : form.WF := by decide +kernel
 evaluation.  It has no parameters. -/
 theorem coarse_wfNoHold : coarse.wfNoHoldB = true := by decide +kernel
 
-/-- the laws of waiting times of the coarse form are well formed at its moves.  It has no
-parameters. -/
+/-- the laws of waiting times of the coarse form are well formed at its moves.
+
+* `m`: a move of the coarse form
+
+The result is that the law of waiting time of `m` is well formed. -/
 theorem coarse_hold_wf : ∀ m, coarse.IsMove m → WaitWF.WF (coarse.hold m) :=
   macroForm_hold_wf form spec (by decide +kernel)
 

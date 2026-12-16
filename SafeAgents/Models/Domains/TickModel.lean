@@ -186,8 +186,6 @@ lasts one unit of time, and the time is minus the number of rounds that remain.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
   humans' actions, the goal labels and the scalars
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
-  actions, which the interpreted signature needs
 * `M`: the model of the Round domain
 * `T`: the number of rounds that remain at each state
 
@@ -242,8 +240,6 @@ theorem ofRound_wf [Semiring K] [PartialOrder K] {M : RoundModel n St Ar Ah Γ K
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
   humans' actions, the goal labels and the scalars
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
-  actions, which the interpreted signature needs
 * `Γ'`: the goal labels of the new human
 * `M`: the model
 * `menu`: the new human's menu at each state
@@ -267,8 +263,6 @@ time is that of `s₀` less the duration.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
   humans' actions, the goal labels and the scalars
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
-  actions, which the interpreted signature needs
 * `[One K]`: the weight 1 of the sure transition
 * `M`: the model
 * `s₀`: the state before which the delay is put
@@ -290,7 +284,6 @@ def delay [One K] (M : TickModel n St Ar Ah Γ K) (s₀ : St) (ar : Ar) (ah : Ah
 /-- The robot's policy on the model with a delay: the single action at the new state.
 
 * `St`, `Ar`, `K`: the states, the robot's actions and the scalars
-* `[DecidableEq St]`, `[DecidableEq Ar]`: decidable equality (section variables)
 * `[One K]`: the weight 1 of the point mass
 * `πr`: the robot's policy on the old states
 * `ar`: the robot's action at the new state
@@ -363,7 +356,6 @@ theorem delay_wf [Semiring K] [PartialOrder K] [IsOrderedRing K] {M : TickModel 
 /-- The states `s` with `A s` that are refined, as originals: `(s, false)`.
 
 * `St`: the states
-* `[DecidableEq St]`: decidable equality of states (a section variable)
 * `A`: the set of states to refine
 * `x`: a state of the refined model, a pair (state, copy flag)
 
@@ -378,8 +370,6 @@ behaviour at the inserted round is the point mass on the joint action in which e
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
   humans' actions, the goal labels and the scalars
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
-  actions, which the interpreted signature needs
 * `[One K]`: the weight 1 of the point masses
 * `M`: the model
 * `A`: the states to refine
@@ -406,7 +396,6 @@ def insertCopy [One K] (M : TickModel n St Ar Ah Γ K) (A : St → Bool) (ar : A
 /-- The robot's policy on a refined model: the single action at an inserted round.
 
 * `St`, `Ar`, `K`: the states, the robot's actions and the scalars
-* `[DecidableEq St]`, `[DecidableEq Ar]`: decidable equality (section variables)
 * `[One K]`: the weight 1 of the point mass
 * `A`: the refined states
 * `πr`: the robot's policy on the old states

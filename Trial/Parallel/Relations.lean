@@ -46,7 +46,40 @@ variable {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K] [Linea
 /-- **(c1) one event of the product is one round of the synchronous product**: on two members of
 the Round domain with equal horizons, under product policies and a weight under which no wait
 weighs 1, the law of the next waypoint of the product from a pair of round states is that of the
-synchronous product (ruling 55: the two rounds form one joint event) -/
+synchronous product (ruling 55: the two rounds form one joint event)
+
+* `S₁`, `S₂`: the signatures of the two components
+* `Γ₁`, `Γ₂`: the goal labels of the two records
+* `X₁`, `X₂`: the states of the two components
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (pending draws)
+* `W₁`, `W₂`: the world models of the two components
+* `H₁`, `H₂`: their records, with state-set goals
+* `r₁`, `r₂`: the robots of the two components
+* `humans₁`, `humans₂`: the players of a round of each component, in the order of their
+  sub-moves
+* `stage₁`, `stage₂`: the number of sub-moves made in the round of a state
+* `μ`: the match in `S₂` of each mover of the product, whose information it reads there
+* `κ`: the owner in the product of each mover of `S₂`
+* `T₁`, `T₂`: the horizons, the rounds that remain at a state
+* `h₁`, `h₂`: both components are members of the Round domain (`IsRound`)
+* `hn`: the rounds of the two components have the same number of players
+* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
+* `ho`: the owners of simultaneous draws are matched by `μ` (`OwnersMatch`)
+* `hm`: every owner of a draw of the second form is matched back to itself (`ParMatched`)
+* `hT₁`, `hT₂`: `T₁` and `T₂` are horizons of the two forms (`HasHorizon`)
+* `π₁`, `π₂`: the profiles of the two components
+* `hπ₁`, `hπ₂`: both are policies
+* `x₁`, `x₂`: the start states of the two components
+* `hx₁`, `hx₂`: both are at the start of a round (stage 0)
+* `hT`: the two horizons agree at the start
+* `δ`: the weight function on the finite laws of waits
+* `hδ`: no wait weighs 1
+
+The result is the equation of the kernel of the waypoint chain (`nextWaypointAt`) of the
+product `parA` at `(x₁, x₂, fresh)` with the image of that of the synchronous product
+`syncProd` at `(x₁, x₂)` (open, `sorry`). -/
 theorem parA_sync_round (h₁ : IsRound W₁ H₁ r₁ humans₁ stage₁)
     (h₂ : IsRound W₂ H₂ r₂ humans₂ stage₂) (hn : humans₁.length = humans₂.length)
     (hμ : GameSig.IsMatching S₁ S₂ μ κ)
@@ -74,7 +107,40 @@ theorem parA_sync_round (h₁ : IsRound W₁ H₁ r₁ humans₁ stage₁)
 
 /-- **(c1′) the capabilities of pairs of reach goals agree** with those of the synchronous
 product at pairs of round states, under the hypotheses of (c1) (no persistence is needed: inside
-a joint event nothing is a waypoint) -/
+a joint event nothing is a waypoint)
+
+* `S₁`, `S₂`: the signatures of the two components
+* `Γ₁`, `Γ₂`: the goal labels of the two records
+* `X₁`, `X₂`: the states of the two components
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (pending draws)
+* `W₁`, `W₂`: the world models of the two components
+* `H₁`, `H₂`: their records, with state-set goals
+* `r₁`, `r₂`: the robots of the two components
+* `humans₁`, `humans₂`: the players of a round of each component, in the order of their
+  sub-moves
+* `stage₁`, `stage₂`: the number of sub-moves made in the round of a state
+* `μ`: the match in `S₂` of each mover of the product, whose information it reads there
+* `κ`: the owner in the product of each mover of `S₂`
+* `T₁`, `T₂`: the horizons, the rounds that remain at a state
+* `h₁`, `h₂`: both components are members of the Round domain (`IsRound`)
+* `hn`: the rounds of the two components have the same number of players
+* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
+* `ho`: the owners of simultaneous draws are matched by `μ` (`OwnersMatch`)
+* `hm`: every owner of a draw of the second form is matched back to itself (`ParMatched`)
+* `hT₁`, `hT₂`: `T₁` and `T₂` are horizons of the two forms (`HasHorizon`)
+* `π₁`, `π₂`: the profiles of the two components
+* `hπ₁`, `hπ₂`: both are policies
+* `x₁`, `x₂`: the start states of the two components
+* `hx₁`, `hx₂`: both are at the start of a round (stage 0)
+* `hT`: the two horizons agree at the start
+* `δ`: the weight function on the finite laws of waits
+* `hδ`: no wait weighs 1
+* `g₁`, `g₂`: the reach goals of the two components
+
+The result is the equation of GAC of `g₁ ∧ g₂` (weight `δ`, continuation 0) on `parA` at
+`(x₁, x₂, fresh)` with that on `syncProd` at `(x₁, x₂)` (open, `sorry`). -/
 theorem parA_sync_gac (h₁ : IsRound W₁ H₁ r₁ humans₁ stage₁)
     (h₂ : IsRound W₂ H₂ r₂ humans₂ stage₂) (hn : humans₁.length = humans₂.length)
     (hμ : GameSig.IsMatching S₁ S₂ μ κ)
@@ -112,7 +178,34 @@ variable {S₁ S₂ : GameSig} {X₁ X₂ K D : Type} [Field K] [LinearOrder K] 
   {t₁ τ₁ : X₁ → K} {t₂ τ₂ : X₂ → K}
 
 /-- **(c2) the law at a common time is the product of the components' laws**, under product
-policies, from a start pair with equal times -/
+policies, from a start pair with equal times
+
+* `S₁`, `S₂`: the signatures of the two components
+* `X₁`, `X₂`: the states of the two components
+* `K`, `D`: the scalars and the laws of waiting times
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (pending draws)
+* `[NoWait D]`: the law of no wait in `D`
+* `[WaitWF D]`: the well-formedness of the laws of waiting times
+* `G₁`, `G₂`: the two forms
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `fixed`: the law in `D` of a fixed duration
+* `t₁`, `τ₁`: the times and event times of component 1
+* `t₂`, `τ₂`: the times and event times of component 2
+* `hμ`: `μ` and `κ` are a matching of the movers
+* `hm`: every owner of a draw of `G₂` is matched back to itself
+* `hG₁`, `hG₂`: the two forms are well formed
+* `ht₁`, `ht₂`: the time is in the states of both forms (`TimeInState`)
+* `he₁`, `he₂`: `t₁`, `τ₁` and `t₂`, `τ₂` are event times (`EventTimes`)
+* `π₁`, `π₂`: the profiles of the two components
+* `hπ₁`, `hπ₂`: both are policies
+* `x₁`, `x₂`: the start states of the two components
+* `hx`: the two start states have the same time
+* `T`: the common time
+
+The result is the equation of the law of the pair of component states at the time `T` on the
+product with the product of the laws `stateAt` of the components (open, `sorry`). -/
 theorem parA_stateAt_prod (hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : EventGameForm.ParMatched G₂ μ κ) (hG₁ : G₁.WF) (hG₂ : G₂.WF)
     (ht₁ : G₁.TimeInState fixed t₁) (ht₂ : G₂.TimeInState fixed t₂)
@@ -126,7 +219,34 @@ theorem parA_stateAt_prod (hμ : GameSig.IsMatching S₁ S₂ μ κ)
   sorry
 
 /-- **(c2′) the joint law at finitely many common times is the product** of the components'
-joint laws -/
+joint laws
+
+* `S₁`, `S₂`: the signatures of the two components
+* `X₁`, `X₂`: the states of the two components
+* `K`, `D`: the scalars and the laws of waiting times
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (pending draws)
+* `[NoWait D]`: the law of no wait in `D`
+* `[WaitWF D]`: the well-formedness of the laws of waiting times
+* `G₁`, `G₂`: the two forms
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `fixed`: the law in `D` of a fixed duration
+* `t₁`, `τ₁`: the times and event times of component 1
+* `t₂`, `τ₂`: the times and event times of component 2
+* `hμ`: `μ` and `κ` are a matching of the movers
+* `hm`: every owner of a draw of `G₂` is matched back to itself
+* `hG₁`, `hG₂`: the two forms are well formed
+* `ht₁`, `ht₂`: the time is in the states of both forms (`TimeInState`)
+* `he₁`, `he₂`: `t₁`, `τ₁` and `t₂`, `τ₂` are event times (`EventTimes`)
+* `π₁`, `π₂`: the profiles of the two components
+* `hπ₁`, `hπ₂`: both are policies
+* `x₁`, `x₂`: the start states of the two components
+* `hx`: the two start states have the same time
+* `Ts`: the common times
+
+The result is the equation of the joint law of the pairs of component states at the times `Ts`
+on the product with the product of the joint laws `statesAt`, zipped (open, `sorry`). -/
 theorem parA_statesAt_prod (hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : EventGameForm.ParMatched G₂ μ κ) (hG₁ : G₁.WF) (hG₂ : G₂.WF)
     (ht₁ : G₁.TimeInState fixed t₁) (ht₂ : G₂.TimeInState fixed t₂)
@@ -149,7 +269,33 @@ variable {S₁ S₂ : GameSig} {X₁ X₂ : Type} [DecidableEq X₁] [DecidableE
   {κ : S₂.M → S₁.M} {t₁ τ₁ : X₁ → ℝ} {t₂ τ₂ : X₂ → ℝ}
 
 /-- **(PE1) on the product with pending draws**, over ℝ with the exponential factors: for
-persistent goals and product policies the capability of the pair is at least the product -/
+persistent goals and product policies the capability of the pair is at least the product
+
+* `S₁`, `S₂`: the signatures of the two components
+* `X₁`, `X₂`: the states of the two components
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (pending draws)
+* `G₁`, `G₂`: the two real forms with the finite laws of waits
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `t₁`, `τ₁`: the times and event times of component 1
+* `t₂`, `τ₂`: the times and event times of component 2
+* `hμ`: `μ` and `κ` are a matching of the movers
+* `hm`: every owner of a draw of `G₂` is matched back to itself
+* `hG₁`, `hG₂`: the two forms are well formed
+* `ht₁`, `ht₂`: the time is in the states of both forms, with the fixed laws `WaitLaw.fixed`
+* `he₁`, `he₂`: `t₁`, `τ₁` and `t₂`, `τ₂` are event times
+* `π₁`, `π₂`: the profiles of the two components
+* `hπ₁`, `hπ₂`: both are policies
+* `g₁`, `g₂`: the goals of the two components
+* `hp₁`, `hp₂`: both goals are persistent
+* `ω`: the discount rate
+* `hω`: `ω ≥ 0`
+* `x₁`, `x₂`: the start states of the two components
+* `hx`: the two start states have the same time
+
+The result is `GAC₁(g₁, x₁) · GAC₂(g₂, x₂) ≤ GAC(g₁ ∧ g₂, (x₁, x₂, fresh))`, GAC with the
+standard weight with the factors `e^(−ω d)` and the continuation 0, under `π₁`, `π₂` and the
+product profile (open, `sorry`). -/
 theorem parA_gac_pair_ge (hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : EventGameForm.ParMatched G₂ μ κ) (hG₁ : G₁.WF) (hG₂ : G₂.WF)
     (ht₁ : G₁.TimeInState WaitLaw.fixed t₁) (ht₂ : G₂.TimeInState WaitLaw.fixed t₂)
@@ -167,7 +313,34 @@ theorem parA_gac_pair_ge (hμ : GameSig.IsMatching S₁ S₂ μ κ)
 
 /-- **(PE2) on the product with pending draws**: if component 2 is decided at once at `r` (its
 draws there have duration 0) and component 1 has no event at the time of the start, the
-capabilities multiply -/
+capabilities multiply
+
+* `S₁`, `S₂`: the signatures of the two components
+* `X₁`, `X₂`: the states of the two components
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (pending draws)
+* `G₁`, `G₂`: the two real forms with the finite laws of waits
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `t₁`, `τ₁`: the times and event times of component 1
+* `t₂`, `τ₂`: the times and event times of component 2
+* `hμ`: `μ` and `κ` are a matching of the movers
+* `hm`: every owner of a draw of `G₂` is matched back to itself
+* `hG₁`, `hG₂`: the two forms are well formed
+* `ht₁`, `ht₂`: the time is in the states of both forms, with the fixed laws `WaitLaw.fixed`
+* `he₁`, `he₂`: `t₁`, `τ₁` and `t₂`, `τ₂` are event times
+* `π₁`, `π₂`: the profiles of the two components
+* `hπ₁`, `hπ₂`: both are policies
+* `g₁`, `g₂`: the goals of the two components
+* `r`: the state of component 2
+* `hr`: `G₂` is decided at once at `r` for `g₂`, with `r` the only instant state
+* `hr0`: every draw at `r` has the event time `t₂ r` (duration 0)
+* `x₁`: the state of component 1
+* `hx`: `x₁` and `r` have the same time
+* `hx₁`: every draw at `x₁` has an event time after `t₁ x₁`
+* `ω`: the discount rate
+
+The result is `GAC(g₁ ∧ g₂, (x₁, r, fresh)) = GAC₁(g₁, x₁) · GAC₂(g₂, r)`, GAC as in
+`parA_gac_pair_ge` (open, `sorry`). -/
 theorem parA_gac_decided (hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : EventGameForm.ParMatched G₂ μ κ) (hG₁ : G₁.WF) (hG₂ : G₂.WF)
     (ht₁ : G₁.TimeInState WaitLaw.fixed t₁) (ht₂ : G₂.TimeInState WaitLaw.fixed t₂)

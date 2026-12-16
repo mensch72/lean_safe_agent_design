@@ -47,6 +47,7 @@ abbrev Position {S : Responsibility.Sig} {O K : Type} (T : Responsibility.GTree 
   Responsibility.Path T
 
 /-- a step of a tree from a node to one of its successors (the library's `Step`).
+
 * `S`, `O`, `K`: the tree signature, the outcomes and the scalars of `t`
 * `t`: the node whose steps are meant (a tree, read at its root)
 
@@ -64,6 +65,7 @@ The result is the type `Responsibility.Event O` of such sets. -/
 abbrev UndesiredSet (O : Type) : Type := Responsibility.Event O
 
 /-- a resolution of ambiguity per node (the library's `Res`).
+
 * `S`, `O`, `K`: the tree signature, the outcomes and the scalars of `T`
 * `T`: the tree whose ambiguity nodes are resolved
 

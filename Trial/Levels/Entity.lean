@@ -1581,7 +1581,11 @@ theorem match_realisableJoint :
     (realisesB_iff _ _ _ _ _ _ _).1 (by decide +kernel)⟩
 
 /-- **reading (u) without the message, pure profiles**: none of the members' 8 pure profiles
-realises the matching behaviour of the entity.  It has no parameters. -/
+realises the matching behaviour of the entity.
+
+* `π`: one of the listed pure profiles `profsNoMsg`
+
+The result is that `π` does not realise the outcome `cmatch`. -/
 theorem match_not_realised_pure :
     ∀ π ∈ profsNoMsg, ¬ RealisesOutcome (fine false) coarse p keep (pol false π) cmatch ys := by
   have h : (profsNoMsg.all fun π =>

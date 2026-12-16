@@ -79,7 +79,7 @@ the capability 1 under every weight (its reach goal has one aim, by the laws of 
 * `X`: the states
 * `K`: the scalars
 * `D`: the type of the laws of waiting times
-* `[Semiring K]`, `[PartialOrder K]`, `[ZeroLEOneClass K]`, `[NeZero 1]`: an ordered
+* `[Semiring K]`, `[PartialOrder K]`, `[ZeroLEOneClass K]`, `[NeZero (1 : K)]`: an ordered
   semiring with `0 < 1`
 * `W`: the world model
 * `H`: the record
@@ -576,7 +576,7 @@ and the event times. -/
 * `Γ`: the goal labels, which are also the aims
 * `X`: the states
 * `K`: the scalars
-* `[Ring K]`, `[PartialOrder K]`, `[ZeroLEOneClass K]`, `[NeZero 1]`: an ordered ring
+* `[Ring K]`, `[PartialOrder K]`, `[ZeroLEOneClass K]`, `[NeZero (1 : K)]`: an ordered ring
   with `0 < 1`
 * `W`: the world model
 * `H`: the record
@@ -604,7 +604,7 @@ variable [Ring K] [PartialOrder K] {W : WorldModel S X K}
 * `Γ`: the goal labels, which are also the aims
 * `X`: the states
 * `K`: the scalars
-* `[Ring K]`, `[PartialOrder K]`, `[ZeroLEOneClass K]`, `[NeZero 1]`: an ordered ring
+* `[Ring K]`, `[PartialOrder K]`, `[ZeroLEOneClass K]`, `[NeZero (1 : K)]`: an ordered ring
   with `0 < 1`
 * `W`: the world model
 * `H`: the record

@@ -227,6 +227,7 @@ theorem weight_reweight_const [DecidableEq α] [NonUnitalNonAssocSemiring K] (c 
 * `d`: the weighted list
 * `hd`: `d` is non-negative
 * `hm`: the mass of `d` is 0
+* `p`: an entry of `d`
 
 The result is that every entry `p` of `d` has the weight `p.2 = 0`. -/
 theorem weight_zero_of_mass_zero [AddCommMonoid K] [PartialOrder K] [IsOrderedAddMonoid K]
@@ -722,11 +723,13 @@ theorem normalise_weight [DecidableEq X] (d : FinDist K X) (x : X) :
     (normalise d).weight x = d.weight x * d.mass⁻¹ :=
   FD.weight_reweight_const _ d x
 
-/-- * `X`, `K`: the points and the weights
+/-- the mass of the normalisation is 1, or 0 at mass zero.
+
+* `X`, `K`: the points and the weights
 * `[Field K]`: the inverse
 * `d`: the weighted list
 
-The result is `(normalise d).mass = d.mass * d.mass⁻¹`, 1 or 0. -/
+The result is `(normalise d).mass = d.mass * d.mass⁻¹`. -/
 theorem normalise_mass (d : FinDist K X) : (normalise d).mass = d.mass * d.mass⁻¹ :=
   FD.mass_reweight_const _ d
 
@@ -1109,6 +1112,8 @@ def MemTicks [Zero K] (G : EventGameForm S X K D) (x₀ : X) (mem : X → Mem) :
   the form
 * `[Zero K]`: the 0 of the weights
 * `G`: the form
+* `h`, `t`: the history and its continuation
+* `x`: the start state
 
 The result is: for all `h`, `t` and `x`, if `h ++ t` is a history from `x` then so is `h`. -/
 theorem isHistory_of_append [Zero K] (G : EventGameForm S X K D) :
@@ -1126,6 +1131,8 @@ theorem isHistory_of_append [Zero K] (G : EventGameForm S X K D) :
 * `see`: the sensor
 * `mem`: the memory, a list of readings
 * `hm`: `mem` is written by appending the reading
+* `h`: the history
+* `x`: its start state
 
 The result is: for every history `h` from `x`, `mem` at its end is `mem x ++ view see h`. -/
 theorem mem_endState_of_memoryOf [Zero K] {G : EventGameForm S X K D} {see : Sensor S X Ω}
@@ -2368,7 +2375,7 @@ mass** (M1 (a)).
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
   the form
 * `Ω`: the readings
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field of weights
+* `[Field K]`, `[LinearOrder K]`: an ordered field of weights
 * `[WaitWF D]`: well-formedness of the laws of waiting times
 * `[DecidableEq Ω]`: the test of the reading
 * `U`: the rule
@@ -2383,7 +2390,7 @@ def AgreesAtPositive (U : UpdateRule S X K D Ω) : Prop :=
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
   the form
 * `Ω`: the readings
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field of weights
+* `[Field K]`, `[LinearOrder K]`: an ordered field of weights
 * `[WaitWF D]`: well-formedness of the laws of waiting times
 * `[DecidableEq Ω]`: the test of the reading
 * `U`: the rule
@@ -2399,9 +2406,8 @@ zero (M1 (b), (d)).
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
   the form
 * `Ω`: the readings
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field of weights
+* `[Field K]`, `[LinearOrder K]`: an ordered field of weights
 * `[WaitWF D]`: well-formedness of the laws of waiting times
-* `[DecidableEq Ω]`: the test of the reading
 * `U`: the rule
 
 The result is a proposition. -/
@@ -2413,7 +2419,7 @@ def StaysProb (U : UpdateRule S X K D Ω) : Prop :=
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
   the form
 * `Ω`: the readings
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field of weights
+* `[Field K]`, `[LinearOrder K]`: an ordered field of weights
 * `[WaitWF D]`: well-formedness of the laws of waiting times
 * `[DecidableEq Ω]`: the test of the reading
 * `U`: the rule
@@ -2431,7 +2437,7 @@ rule): the run from a start state is a posterior of the law of the state given t
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of
   the form
 * `Ω`: the readings
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field of weights
+* `[Field K]`, `[LinearOrder K]`: an ordered field of weights
 * `[WaitWF D]`: well-formedness of the laws of waiting times
 * `[DecidableEq Ω]`: the test of the reading
 * `U`: the rule
@@ -3611,6 +3617,8 @@ theorem withRoot_isTerminal_some (x : X) :
 * `σ`: the state policy on `Option X`
 * `σ'`: the state policy on `X`
 * `hσ`: σ is σ' at the states `some y`
+* `n`: the fuel
+* `x`: the start state
 
 The result is the equation of the path laws, for every fuel `n` and state `x`. -/
 theorem withRoot_pathLaw_some (σ : StatePolicy S (Option X) K) (σ' : StatePolicy S X K)
@@ -3643,6 +3651,8 @@ rank.
 * `σ`: the state policy
 * `hG`: `G` is well formed
 * `hσ`: σ is a policy at the draws
+* `n`, `n'`: the two fuels
+* `x`: the start state
 
 The result is: for fuels `n`, `n'` at least the rank of `x`, the two path laws have the same
 denotation. -/
@@ -4013,7 +4023,11 @@ def countsMems (n : ℕ) : List (ℕ × ℕ) :=
 
 /-- **the counts are `IsBayes`** on the model given the prior (n = 3), at every pair of counts
 of at most four throws and every reading.
-It has no parameters; the result is the posterior equation at every listed pair and reading. -/
+
+* `μ`: a listed pair of counts
+* `ω`: the reading
+
+The result is the posterior equation at `μ` and `ω`. -/
 theorem counts_isBayes_three : ∀ μ ∈ countsMems 3, ∀ ω : Option Bool,
     IsPosteriorOf ((counts 3).bel ((counts 3).upd μ ω)).toFinsupp
       (bayesStep world chance seesW ((counts 3).bel μ) ω).toFinsupp := by

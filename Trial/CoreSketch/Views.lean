@@ -405,7 +405,11 @@ theorem toy_treeView_leaves : (game.treeView opened prof .s0).leaves.length = 18
 
 /-- every leaf is a history of the game form: the proposition `TreeViewLeaves` for the toy,
 through `mem_histories`.  It states that every outcome `h` at a leaf of the view from `s0` is a
-history of `game` from `s0`; the kernel checks that each leaf is listed by `game.histories`. -/
+history of `game` from `s0`; the kernel checks that each leaf is listed by `game.histories`.
+
+* `h`: an outcome at a leaf of the view from `s0`
+
+The result is that `h` is a history of `game` from `s0`. -/
 theorem toy_treeView_leaves_hist :
     ∀ h ∈ (game.treeView opened prof .s0).leaves, game.IsHistory .s0 h := by
   have hb : ((game.treeView opened prof .s0).leaves.all fun h =>

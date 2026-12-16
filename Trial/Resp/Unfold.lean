@@ -28,7 +28,16 @@ section Copies
 variable {Sg : Responsibility.Sig} {O K : Type}
 
 /-- `true` iff every chance probability is strictly positive.  Copy of `GTree.posB` of
-`Responsibility/Results/PContPos.lean` (question D24; that module closes over 78 modules). -/
+`Responsibility/Results/PContPos.lean` (question D24; that module closes over 78 modules).
+Mathematically the test `∀ chance nodes, ∀ i, p(i) > 0` on the tree.
+
+* `Sg`: the tree signature of the library (labels and their actions)
+* `O`: the outcomes of the tree
+* `K`: the scalars, the type of the chance probabilities
+* `[Field K]`, `[LinearOrder K]`: the arithmetic and the order in which `0 < p i` is decided
+
+The tree (the unnamed argument) is read by recursion; the result is `true` iff every probability
+`p i` at every chance node is strictly positive. -/
 def posB [Field K] [LinearOrder K] : Responsibility.GTree Sg O K → Bool
   | .outcome _ => true
   | .decision y child => (Sg.act y).elems.all fun a => posB (child a)
@@ -37,12 +46,23 @@ def posB [Field K] [LinearOrder K] : Responsibility.GTree Sg O K → Bool
       (ι.elems.all fun i => decide (0 < p i)) && ι.elems.all fun i => posB (child i)
 
 /-- all chance probabilities are strictly positive.  Copy of `GTree.PosProb` of
-`Responsibility/Results/PContPos.lean` (question D24). -/
+`Responsibility/Results/PContPos.lean` (question D24).
+
+* `Sg`, `O`, `K`: the tree signature, the outcomes and the scalars, as in `posB`
+* `[Field K]`, `[LinearOrder K]`: the arithmetic and the order of the probabilities
+* `t`: the tree that is tested
+
+The result is the proposition `posB t = true`. -/
 def PosProb [Field K] [LinearOrder K] (t : Responsibility.GTree Sg O K) : Prop := posB t = true
 
 /-- the height of a tree: 0 at an outcome, otherwise one more than the highest child.  Local
 version of `GTree.height` of `Responsibility/Results/FiniteOrbit.lean` (59 modules, over ℚ
-only), for every scalar type. -/
+only), for every scalar type.
+Mathematically `height(o) = 0` and `height(node) = 1 + max_c height(c)` over the successors `c`.
+
+* `Sg`, `O`, `K`: the tree signature, the outcomes and the scalars of the tree
+
+The tree (the unnamed argument) is read by recursion; the result is a natural number. -/
 def height : Responsibility.GTree Sg O K → ℕ
   | .outcome _ => 0
   | .decision y child => 1 + ((Sg.act y).elems.map fun a => height (child a)).foldr max 0
@@ -50,7 +70,12 @@ def height : Responsibility.GTree Sg O K → ℕ
   | .chance ι _ child => 1 + (ι.elems.map fun i => height (child i)).foldr max 0
 
 /-- all positions of a tree, the root first, then depth first in the order of `Step.all`.
-Copy of `Path.all` of `Responsibility/Results/NSR_odrsuw.lean` (45 modules). -/
+Copy of `Path.all` of `Responsibility/Results/NSR_odrsuw.lean` (45 modules).
+
+* `Sg`, `O`, `K`: the tree signature, the outcomes and the scalars of `t`
+* `t`: the tree whose positions are listed
+
+The result is the list of the positions `Responsibility.Path t`, each once. -/
 def allPos : (t : Responsibility.GTree Sg O K) → List (Responsibility.Path t)
   | .outcome _ => [.here]
   | .decision y child =>
@@ -73,13 +98,35 @@ variable {S : GameSig} {X K : Type}
 
 /-- the labels of decision moves (`EventGameForm.isDecision`: an opened player with a real
 choice) that occur on histories from `x₀`, each once, in the order of `List.dedup`: the list
-`Sig.ys` of the view -/
+`Sig.ys` of the view.
+Mathematically the set `{label(m) | m a decision move on a history from x₀ of at most rank(x₀)
+moves}` (see `mem_occLabels`), listed.
+
+* `S`: the signature of the event game form (movers, event types, information states, actions)
+* `X`: the states
+* `K`: the scalars, the type of the weights
+* `[Zero K]`, `[DecidableEq K]`: weights are compared with 0 to find the charged draws
+* `G`: the finite model, an event game form
+* `opened`: the opened movers, as an indicator: their moves become decisions of the tree
+* `x₀`: the start state
+
+The result is a list of labels `(e, b)` (event type, information state), without repetitions. -/
 def occLabels [Zero K] [DecidableEq K] (G : EventGameForm S X K) (opened : S.M → Bool) (x₀ : X) :
     List S.Label :=
   ((G.histories (G.rank x₀) x₀).flatMap fun h => G.decisionLabels opened h).dedup
 
 /-- a label occurs iff it is the label of a decision move of an opened player on a history from
-`x₀` of at most `rank x₀` moves -/
+`x₀` of at most `rank x₀` moves.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Semiring K]`, `[DecidableEq K]`: the arithmetic of the weights and their comparison with 0
+* `G`: the finite model
+* `opened`: the opened movers
+* `x₀`: the start state
+* `l`: the label asked about
+
+The result is the equivalence `l ∈ occLabels G opened x₀ ↔ ∃ h, G.IsHistory x₀ h ∧ h.length ≤
+G.rank x₀ ∧ l ∈ G.decisionLabels opened h`. -/
 theorem mem_occLabels [Semiring K] [DecidableEq K] (G : EventGameForm S X K)
     (opened : S.M → Bool) (x₀ : X) (l : S.Label) :
     l ∈ occLabels G opened x₀ ↔
@@ -91,21 +138,42 @@ theorem mem_occLabels [Semiring K] [DecidableEq K] (G : EventGameForm S X K)
   · rintro ⟨h, hh, hl, hm⟩
     exact ⟨h, ⟨hh, hl⟩, hm⟩
 
-/-- the signature of the view: the occurring labels, with the action shape given by the menu -/
+/-- the signature of the view: the occurring labels, with the action shape given by the menu.
+Mathematically the signature whose information-set labels are the members of `occ`; a label
+`l = (e, b)` has the actions `Fin (|menu e b| − 1 + 1)`, the positions in its menu.
+
+* `S`: the signature of the event game form
+* `occ`: the labels that become the information sets of the tree (in the view `occLabels`)
+
+The result is a tree signature of the library (`Responsibility.Sig`). -/
 def treeSig (S : GameSig) (occ : List S.Label) : Responsibility.Sig where
   Y := {l : S.Label // l ∈ occ}
   ys := occ.attach
   mem_ys := fun y => List.mem_attach occ y
   act := fun l => .fin ((S.menu l.1.1 l.1.2).length - 1)
 
-/-- the owner map of the view: the owner of the label's event type -/
+/-- the owner map of the view: the owner of the label's event type.
+
+* `S`: the signature of the event game form
+* `occ`: the labels of the tree signature `treeSig S occ`
+
+The result is the owner map that sends a label `(e, b)` to `S.owner e`, a mover of `S`. -/
 def treeOwner (S : GameSig) (occ : List S.Label) : Responsibility.OwnerMap (treeSig S occ) S.M :=
   fun l => S.owner l.1.1
 
 variable {Sg : Responsibility.Sig} {O : Type}
 
 /-- a chance node from a list of (weight, subtree) pairs: `d` for the empty list, the subtree
-itself for one entry (no unary node, question D7) -/
+itself for one entry (no unary node, question D7).
+
+* `K`: the scalars, the type of the weights
+* `Sg`, `O`: the tree signature and the outcomes of the trees
+* `[Zero K]`: the arithmetic of the weights (the default `0` of `getD`)
+* `d`: the default tree, the result for the empty list
+
+Applied to a list `[(w₁, t₁), …, (wₙ, tₙ)]` (the unnamed argument) of weights and subtrees, the
+result is `d` for `n = 0`, `t₁` for `n = 1`, and otherwise the chance node with the probabilities
+`wᵢ` and the successors `tᵢ`. -/
 def mkChance [Zero K] (d : Responsibility.GTree Sg O K) :
     List (K × Responsibility.GTree Sg O K) → Responsibility.GTree Sg O K
   | [] => d
@@ -114,7 +182,14 @@ def mkChance [Zero K] (d : Responsibility.GTree Sg O K) :
       .chance (.fin (l.length + 1)) (fun i => ((p :: q :: l).getD i.val (0, d)).1)
         fun i => ((p :: q :: l).getD i.val (0, d)).2
 
-/-- an ambiguity node from a list of subtrees, contracted in the same way -/
+/-- an ambiguity node from a list of subtrees, contracted in the same way.
+
+* `K`: the scalars of the trees
+* `Sg`, `O`: the tree signature and the outcomes of the trees
+* `d`: the default tree, the result for the empty list
+
+Applied to a list `[t₁, …, tₙ]` of subtrees (the unnamed argument), the result is `d` for
+`n = 0`, `t₁` for `n = 1`, and otherwise the ambiguity node with the successors `tᵢ`. -/
 def mkAmbiguity (d : Responsibility.GTree Sg O K) :
     List (Responsibility.GTree Sg O K) → Responsibility.GTree Sg O K
   | [] => d
@@ -125,7 +200,19 @@ def mkAmbiguity (d : Responsibility.GTree Sg O K) :
 histories.  One move unfolds into: a chance node over the supported draws `(e, y)`; then a
 decision node (opened player at a decision move), an ambiguity node (ambiguity agent), a chance
 node over the policy (closed player) or nothing (chance, forced move); then a chance node over
-the supported landing states.  Nodes with one successor are contracted. -/
+the supported landing states.  Nodes with one successor are contracted.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq X]`: the arithmetic of the weights, and the equality
+  tests on weights and states that collect the draws and the landing states
+* `G`: the finite model, an event game form
+* `opened`: the opened movers: their decision moves become decision nodes
+* `π`: the profile: the closed players' moves become chance nodes over its probabilities
+* `occ`: the labels of the tree signature `treeSig S occ`
+
+Its three unnamed arguments are, in order, the fuel `n : ℕ` (the depth left), the history `h` so
+far (a list of moves) and the current state `x`.  The result is a tree over `treeSig S occ` whose
+outcomes are histories, with scalars `K`. -/
 def unfold [Field K] [DecidableEq K] [DecidableEq X] (G : EventGameForm S X K)
     (opened : S.M → Bool) (π : Profile S K) (occ : List S.Label) :
     ℕ → List (Move S X) → X → Responsibility.GTree (treeSig S occ) (List (Move S X)) K
@@ -157,7 +244,18 @@ def unfold [Field K] [DecidableEq K] [DecidableEq X] (G : EventGameForm S X K)
         (pw.2, node)
 
 /-- **The tree view**: a finite model, the opened movers, a profile for the others and a start
-state give a tree over the signature of the occurring labels (L16) -/
+state give a tree over the signature of the occurring labels (L16).
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq X]`: the arithmetic and the equality tests that
+  `unfold` needs
+* `G`: the finite model, an event game form
+* `opened`: the opened movers, who choose in the tree
+* `π`: the profile of the closed movers
+* `x₀`: the start state
+
+The result is `unfold G opened π (occLabels G opened x₀) (G.rank x₀) [] x₀`: a tree whose
+outcomes are the histories from `x₀`. -/
 def treeView [Field K] [DecidableEq K] [DecidableEq X] (G : EventGameForm S X K)
     (opened : S.M → Bool) (π : Profile S K) (x₀ : X) :
     Responsibility.GTree (treeSig S (occLabels G opened x₀)) (List (Move S X)) K :=
@@ -169,29 +267,83 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [Deci
 
 /-- **Well-formedness of the view**: the model is well formed, the profile is a policy, and the
 label condition holds for the opened players from `x₀` (question D8); perfect recall is not
-needed -/
+needed.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Field K]`, `[LinearOrder K]`, `[DecidableEq K]`, `[DecidableEq X]`: the arithmetic, the order
+  and the equality tests of the view and of the laws
+* `G`: the finite model
+* `opened`: the opened movers
+* `π`: the profile of the closed movers
+* `x₀`: the start state
+
+The result is the proposition `G.WF → π.IsPolicy → G.NoAbsentMindedness opened x₀ → (treeView G
+opened π x₀).WF`. -/
 def TreeViewWF (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K) (x₀ : X) :
     Prop :=
   G.WF → π.IsPolicy → G.NoAbsentMindedness opened x₀ → (treeView G opened π x₀).WF
 
-/-- **Every leaf is a history** from `x₀`; only the profile's menus are needed -/
+/-- **Every leaf is a history** from `x₀`; only the profile's menus are needed.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq X]`: the arithmetic and the equality tests of the
+  view
+* `G`: the finite model
+* `opened`: the opened movers
+* `π`: the profile of the closed movers
+* `x₀`: the start state
+
+The result is the proposition: if `π` is on the menus (`π.OnMenu`), then every outcome `h` of the
+view at a position `q` (`q.outcome? = some h`) is a history of `G` from `x₀`. -/
 def TreeViewLeaves (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K) (x₀ : X) :
     Prop :=
   π.OnMenu → ∀ (q : Responsibility.Path (treeView G opened π x₀)) (h : List (Move S X)),
     q.outcome? = some h → G.IsHistory x₀ h
 
-/-- **Every leaf is a whole play**: the history ends in a terminal state -/
+/-- **Every leaf is a whole play**: the history ends in a terminal state.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Field K]`, `[LinearOrder K]`, `[DecidableEq K]`, `[DecidableEq X]`: the arithmetic, the order
+  and the equality tests
+* `G`: the finite model
+* `opened`: the opened movers
+* `π`: the profile of the closed movers
+* `x₀`: the start state
+
+The result is the proposition: if `G` is well formed and `π` is a policy, then for every outcome
+`h` of the view the end state `endState x₀ h` is terminal. -/
 def TreeViewTerminal (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K) (x₀ : X) :
     Prop :=
   G.WF → π.IsPolicy → ∀ (q : Responsibility.Path (treeView G opened π x₀)) (h : List (Move S X)),
     q.outcome? = some h → G.isTerminal (EventGameForm.endState x₀ h) = true
 
-/-- **No unary node** (question D7), without hypotheses -/
+/-- **No unary node** (question D7), without hypotheses.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq X]`: the arithmetic and the equality tests of the
+  view
+* `G`: the finite model
+* `opened`: the opened movers
+* `π`: the profile of the closed movers
+* `x₀`: the start state
+
+The result is the proposition `(treeView G opened π x₀).NoUnary`: no node has exactly one
+successor. -/
 def TreeViewNoUnary (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K) (x₀ : X) :
     Prop :=
   (treeView G opened π x₀).NoUnary
 
-/-- **No branch of probability zero** (question D7) -/
+/-- **No branch of probability zero** (question D7).
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Field K]`, `[LinearOrder K]`, `[DecidableEq K]`, `[DecidableEq X]`: the arithmetic, the order
+  and the equality tests
+* `G`: the finite model
+* `opened`: the opened movers
+* `π`: the profile of the closed movers
+* `x₀`: the start state
+
+The result is the proposition `G.WF → π.IsPolicy → PosProb (treeView G opened π x₀)`. -/
 def TreeViewPosProb (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K) (x₀ : X) :
     Prop :=
   G.WF → π.IsPolicy → PosProb (treeView G opened π x₀)
@@ -201,6 +353,16 @@ def TreeViewPosProb (G : EventGameForm S X K) (opened : S.M → Bool) (π : Prof
 section Lemmas
 
 omit [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- a chance node built by `mkChance` has no unary node if the default and the subtrees have none.
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
+* `[Field K]`: the arithmetic of the weights
+* `d`: the default tree
+* `hd`: the hypothesis that `d` has no unary node
+* `l`: the list of (weight, subtree) pairs
+
+With the unnamed hypothesis that no subtree of `l` has a unary node, the result is
+`(mkChance d l).NoUnary`. -/
 theorem mkChance_noUnary {d : Responsibility.GTree Sg O K} (hd : d.NoUnary) :
     ∀ l : List (K × Responsibility.GTree Sg O K), (∀ p ∈ l, p.2.NoUnary) →
       (mkChance d l).NoUnary
@@ -215,6 +377,16 @@ theorem mkChance_noUnary {d : Responsibility.GTree Sg O K} (hd : d.NoUnary) :
       | some x => exact h x (List.mem_of_getElem? hx)
 
 omit [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- an ambiguity node built by `mkAmbiguity` has no unary node if the default and the subtrees have
+none.
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
+* `d`: the default tree
+* `hd`: the hypothesis that `d` has no unary node
+* `l`: the list of subtrees
+
+With the unnamed hypothesis that no tree of `l` has a unary node, the result is
+`(mkAmbiguity d l).NoUnary`. -/
 theorem mkAmbiguity_noUnary {d : Responsibility.GTree Sg O K} (hd : d.NoUnary) :
     ∀ l : List (Responsibility.GTree Sg O K), (∀ t ∈ l, t.NoUnary) → (mkAmbiguity d l).NoUnary
   | [], _ => hd
@@ -228,6 +400,19 @@ theorem mkAmbiguity_noUnary {d : Responsibility.GTree Sg O K} (hd : d.NoUnary) :
       | some x => exact h x (List.mem_of_getElem? hx)
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- the unfolding has no unary node, for every fuel, history and state.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq X]`: as in `unfold`
+* `G`: the finite model
+* `opened`: the opened movers
+* `π`: the profile of the closed movers
+* `occ`: the labels of the tree signature
+* `n`: the fuel
+* `h`: the history so far
+* `x`: the current state
+
+The result is `(unfold G opened π occ n h x).NoUnary`. -/
 theorem unfold_noUnary (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K)
     (occ : List S.Label) :
     ∀ n h x, (unfold G opened π occ n h x).NoUnary
@@ -288,7 +473,16 @@ theorem unfold_noUnary (G : EventGameForm S X K) (opened : S.M → Bool) (π : P
 end Lemmas
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- the view has no unary node, for every model, opened set, profile and start state -/
+/-- the view has no unary node, for every model, opened set, profile and start state.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq X]`: as in `treeView`
+* `G`: the finite model
+* `opened`: the opened movers
+* `π`: the profile of the closed movers
+* `x₀`: the start state
+
+The result is `TreeViewNoUnary G opened π x₀`. -/
 theorem treeView_noUnary (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K)
     (x₀ : X) : TreeViewNoUnary G opened π x₀ :=
   unfold_noUnary G opened π _ _ _ _
@@ -297,11 +491,27 @@ theorem treeView_noUnary (G : EventGameForm S X K) (opened : S.M → Bool) (π :
 
 section Leaves
 
-/-- every outcome of the tree satisfies `P` -/
+/-- every outcome of the tree satisfies `P`.
+Mathematically `∀ o ∈ outcomes(t), P(o)`.
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes of `t`
+* `P`: the property of outcomes
+* `t`: the tree whose outcomes are tested
+
+The result is the proposition that every position `q` of `t` with `q.outcome? = some o` has
+`P o`. -/
 def AllLeaves (P : O → Prop) (t : Responsibility.GTree Sg O K) : Prop :=
   ∀ (q : Responsibility.Path t) (o : O), q.outcome? = some o → P o
 
 omit [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- an outcome node satisfies `AllLeaves P` if its outcome satisfies `P`.
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
+* `P`: the property of outcomes
+* `o`: the outcome of the node
+* `h`: the hypothesis `P o`
+
+The result is `AllLeaves P (.outcome o)`. -/
 theorem allLeaves_outcome {P : O → Prop} {o : O} (h : P o) :
     AllLeaves (Sg := Sg) (K := K) P (.outcome o) := by
   intro q o' hq
@@ -313,6 +523,17 @@ theorem allLeaves_outcome {P : O → Prop} {o : O} (h : P o) :
   | cons s q => cases s
 
 omit [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- `mkChance` keeps `AllLeaves P` from the default and the subtrees.
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
+* `[Field K]`: the arithmetic of the weights
+* `P`: the property of outcomes
+* `d`: the default tree
+* `hd`: the hypothesis `AllLeaves P d`
+* `l`: the list of (weight, subtree) pairs
+
+With the unnamed hypothesis that every subtree of `l` satisfies `AllLeaves P`, the result is
+`AllLeaves P (mkChance d l)`. -/
 theorem mkChance_allLeaves {P : O → Prop} {d : Responsibility.GTree Sg O K}
     (hd : AllLeaves P d) :
     ∀ l : List (K × Responsibility.GTree Sg O K), (∀ p ∈ l, AllLeaves P p.2) →
@@ -335,6 +556,16 @@ theorem mkChance_allLeaves {P : O → Prop} {d : Responsibility.GTree Sg O K}
               exact key r o hr
 
 omit [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- `mkAmbiguity` keeps `AllLeaves P` from the default and the subtrees.
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
+* `P`: the property of outcomes
+* `d`: the default tree
+* `hd`: the hypothesis `AllLeaves P d`
+* `l`: the list of subtrees
+
+With the unnamed hypothesis that every tree of `l` satisfies `AllLeaves P`, the result is
+`AllLeaves P (mkAmbiguity d l)`. -/
 theorem mkAmbiguity_allLeaves {P : O → Prop} {d : Responsibility.GTree Sg O K}
     (hd : AllLeaves P d) :
     ∀ l : List (Responsibility.GTree Sg O K), (∀ t ∈ l, AllLeaves P t) →
@@ -357,6 +588,15 @@ theorem mkAmbiguity_allLeaves {P : O → Prop} {d : Responsibility.GTree Sg O K}
               exact key r o hr
 
 omit [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- a decision node satisfies `AllLeaves P` if all its successors do.
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
+* `P`: the property of outcomes
+* `y`: the label of the decision node
+* `child`: the successors, one for each action of `y`
+* `h`: the hypothesis that every successor `child a` satisfies `AllLeaves P`
+
+The result is `AllLeaves P (.decision y child)`. -/
 theorem decision_allLeaves {P : O → Prop} {y : Sg.Y}
     {child : Sg.Act y → Responsibility.GTree Sg O K} (h : ∀ a, AllLeaves P (child a)) :
     AllLeaves P (.decision y child) := by
@@ -368,7 +608,17 @@ theorem decision_allLeaves {P : O → Prop} {y : Sg.Y}
       | dec a => exact h a r o hr
 
 omit [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq X] in
-/-- a point listed by the canonical form is charged -/
+/-- a point listed by the canonical form is charged.
+
+* `K`: the scalars
+* `[Field K]`, `[DecidableEq K]`: the arithmetic and the equality test of the weights
+* `α`: the points
+* `[DecidableEq α]`: the equality test of points that the canonical form needs
+* `d`: the weighted list
+* `p`: the entry, a point with its weight
+* `hp`: the hypothesis that `p` is an entry of `d.normal`
+
+The result is `d.Charges p.1`. -/
 theorem charges_of_mem_normal {α : Type} [DecidableEq α] {d : FinDist K α} {p : α × K}
     (hp : p ∈ d.normal.entries) : d.Charges p.1 := by
   simp only [FinDist.normal, List.mem_map, List.mem_dedup] at hp
@@ -376,7 +626,17 @@ theorem charges_of_mem_normal {α : Type} [DecidableEq α] {d : FinDist K α} {p
   exact (FinDist.mem_support_iff d a).1 ha
 
 omit [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
-/-- a history extended by a move from its end is a history -/
+/-- a history extended by a move from its end is a history.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Field K]`: the arithmetic of the weights
+* `G`: the event game form
+* `h`: the history
+* `x₀`: its start state
+* `m`: the move appended
+
+With the three unnamed hypotheses `G.IsHistory x₀ h`, `m.src = endState x₀ h` and `G.IsMove m`,
+the result is `G.IsHistory x₀ (h ++ [m])`. -/
 theorem isHistory_snoc (G : EventGameForm S X K) :
     ∀ (h : List (Move S X)) (x₀ : X) (m : Move S X), G.IsHistory x₀ h →
       m.src = EventGameForm.endState x₀ h → G.IsMove m → G.IsHistory x₀ (h ++ [m])
@@ -386,6 +646,22 @@ theorem isHistory_snoc (G : EventGameForm S X K) :
       rw [hs, EventGameForm.endState_cons]
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- every outcome of the unfolding from a history is a history, for a profile on the menus.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq X]`: as in `unfold`
+* `G`: the finite model
+* `opened`: the opened movers
+* `π`: the profile of the closed movers
+* `hπ`: the hypothesis that `π` gives weight only to actions of the menus (`π.OnMenu`)
+* `occ`: the labels of the tree signature
+* `x₀`: the start state
+* `n`: the fuel
+* `h`: the history so far
+* `x`: the current state
+
+With the unnamed hypotheses `G.IsHistory x₀ h` and `endState x₀ h = x`, the result is
+`AllLeaves (G.IsHistory x₀) (unfold G opened π occ n h x)`. -/
 theorem unfold_leaves (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K)
     (hπ : π.OnMenu) (occ : List S.Label) (x₀ : X) :
     ∀ n h x, G.IsHistory x₀ h → EventGameForm.endState x₀ h = x →
@@ -447,7 +723,16 @@ theorem unfold_leaves (G : EventGameForm S X K) (opened : S.M → Bool) (π : Pr
 end Leaves
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- every leaf of the view is a history from `x₀`, for a profile on the menus -/
+/-- every leaf of the view is a history from `x₀`, for a profile on the menus.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq X]`: as in `treeView`
+* `G`: the finite model
+* `opened`: the opened movers
+* `π`: the profile of the closed movers
+* `x₀`: the start state
+
+The result is `TreeViewLeaves G opened π x₀`. -/
 theorem treeView_leaves (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K)
     (x₀ : X) : TreeViewLeaves G opened π x₀ := by
   intro hπ q h hq
@@ -458,6 +743,17 @@ theorem treeView_leaves (G : EventGameForm S X K) (opened : S.M → Bool) (π : 
 section Terminal
 
 omit [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- `mkChance` with a list that is not empty satisfies `AllLeaves P` if its subtrees do, whatever
+the default is.
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
+* `[Field K]`: the arithmetic of the weights
+* `P`: the property of outcomes
+* `d`: the default tree (not read for a list that is not empty)
+* `l`: the list of (weight, subtree) pairs
+
+With the unnamed hypotheses `l ≠ []` and that every subtree of `l` satisfies `AllLeaves P`, the
+result is `AllLeaves P (mkChance d l)`. -/
 theorem mkChance_allLeaves_of_ne_nil {P : O → Prop} {d : Responsibility.GTree Sg O K} :
     ∀ l : List (K × Responsibility.GTree Sg O K), l ≠ [] → (∀ p ∈ l, AllLeaves P p.2) →
       AllLeaves P (mkChance d l)
@@ -480,6 +776,15 @@ theorem mkChance_allLeaves_of_ne_nil {P : O → Prop} {d : Responsibility.GTree 
               exact key r o hr
 
 omit [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- `mkAmbiguity` with a list that is not empty satisfies `AllLeaves P` if its trees do.
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
+* `P`: the property of outcomes
+* `d`: the default tree (not read for a list that is not empty)
+* `l`: the list of subtrees
+
+With the unnamed hypotheses `l ≠ []` and that every tree of `l` satisfies `AllLeaves P`, the
+result is `AllLeaves P (mkAmbiguity d l)`. -/
 theorem mkAmbiguity_allLeaves_of_ne_nil {P : O → Prop} {d : Responsibility.GTree Sg O K} :
     ∀ l : List (Responsibility.GTree Sg O K), l ≠ [] → (∀ t ∈ l, AllLeaves P t) →
       AllLeaves P (mkAmbiguity d l)
@@ -502,7 +807,17 @@ theorem mkAmbiguity_allLeaves_of_ne_nil {P : O → Prop} {d : Responsibility.GTr
               exact key r o hr
 
 omit [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq X] in
-/-- the canonical form of a list that charges a point is not empty -/
+/-- the canonical form of a list that charges a point is not empty.
+
+* `K`: the scalars
+* `[Field K]`, `[DecidableEq K]`: the arithmetic and the equality test of the weights
+* `α`: the points
+* `[DecidableEq α]`: the equality test of points
+* `d`: the weighted list
+* `a`: the point
+* `h`: the hypothesis that `d` charges `a`
+
+The result is `d.normal.entries ≠ []`. -/
 theorem normal_ne_nil_of_charges {α : Type} [DecidableEq α] {d : FinDist K α} {a : α}
     (h : d.Charges a) : d.normal.entries ≠ [] := by
   have : a ∈ d.support.dedup := List.mem_dedup.2 ((FinDist.mem_support_iff d a).2 h)
@@ -510,7 +825,15 @@ theorem normal_ne_nil_of_charges {α : Type} [DecidableEq α] {d : FinDist K α}
   exact List.ne_nil_of_mem this
 
 omit [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
-/-- a weighted list of mass one charges a point -/
+/-- a weighted list of mass one charges a point.
+
+* `K`: the scalars
+* `[Field K]`: the arithmetic of the weights
+* `α`: the points
+* `d`: the weighted list
+* `h`: the hypothesis `d.mass = 1`
+
+The result is a point `a` with `d.Charges a`. -/
 theorem exists_charges_of_mass {α : Type} {d : FinDist K α} (h : d.mass = 1) :
     ∃ a, d.Charges a := by
   by_contra hne
@@ -522,7 +845,16 @@ theorem exists_charges_of_mass {α : Type} {d : FinDist K α} (h : d.mass = 1) :
   exact one_ne_zero h0
 
 omit [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
-/-- a state of rank zero of a well-formed model is terminal -/
+/-- a state of rank zero of a well-formed model is terminal.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Field K]`, `[LinearOrder K]`: the arithmetic and the order of the laws
+* `G`: the finite model
+* `hG`: the hypothesis that `G` is well formed
+* `x`: the state
+* `hx`: the hypothesis that the rank of `x` is 0
+
+The result is `G.isTerminal x = true`. -/
 theorem isTerminal_of_rank_zero (G : EventGameForm S X K) (hG : G.WF) {x : X}
     (hx : G.rank x = 0) : G.isTerminal x = true := by
   rcases hG.pre_mass x with ht | hm
@@ -536,6 +868,23 @@ theorem isTerminal_of_rank_zero (G : EventGameForm S X K) (hG : G.WF) {x : X}
     omega
 
 omit [IsStrictOrderedRing K] in
+/-- every outcome of the unfolding with enough fuel ends in a terminal state.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Field K]`, `[LinearOrder K]`, `[DecidableEq K]`, `[DecidableEq X]`: as in `TreeViewTerminal`
+* `G`: the finite model
+* `opened`: the opened movers
+* `π`: the profile of the closed movers
+* `hG`: the hypothesis that `G` is well formed
+* `hπ`: the hypothesis that `π` is a policy
+* `x₀`: the start state
+* `n`: the fuel
+* `h`: the history so far
+* `x`: the current state
+
+With the unnamed hypotheses `G.IsHistory x₀ h`, `endState x₀ h = x` and `G.rank x ≤ n`, the
+result is that every outcome `h'` of `unfold G opened π (occLabels G opened x₀) n h x` has a
+terminal end state `endState x₀ h'`. -/
 theorem unfold_terminal (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K)
     (hG : G.WF) (hπ : π.IsPolicy) (x₀ : X) :
     ∀ n h x, G.IsHistory x₀ h → EventGameForm.endState x₀ h = x → G.rank x ≤ n →
@@ -641,8 +990,16 @@ theorem unfold_terminal (G : EventGameForm S X K) (opened : S.M → Bool) (π : 
 end Terminal
 
 omit [IsStrictOrderedRing K] in
-/-- every leaf of the view of a well-formed model under a profile that is a policy is a whole play
--/
+/-- every leaf of the view of a well-formed model under a profile that is a policy is a whole play.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Field K]`, `[LinearOrder K]`, `[DecidableEq K]`, `[DecidableEq X]`: as in `TreeViewTerminal`
+* `G`: the finite model
+* `opened`: the opened movers
+* `π`: the profile of the closed movers
+* `x₀`: the start state
+
+The result is `TreeViewTerminal G opened π x₀`. -/
 theorem treeView_terminal (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K)
     (x₀ : X) : TreeViewTerminal G opened π x₀ := by
   intro hG hπ q h hq
@@ -653,6 +1010,17 @@ theorem treeView_terminal (G : EventGameForm S X K) (opened : S.M → Bool) (π 
 section Pos
 
 omit [DecidableEq K] [DecidableEq X] in
+/-- a weighted list without negative weights gives every point a weight `≥ 0`.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the ordered field of the weights
+* `α`: the points
+* `[DecidableEq α]`: the equality test of points that `weight` needs
+* `d`: the weighted list
+* `hd`: the hypothesis that `d` has no negative weight
+* `a`: the point
+
+The result is `0 ≤ d.weight a`. -/
 theorem weight_nonneg {α : Type} [DecidableEq α] {d : FinDist K α} (hd : d.NonNeg) (a : α) :
     0 ≤ d.weight a := by
   unfold FinDist.weight
@@ -662,7 +1030,19 @@ theorem weight_nonneg {α : Type} [DecidableEq α] {d : FinDist K α} (hd : d.No
   exact hd p (List.mem_filter.1 hp).1
 
 omit [DecidableEq X] in
-/-- the canonical form of non-negative weights lists positive weights only -/
+/-- the canonical form of non-negative weights lists positive weights only.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq K]`: the ordered field of
+  the weights and its equality test
+* `α`: the points
+* `[DecidableEq α]`: the equality test of points
+* `d`: the weighted list
+* `hd`: the hypothesis that `d` has no negative weight
+* `p`: the entry, a point with its weight
+* `hp`: the hypothesis that `p` is an entry of `d.normal`
+
+The result is `0 < p.2`. -/
 theorem pos_of_mem_normal {α : Type} [DecidableEq α] {d : FinDist K α} (hd : d.NonNeg)
     {p : α × K} (hp : p ∈ d.normal.entries) : 0 < p.2 := by
   simp only [FinDist.normal, List.mem_map, List.mem_dedup] at hp
@@ -671,6 +1051,16 @@ theorem pos_of_mem_normal {α : Type} [DecidableEq α] {d : FinDist K α} (hd : 
     (Ne.symm ((FinDist.mem_support_iff_weight d hd a).1 (by convert ha)))
 
 omit [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- `mkChance` keeps "no branch of probability zero" from the default and the subtrees.
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
+* `[Field K]`, `[LinearOrder K]`: the arithmetic and the order of the weights
+* `d`: the default tree
+* `hd`: the hypothesis `posB d = true`
+* `l`: the list of (weight, subtree) pairs
+
+With the unnamed hypothesis that every pair of `l` has a positive weight and a subtree with
+`posB`, the result is `posB (mkChance d l) = true`. -/
 theorem mkChance_posB {d : Responsibility.GTree Sg O K} (hd : posB d = true) :
     ∀ l : List (K × Responsibility.GTree Sg O K), (∀ p ∈ l, 0 < p.1 ∧ posB p.2 = true) →
       posB (mkChance d l) = true
@@ -688,6 +1078,16 @@ theorem mkChance_posB {d : Responsibility.GTree Sg O K} (hd : posB d = true) :
       exact ⟨fun i _ => (key i).1, fun i _ => (key i).2⟩
 
 omit [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- `mkAmbiguity` keeps "no branch of probability zero" from the default and the subtrees.
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
+* `[Field K]`, `[LinearOrder K]`: the arithmetic and the order of the weights
+* `d`: the default tree
+* `hd`: the hypothesis `posB d = true`
+* `l`: the list of subtrees
+
+With the unnamed hypothesis that every tree of `l` has `posB`, the result is
+`posB (mkAmbiguity d l) = true`. -/
 theorem mkAmbiguity_posB {d : Responsibility.GTree Sg O K} (hd : posB d = true) :
     ∀ l : List (Responsibility.GTree Sg O K), (∀ t ∈ l, posB t = true) →
       posB (mkAmbiguity d l) = true
@@ -701,6 +1101,23 @@ theorem mkAmbiguity_posB {d : Responsibility.GTree Sg O K} (hd : posB d = true) 
       | none => exact hd
       | some x => exact h x (List.mem_of_getElem? hx)
 
+/-- the unfolding of a well-formed model under a policy has no branch of probability zero, for every
+fuel, history and state.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq K]`, `[DecidableEq X]`:
+  the ordered field of the weights and the equality tests
+* `G`: the finite model
+* `opened`: the opened movers
+* `π`: the profile of the closed movers
+* `hG`: the hypothesis that `G` is well formed
+* `hπ`: the hypothesis that `π` is a policy
+* `occ`: the labels of the tree signature
+* `n`: the fuel
+* `h`: the history so far
+* `x`: the current state
+
+The result is `posB (unfold G opened π occ n h x) = true`. -/
 theorem unfold_posB (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K)
     (hG : G.WF) (hπ : π.IsPolicy) (occ : List S.Label) :
     ∀ n h x, posB (unfold G opened π occ n h x) = true
@@ -762,7 +1179,17 @@ theorem unfold_posB (G : EventGameForm S X K) (opened : S.M → Bool) (π : Prof
 end Pos
 
 /-- the view of a well-formed model under a profile that is a policy has no branch of probability
-zero -/
+zero.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq K]`, `[DecidableEq X]`:
+  the ordered field of the weights and the equality tests
+* `G`: the finite model
+* `opened`: the opened movers
+* `π`: the profile of the closed movers
+* `x₀`: the start state
+
+The result is `TreeViewPosProb G opened π x₀`. -/
 theorem treeView_posProb (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K)
     (x₀ : X) : TreeViewPosProb G opened π x₀ :=
   fun hG hπ => unfold_posB G opened π hG hπ _ _ _ _
@@ -771,16 +1198,40 @@ theorem treeView_posProb (G : EventGameForm S X K) (opened : S.M → Bool) (π :
 
 section WFView
 
-/-- every decision label of the tree satisfies `Q` -/
+/-- every decision label of the tree satisfies `Q`.
+Mathematically `∀ decision nodes v of t, Q(label(v))`.
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes of `t`
+* `Q`: the property of labels
+* `t`: the tree whose labels are tested
+
+The result is the proposition that every position `q` of `t` whose subtree is a decision node
+with label `y` has `Q y`. -/
 def AllLabels (Q : Sg.Y → Prop) (t : Responsibility.GTree Sg O K) : Prop :=
   ∀ (q : Responsibility.Path t) (y : Sg.Y), q.subtree.label? = some y → Q y
 
 omit [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- `AllLabels` is monotone in the property.
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
+* `Q`, `Q'`: the weaker and the stronger property of labels
+* `t`: the tree
+* `h`: the hypothesis `AllLabels Q t`
+* `hQ`: the hypothesis that `Q` implies `Q'`
+
+The result is `AllLabels Q' t`. -/
 theorem AllLabels.mono {Q Q' : Sg.Y → Prop} {t : Responsibility.GTree Sg O K}
     (h : AllLabels Q t) (hQ : ∀ y, Q y → Q' y) : AllLabels Q' t :=
   fun q y hq => hQ y (h q y hq)
 
 omit [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- an outcome node has no labels, so it satisfies `AllLabels Q` for every `Q`.
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
+* `Q`: the property of labels
+* `o`: the outcome of the node
+
+The result is `AllLabels Q (.outcome o)`. -/
 theorem allLabels_outcome {Q : Sg.Y → Prop} {o : O} :
     AllLabels (K := K) Q (.outcome o) := by
   intro q y hq
@@ -789,6 +1240,17 @@ theorem allLabels_outcome {Q : Sg.Y → Prop} {o : O} :
   | cons s q => cases s
 
 omit [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- `mkChance` keeps `AllLabels Q` from the default and the subtrees.
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
+* `[Field K]`: the arithmetic of the weights
+* `Q`: the property of labels
+* `d`: the default tree
+* `hd`: the hypothesis `AllLabels Q d`
+* `l`: the list of (weight, subtree) pairs
+
+With the unnamed hypothesis that every subtree of `l` satisfies `AllLabels Q`, the result is
+`AllLabels Q (mkChance d l)`. -/
 theorem mkChance_allLabels {Q : Sg.Y → Prop} {d : Responsibility.GTree Sg O K}
     (hd : AllLabels Q d) :
     ∀ l : List (K × Responsibility.GTree Sg O K), (∀ p ∈ l, AllLabels Q p.2) →
@@ -811,6 +1273,16 @@ theorem mkChance_allLabels {Q : Sg.Y → Prop} {d : Responsibility.GTree Sg O K}
               exact key r y hr
 
 omit [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- `mkAmbiguity` keeps `AllLabels Q` from the default and the subtrees.
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
+* `Q`: the property of labels
+* `d`: the default tree
+* `hd`: the hypothesis `AllLabels Q d`
+* `l`: the list of subtrees
+
+With the unnamed hypothesis that every tree of `l` satisfies `AllLabels Q`, the result is
+`AllLabels Q (mkAmbiguity d l)`. -/
 theorem mkAmbiguity_allLabels {Q : Sg.Y → Prop} {d : Responsibility.GTree Sg O K}
     (hd : AllLabels Q d) :
     ∀ l : List (Responsibility.GTree Sg O K), (∀ t ∈ l, AllLabels Q t) →
@@ -833,6 +1305,16 @@ theorem mkAmbiguity_allLabels {Q : Sg.Y → Prop} {d : Responsibility.GTree Sg O
               exact key r y hr
 
 omit [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- a decision node satisfies `AllLabels Q` if its label and all its successors do.
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
+* `Q`: the property of labels
+* `y`: the label of the decision node
+* `child`: the successors, one for each action of `y`
+* `hy`: the hypothesis `Q y`
+* `h`: the hypothesis that every successor `child a` satisfies `AllLabels Q`
+
+The result is `AllLabels Q (.decision y child)`. -/
 theorem decision_allLabels {Q : Sg.Y → Prop} {y : Sg.Y}
     {child : Sg.Act y → Responsibility.GTree Sg O K} (hy : Q y)
     (h : ∀ a, AllLabels Q (child a)) : AllLabels Q (.decision y child) := by
@@ -848,7 +1330,14 @@ theorem decision_allLabels {Q : Sg.Y → Prop} {y : Sg.Y}
 
 omit [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
 /-- a label that no position carries is counted zero times (the library proves the count
-decomposition in `Results/TIsoBase.lean`, 21 modules; plan rule 28) -/
+decomposition in `Results/TIsoBase.lean`, 21 modules; plan rule 28).
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
+* `y`: the label
+* `t`: the tree
+
+With the unnamed hypothesis that no decision node of `t` has the label `y`
+(`AllLabels (· ≠ y) t`), the result is `positionsWithLabel y t = []`. -/
 theorem positionsWithLabel_eq_nil {y : Sg.Y} :
     ∀ t : Responsibility.GTree Sg O K, AllLabels (fun y' => y' ≠ y) t →
       Responsibility.positionsWithLabel y t = []
@@ -872,6 +1361,16 @@ theorem positionsWithLabel_eq_nil {y : Sg.Y} :
       rfl
 
 omit [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- `mkChance` builds a well-formed tree from well-formed parts and weights of a probability.
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
+* `[Field K]`, `[LinearOrder K]`: the arithmetic and the order of the weights
+* `d`: the default tree
+* `hd`: the hypothesis that `d` is well formed
+* `l`: the list of (weight, subtree) pairs
+
+With the unnamed hypotheses that every pair of `l` has a weight `≥ 0` and a well-formed subtree,
+and that the weights sum to 1, the result is `(mkChance d l).WF`. -/
 theorem mkChance_wf {d : Responsibility.GTree Sg O K} (hd : d.WF) :
     ∀ l : List (K × Responsibility.GTree Sg O K), (∀ p ∈ l, 0 ≤ p.1 ∧ p.2.WF) →
       (l.map Prod.fst).sum = 1 → (mkChance d l).WF
@@ -899,6 +1398,16 @@ theorem mkChance_wf {d : Responsibility.GTree Sg O K} (hd : d.WF) :
         exact (h _ (List.get_mem _ _)).2
 
 omit [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- `mkAmbiguity` builds a well-formed tree from well-formed parts.
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
+* `[Field K]`, `[LinearOrder K]`: the arithmetic and the order that `WF` reads
+* `d`: the default tree
+* `hd`: the hypothesis that `d` is well formed
+* `l`: the list of subtrees
+
+With the unnamed hypothesis that every tree of `l` is well formed, the result is
+`(mkAmbiguity d l).WF`. -/
 theorem mkAmbiguity_wf {d : Responsibility.GTree Sg O K} (hd : d.WF) :
     ∀ l : List (Responsibility.GTree Sg O K), (∀ t ∈ l, t.WF) → (mkAmbiguity d l).WF
   | [], _ => hd
@@ -913,13 +1422,30 @@ theorem mkAmbiguity_wf {d : Responsibility.GTree Sg O K} (hd : d.WF) :
       | some x => exact h x (List.mem_of_getElem? hx)
 
 omit [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq X] in
-/-- the weights of the canonical form sum to the mass -/
+/-- the weights of the canonical form sum to the mass.
+
+* `K`: the scalars
+* `[Field K]`, `[DecidableEq K]`: the arithmetic and the equality test of the weights
+* `α`: the points
+* `[DecidableEq α]`: the equality test of points that the canonical form needs
+* `d`: the weighted list
+
+The result is `(d.normal.entries.map Prod.snd).sum = d.mass`. -/
 theorem normal_sum {α : Type} [DecidableEq α] (d : FinDist K α) :
     (d.normal.entries.map Prod.snd).sum = d.mass := by
   show d.normal.mass = d.mass
   rw [← FinDist.mass_toFinsupp, FinDist.toFinsupp_normal, FinDist.mass_toFinsupp]
 
 omit [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- the decision labels of a concatenation are the concatenation of the decision labels.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `G`: the event game form
+* `opened`: the opened movers
+* `h₁`, `h₂`: the first and the second part of the history
+
+The result is `G.decisionLabels opened (h₁ ++ h₂) = G.decisionLabels opened h₁ ++
+G.decisionLabels opened h₂`. -/
 theorem decisionLabels_append (G : EventGameForm S X K) (opened : S.M → Bool)
     (h₁ h₂ : List (Move S X)) :
     G.decisionLabels opened (h₁ ++ h₂) =
@@ -927,12 +1453,33 @@ theorem decisionLabels_append (G : EventGameForm S X K) (opened : S.M → Bool)
   simp [EventGameForm.decisionLabels]
 
 omit [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- a decision move puts its label in front of the decision labels.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `G`: the event game form
+* `opened`: the opened movers
+* `m`: the first move
+* `h`: the rest of the history
+* `hd`: the hypothesis that `m` is a decision move for `opened`
+
+The result is `G.decisionLabels opened (m :: h) = G.labelOf m :: G.decisionLabels opened h`. -/
 theorem decisionLabels_cons_of (G : EventGameForm S X K) (opened : S.M → Bool) (m : Move S X)
     (h : List (Move S X)) (hd : G.isDecision opened m.e m.y = true) :
     G.decisionLabels opened (m :: h) = G.labelOf m :: G.decisionLabels opened h := by
   simp [EventGameForm.decisionLabels, hd]
 
 omit [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- a decision label of a history stays one when a move is put in front.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `G`: the event game form
+* `opened`: the opened movers
+* `m`: the move put in front
+* `h`: the history
+* `l`: the label
+* `hl`: the hypothesis that `l` is a decision label of `h`
+
+The result is `l ∈ G.decisionLabels opened (m :: h)`. -/
 theorem mem_decisionLabels_cons (G : EventGameForm S X K) (opened : S.M → Bool) (m : Move S X)
     {h : List (Move S X)} {l : S.Label} (hl : l ∈ G.decisionLabels opened h) :
     l ∈ G.decisionLabels opened (m :: h) := by
@@ -941,6 +1488,19 @@ theorem mem_decisionLabels_cons (G : EventGameForm S X K) (opened : S.M → Bool
   exact ⟨m', ⟨Or.inr hm', hd⟩, rfl⟩
 
 omit [IsStrictOrderedRing K] [DecidableEq K] [DecidableEq X] in
+/-- `mkChance_wf` and `mkChance_allLabels` together.
+
+* `K`, `Sg`, `O`: the scalars, the tree signature and the outcomes
+* `[Field K]`, `[LinearOrder K]`: the arithmetic and the order of the weights
+* `Q`: the property of labels
+* `d`: the default tree
+* `hd`: the hypothesis that `d` is well formed and satisfies `AllLabels Q`
+* `l`: the list of (weight, subtree) pairs
+* `h`: the hypothesis that every pair of `l` has a weight `≥ 0` and a well-formed subtree that
+  satisfies `AllLabels Q`
+* `hs`: the hypothesis that the weights of `l` sum to 1
+
+The result is `(mkChance d l).WF ∧ AllLabels Q (mkChance d l)`. -/
 theorem mkChance_wfl {Q : Sg.Y → Prop} {d : Responsibility.GTree Sg O K}
     (hd : d.WF ∧ AllLabels Q d) (l : List (K × Responsibility.GTree Sg O K))
     (h : ∀ p ∈ l, 0 ≤ p.1 ∧ p.2.WF ∧ AllLabels Q p.2) (hs : (l.map Prod.fst).sum = 1) :
@@ -948,11 +1508,44 @@ theorem mkChance_wfl {Q : Sg.Y → Prop} {d : Responsibility.GTree Sg O K}
   ⟨mkChance_wf hd.1 l (fun p hp => ⟨(h p hp).1, (h p hp).2.1⟩) hs,
     mkChance_allLabels hd.2 l fun p hp => (h p hp).2.2⟩
 
-/-- the label is a decision label of a history that extends `h` -/
+/-- the label is a decision label of a history that extends `h`.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Field K]`: the arithmetic of the weights
+* `G`: the finite model
+* `opened`: the opened movers
+* `x₀`: the start state
+* `occ`: the labels of the tree signature
+* `h`: the history so far
+* `l`: the label of the tree signature `treeSig S occ`
+
+The result is the proposition `∃ h', G.IsHistory x₀ (h ++ h') ∧ l.1 ∈ G.decisionLabels opened
+h'`. -/
 def ViewLabel (G : EventGameForm S X K) (opened : S.M → Bool) (x₀ : X) (occ : List S.Label)
     (h : List (Move S X)) (l : (treeSig S occ).Y) : Prop :=
   ∃ h', G.IsHistory x₀ (h ++ h') ∧ l.1 ∈ G.decisionLabels opened h'
 
+/-- the unfolding from a history is well formed, and its labels are decision labels of extensions of
+that history.
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq K]`, `[DecidableEq X]`:
+  the ordered field of the weights and the equality tests
+* `G`: the finite model
+* `opened`: the opened movers
+* `π`: the profile of the closed movers
+* `hG`: the hypothesis that `G` is well formed
+* `hπ`: the hypothesis that `π` is a policy
+* `x₀`: the start state
+* `hna`: the label condition: no label recurs among the decision moves of the opened players along a
+  history from `x₀`
+* `n`: the fuel
+* `h`: the history so far
+* `x`: the current state
+
+With the unnamed hypotheses `G.IsHistory x₀ h` and `endState x₀ h = x`, the result is that
+`unfold G opened π (occLabels G opened x₀) n h x` is well formed and satisfies
+`AllLabels (ViewLabel G opened x₀ (occLabels G opened x₀) h)`. -/
 theorem unfold_wf (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K)
     (hG : G.WF) (hπ : π.IsPolicy) (x₀ : X) (hna : G.NoAbsentMindedness opened x₀) :
     ∀ n h x, G.IsHistory x₀ h → EventGameForm.endState x₀ h = x →
@@ -1107,7 +1700,17 @@ end WFView
 
 /-- **the view of a well-formed model under a profile that is a policy is a well-formed tree**, if
 no label
-recurs along a history among the decision moves of the opened players (question D8) -/
+recurs along a history among the decision moves of the opened players (question D8).
+
+* `S`, `X`, `K`: the signature, the states and the scalars of `G`
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq K]`, `[DecidableEq X]`:
+  the ordered field of the weights and the equality tests
+* `G`: the finite model
+* `opened`: the opened movers
+* `π`: the profile of the closed movers
+* `x₀`: the start state
+
+The result is `TreeViewWF G opened π x₀`. -/
 theorem treeView_wf (G : EventGameForm S X K) (opened : S.M → Bool) (π : Profile S K) (x₀ : X) :
     TreeViewWF G opened π x₀ :=
   fun hG hπ hna => (unfold_wf G opened π hG hπ x₀ hna _ [] x₀ trivial rfl).1
@@ -1120,32 +1723,47 @@ namespace Toy
 
 open SafeAgents.Toy
 
-/-- the opened movers: both players (the ambiguity agent always gives ambiguity nodes) -/
+/-- the opened movers: both players (the ambiguity agent always gives ambiguity nodes).
+The result is the indicator on the movers `Mv` (its unnamed argument is the mover): true at `h`
+and `r`. -/
 def opened : Mv → Bool := fun i => decide (i = Mv.h) || decide (i = Mv.r)
 
-/-- only the human opened; the robot is closed by its policy in `prof` -/
+/-- only the human opened; the robot is closed by its policy in `prof`.
+The result is the indicator on the movers `Mv` (its unnamed argument is the mover): true at `h`
+only. -/
 def openedH : Mv → Bool := fun i => decide (i = Mv.h)
 
-/-- the labels of the view: the robot's label at `s1` and the single human label -/
+/-- the labels of the view: the robot's label at `s1` and the single human label.
+It states `occLabels game opened .s0 = [(.eR, .s1), (.eH, .sL)]`, by kernel evaluation.  It has
+no parameters. -/
 theorem toy_occLabels : occLabels game opened .s0 = [(.eR, .s1), (.eH, .sL)] := by
   decide +kernel
 
-/-- the view of the toy model is well formed in the library's sense (by the kernel) -/
+/-- the view of the toy model is well formed in the library's sense (by the kernel).
+It states `(treeView game opened prof .s0).WF`.  It has no parameters. -/
 theorem toy_treeView_wf : (treeView game opened prof .s0).WF := by decide +kernel
 
 /-- the same as an instance of `treeView_wf`; the label condition for the opened players is
-checked by the kernel -/
+checked by the kernel.
+It has no parameters. -/
 theorem toy_treeView_wf_inst : (treeView game opened prof .s0).WF :=
   treeView_wf game opened prof .s0 game_wf prof_isPolicy
     ((game.noAbsentMindednessB_iff game_wf.rank_lt opened .s0).1 (by decide +kernel))
 
-/-- 18 leaves: two selections of the ambiguity agent times nine histories -/
+/-- 18 leaves: two selections of the ambiguity agent times nine histories.
+It states that the positions `q` of the view with `q.outcome?.isSome` are 18, by kernel
+evaluation.  It has no parameters. -/
 theorem toy_treeView_leaves :
     ((allPos (treeView game opened prof .s0)).filter fun q =>
       (Responsibility.Path.outcome? q).isSome).length = 18 := by
   decide +kernel
 
-/-- every leaf is a history of the game form (by the kernel, through `mem_histories`) -/
+/-- every leaf is a history of the game form (by the kernel, through `mem_histories`).
+
+* `q`: the position of the view, with the unnamed hypothesis that it is listed by `allPos`
+* `h`: the outcome at `q`, a list of moves, with the unnamed hypothesis `q.outcome? = some h`
+
+The result is `game.IsHistory .s0 h`. -/
 theorem toy_treeView_leaves_hist :
     ∀ q ∈ allPos (treeView game opened prof .s0), ∀ h, q.outcome? = some h →
       game.IsHistory .s0 h := by
@@ -1158,7 +1776,9 @@ theorem toy_treeView_leaves_hist :
   rw [hh] at hq'
   exact ((game.mem_histories _ _ h).1 (of_decide_eq_true hq')).1
 
-/-- the view has no unary node and no branch of probability zero (by the kernel) -/
+/-- the view has no unary node and no branch of probability zero (by the kernel).
+It states `noUnaryB = true` and `posB = true` for the view, by kernel evaluation.  It has no
+parameters. -/
 theorem toy_treeView_noUnary_posProb :
     (treeView game opened prof .s0).noUnaryB = true ∧
       posB (treeView game opened prof .s0) = true := by

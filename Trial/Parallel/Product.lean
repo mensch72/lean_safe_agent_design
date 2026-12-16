@@ -73,26 +73,97 @@ variable [NoWait D] (G₁ : EventGameForm S₁ X₁ K D) (G₂ : EventGameForm S
   (μ : S₁.M → S₂.M) (κ : S₂.M → S₁.M) (fixed : K → D) (t₁ τ₁ : X₁ → K) (t₂ τ₂ : X₂ → K)
 
 /-- **the rank law of the product**, from those of the components; the matching of the second
-component's owners makes the product's menus the components' menus -/
+component's owners makes the product's menus the components' menus
+
+* `S₁`, `S₂`, `X₁`, `X₂`: the signatures and the states of the two components
+* `K`, `D`: the scalars and the laws of waiting times
+* `[Ring K]`, `[LinearOrder K]`: the times are subtracted and compared (the race)
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (pending draws)
+* `[NoWait D]`: the law of no wait in `D`
+* `G₁`, `G₂`: the two forms
+* `μ`: the match in `S₂` of each mover of the product, whose information it reads there
+* `κ`: the owner in the product of each mover of `S₂`
+* `fixed`: the law in `D` of a fixed duration
+* `t₁`, `τ₁`: the times and event times of component 1
+* `t₂`, `τ₂`: the times and event times of component 2
+* `hm`: every owner of a draw of `G₂` is matched back to itself (`ParMatched`)
+* `h₁`, `h₂`: the rank laws of `G₁` and `G₂`
+
+The result is the rank law of `parA G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂` (open, `sorry`). -/
 theorem parA_rankLaw (hm : ParMatched G₂ μ κ) (h₁ : G₁.RankLaw) (h₂ : G₂.RankLaw) :
     (parA G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂).RankLaw := by
   sorry
 
-/-- **the time is in the state of the product**, from the sub-move clauses of the components -/
+/-- **the time is in the state of the product**, from the sub-move clauses of the components
+
+* `S₁`, `S₂`, `X₁`, `X₂`: the signatures and the states of the two components
+* `K`, `D`: the scalars and the laws of waiting times
+* `[Ring K]`, `[LinearOrder K]`: the times are subtracted and compared
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared
+* `[NoWait D]`: the law of no wait in `D`
+* `G₁`, `G₂`: the two forms
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `fixed`: the law in `D` of a fixed duration
+* `t₁`, `τ₁`: the times and event times of component 1
+* `t₂`, `τ₂`: the times and event times of component 2
+* `hm`: every owner of a draw of `G₂` is matched back to itself
+* `h₁`, `h₂`: the time is in the states of `G₁` and of `G₂` (`TimeInState`)
+
+The result is `TimeInState fixed (parTime t₁ t₂)` for the product (open, `sorry`). -/
 theorem parA_timeInState (hm : ParMatched G₂ μ κ) (h₁ : G₁.TimeInState fixed t₁)
     (h₂ : G₂.TimeInState fixed t₂) :
     (parA G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂).TimeInState fixed (parTime t₁ t₂) := by
   sorry
 
 /-- **no play of the product ends inside an event**, from the same property of the components and
-the event times of component 1 (which keep a joint event's stored times in order) -/
+the event times of component 1 (which keep a joint event's stored times in order)
+
+* `S₁`, `S₂`, `X₁`, `X₂`: the signatures and the states of the two components
+* `K`, `D`: the scalars and the laws of waiting times
+* `[Ring K]`, `[LinearOrder K]`: the times are subtracted and compared
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared
+* `[NoWait D]`: the law of no wait in `D`
+* `G₁`, `G₂`: the two forms
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `fixed`: the law in `D` of a fixed duration
+* `t₁`, `τ₁`: the times and event times of component 1
+* `t₂`, `τ₂`: the times and event times of component 2
+* `hm`: every owner of a draw of `G₂` is matched back to itself
+* `h₁`, `h₂`: every play of `G₁`, of `G₂`, ends with a waypoint move (`WaypointBeforeEnd`)
+* `he₁`: `t₁`, `τ₁` are event times of `G₁` (`EventTimes`)
+
+The result is `WaypointBeforeEnd` for the product (open, `sorry`). -/
 theorem parA_waypointBeforeEnd (hm : ParMatched G₂ μ κ) (h₁ : G₁.WaypointBeforeEnd)
     (h₂ : G₂.WaypointBeforeEnd) (he₁ : EventTimes G₁ t₁ τ₁) :
     (parA G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂).WaypointBeforeEnd := by
   sorry
 
 /-- **the laws of the product**, from those of the components, the matching, the event times and
-the well-formedness of fixed durations that are not negative and of no wait -/
+the well-formedness of fixed durations that are not negative and of no wait
+
+* `S₁`, `S₂`, `X₁`, `X₂`: the signatures and the states of the two components
+* `K`, `D`: the scalars and the laws of waiting times
+* `[Ring K]`, `[LinearOrder K]`: the times are subtracted and compared
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared
+* `[NoWait D]`: the law of no wait in `D`
+* `G₁`, `G₂`: the two forms
+* `fixed`: the law in `D` of a fixed duration
+* `t₁`, `τ₁`: the times and event times of component 1
+* `t₂`, `τ₂`: the times and event times of component 2
+* `[IsOrderedRing K]`: the order is compatible with the arithmetic
+* `[WaitWF D]`: the well-formedness of the laws of waiting times
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
+* `hm`: every owner of a draw of `G₂` is matched back to itself
+* `hfix`: the law of every fixed duration `d ≥ 0` is well formed
+* `hnone`: the law of no wait is well formed
+* `hG₁`, `hG₂`: the two forms are well formed
+* `he₁`, `he₂`: `t₁`, `τ₁` and `t₂`, `τ₂` are event times of `G₁` and `G₂`
+
+The result is `(parA G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂).WF` (open, `sorry`). -/
 theorem parA_wf [IsOrderedRing K] [WaitWF D] {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M}
     (hμ : GameSig.IsMatching S₁ S₂ μ κ) (hm : ParMatched G₂ μ κ)
     (hfix : ∀ d, 0 ≤ d → WaitWF.WF (fixed d)) (hnone : WaitWF.WF (NoWait.noWait : D))

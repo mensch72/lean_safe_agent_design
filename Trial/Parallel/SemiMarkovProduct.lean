@@ -43,7 +43,37 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq X₁] [D
 
 /-- **the race product does not lead out of the SemiMarkov domain**, for timed members, along a
 matching that sends the robot to the robot and the counted humans to the counted humans in their
-order, with the start states `parStart` -/
+order, with the start states `parStart`
+
+* `S₁`, `S₂`: the signatures of the two components
+* `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
+* `X₁`, `X₂`: the states of the two components
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars form a linearly ordered
+  field; the race compares and subtracts times
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (the pending draws of
+  the race product)
+* `W₁`, `W₂`: the world models of the two components
+* `H₁`, `H₂`: the records of the two components, whose goal families are goal sets with volume
+* `r₁`, `r₂`: the robots of the two components
+* `humans₁`, `humans₂`: the counted humans of the two components
+* `start₁`, `start₂`: the start states of the two components
+* `t₁`, `τ₁`: the times and event times of component 1, in the scalars
+* `t₂`, `τ₂`: the times and event times of component 2, in the scalars
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `h₁`, `h₂`: the components are members of the SemiMarkov domain (`IsSemiMarkov`)
+* `ht₁`, `ht₂`: the components are timed with `t₁`, `τ₁` and with `t₂`, `τ₂`
+  (`Timed WaitLaw.fixed`)
+* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
+* `hm`: every owner of a draw of `W₂` is matched back to itself (`ParMatched`)
+* `hr`: the robot is sent to the robot, `μ r₁ = r₂`
+* `hh`: the counted humans are sent to the counted humans in their order,
+  `humans₁.map μ = humans₂`
+
+The result is `IsSemiMarkov` of the product world model `W₁.par W₂ μ κ t₁ τ₁ t₂ τ₂` and record
+`HumanModel.par μ κ H₁ H₂`, with robot `r₁`, counted humans `humans₁` and start states `parStart`
+(open, `sorry`). -/
 theorem parA_isSemiMarkov (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁)
     (ht₁ : W₁.toEventGameForm.Timed WaitLaw.fixed t₁ τ₁)
     (h₂ : IsSemiMarkov W₂ H₂ r₂ humans₂ start₂)
@@ -53,7 +83,33 @@ theorem parA_isSemiMarkov (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁
   sorry
 
 /-- **the race product of timed members is timed**, with the later of the two times and the
-winner's event time -/
+winner's event time
+
+* `S₁`, `S₂`: the signatures of the two components
+* `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
+* `X₁`, `X₂`: the states of the two components
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars form a linearly ordered
+  field; the race compares and subtracts times
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (the pending draws of
+  the race product)
+* `W₁`, `W₂`: the world models of the two components
+* `H₁`, `H₂`: the records of the two components, whose goal families are goal sets with volume
+* `r₁`, `r₂`: the robots of the two components
+* `humans₁`, `humans₂`: the counted humans of the two components
+* `start₁`, `start₂`: the start states of the two components
+* `t₁`, `τ₁`: the times and event times of component 1, in the scalars
+* `t₂`, `τ₂`: the times and event times of component 2, in the scalars
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `h₁`, `h₂`: the components are members of the SemiMarkov domain (`IsSemiMarkov`)
+* `ht₁`, `ht₂`: the components are timed with `t₁`, `τ₁` and with `t₂`, `τ₂`
+  (`Timed WaitLaw.fixed`)
+* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
+* `hm`: every owner of a draw of `W₂` is matched back to itself (`ParMatched`)
+
+The result is `Timed WaitLaw.fixed (parTime t₁ t₂) (parEventTime t₁ τ₁ t₂ τ₂)` for the form of
+`W₁.par W₂ μ κ t₁ τ₁ t₂ τ₂` (open, `sorry`). -/
 theorem parA_timed (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁)
     (ht₁ : W₁.toEventGameForm.Timed WaitLaw.fixed t₁ τ₁)
     (h₂ : IsSemiMarkov W₂ H₂ r₂ humans₂ start₂)
@@ -64,7 +120,43 @@ theorem parA_timed (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁)
   sorry
 
 /-- **weak coverage of the product under goal persistence**, at the start states with no pending
-draw and both components at start states, as `parA_weak_of_persistent` -/
+draw and both components at start states, as `parA_weak_of_persistent`
+
+* `S₁`, `S₂`: the signatures of the two components
+* `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
+* `X₁`, `X₂`: the states of the two components
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars form a linearly ordered
+  field; the race compares and subtracts times
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (the pending draws of
+  the race product)
+* `W₁`, `W₂`: the world models of the two components
+* `H₁`, `H₂`: the records of the two components, whose goal families are goal sets with volume
+* `r₁`, `r₂`: the robots of the two components
+* `humans₁`, `humans₂`: the counted humans of the two components
+* `start₁`, `start₂`: the start states of the two components
+* `t₁`, `τ₁`: the times and event times of component 1, in the scalars
+* `t₂`, `τ₂`: the times and event times of component 2, in the scalars
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `h₁`, `h₂`: the components are members of the SemiMarkov domain (`IsSemiMarkov`)
+* `ht₁`, `ht₂`: the components are timed with `t₁`, `τ₁` and with `t₂`, `τ₂`
+  (`Timed WaitLaw.fixed`)
+* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
+* `hm`: every owner of a draw of `W₂` is matched back to itself (`ParMatched`)
+* `hr`: the robot is sent to the robot, `μ r₁ = r₂`
+* `hh`: the counted humans are sent to the counted humans in their order,
+  `humans₁.map μ = humans₂`
+* `hp₁`, `hp₂`: the goals of the counted humans are persistent in each component
+  (`GoalsPersistent`)
+* `π₁`, `π₂`: the own profiles of the two components
+* `hπ₁`, `hπ₂`: they are policies (`Profile.IsPolicy`)
+* `hw₁`, `hw₂`: weak coverage of each component at its start states under its profile
+  (`WeakCoverage`)
+
+The result is `WeakCoverage` of the product `W₁.par W₂ μ κ t₁ τ₁ t₂ τ₂`, the record
+`HumanModel.par μ κ H₁ H₂` and the profile `Profile.par S₁ S₂ κ π₁ π₂` for `humans₁` at the start
+states `parFreshStart start₁ start₂` (open, `sorry`). -/
 theorem parA_weak_of_persistent' (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁)
     (ht₁ : W₁.toEventGameForm.Timed WaitLaw.fixed t₁ τ₁)
     (h₂ : IsSemiMarkov W₂ H₂ r₂ humans₂ start₂)
@@ -77,7 +169,50 @@ theorem parA_weak_of_persistent' (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ s
       (Profile.par S₁ S₂ κ π₁ π₂) humans₁ (parFreshStart start₁ start₂) := by
   sorry
 
-/-- **a component without events**, as `parA_static_cap`, for every weight of the laws -/
+/-- **a component without events**, as `parA_static_cap`, for every weight of the laws
+
+* `S₁`, `S₂`: the signatures of the two components
+* `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
+* `X₁`, `X₂`: the states of the two components
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars form a linearly ordered
+  field; the race compares and subtracts times
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (the pending draws of
+  the race product)
+* `W₁`, `W₂`: the world models of the two components
+* `H₁`, `H₂`: the records of the two components, whose goal families are goal sets with volume
+* `r₁`, `r₂`: the robots of the two components
+* `humans₁`, `humans₂`: the counted humans of the two components
+* `start₁`, `start₂`: the start states of the two components
+* `t₁`, `τ₁`: the times and event times of component 1, in the scalars
+* `t₂`, `τ₂`: the times and event times of component 2, in the scalars
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `h₁`, `h₂`: the components are members of the SemiMarkov domain (`IsSemiMarkov`)
+* `ht₁`, `ht₂`: the components are timed with `t₁`, `τ₁` and with `t₂`, `τ₂`
+  (`Timed WaitLaw.fixed`)
+* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
+* `hm`: every owner of a draw of `W₂` is matched back to itself (`ParMatched`)
+* `hr`: the robot is sent to the robot, `μ r₁ = r₂`
+* `hh`: the counted humans are sent to the counted humans in their order,
+  `humans₁.map μ = humans₂`
+* `π₁`, `π₂`: the own profiles of the two components
+* `hπ₁`, `hπ₂`: they are policies (`Profile.IsPolicy`)
+* `δ`: the weight of each law of waiting times (any)
+* `h`: the human
+* `hmem`: `h` is counted, `h ∈ humans₁`
+* `g₁`, `g₂`: the goal labels of `h` in component 1 and of `μ h` in component 2; the pair goal is
+  `(g₁, g₂)`
+* `tg₂`: the target states of `g₂`
+* `htg`: the goal `g₂` of `μ h` means reaching `tg₂` (`Meaning.reach`)
+* `x₁`: the state of component 1
+* `x₂`: the state of component 2
+* `hx₂`: `x₂` is terminal in `W₂`
+* `ht`: component 2 is not later than component 1, `t₂ x₂ ≤ t₁ x₁`
+
+The result is the equation `C_h^(g₁, g₂)(x₁, x₂, fresh) = C_h^g₁(x₁) · [tg₂ x₂]`, with `C` the
+capability `HumanModel.cap` under the weights `weight δ` of the moves and the continuation value 0
+(open, `sorry`). -/
 theorem parA_static_cap' (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁)
     (ht₁ : W₁.toEventGameForm.Timed WaitLaw.fixed t₁ τ₁)
     (h₂ : IsSemiMarkov W₂ H₂ r₂ humans₂ start₂)
@@ -96,7 +231,58 @@ theorem parA_static_cap' (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁)
 
 /-- **(PE2) on the SemiMarkov domain**: if component 2 is decided at once at `r` and the next
 event of component 1 has a positive duration `d`, at the same time, the capabilities multiply,
-for every weight that gives the duration 0 the factor 1 -/
+for every weight that gives the duration 0 the factor 1
+
+* `S₁`, `S₂`: the signatures of the two components
+* `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
+* `X₁`, `X₂`: the states of the two components
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars form a linearly ordered
+  field; the race compares and subtracts times
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (the pending draws of
+  the race product)
+* `W₁`, `W₂`: the world models of the two components
+* `H₁`, `H₂`: the records of the two components, whose goal families are goal sets with volume
+* `r₁`, `r₂`: the robots of the two components
+* `humans₁`, `humans₂`: the counted humans of the two components
+* `start₁`, `start₂`: the start states of the two components
+* `t₁`, `τ₁`: the times and event times of component 1, in the scalars
+* `t₂`, `τ₂`: the times and event times of component 2, in the scalars
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `h₁`, `h₂`: the components are members of the SemiMarkov domain (`IsSemiMarkov`)
+* `ht₁`, `ht₂`: the components are timed with `t₁`, `τ₁` and with `t₂`, `τ₂`
+  (`Timed WaitLaw.fixed`)
+* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
+* `hm`: every owner of a draw of `W₂` is matched back to itself (`ParMatched`)
+* `hr`: the robot is sent to the robot, `μ r₁ = r₂`
+* `hh`: the counted humans are sent to the counted humans in their order,
+  `humans₁.map μ = humans₂`
+* `π₁`, `π₂`: the own profiles of the two components
+* `hπ₁`, `hπ₂`: they are policies (`Profile.IsPolicy`)
+* `δ`: the weight of each law of waiting times
+* `hδ0`: `δ` gives the duration 0 the factor 1, `δ (WaitLaw.fixed 0) = 1`
+* `h`: the human
+* `hmem`: `h` is counted, `h ∈ humans₁`
+* `g₁`, `g₂`: the goal labels of `h` in component 1 and of `μ h` in component 2; the pair goal is
+  `(g₁, g₂)`
+* `tg₂`: the target states of `g₂`
+* `htg`: the goal `g₂` of `μ h` means reaching `tg₂` (`Meaning.reach`)
+* `x₁`: the state of component 1
+* `r`: the state of component 2 at which it is decided
+* `d`: the duration of the next event of component 1
+* `hd`: `0 < d`
+* `hr₂`: `W₂` is decided at once at `r` for `tg₂`, with `r` as the only instant state
+  (`DecidedAtOnce`)
+* `hr0`: every pre-event draw `(e, y)` charged by `W₂.pre r` has the event time `τ₂ y = t₂ r`
+  (duration 0)
+* `hx`: the two components are at the same time, `t₁ x₁ = t₂ r`
+* `hx₁`: every pre-event draw `(e, y)` charged by `W₁.pre x₁` has the event time
+  `τ₁ y = t₁ x₁ + d`
+
+The result is the equation `C_h^(g₁, g₂)(x₁, r, fresh) = C_h^g₁(x₁) · C_(μ h)^g₂(r)`, with `C` the
+capability `HumanModel.cap` under the weights `weight δ` of the moves and the continuation value 0
+(open, `sorry`). -/
 theorem parA_decided_cap' (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁)
     (ht₁ : W₁.toEventGameForm.Timed WaitLaw.fixed t₁ τ₁)
     (h₂ : IsSemiMarkov W₂ H₂ r₂ humans₂ start₂)
@@ -119,7 +305,53 @@ theorem parA_decided_cap' (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁
 /-- **(PE1) on the SemiMarkov domain**: for persistent goals, from a pair of states at the same
 time, the capability of the pair goal is at least the product of the capabilities, for the
 standard weight `WaitLaw.discount ω χ` with a factor `χ` that is multiplicative, 1 at 0 and in
-`[0, 1]` on the durations that are not negative -/
+`[0, 1]` on the durations that are not negative
+
+* `S₁`, `S₂`: the signatures of the two components
+* `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
+* `X₁`, `X₂`: the states of the two components
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars form a linearly ordered
+  field; the race compares and subtracts times
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (the pending draws of
+  the race product)
+* `W₁`, `W₂`: the world models of the two components
+* `H₁`, `H₂`: the records of the two components, whose goal families are goal sets with volume
+* `r₁`, `r₂`: the robots of the two components
+* `humans₁`, `humans₂`: the counted humans of the two components
+* `start₁`, `start₂`: the start states of the two components
+* `t₁`, `τ₁`: the times and event times of component 1, in the scalars
+* `t₂`, `τ₂`: the times and event times of component 2, in the scalars
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `h₁`, `h₂`: the components are members of the SemiMarkov domain (`IsSemiMarkov`)
+* `ht₁`, `ht₂`: the components are timed with `t₁`, `τ₁` and with `t₂`, `τ₂`
+  (`Timed WaitLaw.fixed`)
+* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
+* `hm`: every owner of a draw of `W₂` is matched back to itself (`ParMatched`)
+* `hr`: the robot is sent to the robot, `μ r₁ = r₂`
+* `hh`: the counted humans are sent to the counted humans in their order,
+  `humans₁.map μ = humans₂`
+* `π₁`, `π₂`: the own profiles of the two components
+* `hπ₁`, `hπ₂`: they are policies (`Profile.IsPolicy`)
+* `ω`: the discount rate of the standard weight `WaitLaw.discount ω χ`
+* `χ`: its factor of a fixed duration
+* `hχ0`: `χ 0 = 1`
+* `hχmul`: `χ (a + b) = χ a * χ b` for `a, b ≥ 0`
+* `hχ`: `0 ≤ χ d ≤ 1` for `d ≥ 0`
+* `h`: the human
+* `hmem`: `h` is counted, `h ∈ humans₁`
+* `g₁`, `g₂`: the goal labels of `h` in component 1 and of `μ h` in component 2; the pair goal is
+  `(g₁, g₂)`
+* `tg₁`, `tg₂`: the target states of `g₁` and of `g₂`
+* `htg₁`, `htg₂`: `g₁` of `h` means reaching `tg₁`, `g₂` of `μ h` means reaching `tg₂`
+* `hp₁`, `hp₂`: `tg₁` is persistent in `W₁`, `tg₂` in `W₂` (`Persistent`)
+* `x₁`, `x₂`: the states of the two components
+* `hx`: they are at the same time, `t₁ x₁ = t₂ x₂`
+
+The result is the inequality `C_h^g₁(x₁) · C_(μ h)^g₂(x₂) ≤ C_h^(g₁, g₂)(x₁, x₂, fresh)`, with `C`
+the capability `HumanModel.cap` under the weights `weight (WaitLaw.discount ω χ)` and the
+continuation value 0 (open, `sorry`). -/
 theorem parA_pair_ge' (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁)
     (ht₁ : W₁.toEventGameForm.Timed WaitLaw.fixed t₁ τ₁)
     (h₂ : IsSemiMarkov W₂ H₂ r₂ humans₂ start₂)
@@ -156,7 +388,32 @@ variable [Ring K] [LinearOrder K] [IsStrictOrderedRing K]
   {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ} {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M}
 
 /-- **the synchronous product does not lead out of the SemiMarkov domain**, with the first
-component's waits, as `syncProd_isTick`; no time is needed -/
+component's waits, as `syncProd_isTick`; no time is needed
+
+* `S₁`, `S₂`: the signatures of the two components
+* `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
+* `X₁`, `X₂`: the states of the two components
+* `K`: the scalars
+* `[Ring K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars form a linearly ordered
+  ring
+* `W₁`, `W₂`: the world models of the two components
+* `H₁`, `H₂`: the records of the two components, whose goal families are goal sets with volume
+* `r₁`, `r₂`: the robots of the two components
+* `humans₁`, `humans₂`: the counted humans of the two components
+* `start₁`, `start₂`: the start states of the two components
+* `stage₁`, `stage₂`: the number of sub-moves made in the round of each state, in each component
+* `μ`: the match in `S₂` of each mover of `S₁`
+* `κ`: the map back, from the movers of `S₂` to those of `S₁`
+* `h₁`, `h₂`: the components are members of the SemiMarkov domain (`IsSemiMarkov`)
+* `hs₁`, `hs₂`: the components have rounds with these stages (`RoundClauses`)
+* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
+* `hr`: the robot is sent to the robot, `μ r₁ = r₂`
+* `hh`: the counted humans are sent to the counted humans in their order,
+  `humans₁.map μ = humans₂`
+* `hown`: the owners of simultaneous draws are matched (`OwnersMatch`)
+
+The result is `IsSemiMarkov` of `W₁.syncProd W₂ μ stage₁ stage₂` and `HumanModel.prod μ κ H₁ H₂`,
+with robot `r₁`, counted humans `humans₁` and the pairs of start states (open, `sorry`). -/
 theorem syncProd_isSemiMarkov (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁)
     (h₂ : IsSemiMarkov W₂ H₂ r₂ humans₂ start₂) (hs₁ : RoundClauses W₁ r₁ humans₁ stage₁)
     (hs₂ : RoundClauses W₂ r₂ humans₂ stage₂) (hμ : GameSig.IsMatching S₁ S₂ μ κ)
