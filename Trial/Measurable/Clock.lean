@@ -263,7 +263,7 @@ noncomputable def pre : Kernel St (sig.E × St) :=
 
 /-- the landing kernel: the state after the event, at the time of the event
 
-* `x✝`: the event type (there is one)
+Its argument, the event type (there is one), is unnamed and not read.
 
 The result is the deterministic kernel `((b, s), a) ↦ (true, s)`. -/
 noncomputable def land (_ : sig.E) : Kernel (St × sig.A) St :=

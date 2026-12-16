@@ -802,8 +802,8 @@ rule that reads the meaning and an update that respects it (induction on the ran
 * `μ`, `μ'`: two memories
 * `s`, `s'`: two sources of the last move
 
-The result: if `F.bel μ` and `F.bel μ'` denote the same measure, then the values of `θ` at
-`(x, (μ, s))` and at `(x, (μ', s'))` are equal. -/
+The result is the implication: if `F.bel μ` and `F.bel μ'` denote the same measure, then the
+values of `θ` at `(x, (μ, s))` and at `(x, (μ', s'))` are equal. -/
 theorem memValue_congr [Field K] (G : EventGameForm S X K D) (hG : G.RankLaw)
     (𝒰 : UtilFamily S X K D Γ) (own : S.M → Bool) (F : Mind.Filter (Move S X) Mem K Γ)
     (σ : Γ → StatePolicy S X K) (hσ : ∀ θ, (σ θ).OnMenu G)
@@ -865,8 +865,8 @@ reads the meaning and an update that respects it (induction on the rank)
 * `μ`, `μ'`: two memories
 * `s`, `s'`: two sources of the last move
 
-The result: if `F.bel μ` and `F.bel μ'` denote the same measure, then the values of the belief
-form at `(x, (μ, s))` and at `(x, (μ', s'))` are equal. -/
+The result is the implication: if `F.bel μ` and `F.bel μ'` denote the same measure, then the
+values of the belief form at `(x, (μ, s))` and at `(x, (μ', s'))` are equal. -/
 theorem beliefValue_congr [Field K] (G : EventGameForm S X K D) (hG : G.RankLaw)
     (𝒰 : UtilFamily S X K D Γ) (own : S.M → Bool) (F : Mind.Filter (Move S X) Mem K Γ)
     (σ : Γ → StatePolicy S X K) (hσ : ∀ θ, (σ θ).OnMenu G)

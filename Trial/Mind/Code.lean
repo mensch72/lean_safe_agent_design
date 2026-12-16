@@ -99,8 +99,8 @@ structure Learner (Ω C : Type) where
 
 /-- a learner whose codes have a meaning: a filter, with the codes as its memories.
 
-* `Ω`, `C`: the readings and the codes
 * `K`: the scalars of the beliefs
+* `Ω`, `C`: the readings and the codes
 * `Y`: the states that the beliefs are about
 * `L`: the learning update, the filter's update
 * `bel`: the meaning of each code, a belief (a weighted list of states)
@@ -323,7 +323,7 @@ def iidWorld [Semiring K] [DecidableEq Ω] (obs : List Ω) (lik : Θ → Ω → 
 
 /-- the sensor: the event type (the reading drawn is the reading perceived).
 
-* `Θ`, `Ω`: the hypotheses and the readings
+* `Ω`, `Θ`: the readings and the hypotheses
 * `[DecidableEq Ω]`: as `iidSig` asks
 
 The result is a sensor of `iidSig Ω` on the states `Θ × ℕ`. -/
@@ -342,7 +342,7 @@ def iidChance [Semiring K] [DecidableEq Ω] {X : Type} : StatePolicy (iidSig Ω)
 
 /-- the likelihood of a count under ϑ: `∏_{ω ∈ c} lik ϑ ω`, with multiplicity.
 
-* `K`, `Θ`, `Ω`: the scalars, the hypotheses and the readings
+* `K`, `Ω`, `Θ`: the scalars, the readings and the hypotheses
 * `[CommMonoid K]`: the product
 * `lik`: the likelihood of each reading under each hypothesis
 * `θ`: the hypothesis
@@ -356,7 +356,7 @@ the meaning of a count is the prior reweighted by the likelihood of the count, o
 n − |c| readings left.  The belief of `c` is the normalisation of
 `∑_{ϑ ∈ hyps} w(ϑ) · ∏_{ω ∈ c} lik ϑ ω · δ_{(ϑ, n − |c|)}`.
 
-* `K`, `Θ`, `Ω`: the scalars, the hypotheses and the readings
+* `K`, `Ω`, `Θ`: the scalars, the readings and the hypotheses
 * `[Field K]`: the normalisation
 * `hyps`: the listed hypotheses
 * `w`: the prior weight of each hypothesis
@@ -452,7 +452,7 @@ theorem sum_map_ite_eq {α β : Type} [AddCommMonoid β] [DecidableEq α] (l : L
 left: the count gains the reading, scaled by its number of occurrences in the list (and 0 once
 no reading is left).
 
-* `K`, `Θ`, `Ω`: the scalars, the hypotheses and the readings
+* `K`, `Ω`, `Θ`: the scalars, the readings and the hypotheses
 * `[Field K]`, `[DecidableEq Ω]`: the arithmetic, and the test of the reading
 * `hyps`: the listed hypotheses
 * `w`: the prior weights
@@ -544,7 +544,7 @@ theorem isPosteriorOf_normalise_smul [Field K] [LinearOrder K] [IsStrictOrderedR
 /-- **the counts are `IsBayes`** for the model given ϑ (the model after the root; the root
 gives the start belief, `fwd_withRoot`).
 
-* `K`, `Θ`, `Ω`: the scalars, the hypotheses and the readings
+* `K`, `Ω`, `Θ`: the scalars, the readings and the hypotheses
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field
 * `[DecidableEq Ω]`: the test of the reading
 * `hyps`: the listed hypotheses
@@ -632,9 +632,9 @@ def urnStart (N : ℕ) (c : Counts Ω) : Counts Ω × ℕ := (c, N - Multiset.ca
 /-- **`c` refers to `c'`**: `codeOf` reads `c'` at a state reachable in the meaning of `c` from
 its start state.
 
-* `C`: the codes
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of the
   meanings
+* `C`: the codes
 * `[Zero K]`: the 0 of the weights (for the moves, `Succ`)
 * `cs`: the meaning map
 * `start`: the start state of the meaning of each code
@@ -649,8 +649,8 @@ def Refers [Zero K] (cs : CodeSpec C S X K D) (start : C → X) (codeOf : X → 
 
 /-- every code that `c` refers to is below `c` in `lt`.
 
-* `C`: the codes
 * `S`, `X`, `K`, `D`: as in `Refers`
+* `C`: the codes
 * `[Zero K]`: as in `Refers`
 * `cs`: the meaning map
 * `start`: the start state of each code
@@ -705,8 +705,8 @@ theorem not_rel_self_of_wf {lt : C → C → Prop} (wf : WellFounded lt) (c : C)
 
 /-- **under `RefersBelow lt` with `lt` well-founded, no code refers to itself**.
 
-* `C`: the codes
 * `S`, `X`, `K`, `D`: as in `Refers`
+* `C`: the codes
 * `[Zero K]`: as in `Refers`
 * `cs`: the meaning map
 * `start`: the start state of each code
@@ -724,8 +724,8 @@ theorem refers_irrefl_of_wf [Zero K] {cs : CodeSpec C S X K D} {start : C → X}
 
 /-- a code read at its own start state refers to itself (reachability includes the start).
 
-* `C`: the codes
 * `S`, `X`, `K`, `D`: as in `Refers`
+* `C`: the codes
 * `[Zero K]`: as in `Refers`
 * `cs`: the meaning map
 * `start`: the start state of each code

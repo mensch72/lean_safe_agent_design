@@ -122,8 +122,8 @@ def gtAvailable : GTState S X → S.M → Set S.A
 /-- `terminal`: a terminal state, and a pending move that the pre-event kernel does not charge.
 
 * `S`, `X`, `K`: the signature, the states and the scalars of the game form
-* `[Zero K]`: the 0 of the weights (to say what is charged)
 * `G`: the game form
+* `[Zero K]`: the 0 of the weights (to say what is charged)
 
 Applied to a protocol state (the unnamed argument), the result is the proposition that it is
 terminal. -/
@@ -159,8 +159,8 @@ def gtStepLand (e : S.E) (y : X) (a : S.A) : FinDist K (GTState S X) :=
 owner, or, if it gives none (the owner is not opened), the closing profile.
 
 * `S`, `X`, `K`: the signature, the states and the scalars of the game form
-* `[One K]`: the weight 1 of a sure action
 * `G`: the game form, read for the owner's information state
+* `[One K]`: the weight 1 of a sure action
 * `π`: the closing profile
 * `e`: the event type of the pending move
 * `y`: its pre-event state
@@ -177,8 +177,8 @@ def gtActionLaw [One K] (π : Profile S K) (e : S.E) (y : X) (joint : S.M → Op
 pending move the action law bound with the landing kernel.
 
 * `S`, `X`, `K`: the signature, the states and the scalars of the game form
-* `[One K]`, `[Mul K]`: the weight 1 and the product of weights in `bind`
 * `G`: the game form
+* `[One K]`, `[Mul K]`: the weight 1 and the product of weights in `bind`
 * `π`: the closing profile
 
 Applied to a protocol state and a joint action (the unnamed arguments), the result is a weighted

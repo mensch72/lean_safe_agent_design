@@ -954,7 +954,8 @@ theorem aim_all (n : ℕ) (g : ℚ) (k : ℕ) (hk : k < n) :
 * `d`: the number of steps left, less 1
 * `k`: the source state
 
-The result: if `n − k = d + 1`, the aimed value of `n` from `k` is `g ^ (d + 1)`. -/
+The result is the implication: if `n − k = d + 1`, the aimed value of `n` from `k` is
+`g ^ (d + 1)`. -/
 theorem aim_flagged (n : ℕ) (g : ℚ) :
     ∀ d k, n - k = d + 1 → aimValue (chain n (flagged n)) (wt n g) pol .h n k = g ^ (d + 1) := by
   intro d
@@ -1003,7 +1004,7 @@ theorem nextLandings_all (n k : ℕ) :
 * `k`: the source state
 * `fuel`: the fuel
 
-The result: if `n − k = d + 1` and `d + 1 ≤ fuel`, the list is `[n]`. -/
+The result is the implication: if `n − k = d + 1` and `d + 1 ≤ fuel`, the list is `[n]`. -/
 theorem nextLandingsAux_flagged (n : ℕ) :
     ∀ d k fuel, n - k = d + 1 → d + 1 ≤ fuel →
       nextLandingsAux (chain n (flagged n)) fuel k = [n] := by
@@ -1084,8 +1085,8 @@ theorem countKernel_flagged (n : ℕ) (g : ℚ) (k : ℕ) :
 * `d`: the number of steps left
 * `j`: the state
 
-The result: if `n − j = d` and `j ≤ n`, the solution of `V = 1 + k V` at `j` is
-`∑_{i ≤ d} a^i`. -/
+The result is the implication: if `n − j = d` and `j ≤ n`, the solution of `V = 1 + k V` at
+`j` is `∑_{i ≤ d} a^i`. -/
 theorem linSolve_chain (n : ℕ) (a : ℚ) (k : Kern ℚ ℕ ℕ)
     (hk : ∀ j, k j = if j < n then Finsupp.single (j + 1) a else 0) :
     ∀ d j, n - j = d → j ≤ n →

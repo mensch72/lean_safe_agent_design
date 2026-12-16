@@ -528,15 +528,15 @@ def postOf (x : St) : FinDist ℚ Item :=
 
 * `b`: the belief given to the rule
 * `e`: the event type
-* `x✝`: the information state (not read)
+
+The rule also takes an information state, unnamed and not read.
 
 The result is `decideOn b e`. -/
 def tiltRule (b : FinDist ℚ Item) (e : Ev) (_ : St) : FinDist ℚ Act := decideOn b e
 
 /-- **`plainRule`**: the decision on the posterior, which in this model is a function of the world
-state; it does not read the belief it is given
+state; it does not read the belief it is given, its first argument, which is unnamed
 
-* `x✝`: the belief given to the rule (not read)
 * `e`: the event type
 * `x`: the information state, the world state
 
@@ -653,7 +653,7 @@ theorem σ_onMenu (θ : Item) : (σ θ).OnMenu G := by
 * `b`: the information state
 * `a`: the action
 
-The result: if `tiltRule μ e b` charges `a`, then `a ∈ sig.menu e b`. -/
+The result is the implication: if `tiltRule μ e b` charges `a`, then `a ∈ sig.menu e b`. -/
 theorem tiltRule_onMenu : ∀ μ e b a, (tiltRule μ e b).Charges a → a ∈ sig.menu e b :=
   fun μ e _ a h => decideOn_onMenu μ e a h
 
@@ -664,7 +664,7 @@ theorem tiltRule_onMenu : ∀ μ e b a, (tiltRule μ e b).Charges a → a ∈ si
 * `b`: the information state
 * `a`: the action
 
-The result: if `plainRule μ e b` charges `a`, then `a ∈ sig.menu e b`. -/
+The result is the implication: if `plainRule μ e b` charges `a`, then `a ∈ sig.menu e b`. -/
 theorem plainRule_onMenu : ∀ μ e b a, (plainRule μ e b).Charges a → a ∈ sig.menu e b :=
   fun _ e b a h => decideOn_onMenu (postOf b) e a h
 
@@ -1007,8 +1007,8 @@ route M reaches, for every `n`; and the pairs are kept along every move
 * `x`: the world state
 * `μ`: the belief
 
-The result: if `InvM n x μ`, then for every move `m` of `G` from `x`, `InvM n m.dst (tiltStep …
-μ m)` and, after a robot's move, the tilted belief is in `mems n`. -/
+The result is the implication: if `InvM n x μ`, then for every move `m` of `G` from `x`,
+`InvM n m.dst (tiltStep … μ m)` and, after a robot's move, the tilted belief is in `mems n`. -/
 theorem invM_step (n : ℕ) : ∀ x μ, InvM n x μ → ∀ m, G.IsMove m → m.src = x →
     InvM n m.dst (tiltStep G goals own σ μ m) ∧
       (own (sig.owner m.e) = true → tiltStep G goals own σ μ m ∈ mems n) := by

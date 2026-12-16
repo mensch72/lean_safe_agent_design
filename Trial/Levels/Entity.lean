@@ -87,9 +87,9 @@ def RealisesOutcome {D : Type} (Gf : EventGameForm Sf X K D) (Gc : EventGameForm
 * `[Semiring K]`: the sums and products of the kernels
 * `D`: the laws of waiting times of the two forms
 * `Gf`, `Gc`: the fine and the coarse form
+* `δ`: the metric's weight of a law of a waiting time (for example `WaitLaw.discount`)
 * `p`: the state map, the coarse image of each fine state
 * `keep`: the retained fine states (the others are eliminated: inside the members' event)
-* `δ`: the metric's weight of a law of a waiting time (for example `WaitLaw.discount`)
 * `σf`, `σc`: the fine and the coarse state policy
 * `ys`: the retained fine states at which the reading is asked
 
