@@ -384,7 +384,14 @@ NAMED_INST = re.compile(r"^[^\s()\[\]:]+\s*:")
 
 def inst_tokens(t):
     """The names and symbols of an instance type, without brackets, binders and `·`."""
-    return [x for x in re.findall(r"[^\s()\[\]{}·:,]+", t) if x not in ("fun", "↦", "=>")]
+    return [x for x in re.findall(r"[^\s()\[\]{}·:,.]+", t) if x not in ("fun", "↦", "=>")]
+
+
+def inst_class(t):
+    """The class of an instance type, without its namespace (`ProbabilityTheory.IsFiniteKernel`
+    and `IsFiniteKernel` agree)."""
+    head = t.split()[:1]
+    return [head[0].rsplit(".", 1)[-1]] if head else []
 
 
 def parse_argdoc(doc, args, start=0):
@@ -411,8 +418,8 @@ def parse_argdoc(doc, args, start=0):
                 if hit is None:
                     free = [i for i in insts if not entries[i]]
                     exact = [i for i in free if norm(args[i][2]) == inner]
-                    cls = inner.split()[:1]
-                    same = [i for i in insts if norm(args[i][2]).split()[:1] == cls]
+                    cls = inst_class(inner)
+                    same = [i for i in insts if inst_class(norm(args[i][2])) == cls]
                     hit = exact[0] if exact else same[0] if len(same) == 1 else None
                     if hit is None and len(same) > 1:
                         # the source spelling (`(· ∈ Z₁)`) against the printed one

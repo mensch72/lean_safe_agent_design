@@ -22,23 +22,19 @@ Keep this file current: update it whenever the state changes, and push.
   `notes/phase-a-ip-findings.md`, Section 7; and S3K (`brief-s3k.md`), the statements of ruling
   101 (axioms (CD-t), (CF-t), claims, verdict matrix, the nine restated statements; for the
   user's review). Later waves: U2, U6, U9, U10, U13, then U8, U14, then U11 (order in Section 7).
-- **Under way: the retrofit of ruling 102** (docstring lists of every argument, every field
-  and constructor with a docstring; each docstring says what the object is mathematically, as the
-  model docstrings of `Meas`, `Kern`, `Meas.pure`, `Meas.map`, `Meas.expect` do). Agents on
-  disjoint files (private briefs `retrofit-common.md`, `retrofit-assign.md`; progress in private
-  `drafts/task-doc<n>/PROGRESS.md` and `wip.patch`): DOC1 `SafeAgents/Core` (frozen: docstrings
-  only), DOC2 `Models`, `Bridges`, `Examples` (done), DOC3 first half of `Power/Axioms` and
-  `Power/Metrics.lean` (done), DOC4 second half and `Axiomatics` (done), DOC5 `Trial/Power`
-  (done), DOC6 `Trial/Mind`, `Levels`, `CoreSketch`, `Models`, DOC7 `Trial/Resp`, `Steer`,
-  `Aspiration`, DOC8 `Trial/CIRL`, `Measurable`, `Examples`, `Parallel`; DOCFIX corrects the
-  entries of DOC2's and DOC3's files that name no argument (section instances such as
-  `[IsStrictOrderedRing K]` are arguments of a `def` only if its body uses them; list exactly what
-  `#check @Name` shows). Every file passes `scripts/check_doc_only.py` (code tokens equal to
-  `HEAD` after removing comments). The main session gates snapshots in the worktree
-  `/home/user/lsad-gate` and commits them as batches ("Ruling 102 retrofit: batch N"; batches 1
-  to 4 are in). Coverage: `tools/browser/build.py`, then `scripts/check_argdocs.py --counts`
-  (at batch 4: 16,346 of 30,180 arguments without an entry, most in files not yet done; fields of
-  structures in `Prop` are no longer counted as theorems). New code follows ruling 102 at once.
+- **The retrofit of ruling 102 is nearly done** (16 December 2026): every declaration of
+  `SafeAgents` (the frozen core included, docstrings only) and `Trial` has a docstring that says
+  what it is mathematically, one list item per argument with its role, and "The result is …";
+  every field and constructor has its own. Batches 1 to 8 (`3528e4e` … `913b8fc`), each through
+  the gate; `scripts/check_doc_only.py` found no code change in any file. Coverage after batch 8:
+  320 of 27,997 arguments without an entry (mostly variables bound by a leading `∀`, and private
+  lemmas in `Axiomatics`); agent DOCFIN closes them (private `drafts/task-docfin/`). Practice found
+  on the way (private brief `retrofit-common.md`): list exactly what `#check @Name` shows (a `def`
+  takes a section instance only if it uses it); instance entries in source spelling; `∀`-bound
+  variables get entries; generated declarations are exempt. The agents' proposed lines for
+  ruling 102 (these practices; unnamed arguments in prose; `example`s without a list) await the
+  user. Measure with `tools/browser/build.py --out <dir>` (not in a worktree that is reset), then
+  `scripts/check_argdocs.py --decls <dir>/decls.json --counts`. New code follows ruling 102 at once.
 - **Done:** ruling 103, `FirstTheoremIPRound` stated (trial) with its proof from `FirstTheoremIP7S`.
   The user: do not launch the next wave now (15 December 2026).
 - **Open for the user:** the review of `FirstTheoremIPRound` (rule 37); the review of
