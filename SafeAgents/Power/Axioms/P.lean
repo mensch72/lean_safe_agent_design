@@ -24,7 +24,6 @@ the individual powers within the counted humans, of which (P1) speaks.  A value 
 often as humans have it.  In a formula: the multiset `{I_h(s) : h ∈ who}`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
 * `I`: the object of individual power on the Round domain
 * `n`: the number of humans
 * `St`, `Ar`, `Ah`, `Γ`: the states, the robot's actions, the humans' actions, the goal labels
@@ -45,7 +44,7 @@ the aggregate is `v`.  In a formula: `∃ M πr who s` with `Adm 𝒟 M πr`, `w
 not empty, `ipProfile I M πr who s = m` and `P(s) = v`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -68,7 +67,7 @@ aggregate.  A human is the same in two models if it has the same number.  In a f
 with `n` humans each.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -87,7 +86,7 @@ of counted humans, at which every counted human has the same individual power, h
 aggregate.  In a formula: `I_h(s) = I_h(s')` for all `h ∈ who` gives `P(s) = P(s')`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -104,7 +103,7 @@ the same aggregate.  In a formula: `[I_h(s) : h ∈ who] = [I'_h(s') : h ∈ who
 `P(s) = P'(s')`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -126,7 +125,7 @@ dependence for all models, lists of counted humans and states.  In a formula:
 `PPAt m v ∧ PPAt m v' → v = v'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -141,7 +140,7 @@ aggregate.  In a formula: for non-empty `m`, `m'` with `|m'| • m = |m| • m'`
 `PPAt m' v'` give `v = v'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -157,7 +156,7 @@ powers have the same aggregate.  In a formula: in one model `M`, `ipProfile` equ
 `(π₁, who₁, s₁)` and `(π₂, who₂, s₂)` gives equal `P`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -177,7 +176,7 @@ realised profile while the others stay.  In a formula: `PPAt (x ::ₘ r) v`, `PP
 `x < y` give `v < w`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -193,7 +192,7 @@ and if `PPAt m v`, then for every `ε > 0` there is `δ > 0` such that `PPAt m' 
 `NearProfile δ m m'` gives `|v' − v| < ε`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -209,7 +208,7 @@ the others stay.  In a formula: `PPIncreasing I P 𝒟`, and if `PPAt (x ::ₘ r
 `ε > 0` there is `δ > 0` such that `PPAt (y ::ₘ r) w` with `|y − x| < δ` gives `|w − v| < ε`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -229,7 +228,7 @@ aggregates `v₁, v₂` of `z ::ₘ r₁`, `z ::ₘ r₂` and `v₁', v₂'` of 
 `v₁ < v₂ ↔ v₁' < v₂'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -244,7 +243,7 @@ def AxiomP3a (I : RoundIPObject K) (P : RoundPPObject K) (𝒟 : RoundDomain K) 
 /-- **Axiom (P3), reading (P3b)**: as (P3a), for profiles of any sizes.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -262,7 +261,7 @@ every other counted human has the same power at `s₁` as at `s₁'`, and at `s�
 formula: then `P(s₁) < P(s₂) ↔ P(s₁') < P(s₂')`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -289,7 +288,7 @@ under the new law for a goal of the new human it is the old law without a goal. 
 `take_n_* cond'(n, inr g')(s) = joint(s)` for every goal `g'` of the new human.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`: `K` is a field
 * `n`: the number of humans
 * `St`, `Ar`, `Ah`, `Γ`: the states, the robot's actions, the humans' actions, the old goal labels
 * `Γ'`: the goal labels of the new human
@@ -316,7 +315,7 @@ added human has more individual power than `B` at `s`, the aggregate changes by 
 Nothing is assumed about the individual powers of the old humans in the new model.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -340,7 +339,7 @@ the aggregate by less than `ε` once `y` is large enough.  In a formula: if `PPA
 every `ε > 0` there is `B` such that `PPAt (y ::ₘ m) v'` with `y > B` gives `|v' − v| < ε`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -354,7 +353,7 @@ def AxiomP4b (I : RoundIPObject K) (P : RoundPPObject K) (𝒟 : RoundDomain K) 
 what the old humans are believed to do (no `KeepsOldBehaviour`).
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -379,7 +378,7 @@ at `s₁'` and `s₂'`, then `P(s₁) < P(s₁')`.  `s₁, s₂` are states of o
 second, which may be the same.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -402,7 +401,7 @@ aggregate of `m + δ` is below that of `m' + δ`.  In a formula: for `δ < 0`, `
 `Φ(m + δ) < Φ(m' + δ)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -422,7 +421,7 @@ the Round domain.  In a formula: `P(s) < P(s')` gives
 the fixed robot action `ar` and joint action `ah` of the step.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -443,7 +442,7 @@ still `x − δ ≥ y + δ`, with the other powers unchanged, increases the aggr
 `y < x`, `δ > 0`, `y + δ ≤ x − δ`: `Φ(x ::ₘ y ::ₘ r) < Φ((x − δ) ::ₘ (y + δ) ::ₘ r)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -460,7 +459,7 @@ and `s₂`, the other counted humans unchanged, increases the aggregate.  In a f
 and every other counted human has the same power at `s₂` as at `s₁`, then `P(s₁) < P(s₂)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -486,7 +485,7 @@ other human has the same power at the second state as at the first.  In a formul
 `∃ x₁ < x₂, ∀ x₃ > x₂, ∀ r`, `¬ Φ(x₂ ::ₘ x₂ ::ₘ r) < Φ(x₁ ::ₘ x₃ ::ₘ r)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -501,7 +500,7 @@ powers of the other humans.  In a formula: `∀ r, ∃ x₁ < x₂, ∀ x₃ > x
 `¬ Φ(x₂ ::ₘ x₂ ::ₘ r) < Φ(x₁ ::ₘ x₃ ::ₘ r)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -517,7 +516,7 @@ one list of counted humans and two counted humans `h₁ ≠ h₂` by their numbe
 `I_{h₂}(s') = x₃ > x₂` and the other counted humans keep their power, `¬ P(s) < P(s')`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -541,7 +540,7 @@ increasing in each entry and `∃ x₁ < x₂, ∀ x₃ > x₂, ∀ r`,
 `¬ Φ(x₂ ::ₘ x₂ ::ₘ r) < Φ(x₁ ::ₘ x₃ ::ₘ r)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -562,7 +561,7 @@ aggregates.  In a formula: `P_{M₁×M₂}(s₁, s₂) = P_{M₁}(s₁) + P_{M�
 counted, the product policy, and `SameHorizon M₁ M₂ s₁ s₂`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -580,7 +579,7 @@ models with any number of humans.  In a formula: `P_{M₁×M₂}(s₁, s₂) = P
 `who = [h]`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -598,7 +597,7 @@ def AxiomP8b (P : RoundPPObject K) (𝒟 : RoundDomain K) : Prop :=
 not a reading): (P8a) where both components are one-shot at their state.  (P8a) implies it.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -621,7 +620,6 @@ every counted human lies in the same number `k` of goals (`RoundModel.goalCount`
 `M.goalCount h t = k` for every `h ∈ who`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
 * `n`: the number of humans
 * `St`, `Ar`, `Ah`, `Γ`: the states, the robot's actions, the humans' actions, the goal labels
 * `M`: the model of the Round domain
@@ -640,7 +638,7 @@ at two states of one model under one policy, then `P(s, t₂) < P(s', t₂)` in 
 (`RoundModel.prodStatic`).
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -662,7 +660,7 @@ of counted humans have the same change.  In a formula: `P(s, t₂) − P(s) = P'
 the same `k` and the same number of counted humans.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -688,7 +686,7 @@ who is counted, and a static second model, the aggregate of the product
 `P_{M₁⊗M₂}(s₁, t₂) = P_{M₁}(s₁) + P_{M₂}(t₂)`, with the one human `0` counted.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 

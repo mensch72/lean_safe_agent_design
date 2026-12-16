@@ -79,7 +79,7 @@ the capability 1 under every weight (its reach goal has one aim, by the laws of 
 * `X`: the states
 * `K`: the scalars
 * `D`: the type of the laws of waiting times
-* `[Semiring K]`, `[PartialOrder K]`, `[ZeroLEOneClass K]`, `[NeZero (1 : K)]`: an ordered
+* `[Semiring K]`, `[PartialOrder K]`, `[ZeroLEOneClass K]`, `[NeZero 1]`: an ordered
   semiring with `0 < 1`
 * `W`: the world model
 * `H`: the record
@@ -244,6 +244,7 @@ at the draws and a continuation that is not negative
 * `hw`: every weight lies in `[0, 1]`
 * `cont`: the continuation values at terminal states
 * `hc`: every continuation value is `≥ 0`
+* `x`: the state below which the capability is taken
 
 The result: `0 ≤ G.gacBelow w σ g cont x` at every state `x`. -/
 theorem gacBelow_nonneg (hG : G.WF) (hσ : σ.IsPolicyAtDraws G) {w : Move S X → K}
@@ -284,6 +285,8 @@ continuation 0
 * `w`: the weight of every move
 * `hw`: every weight lies in `[0, 1]`
 * `hpos`: every weight of a move of `G` is `> 0`
+* `x`: the state below which both are taken, under the hypothesis (unnamed) that the reach
+  probability below it is `> 0`
 
 The result: at every state `x`, if the reach probability below `x` (weight 1) is `> 0`, then so
 is the capability below `x` with the weights `w`. -/
@@ -573,7 +576,7 @@ and the event times. -/
 * `Γ`: the goal labels, which are also the aims
 * `X`: the states
 * `K`: the scalars
-* `[Ring K]`, `[PartialOrder K]`, `[ZeroLEOneClass K]`, `[NeZero (1 : K)]`: an ordered ring
+* `[Ring K]`, `[PartialOrder K]`, `[ZeroLEOneClass K]`, `[NeZero 1]`: an ordered ring
   with `0 < 1`
 * `W`: the world model
 * `H`: the record
@@ -601,7 +604,7 @@ variable [Ring K] [PartialOrder K] {W : WorldModel S X K}
 * `Γ`: the goal labels, which are also the aims
 * `X`: the states
 * `K`: the scalars
-* `[Ring K]`, `[PartialOrder K]`, `[ZeroLEOneClass K]`, `[NeZero (1 : K)]`: an ordered ring
+* `[Ring K]`, `[PartialOrder K]`, `[ZeroLEOneClass K]`, `[NeZero 1]`: an ordered ring
   with `0 < 1`
 * `W`: the world model
 * `H`: the record

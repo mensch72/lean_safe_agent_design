@@ -347,6 +347,9 @@ state `x` and count `n`.
 * `G`: the form
 * `[Semiring K]`: the arithmetic of the weights
 * `σ`: the state policy
+* `k`: the fuel, the number of moves the path law follows at most
+* `x`: the start state of `G`
+* `n`: the count of the start state of the copy, which starts at `(x, n)`
 
 The result is the equality, for every `k`, `x`, `n`, of the image of the copy's path law under
 dropping the counts with the path law of `G`. -/

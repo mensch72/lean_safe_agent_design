@@ -41,15 +41,34 @@ namespace Grid
 
 open EventGameForm
 
-inductive Mv | nat
+/-- the movers of the grid: nature
+
+The result is the type of the movers. -/
+inductive Mv
+  /-- nature, a chance mover, the owner of every move -/
+  | nat
   deriving DecidableEq, Repr
 
-inductive Ev | step
+/-- the event types of the grid: one step
+
+The result is the type of the event types. -/
+inductive Ev
+  /-- the step to the next row -/
+  | step
   deriving DecidableEq, Repr
 
-inductive Ac | go
+/-- the actions of the grid: one
+
+The result is the type of the actions. -/
+inductive Ac
+  /-- nature's only action -/
+  | go
   deriving DecidableEq, Repr
 
+/-- the signature of the grid: nature, of kind chance, owns every event and has the menu `[go]`;
+one information state
+
+The result is a signature. -/
 @[reducible] def sig : GameSig where
   M := Mv
   E := Ev
@@ -60,14 +79,25 @@ inductive Ac | go
   menu := fun _ _ => [.go]
 
 /-- the law of the next cell from cell `i` of a row of `W` cells: one step to the left or to the
-right with weight 1/4 each, the rest stays; at the two boundary cells 3/4 stays -/
+right with weight 1/4 each, the rest stays; at the two boundary cells 3/4 stays
+
+* `W`: the number of cells of a row
+* `i`: the current cell
+
+The result is a weighted list of cells. -/
 def cellLaw (W i : ℕ) : FinDist ℚ ℕ :=
   if i = 0 then ⟨[(0, 3 / 4), (1, 1 / 4)]⟩
   else if i + 1 = W then ⟨[(i - 1, 1 / 4), (i, 3 / 4)]⟩
   else ⟨[(i - 1, 1 / 4), (i, 1 / 2), (i + 1, 1 / 4)]⟩
 
 /-- **the grid model**: states `(t, i)`, the time step `t ≤ T` and the cell `i < W`; at `t < T`
-one move of nature to the next row; terminal at `t = T`; the rank is `T − t` -/
+one move of nature to the next row; terminal at `t = T`; the rank is `T − t`
+
+* `W`: the number of cells of a row
+* `T`: the number of rows after the first, the horizon
+
+The result is an event game form over `sig` on the states `ℕ × ℕ`; every move takes the fixed
+duration 1 and is a waypoint. -/
 def grid (W T : ℕ) : EventGameForm sig (ℕ × ℕ) ℚ where
   info := fun _ _ => ()
   pre := fun x => if x.1 < T then ⟨[((.step, x), 1)]⟩ else ⟨[]⟩
@@ -76,32 +106,65 @@ def grid (W T : ℕ) : EventGameForm sig (ℕ × ℕ) ℚ where
   wp := fun _ _ => true
   rank := fun x => T - x.1
 
-/-- the cells of row `t` reachable from the cell `c`: from `c − t` to `c + t`, clipped -/
+/-- the cells of row `t` reachable from the cell `c`: from `c − t` to `c + t`, clipped
+
+* `W`: the number of cells of a row
+* `c`: the start cell
+* `t`: the row
+
+The result is the list of the cells, in increasing order. -/
 def row (W c t : ℕ) : List ℕ := List.range' (c - t) (min (W - 1) (c + t) + 1 - (c - t))
 
 /-- **the listed states**, generated row by row in increasing time (decreasing rank), from the
-start cell `W / 2` -/
+start cell `W / 2`
+
+* `W`: the number of cells of a row
+* `T`: the horizon
+
+The result is the list of the states `(t, i)`. -/
 def states (W T : ℕ) : List (ℕ × ℕ) :=
   (List.range (T + 1)).flatMap fun t => (row W (W / 2) t).map fun i => (t, i)
 
-/-- nature's only action -/
+/-- nature's only action
+
+The result is the state policy `go` everywhere. -/
 def pol : StatePolicy sig (ℕ × ℕ) ℚ := fun _ _ => FinDist.pure .go
 
-/-- the goal: the last row -/
+/-- the goal: the last row
+
+* `T`: the horizon
+
+The result is the indicator of the states `(T, i)`. -/
 def lastRow (T : ℕ) : ℕ × ℕ → Bool := fun x => decide (x.1 = T)
 
+/-- nature's policy charges only menu actions
+
+* `W`: the number of cells of a row
+* `T`: the horizon
+
+The result is `pol.OnMenu (grid W T)`. -/
 theorem pol_onMenu (W T : ℕ) : pol.OnMenu (grid W T) := by
   intro e s a ha
   rw [FinDist.Charges.of_pure ha]
   simp [EventGameForm.menuAt]
 
-/-- every move reaches two or three states -/
+/-- every move reaches two or three states
+
+* `W`: the number of cells of a row
+* `i`: the current cell
+
+The result is that `cellLaw W i` has two or three entries. -/
 theorem cellLaw_length (W i : ℕ) :
     (cellLaw W i).entries.length = 2 ∨ (cellLaw W i).entries.length = 3 := by
   unfold cellLaw
   split_ifs <;> simp
 
-/-- every move lowers the rank -/
+/-- every move lowers the rank
+
+* `W`: the number of cells of a row
+* `T`: the horizon
+
+The result is `(grid W T).RankLaw`. -/
 theorem rankLaw (W T : ℕ) : (grid W T).RankLaw := by
   rintro ⟨src, e, y, a, dst⟩ ⟨⟨wp, hp, -⟩, -, ⟨wl, hl, -⟩⟩
   simp only [grid] at hp hl ⊢
@@ -114,18 +177,26 @@ theorem rankLaw (W T : ℕ) : (grid W T).RankLaw := by
     omega
   · simp at hp
 
-/-- the generated list: 2,440 states -/
+/-- the generated list: 2,440 states
+
+The result is `(states 40 70).length = 2440`, by the kernel. -/
 theorem states_length : (states 40 70).length = 2440 := by decide +kernel
 
-/-- **the check of the table passes on the generated list** -/
+/-- **the check of the table passes on the generated list**
+
+The result is `(grid 40 70).closedB (states 40 70) = true`, by the kernel. -/
 theorem closed : (grid 40 70).closedB (states 40 70) = true := by decide +kernel
 
-/-- the check on the list of reachable states of task 1.12, by the general theorem -/
+/-- the check on the list of reachable states of task 1.12, by the general theorem
+
+The result is `(grid 40 70).closedB ((grid 40 70).reachableStates (0, 20)) = true`. -/
 theorem reachable_closed :
     (grid 40 70).closedB ((grid 40 70).reachableStates (0, 20)) = true :=
   closedB_reachableStates (rankLaw 40 70) (0, 20)
 
-/-- **a linear value at the start state**: GAC of the last row with the factor 9/10 per step -/
+/-- **a linear value at the start state**: GAC of the last row with the factor 9/10 per step
+
+The result is the equation of GAC at `(0, 20)` with `(9/10)^70`, by the kernel. -/
 theorem gac_start :
     (grid 40 70).gac (fun _ => 9 / 10) pol (lastRow 70) (fun _ => 0) (0, 20) = (9 / 10) ^ 70 := by
   rw [(grid 40 70).gac_eq_table _ pol (pol_onMenu 40 70) _ _ (states 40 70) closed (0, 20)

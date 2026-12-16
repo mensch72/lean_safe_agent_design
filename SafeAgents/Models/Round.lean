@@ -40,6 +40,7 @@ each of which is a probability.
 
 * `K`, `α`: the scalars and the outcomes
 * `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: an ordered semiring
+* `ds`: the list of weighted lists, under the hypothesis (unnamed) that each is a probability
 
 The result is that `sequence ds` is a probability. -/
 theorem sequence_isProb [Semiring K] [PartialOrder K] [IsOrderedRing K] :
@@ -53,6 +54,8 @@ for every list `ds` of weighted lists and every list `as` that `sequence ds` cha
 
 * `K`, `α`: the scalars and the outcomes
 * `[MulZeroOneClass K]`: the 0, 1 and products of weights
+* `ds`: the list of weighted lists, the factors
+* `as`: the list, under the hypothesis (unnamed) that `sequence ds` charges it
 
 The result is that `as` has the length of `ds` and that entry `i` of `as` is charged by entry `i`
 of `ds`, for every `i`. -/
@@ -522,6 +525,8 @@ end RoundState
 than `n`: `[as[i]? | i < n]` with the `none`s dropped is `as`.  Stated for every `n` and `as`.
 
 * `α`: the entries
+* `n`: the bound on the indices
+* `as`: the list, under the hypothesis (unnamed) `as.length ≤ n`
 
 The result is the equality, under the hypothesis `as.length ≤ n`. -/
 theorem filterMap_range_getElem? {α : Type} : ∀ (n : ℕ) (as : List α), as.length ≤ n →

@@ -63,21 +63,33 @@ namespace EvalRemedy
 
 open Grid EventGameForm
 
-/-- a key for the trie: one number for each state of a grid of width `W` -/
+/-- a key for the trie: one number for each state of a grid of width `W`
+
+* `W`: the width of the grid (a bound above the columns)
+* `x`: the state, a pair of a row and a column
+
+The result is `x.1 * W + x.2`. -/
 def code (W : ℕ) (x : ℕ × ℕ) : ℕ := x.1 * W + x.2
 
 /-- **the listing evaluates in the kernel**; on the grid with 2,440 states it is the generated
-list itself (12 bits of the key `code 40`, whose values are below 2,840) -/
+list itself (12 bits of the key `code 40`, whose values are below 2,840)
+
+The result is `(grid 40 70).reachableStates (0, 20) (code 40) 12 = states 40 70`, by the kernel. -/
 theorem grid_reach_eq_states :
     (grid 40 70).reachableStates (0, 20) (code 40) 12 = states 40 70 := by
   decide +kernel
 
-/-- the check of the table on the generated list, by the theorem of the listing -/
+/-- the check of the table on the generated list, by the theorem of the listing
+
+The result is `(grid 40 70).closedB (states 40 70) = true`. -/
 theorem grid_closed : (grid 40 70).closedB (states 40 70) = true := by
   rw [← grid_reach_eq_states]
   exact closedB_reachableStates (rankLaw 40 70) _
 
-/-- **GAC at the start state by the table on a trie** (the value of `Grid.gac_start`) -/
+/-- **GAC at the start state by the table on a trie** (the value of `Grid.gac_start`)
+
+The result is the equation of GAC of the last row at `(0, 20)`, with the weight 9/10 of every
+move, with `(9/10)^70`, by the kernel. -/
 theorem grid_gac_start :
     (grid 40 70).gac (fun _ => 9 / 10) pol (lastRow 70) (fun _ => 0) (0, 20) = (9 / 10) ^ 70 := by
   rw [(grid 40 70).gac_eq_table _ pol (pol_onMenu 40 70) _ _ (states 40 70) grid_closed (0, 20)
@@ -86,7 +98,10 @@ theorem grid_gac_start :
   decide +kernel
 
 /-- **the route of the remedy in one kernel evaluation** (listing and table, no check), on the
-grid with 185 states -/
+grid with 185 states
+
+The result is the equation of GAC of the last row at `(0, 5)` on the grid 10 × 20 with
+`(9/10)^20`, by the kernel. -/
 theorem grid_small_gac :
     (grid 10 20).gac (fun _ => 9 / 10) pol (lastRow 20) (fun _ => 0) (0, 5) = (9 / 10) ^ 20 := by
   rw [(grid 10 20).gac_eq_table _ pol (pol_onMenu 10 20) _ _

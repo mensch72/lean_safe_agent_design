@@ -379,6 +379,14 @@ def arg_label(a):
     return f"[{a[2]}]" if anonymous_inst(a) else a[0] or "(anonymous)"
 
 
+NAMED_INST = re.compile(r"^[^\s()\[\]:]+\s*:")
+
+
+def inst_tokens(t):
+    """The names and symbols of an instance type, without brackets, binders and `·`."""
+    return [x for x in re.findall(r"[^\s()\[\]{}·:,]+", t) if x not in ("fun", "↦", "=>")]
+
+
 def parse_argdoc(doc, args, start=0):
     """The entries of a docstring's argument list for `args[start:]`: one text per argument
     (`""` without an entry), and the cases that do not fit the convention."""
@@ -397,7 +405,7 @@ def parse_argdoc(doc, args, start=0):
             t, hit = tok.strip(), None
             if t.startswith("[") and t.endswith("]"):
                 inner = norm(t[1:-1])
-                if ":" in inner:                       # `[h : C x]`
+                if NAMED_INST.match(inner):            # `[h : C x]`, not `[NeZero (1 : K)]`
                     nm, inner = (x.strip() for x in inner.split(":", 1))
                     hit = named.get(nm)
                 if hit is None:
@@ -406,6 +414,13 @@ def parse_argdoc(doc, args, start=0):
                     cls = inner.split()[:1]
                     same = [i for i in insts if norm(args[i][2]).split()[:1] == cls]
                     hit = exact[0] if exact else same[0] if len(same) == 1 else None
+                    if hit is None and len(same) > 1:
+                        # the source spelling (`(· ∈ Z₁)`) against the printed one
+                        # (`fun x ↦ x ∈ Z₁`): the candidate whose names include those written
+                        want = set(inst_tokens(inner)) - set(cls)
+                        sub = [i for i in same if not entries[i]
+                               and want <= set(inst_tokens(norm(args[i][2])))]
+                        hit = sub[0] if len(sub) == 1 else None
             else:
                 hit = named.get(t)
             if hit is None:

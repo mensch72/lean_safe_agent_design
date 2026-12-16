@@ -49,6 +49,7 @@ structure Discount (K : Type) where
 `WaitLaw.discount` (a fixed duration `d` weighs `χ(d)`, an exponential clock of rate `Λ` weighs
 `Λ/(Λ+ω)`).
 
+* `K`: the scalars
 * `[Field K]`: the scalars form a field (the clock pieces divide)
 * `d`: the pair `(ω, χ)` of rate and factor function
 

@@ -29,7 +29,7 @@ variable {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 sequences `a`, `b` and values `x`, `R(a ++ (x, 0) :: b, v)` and `R(a ++ b, v')` give `v = v'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`: `K` is a field
 * `R`: the realised relation between sequences of pairs (value of P, duration) and values of T
 
 The result is that proposition. -/
@@ -40,7 +40,6 @@ def AxiomT0 (R : List (K × K) → K → Prop) : Prop :=
 `R ps v'` give `v = v'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
 * `R`: the realised relation between sequences of pairs and values of T
 
 The result is that proposition. -/
@@ -52,7 +51,7 @@ give the same value (the instant reading of a split wait).  In a formula: for `d
 `R(a ++ (x, d₁ + d₂) :: b, v)` and `R(a ++ (x, d₁) :: (x, d₂) :: b, v')` give `v = v'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `R`: the realised relation between sequences of pairs and values of T
 
 The result is that proposition. -/
@@ -65,7 +64,7 @@ formula: for `d > 0` and `x < y`, `R(a ++ (x, d) :: b, v)` and `R(a ++ (y, d) ::
 `v < w`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `R`: the realised relation between sequences of pairs and values of T
 
 The result is that proposition. -/
@@ -76,7 +75,7 @@ def AxiomT2 (R : List (K × K) → K → Prop) : Prop :=
 /-- the total duration of a sequence of pairs, `∑_i d_i`
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`: `K` is a field
 * `a`: the sequence of pairs (value, duration)
 
 The result is the sum of the durations. -/
@@ -88,7 +87,7 @@ values `v, w` of `a ++ (z, d) :: b` and `a' ++ (z, d) :: b'` and the values `v',
 same with `z'` in place of `z` satisfy `v < w ↔ v' < w'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `R`: the realised relation between sequences of pairs and values of T
 
 The result is that proposition. -/
@@ -102,7 +101,7 @@ less than `ε`.  In a formula: if `R(ps, v)` and `d > 0`, then for every `ε > 0
 `B` such that `R(ps ++ [(y, d)], v')` with `y > B` gives `|v' − v| < ε`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `R`: the realised relation between sequences of pairs and values of T
 
 The result is that proposition. -/
@@ -114,7 +113,7 @@ def AxiomT4 (R : List (K × K) → K → Prop) : Prop :=
 `R(ys, b)`, `R((z, d) :: xs, a')` and `R((z, d) :: ys, b')`, then `a < b ↔ a' < b'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[LinearOrder K]`: a linear order on `K`
 * `R`: the realised relation between sequences of pairs and values of T
 
 The result is that proposition. -/
@@ -127,7 +126,7 @@ first gives the larger T.  In a formula: for `d > 0` and `x < y`, `R((x, d) :: (
 and `R((y, d) :: (x, d) :: zs, b)` give `a < b`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `R`: the realised relation between sequences of pairs and values of T
 
 The result is that proposition. -/
@@ -140,7 +139,7 @@ ordering.  In a formula: if `R(xs, a)`, `R(ys, b)` and `a < b`, and `a'`, `b'` a
 `xs` and `ys` with every `x_i` replaced by `x_i + δ`, then `a' < b'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `R`: the realised relation between sequences of pairs and values of T
 
 The result is that proposition. -/
@@ -154,7 +153,7 @@ def AxiomT7 (R : List (K × K) → K → Prop) : Prop :=
 /-- a sequence without its instants: the entries of duration 0 removed
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `ps`: the sequence of pairs (value, duration)
 
 The result is the subsequence of the entries with `d ≠ 0`. -/
@@ -164,7 +163,7 @@ def dropInstants (ps : List (K × K)) : List (K × K) := ps.filter fun p => p.2 
 `(x, d₁), (x, d₂)`, where `d₁, d₂ ≥ 0`
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `ps`: the sequence before the split
 * `qs`: the sequence after it
 
@@ -176,7 +175,7 @@ def SplitStep (ps qs : List (K × K)) : Prop :=
 /-- `qs` refines `ps` by splits: the reflexive and transitive closure of `SplitStep`
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 
 The result is the relation `Refines ps qs` on sequences of pairs: `qs` arises from `ps` by
 finitely many splits (none included). -/
@@ -187,7 +186,7 @@ trajectory drops its instants.  In a formula: `RL(ℓ, v)` and `RL(dropInstants_
 `v = v'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `RL`: the realised relation between laws `ℓ` of sequences of pairs (value of P, duration)
   and values of L
 
@@ -201,7 +200,7 @@ trajectory is refined by splits.  In a formula: for every map `sp` with `Refines
 all `ps`, `RL(ℓ, v)` and `RL(sp_* ℓ, v')` give `v = v'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `RL`: the realised relation between laws of sequences of pairs and values of L
 
 The result is that proposition. -/
@@ -216,7 +215,7 @@ the values of P in `ps` with the value `v` of T are realised on `𝒟` (`TPAt`),
 duration in `ps` is 1.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -254,7 +253,6 @@ theorem axiomT1_unit_iff (P : RoundPPObject K) (T : RoundTPObject K) (𝒟 : Rou
 `[(x₁, d₁), …]` the list of `d₁` copies of `x₁`, then `d₂` copies of `x₂`, and so on
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
 * `ps`: the sequence of pairs (value, duration in ℕ)
 
 The result is the list of values, one per tick. -/
@@ -263,7 +261,7 @@ def ticksOf (ps : List (K × ℕ)) : List K := ps.flatMap fun p => List.replicat
 /-- pairs with durations in ℕ, read in the field
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`: `K` is a field
 * `ps`: the sequence of pairs (value, duration in ℕ)
 
 The result is the same sequence with each duration cast to `K`. -/
@@ -275,7 +273,7 @@ value) then so is `a ++ b`; if `a ++ (x, d₁ + d₂) :: b` is realised with `d�
 is `a ++ (x, d₁) :: (x, d₂) :: b`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `R`: the realised relation between sequences of pairs and values of T
 
 The result is that proposition. -/

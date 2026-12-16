@@ -30,7 +30,7 @@ The existential runs over all models: the pairs of all models are pooled.  In a 
 `C_h^g(s) = c`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 * `ℓ`: the law of the capability at the next state, a finite measure on the scalars
@@ -53,7 +53,7 @@ the same set of states and the laws of the trajectories from `s` under `(π₁, 
 `(π₂, π_H(g₂))` in `M₂` are equal, then `C^{M₁}_{h₁}(g₁, s) = C^{M₂}_{h₂}(g₂, s)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -73,7 +73,7 @@ policies of the robot, the goals and the believed behaviours may differ.  In a f
 with the extra hypothesis `M₁.toRoundForm = M₂.toRoundForm`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -94,7 +94,7 @@ the first hitting time (`hitLaw`) of `g₁` from `s₁` and of `g₂` from `s₂
 `C^{M₁}_{h₁}(g₁, s₁) = C^{M₂}_{h₂}(g₂, s₂)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -114,7 +114,7 @@ def AxiomC1c (C : RoundGACObject K) (𝒟 : RoundDomain K) : Prop :=
 states of the trajectories that the law charges.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -137,7 +137,7 @@ from `s` with positive probability under `π_r` and `π_H(g_h)`; `s` itself coun
 formula: `C_h^g(s) = 0 ↔ ¬ (0 < P(reach g from s))` under `(πr, π_H(g_h))` (`reachProb`).
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -152,7 +152,7 @@ behaviour that is not conditioned on a goal, `M.joint`.  In a formula:
 `C_h^g(s) = 0 ↔ ¬ (0 < P(reach g from s))` under `(πr, M.joint)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -169,7 +169,7 @@ The second part is the strict part.  In a formula: `s ∈ g → C_h^g(s) = 1` an
 `s ∉ g → C_h^g(s) < 1`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -186,7 +186,7 @@ capability is 1, otherwise it is at most 1.  In a formula: `s ∈ g → C_h^g(s)
 `s ∉ g → C_h^g(s) ≤ 1`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -205,7 +205,7 @@ humans, goals and states: equal realised laws give equal capabilities.  In a for
 `GACStep ℓ c ∧ GACStep ℓ c' → c = c'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -219,7 +219,7 @@ capability have equal capabilities.  In a formula: for `s₁`, `s₂` outside `g
 equal laws of `C_h^g` at the next state give `C_h^g(s₁) = C_h^g(s₂)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -238,7 +238,7 @@ humans, goals and states.  In a formula: as (C4b), across humans and goals of on
 give `C_{h₁}^{g₁}(s₁) = C_{h₂}^{g₂}(s₂)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -263,7 +263,7 @@ formula: if `GACStep ℓ c`, then for every `ε > 0` there is `δ > 0` such that
 `NearLaw δ ℓ ℓ'` gives `|c' − c| < ε`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -277,7 +277,7 @@ raises the capability (`RaisesLaw`).  In a formula: `GACStep ℓ c`, `GACStep �
 `RaisesLaw ℓ ℓ'` give `c < c'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -291,7 +291,7 @@ mass upwards, `RaisesLaw`) and continuous for the weak convergence of laws (`Nea
 formula: `GACRaises C 𝒟 ∧ GACContLaw C 𝒟`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -304,7 +304,7 @@ def AxiomC5a (C : RoundGACObject K) (𝒟 : RoundDomain K) : Prop :=
 `DominatesLaw ℓ ℓ'` give `c < c'`; and `GACContLaw C 𝒟`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -317,7 +317,7 @@ def AxiomC5b (C : RoundGACObject K) (𝒟 : RoundDomain K) : Prop :=
 `c(δ_x) < c(δ_y)` for `x < y`; continuous as in (C5a).
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -333,7 +333,7 @@ with `GACStep (α ℓ₁ + (1 − α) ℓ₂) c` and every `ε > 0` there is `δ
 `GACStep (β ℓ₁ + (1 − β) ℓ₂) c'` with `β ∈ [0, 1]`, `|β − α| < δ` gives `|c' − c| < ε`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -353,7 +353,7 @@ in four models.  In a formula: for `p > 0`, the capabilities `c₁, c₂` at `μ
 and `c₁', c₂'` at `μ₁ + p δ_{x'}`, `μ₂ + p δ_{x'}` satisfy `c₁ < c₂ ↔ c₁' < c₂'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -368,7 +368,7 @@ def AxiomC6a (C : RoundGACObject K) (𝒟 : RoundDomain K) : Prop :=
 that all the mass on `x` is moved to `x'`.  In a formula: as (C6a) with `μ₁(x) = μ₂(x) = 0`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -385,7 +385,7 @@ for `ρ, ρ' ≥ 0` of equal mass, the capabilities `c₁, c₂` at `μ₁ + ρ`
 `μ₁ + ρ'`, `μ₂ + ρ'` satisfy `c₁ < c₂ ↔ c₁' < c₂'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -404,7 +404,7 @@ def AxiomC6c (C : RoundGACObject K) (𝒟 : RoundDomain K) : Prop :=
 formula: `p δ_1 + (1 − p) δ_0`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`: `K` is a field
 * `p`: the probability of success
 
 The result is that finite measure on the scalars. -/
@@ -417,7 +417,7 @@ that reaches the goal with probability `p`, `G (p q) · G 1 = G p · G q`.  In a
 `successLaw (p q)`, `successLaw 1` satisfy `c · d = a · b`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 

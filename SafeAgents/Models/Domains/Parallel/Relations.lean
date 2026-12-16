@@ -23,7 +23,7 @@ the start state if there is none.  With the time `t` in the state, it is the sta
 `T` along the history.
 
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
-* `[LE K]`, `[DecidableRel (α := K) (· ≤ ·)]`: the order of times, decidable
+* `[LE K]`, `[DecidableRel (· ≤ ·)]`: the order of times, decidable
 * `G`: the event game form, read for its waypoint flags
 * `t`: the time at each state
 * `T`: the time asked

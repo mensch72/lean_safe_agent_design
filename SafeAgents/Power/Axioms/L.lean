@@ -24,7 +24,7 @@ state is `ℓ`, and the value of `L` at the state is `v`.  In a formula: `∃ M 
 `ℓ = (rest ↦ T(s, rest))_* (M.restLaw πr M.joint s)` (`valueLaw`) and `L(s) = v`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -46,7 +46,7 @@ believed behaviour without a goal (`M.joint`); one dependence for all models: eq
 of `T` give equal values of `L`.  In a formula: `LPAt ℓ v ∧ LPAt ℓ v' → v = v'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -62,7 +62,7 @@ of counted humans (no repetitions, not empty) and states `s₁`, `s₂`: equal l
 from `s₂` give `L.val M π₁ who₁ s₁ = L.val M π₂ who₂ s₂`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -84,7 +84,7 @@ Each reading changes one of the two parts; the other part is that of (L2a). -/
 in the support of `ℓ`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `R`: the bound
 * `ℓ`: the finite measure on the values
 
@@ -97,7 +97,7 @@ value raises `L` (`RaisesLaw`).  In a formula: `LPAt ℓ v`, `LPAt ℓ' v'` and 
 `v < v'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -112,7 +112,7 @@ in a common bounded interval.  In a formula: if `LPAt ℓ v`, then for every `R`
 gives `|v' − v| < ε`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -128,7 +128,7 @@ weak convergence of laws whose values stay in a common bounded interval.  In a f
 `LPRaises T L 𝒟 ∧ LPContBounded T L 𝒟`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -143,7 +143,7 @@ for `α ∈ [0, 1]` with `LPAt (α ℓ₁ + (1 − α) ℓ₂) v` and every `ε 
 `LPAt (β ℓ₁ + (1 − β) ℓ₂) v'` with `β ∈ [0, 1]`, `|β − α| < δ` gives `|v' − v| < ε`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -160,7 +160,7 @@ def AxiomL2c (T : RoundTPObject K) (L : RoundLPObject K) (𝒟 : RoundDomain K) 
 `v < v'`; and `LPContBounded T L 𝒟`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -175,7 +175,7 @@ def AxiomL2d (T : RoundTPObject K) (L : RoundLPObject K) (𝒟 : RoundDomain K) 
 and `LPContBounded T L 𝒟`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -191,7 +191,7 @@ neighbouring statement, the wording of (C5a) carried over without change): stron
 such that `LPAt ℓ' v'` with `NearLaw δ ℓ ℓ'` gives `|v' − v| < ε`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -211,7 +211,7 @@ the same value of `T`); when `x` is replaced by `x'` in both, the ordering of th
 `v₁', v₂'` at `μ₁ + p δ_{x'}`, `μ₂ + p δ_{x'}` satisfy `v₁ < v₂ ↔ v₁' < v₂'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -231,7 +231,7 @@ its proportions (`(1 − z) ν_i`).  The ordering of the two values of `L` does 
 `v₁ < v₂ ↔ v₁' < v₂'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -251,7 +251,7 @@ non-negative part `ρ` in place of `p δ_x`, replaced by any `ρ'` of the same m
 `μ₁ + ρ'`, `μ₂ + ρ'` satisfy `v₁ < v₂ ↔ v₁' < v₂'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -272,7 +272,7 @@ laws of `T` by the same `δ < 0` keeps the ordering of the two values of `L`.  I
 of `ℓ`, `ℓ'` under `x ↦ x + δ`, then `a' < b'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -292,7 +292,7 @@ model `M'` (which may be `M`) with a map `φ'`.  Then `L(s₂) < L(s₂')` gives
 `L(s₁) < L(s₁')`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -325,7 +325,7 @@ of the two.  In a formula: `L_{M₁×M₂}(s₁, s₂) = L_{M₁}(s₁) + L_{M�
 counted and the product policy.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -342,7 +342,7 @@ def AxiomL5a (L : RoundLPObject K) (𝒟 : RoundDomain K) : Prop :=
 one-shot as a whole (`OneShot`).
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -361,7 +361,7 @@ conditions of (T8b), not a reading).  In a formula: for terminal `s₁`, `s₂`,
 `L_{M₁×M₂}(s₁, s₂) = L_{M₁}(s₁) + L_{M₂}(s₂)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -387,7 +387,7 @@ at two states of one model under one policy, then `L(s, t₂) < L(s', t₂)` in 
 of its goals.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -408,7 +408,7 @@ number of counted humans.  In a formula: for static `M₂`, `M₂'` with the sam
 humans and the same count `k`, `L(s, t₂) − L(s) = L'(s', t₂') − L'(s')`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -434,7 +434,7 @@ who is counted, and a static second model, the long-term power of the product
 `L_{M₁⊗M₂}(s₁, t₂) = L_{M₁}(s₁) + L_{M₂}(t₂)`, with the one human `0` counted.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 

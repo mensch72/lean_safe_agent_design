@@ -1451,7 +1451,16 @@ section LumpForm
 
 variable {S : GameSig} {K D : Type}
 
-/-- the denotation of the closed kernel without the moves: draw, action, landing -/
+/-- the denotation of the closed kernel without the moves: draw, action, landing.
+
+* `X`: the states
+* `S`, `K`, `D`: the signature, the scalars and the laws of waiting times
+* `[Semiring K]`: the arithmetic of the kernels
+* `G`: the form
+* `σ`: the state policy
+* `x`: the state
+
+The result is `G.step σ x = G.pre x >>= ((e, y) ↦ σ e y >>= (a ↦ G.land e y a))`, as measures. -/
 theorem EventGameForm.step_toFinsupp' [Semiring K] (G : EventGameForm S X K D)
     (σ : StatePolicy S X K) (x : X) :
     (G.step σ x).toFinsupp = Meas.bind (G.pre x).toFinsupp fun p =>
@@ -1464,7 +1473,15 @@ theorem EventGameForm.step_toFinsupp' [Semiring K] (G : EventGameForm S X K D)
   exact Finsupp.mapDomain_id
 
 /-- **the lumped form** through a representative of each cell: every datum is read at the
-representative of the cell; pre-event and landing states are sent to their cells -/
+representative; pre-event and landing states are sent to their cells.
+
+* `X`, `Y`: the fine states and the cells
+* `S`, `K`, `D`: the signature, the scalars and the laws of waiting times
+* `G`: the fine form
+* `q`: the lumping, the cell of each fine state
+* `rep`: the representative fine state of each cell
+
+The result is a form on the cells. -/
 def EventGameForm.lumpForm (G : EventGameForm S X K D) (q : X → Y) (rep : Y → X) :
     EventGameForm S Y K D where
   info i c := G.info i (rep c)
@@ -1474,12 +1491,33 @@ def EventGameForm.lumpForm (G : EventGameForm S X K D) (q : X → Y) (rep : Y �
   wp e c := G.wp e (rep c)
   rank c := G.rank (rep c)
 
-/-- a state policy of the fine form, read at the representatives -/
+/-- a state policy of the fine form, read at the representatives.
+
+* `X`, `Y`: the fine states and the cells
+* `S`, `K`: the signature and the scalars
+* `σ`: the fine state policy
+* `rep`: the representative of each cell
+
+The result is the state policy `(e, c) ↦ σ e (rep c)` on the cells. -/
 def StatePolicy.atRep (σ : StatePolicy S X K) (rep : Y → X) : StatePolicy S Y K :=
   fun e c => σ e (rep c)
 
 /-- **the closed kernel of the lumped form is the lumped closed kernel**, where the pre-event
-and landing kernels (after the cell map) and the state policy read only the cell -/
+and landing kernels (after the cell map) and the state policy read only the cell.
+
+* `X`, `Y`: the fine states and the cells
+* `S`, `K`, `D`: the signature, the scalars and the laws of waiting times
+* `[Semiring K]`: the arithmetic of the kernels
+* `G`: the fine form
+* `q`: the lumping
+* `rep`: the representative of each cell
+* `σ`: the fine state policy
+* `hpre`: the image of the pre-event kernel under the cell map reads only the cell
+* `hland`: the image of the landing kernel reads only the cell
+* `hσ`: the state policy reads only the cell
+* `x`: the fine state
+
+The result is `q_* (G.step σ x) = (G.lumpForm q rep).step (σ.atRep rep) (q x)`, as measures. -/
 theorem lumpForm_step [Semiring K] (G : EventGameForm S X K D) (q : X → Y) (rep : Y → X)
     (σ : StatePolicy S X K)
     (hpre : ∀ x, Meas.map (fun p : S.E × X => (p.1, q p.2)) (G.pre x).toFinsupp
@@ -1497,7 +1535,19 @@ theorem lumpForm_step [Semiring K] (G : EventGameForm S X K D) (q : X → Y) (re
   exact congrArg _ (funext fun a => hland p.1 p.2 a)
 
 /-- the data of the elimination for the lumped form: read at the representatives; the cell
-weights sent to the cells -/
+weights sent to the cells.
+
+* `S`: the fine signature
+* `X`, `Y`: the fine states and the cells of the lumping
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `Xc`, `C`, `Bc`, `O`: the coarse states, the cells that end an option, the coarse information
+  states and the options
+* `M`: the data of the elimination of the fine form
+* `q`: the lumping
+* `rep`: the representative of each cell
+
+The result is the data of the elimination of the lumped form. -/
 def MacroSpec.lump {Xc C Bc O : Type} (M : MacroSpec S X K Xc C Bc O) (q : X → Y)
     (rep : Y → X) : MacroSpec S Y K Xc C Bc O where
   who := M.who
@@ -1515,18 +1565,40 @@ def MacroSpec.lump {Xc C Bc O : Type} (M : MacroSpec S X K Xc C Bc O) (q : X →
 representative `rep` of each cell: the pre-event and landing kernels (denoted, after the cell
 map), the rank, the refinements of the options, the cells that end an option, the terminal
 states and the state map.  (No clause on information or on the laws of waiting times: the
-statements below need none.) -/
+statements below need none.)
+
+* `S`: the fine signature
+* `X`, `Y`: the fine states and the cells of the lumping
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `Xc`, `C`, `Bc`, `O`: the coarse states, the cells that end an option, the coarse information
+  states and the options
+* `[Semiring K]`: the arithmetic of the kernels
+* `G`: the fine form
+* `M`: the data of the elimination
+* `q`: the lumping
+* `rep`: the representative of each cell
+
+The result is a proposition, the conjunction of the fields. -/
 structure OptionsReadCells {Xc C Bc O : Type} [Semiring K] (G : EventGameForm S X K D)
     (M : MacroSpec S X K Xc C Bc O) (q : X → Y) (rep : Y → X) : Prop where
+  /-- the representative of a cell lies in it -/
   sect : ∀ c, q (rep c) = c
+  /-- the image of the pre-event kernel under the cell map is that at the representative -/
   pre : ∀ x, Meas.map (fun p : S.E × X => (p.1, q p.2)) (G.pre x).toFinsupp
     = Meas.map (fun p : S.E × X => (p.1, q p.2)) (G.pre (rep (q x))).toFinsupp
+  /-- the image of the landing kernel under the cell map is that at the representative -/
   land : ∀ e y a, Meas.map q (G.land e y a).toFinsupp
     = Meas.map q (G.land e (rep (q y)) a).toFinsupp
+  /-- the rank is that of the representative -/
   rank : ∀ x, G.rank (rep (q x)) = G.rank x
+  /-- the refinement of every option reads only the cell -/
   refine : ∀ o e y, M.refine o e y = M.refine o e (rep (q y))
+  /-- the cell that ends an option is that of the representative -/
   cellOf : ∀ x, M.cellOf (rep (q x)) = M.cellOf x
+  /-- being terminal is read at the representative -/
   term : ∀ x, M.term (rep (q x)) = M.term x
+  /-- the state map is read at the representative -/
   p : ∀ x, M.p (rep (q x)) = M.p x
 
 variable {Xc C Bc O : Type} [Field K] [DecidableEq K] [DecidableEq C] [DecidableEq Xc]
@@ -1534,7 +1606,26 @@ variable {Xc C Bc O : Type} [Field K] [DecidableEq K] [DecidableEq C] [Decidable
 
 /-- **the two paths agree** (eliminate then lump; lump then eliminate): where the refinements
 and the form's data read only the cell, the macro form of the fine form and the macro form of
-the lumped form have the same landing laws (denotations; from `elimKernel_lump`) -/
+the lumped form have the same landing laws (denotations; from `elimKernel_lump`).
+
+* `S`: the fine signature
+* `X`, `Y`: the fine states and the cells of the lumping
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `Xc`, `C`, `Bc`, `O`: the coarse states, the cells that end an option, the coarse information
+  states and the options
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
+  `[DecidableEq O]`, `[NoWait D]`, `[WaitSummary K D]`: as in `macroForm`
+* `G`: the fine form
+* `M`: the data of the elimination
+* `q`: the lumping
+* `rep`: the representative of each cell
+* `h`: the refinements and the form's data read only the cell (`OptionsReadCells`)
+* `o`: the option
+* `hk`: the fine closed kernel of `o` lowers the rank
+* `xc`: the coarse state
+
+The result is the equation of the landing laws of `o` at `xc` of the two macro forms. -/
 theorem macro_lump_comm (G : EventGameForm S X K D) (M : MacroSpec S X K Xc C Bc O)
     (q : X → Y) (rep : Y → X) (h : OptionsReadCells G M q rep) (o : O)
     (hk : RankDecreasing G.rank (G.step (M.refine o)).toKern) (xc : Xc) :
@@ -1578,7 +1669,24 @@ variable {S : GameSig} {K V : Type} {Xc C Bc O : Type} [Field K] [DecidableEq K]
 form for the linear metric with the weight `w`, the contributions `cm`, the factors `κ` and the
 continuation `cont`: at the option `o`, what the metric collects along the stretch (the
 eliminated constant) and the image of the first-arrival kernel of the weighted kernel, both
-mixed by the cell weights; at the exits, the mean of the continuation -/
+mixed by the cell weights; at the exits, the mean of the continuation.
+
+* `S`: the fine signature
+* `X`: the fine states
+* `K`, `V`: the scalars and the values
+* `Xc`, `C`, `Bc`, `O`: the coarse states, the cells that end an option, the coarse information
+  states and the options
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
+  `[DecidableEq O]`: as in `macroForm`
+* `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over `K`
+* `G`: the fine form (default laws of waiting times)
+* `M`: the data of the elimination
+* `w`: the weight of each fine move (the metric's discounting)
+* `cm`: the contribution of each fine move
+* `κ`: the factor of each fine move on the value of its landing state
+* `cont`: the continuation value at the terminal fine states
+
+The result is the inputs of the replacement candidate for the macro form. -/
 noncomputable def macroInputs (G : EventGameForm S X K) (M : MacroSpec S X K Xc C Bc O)
     (w : Move S X → K) (cm : Move S X → V) (κ : Move S X → K) (cont : X → V) :
     StepInputs (macroSig S M.who Bc O M.opts) Xc K V where
@@ -1595,7 +1703,38 @@ value under the option `o` (the coarse form collects nothing itself and passes t
 is the fine linear value at every retained state `y` (`ret`), where the retained states are
 closed under the exits, the mixed inputs at `p y` are the fine data at `y`, a retained state
 with a terminal image is terminal, and the continuation there is its mean over the cell
-weights -/
+weights.
+
+* `S`: the fine signature
+* `X`: the fine states
+* `K`, `V`: the scalars and the values
+* `Xc`, `C`, `Bc`, `O`: the coarse states, the cells that end an option, the coarse information
+  states and the options
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
+  `[DecidableEq O]`: as in `macroForm`
+* `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over `K`
+* `G`: the fine form
+* `M`: the data of the elimination
+* `w`: the weight of each fine move (the metric's discounting)
+* `cm`: the contribution of each fine move
+* `κ`: the factor of each fine move on the value of its landing state
+* `cont`: the continuation value at the terminal fine states
+* `o`: the option
+* `hG`: the rank law of `G`
+* `hσ`: the refinement of `o` charges menu actions only
+* `hc`: the coarse kernel with the inputs lowers the coarse rank
+* `ret`: the retained fine states
+* `hret`: the exits from a retained state are retained
+* `hconst`: at a retained `y` with a coarse image that is not terminal, the mixed eliminated
+  constant at `p y` is the one at `y`
+* `hkern`: at such `y`, the mixed image of the exit kernel at `p y` is the one at `y`
+* `hterm`: a retained state with a terminal image is terminal
+* `hbound`: there, the mean of the continuation over the cell weight is its value at `y`
+* `y`: the fine state
+* `hy`: `y` is retained
+
+The result is the equation of the coarse value with the inputs at `p y` (weight 1, nothing
+collected, factor 1) and the fine linear value `G.linValue w (M.refine o) cm κ cont y`. -/
 theorem linValueRepl_macro (G : EventGameForm S X K) (M : MacroSpec S X K Xc C Bc O)
     (w : Move S X → K) (cm : Move S X → V) (κ : Move S X → K) (cont : X → V) (o : O)
     (hG : G.RankLaw) (hσ : (M.refine o).OnMenu G)
@@ -1687,34 +1826,79 @@ namespace SafeAgents.BldgExample
 
 open SafeAgents
 
-/-- the human's three actions and chance's single action -/
-inductive Act | left | right | stay | go
+/-- the human's three actions and chance's single action.  It has no parameters; the result is
+the type of actions. -/
+inductive Act
+  /-- move to the room on the left -/
+  | left
+  /-- move to the room on the right -/
+  | right
+  /-- stay in the room -/
+  | stay
+  /-- chance's single action -/
+  | go
   deriving DecidableEq, Repr
 
-/-- the directions of the human's sub-move -/
-inductive Dir | left | right | stay
+/-- the directions of the human's sub-move.  It has no parameters; the result is the type of
+directions. -/
+inductive Dir
+  /-- to the left -/
+  | left
+  /-- to the right -/
+  | right
+  /-- no move -/
+  | stay
   deriving DecidableEq, Repr
 
 /-- the states: `round t r s`, a round state with `t` rounds left in room `r` at position `s`;
 `mid t r s a`, the state after the human's sub-move `a` in a round with `t + 1` rounds left -/
 inductive St
+  /-- a round state
+
+  * `t`: the number of rounds left
+  * `r`: the room
+  * `s`: the position in the room -/
   | round (t : Fin 3) (r : Fin 3) (s : Fin 2)
+  /-- the state after the human's sub-move, before chance's move
+
+  * `t`: the number of rounds left after this round
+  * `r`: the room
+  * `s`: the position
+  * `a`: the direction of the sub-move -/
   | mid (t : Fin 2) (r : Fin 3) (s : Fin 2) (a : Dir)
   deriving DecidableEq, Repr
 
-/-- the human and chance -/
-inductive Mv | human | nature
+/-- the human and chance.  It has no parameters; the result is the type of movers. -/
+inductive Mv
+  /-- the human, who chooses a direction -/
+  | human
+  /-- chance, which moves the human -/
+  | nature
   deriving DecidableEq, Repr
 
-/-- the human's choice and chance's move -/
-inductive Ev | choose | move
+/-- the human's choice and chance's move.  It has no parameters; the result is the type of event
+types. -/
+inductive Ev
+  /-- the human's choice of a direction -/
+  | choose
+  /-- chance's move, which carries out the choice -/
+  | move
   deriving DecidableEq, Repr
 
-/-- the options of the macro form; `right0` lists `stay` with weight zero -/
-inductive Opt | left | right | stay | right0
+/-- the options of the macro form; `right0` lists `stay` with weight zero.  It has no
+parameters; the result is the type of options. -/
+inductive Opt
+  /-- always left -/
+  | left
+  /-- always right -/
+  | right
+  /-- always stay -/
+  | stay
+  /-- always right, with `stay` listed with weight zero -/
+  | right0
   deriving DecidableEq, Repr
 
-/-- the signature: the human reads `(t, r)` -/
+/-- the signature: the human reads `(t, r)`.  It has no parameters. -/
 def sig : GameSig where
   M := Mv
   E := Ev
@@ -1724,7 +1908,8 @@ def sig : GameSig where
   owner | .choose => .human | .move => .nature
   menu | .choose, _ => [.left, .right, .stay] | .move, _ => [.go]
 
-/-- the room after a successful move -/
+/-- the room after a successful move.
+Its arguments (unnamed) are the room and the direction; the result is a room. -/
 def target : Fin 3 → Dir → Fin 3
   | 0, .right => 1
   | 1, .right => 2
@@ -1732,24 +1917,33 @@ def target : Fin 3 → Dir → Fin 3
   | 2, .left => 1
   | r, _ => r
 
-/-- the round index of a round state with `t ≥ 1` rounds left -/
+/-- the round index of a round state with `t ≥ 1` rounds left.
+Its argument (unnamed) is the number `t` of rounds left; the result is `t − 1`. -/
 def down : Fin 3 → Fin 2
   | ⟨n + 1, h⟩ => ⟨n, by omega⟩
   | ⟨0, _⟩ => 0
 
-/-- the rank: `2t` at round states, `2t + 1` after the human's sub-move -/
+/-- the rank: `2t` at round states, `2t + 1` after the human's sub-move.
+Its argument (unnamed) is the state. -/
 def rank : St → ℕ
   | .round t _ _ => 2 * t.val
   | .mid t _ _ _ => 2 * t.val + 1
 
 /-- chance's landing law after the sub-move `a`: the move succeeds with probability 3/4; the
-landing position is 0 or 1 with probability 1/2 each -/
+landing position is 0 or 1 with probability 1/2 each.
+
+* `t`: the number of rounds left after the round
+* `r`: the room
+* `a`: the direction of the sub-move
+
+The result is a weighted list of round states. -/
 def landMove (t : Fin 2) (r : Fin 3) (a : Dir) : FinDist ℚ St :=
   ⟨[(.round t.castSucc (target r a) 0, 3 / 8), (.round t.castSucc (target r a) 1, 3 / 8),
     (.round t.castSucc r 0, 1 / 8), (.round t.castSucc r 1, 1 / 8)]⟩
 
 /-- **the fine form**: a round is the human's sub-move (no waypoint, no wait) and chance's move
-(a waypoint move), which takes the time 1 from position 0 and the time 2 from position 1 -/
+(a waypoint move), which takes the time 1 from position 0 and the time 2 from position 1.
+It has no parameters. -/
 def form : EventGameForm sig St ℚ where
   info _ x := match x with
     | .round t r _ => (t, r)
@@ -1769,41 +1963,50 @@ def form : EventGameForm sig St ℚ where
   wp e _ := match e with | .move => true | .choose => false
   rank := rank
 
-/-- the human's law of an option -/
+/-- the human's law of an option.
+Its argument (unnamed) is the option; the result is a weighted list of actions. -/
 def actLaw : Opt → FinDist ℚ Act
   | .left => FinDist.pure .left
   | .right => FinDist.pure .right
   | .stay => FinDist.pure .stay
   | .right0 => ⟨[(.right, 1), (.stay, 0)]⟩
 
-/-- the refinement of an option: the human follows it at every round -/
+/-- the refinement of an option: the human follows it at every round.
+
+* `o`: the option
+
+The result is a fine state policy. -/
 def refine (o : Opt) : StatePolicy sig St ℚ := fun e _ => match e with
   | .choose => actLaw o
   | .move => FinDist.pure .go
 
-/-- the room, which ends an option -/
+/-- the room, which ends an option.  Its argument (unnamed) is the state. -/
 def room : St → Fin 3
   | .round _ r _ => r
   | .mid _ r _ _ => r
 
-/-- the terminal fine states -/
+/-- the terminal fine states.  Its argument (unnamed) is the state. -/
 def term : St → Bool
   | .round t _ _ => decide (t = 0)
   | .mid _ _ _ _ => false
 
-/-- the state map onto the coarse states `(t, r)` -/
+/-- the state map onto the coarse states `(t, r)`.  Its argument (unnamed) is the state. -/
 def cell : St → Fin 3 × Fin 3
   | .round t r _ => (t, r)
   | .mid t r _ _ => (t.succ, r)
 
-/-- uniform cell weights on the two positions -/
+/-- uniform cell weights on the two positions.
+
+* `xc`: the coarse state
+
+The result is a weighted list of fine states. -/
 def wt (xc : Fin 3 × Fin 3) : FinDist ℚ St :=
   ⟨[(.round xc.1 xc.2 0, 1 / 2), (.round xc.1 xc.2 1, 1 / 2)]⟩
 
-/-- the options, in a fixed order -/
+/-- the options, in a fixed order.  It has no parameters. -/
 def opts : List Opt := [.left, .right, .stay, .right0]
 
-/-- the data of the elimination -/
+/-- the data of the elimination.  It has no parameters. -/
 def spec : MacroSpec sig St ℚ (Fin 3 × Fin 3) (Fin 3) (Fin 3 × Fin 3) Opt where
   who := .human
   opts := opts
@@ -1816,16 +2019,21 @@ def spec : MacroSpec sig St ℚ (Fin 3 × Fin 3) (Fin 3) (Fin 3 × Fin 3) Opt wh
   termC xc := decide (xc.1 = 0)
   rankC xc := xc.1.val
 
-/-- the signature of the coarse form -/
+/-- the signature of the coarse form.  It has no parameters. -/
 abbrev csig : GameSig := macroSig sig .human (Fin 3 × Fin 3) Opt opts
 
-/-- **the coarse form**: the eliminated model on the 9 coarse states -/
+/-- **the coarse form**: the eliminated model on the 9 coarse states.  It has no parameters. -/
 def coarse : EventGameForm csig (Fin 3 × Fin 3) ℚ := form.macroForm spec
 
-/-- the coarse state policy that always chooses the option `o` -/
+/-- the coarse state policy that always chooses the option `o`.
+
+* `o`: the option
+
+The result is a coarse state policy. -/
 def always (o : Opt) : StatePolicy csig (Fin 3 × Fin 3) ℚ := fun _ _ => FinDist.pure o
 
-/-- the states in decreasing rank: 18 round states and 36 intermediate states -/
+/-- the states in decreasing rank: 18 round states and 36 intermediate states.
+It has no parameters. -/
 def states : List St :=
   (List.finRange 3).reverse.flatMap fun t =>
     ((List.finRange 3).flatMap fun r => (List.finRange 2).map fun s => St.round t r s) ++
@@ -1833,6 +2041,7 @@ def states : List St :=
       (List.finRange 3).flatMap fun r => (List.finRange 2).flatMap fun s =>
         [Dir.left, Dir.right, Dir.stay].map fun a => St.mid ⟨t.val - 1, by omega⟩ r s a)
 
+/-- the fine states, enumerated by `states`.  It has no parameters. -/
 instance : Enum St where
   elems := states
   complete := by
@@ -1842,9 +2051,10 @@ instance : Enum St where
     | mid t r s a => revert t r s; cases a <;> decide
   nodup := by decide
 
+/-- there are 54 fine states.  It has no parameters. -/
 theorem states_length : states.length = 54 := by decide
 
-/-- the coarse states in decreasing rank -/
+/-- the coarse states in decreasing rank.  It has no parameters. -/
 def cstates : List (Fin 3 × Fin 3) :=
   (List.finRange 3).reverse.flatMap fun t => (List.finRange 3).map fun r => (t, r)
 
@@ -1852,26 +2062,35 @@ def cstates : List (Fin 3 × Fin 3) :=
 
 /-- the cells of the lumping: the position is forgotten -/
 inductive Cell
+  /-- the cell of the round states
+
+  * `t`: the number of rounds left
+  * `r`: the room -/
   | round (t : Fin 3) (r : Fin 3)
+  /-- the cell of the states after a sub-move
+
+  * `t`: the number of rounds left after this round
+  * `r`: the room
+  * `a`: the direction of the sub-move -/
   | mid (t : Fin 2) (r : Fin 3) (a : Dir)
   deriving DecidableEq, Repr
 
-/-- the lumping -/
+/-- the lumping.  Its argument (unnamed) is the state; the result is its cell. -/
 def lump : St → Cell
   | .round t r _ => .round t r
   | .mid t r _ a => .mid t r a
 
-/-- a representative of each cell: position 0 -/
+/-- a representative of each cell: position 0.  Its argument (unnamed) is the cell. -/
 def rep : Cell → St
   | .round t r => .round t r 0
   | .mid t r a => .mid t r 0 a
 
-/-- the rank of a cell -/
+/-- the rank of a cell.  Its argument (unnamed) is the cell. -/
 def rankCell : Cell → ℕ
   | .round t _ => 2 * t.val
   | .mid t _ _ => 2 * t.val + 1
 
-/-- the cells in decreasing rank: 9 and 18 -/
+/-- the cells in decreasing rank: 9 and 18.  It has no parameters. -/
 def cells : List Cell :=
   (List.finRange 3).reverse.flatMap fun t =>
     ((List.finRange 3).map fun r => Cell.round t r) ++
@@ -1879,6 +2098,7 @@ def cells : List Cell :=
       (List.finRange 3).flatMap fun r =>
         [Dir.left, Dir.right, Dir.stay].map fun a => Cell.mid ⟨t.val - 1, by omega⟩ r a)
 
+/-- the cells, enumerated by `cells`.  It has no parameters. -/
 instance : Enum Cell where
   elems := cells
   complete := by
@@ -1888,98 +2108,160 @@ instance : Enum Cell where
     | mid t r a => revert t r; cases a <;> decide
   nodup := by decide
 
-/-- the cell weights of the lumping: uniform on the two positions -/
+/-- the cell weights of the lumping: uniform on the two positions.
+Its argument (unnamed) is the cell. -/
 def wtCell : Cell → FinDist ℚ St
   | .round t r => ⟨[(.round t r 0, 1 / 2), (.round t r 1, 1 / 2)]⟩
   | .mid t r a => ⟨[(.mid t r 0 a, 1 / 2), (.mid t r 1 a, 1 / 2)]⟩
 
-/-- the closed fine kernel of an option -/
+/-- the closed fine kernel of an option.
+
+* `o`: the option
+
+The result is a kernel given by data on the fine states. -/
 def kf (o : Opt) : FinKernel ℚ St St := form.step (refine o)
 
-/-- the lumped kernel of an option, through the representatives -/
+/-- the lumped kernel of an option, through the representatives.
+
+* `o`: the option
+
+The result is a kernel given by data on the cells. -/
 def kc (o : Opt) : FinKernel ℚ Cell Cell := fun c => (kf o (rep c)).map lump
 
-/-- the round states are retained -/
+/-- the round states are retained.  Its argument (unnamed) is the state. -/
 def isRound : St → Bool
   | .round _ _ _ => true
   | .mid _ _ _ _ => false
 
-/-- the round cells are retained -/
+/-- the round cells are retained.  Its argument (unnamed) is the cell. -/
 def isRoundC : Cell → Bool
   | .round _ _ => true
   | .mid _ _ _ => false
 
-/-- retained when the room is eliminated: the states outside room 0 and the terminal states -/
+/-- retained when the room is eliminated: the states outside room 0 and the terminal states.
+
+* `x`: the state
+
+The result is `true` iff `x` is retained. -/
 def notRoom0 (x : St) : Bool := !decide (room x = 0) || term x
 
-/-- retained when the odd times are eliminated: the states with an even number of rounds left -/
+/-- retained when the odd times are eliminated: the states with an even number of rounds left.
+Its argument (unnamed) is the state. -/
 def evenTime : St → Bool
   | .round t _ _ => decide (t ≠ 1)
   | .mid _ _ _ _ => true
 
-/-- the goal: room 2 at the end, read at terminal states -/
+/-- the goal: room 2 at the end, read at terminal states.
+
+* `x`: the state
+
+The result is 1 in room 2, else 0. -/
 def goal (x : St) : ℚ := if room x = 2 then 1 else 0
 
-/-- the goal on coarse states -/
+/-- the goal on coarse states.
+
+* `xc`: the coarse state
+
+The result is 1 in room 2, else 0. -/
 def goalC (xc : Fin 3 × Fin 3) : ℚ := if xc.2 = 2 then 1 else 0
 
-/-- the goal on cells -/
+/-- the goal on cells.  Its argument (unnamed) is the cell. -/
 def goalCell : Cell → ℚ
   | .round t r => if t = 0 ∧ r = 2 then 1 else 0
   | .mid _ _ _ => 0
 
-/-- the factor of a fixed duration: `χ 1 = 1/2`, `χ 2 = 1/4` -/
+/-- the factor of a fixed duration: `χ 1 = 1/2`, `χ 2 = 1/4`.
+
+* `d`: the duration
+
+The result is `χ d`. -/
 def chi (d : ℚ) : ℚ := if d = 1 then 1 / 2 else if d = 2 then 1 / 4 else 1
 
-/-- the discounted closed kernel of an option, with the standard weight -/
+/-- the discounted closed kernel of an option, with the standard weight.
+
+* `o`: the option
+
+The result is a kernel given by data on the fine states. -/
 def kw (o : Opt) : FinKernel ℚ St St :=
   form.stepAt (form.weight (WaitLaw.discount 1 chi)) (refine o)
 
-/-- the discounted kernel at round level: the intermediate states eliminated -/
+/-- the discounted kernel at round level: the intermediate states eliminated.
+
+* `o`: the option
+
+The result is a kernel given by data on the fine states. -/
 def kwRound (o : Opt) : FinKernel ℚ St St := elimKernelL rank (kw o) isRound
 
 set_option maxRecDepth 100000
 
 /-! #### Well-formedness (the test of L7) -/
 
-/-- the fine form is well-formed -/
+/-- the fine form is well-formed.  It has no parameters. -/
 theorem form_wf : form.WF := by decide +kernel
 
+/-- the clauses of `wfB` without the laws of waiting times hold for the coarse form, by kernel
+evaluation.  It has no parameters. -/
 theorem coarse_wfNoHold : coarse.wfNoHoldB = true := by decide +kernel
 
+/-- the laws of waiting times of the coarse form are well formed at its moves.  It has no
+parameters. -/
 theorem coarse_hold_wf : ∀ m, coarse.IsMove m → WaitWF.WF (coarse.hold m) :=
   macroForm_hold_wf form spec (by decide +kernel)
 
-/-- **the eliminated model is a well-formed event game form** (L7), by evaluation -/
+/-- **the eliminated model is a well-formed event game form** (L7), by evaluation.
+It has no parameters. -/
 theorem coarse_wf : coarse.WF := coarse.wf_of_wfNoHoldB coarse_wfNoHold coarse_hold_wf
 
-/-- the listed entries of the landing laws of the coarse form with weight zero -/
+/-- the listed entries of the landing laws of the coarse form with weight zero.
+It has no parameters. -/
 def zeroEntries : List ℕ := opts.map fun o => (cstates.map fun xc =>
   ((coarse.land () xc o).entries.filter fun p => decide (p.2 = 0)).length).sum
 
-/-- the listed entries of the landing laws of the coarse form -/
+/-- the listed entries of the landing laws of the coarse form.  It has no parameters. -/
 def allEntries : List ℕ := opts.map fun o => (cstates.map fun xc =>
   (coarse.land () xc o).entries.length).sum
 
 /-- **zero-weight entries** (L7): 280 of the 376 listed entries of the option `right0` have the
-weight zero, none of the 312 entries of the other options -/
+weight zero, none of the 312 entries of the other options.  It has no parameters. -/
 theorem zeroEntries_eq : zeroEntries = [0, 0, 0, 280] ∧ allEntries = [96, 96, 120, 376] := by
   decide +kernel
 
 /-! #### The rank laws and the exact lumping -/
 
+/-- the closed fine kernel of every option lowers the rank.
+
+* `o`: the option
+
+The result is `RankDecreasingL rank (kf o)`. -/
 theorem kf_rank (o : Opt) : RankDecreasingL rank (kf o) := by
   cases o <;> exact (rankDecreasingB_iff rank _).1 (by decide +kernel)
 
+/-- the lumped kernel of every option lowers the rank of the cells.
+
+* `o`: the option
+
+The result is `RankDecreasingL rankCell (kc o)`. -/
 theorem kc_rank (o : Opt) : RankDecreasingL rankCell (kc o) := by
   cases o <;> exact (rankDecreasingB_iff rankCell _).1 (by decide +kernel)
 
+/-- every option is listed.
+
+* `o`: the option
+
+The result is `o ∈ opts`. -/
 theorem mem_opts (o : Opt) : o ∈ opts := by cases o <;> decide
 
+/-- the check of exact lumping at every option and listed state, by kernel evaluation.  It has
+no parameters. -/
 theorem lump_exactB : (opts.all fun o => states.all fun x =>
     FinDist.equivB ((kf o x).map lump) (kc o (lump x))) = true := by decide +kernel
 
-/-- **the lumping of every option's closed kernel is exact** -/
+/-- **the lumping of every option's closed kernel is exact**.
+
+* `o`: the option
+* `x`: the fine state
+
+The result is `lump_* (kf o x) = kc o (lump x)`, as measures. -/
 theorem lump_exact (o : Opt) (x : St) :
     Meas.map lump ((kf o).toKern x) = (kc o).toKern (lump x) := by
   have h := lump_exactB
@@ -1987,24 +2269,34 @@ theorem lump_exact (o : Opt) (x : St) :
   rw [FinKernel.toKern, FinKernel.toKern, ← FinDist.toFinsupp_map]
   exact h o (mem_opts o) x (Enum.complete x)
 
+/-- the intermediate states are a union of cells.  It has no parameters. -/
 theorem saturated_mid : Saturated lump {y | isRound y = false} {c | isRoundC c = false} := by
   intro x; cases x <;> rfl
 
 /-- **the commuting square on the example**: eliminating the intermediate states and lumping,
-in either order -/
+in either order.
+
+* `o`: the option
+* `x`: the fine state
+
+The result is the equation of the two kernels at `x` and at `lump x`. -/
 theorem square (o : Opt) (x : St) :
     Meas.map lump (elimKernel rank (kf o).toKern {y | isRound y = false} x)
       = elimKernel rankCell (kc o).toKern {c | isRoundC c = false} (lump x) :=
   elimKernel_lump lump (kf_rank o).toKern (kc_rank o).toKern (lump_exact o) _ _ saturated_mid x
 
-/-- the square, evaluated on the list copies at the listed states -/
+/-- the square, evaluated on the list copies at the listed states.  It has no parameters. -/
 theorem square_evalB : (opts.all fun o => states.all fun x =>
     FinDist.equivB ((elimKernelL rank (kf o) isRound x).map lump)
       (elimKernelL rankCell (kc o) isRoundC (lump x))) = true := by decide +kernel
 
 /-! #### Elimination in two orders -/
 
-/-- eliminating the intermediate states and the room 0, in either order -/
+/-- eliminating the intermediate states and the room 0, in either order.
+
+* `o`: the option
+
+The result is the equation of the two kernels. -/
 theorem two_orders (o : Opt) :
     elimKernel rank (elimKernel rank (kf o).toKern {y | isRound y = false}) {y | notRoom0 y = false}
       = elimKernel rank (elimKernel rank (kf o).toKern {y | notRoom0 y = false})
@@ -2013,7 +2305,12 @@ theorem two_orders (o : Opt) :
 
 /-- the check of two orders at one option and one state, on the list copies: the intermediate
 states and the room 0; the intermediate states and the odd times; each also against the
-elimination of the union at once -/
+elimination of the union at once.
+
+* `o`: the option
+* `x`: the fine state
+
+The result is `true` iff the four comparisons hold. -/
 def twoOrdersB (o : Opt) (x : St) : Bool :=
   FinDist.equivB (elimKernelL rank (elimKernelL rank (kf o) isRound) notRoom0 x)
       (elimKernelL rank (elimKernelL rank (kf o) notRoom0) isRound x) &&
@@ -2025,7 +2322,13 @@ def twoOrdersB (o : Opt) (x : St) : Bool :=
       (elimKernelL rank (kf o) (fun y => isRound y && evenTime y) x)
 
 /-- the two orders, evaluated at the 18 round states for the options without zero-weight
-entries (one evaluation per state: a single evaluation over the list of states exceeds 7 GB) -/
+entries (one evaluation per state: a single evaluation over the list of states exceeds 7 GB).
+
+* `o`: the option
+* `ho`: `o` is not `right0`
+* `t`, `r`, `s`: the rounds left, the room and the position of the round state
+
+The result is `twoOrdersB o (.round t r s) = true`. -/
 theorem two_orders_eval (o : Opt) (ho : o ≠ .right0) (t r : Fin 3) (s : Fin 2) :
     twoOrdersB o (.round t r s) = true := by
   cases o <;> first
@@ -2034,7 +2337,11 @@ theorem two_orders_eval (o : Opt) (ho : o ≠ .right0) (t r : Fin 3) (s : Fin 2)
 
 set_option maxHeartbeats 4000000 in
 /-- the two orders for the option with zero-weight entries, at the 18 round states (its lists are
-longer: the evaluation exceeds the default limit of heartbeats) -/
+longer: the evaluation exceeds the default limit of heartbeats).
+
+* `t`, `r`, `s`: the rounds left, the room and the position of the round state
+
+The result is `twoOrdersB .right0 (.round t r s) = true`. -/
 theorem two_orders_eval_right0 (t r : Fin 3) (s : Fin 2) :
     twoOrdersB .right0 (.round t r s) = true := by
   fin_cases t <;> fin_cases r <;> fin_cases s <;> decide +kernel
@@ -2042,7 +2349,11 @@ theorem two_orders_eval_right0 (t r : Fin 3) (s : Fin 2) :
 /-! #### The value of the goal, fine and coarse -/
 
 /-- **the fine value**: under `right`, room 2 is reached from room 0 in two rounds with
-probability 9/16, from both positions -/
+probability 9/16, from both positions.
+
+* `s`: the position in room 0
+
+The result is the equation of the fine value under `right` at `round 2 0 s` and 9/16. -/
 theorem reach_fine (s : Fin 2) :
     form.linValue (fun _ => 1) (refine .right) (fun _ => 0) (fun _ => 1) goal (.round 2 0 s)
       = 9 / 16 := by
@@ -2051,7 +2362,7 @@ theorem reach_fine (s : Fin 2) :
   revert s
   decide +kernel
 
-/-- **the coarse value** at `(2, 0)` is the fine value -/
+/-- **the coarse value** at `(2, 0)` is the fine value.  It has no parameters. -/
 theorem reach_coarse :
     coarse.linValue (fun _ => 1) (always .right) (fun _ => 0) (fun _ => 1) goalC (2, 0)
       = 9 / 16 := by
@@ -2061,22 +2372,40 @@ theorem reach_coarse :
 
 /-! #### The coarse form summarises the fine form -/
 
-/-- the round states that are not terminal -/
+/-- the round states that are not terminal.  It has no parameters. -/
 def decisionStates : List St :=
   (List.finRange 2).flatMap fun t => (List.finRange 3).flatMap fun r =>
     (List.finRange 2).map fun s => St.round t.succ r s
 
 /-- the check that the exit laws of an option from the two positions of a cell have the same
-image -/
+image.
+
+* `o`: the option
+* `t`: the number of rounds left, minus one
+* `r`: the room
+
+The result is `true` iff the two images agree. -/
 def summarisesB (o : Opt) (t : Fin 2) (r : Fin 3) : Bool :=
   FinDist.equivB ((exitKernelL rank (kf o) room term (.round t.succ r 1)).map cell)
     ((exitKernelL rank (kf o) room term (.round t.succ r 0)).map cell)
 
+/-- the check `summarisesB` passes everywhere, by kernel evaluation.
+
+* `o`: the option
+* `t`: the number of rounds left, minus one
+* `r`: the room
+
+The result is `summarisesB o t r = true`. -/
 theorem summarises_eval (o : Opt) (t : Fin 2) (r : Fin 3) : summarisesB o t r = true := by
   fin_cases t <;> fin_cases r <;> cases o <;> decide +kernel
 
 /-- **the coarse form summarises the fine form** for every option, at the round states that
-are not terminal (the consistent case of ruling 15) -/
+are not terminal (the consistent case of ruling 15).
+
+* `o`: the option
+
+The result is `Summarises` for the coarse form, the exit kernel of `o`, `cell`, `always o` and
+`decisionStates`. -/
 theorem coarse_summarises (o : Opt) :
     coarse.Summarises (exitKernel rank (kf o).toKern room term) cell (always o)
       decisionStates := by
@@ -2114,18 +2443,22 @@ theorem coarse_summarises (o : Opt) :
 
 /-! #### Discounting: unresolvable at round level, not exactly lumpable -/
 
+/-- the discounted round-level kernel of `right` lowers the rank.  It has no parameters. -/
 theorem kwRound_rank : RankDecreasingL rank (kwRound .right) :=
   (rankDecreasingB_iff rank _).1 (by decide +kernel)
 
+/-- its aggregated kernel lowers the rank of the cells.  It has no parameters. -/
 theorem kwAgg_rank : RankDecreasingL rankCell (aggKernelL lump wtCell (kwRound .right)) :=
   (rankDecreasingB_iff rankCell _).1 (by decide +kernel)
 
+/-- the check of unresolvability of the discounted round-level kernel, by kernel evaluation.
+It has no parameters. -/
 theorem kwRound_unresolvableB : (states.all fun x =>
     FinDist.equivB (kwRound .right x) (((kwRound .right x).map lump).bind wtCell)) = true := by
   decide +kernel
 
 /-- **with the standard weight the round-level kernel is unresolvable** for the uniform cell
-weights -/
+weights.  It has no parameters. -/
 theorem kwRound_unresolvable :
     Unresolvable lump (fun c => (wtCell c).toFinsupp) (kwRound .right).toKern := by
   intro x
@@ -2135,7 +2468,8 @@ theorem kwRound_unresolvable :
   exact h x (Enum.complete x)
 
 /-- before the intermediate states are eliminated the discounted kernel is not unresolvable:
-from a round state the cell of the intermediate state is entered at one position only -/
+from a round state the cell of the intermediate state is entered at one position only.
+It has no parameters. -/
 theorem kw_not_unresolvable :
     ¬ Unresolvable lump (fun c => (wtCell c).toFinsupp) (kw .right).toKern := by
   intro h
@@ -2147,7 +2481,7 @@ theorem kw_not_unresolvable :
   decide +kernel
 
 /-- **the round-level kernel is not exactly lumpable**: the images from the two positions of
-one cell differ -/
+one cell differ.  It has no parameters. -/
 theorem kwRound_not_lumpable :
     Meas.map lump ((kwRound .right).toKern (.round 2 0 0))
       ≠ Meas.map lump ((kwRound .right).toKern (.round 2 0 1)) := by
@@ -2159,10 +2493,14 @@ theorem kwRound_not_lumpable :
   revert h1
   decide +kernel
 
-/-- the discounted constant: the goal at terminal states -/
+/-- the discounted constant: the goal at terminal states.
+
+* `x`: the state
+
+The result is the goal at `x` if `x` is terminal, else 0. -/
 def goalConst (x : St) : ℚ := if term x then goal x else 0
 
-/-- the discounted values at the two positions differ: 27/256 and 27/512 -/
+/-- the discounted values at the two positions differ: 27/256 and 27/512.  It has no parameters. -/
 theorem disc_fine :
     linSolve rank goalConst (kwRound .right).toKern (.round 2 0 0) = 27 / 256 ∧
     linSolve rank goalConst (kwRound .right).toKern (.round 2 0 1) = 27 / 512 := by
@@ -2170,7 +2508,8 @@ theorem disc_fine :
     ← linTable_eq _ states (by decide +kernel) _ (by decide)]
   decide +kernel
 
-/-- the aggregated system at the cell `(2, 0)`: 81/1024, the mean of the two values -/
+/-- the aggregated system at the cell `(2, 0)`: 81/1024, the mean of the two values.
+It has no parameters. -/
 theorem disc_agg :
     linSolve rankCell (aggConst (fun c => (wtCell c).toFinsupp) goalConst)
       (aggKernel lump (fun c => (wtCell c).toFinsupp) (kwRound .right).toKern) (.round 2 0)
@@ -2181,14 +2520,15 @@ theorem disc_agg :
     List.sum_cons, List.sum_nil, disc_fine.1, disc_fine.2]
   norm_num
 
-/-- the same number by the table on the list copy of the aggregated kernel -/
+/-- the same number by the table on the list copy of the aggregated kernel.
+It has no parameters. -/
 theorem disc_agg_table :
     linTable (fun c => (wtCell c).expect goalConst) (aggKernelL lump wtCell (kwRound .right))
       cells (.round 2 0) = 81 / 1024 := by decide +kernel
 
 /-! #### The variant with doors: neither exactly lumpable nor unresolvable -/
 
-/-- the signature of the variant: the human also reads the position -/
+/-- the signature of the variant: the human also reads the position.  It has no parameters. -/
 def sigObs : GameSig where
   M := Mv
   E := Ev
@@ -2199,21 +2539,29 @@ def sigObs : GameSig where
   menu | .choose, _ => [.left, .right, .stay] | .move, _ => [.go]
 
 /-- the position next to the door of a direction, and the position at which the next room is
-entered -/
+entered.  Its argument (unnamed) is the direction. -/
 def doorSide : Dir → Fin 2
   | .left => 0
   | _ => 1
 
 /-- chance's landing law in the variant: through the door with probability 1 from the door side
 and 1/2 from the far side, entering the next room at the side next to that door; otherwise the
-state stays -/
+state stays.
+
+* `t`: the number of rounds left after the round
+* `r`: the room
+* `s`: the position
+* `a`: the direction of the sub-move
+
+The result is a weighted list of round states. -/
 def landObs (t : Fin 2) (r : Fin 3) (s : Fin 2) (a : Dir) : FinDist ℚ St :=
   if target r a = r then FinDist.pure (.round t.castSucc r s)
   else if s = doorSide a then FinDist.pure (.round t.castSucc (target r a) (1 - doorSide a))
   else ⟨[(.round t.castSucc (target r a) (1 - doorSide a), 1 / 2),
     (.round t.castSucc r s, 1 / 2)]⟩
 
-/-- **the variant**: the human reads the position, and the doors are at the sides -/
+/-- **the variant**: the human reads the position, and the doors are at the sides.
+It has no parameters. -/
 def formObs : EventGameForm sigObs St ℚ where
   info _ x := match x with
     | .round t r s => (t, r, s)
@@ -2233,19 +2581,21 @@ def formObs : EventGameForm sigObs St ℚ where
   wp e _ := match e with | .move => true | .choose => false
   rank := rank
 
-/-- the variant is well-formed -/
+/-- the variant is well-formed.  It has no parameters. -/
 theorem formObs_wf : formObs.WF := by decide +kernel
 
-/-- the closed kernel of the variant under `right`, at round level -/
+/-- the closed kernel of the variant under `right`, at round level.  It has no parameters. -/
 def kObs : FinKernel ℚ St St :=
   elimKernelL rank (formObs.step fun e _ => match e with
     | .choose => FinDist.pure .right
     | .move => FinDist.pure .go) isRound
 
+/-- the round-level kernel of the variant lowers the rank.  It has no parameters. -/
 theorem kObs_rank : RankDecreasingL rank kObs :=
   (rankDecreasingB_iff rank _).1 (by decide +kernel)
 
-/-- the variant is not unresolvable at round level: the next room is entered at one side -/
+/-- the variant is not unresolvable at round level: the next room is entered at one side.
+It has no parameters. -/
 theorem kObs_not_unresolvable :
     ¬ Unresolvable lump (fun c => (wtCell c).toFinsupp) kObs.toKern := by
   intro h
@@ -2256,7 +2606,7 @@ theorem kObs_not_unresolvable :
   revert h1
   decide +kernel
 
-/-- the variant is not exactly lumpable at round level -/
+/-- the variant is not exactly lumpable at round level.  It has no parameters. -/
 theorem kObs_not_lumpable :
     Meas.map lump (kObs.toKern (.round 2 0 0)) ≠ Meas.map lump (kObs.toKern (.round 2 0 1)) := by
   intro h
@@ -2267,7 +2617,8 @@ theorem kObs_not_lumpable :
   revert h1
   decide +kernel
 
-/-- the values of the goal in the variant from the two positions: 1/4 and 1/2 -/
+/-- the values of the goal in the variant from the two positions: 1/4 and 1/2.
+It has no parameters. -/
 theorem obs_fine :
     linSolve rank goalConst kObs.toKern (.round 2 0 0) = 1 / 4 ∧
     linSolve rank goalConst kObs.toKern (.round 2 0 1) = 1 / 2 := by
@@ -2275,7 +2626,7 @@ theorem obs_fine :
     ← linTable_eq _ states (by decide +kernel) _ (by decide)]
   decide +kernel
 
-/-- the aggregated system of the variant at the cell `(2, 0)`: 9/16 -/
+/-- the aggregated system of the variant at the cell `(2, 0)`: 9/16.  It has no parameters. -/
 theorem obs_agg :
     linSolve rankCell (aggConst (fun c => (wtCell c).toFinsupp) goalConst)
       (aggKernel lump (fun c => (wtCell c).toFinsupp) kObs.toKern) (.round 2 0) = 9 / 16 := by
@@ -2286,7 +2637,8 @@ theorem obs_agg :
   rw [← aggKernelL_toKern, hc, ← linTable_eq _ cells (by decide +kernel) _ (by decide)]
   decide +kernel
 
-/-- **in the variant the aggregated system overstates the cell average**: 3/8 against 9/16 -/
+/-- **in the variant the aggregated system overstates the cell average**: 3/8 against 9/16.
+It has no parameters. -/
 theorem obs_overstates :
     Meas.expect (wtCell (.round 2 0)).toFinsupp (linSolve rank goalConst kObs.toKern)
       < linSolve rankCell (aggConst (fun c => (wtCell c).toFinsupp) goalConst)
@@ -2304,7 +2656,7 @@ namespace SafeAgents.LiveExample
 
 open SafeAgents
 
-/-- one mover, one event type, one action -/
+/-- one mover, one event type, one action.  It has no parameters. -/
 def sig : GameSig where
   M := Unit
   E := Unit
@@ -2314,19 +2666,26 @@ def sig : GameSig where
   owner _ := ()
   menu _ _ := [()]
 
-/-- a type of laws of waiting times with a single law, well-formed -/
-inductive Wt | w
+/-- a type of laws of waiting times with a single law, well-formed.  It has no parameters; the
+result is a type with one element. -/
+inductive Wt
+  /-- the single law -/
+  | w
   deriving DecidableEq
 
+/-- no wait is the single law.  It has no parameters. -/
 instance : NoWait Wt := ⟨.w⟩
 
+/-- concatenation and mixture give the single law.  It has no parameters. -/
 instance : WaitSummary ℚ Wt := ⟨fun _ _ => .w, fun _ => .w⟩
 
+/-- every law is well formed.  It has no parameters. -/
 instance : WaitWF Wt := ⟨fun _ => True⟩
 
+/-- well-formedness is decidable (it always holds).  It has no parameters. -/
 instance : DecidablePred (WaitWF.WF : Wt → Prop) := fun _ => isTrue trivial
 
-/-- the fine form: a single state, terminal -/
+/-- the fine form: a single state, terminal.  It has no parameters. -/
 def form : EventGameForm sig Unit ℚ Wt where
   info _ _ := ()
   pre _ := FinDist.zero
@@ -2336,7 +2695,7 @@ def form : EventGameForm sig Unit ℚ Wt where
   rank _ := 0
 
 /-- the elimination: one option, one coarse state that is not terminal, with the cell weight
-at the terminal fine state -/
+at the terminal fine state.  It has no parameters. -/
 def spec : MacroSpec sig Unit ℚ Unit Unit Unit Unit where
   who := ()
   opts := [()]
@@ -2350,7 +2709,7 @@ def spec : MacroSpec sig Unit ℚ Unit Unit Unit Unit where
   rankC _ := 0
 
 /-- **the hypotheses of `macroForm_wf` other than `hlive` hold** (those on the laws of waiting
-times trivially: every law of `Wt` is well formed) -/
+times trivially: every law of `Wt` is well formed).  It has no parameters. -/
 theorem hyps :
     form.WF ∧ (∀ o ∈ spec.opts, (spec.refine o).IsPolicyAtDraws form) ∧
     (∀ x, form.isTerminal x = true → spec.term x = true) ∧
@@ -2370,7 +2729,7 @@ theorem hyps :
   exact absurd hw (by simp)
 
 /-- **without `hlive` the macro form is not well formed**: the landing law of its only draw
-has mass zero (the cell weight charges a terminal fine state) -/
+has mass zero (the cell weight charges a terminal fine state).  It has no parameters. -/
 theorem not_wf : ¬ (form.macroForm spec).WF := by decide +kernel
 
 end SafeAgents.LiveExample

@@ -26,7 +26,6 @@ variable {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 with `rest`: the list `[P(s), P(s₁), …, P(s_k)]` for `rest = [s₁, …, s_k]`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
 * `P`: the object of present aggregate power on the Round domain
 * `n`: the number of humans
 * `St`, `Ar`, `Ah`, `Γ`: the states, the robot's actions, the humans' actions, the goal labels
@@ -49,7 +48,7 @@ state) has the sequence `xs` of values of `P` and the value `v` of `T`.  In a fo
 `M.IsPlay s rest`, `ppSeq P M πr who s rest = xs` and `T(s, rest) = v`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -69,7 +68,7 @@ believed behaviour without a goal, `M.joint`: as `TPAt`, with `M.IsPlay s rest` 
 `0 < P(rest | s)` under `M.restLaw πr M.joint s`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
@@ -88,7 +87,7 @@ def TPAtProb (P : RoundPPObject K) (T : RoundTPObject K) (𝒟 : RoundDomain K) 
 `M.IsPlay s rest`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
@@ -110,7 +109,7 @@ to a terminal state; one dependence `Φ` for all models: equal realised sequence
 equal values of `T`.  In a formula: `TPAt xs v ∧ TPAt xs v' → v = v'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
@@ -124,7 +123,7 @@ under the robot's policy and the believed behaviour without a goal.  In a formul
 `TPAtProb xs v ∧ TPAtProb xs v' → v = v'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
@@ -137,7 +136,7 @@ def AxiomT1b (P : RoundPPObject K) (T : RoundTPObject K) (𝒟 : RoundDomain K) 
 not.  In a formula: `TPAtAny xs v ∧ TPAtAny xs v' → v = v'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
@@ -154,7 +153,7 @@ possible trajectories `(s₁, rest₁)`, `(s₂, rest₂)`: equal sequences of `
 `T.val M π₁ who₁ s₁ rest₁ = T.val M π₂ who₂ s₂ rest₂`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
@@ -175,7 +174,7 @@ length (`NearList`).  In a formula: if `TPAt xs v`, then for every `ε > 0` ther
 such that `TPAt ys v'` with `NearList δ xs ys` gives `|v' − v| < ε`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
@@ -190,7 +189,7 @@ others stay; continuous as `TPContinuous`.  In a formula: `TPAt (a ++ x :: b) v`
 `TPAt (a ++ y :: b) w` and `x < y` give `v < w`; and `TPContinuous P T 𝒟`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
@@ -205,7 +204,7 @@ everywhere and `x ≠ y`); continuous as `TPContinuous`.  In a formula: `TPAt xs
 `xs ≤ ys` entry by entry (same length) and `xs ≠ ys` give `v < w`; and `TPContinuous P T 𝒟`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
@@ -224,7 +223,7 @@ both; the two sequences may differ in length.  In a formula: for `|a| = |a'|`, t
 `v < w ↔ v' < w'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
@@ -240,7 +239,7 @@ def AxiomT3a (P : RoundPPObject K) (T : RoundTPObject K) (𝒟 : RoundDomain K) 
 and `|b| = |b'|`).
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
@@ -261,7 +260,7 @@ operation that adds a final state; the trial has none.  In a formula: if `TPAt x
 every `ε > 0` there is `B` such that `TPAt (xs ++ [y]) v'` with `y > B` gives `|v' − v| < ε`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
@@ -277,7 +276,7 @@ def AxiomT4a (P : RoundPPObject K) (T : RoundTPObject K) (𝒟 : RoundDomain K) 
 `Φ(x) < Φ(y)` then `Φ(z, x) < Φ(z, y)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
@@ -292,7 +291,7 @@ def AxiomT5a (P : RoundPPObject K) (T : RoundTPObject K) (𝒟 : RoundDomain K) 
 equality is kept too.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
@@ -308,7 +307,7 @@ def AxiomT5b (P : RoundPPObject K) (T : RoundTPObject K) (𝒟 : RoundDomain K) 
 `Φ(x, y, z…) < Φ(y, x, z…)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
@@ -324,7 +323,7 @@ def AxiomT6 (P : RoundPPObject K) (T : RoundTPObject K) (𝒟 : RoundDomain K) :
 `Φ(x + δ) < Φ(y + δ)`, `δ` added to every entry; the two sequences may differ in length.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
@@ -340,7 +339,7 @@ paper's candidate a multiple of the logarithm of the humans' discount factor), w
 argument.  In a formula: if `δ < 0`, then `Φ(x) < Φ(y)` gives `Φ(x + δ) < Φ(y + δ)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `δ`: the shift of the candidate
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
@@ -362,7 +361,7 @@ likewise of `(s₁', rest₁')` and `(s₂', rest₂')` in `M'`, then
 `T(s₂, rest₂) < T'(s₂', rest₂')` gives `T(s₁, rest₁) < T'(s₁', rest₁')`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
@@ -387,7 +386,7 @@ def AxiomT7c (C : RoundGACObject K) (T : RoundTPObject K) (𝒟 : RoundDomain K)
 /-- **Axiom (T7), reading (T7d)**: as (T7a), for two sequences of the same length.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `P`: the object of present aggregate power on the Round domain
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
@@ -411,7 +410,7 @@ possible trajectories `(s₁, rest₁)`, `(s₂, rest₂)`:
 human `0` counted.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
 
@@ -430,7 +429,7 @@ def AxiomT8a (T : RoundTPObject K) (𝒟 : RoundDomain K) : Prop :=
 as (T8a).
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
 
@@ -451,7 +450,7 @@ Neither of (T8a) and (T8b) contains the other.  In a formula: for terminal `s₁
 `T_{M₁×M₂}((s₁, s₂), []) = T_{M₁}(s₁, []) + T_{M₂}(s₂, [])`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
 
@@ -477,7 +476,7 @@ and `M₁ ⊗ M₂` (`prodStatic`) in `𝒟`, and a possible trajectory `(s₁, 
 `T((s₁, t₂), [(s, t₂) | s ∈ rest₁]) = T_{M₁}(s₁, rest₁) + T_{M₂}(t₂, [])`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `𝒟`: the domain
 

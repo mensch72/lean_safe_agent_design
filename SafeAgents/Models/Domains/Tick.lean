@@ -63,6 +63,9 @@ every history `l` from every state `x` in `g`.
 * `G`: the event game form
 * `g`: the goal
 * `hp`: the hypothesis that `g` is persistent in `G`
+* `l`: the history, a list of moves, under the hypotheses (unnamed) that it is a history of `G`
+  from `x` and that `x` is in `g`
+* `x`: the start state of the history
 
 The result is that every move of `l` lands in `g`. -/
 theorem Persistent.mem_of_history [Zero K] {G : EventGameForm S X K D} {g : X → Bool}

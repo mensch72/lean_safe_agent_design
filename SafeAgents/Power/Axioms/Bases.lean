@@ -385,7 +385,7 @@ basis's law of trajectories is `ℓ`, and the value of L is `v`.  In a formula: 
 `L(s) = v`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -419,7 +419,7 @@ theorem lpAtB_planned (T : RoundTPObject K) (L : RoundLPObject K) (𝒟 : RoundD
 equal values of L.  In a formula: `LPAtB β ℓ v ∧ LPAtB β ℓ v' → v = v'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -434,7 +434,7 @@ def AxiomL1aB (T : RoundTPObject K) (L : RoundLPObject K) (𝒟 : RoundDomain K)
 of T under the basis have the same value of L
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `T`: the object of trajectory-specific aggregate power on the Round domain
 * `L`: the object of long-term aggregate power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain

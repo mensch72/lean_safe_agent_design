@@ -24,7 +24,6 @@ capabilities within the goal set, of which (I1) speaks.  A value is counted as o
 have it.  In a formula: the multiset `{C_h^g(s) : g ∈ 𝒢_h}` over the goal labels `M.goals h` of `h`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
 * `C`: the object of the goal-attainment capability on the Round domain
 * `n`: the number of humans
 * `St`, `Ar`, `Ah`, `Γ`: the states, the robot's actions, the humans' actions, the goal labels
@@ -44,7 +43,7 @@ some human has at some state the multiset `m` of capabilities and the individual
 formula: `∃ M πr h s` with `Adm 𝒟 M πr`, `capProfile C M πr h s = m` and `I_h(s) = v`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -64,7 +63,7 @@ dependence for all models, humans and states: equal realised multisets give equa
 formula: `IPAt m v ∧ IPAt m v' → v = v'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -78,7 +77,7 @@ two realised profiles that are not empty and in which every value has the same r
 frequency (`|m'| · m = |m| · m'`) give equal power.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -94,7 +93,7 @@ capabilities have the same power.  In a formula: `capProfile C M π₁ h s₁ = 
 gives `I.val M π₁ h s₁ = I.val M π₂ h s₂`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -112,7 +111,7 @@ profile while the others stay.  In a formula: `IPAt (x ::ₘ r) v`, `IPAt (y ::�
 give `v < w`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -128,7 +127,7 @@ formula: `IPIncreasing C I 𝒟`, and if `IPAt m v`, then for every `ε > 0` the
 `IPAt m' v'` with `NearProfile δ m m'` gives `|v' − v| < ε`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -144,7 +143,7 @@ the others stay.  In a formula: `IPIncreasing C I 𝒟`, and if `IPAt (x ::ₘ r
 `ε > 0` there is `δ > 0` such that `IPAt (y ::ₘ r) w` with `|y − x| < δ` gives `|w − v| < ε`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -163,7 +162,7 @@ the axiom are read as "both states".  In a formula: for `|r₁| = |r₂|`, the p
 `z ::ₘ r₁`, `z ::ₘ r₂` and `v₁', v₂'` of `z' ::ₘ r₁`, `z' ::ₘ r₂` satisfy `v₁ < v₂ ↔ v₁' < v₂'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -178,7 +177,7 @@ def AxiomI3a (C : RoundGACObject K) (I : RoundIPObject K) (𝒟 : RoundDomain K)
 /-- **Axiom (I3), reading (I3b)**: as (I3a), for profiles of any sizes.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -197,7 +196,7 @@ ordering of the powers at `s₁, s₂` is that at `s₁', s₂'`.  In a formula:
 `I_h(s₁) < I_h(s₂) ↔ I_h(s₁') < I_h(s₂')`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -220,7 +219,7 @@ Nothing is assumed about the capabilities of the old goals in the new model.  In
 `M⁺ = M.addGoal h t σ`, `C^{M⁺}_h(none, s) = 0` gives `I^{M⁺}_h(s) = I^M_h(s)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -238,7 +237,7 @@ realised profile and the realised profile with one more entry 0 have the same po
 `IPAt m v ∧ IPAt (0 ::ₘ m) v' → v = v'`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -251,7 +250,7 @@ def AxiomI4b (C : RoundGACObject K) (I : RoundIPObject K) (𝒟 : RoundDomain K)
 `s` in the model with the new goal.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -274,7 +273,7 @@ with the other capabilities unchanged, increases power.  Stated without the vacu
 `Φ(x ::ₘ y ::ₘ r) < Φ((x − δ) ::ₘ (y + δ) ::ₘ r)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -287,7 +286,7 @@ def AxiomI5a (C : RoundGACObject K) (I : RoundIPObject K) (𝒟 : RoundDomain K)
 /-- **(I5a) with the printed proviso** `x − δ ≤ y + δ`
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -322,7 +321,7 @@ formula: if `C_h^g(s₁) < C_h^{g'}(s₁)`, `δ > 0`, `C_h^g(s₂) = C_h^g(s₁)
 `I_h(s₁) < I_h(s₂)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -342,7 +341,7 @@ the other after the transfer.  In a formula: as (I5b) with the further hypothesi
 `C_h^g(s₂) ≤ C_h^{g'}(s₂)`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -384,7 +383,7 @@ capability at `s₁` is `γ` times that at `s₂`, and every capability at `s₁
 goal; `s₁', s₂'` are states of a second model, which may be the same.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -406,7 +405,7 @@ power of `γ m` is below that of `γ m'`.  In a formula: for `0 < γ < 1`, `Φ(m
 `Φ(γ m) < Φ(γ m')`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -426,7 +425,7 @@ increasing in each entry within `S` and whose ordering is kept by every scaling 
 for `0 < γ < 1` (all in `S`).
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -449,7 +448,7 @@ and `1ᵏ' + γx'` are realised, `0 < γ < 1`, and the power of the first is bel
 second, then the power of the third is below that of the fourth.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `C`: the object of the goal-attainment capability on the Round domain
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
@@ -471,7 +470,7 @@ Round domain (`RoundModel.delay_not_wf`).  In a formula: `I_h(s) < I_h(s')` give
 `M.delay s ar ah` below `I_h(none)` in `M.delay s' ar ah`, under `RoundModel.delayPolicy πr ar`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -495,7 +494,7 @@ product of the two; the product must lie in the domain.  In a formula:
 `I_h^{M₁×M₂}(s₁, s₂) = I_h^{M₁}(s₁) + I_h^{M₂}(s₂)` when `SameHorizon M₁ M₂ s₁ s₂`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -513,7 +512,7 @@ def AxiomI7 (I : RoundIPObject K) (𝒟 : RoundDomain K) : Prop :=
 reading): the same, where both components are one-shot at their state.  (I7) implies it.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -537,7 +536,7 @@ two individual powers.  The product must lie in the domain.  In a formula:
 `I_h^{M₁⊗M₂}(s₁, t₂) = I_h^{M₁}(s₁) + I_h^{M₂}(t₂)` for static `M₂`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -559,7 +558,7 @@ gives `I_h(inr 0) < I'_{h'}(inr 0)` in `M.gadget s₂ p q ar ah` and `M'.gadget 
 under `RoundModel.gadgetPolicy`.
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 * `ok`: which pairs `(p, q)` of probabilities of the gadget are admitted
@@ -579,7 +578,7 @@ def AxiomI6EWith (I : RoundIPObject K) (𝒟 : RoundDomain K) (ok : K → K → 
 /-- **(I6-E), random version**: every gadget, `0 < p`, `0 ≤ q`, `p + q ≤ 1`
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -591,7 +590,7 @@ def AxiomI6ERandom (I : RoundIPObject K) (𝒟 : RoundDomain K) : Prop :=
 gadgets applied again at the new state)
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 
@@ -603,7 +602,7 @@ def AxiomI6ESure (I : RoundIPObject K) (𝒟 : RoundDomain K) : Prop :=
 `0 < p < 1` and otherwise to the dead end (`q = 0`)
 
 * `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
 * `I`: the object of individual power on the Round domain
 * `𝒟`: the domain, a class of models of the Round domain
 

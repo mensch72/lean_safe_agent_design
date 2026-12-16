@@ -903,6 +903,7 @@ cut clock also `1 − s θ(d) ≠ 0`).
 * `lam`: the rate of the hazard
 * `χ`: the factor function of the metric
 * `θ`: the survival function of the hazard
+* `p`: the piece, under the hypothesis (unnamed) that its denominators are not 0
 
 The result is `w_{lam,θ}(p) · w_{ω,χ}(tilt p) = w_{ω+lam, χθ}(p)` for every such piece. -/
 theorem hazard_piece [Field K] (ω lam : K) (χ θ : K → K) :
