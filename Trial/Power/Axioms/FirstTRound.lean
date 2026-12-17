@@ -1,4 +1,5 @@
 import SafeAgents.Power.Axioms.FirstT
+import SafeAgents.Power.Axioms.FirstTSC
 import Trial.Power.Axioms.SumForm
 
 /-!
@@ -8,12 +9,14 @@ The candidate claim `FirstTheoremTRound` of step X8 of `notes/phase-a-ptl-findin
 6.3), stated; it is false as stated (ruling 108): `not_firstTheoremTRound` [proved] refutes it,
 under the named hypotheses Q1 and Q3, with the EMPO paper's capability `paperC (1/2)`, the sum
 form `ldSumIP (paperC (1/2)) id`, the log-sum aggregate `logSumPP I 1 1` and the counter-model
-`firstTCounterTP I` of `SafeAgents/Power/Axioms/FirstT.lean` (`firstTRound_counter`).  Beside it
-(ruling 112), the repaired claim `FirstTheoremTRoundSC`, with the candidate axiom (T8-SC)
-(`AxiomT8SC`) added to the hypotheses, is stated, not proved [open]; the counter-model fails
-(T8-SC) (`firstTCounter_not_T8SC`).
+`firstTCounterTP I` of `SafeAgents/Power/Axioms/FirstT.lean` (`firstTRound_counter`).  The
+repaired claim `FirstTheoremTRoundSC` (ruling 112), with the candidate axiom (T8-SC)
+(`AxiomT8SC`) added to the hypotheses, is proved and lives in
+`SafeAgents/Power/Axioms/FirstTSC.lean` (`firstTheoremTRoundSC`); the counter-model fails
+(T8-SC) (`firstTCounter_not_T8SC`, `firstTSC_indep_T8SC`), so (T8-SC) cannot be dropped.
 
-The trial imports `Trial.Power.Axioms.SumForm` (for `ldSumIP` and `paperC`); it has no `sorry`.
+The trial imports `SafeAgents.Power.Axioms.FirstTSC` (for `FirstTheoremTRoundSC`) and
+`Trial.Power.Axioms.SumForm` (for `ldSumIP` and `paperC`); it has no `sorry`.
 -/
 
 namespace SafeAgents
@@ -51,36 +54,6 @@ def FirstTheoremTRound : Prop :=
     AxiomT1a P T (roundDomain ℝ) → AxiomT2a P T (roundDomain ℝ) →
     AxiomT3a P T (roundDomain ℝ) → AxiomT5b P T (roundDomain ℝ) →
     AxiomT6 P T (roundDomain ℝ) → AxiomT7d P T (roundDomain ℝ) → AxiomT8S T (roundDomain ℝ) →
-    (TPSecondForm P T (roundDomain ℝ) ∨ TPThirdForm P T (roundDomain ℝ)) ∧
-      (AxiomT4a P T (roundDomain ℝ) → TPThirdForm P T (roundDomain ℝ))
-
-/-- **Repaired candidate first theorem of the level T** (ruling 112;
-`notes/phase-a-ptl-findings.md`, Section 6.3): `FirstTheoremTRound` with the candidate axiom
-(T8-SC) (`AxiomT8SC`, composition with a static component for several humans, cardinal, as
-(P5-SC)) added to the hypotheses on `T`.  [open]
-
-The claim has no parameters. Inside it, the named hypotheses Q1 (`QuasiArithRepSeq`) and Q3
-(`AdditiveOuter`) are arguments (rule 8a); for every capability object `C`, individual power
-object `I`, aggregate `P` and trajectory-specific power `T` on the Round domain `roundDomain ℝ`,
-the hypotheses are those of `FirstTheoremTRound` and (T8-SC) for `T`.
-
-The result is that proposition: under them, `T` has `TPSecondForm` or `TPThirdForm` on the Round
-domain, and `TPThirdForm` if (T4a) holds as well. -/
-def FirstTheoremTRoundSC : Prop :=
-  QuasiArithRepSeq → AdditiveOuter →
-  ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ) (P : RoundPPObject ℝ) (T : RoundTPObject ℝ),
-    AxiomC1a C (roundDomain ℝ) → AxiomC2a C (roundDomain ℝ) → AxiomC3 C (roundDomain ℝ) →
-    AxiomC4a C (roundDomain ℝ) → AxiomC5a C (roundDomain ℝ) → AxiomC6a C (roundDomain ℝ) →
-    AxiomI1a C I (roundDomain ℝ) → AxiomI2a C I (roundDomain ℝ) →
-    AxiomI3a C I (roundDomain ℝ) → AxiomI4a C I (roundDomain ℝ) →
-    AxiomI7S I (roundDomain ℝ) →
-    AxiomP1a I P (roundDomain ℝ) → AxiomP2a I P (roundDomain ℝ) →
-    AxiomP8S P (roundDomain ℝ) → AxiomP3a I P (roundDomain ℝ) →
-    AxiomP4a I P (roundDomain ℝ) → AxiomP5SC P (roundDomain ℝ) →
-    AxiomT1a P T (roundDomain ℝ) → AxiomT2a P T (roundDomain ℝ) →
-    AxiomT3a P T (roundDomain ℝ) → AxiomT5b P T (roundDomain ℝ) →
-    AxiomT6 P T (roundDomain ℝ) → AxiomT7d P T (roundDomain ℝ) → AxiomT8S T (roundDomain ℝ) →
-    AxiomT8SC T (roundDomain ℝ) →
     (TPSecondForm P T (roundDomain ℝ) ∨ TPThirdForm P T (roundDomain ℝ)) ∧
       (AxiomT4a P T (roundDomain ℝ) → TPThirdForm P T (roundDomain ℝ))
 

@@ -43,10 +43,13 @@ import SafeAgents.Power.Axioms.ProdStatic
 import SafeAgents.Power.Axioms.RestLaw
 import SafeAgents.Power.Axioms.L2b
 import SafeAgents.Power.Axioms.FirstT
+import SafeAgents.Power.Axioms.FirstTSCCore
+import SafeAgents.Power.Axioms.FirstTSC
 import SafeAgents.Power.Axioms.FirstPRoundSum
 import SafeAgents.Power.Axioms.FirstPRoundMean
 import SafeAgents.Power.Axioms.Lottery
 import SafeAgents.Power.Axioms.FirstL
-import SafeAgents.Power.Axioms.FirstLT
 import SafeAgents.Power.Axioms.Weight
 import SafeAgents.Power.Axioms.WeightField
+import SafeAgents.Power.Axioms.FirstLT
+import SafeAgents.Power.Axioms.FirstLRound

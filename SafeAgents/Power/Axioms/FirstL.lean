@@ -12,8 +12,8 @@ import SafeAgents.Axiomatics.Steps
 Step X10 of `notes/phase-a-ptl-findings.md`, Section 7 (the note's Section 6.4), as library
 theorems: the forms of `I`, `P` and `T` that the first theorems of the levels I, P and T conclude
 (`IPLogForm`, `PPLogSumForm`, `TPThirdForm`) take the place of the hypotheses on `C`, `I`, `P`,
-`T` beyond (C2a) to (C5a) and (I7-S); the claims and their composition are in
-`Trial/Power/Axioms/FirstLRound.lean`.
+`T` beyond (C2a) to (C5a) and (I7-S); the claims, their composition and their proofs are in
+`SafeAgents/Power/Axioms/FirstLRound.lean`.
 
 * **Realised laws** (`firstL_realise`, `firstL_realise_law`, `firstL_real`): with the lottery
   model of X9 (`SafeAgents/Power/Axioms/Lottery.lean`), one step per branch and all humans

@@ -2694,6 +2694,12 @@ Then (step X10T, 17 December 2026): the hypotheses on `L` give (T8-SC) not to `T
 `SafeAgents/Power/Axioms/FirstLT.lean`). So `FirstTheoremLRound`, `…RA` and `…T4` also follow
 from `FirstTheoremTRoundSC` (`firstTheoremLRound_of_TRoundSC` and its variants, proved) and are
 open with it.
+Then (wave 8, 17 December 2026): `FirstTheoremTRoundSC` is proved (`firstTheoremTRoundSC`) and
+moved verbatim to `SafeAgents/Power/Axioms/FirstTSC.lean`: (T8-SC) fixes the scale of `T` at every
+number of counted humans, and it cannot be dropped (`firstTSC_indep_T8SC`,
+`not_firstTheoremTRound`). So the six claims of the level L are proved (`firstTheoremLRound`,
+`firstTheoremLRoundRA`, `firstTheoremLRoundT4`, `firstTheoremLRoundSC`, `…SCRA`, `…SCT4`) and
+moved verbatim to `SafeAgents/Power/Axioms/FirstLRound.lean`.
 Applied also to plan task 3.4 (17 December 2026): beside (W2) its binary reading (equivalent,
 `axiomW2_iff_binary`), the weights without (W1) (`weight_nonneg_axiomW2_iff`), the range of `p₀`
 (`weightTheorem_counter_gt_one`), and integer `ζ` over ordered fields, `WeightTheoremInt`, true

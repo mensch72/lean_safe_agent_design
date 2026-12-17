@@ -33,7 +33,7 @@ would fix the cardinal scale of `T` on all sequences. The same model refutes the
 * **A repair (ruling 112)**: the candidate axiom `AxiomT8SC` ((T8-SC), as (P5-SC) for `T`);
   the linear forms satisfy it where `P` satisfies (P5-SC) (`firstTTP_axiomT8SC_lin`), and the
   counter-model fails it (`firstTCounter_not_T8SC`). The repaired claim `FirstTheoremTRoundSC`
-  is stated, open, in the trial.
+  is proved in `SafeAgents/Power/Axioms/FirstTSC.lean` (`firstTheoremTRoundSC`).
 * Helpers on the log-sum aggregate: `firstT_pp_single`, `firstT_static_pp`,
   `firstT_static_tpAt`, `firstT_logSumPP_axiomP8S`, `firstT_ppSeq_prodStatic`, `firstT_prod_pp`,
   `firstTW_half_lt_two`, `firstTCE_half_gt`.

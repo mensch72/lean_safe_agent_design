@@ -6,7 +6,7 @@ import SafeAgents.Power.Axioms.FirstT
 
 Step X10 of `notes/phase-a-ptl-findings.md`, Section 7 (the note's Section 6.4), for the claims
 `FirstTheoremLRound`, `FirstTheoremLRoundRA` and `FirstTheoremLRoundT4`
-(`Trial/Power/Axioms/FirstLRound.lean`), which do not assume (T8-SC) on `T`. The hypotheses on
+(`SafeAgents/Power/Axioms/FirstLRound.lean`), which do not assume (T8-SC) on `T`. The hypotheses on
 `L` give (T8-SC) to `T' = K ∘ T`, and they bring the third form of `T'` back to `T`:
 
 * **`K` and `T'`** (`firstLTK`, `firstLTTP`): `K x = Ψ δ_x`, with `Ψ = firstLOfLaw T L` the
@@ -27,8 +27,9 @@ Step X10 of `notes/phase-a-ptl-findings.md`, Section 7 (the note's Section 6.4),
   with a positive slope, and `T = κ' T'` has the third form.
 
 **Status**: every result is proved in Lean, with the standard axioms only (`propext`,
-`Classical.choice`, `Quot.sound`). The trial applies the repaired claim `FirstTheoremTRoundSC`
-of the level T to `T'` (`firstTheoremLRound_of_TRoundSC` and its two variants).
+`Classical.choice`, `Quot.sound`). `SafeAgents/Power/Axioms/FirstLRound.lean` applies the repaired
+claim `FirstTheoremTRoundSC` of the level T, proved, to `T'` (`firstTheoremLRound_of_TRoundSC`
+and its two variants).
 -/
 
 open Set

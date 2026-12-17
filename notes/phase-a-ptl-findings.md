@@ -553,9 +553,9 @@ trial.
 | X5 | `FirstTheoremPOne` and proof [proved] | X1, W9 | 736 |
 | X6 | forms of 6.2; sum form [proved]; mean [disproved], repair [proved] | X2, X4, X5, X7 | 3548 |
 | X7 | chain model with side goals (`Chain.lean`) [proved] | X4 | 873 |
-| X8 | `FirstTheoremTRound` [disproved]; `FirstTheoremTRoundSC` [open] | X1, X2, X6, X7 | 1614 |
+| X8 | `FirstTheoremTRound` [disproved]; `FirstTheoremTRoundSC` [proved] | X1, X2, X6, X7 | 4088 |
 | X9 | lottery model (`Lottery.lean`) [proved] | X7 | 1081 |
-| X10 | `FirstTheoremLRound` [open]; from the forms, from X8's repair [proved] | X1, X8, X9 | 1630 |
+| X10 | `FirstTheoremLRound` [proved]; from the forms, from X8's repair [proved] | X1, X8, X9 | 1630 |
 | X10T | X10's claims from `FirstTheoremTRoundSC`, no (T8-SC) [proved] | X7, X8, X9, X10 | 1935 |
 
 Order. Independent, in parallel: W1, W2, W3, W5, W8, W9, W13, X1, X2, X3. Then W4, W6, W10; then
@@ -879,6 +879,50 @@ third form, the identity on the values with one counted human and bounded below,
 hypotheses on `T` and realises lotteries on a half-line only]; here the range of `T'` (from its
 third form, `firstL_realise_law`) with the image identity `firstLT_law` suffices
 (`firstLT_lpAt_G`). The line counts include the docstrings of ruling 102.
+
+**Status of X8, the repaired claim** (17 December 2026) [`FirstTheoremTRoundSC` proved; in Lean,
+standard axioms only, under Q1 and Q3]. `FirstTheoremTRoundSC` moved verbatim from the trial to
+the new file `SafeAgents/Power/Axioms/FirstTSC.lean` and is proved there (`firstTheoremTRoundSC`):
+`firstTheoremIPRound` and `firstTheoremPRoundSum` give `IPLogForm` and `PPLogSumForm`, and
+`firstTSC_forms` gives the forms from them with (C2a) to (C5a), (I7-S), (T1a), (T2a), (T3a),
+(T5b), (T6), (T8-S) and (T8-SC); (T7d) is not used. The analytic part, in the new file
+`SafeAgents/Power/Axioms/FirstTSCCore.lean` (both files imported by `SafeAgents/Power.lean`),
+works on `Φ`, the value of `T` as a function of the realised sequence (`firstTSCΦ`, by (T1a)),
+with the realised values `e(N, k) = −κ ld N + κ ξ λ ld k` of `N` counted humans with `k` goals
+each. (T8-SC) with the static components `staticModel ℝ N j` shifts all entries by `κ ξ λ ld j`
+and changes `Φ` by an amount that does not depend on the sequence; with (T8-S) this gives
+`Φ [e] = s e` at every `N` (step (1), `firstTSC_single`), the scale that (T8-S) alone does not
+fix. The pairs with one counted human define `Θ z v = v + ω (z − v)`, continuous, strictly
+increasing and translation-equivariant, with `Φ [z, e(N, k)] = s Θ z (e(N, k))` (step (2), the
+discrete last entry by the density of the values `e(N, k)`, `firstTSC_pair`) and, by (T5b),
+`Φ (z :: xs) = s Θ z (Φ xs / s)` (`firstTSC_cons`); (T3a) passes to `Θ` on all reals
+(`firstTSC_transfer_last`, `firstTSC_transfer_mid`, `firstTSC_transfer_cross`). Q1 on
+`Θ x₀ (Θ x₁ x₂)` gives an additive representation (step (3)); its uniqueness (U4) and X2 make
+`Θ` exponential or affine (steps (4) and (5), `firstTSC_shape`); the comparison of a pair with a
+triple ((T3a) across lengths) excludes the affine case and gives the weight 1 of the first entry,
+(T6) gives `γ < 1` (step (6)), and induction gives `T = s · firstTCE γ η` on the realised
+sequences (step (7), `firstTSC_core`); `η < 0` is the second form, `η > 0` the third, and (T4a)
+excludes `η < 0` (`FindingT4aForms`). Independence of (T8-SC): `firstTSC_indep_T8SC` (the
+log-sum aggregate and the counter-model of X8 meet every other hypothesis on `P` and `T`, (T4a)
+included, fail (T8-SC) and have neither form), and `not_firstTheoremTRound` refutes the claim
+without (T8-SC). With the claim proved, `FirstTheoremLRoundSC`, `FirstTheoremLRoundSCRA` and
+`FirstTheoremLRoundSCT4`, and through `SafeAgents/Power/Axioms/FirstLT.lean` also
+`FirstTheoremLRound`, `FirstTheoremLRoundRA` and `FirstTheoremLRoundT4`, follow
+(`firstTheoremLRoundSC_of_TRoundSC`, `firstTheoremLRound_of_TRoundSC` and their variants, in the
+trial `Trial/Power/Axioms/FirstLRound.lean`). The line counts include the docstrings of ruling
+102.
+
+**Status of the first theorems of T and L** (17 December 2026) [proved in Lean, standard axioms
+only, under Q1, Q3, Q1 for lotteries and Q2]. The six claims of X10 and X10T moved verbatim from
+the trial to the new file `SafeAgents/Power/Axioms/FirstLRound.lean` (imported by
+`SafeAgents/Power.lean`), with their compositions, and are proved there from
+`firstTheoremTRoundSC`: `firstTheoremLRound`, `firstTheoremLRoundRA`, `firstTheoremLRoundT4`
+(without (T8-SC)) and `firstTheoremLRoundSC`, `firstTheoremLRoundSCRA`, `firstTheoremLRoundSCT4`
+(with it). The trial file `Trial/Power/Axioms/FirstLRound.lean` is deleted. So the levels C, I,
+P, T and L each have a proved first theorem on the Round domain: `FirstTheoremGAC`,
+`FirstTheoremIPRound`, `FirstTheoremPRoundSum` (and `FirstTheoremPRoundMeanNonneg`),
+`FirstTheoremTRoundSC` and `FirstTheoremLRound`; the claims as first stated that are false
+(`FirstTheoremPRoundMean`, `FirstTheoremTRound`) stay in the trial with their disproofs.
 
 ## 8. Points for the user
 

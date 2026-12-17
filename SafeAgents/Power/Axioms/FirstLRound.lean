@@ -1,33 +1,29 @@
-import Trial.Power.Axioms.FirstTRound
+import SafeAgents.Power.Axioms.FirstTSC
 import SafeAgents.Power.Axioms.FirstL
 import SafeAgents.Power.Axioms.FirstPRoundSum
 import SafeAgents.Power.Axioms.FirstLT
 
 /-!
-# The first theorem of the level L on the Round domain: the claims of step X10
+# The first theorem of the level L on the Round domain: steps X10 and X10T
 
-The candidate claims of step X10 of `notes/phase-a-ptl-findings.md` (Section 6.4), stated:
+The claims of step X10 of `notes/phase-a-ptl-findings.md` (Section 6.4), moved here from the
+trial (`Trial/Power/Axioms/FirstLRound.lean`) with their statements unchanged, and proved:
 `FirstTheoremLRound` (one of the three forms of Proposition 6) and, beside it,
 `FirstTheoremLRoundRA` and `FirstTheoremLRoundT4`, with (L-RA), resp. (L-T4), added, concluding
-the third form (with `λ > 0` under (L-RA)).  All three follow from the repaired claim
-`FirstTheoremTRoundSC` of the level T, which is [open] (`firstTheoremLRound_of_TRoundSC`,
-`firstTheoremLRoundRA_of_TRoundSC`, `firstTheoremLRoundT4_of_TRoundSC`, proved): the hypotheses
-on `L` give (T8-SC) to `T' = K ∘ T`, `K x = Ψ δ_x`, so `FirstTheoremTRoundSC` gives `T'` the
-third form, and the library theorem `firstLT_third` of `SafeAgents/Power/Axioms/FirstLT.lean`
-brings it back to `T`.  `FirstTheoremTRound`, on whose conclusion they first rested, is false as
-stated (`not_firstTheoremTRound`); its counter-model does not refute them [by hand: with that
-`T`, (L4-SC) fails for every `L` that meets (L1a) to (L4a) and (L5-S)].  Beside them
-(ruling 112), the repaired claims `FirstTheoremLRoundSC`,
-`FirstTheoremLRoundSCRA` and `FirstTheoremLRoundSCT4`, with (T8-SC) (`AxiomT8SC`) added to the
-hypotheses on `T`, follow from the repaired claim `FirstTheoremTRoundSC` of the level T
-(`firstTheoremLRoundSC_of_TRoundSC` and its two variants, proved): `firstTheoremIPRound` and
-`firstTheoremPRoundSum` give the forms of `I` and `P`, `FirstTheoremTRoundSC` with (T4a) the
-third form of `T`, and the library theorems `firstL_forms`, `firstL_forms_RA`,
-`firstL_forms_T4` of `SafeAgents/Power/Axioms/FirstL.lean` the forms of `L`.
+the third form (with `λ > 0` under (L-RA)); and (ruling 112) the claims
+`FirstTheoremLRoundSC`, `FirstTheoremLRoundSCRA` and `FirstTheoremLRoundSCT4`, with (T8-SC)
+(`AxiomT8SC`) added to the hypotheses on `T`.
 
-The trial has no `sorry`; it imports `Trial.Power.Axioms.FirstTRound`, whose imports reach
-`Trial.Power.Operations`, which has a `sorry`, so it is not in the audit of
-`Audit/Sketch.lean`.
+All six follow from the repaired first theorem of the level T, `FirstTheoremTRoundSC`, proved in
+`SafeAgents/Power/Axioms/FirstTSC.lean` (`firstTheoremTRoundSC`). With (T8-SC):
+`firstTheoremIPRound` and `firstTheoremPRoundSum` give the forms of `I` and `P`,
+`FirstTheoremTRoundSC` with (T4a) the third form of `T`, and the library theorems `firstL_forms`,
+`firstL_forms_RA`, `firstL_forms_T4` of `SafeAgents/Power/Axioms/FirstL.lean` the forms of `L`
+(`firstTheoremLRoundSC_of_TRoundSC` and its two variants). Without (T8-SC): the hypotheses on
+`L` give (T8-SC) to `T' = K ∘ T`, `K x = Ψ δ_x`, so `FirstTheoremTRoundSC` gives `T'` the third
+form, and `firstLT_third` of `SafeAgents/Power/Axioms/FirstLT.lean` brings it back to `T`
+(`firstTheoremLRound_of_TRoundSC` and its two variants). `FirstTheoremTRound`, on whose
+conclusion the claims first rested, is false as stated (`not_firstTheoremTRound`, in the trial).
 -/
 
 namespace SafeAgents
@@ -36,11 +32,12 @@ namespace SafeAgents
 
 section Claims
 
-/-- **Candidate first theorem of the level L** (`notes/phase-a-ptl-findings.md`, Section 6.4):
-the hypotheses of `FirstTheoremTRound` with (T4a), and (L1a), (L2a), (L3c), (L4a), (L4-SC) and
-(L5-S) for long-term power, give one of the three forms of Proposition 6.  **Status**: it
-follows from `FirstTheoremTRoundSC` (`firstTheoremLRound_of_TRoundSC`, proved), which is [open];
-the counter-model of `not_firstTheoremTRound` does not refute it [by hand].
+/-- **Candidate first theorem of the level L** (`notes/phase-a-ptl-findings.md`, Section 6.4): the
+hypotheses of `FirstTheoremTRound` with (T4a), and (L1a), (L2a), (L3c), (L4a), (L4-SC) and (L5-S)
+for long-term power, give one of the three forms of Proposition 6. **Status**: it follows from
+`FirstTheoremTRoundSC` (`firstTheoremLRound_of_TRoundSC`, proved), which is proved
+(`firstTheoremTRoundSC`), so the claim is proved (`firstTheoremLRound`); the counter-model of
+`not_firstTheoremTRound` does not refute it [by hand].
 
 The claim has no parameters. Inside it, the named hypotheses Q1 (`QuasiArithRepSeq`), Q3
 (`AdditiveOuter`), Q1 for lotteries (`QuasiArithRepLottery`) and Q2 (`InvariantGeneratorShift`)
@@ -74,9 +71,9 @@ def FirstTheoremLRound : Prop :=
 
 /-- **Candidate first theorem of the level L with (L-RA)** (ruling 112;
 `notes/phase-a-ptl-findings.md`, Section 6.4): `FirstTheoremLRound` with (L-RA) (`AxiomLRA`, risk
-aversion) added to the hypotheses on `L`, concluding the third form of Proposition 6 with
-`λ > 0`.  **Status**: it follows from `FirstTheoremTRoundSC`
-(`firstTheoremLRoundRA_of_TRoundSC`, proved), which is [open].
+aversion) added to the hypotheses on `L`, concluding the third form of Proposition 6 with `λ > 0`.
+**Status**: it follows from `FirstTheoremTRoundSC` (`firstTheoremLRoundRA_of_TRoundSC`, proved),
+which is proved (`firstTheoremTRoundSC`), so the claim is proved (`firstTheoremLRoundRA`).
 
 The claim has no parameters. Inside it, the named hypotheses Q1 (`QuasiArithRepSeq`), Q3
 (`AdditiveOuter`), Q1 for lotteries (`QuasiArithRepLottery`) and Q2 (`InvariantGeneratorShift`)
@@ -113,7 +110,8 @@ def FirstTheoremLRoundRA : Prop :=
 `notes/phase-a-ptl-findings.md`, Section 6.4): `FirstTheoremLRound` with (L-T4) (`AxiomLT4`, the
 analogue of (T4a)) added to the hypotheses on `L`, concluding the third form of Proposition 6.
 **Status**: it follows from `FirstTheoremTRoundSC` (`firstTheoremLRoundT4_of_TRoundSC`, proved),
-which is [open].
+which is proved (`firstTheoremTRoundSC`), so the claim is
+proved (`firstTheoremLRoundT4`).
 
 The claim has no parameters. Inside it, the named hypotheses Q1 (`QuasiArithRepSeq`), Q3
 (`AdditiveOuter`), Q1 for lotteries (`QuasiArithRepLottery`) and Q2 (`InvariantGeneratorShift`)
@@ -148,7 +146,8 @@ def FirstTheoremLRoundT4 : Prop :=
 `notes/phase-a-ptl-findings.md`, Section 6.4): `FirstTheoremLRound` with the candidate axiom
 (T8-SC) (`AxiomT8SC`) added to the hypotheses on `T`, as in `FirstTheoremTRoundSC`.
 **Status**: it follows from `FirstTheoremTRoundSC` (`firstTheoremLRoundSC_of_TRoundSC`, proved),
-which is [open].
+which is proved (`firstTheoremTRoundSC`), so the claim is
+proved (`firstTheoremLRoundSC`).
 
 The claim has no parameters. Inside it, the named hypotheses Q1 (`QuasiArithRepSeq`), Q3
 (`AdditiveOuter`), Q1 for lotteries (`QuasiArithRepLottery`) and Q2 (`InvariantGeneratorShift`)
@@ -182,9 +181,10 @@ def FirstTheoremLRoundSC : Prop :=
       LPThirdForm T L (roundDomain ℝ)
 
 /-- **Repaired candidate first theorem of the level L with (L-RA)** (ruling 112;
-`notes/phase-a-ptl-findings.md`, Section 6.4): `FirstTheoremLRoundRA` with (T8-SC)
-(`AxiomT8SC`) added to the hypotheses on `T`.  **Status**: it follows from
-`FirstTheoremTRoundSC` (`firstTheoremLRoundSCRA_of_TRoundSC`, proved), which is [open].
+`notes/phase-a-ptl-findings.md`, Section 6.4): `FirstTheoremLRoundRA` with (T8-SC) (`AxiomT8SC`)
+added to the hypotheses on `T`. **Status**: it follows from `FirstTheoremTRoundSC`
+(`firstTheoremLRoundSCRA_of_TRoundSC`, proved), which is proved (`firstTheoremTRoundSC`), so the
+claim is proved (`firstTheoremLRoundSCRA`).
 
 The claim has no parameters. Inside it, the named hypotheses Q1 (`QuasiArithRepSeq`), Q3
 (`AdditiveOuter`), Q1 for lotteries (`QuasiArithRepLottery`) and Q2 (`InvariantGeneratorShift`)
@@ -219,9 +219,10 @@ def FirstTheoremLRoundSCRA : Prop :=
       -(lam * Real.logb 2 (ℓ.sum fun x w => w * (2 : ℝ) ^ (-(ρ * x))))
 
 /-- **Repaired candidate first theorem of the level L with (L-T4)** (ruling 112;
-`notes/phase-a-ptl-findings.md`, Section 6.4): `FirstTheoremLRoundT4` with (T8-SC)
-(`AxiomT8SC`) added to the hypotheses on `T`.  **Status**: it follows from
-`FirstTheoremTRoundSC` (`firstTheoremLRoundSCT4_of_TRoundSC`, proved), which is [open].
+`notes/phase-a-ptl-findings.md`, Section 6.4): `FirstTheoremLRoundT4` with (T8-SC) (`AxiomT8SC`)
+added to the hypotheses on `T`. **Status**: it follows from `FirstTheoremTRoundSC`
+(`firstTheoremLRoundSCT4_of_TRoundSC`, proved), which is proved (`firstTheoremTRoundSC`), so the
+claim is proved (`firstTheoremLRoundSCT4`).
 
 The claim has no parameters. Inside it, the named hypotheses Q1 (`QuasiArithRepSeq`), Q3
 (`AdditiveOuter`), Q1 for lotteries (`QuasiArithRepLottery`) and Q2 (`InvariantGeneratorShift`)
@@ -391,5 +392,53 @@ theorem firstTheoremLRoundT4_of_TRoundSC (hT : FirstTheoremTRoundSC) :
     (firstLT_third c2 c3 c4 c5 hIP i7 hPP p1 t1 t2 t8 l1 l2 l4 l4sc hT') l1 l2 l3 l4 l4sc l5 lT4
 
 end ComposeT
+
+/-! ### The claims, proved -/
+
+section Proved
+
+/-- **`FirstTheoremLRound`, proved**: `firstTheoremLRound_of_TRoundSC` applied to
+`firstTheoremTRoundSC`.
+
+The result is `FirstTheoremLRound`. -/
+theorem firstTheoremLRound : FirstTheoremLRound :=
+  firstTheoremLRound_of_TRoundSC firstTheoremTRoundSC
+
+/-- **`FirstTheoremLRoundRA`, proved**: `firstTheoremLRoundRA_of_TRoundSC` applied to
+`firstTheoremTRoundSC`.
+
+The result is `FirstTheoremLRoundRA`. -/
+theorem firstTheoremLRoundRA : FirstTheoremLRoundRA :=
+  firstTheoremLRoundRA_of_TRoundSC firstTheoremTRoundSC
+
+/-- **`FirstTheoremLRoundT4`, proved**: `firstTheoremLRoundT4_of_TRoundSC` applied to
+`firstTheoremTRoundSC`.
+
+The result is `FirstTheoremLRoundT4`. -/
+theorem firstTheoremLRoundT4 : FirstTheoremLRoundT4 :=
+  firstTheoremLRoundT4_of_TRoundSC firstTheoremTRoundSC
+
+/-- **`FirstTheoremLRoundSC`, proved**: `firstTheoremLRoundSC_of_TRoundSC` applied to
+`firstTheoremTRoundSC`.
+
+The result is `FirstTheoremLRoundSC`. -/
+theorem firstTheoremLRoundSC : FirstTheoremLRoundSC :=
+  firstTheoremLRoundSC_of_TRoundSC firstTheoremTRoundSC
+
+/-- **`FirstTheoremLRoundSCRA`, proved**: `firstTheoremLRoundSCRA_of_TRoundSC` applied to
+`firstTheoremTRoundSC`.
+
+The result is `FirstTheoremLRoundSCRA`. -/
+theorem firstTheoremLRoundSCRA : FirstTheoremLRoundSCRA :=
+  firstTheoremLRoundSCRA_of_TRoundSC firstTheoremTRoundSC
+
+/-- **`FirstTheoremLRoundSCT4`, proved**: `firstTheoremLRoundSCT4_of_TRoundSC` applied to
+`firstTheoremTRoundSC`.
+
+The result is `FirstTheoremLRoundSCT4`. -/
+theorem firstTheoremLRoundSCT4 : FirstTheoremLRoundSCT4 :=
+  firstTheoremLRoundSCT4_of_TRoundSC firstTheoremTRoundSC
+
+end Proved
 
 end SafeAgents
