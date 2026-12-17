@@ -1,0 +1,434 @@
+# Phase A: the first theorems on the SemiMarkov domain, and step (g)
+
+Specification (plan rule 35), by hand, before any proof, of two things: the first theorems of the
+levels C, I, P, T and L on the SemiMarkov domain (rulings 82 and 85), and step (g) of plan task
+3.8, the bridge G0 and the steps G1 to G6 of `notes/power-axiomatics.md`, Section 3. Written
+17 December 2026; nothing here is checked by Lean. Tags: **[by hand]** derived by hand in this
+note, **[a sketch]** derived by hand with a step not checked in detail, **[open]** not derived.
+No statement in the repository is reworded here (rule 37); every new statement is proposed for
+review, and readings stand side by side as candidates (ruling 109).
+
+Notation: `ld = log₂`; `a, γ ∈ (0, 1)` discount factors; `τ_g` the hitting time of the goal `g`;
+`[d] = (1 − γ^d)/(1 − γ)` the time weight of a duration `d` (`[1] = 1`, `[0] = 0`); `ψ_q` the map of
+capabilities across one step aimed at with probability `q`; `κ, λ, ξ, η` positive constants. "Round
+forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lean`).
+
+## 1. Results in brief
+
+| Statement | Status | Section | Step |
+|---|---|---|---|
+| `SMFirstTheoremGAC` (S4), existing claim | expected to hold [a sketch] | 3.2 | Y4 |
+| `SMFirstTheoremIPSep` (new): separable, without (I7-S) | expected to hold [a sketch] | 3.3 | Y6 |
+| `SMFirstTheoremIP` (new): log form, (I5a) as printed | expected to hold [a sketch] | 3.3 | Y6 |
+| `FindingI6aPowerSM`, `FindingI6dPowerSM` (existing) | expected to hold [a sketch] | 3.3 | Y6 |
+| `SMFirstTheoremPSum` (new), weighted variant beside it | expected to hold [a sketch] | 3.4 | Y7 |
+| `SMFirstTheoremPMean` (new; false on the Round domain) | expected to hold [a sketch] | 3.4 | Y7 |
+| `SMFirstTheoremTEvSC` (new): time weight `[d]` | weight [by hand]; rest [a sketch] | 3.5 | Y9 |
+| `SMFirstTheoremTEv` (new), without (T8-SC-Ev) | **expected to fail** [a sketch] | 3.5 | Y9 |
+| T under the instant reading | [open] | 3.6 | Y11 |
+| `SMFirstTheoremLEv` and its five variants (new) | expected to hold [a sketch] | 3.7 | Y10 |
+| G0: form of the count, `V_θ`; N2 under (CN6) | [by hand] | 4.3 | J5 |
+| G0: REC holds for the Round forms iff `φ ∝ (f − f(0))^ζ`, `f ∘ F` linear | [by hand] | 4.4 | J6 |
+| G0: additivity of I over products of trees | **fails** [by hand] | 4.6 | J7 |
+| G1 (B4): REC forces every chance event into the sequence, `ζ ≠ 1` | [by hand] | 5.1 | J8 |
+| G2: N2-w from the invariance under splitting | [by hand], from `weightTheorem` | 5.2 | J9 |
+| G3: the split of a wait gives D-t; D-t is N2 at unit durations | [by hand] | 5.3 | J10 |
+| G3: D-t and the SemiMarkov sum form with singleton goals differ | [by hand] | 5.3 | J10 |
+| G4, G5, G6 | [a sketch] / [open] | 5.4–5.6 | – |
+
+## 2. Shared tools
+
+**2.1 Steps that carry over verbatim.** The value-level steps of the Round proofs take numbers,
+multisets and functions, not models: F1 to F3 (`halfLine_affine`), the translation step X2, the
+lottery representation, the uniqueness step of the convexity, the steps P6 to P9 of
+`firstTheoremIP7S`, `pRound_logSum`, the forms of `firstTheoremTRoundSC` and of
+`firstTheoremLRound`. They are applied on the SemiMarkov domain unchanged. Two Round steps are not
+needed: the gap lemmas (`lotteryRep_gap`), since the realised capabilities fill `[0, 1]` (M6),
+and the restriction of the shift lemma X1 to powers at least 0; the latter is needed on the whole
+line, since realised individual powers fill ℝ under weak coverage (3.4).
+
+**2.2 Lemma M (multiplicative equation on an interval)** [by hand]. Let `H` be continuous and
+strictly increasing on `[0, b]`, `H 0 = 0`, `b > 0`, and `H(qt) H(b) = H(qb) H(t)` for `q ∈ [0, 1]`,
+`t ∈ [0, b]`. Then `H(t) = H(b) (t/b)^ζ` for some `ζ > 0`. Proof: `G(x) = ln(H(b e^(−x))/H(b))`
+on `x ≥ 0` is continuous, `G(0) = 0`, and `G(x + y) = G(x) + G(y)` for `x, y ≥ 0`; so
+`G(x) = −ζ x`, with `ζ > 0` by monotonicity.
+
+**2.3 Lemma D (the merge of a wait)** [by hand]. Let `w(d + d′) = w(d) + γ^d w(d′)` for
+`d, d′ ≥ 0`, `γ ∈ (0, 1)`. Then `w(d) = w(1) [d]`. Proof: exchanging `d` and `d′` gives
+`w(d)(1 − γ^(d′)) = w(d′)(1 − γ^d)`, so `w(d)/(1 − γ^d)` is constant for `d > 0`; `w(0) = 0`
+from `d = d′ = 0`. No regularity is needed. Likewise `δ(d + d′) = δ(d) δ(d′)` with `δ` monotone
+and positive gives `δ(d) = δ(1)^d`.
+
+**2.4 Realisation gadgets on the SemiMarkov domain.** The Round realisation models (two-state,
+`staticCountsModel`, ProfileN, Chain, Lottery, `absorbModel`) are members of the domain
+(`IsRound.toSemiMarkov`) but give only the Round values, with the gap. The SemiMarkov proofs need
+models rebuilt as `SemiMarkovModel`s with: (i) a chance event of duration 0 (a lottery over
+continuations, so capabilities fill `[0, 1]`); (ii) a sure wait of any duration `d`; (iii) the
+commutation models A and B (a wait of `d₁` then `d₂` against `d₂` then `d₁`); (iv) start states
+outside every goal (weak coverage), so a profile need not contain a 1. Step Y2.
+
+## 3. The SemiMarkov domain
+
+### 3.1 What carries over
+
+Decision 16 (a): a characterisation carries over in neither direction, so each first theorem is
+restated on the SemiMarkov situations (`TimedSit`, objects of the general layer) with its own
+proof. Round ⊂ SemiMarkov for every member; Round ⊂ Tick only with a time function; the copying
+by round count (ruling 84, `AxiomRoundCopy`) carries statements of the Tick domain about objects
+of the general layer to Round members, not statements about the Round objects, and is not used
+below. A SemiMarkov theorem restricted to Tick models keeps its sufficiency half only; the Tick
+statements stay separate (`TickFirstTheoremGACPow` is expected to fail there, with log-periodic
+`f`, `notes/phase-a-level-c-selection.md`).
+
+| Round statement | On the SemiMarkov domain | Why |
+|---|---|---|
+| `FirstTheoremGAC` (`F` free) | restated: (S4), `F` fixed by `f`, `a` | all waits commute |
+| `FirstTheoremIP4SRound`, `…IP7S`, `…IPRound` | restated: `SMFirstTheoremIPSep`, `…IP` | no gap |
+| part 2 of `FirstTheoremIP4S` (convexity) | as printed, on `[0, 1]` | no gap |
+| `FirstTheoremIP34E` | (S5), `FindingI6dPowerSM` | sure waits fill `(0, 1]` |
+| `FirstTheoremIPZ` (general layer) | holds emptily there too; use `…IPZRel` | as now |
+| `FirstTheoremPOne`, `…PRoundSum`, `…MeanNonneg` | restated; proofs carry | value-level steps |
+| `FirstTheoremPRoundMean` (false) | restated; expected to hold | (P7a) gains content |
+| `FirstTheoremTRoundSC` | restated per event, `[d]` weights | durations |
+| `FirstTheoremTRound` (false) | restated; expected to fail | X8 extends |
+| the six `FirstTheoremLRound…` | restated per event; proofs carry | value-level steps |
+
+Each restated theorem keeps the Round theorem beside it (ruling 82 (c)): the results are stated
+on both domains. A restriction map from the general layer to the Round objects
+(`GACObject.onRound`, `IPObject.onRound`, …, through `RoundModel.toWorld`) lets a SemiMarkov form,
+restricted to Round images, be compared with the Round form; proposed for step Y1.
+
+### 3.2 Level C: `SMFirstTheoremGAC` (S4)
+
+**Statement** (existing claim, `Trial/Power/SemiMarkovReadings.lean`): under Q1 for lotteries and
+Q3, (C1c), (C2a), (C3-t), (C4-t) and (C5a) give `SMGACForm`: `f(C) = E a^τ` with `f` continuous,
+strictly increasing, `f 0 = 0`, `f 1 = 1`, `a ∈ (0, 1)`.
+
+**Proof** [a sketch]. (1) A chance event of duration 0 with branches of capabilities `x_i`: by
+(C1c) the capability is a function of the hitting-time law, which is the mixture; with (C5a) and
+the values filling `[0, 1]`, Q1 for lotteries gives `f(C) = Σ p_i f(x_i)` with `f` unique up to
+an affine map, fixed by `f 0 = 0` ((C2a)) and `f 1 = 1`. (2) A sure wait of duration `d` maps
+`x` to `ψ_d(x)`; the commutation models A and B with (C1c) give that `f ∘ ψ_d ∘ f⁻¹` commutes
+with every mixture with 0, so it is linear: `f(ψ_d(x)) = a_d f(x)`, with `a_d < 1` by (C3-t).
+(3) Sure waits of `d₁` then `d₂` are one of `d₁ + d₂` ((C1c)), so `a_{d₁+d₂} = a_{d₁} a_{d₂}`;
+Q3 after `x ↦ ln` gives `a_d = a^d`. (4) Induction on the number of events before the hitting
+time, a random first duration being a chance event of duration 0 followed by sure waits. The
+selection of `f` (identity or a power) is the subject of `notes/phase-a-level-c-selection.md`.
+
+### 3.3 Level I
+
+**Readings.** Present: (I1a), (I2a), (I4b), (I5a), (I6a), (I6n), (I6d), (I7-Z)
+(`AxiomI1aSM` to `AxiomI7ZSM`). (I3a) and (I7-S) have no SemiMarkov reading yet. Proposed:
+`AxiomI3aSM` (the cardinal reading of (I3) on the timed part, as (I3a) on the Round domain) and
+`AxiomI7SSM` (composition with a static component whose goals are all terminal: counted humans,
+timed, `ParAdm`, the second component static). The general-layer `AxiomI7SGen` allows any mover
+and so makes `FirstTheoremIPZ` hold emptily (`notes/phase-a-gac-ip.md`, Section 7); the
+SemiMarkov reading restricts to counted humans to avoid that.
+
+**`SMFirstTheoremIPSep`** (new). In words: under Q1 for sequences, for every `C` and `I` over ℝ,
+the level-C hypotheses of (S4), and (I1a), (I2a), (I3a) and (I4b) on the timed part give
+`SMIPSumForm C I f F` for some `f`, `F` (continuous, strictly increasing, `f 0 = 0`). Proof [a
+sketch]: the profiles realised with `n` goals fill `[0, 1]^n` (gadget (i)), a connected product,
+so Q1 for sequences applies at each size; entries 0 ((I4b)) and a uniqueness lemma for additive
+generators glue the sizes. On the Round domain the profiles of a size are `{1} × V₀ⁿ` with `V₀`
+not connected, and the lexicographic model (`FindingIPLexCounter`) refutes the separable form
+without (I7-S); on the SemiMarkov domain that model fails the continuity of (I2a), since an entry
+can approach 1 from below. A result that differs between the domains (ruling 82 (c)).
+
+**`SMFirstTheoremIP`** (new). As above, with (I7-S-SM): `I = λ ld Σ φ(C)` with `φ` continuous,
+strictly increasing, `φ 0 = 0`, `φ 1 = 1`; with (I5a), `φ` strictly convex on `[0, 1]` (the
+printed form; on the Round domain only on the realised `[0, c]`). Proof [a sketch]: the steps P6
+to P9 of `firstTheoremIP7S` on profiles that need not contain a 1.
+
+**`FindingI6aPowerSM`, `FindingI6dPowerSM`** (existing, with Q1 and Q3 as now): sure waits of
+every duration scale the capabilities by `a^d`, which fills `(0, 1]` (step (2) of 3.2); the
+scaling theorem (F2, F3) gives `φ = α x^ζ` on `[0, 1]` [a sketch]. The (CD-t) restatements of
+`Trial/Power/LevelCSelection.lean` follow from these and `SMFirstTheoremGACPow` [by hand], as their
+docstrings say.
+
+### 3.4 Level P
+
+**Readings.** Present: (P5a), (P8-Z) (`AxiomP5aSM`, `AxiomP8ZSM`). Proposed: (P1a), (P2a),
+(P4a), (P5-SC), (P8-S), (P1b), (P3a), (P6a), (P7a) on the timed part with unit weights.
+
+**Unit weights.** `SMFirstTheoremPOne`, `SMFirstTheoremPSum`, `SMFirstTheoremPMeanNonneg` (new):
+the hypotheses of the Round theorems read on the timed part with unit weights (`SMPPAt`),
+conclusions `P = κ I` (one human), `SMPPSumForm`
+(`−κ ld Σ_h 2^(−ξ I_h)`) and the mean form. Proofs carry [a sketch]: `pRound_logSum` and the
+shift lemma, the latter on the whole line, since under weak coverage `I = λ ld Σ φ(C)` takes every
+real value (profiles `{y}`, `y ∈ (0, 1]`, give `(−∞, 0]`).
+
+**`SMFirstTheoremPMean`** (new; the restatement of `FirstTheoremPRoundMean`, false on the Round
+domain). Expected to hold [a sketch]: on the Round domain (P7a) holds emptily because its witness
+`x₁` may be negative while every realised power is at least 0 (`pRound_axiomP7a`); on the
+SemiMarkov domain negative powers are realised, so (P7a) as printed has the content of
+(P7a-realised) and excludes the arithmetic-mean counter-model (`x₃` large raises the mean); the
+proof of `firstTheoremPRoundMeanNonneg` then applies. To check: the profiles `(x₁, x₃, r)` must
+be realised together (a product with weak coverage). A result that differs between the domains,
+so it is stated on both (ruling 82 (c)).
+
+**Positive weights** (ruling 85 (b)): `SMFirstTheoremPWeighted` (new) with (Split)
+(`SafeAgents/Power/Axioms/Weighted.lean`) beside the sum form: `P = −κ ld Σ_h w_h 2^(−ξ I_h)` [a
+sketch]: (Split) makes a player of weight `w₁ + w₂` two players of weights `w₁`, `w₂` with its
+power, so the weighted sum is the unit-weight sum on rational weights, then by continuity.
+
+### 3.5 Level T, per event
+
+**Readings.** Present: (T1-w), (T0-w), the merge, (T8-w) per event (`AxiomT1wEv`, `AxiomT0wEv`,
+`AxiomTMergeEv`, `AxiomT8wEv`). Missing and proposed: `AxiomT2wEv` to `AxiomT7wEv` (the readings of
+(T2) to (T7) on event pairs), `AxiomT8SCEv` (static composition) and `AxiomT4aEv`; at level L,
+(L1a) to (L4a), (L4-SC), (L-RA) and (L-T4) per event.
+
+**`SMFirstTheoremTEvSC`** (new). In words: under Q1 and Q3, with the hypotheses of
+`SMFirstTheoremPSum` and (T1-w) to (T8-SC-Ev) per event, `T` of a play with event pairs
+`(P_k, d_k)` at times `t_k` is of the second or third form of Proposition 5 with the weights
+`γ^(t_k − t_0) [d_k]`; the third form, `−λ ld Σ_k γ^(t_k − t_0) [d_k] 2^(−η P_k)`, under (T4a-Ev).
+Proof: the forms of `firstTheoremTRoundSC` give a weighted quasi-arithmetic sum with a weight
+`A(t) w(d)` per event [a sketch]; stationarity gives `A(t) = γ^t` (Lemma D, multiplicative part);
+the merge gives `w(d + d′) = w(d) + γ^d w(d′)`, so `w(d) = [d]` by Lemma D with `w(1) = 1`
+[by hand], and (T0-w) agrees (`[0] = 0`). On unit durations the weights are the Round weights.
+
+**`SMFirstTheoremTEv`** (new, without (T8-SC-Ev)): expected to **fail** as on the Round domain
+[a sketch]: the counter-model X8 of `FirstTheoremTRound` is a Round model; it is to be extended to
+an object on all SemiMarkov situations that meets the per-event readings, which the merge allows.
+
+### 3.6 Level T, instant reading
+
+[open]. The instant reading needs readings on paths (`AxiomR0SplitInst` exists; T2 to T8 do
+not). On a step path (the state constant between events) the instant sum
+`∫ γ^t 2^(−η P(x_t)) dt` is `(1 − γ)/ln(1/γ)` times the per-event sum with the weights `[d_k]`,
+except at the terminal state, which counts one unit per event and `1/(1 − γ)` units in the
+integral [by hand]; so the two readings agree on step paths up to the normalisation and the
+terminal weight. Inside a wait `P` changes with the age (`FindingSplitConflictSM`), so the step
+paths are not all paths; the histories do not record durations, so T reads the laws of the
+durations through the clock of the situation. Proposed: state the instant readings first, derive
+the form on step paths, extend by continuity in the paths.
+
+### 3.7 Level L
+
+`SMFirstTheoremLEv`, `…RA`, `…T4`, `…SC`, `…SCRA`, `…SCT4` (new): the six Round theorems with T
+read per event and (L1a) to (L5-w) per event (`AxiomL5wEv`). The forms of Proposition 6
+(`λ E T`, `λ ld E 2^(−ρT)` with `ρ < 0`, `−λ ld E 2^(−ρT)` with `ρ > 0`) carry [a sketch]: the
+proofs (`firstL_forms`, `firstLT_third`) use lotteries over plays, which gadget (i) gives with
+durations 0. Variants on the instant reading after 3.6.
+
+## 4. Step (g): the bridge G0
+
+### 4.1 The domain 𝒟₀
+
+Round models that are tree-shaped from a root (`TreeShaped`, `SafeAgents/Core/Fin.lean`), with
+the goals of each human the singletons of all states (`Γ = St`, `target g s ↔ s = g`), and
+Assumption T: under the aim at `{g}`, the probability of moving from `s` to the child `c` on the
+path to `g` depends only on `c` (not on `g`); call it `q_h(s, c)`. The believed behaviour need
+not be rational, so every family `q ∈ [0, 1]` is realised (a child with `q = 0` is a sink).
+
+### 4.2 Profiles on 𝒟₀
+
+With the Round forms, `C(s, g) = 1` if `g = s`, `0` off the subtree of `s`, and
+`C(s, g) = ψ_{q_c}(C(c, g))` for `g` below the child `c`, where
+`ψ_q(x) = F(f(0) + q(f(x) − f(0)))` [by hand]. So the profile at `s` is
+`{1} ⊎ ⨄_c ψ_{q_c}(profile at c)` plus zeros, and the realised entries below 1 fill `[0, γ_C]`,
+`γ_C = F(f(1)) < 1` (depth 1 with any `q`). Every profile has exactly one entry 1.
+
+### 4.3 The count and its axioms
+
+The count is an abstract object `V` (`RoundCountObject`, a function of model, policy, human and
+state), with `I = λ ld V` as its definition up to the scale. Its axioms on 𝒟₀ restate those of
+the levels C and I there:
+
+| Code | Axiom on 𝒟₀ | Source |
+|---|---|---|
+| (CN0) | `V = 1` at a state with no successor | (C2a), (I4a): only `{s}` counts |
+| (CN1) | REC: `V(s)` is a function of the multiset of pairs `(q_c, V(c))` | new |
+| (CN2) | `V(s) − 1` is additive over disjoint sets of children | (I3a), cardinal |
+| (CN3) | a child with `q = 0` changes nothing | (C2a), (I4a) |
+| (CN4) | continuous; strictly increasing in each `q_c` and `V(c)` | (C5a), (I2a) |
+| (CN5) | `V(s)` depends only on the multiset of (depth, probability) of the goals | (C1c), (I1a) |
+| (CN6) | homogeneity: the term of a child is proportional to `V(c)` | new |
+
+**Theorem (form of the count)** [by hand]. On 𝒟₀, (CN0) to (CN5) give `a ∈ (0, ∞)`, `ζ > 0`,
+`θ > 0` with `V_θ = 1 + θ (Ñ − 1)`, `Ñ(s) = Σ_g (a^(k_g) p_g)^ζ` (`k_g` the depth, `p_g` the
+product of the `q` on the path); with (CN6), `θ = 1`, and `V = Ñ` is N2:
+`V(s) = 1 + a^ζ Σ_c q_c^ζ V(c)`. With (C3) strict, `a < 1`.
+
+Proof. (CN1) to (CN3): `V(s) = 1 + Σ_c G(q_c, V(c))`, `G(0, ·) = 0`. Moving all grandchildren of
+one child to a sibling with the same `q` keeps the multiset of (CN5), so
+`G(q, 1 + u) + G(q, 1 + v) = G(q, 1 + u + v) + G(q, 1)`, and with (CN4)
+`G(q, v) = μ(q) + κ(q)(v − 1)`. Two children `c₁`, `c₂` with one leaf child each: exchanging the
+leaves so that the products `q₁ r₁` and `q₂ r₂` stay with their depth, and taking `r₂ = 0`, gives
+`κ(q) μ(p/q) = κ(1) μ(p)` for `p ≤ q`; Lemma M gives `μ(x) = μ(1) x^ζ`, `κ(q) = κ(1) q^ζ`.
+Unrolling, a goal at depth `k` counts `μ(1) κ(1)^(k−1) p^ζ`; set `a^ζ = κ(1)` and
+`θ = μ(1)/κ(1)`. (CN6) is `μ(q) = κ(q)`, i.e. `θ = 1`. Conversely N2 meets (CN0) to (CN6).
+
+### 4.4 Compatibility with the Round forms
+
+**Theorem** [by hand]. On 𝒟₀ let `C` have `GACForm` with `(f, F)` and `I` have `IPLogForm` with
+`(λ, φ)`, and `V = 2^(I/λ) = Σ_g φ(C(s, g))`. Then `V` meets (CN1) iff there are `ζ > 0`,
+`α ∈ (0, 1)`, `c′ > 0` with `φ = c′ (f − f(0))^ζ` on `[0, γ_C]` and
+`f(F(f(0) + t)) = f(0) + α t` for `t ∈ [0, f(γ_C) − f(0)]`. Then
+`V(s) = 1 + Σ_c (μ(q_c) + (α q_c)^ζ (V(c) − 1))` with `μ(q) = φ(ψ_q(1))`, and `V` is N2 with
+`a = α` iff also `μ(q) = (α q)^ζ` on `[0, 1]`. The EMPO paper's `C` and `I` (`f = id`,
+`F = γ_h ·`, `φ = x^ζ`) give N2 with `a = γ_h`.
+
+Proof. (CN1) asks `Σ_i φ(ψ_q(x_i))` to be a function of `q` and `Σ_i φ(x_i)` over the entries
+of a child's profile; the entries below 1 fill `[0, γ_C]` and zeros may be added, so
+`φ ∘ ψ_q ∘ φ⁻¹` is additive, hence linear, on `[0, φ(γ_C)]`. With `H = φ ∘ F(f(0) + ·)`,
+`t = f(x) − f(0)` and `b = f(γ_C) − f(0)`, this is `H(q t) = κ(q) φ(x)` for `t ∈ [0, b]`. At
+`q = 1`, `H = κ(1) φ ∘ (f − f(0))⁻¹`, so `H(qt) H(b) = H(qb) H(t)`; Lemma M gives
+`H(t) = c t^ζ`, hence the two identities, with `α^ζ = c/c′`; `α < 1` since `F(f(0) + ·)` maps
+`[0, f(1) − f(0)]` onto `[0, γ_C]` and `b < f(1) − f(0)`. The entries below 1 stay in the linear
+range, so only the last step into a goal, `μ`, is free, above `q = b/(f(1) − f(0))`. Conversely
+the identities give (CN1).
+
+**Consequences.** (a) The compatibility fixes `φ` as a power of `f − f(0)` on the realised range,
+from REC alone, without (I6). With (CN5) as well, `μ` is a power too and `V = V_θ`. (b) Below
+that bound `μ(q) = c′ (α (f(1) − f(0)) q)^ζ`, so `θ = c′ (f(1) − f(0))^ζ`, and `θ = 1` iff
+`φ(1) = 1` continues the power: the gap leaves `θ` free on the Round domain. For the count read
+from the level I on the SemiMarkov domain (5.3, second reading), an event of duration 0 with
+`q = 1` gives the next state the capability 1 ((C1c)), so `θ = 1` there [a sketch]. (c) The
+compatibility axiom of G0 is (CN1) with `I = λ ld V`; no axiom of the levels C and I is
+replaced.
+
+### 4.5 Independence [by hand]
+
+`V_θ` with `θ ≠ 1` meets (CN0) to (CN5) and fails (CN6). `V = 1 + Σ_g a^(k_g)(p_g + p_g²)/2`
+fails (CN1) (the term of a child is not a function of `(q, V(c))`) and meets (CN0), (CN2), (CN3),
+(CN5) and continuity. `G(q, v) = q² + q(v − 1)` meets (CN0) to (CN4) and fails (CN5). The others are
+needed for the shape of the recursion (no counter-model written).
+
+### 4.6 What fails on 𝒟₀
+
+Additivity of `I` over products: the product of two chains `s → t` with `q = 1` is a chain of
+one step, `V = 1 + a^ζ`, while `V₁ V₂ = (1 + a^ζ)²`; so `I` of the product falls short of the sum
+by `λ ld(1 + a^ζ)` [by hand] (plan task 3.11 (c)). The goals of a product of 𝒟₀ models are the
+singletons of the product, not products of goals, so (I7-S) and the product axioms are not
+statements on 𝒟₀; the outer function is fixed by `I = λ ld V`, not by (I7-S).
+
+## 5. Steps G1 to G6
+
+Each step states its domain, its compatibility axiom (on the previous domain the new count is the
+previous one) and its expected result. No axiom of a previous step is replaced; an axiom that
+fails on the new domain is reported (rule 37).
+
+| Step | Domain | Compatibility axiom | Expected result |
+|---|---|---|---|
+| G1 | acyclic graphs, trajectory goals = paths | count of the unfolding | N2 on graphs [by hand] |
+| G2 | weights on states, `w = Ψ/p₀` | splitting into micro-states | N2-w [by hand] |
+| G3 | durations per event | the split of a wait; N2 at `d = 1` | D-t [by hand] |
+| G4 | information maps | full information gives G3 | form unchanged [a sketch] |
+| G5 | continuous time, several robots | step paths give G3 | [open] |
+| G6 | weights on humans and actions | unit weights give G5 | (Split) at P; actions [open] |
+
+### 5.1 G1: acyclic graphs and B4
+
+**Domain.** Round models whose graph is acyclic; a trajectory goal is a sequence of waypoints
+(a path). **Compatibility.** The count at `s` is that of the unfolding (the tree of paths from
+`s`). Since the unfolding of the future of `s` does not depend on the history, REC holds on the
+graph and the form is N2 summed over successors, `V(s) = 1 + a^ζ Σ_{s′} q(s, s′)^ζ V(s′)` [by
+hand].
+
+**B4: which events enter a goal's sequence.** Suppose a chance event at `x`, with branches `y₁`,
+`y₂` of probability ½, is skipped: the sequences after `x` do not record it, so a goal is reached
+with the mixture of the branch probabilities. Case A: `y₁` reaches only the sequence `g`, `y₂` only
+`g′`; case B: both reach only `g`. In both cases `V(y₁) = V(y₂)` and the pairs `(q, V)` agree, but
+the terms of the goals after `x` sum to `2 (½)^ζ` in A and to 1 in B, times one discount. So REC
+fails for `ζ ≠ 1`, and REC forces every chance event into the sequence [by hand]; for `ζ = 1` the
+mixture is linear and skipping is consistent. This confirms the intuition recorded with question B4.
+
+### 5.2 G2: weights on states
+
+**Domain.** As G1, with the weights `w = Ψ/p₀` of the Round model (`weight`, ruling 25).
+**Compatibility.** Splitting a state of mass `p` into micro-states of masses `p_i` with the same
+future, nature spreading by weight, leaves the count unchanged; this is (W2) of `weightTheorem`,
+and (W1) is the normalisation at `p₀`. `weightTheorem` (`SafeAgents/Power/Axioms/Weight.lean`,
+proved) gives `W(p) = (p/p₀)^(1 − ζ)` on `(0, 1]`, hence the kernel `w(s′)^(1−ζ) q(s, s′)^ζ` of
+N2-w [by hand]. With equal weights it is N2 (compatibility). [open]: whether the root term
+carries `w(s)`.
+
+### 5.3 G3: durations
+
+**Domain.** As G2, each event with a duration `d ≥ 0`; G3 lies in the SemiMarkov domain.
+**Compatibility.** (a) Splitting a wait of `d₁ + d₂` at `s` into `s` (`d₁`) and a copy (`d₂`,
+`q = 1`) leaves the count unchanged; (b) at `d = 1` the count is N2; (c) (R0): inserting an event
+of duration 0 with `q = 1` changes nothing. With the shape `V(s) = c(d) + δ(d) Σ_c q_c^ζ V(c)`
+(REC, unit weights), (a) gives `δ(d₁ + d₂) = δ(d₁) δ(d₂)` and `c(d₁ + d₂) = c(d₁) + δ(d₁) c(d₂)`,
+so by Lemma D `δ(d) = a^(ζd)` and `c(d) = (1 − a^(ζd))/(1 − a^ζ)` with (b); (c) holds
+(`c(0) = 0`). This is D-t; at `d = 1` it is N2 [by hand]; on the Tick domain only `d ∈ {0, 1}`
+occur.
+
+**A second reading** [by hand]. The SemiMarkov sum form with singleton goals and `φ ∘ f⁻¹ = x^ζ`
+gives the per-state count `V(s) = 1 + a^(ζd) Σ_c q_c^ζ V(c)`, which meets (b) but neither (a) nor
+(c): a split or an insertion adds a goal (of capability `a^(d₁)`, or 1). Both are REC; they stand
+side by side (ruling 109). D-t is the sum form with each goal `{g}` weighted by `c(d_g)`, `d_g`
+the duration of `g` [by hand].
+
+### 5.4 G4: partial observability
+
+The aim probabilities `q` are those of the policy on information states, `π_h(b_h(x), g)`. If
+Assumption T holds per information state, the recursion is unchanged and the form is that of G3
+[a sketch]. [open]: whether the waypoints are world states or observed states; (C1) and REC are
+the axioms at risk.
+
+### 5.5 G5: continuous time, several robots
+
+A random wait is a chance event followed by sure waits: the capability-based kernel
+`(q E a^D)^ζ` and the event kernel `E a^(ζD)` differ for a non-degenerate `D` and `ζ ≠ 1`
+(Jensen), as B4 does; the immediate term of a random wait is [open]. With several robots, `q` is
+read under the profile of all AI players. Compatibility: on step paths with sure durations, G3.
+
+### 5.6 G6: weights on humans and on actions
+
+Weights on humans enter at level P through (Split) (3.4), not in the count. Weights on actions
+(D-a): the invariance under splitting an action, with the volumes of ruling 64; the exponent of
+`w` is [open].
+
+## 6. Lean steps
+
+Sizes are estimates, with the docstrings of ruling 102. Library unless marked (trial).
+
+| Step | Declarations | Needs | Lines |
+|---|---|---|---|
+| Y1 | restriction maps `GACObject.onRound` to `LPObject.onRound`; agreement lemmas | – | 150 |
+| Y2 | SemiMarkov gadgets (i) to (iv) of 2.4 with `_wf`, `_adm`, values | – | 450 |
+| Y3 | Lemma M, Lemma D; the shift lemma on the whole line | – | 120 |
+| Y4 | `SMFirstTheoremGAC` (S4) proof | Y2, Y3 | 500 |
+| Y5 | `AxiomI3aSM`, `AxiomI7SSM`; statements `SMFirstTheoremIPSep`, `…IP` (trial) | – | 120 |
+| Y6 | proofs of Y5; `FindingI6aPowerSM`, `FindingI6dPowerSM` | Y4, Y5 | 600 |
+| Y7 | P readings (3.4); `SMFirstTheoremPOne`, `…PSum`, `…PMean…`, `…PWeighted` | Y6 | 550 |
+| Y8 | `AxiomT2wEv` to `AxiomT7wEv`, `AxiomT8SCEv`, `AxiomT4aEv`; L readings per event | – | 280 |
+| Y9 | `SMFirstTheoremTEvSC` (proof); X8 extended for `SMFirstTheoremTEv` | Y3, Y7, Y8 | 450 |
+| Y10 | the six `SMFirstTheoremLEv…` | Y9 | 300 |
+| Y11 | instant readings of T2 to T8 (statements only) | Y8 | 120 |
+| J1 | the domain 𝒟₀: `SingletonTree` predicate, Assumption T, `aimProb` | – | 100 |
+| J2 | `treeModel` from a labelled finite tree; `_wf`, `_tree`, realisation of any `q` | J1 | 250 |
+| J3 | the profile recursion of 4.2 under `GACForm` | J1, J2 | 200 |
+| J4 | (CN0) to (CN6) on `RoundCountObject`; the object `n2Count` and its axioms | J1 | 250 |
+| J5 | `FirstTheoremCountTree` (4.3): `V_θ`, and N2 under (CN6) | J2, J4, Y3 | 400 |
+| J6 | `CountCompatRound` (4.4) and consequences (a), (b) | J3, J5 | 350 |
+| J7 | independence (4.5); product failure (4.6) | J5 | 250 |
+| J8 | G1: unfolding, N2 on graphs; B4 counter-example | J5 | 250 |
+| J9 | G2: N2-w through `weightTheorem` | J8 | 150 |
+| J10 | G3: D-t from the split of a wait; the per-state reading beside it | J9, Y3 | 200 |
+
+Total about 6 040 lines in 21 steps (SemiMarkov 3 640, step (g) 2 400). **Order.** Two
+independent chains. The critical path is Y2, Y4, Y6, Y7, Y9, Y10 (about 2 850 lines), with Y3,
+Y5 and Y8 beside it and Y1, Y11 aside. Step (g): J1, J2 and J4, J5, J6 (about 1 100 lines on its
+longest path), then J3 for J6, and J7 to J10. J10 uses Lemma D of Y3 only.
+
+## 7. Points for the user
+
+Only what is hard to reverse (ruling 112); the claims above are to be proved or disproved, and
+the readings stand side by side.
+
+**1. On which objects does step (g) live in Lean?** G0 to G2 are Round models; G3 and G5 leave
+the Round domain. Options: (a) `RoundCountObject` on Round models for G0 to G2, and `CountObject`
+on the general layer from G3, linked by the restriction maps of Y1; (b) `CountObject` on the
+general layer from G0, 𝒟₀ being a class of SemiMarkov situations that are Round images;
+(c) a separate type of labelled trees, mapped into models. Default: (a): it reuses the Round
+realisation lemmas and keeps decision 16 (a) visible, each step with its own uniqueness proof.
+
+**2. B4: does every event enter a trajectory goal's sequence?** REC forces it for `ζ ≠ 1` (5.1),
+and (I5) with (I6) gives `ζ > 1`. The definition of a trajectory goal is used by every later step.
+Options: (a) every event enters, REC kept; (b) only events that the human aims at or observes
+enter, REC dropped at the others; (c) both as candidates, with (b) failing REC as a finding.
+Default: (a), which is the intuition recorded with B4.

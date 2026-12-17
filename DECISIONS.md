@@ -2709,6 +2709,16 @@ Applied also to plan task 3.4 (17 December 2026): beside (W2) its binary reading
 `axiomW2_iff_binary`), the weights without (W1) (`weight_nonneg_axiomW2_iff`), the range of `p₀`
 (`weightTheorem_counter_gt_one`), and integer `ζ` over ordered fields, `WeightTheoremInt`, true
 exactly for Archimedean fields (`weightTheoremInt_iff_archimedean`).
+Wave 9 (17 December 2026): the plan of the first theorems on the SemiMarkov domain and of step (g)
+of task 3.8, by hand, `notes/phase-a-g-semimarkov.md` (21 Lean steps Y1 to Y11, J1 to J10). Its
+two points for the user are settled without a ruling. Point 2 (question B4): the plan already
+says which events enter a trajectory goal's event sequence is derived from axioms on the count,
+not chosen, and both readings stay open until then; so both stand as candidates, and that REC
+forces every chance event into the sequence for `ζ ≠ 1` (Section 5.1) is a characterisation to be
+proved (step J8), with the subset reading failing REC as a finding. Point 1, where step (g) lives
+in Lean, is a layout choice: the note's default (a) is taken (`RoundCountObject` on Round models
+for G0 to G2, `CountObject` on the general layer from G3, linked by the restriction maps of step
+Y1), which keeps decision 16 (a) visible and can be lifted to the general layer through those maps.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
