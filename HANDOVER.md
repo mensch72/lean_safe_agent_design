@@ -12,8 +12,8 @@ Keep this file current: update it whenever the state changes, and push.
   and L (`FirstTheoremLRound`, `…RA`, `…T4`, and with (T8-SC) `…SC`, `…SCRA`, `…SCT4`; `db06c39`).
   False as first stated, with their disproofs in the trial: `FirstTheoremPRoundMean`,
   `FirstTheoremTRound`. Every Lean step W1 to W18, X1 to X10 of `notes/phase-a-ptl-findings.md` is
-  done. Task 3.4 is done (the weight theorem). Left in Phase A: S3PL's items (below); tasks 3.5 and
-  3.11; of task 3.8, step (g) (G0 to G6) and the SemiMarkov statements (ruling 82).
+  done. Task 3.4 is done (the weight theorem). Left in Phase A: tasks 3.5 and 3.11; of task 3.8,
+  step (g) (G0 to G6) and the SemiMarkov statements (ruling 82).
 - **Wave 8 of Phase A** (17 December 2026; private briefs `drafts/briefs-2026-12-17/wave8-common.md`
   and `brief-s3pj.md`, `brief-s3pk.md`, `brief-s3pl.md`, `brief-s3pw.md`; progress private
   `drafts/task-s3pj/` to `task-s3pw/`). Done: S3PK, X10T (`2512ef7`): the hypotheses on `L` give
@@ -23,9 +23,14 @@ Keep this file current: update it whenever the state changes, and push.
   for Archimedean fields (`WeightField.lean`). S3PJ (`db06c39`): `FirstTheoremTRoundSC` proved
   (`FirstTSCCore.lean`, `FirstTSC.lean`), (T8-SC) independent (`firstTSC_indep_T8SC`); the main
   session then moved the six L claims to `SafeAgents/Power/Axioms/FirstLRound.lean` and proved them
-  from it (the trial file is deleted). Running: S3PL (the rest of X10's necessity and "where the
-  axioms do not select"; the `θ`-model for the independence of (P3a); far atoms above for the
-  paper's `T`), paused earlier for the usage limit and resumed after S3PJ.
+  from it (the trial file is deleted). S3PL (`14792cb`): the necessity of the three forms of
+  Proposition 6 in full and that the axioms on `L` select none (`FirstLNec.lean`); the `θ`-model for
+  every `θ ∈ (0, 2)`, the independence of (P3a) (`FirstPRoundTheta.lean`); far atoms above
+  (`l2bAboveModel`), so with the paper's `T` (L2b) excludes all three forms (`PaperTL2bFormsAll`).
+  Gap noted by S3PL: `firstL_forms_not_selected` takes `C`, `I`, `P`, `T` as given; that some
+  objects meet all its hypotheses at once is not shown in Lean. Wave 8 is done; no agent runs. The
+  user asked to slow down (usage limit, 17 December 2026): the next wave (tasks 3.5 and 3.11; step
+  (g); the SemiMarkov statements) is not launched yet.
 - **Wave 7 of Phase A** (17 December 2026; done; private briefs
   `drafts/briefs-2026-12-17/wave7-common.md` and `brief-s3pf.md` to `brief-s3pi.md`): S3PI, W17
   (`paperL2bFails`; beside it `FindingL2bForms`, `PaperTL2bForms`; `fc2f14a`). S3PG, X8:
