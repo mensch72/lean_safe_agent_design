@@ -33,7 +33,7 @@ this section let step A1 start "in its own types", on Mathlib only; that is with
 its part (f), the shape tests, are not steps of this table; Section 6 holds the specification of
 each part): statements only, in `Trial/Power/`, reviewed by the user before Checkpoint 2. Steps A5
 to A9 are Phase A of Stage 3: they prove the reviewed statements and do not reword them (plan rule
-37). No formula is adopted as a metric before step A8. The paper is `main_text.tex` and
+37). No formula is adopted as the metric (ruling 109). The paper is `main_text.tex` and
 `appendix.tex` of the private copy.
 
 **The Round domain (S-ADT)** (plan decision 16). The paper's setting under its coverage condition:

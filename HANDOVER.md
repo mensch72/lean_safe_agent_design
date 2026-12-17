@@ -29,7 +29,8 @@ Keep this file current: update it whenever the state changes, and push.
   deleted. Wave 3 is done. Ruling 105: the five SemiMarkov statements are stated a second time
   with (CF-t) (suffix `CFt`), for review. The user is being asked the open review points one by
   one. Rulings 107 (waits and risks stay relations, as in the responsibility library) and 108
-  (claims are proved or disproved, not put to the user). Later waves: U2, U6, U9, U10, U13, then U8, U14, then U11
+  (claims are proved or disproved, not put to the user), 109 (nobody adopts a metric: the theory
+  reports its variants, the paper discusses them, society chooses). Later waves: U2, U6, U9, U10, U13, then U8, U14, then U11
   (order in Section 7 of `notes/phase-a-ip-findings.md`).
 - **The retrofit of ruling 102 is done** (17 December 2026): every declaration of `SafeAgents`
   (the frozen core included, docstrings only) and `Trial` has a docstring that says what it is

@@ -2608,6 +2608,16 @@ not put to the user for approval. What goes to the user, as read here [inferred]
 definition or a reading of an axiom means (as for (CD-tr)), modelling choices, and decisions on
 priorities and resources.
 
+### Ruling 109. Nobody adopts a metric: the theory reports its variants, society chooses (plan decision 16)
+
+Ruled on 17 December 2026. On the reading that the user would choose the axioms and the metric at
+the end, the user: "i don't choose anything. we are forming a theory and eventually discuss the
+pros and cons of various versions in a paper. society chooses from those variants." So no
+formula is adopted as the metric, by the user or otherwise; the results are the candidate axioms,
+the verdict table, the characterisations and impossibility theorems, and the paper's discussion
+of the variants. Plan decision 16 and Section 7 (task 3.8) are reworded; questions to the user
+stay those of ruling 108.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

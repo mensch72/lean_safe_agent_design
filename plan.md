@@ -3059,8 +3059,8 @@ that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1
     a function of models without a formula, and the axioms are predicates on abstract objects. A
     formula enters the library in one of two roles: as a *candidate*, a row of a verdict matrix that
     records which axioms it satisfies, or as the form that a characterisation (decision 15) selects;
-    its docstring says which. No formula is adopted as a metric before the axioms of its level are
-    stated in Lean and the user has chosen on the basis of the theorems. The formulas of Sections
+    its docstring says which. No formula is adopted as the metric: the project forms a theory, a paper
+    discusses the pros and cons of its variants, and society chooses among them (ruling 109). The formulas of Sections
     3.3, 5.4, 5.5 and 5.6 are those of the sources: they say what the core must be able to carry,
     which Stage 2 tests (task 2.1), and they are candidates. The levels of the power metrics are
     treated in the order of their chain: GAC, IP, PP, TP, LP.
@@ -4810,10 +4810,11 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   December 2026), then the trajectory-goal form on trees with singleton goals, derived from the same
   axioms and generalised first, since it has one level of aggregation less; the general goal-set
   version is generalised afterwards; each generalisation satisfies a compatibility axiom and may
-  replace axioms of the special case (for example a symmetry among states by consistent weighting).
+  take the role of axioms of the special case (for example a symmetry among states by consistent
+  weighting), which stay as candidates: no axiom replaces another.
   (7) The goal is a characterisation; if it is not reached, the result is the impossibility theorems
-  and the Pareto front of the candidates over the axioms and their weakenings, and the choice is
-  made there. No formula is adopted as a metric before then. The discounted first-hit probabilities
+  and the Pareto front of the candidates over the axioms and their weakenings. No formula is
+  adopted as the metric; the paper discusses the variants (ruling 109). The discounted first-hit probabilities
   and sequence capabilities of `Power/Metrics.lean` (Stage 1, in `Metrics/Goals.lean` until task
   2.18) are quantities of the linear machinery; in Stage 3 they are candidates like any other, not
   the adopted GAC.
