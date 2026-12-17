@@ -11,7 +11,13 @@ Keep this file current: update it whenever the state changes, and push.
   the Round domain, for `ConflictC3I7Absorbing`, which needs Q1). All proved with standard axioms
   only; `FirstTheoremIP7S` and `FirstTheoremIPRound` included (wave 4 below). Left of task 3.8:
   the levels P, T and L (Section 9 of `notes/phase-a-ip-findings.md` lists their statements, one
-  line each); then tasks 3.4, 3.5 and 3.11 (plan, Phase A). No agent is running.
+  line each); then tasks 3.4, 3.5 and 3.11 (plan, Phase A).
+- **Wave 5 of Phase A** (the user's choice, 17 December 2026: both at once): S3PTL writes
+  `notes/phase-a-ptl-findings.md` (notes only: the proofs by hand of the P, T, L statements and
+  their first theorems, with Lean steps); S3U16 proves `ConflictC3I7Absorbing` with Q1 (U17) and
+  what it needs on `absorbingDomain ℝ` (U16), stopping after the realisation layer if the route
+  exceeds 2 500 lines. Private briefs `brief-s3ptl.md`, `brief-s3u16.md`, `wave5-common.md`; if
+  cut off, their progress is in the private `drafts/task-s3ptl/`, `drafts/task-s3u16/`.
 - **Browser done** (agent BRW2): each declaration's whole source with names linked (from the
   `.ilean` references), a file view per module, "Arguments and result" with the roles of ruling
   102, docstrings rendered as Markdown; `scripts/check_argdocs.py` (`--counts`, `--file`,
