@@ -420,6 +420,33 @@ The result is a policy on the pairs of states. -/
 def prodPolicy {A₁ A₂ : Type} [Mul K] (π₁ : St₁ → FinDist K A₁) (π₂ : St₂ → FinDist K A₂) :
     St₁ × St₂ → FinDist K (A₁ × A₂) := fun s => (π₁ s.1).prod (π₂ s.2)
 
+/-- **A product of policies is a policy** of the product menu (step W1 of
+`notes/phase-a-ptl-findings.md`): a charged pair has charged components, which lie in the
+menus; if the product menu is not empty, neither menu is, so both laws are probabilities and so
+is their product.
+
+* `K`: the scalars
+* `St₁`, `St₂`: the states of the two models
+* `A₁`, `A₂`: the actions of the two policies
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: an ordered semiring
+* `menu₁`, `menu₂`: the menus of the two models
+* `π₁`, `π₂`: the two policies
+* `h₁`, `h₂`: the hypotheses that they are policies of their menus
+
+The result is that `prodPolicy π₁ π₂` is a policy of the menu `menu₁ s.1 ×ˢ menu₂ s.2`, the
+menu of the product (`RoundModel.prod`). -/
+theorem prodPolicy_isPolicy {A₁ A₂ : Type} [Semiring K] [PartialOrder K] [IsOrderedRing K]
+    {menu₁ : St₁ → List A₁} {menu₂ : St₂ → List A₂} {π₁ : St₁ → FinDist K A₁}
+    {π₂ : St₂ → FinDist K A₂} (h₁ : IsPolicy menu₁ π₁) (h₂ : IsPolicy menu₂ π₂) :
+    IsPolicy (fun s : St₁ × St₂ => (menu₁ s.1).product (menu₂ s.2)) (prodPolicy π₁ π₂) := by
+  intro s
+  refine ⟨fun a ha => ?_, fun hne => ?_⟩
+  · obtain ⟨c₁, c₂⟩ := FinDist.Charges.of_prod ha
+    exact List.mem_product.2 ⟨(h₁ s.1).1 _ c₁, (h₂ s.2).1 _ c₂⟩
+  · have hne₁ : menu₁ s.1 ≠ [] := fun h => hne (by simp [h, List.product])
+    have hne₂ : menu₂ s.2 ≠ [] := fun h => hne (by simp [h, List.product])
+    exact FinDist.IsProb.prod ((h₁ s.1).2 hne₁) ((h₂ s.2).2 hne₂)
+
 /-! ### The time horizon: the product is a partial operation -/
 
 /-- A joint action of the humans in the product is a pair of joint actions.

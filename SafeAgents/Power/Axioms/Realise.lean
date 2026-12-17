@@ -1062,6 +1062,76 @@ theorem staticModel_goalCount (K : Type) [One K] (n k : ℕ) (h : Fin n) :
     (staticModel K n k).goalCount h () = k := by
   simp [RoundModel.goalCount, staticModel]
 
+/-- **A static model with given goal counts** (step W9 of `notes/phase-a-ptl-findings.md`): one
+state, terminal; the human `h` has the goals `0, …, ks h − 1`, and the state lies in all of them.
+R4 (`staticModel`) is the case of equal counts, up to the labels.
+
+* `K`: the scalars
+* `[One K]`: the weight 1 of the point masses and of the state
+* `n`: the number of humans (implicit)
+* `ks`: the number of goals of each human
+
+The result is a model of the Round domain on the single state `()`, with the goal labels `ℕ`. -/
+def staticCountsModel (K : Type) [One K] {n : ℕ} (ks : Fin n → ℕ) :
+    RoundModel n Unit Unit Unit ℕ K where
+  terminal := fun _ => true
+  robotMenu := fun _ => [()]
+  humanMenu := fun _ _ => [()]
+  trans := fun _ _ _ => FinDist.zero
+  rank := fun _ => 0
+  goals := fun h => List.range (ks h)
+  target := fun _ _ => true
+  cond := fun _ _ _ => FinDist.pure (List.replicate n ())
+  joint := fun _ => FinDist.pure (List.replicate n ())
+  weight := ⟨[((), 1)]⟩
+
+/-- **The static model with given goal counts lies in the Round domain** if every human has a
+goal.
+
+* `K`: the scalars (implicit)
+* `[Semiring K]`, `[PartialOrder K]`: the arithmetic and order of the weights
+* `n`: the number of humans (implicit)
+* `ks`: the number of goals of each human (implicit)
+* `hk`: every human has at least one goal
+
+The result is that `staticCountsModel K ks` satisfies the laws of the Round domain. -/
+theorem staticCountsModel_wf {K : Type} [Semiring K] [PartialOrder K] {n : ℕ} {ks : Fin n → ℕ}
+    (hk : ∀ h, 0 < ks h) : (staticCountsModel K ks).WF where
+  form := ⟨fun _ hs => by simp [staticCountsModel] at hs,
+    fun _ hs => by simp [staticCountsModel] at hs,
+    fun _ hs => by simp [staticCountsModel] at hs,
+    fun _ hs => by simp [staticCountsModel] at hs⟩
+  goals_nodup := fun h => List.nodup_range
+  cond_joint := fun _ _ _ _ hs => by simp [staticCountsModel] at hs
+  joint_joint := fun _ hs => by simp [staticCountsModel] at hs
+  coverage := fun h _ => ⟨0, List.mem_range.2 (hk h), rfl⟩
+
+/-- The static model with given goal counts is static.
+
+* `K`: the scalars
+* `[One K]`: the weight 1
+* `n`: the number of humans (implicit)
+* `ks`: the number of goals of each human
+
+The result is `(staticCountsModel K ks).IsStatic`. -/
+theorem staticCountsModel_isStatic (K : Type) [One K] {n : ℕ} (ks : Fin n → ℕ) :
+    (staticCountsModel K ks).IsStatic :=
+  fun _ => rfl
+
+/-- The state of the static model with given goal counts lies in all `ks h` goals of the human
+`h`.
+
+* `K`: the scalars
+* `[One K]`: the weight 1
+* `n`: the number of humans (implicit)
+* `ks`: the number of goals of each human
+* `h`: the human
+
+The result is `(staticCountsModel K ks).goalCount h () = ks h`. -/
+theorem staticCountsModel_goalCount (K : Type) [One K] {n : ℕ} (ks : Fin n → ℕ) (h : Fin n) :
+    (staticCountsModel K ks).goalCount h () = ks h := by
+  simp [RoundModel.goalCount, staticCountsModel]
+
 /-! ### The simulation lemma -/
 
 section Sim

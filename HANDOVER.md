@@ -17,12 +17,12 @@ Keep this file current: update it whenever the state changes, and push.
   and their first theorems, with Lean steps W1 to W18, X1 to X10). All statements hold as stated
   except `FindingT8bForms`, false (Section 4.3; counter-model checked by the main session against
   `SameHorizon`, `HasHorizon` and `prod_hasHorizon`); three docstring slips (`L = ρ T`) repaired.
-  Its three points are settled: rulings 110 (`FindingT8bForms` recorded false, with repaired
-  claims; (T8b-h), (L5b-h) on pairs with a common horizon as candidates), 111 (the sum form of P
-  first) and 112 (variants that make sense are added without asking; only what is hard to reverse
-  goes to the user): the first theorem of L as the disjunction, and (L-RA), (L-RAw), (L-T4) beside
-  it as candidates (note, 6.4; (L-RA) and (L-T4) select the third form [by hand]). S3U16 proved U16 and U17
-  (standard axioms): `conflictC3I7Absorbing`, the claim moved to
+  Its three points are settled: rulings 110 (`FindingT8bForms` recorded false, with repaired claims;
+  (T8b-h), (L5b-h) on pairs with a common horizon as candidates), 111 (the sum form of P first) and
+  112 (variants that make sense are added without asking; only what is hard to reverse goes to the
+  user): the first theorem of L as the disjunction, and (L-RA), (L-RAw), (L-T4) beside it as
+  candidates (note, 6.4; (L-RA) and (L-T4) select the third form [by hand]). S3U16 proved U16 and
+  U17 (standard axioms): `conflictC3I7Absorbing`, the claim moved to
   `SafeAgents/Power/Axioms/Conflicts.lean`, by a transfer to the Round domain instead of restating
   P1 to P9 on the absorbing domain: `absorbModel` makes the goal's states terminal, `absorbExt` and
   `absorbIP` read `C` and `I` through it, so (C2a) to (C5a), (I1a) to (I4a) and (I7-S) carry over
