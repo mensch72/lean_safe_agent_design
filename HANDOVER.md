@@ -13,8 +13,8 @@ Keep this file current: update it whenever the state changes, and push.
   false as stated, with repairs beside them (ruling 112): `FirstTheoremPRoundMean`,
   `FirstTheoremTRound`. Open: `FirstTheoremTRoundSC` (with (T8-SC)); `FirstTheoremLRound`, `…RA`,
   `…T4`; the claims `FirstTheoremLRoundSC`, `…SCRA`, `…SCT4` follow from `FirstTheoremTRoundSC`
-  (proved). Then tasks 3.4, 3.5 and 3.11 (plan, Phase A), and of task 3.8 step (g) (G0 to G6) and
-  the SemiMarkov statements (ruling 82).
+  (proved). Task 3.4 is done (wave 8). Then tasks 3.5 and 3.11 (plan, Phase A), and of task 3.8 step
+  (g) (G0 to G6) and the SemiMarkov statements (ruling 82).
 - **Wave 8 of Phase A** (17 December 2026; private briefs `drafts/briefs-2026-12-17/wave8-common.md`
   and `brief-s3pj.md`, `brief-s3pk.md`, `brief-s3pl.md`, `brief-s3pw.md`; progress private
   `drafts/task-s3pj/` to `task-s3pw/`): S3PJ (`FirstTheoremTRoundSC`, via a library theorem from
@@ -25,8 +25,10 @@ Keep this file current: update it whenever the state changes, and push.
   `K x = Ψ δ_x`, and the third form of `T'` passes to `T` (`firstLT_third`, `FirstLT.lean`), so
   `FirstTheoremLRound`, `…RA`, `…T4` follow from `FirstTheoremTRoundSC`
   (`firstTheoremLRound_of_TRoundSC` and its variants); every open claim of the levels T and L now
-  rests on `FirstTheoremTRoundSC`. After the wave: move the L claims to the library if
-  `FirstTheoremTRoundSC` is proved.
+  rests on `FirstTheoremTRoundSC`. S3PW, task 3.4 (`182bbda`): `weightTheorem` proved
+  (`Weight.lean`), with necessity, independence, the binary reading of (W2), and over ordered fields
+  with integer `ζ`, true exactly for Archimedean fields (`WeightField.lean`). After the wave: move
+  the L claims to the library if `FirstTheoremTRoundSC` is proved.
 - **Wave 7 of Phase A** (17 December 2026; done; private briefs
   `drafts/briefs-2026-12-17/wave7-common.md` and `brief-s3pf.md` to `brief-s3pi.md`): S3PI, W17
   (`paperL2bFails`; beside it `FindingL2bForms`, `PaperTL2bForms`; `fc2f14a`). S3PG, X8:
