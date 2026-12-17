@@ -2700,6 +2700,11 @@ number of counted humans, and it cannot be dropped (`firstTSC_indep_T8SC`,
 `not_firstTheoremTRound`). So the six claims of the level L are proved (`firstTheoremLRound`,
 `firstTheoremLRoundRA`, `firstTheoremLRoundT4`, `firstTheoremLRoundSC`, `…SCRA`, `…SCT4`) and
 moved verbatim to `SafeAgents/Power/Axioms/FirstLRound.lean`.
+Also in wave 8: the necessity of the three forms of Proposition 6 in full and that the axioms on
+`L` select none of them (`SafeAgents/Power/Axioms/FirstLNec.lean`); the `θ`-model for every
+`θ ∈ (0, 2)`, for the independence of (P3a) (`firstPRoundSum_indep_P3a`); with the paper's `T`,
+(L2b) excludes all three forms (`PaperTL2bFormsAll`, with the models `M(n, k, j, ε)` for far atoms
+above).
 Applied also to plan task 3.4 (17 December 2026): beside (W2) its binary reading (equivalent,
 `axiomW2_iff_binary`), the weights without (W1) (`weight_nonneg_axiomW2_iff`), the range of `p₀`
 (`weightTheorem_counter_gt_one`), and integer `ζ` over ordered fields, `WeightTheoremInt`, true

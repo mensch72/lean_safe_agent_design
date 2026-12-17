@@ -19,6 +19,10 @@ on the forms of Proposition 6 (the last sentence of Section 5.6).
   of goals with `ld(n + 1)` within `δ` of `ξ ld(k + 1)` and beyond any bound.
 * **The Lévy bound** (`l2b_nearLaw`): `(1 − ε) δ_x + ε δ_y` is within `δ` of `δ_x₀` when
   `|x − x₀| < δ` and `0 ≤ ε ≤ δ`, wherever `y` lies.
+* **The models `M(n, k, j, ε)`** (`l2bAboveModel`), for far atoms above: `M(n, k + j, ε)` with
+  `k` goals `{r, a}` and `j` goals `{r, b}` (`l2bAboveTarget`, `l2bAboveModel_wf`,
+  `l2bAboveModel_adm`, `l2bAboveModel_lpAt`, `l2bAbove_count`), and counts with an offset
+  (`l2bAbove_counts`).
 * **The finding** (`FindingL2bForms`, ruling 112): where a point mass `δ_x₀` is realised and laws
   `(1 − ε) δ_x + ε δ_y` with `x` near `x₀`, small fixed `ε` and `y` beyond every bound below
   (`FarAtomsBelow`) or above (`FarAtomsAbove`), (L2b) excludes the first and the third form of
@@ -324,6 +328,178 @@ theorem l2b_nearLaw {x₀ x y ε δ : ℝ} (hx : |x - x₀| < δ) (hε0 : 0 ≤ 
   constructor
   · split_ifs <;> linarith
   · split_ifs <;> linarith
+
+/-! ### The models `M(n, k, j, ε)`: far atoms above -/
+
+/-- **The set of states of each goal label of `M(n, k, j, ε)`**: `none` is the goal `{r, a, b}`
+of all states, `some i` a goal `{r, a}` for `i < k` and a goal `{r, b}` otherwise.
+
+* `k`: the number of goals `{r, a}`
+* `m`: the number of labels `some i` (implicit)
+* `g`: the goal label
+* `x`: the state
+
+The result is `true` if `x` lies in the goal `g`. -/
+def l2bAboveTarget (k : ℕ) {m : ℕ} (g : Option (Fin m)) (x : L2bState) : Bool :=
+  match g with
+  | none => true
+  | some i => if (i : ℕ) < k then decide (x ≠ .b) else decide (x ≠ .a)
+
+/-- **The model `M(n, k, j, ε)`**: `M(n, k + j, ε)` (`l2bModel`) with the goals `some i`,
+`i < k`, the sets `{r, a}` and the goals `some i`, `k ≤ i < k + j`, the sets `{r, b}`
+(`l2bAboveTarget`). With many goals `{r, b}` the far branch `b` and the start `r` gain power
+while the main branch `a` keeps it, so that the paper's `T` realises far atoms above.
+
+* `K`: the scalars
+* `[Ring K]`: `K` is a ring (for the weight `1 − ε`)
+* `n`: the number of humans less one
+* `k`: the number of goals `{r, a}` of each human
+* `j`: the number of goals `{r, b}` of each human
+* `ε`: the probability that human `0` chooses `b` under `joint`
+
+The result is a model of the Round domain as a type, with `n + 1` humans, the states `L2bState`
+and the goal labels `Option (Fin (k + j))`. -/
+def l2bAboveModel (K : Type) [Ring K] (n k j : ℕ) (ε : K) :
+    RoundModel (n + 1) L2bState Unit Bool (Option (Fin (k + j))) K :=
+  { l2bModel K n (k + j) ε with target := l2bAboveTarget k }
+
+/-- **`M(n, k, j, ε)` lies in the Round domain** for `0 ≤ ε ≤ 1`: the laws are those of
+`M(n, k + j, ε)` (`l2bModel_wf`), and the goal `{r, a, b}` covers every state.
+
+* `K`: the scalars (implicit)
+* `[Ring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered ring
+* `n`, `k`, `j`: the parameters of the model (implicit)
+* `ε`: the probability of the far branch (implicit)
+* `hε0`: `0 ≤ ε`
+* `hε1`: `ε ≤ 1`
+
+The result is `(l2bAboveModel K n k j ε).WF`. -/
+theorem l2bAboveModel_wf {K : Type} [Ring K] [PartialOrder K] [IsOrderedRing K] {n k j : ℕ}
+    {ε : K} (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1) : (l2bAboveModel K n k j ε).WF :=
+  have w := l2bModel_wf (K := K) (n := n) (k := k + j) hε0 hε1
+  ⟨w.form, w.goals_nodup, w.cond_joint, w.joint_joint,
+    fun _ _ => ⟨none, List.mem_cons_self .., rfl⟩⟩
+
+/-- **`M(n, k, j, ε)` is admissible under `unitPolicy`** for `0 ≤ ε ≤ 1`.
+
+* `K`: the scalars (implicit)
+* `[Ring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered ring
+* `n`, `k`, `j`: the parameters of the model (implicit)
+* `ε`: the probability of the far branch (implicit)
+* `hε0`: `0 ≤ ε`
+* `hε1`: `ε ≤ 1`
+
+The result is `Adm (roundDomain K) (l2bAboveModel K n k j ε) unitPolicy`. -/
+theorem l2bAboveModel_adm {K : Type} [Ring K] [PartialOrder K] [IsOrderedRing K] {n k j : ℕ}
+    {ε : K} (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1) :
+    Adm (roundDomain K) (l2bAboveModel K n k j ε) unitPolicy :=
+  ⟨l2bAboveModel_wf hε0 hε1, unitPolicy_isPolicy _ fun _ => rfl⟩
+
+/-- **The law of `T` at `r` in `M(n, k, j, ε)` is realised**: as `l2bModel_lpAt`, the law of
+the rest of the trajectory being that of `M(n, k + j, ε)` (`l2bModel_valueLaw`).
+
+* `K`: the scalars (implicit)
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `T`: the object of trajectory-specific aggregate power on the Round domain
+* `L`: the object of long-term aggregate power on the Round domain
+* `n`, `k`, `j`: the parameters of the model
+* `ε`: the probability of the far branch (implicit)
+* `hε0`: `0 ≤ ε`
+* `hε1`: `ε ≤ 1`
+
+The result is `LPAt T L (roundDomain K) ℓ (L.val (l2bAboveModel K n k j ε) unitPolicy who .r)`,
+where `who = List.finRange (n + 1)` and `ℓ = Finsupp.single Y ε + Finsupp.single X (1 − ε)`,
+`X = T(r, [a])`, `Y = T(r, [b])`. -/
+theorem l2bAboveModel_lpAt {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (T : RoundTPObject K) (L : RoundLPObject K) (n k j : ℕ) {ε : K} (hε0 : 0 ≤ ε)
+    (hε1 : ε ≤ 1) :
+    LPAt T L (roundDomain K)
+      (Finsupp.single (T.val (l2bAboveModel K n k j ε) unitPolicy (List.finRange (n + 1)) .r
+          [.b]) ε +
+        Finsupp.single (T.val (l2bAboveModel K n k j ε) unitPolicy (List.finRange (n + 1)) .r
+          [.a]) (1 - ε))
+      (L.val (l2bAboveModel K n k j ε) unitPolicy (List.finRange (n + 1)) .r) :=
+  ⟨n + 1, _, _, _, _, _, _, List.finRange (n + 1), .r, l2bAboveModel_adm hε0 hε1,
+    List.nodup_finRange _, by simp, l2bModel_valueLaw (K := K) n (k + j) ε _, rfl⟩
+
+/-- **the number of goals `some i` of `M(n, k, j, ε)` that contain a state**: `k + j` at `r`,
+`k` at `a`, `j` at `b`.
+
+* `k`, `j`: the numbers of goals `{r, a}` and `{r, b}`
+* `x`: the state
+
+The result is `∑_{i < k + j} 1{x ∈ some i} = (k if x ≠ b) + (j if x ≠ a)`. -/
+theorem l2bAbove_count (k j : ℕ) (x : L2bState) :
+    ((List.finRange (k + j)).map fun i =>
+      if l2bAboveTarget k (some i) x then (1 : ℝ) else 0).sum =
+      (if x = .b then 0 else (k : ℝ)) + (if x = .a then 0 else (j : ℝ)) := by
+  rw [← Fin.sum_univ_def, Fin.sum_univ_add]
+  have h1 : ∀ i : Fin k, (Fin.castAdd j i : ℕ) < k := fun i => by
+    rw [Fin.val_castAdd]; exact i.is_lt
+  have h2 : ∀ i : Fin j, ¬ ((Fin.natAdd k i : Fin (k + j)) : ℕ) < k := fun i => by
+    rw [Fin.val_natAdd]; omega
+  simp only [l2bAboveTarget, h1, h2, ite_true, ite_false]
+  cases x <;> simp
+
+/-- **Counts with an offset**: for `ξ > 0`, `δ > 0` and every `c` there are `n`, `k` with
+`ld(n + 1)` within `δ` of `ξ ld(k + 1) + c`. Proof: as `l2b_counts`, with `x = m^ξ 2^c ≥ R` for
+`R = 1/(2^δ − 1) + 1` and `N = n + 1 = ⌈x⌉`, so `0 ≤ ld N − ld x < δ` and `ld x = ξ ld m + c`.
+
+* `ξ`: the exponent (implicit)
+* `hξ`: `0 < ξ`
+* `δ`: the tolerance (implicit)
+* `hδ`: `0 < δ`
+* `c`: the offset
+
+The result is `∃ n k : ℕ, |ld(n + 1) − ξ ld(k + 1) − c| < δ`. -/
+theorem l2bAbove_counts {ξ : ℝ} (hξ : 0 < ξ) {δ : ℝ} (hδ : 0 < δ) (c : ℝ) :
+    ∃ n k : ℕ, |Real.logb 2 ((n : ℝ) + 1) - ξ * Real.logb 2 ((k : ℝ) + 1) - c| < δ := by
+  set d := (2 : ℝ) ^ δ - 1 with hd
+  have hd0 : 0 < d := sub_pos.2 (Real.one_lt_rpow one_lt_two hδ)
+  have hc0 : 0 < (2 : ℝ) ^ c := Real.rpow_pos_of_pos two_pos _
+  set R := (1 / d + 1) / (2 : ℝ) ^ c with hR
+  have hR0 : 0 < R := by positivity
+  set m := ⌈R ^ (1 / ξ)⌉₊ with hm
+  have hRpos : 0 < R ^ (1 / ξ) := Real.rpow_pos_of_pos hR0 _
+  have hm1 : R ^ (1 / ξ) ≤ m := Nat.le_ceil _
+  have hm0 : 0 < (m : ℝ) := hRpos.trans_le hm1
+  have hmξ : R ≤ (m : ℝ) ^ ξ := by
+    calc R = (R ^ (1 / ξ)) ^ ξ := by
+          rw [← Real.rpow_mul hR0.le, one_div_mul_cancel hξ.ne', Real.rpow_one]
+      _ ≤ (m : ℝ) ^ ξ := Real.rpow_le_rpow hRpos.le hm1 hξ.le
+  set x := (m : ℝ) ^ ξ * (2 : ℝ) ^ c with hxdef
+  have hx : 1 / d + 1 ≤ x := by
+    have := mul_le_mul_of_nonneg_right hmξ hc0.le
+    rwa [hR, div_mul_cancel₀ _ hc0.ne'] at this
+  have hd1 : 0 < 1 / d := by positivity
+  have hx0 : 0 < x := by linarith
+  set N := ⌈x⌉₊ with hN
+  have hN1 : x ≤ N := Nat.le_ceil x
+  have hN2 : (N : ℝ) < x + 1 := Nat.ceil_lt_add_one hx0.le
+  have hN0 : 0 < (N : ℝ) := hx0.trans_le hN1
+  have hNpos : 1 ≤ N := Nat.one_le_iff_ne_zero.2 (by rintro h; rw [h] at hN0; simp at hN0)
+  have hmpos : 1 ≤ m := Nat.one_le_iff_ne_zero.2 (by rintro h; rw [h] at hm0; simp at hm0)
+  have hNc : ((N - 1 : ℕ) : ℝ) + 1 = N := by rw [Nat.cast_sub hNpos, Nat.cast_one, sub_add_cancel]
+  have hmc : ((m - 1 : ℕ) : ℝ) + 1 = m := by rw [Nat.cast_sub hmpos, Nat.cast_one, sub_add_cancel]
+  refine ⟨N - 1, m - 1, ?_⟩
+  have hlx : Real.logb 2 x = ξ * Real.logb 2 m + c := by
+    rw [hxdef, Real.logb_mul (Real.rpow_pos_of_pos hm0 _).ne' hc0.ne',
+      Real.logb_rpow_eq_mul_logb_of_pos hm0, Real.logb_rpow two_pos (by norm_num)]
+  rw [hNc, hmc]
+  have h1 : Real.logb 2 x ≤ Real.logb 2 N := Real.logb_le_logb_of_le one_lt_two hx0 hN1
+  have hxd : 1 < x * d := by
+    have h1d : 1 / d < x := by linarith
+    rwa [div_lt_iff₀ hd0] at h1d
+  have h2 : Real.logb 2 N < Real.logb 2 x + δ := by
+    have hlt : (N : ℝ) < x * (2 : ℝ) ^ δ := by
+      have : (2 : ℝ) ^ δ = d + 1 := by rw [hd]; ring
+      rw [this]; nlinarith
+    calc Real.logb 2 N < Real.logb 2 (x * (2 : ℝ) ^ δ) := Real.logb_lt_logb one_lt_two hN0 hlt
+      _ = Real.logb 2 x + δ := by
+        rw [Real.logb_mul hx0.ne' (Real.rpow_pos_of_pos two_pos _).ne',
+          Real.logb_rpow two_pos (by norm_num)]
+  rw [abs_lt]
+  constructor <;> linarith
 
 /-! ### Far atoms against the forms of Proposition 6 (ruling 112) -/
 

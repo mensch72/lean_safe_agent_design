@@ -36,7 +36,8 @@ the axioms of the sum form.
 
 **Status**: every theorem here is proved in Lean, with the standard axioms only (`propext`,
 `Classical.choice`, `Quot.sound`). The independence of (P3a) for the sum form (the `θ`-model of
-the note) is [by hand].
+the note) is proved in `SafeAgents/Power/Axioms/FirstPRoundTheta.lean`
+(`firstPRoundSum_indep_P3a`).
 
 **Departures from the note.** Necessity and independence are proved for every `C`, `I` with the
 hypotheses named, and for aggregates defined here (`logSumPP`, `logMeanPP` and the

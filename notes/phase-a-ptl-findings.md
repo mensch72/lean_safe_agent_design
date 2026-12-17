@@ -544,19 +544,19 @@ trial.
 | W14 | values at terminal states (5.1); `PaperTLFail`, `PaperTLTerminal` [proved] | W1, W4 | 346 |
 | W15 | `prodStatic_restLaw` (library); `PaperTLCorrected` (trial) [proved] | W13 | 480 |
 | W16 | `M(q)`, `ConflictL3bRaises` (library); `paperL3bFails` (trial) [proved] | – | 550 |
-| W17 | `M(n, k, ε)`, limits; `PaperL2bFails` as a theorem (trial; optional) [proved] | W1 | 741 |
+| W17 | `M(n, k, ε)`, limits; `PaperL2bFails` (trial); far atoms above [proved] | W1 | 1173 |
 | W18 | `FindingT8bForms` as decided (point 1; library); ruling 112 [proved] | W1 | 1217 |
 | X1 | shift lemma (`Steps.lean`) [proved] | F3 | 108 |
 | X2 | translation step (`Translation.lean`) [proved] | F3 | 357 |
 | X3 | `addHuman_wf` proved (its trial statement), to the library [proved] | – | 59 |
 | X4 | `n`-human profile model (`ProfileN.lean`) [proved] | X3 | 995 |
 | X5 | `FirstTheoremPOne` and proof [proved] | X1, W9 | 736 |
-| X6 | forms of 6.2; sum form [proved]; mean [disproved], repair [proved] | X2, X4, X5, X7 | 3548 |
+| X6 | 6.2: sum form, mean repair, θ-model [proved]; mean [disproved] | X2, X4, X5, X7 | 4138 |
 | X7 | chain model with side goals (`Chain.lean`) [proved] | X4 | 873 |
 | X8 | `FirstTheoremTRound` [disproved]; `FirstTheoremTRoundSC` [proved] | X1, X2, X6, X7 | 4088 |
 | X9 | lottery model (`Lottery.lean`) [proved] | X7 | 1081 |
-| X10 | `FirstTheoremLRound` [proved]; from the forms, from X8's repair [proved] | X1, X8, X9 | 1630 |
-| X10T | X10's claims from `FirstTheoremTRoundSC`, no (T8-SC) [proved] | X7, X8, X9, X10 | 1935 |
+| X10 | `FirstTheoremLRound`; from the forms and X8's repair; necessity [proved] | X1, X8, X9 | 2312 |
+| X10T | X10's claims from `FirstTheoremTRoundSC`, no (T8-SC) [proved] | X7–X10 | 1935 |
 
 Order. Independent, in parallel: W1, W2, W3, W5, W8, W9, W13, X1, X2, X3. Then W4, W6, W10; then
 W7, W11, W12, W14, W15, W16; W18 after point 1. The first theorems: X5 after X1; X4 after X3;
@@ -757,8 +757,8 @@ ld(n + 1))` exactly; `ε` is fixed before the counts, in place of `ε_n = n^(−
 `δ_τ₀` is that of `M(0, 0, 0)`, not of `A`. Of `PaperRange`, `paperL2bFails` uses `ζ ≠ 0`,
 `ξ > 0`, `γ_r > 0`, `η > 0` and `ρ > 0`. That the paper's `T` realises far atoms above as well
 (goals `{r, b}` in number beyond `(n + 1)^(1/ξ)` send `Y` to `+∞` with `X` near `τ₀`), so that
-(L2b) excludes the second form with it too, is [by hand] only. The line counts include the
-docstrings of ruling 102.
+(L2b) excludes the second form with it too, is [by hand] only (proved later in wave 8, by other
+models: `PaperTL2bFormsAbove`). The line counts include the docstrings of ruling 102.
 
 **Status of X8** (17 December 2026) [disproved in Lean, standard axioms only]. `FirstTheoremTRound`,
 stated as in 6.3 in the new trial file `Trial/Power/Axioms/FirstTRound.lean`, is false as stated
@@ -816,40 +816,39 @@ two nodes of one chain model (X7) with the continuity of (P2a), and (P6a) at `{2
 = κ u` ((P1b) with `FirstTheoremPOne`) gives `−(κ / ξ_N) ld (S / N)`; (P1b) with the profiles `{j,
 0, 0}` and a limit makes `ξ_N` one rate. The line counts include the docstrings of ruling 102.
 
-**Status of X9 and X10** (17 December 2026) [X9 proved; X10: the library theorems proved, the
-claims open; in Lean, standard axioms only]. X9, in the new file
-`SafeAgents/Power/Axioms/Lottery.lean` (imported by `SafeAgents/Power.lean`): the lottery model
-`lotteryModel` (at the root the human 0 picks one of `m` branches, each a copy of the chain model of
-X7; the probabilities `ps` enter the law without a goal only, and under every goal all humans quit
-at the root, so the capabilities do not depend on `ps`, as in 5.6), `lotteryModel_wf`,
-`lotteryModel_adm`, the capabilities and individual powers at the root and in the branches, and
-`lottery_realised`: where `I` has a sum form, `P` is a function of the profile and `T` a function
-of the sequence of `P`, the law of `T` at the root is `∑_i ps i δ` of its values along the
-branches. X10, in the new file `SafeAgents/Power/Axioms/FirstL.lean` (imported by
-`SafeAgents/Power.lean`), with `IPLogForm`, `PPLogSumForm` and `TPThirdForm` in place of the
-hypotheses on `I`, `P` and `T` (with (C2a) to (C5a) and (I7-S)): every finite lottery on ℝ is the
-law of `T` at a root (`firstL_real`: one step per branch, all humans alike, enough humans for the
-lower end of the lottery), so step (2) holds on all lotteries; steps (1) to (4) (`firstLOfLaw`,
-`firstL_rep`, `firstL_generator`, `firstL_prod_law`, `firstL_K0`, `firstL_K_shift` with
-`shift_linear`) give `firstL_forms_pos` (one of the three forms of Proposition 6, with `λ > 0`),
-`firstL_forms` (the conclusion of `FirstTheoremLRound`), and with `LSelect.lean`
-`firstL_forms_RA` ((L-RA): the third form with `λ > 0`) and `firstL_forms_T4` ((L-T4): the third
-form). Necessity in part, `firstL_forms_necessity`: each form with `λ > 0` meets (L1a), the raising
-part of (L2a), (L3c) and (L4a); the continuity part of (L2a), (L4-SC) and (L5-S) are not checked
-in Lean. (T8-S) is not used; (T4a) enters through the third form of `T`. Departure: the library
-theorem takes the third form of Proposition 5, which `FirstTheoremTRound` concludes under (T4a), a
-hypothesis of the claim, not "the second or the third". In the new trial file
-`Trial/Power/Axioms/FirstLRound.lean` (no `sorry`): the claims `FirstTheoremLRound`,
-`FirstTheoremLRoundRA` and `FirstTheoremLRoundT4` [open]; `FirstTheoremTRound` being false,
-`firstTheoremLRound_of_TRound` is not given. The counter-model of X8 does not refute
-`FirstTheoremLRound` [by hand: with the kinked `T` every lottery is realised; (L1a) to (L4a) give
-`Ψ = F(E f)` with `f` affine or exponential, (L4-SC) on point masses with (L5-S) makes `Ψ δ_x`
-linear in the unkinked value, and (L4-SC) then fails at laws with mass on both sides of −1, so no
-`L` meets the hypotheses on `L`]. By ruling 112, beside them, `FirstTheoremLRoundSC`,
+**Status of X9 and X10** (17 December 2026) [X9 proved; X10: the library theorems proved, the claims
+open; in Lean, standard axioms only]. X9, in the new file `SafeAgents/Power/Axioms/Lottery.lean`
+(imported by `SafeAgents/Power.lean`): the lottery model `lotteryModel` (at the root the human 0
+picks one of `m` branches, each a copy of the chain model of X7; the probabilities `ps` enter the
+law without a goal only, and under every goal all humans quit at the root, so the capabilities do
+not depend on `ps`, as in 5.6), `lotteryModel_wf`, `lotteryModel_adm`, the capabilities and
+individual powers at the root and in the branches, and `lottery_realised`: where `I` has a sum form,
+`P` is a function of the profile and `T` a function of the sequence of `P`, the law of `T` at the
+root is `∑_i ps i δ` of its values along the branches. X10, in the new file
+`SafeAgents/Power/Axioms/FirstL.lean` (imported by `SafeAgents/Power.lean`), with `IPLogForm`,
+`PPLogSumForm` and `TPThirdForm` in place of the hypotheses on `I`, `P` and `T` (with (C2a) to (C5a)
+and (I7-S)): every finite lottery on ℝ is the law of `T` at a root (`firstL_real`: one step per
+branch, all humans alike, enough humans for the lower end of the lottery), so step (2) holds on all
+lotteries; steps (1) to (4) (`firstLOfLaw`, `firstL_rep`, `firstL_generator`, `firstL_prod_law`,
+`firstL_K0`, `firstL_K_shift` with `shift_linear`) give `firstL_forms_pos` (one of the three forms
+of Proposition 6, with `λ > 0`), `firstL_forms` (the conclusion of `FirstTheoremLRound`), and with
+`LSelect.lean` `firstL_forms_RA` ((L-RA): the third form with `λ > 0`) and `firstL_forms_T4`
+((L-T4): the third form). Necessity in part, `firstL_forms_necessity`: each form with `λ > 0` meets
+(L1a), the raising part of (L2a), (L3c) and (L4a); the continuity part of (L2a), (L4-SC) and (L5-S)
+are not checked in Lean (proved later in wave 8: `firstL_forms_necessity_full`). (T8-S) is not used;
+(T4a) enters through the third form of `T`. Departure: the library theorem takes the third form of
+Proposition 5, which `FirstTheoremTRound` concludes under (T4a), a hypothesis of the claim, not "the
+second or the third". In the new trial file `Trial/Power/Axioms/FirstLRound.lean` (no `sorry`): the
+claims `FirstTheoremLRound`, `FirstTheoremLRoundRA` and `FirstTheoremLRoundT4` [open];
+`FirstTheoremTRound` being false, `firstTheoremLRound_of_TRound` is not given. The counter-model of
+X8 does not refute `FirstTheoremLRound` [by hand: with the kinked `T` every lottery is realised;
+(L1a) to (L4a) give `Ψ = F(E f)` with `f` affine or exponential, (L4-SC) on point masses with (L5-S)
+makes `Ψ δ_x` linear in the unkinked value, and (L4-SC) then fails at laws with mass on both sides
+of −1, so no `L` meets the hypotheses on `L`]. By ruling 112, beside them, `FirstTheoremLRoundSC`,
 `FirstTheoremLRoundSCRA` and `FirstTheoremLRoundSCT4` ((T8-SC) added), which follow from
 `FirstTheoremTRoundSC` (`firstTheoremLRoundSC_of_TRoundSC` and its two variants, proved, with
-`firstTheoremIPRound` and `firstTheoremPRoundSum`) and are open with it. The line counts include
-the docstrings of ruling 102.
+`firstTheoremIPRound` and `firstTheoremPRoundSum`) and are open with it. The line counts include the
+docstrings of ruling 102.
 
 **Status of X10 without (T8-SC)** (17 December 2026) [`FirstTheoremLRound`, `…RA` and `…T4`
 proved from `FirstTheoremTRoundSC`, which is open; in Lean, standard axioms only]. The hypotheses
@@ -923,6 +922,38 @@ P, T and L each have a proved first theorem on the Round domain: `FirstTheoremGA
 `FirstTheoremIPRound`, `FirstTheoremPRoundSum` (and `FirstTheoremPRoundMeanNonneg`),
 `FirstTheoremTRoundSC` and `FirstTheoremLRound`; the claims as first stated that are false
 (`FirstTheoremPRoundMean`, `FirstTheoremTRound`) stay in the trial with their disproofs.
+
+**Status of the θ-model, of far atoms above and of necessity in full** (17 December 2026) [proved
+in Lean, standard axioms only]. X6, independence of (P3a) for the sum form (6.2): in the new file
+`SafeAgents/Power/Axioms/FirstPRoundTheta.lean` (imported by `SafeAgents/Power.lean`), the
+θ-model `pRoundThetaPP`, `P = −κ ld S_θ` with `S_θ = (1 − θ/2) ∑ a_h + (θ/2) (∑ √a_h)²`, which is
+`∑ a_h + θ ∑_{h<h′} √(a_h a_{h′})` [by hand], `a_h = 2^(−ξ I_h)`; `firstPRoundSum_indep_P3a`: with
+(C1a) to (C5a), `IPLogForm`, (I1a) and (I7-S), for `κ, ξ > 0` and `0 < θ < 2` it meets (P1a),
+(P2a), (P8-S), (P4a) and (P5-SC) and fails (P3a) and `PPLogSumForm` (which implies (P3a),
+`pRoundTheta_axiomP3a_of_logSum`). Departure: every `θ` in `(0, 2)` works, not only small `θ`;
+profiles of two humans never reverse an order, so the counter-example to (P3a)
+(`pRoundTheta_not_axiomP3a`) uses three, realised by `profileN_ppAt`. W17, far atoms above (the
+point left [by hand] in the status of W17): in
+`SafeAgents/Power/Axioms/L2b.lean`, the models `M(n, k, j, ε)` (`l2bAboveModel`: `M(n, k + j, ε)`
+with `k` goals `{r, a}` and `j` goals `{r, b}`), `l2bAboveModel_wf`, `…_adm`, `…_lpAt`,
+`l2bAbove_count` and the counts with an offset `l2bAbove_counts` (`ld(n + 1) − ξ ld(k + 1)`
+within `δ` of any `c`); in the trial, `PaperTL2bFormsAbove` (with the paper's `T`, (L2b) excludes
+the first and the second form, for every `L`) and `PaperTL2bFormsAll` (all three forms), through
+the private `l2bAbovePaperIP`, `…PP`, `…TP` and `…Far`. Departure from the sketch: as the goals
+`{r, b}` raise `P(r)`, `X` stays near `τ₀` only if `η P(a)` is near `−ld(1 + 1/γ_r)`, not near 0;
+hence the offset in the counts. X10, necessity in full and where the axioms do not select: in the
+new file `SafeAgents/Power/Axioms/FirstLNec.lean` (imported by `SafeAgents/Power.lean`),
+`firstL_forms_necessity_full`: under (C2a), (C3), `IPLogForm`, (I7-S), `PPLogSumForm` and
+`TPThirdForm`, each of the three forms with `λ > 0` meets (L1a), (L2a) with its continuity part,
+(L3c), (L4a), (L4-SC) and (L5-S); `firstL_forms_not_selected`: with (C4a) and (C5a) as well, for
+each form and each `λ > 0` (and `ρ` of its sign) an `L` meeting these six has that form and
+neither of the other two, so without (L-RA) or (L-T4) (`FindingLRAFirst`, `FindingLRASecond`,
+`FindingLT4Third`, `FindingLT4Forms`) the disjunction of `firstL_forms` is not narrowed. The
+continuity part rests on `E_ℓ g = g(B) − ∫_A^B g′(t) F_ℓ(t) dt` for a smooth monotone `g`
+(`firstLNec_integral_cdf`), with `F_ℓ` the distribution function, and the bounds this gives for
+a law within `δ` (`NearLaw`, `firstLNec_bounds`). Both theorems take `C`, `I`, `P` and `T` with
+the hypotheses as given; no object in the library is shown to meet all of them. The line counts
+include the docstrings of ruling 102.
 
 ## 8. Points for the user
 

@@ -21,7 +21,7 @@ the EMPO paper's objects (`paperC`, `paperIP`, `counterI`, `paperPP`, `counterP`
 `FindingP5eExcludesCounter`, `PaperPSatisfies` and `PaperPFails` (steps W11 and W12 of
 `notes/phase-a-ptl-findings.md`), `PaperPCorrected` with `paperIP_prodStatic` (step W13),
 `PaperTLCorrected` (step W15), `paperL3bFails` (step W16) and `paperL2bFails` with
-`PaperTL2bForms` (step W17).
+`PaperTL2bForms`, `PaperTL2bFormsAbove` and `PaperTL2bFormsAll` (step W17).
 
 The results that the derivations by hand of part (e) report, as statements on the abstract
 objects.  A tag says how each is known: **[read]** (seen by reading the formula), **[by hand]**
@@ -1499,6 +1499,262 @@ theorem PaperTL2bForms :
   intro γh ζ ξ γr η ρ hR L
   obtain ⟨h₀, hfar⟩ := l2bPaperFar hR L
   exact (FindingL2bForms _ _ _ _ _ h₀).1 hfar
+
+/-! The EMPO paper's objects in the models `M(n, k, j, ε)` (`l2bAboveModel`; step W17 of
+`notes/phase-a-ptl-findings.md`, Section 5.6, far atoms above), for `PaperTL2bFormsAbove`. -/
+
+/-- **The EMPO paper's individual power in `M(n, k, j, ε)`**: for `0 ≤ ε ≤ 1` and `ζ ≠ 0`, every
+human has the power `ld(1 + k + j)` at `r`, `ld(1 + k)` at `a` and `ld(1 + j)` at `b`: the
+capability is 1 for the goals that contain the state (`paperC_target`) and 0 for the others at
+the terminal states (`paperC_terminal`); the goals are counted by `l2bAbove_count`.
+
+* `γh`: the human's discount factor (implicit)
+* `ζ`: the exponent of the capability (implicit)
+* `hζ`: `ζ ≠ 0`
+* `n`, `k`, `j`: the parameters of the model (implicit)
+* `ε`: the probability of the far branch (implicit)
+* `hε0`: `0 ≤ ε`
+* `hε1`: `ε ≤ 1`
+* `h`: the human
+* `x`: the state
+
+The result is `I^E_h(x) = ld (1 + ((k if x ≠ b) + (j if x ≠ a)))` in `l2bAboveModel ℝ n k j ε`
+under `unitPolicy`. -/
+private theorem l2bAbovePaperIP {γh ζ : ℝ} (hζ : ζ ≠ 0) {n k j : ℕ} {ε : ℝ} (hε0 : 0 ≤ ε)
+    (hε1 : ε ≤ 1) (h : Fin (n + 1)) (x : L2bState) :
+    (paperIP γh ζ).val (l2bAboveModel ℝ n k j ε) unitPolicy h x =
+      Real.logb 2 (1 + ((if x = .b then 0 else (k : ℝ)) + (if x = .a then 0 else (j : ℝ)))) := by
+  have hA := l2bAboveModel_adm (K := ℝ) (n := n) (k := k) (j := j) hε0 hε1
+  show Real.logb 2 (((l2bAboveModel ℝ n k j ε).goals h).map fun g =>
+    ((paperC γh).val (l2bAboveModel ℝ n k j ε) unitPolicy h g x) ^ ζ).sum = _
+  have hC : ∀ g ∈ (l2bAboveModel ℝ n k j ε).goals h,
+      ((paperC γh).val (l2bAboveModel ℝ n k j ε) unitPolicy h g x) ^ ζ =
+        if l2bAboveTarget k g x then 1 else 0 := by
+    intro g hg
+    cases ht : l2bAboveTarget k g x
+    · have hx : (l2bAboveModel ℝ n k j ε).terminal x = true := by
+        cases g with
+        | none => simp [l2bAboveTarget] at ht
+        | some i => cases x <;> simp_all [l2bAboveTarget] <;> rfl
+      rw [paperC_terminal hx ht, Real.zero_rpow hζ]
+      rfl
+    · rw [paperC_target hA hg ht, Real.one_rpow]
+      rfl
+  rw [List.map_congr_left hC]
+  show Real.logb 2 ((none :: (List.finRange (k + j)).map some).map fun g =>
+    if l2bAboveTarget k g x then (1 : ℝ) else 0).sum = _
+  rw [List.map_cons, List.sum_cons, List.map_map]
+  simp only [Function.comp_def]
+  rw [l2bAbove_count]
+  simp [l2bAboveTarget]
+
+/-- **The EMPO paper's aggregate in `M(n, k, j, ε)`** with all `n + 1` humans counted: the powers
+are the same for every human (`l2bAbovePaperIP`), so `P^E = ξ I^E − ld(n + 1)`.
+
+* `γh`: the human's discount factor (implicit)
+* `ζ`: the exponent of the capability (implicit)
+* `ξ`: the weight of individual power (implicit)
+* `hζ`: `ζ ≠ 0`
+* `n`, `k`, `j`: the parameters of the model (implicit)
+* `ε`: the probability of the far branch (implicit)
+* `hε0`: `0 ≤ ε`
+* `hε1`: `ε ≤ 1`
+* `x`: the state
+
+The result is `P^E(x) = ξ ld (1 + ((k if x ≠ b) + (j if x ≠ a))) − ld(n + 1)` in
+`l2bAboveModel ℝ n k j ε` under `unitPolicy`, with `who = List.finRange (n + 1)`. -/
+private theorem l2bAbovePaperPP {γh ζ ξ : ℝ} (hζ : ζ ≠ 0) {n k j : ℕ} {ε : ℝ} (hε0 : 0 ≤ ε)
+    (hε1 : ε ≤ 1) (x : L2bState) :
+    (paperPP γh ζ ξ).val (l2bAboveModel ℝ n k j ε) unitPolicy (List.finRange (n + 1)) x =
+      ξ * Real.logb 2 (1 + ((if x = .b then 0 else (k : ℝ)) + (if x = .a then 0 else (j : ℝ))))
+        - Real.logb 2 ((n : ℝ) + 1) := by
+  show -Real.logb 2 (((List.finRange (n + 1)).map fun h =>
+    (2 : ℝ) ^ (-(ξ * (paperIP γh ζ).val (l2bAboveModel ℝ n k j ε) unitPolicy h x))).sum) = _
+  simp only [l2bAbovePaperIP hζ hε0 hε1]
+  rw [List.map_const', List.sum_replicate, List.length_finRange, nsmul_eq_mul,
+    Real.logb_mul (by positivity) (Real.rpow_pos_of_pos two_pos _).ne',
+    Real.logb_rpow two_pos (by norm_num)]
+  push_cast
+  ring
+
+/-- **The EMPO paper's trajectory-specific power on the plays `r, [x]` of `M(n, k, j, ε)`**:
+`T^E(r, [x]) = −ld(2^(−η P^E(r)) + γ_r 2^(−η P^E(x)))`, with all `n + 1` humans counted.
+
+* `γh`, `ζ`, `ξ`, `γr`, `η`: the parameters of `paperTP`
+* `n`, `k`, `j`, `ε`: the parameters of the model
+* `x`: the second state of the trajectory
+
+The result is that equation, in `l2bAboveModel ℝ n k j ε` under `unitPolicy`. -/
+private theorem l2bAbovePaperTP (γh ζ ξ γr η : ℝ) (n k j : ℕ) (ε : ℝ) (x : L2bState) :
+    (paperTP γh ζ ξ γr η).val (l2bAboveModel ℝ n k j ε) unitPolicy (List.finRange (n + 1)) .r
+        [x] =
+      -Real.logb 2 ((2 : ℝ) ^ (-(η * (paperPP γh ζ ξ).val (l2bAboveModel ℝ n k j ε) unitPolicy
+          (List.finRange (n + 1)) .r)) +
+        γr * (2 : ℝ) ^ (-(η * (paperPP γh ζ ξ).val (l2bAboveModel ℝ n k j ε) unitPolicy
+          (List.finRange (n + 1)) x))) := by
+  show -Real.logb 2 (discSum γr ([(paperPP γh ζ ξ).val (l2bAboveModel ℝ n k j ε) unitPolicy
+      (List.finRange (n + 1)) .r, (paperPP γh ζ ξ).val (l2bAboveModel ℝ n k j ε) unitPolicy
+      (List.finRange (n + 1)) x].map fun x => (2 : ℝ) ^ (-(η * x)))) = _
+  simp [discSum]
+
+/-- **The EMPO paper's `T` realises far atoms above `δ_τ₀`**, `τ₀ = −ld(1 + γ_r)`, for every `L`.
+With `p_x = P^E(x)` in `M(n, k, j, ε)`, the main atom is `X = −ld(2^(−η p_r) + w)`,
+`w = γ_r 2^(−η p_a)`, and the far atom `Y = −ld(2^(−η p_r) + γ_r 2^(−η p_b)) ≥ τ₀ + η p_b`, as
+`p_r ≥ p_b`. For `δ > 0` take `ε = min(δ, 1/2)`; the counts with an offset (`l2bAbove_counts`)
+give `n`, `k` with `|ld w − ld(1 + γ_r)| = |η p_a + ld(1 + 1/γ_r)| < δ/2`; then for every bound
+`B` the number `j` of goals `{r, b}` is taken so large that `η p_b ≥ B − τ₀` and
+`2^(−η p_b) ≤ w (2^(δ/2) − 1)`, so `ld w ≤ −X ≤ ld w + δ/2` and `|X − τ₀| < δ`, `B ≤ Y`.
+
+* `γh`, `ζ`, `ξ`, `γr`, `η`, `ρ`: the paper's parameters (implicit)
+* `hR`: `PaperRange γh ζ ξ γr η ρ`
+* `L`: the object of long-term aggregate power on the Round domain over ℝ
+
+The result is `FarAtomsAbove (paperTP γh ζ ξ γr η) L (roundDomain ℝ) τ₀`. -/
+private theorem l2bAbovePaperFar {γh ζ ξ γr η ρ : ℝ} (hR : PaperRange γh ζ ξ γr η ρ)
+    (L : RoundLPObject ℝ) :
+    FarAtomsAbove (paperTP γh ζ ξ γr η) L (roundDomain ℝ) (-Real.logb 2 (1 + γr)) := by
+  obtain ⟨-, -, hζ1, hξ, hγr, -, hη, -⟩ := hR
+  have hζ : ζ ≠ 0 := by positivity
+  have he : ∀ z : ℝ, 0 < (2 : ℝ) ^ z := fun z => Real.rpow_pos_of_pos two_pos z
+  intro δ hδ
+  have hε0 : (0 : ℝ) ≤ min δ (1 / 2) := (lt_min hδ (by norm_num)).le
+  have hε1 : min δ (1 / 2) ≤ (1 : ℝ) := (min_le_right _ _).trans (by norm_num)
+  refine ⟨min δ (1 / 2), lt_min hδ (by norm_num), min_le_left _ _, hε1, fun B => ?_⟩
+  -- the main atom: `η P(a)` within `δ / 2` of `−ld(1 + 1/γ_r)`
+  obtain ⟨n, k, hnk⟩ := l2bAbove_counts hξ (div_pos hδ (mul_pos two_pos hη))
+    (Real.logb 2 (1 + 1 / γr) / η)
+  set pa := ξ * Real.logb 2 (1 + (k : ℝ)) - Real.logb 2 ((n : ℝ) + 1) with hpa
+  set w := γr * (2 : ℝ) ^ (-(η * pa)) with hw
+  have hw0 : 0 < w := mul_pos hγr (he _)
+  have hlw : |Real.logb 2 w - Real.logb 2 (1 + γr)| < δ / 2 := by
+    have e1 : Real.logb 2 w = Real.logb 2 γr - η * pa := by
+      rw [hw, Real.logb_mul hγr.ne' (he _).ne', Real.logb_rpow two_pos (by norm_num)]
+      ring
+    have e2 : Real.logb 2 (1 + γr) = Real.logb 2 γr + Real.logb 2 (1 + 1 / γr) := by
+      rw [← Real.logb_mul hγr.ne' (by positivity)]
+      congr 1
+      field_simp
+      ring
+    rw [e1, e2]
+    have h' : |Real.logb 2 ((n : ℝ) + 1) - ξ * Real.logb 2 ((k : ℝ) + 1) -
+        Real.logb 2 (1 + 1 / γr) / η| * η < δ / (2 * η) * η :=
+      mul_lt_mul_of_pos_right hnk hη
+    rw [← abs_of_pos hη, ← abs_mul, abs_of_pos hη] at h'
+    have h'' : δ / (2 * η) * η = δ / 2 := by field_simp
+    rw [h''] at h'
+    have e3 : (Real.logb 2 ((n : ℝ) + 1) - ξ * Real.logb 2 ((k : ℝ) + 1) -
+        Real.logb 2 (1 + 1 / γr) / η) * η =
+        Real.logb 2 γr - η * pa - (Real.logb 2 γr + Real.logb 2 (1 + 1 / γr)) := by
+      rw [hpa, add_comm (1 : ℝ) (k : ℝ)]
+      field_simp
+      ring
+    rwa [e3] at h'
+  -- the far branch: `η P(b)` at least `Q`
+  have hd2 : 0 < (2 : ℝ) ^ (δ / 2) - 1 := sub_pos.2 (Real.one_lt_rpow one_lt_two (by linarith))
+  set Q := max (B + Real.logb 2 (1 + γr)) (-Real.logb 2 (w * ((2 : ℝ) ^ (δ / 2) - 1)))
+  set j := ⌈(2 : ℝ) ^ ((Q / η + Real.logb 2 ((n : ℝ) + 1)) / ξ)⌉₊
+  have hj : (2 : ℝ) ^ ((Q / η + Real.logb 2 ((n : ℝ) + 1)) / ξ) ≤ 1 + (j : ℝ) :=
+    (Nat.le_ceil _).trans (by linarith)
+  set pb := ξ * Real.logb 2 (1 + (j : ℝ)) - Real.logb 2 ((n : ℝ) + 1) with hpb
+  set pr := ξ * Real.logb 2 (1 + ((k : ℝ) + (j : ℝ))) - Real.logb 2 ((n : ℝ) + 1) with hpr
+  have hQ : Q ≤ η * pb := by
+    have h1 := Real.logb_le_logb_of_le one_lt_two (he _) hj
+    rw [Real.logb_rpow two_pos (by norm_num), div_le_iff₀ hξ] at h1
+    have h2 : Q / η ≤ pb := by rw [hpb]; linarith
+    rwa [div_le_iff₀ hη, mul_comm] at h2
+  have hbr : pb ≤ pr := by
+    have : Real.logb 2 (1 + (j : ℝ)) ≤ Real.logb 2 (1 + ((k : ℝ) + (j : ℝ))) :=
+      Real.logb_le_logb_of_le one_lt_two (by positivity)
+        (by linarith [(k.cast_nonneg : (0 : ℝ) ≤ k)])
+    rw [hpb, hpr]
+    nlinarith
+  have hu : (2 : ℝ) ^ (-(η * pr)) ≤ (2 : ℝ) ^ (-(η * pb)) :=
+    Real.rpow_le_rpow_of_exponent_le one_le_two (by nlinarith)
+  -- the law, and the two atoms
+  have hlp := l2bAboveModel_lpAt (paperTP γh ζ ξ γr η) L n k j hε0 hε1
+  rw [add_comm] at hlp
+  have hP := l2bAbovePaperPP (γh := γh) (ξ := ξ) (n := n) (k := k) (j := j) hζ hε0 hε1
+  rw [l2bAbovePaperTP, l2bAbovePaperTP, hP, hP, hP] at hlp
+  simp only [reduceCtorEq, ↓reduceIte, add_zero, zero_add] at hlp
+  refine ⟨_, _, _, ?_, ?_, hlp⟩
+  · -- `|X − τ₀| < δ`
+    have hX1 : Real.logb 2 w ≤ Real.logb 2 ((2 : ℝ) ^ (-(η * pr)) + w) :=
+      Real.logb_le_logb_of_le one_lt_two hw0 (by linarith [he (-(η * pr))])
+    have hX2 : Real.logb 2 ((2 : ℝ) ^ (-(η * pr)) + w) ≤ Real.logb 2 w + δ / 2 := by
+      have hb2 : -Real.logb 2 (w * ((2 : ℝ) ^ (δ / 2) - 1)) ≤ η * pb :=
+        (le_max_right _ _).trans hQ
+      have hb3 : (2 : ℝ) ^ (-(η * pb)) ≤ w * ((2 : ℝ) ^ (δ / 2) - 1) := by
+        rw [← Real.rpow_logb two_pos (by norm_num) (mul_pos hw0 hd2)]
+        exact Real.rpow_le_rpow_of_exponent_le one_le_two (by linarith)
+      have hle : (2 : ℝ) ^ (-(η * pr)) + w ≤ w * (2 : ℝ) ^ (δ / 2) := by nlinarith
+      calc Real.logb 2 ((2 : ℝ) ^ (-(η * pr)) + w) ≤ Real.logb 2 (w * (2 : ℝ) ^ (δ / 2)) :=
+            Real.logb_le_logb_of_le one_lt_two (by linarith [he (-(η * pr))]) hle
+        _ = Real.logb 2 w + δ / 2 := by
+          rw [Real.logb_mul hw0.ne' (he _).ne', Real.logb_rpow two_pos (by norm_num)]
+    have := abs_lt.1 hlw
+    rw [abs_lt]
+    constructor <;> linarith
+  · -- `B ≤ Y`
+    have hb1 : B + Real.logb 2 (1 + γr) ≤ η * pb := (le_max_left _ _).trans hQ
+    have hle : (2 : ℝ) ^ (-(η * pr)) + γr * (2 : ℝ) ^ (-(η * pb)) ≤
+        (1 + γr) * (2 : ℝ) ^ (-(η * pb)) := by nlinarith
+    have := Real.logb_le_logb_of_le one_lt_two (by positivity) hle
+    rw [Real.logb_mul (by linarith) (he _).ne', Real.logb_rpow two_pos (by norm_num)] at this
+    linarith
+
+/-- **With the EMPO paper's `T`, (L2b) excludes the first and the second form of Proposition 6**
+(ruling 112; `notes/phase-a-ptl-findings.md`, Section 5.6; proved): on the Round domain over ℝ
+`δ_τ₀`, `τ₀ = −ld(1 + γ_r)`, is realised in `M(0, 0, 0)` (`l2bPaperFar`), the models
+`M(n, k, j, ε)` (`l2bAboveModel`) realise far atoms above `δ_τ₀` (`l2bAbovePaperFar`), and
+`FindingL2bForms` applies, for every `L`.
+
+* `γh`: the human's discount factor
+* `ζ`: the exponent of the capability
+* `ξ`: the weight of individual power
+* `γr`: the robot's discount factor
+* `η`: the weight of present power
+* `ρ`: the weight of trajectory power; the unnamed hypothesis after it is
+  `PaperRange γh ζ ξ γr η ρ`
+* `L`: the object of long-term aggregate power on the Round domain over ℝ; the unnamed
+  hypothesis after it is that `L` has the first or the second form against `paperTP`
+
+The result is that `L` and `paperTP γh ζ ξ γr η` fail (L2b) on the Round domain over ℝ. -/
+theorem PaperTL2bFormsAbove :
+    ∀ γh ζ ξ γr η ρ : ℝ, PaperRange γh ζ ξ γr η ρ → ∀ L : RoundLPObject ℝ,
+      LPFirstForm (paperTP γh ζ ξ γr η) L (roundDomain ℝ) ∨
+        LPSecondForm (paperTP γh ζ ξ γr η) L (roundDomain ℝ) →
+      ¬ AxiomL2b (paperTP γh ζ ξ γr η) L (roundDomain ℝ) := by
+  intro γh ζ ξ γr η ρ hR L
+  obtain ⟨h₀, -⟩ := l2bPaperFar hR L
+  exact (FindingL2bForms _ _ _ _ _ h₀).2 (l2bAbovePaperFar hR L)
+
+/-- **With the EMPO paper's `T`, (L2b) excludes every form of Proposition 6** (ruling 112;
+`notes/phase-a-ptl-findings.md`, Section 5.6; proved): the first and the third form by far atoms
+below (`PaperTL2bForms`), the second by far atoms above (`PaperTL2bFormsAbove`), for every `L`
+and every `λ ≠ 0`.
+
+* `γh`: the human's discount factor
+* `ζ`: the exponent of the capability
+* `ξ`: the weight of individual power
+* `γr`: the robot's discount factor
+* `η`: the weight of present power
+* `ρ`: the weight of trajectory power; the unnamed hypothesis after it is
+  `PaperRange γh ζ ξ γr η ρ`
+* `L`: the object of long-term aggregate power on the Round domain over ℝ; the unnamed
+  hypothesis after it is that `L` has one of the three forms against `paperTP`
+
+The result is that `L` and `paperTP γh ζ ξ γr η` fail (L2b) on the Round domain over ℝ. -/
+theorem PaperTL2bFormsAll :
+    ∀ γh ζ ξ γr η ρ : ℝ, PaperRange γh ζ ξ γr η ρ → ∀ L : RoundLPObject ℝ,
+      LPFirstForm (paperTP γh ζ ξ γr η) L (roundDomain ℝ) ∨
+        LPSecondForm (paperTP γh ζ ξ γr η) L (roundDomain ℝ) ∨
+        LPThirdForm (paperTP γh ζ ξ γr η) L (roundDomain ℝ) →
+      ¬ AxiomL2b (paperTP γh ζ ξ γr η) L (roundDomain ℝ) := by
+  intro γh ζ ξ γr η ρ hR L h
+  rcases h with h | h | h
+  · exact PaperTL2bForms γh ζ ξ γr η ρ hR L (Or.inl h)
+  · exact PaperTL2bFormsAbove γh ζ ξ γr η ρ hR L (Or.inr h)
+  · exact PaperTL2bForms γh ζ ξ γr η ρ hR L (Or.inr h)
 
 /-- **`PaperL2bFails` holds** [proved in Lean; `notes/phase-a-ptl-findings.md`, Section 5.6]: in
 the models `M(n, k, ε)` (`l2bModel`) the laws `(1 − ε) δ_X + ε δ_Y` of `T^E` at `r` are within

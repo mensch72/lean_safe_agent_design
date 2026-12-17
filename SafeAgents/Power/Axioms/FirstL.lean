@@ -32,7 +32,9 @@ theorems: the forms of `I`, `P` and `T` that the first theorems of the levels I,
   third form with `λ > 0`) and `firstL_forms_T4` (with (L-T4): the third form).
 * **Necessity in part** (`firstL_forms_necessity`): each of the three forms with `λ > 0` meets
   (L1a), the raising part of (L2a), (L3c) and (L4a). The continuity part of (L2a), (L4-SC) and
-  (L5-S) are not covered.
+  (L5-S) are not covered here; they are in `SafeAgents/Power/Axioms/FirstLNec.lean`
+  (`firstL_forms_necessity_full`), with "where the axioms do not select"
+  (`firstL_forms_not_selected`).
 
 **Status**: every result is proved in Lean, with the standard axioms only (`propext`,
 `Classical.choice`, `Quot.sound`).
@@ -1278,7 +1280,7 @@ private theorem firstL_nec_eu {H g : ℝ → ℝ} {S : Set ℝ}
 not select"): each of the three forms of Proposition 6 with `λ > 0` (the conclusion of
 `firstL_forms_pos`) meets (L1a), the raising part of (L2a) (`LPRaises`), (L3c) and (L4a), on the
 Round domain, for every `T`.  The continuity part of (L2a), (L4-SC) and (L5-S) are not covered
-here.
+here (see `firstL_forms_necessity_full`).
 
 * `T`, `L`: the objects of the levels T and L (implicit)
 * `h`: `L` is `λ E T`, or `λ ld E 2^(−ρT)` with `ρ < 0`, or `−λ ld E 2^(−ρT)` with `ρ > 0`, with

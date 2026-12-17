@@ -47,9 +47,11 @@ import SafeAgents.Power.Axioms.FirstTSCCore
 import SafeAgents.Power.Axioms.FirstTSC
 import SafeAgents.Power.Axioms.FirstPRoundSum
 import SafeAgents.Power.Axioms.FirstPRoundMean
+import SafeAgents.Power.Axioms.FirstPRoundTheta
 import SafeAgents.Power.Axioms.Lottery
 import SafeAgents.Power.Axioms.FirstL
 import SafeAgents.Power.Axioms.Weight
 import SafeAgents.Power.Axioms.WeightField
 import SafeAgents.Power.Axioms.FirstLT
 import SafeAgents.Power.Axioms.FirstLRound
+import SafeAgents.Power.Axioms.FirstLNec
