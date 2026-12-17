@@ -58,6 +58,11 @@ read inside one situation, as relations, as `SMGACStep` and the wait of (I6-D)
   state in place of `x` and `y` in one situation it does, the two laws being equal. It follows
   from the level C (claim `FindingCRtSM`, `FindingCRtTick`, Section 3), so it selects nothing
   there.
+- **(CR-t), read in one situation** `AxiomCRtOneSM`, `AxiomCRtOneTick`: the same with `y = x` in
+  one situation, the second reading of "timing of risk", a candidate axiom beside the first. The
+  first gives it (`axiomCRtOneSM_of_axiomCRtSM`, `axiomCRtOneTick_of_axiomCRtTick`, proved), and
+  (C1c) gives it, the two laws of the hitting time being equal (claims `FindingCRtOneSM`,
+  `FindingCRtOneTick`) [by hand].
 
 ## 3. The claims, with the hand derivations
 
@@ -129,7 +134,8 @@ Reasons: (CD-t) for `g⁻¹` fails since `g⁻¹(a^d c)/g⁻¹(c)` is `g⁻¹(a^
 `a = a²`); for `ψ` on the SemiMarkov domain, a wait of a duration that is not an integer shifts
 the phase of `ψ`. (CF-t) fails for every candidate but `f = id`, since it gives `f = id` by
 Section 3. (CR-t) holds for all four, as for every `C = h(c)` with `h` injective. So on the
-SemiMarkov domain (CD-t) leaves the powers (`f = id` among them) and (CF-t) leaves `f = id`; on
+SemiMarkov domain (CD-t) leaves the powers (`f = id` among them) and (CF-t) leaves `f = id`; (CR-t)
+read in one situation holds for all four, as for every candidate with (C1c); on
 the Tick domain (CD-t) leaves `ψ` too, and (CD-tr) leaves the powers (Section 7).
 
 ## 5. The nine statements restated

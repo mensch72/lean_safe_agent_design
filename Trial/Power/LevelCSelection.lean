@@ -20,11 +20,12 @@ restated with (CD-t) in place of the assumed form.
   read as timed situations by `TickModel.sit` and the new `SemiMarkovModel.timedSit`; the
   statements that they do not lead out of the domain and realise the relations carry `sorry`.
 * The axioms: (CD-t) `AxiomCDtSM`, `AxiomCDtTick`; (CF-t) `AxiomCFtSM`, `AxiomCFtTick`; (CR-t)
-  `AxiomCRtSM`, `AxiomCRtTick`.
+  `AxiomCRtSM`, `AxiomCRtTick`, and read in one situation `AxiomCRtOneSM`, `AxiomCRtOneTick`
+  (with `axiomCRtOneSM_of_axiomCRtSM`, `axiomCRtOneTick_of_axiomCRtTick`, proved).
 * The form with `f = id`: `SMGACIdForm`, `TickGACIdForm`.
 * The claims: `SMFirstTheoremGACPow`, `SMFirstTheoremGACId`, `FindingCRtSM`,
-  `TickFirstTheoremGACPow` (expected to fail), `TickFirstTheoremGACId`, `FindingCRtTick`; the
-  counter-model `FindingCDtTickNotPow`.
+  `TickFirstTheoremGACPow` (expected to fail), `TickFirstTheoremGACId`, `FindingCRtTick`,
+  `FindingCRtOneSM`, `FindingCRtOneTick`; the counter-model `FindingCDtTickNotPow`.
 * Ruling 104, on the Tick domain: the wait of a random duration `TickSit.RandWait`, realised by
   `TickModel.randWait` (from `TickModel.shiftCopy`, `delay` and `failRisk`; `randWaitPolicy`,
   `randWait_sit_adm`, `randWait_randWait`); the axiom (CD-tr) `AxiomCDtrTick`; the claims
@@ -587,6 +588,66 @@ def AxiomCRtTick (C : GACObject K) : Prop :=
     σ₂.FailRisk h₂ g₂ y₀ y₁ p → σ₂.SureWait h₂ g₂ y₁ y d →
     σ₁.capv C h₁ g₁ x = σ₂.capv C h₂ g₂ y → σ₁.capv C h₁ g₁ x₀ = σ₂.capv C h₂ g₂ y₀
 
+/-- **(CR-t), read in one situation, on the timed part**: a risk `1 − p` of failure at the end of
+a sure wait of duration `d` or at its start, before the same state, gives the same capability.
+The second reading of (CR) "timing of risk" beside `AxiomCRtSM`, which compares two situations;
+both are candidate axioms.
+In a formula: if `x₀` waits `d` before `x₁` and `x₁` puts the risk `1 − p` before `x`, and `y₀`
+puts the risk `1 − p` before `y₁` and `y₁` waits `d` before the same `x`, all in `σ`, then
+`C(x₀) = C(y₀)` (goals of counted humans, admissible timed situations).
+
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
+* `C`: the capability object (level C) that the axiom constrains
+
+The result is the proposition that `C` meets (CR-t) read in one situation on the timed part. -/
+def AxiomCRtOneSM (C : GACObject K) : Prop :=
+  ∀ (σ : TimedSit K) (h : σ.S.M) (g : σ.Γ) (x₀ x₁ y₀ y₁ x : σ.X) (d p : K), σ.Adm →
+    σ.IsGoal h g → σ.SureWait h g x₀ x₁ d → σ.FailRisk h g x₁ x p →
+    σ.FailRisk h g y₀ y₁ p → σ.SureWait h g y₁ x d → σ.capv C h g x₀ = σ.capv C h g y₀
+
+/-- **(CR-t), read in one situation, on the Tick domain**: as `AxiomCRtOneSM`, with integer
+durations; beside `AxiomCRtTick`.
+In a formula: if `x₀` waits `d` before `x₁` and `x₁` puts the risk `1 − p` before `x`, and `y₀`
+puts the risk `1 − p` before `y₁` and `y₁` waits `d` before the same `x`, all in `σ`, then
+`C(x₀) = C(y₀)` (goals of counted humans, admissible situations).
+
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
+* `C`: the capability object (level C) that the axiom constrains
+
+The result is the proposition that `C` meets (CR-t) read in one situation on the Tick domain. -/
+def AxiomCRtOneTick (C : GACObject K) : Prop :=
+  ∀ (σ : TickSit K) (h : σ.S.M) (g : σ.Γ) (x₀ x₁ y₀ y₁ x : σ.X) (d : ℤ) (p : K), σ.Adm →
+    σ.IsGoal h g → σ.SureWait h g x₀ x₁ d → σ.FailRisk h g x₁ x p →
+    σ.FailRisk h g y₀ y₁ p → σ.SureWait h g y₁ x d → σ.capv C h g x₀ = σ.capv C h g y₀
+
+omit [IsStrictOrderedRing K] in
+/-- **the reading in two situations gives that in one**, on the timed part: take `σ₂ = σ₁` and
+`y = x`, so that the hypothesis `C(x) = C(y)` holds by reflexivity.
+
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
+* `C`: the capability object (implicit)
+* `hC`: `C` meets (CR-t) in the reading with two situations (`AxiomCRtSM`)
+
+The result is that `C` meets (CR-t) read in one situation (`AxiomCRtOneSM`). -/
+theorem axiomCRtOneSM_of_axiomCRtSM {C : GACObject K} (hC : AxiomCRtSM C) :
+    AxiomCRtOneSM C := by
+  intro σ h g x₀ x₁ y₀ y₁ x d p hA hG hw hr hr' hw'
+  exact hC σ h g x₀ x₁ x σ h g y₀ y₁ x d p hA hA hG hG hw hr hr' hw' rfl
+
+omit [IsStrictOrderedRing K] in
+/-- **the reading in two situations gives that in one**, on the Tick domain: as
+`axiomCRtOneSM_of_axiomCRtSM`.
+
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
+* `C`: the capability object (implicit)
+* `hC`: `C` meets (CR-t) in the reading with two situations (`AxiomCRtTick`)
+
+The result is that `C` meets (CR-t) read in one situation (`AxiomCRtOneTick`). -/
+theorem axiomCRtOneTick_of_axiomCRtTick {C : GACObject K} (hC : AxiomCRtTick C) :
+    AxiomCRtOneTick C := by
+  intro σ h g x₀ x₁ y₀ y₁ x d p hA hG hw hr hr' hw'
+  exact hC σ h g x₀ x₁ x σ h g y₀ y₁ x d p hA hA hG hG hw hr hr' hw' rfl
+
 /-! ### The form with `f = id` -/
 
 /-- **the form of (S4) with `f = id`**: the capability is formula (1) in time, `C = E a^(τ_g − t)`
@@ -724,6 +785,25 @@ def FindingCRtTick : Prop :=
   QuasiArithRepLottery →
   ∀ (C : GACObject ℝ), AxiomC1cTick C → AxiomC2aTick C → AxiomC3t C → AxiomC4t C →
     AxiomC5aTick C → AxiomCRtTick C
+
+/-- **(CR-t) read in one situation follows from (C1c) on the timed part**, as a claim.  Open; by
+hand: both `x₀` and `y₀` have the law of the hitting time `p` times that from `x` shifted by `d`,
+with `1 − p` on `none` (`TimedSit.SureWait`, `TimedSit.FailRisk`), so (C1c) gives equal
+capabilities.  So, unlike the reading with two situations, this reading selects nothing beyond
+(C1c).
+
+The claim has no parameters; inside it, for every capability object `C` over ℝ, the hypothesis is
+(C1c) on the timed part (`AxiomC1cSM`).  Its conclusion is `AxiomCRtOneSM C`. -/
+def FindingCRtOneSM : Prop :=
+  ∀ (C : GACObject ℝ), AxiomC1cSM C → AxiomCRtOneSM C
+
+/-- **(CR-t) read in one situation follows from (C1c) on the Tick domain**, as a claim.  Open; the
+argument is that of `FindingCRtOneSM` [by hand].
+
+The claim has no parameters; inside it, for every capability object `C` over ℝ, the hypothesis is
+(C1c) on the Tick domain (`AxiomC1cTick`).  Its conclusion is `AxiomCRtOneTick C`. -/
+def FindingCRtOneTick : Prop :=
+  ∀ (C : GACObject ℝ), AxiomC1cTick C → AxiomCRtOneTick C
 
 /-! ### The candidates and their verdicts -/
 

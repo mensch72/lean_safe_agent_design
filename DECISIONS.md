@@ -2616,7 +2616,9 @@ pros and cons of various versions in a paper. society chooses from those variant
 formula is adopted as the metric, by the user or otherwise; the results are the candidate axioms,
 the verdict table, the characterisations and impossibility theorems, and the paper's discussion
 of the variants. Plan decision 16 and Section 7 (task 3.8) are reworded; questions to the user
-stay those of ruling 108.
+stay those of ruling 108. The user added: "sometimes we might focus on certain versions i
+personally find promising. that's not a choice but a focus": a focus directs the work (which
+statements are proved first, which variants are worked out further) and drops no variant.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
