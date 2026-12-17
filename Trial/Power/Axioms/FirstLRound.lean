@@ -1,6 +1,7 @@
 import Trial.Power.Axioms.FirstTRound
 import SafeAgents.Power.Axioms.FirstL
 import SafeAgents.Power.Axioms.FirstPRoundSum
+import SafeAgents.Power.Axioms.FirstLT
 
 /-!
 # The first theorem of the level L on the Round domain: the claims of step X10
@@ -8,10 +9,15 @@ import SafeAgents.Power.Axioms.FirstPRoundSum
 The candidate claims of step X10 of `notes/phase-a-ptl-findings.md` (Section 6.4), stated:
 `FirstTheoremLRound` (one of the three forms of Proposition 6) and, beside it,
 `FirstTheoremLRoundRA` and `FirstTheoremLRoundT4`, with (L-RA), resp. (L-T4), added, concluding
-the third form (with `λ > 0` under (L-RA)).  All three are [open].  `FirstTheoremTRound`, on
-whose conclusion they rest, is false as stated (`not_firstTheoremTRound`); its counter-model
-does not refute them [by hand: with that `T`, (L4-SC) fails for every `L` that meets (L1a) to
-(L4a) and (L5-S)].  Beside them (ruling 112), the repaired claims `FirstTheoremLRoundSC`,
+the third form (with `λ > 0` under (L-RA)).  All three follow from the repaired claim
+`FirstTheoremTRoundSC` of the level T, which is [open] (`firstTheoremLRound_of_TRoundSC`,
+`firstTheoremLRoundRA_of_TRoundSC`, `firstTheoremLRoundT4_of_TRoundSC`, proved): the hypotheses
+on `L` give (T8-SC) to `T' = K ∘ T`, `K x = Ψ δ_x`, so `FirstTheoremTRoundSC` gives `T'` the
+third form, and the library theorem `firstLT_third` of `SafeAgents/Power/Axioms/FirstLT.lean`
+brings it back to `T`.  `FirstTheoremTRound`, on whose conclusion they first rested, is false as
+stated (`not_firstTheoremTRound`); its counter-model does not refute them [by hand: with that
+`T`, (L4-SC) fails for every `L` that meets (L1a) to (L4a) and (L5-S)].  Beside them
+(ruling 112), the repaired claims `FirstTheoremLRoundSC`,
 `FirstTheoremLRoundSCRA` and `FirstTheoremLRoundSCT4`, with (T8-SC) (`AxiomT8SC`) added to the
 hypotheses on `T`, follow from the repaired claim `FirstTheoremTRoundSC` of the level T
 (`firstTheoremLRoundSC_of_TRoundSC` and its two variants, proved): `firstTheoremIPRound` and
@@ -32,7 +38,8 @@ section Claims
 
 /-- **Candidate first theorem of the level L** (`notes/phase-a-ptl-findings.md`, Section 6.4):
 the hypotheses of `FirstTheoremTRound` with (T4a), and (L1a), (L2a), (L3c), (L4a), (L4-SC) and
-(L5-S) for long-term power, give one of the three forms of Proposition 6.  **Status**: [open];
+(L5-S) for long-term power, give one of the three forms of Proposition 6.  **Status**: it
+follows from `FirstTheoremTRoundSC` (`firstTheoremLRound_of_TRoundSC`, proved), which is [open];
 the counter-model of `not_firstTheoremTRound` does not refute it [by hand].
 
 The claim has no parameters. Inside it, the named hypotheses Q1 (`QuasiArithRepSeq`), Q3
@@ -68,7 +75,8 @@ def FirstTheoremLRound : Prop :=
 /-- **Candidate first theorem of the level L with (L-RA)** (ruling 112;
 `notes/phase-a-ptl-findings.md`, Section 6.4): `FirstTheoremLRound` with (L-RA) (`AxiomLRA`, risk
 aversion) added to the hypotheses on `L`, concluding the third form of Proposition 6 with
-`λ > 0`.  **Status**: [open].
+`λ > 0`.  **Status**: it follows from `FirstTheoremTRoundSC`
+(`firstTheoremLRoundRA_of_TRoundSC`, proved), which is [open].
 
 The claim has no parameters. Inside it, the named hypotheses Q1 (`QuasiArithRepSeq`), Q3
 (`AdditiveOuter`), Q1 for lotteries (`QuasiArithRepLottery`) and Q2 (`InvariantGeneratorShift`)
@@ -104,7 +112,8 @@ def FirstTheoremLRoundRA : Prop :=
 /-- **Candidate first theorem of the level L with (L-T4)** (ruling 112;
 `notes/phase-a-ptl-findings.md`, Section 6.4): `FirstTheoremLRound` with (L-T4) (`AxiomLT4`, the
 analogue of (T4a)) added to the hypotheses on `L`, concluding the third form of Proposition 6.
-**Status**: [open].
+**Status**: it follows from `FirstTheoremTRoundSC` (`firstTheoremLRoundT4_of_TRoundSC`, proved),
+which is [open].
 
 The claim has no parameters. Inside it, the named hypotheses Q1 (`QuasiArithRepSeq`), Q3
 (`AdditiveOuter`), Q1 for lotteries (`QuasiArithRepLottery`) and Q2 (`InvariantGeneratorShift`)
@@ -299,5 +308,88 @@ theorem firstTheoremLRoundSCT4_of_TRoundSC (hT : FirstTheoremTRoundSC) :
       t8sc).2 t4) l1 l2 l3 l4 l4sc l5 lT4
 
 end Compose
+
+/-! ### The claims from the repaired claim of the level T, without (T8-SC) on `T` -/
+
+section ComposeT
+
+/-- **`FirstTheoremLRound` from `FirstTheoremTRoundSC`** (proved): `firstTheoremIPRound` gives
+`IPLogForm` and `firstTheoremPRoundSum` gives `PPLogSumForm`; the hypotheses on `T` and `L`
+give those of `FirstTheoremTRoundSC` and (T4a) to `T' = firstLTTP T L` (`firstLTTP_axiomT1a` to
+`firstLTTP_axiomT8SC`), so `T'` has the third form; `firstLT_third` gives it to `T`, and
+`firstL_forms` the forms of `L`.
+
+* `hT`: the repaired claim `FirstTheoremTRoundSC` of the level T
+
+The result is `FirstTheoremLRound`. -/
+theorem firstTheoremLRound_of_TRoundSC (hT : FirstTheoremTRoundSC) : FirstTheoremLRound := by
+  intro hQ1 hAO hQ hG C I P T L c1 c2 c3 c4 c5 c6 i1 i2 i3 i4 i7 p1 p2 p8 p3 p4 p5 t1 t2 t3 t5 t6
+    t7 t8 t4 l1 l2 l3 l4 l4sc l5
+  have hIP := (firstTheoremIPRound hQ1 hAO C I c1 c2 c3 c4 c5 c6 i1 i2 i3 i4 i7).1
+  have hPP := firstTheoremPRoundSum hQ1 hAO C I P c1 c2 c3 c4 c5 c6 i1 i2 i3 i4 i7 p1 p2 p8 p3
+    p4 p5
+  have hT' := (hT hQ1 hAO C I P (firstLTTP T L) c1 c2 c3 c4 c5 c6 i1 i2 i3 i4 i7 p1 p2 p8 p3 p4
+    p5 (firstLTTP_axiomT1a t1) (firstLTTP_axiomT2a c2 c3 c4 c5 hIP p1 t1 t2 l1 l2)
+    (firstLTTP_axiomT3a c2 c3 c4 c5 hIP p1 t1 t3 l1 l2)
+    (firstLTTP_axiomT5b c2 c3 c4 c5 hIP p1 t1 t5 l1 l2)
+    (firstLTTP_axiomT6 c2 c3 c4 c5 hIP p1 t1 t6 l1 l2)
+    (firstLTTP_axiomT7d c2 c3 c4 c5 hIP p1 t1 t7 l1 l2)
+    (firstLTTP_axiomT8S c2 c3 c4 c5 hIP p1 t1 t8 l1 l5)
+    (firstLTTP_axiomT8SC c2 c3 c4 c5 hIP p1 p5 t1 l1 l4sc)).2
+    (firstLTTP_axiomT4a c2 c3 c4 c5 hIP p1 t1 t4 l1 l2)
+  exact firstL_forms hQ hG c2 c3 c4 c5 hIP i7 hPP
+    (firstLT_third c2 c3 c4 c5 hIP i7 hPP p1 t1 t2 t8 l1 l2 l4 l4sc hT') l1 l2 l3 l4 l4sc l5
+
+/-- **`FirstTheoremLRoundRA` from `FirstTheoremTRoundSC`** (proved): as
+`firstTheoremLRound_of_TRoundSC`, with `firstL_forms_RA` for the form of `L`.
+
+* `hT`: the repaired claim `FirstTheoremTRoundSC` of the level T
+
+The result is `FirstTheoremLRoundRA`. -/
+theorem firstTheoremLRoundRA_of_TRoundSC (hT : FirstTheoremTRoundSC) :
+    FirstTheoremLRoundRA := by
+  intro hQ1 hAO hQ hG C I P T L c1 c2 c3 c4 c5 c6 i1 i2 i3 i4 i7 p1 p2 p8 p3 p4 p5 t1 t2 t3 t5 t6
+    t7 t8 t4 l1 l2 l3 l4 l4sc l5 lRA
+  have hIP := (firstTheoremIPRound hQ1 hAO C I c1 c2 c3 c4 c5 c6 i1 i2 i3 i4 i7).1
+  have hPP := firstTheoremPRoundSum hQ1 hAO C I P c1 c2 c3 c4 c5 c6 i1 i2 i3 i4 i7 p1 p2 p8 p3
+    p4 p5
+  have hT' := (hT hQ1 hAO C I P (firstLTTP T L) c1 c2 c3 c4 c5 c6 i1 i2 i3 i4 i7 p1 p2 p8 p3 p4
+    p5 (firstLTTP_axiomT1a t1) (firstLTTP_axiomT2a c2 c3 c4 c5 hIP p1 t1 t2 l1 l2)
+    (firstLTTP_axiomT3a c2 c3 c4 c5 hIP p1 t1 t3 l1 l2)
+    (firstLTTP_axiomT5b c2 c3 c4 c5 hIP p1 t1 t5 l1 l2)
+    (firstLTTP_axiomT6 c2 c3 c4 c5 hIP p1 t1 t6 l1 l2)
+    (firstLTTP_axiomT7d c2 c3 c4 c5 hIP p1 t1 t7 l1 l2)
+    (firstLTTP_axiomT8S c2 c3 c4 c5 hIP p1 t1 t8 l1 l5)
+    (firstLTTP_axiomT8SC c2 c3 c4 c5 hIP p1 p5 t1 l1 l4sc)).2
+    (firstLTTP_axiomT4a c2 c3 c4 c5 hIP p1 t1 t4 l1 l2)
+  exact firstL_forms_RA hQ hG c2 c3 c4 c5 hIP i7 hPP
+    (firstLT_third c2 c3 c4 c5 hIP i7 hPP p1 t1 t2 t8 l1 l2 l4 l4sc hT') l1 l2 l3 l4 l4sc l5 lRA
+
+/-- **`FirstTheoremLRoundT4` from `FirstTheoremTRoundSC`** (proved): as
+`firstTheoremLRound_of_TRoundSC`, with `firstL_forms_T4` for the form of `L`.
+
+* `hT`: the repaired claim `FirstTheoremTRoundSC` of the level T
+
+The result is `FirstTheoremLRoundT4`. -/
+theorem firstTheoremLRoundT4_of_TRoundSC (hT : FirstTheoremTRoundSC) :
+    FirstTheoremLRoundT4 := by
+  intro hQ1 hAO hQ hG C I P T L c1 c2 c3 c4 c5 c6 i1 i2 i3 i4 i7 p1 p2 p8 p3 p4 p5 t1 t2 t3 t5 t6
+    t7 t8 t4 l1 l2 l3 l4 l4sc l5 lT4
+  have hIP := (firstTheoremIPRound hQ1 hAO C I c1 c2 c3 c4 c5 c6 i1 i2 i3 i4 i7).1
+  have hPP := firstTheoremPRoundSum hQ1 hAO C I P c1 c2 c3 c4 c5 c6 i1 i2 i3 i4 i7 p1 p2 p8 p3
+    p4 p5
+  have hT' := (hT hQ1 hAO C I P (firstLTTP T L) c1 c2 c3 c4 c5 c6 i1 i2 i3 i4 i7 p1 p2 p8 p3 p4
+    p5 (firstLTTP_axiomT1a t1) (firstLTTP_axiomT2a c2 c3 c4 c5 hIP p1 t1 t2 l1 l2)
+    (firstLTTP_axiomT3a c2 c3 c4 c5 hIP p1 t1 t3 l1 l2)
+    (firstLTTP_axiomT5b c2 c3 c4 c5 hIP p1 t1 t5 l1 l2)
+    (firstLTTP_axiomT6 c2 c3 c4 c5 hIP p1 t1 t6 l1 l2)
+    (firstLTTP_axiomT7d c2 c3 c4 c5 hIP p1 t1 t7 l1 l2)
+    (firstLTTP_axiomT8S c2 c3 c4 c5 hIP p1 t1 t8 l1 l5)
+    (firstLTTP_axiomT8SC c2 c3 c4 c5 hIP p1 p5 t1 l1 l4sc)).2
+    (firstLTTP_axiomT4a c2 c3 c4 c5 hIP p1 t1 t4 l1 l2)
+  exact firstL_forms_T4 hQ hG c2 c3 c4 c5 hIP i7 hPP
+    (firstLT_third c2 c3 c4 c5 hIP i7 hPP p1 t1 t2 t8 l1 l2 l4 l4sc hT') l1 l2 l3 l4 l4sc l5 lT4
+
+end ComposeT
 
 end SafeAgents

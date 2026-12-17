@@ -47,3 +47,4 @@ import SafeAgents.Power.Axioms.FirstPRoundSum
 import SafeAgents.Power.Axioms.FirstPRoundMean
 import SafeAgents.Power.Axioms.Lottery
 import SafeAgents.Power.Axioms.FirstL
+import SafeAgents.Power.Axioms.FirstLT

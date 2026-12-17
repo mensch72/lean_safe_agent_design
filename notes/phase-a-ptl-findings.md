@@ -556,6 +556,7 @@ trial.
 | X8 | `FirstTheoremTRound` [disproved]; `FirstTheoremTRoundSC` [open] | X1, X2, X6, X7 | 1614 |
 | X9 | lottery model (`Lottery.lean`) [proved] | X7 | 1081 |
 | X10 | `FirstTheoremLRound` [open]; from the forms, from X8's repair [proved] | X1, X8, X9 | 1630 |
+| X10T | X10's claims from `FirstTheoremTRoundSC`, no (T8-SC) [proved] | X7, X8, X9, X10 | 1935 |
 
 Order. Independent, in parallel: W1, W2, W3, W5, W8, W9, W13, X1, X2, X3. Then W4, W6, W10; then
 W7, W11, W12, W14, W15, W16; W18 after point 1. The first theorems: X5 after X1; X4 after X3;
@@ -849,6 +850,35 @@ linear in the unkinked value, and (L4-SC) then fails at laws with mass on both s
 `FirstTheoremTRoundSC` (`firstTheoremLRoundSC_of_TRoundSC` and its two variants, proved, with
 `firstTheoremIPRound` and `firstTheoremPRoundSum`) and are open with it. The line counts include
 the docstrings of ruling 102.
+
+**Status of X10 without (T8-SC)** (17 December 2026) [`FirstTheoremLRound`, `…RA` and `…T4`
+proved from `FirstTheoremTRoundSC`, which is open; in Lean, standard axioms only]. The hypotheses
+on `L` do not give (T8-SC) to `T` itself but to `T' = K ∘ T`, `K x = Ψ δ_x`, in the new file
+`SafeAgents/Power/Axioms/FirstLT.lean` (imported by `SafeAgents/Power.lean`): every play has
+its sequence of `P` reproduced by a chain model of X7 with one trajectory
+(`firstLT_reproduce`), so every point law at a value of `T` is realised (`firstLT_lpAt`) and
+(L2a) makes `K` strictly increasing and continuous along the values of `T`; (T1a), (T2a),
+(T3a), (T5b), (T6), (T7d), (T4a) pass to `T'`, (T8-S) with (L5-S), and (T8-SC) holds for `T'` by
+(P5-SC) and (L4-SC) whatever `T` is (`firstLTTP_axiomT1a` to `firstLTTP_axiomT8SC`). Back to
+`T` (`firstLT_third`): where `T'` has the third form, `G = K⁻¹` is defined on ℝ, strictly
+increasing and continuous, and the law of `T` is the image under `G` of that of `T'`
+(`firstLT_law`); (T8-S) with `shift_linear` makes `G` affine on `[−λ_T ld γ, ∞)`
+(`firstLTG_shift`); (L4-SC), (L4a), the raising part of (L2a) and the intermediate value theorem
+extend `G (z + c) = G z + κ' c` to all `z` (`firstLTG_core`), and the static model with one goal
+gives `G 0 = 0`, so `T = κ' T'`, `κ' > 0`, has the third form. In the trial
+`Trial/Power/Axioms/FirstLRound.lean`, `firstTheoremLRound_of_TRoundSC`,
+`firstTheoremLRoundRA_of_TRoundSC` and `firstTheoremLRoundT4_of_TRoundSC` apply
+`FirstTheoremTRoundSC` to `T'` and conclude with `firstL_forms`, `firstL_forms_RA`,
+`firstL_forms_T4`; the claims are open with `FirstTheoremTRoundSC`, and a counter-model to them
+would make `T'` one to `FirstTheoremTRoundSC` with (T4a). No proof without the level T was found.
+The range: steps (2) and (3) of 6.4 (`firstL_rep`, `firstL_generator`, `firstL_cont_single`) need
+only `∀ ℓ ∈ finLotteries univ, ∃ v, LPAt T L (roundDomain ℝ) ℓ v`, not the form of `T`; step
+(4) also needs the shift of the law of `T` by a static component (`firstL_prod_law`). Under the
+claim's hypotheses alone that range is not given [by hand: a continuous increasing image of the
+third form, the identity on the values with one counted human and bounded below, meets the
+hypotheses on `T` and realises lotteries on a half-line only]; here the range of `T'` (from its
+third form, `firstL_realise_law`) with the image identity `firstLT_law` suffices
+(`firstLT_lpAt_G`). The line counts include the docstrings of ruling 102.
 
 ## 8. Points for the user
 

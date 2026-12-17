@@ -2689,6 +2689,11 @@ Beside them stand the three claims with (T8-SC) added, which follow from `FirstT
 with the lottery model of `Lottery.lean`) take the forms of `I` and `P` and the third form of
 Proposition 5 for `T`, and give the three forms of Proposition 6, the third with `λ > 0` under
 risk aversion and the third under the analogue of (T4a).
+Then (step X10T, 17 December 2026): the hypotheses on `L` give (T8-SC) not to `T` but to
+`T' = K ∘ T`, `K x = Ψ δ_x`, and where `T'` has the third form, so has `T` (`firstLT_third`,
+`SafeAgents/Power/Axioms/FirstLT.lean`). So `FirstTheoremLRound`, `…RA` and `…T4` also follow
+from `FirstTheoremTRoundSC` (`firstTheoremLRound_of_TRoundSC` and its variants, proved) and are
+open with it.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
