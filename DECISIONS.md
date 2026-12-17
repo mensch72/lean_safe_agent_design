@@ -2633,14 +2633,23 @@ of terminal states. It is recorded as false, and the two repaired claims of the 
 it: (a) with (C2a), (C3w), (I1a) and (P1a) added; (b) with `P` additive at every pair of terminal
 states. The user chose to add, as further candidate axioms beside (T8b) and (L5b), their readings
 on pairs of models with a common horizon (`SameHorizon`, as in (P8a)); the verdict table reports
-which forms and which of the paper's objects meet each reading.
+which forms and which of the paper's objects meet each reading. *Proved* (17 December 2026,
+`SafeAgents/Power/Axioms/T8b.lean`): `not_findingT8bForms`; the repaired claims (a)
+`FindingT8bFormsCIP` and (b) `FindingT8bFormsPAdd`; every form of Proposition 5 meets (T8b-h)
+under (P8a), every form of Proposition 6 meets (L5b-h) under (T8b-h), and so do the paper's
+objects (`PaperT8bh`): the readings with a common horizon separate no form.
 
 ### Ruling 111. Level P: the sum form is proved first (point 2 of Section 8 of `notes/phase-a-ptl-findings.md`)
 
 Ruled on 17 December 2026. Both candidate forms of the aggregate over several humans are stated
 side by side (ruling 109): the sum form `−κ ld ∑_h 2^(−ξ I_h)` (the EMPO paper's; (P4a) with
 (P5-SC)) and the mean form ((P1b) with (P5-S) and (P6a) or (P7a)). The user's focus: Lean proves
-the sum form first; the mean form follows and reuses its steps.
+the sum form first; the mean form follows and reuses its steps. *State* (17 December 2026): the
+one-human theorem `FirstTheoremPOne` is proved with its necessity and independence
+(`SafeAgents/Power/Axioms/FirstP.lean`); the many-human claims `FirstTheoremPRoundSum` and
+`FirstTheoremPRoundMean` are stated (open, in the trial), with their necessity and the
+independence of the sum form's axioms proved (`FirstPRound.lean`); their sufficiency is open from
+step (3) of the note's Section 6.2.
 
 ### Ruling 112. Variants that make sense are added without asking; only what is hard to reverse goes to the user
 

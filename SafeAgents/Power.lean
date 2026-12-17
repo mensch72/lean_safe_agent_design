@@ -32,6 +32,8 @@ import SafeAgents.Power.Axioms.Chain
 import SafeAgents.Power.Axioms.FirstGAC
 import SafeAgents.Power.Axioms.FirstIP
 import SafeAgents.Power.Axioms.FirstIP7S
+import SafeAgents.Power.Axioms.FirstP
+import SafeAgents.Power.Axioms.FirstPRound
 import SafeAgents.Power.Axioms.AbsorbRealise
 import SafeAgents.Power.Axioms.AbsorbIP
 import SafeAgents.Power.Axioms.TwoState

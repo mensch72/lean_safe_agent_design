@@ -5,21 +5,29 @@ Keep this file current: update it whenever the state changes, and push.
 
 ## Resume here (17 December 2026; the user's credits are running low)
 
-- **State.** Branch `ccr-bf0cd22b-nf1891`. Phase A, plan task 3.8 (d), levels C and I: every
-  step of `notes/phase-a-gac-ip.md`, Section 9, is proved, and so is every step of
-  `notes/phase-a-ip-findings.md`, Section 7, U16 and U17 included (`conflictC3I7Absorbing`, with
-  Q1, wave 5 below). All proved with standard axioms only; `FirstTheoremIP7S` and
-  `FirstTheoremIPRound` included (wave 4 below). Left of task 3.8:
-  the levels P, T and L, planned in `notes/phase-a-ptl-findings.md` (Lean steps W1 to W18, X1 to
-  X10; next: their Lean wave); then tasks 3.4, 3.5 and 3.11 (plan, Phase A).
-- **Wave 6 of Phase A** (17 December 2026; private briefs in `drafts/briefs-2026-12-17/`): the
-  Lean steps of `notes/phase-a-ptl-findings.md`, Section 7. W1 (`prodPolicy_isPolicy`) and W9
-  (`staticCountsModel`) done by the main session (`79aa034`). Six agents, in the same checkout,
-  shared files by lock (`wave6-common.md`): S3PA (W4, W7, W14), S3PB (W2, W3, W5, W10 to W12),
-  S3PC (W6, W8, W13, W15, W16), S3PD (X1, X5, X6: the first theorems of P, the sum form first),
-  S3PE (X2, X3, X4, X7), S3PS (W18; the candidates (T8b-h), (L5b-h), (L-RA), (L-RAw), (L-T4) and
-  their verdicts). Their progress: private `drafts/task-s3pa/` to `task-s3ps/`. After them: X8 to
-  X10, W17 (optional), the first theorem of L with (L-RA) or (L-T4).
+- **State.** Branch `ccr-bf0cd22b-nf1891`. Phase A, plan task 3.8 (d): the levels C and I are done
+  (every step of `notes/phase-a-gac-ip.md`, Section 9, and of `notes/phase-a-ip-findings.md`,
+  Section 7, proved; `FirstTheoremIP7S`, `FirstTheoremIPRound`). Levels P, T, L
+  (`notes/phase-a-ptl-findings.md`, Section 7): wave 6 below proved W1 to W16, W18, X1 to X5, X7,
+  standard axioms only; every finding of the trial file `Trial/Power/Axioms/Findings.lean` is now
+  proved or disproved, except the claim `PaperL2bFails` (W17, optional). Left: X6 (the sufficiency
+  of `FirstTheoremPRoundSum`, then `FirstTheoremPRoundMean`: steps (3) to (7) of the note's Section
+  6.2), X8 (`FirstTheoremTRound`), X9 (lottery model), X10 (`FirstTheoremLRound`, the disjunction,
+  and beside it with (L-RA) or (L-T4)); then tasks 3.4, 3.5 and 3.11 (plan, Phase A).
+- **Wave 6 of Phase A** (17 December 2026; private briefs in `drafts/briefs-2026-12-17/`; done,
+  `4c41a98` and the commit after it): the Lean steps of `notes/phase-a-ptl-findings.md`, Section 7.
+  W1, W9 by the main session; S3PA W4, W7, W14 (`TForms.lean`); S3PB W2, W3, W5, W10 to W12
+  (`RestLaw.lean`, trial `PaperP.lean`); S3PC W6, W8, W13, W15, W16 (`Conflicts.lean`,
+  `ProdStatic.lean`; new `ConflictL3bRaises`); S3PE X2 (`Translation.lean`), X3 (`addHuman_wf`), X4
+  (`ProfileN.lean`), X7 (`Chain.lean`); S3PD X1 (`shift_linear`), X5 (`FirstTheoremPOne`, proved,
+  with necessity and independence; `FirstP.lean`), X6 stated (`PPLogSumForm`, `PPLogMeanForm`; the
+  two claims open, in trial `FirstPRound.lean`; necessity and the sum form's independence proved,
+  library `FirstPRound.lean`); S3PS W18 (`FindingT8bForms` disproved, repairs proved; `T8b.lean`),
+  (T8b-h), (L5b-h) (they separate no form), (L-RA), (L-RAw), (L-T4) and their verdicts
+  (`LSelect.lean`). Repairs on the way: note 3.6 (the failure of (P8o) for the paper's `P`, computed
+  directly), note 6.4 and ruling 112 (the sign of `λ`: risk aversion selects the third form for
+  `λ > 0`, which (L2a) forces); the open X6 claims moved by the main session to the trial (claims
+  live in the trial until proved). Their progress: private `drafts/task-s3pa/` to `task-s3ps/`.
 - **Wave 5 of Phase A** (the user's choice, 17 December 2026: both at once): S3PTL wrote
   `notes/phase-a-ptl-findings.md` (done; notes only: the proofs by hand of the P, T, L statements
   and their first theorems, with Lean steps W1 to W18, X1 to X10). All statements hold as stated

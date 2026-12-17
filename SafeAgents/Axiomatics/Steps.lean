@@ -8,7 +8,7 @@ import Mathlib.Topology.Algebra.Order.Archimedean
 import SafeAgents.Axiomatics.Classical
 
 /-!
-# Functional-equation steps on values: F1, F2, F3, F4, F7, U4 and U5
+# Functional-equation steps on values: F1, F2, F3, F4, F7, U4, U5 and X1
 
 The steps of the necessity proofs of Phase A that need no model (`notes/phase-a-gac-ip.md`,
 Section 9, "the note" below, and for U4 and U5 `notes/phase-a-ip-findings.md`, Section 7; plan
@@ -44,6 +44,9 @@ in `Axiomatics/Lotteries`.
 * **U5** `sumForm_common_generator`: a symmetric `F (∑ᵢ fᵢ (xᵢ))` on `Sⁿ`, of the form that Q1
   gives, is `G (∑ᵢ h (xᵢ))` with one generator `h`, 0 at a given point of `S`, and `G` with the
   same properties as `F`. For the symmetrisation in P3.
+* **X1** `shift_linear`, the shift lemma (`notes/phase-a-ptl-findings.md`, Sections 6.1 and 7):
+  `F` continuous on `[0, ∞)` with `F (x + c ld k) = F x + F (c ld k)` for `c > 0`, `x ≥ 0` and
+  integers `k ≥ 1` is linear there, `F x = κ x`. For `FirstTheoremPOne`.
 * By-products: `convexOn_Icc_of_midpoint` and `strictConvexOn_Icc_of_midpoint`, Jensen's theorem
   on an interval (midpoint convexity and continuity give convexity), used by F7.
 
@@ -58,7 +61,8 @@ value theorem (`IsCompact.exists_isMaxOn`), its reduction of convexity to pairs 
 (`LinearOrder.convexOn_of_lt`, `LinearOrder.strictConvexOn_of_lt`), `SignType.sign`, `Nat.floor`,
 limits within an interval, for F4 the density of the rationals (`Rat.denseRange_cast`) with
 `Continuous.ext_on`, for U4 the continuity of order isomorphisms (`OrderIso.continuous`) and the
-intermediate value theorem (`intermediate_value_Icc`), and for U5 `Function.update_comp_equiv`.
+intermediate value theorem (`intermediate_value_Icc`), for U5 `Function.update_comp_equiv`, and
+for X1 the density of the rationals in the form `exists_rat_btwn`.
 
 **Proofs.** One maximum principle serves F2 and F7: a function `g` continuous on `[x, y]`, with
 `g x ≤ 0`, `g y ≤ 0` and `2 g ((p + q) / 2) ≤ g p + g q` for `p < q`, is at most 0 on `[x, y]`
@@ -74,7 +78,9 @@ of `d` when that sign is not 0 (continuity), so `e` has it too. F4 takes the rat
 multipliers first, then the real ones by continuity, so that `G (a b) = G a + G b` for
 `a, b ≥ 1`; then `G (x m) − G m`, for any `m ≥ 1` with `x m ≥ 1`, extends `G` to `(0, ∞)`.
 U4 reduces to F2: `g ∘ f⁻¹` satisfies Jensen's equation on `[0, f γ₀]`. U5 exchanges two
-entries: since `F` is injective on the sums, `fᵢ − f_{i₀}` is constant on `S`.
+entries: since `F` is injective on the sums, `fᵢ − f_{i₀}` is constant on `S`. X1 reduces to F3:
+the shifts `c ld (k / j)`, dense in `(0, ∞)`, have differences that do not depend on the point,
+and continuity carries this to every shift `t > 0`.
 -/
 
 namespace SafeAgents
@@ -396,6 +402,114 @@ theorem halfLine_affine {H : ℝ → ℝ} {s₀ : ℝ} (hH : ContinuousOn H (Ici
   have hu' := hcd u ⟨hu, by linarith⟩
   rw [hu', h1, h0]
   ring
+
+/-! ### X1: the shift lemma -/
+
+/-- the shifts `c ld (k / j)`, `k > j ≥ 1`, are dense in `(0, ∞)`: between `a > 0` and `b > a`
+lies one of them (a rational strictly between `2^(a / c)` and `2^(b / c)`, `exists_rat_btwn`).
+
+* `c`: the factor of the shifts
+* `a`, `b`: the ends of the interval
+* `hc`: `0 < c`
+* `ha`: `0 < a`
+* `hab`: `a < b`
+
+The result is the existence of integers `k > j ≥ 1` with `a < c (ld k − ld j) < b`. -/
+private theorem shift_dense {c a b : ℝ} (hc : 0 < c) (ha : 0 < a) (hab : a < b) :
+    ∃ k j : ℕ, 1 ≤ j ∧ j < k ∧ a < c * (Real.logb 2 k - Real.logb 2 j) ∧
+      c * (Real.logb 2 k - Real.logb 2 j) < b := by
+  have hlo : (1 : ℝ) < 2 ^ (a / c) := Real.one_lt_rpow one_lt_two (div_pos ha hc)
+  have hlohi : (2 : ℝ) ^ (a / c) < 2 ^ (b / c) :=
+    Real.rpow_lt_rpow_of_exponent_lt one_lt_two (div_lt_div_of_pos_right hab hc)
+  obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn hlohi
+  have hq0 : (0 : ℝ) < q := by linarith
+  have hqn : 0 < q.num := Rat.num_pos.2 (by exact_mod_cast hq0)
+  have hk : ((q.num.toNat : ℕ) : ℝ) = (q.num : ℝ) := by
+    rw [← Int.cast_natCast, Int.toNat_of_nonneg hqn.le]
+  have hj : (0 : ℝ) < (q.den : ℝ) := by exact_mod_cast q.den_pos
+  have hqkj : (q : ℝ) = (q.num.toNat : ℝ) / (q.den : ℝ) := by rw [hk, Rat.cast_def]
+  have hkpos : (0 : ℝ) < (q.num.toNat : ℝ) := by rw [hk]; exact_mod_cast hqn
+  have hld : Real.logb 2 (q.num.toNat : ℝ) - Real.logb 2 (q.den : ℝ) = Real.logb 2 q := by
+    rw [hqkj, Real.logb_div hkpos.ne' hj.ne']
+  have hlq1 : a / c < Real.logb 2 q := by
+    rw [Real.lt_logb_iff_rpow_lt one_lt_two hq0]; exact hq1
+  have hlq2 : Real.logb 2 q < b / c := by
+    rw [Real.logb_lt_iff_lt_rpow one_lt_two hq0]; exact hq2
+  refine ⟨q.num.toNat, q.den, q.den_pos, ?_, ?_, ?_⟩
+  · have h1 : (1 : ℝ) < (q.num.toNat : ℝ) / (q.den : ℝ) := hqkj ▸ (hlo.trans hq1)
+    rw [one_lt_div hj] at h1
+    exact_mod_cast h1
+  · rw [hld]; rw [div_lt_iff₀ hc] at hlq1; linarith
+  · rw [hld]; rw [lt_div_iff₀ hc] at hlq2; linarith
+
+/-- **X1: the shift lemma**: if `F` is continuous on `[0, ∞)`, `c > 0`, and
+`F (x + c ld k) = F x + F (c ld k)` for every `x ≥ 0` and every integer `k ≥ 1` (`ld = log₂`),
+then `F` is linear on `[0, ∞)`: `F x = κ x`.
+
+Step X1 of `notes/phase-a-ptl-findings.md`, Section 7 (its Section 6.1): for `FirstTheoremPOne`,
+where (P8-S) with a static component in `k` goals gives the relation with `c = λ_I`. Not in
+Mathlib. New here: the statement and the proof, the note's: `k = 1` gives `F 0 = 0`; for
+`k > j ≥ 1` the relation at `j` and at `k` gives
+`F (u + c ld (k / j)) − F u = F (c ld k) − F (c ld j)` for every `u ≥ 0`; these shifts are dense
+in `(0, ∞)` (`exists_rat_btwn`), so by continuity `F (u + t) − F u` does not depend on `u ≥ 0`
+for any `t > 0`, and F3 (`halfLine_affine`) makes `F` affine, with `F 0 = 0`.
+
+* `F`: the real function
+* `c`: the factor of the shifts `c ld k`
+* `hF`: `F` is continuous on `[0, ∞)`
+* `hc`: `0 < c`
+* `hshift`: for `x ≥ 0` and integers `k ≥ 1`, `F (x + c ld k) = F x + F (c ld k)`
+
+The result is the existence of `κ` with `F x = κ x` for every `x ≥ 0`. -/
+theorem shift_linear {F : ℝ → ℝ} {c : ℝ} (hF : ContinuousOn F (Ici 0)) (hc : 0 < c)
+    (hshift : ∀ x, 0 ≤ x → ∀ k : ℕ, 1 ≤ k →
+      F (x + c * Real.logb 2 k) = F x + F (c * Real.logb 2 k)) :
+    ∃ κ : ℝ, ∀ x, 0 ≤ x → F x = κ * x := by
+  have hF0 : F 0 = 0 := by
+    have := hshift 0 le_rfl 1 le_rfl
+    simp only [Nat.cast_one, Real.logb_one, mul_zero, add_zero] at this
+    linarith
+  -- the differences over the shifts `c ld (k / j)` do not depend on the point
+  have hdiff : ∀ k j : ℕ, 1 ≤ j → j < k → ∀ u, 0 ≤ u →
+      F (u + c * (Real.logb 2 k - Real.logb 2 j)) - F u
+        = F (c * Real.logb 2 k) - F (c * Real.logb 2 j) := by
+    intro k j hj hjk u hu
+    have hj0 : (0 : ℝ) < j := by exact_mod_cast hj
+    have hlk : Real.logb 2 j < Real.logb 2 k :=
+      Real.logb_lt_logb one_lt_two hj0 (by exact_mod_cast hjk)
+    have ht : 0 ≤ u + c * (Real.logb 2 k - Real.logb 2 j) := by
+      have := mul_pos hc (sub_pos.2 hlk); linarith
+    have e1 := hshift _ ht j hj
+    have e2 := hshift u hu k (by omega)
+    rw [show u + c * (Real.logb 2 k - Real.logb 2 j) + c * Real.logb 2 j
+      = u + c * Real.logb 2 k by ring] at e1
+    linarith
+  -- by continuity, for every shift `t > 0`
+  have hall : ∀ t, 0 < t → ∀ u, 0 ≤ u → ∀ v, 0 ≤ v →
+      F (u + t) - F u = F (v + t) - F v := by
+    intro t ht u hu v hv
+    by_contra hne
+    set g : ℝ → ℝ := fun s => (F (u + s) - F u) - (F (v + s) - F v) with hg
+    have hg0 : g t ≠ 0 := sub_ne_zero.2 hne
+    have hsh : ∀ w, 0 ≤ w → ContinuousOn (fun s => F (w + s)) (Ici 0) := fun w hw =>
+      hF.comp (continuousOn_const.add continuousOn_id) fun s hs => by
+        simp only [mem_Ici] at hs ⊢; linarith
+    have hgc : ContinuousOn g (Ici 0) :=
+      ((hsh u hu).sub continuousOn_const).sub ((hsh v hv).sub continuousOn_const)
+    obtain ⟨δ, hδ, hδg⟩ := Metric.continuousOn_iff.1 hgc t (mem_Ici.2 ht.le) |g t|
+      (abs_pos.2 hg0)
+    obtain ⟨k, j, hj, hjk, h1, h2⟩ := shift_dense hc ht (show t < t + δ by linarith)
+    have hz : g (c * (Real.logb 2 k - Real.logb 2 j)) = 0 := by
+      simp only [hg]; rw [hdiff k j hj hjk u hu, hdiff k j hj hjk v hv]; ring
+    have := hδg _ (mem_Ici.2 (ht.trans h1).le)
+      (by rw [Real.dist_eq, abs_lt]; constructor <;> linarith)
+    rw [hz, Real.dist_eq, zero_sub, abs_neg] at this
+    exact lt_irrefl _ this
+  obtain ⟨a, b, hab⟩ := halfLine_affine hF hall
+  refine ⟨a, fun x hx => ?_⟩
+  have h0 := hab 0 le_rfl
+  rw [hF0, mul_zero, zero_add] at h0
+  rw [hab x hx, ← h0, add_zero]
 
 /-! ### U4: Jensen pairs determine a generator up to a factor -/
 

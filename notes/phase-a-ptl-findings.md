@@ -546,12 +546,12 @@ trial.
 | W16 | `M(q)`, `ConflictL3bRaises` (library); `paperL3bFails` (trial) [proved] | – | 550 |
 | W17 | `M(n, k, ε)`, limits; `PaperL2bFails` as a theorem (trial; optional) | W1 | 400 |
 | W18 | `FindingT8bForms` as decided (point 1; library); ruling 112 [proved] | W1 | 1217 |
-| X1 | shift lemma (`Steps.lean`) | F3 | 80 |
+| X1 | shift lemma (`Steps.lean`) [proved] | F3 | 108 |
 | X2 | translation step (`Translation.lean`) [proved] | F3 | 357 |
 | X3 | `addHuman_wf` proved (its trial statement), to the library [proved] | – | 59 |
 | X4 | `n`-human profile model (`ProfileN.lean`) [proved] | X3 | 995 |
-| X5 | `FirstTheoremPOne` and proof | X1, W9 | 150 |
-| X6 | the two forms and the two candidates of 6.2 | X2, X4, X5 | 600 |
+| X5 | `FirstTheoremPOne` and proof [proved] | X1, W9 | 736 |
+| X6 | the two forms and the two candidates of 6.2 [stated; proofs open] | X2, X4, X5 | 1470 |
 | X7 | chain model with side goals (`Chain.lean`) [proved] | X4 | 873 |
 | X8 | `FirstTheoremTRound` | X1, X2, X6, X7 | 600 |
 | X9 | lottery model | X7 | 300 |
@@ -715,6 +715,26 @@ private `l3bPaperIP`, `l3bPaperPP`, `l3bPaperTP` (`X = −ld(a + γ_r a)`, `Y = 
 2^(−ηξ)`) and `l3bPaperLP`, and `l3bCore`; the docstring of `PaperL3bFails` changed in status (the
 four laws are realised by `M(q)`). Of `PaperRange`, `paperL3bFails` uses all but `γ_r < 1`. The line
 counts include the docstrings of ruling 102.
+
+X1, X5 and X6 (wave 6). X1: `shift_linear` in `SafeAgents/Axiomatics/Steps.lean` (with the
+private `shift_dense`), as in 6.1. X5, in the new file `SafeAgents/Power/Axioms/FirstP.lean`:
+`FirstTheoremPOne`, stated as in 6.2, and its proof `firstTheoremPOne`, through `firstPF` (the
+dependence on one-human profiles), `firstP_shift` ((P8-S) at the product of R3 with R4 in `k`
+goals) and `shift_linear`; the static component is R4 (`staticModel ℝ 1 k`), the one-human case
+of `staticCountsModel`. Its necessity (`firstPOne_necessity`, the aggregate `sumPP I (κ ·)`) and
+independence (`firstPOne_indep_sq` and `firstPOne_indep_affine` fail (P8-S) only,
+`firstPOne_indep_zero` fails (P2a) only) are theorems. X6, in the new file
+`SafeAgents/Power/Axioms/FirstPRound.lean`: the forms `PPLogSumForm` and `PPLogMeanForm` and the
+claims `FirstTheoremPRoundSum` and `FirstTheoremPRoundMean`, stated as in 6.2 (the claims, open,
+in `Trial/Power/Axioms/FirstPRound.lean`, moved there by the main session); the claims are
+[open]: steps (1) (`profileN_ppAt`, X4) and (2) are in Lean, the steps from (3) on are not
+carried out. Necessity: `firstPRoundSum_necessity` (`logSumPP` satisfies (P1a), (P2a), (P8-S),
+(P3a), (P4a) and (P5-SC)), `firstPRoundMean_necessity` (`logMeanPP` satisfies (P1a), (P2a),
+(P8-S), (P1b), (P3a), (P5-S), (P5-SC) and (P7a)) and `logMeanPP_not_axiomP4a`. Independence for
+the sum form: without (P4a) the mean form (`firstPRoundSum_indep_mean`), without (P5-SC) `Ψ ∘`
+the sum form (`firstPRoundSum_indep_kink`), without (P8-S) the sum form plus a constant
+(`firstPRoundSum_indep_shift`); without (P3a), the `θ`-model, [by hand]. Every theorem uses the
+standard axioms only.
 
 ## 8. Points for the user
 
