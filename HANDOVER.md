@@ -30,7 +30,12 @@ Keep this file current: update it whenever the state changes, and push.
   with (CF-t) (suffix `CFt`), for review. The user is being asked the open review points one by
   one. Rulings 107 (waits and risks stay relations, as in the responsibility library) and 108
   (claims are proved or disproved, not put to the user), 109 (nobody adopts a metric: the theory
-  reports its variants, the paper discusses them, society chooses). Later waves: U2, U6, U9, U10, U13, then U8, U14, then U11
+  reports its variants, the paper discusses them, society chooses; a focus drops no variant).
+  (CR-t) read in one situation added beside the reading with two (`43651dd`).
+- **Wave 4 of Phase A, critical path only** (the user's choice, 17 December 2026): agents S3U2
+  (U2, new `SafeAgents/Power/Axioms/TwoState.lean`) and S3U13 (U13, P3 in `FirstIP7S.lean`)
+  were launched; private briefs `brief-s3u2.md`, `brief-s3u13.md`, `wave4-common.md`. Then U8 and
+  U14 (`firstTheoremIP7S`, hence `FirstTheoremIPRound`); U6, U9, U10, U11 later. Later waves: U2, U6, U9, U10, U13, then U8, U14, then U11
   (order in Section 7 of `notes/phase-a-ip-findings.md`).
 - **The retrofit of ruling 102 is done** (17 December 2026): every declaration of `SafeAgents`
   (the frozen core included, docstrings only) and `Trial` has a docstring that says what it is
