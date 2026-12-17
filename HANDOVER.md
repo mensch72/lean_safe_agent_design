@@ -54,8 +54,10 @@ Keep this file current: update it whenever the state changes, and push.
   follows ruling 102 at once. Points the agents marked [inferred] in docstrings await a reader.
 - **Done:** ruling 103, `FirstTheoremIPRound` stated (trial) with its proof from `FirstTheoremIP7S`.
   The user: do not launch the next wave now (15 December 2026).
-- **Open for the user:** the review of `FirstTheoremIPRound` (rule 37); the review of
-  the Q1 hypothesis added to `ConflictC3I7Absorbing`; later the review of S3K's statements.
+- **Not for the user (ruling 108):** `FirstTheoremIPRound` and S3K's claims and verdicts are
+  proved or disproved by us; the Q1 hypothesis of `ConflictC3I7Absorbing` stays, as in ruling 106.
+  The user confirmed the reading (CD-tr) (17 December 2026). Points marked [inferred] in
+  docstrings are ours to check against the code.
 
 *14 December 2026: paths updated for the batch move of task 2.18, which split
 `SafeAgents/Metrics/Goals.lean` into `SafeAgents/Models/Goals.lean` (goal labels, meaning maps,
