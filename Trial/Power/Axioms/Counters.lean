@@ -1,6 +1,7 @@
 import SafeAgents.Power.Axioms.Realise
 import Trial.Power.Axioms.Findings
 import Trial.Power.Axioms.Parallel
+import Trial.Power.Axioms.SumForm
 
 /-!
 # Trial: three findings against the first theorems of individual power
@@ -19,7 +20,8 @@ December 2026; standard axioms; (C1a) and (C6a) are not used). T7 has the theore
 * `convexCounterIP` (with `convexCounterExp`, `convexCounterInner`): `log₂ ∑ φ(C)`, with `φ` a
   power up to `γ_C` and affine above it (Section 5.2).
 * `FindingIP4SConvexCounter` (T4): it meets the hypotheses of `FirstTheoremIP4S` and fails the
-  conclusion `IPLogFormConvex` of its second part.
+  conclusion `IPLogFormConvex` of its second part; the proof uses the lemma (sum form) and its
+  helpers in `Trial/Power/Axioms/SumForm.lean`.
 * `FindingIPZEmpty` (T7): on the general layer the separable form excludes (I7-Z), and also
   (I7-S), on `coverageDomain`, for every individual power; so `FirstTheoremIPZ` holds emptily.
 -/
@@ -607,8 +609,9 @@ noncomputable def convexCounterIP (C : RoundGACObject ℝ) : RoundIPObject ℝ :
 /-! #### The proof of `FindingIP4SConvexCounter`
 
 Properties of `φ = convexCounterInner γ` (continuity, strict monotonicity, its values at `0`, `γ`
-and `1`, a transfer within `[0, γ]`, and a chord at `γ` steeper than its affine part), and of the
-realised profiles of `convexCounterIP C` (`convexCounter_ipAt`). -/
+and `1`, a transfer within `[0, γ]`, and a chord at `γ` steeper than its affine part). The
+realised profiles of `convexCounterIP C = ldSumIP C φ` are read off by `sumForm_ipAt`
+(`Trial/Power/Axioms/SumForm.lean`). -/
 
 section ConvexCounterProof
 
@@ -855,133 +858,6 @@ private theorem convexCounter_slope (hγ0 : 0 < γ) (hγ1 : γ < 1) :
       mul_le_mul_of_nonneg_left (by linarith) (by linarith)
     linarith
 
-variable {C : RoundGACObject ℝ}
-
-/-- the sum form of the counterexample, with `f = φ` and `F = log₂`.
-
-* `C`: the capability, a Round capability object over ℝ
-* `𝒟`: the Round domain
-
-The result: `convexCounterIP C` has the sum form for `C` on `𝒟` (`IPSumForm`), with the inner
-function `convexCounterInner (gacGap C)` and the outer function `log₂`. -/
-private theorem convexCounterIP_sumForm (C : RoundGACObject ℝ) (𝒟 : RoundDomain ℝ) :
-    IPSumForm C (convexCounterIP C) 𝒟 (convexCounterInner (gacGap C)) (Real.logb 2) :=
-  fun _ _ _ _ _ => rfl
-
-/-- **the realised profiles of the counterexample**: their entries lie in `V₀`, the sum of `φ`
-over them is at least `φ 1 = 1` (`LemmaV4`), and the power is `log₂` of this sum.
-
-* `C`: the capability, a Round capability object over ℝ
-* `h2`, `h3`, `h4`, `h5`: the hypotheses that `C` satisfies (C2a), (C3), (C4a) and (C5a) on the
-  Round domain
-* `m`: the profile
-* `v`: the power
-* `hmv`: the hypothesis that `m` with the power `v` is realised by `convexCounterIP C` on the Round
-  domain (`IPAt`)
-
-The result: the entries of `m` lie in `gacValues C`, the sum `X` of `φ` over `m` is at least 1,
-and `v = log₂ X`, with `φ = convexCounterInner (gacGap C)`. -/
-private theorem convexCounter_ipAt (h2 : AxiomC2a C (roundDomain ℝ))
-    (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
-    (h5 : AxiomC5a C (roundDomain ℝ)) {m : Multiset ℝ} {v : ℝ}
-    (hmv : IPAt C (convexCounterIP C) (roundDomain ℝ) m v) :
-    (∀ x ∈ m, x ∈ gacValues C) ∧ 1 ≤ (m.map (convexCounterInner (gacGap C))).sum ∧
-      v = Real.logb 2 (m.map (convexCounterInner (gacGap C))).sum := by
-  have hγ0 := gacGap_pos h2 h3 h5
-  have hγ1 := gacGap_lt_one h3
-  refine ⟨?_, ?_, IPSumForm.ipAt (@convexCounterIP_sumForm C _) hmv⟩ <;>
-    obtain ⟨m', rfl, hV⟩ := (LemmaV4 h2 h3 h4 h5 _).2 m v hmv
-  · intro x hx
-    rcases Multiset.mem_cons.1 hx with rfl | hx
-    · exact one_mem_gacValues
-    · exact hV x hx
-  · rw [Multiset.map_cons, Multiset.sum_cons, convexCounterInner_one hγ1]
-    have : 0 ≤ (m'.map (convexCounterInner (gacGap C))).sum := Multiset.sum_nonneg fun y hy => by
-      obtain ⟨x, hx, rfl⟩ := Multiset.mem_map.1 hy
-      exact convexCounterInner_nonneg hγ0 hγ1 (gacValues_bounds h3 (hV x hx))
-    linarith
-
-/-- a value of `V₀` below 1 lies in `[0, γ_C]`.
-
-* `C`: the capability, a Round capability object over ℝ
-* `x`: the value
-* `hx`: the hypothesis `x ∈ gacValues C`
-* `h1`: the hypothesis `x < 1`
-
-The result: `x ∈ [0, gacGap C]`. -/
-private theorem convexCounter_mem_Icc {x : ℝ} (hx : x ∈ gacValues C) (h1 : x < 1) :
-    x ∈ Icc 0 (gacGap C) :=
-  hx.resolve_right (ne_of_lt h1)
-
-/-- sums of `f` over two lists that are within `δ` entry by entry, on a set where `f` moves by
-less than `η` within `δ`, differ by at most `η` times the length.
-
-* `f`: the function summed
-* `s`: the set on which the entries lie
-* `δ`: the bound on the distance of paired entries
-* `η`: the bound on the change of `f`
-* `hf`: the hypothesis that `f` moves by less than `η` between points of `s` within `δ`
-* `xs`, `ys`: the two lists
-* `hn`: the hypothesis that `xs` and `ys` have the same length and paired entries within `δ`
-  (`NearList`)
-
-The result: if the entries of `xs` and of `ys` lie in `s`, then
-`|∑ f(ys) − ∑ f(xs)| ≤ length xs · η`. -/
-private theorem convexCounter_sum_near {f : ℝ → ℝ} {s : Set ℝ} {δ η : ℝ}
-    (hf : ∀ x ∈ s, ∀ y ∈ s, dist x y < δ → dist (f x) (f y) < η) {xs ys : List ℝ}
-    (hn : NearList δ xs ys) :
-    (∀ x ∈ xs, x ∈ s) → (∀ y ∈ ys, y ∈ s) →
-      |(ys.map f).sum - (xs.map f).sum| ≤ xs.length * η := by
-  induction hn with
-  | nil => simp
-  | @cons x y xs ys hxy _ ih =>
-    intro hxs hys
-    have h1 := hf x (hxs x (List.mem_cons_self ..)) y (hys y (List.mem_cons_self ..))
-      (by rw [Real.dist_eq]; exact hxy)
-    have h2 := ih (fun z hz => hxs z (List.mem_cons_of_mem _ hz))
-      (fun z hz => hys z (List.mem_cons_of_mem _ hz))
-    rw [Real.dist_eq, abs_sub_comm] at h1
-    simp only [List.map_cons, List.sum_cons, List.length_cons]
-    push_cast
-    calc |f y + (ys.map f).sum - (f x + (xs.map f).sum)|
-        = |(f y - f x) + ((ys.map f).sum - (xs.map f).sum)| := by ring_nf
-      _ ≤ |f y - f x| + |(ys.map f).sum - (xs.map f).sum| := abs_add_le _ _
-      _ ≤ (xs.length + 1) * η := by linarith
-
-/-- the profile at a state of a static model in `k` goals: the sum of `φ` is `k`.
-
-* `C`: the capability, a Round capability object over ℝ
-* `h2`, `h3`, `h5`: the hypotheses that `C` satisfies (C2a), (C3) and (C5a) on the Round domain
-* `n`: the number of humans
-* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, and the goals
-* `M`: the Round model
-* `π`: the robot policy, a distribution over the robot's actions at each state
-* `hM`: the hypothesis that `M` with `π` lies in the Round domain (`Adm`)
-* `hst`: the hypothesis that `M` is static (`IsStatic`)
-* `h`: the human
-* `t`: the state
-
-The result: the sum of `φ(C^g)` over the goals `g` of `h` at `t`, with
-`φ = convexCounterInner (gacGap C)`, is the number of goals of `h` containing `t` (`goalCount`). -/
-private theorem convexCounter_sum_static (h2 : AxiomC2a C (roundDomain ℝ))
-    (h3 : AxiomC3 C (roundDomain ℝ)) (h5 : AxiomC5a C (roundDomain ℝ)) {n : ℕ}
-    {St Ar Ah Γ : Type} {M : RoundModel n St Ar Ah Γ ℝ} {π : St → FinDist ℝ Ar}
-    (hM : Adm (roundDomain ℝ) M π) (hst : M.IsStatic) (h : Fin n) (t : St) :
-    ((M.goals h).map fun g => convexCounterInner (gacGap C) (C.val M π h g t)).sum =
-      M.goalCount h t := by
-  have hγ0 := gacGap_pos h2 h3 h5
-  have hγ1 := gacGap_lt_one h3
-  have e : ((M.goals h).map fun g => convexCounterInner (gacGap C) (C.val M π h g t)) =
-      (M.goals h).map fun g => if M.target g t then 1 else 0 := by
-    refine List.map_congr_left fun g hg => ?_
-    cases ht : M.target g t
-    · rw [gac_terminal h2 hM hg (hst t) ht, convexCounterInner_zero hγ0]
-      rfl
-    · rw [gac_target h3 hM hg ht, convexCounterInner_one hγ1]
-      rfl
-  rw [e, ← Multiset.sum_coe, coe_map_ite]
-  simp [RoundModel.goalCount, Multiset.sum_replicate, Multiset.sum_nsmul]
-
 end ConvexCounterProof
 
 /-- **A counterexample to the second part of `FirstTheoremIP4S` on the Round domain** (step T4;
@@ -1000,9 +876,11 @@ for the `λ` and `φ′` of `IPLogFormConvex`, and a convex `φ′` with these v
 `φ′ 1 ≥ 1/2 + k (1 − γ) / (2 γ) > 1`, against `φ′ 1 = 1`.  For `paperC (1/4)`, `γ_C = 1/4`, `k = 2`
 and `φ x = 8 x²` on `[0, 1/4]`.  (C1a) and (C6a) are not used.
 
-In the proof the realised profiles are read off by `LemmaV4` (`convexCounter_ipAt`); the
-continuity in (I2a) is the uniform continuity of `φ` on `[0, 1]`, (I4a) is `GACSim.addGoal`, and
-in (I7-S) the profile of the static component is `k′` entries 1 and entries 0.  For the last
+In the proof (I1a) to (I4a) and (I7-S) are parts (a) and (c) of the lemma (sum form)
+(`ldSumIP_axiomI1aI4a`, `ldSumIP_axiomI7S`), and the realised profiles are read off by `LemmaV4`
+(`sumForm_ipAt`); the continuity in (I2a) is the uniform continuity of `φ` on `[0, 1]`, (I4a) is
+`GACSim.addGoal`, and in (I7-S) the profile of the static component is `k′` entries 1 and
+entries 0.  For the last
 part, in place of the slope `k / (2 γ)` of `φ` at `γ` from the left, a limit, one chord serves:
 at `t = γ / (1 + a)` with `a = (k (1 − γ) − γ) / k`, the slope of `φ` over `[t, γ]` exceeds
 `1 / (2 (1 − γ))`, the slope of `φ′` over `[γ, 1]`, by Bernoulli's inequality
@@ -1033,86 +911,32 @@ theorem FindingIP4SConvexCounter :
   intro C _ h2 h3 h4 h5 _
   have hγ0 := gacGap_pos h2 h3 h5
   have hγ1 := gacGap_lt_one h3
-  have hsum := @convexCounterIP_sumForm C (roundDomain ℝ)
+  have hsum : IPSumForm C (convexCounterIP C) (roundDomain ℝ) (convexCounterInner (gacGap C))
+      (Real.logb 2) := @sumForm_ldSumIP C (roundDomain ℝ) _
   have hφc := convexCounterInner_continuous hγ0
   have hφm := convexCounterInner_strictMonoOn hγ0 hγ1
-  have hreal := fun {m : Multiset ℝ} {v : ℝ} => convexCounter_ipAt h2 h3 h4 h5 (m := m) (v := v)
-  refine ⟨⟨_, _, hφc.continuousOn, hφm, convexCounterInner_zero hγ0,
+  have hφ0 := convexCounterInner_zero hγ0
+  have hreal := fun {m : Multiset ℝ} {v : ℝ} =>
+    sumForm_ipAt h2 h3 h4 h5 hφm.monotoneOn hφ0 (m := m) (v := v)
+  obtain ⟨hI1, hI2, hI3, hI4⟩ := ldSumIP_axiomI1aI4a h2 h3 h4 h5 hφc.continuousOn hφm hφ0
+  refine ⟨⟨_, _, hφc.continuousOn, hφm, hφ0,
     Real.continuousOn_logb.mono fun x (hx : 0 < x) => hx.ne', Real.strictMonoOn_logb one_lt_two,
-    hsum⟩, ?_, ⟨?_, ?_⟩, ?_, ?_, ?_, ?_, ?_⟩
-  -- (I1a)
-  · intro m v v' h₁ h₂
-    rw [(hreal h₁).2.2, (hreal h₂).2.2]
-  -- (I2a), monotone part
-  · intro r x y v w hv hw hxy
-    obtain ⟨hV₁, hS₁, rfl⟩ := hreal hv
-    obtain ⟨hV₂, -, rfl⟩ := hreal hw
-    have hx := gacValues_bounds h3 (hV₁ x (Multiset.mem_cons_self _ _))
-    have hy := gacValues_bounds h3 (hV₂ y (Multiset.mem_cons_self _ _))
-    have := hφm hx hy hxy
-    rw [Multiset.map_cons, Multiset.sum_cons] at hS₁ ⊢
-    rw [Multiset.map_cons, Multiset.sum_cons]
-    exact Real.logb_lt_logb one_lt_two (by linarith) (by linarith)
-  -- (I2a), continuous part
-  · intro m v hmv ε hε
-    obtain ⟨hV, hS, rfl⟩ := hreal hmv
-    obtain ⟨η, hη, hlog⟩ := Metric.continuousAt_iff.1
-      (Real.continuousAt_logb (b := 2) (by linarith : (m.map (convexCounterInner
-        (gacGap C))).sum ≠ 0)) ε hε
-    obtain ⟨δ, hδ, hφ⟩ := Metric.uniformContinuousOn_iff.1
-      (isCompact_Icc.uniformContinuousOn_of_continuous hφc.continuousOn)
-      (η / (Multiset.card m + 1)) (div_pos hη (by positivity))
-    refine ⟨δ, hδ, fun m' v' hm'v' hnear => ?_⟩
-    obtain ⟨hV', -, rfl⟩ := hreal hm'v'
-    obtain ⟨xs, ys, rfl, rfl, hxy⟩ := hnear
-    have hb := convexCounter_sum_near hφ hxy
-      (fun x hx => gacValues_bounds h3 (hV x (Multiset.mem_coe.2 hx)))
-      (fun y hy => gacValues_bounds h3 (hV' y (Multiset.mem_coe.2 hy)))
-    simp only [Multiset.map_coe, Multiset.sum_coe, Multiset.coe_card] at hb hlog ⊢
-    have hlt : |(ys.map (convexCounterInner (gacGap C))).sum -
-        (xs.map (convexCounterInner (gacGap C))).sum| < η := by
-      refine hb.trans_lt ?_
-      rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
-      linarith
-    have := hlog (by rw [Real.dist_eq]; exact hlt)
-    rwa [Real.dist_eq] at this
-  -- (I3a)
-  · intro r₁ r₂ z z' v₁ v₂ v₁' v₂' _ h₁ h₂ h₁' h₂'
-    obtain ⟨-, hS₁, rfl⟩ := hreal h₁
-    obtain ⟨-, hS₂, rfl⟩ := hreal h₂
-    obtain ⟨-, hS₁', rfl⟩ := hreal h₁'
-    obtain ⟨-, hS₂', rfl⟩ := hreal h₂'
-    simp only [Multiset.map_cons, Multiset.sum_cons] at hS₁ hS₂ hS₁' hS₂' ⊢
-    rw [Real.logb_lt_logb_iff one_lt_two (by linarith) (by linarith),
-      Real.logb_lt_logb_iff one_lt_two (by linarith) (by linarith)]
-    constructor <;> intro h <;> linarith
-  -- (I4a)
-  · intro n St Ar Ah Γ M πr h t σ s hM hD h0
-    have hmem : none ∈ (M.addGoal h t σ).goals h := by simp [RoundModel.addGoal]
-    have hσ : M.toRoundForm.IsJoint σ := hD.cond_joint h none hmem
-    have hg : (M.addGoal h t σ).goals h = (M.goals h).map some ++ [none] := by
-      simp [RoundModel.addGoal]
-    rw [hsum _ _ _ _ ⟨hD, hM.2⟩, hsum _ _ _ _ hM, hg, List.map_append, List.map_map,
-      List.sum_append]
-    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, h0,
-      convexCounterInner_zero hγ0, add_zero]
-    congr 2
-    refine List.map_congr_left fun g hg => ?_
-    simp only [Function.comp_apply]
-    rw [GACSim.addGoal h2 h3 h4 hM h t hσ hg s]
+    hsum⟩, hI1, hI2, hI3, hI4, ?_,
+    ldSumIP_axiomI7S h2 h3 h4 h5 hφm hφ0 (convexCounterInner_one hγ1), ?_⟩
   -- (I5a)
   · intro r x y δ v₁ v₂ hxy hδ h₁ h₂
     obtain ⟨hV₁, hS₁, rfl⟩ := hreal h₁
     obtain ⟨hV₂, -, rfl⟩ := hreal h₂
+    rw [convexCounterInner_one hγ1] at hS₁
     have hx := hV₁ x (Multiset.mem_cons_self _ _)
     have hy := hV₁ y (Multiset.mem_cons_of_mem (Multiset.mem_cons_self _ _))
     have hxd := hV₂ (x - δ) (Multiset.mem_cons_self _ _)
     have hyd := hV₂ (y + δ) (Multiset.mem_cons_of_mem (Multiset.mem_cons_self _ _))
     have hyb := gacValues_bounds h3 hy
     have hydb := gacValues_bounds h3 hyd
-    have hx' := convexCounter_mem_Icc hx (by linarith)
-    have hxd' := convexCounter_mem_Icc hxd (by linarith)
-    have hy' := convexCounter_mem_Icc hy (by linarith)
+    have hx' := sumForm_mem_Icc hx (by linarith)
+    have hxd' := sumForm_mem_Icc hxd (by linarith)
+    have hy' := sumForm_mem_Icc hy (by linarith)
     simp only [Multiset.map_cons, Multiset.sum_cons] at hS₁ ⊢
     suffices H : convexCounterInner (gacGap C) x + convexCounterInner (gacGap C) y <
         convexCounterInner (gacGap C) (x - δ) + convexCounterInner (gacGap C) (y + δ) by
@@ -1124,23 +948,6 @@ theorem FindingIP4SConvexCounter :
       have := convexCounterInner_le_half hγ0 hγ1 hy'
       have := convexCounterInner_nonneg hγ0 hγ1 ⟨hxd'.1, hxd'.2.trans hγ1.le⟩
       linarith
-  -- (I7-S)
-  · intro n St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ M₁ π₁ M₂ π₂ h s₁ t₂ hA₁ hA₂ hst hD
-    have hP : Adm (roundDomain ℝ) (M₁.prodStatic M₂) (RoundModel.staticPolicy π₁) :=
-      ⟨hD, staticPolicy_isPolicy _ hA₁.2⟩
-    have hk : 0 < M₂.goalCount h t₂ := by
-      obtain ⟨g, hg, hgt⟩ := hA₂.1.coverage h t₂
-      exact List.length_pos_of_mem (List.mem_filter.2 ⟨hg, hgt⟩)
-    have hX := le_sum_capProfile h2 h3 h4 h5 hφm.monotoneOn (convexCounterInner_zero hγ0) hA₁ h
-      s₁
-    rw [convexCounterInner_one hγ1] at hX
-    rw [hsum _ _ _ _ hP, hsum _ _ _ _ hA₁, hsum _ _ _ _ hA₂,
-      convexCounter_sum_static h2 h3 h5 hA₂ hst h t₂, sum_goals_eq_capProfile,
-      sum_goals_eq_capProfile, LemmaV5 h2 h3 h4 hA₁ hA₂.1]
-    simp only [Multiset.map_add, Multiset.sum_add, Multiset.map_nsmul, Multiset.sum_nsmul,
-      Multiset.map_replicate, Multiset.sum_replicate, convexCounterInner_zero hγ0, smul_zero,
-      add_zero, nsmul_eq_mul]
-    rw [Real.logb_mul (by exact_mod_cast hk.ne') (by linarith), add_comm]
   -- not `IPLogFormConvex`
   · rintro ⟨lam, ψ, hlam, -, hψm, hψ0, hψ1, hψconv, hψsum⟩
     have hval : ∀ x ∈ gacValues C, Real.logb 2 (1 + convexCounterInner (gacGap C) x) =

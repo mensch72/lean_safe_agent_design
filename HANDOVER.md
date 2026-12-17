@@ -32,20 +32,21 @@ Keep this file current: update it whenever the state changes, and push.
   (claims are proved or disproved, not put to the user), 109 (nobody adopts a metric: the theory
   reports its variants, the paper discusses them, society chooses; a focus drops no variant).
   (CR-t) read in one situation added beside the reading with two (`43651dd`).
-- **Wave 4 of Phase A, critical path only** (the user's choice, 17 December 2026): agents S3U2
-  (U2) and S3U13 (U13) ran; private briefs `brief-s3u2.md`, `brief-s3u13.md`, `wave4-common.md`.
-  Both proved, standard axioms only: U13 (`ip7SPhi_levelOne`, P3; `F₁` defined from `Φ`
-  directly; `de6f6ea`) and U2 (the two-state models `A`, `B`, `X` of (I7) and their products,
-  new `SafeAgents/Power/Axioms/TwoState.lean`; `339532a`). U8 proved by S3U8 (standard
-  axioms): `conflictI7Core` and `ConflictI7Coverage`, `ConflictI7CoverageArch`, `ConflictC3I7`,
-  moved to the new `SafeAgents/Power/Axioms/Conflicts.lean`. U14 proved by S3U14 (standard
-  axioms): P6 to P9 (`ip7SPhi_exchange`, `ip7SPhi_exchange_move`, `ip7SPhi_levels`,
-  `ip7S_separable`), `firstTheoremIP7S` and `firstTheoremIPRound`, with the three statements
-  moved to `SafeAgents/Power/Axioms/FirstIP7S.lean`; (C1a) and (C6a) unused. Running now: S3U6
-  (U6, needed by U11: the sum-form lemma of Section 4.1 for `ldSumIP`, new
-  `Trial/Power/Axioms/SumForm.lean`); private brief `brief-s3u6.md`; if cut off, its progress is
-  in the private `drafts/task-s3u6/`. Then U11; U6, U9, U10 later (order in
-  Section 7 of `notes/phase-a-ip-findings.md`).
+- **Wave 4 of Phase A, critical path only** (the user's choice, 17 December 2026): agents S3U2 (U2)
+  and S3U13 (U13) ran; private briefs `brief-s3u2.md`, `brief-s3u13.md`, `wave4-common.md`. Both
+  proved, standard axioms only: U13 (`ip7SPhi_levelOne`, P3; `F₁` defined from `Φ` directly;
+  `de6f6ea`) and U2 (the two-state models `A`, `B`, `X` of (I7) and their products, new
+  `SafeAgents/Power/Axioms/TwoState.lean`; `339532a`). U8 proved by S3U8 (standard axioms):
+  `conflictI7Core` and `ConflictI7Coverage`, `ConflictI7CoverageArch`, `ConflictC3I7`, moved to the
+  new `SafeAgents/Power/Axioms/Conflicts.lean`. U14 proved by S3U14 (standard axioms): P6 to P9
+  (`ip7SPhi_exchange`, `ip7SPhi_exchange_move`, `ip7SPhi_levels`, `ip7S_separable`),
+  `firstTheoremIP7S` and `firstTheoremIPRound`, with the three statements moved to
+  `SafeAgents/Power/Axioms/FirstIP7S.lean`; (C1a) and (C6a) unused. U6 proved by S3U6 (standard
+  axioms): the sum-form lemma of Section 4.1 for `ldSumIP` in three parts (`ldSumIP_axiomI1aI4a`,
+  `ldSumIP_axiomI5a`, `ldSumIP_axiomI7S`), the helpers `sumForm_…` (from `Counters.lean`),
+  `gacCurve_paperC`, `gacGap_paperC`, in the new trial file `Trial/Power/Axioms/SumForm.lean`. Next:
+  U11 (`PaperIFails`), then U10, both in `Trial/Power/Axioms/Findings.lean`; U9 beside them (order
+  in Section 7 of `notes/phase-a-ip-findings.md`).
 - **The retrofit of ruling 102 is done** (17 December 2026): every declaration of `SafeAgents`
   (the frozen core included, docstrings only) and `Trial` has a docstring that says what it is
   mathematically, one list item per argument with its role, and "The result is …"; every field

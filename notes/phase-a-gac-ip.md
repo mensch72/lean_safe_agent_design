@@ -480,7 +480,8 @@ the well-formedness of the model with it. No other departure.
 
 T4 is in `Trial/Power/Axioms/Counters.lean` (15 December 2026; standard axioms; 396 lines),
 with `FindingIP4SConvexCounter` proved as stated (rule 37); (C1a) and (C6a) are not used.
-Section 5.2 is followed. The realised profiles are read off by `LemmaV4` (`convexCounter_ipAt`:
+Section 5.2 is followed. The realised profiles are read off by `LemmaV4` (`sumForm_ipAt`, before
+step U6 the private `convexCounter_ipAt`:
 the entries lie in `V₀`, the power is `log₂ ∑ φ`, and the sum is at least `φ 1 = 1`). The
 continuity in (I2a) is the uniform continuity of `φ` on `[0, 1]` with that of `log₂` at the sum;
 (I4a) is `GACSim.addGoal`, the joint law of the new goal taken from the well-formedness of the

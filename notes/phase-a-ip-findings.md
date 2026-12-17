@@ -177,7 +177,9 @@ Reuse: the inline proofs in `FindingIP4SConvexCounter` (step T4) and the private
 `Trial/Power/Axioms/Counters.lean` that it uses: `convexCounterIP_sumForm`, `convexCounter_ipAt`,
 `convexCounter_mem_Icc`, `convexCounter_sum_near`, `convexCounter_sum_static`. They are stated for
 the inner function of T4; the lemma states them for any `φ`, so they are to be made public and
-generalised, and T4 may then use the lemma.
+generalised, and T4 may then use the lemma. Done in step U6 (Section 7): they are
+`sumForm_ldSumIP`, `sumForm_ipAt`, `sumForm_mem_Icc`, `sumForm_sum_near` and
+`sumForm_sum_static` in `Trial/Power/Axioms/SumForm.lean`.
 
 ### 4.2 `PaperISatisfies`: holds as stated [by hand]
 
@@ -343,7 +345,7 @@ Format as in Section 9 of `notes/phase-a-gac-ip.md`; sizes are rough estimates o
 | U3 | trajectory laws over `K` (Section 5): trial lemmas, conditioning [proved] | `Models/` | 430 |
 | U4 | `jensen_pairs_unique`: `ip34E_mul_of_pairs` for any `g` with `g 0 = 0` [proved] | F2 | 87 |
 | U5 | `sumForm_common_generator`: common generator, 0 at a point (P3) [proved] | Mathlib | 102 |
-| U6 | the lemma of Section 4.1 for `ldSumIP`; `gacCurve_paperC`, `gacGap_paperC` | R3, T5 | 200 |
+| U6 | the lemma of 4.1 for `ldSumIP`; `gacCurve_paperC`, `gacGap_paperC` [proved] | R3, T5 | 399 |
 | U7 | `FindingI6eEmpty`; `FindingDelayOpEmpty`, both parts [proved] | library | 40 |
 | U8 | the core lemma `conflictI7Core`, the conflicts of 2.3 to 2.5 [proved] | U2 | 297 |
 | U9 | `findingC1aFromC4a` | U3 | 150 |
@@ -373,9 +375,10 @@ Phase B; library once proved otherwise):
   private `ip34E_mul_of_pairs` of `Trial/Power/Axioms/FirstIP34E.lean` may then use U4.
 - U6, U10, U11: the trial (`Trial/Power/Axioms/`, beside `Paper.lean` and `PaperC.lean`); they name
   `ldSumIP`, `paperC`, `paperIP`, `counterI`. U6 makes public and generalises the private helpers
-  of `Trial/Power/Axioms/Counters.lean` named in Section 4.1.
-- U12 to U14: `SafeAgents/Power/Axioms/FirstIP.lean` (or a new file beside it), with
-  `FirstTheoremIP7S` moved there from the trial.
+  of `Trial/Power/Axioms/Counters.lean` named in Section 4.1 (done: the new
+  `Trial/Power/Axioms/SumForm.lean`).
+- U12 to U14: `SafeAgents/Power/Axioms/FirstIP7S.lean` (done), with `FirstTheoremIP7S` moved
+  there from the trial.
 
 **Status of U4, U5 and U15** (17 December 2026) [proved in Lean, standard axioms only], in
 `SafeAgents/Axiomatics/Steps.lean`. U4, `jensen_pairs_unique`: `f` continuous and strictly
@@ -504,6 +507,26 @@ note's `τ γ`), and the continuity of (I2a) is used at the profiles `{c, 1}` on
 level 1 only, and adding the entries of `1ᵏ⁻¹ + x` to both profiles (P4 with `z = 0`) moves it
 up; in P9 `f̂` and `F` are written with `min` and `max`. The line count includes the moved
 claims and the docstrings of ruling 102.
+
+**Status of U6** (17 December 2026) [proved in Lean, standard axioms only], in the new trial
+file `Trial/Power/Axioms/SumForm.lean` (it names `ldSumIP`; `Trial/Power/Axioms/Counters.lean`
+imports it), for `C` with (C2a), (C3), (C4a), (C5a) on the Round domain and `φ` strictly
+increasing on `[0, 1]` with `φ 0 = 0`. The lemma of Section 4.1 is three theorems: (a)
+`ldSumIP_axiomI1aI4a`, with `φ` continuous on `[0, 1]`, (I1a) to (I4a); (b) `ldSumIP_axiomI5a`,
+with `φ` strictly convex on `[0, 1]`, (I5a); (c) `ldSumIP_axiomI7S`, with `φ 1 = 1`, (I7-S). In
+(b) and (c) the continuity of `φ` is not used, in (c) only its monotonicity. The proofs follow
+Section 4.1, with one departure: in (b), `φ x + φ y < φ (x − δ) + φ (y + δ)` comes from the
+increasing slopes of `φ` over the adjacent chords `[x − δ, x]`, `[x, y]`, `[y, y + δ]`, not from
+convex combinations. The five private helpers of `Counters.lean` named in Section 4.1 moved there,
+public and for any `φ`: `sumForm_ldSumIP`, `sumForm_ipAt` (the sum is at least `φ 1`),
+`sumForm_mem_Icc`, `sumForm_sum_near` and `sumForm_sum_static` (at a state of a static model the
+sum is `k φ 1`). `FindingIP4SConvexCounter` keeps its statement; it takes (I1a) to (I4a) and
+(I7-S) from (a) and (c), and (I5a) and the failure of `IPLogFormConvex` from the helpers, since its
+inner function is convex on `[0, γ_C]` only; its docstring now names the parts and the helpers.
+`gacCurve_paperC`: `gacCurve (paperC γh) q = γh q` for all real `γh` and `q` (a computation at
+the root of R1 that does not need `succModel q` in the domain); `gacGap_paperC`:
+`gacGap (paperC γh) = γh`. `PaperC.lean` is unchanged. The line count includes the docstrings
+of ruling 102; `Counters.lean` is 193 lines shorter.
 
 ## 8. Points for the user
 
