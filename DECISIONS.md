@@ -2624,6 +2624,38 @@ stay those of ruling 108. The user added: "sometimes we might focus on certain v
 personally find promising. that's not a choice but a focus": a focus directs the work (which
 statements are proved first, which variants are worked out further) and drops no variant.
 
+### Ruling 110. (T8b) and (L5b) read on pairs with a common horizon, as further candidates (point 1 of Section 8 of `notes/phase-a-ptl-findings.md`)
+
+Ruled on 17 December 2026. `FindingT8bForms` is false as stated (Section 4.3 of the note;
+counter-model checked against `SameHorizon`, `HasHorizon` and `prod_hasHorizon`): (P8a) makes
+`P` additive only on pairs of models with a common horizon, (T8b) asks `T` to add at every pair
+of terminal states. It is recorded as false, and the two repaired claims of the note stand beside
+it: (a) with (C2a), (C3w), (I1a) and (P1a) added; (b) with `P` additive at every pair of terminal
+states. The user chose to add, as further candidate axioms beside (T8b) and (L5b), their readings
+on pairs of models with a common horizon (`SameHorizon`, as in (P8a)); the verdict table reports
+which forms and which of the paper's objects meet each reading.
+
+### Ruling 111. Level P: the sum form is proved first (point 2 of Section 8 of `notes/phase-a-ptl-findings.md`)
+
+Ruled on 17 December 2026. Both candidate forms of the aggregate over several humans are stated
+side by side (ruling 109): the sum form `−κ ld ∑_h 2^(−ξ I_h)` (the EMPO paper's; (P4a) with
+(P5-SC)) and the mean form ((P1b) with (P5-S) and (P6a) or (P7a)). The user's focus: Lean proves
+the sum form first; the mean form follows and reuses its steps.
+
+### Ruling 112. Variants that make sense are added without asking; only what is hard to reverse goes to the user
+
+Ruled on 17 December 2026. The user: "generally, whenever you can either add a variant that you
+think makes sense, just add it without asking. only ask me things that are hard to reverse". So
+a further reading of an axiom, a further candidate form or a repaired statement beside a false
+one is added without a question, and reported; questions go to the user only where a step is
+hard to reverse (with rulings 108 and 109: claims are proved or disproved, and nothing is chosen
+as the metric). Applied at once to point 3 of Section 8 of `notes/phase-a-ptl-findings.md`: the
+first theorem of the level L is stated as the disjunction of the three forms of Proposition 6,
+and both selecting axioms are added as candidates beside it, risk aversion (a spread of the law
+of `T` that keeps its mean lowers `L`) and the analogue of (T4a) (a branch moved to very large
+values of `T` changes `L` by a bounded amount); each selects the third form [by hand, Section
+6.4 of the note].
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

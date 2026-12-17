@@ -11,13 +11,17 @@ Keep this file current: update it whenever the state changes, and push.
   Q1, wave 5 below). All proved with standard axioms only; `FirstTheoremIP7S` and
   `FirstTheoremIPRound` included (wave 4 below). Left of task 3.8:
   the levels P, T and L, planned in `notes/phase-a-ptl-findings.md` (Lean steps W1 to W18, X1 to
-  X10; its points for the user are being asked); then tasks 3.4, 3.5 and 3.11 (plan, Phase A).
+  X10; next: their Lean wave); then tasks 3.4, 3.5 and 3.11 (plan, Phase A).
 - **Wave 5 of Phase A** (the user's choice, 17 December 2026: both at once): S3PTL wrote
   `notes/phase-a-ptl-findings.md` (done; notes only: the proofs by hand of the P, T, L statements
   and their first theorems, with Lean steps W1 to W18, X1 to X10). All statements hold as stated
   except `FindingT8bForms`, false (Section 4.3; counter-model checked by the main session against
   `SameHorizon`, `HasHorizon` and `prod_hasHorizon`); three docstring slips (`L = ρ T`) repaired.
-  Its three points for the user (Section 8) are being asked one by one. S3U16 proved U16 and U17
+  Its three points are settled: rulings 110 (`FindingT8bForms` recorded false, with repaired
+  claims; (T8b-h), (L5b-h) on pairs with a common horizon as candidates), 111 (the sum form of P
+  first) and 112 (variants that make sense are added without asking; only what is hard to reverse
+  goes to the user): the first theorem of L as the disjunction, and (L-RA), (L-RAw), (L-T4) beside
+  it as candidates (note, 6.4; (L-RA) and (L-T4) select the third form [by hand]). S3U16 proved U16 and U17
   (standard axioms): `conflictC3I7Absorbing`, the claim moved to
   `SafeAgents/Power/Axioms/Conflicts.lean`, by a transfer to the Round domain instead of restating
   P1 to P9 on the absorbing domain: `absorbModel` makes the goal's states terminal, `absorbExt` and

@@ -478,17 +478,35 @@ lottery model.
 
 Where the axioms do not select: each of the three forms satisfies (L1a), (L2a), (L3a), (L3c),
 (L4a), (L4-S), (L4-SC), (L5-S) [by hand: the shift `c` of `T` raises `λ E T` by `λc` and
-`∓λ ld E 2^(−ρT)` by `∓λρ c`], so the axioms select none (Section 8, point 3). (L2b) excludes all
+`±λ ld E 2^(−ρT)` by `∓λρ c`], so the axioms select none (Section 8, point 3). (L2b) excludes all
 three where laws with far atoms of small mass are realised (5.6); (L3b) conflicts with (L2)
 (5.5); (L5a) with a form of Proposition 6 excludes the second and third forms of Proposition 5
 (4.2); (L4b) holds for every `L` (3.2).
+
+Candidate axioms that select the third form (ruling 112, added without a question; checked by
+the main session [by hand]). (L-RA), risk aversion: a spread of the law of `T` that keeps its
+mean strictly lowers `L`. `λ E T` is unchanged by such a spread; for `ρ < 0`, `2^(−ρT)` is
+convex, so `E 2^(−ρT)` and with it `λ ld E 2^(−ρT)` rise; for `ρ > 0`, `2^(−ρT)` is convex, so
+`E 2^(−ρT)` rises and `−λ ld E 2^(−ρT)` falls. So (L-RA) holds for the third form only (a weak
+reading, "does not raise", keeps the first form too, and stands beside it as (L-RAw)). (L-T4),
+the analogue of (T4a): raising the value of `T` on a branch of probability `p < 1` from `y₀` to
+`y` raises `L` by an amount bounded in `y ≥ y₀` (one-sided: as `y → −∞` the third form tends to
+`−∞`). The first form rises by `λ p (y − y₀)`, the second tends to `∞` with `y`; the third tends
+to `−λ ld` of the weighted sum over the other branches, a bounded rise. So (L-T4)
+holds for the third form only. The first theorem of L is stated as the disjunction (point 3), and
+beside it with (L-RA) or (L-T4) added, concluding the third form.
 
 ### 6.5 New statements proposed (for review)
 
 - `ConflictL3bRaises (K)`: `¬ ∃ C I P T L,` (C2a) `∧` (C3w) `∧` (I1a) `∧` (I2a) `∧` (P1a) `∧` (P2a)
   `∧` (T1a) `∧` (T2a) `∧ LPRaises T L 𝒟 ∧` (L3b), on `roundDomain K` (5.5). Docstring: `K` and its
   instances in the list; the result is that no such objects exist.
-- `FindingT8bForms`, repaired per point 1 (4.3).
+- `FindingT8bForms`, repaired per point 1 (4.3; ruling 110): kept as a claim and shown false;
+  beside it the repaired claims (a) and (b) of 4.3; and the readings (T8b-h), (L5b-h) of (T8b) and
+  (L5b) on pairs of models with a common horizon (`SameHorizon`, as in (P8a)), as further
+  candidate axioms, with the forms and the paper's objects checked against them.
+- (L-RA), (L-RAw), (L-T4) (6.4; ruling 112) as candidate axioms of the level L, and the first
+  theorem of L with (L-RA) or (L-T4) added.
 - `PaperL3bFails` and `PaperL2bFails` as theorems (5.5, 5.6); their statements need not change.
 - `FirstTheoremPOne`, `FirstTheoremPRoundSum`, `FirstTheoremPRoundMean`, `PPLogSumForm`,
   `PPLogMeanForm`, `FirstTheoremTRound`, `FirstTheoremLRound` (6.2 to 6.4); the lemmas
@@ -540,6 +558,10 @@ wait for their review (rule 37); helper lemmas and the proofs of the existing st
 not.
 
 ## 8. Points for the user
+
+*Answered* (17 December 2026): point 1, ruling 110 (also the readings with a common horizon, as
+candidates); point 2, ruling 111 (the sum form first); point 3 under ruling 112 (the disjunction,
+and (L-RA), (L-RAw), (L-T4) as candidates beside it, 6.4).
 
 **1. `FindingT8bForms` is false as stated; how should it be repaired?** It claims that (P8a) and
 any form of Proposition 5 give (T8b). (P8a) only speaks of models with a common time horizon,
