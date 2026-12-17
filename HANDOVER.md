@@ -22,19 +22,21 @@ Keep this file current: update it whenever the state changes, and push.
   `notes/phase-a-ip-findings.md`, Section 7; and S3K (`brief-s3k.md`), the statements of ruling
   101 (axioms (CD-t), (CF-t), claims, verdict matrix, the nine restated statements; for the
   user's review). Later waves: U2, U6, U9, U10, U13, then U8, U14, then U11 (order in Section 7).
-- **The retrofit of ruling 102 is nearly done** (16 December 2026): every declaration of
-  `SafeAgents` (the frozen core included, docstrings only) and `Trial` has a docstring that says
-  what it is mathematically, one list item per argument with its role, and "The result is …";
-  every field and constructor has its own. Batches 1 to 8 (`3528e4e` … `913b8fc`), each through
-  the gate; `scripts/check_doc_only.py` found no code change in any file. Coverage after batch 8:
-  320 of 27,997 arguments without an entry (mostly variables bound by a leading `∀`, and private
-  lemmas in `Axiomatics`); agent DOCFIN closes them (private `drafts/task-docfin/`). Practice found
-  on the way (private brief `retrofit-common.md`): list exactly what `#check @Name` shows (a `def`
-  takes a section instance only if it uses it); instance entries in source spelling; `∀`-bound
-  variables get entries; generated declarations are exempt. The agents' proposed lines for
-  ruling 102 (these practices; unnamed arguments in prose; `example`s without a list) await the
-  user. Measure with `tools/browser/build.py --out <dir>` (not in a worktree that is reset), then
-  `scripts/check_argdocs.py --decls <dir>/decls.json --counts`. New code follows ruling 102 at once.
+- **The retrofit of ruling 102 is done** (17 December 2026): every declaration of `SafeAgents`
+  (the frozen core included, docstrings only) and `Trial` has a docstring that says what it is
+  mathematically, one list item per argument with its role, and "The result is …"; every field
+  and constructor has its own. Batches 1 to 9 (`3528e4e` … `1ed81e5`), each through the gate;
+  `scripts/check_doc_only.py` found no code change in any file. Coverage after batch 9: of 27,997
+  arguments, the only 83 without an entry belong to 24 generated declarations (`ext`, `ext_iff`,
+  derived `DecidableEq` instances), which cannot carry docstrings; 0 entries name no argument.
+  Practice found on the way (private brief `retrofit-common.md`): list exactly what
+  `#check @Name` shows (a `def` takes a section instance only if it uses it; a theorem takes those
+  whose variables it mentions, unless `omit`); instance entries in source spelling; `∀`-bound
+  variables get entries; generated declarations are exempt; an argument without a name is
+  described in prose; an `example` gets a docstring without a list. These lines for ruling 102
+  await the user's decision. Measure with `tools/browser/build.py --out <dir>` (not in a worktree
+  that is reset), then `scripts/check_argdocs.py --decls <dir>/decls.json --counts`. New code
+  follows ruling 102 at once. Points the agents marked [inferred] in docstrings await a reader.
 - **Done:** ruling 103, `FirstTheoremIPRound` stated (trial) with its proof from `FirstTheoremIP7S`.
   The user: do not launch the next wave now (15 December 2026).
 - **Open for the user:** the review of `FirstTheoremIPRound` (rule 37); the review of
