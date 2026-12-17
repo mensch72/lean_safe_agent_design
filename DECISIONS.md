@@ -2668,6 +2668,13 @@ a repair: the forms ask only `λ ≠ 0`, and risk aversion selects the third for
 (L2a) forces (for `λ < 0` the second form meets it and the third fails it); it excludes a form
 only where a spread of the law is realised. The analogue of (T4a) holds for the third form for
 every `λ ≠ 0` and excludes the other two where a branch takes realised values above every bound.
+Applied also to step X8 (17 December 2026): the candidate first theorem of the level T,
+`FirstTheoremTRound` (note, Section 6.3), is false as stated (ruling 108;
+`not_firstTheoremTRound`, under Q1 and Q3): (T8-S) fixes the scale of `T` only on sequences with
+one counted human, and a continuous strictly increasing change of scale below `−1` keeps every
+other hypothesis. Beside (T8-S) stands the candidate axiom (T8-SC) (`AxiomT8SC`, as (P5-SC) for
+`T`), met by both forms and failed by the counter-model, and the repaired claim
+`FirstTheoremTRoundSC`, open (`Trial/Power/Axioms/FirstTRound.lean`).
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

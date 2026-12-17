@@ -42,3 +42,4 @@ import SafeAgents.Power.Axioms.Conflicts
 import SafeAgents.Power.Axioms.ProdStatic
 import SafeAgents.Power.Axioms.RestLaw
 import SafeAgents.Power.Axioms.L2b
+import SafeAgents.Power.Axioms.FirstT

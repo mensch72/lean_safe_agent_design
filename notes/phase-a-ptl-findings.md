@@ -553,7 +553,7 @@ trial.
 | X5 | `FirstTheoremPOne` and proof [proved] | X1, W9 | 736 |
 | X6 | the two forms and the two candidates of 6.2 [stated; proofs open] | X2, X4, X5 | 1470 |
 | X7 | chain model with side goals (`Chain.lean`) [proved] | X4 | 873 |
-| X8 | `FirstTheoremTRound` | X1, X2, X6, X7 | 600 |
+| X8 | `FirstTheoremTRound` [disproved]; `FirstTheoremTRoundSC` [open] | X1, X2, X6, X7 | 1614 |
 | X9 | lottery model | X7 | 300 |
 | X10 | `FirstTheoremLRound` | X1, X8, X9 | 450 |
 
@@ -758,6 +758,35 @@ ld(n + 1))` exactly; `ε` is fixed before the counts, in place of `ε_n = n^(−
 (goals `{r, b}` in number beyond `(n + 1)^(1/ξ)` send `Y` to `+∞` with `X` near `τ₀`), so that
 (L2b) excludes the second form with it too, is [by hand] only. The line counts include the
 docstrings of ruling 102.
+
+**Status of X8** (17 December 2026) [disproved in Lean, standard axioms only]. `FirstTheoremTRound`,
+stated as in 6.3 in the new trial file `Trial/Power/Axioms/FirstTRound.lean`, is false as stated
+(ruling 108): `not_firstTheoremTRound` refutes it under Q1 and Q3, with `paperC (1/2)`, `I = ldSumIP
+(paperC (1/2)) id`, `P = logSumPP I 1 1` and the counter-model `firstTCounterTP I`. Every hypothesis
+on `T` but (T8-S) is kept by a continuous strictly increasing change of the scale of `T`, and (T8-S)
+reads only sequences with one counted human, whose entries are `≥ 0` under the log-sum aggregate.
+The counter-model is `Ψ'(E)`, `E` the certainty equivalent `−ld ∑_u 2^(−u) 2^(−x_u)` (`γ_r = 1/2`,
+`η = 1`) and `Ψ'` the identity on `[−1, ∞)` and `v ↦ 2 v + 1` below; on one-human sequences `E >
+−1`, so (T8-S) holds, as do (T1a), (T2a), (T3a), (T5b), (T6), (T7d) and (T4a); four and eight humans
+in one goal each at R4 give `[−2] ↦ −3` and `[−3] ↦ −5`, on no line through 0, so neither the second
+nor the third form (`t8b_forms_single`). The sketch breaks at (5) and (6): (T8-S) fixes the cardinal
+scale only on one-human sequences. The theorem with `PPLogSumForm` in place of the hypotheses on
+`P`, planned as the first part of the proof, is false by the same model (`logSumPP I 1 1` has
+`PPLogSumForm`), so it was not stated, nor `firstTheoremTRound_of_PRoundSum`. In the new file
+`SafeAgents/Power/Axioms/FirstT.lean` (imported by `SafeAgents/Power.lean`): the certainty
+equivalent `firstTCE` and its lemmas, the object `firstTTP P H γ η = H ∘ E` with (T1a), (T2a),
+(T3a), (T5b), (T6), (T7a), (T7d), (T4a) (`η > 0`) and (T8-S); necessity
+`firstTRound_necessity_third` (the third form meets all the hypotheses on `T` and (T4a)),
+`firstTRound_necessity_second` (the second form meets them) and `firstTRound_second_not_T4a` (it
+fails (T4a), on the chain model of X7); the counter-model `firstTRound_counter`; independence of
+(T8-S), `firstTRound_indep_T8S` (`T = E + 1`: all the other hypotheses and (T4a), not (T8-S),
+neither form). By ruling 112, the candidate axiom (T8-SC) (`AxiomT8SC`, as (P5-SC) for `T`: a static
+component in which every counted human has `k` goals changes `T` along a trajectory by an amount
+that depends on the number of counted humans and on `k` only), met by both forms where `P` satisfies
+(P5-SC) (`firstTTP_axiomT8SC_lin`) and failed by the counter-model (`firstTCounter_not_T8SC`); the
+repaired claim `FirstTheoremTRoundSC` (`FirstTheoremTRound` with (T8-SC)) is stated in the trial
+[open]. X10 (`FirstTheoremLRound`) rests on X8 and should be read with this finding. The line counts
+include the docstrings of ruling 102.
 
 ## 8. Points for the user
 
