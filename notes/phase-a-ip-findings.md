@@ -24,7 +24,7 @@ multisets. "(I2a) monotone" is its first part, `IPIncreasing`; "(I2a) continuous
 | `ConflictI7Coverage` | holds [proved in Lean, U8] | C2a, C3w, C4a, I1a, I2a, I7o |
 | `ConflictI7CoverageArch` | holds [proved in Lean, U8]; docstring repaired | C1a, C2a, C3w, I1a, I2a, I7o |
 | `ConflictC3I7` | holds [proved in Lean, U8] | `ConflictI7Coverage`; C3 ⇒ C3w |
-| `ConflictC3I7Absorbing` | true with Q1 [a sketch]; Q1 added (Section 8, point 2); U16, U17 deferred | Q1, C2a to C5a, I1a to I4a, I7o |
+| `ConflictC3I7Absorbing` | holds with Q1 [proved in Lean, U16, U17]; Q1 added (Section 8, point 2) | Q1, C2a to C5a, I1a to I4a, I7o |
 | `FindingI6eEmpty` | holds [proved in Lean, U7] | C3w |
 | `FindingIPPowerCounter` | holds [proved in Lean, U10] | `PaperCSatisfies` |
 | `PaperISatisfies` | holds [proved in Lean, U10] | `PaperCSatisfies` |
@@ -145,7 +145,8 @@ Used: Q1, (C2a), (C3) with its strict part, (C4a), (C5a), (I1a) to (I4a), (I7o).
 the only argument found uses Q1, which the statement does not name (Section 8, point 2). Lean:
 the realisation lemmas (R1 to R3, `GACSim`, V1 to V5) are stated on `roundDomain ℝ`; this proof
 needs them on a part of it that contains R1 to R4, `A_K`, `X` and their products, with the axioms
-on that part, and `prod_stepLaw` for `R3 × A_K` (steps U16 and U17, deferred).
+on that part, and `prod_stepLaw` for `R3 × A_K` (steps U16 and U17; proved by a transfer to the
+Round domain instead, Section 7).
 
 ## 3. `FindingI6eEmpty`: holds as stated [by hand]
 
@@ -357,12 +358,13 @@ Format as in Section 9 of `notes/phase-a-gac-ip.md`; sizes are rough estimates o
 | U13 | P3: the form at level one (`ip7SPhi_levelOne`) [proved] | U4, U5, U12 | 442 |
 | U14 | P6 to P9, `firstTheoremIP7S`, `firstTheoremIPRound` [proved] | U12, U13 | 674 |
 | U15 | `logOuter_extension_of_multipliers`: step 3 of F4; F4 through it [proved] | F4 | 40 |
-| U16 | R1 to R3, V1 to V5 on the absorbing part of the domain [deferred] | R3, U1 | 600 |
-| U17 | `ConflictC3I7Absorbing`, with Q1 if point 2 so decides [deferred] | U12 to U16 | 300 |
+| U16 | R1 to R3, V1 to V5 on the absorbing part of the domain [proved] | R3, U1 | 1 347 |
+| U17 | `ConflictC3I7Absorbing`, with Q1 if point 2 so decides [proved] | U12 to U16 | 251 |
 
 Order: U1, U3, U4, U5, U6, U7, U12 and U15 are independent and can run in parallel; then U2,
 U9, U10 and U13; then U8 and U14; then U11. U16 and U17 wait for point 2 of Section 8. About 2 100
-lines without U16 and U17.
+lines without U16 and U17. (All done by 17 December 2026; U16 and U17 by the user's choice
+of that day.)
 
 Where each lives (rule 37: trial while a declaration names `paperC`, `paperI`, `ldSumIP`, …, until
 Phase B; library once proved otherwise):
@@ -560,6 +562,36 @@ each before its first use: `paperI_exists_ipAt` (R3 on `[0, γ_h]`), `paperI_rpo
 and `paperI_axiomI6ERandom`. No departure from Section 4. The line counts include the helpers and
 the docstrings of ruling 102; the two imports are not counted.
 
+**Status of U16 and U17** (17 December 2026) [proved in Lean, standard axioms only]. U16, in the
+new files `SafeAgents/Power/Axioms/AbsorbRealise.lean` (level C) and
+`SafeAgents/Power/Axioms/AbsorbIP.lean` (level I), imported by `SafeAgents/Power.lean`, departs
+from Section 2.6 in its route: R1 to R3 and V1 to V5 are not restated on the absorbing part; the
+axioms are carried from a closed part to the Round domain, where those lemmas hold.
+`AbsorbClosed 𝒟`: a part of the Round domain that contains the models `M.absorbModel h g` (the
+states of `g` terminal; the goals `some ()`, the set of `g`, and `none`, all states), R3, the
+products of two models R3 and the models with a goal of the empty set added; the Round domain and
+`absorbingDomain ℝ` are closed (`absorbClosed_round`, `absorbClosed_absorbing`). On a closed `𝒟`,
+`absorbExt C` (the capability of `g` in `M` is that of `some ()` in `M.absorbModel h g`) satisfies
+(C2a), (C3), (C4a) and (C5a) on the Round domain where `C` does on `𝒟`, since each of its recursion
+steps is one of `C` on `𝒟` (`absorbExt_gacStep`), and it agrees with `C` on the models of `𝒟`
+(`absorbExt_val_eq`, by induction on the rank). `absorbIP C I 𝒟` gives at a model of the Round
+domain the power on `𝒟` of its profile under `absorbExt C` (`absorbPhi`): (I1a) to (I4a) carry
+over, as every such profile is realised on `𝒟` at the root of R3, and (I7-S) holds by (I7o) on
+`𝒟` at the product of R3 for `vs` with R3 for `1ᵏ⁻¹`, both one-shot at the root
+(`absorb_prod_val`), in place of the models `A_K` of step 1. So P1 to P9 apply as they stand:
+`absorb_separable` (the separable form of the two extensions on the Round domain) and
+`absorb_ipSeparable` (`IPSeparable C I 𝒟`). U17, in `SafeAgents/Power/Axioms/Conflicts.lean`:
+`ConflictC3I7Absorbing` moved there from `Trial/Power/Axioms/Findings.lean` with its docstring,
+only the status changed; its trial copy is deleted. `conflictC3I7Absorbing` follows steps 2 to 4
+for the extensions: `X × X` gives `F(α + 3β) = 2 F(α + β)` by (I7o) on the absorbing part
+(`absorb_twoState_val`, `absorb_twoState_prod_val`: one recursion step from the point mass at 1,
+as `γ_C`); in step 3, `sepSum_mul_static` (R3 with R4, under (I7-S) for the extension) and
+`exists_list_sum_eq` give `L(K y) = L(y) + L(K)` in place of `R3 × A_K`, and U15 gives
+`L(u v) = L(u) + L(v)`. Used: Q1, (C2a), (C3) with its strict part, (C4a), (C5a), (I1a) to
+(I4a) and (I7o); not used: (C1a), (C6a), (CM), (I5a), (I6a), as Section 2.6 says. No private
+helper was made public. The line counts include the docstrings of ruling 102 and, for U17, the
+moved statement; the two imports are not counted.
+
 ## 8. Points for the user
 
 1. **The docstring of `ConflictI7CoverageArch`.** The statement holds, but the docstring's argument
@@ -579,6 +611,10 @@ the docstrings of ruling 102; the two imports are not counted.
    Recommendation: (a). The hypothesis is what the argument uses; the generalisation of the
    realisation layer is large, and only this statement needs it now.
    *Applied* (15 December 2026, under the standing rule): (a); U16 and U17 are deferred.
+   *Proved* (17 December 2026, steps U16 and U17, scheduled by the user that day):
+   `conflictC3I7Absorbing`, the claim moved to `SafeAgents/Power/Axioms/Conflicts.lean`; standard
+   axioms; by a transfer to the Round domain (`absorbModel`, `absorbExt`, `absorbIP`), about 1 600
+   lines. Whether the statement holds without Q1 stays open.
 3. **A combined first theorem on the Round domain.** `FirstTheoremIP7S` and the proved
    `FirstTheoremIP4SRound` together give: with Q1 and `AdditiveOuter`, the axioms of the level C,
    (I1a) to (I4a) and (I7-S), the individual power is `λ ld ∑ φ`, and with (I5a) `φ` is strictly

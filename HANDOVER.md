@@ -7,20 +7,23 @@ Keep this file current: update it whenever the state changes, and push.
 
 - **State.** Branch `ccr-bf0cd22b-nf1891`. Phase A, plan task 3.8 (d), levels C and I: every
   step of `notes/phase-a-gac-ip.md`, Section 9, is proved, and so is every step of
-  `notes/phase-a-ip-findings.md`, Section 7, except U16 and U17 (deferred: the absorbing part of
-  the Round domain, for `ConflictC3I7Absorbing`, which needs Q1). All proved with standard axioms
-  only; `FirstTheoremIP7S` and `FirstTheoremIPRound` included (wave 4 below). Left of task 3.8:
-  the levels P, T and L (Section 9 of `notes/phase-a-ip-findings.md` lists their statements, one
-  line each); then tasks 3.4, 3.5 and 3.11 (plan, Phase A).
+  `notes/phase-a-ip-findings.md`, Section 7, U16 and U17 included (`conflictC3I7Absorbing`, with
+  Q1, wave 5 below). All proved with standard axioms only; `FirstTheoremIP7S` and
+  `FirstTheoremIPRound` included (wave 4 below). Left of task 3.8:
+  the levels P, T and L, planned in `notes/phase-a-ptl-findings.md` (Lean steps W1 to W18, X1 to
+  X10; its points for the user are being asked); then tasks 3.4, 3.5 and 3.11 (plan, Phase A).
 - **Wave 5 of Phase A** (the user's choice, 17 December 2026: both at once): S3PTL wrote
   `notes/phase-a-ptl-findings.md` (done; notes only: the proofs by hand of the P, T, L statements
   and their first theorems, with Lean steps W1 to W18, X1 to X10). All statements hold as stated
   except `FindingT8bForms`, false (Section 4.3; counter-model checked by the main session against
   `SameHorizon`, `HasHorizon` and `prod_hasHorizon`); three docstring slips (`L = ρ T`) repaired.
-  Its three points for the user (Section 8) are being asked one by one. S3U16 proves `ConflictC3I7Absorbing` with Q1 (U17) and
-  what it needs on `absorbingDomain ℝ` (U16), stopping after the realisation layer if the route
-  exceeds 2 500 lines. Private briefs `brief-s3ptl.md`, `brief-s3u16.md`, `wave5-common.md`; if
-  cut off, their progress is in the private `drafts/task-s3ptl/`, `drafts/task-s3u16/`.
+  Its three points for the user (Section 8) are being asked one by one. S3U16 proved U16 and U17
+  (standard axioms): `conflictC3I7Absorbing`, the claim moved to
+  `SafeAgents/Power/Axioms/Conflicts.lean`, by a transfer to the Round domain instead of restating
+  P1 to P9 on the absorbing domain: `absorbModel` makes the goal's states terminal, `absorbExt` and
+  `absorbIP` read `C` and `I` through it, so (C2a) to (C5a), (I1a) to (I4a) and (I7-S) carry over
+  and the existing `ip7S_separable` applies (new `AbsorbRealise.lean`, `AbsorbIP.lean`; about 1 600
+  lines).
 - **Browser done** (agent BRW2): each declaration's whole source with names linked (from the
   `.ilean` references), a file view per module, "Arguments and result" with the roles of ruling
   102, docstrings rendered as Markdown; `scripts/check_argdocs.py` (`--counts`, `--file`,

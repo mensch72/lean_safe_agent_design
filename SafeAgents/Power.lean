@@ -28,5 +28,7 @@ import SafeAgents.Power.Axioms.Realise
 import SafeAgents.Power.Axioms.FirstGAC
 import SafeAgents.Power.Axioms.FirstIP
 import SafeAgents.Power.Axioms.FirstIP7S
+import SafeAgents.Power.Axioms.AbsorbRealise
+import SafeAgents.Power.Axioms.AbsorbIP
 import SafeAgents.Power.Axioms.TwoState
 import SafeAgents.Power.Axioms.Conflicts

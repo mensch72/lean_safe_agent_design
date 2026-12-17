@@ -75,28 +75,6 @@ theorem ConflictP8CoverageArch (K : Type) [Field K] [LinearOrder K] [IsStrictOrd
       AxiomP8o P (roundDomain K) := by
   sorry
 
-/-- **The conflict between (C3) and (I7) where goals are absorbing** [a sketch; stated, not
-claimed]: the same statement on the part of the Round domain with absorbing goals, where the
-conflict of `ConflictI7Coverage` does not arise and the strict part of (C3) is what (I7o)
-contradicts.  The named hypothesis Q1 (`QuasiArithRepSeq`, rule 8a) was added on 15 December 2026,
-since the only argument found uses it (`notes/phase-a-ip-findings.md`, Section 2.6); whether the
-statement holds without it is open.
-
-The claim has no parameters; inside it, the named hypothesis Q1 (`QuasiArithRepSeq`) comes first.
-Its conclusion: no capability `C` and individual power `I` on the part of the Round domain over ℝ
-with absorbing goals (`absorbingDomain`) satisfy (C1a) to (C6a), (CM), (I1a) to (I6a) and (I7o)
-together. -/
-def ConflictC3I7Absorbing : Prop :=
-  QuasiArithRepSeq → ¬ ∃ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ),
-    AxiomC1a C (absorbingDomain ℝ) ∧ AxiomC2a C (absorbingDomain ℝ) ∧
-    AxiomC3 C (absorbingDomain ℝ) ∧ AxiomC4a C (absorbingDomain ℝ) ∧
-    AxiomC5a C (absorbingDomain ℝ) ∧ AxiomC6a C (absorbingDomain ℝ) ∧
-    AxiomCM C (absorbingDomain ℝ) ∧
-    AxiomI1a C I (absorbingDomain ℝ) ∧ AxiomI2a C I (absorbingDomain ℝ) ∧
-    AxiomI3a C I (absorbingDomain ℝ) ∧ AxiomI4a C I (absorbingDomain ℝ) ∧
-    AxiomI5a C I (absorbingDomain ℝ) ∧ AxiomI6a C I (absorbingDomain ℝ) ∧
-    AxiomI7o I (absorbingDomain ℝ)
-
 end Conflict
 
 /-! ### The delay axioms on a domain with coverage -/
