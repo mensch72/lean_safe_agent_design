@@ -337,7 +337,7 @@ Format as in Section 9 of `notes/phase-a-gac-ip.md`; sizes are rough estimates o
 | Step | Declarations | Needs | Lines |
 |---|---|---|---|
 | U1 | `RoundModel.prod_wf`, `RoundModel.prod_stepLaw` (trial `sorry`s) [proved] | `Models/` | 204 |
-| U2 | `A`, `B`, `X` over `K`: `_wf`, `_adm`, one-shot, products at `(s, s)` (2.1) | U1 | 220 |
+| U2 | `A`, `B`, `X`: `_wf`, `_adm`, one-shot, products at `(s, s)` (2.1) [proved] | U1 | 531 |
 | U3 | trajectory laws over `K` (Section 5): trial lemmas, conditioning [proved] | `Models/` | 430 |
 | U4 | `jensen_pairs_unique`: `ip34E_mul_of_pairs` for any `g` with `g 0 = 0` [proved] | F2 | 87 |
 | U5 | `sumForm_common_generator`: common generator, 0 at a point (P3) [proved] | Mathlib | 102 |
@@ -348,7 +348,7 @@ Format as in Section 9 of `notes/phase-a-gac-ip.md`; sizes are rough estimates o
 | U10 | `PaperISatisfies`, `FindingIPPowerCounter`, `PaperICorrected`, `PaperIFailsI6n` | U6 | 300 |
 | U11 | `PaperIFails` | U6, U8 | 50 |
 | U12 | P1, P2, P4, P5 of Section 6 (`ip7SPhi`, zeros, replacement, `ψ`) [proved] | R3 | 545 |
-| U13 | P3: the form at level one | U4, U5, U12 | 160 |
+| U13 | P3: the form at level one (`ip7SPhi_levelOne`) [proved] | U4, U5, U12 | 442 |
 | U14 | P6 to P9 and `firstTheoremIP7S` | U12, U13 | 220 |
 | U15 | `logOuter_extension_of_multipliers`: step 3 of F4; F4 through it [proved] | F4 | 40 |
 | U16 | R1 to R3, V1 to V5 on the absorbing part of the domain [deferred] | R3, U1 | 600 |
@@ -426,6 +426,41 @@ pair of states of which neither is terminal, the zip is undone at the charged pa
 actions (both of length `n`), and two compositions are exchanged (Fubini; private helpers
 `prodWF_…`). The line count
 includes the docstrings of ruling 102.
+
+**Status of U13** (17 December 2026) [proved in Lean, standard axioms only], in
+`SafeAgents/Power/Axioms/FirstIP7S.lean` between P2 and P4, under Q1, (C2a), (C3), (C4a),
+(C5a), (I1a) to (I4a); (I7-S), (C1a) and (C6a) are not used. `ip7SPhi_levelOne` is P3 as stated:
+`f` continuous and strictly increasing on `S` with `f 0 = 0`, `F₁` continuous and strictly
+increasing on `[0, ∞)` (`Ici 0`), and `Φ(1 ::ₘ x) = F₁(∑ f(x))` for every multiset `x` on `S`.
+Public with it: `ip7S_realised_one_cons` (`1 ::ₘ x` is realised) and `ip7SPhi_one_cons_add_zeros`
+(`Φ(1 ::ₘ (x + 0ʲ)) = Φ(1 ::ₘ x)`). The proof follows P3 with three departures: the generator is
+made common by U5 (two entries exchanged), not by the mean over the cyclic shifts; of the glue
+only the direction from the size 3 to the size `n` is used (U4's hypothesis); and `F₁` is not
+glued from the `Fₙ`: `F₁ u = Φ(1 ::ₘ x)` for any `x` on `S` with `∑ f(x) = u`, well defined and
+strictly increasing because two profiles padded with zeros to one size `n ≥ 3` compare as their
+sums of `f` (P2), and continuous because on `[0, n f(γ)]` it is the outer function of the size
+`n`. The line count includes the docstrings of ruling 102.
+
+**Status of U2** (17 December 2026) [proved in Lean, standard axioms only], in the new file
+`SafeAgents/Power/Axioms/TwoState.lean` (imported by `SafeAgents/Power.lean`), over any ordered
+semiring. The states `TwoStateSt` (`s`, `t`) and the labels `TwoStateGoal` (`sOnly`, `tOnly`,
+`both`: the goals `{s}`, `{t}`, `{s, t}`), with one map of their sets for all models
+(`twoStateTarget`), so that the equal targets of (C1a) hold by `rfl`; `twoStateModel K goals`,
+and `A`, `B`, `X` as the abbreviations `twoStateA`, `twoStateB`, `twoStateX`.
+`twoStateModel_wf` and `twoStateModel_adm` (labels without repetition that cover both states),
+`twoStateA_wf` to `twoStateX_adm`, `twoStateModel_oneShotAt`, `twoStateModel_mem_goals`; from
+`s` under `unitPolicy` and `cond h g`: `twoStateModel_stepLaw` (the point mass at `t`),
+`twoStateModel_restLaw` (at `[t]`), `twoStateModel_reachProb` (1 if `s` or `t` lies in the set,
+0 otherwise) and `twoStateModel_valueLaw` (the point mass at the value at `t`, the form that
+`GACStep` reads). For the product of two of them under `prodPolicy unitPolicy unitPolicy`:
+`twoStateModel_prod_isPolicy`, `twoStateModel_prod_adm` (from the components' `WF`, by
+`prod_wf`), `twoStateModel_prod_terminal`, `twoStateModel_prod_target` (a pair goal is attained
+where both of its goals are), `twoStateModel_prod_mem_goals`, and at `(s, s)` the same four laws
+with `(t, t)` for `t` (`twoStateModel_prod_stepLaw` to `twoStateModel_prod_valueLaw`), computed
+directly, not through `prod_stepLaw`. Examples of the uses in U8 compile ((I7o) at `B × X`,
+`GACStep` at `B` and at `B × X`, (C1a) for `B`, `X` and for `B × B`, `B × X`, (C2a) at the pair
+goals, `capProfile` by `rfl`); they are not in the repository. The line count includes the
+docstrings of ruling 102.
 
 ## 8. Points for the user
 
