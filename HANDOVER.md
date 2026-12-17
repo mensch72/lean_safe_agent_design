@@ -14,6 +14,12 @@ Keep this file current: update it whenever the state changes, and push.
   of `FirstTheoremPRoundSum`, then `FirstTheoremPRoundMean`: steps (3) to (7) of the note's Section
   6.2), X8 (`FirstTheoremTRound`), X9 (lottery model), X10 (`FirstTheoremLRound`, the disjunction,
   and beside it with (L-RA) or (L-T4)); then tasks 3.4, 3.5 and 3.11 (plan, Phase A).
+- **Wave 7 of Phase A** (17 December 2026; private briefs `drafts/briefs-2026-12-17/wave7-common.md`
+  and `brief-s3pf.md` to `brief-s3pi.md`): S3PF (X6, the sufficiency of `FirstTheoremPRoundSum`,
+  then `…Mean`), S3PG (X8, `FirstTheoremTRound`, via a library theorem from `PPLogSumForm`), S3PH
+  (X9 lottery model, X10 `FirstTheoremLRound` with `…RA`, `…T4`, via a library theorem from the
+  forms of Proposition 5), S3PI (W17, `PaperL2bFails`). Open claims stay in the trial until proved.
+  Progress: private `drafts/task-s3pf/` to `task-s3pi/`.
 - **Wave 6 of Phase A** (17 December 2026; private briefs in `drafts/briefs-2026-12-17/`; done,
   `4c41a98` and the commit after it): the Lean steps of `notes/phase-a-ptl-findings.md`, Section 7.
   W1, W9 by the main session; S3PA W4, W7, W14 (`TForms.lean`); S3PB W2, W3, W5, W10 to W12
