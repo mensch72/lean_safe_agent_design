@@ -39,8 +39,10 @@ Keep this file current: update it whenever the state changes, and push.
   new `SafeAgents/Power/Axioms/TwoState.lean`; `339532a`). U8 proved by S3U8 (standard
   axioms): `conflictI7Core` and `ConflictI7Coverage`, `ConflictI7CoverageArch`, `ConflictC3I7`,
   moved to the new `SafeAgents/Power/Axioms/Conflicts.lean`. Running now: S3U14 (U14: P6 to P9,
-  `firstTheoremIP7S`, `firstTheoremIPRound`, in `FirstIP7S.lean`; private brief
-  `brief-s3u14.md`; if cut off, its progress is in the private `drafts/task-s3u14/`). Then U11; U6, U9, U10 later (order in
+  `firstTheoremIP7S`, `firstTheoremIPRound`, in `FirstIP7S.lean`) and S3U6 (U6, needed by U11:
+  the sum-form lemma of Section 4.1 for `ldSumIP`, new `Trial/Power/Axioms/SumForm.lean`);
+  private briefs `brief-s3u14.md`, `brief-s3u6.md`; if cut off, their progress is in the private
+  `drafts/task-s3u14/`, `drafts/task-s3u6/`. Then U11; U6, U9, U10 later (order in
   Section 7 of `notes/phase-a-ip-findings.md`).
 - **The retrofit of ruling 102 is done** (17 December 2026): every declaration of `SafeAgents`
   (the frozen core included, docstrings only) and `Trial` has a docstring that says what it is
