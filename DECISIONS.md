@@ -2542,6 +2542,18 @@ without the separable form as a hypothesis. Applied: stated in
 `firstTheoremIPRound_of_IP7S : FirstTheoremIP7S → FirstTheoremIPRound` (standard axioms); it is
 proved once `FirstTheoremIP7S` is (U12 to U14). The user asked not to launch the next wave now.
 
+### Ruling 104. On the Tick domain the level-C form is selected by waits of a random duration (point 1 of Section 6 of `notes/phase-a-level-c-selection.md`)
+
+Ruled on 17 December 2026. Shown that on the Tick domain sure waits of durations 0 and 1 give
+(CD-t) only `f(φ u) = a f(u)`, which a log-periodic `f` meets (`FindingCDtTickNotPow`, by hand),
+the user chose option (a): on the Tick domain (CD-t) is read for waits of a random duration,
+independent of the rest (a chance step of duration 0 to a wait of one unit or none), the factor
+depending only on the law of the wait; a new code, (CD-tr). Its factors `1 − q (1 − a)` fill
+`[a, 1]`, which is meant to give the power form [a sketch]. The axiom, the claim that the level C
+with (CD-tr) gives `TickGACPowForm`, its verdicts and the four Tick statements restated with it
+come to the user's review (rule 37); (CD-t) stays as stated on the SemiMarkov domain. Points 2 to
+4 of that Section stay open.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
