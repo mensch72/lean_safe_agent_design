@@ -2,6 +2,7 @@ import SafeAgents.Power.Axioms.Conflicts
 import SafeAgents.Power.Axioms.Findings
 import SafeAgents.Power.Axioms.TForms
 import SafeAgents.Power.Axioms.ProdStatic
+import SafeAgents.Power.Axioms.L2b
 import Trial.Power.Axioms.FirstTheorems
 import Trial.Power.Axioms.PaperC
 import Trial.Power.Axioms.PaperP
@@ -19,7 +20,8 @@ the EMPO paper's objects (`paperC`, `paperIP`, `counterI`, `paperPP`, `counterP`
 (steps U10 and U11 of `notes/phase-a-ip-findings.md`), `FindingPPExpCounter`,
 `FindingP5eExcludesCounter`, `PaperPSatisfies` and `PaperPFails` (steps W11 and W12 of
 `notes/phase-a-ptl-findings.md`), `PaperPCorrected` with `paperIP_prodStatic` (step W13),
-`PaperTLCorrected` (step W15) and `paperL3bFails` (step W16).
+`PaperTLCorrected` (step W15), `paperL3bFails` (step W16) and `paperL2bFails` with
+`PaperTL2bForms` (step W17).
 
 The results that the derivations by hand of part (e) report, as statements on the abstract
 objects.  A tag says how each is known: **[read]** (seen by reading the formula), **[by hand]**
@@ -1264,15 +1266,250 @@ theorem PaperTLCorrected :
       (List.cons_ne_nil _ _) (fun h hh => by rw [List.mem_singleton.1 hh]) s₁,
       prodStatic_paperLP_static hγ0 hγ1 hζ hA₂ hst t₂]
 
-/-- **The EMPO paper's long-term power fails (L2b)** [a sketch; stated, not claimed]: a branch
-of probability `ε` with many humans of power `0` moves `E 2^(−ρT)` by an unbounded amount, and
-`RoundModel.addGoal` and `addHuman` realise such laws.
+/-- **The EMPO paper's long-term power fails (L2b)** [proved in Lean as `paperL2bFails`;
+`notes/phase-a-ptl-findings.md`, Section 5.6]: a branch of probability `ε` with many humans of
+power `0` moves `E 2^(−ρT)` by an unbounded amount, and the models `M(n, k, ε)` (`l2bModel`)
+realise such laws.
 
 The claim has no parameters; inside it, for all parameters in the paper's ranges (`PaperRange`),
 its conclusion is that `paperLP` fails (L2b) with `paperTP` on the Round domain over ℝ. -/
 def PaperL2bFails : Prop :=
   ∀ γh ζ ξ γr η ρ : ℝ, PaperRange γh ζ ξ γr η ρ →
     ¬ AxiomL2b (paperTP γh ζ ξ γr η) (paperLP γh ζ ξ γr η ρ) (roundDomain ℝ)
+
+/-! The EMPO paper's objects in the models `M(n, k, ε)` (step W17 of
+`notes/phase-a-ptl-findings.md`, Section 5.6), for `paperL2bFails`. -/
+
+/-- **The EMPO paper's individual power in `M(n, k, ε)`**: for `0 ≤ ε ≤ 1` and `ζ ≠ 0`, every
+human has the power `ld(k + 1)` at `r` and `a` (all `k + 1` goals contain the state, so every
+capability is 1, `paperC_target`) and `ld 1 = 0` at `b` (terminal, in the goal `{r, a, b}` only;
+`paperC_terminal`, `0^ζ = 0`).
+
+* `γh`: the human's discount factor (implicit)
+* `ζ`: the exponent of the capability (implicit)
+* `hζ`: `ζ ≠ 0`
+* `n`, `k`: the parameters of the model (implicit)
+* `ε`: the probability of the far branch (implicit)
+* `hε0`: `0 ≤ ε`
+* `hε1`: `ε ≤ 1`
+* `h`: the human
+* `x`: the state
+
+The result is `I^E_h(x) = ld (if x = b then 1 else k + 1)` in `l2bModel ℝ n k ε` under
+`unitPolicy`. -/
+private theorem l2bPaperIP {γh ζ : ℝ} (hζ : ζ ≠ 0) {n k : ℕ} {ε : ℝ} (hε0 : 0 ≤ ε)
+    (hε1 : ε ≤ 1) (h : Fin (n + 1)) (x : L2bState) :
+    (paperIP γh ζ).val (l2bModel ℝ n k ε) unitPolicy h x =
+      Real.logb 2 (if x = .b then 1 else (k : ℝ) + 1) := by
+  have hA := l2bModel_adm (K := ℝ) (n := n) (k := k) hε0 hε1
+  show Real.logb 2 (((l2bModel ℝ n k ε).goals h).map fun g =>
+    ((paperC γh).val (l2bModel ℝ n k ε) unitPolicy h g x) ^ ζ).sum = _
+  have hC : ∀ g ∈ (l2bModel ℝ n k ε).goals h,
+      ((paperC γh).val (l2bModel ℝ n k ε) unitPolicy h g x) ^ ζ =
+        if l2bTarget g x then 1 else 0 := by
+    intro g hg
+    cases ht : l2bTarget g x
+    · have hb : x = .b := by cases g <;> cases x <;> simp_all [l2bTarget]
+      subst hb
+      rw [paperC_terminal rfl ht, Real.zero_rpow hζ]
+      rfl
+    · rw [paperC_target hA hg ht, Real.one_rpow]
+      rfl
+  rw [List.map_congr_left hC]
+  show Real.logb 2 ((none :: (List.finRange k).map some).map fun g =>
+    if l2bTarget g x then (1 : ℝ) else 0).sum = _
+  have hs : ((fun g => if l2bTarget g x then (1 : ℝ) else 0) ∘ some : Fin k → ℝ) =
+      fun _ => if x = .b then 0 else 1 := by
+    funext i
+    cases x <;> simp [l2bTarget]
+  rw [List.map_cons, List.sum_cons, List.map_map, hs, List.map_const', List.sum_replicate,
+    List.length_finRange, nsmul_eq_mul]
+  cases x <;> simp [l2bTarget, add_comm]
+
+/-- **The EMPO paper's aggregate in `M(n, k, ε)`** with all `n + 1` humans counted: the powers
+are the same for every human (`l2bPaperIP`), so `P^E = −ld((n + 1) 2^(−ξ I^E)) =
+ξ I^E − ld(n + 1)`: `ξ ld(k + 1) − ld(n + 1)` at `r` and `a`, `−ld(n + 1)` at `b`.
+
+* `γh`: the human's discount factor (implicit)
+* `ζ`: the exponent of the capability (implicit)
+* `ξ`: the weight of individual power (implicit)
+* `hζ`: `ζ ≠ 0`
+* `n`, `k`: the parameters of the model (implicit)
+* `ε`: the probability of the far branch (implicit)
+* `hε0`: `0 ≤ ε`
+* `hε1`: `ε ≤ 1`
+* `x`: the state
+
+The result is `P^E(x) = ξ ld (if x = b then 1 else k + 1) − ld(n + 1)` in `l2bModel ℝ n k ε`
+under `unitPolicy`, with `who = List.finRange (n + 1)`. -/
+private theorem l2bPaperPP {γh ζ ξ : ℝ} (hζ : ζ ≠ 0) {n k : ℕ} {ε : ℝ} (hε0 : 0 ≤ ε)
+    (hε1 : ε ≤ 1) (x : L2bState) :
+    (paperPP γh ζ ξ).val (l2bModel ℝ n k ε) unitPolicy (List.finRange (n + 1)) x =
+      ξ * Real.logb 2 (if x = .b then 1 else (k : ℝ) + 1) - Real.logb 2 ((n : ℝ) + 1) := by
+  show -Real.logb 2 (((List.finRange (n + 1)).map fun h =>
+    (2 : ℝ) ^ (-(ξ * (paperIP γh ζ).val (l2bModel ℝ n k ε) unitPolicy h x))).sum) = _
+  simp only [l2bPaperIP hζ hε0 hε1]
+  rw [List.map_const', List.sum_replicate, List.length_finRange, nsmul_eq_mul,
+    Real.logb_mul (by positivity) (Real.rpow_pos_of_pos two_pos _).ne',
+    Real.logb_rpow two_pos (by norm_num)]
+  push_cast
+  ring
+
+/-- **The EMPO paper's trajectory-specific power on the plays `r, [x]` of `M(n, k, ε)`**:
+`T^E(r, [x]) = −ld(2^(−η P^E(r)) + γ_r 2^(−η P^E(x)))`, with all `n + 1` humans counted.
+
+* `γh`, `ζ`, `ξ`, `γr`, `η`: the parameters of `paperTP`
+* `n`, `k`, `ε`: the parameters of the model
+* `x`: the second state of the trajectory
+
+The result is that equation, in `l2bModel ℝ n k ε` under `unitPolicy`. -/
+private theorem l2bPaperTP (γh ζ ξ γr η : ℝ) (n k : ℕ) (ε : ℝ) (x : L2bState) :
+    (paperTP γh ζ ξ γr η).val (l2bModel ℝ n k ε) unitPolicy (List.finRange (n + 1)) .r [x] =
+      -Real.logb 2 ((2 : ℝ) ^ (-(η * (paperPP γh ζ ξ).val (l2bModel ℝ n k ε) unitPolicy
+          (List.finRange (n + 1)) .r)) +
+        γr * (2 : ℝ) ^ (-(η * (paperPP γh ζ ξ).val (l2bModel ℝ n k ε) unitPolicy
+          (List.finRange (n + 1)) x))) := by
+  show -Real.logb 2 (discSum γr ([(paperPP γh ζ ξ).val (l2bModel ℝ n k ε) unitPolicy
+      (List.finRange (n + 1)) .r, (paperPP γh ζ ξ).val (l2bModel ℝ n k ε) unitPolicy
+      (List.finRange (n + 1)) x].map fun x => (2 : ℝ) ^ (-(η * x)))) = _
+  simp [discSum]
+
+/-- **The two atoms of the law of `T^E` at `r` in `M(n, k, ε)`** (Section 5.6 of the note): with
+`p = ξ ld(k + 1) − ld(n + 1)` the aggregate at `r` and `a` (`l2bPaperPP`), the main atom is
+`X = T^E(r, [a]) = −ld((1 + γ_r) 2^(−ηp)) = −ld(1 + γ_r) + ηp`, and the far atom
+`Y = T^E(r, [b]) ≤ −ld(γ_r 2^(η ld(n + 1))) = −ld γ_r − η ld(n + 1)`.
+
+* `γh`, `ζ`, `ξ`, `γr`, `η`: the parameters of `paperTP` (implicit)
+* `hζ`: `ζ ≠ 0`
+* `hγr`: `0 < γr`
+* `n`, `k`: the parameters of the model (implicit)
+* `ε`: the probability of the far branch (implicit)
+* `hε0`: `0 ≤ ε`
+* `hε1`: `ε ≤ 1`
+
+The result is the conjunction of the equation for `X` and the bound for `Y`, in
+`l2bModel ℝ n k ε` under `unitPolicy` with `who = List.finRange (n + 1)`. -/
+private theorem l2bPaperXY {γh ζ ξ γr η : ℝ} (hζ : ζ ≠ 0) (hγr : 0 < γr) {n k : ℕ} {ε : ℝ}
+    (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1) :
+    (paperTP γh ζ ξ γr η).val (l2bModel ℝ n k ε) unitPolicy (List.finRange (n + 1)) .r [.a] =
+        -Real.logb 2 (1 + γr) +
+          η * (ξ * Real.logb 2 ((k : ℝ) + 1) - Real.logb 2 ((n : ℝ) + 1)) ∧
+      (paperTP γh ζ ξ γr η).val (l2bModel ℝ n k ε) unitPolicy (List.finRange (n + 1)) .r [.b] ≤
+        -Real.logb 2 γr - η * Real.logb 2 ((n : ℝ) + 1) := by
+  have hP := l2bPaperPP (γh := γh) (ξ := ξ) (n := n) (k := k) hζ hε0 hε1
+  rw [l2bPaperTP, l2bPaperTP, hP, hP, hP]
+  simp only [reduceCtorEq, ↓reduceIte, Real.logb_one, mul_zero, zero_sub]
+  set p := ξ * Real.logb 2 ((k : ℝ) + 1) - Real.logb 2 ((n : ℝ) + 1)
+  have he : ∀ z : ℝ, 0 < (2 : ℝ) ^ z := fun z => Real.rpow_pos_of_pos two_pos z
+  constructor
+  · rw [show (2 : ℝ) ^ (-(η * p)) + γr * (2 : ℝ) ^ (-(η * p)) = (1 + γr) * (2 : ℝ) ^ (-(η * p))
+      by ring, Real.logb_mul (by linarith) (he _).ne', Real.logb_rpow two_pos (by norm_num)]
+    ring
+  · have hle : γr * (2 : ℝ) ^ (-(η * -Real.logb 2 ((n : ℝ) + 1))) ≤
+        (2 : ℝ) ^ (-(η * p)) + γr * (2 : ℝ) ^ (-(η * -Real.logb 2 ((n : ℝ) + 1))) := by
+      linarith [he (-(η * p))]
+    have := Real.logb_le_logb_of_le one_lt_two (mul_pos hγr (he _)) hle
+    rw [Real.logb_mul hγr.ne' (he _).ne', Real.logb_rpow two_pos (by norm_num)] at this
+    linarith
+
+/-- **The EMPO paper's `T` realises far atoms below `δ_τ₀`**, `τ₀ = −ld(1 + γ_r)` (Section 5.6
+of the note), for every `L`: `δ_τ₀` is the law at `r` in `M(0, 0, 0)` (`X = τ₀`), and for
+`δ > 0` the mass `ε = min(δ, 1/2)` and, for every bound `B`, the counts of `l2b_counts` (with
+`δ/η`) give `|X − τ₀| = η|p| < δ` and `Y ≤ −ld γ_r − η ld(n + 1) ≤ B` (`l2bPaperXY`).
+
+* `γh`, `ζ`, `ξ`, `γr`, `η`, `ρ`: the paper's parameters (implicit)
+* `hR`: `PaperRange γh ζ ξ γr η ρ`
+* `L`: the object of long-term aggregate power on the Round domain over ℝ
+
+The result is the conjunction: `LPAt (paperTP γh ζ ξ γr η) L (roundDomain ℝ) δ_τ₀ v₀` with `v₀`
+the value of `L` at `r` in `M(0, 0, 0)`, and `FarAtomsBelow (paperTP γh ζ ξ γr η) L
+(roundDomain ℝ) τ₀`. -/
+private theorem l2bPaperFar {γh ζ ξ γr η ρ : ℝ} (hR : PaperRange γh ζ ξ γr η ρ)
+    (L : RoundLPObject ℝ) :
+    LPAt (paperTP γh ζ ξ γr η) L (roundDomain ℝ) (Finsupp.single (-Real.logb 2 (1 + γr)) 1)
+        (L.val (l2bModel ℝ 0 0 0) unitPolicy (List.finRange 1) .r) ∧
+      FarAtomsBelow (paperTP γh ζ ξ γr η) L (roundDomain ℝ) (-Real.logb 2 (1 + γr)) := by
+  obtain ⟨-, -, hζ1, hξ, hγr, -, hη, -⟩ := hR
+  have hζ : ζ ≠ 0 := by positivity
+  constructor
+  · have h := l2bModel_lpAt (paperTP γh ζ ξ γr η) L 0 0 (le_refl (0 : ℝ)) zero_le_one
+    rw [(l2bPaperXY (n := 0) (k := 0) hζ hγr (le_refl 0) zero_le_one).1] at h
+    simpa using h
+  · intro δ hδ
+    refine ⟨min δ (1 / 2), lt_min hδ (by norm_num), min_le_left _ _,
+      (min_le_right _ _).trans (by norm_num), fun B => ?_⟩
+    obtain ⟨n, k, hnk, hB⟩ := l2b_counts hξ (div_pos hδ hη) ((-Real.logb 2 γr - B) / η)
+    have hε0 : (0 : ℝ) ≤ min δ (1 / 2) := (lt_min hδ (by norm_num)).le
+    have hε1 : min δ (1 / 2) ≤ (1 : ℝ) := (min_le_right _ _).trans (by norm_num)
+    obtain ⟨hX, hY⟩ := l2bPaperXY (γh := γh) (ξ := ξ) (η := η) (n := n) (k := k) hζ hγr hε0 hε1
+    have hlp := l2bModel_lpAt (paperTP γh ζ ξ γr η) L n k hε0 hε1
+    rw [add_comm] at hlp
+    refine ⟨_, _, _, ?_, ?_, hlp⟩
+    · rw [hX, add_sub_cancel_left, abs_mul, abs_of_pos hη]
+      rw [abs_sub_comm] at hnk
+      calc η * |ξ * Real.logb 2 ((k : ℝ) + 1) - Real.logb 2 ((n : ℝ) + 1)| < η * (δ / η) :=
+            mul_lt_mul_of_pos_left hnk hη
+        _ = δ := by field_simp
+    · rw [div_le_iff₀ hη] at hB
+      linarith
+
+/-- **The EMPO paper's long-term power has the third form of Proposition 6** with `λ = 1`, on
+realised pairs: `L^E = −ld E 2^(−ρ T^E)`, and the expectation over the trajectories is that
+over the law of `T^E` (`FinDist.expect_toFinsupp`, `FinDist.expect_map`).
+
+* `γh`, `ζ`, `ξ`, `γr`, `η`: the parameters of `paperTP`
+* `ρ`: the weight of trajectory power (implicit)
+* `hρ`: `0 < ρ`
+
+The result is `LPThirdForm (paperTP γh ζ ξ γr η) (paperLP γh ζ ξ γr η ρ) (roundDomain ℝ)`. -/
+private theorem l2bPaperThird (γh ζ ξ γr η : ℝ) {ρ : ℝ} (hρ : 0 < ρ) :
+    LPThirdForm (paperTP γh ζ ξ γr η) (paperLP γh ζ ξ γr η ρ) (roundDomain ℝ) := by
+  refine ⟨1, ρ, one_ne_zero, hρ, ?_⟩
+  rintro ℓ v ⟨n, St, Ar, Ah, Γ, M, π, who, s, -, -, -, hℓ, rfl⟩
+  rw [← hℓ]
+  beta_reduce
+  rw [one_mul]
+  show -Real.logb 2 ((M.restLaw π M.joint s).expect fun rest =>
+    (2 : ℝ) ^ (-(ρ * (paperTP γh ζ ξ γr η).val M π who s rest))) = _
+  rw [valueLaw, show ∀ μ : Meas ℝ ℝ, (μ.sum fun x w => w * (2 : ℝ) ^ (-(ρ * x))) =
+    Meas.expect μ fun x => (2 : ℝ) ^ (-(ρ * x)) from fun _ => rfl, FinDist.expect_toFinsupp,
+    FinDist.expect_map]
+
+/-- **With the EMPO paper's `T`, (L2b) excludes the first and the third form of Proposition 6**
+(ruling 112; `notes/phase-a-ptl-findings.md`, Section 5.6; proved): on the Round domain over ℝ
+the models `M(n, k, ε)` (`l2bModel`) realise far atoms below `δ_τ₀`, `τ₀ = −ld(1 + γ_r)`
+(`l2bPaperFar`), and `FindingL2bForms` applies, for every `L`.
+
+* `γh`: the human's discount factor
+* `ζ`: the exponent of the capability
+* `ξ`: the weight of individual power
+* `γr`: the robot's discount factor
+* `η`: the weight of present power
+* `ρ`: the weight of trajectory power; the unnamed hypothesis after it is
+  `PaperRange γh ζ ξ γr η ρ`
+* `L`: the object of long-term aggregate power on the Round domain over ℝ; the unnamed
+  hypothesis after it is that `L` has the first or the third form against `paperTP`
+
+The result is that `L` and `paperTP γh ζ ξ γr η` fail (L2b) on the Round domain over ℝ. -/
+theorem PaperTL2bForms :
+    ∀ γh ζ ξ γr η ρ : ℝ, PaperRange γh ζ ξ γr η ρ → ∀ L : RoundLPObject ℝ,
+      LPFirstForm (paperTP γh ζ ξ γr η) L (roundDomain ℝ) ∨
+        LPThirdForm (paperTP γh ζ ξ γr η) L (roundDomain ℝ) →
+      ¬ AxiomL2b (paperTP γh ζ ξ γr η) L (roundDomain ℝ) := by
+  intro γh ζ ξ γr η ρ hR L
+  obtain ⟨h₀, hfar⟩ := l2bPaperFar hR L
+  exact (FindingL2bForms _ _ _ _ _ h₀).1 hfar
+
+/-- **`PaperL2bFails` holds** [proved in Lean; `notes/phase-a-ptl-findings.md`, Section 5.6]: in
+the models `M(n, k, ε)` (`l2bModel`) the laws `(1 − ε) δ_X + ε δ_Y` of `T^E` at `r` are within
+`δ` of `δ_τ₀` (`l2b_nearLaw`), `τ₀ = −ld(1 + γ_r)`, for `|X − τ₀| < δ` and `ε ≤ δ`, while
+`L^E ≤ −ld ε + ρ Y` and `Y ≤ −ld γ_r − η ld(n + 1)` go to `−∞` with the number of humans; so
+the continuity part of (L2b) fails at `δ_τ₀`. `paperLP` has the third form of Proposition 6
+(`l2bPaperThird`), and `PaperTL2bForms` applies.
+
+It has no parameters; the result is `PaperL2bFails`. -/
+theorem paperL2bFails : PaperL2bFails := fun γh ζ ξ γr η ρ hR =>
+  PaperTL2bForms γh ζ ξ γr η ρ hR _ (Or.inr (l2bPaperThird γh ζ ξ γr η hR.2.2.2.2.2.2.2))
 
 /-! The EMPO paper's objects in the models `M(q)` (step W16 of `notes/phase-a-ptl-findings.md`,
 Section 5.5), for `paperL3bFails`. -/

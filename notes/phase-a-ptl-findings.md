@@ -544,7 +544,7 @@ trial.
 | W14 | values at terminal states (5.1); `PaperTLFail`, `PaperTLTerminal` [proved] | W1, W4 | 346 |
 | W15 | `prodStatic_restLaw` (library); `PaperTLCorrected` (trial) [proved] | W13 | 480 |
 | W16 | `M(q)`, `ConflictL3bRaises` (library); `paperL3bFails` (trial) [proved] | – | 550 |
-| W17 | `M(n, k, ε)`, limits; `PaperL2bFails` as a theorem (trial; optional) | W1 | 400 |
+| W17 | `M(n, k, ε)`, limits; `PaperL2bFails` as a theorem (trial; optional) [proved] | W1 | 741 |
 | W18 | `FindingT8bForms` as decided (point 1; library); ruling 112 [proved] | W1 | 1217 |
 | X1 | shift lemma (`Steps.lean`) [proved] | F3 | 108 |
 | X2 | translation step (`Translation.lean`) [proved] | F3 | 357 |
@@ -735,6 +735,29 @@ the sum form: without (P4a) the mean form (`firstPRoundSum_indep_mean`), without
 the sum form (`firstPRoundSum_indep_kink`), without (P8-S) the sum form plus a constant
 (`firstPRoundSum_indep_shift`); without (P3a), the `θ`-model, [by hand]. Every theorem uses the
 standard axioms only.
+
+**Status of W17** (17 December 2026) [proved in Lean, standard axioms only]. The limits and the
+Lévy bound of 5.6 were checked by hand first and hold as sketched. In the new file
+`SafeAgents/Power/Axioms/L2b.lean` (imported by `SafeAgents/Power.lean`): `L2bState`,
+`l2bTarget`, `l2bModel` (`M(n, k, ε)`, with `n + 1` humans), `l2bModel_wf`, `…_adm`,
+`…_restLaw`, `…_valueLaw`, `…_lpAt`; `l2b_counts`, in place of the limits (`ld(n + 1)` within
+`δ` of `ξ ld(k + 1)` and beyond any bound); `l2b_nearLaw` (`(1 − ε) δ_x + ε δ_y` is within `δ`
+of `δ_x₀` for `|x − x₀| < δ`, `0 ≤ ε ≤ δ`); and, by ruling 112, `FarAtomsBelow`,
+`FarAtomsAbove` and the finding `FindingL2bForms`: where `δ_x₀` and laws `(1 − ε) δ_x + ε δ_y`
+with `x` near `x₀`, `ε` small and fixed and `y` beyond every bound below (above) are realised,
+(L2b) excludes the first and the third (the first and the second) form of Proposition 6, for
+every `λ ≠ 0`. In the trial: `PaperTL2bForms` (with the paper's `T` the models realise far atoms
+below `δ_τ₀`, `τ₀ = −ld(1 + γ_r)`, so (L2b) excludes the first and the third form for every
+`L`) and `theorem paperL2bFails : PaperL2bFails`, through the private `l2bPaperIP`, `…PP`,
+`…TP`, `…XY`, `l2bPaperFar` and `l2bPaperThird` (`paperLP` has the third form with `λ = 1`); the
+docstring of `PaperL2bFails` changed in status. Departures from 5.6: the `k` goals are `{r, a}`,
+not `{a}`, so every capability at `r` and `a` is 1 and `T(r, [a]) = τ₀ + η(ξ ld(k + 1) −
+ld(n + 1))` exactly; `ε` is fixed before the counts, in place of `ε_n = n^(−ηρ/2)`; the base law
+`δ_τ₀` is that of `M(0, 0, 0)`, not of `A`. Of `PaperRange`, `paperL2bFails` uses `ζ ≠ 0`,
+`ξ > 0`, `γ_r > 0`, `η > 0` and `ρ > 0`. That the paper's `T` realises far atoms above as well
+(goals `{r, b}` in number beyond `(n + 1)^(1/ξ)` send `Y` to `+∞` with `X` near `τ₀`), so that
+(L2b) excludes the second form with it too, is [by hand] only. The line counts include the
+docstrings of ruling 102.
 
 ## 8. Points for the user
 

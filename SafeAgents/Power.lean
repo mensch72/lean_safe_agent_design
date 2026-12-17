@@ -41,3 +41,4 @@ import SafeAgents.Power.Axioms.TForms
 import SafeAgents.Power.Axioms.Conflicts
 import SafeAgents.Power.Axioms.ProdStatic
 import SafeAgents.Power.Axioms.RestLaw
+import SafeAgents.Power.Axioms.L2b
