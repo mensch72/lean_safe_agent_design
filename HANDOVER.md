@@ -21,8 +21,9 @@ Keep this file current: update it whenever the state changes, and push.
   `Operations`, `TickModel`, `SemiMarkovModel`, the readings, `Bases`); S3QC, task 3.11 (a) to (c);
   S3QD, task 3.11 (d), (e) and an instance for `firstL_forms_not_selected`; S3QE, task 3.5 (goals),
   specification first; S3QF, the note `notes/phase-a-g-semimarkov.md` (step (g) and the SemiMarkov
-  statements). Agents do not commit in the public repository; the main session gates, commits and
-  updates the registers per report. After a usage-limit stop, resume each agent by message once the
+  statements); added later, S3QG, the repair of the level-C readings at dead ends (private brief
+  `brief-s3qg.md`). Agents do not commit in the public repository; the main session gates, commits
+  and updates the registers per report. After a usage-limit stop, resume each agent by message once the
   limit resets. Done: S3QF, the note `notes/phase-a-g-semimarkov.md` (by hand; 21 Lean steps, about
   6,000 lines; critical path Y2, Y4, Y6, Y7, Y9, Y10; expected to fail: `SMFirstTheoremTEv` without
   (T8-SC-Ev), and the additivity of I over products on 𝒟₀; `SMFirstTheoremPMean` expected to hold,
