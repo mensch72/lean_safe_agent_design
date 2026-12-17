@@ -33,8 +33,8 @@ Keep this file current: update it whenever the state changes, and push.
   `#check @Name` shows (a `def` takes a section instance only if it uses it; a theorem takes those
   whose variables it mentions, unless `omit`); instance entries in source spelling; `∀`-bound
   variables get entries; generated declarations are exempt; an argument without a name is
-  described in prose; an `example` gets a docstring without a list. These lines for ruling 102
-  await the user's decision. Measure with `tools/browser/build.py --out <dir>` (not in a worktree
+  described in prose; an `example` gets a docstring without a list. Recorded under ruling 102
+  (approved 17 December 2026). Measure with `tools/browser/build.py --out <dir>` (not in a worktree
   that is reset), then `scripts/check_argdocs.py --decls <dir>/decls.json --counts`. New code
   follows ruling 102 at once. Points the agents marked [inferred] in docstrings await a reader.
 - **Done:** ruling 103, `FirstTheoremIPRound` stated (trial) with its proof from `FirstTheoremIP7S`.

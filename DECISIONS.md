@@ -2500,6 +2500,26 @@ names linked from the compiler's `.ilean` references, the module file view, and 
 result" with the roles of ruling 102 (fallback: the type head's docstring, marked); docstrings are
 rendered as Markdown; `scripts/check_argdocs.py` lists the parameters without an entry.
 
+Applied (15 to 17 December 2026, agents DOC1 to DOC8, DOCFIX, DOCFIN; batches 1 to 9, `3528e4e`
+to `1ed81e5`, each through the gate, and `scripts/check_doc_only.py` finding no code change):
+every declaration of `SafeAgents` (the frozen core included) and `Trial` has the list and the
+sentence on the result; of 27,997 arguments only the 83 of 24 generated declarations have no
+entry, and no entry names an argument that does not exist.
+
+Practice, approved by the user on 17 December 2026 ("sure"):
+
+- The list names exactly the arguments `#check @Name` shows, in their order. A `def` takes a
+  section instance only if its type or body uses it; a theorem takes every section instance whose
+  variables its statement mentions, unless `omit`.
+- An instance entry is written in its source spelling (`` `[NeZero (1 : K)]` ``,
+  `` `[DecidablePred (· ∈ Z₁)]` ``); the browser's parser matches it to the printed form.
+- Variables bound by a leading `∀` in a theorem's statement are arguments and get entries.
+- Generated declarations (`ext`, `ext_iff`, derived instances) cannot carry docstrings and are
+  exempt.
+- An argument that `#check` shows without a name (`_`, a plain arrow) gets no list item; the prose
+  says what it is and whether it is read.
+- An `example` gets a docstring with the sentence on the result and no list.
+
 ### Ruling 103. A combined first theorem of IP on the Round domain (point 3 of Section 8 of `notes/phase-a-ip-findings.md`)
 
 Ruled on 15 December 2026. The user chose S3N's recommendation (a): `FirstTheoremIPRound`, parts 1
