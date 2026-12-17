@@ -28,3 +28,4 @@ import SafeAgents.Power.Axioms.Realise
 import SafeAgents.Power.Axioms.FirstGAC
 import SafeAgents.Power.Axioms.FirstIP
 import SafeAgents.Power.Axioms.FirstIP7S
+import SafeAgents.Power.Axioms.TwoState

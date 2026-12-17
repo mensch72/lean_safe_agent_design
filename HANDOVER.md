@@ -33,11 +33,12 @@ Keep this file current: update it whenever the state changes, and push.
   reports its variants, the paper discusses them, society chooses; a focus drops no variant).
   (CR-t) read in one situation added beside the reading with two (`43651dd`).
 - **Wave 4 of Phase A, critical path only** (the user's choice, 17 December 2026): agents S3U2
-  (U2, new `SafeAgents/Power/Axioms/TwoState.lean`) and S3U13 (U13, P3 in `FirstIP7S.lean`)
-  were launched; private briefs `brief-s3u2.md`, `brief-s3u13.md`, `wave4-common.md`. U13 proved
-  (`ip7SPhi_levelOne`, standard axioms; `F₁` defined from `Φ` directly). Then U8 and
-  U14 (`firstTheoremIP7S`, hence `FirstTheoremIPRound`); U6, U9, U10, U11 later. Later waves: U2, U6, U9, U10, U13, then U8, U14, then U11
-  (order in Section 7 of `notes/phase-a-ip-findings.md`).
+  (U2) and S3U13 (U13) ran; private briefs `brief-s3u2.md`, `brief-s3u13.md`, `wave4-common.md`.
+  Both proved, standard axioms only: U13 (`ip7SPhi_levelOne`, P3; `F₁` defined from `Φ`
+  directly; `de6f6ea`) and U2 (the two-state models `A`, `B`, `X` of (I7) and their products,
+  new `SafeAgents/Power/Axioms/TwoState.lean`). Next on the critical path: U8 (needs U2) and
+  U14 (needs U12, U13; gives `firstTheoremIP7S`, hence `FirstTheoremIPRound`); then U11. U6,
+  U9, U10 later (order in Section 7 of `notes/phase-a-ip-findings.md`).
 - **The retrofit of ruling 102 is done** (17 December 2026): every declaration of `SafeAgents`
   (the frozen core included, docstrings only) and `Trial` has a docstring that says what it is
   mathematically, one list item per argument with its role, and "The result is …"; every field

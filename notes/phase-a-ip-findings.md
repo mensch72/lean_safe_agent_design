@@ -361,7 +361,8 @@ lines without U16 and U17.
 Where each lives (rule 37: trial while a declaration names `paperC`, `paperI`, `ldSumIP`, …, until
 Phase B; library once proved otherwise):
 - U1: `SafeAgents/Models/Domains/Operations.lean`, beside `prod`; the trial statements go.
-- U2, U7, U8, U9: `SafeAgents/Power/Axioms/Findings.lean` (or a new `Conflicts.lean` beside it);
+- U2: `SafeAgents/Power/Axioms/TwoState.lean` (done).
+- U7, U8, U9: `SafeAgents/Power/Axioms/Findings.lean` (or a new `Conflicts.lean` beside it);
   the proved statements leave `Trial/Power/Axioms/Findings.lean`. U3 in
   `SafeAgents/Power/Axioms/Realise.lean`, beside `stepLaw_rank_lt`; the trial `PaperC.lean` then
   uses it.
