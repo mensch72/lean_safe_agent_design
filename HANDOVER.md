@@ -19,7 +19,11 @@ Keep this file current: update it whenever the state changes, and push.
   then `…Mean`), S3PG (X8, `FirstTheoremTRound`, via a library theorem from `PPLogSumForm`), S3PH
   (X9 lottery model, X10 `FirstTheoremLRound` with `…RA`, `…T4`, via a library theorem from the
   forms of Proposition 5), S3PI (W17, `PaperL2bFails`). Open claims stay in the trial until proved.
-  Progress: private `drafts/task-s3pf/` to `task-s3pi/`.
+  Progress: private `drafts/task-s3pf/` to `task-s3pi/`. Done so far: S3PI, W17 (`paperL2bFails`;
+  beside it `FindingL2bForms`, `PaperTL2bForms`; `fc2f14a`); S3PG, X8: `FirstTheoremTRound` is false
+  as stated (`not_firstTheoremTRound`, under Q1 and Q3: (T8-S) fixes the scale of `T` only on
+  one-human sequences), with the candidate axiom (T8-SC) and the open claim `FirstTheoremTRoundSC`
+  beside it (`6189212`; ruling 112's record). S3PH was told (X10 rests on X8).
 - **Wave 6 of Phase A** (17 December 2026; private briefs in `drafts/briefs-2026-12-17/`; done,
   `4c41a98` and the commit after it): the Lean steps of `notes/phase-a-ptl-findings.md`, Section 7.
   W1, W9 by the main session; S3PA W4, W7, W14 (`TForms.lean`); S3PB W2, W3, W5, W10 to W12
