@@ -37,6 +37,8 @@ restated with (CD-t) in place of the assumed form.
 * The nine statements restated (suffix `CDt`): `FindingI6aPowerSMCDt`, `FindingI6dPowerSMCDt`,
   `SMZ2CDt`, `FindingP5aExpSMCDt`, `SMP8ZCDt`, `FindingI6aPowerWCCDt`, `TickZ2CDt`,
   `FindingP5aExpWCCDt`, `TickP8ZCDt`.
+* Ruling 105: the five SemiMarkov statements stated a second time with (CF-t) (suffix `CFt`):
+  `FindingI6aPowerSMCFt`, `FindingI6dPowerSMCFt`, `SMZ2CFt`, `FindingP5aExpSMCFt`, `SMP8ZCFt`.
 -/
 
 namespace SafeAgents
@@ -995,6 +997,106 @@ def SMP8ZCDt : Prop :=
   QuasiArithRepLottery → AdditiveOuter →
   ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (Ψ : ℝ → ℝ), AxiomC1cSM C →
     AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSM C → AxiomC5aSM C → AxiomCDtSM C →
+    SMIPPaperForm C I →
+    (∀ (σ : SemiMarkovSit ℝ) (h : σ.S.M) (x : σ.X), σ.Adm → σ.Unit → σ.humans = [h] →
+      σ.start x = true → σ.ppv P x = Ψ (σ.ipv I h x)) → SMPPOfIPPar I P Ψ →
+    AxiomI7ZSM I → AxiomP8ZSM P → ContinuousOn Ψ Set.univ →
+    ∃ μ : ℝ, ∀ (σ : SemiMarkovSit ℝ) (h : σ.S.M) (x : σ.X), σ.Adm → σ.Unit →
+      σ.humans = [h] → σ.start x = true → σ.ppv P x = μ * σ.ipv I h x
+
+/-! ### The five SemiMarkov statements restated with (CF-t) (ruling 105) -/
+
+/-- **`FindingI6aPowerSM` restated with (CF-t) (ruling 105)**: the level C as its axioms on the
+timed part with (CF-t), in place of `SMGACPowForm`; the named hypotheses Q1 and Q3, which the route
+through `SMFirstTheoremGACId` takes, come first (rule 8a); nothing else changes. Open; it follows
+from `FindingI6aPowerSM` and `SMFirstTheoremGACId` [by hand]: `SMGACIdForm` is `SMGACPowForm` with
+`s = 1`.
+
+The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
+then for every capability object `C`, individual power `I` and functions `f`, `F` over ℝ the
+hypotheses are: (C1c), (C2a), (C3-t), (C4-t), (C5a) and (CF-t) on the timed part, the sum form
+(A-I) (`SMIPSumForm C I f F`), (I6a) (`AxiomI6aSM`), the scaled profiles are realised, and every
+profile `{y}` with `y ∈ (0, 1]` is realised.  Its conclusion: there are `α` and `ζ > 0` with
+`f x = α x^ζ` on `[0, 1]`. -/
+def FindingI6aPowerSMCFt : Prop :=
+  QuasiArithRepLottery → AdditiveOuter →
+  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ), AxiomC1cSM C → AxiomC2aSM C →
+    AxiomC3tSM C → AxiomC4tSM C → AxiomC5aSM C → AxiomCFtSM C →
+    SMIPSumForm C I f F → AxiomI6aSM C I → ScaledRealisedSM C I →
+    (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, SMIPAt C I {y} v) →
+    ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
+
+/-- **`FindingI6dPowerSM` restated with (CF-t) (ruling 105)**: the level C as its axioms on the
+timed part with (CF-t), in place of `SMGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else
+changes. Open; it follows from `FindingI6dPowerSM` and `SMFirstTheoremGACId` [by hand]:
+`SMGACIdForm` is `SMGACPowForm` with `s = 1`.
+
+The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
+then for every `C`, `I`, `f`, `F` over ℝ the hypotheses are: (C1c), (C2a), (C3-t), (C4-t), (C5a)
+and (CF-t) on the timed part, the sum form `SMIPSumForm C I f F`, (I6d) (`AxiomI6dSM I`), and
+every profile `{y}` with `y ∈ (0, 1]` is realised.  Its conclusion: there are `α` and `ζ > 0`
+with `f x = α x^ζ` on `[0, 1]`. -/
+def FindingI6dPowerSMCFt : Prop :=
+  QuasiArithRepLottery → AdditiveOuter →
+  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ), AxiomC1cSM C → AxiomC2aSM C →
+    AxiomC3tSM C → AxiomC4tSM C → AxiomC5aSM C → AxiomCFtSM C →
+    SMIPSumForm C I f F → AxiomI6dSM I →
+    (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, SMIPAt C I {y} v) →
+    ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
+
+/-- **`SMZ2` restated with (CF-t) (ruling 105)**: the level C as its axioms on the timed part with
+(CF-t), in place of `SMGACPowForm`; Q1 comes before Q3 (rule 8a); nothing else changes. Open; it
+follows from `SMZ2` and `SMFirstTheoremGACId` [by hand]: `SMGACIdForm` is `SMGACPowForm` with `s =
+1`.
+
+The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
+then for every `C`, `I`, `f`, `F` over ℝ: (C1c), (C2a), (C3-t), (C4-t), (C5a) and (CF-t) on the
+timed part, the sum form (`SMIPSumForm`), the sum form at the pairs (`SMIPSumFormPar`), (I7-Z)
+(`AxiomI7ZSM I`) and (I5a) (`AxiomI5aSM C I`).  Its conclusion is formula (2): there are `λ > 0`
+and `ζ > 1` with `v = λ log₂ ∑_{a ∈ m} a^ζ` for every realised pair `(m, v)`. -/
+def SMZ2CFt : Prop :=
+  QuasiArithRepLottery → AdditiveOuter →
+  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ), AxiomC1cSM C → AxiomC2aSM C →
+    AxiomC3tSM C → AxiomC4tSM C → AxiomC5aSM C → AxiomCFtSM C →
+    SMIPSumForm C I f F → SMIPSumFormPar C I f F → AxiomI7ZSM I → AxiomI5aSM C I →
+    ∃ lam ζ : ℝ, 0 < lam ∧ 1 < ζ ∧ ∀ (m : Multiset ℝ) (v : ℝ), SMIPAt C I m v →
+      v = lam * Real.logb 2 (m.map fun a => a ^ ζ).sum
+
+/-- **`FindingP5aExpSM` restated with (CF-t) (ruling 105)**: the level C as its axioms on the timed
+part with (CF-t), in place of `SMGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else changes.
+Open; it follows from `FindingP5aExpSM` and `SMFirstTheoremGACId` [by hand]: `SMGACIdForm` is
+`SMGACPowForm` with `s = 1`.
+
+The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
+then for every `C`, `I`, aggregate `P` and functions `f`, `F` over ℝ the hypotheses are: (C1c),
+(C2a), (C3-t), (C4-t), (C5a) and (CF-t) on the timed part, `SMIPPaperForm C I`, the sum form
+(A-P) (`SMPPSumForm I P f F`), (P5a) (`AxiomP5aSM C P`), and the realised profiles of individual
+powers are closed under shifts by every `δ < 0`.  Its conclusion: `f` is affine or exponential,
+`f x = a x + b` or `f x = a e^(r x) + b`, for some `a ≠ 0`, `b`, `r`. -/
+def FindingP5aExpSMCFt : Prop :=
+  QuasiArithRepLottery → AdditiveOuter →
+  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (f F : ℝ → ℝ), AxiomC1cSM C →
+    AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSM C → AxiomC5aSM C → AxiomCFtSM C →
+    SMIPPaperForm C I → SMPPSumForm I P f F → AxiomP5aSM C P →
+    (∀ (m : Multiset ℝ) (v δ : ℝ), SMPPAt I P m v → δ < 0 →
+      ∃ w, SMPPAt I P (m.map fun a => a + δ) w) →
+    ∃ a b r : ℝ, a ≠ 0 ∧ ((∀ x, f x = a * x + b) ∨ ∀ x, f x = a * Real.exp (r * x) + b)
+
+/-- **`SMP8Z` restated with (CF-t) (ruling 105)**: the level C as its axioms on the timed part with
+(CF-t), in place of `SMGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else changes. Open; it
+follows from `SMP8Z` and `SMFirstTheoremGACId` [by hand]: `SMGACIdForm` is `SMGACPowForm` with `s =
+1`.
+
+The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
+then for every `C`, `I`, `P` and `Ψ : ℝ → ℝ` the hypotheses are: (C1c), (C2a), (C3-t), (C4-t),
+(C5a) and (CF-t) on the timed part, `SMIPPaperForm C I`, `P(x) = Ψ(I_h(x))` at every start state
+`x` of every admissible situation with unit weights and the single counted human `h`, the same at
+the pairs of the race products (`SMPPOfIPPar I P Ψ`), (I7-Z), (P8-Z) and `Ψ` continuous.  Its
+conclusion: there is `μ` with `P(x) = μ I_h(x)` at all those states. -/
+def SMP8ZCFt : Prop :=
+  QuasiArithRepLottery → AdditiveOuter →
+  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (Ψ : ℝ → ℝ), AxiomC1cSM C →
+    AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSM C → AxiomC5aSM C → AxiomCFtSM C →
     SMIPPaperForm C I →
     (∀ (σ : SemiMarkovSit ℝ) (h : σ.S.M) (x : σ.X), σ.Adm → σ.Unit → σ.humans = [h] →
       σ.start x = true → σ.ppv P x = Ψ (σ.ipv I h x)) → SMPPOfIPPar I P Ψ →

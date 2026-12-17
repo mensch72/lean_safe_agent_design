@@ -142,6 +142,10 @@ SemiMarkov domain (`SMZ2` had Q3 already), Q1 on the Tick domain (`TickZ2` keeps
 
 - SemiMarkov: `FindingI6aPowerSMCDt`, `FindingI6dPowerSMCDt`, `SMZ2CDt`, `FindingP5aExpSMCDt`,
   `SMP8ZCDt`. Each follows from its original and `SMFirstTheoremGACPow` [by hand].
+- SemiMarkov, a second time with (CF-t) in place of (CD-t) (ruling 105, suffix `CFt`):
+  `FindingI6aPowerSMCFt`, `FindingI6dPowerSMCFt`, `SMZ2CFt`, `FindingP5aExpSMCFt`, `SMP8ZCFt`.
+  Each follows from its original and `SMFirstTheoremGACId` [by hand]: `SMGACIdForm` is
+  `SMGACPowForm` with `s = 1`.
 - Tick: `FindingI6aPowerWCCDt`, `TickZ2CDt`, `FindingP5aExpWCCDt`, `TickP8ZCDt`, superseded by
   ruling 104 (Section 7, suffix `CDtr`). Open, the route
   through the originals closed by `FindingCDtTickNotPow`. `TickZ2CDt` is expected to fail
@@ -157,10 +161,11 @@ SemiMarkov domain (`SMZ2` had Q3 already), Q1 on the Tick domain (`TickZ2` keeps
    factors `1 − q (1 − a)` fill `[a, 1]`, and step (iv) then holds for `v ∈ (0, 1]`) [a sketch]; a
    new code, (CD-tr) say; (b) keep `TickGACPowForm` as the hypothesis of the four Tick statements;
    (c) select on the Tick domain by (CF-t) only, `f = id`.
-2. *Which axiom.* On the SemiMarkov domain (CD-t) leaves the powers and (CF-t) leaves `f = id`;
+2. *Which axiom* (settled by ruling 105: both, each of the five SemiMarkov statements stated
+   once with (CD-t) and once with (CF-t); Section 5). On the SemiMarkov domain (CD-t) leaves the powers and (CF-t) leaves `f = id`;
    the powers merge with `ζ` at the level I (`∑ (c^s)^ζ = ∑ c^(sζ)`, as in Section 2 of
    `notes/power-axiomatics.md`), so (CD-t) may suffice for the levels I and P [a sketch].
-3. *The named hypotheses* (Section 5): the restated statements take Q1 (and Q3), a departure
+3. *The named hypotheses* (settled by ruling 106: kept as hypotheses; Section 5): the restated statements take Q1 (and Q3), a departure
    from "nothing else changes" by rule 8a; without them a proof would have to prove Q1.
 4. *Operations as relations* (Section 1): a construction of a wait on every timed situation would
    add a chance mover to the signature; the relations with the model operations avoid it.

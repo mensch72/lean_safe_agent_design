@@ -26,7 +26,9 @@ Keep this file current: update it whenever the state changes, and push.
   log-periodic candidate fails (CD-tr); the four Tick statements are restated with suffix `CDtr`.
   U1 proved (agent S3U1): `RoundModel.prod_wf`, `prod_stepLaw` and `prodJointLaw_isJoint` (for
   U2) in `SafeAgents/Models/Domains/Operations.lean`, standard axioms; the trial copies are
-  deleted. Wave 3 is done. Later waves: U2, U6, U9, U10, U13, then U8, U14, then U11
+  deleted. Wave 3 is done. Ruling 105: the five SemiMarkov statements are stated a second time
+  with (CF-t) (suffix `CFt`), for review. The user is being asked the open review points one by
+  one. Later waves: U2, U6, U9, U10, U13, then U8, U14, then U11
   (order in Section 7 of `notes/phase-a-ip-findings.md`).
 - **The retrofit of ruling 102 is done** (17 December 2026): every declaration of `SafeAgents`
   (the frozen core included, docstrings only) and `Trial` has a docstring that says what it is

@@ -2561,6 +2561,25 @@ candidate fails (CD-tr)) and the four Tick statements restated with suffix `CDtr
 versions on the Tick domain are marked superseded. All in `Trial/Power/LevelCSelection.lean`,
 with `sorry`, for the user's review.
 
+### Ruling 105. On the SemiMarkov domain the statements are stated with (CD-t) and with (CF-t) (point 2 of Section 6 of `notes/phase-a-level-c-selection.md`)
+
+Ruled on 17 December 2026. Asked which of (CD-t) (a sure wait of duration `d` multiplies the
+capability by a factor of `d` alone; leaves every power `C = c^s`) and (CF-t) (a risk `1 − p` of
+failure multiplies it by `p`; leaves `C = c` only) the five restated SemiMarkov statements take,
+the user chose "Both, stated twice": each of `FindingI6aPowerSM`, `FindingI6dPowerSM`, `SMZ2`,
+`FindingP5aExpSM`, `SMP8Z` is stated once with (CD-t) (suffix `CDt`, ruling 101) and once with
+(CF-t) (suffix `CFt`), in `Trial/Power/LevelCSelection.lean`, for the user's review (rule 37).
+Each `CFt` version follows from its original and `SMFirstTheoremGACId` [by hand], since
+`SMGACIdForm` is `SMGACPowForm` with `s = 1`. Both axioms stay as candidates, as in ruling 101.
+
+### Ruling 106. The restated statements keep Q1 and Q3 as hypotheses (point 3 of Section 6 of `notes/phase-a-level-c-selection.md`)
+
+Ruled on 17 December 2026. Asked whether the statements restated by rulings 101, 104 and 105
+keep the named hypotheses Q1 (`QuasiArithRepLottery`) and Q3 (`AdditiveOuter`) that rule 8a
+lets them take, a departure from "nothing else changes", the user chose "Keep as hypotheses".
+Both are classical theorems, so the statements are no weaker mathematically; a proof of Q1 and Q3
+in Lean would make them unconditional.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
