@@ -2399,6 +2399,8 @@ asks.
 Applied (15 December 2026): `FirstTheoremIP7S` (`Trial/Power/Axioms/FirstTheorems.lean`), a
 statement; its proof is open. The finding is proved (15 December 2026, step T2 of Phase A):
 `FindingIPLexCounter` (`Trial/Power/Axioms/Counters.lean`), as stated, standard axioms.
+Proved (17 December 2026, step U14): `firstTheoremIP7S`, the claim moved to
+`SafeAgents/Power/Axioms/FirstIP7S.lean`, standard axioms; (C1a) and (C6a) not used.
 
 ### Ruling 98. The conclusion of the second part of Proposition 2 on the Round domain (point 2 of Section 11 of `notes/phase-a-gac-ip.md`)
 
@@ -2541,6 +2543,8 @@ without the separable form as a hypothesis. Applied: stated in
 `Trial/Power/Axioms/FirstTheorems.lean` (for review, rule 37) with
 `firstTheoremIPRound_of_IP7S : FirstTheoremIP7S → FirstTheoremIPRound` (standard axioms); it is
 proved once `FirstTheoremIP7S` is (U12 to U14). The user asked not to launch the next wave now.
+Proved (17 December 2026, step U14): `firstTheoremIPRound`, moved with
+`firstTheoremIPRound_of_IP7S` to `SafeAgents/Power/Axioms/FirstIP7S.lean`, standard axioms.
 
 ### Ruling 104. On the Tick domain the level-C form is selected by waits of a random duration (point 1 of Section 6 of `notes/phase-a-level-c-selection.md`)
 

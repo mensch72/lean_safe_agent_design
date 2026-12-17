@@ -1,14 +1,14 @@
 import SafeAgents.Power.Axioms.FirstIP
 
 /-!
-# Steps U12 and U13 of `FirstTheoremIP7S`: profiles, zeros, the form at level one, equality
-# under replacement, the levels
+# `FirstTheoremIP7S` and `FirstTheoremIPRound`: steps U12 to U14, profiles, zeros, the form at
+# level one, equality under replacement, the levels, one exchange, the separable form
 
-Steps U12 and U13 of `notes/phase-a-ip-findings.md`, Section 7: the steps P1 to P5 of its
-Section 6, as lemmas for the proof of `FirstTheoremIP7S` (step U14), on the Round domain
-`roundDomain ℝ` under the readings (C2a), (C3), (C4a) and (C5a) of the level C; P3 takes the
-named hypothesis Q1 (`QuasiArithRepSeq`) as an argument (rule 8a). `S` is `[0, γ_C]`
-(`Icc 0 (gacGap C)`), `V₀ = S ∪ {1}` is `gacValues C`.
+Steps U12 to U14 of `notes/phase-a-ip-findings.md`, Section 7: the steps P1 to P9 of its
+Section 6 as lemmas, and the proof of `FirstTheoremIP7S`, on the Round domain `roundDomain ℝ`
+under the readings (C2a), (C3), (C4a) and (C5a) of the level C; P3 takes the named hypothesis
+Q1 (`QuasiArithRepSeq`) as an argument (rule 8a). `S` is `[0, γ_C]` (`Icc 0 (gacGap C)`),
+`V₀ = S ∪ {1}` is `gacValues C`.
 
 * **The dependence** `ip7SPhi` (`Φ`): the power of a realised profile, and 0 elsewhere;
   `ip7SPhi_ipAt` (a realised profile has the power `Φ`), `ip7SPhi_eq` (and only that one, by
@@ -29,10 +29,21 @@ named hypothesis Q1 (`QuasiArithRepSeq`) as an argument (rule 8a). `S` is `[0, �
   profiles of any sizes (matched by zeros, P2).
 * **P5, the levels**: `ip7SPhi_nsmul` (`Φ(k • m) = Φ(m) + ψ(k)`, (I7-S) at the product of R3
   with R4, `LemmaV5`), `ip7SPsi_one`, `ip7SPsi_mul`, `ip7SPsi_lt_succ`, `ip7SPsi_strictMonoOn`.
+* **P6, one exchange** (step U14): `ip7SPhi_exchange`: there are `K ≥ 1` and `y` on `S` with
+  `Φ(1ᴷ + y) = ψ(K + 1)`, by the intermediate value theorem.
+* **P7, moving the exchange**: `ip7SPhi_exchange_move`: `Φ(1ᵏ + y + x) = Φ(1ᵏ⁺¹ + x)` for every
+  `k ≥ 1` and `x` on `S` (P4 with an entry 1 replaced by 0, and with entries added).
+* **P8, back to level one**: `ip7SPhi_levels`: `Φ(1ᵏ + x) = F₁((k − 1) ∑ f(y) + ∑ f(x))`.
+* **P9, the separable form**: `ip7S_separable` (`IPSeparable`), with `f` extended linearly to
+  `[γ_C, 1]`.
+* **The claims** `FirstTheoremIP7S` (ruling 97) and `FirstTheoremIPRound` (ruling 103), with
+  `firstTheoremIPRound_of_IP7S`, moved from `Trial/Power/Axioms/FirstTheorems.lean` with their
+  statements and documentation comments unchanged but for the statuses (rule 37), and their
+  proofs `firstTheoremIP7S` and `firstTheoremIPRound`.
 
 **Status**: proved in Lean, with the standard axioms only (`propext`, `Classical.choice`,
-`Quot.sound`). Of the hypotheses of `FirstTheoremIP7S`, (C1a), (C6a) are not used here; P3
-does not use (I7-S).
+`Quot.sound`). Of the hypotheses of `FirstTheoremIP7S`, (C1a) and (C6a) are not used; P3 does
+not use (I7-S), and P6 uses neither Q1 nor (I3a).
 
 **Departures from the note.** P4 is proved for profiles of any sizes: the zeros of P2 that the
 note adds by hand are added inside the lemma. P5 adds `ψ k < ψ (k + 1)` for `k ≥ 1` and its
@@ -43,6 +54,10 @@ hypothesis). `F₁` is not glued from the outer functions of the sizes: `F₁ u`
 for any multiset `x` on `S` with `∑ f(x) = u`, well defined because two such profiles, padded
 with zeros to one size `n ≥ 3`, have equal powers; it is strictly increasing for the same
 reason, and continuous since on `[0, n f(γ_C)]` it is the outer function of the size `n`.
+In P6 the path is `c ↦ K • {c, 1}` for `c ∈ S` (the note's `τ γ_C`), and the continuity of
+(I2a) is used at the profiles `{c, 1}` only: P5 gives `Φ(K • {c, 1}) = Φ{c, 1} + ψ(K)`. In P7
+the exchange is moved down to the level 1 only; adding the entries of `1ᵏ⁻¹ + x` to both
+profiles (P4 with `z = 0`) moves it up. In P9 `f̂` and `F` are written with `min` and `max`.
 -/
 
 namespace SafeAgents
@@ -976,6 +991,665 @@ theorem ip7SPsi_strictMonoOn (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C
   fun _ hj _ _ hjk => Nat.rel_of_forall_rel_succ_of_le_of_lt (· < ·) (f := ip7SPsi C I) (a := 1)
     (fun _ hi => ip7SPsi_lt_succ h2 h3 h4 h5 hI1 hI2 hI4 hi) hj hjk
 
+/-! ### P6: one exchange -/
+
+/-- the profile `{c, 1}` (`c ::ₘ {1}`) is realised on the Round domain for every `c ∈ V₀`
+(`ip7S_realised_iff`).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `I`: the individual power object (level I) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `c`: the entry besides the 1 (implicit)
+* `hc`: `c ∈ V₀` (`gacValues C`)
+
+The result is `∃ v, IPAt C I (roundDomain ℝ) (c ::ₘ {1}) v`. -/
+private theorem ip7S_realised_pair (h2 : AxiomC2a C (roundDomain ℝ))
+    (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
+    (h5 : AxiomC5a C (roundDomain ℝ)) {c : ℝ} (hc : c ∈ gacValues C) :
+    ∃ v, IPAt C I (roundDomain ℝ) (c ::ₘ {1}) v :=
+  (ip7S_realised_iff h2 h3 h4 h5 _).2 ⟨by simp, fun y hy => by
+    rcases Multiset.mem_cons.1 hy with rfl | hy
+    · exact hc
+    · rw [Multiset.mem_singleton.1 hy]; exact one_mem_gacValues⟩
+
+/-- the continuity of (I2a) at level one: `c ↦ Φ{c, 1}` (`Φ(c ::ₘ {1})`) is continuous on
+`S = [0, γ_C]`, since the lists `[c, 1]` and `[c', 1]` of two such profiles differ by
+`|c − c'|` in one entry and by 0 in the other (`NearProfile`).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `I`: the individual power object (level I) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `hI2`: (I2a) for `C` and `I` on the Round domain
+
+The result is `ContinuousOn (fun c => ip7SPhi C I (c ::ₘ {1})) (Icc 0 (gacGap C))`. -/
+private theorem ip7SPhi_continuousOn_pair (h2 : AxiomC2a C (roundDomain ℝ))
+    (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
+    (h5 : AxiomC5a C (roundDomain ℝ)) (hI2 : AxiomI2a C I (roundDomain ℝ)) :
+    ContinuousOn (fun c => ip7SPhi C I (c ::ₘ {1})) (Icc 0 (gacGap C)) := by
+  refine Metric.continuousOn_iff.2 fun c hc ε hε => ?_
+  obtain ⟨δ, hδ, H⟩ :=
+    hI2.2 _ _ (ip7SPhi_ipAt (ip7S_realised_pair h2 h3 h4 h5 (Or.inl hc))) ε hε
+  refine ⟨δ, hδ, fun c' hc' hcc' => ?_⟩
+  rw [Real.dist_eq]
+  refine H _ _ (ip7SPhi_ipAt (ip7S_realised_pair h2 h3 h4 h5 (Or.inl hc')))
+    ⟨[c, 1], [c', 1], rfl, rfl, ?_⟩
+  refine List.Forall₂.cons ?_ (List.Forall₂.cons (by simpa using hδ) List.Forall₂.nil)
+  rw [Real.dist_eq] at hcc'
+  rwa [abs_sub_comm]
+
+/-- a small increment of the levels: for every `ε > 0` there is `K ≥ 1` with
+`ψ(K + 1) − ψ(K) < ε`. Otherwise every increment is at least `ε`, so `ψ(2N) ≥ ψ(N) + N ε`;
+since `ψ(2N) = ψ(2) + ψ(N)` (`ip7SPsi_mul`), `ψ(2) ≥ N ε` for every `N ≥ 1`, which no real
+number is.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `I`: the individual power object (level I) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `hI1`: (I1a) for `C` and `I` on the Round domain
+* `h7`: (I7-S) for `I` on the Round domain
+* `ε`: the bound (implicit)
+* `hε`: `0 < ε`
+
+The result is `∃ K, 1 ≤ K ∧ ip7SPsi C I (K + 1) - ip7SPsi C I K < ε`. -/
+private theorem ip7SPsi_exists_small_step (h2 : AxiomC2a C (roundDomain ℝ))
+    (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
+    (h5 : AxiomC5a C (roundDomain ℝ)) (hI1 : AxiomI1a C I (roundDomain ℝ))
+    (h7 : AxiomI7S I (roundDomain ℝ)) {ε : ℝ} (hε : 0 < ε) :
+    ∃ K : ℕ, 1 ≤ K ∧ ip7SPsi C I (K + 1) - ip7SPsi C I K < ε := by
+  by_contra hcon
+  push Not at hcon
+  have hstep : ∀ N : ℕ, 1 ≤ N → ∀ j : ℕ, ip7SPsi C I N + j * ε ≤ ip7SPsi C I (N + j) := by
+    intro N hN j
+    induction j with
+    | zero => simp
+    | succ j ih =>
+      have := hcon (N + j) (by omega)
+      rw [show N + (j + 1) = N + j + 1 by omega]
+      push_cast
+      linarith
+  obtain ⟨N, hN⟩ := exists_nat_gt (ip7SPsi C I 2 / ε)
+  have e := hstep (N + 1) (by omega) (N + 1)
+  rw [show N + 1 + (N + 1) = 2 * (N + 1) by ring,
+    ip7SPsi_mul h2 h3 h4 h5 hI1 h7 (by norm_num) (by omega)] at e
+  rw [div_lt_iff₀ hε] at hN
+  push_cast at e
+  nlinarith
+
+/-- **P6: one exchange** (`notes/phase-a-ip-findings.md`, Section 6, P6): there are `K ≥ 1` and
+a multiset `y` on `S = [0, γ_C]` with `Φ(1ᴷ + y) = ψ(K + 1)`. Let `ε = Φ{γ_C, 1}`; it exceeds
+`Φ{0, 1} = ψ(1) = 0` ((I2a), P2, P5). Take `K ≥ 1` with `ψ(K + 1) − ψ(K) < ε`
+(`ψ(2N) = ψ(2) + ψ(N)`). By the continuity of (I2a), `c ↦ Φ{c, 1}` is continuous on `S`, and
+the intermediate value theorem gives `c ∈ S` with `Φ{c, 1} = ψ(K + 1) − ψ(K)`; then `y = K • {c}`,
+since `Φ(K • {c, 1}) = Φ{c, 1} + ψ(K)` (P5).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `I`: the individual power object (level I) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `hI1`: (I1a) for `C` and `I` on the Round domain
+* `hI2`: (I2a) for `C` and `I` on the Round domain
+* `hI4`: (I4a) for `C` and `I` on the Round domain
+* `h7`: (I7-S) for `I` on the Round domain
+
+The result is `∃ K y, 1 ≤ K ∧ (∀ z ∈ y, z ∈ Icc 0 (gacGap C)) ∧
+ip7SPhi C I (Multiset.replicate K 1 + y) = ip7SPsi C I (K + 1)`. -/
+theorem ip7SPhi_exchange (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    (h4 : AxiomC4a C (roundDomain ℝ)) (h5 : AxiomC5a C (roundDomain ℝ))
+    (hI1 : AxiomI1a C I (roundDomain ℝ)) (hI2 : AxiomI2a C I (roundDomain ℝ))
+    (hI4 : AxiomI4a C I (roundDomain ℝ)) (h7 : AxiomI7S I (roundDomain ℝ)) :
+    ∃ (K : ℕ) (y : Multiset ℝ), 1 ≤ K ∧ (∀ z ∈ y, z ∈ Icc 0 (gacGap C)) ∧
+      ip7SPhi C I (Multiset.replicate K 1 + y) = ip7SPsi C I (K + 1) := by
+  have hγ := gacGap_pos h2 h3 h5
+  have h0 : ip7SPhi C I ((0 : ℝ) ::ₘ {1}) = 0 := by
+    have hr := ip7S_realised_replicate (I := I) h2 h3 h4 h5 (le_refl 1)
+    rw [Multiset.replicate_one] at hr
+    rw [ip7SPhi_zero_cons h2 h3 h4 hI1 hI4 hr, ← ip7SPsi_one h2 h3 h4 h5 hI1 h7, ip7SPsi,
+      Multiset.replicate_one]
+  have hε : 0 < ip7SPhi C I (gacGap C ::ₘ {1}) := h0 ▸
+    ip7SPhi_lt hI2 (ip7S_realised_pair h2 h3 h4 h5 (zero_mem_gacValues h2 h3 h5))
+      (ip7S_realised_pair h2 h3 h4 h5 (Or.inl ⟨hγ.le, le_rfl⟩)) hγ
+  obtain ⟨K, hK, hKε⟩ := ip7SPsi_exists_small_step h2 h3 h4 h5 hI1 h7 hε
+  have hpos := ip7SPsi_lt_succ h2 h3 h4 h5 hI1 hI2 hI4 hK
+  obtain ⟨c, hc, hcv⟩ := intermediate_value_Icc hγ.le
+    (ip7SPhi_continuousOn_pair h2 h3 h4 h5 hI2)
+    (show ip7SPsi C I (K + 1) - ip7SPsi C I K ∈
+      Icc (ip7SPhi C I ((0 : ℝ) ::ₘ {1})) (ip7SPhi C I (gacGap C ::ₘ {1})) from
+      ⟨by rw [h0]; linarith, hKε.le⟩)
+  simp only at hcv
+  refine ⟨K, Multiset.replicate K c, hK, fun z hz => (Multiset.eq_of_mem_replicate hz) ▸ hc, ?_⟩
+  have e := ip7SPhi_nsmul h2 h3 h4 h5 hI1 h7 (ip7S_realised_pair h2 h3 h4 h5 (Or.inl hc)) hK
+  rw [show K • (c ::ₘ {1}) = Multiset.replicate K 1 + Multiset.replicate K c by
+    rw [← Multiset.singleton_add, nsmul_add, Multiset.nsmul_singleton, Multiset.nsmul_singleton,
+      add_comm], hcv] at e
+  rw [e]
+  ring
+
+/-! ### P7: moving the exchange -/
+
+/-- a realised profile with more entries on `V₀` is realised (`ip7S_realised_iff`).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `I`: the individual power object (level I) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `r`: the realised profile (implicit)
+* `hr`: `r` is realised
+* `x`: the entries added (implicit)
+* `hx`: every entry of `x` lies in `V₀`
+
+The result is `∃ v, IPAt C I (roundDomain ℝ) (r + x) v`. -/
+private theorem ip7S_realised_add (h2 : AxiomC2a C (roundDomain ℝ))
+    (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
+    (h5 : AxiomC5a C (roundDomain ℝ)) {r : Multiset ℝ}
+    (hr : ∃ v, IPAt C I (roundDomain ℝ) r v) {x : Multiset ℝ}
+    (hx : ∀ z ∈ x, z ∈ gacValues C) : ∃ v, IPAt C I (roundDomain ℝ) (r + x) v := by
+  obtain ⟨h1, hV⟩ := (ip7S_realised_iff h2 h3 h4 h5 r).1 hr
+  refine (ip7S_realised_iff h2 h3 h4 h5 _).2 ⟨Multiset.mem_add.2 (Or.inl h1), fun z hz => ?_⟩
+  rcases Multiset.mem_add.1 hz with hz | hz
+  · exact hV z hz
+  · exact hx z hz
+
+/-- a realised profile with one more entry in `V₀` is realised (`ip7S_realised_add`).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `I`: the individual power object (level I) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `c`: the entry added (implicit)
+* `hc`: `c ∈ V₀`
+* `r`: the realised profile (implicit)
+* `hr`: `r` is realised
+
+The result is `∃ v, IPAt C I (roundDomain ℝ) (c ::ₘ r) v`. -/
+private theorem ip7S_realised_cons (h2 : AxiomC2a C (roundDomain ℝ))
+    (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
+    (h5 : AxiomC5a C (roundDomain ℝ)) {c : ℝ} (hc : c ∈ gacValues C) {r : Multiset ℝ}
+    (hr : ∃ v, IPAt C I (roundDomain ℝ) r v) : ∃ v, IPAt C I (roundDomain ℝ) (c ::ₘ r) v := by
+  rw [← Multiset.singleton_add, add_comm]
+  exact ip7S_realised_add h2 h3 h4 h5 hr fun z hz => (Multiset.mem_singleton.1 hz) ▸ hc
+
+/-- an entry added to two realised profiles of equal power keeps the powers equal: for
+`c ∈ V₀`, `Φ(r₁) = Φ(r₂)` gives `Φ(c ::ₘ r₁) = Φ(c ::ₘ r₂)` (P4 with `z = 0` and `z' = c`, and
+P2).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `I`: the individual power object (level I) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `hI1`: (I1a) for `C` and `I` on the Round domain
+* `hI3`: (I3a) for `C` and `I` on the Round domain
+* `hI4`: (I4a) for `C` and `I` on the Round domain
+* `c`: the entry added (implicit)
+* `hc`: `c ∈ V₀`
+* `r₁`, `r₂`: the two profiles (implicit)
+* `h₁`, `h₂`: `r₁` and `r₂` are realised
+* `he`: `Φ(r₁) = Φ(r₂)`
+
+The result is `ip7SPhi C I (c ::ₘ r₁) = ip7SPhi C I (c ::ₘ r₂)`. -/
+private theorem ip7SPhi_cons_eq (h2 : AxiomC2a C (roundDomain ℝ))
+    (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
+    (h5 : AxiomC5a C (roundDomain ℝ)) (hI1 : AxiomI1a C I (roundDomain ℝ))
+    (hI3 : AxiomI3a C I (roundDomain ℝ)) (hI4 : AxiomI4a C I (roundDomain ℝ)) {c : ℝ}
+    (hc : c ∈ gacValues C) {r₁ r₂ : Multiset ℝ} (h₁ : ∃ v, IPAt C I (roundDomain ℝ) r₁ v)
+    (h₂ : ∃ v, IPAt C I (roundDomain ℝ) r₂ v) (he : ip7SPhi C I r₁ = ip7SPhi C I r₂) :
+    ip7SPhi C I (c ::ₘ r₁) = ip7SPhi C I (c ::ₘ r₂) := by
+  have h0 := zero_mem_gacValues h2 h3 h5
+  exact ip7SPhi_replace h2 h3 h4 hI1 hI3 hI4 (ip7S_realised_cons h2 h3 h4 h5 h0 h₁)
+    (ip7S_realised_cons h2 h3 h4 h5 h0 h₂) (ip7S_realised_cons h2 h3 h4 h5 hc h₁)
+    (ip7S_realised_cons h2 h3 h4 h5 hc h₂)
+    (by rw [ip7SPhi_zero_cons h2 h3 h4 hI1 hI4 h₁, ip7SPhi_zero_cons h2 h3 h4 hI1 hI4 h₂, he])
+
+/-- an entry 1 taken from two profiles of equal power keeps the powers equal if what remains is
+realised: `Φ(1 ::ₘ r₁) = Φ(1 ::ₘ r₂)` gives `Φ(r₁) = Φ(r₂)` for realised `r₁`, `r₂` (P4 with
+`z = 1` and `z' = 0`, and P2).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `I`: the individual power object (level I) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `hI1`: (I1a) for `C` and `I` on the Round domain
+* `hI3`: (I3a) for `C` and `I` on the Round domain
+* `hI4`: (I4a) for `C` and `I` on the Round domain
+* `r₁`, `r₂`: the two profiles without the entry 1 (implicit)
+* `h₁`, `h₂`: `r₁` and `r₂` are realised
+* `he`: `Φ(1 ::ₘ r₁) = Φ(1 ::ₘ r₂)`
+
+The result is `ip7SPhi C I r₁ = ip7SPhi C I r₂`. -/
+private theorem ip7SPhi_one_cons_cancel (h2 : AxiomC2a C (roundDomain ℝ))
+    (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
+    (h5 : AxiomC5a C (roundDomain ℝ)) (hI1 : AxiomI1a C I (roundDomain ℝ))
+    (hI3 : AxiomI3a C I (roundDomain ℝ)) (hI4 : AxiomI4a C I (roundDomain ℝ))
+    {r₁ r₂ : Multiset ℝ} (h₁ : ∃ v, IPAt C I (roundDomain ℝ) r₁ v)
+    (h₂ : ∃ v, IPAt C I (roundDomain ℝ) r₂ v)
+    (he : ip7SPhi C I (1 ::ₘ r₁) = ip7SPhi C I (1 ::ₘ r₂)) :
+    ip7SPhi C I r₁ = ip7SPhi C I r₂ := by
+  have h0 := zero_mem_gacValues h2 h3 h5
+  have e := ip7SPhi_replace h2 h3 h4 hI1 hI3 hI4
+    (ip7S_realised_cons h2 h3 h4 h5 one_mem_gacValues h₁)
+    (ip7S_realised_cons h2 h3 h4 h5 one_mem_gacValues h₂)
+    (ip7S_realised_cons h2 h3 h4 h5 h0 h₁) (ip7S_realised_cons h2 h3 h4 h5 h0 h₂) he
+  rwa [ip7SPhi_zero_cons h2 h3 h4 hI1 hI4 h₁, ip7SPhi_zero_cons h2 h3 h4 hI1 hI4 h₂] at e
+
+/-- entries added to two realised profiles of equal power keep the powers equal: for a multiset
+`x` on `V₀`, `Φ(r₁) = Φ(r₂)` gives `Φ(r₁ + x) = Φ(r₂ + x)` (`ip7SPhi_cons_eq`, one entry at a
+time).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `I`: the individual power object (level I) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `hI1`: (I1a) for `C` and `I` on the Round domain
+* `hI3`: (I3a) for `C` and `I` on the Round domain
+* `hI4`: (I4a) for `C` and `I` on the Round domain
+* `r₁`, `r₂`: the two profiles (implicit)
+* `h₁`, `h₂`: `r₁` and `r₂` are realised
+* `he`: `Φ(r₁) = Φ(r₂)`
+* `x`: the entries added (implicit)
+* `hx`: every entry of `x` lies in `V₀`
+
+The result is `ip7SPhi C I (r₁ + x) = ip7SPhi C I (r₂ + x)`. -/
+private theorem ip7SPhi_add_eq (h2 : AxiomC2a C (roundDomain ℝ))
+    (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
+    (h5 : AxiomC5a C (roundDomain ℝ)) (hI1 : AxiomI1a C I (roundDomain ℝ))
+    (hI3 : AxiomI3a C I (roundDomain ℝ)) (hI4 : AxiomI4a C I (roundDomain ℝ))
+    {r₁ r₂ : Multiset ℝ} (h₁ : ∃ v, IPAt C I (roundDomain ℝ) r₁ v)
+    (h₂ : ∃ v, IPAt C I (roundDomain ℝ) r₂ v) (he : ip7SPhi C I r₁ = ip7SPhi C I r₂)
+    {x : Multiset ℝ} (hx : ∀ z ∈ x, z ∈ gacValues C) :
+    ip7SPhi C I (r₁ + x) = ip7SPhi C I (r₂ + x) := by
+  induction x using Multiset.induction_on with
+  | empty => simpa using he
+  | cons c x ih =>
+    have hx' : ∀ z ∈ x, z ∈ gacValues C := fun z hz => hx z (Multiset.mem_cons_of_mem hz)
+    rw [Multiset.add_cons, Multiset.add_cons]
+    exact ip7SPhi_cons_eq h2 h3 h4 h5 hI1 hI3 hI4 (hx c (Multiset.mem_cons_self c x))
+      (ip7S_realised_add h2 h3 h4 h5 h₁ hx') (ip7S_realised_add h2 h3 h4 h5 h₂ hx') (ih hx')
+
+/-- **P7: moving the exchange** (`notes/phase-a-ip-findings.md`, Section 6, P7): if `K ≥ 1` and
+a multiset `y` on `S = [0, γ_C]` satisfy `Φ(1ᴷ + y) = ψ(K + 1)` (P6), then
+`Φ(1ᵏ + y + x) = Φ(1ᵏ⁺¹ + x)` for every `k ≥ 1` and every multiset `x` on `S`; with `x = 0`,
+`Φ(1ᵏ + y) = ψ(k + 1)`. Down from `K` to 1, an entry 1 is taken from both profiles (P4 with
+`z = 1` and `z' = 0`, and P2), so `Φ({1} + y) = Φ{1, 1}`; then the entries of `1ᵏ⁻¹ + x` are
+added to both, one at a time (P4 with `z = 0`).
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `I`: the individual power object (level I) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `hI1`: (I1a) for `C` and `I` on the Round domain
+* `hI3`: (I3a) for `C` and `I` on the Round domain
+* `hI4`: (I4a) for `C` and `I` on the Round domain
+* `K`: the level of the exchange (implicit)
+* `y`: the entries exchanged for one entry 1 (implicit)
+* `hK`: `1 ≤ K`
+* `hy`: every entry of `y` lies in `S`
+* `hKy`: `Φ(1ᴷ + y) = ψ(K + 1)`
+* `k`: the level to which the exchange is moved (implicit)
+* `hk`: `1 ≤ k`
+* `x`: the further entries (implicit)
+* `hx`: every entry of `x` lies in `S`
+
+The result is `ip7SPhi C I (Multiset.replicate k 1 + y + x) =
+ip7SPhi C I (Multiset.replicate (k + 1) 1 + x)`. -/
+theorem ip7SPhi_exchange_move (h2 : AxiomC2a C (roundDomain ℝ))
+    (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
+    (h5 : AxiomC5a C (roundDomain ℝ)) (hI1 : AxiomI1a C I (roundDomain ℝ))
+    (hI3 : AxiomI3a C I (roundDomain ℝ)) (hI4 : AxiomI4a C I (roundDomain ℝ)) {K : ℕ}
+    {y : Multiset ℝ} (hK : 1 ≤ K) (hy : ∀ z ∈ y, z ∈ Icc 0 (gacGap C))
+    (hKy : ip7SPhi C I (Multiset.replicate K 1 + y) = ip7SPsi C I (K + 1)) {k : ℕ}
+    (hk : 1 ≤ k) {x : Multiset ℝ} (hx : ∀ z ∈ x, z ∈ Icc 0 (gacGap C)) :
+    ip7SPhi C I (Multiset.replicate k 1 + y + x) =
+      ip7SPhi C I (Multiset.replicate (k + 1) 1 + x) := by
+  have hreal : ∀ j : ℕ, ∃ v, IPAt C I (roundDomain ℝ) (Multiset.replicate (j + 1) 1 + y) v :=
+    fun j => (ip7S_realised_iff_replicate h2 h3 h4 h5 _).2 ⟨j + 1, y, by omega, hy, rfl⟩
+  -- down to the level 1
+  have hdown : ∀ j : ℕ, ip7SPhi C I (Multiset.replicate (j + 1) 1 + y) =
+      ip7SPsi C I (j + 2) → ip7SPhi C I (1 ::ₘ y) = ip7SPhi C I (1 ::ₘ {1}) := by
+    intro j
+    induction j with
+    | zero =>
+      intro e
+      rw [Multiset.replicate_one, Multiset.singleton_add] at e
+      rw [e, ip7SPsi, Multiset.replicate_succ, Multiset.replicate_one]
+    | succ j ih =>
+      intro e
+      refine ih (ip7SPhi_one_cons_cancel h2 h3 h4 h5 hI1 hI3 hI4 (hreal j)
+        (ip7S_realised_replicate h2 h3 h4 h5 (by omega)) ?_)
+      rw [← Multiset.cons_add, ← Multiset.replicate_succ, e, ip7SPsi, ← Multiset.replicate_succ]
+  obtain ⟨K', rfl⟩ : ∃ K', K = K' + 1 := ⟨K - 1, by omega⟩
+  have h1 := hdown K' hKy
+  -- up to the level `k`, and the entries of `x`
+  obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+  have hw : ∀ z ∈ Multiset.replicate j 1 + x, z ∈ gacValues C := by
+    intro z hz
+    rcases Multiset.mem_add.1 hz with hz | hz
+    · rw [Multiset.eq_of_mem_replicate hz]; exact one_mem_gacValues
+    · exact Or.inl (hx z hz)
+  have e := ip7SPhi_add_eq h2 h3 h4 h5 hI1 hI3 hI4 (ip7S_realised_one_cons h2 h3 h4 h5 hy)
+    (ip7S_realised_pair h2 h3 h4 h5 one_mem_gacValues) h1 hw
+  rw [show Multiset.replicate (j + 1) 1 + y + x = 1 ::ₘ y + (Multiset.replicate j 1 + x) by
+      simp only [Multiset.replicate_succ, ← Multiset.singleton_add]; abel,
+    show Multiset.replicate (j + 1 + 1) 1 + x = 1 ::ₘ {1} + (Multiset.replicate j 1 + x) by
+      simp only [Multiset.replicate_succ, ← Multiset.singleton_add]; abel]
+  exact e
+
+/-! ### P8: back to level one -/
+
+/-- **P8: back to level one** (`notes/phase-a-ip-findings.md`, Section 6, P8): with a form at
+level one, `Φ({1} + x) = F₁(∑ f(x))` for every multiset `x` on `S = [0, γ_C]` (P3), and `K`, `y`
+as in P6, `Φ(1ᵏ + x) = F₁((k − 1) Y + ∑ f(x))` with `Y = ∑ f(y)`, for every `k ≥ 1` and every
+multiset `x` on `S`. By P7 and induction on `k`, `Φ(1ᵏ + x) = Φ({1} + (k − 1) • y + x)`.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `I`: the individual power object (level I) on the Round domain over ℝ (implicit)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `hI1`: (I1a) for `C` and `I` on the Round domain
+* `hI3`: (I3a) for `C` and `I` on the Round domain
+* `hI4`: (I4a) for `C` and `I` on the Round domain
+* `f`, `F₁`: the inner and the outer function at level one (implicit)
+* `hF`: `Φ(1 ::ₘ x) = F₁ (∑ f(x))` for every multiset `x` on `S`
+* `K`: the level of the exchange (implicit)
+* `y`: the entries exchanged for one entry 1 (implicit)
+* `hK`: `1 ≤ K`
+* `hy`: every entry of `y` lies in `S`
+* `hKy`: `Φ(1ᴷ + y) = ψ(K + 1)`
+* `k`: the number of entries 1 (implicit)
+* `hk`: `1 ≤ k`
+* `x`: the other entries (implicit)
+* `hx`: every entry of `x` lies in `S`
+
+The result is `ip7SPhi C I (Multiset.replicate k 1 + x) =
+F₁ ((k - 1) * (y.map f).sum + (x.map f).sum)`. -/
+theorem ip7SPhi_levels (h2 : AxiomC2a C (roundDomain ℝ))
+    (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
+    (h5 : AxiomC5a C (roundDomain ℝ)) (hI1 : AxiomI1a C I (roundDomain ℝ))
+    (hI3 : AxiomI3a C I (roundDomain ℝ)) (hI4 : AxiomI4a C I (roundDomain ℝ)) {f F₁ : ℝ → ℝ}
+    (hF : ∀ x : Multiset ℝ, (∀ z ∈ x, z ∈ Icc 0 (gacGap C)) →
+      ip7SPhi C I (1 ::ₘ x) = F₁ (x.map f).sum) {K : ℕ}
+    {y : Multiset ℝ} (hK : 1 ≤ K) (hy : ∀ z ∈ y, z ∈ Icc 0 (gacGap C))
+    (hKy : ip7SPhi C I (Multiset.replicate K 1 + y) = ip7SPsi C I (K + 1)) {k : ℕ}
+    (hk : 1 ≤ k) {x : Multiset ℝ} (hx : ∀ z ∈ x, z ∈ Icc 0 (gacGap C)) :
+    ip7SPhi C I (Multiset.replicate k 1 + x) =
+      F₁ (((k : ℝ) - 1) * (y.map f).sum + (x.map f).sum) := by
+  have hS : ∀ (j : ℕ) (w : Multiset ℝ), (∀ z ∈ w, z ∈ Icc 0 (gacGap C)) →
+      ∀ z ∈ j • y + w, z ∈ Icc 0 (gacGap C) := by
+    intro j w hw z hz
+    rcases Multiset.mem_add.1 hz with hz | hz
+    · exact hy z (Multiset.mem_of_mem_nsmul hz)
+    · exact hw z hz
+  have hind : ∀ (j : ℕ) (w : Multiset ℝ), (∀ z ∈ w, z ∈ Icc 0 (gacGap C)) →
+      ip7SPhi C I (Multiset.replicate (j + 1) 1 + w) = ip7SPhi C I (1 ::ₘ (j • y + w)) := by
+    intro j
+    induction j with
+    | zero =>
+      intro w _
+      rw [zero_add, Multiset.replicate_one, Multiset.singleton_add, zero_nsmul, zero_add]
+    | succ j ih =>
+      intro w hw
+      have hyw : ∀ z ∈ y + w, z ∈ Icc 0 (gacGap C) := by
+        intro z hz
+        rcases Multiset.mem_add.1 hz with hz | hz
+        · exact hy z hz
+        · exact hw z hz
+      rw [← ip7SPhi_exchange_move h2 h3 h4 h5 hI1 hI3 hI4 hK hy hKy (by omega) hw, add_assoc,
+        ih _ hyw, succ_nsmul, add_assoc]
+  obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+  rw [hind j x hx, hF _ (hS j x hx), Multiset.map_add, Multiset.sum_add, Multiset.map_nsmul,
+    Multiset.sum_nsmul, nsmul_eq_mul]
+  push_cast
+  ring_nf
+
+/-! ### P9: the separable form -/
+
+/-- **P9: the separable form** (`notes/phase-a-ip-findings.md`, Section 6, P9): under Q1, (C2a),
+(C3), (C4a), (C5a), (I1a) to (I4a) and (I7-S), individual power has the separable form on the
+Round domain (`IPSeparable`). With `f`, `F₁` of P3 and `K`, `y` of P6, `Y = ∑ f(y)` exceeds
+`f(γ_C)`: `Φ{γ_C, 1} < Φ{1, 1} = Φ({1} + y)` ((I2a), P7), and `F₁` is strictly increasing. The
+inner function `f̂` is `f` on `[0, γ_C]` and linear on `[γ_C, 1]` from `f(γ_C)` to `f̂(1) = Y`;
+the outer function `F` is `F₁(X − Y)` for `X ≥ Y` and `F₁(0) + X − Y` below `Y` (both written
+with `min` and `max`). For a realised profile `1ᵏ + x` (P1), `∑ f̂ = k Y + ∑ f(x)` and
+`F(k Y + ∑ f(x)) = Φ(1ᵏ + x)` (P8); with (I1a) and `sum_goals_eq_capProfile` this is
+`IPSumForm C I (roundDomain ℝ) f̂ F`.
+
+* `C`: the capability object (level C) on the Round domain over ℝ (implicit)
+* `I`: the individual power object (level I) on the Round domain over ℝ (implicit)
+* `hQ1`: Q1 (`QuasiArithRepSeq`)
+* `h2`: (C2a) for `C` on the Round domain
+* `h3`: (C3) for `C` on the Round domain
+* `h4`: (C4a) for `C` on the Round domain
+* `h5`: (C5a) for `C` on the Round domain
+* `hI1`: (I1a) for `C` and `I` on the Round domain
+* `hI2`: (I2a) for `C` and `I` on the Round domain
+* `hI3`: (I3a) for `C` and `I` on the Round domain
+* `hI4`: (I4a) for `C` and `I` on the Round domain
+* `h7`: (I7-S) for `I` on the Round domain
+
+The result is `IPSeparable C I (roundDomain ℝ)`. -/
+theorem ip7S_separable (hQ1 : QuasiArithRepSeq) (h2 : AxiomC2a C (roundDomain ℝ))
+    (h3 : AxiomC3 C (roundDomain ℝ)) (h4 : AxiomC4a C (roundDomain ℝ))
+    (h5 : AxiomC5a C (roundDomain ℝ)) (hI1 : AxiomI1a C I (roundDomain ℝ))
+    (hI2 : AxiomI2a C I (roundDomain ℝ)) (hI3 : AxiomI3a C I (roundDomain ℝ))
+    (hI4 : AxiomI4a C I (roundDomain ℝ)) (h7 : AxiomI7S I (roundDomain ℝ)) :
+    IPSeparable C I (roundDomain ℝ) := by
+  obtain ⟨f, F₁, hfc, hfm, hf0, hF₁c, hF₁m, hF⟩ :=
+    ip7SPhi_levelOne hQ1 h2 h3 h4 h5 hI1 hI2 hI3 hI4
+  obtain ⟨K, y, hK, hy, hKy⟩ := ip7SPhi_exchange h2 h3 h4 h5 hI1 hI2 hI4 h7
+  have hγ := gacGap_pos h2 h3 h5
+  have hγ1 := gacGap_lt_one h3
+  set γ := gacGap C with hγdef
+  have h0S : (0 : ℝ) ∈ Icc 0 γ := ⟨le_rfl, hγ.le⟩
+  have hγS : γ ∈ Icc 0 γ := ⟨hγ.le, le_rfl⟩
+  have hfnn : ∀ z ∈ Icc 0 γ, 0 ≤ f z := fun z hz => hf0 ▸ hfm.monotoneOn h0S hz hz.1
+  have hsnn : ∀ x : Multiset ℝ, (∀ z ∈ x, z ∈ Icc 0 γ) → 0 ≤ (x.map f).sum := by
+    intro x hx
+    refine Multiset.sum_nonneg fun a ha => ?_
+    obtain ⟨z, hz, rfl⟩ := Multiset.mem_map.1 ha
+    exact hfnn z (hx z hz)
+  set Y := (y.map f).sum with hYdef
+  -- `Y > f(γ_C)`
+  have hY : f γ < Y := by
+    have hl := ip7SPhi_lt hI2 (ip7S_realised_pair h2 h3 h4 h5 (Or.inl hγS))
+      (ip7S_realised_pair h2 h3 h4 h5 one_mem_gacValues) hγ1
+    have e₁ : ip7SPhi C I (γ ::ₘ {1}) = F₁ (f γ) := by
+      rw [← Multiset.cons_zero, Multiset.cons_swap, Multiset.cons_zero,
+        hF _ fun z hz => (Multiset.mem_singleton.1 hz) ▸ hγS]
+      simp
+    have e₂ : ip7SPhi C I ((1 : ℝ) ::ₘ {1}) = F₁ Y := by
+      have := ip7SPhi_exchange_move h2 h3 h4 h5 hI1 hI3 hI4 hK hy hKy le_rfl
+        (x := 0) (fun z hz => absurd hz (Multiset.notMem_zero z))
+      rw [add_zero, add_zero, Multiset.replicate_one, Multiset.singleton_add] at this
+      rw [show ((1 : ℝ) ::ₘ {1}) = Multiset.replicate (1 + 1) 1 by rfl, ← this, hF _ hy]
+    rw [e₁, e₂] at hl
+    exact (hF₁m.lt_iff_lt (hfnn γ hγS) (hsnn y hy)).1 hl
+  set sl := (Y - f γ) / (1 - γ) with hsl
+  have hsl0 : 0 < sl := div_pos (by linarith) (by linarith)
+  set fh : ℝ → ℝ := fun z => f (min z γ) + (max z γ - γ) * sl with hfh
+  set F : ℝ → ℝ := fun X => F₁ (max (X - Y) 0) + min (X - Y) 0 with hFdef
+  refine ⟨fh, F, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · -- `f̂` is continuous on `[0, 1]`
+    rw [hfh]
+    refine ContinuousOn.add ?_ ?_
+    · exact hfc.comp (continuous_id.min continuous_const).continuousOn
+        fun z hz => ⟨le_min hz.1 hγ.le, min_le_right _ _⟩
+    · exact (((continuous_id.max continuous_const).sub continuous_const).mul
+        continuous_const).continuousOn
+  · -- `f̂` is strictly increasing on `[0, 1]`
+    intro a ha b hb hab
+    have hma : min a γ ∈ Icc 0 γ := ⟨le_min ha.1 hγ.le, min_le_right _ _⟩
+    have hmb : min b γ ∈ Icc 0 γ := ⟨le_min hb.1 hγ.le, min_le_right _ _⟩
+    rcases lt_or_ge a γ with haγ | haγ
+    · have e₁ : f (min a γ) < f (min b γ) :=
+        hfm hma hmb (by rw [min_eq_left haγ.le]; exact lt_min hab haγ)
+      have e₂ : (max a γ - γ) * sl ≤ (max b γ - γ) * sl :=
+        mul_le_mul_of_nonneg_right (by linarith [max_le_max hab.le (le_refl γ)]) hsl0.le
+      simp only [fh]
+      linarith
+    · have e₁ : f (min a γ) ≤ f (min b γ) := hfm.monotoneOn hma hmb (min_le_min hab.le le_rfl)
+      have e₂ : (max a γ - γ) * sl < (max b γ - γ) * sl :=
+        mul_lt_mul_of_pos_right
+          (by rw [max_eq_left haγ, max_eq_left (haγ.trans hab.le)]; linarith) hsl0
+      simp only [fh]
+      linarith
+  · -- `f̂(0) = 0`
+    simp only [fh, min_eq_left hγ.le, max_eq_right hγ.le, sub_self, zero_mul, add_zero, hf0]
+  · -- `F` is continuous on `(0, ∞)`
+    rw [hFdef]
+    exact ((hF₁c.comp_continuous ((continuous_id.sub continuous_const).max continuous_const)
+      fun X => Set.mem_Ici.2 (le_max_right _ _)).add
+      ((continuous_id.sub continuous_const).min continuous_const)).continuousOn
+  · -- `F` is strictly increasing on `(0, ∞)`
+    intro a _ b _ hab
+    simp only [F]
+    rcases lt_or_ge a Y with haY | haY
+    · have e₁ : F₁ (max (a - Y) 0) ≤ F₁ (max (b - Y) 0) :=
+        hF₁m.monotoneOn (Set.mem_Ici.2 (le_max_right _ _)) (Set.mem_Ici.2 (le_max_right _ _))
+          (max_le_max (by linarith) le_rfl)
+      have e₂ : min (a - Y) 0 < min (b - Y) 0 := by
+        rw [min_eq_left (by linarith : a - Y ≤ 0)]
+        exact lt_min (by linarith) (by linarith)
+      linarith
+    · have e₁ : F₁ (max (a - Y) 0) < F₁ (max (b - Y) 0) := by
+        rw [max_eq_left (by linarith : (0 : ℝ) ≤ a - Y),
+          max_eq_left (by linarith : (0 : ℝ) ≤ b - Y)]
+        exact hF₁m (show (0 : ℝ) ≤ a - Y by linarith) (show (0 : ℝ) ≤ b - Y by linarith)
+          (by linarith)
+      have e₂ : min (a - Y) 0 = min (b - Y) 0 := by
+        rw [min_eq_right (by linarith : (0 : ℝ) ≤ a - Y),
+          min_eq_right (by linarith : (0 : ℝ) ≤ b - Y)]
+      linarith
+  · -- the sum form, from P8
+    intro n St Ar Ah Γ M πr h s hM
+    have hat : IPAt C I (roundDomain ℝ) (capProfile C M πr h s) (I.val M πr h s) :=
+      ⟨n, St, Ar, Ah, Γ, M, πr, h, s, hM, rfl, rfl⟩
+    rw [sum_goals_eq_capProfile, ← ip7SPhi_eq hI1 hat]
+    obtain ⟨k, x, hk, hx, hm⟩ := (ip7S_realised_iff_replicate h2 h3 h4 h5 _).1 ⟨_, hat⟩
+    rw [hm, ip7SPhi_levels h2 h3 h4 h5 hI1 hI3 hI4 hF hK hy hKy hk hx]
+    have hfh1 : fh 1 = Y := by
+      simp only [hfh]
+      rw [min_eq_right hγ1.le, max_eq_left hγ1.le, hsl]
+      field_simp
+      ring
+    have hfhS : ∀ z ∈ x, fh z = f z := by
+      intro z hz
+      simp only [hfh]
+      rw [min_eq_left (show z ≤ γ from (hx z hz).2), max_eq_right (show z ≤ γ from (hx z hz).2),
+        sub_self, zero_mul, add_zero]
+    have hsum : ((Multiset.replicate k 1 + x).map fh).sum = k * Y + (x.map f).sum := by
+      rw [Multiset.map_add, Multiset.sum_add, Multiset.map_replicate, Multiset.sum_replicate,
+        hfh1, nsmul_eq_mul, Multiset.map_congr rfl hfhS]
+    have hk' : (1 : ℝ) ≤ k := by exact_mod_cast hk
+    have hnn : 0 ≤ ((k : ℝ) - 1) * Y + (x.map f).sum :=
+      add_nonneg (mul_nonneg (by linarith) (by linarith [hfnn γ hγS])) (hsnn x hx)
+    simp only [hsum, hFdef, ← hYdef]
+    rw [show (k : ℝ) * Y + (x.map f).sum - Y = ((k : ℝ) - 1) * Y + (x.map f).sum by ring,
+      max_eq_left hnn, min_eq_right hnn, add_zero]
+
 end IP7S
+
+/-! ### The first theorems -/
+
+/-- **Part 1 of Proposition 2 on the Round domain, with (I7-S) added** (ruling 97): with the
+readings of the level C as in `FirstTheoremIP`, (I1a) to (I4a) and (I7-S) give the separable
+form on the Round domain over the real numbers.  Proved below, `firstTheoremIP7S`.
+
+Status [proved in Lean, standard axioms only] (`notes/phase-a-ip-findings.md`, Section 6): Q1 is
+applied at level one only, `Φ({1} + x) = F₁(∑ f(x))` on `[0, γ_C]` (P3); (I7-S) gives the levels
+`ψ(k) = Φ(1ᵏ)` and one exchange `Φ(1ᴷ + y) = ψ(K + 1)` with `y` on `[0, γ_C]` (P5, P6), which
+(I3a), with an entry 1 replaced by 0, moves to every level (P7).  So
+`Φ(1ᵏ + x) = F₁((k − 1) ∑ f(y) + ∑ f(x))` (P8), and `f` extended linearly to `[γ_C, 1]` with
+the value `∑ f(y)` at 1 gives the separable form (P9).  (C1a) and (C6a) are not used.  The
+lexicographic counter-model of `FirstTheoremIP` fails (I7-S), so it does not refute this
+statement.
+
+The claim has no parameters; inside it, the named hypothesis Q1 (`QuasiArithRepSeq`) comes first,
+then the capability `C` and the individual power `I` on the Round domain over ℝ, the readings
+(C1a) to (C6a) of the level C (as in `FirstTheoremIP`), the axioms (I1a) to (I4a) and (I7-S)
+(`AxiomI7S`).  Its conclusion is the separable form, `IPSeparable`. -/
+def FirstTheoremIP7S : Prop :=
+  QuasiArithRepSeq →
+  ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ),
+    AxiomC1a C (roundDomain ℝ) → AxiomC2a C (roundDomain ℝ) → AxiomC3 C (roundDomain ℝ) →
+    AxiomC4a C (roundDomain ℝ) → AxiomC5a C (roundDomain ℝ) → AxiomC6a C (roundDomain ℝ) →
+    AxiomI1a C I (roundDomain ℝ) → AxiomI2a C I (roundDomain ℝ) →
+    AxiomI3a C I (roundDomain ℝ) → AxiomI4a C I (roundDomain ℝ) →
+    AxiomI7S I (roundDomain ℝ) → IPSeparable C I (roundDomain ℝ)
+
+/-- **`FirstTheoremIP7S` holds** (proved in Lean; the claim of ruling 97): P9,
+`ip7S_separable`.  (C1a) and (C6a) are not used.
+
+The theorem has no parameters; it proves the claim `FirstTheoremIP7S`, whose hypotheses are named
+there. -/
+theorem firstTheoremIP7S : FirstTheoremIP7S := by
+  intro hQ1 C I _ h2 h3 h4 h5 _ hI1 hI2 hI3 hI4 h7
+  exact ip7S_separable hQ1 h2 h3 h4 h5 hI1 hI2 hI3 hI4 h7
+
+/-- **Parts 1 and 4 of Proposition 2 on the Round domain, from named hypotheses only** (ruling
+103; `notes/phase-a-ip-findings.md`, Section 8, point 3): with Q1 and Q3, the readings of the
+level C of `FirstTheoremIP`, (I1a) to (I4a) and (I7-S), individual power has the logarithmic form
+`λ ld ∑_g φ(C^g)`; with (I5a), `φ` is strictly convex on `[0, c]` for every capability `c < 1`
+that occurs (ruling 98).  Unlike `FirstTheoremIP4SRound`, the separable form is not a hypothesis:
+`FirstTheoremIP7S` supplies it.
+
+The claim has no parameters; inside it, the named hypotheses Q1 (`QuasiArithRepSeq`) and Q3
+(`AdditiveOuter`, rule 8a) come first, then the capability `C` (the level C) and the individual
+power `I` (the level I), the readings of the level C on the Round domain over ℝ, and the axioms
+(I1a) to (I4a) and (I7-S).  Its conclusion is `IPLogForm`, and with (I5a) `IPLogFormConvexRealised`.
+Status [proved in Lean, standard axioms only]: it follows from `FirstTheoremIP7S` and
+`firstTheoremIP4SRound` (`firstTheoremIPRound_of_IP7S` below), and so holds
+(`firstTheoremIPRound` below, steps U12 to U14 of `notes/phase-a-ip-findings.md`). -/
+def FirstTheoremIPRound : Prop :=
+  QuasiArithRepSeq → AdditiveOuter →
+  ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ),
+    AxiomC1a C (roundDomain ℝ) → AxiomC2a C (roundDomain ℝ) → AxiomC3 C (roundDomain ℝ) →
+    AxiomC4a C (roundDomain ℝ) → AxiomC5a C (roundDomain ℝ) → AxiomC6a C (roundDomain ℝ) →
+    AxiomI1a C I (roundDomain ℝ) → AxiomI2a C I (roundDomain ℝ) →
+    AxiomI3a C I (roundDomain ℝ) → AxiomI4a C I (roundDomain ℝ) →
+    AxiomI7S I (roundDomain ℝ) →
+    IPLogForm C I (roundDomain ℝ) ∧
+      (AxiomI5a C I (roundDomain ℝ) → IPLogFormConvexRealised C I (roundDomain ℝ))
+
+/-- `FirstTheoremIPRound` from `FirstTheoremIP7S`: the separable form that `FirstTheoremIP7S`
+gives is the hypothesis of `firstTheoremIP4SRound`.
+
+* `h7S`: the Round candidate `FirstTheoremIP7S` (ruling 97)
+
+The result is `FirstTheoremIPRound`. -/
+theorem firstTheoremIPRound_of_IP7S (h7S : FirstTheoremIP7S) : FirstTheoremIPRound := by
+  intro hQ1 hAO C I h1 h2 h3 h4 h5 h6 i1 i2 i3 i4 i7
+  exact firstTheoremIP4SRound hAO C I h1 h2 h3 h4 h5 h6 i1 i2 i3 i4
+    (h7S hQ1 C I h1 h2 h3 h4 h5 h6 i1 i2 i3 i4 i7) i7
+
+/-- **`FirstTheoremIPRound` holds** (proved in Lean; the claim of ruling 103):
+`firstTheoremIPRound_of_IP7S` with `firstTheoremIP7S`.  (C1a) and (C6a) are not used.
+
+The theorem has no parameters; it proves the claim `FirstTheoremIPRound`, whose hypotheses are
+named there. -/
+theorem firstTheoremIPRound : FirstTheoremIPRound :=
+  firstTheoremIPRound_of_IP7S firstTheoremIP7S
 
 end SafeAgents

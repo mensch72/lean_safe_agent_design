@@ -33,10 +33,13 @@ Everything here is a `def … : Prop`: a statement, neither assumed nor proved.
 * **Corrected statements of Proposition 2** (the user's review of 13 December 2026: kept beside
   the original, with other axioms where the original does not hold or holds emptily):
   `FirstTheoremIP4S` (part 4 with (I7-S)), `FirstTheoremIP34E` (parts 3 and 4 with (I7-S) and
-  (I6-E) or (I-RK)); `FirstTheoremIP7S`, the Round candidate for part 1 with (I7-S) (ruling 97);
-  `FirstTheoremIP4SRound`, `FirstTheoremIP4S` with the conclusion of ruling 98 in its second
-  part, proved and moved to the library with `RealisedCap` and `IPLogFormConvexRealised`
-  (`SafeAgents/Power/Axioms/FirstIP.lean`, step T3); `FirstTheoremIPZ` and its corrected form
+  (I6-E) or (I-RK)); `FirstTheoremIP7S`, the Round candidate for part 1 with (I7-S) (ruling 97),
+  and `FirstTheoremIPRound` (ruling 103), proved and moved to the library
+  (`SafeAgents/Power/Axioms/FirstIP7S.lean`, steps U12 to U14 of
+  `notes/phase-a-ip-findings.md`); `FirstTheoremIP4SRound`, `FirstTheoremIP4S` with the
+  conclusion of ruling 98 in its second part, proved and moved to the library with `RealisedCap`
+  and `IPLogFormConvexRealised` (`SafeAgents/Power/Axioms/FirstIP.lean`, step T3);
+  `FirstTheoremIPZ` and its corrected form
   `FirstTheoremIPZRel`, on the parallel evolution, are in `Trial/Power/Axioms/Parallel.lean`.
 -/
 
@@ -112,67 +115,6 @@ def FirstTheoremIP : Prop :=
         (AxiomI7 I (roundDomain ℝ) → IPPaperForm C I (roundDomain ℝ))))
 
 /-! ### Corrected statements of Proposition 2 -/
-
-/-- **Part 1 of Proposition 2 on the Round domain, with (I7-S) added** (ruling 97): with the
-readings of the level C as in `FirstTheoremIP`, (I1a) to (I4a) and (I7-S) give the separable
-form on the Round domain over the real numbers.  A statement only, for review (rule 37); its
-proof is open.
-
-Status [a sketch; open] (`notes/phase-a-gac-ip.md`, Section 4): on the realised profiles with
-`k` entries 1, Q1 for sequences on `[0, γ_C]ⁿ` (`n ≥ 3` by entries 0 and (I4a)) gives an additive
-form for each `k`; a uniqueness lemma for additive generators (Q1 as stated has no uniqueness
-clause) glues the sizes, and (I7-S) with static components relates the forms for different `k`.
-Whether the pieces glue is not checked.  The lexicographic counter-model of `FirstTheoremIP`
-fails (I7-S), so it does not refute this statement.
-
-The claim has no parameters; inside it, the named hypothesis Q1 (`QuasiArithRepSeq`) comes first,
-then the capability `C` and the individual power `I` on the Round domain over ℝ, the readings
-(C1a) to (C6a) of the level C (as in `FirstTheoremIP`), the axioms (I1a) to (I4a) and (I7-S)
-(`AxiomI7S`).  Its conclusion is the separable form, `IPSeparable`. -/
-def FirstTheoremIP7S : Prop :=
-  QuasiArithRepSeq →
-  ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ),
-    AxiomC1a C (roundDomain ℝ) → AxiomC2a C (roundDomain ℝ) → AxiomC3 C (roundDomain ℝ) →
-    AxiomC4a C (roundDomain ℝ) → AxiomC5a C (roundDomain ℝ) → AxiomC6a C (roundDomain ℝ) →
-    AxiomI1a C I (roundDomain ℝ) → AxiomI2a C I (roundDomain ℝ) →
-    AxiomI3a C I (roundDomain ℝ) → AxiomI4a C I (roundDomain ℝ) →
-    AxiomI7S I (roundDomain ℝ) → IPSeparable C I (roundDomain ℝ)
-
-/-- **Parts 1 and 4 of Proposition 2 on the Round domain, from named hypotheses only** (ruling
-103; `notes/phase-a-ip-findings.md`, Section 8, point 3): with Q1 and Q3, the readings of the
-level C of `FirstTheoremIP`, (I1a) to (I4a) and (I7-S), individual power has the logarithmic form
-`λ ld ∑_g φ(C^g)`; with (I5a), `φ` is strictly convex on `[0, c]` for every capability `c < 1`
-that occurs (ruling 98).  Unlike `FirstTheoremIP4SRound`, the separable form is not a hypothesis:
-`FirstTheoremIP7S` supplies it.
-
-The claim has no parameters; inside it, the named hypotheses Q1 (`QuasiArithRepSeq`) and Q3
-(`AdditiveOuter`, rule 8a) come first, then the capability `C` (the level C) and the individual
-power `I` (the level I), the readings of the level C on the Round domain over ℝ, and the axioms
-(I1a) to (I4a) and (I7-S).  Its conclusion is `IPLogForm`, and with (I5a) `IPLogFormConvexRealised`.
-Status [stated, for review (rule 37)]: it follows from `FirstTheoremIP7S` and
-`firstTheoremIP4SRound` (`firstTheoremIPRound_of_IP7S` below), so it is proved once
-`FirstTheoremIP7S` is (steps U12 to U14 of `notes/phase-a-ip-findings.md`). -/
-def FirstTheoremIPRound : Prop :=
-  QuasiArithRepSeq → AdditiveOuter →
-  ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ),
-    AxiomC1a C (roundDomain ℝ) → AxiomC2a C (roundDomain ℝ) → AxiomC3 C (roundDomain ℝ) →
-    AxiomC4a C (roundDomain ℝ) → AxiomC5a C (roundDomain ℝ) → AxiomC6a C (roundDomain ℝ) →
-    AxiomI1a C I (roundDomain ℝ) → AxiomI2a C I (roundDomain ℝ) →
-    AxiomI3a C I (roundDomain ℝ) → AxiomI4a C I (roundDomain ℝ) →
-    AxiomI7S I (roundDomain ℝ) →
-    IPLogForm C I (roundDomain ℝ) ∧
-      (AxiomI5a C I (roundDomain ℝ) → IPLogFormConvexRealised C I (roundDomain ℝ))
-
-/-- `FirstTheoremIPRound` from `FirstTheoremIP7S`: the separable form that `FirstTheoremIP7S`
-gives is the hypothesis of `firstTheoremIP4SRound`.
-
-* `h7S`: the Round candidate `FirstTheoremIP7S` (ruling 97), not yet proved
-
-The result is `FirstTheoremIPRound`. -/
-theorem firstTheoremIPRound_of_IP7S (h7S : FirstTheoremIP7S) : FirstTheoremIPRound := by
-  intro hQ1 hAO C I h1 h2 h3 h4 h5 h6 i1 i2 i3 i4 i7
-  exact firstTheoremIP4SRound hAO C I h1 h2 h3 h4 h5 h6 i1 i2 i3 i4
-    (h7S hQ1 C I h1 h2 h3 h4 h5 h6 i1 i2 i3 i4 i7) i7
 
 /-- **Part 4 of Proposition 2, corrected with (I7-S)**: with the readings of the level C as in
 `FirstTheoremIP`, (I1a) to (I4a) and the separable form (the first part), composition with a

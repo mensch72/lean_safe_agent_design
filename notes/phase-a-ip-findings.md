@@ -3,7 +3,8 @@
 Draft of 15 December 2026, written before any proof (plan rule 35), for plan task 3.8, Phase A,
 step (d): the specification of the proofs of the statements of the levels C and I in
 `Trial/Power/Axioms/Findings.lean` that are still `sorry` or `def … : Prop`, and of
-`FirstTheoremIP7S` (`Trial/Power/Axioms/FirstTheorems.lean`, ruling 97). The statements of the
+`FirstTheoremIP7S` (then in `Trial/Power/Axioms/FirstTheorems.lean`, ruling 97; proved in step
+U14 and moved to `SafeAgents/Power/Axioms/FirstIP7S.lean`). The statements of the
 levels P, T and L are left out (Section 9). Frame: rulings 46, 82 to 85, 96 and 97; plan rules 8a,
 35, 37 and 39. Status marks, words and the names of the realisation lemmas (R1 to R4, `GACSim`,
 V1 to V5, `γ_C = gacGap C`, `V₀ = [0, γ_C] ∪ {1}`) and of the steps F1 to F7, R0 to R3, T1 to T7
@@ -31,7 +32,7 @@ multisets. "(I2a) monotone" is its first part, `IPIncreasing`; "(I2a) continuous
 | `PaperIFailsI6n` | holds [by hand] | `PaperCSatisfies` |
 | `PaperICorrected` | holds [by hand] | `PaperCSatisfies` |
 | `FindingC1aFromC4a` | holds [by hand] | C2a, C3w, C4a |
-| `FirstTheoremIP7S` | holds [by hand] | Q1, C2a to C5a, I1a to I4a, I7-S |
+| `FirstTheoremIP7S` | holds [proved in Lean, U14] | Q1, C2a to C5a, I1a to I4a, I7-S |
 
 "Holds" means holds as stated. In the conflicts of the first two rows only the monotone part of
 (I2a) is used; (I4a), and for the second row `[Archimedean K]`, are not used. "C2a to C5a" are
@@ -39,7 +40,8 @@ multisets. "(I2a) monotone" is its first part, `IPIncreasing`; "(I2a) continuous
 is false, and `FirstTheoremIP7S` does not hold emptily (Section 6). For review (rule 37): the
 docstring of `ConflictI7CoverageArch` (Section 2.4), the missing hypothesis of
 `ConflictC3I7Absorbing` (Section 2.6), and the route of `FirstTheoremIP7S`, which differs from
-its docstring's sketch (Section 6).
+its docstring's sketch (Section 6). All three are settled: points 1 and 2 of Section 8 are
+applied, and since step U14 the docstring of `FirstTheoremIP7S` gives the route of Section 6.
 
 ## 2. The conflicts of (I7) under coverage
 
@@ -349,7 +351,7 @@ Format as in Section 9 of `notes/phase-a-gac-ip.md`; sizes are rough estimates o
 | U11 | `PaperIFails` | U6, U8 | 50 |
 | U12 | P1, P2, P4, P5 of Section 6 (`ip7SPhi`, zeros, replacement, `ψ`) [proved] | R3 | 545 |
 | U13 | P3: the form at level one (`ip7SPhi_levelOne`) [proved] | U4, U5, U12 | 442 |
-| U14 | P6 to P9 and `firstTheoremIP7S` | U12, U13 | 220 |
+| U14 | P6 to P9, `firstTheoremIP7S`, `firstTheoremIPRound` [proved] | U12, U13 | 674 |
 | U15 | `logOuter_extension_of_multipliers`: step 3 of F4; F4 through it [proved] | F4 | 40 |
 | U16 | R1 to R3, V1 to V5 on the absorbing part of the domain [deferred] | R3, U1 | 600 |
 | U17 | `ConflictC3I7Absorbing`, with Q1 if point 2 so decides [deferred] | U12 to U16 | 300 |
@@ -482,6 +484,27 @@ statements are unchanged; their docstrings changed only in status, and that of
 `ConflictI7Coverage` gained one sentence on its proof. The line count includes the docstrings of
 ruling 102.
 
+**Status of U14** (17 December 2026) [proved in Lean, standard axioms only], in
+`SafeAgents/Power/Axioms/FirstIP7S.lean` after P5, under Q1, (C2a), (C3), (C4a), (C5a), (I1a) to
+(I4a) and (I7-S); (C1a) and (C6a) are not used. P6, `ip7SPhi_exchange`: `K ≥ 1` and `y` on `S`
+with `Φ(1ᴷ + y) = ψ(K + 1)`, without Q1 and (I3a). P7, `ip7SPhi_exchange_move`:
+`Φ(1ᵏ + y + x) = Φ(1ᵏ⁺¹ + x)` for `k ≥ 1` and `x` on `S`. P8, `ip7SPhi_levels`:
+`Φ(1ᵏ + x) = F₁((k − 1) Y + ∑ f(x))`, `Y = ∑ f(y)`, for any `f`, `F₁` with the form at level one.
+P9, `ip7S_separable`: `Y > f(γ)`, `f̂` and `F` as P9 says, and `IPSeparable`. Private helpers:
+the continuity of (I2a) at the profiles `{c, 1}`, a small increment of `ψ`, and P4 in the forms
+used (an entry added to, or an entry 1 taken from, two profiles of equal power). `FirstTheoremIP7S`,
+`FirstTheoremIPRound` and `firstTheoremIPRound_of_IP7S` moved there from
+`Trial/Power/Axioms/FirstTheorems.lean` with their docstrings, only the statuses changed (the
+old sketch of `FirstTheoremIP7S` gave way to the argument of Section 6); their trial copies are
+deleted. Proved: `firstTheoremIP7S` and `firstTheoremIPRound` (by `firstTheoremIPRound_of_IP7S`;
+it uses Q1, Q3, (C2a) to (C5a), (I1a) to (I4a), (I7-S) and, for its second part, (I5a)). The
+proof follows P6 to P9 with three departures: in P6 the path is `c ↦ K • {c, 1}`, `c ∈ S` (the
+note's `τ γ`), and the continuity of (I2a) is used at the profiles `{c, 1}` only, carried to
+`K • {c, 1}` by P5 (`Φ(K • {c, 1}) = Φ{c, 1} + ψ(K)`); in P7 the exchange is moved down to the
+level 1 only, and adding the entries of `1ᵏ⁻¹ + x` to both profiles (P4 with `z = 0`) moves it
+up; in P9 `f̂` and `F` are written with `min` and `max`. The line count includes the moved
+claims and the docstrings of ruling 102.
+
 ## 8. Points for the user
 
 1. **The docstring of `ConflictI7CoverageArch`.** The statement holds, but the docstring's argument
@@ -511,6 +534,8 @@ ruling 102.
    *Decided* (ruling 103, 15 December 2026): (a). Stated as `FirstTheoremIPRound`
    (`Trial/Power/Axioms/FirstTheorems.lean`), with `firstTheoremIPRound_of_IP7S`, its proof from
    `FirstTheoremIP7S`; it moves to the library with U14.
+   *Proved* (17 December 2026, step U14): `firstTheoremIPRound`, with the statement moved to
+   `SafeAgents/Power/Axioms/FirstIP7S.lean`; standard axioms; (C1a) and (C6a) not used.
 
 ## 9. Not covered: the statements of the levels P, T and L
 

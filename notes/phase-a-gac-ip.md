@@ -559,7 +559,8 @@ a proof.
    the proof of (b) is not even sketched to the end.
    *Decided* (ruling 97, 15 December 2026): (b). The candidate is stated with the name
    `FirstTheoremIP7S`, a statement only (after step T2 of Section 9); it stays open until the
-   gluing is checked.
+   gluing is checked. *Proved* (17 December 2026, steps U12 to U14 of
+   `notes/phase-a-ip-findings.md`): `firstTheoremIP7S`, in `SafeAgents/Power/Axioms/FirstIP7S.lean`.
 2. **The conclusion of part 2 of `FirstTheoremIP4S` on the Round domain.** The inner function
    cannot be strictly convex on all of `[0, 1]` (Section 5.2). Options: (a) strictly convex on
    `[0, c]` for every capability `c < 1` that occurs (Section 5.3; holds by hand); (b) no part 2

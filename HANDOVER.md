@@ -38,11 +38,13 @@ Keep this file current: update it whenever the state changes, and push.
   directly; `de6f6ea`) and U2 (the two-state models `A`, `B`, `X` of (I7) and their products,
   new `SafeAgents/Power/Axioms/TwoState.lean`; `339532a`). U8 proved by S3U8 (standard
   axioms): `conflictI7Core` and `ConflictI7Coverage`, `ConflictI7CoverageArch`, `ConflictC3I7`,
-  moved to the new `SafeAgents/Power/Axioms/Conflicts.lean`. Running now: S3U14 (U14: P6 to P9,
-  `firstTheoremIP7S`, `firstTheoremIPRound`, in `FirstIP7S.lean`) and S3U6 (U6, needed by U11:
-  the sum-form lemma of Section 4.1 for `ldSumIP`, new `Trial/Power/Axioms/SumForm.lean`);
-  private briefs `brief-s3u14.md`, `brief-s3u6.md`; if cut off, their progress is in the private
-  `drafts/task-s3u14/`, `drafts/task-s3u6/`. Then U11; U6, U9, U10 later (order in
+  moved to the new `SafeAgents/Power/Axioms/Conflicts.lean`. U14 proved by S3U14 (standard
+  axioms): P6 to P9 (`ip7SPhi_exchange`, `ip7SPhi_exchange_move`, `ip7SPhi_levels`,
+  `ip7S_separable`), `firstTheoremIP7S` and `firstTheoremIPRound`, with the three statements
+  moved to `SafeAgents/Power/Axioms/FirstIP7S.lean`; (C1a) and (C6a) unused. Running now: S3U6
+  (U6, needed by U11: the sum-form lemma of Section 4.1 for `ldSumIP`, new
+  `Trial/Power/Axioms/SumForm.lean`); private brief `brief-s3u6.md`; if cut off, its progress is
+  in the private `drafts/task-s3u6/`. Then U11; U6, U9, U10 later (order in
   Section 7 of `notes/phase-a-ip-findings.md`).
 - **The retrofit of ruling 102 is done** (17 December 2026): every declaration of `SafeAgents`
   (the frozen core included, docstrings only) and `Trial` has a docstring that says what it is
@@ -59,7 +61,8 @@ Keep this file current: update it whenever the state changes, and push.
   (approved 17 December 2026). Measure with `tools/browser/build.py --out <dir>` (not in a worktree
   that is reset), then `scripts/check_argdocs.py --decls <dir>/decls.json --counts`. New code
   follows ruling 102 at once. Points the agents marked [inferred] in docstrings await a reader.
-- **Done:** ruling 103, `FirstTheoremIPRound` stated (trial) with its proof from `FirstTheoremIP7S`.
+- **Done:** ruling 103, `FirstTheoremIPRound` stated (trial) with its proof from `FirstTheoremIP7S`;
+  both proved in step U14 (17 December 2026), now in `SafeAgents/Power/Axioms/FirstIP7S.lean`.
   The user: do not launch the next wave now (15 December 2026).
 - **Not for the user (ruling 108):** `FirstTheoremIPRound` and S3K's claims and verdicts are
   proved or disproved by us; the Q1 hypothesis of `ConflictC3I7Absorbing` stays, as in ruling 106.
