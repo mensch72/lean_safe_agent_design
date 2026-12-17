@@ -2728,6 +2728,20 @@ Plan task 3.11 (ruling 44), parts (d) and (e), are proved (wave 9;
 `SafeAgents/Power/Axioms/LimitPTL.lean`, `Trial/Power/LimitPTL.lean`); with two or more humans P is strictly superadditive wherever every
 `I_h` adds, which is stronger than the plan's example. The gap of step X10 is closed: the paper's
 objects meet every hypothesis of `firstL_forms_not_selected` (`firstLNecPaper_hyps`).
+Level C on the Tick domain and on the timed part of the SemiMarkov domain (wave 9;
+`SafeAgents/Power/Axioms/LevelCDead.lean`): no capability object meets (C1c), (C2a) and (C5a) there
+(`not_axiomsC1cC2aC5aTick`, `not_axiomsC1cC2aC5aSM`), because `nextLaw` reads a history that ends,
+by a sub-move, at a terminal state which is not a start state as staying at the state where its
+event began. So the 25 claims of `Trial/Power/LevelCSelection.lean` that assume the three are proved
+emptily, `SMFirstTheoremGAC` and `TickFirstTheoremGAC` hold emptily too, and `FindingCDtTickNotPow`
+is false (`not_findingCDtTickNotPow`). As with the drafting slip of 15 December 2026 (the standing
+rule to repair such cases at once) and under ruling 112, the main session repairs it without a
+ruling, and replaces nothing: a second reading of the next start state, in which such a history
+lands at the terminal state where it ends, is added beside `nextLaw`, with the step readings of
+(C4-t) and (C5a) and the claims restated with it beside the old ones (agent S3QG). Two other repairs
+stay possible, to be added beside if wanted: a domain clause that every event ends at a start state
+(on which the two readings agree), and reading (C4-t) and (C5a) only at states whose events cannot
+end so.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

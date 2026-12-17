@@ -19,6 +19,17 @@ a claim; [by hand] a proof on paper in this note; [a sketch]; [open].
 (`TickFirstTheoremGAC`, under Q1). Below, `c(x) = E a^(τ_g − t(x))`, the value of formula (1) in
 time, and `τ` the hitting time from `x`.
 
+**Status (17 December 2026, wave 9).** On both domains no capability object meets (C1c), (C2a) and
+(C5a) together (`not_axiomsC1cC2aC5aTick`, `not_axiomsC1cC2aC5aSM`,
+`SafeAgents/Power/Axioms/LevelCDead.lean`): the domains allow an event that ends, by a sub-move, at
+a terminal state which is not a start state, and `nextLaw` reads such a history as staying at the
+state where the event began. So every claim below whose hypotheses include the three holds emptily
+(25 are proved so in `Trial/Power/LevelCSelection.lean`; `SMFirstTheoremGAC` and
+`TickFirstTheoremGAC` likewise), and `FindingCDtTickNotPow` is false (`not_findingCDtTickNotPow`).
+The repair, a second reading of the next start state in which such a history lands at the terminal
+state where it ends, is added beside the first, with the claims restated with it (`DECISIONS.md`,
+wave 9); the claims below stay as stated.
+
 ## 1. The operations
 
 The level-C axioms read situations (`TimedSit`, `TickSit`), not models, so the operations are

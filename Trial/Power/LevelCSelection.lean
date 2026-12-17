@@ -1,10 +1,21 @@
 import Trial.Power.SemiMarkovReadings
+import SafeAgents.Power.Axioms.LevelCDead
 
 /-!
 # Trial: the selection of the level-C form on the SemiMarkov and Tick domains (ruling 101)
 
-Statements only, for the user's review (plan rule 37); every proof is `sorry` and every claim a
+Statements for the user's review (plan rule 37): the open ones are proofs with `sorry` and claims
 `def … : Prop`.  The specification is `notes/phase-a-level-c-selection.md`.
+
+Status: no capability object meets (C1c), (C2a) and (C5a) on the Tick domain, nor on the timed
+part of the SemiMarkov domain (`not_axiomsC1cC2aC5aTick`, `not_axiomsC1cC2aC5aSM`, in
+`SafeAgents/Power/Axioms/LevelCDead.lean`): the domains allow an event that ends at a terminal
+state outside the start states, which `nextLaw` reads as staying at the state where the event
+began.  So the 25 claims with these three among their hypotheses hold emptily, each proved by the
+theorem of its name with a lower-case first letter (`smFirstTheoremGACPow`, …,
+`tickP8ZCDtr`), and `FindingCDtTickNotPow` is false (`not_findingCDtTickNotPow`).  Open:
+`FindingCRtOneSM`, `FindingCRtOneTick`, `FindingCDtrCDtTick`, the statements on the operations and
+the verdicts.
 
 Ruling 101 asks for candidate axioms that select the function `f` of the level-C forms
 `SMGACForm` and `TickGACForm`, the claims that they select it, a verdict matrix of candidates, and
@@ -24,8 +35,9 @@ restated with (CD-t) in place of the assumed form.
   (with `axiomCRtOneSM_of_axiomCRtSM`, `axiomCRtOneTick_of_axiomCRtTick`, proved).
 * The form with `f = id`: `SMGACIdForm`, `TickGACIdForm`.
 * The claims: `SMFirstTheoremGACPow`, `SMFirstTheoremGACId`, `FindingCRtSM`,
-  `TickFirstTheoremGACPow` (expected to fail), `TickFirstTheoremGACId`, `FindingCRtTick`,
-  `FindingCRtOneSM`, `FindingCRtOneTick`; the counter-model `FindingCDtTickNotPow`.
+  `TickFirstTheoremGACPow` (expected to fail; it holds emptily), `TickFirstTheoremGACId`,
+  `FindingCRtTick`, `FindingCRtOneSM`, `FindingCRtOneTick`; the counter-model
+  `FindingCDtTickNotPow` (false: `not_findingCDtTickNotPow`).
 * Ruling 104, on the Tick domain: the wait of a random duration `TickSit.RandWait`, realised by
   `TickModel.randWait` (from `TickModel.shiftCopy`, `delay` and `failRisk`; `randWaitPolicy`,
   `randWait_sit_adm`, `randWait_randWait`); the axiom (CD-tr) `AxiomCDtrTick`; the claims
@@ -689,16 +701,18 @@ def TickGACIdForm (C : GACObject ℝ) : Prop :=
 /-! ### The claims -/
 
 /-- **the level C with (CD-t) gives the power form on the timed part**, as a claim (ruling 101).
-Open; the argument is by hand (`notes/phase-a-level-c-selection.md`, Section 3):
-(i) `SMFirstTheoremGAC` gives `f`, `a` with `f(C) = E a^τ`; the values of `C` lie in `[0, 1]`
-(`C ≤ 1` by (C3-t); `C ≥ 0` by (C2a), (C5a) and the intermediate value theorem on mixtures of
-steps of duration 0 [a sketch]), so `C = f⁻¹(E a^τ)`.  (ii) At a sure wait of duration `d` the
-hitting time is shifted by `d`: `f(C(x₀)) = a^d f(C(x))`.  (iii) With `x` in the goal
-(`C(x) = 1`, realised by `SemiMarkovModel.delay_sureWait`), `f(φ d) = a^d`; `φ` maps `[0, ∞)`
-onto `(0, 1]`.  (iv) The values `C(x)` before a wait fill `[0, 1]` (a delay keeps the law at
-`x`), so `f(v u) = f(v) f(u)` for `v ∈ (0, 1]`, `u ∈ [0, 1]`.  (v) `G = log₂ ∘ f` on `(0, 1]`,
-with `G x = −G(1/x)` for `x > 1`, is strictly increasing and turns products into sums on
-`(0, ∞)`; Q3 gives `G = λ log₂` with `λ > 0`, so `f u = u^λ` and `C = (E a^τ)^(1/λ)`.
+Status [holds emptily, proved in Lean: `smFirstTheoremGACPow`; no capability object meets (C1c),
+(C2a) and (C5a) on the timed part, `not_axiomsC1cC2aC5aSM`].  The argument by hand
+(`notes/phase-a-level-c-selection.md`, Section 3): (i) `SMFirstTheoremGAC` gives `f`, `a` with
+`f(C) = E a^τ`; the values of `C` lie in `[0, 1]` (`C ≤ 1` by (C3-t); `C ≥ 0` by (C2a), (C5a) and
+the intermediate value theorem on mixtures of steps of duration 0 [a sketch]), so `C = f⁻¹(E a^τ)`.
+(ii) At a sure wait of duration `d` the hitting time is shifted by `d`: `f(C(x₀)) = a^d f(C(x))`.
+(iii) With `x` in the goal (`C(x) = 1`, realised by `SemiMarkovModel.delay_sureWait`),
+`f(φ d) = a^d`; `φ` maps `[0, ∞)` onto `(0, 1]`.  (iv) The values `C(x)` before a wait fill `[0, 1]`
+(a delay keeps the law at `x`), so `f(v u) = f(v) f(u)` for `v ∈ (0, 1]`, `u ∈ [0, 1]`.  (v)
+`G = log₂ ∘ f` on `(0, 1]`, with `G x = −G(1/x)` for `x > 1`, is strictly increasing and turns
+products into sums on `(0, ∞)`; Q3 gives `G = λ log₂` with `λ > 0`, so `f u = u^λ` and
+`C = (E a^τ)^(1/λ)`.
 
 The claim has no parameters; inside it, the named hypotheses Q1 for lotteries
 (`QuasiArithRepLottery`) and Q3 (`AdditiveOuter`), which `SMFirstTheoremGAC` takes, come first;
@@ -710,13 +724,24 @@ def SMFirstTheoremGACPow : Prop :=
   ∀ (C : GACObject ℝ), AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSM C →
     AxiomC5aSM C → AxiomCDtSM C → SMGACPowForm C
 
-/-- **the level C with (CF-t) gives `f = id` on the timed part**, as a claim (ruling 101).  Open;
-the argument is by hand (`notes/phase-a-level-c-selection.md`, Section 3): (i) as in
-`SMFirstTheoremGACPow`.  (ii) At a risk `1 − p` of failure before `x`, the law of the hitting time
-is `p` times that at `x`, with `1 − p` on `none`: `f(C(x₀)) = p f(C(x))`.  (iii) With `x` in the
-goal (realised by `SemiMarkovModel.failRisk_failRisk`), (CF-t) gives `f p = p` for `p ∈ (0, 1]`;
-with `f 0 = 0`, `f = id` on `[0, 1]` and `C = E a^τ`.  Q3 enters only through
-`SMFirstTheoremGAC`.
+/-- **`SMFirstTheoremGACPow` holds emptily** [proved]: no capability object meets its hypotheses
+(C1c), (C2a) and (C5a) on the timed part (`not_axiomsC1cC2aC5aSM`); the other hypotheses are not
+used.
+
+It has no parameters; the result is the claim `SMFirstTheoremGACPow`. -/
+theorem smFirstTheoremGACPow : SMFirstTheoremGACPow := by
+  intro _ _ C
+  intros
+  exact (not_axiomsC1cC2aC5aSM ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
+/-- **the level C with (CF-t) gives `f = id` on the timed part**, as a claim (ruling 101).  Status
+[holds emptily, proved in Lean: `smFirstTheoremGACId`; no capability object meets (C1c), (C2a) and
+(C5a) on the timed part, `not_axiomsC1cC2aC5aSM`].  The argument by hand
+(`notes/phase-a-level-c-selection.md`, Section 3): (i) as in `SMFirstTheoremGACPow`.  (ii) At a risk
+`1 − p` of failure before `x`, the law of the hitting time is `p` times that at `x`, with `1 − p` on
+`none`: `f(C(x₀)) = p f(C(x))`.  (iii) With `x` in the goal (realised by
+`SemiMarkovModel.failRisk_failRisk`), (CF-t) gives `f p = p` for `p ∈ (0, 1]`; with `f 0 = 0`,
+`f = id` on `[0, 1]` and `C = E a^τ`.  Q3 enters only through `SMFirstTheoremGAC`.
 
 The claim has no parameters; inside it, the named hypotheses Q1 for lotteries
 (`QuasiArithRepLottery`) and Q3 (`AdditiveOuter`) come first; then for every capability object
@@ -727,12 +752,23 @@ def SMFirstTheoremGACId : Prop :=
   ∀ (C : GACObject ℝ), AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSM C →
     AxiomC5aSM C → AxiomCFtSM C → SMGACIdForm C
 
-/-- **(CR-t) follows from the level C on the timed part**, as a claim (ruling 101).  Open; the
-argument is by hand: by (i) of `SMFirstTheoremGACPow`, `f(C(x₀)) = a^d p f(C(x))` and
-`f(C(y₀)) = p a^d f(C(y))`, and `f` is injective on `[0, 1]`.  (CR-t) does not follow from (C1c)
-alone (a function of the law of the hitting time need not be injective, nor respect the shift
-and the mixture); read with one state in place of `x` and `y` in one situation it does, the two
-laws of the hitting time being equal.
+/-- **`SMFirstTheoremGACId` holds emptily** [proved]: no capability object meets its hypotheses
+(C1c), (C2a) and (C5a) on the timed part (`not_axiomsC1cC2aC5aSM`); the other hypotheses are not
+used.
+
+It has no parameters; the result is the claim `SMFirstTheoremGACId`. -/
+theorem smFirstTheoremGACId : SMFirstTheoremGACId := by
+  intro _ _ C
+  intros
+  exact (not_axiomsC1cC2aC5aSM ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
+/-- **(CR-t) follows from the level C on the timed part**, as a claim (ruling 101).  Status [holds
+emptily, proved in Lean: `findingCRtSM`; no capability object meets (C1c), (C2a) and (C5a) on the
+timed part, `not_axiomsC1cC2aC5aSM`].  The argument by hand: by (i) of `SMFirstTheoremGACPow`,
+`f(C(x₀)) = a^d p f(C(x))` and `f(C(y₀)) = p a^d f(C(y))`, and `f` is injective on `[0, 1]`.  (CR-t)
+does not follow from (C1c) alone (a function of the law of the hitting time need not be injective,
+nor respect the shift and the mixture); read with one state in place of `x` and `y` in one situation
+it does, the two laws of the hitting time being equal.
 
 The claim has no parameters; inside it, the named hypotheses Q1 for lotteries
 (`QuasiArithRepLottery`) and Q3 (`AdditiveOuter`) come first; then for every capability object
@@ -743,12 +779,23 @@ def FindingCRtSM : Prop :=
   ∀ (C : GACObject ℝ), AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSM C →
     AxiomC5aSM C → AxiomCRtSM C
 
+/-- **`FindingCRtSM` holds emptily** [proved]: no capability object meets its hypotheses (C1c),
+(C2a) and (C5a) on the timed part (`not_axiomsC1cC2aC5aSM`); the other hypotheses are not used.
+
+It has no parameters; the result is the claim `FindingCRtSM`. -/
+theorem findingCRtSM : FindingCRtSM := by
+  intro _ _ C
+  intros
+  exact (not_axiomsC1cC2aC5aSM ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
 /-- **the level C with (CD-t) gives the power form on the Tick domain**, as a claim (ruling 101).
-**Expected to fail** [by hand] (`notes/phase-a-level-c-selection.md`, Section 3): the durations
-0 and 1 give only `f(φ u) = a f(u)` with `φ = φ 1` (step (iii) of `SMFirstTheoremGACPow` needs
-the waits of every real duration), which a log-periodic `f` meets; `FindingCDtTickNotPow` states
-the counter-model, so that the claim fails wherever Q1 holds. The claim with (CD-tr) (ruling
-104) is `TickFirstTheoremGACPowRand`; both claims stay, as both axioms do.
+Status [holds emptily, proved in Lean: `tickFirstTheoremGACPow`; no capability object meets (C1c),
+(C2a) and (C5a) on the Tick domain, `not_axiomsC1cC2aC5aTick`].  It was expected to fail [by hand]
+(`notes/phase-a-level-c-selection.md`, Section 3): the durations 0 and 1 give only `f(φ u) = a f(u)`
+with `φ = φ 1` (step (iii) of `SMFirstTheoremGACPow` needs the waits of every real duration), which
+a log-periodic `f` meets; the counter-model meant for it, `FindingCDtTickNotPow`, is false
+(`not_findingCDtTickNotPow`) for the same reason. The claim with (CD-tr) (ruling 104) is
+`TickFirstTheoremGACPowRand`; both claims stay, as both axioms do.
 
 The claim has no parameters; inside it, the named hypothesis Q1 for lotteries
 (`QuasiArithRepLottery`), which `TickFirstTheoremGAC` takes, comes first; then for every
@@ -760,10 +807,21 @@ def TickFirstTheoremGACPow : Prop :=
   ∀ (C : GACObject ℝ), AxiomC1cTick C → AxiomC2aTick C → AxiomC3t C → AxiomC4t C →
     AxiomC5aTick C → AxiomCDtTick C → TickGACPowForm C
 
-/-- **the level C with (CF-t) gives `f = id` on the Tick domain**, as a claim (ruling 101).  Open;
-the argument is that of `SMFirstTheoremGACId` [by hand], with `TickFirstTheoremGAC` for step (i)
-and `TickModel.failRisk_failRisk` for the risks; the event of the risk has the duration 0, which
-the domain allows.
+/-- **`TickFirstTheoremGACPow` holds emptily** [proved]: no capability object meets its hypotheses
+(C1c), (C2a) and (C5a) on the Tick domain (`not_axiomsC1cC2aC5aTick`); the other hypotheses are not
+used.
+
+It has no parameters; the result is the claim `TickFirstTheoremGACPow`. -/
+theorem tickFirstTheoremGACPow : TickFirstTheoremGACPow := by
+  intro _ C
+  intros
+  exact (not_axiomsC1cC2aC5aTick ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
+/-- **the level C with (CF-t) gives `f = id` on the Tick domain**, as a claim (ruling 101).  Status
+[holds emptily, proved in Lean: `tickFirstTheoremGACId`; no capability object meets (C1c), (C2a) and
+(C5a) on the Tick domain, `not_axiomsC1cC2aC5aTick`].  The argument by hand is that of
+`SMFirstTheoremGACId`, with `TickFirstTheoremGAC` for step (i) and `TickModel.failRisk_failRisk` for
+the risks; the event of the risk has the duration 0, which the domain allows.
 
 The claim has no parameters; inside it, the named hypothesis Q1 for lotteries
 (`QuasiArithRepLottery`) comes first; then for every capability object `C` over ℝ the readings
@@ -774,8 +832,20 @@ def TickFirstTheoremGACId : Prop :=
   ∀ (C : GACObject ℝ), AxiomC1cTick C → AxiomC2aTick C → AxiomC3t C → AxiomC4t C →
     AxiomC5aTick C → AxiomCFtTick C → TickGACIdForm C
 
-/-- **(CR-t) follows from the level C on the Tick domain**, as a claim (ruling 101).  Open; the
-argument is that of `FindingCRtSM` [by hand], with `TickFirstTheoremGAC`.
+/-- **`TickFirstTheoremGACId` holds emptily** [proved]: no capability object meets its hypotheses
+(C1c), (C2a) and (C5a) on the Tick domain (`not_axiomsC1cC2aC5aTick`); the other hypotheses are not
+used.
+
+It has no parameters; the result is the claim `TickFirstTheoremGACId`. -/
+theorem tickFirstTheoremGACId : TickFirstTheoremGACId := by
+  intro _ C
+  intros
+  exact (not_axiomsC1cC2aC5aTick ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
+/-- **(CR-t) follows from the level C on the Tick domain**, as a claim (ruling 101).  Status [holds
+emptily, proved in Lean: `findingCRtTick`; no capability object meets (C1c), (C2a) and (C5a) on the
+Tick domain, `not_axiomsC1cC2aC5aTick`].  The argument by hand is that of `FindingCRtSM`, with
+`TickFirstTheoremGAC`.
 
 The claim has no parameters; inside it, the named hypothesis Q1 for lotteries
 (`QuasiArithRepLottery`) comes first; then for every capability object `C` over ℝ the readings
@@ -785,6 +855,15 @@ def FindingCRtTick : Prop :=
   QuasiArithRepLottery →
   ∀ (C : GACObject ℝ), AxiomC1cTick C → AxiomC2aTick C → AxiomC3t C → AxiomC4t C →
     AxiomC5aTick C → AxiomCRtTick C
+
+/-- **`FindingCRtTick` holds emptily** [proved]: no capability object meets its hypotheses (C1c),
+(C2a) and (C5a) on the Tick domain (`not_axiomsC1cC2aC5aTick`); the other hypotheses are not used.
+
+It has no parameters; the result is the claim `FindingCRtTick`. -/
+theorem findingCRtTick : FindingCRtTick := by
+  intro _ C
+  intros
+  exact (not_axiomsC1cC2aC5aTick ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
 
 /-- **(CR-t) read in one situation follows from (C1c) on the timed part**, as a claim.  Open; by
 hand: both `x₀` and `y₀` have the law of the hitting time `p` times that from `x` shifted by `d`,
@@ -975,7 +1054,9 @@ theorem selCCandLogPer_verdictTick (ω : ℝ) (hω : 0 < ω) :
 the level C on the Tick domain and (CD-t) and has not the form `TickGACPowForm`, so that
 `TickFirstTheoremGACPow` fails wherever Q1 holds [by hand].  With `C = ψ(E a^τ)` and laws of the
 hitting time that hit at time 0 with probability `q` and never else, `C = ψ(q)`, which no power
-`q^s` is.
+`q^s` is.  Status [false as stated: disproved in Lean, `not_findingCDtTickNotPow`; the
+conjunction asks (C1c), (C2a) and (C5a) on the Tick domain of one capability object, which none
+meets, `not_axiomsC1cC2aC5aTick`].
 
 * `ω`: the rate of discount
 * `hω`: `0 < ω`
@@ -989,12 +1070,28 @@ theorem FindingCDtTickNotPow (ω : ℝ) (hω : 0 < ω) :
       ¬ TickGACPowForm (selCCandLogPer ω) := by
   sorry
 
+/-- **`FindingCDtTickNotPow` is false** [proved]: its conjunction asks (C1c), (C2a) and (C5a) on
+the Tick domain of one capability object, `selCCandLogPer ω`, and no capability object meets
+them (`not_axiomsC1cC2aC5aTick`).  The hypothesis `0 < ω` of the statement is not needed.
+
+* `ω`: the rate of discount
+
+The result is the negation of the conjunction that `FindingCDtTickNotPow` states. -/
+theorem not_findingCDtTickNotPow (ω : ℝ) :
+    ¬ (AxiomC1cTick (selCCandLogPer ω) ∧ AxiomC2aTick (selCCandLogPer ω) ∧
+      AxiomC3t (selCCandLogPer ω) ∧ AxiomC4t (selCCandLogPer ω) ∧
+      AxiomC5aTick (selCCandLogPer ω) ∧ AxiomCDtTick (selCCandLogPer ω) ∧
+      ¬ TickGACPowForm (selCCandLogPer ω)) :=
+  fun ⟨h1, h2, _, _, h5, _⟩ => not_axiomsC1cC2aC5aTick ⟨_, h1, h2, h5⟩
+
 /-! ### The nine statements restated with (CD-t) (ruling 101) -/
 
-/-- **`FindingI6aPowerSM` restated by ruling 101**: the level C as its axioms on the timed part
-with (CD-t), in place of `SMGACPowForm`; the named hypotheses Q1 and Q3, which the route through
-`SMFirstTheoremGACPow` takes, come first (rule 8a); nothing else changes.  Open; it follows from
-`FindingI6aPowerSM` and `SMFirstTheoremGACPow` [by hand].
+/-- **`FindingI6aPowerSM` restated by ruling 101**: the level C as its axioms on the timed part with
+(CD-t), in place of `SMGACPowForm`; the named hypotheses Q1 and Q3, which the route through
+`SMFirstTheoremGACPow` takes, come first (rule 8a); nothing else changes.  Status [holds emptily,
+proved in Lean: `findingI6aPowerSMCDt`; no capability object meets (C1c), (C2a) and (C5a) on the
+timed part, `not_axiomsC1cC2aC5aSM`].  By hand, it follows from `FindingI6aPowerSM` and
+`SMFirstTheoremGACPow` [by hand].
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
 then for every capability object `C`, individual power `I` and functions `f`, `F` over ℝ the
@@ -1010,9 +1107,21 @@ def FindingI6aPowerSMCDt : Prop :=
     (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, SMIPAt C I {y} v) →
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
-/-- **`FindingI6dPowerSM` restated by ruling 101**: the level C as its axioms on the timed part
-with (CD-t), in place of `SMGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else changes.
-Open; it follows from `FindingI6dPowerSM` and `SMFirstTheoremGACPow` [by hand].
+/-- **`FindingI6aPowerSMCDt` holds emptily** [proved]: no capability object meets its hypotheses
+(C1c), (C2a) and (C5a) on the timed part (`not_axiomsC1cC2aC5aSM`); the other hypotheses are not
+used.
+
+It has no parameters; the result is the claim `FindingI6aPowerSMCDt`. -/
+theorem findingI6aPowerSMCDt : FindingI6aPowerSMCDt := by
+  intro _ _ C
+  intros
+  exact (not_axiomsC1cC2aC5aSM ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
+/-- **`FindingI6dPowerSM` restated by ruling 101**: the level C as its axioms on the timed part with
+(CD-t), in place of `SMGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else changes. Status
+[holds emptily, proved in Lean: `findingI6dPowerSMCDt`; no capability object meets (C1c), (C2a) and
+(C5a) on the timed part, `not_axiomsC1cC2aC5aSM`].  By hand, it follows from `FindingI6dPowerSM` and
+`SMFirstTheoremGACPow` [by hand].
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
 then for every `C`, `I`, `f`, `F` over ℝ the hypotheses are: (C1c), (C2a), (C3-t), (C4-t), (C5a)
@@ -1027,9 +1136,20 @@ def FindingI6dPowerSMCDt : Prop :=
     (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, SMIPAt C I {y} v) →
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
-/-- **`SMZ2` restated by ruling 101**: the level C as its axioms on the timed part with (CD-t),
-in place of `SMGACPowForm`; Q1 comes before Q3 (rule 8a); nothing else changes.  Open; it follows
-from `SMZ2` and `SMFirstTheoremGACPow` [by hand].
+/-- **`FindingI6dPowerSMCDt` holds emptily** [proved]: no capability object meets its hypotheses
+(C1c), (C2a) and (C5a) on the timed part (`not_axiomsC1cC2aC5aSM`); the other hypotheses are not
+used.
+
+It has no parameters; the result is the claim `FindingI6dPowerSMCDt`. -/
+theorem findingI6dPowerSMCDt : FindingI6dPowerSMCDt := by
+  intro _ _ C
+  intros
+  exact (not_axiomsC1cC2aC5aSM ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
+/-- **`SMZ2` restated by ruling 101**: the level C as its axioms on the timed part with (CD-t), in
+place of `SMGACPowForm`; Q1 comes before Q3 (rule 8a); nothing else changes.  Status [holds emptily,
+proved in Lean: `smZ2CDt`; no capability object meets (C1c), (C2a) and (C5a) on the timed part,
+`not_axiomsC1cC2aC5aSM`].  By hand, it follows from `SMZ2` and `SMFirstTheoremGACPow` [by hand].
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
 then for every `C`, `I`, `f`, `F` over ℝ: (C1c), (C2a), (C3-t), (C4-t), (C5a) and (CD-t) on the
@@ -1044,9 +1164,20 @@ def SMZ2CDt : Prop :=
     ∃ lam ζ : ℝ, 0 < lam ∧ 1 < ζ ∧ ∀ (m : Multiset ℝ) (v : ℝ), SMIPAt C I m v →
       v = lam * Real.logb 2 (m.map fun a => a ^ ζ).sum
 
+/-- **`SMZ2CDt` holds emptily** [proved]: no capability object meets its hypotheses (C1c), (C2a) and
+(C5a) on the timed part (`not_axiomsC1cC2aC5aSM`); the other hypotheses are not used.
+
+It has no parameters; the result is the claim `SMZ2CDt`. -/
+theorem smZ2CDt : SMZ2CDt := by
+  intro _ _ C
+  intros
+  exact (not_axiomsC1cC2aC5aSM ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
 /-- **`FindingP5aExpSM` restated by ruling 101**: the level C as its axioms on the timed part with
-(CD-t), in place of `SMGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else changes.  Open;
-it follows from `FindingP5aExpSM` and `SMFirstTheoremGACPow` [by hand].
+(CD-t), in place of `SMGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else changes.  Status
+[holds emptily, proved in Lean: `findingP5aExpSMCDt`; no capability object meets (C1c), (C2a) and
+(C5a) on the timed part, `not_axiomsC1cC2aC5aSM`].  By hand, it follows from `FindingP5aExpSM` and
+`SMFirstTheoremGACPow` [by hand].
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
 then for every `C`, `I`, aggregate `P` and functions `f`, `F` over ℝ the hypotheses are: (C1c),
@@ -1063,9 +1194,21 @@ def FindingP5aExpSMCDt : Prop :=
       ∃ w, SMPPAt I P (m.map fun a => a + δ) w) →
     ∃ a b r : ℝ, a ≠ 0 ∧ ((∀ x, f x = a * x + b) ∨ ∀ x, f x = a * Real.exp (r * x) + b)
 
-/-- **`SMP8Z` restated by ruling 101**: the level C as its axioms on the timed part with (CD-t),
-in place of `SMGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else changes.  Open; it
-follows from `SMP8Z` and `SMFirstTheoremGACPow` [by hand].
+/-- **`FindingP5aExpSMCDt` holds emptily** [proved]: no capability object meets its hypotheses
+(C1c), (C2a) and (C5a) on the timed part (`not_axiomsC1cC2aC5aSM`); the other hypotheses are not
+used.
+
+It has no parameters; the result is the claim `FindingP5aExpSMCDt`. -/
+theorem findingP5aExpSMCDt : FindingP5aExpSMCDt := by
+  intro _ _ C
+  intros
+  exact (not_axiomsC1cC2aC5aSM ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
+/-- **`SMP8Z` restated by ruling 101**: the level C as its axioms on the timed part with (CD-t), in
+place of `SMGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else changes.  Status [holds
+emptily, proved in Lean: `smP8ZCDt`; no capability object meets (C1c), (C2a) and (C5a) on the timed
+part, `not_axiomsC1cC2aC5aSM`].  By hand, it follows from `SMP8Z` and `SMFirstTheoremGACPow` [by
+hand].
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
 then for every `C`, `I`, `P` and `Ψ : ℝ → ℝ` the hypotheses are: (C1c), (C2a), (C3-t), (C4-t),
@@ -1084,13 +1227,23 @@ def SMP8ZCDt : Prop :=
     ∃ μ : ℝ, ∀ (σ : SemiMarkovSit ℝ) (h : σ.S.M) (x : σ.X), σ.Adm → σ.Unit →
       σ.humans = [h] → σ.start x = true → σ.ppv P x = μ * σ.ipv I h x
 
+/-- **`SMP8ZCDt` holds emptily** [proved]: no capability object meets its hypotheses (C1c), (C2a)
+and (C5a) on the timed part (`not_axiomsC1cC2aC5aSM`); the other hypotheses are not used.
+
+It has no parameters; the result is the claim `SMP8ZCDt`. -/
+theorem smP8ZCDt : SMP8ZCDt := by
+  intro _ _ C
+  intros
+  exact (not_axiomsC1cC2aC5aSM ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
 /-! ### The five SemiMarkov statements restated with (CF-t) (ruling 105) -/
 
 /-- **`FindingI6aPowerSM` restated with (CF-t) (ruling 105)**: the level C as its axioms on the
 timed part with (CF-t), in place of `SMGACPowForm`; the named hypotheses Q1 and Q3, which the route
-through `SMFirstTheoremGACId` takes, come first (rule 8a); nothing else changes. Open; it follows
-from `FindingI6aPowerSM` and `SMFirstTheoremGACId` [by hand]: `SMGACIdForm` is `SMGACPowForm` with
-`s = 1`.
+through `SMFirstTheoremGACId` takes, come first (rule 8a); nothing else changes. Status [holds
+emptily, proved in Lean: `findingI6aPowerSMCFt`; no capability object meets (C1c), (C2a) and (C5a)
+on the timed part, `not_axiomsC1cC2aC5aSM`].  By hand, it follows from `FindingI6aPowerSM` and
+`SMFirstTheoremGACId` [by hand]: `SMGACIdForm` is `SMGACPowForm` with `s = 1`.
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
 then for every capability object `C`, individual power `I` and functions `f`, `F` over ℝ the
@@ -1106,10 +1259,22 @@ def FindingI6aPowerSMCFt : Prop :=
     (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, SMIPAt C I {y} v) →
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
+/-- **`FindingI6aPowerSMCFt` holds emptily** [proved]: no capability object meets its hypotheses
+(C1c), (C2a) and (C5a) on the timed part (`not_axiomsC1cC2aC5aSM`); the other hypotheses are not
+used.
+
+It has no parameters; the result is the claim `FindingI6aPowerSMCFt`. -/
+theorem findingI6aPowerSMCFt : FindingI6aPowerSMCFt := by
+  intro _ _ C
+  intros
+  exact (not_axiomsC1cC2aC5aSM ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
 /-- **`FindingI6dPowerSM` restated with (CF-t) (ruling 105)**: the level C as its axioms on the
 timed part with (CF-t), in place of `SMGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else
-changes. Open; it follows from `FindingI6dPowerSM` and `SMFirstTheoremGACId` [by hand]:
-`SMGACIdForm` is `SMGACPowForm` with `s = 1`.
+changes. Status [holds emptily, proved in Lean: `findingI6dPowerSMCFt`; no capability object meets
+(C1c), (C2a) and (C5a) on the timed part, `not_axiomsC1cC2aC5aSM`].  By hand, it follows from
+`FindingI6dPowerSM` and `SMFirstTheoremGACId` [by hand]: `SMGACIdForm` is `SMGACPowForm` with
+`s = 1`.
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
 then for every `C`, `I`, `f`, `F` over ℝ the hypotheses are: (C1c), (C2a), (C3-t), (C4-t), (C5a)
@@ -1124,10 +1289,21 @@ def FindingI6dPowerSMCFt : Prop :=
     (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, SMIPAt C I {y} v) →
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
+/-- **`FindingI6dPowerSMCFt` holds emptily** [proved]: no capability object meets its hypotheses
+(C1c), (C2a) and (C5a) on the timed part (`not_axiomsC1cC2aC5aSM`); the other hypotheses are not
+used.
+
+It has no parameters; the result is the claim `FindingI6dPowerSMCFt`. -/
+theorem findingI6dPowerSMCFt : FindingI6dPowerSMCFt := by
+  intro _ _ C
+  intros
+  exact (not_axiomsC1cC2aC5aSM ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
 /-- **`SMZ2` restated with (CF-t) (ruling 105)**: the level C as its axioms on the timed part with
-(CF-t), in place of `SMGACPowForm`; Q1 comes before Q3 (rule 8a); nothing else changes. Open; it
-follows from `SMZ2` and `SMFirstTheoremGACId` [by hand]: `SMGACIdForm` is `SMGACPowForm` with `s =
-1`.
+(CF-t), in place of `SMGACPowForm`; Q1 comes before Q3 (rule 8a); nothing else changes. Status
+[holds emptily, proved in Lean: `smZ2CFt`; no capability object meets (C1c), (C2a) and (C5a) on the
+timed part, `not_axiomsC1cC2aC5aSM`].  By hand, it follows from `SMZ2` and `SMFirstTheoremGACId` [by
+hand]: `SMGACIdForm` is `SMGACPowForm` with `s = 1`.
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
 then for every `C`, `I`, `f`, `F` over ℝ: (C1c), (C2a), (C3-t), (C4-t), (C5a) and (CF-t) on the
@@ -1142,10 +1318,20 @@ def SMZ2CFt : Prop :=
     ∃ lam ζ : ℝ, 0 < lam ∧ 1 < ζ ∧ ∀ (m : Multiset ℝ) (v : ℝ), SMIPAt C I m v →
       v = lam * Real.logb 2 (m.map fun a => a ^ ζ).sum
 
+/-- **`SMZ2CFt` holds emptily** [proved]: no capability object meets its hypotheses (C1c), (C2a) and
+(C5a) on the timed part (`not_axiomsC1cC2aC5aSM`); the other hypotheses are not used.
+
+It has no parameters; the result is the claim `SMZ2CFt`. -/
+theorem smZ2CFt : SMZ2CFt := by
+  intro _ _ C
+  intros
+  exact (not_axiomsC1cC2aC5aSM ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
 /-- **`FindingP5aExpSM` restated with (CF-t) (ruling 105)**: the level C as its axioms on the timed
 part with (CF-t), in place of `SMGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else changes.
-Open; it follows from `FindingP5aExpSM` and `SMFirstTheoremGACId` [by hand]: `SMGACIdForm` is
-`SMGACPowForm` with `s = 1`.
+Status [holds emptily, proved in Lean: `findingP5aExpSMCFt`; no capability object meets (C1c), (C2a)
+and (C5a) on the timed part, `not_axiomsC1cC2aC5aSM`].  By hand, it follows from `FindingP5aExpSM`
+and `SMFirstTheoremGACId` [by hand]: `SMGACIdForm` is `SMGACPowForm` with `s = 1`.
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
 then for every `C`, `I`, aggregate `P` and functions `f`, `F` over ℝ the hypotheses are: (C1c),
@@ -1162,10 +1348,21 @@ def FindingP5aExpSMCFt : Prop :=
       ∃ w, SMPPAt I P (m.map fun a => a + δ) w) →
     ∃ a b r : ℝ, a ≠ 0 ∧ ((∀ x, f x = a * x + b) ∨ ∀ x, f x = a * Real.exp (r * x) + b)
 
+/-- **`FindingP5aExpSMCFt` holds emptily** [proved]: no capability object meets its hypotheses
+(C1c), (C2a) and (C5a) on the timed part (`not_axiomsC1cC2aC5aSM`); the other hypotheses are not
+used.
+
+It has no parameters; the result is the claim `FindingP5aExpSMCFt`. -/
+theorem findingP5aExpSMCFt : FindingP5aExpSMCFt := by
+  intro _ _ C
+  intros
+  exact (not_axiomsC1cC2aC5aSM ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
 /-- **`SMP8Z` restated with (CF-t) (ruling 105)**: the level C as its axioms on the timed part with
-(CF-t), in place of `SMGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else changes. Open; it
-follows from `SMP8Z` and `SMFirstTheoremGACId` [by hand]: `SMGACIdForm` is `SMGACPowForm` with `s =
-1`.
+(CF-t), in place of `SMGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else changes. Status
+[holds emptily, proved in Lean: `smP8ZCFt`; no capability object meets (C1c), (C2a) and (C5a) on the
+timed part, `not_axiomsC1cC2aC5aSM`].  By hand, it follows from `SMP8Z` and `SMFirstTheoremGACId`
+[by hand]: `SMGACIdForm` is `SMGACPowForm` with `s = 1`.
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
 then for every `C`, `I`, `P` and `Ψ : ℝ → ℝ` the hypotheses are: (C1c), (C2a), (C3-t), (C4-t),
@@ -1184,11 +1381,20 @@ def SMP8ZCFt : Prop :=
     ∃ μ : ℝ, ∀ (σ : SemiMarkovSit ℝ) (h : σ.S.M) (x : σ.X), σ.Adm → σ.Unit →
       σ.humans = [h] → σ.start x = true → σ.ppv P x = μ * σ.ipv I h x
 
+/-- **`SMP8ZCFt` holds emptily** [proved]: no capability object meets its hypotheses (C1c), (C2a)
+and (C5a) on the timed part (`not_axiomsC1cC2aC5aSM`); the other hypotheses are not used.
+
+It has no parameters; the result is the claim `SMP8ZCFt`. -/
+theorem smP8ZCFt : SMP8ZCFt := by
+  intro _ _ C
+  intros
+  exact (not_axiomsC1cC2aC5aSM ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
 /-- **`FindingI6aPowerWC` restated by ruling 101** (the same with (CD-tr): `FindingI6aPowerWCCDtr`,
-ruling 104): the level C as its axioms on the Tick domain with (CD-t), in place of
-`TickGACPowForm`; Q1, which `TickFirstTheoremGAC` takes, comes first (rule 8a); nothing else
-changes.  Open, and possibly false: `TickFirstTheoremGACPow` is expected to fail
-(`FindingCDtTickNotPow`), so the route through `FindingI6aPowerWC` is closed [a sketch].
+ruling 104): the level C as its axioms on the Tick domain with (CD-t), in place of `TickGACPowForm`;
+Q1, which `TickFirstTheoremGAC` takes, comes first (rule 8a); nothing else changes.  Status [holds
+emptily, proved in Lean: `findingI6aPowerWCCDt`; no capability object meets (C1c), (C2a) and (C5a)
+on the Tick domain, `not_axiomsC1cC2aC5aTick`].
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` comes first, then for every `C`,
 `I`, `f`, `F` over ℝ the hypotheses are: (C1c), (C2a), (C3-t), (C4-t), (C5a) and (CD-t) on the
@@ -1203,11 +1409,23 @@ def FindingI6aPowerWCCDt : Prop :=
     (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, TickIPAt C I {y} v) →
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
+/-- **`FindingI6aPowerWCCDt` holds emptily** [proved]: no capability object meets its hypotheses
+(C1c), (C2a) and (C5a) on the Tick domain (`not_axiomsC1cC2aC5aTick`); the other hypotheses are not
+used.
+
+It has no parameters; the result is the claim `FindingI6aPowerWCCDt`. -/
+theorem findingI6aPowerWCCDt : FindingI6aPowerWCCDt := by
+  intro _ C
+  intros
+  exact (not_axiomsC1cC2aC5aTick ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
 /-- **`TickZ2` restated by ruling 101** (the same with (CD-tr): `TickZ2CDtr`, ruling 104): the level
 C as its axioms on the Tick domain with (CD-t), in place of `TickGACPowForm`; Q1 comes before Q3
-(rule 8a); nothing else changes. Open, and expected to fail [a sketch]: with the log-periodic
-`C = ψ(c)` of `FindingCDtTickNotPow`, `I = λ ld ∑ (ψ⁻¹ C)^ζ` meets (I7-Z) at the pairs (the values
-`c` multiply there), while its conclusion asks `λ' ld ∑ C^ζ'`.
+(rule 8a); nothing else changes. Status [holds emptily, proved in Lean: `tickZ2CDt`; no capability
+object meets (C1c), (C2a) and (C5a) on the Tick domain, `not_axiomsC1cC2aC5aTick`].  It was expected
+to fail [a sketch]: with the log-periodic `C = ψ(c)` of `FindingCDtTickNotPow`,
+`I = λ ld ∑ (ψ⁻¹ C)^ζ` meets (I7-Z) at the pairs (the values `c` multiply there), while its
+conclusion asks `λ' ld ∑ C^ζ'`.
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
 then for every `C`, `I`, `f`, `F` over ℝ: (C1c), (C2a), (C3-t), (C4-t), (C5a) and (CD-t) on the
@@ -1222,11 +1440,20 @@ def TickZ2CDt : Prop :=
     ∃ lam ζ : ℝ, 0 < lam ∧ 1 < ζ ∧ ∀ (m : Multiset ℝ) (v : ℝ), TickIPAt C I m v →
       v = lam * Real.logb 2 (m.map fun a => a ^ ζ).sum
 
+/-- **`TickZ2CDt` holds emptily** [proved]: no capability object meets its hypotheses (C1c), (C2a)
+and (C5a) on the Tick domain (`not_axiomsC1cC2aC5aTick`); the other hypotheses are not used.
+
+It has no parameters; the result is the claim `TickZ2CDt`. -/
+theorem tickZ2CDt : TickZ2CDt := by
+  intro _ _ C
+  intros
+  exact (not_axiomsC1cC2aC5aTick ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
 /-- **`FindingP5aExpWC` restated by ruling 101** (the same with (CD-tr): `FindingP5aExpWCCDtr`,
-ruling 104):
-the level C as its axioms on the Tick domain with (CD-t), in place of `TickGACPowForm`; Q1 comes
-first (rule 8a); nothing else changes.  Open, and possibly false: the route through
-`FindingP5aExpWC` is closed (`FindingCDtTickNotPow`) [a sketch].
+ruling 104): the level C as its axioms on the Tick domain with (CD-t), in place of `TickGACPowForm`;
+Q1 comes first (rule 8a); nothing else changes.  Status [holds emptily, proved in Lean:
+`findingP5aExpWCCDt`; no capability object meets (C1c), (C2a) and (C5a) on the Tick domain,
+`not_axiomsC1cC2aC5aTick`].
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` comes first, then for every `C`,
 `I`, aggregate `P` and functions `f`, `F` over ℝ the hypotheses are: (C1c), (C2a), (C3-t),
@@ -1243,10 +1470,20 @@ def FindingP5aExpWCCDt : Prop :=
       ∃ w, TickPPAt I P (m.map fun a => a + δ) w) →
     ∃ a b r : ℝ, a ≠ 0 ∧ ((∀ x, f x = a * x + b) ∨ ∀ x, f x = a * Real.exp (r * x) + b)
 
+/-- **`FindingP5aExpWCCDt` holds emptily** [proved]: no capability object meets its hypotheses
+(C1c), (C2a) and (C5a) on the Tick domain (`not_axiomsC1cC2aC5aTick`); the other hypotheses are not
+used.
+
+It has no parameters; the result is the claim `FindingP5aExpWCCDt`. -/
+theorem findingP5aExpWCCDt : FindingP5aExpWCCDt := by
+  intro _ C
+  intros
+  exact (not_axiomsC1cC2aC5aTick ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
 /-- **`TickP8Z` restated by ruling 101** (the same with (CD-tr): `TickP8ZCDtr`, ruling 104): the
 level C as its axioms on the Tick domain with (CD-t), in place of `TickGACPowForm`; Q1 comes first
-(rule 8a); nothing else changes. Open, and possibly false: the route through `TickP8Z` is closed
-(`FindingCDtTickNotPow`) [a sketch].
+(rule 8a); nothing else changes. Status [holds emptily, proved in Lean: `tickP8ZCDt`; no capability
+object meets (C1c), (C2a) and (C5a) on the Tick domain, `not_axiomsC1cC2aC5aTick`].
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` comes first, then for every `C`,
 `I`, `P` and `Ψ : ℝ → ℝ` the hypotheses are: (C1c), (C2a), (C3-t), (C4-t), (C5a) and (CD-t) on the
@@ -1264,6 +1501,15 @@ def TickP8ZCDt : Prop :=
     AxiomI7Z I → AxiomP8Z P → ContinuousOn Ψ Set.univ →
     ∃ μ : ℝ, ∀ (σ : TickSit ℝ) (h : σ.S.M) (x : σ.X), σ.Adm → σ.humans = [h] →
       σ.start x = true → σ.ppv P x = μ * σ.ipv I h x
+
+/-- **`TickP8ZCDt` holds emptily** [proved]: no capability object meets its hypotheses (C1c), (C2a)
+and (C5a) on the Tick domain (`not_axiomsC1cC2aC5aTick`); the other hypotheses are not used.
+
+It has no parameters; the result is the claim `TickP8ZCDt`. -/
+theorem tickP8ZCDt : TickP8ZCDt := by
+  intro _ C
+  intros
+  exact (not_axiomsC1cC2aC5aTick ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
 
 /-! ### A wait of a random duration on the Tick domain (ruling 104) -/
 
@@ -1437,15 +1683,16 @@ def AxiomCDtrTick (C : GACObject K) : Prop :=
   ∃ φ : K → K, ∀ (σ : TickSit K) (h : σ.S.M) (g : σ.Γ) (x₀ x : σ.X) (q : K), σ.Adm →
     σ.IsGoal h g → σ.RandWait h g x₀ x q → σ.capv C h g x₀ = φ q * σ.capv C h g x
 
-/-- **the level C with (CD-tr) gives the power form on the Tick domain**, as a claim (ruling
-104).  Open; the argument is by hand (`notes/phase-a-level-c-selection.md`, Section 7):
-(i) as in `SMFirstTheoremGACPow`, with `TickFirstTheoremGAC`: `C = f⁻¹(c)`, `c = E a^τ` [a
-sketch].  (ii) At a wait of law `q`, `c(x₀) = m(q) c(x)` with `m(q) = 1 − q (1 − a)`, so
-`f(C(x₀)) = m(q) f(C(x))`.  (iii) With `x` in the goal (realised by
-`TickModel.randWait_randWait`), `f(φ q) = m(q)`; `m` maps `[0, 1]` onto `[a, 1]`, so the factors
-`φ q` fill `[b, 1]`, `b = f⁻¹(a) ∈ (0, 1)`.  (iv) The values `C(x)` before such waits fill
-`[0, 1]` ((M6)), so `f(v u) = f(v) f(u)` for `v ∈ [b, 1]`, `u ∈ [0, 1]`.  (v) Every `v ∈ (0, 1]`
-is `w^k` with `w = v^(1/k) ∈ [b, 1]`, and induction gives `f(w^k u) = f(w)^k f(u)` and
+/-- **the level C with (CD-tr) gives the power form on the Tick domain**, as a claim (ruling 104).
+Status [holds emptily, proved in Lean: `tickFirstTheoremGACPowRand`; no capability object meets
+(C1c), (C2a) and (C5a) on the Tick domain, `not_axiomsC1cC2aC5aTick`].  The argument by hand
+(`notes/phase-a-level-c-selection.md`, Section 7): (i) as in `SMFirstTheoremGACPow`, with
+`TickFirstTheoremGAC`: `C = f⁻¹(c)`, `c = E a^τ` [a sketch].  (ii) At a wait of law `q`,
+`c(x₀) = m(q) c(x)` with `m(q) = 1 − q (1 − a)`, so `f(C(x₀)) = m(q) f(C(x))`.  (iii) With `x` in
+the goal (realised by `TickModel.randWait_randWait`), `f(φ q) = m(q)`; `m` maps `[0, 1]` onto
+`[a, 1]`, so the factors `φ q` fill `[b, 1]`, `b = f⁻¹(a) ∈ (0, 1)`.  (iv) The values `C(x)` before
+such waits fill `[0, 1]` ((M6)), so `f(v u) = f(v) f(u)` for `v ∈ [b, 1]`, `u ∈ [0, 1]`.  (v) Every
+`v ∈ (0, 1]` is `w^k` with `w = v^(1/k) ∈ [b, 1]`, and induction gives `f(w^k u) = f(w)^k f(u)` and
 `f(w^k) = f(w)^k`, so `f(v u) = f(v) f(u)` on `(0, 1] × [0, 1]`.  (vi) As step (v) of
 `SMFirstTheoremGACPow`, Q3 gives `f u = u^λ`, `λ > 0`, and `C = c^(1/λ)`.
 
@@ -1458,6 +1705,16 @@ def TickFirstTheoremGACPowRand : Prop :=
   QuasiArithRepLottery → AdditiveOuter →
   ∀ (C : GACObject ℝ), AxiomC1cTick C → AxiomC2aTick C → AxiomC3t C → AxiomC4t C →
     AxiomC5aTick C → AxiomCDtrTick C → TickGACPowForm C
+
+/-- **`TickFirstTheoremGACPowRand` holds emptily** [proved]: no capability object meets its
+hypotheses (C1c), (C2a) and (C5a) on the Tick domain (`not_axiomsC1cC2aC5aTick`); the other
+hypotheses are not used.
+
+It has no parameters; the result is the claim `TickFirstTheoremGACPowRand`. -/
+theorem tickFirstTheoremGACPowRand : TickFirstTheoremGACPowRand := by
+  intro _ _ C
+  intros
+  exact (not_axiomsC1cC2aC5aTick ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
 
 /-- **(CD-tr) gives (CD-t) on the Tick domain**, as a claim (ruling 104), under (C1c).  Open; by
 hand: a sure wait of duration 0 keeps the law of the hitting time, so the factor is 1 by (C1c);
@@ -1525,7 +1782,9 @@ theorem selCCandLogPer_verdictCDtr (ω : ℝ) (hω : 0 < ω) : ¬ AxiomCDtrTick 
 /-- **`FindingI6aPowerWC` restated by ruling 104**: the level C as its axioms on the Tick domain
 with (CD-tr), in place of `TickGACPowForm`; Q1 and Q3, which `TickFirstTheoremGACPowRand` takes,
 come first (rule 8a); nothing else changes. It stands beside `FindingI6aPowerWCCDt`, the same with
-(CD-t). Open; it follows from `FindingI6aPowerWC` and `TickFirstTheoremGACPowRand` [by hand].
+(CD-t). Status [holds emptily, proved in Lean: `findingI6aPowerWCCDtr`; no capability object meets
+(C1c), (C2a) and (C5a) on the Tick domain, `not_axiomsC1cC2aC5aTick`].  By hand, it follows from
+`FindingI6aPowerWC` and `TickFirstTheoremGACPowRand` [by hand].
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
 then for every `C`, `I`, `f`, `F` over ℝ the hypotheses are: (C1c), (C2a), (C3-t), (C4-t), (C5a)
@@ -1540,10 +1799,21 @@ def FindingI6aPowerWCCDtr : Prop :=
     (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, TickIPAt C I {y} v) →
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
+/-- **`FindingI6aPowerWCCDtr` holds emptily** [proved]: no capability object meets its hypotheses
+(C1c), (C2a) and (C5a) on the Tick domain (`not_axiomsC1cC2aC5aTick`); the other hypotheses are not
+used.
+
+It has no parameters; the result is the claim `FindingI6aPowerWCCDtr`. -/
+theorem findingI6aPowerWCCDtr : FindingI6aPowerWCCDtr := by
+  intro _ _ C
+  intros
+  exact (not_axiomsC1cC2aC5aTick ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
 /-- **`TickZ2` restated by ruling 104**: the level C as its axioms on the Tick domain with (CD-tr),
 in place of `TickGACPowForm`; Q1 comes before Q3 (rule 8a); nothing else changes. It stands beside
-`TickZ2CDt`, the same with (CD-t). Open; it follows from `TickZ2` and `TickFirstTheoremGACPowRand`
-[by hand].
+`TickZ2CDt`, the same with (CD-t). Status [holds emptily, proved in Lean: `tickZ2CDtr`; no
+capability object meets (C1c), (C2a) and (C5a) on the Tick domain, `not_axiomsC1cC2aC5aTick`].  By
+hand, it follows from `TickZ2` and `TickFirstTheoremGACPowRand` [by hand].
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
 then for every `C`, `I`, `f`, `F` over ℝ: (C1c), (C2a), (C3-t), (C4-t), (C5a) and (CD-tr) on the
@@ -1558,10 +1828,21 @@ def TickZ2CDtr : Prop :=
     ∃ lam ζ : ℝ, 0 < lam ∧ 1 < ζ ∧ ∀ (m : Multiset ℝ) (v : ℝ), TickIPAt C I m v →
       v = lam * Real.logb 2 (m.map fun a => a ^ ζ).sum
 
+/-- **`TickZ2CDtr` holds emptily** [proved]: no capability object meets its hypotheses (C1c), (C2a)
+and (C5a) on the Tick domain (`not_axiomsC1cC2aC5aTick`); the other hypotheses are not used.
+
+It has no parameters; the result is the claim `TickZ2CDtr`. -/
+theorem tickZ2CDtr : TickZ2CDtr := by
+  intro _ _ C
+  intros
+  exact (not_axiomsC1cC2aC5aTick ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
 /-- **`FindingP5aExpWC` restated by ruling 104**: the level C as its axioms on the Tick domain with
 (CD-tr), in place of `TickGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else changes. It
-stands beside `FindingP5aExpWCCDt`, the same with (CD-t). Open; it follows from `FindingP5aExpWC`
-and `TickFirstTheoremGACPowRand` [by hand].
+stands beside `FindingP5aExpWCCDt`, the same with (CD-t). Status [holds emptily, proved in Lean:
+`findingP5aExpWCCDtr`; no capability object meets (C1c), (C2a) and (C5a) on the Tick domain,
+`not_axiomsC1cC2aC5aTick`].  By hand, it follows from `FindingP5aExpWC` and
+`TickFirstTheoremGACPowRand` [by hand].
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
 then for every `C`, `I`, aggregate `P` and functions `f`, `F` over ℝ the hypotheses are: (C1c),
@@ -1578,10 +1859,21 @@ def FindingP5aExpWCCDtr : Prop :=
       ∃ w, TickPPAt I P (m.map fun a => a + δ) w) →
     ∃ a b r : ℝ, a ≠ 0 ∧ ((∀ x, f x = a * x + b) ∨ ∀ x, f x = a * Real.exp (r * x) + b)
 
+/-- **`FindingP5aExpWCCDtr` holds emptily** [proved]: no capability object meets its hypotheses
+(C1c), (C2a) and (C5a) on the Tick domain (`not_axiomsC1cC2aC5aTick`); the other hypotheses are not
+used.
+
+It has no parameters; the result is the claim `FindingP5aExpWCCDtr`. -/
+theorem findingP5aExpWCCDtr : FindingP5aExpWCCDtr := by
+  intro _ _ C
+  intros
+  exact (not_axiomsC1cC2aC5aTick ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
+
 /-- **`TickP8Z` restated by ruling 104**: the level C as its axioms on the Tick domain with (CD-tr),
 in place of `TickGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else changes. It stands beside
-`TickP8ZCDt`, the same with (CD-t). Open; it follows from `TickP8Z` and `TickFirstTheoremGACPowRand`
-[by hand].
+`TickP8ZCDt`, the same with (CD-t). Status [holds emptily, proved in Lean: `tickP8ZCDtr`; no
+capability object meets (C1c), (C2a) and (C5a) on the Tick domain, `not_axiomsC1cC2aC5aTick`].  By
+hand, it follows from `TickP8Z` and `TickFirstTheoremGACPowRand` [by hand].
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
 then for every `C`, `I`, `P` and `Ψ : ℝ → ℝ` the hypotheses are: (C1c), (C2a), (C3-t), (C4-t),
@@ -1599,5 +1891,14 @@ def TickP8ZCDtr : Prop :=
     AxiomI7Z I → AxiomP8Z P → ContinuousOn Ψ Set.univ →
     ∃ μ : ℝ, ∀ (σ : TickSit ℝ) (h : σ.S.M) (x : σ.X), σ.Adm → σ.humans = [h] →
       σ.start x = true → σ.ppv P x = μ * σ.ipv I h x
+
+/-- **`TickP8ZCDtr` holds emptily** [proved]: no capability object meets its hypotheses (C1c), (C2a)
+and (C5a) on the Tick domain (`not_axiomsC1cC2aC5aTick`); the other hypotheses are not used.
+
+It has no parameters; the result is the claim `TickP8ZCDtr`. -/
+theorem tickP8ZCDtr : TickP8ZCDtr := by
+  intro _ _ C
+  intros
+  exact (not_axiomsC1cC2aC5aTick ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
 
 end SafeAgents

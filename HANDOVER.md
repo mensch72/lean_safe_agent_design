@@ -32,7 +32,12 @@ Keep this file current: update it whenever the state changes, and push.
   example attaining the bound (`Trial/Models/GoalExamples.lean`). S3QD: task 3.11 (d), (e) proved
   (`Power/Axioms/LimitPTL.lean`, `Trial/Power/LimitPTL.lean`; with two or more humans P is strictly
   superadditive wherever every `I_h` adds); the gap of wave 8 closed (`firstLNecPaper_hyps`,
-  `Trial/Power/Axioms/FirstLNecPaper.lean`).
+  `Trial/Power/Axioms/FirstLNecPaper.lean`). S3QA: on the Tick domain and the timed part of the
+  SemiMarkov domain no object meets (C1c), (C2a), (C5a) (`LevelCDead.lean`; `nextLaw` reads an
+  event that ends at a terminal non-start state as staying put), so 25 claims of
+  `LevelCSelection.lean`, `SMFirstTheoremGAC` and `TickFirstTheoremGAC` hold emptily and
+  `FindingCDtTickNotPow` is false; repair beside, without a ruling (DECISIONS, wave 9): agent
+  S3QG.
 - **Wave 8 of Phase A** (17 December 2026; private briefs `drafts/briefs-2026-12-17/wave8-common.md`
   and `brief-s3pj.md`, `brief-s3pk.md`, `brief-s3pl.md`, `brief-s3pw.md`; progress private
   `drafts/task-s3pj/` to `task-s3pw/`). Done: S3PK, X10T (`2512ef7`): the hypotheses on `L` give

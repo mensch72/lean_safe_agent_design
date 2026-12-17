@@ -115,6 +115,12 @@ Q3 after `x ↦ ln` gives `a_d = a^d`. (4) Induction on the number of events bef
 time, a random first duration being a chance event of duration 0 followed by sure waits. The
 selection of `f` (identity or a power) is the subject of `notes/phase-a-level-c-selection.md`.
 
+**Status (17 December 2026, wave 9).** The hypotheses (C1c), (C2a) and (C5a) are met by no object on
+the timed part (`not_axiomsC1cC2aC5aSM`; `notes/phase-a-level-c-selection.md`), so
+`SMFirstTheoremGAC` holds emptily. The sketch above is meant for the second reading of the next
+start state added in wave 9 (`DECISIONS.md`), and step Y4 is to prove the statement restated with
+it.
+
 ### 3.3 Level I
 
 **Readings.** Present: (I1a), (I2a), (I4b), (I5a), (I6a), (I6n), (I6d), (I7-Z)
