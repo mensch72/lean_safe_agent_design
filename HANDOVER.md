@@ -45,12 +45,12 @@ Keep this file current: update it whenever the state changes, and push.
   axioms): the sum-form lemma of Section 4.1 for `ldSumIP` in three parts (`ldSumIP_axiomI1aI4a`,
   `ldSumIP_axiomI5a`, `ldSumIP_axiomI7S`), the helpers `sumForm_…` (from `Counters.lean`),
   `gacCurve_paperC`, `gacGap_paperC`, in the new trial file `Trial/Power/Axioms/SumForm.lean`.
-  `8b8ffe7`. Running now: S3U11 (U11 `PaperIFails`, then U10, in place in
-  `Trial/Power/Axioms/Findings.lean`) and S3U9 (U9 `findingC1aFromC4a`, the claim moved to
-  `SafeAgents/Power/Axioms/Findings.lean`); private briefs `brief-s3u11.md`, `brief-s3u9.md`; if cut
-  off, their progress is in the private `drafts/task-s3u11/`, `drafts/task-s3u9/`. After them Phase
-  A's steps are done except U16 and U17 (deferred, point 2 of Section 8 of
-  `notes/phase-a-ip-findings.md`).
+  `8b8ffe7`. U9 proved by S3U9 (standard axioms): `findingC1aFromC4a`, by induction on the rank with
+  the lemmas of U3; the claim `FindingC1aFromC4a` moved to `SafeAgents/Power/Axioms/Findings.lean`,
+  which now imports `Realise.lean`. Running now: S3U11 (U11 `PaperIFails`, then U10, in place in
+  `Trial/Power/Axioms/Findings.lean`); private brief `brief-s3u11.md`; if cut off, its progress is
+  in the private `drafts/task-s3u11/`. After it Phase A's steps are done except U16 and U17
+  (deferred, point 2 of Section 8 of `notes/phase-a-ip-findings.md`).
 - **The retrofit of ruling 102 is done** (17 December 2026): every declaration of `SafeAgents`
   (the frozen core included, docstrings only) and `Trial` has a docstring that says what it is
   mathematically, one list item per argument with its role, and "The result is …"; every field

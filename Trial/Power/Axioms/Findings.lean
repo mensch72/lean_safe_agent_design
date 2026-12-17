@@ -551,19 +551,6 @@ section Relations
 
 variable (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **(C1a) follows from (C2a), (C3w) and (C4a) on the Round domain** [a sketch; stated, not
-claimed]: by induction on the rank, the capability at a state is fixed by the law of the
-trajectories from it and the set of states of the goal.
-
-* `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
-
-The result is the proposition: every capability `C` with (C2a), (C3w) and (C4a) on the Round
-domain over `K` meets (C1a). -/
-def FindingC1aFromC4a : Prop :=
-  ∀ C : RoundGACObject K, AxiomC2a C (roundDomain K) → AxiomC3w C (roundDomain K) →
-    AxiomC4a C (roundDomain K) → AxiomC1a C (roundDomain K)
-
 /-- **(T1a) implies (T1b) on the Round domain** [by hand]: a trajectory of positive probability
 under a policy of the robot and the believed behaviour without a goal is a possible one.
 

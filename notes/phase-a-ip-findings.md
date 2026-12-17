@@ -31,7 +31,7 @@ multisets. "(I2a) monotone" is its first part, `IPIncreasing`; "(I2a) continuous
 | `PaperIFails` | holds [by hand] | `PaperCSatisfies`, `ConflictI7Coverage` |
 | `PaperIFailsI6n` | holds [by hand] | `PaperCSatisfies` |
 | `PaperICorrected` | holds [by hand] | `PaperCSatisfies` |
-| `FindingC1aFromC4a` | holds [by hand] | C2a, C3w, C4a |
+| `FindingC1aFromC4a` | holds [proved in Lean, U9] | C2a, C3w, C4a |
 | `FirstTheoremIP7S` | holds [proved in Lean, U14] | Q1, C2a to C5a, I1a to I4a, I7-S |
 
 "Holds" means holds as stated. In the conflicts of the first two rows only the monotone part of
@@ -348,7 +348,7 @@ Format as in Section 9 of `notes/phase-a-gac-ip.md`; sizes are rough estimates o
 | U6 | the lemma of 4.1 for `ldSumIP`; `gacCurve_paperC`, `gacGap_paperC` [proved] | R3, T5 | 399 |
 | U7 | `FindingI6eEmpty`; `FindingDelayOpEmpty`, both parts [proved] | library | 40 |
 | U8 | the core lemma `conflictI7Core`, the conflicts of 2.3 to 2.5 [proved] | U2 | 297 |
-| U9 | `findingC1aFromC4a` | U3 | 150 |
+| U9 | `findingC1aFromC4a` [proved] | U3 | 66 |
 | U10 | `PaperISatisfies`, `FindingIPPowerCounter`, `PaperICorrected`, `PaperIFailsI6n` | U6 | 300 |
 | U11 | `PaperIFails` | U6, U8 | 50 |
 | U12 | P1, P2, P4, P5 of Section 6 (`ip7SPhi`, zeros, replacement, `ψ`) [proved] | R3 | 545 |
@@ -367,8 +367,8 @@ Phase B; library once proved otherwise):
 - U1: `SafeAgents/Models/Domains/Operations.lean`, beside `prod`; the trial statements go.
 - U2: `SafeAgents/Power/Axioms/TwoState.lean` (done).
 - U7: `SafeAgents/Power/Axioms/Findings.lean` (done). U8: the new
-  `SafeAgents/Power/Axioms/Conflicts.lean` (done). U9: `SafeAgents/Power/Axioms/Findings.lean`;
-  the proved statements leave `Trial/Power/Axioms/Findings.lean`. U3 in
+  `SafeAgents/Power/Axioms/Conflicts.lean` (done). U9: `SafeAgents/Power/Axioms/Findings.lean`
+  (done); the proved statements leave `Trial/Power/Axioms/Findings.lean`. U3 in
   `SafeAgents/Power/Axioms/Realise.lean`, beside `stepLaw_rank_lt`; the trial `PaperC.lean` then
   uses it.
 - U4, U5, U15: `SafeAgents/Axiomatics/Steps.lean` (Mathlib only; Q1 is applied in U13). The
@@ -527,6 +527,18 @@ inner function is convex on `[0, γ_C]` only; its docstring now names the parts 
 the root of R1 that does not need `succModel q` in the domain); `gacGap_paperC`:
 `gacGap (paperC γh) = γh`. `PaperC.lean` is unchanged. The line count includes the docstrings
 of ruling 102; `Counters.lean` is 193 lines shorter.
+
+**Status of U9** (17 December 2026) [proved in Lean, standard axioms only], in
+`SafeAgents/Power/Axioms/Findings.lean`, section `Relations` (the file now imports
+`SafeAgents/Power/Axioms/Realise.lean`): the claim `FindingC1aFromC4a` moved there from
+`Trial/Power/Axioms/Findings.lean` with its docstring, only the status changed; its trial copy is
+deleted. `findingC1aFromC4a : FindingC1aFromC4a K`, for every linearly ordered field `K`, by
+strong induction on `M₁.rank s` as in Section 5, with the lemmas of U3: in the goal (C3w), first
+part; outside it, at a state terminal in `M₁`, `trajTerminal_of_eq`, `reachProb_terminal` and
+(C2a); otherwise `trajTerminal_of_eq` the other way round (`s` is terminal in neither),
+`trajCond`, `stepLaw_rank_lt` and the induction at the charged next states, so the laws
+`valueLaw` agree (`Finsupp.mapDomain_congr`), and (C4a) on the two instances of `GACStep`. No
+departure from Section 5, and no helper. The line count is the theorem with its docstring.
 
 ## 8. Points for the user
 

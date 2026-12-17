@@ -1,6 +1,7 @@
 import SafeAgents.Power.Axioms.C
 import SafeAgents.Power.Axioms.I
 import SafeAgents.Power.Axioms.L
+import SafeAgents.Power.Axioms.Realise
 import SafeAgents.Power.Axioms.T
 
 /-!
@@ -9,7 +10,8 @@ import SafeAgents.Power.Axioms.T
 The forms that the findings speak about (`PPExpForm`; `TPOfSeq` and the three forms of T; `LPOfLaw`
 and the three forms of L), and the implications between readings that are proved
 (`ReadingRelationsC`, `ReadingRelationsI`, `ReadingRelationsIFirst`, `ReadingRelationsP`,
-`ReadingRelationsT`, `ReadingRelationsL`), and four findings on the Round domain proved in
+`ReadingRelationsT`, `ReadingRelationsL`; the claim `FindingC1aFromC4a`, (C1a) from (C2a), (C3w)
+and (C4a), with its proof `findingC1aFromC4a`), and four findings on the Round domain proved in
 Phase A, `FindingProfileHasOne`, `FindingI6aEmpty`, `FindingI6eEmpty` and `FindingDelayOpEmpty`.
 The findings not yet proved are trial statements.
 
@@ -140,7 +142,9 @@ def LPThirdForm (T : RoundTPObject ℝ) (L : RoundLPObject ℝ) (𝒟 : RoundDom
 /-! ### Implications between readings
 
 Proved by unfolding the definitions: the premises of the weaker statement give those of the
-stronger, except where a hypothesis of the domain is named. -/
+stronger, except where a hypothesis of the domain is named. The last, `FindingC1aFromC4a`
+(moved from `Trial/Power/Axioms/Findings.lean`, 17 December 2026), is proved by induction on the
+rank (`findingC1aFromC4a`). -/
 
 section Relations
 
@@ -340,6 +344,86 @@ theorem ReadingRelationsL :
       ⟨n, St, Ar, Ah, Γ, M, π₂, who₂, s₂, hM₂, hn₂, he₂, hℓ.symm, rfl⟩
   · intro h St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ M₁ π₁ M₂ π₂ s₁ s₂ hM₁ hM₂ hD _ _ hO₁ hO₂
     exact h M₁ π₁ M₂ π₂ s₁ s₂ hM₁ hM₂ hD hO₁ hO₂
+
+/-- **(C1a) follows from (C2a), (C3w) and (C4a) on the Round domain** [proved in Lean,
+`findingC1aFromC4a`]: by induction on the rank, the capability at a state is fixed by the law of
+the trajectories from it and the set of states of the goal.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
+
+The result is the proposition: every capability `C` with (C2a), (C3w) and (C4a) on the Round
+domain over `K` meets (C1a). -/
+def FindingC1aFromC4a : Prop :=
+  ∀ C : RoundGACObject K, AxiomC2a C (roundDomain K) → AxiomC3w C (roundDomain K) →
+    AxiomC4a C (roundDomain K) → AxiomC1a C (roundDomain K)
+
+/-- **`FindingC1aFromC4a` holds** (proved in Lean; `notes/phase-a-ip-findings.md`, Section 5):
+by strong induction on the rank of the state in the first model, for all states with equal laws
+of the trajectories.  In the goal both capabilities are 1 ((C3w), first part).  At a terminal
+state outside the goal the state is terminal in the second model too
+(`RoundModel.trajTerminal_of_eq`), the goal is reached with probability 0 in both
+(`RoundForm.reachProb_terminal`), and both capabilities are 0 ((C2a)).  Otherwise the laws of the
+next state agree, and so do the laws of the trajectories from every next state of positive weight
+(`RoundModel.trajCond`); these have a lower rank (`RoundModel.stepLaw_rank_lt`), so the induction
+gives equal capabilities there, hence equal laws of the capability at the next state
+(`valueLaw`), and (C4a) gives equal capabilities at the state.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+
+The result is `FindingC1aFromC4a K`: on the Round domain over `K`, (C2a), (C3w) and (C4a) give
+(C1a). -/
+theorem findingC1aFromC4a : FindingC1aFromC4a K := by
+  intro C h2 h3 h4 n₁ n₂ St Ar₁ Ah₁ Γ₁ Ar₂ Ah₂ Γ₂ M₁ π₁ h₁ g₁ M₂ π₂ h₂ g₂ s hA₁ hA₂ hg₁ hg₂ ht
+  have hM₁ : M₁.WF := hA₁.1
+  have hM₂ : M₂.WF := hA₂.1
+  have hν₁ := hM₁.cond_joint h₁ g₁ hg₁
+  have hν₂ := hM₂.cond_joint h₂ g₂ hg₂
+  suffices H : ∀ k, ∀ s, M₁.rank s = k →
+      (M₁.restLaw π₁ (M₁.cond h₁ g₁) s).toFinsupp = (M₂.restLaw π₂ (M₂.cond h₂ g₂) s).toFinsupp →
+      C.val M₁ π₁ h₁ g₁ s = C.val M₂ π₂ h₂ g₂ s from H _ s rfl
+  intro k
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+  intro s hk hR
+  cases hts : M₁.target g₁ s
+  case true =>
+    rw [(h3 M₁ π₁ h₁ g₁ s hA₁ hg₁).1 hts, (h3 M₂ π₂ h₂ g₂ s hA₂ hg₂).1 (ht ▸ hts)]
+  case false =>
+  have hts₂ : M₂.target g₂ s = false := ht ▸ hts
+  cases hs₁ : M₁.terminal s
+  case true =>
+    have hs₂ : M₂.terminal s = true := RoundModel.trajTerminal_of_eq hM₂ hA₂.2 hν₂ hR hs₁
+    have e₁ : C.val M₁ π₁ h₁ g₁ s = 0 := by
+      refine (h2 M₁ π₁ h₁ g₁ s hA₁ hg₁).2 ?_
+      rw [RoundForm.reachProb_terminal _ _ _ _ hs₁, hts]
+      simp
+    have e₂ : C.val M₂ π₂ h₂ g₂ s = 0 := by
+      refine (h2 M₂ π₂ h₂ g₂ s hA₂ hg₂).2 ?_
+      rw [RoundForm.reachProb_terminal _ _ _ _ hs₂, hts₂]
+      simp
+    rw [e₁, e₂]
+  case false =>
+  have hs₂ : M₂.terminal s = false := by
+    cases hs₂ : M₂.terminal s
+    · rfl
+    · have := RoundModel.trajTerminal_of_eq hM₁ hA₁.2 hν₁ hR.symm hs₂
+      rw [hs₁] at this
+      exact absurd this (by simp)
+  obtain ⟨hT, hRy⟩ := RoundModel.trajCond hM₁ hA₁.2 hν₁ hM₂ hA₂.2 hν₂ hs₁ hs₂ hR
+  have hC : ∀ y ∈ (M₁.stepLaw π₁ (M₁.cond h₁ g₁) s).toFinsupp.support,
+      C.val M₁ π₁ h₁ g₁ y = C.val M₂ π₂ h₂ g₂ y := by
+    intro y hy
+    have hlt := RoundModel.stepLaw_rank_lt hM₁ hA₁.2 hν₁ hs₁ (FinDist.charges_of_mem_support hy)
+    exact ih _ (hk ▸ hlt) y rfl (hRy y (Finsupp.mem_support_iff.1 hy))
+  have hℓ : valueLaw (M₁.stepLaw π₁ (M₁.cond h₁ g₁) s) (C.val M₁ π₁ h₁ g₁) =
+      valueLaw (M₂.stepLaw π₂ (M₂.cond h₂ g₂) s) (C.val M₂ π₂ h₂ g₂) := by
+    unfold valueLaw
+    rw [FinDist.toFinsupp_map, FinDist.toFinsupp_map, ← hT]
+    exact Finsupp.mapDomain_congr hC
+  exact h4 _ _ _ ⟨n₁, St, Ar₁, Ah₁, Γ₁, M₁, π₁, h₁, g₁, s, hA₁, hg₁, hts, hs₁, rfl, rfl⟩
+    ⟨n₂, St, Ar₂, Ah₂, Γ₂, M₂, π₂, h₂, g₂, s, hA₂, hg₂, hts₂, hs₂, hℓ.symm, rfl⟩
 
 end Relations
 
