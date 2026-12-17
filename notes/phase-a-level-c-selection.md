@@ -146,8 +146,8 @@ SemiMarkov domain (`SMZ2` had Q3 already), Q1 on the Tick domain (`TickZ2` keeps
   `FindingI6aPowerSMCFt`, `FindingI6dPowerSMCFt`, `SMZ2CFt`, `FindingP5aExpSMCFt`, `SMP8ZCFt`.
   Each follows from its original and `SMFirstTheoremGACId` [by hand]: `SMGACIdForm` is
   `SMGACPowForm` with `s = 1`.
-- Tick: `FindingI6aPowerWCCDt`, `TickZ2CDt`, `FindingP5aExpWCCDt`, `TickP8ZCDt`, superseded by
-  ruling 104 (Section 7, suffix `CDtr`). Open, the route
+- Tick: `FindingI6aPowerWCCDt`, `TickZ2CDt`, `FindingP5aExpWCCDt`, `TickP8ZCDt`; beside them
+  the same with (CD-tr) (ruling 104, Section 7, suffix `CDtr`). Open, the route
   through the originals closed by `FindingCDtTickNotPow`. `TickZ2CDt` is expected to fail
   [a sketch]: with `C = ψ(c)`, `I = λ ld ∑ (ψ⁻¹ C)^ζ` meets (I7-Z) at the pairs (the values `c`
   multiply there), while the conclusion asks `λ' ld ∑ C^ζ'`.
@@ -201,8 +201,9 @@ The user chose option (a) of point 1 of Section 6. Statements in `Trial/Power/Le
 - **(CD-tr) and (CD-t)** (`FindingCDtrCDtTick`): under (C1c), (CD-tr) gives (CD-t) [by hand]: a
   sure wait of duration 0 keeps the law (factor 1), and one of a unit has the law of the wait
   with `q = 1` before a state with the law of `x` (factor `φ(1)`), every law of a hitting time
-  being realised [a sketch]. The converse fails under the level C (`ψ`). So (CD-tr) replaces
-  (CD-t) on the Tick domain.
+  being realised [a sketch]. The converse fails under the level C (`ψ`). So under (C1c) (CD-tr) is
+  strictly stronger than (CD-t) on the Tick domain; both stay as candidate axioms, with their
+  verdicts (no axiom replaces another).
 - **Verdicts** (`…_verdictCDtr`; the column CD-tr Tick of Section 4) [by hand]: `f = id` and the
   powers meet (CD-tr); `g⁻¹` fails it already at `q = 1`. `ψ` fails it: with `c = 1`,
   `φ(q) = ψ(m(q))`, so (CD-tr) asks `ψ(m c) = ψ(m) ψ(c)` for every `m ∈ [a, 1]`, while `ψ` is
@@ -210,5 +211,5 @@ The user chose option (a) of point 1 of Section 6. Statements in `Trial/Power/Le
   `θ(m) = θ(c) = −π/2`, `ψ(m c) = m c` but `ψ(m) ψ(c) = m c (1 − ε)²`. The random waits give
   factors that fill an interval, where the sure waits of one unit give the powers of one factor.
 - **The four Tick statements restated with (CD-tr)**: `FindingI6aPowerWCCDtr`, `TickZ2CDtr`,
-  `FindingP5aExpWCCDtr`, `TickP8ZCDtr`, with Q1 and Q3 first (rule 8a); they supersede the `CDt`
-  versions. Each follows from its original and `TickFirstTheoremGACPowRand` [by hand].
+  `FindingP5aExpWCCDtr`, `TickP8ZCDtr`, with Q1 and Q3 first (rule 8a); they stand beside the
+  `CDt` versions. Each follows from its original and `TickFirstTheoremGACPowRand` [by hand].

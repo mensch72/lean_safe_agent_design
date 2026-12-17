@@ -2558,8 +2558,13 @@ Applied (17 December 2026, agent S3K): `TickSit.RandWait`, `TickModel.randWait`,
 `TickFirstTheoremGACPowRand` (holds by hand given Q1 and Q3), `FindingCDtrCDtTick` ((CD-tr) gives
 (CD-t) given (C1c); the converse fails), the verdicts `selC…_verdictCDtr` (the log-periodic
 candidate fails (CD-tr)) and the four Tick statements restated with suffix `CDtr`; the `CDt`
-versions on the Tick domain are marked superseded. All in `Trial/Power/LevelCSelection.lean`,
+versions on the Tick domain stay beside them. All in `Trial/Power/LevelCSelection.lean`,
 with `sorry`, for the user's review.
+
+Clarified on 17 December 2026, in the review of `FindingCDtrCDtTick`: "no axioms ever replace other
+axioms. we have a verdict table and characterization theorems". (CD-t) and (CD-tr) both stay as
+candidate axioms on the Tick domain; option (a) adds (CD-tr) and does not change the reading of
+(CD-t). The wording "supersede" and "replace" was removed from the files of rulings 101 and 104.
 
 ### Ruling 105. On the SemiMarkov domain the statements are stated with (CD-t) and with (CF-t) (point 2 of Section 6 of `notes/phase-a-level-c-selection.md`)
 
@@ -2592,6 +2597,16 @@ changed subtrees, applied in context by `Ctx`, and an axiom is `RF.InvariantUnde
 (IST) relates a node that leads surely to `t` with `t`, as `SureWait` relates `x₀` with `x`. The
 user chose to keep the relations, for the reason "consistent methodology is important". No
 restatement.
+
+### Ruling 108. Claims are proved or disproved, not put to the user for approval (plan rule 37)
+
+Ruled on 17 December 2026. Asked to approve the verdicts against (CD-tr), the user answered: "I
+don't really understand what you mean by "approving a statement". it's your job to either prove
+or disprove all kinds of statements, not mine!" So claims, findings, verdicts and first
+theorems are proved or disproved, and a wrong one is reported with its counterexample; they are
+not put to the user for approval. What goes to the user, as read here [inferred]: what a
+definition or a reading of an axiom means (as for (CD-tr)), modelling choices, and decisions on
+priorities and resources.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

@@ -29,8 +29,8 @@ restated with (CD-t) in place of the assumed form.
   `TickModel.randWait` (from `TickModel.shiftCopy`, `delay` and `failRisk`; `randWaitPolicy`,
   `randWait_sit_adm`, `randWait_randWait`); the axiom (CD-tr) `AxiomCDtrTick`; the claims
   `TickFirstTheoremGACPowRand` and `FindingCDtrCDtTick`; the verdicts `…_verdictCDtr`; the four
-  Tick statements restated with (CD-tr) (suffix `CDtr`), which supersede those with suffix
-  `CDt`.
+  Tick statements restated with (CD-tr) (suffix `CDtr`), beside those with (CD-t) (suffix `CDt`);
+  no axiom replaces another: the verdicts and the claims relate them.
 * The candidates: `selCPaper` (`f = id`), `selCCandPow` (a power), `selCCandNonPow` (`f` not a
   power), `selCCandLogPer` (`f` not a power, log-periodic); the verdicts `…_verdictSM`,
   `…_verdictTick`.
@@ -686,8 +686,8 @@ def FindingCRtSM : Prop :=
 **Expected to fail** [by hand] (`notes/phase-a-level-c-selection.md`, Section 3): the durations
 0 and 1 give only `f(φ u) = a f(u)` with `φ = φ 1` (step (iii) of `SMFirstTheoremGACPow` needs
 the waits of every real duration), which a log-periodic `f` meets; `FindingCDtTickNotPow` states
-the counter-model, so that the claim fails wherever Q1 holds. Superseded by ruling 104:
-`TickFirstTheoremGACPowRand`, with (CD-tr).
+the counter-model, so that the claim fails wherever Q1 holds. The claim with (CD-tr) (ruling
+104) is `TickFirstTheoremGACPowRand`; both claims stay, as both axioms do.
 
 The claim has no parameters; inside it, the named hypothesis Q1 for lotteries
 (`QuasiArithRepLottery`), which `TickFirstTheoremGAC` takes, comes first; then for every
@@ -1104,8 +1104,8 @@ def SMP8ZCFt : Prop :=
     ∃ μ : ℝ, ∀ (σ : SemiMarkovSit ℝ) (h : σ.S.M) (x : σ.X), σ.Adm → σ.Unit →
       σ.humans = [h] → σ.start x = true → σ.ppv P x = μ * σ.ipv I h x
 
-/-- **`FindingI6aPowerWC` restated by ruling 101**, superseded by ruling 104
-(`FindingI6aPowerWCCDtr`): the level C as its axioms on the Tick domain with (CD-t), in place of
+/-- **`FindingI6aPowerWC` restated by ruling 101** (the same with (CD-tr): `FindingI6aPowerWCCDtr`,
+ruling 104): the level C as its axioms on the Tick domain with (CD-t), in place of
 `TickGACPowForm`; Q1, which `TickFirstTheoremGAC` takes, comes first (rule 8a); nothing else
 changes.  Open, and possibly false: `TickFirstTheoremGACPow` is expected to fail
 (`FindingCDtTickNotPow`), so the route through `FindingI6aPowerWC` is closed [a sketch].
@@ -1123,11 +1123,11 @@ def FindingI6aPowerWCCDt : Prop :=
     (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, TickIPAt C I {y} v) →
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
-/-- **`TickZ2` restated by ruling 101**, superseded by ruling 104 (`TickZ2CDtr`): the level C as its
-axioms on the Tick domain with (CD-t), in place of `TickGACPowForm`; Q1 comes before Q3 (rule 8a);
-nothing else changes.  Open, and expected to fail [a sketch]: with the log-periodic `C = ψ(c)` of
-`FindingCDtTickNotPow`, `I = λ ld ∑ (ψ⁻¹ C)^ζ` meets (I7-Z) at the pairs (the values `c` multiply
-there), while its conclusion asks `λ' ld ∑ C^ζ'`.
+/-- **`TickZ2` restated by ruling 101** (the same with (CD-tr): `TickZ2CDtr`, ruling 104): the level
+C as its axioms on the Tick domain with (CD-t), in place of `TickGACPowForm`; Q1 comes before Q3
+(rule 8a); nothing else changes. Open, and expected to fail [a sketch]: with the log-periodic
+`C = ψ(c)` of `FindingCDtTickNotPow`, `I = λ ld ∑ (ψ⁻¹ C)^ζ` meets (I7-Z) at the pairs (the values
+`c` multiply there), while its conclusion asks `λ' ld ∑ C^ζ'`.
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
 then for every `C`, `I`, `f`, `F` over ℝ: (C1c), (C2a), (C3-t), (C4-t), (C5a) and (CD-t) on the
@@ -1142,7 +1142,8 @@ def TickZ2CDt : Prop :=
     ∃ lam ζ : ℝ, 0 < lam ∧ 1 < ζ ∧ ∀ (m : Multiset ℝ) (v : ℝ), TickIPAt C I m v →
       v = lam * Real.logb 2 (m.map fun a => a ^ ζ).sum
 
-/-- **`FindingP5aExpWC` restated by ruling 101**, superseded by ruling 104 (`FindingP5aExpWCCDtr`):
+/-- **`FindingP5aExpWC` restated by ruling 101** (the same with (CD-tr): `FindingP5aExpWCCDtr`,
+ruling 104):
 the level C as its axioms on the Tick domain with (CD-t), in place of `TickGACPowForm`; Q1 comes
 first (rule 8a); nothing else changes.  Open, and possibly false: the route through
 `FindingP5aExpWC` is closed (`FindingCDtTickNotPow`) [a sketch].
@@ -1162,9 +1163,9 @@ def FindingP5aExpWCCDt : Prop :=
       ∃ w, TickPPAt I P (m.map fun a => a + δ) w) →
     ∃ a b r : ℝ, a ≠ 0 ∧ ((∀ x, f x = a * x + b) ∨ ∀ x, f x = a * Real.exp (r * x) + b)
 
-/-- **`TickP8Z` restated by ruling 101**, superseded by ruling 104 (`TickP8ZCDtr`): the level C as
-its axioms on the Tick domain with (CD-t), in place of `TickGACPowForm`; Q1 comes first (rule 8a);
-nothing else changes.  Open, and possibly false: the route through `TickP8Z` is closed
+/-- **`TickP8Z` restated by ruling 101** (the same with (CD-tr): `TickP8ZCDtr`, ruling 104): the
+level C as its axioms on the Tick domain with (CD-t), in place of `TickGACPowForm`; Q1 comes first
+(rule 8a); nothing else changes. Open, and possibly false: the route through `TickP8Z` is closed
 (`FindingCDtTickNotPow`) [a sketch].
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` comes first, then for every `C`,
@@ -1384,7 +1385,8 @@ one of a unit has the law of the hitting time of the wait of law `q = 1` before 
 law of `x` (realised by `TickModel.randWait_randWait`, every law of a hitting time being
 realised [a sketch]), so its factor is `φ 1` by (C1c); in an admissible situation the durations
 are 0 or 1.  The converse fails under the level C: `selCCandLogPer` meets (CD-t) and not (CD-tr)
-(`selCCandLogPer_verdictCDtr`).  So (CD-tr) replaces (CD-t) on the Tick domain.
+(`selCCandLogPer_verdictCDtr`).  So under (C1c) (CD-tr) is strictly stronger than (CD-t) on the
+Tick domain; both stay as candidate axioms, with their verdicts.
 
 The claim has no parameters; inside it, for every capability object `C` over ℝ, the hypotheses
 are (C1c) on the Tick domain (`AxiomC1cTick`) and (CD-tr) (`AxiomCDtrTick`).  Its conclusion is
@@ -1442,8 +1444,8 @@ theorem selCCandLogPer_verdictCDtr (ω : ℝ) (hω : 0 < ω) : ¬ AxiomCDtrTick 
 
 /-- **`FindingI6aPowerWC` restated by ruling 104**: the level C as its axioms on the Tick domain
 with (CD-tr), in place of `TickGACPowForm`; Q1 and Q3, which `TickFirstTheoremGACPowRand` takes,
-come first (rule 8a); nothing else changes.  It supersedes `FindingI6aPowerWCCDt`.  Open; it
-follows from `FindingI6aPowerWC` and `TickFirstTheoremGACPowRand` [by hand].
+come first (rule 8a); nothing else changes. It stands beside `FindingI6aPowerWCCDt`, the same with
+(CD-t). Open; it follows from `FindingI6aPowerWC` and `TickFirstTheoremGACPowRand` [by hand].
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
 then for every `C`, `I`, `f`, `F` over ℝ the hypotheses are: (C1c), (C2a), (C3-t), (C4-t), (C5a)
@@ -1458,9 +1460,9 @@ def FindingI6aPowerWCCDtr : Prop :=
     (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, TickIPAt C I {y} v) →
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
-/-- **`TickZ2` restated by ruling 104**: the level C as its axioms on the Tick domain with
-(CD-tr), in place of `TickGACPowForm`; Q1 comes before Q3 (rule 8a); nothing else changes.  It
-supersedes `TickZ2CDt`.  Open; it follows from `TickZ2` and `TickFirstTheoremGACPowRand`
+/-- **`TickZ2` restated by ruling 104**: the level C as its axioms on the Tick domain with (CD-tr),
+in place of `TickGACPowForm`; Q1 comes before Q3 (rule 8a); nothing else changes. It stands beside
+`TickZ2CDt`, the same with (CD-t). Open; it follows from `TickZ2` and `TickFirstTheoremGACPowRand`
 [by hand].
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
@@ -1476,10 +1478,10 @@ def TickZ2CDtr : Prop :=
     ∃ lam ζ : ℝ, 0 < lam ∧ 1 < ζ ∧ ∀ (m : Multiset ℝ) (v : ℝ), TickIPAt C I m v →
       v = lam * Real.logb 2 (m.map fun a => a ^ ζ).sum
 
-/-- **`FindingP5aExpWC` restated by ruling 104**: the level C as its axioms on the Tick domain
-with (CD-tr), in place of `TickGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else
-changes.  It supersedes `FindingP5aExpWCCDt`.  Open; it follows from `FindingP5aExpWC` and
-`TickFirstTheoremGACPowRand` [by hand].
+/-- **`FindingP5aExpWC` restated by ruling 104**: the level C as its axioms on the Tick domain with
+(CD-tr), in place of `TickGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else changes. It
+stands beside `FindingP5aExpWCCDt`, the same with (CD-t). Open; it follows from `FindingP5aExpWC`
+and `TickFirstTheoremGACPowRand` [by hand].
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
 then for every `C`, `I`, aggregate `P` and functions `f`, `F` over ℝ the hypotheses are: (C1c),
@@ -1496,9 +1498,9 @@ def FindingP5aExpWCCDtr : Prop :=
       ∃ w, TickPPAt I P (m.map fun a => a + δ) w) →
     ∃ a b r : ℝ, a ≠ 0 ∧ ((∀ x, f x = a * x + b) ∨ ∀ x, f x = a * Real.exp (r * x) + b)
 
-/-- **`TickP8Z` restated by ruling 104**: the level C as its axioms on the Tick domain with
-(CD-tr), in place of `TickGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else changes.  It
-supersedes `TickP8ZCDt`.  Open; it follows from `TickP8Z` and `TickFirstTheoremGACPowRand`
+/-- **`TickP8Z` restated by ruling 104**: the level C as its axioms on the Tick domain with (CD-tr),
+in place of `TickGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else changes. It stands beside
+`TickP8ZCDt`, the same with (CD-t). Open; it follows from `TickP8Z` and `TickFirstTheoremGACPowRand`
 [by hand].
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,

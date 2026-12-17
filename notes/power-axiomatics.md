@@ -175,7 +175,7 @@ does not select the power form (a log-periodic counter-model, `FindingCDtTickNot
 follows from the level C, though not from (C1c) alone. Ruling 104: on the Tick domain **(CD-tr)**
 (`AxiomCDtrTick`), a wait of one unit with probability `q`, else none, independent of the rest,
 multiplies the capability by a factor `φ(q)`; by hand it gives the power form
-(`TickFirstTheoremGACPowRand`, by Q3) and, under (C1c), (CD-t), which it replaces there.
+(`TickFirstTheoremGACPowRand`, by Q3) and, under (C1c), (CD-t), which is weaker there; both stay as candidates.
 
 **Can (CF) be replaced by multiplicativity over independent success factors?** (the user's
 question, 3 December 2026; notes, not checked.)
