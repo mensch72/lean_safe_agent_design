@@ -12,6 +12,14 @@ Keep this file current: update it whenever the state changes, and push.
   `FirstTheoremIPRound` included (wave 4 below). Left of task 3.8:
   the levels P, T and L, planned in `notes/phase-a-ptl-findings.md` (Lean steps W1 to W18, X1 to
   X10; next: their Lean wave); then tasks 3.4, 3.5 and 3.11 (plan, Phase A).
+- **Wave 6 of Phase A** (17 December 2026; private briefs in `drafts/briefs-2026-12-17/`): the
+  Lean steps of `notes/phase-a-ptl-findings.md`, Section 7. W1 (`prodPolicy_isPolicy`) and W9
+  (`staticCountsModel`) done by the main session (`79aa034`). Six agents, in the same checkout,
+  shared files by lock (`wave6-common.md`): S3PA (W4, W7, W14), S3PB (W2, W3, W5, W10 to W12),
+  S3PC (W6, W8, W13, W15, W16), S3PD (X1, X5, X6: the first theorems of P, the sum form first),
+  S3PE (X2, X3, X4, X7), S3PS (W18; the candidates (T8b-h), (L5b-h), (L-RA), (L-RAw), (L-T4) and
+  their verdicts). Their progress: private `drafts/task-s3pa/` to `task-s3ps/`. After them: X8 to
+  X10, W17 (optional), the first theorem of L with (L-RA) or (L-T4).
 - **Wave 5 of Phase A** (the user's choice, 17 December 2026: both at once): S3PTL wrote
   `notes/phase-a-ptl-findings.md` (done; notes only: the proofs by hand of the P, T, L statements
   and their first theorems, with Lean steps W1 to W18, X1 to X10). All statements hold as stated
