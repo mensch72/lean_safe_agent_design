@@ -736,7 +736,7 @@ theorem PaperPCorrected :
   sorry
 
 /-- **The EMPO paper's trajectory-specific and long-term power fail (T8a) and (L5a)** [by hand:
-in `A` and `A × A`, `T = −ld(1 + γ_r)` and `L = T`, where (T8a) and (L5a) ask for twice
+in `A` and `A × A`, `T = −ld(1 + γ_r)` and `L = ρ T`, where (T8a) and (L5a) ask for twice
 that].
 
 * `γh`: the human's discount factor
@@ -756,7 +756,7 @@ theorem PaperTLFail :
   sorry
 
 /-- **The EMPO paper's trajectory-specific and long-term power satisfy (T8b) and (L5b)** [by
-hand: on a trajectory of one state `T = η P` and `L = T`, and at a pair of terminal states the
+hand: on a trajectory of one state `T = η P` and `L = ρ T`, and at a pair of terminal states the
 paper's `P` adds, since the pair lies in `k₁ k₂` goals].
 
 * `γh`: the human's discount factor
@@ -778,7 +778,7 @@ theorem PaperTLTerminal :
 /-- **The EMPO paper's trajectory-specific and long-term power satisfy the corrected forms
 (T8-S), (L4-S), (L4-SC) and (L5-S)** [by hand]: along a play of a product with a static
 component, `P` is raised by the same amount `c` at every state, so `T` is raised by `η c`, and
-so is `L`.
+`L` by `ρ η c`.
 
 * `γh`: the human's discount factor
 * `ζ`: the exponent of the capability

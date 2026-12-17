@@ -12,9 +12,12 @@ Keep this file current: update it whenever the state changes, and push.
   only; `FirstTheoremIP7S` and `FirstTheoremIPRound` included (wave 4 below). Left of task 3.8:
   the levels P, T and L (Section 9 of `notes/phase-a-ip-findings.md` lists their statements, one
   line each); then tasks 3.4, 3.5 and 3.11 (plan, Phase A).
-- **Wave 5 of Phase A** (the user's choice, 17 December 2026: both at once): S3PTL writes
-  `notes/phase-a-ptl-findings.md` (notes only: the proofs by hand of the P, T, L statements and
-  their first theorems, with Lean steps); S3U16 proves `ConflictC3I7Absorbing` with Q1 (U17) and
+- **Wave 5 of Phase A** (the user's choice, 17 December 2026: both at once): S3PTL wrote
+  `notes/phase-a-ptl-findings.md` (done; notes only: the proofs by hand of the P, T, L statements
+  and their first theorems, with Lean steps W1 to W18, X1 to X10). All statements hold as stated
+  except `FindingT8bForms`, false (Section 4.3; counter-model checked by the main session against
+  `SameHorizon`, `HasHorizon` and `prod_hasHorizon`); three docstring slips (`L = ρ T`) repaired.
+  Its three points for the user (Section 8) are being asked one by one. S3U16 proves `ConflictC3I7Absorbing` with Q1 (U17) and
   what it needs on `absorbingDomain ℝ` (U16), stopping after the realisation layer if the route
   exceeds 2 500 lines. Private briefs `brief-s3ptl.md`, `brief-s3u16.md`, `wave5-common.md`; if
   cut off, their progress is in the private `drafts/task-s3ptl/`, `drafts/task-s3u16/`.
