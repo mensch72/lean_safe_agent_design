@@ -2680,6 +2680,15 @@ one counted human, and a continuous strictly increasing change of scale below `â
 other hypothesis. Beside (T8-S) stands the candidate axiom (T8-SC) (`AxiomT8SC`, as (P5-SC) for
 `T`), met by both forms and failed by the counter-model, and the repaired claim
 `FirstTheoremTRoundSC`, open (`Trial/Power/Axioms/FirstTRound.lean`).
+Applied also to step X10 (17 December 2026): the candidate first theorem of the level L,
+`FirstTheoremLRound`, and its variants with risk aversion (`FirstTheoremLRoundRA`) and with the
+analogue of (T4a) (`FirstTheoremLRoundT4`) are stated as in Section 6.4 of the note, open
+(`Trial/Power/Axioms/FirstLRound.lean`); the counter-model of X8 does not refute them [by hand].
+Beside them stand the three claims with (T8-SC) added, which follow from `FirstTheoremTRoundSC`
+(proved) and are open with it. The library theorems (`SafeAgents/Power/Axioms/FirstL.lean`,
+with the lottery model of `Lottery.lean`) take the forms of `I` and `P` and the third form of
+Proposition 5 for `T`, and give the three forms of Proposition 6, the third with `Î» > 0` under
+risk aversion and the third under the analogue of (T4a).
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

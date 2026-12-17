@@ -45,3 +45,5 @@ import SafeAgents.Power.Axioms.L2b
 import SafeAgents.Power.Axioms.FirstT
 import SafeAgents.Power.Axioms.FirstPRoundSum
 import SafeAgents.Power.Axioms.FirstPRoundMean
+import SafeAgents.Power.Axioms.Lottery
+import SafeAgents.Power.Axioms.FirstL

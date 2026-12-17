@@ -554,8 +554,8 @@ trial.
 | X6 | forms of 6.2; sum form [proved]; mean [disproved], repair [proved] | X2, X4, X5, X7 | 3548 |
 | X7 | chain model with side goals (`Chain.lean`) [proved] | X4 | 873 |
 | X8 | `FirstTheoremTRound` [disproved]; `FirstTheoremTRoundSC` [open] | X1, X2, X6, X7 | 1614 |
-| X9 | lottery model | X7 | 300 |
-| X10 | `FirstTheoremLRound` | X1, X8, X9 | 450 |
+| X9 | lottery model (`Lottery.lean`) [proved] | X7 | 1081 |
+| X10 | `FirstTheoremLRound` [open]; from the forms, from X8's repair [proved] | X1, X8, X9 | 1630 |
 
 Order. Independent, in parallel: W1, W2, W3, W5, W8, W9, W13, X1, X2, X3. Then W4, W6, W10; then
 W7, W11, W12, W14, W15, W16; W18 after point 1. The first theorems: X5 after X1; X4 after X3;
@@ -814,6 +814,41 @@ two nodes of one chain model (X7) with the continuity of (P2a), and (P6a) at `{2
 `{1, 1, …}` or the bound of the new reading give `h = c (1 − 2^(−ξ_N x))`; the diagonal `Φ(N × {u})
 = κ u` ((P1b) with `FirstTheoremPOne`) gives `−(κ / ξ_N) ld (S / N)`; (P1b) with the profiles `{j,
 0, 0}` and a limit makes `ξ_N` one rate. The line counts include the docstrings of ruling 102.
+
+**Status of X9 and X10** (17 December 2026) [X9 proved; X10: the library theorems proved, the
+claims open; in Lean, standard axioms only]. X9, in the new file
+`SafeAgents/Power/Axioms/Lottery.lean` (imported by `SafeAgents/Power.lean`): the lottery model
+`lotteryModel` (at the root the human 0 picks one of `m` branches, each a copy of the chain model of
+X7; the probabilities `ps` enter the law without a goal only, and under every goal all humans quit
+at the root, so the capabilities do not depend on `ps`, as in 5.6), `lotteryModel_wf`,
+`lotteryModel_adm`, the capabilities and individual powers at the root and in the branches, and
+`lottery_realised`: where `I` has a sum form, `P` is a function of the profile and `T` a function
+of the sequence of `P`, the law of `T` at the root is `∑_i ps i δ` of its values along the
+branches. X10, in the new file `SafeAgents/Power/Axioms/FirstL.lean` (imported by
+`SafeAgents/Power.lean`), with `IPLogForm`, `PPLogSumForm` and `TPThirdForm` in place of the
+hypotheses on `I`, `P` and `T` (with (C2a) to (C5a) and (I7-S)): every finite lottery on ℝ is the
+law of `T` at a root (`firstL_real`: one step per branch, all humans alike, enough humans for the
+lower end of the lottery), so step (2) holds on all lotteries; steps (1) to (4) (`firstLOfLaw`,
+`firstL_rep`, `firstL_generator`, `firstL_prod_law`, `firstL_K0`, `firstL_K_shift` with
+`shift_linear`) give `firstL_forms_pos` (one of the three forms of Proposition 6, with `λ > 0`),
+`firstL_forms` (the conclusion of `FirstTheoremLRound`), and with `LSelect.lean`
+`firstL_forms_RA` ((L-RA): the third form with `λ > 0`) and `firstL_forms_T4` ((L-T4): the third
+form). Necessity in part, `firstL_forms_necessity`: each form with `λ > 0` meets (L1a), the raising
+part of (L2a), (L3c) and (L4a); the continuity part of (L2a), (L4-SC) and (L5-S) are not checked
+in Lean. (T8-S) is not used; (T4a) enters through the third form of `T`. Departure: the library
+theorem takes the third form of Proposition 5, which `FirstTheoremTRound` concludes under (T4a), a
+hypothesis of the claim, not "the second or the third". In the new trial file
+`Trial/Power/Axioms/FirstLRound.lean` (no `sorry`): the claims `FirstTheoremLRound`,
+`FirstTheoremLRoundRA` and `FirstTheoremLRoundT4` [open]; `FirstTheoremTRound` being false,
+`firstTheoremLRound_of_TRound` is not given. The counter-model of X8 does not refute
+`FirstTheoremLRound` [by hand: with the kinked `T` every lottery is realised; (L1a) to (L4a) give
+`Ψ = F(E f)` with `f` affine or exponential, (L4-SC) on point masses with (L5-S) makes `Ψ δ_x`
+linear in the unkinked value, and (L4-SC) then fails at laws with mass on both sides of −1, so no
+`L` meets the hypotheses on `L`]. By ruling 112, beside them, `FirstTheoremLRoundSC`,
+`FirstTheoremLRoundSCRA` and `FirstTheoremLRoundSCT4` ((T8-SC) added), which follow from
+`FirstTheoremTRoundSC` (`firstTheoremLRoundSC_of_TRoundSC` and its two variants, proved, with
+`firstTheoremIPRound` and `firstTheoremPRoundSum`) and are open with it. The line counts include
+the docstrings of ruling 102.
 
 ## 8. Points for the user
 
