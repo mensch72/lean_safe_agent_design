@@ -5,30 +5,27 @@ Keep this file current: update it whenever the state changes, and push.
 
 ## Resume here (17 December 2026; the user's credits are running low)
 
-- **State.** Branch `ccr-bf0cd22b-nf1891`. Phase A, plan task 3.8 (d): the levels C and I are done
-  (every step of `notes/phase-a-gac-ip.md`, Section 9, and of `notes/phase-a-ip-findings.md`,
-  Section 7, proved; `FirstTheoremIP7S`, `FirstTheoremIPRound`). Levels P, T, L
-  (`notes/phase-a-ptl-findings.md`, Section 7): every Lean step W1 to W18, X1 to X10 is done (waves
-  6 and 7), standard axioms only. Proved: `FirstTheoremPRoundSum`, `FirstTheoremPRoundMeanNonneg`;
-  false as stated, with repairs beside them (ruling 112): `FirstTheoremPRoundMean`,
-  `FirstTheoremTRound`. Open: `FirstTheoremTRoundSC` (with (T8-SC)); `FirstTheoremLRound`, `…RA`,
-  `…T4`; the claims `FirstTheoremLRoundSC`, `…SCRA`, `…SCT4` follow from `FirstTheoremTRoundSC`
-  (proved). Task 3.4 is done (wave 8). Then tasks 3.5 and 3.11 (plan, Phase A), and of task 3.8 step
-  (g) (G0 to G6) and the SemiMarkov statements (ruling 82).
+- **State.** Branch `ccr-bf0cd22b-nf1891`. Phase A, plan task 3.8 (d) on the Round domain: every
+  level has a proved first theorem, standard axioms only, under the named hypotheses Q1 to Q3: C
+  (`FirstTheoremGAC`), I (`FirstTheoremIP7S`, `FirstTheoremIPRound`), P (`FirstTheoremPRoundSum`,
+  `FirstTheoremPRoundMeanNonneg`), T (`FirstTheoremTRoundSC`, with the new candidate axiom (T8-SC))
+  and L (`FirstTheoremLRound`, `…RA`, `…T4`, and with (T8-SC) `…SC`, `…SCRA`, `…SCT4`; `db06c39`).
+  False as first stated, with their disproofs in the trial: `FirstTheoremPRoundMean`,
+  `FirstTheoremTRound`. Every Lean step W1 to W18, X1 to X10 of `notes/phase-a-ptl-findings.md` is
+  done. Task 3.4 is done (the weight theorem). Left in Phase A: S3PL's items (below); tasks 3.5 and
+  3.11; of task 3.8, step (g) (G0 to G6) and the SemiMarkov statements (ruling 82).
 - **Wave 8 of Phase A** (17 December 2026; private briefs `drafts/briefs-2026-12-17/wave8-common.md`
   and `brief-s3pj.md`, `brief-s3pk.md`, `brief-s3pl.md`, `brief-s3pw.md`; progress private
-  `drafts/task-s3pj/` to `task-s3pw/`): S3PJ (`FirstTheoremTRoundSC`, via a library theorem from
-  `PPLogSumForm`), S3PK, S3PL (the rest of X10's necessity and "where the axioms do not select"; the
-  `θ`-model for the independence of (P3a); far atoms above for the paper's `T`), S3PW (task 3.4, the
-  weight theorem). The user asked to slow down (usage limit): S3PL is paused, to be started when
-  S3PJ finishes. Done: S3PK, X10T (`2512ef7`): the hypotheses on `L` give (T8-SC) to `T' = K ∘ T`,
-  `K x = Ψ δ_x`, and the third form of `T'` passes to `T` (`firstLT_third`, `FirstLT.lean`), so
-  `FirstTheoremLRound`, `…RA`, `…T4` follow from `FirstTheoremTRoundSC`
-  (`firstTheoremLRound_of_TRoundSC` and its variants); every open claim of the levels T and L now
-  rests on `FirstTheoremTRoundSC`. S3PW, task 3.4 (`182bbda`): `weightTheorem` proved
-  (`Weight.lean`), with necessity, independence, the binary reading of (W2), and over ordered fields
-  with integer `ζ`, true exactly for Archimedean fields (`WeightField.lean`). After the wave: move
-  the L claims to the library if `FirstTheoremTRoundSC` is proved.
+  `drafts/task-s3pj/` to `task-s3pw/`). Done: S3PK, X10T (`2512ef7`): the hypotheses on `L` give
+  (T8-SC) to `T' = K ∘ T`, `K x = Ψ δ_x`, and the third form of `T'` passes to `T` (`firstLT_third`,
+  `FirstLT.lean`). S3PW, task 3.4 (`182bbda`): `weightTheorem` (`Weight.lean`), with necessity,
+  independence, the binary reading of (W2), and over ordered fields with integer `ζ`, true exactly
+  for Archimedean fields (`WeightField.lean`). S3PJ (`db06c39`): `FirstTheoremTRoundSC` proved
+  (`FirstTSCCore.lean`, `FirstTSC.lean`), (T8-SC) independent (`firstTSC_indep_T8SC`); the main
+  session then moved the six L claims to `SafeAgents/Power/Axioms/FirstLRound.lean` and proved them
+  from it (the trial file is deleted). Running: S3PL (the rest of X10's necessity and "where the
+  axioms do not select"; the `θ`-model for the independence of (P3a); far atoms above for the
+  paper's `T`), paused earlier for the usage limit and resumed after S3PJ.
 - **Wave 7 of Phase A** (17 December 2026; done; private briefs
   `drafts/briefs-2026-12-17/wave7-common.md` and `brief-s3pf.md` to `brief-s3pi.md`): S3PI, W17
   (`paperL2bFails`; beside it `FindingL2bForms`, `PaperTL2bForms`; `fc2f14a`). S3PG, X8:
