@@ -97,8 +97,8 @@ noncomputable def gac (w : Move S X → K) (σ : StatePolicy S X K) (g : X → B
     (x : X) : K :=
   if g x then 1 else G.gacBelow w σ g cont x
 
-/-- the kernel of GAC, as data: the weighted closed kernel killed on hits.  In a formula [inferred
-from `linKernel`]: from `x`, each move `m` under `σ` goes to `m.dst` with the weight
+/-- the kernel of GAC, as data: the weighted closed kernel killed on hits.  In a formula (checked
+against `linKernel`): from `x`, each move `m` under `σ` goes to `m.dst` with the weight
 `P_σ(m | x) w(m) 1[m does not hit g]`.
 
 * `S`: the signature of the game form (movers, event types, information states, actions)

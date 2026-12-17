@@ -112,7 +112,8 @@ for an old goal is the old law).
 * `πr`: the robot's policy, a finite law of its action at each state
 * `hr`: `πr` is a policy on the robot's menu (`IsPolicy M.robotMenu πr`)
 * `πh`: the policy of each human at each state of `M`, the humans' part of the profile
-  `toProfile πr πh` [inferred: the capability reads the record's believed laws for the humans]
+  `toProfile πr πh`; the capability does not read it: the humans are believed players and
+  follow the record's laws (`HumanModel.aimed`, `EventGameForm.closeWith`)
 * `πh'`: the policy of each of the `n + 1` humans in `M'`
 * `hmarg`: the old marginals are kept: for every old human `h`, goal `g` of `h` and state `s` that
   is not terminal, the law of the first `n` actions under `cond' h (inl g) s` is `M.cond h g s`
@@ -164,7 +165,8 @@ changes.
 * `πr`: the robot's policy, a finite law of its action at each state
 * `hr`: `πr` is a policy on the robot's menu (`IsPolicy M.robotMenu πr`)
 * `πh`: the policy of each human at each state of `M`, the humans' part of the profile
-  `toProfile πr πh` [inferred: the capability reads the record's believed laws for the humans]
+  `toProfile πr πh`; the capability does not read it: the humans are believed players and
+  follow the record's laws (`HumanModel.aimed`, `EventGameForm.closeWith`)
 * `πh'`: the policy of each human on the states `Option St` of the delayed model
 * `hw`: weak coverage of `M` under `πr` and `πh`: at every state of stage 0 (the start of a round)
   every human has a goal with a positive capability (weight 1, continuation 0)
@@ -204,7 +206,8 @@ of `M` under `πr`, `πh`, and `C'` that of the delayed model under `delayPolicy
 * `πr`: the robot's policy, a finite law of its action at each state
 * `hr`: `πr` is a policy on the robot's menu (`IsPolicy M.robotMenu πr`)
 * `πh`: the policy of each human at each state of `M`, the humans' part of the profile
-  `toProfile πr πh` [inferred: the capability reads the record's believed laws for the humans]
+  `toProfile πr πh`; the capability does not read it: the humans are believed players and
+  follow the record's laws (`HumanModel.aimed`, `EventGameForm.closeWith`)
 * `πh'`: the policy of each human on the states `Option St` of the delayed model
 * `δ`: the discount weight of a law of waiting time; a move weighs `δ` of the law of its wait
   (`toWorld.weight δ`)
@@ -257,7 +260,8 @@ theorem delay_cap [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq
 * `πr`: the robot's policy, a finite law of its action at each state
 * `hr`: `πr` is a policy on the robot's menu (`IsPolicy M.robotMenu πr`)
 * `πh`: the policy of each human at each state of `M`, the humans' part of the profile
-  `toProfile πr πh` [inferred: the capability reads the record's believed laws for the humans]
+  `toProfile πr πh`; the capability does not read it: the humans are believed players and
+  follow the record's laws (`HumanModel.aimed`, `EventGameForm.closeWith`)
 * `πh'`: the policy of each human on the states `St × Bool` of the refined model
 * `hw`: weak coverage of `M` under `πr` and `πh`: at every state of stage 0 (the start of a round)
   every human has a goal with a positive capability (weight 1, continuation 0)
@@ -296,7 +300,8 @@ C_h^g(s)` at the starts of rounds, for `b` false (the original) and true (the co
 * `πr`: the robot's policy, a finite law of its action at each state
 * `hr`: `πr` is a policy on the robot's menu (`IsPolicy M.robotMenu πr`)
 * `πh`: the policy of each human at each state of `M`, the humans' part of the profile
-  `toProfile πr πh` [inferred: the capability reads the record's believed laws for the humans]
+  `toProfile πr πh`; the capability does not read it: the humans are believed players and
+  follow the record's laws (`HumanModel.aimed`, `EventGameForm.closeWith`)
 * `πh'`: the policy of each human on the states `St × Bool` of the refined model
 * `δ`: the discount weight of a law of waiting time; a move weighs `δ` of the law of its wait
   (`toWorld.weight δ`)

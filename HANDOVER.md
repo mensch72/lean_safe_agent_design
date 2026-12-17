@@ -56,8 +56,8 @@ Keep this file current: update it whenever the state changes, and push.
   The user: do not launch the next wave now (15 December 2026).
 - **Not for the user (ruling 108):** `FirstTheoremIPRound` and S3K's claims and verdicts are
   proved or disproved by us; the Q1 hypothesis of `ConflictC3I7Absorbing` stays, as in ruling 106.
-  The user confirmed the reading (CD-tr) (17 December 2026). Points marked [inferred] in
-  docstrings are ours to check against the code.
+  The user confirmed the reading (CD-tr) (17 December 2026). The 12 points marked [inferred] in
+  docstrings were checked against the code and are stated as checked (none was wrong).
 
 *14 December 2026: paths updated for the batch move of task 2.18, which split
 `SafeAgents/Metrics/Goals.lean` into `SafeAgents/Models/Goals.lean` (goal labels, meaning maps,

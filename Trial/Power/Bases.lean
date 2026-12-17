@@ -71,7 +71,8 @@ weight `w`, the reach goal `tg` and continuation 0 at terminal states.
 * `H`: the modeller's record of the other players, with goal sets as goal families
 * `w`: the weight of every move (the metric's discounting)
 * `π`: the profile given to `H.aimed` on the left; the minimum replaces the action stage of the
-  own movers there [inferred: so `π` is read only at the other movers' events]
+  own movers there, so `π` is read only at the other movers' events and at own movers' events
+  with an empty menu, which well-formedness excludes at charged draws (`withChoice`)
 * `σ`: the profile of the own movers on the right, any profile that is a policy
 * `h`: the human whose aim is conditioned on
 * `a`: the aim of `h`
