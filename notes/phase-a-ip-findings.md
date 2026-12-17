@@ -20,11 +20,11 @@ multisets. "(I2a) monotone" is its first part, `IPIncreasing`; "(I2a) continuous
 
 | Statement | Status | Hypotheses used |
 |---|---|---|
-| `ConflictI7Coverage` | holds [by hand] | C2a, C3w, C4a, I1a, I2a, I7o |
-| `ConflictI7CoverageArch` | holds [by hand]; docstring gap | C1a, C2a, C3w, I1a, I2a, I7o |
-| `ConflictC3I7` | holds [by hand] | `ConflictI7Coverage`; C3 ⇒ C3w |
+| `ConflictI7Coverage` | holds [proved in Lean, U8] | C2a, C3w, C4a, I1a, I2a, I7o |
+| `ConflictI7CoverageArch` | holds [proved in Lean, U8]; docstring repaired | C1a, C2a, C3w, I1a, I2a, I7o |
+| `ConflictC3I7` | holds [proved in Lean, U8] | `ConflictI7Coverage`; C3 ⇒ C3w |
 | `ConflictC3I7Absorbing` | true with Q1 [a sketch]; Q1 missing | Q1, C2a to C5a, I1a to I4a, I7o |
-| `FindingI6eEmpty` | holds [by hand] | C3w |
+| `FindingI6eEmpty` | holds [proved in Lean, U7] | C3w |
 | `FindingIPPowerCounter` | holds [by hand] | `PaperCSatisfies` |
 | `PaperISatisfies` | holds [by hand] | `PaperCSatisfies` |
 | `PaperIFails` | holds [by hand] | `PaperCSatisfies`, `ConflictI7Coverage` |
@@ -343,7 +343,7 @@ Format as in Section 9 of `notes/phase-a-gac-ip.md`; sizes are rough estimates o
 | U5 | `sumForm_common_generator`: common generator, 0 at a point (P3) [proved] | Mathlib | 102 |
 | U6 | the lemma of Section 4.1 for `ldSumIP`; `gacCurve_paperC`, `gacGap_paperC` | R3, T5 | 200 |
 | U7 | `FindingI6eEmpty`; `FindingDelayOpEmpty`, both parts [proved] | library | 40 |
-| U8 | the core lemma, `ConflictI7Coverage`, `ConflictI7CoverageArch`, `ConflictC3I7` | U2 | 120 |
+| U8 | the core lemma `conflictI7Core`, the conflicts of 2.3 to 2.5 [proved] | U2 | 297 |
 | U9 | `findingC1aFromC4a` | U3 | 150 |
 | U10 | `PaperISatisfies`, `FindingIPPowerCounter`, `PaperICorrected`, `PaperIFailsI6n` | U6 | 300 |
 | U11 | `PaperIFails` | U6, U8 | 50 |
@@ -362,7 +362,8 @@ Where each lives (rule 37: trial while a declaration names `paperC`, `paperI`, `
 Phase B; library once proved otherwise):
 - U1: `SafeAgents/Models/Domains/Operations.lean`, beside `prod`; the trial statements go.
 - U2: `SafeAgents/Power/Axioms/TwoState.lean` (done).
-- U7, U8, U9: `SafeAgents/Power/Axioms/Findings.lean` (or a new `Conflicts.lean` beside it);
+- U7: `SafeAgents/Power/Axioms/Findings.lean` (done). U8: the new
+  `SafeAgents/Power/Axioms/Conflicts.lean` (done). U9: `SafeAgents/Power/Axioms/Findings.lean`;
   the proved statements leave `Trial/Power/Axioms/Findings.lean`. U3 in
   `SafeAgents/Power/Axioms/Realise.lean`, beside `stepLaw_rank_lt`; the trial `PaperC.lean` then
   uses it.
@@ -462,6 +463,24 @@ directly, not through `prod_stepLaw`. Examples of the uses in U8 compile ((I7o) 
 `GACStep` at `B` and at `B × X`, (C1a) for `B`, `X` and for `B × B`, `B × X`, (C2a) at the pair
 goals, `capProfile` by `rfl`); they are not in the repository. The line count includes the
 docstrings of ruling 102.
+
+**Status of U8** (17 December 2026) [proved in Lean, standard axioms only], in the new file
+`SafeAgents/Power/Axioms/Conflicts.lean` (imported by `SafeAgents/Power.lean`); the trial copies
+are deleted. `conflictI7Core` is the core lemma of Section 2.2 over any linearly ordered field:
+(C2a), (C3w), (I1a), (I2a) monotone (`IPIncreasing`) and (I7o) on `roundDomain K`, with the two
+equalities as hypotheses `C.val … = C.val …`, the form that (C4a) and (C1a) each give (the goal
+`tOnly` at `s` in `twoStateB K` and `twoStateX K`; the pair goal `(tOnly, tOnly)` at `(s, s)` in
+`B × B` and `B × X`, under `prodPolicy unitPolicy unitPolicy`). `ConflictI7Coverage`: (C4a)
+gives the equalities, as each capability is one recursion step (`GACStep`) from the point mass
+at 1 (private helpers `conflictI7GACStep` and `conflictI7GACStepProd`, with (C3w) at `t` and at
+`(t, t)`); `ConflictI7CoverageArch`: (C1a) gives them (the same target by `rfl`, the same law of
+the trajectories by `twoStateModel_restLaw` and `twoStateModel_prod_restLaw`); `ConflictC3I7`:
+`ReadingRelationsC` gives (C3w) from (C3), then `ConflictI7Coverage ℝ`. Not used: `A`, (I4a),
+the continuity part of (I2a) and `[Archimedean K]`; in `ConflictC3I7` also (C1a), (C5a), (C6a),
+(CM), (I3a), (I5a), (I6a) and the strict part of (C3), as Sections 2.3 to 2.5 say. The
+statements are unchanged; their docstrings changed only in status, and that of
+`ConflictI7Coverage` gained one sentence on its proof. The line count includes the docstrings of
+ruling 102.
 
 ## 8. Points for the user
 

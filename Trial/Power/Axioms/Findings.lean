@@ -32,53 +32,6 @@ namespace SafeAgents
 
 section Conflict
 
-/-- **The conflict of (I7) under coverage, with (C4a)** [by hand].  On the Round domain, over
-every linearly ordered field, no capability and individual power satisfy (C2a), (C3w), (C4a),
-(I1a), (I2a), (I4a) and (I7o).  Two models of two states `s → t` suffice: `A`, with one goal of
-both states, and `B`, with the goals `{s}` and `{t}`.  (I7o) on `A × A` gives power 0 to the
-profile `(1)`, on `B × B` (with goals of empty sets added by (I4a)) power 0 to the profile
-`(1, γ)` with `γ ≠ 0`; with (I4a) the profile `(1, 0)` has power 0 too, against the strict part
-of (I2a).  Neither discounting nor multiplicativity is used: a goal that contains the present
-state and not the next one cannot be attained at the same time as a goal of the other component
-that lies one step ahead.  Since (I7) implies (I7o) (`ReadingRelationsI`), (I7) conflicts with
-the same readings.  The products lie in the Round domain by `prod_wf` (proved in the library,
-step U1).
-
-* `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
-
-The result: no capability `C` and individual power `I` on the Round domain over `K` satisfy
-(C2a), (C3w), (C4a), (I1a), (I2a), (I4a) and (I7o) together. -/
-theorem ConflictI7Coverage (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K] :
-    ¬ ∃ (C : RoundGACObject K) (I : RoundIPObject K),
-      AxiomC2a C (roundDomain K) ∧ AxiomC3w C (roundDomain K) ∧ AxiomC4a C (roundDomain K) ∧
-      AxiomI1a C I (roundDomain K) ∧ AxiomI2a C I (roundDomain K) ∧
-      AxiomI4a C I (roundDomain K) ∧ AxiomI7o I (roundDomain K) := by
-  sorry
-
-/-- **The conflict of (I7) under coverage, with (C1a) in place of (C4a)** [by hand;
-`notes/phase-a-ip-findings.md`, Sections 2.1, 2.2 and 2.4].  Take the models `B` (goals `{s}`,
-`{t}`) and `X` (goals `{s, t}`, `{t}`) of two states `s → t`.  (C1a) gives `B` and `X` the same
-capability `c` of the goal `{t}` at `s`, and `B × B`, `B × X` the same capability `d` of the goal
-`({t}, {t})` at `(s, s)`; so `Φ(B) = Φ(X)` by (I1a), and (I7o) gives
-`Φ{1, 0, 0, d} = Φ{1, 0, e, d}` with `e ≠ 0` by (C2a), against the monotone part of (I2a).
-`[Archimedean K]` and (I4a) are not used.  (The earlier argument, through the products `Bⁿ` and
-`n Φ(1, c) ≤ Φ(1, 1)`, needed `c > 0`, which (C1a), (C2a) and (C3w) do not give.).
-
-* `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
-* `[Archimedean K]`: the field is Archimedean
-
-The result: no capability `C` and individual power `I` on the Round domain over `K` satisfy
-(C1a), (C2a), (C3w), (I1a), (I2a), (I4a) and (I7o) together. -/
-theorem ConflictI7CoverageArch (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    [Archimedean K] :
-    ¬ ∃ (C : RoundGACObject K) (I : RoundIPObject K),
-      AxiomC1a C (roundDomain K) ∧ AxiomC2a C (roundDomain K) ∧ AxiomC3w C (roundDomain K) ∧
-      AxiomI1a C I (roundDomain K) ∧ AxiomI2a C I (roundDomain K) ∧
-      AxiomI4a C I (roundDomain K) ∧ AxiomI7o I (roundDomain K) := by
-  sorry
-
 /-- **The conflict of (P8) under coverage** [by hand].  For one human, (P0a), (P1a) and (P2a)
 give `P = Ψ(I_h)` with `Ψ` strictly increasing on realised values; with `Ψ ∘ Φ` in place of `Φ`,
 the derivation of `ConflictI7Coverage` applies, without (I7).  Since (P8a) implies (P8o),
@@ -115,23 +68,6 @@ theorem ConflictP8CoverageArch (K : Type) [Field K] [LinearOrder K] [IsStrictOrd
       AxiomI4a C I (roundDomain K) ∧ AxiomP0a I P (roundDomain K) ∧
       AxiomP1a I P (roundDomain K) ∧ AxiomP2a I P (roundDomain K) ∧
       AxiomP8o P (roundDomain K) := by
-  sorry
-
-/-- **The conflict between (C3) and (I7), as the plan words it**: no capability and individual
-power satisfy (C1a) to (C6a) with (C3), (CM), (I1a) to (I6a) and (I7o).  On the Round domain it
-follows from `ConflictI7Coverage`, which has fewer hypotheses [by hand].
-
-It has no parameters; the result: no capability `C` and individual power `I` on the Round domain
-over ℝ satisfy (C1a) to (C6a), (CM), (I1a) to (I6a) and (I7o) together. -/
-theorem ConflictC3I7 :
-    ¬ ∃ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ),
-      AxiomC1a C (roundDomain ℝ) ∧ AxiomC2a C (roundDomain ℝ) ∧ AxiomC3 C (roundDomain ℝ) ∧
-      AxiomC4a C (roundDomain ℝ) ∧ AxiomC5a C (roundDomain ℝ) ∧ AxiomC6a C (roundDomain ℝ) ∧
-      AxiomCM C (roundDomain ℝ) ∧
-      AxiomI1a C I (roundDomain ℝ) ∧ AxiomI2a C I (roundDomain ℝ) ∧
-      AxiomI3a C I (roundDomain ℝ) ∧ AxiomI4a C I (roundDomain ℝ) ∧
-      AxiomI5a C I (roundDomain ℝ) ∧ AxiomI6a C I (roundDomain ℝ) ∧
-      AxiomI7o I (roundDomain ℝ) := by
   sorry
 
 /-- **The conflict between (C3) and (I7) where goals are absorbing** [a sketch; stated, not

@@ -36,11 +36,11 @@ Keep this file current: update it whenever the state changes, and push.
   (U2) and S3U13 (U13) ran; private briefs `brief-s3u2.md`, `brief-s3u13.md`, `wave4-common.md`.
   Both proved, standard axioms only: U13 (`ip7SPhi_levelOne`, P3; `F₁` defined from `Φ`
   directly; `de6f6ea`) and U2 (the two-state models `A`, `B`, `X` of (I7) and their products,
-  new `SafeAgents/Power/Axioms/TwoState.lean`; `339532a`). Running now: S3U8 (U8: the core
-  lemma and the three conflicts of (I7), new `SafeAgents/Power/Axioms/Conflicts.lean`) and S3U14
-  (U14: P6 to P9, `firstTheoremIP7S`, `firstTheoremIPRound`, in `FirstIP7S.lean`); private
-  briefs `brief-s3u8.md`, `brief-s3u14.md`. If they were cut off, their progress is in the
-  private `drafts/task-s3u8/`, `drafts/task-s3u14/`. Then U11; U6, U9, U10 later (order in
+  new `SafeAgents/Power/Axioms/TwoState.lean`; `339532a`). U8 proved by S3U8 (standard
+  axioms): `conflictI7Core` and `ConflictI7Coverage`, `ConflictI7CoverageArch`, `ConflictC3I7`,
+  moved to the new `SafeAgents/Power/Axioms/Conflicts.lean`. Running now: S3U14 (U14: P6 to P9,
+  `firstTheoremIP7S`, `firstTheoremIPRound`, in `FirstIP7S.lean`; private brief
+  `brief-s3u14.md`; if cut off, its progress is in the private `drafts/task-s3u14/`). Then U11; U6, U9, U10 later (order in
   Section 7 of `notes/phase-a-ip-findings.md`).
 - **The retrofit of ruling 102 is done** (17 December 2026): every declaration of `SafeAgents`
   (the frozen core included, docstrings only) and `Trial` has a docstring that says what it is

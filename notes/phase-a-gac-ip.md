@@ -168,9 +168,9 @@ imply the separable form and fail too. Since Q1 for sequences, Q2 and Q3 are tru
 of 14 December 2026 recorded with their statements), `FirstTheoremIP` is false. In Lean,
 `¬ FirstTheoremIP` would need proofs of the three named hypotheses; the finding is stated without
 them (Section 9, step T2). The third part also fails with separability (`FindingIPPowerCounter`,
-[stated in Lean]); the fourth part holds emptily (`ConflictI7Coverage`, [stated in Lean]). The
-docstring of `FirstTheoremIP`, which says that the third and fourth parts are not theorems, leaves
-out that the first two are not either.
+[stated in Lean]); the fourth part holds emptily (`ConflictI7Coverage`, [proved in Lean], step
+U8). The docstring of `FirstTheoremIP`, which says that the third and fourth parts are not
+theorems, leaves out that the first two are not either.
 
 **Why the paper's argument fails.** Debreu's theorem (Q1 for sequences) asks a product of
 connected sets; the realised profiles of a size are `{1} × V₀ⁿ`, with `V₀` not connected.
