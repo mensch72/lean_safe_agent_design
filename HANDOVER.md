@@ -26,7 +26,10 @@ Keep this file current: update it whenever the state changes, and push.
   limit resets. Done: S3QF, the note `notes/phase-a-g-semimarkov.md` (by hand; 21 Lean steps, about
   6,000 lines; critical path Y2, Y4, Y6, Y7, Y9, Y10; expected to fail: `SMFirstTheoremTEv` without
   (T8-SC-Ev), and the additivity of I over products on 𝒟₀; `SMFirstTheoremPMean` expected to hold,
-  unlike on Round). Its two points need no ruling (DECISIONS, after ruling 112).
+  unlike on Round). Its two points need no ruling (DECISIONS, after ruling 112). S3QE, task 3.5:
+  `notes/goals.md`; the special goal types and the landing bound (`Models/GoalTypes.lean`);
+  capability at most volume under it at every resolution (`Power/Axioms/GoalLanding.lean`); an
+  example attaining the bound (`Trial/Models/GoalExamples.lean`).
 - **Wave 8 of Phase A** (17 December 2026; private briefs `drafts/briefs-2026-12-17/wave8-common.md`
   and `brief-s3pj.md`, `brief-s3pk.md`, `brief-s3pl.md`, `brief-s3pw.md`; progress private
   `drafts/task-s3pj/` to `task-s3pw/`). Done: S3PK, X10T (`2512ef7`): the hypotheses on `L` give

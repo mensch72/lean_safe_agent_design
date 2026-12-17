@@ -55,3 +55,4 @@ import SafeAgents.Power.Axioms.WeightField
 import SafeAgents.Power.Axioms.FirstLT
 import SafeAgents.Power.Axioms.FirstLRound
 import SafeAgents.Power.Axioms.FirstLNec
+import SafeAgents.Power.Axioms.GoalLanding

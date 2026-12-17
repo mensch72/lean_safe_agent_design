@@ -4855,6 +4855,13 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   families and goal sets with volumes in place of the goal weights, without a goal-averaging measure
   (rulings 3 and 21), and the landing bound with Assumption A; an example of a goal about goals, and
   the predicates for the special goal types of Section 5.5.
+  *Result (17 December 2026):* specification `notes/goals.md`. Goal families and goal sets with
+  volumes were in the library already. The special goal types, read through a map from the states
+  to the labels (decision 6), the liar and the landing bound for the cells of a trajectory goal set
+  are in `SafeAgents/Models/GoalTypes.lean`; under the landing bound the capability of every
+  sequence of cells is at most its volume, at every resolution (`WorldModel.seqCap_le_volume`,
+  `SafeAgents/Power/Axioms/GoalLanding.lean`), with an example that attains the bound
+  (`Trial/Models/GoalExamples.lean`). Question B5 and register GO-4 are unchanged.
 - 3.11 Limit theorems for the composition axioms (ruling 44; statements to prove later). Ruling 44
   asks when the full forms of the composition axioms that fail as printed, (I7), (P8), (T8) and
   (L5), hold in the limit γ_h → 1 under special conditions. A private review of 10 December 2026

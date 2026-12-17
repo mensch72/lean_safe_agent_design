@@ -8,6 +8,7 @@ import SafeAgents.Models.Goals
 import SafeAgents.Models.Discount
 import SafeAgents.Models.World
 import SafeAgents.Models.GoalSets
+import SafeAgents.Models.GoalTypes
 import SafeAgents.Models.Humans
 import SafeAgents.Models.Round
 import SafeAgents.Models.Domains.Basic

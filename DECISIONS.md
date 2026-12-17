@@ -2719,6 +2719,11 @@ proved (step J8), with the subset reading failing REC as a finding. Point 1, whe
 in Lean, is a layout choice: the note's default (a) is taken (`RoundCountObject` on Round models
 for G0 to G2, `CountObject` on the general layer from G3, linked by the restriction maps of step
 Y1), which keeps decision 16 (a) visible and can be lifted to the general layer through those maps.
+Task 3.5 (wave 9; `notes/goals.md`, Section 6): an actual goal is read through a map from the
+states to the labels, given as an argument (point 1 (a)); a field of the world model or a product
+state type would supply such a map, so (a) is the general form and needs no ruling. The theorems
+that bound capability by volume moved verbatim from the trial to
+`SafeAgents/Power/Axioms/GoalLanding.lean` (point 2).
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
