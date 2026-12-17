@@ -338,19 +338,19 @@ Format as in Section 9 of `notes/phase-a-gac-ip.md`; sizes are rough estimates o
 |---|---|---|---|
 | U1 | `RoundModel.prod_wf`, `RoundModel.prod_stepLaw` (trial `sorry`s) | `Models/` | 200 |
 | U2 | `A`, `B`, `X` over `K`: `_wf`, `_adm`, one-shot, products at `(s, s)` (2.1) | U1 | 220 |
-| U3 | trajectory laws over `K` (Section 5): trial lemmas, conditioning | `Models/` | 120 |
-| U4 | `jensen_pairs_unique`: `ip34E_mul_of_pairs` for any `g` with `g 0 = 0` | F2 | 60 |
-| U5 | a common generator, 0 at a point, for a symmetric `Fₙ (∑ fₙ,ᵢ)` (P3) | Mathlib | 70 |
+| U3 | trajectory laws over `K` (Section 5): trial lemmas, conditioning [proved] | `Models/` | 430 |
+| U4 | `jensen_pairs_unique`: `ip34E_mul_of_pairs` for any `g` with `g 0 = 0` [proved] | F2 | 87 |
+| U5 | `sumForm_common_generator`: common generator, 0 at a point (P3) [proved] | Mathlib | 102 |
 | U6 | the lemma of Section 4.1 for `ldSumIP`; `gacCurve_paperC`, `gacGap_paperC` | R3, T5 | 200 |
-| U7 | `FindingI6eEmpty`; the (I6d) part of `FindingDelayOpEmpty` | library | 30 |
+| U7 | `FindingI6eEmpty`; `FindingDelayOpEmpty`, both parts [proved] | library | 40 |
 | U8 | the core lemma, `ConflictI7Coverage`, `ConflictI7CoverageArch`, `ConflictC3I7` | U2 | 120 |
 | U9 | `findingC1aFromC4a` | U3 | 150 |
 | U10 | `PaperISatisfies`, `FindingIPPowerCounter`, `PaperICorrected`, `PaperIFailsI6n` | U6 | 300 |
 | U11 | `PaperIFails` | U6, U8 | 50 |
-| U12 | P1, P2, P4, P5 of Section 6 (zeros, equality under replacement, `ψ`) | R3 | 150 |
+| U12 | P1, P2, P4, P5 of Section 6 (`ip7SPhi`, zeros, replacement, `ψ`) [proved] | R3 | 545 |
 | U13 | P3: the form at level one | U4, U5, U12 | 160 |
 | U14 | P6 to P9 and `firstTheoremIP7S` | U12, U13 | 220 |
-| U15 | step 3 of F4 as a lemma (`L (u v) = L u + L v`), F4 through it | F4 | 40 |
+| U15 | `logOuter_extension_of_multipliers`: step 3 of F4; F4 through it [proved] | F4 | 40 |
 | U16 | R1 to R3, V1 to V5 on the absorbing part of the domain [deferred] | R3, U1 | 600 |
 | U17 | `ConflictC3I7Absorbing`, with Q1 if point 2 so decides [deferred] | U12 to U16 | 300 |
 
@@ -372,6 +372,48 @@ Phase B; library once proved otherwise):
   of `Trial/Power/Axioms/Counters.lean` named in Section 4.1.
 - U12 to U14: `SafeAgents/Power/Axioms/FirstIP.lean` (or a new file beside it), with
   `FirstTheoremIP7S` moved there from the trial.
+
+**Status of U4, U5 and U15** (17 December 2026) [proved in Lean, standard axioms only], in
+`SafeAgents/Axiomatics/Steps.lean`. U4, `jensen_pairs_unique`: `f` continuous and strictly
+increasing on `[0, γ₀]`, `g` continuous there, both 0 at 0, and `f x + f y = 2 f z` implying
+`g x + g y = 2 g z` give `g = a f` on `[0, γ₀]` (any `γ₀`). U5, `sumForm_common_generator`: if
+`F (∑ᵢ fᵢ (xᵢ))` is symmetric on `Sⁿ`, `n ≥ 1`, with the `fᵢ` and `F` as Q1 gives them, then for
+every `x₀ ∈ S` it is `G (∑ᵢ h (xᵢ))` with `h` continuous and strictly increasing on `S`,
+`h x₀ = 0`, and `G` continuous and strictly increasing on the sums of `h`; the proof exchanges
+two entries (`fᵢ − f_{i₀}` is constant on `S`, as `F` is injective on the sums) instead of
+averaging over the cyclic shifts as P3 says, so `h = f_{i₀} − f_{i₀} x₀` and
+`G u = F (u + ∑ᵢ fᵢ x₀)`. In U13 the factor that U4 gives is positive (both generators are
+strictly increasing). U15, `logOuter_extension_of_multipliers`: `G` continuous and strictly
+increasing on `[1, ∞)` with integer multipliers extends to `L`, strictly increasing on
+`(0, ∞)`, with `L (x y) = L x + L y` and `L = G` on `[1, ∞)`; `logOuter_of_multipliers_one`, and
+so F4, go through it, their statements unchanged. `ip34E_mul_of_pairs` is not yet changed to use U4.
+
+**Status of U12** (17 December 2026) [proved in Lean, standard axioms only], in the new file
+`SafeAgents/Power/Axioms/FirstIP7S.lean` (imported by `SafeAgents/Power.lean`), under (C2a),
+(C3), (C4a), (C5a). `ip7SPhi C I m` is `Φ(m)`, a power of a realised profile `m` (chosen) and 0
+elsewhere, `ip7SPsi C I k = Φ(1ᵏ)`; with (I1a), `ip7SPhi_eq`. P1: `ip7S_realised_iff` (realised
+if and only if `1 ∈ m` and `m` lies on `V₀`) and `ip7S_realised_iff_replicate` (the `1ᵏ + x`,
+`k ≥ 1`, `x` on `S`); `ip7SPhi_lt` is (I2a) monotone for `Φ`. P2: `ip7S_ipAt_zero_cons` (an entry
+0 keeps the power, with (I4a)), `ip7S_axiomI4b`, `ip7SPhi_zero_cons`, `ip7SPhi_add_zeros`. P4:
+`ip7SPhi_replace`, for rests of any sizes (the zeros of P2 are added inside). P5:
+`ip7SPhi_nsmul` (`Φ(k • m) = Φ(m) + ψ(k)`, with (I7-S)), `ip7SPsi_one`, `ip7SPsi_mul`,
+`ip7SPsi_lt_succ` and `ip7SPsi_strictMonoOn` (on `k ≥ 1`; `ψ 0 = 0` lies outside the realised
+profiles). The line count includes the docstrings of ruling 102.
+
+**Status of U3 and U7** (17 December 2026) [proved in Lean, standard axioms only]. U3, in
+`SafeAgents/Power/Axioms/Realise.lean` after the laws of the step, over an ordered semiring `K`
+(`[Nontrivial K]` where a probability must charge a point): `RoundModel.trajRank_pos`,
+`trajRestLawAux_isProb`, `trajRestLaw_isProb`, `trajRestLawAux_succ`,
+`trajRestLawAux_eq_restLaw`, `trajExpect_restLaw_step` (the trial lemmas of `PaperC.lean`, with
+`FinDist.trajExists_charges_of_isProb`); `trajRestLaw_terminal` (the point mass on `[]`),
+`trajWeight_nil` and `trajWeight_cons` (`R(s)(y :: rest) = T(s)(y) R(y)(rest)` off the terminal
+states); `trajTerminal_of_eq` (equal laws `R₁(s) = R₂(s)` carry terminality from `M₁` to `M₂`) and
+the conditioning `trajCond` (`[IsDomain K]`: equal laws at `s`, terminal in neither, give
+`T₁(s) = T₂(s)` and `R₁(y) = R₂(y)` wherever `T₁(s)(y) ≠ 0`), as in steps 2 and 3 of Section 5.
+The trial lemmas of `PaperC.lean` stay unchanged; they could be replaced by these. U7, in
+`SafeAgents/Power/Axioms/Findings.lean`: `FindingI6eEmpty` as in Section 3, and all of
+`FindingDelayOpEmpty` (both parts, as Section 9 says) from `RoundModel.delay_not_wf`; the trial
+copies are deleted. The line counts include the docstrings of ruling 102.
 
 ## 8. Points for the user
 

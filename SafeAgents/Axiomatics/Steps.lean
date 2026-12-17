@@ -8,14 +8,15 @@ import Mathlib.Topology.Algebra.Order.Archimedean
 import SafeAgents.Axiomatics.Classical
 
 /-!
-# Functional-equation steps on values: F1, F2, F3, F4 and F7
+# Functional-equation steps on values: F1, F2, F3, F4, F7, U4 and U5
 
 The steps of the necessity proofs of Phase A that need no model (`notes/phase-a-gac-ip.md`,
-Section 9; plan task 3.8 (d)): statements on real functions, with Mathlib only, over ℝ
-(decision 15); F4 also takes the named hypothesis `AdditiveOuter` (`Axiomatics/Classical`) as an
-argument (rule 8a). The results on models apply them through the realisation lemmas (the note's
-steps R); no statement here speaks of models, capabilities or axioms. The steps on lotteries, F5
-and F6, are in `Axiomatics/Lotteries`.
+Section 9, "the note" below, and for U4 and U5 `notes/phase-a-ip-findings.md`, Section 7; plan
+task 3.8 (d)): statements on real functions, with Mathlib only, over ℝ (decision 15); F4 also
+takes the named hypothesis `AdditiveOuter` (`Axiomatics/Classical`) as an argument (rule 8a).
+The results on models apply them through the realisation lemmas (the note's steps R); no
+statement here speaks of models, capabilities or axioms. The steps on lotteries, F5 and F6, are
+in `Axiomatics/Lotteries`.
 
 * **F1** `lagSign`, with `lagSign_le_iff` (the note's Section 3, item (G), the lag-sign lemma):
   if `u` is continuous on `[0, 1]` and the sign of `u t − u s` is that of `u (t − s) − u 0` for
@@ -28,11 +29,21 @@ and F6, are in `Axiomatics/Lotteries`.
 * **F4** `logOuter_of_multipliers` (Section 5.1, steps 2 to 4): `F` continuous and strictly
   increasing on `[α, ∞)`, `α > 0`, with `F (k X) = F X + F (k α)` for integers `k ≥ 1` and
   `X ≥ α`, is `λ log₂ (· / α)` there with `λ > 0`, given `AdditiveOuter`. For steps T3 and T6
-  (Section 6, step 6); `logOuter_of_multipliers_one` is the case `α = 1`, in the note's `G`.
+  (Section 6, step 6); `logOuter_of_multipliers_one` is the case `α = 1`, in the note's `G`, and
+  `logOuter_extension_of_multipliers` its step 3 (step U15): `G` extends to `L` on `(0, ∞)`,
+  strictly increasing, with `L (x y) = L x + L y`, before `AdditiveOuter` is applied.
 * **F7** `strictConvexOn_Icc_of_transfer` (Section 5.3, as adopted by ruling 98): `φ` continuous
   on `[a, b]` such that every spreading transfer within `[a, b]` between two distinct entries
   raises `φ x + φ y` is strictly convex on `[a, b]`. For the corrected part 2 of
   `FirstTheoremIP4S`, with `[a, b] = [0, γ_C]`.
+* **U4** `jensen_pairs_unique`: if `f` is continuous and strictly increasing on `[0, γ₀]`,
+  `f 0 = 0`, `g` is continuous there, `g 0 = 0`, and `f x + f y = 2 f z` implies
+  `g x + g y = 2 g z`, then `g = a f` on `[0, γ₀]`. For the step P3 of `FirstTheoremIP7S`
+  (`notes/phase-a-ip-findings.md`, Section 6); with `g = f (c ·)`, step 3 of
+  `FirstTheoremIP34E`.
+* **U5** `sumForm_common_generator`: a symmetric `F (∑ᵢ fᵢ (xᵢ))` on `Sⁿ`, of the form that Q1
+  gives, is `G (∑ᵢ h (xᵢ))` with one generator `h`, 0 at a given point of `S`, and `G` with the
+  same properties as `F`. For the symmetrisation in P3.
 * By-products: `convexOn_Icc_of_midpoint` and `strictConvexOn_Icc_of_midpoint`, Jensen's theorem
   on an interval (midpoint convexity and continuity give convexity), used by F7.
 
@@ -45,8 +56,9 @@ between real vector spaces is linear) asks additivity on the whole line, not on 
 not for integer multipliers only. All statements here are new; the proofs use Mathlib's extreme
 value theorem (`IsCompact.exists_isMaxOn`), its reduction of convexity to pairs `x < y`
 (`LinearOrder.convexOn_of_lt`, `LinearOrder.strictConvexOn_of_lt`), `SignType.sign`, `Nat.floor`,
-limits within an interval, and for F4 the density of the rationals (`Rat.denseRange_cast`) with
-`Continuous.ext_on`.
+limits within an interval, for F4 the density of the rationals (`Rat.denseRange_cast`) with
+`Continuous.ext_on`, for U4 the continuity of order isomorphisms (`OrderIso.continuous`) and the
+intermediate value theorem (`intermediate_value_Icc`), and for U5 `Function.update_comp_equiv`.
 
 **Proofs.** One maximum principle serves F2 and F7: a function `g` continuous on `[x, y]`, with
 `g x ≤ 0`, `g y ≤ 0` and `2 g ((p + q) / 2) ≤ g p + g q` for `p < q`, is at most 0 on `[x, y]`
@@ -61,6 +73,8 @@ the sign of `h` (sums of lags with one sign), and a multiple of `e / n` close to
 of `d` when that sign is not 0 (continuity), so `e` has it too. F4 takes the rational
 multipliers first, then the real ones by continuity, so that `G (a b) = G a + G b` for
 `a, b ≥ 1`; then `G (x m) − G m`, for any `m ≥ 1` with `x m ≥ 1`, extends `G` to `(0, ∞)`.
+U4 reduces to F2: `g ∘ f⁻¹` satisfies Jensen's equation on `[0, f γ₀]`. U5 exchanges two
+entries: since `F` is injective on the sums, `fᵢ − f_{i₀}` is constant on `S`.
 -/
 
 namespace SafeAgents
@@ -382,6 +396,195 @@ theorem halfLine_affine {H : ℝ → ℝ} {s₀ : ℝ} (hH : ContinuousOn H (Ici
   have hu' := hcd u ⟨hu, by linarith⟩
   rw [hu', h1, h0]
   ring
+
+/-! ### U4: Jensen pairs determine a generator up to a factor -/
+
+/-- **U4: Jensen pairs determine a generator up to a factor**: if `f` is continuous and strictly
+increasing on `[0, γ₀]` with `f 0 = 0`, `g` is continuous on `[0, γ₀]` with `g 0 = 0`, and
+`f x + f y = 2 f z` implies `g x + g y = 2 g z` for `x, y, z ∈ [0, γ₀]`, then `g = a f` on
+`[0, γ₀]` for some `a`.
+
+Step U4 of `notes/phase-a-ip-findings.md`, Section 7: for Section 6, P3 (two generators of the
+sum forms of two sizes, `g = f̄ₙ`, `f = f̄₃`); with `g = f (c ·)` it is step 3 of
+`FirstTheoremIP34E`. Not in Mathlib. New here: the statement and the proof: `ψ = g ∘ f⁻¹`, with the
+inverse of `f` continuous (`f` is an order isomorphism from `[0, γ₀]` onto `[0, f γ₀]`, so
+`OrderIso.continuous`, extended to `ℝ` by `Set.projIcc`), satisfies Jensen's equation on
+`[0, f γ₀]`; so F2 (`jensen_affine_Icc`) makes it affine, and `ψ 0 = 0`.
+
+* `f`: the reference function
+* `g`: the function compared with it
+* `γ₀`: the right end of the interval `[0, γ₀]`
+* `hfc`: `f` is continuous on `[0, γ₀]`
+* `hfm`: `f` is strictly increasing on `[0, γ₀]`
+* `hf0`: `f 0 = 0`
+* `hgc`: `g` is continuous on `[0, γ₀]`
+* `hg0`: `g 0 = 0`
+* `hpair`: for `x, y, z ∈ [0, γ₀]`, `f x + f y = 2 f z` gives `g x + g y = 2 g z`
+
+The result is the existence of `a` with `g x = a f x` for every `x ∈ [0, γ₀]`. -/
+theorem jensen_pairs_unique {f g : ℝ → ℝ} {γ₀ : ℝ} (hfc : ContinuousOn f (Icc 0 γ₀))
+    (hfm : StrictMonoOn f (Icc 0 γ₀)) (hf0 : f 0 = 0) (hgc : ContinuousOn g (Icc 0 γ₀))
+    (hg0 : g 0 = 0)
+    (hpair : ∀ x ∈ Icc 0 γ₀, ∀ y ∈ Icc 0 γ₀, ∀ z ∈ Icc 0 γ₀, f x + f y = 2 * f z →
+      g x + g y = 2 * g z) :
+    ∃ a : ℝ, ∀ x ∈ Icc 0 γ₀, g x = a * f x := by
+  rcases le_or_gt γ₀ 0 with hγ₀ | hγ₀
+  · -- the interval is `{0}` or empty
+    refine ⟨0, fun x hx => ?_⟩
+    rw [le_antisymm (hx.2.trans hγ₀) hx.1, hg0, zero_mul]
+  have hγ₀m : γ₀ ∈ Icc 0 γ₀ := ⟨hγ₀.le, le_rfl⟩
+  have h0m : (0 : ℝ) ∈ Icc 0 γ₀ := ⟨le_rfl, hγ₀.le⟩
+  have hfγ : 0 < f γ₀ := hf0 ▸ hfm h0m hγ₀m hγ₀
+  have hmaps : ∀ x ∈ Icc 0 γ₀, f x ∈ Icc 0 (f γ₀) := fun x hx =>
+    ⟨hf0 ▸ hfm.monotoneOn h0m hx hx.1, hfm.monotoneOn hx hγ₀m hx.2⟩
+  -- `f` as an order isomorphism from `[0, γ₀]` onto `[0, f γ₀]`
+  let φ : Icc (0 : ℝ) γ₀ → Icc (0 : ℝ) (f γ₀) := fun x => ⟨f x, hmaps x x.2⟩
+  have hφ : StrictMono φ := fun x y hxy => hfm x.2 y.2 hxy
+  have hφs : Function.Surjective φ := by
+    rintro ⟨u, hu⟩
+    obtain ⟨x, hx, hfx⟩ := intermediate_value_Icc hγ₀.le hfc (by rw [hf0]; exact hu)
+    exact ⟨⟨x, hx⟩, Subtype.ext hfx⟩
+  -- its inverse, extended to `ℝ` by the projection onto `[0, f γ₀]`, is continuous
+  let e : ℝ → ℝ := fun u =>
+    ((StrictMono.orderIsoOfSurjective φ hφ hφs).symm (projIcc 0 (f γ₀) hfγ.le u) : ℝ)
+  have hec : Continuous e :=
+    continuous_subtype_val.comp
+      ((StrictMono.orderIsoOfSurjective φ hφ hφs).symm.continuous.comp continuous_projIcc)
+  have hem : ∀ u, e u ∈ Icc 0 γ₀ := fun u => Subtype.property _
+  have hfe : ∀ u ∈ Icc 0 (f γ₀), f (e u) = u := by
+    intro u hu
+    have := congrArg Subtype.val (StrictMono.orderIsoOfSurjective_self_symm_apply φ hφ hφs
+      (projIcc 0 (f γ₀) hfγ.le u))
+    rw [projIcc_of_mem _ hu] at this
+    simp only [e]
+    rw [projIcc_of_mem _ hu]
+    exact this
+  have hef : ∀ x ∈ Icc 0 γ₀, e (f x) = x := fun x hx =>
+    hfm.injOn (hem _) hx (hfe _ (hmaps x hx))
+  have he0 : e 0 = 0 := by
+    have := hef 0 h0m
+    rwa [hf0] at this
+  -- `ψ = g ∘ e` satisfies Jensen's equation on `[0, f γ₀]` and is continuous
+  have hψc : ContinuousOn (fun u => g (e u)) (Icc 0 (f γ₀)) :=
+    (hgc.comp_continuous hec hem).continuousOn
+  have hJ : ∀ u ∈ Icc 0 (f γ₀), ∀ v ∈ Icc 0 (f γ₀),
+      g (e ((u + v) / 2)) = (g (e u) + g (e v)) / 2 := by
+    intro u hu v hv
+    have hm : (u + v) / 2 ∈ Icc 0 (f γ₀) := ⟨by linarith [hu.1, hv.1], by linarith [hu.2, hv.2]⟩
+    have := hpair (e u) (hem u) (e v) (hem v) (e ((u + v) / 2)) (hem _)
+      (by rw [hfe u hu, hfe v hv, hfe _ hm]; ring)
+    linarith
+  obtain ⟨a, b, hab⟩ := jensen_affine_Icc hψc hJ
+  have hb : b = 0 := by
+    have := hab 0 ⟨le_rfl, hfγ.le⟩
+    rw [he0, hg0, mul_zero, zero_add] at this
+    exact this.symm
+  refine ⟨a, fun x hx => ?_⟩
+  have := hab (f x) (hmaps x hx)
+  rw [hef x hx, hb, add_zero] at this
+  exact this
+
+/-! ### U5: a common generator for a symmetric sum form -/
+
+/-- the sum of `g` over a point with one entry changed: `∑ₖ (update g j v) k = ∑ₖ g k − g j + v`.
+
+* `n`: the number of entries
+* `g`: the summands
+* `j`: the entry changed
+* `v`: its new value
+
+The result is `∑ₖ (update g j v) k = ∑ₖ g k − g j + v`. -/
+private theorem steps_sum_update {n : ℕ} (g : Fin n → ℝ) (j : Fin n) (v : ℝ) :
+    ∑ k, Function.update g j v k = ∑ k, g k - g j + v := by
+  rw [Finset.sum_update_of_mem (Finset.mem_univ j), ← Finset.add_sum_erase _ g (Finset.mem_univ j),
+    Finset.sdiff_singleton_eq_erase]
+  ring
+
+/-- **U5: a common generator, 0 at a point, for a symmetric sum form**: if `x ↦ F (∑ᵢ fᵢ (xᵢ))`
+is symmetric on `Sⁿ` (`n ≥ 1`), the `fᵢ` are continuous and strictly increasing on `S`, and `F`
+is continuous and strictly increasing on the set of the sums `∑ᵢ fᵢ (xᵢ)` over `Sⁿ` (the form
+that Q1, `QuasiArithRepSeq`, gives), then for every `x₀ ∈ S` the same function is
+`G (∑ᵢ h (xᵢ))` on `Sⁿ`, with one `h`, continuous and strictly increasing on `S` with `h x₀ = 0`,
+and `G` continuous and strictly increasing on the set of the sums `∑ᵢ h (xᵢ)` over `Sⁿ`.
+
+Step U5 of `notes/phase-a-ip-findings.md`, Section 7: Section 6, P3, the symmetrisation, with
+`S = [0, γ]`, `x₀ = 0` and `F (∑ᵢ fᵢ (xᵢ)) = Φ ({1} + x)`. Not in Mathlib. New here: the
+statement and the proof, which differs from P3's sketch (the mean of the `fᵢ` over the cyclic
+shifts): since `F` is injective on the sums, exchanging the entries `i` and `i₀` of a point
+whose other entries are `x₀` gives `fᵢ a − f_{i₀} a = fᵢ x₀ − f_{i₀} x₀` for `a ∈ S`; so
+`h = f_{i₀} − f_{i₀} x₀`, `c = ∑ᵢ fᵢ x₀`, `∑ᵢ fᵢ (xᵢ) = ∑ᵢ h (xᵢ) + c` on `Sⁿ`, and
+`G u = F (u + c)`.
+
+* `n`: the number of entries
+* `S`: the set of the entries
+* `x₀`: the point where the generator is 0
+* `f`: the generators of the entries, `f i` for the entry `i`
+* `F`: the outer function
+* `hn`: `n ≥ 1`
+* `hx₀`: `x₀ ∈ S`
+* `hf`: every `f i` is continuous and strictly increasing on `S`
+* `hFc`: `F` is continuous on the set of the sums `∑ᵢ fᵢ (xᵢ)` over `Sⁿ`
+* `hFm`: `F` is strictly increasing there
+* `hsymm`: `F (∑ᵢ fᵢ (x (σ i))) = F (∑ᵢ fᵢ (xᵢ))` for every `x ∈ Sⁿ` and every permutation `σ`
+
+The result is the existence of `h` and `G` such that `h` is continuous and strictly increasing on
+`S`, `h x₀ = 0`, `G` is continuous and strictly increasing on the set of the sums `∑ᵢ h (xᵢ)`
+over `Sⁿ`, and `F (∑ᵢ fᵢ (xᵢ)) = G (∑ᵢ h (xᵢ))` for every `x ∈ Sⁿ`. -/
+theorem sumForm_common_generator {n : ℕ} {S : Set ℝ} {x₀ : ℝ} {f : Fin n → ℝ → ℝ} {F : ℝ → ℝ}
+    (hn : 0 < n) (hx₀ : x₀ ∈ S) (hf : ∀ i, ContinuousOn (f i) S ∧ StrictMonoOn (f i) S)
+    (hFc : ContinuousOn F ((fun x : Fin n → ℝ => ∑ i, f i (x i)) '' {x | ∀ i, x i ∈ S}))
+    (hFm : StrictMonoOn F ((fun x : Fin n → ℝ => ∑ i, f i (x i)) '' {x | ∀ i, x i ∈ S}))
+    (hsymm : ∀ x : Fin n → ℝ, (∀ i, x i ∈ S) → ∀ σ : Equiv.Perm (Fin n),
+      F (∑ i, f i (x (σ i))) = F (∑ i, f i (x i))) :
+    ∃ h G : ℝ → ℝ, ContinuousOn h S ∧ StrictMonoOn h S ∧ h x₀ = 0 ∧
+      ContinuousOn G ((fun x : Fin n → ℝ => ∑ i, h (x i)) '' {x | ∀ i, x i ∈ S}) ∧
+      StrictMonoOn G ((fun x : Fin n → ℝ => ∑ i, h (x i)) '' {x | ∀ i, x i ∈ S}) ∧
+      ∀ x : Fin n → ℝ, (∀ i, x i ∈ S) → F (∑ i, f i (x i)) = G (∑ i, h (x i)) := by
+  set i₀ : Fin n := ⟨0, hn⟩
+  set c : ℝ := ∑ i, f i x₀
+  -- the generators differ by constants on `S`
+  have hdiff : ∀ i, ∀ a ∈ S, f i a = f i₀ a - f i₀ x₀ + f i x₀ := by
+    intro i a ha
+    obtain ⟨x, hxd⟩ : ∃ x : Fin n → ℝ, x = Function.update (fun _ => x₀) i₀ a := ⟨_, rfl⟩
+    have hx : ∀ k, x k ∈ S := fun k => by
+      by_cases hk : k = i₀
+      · rw [hxd, hk, Function.update_self]; exact ha
+      · rw [hxd, Function.update_of_ne hk]; exact hx₀
+    have hxσ : (fun k => x (Equiv.swap i i₀ k)) = Function.update (fun _ => x₀) i a := by
+      have := Function.update_comp_equiv (fun _ : Fin n => x₀) (Equiv.swap i i₀) i₀ a
+      rw [Equiv.symm_swap, Equiv.swap_apply_right] at this
+      rw [hxd]
+      exact this
+    have hmem : ∀ y : Fin n → ℝ, (∀ k, y k ∈ S) →
+        ∑ k, f k (y k) ∈ (fun x : Fin n → ℝ => ∑ i, f i (x i)) '' {x | ∀ i, x i ∈ S} :=
+      fun y hy => ⟨y, hy, rfl⟩
+    have heq : ∑ k, f k (Function.update (fun _ => x₀) i a k) = ∑ k, f k (x k) := by
+      rw [← hxσ]
+      exact hFm.injOn (hmem _ fun k => hx _) (hmem x hx) (hsymm x hx (Equiv.swap i i₀))
+    have e1 : ∑ k, f k (Function.update (fun _ => x₀) i a k) = c - f i x₀ + f i a := by
+      rw [show (fun k => f k (Function.update (fun _ => x₀) i a k)) =
+          Function.update (fun k => f k x₀) i (f i a) from
+          funext fun k => Function.apply_update (fun k => f k) _ i a k, steps_sum_update]
+    have e2 : ∑ k, f k (x k) = c - f i₀ x₀ + f i₀ a := by
+      rw [hxd, show (fun k => f k (Function.update (fun _ => x₀) i₀ a k)) =
+          Function.update (fun k => f k x₀) i₀ (f i₀ a) from
+          funext fun k => Function.apply_update (fun k => f k) _ i₀ a k, steps_sum_update]
+    rw [e1, e2] at heq
+    linarith
+  have hsum : ∀ x : Fin n → ℝ, (∀ i, x i ∈ S) →
+      ∑ i, f i (x i) = ∑ i, (f i₀ (x i) - f i₀ x₀) + c := by
+    intro x hx
+    rw [Finset.sum_congr rfl fun i _ => hdiff i (x i) (hx i), ← Finset.sum_add_distrib]
+  have hmaps : MapsTo (fun u => u + c)
+      ((fun x : Fin n → ℝ => ∑ i, (f i₀ (x i) - f i₀ x₀)) '' {x | ∀ i, x i ∈ S})
+      ((fun x : Fin n → ℝ => ∑ i, f i (x i)) '' {x | ∀ i, x i ∈ S}) := by
+    rintro _ ⟨x, hx, rfl⟩
+    exact ⟨x, hx, hsum x hx⟩
+  refine ⟨fun t => f i₀ t - f i₀ x₀, fun u => F (u + c), (hf i₀).1.sub continuousOn_const,
+    fun a ha b hb hab => sub_lt_sub_right ((hf i₀).2 ha hb hab) _, sub_self _,
+    hFc.comp (continuousOn_id.add continuousOn_const) hmaps,
+    fun u hu v hv huv => hFm (hmaps hu) (hmaps hv) (show u + c < v + c by linarith),
+    fun x hx => by rw [hsum x hx]⟩
 
 /-! ### F7: transfers give strict convexity -/
 
@@ -718,31 +921,32 @@ private theorem logOuter_mul {G : ℝ → ℝ} (hc : ContinuousOn G (Ici 1))
   have := congrFun hext b
   simpa only [max_eq_left hb] using this
 
-/-- **F4 on `[1, ∞)`: integer multipliers give the logarithm**: if `G` is continuous and strictly
-increasing on `[1, ∞)` and `G (k y) = G y + G k` for every integer `k ≥ 1` and every `y ≥ 1`, then
-`G y = λ log₂ y` on `[1, ∞)` for some `λ > 0`, given the named hypothesis `AdditiveOuter` (Q3,
-taken as an argument, rule 8a).
+/-- **Step 3 of F4: integer multipliers give an extension that turns products into sums**: if
+`G` is continuous and strictly increasing on `[1, ∞)` and `G (k y) = G y + G k` for every integer
+`k ≥ 1` and every `y ≥ 1`, then some `L`, strictly increasing on `(0, ∞)` with
+`L (x y) = L x + L y` for `x, y > 0`, agrees with `G` on `[1, ∞)`.
 
-`notes/phase-a-gac-ip.md`, Section 5.1, steps 3 and 4, in the note's `G`; the form in `F` is
-`logOuter_of_multipliers`. Not in Mathlib, whose Cauchy equations (`map_real_smul`) ask
+`notes/phase-a-gac-ip.md`, Section 5.1, step 3, in the note's `G` (step U15 of
+`notes/phase-a-ip-findings.md`, Section 7); used by `logOuter_of_multipliers_one`, where
+`AdditiveOuter` applies to `L`. Not in Mathlib, whose Cauchy equations (`map_real_smul`) ask
 additivity on a whole group. New here: the statement and the proof, which takes the limits in
-another order than the note's step 3: the rational multipliers `p / q ≥ 1` (integer multipliers
-on both sides), then the real ones by continuity and the density of the rationals
+another order than the note: the rational multipliers `p / q ≥ 1` (integer multipliers on both
+sides), then the real ones by continuity and the density of the rationals
 (`Rat.denseRange_cast`, `Continuous.ext_on`), so `G (a b) = G a + G b` for `a, b ≥ 1`; then
-`L x = G (x m) − G m`, the same for every `m ≥ 1` with `x m ≥ 1`, extends `G` to `(0, ∞)`,
-strictly increasing with `L (x y) = L x + L y`, and `AdditiveOuter` applies to `L`.
+`L x = G (x m) − G m`, the same for every `m ≥ 1` with `x m ≥ 1`.
 
-* `hAO`: the named hypothesis Q3 (`AdditiveOuter`)
 * `G`: the real function on `[1, ∞)`
 * `hc`: `G` is continuous on `[1, ∞)`
 * `hmono`: `G` is strictly increasing on `[1, ∞)`
 * `hmul`: `G (k y) = G y + G k` for every natural `k ≥ 1` and every `y ≥ 1`
 
-The result is the existence of `λ > 0` (`lam`) with `G y = λ log₂ y` for every `y ≥ 1`. -/
-theorem logOuter_of_multipliers_one (hAO : AdditiveOuter) {G : ℝ → ℝ}
-    (hc : ContinuousOn G (Ici 1)) (hmono : StrictMonoOn G (Ici 1))
+The result is the existence of `L`, strictly increasing on `(0, ∞)`, with `L (x y) = L x + L y`
+for all `x, y > 0` and `L y = G y` for every `y ≥ 1`. -/
+theorem logOuter_extension_of_multipliers {G : ℝ → ℝ} (hc : ContinuousOn G (Ici 1))
+    (hmono : StrictMonoOn G (Ici 1))
     (hmul : ∀ k : ℕ, 1 ≤ k → ∀ y : ℝ, 1 ≤ y → G (k * y) = G y + G k) :
-    ∃ lam : ℝ, 0 < lam ∧ ∀ y : ℝ, 1 ≤ y → G y = lam * Real.logb 2 y := by
+    ∃ L : ℝ → ℝ, StrictMonoOn L (Ioi 0) ∧ (∀ x y : ℝ, 0 < x → 0 < y → L (x * y) = L x + L y) ∧
+      ∀ y : ℝ, 1 ≤ y → L y = G y := by
   have hG1 := logOuter_map_one hmul
   -- for `x > 0`, the multiplier `max 1 x⁻¹ ≥ 1` lifts `x` into `[1, ∞)`
   have hn : ∀ x : ℝ, 0 < x → 1 ≤ x * max 1 x⁻¹ := fun x hx => by
@@ -777,11 +981,36 @@ theorem logOuter_of_multipliers_one (hAO : AdditiveOuter) {G : ℝ → ℝ}
     rw [hLm x _ hx hmx hxm, hLm y _ (lt_trans hx hxy) hmx (hxm.trans hym.le)]
     have := hmono (mem_Ici.2 hxm) (mem_Ici.2 (hxm.trans hym.le)) hym
     linarith
-  obtain ⟨lam, hlam, hlog⟩ := hAO L hLmono hLmul
-  refine ⟨lam, hlam, fun y hy => ?_⟩
+  refine ⟨L, hLmono, hLmul, fun y hy => ?_⟩
   have := hLm y 1 (zero_lt_one.trans_le hy) le_rfl (by rwa [mul_one])
   rw [mul_one, hG1, sub_zero] at this
-  rw [← this, hlog y (zero_lt_one.trans_le hy)]
+  exact this
+
+/-- **F4 on `[1, ∞)`: integer multipliers give the logarithm**: if `G` is continuous and strictly
+increasing on `[1, ∞)` and `G (k y) = G y + G k` for every integer `k ≥ 1` and every `y ≥ 1`, then
+`G y = λ log₂ y` on `[1, ∞)` for some `λ > 0`, given the named hypothesis `AdditiveOuter` (Q3,
+taken as an argument, rule 8a).
+
+`notes/phase-a-gac-ip.md`, Section 5.1, steps 3 and 4, in the note's `G`; the form in `F` is
+`logOuter_of_multipliers`. Not in Mathlib, whose Cauchy equations (`map_real_smul`) ask
+additivity on a whole group. New here: the statement and the proof: step 3 is
+`logOuter_extension_of_multipliers`, which extends `G` to an `L` on `(0, ∞)`, strictly
+increasing with `L (x y) = L x + L y`; `AdditiveOuter` applies to `L` (step 4).
+
+* `hAO`: the named hypothesis Q3 (`AdditiveOuter`)
+* `G`: the real function on `[1, ∞)`
+* `hc`: `G` is continuous on `[1, ∞)`
+* `hmono`: `G` is strictly increasing on `[1, ∞)`
+* `hmul`: `G (k y) = G y + G k` for every natural `k ≥ 1` and every `y ≥ 1`
+
+The result is the existence of `λ > 0` (`lam`) with `G y = λ log₂ y` for every `y ≥ 1`. -/
+theorem logOuter_of_multipliers_one (hAO : AdditiveOuter) {G : ℝ → ℝ}
+    (hc : ContinuousOn G (Ici 1)) (hmono : StrictMonoOn G (Ici 1))
+    (hmul : ∀ k : ℕ, 1 ≤ k → ∀ y : ℝ, 1 ≤ y → G (k * y) = G y + G k) :
+    ∃ lam : ℝ, 0 < lam ∧ ∀ y : ℝ, 1 ≤ y → G y = lam * Real.logb 2 y := by
+  obtain ⟨L, hLmono, hLmul, hLG⟩ := logOuter_extension_of_multipliers hc hmono hmul
+  obtain ⟨lam, hlam, hlog⟩ := hAO L hLmono hLmul
+  exact ⟨lam, hlam, fun y hy => by rw [← hLG y hy, hlog y (zero_lt_one.trans_le hy)]⟩
 
 /-- **F4: the logarithmic outer function from integer multipliers**: if `α > 0`, `F` is continuous
 and strictly increasing on `[α, ∞)` and `F (k X) = F X + F (k α)` for every integer `k ≥ 1` and
