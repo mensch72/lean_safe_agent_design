@@ -2580,6 +2580,19 @@ lets them take, a departure from "nothing else changes", the user chose "Keep as
 Both are classical theorems, so the statements are no weaker mathematically; a proof of Q1 and Q3
 in Lean would make them unconditional.
 
+### Ruling 107. The waits and risks of the level-C axioms stay relations, as the rewrites of the responsibility library are (point 4 of Section 6 of `notes/phase-a-level-c-selection.md`)
+
+Ruled on 17 December 2026. (CD-t), (CF-t) and (CD-tr) read a wait or a risk as a relation inside
+one situation (`SureWait`, `FailRisk`, `RandWait`: `x₀` leads to `x` through it); the model
+operations `delay`, `failRisk` and `randWait` realise the relations. The responsibility library
+describes its transformations in the same way (`Responsibility/Transform/Ctx.lean`, module
+docstring): a local rewrite `L t t'` is an inductive relation whose constructors carry the
+changed subtrees, applied in context by `Ctx`, and an axiom is `RF.InvariantUnder`
+(`Responsibility/Axioms/Basic.lean`), the value at a new position equal to that at its image;
+(IST) relates a node that leads surely to `t` with `t`, as `SureWait` relates `x₀` with `x`. The
+user chose to keep the relations, for the reason "consistent methodology is important". No
+restatement.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

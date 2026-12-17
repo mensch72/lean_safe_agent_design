@@ -167,7 +167,8 @@ SemiMarkov domain (`SMZ2` had Q3 already), Q1 on the Tick domain (`TickZ2` keeps
    `notes/power-axiomatics.md`), so (CD-t) may suffice for the levels I and P [a sketch].
 3. *The named hypotheses* (settled by ruling 106: kept as hypotheses; Section 5): the restated statements take Q1 (and Q3), a departure
    from "nothing else changes" by rule 8a; without them a proof would have to prove Q1.
-4. *Operations as relations* (Section 1): a construction of a wait on every timed situation would
+4. *Operations as relations* (settled by ruling 107: relations, as in the responsibility library;
+   Section 1): a construction of a wait on every timed situation would
    add a chance mover to the signature; the relations with the model operations avoid it.
 
 ## 7. Ruling 104: waits of a random duration on the Tick domain
