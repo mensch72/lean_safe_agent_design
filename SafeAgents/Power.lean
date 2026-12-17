@@ -18,6 +18,8 @@ import SafeAgents.Power.Axioms.T
 import SafeAgents.Power.Axioms.Duration
 import SafeAgents.Power.Axioms.I
 import SafeAgents.Power.Axioms.Findings
+import SafeAgents.Power.Axioms.T8b
+import SafeAgents.Power.Axioms.LSelect
 import SafeAgents.Power.Axioms.FirstTheorems
 import SafeAgents.Power.Axioms.Parallel
 import SafeAgents.Power.Axioms.TickReadings
@@ -25,10 +27,15 @@ import SafeAgents.Power.Axioms.RoundCopy
 import SafeAgents.Power.Axioms.SemiMarkovReadings
 import SafeAgents.Power.Axioms.Weighted
 import SafeAgents.Power.Axioms.Realise
+import SafeAgents.Power.Axioms.ProfileN
+import SafeAgents.Power.Axioms.Chain
 import SafeAgents.Power.Axioms.FirstGAC
 import SafeAgents.Power.Axioms.FirstIP
 import SafeAgents.Power.Axioms.FirstIP7S
 import SafeAgents.Power.Axioms.AbsorbRealise
 import SafeAgents.Power.Axioms.AbsorbIP
 import SafeAgents.Power.Axioms.TwoState
+import SafeAgents.Power.Axioms.TForms
 import SafeAgents.Power.Axioms.Conflicts
+import SafeAgents.Power.Axioms.ProdStatic
+import SafeAgents.Power.Axioms.RestLaw

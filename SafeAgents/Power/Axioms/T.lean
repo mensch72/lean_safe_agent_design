@@ -464,6 +464,29 @@ def AxiomT8b (T : RoundTPObject K) (𝒟 : RoundDomain K) : Prop :=
     T.val (M₁.prod M₂) (RoundModel.prodPolicy π₁ π₂) [0] (s₁, s₂) []
       = T.val M₁ π₁ [0] s₁ [] + T.val M₂ π₂ [0] s₂ []
 
+
+/-- **(T8b) on pairs of models with a common horizon** (code (T8b-h); a further reading of (T8), a
+candidate beside (T8b): ruling 110, `notes/phase-a-ptl-findings.md`, Sections 4.3 and 8):
+(T8b) at the pairs of terminal states at which the two models have the same time horizon
+(`SameHorizon`, as in (P8a)).  At terminal states both horizons are 0, so the condition is that
+both models have a time horizon.  (T8b) implies it.  In a formula: for terminal `s₁`, `s₂` with
+`SameHorizon M₁ M₂ s₁ s₂`, `T_{M₁×M₂}((s₁, s₂), []) = T_{M₁}(s₁, []) + T_{M₂}(s₂, [])`.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
+* `T`: the object of trajectory-specific aggregate power on the Round domain
+* `𝒟`: the domain
+
+The result is that proposition. -/
+def AxiomT8bh (T : RoundTPObject K) (𝒟 : RoundDomain K) : Prop :=
+  ∀ {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type}
+    (M₁ : RoundModel 1 St₁ Ar₁ Ah₁ Γ₁ K) (π₁ : St₁ → FinDist K Ar₁)
+    (M₂ : RoundModel 1 St₂ Ar₂ Ah₂ Γ₂ K) (π₂ : St₂ → FinDist K Ar₂) (s₁ : St₁) (s₂ : St₂),
+    Adm 𝒟 M₁ π₁ → Adm 𝒟 M₂ π₂ → 𝒟 (M₁.prod M₂) → SameHorizon M₁ M₂ s₁ s₂ →
+    M₁.terminal s₁ = true → M₂.terminal s₂ = true →
+    T.val (M₁.prod M₂) (RoundModel.prodPolicy π₁ π₂) [0] (s₁, s₂) []
+      = T.val M₁ π₁ [0] s₁ [] + T.val M₂ π₂ [0] s₂ []
+
 /-! ### The corrected form (T8-S) -/
 
 /-- **(T8-S), single-human composition with a static component** (a new axiom beside the

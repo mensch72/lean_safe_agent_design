@@ -93,7 +93,9 @@ sub-move, and the images of `toGame` satisfy its hypothesis on the owners
   an image `toGame`.
 * **Statements, proved**: `RoundModel.addGoal_wf` (adding a goal does not lead out of the domain, if
   the new law is a joint law); `RoundModel.addHuman_stepLaw` (the step law reads the actions of the
-  old humans only); `RoundModel.delay_form_wf` (a delay keeps the laws of the form);
+  old humans only); `RoundModel.addHuman_wf` (adding a human does not lead out of the domain, if
+  the new laws are joint laws; step X3 of `notes/phase-a-ptl-findings.md`, moved from this file);
+  `RoundModel.delay_form_wf` (a delay keeps the laws of the form);
   `RoundModel.delay_not_wf`: **a delay leads out of the Round domain**, because the new state lies
   in no goal, against coverage (G1); and, on the time horizon, `RoundModel.prod_hasHorizon` (the
   product of two models with horizons has the smaller horizon), `RoundModel.prod_horizon_eq` (equal
@@ -114,10 +116,11 @@ sub-move, and the images of `toGame` satisfy its hypothesis on the owners
   policy does not lead out of the Round domain), `EventGameForm.liftInfo_syncProd` (the lift of a
   product of joint policies is the product of the lifts), and
   `RoundExample.syncProd_not_hidden_of_not_injective` (see above).
-* **Statements, without proof** (`sorry`; Stage 3, plan task 3.8 (b)): `RoundModel.addHuman_wf`,
+* **Statements, without proof** (`sorry`; Stage 3, plan task 3.8 (b)):
   `IsRound.prod_nextWaypointAt` (independence at the level of the waypoint chain, without
   discounting).  `RoundModel.prod_wf` and `RoundModel.prod_stepLaw` (independence, for two joint
-  laws) are proved, in `SafeAgents/Models/Domains/Operations.lean` (Phase A, step U1).
+  laws) are proved, in `SafeAgents/Models/Domains/Operations.lean` (Phase A, step U1), and so is
+  `RoundModel.addHuman_wf` (step X3 of `notes/phase-a-ptl-findings.md`).
 
 ## The product is a partial operation (question E2)
 
@@ -191,49 +194,6 @@ which is not a reach goal; the sequential composition.  No operation is defined 
 -/
 
 namespace SafeAgents
-
-namespace RoundModel
-
-variable {n : ℕ} {St Ar Ah Γ K : Type}
-
-/-! ### Adding a human ((P4)) -/
-
-/-- adding a human does not lead out of the Round domain, if the new laws are joint laws of the
-form with the added human.
-
-* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
-  actions, the goal labels and the scalars
-* `Γ'`: the goal labels of the new human
-* `[Semiring K]`, `[PartialOrder K]`: the arithmetic and order of a probability
-* `M`: the model of the Round domain with `n` humans
-* `hM`: the laws of `M` (`M.WF`)
-* `menu`: the new human's menu at each state
-* `goals'`: the new human's goal labels
-* `target'`: the set of states of each new goal label
-* `cond'`: the joint law of the `n + 1` humans' actions while a human has a goal (old or new)
-* `joint'`: the joint law of the `n + 1` humans' actions when no goal is conditioned on
-* `hmenu`: at every state that is not terminal the new menu is not empty and has no repetitions
-* `hgoals`: the new goal labels have no repetitions
-* `hcond`: every `cond' h g`, for a goal `g` of `h` in the new model, is a joint law of its form
-  (`IsJoint`: a probability on joint actions at every state that is not terminal)
-* `hjoint`: `joint'` is a joint law of the new form
-* `hcov`: coverage for the new human: every state lies in one of its goals
-
-The result is `(M.addHuman menu goals' target' cond' joint').WF`. -/
-theorem addHuman_wf {Γ' : Type} [Semiring K] [PartialOrder K] (M : RoundModel n St Ar Ah Γ K)
-    (hM : M.WF) {menu : St → List Ah} {goals' : List Γ'} {target' : Γ' → St → Bool}
-    {cond' : Fin (n + 1) → Γ ⊕ Γ' → St → FinDist K (List Ah)}
-    {joint' : St → FinDist K (List Ah)}
-    (hmenu : ∀ s, M.terminal s = false → menu s ≠ [] ∧ (menu s).Nodup)
-    (hgoals : goals'.Nodup)
-    (hcond : ∀ h, ∀ g ∈ (M.addHuman menu goals' target' cond' joint').goals h,
-      (M.addHuman menu goals' target' cond' joint').toRoundForm.IsJoint (cond' h g))
-    (hjoint : (M.addHuman menu goals' target' cond' joint').toRoundForm.IsJoint joint')
-    (hcov : ∀ s, ∃ g ∈ goals', target' g s = true) :
-    (M.addHuman menu goals' target' cond' joint').WF := by
-  sorry
-
-end RoundModel
 
 /-! ### Moves of the product, and the matching of the owners in the Round domain -/
 

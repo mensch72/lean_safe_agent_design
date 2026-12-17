@@ -249,6 +249,66 @@ theorem addHuman_stepLaw {Γ' : Type} [Semiring K] (M : RoundModel n St Ar Ah Γ
   rw [FinDist.toFinsupp_bind, FinDist.toFinsupp_bind, ← hν, FinDist.toFinsupp_map,
     Meas.bind_eq_expect, Meas.bind_eq_expect, Meas.expect_map]
 
+/-- adding a human does not lead out of the Round domain, if the new laws are joint laws of the
+form with the added human.
+
+Status: proved (step X3 of `notes/phase-a-ptl-findings.md`, Section 7; moved from
+`Trial/Power/Operations.lean`): the first `n` actions of a joint action of the new form are a joint
+action of `M`, at which the transition kernel of `M` is read.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars
+* `Γ'`: the goal labels of the new human
+* `[Semiring K]`, `[PartialOrder K]`: the arithmetic and order of a probability
+* `M`: the model of the Round domain with `n` humans
+* `hM`: the laws of `M` (`M.WF`)
+* `menu`: the new human's menu at each state
+* `goals'`: the new human's goal labels
+* `target'`: the set of states of each new goal label
+* `cond'`: the joint law of the `n + 1` humans' actions while a human has a goal (old or new)
+* `joint'`: the joint law of the `n + 1` humans' actions when no goal is conditioned on
+* `hmenu`: at every state that is not terminal the new menu is not empty and has no repetitions
+* `hgoals`: the new goal labels have no repetitions
+* `hcond`: every `cond' h g`, for a goal `g` of `h` in the new model, is a joint law of its form
+  (`IsJoint`: a probability on joint actions at every state that is not terminal)
+* `hjoint`: `joint'` is a joint law of the new form
+* `hcov`: coverage for the new human: every state lies in one of its goals
+
+The result is `(M.addHuman menu goals' target' cond' joint').WF`. -/
+theorem addHuman_wf {Γ' : Type} [Semiring K] [PartialOrder K] (M : RoundModel n St Ar Ah Γ K)
+    (hM : M.WF) {menu : St → List Ah} {goals' : List Γ'} {target' : Γ' → St → Bool}
+    {cond' : Fin (n + 1) → Γ ⊕ Γ' → St → FinDist K (List Ah)}
+    {joint' : St → FinDist K (List Ah)}
+    (hmenu : ∀ s, M.terminal s = false → menu s ≠ [] ∧ (menu s).Nodup)
+    (hgoals : goals'.Nodup)
+    (hcond : ∀ h, ∀ g ∈ (M.addHuman menu goals' target' cond' joint').goals h,
+      (M.addHuman menu goals' target' cond' joint').toRoundForm.IsJoint (cond' h g))
+    (hjoint : (M.addHuman menu goals' target' cond' joint').toRoundForm.IsJoint joint')
+    (hcov : ∀ s, ∃ g ∈ goals', target' g s = true) :
+    (M.addHuman menu goals' target' cond' joint').WF := by
+  -- a joint action of the new form gives one of the old form: the first `n` actions
+  have hja : ∀ s as, (M.addHuman menu goals' target' cond' joint').toRoundForm.JointAction s as →
+      M.toRoundForm.JointAction s (as.take n) := by
+    rintro s as ⟨hl, -, hok⟩
+    refine ⟨by simp [hl], by simp [hl], fun h a ha => ?_⟩
+    rw [List.getElem?_take_of_lt h.isLt] at ha
+    simpa [addHuman, h.isLt] using hok h.castSucc a ha
+  refine ⟨⟨hM.form.robotMenu_ok, fun s hs h => ?_, fun s hs ar har as has => ?_,
+    fun s hs ar har as has => ?_⟩, fun h => ?_, hcond, hjoint, fun h s => ?_⟩
+  · by_cases hh : h.val < n
+    · simpa [addHuman, hh] using hM.form.humanMenu_ok s hs ⟨h.val, hh⟩
+    · simpa [addHuman, hh] using hmenu s hs
+  · exact hM.form.trans_prob s hs ar har _ (hja s as has)
+  · exact hM.form.rank_lt s hs ar har _ (hja s as has)
+  · by_cases hh : h.val < n
+    · simpa [addHuman, hh] using (hM.goals_nodup ⟨h.val, hh⟩).map Sum.inl_injective
+    · simpa [addHuman, hh] using hgoals.map Sum.inr_injective
+  · by_cases hh : h.val < n
+    · obtain ⟨g, hg, hgs⟩ := hM.coverage ⟨h.val, hh⟩ s
+      exact ⟨Sum.inl g, by simp [addHuman, hh, hg], hgs⟩
+    · obtain ⟨g, hg, hgs⟩ := hcov s
+      exact ⟨Sum.inr g, by simp [addHuman, hh, hg], hgs⟩
+
 /-! ### A delay: a deterministic step before a state ((I6), (P5), (T7), (L4)) -/
 
 /-- **A delay before the state `s₀`**: a new state `none`, which is not terminal, lies in no

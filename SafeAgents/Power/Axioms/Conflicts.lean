@@ -3,7 +3,7 @@ import SafeAgents.Power.Axioms.Findings
 import SafeAgents.Power.Axioms.AbsorbIP
 
 /-!
-# The conflicts of (I7) under coverage
+# The conflicts of (I7) and (P8) under coverage, and of (L3b)
 
 Step U8 of `notes/phase-a-ip-findings.md`, Section 7: the core lemma of Section 2.2 of that note
 and the three conflicts of its Sections 2.3 to 2.5, on the Round domain, with the two-state
@@ -26,30 +26,46 @@ under `RoundModel.prodPolicy unitPolicy unitPolicy`.
   `C` and `I` have the separable form on the Round domain and agree with `C` and `I` on the
   absorbing part) and the models `X` and `X × X`, whose goals are absorbing
   (`absorb_twoStateX_goalsAbsorbing`, `absorb_prod_goalsAbsorbing`).
+* **The conflicts of (P8)** (step W6 of `notes/phase-a-ptl-findings.md`, Section 3.1):
+  `ConflictP8Coverage` (with (C4a)) and `ConflictP8CoverageArch` (with (C1a)), through
+  `conflictP8Core`, the core lemma with `P` in place of `I`: (P1a) gives `B` and `X` the same
+  aggregate, (P8o) then `B × B` and `B × X`, and the strict part of (P2a) for one counted human
+  forbids the different powers at `(s, s)`. The model facts that both core lemmas use (the
+  profiles of `B`, `X`, `B × B`, `B × X`) are `conflictP8CoreFacts`; the two equalities from
+  (C4a) and from (C1a) are shared by the four conflicts.
+* **(L3b) against the monotonicity part of (L2)** (step W16 of `notes/phase-a-ptl-findings.md`,
+  Sections 5.5 and 6.5): the models `M(q)` (`l3bModel`; one human, `r` moves to `c` with
+  probability `q` and to `d` with `1 − q`, the goals `{r, c, d}` and `{r, c}`), which lie in the
+  Round domain, with their profiles, plays and laws of the rest of the trajectory; the core
+  `l3bCore`; and the new statement `ConflictL3bRaises`: (C2a), (C3w), (I1a), (I2a), (P1a), (P2a),
+  (T1a), (T2a), `LPRaises` and (L3b) contradict each other on the Round domain.
 
 **Status**: proved in Lean, with the standard axioms only (`propext`, `Classical.choice`,
 `Quot.sound`). Not used: the model `A`, (I4a), the continuity part of (I2a), and in
 `ConflictI7CoverageArch` the instance `[Archimedean K]`; in `ConflictC3I7` (C1a), (C5a), (C6a),
 (CM), (I3a), (I5a), (I6a) and the strict part of (C3); in `ConflictC3I7Absorbing` (C1a), (C6a),
-(CM), (I5a) and (I6a). The four statements and their docstrings were moved from
-`Trial/Power/Axioms/Findings.lean` (`ConflictC3I7Absorbing` in step U17); only their statuses
-changed, and the docstring of `ConflictI7Coverage` gained one sentence on its proof.
+(CM), (I5a) and (I6a); in the two conflicts of (P8) (I4a), (P0a), the continuity parts of (I2a)
+and (P2a), and `[Archimedean K]`; in `ConflictL3bRaises` the continuity parts of (I2a), (P2a)
+and (T2a). The six statements and their docstrings were moved from
+`Trial/Power/Axioms/Findings.lean` (`ConflictC3I7Absorbing` in step U17, the two conflicts of
+(P8) in step W6); only their statuses changed, and the docstring of `ConflictI7Coverage` gained
+one sentence on its proof. `ConflictL3bRaises` is new (step W16).
 -/
 
 namespace SafeAgents
 
-/-! ### The core lemma -/
+/-! ### The core lemmas -/
 
-/-- **The core of the conflicts of (I7) under coverage** (`notes/phase-a-ip-findings.md`,
-Section 2.2): on the Round domain over a linearly ordered field, no capability and individual
-power satisfy (C2a), (C3w), (I1a), the monotone part of (I2a) and (I7o) if the goal `{t}` has
-the same capability `c` at `s` in `B` and in `X`, and the pair goal `({t}, {t})` the same
-capability `d` at `(s, s)` in `B × B` and in `B × X`. (C4a) and (C1a) each give both equalities
-in this form (`ConflictI7Coverage`, `ConflictI7CoverageArch`). The proof: by (C3w) and (C2a)
-both `B` and `X` have the profile `{1, c}` at `s`, so the same power by (I1a); (I7o) then gives
-`B × B` and `B × X` the same power at `(s, s)`, where their profiles are `0 ::ₘ r` and `e ::ₘ r`
-with `r = {1, 0, d}`, and `e ≠ 0` by (C2a) (the pair goal `({t}, {s, t})` is reached at
-`(t, t)`); the monotone part of (I2a) makes the two powers differ, whatever the sign of `e`.
+/-- **The model facts of the core lemmas** (`notes/phase-a-ip-findings.md`, Section 2.2, and
+`notes/phase-a-ptl-findings.md`, Section 3.1): on the Round domain over a linearly ordered field,
+if a capability and an individual power satisfy (C2a), (C3w), (I1a) and the monotone part of
+(I2a), and the goal `{t}` has the same capability `c` at `s` in `B` and in `X`, and the pair goal
+`({t}, {t})` the same capability `d` at `(s, s)` in `B × B` and in `B × X`, then `B` and `X` have
+the same power at `s` and `B × B`, `B × X` different powers at `(s, s)`. The proof: by (C3w) and
+(C2a) both `B` and `X` have the profile `{1, c}` at `s`, so the same power by (I1a); at `(s, s)`
+the profiles are `0 ::ₘ r` and `e ::ₘ r` with `r = {1, 0, d}`, and `e ≠ 0` by (C2a) (the pair
+goal `({t}, {s, t})` is reached at `(t, t)`); the monotone part of (I2a) makes the two powers
+differ, whatever the sign of `e`. Used by `conflictI7Core` and `conflictP8Core`.
 
 * `K`: the scalars
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
@@ -59,25 +75,29 @@ with `r = {1, 0, d}`, and `e ≠ 0` by (C2a) (the pair goal `({t}, {s, t})` is r
 * `hC3`: (C3w) for `C` on the Round domain
 * `hI1`: (I1a) for `C` and `I` on the Round domain
 * `hI2`: the monotone part of (I2a) (`IPIncreasing`) for `C` and `I` on the Round domain
-* `hI7`: (I7o) for `I` on the Round domain
 * `hc`: the capability of the goal `{t}` (`tOnly`) at `s`, for the human `0` under
   `unitPolicy`, is the same in `B` (`twoStateB K`) and in `X` (`twoStateX K`)
 * `hd`: the capability of the pair goal `({t}, {t})` at `(s, s)`, for the human `0` under
   `prodPolicy unitPolicy unitPolicy`, is the same in `B × B` and in `B × X`
 
-The result is `False`: the hypotheses contradict each other. -/
-theorem conflictI7Core (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+The result is the conjunction: the power of the human `0` at `s` under `unitPolicy` is the same
+in `B` and in `X`, and its power at `(s, s)` under `prodPolicy unitPolicy unitPolicy` differs
+between `B × B` and `B × X`. -/
+theorem conflictP8CoreFacts (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     (C : RoundGACObject K) (I : RoundIPObject K)
     (hC2 : AxiomC2a C (roundDomain K)) (hC3 : AxiomC3w C (roundDomain K))
     (hI1 : AxiomI1a C I (roundDomain K)) (hI2 : IPIncreasing C I (roundDomain K))
-    (hI7 : AxiomI7o I (roundDomain K))
     (hc : C.val (twoStateB K) unitPolicy 0 .tOnly .s =
       C.val (twoStateX K) unitPolicy 0 .tOnly .s)
     (hd : C.val ((twoStateB K).prod (twoStateB K)) (RoundModel.prodPolicy unitPolicy unitPolicy)
         0 (.tOnly, .tOnly) (.s, .s) =
       C.val ((twoStateB K).prod (twoStateX K)) (RoundModel.prodPolicy unitPolicy unitPolicy)
         0 (.tOnly, .tOnly) (.s, .s)) :
-    False := by
+    I.val (twoStateB K) unitPolicy 0 .s = I.val (twoStateX K) unitPolicy 0 .s ∧
+    I.val ((twoStateB K).prod (twoStateB K))
+        (RoundModel.prodPolicy unitPolicy unitPolicy) 0 (.s, .s) ≠
+      I.val ((twoStateB K).prod (twoStateX K))
+        (RoundModel.prodPolicy unitPolicy unitPolicy) 0 (.s, .s) := by
   have hB := twoStateB_adm K
   have hX := twoStateX_adm K
   have hBB := twoStateModel_prod_adm (twoStateB_wf K) (twoStateB_wf K)
@@ -124,14 +144,7 @@ theorem conflictI7Core (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing
       (([C.val (twoStateB K) unitPolicy 0 .sOnly .s,
       C.val (twoStateB K) unitPolicy 0 .tOnly .s] : List K) : Multiset K)
     rw [one_B, one_X, hc]
-  -- (I7o) at `B × B` and at `B × X`: the two powers at `(s, s)` are equal
-  have heq : I.val ((twoStateB K).prod (twoStateB K))
-      (RoundModel.prodPolicy unitPolicy unitPolicy) 0 (.s, .s) =
-      I.val ((twoStateB K).prod (twoStateX K))
-      (RoundModel.prodPolicy unitPolicy unitPolicy) 0 (.s, .s) := by
-    rw [hI7 _ _ _ _ 0 _ _ hB hB hBB.1 (twoStateModel_oneShotAt _) (twoStateModel_oneShotAt _),
-      hI7 _ _ _ _ 0 _ _ hB hX hBX.1 (twoStateModel_oneShotAt _) (twoStateModel_oneShotAt _),
-      hIBX]
+  refine ⟨hIBX, ?_⟩
   -- the profiles at `(s, s)`: `0 ::ₘ r` in `B × B` and `e ::ₘ r` in `B × X`, `r = {1, 0, d}`
   set d := C.val ((twoStateB K).prod (twoStateB K))
     (RoundModel.prodPolicy unitPolicy unitPolicy) 0 (.tOnly, .tOnly) (.s, .s)
@@ -155,8 +168,126 @@ theorem conflictI7Core (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing
     exact Multiset.coe_eq_coe.2 (List.perm_middle (l₁ := [1, 0]) (l₂ := [d]))
   -- the monotone part of (I2a): `e ≠ 0` makes the two powers differ
   rcases lt_or_gt_of_ne ne_BX with hlt | hgt
-  · exact (hI2 _ _ _ _ _ aBX aBB hlt).ne heq.symm
-  · exact (hI2 _ _ _ _ _ aBB aBX hgt).ne heq
+  · exact (hI2 _ _ _ _ _ aBX aBB hlt).ne'
+  · exact (hI2 _ _ _ _ _ aBB aBX hgt).ne
+
+/-- **The core of the conflicts of (I7) under coverage** (`notes/phase-a-ip-findings.md`,
+Section 2.2): on the Round domain over a linearly ordered field, no capability and individual
+power satisfy (C2a), (C3w), (I1a), the monotone part of (I2a) and (I7o) if the goal `{t}` has
+the same capability `c` at `s` in `B` and in `X`, and the pair goal `({t}, {t})` the same
+capability `d` at `(s, s)` in `B × B` and in `B × X`. (C4a) and (C1a) each give both equalities
+in this form (`ConflictI7Coverage`, `ConflictI7CoverageArch`). The proof: by (C3w) and (C2a)
+both `B` and `X` have the profile `{1, c}` at `s`, so the same power by (I1a); (I7o) then gives
+`B × B` and `B × X` the same power at `(s, s)`, where their profiles are `0 ::ₘ r` and `e ::ₘ r`
+with `r = {1, 0, d}`, and `e ≠ 0` by (C2a) (the pair goal `({t}, {s, t})` is reached at
+`(t, t)`); the monotone part of (I2a) makes the two powers differ, whatever the sign of `e`
+(the model facts are `conflictP8CoreFacts`).
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `C`: the object of the goal-attainment capability on the Round domain
+* `I`: the object of individual power on the Round domain
+* `hC2`: (C2a) for `C` on the Round domain
+* `hC3`: (C3w) for `C` on the Round domain
+* `hI1`: (I1a) for `C` and `I` on the Round domain
+* `hI2`: the monotone part of (I2a) (`IPIncreasing`) for `C` and `I` on the Round domain
+* `hI7`: (I7o) for `I` on the Round domain
+* `hc`: the capability of the goal `{t}` (`tOnly`) at `s`, for the human `0` under
+  `unitPolicy`, is the same in `B` (`twoStateB K`) and in `X` (`twoStateX K`)
+* `hd`: the capability of the pair goal `({t}, {t})` at `(s, s)`, for the human `0` under
+  `prodPolicy unitPolicy unitPolicy`, is the same in `B × B` and in `B × X`
+
+The result is `False`: the hypotheses contradict each other. -/
+theorem conflictI7Core (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (C : RoundGACObject K) (I : RoundIPObject K)
+    (hC2 : AxiomC2a C (roundDomain K)) (hC3 : AxiomC3w C (roundDomain K))
+    (hI1 : AxiomI1a C I (roundDomain K)) (hI2 : IPIncreasing C I (roundDomain K))
+    (hI7 : AxiomI7o I (roundDomain K))
+    (hc : C.val (twoStateB K) unitPolicy 0 .tOnly .s =
+      C.val (twoStateX K) unitPolicy 0 .tOnly .s)
+    (hd : C.val ((twoStateB K).prod (twoStateB K)) (RoundModel.prodPolicy unitPolicy unitPolicy)
+        0 (.tOnly, .tOnly) (.s, .s) =
+      C.val ((twoStateB K).prod (twoStateX K)) (RoundModel.prodPolicy unitPolicy unitPolicy)
+        0 (.tOnly, .tOnly) (.s, .s)) :
+    False := by
+  obtain ⟨hIBX, hne⟩ := conflictP8CoreFacts K C I hC2 hC3 hI1 hI2 hc hd
+  have hB := twoStateB_adm K
+  have hX := twoStateX_adm K
+  have hBB := twoStateModel_prod_adm (twoStateB_wf K) (twoStateB_wf K)
+  have hBX := twoStateModel_prod_adm (twoStateB_wf K) (twoStateX_wf K)
+  -- (I7o) at `B × B` and at `B × X`: the two powers at `(s, s)` are equal
+  refine hne ?_
+  rw [hI7 _ _ _ _ 0 _ _ hB hB hBB.1 (twoStateModel_oneShotAt _) (twoStateModel_oneShotAt _),
+    hI7 _ _ _ _ 0 _ _ hB hX hBX.1 (twoStateModel_oneShotAt _) (twoStateModel_oneShotAt _),
+    hIBX]
+
+/-- **The core of the conflicts of (P8) under coverage** (`notes/phase-a-ptl-findings.md`,
+Section 3.1): on the Round domain over a linearly ordered field, no capability, individual power
+and aggregate satisfy (C2a), (C3w), (I1a), the monotone part of (I2a), (P1a), the monotone part
+of (P2a) and (P8o) if the goal `{t}` has the same capability at `s` in `B` and in `X`, and the
+pair goal `({t}, {t})` the same capability at `(s, s)` in `B × B` and in `B × X`. The proof: by
+`conflictP8CoreFacts` `B` and `X` have the same power at `s`, so the same aggregate by (P1a) (the
+human `0` counted, the profile the singleton of its power); (P8o) then gives `B × B` and `B × X`
+the same aggregate at `(s, s)`, while their powers there differ, and the monotone part of (P2a)
+with the rest of the profile empty makes the aggregates differ.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `C`: the object of the goal-attainment capability on the Round domain
+* `I`: the object of individual power on the Round domain
+* `P`: the object of present aggregate power on the Round domain
+* `hC2`: (C2a) for `C` on the Round domain
+* `hC3`: (C3w) for `C` on the Round domain
+* `hI1`: (I1a) for `C` and `I` on the Round domain
+* `hI2`: the monotone part of (I2a) (`IPIncreasing`) for `C` and `I` on the Round domain
+* `hP1`: (P1a) for `I` and `P` on the Round domain
+* `hP2`: the monotone part of (P2a) (`PPIncreasing`) for `I` and `P` on the Round domain
+* `hP8`: (P8o) for `P` on the Round domain
+* `hc`: the capability of the goal `{t}` (`tOnly`) at `s`, for the human `0` under
+  `unitPolicy`, is the same in `B` (`twoStateB K`) and in `X` (`twoStateX K`)
+* `hd`: the capability of the pair goal `({t}, {t})` at `(s, s)`, for the human `0` under
+  `prodPolicy unitPolicy unitPolicy`, is the same in `B × B` and in `B × X`
+
+The result is `False`: the hypotheses contradict each other. -/
+theorem conflictP8Core (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (C : RoundGACObject K) (I : RoundIPObject K) (P : RoundPPObject K)
+    (hC2 : AxiomC2a C (roundDomain K)) (hC3 : AxiomC3w C (roundDomain K))
+    (hI1 : AxiomI1a C I (roundDomain K)) (hI2 : IPIncreasing C I (roundDomain K))
+    (hP1 : AxiomP1a I P (roundDomain K)) (hP2 : PPIncreasing I P (roundDomain K))
+    (hP8 : AxiomP8o P (roundDomain K))
+    (hc : C.val (twoStateB K) unitPolicy 0 .tOnly .s =
+      C.val (twoStateX K) unitPolicy 0 .tOnly .s)
+    (hd : C.val ((twoStateB K).prod (twoStateB K)) (RoundModel.prodPolicy unitPolicy unitPolicy)
+        0 (.tOnly, .tOnly) (.s, .s) =
+      C.val ((twoStateB K).prod (twoStateX K)) (RoundModel.prodPolicy unitPolicy unitPolicy)
+        0 (.tOnly, .tOnly) (.s, .s)) :
+    False := by
+  obtain ⟨hIBX, hne⟩ := conflictP8CoreFacts K C I hC2 hC3 hI1 hI2 hc hd
+  have hB := twoStateB_adm K
+  have hX := twoStateX_adm K
+  have hBB := twoStateModel_prod_adm (twoStateB_wf K) (twoStateB_wf K)
+  have hBX := twoStateModel_prod_adm (twoStateB_wf K) (twoStateX_wf K)
+  -- for the one human counted, the profile is the singleton of its power
+  have pp : ∀ {St Ar Ah Γ : Type} (M : RoundModel 1 St Ar Ah Γ K) (πr : St → FinDist K Ar)
+      (s : St), Adm (roundDomain K) M πr →
+      PPAt I P (roundDomain K) (I.val M πr 0 s ::ₘ 0) (P.val M πr [0] s) :=
+    fun M πr s h => ⟨1, _, _, _, _, M, πr, [0], s, h, List.nodup_singleton 0,
+      List.cons_ne_nil _ _, rfl, rfl⟩
+  -- (P1a): `B` and `X` have the same power at `s`, so the same aggregate
+  have hPBX : P.val (twoStateB K) unitPolicy [0] .s = P.val (twoStateX K) unitPolicy [0] .s :=
+    hP1 _ _ _ (pp _ _ _ hB) (by rw [hIBX]; exact pp _ _ _ hX)
+  -- (P8o) at `B × B` and at `B × X`: the two aggregates at `(s, s)` are equal
+  have heq : P.val ((twoStateB K).prod (twoStateB K))
+      (RoundModel.prodPolicy unitPolicy unitPolicy) [0] (.s, .s) =
+      P.val ((twoStateB K).prod (twoStateX K))
+      (RoundModel.prodPolicy unitPolicy unitPolicy) [0] (.s, .s) := by
+    rw [hP8 _ _ _ _ _ _ hB hB hBB.1 (twoStateModel_oneShotAt _) (twoStateModel_oneShotAt _),
+      hP8 _ _ _ _ _ _ hB hX hBX.1 (twoStateModel_oneShotAt _) (twoStateModel_oneShotAt _),
+      hPBX]
+  -- the strict part of (P2a) with `r = 0`: different powers would give different aggregates
+  rcases lt_or_gt_of_ne hne with hlt | hgt
+  · exact (hP2 _ _ _ _ _ (pp _ _ _ hBB) (pp _ _ _ hBX) hlt).ne heq
+  · exact (hP2 _ _ _ _ _ (pp _ _ _ hBX) (pp _ _ _ hBB) hgt).ne heq.symm
 
 /-! ### (C4a) gives the two equalities of the core lemma -/
 
@@ -219,6 +350,57 @@ private theorem conflictI7GACStepProd {K : Type} [Field K] [LinearOrder K]
     (.tOnly, .tOnly), (.s, .s), hM, hg, rfl, rfl, ?_, rfl⟩
   rw [twoStateModel_prod_valueLaw, (hC3 _ _ 0 _ _ hM hg).1 rfl]
 
+/-- **(C4a) gives the two equalities of the core lemmas**: each of the four capabilities is one
+recursion step from the point mass at 1 (`conflictI7GACStep`, `conflictI7GACStepProd`), so (C4a)
+makes the capabilities of `{t}` at `s` in `B` and in `X` equal, and those of `({t}, {t})` at
+`(s, s)` in `B × B` and in `B × X`.
+
+* `K`: the scalars (implicit)
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `C`: the object of the goal-attainment capability on the Round domain (implicit)
+* `hC3`: (C3w) for `C` on the Round domain
+* `hC4`: (C4a) for `C` on the Round domain
+
+The result is the conjunction of the two equalities `hc` and `hd` of `conflictI7Core`. -/
+private theorem conflictP8EqOfC4a {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {C : RoundGACObject K} (hC3 : AxiomC3w C (roundDomain K)) (hC4 : AxiomC4a C (roundDomain K)) :
+    C.val (twoStateB K) unitPolicy 0 .tOnly .s = C.val (twoStateX K) unitPolicy 0 .tOnly .s ∧
+    C.val ((twoStateB K).prod (twoStateB K)) (RoundModel.prodPolicy unitPolicy unitPolicy)
+        0 (.tOnly, .tOnly) (.s, .s) =
+      C.val ((twoStateB K).prod (twoStateX K)) (RoundModel.prodPolicy unitPolicy unitPolicy)
+        0 (.tOnly, .tOnly) (.s, .s) :=
+  ⟨hC4 _ _ _ (conflictI7GACStep hC3 (twoStateB_wf K) (by decide))
+      (conflictI7GACStep hC3 (twoStateX_wf K) (by decide)),
+    hC4 _ _ _ (conflictI7GACStepProd hC3 (twoStateB_wf K) (twoStateB_wf K) (by decide)
+        (by decide))
+      (conflictI7GACStepProd hC3 (twoStateB_wf K) (twoStateX_wf K) (by decide) (by decide))⟩
+
+/-- **(C1a) gives the two equalities of the core lemmas**: in `B` and in `X` the goal `{t}` has
+the same target and the same law of the trajectories from `s` (`twoStateModel_restLaw`), and in
+`B × B` and `B × X` the pair goal `({t}, {t})` likewise from `(s, s)`
+(`twoStateModel_prod_restLaw`).
+
+* `K`: the scalars (implicit)
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `C`: the object of the goal-attainment capability on the Round domain (implicit)
+* `hC1`: (C1a) for `C` on the Round domain
+
+The result is the conjunction of the two equalities `hc` and `hd` of `conflictI7Core`. -/
+private theorem conflictP8EqOfC1a {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {C : RoundGACObject K} (hC1 : AxiomC1a C (roundDomain K)) :
+    C.val (twoStateB K) unitPolicy 0 .tOnly .s = C.val (twoStateX K) unitPolicy 0 .tOnly .s ∧
+    C.val ((twoStateB K).prod (twoStateB K)) (RoundModel.prodPolicy unitPolicy unitPolicy)
+        0 (.tOnly, .tOnly) (.s, .s) =
+      C.val ((twoStateB K).prod (twoStateX K)) (RoundModel.prodPolicy unitPolicy unitPolicy)
+        0 (.tOnly, .tOnly) (.s, .s) :=
+  ⟨hC1 _ _ 0 _ _ _ 0 _ _ (twoStateB_adm K) (twoStateX_adm K)
+      (twoStateModel_mem_goals.2 (by decide)) (twoStateModel_mem_goals.2 (by decide)) rfl
+      (by rw [twoStateModel_restLaw, twoStateModel_restLaw]),
+    hC1 _ _ 0 _ _ _ 0 _ _ (twoStateModel_prod_adm (twoStateB_wf K) (twoStateB_wf K))
+      (twoStateModel_prod_adm (twoStateB_wf K) (twoStateX_wf K))
+      (twoStateModel_prod_mem_goals.2 (by decide)) (twoStateModel_prod_mem_goals.2 (by decide))
+      rfl (by rw [twoStateModel_prod_restLaw, twoStateModel_prod_restLaw])⟩
+
 /-! ### The three conflicts -/
 
 /-- **The conflict of (I7) under coverage, with (C4a)** [proved].  On the Round domain, over
@@ -246,12 +428,8 @@ theorem ConflictI7Coverage (K : Type) [Field K] [LinearOrder K] [IsStrictOrdered
       AxiomI1a C I (roundDomain K) ∧ AxiomI2a C I (roundDomain K) ∧
       AxiomI4a C I (roundDomain K) ∧ AxiomI7o I (roundDomain K) := by
   rintro ⟨C, I, hC2, hC3, hC4, hI1, hI2, -, hI7⟩
-  exact conflictI7Core K C I hC2 hC3 hI1 hI2.1 hI7
-    (hC4 _ _ _ (conflictI7GACStep hC3 (twoStateB_wf K) (by decide))
-      (conflictI7GACStep hC3 (twoStateX_wf K) (by decide)))
-    (hC4 _ _ _ (conflictI7GACStepProd hC3 (twoStateB_wf K) (twoStateB_wf K) (by decide)
-        (by decide))
-      (conflictI7GACStepProd hC3 (twoStateB_wf K) (twoStateX_wf K) (by decide) (by decide)))
+  obtain ⟨hc, hd⟩ := conflictP8EqOfC4a hC3 hC4
+  exact conflictI7Core K C I hC2 hC3 hI1 hI2.1 hI7 hc hd
 
 /-- **The conflict of (I7) under coverage, with (C1a) in place of (C4a)** [proved;
 `notes/phase-a-ip-findings.md`, Sections 2.1, 2.2 and 2.4].  Take the models `B` (goals `{s}`,
@@ -275,14 +453,8 @@ theorem ConflictI7CoverageArch (K : Type) [Field K] [LinearOrder K] [IsStrictOrd
       AxiomI1a C I (roundDomain K) ∧ AxiomI2a C I (roundDomain K) ∧
       AxiomI4a C I (roundDomain K) ∧ AxiomI7o I (roundDomain K) := by
   rintro ⟨C, I, hC1, hC2, hC3, hI1, hI2, -, hI7⟩
-  exact conflictI7Core K C I hC2 hC3 hI1 hI2.1 hI7
-    (hC1 _ _ 0 _ _ _ 0 _ _ (twoStateB_adm K) (twoStateX_adm K)
-      (twoStateModel_mem_goals.2 (by decide)) (twoStateModel_mem_goals.2 (by decide)) rfl
-      (by rw [twoStateModel_restLaw, twoStateModel_restLaw]))
-    (hC1 _ _ 0 _ _ _ 0 _ _ (twoStateModel_prod_adm (twoStateB_wf K) (twoStateB_wf K))
-      (twoStateModel_prod_adm (twoStateB_wf K) (twoStateX_wf K))
-      (twoStateModel_prod_mem_goals.2 (by decide)) (twoStateModel_prod_mem_goals.2 (by decide))
-      rfl (by rw [twoStateModel_prod_restLaw, twoStateModel_prod_restLaw]))
+  obtain ⟨hc, hd⟩ := conflictP8EqOfC1a hC1
+  exact conflictI7Core K C I hC2 hC3 hI1 hI2.1 hI7 hc hd
 
 /-- **The conflict between (C3) and (I7), as the plan words it**: no capability and individual
 power satisfy (C1a) to (C6a) with (C3), (CM), (I1a) to (I6a) and (I7o).  On the Round domain it
@@ -302,6 +474,51 @@ theorem ConflictC3I7 :
   rintro ⟨C, I, -, hC2, hC3, hC4, -, -, -, hI1, hI2, -, hI4, -, -, hI7⟩
   exact ConflictI7Coverage ℝ ⟨C, I, hC2, (ReadingRelationsC ℝ (roundDomain ℝ) C).2.2.2.1 hC3,
     hC4, hI1, hI2, hI4, hI7⟩
+
+/-! ### The conflicts of (P8) (step W6) -/
+
+/-- **The conflict of (P8) under coverage** [proved, through `conflictP8Core`].  For one human,
+(P0a), (P1a) and (P2a) give `P = Ψ(I_h)` with `Ψ` strictly increasing on realised values; with
+`Ψ ∘ Φ` in place of `Φ`, the derivation of `ConflictI7Coverage` applies, without (I7).  Since
+(P8a) implies (P8o), (P8a) conflicts with the same readings.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+
+The result: no capability `C`, individual power `I` and aggregate `P` on the Round domain over
+`K` satisfy (C2a), (C3w), (C4a), (I1a), (I2a), (I4a), (P0a), (P1a), (P2a) and (P8o) together. -/
+theorem ConflictP8Coverage (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K] :
+    ¬ ∃ (C : RoundGACObject K) (I : RoundIPObject K) (P : RoundPPObject K),
+      AxiomC2a C (roundDomain K) ∧ AxiomC3w C (roundDomain K) ∧ AxiomC4a C (roundDomain K) ∧
+      AxiomI1a C I (roundDomain K) ∧ AxiomI2a C I (roundDomain K) ∧
+      AxiomI4a C I (roundDomain K) ∧ AxiomP0a I P (roundDomain K) ∧
+      AxiomP1a I P (roundDomain K) ∧ AxiomP2a I P (roundDomain K) ∧
+      AxiomP8o P (roundDomain K) := by
+  rintro ⟨C, I, P, hC2, hC3, hC4, hI1, hI2, -, -, hP1, hP2, hP8⟩
+  obtain ⟨hc, hd⟩ := conflictP8EqOfC4a hC3 hC4
+  exact conflictP8Core K C I P hC2 hC3 hI1 hI2.1 hP1 hP2.1 hP8 hc hd
+
+/-- **The conflict of (P8) under coverage, with (C1a) in place of (C4a), over an Archimedean
+field** [proved, through `conflictP8Core`; the conditions as in
+`ConflictI7CoverageArch`].
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `[Archimedean K]`: the field is Archimedean
+
+The result: no capability `C`, individual power `I` and aggregate `P` on the Round domain over
+`K` satisfy (C1a), (C2a), (C3w), (I1a), (I2a), (I4a), (P0a), (P1a), (P2a) and (P8o) together. -/
+theorem ConflictP8CoverageArch (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [Archimedean K] :
+    ¬ ∃ (C : RoundGACObject K) (I : RoundIPObject K) (P : RoundPPObject K),
+      AxiomC1a C (roundDomain K) ∧ AxiomC2a C (roundDomain K) ∧ AxiomC3w C (roundDomain K) ∧
+      AxiomI1a C I (roundDomain K) ∧ AxiomI2a C I (roundDomain K) ∧
+      AxiomI4a C I (roundDomain K) ∧ AxiomP0a I P (roundDomain K) ∧
+      AxiomP1a I P (roundDomain K) ∧ AxiomP2a I P (roundDomain K) ∧
+      AxiomP8o P (roundDomain K) := by
+  rintro ⟨C, I, P, hC1, hC2, hC3, hI1, hI2, -, -, hP1, hP2, hP8⟩
+  obtain ⟨hc, hd⟩ := conflictP8EqOfC1a hC1
+  exact conflictP8Core K C I P hC2 hC3 hI1 hI2.1 hP1 hP2.1 hP8 hc hd
 
 /-! ### (C3) and (I7) where goals are absorbing (step U17) -/
 
@@ -544,5 +761,405 @@ theorem conflictC3I7Absorbing : ConflictC3I7Absorbing := by
   have := hGm.injOn (Set.mem_Ici.2 (one_le_mul_of_one_le_of_one_le h1r h1r))
     (Set.mem_Ici.2 (by linarith : (1 : ℝ) ≤ 1 + 3 * r)) hsq
   nlinarith
+
+/-! ### (L3b) against the monotonicity part of (L2): the models `M(q)` (step W16) -/
+
+/-- **The states of the models `M(q)`** (`notes/phase-a-ptl-findings.md`, Section 5.5): the start
+state `r` and the terminal states `c` and `d`.
+
+The result is the type of the three states; its constructors are below. -/
+inductive L3bState : Type
+  /-- the start state, which moves to `c` or to `d` -/
+  | r
+  /-- the terminal state reached from `r` with probability `q` -/
+  | c
+  /-- the terminal state reached from `r` with probability `1 − q` -/
+  | d
+  deriving DecidableEq
+
+/-- **The goal labels of the models `M(q)`**: the goals `g₁ = {r, c, d}` and `g₂ = {r, c}`, with
+the sets of `l3bTarget`.
+
+The result is the type of the two labels; its constructors are below. -/
+inductive L3bGoal : Type
+  /-- the goal `g₁ = {r, c, d}` of all states -/
+  | all
+  /-- the goal `g₂ = {r, c}` -/
+  | rc
+  deriving DecidableEq
+
+/-- **The set of states of each goal label of the models `M(q)`**: `all` is `{r, c, d}`, `rc` is
+`{r, c}`.
+
+* `g`: the goal label
+* `x`: the state
+
+The result is `true` if `x` lies in the goal `g`. -/
+def l3bTarget (g : L3bGoal) (x : L3bState) : Bool :=
+  match g with
+  | .all => true
+  | .rc => decide (x ≠ .d)
+
+/-- **The model `M(q)`** (`notes/phase-a-ptl-findings.md`, Section 5.5): one human, the single
+action `()` for the robot and for the human; the state `r` moves to `c` with probability `q` and
+to `d` with probability `1 − q`; `c` and `d` are terminal; the ranks are 1 at `r` and 0 at `c`
+and `d`; the human has the goals `g₁ = {r, c, d}` and `g₂ = {r, c}` (`l3bTarget`); every believed
+behaviour, under each goal and without a goal, is the point mass on the joint action `[()]`; the
+weight is the counting measure on the three states. It lies in the Round domain for
+`0 ≤ q ≤ 1` (`l3bModel_wf`).
+
+* `K`: the scalars
+* `[Ring K]`: `K` is a ring (for the weight `1 − q`)
+* `q`: the probability of the move from `r` to `c`
+
+The result is a model of the Round domain as a type, with one human, the states `L3bState` and
+the goal labels `L3bGoal`. -/
+def l3bModel (K : Type) [Ring K] (q : K) : RoundModel 1 L3bState Unit Unit L3bGoal K where
+  terminal x := match x with
+    | .r => false
+    | _ => true
+  robotMenu _ := [()]
+  humanMenu _ _ := [()]
+  trans x _ _ := match x with
+    | .r => ⟨[(.c, q), (.d, 1 - q)]⟩
+    | _ => FinDist.zero
+  rank x := match x with
+    | .r => 1
+    | _ => 0
+  goals _ := [.all, .rc]
+  target := l3bTarget
+  cond _ _ _ := FinDist.pure [()]
+  joint _ := FinDist.pure [()]
+  weight := countingWeight [.r, .c, .d]
+
+/-- **`M(q)` lies in the Round domain** for `0 ≤ q ≤ 1`: the menus are `[()]`, the step from `r`
+is a probability law on `c` and `d`, which lowers the rank from 1 to 0, every believed behaviour
+is a joint law, and the goal `g₁` covers every state.
+
+* `K`: the scalars (implicit)
+* `[Ring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered ring
+* `q`: the probability of the move from `r` to `c` (implicit)
+* `hq0`: `0 ≤ q`
+* `hq1`: `q ≤ 1`
+
+The result is `(l3bModel K q).WF`. -/
+theorem l3bModel_wf {K : Type} [Ring K] [PartialOrder K] [IsOrderedRing K] {q : K}
+    (hq0 : 0 ≤ q) (hq1 : q ≤ 1) : (l3bModel K q).WF := by
+  have hj : (l3bModel K q).toRoundForm.IsJoint fun _ => FinDist.pure [()] :=
+    (l3bModel K q).toRoundForm.isJoint_pure_singleton (a := fun _ => ())
+      fun _ _ => List.mem_singleton.2 rfl
+  refine ⟨⟨fun _ _ => ⟨List.cons_ne_nil _ _, List.nodup_singleton _⟩,
+    fun _ _ _ => ⟨List.cons_ne_nil _ _, List.nodup_singleton _⟩, ?_, ?_⟩,
+    fun _ => by simp [l3bModel], fun _ _ _ => hj, hj, fun _ _ => ⟨.all, by simp [l3bModel], rfl⟩⟩
+  · rintro (_ | _ | _) hs ar _ as _
+    · exact FinDist.isProb_pair _ _ hq0 hq1
+    all_goals simp [l3bModel] at hs
+  · rintro (_ | _ | _) hs ar _ as _ y hy
+    · obtain ⟨w, hw, -⟩ := hy
+      simp only [l3bModel, List.mem_cons, Prod.mk.injEq, List.not_mem_nil, or_false] at hw
+      rcases hw with ⟨rfl, -⟩ | ⟨rfl, -⟩ <;> simp [l3bModel]
+    all_goals simp [l3bModel] at hs
+
+/-- **`M(q)` is admissible under `unitPolicy`** for `0 ≤ q ≤ 1`: it lies in the Round domain
+(`l3bModel_wf`) and the policy of the one action is a policy of `M(q)`.
+
+* `K`: the scalars (implicit)
+* `[Ring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered ring
+* `q`: the probability of the move from `r` to `c` (implicit)
+* `hq0`: `0 ≤ q`
+* `hq1`: `q ≤ 1`
+
+The result is `Adm (roundDomain K) (l3bModel K q) unitPolicy`. -/
+theorem l3bModel_adm {K : Type} [Ring K] [PartialOrder K] [IsOrderedRing K] {q : K}
+    (hq0 : 0 ≤ q) (hq1 : q ≤ 1) : Adm (roundDomain K) (l3bModel K q) unitPolicy :=
+  ⟨l3bModel_wf hq0 hq1, unitPolicy_isPolicy _ fun _ => rfl⟩
+
+/-- **The two plays of `M(q)` from `r`**: for `q ≠ 0` and `q ≠ 1`, both `[c]` and `[d]` are plays
+from `r`, since under the one joint action each of `c` and `d` has a weight other than 0.
+
+* `K`: the scalars (implicit)
+* `[Ring K]`: `K` is a ring
+* `q`: the probability of the move from `r` to `c` (implicit)
+* `hq0`: `q ≠ 0`
+* `hq1`: `q ≠ 1`
+
+The result is the conjunction of `(l3bModel K q).IsPlay .r [.c]` and
+`(l3bModel K q).IsPlay .r [.d]`. -/
+theorem l3bModel_isPlay {K : Type} [Ring K] {q : K} (hq0 : q ≠ 0) (hq1 : q ≠ 1) :
+    (l3bModel K q).IsPlay .r [.c] ∧ (l3bModel K q).IsPlay .r [.d] := by
+  have hj : (l3bModel K q).JointAction .r [()] :=
+    ⟨rfl, by simp, fun h a ha => by
+      have : h = 0 := Subsingleton.elim _ _
+      subst this
+      simp [l3bModel]⟩
+  refine ⟨⟨rfl, ⟨(), List.mem_singleton.2 rfl, [()], hj, q, by simp [l3bModel], hq0⟩, rfl⟩,
+    ⟨rfl, ⟨(), List.mem_singleton.2 rfl, [()], hj, 1 - q, by simp [l3bModel], ?_⟩, rfl⟩⟩
+  exact sub_ne_zero.2 (Ne.symm hq1)
+
+/-- **The law of the rest of the trajectory of `M(q)` from `r`**, under `unitPolicy` and the
+believed behaviour `joint`: the rest `[c]` with weight `q` and the rest `[d]` with weight `1 − q`.
+
+* `K`: the scalars (implicit)
+* `[Ring K]`: `K` is a ring
+* `q`: the probability of the move from `r` to `c`
+
+The result is the equation
+`(l3bModel K q).restLaw unitPolicy (l3bModel K q).joint .r = ⟨[([.c], q), ([.d], 1 - q)]⟩`. -/
+theorem l3bModel_restLaw {K : Type} [Ring K] (q : K) :
+    (l3bModel K q).restLaw unitPolicy (l3bModel K q).joint .r =
+      ⟨[([.c], q), ([.d], 1 - q)]⟩ := by
+  show (l3bModel K q).restLawAux unitPolicy _ 1 .r = _
+  simp [RoundForm.restLawAux, RoundForm.stepLaw, l3bModel, unitPolicy, FinDist.bind,
+    FinDist.pure, FinDist.map]
+
+/-- **The law of a value of the rest of the trajectory of `M(q)` from `r`**: `q δ_{v [c]} +
+(1 − q) δ_{v [d]}`, by `l3bModel_restLaw`.
+
+* `K`: the scalars (implicit)
+* `[Ring K]`: `K` is a ring
+* `q`: the probability of the move from `r` to `c`
+* `v`: the value of a rest of a trajectory
+
+The result is the equation `valueLaw ((l3bModel K q).restLaw unitPolicy (l3bModel K q).joint .r) v
+= Finsupp.single (v [.c]) q + Finsupp.single (v [.d]) (1 - q)`. -/
+theorem l3bModel_valueLaw {K : Type} [Ring K] (q : K) (v : List L3bState → K) :
+    valueLaw ((l3bModel K q).restLaw unitPolicy (l3bModel K q).joint .r) v =
+      Finsupp.single (v [.c]) q + Finsupp.single (v [.d]) (1 - q) := by
+  rw [l3bModel_restLaw, valueLaw]
+  exact FinDist.toFinsupp_pair _ _ _ _
+
+/-- **The profiles of capabilities in `M(q)`** (`notes/phase-a-ptl-findings.md`, Section 5.5):
+under (C2a) and (C3w), for `0 ≤ q ≤ 1`, the profile of the human `0` under `unitPolicy` is
+`{1, 1}` at `r` and at `c`, which lie in both goals ((C3w)), and `{1, 0}` at `d`, a terminal state
+outside `g₂` ((C2a)).
+
+* `K`: the scalars (implicit)
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `C`: the object of the goal-attainment capability on the Round domain (implicit)
+* `hC2`: (C2a) for `C` on the Round domain
+* `hC3`: (C3w) for `C` on the Round domain
+* `q`: the probability of the move from `r` to `c` (implicit)
+* `hq0`: `0 ≤ q`
+* `hq1`: `q ≤ 1`
+
+The result is the conjunction: `capProfile C (l3bModel K q) unitPolicy 0 x` is `{1, 1}` for every
+state `x ≠ d`, and `{1, 0}` at `d`. -/
+theorem l3bModel_capProfile {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {C : RoundGACObject K} (hC2 : AxiomC2a C (roundDomain K))
+    (hC3 : AxiomC3w C (roundDomain K)) {q : K} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
+    (∀ x, x ≠ L3bState.d →
+      capProfile C (l3bModel K q) unitPolicy 0 x = (([1, 1] : List K) : Multiset K)) ∧
+    capProfile C (l3bModel K q) unitPolicy 0 .d = (([1, 0] : List K) : Multiset K) := by
+  have hA := l3bModel_adm hq0 hq1
+  have one_all : ∀ x, C.val (l3bModel K q) unitPolicy 0 .all x = 1 := fun x =>
+    (hC3 _ _ 0 _ _ hA (by simp [l3bModel])).1 rfl
+  refine ⟨fun x hx => ?_, ?_⟩
+  · have : C.val (l3bModel K q) unitPolicy 0 .rc x = 1 :=
+      (hC3 _ _ 0 _ _ hA (by simp [l3bModel])).1 (by simp [l3bModel, l3bTarget, hx])
+    show (([C.val (l3bModel K q) unitPolicy 0 .all x,
+      C.val (l3bModel K q) unitPolicy 0 .rc x] : List K) : Multiset K) = _
+    rw [one_all, this]
+  · have : C.val (l3bModel K q) unitPolicy 0 .rc .d = 0 := by
+      rw [hC2 _ _ 0 _ _ hA (by simp [l3bModel]), RoundForm.reachProb,
+        RoundModel.trajRestLaw_terminal rfl]
+      simp [l3bModel, l3bTarget]
+    show (([C.val (l3bModel K q) unitPolicy 0 .all .d,
+      C.val (l3bModel K q) unitPolicy 0 .rc .d] : List K) : Multiset K) = _
+    rw [one_all, this]
+
+/-- **The law of `T` at `r` in `M(q)` is realised** (`notes/phase-a-ptl-findings.md`,
+Section 5.5): for `0 ≤ q ≤ 1`, the law `q δ_X + (1 − q) δ_Y`, with `X = T(r, [c])` and
+`Y = T(r, [d])` in `M(q)` for the human `0` under `unitPolicy`, and the value of `L` at `r` are
+related by `LPAt` on the Round domain.
+
+* `K`: the scalars (implicit)
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `T`: the object of trajectory-specific aggregate power on the Round domain
+* `L`: the object of long-term aggregate power on the Round domain
+* `q`: the probability of the move from `r` to `c` (implicit)
+* `hq0`: `0 ≤ q`
+* `hq1`: `q ≤ 1`
+
+The result is `LPAt T L (roundDomain K) ℓ (L.val (l3bModel K q) unitPolicy [0] .r)`, where `ℓ` is
+`Finsupp.single X q + Finsupp.single Y (1 - q)`. -/
+theorem l3bModel_lpAt {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (T : RoundTPObject K) (L : RoundLPObject K) {q : K} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
+    LPAt T L (roundDomain K)
+      (Finsupp.single (T.val (l3bModel K q) unitPolicy [0] .r [.c]) q +
+        Finsupp.single (T.val (l3bModel K q) unitPolicy [0] .r [.d]) (1 - q))
+      (L.val (l3bModel K q) unitPolicy [0] .r) :=
+  ⟨1, _, _, _, _, _, _, [0], .r, l3bModel_adm hq0 hq1, List.nodup_singleton 0,
+    List.cons_ne_nil _ _, l3bModel_valueLaw _ _, rfl⟩
+
+/-- **The core of the conflict of (L3b)** (`notes/phase-a-ptl-findings.md`, Section 5.5): if
+`X = T(r, [c])` and `Y = T(r, [d])` are the same in `M(3/4)` and in `M(1/4)`, and the value `L(q)`
+of `L` at `r` is smaller for `q = 1/4` than for `q = 3/4`, then (L3b) fails. (L3b) with
+`ν₁ = δ_Y`, `x₁ = X`, `ν₂ = δ_X`, `x₂ = Y`, `z = 1/4`, `z′ = 3/4` reads the four laws `ℓ(1/4)`,
+`ℓ(3/4)`, `ℓ(3/4)`, `ℓ(1/4)` of `l3bModel_lpAt` and gives `L(1/4) < L(3/4) ↔ L(3/4) < L(1/4)`.
+Used by `ConflictL3bRaises`; the values of `T` and `L` are those of the human `0` under
+`unitPolicy`.
+
+* `K`: the scalars (implicit)
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `T`: the object of trajectory-specific aggregate power on the Round domain (implicit)
+* `L`: the object of long-term aggregate power on the Round domain (implicit)
+* `hX`: `T(r, [c])` is the same in `M(3/4)` and in `M(1/4)`
+* `hY`: `T(r, [d])` is the same in `M(3/4)` and in `M(1/4)`
+* `hlt`: `L(r)` in `M(1/4)` is less than `L(r)` in `M(3/4)`
+* `hL3`: (L3b) for `T` and `L` on the Round domain
+
+The result is `False`. -/
+theorem l3bCore {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {T : RoundTPObject K} {L : RoundLPObject K}
+    (hX : T.val (l3bModel K (3 / 4)) unitPolicy [0] .r [.c] =
+      T.val (l3bModel K (1 / 4)) unitPolicy [0] .r [.c])
+    (hY : T.val (l3bModel K (3 / 4)) unitPolicy [0] .r [.d] =
+      T.val (l3bModel K (1 / 4)) unitPolicy [0] .r [.d])
+    (hlt : L.val (l3bModel K (1 / 4)) unitPolicy [0] .r <
+      L.val (l3bModel K (3 / 4)) unitPolicy [0] .r)
+    (hL3 : AxiomL3b T L (roundDomain K)) : False := by
+  set X := T.val (l3bModel K (1 / 4)) unitPolicy [0] .r [.c]
+  set Y := T.val (l3bModel K (1 / 4)) unitPolicy [0] .r [.d]
+  set v₁ := L.val (l3bModel K (1 / 4)) unitPolicy [0] .r
+  set v₃ := L.val (l3bModel K (3 / 4)) unitPolicy [0] .r
+  have ℓ₁ : LPAt T L (roundDomain K)
+      (Finsupp.single X (1 / 4) + Finsupp.single Y (1 - 1 / 4)) v₁ :=
+    l3bModel_lpAt T L (by norm_num) (by norm_num)
+  have ℓ₃ : LPAt T L (roundDomain K)
+      (Finsupp.single X (3 / 4) + Finsupp.single Y (1 - 3 / 4)) v₃ := by
+    have h := l3bModel_lpAt T L (q := 3 / 4) (by norm_num) (by norm_num)
+    rwa [hX, hY] at h
+  -- (L3b) with `ν₁ = δ_Y`, `x₁ = X`, `ν₂ = δ_X`, `x₂ = Y`, `z = 1/4`, `z' = 3/4`
+  have key := hL3 (Finsupp.single Y 1) (Finsupp.single X 1) X Y (1 / 4) (3 / 4) v₁ v₃ v₃ v₁
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by convert ℓ₁ using 1; rw [Finsupp.smul_single, smul_eq_mul, mul_one, add_comm])
+    (by
+      convert ℓ₃ using 1
+      rw [Finsupp.smul_single, smul_eq_mul, mul_one]
+      norm_num)
+    (by convert ℓ₃ using 1; rw [Finsupp.smul_single, smul_eq_mul, mul_one, add_comm])
+    (by
+      convert ℓ₁ using 1
+      rw [Finsupp.smul_single, smul_eq_mul, mul_one]
+      norm_num)
+  exact lt_asymm hlt (key.1 hlt)
+
+/-- **The conflict of (L3b) with the monotonicity part of (L2)** [proved;
+`notes/phase-a-ptl-findings.md`, Sections 5.5 and 6.5].  On the Round domain, over every linearly
+ordered field, no capability, individual power, aggregate, trajectory-specific and long-term power
+satisfy (C2a), (C3w), (I1a), (I2a), (P1a), (P2a), (T1a), (T2a), `LPRaises` (part of (L2a), (L2b)
+and (L2c)) and (L3b).  The models `M(1/4)` and `M(3/4)` (`l3bModel`) suffice.  The profiles are
+`{1, 1}` at `r` and `c` and `{1, 0}` at `d` for every `q` (`l3bModel_capProfile`); so by (I1a) and
+(P1a) the powers do not depend on `q`, by (I2a) and (P2a) `P(d) < P(c)`, by (T1a) `X = T(r, [c])`
+and `Y = T(r, [d])` do not depend on `q`, and by (T2a) `Y < X`.  The law `ℓ(3/4)` at `r` arises
+from `ℓ(1/4)` by moving the mass `1/2` from `Y` to `X`, so `L(1/4) < L(3/4)` by `LPRaises`, which
+(L3b) forbids (`l3bCore`).  (L3b) compares two different mixtures as their common weight `z`
+moves, an order that expected utility does not keep.  Of (I2a), (P2a) and (T2a) only the
+monotonicity parts are used (`IPIncreasing`, `PPIncreasing`, the first part of `AxiomT2a`).
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+
+The result: no capability `C`, individual power `I`, aggregate `P`, trajectory-specific power `T`
+and long-term power `L` on the Round domain over `K` satisfy (C2a), (C3w), (I1a), (I2a), (P1a),
+(P2a), (T1a), (T2a), `LPRaises` and (L3b) together. -/
+theorem ConflictL3bRaises (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K] :
+    ¬ ∃ (C : RoundGACObject K) (I : RoundIPObject K) (P : RoundPPObject K)
+      (T : RoundTPObject K) (L : RoundLPObject K),
+      AxiomC2a C (roundDomain K) ∧ AxiomC3w C (roundDomain K) ∧
+      AxiomI1a C I (roundDomain K) ∧ AxiomI2a C I (roundDomain K) ∧
+      AxiomP1a I P (roundDomain K) ∧ AxiomP2a I P (roundDomain K) ∧
+      AxiomT1a P T (roundDomain K) ∧ AxiomT2a P T (roundDomain K) ∧
+      LPRaises T L (roundDomain K) ∧ AxiomL3b T L (roundDomain K) := by
+  rintro ⟨C, I, P, T, L, hC2, hC3, hI1, hI2, hP1, hP2, hT1, hT2, hLR, hL3⟩
+  -- the two models `M(1/4)` and `M(3/4)`
+  have h₁0 : (0 : K) ≤ 1 / 4 := by norm_num
+  have h₁1 : (1 / 4 : K) ≤ 1 := by norm_num
+  have h₃0 : (0 : K) ≤ 3 / 4 := by norm_num
+  have h₃1 : (3 / 4 : K) ≤ 1 := by norm_num
+  set M₁ := l3bModel K (1 / 4)
+  set M₃ := l3bModel K (3 / 4)
+  have hA₁ : Adm (roundDomain K) M₁ unitPolicy := l3bModel_adm h₁0 h₁1
+  have hA₃ : Adm (roundDomain K) M₃ unitPolicy := l3bModel_adm h₃0 h₃1
+  obtain ⟨cap₁, cap₁d⟩ := l3bModel_capProfile hC2 hC3 h₁0 h₁1
+  obtain ⟨cap₃, cap₃d⟩ := l3bModel_capProfile hC2 hC3 h₃0 h₃1
+  -- (I1a): the profile `{1, 1}` at `r` and `c` in both models gives one power, `{1, 0}` at `d`
+  have ipAt : ∀ {q : K} (x : L3bState), Adm (roundDomain K) (l3bModel K q) unitPolicy →
+      IPAt C I (roundDomain K) (capProfile C (l3bModel K q) unitPolicy 0 x)
+        (I.val (l3bModel K q) unitPolicy 0 x) :=
+    fun x hA => ⟨1, _, _, _, _, _, _, 0, x, hA, rfl, rfl⟩
+  have I_eq : ∀ x, x ≠ L3bState.d →
+      I.val M₃ unitPolicy 0 x = I.val M₁ unitPolicy 0 x ∧
+      I.val M₁ unitPolicy 0 x = I.val M₁ unitPolicy 0 .c := by
+    intro x hx
+    refine ⟨hI1 _ _ _ (ipAt x hA₃) ?_, hI1 _ _ _ (ipAt x hA₁) ?_⟩
+    · rw [cap₃ x hx, ← cap₁ x hx]
+      exact ipAt x hA₁
+    · rw [cap₁ x hx, ← cap₁ .c (by decide)]
+      exact ipAt .c hA₁
+  have I_d : I.val M₃ unitPolicy 0 .d = I.val M₁ unitPolicy 0 .d := by
+    refine hI1 _ _ _ (ipAt .d hA₃) ?_
+    rw [cap₃d, ← cap₁d]
+    exact ipAt .d hA₁
+  -- the monotone part of (I2a): `{1, 0}` at `d` has less power than `{1, 1}` at `c`
+  have I_lt : I.val M₁ unitPolicy 0 .d < I.val M₁ unitPolicy 0 .c := by
+    refine hI2.1 {1} 0 1 _ _ ?_ ?_ zero_lt_one
+    · have h := ipAt (q := 1 / 4) .d hA₁
+      rw [cap₁d] at h
+      convert h using 1
+      exact Multiset.coe_eq_coe.2 (List.Perm.swap _ _ _)
+    · have h := ipAt (q := 1 / 4) .c hA₁
+      rwa [cap₁ .c (by decide)] at h
+  -- (P1a) and the monotone part of (P2a), with the one human counted
+  have ppAt : ∀ {q : K} (x : L3bState), Adm (roundDomain K) (l3bModel K q) unitPolicy →
+      PPAt I P (roundDomain K) (I.val (l3bModel K q) unitPolicy 0 x ::ₘ 0)
+        (P.val (l3bModel K q) unitPolicy [0] x) :=
+    fun x hA => ⟨1, _, _, _, _, _, _, [0], x, hA, List.nodup_singleton 0,
+      List.cons_ne_nil _ _, rfl, rfl⟩
+  have P_eq : ∀ x, P.val M₃ unitPolicy [0] x = P.val M₁ unitPolicy [0] x := by
+    intro x
+    refine hP1 _ _ _ (ppAt x hA₃) ?_
+    by_cases hx : x = .d
+    · subst hx
+      rw [I_d]
+      exact ppAt .d hA₁
+    · rw [(I_eq x hx).1]
+      exact ppAt x hA₁
+  have P_lt : P.val M₁ unitPolicy [0] .d < P.val M₁ unitPolicy [0] .c :=
+    hP2.1 0 _ _ _ _ (ppAt .d hA₁) (ppAt .c hA₁) I_lt
+  -- (T1a): `X = T(r, [c])` and `Y = T(r, [d])` are the same in both models; (T2a): `Y < X`
+  have play₁ := l3bModel_isPlay (K := K) (q := 1 / 4) (by norm_num) (by norm_num)
+  have play₃ := l3bModel_isPlay (K := K) (q := 3 / 4) (by norm_num) (by norm_num)
+  have tpAt : ∀ {q : K} (rest : List L3bState), Adm (roundDomain K) (l3bModel K q) unitPolicy →
+      (l3bModel K q).IsPlay .r rest →
+      TPAt P T (roundDomain K) (ppSeq P (l3bModel K q) unitPolicy [0] .r rest)
+        (T.val (l3bModel K q) unitPolicy [0] .r rest) :=
+    fun rest hA hp => ⟨1, _, _, _, _, _, _, [0], .r, rest, hA, List.nodup_singleton 0,
+      List.cons_ne_nil _ _, hp, rfl, rfl⟩
+  have seq : ∀ rest, ppSeq P M₃ unitPolicy [0] .r rest = ppSeq P M₁ unitPolicy [0] .r rest :=
+    fun rest => List.map_congr_left fun x _ => P_eq x
+  have hX : T.val M₃ unitPolicy [0] .r [.c] = T.val M₁ unitPolicy [0] .r [.c] := by
+    refine hT1 _ _ _ (tpAt [.c] hA₃ play₃.1) ?_
+    rw [seq]
+    exact tpAt [.c] hA₁ play₁.1
+  have hY : T.val M₃ unitPolicy [0] .r [.d] = T.val M₁ unitPolicy [0] .r [.d] := by
+    refine hT1 _ _ _ (tpAt [.d] hA₃ play₃.2) ?_
+    rw [seq]
+    exact tpAt [.d] hA₁ play₁.2
+  have hYX : T.val M₁ unitPolicy [0] .r [.d] < T.val M₁ unitPolicy [0] .r [.c] :=
+    hT2.1 [P.val M₁ unitPolicy [0] .r] [] _ _ _ _ (tpAt [.d] hA₁ play₁.2)
+      (tpAt [.c] hA₁ play₁.1) P_lt
+  -- `LPRaises`: `ℓ(3/4)` arises from `ℓ(1/4)` by moving the mass `1/2` from `Y` to `X`
+  have ℓ₃ := l3bModel_lpAt T L h₃0 h₃1
+  rw [hX, hY] at ℓ₃
+  refine l3bCore hX hY (hLR _ _ _ _ (l3bModel_lpAt T L h₁0 h₁1) ℓ₃
+    ⟨Finsupp.single (T.val M₁ unitPolicy [0] .r [.c]) (1 / 4) +
+      Finsupp.single (T.val M₁ unitPolicy [0] .r [.d]) (1 / 4), 1 / 2, _, _,
+      by norm_num, hYX, ?_, ?_⟩) hL3
+  · rw [add_assoc, ← Finsupp.single_add]
+    norm_num
+    rfl
+  · rw [add_right_comm, ← Finsupp.single_add]
+    norm_num
 
 end SafeAgents

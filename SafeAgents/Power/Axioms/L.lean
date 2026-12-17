@@ -375,6 +375,28 @@ def AxiomL5b (L : RoundLPObject K) (𝒟 : RoundDomain K) : Prop :=
     L.val (M₁.prod M₂) (RoundModel.prodPolicy π₁ π₂) [0] (s₁, s₂)
       = L.val M₁ π₁ [0] s₁ + L.val M₂ π₂ [0] s₂
 
+/-- **(L5b) on pairs of models with a common horizon** (code (L5b-h); a further candidate beside
+(L5b), under the conditions of (T8b-h): ruling 110, `notes/phase-a-ptl-findings.md`, Sections 4.3
+and 8): (L5b) at the pairs of terminal states at which the two models have the same time horizon
+(`SameHorizon`, as in (P8a)), that is, where both models have a time horizon.  (L5b) implies it.
+In a formula: for terminal `s₁`, `s₂` with `SameHorizon M₁ M₂ s₁ s₂`,
+`L_{M₁×M₂}(s₁, s₂) = L_{M₁}(s₁) + L_{M₂}(s₂)`.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
+* `L`: the object of long-term aggregate power on the Round domain
+* `𝒟`: the domain, a class of models of the Round domain
+
+The result is that proposition. -/
+def AxiomL5bh (L : RoundLPObject K) (𝒟 : RoundDomain K) : Prop :=
+  ∀ {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type}
+    (M₁ : RoundModel 1 St₁ Ar₁ Ah₁ Γ₁ K) (π₁ : St₁ → FinDist K Ar₁)
+    (M₂ : RoundModel 1 St₂ Ar₂ Ah₂ Γ₂ K) (π₂ : St₂ → FinDist K Ar₂) (s₁ : St₁) (s₂ : St₂),
+    Adm 𝒟 M₁ π₁ → Adm 𝒟 M₂ π₂ → 𝒟 (M₁.prod M₂) → SameHorizon M₁ M₂ s₁ s₂ →
+    M₁.terminal s₁ = true → M₂.terminal s₂ = true →
+    L.val (M₁.prod M₂) (RoundModel.prodPolicy π₁ π₂) [0] (s₁, s₂)
+      = L.val M₁ π₁ [0] s₁ + L.val M₂ π₂ [0] s₂
+
 /-! ### Corrected forms of (L4) and (L5) on the Round domain as a type
 
 New axioms beside the readings (ruling 46), from the user's review of 13 December 2026.  The
@@ -446,5 +468,78 @@ def AxiomL5S (L : RoundLPObject K) (𝒟 : RoundDomain K) : Prop :=
     Adm 𝒟 M₁ π₁ → Adm 𝒟 M₂ π₂ → M₂.IsStatic → 𝒟 (M₁.prodStatic M₂) →
     L.val (M₁.prodStatic M₂) (RoundModel.staticPolicy π₁) [0] (s₁, t₂)
       = L.val M₁ π₁ [0] s₁ + L.val M₂ π₂ [0] t₂
+
+
+/-! ### Risk aversion and the analogue of (T4a): candidates of ruling 112
+
+Read on the realised laws, as (L1a) to (L4a) are (`LPAt`).  Ruling 112 and
+`notes/phase-a-ptl-findings.md`, Section 6.4: candidates beside the axioms of the level L that
+would select the third form of Proposition 6; the verdicts against the three forms are in
+`SafeAgents/Power/Axioms/LSelect.lean`. -/
+
+/-- **`ℓ'` arises from `ℓ` by a spread that keeps the mean**: the step in which risk aversion is
+written, as `RaisesLaw` is the step of monotonicity.  A part `(q + r) δ_x` of `ℓ` is split into
+`q δ_y + r δ_z` with `y < x < z`, `q, r > 0` and the same mean, `q y + r z = (q + r) x`; the rest
+`μ`, a non-negative measure, stays.  In a formula: `ℓ = μ + (q + r) δ_x` and
+`ℓ' = μ + q δ_y + r δ_z`.
+
+* `K`: the scalars, which are also the values
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
+* `ℓ`: the law before the spread
+* `ℓ'`: the law after it
+
+The result is that proposition. -/
+def SpreadsLaw (ℓ ℓ' : Meas K K) : Prop :=
+  ∃ (μ : Meas K K) (x y z q r : K), (∀ u, 0 ≤ μ u) ∧ 0 < q ∧ 0 < r ∧ y < x ∧ x < z ∧
+    (q + r) * x = q * y + r * z ∧
+    ℓ = μ + Finsupp.single x (q + r) ∧ ℓ' = μ + Finsupp.single y q + Finsupp.single z r
+
+/-- **(L-RA), risk aversion** (a candidate of ruling 112; `notes/phase-a-ptl-findings.md`,
+Section 6.4): a spread of the realised law of `T` that keeps its mean (`SpreadsLaw`) strictly
+lowers `L`.  In a formula: `LPAt ℓ v`, `LPAt ℓ' v'` and `SpreadsLaw ℓ ℓ'` give `v' < v`.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
+* `T`: the object of trajectory-specific aggregate power on the Round domain
+* `L`: the object of long-term aggregate power on the Round domain
+* `𝒟`: the domain, a class of models of the Round domain
+
+The result is that proposition. -/
+def AxiomLRA (T : RoundTPObject K) (L : RoundLPObject K) (𝒟 : RoundDomain K) : Prop :=
+  ∀ (ℓ ℓ' : Meas K K) (v v' : K), LPAt T L 𝒟 ℓ v → LPAt T L 𝒟 ℓ' v' → SpreadsLaw ℓ ℓ' → v' < v
+
+/-- **(L-RAw), weak risk aversion** (the weak reading of (L-RA) beside it, ruling 112;
+`notes/phase-a-ptl-findings.md`, Section 6.4): a spread of the realised law of `T` that keeps its
+mean does not raise `L`.  (L-RA) implies it.  In a formula: `LPAt ℓ v`, `LPAt ℓ' v'` and
+`SpreadsLaw ℓ ℓ'` give `v' ≤ v`.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
+* `T`: the object of trajectory-specific aggregate power on the Round domain
+* `L`: the object of long-term aggregate power on the Round domain
+* `𝒟`: the domain, a class of models of the Round domain
+
+The result is that proposition. -/
+def AxiomLRAw (T : RoundTPObject K) (L : RoundLPObject K) (𝒟 : RoundDomain K) : Prop :=
+  ∀ (ℓ ℓ' : Meas K K) (v v' : K), LPAt T L 𝒟 ℓ v → LPAt T L 𝒟 ℓ' v' → SpreadsLaw ℓ ℓ' → v' ≤ v
+
+/-- **(L-T4), the analogue of (T4a) at the level L** (a candidate of ruling 112;
+`notes/phase-a-ptl-findings.md`, Section 6.4): raising the value of `T` on one branch of
+probability `p < 1` changes `L` by an amount bounded in the new value.  One-sided: only raises
+`y ≥ y₀` of the branch are compared; the other branches `μ`, a non-negative measure, stay.  In a
+formula: if `LPAt (μ + p δ_{y₀}) v₀` with `0 < p < 1`, there is `B` such that
+`LPAt (μ + p δ_y) v` with `y ≥ y₀` gives `|v − v₀| ≤ B`.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`: `K` is a field with a linear order
+* `T`: the object of trajectory-specific aggregate power on the Round domain
+* `L`: the object of long-term aggregate power on the Round domain
+* `𝒟`: the domain, a class of models of the Round domain
+
+The result is that proposition. -/
+def AxiomLT4 (T : RoundTPObject K) (L : RoundLPObject K) (𝒟 : RoundDomain K) : Prop :=
+  ∀ (μ : Meas K K) (p y₀ v₀ : K), (∀ u, 0 ≤ μ u) → 0 < p → p < 1 →
+    LPAt T L 𝒟 (μ + Finsupp.single y₀ p) v₀ → ∃ B : K,
+      ∀ (y v : K), y₀ ≤ y → LPAt T L 𝒟 (μ + Finsupp.single y p) v → |v - v₀| ≤ B
 
 end SafeAgents

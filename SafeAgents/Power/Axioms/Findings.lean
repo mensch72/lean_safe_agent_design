@@ -2,6 +2,7 @@ import SafeAgents.Power.Axioms.C
 import SafeAgents.Power.Axioms.I
 import SafeAgents.Power.Axioms.L
 import SafeAgents.Power.Axioms.Realise
+import SafeAgents.Power.Axioms.RestLaw
 import SafeAgents.Power.Axioms.T
 
 /-!
@@ -10,10 +11,11 @@ import SafeAgents.Power.Axioms.T
 The forms that the findings speak about (`PPExpForm`; `TPOfSeq` and the three forms of T; `LPOfLaw`
 and the three forms of L), and the implications between readings that are proved
 (`ReadingRelationsC`, `ReadingRelationsI`, `ReadingRelationsIFirst`, `ReadingRelationsP`,
-`ReadingRelationsT`, `ReadingRelationsL`; the claim `FindingC1aFromC4a`, (C1a) from (C2a), (C3w)
-and (C4a), with its proof `findingC1aFromC4a`), and four findings on the Round domain proved in
-Phase A, `FindingProfileHasOne`, `FindingI6aEmpty`, `FindingI6eEmpty` and `FindingDelayOpEmpty`.
-The findings not yet proved are trial statements.
+`ReadingRelationsT`, `ReadingRelationsTFirst`, `ReadingRelationsL`; the claim `FindingC1aFromC4a`,
+(C1a) from (C2a), (C3w) and (C4a), with its proof `findingC1aFromC4a`), and seven findings on the
+Round domain proved in Phase A, `FindingProfileHasOne`, `FindingI6aEmpty`, `FindingI6eEmpty`,
+`FindingDelayOpEmpty`, `FindingP5aEmpty`, `FindingT7cEmpty` and `FindingL4bEmpty`. The findings
+not yet proved are trial statements.
 
 Moved from `Trial/Power/Axioms/Findings.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with
 names, statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e).
@@ -322,6 +324,29 @@ theorem ReadingRelationsT :
       hp₁ hp₂
     exact h M₁ π₁ M₂ π₂ s₁ s₂ rest₁ rest₂ hM₁ hM₂ hD hO₁ hO₂ hp₁ hp₂
 
+/-- **(T1a) implies (T1b) on the Round domain** [proved, by `RoundModel.isPlay_of_restLaw_pos`]: a
+trajectory of positive probability under a policy of the robot and the believed behaviour without
+a goal is a possible one.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `P`: the object of present aggregate power on the Round domain
+* `T`: the object of trajectory-specific aggregate power on the Round domain
+
+The result: for every `P` and `T` on the Round domain over `K`, (T1a) gives (T1b). -/
+theorem ReadingRelationsTFirst :
+    ∀ (P : RoundPPObject K) (T : RoundTPObject K),
+      AxiomT1a P T (roundDomain K) → AxiomT1b P T (roundDomain K) := by
+  intro P T h xs v v' h1 h2
+  obtain ⟨n, St, Ar, Ah, Γ, M, πr, who, s, rest, hM, hnd, hne, hpos, hseq, hval⟩ := h1
+  obtain ⟨n', St', Ar', Ah', Γ', M', πr', who', s', rest', hM', hnd', hne', hpos', hseq', hval'⟩ :=
+    h2
+  exact h xs v v'
+    ⟨n, St, Ar, Ah, Γ, M, πr, who, s, rest, hM, hnd, hne,
+      RoundModel.isPlay_of_restLaw_pos hM.1 hM.2 hM.1.joint_joint hpos, hseq, hval⟩
+    ⟨n', St', Ar', Ah', Γ', M', πr', who', s', rest', hM', hnd', hne',
+      RoundModel.isPlay_of_restLaw_pos hM'.1 hM'.2 hM'.1.joint_joint hpos', hseq', hval'⟩
+
 omit [IsStrictOrderedRing K] in
 /-- **implications between the readings at the level L, on every domain**: for every domain `𝒟`,
 trajectory-specific power `T` and long-term power `L`, (L1a) implies (L1b), and (L5a) implies
@@ -427,7 +452,7 @@ theorem findingC1aFromC4a : FindingC1aFromC4a K := by
 
 end Relations
 
-/-! ### Four findings on the Round domain, proved (moved from `Trial/Power/Axioms/Findings.lean`,
+/-! ### Seven findings on the Round domain, proved (moved from `Trial/Power/Axioms/Findings.lean`,
 15 and 17 December 2026) -/
 
 section Profile
@@ -524,6 +549,88 @@ theorem FindingDelayOpEmpty :
   · intro n St Ar Ah Γ M πr who s s' ar ah _ _ hne hD _ _
     obtain ⟨h, -⟩ := List.exists_mem_of_ne_nil who hne
     exact absurd hD (RoundModel.delay_not_wf M s ar ah h.pos)
+
+/-- **(P5a) holds for every aggregate on a part of the Round domain** [proved]: as
+`FindingI6aEmpty`, for a counted human.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `𝒟`: the domain, a class of models of the Round domain
+* `C`: the object of the goal-attainment capability on the Round domain
+* `P`: the object of present aggregate power on the Round domain
+
+The result: for every part `𝒟` of the Round domain over `K` (`SubDomain`), every capability `C`
+with (C3w) on `𝒟` and every aggregate `P`, (P5a) (`AxiomP5a C P 𝒟`) holds. -/
+theorem FindingP5aEmpty :
+    ∀ (𝒟 : RoundDomain K) (C : RoundGACObject K) (P : RoundPPObject K),
+      SubDomain 𝒟 (roundDomain K) → AxiomC3w C 𝒟 → AxiomP5a C P 𝒟 := by
+  intro 𝒟 C P hsub h3 n St Ar Ah Γ M πr who s₁ s₂ _ _ _ _ _ M' πr' who' s₁' s₂' γ hM _ _ hne _ _
+    hγ hγ1 hs _ _
+  obtain ⟨h, hh⟩ := List.exists_mem_of_ne_nil who hne
+  obtain ⟨g, hg, hgs⟩ := (hsub M hM.1).coverage h s₁
+  have h1 := hs h hh g hg
+  rw [(h3 M πr h g s₁ hM hg).1 hgs] at h1
+  have hle : C.val M πr h g s₂ ≤ 1 := by
+    cases ht : M.target g s₂
+    · exact (h3 M πr h g s₂ hM hg).2 ht
+    · exact ((h3 M πr h g s₂ hM hg).1 ht).le
+  nlinarith
+
+/-- **(T7c) holds for every trajectory-specific power on a part of the Round domain** [proved]:
+the premise at the first states of the two trajectories is that of (I6a).
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `𝒟`: the domain, a class of models of the Round domain
+* `C`: the object of the goal-attainment capability on the Round domain
+* `T`: the object of trajectory-specific aggregate power on the Round domain
+
+The result: for every part `𝒟` of the Round domain over `K` (`SubDomain`), every capability `C`
+with (C3w) on `𝒟` and every trajectory-specific power `T`, (T7c) (`AxiomT7c C T 𝒟`) holds. -/
+theorem FindingT7cEmpty :
+    ∀ (𝒟 : RoundDomain K) (C : RoundGACObject K) (T : RoundTPObject K),
+      SubDomain 𝒟 (roundDomain K) → AxiomC3w C 𝒟 → AxiomT7c C T 𝒟 := by
+  intro 𝒟 C T hsub h3 n St Ar Ah Γ M πr who s₁ s₂ rest₁ rest₂ _ _ _ _ _ M' πr' who' s₁' s₂'
+    rest₁' rest₂' γ hM _ _ hne _ _ _ _ _ _ hγ hγ1 hs _ _
+  obtain ⟨h, hh⟩ := List.exists_mem_of_ne_nil who hne
+  obtain ⟨g, hg, hgs⟩ := (hsub M hM.1).coverage h s₁
+  have h1 := (List.forall₂_cons.1 hs).1 h hh g hg
+  rw [(h3 M πr h g s₁ hM hg).1 hgs] at h1
+  have hle : C.val M πr h g s₂ ≤ 1 := by
+    cases ht : M.target g s₂
+    · exact (h3 M πr h g s₂ hM hg).2 ht
+    · exact ((h3 M πr h g s₂ hM hg).1 ht).le
+  nlinarith
+
+/-- **(L4b) holds for every long-term power on a part of the Round domain** [proved]: the
+premise at `s₁` and `s₂` is that of (I6a), and on the Round domain the law of the trajectories
+from a state charges some trajectory.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `𝒟`: the domain, a class of models of the Round domain
+* `C`: the object of the goal-attainment capability on the Round domain
+* `L`: the object of long-term aggregate power on the Round domain
+
+The result: for every part `𝒟` of the Round domain over `K` (`SubDomain`), every capability `C`
+with (C3w) on `𝒟` and every long-term power `L`, (L4b) (`AxiomL4b C L 𝒟`) holds. -/
+theorem FindingL4bEmpty :
+    ∀ (𝒟 : RoundDomain K) (C : RoundGACObject K) (L : RoundLPObject K),
+      SubDomain 𝒟 (roundDomain K) → AxiomC3w C 𝒟 → AxiomL4b C L 𝒟 := by
+  intro 𝒟 C L hsub h3 n St Ar Ah Γ M πr who s₁ s₂ φ _ _ _ _ _ M' πr' who' s₁' s₂' φ' γ hM _ _
+    hne _ _ hγ hγ1 _ hs _ _ _
+  have hW : M.WF := hsub M hM.1
+  obtain ⟨rest, hrest⟩ := FinDist.trajExists_charges_of_isProb
+    (RoundModel.trajRestLaw_isProb hW hM.2 hW.joint_joint s₂)
+  obtain ⟨h, hh⟩ := List.exists_mem_of_ne_nil who hne
+  obtain ⟨g, hg, hgs⟩ := hW.coverage h s₁
+  have h1 := (List.forall₂_cons.1 (hs rest hrest)).1 h hh g hg
+  rw [(h3 M πr h g s₁ hM hg).1 hgs] at h1
+  have hle : C.val M πr h g s₂ ≤ 1 := by
+    cases ht : M.target g s₂
+    · exact (h3 M πr h g s₂ hM hg).2 ht
+    · exact ((h3 M πr h g s₂ hM hg).1 ht).le
+  nlinarith
 
 end Profile
 

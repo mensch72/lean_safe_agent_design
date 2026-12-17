@@ -2654,7 +2654,11 @@ first theorem of the level L is stated as the disjunction of the three forms of 
 and both selecting axioms are added as candidates beside it, risk aversion (a spread of the law
 of `T` that keeps its mean lowers `L`) and the analogue of (T4a) (a branch moved to very large
 values of `T` changes `L` by a bounded amount); each selects the third form [by hand, Section
-6.4 of the note].
+6.4 of the note]. Proved in Lean (`SafeAgents/Power/Axioms/LSelect.lean`, 17 December 2026), with
+a repair: the forms ask only `λ ≠ 0`, and risk aversion selects the third form for `λ > 0`, which
+(L2a) forces (for `λ < 0` the second form meets it and the third fails it); it excludes a form
+only where a spread of the law is realised. The analogue of (T4a) holds for the third form for
+every `λ ≠ 0` and excludes the other two where a branch takes realised values above every bound.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

@@ -1,7 +1,10 @@
 import SafeAgents.Power.Axioms.Conflicts
 import SafeAgents.Power.Axioms.Findings
+import SafeAgents.Power.Axioms.TForms
+import SafeAgents.Power.Axioms.ProdStatic
 import Trial.Power.Axioms.FirstTheorems
 import Trial.Power.Axioms.PaperC
+import Trial.Power.Axioms.PaperP
 import Trial.Power.Axioms.SumForm
 
 /-!
@@ -11,128 +14,28 @@ Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved t
 file, unchanged, to `SafeAgents/Models/Domains/Basic.lean` and
 `SafeAgents/Power/Axioms/Findings.lean`. What stays here: the theorems whose proofs are left as
 `sorry` and the claims (`def … : Prop`), which move once proved, and the proved theorems that name
-the EMPO paper's objects (`paperC`, `paperIP`, `counterI`; rule 37): `PaperISatisfies`,
-`PaperIFails`, `FindingIPPowerCounter`, `PaperIFailsI6n` and `PaperICorrected` (steps U10 and
-U11 of `notes/phase-a-ip-findings.md`).
+the EMPO paper's objects (`paperC`, `paperIP`, `counterI`, `paperPP`, `counterP`; rule 37):
+`PaperISatisfies`, `PaperIFails`, `FindingIPPowerCounter`, `PaperIFailsI6n` and `PaperICorrected`
+(steps U10 and U11 of `notes/phase-a-ip-findings.md`), `FindingPPExpCounter`,
+`FindingP5eExcludesCounter`, `PaperPSatisfies` and `PaperPFails` (steps W11 and W12 of
+`notes/phase-a-ptl-findings.md`), `PaperPCorrected` with `paperIP_prodStatic` (step W13),
+`PaperTLCorrected` (step W15) and `paperL3bFails` (step W16).
 
 The results that the derivations by hand of part (e) report, as statements on the abstract
 objects.  A tag says how each is known: **[read]** (seen by reading the formula), **[by hand]**
 (derived by hand), **[a sketch]** (derived by hand with a step not checked in detail).  The
 results tagged [read] or [by hand] are theorems, left as `sorry` unless proved; those tagged
 [a sketch] are `def … : Prop`, stated and not claimed.  The implications between readings are
-proved, except `ReadingRelationsTFirst`.  The models of the Round domain that the derivations
-use (products among them) lie in it: `prod_wf` is proved in the library (step U1), the trial
-states `addHuman_wf` without proof.
+proved and in the library.  The models of the Round domain that the derivations
+use (products among them) lie in it: `prod_wf` and `addHuman_wf` are proved in the library (steps
+U1 and X3).
 
-Contents: the forms of Propositions 4, 5 and 6 of the EMPO paper on realised pairs; the
-conflicts of (I7) and of (P8) with the levels below on the Round domain; the delay axioms on a
-domain with coverage; (T8), (L5), (T4) and (T7) against the forms of Proposition 5; what the
-EMPO paper's formulas satisfy and fail, the corrected forms included; implications between
-readings.
+Contents: the forms of Propositions 4, 5 and 6 of the EMPO paper on realised pairs; (T8), (L5),
+(T4) and (T7) against the forms of Proposition 5; what the EMPO paper's formulas satisfy and
+fail, the corrected forms included.
 -/
 
 namespace SafeAgents
-
-/-! ### The conflicts of (I7) and (P8) with the levels below -/
-
-section Conflict
-
-/-- **The conflict of (P8) under coverage** [by hand].  For one human, (P0a), (P1a) and (P2a)
-give `P = Ψ(I_h)` with `Ψ` strictly increasing on realised values; with `Ψ ∘ Φ` in place of `Φ`,
-the derivation of `ConflictI7Coverage` applies, without (I7).  Since (P8a) implies (P8o),
-(P8a) conflicts with the same readings.
-
-* `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
-
-The result: no capability `C`, individual power `I` and aggregate `P` on the Round domain over
-`K` satisfy (C2a), (C3w), (C4a), (I1a), (I2a), (I4a), (P0a), (P1a), (P2a) and (P8o) together. -/
-theorem ConflictP8Coverage (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K] :
-    ¬ ∃ (C : RoundGACObject K) (I : RoundIPObject K) (P : RoundPPObject K),
-      AxiomC2a C (roundDomain K) ∧ AxiomC3w C (roundDomain K) ∧ AxiomC4a C (roundDomain K) ∧
-      AxiomI1a C I (roundDomain K) ∧ AxiomI2a C I (roundDomain K) ∧
-      AxiomI4a C I (roundDomain K) ∧ AxiomP0a I P (roundDomain K) ∧
-      AxiomP1a I P (roundDomain K) ∧ AxiomP2a I P (roundDomain K) ∧
-      AxiomP8o P (roundDomain K) := by
-  sorry
-
-/-- **The conflict of (P8) under coverage, with (C1a) in place of (C4a), over an Archimedean
-field** [by hand; the conditions as in `ConflictI7CoverageArch`].
-
-* `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
-* `[Archimedean K]`: the field is Archimedean
-
-The result: no capability `C`, individual power `I` and aggregate `P` on the Round domain over
-`K` satisfy (C1a), (C2a), (C3w), (I1a), (I2a), (I4a), (P0a), (P1a), (P2a) and (P8o) together. -/
-theorem ConflictP8CoverageArch (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    [Archimedean K] :
-    ¬ ∃ (C : RoundGACObject K) (I : RoundIPObject K) (P : RoundPPObject K),
-      AxiomC1a C (roundDomain K) ∧ AxiomC2a C (roundDomain K) ∧ AxiomC3w C (roundDomain K) ∧
-      AxiomI1a C I (roundDomain K) ∧ AxiomI2a C I (roundDomain K) ∧
-      AxiomI4a C I (roundDomain K) ∧ AxiomP0a I P (roundDomain K) ∧
-      AxiomP1a I P (roundDomain K) ∧ AxiomP2a I P (roundDomain K) ∧
-      AxiomP8o P (roundDomain K) := by
-  sorry
-
-end Conflict
-
-/-! ### The delay axioms on a domain with coverage -/
-
-section Delay
-
-variable (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-
-/-- **(P5a) holds for every aggregate on a part of the Round domain** [by hand]: as
-`FindingI6aEmpty`, for a counted human.
-
-* `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
-* `𝒟`: the domain, a class of models of the Round domain
-* `C`: the object of the goal-attainment capability on the Round domain
-* `P`: the object of present aggregate power on the Round domain
-
-The result: for every part `𝒟` of the Round domain over `K` (`SubDomain`), every capability `C`
-with (C3w) on `𝒟` and every aggregate `P`, (P5a) (`AxiomP5a C P 𝒟`) holds. -/
-theorem FindingP5aEmpty :
-    ∀ (𝒟 : RoundDomain K) (C : RoundGACObject K) (P : RoundPPObject K),
-      SubDomain 𝒟 (roundDomain K) → AxiomC3w C 𝒟 → AxiomP5a C P 𝒟 := by
-  sorry
-
-/-- **(T7c) holds for every trajectory-specific power on a part of the Round domain** [by hand]:
-the premise at the first states of the two trajectories is that of (I6a).
-
-* `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
-* `𝒟`: the domain, a class of models of the Round domain
-* `C`: the object of the goal-attainment capability on the Round domain
-* `T`: the object of trajectory-specific aggregate power on the Round domain
-
-The result: for every part `𝒟` of the Round domain over `K` (`SubDomain`), every capability `C`
-with (C3w) on `𝒟` and every trajectory-specific power `T`, (T7c) (`AxiomT7c C T 𝒟`) holds. -/
-theorem FindingT7cEmpty :
-    ∀ (𝒟 : RoundDomain K) (C : RoundGACObject K) (T : RoundTPObject K),
-      SubDomain 𝒟 (roundDomain K) → AxiomC3w C 𝒟 → AxiomT7c C T 𝒟 := by
-  sorry
-
-/-- **(L4b) holds for every long-term power on a part of the Round domain** [by hand]: the
-premise at `s₁` and `s₂` is that of (I6a), and on the Round domain the law of the trajectories
-from a state charges some trajectory.
-
-* `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
-* `𝒟`: the domain, a class of models of the Round domain
-* `C`: the object of the goal-attainment capability on the Round domain
-* `L`: the object of long-term aggregate power on the Round domain
-
-The result: for every part `𝒟` of the Round domain over `K` (`SubDomain`), every capability `C`
-with (C3w) on `𝒟` and every long-term power `L`, (L4b) (`AxiomL4b C L 𝒟`) holds. -/
-theorem FindingL4bEmpty :
-    ∀ (𝒟 : RoundDomain K) (C : RoundGACObject K) (L : RoundLPObject K),
-      SubDomain 𝒟 (roundDomain K) → AxiomC3w C 𝒟 → AxiomL4b C L 𝒟 := by
-  sorry
-
-end Delay
 
 /-! ### The counter-models of Propositions 2 and 4, and (P5e) -/
 
@@ -237,7 +140,7 @@ theorem FindingIPPowerCounter :
   linarith [lt_of_mul_lt_mul_right a₁ p₁.le, lt_of_mul_lt_mul_right a₂ p₂.le]
 
 /-- **`P'` satisfies (P0a) to (P4a), (P5a), (P6a), (P7a) and has no exponential inner function**
-[by hand: at terminal states in `k_h` goals `I_h = ld k_h`; `P'(3,3) > P'(2,8)` but
+[proved in Lean: at terminal states in `k_h` goals `I_h = ld k_h`; `P'(3,3) > P'(2,8)` but
 `P'(12,12) < P'(8,32)`].  So the second claim of Proposition 4 fails on the Round domain.
 
 * `γh`: the human's discount factor
@@ -258,12 +161,21 @@ theorem FindingPPExpCounter :
       AxiomP6a (paperIP γh ζ) (counterP γh ζ) (roundDomain ℝ) ∧
       AxiomP7a (paperIP γh ζ) (counterP γh ζ) (roundDomain ℝ) ∧
       ¬ PPExpForm (paperIP γh ζ) (counterP γh ζ) (roundDomain ℝ) := by
-  sorry
+  intro γh ζ hγ0 hγ1 _
+  obtain ⟨hpos, hanti, hcont, hconv, hlim⟩ := paperP_counterF
+  obtain ⟨-, -, h3, -, -, -⟩ := PaperCSatisfies γh hγ0 hγ1
+  exact ⟨ldSumPP_axiomP0a, ldSumPP_axiomP1a, ldSumPP_axiomP2a hpos hanti hcont,
+    ldSumPP_axiomP3a hpos, ldSumPP_axiomP4a hpos hlim γh ζ,
+    FindingP5aEmpty ℝ (roundDomain ℝ) _ _ (fun _ _ _ _ _ _ hM => hM)
+      ((ReadingRelationsC ℝ (roundDomain ℝ) _).2.2.2.1 h3),
+    ldSumPP_axiomP6a hpos hconv, ldSumPP_axiomP7a hpos zero_lt_one (by
+      rw [neg_zero, Real.rpow_zero, Real.rpow_zero, Real.rpow_neg_one, Real.rpow_neg_one]
+      norm_num), paperP_not_ppExpForm γh ζ⟩
 
-/-- **(P5e) excludes `P'`** [by hand]: the profiles `(ld 12, ld 12)` and `(3, 5)` are realised
-and, shifted by `δ = −2`, give `(ld 3, ld 3)` and `(1, 3)`, also realised; `P'` orders the first
-pair one way and the shifted pair the other.  So (P5e), unlike (P5a), is not empty on the Round
-domain.
+/-- **(P5e) excludes `P'`** [proved in Lean]: the profiles `(ld 12, ld 12)` and `(3, 5)` are
+realised and, shifted by `δ = −2`, give `(ld 3, ld 3)` and `(1, 3)`, also realised; `P'` orders
+the first pair one way and the shifted pair the other.  So (P5e), unlike (P5a), is not empty on
+the Round domain.
 
 * `γh`: the human's discount factor
 * `ζ`: the exponent of the capability; the unnamed hypotheses after it are `0 < γh`, `γh < 1`
@@ -273,133 +185,14 @@ The result is, for every `γh ∈ (0, 1)` and `ζ > 1`, that
 `counterP γh ζ` fails (P5e) with `paperIP γh ζ` on the Round domain over ℝ. -/
 theorem FindingP5eExcludesCounter :
     ∀ γh ζ : ℝ, 0 < γh → γh < 1 → 1 < ζ →
-      ¬ AxiomP5e (paperIP γh ζ) (counterP γh ζ) (roundDomain ℝ) := by
-  sorry
+      ¬ AxiomP5e (paperIP γh ζ) (counterP γh ζ) (roundDomain ℝ) :=
+  fun γh ζ _ _ _ => paperP_not_axiomP5e γh ζ
 
-/-! ### (T8), (L5), (T4) and (T7) against the forms of Proposition 5 -/
+/-! ### (T8), (L5), (T4) and (T7) against the forms of Proposition 5
 
-/-- **(T8a) excludes the second and the third form of Proposition 5** [by hand].  In the model
-`A` (`s → t`, one goal `{s, t}`) and in `A × A` every state has the capability profile `(1)` by
-(C3w), so by (I1a) and (P1a) the same `P`, which (P8a) makes `0`.  Both plays have the sequence
-`(0, 0)`, and (T8a) gives `Φ(0, 0) = 2 Φ(0, 0)`, so `Φ(0, 0) = 0`; the second and third forms
-give `± λ ld(1 + γ_r) ≠ 0`.
-
-* `C`: the object of the goal-attainment capability on the Round domain
-* `I`: the object of individual power on the Round domain
-* `P`: the object of present aggregate power on the Round domain
-* `T`: the object of trajectory-specific aggregate power on the Round domain; the unnamed hypotheses
-  after it are (C3w), (I1a), (P1a), (P8a) and (T8a), on the Round domain over ℝ
-
-The result is that `T` has neither the second nor the third form of Proposition 5 against `P`
-(`TPSecondForm`, `TPThirdForm`). -/
-theorem FindingT8aForms :
-    ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ) (P : RoundPPObject ℝ) (T : RoundTPObject ℝ),
-      AxiomC3w C (roundDomain ℝ) → AxiomI1a C I (roundDomain ℝ) →
-      AxiomP1a I P (roundDomain ℝ) → AxiomP8a P (roundDomain ℝ) → AxiomT8a T (roundDomain ℝ) →
-      ¬ TPSecondForm P T (roundDomain ℝ) ∧ ¬ TPThirdForm P T (roundDomain ℝ) := by
-  sorry
-
-/-- **(L5a), with any form of Proposition 6, excludes the second and the third form of
-Proposition 5** [by hand].  In `A` and `A × A` the law of `T` is the point mass at the same
-value `τ` (as in `FindingT8aForms`), so `L(A × A) = L(A)`, and (L5a) gives `L(A) = 0`; each form
-of Proposition 6 then gives `τ = 0`, which the second and third forms of Proposition 5
-exclude.
-
-* `C`: the object of the goal-attainment capability on the Round domain
-* `I`: the object of individual power on the Round domain
-* `P`: the object of present aggregate power on the Round domain
-* `T`: the object of trajectory-specific aggregate power on the Round domain
-* `L`: the object of long-term aggregate power on the Round domain; the unnamed hypotheses
-  after it are (C3w), (I1a), (P1a), (P8a), (L5a) and one of the three forms of Proposition 6
-  for `L` against `T` (`LPFirstForm`, `LPSecondForm`, `LPThirdForm`), on the Round domain over ℝ
-
-The result is that `T` has neither the second nor the third form of Proposition 5. -/
-theorem FindingL5aForms :
-    ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ) (P : RoundPPObject ℝ) (T : RoundTPObject ℝ)
-      (L : RoundLPObject ℝ),
-      AxiomC3w C (roundDomain ℝ) → AxiomI1a C I (roundDomain ℝ) →
-      AxiomP1a I P (roundDomain ℝ) → AxiomP8a P (roundDomain ℝ) → AxiomL5a L (roundDomain ℝ) →
-      (LPFirstForm T L (roundDomain ℝ) ∨ LPSecondForm T L (roundDomain ℝ) ∨
-        LPThirdForm T L (roundDomain ℝ)) →
-      ¬ TPSecondForm P T (roundDomain ℝ) ∧ ¬ TPThirdForm P T (roundDomain ℝ) := by
-  sorry
-
-/-- **(T8b) does not separate the forms of Proposition 5** [by hand].  On a trajectory of one
-state each form is a multiple of `P`, so where `P` adds at pairs of terminal states (as (P8a)
-gives), every form satisfies (T8b).  (T8b) fixes the outer transform only at the values that `P`
-takes at terminal states, a discrete set for one human: the transform is left free
-elsewhere.
-
-* `P`: the object of present aggregate power on the Round domain
-* `T`: the object of trajectory-specific aggregate power on the Round domain; the unnamed hypotheses
-  after it are (P8a) and one of the three forms of Proposition 5 for `T` against `P`, on the
-  Round domain over ℝ
-
-The result is (T8b) for `T`. -/
-theorem FindingT8bForms :
-    ∀ (P : RoundPPObject ℝ) (T : RoundTPObject ℝ), AxiomP8a P (roundDomain ℝ) →
-      (TPFirstForm P T (roundDomain ℝ) ∨ TPSecondForm P T (roundDomain ℝ) ∨
-        TPThirdForm P T (roundDomain ℝ)) → AxiomT8b T (roundDomain ℝ) := by
-  sorry
-
-/-- **(T4a) excludes the first and the second form of Proposition 5** where some realised
-sequence has realised extensions by arbitrarily large final values [by hand]: the first form
-changes by `λ γ_r^n y`, the second by at least `λ ld(1 + γ_r^n 2^(−η y) / S)`, both without
-bound in `y`.
-
-* `P`: the object of present aggregate power on the Round domain
-* `T`: the object of trajectory-specific aggregate power on the Round domain; the unnamed hypotheses
-  after it are: some realised sequence `xs` (`TPAt`) has realised extensions `xs ++ [y]` with `y`
-  above every bound, and (T4a), on the Round domain over ℝ
-
-The result is that `T` has neither the first nor the second form of Proposition 5. -/
-theorem FindingT4aForms :
-    ∀ (P : RoundPPObject ℝ) (T : RoundTPObject ℝ),
-      (∃ (xs : List ℝ) (v : ℝ), TPAt P T (roundDomain ℝ) xs v ∧
-        ∀ B : ℝ, ∃ y v' : ℝ, B < y ∧ TPAt P T (roundDomain ℝ) (xs ++ [y]) v') →
-      AxiomT4a P T (roundDomain ℝ) →
-      ¬ TPFirstForm P T (roundDomain ℝ) ∧ ¬ TPSecondForm P T (roundDomain ℝ) := by
-  sorry
-
-/-- **(T4a) and (T8a) together admit no form of Proposition 5** under the hypotheses of
-`FindingT8aForms` and `FindingT4aForms` [by hand: the conjunction of the two].
-
-* `C`: the object of the goal-attainment capability on the Round domain
-* `I`: the object of individual power on the Round domain
-* `P`: the object of present aggregate power on the Round domain
-* `T`: the object of trajectory-specific aggregate power on the Round domain; the unnamed hypotheses
-  after it are those of `FindingT8aForms` and of `FindingT4aForms`, on the Round domain over ℝ
-
-The result is that `T` has none of the three forms of Proposition 5. -/
-theorem FindingT4aT8aNoForm :
-    ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ) (P : RoundPPObject ℝ) (T : RoundTPObject ℝ),
-      AxiomC3w C (roundDomain ℝ) → AxiomI1a C I (roundDomain ℝ) →
-      AxiomP1a I P (roundDomain ℝ) → AxiomP8a P (roundDomain ℝ) → AxiomT8a T (roundDomain ℝ) →
-      (∃ (xs : List ℝ) (v : ℝ), TPAt P T (roundDomain ℝ) xs v ∧
-        ∀ B : ℝ, ∃ y v' : ℝ, B < y ∧ TPAt P T (roundDomain ℝ) (xs ++ [y]) v') →
-      AxiomT4a P T (roundDomain ℝ) →
-      ¬ TPFirstForm P T (roundDomain ℝ) ∧ ¬ TPSecondForm P T (roundDomain ℝ) ∧
-        ¬ TPThirdForm P T (roundDomain ℝ) := by
-  sorry
-
-/-- **(T7a), read across lengths, excludes the first form of Proposition 5** [by hand].  With
-`c > 0`, the first form puts `(c)` below `(c, c)`; shifted by `δ = −c` both become sequences of
-zeros with the value `0`.  The second and third forms satisfy (T7a); every form satisfies
-(T7d).
-
-* `P`: the object of present aggregate power on the Round domain
-* `T`: the object of trajectory-specific aggregate power on the Round domain
-* `c`: the positive value of `P` in the test sequences; the unnamed hypotheses after it are
-  `0 < c`, that the sequences `(c)`, `(c, c)`, `(0)` and `(0, 0)` of values of `P` are realised
-  (`TPAt`), and that `T` has the first form of Proposition 5, on the Round domain over ℝ
-
-The result is that `T` fails (T7a). -/
-theorem FindingT7aExcludesFirst :
-    ∀ (P : RoundPPObject ℝ) (T : RoundTPObject ℝ) (c : ℝ), 0 < c →
-      (∃ v, TPAt P T (roundDomain ℝ) [c] v) → (∃ v, TPAt P T (roundDomain ℝ) [c, c] v) →
-      (∃ v, TPAt P T (roundDomain ℝ) [0] v) → (∃ v, TPAt P T (roundDomain ℝ) [0, 0] v) →
-      TPFirstForm P T (roundDomain ℝ) → ¬ AxiomT7a P T (roundDomain ℝ) := by
-  sorry
+`FindingT8bForms` is in `SafeAgents/Power/Axioms/T8b.lean` as a claim, disproved there
+(`not_findingT8bForms`), with the repaired claims beside it (step W18 of
+`notes/phase-a-ptl-findings.md`, Section 4.3; ruling 110). -/
 
 /-! ### What the EMPO paper's formulas satisfy and fail -/
 
@@ -660,8 +453,8 @@ theorem PaperICorrected :
   exact ⟨ldSumIP_axiomI7S h2 h3 h4 h5 hm h0 (Real.one_rpow ζ), hE, hE.irk⟩
 
 /-- **The EMPO paper's aggregate satisfies (P0a), (P1a), (P5e), (P6a) and (P7a)** in the paper's
-ranges [read: a shift by `δ` adds `ξ δ` to `P`; `2^(−ξx)` is strictly convex; for (P7a) take
-`x₂ − x₁ ≥ 1/ξ`].
+ranges [proved in Lean: a shift by `δ` adds `ξ δ` to `P`; `2^(−ξx)` is strictly convex; for
+(P7a) take `x₂ − x₁ ≥ 1/ξ`].
 
 * `γh`: the human's discount factor
 * `ζ`: the exponent of the capability
@@ -678,10 +471,15 @@ theorem PaperPSatisfies :
       AxiomP5e (paperIP γh ζ) (paperPP γh ζ ξ) (roundDomain ℝ) ∧
       AxiomP6a (paperIP γh ζ) (paperPP γh ζ ξ) (roundDomain ℝ) ∧
       AxiomP7a (paperIP γh ζ) (paperPP γh ζ ξ) (roundDomain ℝ) := by
-  sorry
+  intro γh ζ ξ _ _ _ hξ
+  unfold paperPP paperP
+  obtain ⟨hpos, hshift, hconv, h7⟩ := paperP_paperF hξ
+  exact ⟨ldSumPP_axiomP0a, ldSumPP_axiomP1a, ldSumPP_axiomP5e hpos hshift,
+    ldSumPP_axiomP6a hpos hconv, ldSumPP_axiomP7a hpos (inv_pos.2 hξ) h7.le⟩
 
-/-- **The EMPO paper's aggregate fails (P1b) and (P8o)** [by hand: for (P1b), the profiles `(x)`
-and `(x, x)` give `ξ x` and `ξ x − 1`; for (P8o), for one human `P = ξ I`, and (I7o) fails].
+/-- **The EMPO paper's aggregate fails (P1b) and (P8o)** [proved in Lean: for (P1b), the profiles
+`(x)` and `(x, x)` give `ξ x` and `ξ x − 1`; for (P8o), for one human `P = ξ I`, and (I7o) fails
+on `B` and `B × B`].
 
 * `γh`: the human's discount factor
 * `ζ`: the exponent of the capability
@@ -693,12 +491,155 @@ that `paperPP γh ζ ξ` fails (P1b) and (P8o) on the Round domain over ℝ. -/
 theorem PaperPFails :
     ∀ γh ζ ξ : ℝ, 0 < γh → γh < 1 → 1 < ζ → 0 < ξ →
       ¬ AxiomP1b (paperIP γh ζ) (paperPP γh ζ ξ) (roundDomain ℝ) ∧
-      ¬ AxiomP8o (paperPP γh ζ ξ) (roundDomain ℝ) := by
-  sorry
+      ¬ AxiomP8o (paperPP γh ζ ξ) (roundDomain ℝ) :=
+  fun γh ζ ξ hγ0 _ hζ hξ =>
+    ⟨paperP_not_axiomP1b γh ζ ξ, paperP_not_axiomP8o γh ζ ξ hγ0 (by linarith) hξ⟩
+
+/-- **A static component adds `log₂ k` to `ldSumIP C φ`** (`notes/phase-a-ptl-findings.md`,
+Section 3.7; the proof of `ldSumIP_axiomI7S` without the static component's own power): in
+`M₁.prodStatic M₂` the profile at `(s, t₂)` is `k` copies of the profile at `s` and entries 0
+(`LemmaV5`), `k ≥ 1` the number of the goals of `h` that contain `t₂` (coverage), so the sum of
+`φ` is multiplied by `k`.  `M₂` need not be static, and no policy of `M₂` is read.
+
+* `C`: the capability, a Round capability object over ℝ (implicit)
+* `φ`: the inner function (implicit)
+* `h2`, `h3`, `h4`, `h5`: (C2a), (C3), (C4a) and (C5a) for `C` on the Round domain
+* `hφm`: `φ` is monotone on `[0, 1]`
+* `hφ0`: `φ 0 = 0`
+* `hφ1`: `0 < φ 1`
+* `n`: the number of humans, common to both components (implicit)
+* `St₁`, `Ar₁`, `Ah₁`, `Γ₁`, `St₂`, `Ar₂`, `Ah₂`, `Γ₂`: the states, actions and goal labels of
+  the two components (implicit)
+* `M₁`: the first component, which moves (implicit)
+* `π₁`: the robot's policy on the first component (implicit)
+* `M₂`: the second component (implicit)
+* `hA₁`: `(M₁, π₁)` is an admissible pair of the Round domain
+* `hM₂`: `M₂` satisfies the laws of the Round domain (`WF`)
+* `h`: the human
+* `s`: the state of the first component
+* `t₂`: the state of the second component
+
+The result is `I_h(s, t₂) = I_h(s) + log₂ (M₂.goalCount h t₂)` for `I = ldSumIP C φ`, in the
+product under `staticPolicy π₁` and in `M₁` under `π₁`. -/
+private theorem prodStatic_ldSumIP {C : RoundGACObject ℝ} {φ : ℝ → ℝ}
+    (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
+    (h4 : AxiomC4a C (roundDomain ℝ)) (h5 : AxiomC5a C (roundDomain ℝ))
+    (hφm : MonotoneOn φ (Set.Icc 0 1)) (hφ0 : φ 0 = 0) (hφ1 : 0 < φ 1)
+    {n : ℕ} {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type}
+    {M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ ℝ} {π₁ : St₁ → FinDist ℝ Ar₁}
+    {M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ ℝ} (hA₁ : Adm (roundDomain ℝ) M₁ π₁) (hM₂ : M₂.WF)
+    (h : Fin n) (s : St₁) (t₂ : St₂) :
+    (ldSumIP C φ).val (M₁.prodStatic M₂) (RoundModel.staticPolicy π₁) h (s, t₂) =
+      (ldSumIP C φ).val M₁ π₁ h s + Real.logb 2 (M₂.goalCount h t₂) := by
+  have hk : 0 < M₂.goalCount h t₂ := by
+    obtain ⟨g, hg, hgt⟩ := hM₂.coverage h t₂
+    exact List.length_pos_of_mem (List.mem_filter.2 ⟨hg, hgt⟩)
+  have hX := le_sum_capProfile h2 h3 h4 h5 hφm hφ0 hA₁ h s
+  show Real.logb 2 (((M₁.prodStatic M₂).goals h).map fun g =>
+      φ (C.val (M₁.prodStatic M₂) (RoundModel.staticPolicy π₁) h g (s, t₂))).sum =
+    Real.logb 2 (((M₁.goals h).map fun g => φ (C.val M₁ π₁ h g s)).sum) + _
+  rw [sum_goals_eq_capProfile, sum_goals_eq_capProfile, LemmaV5 h2 h3 h4 hA₁ hM₂]
+  simp only [Multiset.map_add, Multiset.sum_add, Multiset.map_nsmul, Multiset.sum_nsmul,
+    Multiset.map_replicate, Multiset.sum_replicate, hφ0, smul_zero, add_zero, nsmul_eq_mul]
+  rw [Real.logb_mul (by exact_mod_cast hk.ne') (by linarith), add_comm]
+
+/-- **A static component adds `ld k` to the EMPO paper's individual power**
+(`notes/phase-a-ptl-findings.md`, Section 3.7) [proved]: in `M₁.prodStatic M₂`, with `M₂` in the
+Round domain, `I^E_h(s, t₂) = I^E_h(s) + ld k`, with `k` the number of the goals of `h` that
+contain `t₂`; `prodStatic_ldSumIP` with `φ = x ↦ x^ζ`.  No policy of `M₂` is read, and `M₂` need
+not be static.
+
+* `γh`: the human's discount factor (implicit)
+* `ζ`: the exponent of the capability (implicit)
+* `hγ0`, `hγ1`: `0 < γh` and `γh < 1`
+* `hζ`: `1 < ζ`
+* `n`: the number of humans, common to both components (implicit)
+* `St₁`, `Ar₁`, `Ah₁`, `Γ₁`, `St₂`, `Ar₂`, `Ah₂`, `Γ₂`: the states, actions and goal labels of
+  the two components (implicit)
+* `M₁`: the first component, which moves (implicit)
+* `π₁`: the robot's policy on the first component (implicit)
+* `M₂`: the second component (implicit)
+* `hA₁`: `(M₁, π₁)` is an admissible pair of the Round domain
+* `hM₂`: `M₂` satisfies the laws of the Round domain (`WF`)
+* `h`: the human
+* `s`: the state of the first component
+* `t₂`: the state of the second component
+
+The result is `I^E_h(s, t₂) = I^E_h(s) + log₂ (M₂.goalCount h t₂)` for `I^E = paperIP γh ζ`, in
+the product under `staticPolicy π₁` and in `M₁` under `π₁`. -/
+theorem paperIP_prodStatic {γh ζ : ℝ} (hγ0 : 0 < γh) (hγ1 : γh < 1) (hζ : 1 < ζ)
+    {n : ℕ} {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type}
+    {M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ ℝ} {π₁ : St₁ → FinDist ℝ Ar₁}
+    {M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ ℝ} (hA₁ : Adm (roundDomain ℝ) M₁ π₁) (hM₂ : M₂.WF)
+    (h : Fin n) (s : St₁) (t₂ : St₂) :
+    (paperIP γh ζ).val (M₁.prodStatic M₂) (RoundModel.staticPolicy π₁) h (s, t₂) =
+      (paperIP γh ζ).val M₁ π₁ h s + Real.logb 2 (M₂.goalCount h t₂) := by
+  obtain ⟨-, h2, h3, h4, h5, -⟩ := PaperCSatisfies γh hγ0 hγ1
+  obtain ⟨-, hm, h0⟩ := paperI_rpow hζ
+  exact prodStatic_ldSumIP h2 h3 h4 h5 hm.monotoneOn h0 (by rw [Real.one_rpow]; exact one_pos)
+    hA₁ hM₂ h s t₂
+
+/-- **A static component in which every counted human lies in `k` goals adds `ξ ld k` to the
+EMPO paper's aggregate** (`notes/phase-a-ptl-findings.md`, Section 3.7): each term `2^(−ξ I_h)`
+is multiplied by `2^(−ξ ld k) = k^(−ξ)` (`paperIP_prodStatic`), so the sum is, and `P^E` is
+raised by `ξ ld k`, whatever the number of counted humans; `k ≥ 1` by coverage.
+
+* `γh`: the human's discount factor (implicit)
+* `ζ`: the exponent of the capability (implicit)
+* `ξ`: the weight of individual power (implicit)
+* `hγ0`, `hγ1`: `0 < γh` and `γh < 1`
+* `hζ`: `1 < ζ`
+* `n`: the number of humans, common to both components (implicit)
+* `St₁`, `Ar₁`, `Ah₁`, `Γ₁`, `St₂`, `Ar₂`, `Ah₂`, `Γ₂`: the states, actions and goal labels of
+  the two components (implicit)
+* `M₁`: the first component, which moves (implicit)
+* `π₁`: the robot's policy on the first component (implicit)
+* `M₂`: the second component (implicit)
+* `hA₁`: `(M₁, π₁)` is an admissible pair of the Round domain
+* `hM₂`: `M₂` satisfies the laws of the Round domain (`WF`)
+* `who`: the counted humans (implicit)
+* `hne`: `who` is not empty
+* `t₂`: the state of the second component (implicit)
+* `k`: the number of goals (implicit)
+* `hk`: every counted human lies in `k` goals of `M₂` that contain `t₂` (`GoalCountIs`)
+* `s`: the state of the first component
+
+The result is `P^E(s, t₂) = P^E(s) + ξ log₂ k` for `P^E = paperPP γh ζ ξ`, in the product under
+`staticPolicy π₁` and in `M₁` under `π₁`. -/
+private theorem prodStatic_paperPP {γh ζ ξ : ℝ} (hγ0 : 0 < γh) (hγ1 : γh < 1) (hζ : 1 < ζ)
+    {n : ℕ} {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type}
+    {M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ ℝ} {π₁ : St₁ → FinDist ℝ Ar₁}
+    {M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ ℝ} (hA₁ : Adm (roundDomain ℝ) M₁ π₁) (hM₂ : M₂.WF)
+    {who : List (Fin n)} (hne : who ≠ []) {t₂ : St₂} {k : ℕ} (hk : M₂.GoalCountIs who t₂ k)
+    (s : St₁) :
+    (paperPP γh ζ ξ).val (M₁.prodStatic M₂) (RoundModel.staticPolicy π₁) who (s, t₂) =
+      (paperPP γh ζ ξ).val M₁ π₁ who s + ξ * Real.logb 2 k := by
+  have hk0 : 0 < k := by
+    obtain ⟨h, hh⟩ := List.exists_mem_of_ne_nil who hne
+    obtain ⟨g, hg, hgt⟩ := hM₂.coverage h t₂
+    rw [← hk h hh]
+    exact List.length_pos_of_mem (List.mem_filter.2 ⟨hg, hgt⟩)
+  show -Real.logb 2 ((who.map fun h => (2 : ℝ) ^ (-(ξ * (paperIP γh ζ).val (M₁.prodStatic M₂)
+      (RoundModel.staticPolicy π₁) h (s, t₂)))).sum) =
+    -Real.logb 2 ((who.map fun h => (2 : ℝ) ^ (-(ξ * (paperIP γh ζ).val M₁ π₁ h s))).sum) + _
+  have e : (who.map fun h => (2 : ℝ) ^ (-(ξ * (paperIP γh ζ).val (M₁.prodStatic M₂)
+      (RoundModel.staticPolicy π₁) h (s, t₂)))) =
+      who.map fun h => (2 : ℝ) ^ (-(ξ * (paperIP γh ζ).val M₁ π₁ h s)) *
+        (2 : ℝ) ^ (-(ξ * Real.logb 2 k)) := by
+    refine List.map_congr_left fun h hh => ?_
+    rw [paperIP_prodStatic hγ0 hγ1 hζ hA₁ hM₂ h s t₂, hk h hh, ← Real.rpow_add two_pos]
+    ring_nf
+  have hS : 0 < (who.map fun h => (2 : ℝ) ^ (-(ξ * (paperIP γh ζ).val M₁ π₁ h s))).sum :=
+    List.sum_pos _ (fun x hx => by
+      obtain ⟨h, -, rfl⟩ := List.mem_map.1 hx
+      exact Real.rpow_pos_of_pos two_pos _) (by simpa using hne)
+  rw [e, List.sum_map_mul_right, Real.logb_mul hS.ne' (Real.rpow_pos_of_pos two_pos _).ne',
+    Real.logb_rpow two_pos (by norm_num)]
+  ring
 
 /-- **The EMPO paper's aggregate satisfies the corrected forms (P5-S), (P5-SC) and (P8-S)**
-[by hand]: with (I7-S) for its individual power, a static component in which every counted human
-lies in `k` goals adds `ld k` to every individual power, hence `ξ ld k` to `P`.
+[proved in Lean]: with (I7-S) for its individual power, a static component in which every
+counted human lies in `k` goals adds `ld k` to every individual power, hence `ξ ld k` to `P`.
 
 * `γh`: the human's discount factor
 * `ζ`: the exponent of the capability
@@ -711,9 +652,158 @@ theorem PaperPCorrected :
     ∀ γh ζ ξ : ℝ, 0 < γh → γh < 1 → 1 < ζ → 0 < ξ →
       AxiomP5S (paperPP γh ζ ξ) (roundDomain ℝ) ∧ AxiomP5SC (paperPP γh ζ ξ) (roundDomain ℝ) ∧
       AxiomP8S (paperPP γh ζ ξ) (roundDomain ℝ) := by
-  sorry
+  intro γh ζ ξ hγ0 hγ1 hζ hξ
+  refine ⟨?_, ?_, ?_⟩
+  · intro n St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ M₁ π₁ M₂ who s s' t₂ k hA₁ hM₂ _ _ _ hne hk hlt
+    rw [prodStatic_paperPP hγ0 hγ1 hζ hA₁ hM₂ hne hk s,
+      prodStatic_paperPP hγ0 hγ1 hζ hA₁ hM₂ hne hk s']
+    linarith
+  · intro n St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ M₁ π₁ M₂ who s t₂ n' St₁' Ar₁' Ah₁' Γ₁' St₂' Ar₂' Ah₂'
+      Γ₂' M₁' π₁' M₂' who' s' t₂' k hA₁ hM₂ _ _ _ hne hA₁' hM₂' _ _ _ hne' _ hk hk'
+    rw [prodStatic_paperPP hγ0 hγ1 hζ hA₁ hM₂ hne hk s,
+      prodStatic_paperPP hγ0 hγ1 hζ hA₁' hM₂' hne' hk' s']
+    ring
+  · intro St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ M₁ π₁ M₂ π₂ s₁ t₂ hA₁ hA₂ hst _
+    obtain ⟨-, h2, h3, -, -, -⟩ := PaperCSatisfies γh hγ0 hγ1
+    obtain ⟨-, -, h0⟩ := paperI_rpow hζ
+    rw [prodStatic_paperPP (k := M₂.goalCount 0 t₂) hγ0 hγ1 hζ hA₁ hA₂.1 (List.cons_ne_nil _ _)
+      (fun h hh => by rw [List.mem_singleton.1 hh]) s₁]
+    have hI := sumForm_sum_static (φ := fun x : ℝ => x ^ ζ) h2 h3 h0 hA₂ hst 0 t₂
+    congr 1
+    show _ = -Real.logb 2 ([(2 : ℝ) ^ (-(ξ * Real.logb 2 (((M₂.goals 0).map fun g =>
+      (paperC γh).val M₂ π₂ 0 g t₂ ^ ζ).sum)))].sum)
+    rw [hI, Real.one_rpow, mul_one, List.sum_singleton, Real.logb_rpow two_pos (by norm_num)]
+    ring
 
-/-- **The EMPO paper's trajectory-specific and long-term power fail (T8a) and (L5a)** [by hand:
+/-! The values of the EMPO paper's objects at terminal states and on one-state trajectories
+(step W14 of `notes/phase-a-ptl-findings.md`, Section 5.1), for `PaperTLFail` and
+`PaperTLTerminal`. -/
+
+section TFormsTerminal
+
+/- `n`: the number of humans; `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans'
+actions and the goal labels; `M`: a model over ℝ; `π`: the robot's policy. -/
+variable {n : ℕ} {St Ar Ah Γ : Type} {M : RoundModel n St Ar Ah Γ ℝ} {π : St → FinDist ℝ Ar}
+
+/-- **At a terminal state the EMPO paper's capability is the indicator of the goal**: 1 in the
+goal (`paperC_target`), 0 outside it (`paperC_terminal`).
+
+* `n`: the number of humans (implicit)
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+  (implicit)
+* `M`: the model of the Round domain over ℝ (implicit)
+* `π`: the robot's policy (implicit)
+* `γ`: the human's discount factor (implicit)
+* `hM`: `(M, π)` is an admissible pair of the Round domain
+* `h`: the human (implicit)
+* `g`: the goal label (implicit)
+* `hg`: `g` is a goal of `h`
+* `s`: the state (implicit)
+* `hs`: `s` is terminal
+
+The result is `C_h^g(s) = if s ∈ g then 1 else 0`. -/
+private theorem tforms_paperC_terminal {γ : ℝ} (hM : Adm (roundDomain ℝ) M π) {h : Fin n}
+    {g : Γ} (hg : g ∈ M.goals h) {s : St} (hs : M.terminal s = true) :
+    (paperC γ).val M π h g s = if M.target g s = true then 1 else 0 := by
+  cases ht : M.target g s
+  · rw [paperC_terminal hs ht]
+    rfl
+  · rw [paperC_target hM hg ht]
+    rfl
+
+/-- **At a terminal state the EMPO paper's individual power is `ld k`**, `k` the number of goals
+that contain the state (Section 5.1 of the note): the capabilities are 1 and 0, and
+`1^ζ = 1`, `0^ζ = 0` for `ζ ≠ 0`.
+
+* `n`: the number of humans (implicit)
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+  (implicit)
+* `M`: the model of the Round domain over ℝ (implicit)
+* `π`: the robot's policy (implicit)
+* `γh`: the human's discount factor (implicit)
+* `ζ`: the exponent of the capability (implicit)
+* `hζ`: `ζ ≠ 0`
+* `hM`: `(M, π)` is an admissible pair of the Round domain
+* `h`: the human
+* `s`: the state (implicit)
+* `hs`: `s` is terminal
+
+The result is `I^E_h(s) = ld (goalCount h s)`. -/
+private theorem tforms_paperIP_terminal {γh ζ : ℝ} (hζ : ζ ≠ 0)
+    (hM : Adm (roundDomain ℝ) M π) (h : Fin n) {s : St} (hs : M.terminal s = true) :
+    (paperIP γh ζ).val M π h s = Real.logb 2 (M.goalCount h s) := by
+  show Real.logb 2 (((M.goals h).map fun g => ((paperC γh).val M π h g s) ^ ζ).sum) = _
+  rw [← RoundModel.sum_ite_target M h s]
+  congr 1
+  refine congrArg List.sum (List.map_congr_left fun g hg => ?_)
+  rw [tforms_paperC_terminal hM hg hs]
+  split_ifs
+  · exact Real.one_rpow ζ
+  · exact Real.zero_rpow hζ
+
+/-- **For one counted human the EMPO paper's aggregate is `ξ I`**: `−ld 2^(−ξ I) = ξ I`.
+
+* `n`: the number of humans (implicit)
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+  (implicit)
+* `γh`, `ζ`, `ξ`: the parameters of `paperPP`
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `h`: the counted human
+* `s`: the state
+
+The result is `P^E(s) = ξ I^E_h(s)` with `who = [h]`. -/
+private theorem tforms_paperPP_single (γh ζ ξ : ℝ) (M : RoundModel n St Ar Ah Γ ℝ)
+    (π : St → FinDist ℝ Ar) (h : Fin n) (s : St) :
+    (paperPP γh ζ ξ).val M π [h] s = ξ * (paperIP γh ζ).val M π h s := by
+  show -Real.logb 2 (([h].map fun h => (2 : ℝ) ^ (-(ξ * (paperIP γh ζ).val M π h s))).sum) = _
+  rw [List.map_singleton, List.sum_singleton, Real.logb_rpow (by norm_num) (by norm_num), neg_neg]
+
+/-- **On a one-state trajectory the EMPO paper's trajectory-specific power is `η P`**:
+`−ld 2^(−η P) = η P` (Section 5.1 of the note).
+
+* `n`: the number of humans (implicit)
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+  (implicit)
+* `γh`, `ζ`, `ξ`, `γr`, `η`: the parameters of `paperTP`
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `who`: the counted humans
+* `s`: the state
+
+The result is `T^E(s, []) = η P^E(s)`. -/
+private theorem tforms_paperTP_nil (γh ζ ξ γr η : ℝ) (M : RoundModel n St Ar Ah Γ ℝ)
+    (π : St → FinDist ℝ Ar) (who : List (Fin n)) (s : St) :
+    (paperTP γh ζ ξ γr η).val M π who s [] = η * (paperPP γh ζ ξ).val M π who s := by
+  show -Real.logb 2 (discSum γr ([(paperPP γh ζ ξ).val M π who s].map
+    fun x => (2 : ℝ) ^ (-(η * x)))) = _
+  rw [List.map_singleton, discSum_singleton, Real.logb_rpow (by norm_num) (by norm_num), neg_neg]
+
+/-- **At a terminal state the EMPO paper's long-term power is `ρ T(s, [])`**: the law of the
+trajectories is the point mass at `[]`, and `−ld 2^(−ρ T) = ρ T` (Section 5.1 of the note).
+
+* `n`: the number of humans (implicit)
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the humans' actions, the goal labels
+  (implicit)
+* `γh`, `ζ`, `ξ`, `γr`, `η`, `ρ`: the parameters of `paperLP`
+* `M`: the model of the Round domain over ℝ
+* `π`: the robot's policy
+* `who`: the counted humans
+* `s`: the state (implicit)
+* `hs`: `s` is terminal
+
+The result is `L^E(s) = ρ T^E(s, [])`. -/
+private theorem tforms_paperLP_terminal (γh ζ ξ γr η ρ : ℝ) (M : RoundModel n St Ar Ah Γ ℝ)
+    (π : St → FinDist ℝ Ar) (who : List (Fin n)) {s : St} (hs : M.terminal s = true) :
+    (paperLP γh ζ ξ γr η ρ).val M π who s = ρ * (paperTP γh ζ ξ γr η).val M π who s [] := by
+  show -Real.logb 2 ((M.restLaw π M.joint s).expect
+    fun rest => (2 : ℝ) ^ (-(ρ * (paperTP γh ζ ξ γr η).val M π who s rest))) = _
+  rw [RoundModel.expect_restLaw_terminal M π _ hs, Real.logb_rpow (by norm_num) (by norm_num),
+    neg_neg]
+
+end TFormsTerminal
+
+/-- **The EMPO paper's trajectory-specific and long-term power fail (T8a) and (L5a)** [proved:
 in `A` and `A × A`, `T = −ld(1 + γ_r)` and `L = ρ T`, where (T8a) and (L5a) ask for twice
 that].
 
@@ -731,10 +821,73 @@ theorem PaperTLFail :
     ∀ γh ζ ξ γr η ρ : ℝ, PaperRange γh ζ ξ γr η ρ →
       ¬ AxiomT8a (paperTP γh ζ ξ γr η) (roundDomain ℝ) ∧
       ¬ AxiomL5a (paperLP γh ζ ξ γr η ρ) (roundDomain ℝ) := by
-  sorry
+  intro γh ζ ξ γr η ρ hR
+  obtain ⟨-, -, -, -, hγr, -, -, hρ⟩ := hR
+  have hA := twoStateA_adm ℝ
+  have hAA := twoStateModel_prod_adm (twoStateA_wf ℝ) (twoStateA_wf ℝ)
+  -- `P^E = 0` at the four states: one goal, which contains the state, so `I^E = ld 1^ζ = 0`
+  have pA : ∀ x, (paperPP γh ζ ξ).val (twoStateA ℝ) unitPolicy [0] x = 0 := fun x => by
+    rw [tforms_paperPP_single]
+    show ξ * Real.logb 2 ([(paperC γh).val (twoStateA ℝ) unitPolicy 0 .both x ^ ζ].sum) = 0
+    rw [paperC_target hA (List.mem_singleton.2 rfl) rfl]
+    simp
+  have pAA : ∀ x, (paperPP γh ζ ξ).val ((twoStateA ℝ).prod (twoStateA ℝ))
+      (RoundModel.prodPolicy unitPolicy unitPolicy) [0] x = 0 := fun x => by
+    rw [tforms_paperPP_single]
+    show ξ * Real.logb 2 ([(paperC γh).val ((twoStateA ℝ).prod (twoStateA ℝ))
+      (RoundModel.prodPolicy unitPolicy unitPolicy) 0 (.both, .both) x ^ ζ].sum) = 0
+    rw [paperC_target hAA (twoStateModel_prod_mem_goals.2 (by decide)) rfl]
+    simp
+  -- so `T^E = −ld(1 + γ_r)` on both plays
+  have tA : (paperTP γh ζ ξ γr η).val (twoStateA ℝ) unitPolicy [0] .s [.t] =
+      -Real.logb 2 (1 + γr) := by
+    show -Real.logb 2 (discSum γr ([(paperPP γh ζ ξ).val (twoStateA ℝ) unitPolicy [0] .s,
+      (paperPP γh ζ ξ).val (twoStateA ℝ) unitPolicy [0] .t].map
+        fun x => (2 : ℝ) ^ (-(η * x)))) = _
+    rw [pA, pA]
+    simp [discSum_cons, discSum_nil]
+  have tAA : (paperTP γh ζ ξ γr η).val ((twoStateA ℝ).prod (twoStateA ℝ))
+      (RoundModel.prodPolicy unitPolicy unitPolicy) [0] (.s, .s) [(.t, .t)] =
+      -Real.logb 2 (1 + γr) := by
+    show -Real.logb 2 (discSum γr ([(paperPP γh ζ ξ).val ((twoStateA ℝ).prod (twoStateA ℝ))
+      (RoundModel.prodPolicy unitPolicy unitPolicy) [0] (.s, .s),
+      (paperPP γh ζ ξ).val ((twoStateA ℝ).prod (twoStateA ℝ))
+      (RoundModel.prodPolicy unitPolicy unitPolicy) [0] (.t, .t)].map
+        fun x => (2 : ℝ) ^ (-(η * x)))) = _
+    rw [pAA, pAA]
+    simp [discSum_cons, discSum_nil]
+  have hlog : 0 < Real.logb 2 (1 + γr) := Real.logb_pos (by norm_num) (by linarith)
+  refine ⟨fun hT8 => ?_, fun hL5 => ?_⟩
+  · have h := hT8 _ _ _ _ _ _ _ _ hA hA hAA.1 (twoStateModel_oneShotAt _)
+      (twoStateModel_oneShotAt _) (twoStateModel_isPlay _) (twoStateModel_isPlay _)
+    have hz : [(TwoStateSt.t, TwoStateSt.t)] = [TwoStateSt.t].zip [TwoStateSt.t] := rfl
+    rw [← hz, tAA, tA] at h
+    linarith
+  · -- under `joint` the laws are point masses, so `L^E = ρ T^E` at both
+    have h := hL5 _ _ _ _ _ _ hA hA hAA.1 (twoStateModel_oneShotAt _)
+      (twoStateModel_oneShotAt _)
+    have lA : (paperLP γh ζ ξ γr η ρ).val (twoStateA ℝ) unitPolicy [0] .s =
+        ρ * -Real.logb 2 (1 + γr) := by
+      show -Real.logb 2 (((twoStateA ℝ).restLaw unitPolicy (twoStateA ℝ).joint .s).expect
+        fun rest => (2 : ℝ) ^ (-(ρ * (paperTP γh ζ ξ γr η).val (twoStateA ℝ) unitPolicy [0]
+          .s rest))) = _
+      rw [twoStateModel_restLaw_joint, FinDist.expect_pure, tA,
+        Real.logb_rpow (by norm_num) (by norm_num), neg_neg]
+    have lAA : (paperLP γh ζ ξ γr η ρ).val ((twoStateA ℝ).prod (twoStateA ℝ))
+        (RoundModel.prodPolicy unitPolicy unitPolicy) [0] (.s, .s) =
+        ρ * -Real.logb 2 (1 + γr) := by
+      show -Real.logb 2 ((((twoStateA ℝ).prod (twoStateA ℝ)).restLaw
+        (RoundModel.prodPolicy unitPolicy unitPolicy) ((twoStateA ℝ).prod (twoStateA ℝ)).joint
+          (.s, .s)).expect fun rest => (2 : ℝ) ^ (-(ρ * (paperTP γh ζ ξ γr η).val
+            ((twoStateA ℝ).prod (twoStateA ℝ)) (RoundModel.prodPolicy unitPolicy unitPolicy) [0]
+              (.s, .s) rest))) = _
+      rw [twoStateModel_prod_restLaw_joint, FinDist.expect_pure, tAA,
+        Real.logb_rpow (by norm_num) (by norm_num), neg_neg]
+    rw [lAA, lA] at h
+    nlinarith [mul_pos hρ hlog]
 
-/-- **The EMPO paper's trajectory-specific and long-term power satisfy (T8b) and (L5b)** [by
-hand: on a trajectory of one state `T = η P` and `L = ρ T`, and at a pair of terminal states the
+/-- **The EMPO paper's trajectory-specific and long-term power satisfy (T8b) and (L5b)** [proved:
+on a trajectory of one state `T = η P` and `L = ρ T`, and at a pair of terminal states the
 paper's `P` adds, since the pair lies in `k₁ k₂` goals].
 
 * `γh`: the human's discount factor
@@ -751,10 +904,326 @@ theorem PaperTLTerminal :
     ∀ γh ζ ξ γr η ρ : ℝ, PaperRange γh ζ ξ γr η ρ →
       AxiomT8b (paperTP γh ζ ξ γr η) (roundDomain ℝ) ∧
       AxiomL5b (paperLP γh ζ ξ γr η ρ) (roundDomain ℝ) := by
-  sorry
+  intro γh ζ ξ γr η ρ hR
+  have hζ : ζ ≠ 0 := by have := hR.2.2.1; positivity
+  -- (T8b): `T^E = η ξ ld k` at a terminal state, and the pair lies in `k₁ k₂` pair goals
+  have key : ∀ {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type}
+      (M₁ : RoundModel 1 St₁ Ar₁ Ah₁ Γ₁ ℝ) (π₁ : St₁ → FinDist ℝ Ar₁)
+      (M₂ : RoundModel 1 St₂ Ar₂ Ah₂ Γ₂ ℝ) (π₂ : St₂ → FinDist ℝ Ar₂) (s₁ : St₁) (s₂ : St₂),
+      Adm (roundDomain ℝ) M₁ π₁ → Adm (roundDomain ℝ) M₂ π₂ → roundDomain ℝ (M₁.prod M₂) →
+      M₁.terminal s₁ = true → M₂.terminal s₂ = true →
+      (paperTP γh ζ ξ γr η).val (M₁.prod M₂) (RoundModel.prodPolicy π₁ π₂) [0] (s₁, s₂) []
+        = (paperTP γh ζ ξ γr η).val M₁ π₁ [0] s₁ [] +
+          (paperTP γh ζ ξ γr η).val M₂ π₂ [0] s₂ [] := by
+    intro St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ M₁ π₁ M₂ π₂ s₁ s₂ hA₁ hA₂ hD hs₁ hs₂
+    have hA : Adm (roundDomain ℝ) (M₁.prod M₂) (RoundModel.prodPolicy π₁ π₂) :=
+      ⟨hD, RoundModel.prodPolicy_isPolicy hA₁.2 hA₂.2⟩
+    have hs := RoundModel.prod_terminal_of_left M₁ M₂ s₂ hs₁
+    have hk₁ : (M₁.goalCount 0 s₁ : ℝ) ≠ 0 :=
+      Nat.cast_ne_zero.2 (RoundModel.goalCount_pos hA₁.1 0 s₁).ne'
+    have hk₂ : (M₂.goalCount 0 s₂ : ℝ) ≠ 0 :=
+      Nat.cast_ne_zero.2 (RoundModel.goalCount_pos hA₂.1 0 s₂).ne'
+    rw [tforms_paperTP_nil, tforms_paperTP_nil, tforms_paperTP_nil, tforms_paperPP_single,
+      tforms_paperPP_single, tforms_paperPP_single, tforms_paperIP_terminal hζ hA 0 hs,
+      tforms_paperIP_terminal hζ hA₁ 0 hs₁, tforms_paperIP_terminal hζ hA₂ 0 hs₂,
+      RoundModel.prod_goalCount, Nat.cast_mul, Real.logb_mul hk₁ hk₂]
+    ring
+  -- (L5b): `L^E = ρ T^E(s, [])` at a terminal state
+  refine ⟨key, ?_⟩
+  intro St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ M₁ π₁ M₂ π₂ s₁ s₂ hA₁ hA₂ hD hs₁ hs₂
+  rw [tforms_paperLP_terminal _ _ _ _ _ _ _ _ _ (RoundModel.prod_terminal_of_left M₁ M₂ s₂ hs₁),
+    tforms_paperLP_terminal _ _ _ _ _ _ _ _ _ hs₁, tforms_paperLP_terminal _ _ _ _ _ _ _ _ _ hs₂,
+    key M₁ π₁ M₂ π₂ s₁ s₂ hA₁ hA₂ hD hs₁ hs₂]
+  ring
+
+/-- a constant factor on every entry comes out of the discounted sum:
+`∑_u γ^u (x_u a) = (∑_u γ^u x_u) a`.
+
+* `γ`: the discount factor
+* `a`: the factor
+* `xs`: the sequence
+
+The result is `discSum γ (xs.map (· * a)) = discSum γ xs * a`. -/
+private theorem prodStatic_discSum_mul (γ a : ℝ) (xs : List ℝ) :
+    discSum γ (xs.map (· * a)) = discSum γ xs * a := by
+  unfold discSum
+  simp only [List.mapIdx_eq_zipIdx_map, List.zipIdx_map]
+  rw [← List.sum_map_mul_right]
+  simp [List.map_map, mul_assoc, Function.comp_def]
+
+/-- the discounted sum of a non-empty sequence of positive entries, with a positive discount
+factor, is positive.
+
+* `γ`: the discount factor (implicit)
+* `hγ`: `0 < γ`
+* `xs`: the sequence (implicit)
+* `hne`: `xs` is not empty
+* `hpos`: every entry of `xs` is positive
+
+The result is `0 < discSum γ xs`. -/
+private theorem prodStatic_discSum_pos {γ : ℝ} (hγ : 0 < γ) {xs : List ℝ} (hne : xs ≠ [])
+    (hpos : ∀ x ∈ xs, 0 < x) : 0 < discSum γ xs := by
+  unfold discSum
+  refine List.sum_pos _ (fun y hy => ?_) (by simpa using hne)
+  obtain ⟨i, hi, rfl⟩ := List.mem_mapIdx.1 hy
+  exact mul_pos (pow_pos hγ i) (hpos _ (List.getElem_mem hi))
+
+/-- the expectation of a positive function under a probability is positive: some entry has a
+positive weight, and every term is non-negative.
+
+* `α`: the points (implicit)
+* `d`: the probability, a finite law on `α` (implicit)
+* `hd`: `d` is a probability (`IsProb`)
+* `f`: the integrand (implicit)
+* `hf`: `f` is positive everywhere
+
+The result is `0 < d.expect f`. -/
+private theorem prodStatic_expect_pos {α : Type} {d : FinDist ℝ α} (hd : d.IsProb) {f : α → ℝ}
+    (hf : ∀ a, 0 < f a) : 0 < d.expect f := by
+  obtain ⟨hnn, hm⟩ := hd
+  have : ∃ p ∈ d.entries, 0 < p.2 := by
+    by_contra hc
+    push Not at hc
+    have : d.mass ≤ 0 := by
+      unfold FinDist.mass
+      have := List.sum_le_sum (l := d.entries) (f := Prod.snd) (g := fun _ => (0 : ℝ))
+        fun p hp => hc p hp
+      simpa using this
+    linarith
+  obtain ⟨p, hp, hp0⟩ := this
+  unfold FinDist.expect
+  have hle := List.single_le_sum (l := d.entries.map fun q => q.2 • f q.1)
+    (fun y hy => by
+      obtain ⟨q, hq, rfl⟩ := List.mem_map.1 hy
+      exact smul_nonneg (hnn q hq) (hf _).le) _ (List.mem_map_of_mem hp)
+  have := mul_pos hp0 (hf p.1)
+  simp only [smul_eq_mul] at hle ⊢
+  linarith
+
+/-- `2^(−a (x + c)) = 2^(−a x) 2^(−a c)`.
+
+* `a`: the weight in the exponent
+* `x`: the value
+* `c`: the raise
+
+The result is that equation. -/
+private theorem prodStatic_rpow_add (a x c : ℝ) :
+    (2 : ℝ) ^ (-(a * (x + c))) = (2 : ℝ) ^ (-(a * x)) * (2 : ℝ) ^ (-(a * c)) := by
+  rw [← Real.rpow_add two_pos]
+  ring_nf
+
+/-- **A static component in which every counted human lies in `k` goals raises the EMPO
+paper's trajectory-specific power by `η ξ ld k`** (`notes/phase-a-ptl-findings.md`, Section 5.4):
+along the trajectory `(s, t₂), (s₁, t₂), …` of the product, `P^E` is raised by `c = ξ ld k` at
+every state (`prodStatic_paperPP`), so every term `γ_r^u 2^(−η P)` is multiplied by `2^(−η c)`,
+and so is the discounted sum (positive, as `γ_r > 0`).  No play is asked of `rest`.
+
+* `γh`: the human's discount factor (implicit)
+* `ζ`: the exponent of the capability (implicit)
+* `ξ`: the weight of individual power (implicit)
+* `γr`: the robot's discount factor (implicit)
+* `η`: the weight of present power (implicit)
+* `hγ0`, `hγ1`: `0 < γh` and `γh < 1`
+* `hζ`: `1 < ζ`
+* `hγr`: `0 < γr`
+* `n`: the number of humans, common to both components (implicit)
+* `St₁`, `Ar₁`, `Ah₁`, `Γ₁`, `St₂`, `Ar₂`, `Ah₂`, `Γ₂`: the states, actions and goal labels of
+  the two components (implicit)
+* `M₁`: the first component, which moves (implicit)
+* `π₁`: the robot's policy on the first component (implicit)
+* `M₂`: the second component (implicit)
+* `hA₁`: `(M₁, π₁)` is an admissible pair of the Round domain
+* `hM₂`: `M₂` satisfies the laws of the Round domain (`WF`)
+* `who`: the counted humans (implicit)
+* `hne`: `who` is not empty
+* `t₂`: the state of the second component (implicit)
+* `k`: the number of goals (implicit)
+* `hk`: every counted human lies in `k` goals of `M₂` that contain `t₂` (`GoalCountIs`)
+* `s`: the start state of the first component
+* `rest`: the later states of the trajectory of the first component
+
+The result is `T^E((s, t₂), rest × t₂) = T^E(s, rest) + η ξ log₂ k` for
+`T^E = paperTP γh ζ ξ γr η`, in the product under `staticPolicy π₁` and in `M₁` under `π₁`. -/
+private theorem prodStatic_paperTP {γh ζ ξ γr η : ℝ} (hγ0 : 0 < γh) (hγ1 : γh < 1) (hζ : 1 < ζ)
+    (hγr : 0 < γr) {n : ℕ} {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type}
+    {M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ ℝ} {π₁ : St₁ → FinDist ℝ Ar₁}
+    {M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ ℝ} (hA₁ : Adm (roundDomain ℝ) M₁ π₁) (hM₂ : M₂.WF)
+    {who : List (Fin n)} (hne : who ≠ []) {t₂ : St₂} {k : ℕ} (hk : M₂.GoalCountIs who t₂ k)
+    (s : St₁) (rest : List St₁) :
+    (paperTP γh ζ ξ γr η).val (M₁.prodStatic M₂) (RoundModel.staticPolicy π₁) who (s, t₂)
+        (rest.map fun x => (x, t₂)) =
+      (paperTP γh ζ ξ γr η).val M₁ π₁ who s rest + η * (ξ * Real.logb 2 k) := by
+  have hP := fun x => prodStatic_paperPP (ξ := ξ) hγ0 hγ1 hζ hA₁ hM₂ hne hk x
+  show -Real.logb 2 (discSum γr ((ppSeq (paperPP γh ζ ξ) (M₁.prodStatic M₂)
+      (RoundModel.staticPolicy π₁) who (s, t₂) (rest.map fun x => (x, t₂))).map
+        fun x => (2 : ℝ) ^ (-(η * x)))) =
+    -Real.logb 2 (discSum γr ((ppSeq (paperPP γh ζ ξ) M₁ π₁ who s rest).map
+        fun x => (2 : ℝ) ^ (-(η * x)))) + _
+  have e : (ppSeq (paperPP γh ζ ξ) (M₁.prodStatic M₂) (RoundModel.staticPolicy π₁) who (s, t₂)
+      (rest.map fun x => (x, t₂))).map (fun x => (2 : ℝ) ^ (-(η * x))) =
+      ((ppSeq (paperPP γh ζ ξ) M₁ π₁ who s rest).map fun x => (2 : ℝ) ^ (-(η * x))).map
+        (· * (2 : ℝ) ^ (-(η * (ξ * Real.logb 2 k)))) := by
+    simp only [ppSeq, List.map_cons, List.map_map, Function.comp_def, hP, prodStatic_rpow_add]
+  have hD : 0 < discSum γr ((ppSeq (paperPP γh ζ ξ) M₁ π₁ who s rest).map
+      fun x => (2 : ℝ) ^ (-(η * x))) :=
+    prodStatic_discSum_pos hγr (by simp [ppSeq]) (fun y hy => by
+      obtain ⟨x, -, rfl⟩ := List.mem_map.1 hy
+      exact Real.rpow_pos_of_pos two_pos _)
+  rw [e, prodStatic_discSum_mul, Real.logb_mul hD.ne' (Real.rpow_pos_of_pos two_pos _).ne',
+    Real.logb_rpow two_pos (by norm_num)]
+  ring
+
+/-- **A static component in which every counted human lies in `k` goals raises the EMPO
+paper's long-term power by `ρ η ξ ld k`** (`notes/phase-a-ptl-findings.md`, Section 5.4): the law
+of the trajectories of the product from `(s, t₂)` is that of `M₁` from `s`, each state paired with
+`t₂` (`prodStatic_restLaw_joint`); along each, `T^E` is raised by `η ξ ld k`
+(`prodStatic_paperTP`), so `E 2^(−ρ T)` is multiplied by `2^(−ρ η ξ ld k)` (and is positive: the
+law is a probability, `trajRestLaw_isProb`).
+
+* `γh`: the human's discount factor (implicit)
+* `ζ`: the exponent of the capability (implicit)
+* `ξ`: the weight of individual power (implicit)
+* `γr`: the robot's discount factor (implicit)
+* `η`: the weight of present power (implicit)
+* `ρ`: the weight of trajectory power (implicit)
+* `hγ0`, `hγ1`: `0 < γh` and `γh < 1`
+* `hζ`: `1 < ζ`
+* `hγr`: `0 < γr`
+* `n`: the number of humans, common to both components (implicit)
+* `St₁`, `Ar₁`, `Ah₁`, `Γ₁`, `St₂`, `Ar₂`, `Ah₂`, `Γ₂`: the states, actions and goal labels of
+  the two components (implicit)
+* `M₁`: the first component, which moves (implicit)
+* `π₁`: the robot's policy on the first component (implicit)
+* `M₂`: the second component (implicit)
+* `hA₁`: `(M₁, π₁)` is an admissible pair of the Round domain
+* `hM₂`: `M₂` satisfies the laws of the Round domain (`WF`)
+* `who`: the counted humans (implicit)
+* `hne`: `who` is not empty
+* `t₂`: the state of the second component (implicit)
+* `k`: the number of goals (implicit)
+* `hk`: every counted human lies in `k` goals of `M₂` that contain `t₂` (`GoalCountIs`)
+* `s`: the state of the first component
+
+The result is `L^E(s, t₂) = L^E(s) + ρ η ξ log₂ k` for `L^E = paperLP γh ζ ξ γr η ρ`, in the
+product under `staticPolicy π₁` and in `M₁` under `π₁`. -/
+private theorem prodStatic_paperLP {γh ζ ξ γr η ρ : ℝ} (hγ0 : 0 < γh) (hγ1 : γh < 1)
+    (hζ : 1 < ζ) (hγr : 0 < γr) {n : ℕ} {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type}
+    {M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ ℝ} {π₁ : St₁ → FinDist ℝ Ar₁}
+    {M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ ℝ} (hA₁ : Adm (roundDomain ℝ) M₁ π₁) (hM₂ : M₂.WF)
+    {who : List (Fin n)} (hne : who ≠ []) {t₂ : St₂} {k : ℕ} (hk : M₂.GoalCountIs who t₂ k)
+    (s : St₁) :
+    (paperLP γh ζ ξ γr η ρ).val (M₁.prodStatic M₂) (RoundModel.staticPolicy π₁) who (s, t₂) =
+      (paperLP γh ζ ξ γr η ρ).val M₁ π₁ who s + ρ * (η * (ξ * Real.logb 2 k)) := by
+  show -Real.logb 2 (((M₁.prodStatic M₂).restLaw (RoundModel.staticPolicy π₁)
+      (M₁.prodStatic M₂).joint (s, t₂)).expect fun rest => (2 : ℝ) ^ (-(ρ *
+        (paperTP γh ζ ξ γr η).val (M₁.prodStatic M₂) (RoundModel.staticPolicy π₁) who (s, t₂)
+          rest))) =
+    -Real.logb 2 ((M₁.restLaw π₁ M₁.joint s).expect fun rest => (2 : ℝ) ^ (-(ρ *
+        (paperTP γh ζ ξ γr η).val M₁ π₁ who s rest))) + _
+  rw [prodStatic_restLaw_joint, FinDist.expect_map]
+  simp only [prodStatic_paperTP hγ0 hγ1 hζ hγr hA₁ hM₂ hne hk, prodStatic_rpow_add,
+    FinDist.expect_mul_const]
+  have hE : 0 < (M₁.restLaw π₁ M₁.joint s).expect fun rest => (2 : ℝ) ^ (-(ρ *
+      (paperTP γh ζ ξ γr η).val M₁ π₁ who s rest)) :=
+    prodStatic_expect_pos (RoundModel.trajRestLaw_isProb hA₁.1 hA₁.2 hA₁.1.joint_joint s)
+      fun _ => Real.rpow_pos_of_pos two_pos _
+  rw [Real.logb_mul hE.ne' (Real.rpow_pos_of_pos two_pos _).ne',
+    Real.logb_rpow two_pos (by norm_num)]
+  ring
+
+/-- **the EMPO paper's aggregate at a state of a static model with one counted human**:
+`P^E = ξ ld k`, `k` the number of the goals that contain the state (`sumForm_sum_static`: the
+goals that contain it have capability 1, the others 0).
+
+* `γh`: the human's discount factor (implicit)
+* `ζ`: the exponent of the capability (implicit)
+* `ξ`: the weight of individual power (implicit)
+* `hγ0`, `hγ1`: `0 < γh` and `γh < 1`
+* `hζ`: `1 < ζ`
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the human's actions, the goal labels
+  (implicit)
+* `M`: the model, with one human (implicit)
+* `π`: the robot's policy (implicit)
+* `hA`: `(M, π)` is an admissible pair of the Round domain
+* `hst`: `M` is static (`IsStatic`)
+* `t`: the state
+
+The result is `(paperPP γh ζ ξ).val M π [0] t = ξ * log₂ (M.goalCount 0 t)`. -/
+private theorem prodStatic_paperPP_static {γh ζ ξ : ℝ} (hγ0 : 0 < γh) (hγ1 : γh < 1)
+    (hζ : 1 < ζ) {St Ar Ah Γ : Type} {M : RoundModel 1 St Ar Ah Γ ℝ} {π : St → FinDist ℝ Ar}
+    (hA : Adm (roundDomain ℝ) M π) (hst : M.IsStatic) (t : St) :
+    (paperPP γh ζ ξ).val M π [0] t = ξ * Real.logb 2 (M.goalCount 0 t) := by
+  obtain ⟨-, h2, h3, -, -, -⟩ := PaperCSatisfies γh hγ0 hγ1
+  have h0 : (0 : ℝ) ^ ζ = 0 := Real.zero_rpow (by linarith)
+  have hI := sumForm_sum_static (φ := fun x : ℝ => x ^ ζ) h2 h3 h0 hA hst 0 t
+  show -Real.logb 2 ([(2 : ℝ) ^ (-(ξ * Real.logb 2 (((M.goals 0).map fun g =>
+      (paperC γh).val M π 0 g t ^ ζ).sum)))].sum) = _
+  rw [hI, Real.one_rpow, mul_one, List.sum_singleton, Real.logb_rpow two_pos (by norm_num)]
+  ring
+
+/-- **the EMPO paper's trajectory-specific power on the one-state trajectory of a static model
+with one counted human**: `T^E = η P^E = η ξ ld k` (`prodStatic_paperPP_static`).
+
+* `γh`: the human's discount factor (implicit)
+* `ζ`: the exponent of the capability (implicit)
+* `ξ`: the weight of individual power (implicit)
+* `γr`: the robot's discount factor (implicit)
+* `η`: the weight of present power (implicit)
+* `hγ0`, `hγ1`: `0 < γh` and `γh < 1`
+* `hζ`: `1 < ζ`
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the human's actions, the goal labels
+  (implicit)
+* `M`: the model, with one human (implicit)
+* `π`: the robot's policy (implicit)
+* `hA`: `(M, π)` is an admissible pair of the Round domain
+* `hst`: `M` is static (`IsStatic`)
+* `t`: the state
+
+The result is `(paperTP γh ζ ξ γr η).val M π [0] t [] = η * (ξ * log₂ (M.goalCount 0 t))`. -/
+private theorem prodStatic_paperTP_static {γh ζ ξ γr η : ℝ} (hγ0 : 0 < γh) (hγ1 : γh < 1)
+    (hζ : 1 < ζ) {St Ar Ah Γ : Type} {M : RoundModel 1 St Ar Ah Γ ℝ} {π : St → FinDist ℝ Ar}
+    (hA : Adm (roundDomain ℝ) M π) (hst : M.IsStatic) (t : St) :
+    (paperTP γh ζ ξ γr η).val M π [0] t [] = η * (ξ * Real.logb 2 (M.goalCount 0 t)) := by
+  show -Real.logb 2 (discSum γr [(2 : ℝ) ^ (-(η * (paperPP γh ζ ξ).val M π [0] t))]) = _
+  rw [prodStatic_paperPP_static hγ0 hγ1 hζ hA hst t]
+  simp only [discSum, List.mapIdx_cons, List.mapIdx_nil, pow_zero, one_mul, List.sum_singleton]
+  rw [Real.logb_rpow two_pos (by norm_num)]
+  ring
+
+/-- **the EMPO paper's long-term power at a state of a static model with one counted human**:
+the law of the trajectories there is the point mass at `[]` (`trajRestLaw_terminal`), so
+`L^E = ρ T^E = ρ η ξ ld k` (`prodStatic_paperTP_static`).
+
+* `γh`: the human's discount factor (implicit)
+* `ζ`: the exponent of the capability (implicit)
+* `ξ`: the weight of individual power (implicit)
+* `γr`: the robot's discount factor (implicit)
+* `η`: the weight of present power (implicit)
+* `ρ`: the weight of trajectory power (implicit)
+* `hγ0`, `hγ1`: `0 < γh` and `γh < 1`
+* `hζ`: `1 < ζ`
+* `St`, `Ar`, `Ah`, `Γ`: the states, the robot's and the human's actions, the goal labels
+  (implicit)
+* `M`: the model, with one human (implicit)
+* `π`: the robot's policy (implicit)
+* `hA`: `(M, π)` is an admissible pair of the Round domain
+* `hst`: `M` is static (`IsStatic`)
+* `t`: the state
+
+The result is `(paperLP γh ζ ξ γr η ρ).val M π [0] t = ρ * (η * (ξ * log₂ (M.goalCount 0 t)))`.
+-/
+private theorem prodStatic_paperLP_static {γh ζ ξ γr η ρ : ℝ} (hγ0 : 0 < γh) (hγ1 : γh < 1)
+    (hζ : 1 < ζ) {St Ar Ah Γ : Type} {M : RoundModel 1 St Ar Ah Γ ℝ} {π : St → FinDist ℝ Ar}
+    (hA : Adm (roundDomain ℝ) M π) (hst : M.IsStatic) (t : St) :
+    (paperLP γh ζ ξ γr η ρ).val M π [0] t = ρ * (η * (ξ * Real.logb 2 (M.goalCount 0 t))) := by
+  show -Real.logb 2 ((M.restLaw π M.joint t).expect fun rest => (2 : ℝ) ^ (-(ρ *
+      (paperTP γh ζ ξ γr η).val M π [0] t rest))) = _
+  rw [RoundModel.trajRestLaw_terminal (hst t), FinDist.expect_pure,
+    prodStatic_paperTP_static hγ0 hγ1 hζ hA hst t, Real.logb_rpow two_pos (by norm_num)]
+  ring
 
 /-- **The EMPO paper's trajectory-specific and long-term power satisfy the corrected forms
-(T8-S), (L4-S), (L4-SC) and (L5-S)** [by hand]: along a play of a product with a static
+(T8-S), (L4-S), (L4-SC) and (L5-S)** [proved in Lean]: along a play of a product with a static
 component, `P` is raised by the same amount `c` at every state, so `T` is raised by `η c`, and
 `L` by `ρ η c`.
 
@@ -775,7 +1244,25 @@ theorem PaperTLCorrected :
       AxiomL4S (paperLP γh ζ ξ γr η ρ) (roundDomain ℝ) ∧
       AxiomL4SC (paperLP γh ζ ξ γr η ρ) (roundDomain ℝ) ∧
       AxiomL5S (paperLP γh ζ ξ γr η ρ) (roundDomain ℝ) := by
-  sorry
+  rintro γh ζ ξ γr η ρ ⟨hγ0, hγ1, hζ, -, hγr, -, -, -⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ M₁ π₁ M₂ π₂ s₁ t₂ rest₁ hA₁ hA₂ hst _ _
+    rw [prodStatic_paperTP (k := M₂.goalCount 0 t₂) hγ0 hγ1 hζ hγr hA₁ hA₂.1
+      (List.cons_ne_nil _ _) (fun h hh => by rw [List.mem_singleton.1 hh]) s₁ rest₁,
+      prodStatic_paperTP_static hγ0 hγ1 hζ hA₂ hst t₂]
+  · intro n St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ M₁ π₁ M₂ who s s' t₂ k hA₁ hM₂ _ _ _ hne hk hlt
+    rw [prodStatic_paperLP hγ0 hγ1 hζ hγr hA₁ hM₂ hne hk s,
+      prodStatic_paperLP hγ0 hγ1 hζ hγr hA₁ hM₂ hne hk s']
+    linarith
+  · intro n St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ M₁ π₁ M₂ who s t₂ n' St₁' Ar₁' Ah₁' Γ₁' St₂' Ar₂' Ah₂'
+      Γ₂' M₁' π₁' M₂' who' s' t₂' k hA₁ hM₂ _ _ _ hne hA₁' hM₂' _ _ _ hne' _ hk hk'
+    rw [prodStatic_paperLP hγ0 hγ1 hζ hγr hA₁ hM₂ hne hk s,
+      prodStatic_paperLP hγ0 hγ1 hζ hγr hA₁' hM₂' hne' hk' s']
+    ring
+  · intro St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ M₁ π₁ M₂ π₂ s₁ t₂ hA₁ hA₂ hst _
+    rw [prodStatic_paperLP (k := M₂.goalCount 0 t₂) hγ0 hγ1 hζ hγr hA₁ hA₂.1
+      (List.cons_ne_nil _ _) (fun h hh => by rw [List.mem_singleton.1 hh]) s₁,
+      prodStatic_paperLP_static hγ0 hγ1 hζ hA₂ hst t₂]
 
 /-- **The EMPO paper's long-term power fails (L2b)** [a sketch; stated, not claimed]: a branch
 of probability `ε` with many humans of power `0` moves `E 2^(−ρT)` by an unbounded amount, and
@@ -787,9 +1274,120 @@ def PaperL2bFails : Prop :=
   ∀ γh ζ ξ γr η ρ : ℝ, PaperRange γh ζ ξ γr η ρ →
     ¬ AxiomL2b (paperTP γh ζ ξ γr η) (paperLP γh ζ ξ γr η ρ) (roundDomain ℝ)
 
-/-- **The EMPO paper's long-term power fails (L3b)** [a sketch; stated, not claimed]: two
-trajectories of the same probability `z` and different values of `T`; that the four laws are
-realised is not checked.
+/-! The EMPO paper's objects in the models `M(q)` (step W16 of `notes/phase-a-ptl-findings.md`,
+Section 5.5), for `paperL3bFails`. -/
+
+/-- **The EMPO paper's individual power in `M(q)`**: for `0 ≤ q ≤ 1`, the human `0` has the
+power 1 at `r` and `c` (the profile `{1, 1}`, `ld (1 + 1)`) and 0 at `d` (the profile `{1, 0}`,
+`ld (1 + 0^ζ)`), by `l3bModel_capProfile` with (C2a) and (C3) of `paperC`.
+
+* `γh`: the human's discount factor (implicit)
+* `ζ`: the exponent of the capability (implicit)
+* `hγ0`: `0 < γh`
+* `hγ1`: `γh < 1`
+* `hζ`: `1 < ζ`
+* `q`: the probability of the move from `r` to `c` (implicit)
+* `hq0`: `0 ≤ q`
+* `hq1`: `q ≤ 1`
+* `x`: the state
+
+The result is `I^E_0(x) = if x = d then 0 else 1` in `l3bModel ℝ q` under `unitPolicy`. -/
+private theorem l3bPaperIP {γh ζ : ℝ} (hγ0 : 0 < γh) (hγ1 : γh < 1) (hζ : 1 < ζ) {q : ℝ}
+    (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (x : L3bState) :
+    (paperIP γh ζ).val (l3bModel ℝ q) unitPolicy 0 x = if x = .d then 0 else 1 := by
+  obtain ⟨-, h2, h3, -, -, -⟩ := PaperCSatisfies γh hγ0 hγ1
+  obtain ⟨cap, capd⟩ := l3bModel_capProfile h2
+    ((ReadingRelationsC ℝ (roundDomain ℝ) (paperC γh)).2.2.2.1 h3) hq0 hq1
+  show Real.logb 2 (((l3bModel ℝ q).goals 0).map
+    fun g => ((paperC γh).val (l3bModel ℝ q) unitPolicy 0 g x) ^ ζ).sum = _
+  rw [sum_goals_eq_capProfile (paperC γh) (l3bModel ℝ q) unitPolicy 0 x fun c => c ^ ζ]
+  split_ifs with hx
+  · rw [hx, capd]
+    simp [Real.zero_rpow (by linarith : ζ ≠ 0)]
+  · rw [cap x hx]
+    norm_num
+
+/-- **The EMPO paper's aggregate in `M(q)`**: for `0 ≤ q ≤ 1` and the one counted human `0`,
+`P^E = ξ I^E` (`tforms_paperPP_single`): `ξ` at `r` and `c`, 0 at `d`.
+
+* `γh`: the human's discount factor (implicit)
+* `ζ`: the exponent of the capability (implicit)
+* `ξ`: the weight of individual power (implicit)
+* `hγ0`: `0 < γh`
+* `hγ1`: `γh < 1`
+* `hζ`: `1 < ζ`
+* `q`: the probability of the move from `r` to `c` (implicit)
+* `hq0`: `0 ≤ q`
+* `hq1`: `q ≤ 1`
+* `x`: the state
+
+The result is `P^E(x) = if x = d then 0 else ξ` in `l3bModel ℝ q` under `unitPolicy`, with
+`who = [0]`. -/
+private theorem l3bPaperPP {γh ζ ξ : ℝ} (hγ0 : 0 < γh) (hγ1 : γh < 1) (hζ : 1 < ζ) {q : ℝ}
+    (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (x : L3bState) :
+    (paperPP γh ζ ξ).val (l3bModel ℝ q) unitPolicy [0] x = if x = .d then 0 else ξ := by
+  rw [tforms_paperPP_single, l3bPaperIP hγ0 hγ1 hζ hq0 hq1]
+  split_ifs <;> ring
+
+/-- **The EMPO paper's trajectory-specific power on the two plays of `M(q)`** (Section 5.5 of the
+note): for `0 ≤ q ≤ 1`, with `a = 2^(−ηξ)`, `X = T^E(r, [c]) = −ld (a + γ_r a)` and
+`Y = T^E(r, [d]) = −ld (a + γ_r)`, the same for every `q`.
+
+* `γh`: the human's discount factor (implicit)
+* `ζ`: the exponent of the capability (implicit)
+* `ξ`: the weight of individual power (implicit)
+* `γr`: the robot's discount factor (implicit)
+* `η`: the weight of present power (implicit)
+* `hγ0`: `0 < γh`
+* `hγ1`: `γh < 1`
+* `hζ`: `1 < ζ`
+* `q`: the probability of the move from `r` to `c` (implicit)
+* `hq0`: `0 ≤ q`
+* `hq1`: `q ≤ 1`
+
+The result is the conjunction of the two equations, in `l3bModel ℝ q` under `unitPolicy` with
+`who = [0]`. -/
+private theorem l3bPaperTP {γh ζ ξ γr η : ℝ} (hγ0 : 0 < γh) (hγ1 : γh < 1) (hζ : 1 < ζ)
+    {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) :
+    (paperTP γh ζ ξ γr η).val (l3bModel ℝ q) unitPolicy [0] .r [.c] =
+        -Real.logb 2 ((2 : ℝ) ^ (-(η * ξ)) + γr * (2 : ℝ) ^ (-(η * ξ))) ∧
+      (paperTP γh ζ ξ γr η).val (l3bModel ℝ q) unitPolicy [0] .r [.d] =
+        -Real.logb 2 ((2 : ℝ) ^ (-(η * ξ)) + γr) := by
+  have hP := l3bPaperPP (ξ := ξ) hγ0 hγ1 hζ hq0 hq1
+  constructor
+  · show -Real.logb 2 (discSum γr ([(paperPP γh ζ ξ).val (l3bModel ℝ q) unitPolicy [0] .r,
+      (paperPP γh ζ ξ).val (l3bModel ℝ q) unitPolicy [0] .c].map
+        fun x => (2 : ℝ) ^ (-(η * x)))) = _
+    simp [hP, discSum]
+  · show -Real.logb 2 (discSum γr ([(paperPP γh ζ ξ).val (l3bModel ℝ q) unitPolicy [0] .r,
+      (paperPP γh ζ ξ).val (l3bModel ℝ q) unitPolicy [0] .d].map
+        fun x => (2 : ℝ) ^ (-(η * x)))) = _
+    simp [hP, discSum]
+
+/-- **The EMPO paper's long-term power at `r` in `M(q)`** (Section 5.5 of the note): the law of
+the rest of the trajectory is `[c]` with weight `q` and `[d]` with `1 − q` (`l3bModel_restLaw`),
+so `L^E(r) = −ld (q 2^(−ρX) + (1 − q) 2^(−ρY))` with `X = T^E(r, [c])` and `Y = T^E(r, [d])`.
+
+* `γh`, `ζ`, `ξ`, `γr`, `η`, `ρ`: the parameters of `paperLP`
+* `q`: the probability of the move from `r` to `c`
+
+The result is that equation, in `l3bModel ℝ q` under `unitPolicy` with `who = [0]`. -/
+private theorem l3bPaperLP (γh ζ ξ γr η ρ q : ℝ) :
+    (paperLP γh ζ ξ γr η ρ).val (l3bModel ℝ q) unitPolicy [0] .r =
+      -Real.logb 2 (q * (2 : ℝ) ^ (-(ρ * (paperTP γh ζ ξ γr η).val (l3bModel ℝ q) unitPolicy
+          [0] .r [.c])) +
+        (1 - q) * (2 : ℝ) ^ (-(ρ * (paperTP γh ζ ξ γr η).val (l3bModel ℝ q) unitPolicy
+          [0] .r [.d]))) := by
+  show -Real.logb 2 (((l3bModel ℝ q).restLaw unitPolicy (l3bModel ℝ q).joint .r).expect
+    fun rest => (2 : ℝ) ^ (-(ρ * (paperTP γh ζ ξ γr η).val (l3bModel ℝ q) unitPolicy [0] .r
+      rest))) = _
+  rw [l3bModel_restLaw]
+  simp [FinDist.expect]
+
+/-- **The EMPO paper's long-term power fails (L3b)** [proved in Lean as `paperL3bFails`;
+`notes/phase-a-ptl-findings.md`, Section 5.5]: two trajectories of the same probability `z` and
+different values of `T`; the four laws are realised in the models `M(1/4)` and `M(3/4)`
+(`l3bModel`).
 
 The claim has no parameters; inside it, for all parameters in the paper's ranges (`PaperRange`),
 its conclusion is that `paperLP` fails (L3b) with `paperTP` on the Round domain over ℝ. -/
@@ -797,29 +1395,33 @@ def PaperL3bFails : Prop :=
   ∀ γh ζ ξ γr η ρ : ℝ, PaperRange γh ζ ξ γr η ρ →
     ¬ AxiomL3b (paperTP γh ζ ξ γr η) (paperLP γh ζ ξ γr η ρ) (roundDomain ℝ)
 
-/-! ### Implications between readings
+/-- **`PaperL3bFails` holds** [proved in Lean; `notes/phase-a-ptl-findings.md`, Section 5.5]: in
+the models `M(1/4)` and `M(3/4)` (`l3bModel`) the values `X = T^E(r, [c]) = −ld (a + γ_r a)` and
+`Y = T^E(r, [d]) = −ld (a + γ_r)`, `a = 2^(−ηξ) < 1`, do not depend on `q`, and `Y < X`; so
+`L^E(q) = −ld (q 2^(−ρX) + (1 − q) 2^(−ρY))` is smaller at `q = 1/4` than at `q = 3/4`, which
+(L3b) forbids (`l3bCore`).
 
-Proved by unfolding the definitions: the premises of the weaker statement give those of the
-stronger, except where a hypothesis of the domain is named. -/
-
-section Relations
-
-variable (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-
-/-- **(T1a) implies (T1b) on the Round domain** [by hand]: a trajectory of positive probability
-under a policy of the robot and the believed behaviour without a goal is a possible one.
-
-* `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
-* `P`: the object of present aggregate power on the Round domain
-* `T`: the object of trajectory-specific aggregate power on the Round domain
-
-The result: for every `P` and `T` on the Round domain over `K`, (T1a) gives (T1b). -/
-theorem ReadingRelationsTFirst :
-    ∀ (P : RoundPPObject K) (T : RoundTPObject K),
-      AxiomT1a P T (roundDomain K) → AxiomT1b P T (roundDomain K) := by
-  sorry
-
-end Relations
+It has no parameters; the result is `PaperL3bFails`. -/
+theorem paperL3bFails : PaperL3bFails := by
+  rintro γh ζ ξ γr η ρ ⟨hγ0, hγ1, hζ, hξ, hr0, -, hη, hρ⟩ hL3
+  obtain ⟨hX₁, hY₁⟩ := l3bPaperTP (ξ := ξ) (γr := γr) (η := η) hγ0 hγ1 hζ
+    (q := 1 / 4) (by norm_num) (by norm_num)
+  obtain ⟨hX₃, hY₃⟩ := l3bPaperTP (ξ := ξ) (γr := γr) (η := η) hγ0 hγ1 hζ
+    (q := 3 / 4) (by norm_num) (by norm_num)
+  refine l3bCore (hX₃.trans hX₁.symm) (hY₃.trans hY₁.symm) ?_ hL3
+  rw [l3bPaperLP, l3bPaperLP, hX₁, hY₁, hX₃, hY₃]
+  -- `a = 2^(−ηξ) < 1` gives `Y < X`, so `A = 2^(−ρX) < B = 2^(−ρY)`
+  have ha0 : 0 < (2 : ℝ) ^ (-(η * ξ)) := Real.rpow_pos_of_pos two_pos _
+  have ha1 : (2 : ℝ) ^ (-(η * ξ)) < 1 :=
+    Real.rpow_lt_one_of_one_lt_of_neg one_lt_two (neg_neg_of_pos (mul_pos hη hξ))
+  have hYX : -Real.logb 2 ((2 : ℝ) ^ (-(η * ξ)) + γr) <
+      -Real.logb 2 ((2 : ℝ) ^ (-(η * ξ)) + γr * (2 : ℝ) ^ (-(η * ξ))) :=
+    neg_lt_neg (Real.logb_lt_logb one_lt_two (by positivity) (by nlinarith))
+  have hAB := Real.rpow_lt_rpow_of_exponent_lt one_lt_two (neg_lt_neg (mul_lt_mul_of_pos_left
+    hYX hρ))
+  have hA : 0 < (2 : ℝ) ^ (-(ρ * -Real.logb 2 ((2 : ℝ) ^ (-(η * ξ)) +
+      γr * (2 : ℝ) ^ (-(η * ξ))))) := Real.rpow_pos_of_pos two_pos _
+  refine neg_lt_neg (Real.logb_lt_logb one_lt_two (by positivity) ?_)
+  linarith
 
 end SafeAgents

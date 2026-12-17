@@ -158,7 +158,10 @@ the docstring says), (P6a), and (P7a) with `x₂ − x₁ = 1/ξ` (`2 f(x₂) = 
 (P1b) fails: `staticCountsModel (1)` and `(1, 1)` realise `{0}` and `{0, 0}` (power `ld 1 = 0`),
 which have the same relative frequencies, with `P^E = 0` and `−ld 2 = −1`; the docstring's
 `ξ x` and `ξ x − 1` at `x = 0`. (P8o) fails: for one human `P^E = −ld 2^(−ξ I) = ξ I`, so (P8o)
-for `P^E` gives (I7o) for `I^E` (`ξ > 0`), which `PaperIFails` refutes. Lean: W12.
+for `P^E` would give (I7o) for `I^E` (`ξ > 0`) on one-human models. *Repaired* (S3PB, in Lean):
+`¬ AxiomI7o` in `PaperIFails` names no one-human witness, so the step does not follow from it as
+stated; the proof computes directly: on `B` and on `B × B`, `P^E = ξ ld(1 + γ_h^ζ) > 0`, and
+(P8o) would need `x = 2x` with `x > 0`. Lean: W12.
 
 ### 3.7 `PaperPCorrected`: holds as stated [by hand]
 
@@ -488,12 +491,16 @@ the main session [by hand]). (L-RA), risk aversion: a spread of the law of `T` t
 mean strictly lowers `L`. `λ E T` is unchanged by such a spread; for `ρ < 0`, `2^(−ρT)` is
 convex, so `E 2^(−ρT)` and with it `λ ld E 2^(−ρT)` rise; for `ρ > 0`, `2^(−ρT)` is convex, so
 `E 2^(−ρT)` rises and `−λ ld E 2^(−ρT)` falls. So (L-RA) holds for the third form only (a weak
-reading, "does not raise", keeps the first form too, and stands beside it as (L-RAw)). (L-T4),
+reading, "does not raise", keeps the first form too, and stands beside it as (L-RAw)), for
+`λ > 0`, which (L2a) forces (`L` rises with `T`). *Repaired* (S3PS, in Lean, `LSelect.lean`): the
+forms ask only `λ ≠ 0`, and for `λ < 0` the second form meets (L-RA) and the third fails it; and
+(L-RA), (L-RAw) exclude a form only where a spread is realised. (L-T4),
 the analogue of (T4a): raising the value of `T` on a branch of probability `p < 1` from `y₀` to
 `y` raises `L` by an amount bounded in `y ≥ y₀` (one-sided: as `y → −∞` the third form tends to
 `−∞`). The first form rises by `λ p (y − y₀)`, the second tends to `∞` with `y`; the third tends
 to `−λ ld` of the weighted sum over the other branches, a bounded rise. So (L-T4)
-holds for the third form only. The first theorem of L is stated as the disjunction (point 3), and
+holds for the third form only (any `λ ≠ 0`; the exclusion needs a branch with realised values above
+every bound). The first theorem of L is stated as the disjunction (point 3), and
 beside it with (L-RA) or (L-T4) added, concluding the third form.
 
 ### 6.5 New statements proposed (for review)
@@ -522,30 +529,30 @@ trial.
 | Step | Declarations | Needs | Lines |
 |---|---|---|---|
 | W1 | `prodPolicy_isPolicy` | – | 20 |
-| W2 | `restLaw_congr` (equal step laws), `addHuman_restLaw` (bystander) | – | 70 |
-| W3 | `isPlay_of_restLaw_pos`; `ReadingRelationsTFirst` (to the library) | – | 70 |
-| W4 | two-state laws under `joint`, plays, `valueLaw` of a point mass | W1 | 90 |
-| W5 | `FindingP5aEmpty`, `FindingT7cEmpty`, `FindingL4bEmpty` (to the library) | – | 80 |
-| W6 | `ConflictP8Coverage`, `ConflictP8CoverageArch` (core facts factored) | W1 | 180 |
-| W7 | `discSum` lemmas; the five findings of 4.1, 4.2, 4.4, 4.5 (to the library) | W1, W4 | 280 |
-| W8 | `Duration.FindingTicks` (to the library) | – | 60 |
+| W2 | `restLaw_congr` (equal step laws), `addHuman_restLaw` (bystander) [proved] | – | 200 |
+| W3 | `isPlay_of_restLaw_pos`; `ReadingRelationsTFirst` (to the library) [proved] | – | 100 |
+| W4 | two-state laws under `joint`, plays, `valueLaw` of a point mass [proved] | W1 | 116 |
+| W5 | `FindingP5aEmpty`, `FindingT7cEmpty`, `FindingL4bEmpty` (library) [proved] | – | 82 |
+| W6 | `ConflictP8Coverage`, `ConflictP8CoverageArch` (core facts factored) [proved] | W1 | 210 |
+| W7 | `discSum` lemmas; the five findings of 4.1, 4.2, 4.4, 4.5 (library) [proved] | W1, W4 | 480 |
+| W8 | `Duration.FindingTicks` (to the library) [proved] | – | 80 |
 | W9 | `staticCountsModel` with `_wf`, `_isStatic`, `_goalCount` | – | 80 |
-| W10 | `ldSumPP` lemmas of 3.3, `paperIP_addHuman` (trial) | W2 | 220 |
-| W11 | `FindingPPExpCounter`, `FindingP5eExcludesCounter` (trial) | W5, W9, W10 | 150 |
-| W12 | `PaperPSatisfies`, `PaperPFails` (trial) | W9, W10 | 90 |
-| W13 | `paperIP_prodStatic`, `PaperPCorrected` (trial) | – | 110 |
-| W14 | values at terminal states (5.1); `PaperTLFail`, `PaperTLTerminal` (trial) | W1, W4 | 160 |
-| W15 | `prodStatic_restLaw` (library); `PaperTLCorrected` (trial) | W13 | 170 |
-| W16 | `M(q)`, `ConflictL3bRaises` (library); `PaperL3bFails` as a theorem (trial) | – | 200 |
+| W10 | `ldSumPP` lemmas of 3.3, `paperIP_addHuman` (trial) [proved] | W2 | 460 |
+| W11 | `FindingPPExpCounter`, `FindingP5eExcludesCounter` (trial) [proved] | W5, W9, W10 | 250 |
+| W12 | `PaperPSatisfies`, `PaperPFails` (trial) [proved] | W9, W10 | 185 |
+| W13 | `paperIP_prodStatic`, `PaperPCorrected` (trial) [proved] | – | 155 |
+| W14 | values at terminal states (5.1); `PaperTLFail`, `PaperTLTerminal` [proved] | W1, W4 | 346 |
+| W15 | `prodStatic_restLaw` (library); `PaperTLCorrected` (trial) [proved] | W13 | 480 |
+| W16 | `M(q)`, `ConflictL3bRaises` (library); `paperL3bFails` (trial) [proved] | – | 550 |
 | W17 | `M(n, k, ε)`, limits; `PaperL2bFails` as a theorem (trial; optional) | W1 | 400 |
-| W18 | `FindingT8bForms` as decided (point 1; library) | W1 | 150 |
+| W18 | `FindingT8bForms` as decided (point 1; library); ruling 112 [proved] | W1 | 1217 |
 | X1 | shift lemma (`Steps.lean`) | F3 | 80 |
-| X2 | translation step (`Steps.lean`) | F3 | 200 |
-| X3 | `addHuman_wf` proved (its trial statement), to the library | – | 120 |
-| X4 | `n`-human profile model | X3 | 280 |
+| X2 | translation step (`Translation.lean`) [proved] | F3 | 357 |
+| X3 | `addHuman_wf` proved (its trial statement), to the library [proved] | – | 59 |
+| X4 | `n`-human profile model (`ProfileN.lean`) [proved] | X3 | 995 |
 | X5 | `FirstTheoremPOne` and proof | X1, W9 | 150 |
 | X6 | the two forms and the two candidates of 6.2 | X2, X4, X5 | 600 |
-| X7 | chain model with side goals | X4 | 300 |
+| X7 | chain model with side goals (`Chain.lean`) [proved] | X4 | 873 |
 | X8 | `FirstTheoremTRound` | X1, X2, X6, X7 | 600 |
 | X9 | lottery model | X7 | 300 |
 | X10 | `FirstTheoremLRound` | X1, X8, X9 | 450 |
@@ -556,6 +563,158 @@ X6, X7, X8, X9, X10 in that order. W17 is optional. New theorems and forms (`Con
 the repaired `FindingT8bForms`, the first theorems and their forms, the two claims made theorems)
 wait for their review (rule 37); helper lemmas and the proofs of the existing statements do
 not.
+
+**Status of W4, W7 and W14** (17 December 2026) [proved in Lean, standard axioms only], in the
+new file `SafeAgents/Power/Axioms/TForms.lean` (imported by `SafeAgents/Power.lean`), and for
+what names the paper's objects in `Trial/Power/Axioms/Findings.lean`. W4:
+`twoStateModel_stepLaw_joint`, `twoStateModel_restLaw_joint` and the same at `(s, s)` of a
+product (`twoStateModel_prod_stepLaw_joint`, `twoStateModel_prod_restLaw_joint`): `joint` is the
+point mass on `[()]`, as under every goal, so the laws of U2 apply; the plays
+`twoStateModel_isPlay` (`s, [t]`) and `twoStateModel_prod_isPlay` (`(s, s), [(t, t)]`); and
+`valueLaw_pure`. W7: `discSum_nil`, `discSum_cons`, `discSum_singleton`,
+`discSum_append_singleton`, `discSum_nonneg`; the five findings of 4.1, 4.2, 4.4 and 4.5, moved
+with their statements unchanged and their docstrings changed only in status (in
+`FindingT7aExcludesFirst` the remark on the other forms is tagged [by hand]); the trial copies
+are deleted. The private helpers `tforms_pp_zero` (`P = 0` at the four states of `A` and
+`A × A`, from (C3w), (I1a), (P1a) and (P8a), `SameHorizon` from `twoStateModel_oneShotAt`) and
+`tforms_tpAt_zero` (both plays realise `(0, 0)`), over any ordered field, serve 4.1 and 4.2. In
+`FindingT4aForms` the second form is bounded through `ld(S + a) ≥ ld a` with `S ≥ 0`
+(`discSum_nonneg`), so `xs ≠ []` is not needed. W14, library: `RoundModel.prod_terminal_of_left`,
+`RoundModel.prod_goalCount` (the pair goals that contain a pair number `k₁ k₂`),
+`RoundModel.sum_ite_target`, `RoundModel.goalCount_pos` (by coverage) and
+`RoundModel.expect_restLaw_terminal`; trial, private: `tforms_paperC_terminal`,
+`tforms_paperIP_terminal` (`I^E = ld k` at a terminal state, for `ζ ≠ 0`),
+`tforms_paperPP_single` (`P^E = ξ I^E` for one counted human), `tforms_paperTP_nil`
+(`T^E(s, []) = η P^E`) and `tforms_paperLP_terminal` (`L^E = ρ T^E(s, [])`); `PaperTLFail` and
+`PaperTLTerminal` are proved in place, their docstrings changed only in status. Of `PaperRange`
+they use `γ_r > 0` and `ρ > 0` (`PaperTLFail`) and `ζ ≠ 0` (`PaperTLTerminal`). The line counts
+include the docstrings of ruling 102.
+
+**Status of W2, W3, W5, W10, W11 and W12** (17 December 2026) [proved in Lean, standard axioms
+only]. W2 and W3, in the new file `SafeAgents/Power/Axioms/RestLaw.lean` (imported by
+`SafeAgents/Power.lean`): `RoundForm.restLawAux_congr` and `RoundForm.restLaw_congr` (two round
+forms with the same terminal states, the same rank at the start and, at every non-terminal state,
+the same step law as a finitely supported measure have the same law of the rest);
+`RoundModel.addHuman_restLaw` (adding a human keeps the law of the rest if the new joint law, cut
+to the old humans, is the old one at every non-terminal state), with `addHuman_restLaw_cond` and
+`addHuman_restLaw_joint` for the laws that `KeepsOldBehaviour` fixes;
+`RoundModel.restLawAux_isPlay` and `RoundModel.isPlay_of_restLaw_pos`, stated for every joint law
+`ν` with `IsJoint` (4.6 uses it for `joint`). `ReadingRelationsTFirst` and the three findings of
+3.2 are moved to `SafeAgents/Power/Axioms/Findings.lean` with their statements unchanged and their
+docstrings changed only in status; the trial copies are deleted. W10, in the new trial file
+`Trial/Power/Axioms/PaperP.lean`: `ldSumPP_ppAt`, `ldSumPP_ppIncreasing` and
+`ldSumPP_axiomP0a`, `…P1a`, `…P2a`, `…P3a`, `…P3b`, `…P4a`, `…P5e`, `…P6a`, `…P7a`, with the
+hypotheses on `f` of 3.3 (positive; strictly decreasing and continuous for (P2a); strictly convex
+for (P6a); `2 f(x₂) ≤ f(x₁)` at some `x₁ < x₂` for (P7a); every shift a positive factor for
+(P5e); limit 0 at `+∞` for (P4a), there with `I = paperIP γh ζ`); `paperC_addHuman` and
+`paperIP_addHuman` (from `addHuman_restLaw_cond`). W11 and W12: the four statements are proved in
+place, their docstrings changed only in status, through the helpers `paperP_…` of `PaperP.lean`:
+the static models of W9 give `I^E = ld k` (`paperP_paperIP_staticCounts`), and
+`paperP_not_ppExpForm`, `paperP_not_axiomP5e` and `paperP_not_axiomP1b` follow 3.4 to 3.6. For
+(P8o) the step through (I7o) in 3.6 is not used as it stands: `¬ AxiomI7o` in `PaperIFails` does
+not say that the counter-example has one human, and (P8o) speaks of one-human models only.
+`paperP_not_axiomP8o` computes instead, on `B` and on `B × B` (both one-shot at the start),
+`P^E = ξ ld(1 + γ_h^ζ) > 0`, so that (P8o) would ask `x = 2x` with `x > 0`. Of the ranges,
+`FindingPPExpCounter` uses `0 < γh < 1` (through `PaperCSatisfies`, for (P5a)),
+`FindingP5eExcludesCounter` none, `PaperPSatisfies` `ξ > 0`, and `PaperPFails`, for (P8o) only,
+`γh > 0`, `ζ > 1` and `ξ > 0`. The line counts include the docstrings of ruling 102.
+
+**Status of W18 and of rulings 110 and 112** (17 December 2026) [proved in Lean, standard axioms
+only]. In the new file `SafeAgents/Power/Axioms/T8b.lean` (imported by `SafeAgents/Power.lean`):
+`FindingT8bForms` is moved there as a claim (`def … : Prop`) with its statement unchanged and its
+docstring changed in status, and disproved (`not_findingT8bForms`) on the counter-model of 4.3
+(`t8bP`; `t8bT`, of the first form with `λ = 1`, `γ_r = 1/2`; the chain `t8bChain` without a
+horizon; `staticCountsModel`); the trial copy is deleted. Beside it the repaired claims: (a)
+`FindingT8bFormsCIP`, with (C2a), (C3w), (I1a) and (P1a) added, through the static one-state
+model `t8bAt M s` with the goal memberships of `s` (the step of 4.3, with one state in place of
+two), which makes `P` add at every pair of terminal states (`t8b_ppAddsTerminal`); (b)
+`FindingT8bFormsPAdd`, with that additivity (`PPAddsTerminal`) in place of (P8a). The readings
+`AxiomT8bh` (in `T.lean`) and `AxiomL5bh` (in `L.lean`) stand beside (T8b) and (L5b), which imply
+them. The verdicts: with (P8a) all three forms of Proposition 5 meet (T8b-h)
+(`FindingT8bhForms`); with (T8b-h) all three forms of Proposition 6 meet (L5b-h)
+(`FindingL5bhForms`), and with (T8b) they meet (L5b) (`FindingL5bForms`); so neither reading
+separates the forms. The paper's `paperTP` and `paperLP` meet both (`PaperT8bh`, in the new trial
+file `Trial/Power/Axioms/PaperT8b.lean`, from `PaperTLTerminal`). Ruling 112: `SpreadsLaw`,
+`AxiomLRA`, `AxiomLRAw` and `AxiomLT4` in `L.lean`, read on the realised laws; the verdicts in the
+new file `SafeAgents/Power/Axioms/LSelect.lean`. (L-RA) and (L-RAw) are vacuous where no spread
+of a realised law is itself realised, so the exclusions assume one. The forms allow every
+`λ ≠ 0`, and the sign decides: the first form meets (L-RAw) and fails (L-RA)
+(`FindingLRAFirst`); the second meets (L-RA) for `λ < 0`, and (L-RAw) only for `λ < 0`
+(`FindingLRASecond`); the third meets (L-RA) for `λ > 0`, and (L-RAw) only for `λ > 0`
+(`FindingLRAThird`). So "(L-RA) holds for the third form only" (6.4) is false as worded; it holds
+for the forms with `λ > 0`, and so does "(L-RAw) for the first and third". (L-T4) is read as
+`|v − v₀| ≤ B` for `y ≥ y₀`: the third form meets it for every `λ ≠ 0` (`FindingLT4Third`), and
+it excludes the first and second where a branch takes values beyond every bound
+(`FindingLT4Forms`). The line counts include the docstrings of ruling 102.
+
+**Status of X2, X3, X4 and X7** (17 December 2026) [proved in Lean, standard axioms only]. X2,
+in the new file `SafeAgents/Axiomatics/Translation.lean` (imported by
+`SafeAgents/Axiomatics.lean`): `translation_affine_or_exp`, the translation step of 6.2 (`f`
+continuous and strictly increasing on `[0, ∞)` with `f(y + t) = A(t) f(y) + B(t)` for all
+`y, t ≥ 0` is `a y + b` with `a > 0`, or `a e^(r y) + b` with `a r > 0`);
+`translation_affine_or_exp_of_dense`, with the relation for a dense set of shifts `c > 0` only,
+as step (5) uses it; and `translation_affine_or_exp_of_ld`, for the shifts `c ld k`, `k ≥ 1`. The
+proof differs from the sketch at one point: with `p = B(t₀)/(1 − A(t₀))` the multiplier
+`E(t) = (f(t) − p)/(f(0) − p)` is multiplicative and `E(t) = E(t/2)² > 0`, and F3 on `ln E` gives
+the exponential. X3: `RoundModel.addHuman_wf` is proved and moved to
+`SafeAgents/Models/Domains/Operations.lean` with its statement unchanged and its docstring changed
+only in status; the trial copy is deleted. X4, in the new file
+`SafeAgents/Power/Axioms/ProfileN.lean`: `profileNModel` (R3 for `n + 1` humans, 6.1) with
+`profileNModel_capProfile` (the profile `1 ::ₘ vss h` on `V₀`), `profileNModel_ip_realised`
+(every family of powers in `[0, ∞)` at the root) and `profileN_ppAt` (every non-empty finite
+multiset of `[0, ∞)` is a realised profile, `PPAt`); the bystander `RoundModel.addBystander M a k`
+(`addHuman` with the menu `[a]` and `k` goals of all states), with `addBystander_wf` (from X3),
+`addBystander_keepsOld`, the old capabilities and powers kept, and the power `λ ld k` of the
+bystander; `profileN_realised` puts them together. The bystander's power is `λ ld k`, not any
+value: in a fixed model its believed behaviour is that of the old humans, so its capabilities
+take finitely many values [by hand]; these powers are unbounded, as (P4a) needs.
+`KeepsOldBehaviour` asks the image under `List.take n` at every state, the terminal ones
+included, so `addBystander_keepsOld` asks that the laws of the model charge lists of length `n`
+only; at a model whose laws charge a longer list somewhere no addition keeps the old behaviour,
+and (P4a) holds there vacuously [by hand]. X7, in the new file
+`SafeAgents/Power/Axioms/Chain.lean`: `chainModel` (the nodes `0, …, L`; at the node `u` the side
+branches of the entries of `vss u`; under a side goal of the node `u` the human 0 takes its branch
+at `u` and quits elsewhere, under a final goal `{node L}` it quits), with `chainModel_isPlay`,
+`chainModel_restLaw_joint` (the play along the chain has probability 1 under `joint`),
+`chainModel_tpAt` (`TPAt` and `TPAtProb` for every `P` and `T`), `chainModel_ip`,
+`chainModel_ip_last` and `chain_realised`: where `I` has the form of `IPLogForm`, every family
+`xs u h ≥ 0` at the nodes `u < L` is realised along the play, and at the last node, terminal, the
+power of `h` is `λ ld (1 + j_h)` for any `j_h ≥ 0`. The entries lie in `[0, γ_C]`: an entry 1
+needs a goal of all states, which would count at every node. The line counts include the
+docstrings of ruling 102.
+
+**Status of W6, W8, W13, W15 and W16** (17 December 2026) [proved in Lean, standard axioms only].
+W6, in `SafeAgents/Power/Axioms/Conflicts.lean`: `conflictP8CoreFacts` (from the profiles of `B`,
+`X`, `B × B`, `B × X`: the same power of `B` and `X` at `s`, different powers of `B × B` and `B × X`
+at `(s, s)`), shared by `conflictI7Core` (its proof now goes through it) and the new core
+`conflictP8Core` (with (P1a), the monotonicity part of (P2a) for the one counted human and (P8o));
+the private `conflictP8EqOfC4a` and `conflictP8EqOfC1a` give the two equalities of the core lemmas
+from (C4a) and from (C1a), for all four conflicts. `ConflictP8Coverage` and `ConflictP8CoverageArch`
+are moved there with their statements unchanged and their docstrings changed only in status; the
+trial copies are deleted. W8, in `SafeAgents/Power/Axioms/Duration.lean`: `Duration.FindingTicks`,
+through the private `findingTicks_normalForm` (a value of `T` realised at a sequence with durations
+in ℕ is realised, the same, at its tick sequence), moved with its statement unchanged and its
+docstring changed only in status; `Trial/Power/Axioms/Duration.lean` keeps only its overview. W13,
+in the trial: `paperIP_prodStatic` (in `M₁.prodStatic M₂` under the static policy, `I^E(s, t₂) =
+I^E(s) + ld k`, `k` the number of goals of the human that contain `t₂`), through the private
+`prodStatic_ldSumIP`; the private `prodStatic_paperPP` (`P^E` gains `ξ ld k`); `PaperPCorrected` is
+proved in place. W15: in the new file `SafeAgents/Power/Axioms/ProdStatic.lean` (imported by
+`SafeAgents/Power.lean`), `prodStatic_stepLaw_fst`, `prodStatic_restLawAux`, `prodStatic_restLaw`
+(from `(x, t₂)` the law of the rest is that of `M₁` from `x`, each state paired with `t₂`),
+`prodStatic_restLaw_joint` and `prodStatic_restLaw_cond`; `restLaw_congr` is not needed, the types
+of states being different. In the trial, private: `prodStatic_discSum_mul`, `…_discSum_pos`,
+`…_expect_pos`, `…_rpow_add`, `prodStatic_paperTP` (`T^E` gains `η ξ ld k`), `prodStatic_paperLP`
+(`L^E` gains `ρ η ξ ld k`) and their values in the static model (`prodStatic_paperPP_static`,
+`…_paperTP_static`, `…_paperLP_static`); `PaperTLCorrected` is proved in place. W16, in
+`Conflicts.lean`: `L3bState`, `L3bGoal`, `l3bTarget`, `l3bModel` (`M(q)` of 5.5), `l3bModel_wf`,
+`…_adm`, `…_isPlay`, `…_restLaw`, `…_valueLaw`, `…_capProfile`, `…_lpAt`, the core `l3bCore` (with
+`X`, `Y` the same in `M(1/4)` and `M(3/4)`, `L(1/4) < L(3/4)` contradicts (L3b)) and the new
+statement `ConflictL3bRaises` of 6.5, proved; of (I2a), (P2a) and (T2a), stated in full, only the
+monotonicity parts are used. In the trial: `theorem paperL3bFails : PaperL3bFails`, through the
+private `l3bPaperIP`, `l3bPaperPP`, `l3bPaperTP` (`X = −ld(a + γ_r a)`, `Y = −ld(a + γ_r)`, `a =
+2^(−ηξ)`) and `l3bPaperLP`, and `l3bCore`; the docstring of `PaperL3bFails` changed in status (the
+four laws are realised by `M(q)`). Of `PaperRange`, `paperL3bFails` uses all but `γ_r < 1`. The line
+counts include the docstrings of ruling 102.
 
 ## 8. Points for the user
 
