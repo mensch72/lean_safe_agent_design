@@ -3,14 +3,15 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (15 December 2026, evening; the user's credits are running low)
+## Resume here (17 December 2026; the user's credits are running low)
 
-- **State.** Branch `ccr-bf0cd22b-nf1891`, last code commit `6567987` (gate passed: 4436
-  declarations in `SafeAgents.*`, 2316 audited in `Trial.*`). Phase A, plan task 3.8 (d): every
-  step of `notes/phase-a-gac-ip.md`, Section 9, is proved (GAC and IP on the Round domain; T2,
-  T4, T6, T7 last, `f610772`). `notes/phase-a-ip-findings.md` (agent S3N, `42213c8`) plans the
-  proofs of the remaining level-C and level-I findings and of `FirstTheoremIP7S`: all hold
-  [by hand]; Lean steps U1 to U17.
+- **State.** Branch `ccr-bf0cd22b-nf1891`. Phase A, plan task 3.8 (d), levels C and I: every
+  step of `notes/phase-a-gac-ip.md`, Section 9, is proved, and so is every step of
+  `notes/phase-a-ip-findings.md`, Section 7, except U16 and U17 (deferred: the absorbing part of
+  the Round domain, for `ConflictC3I7Absorbing`, which needs Q1). All proved with standard axioms
+  only; `FirstTheoremIP7S` and `FirstTheoremIPRound` included (wave 4 below). Left of task 3.8:
+  the levels P, T and L (Section 9 of `notes/phase-a-ip-findings.md` lists their statements, one
+  line each); then tasks 3.4, 3.5 and 3.11 (plan, Phase A). No agent is running.
 - **Browser done** (agent BRW2): each declaration's whole source with names linked (from the
   `.ilean` references), a file view per module, "Arguments and result" with the roles of ruling
   102, docstrings rendered as Markdown; `scripts/check_argdocs.py` (`--counts`, `--file`,
@@ -47,10 +48,10 @@ Keep this file current: update it whenever the state changes, and push.
   `gacCurve_paperC`, `gacGap_paperC`, in the new trial file `Trial/Power/Axioms/SumForm.lean`.
   `8b8ffe7`. U9 proved by S3U9 (standard axioms): `findingC1aFromC4a`, by induction on the rank with
   the lemmas of U3; the claim `FindingC1aFromC4a` moved to `SafeAgents/Power/Axioms/Findings.lean`,
-  which now imports `Realise.lean`. Running now: S3U11 (U11 `PaperIFails`, then U10, in place in
-  `Trial/Power/Axioms/Findings.lean`); private brief `brief-s3u11.md`; if cut off, its progress is
-  in the private `drafts/task-s3u11/`. After it Phase A's steps are done except U16 and U17
-  (deferred, point 2 of Section 8 of `notes/phase-a-ip-findings.md`).
+  which now imports `Realise.lean`. U11 and U10 proved by S3U11 (standard axioms), in place in
+  `Trial/Power/Axioms/Findings.lean` (they name `paperC`, `paperIP`, `counterI`, so they stay in the
+  trial, rule 37): `PaperIFails` (U11), `PaperISatisfies`, `FindingIPPowerCounter`,
+  `PaperIFailsI6n`, `PaperICorrected` (U10); 20 `sorry` left in that file. Wave 4 is done.
 - **The retrofit of ruling 102 is done** (17 December 2026): every declaration of `SafeAgents`
   (the frozen core included, docstrings only) and `Trial` has a docstring that says what it is
   mathematically, one list item per argument with its role, and "The result is …"; every field

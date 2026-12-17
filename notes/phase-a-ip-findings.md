@@ -24,13 +24,13 @@ multisets. "(I2a) monotone" is its first part, `IPIncreasing`; "(I2a) continuous
 | `ConflictI7Coverage` | holds [proved in Lean, U8] | C2a, C3w, C4a, I1a, I2a, I7o |
 | `ConflictI7CoverageArch` | holds [proved in Lean, U8]; docstring repaired | C1a, C2a, C3w, I1a, I2a, I7o |
 | `ConflictC3I7` | holds [proved in Lean, U8] | `ConflictI7Coverage`; C3 ⇒ C3w |
-| `ConflictC3I7Absorbing` | true with Q1 [a sketch]; Q1 missing | Q1, C2a to C5a, I1a to I4a, I7o |
+| `ConflictC3I7Absorbing` | true with Q1 [a sketch]; Q1 added (Section 8, point 2); U16, U17 deferred | Q1, C2a to C5a, I1a to I4a, I7o |
 | `FindingI6eEmpty` | holds [proved in Lean, U7] | C3w |
-| `FindingIPPowerCounter` | holds [by hand] | `PaperCSatisfies` |
-| `PaperISatisfies` | holds [by hand] | `PaperCSatisfies` |
-| `PaperIFails` | holds [by hand] | `PaperCSatisfies`, `ConflictI7Coverage` |
-| `PaperIFailsI6n` | holds [by hand] | `PaperCSatisfies` |
-| `PaperICorrected` | holds [by hand] | `PaperCSatisfies` |
+| `FindingIPPowerCounter` | holds [proved in Lean, U10] | `PaperCSatisfies` |
+| `PaperISatisfies` | holds [proved in Lean, U10] | `PaperCSatisfies` |
+| `PaperIFails` | holds [proved in Lean, U11] | `PaperCSatisfies`, `ConflictI7Coverage` |
+| `PaperIFailsI6n` | holds [proved in Lean, U10] | `PaperCSatisfies` |
+| `PaperICorrected` | holds [proved in Lean, U10] | `PaperCSatisfies` |
 | `FindingC1aFromC4a` | holds [proved in Lean, U9] | C2a, C3w, C4a |
 | `FirstTheoremIP7S` | holds [proved in Lean, U14] | Q1, C2a to C5a, I1a to I4a, I7-S |
 
@@ -42,6 +42,8 @@ docstring of `ConflictI7CoverageArch` (Section 2.4), the missing hypothesis of
 `ConflictC3I7Absorbing` (Section 2.6), and the route of `FirstTheoremIP7S`, which differs from
 its docstring's sketch (Section 6). All three are settled: points 1 and 2 of Section 8 are
 applied, and since step U14 the docstring of `FirstTheoremIP7S` gives the route of Section 6.
+The marks "[proved in Lean, U…]" give the step of Section 7 that proved a statement; the headings
+of Sections 2 to 6 keep the marks of the arguments by hand, written before any proof.
 
 ## 2. The conflicts of (I7) under coverage
 
@@ -349,8 +351,8 @@ Format as in Section 9 of `notes/phase-a-gac-ip.md`; sizes are rough estimates o
 | U7 | `FindingI6eEmpty`; `FindingDelayOpEmpty`, both parts [proved] | library | 40 |
 | U8 | the core lemma `conflictI7Core`, the conflicts of 2.3 to 2.5 [proved] | U2 | 297 |
 | U9 | `findingC1aFromC4a` [proved] | U3 | 66 |
-| U10 | `PaperISatisfies`, `FindingIPPowerCounter`, `PaperICorrected`, `PaperIFailsI6n` | U6 | 300 |
-| U11 | `PaperIFails` | U6, U8 | 50 |
+| U10 | the statements of 4.2, 4.3, 4.5 and 4.6 [proved] | U6 | 239 |
+| U11 | `PaperIFails` [proved] | U6, U8 | 33 |
 | U12 | P1, P2, P4, P5 of Section 6 (`ip7SPhi`, zeros, replacement, `ψ`) [proved] | R3 | 545 |
 | U13 | P3: the form at level one (`ip7SPhi_levelOne`) [proved] | U4, U5, U12 | 442 |
 | U14 | P6 to P9, `firstTheoremIP7S`, `firstTheoremIPRound` [proved] | U12, U13 | 674 |
@@ -539,6 +541,24 @@ part; outside it, at a state terminal in `M₁`, `trajTerminal_of_eq`, `reachPro
 `trajCond`, `stepLaw_rank_lt` and the induction at the charged next states, so the laws
 `valueLaw` agree (`Finsupp.mapDomain_congr`), and (C4a) on the two instances of `GACStep`. No
 departure from Section 5, and no helper. The line count is the theorem with its docstring.
+
+**Status of U11 and U10** (17 December 2026) [proved in Lean, standard axioms only], in place
+in `Trial/Power/Axioms/Findings.lean` (they name `paperC`, `paperIP`, `counterI`; rule 37), which
+now imports `SafeAgents/Power/Axioms/Conflicts.lean` and `Trial/Power/Axioms/SumForm.lean`; the
+statements are unchanged, their docstrings changed only in status. U11, `PaperIFails`: not (I1b)
+by R4 with one and with two goals (`{1}` with the power `ld 1 = 0`, `{1, 1}` with `ld 2 = 1`);
+not (I7o) by `ConflictI7Coverage ℝ`, with (C2a), (C3) ⇒ (C3w), (C4a) from `PaperCSatisfies` and
+(I1a), (I2a), (I4a) from `ldSumIP_axiomI1aI4a` for `φ x = x^ζ`. U10: `PaperISatisfies` from the
+parts (a) and (b) of U6 (`strictConvexOn_rpow`); `FindingIPPowerCounter` from (a) and (b) for
+`x + x²`, (I6a) by `FindingI6aEmpty`, and the four profiles of Section 4.3, realised by `LemmaV4`
+with `gacGap_paperC` and compared under `counterI` and under a power form; `PaperIFailsI6n` with
+the docstring's pairs (`N a^ζ = 6/5`, `a ≤ γ_h`, `γ = 2^(−1/ζ)`; `{1, 1}` by R4);
+`PaperICorrected`: (I7-S) by the part (c), the random version of (I6-E) by
+`capProfile_paperC_gadget` as in Section 4.6, (I-RK) by `AxiomI6ERandom.irk`. Private helpers,
+each before its first use: `paperI_exists_ipAt` (R3 on `[0, γ_h]`), `paperI_rpow`,
+`paperI_ipAt_static` (R4 for any `ldSumIP C φ`), `paperI_sum_scale`, `paperI_capProfile_nonneg`
+and `paperI_axiomI6ERandom`. No departure from Section 4. The line counts include the helpers and
+the docstrings of ruling 102; the two imports are not counted.
 
 ## 8. Points for the user
 
