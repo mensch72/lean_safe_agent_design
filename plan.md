@@ -4843,6 +4843,12 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   ordered fields may be possible. In text that mixes strands, (W1) and (W2) are called the weight
   axioms (default, to be confirmed; register GL-3). The note is in the literature folder; whether
   that copy is the current version is to be confirmed with the user (question D16).
+  *Result (17 December 2026):* `weightTheorem` (`SafeAgents/Power/Axioms/Weight.lean`), standard
+  axioms, for every real ζ, p₀ ∈ (0, 1] and discounted probabilities q ∈ (0, 1]; p₀ ≤ 1 is needed
+  (`weightTheorem_counter_gt_one`). With it: necessity, the independence of (W1), (W2) and W ≥ 0
+  (the last by a Hamel-type projection), and the binary reading of (W2), equivalent. Over ordered
+  fields with integer ζ the statement holds exactly for the Archimedean fields
+  (`SafeAgents/Power/Axioms/WeightField.lean`, `weightTheoremInt_iff_archimedean`).
 - 3.5 Goals, in `Models/Goals`, needed by steps G1 to G6. The labels and meaning maps of Stage 1,
   for reach goals and for waypoint-sequence goals, are there since task 2.18; this task adds the
   library version of what task 2.1 (a) tried beyond them, as the batch has replaced it: goal
