@@ -21,11 +21,13 @@ Keep this file current: update it whenever the state changes, and push.
   U3 (`traj…` in `Realise.lean`) and U7 (`FindingI6eEmpty`, `FindingDelayOpEmpty`) proved,
   standard axioms (`8468a97`, `50903a5`). S3K stated ruling 101 for review
   (`Trial/Power/LevelCSelection.lean`, `notes/phase-a-level-c-selection.md`): on the Tick domain
-  (CD-t) does not select the power form (log-periodic counter-model, by hand); the user's choice
-  among (a) a random-duration reading, (b) keeping `TickGACPowForm`, (c) (CF-t) alone is open.
-  Not launched: U1 (`brief-s3u1.md`; the launch was refused by the auto-mode check, the user was
-  asked). Later waves: U2, U6, U9, U10, U13, then U8, U14, then U11 (order in Section 7 of
-  `notes/phase-a-ip-findings.md`).
+  (CD-t) does not select the power form (log-periodic counter-model, by hand). The user chose a
+  random-duration reading (ruling 104, (CD-tr)); S3K stated it, with `sorry`, for review: the
+  log-periodic candidate fails (CD-tr); the four Tick statements are restated with suffix `CDtr`.
+  U1 (`RoundModel.prod_wf`, `prod_stepLaw`; agent S3U1, `brief-s3u1.md`) was running at the
+  time of writing; its files are `SafeAgents/Models/Domains/Operations.lean` and
+  `Trial/Power/Operations.lean`. Later waves: U2, U6, U9, U10, U13, then U8, U14, then U11
+  (order in Section 7 of `notes/phase-a-ip-findings.md`).
 - **The retrofit of ruling 102 is done** (17 December 2026): every declaration of `SafeAgents`
   (the frozen core included, docstrings only) and `Trial` has a docstring that says what it is
   mathematically, one list item per argument with its role, and "The result is …"; every field

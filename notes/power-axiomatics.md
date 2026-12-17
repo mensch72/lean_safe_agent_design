@@ -172,7 +172,10 @@ before a state multiplies the capability by a factor `φ(d)`; **(CF-t)** (`Axiom
 the same capability. By hand: on the SemiMarkov domain (CD-t) gives `f` a power (`SMGACPowForm`;
 `f(u v) = f(u) f(v)`, by Q3), and on both domains (CF-t) gives `f = id`; on the Tick domain (CD-t)
 does not select the power form (a log-periodic counter-model, `FindingCDtTickNotPow`); (CR-t)
-follows from the level C, though not from (C1c) alone.
+follows from the level C, though not from (C1c) alone. Ruling 104: on the Tick domain **(CD-tr)**
+(`AxiomCDtrTick`), a wait of one unit with probability `q`, else none, independent of the rest,
+multiplies the capability by a factor `φ(q)`; by hand it gives the power form
+(`TickFirstTheoremGACPowRand`, by Q3) and, under (C1c), (CD-t), which it replaces there.
 
 **Can (CF) be replaced by multiplicativity over independent success factors?** (the user's
 question, 3 December 2026; notes, not checked.)

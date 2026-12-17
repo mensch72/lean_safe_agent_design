@@ -113,12 +113,16 @@ The candidates are capability objects over ℝ built on `selCPaper ω`, the EMPO
 `selCCandLogPer ω`, `ψ(c)` as in Section 3. Verdicts [stated in Lean as `…_verdictSM`,
 `…_verdictTick`; by hand]:
 
-| candidate | (CD-t) SM | (CF-t) SM | (CR-t) SM | (CD-t) Tick | (CF-t) Tick | (CR-t) Tick |
-|---|---|---|---|---|---|---|
-| `f = id` (`selCPaper`) | yes, `φ(d) = e^(−ω d)` | yes | yes | yes | yes | yes |
-| power `s ≠ 1` (`selCCandPow`) | yes, `e^(−ω s d)` | no, factor `p^s` | yes | yes | no | yes |
-| `g⁻¹`, not a power (`selCCandNonPow`) | no | no | yes | no | no | yes |
-| `ψ`, log-periodic (`selCCandLogPer`) | no | no | yes | **yes**, `φ(1) = e^(−ω)` | no | yes |
+| candidate | CD-t SM | CF-t SM | CR-t SM | CD-t Tick | CD-tr Tick | CF-t Tick | CR-t Tick |
+|---|---|---|---|---|---|---|---|
+| `f = id` (`selCPaper`) | yes | yes | yes | yes | yes | yes | yes |
+| power `s ≠ 1` (`selCCandPow`) | yes | no | yes | yes | yes | no | yes |
+| `g⁻¹`, not a power (`selCCandNonPow`) | no | no | yes | no | no | no | yes |
+| `ψ`, log-periodic (`selCCandLogPer`) | no | no | yes | **yes** | **no** | no | yes |
+
+The factors: for `f = id`, `φ(d) = e^(−ω d)` under (CD-t) and `1 − q (1 − e^(−ω))` under (CD-tr)
+(added by ruling 104, Section 7); for a power `s`, their `s`-th powers, and `p^s ≠ p` under
+(CF-t); for `ψ` under (CD-t) on the Tick domain, `φ(1) = e^(−ω)`.
 
 Reasons: (CD-t) for `g⁻¹` fails since `g⁻¹(a^d c)/g⁻¹(c)` is `g⁻¹(a^d)` at `c = 1` and tends to
 `a^d` as `c → 0` (on the Tick domain already for `d = 1`: `g(a u) = a g(u)` for all `u` would need
@@ -126,7 +130,7 @@ Reasons: (CD-t) for `g⁻¹` fails since `g⁻¹(a^d c)/g⁻¹(c)` is `g⁻¹(a^
 the phase of `ψ`. (CF-t) fails for every candidate but `f = id`, since it gives `f = id` by
 Section 3. (CR-t) holds for all four, as for every `C = h(c)` with `h` injective. So on the
 SemiMarkov domain (CD-t) leaves the powers (`f = id` among them) and (CF-t) leaves `f = id`; on
-the Tick domain (CD-t) leaves `ψ` too.
+the Tick domain (CD-t) leaves `ψ` too, and (CD-tr) leaves the powers (Section 7).
 
 ## 5. The nine statements restated
 
@@ -138,20 +142,21 @@ SemiMarkov domain (`SMZ2` had Q3 already), Q1 on the Tick domain (`TickZ2` keeps
 
 - SemiMarkov: `FindingI6aPowerSMCDt`, `FindingI6dPowerSMCDt`, `SMZ2CDt`, `FindingP5aExpSMCDt`,
   `SMP8ZCDt`. Each follows from its original and `SMFirstTheoremGACPow` [by hand].
-- Tick: `FindingI6aPowerWCCDt`, `TickZ2CDt`, `FindingP5aExpWCCDt`, `TickP8ZCDt`. Open, the route
+- Tick: `FindingI6aPowerWCCDt`, `TickZ2CDt`, `FindingP5aExpWCCDt`, `TickP8ZCDt`, superseded by
+  ruling 104 (Section 7, suffix `CDtr`). Open, the route
   through the originals closed by `FindingCDtTickNotPow`. `TickZ2CDt` is expected to fail
   [a sketch]: with `C = ψ(c)`, `I = λ ld ∑ (ψ⁻¹ C)^ζ` meets (I7-Z) at the pairs (the values `c`
   multiply there), while the conclusion asks `λ' ld ∑ C^ζ'`.
 
 ## 6. Points for the user
 
-1. *(CD-t) on the Tick domain.* With sure waits of durations 0 and 1, (CD-t) does not select the
-   power form (Section 3). Options: (a) read (CD-t) on the Tick domain for waits of a random
-   duration, independent of the rest: a chance step of duration 0 to a wait of one unit or not,
-   the factor depending only on the law of the wait (its factors `1 − q (1 − a)` fill `[a, 1]`,
-   and step (iv) then holds for `v ∈ (0, 1]`) [a sketch]; a new code, (CD-tr) say; (b) keep
-   `TickGACPowForm` as the hypothesis of the four Tick statements; (c) select on the Tick domain
-   by (CF-t) only, `f = id`.
+1. *(CD-t) on the Tick domain* (settled by ruling 104, option (a); Section 7). With sure waits of
+   durations 0 and 1, (CD-t) does not select the power form (Section 3). Options: (a) read (CD-t) on
+   the Tick domain for waits of a random duration, independent of the rest: a chance step of
+   duration 0 to a wait of one unit or not, the factor depending only on the law of the wait (its
+   factors `1 − q (1 − a)` fill `[a, 1]`, and step (iv) then holds for `v ∈ (0, 1]`) [a sketch]; a
+   new code, (CD-tr) say; (b) keep `TickGACPowForm` as the hypothesis of the four Tick statements;
+   (c) select on the Tick domain by (CF-t) only, `f = id`.
 2. *Which axiom.* On the SemiMarkov domain (CD-t) leaves the powers and (CF-t) leaves `f = id`;
    the powers merge with `ζ` at the level I (`∑ (c^s)^ζ = ∑ c^(sζ)`, as in Section 2 of
    `notes/power-axiomatics.md`), so (CD-t) may suffice for the levels I and P [a sketch].
@@ -159,3 +164,45 @@ SemiMarkov domain (`SMZ2` had Q3 already), Q1 on the Tick domain (`TickZ2` keeps
    from "nothing else changes" by rule 8a; without them a proof would have to prove Q1.
 4. *Operations as relations* (Section 1): a construction of a wait on every timed situation would
    add a chance mover to the signature; the relations with the model operations avoid it.
+
+## 7. Ruling 104: waits of a random duration on the Tick domain
+
+The user chose option (a) of point 1 of Section 6. Statements in `Trial/Power/LevelCSelection.lean`
+[stated in Lean]; (CD-t) stays as stated on the SemiMarkov domain.
+
+- **The operation** (`TickSit.RandWait`): `x₀` as in `TickSit.FailRisk`, an event of duration 0
+  whose next start state is `w` with probability `q` and `x` with `1 − q`, where `w` is a sure wait
+  of one unit before a state `x'` with the law of the hitting time of `x`. Since the time is in
+  the state, the state after the wait cannot be `x` itself; `x'` is a copy of `x` one unit later.
+  The wait is 1 with probability `q`, else 0, independent of the rest, and the law of the hitting
+  time from `x₀` is `(1 − q) L + q L(· − 1)`, `L` that from `x` [by hand]. Realised by
+  `TickModel.randWait`: in `TickModel.shiftCopy` (two copies of the model, the second one unit
+  later) a `delay` of one unit before `(s₀, true)`, and before it a `failRisk` step to the delay
+  with `q` and to `(s₀, false)` with `1 − q`; `randWait_sit_adm` (it stays in the domain for
+  `0 ≤ q ≤ 1`) and `randWait_randWait` (it realises the relation and keeps the law at `s₀`)
+  [stated in Lean, `sorry`].
+- **(CD-tr)** (`AxiomCDtrTick`): there is `φ` with `C(x₀) = φ(q) C(x)` at every such wait; the law
+  of the wait is fixed by `q`.
+- **`TickFirstTheoremGACPowRand`**: the level C with (CD-tr) gives `TickGACPowForm` [by hand,
+  open]. (i) As in Section 3, `C = f⁻¹(c)`. (ii) `c(x₀) = m(q) c(x)`, `m(q) = 1 − q (1 − a)`.
+  (iii) With `x` in the goal, `φ(q) = f⁻¹(m(q))`; `m` maps `[0, 1]` onto `[a, 1]`, so the factors
+  fill `[b, 1]`, `b = f⁻¹(a) ∈ (0, 1)`. (iv) The values before such waits fill `[0, 1]` ((M6)), so
+  `f(v u) = f(v) f(u)` for `v ∈ [b, 1]`, `u ∈ [0, 1]`. (v) Every `v ∈ (0, 1]` is `w^k` with
+  `w = v^(1/k) ∈ [b, 1]`; by induction `f(w^k u) = f(w)^k f(u)` and `f(w^k) = f(w)^k`, so
+  `f(v u) = f(v) f(u)` on `(0, 1] × [0, 1]`. (vi) Q3 as in Section 3, `f(u) = u^λ`. So ruling
+  104's sketch holds by hand; the claim takes Q1 and Q3 (rule 8a), Q3 being new on the Tick
+  domain.
+- **(CD-tr) and (CD-t)** (`FindingCDtrCDtTick`): under (C1c), (CD-tr) gives (CD-t) [by hand]: a
+  sure wait of duration 0 keeps the law (factor 1), and one of a unit has the law of the wait
+  with `q = 1` before a state with the law of `x` (factor `φ(1)`), every law of a hitting time
+  being realised [a sketch]. The converse fails under the level C (`ψ`). So (CD-tr) replaces
+  (CD-t) on the Tick domain.
+- **Verdicts** (`…_verdictCDtr`; the column CD-tr Tick of Section 4) [by hand]: `f = id` and the
+  powers meet (CD-tr); `g⁻¹` fails it already at `q = 1`. `ψ` fails it: with `c = 1`,
+  `φ(q) = ψ(m(q))`, so (CD-tr) asks `ψ(m c) = ψ(m) ψ(c)` for every `m ∈ [a, 1]`, while `ψ` is
+  multiplicative only along the powers of `a`: with `θ(v) = 2π ln v / ω` and
+  `θ(m) = θ(c) = −π/2`, `ψ(m c) = m c` but `ψ(m) ψ(c) = m c (1 − ε)²`. The random waits give
+  factors that fill an interval, where the sure waits of one unit give the powers of one factor.
+- **The four Tick statements restated with (CD-tr)**: `FindingI6aPowerWCCDtr`, `TickZ2CDtr`,
+  `FindingP5aExpWCCDtr`, `TickP8ZCDtr`, with Q1 and Q3 first (rule 8a); they supersede the `CDt`
+  versions. Each follows from its original and `TickFirstTheoremGACPowRand` [by hand].

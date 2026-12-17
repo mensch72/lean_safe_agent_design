@@ -25,6 +25,12 @@ restated with (CD-t) in place of the assumed form.
 * The claims: `SMFirstTheoremGACPow`, `SMFirstTheoremGACId`, `FindingCRtSM`,
   `TickFirstTheoremGACPow` (expected to fail), `TickFirstTheoremGACId`, `FindingCRtTick`; the
   counter-model `FindingCDtTickNotPow`.
+* Ruling 104, on the Tick domain: the wait of a random duration `TickSit.RandWait`, realised by
+  `TickModel.randWait` (from `TickModel.shiftCopy`, `delay` and `failRisk`; `randWaitPolicy`,
+  `randWait_sit_adm`, `randWait_randWait`); the axiom (CD-tr) `AxiomCDtrTick`; the claims
+  `TickFirstTheoremGACPowRand` and `FindingCDtrCDtTick`; the verdicts `…_verdictCDtr`; the four
+  Tick statements restated with (CD-tr) (suffix `CDtr`), which supersede those with suffix
+  `CDt`.
 * The candidates: `selCPaper` (`f = id`), `selCCandPow` (a power), `selCCandNonPow` (`f` not a
   power), `selCCandLogPer` (`f` not a power, log-periodic); the verdicts `…_verdictSM`,
   `…_verdictTick`.
@@ -678,7 +684,8 @@ def FindingCRtSM : Prop :=
 **Expected to fail** [by hand] (`notes/phase-a-level-c-selection.md`, Section 3): the durations
 0 and 1 give only `f(φ u) = a f(u)` with `φ = φ 1` (step (iii) of `SMFirstTheoremGACPow` needs
 the waits of every real duration), which a log-periodic `f` meets; `FindingCDtTickNotPow` states
-the counter-model, so that the claim fails wherever Q1 holds.
+the counter-model, so that the claim fails wherever Q1 holds. Superseded by ruling 104:
+`TickFirstTheoremGACPowRand`, with (CD-tr).
 
 The claim has no parameters; inside it, the named hypothesis Q1 for lotteries
 (`QuasiArithRepLottery`), which `TickFirstTheoremGAC` takes, comes first; then for every
@@ -995,10 +1002,11 @@ def SMP8ZCDt : Prop :=
     ∃ μ : ℝ, ∀ (σ : SemiMarkovSit ℝ) (h : σ.S.M) (x : σ.X), σ.Adm → σ.Unit →
       σ.humans = [h] → σ.start x = true → σ.ppv P x = μ * σ.ipv I h x
 
-/-- **`FindingI6aPowerWC` restated by ruling 101**: the level C as its axioms on the Tick domain
-with (CD-t), in place of `TickGACPowForm`; Q1, which `TickFirstTheoremGAC` takes, comes first
-(rule 8a); nothing else changes.  Open, and possibly false: `TickFirstTheoremGACPow` is expected
-to fail (`FindingCDtTickNotPow`), so the route through `FindingI6aPowerWC` is closed [a sketch].
+/-- **`FindingI6aPowerWC` restated by ruling 101**, superseded by ruling 104
+(`FindingI6aPowerWCCDtr`): the level C as its axioms on the Tick domain with (CD-t), in place of
+`TickGACPowForm`; Q1, which `TickFirstTheoremGAC` takes, comes first (rule 8a); nothing else
+changes.  Open, and possibly false: `TickFirstTheoremGACPow` is expected to fail
+(`FindingCDtTickNotPow`), so the route through `FindingI6aPowerWC` is closed [a sketch].
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` comes first, then for every `C`,
 `I`, `f`, `F` over ℝ the hypotheses are: (C1c), (C2a), (C3-t), (C4-t), (C5a) and (CD-t) on the
@@ -1013,11 +1021,11 @@ def FindingI6aPowerWCCDt : Prop :=
     (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, TickIPAt C I {y} v) →
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
-/-- **`TickZ2` restated by ruling 101**: the level C as its axioms on the Tick domain with
-(CD-t), in place of `TickGACPowForm`; Q1 comes before Q3 (rule 8a); nothing else changes.  Open,
-and expected to fail [a sketch]: with the log-periodic `C = ψ(c)` of `FindingCDtTickNotPow`,
-`I = λ ld ∑ (ψ⁻¹ C)^ζ` meets (I7-Z) at the pairs (the values `c` multiply there), while its
-conclusion asks `λ' ld ∑ C^ζ'`.
+/-- **`TickZ2` restated by ruling 101**, superseded by ruling 104 (`TickZ2CDtr`): the level C as its
+axioms on the Tick domain with (CD-t), in place of `TickGACPowForm`; Q1 comes before Q3 (rule 8a);
+nothing else changes.  Open, and expected to fail [a sketch]: with the log-periodic `C = ψ(c)` of
+`FindingCDtTickNotPow`, `I = λ ld ∑ (ψ⁻¹ C)^ζ` meets (I7-Z) at the pairs (the values `c` multiply
+there), while its conclusion asks `λ' ld ∑ C^ζ'`.
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
 then for every `C`, `I`, `f`, `F` over ℝ: (C1c), (C2a), (C3-t), (C4-t), (C5a) and (CD-t) on the
@@ -1032,10 +1040,10 @@ def TickZ2CDt : Prop :=
     ∃ lam ζ : ℝ, 0 < lam ∧ 1 < ζ ∧ ∀ (m : Multiset ℝ) (v : ℝ), TickIPAt C I m v →
       v = lam * Real.logb 2 (m.map fun a => a ^ ζ).sum
 
-/-- **`FindingP5aExpWC` restated by ruling 101**: the level C as its axioms on the Tick domain
-with (CD-t), in place of `TickGACPowForm`; Q1 comes first (rule 8a); nothing else changes.  Open,
-and possibly false: the route through `FindingP5aExpWC` is closed (`FindingCDtTickNotPow`)
-[a sketch].
+/-- **`FindingP5aExpWC` restated by ruling 101**, superseded by ruling 104 (`FindingP5aExpWCCDtr`):
+the level C as its axioms on the Tick domain with (CD-t), in place of `TickGACPowForm`; Q1 comes
+first (rule 8a); nothing else changes.  Open, and possibly false: the route through
+`FindingP5aExpWC` is closed (`FindingCDtTickNotPow`) [a sketch].
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` comes first, then for every `C`,
 `I`, aggregate `P` and functions `f`, `F` over ℝ the hypotheses are: (C1c), (C2a), (C3-t),
@@ -1052,9 +1060,10 @@ def FindingP5aExpWCCDt : Prop :=
       ∃ w, TickPPAt I P (m.map fun a => a + δ) w) →
     ∃ a b r : ℝ, a ≠ 0 ∧ ((∀ x, f x = a * x + b) ∨ ∀ x, f x = a * Real.exp (r * x) + b)
 
-/-- **`TickP8Z` restated by ruling 101**: the level C as its axioms on the Tick domain with
-(CD-t), in place of `TickGACPowForm`; Q1 comes first (rule 8a); nothing else changes.  Open, and
-possibly false: the route through `TickP8Z` is closed (`FindingCDtTickNotPow`) [a sketch].
+/-- **`TickP8Z` restated by ruling 101**, superseded by ruling 104 (`TickP8ZCDtr`): the level C as
+its axioms on the Tick domain with (CD-t), in place of `TickGACPowForm`; Q1 comes first (rule 8a);
+nothing else changes.  Open, and possibly false: the route through `TickP8Z` is closed
+(`FindingCDtTickNotPow`) [a sketch].
 
 The claim has no parameters; inside it, `QuasiArithRepLottery` comes first, then for every `C`,
 `I`, `P` and `Ψ : ℝ → ℝ` the hypotheses are: (C1c), (C2a), (C3-t), (C4-t), (C5a) and (CD-t) on the
@@ -1066,6 +1075,340 @@ def TickP8ZCDt : Prop :=
   QuasiArithRepLottery →
   ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (Ψ : ℝ → ℝ), AxiomC1cTick C →
     AxiomC2aTick C → AxiomC3t C → AxiomC4t C → AxiomC5aTick C → AxiomCDtTick C →
+    TickIPPaperForm C I →
+    (∀ (σ : TickSit ℝ) (h : σ.S.M) (x : σ.X), σ.Adm → σ.humans = [h] → σ.start x = true →
+      σ.ppv P x = Ψ (σ.ipv I h x)) → TickPPOfIPPar I P Ψ →
+    AxiomI7Z I → AxiomP8Z P → ContinuousOn Ψ Set.univ →
+    ∃ μ : ℝ, ∀ (σ : TickSit ℝ) (h : σ.S.M) (x : σ.X), σ.Adm → σ.humans = [h] →
+      σ.start x = true → σ.ppv P x = μ * σ.ipv I h x
+
+/-! ### A wait of a random duration on the Tick domain (ruling 104) -/
+
+namespace TickSit
+
+variable {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **a wait of a random duration before `x` on the Tick domain** (ruling 104): `x₀` is a start
+state outside the goal `g` of `h`, not terminal, whose event has the duration 0 and leads by
+chance to a state `w` with probability `q` and to `x` with probability `1 − q`; `w` is a sure wait
+of one unit before a state `x'` with the law of the hitting time of `x`.  The wait is 1 with
+probability `q` and 0 else, independent of the rest; `x'` is a copy of `x` one unit later, since
+the time is in the state.  The law of the hitting time from `x₀` is `(1 − q) L + q L(· − 1)`, `L`
+that from `x` [by hand]; `TickModel.randWait` realises the relation
+(`TickModel.randWait_randWait`).
+
+* `K`, `[Field K]`: the scalars, a field (implicit)
+* `σ`: the situation of the Tick domain
+* `h`: the human
+* `g`: the goal
+* `x₀`: the state with the random wait
+* `x`: the state reached at once
+* `q`: the probability of the wait of one unit
+
+The result is the proposition that `x₀` puts a wait of law `q` before `x` for `g`. -/
+def RandWait (σ : TickSit K) (h : σ.S.M) (g : σ.Γ) (x₀ x : σ.X) (q : K) : Prop :=
+  σ.start x₀ = true ∧ σ.start x = true ∧ σ.target h g x₀ = false ∧
+    σ.W.isTerminal x₀ = false ∧ σ.EventDuration x₀ 0 ∧
+    ∃ w x', w ≠ x ∧ σ.SureWait h g w x' 1 ∧
+      (σ.hitTimeLaw h g x').toFinsupp = (σ.hitTimeLaw h g x).toFinsupp ∧
+      (σ.nextLaw h g x₀).toFinsupp = Finsupp.single w q + Finsupp.single x (1 - q)
+
+end TickSit
+
+namespace TickModel
+
+variable {n : ℕ} {St Ar Ah Γ K : Type}
+
+/-- **two copies of a model, the second one unit of time later**: the states `(s, false)` keep
+the time of `s`, the states `(s, true)` have it plus 1; every law is that of `s`, within each
+copy.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
+  humans' actions, the goal labels and the scalars (implicit)
+* `M`: the model
+
+The result is a model on the states `St × Bool`. -/
+def shiftCopy (M : TickModel n St Ar Ah Γ K) : TickModel n (St × Bool) Ar Ah Γ K where
+  terminal := fun x => M.terminal x.1
+  robotMenu := fun x => M.robotMenu x.1
+  humanMenu := fun h x => M.humanMenu h x.1
+  trans := fun x a as => (M.trans x.1 a as).map fun s => (s, x.2)
+  rank := fun x => M.rank x.1
+  goals := M.goals
+  target := fun g x => M.target g x.1
+  cond := fun h g x => M.cond h g x.1
+  joint := fun x => M.joint x.1
+  weight := ⟨(M.weight.entries.map fun e => ((e.1, false), e.2)) ++
+    M.weight.entries.map fun e => ((e.1, true), e.2)⟩
+  dur := fun x => M.dur x.1
+  clock := fun x => M.clock x.1 + if x.2 then 1 else 0
+
+/-- **a wait of a random duration before the state `s₀`** (ruling 104): in `M.shiftCopy`, a delay
+of one unit before `(s₀, true)` (`TickModel.delay`), and before it a step of duration 0 to that
+delay with probability `q` and to `(s₀, false)` with probability `1 − q` (`TickModel.failRisk`).
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
+  humans' actions, the goal labels and the scalars (implicit)
+* `[Ring K]`: the weights `q` and `1 − q`
+* `M`: the model
+* `s₀`: the state before which the wait is put
+* `q`: the probability of the wait of one unit
+* `ar`: the robot's single action at the new states
+* `ah`: each human's single action at the new states
+
+The result is a model on the states `Option (Option (St × Bool))`: `none` the step of the
+chance, `some none` the delay. -/
+def randWait [Ring K] (M : TickModel n St Ar Ah Γ K) (s₀ : St) (q : K) (ar : Ar) (ah : Ah) :
+    TickModel n (Option (Option (St × Bool))) Ar Ah Γ K :=
+  (M.shiftCopy.delay (s₀, true) ar ah true).failRisk none (some (s₀, false)) q ar ah
+
+variable [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
+
+/-- a player's policy on `M.randWait`: `πr` on both copies and the single action `ar` at the two
+new states (for the robot and, entry by entry, for the humans).
+
+* `St`, `K`, `A`: the states, the scalars and the player's actions (implicit)
+* `[One K]`: the weight 1 of the point masses
+* `πr`: the player's policy on the states of `M`
+* `ar`: the player's action at the new states
+
+The result is a policy on `Option (Option (St × Bool))`. -/
+def randWaitPolicy {A : Type} [One K] (πr : St → FinDist K A) (ar : A) :
+    Option (Option (St × Bool)) → FinDist K A :=
+  RoundModel.delayPolicy (RoundModel.delayPolicy (fun x => πr x.1) ar) ar
+
+/-- **a wait of a random duration does not lead out of the Tick domain**: if the situation of `M`
+is admissible and `0 ≤ q ≤ 1`, so is that of `M.randWait s₀ q ar ah`.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
+  humans' actions, the goal labels and the scalars (implicit)
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of them
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq K]`: an ordered field
+  with decidable equality
+* `M`: the model
+* `πr`: the robot's policy
+* `πh`: the humans' policies
+* `s₀`: the state before which the wait is put
+* `q`: the probability of the wait of one unit
+* `ar`, `ah`: the single actions at the new states
+* `hM`: the situation of `M` is admissible
+* `hq`: `0 ≤ q`
+* `hq1`: `q ≤ 1`
+
+The result is that the situation of `M.randWait s₀ q ar ah` is admissible. -/
+theorem randWait_sit_adm [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
+    (M : TickModel n St Ar Ah Γ K) (πr : St → FinDist K Ar) (πh : Fin n → St → FinDist K Ah)
+    (s₀ : St) (q : K) (ar : Ar) (ah : Ah) (hM : (M.sit πr πh).Adm) (hq : 0 ≤ q) (hq1 : q ≤ 1) :
+    ((M.randWait s₀ q ar ah).sit (randWaitPolicy πr ar)
+      fun i => randWaitPolicy (πh i) ah).Adm := by
+  sorry
+
+/-- **a wait of a random duration realises `RandWait`**: in the situation of
+`M.randWait s₀ q ar ah`, the new state `none` puts the wait of law `q` before `(s₀, false)` for
+every goal, and the law of the hitting time at `(s₀, false)` is that at `s₀` in the situation of
+`M`.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
+  humans' actions, the goal labels and the scalars (implicit)
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of them
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq K]`: an ordered field
+  with decidable equality
+* `M`: the model
+* `πr`: the robot's policy
+* `πh`: the humans' policies
+* `s₀`: the state before which the wait is put
+* `q`: the probability of the wait of one unit
+* `ar`, `ah`: the single actions at the new states
+* `h`: the human
+* `g`: the goal
+
+The result is `RandWait` at the new state before `(s₀, false)` with `q`, and the equality of the
+two laws of the hitting time. -/
+theorem randWait_randWait [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
+    (M : TickModel n St Ar Ah Γ K) (πr : St → FinDist K Ar) (πh : Fin n → St → FinDist K Ah)
+    (s₀ : St) (q : K) (ar : Ar) (ah : Ah) (h : RoundMover n) (g : Γ) :
+    ((M.randWait s₀ q ar ah).sit (randWaitPolicy πr ar)
+        fun i => randWaitPolicy (πh i) ah).RandWait h g (.round none)
+      (.round (some (some (s₀, false)))) q ∧
+    (((M.randWait s₀ q ar ah).sit (randWaitPolicy πr ar)
+        fun i => randWaitPolicy (πh i) ah).hitTimeLaw h g
+          (.round (some (some (s₀, false))))).toFinsupp
+      = ((M.sit πr πh).hitTimeLaw h g (.round s₀)).toFinsupp := by
+  sorry
+
+end TickModel
+
+variable {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **(CD-tr), consistent delay for waits of a random duration, on the Tick domain** (ruling
+104): a wait of one unit with probability `q`, none else, independent of the rest, multiplies the
+capability by a factor `φ q` that depends only on the law of the wait.
+In a formula: there is `φ` with `C_h^g(x₀) = φ(q) C_h^g(x)` whenever `x₀` puts the wait of law `q`
+before `x` (`TickSit.RandWait`) for a goal `g` of a counted human `h` of an admissible situation.
+
+* `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
+* `C`: the capability object (level C) that the axiom constrains
+
+The result is the proposition that `C` meets (CD-tr) on the Tick domain. -/
+def AxiomCDtrTick (C : GACObject K) : Prop :=
+  ∃ φ : K → K, ∀ (σ : TickSit K) (h : σ.S.M) (g : σ.Γ) (x₀ x : σ.X) (q : K), σ.Adm →
+    σ.IsGoal h g → σ.RandWait h g x₀ x q → σ.capv C h g x₀ = φ q * σ.capv C h g x
+
+/-- **the level C with (CD-tr) gives the power form on the Tick domain**, as a claim (ruling
+104).  Open; the argument is by hand (`notes/phase-a-level-c-selection.md`, Section 7):
+(i) as in `SMFirstTheoremGACPow`, with `TickFirstTheoremGAC`: `C = f⁻¹(c)`, `c = E a^τ` [a
+sketch].  (ii) At a wait of law `q`, `c(x₀) = m(q) c(x)` with `m(q) = 1 − q (1 − a)`, so
+`f(C(x₀)) = m(q) f(C(x))`.  (iii) With `x` in the goal (realised by
+`TickModel.randWait_randWait`), `f(φ q) = m(q)`; `m` maps `[0, 1]` onto `[a, 1]`, so the factors
+`φ q` fill `[b, 1]`, `b = f⁻¹(a) ∈ (0, 1)`.  (iv) The values `C(x)` before such waits fill
+`[0, 1]` ((M6)), so `f(v u) = f(v) f(u)` for `v ∈ [b, 1]`, `u ∈ [0, 1]`.  (v) Every `v ∈ (0, 1]`
+is `w^k` with `w = v^(1/k) ∈ [b, 1]`, and induction gives `f(w^k u) = f(w)^k f(u)` and
+`f(w^k) = f(w)^k`, so `f(v u) = f(v) f(u)` on `(0, 1] × [0, 1]`.  (vi) As step (v) of
+`SMFirstTheoremGACPow`, Q3 gives `f u = u^λ`, `λ > 0`, and `C = c^(1/λ)`.
+
+The claim has no parameters; inside it, the named hypotheses Q1 for lotteries
+(`QuasiArithRepLottery`), which `TickFirstTheoremGAC` takes, and Q3 (`AdditiveOuter`), for step
+(vi), come first; then for every capability object `C` over ℝ the readings (C1c), (C2a), (C3-t),
+(C4-t), (C5a) on the Tick domain and (CD-tr) (`AxiomCDtrTick`).  Its conclusion is
+`TickGACPowForm C`. -/
+def TickFirstTheoremGACPowRand : Prop :=
+  QuasiArithRepLottery → AdditiveOuter →
+  ∀ (C : GACObject ℝ), AxiomC1cTick C → AxiomC2aTick C → AxiomC3t C → AxiomC4t C →
+    AxiomC5aTick C → AxiomCDtrTick C → TickGACPowForm C
+
+/-- **(CD-tr) gives (CD-t) on the Tick domain**, as a claim (ruling 104), under (C1c).  Open; by
+hand: a sure wait of duration 0 keeps the law of the hitting time, so the factor is 1 by (C1c);
+one of a unit has the law of the hitting time of the wait of law `q = 1` before a state with the
+law of `x` (realised by `TickModel.randWait_randWait`, every law of a hitting time being
+realised [a sketch]), so its factor is `φ 1` by (C1c); in an admissible situation the durations
+are 0 or 1.  The converse fails under the level C: `selCCandLogPer` meets (CD-t) and not (CD-tr)
+(`selCCandLogPer_verdictCDtr`).  So (CD-tr) replaces (CD-t) on the Tick domain.
+
+The claim has no parameters; inside it, for every capability object `C` over ℝ, the hypotheses
+are (C1c) on the Tick domain (`AxiomC1cTick`) and (CD-tr) (`AxiomCDtrTick`).  Its conclusion is
+(CD-t), `AxiomCDtTick C`. -/
+def FindingCDtrCDtTick : Prop :=
+  ∀ (C : GACObject ℝ), AxiomC1cTick C → AxiomCDtrTick C → AxiomCDtTick C
+
+/-- **the verdict of the candidate `f = id` against (CD-tr)**: it meets it, with the factor
+`1 − q (1 − e^(−ω))` [by hand].
+
+* `ω`: the rate of discount
+* `hω`: `0 < ω`
+
+The result is `AxiomCDtrTick (selCPaper ω)`. -/
+theorem selCPaper_verdictCDtr (ω : ℝ) (hω : 0 < ω) : AxiomCDtrTick (selCPaper ω) := by
+  sorry
+
+/-- **the verdict of a power against (CD-tr)**: it meets it, with the factor
+`(1 − q (1 − e^(−ω)))^s` [by hand].
+
+* `ω`: the rate of discount
+* `s`: the exponent
+* `hω`: `0 < ω`
+* `hs`: `0 < s`
+
+The result is `AxiomCDtrTick (selCCandPow ω s)`. -/
+theorem selCCandPow_verdictCDtr (ω s : ℝ) (hω : 0 < ω) (hs : 0 < s) :
+    AxiomCDtrTick (selCCandPow ω s) := by
+  sorry
+
+/-- **the verdict of `g⁻¹` against (CD-tr)**: it fails it, already at `q = 1`, where the wait has
+the law of a sure wait of one unit (`selCCandNonPow_verdictTick`) [by hand].
+
+* `ω`: the rate of discount
+* `hω`: `0 < ω`
+
+The result is `¬ AxiomCDtrTick (selCCandNonPow ω)`. -/
+theorem selCCandNonPow_verdictCDtr (ω : ℝ) (hω : 0 < ω) : ¬ AxiomCDtrTick (selCCandNonPow ω) := by
+  sorry
+
+/-- **the verdict of the log-periodic candidate against (CD-tr)**: it fails it [by hand].  With
+`c = 1` the axiom forces `φ q = ψ(m(q))`, and then `ψ(m c) = ψ(m) ψ(c)` for every factor
+`m = 1 − q (1 − a)` in `[a, 1]`; `ψ` is multiplicative only along the powers of `a`: with
+`θ(v) = 2π ln v / ω` and `θ(m) = θ(c) = −π/2`, `ψ(m c) = m c` while
+`ψ(m) ψ(c) = m c (1 − ε)²`.
+
+* `ω`: the rate of discount
+* `hω`: `0 < ω`
+
+The result is `¬ AxiomCDtrTick (selCCandLogPer ω)`. -/
+theorem selCCandLogPer_verdictCDtr (ω : ℝ) (hω : 0 < ω) : ¬ AxiomCDtrTick (selCCandLogPer ω) := by
+  sorry
+
+/-! ### The four Tick statements restated with (CD-tr) (ruling 104) -/
+
+/-- **`FindingI6aPowerWC` restated by ruling 104**: the level C as its axioms on the Tick domain
+with (CD-tr), in place of `TickGACPowForm`; Q1 and Q3, which `TickFirstTheoremGACPowRand` takes,
+come first (rule 8a); nothing else changes.  It supersedes `FindingI6aPowerWCCDt`.  Open; it
+follows from `FindingI6aPowerWC` and `TickFirstTheoremGACPowRand` [by hand].
+
+The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
+then for every `C`, `I`, `f`, `F` over ℝ the hypotheses are: (C1c), (C2a), (C3-t), (C4-t), (C5a)
+and (CD-tr) on the Tick domain, the sum form `TickIPSumForm C I f F`, (I6a) (`AxiomI6aTick`),
+`ScaledRealised`, and every profile `{y}` with `y ∈ (0, 1]` is realised.  Its conclusion: there
+are `α` and `ζ > 0` with `f x = α x^ζ` on `[0, 1]`. -/
+def FindingI6aPowerWCCDtr : Prop :=
+  QuasiArithRepLottery → AdditiveOuter →
+  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ), AxiomC1cTick C → AxiomC2aTick C →
+    AxiomC3t C → AxiomC4t C → AxiomC5aTick C → AxiomCDtrTick C →
+    TickIPSumForm C I f F → AxiomI6aTick C I → ScaledRealised C I →
+    (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, TickIPAt C I {y} v) →
+    ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
+
+/-- **`TickZ2` restated by ruling 104**: the level C as its axioms on the Tick domain with
+(CD-tr), in place of `TickGACPowForm`; Q1 comes before Q3 (rule 8a); nothing else changes.  It
+supersedes `TickZ2CDt`.  Open; it follows from `TickZ2` and `TickFirstTheoremGACPowRand`
+[by hand].
+
+The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
+then for every `C`, `I`, `f`, `F` over ℝ: (C1c), (C2a), (C3-t), (C4-t), (C5a) and (CD-tr) on the
+Tick domain, the sum form (`TickIPSumForm`), the sum form at the pairs (`TickIPSumFormPar`),
+(I7-Z) (`AxiomI7Z I`) and (I5a) (`AxiomI5aTick C I`).  Its conclusion is formula (2): there are
+`λ > 0` and `ζ > 1` with `v = λ log₂ ∑_{a ∈ m} a^ζ` for every realised pair `(m, v)`. -/
+def TickZ2CDtr : Prop :=
+  QuasiArithRepLottery → AdditiveOuter →
+  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ), AxiomC1cTick C → AxiomC2aTick C →
+    AxiomC3t C → AxiomC4t C → AxiomC5aTick C → AxiomCDtrTick C →
+    TickIPSumForm C I f F → TickIPSumFormPar C I f F → AxiomI7Z I → AxiomI5aTick C I →
+    ∃ lam ζ : ℝ, 0 < lam ∧ 1 < ζ ∧ ∀ (m : Multiset ℝ) (v : ℝ), TickIPAt C I m v →
+      v = lam * Real.logb 2 (m.map fun a => a ^ ζ).sum
+
+/-- **`FindingP5aExpWC` restated by ruling 104**: the level C as its axioms on the Tick domain
+with (CD-tr), in place of `TickGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else
+changes.  It supersedes `FindingP5aExpWCCDt`.  Open; it follows from `FindingP5aExpWC` and
+`TickFirstTheoremGACPowRand` [by hand].
+
+The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
+then for every `C`, `I`, aggregate `P` and functions `f`, `F` over ℝ the hypotheses are: (C1c),
+(C2a), (C3-t), (C4-t), (C5a) and (CD-tr) on the Tick domain, `TickIPPaperForm C I`, the sum form
+(A-P) (`TickPPSumForm I P f F`), (P5a) (`AxiomP5aTick C P`), and the realised profiles of
+individual powers are closed under shifts by every `δ < 0`.  Its conclusion: `f` is affine or
+exponential, `f x = a x + b` or `f x = a e^(r x) + b`, for some `a ≠ 0`, `b`, `r`. -/
+def FindingP5aExpWCCDtr : Prop :=
+  QuasiArithRepLottery → AdditiveOuter →
+  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (f F : ℝ → ℝ), AxiomC1cTick C →
+    AxiomC2aTick C → AxiomC3t C → AxiomC4t C → AxiomC5aTick C → AxiomCDtrTick C →
+    TickIPPaperForm C I → TickPPSumForm I P f F → AxiomP5aTick C P →
+    (∀ (m : Multiset ℝ) (v δ : ℝ), TickPPAt I P m v → δ < 0 →
+      ∃ w, TickPPAt I P (m.map fun a => a + δ) w) →
+    ∃ a b r : ℝ, a ≠ 0 ∧ ((∀ x, f x = a * x + b) ∨ ∀ x, f x = a * Real.exp (r * x) + b)
+
+/-- **`TickP8Z` restated by ruling 104**: the level C as its axioms on the Tick domain with
+(CD-tr), in place of `TickGACPowForm`; Q1 and Q3 come first (rule 8a); nothing else changes.  It
+supersedes `TickP8ZCDt`.  Open; it follows from `TickP8Z` and `TickFirstTheoremGACPowRand`
+[by hand].
+
+The claim has no parameters; inside it, `QuasiArithRepLottery` and `AdditiveOuter` come first,
+then for every `C`, `I`, `P` and `Ψ : ℝ → ℝ` the hypotheses are: (C1c), (C2a), (C3-t), (C4-t),
+(C5a) and (CD-tr) on the Tick domain, `TickIPPaperForm C I`, `P(x) = Ψ(I_h(x))` at every start
+state `x` of every admissible situation with the single counted human `h`, the same at the pairs
+of the race products (`TickPPOfIPPar I P Ψ`), (I7-Z), (P8-Z) and `Ψ` continuous.  Its
+conclusion: there is `μ` with `P(x) = μ I_h(x)` at all those states. -/
+def TickP8ZCDtr : Prop :=
+  QuasiArithRepLottery → AdditiveOuter →
+  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (Ψ : ℝ → ℝ), AxiomC1cTick C →
+    AxiomC2aTick C → AxiomC3t C → AxiomC4t C → AxiomC5aTick C → AxiomCDtrTick C →
     TickIPPaperForm C I →
     (∀ (σ : TickSit ℝ) (h : σ.S.M) (x : σ.X), σ.Adm → σ.humans = [h] → σ.start x = true →
       σ.ppv P x = Ψ (σ.ipv I h x)) → TickPPOfIPPar I P Ψ →

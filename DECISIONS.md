@@ -2554,6 +2554,13 @@ with (CD-tr) gives `TickGACPowForm`, its verdicts and the four Tick statements r
 come to the user's review (rule 37); (CD-t) stays as stated on the SemiMarkov domain. Points 2 to
 4 of that Section stay open.
 
+Applied (17 December 2026, agent S3K): `TickSit.RandWait`, `TickModel.randWait`, `AxiomCDtrTick`,
+`TickFirstTheoremGACPowRand` (holds by hand given Q1 and Q3), `FindingCDtrCDtTick` ((CD-tr) gives
+(CD-t) given (C1c); the converse fails), the verdicts `selC…_verdictCDtr` (the log-periodic
+candidate fails (CD-tr)) and the four Tick statements restated with suffix `CDtr`; the `CDt`
+versions on the Tick domain are marked superseded. All in `Trial/Power/LevelCSelection.lean`,
+with `sorry`, for the user's review.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
