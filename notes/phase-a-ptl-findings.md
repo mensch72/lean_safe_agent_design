@@ -551,7 +551,7 @@ trial.
 | X3 | `addHuman_wf` proved (its trial statement), to the library [proved] | – | 59 |
 | X4 | `n`-human profile model (`ProfileN.lean`) [proved] | X3 | 995 |
 | X5 | `FirstTheoremPOne` and proof [proved] | X1, W9 | 736 |
-| X6 | the two forms and the two candidates of 6.2 [stated; proofs open] | X2, X4, X5 | 1470 |
+| X6 | forms of 6.2; sum form [proved]; mean [disproved], repair [proved] | X2, X4, X5, X7 | 3548 |
 | X7 | chain model with side goals (`Chain.lean`) [proved] | X4 | 873 |
 | X8 | `FirstTheoremTRound` [disproved]; `FirstTheoremTRoundSC` [open] | X1, X2, X6, X7 | 1614 |
 | X9 | lottery model | X7 | 300 |
@@ -787,6 +787,33 @@ that depends on the number of counted humans and on `k` only), met by both forms
 repaired claim `FirstTheoremTRoundSC` (`FirstTheoremTRound` with (T8-SC)) is stated in the trial
 [open]. X10 (`FirstTheoremLRound`) rests on X8 and should be read with this finding. The line counts
 include the docstrings of ruling 102.
+
+**Status of X6** (17 December 2026) [sum form proved; mean form disproved, repaired and proved; in
+Lean, standard axioms only]. `FirstTheoremPRoundSum` moved verbatim from the trial to the new file
+`SafeAgents/Power/Axioms/FirstPRoundSum.lean` and is proved there (`firstTheoremPRoundSum`, under Q1
+and Q3). The aggregate as a function of the realised profile (`pRoundF`) is continuous, strictly
+increasing and independent in each entry by (P2a) and (P3a); Q1 at each size `N ≥ 3` gives one
+generator `h` (`pRound_sumRep`, with U5); (P5-SC) keeps equal aggregates equal under the shifts `λ
+ld k` and makes the aggregate affine on the diagonal (X1), so `h` is affine or exponential
+(`pRound_gen`, X2 with U4); (P4a) with the bystander of X4 keeps `Φ{z, 0, …, 0}` below `Φ{0, …, 0} +
+1` and so excludes the unbounded generators, which gives `h = c (1 − 2^(−ξ x))` and `Φ = β − κ' ld
+S` at each size (`pRound_formN`); (P4a) passes the form to the smaller sizes (`pRound_descent`), and
+`FirstTheoremPOne` with `{0, 0}` gives `β = 0` and one `κ'` and `ξ` (`pRound_logSum`). Departure:
+the sizes are linked by (P4a), not by one `f` and one `G` through U4. `FirstTheoremPRoundMean` is
+false as stated (ruling 108): `AxiomP7a` lets the witness `x₁` be negative, while every realised
+power is `≥ 0`, so (P7a) holds emptily for every aggregate (`pRound_axiomP7a`); the arithmetic mean
+`pRoundMeanPP` meets (P1a), (P2a), (P8-S), (P1b), (P3a), (P5-S) and (P7a), but `{1}` and `{0, 2}`
+both have the mean 1, so it does not have `PPLogMeanForm` (`firstPRoundMean_counter`, in the new
+file `SafeAgents/Power/Axioms/FirstPRoundMean.lean`); `not_firstTheoremPRoundMean` (new trial file
+`Trial/Power/Axioms/FirstPRoundPaper.lean`, with `paperC (1/2)` and `paperIP (1/2) 2`, by
+`not_firstTheoremPRoundMean_of` of the trial file) refutes the claim under Q1 and Q3. By ruling 112,
+the reading (P7a) at realised powers (`AxiomP7aNonneg`, `0 ≤ x₁`), met by the log-mean form
+(`outerSumPP_axiomP7aNonneg`), and the repaired claim `FirstTheoremPRoundMeanNonneg` (the claim with
+(P6a) or this reading), proved (`firstTheoremPRoundMeanNonneg`): at each size `N ≥ 3`, Q1, (P5-S) at
+two nodes of one chain model (X7) with the continuity of (P2a), and (P6a) at `{2, 0, …}` against
+`{1, 1, …}` or the bound of the new reading give `h = c (1 − 2^(−ξ_N x))`; the diagonal `Φ(N × {u})
+= κ u` ((P1b) with `FirstTheoremPOne`) gives `−(κ / ξ_N) ld (S / N)`; (P1b) with the profiles `{j,
+0, 0}` and a limit makes `ξ_N` one rate. The line counts include the docstrings of ruling 102.
 
 ## 8. Points for the user
 

@@ -7,8 +7,10 @@ import SafeAgents.Power.Axioms.ProfileN
 
 Step X6 of `notes/phase-a-ptl-findings.md`, Section 7 (the note's Section 6.2, many humans), the
 sum form first (ruling 111): the forms `PPLogSumForm` (the paper's) and `PPLogMeanForm`, the
-necessity of the candidate claims `FirstTheoremPRoundSum` and `FirstTheoremPRoundMean` (stated in
-the trial), and the independence of the axioms of the sum form.
+necessity of the candidate claims `FirstTheoremPRoundSum` (proved in
+`SafeAgents/Power/Axioms/FirstPRoundSum.lean`) and `FirstTheoremPRoundMean` (false, in the
+trial; its repair is in `SafeAgents/Power/Axioms/FirstPRoundMean.lean`), and the independence of
+the axioms of the sum form.
 
 * **Aggregates of the form `H_n (∑_h e(I_h))`** `outerSumPP`, with lemmas for the axioms:
   `outerSumPP_axiomP1a`, `outerSumPP_axiomP2a`, `outerSumPP_axiomP3a`, `outerSumPP_axiomP8S` and
@@ -25,16 +27,16 @@ the trial), and the independence of the axioms of the sum form.
   `firstPRoundSum_indep_kink` (without (P5-SC): `Ψ ∘` the sum form, `logSumKinkPP`, with
   `logSumKinkPP_not_axiomP5SC`), `firstPRoundSum_indep_shift` (without (P8-S): the sum form plus
   a constant, `logSumShiftPP`).
-* **The claims** `FirstTheoremPRoundSum` and `FirstTheoremPRoundMean`, open, are stated in the
-  trial (`Trial/Power/Axioms/FirstPRound.lean`) until proved.
+* **The claims**: `FirstTheoremPRoundSum` is proved in
+  `SafeAgents/Power/Axioms/FirstPRoundSum.lean` (`firstTheoremPRoundSum`);
+  `FirstTheoremPRoundMean` is false (its (P7a) holds emptily) and is disproved in the trial
+  (`Trial/Power/Axioms/FirstPRound.lean`, `not_firstTheoremPRoundMean_of`, and
+  `Trial/Power/Axioms/FirstPRoundPaper.lean`, `not_firstTheoremPRoundMean`); the repaired claim
+  `FirstTheoremPRoundMeanNonneg` is proved in `SafeAgents/Power/Axioms/FirstPRoundMean.lean`.
 
 **Status**: every theorem here is proved in Lean, with the standard axioms only (`propext`,
-`Classical.choice`, `Quot.sound`). The claims `FirstTheoremPRoundSum` and
-`FirstTheoremPRoundMean` are stated in the trial, not proved [open]: of the proof of the note
-(Section 6.2), step (1) is `profileN_ppAt` (X4) and step (2) is (P1a) with (P2a), as in `firstPF`; the steps
-from (3) on (Q1 for the dependence on `n`-profiles, the bound of (P4a), the shift of (P5-SC) and
-the translation step, the outer function) are not carried out in Lean. The independence of (P3a)
-for the sum form (the `θ`-model of the note) is [by hand].
+`Classical.choice`, `Quot.sound`). The independence of (P3a) for the sum form (the `θ`-model of
+the note) is [by hand].
 
 **Departures from the note.** Necessity and independence are proved for every `C`, `I` with the
 hypotheses named, and for aggregates defined here (`logSumPP`, `logMeanPP` and the

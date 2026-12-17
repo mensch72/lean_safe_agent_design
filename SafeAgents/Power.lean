@@ -43,3 +43,5 @@ import SafeAgents.Power.Axioms.ProdStatic
 import SafeAgents.Power.Axioms.RestLaw
 import SafeAgents.Power.Axioms.L2b
 import SafeAgents.Power.Axioms.FirstT
+import SafeAgents.Power.Axioms.FirstPRoundSum
+import SafeAgents.Power.Axioms.FirstPRoundMean

@@ -2647,9 +2647,14 @@ side by side (ruling 109): the sum form `−κ ld ∑_h 2^(−ξ I_h)` (the EMPO
 the sum form first; the mean form follows and reuses its steps. *State* (17 December 2026): the
 one-human theorem `FirstTheoremPOne` is proved with its necessity and independence
 (`SafeAgents/Power/Axioms/FirstP.lean`); the many-human claims `FirstTheoremPRoundSum` and
-`FirstTheoremPRoundMean` are stated (open, in the trial), with their necessity and the
-independence of the sum form's axioms proved (`FirstPRound.lean`); their sufficiency is open from
-step (3) of the note's Section 6.2.
+`FirstTheoremPRoundMean` are stated, with their necessity and the independence of the sum form's
+axioms proved (`FirstPRound.lean`). Then (wave 7): `FirstTheoremPRoundSum` is proved
+(`FirstPRoundSum.lean`); `FirstTheoremPRoundMean` is false as stated (ruling 108;
+`not_firstTheoremPRoundMean_of`, under Q1 and Q3): (P7a) asks only for some `x₁ < x₂`, and with
+`x₁ < 0`, where no power is realised, it holds emptily, so the arithmetic mean meets every
+hypothesis and is not of the log-mean form. Beside it (ruling 112): the reading (P7a) with
+`0 ≤ x₁` (`AxiomP7aNonneg`) and the repaired claim `FirstTheoremPRoundMeanNonneg`, proved
+(`FirstPRoundMean.lean`).
 
 ### Ruling 112. Variants that make sense are added without asking; only what is hard to reverse goes to the user
 
