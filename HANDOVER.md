@@ -23,7 +23,11 @@ Keep this file current: update it whenever the state changes, and push.
   beside it `FindingL2bForms`, `PaperTL2bForms`; `fc2f14a`); S3PG, X8: `FirstTheoremTRound` is false
   as stated (`not_firstTheoremTRound`, under Q1 and Q3: (T8-S) fixes the scale of `T` only on
   one-human sequences), with the candidate axiom (T8-SC) and the open claim `FirstTheoremTRoundSC`
-  beside it (`6189212`; ruling 112's record). S3PH was told (X10 rests on X8).
+  beside it (`6189212`; ruling 112's record). S3PF, X6: `FirstTheoremPRoundSum` proved (the sum
+  form, ruling 111's focus); `FirstTheoremPRoundMean` false as stated ((P7a) holds emptily where
+  powers are `≥ 0`; the arithmetic mean is a counter-model), the reading `AxiomP7aNonneg` and the
+  repaired `FirstTheoremPRoundMeanNonneg` proved (`e1cdb08`). S3PH (X9, X10) still running; it was
+  told that X10 rests on X8.
 - **Wave 6 of Phase A** (17 December 2026; private briefs in `drafts/briefs-2026-12-17/`; done,
   `4c41a98` and the commit after it): the Lean steps of `notes/phase-a-ptl-findings.md`, Section 7.
   W1, W9 by the main session; S3PA W4, W7, W14 (`TForms.lean`); S3PB W2, W3, W5, W10 to W12
