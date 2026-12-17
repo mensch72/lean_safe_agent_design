@@ -38,7 +38,9 @@ Keep this file current: update it whenever the state changes, and push.
   event that ends at a terminal non-start state as staying put), so 25 claims of
   `LevelCSelection.lean`, `SMFirstTheoremGAC` and `TickFirstTheoremGAC` hold emptily and
   `FindingCDtTickNotPow` is false; repair beside, without a ruling (DECISIONS, wave 9): agent
-  S3QG.
+  S3QG. S3QC: task 3.11 (a) to (c) proved on `RoundModel.prodStay` (`Power/Axioms/LimitI.lean`,
+  `Trial/Power/LimitI.lean`); one statement of (c) false as stated (`limitI_swap`), repaired beside.
+  So task 3.11 is done, except that (T4) excludes the normalised first form ([by hand]).
 - **Wave 8 of Phase A** (17 December 2026; private briefs `drafts/briefs-2026-12-17/wave8-common.md`
   and `brief-s3pj.md`, `brief-s3pk.md`, `brief-s3pl.md`, `brief-s3pw.md`; progress private
   `drafts/task-s3pj/` to `task-s3pw/`). Done: S3PK, X10T (`2512ef7`): the hypotheses on `L` give

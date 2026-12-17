@@ -2728,6 +2728,12 @@ Plan task 3.11 (ruling 44), parts (d) and (e), are proved (wave 9;
 `SafeAgents/Power/Axioms/LimitPTL.lean`, `Trial/Power/LimitPTL.lean`); with two or more humans P is strictly superadditive wherever every
 `I_h` adds, which is stronger than the plan's example. The gap of step X10 is closed: the paper's
 objects meet every hypothesis of `firstL_forms_not_selected` (`firstLNecPaper_hyps`).
+Plan task 3.11 (ruling 44), parts (a) to (c), are proved (wave 9;
+`SafeAgents/Power/Axioms/LimitI.lean`, `Trial/Power/LimitI.lean`) on the product that the plan
+describes, in which a component that has ended stays at its last state (`RoundModel.prodStay`, added
+beside `RoundModel.prod`). One statement of (c) is false as stated (`limitI_swap`) and stands beside
+its repair (`limitICount_prodStay_one_lt`); the identity Σ_n A¹_n A²_n needs one common height
+(`limitI_chains_unequal`).
 Level C on the Tick domain and on the timed part of the SemiMarkov domain (wave 9;
 `SafeAgents/Power/Axioms/LevelCDead.lean`): no capability object meets (C1c), (C2a) and (C5a) there
 (`not_axiomsC1cC2aC5aTick`, `not_axiomsC1cC2aC5aSM`), because `nextLaw` reads a history that ends,

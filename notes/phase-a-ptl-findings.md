@@ -986,6 +986,33 @@ The gap of X10: in the trial `Trial/Power/Axioms/FirstLNecPaper.lean`, `firstLNe
 that theorem is not empty (`firstLNecPaper_nonempty`, `firstLNecPaper_not_selected`). All
 proved, with the standard axioms only.
 
+Plan task 3.11, parts (a) to (c). In the new library file `SafeAgents/Power/Axioms/LimitI.lean`
+(imported by `SafeAgents/Power.lean`), on the product in which a component that has ended stays
+at its last state (`RoundModel.prodStay`, new; `RoundModel.prod` is another reading): its plays
+are the padded zips of two independent plays (`RoundModel.prodStay_expect_restLaw`); (b) over an
+ordered field, for goals that are sets of terminal states (`RoundModel.GoalsTerminal`) and plays
+of the lengths `T_i`, `S(s¹, s²) γ_h^(ζ min(T₁, T₂)) = S(s¹) S(s²)` with `S = ∑_g C^ζ`, `ζ`
+natural (`limitICount_prodStay_terminal`); (a) per pair of absorbing goals,
+`C¹C² ≤ C(g₁, g₂) ≤ C¹C² + (1 − γ_h) min(H₁, H₂)` and `C(g₁, g₂) γ_h^min(H₁, H₂) ≤ C¹C²`
+(`limitICap_prodStay_persistent`); (c) prefix events are absorbing
+(`RoundModel.limitI_reaches_absorbing`); at `γ_h = 1` the product's count is at most the product
+of the counts, for any goals (`limitICount_prodStay_one_le`); that it is less whenever both trees
+have height at least 1 is false as stated (`limitI_swap`: a tree of height 1 with singleton goals
+whose believed behaviours avoid their goals has equality), and holds when a goal below the first
+start is reached with positive probability and a goal of the second model holds at its start only
+(`limitICount_prodStay_one_lt`); with one common height the count is `∑_k A¹_k A²_k`
+(`limitICount_prodStay_layers`), with the heights 1 and 2 it is not (`limitI_chains_unequal`: 3
+against 2). In the trial `Trial/Power/LimitI.lean`, for `paperIP`: (a) under (G1) with absorbing
+goals `0 ≤ Δ_I ≤ ld(1 + ζ (1 − γ_h) N min(H₁, H₂))` (`limitI_persistent_bound`), `Δ_I = 0` at
+`γ_h = 1` and `Δ_I → 0` as `γ_h → 1` from below (`limitI_persistent_limit`), not uniformly: fans
+of `k` sure branches with `2^Δ_I ≥ (1 + k γ_h^ζ)/4` (`limitI_fan`); without (G1) the chain
+`s → t` with the one goal `{t}` (`limitI_chain_noG1`); the second bound
+`0 ≤ Δ_I ≤ ζ min(H₁, H₂) ld(1/γ_h)` (`limitI_persistent_height`); (b) `limitI_terminal_real`; (c)
+prefix events (`limitI_prefix_limit`) and, in the chain `s → t` with the goals `{s}` and `{t}`,
+`Δ_I = −ld(1 + γ_h^ζ) → −1` (`limitI_chain_singletons`). Hypotheses added: the sums of the
+counts positive where the paper has `ld 0 = −∞`; the height read as a bound on the lengths of the
+plays. All proved, with the standard axioms only.
+
 ## 8. Points for the user
 
 *Answered* (17 December 2026): point 1, ruling 110 (also the readings with a common horizon, as

@@ -58,3 +58,4 @@ import SafeAgents.Power.Axioms.FirstLRound
 import SafeAgents.Power.Axioms.FirstLNec
 import SafeAgents.Power.Axioms.LimitPTL
 import SafeAgents.Power.Axioms.GoalLanding
+import SafeAgents.Power.Axioms.LimitI

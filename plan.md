@@ -4912,6 +4912,22 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   γ_r → 0; as η → 0 the level T, rescaled, tends to the normalised first form, which (T4) excludes
   as the review reads it. The level L adds no defect of its own when T adds, and inherits that of
   T; the limit ρ → 0 does not remove it.
+  *Result (17 December 2026), parts (a) to (c):* proved, standard axioms
+  (`SafeAgents/Power/Axioms/LimitI.lean`; `Trial/Power/LimitI.lean` for the paper's I), on the
+  product of the setting above, in which a component that has ended stays at its last state
+  (`RoundModel.prodStay`, new; `RoundModel.prod` ends when either component ends). (a) the first
+  bound under (G1), the limit (`limitI_persistent_bound`, `limitI_persistent_limit`), the fans
+  (`limitI_fan`), the chain without (G1) (`limitI_chain_noG1`) and the second bound
+  (`limitI_persistent_height`); (b) the identity over an ordered field with natural ζ
+  (`limitICount_prodStay_terminal`); (c) prefix events and the chain with the goals {s} and {t}
+  (`limitI_chain_singletons`). False as stated: that at γ_h = 1 the product's count is less than
+  the product of the counts whenever both trees have height at least 1 (`limitI_swap`: equality
+  where the believed behaviours avoid their goals); it is at most that product for any goals
+  (`limitICount_prodStay_one_le`), and less under a condition beside it
+  (`limitICount_prodStay_one_lt`). The count is Σ_n A¹_n A²_n when the two trees have one common
+  height (`limitICount_prodStay_layers`), not for the heights 1 and 2 (`limitI_chains_unequal`).
+  Added hypotheses: the sums of the counts positive (log₂ 0 is 0 in Lean); the heights read as
+  bounds on the lengths of the plays.
   *Result (17 December 2026), parts (d) and (e):* proved, standard axioms
   (`SafeAgents/Power/Axioms/LimitPTL.lean` on sequences; `Trial/Power/LimitPTL.lean` for the
   paper's formulas). (d) with one human P = ξ·I and Δ_P = ξ·Δ_I, bounds and limits in γ_h carrying
