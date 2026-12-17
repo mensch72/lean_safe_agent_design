@@ -4024,8 +4024,8 @@ def countsMems (n : ℕ) : List (ℕ × ℕ) :=
 /-- **the counts are `IsBayes`** on the model given the prior (n = 3), at every pair of counts
 of at most four throws and every reading.
 
-* `μ`: a listed pair of counts
-* `ω`: the reading
+* `μ`: a pair of counts; the unnamed hypothesis after it says that `μ` is listed in
+  `countsMems 3`, and the statement goes on with the reading `ω`
 
 The result is the posterior equation at `μ` and `ω`. -/
 theorem counts_isBayes_three : ∀ μ ∈ countsMems 3, ∀ ω : Option Bool,

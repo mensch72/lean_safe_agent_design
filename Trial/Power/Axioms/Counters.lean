@@ -290,6 +290,7 @@ private theorem lexIPAt_eq {𝒟 : RoundDomain ℝ} {m : Multiset ℝ} {v : ℝ}
 * `v`: the power
 * `h`: the hypothesis that the profile `m` with the power `v` is realised by `I` on the Round domain
   (`IPAt`)
+* `x`: an entry of `m`; the unnamed hypothesis after it says `x ∈ m`
 
 The result: every entry of `m` lies in `gacValues C`, that is in `[0, γ_C] ∪ {1}`. -/
 private theorem lexIPAt_mem (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
@@ -553,9 +554,10 @@ statements that `FirstTheoremIP` assumes (true by the checks of 14 December 2026
 Lean), `FirstTheoremIP` is false.  `lexIP` fails (I7-S), so it does not refute
 `FirstTheoremIP7S`.
 
-The claim has no parameters.  Inside it, `C` is a Round capability object over ℝ; the hypotheses
-are (C1a), (C2a), (C3), (C4a), (C5a) and (C6a) for `C` on the Round domain, in this order, and
-the conclusion is the conjunction of (I1a) to (I6a) for `lexIP C` and of `¬ IPSeparable`. -/
+* `C`: a Round capability object over ℝ, bound by the statement; the unnamed hypotheses after it
+  are (C1a), (C2a), (C3), (C4a), (C5a) and (C6a) for `C` on the Round domain, in this order
+
+The result is the conjunction of (I1a) to (I6a) for `lexIP C` and of `¬ IPSeparable`. -/
 theorem FindingIPLexCounter :
     ∀ C : RoundGACObject ℝ,
       AxiomC1a C (roundDomain ℝ) → AxiomC2a C (roundDomain ℝ) → AxiomC3 C (roundDomain ℝ) →
@@ -1011,9 +1013,10 @@ So the hypotheses of `FirstTheoremIP4S` hold and the conclusion of its second pa
 `convexCounterIP C` satisfies `IPLogFormConvexRealised` (`φ` is strictly convex on `[0, γ]`), so
 it does not refute `FirstTheoremIP4SRound`, the statement of ruling 98.
 
-The claim has no parameters.  Inside it, `C` is a Round capability object over ℝ; the hypotheses
-are (C1a), (C2a), (C3), (C4a), (C5a) and (C6a) for `C` on the Round domain, in this order, and
-the conclusion is the conjunction of `IPSeparable`, (I1a) to (I5a) and (I7-S) for
+* `C`: a Round capability object over ℝ, bound by the statement; the unnamed hypotheses after it
+  are (C1a), (C2a), (C3), (C4a), (C5a) and (C6a) for `C` on the Round domain, in this order
+
+The result is the conjunction of `IPSeparable`, (I1a) to (I5a) and (I7-S) for
 `convexCounterIP C`, and of `¬ IPLogFormConvex`. -/
 theorem FindingIP4SConvexCounter :
     ∀ C : RoundGACObject ℝ,
@@ -1405,10 +1408,13 @@ The corrected statement `FirstTheoremIPZRel` asks (I7-Zr) and (I7-Sr) only where
 relevant in the second component, which excludes this instance; this finding says nothing of
 it.
 
-The claim has no parameters.  Inside it, `ρ` is a family of rules and `I` a general-layer
-individual power over ℝ; the hypothesis is that `I` has the separable form for `paperGAC ρ` on
-`coverageDomain` (`IPSeparableGen`), and the conclusion is that (I7-Z) and (I7-S) of the general
-layer both fail for `I` on `coverageDomain`. -/
+* `ρ`: a family of rules, bound by the statement
+* `I`: a general-layer individual power over ℝ, bound by the statement; the unnamed hypothesis
+  after it is that `I` has the separable form for `paperGAC ρ` on `coverageDomain`
+  (`IPSeparableGen`)
+
+The result is that (I7-Z) and (I7-S) of the general layer both fail for `I` on
+`coverageDomain`. -/
 theorem FindingIPZEmpty :
     ∀ (ρ : RuleFamily ℝ) (I : IPObject ℝ),
       IPSeparableGen (paperGAC ρ) I coverageDomain →

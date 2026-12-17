@@ -327,6 +327,14 @@ theorem gapRetract_mix (b c α : ℝ) (ℓ₁ ℓ₂ : ℝ →₀ ℝ) :
       α • gapRetract b c ℓ₁ + (1 - α) • gapRetract b c ℓ₂ := by
   rw [map_add, map_smul, map_smul]
 
+/-- the weights of `T δ_x` are non-negative when `b < c`.
+
+* `b`, `c`: the ends of the gap
+* `hbc`: `b < c`
+* `x`: the outcome whose image is taken
+* `z`: the point at which the weight is read
+
+The result is `0 ≤ (gapLottery b c x) z`. -/
 private theorem gapLottery_nonneg {b c : ℝ} (hbc : b < c) (x z : ℝ) :
     0 ≤ gapLottery b c x z := by
   unfold gapLottery
@@ -339,6 +347,12 @@ private theorem gapLottery_nonneg {b c : ℝ} (hbc : b < c) (x z : ℝ) :
   · rw [Finsupp.single_apply]
     split_ifs <;> norm_num
 
+/-- `T δ_x` has mass 1.
+
+* `b`, `c`: the ends of the gap
+* `x`: the outcome whose image is taken
+
+The result is that the weights of `gapLottery b c x` sum to 1. -/
 private theorem gapLottery_mass (b c x : ℝ) : ((gapLottery b c x).sum fun _ w => w) = 1 := by
   unfold gapLottery
   split_ifs
@@ -347,6 +361,16 @@ private theorem gapLottery_mass (b c x : ℝ) : ((gapLottery b c x).sum fun _ w 
     ring
   · exact lotteryMass_single x 1
 
+/-- for `a ≤ b` and `x ∈ [a, c]`, `T δ_x` is supported in `[a, b] ∪ {c}`.
+
+* `a`, `b`, `c`: the lower end of the outcomes, and the ends of the gap
+* `hab`: `a ≤ b`
+* `x`: the outcome whose image is taken
+* `hx`: `x ∈ [a, c]`
+* `z`: the point; the unnamed hypothesis after it says that `z` is in the support of
+  `gapLottery b c x`
+
+The result is `z ∈ [a, b] ∪ {c}`. -/
 private theorem gapLottery_support {a b c : ℝ} (hab : a ≤ b) {x : ℝ} (hx : x ∈ Icc a c) :
     ∀ z ∈ (gapLottery b c x).support, z ∈ Icc a b ∪ {c} := by
   intro z hz
@@ -445,10 +469,31 @@ section Transfer
 
 variable {a b c : ℝ} {Φ : (ℝ →₀ ℝ) → ℝ}
 
+/-- at or below the lower end of the gap, `T δ_x = δ_x`.
+
+* `b`, `c`: the ends of the gap (section variables)
+* `x`: the outcome
+* `hx`: `x ≤ b`
+
+The result is the equation `gapLottery b c x = δ_x`. -/
 private theorem gapLottery_of_le {x : ℝ} (hx : x ≤ b) :
     gapLottery b c x = Finsupp.single x 1 :=
   gapLottery_of_not fun h => not_lt.2 hx h.1
 
+/-- F5, monotonicity: if `Φ` is strictly increasing on the sure outcomes of `V = [a, b] ∪ {c}`
+and independent on `V`, then `x ↦ Φ (T δ_x)` is strictly increasing on `[a, c]`.
+
+* `a`, `b`, `c`: the outcomes are `V = [a, b] ∪ {c}`, with the gap `(b, c)` (section variables)
+* `Φ`: the real function of lotteries (a section variable)
+* `hab`: `a ≤ b`
+* `hbc`: `b < c`
+* `hmono`: `Φ` is strictly increasing on the sure outcomes `δ_x`, `x ∈ V`
+* `hind`: independence on `V`: for lotteries `ℓ₁`, `ℓ₂`, `ρ` on `V` and `α ∈ (0, 1)`,
+  `Φ ℓ₁ ≤ Φ ℓ₂` if and only if `Φ (α ℓ₁ + (1 − α) ρ) ≤ Φ (α ℓ₂ + (1 − α) ρ)`
+* `x`: the smaller outcome; the statement goes on with `x ∈ [a, c]`, a second outcome
+  `y ∈ [a, c]` and `x < y`
+
+The result is `Φ (T δ_x) < Φ (T δ_y)`. -/
 private theorem gapRetract_strictMono (hab : a ≤ b) (hbc : b < c)
     (hmono : ∀ x ∈ Icc a b ∪ {c}, ∀ y ∈ Icc a b ∪ {c}, x < y →
       Φ (Finsupp.single x 1) < Φ (Finsupp.single y 1))
@@ -478,6 +523,18 @@ private theorem gapRetract_strictMono (hab : a ≤ b) (hbc : b < c)
   rw [gapRetract_single, gapRetract_single]
   exact h hx hy hxy
 
+/-- F5, continuity: if `x ↦ Φ δ_x` is continuous on `[a, b]` and `Φ` is continuous along the
+mixtures of lotteries on `[a, b] ∪ {c}`, then `x ↦ Φ (T δ_x)` is continuous on `[a, c]`.
+
+* `a`, `b`, `c`: the outcomes are `[a, b] ∪ {c}`, with the gap `(b, c)` (section variables)
+* `Φ`: the real function of lotteries (a section variable)
+* `hab`: `a ≤ b`
+* `hbc`: `b < c`
+* `hcont`: `x ↦ Φ δ_x` is continuous on `[a, b]`
+* `hmix`: `α ↦ Φ (α ℓ₁ + (1 − α) ℓ₂)` is continuous on `[0, 1]` for lotteries `ℓ₁`, `ℓ₂` on
+  `[a, b] ∪ {c}`
+
+The result is that `x ↦ Φ (gapRetract b c δ_x)` is continuous on `[a, c]`. -/
 private theorem gapRetract_continuousOn (hab : a ≤ b) (hbc : b < c)
     (hcont : ContinuousOn (fun x : ℝ => Φ (Finsupp.single x 1)) (Icc a b))
     (hmix : ∀ ℓ₁ ∈ finLotteries (Icc a b ∪ {c}), ∀ ℓ₂ ∈ finLotteries (Icc a b ∪ {c}),
@@ -572,12 +629,26 @@ theorem lotteryRep_gap (hQ : QuasiArithRepLottery) {a b c : ℝ} (hab : a ≤ b)
 
 section Replace
 
+/-- a non-zero finitely supported weight with non-negative weights has positive mass.
+
+* `ρ`: the finitely supported weight
+* `hρ`: its weights are non-negative
+* `h`: `ρ ≠ 0`
+
+The result is `0 < ∑ₓ ρ(x)`. -/
 private theorem mass_pos_of_ne_zero {ρ : ℝ →₀ ℝ} (hρ : ∀ z, 0 ≤ ρ z) (h : ρ ≠ 0) :
     0 < ρ.sum fun _ w => w := by
   obtain ⟨x, hx⟩ := Finsupp.support_nonempty_iff.2 h
   exact Finset.sum_pos' (fun z _ => hρ z)
     ⟨x, hx, lt_of_le_of_ne (hρ x) (Ne.symm (Finsupp.mem_support_iff.1 hx))⟩
 
+/-- a finitely supported weight with non-negative weights and mass 0 is zero.
+
+* `ρ`: the finitely supported weight
+* `hρ`: its weights are non-negative
+* `h`: its mass `∑ₓ ρ(x)` is 0
+
+The result is `ρ = 0`. -/
 private theorem eq_zero_of_mass_eq_zero {ρ : ℝ →₀ ℝ} (hρ : ∀ z, 0 ≤ ρ z)
     (h : (ρ.sum fun _ w => w) = 0) : ρ = 0 := by
   by_contra hne
@@ -595,6 +666,15 @@ private theorem mem_support_add_iff {μ ν : ℝ →₀ ℝ} (hμ : ∀ z, 0 ≤
   simp only [Finsupp.mem_support_iff, Finsupp.add_apply, ne_eq,
     add_eq_zero_iff_of_nonneg (hμ z) (hν z), not_and_or]
 
+/-- the sum of two non-negative weights on `S` with total mass 1 is a lottery on `S`.
+
+* `S`: the set of outcomes
+* `μ`, `ν`: the two finitely supported weights
+* `hμ`, `hν`: their weights are non-negative
+* `hm`: their masses add up to 1
+* `hsμ`, `hsν`: their supports lie in `S`
+
+The result is `μ + ν ∈ finLotteries S`. -/
 private theorem add_mem_finLotteries {S : Set ℝ} {μ ν : ℝ →₀ ℝ} (hμ : ∀ z, 0 ≤ μ z)
     (hν : ∀ z, 0 ≤ ν z) (hm : (μ.sum fun _ w => w) + (ν.sum fun _ w => w) = 1)
     (hsμ : ∀ z ∈ μ.support, z ∈ S) (hsν : ∀ z ∈ ν.support, z ∈ S) :
@@ -602,10 +682,28 @@ private theorem add_mem_finLotteries {S : Set ℝ} {μ ν : ℝ →₀ ℝ} (hμ
   ⟨fun z => add_nonneg (hμ z) (hν z), by rw [lotteryMass_add, hm], fun z hz =>
     ((mem_support_add_iff hμ hν z).1 hz).elim (hsμ z) (hsν z)⟩
 
+/-- if `μ + ν` is a lottery on `S` with `μ`, `ν` non-negative, the support of `μ` lies in `S`.
+
+* `S`: the set of outcomes
+* `μ`, `ν`: the two finitely supported weights
+* `hμ`, `hν`: their weights are non-negative
+* `h`: `μ + ν` is a lottery on `S`
+* `z`: the point; the unnamed hypothesis after it says that `z` is in the support of `μ`
+
+The result is `z ∈ S`. -/
 private theorem support_left_of_add_mem {S : Set ℝ} {μ ν : ℝ →₀ ℝ} (hμ : ∀ z, 0 ≤ μ z)
     (hν : ∀ z, 0 ≤ ν z) (h : μ + ν ∈ finLotteries S) : ∀ z ∈ μ.support, z ∈ S :=
   fun z hz => h.2.2 z ((mem_support_add_iff hμ hν z).2 (Or.inl hz))
 
+/-- if `μ + ν` is a lottery on `S` with `μ`, `ν` non-negative, the support of `ν` lies in `S`.
+
+* `S`: the set of outcomes
+* `μ`, `ν`: the two finitely supported weights
+* `hμ`, `hν`: their weights are non-negative
+* `h`: `μ + ν` is a lottery on `S`
+* `z`: the point; the unnamed hypothesis after it says that `z` is in the support of `ν`
+
+The result is `z ∈ S`. -/
 private theorem support_right_of_add_mem {S : Set ℝ} {μ ν : ℝ →₀ ℝ} (hμ : ∀ z, 0 ≤ μ z)
     (hν : ∀ z, 0 ≤ ν z) (h : μ + ν ∈ finLotteries S) : ∀ z ∈ ν.support, z ∈ S :=
   fun z hz => h.2.2 z ((mem_support_add_iff hμ hν z).2 (Or.inr hz))
@@ -617,8 +715,9 @@ private theorem support_right_of_add_mem {S : Set ℝ} {μ ν : ℝ →₀ ℝ} 
 * `x`: the point of the atom
 * `w`: the weight taken out
 * `hw`: `w ≤ ρ x`
+* `z`: the point at which the weight is read
 
-The result is that every weight of `ρ − w δ_x` is non-negative. -/
+The result is that every weight of `ρ − w δ_x` is non-negative: `0 ≤ (ρ − w δ_x) z`. -/
 private theorem sub_single_nonneg {ρ : ℝ →₀ ℝ} (hρ : ∀ z, 0 ≤ ρ z) {x w : ℝ} (hw : w ≤ ρ x) :
     ∀ z, 0 ≤ (ρ - Finsupp.single x w) z := by
   intro z
@@ -629,6 +728,14 @@ private theorem sub_single_nonneg {ρ : ℝ →₀ ℝ} (hρ : ∀ z, 0 ≤ ρ z
   · rw [sub_zero]
     exact hρ z
 
+/-- taking an atom out of `ρ` at a point `x` of its support does not enlarge the support.
+
+* `ρ`: the finitely supported weight
+* `x`: the point of the atom
+* `w`: the weight taken out
+* `hx`: `x` is in the support of `ρ`
+
+The result is that the support of `ρ − w δ_x` is contained in that of `ρ`. -/
 private theorem support_sub_single {ρ : ℝ →₀ ℝ} {x w : ℝ} (hx : x ∈ ρ.support) :
     (ρ - Finsupp.single x w).support ⊆ ρ.support := by
   intro z hz
@@ -640,6 +747,14 @@ private theorem support_sub_single {ρ : ℝ →₀ ℝ} {x w : ℝ} (hx : x ∈
   · rintro rfl
     exact Finsupp.mem_support_iff.1 hx hz'
 
+/-- taking the whole atom `ρ(x) δ_x` out of `ρ` at a point `x` of its support makes the support
+strictly smaller.
+
+* `ρ`: the finitely supported weight
+* `x`: the point of the atom
+* `hx`: `x` is in the support of `ρ`
+
+The result is that the support of `ρ − ρ(x) δ_x` is a proper subset of that of `ρ`. -/
 private theorem support_sub_single_ssubset {ρ : ℝ →₀ ℝ} {x : ℝ} (hx : x ∈ ρ.support) :
     (ρ - Finsupp.single x (ρ x)).support ⊂ ρ.support := by
   refine Finset.ssubset_iff_subset_ne.2 ⟨support_sub_single hx, fun he => ?_⟩
@@ -653,6 +768,10 @@ private theorem support_sub_single_ssubset {ρ : ℝ →₀ ℝ} {x : ℝ} (hx :
 * `S`: the set of outcomes
 * `Φ`: the real function of lotteries
 * `hrep`: the replacement of one atom, as in `replace_common_part`
+* `N`: the bound on the sizes of the two supports, the variable of the induction
+* `μ₁`, `μ₂`: the two parts that are compared
+* `ρ`, `ρ'`: the two common parts, of equal mass; the unnamed hypotheses after them are
+  `|supp ρ| + |supp ρ'| ≤ N` and those of `replace_common_part`
 
 The result is, for every bound `N` and all `μ₁`, `μ₂`, `ρ`, `ρ'` with the hypotheses of
 `replace_common_part` and `|supp ρ| + |supp ρ'| ≤ N`, the conclusion of that theorem. -/
@@ -812,6 +931,8 @@ which follows the note.
 * `Φ`: the real function of lotteries
 * `hrep`: the replacement of one atom, as in `replace_common_part`
 * `hmix`: `α ↦ Φ (α ℓ₁ + (1 − α) ℓ₂)` is continuous on `[0, 1]` for lotteries `ℓ₁`, `ℓ₂` on `S`
+* `ℓ₁`: the first lottery compared; the statement goes on with `ℓ₁ ∈ finLotteries S`, the
+  second lottery `ℓ₂`, the common lottery `ρ` and the weight `α ∈ (0, 1)`
 
 The result is the independence hypothesis of `QuasiArithRepLottery` on `S`, as stated above. -/
 theorem lotteryIndep_of_replace {S : Set ℝ} {Φ : (ℝ →₀ ℝ) → ℝ}

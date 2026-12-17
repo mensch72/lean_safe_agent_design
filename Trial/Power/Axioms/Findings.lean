@@ -170,6 +170,8 @@ is never realised.
 
 * `K`: the scalars
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `C`: the object of the goal-attainment capability on the Round domain
+* `I`: the object of individual power on the Round domain
 
 The result: for every capability `C` with (C3w) and every individual power `I` on the Round
 domain over `K`, (I6e) holds (`AxiomI6e C I`). -/
@@ -183,6 +185,9 @@ theorem FindingI6eEmpty :
 
 * `K`: the scalars
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `𝒟`: the domain, a class of models of the Round domain
+* `C`: the object of the goal-attainment capability on the Round domain
+* `P`: the object of present aggregate power on the Round domain
 
 The result: for every part `𝒟` of the Round domain over `K` (`SubDomain`), every capability `C`
 with (C3w) on `𝒟` and every aggregate `P`, (P5a) (`AxiomP5a C P 𝒟`) holds. -/
@@ -196,6 +201,9 @@ the premise at the first states of the two trajectories is that of (I6a).
 
 * `K`: the scalars
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `𝒟`: the domain, a class of models of the Round domain
+* `C`: the object of the goal-attainment capability on the Round domain
+* `T`: the object of trajectory-specific aggregate power on the Round domain
 
 The result: for every part `𝒟` of the Round domain over `K` (`SubDomain`), every capability `C`
 with (C3w) on `𝒟` and every trajectory-specific power `T`, (T7c) (`AxiomT7c C T 𝒟`) holds. -/
@@ -210,6 +218,9 @@ from a state charges some trajectory.
 
 * `K`: the scalars
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `𝒟`: the domain, a class of models of the Round domain
+* `C`: the object of the goal-attainment capability on the Round domain
+* `L`: the object of long-term aggregate power on the Round domain
 
 The result: for every part `𝒟` of the Round domain over `K` (`SubDomain`), every capability `C`
 with (C3w) on `𝒟` and every long-term power `L`, (L4b) (`AxiomL4b C L 𝒟`) holds. -/
@@ -256,7 +267,11 @@ theorem FindingIPPowerCounter :
 [by hand: at terminal states in `k_h` goals `I_h = ld k_h`; `P'(3,3) > P'(2,8)` but
 `P'(12,12) < P'(8,32)`].  So the second claim of Proposition 4 fails on the Round domain.
 
-It has no parameters; inside it, for every `γh ∈ (0, 1)` and `ζ > 1`, the conclusion is that
+* `γh`: the human's discount factor
+* `ζ`: the exponent of the capability; the unnamed hypotheses after it are `0 < γh`, `γh < 1`
+  and `1 < ζ`
+
+The result is, for every `γh ∈ (0, 1)` and `ζ > 1`, that
 `counterP γh ζ` meets (P0a) to (P4a), (P5a), (P6a) and (P7a) with the paper's `paperIP γh ζ` and
 `paperC γh` on the Round domain over ℝ, and has no exponential inner function (`¬ PPExpForm`). -/
 theorem FindingPPExpCounter :
@@ -277,7 +292,11 @@ and, shifted by `δ = −2`, give `(ld 3, ld 3)` and `(1, 3)`, also realised; `P
 pair one way and the shifted pair the other.  So (P5e), unlike (P5a), is not empty on the Round
 domain.
 
-It has no parameters; inside it, for every `γh ∈ (0, 1)` and `ζ > 1`, the conclusion is that
+* `γh`: the human's discount factor
+* `ζ`: the exponent of the capability; the unnamed hypotheses after it are `0 < γh`, `γh < 1`
+  and `1 < ζ`
+
+The result is, for every `γh ∈ (0, 1)` and `ζ > 1`, that
 `counterP γh ζ` fails (P5e) with `paperIP γh ζ` on the Round domain over ℝ. -/
 theorem FindingP5eExcludesCounter :
     ∀ γh ζ : ℝ, 0 < γh → γh < 1 → 1 < ζ →
@@ -292,9 +311,14 @@ theorem FindingP5eExcludesCounter :
 `(0, 0)`, and (T8a) gives `Φ(0, 0) = 2 Φ(0, 0)`, so `Φ(0, 0) = 0`; the second and third forms
 give `± λ ld(1 + γ_r) ≠ 0`.
 
-It has no parameters; inside it, for every `C`, `I`, `P`, `T` on the Round domain over ℝ, the
-hypotheses are (C3w), (I1a), (P1a), (P8a) and (T8a).  Its conclusion: `T` has neither the second
-nor the third form of Proposition 5 against `P` (`TPSecondForm`, `TPThirdForm`). -/
+* `C`: the object of the goal-attainment capability on the Round domain
+* `I`: the object of individual power on the Round domain
+* `P`: the object of present aggregate power on the Round domain
+* `T`: the object of trajectory-specific aggregate power on the Round domain; the unnamed hypotheses
+  after it are (C3w), (I1a), (P1a), (P8a) and (T8a), on the Round domain over ℝ
+
+The result is that `T` has neither the second nor the third form of Proposition 5 against `P`
+(`TPSecondForm`, `TPThirdForm`). -/
 theorem FindingT8aForms :
     ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ) (P : RoundPPObject ℝ) (T : RoundTPObject ℝ),
       AxiomC3w C (roundDomain ℝ) → AxiomI1a C I (roundDomain ℝ) →
@@ -308,10 +332,15 @@ value `τ` (as in `FindingT8aForms`), so `L(A × A) = L(A)`, and (L5a) gives `L(
 of Proposition 6 then gives `τ = 0`, which the second and third forms of Proposition 5
 exclude.
 
-It has no parameters; inside it, for every `C`, `I`, `P`, `T`, `L` on the Round domain over ℝ,
-the hypotheses are (C3w), (I1a), (P1a), (P8a), (L5a) and one of the three forms of Proposition 6
-for `L` against `T` (`LPFirstForm`, `LPSecondForm`, `LPThirdForm`).  Its conclusion: `T` has
-neither the second nor the third form of Proposition 5. -/
+* `C`: the object of the goal-attainment capability on the Round domain
+* `I`: the object of individual power on the Round domain
+* `P`: the object of present aggregate power on the Round domain
+* `T`: the object of trajectory-specific aggregate power on the Round domain
+* `L`: the object of long-term aggregate power on the Round domain; the unnamed hypotheses
+  after it are (C3w), (I1a), (P1a), (P8a), (L5a) and one of the three forms of Proposition 6
+  for `L` against `T` (`LPFirstForm`, `LPSecondForm`, `LPThirdForm`), on the Round domain over ℝ
+
+The result is that `T` has neither the second nor the third form of Proposition 5. -/
 theorem FindingL5aForms :
     ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ) (P : RoundPPObject ℝ) (T : RoundTPObject ℝ)
       (L : RoundLPObject ℝ),
@@ -328,9 +357,12 @@ gives), every form satisfies (T8b).  (T8b) fixes the outer transform only at the
 takes at terminal states, a discrete set for one human: the transform is left free
 elsewhere.
 
-It has no parameters; inside it, for every `P` and `T` on the Round domain over ℝ, the hypotheses
-are (P8a) and one of the three forms of Proposition 5 for `T` against `P`.  Its conclusion is
-(T8b) for `T`. -/
+* `P`: the object of present aggregate power on the Round domain
+* `T`: the object of trajectory-specific aggregate power on the Round domain; the unnamed hypotheses
+  after it are (P8a) and one of the three forms of Proposition 5 for `T` against `P`, on the
+  Round domain over ℝ
+
+The result is (T8b) for `T`. -/
 theorem FindingT8bForms :
     ∀ (P : RoundPPObject ℝ) (T : RoundTPObject ℝ), AxiomP8a P (roundDomain ℝ) →
       (TPFirstForm P T (roundDomain ℝ) ∨ TPSecondForm P T (roundDomain ℝ) ∨
@@ -342,10 +374,12 @@ sequence has realised extensions by arbitrarily large final values [by hand]: th
 changes by `λ γ_r^n y`, the second by at least `λ ld(1 + γ_r^n 2^(−η y) / S)`, both without
 bound in `y`.
 
-It has no parameters; inside it, for every `P` and `T` on the Round domain over ℝ, the hypotheses
-are: some realised sequence `xs` (`TPAt`) has realised extensions `xs ++ [y]` with `y` above
-every bound, and (T4a).  Its conclusion: `T` has neither the first nor the second form of
-Proposition 5. -/
+* `P`: the object of present aggregate power on the Round domain
+* `T`: the object of trajectory-specific aggregate power on the Round domain; the unnamed hypotheses
+  after it are: some realised sequence `xs` (`TPAt`) has realised extensions `xs ++ [y]` with `y`
+  above every bound, and (T4a), on the Round domain over ℝ
+
+The result is that `T` has neither the first nor the second form of Proposition 5. -/
 theorem FindingT4aForms :
     ∀ (P : RoundPPObject ℝ) (T : RoundTPObject ℝ),
       (∃ (xs : List ℝ) (v : ℝ), TPAt P T (roundDomain ℝ) xs v ∧
@@ -357,9 +391,13 @@ theorem FindingT4aForms :
 /-- **(T4a) and (T8a) together admit no form of Proposition 5** under the hypotheses of
 `FindingT8aForms` and `FindingT4aForms` [by hand: the conjunction of the two].
 
-It has no parameters; inside it, for every `C`, `I`, `P`, `T` on the Round domain over ℝ, the
-hypotheses are those of `FindingT8aForms` and of `FindingT4aForms`.  Its conclusion: `T` has none
-of the three forms of Proposition 5. -/
+* `C`: the object of the goal-attainment capability on the Round domain
+* `I`: the object of individual power on the Round domain
+* `P`: the object of present aggregate power on the Round domain
+* `T`: the object of trajectory-specific aggregate power on the Round domain; the unnamed hypotheses
+  after it are those of `FindingT8aForms` and of `FindingT4aForms`, on the Round domain over ℝ
+
+The result is that `T` has none of the three forms of Proposition 5. -/
 theorem FindingT4aT8aNoForm :
     ∀ (C : RoundGACObject ℝ) (I : RoundIPObject ℝ) (P : RoundPPObject ℝ) (T : RoundTPObject ℝ),
       AxiomC3w C (roundDomain ℝ) → AxiomI1a C I (roundDomain ℝ) →
@@ -376,9 +414,13 @@ theorem FindingT4aT8aNoForm :
 zeros with the value `0`.  The second and third forms satisfy (T7a); every form satisfies
 (T7d).
 
-It has no parameters; inside it, for every `P`, `T` on the Round domain over ℝ and `c > 0`, the
-hypotheses are: the sequences `(c)`, `(c, c)`, `(0)` and `(0, 0)` of values of `P` are realised
-(`TPAt`), and `T` has the first form of Proposition 5.  Its conclusion: `T` fails (T7a). -/
+* `P`: the object of present aggregate power on the Round domain
+* `T`: the object of trajectory-specific aggregate power on the Round domain
+* `c`: the positive value of `P` in the test sequences; the unnamed hypotheses after it are
+  `0 < c`, that the sequences `(c)`, `(c, c)`, `(0)` and `(0, 0)` of values of `P` are realised
+  (`TPAt`), and that `T` has the first form of Proposition 5, on the Round domain over ℝ
+
+The result is that `T` fails (T7a). -/
 theorem FindingT7aExcludesFirst :
     ∀ (P : RoundPPObject ℝ) (T : RoundTPObject ℝ) (c : ℝ), 0 < c →
       (∃ v, TPAt P T (roundDomain ℝ) [c] v) → (∃ v, TPAt P T (roundDomain ℝ) [c, c] v) →
@@ -391,7 +433,11 @@ theorem FindingT7aExcludesFirst :
 /-- **The EMPO paper's individual power satisfies (I1a) to (I5a)** in the paper's ranges [read:
 `0^ζ = 0` gives (I4a), `ζ > 1` gives (I5a)]; (I6a) holds emptily (`FindingI6aEmpty`).
 
-It has no parameters; inside it, for every `γh ∈ (0, 1)` and `ζ > 1`, the conclusion is that
+* `γh`: the human's discount factor
+* `ζ`: the exponent of the capability; the unnamed hypotheses after it are `0 < γh`, `γh < 1`
+  and `1 < ζ`
+
+The result is, for every `γh ∈ (0, 1)` and `ζ > 1`, that
 `paperIP γh ζ` meets (I1a) to (I5a) with `paperC γh` on the Round domain over ℝ. -/
 theorem PaperISatisfies :
     ∀ γh ζ : ℝ, 0 < γh → γh < 1 → 1 < ζ →
@@ -407,7 +453,11 @@ profiles `(1)` (power `0`) and `(1, 1)` (power `1`) have the same relative frequ
 (I7o), in the model `B` (goals `{s}` and `{t}`) and in `B × B` the power at the root is
 `ld(1 + γ_h^ζ)`, not twice that].
 
-It has no parameters; inside it, for every `γh ∈ (0, 1)` and `ζ > 1`, the conclusion is that
+* `γh`: the human's discount factor
+* `ζ`: the exponent of the capability; the unnamed hypotheses after it are `0 < γh`, `γh < 1`
+  and `1 < ζ`
+
+The result is, for every `γh ∈ (0, 1)` and `ζ > 1`, that
 `paperIP γh ζ` fails (I1b) and (I7o) on the Round domain over ℝ. -/
 theorem PaperIFails :
     ∀ γh ζ : ℝ, 0 < γh → γh < 1 → 1 < ζ →
@@ -419,7 +469,11 @@ theorem PaperIFails :
 not yet attained, it is `ld(k + S)`, which scales to `ld(k + γ^ζ S)`; the pairs `(k, S) = (2, 0)`
 and `(1, 1.2)` give `2 < 2.2`, and at `γ^ζ = 1/2` they give `2 > 1.6`.
 
-It has no parameters; inside it, for every `γh ∈ (0, 1)` and `ζ > 1`, the conclusion is that
+* `γh`: the human's discount factor
+* `ζ`: the exponent of the capability; the unnamed hypotheses after it are `0 < γh`, `γh < 1`
+  and `1 < ζ`
+
+The result is, for every `γh ∈ (0, 1)` and `ζ > 1`, that
 `paperIP γh ζ` fails (I6n) with `paperC γh` on the Round domain over ℝ. -/
 theorem PaperIFailsI6n :
     ∀ γh ζ : ℝ, 0 < γh → γh < 1 → 1 < ζ →
@@ -431,7 +485,11 @@ theorem PaperIFailsI6n :
 `∑ C^ζ` by `k`; a gadget with factor `c = γ_h (p + q γ_h)` turns the sum `S` at the state after
 it into `1 + (γ_h q)^ζ + (γ_h r)^ζ + c^ζ S`, strictly increasing in `S`.
 
-It has no parameters; inside it, for every `γh ∈ (0, 1)` and `ζ > 1`, the conclusion is that
+* `γh`: the human's discount factor
+* `ζ`: the exponent of the capability; the unnamed hypotheses after it are `0 < γh`, `γh < 1`
+  and `1 < ζ`
+
+The result is, for every `γh ∈ (0, 1)` and `ζ > 1`, that
 `paperIP γh ζ` meets (I7-S), the random version of (I6-E) and (I-RK) on the Round domain over ℝ. -/
 theorem PaperICorrected :
     ∀ γh ζ : ℝ, 0 < γh → γh < 1 → 1 < ζ →
@@ -443,7 +501,12 @@ theorem PaperICorrected :
 ranges [read: a shift by `δ` adds `ξ δ` to `P`; `2^(−ξx)` is strictly convex; for (P7a) take
 `x₂ − x₁ ≥ 1/ξ`].
 
-It has no parameters; inside it, for every `γh ∈ (0, 1)`, `ζ > 1` and `ξ > 0`, the conclusion is
+* `γh`: the human's discount factor
+* `ζ`: the exponent of the capability
+* `ξ`: the weight of individual power; the unnamed hypotheses after it are `0 < γh`, `γh < 1`,
+  `1 < ζ` and `0 < ξ`
+
+The result is, for every `γh ∈ (0, 1)`, `ζ > 1` and `ξ > 0`,
 that `paperPP γh ζ ξ` meets (P0a), (P1a), (P5e), (P6a) and (P7a) with `paperIP γh ζ` on the Round
 domain over ℝ. -/
 theorem PaperPSatisfies :
@@ -458,7 +521,12 @@ theorem PaperPSatisfies :
 /-- **The EMPO paper's aggregate fails (P1b) and (P8o)** [by hand: for (P1b), the profiles `(x)`
 and `(x, x)` give `ξ x` and `ξ x − 1`; for (P8o), for one human `P = ξ I`, and (I7o) fails].
 
-It has no parameters; inside it, for every `γh ∈ (0, 1)`, `ζ > 1` and `ξ > 0`, the conclusion is
+* `γh`: the human's discount factor
+* `ζ`: the exponent of the capability
+* `ξ`: the weight of individual power; the unnamed hypotheses after it are `0 < γh`, `γh < 1`,
+  `1 < ζ` and `0 < ξ`
+
+The result is, for every `γh ∈ (0, 1)`, `ζ > 1` and `ξ > 0`,
 that `paperPP γh ζ ξ` fails (P1b) and (P8o) on the Round domain over ℝ. -/
 theorem PaperPFails :
     ∀ γh ζ ξ : ℝ, 0 < γh → γh < 1 → 1 < ζ → 0 < ξ →
@@ -470,7 +538,12 @@ theorem PaperPFails :
 [by hand]: with (I7-S) for its individual power, a static component in which every counted human
 lies in `k` goals adds `ld k` to every individual power, hence `ξ ld k` to `P`.
 
-It has no parameters; inside it, for every `γh ∈ (0, 1)`, `ζ > 1` and `ξ > 0`, the conclusion is
+* `γh`: the human's discount factor
+* `ζ`: the exponent of the capability
+* `ξ`: the weight of individual power; the unnamed hypotheses after it are `0 < γh`, `γh < 1`,
+  `1 < ζ` and `0 < ξ`
+
+The result is, for every `γh ∈ (0, 1)`, `ζ > 1` and `ξ > 0`,
 that `paperPP γh ζ ξ` meets (P5-S), (P5-SC) and (P8-S) on the Round domain over ℝ. -/
 theorem PaperPCorrected :
     ∀ γh ζ ξ : ℝ, 0 < γh → γh < 1 → 1 < ζ → 0 < ξ →
@@ -482,8 +555,16 @@ theorem PaperPCorrected :
 in `A` and `A × A`, `T = −ld(1 + γ_r)` and `L = T`, where (T8a) and (L5a) ask for twice
 that].
 
-It has no parameters; inside it, for all parameters in the paper's ranges (`PaperRange`), the
-conclusion is that `paperTP` fails (T8a) and `paperLP` fails (L5a) on the Round domain over ℝ. -/
+* `γh`: the human's discount factor
+* `ζ`: the exponent of the capability
+* `ξ`: the weight of individual power
+* `γr`: the robot's discount factor
+* `η`: the weight of present power
+* `ρ`: the weight of trajectory power; the unnamed hypothesis after it is
+  `PaperRange γh ζ ξ γr η ρ`, that the six lie in the paper's ranges
+
+The result is, for all parameters in the paper's ranges (`PaperRange`), that
+`paperTP` fails (T8a) and `paperLP` fails (L5a) on the Round domain over ℝ. -/
 theorem PaperTLFail :
     ∀ γh ζ ξ γr η ρ : ℝ, PaperRange γh ζ ξ γr η ρ →
       ¬ AxiomT8a (paperTP γh ζ ξ γr η) (roundDomain ℝ) ∧
@@ -494,8 +575,16 @@ theorem PaperTLFail :
 hand: on a trajectory of one state `T = η P` and `L = T`, and at a pair of terminal states the
 paper's `P` adds, since the pair lies in `k₁ k₂` goals].
 
-It has no parameters; inside it, for all parameters in the paper's ranges (`PaperRange`), the
-conclusion is that `paperTP` meets (T8b) and `paperLP` meets (L5b) on the Round domain over ℝ. -/
+* `γh`: the human's discount factor
+* `ζ`: the exponent of the capability
+* `ξ`: the weight of individual power
+* `γr`: the robot's discount factor
+* `η`: the weight of present power
+* `ρ`: the weight of trajectory power; the unnamed hypothesis after it is
+  `PaperRange γh ζ ξ γr η ρ`, that the six lie in the paper's ranges
+
+The result is, for all parameters in the paper's ranges (`PaperRange`), that
+`paperTP` meets (T8b) and `paperLP` meets (L5b) on the Round domain over ℝ. -/
 theorem PaperTLTerminal :
     ∀ γh ζ ξ γr η ρ : ℝ, PaperRange γh ζ ξ γr η ρ →
       AxiomT8b (paperTP γh ζ ξ γr η) (roundDomain ℝ) ∧
@@ -507,8 +596,16 @@ theorem PaperTLTerminal :
 component, `P` is raised by the same amount `c` at every state, so `T` is raised by `η c`, and
 so is `L`.
 
-It has no parameters; inside it, for all parameters in the paper's ranges (`PaperRange`), the
-conclusion is that `paperTP` meets (T8-S) and `paperLP` meets (L4-S), (L4-SC) and (L5-S) on the
+* `γh`: the human's discount factor
+* `ζ`: the exponent of the capability
+* `ξ`: the weight of individual power
+* `γr`: the robot's discount factor
+* `η`: the weight of present power
+* `ρ`: the weight of trajectory power; the unnamed hypothesis after it is
+  `PaperRange γh ζ ξ γr η ρ`, that the six lie in the paper's ranges
+
+The result is, for all parameters in the paper's ranges (`PaperRange`), that
+`paperTP` meets (T8-S) and `paperLP` meets (L4-S), (L4-SC) and (L5-S) on the
 Round domain over ℝ. -/
 theorem PaperTLCorrected :
     ∀ γh ζ ξ γr η ρ : ℝ, PaperRange γh ζ ξ γr η ρ →
@@ -565,6 +662,8 @@ under a policy of the robot and the believed behaviour without a goal is a possi
 
 * `K`: the scalars
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `P`: the object of present aggregate power on the Round domain
+* `T`: the object of trajectory-specific aggregate power on the Round domain
 
 The result: for every `P` and `T` on the Round domain over `K`, (T1a) gives (T1b). -/
 theorem ReadingRelationsTFirst :

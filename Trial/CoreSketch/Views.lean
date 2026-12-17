@@ -83,7 +83,9 @@ the type of such signatures. -/
 structure Sig where
   /-- the labels of decision nodes -/
   Y : Type
-  /-- labels have decidable equality (to count a label) -/
+  /-- labels have decidable equality (to count a label)
+
+  * `self`: the signature -/
   [instDecEqY : DecidableEq Y]
   /-- the list of all labels -/
   ys : List Y

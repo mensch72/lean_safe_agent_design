@@ -494,6 +494,8 @@ weights along a history from `x₀` is the factor of the time from `x₀` to its
 * `hδ0`: the hypothesis `δ noWait = 1`
 * `hχ0`: the hypothesis `χ 0 = 1`
 * `hχ`: the hypothesis `χ (a + b) = χ a * χ b` for all `a`, `b`
+* `h`: the history, a list of moves
+* `x₀`: its start state; the unnamed hypothesis after it is `G.IsHistory x₀ h`
 
 The result: for every history `h` from a state `x₀` (`IsHistory`), `historyWeight G δ h` is
 `χ (t (endState x₀ h) − t x₀)`. -/
@@ -1177,6 +1179,8 @@ def argmaxRule [Zero K] [One K] [LinearOrder K] {A : Type} (l : List A) (q : A �
 * `[LinearOrder K]`: the order of values
 * `A`: the actions
 * `q`: the values of the actions
+* `t`: the list of actions folded over
+* `b`: the start of the fold
 
 The result: for every list `t` and start `b`, the fold that keeps the action of larger value ends
 at an element of `b :: t`. -/
@@ -1196,6 +1200,9 @@ theorem foldl_argmax_mem [LinearOrder K] {A : Type} (q : A → K) :
 * `[LinearOrder K]`: the order of values
 * `A`: the actions
 * `q`, `q'`: the two value functions
+* `t`: the list of actions folded over
+* `b`: the start of the fold; the unnamed hypothesis after it is that `q` and `q'` agree on
+  `b :: t`
 
 The result: for every list `t` and start `b`, if `q` and `q'` agree on `b :: t`, the folds under
 `q` and under `q'` end at the same action. -/

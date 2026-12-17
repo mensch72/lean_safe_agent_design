@@ -535,10 +535,11 @@ The result is `decideOn b e`. -/
 def tiltRule (b : FinDist ℚ Item) (e : Ev) (_ : St) : FinDist ℚ Act := decideOn b e
 
 /-- **`plainRule`**: the decision on the posterior, which in this model is a function of the world
-state; it does not read the belief it is given, its first argument, which is unnamed
+state; it does not read the belief it is given, its first argument, which is unnamed.
 
-* `e`: the event type
-* `x`: the information state, the world state
+As the first argument is unnamed, none of the three has a name in the type: they are the belief
+given to the rule (not read), the event type `e` and the information state `x`, here the world
+state.
 
 The result is `decideOn (postOf x) e`. -/
 def plainRule (_ : FinDist ℚ Item) (e : Ev) (x : St) : FinDist ℚ Act := decideOn (postOf x) e

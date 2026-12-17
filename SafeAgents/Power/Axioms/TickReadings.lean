@@ -40,7 +40,10 @@ structure TickSit (K : Type) where
   X : Type
   /-- the goal labels -/
   Γ : Type
-  /-- states can be compared (the race product needs it) -/
+  /-- states can be compared (the race product needs it)
+
+  * `K`: the scalars (the parameter of the structure)
+  * `self`: the situation -/
   decX : DecidableEq X
   /-- the world model -/
   W : WorldModel S X K

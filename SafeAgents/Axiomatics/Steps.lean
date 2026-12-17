@@ -77,6 +77,7 @@ open Set Filter Topology
 * `hg`: `g` is continuous on `[x, y]`
 * `hx`, `hy`: `g x ≤ 0` and `g y ≤ 0`
 * `hmid`: midpoint convexity of `g` on `[x, y]`, in the form above
+* `z`: the point; the unnamed hypothesis after it says `z ∈ [x, y]`
 
 The result is `g z ≤ 0` for every `z ∈ [x, y]`. -/
 private theorem nonpos_of_midpoint_Icc {g : ℝ → ℝ} {x y : ℝ} (hg : ContinuousOn g (Icc x y))
@@ -115,6 +116,7 @@ then the function is negative inside `[x, y]`.
 * `hg`: `g` is continuous on `[x, y]`
 * `hx`, `hy`: `g x ≤ 0` and `g y ≤ 0`
 * `hmid`: strict midpoint convexity: `2 g ((p + q) / 2) < g p + g q` for `p < q` in `[x, y]`
+* `z`: the point; the unnamed hypothesis after it says `z ∈ (x, y)`
 
 The result is `g z < 0` for every `z ∈ (x, y)`. -/
 private theorem neg_of_strict_midpoint_Ioo {g : ℝ → ℝ} {x y : ℝ}
@@ -149,9 +151,22 @@ The result is the real number above. -/
 private noncomputable def chordGap (f : ℝ → ℝ) (x y z : ℝ) : ℝ :=
   f z - (f x + (f y - f x) / (y - x) * (z - x))
 
+/-- the chord gap vanishes at the left end of the chord.
+
+* `f`: the real function
+* `x`, `y`: the ends of the chord
+
+The result is `chordGap f x y x = 0`. -/
 private theorem chordGap_left (f : ℝ → ℝ) (x y : ℝ) : chordGap f x y x = 0 := by
   simp [chordGap]
 
+/-- the chord gap vanishes at the right end of the chord, if the ends differ.
+
+* `f`: the real function
+* `x`, `y`: the ends of the chord
+* `hxy`: `x ≠ y`
+
+The result is `chordGap f x y y = 0`. -/
 private theorem chordGap_right (f : ℝ → ℝ) {x y : ℝ} (hxy : x ≠ y) : chordGap f x y y = 0 := by
   have : y - x ≠ 0 := sub_ne_zero.2 hxy.symm
   simp only [chordGap]
@@ -171,6 +186,16 @@ private theorem chordGap_mid (f : ℝ → ℝ) (x y p q : ℝ) :
   simp only [chordGap]
   ring
 
+/-- at an affine combination `s x + t y` of the ends, the chord gap is the defect of `f` from the
+combination of its values.
+
+* `f`: the real function
+* `x`, `y`: the ends of the chord
+* `hxy`: `x ≠ y`
+* `s`, `t`: the coefficients of the combination
+* `hst`: `s + t = 1`
+
+The result is `chordGap f x y (s x + t y) = f (s x + t y) − (s f x + t f y)`. -/
 private theorem chordGap_comb (f : ℝ → ℝ) {x y : ℝ} (hxy : x ≠ y) {s t : ℝ} (hst : s + t = 1) :
     chordGap f x y (s * x + t * y) = f (s * x + t * y) - (s * f x + t * f y) := by
   have : y - x ≠ 0 := sub_ne_zero.2 hxy.symm
@@ -179,11 +204,28 @@ private theorem chordGap_comb (f : ℝ → ℝ) {x y : ℝ} (hxy : x ≠ y) {s t
   field_simp
   ring
 
+/-- the chord gap of a function continuous on `S` is continuous on `S`.
+
+* `f`: the real function
+* `S`: the set of points
+* `hf`: `f` is continuous on `S`
+* `x`, `y`: the ends of the chord
+
+The result is that `chordGap f x y` is continuous on `S`. -/
 private theorem continuousOn_chordGap {f : ℝ → ℝ} {S : Set ℝ} (hf : ContinuousOn f S)
     (x y : ℝ) : ContinuousOn (chordGap f x y) S := by
   unfold chordGap
   fun_prop
 
+/-- a combination of `x < y` with positive coefficients of sum 1 lies strictly between them.
+
+* `x`, `y`: the two points
+* `s`, `t`: the coefficients
+* `hxy`: `x < y`
+* `hs`, `ht`: `0 < s` and `0 < t`
+* `hst`: `s + t = 1`
+
+The result is `s x + t y ∈ (x, y)`. -/
 private theorem comb_mem_Ioo {x y s t : ℝ} (hxy : x < y) (hs : 0 < s) (ht : 0 < t)
     (hst : s + t = 1) : s * x + t * y ∈ Ioo x y := by
   obtain rfl : s = 1 - t := by linarith
@@ -434,6 +476,7 @@ private theorem sign_add_eq {a b : ℝ} {σ : SignType} (ha : SignType.sign a = 
 * `hlag`: the lag condition of `lagSign`
 * `h`: the lag
 * `hh`: `h > 0`
+* `k`: the multiplier; the unnamed hypotheses after it are `1 ≤ k` and `k h ≤ 1`
 
 The result is, for every natural `k ≥ 1` with `k h ≤ 1`, that `u (k h) − u 0` has the sign of
 `u h − u 0`. -/

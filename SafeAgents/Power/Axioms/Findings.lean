@@ -152,6 +152,8 @@ and capability `C`, (C1c) and (C1d) each imply (C1a), (C1a) implies (C1b), (C3) 
 
 * `K`: the scalars of the models and of the values
 * `[Field K]`, `[LinearOrder K]`: the operations and the order of the scalars
+* `𝒟`: the domain, a class of models of the Round domain
+* `C`: the object of the goal-attainment capability on the Round domain
 
 The result is the conjunction of the eight implications. -/
 theorem ReadingRelationsC :
@@ -192,6 +194,9 @@ capability `C` and individual power `I`, (I1a) implies (I1c), and (I7) implies (
 
 * `K`: the scalars of the models and of the values
 * `[Field K]`, `[LinearOrder K]`: the operations and the order of the scalars
+* `𝒟`: the domain, a class of models of the Round domain
+* `C`: the object of the goal-attainment capability on the Round domain
+* `I`: the object of individual power on the Round domain
 
 The result is the conjunction of the two implications. -/
 theorem ReadingRelationsI :
@@ -214,6 +219,8 @@ domain coverage makes every realised profile non-empty.
 
 * `K`: the scalars of the models and of the values
 * `[Field K]`, `[LinearOrder K]`: the operations and the order of the scalars
+* `C`: the object of the goal-attainment capability on the Round domain
+* `I`: the object of individual power on the Round domain
 
 The result is, for every capability `C` and individual power `I`, that (I1b) for `C` and `I` on
 the Round domain (`roundDomain K`) implies (I1a) there. -/
@@ -236,6 +243,9 @@ implies (P7b), (P8b) implies (P8a), and (P8a) implies (P8o).
 
 * `K`: the scalars of the models and of the values
 * `[Field K]`, `[LinearOrder K]`: the operations and the order of the scalars
+* `𝒟`: the domain, a class of models of the Round domain
+* `I`: the object of individual power on the Round domain
+* `P`: the object of present aggregate power on the Round domain
 
 The result is the conjunction of the six implications. -/
 theorem ReadingRelationsP :
@@ -277,6 +287,9 @@ implies (T5a), (T7a) implies (T7d), and (T8a) implies (T8c).
 
 * `K`: the scalars of the models and of the values
 * `[Field K]`, `[LinearOrder K]`: the operations and the order of the scalars
+* `𝒟`: the domain, a class of models of the Round domain
+* `P`: the object of present aggregate power on the Round domain
+* `T`: the object of trajectory-specific aggregate power on the Round domain
 
 The result is the conjunction of the five implications. -/
 theorem ReadingRelationsT :
@@ -311,6 +324,9 @@ trajectory-specific power `T` and long-term power `L`, (L1a) implies (L1b), and 
 
 * `K`: the scalars of the models and of the values
 * `[Field K]`, `[LinearOrder K]`: the operations and the order of the scalars
+* `𝒟`: the domain, a class of models of the Round domain
+* `T`: the object of trajectory-specific aggregate power on the Round domain
+* `L`: the object of long-term aggregate power on the Round domain
 
 The result is the conjunction of the two implications. -/
 theorem ReadingRelationsL :
@@ -340,6 +356,11 @@ EMPO paper defines the dependence in its proof of Proposition 2.
 
 * `K`: the scalars of the models and of the values
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `C`: the object of the goal-attainment capability on the Round domain
+* `I`: the object of individual power on the Round domain
+* `m`: the multiset of the capabilities of a human at a state
+* `v`: the individual power at that state; the unnamed hypotheses after it are (C3w) on the
+  Round domain and `IPAt C I (roundDomain K) m v`
 
 The result is, for every capability `C`, individual power `I` and realised pair `(m, v)` of the
 Round domain (`IPAt`, `m` the multiset of capabilities of a human at a state, `v` the individual
@@ -362,6 +383,9 @@ premise asks `1 = γ C^g(s₂)` for a goal `g` that contains `s₁`, so `C^g(s�
 
 * `K`: the scalars of the models and of the values
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `𝒟`: the domain, a class of models of the Round domain
+* `C`: the object of the goal-attainment capability on the Round domain
+* `I`: the object of individual power on the Round domain
 
 The result is, for every domain `𝒟`, capability `C` and individual power `I`, that if `𝒟` is a
 part of the Round domain (`SubDomain`) and (C3w) holds on `𝒟`, then (I6a) holds on `𝒟`. -/

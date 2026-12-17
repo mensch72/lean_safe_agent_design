@@ -157,6 +157,8 @@ theorem rank_pos (hM : M.WF) (hπ : IsPolicy M.robotMenu π) (hν : M.toRoundFor
 * `hM`: the laws of `M` (`M.WF`)
 * `hπ`: `π` is a policy on the robot's menu
 * `hν`: `ν` is a joint law of the form (`IsJoint`)
+* `k`: the cut, the number of steps after which the law is cut off
+* `s`: the start state
 
 The result: for every cut `k` and start state `s`, `M.restLawAux π ν k s` is a probability. -/
 theorem restLawAux_isProb (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
@@ -197,6 +199,8 @@ theorem restLaw_isProb (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
 * `hM`: the laws of `M` (`M.WF`)
 * `hπ`: `π` is a policy on the robot's menu
 * `hν`: `ν` is a joint law of the form (`IsJoint`)
+* `k`: the cut, the number of steps after which the law is cut off
+* `s`: the start state; the unnamed hypothesis after it is `M.rank s ≤ k`
 
 The result: for every `k ≥ M.rank s`, the cuts after `k + 1` and after `k` steps from `s` have
 the same denotation. -/
@@ -231,6 +235,8 @@ theorem restLawAux_succ (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
 * `hM`: the laws of `M` (`M.WF`)
 * `hπ`: `π` is a policy on the robot's menu
 * `hν`: `ν` is a joint law of the form (`IsJoint`)
+* `k`: the cut, the number of steps after which the law is cut off
+* `s`: the start state; the unnamed hypothesis after it is `M.rank s ≤ k`
 
 The result: for every `k ≥ M.rank s`, the cut after `k` steps from `s` and `M.restLaw π ν s` have
 the same denotation. -/
@@ -348,6 +354,7 @@ theorem hitValue_cons_of_false {a : St} (ha : t a = false) (l : List St) :
 * `γ`: the discount factor
 * `t`: the set of states, as an indicator
 * `hγ0`: `0 ≤ γ`
+* `l`: the trajectory, a list of states
 
 The result: `0 ≤ hitValue γ t l` for every trajectory `l`. -/
 theorem hitValue_nonneg (hγ0 : 0 ≤ γ) : ∀ l : List St, 0 ≤ hitValue γ t l
@@ -363,6 +370,7 @@ theorem hitValue_nonneg (hγ0 : 0 ≤ γ) : ∀ l : List St, 0 ≤ hitValue γ t
 * `γ`: the discount factor
 * `t`: the set of states, as an indicator
 * `hγ0`, `hγ1`: `0 ≤ γ ≤ 1`
+* `l`: the trajectory, a list of states
 
 The result: `hitValue γ t l ≤ 1` for every trajectory `l`. -/
 theorem hitValue_le_one (hγ0 : 0 ≤ γ) (hγ1 : γ ≤ 1) : ∀ l : List St, hitValue γ t l ≤ 1
@@ -380,6 +388,7 @@ theorem hitValue_le_one (hγ0 : 0 ≤ γ) (hγ1 : γ ≤ 1) : ∀ l : List St, h
 * `γ`: the discount factor
 * `t`: the set of states, as an indicator
 * `hγ`: `0 < γ`
+* `l`: the trajectory, a list of states
 
 The result: for every trajectory `l`, `hitValue γ t l = 0` if and only if no state of `l` lies in
 `t`. -/
@@ -840,8 +849,10 @@ end Axioms
 `γ_h ∈ (0, 1)`: outside the goal and the terminal states `C(s) = γ_h E C(s′)` (`paperC_step`),
 so the capability of a realised law `ℓ` is `γ_h` times its mean (`paperC_gacStep`).
 
-It has no parameters; inside it, for every `γh ∈ (0, 1)`, the conclusion is that `paperC γh`
-meets (C1a), (C2a), (C3), (C4a), (C5a) and (C6a) on the Round domain over ℝ. -/
+* `γh`: the human's discount factor; the unnamed hypotheses after it are `0 < γh` and `γh < 1`
+
+The result is, for every `γh ∈ (0, 1)`, that `paperC γh` meets (C1a), (C2a), (C3), (C4a), (C5a)
+and (C6a) on the Round domain over ℝ. -/
 theorem PaperCSatisfies :
     ∀ γh : ℝ, 0 < γh → γh < 1 →
       AxiomC1a (paperC γh) (roundDomain ℝ) ∧ AxiomC2a (paperC γh) (roundDomain ℝ) ∧

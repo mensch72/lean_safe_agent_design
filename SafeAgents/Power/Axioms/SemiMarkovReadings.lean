@@ -39,7 +39,10 @@ structure SemiMarkovSit (K : Type) where
   X : Type
   /-- the goal labels -/
   Γ : Type
-  /-- states can be compared -/
+  /-- states can be compared
+
+  * `K`: the scalars (the parameter of the structure)
+  * `self`: the situation -/
   decX : DecidableEq X
   /-- the world model -/
   W : WorldModel S X K

@@ -1761,9 +1761,9 @@ theorem toy_treeView_leaves :
 /-- every leaf is a history of the game form (by the kernel, through `mem_histories`).
 
 * `q`: the position of the view, with the unnamed hypothesis that it is listed by `allPos`
-* `h`: the outcome at `q`, a list of moves, with the unnamed hypothesis `q.outcome? = some h`
 
-The result is `game.IsHistory .s0 h`. -/
+The statement goes on with the outcome `h` at `q`, a list of moves, and the unnamed hypothesis
+`q.outcome? = some h`; the result is `game.IsHistory .s0 h`. -/
 theorem toy_treeView_leaves_hist :
     ∀ q ∈ allPos (treeView game opened prof .s0), ∀ h, q.outcome? = some h →
       game.IsHistory .s0 h := by

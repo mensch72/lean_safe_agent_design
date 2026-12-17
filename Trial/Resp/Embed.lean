@@ -1596,9 +1596,9 @@ end Renaming
 * `G`: the event game form
 * `h`: the history
 * `x`: its start state
-* `m`: the move, with the unnamed hypothesis `m ∈ h`
 
-With the unnamed hypothesis `G.IsHistory x h`, the result is `G.IsMove m`. -/
+The statement goes on, after the unnamed hypothesis `G.IsHistory x h`, with a move `m` and the
+unnamed hypothesis `m ∈ h`; the result is `G.IsMove m`. -/
 theorem isHistory_isMove {S : GameSig} {X K : Type} [Zero K] (G : EventGameForm S X K) :
     ∀ (h : List (Move S X)) (x : X), G.IsHistory x h → ∀ m ∈ h, G.IsMove m
   | [], _, _, _, hm => by cases hm

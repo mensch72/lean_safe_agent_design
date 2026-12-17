@@ -194,6 +194,8 @@ theorem tv_roundCopy (hok : CopyOK gl W H π) (δ : WaitLaw ℝ → ℝ) (ζ ξ 
 * `hw`: `w'` reads the projection of the move (`w' m = w m.fst`)
 * `ht`: `term'` reads the projections of the state and of the move
 * `hl`: `last'` reads the projection of the state
+* `ms`: the list of moves of the copy
+* `y`: the state of the copy at which the fold starts
 
 The result: for every list `ms` of moves of the copy and every state `y` of the copy, the sum
 over the events along `ms` from `y` equals the sum along the projected moves from `y.1`. -/

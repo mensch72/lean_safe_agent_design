@@ -352,7 +352,9 @@ inductive LawSt : Type
   | win
   /-- the terminal state outside the goal -/
   | lose
-  /-- the root of a branch as in R1, which reaches `win` with the probability `q ∈ [0, 1]` -/
+  /-- the root of a branch as in R1, which reaches `win` with the probability `q ∈ [0, 1]`
+
+  * `q`: the probability of reaching `win`, a point of `[0, 1]` -/
   | br (q : Set.Icc (0 : ℝ) 1)
 
 /-- the state to which the root of R2 moves for the value `v`: the goal state for `v = 1`, the
@@ -478,7 +480,9 @@ inductive ProfSt (k : ℕ) : Type
   | root
   /-- the terminal state outside the goals -/
   | lose
-  /-- the goal state of the entry `i`, terminal -/
+  /-- the goal state of the entry `i`, terminal
+
+  * `i`: the entry of the list of values whose goal state this is -/
   | win (i : Fin k)
   deriving DecidableEq
 
@@ -709,6 +713,7 @@ the induction hypothesis.
 * `hstep`: at the states of `R` not terminal and outside `g`, the step law of `M'` under
   `cond h' g'` at `ψ x` is the image under `ψ` of that of `M` under `cond h g` at `x`
 * `hclosed`: these step laws charge states of `R` only
+* `x`: the state of `M`; the unnamed hypothesis after it says `R x`
 
 The result is `C.val M' π' h' g' (ψ x) = C.val M π h g x` for every `x ∈ R`. -/
 theorem GACSim (h2 : AxiomC2a C (roundDomain ℝ)) (h3 : AxiomC3 C (roundDomain ℝ))
@@ -1392,6 +1397,8 @@ by the values.
 
 * `V`: the set of values
 * `f`: the value of each triple
+* `L`: the list of triples `(w, ·, ·)`; the unnamed hypothesis after it says `w > 0` and
+  `f t ∈ V` for every triple `t` of `L`
 
 The result is, for every list `L` of triples `(w, ·, ·)` with `w > 0` and `f t ∈ V`, that
 `∑_{t ∈ L} w_t δ_{f t}` is non-negative, of mass `∑ w_t`, and supported in `V`. -/
@@ -1424,6 +1431,9 @@ others; every intermediate law lies on `V`).
 * `h5`: the monotone part of (C5a) (`GACRaises`) on `𝒟`
 * `V`: the set of values
 * `hreal`: every probability with support in `V` is realised (`GACStep` for some `c`)
+* `L`: the list of atoms `(w, x, y)`, each of the weight `w` moved from `x` to `y`
+* `μ`: the part of the law that stays; the unnamed hypotheses after it are those on `L` and `μ`
+  below, then the two capabilities `c`, `c'` and the two `GACStep` facts that define them
 
 The result is, for every list `L` of atoms `(w, x, y)` (`w > 0`, `x ≤ y`, both in `V`) and every
 non-negative `μ` on `V` with total mass 1 together, that the capability `c` of
