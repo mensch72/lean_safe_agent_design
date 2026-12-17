@@ -4912,6 +4912,17 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   γ_r → 0; as η → 0 the level T, rescaled, tends to the normalised first form, which (T4) excludes
   as the review reads it. The level L adds no defect of its own when T adds, and inherits that of
   T; the limit ρ → 0 does not remove it.
+  *Result (17 December 2026), parts (d) and (e):* proved, standard axioms
+  (`SafeAgents/Power/Axioms/LimitPTL.lean` on sequences; `Trial/Power/LimitPTL.lean` for the
+  paper's formulas). (d) with one human P = ξ·I and Δ_P = ξ·Δ_I, bounds and limits in γ_h carrying
+  over; with two or more humans, wherever every I_h adds, P is strictly superadditive
+  (`limitPTL_paperP_several`), so equation (3) adds at no such pair, not only in the example (which
+  has Δ_P = 2 log₂(3/2)). (e) the chain gives Δ_T = log₂(1 + γ_r) and Δ_L = ρ·log₂(1 + γ_r) for
+  every γ_h; where P adds, the defect of the third form is log₂ Σ_u γ_r^u plus a covariance term,
+  bounded by 2M² ln 2 · (2^M)⁴ · η² for |η| ≤ 1, uniformly in γ_r and the plays, and the
+  uncorrected defect is O(γ_r); T, rescaled, tends to the normalised first form; L inherits a
+  constant defect c of T as ρc. For the paper's T, the conclusion of (a) or (b) is a hypothesis.
+  Not stated in Lean: that (T4) excludes the normalised first form.
   Status: candidate statements. The task is scheduled after the necessity results for GAC and IP
   of task 3.8 (d), whose operations (the product of (I7) and its readings) it uses. The weaker
   forms of the failing axioms that the same review examines (which formulas satisfy each, what

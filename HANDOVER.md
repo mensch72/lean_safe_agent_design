@@ -29,7 +29,10 @@ Keep this file current: update it whenever the state changes, and push.
   unlike on Round). Its two points need no ruling (DECISIONS, after ruling 112). S3QE, task 3.5:
   `notes/goals.md`; the special goal types and the landing bound (`Models/GoalTypes.lean`);
   capability at most volume under it at every resolution (`Power/Axioms/GoalLanding.lean`); an
-  example attaining the bound (`Trial/Models/GoalExamples.lean`).
+  example attaining the bound (`Trial/Models/GoalExamples.lean`). S3QD: task 3.11 (d), (e) proved
+  (`Power/Axioms/LimitPTL.lean`, `Trial/Power/LimitPTL.lean`; with two or more humans P is strictly
+  superadditive wherever every `I_h` adds); the gap of wave 8 closed (`firstLNecPaper_hyps`,
+  `Trial/Power/Axioms/FirstLNecPaper.lean`).
 - **Wave 8 of Phase A** (17 December 2026; private briefs `drafts/briefs-2026-12-17/wave8-common.md`
   and `brief-s3pj.md`, `brief-s3pk.md`, `brief-s3pl.md`, `brief-s3pw.md`; progress private
   `drafts/task-s3pj/` to `task-s3pw/`). Done: S3PK, X10T (`2512ef7`): the hypotheses on `L` give
@@ -44,7 +47,7 @@ Keep this file current: update it whenever the state changes, and push.
   every `θ ∈ (0, 2)`, the independence of (P3a) (`FirstPRoundTheta.lean`); far atoms above
   (`l2bAboveModel`), so with the paper's `T` (L2b) excludes all three forms (`PaperTL2bFormsAll`).
   Gap noted by S3PL: `firstL_forms_not_selected` takes `C`, `I`, `P`, `T` as given; that some
-  objects meet all its hypotheses at once is not shown in Lean (wave 9, S3QD). Wave 8 is done.
+  objects meet all its hypotheses at once is shown in wave 9 (S3QD). Wave 8 is done.
 - **Wave 7 of Phase A** (17 December 2026; done; private briefs
   `drafts/briefs-2026-12-17/wave7-common.md` and `brief-s3pf.md` to `brief-s3pi.md`): S3PI, W17
   (`paperL2bFails`; beside it `FindingL2bForms`, `PaperTL2bForms`; `fc2f14a`). S3PG, X8:

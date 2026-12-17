@@ -2724,6 +2724,10 @@ states to the labels, given as an argument (point 1 (a)); a field of the world m
 state type would supply such a map, so (a) is the general form and needs no ruling. The theorems
 that bound capability by volume moved verbatim from the trial to
 `SafeAgents/Power/Axioms/GoalLanding.lean` (point 2).
+Plan task 3.11 (ruling 44), parts (d) and (e), are proved (wave 9;
+`SafeAgents/Power/Axioms/LimitPTL.lean`, `Trial/Power/LimitPTL.lean`); with two or more humans P is strictly superadditive wherever every
+`I_h` adds, which is stronger than the plan's example. The gap of step X10 is closed: the paper's
+objects meet every hypothesis of `firstL_forms_not_selected` (`firstLNecPaper_hyps`).
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

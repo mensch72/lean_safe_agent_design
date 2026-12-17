@@ -955,6 +955,37 @@ a law within `δ` (`NearLaw`, `firstLNec_bounds`). Both theorems take `C`, `I`, 
 the hypotheses as given; no object in the library is shown to meet all of them. The line counts
 include the docstrings of ruling 102.
 
+Plan task 3.11, parts (d) and (e), and the gap of X10. In the new library file
+`SafeAgents/Power/Axioms/LimitPTL.lean` (imported by `SafeAgents/Power.lean`), on sequences: for
+the pairs `ps` of values of `P` along two plays of one length where `P` adds exactly, the defect
+of the third form with `λ = 1` (`limitPTLDefect`) is `ld ∑_u γ_r^u` plus the covariance term
+`−ld(E[ab] / (E[a] E[b]))`, `a = 2^(−η p_u)`, `b = 2^(−η q_u)`, `E` the mean with the weights
+`γ_r^u` (`limitPTL_defect_cov`); for values in `[0, M]` the corrected defect is at most
+`2 M² ln 2 (2^M)⁴ η²` for `|η| ≤ 1`, uniformly in `γ_r ≥ 0` and in the plays
+(`limitPTL_defect_sq`, `…_isBigO_eta`); the uncorrected defect is `O(γ_r)`
+(`limitPTL_defect_gamma`, `…_isBigO_gamma`); `(T + ld ∑_u γ_r^u) / η` tends to the normalised
+first form `∑_u γ_r^u x_u / ∑_u γ_r^u` as `η → 0` (`limitPTL_tendsto_mean`); under independent
+laws of the trajectories `L = −ld E 2^(−ρT)` adds where `T` adds and inherits a constant defect
+`c` of `T` as `ρ c` (`limitPTL_L_inherits`); with two or more counted humans the log-sum is
+strictly superadditive (`limitPTL_logSum_superadd`). In the trial `Trial/Power/LimitPTL.lean`,
+for the paper's formulas: (d) `P = ξ I` with one counted human, `Δ_P = ξ Δ_I`, and bounds and
+limits in `γ_h` carry over (`limitPTL_paperP_one`, `limitPTL_defectP`, `…_carry`); in `B × B`,
+`Δ_P = −ξ ld(1 + γ_h^ζ) → −ξ` as `γ_h → 1` (`limitPTL_chainB_defectP`); with two or more counted
+humans and `I` adding at the pair, `P(s₁) + P(s₂) < P(s₁, s₂)` (`limitPTL_paperP_several`), and
+the example with the goal counts `(1, 2)` and `(2, 1)`, `ξ = 1`, has `Δ_P = 2 ld(3/2)`
+(`limitPTL_paperP_static_example`); (e) in the chain `A`, `P = 0` at the four states,
+`Δ_T = ld(1 + γ_r)` and `Δ_L = ρ ld(1 + γ_r)` for every `γ_h` (`limitPTL_chainA_pp`,
+`limitPTL_chainA_defect`), so (T8a) and (L5a) fail for `γ_r > 0`, `ρ ≠ 0`, and the limit
+`γ_h → 1` of `Δ_T` is `ld(1 + γ_r)` (`limitPTL_chainA_not_T8a_L5a`); the bounds above hold for
+the paper's `T` where `P` adds at every pair of states of the two plays, the conclusion of parts
+(a) and (b) taken as a hypothesis (`limitPTL_paperT_defect`, `…_sq`, `…_gamma`,
+`limitPTL_paperT_tendsto`). Not stated in Lean: that (T4) excludes the normalised first form.
+The gap of X10: in the trial `Trial/Power/Axioms/FirstLNecPaper.lean`, `firstLNecPaper_hyps`:
+`paperC γ_h`, `paperIP γ_h ζ`, `paperPP γ_h ζ ξ` and `paperTP γ_h ζ ξ γ_r η` with
+`γ_h, γ_r ∈ (0, 1)` and `ζ, ξ, η > 0` meet every hypothesis of `firstL_forms_not_selected`, so
+that theorem is not empty (`firstLNecPaper_nonempty`, `firstLNecPaper_not_selected`). All
+proved, with the standard axioms only.
+
 ## 8. Points for the user
 
 *Answered* (17 December 2026): point 1, ruling 110 (also the readings with a common horizon, as
