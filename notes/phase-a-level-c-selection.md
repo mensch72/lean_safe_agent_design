@@ -1,0 +1,161 @@
+# Phase A: the selection of the level-C form on the SemiMarkov and Tick domains (specification)
+
+Draft of 17 December 2026, for ruling 101 (`DECISIONS.md`), written before any proof (plan rules
+35 and 37): statements only, for the user's review. Asked whether the axioms that fix `f` of
+plan task 3.8 (d) mean `f = id` or `f` a power, the user asked for "an axiomatic approach here
+with axioms and candidates, instead of settling on one candidate only", and chose "Axioms, then
+restate". The Lean file is `Trial/Power/LevelCSelection.lean` (all proofs `sorry`, every claim a
+`def … : Prop`); names below are written without `SafeAgents.`. Frame: rulings 46, 82 to 85, 99
+(rule 8a), 100, 101; `notes/phase-a-gac-ip.md`, Sections 8 and 12; `notes/power-axiomatics.md`,
+Section 2, where (CF), (CR) and (CD) select `f = id` on the Round domain.
+
+**Status marks** as in `notes/phase-a-gac-ip.md`: [stated in Lean] a declaration with `sorry` or
+a claim; [by hand] a proof on paper in this note; [a sketch]; [open].
+
+**The level C.** On the timed part of the SemiMarkov domain, the readings (C1c), (C2a), (C3-t),
+(C4-t) and (C5a) (`AxiomC1cSM`, `AxiomC2aSM`, `AxiomC3tSM`, `AxiomC4tSM`, `AxiomC5aSM`) give
+`SMGACForm`, `f(C) = E a^(τ_g − t)` with `f` continuous and strictly increasing on `[0, 1]`
+(`SMFirstTheoremGAC`, under Q1 and Q3); on the Tick domain the same readings give `TickGACForm`
+(`TickFirstTheoremGAC`, under Q1). Below, `c(x) = E a^(τ_g − t(x))`, the value of formula (1) in
+time, and `τ` the hitting time from `x`.
+
+## 1. The operations
+
+The level-C axioms read situations (`TimedSit`, `TickSit`), not models, so the operations are
+read inside one situation, as relations, as `SMGACStep` and the wait of (I6-D)
+(`EventGameForm.WaitsThen`) are; operations on the models realise them [stated in Lean].
+
+- **A sure wait of duration `d` before `x`** (`TimedSit.SureWait`, `TickSit.SureWait`): `x₀` is
+  a start state outside the goal, not terminal, whose event has the duration `d`
+  (`EventDuration`), and whose next start state is `x` for sure (`nextLaw`). Then the law of the
+  hitting time from `x₀` is that from `x` shifted by `d` [by hand]. On the Tick domain `d` is an
+  integer, 0 or 1 in an admissible situation.
+- **An independent risk `1 − p` of failure before `x`** (`TimedSit.FailRisk`,
+  `TickSit.FailRisk`): `x₀` as above with an event of duration 0, whose next start state is `x`
+  with probability `p` and a terminal state `z ≠ x` outside the goal with probability `1 − p`.
+  The law of the hitting time from `x₀` is `p` times that from `x`, with `1 − p` on `none`.
+- **Realised by the models.** `TickModel.delay` and `SemiMarkovModel.delay` (with the wait
+  `WaitLaw.fixed d`) realise the sure wait; the new `TickModel.failRisk` and
+  `SemiMarkovModel.failRisk` (a delay of duration 0 whose new state leads to `s₀` with `p` and
+  to `z` with `1 − p`) realise the risk. `SemiMarkovModel.timedSit` (new) reads a model with a
+  clock as a timed situation, as `TickModel.sit` does. For each operation and domain:
+  `…_sit_adm` (`…_timedSit_adm`), the operation does not lead out of the domain (for the risk:
+  `z` terminal at the time of `s₀`, `0 < p ≤ 1`), and `delay_sureWait`, `failRisk_failRisk`, it
+  realises the relation and keeps the law of the hitting time at `s₀` [stated in Lean, `sorry`].
+  No operation was found to lead out; on the Round domain a delay does
+  (`RoundModel.delay_not_wf`), which is outside these two domains.
+
+## 2. The axioms (new codes)
+
+- **(CD-t)** `AxiomCDtSM`, `AxiomCDtTick`: there is `φ` with `C(x₀) = φ(d) C(x)` at every sure
+  wait of duration `d` before `x` (goals of counted humans, admissible situations).
+- **(CF-t)** `AxiomCFtSM`, `AxiomCFtTick`: `C(x₀) = p C(x)` at every risk `1 − p` before `x`.
+- **(CR-t)** `AxiomCRtSM`, `AxiomCRtTick`: a risk at the end of a sure wait (`x₀` waits `d`
+  before `x₁`, `x₁` puts the risk before `x`) and at its start (`y₀` puts the risk before `y₁`,
+  `y₁` waits `d` before `y`), in two situations, give `C(x₀) = C(y₀)` when `C(x) = C(y)`. The
+  reading with "a state of value x" as in (CR). It does not follow from (C1c) alone [by hand]: a
+  function of the law of the hitting time need not respect equal values at `x` and `y`. With one
+  state in place of `x` and `y` in one situation it does, the two laws being equal. It follows
+  from the level C (claim `FindingCRtSM`, `FindingCRtTick`, Section 3), so it selects nothing
+  there.
+
+## 3. The claims, with the hand derivations
+
+Each claim takes the named hypotheses of the first theorem it goes through (rule 8a): Q1
+(`QuasiArithRepLottery`) and Q3 (`AdditiveOuter`) on the SemiMarkov domain, Q1 on the Tick domain.
+
+**(i) A step common to all** [a sketch]. By `SMFirstTheoremGAC` (`TickFirstTheoremGAC`) there are
+`f`, `a` with `f(C) = c`. The values of `C` lie in `[0, 1]`: `C ≤ 1` by (C3-t); `C ≥ 0` since a
+negative value and the value 1 would, by (C5a) along the mixtures of two steps of duration 0 and
+the intermediate value theorem, give the value 0 at a state of positive probability, against
+(C2a). So `C = f⁻¹(c)`.
+
+**`SMFirstTheoremGACPow`**: the level C with (CD-t) gives `SMGACPowForm` [by hand, open].
+(ii) At a sure wait, `c(x₀) = a^d c(x)`, so `f(C(x₀)) = a^d f(C(x))`. (iii) With `x` in the
+goal (`C(x) = 1` by (C3-t); realised by `SemiMarkovModel.delay_sureWait`), `f(φ(d)) = a^d`, so
+`φ(d) = f⁻¹(a^d)`, and `φ` maps `[0, ∞)` onto `(0, 1]`. (iv) The values `C(x)` at the states
+before which a delay is put fill `[0, 1]` (`notes/phase-a-gac-ip.md`, Section 8; a delay keeps
+the law at `x`, so by (C1c) the value), so `f(v u) = f(v) f(u)` for `v ∈ (0, 1]` and `u ∈ [0, 1]`.
+(v) `G = log₂ ∘ f` on `(0, 1]`, with `G(x) = −G(1/x)` for `x > 1`, is strictly increasing and
+turns products into sums on `(0, ∞)` (four cases by hand); Q3 gives `G = λ log₂` with `λ > 0`,
+so `f(u) = u^λ` and `C = c^(1/λ)`: `SMGACPowForm` with `s = 1/λ`. This is ruling 101's
+`f(u v) = f(u) f(v)`; it needs waits of every real duration in step (iii).
+
+**`TickFirstTheoremGACPow`**: the same on the Tick domain. **Expected to fail** [by hand]. The
+durations 0 and 1 give in (iii) only `φ(0) = 1` and `φ = φ(1) = f⁻¹(a)`, and in (iv) only
+`f(φ u) = a f(u)`; the waits of `k` units give `φ^k`, no more. A log-periodic `f` meets this.
+Take `ψ(v) = v (1 + ε sin(2π ln v / ω))` with `a = e^(−ω)` and `ε = ω / (2 (ω + 2π))`: `ψ` is
+continuous and strictly increasing on `[0, 1]` (`ψ' ≥ 1 − ε (1 + 2π/ω) > 0`), `ψ(0) = 0`,
+`ψ(1) = 1`, and `ψ(a v) = a ψ(v)`. The candidate `C = ψ(c)` (`selCCandLogPer`) meets (C1c),
+(C2a), (C3-t), (C4-t) and (C5a) on the Tick domain (it has `TickGACForm` with `f = ψ⁻¹`, as every
+such transform does, `notes/phase-a-gac-ip.md`, Section 12, item 2) and (CD-t) with `φ(1) = a`.
+It has not `TickGACPowForm`: at the laws that hit at time 0 with probability `q` and never else,
+`C = ψ(q)`; `ψ(q)/q` stays in `[1 − ε, 1 + ε]` and is not constant, which no `q^(s−1)` does.
+Stated as `FindingCDtTickNotPow` [stated in Lean]; so the claim fails wherever Q1 holds. The
+(M8) gadget of `FindingI6aPowerWC` is a *random* wait, which suggests a way out (Section 6).
+
+**`SMFirstTheoremGACId`**, **`TickFirstTheoremGACId`**: the level C with (CF-t) gives
+`SMGACIdForm` (`TickGACIdForm`), `C = E a^(τ_g − t)`, the form with `f = id` [by hand, open].
+(ii) At a risk `1 − p` before `x`, `c(x₀) = p c(x)`, so `f(C(x₀)) = p f(C(x))`. (iii) With `x`
+in the goal (realised by `…failRisk_failRisk` for every `p ∈ (0, 1]`), (CF-t) gives `f(p) = p`;
+with `f(0) = 0`, `f = id` on `[0, 1]`. Algebraic, no functional equation; the same on both
+domains, since the event of the risk has duration 0. Q3 enters only through `SMFirstTheoremGAC`.
+
+**`FindingCRtSM`**, **`FindingCRtTick`**: the level C gives (CR-t) [by hand, open]. By (i),
+`f(C(x₀)) = a^d p f(C(x))` and `f(C(y₀)) = p a^d f(C(y))`, and `f` is injective on `[0, 1]`.
+
+## 4. The verdict matrix
+
+The candidates are capability objects over ℝ built on `selCPaper ω`, the EMPO paper's capability
+(`paperGAC`) with the rate `ω > 0` for every person, `c = E e^(−ω τ)` on these domains [by hand]:
+`selCPaper ω` (`f = id`); `selCCandPow ω s`, `c^s` with `s ≠ 1`; `selCCandNonPow ω`, `g⁻¹(c)` for
+`g(x) = (x + x²)/2` (the counter-model of `notes/phase-a-gac-ip.md`, Section 12, item 2); and
+`selCCandLogPer ω`, `ψ(c)` as in Section 3. Verdicts [stated in Lean as `…_verdictSM`,
+`…_verdictTick`; by hand]:
+
+| candidate | (CD-t) SM | (CF-t) SM | (CR-t) SM | (CD-t) Tick | (CF-t) Tick | (CR-t) Tick |
+|---|---|---|---|---|---|---|
+| `f = id` (`selCPaper`) | yes, `φ(d) = e^(−ω d)` | yes | yes | yes | yes | yes |
+| power `s ≠ 1` (`selCCandPow`) | yes, `e^(−ω s d)` | no, factor `p^s` | yes | yes | no | yes |
+| `g⁻¹`, not a power (`selCCandNonPow`) | no | no | yes | no | no | yes |
+| `ψ`, log-periodic (`selCCandLogPer`) | no | no | yes | **yes**, `φ(1) = e^(−ω)` | no | yes |
+
+Reasons: (CD-t) for `g⁻¹` fails since `g⁻¹(a^d c)/g⁻¹(c)` is `g⁻¹(a^d)` at `c = 1` and tends to
+`a^d` as `c → 0` (on the Tick domain already for `d = 1`: `g(a u) = a g(u)` for all `u` would need
+`a = a²`); for `ψ` on the SemiMarkov domain, a wait of a duration that is not an integer shifts
+the phase of `ψ`. (CF-t) fails for every candidate but `f = id`, since it gives `f = id` by
+Section 3. (CR-t) holds for all four, as for every `C = h(c)` with `h` injective. So on the
+SemiMarkov domain (CD-t) leaves the powers (`f = id` among them) and (CF-t) leaves `f = id`; on
+the Tick domain (CD-t) leaves `ψ` too.
+
+## 5. The nine statements restated
+
+Restated by ruling 101 with the level-C axioms and (CD-t) in place of `SMGACPowForm`
+(`TickGACPowForm`), suffix `CDt`, in `Trial/Power/LevelCSelection.lean`; the originals stay
+(ruling 101: the two forms stay as candidates). Nothing else changes, except that the named
+hypotheses of the route through the first theorem come first (rule 8a): Q1 and Q3 on the
+SemiMarkov domain (`SMZ2` had Q3 already), Q1 on the Tick domain (`TickZ2` keeps Q3).
+
+- SemiMarkov: `FindingI6aPowerSMCDt`, `FindingI6dPowerSMCDt`, `SMZ2CDt`, `FindingP5aExpSMCDt`,
+  `SMP8ZCDt`. Each follows from its original and `SMFirstTheoremGACPow` [by hand].
+- Tick: `FindingI6aPowerWCCDt`, `TickZ2CDt`, `FindingP5aExpWCCDt`, `TickP8ZCDt`. Open, the route
+  through the originals closed by `FindingCDtTickNotPow`. `TickZ2CDt` is expected to fail
+  [a sketch]: with `C = ψ(c)`, `I = λ ld ∑ (ψ⁻¹ C)^ζ` meets (I7-Z) at the pairs (the values `c`
+  multiply there), while the conclusion asks `λ' ld ∑ C^ζ'`.
+
+## 6. Points for the user
+
+1. *(CD-t) on the Tick domain.* With sure waits of durations 0 and 1, (CD-t) does not select the
+   power form (Section 3). Options: (a) read (CD-t) on the Tick domain for waits of a random
+   duration, independent of the rest: a chance step of duration 0 to a wait of one unit or not,
+   the factor depending only on the law of the wait (its factors `1 − q (1 − a)` fill `[a, 1]`,
+   and step (iv) then holds for `v ∈ (0, 1]`) [a sketch]; a new code, (CD-tr) say; (b) keep
+   `TickGACPowForm` as the hypothesis of the four Tick statements; (c) select on the Tick domain
+   by (CF-t) only, `f = id`.
+2. *Which axiom.* On the SemiMarkov domain (CD-t) leaves the powers and (CF-t) leaves `f = id`;
+   the powers merge with `ζ` at the level I (`∑ (c^s)^ζ = ∑ c^(sζ)`, as in Section 2 of
+   `notes/power-axiomatics.md`), so (CD-t) may suffice for the levels I and P [a sketch].
+3. *The named hypotheses* (Section 5): the restated statements take Q1 (and Q3), a departure
+   from "nothing else changes" by rule 8a; without them a proof would have to prove Q1.
+4. *Operations as relations* (Section 1): a construction of a wait on every timed situation would
+   add a chance mover to the signature; the relations with the model operations avoid it.

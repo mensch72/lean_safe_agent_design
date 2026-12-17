@@ -10,7 +10,9 @@ Steps R1 to R3 of `notes/phase-a-gac-ip.md`, Section 9 (the closure lemmas of st
 with their well-formedness: `succModel` (R1), `lawModel` (R2), `profileModel` (R3) and
 `staticModel` (R4); the simulation lemma `GACSim` with its instances; and the facts `LemmaV1` to
 `LemmaV5`, on the Round domain `roundDomain ℝ` under the readings (C2a), (C3), (C4a) and (C5a).
-Specification: `notes/phase-a-gac-ip.md`, Section 2.
+Specification: `notes/phase-a-gac-ip.md`, Section 2. Beside the laws of the step: the law of the
+trajectories over an ordered semiring, with the conditioning on the first step
+(`RoundModel.trajCond`), step U3 of `notes/phase-a-ip-findings.md`, Section 7.
 -/
 
 namespace SafeAgents
@@ -171,6 +173,433 @@ theorem isJoint_pure_singleton [Semiring K] [PartialOrder K] [IsOrderedRing K]
     F.jointAction_singleton s (ha s hs)⟩
 
 end RoundForm
+
+/-! ### The law of the trajectories over an ordered semiring (step U3)
+
+Step U3 of `notes/phase-a-ip-findings.md`, Section 7: the lemmas on the law of the trajectories
+that Section 5 of the note needs, over any ordered semiring `K` instead of ℝ, and the
+conditioning on the first step (`RoundModel.trajCond`). -/
+
+namespace FinDist
+
+/-- a probability charges some point, over any nontrivial ordered semiring.
+
+* `K`: the scalars (implicit)
+* `α`: the points (implicit)
+* `[Semiring K]`, `[LE K]`: the arithmetic and order of the weights
+* `[Nontrivial K]`: `0 ≠ 1` in `K`
+* `d`: the weighted list (implicit)
+* `hd`: `d` is a probability (weights `≥ 0`, total mass 1)
+
+The result is that some point `a` is charged by `d` (an entry with a weight other than 0). -/
+theorem trajExists_charges_of_isProb {K α : Type} [Semiring K] [LE K] [Nontrivial K]
+    {d : FinDist K α} (hd : d.IsProb) : ∃ a, d.Charges a := by
+  by_contra hne
+  have hne : ∀ a, ¬ d.Charges a := not_exists.1 hne
+  have h0 : d.mass = 0 := by
+    unfold FinDist.mass
+    refine List.sum_eq_zero fun w hw => ?_
+    obtain ⟨p, hp, rfl⟩ := List.mem_map.1 hw
+    by_contra h0
+    exact hne p.1 ⟨p.2, hp, h0⟩
+  rw [hd.2] at h0
+  exact one_ne_zero h0
+
+end FinDist
+
+namespace RoundModel
+
+variable {n : ℕ} {St Ar Ah Γ K : Type}
+
+section Traj
+
+variable [Semiring K] [PartialOrder K] [IsOrderedRing K] [Nontrivial K]
+  {M : RoundModel n St Ar Ah Γ K} {π : St → FinDist K Ar} {ν : St → FinDist K (List Ah)}
+
+/-- a state that is not terminal has a positive rank.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars of the model (implicit)
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: the weights form an ordered semiring
+* `[Nontrivial K]`: `0 ≠ 1` in `K`
+* `M`: the model (implicit)
+* `π`: the robot's policy (implicit)
+* `ν`: the joint law of the humans' joint action at each state (implicit)
+* `hM`: `M` satisfies the laws of the Round domain (`WF`)
+* `hπ`: `π` is a policy on the robot's menus
+* `hν`: `ν` is a joint law (`IsJoint`)
+* `s`: the state (implicit)
+* `hs`: `s` is not terminal
+
+The result is `0 < M.rank s`. -/
+theorem trajRank_pos (hM : M.WF) (hπ : IsPolicy M.robotMenu π) (hν : M.toRoundForm.IsJoint ν)
+    {s : St} (hs : M.terminal s = false) : 0 < M.rank s := by
+  obtain ⟨y, hy⟩ := FinDist.trajExists_charges_of_isProb (stepLaw_isProb hM hπ hν hs)
+  exact Nat.zero_lt_of_lt (stepLaw_rank_lt hM hπ hν hs hy)
+
+omit [Nontrivial K] in
+/-- the law of the trajectories, cut after any number of steps, is a probability.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars of the model (implicit)
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: the weights form an ordered semiring
+* `M`: the model (implicit)
+* `π`: the robot's policy (implicit)
+* `ν`: the joint law of the humans' joint action at each state (implicit)
+* `hM`: `M` satisfies the laws of the Round domain (`WF`)
+* `hπ`: `π` is a policy on the robot's menus
+* `hν`: `ν` is a joint law (`IsJoint`)
+* `k`: the cut, the number of steps after which the law is cut off
+* `s`: the start state
+
+The result is that `M.restLawAux π ν k s` is a probability, for every cut `k` and start
+state `s`. -/
+theorem trajRestLawAux_isProb (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
+    (hν : M.toRoundForm.IsJoint ν) : ∀ k s, (M.restLawAux π ν k s).IsProb
+  | 0, _ => FinDist.isProb_pure _
+  | k + 1, s => by
+    cases hs : M.terminal s
+    · simp only [RoundForm.restLawAux, hs, Bool.false_eq_true, ↓reduceIte]
+      exact FinDist.IsProb.bind (stepLaw_isProb hM hπ hν hs) fun p _ _ =>
+        (trajRestLawAux_isProb hM hπ hν k p.1).map _
+    · simp only [RoundForm.restLawAux, hs, ↓reduceIte]
+      exact FinDist.isProb_pure _
+
+omit [Nontrivial K] in
+/-- the law of the trajectories is a probability.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars of the model (implicit)
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: the weights form an ordered semiring
+* `M`: the model (implicit)
+* `π`: the robot's policy (implicit)
+* `ν`: the joint law of the humans' joint action at each state (implicit)
+* `hM`: `M` satisfies the laws of the Round domain (`WF`)
+* `hπ`: `π` is a policy on the robot's menus
+* `hν`: `ν` is a joint law (`IsJoint`)
+* `s`: the start state
+
+The result is that `M.restLaw π ν s` is a probability. -/
+theorem trajRestLaw_isProb (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
+    (hν : M.toRoundForm.IsJoint ν) (s : St) : (M.restLaw π ν s).IsProb :=
+  trajRestLawAux_isProb hM hπ hν _ s
+
+/-- one more step of the cut changes nothing once the cut reaches the rank.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars of the model (implicit)
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: the weights form an ordered semiring
+* `[Nontrivial K]`: `0 ≠ 1` in `K`
+* `M`: the model (implicit)
+* `π`: the robot's policy (implicit)
+* `ν`: the joint law of the humans' joint action at each state (implicit)
+* `hM`: `M` satisfies the laws of the Round domain (`WF`)
+* `hπ`: `π` is a policy on the robot's menus
+* `hν`: `ν` is a joint law (`IsJoint`)
+* `k`: the cut, the number of steps after which the law is cut off
+* `s`: the start state; the unnamed hypothesis after it is `M.rank s ≤ k`
+
+The result is that, for every `k ≥ M.rank s`, the cuts after `k + 1` and after `k` steps from
+`s` have the same denotation. -/
+theorem trajRestLawAux_succ (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
+    (hν : M.toRoundForm.IsJoint ν) :
+    ∀ k s, M.rank s ≤ k →
+      (M.restLawAux π ν (k + 1) s).toFinsupp = (M.restLawAux π ν k s).toFinsupp := by
+  intro k
+  induction k with
+  | zero =>
+    intro s hk
+    cases hs : M.terminal s
+    · exact absurd (trajRank_pos hM hπ hν hs) (by omega)
+    · rw [RoundForm.restLawAux_terminal _ _ _ _ hs, RoundForm.restLawAux_terminal _ _ _ _ hs]
+  | succ k ih =>
+    intro s hk
+    cases hs : M.terminal s
+    · simp only [RoundForm.restLawAux, hs, Bool.false_eq_true, ↓reduceIte]
+      refine FinDist.toFinsupp_bind_congr _ fun y hy => ?_
+      have hy' := stepLaw_rank_lt hM hπ hν hs hy
+      rw [FinDist.toFinsupp_map, FinDist.toFinsupp_map]
+      exact congrArg _ (ih y (by omega))
+    · rw [RoundForm.restLawAux_terminal _ _ _ _ hs, RoundForm.restLawAux_terminal _ _ _ _ hs]
+
+/-- a cut at or beyond the rank denotes the law of the trajectories.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars of the model (implicit)
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: the weights form an ordered semiring
+* `[Nontrivial K]`: `0 ≠ 1` in `K`
+* `M`: the model (implicit)
+* `π`: the robot's policy (implicit)
+* `ν`: the joint law of the humans' joint action at each state (implicit)
+* `hM`: `M` satisfies the laws of the Round domain (`WF`)
+* `hπ`: `π` is a policy on the robot's menus
+* `hν`: `ν` is a joint law (`IsJoint`)
+* `k`: the cut, the number of steps after which the law is cut off
+* `s`: the start state; the unnamed hypothesis after it is `M.rank s ≤ k`
+
+The result is that, for every `k ≥ M.rank s`, the cut after `k` steps from `s` and
+`M.restLaw π ν s` have the same denotation. -/
+theorem trajRestLawAux_eq_restLaw (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
+    (hν : M.toRoundForm.IsJoint ν) :
+    ∀ k s, M.rank s ≤ k → (M.restLawAux π ν k s).toFinsupp = (M.restLaw π ν s).toFinsupp := by
+  intro k
+  induction k with
+  | zero =>
+    intro s hk
+    have : M.rank s = 0 := by omega
+    rw [RoundForm.restLaw, this]
+  | succ k ih =>
+    intro s hk
+    rcases Nat.le_succ_iff.1 hk with hk | hk
+    · rw [trajRestLawAux_succ hM hπ hν k s hk, ih s hk]
+    · rw [RoundForm.restLaw, hk]
+
+/-- **the law of the trajectories, one step at a time**: at a state that is not terminal, an
+expectation over the trajectories is the expectation over the next state of the expectation over
+the trajectories from there.  In a formula:
+`E_{rest ∼ R(s)}[F(rest)] = E_{y ∼ T(s)} E_{rest ∼ R(y)}[F(y :: rest)]`, with `R` the law of the
+trajectories (`restLaw`) and `T` the law of the next state (`stepLaw`).
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars of the model (implicit)
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: the weights form an ordered semiring
+* `[Nontrivial K]`: `0 ≠ 1` in `K`
+* `M`: the model (implicit)
+* `π`: the robot's policy (implicit)
+* `ν`: the joint law of the humans' joint action at each state (implicit)
+* `hM`: `M` satisfies the laws of the Round domain (`WF`)
+* `hπ`: `π` is a policy on the robot's menus
+* `hν`: `ν` is a joint law (`IsJoint`)
+* `s`: the state (implicit)
+* `hs`: `s` is not terminal
+* `F`: the integrand, a function of the list of the later states
+
+The result is that equation. -/
+theorem trajExpect_restLaw_step (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
+    (hν : M.toRoundForm.IsJoint ν) {s : St} (hs : M.terminal s = false) (F : List St → K) :
+    (M.restLaw π ν s).expect F =
+      (M.stepLaw π ν s).expect fun y => (M.restLaw π ν y).expect fun rest => F (y :: rest) := by
+  obtain ⟨r, hr⟩ := Nat.exists_eq_add_of_lt (trajRank_pos hM hπ hν hs)
+  rw [RoundForm.restLaw, hr, zero_add]
+  simp only [RoundForm.restLawAux, hs, Bool.false_eq_true, ↓reduceIte]
+  rw [FinDist.expect_bind]
+  refine FinDist.expect_congr _ _ _ fun p hp hp0 => ?_
+  have hy := stepLaw_rank_lt hM hπ hν hs ⟨p.2, hp, hp0⟩
+  rw [FinDist.expect_map, ← FinDist.expect_toFinsupp,
+    trajRestLawAux_eq_restLaw hM hπ hν r p.1 (by omega), FinDist.expect_toFinsupp]
+
+omit [PartialOrder K] [IsOrderedRing K] [Nontrivial K] in
+/-- at a terminal state the law of the trajectories is the point mass on the empty list.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars of the model (implicit)
+* `[Semiring K]`: the arithmetic of the weights
+* `M`: the model (implicit)
+* `π`: the robot's policy (implicit)
+* `ν`: the joint law of the humans' joint action at each state (implicit)
+* `s`: the state (implicit)
+* `hs`: `s` is terminal
+
+The result is `M.restLaw π ν s = FinDist.pure []`. -/
+theorem trajRestLaw_terminal {s : St} (hs : M.terminal s = true) :
+    M.restLaw π ν s = FinDist.pure [] :=
+  RoundForm.restLawAux_terminal _ _ _ _ hs
+
+omit [PartialOrder K] [IsOrderedRing K] [Nontrivial K] in
+/-- the expectation of a function that is 0 off one point: the weight of the point times the
+value there.  In a formula: `E_μ[1{a = y} c] = μ(y) c`.
+
+* `K`: the scalars (implicit)
+* `[Semiring K]`: the arithmetic of the weights
+* `α`: the points (implicit)
+* `[DecidableEq α]`: equality of points is decidable
+* `μ`: the finite measure
+* `y`: the point
+* `c`: the value at `y`
+
+The result is that equation. -/
+private theorem trajExpect_ite {α : Type} [DecidableEq α] (μ : Meas K α) (y : α) (c : K) :
+    Meas.expect μ (fun a => if a = y then c else 0) = μ y * c := by
+  unfold Meas.expect
+  simp only [smul_eq_mul, mul_ite, mul_zero, Finsupp.sum_ite_eq']
+  split_ifs with h
+  · rfl
+  · rw [Finsupp.notMem_support_iff.1 h, zero_mul]
+
+/-- **the weight of a trajectory, one step at a time**: at a state that is not terminal, the
+weight of `y :: rest` in the law of the trajectories is the weight of `y` in the law of the next
+state times the weight of `rest` in the law of the trajectories from `y`.  In a formula:
+`R(s)(y :: rest) = T(s)(y) R(y)(rest)`, as denotations (`toFinsupp`).
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars of the model (implicit)
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: the weights form an ordered semiring
+* `[Nontrivial K]`: `0 ≠ 1` in `K`
+* `M`: the model (implicit)
+* `π`: the robot's policy (implicit)
+* `ν`: the joint law of the humans' joint action at each state (implicit)
+* `hM`: `M` satisfies the laws of the Round domain (`WF`)
+* `hπ`: `π` is a policy on the robot's menus
+* `hν`: `ν` is a joint law (`IsJoint`)
+* `s`: the state (implicit)
+* `hs`: `s` is not terminal
+* `y`: the next state
+* `rest`: the later states
+
+The result is that equation. -/
+theorem trajWeight_cons (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
+    (hν : M.toRoundForm.IsJoint ν) {s : St} (hs : M.terminal s = false) (y : St)
+    (rest : List St) :
+    (M.restLaw π ν s).toFinsupp (y :: rest) =
+      (M.stepLaw π ν s).toFinsupp y * (M.restLaw π ν y).toFinsupp rest := by
+  classical
+  rw [FinDist.toFinsupp_apply, FinDist.weight_eq_expect, trajExpect_restLaw_step hM hπ hν hs,
+    ← FinDist.expect_toFinsupp, ← trajExpect_ite]
+  refine Meas.expect_congr fun y' _ => ?_
+  simp only [List.cons.injEq]
+  split_ifs with h
+  · subst h
+    rw [FinDist.toFinsupp_apply, FinDist.weight_eq_expect]
+    exact FinDist.expect_congr _ _ _ fun p _ _ => by simp
+  · simp [h, FinDist.expect]
+
+/-- at a state that is not terminal the law of the trajectories gives the empty list weight 0.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars of the model (implicit)
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: the weights form an ordered semiring
+* `[Nontrivial K]`: `0 ≠ 1` in `K`
+* `M`: the model (implicit)
+* `π`: the robot's policy (implicit)
+* `ν`: the joint law of the humans' joint action at each state (implicit)
+* `hM`: `M` satisfies the laws of the Round domain (`WF`)
+* `hπ`: `π` is a policy on the robot's menus
+* `hν`: `ν` is a joint law (`IsJoint`)
+* `s`: the state (implicit)
+* `hs`: `s` is not terminal
+
+The result is `(M.restLaw π ν s).toFinsupp [] = 0`. -/
+theorem trajWeight_nil (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
+    (hν : M.toRoundForm.IsJoint ν) {s : St} (hs : M.terminal s = false) :
+    (M.restLaw π ν s).toFinsupp [] = 0 := by
+  classical
+  rw [FinDist.toFinsupp_apply, FinDist.weight_eq_expect, trajExpect_restLaw_step hM hπ hν hs]
+  simp [FinDist.expect]
+
+/-- at a state that is not terminal the law of the next state is the image of the law of the
+trajectories under the first entry.  In a formula: `T(s)(y) = E_{l ∼ R(s)}[1{head l = y}]`.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the humans'
+  actions, the goal labels and the scalars of the model (implicit)
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: the weights form an ordered semiring
+* `[Nontrivial K]`: `0 ≠ 1` in `K`
+* `M`: the model (implicit)
+* `π`: the robot's policy (implicit)
+* `ν`: the joint law of the humans' joint action at each state (implicit)
+* `[DecidableEq St]`: equality of states is decidable
+* `hM`: `M` satisfies the laws of the Round domain (`WF`)
+* `hπ`: `π` is a policy on the robot's menus
+* `hν`: `ν` is a joint law (`IsJoint`)
+* `s`: the state (implicit)
+* `hs`: `s` is not terminal
+* `y`: the next state
+
+The result is that equation, with the denotations (`toFinsupp`). -/
+private theorem trajStep_weight [DecidableEq St] (hM : M.WF) (hπ : IsPolicy M.robotMenu π)
+    (hν : M.toRoundForm.IsJoint ν) {s : St} (hs : M.terminal s = false) (y : St) :
+    (M.stepLaw π ν s).toFinsupp y =
+      Meas.expect (M.restLaw π ν s).toFinsupp fun l => if l.head? = some y then (1 : K) else 0 := by
+  rw [FinDist.expect_toFinsupp, trajExpect_restLaw_step hM hπ hν hs, FinDist.toFinsupp_apply,
+    FinDist.weight_eq_expect]
+  refine FinDist.expect_congr _ _ _ fun p _ _ => ?_
+  simp only [List.head?_cons, Option.some.injEq]
+  split_ifs with h
+  · rw [← FinDist.mass_eq_expect, (trajRestLaw_isProb hM hπ hν p.1).2]
+  · simp [FinDist.expect]
+
+end Traj
+
+section TrajTwo
+
+variable {n₁ n₂ : ℕ} {Ar₁ Ah₁ Γ₁ Ar₂ Ah₂ Γ₂ : Type} [Semiring K] [PartialOrder K]
+  [IsOrderedRing K] {M₁ : RoundModel n₁ St Ar₁ Ah₁ Γ₁ K} {π₁ : St → FinDist K Ar₁}
+  {ν₁ : St → FinDist K (List Ah₁)} {M₂ : RoundModel n₂ St Ar₂ Ah₂ Γ₂ K}
+  {π₂ : St → FinDist K Ar₂} {ν₂ : St → FinDist K (List Ah₂)}
+
+/-- two models on the same states with the same law of the trajectories from `s`: if `s` is
+terminal in the first, it is terminal in the second (the law there is the point mass on `[]`,
+which a state that is not terminal gives weight 0).
+
+* `St`, `K`: the states and the scalars of both models (implicit)
+* `n₁`, `n₂`: the numbers of humans of the two models (implicit)
+* `Ar₁`, `Ah₁`, `Γ₁`, `Ar₂`, `Ah₂`, `Γ₂`: the robot's and the humans' actions and the goal
+  labels of the two models (implicit)
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: the weights form an ordered semiring
+* `M₁`, `π₁`, `ν₁`: the first model, its robot's policy and its joint law (implicit)
+* `M₂`, `π₂`, `ν₂`: the second model, its robot's policy and its joint law (implicit)
+* `[Nontrivial K]`: `0 ≠ 1` in `K`
+* `hM₂`: `M₂` satisfies the laws of the Round domain (`WF`)
+* `hπ₂`: `π₂` is a policy on the robot's menus of `M₂`
+* `hν₂`: `ν₂` is a joint law of `M₂` (`IsJoint`)
+* `s`: the state (implicit)
+* `h`: the two laws of the trajectories from `s` have the same denotation (`toFinsupp`)
+* `hs`: `s` is terminal in `M₁`
+
+The result is `M₂.terminal s = true`. -/
+theorem trajTerminal_of_eq [Nontrivial K] (hM₂ : M₂.WF) (hπ₂ : IsPolicy M₂.robotMenu π₂)
+    (hν₂ : M₂.toRoundForm.IsJoint ν₂) {s : St}
+    (h : (M₁.restLaw π₁ ν₁ s).toFinsupp = (M₂.restLaw π₂ ν₂ s).toFinsupp)
+    (hs : M₁.terminal s = true) : M₂.terminal s = true := by
+  cases hs₂ : M₂.terminal s
+  · have h0 := trajWeight_nil hM₂ hπ₂ hν₂ hs₂
+    rw [← h, trajRestLaw_terminal hs, FinDist.toFinsupp_pure] at h0
+    exact absurd h0 (by simp [Meas.pure])
+  · rfl
+
+/-- **the conditioning on the first step**: two models on the same states with the same law of
+the trajectories from a state `s` that is terminal in neither have the same law of the next
+state at `s`, and the same law of the trajectories from every next state of positive weight.
+In a formula: `R₁(s) = R₂(s)` gives `T₁(s) = T₂(s)` and `R₁(y) = R₂(y)` for `T₁(s)(y) ≠ 0`,
+since `R(s)(y :: rest) = T(s)(y) R(y)(rest)` (`trajWeight_cons`); all as denotations.
+
+* `St`, `K`: the states and the scalars of both models (implicit)
+* `n₁`, `n₂`: the numbers of humans of the two models (implicit)
+* `Ar₁`, `Ah₁`, `Γ₁`, `Ar₂`, `Ah₂`, `Γ₂`: the robot's and the humans' actions and the goal
+  labels of the two models (implicit)
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: the weights form an ordered semiring
+* `M₁`, `π₁`, `ν₁`: the first model, its robot's policy and its joint law (implicit)
+* `M₂`, `π₂`, `ν₂`: the second model, its robot's policy and its joint law (implicit)
+* `[IsDomain K]`: `K` has no zero divisors and `0 ≠ 1` (a field, for instance)
+* `hM₁`, `hM₂`: the two models satisfy the laws of the Round domain (`WF`)
+* `hπ₁`, `hπ₂`: the two policies are on the robot's menus
+* `hν₁`, `hν₂`: the two joint laws are joint laws (`IsJoint`)
+* `s`: the state (implicit)
+* `hs₁`, `hs₂`: `s` is terminal in neither model
+* `h`: the two laws of the trajectories from `s` have the same denotation (`toFinsupp`)
+
+The result is the conjunction: the two laws of the next state at `s` have the same denotation,
+and so do the two laws of the trajectories from every `y` of weight other than 0 in the first. -/
+theorem trajCond [IsDomain K] (hM₁ : M₁.WF) (hπ₁ : IsPolicy M₁.robotMenu π₁)
+    (hν₁ : M₁.toRoundForm.IsJoint ν₁) (hM₂ : M₂.WF) (hπ₂ : IsPolicy M₂.robotMenu π₂)
+    (hν₂ : M₂.toRoundForm.IsJoint ν₂) {s : St} (hs₁ : M₁.terminal s = false)
+    (hs₂ : M₂.terminal s = false)
+    (h : (M₁.restLaw π₁ ν₁ s).toFinsupp = (M₂.restLaw π₂ ν₂ s).toFinsupp) :
+    (M₁.stepLaw π₁ ν₁ s).toFinsupp = (M₂.stepLaw π₂ ν₂ s).toFinsupp ∧
+      ∀ y, (M₁.stepLaw π₁ ν₁ s).toFinsupp y ≠ 0 →
+        (M₁.restLaw π₁ ν₁ y).toFinsupp = (M₂.restLaw π₂ ν₂ y).toFinsupp := by
+  classical
+  have hT : (M₁.stepLaw π₁ ν₁ s).toFinsupp = (M₂.stepLaw π₂ ν₂ s).toFinsupp := by
+    ext y
+    rw [trajStep_weight hM₁ hπ₁ hν₁ hs₁, trajStep_weight hM₂ hπ₂ hν₂ hs₂, h]
+  refine ⟨hT, fun y hy => ?_⟩
+  ext rest
+  have h1 := trajWeight_cons hM₁ hπ₁ hν₁ hs₁ y rest
+  rw [h, trajWeight_cons hM₂ hπ₂ hν₂ hs₂ y rest, ← hT] at h1
+  exact (mul_left_cancel₀ hy h1).symm
+
+end TrajTwo
+
+end RoundModel
 
 /-- the policy of a robot with the one action `()`.
 

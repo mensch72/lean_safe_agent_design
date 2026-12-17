@@ -9,8 +9,9 @@ import SafeAgents.Power.Axioms.T
 The forms that the findings speak about (`PPExpForm`; `TPOfSeq` and the three forms of T; `LPOfLaw`
 and the three forms of L), and the implications between readings that are proved
 (`ReadingRelationsC`, `ReadingRelationsI`, `ReadingRelationsIFirst`, `ReadingRelationsP`,
-`ReadingRelationsT`, `ReadingRelationsL`), and two findings on the Round domain proved in Phase A,
-`FindingProfileHasOne` and `FindingI6aEmpty`. The findings not yet proved are trial statements.
+`ReadingRelationsT`, `ReadingRelationsL`), and four findings on the Round domain proved in
+Phase A, `FindingProfileHasOne`, `FindingI6aEmpty`, `FindingI6eEmpty` and `FindingDelayOpEmpty`.
+The findings not yet proved are trial statements.
 
 Moved from `Trial/Power/Axioms/Findings.lean` in Phase A, step 1 (`notes/phase-a-move.md`), with
 names, statements, proofs and documentation comments unchanged. Specification: plan task 2.1 (e).
@@ -342,8 +343,8 @@ theorem ReadingRelationsL :
 
 end Relations
 
-/-! ### Two findings on the Round domain, proved (moved from `Trial/Power/Axioms/Findings.lean`,
-15 December 2026) -/
+/-! ### Four findings on the Round domain, proved (moved from `Trial/Power/Axioms/Findings.lean`,
+15 and 17 December 2026) -/
 
 section Profile
 
@@ -401,6 +402,44 @@ theorem FindingI6aEmpty :
     · exact (h3 M πr h g s₂ hM hg).2 ht
     · exact ((h3 M πr h g s₂ hM hg).1 ht).le
   nlinarith
+
+/-- **(I6e) holds for every individual power on the Round domain** [proved]: every realised
+profile has an entry 1 (`FindingProfileHasOne`), and the scaled profile `γ m` has none, so it
+is never realised.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+* `C`: the object of the goal-attainment capability on the Round domain
+* `I`: the object of individual power on the Round domain
+
+The result: for every capability `C` with (C3w) and every individual power `I` on the Round
+domain over `K`, (I6e) holds (`AxiomI6e C I`). -/
+theorem FindingI6eEmpty :
+    ∀ (C : RoundGACObject K) (I : RoundIPObject K),
+      AxiomC3w C (roundDomain K) → AxiomI6e C I (roundDomain K) := by
+  intro C I h3 m m' γ v v' w w' hγ hγ1 hm _ hgm _ _
+  obtain ⟨x, hx, hx1⟩ := Multiset.mem_map.1 (FindingProfileHasOne K C I _ _ h3 hgm).1
+  have hle := (FindingProfileHasOne K C I _ _ h3 hm).2 x hx
+  nlinarith
+
+set_option linter.unusedSectionVars false in
+/-- **(I6d) and (P5d) hold for every object on the Round domain** [proved, from
+`RoundModel.delay_not_wf`]: a model with a delay never lies in the Round domain.
+
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
+
+The result: (I6d) holds for every individual power and (P5d) for every aggregate on the Round
+domain over `K`. -/
+theorem FindingDelayOpEmpty :
+    (∀ I : RoundIPObject K, AxiomI6d I (roundDomain K)) ∧
+    (∀ P : RoundPPObject K, AxiomP5d P (roundDomain K)) := by
+  refine ⟨fun I => ?_, fun P => ?_⟩
+  · intro n St Ar Ah Γ M πr h s s' ar ah _ hD _ _
+    exact absurd hD (RoundModel.delay_not_wf M s ar ah h.pos)
+  · intro n St Ar Ah Γ M πr who s s' ar ah _ _ hne hD _ _
+    obtain ⟨h, -⟩ := List.exists_mem_of_ne_nil who hne
+    exact absurd hD (RoundModel.delay_not_wf M s ar ah h.pos)
 
 end Profile
 

@@ -162,6 +162,18 @@ the law of the time at which g is first reached, plus (CD).
 Source note: (CD) is in the paper's source as a commented-out axiom (C7), "Consistent Delay
 Discounting", with the same content in ratio form.
 
+**Their readings in time** (ruling 101, 17 December 2026; proposed, statements in
+`Trial/Power/LevelCSelection.lean`, specification `notes/phase-a-level-c-selection.md`), on the
+timed part of the SemiMarkov domain and on the Tick domain, where the level C gives
+`f(C) = E a^(τ_g − t)`: **(CD-t)** (`AxiomCDtSM`, `AxiomCDtTick`), a sure wait of duration `d`
+before a state multiplies the capability by a factor `φ(d)`; **(CF-t)** (`AxiomCFtSM`,
+`AxiomCFtTick`), an independent risk `1 − p` of failure at the start multiplies it by `p`;
+**(CR-t)** (`AxiomCRtSM`, `AxiomCRtTick`), a risk at the end of a sure wait or at its start gives
+the same capability. By hand: on the SemiMarkov domain (CD-t) gives `f` a power (`SMGACPowForm`;
+`f(u v) = f(u) f(v)`, by Q3), and on both domains (CF-t) gives `f = id`; on the Tick domain (CD-t)
+does not select the power form (a log-periodic counter-model, `FindingCDtTickNotPow`); (CR-t)
+follows from the level C, though not from (C1c) alone.
+
 **Can (CF) be replaced by multiplicativity over independent success factors?** (the user's
 question, 3 December 2026; notes, not checked.)
 

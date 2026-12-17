@@ -164,22 +164,6 @@ section Delay
 
 variable (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **(I6e) holds for every individual power on the Round domain** [by hand]: every realised
-profile has an entry 1 (`FindingProfileHasOne`), and the scaled profile `γ m` has none, so it
-is never realised.
-
-* `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
-* `C`: the object of the goal-attainment capability on the Round domain
-* `I`: the object of individual power on the Round domain
-
-The result: for every capability `C` with (C3w) and every individual power `I` on the Round
-domain over `K`, (I6e) holds (`AxiomI6e C I`). -/
-theorem FindingI6eEmpty :
-    ∀ (C : RoundGACObject K) (I : RoundIPObject K),
-      AxiomC3w C (roundDomain K) → AxiomI6e C I (roundDomain K) := by
-  sorry
-
 /-- **(P5a) holds for every aggregate on a part of the Round domain** [by hand]: as
 `FindingI6aEmpty`, for a counted human.
 
@@ -227,19 +211,6 @@ with (C3w) on `𝒟` and every long-term power `L`, (L4b) (`AxiomL4b C L 𝒟`) 
 theorem FindingL4bEmpty :
     ∀ (𝒟 : RoundDomain K) (C : RoundGACObject K) (L : RoundLPObject K),
       SubDomain 𝒟 (roundDomain K) → AxiomC3w C 𝒟 → AxiomL4b C L 𝒟 := by
-  sorry
-
-/-- **(I6d) and (P5d) hold for every object on the Round domain** [read: the trial's
-`RoundModel.delay_not_wf`]: a model with a delay never lies in the Round domain.
-
-* `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
-
-The result: (I6d) holds for every individual power and (P5d) for every aggregate on the Round
-domain over `K`. -/
-theorem FindingDelayOpEmpty :
-    (∀ I : RoundIPObject K, AxiomI6d I (roundDomain K)) ∧
-    (∀ P : RoundPPObject K, AxiomP5d P (roundDomain K)) := by
   sorry
 
 end Delay

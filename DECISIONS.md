@@ -2480,6 +2480,18 @@ of the levels I and P that assume `SMGACPowForm` or `TickGACPowForm` (`FindingI6
 `FindingP5aExpWC`, `TickP8Z`) restated with (CD-t) in place of the assumed form. All of it comes
 to the user's review (rule 37) before any proof; the two forms stay as candidates.
 
+Applied (17 December 2026, agent S3K): stated for review in `Trial/Power/LevelCSelection.lean`
+with the specification `notes/phase-a-level-c-selection.md`: the operations as relations in a
+situation (a sure wait, a risk of failure), realised on models by `delay` and `failRisk`; (CD-t),
+(CF-t) and (CR-t) on both domains ((CR-t) follows from the level C: `FindingCRtSM`,
+`FindingCRtTick`); the claims; the verdict matrix; the nine statements restated (suffix `CDt`;
+they also take Q1, and Q3 on the SemiMarkov domain, by rule 8a). Found [by hand]: on the
+SemiMarkov domain the level C with (CD-t) gives the power form, and with (CF-t) the form `f = id`
+on both domains; on the Tick domain (CD-t) does not select the power form, because durations 0
+and 1 give only `f(φ u) = a f(u)`: the log-periodic `ψ(v) = v (1 + ε sin(2π ln v / ω))` with
+`ε = ω / (2 (ω + 2π))` meets the level C and (CD-t) but is no power (`FindingCDtTickNotPow`).
+Points for the user in Section 6 of the note. 17 new `sorry`.
+
 ### Ruling 102. The role of every argument is documented in the docstring
 
 Ruled on 15 December 2026. The user asked to "read the lean code and be told by inline doc what
