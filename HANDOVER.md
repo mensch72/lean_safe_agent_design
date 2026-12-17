@@ -8,26 +8,35 @@ Keep this file current: update it whenever the state changes, and push.
 - **State.** Branch `ccr-bf0cd22b-nf1891`. Phase A, plan task 3.8 (d): the levels C and I are done
   (every step of `notes/phase-a-gac-ip.md`, Section 9, and of `notes/phase-a-ip-findings.md`,
   Section 7, proved; `FirstTheoremIP7S`, `FirstTheoremIPRound`). Levels P, T, L
-  (`notes/phase-a-ptl-findings.md`, Section 7): wave 6 below proved W1 to W16, W18, X1 to X5, X7,
-  standard axioms only; every finding of the trial file `Trial/Power/Axioms/Findings.lean` is now
-  proved or disproved, except the claim `PaperL2bFails` (W17, optional). Left: X6 (the sufficiency
-  of `FirstTheoremPRoundSum`, then `FirstTheoremPRoundMean`: steps (3) to (7) of the note's Section
-  6.2), X8 (`FirstTheoremTRound`), X9 (lottery model), X10 (`FirstTheoremLRound`, the disjunction,
-  and beside it with (L-RA) or (L-T4)); then tasks 3.4, 3.5 and 3.11 (plan, Phase A).
-- **Wave 7 of Phase A** (17 December 2026; private briefs `drafts/briefs-2026-12-17/wave7-common.md`
-  and `brief-s3pf.md` to `brief-s3pi.md`): S3PF (X6, the sufficiency of `FirstTheoremPRoundSum`,
-  then `…Mean`), S3PG (X8, `FirstTheoremTRound`, via a library theorem from `PPLogSumForm`), S3PH
-  (X9 lottery model, X10 `FirstTheoremLRound` with `…RA`, `…T4`, via a library theorem from the
-  forms of Proposition 5), S3PI (W17, `PaperL2bFails`). Open claims stay in the trial until proved.
-  Progress: private `drafts/task-s3pf/` to `task-s3pi/`. Done so far: S3PI, W17 (`paperL2bFails`;
-  beside it `FindingL2bForms`, `PaperTL2bForms`; `fc2f14a`); S3PG, X8: `FirstTheoremTRound` is false
-  as stated (`not_firstTheoremTRound`, under Q1 and Q3: (T8-S) fixes the scale of `T` only on
-  one-human sequences), with the candidate axiom (T8-SC) and the open claim `FirstTheoremTRoundSC`
-  beside it (`6189212`; ruling 112's record). S3PF, X6: `FirstTheoremPRoundSum` proved (the sum
-  form, ruling 111's focus); `FirstTheoremPRoundMean` false as stated ((P7a) holds emptily where
-  powers are `≥ 0`; the arithmetic mean is a counter-model), the reading `AxiomP7aNonneg` and the
-  repaired `FirstTheoremPRoundMeanNonneg` proved (`e1cdb08`). S3PH (X9, X10) still running; it was
-  told that X10 rests on X8.
+  (`notes/phase-a-ptl-findings.md`, Section 7): every Lean step W1 to W18, X1 to X10 is done (waves
+  6 and 7), standard axioms only. Proved: `FirstTheoremPRoundSum`, `FirstTheoremPRoundMeanNonneg`;
+  false as stated, with repairs beside them (ruling 112): `FirstTheoremPRoundMean`,
+  `FirstTheoremTRound`. Open: `FirstTheoremTRoundSC` (with (T8-SC)); `FirstTheoremLRound`, `…RA`,
+  `…T4`; the claims `FirstTheoremLRoundSC`, `…SCRA`, `…SCT4` follow from `FirstTheoremTRoundSC`
+  (proved). Then tasks 3.4, 3.5 and 3.11 (plan, Phase A), and of task 3.8 step (g) (G0 to G6) and
+  the SemiMarkov statements (ruling 82).
+- **Wave 8 of Phase A** (17 December 2026; private briefs `drafts/briefs-2026-12-17/wave8-common.md`
+  and `brief-s3pj.md`, `brief-s3pk.md`, `brief-s3pl.md`, `brief-s3pw.md`; progress private
+  `drafts/task-s3pj/` to `task-s3pw/`): S3PJ (`FirstTheoremTRoundSC`, via a library theorem from
+  `PPLogSumForm`), S3PK (`FirstTheoremLRound` without (T8-SC): do the hypotheses on `L` force
+  (T8-SC) on `T`?), S3PL (the rest of X10's necessity and "where the axioms do not select"; the
+  `θ`-model for the independence of (P3a); far atoms above for the paper's `T`), S3PW (task 3.4, the
+  weight theorem). After it: move `FirstTheoremLRoundSC` and its variants to the library if
+  `FirstTheoremTRoundSC` is proved.
+- **Wave 7 of Phase A** (17 December 2026; done; private briefs
+  `drafts/briefs-2026-12-17/wave7-common.md` and `brief-s3pf.md` to `brief-s3pi.md`): S3PI, W17
+  (`paperL2bFails`; beside it `FindingL2bForms`, `PaperTL2bForms`; `fc2f14a`). S3PG, X8:
+  `FirstTheoremTRound` false as stated (`not_firstTheoremTRound`, under Q1 and Q3: (T8-S) fixes the
+  scale of `T` only on one-human sequences), with the candidate axiom (T8-SC) and the open claim
+  `FirstTheoremTRoundSC` beside it (`6189212`). S3PF, X6: `FirstTheoremPRoundSum` proved (ruling
+  111's focus); `FirstTheoremPRoundMean` false as stated ((P7a) holds emptily where powers are
+  `≥ 0`), the reading `AxiomP7aNonneg` and `FirstTheoremPRoundMeanNonneg` proved (`e1cdb08`). S3PH,
+  X9 and X10 (`e0d63ab`): the lottery model (`Lottery.lean`, `lottery_realised`: every finite
+  lottery of values of `T` is realised); from the forms of `I`, `P` and the third form of `T`, the
+  axioms on `L` give the three forms of Proposition 6 (`firstL_forms`; the third with `λ > 0` under
+  (L-RA), the third under (L-T4); necessity in part; `FirstL.lean`); the claims in trial
+  `FirstLRound.lean`, open; X8's counter-model does not refute them [by hand]. Ruling 112's record
+  covers X8 and X10.
 - **Wave 6 of Phase A** (17 December 2026; private briefs in `drafts/briefs-2026-12-17/`; done,
   `4c41a98` and the commit after it): the Lean steps of `notes/phase-a-ptl-findings.md`, Section 7.
   W1, W9 by the main session; S3PA W4, W7, W14 (`TForms.lean`); S3PB W2, W3, W5, W10 to W12
