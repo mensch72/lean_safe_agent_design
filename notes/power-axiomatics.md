@@ -444,7 +444,7 @@ adding a reach goal does not lead out of the Round domain as a predicate; and, a
 `IsRound.prod`, the product along a matching does not lead out of it either. Still without proof:
 `toGame_wf`, `toGame_waypointBeforeEnd`, `toGame_nextWaypointAt`, `toGame_isRound`,
 `addHuman_wf`, `prod_wf`, `prod_stepLaw`, `IsRound.prod_nextWaypointAt`, and one new obligation,
-`probAtDraws_of_isJoint`.
+`probAtDraws_of_isJoint` (`prod_wf` and `prod_stepLaw` proved since, step U1 of Phase A).
 
 **A finding on the product (part (d)), and its repair.** The product of two members of the Round
 domain as a predicate, as the batch first defined it, need not be a member. The signature of

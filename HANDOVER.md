@@ -24,9 +24,9 @@ Keep this file current: update it whenever the state changes, and push.
   (CD-t) does not select the power form (log-periodic counter-model, by hand). The user chose a
   random-duration reading (ruling 104, (CD-tr)); S3K stated it, with `sorry`, for review: the
   log-periodic candidate fails (CD-tr); the four Tick statements are restated with suffix `CDtr`.
-  U1 (`RoundModel.prod_wf`, `prod_stepLaw`; agent S3U1, `brief-s3u1.md`) was running at the
-  time of writing; its files are `SafeAgents/Models/Domains/Operations.lean` and
-  `Trial/Power/Operations.lean`. Later waves: U2, U6, U9, U10, U13, then U8, U14, then U11
+  U1 proved (agent S3U1): `RoundModel.prod_wf`, `prod_stepLaw` and `prodJointLaw_isJoint` (for
+  U2) in `SafeAgents/Models/Domains/Operations.lean`, standard axioms; the trial copies are
+  deleted. Wave 3 is done. Later waves: U2, U6, U9, U10, U13, then U8, U14, then U11
   (order in Section 7 of `notes/phase-a-ip-findings.md`).
 - **The retrofit of ruling 102 is done** (17 December 2026): every declaration of `SafeAgents`
   (the frozen core included, docstrings only) and `Trial` has a docstring that says what it is

@@ -3787,7 +3787,7 @@ of the zipped sequence is the product of the two volumes exactly if p₀ = p₀�
 | `toGame_instantSubmoves` | open | **[proved in scratch]** (Section 2.11) |
 | `toGame_nextWaypointAt` | open | restated: the factor is δ(`fixed 1`), the policy a joint law with `IsJoint` |
 | `nextWaypointAt_eq` | proved | the same equation with w and σ |
-| `addHuman_wf`, `addHuman_stepLaw`, `prod_wf`, `prod_stepLaw`, `IsRound.addGoal`, `IsRound.prod`, `IsRound.prod_nextWaypointAt` | open | restated with the hypotheses of Section 8.4; the last without discounting |
+| `addHuman_wf`, `addHuman_stepLaw`, `prod_wf`, `prod_stepLaw`, `IsRound.addGoal`, `IsRound.prod`, `IsRound.prod_nextWaypointAt` | open | restated with the hypotheses of Section 8.4; the last without discounting; `prod_wf` and `prod_stepLaw` proved since (step U1 of Phase A, 17 December 2026) |
 | `FinDist.uniformOn`, `uniformOn_isProb` | proved | no longer used; kept (step 8) |
 
 In the library after step 8 (`Trial/Power/Data.lean`, which keeps its name): the lemmas of that
@@ -4420,7 +4420,8 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
       policies is the empty law at the pairs of event types whose owners are not matched or
       not both believed players.
     - *Still without proof:* `IsRound.prod_nextWaypointAt`, and on the Round domain as a type
-      `addHuman_wf`, `prod_wf` and `prod_stepLaw`.
+      `addHuman_wf`, `prod_wf` and `prod_stepLaw` (the last two proved since, step U1 of
+      Phase A, 17 December 2026).
   - Step 9: `notes/power-axiomatics.md` keeps its Sections 6.1 to 6.4 as the record of 3
     December 2026 and has a new Section 6.0, which says what the batch changed under parts (a)
     to (d). A rewrite of those four sections was not made: this note is their specification

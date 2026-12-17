@@ -16,8 +16,8 @@ objects.  A tag says how each is known: **[read]** (seen by reading the formula)
 results tagged [read] or [by hand] are theorems whose proofs are left as `sorry`; those tagged
 [a sketch] are `def … : Prop`, stated and not claimed.  The implications between readings are
 proved, except `ReadingRelationsTFirst`.  The models of the Round domain that the derivations
-use (products among them) are assumed to lie in it; the trial states `prod_wf` and
-`addHuman_wf` without proof.
+use (products among them) lie in it: `prod_wf` is proved in the library (step U1), the trial
+states `addHuman_wf` without proof.
 
 Contents: the forms of Propositions 4, 5 and 6 of the EMPO paper on realised pairs; the
 conflicts of (I7) and of (P8) with the levels below on the Round domain; the delay axioms on a
@@ -41,8 +41,8 @@ profile `(1)`, on `B × B` (with goals of empty sets added by (I4a)) power 0 to 
 of (I2a).  Neither discounting nor multiplicativity is used: a goal that contains the present
 state and not the next one cannot be attained at the same time as a goal of the other component
 that lies one step ahead.  Since (I7) implies (I7o) (`ReadingRelationsI`), (I7) conflicts with
-the same readings.  The products are assumed to lie in the Round domain (`prod_wf`, stated in
-the trial without proof).
+the same readings.  The products lie in the Round domain by `prod_wf` (proved in the library,
+step U1).
 
 * `K`: the scalars
 * `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field

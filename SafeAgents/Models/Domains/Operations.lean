@@ -541,6 +541,210 @@ theorem prod_terminal_eq [Semiring K] (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ�
   show (M₁.terminal s.1 || M₂.terminal s.2) = M₁.terminal s.1
   rw [← h, Bool.or_self]
 
+/-! ### The product does not lead out of the Round domain; independence -/
+
+/-- The product of two non-empty lists is not empty.
+
+* `α`, `β`: the types of the entries of the two lists
+* `l₁`, `l₂`: the two lists
+* `h₁`, `h₂`: the hypotheses that they are not empty
+
+The result is `l₁.product l₂ ≠ []`. -/
+private theorem prodWF_product_ne_nil {α β : Type} {l₁ : List α} {l₂ : List β} (h₁ : l₁ ≠ [])
+    (h₂ : l₂ ≠ []) : l₁.product l₂ ≠ [] := by
+  obtain ⟨a, ha⟩ := List.exists_mem_of_ne_nil l₁ h₁
+  obtain ⟨b, hb⟩ := List.exists_mem_of_ne_nil l₂ h₂
+  exact List.ne_nil_of_mem (List.pair_mem_product.2 ⟨ha, hb⟩)
+
+/-- **The product of two joint laws is a joint law of the product**: at a pair of states of
+which neither is terminal, `prodJointLaw ν₁ ν₂` is a probability that charges only zips of two
+joint actions, which are joint actions of the product.
+
+* `n`, `K`: the number of humans and the scalars
+* `St₁`, `Ar₁`, `Ah₁`, `Γ₁`, `St₂`, `Ar₂`, `Ah₂`, `Γ₂`: the states, actions and goal labels of
+  the two models
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered semiring
+* `M₁`, `M₂`: the two models
+* `ν₁`, `ν₂`: the joint laws of the humans of the two models, per state
+* `h₁`, `h₂`: `ν₁` and `ν₂` are joint laws of their forms (`IsJoint`)
+
+The result is `(M₁.prod M₂).toRoundForm.IsJoint (prodJointLaw ν₁ ν₂)`. -/
+theorem prodJointLaw_isJoint [Semiring K] [PartialOrder K] [IsOrderedRing K]
+    (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K) (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K)
+    {ν₁ : St₁ → FinDist K (List Ah₁)} {ν₂ : St₂ → FinDist K (List Ah₂)}
+    (h₁ : M₁.toRoundForm.IsJoint ν₁) (h₂ : M₂.toRoundForm.IsJoint ν₂) :
+    (M₁.prod M₂).toRoundForm.IsJoint (prodJointLaw ν₁ ν₂) := by
+  intro s hs
+  obtain ⟨hs₁, hs₂⟩ := Bool.or_eq_false_iff.1 hs
+  obtain ⟨hp₁, hc₁⟩ := h₁ s.1 hs₁
+  obtain ⟨hp₂, hc₂⟩ := h₂ s.2 hs₂
+  refine ⟨(hp₁.prod hp₂).map _, fun as has => ?_⟩
+  obtain ⟨p, hp, rfl⟩ := FinDist.charges_map_iff.1 has
+  obtain ⟨hq₁, hq₂⟩ := FinDist.Charges.of_prod hp
+  obtain ⟨hl₁, -, hm₁⟩ := hc₁ p.1 hq₁
+  obtain ⟨hl₂, -, hm₂⟩ := hc₂ p.2 hq₂
+  have hl : (p.1.zip p.2).length = n := by simp [hl₁, hl₂]
+  refine ⟨hl, hl.le, fun h a ha => ?_⟩
+  rw [List.getElem?_zip_eq_some] at ha
+  obtain ⟨⟨a₁, a₂⟩, rfl⟩ : ∃ q : Ah₁ × Ah₂, a = q := ⟨a, rfl⟩
+  obtain ⟨e₁, e₂⟩ := ha
+  exact List.pair_mem_product.2 ⟨hm₁ h a₁ e₁, hm₂ h a₂ e₂⟩
+
+/-- **The product does not lead out of the Round domain.**
+
+* `n`: the number of humans of both models
+* `K`: the scalars
+* `St₁`, `Ar₁`, `Ah₁`, `Γ₁`: the states, the robot's actions, the humans' actions and the goal
+  labels of the first model
+* `St₂`, `Ar₂`, `Ah₂`, `Γ₂`: the same of the second model
+* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered semiring
+* `M₁`, `M₂`: the two models of the Round domain
+* `h₁`, `h₂`: the laws of `M₁` and of `M₂`
+
+The result is `(M₁.prod M₂).WF`. -/
+theorem prod_wf [Semiring K] [PartialOrder K] [IsOrderedRing K]
+    (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K) (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) (h₁ : M₁.WF)
+    (h₂ : M₂.WF) : (M₁.prod M₂).WF := by
+  refine ⟨⟨fun s hs => ?_, fun s hs h => ?_, fun s hs ar har as has => ?_,
+    fun s hs ar har as has s' hs' => ?_⟩, fun h => (h₁.goals_nodup h).product (h₂.goals_nodup h),
+    fun h g hg => ?_, prodJointLaw_isJoint M₁ M₂ h₁.joint_joint h₂.joint_joint,
+    fun h s => ?_⟩
+  · obtain ⟨hs₁, hs₂⟩ := Bool.or_eq_false_iff.1 hs
+    obtain ⟨hn₁, hd₁⟩ := h₁.form.robotMenu_ok s.1 hs₁
+    obtain ⟨hn₂, hd₂⟩ := h₂.form.robotMenu_ok s.2 hs₂
+    exact ⟨prodWF_product_ne_nil hn₁ hn₂, hd₁.product hd₂⟩
+  · obtain ⟨hs₁, hs₂⟩ := Bool.or_eq_false_iff.1 hs
+    obtain ⟨hn₁, hd₁⟩ := h₁.form.humanMenu_ok s.1 hs₁ h
+    obtain ⟨hn₂, hd₂⟩ := h₂.form.humanMenu_ok s.2 hs₂ h
+    exact ⟨prodWF_product_ne_nil hn₁ hn₂, hd₁.product hd₂⟩
+  · obtain ⟨hs₁, hs₂⟩ := Bool.or_eq_false_iff.1 hs
+    obtain ⟨ha₁, ha₂⟩ := List.pair_mem_product.1 har
+    obtain ⟨hj₁, hj₂⟩ := prod_jointAction M₁ M₂ has
+    exact (h₁.form.trans_prob s.1 hs₁ ar.1 ha₁ _ hj₁).prod
+      (h₂.form.trans_prob s.2 hs₂ ar.2 ha₂ _ hj₂)
+  · obtain ⟨hs₁, hs₂⟩ := Bool.or_eq_false_iff.1 hs
+    obtain ⟨ha₁, ha₂⟩ := List.pair_mem_product.1 har
+    obtain ⟨hj₁, hj₂⟩ := prod_jointAction M₁ M₂ has
+    obtain ⟨hc₁, hc₂⟩ := FinDist.Charges.of_prod hs'
+    have e₁ := h₁.form.rank_lt s.1 hs₁ ar.1 ha₁ _ hj₁ s'.1 hc₁
+    have e₂ := h₂.form.rank_lt s.2 hs₂ ar.2 ha₂ _ hj₂ s'.2 hc₂
+    show M₁.rank s'.1 + M₂.rank s'.2 < M₁.rank s.1 + M₂.rank s.2
+    omega
+  · obtain ⟨hg₁, hg₂⟩ := List.pair_mem_product.1 hg
+    exact prodJointLaw_isJoint M₁ M₂ (h₁.cond_joint h g.1 hg₁) (h₂.cond_joint h g.2 hg₂)
+  · obtain ⟨g₁, hg₁, ht₁⟩ := h₁.coverage h s.1
+    obtain ⟨g₂, hg₂, ht₂⟩ := h₂.coverage h s.2
+    exact ⟨(g₁, g₂), List.pair_mem_product.2 ⟨hg₁, hg₂⟩,
+      by simp [RoundModel.prod, ht₁, ht₂]⟩
+
+/-- Fubini for two independent draws: over a commutative semiring the order of two compositions
+can be exchanged, `∑_a d(a) ∑_b e(b) k(a, b) = ∑_b e(b) ∑_a d(a) k(a, b)`.
+
+* `K`: the scalars
+* `α`, `β`, `γ`: the outcomes of the two draws and of the kernel
+* `[CommSemiring K]`: commutative products of weights
+* `d`, `e`: the finite measures of the two draws
+* `k`: the kernel, read at both outcomes
+
+The result is `Meas.bind d (fun a => Meas.bind e (k a)) = Meas.bind e fun b => Meas.bind d fun
+a => k a b`. -/
+private theorem prodWF_bind_comm {α β γ : Type} [CommSemiring K] (d : Meas K α) (e : Meas K β)
+    (k : α → β → Meas K γ) :
+    Meas.bind d (fun a => Meas.bind e (k a)) = Meas.bind e fun b => Meas.bind d fun a => k a b := by
+  simp only [Meas.bind, Finsupp.smul_sum, smul_smul]
+  rw [Finsupp.sum_comm]
+  simp only [mul_comm]
+
+/-- The denotation of the product of two weighted lists: `d ⊗ e = ∑_a d(a) • (a, ·)_* e`.
+
+* `K`: the scalars
+* `α`, `β`: the two types of points
+* `[Semiring K]`: the arithmetic of the denotations
+* `d`, `e`: the two laws
+
+The result is `(d.prod e).toFinsupp = Meas.bind d.toFinsupp fun a => Meas.map (Prod.mk a)
+e.toFinsupp`. -/
+private theorem prodWF_toFinsupp_prod {α β : Type} [Semiring K] (d : FinDist K α)
+    (e : FinDist K β) :
+    (d.prod e).toFinsupp = Meas.bind d.toFinsupp fun a => Meas.map (Prod.mk a) e.toFinsupp := by
+  rw [FinDist.prod, FinDist.toFinsupp_bind]
+  simp only [FinDist.toFinsupp_map]
+
+/-- **Independence of two compositions**, denoted: drawing a pair from `d₁ ⊗ d₂` and then from
+`f₁ ⊗ f₂` at its components is drawing from `d₁ >>= f₁` and `d₂ >>= f₂` independently.
+
+* `K`: the scalars
+* `α₁`, `α₂`, `β₁`, `β₂`: the outcomes of the first and of the second draws in each component
+* `[CommSemiring K]`: commutative products of weights
+* `d₁`, `d₂`: the laws of the first draws
+* `f₁`, `f₂`: the kernels of the second draws
+
+The result is `((d₁.prod d₂).bind fun p => (f₁ p.1).prod (f₂ p.2)).toFinsupp = ((d₁.bind
+f₁).prod (d₂.bind f₂)).toFinsupp`. -/
+private theorem prodWF_prod_bind {α₁ α₂ β₁ β₂ : Type} [CommSemiring K] (d₁ : FinDist K α₁)
+    (d₂ : FinDist K α₂) (f₁ : α₁ → FinDist K β₁) (f₂ : α₂ → FinDist K β₂) :
+    ((d₁.prod d₂).bind fun p => (f₁ p.1).prod (f₂ p.2)).toFinsupp
+      = ((d₁.bind f₁).prod (d₂.bind f₂)).toFinsupp := by
+  simp only [prodWF_toFinsupp_prod, FinDist.toFinsupp_bind, Meas.map_eq_bind, Meas.bind_assoc,
+    Meas.pure_bind]
+  congr 1
+  funext a
+  exact (prodWF_bind_comm _ _ _).symm
+
+/-- Composition after an image is composition with the map read first.
+
+* `K`: the scalars
+* `α`, `β`, `γ`: the points of the law, of its image and of the kernel
+* `[Mul K]`: the products of weights
+* `d`: the law
+* `g`: the map
+* `k`: the kernel on the image
+
+The result is `(d.map g).bind k = d.bind fun a => k (g a)`. -/
+private theorem prodWF_map_bind {α β γ : Type} [Mul K] (d : FinDist K α) (g : α → β)
+    (k : β → FinDist K γ) : (d.map g).bind k = d.bind fun a => k (g a) := by
+  simp [FinDist.bind, FinDist.map, List.flatMap_map]
+
+/-- **Independence**: under a product of robot policies and a product of two joint laws of the
+humans, the step law of the product is the product of the step laws, at a pair of states of
+which neither is terminal.  Both laws must be joint laws (`IsJoint`), because the zip cuts lists
+of unequal length.
+In a formula: `T_{1×2}((s₁, s₂), π₁ ⊗ π₂, ν₁ ⊗ ν₂) = T₁(s₁, π₁, ν₁) ⊗ T₂(s₂, π₂, ν₂)` as finite
+measures, with `prodPolicy` and `prodJointLaw` on the left.
+
+* `n`: the number of humans of both models
+* `K`: the scalars
+* `St₁`, `Ar₁`, `Ah₁`, `Γ₁`, `St₂`, `Ar₂`, `Ah₂`, `Γ₂`: the states, the robot's and the humans'
+  actions and the goal labels of the two models
+* `[CommSemiring K]`, `[PartialOrder K]`: commutative products of weights and their order
+* `M₁`, `M₂`: the two models of the Round domain
+* `π₁`, `π₂`: the robot's policies in the two models
+* `ν₁`, `ν₂`: the joint laws of the humans of the two models, per state
+* `h₁`, `h₂`: `ν₁` and `ν₂` are joint laws of their forms (`IsJoint`)
+* `s`: the pair of states
+* `hs`: `s` is not terminal in the product (neither component is)
+
+The result is that equation of the denotations (`toFinsupp`). -/
+theorem prod_stepLaw [CommSemiring K] [PartialOrder K] (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K)
+    (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) (π₁ : St₁ → FinDist K Ar₁) (π₂ : St₂ → FinDist K Ar₂)
+    {ν₁ : St₁ → FinDist K (List Ah₁)} {ν₂ : St₂ → FinDist K (List Ah₂)}
+    (h₁ : M₁.toRoundForm.IsJoint ν₁) (h₂ : M₂.toRoundForm.IsJoint ν₂) (s : St₁ × St₂)
+    (hs : (M₁.prod M₂).terminal s = false) :
+    ((M₁.prod M₂).stepLaw (prodPolicy π₁ π₂) (prodJointLaw ν₁ ν₂) s).toFinsupp
+      = ((M₁.stepLaw π₁ ν₁ s.1).prod (M₂.stepLaw π₂ ν₂ s.2)).toFinsupp := by
+  obtain ⟨hs₁, hs₂⟩ := Bool.or_eq_false_iff.1 hs
+  have hc₁ := (h₁ s.1 hs₁).2
+  have hc₂ := (h₂ s.2 hs₂).2
+  rw [RoundForm.stepLaw, RoundForm.stepLaw, RoundForm.stepLaw, ← prodWF_prod_bind]
+  refine FinDist.toFinsupp_bind_congr _ fun ar _ => ?_
+  rw [← prodWF_prod_bind, prodJointLaw, prodWF_map_bind]
+  refine FinDist.toFinsupp_bind_congr _ fun p hp => ?_
+  obtain ⟨hq₁, hq₂⟩ := FinDist.Charges.of_prod hp
+  have hl : p.1.length = p.2.length := ((hc₁ p.1 hq₁).1).trans ((hc₂ p.2 hq₂).1).symm
+  show ((M₁.trans s.1 ar.1 ((p.1.zip p.2).map Prod.fst)).prod
+      (M₂.trans s.2 ar.2 ((p.1.zip p.2).map Prod.snd))).toFinsupp = _
+  rw [List.map_fst_zip hl.le, List.map_snd_zip hl.ge]
+
 end RoundModel
 
 /-! ### On the general layer: adding a goal to a record ((I4)) -/

@@ -115,9 +115,9 @@ sub-move, and the images of `toGame` satisfy its hypothesis on the owners
   product of joint policies is the product of the lifts), and
   `RoundExample.syncProd_not_hidden_of_not_injective` (see above).
 * **Statements, without proof** (`sorry`; Stage 3, plan task 3.8 (b)): `RoundModel.addHuman_wf`,
-  `RoundModel.prod_wf`, `RoundModel.prod_stepLaw` (independence, for two joint laws),
   `IsRound.prod_nextWaypointAt` (independence at the level of the waypoint chain, without
-  discounting).
+  discounting).  `RoundModel.prod_wf` and `RoundModel.prod_stepLaw` (independence, for two joint
+  laws) are proved, in `SafeAgents/Models/Domains/Operations.lean` (Phase A, step U1).
 
 ## The product is a partial operation (question E2)
 
@@ -231,56 +231,6 @@ theorem addHuman_wf {Γ' : Type} [Semiring K] [PartialOrder K] (M : RoundModel n
     (hjoint : (M.addHuman menu goals' target' cond' joint').toRoundForm.IsJoint joint')
     (hcov : ∀ s, ∃ g ∈ goals', target' g s = true) :
     (M.addHuman menu goals' target' cond' joint').WF := by
-  sorry
-
-/-! ### The synchronous product ((I7), (P8), (T8), (L5)) -/
-
-variable {St₁ Ar₁ Ah₁ Γ₁ St₂ Ar₂ Ah₂ Γ₂ : Type}
-
-/-- **The product does not lead out of the Round domain.**.
-
-* `n`: the number of humans of both models
-* `K`: the scalars
-* `St₁`, `Ar₁`, `Ah₁`, `Γ₁`: the states, the robot's actions, the humans' actions and the goal
-  labels of the first model
-* `St₂`, `Ar₂`, `Ah₂`, `Γ₂`: the same of the second model
-* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered semiring
-* `M₁`, `M₂`: the two models of the Round domain
-* `h₁`, `h₂`: the laws of `M₁` and of `M₂`
-
-The result is `(M₁.prod M₂).WF`. -/
-theorem prod_wf [Semiring K] [PartialOrder K] [IsOrderedRing K]
-    (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K) (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) (h₁ : M₁.WF)
-    (h₂ : M₂.WF) : (M₁.prod M₂).WF := by
-  sorry
-
-/-- **Independence**: under a product of robot policies and a product of two joint laws of the
-humans, the step law of the product is the product of the step laws, at a pair of states of
-which neither is terminal.  Both laws must be joint laws (`IsJoint`), because the zip cuts lists
-of unequal length.
-In a formula: `T_{1×2}((s₁, s₂), π₁ ⊗ π₂, ν₁ ⊗ ν₂) = T₁(s₁, π₁, ν₁) ⊗ T₂(s₂, π₂, ν₂)` as finite
-measures, with `prodPolicy` and `prodJointLaw` on the left.
-
-* `n`: the number of humans of both models
-* `K`: the scalars
-* `St₁`, `Ar₁`, `Ah₁`, `Γ₁`, `St₂`, `Ar₂`, `Ah₂`, `Γ₂`: the states, the robot's and the humans'
-  actions and the goal labels of the two models
-* `[CommSemiring K]`, `[PartialOrder K]`: commutative products of weights and their order
-* `M₁`, `M₂`: the two models of the Round domain
-* `π₁`, `π₂`: the robot's policies in the two models
-* `ν₁`, `ν₂`: the joint laws of the humans of the two models, per state
-* `h₁`, `h₂`: `ν₁` and `ν₂` are joint laws of their forms (`IsJoint`)
-* `s`: the pair of states
-* `hs`: `s` is not terminal in the product (neither component is)
-
-The result is that equation of the denotations (`toFinsupp`). -/
-theorem prod_stepLaw [CommSemiring K] [PartialOrder K] (M₁ : RoundModel n St₁ Ar₁ Ah₁ Γ₁ K)
-    (M₂ : RoundModel n St₂ Ar₂ Ah₂ Γ₂ K) (π₁ : St₁ → FinDist K Ar₁) (π₂ : St₂ → FinDist K Ar₂)
-    {ν₁ : St₁ → FinDist K (List Ah₁)} {ν₂ : St₂ → FinDist K (List Ah₂)}
-    (h₁ : M₁.toRoundForm.IsJoint ν₁) (h₂ : M₂.toRoundForm.IsJoint ν₂) (s : St₁ × St₂)
-    (hs : (M₁.prod M₂).terminal s = false) :
-    ((M₁.prod M₂).stepLaw (prodPolicy π₁ π₂) (prodJointLaw ν₁ ν₂) s).toFinsupp
-      = ((M₁.stepLaw π₁ ν₁ s.1).prod (M₂.stepLaw π₂ ν₂ s.2)).toFinsupp := by
   sorry
 
 end RoundModel

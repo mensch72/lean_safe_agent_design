@@ -52,8 +52,8 @@ and one for the human, states `s` and `t`; `s` moves to `t` surely, `t` is termi
 one-shot at `s` (`OneShotAt`: horizon 1 at `s`, 0 at `t`), and from `s` the law of the
 trajectories is the point mass at `[t]`. In a product `M × M′` of two of them (`RoundModel.prod`,
 `prodPolicy`) the pair `(s, s)` moves surely to `(t, t)`, which is terminal; a pair goal is
-attained where both of its goals are. The products lie in the Round domain by `prod_wf`, a
-`sorry` in `Trial/Power/Operations.lean`, to be proved (step U1 of Section 7).
+attained where both of its goals are. The products lie in the Round domain by `prod_wf`, proved
+in `SafeAgents/Models/Domains/Operations.lean` (step U1 of Section 7).
 
 **The profiles** [by hand], at `s` and at `(s, s)`, under (C2a) and (C3w). A goal that contains
 the state has capability 1 ((C3w), first part); a pair goal in which neither `(s, s)` nor
@@ -336,7 +336,7 @@ Format as in Section 9 of `notes/phase-a-gac-ip.md`; sizes are rough estimates o
 
 | Step | Declarations | Needs | Lines |
 |---|---|---|---|
-| U1 | `RoundModel.prod_wf`, `RoundModel.prod_stepLaw` (trial `sorry`s) | `Models/` | 200 |
+| U1 | `RoundModel.prod_wf`, `RoundModel.prod_stepLaw` (trial `sorry`s) [proved] | `Models/` | 204 |
 | U2 | `A`, `B`, `X` over `K`: `_wf`, `_adm`, one-shot, products at `(s, s)` (2.1) | U1 | 220 |
 | U3 | trajectory laws over `K` (Section 5): trial lemmas, conditioning [proved] | `Models/` | 430 |
 | U4 | `jensen_pairs_unique`: `ip34E_mul_of_pairs` for any `g` with `g 0 = 0` [proved] | F2 | 87 |
@@ -414,6 +414,18 @@ The trial lemmas of `PaperC.lean` stay unchanged; they could be replaced by thes
 `SafeAgents/Power/Axioms/Findings.lean`: `FindingI6eEmpty` as in Section 3, and all of
 `FindingDelayOpEmpty` (both parts, as Section 9 says) from `RoundModel.delay_not_wf`; the trial
 copies are deleted. The line counts include the docstrings of ruling 102.
+
+**Status of U1** (17 December 2026) [proved in Lean, standard axioms only], in
+`SafeAgents/Models/Domains/Operations.lean` after the time horizon of the product; the trial
+copies are deleted. `RoundModel.prod_wf`, over an ordered semiring: the menus of the product are
+products of non-empty lists without repetitions, its transitions products of probabilities, its
+rank the sum of the ranks, its goals pairs without repetitions, and coverage holds with a pair of
+covering goals; with `RoundModel.prodJointLaw_isJoint` (public, for U2: the product of two joint
+laws is a joint law of the product). `RoundModel.prod_stepLaw`, over a commutative semiring: at a
+pair of states of which neither is terminal, the zip is undone at the charged pairs of joint
+actions (both of length `n`), and two compositions are exchanged (Fubini; private helpers
+`prodWF_…`). The line count
+includes the docstrings of ruling 102.
 
 ## 8. Points for the user
 
