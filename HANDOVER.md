@@ -18,10 +18,14 @@ Keep this file current: update it whenever the state changes, and push.
 - **Wave 8 of Phase A** (17 December 2026; private briefs `drafts/briefs-2026-12-17/wave8-common.md`
   and `brief-s3pj.md`, `brief-s3pk.md`, `brief-s3pl.md`, `brief-s3pw.md`; progress private
   `drafts/task-s3pj/` to `task-s3pw/`): S3PJ (`FirstTheoremTRoundSC`, via a library theorem from
-  `PPLogSumForm`), S3PK (`FirstTheoremLRound` without (T8-SC): do the hypotheses on `L` force
-  (T8-SC) on `T`?), S3PL (the rest of X10's necessity and "where the axioms do not select"; the
+  `PPLogSumForm`), S3PK, S3PL (the rest of X10's necessity and "where the axioms do not select"; the
   `θ`-model for the independence of (P3a); far atoms above for the paper's `T`), S3PW (task 3.4, the
-  weight theorem). After it: move `FirstTheoremLRoundSC` and its variants to the library if
+  weight theorem). The user asked to slow down (usage limit): S3PL is paused, to be started when
+  S3PJ finishes. Done: S3PK, X10T (`2512ef7`): the hypotheses on `L` give (T8-SC) to `T' = K ∘ T`,
+  `K x = Ψ δ_x`, and the third form of `T'` passes to `T` (`firstLT_third`, `FirstLT.lean`), so
+  `FirstTheoremLRound`, `…RA`, `…T4` follow from `FirstTheoremTRoundSC`
+  (`firstTheoremLRound_of_TRoundSC` and its variants); every open claim of the levels T and L now
+  rests on `FirstTheoremTRoundSC`. After the wave: move the L claims to the library if
   `FirstTheoremTRoundSC` is proved.
 - **Wave 7 of Phase A** (17 December 2026; done; private briefs
   `drafts/briefs-2026-12-17/wave7-common.md` and `brief-s3pf.md` to `brief-s3pi.md`): S3PI, W17
