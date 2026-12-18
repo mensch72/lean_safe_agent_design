@@ -1054,3 +1054,41 @@ Still open:
   and `parA_gac_pair_ge_of_waypointEnd`.
 - `parA_sync_round` and `parA_sync_gac`, which were not attempted. They need a simulation of the
   joint events of the race through all the sub-moves of a round.
+
+**Status (18 December 2026, wave 11, S3SG round 6).** Verdicts on the statements left open in
+round 5 (ruling 112):
+
+- `parA_weak_of_persistent_of_waypointEnd` and `parA_weak_of_persistent_of_waypointEnd'` are
+  proved, with the statements unchanged, in three new library files:
+  `SafeAgents/Power/Axioms/ParWeakReach.lean` (positive reach probabilities along moves),
+  `ParWeakSteps.lean` (one move of the product) and `ParWeakCover.lean` (the closed policies and
+  the two theorems). A component state in its persistent goal that is not terminal has a positive
+  reach probability below it: every move keeps the goal, and by `WaypointBeforeEnd` the play does
+  not end before a waypoint move, which hits (`parSG_gacBelow_pos_of_target`). The invariant
+  `parSGPosInv` asks, phase by phase, that each component is in its goal or has a positive reach
+  probability, that a stored draw starts a move along which that stays so, and, in a joint event,
+  that component 1's time has not gone back. From each of its states some charged move of the
+  product hits the pair goal or stays in it (`parSG_par_step`): the race is run with good draws of
+  both components, the winner moves, and a component in its goal with no draw waits. Induction on
+  the rank of the product gives a positive reach probability (`parSG_gacBelow_pos_of_step`). The
+  closed policy is replaced by its part on the menu, as in round 5; that part is a policy at the
+  draws of the product, because those draws are draws of the components
+  (`parSG_gac_pos_closeWith`).
+- `parA_pair_ge_of_carrier` and `parA_pair_ge_of_carrier'` stay open, and are likely true: the
+  goal in the goal set rules out the off-menu counter-model, and `IsSemiMarkov` (moves inside an
+  event have no wait) rules out the sub-move-wait counter-model. A proof needs a sub-solution of
+  the product's discounted linear system by induction on the rank. Where a draw is stored, the
+  value must carry the factor of the time from `parTime` to the stored event time. The factor
+  cannot be divided out (the factor `χ` may be 0), so the values need a form free of division.
+  That is not in the library.
+- In `Trial/Parallel/Relations.lean`, `parA_stateAt_prod_of_waypointEnd`,
+  `parA_statesAt_prod_of_waypointEnd` and `parA_gac_pair_ge_of_waypointEnd` are not refuted by
+  either counter-model. They read the lifted profile `lift π`, which charges only actions of the
+  menu, so the off-menu mechanism does not arise. In the sub-move-wait counter-model a component
+  weighs a move inside an event by its wait and the product does not. That makes the component
+  capabilities smaller, so it cannot break the bound (PE1) `≥`, and the laws `stateAt` and
+  `statesAt` read the times `t`, not the waits. They stay open. Each needs a coupling of the race
+  product with the pair of independent plays of the components, which is not in the library.
+- `parA_sync_round` and `parA_sync_gac` were not attempted. They need a simulation of the joint
+  events of the race through all the sub-moves of a round (the law of the next waypoint of `parA`
+  against that of `syncProd`).

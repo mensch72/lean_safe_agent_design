@@ -333,11 +333,11 @@ def par (σ₁ σ₂ : TickSit K) (μ : σ₁.S.M → σ₂.S.M) (κ : σ₂.S.M
 /-- **an admissible race product** (`notes/semi-markov-domain.md`, Sections 10 and 11.5): the
 clauses of the Tick domain at the witnesses of the product, the product profile a policy, and weak
 coverage at the start states with no pending draw and both components at start states
-(`parFreshStart`); not at every start state of the product (`TickSit.Adm` of the product), where
-it can fail (`TickExample.PendingExample`). Goal persistence alone does not give it at
-`parFreshStart` (`not_parAWeakOfPersistent`, `Trial/Parallel/TickProduct.lean`: a component can
-end at a terminal state inside an event); with `WaypointBeforeEnd` of both components it is
-stated (`parA_weak_of_persistent_of_waypointEnd`, open).
+(`parFreshStart`); not at every start state of the product (`TickSit.Adm` of the product), where it
+can fail (`TickExample.PendingExample`). Goal persistence alone does not give it at `parFreshStart`
+(`not_parAWeakOfPersistent`, `Trial/Parallel/TickProduct.lean`: a component can end at a terminal
+state inside an event); with `WaypointBeforeEnd` of both components it holds
+(`parA_weak_of_persistent_of_waypointEnd`, `SafeAgents/Power/Axioms/ParWeakCover.lean`).
 
 * `K`, `[Field K]`, `[LinearOrder K]`: the scalars, a field with a linear order (implicit)
 * `σ₁`, `σ₂`: the two situations

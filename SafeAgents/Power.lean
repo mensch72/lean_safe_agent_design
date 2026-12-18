@@ -152,3 +152,6 @@ import SafeAgents.Power.Axioms.SemiMarkovOps
 import SafeAgents.Power.Axioms.ParStaticCap
 import SafeAgents.Power.Axioms.ParDecidedGac
 import SafeAgents.Power.Axioms.ParDecidedCap
+import SafeAgents.Power.Axioms.ParWeakReach
+import SafeAgents.Power.Axioms.ParWeakSteps
+import SafeAgents.Power.Axioms.ParWeakCover

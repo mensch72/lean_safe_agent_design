@@ -3167,6 +3167,20 @@ realised, `Ψ δ_0 = 0` and a shift equation give the three forms) and its use o
 products with static components shift a sure law). (L4-SC) and (T8-SC) are not used. Open:
 whether one object meets all hypotheses of the six claims.
 
+**Wave 11, S3SG round 6 (18 December 2026): weak coverage of the race product under goal
+persistence.** `parA_weak_of_persistent_of_waypointEnd` (Tick) and its primed form (SemiMarkov)
+are proved with the statements unchanged and moved verbatim to
+`SafeAgents/Power/Axioms/ParWeakCover.lean`, with helpers in `ParWeakReach.lean` and
+`ParWeakSteps.lean`. A component state in its persistent goal that is not terminal has a positive
+reach probability, since by `WaypointBeforeEnd` the next waypoint move hits; an invariant per
+phase (`parSGPosInv`) holds at the fresh start and is kept by some charged move of the product
+(`parSG_par_step`); induction on the rank gives positivity. Still open, with no counter-model:
+`parA_pair_ge_of_carrier(')` (it needs a division-free form of the discounted values, since the
+factor `χ` may be 0), the three `…_of_waypointEnd` of `Trial/Parallel/Relations.lean` (they need
+a coupling of the race product with the pair of independent plays; neither the off-menu nor the
+sub-move-wait counter-model refutes them), `parA_sync_round` and `parA_sync_gac` (they need a
+simulation of joint events through the sub-moves of a round).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

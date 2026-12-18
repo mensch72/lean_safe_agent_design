@@ -139,7 +139,13 @@ Keep this file current: update it whenever the state changes, and push.
   done: the six `SMFirstTheoremLEv…` proved and moved (`SMFirstLEvClaim.lean`; abstract core
   `FirstLCore.lean`, gadget `SMFirstLGadget.lean`, static race laws `SMStaticLaw.lean`), no fresh
   variant needed, (L4-SC) and (T8-SC) not used; all 16 claims of `Trial/Power/SMLevels.lean`
-  settled; open: whether the hypotheses of the six L claims are met together.
+  settled; open: whether the hypotheses of the six L claims are met together. Done: S3SG round 6:
+  `parA_weak_of_persistent_of_waypointEnd(')` proved and moved (`ParWeakCover.lean`, helpers
+  `ParWeakReach.lean`, `ParWeakSteps.lean`; an invariant per phase, `parSGPosInv`, kept by one
+  charged move, and induction on the rank); still open, no counter-model:
+  `parA_pair_ge_of_carrier(')` (needs division-free discounted values), the three `…_of_waypointEnd`
+  of `Relations.lean` (need a coupling of the race with independent plays), `parA_sync_round`,
+  `parA_sync_gac` (need a simulation through the sub-moves of a round).
 - **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and

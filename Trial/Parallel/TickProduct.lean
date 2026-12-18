@@ -57,7 +57,8 @@ the first component's clock.
   sub-move ends at a terminal state stops the product in the middle of its event, and the other
   component can then reach nothing (counter-model in `parSGStuckCounter`, in
   `Trial/Parallel/StuckEvent.lean`).  The repairs, with `WaypointBeforeEnd` for both components:
-  `parA_weak_of_persistent_of_waypointEnd`, stated without proof; the two others are false.
+  `parA_weak_of_persistent_of_waypointEnd` (proved, in
+  `SafeAgents/Power/Axioms/ParWeakCover.lean`); the two others are false.
 * **False as stated** (ruling 112), wave 11, round 5: a goal label of component 1 outside the
   human's goal set has a believed policy that may leave the menu; the component weighs that move
   by its own wait, the product by the difference of the times (counter-model
@@ -183,7 +184,8 @@ draw and both components at start states.  At a start state with a pending draw 
 play in the middle of an event: the product is then terminal there and the other component never
 moves again (counter-model in `Trial/Parallel/StuckEvent.lean`); the statement formerly named
 `parA_weak_of_persistent`, unchanged; the repair, with every play of both components ending with a
-waypoint move, is `parA_weak_of_persistent_of_waypointEnd`, open.
+waypoint move, is `parA_weak_of_persistent_of_waypointEnd`, proved in
+`SafeAgents/Power/Axioms/ParWeakCover.lean`.
 
 It has no parameters.  The result is the proposition that quantifies over the original's arguments,
 in its order, with these roles (named as in the original):
@@ -235,57 +237,6 @@ def ParAWeakOfPersistent : Prop :=
     WeakCoverage W₁ H₁ π₁ humans₁ start₁ → WeakCoverage W₂ H₂ π₂ humans₂ start₂ →
     WeakCoverage (W₁.parZ W₂ μ κ t₁ τ₁ t₂ τ₂) (HumanModel.par μ κ H₁ H₂)
       (Profile.par S₁ S₂ κ π₁ π₂) humans₁ (parFreshStart start₁ start₂)
-
-/-- **weak coverage of the product under goal persistence**, at the start states with no pending
-draw and both components at start states.  At a start state with a pending draw it can fail
-(`TickExample.PendingExample`). Repaired: every play of both components ends with a waypoint move
-(the repair of `ParAWeakOfPersistent`).
-
-* `S₁`, `S₂`: the signatures of the two components
-* `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
-* `X₁`, `X₂`: the states of the two components
-* `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars form a linearly ordered
-  field; the race compares and subtracts times
-* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (the pending draws of
-  the race product)
-* `W₁`, `W₂`: the world models of the two components
-* `H₁`, `H₂`: the records of the two components, whose goal families are goal sets with volume
-* `r₁`, `r₂`: the robots of the two components
-* `humans₁`, `humans₂`: the counted humans of the two components
-* `start₁`, `start₂`: the start states of the two components
-* `t₁`, `τ₁`: the times and event times of component 1, integers (cast to `K` in `parZ`)
-* `t₂`, `τ₂`: the times and event times of component 2, integers (cast to `K` in `parZ`)
-* `μ`: the match in `S₂` of each mover of the product
-* `κ`: the owner in the product of each mover of `S₂`
-* `h₁`, `h₂`: the components are members of the Tick domain with these times (`IsTick`)
-* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
-* `hm`: every owner of a draw of `W₂` is matched back to itself (`ParMatched`)
-* `hr`: the robot is sent to the robot, `μ r₁ = r₂`
-* `hh`: the counted humans are sent to the counted humans in their order,
-  `humans₁.map μ = humans₂`
-* `hwe₁`, `hwe₂`: every play of each component ends with a waypoint move
-  (`WaypointBeforeEnd` of its form)
-* `hp₁`, `hp₂`: the goals of the counted humans are persistent in each component
-  (`GoalsPersistent`)
-* `π₁`, `π₂`: the own profiles of the two components
-* `hπ₁`, `hπ₂`: they are policies (`Profile.IsPolicy`)
-* `hw₁`, `hw₂`: weak coverage of each component at its start states under its profile
-  (`WeakCoverage`)
-
-The result is `WeakCoverage` of the product `W₁.parZ W₂ μ κ t₁ τ₁ t₂ τ₂`, the record
-`HumanModel.par μ κ H₁ H₂` and the profile `Profile.par S₁ S₂ κ π₁ π₂` for `humans₁` at the start
-states `parFreshStart start₁ start₂` (open, `sorry`). -/
-theorem parA_weak_of_persistent_of_waypointEnd (h₁ : IsTick W₁ H₁ r₁ humans₁ start₁ t₁ τ₁)
-    (h₂ : IsTick W₂ H₂ r₂ humans₂ start₂ t₂ τ₂) (hμ : GameSig.IsMatching S₁ S₂ μ κ)
-    (hm : W₂.toEventGameForm.ParMatched μ κ) (hr : μ r₁ = r₂) (hh : humans₁.map μ = humans₂)
-    (hwe₁ : W₁.toEventGameForm.WaypointBeforeEnd) (hwe₂ : W₂.toEventGameForm.WaypointBeforeEnd)
-    (hp₁ : GoalsPersistent W₁ H₁ humans₁) (hp₂ : GoalsPersistent W₂ H₂ humans₂)
-    {π₁ : Profile S₁ K} {π₂ : Profile S₂ K} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy)
-    (hw₁ : WeakCoverage W₁ H₁ π₁ humans₁ start₁) (hw₂ : WeakCoverage W₂ H₂ π₂ humans₂ start₂) :
-    WeakCoverage (W₁.parZ W₂ μ κ t₁ τ₁ t₂ τ₂) (HumanModel.par μ κ H₁ H₂)
-      (Profile.par S₁ S₂ κ π₁ π₂) humans₁ (parFreshStart start₁ start₂) := by
-  sorry
 
 /-- **a component without events**: if component 2 is at a terminal state, not later than
 component 1, the capability of a pair goal is component 1's capability times the indicator of
@@ -990,7 +941,8 @@ all states, the goal `s₁`) and component 2 (`world false 0`, start state `s₀
 states) are members of the Tick domain with persistent goals and weak coverage under `π₀`; in their
 product component 2 wins the race at `(s₀, s₀, fresh)` and stops in the middle of its event, where
 the product is terminal, so the pair goal has the capability 0 there (ruling 112).  The repair is
-`parA_weak_of_persistent_of_waypointEnd` (open).
+`parA_weak_of_persistent_of_waypointEnd` (proved, in
+`SafeAgents/Power/Axioms/ParWeakCover.lean`).
 
 It has no parameters; the result is `¬ ParAWeakOfPersistent`. -/
 theorem not_parAWeakOfPersistent : ¬ ParAWeakOfPersistent := by
