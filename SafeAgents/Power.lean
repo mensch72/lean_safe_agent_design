@@ -140,3 +140,5 @@ import SafeAgents.Power.Axioms.RoundSim
 import SafeAgents.Power.Axioms.TickOps
 import SafeAgents.Power.Axioms.SemiMarkovOps
 import SafeAgents.Power.Axioms.ParStaticCap
+import SafeAgents.Power.Axioms.ParDecidedGac
+import SafeAgents.Power.Axioms.ParDecidedCap

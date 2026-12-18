@@ -10,7 +10,9 @@ Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved t
 file, unchanged, to `SafeAgents/Models/Domains/Parallel/TickProduct.lean`; wave 11 moved the proved
 `parA_eventPersistent` to `SafeAgents/Models/Domains/Parallel/TickProductProof.lean`. What stays
 here: the theorems whose proofs are left as `sorry`, and the false statements `ParAIsTick`,
-`ParAWeakOfPersistent`, `ParADecidedCap` and `ParAPairGe` with their disproofs;
+`ParAWeakOfPersistent`, `ParADecidedCap`, `ParAPairGe`, `ParAStaticCap`,
+`ParADecidedCapOfWaypointEnd` and `ParAPairGeOfWaypointEnd` with their disproofs (the last three
+in `Trial/Parallel/OffMenu.lean`);
 `syncProd_isTick` was moved in wave 11 to
 `SafeAgents/Models/Domains/Parallel/SyncProductProof.lean`.
 
@@ -54,10 +56,21 @@ the first component's clock.
   `not_parAWeakOfPersistent`, `not_parADecidedCap` and `not_parAPairGe`: a component whose
   sub-move ends at a terminal state stops the product in the middle of its event, and the other
   component can then reach nothing (counter-model in `parSGStuckCounter`, in
-  `Trial/Parallel/StuckEvent.lean`).  The repairs, with `WaypointBeforeEnd` for both components,
-  are stated without proof: `parA_weak_of_persistent_of_waypointEnd`,
-  `parA_decided_cap_of_waypointEnd`, `parA_pair_ge_of_waypointEnd`.
-* Stated, without proof: `parA_static_cap` (a component without events).
+  `Trial/Parallel/StuckEvent.lean`).  The repairs, with `WaypointBeforeEnd` for both components:
+  `parA_weak_of_persistent_of_waypointEnd`, stated without proof; the two others are false.
+* **False as stated** (ruling 112), wave 11, round 5: a goal label of component 1 outside the
+  human's goal set has a believed policy that may leave the menu; the component weighs that move
+  by its own wait, the product by the difference of the times (counter-model
+  `parSGOffMenuCounter`, in `Trial/Parallel/OffMenu.lean`).  The statement formerly named
+  `parA_static_cap` (a component without events) is the proposition `ParAStaticCap`, disproved by
+  `not_parAStaticCap`; its repair, with the goal in the goal set, is `parA_static_cap_of_carrier`
+  (proved, in `SafeAgents/Power/Axioms/ParStaticCap.lean`).  The repairs formerly named
+  `parA_decided_cap_of_waypointEnd` and `parA_pair_ge_of_waypointEnd` are the propositions
+  `ParADecidedCapOfWaypointEnd` and `ParAPairGeOfWaypointEnd`, disproved by
+  `not_parADecidedCapOfWaypointEnd` and `not_parAPairGeOfWaypointEnd`; their repairs, with both
+  goals in the goal sets, are `parA_decided_cap_of_carrier` (proved, in
+  `SafeAgents/Power/Axioms/ParDecidedCap.lean`) and `parA_pair_ge_of_carrier` (stated without
+  proof).
 * *14 December 2026, ruling 58*: `IsTick` has the clause `unitWeights`; the products' records take
   the weights of the first component (`HumanModel.par_unitWeights`, `HumanModel.prod_unitWeights`),
   so `parA_isTick` (now `ParAIsTick`) and `syncProd_isTick` keep their form.
@@ -352,7 +365,7 @@ the other component never moves again (counter-model in `Trial/Parallel/StuckEve
 statement formerly named `parA_decided_cap`, unchanged; the repair, with every play of both
 components ending with a waypoint move, is `ParADecidedCapOfWaypointEnd` (formerly
 `parA_decided_cap_of_waypointEnd`), itself false; it is repaired further by
-`parA_decided_cap_of_carrier`, open).
+`parA_decided_cap_of_carrier`, proved in `SafeAgents/Power/Axioms/ParDecidedCap.lean`).
 
 It has no parameters.  The result is the proposition that quantifies over the original's arguments,
 in its order, with these roles (named as in the original):
@@ -432,7 +445,7 @@ components ends with a waypoint move (the repair of `ParADecidedCap`; disproved:
 believed policy leaves the menu: the component weighs that move by its own wait, the product by the
 difference of the times; counter-model in `Trial/Parallel/OffMenu.lean`; the statement formerly
 named `parA_decided_cap_of_waypointEnd`, unchanged; the repair, with both goals in the goal sets, is
-`parA_decided_cap_of_carrier`, open)
+`parA_decided_cap_of_carrier`, proved in `SafeAgents/Power/Axioms/ParDecidedCap.lean`)
 
 It has no parameters.  The result is the proposition that quantifies over the original's arguments,
 in its order, with these roles (named as in the original):
@@ -507,81 +520,6 @@ def ParADecidedCapOfWaypointEnd : Prop :=
         (g₁, g₂) (x₁, r, .fresh)
       = H₁.cap W₁.toEventGameForm (W₁.weight δ) π₁ h (fun _ _ => 0) g₁ x₁ *
         H₂.cap W₂.toEventGameForm (W₂.weight δ) π₂ (μ h) (fun _ _ => 0) g₂ r
-
-/-- **(PE2) on the Tick domain**: if component 2 is decided at once at `r` (its draws there have
-duration 0) and the next event of component 1 has duration 1, at the same time, the capabilities
-multiply, for every weight that gives the duration 0 the factor 1, repaired twice: every play of
-both components ends with a waypoint move, and both goals are in the goal sets (the repair of
-`ParADecidedCapOfWaypointEnd`)
-
-* `S₁`, `S₂`: the signatures of the two components
-* `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
-* `X₁`, `X₂`: the states of the two components
-* `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars form a linearly ordered
-  field; the race compares and subtracts times
-* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (the pending draws of
-  the race product)
-* `W₁`, `W₂`: the world models of the two components
-* `H₁`, `H₂`: the records of the two components, whose goal families are goal sets with volume
-* `r₁`, `r₂`: the robots of the two components
-* `humans₁`, `humans₂`: the counted humans of the two components
-* `start₁`, `start₂`: the start states of the two components
-* `t₁`, `τ₁`: the times and event times of component 1, integers (cast to `K` in `parZ`)
-* `t₂`, `τ₂`: the times and event times of component 2, integers (cast to `K` in `parZ`)
-* `μ`: the match in `S₂` of each mover of the product
-* `κ`: the owner in the product of each mover of `S₂`
-* `h₁`, `h₂`: the components are members of the Tick domain with these times (`IsTick`)
-* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
-* `hm`: every owner of a draw of `W₂` is matched back to itself (`ParMatched`)
-* `hr`: the robot is sent to the robot, `μ r₁ = r₂`
-* `hh`: the counted humans are sent to the counted humans in their order,
-  `humans₁.map μ = humans₂`
-* `hwe₁`, `hwe₂`: every play of each component ends with a waypoint move
-  (`WaypointBeforeEnd` of its form)
-* `π₁`, `π₂`: the own profiles of the two components
-* `hπ₁`, `hπ₂`: they are policies (`Profile.IsPolicy`)
-* `δ`: the weight of each law of waiting times
-* `hδ0`: `δ` gives the duration 0 the factor 1, `δ (WaitLaw.fixed 0) = 1`
-* `h`: the human
-* `hmem`: `h` is counted, `h ∈ humans₁`
-* `g₁`, `g₂`: the goal labels of `h` in component 1 and of `μ h` in component 2; the pair goal is
-  `(g₁, g₂)`
-* `tg₂`: the target states of `g₂`
-* `htg`: the goal `g₂` of `μ h` means reaching `tg₂` (`Meaning.reach`)
-* `x₁`: the state of component 1
-* `r`: the state of component 2 at which it is decided
-* `hr₂`: `W₂` is decided at once at `r` for `tg₂`, with `r` as the only instant state
-  (`DecidedAtOnce`)
-* `hr0`: every pre-event draw `(e, y)` charged by `W₂.pre r` has the event time `τ₂ y = t₂ r`
-  (duration 0)
-* `hx`: the two components are at the same time, `t₁ x₁ = t₂ r`
-* `hx₁`: every pre-event draw `(e, y)` charged by `W₁.pre x₁` has the event time
-  `τ₁ y = t₁ x₁ + 1`
-* `hg₁`: the goal `g₁` is in the goal set of `h` in component 1 (`carrier`)
-* `hg₂`: the goal `g₂` is in the goal set of `μ h` in component 2 (`carrier`)
-
-The result is the equation `C_h^(g₁, g₂)(x₁, r, fresh) = C_h^g₁(x₁) · C_(μ h)^g₂(r)`, with `C` the
-capability `HumanModel.cap` under the weights `weight δ` of the moves and the continuation value 0
-(open, `sorry`). -/
-theorem parA_decided_cap_of_carrier (h₁ : IsTick W₁ H₁ r₁ humans₁ start₁ t₁ τ₁)
-    (h₂ : IsTick W₂ H₂ r₂ humans₂ start₂ t₂ τ₂) (hμ : GameSig.IsMatching S₁ S₂ μ κ)
-    (hm : W₂.toEventGameForm.ParMatched μ κ) (hr : μ r₁ = r₂) (hh : humans₁.map μ = humans₂)
-    (hwe₁ : W₁.toEventGameForm.WaypointBeforeEnd) (hwe₂ : W₂.toEventGameForm.WaypointBeforeEnd)
-    {π₁ : Profile S₁ K} {π₂ : Profile S₂ K} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy)
-    (δ : WaitLaw K → K) (hδ0 : δ (WaitLaw.fixed 0) = 1) {h : S₁.M} (hmem : h ∈ humans₁)
-    (g₁ : Γ₁) (g₂ : Γ₂) {tg₂ : X₂ → Bool}
-    (htg : (H₂.goals (μ h)).meaning g₂ = Meaning.reach tg₂) {x₁ : X₁} {r : X₂}
-    (hr₂ : W₂.toEventGameForm.DecidedAtOnce (fun x => decide (x = r)) tg₂ r)
-    (hr0 : ∀ p, (W₂.pre r).Charges p → τ₂ p.2 = t₂ r) (hx : t₁ x₁ = t₂ r)
-    (hx₁ : ∀ p, (W₁.pre x₁).Charges p → τ₁ p.2 = t₁ x₁ + 1)
-    (hg₁ : (H₁.goals h).carrier g₁) (hg₂ : (H₂.goals (μ h)).carrier g₂) :
-    (HumanModel.par μ κ H₁ H₂).cap (W₁.parZ W₂ μ κ t₁ τ₁ t₂ τ₂).toEventGameForm
-        ((W₁.parZ W₂ μ κ t₁ τ₁ t₂ τ₂).weight δ) (Profile.par S₁ S₂ κ π₁ π₂) h (fun _ _ => 0)
-        (g₁, g₂) (x₁, r, .fresh)
-      = H₁.cap W₁.toEventGameForm (W₁.weight δ) π₁ h (fun _ _ => 0) g₁ x₁ *
-        H₂.cap W₂.toEventGameForm (W₂.weight δ) π₂ (μ h) (fun _ _ => 0) g₂ r := by
-  sorry
 
 /-- **(PE1) on the Tick domain**: for persistent goals, from a pair of states at the same time, the
 capability of the pair goal is at least the product of the capabilities, for every weight that gives
@@ -1074,7 +1012,7 @@ is decided at once at `s₀` with a draw of duration 0, and the next event of co
 duration 1; with the weight 1 of every move the pair's capability at `(s₀, s₀, fresh)` is 0, the
 product of the components' is 1 (ruling 112).  The repair is `ParADecidedCapOfWaypointEnd` (formerly
 `parA_decided_cap_of_waypointEnd`), itself false; it is repaired further by
-`parA_decided_cap_of_carrier` (open).
+`parA_decided_cap_of_carrier` (proved in `SafeAgents/Power/Axioms/ParDecidedCap.lean`).
 
 It has no parameters; the result is `¬ ParADecidedCap`. -/
 theorem not_parADecidedCap : ¬ ParADecidedCap := by

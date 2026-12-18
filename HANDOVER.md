@@ -120,7 +120,16 @@ Keep this file current: update it whenever the state changes, and push.
   (`SMSuffPMeanC01.lean`); `SMFirstTheoremPWeighted` false under Q1 and Q3
   (`Trial/Power/SMCounterP4.lean`); open: the hypotheses of the (C01) variants of the sum forms.
   Pitfall: `tools/browser/build.py` takes `/tmp/lean.lock` itself; never run it under
-  `flock /tmp/lean.lock` (it deadlocks and blocks every Lean run).
+  `flock /tmp/lean.lock` (it deadlocks and blocks every Lean run). Done: S3SG round 5:
+  `parA_static_cap(')`, `parA_decided_cap_of_waypointEnd(')`, `parA_pair_ge_of_waypointEnd(')` false
+  (a goal outside the goal set lets the believed policy leave the menu;
+  `Trial/Parallel/OffMenu.lean`), repaired with the goals in the goal sets
+  (`…_static_cap_of_carrier(')`, `…_decided_cap_of_carrier(')` proved, `ParStaticCap.lean`,
+  `ParDecidedCap.lean`); `parA_gac_decided_of_waypointEnd` false (a move inside an event with a
+  wait; `SubMoveWait.lean`), repaired by `parA_gac_decided_of_subNoWait` (proved,
+  `ParDecidedGac.lean`); open: `parA_pair_ge_of_carrier(')`,
+  `…_weak_of_persistent_of_waypointEnd(')`, three `…_of_waypointEnd` of `Relations.lean`,
+  `parA_sync_round`, `parA_sync_gac`.
 - **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and

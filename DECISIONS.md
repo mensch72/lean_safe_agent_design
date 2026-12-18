@@ -3123,6 +3123,22 @@ hypotheses of `SMFirstTheoremPMeanC01` and `…PMeanNonnegC01` are met by the ta
 (`SMPMeanC01.exists_axiomsPMeanC01`). Open: whether those of `SMFirstTheoremPSumC01` and
 `…PWeightedScaleC01` are met together (plain (P4a) for the aggregate on `tameC`).
 
+**Wave 11, S3SG round 5 (18 December 2026): two more ways the race product differs from its
+components.** First, a goal label outside the human's goal set: its believed policy may charge
+actions off the menu, the component weighs such a move by its own wait, the race product by the
+difference of the times. So `parA_static_cap(')`, `parA_decided_cap_of_waypointEnd(')` and
+`parA_pair_ge_of_waypointEnd(')` are false; they stand as closed claims with disproofs
+(`Trial/Parallel/OffMenu.lean`). The repairs with the goals in the goal sets,
+`parA_static_cap_of_carrier(')` and `parA_decided_cap_of_carrier(')`, are proved
+(`SafeAgents/Power/Axioms/ParStaticCap.lean`, `ParDecidedCap.lean`); `parA_pair_ge_of_carrier(')`
+is open. Second, `TimeInState` lets a move inside an event keep the time while it has a wait,
+which the race product drops: `parA_gac_decided_of_waypointEnd` is false
+(`Trial/Parallel/SubMoveWait.lean`), repaired by `parA_gac_decided_of_subNoWait` (no wait inside an
+event of component 1; proved, `ParDecidedGac.lean`). Open: `parA_pair_ge_of_carrier(')`,
+`parA_weak_of_persistent_of_waypointEnd(')`, `parA_stateAt_prod_of_waypointEnd`,
+`parA_statesAt_prod_of_waypointEnd`, `parA_gac_pair_ge_of_waypointEnd`, `parA_sync_round`,
+`parA_sync_gac`.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

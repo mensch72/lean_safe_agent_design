@@ -16,12 +16,13 @@ capability of a pair goal there is that of component 1's goal, times the indicat
 * The draws, landings and moves of the product at the phases `fresh` and `in₁ none`
   (`parSG_pre_static`, `parSG_land_in₁`, `parSG_expect_moveLaw_static`), and the closed policies at
   an event of component 1 (`parSG_closeWith_inl`).
-* The capability below `(x₁, x₂, fresh)` is that below `x₁` in component 1
-  (`parA_gacBelow_static`).
+* The capability below `(x₁, x₂, φ)`, for `φ` = `fresh` or `in₁ none`, is that below `x₁` in
+  component 1 (`parSG_gacBelow_static_phase`, `parA_gacBelow_static`), with the time along a move
+  (`parSG_time_le`) and the hits of the lifted moves (`parSG_hit_lift`).
 * The repairs of the statements formerly named `parA_static_cap` and `parA_static_cap'` (false as
-  stated, ruling 112; `Trial/Parallel/TickProduct.lean` and `Trial/Parallel/SemiMarkovProduct.lean`):
-  `parA_static_cap_of_carrier` and `parA_static_cap_of_carrier'`, with the goal of component 1 in
-  the human's goal set.
+  stated, ruling 112; `Trial/Parallel/TickProduct.lean` and
+  `Trial/Parallel/SemiMarkovProduct.lean`): `parA_static_cap_of_carrier` and
+  `parA_static_cap_of_carrier'`, with the goal of component 1 in the human's goal set.
 -/
 
 namespace SafeAgents
@@ -92,6 +93,35 @@ theorem parSG_rankRec_sim (G : EventGameForm S X K D) (G' : EventGameForm S' X' 
       rw [hk, ih _ hZ, hp]
 
 end Sim
+
+/-! ### Times along a move -/
+
+section Time
+
+variable {S : GameSig} {X K D : Type} [Ring K] [LinearOrder K]
+
+/-- **The time does not decrease along a move**, for event times and a time in the states.
+
+* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
+* `[Ring K]`, `[LinearOrder K]`: the differences and the order of times
+* `G`: the event game form
+* `fixed`: the law of a fixed duration
+* `t`, `τ`: the times and the event times
+* `hti`: the time `t` is in the states of `G` (`TimeInState`)
+* `hev`: `t` and `τ` are event times of `G`
+* `m`: the move
+* `hm`: `m` is a move of `G`
+
+The result is `t m.src ≤ t m.dst`. -/
+theorem parSG_time_le {G : EventGameForm S X K D} {fixed : K → D} {t τ : X → K}
+    (hti : G.TimeInState fixed t) (hev : G.EventTimes t τ) {m : Move S X} (hm : G.IsMove m) :
+    t m.src ≤ t m.dst := by
+  by_cases hw : G.wp m.e m.y = true
+  · rw [hev.land_time m hm hw]
+    exact hev.not_past m.src (m.e, m.y) hm.1
+  · rw [(hti m hm).2 (by simpa using hw)]
+
+end Time
 
 /-! ### The race product at the phases `fresh` and `in₁ none` -/
 
@@ -183,6 +213,26 @@ def parSGLift (x₂ : X₂) (φ : ParPhase S₁.E X₁ S₂.E X₂) (m : Move S�
     Move (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂) :=
   ⟨(m.src, x₂, φ), Sum.inl m.e, (m.y, x₂, .in₁ none), Sum.inl m.a,
     (m.dst, x₂, if G₁.wp m.e m.y then .fresh else .in₁ none)⟩
+
+/-- **The hit of a lifted move of component 1 is that of the move**, for a target of the product
+that reads component 1's state when component 2 stands at `x₂`.
+
+* `S₁`, `S₂`, `X₁`, `X₂`, `K`, `D`: as in `parSG_pre_static`
+* `[Ring K]`, `[LinearOrder K]`, `[DecidableEq X₁]`, `[DecidableEq X₂]`, `[NoWait D]`: as in
+  `parA`
+* `G₁`, `G₂`, `μ`, `κ`, `fixed`, `t₁`, `τ₁`, `t₂`, `τ₂`: the data of `parA`
+* `g'`, `g`: the targets of the product and of component 1
+* `x₂`: the state of component 2
+* `hg`: the product's target at `(v, x₂, φ)` is `g v`
+* `φ`: the phase of the source
+* `m`: the move of component 1
+
+The result is `hit g'` of `parSGLift G₁ κ x₂ φ m` in the product equal to `hit g` of `m`. -/
+theorem parSG_hit_lift (g' : ParState S₁ S₂ X₁ X₂ → Bool) (g : X₁ → Bool) (x₂ : X₂)
+    (hg : ∀ v φ, g' (v, x₂, φ) = g v) (φ : ParPhase S₁.E X₁ S₂.E X₂) (m : Move S₁ X₁) :
+    (G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).hit g' (parSGLift G₁ κ x₂ φ m) = G₁.hit g m := by
+  show (G₁.wp m.e m.y && !false && g' (m.dst, x₂, _)) = (G₁.wp m.e m.y && g m.dst)
+  rw [hg, Bool.not_false, Bool.and_true]
 
 /-- **The moves of the product from `fresh` or `in₁ none`, when component 2 has ended, are the
 lifted moves of component 1**, for an expectation, when the product's state policy at the events
@@ -302,6 +352,94 @@ theorem parSG_weight_lift (hti : G₁.TimeInState fixed t₁) (hev : G₁.EventT
     rw [(hti m hm).1 hw, max_eq_left ht, max_eq_left (ht.trans hle)]
     rfl
 
+/-- **The capability below `(x₁, x₂, φ)` when component 2 has ended is that below `x₁` in
+component 1**, for the phases `φ` = `fresh` and `in₁ none`, when component 2's time is not after
+component 1's, the product's state policy at the events of component 1 is component 1's, which
+charges actions of the menu only, and the target and the continuation value of the product read
+component 1's state there.
+
+* `S₁`, `S₂`, `X₁`, `X₂`, `K`, `D`: as in `parSG_pre_static`
+* `[Ring K]`, `[LinearOrder K]`, `[DecidableEq X₁]`, `[DecidableEq X₂]`, `[NoWait D]`: as in
+  `parA`
+* `G₁`, `G₂`, `μ`, `κ`, `fixed`, `t₁`, `τ₁`, `t₂`, `τ₂`: the data of `parA`
+* `hR₁`: `G₁` obeys the rank law
+* `hti`: the time `t₁` is in the states of `G₁` (`TimeInState`)
+* `hev`: `t₁` and `τ₁` are event times of `G₁`
+* `hsub`: a move of `G₁` inside an event has no wait
+* `δ`: the weight of each law of waiting times
+* `σ'`: the state policy of the product
+* `σ`: the state policy of component 1
+* `hσ`: `σ` charges actions of the menu only
+* `x₂`: the state of component 2
+* `hx₂`: `x₂` is terminal in `G₂`
+* `hpol`: at an event of component 1 at the phase `in₁ none`, `σ'` is `σ` carried by `inl`
+* `g'`, `g`: the targets of the product and of component 1
+* `hg`: the product's target at `(v, x₂, φ)` is `g v`
+* `cont'`, `cont`: the continuation values of the product and of component 1
+* `hcont`: the product's continuation value at `(v, x₂, φ)` is `cont v`
+* `x₁`: the state of component 1
+* `φ`: the phase
+* `hφ`: `φ` is `fresh` or `in₁ none`
+* `ht`: `t₂ x₂ ≤ t₁ x₁`
+
+The result is `gacBelow` of the product at `(x₁, x₂, φ)` with the weights `weight δ` equal to
+`gacBelow` of `G₁` at `x₁`. -/
+theorem parSG_gacBelow_static_phase (hR₁ : G₁.RankLaw) (hti : G₁.TimeInState fixed t₁)
+    (hev : G₁.EventTimes t₁ τ₁)
+    (hsub : ∀ m, G₁.IsMove m → G₁.wp m.e m.y = false → G₁.hold m = NoWait.noWait)
+    (δ : D → K) (σ' : StatePolicy (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂) K)
+    (σ : StatePolicy S₁ X₁ K) (hσ : σ.OnMenu G₁) {x₂ : X₂} (hx₂ : G₂.isTerminal x₂ = true)
+    (hpol : ∀ e y, σ' (Sum.inl e) (y, x₂, .in₁ none) = (σ e y).map Sum.inl)
+    (g' : ParState S₁ S₂ X₁ X₂ → Bool) (g : X₁ → Bool) (hg : ∀ v φ, g' (v, x₂, φ) = g v)
+    (cont' : ParState S₁ S₂ X₁ X₂ → K) (cont : X₁ → K) (hcont : ∀ v φ, cont' (v, x₂, φ) = cont v)
+    (x₁ : X₁) (φ : ParPhase S₁.E X₁ S₂.E X₂) (hφ : φ = .fresh ∨ φ = .in₁ none)
+    (ht : t₂ x₂ ≤ t₁ x₁) :
+    (G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).gacBelow ((G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).weight δ) σ'
+        g' cont' (x₁, x₂, φ)
+      = G₁.gacBelow (G₁.weight δ) σ g cont x₁ := by
+  set G' := G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂ with hG'
+  let Z : ParState S₁ S₂ X₁ X₂ → Prop := fun z =>
+    z.2.1 = x₂ ∧ (z.2.2 = .fresh ∨ z.2.2 = .in₁ none) ∧ t₂ x₂ ≤ t₁ z.1
+  have hZ : ∀ z, Z z → z = (z.1, x₂, z.2.2) := by
+    rintro ⟨u, v, φ⟩ ⟨rfl, -, -⟩
+    rfl
+  have hsim := parSG_rankRec_sim G₁ G' σ σ' (fun m => G₁.weight δ m • if G₁.hit g m then 1 else 0)
+    (fun m => G'.weight δ m • if G'.hit g' m then 1 else 0)
+    (fun m => G₁.weight δ m * if G₁.hit g m then 0 else 1)
+    (fun m => G'.weight δ m * if G'.hit g' m then 0 else 1) cont cont' Z Prod.fst
+    (fun z => parSGLift G₁ κ x₂ z.2.2)
+    (fun z hz => by
+      rw [hZ z hz]
+      simp only [EventGameForm.isTerminal, hG']
+      rw [parSG_pre_static G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hx₂ z.1 z.2.2 hz.2.1]
+      simp [FinDist.map])
+    (fun z hz => by rw [hZ z hz, hcont])
+    (fun z hz f => by
+      rw [hZ z hz]
+      exact parSG_expect_moveLaw_static G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hx₂ σ' σ hpol z.1 z.2.2
+        hz.2.1 f)
+    (fun z hz m hm => by
+      obtain ⟨hsrc, hmv, -⟩ := G₁.moveLaw_charges hσ hm
+      have ht' : t₂ x₂ ≤ t₁ m.src := hsrc ▸ hz.2.2
+      have hw : G'.weight δ (parSGLift G₁ κ x₂ z.2.2 m) = G₁.weight δ m :=
+        parSG_weight_lift G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hti hev hsub δ x₂ z.2.2 hz.2.1 m hmv ht'
+      have hh : G'.hit g' (parSGLift G₁ κ x₂ z.2.2 m) = G₁.hit g m :=
+        parSG_hit_lift G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ g' g x₂ hg z.2.2 m
+      refine ⟨⟨rfl, ?_, ht'.trans (parSG_time_le hti hev hmv)⟩, rfl, ?_, ?_⟩
+      · simp only [parSGLift]
+        split_ifs <;> simp
+      · simp only [hw, hh]
+      · simp only [hw, hh])
+  have hz₀ : Z (x₁, x₂, φ) := ⟨rfl, hφ, ht⟩
+  unfold EventGameForm.gacBelow EventGameForm.linValue linSolve rankFix
+  rw [hsim _ _ hz₀]
+  have hk := (G₁.linKernel_rankDecreasing hR₁ σ hσ
+    fun m => G₁.weight δ m * if G₁.hit g m then 0 else 1).toKern
+  refine rankRec_stable (linStep_local hk _) 0 _ _ x₁ ?_ (Nat.lt_succ_self _)
+  rcases hφ with rfl | rfl <;>
+  · show G₁.rank x₁ < G₁.rank x₁ + G₂.rank x₂ + 1
+    omega
+
 /-- **The capability below `(x₁, x₂, fresh)` when component 2 has ended is that below `x₁` in
 component 1**, when component 2's time is not after component 1's, the product's state policy at
 the events of component 1 is component 1's, which charges actions of the menu only, and the
@@ -342,57 +480,9 @@ theorem parA_gacBelow_static (hR₁ : G₁.RankLaw) (hti : G₁.TimeInState fixe
     (x₁ : X₁) (ht : t₂ x₂ ≤ t₁ x₁) :
     (G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).gacBelow ((G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).weight δ) σ'
         g' cont' (x₁, x₂, .fresh)
-      = G₁.gacBelow (G₁.weight δ) σ g cont x₁ := by
-  set G' := G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂ with hG'
-  let Z : ParState S₁ S₂ X₁ X₂ → Prop := fun z =>
-    z.2.1 = x₂ ∧ (z.2.2 = .fresh ∨ z.2.2 = .in₁ none) ∧ t₂ x₂ ≤ t₁ z.1
-  have hZ : ∀ z, Z z → z = (z.1, x₂, z.2.2) := by
-    rintro ⟨u, v, φ⟩ ⟨rfl, -, -⟩
-    rfl
-  have hhit : ∀ (gg' : ParState S₁ S₂ X₁ X₂ → Bool) (gg : X₁ → Bool),
-      (∀ v φ, gg' (v, x₂, φ) = gg v) → ∀ φ m,
-      G'.hit gg' (parSGLift G₁ κ x₂ φ m) = G₁.hit gg m := by
-    intro gg' gg hgg φ m
-    show (G₁.wp m.e m.y && !false && gg' (m.dst, x₂, _)) = (G₁.wp m.e m.y && gg m.dst)
-    rw [hgg, Bool.not_false, Bool.and_true]
-  have hsim := parSG_rankRec_sim G₁ G' σ σ' (fun m => G₁.weight δ m • if G₁.hit g m then 1 else 0)
-    (fun m => G'.weight δ m • if G'.hit g' m then 1 else 0)
-    (fun m => G₁.weight δ m * if G₁.hit g m then 0 else 1)
-    (fun m => G'.weight δ m * if G'.hit g' m then 0 else 1) cont cont' Z Prod.fst
-    (fun z => parSGLift G₁ κ x₂ z.2.2)
-    (fun z hz => by
-      rw [hZ z hz]
-      simp only [EventGameForm.isTerminal, hG']
-      rw [parSG_pre_static G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hx₂ z.1 z.2.2 hz.2.1]
-      simp [FinDist.map])
-    (fun z hz => by rw [hZ z hz, hcont])
-    (fun z hz f => by
-      rw [hZ z hz]
-      exact parSG_expect_moveLaw_static G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hx₂ σ' σ hpol z.1 z.2.2
-        hz.2.1 f)
-    (fun z hz m hm => by
-      obtain ⟨hsrc, hmv, -⟩ := G₁.moveLaw_charges hσ hm
-      have hle : t₁ m.src ≤ t₁ m.dst := by
-        by_cases hw : G₁.wp m.e m.y = true
-        · rw [hev.land_time m hmv hw]
-          exact hev.not_past m.src (m.e, m.y) hmv.1
-        · rw [(hti m hmv).2 (by simpa using hw)]
-      have ht' : t₂ x₂ ≤ t₁ m.src := hsrc ▸ hz.2.2
-      have hw : G'.weight δ (parSGLift G₁ κ x₂ z.2.2 m) = G₁.weight δ m :=
-        parSG_weight_lift G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hti hev hsub δ x₂ z.2.2 hz.2.1 m hmv ht'
-      refine ⟨⟨rfl, ?_, ht'.trans hle⟩, rfl, ?_, ?_⟩
-      · simp only [parSGLift]
-        split_ifs <;> simp
-      · simp only [hw, hhit g' g hg]
-      · simp only [hw, hhit g' g hg])
-  have hz₀ : Z (x₁, x₂, .fresh) := ⟨rfl, Or.inl rfl, ht⟩
-  unfold EventGameForm.gacBelow EventGameForm.linValue linSolve rankFix
-  rw [hsim _ _ hz₀]
-  have hk := (G₁.linKernel_rankDecreasing hR₁ σ hσ
-    fun m => G₁.weight δ m * if G₁.hit g m then 0 else 1).toKern
-  refine rankRec_stable (linStep_local hk _) 0 _ _ x₁ ?_ (Nat.lt_succ_self _)
-  show G₁.rank x₁ < G₁.rank x₁ + G₂.rank x₂ + 1
-  omega
+      = G₁.gacBelow (G₁.weight δ) σ g cont x₁ :=
+  parSG_gacBelow_static_phase G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hR₁ hti hev hsub δ σ' σ hσ hx₂ hpol g' g
+    hg cont' cont hcont x₁ .fresh (Or.inl rfl) ht
 
 end Static
 

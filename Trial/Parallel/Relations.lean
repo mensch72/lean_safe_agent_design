@@ -7,8 +7,8 @@ import Trial.Parallel.StuckEvent
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Models/Domains/Parallel/Relations.lean`. What stays here: the
-theorems whose proofs are left as `sorry`, and (wave 11) four false statements with their
-disproofs and their repairs.
+theorems whose proofs are left as `sorry`, and (wave 11) five false statements, with the
+disproofs of the first four and the repairs.
 
 Specification: `notes/parallel-evolution.md`, Sections 1.3, 4 and 5, with ties by ruling 55: the
 events of two members of the Round domain with equal horizons tie at every round, so every event
@@ -36,8 +36,14 @@ of the product is one joint event of a round of each component, and only its end
   `Trial/Parallel/StuckEvent.lean`) has a component whose play ends with a sub-move: the product
   is terminal in the middle of that component's event, and the other component never moves again.
   The repairs add `WaypointBeforeEnd` of both forms: `parA_stateAt_prod_of_waypointEnd`,
-  `parA_statesAt_prod_of_waypointEnd`, `parA_gac_pair_ge_of_waypointEnd`,
-  `parA_gac_decided_of_waypointEnd` (stated, without proof).
+  `parA_statesAt_prod_of_waypointEnd`, `parA_gac_pair_ge_of_waypointEnd` (stated, without
+  proof), and the repair formerly named `parA_gac_decided_of_waypointEnd`.
+* **False as stated** (ruling 112, wave 11, round 5): that repair of (PE2) is the proposition
+  `ParAGacDecidedOfWaypointEnd`, disproved by `not_parAGacDecidedOfWaypointEnd`: a move of
+  component 1 inside an event may have a wait (the time in the state does not ask it to have none),
+  which the component weighs and the product does not (counter-model `parSGSubWaitCounter`, in
+  `Trial/Parallel/SubMoveWait.lean`).  The repair, with no wait inside the events of component 1,
+  is `parA_gac_decided_of_subNoWait`, proved in `SafeAgents/Power/Axioms/ParDecidedGac.lean`.
 -/
 
 namespace SafeAgents
@@ -489,7 +495,9 @@ draws there have duration 0) and component 1 has no event at the time of the sta
 capabilities multiply (disproved: `not_parAGacDecided`, with the counter-model of
 `not_parAGacPairGe`, whose component 2 is decided at once at its start; the statement formerly
 named `parA_gac_decided`, unchanged; the repair, with every play of both components ending with a
-waypoint move, is `parA_gac_decided_of_waypointEnd`, open).
+waypoint move, is `ParAGacDecidedOfWaypointEnd` (formerly `parA_gac_decided_of_waypointEnd`),
+itself false; it is repaired further by `parA_gac_decided_of_subNoWait`, proved in
+`SafeAgents/Power/Axioms/ParDecidedGac.lean`).
 
 It has no parameters.  The result is the proposition that quantifies over the original's
 arguments, in its order, with these roles:
@@ -543,7 +551,15 @@ def ParAGacDecided : Prop :=
 /-- **(PE2) on the product with pending draws, repaired**: if component 2 is decided at once at
 `r` (its draws there have duration 0), component 1 has no event at the time of the start, and every
 play of both components ends with a waypoint move, the capabilities multiply (the repair of
-`ParAGacDecided`)
+`ParAGacDecided`; disproved: `not_parAGacDecidedOfWaypointEnd`, with a move of component 1 inside
+an event whose wait is not "no wait": the component weighs it by its wait, the product, whose
+waits inside an event are no wait, by 1; counter-model in `Trial/Parallel/SubMoveWait.lean`; the
+statement formerly named `parA_gac_decided_of_waypointEnd`, unchanged; the repair, with no wait
+inside the events of component 1, is `parA_gac_decided_of_subNoWait`, proved in
+`SafeAgents/Power/Axioms/ParDecidedGac.lean`).
+
+It has no parameters.  The result is the proposition that quantifies over the original's
+arguments, in its order, with these roles (named as in the original):
 
 * `S₁`, `S₂`: the signatures of the two components
 * `X₁`, `X₂`: the states of the two components
@@ -570,24 +586,26 @@ play of both components ends with a waypoint move, the capabilities multiply (th
 * `hx₁`: every draw at `x₁` has an event time after `t₁ x₁`
 * `ω`: the discount rate
 
-The result is `GAC(g₁ ∧ g₂, (x₁, r, fresh)) = GAC₁(g₁, x₁) · GAC₂(g₂, r)`, GAC as in
-`parA_gac_pair_ge_of_waypointEnd` (open, `sorry`). -/
-theorem parA_gac_decided_of_waypointEnd (hμ : GameSig.IsMatching S₁ S₂ μ κ)
-    (hm : EventGameForm.ParMatched G₂ μ κ) (hG₁ : G₁.WF) (hG₂ : G₂.WF)
-    (hwe₁ : G₁.WaypointBeforeEnd) (hwe₂ : G₂.WaypointBeforeEnd)
-    (ht₁ : G₁.TimeInState WaitLaw.fixed t₁) (ht₂ : G₂.TimeInState WaitLaw.fixed t₂)
-    (he₁ : G₁.EventTimes t₁ τ₁) (he₂ : G₂.EventTimes t₂ τ₂) {π₁ : Profile S₁ ℝ}
-    {π₂ : Profile S₂ ℝ} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy) (g₁ : X₁ → Bool) {g₂ : X₂ → Bool}
-    {r : X₂} (hr : G₂.DecidedAtOnce (fun x => decide (x = r)) g₂ r)
-    (hr0 : ∀ p, (G₂.pre r).Charges p → τ₂ p.2 = t₂ r) {x₁ : X₁} (hx : t₁ x₁ = t₂ r)
-    (hx₁ : ∀ p, (G₁.pre x₁).Charges p → t₁ x₁ < τ₁ p.2) (ω : ℝ) :
+and says `GAC(g₁ ∧ g₂, (x₁, r, fresh)) = GAC₁(g₁, x₁) · GAC₂(g₂, r)`, GAC as in
+`parA_gac_pair_ge_of_waypointEnd`. -/
+def ParAGacDecidedOfWaypointEnd : Prop :=
+  ∀ {S₁ S₂ : GameSig} {X₁ X₂ : Type} [DecidableEq X₁] [DecidableEq X₂]
+    {G₁ : EventGameForm S₁ X₁ ℝ} {G₂ : EventGameForm S₂ X₂ ℝ} {μ : S₁.M → S₂.M}
+    {κ : S₂.M → S₁.M} {t₁ τ₁ : X₁ → ℝ} {t₂ τ₂ : X₂ → ℝ},
+    GameSig.IsMatching S₁ S₂ μ κ → EventGameForm.ParMatched G₂ μ κ → G₁.WF → G₂.WF →
+    G₁.WaypointBeforeEnd → G₂.WaypointBeforeEnd →
+    G₁.TimeInState WaitLaw.fixed t₁ → G₂.TimeInState WaitLaw.fixed t₂ →
+    G₁.EventTimes t₁ τ₁ → G₂.EventTimes t₂ τ₂ → ∀ {π₁ : Profile S₁ ℝ} {π₂ : Profile S₂ ℝ},
+    π₁.IsPolicy → π₂.IsPolicy → ∀ (g₁ : X₁ → Bool) {g₂ : X₂ → Bool} {r : X₂},
+    G₂.DecidedAtOnce (fun x => decide (x = r)) g₂ r →
+    (∀ p, (G₂.pre r).Charges p → τ₂ p.2 = t₂ r) → ∀ {x₁ : X₁}, t₁ x₁ = t₂ r →
+    (∀ p, (G₁.pre x₁).Charges p → t₁ x₁ < τ₁ p.2) → ∀ (ω : ℝ),
     (G₁.parA G₂ μ κ WaitLaw.fixed t₁ τ₁ t₂ τ₂).gac
         ((G₁.parA G₂ μ κ WaitLaw.fixed t₁ τ₁ t₂ τ₂).weight (WaitLaw.discount ω (expFactor ω)))
         ((G₁.parA G₂ μ κ WaitLaw.fixed t₁ τ₁ t₂ τ₂).lift (Profile.par S₁ S₂ κ π₁ π₂))
         (fun x => g₁ x.1 && g₂ x.2.1) (fun _ => 0) (x₁, r, .fresh)
       = G₁.gac (G₁.weight (WaitLaw.discount ω (expFactor ω))) (G₁.lift π₁) g₁ (fun _ => 0) x₁ *
-        G₂.gac (G₂.weight (WaitLaw.discount ω (expFactor ω))) (G₂.lift π₂) g₂ (fun _ => 0) r := by
-  sorry
+        G₂.gac (G₂.weight (WaitLaw.discount ω (expFactor ω))) (G₂.lift π₂) g₂ (fun _ => 0) r
 
 end Capabilities
 
@@ -658,7 +676,9 @@ open parSGStuckCounter in
 decided at once at `s₀` for the goal of all states, its draw there has the duration 0, and the draw
 of component 1 at `s₀` has the event time 1; with the goal `s₁` of component 1 and `ω = 0` the
 product's capability at `(s₀, s₀, fresh)` is 0, the product of the components' is 1 (ruling 112).
-The repair is `parA_gac_decided_of_waypointEnd` (open).
+The repair is `ParAGacDecidedOfWaypointEnd` (formerly
+`parA_gac_decided_of_waypointEnd`), itself false; it is repaired further by
+`parA_gac_decided_of_subNoWait` (proved in `SafeAgents/Power/Axioms/ParDecidedGac.lean`).
 
 It has no parameters; the result is `¬ ParAGacDecided`. -/
 theorem not_parAGacDecided : ¬ ParAGacDecided := by

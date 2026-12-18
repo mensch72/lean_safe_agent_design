@@ -1007,3 +1007,50 @@ Still open:
   statement may hinge on goal labels outside the carrier, whose conditional policies need not be on
   the menu, and on the fuel of `linSolve`, which is larger in the product.
 - `parA_sync_round` and `parA_sync_gac`, which were not attempted.
+
+**Status (18 December 2026, wave 11, S3SG round 5).** Verdicts on the statements left open in
+round 4 (ruling 112):
+
+- `parA_static_cap` and `parA_static_cap'` are false as stated (`ParAStaticCap`,
+  `ParAStaticCap'`; disproofs `not_parAStaticCap`, `not_parAStaticCap'` in the new trial file
+  `Trial/Parallel/OffMenu.lean`). For a goal label of component 1 outside the human's goal set,
+  the believed policy may charge actions off the menu. A move with such an action may have any
+  wait in the component, while the race product gives it the wait that the times give. The
+  repairs `parA_static_cap_of_carrier` and `parA_static_cap_of_carrier'` add that the goal is in
+  the goal set. They are proved in `SafeAgents/Power/Axioms/ParStaticCap.lean` by a
+  simulation of the two linear systems along the fuel of their recursion (`parSG_rankRec_sim`,
+  `parSG_gacBelow_static_phase`).
+- On the Tick and SemiMarkov domains the repairs `parA_decided_cap_of_waypointEnd(')` and
+  `parA_pair_ge_of_waypointEnd(')` are false for the same reason. They are closed as
+  `ParADecidedCapOfWaypointEnd(')` and `ParAPairGeOfWaypointEnd(')`, with their disproofs in
+  `OffMenu.lean`. The further repairs add that both goals are in the goal sets.
+  `parA_decided_cap_of_carrier` and `parA_decided_cap_of_carrier'` are proved in the new library
+  file `SafeAgents/Power/Axioms/ParDecidedCap.lean`. `parA_pair_ge_of_carrier(')` are stated
+  without proof.
+- In `Trial/Parallel/Relations.lean` the repair `parA_gac_decided_of_waypointEnd` is false
+  (`ParAGacDecidedOfWaypointEnd`; disproof `not_parAGacDecidedOfWaypointEnd` in the new trial file
+  `Trial/Parallel/SubMoveWait.lean`). `TimeInState` lets a move inside an event keep the time
+  while it has a wait, and the race product gives such a move no wait. The further repair
+  `parA_gac_decided_of_subNoWait` asks the moves of component 1 inside an event to have no wait.
+  It is proved in the new library file `SafeAgents/Power/Axioms/ParDecidedGac.lean`.
+
+The proof of (PE2) at `(x₁, r, fresh)` follows the race. Component 2 is decided at once at `r` and
+its draw there has duration 0, so it wins the race against component 1's later draw, which is
+stored. Component 2 then lands at a terminal state at no cost of time. The product next starts the
+stored draw and runs the plays of component 1 with component 2 standing still. The core is
+`parSG_gac_decided`, which holds for every state policy of the product on the menu that is the
+component's state policy at the component's events. For the closed policy of a pair goal,
+`parSG_gac_decided_closeWith` does two things. At the draws of the product, whose owners of
+component 2 are matched back to themselves (`ParMatched`), the policy is the image of the
+components' closed policies (`parSG_closeWith_inl`, `parSG_closeWith_inr`). Elsewhere it may leave
+the menu, so it is replaced by its part on the menu (`parSGMenuPart`), which has the same
+capabilities because capabilities read a state policy only at the draws (`parSG_gac_congr`).
+
+Still open:
+
+- `parA_pair_ge_of_carrier` and `parA_pair_ge_of_carrier'`.
+- `parA_weak_of_persistent_of_waypointEnd(')`.
+- In `Relations.lean`: `parA_stateAt_prod_of_waypointEnd`, `parA_statesAt_prod_of_waypointEnd`
+  and `parA_gac_pair_ge_of_waypointEnd`.
+- `parA_sync_round` and `parA_sync_gac`, which were not attempted. They need a simulation of the
+  joint events of the race through all the sub-moves of a round.
