@@ -25,7 +25,10 @@ Keep this file current: update it whenever the state changes, and push.
   `FindingCDtrCDtTick`, the operations); S3SE, step (g): J5 to J7 (the claims of
   `Trial/Power/CountTree.lean`, a reading of (CN2) per model beside the present one), then J8 (G1).
   Proved claims stated in a trial file nobody owns are copied verbatim into the library; the main
-  session removes the trial copy at merge.
+  session removes the trial copy at merge. After a usage-limit stop (the limit reset at 04:10 UTC,
+  18 December 2026) every agent was resumed by message. Done: S3SD, the twelve level-C verdicts
+  proved as stated and `FindingCDtrCDtTick` proved (`LevelCVerdict.lean`,
+  `LevelCVerdictGadget.lean`); open there: the ten statements on the operations.
 - **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and

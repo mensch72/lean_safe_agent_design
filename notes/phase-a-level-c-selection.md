@@ -54,6 +54,25 @@ and the Tick domain in their positive parts (`selCCandPow_axiomCDtSM`, …,
 `selCCandNonPow_verdictCDtr` and `selCCandLogPer_verdictCDtr`, stay open. The proofs stay in the
 trial file, which defines the axioms and the candidates. `FindingCDtTickNotPow`, false since wave 9,
 is now a `def … : Prop` beside `not_findingCDtTickNotPow`, its statement unchanged.
+Wave 11 (18 December 2026, S3SD): the twelve verdicts are proved in full, as stated; none is
+false, so none needs a corrected verdict. The parts that assert that an axiom fails are proved in
+admissible gadgets of `SafeAgents/Power/Axioms/SMGadgets.lean` and `TickFirstGACGadgets.lean`,
+read in `SafeAgents/Power/Axioms/LevelCVerdict.lean` (the next start state and the mean discount
+at each state). For `F` the function of `selCPaper`: (CF-t) at a risk of failure gives
+`F(q) = q F(1)` (`selCV_cftSM`, `selCV_cftTick`), false for the power `s ≠ 1`, for `g⁻¹` and for
+`ψ`; (CD-t) at two sure waits in a row gives `F(a²) F(1) = F(a)²` (`selCV_cdtSM`,
+`selCV_cdtTick`), false for `g⁻¹` on both domains and for `ψ` on the SemiMarkov domain (waits of
+1/4); (CD-tr) at a wait of law `q` before a state of capability `Q` gives
+`F(m(q) Q) F(1) = F(m(q)) F(Q)` (`selCV_cdtrTick`), false for `g⁻¹` and for `ψ`. The proofs stay
+in the trial file (`selCCandPow_not_axiomCFtSM`, …, `selCCandLogPer_not_axiomCDtSM`).
+`FindingCDtrCDtTick` is proved (`findingCDtrCDtTick`), with the factor `φ(1)^d`: under (C1c) the
+capability is a function of the law of the hitting time (`TickFirstGAC.lawCap`); a gadget with a
+sure wait of one unit before the gadget with chains (`TickWaitGadget.sit`,
+`SafeAgents/Power/Axioms/LevelCVerdictGadget.lean`) puts every law of a hitting time behind a wait
+of law 1, so a wait of one unit multiplies `lawCap` by `φ(1)`; `d ≥ 0` follows from the clause
+`not_past`, and no bound `d ≤ 1` is used. So on the Tick domain, under (C1c), (CD-tr) gives
+(CD-t), and it is strictly stronger (`selCCandLogPer_verdictCDtr`). The ten statements on the
+operations (Section 1 and Section 7) stay open.
 
 ## 1. The operations
 
@@ -151,8 +170,8 @@ The candidates are capability objects over ℝ built on `selCPaper ω`, the EMPO
 (`paperGAC`) with the rate `ω > 0` for every person, `c = E e^(−ω τ)` on these domains [by hand]:
 `selCPaper ω` (`f = id`); `selCCandPow ω s`, `c^s` with `s ≠ 1`; `selCCandNonPow ω`, `g⁻¹(c)` for
 `g(x) = (x + x²)/2` (the counter-model of `notes/phase-a-gac-ip.md`, Section 12, item 2); and
-`selCCandLogPer ω`, `ψ(c)` as in Section 3. Verdicts [stated in Lean as `…_verdictSM`,
-`…_verdictTick`; by hand]:
+`selCCandLogPer ω`, `ψ(c)` as in Section 3. Verdicts [proved in Lean as `…_verdictSM`,
+`…_verdictTick`, wave 11]:
 
 | candidate | CD-t SM | CF-t SM | CR-t SM | CD-t Tick | CD-tr Tick | CF-t Tick | CR-t Tick |
 |---|---|---|---|---|---|---|---|
@@ -240,18 +259,18 @@ The user chose option (a) of point 1 of Section 6. Statements in `Trial/Power/Le
   `f(v u) = f(v) f(u)` on `(0, 1] × [0, 1]`. (vi) Q3 as in Section 3, `f(u) = u^λ`. So ruling
   104's sketch holds by hand; the claim takes Q1 and Q3 (rule 8a), Q3 being new on the Tick
   domain.
-- **(CD-tr) and (CD-t)** (`FindingCDtrCDtTick`): under (C1c), (CD-tr) gives (CD-t) [by hand]: a
-  sure wait of duration 0 keeps the law (factor 1), and one of a unit has the law of the wait
-  with `q = 1` before a state with the law of `x` (factor `φ(1)`), every law of a hitting time
-  being realised [a sketch]. The converse fails under the level C (`ψ`). So under (C1c) (CD-tr) is
-  strictly stronger than (CD-t) on the Tick domain; both stay as candidate axioms, with their
-  verdicts (no axiom replaces another).
-- **Verdicts** (`…_verdictCDtr`; the column CD-tr Tick of Section 4) [by hand]: `f = id` and the
-  powers meet (CD-tr); `g⁻¹` fails it already at `q = 1`. `ψ` fails it: with `c = 1`,
-  `φ(q) = ψ(m(q))`, so (CD-tr) asks `ψ(m c) = ψ(m) ψ(c)` for every `m ∈ [a, 1]`, while `ψ` is
-  multiplicative only along the powers of `a`: with `θ(v) = 2π ln v / ω` and
-  `θ(m) = θ(c) = −π/2`, `ψ(m c) = m c` but `ψ(m) ψ(c) = m c (1 − ε)²`. The random waits give
-  factors that fill an interval, where the sure waits of one unit give the powers of one factor.
+- **(CD-tr) and (CD-t)** (`FindingCDtrCDtTick`): under (C1c), (CD-tr) gives (CD-t) [by hand; proved
+  in Lean, `findingCDtrCDtTick`, wave 11]: a sure wait of duration 0 keeps the law (factor 1), and
+  one of a unit has the law of the wait with `q = 1` before a state with the law of `x` (factor
+  `φ(1)`), every law of a hitting time being realised [a sketch]. The converse fails under the level
+  C (`ψ`). So under (C1c) (CD-tr) is strictly stronger than (CD-t) on the Tick domain; both stay as
+  candidate axioms, with their verdicts (no axiom replaces another).
+- **Verdicts** (`…_verdictCDtr`; the column CD-tr Tick of Section 4) [by hand; proved in Lean, wave
+  11]: `f = id` and the powers meet (CD-tr); `g⁻¹` fails it already at `q = 1`. `ψ` fails it: with
+  `c = 1`, `φ(q) = ψ(m(q))`, so (CD-tr) asks `ψ(m c) = ψ(m) ψ(c)` for every `m ∈ [a, 1]`, while `ψ`
+  is multiplicative only along the powers of `a`: with `θ(v) = 2π ln v / ω` and
+  `θ(m) = θ(c) = −π/2`, `ψ(m c) = m c` but `ψ(m) ψ(c) = m c (1 − ε)²`. The random waits give factors
+  that fill an interval, where the sure waits of one unit give the powers of one factor.
 - **The four Tick statements restated with (CD-tr)**: `FindingI6aPowerWCCDtr`, `TickZ2CDtr`,
   `FindingP5aExpWCCDtr`, `TickP8ZCDtr`, with Q1 and Q3 first (rule 8a); they stand beside the
   `CDt` versions. Each follows from its original and `TickFirstTheoremGACPowRand` [by hand].

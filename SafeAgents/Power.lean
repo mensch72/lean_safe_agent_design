@@ -36,6 +36,8 @@ import SafeAgents.Power.Axioms.SMFirstGAC
 import SafeAgents.Power.Axioms.TickFirstGACGadgets
 import SafeAgents.Power.Axioms.TickFirstGAC
 import SafeAgents.Power.Axioms.LevelCRt
+import SafeAgents.Power.Axioms.LevelCVerdict
+import SafeAgents.Power.Axioms.LevelCVerdictGadget
 import SafeAgents.Power.Axioms.LevelCEndFind
 import SafeAgents.Power.Axioms.CountTree
 import SafeAgents.Power.Axioms.CountTreeModel

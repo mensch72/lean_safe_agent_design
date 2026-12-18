@@ -2825,6 +2825,15 @@ diagonal and commute. The statement stays, as the proposition `IsRound.ProdNextW
 Open: whether it holds over every ordered semiring (`IsOrderedRing`), a variant beside it. With
 this, 17 trial files enter the audit (`Audit/Sketch.lean`), among them `Trial/Power/Bases.lean`,
 `LimitI.lean`, `LimitPTL.lean` and the files of `Trial/Power/Axioms/` on the paper's forms.
+Wave 11 (S3SD): the twelve verdicts of the candidates of level C hold as stated
+(`Trial/Power/LevelCSelection.lean`): where an axiom holds for `F ∘ selCPaper`, it forces a
+functional equation on `F` in an admissible gadget ((CF-t): `F q = q F(1)`; (CD-t):
+`F(a²) F(1) = F(a)²` at two sure waits in a row; (CD-tr): `F(m(q) Q) F(1) = F(m(q)) F(Q)`), which
+the candidates other than `f = id` and the powers fail where the verdicts say. `FindingCDtrCDtTick`
+is proved (`findingCDtrCDtTick`, factor `φ(1)^d`): under (C1c), (CD-tr) gives (CD-t) on the Tick
+domain, and it is strictly stronger (`selCCandLogPer_verdictCDtr`); both stay as candidate axioms.
+Open in that file: the ten statements on the operations (`delay`, `failRisk`, `randWait`), which
+need `IsTick` carried through the operations and a simulation of the path laws.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
