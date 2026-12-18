@@ -70,6 +70,12 @@ import SafeAgents.Power.Axioms.FirstLCore
 import SafeAgents.Power.Axioms.SMStaticLaw
 import SafeAgents.Power.Axioms.SMFirstLGadget
 import SafeAgents.Power.Axioms.SMFirstLEvClaim
+import SafeAgents.Power.Axioms.SMLawNear
+import SafeAgents.Power.Axioms.SMExistsTEv
+import SafeAgents.Power.Axioms.SMExistsTPar
+import SafeAgents.Power.Axioms.SMExistsLEv
+import SafeAgents.Power.Axioms.SMExistsL
+import SafeAgents.Power.Axioms.SMInstStep
 import SafeAgents.Power.Axioms.SMMultiGadget
 import SafeAgents.Power.Axioms.SMMultiRace
 import SafeAgents.Power.Axioms.SMFirstPMean

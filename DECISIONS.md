@@ -3181,6 +3181,19 @@ a coupling of the race product with the pair of independent plays; neither the o
 sub-move-wait counter-model refutes them), `parA_sync_round` and `parA_sync_gac` (they need a
 simulation of joint events through the sub-moves of a round).
 
+**Wave 11, S3SE round 7 (18 December 2026): the level L per event is not vacuous; Y11, the step
+paths.** One family of objects meets all hypotheses of the six claims `SMFirstTheoremLEv…`
+together (`exists_axiomsLEvAll`, `SafeAgents/Power/Axioms/SMExistsL.lean`): C, I and P as in
+`exists_axiomsPSum`, T the third form per event (`smEvTP P 1 (1/2) 1`) and L the form
+`−ld E 2^(−T)` (`smEvLP T 1 1`); so no `not_…` claim is needed. For Y11 the instant readings of
+(T1) to (T7) exist since wave 10, and the compositions of (T8) read only values of T, so no
+reading is added. The agreement on step paths of the note's Section 3.6 is the closed claim
+`SMInstStepAgreement`, proved: the integral `∫_0^∞ γ^u 2^(−η p(u)) du` is `(1 − γ)/ln(1/γ)`
+times the sum per event with the last value weighted by `1/(1 − γ)`. With the weight 1 at the end,
+as in the sum per event of a play, it is false (`not_smInstStepAgreementPlain`). Open: the
+instant forms of T with their first theorem, and the link from `InstPath` to the step paths of
+plays.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

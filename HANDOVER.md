@@ -145,7 +145,11 @@ Keep this file current: update it whenever the state changes, and push.
   charged move, and induction on the rank); still open, no counter-model:
   `parA_pair_ge_of_carrier(')` (needs division-free discounted values), the three `…_of_waypointEnd`
   of `Relations.lean` (need a coupling of the race with independent plays), `parA_sync_round`,
-  `parA_sync_gac` (need a simulation through the sub-moves of a round).
+  `parA_sync_gac` (need a simulation through the sub-moves of a round). Done: S3SE round 7: the
+  hypotheses of all six L claims met together (`exists_axiomsLEvAll`, `SMExistsL.lean`; T `smEvTP`,
+  L `smEvLP`); Y11: the step-path agreement `SMInstStepAgreement` proved (`SMInstStep.lean`), with
+  the end weight 1 false; open: the instant forms of T and their first theorem, the link from
+  `InstPath` to the step paths of plays.
 - **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and

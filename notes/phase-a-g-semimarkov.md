@@ -26,8 +26,8 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | `SMFirstTheoremPMean` (new; false on the Round domain), `…PMeanNonneg`, (C01) variants | proved (wave 11), (C01) not used; the hypotheses of each are met (`exists_axiomsPMean`, `SMPMeanC01.exists_axiomsPMeanC01`) | 3.4 | Y7 |
 | `SMFirstTheoremTEvSC` (new): time weight `[d]` | proved (wave 11), via the fresh realisation per event `SMEvRealisationFresh`; the realisation at every start state `SMEvRealisationClaim` false (`not_smEvRealisationClaim`, wave 11) | 3.5 | Y9 |
 | `SMFirstTheoremTEv` (new), without (T8-SC-Ev) | proved (wave 11), the same proof as the claim above; (T8-SC-Ev) not used | 3.5 | Y9 |
-| T under the instant reading | [open] | 3.6 | Y11 |
-| `SMFirstTheoremLEv` and its five variants (new) | proved (wave 11), via the abstract core `LCore.forms_pos` and the gadget `SMLGadget.realise`; (L4-SC) and (T8-SC) not used | 3.7 | Y10 |
+| T under the instant reading | the readings `AxiomT1Inst` to `AxiomT7Inst` (wave 10); the agreement on step paths `SMInstStepAgreement` proved, with the end weight 1 false (wave 11); the instant forms and their first theorem [open] | 3.6 | Y11 |
+| `SMFirstTheoremLEv` and its five variants (new) | proved (wave 11), via the abstract core `LCore.forms_pos` and the gadget `SMLGadget.realise`; (L4-SC) and (T8-SC) not used; the hypotheses of all six met together (`exists_axiomsLEvAll`) | 3.7 | Y10 |
 | G0: form of the count, `V_θ`; N2 under (CN6) | proved (wave 11) | 4.3 | J5 |
 | G0: REC holds for the Round forms iff `φ ∝ (f − f(0))^ζ`, `f ∘ F` linear | proved (wave 11) | 4.4 | J6 |
 | G0: additivity of I over products of trees | **fails**, proved (wave 11) | 4.6 | J7 |
@@ -951,6 +951,35 @@ with `SMIPC01.stat k`, read at its fresh pairs of start states, has `N k` goals 
 the value by `λ_T η κ λ ld k` (`SMLGadget.Forms.tv_mul`); (L5-S) then gives the shift equation
 (`SMLGadget.lHyp`). No variant with fresh readings is needed: `StaticPairSM` asks `ParAdm`, which is
 weak coverage at `parFreshStart`. (L4-SC) and (T8-SC) are not used.
+
+**Status (18 December 2026, wave 11; the level L per event is not vacuous, and Y11).** Library
+`SafeAgents/Power/Axioms/SMExistsL.lean`: the hypotheses on the objects of the six claims
+`SMFirstTheoremLEv…` are met together (`exists_axiomsLEv`, `exists_axiomsLEvRA`,
+`exists_axiomsLEvT4`, `exists_axiomsLEvSC`, `exists_axiomsLEvSCRA`, `exists_axiomsLEvSCT4`; all of
+them at once, with the third form of Proposition 6, `exists_axiomsLEvAll`). So none of the six is
+vacuous, and no `not_…` claim is needed. The objects are `levelCEndGAC 1`,
+`smLdSumIP (levelCEndGAC 1) 1` and `smWLogSumPP (smLdSumIP (levelCEndGAC 1) 1) 1 1`, as in
+`exists_axiomsPSum`; `T = smEvTP P 1 (1/2) 1`, the third form of Proposition 5 per event, with the
+durations read from the holds of the waypoint moves (`SafeAgents/Power/Axioms/SMExistsTEv.lean`; on
+timed plays its pairs are `eventPairs`, `smEvPairsW_eq`); and `L = smEvLP T 1 1`, `−ld E 2^(−T)`
+under the plain law (`SafeAgents/Power/Axioms/SMExistsLEv.lean`). (T8-S) and (T8-SC)
+(`SafeAgents/Power/Axioms/SMExistsTPar.lean`): a play of the product with a static component from
+the fresh pair is the lift of a play of the first component (`TimedSit.par_isPlay_static`). Its
+start states keep the times of the first component, and P along the lift is moved by `κ ξ I(x₂)`
+(`TimedSit.ppv_par_staticLe`, where the time of `x₂` is not after that of the state), so T is moved
+by `λ η κ ξ I(x₂)` (`TimedSit.tpv_par_lift`). (L5-S) and (L4-SC): the law of T at the fresh pair is
+the law at `x₁` moved by the same amount, for every rank of `x₂` (`TimedSit.valueLaw_par_lift`, with
+`EventGameForm.levelCRt_pathLaw_fuel`). The continuity on bounded laws uses `smLawNear_expect`
+(`SafeAgents/Power/Axioms/SMLawNear.lean`, the argument of `FirstLNec.lean` made public). Y11: the
+instant readings of (T1) to (T7) are `AxiomT1Inst` to `AxiomT7Inst` (wave 10); the compositions of
+(T8) read only the values of T and serve both readings, so no statement is added. Library
+`SafeAgents/Power/Axioms/SMInstStep.lean`: the agreement on step paths of 3.6 is the closed claim
+`SMInstStepAgreement`, proved (`smInstStepAgreement`). For `0 < γ < 1`, segments of lengths
+`d_k ≥ 0` and a last value `y`, the integral `∫_0^∞ γ^u 2^(−η p(u)) du` along the step path `p`
+(`stepPath`) is `(1 − γ)/ln(1/γ)` times `evDiscSum` of the pairs `(2^(−η z_k), d_k)` and
+`(2^(−η y)/(1 − γ), 1)`. With the weight 1 at the end, as in the sum per event of a play, it fails
+(`not_smInstStepAgreementPlain`). Open: the instant forms of T and their first theorem, and the link
+from `InstPath` to the step paths of plays.
 
 ## 7. Points for the user
 
