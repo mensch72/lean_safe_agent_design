@@ -21,10 +21,23 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 12 December 2026, about 19:15 UTC. Stage 2 (plan Version 3, approved by the user);
-tasks 2.14, 2.2, 2.8, 2.12, 2.16 and 2.1 (a) to (f) are done (2.17 measured, its remedy open); the batch that applies the model design is
-complete; rulings 39 to 49 are recorded. No question to the user is open. The gate of Checkpoint
-2 is the user's review of the *statements* of task 2.1 (b) to (e).
+Last update: 18 December 2026, about 10:40 UTC. Stage 2 (plan Version 3, approved by the user);
+tasks 2.14, 2.2, 2.8, 2.12, 2.16 and 2.1 (a) to (f) are done (2.17 measured, its remedy open); the
+batch that applies the model design is complete; rulings 39 to 49 are recorded. No question to the
+user is open. The gate of Checkpoint 2 is the user's review of the *statements* of task 2.1 (b) to
+(e).
+
+**Weekly limit, 12 to 18 December:** the weekly usage limit stopped agents (3) (task 2.3 phase 2,
+agent `a8ba94d3f70cf9cbf`) and (4) (tasks 2.9/2.13 phase 2, agent `a6a6db5f5e7efe404`) at about
+19:25 UTC on 12 December; it reset on 18 December at 10:00 UTC. Their last private commits:
+`055d577` (2.3: `treeView_wf` proved) and `ad4e859` (2.9: `Hierarchy.lean` complete with the
+example). Their unfinished public files (`Trial/Resp/`, `Trial/Levels/`, Section 10 of
+`notes/responsibility-bridge.md`) stay untracked or uncommitted, backed up in private
+`drafts/task-2.3/wip/` and `drafts/task-2.9/wip/`; `sorry` then: `Embed` 7, `Examples` 1,
+`Hierarchy` 2. Both were resumed with SendMessage on 18 December at about 10:35 UTC. Agent (5)
+(`a5abec1b681ad4bf3`, tasks 2.5/2.6/2.10) is still held back until these two are done. The hourly
+check-in task (`trig_01JV2N5RXe5dEhruy59FE5FU`) kept firing meanwhile; deleting it is left to the
+user.
 
 **Overnight:** a usage limit stopped all agents at about 23:00 UTC on 11 December; it reset at
 03:20 UTC on 12 December, and the two check agents were resumed at 03:30 UTC.
