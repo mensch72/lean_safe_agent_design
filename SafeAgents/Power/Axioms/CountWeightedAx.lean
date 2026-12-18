@@ -14,19 +14,21 @@ A variant of step G2 (the note's Section 5.2, ruling 112) in which the shape of 
 * **The gap.** `FirstTheoremCountWeightedAx`: the compatibility axiom, the split axiom and these
   axioms give N2-w on 𝒟₂. It is false (`not_firstTheoremCountWeightedAx`): the count
   `n2WeightPlusCount`, N2-w with the extra term `max(q − w(c), 0) V(c)` (`w = Ψ/p₀`), meets
-  every hypothesis and is not N2-w. The axioms fix the term of a successor only where `q ≤ w(c)`: equal
-  masses `p₀` give it at `w = 1`, and the split keeps the ratio `q/w`.
+  every hypothesis and is not N2-w. The axioms fix the term of a successor only where
+  `q ≤ w(c)`: equal masses `p₀` give it at `w = 1`, and the split keeps the ratio `q/w`.
 * **What closes the gap.** The shape of G2 (`firstTheoremCountWeighted`, proved). In count terms,
   the compatibility at every mass, `AxiomG2CompatAll` (with equal masses `p`, for every
   `p ∈ (0, 1]`, the count is a count of G1): N2-w meets it (`n2WeightCount_compatAll`),
   `n2WeightPlusCount` does not (`not_n2WeightPlusCount_compatAll`). The claim with it,
-  `FirstTheoremCountWeightedAll`, is stated and open.
+  `FirstTheoremCountWeightedAll`, is proved (`firstTheoremCountWeightedAll`,
+  `CountWeightedAll.lean`; (CW4) and (CW6) are not used there).
 * **The root term scaled by `w(s)^(1−ζ)`** (`scaledWeightCount`, beside `RootWeightSplit`): with
   equal masses `p₀` it is N2 (`scaledWeightCount_unit`), but for `ζ ≠ 1` its count depends on
   the mass of the state itself, so it is not REC on the triples (`not_scaledWeightCount_cw1`).
 
 **Status**: every theorem is proved in Lean, with the standard axioms only;
-`FirstTheoremCountWeightedAx` is false, `FirstTheoremCountWeightedAll` is open.
+`FirstTheoremCountWeightedAx` is false, `FirstTheoremCountWeightedAll` is proved in
+`CountWeightedAll.lean`.
 -/
 
 namespace SafeAgents
@@ -834,7 +836,9 @@ N2-w on 𝒟₂ for some `a, ζ > 0`. N2-w meets the hypotheses (`n2WeightCount_
 `n2WeightCount_split`, `n2WeightCount_axiomsW`) and the count with the extra term fails the
 first (`not_n2WeightPlusCount_compatAll`).
 
-**Status**: open.
+**Status**: proved (`firstTheoremCountWeightedAll`,
+`SafeAgents/Power/Axioms/CountWeightedAll.lean`); (CW4) and (CW6) are not used
+(`countWeighted_of_compatAll`).
 
 The result is the proposition. -/
 def FirstTheoremCountWeightedAll : Prop :=

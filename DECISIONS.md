@@ -3003,6 +3003,17 @@ The other four claims of step Y7, with or without (C01), stay open: they need re
 profiles of several humans, and `SMFirstTheoremPSum` and the weighted claim the bystanders of
 (P4a).
 
+**18 December 2026, wave 11 (S3SE): G2 with the compatibility at every mass.**
+`FirstTheoremCountWeightedAll` is proved (`firstTheoremCountWeightedAll`,
+`SafeAgents/Power/Axioms/CountWeightedAll.lean`), and needs neither (CW4) nor (CW6): the
+compatibility at every mass, the split, (CN0) on 𝒟₂ and (CW1) to (CW3) give N2-w on 𝒟₂
+(`countWeighted_of_compatAll`). At each mass `p` G1 makes the count N2 with some `A(p), Z(p) > 0`;
+two-level tree models with masses realise the triples, so the count has the local rule
+`V(s) = 1 + Σ_c (A(Ψ(c)) q_c)^Z(Ψ(c)) V(c)` on 𝒟₂; the split at `q = 1, ½, ¼` makes `Z` constant,
+which is the shape of G2 with `W = A^ζ`. With `n2WeightCount_compatAll` and
+`not_firstTheoremCountWeightedAx`: under the split and the readings on triples, the count is N2-w
+on 𝒟₂ exactly when the compatibility holds at every mass; at `p₀` alone it is not enough.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

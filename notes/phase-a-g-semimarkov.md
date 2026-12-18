@@ -33,7 +33,7 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | G0: additivity of I over products of trees | **fails**, proved (wave 11) | 4.6 | J7 |
 | G1: N2 on acyclic graphs, compatibility read as (CN1) on 𝒟₁ | proved (wave 11) | 5.1 | J8 |
 | G1 (B4): REC forces every chance event into the sequence, `ζ ≠ 1` | proved for the count of goals as states (wave 11) | 5.1 | J8 |
-| G2: N2-w from the invariance under splitting | proved (wave 11), the shape of (W2) assumed; without it false (count axioms on triples), with compatibility at every mass [open] | 5.2 | J9 |
+| G2: N2-w from the invariance under splitting | proved (wave 11), the shape of (W2) assumed; without it false (count axioms on triples), with compatibility at every mass proved (wave 11) | 5.2 | J9 |
 | G3: the split of a wait gives D-t; D-t is N2 at unit durations | proved on the rule (wave 11) | 5.3 | J10 |
 | G3: D-t and the SemiMarkov sum form with singleton goals differ | proved on the rule for the note's per-state count (wave 11) | 5.3 | J10 |
 | G4, G5, G6 | [a sketch] / [open] | 5.4–5.6 | – |
@@ -370,11 +370,12 @@ future, nature spreading by weight, leaves the count unchanged; this is (W2) of 
 gives `W(p) = (p/p₀)^(1 − ζ)` on `(0, 1]`, hence the kernel `w(s′)^(1−ζ) q(s, s′)^ζ` of N2-w
 (proved, wave 11, with the shape in which (W2) is stated as an axiom, `AxiomG2Shape`:
 `firstTheoremCountWeighted`; without the shape, from count axioms read on triples, false,
-`not_firstTheoremCountWeightedAx`; with the compatibility at every mass [open],
-`FirstTheoremCountWeightedAll`). With equal weights it is N2 (compatibility). Whether the root term
-carries `w(s)`: in the reading `V(s) = W(Ψ(s)) + Σ_c (a q_c)^ζ V(c)` the split with a shared future
-forces `ζ = 1` (`rootWeightSplit_exponent`, wave 11); the reading that scales the whole count by
-`w(s)^(1−ζ)` is not REC on the triples for `ζ ≠ 1` (`not_scaledWeightCount_cw1`).
+`not_firstTheoremCountWeightedAx`; with the compatibility at every mass proved,
+`firstTheoremCountWeightedAll`, without (CW4) and (CW6)). With equal weights it is N2
+(compatibility). Whether the root term carries `w(s)`: in the reading
+`V(s) = W(Ψ(s)) + Σ_c (a q_c)^ζ V(c)` the split with a shared future forces `ζ = 1`
+(`rootWeightSplit_exponent`, wave 11); the reading that scales the whole count by `w(s)^(1−ζ)` is
+not REC on the triples for `ζ ≠ 1` (`not_scaledWeightCount_cw1`).
 
 ### 5.3 G3: durations
 
@@ -760,6 +761,24 @@ domain (the gadget has one counted human, and the race product counts those of i
 component only), and `…PSum` and the weighted claim the bystanders of (P4a); `AxiomP4aSM` asks
 no laws of the models (`SemiMarkovModel.addHuman`), and whether any aggregate meets it is open
 (`AxiomP4aSMWF` is met by `smWLogSumPP`, `SMSuffP4.lean`).
+
+**Status (18 December 2026, wave 11; G2 with compatibility at every mass).** Library
+`SafeAgents/Power/Axioms/CountWeightedAll.lean`. `FirstTheoremCountWeightedAll` is proved
+(`firstTheoremCountWeightedAll`). The proof does not use (CW4) or (CW6): the compatibility at
+every mass, the split, (CN0) on 𝒟₂ and (CW1) to (CW3) give N2-w on 𝒟₂
+(`countWeighted_of_compatAll`). The route is the one of the earlier paragraph: G1 at each mass
+class, then the split. At each mass `p ∈ (0, 1]` the count is N2 with some `A(p), Z(p) > 0`
+(`CountN2Family`, `countN2Family_of_compatAll`). The realisation is the weighted analogue of
+`countReal_gen`: two-level tree models with masses, the leaves below each child of the child's own
+mass (`twoMass`, `twoW_child_val`, `twoW_real`). It realises every multiset of at least two
+triples with `p ∈ (0, 1]`, `q ∈ [0, 1]`, `x ≥ 1` (`countRecW_real`). The decomposition of G1,
+read on the triples, then gives the local rule `V(s) = 1 + Σ_c (A(Ψ(c)) q_c)^Z(Ψ(c)) V(c)` on 𝒟₂
+(`countRecW_decomp`, `localRuleW_of`). The split at `q = 1, ½, ¼` makes `Z` the same at every
+mass (`termW_split`, `exponentW_split`, `exponentW_const`). So the count has the shape of G2 with
+`W(p) = A(p)^ζ` and `a = 1`, and `firstTheoremCountWeighted` gives N2-w. This settles the point.
+Under the split and the readings on triples, the count is N2-w on 𝒟₂ exactly when the
+compatibility holds at every mass (the converse is `n2WeightCount_compatAll`). The compatibility at
+`p₀` alone is not enough (`not_firstTheoremCountWeightedAx`).
 
 ## 7. Points for the user
 

@@ -4804,9 +4804,9 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   the shape in which (W2) is stated taken as an axiom (`firstTheoremCountWeighted`,
   `CountWeighted.lean`); without the shape, from count axioms read on triples, it is false
   (`not_firstTheoremCountWeightedAx`, `CountWeightedAx.lean`), and with the compatibility at every
-  mass it is open (`FirstTheoremCountWeightedAll`), and G3 on the rule of a state
-  (`firstTheoremCountDuration`, `CountDuration.lean`; SemiMarkov models with durations are not
-  built); G4 is next.
+  mass it is proved, without (CW4) and (CW6) (`firstTheoremCountWeightedAll`,
+  `CountWeightedAll.lean`). G3 is proved on the rule of a state (`firstTheoremCountDuration`,
+  `CountDuration.lean`; SemiMarkov models with durations are not built); G4 is next.
   (h) Later, not yet scheduled (the user, 3 December 2026): axioms that state properties of IP
   directly, without reference to goals, to find which of them distinguish the power metrics from
   metrics based on channel capacity, in particular `KlyubinEmpowerment` (`notes/power-axiomatics.md`).

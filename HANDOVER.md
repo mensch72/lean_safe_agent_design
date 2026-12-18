@@ -54,23 +54,24 @@ Keep this file current: update it whenever the state changes, and push.
   admissible, `smStaticMultiples`), so `SMFirstTheoremIPC01` proved and moved to
   `SMIPC01LogClaim.lean`; `SMFirstTheoremPOne` and its (C01) variant proved ((C01) not used;
   `SMFirstPOne.lean`, moved to `SMFirstPOneClaim.lean`); the other four Y7 claims open (they need
-  realisations of several humans, and PSum and the weighted claim the (P4a) bystanders). A
-  usage-limit stop at about 11:00 UTC; the three running agents were resumed after the reset at
-  11:10 UTC. Done: S3SE, J5 to J7 (G0 proved, the trial claims moved to
-  `CountTree{First,Compat,CompatTheta,Examples}.lean`; the note's (CN2) claim for the second example
-  false, repaired by `AxiomCN2Cut`); J8 done (S3SE: G1 on acyclic graphs, `firstTheoremCountGraph`,
-  `firstTheoremCountGraphN2`; B4, `stateGoalCountFailsREC`; (CN3) and continuity read on one model
-  beside the old ones, `CountTreeCutReadings.lean`); J9 and J10 done (S3SE: G2 with the shape of
-  (W2) as an axiom, `firstTheoremCountWeighted`; G3 on the rule of a state,
-  `firstTheoremCountDuration`; the per-state reading fails the split; open: SemiMarkov models with
-  durations). G2 from count axioms (S3SE, ruling 112): false when they are read on triples
-  (`not_firstTheoremCountWeightedAx`, counter-object `n2WeightPlusCount`); with the compatibility at
-  every mass open (`FirstTheoremCountWeightedAll`); S3SE stopped. Done: S3SG, the open statements of
-  `Trial/Parallel/`: 3 of `Product.lean` and 2 of `Clocks.lean` proved and moved
-  (`Parallel/ProductProof.lean`, `ClocksProof.lean`); `parA_waypointBeforeEnd`, `parC_wf` and (PE1)
-  `parC_gac_and_add_or` false, repairs beside them (the first two proved, the third open); 2 more
-  proved in the trial, 2 open (`parC_gac_pair_ge`, `parC_gac_pair_eq_rate_zero`); the trial files
-  `Relations.lean`, `TickProduct.lean`, `SemiMarkovProduct.lean` not attempted. Done: the S3SG
+  realisations of several humans, and PSum and the weighted claim the (P4a) bystanders). S3SH
+  resumed (round 3) on realisations of several humans, then the four. A usage-limit stop at about
+  11:00 UTC; the three running agents were resumed after the reset at 11:10 UTC. Done: S3SE, J5 to
+  J7 (G0 proved, the trial claims moved to `CountTree{First,Compat,CompatTheta,Examples}.lean`; the
+  note's (CN2) claim for the second example false, repaired by `AxiomCN2Cut`); J8 done (S3SE: G1 on
+  acyclic graphs, `firstTheoremCountGraph`, `firstTheoremCountGraphN2`; B4,
+  `stateGoalCountFailsREC`; (CN3) and continuity read on one model beside the old ones,
+  `CountTreeCutReadings.lean`); J9 and J10 done (S3SE: G2 with the shape of (W2) as an axiom,
+  `firstTheoremCountWeighted`; G3 on the rule of a state, `firstTheoremCountDuration`; the per-state
+  reading fails the split; open: SemiMarkov models with durations). G2 from count axioms (S3SE,
+  ruling 112): false when they are read on triples (`not_firstTheoremCountWeightedAx`,
+  counter-object `n2WeightPlusCount`); with the compatibility at every mass proved, (CW4) and (CW6)
+  not needed (`firstTheoremCountWeightedAll`, `CountWeightedAll.lean`); S3SE stopped. Done: S3SG,
+  the open statements of `Trial/Parallel/`: 3 of `Product.lean` and 2 of `Clocks.lean` proved and
+  moved (`Parallel/ProductProof.lean`, `ClocksProof.lean`); `parA_waypointBeforeEnd`, `parC_wf` and
+  (PE1) `parC_gac_and_add_or` false, repairs beside them (the first two proved, the third open); 2
+  more proved in the trial, 2 open (`parC_gac_pair_ge`, `parC_gac_pair_eq_rate_zero`); the trial
+  files `Relations.lean`, `TickProduct.lean`, `SemiMarkovProduct.lean` not attempted. Done: the S3SG
   follow-up: the three open clock statements proved, all five capability statements moved to
   `ParClockGac.lean`; `Trial/Parallel/Clocks.lean` has no `sorry` and is in the audit;
   `Relations.lean`, `TickProduct.lean`, `SemiMarkovProduct.lean` (20 open statements) not attempted,
