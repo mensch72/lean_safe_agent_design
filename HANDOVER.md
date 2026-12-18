@@ -146,7 +146,11 @@ responsibility bridge, both directions; ruling 49): done, see above. (4) tasks 2
 `sorry`, and `RevisionOpen.lean` with the statements left open; result in Section 9 of the note,
 report tag REV-RESULT) sent at about 16:10 UTC, resumed after the second limit at about 20:30 UTC;
 brief private `drafts/briefs-2026-12-18/brief-revision.md`, progress private
-`drafts/task-2.15/PROGRESS.md`.
+`drafts/task-2.15/PROGRESS.md`. (8) tasks 2.4 and 2.7 (assistance games; active inference), phase 1,
+the two specifications, started 18 December at about 20:45 UTC (agent `a4c7425bd07ce86c8`): brief
+private `drafts/briefs-2026-12-18/brief-assist-ai.md`, outputs public `notes/assistance.md` and
+`notes/active-inference.md` (untracked until reviewed), progress private
+`drafts/task-2.4/PROGRESS.md`, report tag ASSIST-SPEC.
 
 **Ruling 49 (12 December, about 13:20 UTC): task 2.3 with the wrapper.** The user noted that the
 worlds of the responsibility library (`Responsibility/Examples/`: `Fig1`, `Climate`, `Hook`,
