@@ -21,13 +21,20 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 18 December 2026, about 12:45 UTC. Stage 2 (plan Version 3, approved by the user);
+Last update: 18 December 2026, about 15:35 UTC. Stage 2 (plan Version 3, approved by the user);
 tasks 2.14, 2.2, 2.3, 2.8, 2.9, 2.12, 2.13, 2.16 and 2.1 (a) to (f) are done (2.17 measured, its
 remedy open); the batch that applies the model design is complete; rulings 39 to 49 are recorded. No
 question to the user is open. The gate of Checkpoint 2 is the user's review of the *statements* of
 task 2.1 (b) to (e).
 
-**Done 18 December 2026, about 12:00 UTC: task 2.3** (the responsibility bridge, both
+**Five-hour limit, 18 December:** a usage limit stopped agents (5) (phase 2 of tasks 2.5/2.6/2.10;
+`Trial/Mind/Belief.lean` 763 lines on disk) and (6) (the specification of task 2.11;
+`notes/measurable-layer.md` 535 lines on disk) at about 11:30 UTC; both outputs were backed up in
+private `drafts/task-2.5/wip/Mind/` and `drafts/task-2.11/wip/` (`12a48a8`). The limit reset at
+15:20 UTC, and both agents were resumed with SendMessage at about 15:30 UTC. (The times written
+here on 18 December before 15:30 were corrected to the commit times.)
+
+**Done 18 December 2026, about 11:10 UTC: task 2.3** (the responsibility bridge, both
 directions; ruling 49). Public `Trial/Resp/Unfold.lean`, `Embed.lean`, `Examples.lean`, all
 proved, all three in the audit; result `notes/responsibility-bridge.md`, Section 10; plan: Done
 paragraph, results under L13, L15, L16; status lines in questions C33, D7, D24; `DECISIONS.md`
@@ -37,7 +44,7 @@ image is well formed; the round trip gives the tree back up to renaming exactly 
 the path law (task 4.1, by the specification), the transfer of degrees along renamings (task
 4.2). Gate: GATE-OK (1498 `SafeAgents`, 3052 `Trial` declarations).
 
-**Done 18 December 2026, about 11:15 UTC: tasks 2.9 and 2.13** (public
+**Done 18 December 2026, about 11:00 UTC: tasks 2.9 and 2.13** (public
 `Trial/Levels/Hierarchy.lean`, `Entity.lean`, `MacroWeight.lean`; result
 `notes/two-level-models.md`, Section 9; plan: Done paragraphs, results under L1 and L7; status
 lines in questions D22 and D23). At the review the one statement without proof,
@@ -57,7 +64,7 @@ example). Their unfinished public files (`Trial/Resp/`, `Trial/Levels/`, Section
 `notes/responsibility-bridge.md`) stay untracked or uncommitted, backed up in private
 `drafts/task-2.3/wip/` and `drafts/task-2.9/wip/`; `sorry` then: `Embed` 7, `Examples` 1,
 `Hierarchy` 2. Both were resumed with SendMessage on 18 December at about 10:35 UTC. Agent (5)
-(`a5abec1b681ad4bf3`, tasks 2.5/2.6/2.10, the specification) was resumed at about 11:25 UTC. The
+(`a5abec1b681ad4bf3`, tasks 2.5/2.6/2.10, the specification) was resumed at about 10:55 UTC. The
 hourly check-in task (`trig_01JV2N5RXe5dEhruy59FE5FU`) kept firing meanwhile; deleting it is left to
 the user.
 
@@ -101,13 +108,13 @@ tasks 2.12 and 2.17: done, see below; (2) tasks 2.8 and 2.16: done, see below; (
 responsibility bridge, both directions; ruling 49): done, see above. (4) tasks 2.9 and 2.13
 (two-level models): done, see above. (5) tasks 2.5, 2.6 and 2.10 (the AI player's mind: memory and
 Bayes filter, model codes, an embedded AI player; agent `a5abec1b681ad4bf3`): the specification
-`notes/mind.md` is reviewed and committed (18 December, about 12:40 UTC; questions C34 on L9,
+`notes/mind.md` is reviewed and committed (18 December, about 11:20 UTC; questions C34 on L9,
 beliefs after probability zero, to be put to the user with C19 at Checkpoint 2, and C35, both
 without a default and blocking nothing); phase 2 (`Trial/Mind/Belief.lean`, `Code.lean`,
-`Embedded.lean`, left untracked for the gate) sent at about 12:45 UTC; brief private
+`Embedded.lean`, left untracked for the gate) sent at about 11:20 UTC; brief private
 `drafts/briefs-2026-12-12/brief-mind.md`, progress private `drafts/task-2.5/PROGRESS.md`. (6) task
 2.11 (the measurable layer: type signatures of the core objects with Mathlib's Markov kernels),
-phase 1, the specification, started 18 December at about 12:15 UTC (agent `ab10333b9bfd9d114`):
+phase 1, the specification, started 18 December at about 11:10 UTC (agent `ab10333b9bfd9d114`):
 brief private `drafts/briefs-2026-12-18/brief-measurable.md` (its prompt overrides the outdated
 branch and commit trailer of `brief-common.md`), output public `notes/measurable-layer.md`
 (untracked until reviewed), progress private `drafts/task-2.11/PROGRESS.md`.
