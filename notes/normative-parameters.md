@@ -141,6 +141,19 @@ Scales and additive constants that these forms leave free are conventions (K1, K
   delay by a wait of any real duration (the user's world model); the risk attitude of the level L is
   separated by one comparison of a fair lottery against its sure midpoint, ρ staying free within its
   sign.
+- 18 December 2026: pending entries from the specifications of tasks 2.4 and 2.7
+  (`notes/assistance.md` and `notes/active-inference.md`, Section 5.3 of each), not yet rows; rows
+  follow with the results of the trials. The principal's own discounting inside a utility goal
+  (ruling 21; the analogue of N1, but part of the goal; whether it is normative or descriptive is
+  not settled; the example of the specification, computed by hand, shows that it changes the
+  assisting policy). The family of utility goals (the analogue of C1) and the prior over them
+  (epistemic, of the kind of K4). The assisting AI player's decision rule, its tie rule and, with
+  weights that depend on the utility, its criterion (question C40), under C8. The preference
+  distribution of an EFE rule (normative when it is an AI player's rule, of the kind of C1;
+  descriptive when it is a human's believed behaviour, K4), the precision of its softmax (the
+  analogue of N8; K4 for a human; with the softmax, the base of the logarithm and the precision are
+  one parameter), the decision rule (argmin of the sophisticated EFE, its softmax, or the classical
+  EFE; under C8), and the horizon.
 
 ## References
 

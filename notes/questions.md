@@ -1161,6 +1161,69 @@ December 2026; `notes/mind.md`, Section 7.2, M1).
   value of it.
 - *First needed.* Stage 7 (task 7.2).
 - *Sources.* `notes/measurable-layer.md`, Sections 3, 6.2 and 8 (finding 2).
+
+**C39. Does a utility goal have a term at the start state?** (asked 18 December 2026;
+`notes/assistance.md`, Section 5.2, A1).
+- *Question.* Decision 6 makes a goal the special case u_h = U_h(·, g_h) of a utility, and GAC at a
+  start state inside the goal is 1 (Section 5.5). A utility accumulated over moves has no term at
+  the start state, so the two agree at start states outside the goal only.
+- *Why it matters.* Whether "a goal is the special case" holds at every state or below the start
+  state only; the statements of task 5.3 that compare assistance values with capabilities.
+- *Options.* (a) No start term: the special case holds below the start state, and the indicator
+  is GAC's own convention; (b) a field `init : X → K` of the meaning, added at the state where the
+  value is taken, with a flag that ends the accumulation there.
+- *Default.* None (rule 36). Proposal of the specification: (a) for the trial; no statement of the
+  trial of task 2.4 depends on the answer.
+- *First needed.* Stage 5 (task 5.3).
+- *Sources.* plan decision 6, Section 5.5; `notes/assistance.md`, Sections 5.2 and 7 (finding 2).
+
+**C40. Which value does the assisting AI player's decision rule use at a later decision point,
+when utility goals discount differently?** (asked 18 December 2026; `notes/assistance.md`,
+Section 5.2, A2).
+- *Question.* With the principal's own discounting inside each utility goal (ruling 21), two
+  candidates rank the AI player's actions differently at a decision point after the start: (a)
+  the value at the start, which there equals the optimum against the filter weighted by the
+  principal's own weights of the moves already made; (b) the value from the decision point on
+  against the filter, the reading of the partially observed decision problem of plan Section 5.7
+  and task 5.3. They agree when the accumulated weight is the same on all paths that agree with
+  the AI player's record, for instance with one common weight.
+- *Why it matters.* Task 5.3 cannot state its theorem for different weights before the answer;
+  (b) is not time-consistent with (a), and (a) needs a forward mass with the weights as factors.
+- *Options.* (a); (b); both as candidates of their own.
+- *Default.* None (rule 36). The trial of task 2.4 computes both on its example (by hand: 1023/2500
+  for the optimum at the start, 159/400 for the rule at the filter) and decides neither.
+- *First needed.* Stage 5 (task 5.3).
+- *Sources.* plan Section 5.7, task 5.3; ruling 21; `notes/assistance.md`, Sections 1.3, 5.2 and
+  7 (finding 6).
+
+**C41. What does the end of the play cost in the expected free energy?** (asked 18 December
+2026; `notes/active-inference.md`, Section 5.2, I1).
+- *Question.* The observation `none` (the play ends before the agent moves again) has a weight in
+  the preference distribution and enters the risk term like any label. Is that the cost of the end
+  of the play?
+- *Why it matters.* The EFE of policies under which the end is uncertain; the statements of
+  task 9.1.
+- *Options.* (a) As written: the end is an observation with its own preference weight; (b) no
+  term once the play may end (the sum stops), which differs from (a) when the end is uncertain;
+  (c) the end as a state of the form with its own label (a change of the model, not of the code).
+- *Default.* None (rule 36). Proposal of the specification: (a), which needs nothing new.
+- *First needed.* Stage 9 (task 9.1).
+- *Sources.* plan Section 5.11; `notes/active-inference.md`, Section 5.2.
+
+**C42. Preferences of weight zero in the risk term** (asked 18 December 2026;
+`notes/active-inference.md`, Section 5.2, I2).
+- *Question.* With Mathlib's convention `Real.log 0 = 0`, the KL divergence against a preference
+  distribution that is 0 on an observation of positive probability is finite, where it should be
+  +∞. How are such preferences treated?
+- *Why it matters.* Every statement about the risk term over ℝ (task 9.1), and EFE rules whose
+  preference distribution excludes outcomes.
+- *Options.* (a) A named hypothesis that the preference distribution is positive on every
+  observation that can occur; (b) values in `EReal` or `WithTop`, so that the cost is +∞; (c) a
+  large finite penalty, a normative parameter.
+- *Default.* None (rule 36). Proposal of the specification: (a).
+- *First needed.* Stage 9 (task 9.1).
+- *Sources.* plan Section 5.11, decision 7; `notes/active-inference.md`, Sections 4, 5.2 and 7
+  (finding 3).
 ---
 
 ## 4. Class D: settled by the default unless the user objects
@@ -1967,21 +2030,22 @@ NM:476–478, 584–585 (places as in lit-namdp-D8); `code/empo_tree.py:106–10
 |---|---|---|
 | A | needed at Checkpoint 0 | 4 |
 | B | needed before the core is frozen (Checkpoint 2) | 12 |
-| C | needed at a later stage | 38 |
+| C | needed at a later stage | 42 |
 | D | settled by the default unless the user objects | 26 |
 | E | possible errors or gaps in the papers and notes | 21 |
-| | **Total** | **101** |
+| | **Total** | **105** |
 
 Of these, 83 were found in Stage 0; B9 to B12 were added in Stage 2 (the review of 3 December 2026).
 C30 and C31 were added on 12 December 2026 (the specification of task 2.2), and C32 on the same
 day (tasks 2.8 and 2.16). D22 and D23 were added the same day (the specification of tasks 2.9 and
 2.13), and C33 and D24 (the specification of task 2.3). C34 and C35 were added on 18 December
 2026 (the specification of tasks 2.5, 2.6 and 2.10), and C36 to C38 on the same day (the
-specification of task 2.11), and D25 and D26 (the specification of task 2.15).
+specification of task 2.11), and D25 and D26 (the specification of task 2.15), and C39 to C42 (the
+specifications of tasks 2.4 and 2.7).
 
 Class C by stage: Stage 3: 3 (C1 to C3); Stage 4: 16 (C4 to C16, C30, C31, C33); Stages 3 and
-4: 1 (C17); Stage 5: 5 (C18 to C20, C34, C35); Stage 6: 4 (C21 to C24); Stage 7: 4 (C25, C36 to
-C38); Stage 9: 5 (C26 to C29, C32).
+4: 1 (C17); Stage 5: 7 (C18 to C20, C34, C35, C39, C40); Stage 6: 4 (C21 to C24); Stage 7: 4 (C25,
+C36 to C38); Stage 9: 7 (C26 to C29, C32, C41, C42).
 
 Class E by source: EMPO paper 8; responsibility material 3; trajectory-power note 1;
 steerability note and short paper 3; dynamic-consistency note 1; Dima et al. (2025) 3;
