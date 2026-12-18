@@ -1251,6 +1251,10 @@ Each default is recorded in the decisions register or in `NAMES.md` and can be r
   library for the core is small (rt-core-D8; rt-results-D5).
 - *First needed.* Stage 1.
 - *Sources.* gt-design-VQ2, -M1; rt-note Section 5.3, item 3; gt-note Section 6.3, item 2.
+- *Status (18 December 2026; task 2.11).* A related point of layout: the planned `Core/Measurable`
+  and `Core/Agree` read the instances of `NoWait` and `WaitWF` for `ProbabilityMeasure ℝ≥0` and
+  `laplaceWeight`, which are in `Bridges/Mathlib.lean`; either these move into the core or the two
+  modules sit above the bridges (`notes/measurable-layer.md`, Section 8, finding 6; plan L16).
 
 **D6. Enumerations and universes of the finite layer (L2).**
 - *Question.* Do finite models carry explicit enumerations and live in universe `Type`, as the
@@ -1267,6 +1271,9 @@ Each default is recorded in the decisions register or in `NAMES.md` and can be r
 - *First needed.* Stage 0 (task 0.5); Stage 1.
 - *Sources.* rt-core-Q4, -D6 (corrected), -D7; rt-results-D2; rt-note Q7; lit-resp-M4;
   gt-prob-D7; brief C16, C17.
+- *Status (18 December 2026; task 2.11).* The image of a finite form in the measurable layer is
+  standard Borel only for countable states, so the statements of task 7.2 that read conditional
+  laws ask `Countable X` (`notes/measurable-layer.md`, Section 8, finding 5; plan L2).
 
 **D7. The canonical tree of a model.**
 - *Question.* Does the unfolding list only successors of non-zero probability, and does it

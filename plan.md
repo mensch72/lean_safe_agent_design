@@ -3217,6 +3217,10 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   Amendment (approved in rulings 1 and 7; recorded with the batch of 9 and 10 December 2026): `Rate`
   is no longer a parameter of the game form, which becomes `EventGameForm S X K`; a discount rate is
   a parameter of a metric (rulings 2 and 27; Section 5.3; `notes/model-design.md`, Section 2.12).
+  Result (task 2.11, 18 December 2026; `notes/measurable-layer.md`, Section 8): the image of a
+  finite form carries the discrete σ-algebra on the states and is standard Borel only for countable
+  states, so the statements of task 7.2 that read conditional laws ask `Countable X`, although the
+  core allows any type of states (question D6).
 - **L3. Actions and availability** (fixed in Stage 0; tested by the trial definitions of Stage 2).
   One action type `A` and one type `B` of information states serve all movers. Availability is a
   menu, `menu : E → B → List A` in the signature: a function of the label, which lists the available
@@ -3275,6 +3279,13 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   which the metric computes from the law of the move; durations in the field of the values; the
   discount the metric's rule for each person and state (`DiscountRule`), with the factor function
   given beside the rate where the scalars have no exponential.
+  Result (task 2.11, 18 December 2026; `notes/measurable-layer.md`, Sections 8 and 9): the
+  measurable layer shares the shape in part. Its form stores κ and O (ruling 34 (1)); `pre` is
+  derived as the image of κ, with the finite meaning R⁰, and `hold` as the conditional law of the
+  wait given (x, e, y) (`draw_eq`, by Mathlib's disintegration), so it reads only the draw. The
+  finite pair `pre`, `hold` is the counterpart of κ only for forms with `DrawOnly` (question C37),
+  and a finite form gives an occupation kernel only if its state does not move between events
+  (question C38).
 - **L5. Values** (fixed in Stage 0; tested by the trial definitions of Stage 2). The linear solution
   operator `linSolve rank c k : X → V`, for a kernel `k : Kern K X X` of the reference layer, has
   values in a module over the scalars (`[Semiring K] [AddCommMonoid V] [Module K V]`), so that
@@ -3401,6 +3412,12 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   `InstantSubmoves` is restated on `hold`: a move that does not end an event takes no time, and
   nothing happens between the sub-moves of one event; whether it is a clause of well-formedness
   stays core-design question 7.
+  Result (task 2.11, 18 December 2026; `notes/measurable-layer.md`, Sections 8 and 9): laws stay
+  separate predicates in the measurable layer, read at almost every draw, and every clause of the
+  finite `WF` has a clause there or holds by type (`pre_nonneg`, `hold_wf`). One difference:
+  Mathlib's `Kernel` carries its measurability in its type, and the conditional law and densities
+  take finiteness classes as instance arguments, so some derived data of the measurable layer exist
+  only under a law.
 - **L8. Versions and dependencies.** One Lean and Mathlib version for the whole project: Lean
   `v4.36.0` and Mathlib `v4.36.0`, the versions of GameTheory. The Stage 0 check found that they
   serve the responsibility library too: it is pinned to a release candidate of the previous version
@@ -3428,6 +3445,13 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   - Measured in Stage 0: the default build compiles neither GameTheory nor the responsibility
     library when only separate libraries import them. The file format is the subject of L17; the
     figures behind this item are in `notes/gametheory.md` and `notes/responsibility_theory.md`.
+  Result (task 2.11, 18 December 2026; `notes/measurable-layer.md`, Sections 8 and 9): Mathlib
+  `v4.36.0` has what the measurable signatures need (`Kernel.partialTraj`, `Kernel.condKernel`,
+  `Kernel.disintegrate`, `IsZeroOrProbabilityMeasure`), but no σ-algebra on `Option` or `List`, no
+  `MeasureSpace ℝ≥0`, no class of sub-probability kernels, and few lemmas on the σ-algebra of sigma
+  types; the trial pulls a σ-algebra on lists back from `Σ n, Fin n → α`. `Kernel.map` and
+  `Measure.map` are zero for maps that are not measurable, so a statement that reads such a map is
+  only as strong as the measurability its proof establishes.
 - **L9. Beliefs after events of probability zero** (open). A convention for what an exact belief is
   after an observation history that had probability zero. This is needed in Stage 5; propose options
   in Stage 2 and ask the user. The options collected so far: (a) beliefs are defined only on
@@ -3616,6 +3640,11 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   8; tasks 2.14 and 3.9; `notes/model-design.md`, Section 3.5).
   Open (`notes/model-design.md`, Section 11.1, item 19): where "uncorrelated" is asked of an
   interpreted product. Working default: at the draws of the form (`UncorrelatedAtDraws`).
+  Result (task 2.11, 18 December 2026; `notes/measurable-layer.md`, Section 8): the instances of
+  `NoWait` and `WaitWF` for `ProbabilityMeasure ℝ≥0` and `laplaceWeight` are in
+  `Bridges/Mathlib.lean`, above the core. The planned `Core/Measurable` and `Core/Agree` read them,
+  so either these declarations move into the core or the two modules sit above the bridges, against
+  "`Core/` imports only Mathlib and other files of `Core/`" (question D5).
 - **L17. File format.** All framework files are ordinary Lean files, without a `module` header, and
   the framework's libraries set `allowNonModules = true` in the lakefile; files that import the
   responsibility library stay ordinary in any case (default; question D4). *Reason.* A measured
@@ -4368,6 +4397,19 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   choice for a counterfactual.
 - 2.11 The measurable layer: type signatures of the same core objects with Mathlib's Markov kernels,
   to check early that the two layers can share their vocabulary.
+  Done (18 December 2026; specification and result in `notes/measurable-layer.md`):
+  `Trial/Measurable/Signatures.lean` (859 lines, 112 declarations; 14 statements without proof, the
+  agreement and path-law statements left to tasks 7.1 and 7.2, so the file is not in the audit). No
+  change of the core was needed. The signature, moves, profiles, state and joint policies, the
+  classes `NoWait` and `WaitWF` with their instance for probability measures, the Laplace weight and
+  `rankFix` serve the measurable layer unchanged (test M1). The measurable form reads κ and O and
+  derives `pre` and `hold` (M2). Its laws are read at almost every draw (M4). The path law has the
+  finite type of histories and the finite recursion, besides the route through
+  `Kernel.partialTraj` (M5). The agreement of task 7.2 is stated for one state policy on both
+  layers (M6), and the toy model has an image (M7). Sixteen definitions that read only the
+  information map, the menu or the law of a move take the finite form as an argument and are copied
+  (M3). Findings for the note of Checkpoint 2 are under L2, L4, L7, L8 and L16, and in questions
+  C36 to C38.
 - 2.12 The design counterexamples over ℚ, *with proofs* (they are cheap; (a) to (c) justify
   decision 1, and (d) bears on decision 13): (a) options do not determine counts: two models
   whose macro processes on the retained states have the same attainable joint laws of return

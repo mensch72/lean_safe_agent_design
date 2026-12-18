@@ -534,3 +534,95 @@ cache (the scratch check with them took about 30 s).
     joint policies, the two classes of ruling 48 with their instance for probability measures,
     the Laplace weight and the recursion on the rank are shared unchanged; the agreement is
     stated for one and the same state policy in both layers.
+
+---
+
+## 9. Result (18 December 2026)
+
+Phase 2 wrote `Trial/Measurable/Signatures.lean` (859 lines) in the order of Section 1.1, groups
+A to F. It checks with `lake env lean` and builds with `lake build Trial.Measurable.Signatures`;
+the only warnings are the 14 `sorry` of Section 9.2, all in statements marked S. No definition
+contains a `sorry`, and every statement marked P is proved. The file has 112 declarations: 82
+named in Section 1.1 and 30 helpers (Section 9.3, item 1), against the estimate of about 70
+declarations and 500 to 700 lines (Section 7). The core, `SafeAgents/Bridges/Mathlib.lean` and
+the other trial files are unchanged.
+
+### 9.1 The tests
+
+| Test | Result | Declarations that show it |
+|---|---|---|
+| M1. Shared types | passed | Every declaration elaborates with `GameSig`, `Kind`, `Move`, `Profile`, `StatePolicy`, `InfoPolicy`, `believed`, `WaitWF`, `rankFix` and `laplaceWeight` unchanged; the σ-algebras on E, A, B stand beside the signature as instance arguments. `NoWait`, `endState` and `RankLocal` are shared by type but read by no declaration of the file (`RankLocal` would be read by the proof of `linValue_eq`). |
+| M2. Derived fields | passed | `pre` (the image of κ), `holdKernel` and `hold` (Mathlib's `Kernel.condKernel`), `weight` of type `(ProbabilityMeasure ℝ≥0 → K) → Move S X → K`; `draw_eq` is proved from Mathlib's `Kernel.disintegrate`. `hold` and `weight` exist only under `[StandardBorelSpace X] [MeasurableSpace.CountablyGenerated S.E] [IsFiniteKernel G.draw]`. |
+| M3. Copies | measured: 16 | 15 copies with the finite bodies unchanged (7 in group B: `infoAt`, `label`, `menuAt`, `labelOf`, `isDecision`, `decisionLabels`, `ownRecord`; 8 in group C: `lift`, `infoTuple`, `liftInfo`, `closeWith`, `AmbiguityObservesState`, `StatePolicy.OnMenu`, `StatePolicy.Legal`, `StatePolicy.ReadsInfo`), and `weight`, whose body is the finite text on the derived `hold`. No copy needed another body. Inside `SafeAgents.Measurable` the copies are reached as `StatePolicy.OnMenu σ G`, not by dot notation (Section 2.2, item 6). |
+| M4. Laws | passed | `WF` has five clauses (`draw_law` with Mathlib's `IsZeroOrProbabilityMeasure`; `menu_ok`, `chance_forced`, `land_prob`, `rank_lt` at almost every draw); the finite `pre_nonneg` and `hold_wf` have no clause, since they hold by type. `ofFinite_wf` elaborates; it asks countable discrete event types (Section 9.3, item 6). |
+| M5. Path law | passed | `pathLaw` has values in `List (Move S X)` and follows the finite recursion (`Kernel.piecewise`, `⊗ₖ`, `Kernel.comap`, `Kernel.map`); `pathLawFrom` is a kernel for a measurable rank (proved); `chain` and `pathTraj` (Mathlib's `Kernel.partialTraj` on `ChainState S X = X ⊕ (ℝ≥0 × Move S X)`); `pathLaw_eq_pathTraj` elaborates. The σ-algebra on lists rests on `measurable_cons` (proved). |
+| M6. Agreement | passed | `ofFinite_moveLaw`, `ofFinite_pathLaw` and `ofFinite_linValue` elaborate with one `σ : StatePolicy S X ℝ` on both sides; its measurability on the image is `fun _ => Measurable.of_discrete`. `ofFinite_pre` is proved. |
+| M7. Toy | passed | `Toy.measurableGame` elaborates; `Toy.holdFactors` and `Toy.stillBetweenEvents` are proved. The toy's types needed discrete σ-algebras and a `Countable Ac` instance, which the example file does not provide. |
+
+### 9.2 The `sorry`s (all statements marked S)
+
+| Statement | Task that would remove it |
+|---|---|
+| `Meas.toMeasure_bind` | 7.2 (the bridge under the agreement) |
+| `discountedPre_eq` | 7.2 ("a metric's discounted kernels are derived on both sides") |
+| `pathLaw_isMarkov` | 7.1 (the path law by finite composition) |
+| `pathLaw_eq_pathTraj` | 7.1 |
+| `noAccumulation_of_rankLaw` | 7.1 (rank-bounded termination, property 4) |
+| `linValue_eq` | 7.1 |
+| `occStill_agrees` | 7.2 (question C38) |
+| `ofFinite_wf`, `ofFinite_hold`, `ofFinite_moveLaw`, `ofFinite_pathLaw`, `ofFinite_linValue` | 7.2 |
+| `WaitLaw.toMeasure_isProb`, `WaitLaw.laplaceWeight_toMeasure` | 7.2 (the waits of the finite family as measures) |
+
+### 9.3 Departures from Sections 1 to 7
+
+1. **Helpers.** Not named in Section 1.1: `Move.ofTuple`, `Move.measurable_toTuple`,
+   `Move.measurable_dst`, `List.toSigma_cons`, `List.toSigma_symm_mk`,
+   `measurableEmbedding_sigmaMk`, `measurable_finCons`, `lebesgueNNReal` (Lebesgue measure on
+   ℝ≥0, Section 5) with its `SigmaFinite` instance, `measurableSet_isTerminal`, `actAt` and
+   `landAt` (the action and the landing at a draw as kernels, which need countable discrete event
+   types), `ChainState`, `cur`, `measurable_cur`, `waitsOf`, `WaitPiece.toMeasure`, `Toy.waitLaw`;
+   the instances `IsSFiniteKernel` and `IsFiniteKernel` of `pre`, `IsMarkovKernel` of
+   `holdKernel`, `IsSFiniteKernel` of `moveLawT` and `moveLaw`, which a definition hides from
+   instance search; and seven instances for the toy's types.
+2. **`List.toSigma`** is a measurable equivalence built on Mathlib's `List.equivSigmaTuple`;
+   Mathlib already has the equivalence, though not the σ-algebra.
+3. **Order.** `NoAccumulation` and `noAccumulation_of_rankLaw` stand in group D after
+   `pathTraj`, which they read, and not in group B.
+4. **`drawOnly_iff`** asks `[Nonempty D]`: with an empty type of laws, a signature with states and
+   event types but no actions satisfies `DrawOnly` and has no function `h`. Both instances of D
+   are non-empty.
+5. **`ofFinite`** writes κ at `x` as the finite sum over the support of R⁰ of the weight times
+   `(μ (h x e y)).map (·, (e, y))`, which is the bind of Section 1.1 written out. `ofFinite_pre`
+   asks that μ be a probability at the draws of the support. Without that, the R⁰ of the image
+   is not the measure of R⁰, so the hypothesis is not left to `ofFinite_wf` alone.
+6. **Hypotheses added to statements marked S.** Without them the statements could be false under
+   Mathlib's conventions:
+   - `Meas.toMeasure_bind` asks measurable singletons in `α`, since `Measure.bind` is zero for a
+     map that is not almost everywhere measurable.
+   - `discountedPre_eq` and `WaitLaw.laplaceWeight_toMeasure` ask `0 ≤ ω`. Otherwise the transform
+     may be infinite while `laplaceWeight`, a Bochner integral, is 0.
+   - `linValue_eq` and `noAccumulation_of_rankLaw` ask a measurable rank, so that the moves that do
+     not lower the rank form a measurable set and the rank law at almost every draw passes through
+     the composition of kernels.
+   - `ofFinite_wf` and `ofFinite_hold` ask countable discrete event types. "Almost every" under a
+     point mass means "at the point" only if singletons are measurable; with a coarser σ-algebra
+     on E, an uncharged event type at the same pre-event state can break an almost-everywhere
+     clause.
+   - `pathLaw_eq_pathTraj` asks `G.WF` and legality at the draws.
+   - `TimeInState` also says that the landing keeps the time.
+
+### 9.4 Findings that change Section 8
+
+1. **Finding 7, the count.** The copies are 16: 15 in groups B and C, and `weight`. Section 2.2,
+   item 6, and test M3 said fifteen including `weight`.
+2. **Finding 4, Mathlib.** Mathlib's σ-algebra on sigma types has almost no lemmas at the pinned
+   revision. That the inclusion of one summand is a measurable embedding had to be proved here
+   (`measurableEmbedding_sigmaMk`), and so did the measurability of consing. Mathlib's
+   `Kernel.map` and `Measure.map` take no proof of measurability and are zero for maps that are
+   not measurable. A statement that reads a map, such as `pathLaw_eq_pathTraj` with `histOf`, is
+   therefore only as strong as the measurability its proof establishes.
+3. **Findings 5 and 10, the agreement.** Besides countable states for the conditional law
+   (finding 5), the statements of task 7.2 that read laws at almost every draw ask measurable
+   singletons in the event types; the trial asks countable discrete event types, which the closed
+   kernels need anyway. Every derived kernel needs its finiteness instance restated, since a
+   definition hides the construction from instance search (finding 10).
