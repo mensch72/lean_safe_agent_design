@@ -21,11 +21,18 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 18 December 2026, about 16:15 UTC. Stage 2 (plan Version 3, approved by the user);
+Last update: 18 December 2026, about 20:30 UTC. Stage 2 (plan Version 3, approved by the user);
 tasks 2.14, 2.2, 2.3, 2.8, 2.9, 2.12, 2.13, 2.16 and 2.1 (a) to (f) are done (2.17 measured, its
 remedy open); the batch that applies the model design is complete; rulings 39 to 49 are recorded. No
 question to the user is open. The gate of Checkpoint 2 is the user's review of the *statements* of
 task 2.1 (b) to (e).
+
+**Second five-hour limit, 18 December:** a usage limit stopped agents (5) (phase 2 of tasks
+2.5/2.6/2.10; `Trial/Mind/Belief.lean` 1278 lines, `Code.lean` 423, `Embedded.lean` 670, the last
+not compiling) and (7) (phase 2 of task 2.15; `Trial/Levels/Revision.lean` 297 lines) at about
+16:20 UTC; their files are backed up in private `drafts/task-2.5/wip/Mind/` and
+`drafts/task-2.15/wip/` (`28d1df3`). The limit reset at 20:20 UTC, and both agents were resumed
+with SendMessage at about 20:30 UTC.
 
 **Five-hour limit, 18 December:** a usage limit stopped agents (5) (phase 2 of tasks 2.5/2.6/2.10;
 `Trial/Mind/Belief.lean` 763 lines on disk) and (6) (the specification of task 2.11;
