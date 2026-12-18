@@ -37,6 +37,8 @@ import Trial.Power.Round
 import Trial.Power.SMCounter
 import Trial.Power.SMCounterWF
 import Trial.Power.SMFirstIP
+import Trial.Power.SMIPC01
+import Trial.Power.SMFirstPC01
 import Trial.Power.SMLevels
 import Trial.Power.Shape
 import Trial.Resp.Unfold

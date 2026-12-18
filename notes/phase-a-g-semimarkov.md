@@ -18,10 +18,10 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | Statement | Status | Section | Step |
 |---|---|---|---|
 | `SMFirstTheoremGAC` (S4), existing claim | expected to hold [a sketch] | 3.2 | Y4 |
-| `SMFirstTheoremIPSep` (new): separable, without (I7-S) | false (wave 11); repair with (C01) [open] | 3.3 | Y6 |
-| `SMFirstTheoremIP` (new): log form, (I5a) as printed | false (wave 11); repair with (C01) [open] | 3.3 | Y6 |
+| `SMFirstTheoremIPSep` (new): separable, without (I7-S) | false (wave 11); repair with (C01) proved (wave 11) | 3.3 | Y6 |
+| `SMFirstTheoremIP` (new): log form, (I5a) as printed | false (wave 11); repair with (C01) [open], proved with static multiples | 3.3 | Y6 |
 | `FindingI6aPowerSM`, `FindingI6dPowerSM` (existing) | false (wave 11; I6a given a premise [by hand]); repairs with `f` increasing [open] | 3.3 | Y6 |
-| `SMFirstTheoremPSum` (new), weighted variant beside it | expected to hold [a sketch] | 3.4 | Y7 |
+| `SMFirstTheoremPSum` (new), weighted variant beside it | expected to hold [a sketch]; (C01) variants of the five P claims stated (wave 11), open | 3.4 | Y7 |
 | `SMFirstTheoremPMean` (new; false on the Round domain) | expected to hold [a sketch] | 3.4 | Y7 |
 | `SMFirstTheoremTEvSC` (new): time weight `[d]` | weight [by hand]; rest [a sketch] | 3.5 | Y9 |
 | `SMFirstTheoremTEv` (new), without (T8-SC-Ev) | expected to hold [a sketch] (wave 11) | 3.5 | Y9 |
@@ -654,6 +654,27 @@ are `(½, 1 + a^ζ)` twice, and the counts are `1 + 2 (a/2)^ζ + (a²)^ζ` and
 `ζ = 1`, proved (`stateGoalCountFailsREC`); the count of the unfolding, `n2Count`, meets (CN1)
 on 𝒟₁ (`n2Count_axioms`). The compatibility read on an explicit unfolding model (states as
 paths) is not stated.
+
+**Status (18 December 2026, wave 11; (C01) and the level I).** `SMFirstTheoremIPSepC01`, proved
+(`smFirstTheoremIPSepC01`, `SafeAgents/Power/Axioms/SMIPC01Claim.lean`, moved from the trial with
+its statement unchanged; that module enters `SafeAgents/Power.lean` once the trial copy is
+gone). The argument is in `SMIPC01.lean`: a gadget (`SMIPC01Gadget.lean`) realises every profile
+in `[0, 1]^n` with a positive entry on the timed part (`SMIPC01.realised_of_fill`); Q1 and U5 at
+each size `n ≥ 3` and U4 give one generator `f` at level one (profiles `1 ::ₘ x`); (I3a), with a
+padded 0 replaced by 1, compares any two such profiles (`SMIPC01.phi_lt_iff`), without (I7-S);
+(C01) and (C2a) make every realised profile of this kind. Without (C01) the separable form
+holds on the realised profiles in `[0, 1]` (`SMIPC01.separable_on_unit`). The hypotheses are
+met, so the claim does not hold emptily (`SMIPC01.exists_axiomsSepC01`, `SMIPC01Tame.lean`:
+`levelCEndGAC 1` where the time is in the state, the capped probability elsewhere).
+`SMFirstTheoremIPC01` stays open: (I7-S) speaks only of admissible race products, and none is
+constructed. Beside it, `SMFirstTheoremIPC01Static` adds `SMStaticMultiples` (static race
+products realise `m`, `k` ones and `k • m` together) and is proved (`smFirstTheoremIPC01Static`;
+the log form by Q3 from `F (k u) = F u + F k`, the convexity on `[0, 1]` by F7 from (I5a));
+`smFirstTheoremIPC01_of_staticMultiples` in `Trial/Power/SMIPC01.lean`. Y7: the variants with
+(C01) of `SMFirstTheoremPOne`, `…PSum`, `…PMean`, `…PMeanNonneg` and `…PWeightedScale` are
+stated in `Trial/Power/SMFirstPC01.lean`, open, as the claims, which the leak does not reach;
+both need static race products ((I7-S), (P8-S), (P5-S), (P5-SC)), `…PSum` and the weighted
+claim also the bystanders of (P4a).
 
 ## 7. Points for the user
 

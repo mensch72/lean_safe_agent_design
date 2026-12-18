@@ -1,6 +1,7 @@
 import Trial.Power.SMLevels
 import SafeAgents.Power.Axioms.SMFirstIP
 import SafeAgents.Power.Axioms.SMSuffI
+import SafeAgents.Power.Axioms.SMIPC01Claim
 
 /-!
 # Trial: the separable and the logarithmic form of the level I on the SemiMarkov domain (wave 11)
@@ -22,9 +23,11 @@ have the entry 5.
 * `not_smFirstTheoremIP` [proved]: `SMFirstTheoremIP` is false, under Q1 for sequences and for
   lotteries and Q3 (which it assumes): `levelCEndGAC 1` and `smLdSumIP (levelCEndGAC 1) 1`
   (`SafeAgents/Power/Axioms/SMSuffI.lean`) meet its hypotheses.
-* `SMFirstTheoremIPSepC01`, `SMFirstTheoremIPC01` [open]: the repairs, with (C01)
-  (`AxiomC01SM`, the capability in `[0, 1]` on the whole domain), which the counter-models fail
-  (`SMLeak.not_axiomC01SM_leakC`).
+* `SMFirstTheoremIPSepC01`, `SMFirstTheoremIPC01`: the repairs, with (C01) (`AxiomC01SM`, the
+  capability in `[0, 1]` on the whole domain), which the counter-models fail
+  (`SMLeak.not_axiomC01SM_leakC`). The first is proved and was moved verbatim to
+  `SafeAgents/Power/Axioms/SMIPC01Claim.lean` at the merge (wave 11, S3SH); the second is open,
+  proved with static multiples as a further hypothesis (`SMFirstTheoremIPC01Static`).
 -/
 
 namespace SafeAgents
@@ -104,27 +107,13 @@ theorem not_smFirstTheoremIP (hQ1 : QuasiArithRepSeq) (hQL : QuasiArithRepLotter
     levelCEndGAC_axiomC3tSM one_pos, levelCEndGAC_axiomC4tSMEnd zero_le_one,
     levelCEndGAC_axiomC5aSMEnd zero_le_one, i1, i2, i3, i4, smLdSumIP_axiomI7S zero_le_one⟩
 
-/-- **The separable form of the level I with (C01)** (ruling 112, the repair of
-`SMFirstTheoremIPSep`). **Status**: [open]; expected to hold [a sketch]: with (C01) and (C2a)
-every realised profile lies in `[0, 1]^n` with a positive entry, which the timed part realises
-already [by hand], so by (I1a) the leak adds no profile and the sketch of `SMFirstTheoremIPSep`
-applies; its counter-model fails (C01) (`SMLeak.not_axiomC01SM_leakC`).
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
-and Q3 are arguments (rule 8a); for every capability object `C` and individual power object `I`
-over ℝ, the hypotheses are those of `SMFirstTheoremIPSep` and (C01) (`AxiomC01SM`).
-
-The result is that proposition: under them, `I` has the separable form `SMIPSeparable`. -/
-def SMFirstTheoremIPSepC01 : Prop :=
-  QuasiArithRepSeq → QuasiArithRepLottery → AdditiveOuter →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomC01SM C → AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I →
-    SMIPSeparable C I
-
 /-- **The first theorem of the level I with (C01)** (ruling 112, the repair of
 `SMFirstTheoremIP`). **Status**: [open]; expected to hold [a sketch], as
-`SMFirstTheoremIPSepC01`, with the steps P6 to P9 of `firstTheoremIP7S`.
+`SMFirstTheoremIPSepC01` (proved), with the steps P6 to P9 of `firstTheoremIP7S`. With static
+multiples (`SMStaticMultiples`) as a further hypothesis it is proved, `smFirstTheoremIPC01Static`
+(`SafeAgents/Power/Axioms/SMIPC01.lean`), and it follows from them for every pair of objects that
+meets its hypotheses (`smFirstTheoremIPC01_of_staticMultiples`, `Trial/Power/SMIPC01.lean`); the
+library builds no admissible static race product (`ParAdm`) to supply them (wave 11, S3SH).
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
 and Q3 are arguments (rule 8a); for every capability object `C` and individual power object `I`

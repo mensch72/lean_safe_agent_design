@@ -45,19 +45,23 @@ Keep this file current: update it whenever the state changes, and push.
   beside `AxiomP4aSM`, met by its objects, so the weighted claim with it is false outright
   (`Trial/Power/SMCounterWF.lean`); plain (P4a) for them open; S3SA, the restated I6 claims: those
   read at the end of the event fall to its counter-model (`Trial/Power/I6Verdicts.lean`), repairs
-  beside them; then S3SA stopped. New: S3SH, the (C01) repairs `SMFirstTheoremIPSepC01`,
-  `SMFirstTheoremIPC01` (private brief `brief-s3sh.md`). Y7 waits for them. Done: S3SE, J5 to J7 (G0
-  proved, the trial claims moved to `CountTree{First,Compat,CompatTheta,Examples}.lean`; the note's
-  (CN2) claim for the second example false, repaired by `AxiomCN2Cut`); J8 done (S3SE: G1 on acyclic
-  graphs, `firstTheoremCountGraph`, `firstTheoremCountGraphN2`; B4, `stateGoalCountFailsREC`; (CN3)
-  and continuity read on one model beside the old ones, `CountTreeCutReadings.lean`). Done: S3SG,
-  the open statements of `Trial/Parallel/`: 3 of `Product.lean` and 2 of `Clocks.lean` proved and
-  moved (`Parallel/ProductProof.lean`, `ClocksProof.lean`); `parA_waypointBeforeEnd`, `parC_wf` and
-  (PE1) `parC_gac_and_add_or` false, repairs beside them (the first two proved, the third open); 2
-  more proved in the trial, 2 open (`parC_gac_pair_ge`, `parC_gac_pair_eq_rate_zero`); the trial
-  files `Relations.lean`, `TickProduct.lean`, `SemiMarkovProduct.lean` not attempted. S3SG resumed
-  on these, the open ones and the move of the two proved lemmas. Done: S3SF, the ten statements on
-  the operations: `delay_sureWait` (both domains) proved; `failRisk_failRisk` (both) and
+  beside them; then S3SA stopped. Done: S3SH (private brief `brief-s3sh.md`):
+  `SMFirstTheoremIPSepC01` proved, without (I7-S), not empty, moved to `SMIPC01Claim.lean`;
+  `SMFirstTheoremIPC01` open, proved with static multiples (`smFirstTheoremIPC01Static`); the (C01)
+  variants of the five Y7 claims stated, open. `SMFirstTheoremIPC01` and Y7 need admissible static
+  race products (`ParAdm`), not built yet: the next step on the critical path. Done: S3SE, J5 to J7
+  (G0 proved, the trial claims moved to `CountTree{First,Compat,CompatTheta,Examples}.lean`; the
+  note's (CN2) claim for the second example false, repaired by `AxiomCN2Cut`); J8 done (S3SE: G1 on
+  acyclic graphs, `firstTheoremCountGraph`, `firstTheoremCountGraphN2`; B4,
+  `stateGoalCountFailsREC`; (CN3) and continuity read on one model beside the old ones,
+  `CountTreeCutReadings.lean`); S3SE resumed on J9, J10. Done: S3SG, the open statements of
+  `Trial/Parallel/`: 3 of `Product.lean` and 2 of `Clocks.lean` proved and moved
+  (`Parallel/ProductProof.lean`, `ClocksProof.lean`); `parA_waypointBeforeEnd`, `parC_wf` and (PE1)
+  `parC_gac_and_add_or` false, repairs beside them (the first two proved, the third open); 2 more
+  proved in the trial, 2 open (`parC_gac_pair_ge`, `parC_gac_pair_eq_rate_zero`); the trial files
+  `Relations.lean`, `TickProduct.lean`, `SemiMarkovProduct.lean` not attempted. S3SG resumed on
+  these, the open ones and the move of the two proved lemmas. Done: S3SF, the ten statements on the
+  operations: `delay_sureWait` (both domains) proved; `failRisk_failRisk` (both) and
   `randWait_randWait` false (the robot's policy may be zero at `s₀`), now closed claims
   `FailRiskFailRisk`, `RandWaitRandWait` beside their disproofs, repaired by `…_adm` (proved); the
   five `…_sit_adm` open (admissibility is not known to give `M.WF`; with `M.WF` the two delays are

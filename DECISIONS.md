@@ -2941,6 +2941,19 @@ start state is no point mass (counter-model `levelCOpsCex`). They become the clo
 admissibility is not known to give the laws of the model (`M.WF`); with `M.WF` added the two delays
 are proved (`TickModel.levelCOps_delay_sit_adm_of_wf`, `SemiMarkovModel.delay_timedSit_adm_of_wf`).
 
+**18 December 2026, wave 11 (S3SH): the repairs with (C01) of the level I on the SemiMarkov
+domain.** `SMFirstTheoremIPSepC01` is proved and needs no (I7-S): Q1 for sequences gives one
+generator at the profiles with an entry 1 at each size, and (I3a) compares any two profiles in
+`[0, 1]^n` with a positive entry, all of which a gadget on the timed part realises; its hypotheses
+are met (`SMIPC01.exists_axiomsSepC01`), so it does not hold only emptily. It was moved verbatim to
+`SafeAgents/Power/Axioms/SMIPC01Claim.lean`. Without (C01) the separable form still holds on the
+realised profiles in `[0, 1]` (`SMIPC01.separable_on_unit`): the leak adds only profiles outside.
+`SMFirstTheoremIPC01` stays open; with static multiples (`SMStaticMultiples`) as a further
+hypothesis it is proved (`smFirstTheoremIPC01Static`). It and the five claims of step Y7, with or
+without (C01), need admissible static race products (`ParAdm`), which the library does not build
+yet; the (C01) variants of the five are stated beside them (`Trial/Power/SMFirstPC01.lean`, ruling
+112).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
