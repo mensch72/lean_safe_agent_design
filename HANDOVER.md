@@ -21,11 +21,22 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 18 December 2026, about 20:45 UTC. Stage 2 (plan Version 3, approved by the user);
-tasks 2.14, 2.2, 2.3, 2.5, 2.6, 2.8, 2.9, 2.10, 2.11, 2.12, 2.13, 2.16 and 2.1 (a) to (f) are done
-(2.17 measured, its remedy open); the batch that applies the model design is complete; rulings 39 to
-49 are recorded. No question to the user is open. The gate of Checkpoint 2 is the user's review of
-the *statements* of task 2.1 (b) to (e).
+Last update: 18 December 2026, about 21:10 UTC. Stage 2 (plan Version 3, approved by the user);
+tasks 2.14, 2.2, 2.3, 2.5, 2.6, 2.8, 2.9, 2.10, 2.11, 2.12, 2.13, 2.15, 2.16 and 2.1 (a) to (f) are
+done (2.17 measured, its remedy open); the batch that applies the model design is complete; rulings
+39 to 49 are recorded. No question to the user is open. The gate of Checkpoint 2 is the user's
+review of the *statements* of task 2.1 (b) to (e).
+
+**Done 18 December 2026, about 21:10 UTC: task 2.15** (model revision at one blind spot).
+Public `Trial/Levels/Revision.lean` (1589 lines, all proved, in the audit); result
+`notes/model-revision.md`, Section 9; plan: Done paragraph; status lines in C21, D11, D25, D26. The
+value of one resolution of a sub-model is one input of the replacement form; the guarantee and the
+ceiling bound the refined value, are exact without unresolved choices, and are not inputs of the
+replacement form (the Lean form of the default of C21). Finding for Checkpoint 2: the core's
+`withChoice` (and so `gacMinOver`, `gacMaxOver`) optimises at each move (x; e, y), source state
+included, while a state policy reads (e, y); the ends are attained by state policies under
+`OneSource` and need not be otherwise (D11). The empty `RevisionOpen.lean` of the agent was not
+kept. Gate: GATE-OK (1498 `SafeAgents`, 4348 `Trial` declarations).
 
 **Done 18 December 2026, about 20:45 UTC: tasks 2.5, 2.6 and 2.10** (the AI player's mind).
 Public `Trial/Mind/Belief.lean`, `Code.lean`, `Embedded.lean` (all proved, in the audit) and
@@ -130,7 +141,7 @@ browser regenerated.
 of the steerability note) plus 7 in `Trial/Aspiration/` (statements of the aspiration paper, for
 task 9.2) plus 1 in `Trial/Levels/MacroWeight.lean` plus 14 in `Trial/Measurable/Signatures.lean`
 (statements for tasks 7.1 and 7.2) plus 3 in `Trial/Mind/Open.lean` (statements for tasks 5.2 and
-5.4) (the audit covers 3935 `Trial` declarations)
+5.4) (the audit covers 4348 `Trial` declarations)
 (GameTheoryBridge.lean:409; Power/Sync.lean 805, 810, 817, 828, 848; Power/Operations.lean 313, 454,
 463, 1483). Part (e) drafts compile with `flock /tmp/lean.lock ./lc.sh <file>` in private
 `drafts/part-e/` (about 22 s). One Lean process at a time (`flock /tmp/lean.lock`).
@@ -140,15 +151,10 @@ tasks 2.12 and 2.17: done, see below; (2) tasks 2.8 and 2.16: done, see below; (
 responsibility bridge, both directions; ruling 49): done, see above. (4) tasks 2.9 and 2.13
 (two-level models): done, see above. (5) tasks 2.5, 2.6 and 2.10 (the AI player's mind; agent
 `a5abec1b681ad4bf3`): done, see above. (6) task 2.11 (the measurable layer; agent
-`ab10333b9bfd9d114`): done, see above. (7) task 2.15 (model revision at one blind spot; agent
-`a1fc251063b26032c`): the specification `notes/model-revision.md` is reviewed and committed
-(`013e3db`; its readings registered as D25 and D26); phase 2 (`Trial/Levels/Revision.lean`, free of
-`sorry`, and `RevisionOpen.lean` with the statements left open; result in Section 9 of the note,
-report tag REV-RESULT) sent at about 16:10 UTC, resumed after the second limit at about 20:30 UTC;
-brief private `drafts/briefs-2026-12-18/brief-revision.md`, progress private
-`drafts/task-2.15/PROGRESS.md`. (8) tasks 2.4 and 2.7 (assistance games; active inference), phase 1,
-the two specifications, started 18 December at about 20:45 UTC (agent `a4c7425bd07ce86c8`): brief
-private `drafts/briefs-2026-12-18/brief-assist-ai.md`, outputs public `notes/assistance.md` and
+`ab10333b9bfd9d114`): done, see above. (7) task 2.15 (model revision; agent `a1fc251063b26032c`):
+done, see above. (8) tasks 2.4 and 2.7 (assistance games; active inference), phase 1, the two
+specifications, started 18 December at about 20:45 UTC (agent `a4c7425bd07ce86c8`): brief private
+`drafts/briefs-2026-12-18/brief-assist-ai.md`, outputs public `notes/assistance.md` and
 `notes/active-inference.md` (untracked until reviewed), progress private
 `drafts/task-2.4/PROGRESS.md`, report tag ASSIST-SPEC.
 
