@@ -870,6 +870,12 @@ none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
   put with the options for L9 at Checkpoint 2.
 - *First needed.* Stage 5 (task 5.2).
 - *Sources.* gt-strands-VQ4, -D6, -D7, -M5.
+- *Status (18 December 2026; tasks 2.5 and 2.6).* Given the record of its own labels and
+  actions, the filter does not read the AI player's own policy, with no hypothesis of recall
+  (`bayesFilter_update`, `Trial/Mind/Belief.lean`); without recall the belief at a label does
+  (`Mind.Forgetful`). The filter theorem relative to a profile (`bayesFilter_isPosterior`) and its
+  corollary under perfect recall (`belief_eq_bayesFilter`) rest on a statement for task 5.2
+  (`Trial/Mind/Open.lean`). To be put to the user with C34 at Checkpoint 2.
 
 **C20. Communication between AI players (plan Section 5.10).**
 - *Question.* Are "sharing information cannot hurt a team" and the partition result of Crawford
@@ -1336,6 +1342,10 @@ Each default is recorded in the decisions register or in `NAMES.md` and can be r
   Decision rules are total, single-valued maps from values to distributions.
 - *First needed.* Stage 3 (tasks 3.6, 3.7).
 - *Sources.* lit-dyncon-VQ5, -D2; brief C34.
+- *Status (18 December 2026; task 2.10).* In the toy reality of task 2.10 all three actions of
+  the AI player tie at its first move, so the first bet is decided by the tie rule alone; the
+  example takes the first of the best (`tieFirst`) as its own working choice, not as the default
+  of this question (`notes/mind.md`, Section 10.5, item 6).
 
 **D11. State-wise optimisation assumes an optimiser who observes the state.**
 - *Question.* May the theorems on the steerability overseer, on the aspiration-driven AI player
@@ -1348,6 +1358,11 @@ Each default is recorded in the decisions register or in `NAMES.md` and can be r
   where it fails. Reason: this is what the sources prove.
 - *First needed.* Stage 4 (task 4.5); Stages 6 and 9.
 - *Sources.* lit-steer-VQ8, -M3; lit-dima-VQ5, -M2; lit-namdp-VQ5 (second half), -M2; brief C29.
+- *Status (18 December 2026; task 2.10).* `Mind.linear_le_withChoice_max`
+  (`Trial/Mind/Embedded.lean`): for every form, the state-wise optimum over a mover's actions
+  bounds the linear value under every policy legal at the draws. In the toy reality the optimum,
+  1/2, reads the hidden coin, which the AI player does not see, and is a strict ceiling over the
+  closed value 13/40.
 
 **D12. Core vocabulary.**
 - *Question.* "Landing kernel" (design document, trajectory-power note) or "post-event

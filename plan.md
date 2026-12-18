@@ -3221,6 +3221,13 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   finite form carries the discrete σ-algebra on the states and is standard Borel only for countable
   states, so the statements of task 7.2 that read conditional laws ask `Countable X`, although the
   core allows any type of states (question D6).
+  Result (tasks 2.5 and 2.10, 18 December 2026; `notes/mind.md`, Section 10): memory, sensor
+  reading and model code are functions on the states with named properties (`ComponentFollows`),
+  and no field of a record is needed. Well-formedness of the record augmentation follows by
+  transfer, without a check (`withRecord_wf`); that of the toy reality of task 2.10 is proved by
+  hand, in about 100 lines for five event types, a length that grows with the event types and the
+  branches of the kernels, not with the states. The core has no check of `WF` on a listed set of
+  reachable states (`wfB` needs an enumeration of the type of states).
 - **L3. Actions and availability** (fixed in Stage 0; tested by the trial definitions of Stage 2).
   One action type `A` and one type `B` of information states serve all movers. Availability is a
   menu, `menu : E → B → List A` in the signature: a function of the label, which lists the available
@@ -3244,6 +3251,10 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   movers, serves: the rule that writes memory is written on it with one projection of moves and
   no case split on the action type beyond the policy. Restricting `withMemory` to a set of movers
   is a change of the core, for the second batch that the note of Checkpoint 2 reports.
+  Result (tasks 2.5, 2.6 and 2.10, 18 December 2026; `notes/mind.md`, Section 10): no statement
+  splits cases on the action type or on the type of information states. One action type serves
+  the bet model of the codes and the toy reality; one statement uses the injectivity of the state
+  constructor on information states (`readsComponents_iff_readsInfo`).
 - **L4. Rates and kernels** (fixed in Stage 0; tested by the trial definitions of Stage 2). A model
   stores the undiscounted pre-event kernel R⁰ (`pre : X → FinDist K (E × X)`), a probability kernel
   from a state to the pairs of an event type and a pre-event state, and, for every discount rate ω,
@@ -3356,6 +3367,11 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   every kind, how the boundary values of a sequence goal are represented, and the carrier of a goal
   family. Working defaults: a record generic in the type of its goal families; a function of the
   state and the number of cells passed; a predicate.
+  Result (tasks 2.5 and 2.6, 18 December 2026; `notes/mind.md`, Section 10): the test passes. The
+  belief is the meaning of the record (`bayesFilter`), with a finite list of reachable beliefs
+  (`bayesFilter_mem_reachable`); a model code is a label with a meaning map into finite models
+  (`CodeSpec`, `laplaceCode`, `gridCode`); the record and the code of the embedded AI player of task
+  2.10 are folds over its own record.
 - **L7. Laws as predicates** (fixed in Stage 0; tested by the trial definitions of Stage 2). No law
   is built into a type. The laws of a model are stated on its data with the proposition
   `FinDist.Charges d a` ("`a` is listed with a non-zero weight"), which needs no decidable equality,
@@ -3545,6 +3561,11 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   recursion takes a state policy and a weight for each move, and its instances lose their rate
   argument (`notes/model-design.md`, Sections 2.6 and 3.6; the weight for each move is the default
   of item 2 of its Section 11.1, under L4).
+  Result (tasks 2.5, 2.6 and 2.10, 18 December 2026; `notes/mind.md`, Section 10): the new stage
+  operators are local (`occStaged_local`, `occAtStaged_local`, `nextOwnStaged_local`); nested
+  evaluations of codes follow the recursion on the rank when the codes are ordered
+  (`NestedSpec.value_eq`, under `Local`), and a self-referent evaluation is not local
+  (`not_local_of_selfReferent`).
 - **L13. Enumerations** (fixed in Stage 0; tested by the trial definitions of Stage 2). A type is
   enumerated by the class `Enum`: a complete list `elems` of its elements, in a fixed order and
   without repetitions (`complete`, `nodup`). No definition or theorem of the theory asks for it;
@@ -3578,6 +3599,13 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   Amendment (approved in ruling 12; recorded with the batch of 9 and 10 December 2026): the path law
   takes a state policy, and so do `moveWeight`, `pathWeight` and `PrefixWeightAgrees`
   (`notes/model-design.md`, Section 10.3).
+  Result (task 2.5, 18 December 2026; `notes/mind.md`, Section 10): the trigger does not occur.
+  The value of every linear staged recursion is the expectation, under the list path law, of the
+  sum of its contributions (`linear_value_eq_pathLaw`, proved by induction on the fuel), so a
+  path-level quantity such as the belief at a label is a local recursion on states (`occAt_eq`),
+  and no path law on the reference layer is needed. On a hidden coin tossed 20 times, whose paths
+  meet again, the table evaluator gives the belief after 7 heads, while the path law has 2 · 2²⁰
+  histories (`Mind.Ladder`). `linear_value_eq_pathLaw` is general and a candidate for the core.
 - **L15. Evaluation** (fixed in Stage 0; tested by the trial definitions of Stage 2). Examples are
   evaluated by one table evaluator, `tableValue F bot xs x`: a table of values filled over a list
   `xs` of states in which successors come after their predecessors. Its agreement lemma
@@ -4359,8 +4387,25 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   discounting is part of the utility goal (ruling 21).
 - 2.5 World-model updating in the sense of belief updating (Section 5.7): an AI player's memory
   and Bayes filter; model hypotheses ϑ chosen by an initial chance or ambiguity move.
+  Done (18 December 2026; specification and result in `notes/mind.md`, with tasks 2.6 and 2.10):
+  `Trial/Mind/Belief.lean`, in the audit. The AI player's memory is the record of its own labels and
+  actions, carried by the record augmentation `withRecord` (no change of the core); the Bayes
+  filter given the record does not read the AI player's own policy, with no hypothesis of recall
+  (`bayesFilter_update`); without recall the belief at a label does (`Mind.Forgetful`; question
+  C19). Exact beliefs over the generic field, with a finite list of reachable beliefs; hypotheses
+  drawn by an initial chance or ambiguity move, and the credal filter. The filter theorem, stated
+  in the product form of question C34 (`bayesFilter_isPosterior`, from `fwdMass_eq_recordJoint`),
+  is a statement for task 5.2, checked at every state of an example; it and the two theorems that
+  rest on it are in `Trial/Mind/Open.lean`. Results under L2, L3, L6, L12 and L14.
 - 2.6 Extension point A: a model code with a meaning map into finite models, inside a mental state;
   a learning update of the code (for example Dirichlet counts).
+  Done (18 December 2026; `notes/mind.md`): `Trial/Mind/Code.lean`, in the audit. Codes with a
+  meaning map, counts as the learning update, the reachable codes finite (`code_mem_reachableCodes`,
+  231 counts up to 20 tosses); the Laplace predictive differs from the predictive of a finite grid
+  (`laplace_ne_gridPredictive`; question C35); nested codes follow the recursion on the rank when
+  they are ordered, and level-k reasoning is an instance. That the counts are a sufficient
+  statistic of the exact filter is a statement for task 5.4 (`gridPosterior_eq_filter`, in
+  `Open.lean`), checked on an instance by the kernel.
 - 2.7 Active inference: expected free energy (risk plus ambiguity) of a policy in an agent's own
   model; the sophisticated-inference recursion on reachable beliefs.
 - 2.8 Extension point B: the set-valued recursion with explicit stages (state; drawn event type
@@ -4395,6 +4440,16 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
 - 2.10 An embedded AI player: a toy reality in which an AI player's sensor reading, memory and model
   code are state components and its decision procedure is plugged in as its policy; reopening its
   choice for a counterfactual.
+  Done (18 December 2026; `notes/mind.md`): `Trial/Mind/Embedded.lean`, all proved, in the audit. A
+  toy reality whose AI player bets on a hidden coin: its sensor reading, record and code are state
+  components, and its decision procedure, which evaluates the model of its code, is a profile entry
+  (`closed_legal`). The closed value is 13/40; reopening the player's choice gives the state-wise
+  optimum 1/2, a ceiling, since it reads the hidden coin (`linear_le_withChoice_max`, for every
+  form; question D11). Passing once at the first move (3/20) and the policy "always pass" (0)
+  differ. At the first move all actions tie, so the first bet is decided by the tie rule
+  (question D10). The tree view of `Trial/CoreSketch/Views.lean` is well formed from that move,
+  checked by the kernel; from the start state the kernel does not finish it, for a reason not
+  found.
 - 2.11 The measurable layer: type signatures of the same core objects with Mathlib's Markov kernels,
   to check early that the two layers can share their vocabulary.
   Done (18 December 2026; specification and result in `notes/measurable-layer.md`):

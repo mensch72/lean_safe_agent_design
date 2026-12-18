@@ -21,7 +21,7 @@ Readings are marked as readings, and each is a statement of its own.
 Contents: 1. What the step delivers. 2. Task 2.5: memory and the Bayes filter. 3. Task 2.6:
 model codes. 4. Task 2.10: an embedded AI player. 5. Building blocks, locality and the tests of
 L2, L3, L6, L12 and L14. 6. Scalars. 7. Open points. 8. What is not in this step. 9. Findings
-for the note of Checkpoint 2.
+for the note of Checkpoint 2. 10. Result (phase 2).
 
 Notation. r is the AI player, a mover of kind `player`. x₀ is a start state. σ is a full state
 policy (`StatePolicy`), the policy that generates the path law. A *label* is the pair (e, b) of
@@ -715,3 +715,176 @@ value recorded), and the length of `reality_wf`.
    construction (`withRecord_wf`) or proved by hand. The core has no check of `WF` on the
    reachable states, and `wfB` needs an enumeration of the state type. Phase 2 measures the cost of
    the proof by hand (Section 5).
+
+---
+
+## 10. Result (18 December 2026)
+
+Phase 2 wrote the three trial files in the order of Section 1. Each was checked with
+`scripts/check.sh` and built as a module before the next imported it. The core and the other
+trial files are unchanged. No axiom is added and `autoImplicit` stays off.
+
+### 10.1 Files, sizes and `sorry`
+
+| File | Lines | `sorry` (each marked with its task) | Check (time; memory above the imports) |
+|---|---|---|---|
+| `Trial/Mind/Belief.lean` | 1278 | `fwdMass_eq_recordJoint`, `labelJoint_eq_recordJoint` (task 5.2) | 36 s; about 1 GB |
+| `Trial/Mind/Code.lean` | 423 | `gridPosterior_eq_filter` (task 5.4) | 5 s; negligible |
+| `Trial/Mind/Embedded.lean` | 675 | none | 20 s; about 0.4 GB |
+
+In all 2,376 lines with three statements left `sorry`. Section 8 estimated 1,600 to 2,100 lines
+with five. Two of the three statements are checked on an instance by the kernel: the statement
+`fwdMass_eq_recordJoint` at all 72 states of `Mind.TwoStep` (`fwd_eq_recordJoint_here`), and
+`gridPosterior_eq_filter` on a two-hypothesis coin (`grid_eq_filter_here`: 8/17 and 9/17).
+`labelJoint_eq_recordJoint` is not checked on an instance. Imports:
+`Belief.lean` imports `SafeAgents.Core.Fin` only; `Code.lean` imports `Belief.lean`;
+`Embedded.lean` imports `Code.lean` and `Trial/CoreSketch/Views.lean`.
+
+### 10.2 The tests
+
+| Test | Verdict | Evidence |
+|---|---|---|
+| L14 | passes; the trigger does not occur | `linear_value_eq_pathLaw` (proved by induction on the fuel): the value of every linear staged recursion is the expectation, under the list path law, of the sum of its contributions. Hence `occ_eq_labelJoint` and `occAt_eq`. No path law on the reference layer is needed. `Mind.Ladder` at N = 20: the joint law at the label after 7 heads in 20 tosses, `ladder_biased` and `ladder_fair` (the closed forms with `Nat.choose 20 7 = 77520`), by the table evaluator over a generated list of states, while the path law has 2 · 2²⁰ histories |
+| L2 | passes | Memory, sensor and code are functions on the states with `ComponentFollows` (`mem_follows`, `code_follows`). `withRecord_wf` is proved by transfer, with no check. The toy's `reality_wf` is proved by hand: about 100 lines (lines 285 to 383 of `Embedded.lean`, with the helpers `pre_charges`, `land_cases`, `rank_eq`, `reality_rankLaw`, `menu_ok'`) for five event types, almost all of it the case analysis of the draw and landing kernels |
+| L3 | passes | No statement splits cases on the action type or on the information type. One action type `Mind.Act` serves the bet model and the toy; the toy's information states are states with blanked components. One statement uses the injectivity of the state constructor on information states: `readsComponents_iff_readsInfo` |
+| L6 | passes | The belief is the meaning of the record (`bayesFilter`), with a finite list of reachable beliefs (`bayesFilter_mem_reachable`). A code is a label with a meaning map (`CodeSpec`, `laplaceCode`, `gridCode`, `packCode`). In the toy, record and code are folds over `r`'s own record (`mem_eq_foldl`, `code_eq_foldl`) |
+| L12 | passes | `occStaged_local`, `occAtStaged_local`, `nextOwnStaged_local`, `NestedSpec.value_eq` under `Local` (`levelK_local`); the toy's value is `Staged.linear`, and `reopen_eq` uses `Staged.linear_local` |
+
+### 10.3 Proved statements
+
+- **Belief.lean.** The record augmentation: `withRecord_menuAt`, `withRecord_infoAt`,
+  `withRecord_isTerminal`, `withRecord_isMove`, `withRecord_rankLaw`, `withRecord_wf`,
+  `withRecord_perfectRecall`. Histories and recall: `isHistory_append`, `isHistory_snoc`,
+  `ownRecord_cons`, `ownRecord_append`, `PerfectRecall.label_ne`,
+  `PerfectRecall.noAbsentMindedness`. Components: `ComponentFollows.eq_foldl`, `eq_foldl_at`. L14:
+  `linear_value_moveLaw`, `linear_value_eq_pathLaw`, `occStaged_local`, `occ_eq_labelJoint`,
+  `occAtStaged_local`, `occAt_eq`, `labelJoint_info`. Posteriors: `isPosterior_smul`,
+  `isPosterior_belief`, `IsPosterior.eq_belief`. The filter: `nextOwnStaged_local`, `nextOwn_eq`,
+  `nextOwn_update`, `nextOwnList_toFinsupp`, `fwdMass_update`, `fwdList_toFinsupp`,
+  `bayesFilter_update` (no hypothesis of recall), `bayesFilter_apply`, `recordJoint_nonneg`,
+  `recordJoint_apply`; from the two `sorry` statements: `bayesFilter_isPosterior`,
+  `belief_eq_bayesFilter`, `credal_isPosterior`. Reachable beliefs: `mem_ownPoints`,
+  `bayesFilter_mem_reachable`; `DrawsHypothesis.const`.
+- **Code.lean.** `mem_countsUpTo`, `countsUpTo_length` (2 · length = (N + 1)(N + 2)),
+  `coinUpd_foldl_sum`, `countUpd_mem`, `code_mem_reachableCodes`, `NestedSpec.value_eq`,
+  `value_unique`, `not_local_of_selfReferent`, `levelK_local`, `laplace_ne_gridPredictive`.
+- **Embedded.lean.** General: `EventGameForm.unfold_congr`, `treeView_update_opened` (the tree view
+  does not read the profile at an opened mover), `Mind.linear_le_withChoice_max` (the state-wise
+  optimum over a mover's actions bounds the linear value under every policy legal at the draws;
+  D11). The toy: `reality_wf`, `reality_rankLaw`, `mem_follows`, `code_follows`, `mem_eq_foldl`,
+  `code_eq_foldl`, `proc_meaning`, `procPolicy_reads`, `readsComponents_iff_readsInfo`,
+  `lift_procProfile`, `procProfile_legal`, `hAllow_legal`, `closed_legal`, `reopen_eq`,
+  `value_le_reopenMax`, `toy_treeView_update`, and by the kernel `reality_noAbsentMindedness`
+  (from the start state).
+- **Examples over ℚ, by the kernel.** `Ladder` (above). `Forgetful`: under the own policies
+  (1/2, 1/2) and (1, 0) the belief at the second label is (1/2, 1/2) and (1, 0)
+  (`even_belief`, `left_belief`, `not_perfectRecall`); given the record the filter is 1 under
+  both (`filter_record`). `TwoStep`: the filter 4/7, 3/7 (`filter_values`). Code: the bet model
+  at 3/4 gives 1/2, −1/2, 0; `(countsUpTo 20).length = 231`; `levelK` levels 0 to 3 play 0, 1, 0,
+  1. Toy: the closed value 13/40 (`closed_value`); the procedure bets heads at `r`'s first move
+  and tails after the reading tails (`proc_first`, `proc_after_tails`); at the first move with the
+  biased coin, heads, tails and pass are worth 13/20, −7/20 and 3/20 (`cf_first`); the policy
+  "always pass" is worth 0 from the start and from that move (`pass_value`); the reopened optimum
+  is 1/2 (`reopenMax_value`); `TreeViewWF` of `Views.lean` holds from `r`'s first move
+  (`toy_treeViewWF`, with 7 labels and 144 leaves).
+
+### 10.4 Deviations from Sections 1 to 7
+
+1. **Computing forms (Section 1.1; Section 7.3, item 6).** `nextOwnAt` and `fwdOn`/`coversB` are
+   replaced by list-valued forms, `nextOwnList` and `fwdList`, with unconditional agreement
+   (`nextOwnList_toFinsupp`, `fwdList_toFinsupp`). The agreement goes through `toFinsupp`, which
+   ignores entries of weight zero, so no cover check is needed.
+2. **Recall (Section 1.1).** `PerfectRecall.record_unique` is not written: it is the core's
+   definition of `PerfectRecall`. `PerfectRecall.nodup_labels` is written as
+   `PerfectRecall.label_ne` and `PerfectRecall.noAbsentMindedness`.
+3. `joint_info` is written for `labelJoint` only (`labelJoint_info`).
+4. `ComponentFollows G r comp upd` has no `init` and no `x₀`. `eq_foldl` holds from every state,
+   starting from the component's value there.
+5. The argument order is `recordJoint G r σ x₀ rec l`. `fwdInit` is part of `fwdGo`.
+6. **L14 (Section 2.7, item 2).** The agreement of `nextOwn` with the law of `r`'s first move
+   under the path law is not written. The agreement for the belief at a label is the generic
+   `linear_value_eq_pathLaw`.
+7. **Examples (Section 2.8).** They are in `Mind.Ladder`, `Mind.Forgetful` and `Mind.TwoStep`.
+   `Forgetful` compares the record filter under the two policies without applying `withRecord`.
+   `TwoStep` checks the statement `fwdMass_eq_recordJoint` at every state, not the comparison
+   with `occAt`.
+8. **Code.lean (Section 1.2).** The one-toss bet model that counts mean (`betModel`, `betScore`,
+   `betPol`, `betValue`) and the shared action type `Mind.Act` are defined in `Code.lean`.
+   `gridPosterior` takes a list of pairs (probability of heads, prior weight), and
+   `coinModel hyps N` takes the same list. `foldl_coinUpd_mem` is written as
+   `coinUpd_foldl_sum` and `countUpd_mem`. `levelK` is an anti-coordination game with pure levels.
+9. **Embedded.lean (Section 1.3 and Section 4).**
+   - The declarations are under `Mind.Toy`, and the actions are `Mind.Act`, not `Mind.Ac`.
+   - The state has no score component: the gain is the contribution `gain` of the moves to the
+     linear recursion. It has a phase and the bet. The sensor component is the field `reading`.
+   - `r`'s information state keeps the permission, the reading, the record and the code, and
+     blanks the round. The round is the length of the record.
+   - `Mind.value` is `toyStaged` and `toyValue`, without a table: the kernel evaluates
+     `Staged.value` directly.
+   - The procedure evaluates the model of its code at that model's start state
+     (Section 7.3, item 11). So `Trial/Models/Inputs.lean` (`atBelief`) is not imported.
+   - `reopenMax` uses `max` only. `hypValue` is defined without the core's `step_update`.
+   - `treeView_update_opened` is stated for every form and every opened mover
+     (`toy_treeView_update` for the toy).
+   - Added: `linear_le_withChoice_max`, `mem_eq_foldl`, `code_eq_foldl`, `proc_meaning`,
+     `procProfile_legal`, `hAllow`, `hAllow_legal`, `closed_legal`, `toy_treeViewWF`.
+10. **Scalars (Section 6).** The toy's definitions ask for `[Semiring K] [Inv K]`, or
+    `[Ring K] [Inv K] [LinearOrder K]` where the procedure compares values. Its laws are proved
+    over the ordered field K.
+11. **Working defaults taken for the toy (Section 7.1, rows "Ties" and "The analyst's own
+    movers").** The tie rule of the examples is `tieFirst` (the first of the best). `h` is
+    believed and allows bets (`hAllow`). `r` is the analyst's own mover. The default of question
+    D10 itself stays open.
+
+### 10.5 Findings for Checkpoint 2
+
+1. **L14 confirmed for task 2.5** (Section 9, item 5). The statement `linear_value_eq_pathLaw` is
+   general: it relates every linear staged recursion to the list path law and is a candidate for
+   the core.
+2. **C19 confirmed** (Section 9, item 3). `bayesFilter_update` holds with no hypothesis of
+   recall. In `Forgetful`, the belief at a label depends on `r`'s own policy without recall, and
+   the record filter does not.
+3. **L2, measured.** For the toy, well-formedness by hand takes about 100 lines for five event
+   types. Their length grows with the number of event types and branches of the kernels, not with
+   the number of states. The core has no check of `WF` on a listed set of reachable states;
+   `wfB` needs an enumeration of the state type.
+4. **D11 on the toy.** The closed value is 13/40, while the state-wise optimum over `r`'s actions
+   is 1/2. The optimum reads the hidden coin, which `r` does not see, so it is a ceiling
+   (`value_le_reopenMax`, proved for every form as `linear_le_withChoice_max`).
+5. **Two counterfactuals of Section 4.3 differ on the toy.** Passing once at `r`'s first move is
+   worth 3/20. The hypothetical policy "always pass" is worth 0 from the same move. After a
+   single pass, `r`'s later moves read a record that has recorded the pass, and `r` still bets
+   in the second round.
+6. **D10 on the toy.** At `r`'s first move the code means the Laplace predictive 1/2, and all
+   three actions have value 0 there. So the first bet is decided by the tie rule alone
+   (`proc_first`), and 13/40 is the closed value under `tieFirst`.
+7. **Kernel limit of the tree view.** From `r`'s first move the kernel checks `TreeViewWF`
+   (`toy_treeViewWF`). From the start state it does not finish `occLabels` or `treeView`:
+   `decide +kernel` fails to reduce. The concatenation of the 1,670 decision labels of the
+   histories reduces, and `List.dedup` reduces on short lists. The cause is not identified.
+   Compiled evaluation (`#eval`, not a theorem) gives 8 labels, 320 leaves and `wfB = true` from
+   the start state. `reality_noAbsentMindedness` from the start state is checked by the kernel in
+   about 1.5 s. This matters for task 2.3's view on models with more histories than the toy.
+8. **L11 on the toy.** With information states as blanked states (Section 7.3, item 10), reading
+   the components is reading `r`'s information state (`readsComponents_iff_readsInfo`). So the
+   procedure is a profile entry without a case split, and `closeWith` plugs it in
+   (`closed_legal`).
+
+### 10.6 Open, for the main session
+
+- Restating `treeView_update_opened` for `SafeAgents.Resp.treeView` and evaluating degrees on the
+  toy (Section 7.3, item 12). The kernel limit of 10.5, item 7, applies from the start state.
+- Entries in `Trial/README.md`, `NAMES.md` and the audit (Section 8).
+- None of the points needs a decision before task 2.11 or Checkpoint 2. Questions C34 and C35
+  are unchanged.
+
+**Main session, at the review (18 December 2026).** The three statements left `sorry`
+(`fwdMass_eq_recordJoint`, `labelJoint_eq_recordJoint`, `gridPosterior_eq_filter`), and the three
+theorems proved from them (`bayesFilter_isPosterior`, `belief_eq_bayesFilter`,
+`credal_isPosterior`), were moved unchanged to `Trial/Mind/Open.lean` (113 lines), which imports
+`Code.lean` and which nothing imports. `Belief.lean` (now 1,222 lines), `Code.lean` (409) and
+`Embedded.lean` (675) have no `sorry` and are in the audit (`Audit/Sketch.lean`); no other
+declaration read the moved ones. The headers of `Belief.lean` and `Code.lean` say where the
+statements are. The filter theorem in form (c) of question C34 is therefore, for now, a statement
+of `Open.lean`; what is proved without it is that the filter does not read `r`'s own policy
+(`bayesFilter_update`) and that it is checked at every state of `Mind.TwoStep`.
