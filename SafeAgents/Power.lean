@@ -38,6 +38,8 @@ import SafeAgents.Power.Axioms.LevelCEndSat
 import SafeAgents.Power.Axioms.LemmaMD
 import SafeAgents.Power.Axioms.SMGadgets
 import SafeAgents.Power.Axioms.SMFirstGAC
+import SafeAgents.Power.Axioms.SMFirstIP
+import SafeAgents.Power.Axioms.SMFirstIPPow
 import SafeAgents.Power.Axioms.TickFirstGACGadgets
 import SafeAgents.Power.Axioms.TickFirstGAC
 import SafeAgents.Power.Axioms.LevelCRt

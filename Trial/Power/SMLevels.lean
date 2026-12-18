@@ -38,10 +38,14 @@ namespace SafeAgents
 /-! ### Level I -/
 
 /-- **The separable form of individual power on the SemiMarkov domain** (the restatement of
-`FirstTheoremIP7S` without (I7-S); `notes/phase-a-g-semimarkov.md`, Section 3.3). **Status**:
-[open]; expected to hold [a sketch]: the profiles realised with `n` goals fill `[0, 1]^n`, so Q1
-for sequences applies at each size, and (I4b) glues the sizes. On the Round domain the separable
-form needs (I7-S) (`FindingIPLexCounter`): a result that differs between the domains.
+`FirstTheoremIP7S` without (I7-S); `notes/phase-a-g-semimarkov.md`, Section 3.3). **Status**: false
+under its named hypotheses (`not_smFirstTheoremIPSep`, `Trial/Power/SMFirstIP.lean`, wave 11): the
+axioms of the level C bind the capability on the timed part only, so where no time is in the state a
+realised profile can leave `[0, 1]` (`SMLeak.leakC`); the repair with (C01) is
+`SMFirstTheoremIPSepC01` [open]. The sketch read only the timed part: the profiles realised with `n`
+goals fill `[0, 1]^n`, so Q1 for sequences applies at each size, and (I4b) glues the sizes. On the
+Round domain the separable form needs (I7-S) (`FindingIPLexCounter`): a result that differs between
+the domains.
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
 and Q3 are arguments (rule 8a); for every capability object `C` and individual power object `I`
@@ -57,10 +61,12 @@ def SMFirstTheoremIPSep : Prop :=
     SMIPSeparable C I
 
 /-- **The first theorem of the level I on the SemiMarkov domain** (the restatement of
-`FirstTheoremIPRound`; `notes/phase-a-g-semimarkov.md`, Section 3.3). **Status**: [open];
-expected to hold [a sketch]: the steps P6 to P9 of `firstTheoremIP7S` on profiles that need not
-contain a 1; with (I5a) the convexity holds on the whole `[0, 1]` (the printed form), not only on
-the realised `[0, c]` as on the Round domain (`IPLogFormConvexRealised`).
+`FirstTheoremIPRound`; `notes/phase-a-g-semimarkov.md`, Section 3.3). **Status**: false under its
+named hypotheses (`not_smFirstTheoremIP`, `Trial/Power/SMFirstIP.lean`, wave 11), as
+`SMFirstTheoremIPSep`; the repair with (C01) is `SMFirstTheoremIPC01` [open]. The sketch read only
+the timed part: the steps P6 to P9 of `firstTheoremIP7S` on profiles that need not contain a 1; with
+(I5a) the convexity holds on the whole `[0, 1]` (the printed form), not only on the realised
+`[0, c]` as on the Round domain (`IPLogFormConvexRealised`).
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
 and Q3 are arguments (rule 8a); for every capability object `C` and individual power object `I`

@@ -152,15 +152,17 @@ def FindingI6nI2aSM : Prop :=
     (∃ v, SMIPAt C I {1, 1, 1} v) → (∃ v, SMIPAt C I {1, 1} v) →
     ¬ (AxiomI2aSM C I ∧ AxiomI6nSM C I)
 
-/-- **(M8) at level I on the domain**, as a claim: (I6a) with (A-I) gives the power form.  The
-level C enters as the form `SMGACPowForm` (plan task 3.8 (d); added 15 December 2026): the
-argument scales every capability of a state alike by a wait before it (`notes/tick-domain.md`,
-Section 3.3, (M8); `notes/semi-markov-domain.md`, Section 6.1, (S5)), which a wait does where
-`C` is a power of formula (1) in time; for `f` of `SMGACForm` not a power the premise of (I6a)
-is met only for special profiles [open].  No named hypothesis: the scaling step is to be proved
-directly, as in `notes/phase-a-gac-ip.md`, Section 6, steps 2 to 4, with F2 and F3
+/-- **(M8) at level I on the domain**, as a claim: (I6a) with (A-I) gives the power form. The level
+C enters as the form `SMGACPowForm` (plan task 3.8 (d); added 15 December 2026): the argument scales
+every capability of a state alike by a wait before it (`notes/tick-domain.md`, Section 3.3, (M8);
+`notes/semi-markov-domain.md`, Section 6.1, (S5)), which a wait does where `C` is a power of formula
+(1) in time; for `f` of `SMGACForm` not a power the premise of (I6a) is met only for special
+profiles [open]. No named hypothesis: the scaling step is to be proved directly, as in
+`notes/phase-a-gac-ip.md`, Section 6, steps 2 to 4, with F2 and F3
 (`SafeAgents/Axiomatics/Steps.lean`); the trial's `InvariantGeneratorScale` is excluded (rule 8a,
-ruling 99).
+ruling 99). **Status (wave 11)**: false if the scaled profiles of `levelCEndGAC 1` are realised
+(`not_findingI6aPowerSM_of`, `Trial/Power/SMFirstIPPow.lean`; that premise holds [by hand]):
+`SMIPSumForm` does not ask `f` increasing; the repair is `FindingI6aPowerSMMono` [open].
 
 The claim has no parameters; inside it, for every capability object `C`, individual power `I` and
 functions `f`, `F` over ℝ, the hypotheses are: `C` has the form `SMGACPowForm`, `I` the sum form
@@ -173,15 +175,17 @@ def FindingI6aPowerSM : Prop :=
     (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, SMIPAt C I {y} v) →
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
-/-- **(S5)**, as a claim: with (A-I), (I6d) and the sure waits of every duration whose factors
-fill `(0, 1]`, the inner function is a power.  The level C enters as the form `SMGACPowForm`
-(plan task 3.8 (d); added 15 December 2026): a sure wait of duration `d` before a state
-multiplies its capabilities by `a^(s d)`.  Without it the claim fails [a sketch]: with
-`C = g⁻¹(E a^(τ_g − t))`, `g x = (x + x²) / 2`, and `I = ∑ g(C)²`, the inner function is `g²`
-(`notes/phase-a-gac-ip.md`, Section 12).  No named hypothesis: the scaling step is to be proved
-directly, as in `notes/phase-a-gac-ip.md`, Section 6, steps 2 to 4, with F2 and F3
+/-- **(S5)**, as a claim: with (A-I), (I6d) and the sure waits of every duration whose factors fill
+`(0, 1]`, the inner function is a power. The level C enters as the form `SMGACPowForm` (plan task
+3.8 (d); added 15 December 2026): a sure wait of duration `d` before a state multiplies its
+capabilities by `a^(s d)`. Without it the claim fails [a sketch]: with `C = g⁻¹(E a^(τ_g − t))`,
+`g x = (x + x²) / 2`, and `I = ∑ g(C)²`, the inner function is `g²` (`notes/phase-a-gac-ip.md`,
+Section 12). No named hypothesis: the scaling step is to be proved directly, as in
+`notes/phase-a-gac-ip.md`, Section 6, steps 2 to 4, with F2 and F3
 (`SafeAgents/Axiomatics/Steps.lean`); the trial's `InvariantGeneratorScale` is excluded (rule 8a,
-ruling 99).
+ruling 99). **Status (wave 11)**: false (`not_findingI6dPowerSM`, `Trial/Power/SMFirstIPPow.lean`):
+`SMIPSumForm` does not ask `f` increasing, so the zero power has it with `f x = −(x − x²)²`; the
+repair is `FindingI6dPowerSMMono` [open].
 
 The claim has no parameters; inside it, for every `C`, `I`, `f`, `F` over ℝ, the hypotheses are:
 `SMGACPowForm C`, the sum form `SMIPSumForm C I f F`, (I6d) (`AxiomI6dSM I`), and every profile

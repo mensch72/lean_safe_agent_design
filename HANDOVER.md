@@ -37,8 +37,13 @@ Keep this file current: update it whenever the state changes, and push.
   (`SMSuffI.lean`, `SMSuffP.lean`, the race product with a static component in `SMSuffStatic.lean`;
   (P4a) for them open), `SMFirstTheoremPWeighted` refuted up to (P4a)
   (`Trial/Power/SMCounter.lean`), and `SMFirstTheoremTEv` now expected to hold
-  (`linear_of_shift_logb`). Next, without a question to the user (ruling 112): a reading of (P4a)
-  with `SemiMarkovModel.WF` beside `AxiomP4aSM`.
+  (`linear_of_shift_logb`). Done: S3SA, step Y6: `SMFirstTheoremIPSep` and `SMFirstTheoremIP` false
+  (the level-C axioms bind `C` on the timed part only; `SMFirstIP.lean`), `FindingI6dPowerSM` false
+  and `FindingI6aPowerSM` false given a premise (the sum form does not ask `f` increasing;
+  `SMFirstIPPow.lean`); repairs with (C01) and with `f` increasing beside them, open. Follow-ups
+  running (ruling 112, no question to the user): S3SB, a reading of (P4a) with `SemiMarkovModel.WF`
+  beside `AxiomP4aSM` and (P4a) for its objects; S3SA, the (C01) repairs, the restated I6 claims
+  against its counter-model, then Y7.
 - **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and

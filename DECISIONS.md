@@ -2866,6 +2866,23 @@ outright for any objects that meet the hypotheses and realise one human with the
 whole line, which makes a continuous `Ψ` linear (`linear_of_shift_logb`, `SMSuffT.lean`) and which
 the kink of X8 fails (`not_shift_firstTKink`). X8 does not extend, and the claim is expected to hold
 [a sketch], unlike `FirstTheoremTRound` on the Round domain (`not_firstTheoremTRound`).
+Wave 11 (S3SA): step Y6 on the SemiMarkov domain. The readings of level I (`SMIPAt`) range over
+every admissible situation of the domain, while the axioms of level C bind the capability on the
+timed part only (and its zeros everywhere, (C2a)); where no time is in the state a capability can be
+5 (`SMLeak.leakC`, `SafeAgents/Power/Axioms/SMFirstIP.lean`). So `SMFirstTheoremIPSep` and
+`SMFirstTheoremIP` are false under their named hypotheses (`not_smFirstTheoremIPSep`;
+`not_smFirstTheoremIP`, with the objects of S3SB; `Trial/Power/SMFirstIP.lean`). They stay as
+`def … : Prop`; the repairs `SMFirstTheoremIPSepC01`, `SMFirstTheoremIPC01` add (C01) (`AxiomC01SM`:
+the capability in `[0, 1]` at start states on the whole domain), open (ruling 112). `SMIPSumForm`
+asks `F` strictly increasing (ruling 100) but not `f`, unlike `IPSeparable` on the Round domain; so
+the zero power has the sum form with `f x = −(x − x²)²`, `F z = max z 0`, `FindingI6dPowerSM` is
+false (`not_findingI6dPowerSM`), and `FindingI6aPowerSM` is false given that the scaled profiles of
+`levelCEndGAC 1` are realised (`not_findingI6aPowerSM_of`; the premise [by hand]). The definition
+stays; the repairs `FindingI6aPowerSMMono`, `FindingI6dPowerSMMono` add
+`StrictMonoOn f (Set.Icc 0 1)`, open. `TickIPSumForm` has the same shape, so the restated I6 claims
+on both domains (with (CD-t), (CF-t), (CD-tr), at the end of the event) are to be checked against
+the same counter-model (S3SA, follow-up). Y7 (necessity at level P) is open; the leak does not
+refute those claims [by hand].
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

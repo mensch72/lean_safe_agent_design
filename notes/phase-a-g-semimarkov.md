@@ -18,9 +18,9 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | Statement | Status | Section | Step |
 |---|---|---|---|
 | `SMFirstTheoremGAC` (S4), existing claim | expected to hold [a sketch] | 3.2 | Y4 |
-| `SMFirstTheoremIPSep` (new): separable, without (I7-S) | expected to hold [a sketch] | 3.3 | Y6 |
-| `SMFirstTheoremIP` (new): log form, (I5a) as printed | expected to hold [a sketch] | 3.3 | Y6 |
-| `FindingI6aPowerSM`, `FindingI6dPowerSM` (existing) | expected to hold [a sketch] | 3.3 | Y6 |
+| `SMFirstTheoremIPSep` (new): separable, without (I7-S) | false (wave 11); repair with (C01) [open] | 3.3 | Y6 |
+| `SMFirstTheoremIP` (new): log form, (I5a) as printed | false (wave 11); repair with (C01) [open] | 3.3 | Y6 |
+| `FindingI6aPowerSM`, `FindingI6dPowerSM` (existing) | false (wave 11; I6a given a premise [by hand]); repairs with `f` increasing [open] | 3.3 | Y6 |
 | `SMFirstTheoremPSum` (new), weighted variant beside it | expected to hold [a sketch] | 3.4 | Y7 |
 | `SMFirstTheoremPMean` (new; false on the Round domain) | expected to hold [a sketch] | 3.4 | Y7 |
 | `SMFirstTheoremTEvSC` (new): time weight `[d]` | weight [by hand]; rest [a sketch] | 3.5 | Y9 |
@@ -132,26 +132,33 @@ timed, `ParAdm`, the second component static). The general-layer `AxiomI7SGen` a
 and so makes `FirstTheoremIPZ` hold emptily (`notes/phase-a-gac-ip.md`, Section 7); the
 SemiMarkov reading restricts to counted humans to avoid that.
 
-**`SMFirstTheoremIPSep`** (new). In words: under Q1 for sequences, for every `C` and `I` over ℝ,
-the level-C hypotheses of (S4), and (I1a), (I2a), (I3a) and (I4b) on the timed part give
+**`SMFirstTheoremIPSep`** (new). In words: under Q1 for sequences, for every `C` and `I` over ℝ, the
+level-C hypotheses of (S4), and (I1a), (I2a), (I3a) and (I4b) on the timed part give
 `SMIPSumForm C I f F` for some `f`, `F` (continuous, strictly increasing, `f 0 = 0`). Proof [a
-sketch]: the profiles realised with `n` goals fill `[0, 1]^n` (gadget (i)), a connected product,
-so Q1 for sequences applies at each size; entries 0 ((I4b)) and a uniqueness lemma for additive
-generators glue the sizes. On the Round domain the profiles of a size are `{1} × V₀ⁿ` with `V₀`
-not connected, and the lexicographic model (`FindingIPLexCounter`) refutes the separable form
-without (I7-S); on the SemiMarkov domain that model fails the continuity of (I2a), since an entry
-can approach 1 from below. A result that differs between the domains (ruling 82 (c)).
+sketch]: the profiles realised with `n` goals fill `[0, 1]^n` (gadget (i)), a connected product, so
+Q1 for sequences applies at each size; entries 0 ((I4b)) and a uniqueness lemma for additive
+generators glue the sizes. On the Round domain the profiles of a size are `{1} × V₀ⁿ` with `V₀` not
+connected, and the lexicographic model (`FindingIPLexCounter`) refutes the separable form without
+(I7-S); on the SemiMarkov domain that model fails the continuity of (I2a), since an entry can
+approach 1 from below. A result that differs between the domains (ruling 82 (c)). Corrected in wave
+11: the Lean readings (`SMIPAt`) range over every admissible situation, and the level-C axioms bind
+`C` on the timed part only, so the claim is false (`not_smFirstTheoremIPSep`); the sketch holds for
+the repair with (C01), `SMFirstTheoremIPSepC01` [open] (Section 6).
 
 **`SMFirstTheoremIP`** (new). As above, with (I7-S-SM): `I = λ ld Σ φ(C)` with `φ` continuous,
-strictly increasing, `φ 0 = 0`, `φ 1 = 1`; with (I5a), `φ` strictly convex on `[0, 1]` (the
-printed form; on the Round domain only on the realised `[0, c]`). Proof [a sketch]: the steps P6
-to P9 of `firstTheoremIP7S` on profiles that need not contain a 1.
+strictly increasing, `φ 0 = 0`, `φ 1 = 1`; with (I5a), `φ` strictly convex on `[0, 1]` (the printed
+form; on the Round domain only on the realised `[0, c]`). Proof [a sketch]: the steps P6 to P9 of
+`firstTheoremIP7S` on profiles that need not contain a 1. Corrected in wave 11: false for the same
+reason (`not_smFirstTheoremIP`); the repair is `SMFirstTheoremIPC01` [open].
 
-**`FindingI6aPowerSM`, `FindingI6dPowerSM`** (existing, with Q1 and Q3 as now): sure waits of
-every duration scale the capabilities by `a^d`, which fills `(0, 1]` (step (2) of 3.2); the
-scaling theorem (F2, F3) gives `φ = α x^ζ` on `[0, 1]` [a sketch]. The (CD-t) restatements of
+**`FindingI6aPowerSM`, `FindingI6dPowerSM`** (existing, with Q1 and Q3 as now): sure waits of every
+duration scale the capabilities by `a^d`, which fills `(0, 1]` (step (2) of 3.2); the scaling
+theorem (F2, F3) gives `φ = α x^ζ` on `[0, 1]` [a sketch]. The (CD-t) restatements of
 `Trial/Power/LevelCSelection.lean` follow from these and `SMFirstTheoremGACPow` [by hand], as their
-docstrings say.
+docstrings say. Corrected in wave 11: `SMIPSumForm` does not ask `f` increasing, so both fail
+(`not_findingI6dPowerSM`; `not_findingI6aPowerSM_of`, with a premise that holds [by hand]); the
+repairs ask `f` strictly increasing on `[0, 1]` (`FindingI6aPowerSMMono`, `FindingI6dPowerSMMono`)
+[open].
 
 ### 3.4 Level P
 
@@ -511,6 +518,34 @@ fill the line here, so (T8-S) asks of the outer function `Ψ` the shift identity
 `Ψ(v + s ld k) = Ψ v + Ψ(s ld k)` on the whole line (`s = κ ξ λ`), which the kink fails
 (`not_shift_firstTKink`) and which makes a continuous `Ψ` linear (`linear_of_shift_logb`,
 `SMSuffT.lean`); the claim then appears to hold, with the proof of `firstTheoremTRoundSC`.
+
+**Status (18 December 2026, wave 11; Y6 and the level I on the SemiMarkov domain).** The
+readings of the level I (`SMIPAt`) range over every admissible situation of the SemiMarkov
+domain, the axioms of the level C bind the capability on the timed part only (and its zeros
+everywhere, (C2a)): where no time is in the state a realised profile can leave `[0, 1]`.
+Library `SafeAgents/Power/Axioms/SMFirstIP.lean`: the gadget `SMLeak.sit` (one event, a wait
+law as parameter; with the exponential wait `SMLeak.clock` no time is in the state), the leak
+`SMLeak.leakC C₀` (`C₀` on the timed part, elsewhere 5 for a goal of probability 1 where every
+goal has a positive probability, else the probability), which keeps (C1c), (C2a), (C3-t), (C4-t)
+and (C5a) at the end of the event, and `SMLeak.leakI`; `SMLeak.exists_not_smIPSeparable` and
+`SMLeak.exists_not_smIPLogForm` (the leak of any objects with the logarithmic form meets (I1a),
+(I2a), (I3a), (I4b) and keeps (I7-S), without it), proved. Trial `Trial/Power/SMFirstIP.lean`:
+`SMFirstTheoremIPSep` is false (`not_smFirstTheoremIPSep`); `SMFirstTheoremIP` is false as soon
+as some objects meet its hypotheses (`not_smFirstTheoremIP_of`) and holds only emptily
+(`smFirstTheoremIP_iff`), proved; the repairs `SMFirstTheoremIPSepC01` and `SMFirstTheoremIPC01`
+add (C01) (`AxiomC01SM`, the capability in `[0, 1]` on the whole domain), which the leak fails
+(`SMLeak.not_axiomC01SM_leakC`), open. Library `SMFirstIPPow.lean` and trial
+`Trial/Power/SMFirstIPPow.lean`: the sum form `SMIPSumForm` does not ask `f` increasing, so the
+zero power has it with `f x = −(x − x²)²` and `F z = max z 0`, and meets (I6a) and (I6d)
+emptily; `levelCEndGAC 1` has `SMGACPowForm` (`smGACPowForm_levelCEndGAC`) and realises every
+`{y}`, `y ∈ (0, 1]`, with a fixed wait (`SMLeak.realise_single`). So `FindingI6dPowerSM` is false
+(`not_findingI6dPowerSM`), and `FindingI6aPowerSM` is false if the realised profiles of
+`levelCEndGAC 1` are closed under scaling (`not_findingI6aPowerSM_of`; that closure holds [by
+hand], by a fixed wait before the start state), proved; the repairs `FindingI6aPowerSMMono` and
+`FindingI6dPowerSMMono` add `StrictMonoOn f (Set.Icc 0 1)`, open. Y7 (the necessity claims
+`SMFirstTheoremPOne`, `…PSum`, `…PMean`, `…PMeanNonneg`, `…PWeightedScale`): open; the leak does
+not refute them [by hand], since (P1a) ties the aggregate to the individual powers, whose values
+on the timed part already fill the line.
 
 ## 7. Points for the user
 
