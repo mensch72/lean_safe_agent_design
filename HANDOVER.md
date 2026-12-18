@@ -33,7 +33,10 @@ the criteria table, a table of the tests of L1 to L17 with their verdicts, 14 aw
 candidates for a second core batch (none made), the comparison of question 13, L9 with C34 and
 C19, class B, the new questions C30 to C38 and D22 to D26. Open before it can go public: tasks
 2.4 and 2.7, the remedy of 2.17, the states of 2.19 (b) (specified in `notes/model-design.md`,
-Section 2.14, no Lean file), the batch move 2.18 (then line numbers), the claims audit.
+Section 2.14, no Lean file), the batch move 2.18 (then line numbers), the claims audit. The batch
+move is prepared (private `drafts/task-2.18/PLAN.md`: the split of `Metrics/Goals.lean` into
+`Models/Goals.lean` and `Power/Metrics.lean`, the imports, the layer rules, the documents); it is
+executed last, when no agent edits files.
 
 **Done 18 December 2026, about 20:55 UTC: task 2.15** (model revision at one blind spot).
 Public `Trial/Levels/Revision.lean` (1589 lines, all proved, in the audit); result
