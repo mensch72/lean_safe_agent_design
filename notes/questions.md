@@ -1068,6 +1068,40 @@ December 2026; `notes/responsibility-bridge.md`, Section 7.2, Q2).
   every flag (`occLabels_embed_wp`, `unfold_embed_wp`, `roundTrip_renaming` in
   `Trial/Resp/Embed.lean`), so the answer matters only at task 4.4.
 
+
+**C34. The exact belief after an observation history of probability zero (L9)** (asked 18
+December 2026; `notes/mind.md`, Section 7.2, M1).
+- *Question.* Plan L9 is open: what is the exact belief of an AI player after an observation
+  history that had probability zero? The options of L9: (a) beliefs are defined only at positive
+  probability; (b) a default belief; (c) no convention, but a predicate "is a posterior" in product
+  form (β(y) · mass J = J(y)), which needs no division and holds at mass zero; (d) a conditional
+  probability system.
+- *Why it matters.* The form of every statement on beliefs in Stage 5 (tasks 5.2 to 5.4). Under (c)
+  the filter theorem of task 2.5 holds without a hypothesis on the mass and (a) follows from it as
+  a corollary; under (b) a statement depends on the default chosen; (d) needs conditional
+  probabilities given events of probability zero, which the finite path law does not provide.
+- *Options.* (a) to (d).
+- *Default.* None (rule 36; L9 asks the user). Proposal of the specification: (c) as the form of
+  every statement, (a) as its corollaries, (b) and (d) not in the finite layer. The trial of task
+  2.5 states its filter theorem in form (c) (`IsPosterior`), so no statement of Stage 2 depends on
+  the answer.
+- *First needed.* Stage 5 (task 5.2); put to the user with C19 in the note of Checkpoint 2.
+- *Sources.* plan L9; `notes/mind.md`, Sections 2.5 and 7.2.
+
+**C35. Exactness of Dirichlet counts against a continuous prior** (asked 18 December 2026;
+`notes/mind.md`, Section 7.2, M2).
+- *Question.* The plan names Dirichlet counts as the example of a learning update (task 2.6). Over
+  a finite list of hypotheses the counts are a sufficient statistic and the grid posterior is
+  exact (task 2.6 states it). Against a Beta or Dirichlet prior on a continuous parameter, the
+  Laplace predictive is exact by an integral identity over ℝ, which the finite layer cannot state.
+  Is that identity to become a theorem, and where?
+- *Why it matters.* Whether the framework claims exactness of the Laplace rule, or only of the
+  grid posterior; the claims audit compares every such claim with a Lean statement.
+- *Options.* A theorem over ℝ in task 5.4 (if Mathlib's Beta integrals suffice); a theorem in the
+  measurable layer (Stage 7); motivation only, with no claim.
+- *Default.* None (rule 36). The trial of task 2.6 states the finite-grid statement only.
+- *First needed.* Stage 5 (task 5.4).
+- *Sources.* plan task 2.6; Section 5.11; `notes/mind.md`, Sections 3.2 and 7.2.
 ---
 
 ## 4. Class D: settled by the default unless the user objects
@@ -1817,18 +1851,19 @@ NM:476–478, 584–585 (places as in lit-namdp-D8); `code/empo_tree.py:106–10
 |---|---|---|
 | A | needed at Checkpoint 0 | 4 |
 | B | needed before the core is frozen (Checkpoint 2) | 12 |
-| C | needed at a later stage | 33 |
+| C | needed at a later stage | 35 |
 | D | settled by the default unless the user objects | 24 |
 | E | possible errors or gaps in the papers and notes | 21 |
-| | **Total** | **94** |
+| | **Total** | **96** |
 
 Of these, 83 were found in Stage 0; B9 to B12 were added in Stage 2 (the review of 3 December 2026).
 C30 and C31 were added on 12 December 2026 (the specification of task 2.2), and C32 on the same
 day (tasks 2.8 and 2.16). D22 and D23 were added the same day (the specification of tasks 2.9 and
-2.13), and C33 and D24 (the specification of task 2.3).
+2.13), and C33 and D24 (the specification of task 2.3). C34 and C35 were added on 18 December
+2026 (the specification of tasks 2.5, 2.6 and 2.10).
 
 Class C by stage: Stage 3: 3 (C1 to C3); Stage 4: 16 (C4 to C16, C30, C31, C33); Stages 3 and
-4: 1 (C17); Stage 5: 3 (C18 to C20); Stage 6: 4 (C21 to C24); Stage 7: 1 (C25); Stage 9: 5
+4: 1 (C17); Stage 5: 5 (C18 to C20, C34, C35); Stage 6: 4 (C21 to C24); Stage 7: 1 (C25); Stage 9: 5
 (C26 to C29, C32).
 
 Class E by source: EMPO paper 8; responsibility material 3; trajectory-power note 1;

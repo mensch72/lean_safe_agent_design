@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 18 December 2026, about 12:15 UTC. Stage 2 (plan Version 3, approved by the user);
+Last update: 18 December 2026, about 12:45 UTC. Stage 2 (plan Version 3, approved by the user);
 tasks 2.14, 2.2, 2.3, 2.8, 2.9, 2.12, 2.13, 2.16 and 2.1 (a) to (f) are done (2.17 measured, its
 remedy open); the batch that applies the model design is complete; rulings 39 to 49 are recorded. No
 question to the user is open. The gate of Checkpoint 2 is the user's review of the *statements* of
@@ -100,9 +100,12 @@ task 9.2) plus 1 in `Trial/Levels/MacroWeight.lean` (the audit covers 3052 `Tria
 tasks 2.12 and 2.17: done, see below; (2) tasks 2.8 and 2.16: done, see below; (3) task 2.3 (the
 responsibility bridge, both directions; ruling 49): done, see above. (4) tasks 2.9 and 2.13
 (two-level models): done, see above. (5) tasks 2.5, 2.6 and 2.10 (the AI player's mind: memory and
-Bayes filter, model codes, an embedded AI player), phase 1, the specification: brief private
-`drafts/briefs-2026-12-12/brief-mind.md`, output public `notes/mind.md` (untracked until reviewed),
-progress private `drafts/task-2.5/PROGRESS.md`; phase 2 (`Trial/Mind/`) after the review. (6) task
+Bayes filter, model codes, an embedded AI player; agent `a5abec1b681ad4bf3`): the specification
+`notes/mind.md` is reviewed and committed (18 December, about 12:40 UTC; questions C34 on L9,
+beliefs after probability zero, to be put to the user with C19 at Checkpoint 2, and C35, both
+without a default and blocking nothing); phase 2 (`Trial/Mind/Belief.lean`, `Code.lean`,
+`Embedded.lean`, left untracked for the gate) sent at about 12:45 UTC; brief private
+`drafts/briefs-2026-12-12/brief-mind.md`, progress private `drafts/task-2.5/PROGRESS.md`. (6) task
 2.11 (the measurable layer: type signatures of the core objects with Mathlib's Markov kernels),
 phase 1, the specification, started 18 December at about 12:15 UTC (agent `ab10333b9bfd9d114`):
 brief private `drafts/briefs-2026-12-18/brief-measurable.md` (its prompt overrides the outdated
