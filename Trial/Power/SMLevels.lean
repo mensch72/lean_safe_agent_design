@@ -23,10 +23,12 @@ arguments (rule 8a).
 ## What is here
 
 All claims are open: `SMFirstTheoremIPSep`, `SMFirstTheoremIP`, `SMFirstTheoremPOne`,
-`SMFirstTheoremPSum`, `SMFirstTheoremPMean`, `SMFirstTheoremPMeanNonneg`,
-`SMFirstTheoremPWeighted` (expected to fail, [by hand]) with the repair
-`SMFirstTheoremPWeightedScale`, `SMFirstTheoremTEvSC`, `SMFirstTheoremTEv` (expected to fail, as
-on the Round domain) and the six `SMFirstTheoremLEv…`. At levels T and L the compositions
+`SMFirstTheoremPSum`, `SMFirstTheoremPMean`, `SMFirstTheoremPMeanNonneg`, `SMFirstTheoremPWeighted`
+(refuted up to (P4a) for the objects of `SafeAgents/Power/Axioms/SMSuffP.lean`,
+`not_smFirstTheoremPWeighted_of_P4a` in `Trial/Power/SMCounter.lean`) with the repair
+`SMFirstTheoremPWeightedScale`, `SMFirstTheoremTEvSC`, `SMFirstTheoremTEv` (expected to hold [a
+sketch]: unlike on the Round domain, (T8-S) forces a linear outer function, `linear_of_shift_logb`)
+and the six `SMFirstTheoremLEv…`. At levels T and L the compositions
 (T8-S), (T8-SC), (L4-SC) and (L5-S) are read with a static second component, as on the Round
 domain; the note names the race readings `AxiomT8wEv` and `AxiomL5wEv`, which stand beside them.
 -/
@@ -157,12 +159,15 @@ def SMFirstTheoremPMeanNonneg : Prop :=
     SMPPLogMeanForm I P
 
 /-- **The weighted log-sum form on the SemiMarkov domain** (ruling 85 (b);
-`notes/phase-a-g-semimarkov.md`, Section 3.4). **Status**: [open]; expected to fail [by hand]:
-(Split) relates only profiles of the same total weight, so the aggregate of
-`SMPPWeightedLogSumForm` plus `sin (π Σ_h w_h)` meets (P1a) and (Split) for weighted players,
-the continuity in a weight and, since the total weight of a profile with unit weights is a whole
-number, every hypothesis with unit weights; it differs from the form wherever a profile of a
-total weight that is not a whole number is realised. A repair is `SMFirstTheoremPWeightedScale`.
+`notes/phase-a-g-semimarkov.md`, Section 3.4). **Status**: [open]; refuted up to (P4a) for the
+objects `smLdSumIP` and `smWLogSumPP` (`not_smFirstTheoremPWeighted_of_P4a`,
+`Trial/Power/SMCounter.lean`; outright for any objects that meet the hypotheses and realise one
+human with the weights 1, 2 and 1/2, `not_smFirstTheoremPWeighted_of_witness`): (Split) relates only
+profiles of the same total weight, so the aggregate of `SMPPWeightedLogSumForm` plus
+`sin (π Σ_h w_h)` (`PPObject.sinWeight`) meets (P1a) and (Split) for weighted players, the
+continuity in a weight and, since the total weight of a profile with unit weights is a whole number,
+every hypothesis with unit weights; it differs from the form wherever a profile of a total weight
+that is not a whole number is realised. A repair is `SMFirstTheoremPWeightedScale`.
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
 and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and
@@ -235,11 +240,12 @@ def SMFirstTheoremTEvSC : Prop :=
 
 /-- **The first theorem of the level T per event, without (T8-SC)** (the restatement of
 `FirstTheoremTRound`, which is false, `not_firstTheoremTRound`; `notes/phase-a-g-semimarkov.md`,
-Section 3.5). **Status**: [open]; expected to fail [a sketch]: the counter-model X8
-(`firstTRound_counter`) is a Round model; its extension to an object on all timed situations that
-meets the readings per event, which the merge allows, needs objects `C`, `I`, `P` that meet the
-hypotheses on the SemiMarkov domain and the plays of a race product with a static component,
-neither of which the library has yet.
+Section 3.5). **Status**: [open]; expected to hold [a sketch]: the counter-model X8
+(`firstTRound_counter`) does not extend. On this domain the powers of one counted human fill the
+line, so (T8-S) asks of the outer function `Ψ` the shift identity `Ψ(v + s ld k) = Ψ v + Ψ(s ld k)`
+on the whole line (`s = κ ξ λ`), which the kink of X8 fails (`not_shift_firstTKink`) and which makes
+a continuous `Ψ` linear (`linear_of_shift_logb`, `SafeAgents/Power/Axioms/SMSuffT.lean`); the proof
+of `firstTheoremTRoundSC` then applies.
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
 and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I`,

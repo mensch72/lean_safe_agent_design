@@ -2848,6 +2848,24 @@ restated claims of levels I and P, 14 follow from the old claims on the forms al
 the four with (CD-t) on the Tick domain stay open, their versions with (CD-tr) following. That
 `SureWait`, `FailRisk` and `RandWait` read `nextLaw` does not matter for these claims, since the
 gadgets' events end at start states.
+Wave 11 (S3SB): sufficiency on the SemiMarkov domain. `smLdSumIP (levelCEndGAC ω) λ` meets the
+readings of level I with (I7-S), and `smWLogSumPP I κ ξ` those of level P, the weighted ones, (P8-S)
+and (P5-SC) (`SafeAgents/Power/Axioms/SMSuffI.lean`, `SMSuffP.lean`; the race product with a static
+component in `SMSuffStatic.lean`). (P4a) for them is open: it needs
+`SemiMarkovModel.domQB_addHuman_old` with the discount weights of `levelCEndGAC ω` and the laws
+`SemiMarkovModel.WF`, which the hypotheses of `AxiomP4aSM` do not give. A reading of (P4a) that
+assumes `M.WF` (and the same of the model with the new human) is to stand beside `AxiomP4aSM` as a
+variant (ruling 112), not in its place. `SMFirstTheoremPWeighted` is refuted up to (P4a)
+(`Trial/Power/SMCounter.lean`): the aggregate `PPObject.sinWeight` adds `sin(π Σ_h w_h)` to the
+form, which (Split) cannot see, since (Split) relates only profiles of the same total weight;
+outright for any objects that meet the hypotheses and realise one human with the weights 1, 2 and
+1/2 (`not_smFirstTheoremPWeighted_of_witness`). It stays as a `def … : Prop`; its repair
+`SMFirstTheoremPWeightedScale` (the scaling of the weights) stays open. The expectation for
+`SMFirstTheoremTEv` is reversed: on this domain the powers of one counted human fill the line, so
+(T8-S) asks of the outer function `Ψ` the shift identity `Ψ(v + s ld k) = Ψ v + Ψ(s ld k)` on the
+whole line, which makes a continuous `Ψ` linear (`linear_of_shift_logb`, `SMSuffT.lean`) and which
+the kink of X8 fails (`not_shift_firstTKink`). X8 does not extend, and the claim is expected to hold
+[a sketch], unlike `FirstTheoremTRound` on the Round domain (`not_firstTheoremTRound`).
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

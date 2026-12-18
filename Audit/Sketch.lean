@@ -33,6 +33,7 @@ import Trial.Power.Objects
 import Trial.Power.Operations
 import Trial.Power.OperationsProdCounter
 import Trial.Power.Round
+import Trial.Power.SMCounter
 import Trial.Power.SMLevels
 import Trial.Power.Shape
 import Trial.Resp.Unfold

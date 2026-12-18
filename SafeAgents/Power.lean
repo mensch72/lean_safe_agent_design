@@ -28,6 +28,11 @@ import SafeAgents.Power.Axioms.SemiMarkovReadings
 import SafeAgents.Power.Axioms.OnRound
 import SafeAgents.Power.Axioms.SMLevels
 import SafeAgents.Power.Axioms.SMLevelsT
+import SafeAgents.Power.Axioms.SMSuffStatic
+import SafeAgents.Power.Axioms.SMSuffI
+import SafeAgents.Power.Axioms.SMSuffP
+import SafeAgents.Power.Axioms.SMSuffPW
+import SafeAgents.Power.Axioms.SMSuffT
 import SafeAgents.Power.Axioms.LevelCDead
 import SafeAgents.Power.Axioms.LevelCEndSat
 import SafeAgents.Power.Axioms.LemmaMD

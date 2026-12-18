@@ -24,7 +24,7 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | `SMFirstTheoremPSum` (new), weighted variant beside it | expected to hold [a sketch] | 3.4 | Y7 |
 | `SMFirstTheoremPMean` (new; false on the Round domain) | expected to hold [a sketch] | 3.4 | Y7 |
 | `SMFirstTheoremTEvSC` (new): time weight `[d]` | weight [by hand]; rest [a sketch] | 3.5 | Y9 |
-| `SMFirstTheoremTEv` (new), without (T8-SC-Ev) | **expected to fail** [a sketch] | 3.5 | Y9 |
+| `SMFirstTheoremTEv` (new), without (T8-SC-Ev) | expected to hold [a sketch] (wave 11) | 3.5 | Y9 |
 | T under the instant reading | [open] | 3.6 | Y11 |
 | `SMFirstTheoremLEv` and its five variants (new) | expected to hold [a sketch] | 3.7 | Y10 |
 | G0: form of the count, `V_θ`; N2 under (CN6) | [by hand] | 4.3 | J5 |
@@ -178,6 +178,8 @@ so it is stated on both (ruling 82 (c)).
 (`SafeAgents/Power/Axioms/Weighted.lean`) beside the sum form: `P = −κ ld Σ_h w_h 2^(−ξ I_h)` [a
 sketch]: (Split) makes a player of weight `w₁ + w₂` two players of weights `w₁`, `w₂` with its
 power, so the weighted sum is the unit-weight sum on rational weights, then by continuity.
+Corrected: (Split) relates only profiles of the same total weight, so this fails [by hand]; refuted
+up to (P4a) in wave 11 (Section 6), with the repair `SMFirstTheoremPWeightedScale`.
 
 ### 3.5 Level T, per event
 
@@ -195,9 +197,11 @@ Proof: the forms of `firstTheoremTRoundSC` give a weighted quasi-arithmetic sum 
 the merge gives `w(d + d′) = w(d) + γ^d w(d′)`, so `w(d) = [d]` by Lemma D with `w(1) = 1`
 [by hand], and (T0-w) agrees (`[0] = 0`). On unit durations the weights are the Round weights.
 
-**`SMFirstTheoremTEv`** (new, without (T8-SC-Ev)): expected to **fail** as on the Round domain
-[a sketch]: the counter-model X8 of `FirstTheoremTRound` is a Round model; it is to be extended to
-an object on all SemiMarkov situations that meets the per-event readings, which the merge allows.
+**`SMFirstTheoremTEv`** (new, without (T8-SC-Ev)): expected to **fail** as on the Round domain [a
+sketch]: the counter-model X8 of `FirstTheoremTRound` is a Round model; it is to be extended to an
+object on all SemiMarkov situations that meets the per-event readings, which the merge allows.
+Corrected in wave 11: X8 does not extend and the claim is expected to hold [a sketch] (status
+paragraph of wave 11, Section 6).
 
 ### 3.6 Level T, instant reading
 
@@ -480,6 +484,33 @@ proved. Finding: in the readings on realised multisets (CN0) and (CN2) give (CN1
 claim needs a reading of (CN2) on the children of one model. Trial `Trial/Power/CountTree.lean`:
 `FirstTheoremCountTree`, `FirstTheoremCountTreeN2`, `CountCompatRound`, `CountSquareIndep`,
 `CountMixIndep`, `CountProdShort`, open in Lean.
+
+**Status (18 December 2026, wave 11; sufficiency on the SemiMarkov domain).** Library:
+`SafeAgents/Power/Axioms/SMSuffStatic.lean`, the race product with a static component
+(`StaticPairSM`): the laws at `(u, x₂, fresh)` and `(·, x₂, in₁ none)` (`par_pre_static`,
+`par_land_in₁`, `par_wp_in₁`), the closed policies (`par_closeWith_inl`), the moves lifted from
+the first component (`parLift`, `par_expect_moveLaw_static`), the discount weights
+(`par_weight_lift`), and the capability of a pair goal `(g₁, g₂)` at `(x₁, x₂, fresh)`: that of
+`g₁` at `x₁` where `g₂` holds at `x₂`, else 0 (`par_gacBelow_static`, `par_gac_static`,
+`par_capv_static`). `SMSuffI.lean`: `smLdSumIP C λ` (`I = λ ld Σ_g C_g`); with `levelCEndGAC ω`
+it meets (I1a), (I2a), (I3a), (I4b), `SMIPLogForm` (`smLdSumIP_axiomsI`) and (I7-S)
+(`smLdSumIP_axiomI7S`). `SMSuffP.lean`: `smWLogSumPP I κ ξ` (`P = −κ ld Σ_h w_h 2^(−ξ I_h)`)
+meets (P1a), (P2a), (P3a) and the log-sum form (`smWLogSumPP_axiomsP`), (P1a) and (Split) for
+weighted players, the continuity in a weight and the weighted form (`smWLogSumPP_axiomsW`),
+(P8-S) where `I` meets (I7-S) (`smWLogSumPP_axiomP8S`) and (P5-SC) for
+`smLdSumIP (levelCEndGAC ω) λ` (`smWLogSumPP_axiomP5SC`); one human of the power `λ` is realised
+with every positive weight (`smWPPAt_witness`). Open: (P4a) for it, which needs
+`SemiMarkovModel.domQB_addHuman_old` with the discount weights of `levelCEndGAC ω` and the laws
+`SemiMarkovModel.WF`, which the hypotheses of `AxiomP4aSM` do not give; an object of level T.
+`SMFirstTheoremPWeighted` is refuted up to (P4a) (`Trial/Power/SMCounter.lean`):
+`not_smFirstTheoremPWeighted_of_witness` (any objects that meet its hypotheses and realise one
+human with the weights 1, 2 and 1/2; the perturbed aggregate `PPObject.sinWeight`,
+`SMSuffPW.lean`) and `not_smFirstTheoremPWeighted_of_P4a` (only (P4a) for the objects above
+assumed). `SMFirstTheoremTEv`: X8 does not extend [a sketch]: the powers of one counted human
+fill the line here, so (T8-S) asks of the outer function `Ψ` the shift identity
+`Ψ(v + s ld k) = Ψ v + Ψ(s ld k)` on the whole line (`s = κ ξ λ`), which the kink fails
+(`not_shift_firstTKink`) and which makes a continuous `Ψ` linear (`linear_of_shift_logb`,
+`SMSuffT.lean`); the claim then appears to hold, with the proof of `firstTheoremTRoundSC`.
 
 ## 7. Points for the user
 

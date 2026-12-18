@@ -33,7 +33,12 @@ Keep this file current: update it whenever the state changes, and push.
   of `Trial/Parallel/` (private briefs `brief-s3sf.md`, `brief-s3sg.md`). Done: S3SC, the restated
   claims of level C settled (six proved, `TickFirstTheoremGACPowEnd` false given Q1, repaired by
   (CD-tr); `LevelCEndPow.lean`), 14 of the 18 restated claims of levels I and P reduced to the old
-  claims on the forms.
+  claims on the forms. Done: S3SB, objects that meet the SemiMarkov readings of levels I and P
+  (`SMSuffI.lean`, `SMSuffP.lean`, the race product with a static component in `SMSuffStatic.lean`;
+  (P4a) for them open), `SMFirstTheoremPWeighted` refuted up to (P4a)
+  (`Trial/Power/SMCounter.lean`), and `SMFirstTheoremTEv` now expected to hold
+  (`linear_of_shift_logb`). Next, without a question to the user (ruling 112): a reading of (P4a)
+  with `SemiMarkovModel.WF` beside `AxiomP4aSM`.
 - **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and
