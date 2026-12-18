@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 18 December 2026, about 15:35 UTC. Stage 2 (plan Version 3, approved by the user);
+Last update: 18 December 2026, about 15:50 UTC. Stage 2 (plan Version 3, approved by the user);
 tasks 2.14, 2.2, 2.3, 2.8, 2.9, 2.12, 2.13, 2.16 and 2.1 (a) to (f) are done (2.17 measured, its
 remedy open); the batch that applies the model design is complete; rulings 39 to 49 are recorded. No
 question to the user is open. The gate of Checkpoint 2 is the user's review of the *statements* of
@@ -113,11 +113,14 @@ beliefs after probability zero, to be put to the user with C19 at Checkpoint 2, 
 without a default and blocking nothing); phase 2 (`Trial/Mind/Belief.lean`, `Code.lean`,
 `Embedded.lean`, left untracked for the gate) sent at about 11:20 UTC; brief private
 `drafts/briefs-2026-12-12/brief-mind.md`, progress private `drafts/task-2.5/PROGRESS.md`. (6) task
-2.11 (the measurable layer: type signatures of the core objects with Mathlib's Markov kernels),
-phase 1, the specification, started 18 December at about 11:10 UTC (agent `ab10333b9bfd9d114`):
-brief private `drafts/briefs-2026-12-18/brief-measurable.md` (its prompt overrides the outdated
-branch and commit trailer of `brief-common.md`), output public `notes/measurable-layer.md`
-(untracked until reviewed), progress private `drafts/task-2.11/PROGRESS.md`.
+2.11 (the measurable layer: type signatures of the core objects with Mathlib's Markov kernels;
+agent `ab10333b9bfd9d114`): the specification `notes/measurable-layer.md` is reviewed and committed
+(18 December, about 15:45 UTC, `339a92b`; questions C36 to C38, all Stage 7 and without a
+default; the κ row of `NAMES.md` corrected); phase 2 (`Trial/Measurable/Signatures.lean`, about 70
+declarations, left untracked for the gate; result in Section 9 of the note, report tag
+MEAS-RESULT) sent at about 15:50 UTC; brief private `drafts/briefs-2026-12-18/brief-measurable.md`
+(its prompt overrides the outdated branch and commit trailer of `brief-common.md`), progress
+private `drafts/task-2.11/PROGRESS.md`.
 
 **Ruling 49 (12 December, about 13:20 UTC): task 2.3 with the wrapper.** The user noted that the
 worlds of the responsibility library (`Responsibility/Examples/`: `Fig1`, `Climate`, `Hook`,
