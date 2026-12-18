@@ -41,6 +41,19 @@ The eighteen restated claims of the levels I and P follow from the claims on the
 (`FindingI6aPowerSM`, …, `TickP8Z`) and the restated first theorems (`…_of_powEnd`, `…_of_idEnd`,
 `…_of_powRandEnd`, `Trial/Power/LevelCEnd.lean`); the premises are open. `FindingCRtSMEnd`,
 `FindingCRtTickEnd` and the restated first theorems stay open.
+Wave 10 (18 December 2026, S3RD): the law of the hitting time split at the first event
+(`SafeAgents/Power/Axioms/LevelCRt.lean`: `TimedSit.levelCRt_split`, `TickSit.levelCRt_split`, and
+at a sure wait and a risk of failure `…levelCRt_sureWait`, `…levelCRt_failRisk`, also where an
+event ends at a terminal state outside the start states) proves `FindingCRtOneSM` and
+`FindingCRtOneTick` (`findingCRtOneSM`, `findingCRtOneTick`). At a start state `selCPaper` is
+`E e^(−ω τ)` (`TimedSit.selCPaper_capv`, `TickSit.selCPaper_capv`). The verdicts are proved where
+they assert that an axiom is met: `selCPaper_verdictSM`, `selCPaper_verdictTick`,
+`selCPaper_verdictCDtr` and `selCCandPow_verdictCDtr` in full, the other six on the timed part
+and the Tick domain in their positive parts (`selCCandPow_axiomCDtSM`, …,
+`selCCandLogPer_axiomCDtTick`); the parts that assert that an axiom fails, among them
+`selCCandNonPow_verdictCDtr` and `selCCandLogPer_verdictCDtr`, stay open. The proofs stay in the
+trial file, which defines the axioms and the candidates. `FindingCDtTickNotPow`, false since wave 9,
+is now a `def … : Prop` beside `not_findingCDtTickNotPow`, its statement unchanged.
 
 ## 1. The operations
 

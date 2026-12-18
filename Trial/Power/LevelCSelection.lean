@@ -1,5 +1,6 @@
 import Trial.Power.SemiMarkovReadings
 import SafeAgents.Power.Axioms.LevelCDead
+import SafeAgents.Power.Axioms.LevelCRt
 
 /-!
 # Trial: the selection of the level-C form on the SemiMarkov and Tick domains (ruling 101)
@@ -13,9 +14,16 @@ part of the SemiMarkov domain (`not_axiomsC1cC2aC5aTick`, `not_axiomsC1cC2aC5aSM
 state outside the start states, which `nextLaw` reads as staying at the state where the event
 began.  So the 25 claims with these three among their hypotheses hold emptily, each proved by the
 theorem of its name with a lower-case first letter (`smFirstTheoremGACPow`, …,
-`tickP8ZCDtr`), and `FindingCDtTickNotPow` is false (`not_findingCDtTickNotPow`).  Open:
-`FindingCRtOneSM`, `FindingCRtOneTick`, `FindingCDtrCDtTick`, the statements on the operations and
-the verdicts.
+`tickP8ZCDtr`), and `FindingCDtTickNotPow` is false (`not_findingCDtTickNotPow`).
+`FindingCRtOneSM` and `FindingCRtOneTick` are proved (`findingCRtOneSM`, `findingCRtOneTick`),
+from the split of the law of the hitting time at the first event
+(`SafeAgents/Power/Axioms/LevelCRt.lean`).  The verdicts are proved where they assert that an
+axiom is met: `selCPaper_verdictSM`, `selCPaper_verdictTick`, `selCPaper_verdictCDtr` and
+`selCCandPow_verdictCDtr` in full, the other six on the timed part and the Tick domain in their
+positive parts (`selCCandPow_axiomCDtSM`, …, `selCCandLogPer_axiomCDtTick`); at start states
+`selCPaper` is `E e^(−ω τ)` (`TimedSit.selCPaper_capv`, `TickSit.selCPaper_capv`).  Open:
+`FindingCDtrCDtTick`, the statements on the operations and the parts of the verdicts that assert
+that an axiom fails (all of `selCCandNonPow_verdictCDtr` and `selCCandLogPer_verdictCDtr`).
 
 Ruling 101 asks for candidate axioms that select the function `f` of the level-C forms
 `SMGACForm` and `TickGACForm`, the claims that they select it, a verdict matrix of candidates, and
@@ -46,7 +54,11 @@ restated with (CD-t) in place of the assumed form.
   no axiom replaces another: the verdicts and the claims relate them.
 * The candidates: `selCPaper` (`f = id`), `selCCandPow` (a power), `selCCandNonPow` (`f` not a
   power), `selCCandLogPer` (`f` not a power, log-periodic); the verdicts `…_verdictSM`,
-  `…_verdictTick`.
+  `…_verdictTick`.  Read on the laws of the hitting time: `TimedSit.selCPaper_capv`,
+  `TickSit.selCPaper_capv`; an axiom met by a function `F` of `selCPaper`:
+  `axiomCDtSM_of_selCPaper`, `axiomCDtTick_of_selCPaper`, `axiomCRtSM_of_selCPaper`,
+  `axiomCRtTick_of_selCPaper`, `axiomCDtrTick_of_selCPaper`; the positive parts of the verdicts
+  (`selCPaper_axiomCDtSM`, …, `selCCandLogPer_axiomCDtTick`).
 * The nine statements restated (suffix `CDt`): `FindingI6aPowerSMCDt`, `FindingI6dPowerSMCDt`,
   `SMZ2CDt`, `FindingP5aExpSMCDt`, `SMP8ZCDt`, `FindingI6aPowerWCCDt`, `TickZ2CDt`,
   `FindingP5aExpWCCDt`, `TickP8ZCDt`.
@@ -865,30 +877,68 @@ theorem findingCRtTick : FindingCRtTick := by
   intros
   exact (not_axiomsC1cC2aC5aTick ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
 
-/-- **(CR-t) read in one situation follows from (C1c) on the timed part**, as a claim.  Open; by
-hand: both `x₀` and `y₀` have the law of the hitting time `p` times that from `x` shifted by `d`,
-with `1 − p` on `none` (`TimedSit.SureWait`, `TimedSit.FailRisk`), so (C1c) gives equal
-capabilities.  So, unlike the reading with two situations, this reading selects nothing beyond
-(C1c).
+/-- **(CR-t) read in one situation follows from (C1c) on the timed part**, as a claim.  Status
+[proved in Lean: `findingCRtOneSM`].  By hand: both `x₀` and `y₀` have the law of the hitting
+time `p` times that from `x` shifted by `d`, with `1 − p` on `none` (`TimedSit.SureWait`,
+`TimedSit.FailRisk`), so (C1c) gives equal capabilities.  So, unlike the reading with two
+situations, this reading selects nothing beyond (C1c).
 
 The claim has no parameters; inside it, for every capability object `C` over ℝ, the hypothesis is
 (C1c) on the timed part (`AxiomC1cSM`).  Its conclusion is `AxiomCRtOneSM C`. -/
 def FindingCRtOneSM : Prop :=
   ∀ (C : GACObject ℝ), AxiomC1cSM C → AxiomCRtOneSM C
 
-/-- **(CR-t) read in one situation follows from (C1c) on the Tick domain**, as a claim.  Open; the
-argument is that of `FindingCRtOneSM` [by hand].
+/-- **(CR-t) read in one situation follows from (C1c) on the Tick domain**, as a claim.  Status
+[proved in Lean: `findingCRtOneTick`]; the argument is that of `FindingCRtOneSM`.
 
 The claim has no parameters; inside it, for every capability object `C` over ℝ, the hypothesis is
 (C1c) on the Tick domain (`AxiomC1cTick`).  Its conclusion is `AxiomCRtOneTick C`. -/
 def FindingCRtOneTick : Prop :=
   ∀ (C : GACObject ℝ), AxiomC1cTick C → AxiomCRtOneTick C
 
+/-- **`FindingCRtOneSM` holds** [proved]: by the split of the hitting time at the first event,
+`x₀` (a sure wait of `d` before a risk `1 − p` before `x`) and `y₀` (the risk before the wait)
+both have the law of the hitting time `p` times that from `x` shifted by `d`, with `1 − p` on
+`none` (`TimedSit.levelCRt_sureWait`, `TimedSit.levelCRt_failRisk`), also where an event ends at
+a terminal state outside the start states; (C1c) then gives equal capabilities.
+
+It has no parameters; the result is the claim `FindingCRtOneSM`. -/
+theorem findingCRtOneSM : FindingCRtOneSM := by
+  intro C hC σ h g x₀ x₁ y₀ y₁ x d p hA hg hw hr hr' hw'
+  obtain ⟨hs₀, -, hT₀, -, hd₀, hv₀⟩ := hw
+  obtain ⟨-, -, hT₁, hnt₁, hd₁, z, -, hz, hTz, hN⟩ := hr
+  obtain ⟨hs₀', -, hT₀', hnt₀', hd₀', z', -, hz', hTz', hN'⟩ := hr'
+  obtain ⟨-, -, hT₁', -, hd₁', hv₁'⟩ := hw'
+  refine hC σ h g x₀ σ h g y₀ hA hA hg hg hs₀ hs₀' ?_
+  rw [FinDist.toFinsupp, FinDist.toFinsupp, σ.levelCRt_sureWait hA hg hT₀ hd₀ hv₀,
+    σ.levelCRt_failRisk hA hg hT₁ hnt₁ hd₁ hz hTz hN,
+    σ.levelCRt_failRisk hA hg hT₀' hnt₀' hd₀' hz' hTz' hN',
+    σ.levelCRt_sureWait hA hg hT₁' hd₁' hv₁']
+  simp
+
+/-- **`FindingCRtOneTick` holds** [proved]: the argument of `findingCRtOneSM`, with
+`TickSit.levelCRt_sureWait` and `TickSit.levelCRt_failRisk`.
+
+It has no parameters; the result is the claim `FindingCRtOneTick`. -/
+theorem findingCRtOneTick : FindingCRtOneTick := by
+  intro C hC σ h g x₀ x₁ y₀ y₁ x d p hA hg hw hr hr' hw'
+  obtain ⟨hs₀, -, hT₀, -, hd₀, hv₀⟩ := hw
+  obtain ⟨-, -, hT₁, hnt₁, hd₁, z, -, hz, hTz, hN⟩ := hr
+  obtain ⟨hs₀', -, hT₀', hnt₀', hd₀', z', -, hz', hTz', hN'⟩ := hr'
+  obtain ⟨-, -, hT₁', -, hd₁', hv₁'⟩ := hw'
+  refine hC σ h g x₀ σ h g y₀ hA hA hg hg hs₀ hs₀' ?_
+  rw [FinDist.toFinsupp, FinDist.toFinsupp, σ.levelCRt_sureWait hA hg hT₀ hd₀ hv₀,
+    σ.levelCRt_failRisk hA hg hT₁ hnt₁ hd₁ hz hTz hN,
+    σ.levelCRt_failRisk hA hg hT₀' hnt₀' hd₀' hz' hTz' hN',
+    σ.levelCRt_sureWait hA hg hT₁' hd₁' hv₁']
+  simp
+
 /-! ### The candidates and their verdicts -/
 
 /-- **the candidate with `f = id`**: the EMPO paper's capability (`paperGAC`) with the rate `ω`
 for the robot and every human, at every state.  On an admissible timed situation it is
-`E e^(−ω (τ_g − t))`, formula (1) in time with `a = e^(−ω)` [by hand].
+`E e^(−ω (τ_g − t))`, formula (1) in time with `a = e^(−ω)`, at the start states [proved in Lean:
+`TimedSit.selCPaper_capv`, `TickSit.selCPaper_capv`].
 
 * `ω`: the rate of discount per unit of time
 
@@ -928,7 +978,8 @@ noncomputable def selCCandNonPow (ω : ℝ) : GACObject ℝ where
 /-- a log-periodic function on `[0, 1]`: `ψ v = v (1 + ε sin(2π ln v / ω))` with
 `ε = ω / (2 (ω + 2π))`.  For `ω > 0` it is continuous and strictly increasing on `[0, 1]`
 (`ψ' ≥ 1 − ε (1 + 2π/ω) > 0`), `ψ 0 = 0`, `ψ 1 = 1`, `ψ(e^(−ω) v) = e^(−ω) ψ(v)`, and it is no
-power [by hand].
+power [by hand].  Proved in Lean: it is injective on `[0, ∞)` (`selCLogPer_injOn`) and
+`ψ(e^(−ω d) v) = e^(−ω d) ψ(v)` for every integer `d` and `v ≥ 0` (`selCLogPer_shift`).
 
 * `ω`: the rate of discount per unit of time, the period of `ψ` in `ln v`
 * `v`: the argument
@@ -948,8 +999,501 @@ noncomputable def selCCandLogPer (ω : ℝ) : GACObject ℝ where
   rule := (selCPaper ω).rule
   val := fun {_ _ _ _} W H π h g x => selCLogPer ω ((selCPaper ω).val W H π h g x)
 
+/-! ### The candidates on the laws of the hitting time -/
+
+/-- **`selCPaper` is `levelCEndGAC` at a state where no move inside an event lands**: there both
+are the capability with the discount of the hold as the weight.
+
+* `ω`: the rate of discount
+* `S`: the signature (implicit)
+* `Γ`, `X`: the goal labels and the states (implicit)
+* `W`: the world model over ℝ
+* `H`: the record
+* `π`: the robot's profile
+* `h`: the human
+* `g`: the goal
+* `x`: the state (implicit)
+* `hx`: no move inside an event lands at `x`
+
+The result is `(selCPaper ω).val W H π h g x = (levelCEndGAC ω).val W H π h g x`. -/
+theorem selCPaper_val_eq_levelCEnd (ω : ℝ) {S : GameSig} {Γ X : Type} (W : WorldModel S X ℝ)
+    (H : HumanModel S (GoalSet Γ Γ X ℝ) Γ X ℝ) (π : Profile S ℝ) (h : S.M) (g : Γ) {x : X}
+    (hx : ¬ ∃ m, W.IsMove m ∧ W.wp m.e m.y = false ∧ m.dst = x) :
+    (selCPaper ω).val W H π h g x = (levelCEndGAC ω).val W H π h g x := by
+  simp only [selCPaper, paperGAC, levelCEndGAC, hx, ↓reduceIte]
+  rfl
+
+/-- **`selCPaper` is `E e^(−ω τ)` at a start state of the timed part** [proved]: for a goal of a
+counted human of an admissible timed situation, with `τ` the hitting time and `e^(−ω τ)` read as
+0 where the goal is not hit (from `levelCEnd_capv_hitTime`).
+
+* `σ`: the timed situation over ℝ
+* `ω`: the rate of discount
+* `hA`: `σ` is admissible
+* `h`: the human (implicit)
+* `g`: the goal (implicit)
+* `hg`: `g` is a goal of the counted human `h`
+* `x`: the state (implicit)
+* `hx`: `x` is a start state
+
+The result is `σ.capv (selCPaper ω) h g x = E[e^(−ω τ)]` under `σ.hitTimeLaw h g x`. -/
+theorem TimedSit.selCPaper_capv (σ : TimedSit ℝ) (ω : ℝ) (hA : σ.Adm) {h : σ.S.M} {g : σ.Γ}
+    (hg : σ.IsGoal h g) {x : σ.X} (hx : σ.start x = true) :
+    σ.capv (selCPaper ω) h g x =
+      (σ.hitTimeLaw h g x).expect fun o => (o.map (expFactor ω)).getD 0 := by
+  rw [← σ.levelCEnd_capv_hitTime ω hA hg hx]
+  exact selCPaper_val_eq_levelCEnd ω σ.W σ.H σ.π h g
+    (levelCEnd_not_sub_of_start σ.W hA.1.1.starts hx)
+
+/-- **`selCPaper` is `E e^(−ω τ)` at a start state of the Tick domain** [proved]: as
+`TimedSit.selCPaper_capv`, with integer times.
+
+* `σ`: the situation of the Tick domain over ℝ
+* `ω`: the rate of discount
+* `hA`: `σ` is admissible
+* `h`: the human (implicit)
+* `g`: the goal (implicit)
+* `hg`: `g` is a goal of the counted human `h`
+* `x`: the state (implicit)
+* `hx`: `x` is a start state
+
+The result is `σ.capv (selCPaper ω) h g x = E[e^(−ω τ)]` under `σ.hitTimeLaw h g x`. -/
+theorem TickSit.selCPaper_capv (σ : TickSit ℝ) (ω : ℝ) (hA : σ.Adm) {h : σ.S.M} {g : σ.Γ}
+    (hg : σ.IsGoal h g) {x : σ.X} (hx : σ.start x = true) :
+    σ.capv (selCPaper ω) h g x =
+      (σ.hitTimeLaw h g x).expect fun o => (o.map fun k : ℤ => expFactor ω k).getD 0 := by
+  rw [← σ.levelCEnd_capv_hitTime ω hA hg hx]
+  exact selCPaper_val_eq_levelCEnd ω σ.W σ.H σ.π h g
+    (levelCEnd_not_sub_of_start σ.W hA.1.starts hx)
+
+/-- **(CD-t) on the timed part for a function of `selCPaper`** [proved]: if the capability of `C`
+is `F` of that of `selCPaper ω` and `F (e^(−ω d) c) = φ d · F c` for `c ≥ 0`, then `C` meets
+(CD-t) with the factor `φ`; a sure wait of duration `d` multiplies `selCPaper ω` by `e^(−ω d)`
+(`TimedSit.levelCRt_disc_sureWait`).
+
+* `ω`: the rate of discount
+* `C`: the capability object
+* `F`: the function of the capability of `selCPaper ω`
+* `φ`: the factor, by the duration of the wait
+* `hC`: in every timed situation the capability of `C` is `F` of that of `selCPaper ω`
+* `hF`: `F (expFactor ω d * c) = φ d * F c` for every duration `d` and every `c ≥ 0`
+
+The result is `AxiomCDtSM C`. -/
+theorem axiomCDtSM_of_selCPaper (ω : ℝ) (C : GACObject ℝ) (F φ : ℝ → ℝ)
+    (hC : ∀ (σ : TimedSit ℝ) (h : σ.S.M) (g : σ.Γ) (x : σ.X),
+      σ.capv C h g x = F (σ.capv (selCPaper ω) h g x))
+    (hF : ∀ d c, 0 ≤ c → F (expFactor ω d * c) = φ d * F c) : AxiomCDtSM C := by
+  refine ⟨φ, fun σ h g x₀ x d hA hg hw => ?_⟩
+  obtain ⟨hs₀, hs, hT₀, -, hd, hv⟩ := hw
+  rw [hC, hC, σ.selCPaper_capv ω hA hg hs₀, σ.selCPaper_capv ω hA hg hs,
+    σ.levelCRt_disc_sureWait ω hA hg hT₀ hd hv]
+  exact hF d _ (σ.levelCRt_disc_nonneg ω hA hg x)
+
+/-- **(CD-t) on the Tick domain for a function of `selCPaper`** [proved]: as
+`axiomCDtSM_of_selCPaper`, with integer durations (`TickSit.levelCRt_disc_sureWait`).
+
+* `ω`: the rate of discount
+* `C`: the capability object
+* `F`: the function of the capability of `selCPaper ω`
+* `φ`: the factor, by the duration of the wait
+* `hC`: in every situation of the Tick domain the capability of `C` is `F` of that of
+  `selCPaper ω`
+* `hF`: `F (expFactor ω d * c) = φ d * F c` for every integer `d` and every `c ≥ 0`
+
+The result is `AxiomCDtTick C`. -/
+theorem axiomCDtTick_of_selCPaper (ω : ℝ) (C : GACObject ℝ) (F : ℝ → ℝ) (φ : ℤ → ℝ)
+    (hC : ∀ (σ : TickSit ℝ) (h : σ.S.M) (g : σ.Γ) (x : σ.X),
+      σ.capv C h g x = F (σ.capv (selCPaper ω) h g x))
+    (hF : ∀ (d : ℤ) c, 0 ≤ c → F (expFactor ω d * c) = φ d * F c) : AxiomCDtTick C := by
+  refine ⟨φ, fun σ h g x₀ x d hA hg hw => ?_⟩
+  obtain ⟨hs₀, hs, hT₀, -, hd, hv⟩ := hw
+  rw [hC, hC, σ.selCPaper_capv ω hA hg hs₀, σ.selCPaper_capv ω hA hg hs,
+    σ.levelCRt_disc_sureWait ω hA hg hT₀ hd hv]
+  exact hF d _ (σ.levelCRt_disc_nonneg ω hA hg x)
+
+/-- **`selCPaper` meets (CF-t) on the timed part** [proved]: a risk `1 − p` of failure
+multiplies `E e^(−ω τ)` by `p` (`TimedSit.levelCRt_disc_failRisk`).
+
+* `ω`: the rate of discount
+
+The result is `AxiomCFtSM (selCPaper ω)`. -/
+theorem selCPaper_axiomCFtSM (ω : ℝ) : AxiomCFtSM (selCPaper ω) := by
+  intro σ h g x₀ x p hA hg hr
+  obtain ⟨hs₀, hs, hT₀, hnt, hd, z, -, hz, hTz, hN⟩ := hr
+  rw [σ.selCPaper_capv ω hA hg hs₀, σ.selCPaper_capv ω hA hg hs,
+    σ.levelCRt_disc_failRisk ω hA hg hT₀ hnt hd hz hTz hN]
+
+/-- **`selCPaper` meets (CF-t) on the Tick domain** [proved]: as `selCPaper_axiomCFtSM`
+(`TickSit.levelCRt_disc_failRisk`).
+
+* `ω`: the rate of discount
+
+The result is `AxiomCFtTick (selCPaper ω)`. -/
+theorem selCPaper_axiomCFtTick (ω : ℝ) : AxiomCFtTick (selCPaper ω) := by
+  intro σ h g x₀ x p hA hg hr
+  obtain ⟨hs₀, hs, hT₀, hnt, hd, z, -, hz, hTz, hN⟩ := hr
+  rw [σ.selCPaper_capv ω hA hg hs₀, σ.selCPaper_capv ω hA hg hs,
+    σ.levelCRt_disc_failRisk ω hA hg hT₀ hnt hd hz hTz hN]
+
+/-- **(CR-t) on the timed part for an injective function of `selCPaper`** [proved]: if the
+capability of `C` is `F` of that of `selCPaper ω` and `F` is injective on `[0, ∞)`, then `C`
+meets (CR-t): `C(x) = C(y)` gives equal values `c` of `selCPaper ω` at `x` and `y`, and both
+`x₀` and `y₀` have the value `p e^(−ω d) c`.
+
+* `ω`: the rate of discount
+* `C`: the capability object
+* `F`: the function of the capability of `selCPaper ω`
+* `hC`: in every timed situation the capability of `C` is `F` of that of `selCPaper ω`
+* `hinj`: `F` is injective on `[0, ∞)`
+
+The result is `AxiomCRtSM C`. -/
+theorem axiomCRtSM_of_selCPaper (ω : ℝ) (C : GACObject ℝ) (F : ℝ → ℝ)
+    (hC : ∀ (σ : TimedSit ℝ) (h : σ.S.M) (g : σ.Γ) (x : σ.X),
+      σ.capv C h g x = F (σ.capv (selCPaper ω) h g x))
+    (hinj : ∀ a b, 0 ≤ a → 0 ≤ b → F a = F b → a = b) : AxiomCRtSM C := by
+  intro σ₁ h₁ g₁ x₀ x₁ x σ₂ h₂ g₂ y₀ y₁ y d p hA₁ hA₂ hg₁ hg₂ hw₁ hr₁ hr₂ hw₂ hxy
+  obtain ⟨hs₀, -, hT₀, -, hd₀, hv₀⟩ := hw₁
+  obtain ⟨-, hs, hT₁, hnt₁, hd₁, z, -, hz, hTz, hN⟩ := hr₁
+  obtain ⟨hs₀', -, hT₀', hnt₀', hd₀', z', -, hz', hTz', hN'⟩ := hr₂
+  obtain ⟨-, hs', hT₁', -, hd₁', hv₁'⟩ := hw₂
+  rw [hC, hC, σ₁.selCPaper_capv ω hA₁ hg₁ hs, σ₂.selCPaper_capv ω hA₂ hg₂ hs'] at hxy
+  have hc := hinj _ _ (σ₁.levelCRt_disc_nonneg ω hA₁ hg₁ x)
+    (σ₂.levelCRt_disc_nonneg ω hA₂ hg₂ y) hxy
+  rw [hC, hC, σ₁.selCPaper_capv ω hA₁ hg₁ hs₀, σ₂.selCPaper_capv ω hA₂ hg₂ hs₀',
+    σ₁.levelCRt_disc_sureWait ω hA₁ hg₁ hT₀ hd₀ hv₀,
+    σ₁.levelCRt_disc_failRisk ω hA₁ hg₁ hT₁ hnt₁ hd₁ hz hTz hN,
+    σ₂.levelCRt_disc_failRisk ω hA₂ hg₂ hT₀' hnt₀' hd₀' hz' hTz' hN',
+    σ₂.levelCRt_disc_sureWait ω hA₂ hg₂ hT₁' hd₁' hv₁', hc]
+  congr 1
+  ring
+
+/-- **(CR-t) on the Tick domain for an injective function of `selCPaper`** [proved]: as
+`axiomCRtSM_of_selCPaper`, with integer durations.
+
+* `ω`: the rate of discount
+* `C`: the capability object
+* `F`: the function of the capability of `selCPaper ω`
+* `hC`: in every situation of the Tick domain the capability of `C` is `F` of that of
+  `selCPaper ω`
+* `hinj`: `F` is injective on `[0, ∞)`
+
+The result is `AxiomCRtTick C`. -/
+theorem axiomCRtTick_of_selCPaper (ω : ℝ) (C : GACObject ℝ) (F : ℝ → ℝ)
+    (hC : ∀ (σ : TickSit ℝ) (h : σ.S.M) (g : σ.Γ) (x : σ.X),
+      σ.capv C h g x = F (σ.capv (selCPaper ω) h g x))
+    (hinj : ∀ a b, 0 ≤ a → 0 ≤ b → F a = F b → a = b) : AxiomCRtTick C := by
+  intro σ₁ h₁ g₁ x₀ x₁ x σ₂ h₂ g₂ y₀ y₁ y d p hA₁ hA₂ hg₁ hg₂ hw₁ hr₁ hr₂ hw₂ hxy
+  obtain ⟨hs₀, -, hT₀, -, hd₀, hv₀⟩ := hw₁
+  obtain ⟨-, hs, hT₁, hnt₁, hd₁, z, -, hz, hTz, hN⟩ := hr₁
+  obtain ⟨hs₀', -, hT₀', hnt₀', hd₀', z', -, hz', hTz', hN'⟩ := hr₂
+  obtain ⟨-, hs', hT₁', -, hd₁', hv₁'⟩ := hw₂
+  rw [hC, hC, σ₁.selCPaper_capv ω hA₁ hg₁ hs, σ₂.selCPaper_capv ω hA₂ hg₂ hs'] at hxy
+  have hc := hinj _ _ (σ₁.levelCRt_disc_nonneg ω hA₁ hg₁ x)
+    (σ₂.levelCRt_disc_nonneg ω hA₂ hg₂ y) hxy
+  rw [hC, hC, σ₁.selCPaper_capv ω hA₁ hg₁ hs₀, σ₂.selCPaper_capv ω hA₂ hg₂ hs₀',
+    σ₁.levelCRt_disc_sureWait ω hA₁ hg₁ hT₀ hd₀ hv₀,
+    σ₁.levelCRt_disc_failRisk ω hA₁ hg₁ hT₁ hnt₁ hd₁ hz hTz hN,
+    σ₂.levelCRt_disc_failRisk ω hA₂ hg₂ hT₀' hnt₀' hd₀' hz' hTz' hN',
+    σ₂.levelCRt_disc_sureWait ω hA₂ hg₂ hT₁' hd₁' hv₁', hc]
+  congr 1
+  ring
+
+/-- A power with a nonzero exponent is injective on `[0, ∞)`.
+
+* `s`: the exponent (implicit)
+* `hs`: `s ≠ 0`
+* `a`, `b`: the two arguments (implicit)
+* `ha`: `0 ≤ a`
+* `hb`: `0 ≤ b`
+* `hab`: `a ^ s = b ^ s`
+
+The result is `a = b`. -/
+theorem selCRpow_inj {s : ℝ} (hs : s ≠ 0) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hab : a ^ s = b ^ s) : a = b := by
+  rw [← Real.rpow_rpow_inv ha hs, hab, Real.rpow_rpow_inv hb hs]
+
+/-- `selCGInv` is injective on `[0, ∞)`.
+
+* `a`, `b`: the two arguments (implicit)
+* `ha`: `0 ≤ a`
+* `hb`: `0 ≤ b`
+* `hab`: `selCGInv a = selCGInv b`
+
+The result is `a = b`. -/
+theorem selCGInv_inj {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : selCGInv a = selCGInv b) :
+    a = b := by
+  unfold selCGInv at hab
+  have h : Real.sqrt (1 + 8 * a) = Real.sqrt (1 + 8 * b) := by linarith
+  rw [Real.sqrt_inj (by linarith) (by linarith)] at h
+  linarith
+
+/-- `selCLogPer ω 0 = 0`.
+
+* `ω`: the rate of discount
+
+The result is `selCLogPer ω 0 = 0`. -/
+theorem selCLogPer_zero (ω : ℝ) : selCLogPer ω 0 = 0 := by
+  simp [selCLogPer]
+
+/-- **`selCLogPer` commutes with the factor of a wait of an integer duration**:
+`ψ(e^(−ω d) c) = e^(−ω d) ψ(c)` for `c ≥ 0`, as `sin` has the period `2π`.
+
+* `ω`: the rate of discount
+* `hω`: `ω ≠ 0`
+* `d`: the duration, an integer
+* `c`: the argument (implicit)
+* `hc`: `0 ≤ c`
+
+The result is `selCLogPer ω (expFactor ω d * c) = expFactor ω d * selCLogPer ω c`. -/
+theorem selCLogPer_shift (ω : ℝ) (hω : ω ≠ 0) (d : ℤ) {c : ℝ} (hc : 0 ≤ c) :
+    selCLogPer ω (expFactor ω d * c) = expFactor ω d * selCLogPer ω c := by
+  rcases hc.eq_or_lt with rfl | hc
+  · simp [selCLogPer]
+  · have hlog : Real.log (expFactor ω d * c) = -(ω * d) + Real.log c := by
+      rw [Real.log_mul (expFactor_pos ω d).ne' hc.ne', expFactor, Real.log_exp]
+    have harg : 2 * Real.pi * Real.log (expFactor ω d * c) / ω =
+        2 * Real.pi * Real.log c / ω - d * (2 * Real.pi) := by
+      rw [hlog]
+      field_simp
+      ring
+    simp only [selCLogPer, harg, Real.sin_sub_int_mul_two_pi]
+    ring
+
+/-- **The derivative of `selCLogPer` on `(0, ∞)`**: `ψ'(v) = 1 + ε sin θ + ε cos θ · 2π / ω`, with
+`ε = ω / (2 (ω + 2π))` and `θ = 2π ln v / ω`.
+
+* `ω`: the rate of discount
+* `v`: the point (implicit)
+* `hv`: `0 < v`
+
+The result is `HasDerivAt (selCLogPer ω) (1 + ε sin θ + ε cos θ · (2π / ω)) v`. -/
+theorem selCLogPer_hasDerivAt (ω : ℝ) {v : ℝ} (hv : 0 < v) :
+    HasDerivAt (selCLogPer ω)
+      ((1 + ω / (2 * (ω + 2 * Real.pi)) * Real.sin (2 * Real.pi * Real.log v / ω)) +
+        ω / (2 * (ω + 2 * Real.pi)) * Real.cos (2 * Real.pi * Real.log v / ω) *
+          (2 * Real.pi / ω)) v := by
+  have hlog : HasDerivAt Real.log v⁻¹ v := Real.hasDerivAt_log hv.ne'
+  have hθ := (hlog.const_mul (2 * Real.pi)).div_const ω
+  have hs := (hθ.sin.const_mul (ω / (2 * (ω + 2 * Real.pi)))).const_add 1
+  have hf := (hasDerivAt_id v).mul hs
+  refine hf.congr_deriv ?_
+  simp only [id]
+  field_simp
+
+/-- **The derivative of `selCLogPer` is at least `1/2`**: `ε (1 + 2π / ω) = 1/2`.
+
+* `ω`: the rate of discount
+* `hω`: `0 < ω`
+* `v`: the point
+
+The result is `1/2 ≤ 1 + ε sin θ + ε cos θ · (2π / ω)` at `θ = 2π ln v / ω`. -/
+theorem selCLogPer_deriv_ge (ω : ℝ) (hω : 0 < ω) (v : ℝ) :
+    1 / 2 ≤ (1 + ω / (2 * (ω + 2 * Real.pi)) * Real.sin (2 * Real.pi * Real.log v / ω)) +
+        ω / (2 * (ω + 2 * Real.pi)) * Real.cos (2 * Real.pi * Real.log v / ω) *
+          (2 * Real.pi / ω) := by
+  set θ := 2 * Real.pi * Real.log v / ω
+  have hpi := Real.pi_pos
+  have hε : 0 ≤ ω / (2 * (ω + 2 * Real.pi)) := by positivity
+  have hκ : 0 ≤ 2 * Real.pi / ω := by positivity
+  have hsum : ω / (2 * (ω + 2 * Real.pi)) * (1 + 2 * Real.pi / ω) = 1 / 2 := by
+    field_simp
+  have hs := Real.neg_one_le_sin θ
+  have hc := Real.neg_one_le_cos θ
+  have h1 : -(ω / (2 * (ω + 2 * Real.pi))) ≤ ω / (2 * (ω + 2 * Real.pi)) * Real.sin θ := by
+    nlinarith
+  have h2 : -(ω / (2 * (ω + 2 * Real.pi)) * (2 * Real.pi / ω)) ≤
+      ω / (2 * (ω + 2 * Real.pi)) * Real.cos θ * (2 * Real.pi / ω) := by
+    have := mul_le_mul_of_nonneg_left hc (mul_nonneg hε hκ)
+    nlinarith
+  nlinarith
+
+/-- `selCLogPer` is positive on `(0, ∞)`: `ε < 1`.
+
+* `ω`: the rate of discount
+* `hω`: `0 < ω`
+* `v`: the point (implicit)
+* `hv`: `0 < v`
+
+The result is `0 < selCLogPer ω v`. -/
+theorem selCLogPer_pos (ω : ℝ) (hω : 0 < ω) {v : ℝ} (hv : 0 < v) : 0 < selCLogPer ω v := by
+  have hpi := Real.pi_pos
+  have hε : ω / (2 * (ω + 2 * Real.pi)) < 1 := by
+    rw [div_lt_one (by positivity)]
+    linarith
+  have hε0 : 0 ≤ ω / (2 * (ω + 2 * Real.pi)) := by positivity
+  have hs := Real.neg_one_le_sin (2 * Real.pi * Real.log v / ω)
+  unfold selCLogPer
+  apply mul_pos hv
+  nlinarith
+
+/-- `selCLogPer` is strictly increasing on `(0, ∞)`: its derivative is at least `1/2` there.
+
+* `ω`: the rate of discount
+* `hω`: `0 < ω`
+
+The result is `StrictMonoOn (selCLogPer ω) (Set.Ioi 0)`. -/
+theorem selCLogPer_strictMonoOn (ω : ℝ) (hω : 0 < ω) :
+    StrictMonoOn (selCLogPer ω) (Set.Ioi 0) := by
+  apply strictMonoOn_of_deriv_pos (convex_Ioi 0)
+  · exact fun v hv => (selCLogPer_hasDerivAt ω hv).continuousAt.continuousWithinAt
+  · intro v hv
+    rw [interior_Ioi] at hv
+    rw [(selCLogPer_hasDerivAt ω hv).deriv]
+    linarith [selCLogPer_deriv_ge ω hω v]
+
+/-- `selCLogPer` is injective on `[0, ∞)`.
+
+* `ω`: the rate of discount
+* `hω`: `0 < ω`
+* `a`, `b`: the two arguments (implicit)
+* `ha`: `0 ≤ a`
+* `hb`: `0 ≤ b`
+* `hab`: `selCLogPer ω a = selCLogPer ω b`
+
+The result is `a = b`. -/
+theorem selCLogPer_injOn (ω : ℝ) (hω : 0 < ω) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hab : selCLogPer ω a = selCLogPer ω b) : a = b := by
+  rcases ha.eq_or_lt with rfl | ha
+  · rcases hb.eq_or_lt with rfl | hb
+    · rfl
+    · rw [selCLogPer_zero] at hab
+      exact absurd hab (selCLogPer_pos ω hω hb).ne
+  · rcases hb.eq_or_lt with rfl | hb
+    · rw [selCLogPer_zero] at hab
+      exact absurd hab (selCLogPer_pos ω hω ha).ne'
+    · exact (selCLogPer_strictMonoOn ω hω).injOn ha hb hab
+
+/-! ### The positive parts of the verdicts -/
+
+/-- **`selCPaper` meets (CD-t) on the timed part** [proved], with the factor `e^(−ω d)`.
+
+* `ω`: the rate of discount
+
+The result is `AxiomCDtSM (selCPaper ω)`. -/
+theorem selCPaper_axiomCDtSM (ω : ℝ) : AxiomCDtSM (selCPaper ω) :=
+  axiomCDtSM_of_selCPaper ω _ id (expFactor ω) (fun _ _ _ _ => rfl) fun _ _ _ => rfl
+
+/-- **`selCPaper` meets (CR-t) on the timed part** [proved].
+
+* `ω`: the rate of discount
+
+The result is `AxiomCRtSM (selCPaper ω)`. -/
+theorem selCPaper_axiomCRtSM (ω : ℝ) : AxiomCRtSM (selCPaper ω) :=
+  axiomCRtSM_of_selCPaper ω _ id (fun _ _ _ _ => rfl) fun _ _ _ _ h => h
+
+/-- **`selCPaper` meets (CD-t) on the Tick domain** [proved], with the factor `e^(−ω d)`.
+
+* `ω`: the rate of discount
+
+The result is `AxiomCDtTick (selCPaper ω)`. -/
+theorem selCPaper_axiomCDtTick (ω : ℝ) : AxiomCDtTick (selCPaper ω) :=
+  axiomCDtTick_of_selCPaper ω _ id (fun d => expFactor ω d) (fun _ _ _ _ => rfl)
+    fun _ _ _ => rfl
+
+/-- **`selCPaper` meets (CR-t) on the Tick domain** [proved].
+
+* `ω`: the rate of discount
+
+The result is `AxiomCRtTick (selCPaper ω)`. -/
+theorem selCPaper_axiomCRtTick (ω : ℝ) : AxiomCRtTick (selCPaper ω) :=
+  axiomCRtTick_of_selCPaper ω _ id (fun _ _ _ _ => rfl) fun _ _ _ _ h => h
+
+/-- **a power meets (CD-t) on the timed part** [proved], with the factor `e^(−ω s d)`.
+
+* `ω`: the rate of discount
+* `s`: the exponent
+
+The result is `AxiomCDtSM (selCCandPow ω s)`. -/
+theorem selCCandPow_axiomCDtSM (ω s : ℝ) : AxiomCDtSM (selCCandPow ω s) :=
+  axiomCDtSM_of_selCPaper ω _ (· ^ s) (fun d => expFactor ω d ^ s) (fun _ _ _ _ => rfl)
+    fun d _ hc => Real.mul_rpow (expFactor_pos ω d).le hc
+
+/-- **a power with a nonzero exponent meets (CR-t) on the timed part** [proved].
+
+* `ω`: the rate of discount
+* `s`: the exponent
+* `hs`: `s ≠ 0`
+
+The result is `AxiomCRtSM (selCCandPow ω s)`. -/
+theorem selCCandPow_axiomCRtSM (ω s : ℝ) (hs : s ≠ 0) : AxiomCRtSM (selCCandPow ω s) :=
+  axiomCRtSM_of_selCPaper ω _ (· ^ s) (fun _ _ _ _ => rfl)
+    fun _ _ ha hb h => selCRpow_inj hs ha hb h
+
+/-- **a power meets (CD-t) on the Tick domain** [proved], with the factor `e^(−ω s d)`.
+
+* `ω`: the rate of discount
+* `s`: the exponent
+
+The result is `AxiomCDtTick (selCCandPow ω s)`. -/
+theorem selCCandPow_axiomCDtTick (ω s : ℝ) : AxiomCDtTick (selCCandPow ω s) :=
+  axiomCDtTick_of_selCPaper ω _ (· ^ s) (fun d => expFactor ω d ^ s) (fun _ _ _ _ => rfl)
+    fun d _ hc => Real.mul_rpow (expFactor_pos ω d).le hc
+
+/-- **a power with a nonzero exponent meets (CR-t) on the Tick domain** [proved].
+
+* `ω`: the rate of discount
+* `s`: the exponent
+* `hs`: `s ≠ 0`
+
+The result is `AxiomCRtTick (selCCandPow ω s)`. -/
+theorem selCCandPow_axiomCRtTick (ω s : ℝ) (hs : s ≠ 0) : AxiomCRtTick (selCCandPow ω s) :=
+  axiomCRtTick_of_selCPaper ω _ (· ^ s) (fun _ _ _ _ => rfl)
+    fun _ _ ha hb h => selCRpow_inj hs ha hb h
+
+/-- **`g⁻¹` meets (CR-t) on the timed part** [proved]: `selCGInv` is injective on `[0, ∞)`.
+
+* `ω`: the rate of discount
+
+The result is `AxiomCRtSM (selCCandNonPow ω)`. -/
+theorem selCCandNonPow_axiomCRtSM (ω : ℝ) : AxiomCRtSM (selCCandNonPow ω) :=
+  axiomCRtSM_of_selCPaper ω _ selCGInv (fun _ _ _ _ => rfl)
+    fun _ _ ha hb h => selCGInv_inj ha hb h
+
+/-- **`g⁻¹` meets (CR-t) on the Tick domain** [proved].
+
+* `ω`: the rate of discount
+
+The result is `AxiomCRtTick (selCCandNonPow ω)`. -/
+theorem selCCandNonPow_axiomCRtTick (ω : ℝ) : AxiomCRtTick (selCCandNonPow ω) :=
+  axiomCRtTick_of_selCPaper ω _ selCGInv (fun _ _ _ _ => rfl)
+    fun _ _ ha hb h => selCGInv_inj ha hb h
+
+/-- **the log-periodic candidate meets (CR-t) on the timed part** [proved]: `selCLogPer ω` is
+injective on `[0, ∞)`.
+
+* `ω`: the rate of discount
+* `hω`: `0 < ω`
+
+The result is `AxiomCRtSM (selCCandLogPer ω)`. -/
+theorem selCCandLogPer_axiomCRtSM (ω : ℝ) (hω : 0 < ω) : AxiomCRtSM (selCCandLogPer ω) :=
+  axiomCRtSM_of_selCPaper ω _ (selCLogPer ω) (fun _ _ _ _ => rfl)
+    fun _ _ ha hb h => selCLogPer_injOn ω hω ha hb h
+
+/-- **the log-periodic candidate meets (CR-t) on the Tick domain** [proved].
+
+* `ω`: the rate of discount
+* `hω`: `0 < ω`
+
+The result is `AxiomCRtTick (selCCandLogPer ω)`. -/
+theorem selCCandLogPer_axiomCRtTick (ω : ℝ) (hω : 0 < ω) : AxiomCRtTick (selCCandLogPer ω) :=
+  axiomCRtTick_of_selCPaper ω _ (selCLogPer ω) (fun _ _ _ _ => rfl)
+    fun _ _ ha hb h => selCLogPer_injOn ω hω ha hb h
+
+/-- **the log-periodic candidate meets (CD-t) on the Tick domain** [proved], with the factor
+`e^(−ω d)` (`selCLogPer_shift`).
+
+* `ω`: the rate of discount
+* `hω`: `ω ≠ 0`
+
+The result is `AxiomCDtTick (selCCandLogPer ω)`. -/
+theorem selCCandLogPer_axiomCDtTick (ω : ℝ) (hω : ω ≠ 0) : AxiomCDtTick (selCCandLogPer ω) :=
+  axiomCDtTick_of_selCPaper ω _ (selCLogPer ω) (fun d => expFactor ω d) (fun _ _ _ _ => rfl)
+    fun d _ hc => selCLogPer_shift ω hω d hc
+
+/-! ### The verdicts -/
+
 /-- **the verdicts of the candidate `f = id` on the timed part**: it meets (CD-t) (the factor
-`e^(−ω d)`), (CF-t) and (CR-t) [by hand].
+`e^(−ω d)`), (CF-t) and (CR-t).  Status [proved in Lean]; `0 < ω` is not needed.
 
 * `ω`: the rate of discount
 * `hω`: `0 < ω`
@@ -957,10 +1501,13 @@ noncomputable def selCCandLogPer (ω : ℝ) : GACObject ℝ where
 The result is the conjunction of the three verdicts. -/
 theorem selCPaper_verdictSM (ω : ℝ) (hω : 0 < ω) :
     AxiomCDtSM (selCPaper ω) ∧ AxiomCFtSM (selCPaper ω) ∧ AxiomCRtSM (selCPaper ω) := by
-  sorry
+  have _ := hω
+  exact ⟨selCPaper_axiomCDtSM ω, selCPaper_axiomCFtSM ω, selCPaper_axiomCRtSM ω⟩
 
 /-- **the verdicts of a power `s ≠ 1` on the timed part**: it meets (CD-t) (the factor
 `e^(−ω s d)`) and (CR-t), and fails (CF-t) (a risk `1 − p` multiplies it by `p^s`) [by hand].
+Status [the positive parts proved in Lean: `selCCandPow_axiomCDtSM`, `selCCandPow_axiomCRtSM`;
+the failure of (CF-t) open].
 
 * `ω`: the rate of discount
 * `s`: the exponent
@@ -972,11 +1519,13 @@ The result is the conjunction of the three verdicts. -/
 theorem selCCandPow_verdictSM (ω s : ℝ) (hω : 0 < ω) (hs : 0 < s) (hs1 : s ≠ 1) :
     AxiomCDtSM (selCCandPow ω s) ∧ ¬ AxiomCFtSM (selCCandPow ω s) ∧
       AxiomCRtSM (selCCandPow ω s) := by
+  refine ⟨selCCandPow_axiomCDtSM ω s, ?_, selCCandPow_axiomCRtSM ω s hs.ne'⟩
   sorry
 
 /-- **the verdicts of `g⁻¹` on the timed part**: it fails (CD-t) (the ratio
 `g⁻¹(a^d c) / g⁻¹(c)` is `g⁻¹(a^d)` at `c = 1` and tends to `a^d` as `c → 0`) and (CF-t), and meets
-(CR-t) [by hand].
+(CR-t) [by hand].  Status [the positive part proved in Lean: `selCCandNonPow_axiomCRtSM`; the
+failures of (CD-t) and (CF-t) open].
 
 * `ω`: the rate of discount
 * `hω`: `0 < ω`
@@ -985,11 +1534,14 @@ The result is the conjunction of the three verdicts. -/
 theorem selCCandNonPow_verdictSM (ω : ℝ) (hω : 0 < ω) :
     ¬ AxiomCDtSM (selCCandNonPow ω) ∧ ¬ AxiomCFtSM (selCCandNonPow ω) ∧
       AxiomCRtSM (selCCandNonPow ω) := by
-  sorry
+  refine ⟨?_, ?_, selCCandNonPow_axiomCRtSM ω⟩
+  · sorry
+  · sorry
 
 /-- **the verdicts of the log-periodic candidate on the timed part**: it fails (CD-t) (a wait of
 a duration `d` that is not an integer shifts the phase of `ψ`) and (CF-t), and meets (CR-t)
-[by hand].
+[by hand].  Status [the positive part proved in Lean: `selCCandLogPer_axiomCRtSM`; the failures
+of (CD-t) and (CF-t) open].
 
 * `ω`: the rate of discount
 * `hω`: `0 < ω`
@@ -998,10 +1550,12 @@ The result is the conjunction of the three verdicts. -/
 theorem selCCandLogPer_verdictSM (ω : ℝ) (hω : 0 < ω) :
     ¬ AxiomCDtSM (selCCandLogPer ω) ∧ ¬ AxiomCFtSM (selCCandLogPer ω) ∧
       AxiomCRtSM (selCCandLogPer ω) := by
-  sorry
+  refine ⟨?_, ?_, selCCandLogPer_axiomCRtSM ω hω⟩
+  · sorry
+  · sorry
 
 /-- **the verdicts of the candidate `f = id` on the Tick domain**: it meets (CD-t), (CF-t) and
-(CR-t) [by hand].
+(CR-t).  Status [proved in Lean]; `0 < ω` is not needed.
 
 * `ω`: the rate of discount
 * `hω`: `0 < ω`
@@ -1009,10 +1563,12 @@ theorem selCCandLogPer_verdictSM (ω : ℝ) (hω : 0 < ω) :
 The result is the conjunction of the three verdicts. -/
 theorem selCPaper_verdictTick (ω : ℝ) (hω : 0 < ω) :
     AxiomCDtTick (selCPaper ω) ∧ AxiomCFtTick (selCPaper ω) ∧ AxiomCRtTick (selCPaper ω) := by
-  sorry
+  have _ := hω
+  exact ⟨selCPaper_axiomCDtTick ω, selCPaper_axiomCFtTick ω, selCPaper_axiomCRtTick ω⟩
 
 /-- **the verdicts of a power `s ≠ 1` on the Tick domain**: it meets (CD-t) and (CR-t), and fails
-(CF-t) [by hand].
+(CF-t) [by hand].  Status [the positive parts proved in Lean: `selCCandPow_axiomCDtTick`,
+`selCCandPow_axiomCRtTick`; the failure of (CF-t) open].
 
 * `ω`: the rate of discount
 * `s`: the exponent
@@ -1024,10 +1580,13 @@ The result is the conjunction of the three verdicts. -/
 theorem selCCandPow_verdictTick (ω s : ℝ) (hω : 0 < ω) (hs : 0 < s) (hs1 : s ≠ 1) :
     AxiomCDtTick (selCCandPow ω s) ∧ ¬ AxiomCFtTick (selCCandPow ω s) ∧
       AxiomCRtTick (selCCandPow ω s) := by
+  refine ⟨selCCandPow_axiomCDtTick ω s, ?_, selCCandPow_axiomCRtTick ω s hs.ne'⟩
   sorry
 
 /-- **the verdicts of `g⁻¹` on the Tick domain**: it fails (CD-t) (already at the waits of one
 unit: `g(a u) = a g(u)` for all `u` would need `a = a²`) and (CF-t), and meets (CR-t) [by hand].
+Status [the positive part proved in Lean: `selCCandNonPow_axiomCRtTick`; the failures of (CD-t)
+and (CF-t) open].
 
 * `ω`: the rate of discount
 * `hω`: `0 < ω`
@@ -1036,10 +1595,14 @@ The result is the conjunction of the three verdicts. -/
 theorem selCCandNonPow_verdictTick (ω : ℝ) (hω : 0 < ω) :
     ¬ AxiomCDtTick (selCCandNonPow ω) ∧ ¬ AxiomCFtTick (selCCandNonPow ω) ∧
       AxiomCRtTick (selCCandNonPow ω) := by
-  sorry
+  refine ⟨?_, ?_, selCCandNonPow_axiomCRtTick ω⟩
+  · sorry
+  · sorry
 
 /-- **the verdicts of the log-periodic candidate on the Tick domain**: it meets (CD-t) (the factor
 `e^(−ω)` for a wait of one unit, 1 for a wait of 0) and (CR-t), and fails (CF-t) [by hand].
+Status [the positive parts proved in Lean: `selCCandLogPer_axiomCDtTick`,
+`selCCandLogPer_axiomCRtTick`; the failure of (CF-t) open].
 
 * `ω`: the rate of discount
 * `hω`: `0 < ω`
@@ -1048,6 +1611,7 @@ The result is the conjunction of the three verdicts. -/
 theorem selCCandLogPer_verdictTick (ω : ℝ) (hω : 0 < ω) :
     AxiomCDtTick (selCCandLogPer ω) ∧ ¬ AxiomCFtTick (selCCandLogPer ω) ∧
       AxiomCRtTick (selCCandLogPer ω) := by
+  refine ⟨selCCandLogPer_axiomCDtTick ω hω.ne', ?_, selCCandLogPer_axiomCRtTick ω hω⟩
   sorry
 
 /-- **(CD-t) does not select the power form on the Tick domain**: the log-periodic candidate meets
@@ -1058,17 +1622,19 @@ hitting time that hit at time 0 with probability `q` and never else, `C = ψ(q)`
 conjunction asks (C1c), (C2a) and (C5a) on the Tick domain of one capability object, which none
 meets, `not_axiomsC1cC2aC5aTick`].
 
-* `ω`: the rate of discount
-* `hω`: `0 < ω`
+Since wave 10 it is stated as a proposition (`def … : Prop`) beside its disproof, as every false
+claim is; before, it was a theorem left with `sorry`. The statement is unchanged.
 
-The result is the conjunction of the readings (C1c), (C2a), (C3-t), (C4-t), (C5a) and (CD-t) of
-`selCCandLogPer ω` on the Tick domain and the negation of `TickGACPowForm`. -/
-theorem FindingCDtTickNotPow (ω : ℝ) (hω : 0 < ω) :
+* `ω`: the rate of discount
+* `_hω`: `0 < ω` (unused by the conjunction)
+
+The result is the proposition: the conjunction of the readings (C1c), (C2a), (C3-t), (C4-t), (C5a)
+and (CD-t) of `selCCandLogPer ω` on the Tick domain and the negation of `TickGACPowForm`. -/
+def FindingCDtTickNotPow (ω : ℝ) (_hω : 0 < ω) : Prop :=
     AxiomC1cTick (selCCandLogPer ω) ∧ AxiomC2aTick (selCCandLogPer ω) ∧
       AxiomC3t (selCCandLogPer ω) ∧ AxiomC4t (selCCandLogPer ω) ∧
       AxiomC5aTick (selCCandLogPer ω) ∧ AxiomCDtTick (selCCandLogPer ω) ∧
-      ¬ TickGACPowForm (selCCandLogPer ω) := by
-  sorry
+      ¬ TickGACPowForm (selCCandLogPer ω)
 
 /-- **`FindingCDtTickNotPow` is false** [proved]: its conjunction asks (C1c), (C2a) and (C5a) on
 the Tick domain of one capability object, `selCCandLogPer ω`, and no capability object meets
@@ -1731,18 +2297,99 @@ are (C1c) on the Tick domain (`AxiomC1cTick`) and (CD-tr) (`AxiomCDtrTick`).  It
 def FindingCDtrCDtTick : Prop :=
   ∀ (C : GACObject ℝ), AxiomC1cTick C → AxiomCDtrTick C → AxiomCDtTick C
 
+/-- **(CD-tr) for a function of `selCPaper`** [proved]: if the capability of `C` is `F` of that
+of `selCPaper ω`, `F (m(q) c) = φ q · F c` for `q ≤ 1` and `c ≥ 0` with `m(q) = 1 − q (1 − e^(−ω))`,
+and `F 0 = 0`, then `C` meets (CD-tr) with the factor `φ`.  By the split at the first event, a
+wait of law `q` before `x` multiplies `E e^(−ω τ)` by `m(q)`: the wait of one unit (from `w`)
+gives `e^(−ω)`, the wait of none goes on to `x` directly; `w ≠ x₀` (their events have the
+durations 1 and 0) and `q ≤ 1` (the weight `1 − q` of `x`).  Where `x = x₀` the split gives
+`(1 − q e^(−ω)) c(x₀) = 0`, so `c(x₀) = 0`, and `F 0 = 0` closes the case.
+
+* `ω`: the rate of discount
+* `hω`: `0 < ω`
+* `C`: the capability object
+* `F`: the function of the capability of `selCPaper ω`
+* `φ`: the factor, by the probability of the wait
+* `hC`: in every situation of the Tick domain the capability of `C` is `F` of that of
+  `selCPaper ω`
+* `hF`: `F ((1 − q (1 − expFactor ω 1)) c) = φ q * F c` for every `q ≤ 1` and every `c ≥ 0`
+* `hF0`: `F 0 = 0`
+
+The result is `AxiomCDtrTick C`. -/
+theorem axiomCDtrTick_of_selCPaper (ω : ℝ) (hω : 0 < ω) (C : GACObject ℝ) (F φ : ℝ → ℝ)
+    (hC : ∀ (σ : TickSit ℝ) (h : σ.S.M) (g : σ.Γ) (x : σ.X),
+      σ.capv C h g x = F (σ.capv (selCPaper ω) h g x))
+    (hF : ∀ q c, q ≤ 1 → 0 ≤ c → F ((1 - q * (1 - expFactor ω 1)) * c) = φ q * F c)
+    (hF0 : F 0 = 0) : AxiomCDtrTick C := by
+  refine ⟨φ, fun σ h g x₀ x q hA hg hR => ?_⟩
+  obtain ⟨hs₀, hs, hT₀, hnt₀, hd₀, w, x', hwx, hW, hx'x, hN⟩ := hR
+  obtain ⟨hsw, -, hTw, -, hdw, hvw⟩ := hW
+  have hσ := (TickSit.levelCEnd_goal hA hg x₀).2.2
+  set φω : Option ℤ → ℝ := fun o => (o.map fun k : ℤ => expFactor ω k).getD 0 with hφω
+  -- `w ≠ x₀`: their events have the durations 1 and 0
+  have hwx₀ : w ≠ x₀ := by
+    rintro rfl
+    obtain ⟨m, hm, hms⟩ := σ.W.exists_move hA.1.gameWF hσ hnt₀
+    have hp : (σ.W.pre w).Charges (m.e, m.y) := hms ▸ hm.1
+    have h0 := hd₀ _ hp
+    have h1 := hdw _ hp
+    omega
+  -- `q ≤ 1`: the weight of `x` is `1 − q`
+  have hq : q ≤ 1 := by
+    have hP := (σ.W.pathLaw_isProb hA.1.gameWF _ hσ (σ.W.rank x₀) x₀).map
+      (fun hist => ((hist.find? fun m => σ.W.wp m.e m.y).map Move.dst).getD x₀)
+    have h0 : 0 ≤ (σ.nextLaw h g x₀).toFinsupp x := (Meas.nonNeg_iff _).1 hP.1.toFinsupp x
+    rw [hN] at h0
+    simp [hwx] at h0
+    linarith
+  -- the value at `w`
+  have hcw : (σ.hitTimeLaw h g w).expect φω =
+      expFactor ω 1 * (σ.hitTimeLaw h g x).expect φω := by
+    rw [σ.levelCRt_disc_sureWait ω hA hg hTw hdw hvw, ← FinDist.expect_toFinsupp, hx'x,
+      FinDist.expect_toFinsupp]
+    simp [hφω]
+  -- the split at `x₀`
+  have hsplit := σ.levelCRt_split hA hg hT₀ hd₀ φω
+  rw [← FinDist.expect_toFinsupp (σ.nextLaw h g x₀), hN, Meas.expect_add,
+    levelCRt_meas_expect_single, levelCRt_meas_expect_single] at hsplit
+  simp only [add_zero, Option.map_id', hwx₀, ↓reduceIte, smul_eq_mul, hcw] at hsplit
+  rw [hC, hC, σ.selCPaper_capv ω hA hg hs₀, σ.selCPaper_capv ω hA hg hs]
+  have hc := σ.levelCRt_disc_nonneg ω hA hg x
+  by_cases hxx : x = x₀
+  · subst hxx
+    simp only [↓reduceIte, hφω, Option.map_none, Option.getD_none, mul_zero, add_zero]
+      at hsplit
+    have hlt : q * expFactor ω 1 < 1 := by
+      have he : expFactor ω 1 < 1 := by
+        unfold expFactor
+        exact Real.exp_lt_one_iff.2 (by linarith)
+      have he0 := expFactor_pos ω 1
+      nlinarith
+    have h0 : (σ.hitTimeLaw h g x).expect φω = 0 := by
+      have : (1 - q * expFactor ω 1) * (σ.hitTimeLaw h g x).expect φω = 0 := by
+        linear_combination hsplit
+      rcases mul_eq_zero.1 this with h | h
+      · linarith
+      · exact h
+    rw [h0, hF0, mul_zero]
+  · simp only [hxx, ↓reduceIte] at hsplit
+    rw [hsplit, ← hF q _ hq hc]
+    congr 1
+    ring
+
 /-- **the verdict of the candidate `f = id` against (CD-tr)**: it meets it, with the factor
-`1 − q (1 − e^(−ω))` [by hand].
+`1 − q (1 − e^(−ω))`.  Status [proved in Lean].
 
 * `ω`: the rate of discount
 * `hω`: `0 < ω`
 
 The result is `AxiomCDtrTick (selCPaper ω)`. -/
-theorem selCPaper_verdictCDtr (ω : ℝ) (hω : 0 < ω) : AxiomCDtrTick (selCPaper ω) := by
-  sorry
+theorem selCPaper_verdictCDtr (ω : ℝ) (hω : 0 < ω) : AxiomCDtrTick (selCPaper ω) :=
+  axiomCDtrTick_of_selCPaper ω hω _ id (fun q => 1 - q * (1 - expFactor ω 1))
+    (fun _ _ _ _ => rfl) (fun _ _ _ _ => rfl) rfl
 
 /-- **the verdict of a power against (CD-tr)**: it meets it, with the factor
-`(1 − q (1 − e^(−ω)))^s` [by hand].
+`(1 − q (1 − e^(−ω)))^s`.  Status [proved in Lean].
 
 * `ω`: the rate of discount
 * `s`: the exponent
@@ -1752,7 +2399,13 @@ theorem selCPaper_verdictCDtr (ω : ℝ) (hω : 0 < ω) : AxiomCDtrTick (selCPap
 The result is `AxiomCDtrTick (selCCandPow ω s)`. -/
 theorem selCCandPow_verdictCDtr (ω s : ℝ) (hω : 0 < ω) (hs : 0 < s) :
     AxiomCDtrTick (selCCandPow ω s) := by
-  sorry
+  refine axiomCDtrTick_of_selCPaper ω hω _ (· ^ s) (fun q => (1 - q * (1 - expFactor ω 1)) ^ s)
+    (fun _ _ _ _ => rfl) (fun q c hq hc => Real.mul_rpow ?_ hc) (Real.zero_rpow hs.ne')
+  have he0 := expFactor_pos ω 1
+  have he : expFactor ω 1 < 1 := by
+    unfold expFactor
+    exact Real.exp_lt_one_iff.2 (by linarith)
+  nlinarith
 
 /-- **the verdict of `g⁻¹` against (CD-tr)**: it fails it, already at `q = 1`, where the wait has
 the law of a sure wait of one unit (`selCCandNonPow_verdictTick`) [by hand].

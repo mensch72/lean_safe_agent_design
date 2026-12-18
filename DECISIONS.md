@@ -2781,6 +2781,16 @@ at a split with a start state at that age. `SMFirstTheoremPWeighted` with (Split
 fail [by hand]: the form plus `sin(πW)`, `W` the total weight, meets its hypotheses, since `W` is an
 integer whenever all weights are 1. The repair `SMFirstTheoremPWeightedScale` adds the scaling of
 the weights (`AxiomPWScaleSM`). New candidate axioms: `AxiomPWScaleSM`, `AxiomT8SEv`, `AxiomL5SEv`.
+Wave 10 (S3RD): (CR-t) read in one situation follows from (C1c) on both domains, also at events that
+end at a terminal state outside the start states (`findingCRtOneSM`, `findingCRtOneTick`), through
+the split of the law of the hitting time at the first event
+(`SafeAgents/Power/Axioms/LevelCRt.lean`). The verdicts of the candidates of level C are proved in
+their positive parts, in full for `selCPaper` (both domains and (CD-tr)) and for
+`selCCandPow_verdictCDtr`; the failures they assert stay open, as do the statements on the
+operations. The proofs stay in `Trial/Power/LevelCSelection.lean`, since the claims name trial
+definitions. Repaired there without a ruling (the standing rule): `FindingCDtTickNotPow`, false
+since wave 9 but still a theorem with `sorry`, is now a `def … : Prop` beside
+`not_findingCDtTickNotPow`, its statement unchanged.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
