@@ -2904,6 +2904,17 @@ readings on realised multisets, where (CN0) and (CN2) give (CN1) (`not_countMixI
 example meets (CN0), (CN2) and (CN5) and fails (CN1) (`countMixIndepCut`). J8 (G1 on graphs) is
 next.
 
+**18 December 2026, wave 11 (S3SE): step J8, G1 and B4.** G1's compatibility with the unfolding is
+read as (CN1) on the domain 𝒟₁ of acyclic graphs with singleton goals (`singletonDagDomain`, 𝒟₀
+without the condition of one predecessor): the root of the unfolding has the pairs `(q, V(c))` of
+the state. An explicit unfolding model, with paths as states, is not stated. On 𝒟₁, (CN0) to (CN5)
+give `V = V_θ` and with (CN6) N2 summed over the successors (`firstTheoremCountGraph`,
+`firstTheoremCountGraphN2`, `CountGraph.lean`). B4: the count of goals as states meets (CN1) on 𝒟₁
+only for `ζ = 1` (`stateGoalCountFailsREC`, `CountGraphB4.lean`). Beside `AxiomCN3` and
+`AxiomCN4Cont` stand their readings on one tree model, `AxiomCN3Cut` and `AxiomCN4ContTree` (ruling
+112); in these readings the note's second example of 4.5 meets (CN0), (CN2), (CN3), continuity and
+(CN5) and fails (CN1) (`countMixIndepOne`, `CountTreeCutReadings.lean`).
+
 **18 December 2026, wave 11 (S3SG): the parallel products.** Of the 4 open statements of
 `Trial/Parallel/Product.lean`, `parA_rankLaw`, `parA_timeInState` and `parA_wf` are proved and moved
 (`SafeAgents/Models/Domains/Parallel/ProductProof.lean`); `parA_waypointBeforeEnd` is false

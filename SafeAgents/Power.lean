@@ -59,6 +59,9 @@ import SafeAgents.Power.Axioms.CountTreeFirst
 import SafeAgents.Power.Axioms.CountTreeExamples
 import SafeAgents.Power.Axioms.CountTreeCompat
 import SafeAgents.Power.Axioms.CountTreeCompatTheta
+import SafeAgents.Power.Axioms.CountTreeCutReadings
+import SafeAgents.Power.Axioms.CountGraph
+import SafeAgents.Power.Axioms.CountGraphB4
 import SafeAgents.Power.Axioms.Weighted
 import SafeAgents.Power.Axioms.Realise
 import SafeAgents.Power.Axioms.ProfileN

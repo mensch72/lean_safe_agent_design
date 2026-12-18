@@ -30,7 +30,8 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | G0: form of the count, `V_θ`; N2 under (CN6) | proved (wave 11) | 4.3 | J5 |
 | G0: REC holds for the Round forms iff `φ ∝ (f − f(0))^ζ`, `f ∘ F` linear | proved (wave 11) | 4.4 | J6 |
 | G0: additivity of I over products of trees | **fails**, proved (wave 11) | 4.6 | J7 |
-| G1 (B4): REC forces every chance event into the sequence, `ζ ≠ 1` | [by hand] | 5.1 | J8 |
+| G1: N2 on acyclic graphs, compatibility read as (CN1) on 𝒟₁ | proved (wave 11) | 5.1 | J8 |
+| G1 (B4): REC forces every chance event into the sequence, `ζ ≠ 1` | proved for the count of goals as states (wave 11) | 5.1 | J8 |
 | G2: N2-w from the invariance under splitting | [by hand], from `weightTheorem` | 5.2 | J9 |
 | G3: the split of a wait gives D-t; D-t is N2 at unit durations | [by hand] | 5.3 | J10 |
 | G3: D-t and the SemiMarkov sum form with singleton goals differ | [by hand] | 5.3 | J10 |
@@ -334,7 +335,7 @@ fails on the new domain is reported (rule 37).
 
 | Step | Domain | Compatibility axiom | Expected result |
 |---|---|---|---|
-| G1 | acyclic graphs, trajectory goals = paths | count of the unfolding | N2 on graphs [by hand] |
+| G1 | acyclic graphs, trajectory goals = paths | count of the unfolding | N2 on graphs, proved |
 | G2 | weights on states, `w = Ψ/p₀` | splitting into micro-states | N2-w [by hand] |
 | G3 | durations per event | the split of a wait; N2 at `d = 1` | D-t [by hand] |
 | G4 | information maps | full information gives G3 | form unchanged [a sketch] |
@@ -346,16 +347,18 @@ fails on the new domain is reported (rule 37).
 **Domain.** Round models whose graph is acyclic; a trajectory goal is a sequence of waypoints
 (a path). **Compatibility.** The count at `s` is that of the unfolding (the tree of paths from
 `s`). Since the unfolding of the future of `s` does not depend on the history, REC holds on the
-graph and the form is N2 summed over successors, `V(s) = 1 + a^ζ Σ_{s′} q(s, s′)^ζ V(s′)` [by
-hand].
+graph and the form is N2 summed over successors, `V(s) = 1 + a^ζ Σ_{s′} q(s, s′)^ζ V(s′)`
+(proved, wave 11, with the compatibility read as (CN1) on 𝒟₁: `firstTheoremCountGraphN2`).
 
 **B4: which events enter a goal's sequence.** Suppose a chance event at `x`, with branches `y₁`,
 `y₂` of probability ½, is skipped: the sequences after `x` do not record it, so a goal is reached
 with the mixture of the branch probabilities. Case A: `y₁` reaches only the sequence `g`, `y₂` only
 `g′`; case B: both reach only `g`. In both cases `V(y₁) = V(y₂)` and the pairs `(q, V)` agree, but
 the terms of the goals after `x` sum to `2 (½)^ζ` in A and to 1 in B, times one discount. So REC
-fails for `ζ ≠ 1`, and REC forces every chance event into the sequence [by hand]; for `ζ = 1` the
-mixture is linear and skipping is consistent. This confirms the intuition recorded with question B4.
+fails for `ζ ≠ 1` (proved, wave 11, for the count of goals as states, cases A and B as `forkChain`
+and `diamondChain`: `stateGoalCountFailsREC`), and REC forces every chance event into the
+sequence; for `ζ = 1` the mixture is linear and skipping is consistent. This confirms the
+intuition recorded with question B4.
 
 ### 5.2 G2: weights on states
 
@@ -625,6 +628,32 @@ tree model whose state `x` has its children split into two parts of at least two
 (CN1), proved (`countMixIndepCut`); so in this reading (CN1) does not follow from (CN0), (CN2)
 and (CN5). (CN3) and continuity in a reading on one model are not stated. J8 (G1 and B4 on
 graphs) is not started.
+
+**Status (18 December 2026, wave 11; step J8).** Library
+`SafeAgents/Power/Axioms/CountTreeCutReadings.lean`: beside `AxiomCN3` and `AxiomCN4Cont`, (CN3)
+on one model, `AxiomCN3Cut` (in a tree model a child `c` of `x` with `q c = 0` beside at least
+two other children adds nothing: cutting it off leaves `V(x)`), and the continuity on one model,
+`AxiomCN4ContTree` (the count at a state of a tree model is continuous in the aim probabilities
+`q ∈ [0, 1]^St`). `mixCount a` meets both (`mixCount_cn3Cut`, `mixCount_cn4ContTree`), so in
+the readings on one model the second example of 4.5 meets (CN0), (CN2), (CN3), continuity and
+(CN5) and fails (CN1): `CountMixIndepOne`, proved (`countMixIndepOne`). G1:
+`SafeAgents/Power/Axioms/CountGraph.lean`: the domain 𝒟₁ of acyclic graphs,
+`singletonDagDomain` (`RoundModel.SingletonDag`: 𝒟₀ without the condition of one predecessor;
+𝒟₀ ⊆ 𝒟₁). The compatibility with the unfolding is read as (CN1) on 𝒟₁: the root of the
+unfolding has the pairs `(q, V(c))` of the state. `FirstTheoremCountGraph`: (CN0) to (CN5) on
+𝒟₁ give `V = V_θ` on 𝒟₁, summed over the successors of the graph, proved
+(`firstTheoremCountGraph`: the first theorem on 𝒟₀, then induction on the rank with the
+realisation of the pairs on 𝒟₀); `FirstTheoremCountGraphN2`: with (CN6), N2 on graphs,
+`V(s) = 1 + a^ζ Σ_{s′} q(s, s′)^ζ V(s′)`, proved (`firstTheoremCountGraphN2`).
+`CountGraphB4.lean`: chain models with a fixed law of the successors (`FinChain.chainModel`, in
+𝒟₁), and the count of the goals as states, `stateGoalCount a ζ = Σ_g C(s, g)^ζ` with `C` the
+probability of reaching the goal's state discounted by `a` per step. In the diamond (case B:
+`0 → 1, 2` with `½` each, both `→ 3`) and the fork (case A: `→ 3` and `→ 4`) the pairs at `0`
+are `(½, 1 + a^ζ)` twice, and the counts are `1 + 2 (a/2)^ζ + (a²)^ζ` and
+`1 + 2 (a/2)^ζ + 2 (a²/2)^ζ`. `StateGoalCountFailsREC`: if this count meets (CN1) on 𝒟₁ then
+`ζ = 1`, proved (`stateGoalCountFailsREC`); the count of the unfolding, `n2Count`, meets (CN1)
+on 𝒟₁ (`n2Count_axioms`). The compatibility read on an explicit unfolding model (states as
+paths) is not stated.
 
 ## 7. Points for the user
 

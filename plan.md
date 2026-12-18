@@ -4797,7 +4797,10 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   domain. Every step states its domain, and on a new domain a characterisation is proved anew, not
   inherited (decision 16 (a)). Result (18 December 2026, wave 11): G0 is proved in Lean
   (`notes/phase-a-g-semimarkov.md`, Section 4; `SafeAgents/Power/Axioms/CountTree*.lean`), with one
-  claim of the note corrected (the second example of 4.5); G1 is next.
+  claim of the note corrected (the second example of 4.5). G1 is proved in Lean on acyclic graphs,
+  the compatibility with the unfolding read as (CN1) on the larger domain (`firstTheoremCountGraph`,
+  `firstTheoremCountGraphN2`, `CountGraph.lean`), and B4 with it: the count of goals as states meets
+  (CN1) there only for `ζ = 1` (`stateGoalCountFailsREC`, `CountGraphB4.lean`); G2 is next.
   (h) Later, not yet scheduled (the user, 3 December 2026): axioms that state properties of IP
   directly, without reference to goals, to find which of them distinguish the power metrics from
   metrics based on channel capacity, in particular `KlyubinEmpowerment` (`notes/power-axiomatics.md`).
