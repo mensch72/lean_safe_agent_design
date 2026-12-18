@@ -2974,6 +2974,18 @@ one strong induction on the sum of the ranks; with `parC_gac_terminal_right` and
 and is in the audit. `Trial/Parallel/Relations.lean`, `TickProduct.lean` and
 `SemiMarkovProduct.lean` (20 open statements) are not attempted.
 
+**18 December 2026, wave 11 (S3SE): G2 from count axioms.** Beside the first theorem of G2 with the
+shape as an axiom stands the variant without it (ruling 112). On 𝒟₂ the count axioms (CN1) to (CN4)
+and (CN6) are read on the triples `(Ψ(c), q_c, V(c))`, since on the pairs `(q, V(c))` they would
+keep the masses out, which N2-w needs; (CN5) is read on the models with equal masses only, since on
+all of 𝒟₂ N2-w fails it for `ζ ≠ 1` (`not_n2WeightCount_cn5`). In this reading the shape does not
+follow: `FirstTheoremCountWeightedAx` is false (`not_firstTheoremCountWeightedAx`; the
+counter-object `n2WeightPlusCount` adds `max(q − w(c), 0) V(c)`, a term the axioms leave free where
+`q > w(c)`). The candidate axiom that closes the gap in count terms, the compatibility at every mass
+(`AxiomG2CompatAll`), is met by N2-w and failed by the counter-object; the claim with it,
+`FirstTheoremCountWeightedAll`, is open. The root term scaled by `w(s)^(1−ζ)` is not REC on the
+triples for `ζ ≠ 1` (`not_scaledWeightCount_cw1`).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

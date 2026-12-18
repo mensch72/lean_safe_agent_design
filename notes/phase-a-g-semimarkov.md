@@ -32,7 +32,7 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | G0: additivity of I over products of trees | **fails**, proved (wave 11) | 4.6 | J7 |
 | G1: N2 on acyclic graphs, compatibility read as (CN1) on 𝒟₁ | proved (wave 11) | 5.1 | J8 |
 | G1 (B4): REC forces every chance event into the sequence, `ζ ≠ 1` | proved for the count of goals as states (wave 11) | 5.1 | J8 |
-| G2: N2-w from the invariance under splitting | proved (wave 11), the shape of (W2) assumed | 5.2 | J9 |
+| G2: N2-w from the invariance under splitting | proved (wave 11), the shape of (W2) assumed; without it false (count axioms on triples), with compatibility at every mass [open] | 5.2 | J9 |
 | G3: the split of a wait gives D-t; D-t is N2 at unit durations | proved on the rule (wave 11) | 5.3 | J10 |
 | G3: D-t and the SemiMarkov sum form with singleton goals differ | proved on the rule for the note's per-state count (wave 11) | 5.3 | J10 |
 | G4, G5, G6 | [a sketch] / [open] | 5.4–5.6 | – |
@@ -368,11 +368,12 @@ future, nature spreading by weight, leaves the count unchanged; this is (W2) of 
 (W1) is the normalisation at `p₀`. `weightTheorem` (`SafeAgents/Power/Axioms/Weight.lean`, proved)
 gives `W(p) = (p/p₀)^(1 − ζ)` on `(0, 1]`, hence the kernel `w(s′)^(1−ζ) q(s, s′)^ζ` of N2-w
 (proved, wave 11, with the shape in which (W2) is stated as an axiom, `AxiomG2Shape`:
-`firstTheoremCountWeighted`; the shape derived from count axioms on 𝒟₂ is [open]). With equal
-weights it is N2 (compatibility). Whether the root term carries `w(s)`: in the reading
-`V(s) = W(Ψ(s)) + Σ_c (a q_c)^ζ V(c)` the split with a shared future forces `ζ = 1`
-(`rootWeightSplit_exponent`, wave 11); the reading that scales the whole count by `w(s)^(1−ζ)` is
-[open].
+`firstTheoremCountWeighted`; without the shape, from count axioms read on triples, false,
+`not_firstTheoremCountWeightedAx`; with the compatibility at every mass [open],
+`FirstTheoremCountWeightedAll`). With equal weights it is N2 (compatibility). Whether the root term
+carries `w(s)`: in the reading `V(s) = W(Ψ(s)) + Σ_c (a q_c)^ζ V(c)` the split with a shared future
+forces `ζ = 1` (`rootWeightSplit_exponent`, wave 11); the reading that scales the whole count by
+`w(s)^(1−ζ)` is not REC on the triples for `ζ ≠ 1` (`not_scaledWeightCount_cw1`).
 
 ### 5.3 G3: durations
 
@@ -714,6 +715,27 @@ give D-t, `δ(d) = a^(ζd)` and `c(d) = (1 − a^(ζd))/(1 − a^ζ)` for `0 < a
 sum form) meets (b) (`perStateRule_unit`) and fails (a) and (c) (`not_perStateRule_split`,
 `not_perStateRule_zero`); its count equals that of D-t exactly at `d = 1`
 (`dtRule_ne_perStateRule`).
+
+**Status (18 December 2026, wave 11; G2 from count axioms).** Library
+`SafeAgents/Power/Axioms/CountWeightedAx.lean`, the variant of 5.2 without the shape (ruling 112).
+Read on 𝒟₂, (CN0) stands as it is. (CN1) to (CN4) and (CN6) on the pairs `(q, V(c))` would keep
+the masses out, which N2-w needs, so they are read on the triples `(Ψ(c), q_c, V(c))`
+(`AxiomCW1` to `AxiomCW4`, `AxiomCW6`). (CN5) on all of 𝒟₂ fails for N2-w when `ζ ≠ 1`
+(`not_n2WeightCount_cn5`), so it is read on the models with equal masses `p₀`
+(`eqMassDomain`). `FirstTheoremCountWeightedAx`: these axioms, the compatibility axiom and the
+split axiom give N2-w on 𝒟₂. It is false (`not_firstTheoremCountWeightedAx`). The counter-object
+`n2WeightPlusCount` is N2-w with the extra term `max(q − w(c), 0) V(c)`; it meets every hypothesis
+(`n2WeightPlusCount_compat`, `n2WeightPlusCount_split`, `n2WeightPlusCount_axiomsW`) and is N2-w
+for no `a′ > 0`, `ζ′` (`n2WeightPlusCount_ne`). The axioms fix the term of a successor only where
+`q ≤ w(c)`: equal masses `p₀` fix it at `w = 1`, and the split keeps the ratio `q/w`. What closes
+the gap is the shape (`firstTheoremCountWeighted`). In count terms, the candidate is the
+compatibility at every mass, `AxiomG2CompatAll` (with equal masses `p`, for every `p ∈ (0, 1]`,
+the count is a count of G1). N2-w meets it (`n2WeightCount_compatAll`), and the counter-object
+fails it (`not_n2WeightPlusCount_compatAll`). The claim with it, `FirstTheoremCountWeightedAll`,
+is stated and open. The root term scaled by `w(s)^(1−ζ)` (`scaledWeightCount`, beside
+`RootWeightSplit`) is N2 with equal masses `p₀` (`scaledWeightCount_unit`,
+`scaledWeightCount_compat`). For `ζ ≠ 1` its count depends on the mass of the state itself, so it
+is not REC on the triples (`not_scaledWeightCount_cw1`).
 
 ## 7. Points for the user
 

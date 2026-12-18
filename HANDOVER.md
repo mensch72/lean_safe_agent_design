@@ -57,9 +57,11 @@ Keep this file current: update it whenever the state changes, and push.
   graphs, `firstTheoremCountGraph`, `firstTheoremCountGraphN2`; B4, `stateGoalCountFailsREC`; (CN3)
   and continuity read on one model beside the old ones, `CountTreeCutReadings.lean`); J9 and J10
   done (S3SE: G2 with the shape of (W2) as an axiom, `firstTheoremCountWeighted`; G3 on the rule of
-  a state, `firstTheoremCountDuration`; the per-state reading fails the split; open: the shape of G2
-  from count axioms, SemiMarkov models with durations). Done: S3SG, the open statements of
-  `Trial/Parallel/`: 3 of `Product.lean` and 2 of `Clocks.lean` proved and moved
+  a state, `firstTheoremCountDuration`; the per-state reading fails the split; open: SemiMarkov
+  models with durations). G2 from count axioms (S3SE, ruling 112): false when they are read on
+  triples (`not_firstTheoremCountWeightedAx`, counter-object `n2WeightPlusCount`); with the
+  compatibility at every mass open (`FirstTheoremCountWeightedAll`); S3SE stopped. Done: S3SG, the
+  open statements of `Trial/Parallel/`: 3 of `Product.lean` and 2 of `Clocks.lean` proved and moved
   (`Parallel/ProductProof.lean`, `ClocksProof.lean`); `parA_waypointBeforeEnd`, `parC_wf` and (PE1)
   `parC_gac_and_add_or` false, repairs beside them (the first two proved, the third open); 2 more
   proved in the trial, 2 open (`parC_gac_pair_ge`, `parC_gac_pair_eq_rate_zero`); the trial files

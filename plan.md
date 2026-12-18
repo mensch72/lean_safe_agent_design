@@ -4802,8 +4802,10 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   `firstTheoremCountGraphN2`, `CountGraph.lean`), and B4 with it: the count of goals as states meets
   (CN1) there only for `ζ = 1` (`stateGoalCountFailsREC`, `CountGraphB4.lean`). G2 is proved with
   the shape in which (W2) is stated taken as an axiom (`firstTheoremCountWeighted`,
-  `CountWeighted.lean`; the shape derived from count axioms on 𝒟₂ is open), and G3 on the rule of a
-  state (`firstTheoremCountDuration`, `CountDuration.lean`; SemiMarkov models with durations are not
+  `CountWeighted.lean`); without the shape, from count axioms read on triples, it is false
+  (`not_firstTheoremCountWeightedAx`, `CountWeightedAx.lean`), and with the compatibility at every
+  mass it is open (`FirstTheoremCountWeightedAll`), and G3 on the rule of a state
+  (`firstTheoremCountDuration`, `CountDuration.lean`; SemiMarkov models with durations are not
   built); G4 is next.
   (h) Later, not yet scheduled (the user, 3 December 2026): axioms that state properties of IP
   directly, without reference to goals, to find which of them distinguish the power metrics from
