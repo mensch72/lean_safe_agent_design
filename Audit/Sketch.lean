@@ -13,6 +13,7 @@ import Trial.Models.Humans
 import Trial.Models.Inputs
 import Trial.Parallel.Product
 import Trial.Parallel.Clocks
+import Trial.Parallel.StuckEvent
 import Trial.Power.Axioms.Duration
 import Trial.Power.Axioms.Findings
 import Trial.Power.Axioms.FirstIP34E

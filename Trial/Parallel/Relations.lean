@@ -1,12 +1,14 @@
 import SafeAgents.Models.Domains.Parallel.Relations
 import Trial.Parallel.Clocks
+import Trial.Parallel.StuckEvent
 
 /-!
 # The parallel product: the Round domain, sampling, and (I7) on `parA` (task 2.19 (c), (d))
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Models/Domains/Parallel/Relations.lean`. What stays here: the
-theorems whose proofs are left as `sorry`.
+theorems whose proofs are left as `sorry`, and (wave 11) four false statements with their
+disproofs and their repairs.
 
 Specification: `notes/parallel-evolution.md`, Sections 1.3, 4 and 5, with ties by ruling 55: the
 events of two members of the Round domain with equal horizons tie at every round, so every event
@@ -24,10 +26,18 @@ of the product is one joint event of a round of each component, and only its end
 * Proved: `IsRound.timeInState`, `IsRound.eventTimes` (a member of the Round domain with a horizon
   has the time in the state and event times).
 * Stated, without proof: `parA_sync_round` ((c1): one event of the product is one round of the
-  synchronous product), `parA_sync_gac` ((c1′): the capabilities of pairs of reach goals agree),
-  `parA_stateAt_prod`, `parA_statesAt_prod` ((c2), (c2′): the law at common times under product
-  policies is the product of the components' laws), `parA_gac_pair_ge` ((PE1) on `parA`, over ℝ),
-  `parA_gac_decided` ((PE2) on `parA`).
+  synchronous product), `parA_sync_gac` ((c1′): the capabilities of pairs of reach goals agree).
+* **False as stated** (ruling 112, wave 11): the statements formerly named `parA_stateAt_prod`,
+  `parA_statesAt_prod` ((c2), (c2′): the law at common times under product policies is the product
+  of the components' laws), `parA_gac_pair_ge` ((PE1) on `parA`, over ℝ) and `parA_gac_decided`
+  ((PE2) on `parA`) are the propositions `ParAStateAtProd`, `ParAStatesAtProd`, `ParAGacPairGe`,
+  `ParAGacDecided`, disproved by `not_parAStateAtProd`, `not_parAStatesAtProd`,
+  `not_parAGacPairGe`, `not_parAGacDecided`.  The counter-model (`parSGStuckCounter`, in
+  `Trial/Parallel/StuckEvent.lean`) has a component whose play ends with a sub-move: the product
+  is terminal in the middle of that component's event, and the other component never moves again.
+  The repairs add `WaypointBeforeEnd` of both forms: `parA_stateAt_prod_of_waypointEnd`,
+  `parA_statesAt_prod_of_waypointEnd`, `parA_gac_pair_ge_of_waypointEnd`,
+  `parA_gac_decided_of_waypointEnd` (stated, without proof).
 -/
 
 namespace SafeAgents
@@ -178,7 +188,58 @@ variable {S₁ S₂ : GameSig} {X₁ X₂ K D : Type} [Field K] [LinearOrder K] 
   {t₁ τ₁ : X₁ → K} {t₂ τ₂ : X₂ → K}
 
 /-- **(c2) the law at a common time is the product of the components' laws**, under product
-policies, from a start pair with equal times
+policies, from a start pair with equal times (disproved: `not_parAStateAtProd`, with a component 2
+that ends a play in the middle of an event: the product is then terminal there and component 1 never
+moves again (counter-model in `Trial/Parallel/StuckEvent.lean`); the statement formerly named
+`parA_stateAt_prod`, unchanged; the repair, with every play of both components ending with a
+waypoint move, is `parA_stateAt_prod_of_waypointEnd`, open).
+
+It has no parameters.  The result is the proposition that quantifies over the original's
+arguments, in its order, with these roles:
+
+* `S₁`, `S₂`: the signatures of the two components
+* `X₁`, `X₂`: the states of the two components
+* `K`, `D`: the scalars and the laws of waiting times
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (pending draws)
+* `[NoWait D]`: the law of no wait in `D`
+* `[WaitWF D]`: the well-formedness of the laws of waiting times
+* `G₁`, `G₂`: the two forms
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `fixed`: the law in `D` of a fixed duration
+* `t₁`, `τ₁`: the times and event times of component 1
+* `t₂`, `τ₂`: the times and event times of component 2
+* the hypothesis `GameSig.IsMatching S₁ S₂ μ κ`: `μ` and `κ` are a matching of the movers
+* the hypothesis `ParMatched G₂ μ κ`: every owner of a draw of `G₂` is matched back to itself
+* the hypotheses `G₁.WF`, `G₂.WF`: the two forms are well formed
+* the hypotheses `TimeInState fixed t₁`, `TimeInState fixed t₂`: the time is in the states of both
+  forms
+* the hypotheses `EventTimes G₁ t₁ τ₁`, `EventTimes G₂ t₂ τ₂`: the event times of both forms
+* `π₁`, `π₂`: the profiles of the two components
+* the hypotheses `π₁.IsPolicy`, `π₂.IsPolicy`: both are policies
+* `x₁`, `x₂`: the start states of the two components
+* the hypothesis `t₁ x₁ = t₂ x₂`: the two start states have the same time
+* `T`: the common time
+
+and says that the law of the pair of component states at the time `T` on the product equals the
+product of the laws `stateAt` of the components. -/
+def ParAStateAtProd : Prop :=
+  ∀ {S₁ S₂ : GameSig} {X₁ X₂ K D : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [DecidableEq X₁] [DecidableEq X₂] [NoWait D] [WaitWF D] {G₁ : EventGameForm S₁ X₁ K D}
+    {G₂ : EventGameForm S₂ X₂ K D} {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M} {fixed : K → D}
+    {t₁ τ₁ : X₁ → K} {t₂ τ₂ : X₂ → K},
+    GameSig.IsMatching S₁ S₂ μ κ → EventGameForm.ParMatched G₂ μ κ → G₁.WF → G₂.WF →
+    G₁.TimeInState fixed t₁ → G₂.TimeInState fixed t₂ → G₁.EventTimes t₁ τ₁ →
+    G₂.EventTimes t₂ τ₂ → ∀ {π₁ : Profile S₁ K} {π₂ : Profile S₂ K}, π₁.IsPolicy →
+    π₂.IsPolicy → ∀ {x₁ : X₁} {x₂ : X₂}, t₁ x₁ = t₂ x₂ → ∀ (T : K),
+    (((G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).stateAt (parTime t₁ t₂) T
+        ((G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).lift (Profile.par S₁ S₂ κ π₁ π₂))
+        (x₁, x₂, .fresh)).map fun x => (x.1, x.2.1)).toFinsupp
+      = ((G₁.stateAt t₁ T (G₁.lift π₁) x₁).prod (G₂.stateAt t₂ T (G₂.lift π₂) x₂)).toFinsupp
+
+/-- **(c2) repaired: the law at a common time is the product of the components' laws** when
+every play of both components ends with a waypoint move (the repair of `ParAStateAtProd`)
 
 * `S₁`, `S₂`: the signatures of the two components
 * `X₁`, `X₂`: the states of the two components
@@ -196,6 +257,7 @@ policies, from a start pair with equal times
 * `hμ`: `μ` and `κ` are a matching of the movers
 * `hm`: every owner of a draw of `G₂` is matched back to itself
 * `hG₁`, `hG₂`: the two forms are well formed
+* `hwe₁`, `hwe₂`: every play of each form ends with a waypoint move (`WaypointBeforeEnd`)
 * `ht₁`, `ht₂`: the time is in the states of both forms (`TimeInState`)
 * `he₁`, `he₂`: `t₁`, `τ₁` and `t₂`, `τ₂` are event times (`EventTimes`)
 * `π₁`, `π₂`: the profiles of the two components
@@ -206,8 +268,9 @@ policies, from a start pair with equal times
 
 The result is the equation of the law of the pair of component states at the time `T` on the
 product with the product of the laws `stateAt` of the components (open, `sorry`). -/
-theorem parA_stateAt_prod (hμ : GameSig.IsMatching S₁ S₂ μ κ)
+theorem parA_stateAt_prod_of_waypointEnd (hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : EventGameForm.ParMatched G₂ μ κ) (hG₁ : G₁.WF) (hG₂ : G₂.WF)
+    (hwe₁ : G₁.WaypointBeforeEnd) (hwe₂ : G₂.WaypointBeforeEnd)
     (ht₁ : G₁.TimeInState fixed t₁) (ht₂ : G₂.TimeInState fixed t₂)
     (he₁ : G₁.EventTimes t₁ τ₁) (he₂ : G₂.EventTimes t₂ τ₂) {π₁ : Profile S₁ K}
     {π₂ : Profile S₂ K} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy) {x₁ : X₁} {x₂ : X₂}
@@ -219,7 +282,58 @@ theorem parA_stateAt_prod (hμ : GameSig.IsMatching S₁ S₂ μ κ)
   sorry
 
 /-- **(c2′) the joint law at finitely many common times is the product** of the components'
-joint laws
+joint laws (disproved: `not_parAStatesAtProd`, with the counter-model of `not_parAStateAtProd`;
+the statement formerly named `parA_statesAt_prod`, unchanged; the repair, with every play of both
+components ending with a waypoint move, is `parA_statesAt_prod_of_waypointEnd`, open).
+
+It has no parameters.  The result is the proposition that quantifies over the original's
+arguments, in its order, with these roles:
+
+* `S₁`, `S₂`: the signatures of the two components
+* `X₁`, `X₂`: the states of the two components
+* `K`, `D`: the scalars and the laws of waiting times
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (pending draws)
+* `[NoWait D]`: the law of no wait in `D`
+* `[WaitWF D]`: the well-formedness of the laws of waiting times
+* `G₁`, `G₂`: the two forms
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `fixed`: the law in `D` of a fixed duration
+* `t₁`, `τ₁`: the times and event times of component 1
+* `t₂`, `τ₂`: the times and event times of component 2
+* the hypothesis `GameSig.IsMatching S₁ S₂ μ κ`: `μ` and `κ` are a matching of the movers
+* the hypothesis `ParMatched G₂ μ κ`: every owner of a draw of `G₂` is matched back to itself
+* the hypotheses `G₁.WF`, `G₂.WF`: the two forms are well formed
+* the hypotheses `TimeInState fixed t₁`, `TimeInState fixed t₂`: the time is in the states of both
+  forms
+* the hypotheses `EventTimes G₁ t₁ τ₁`, `EventTimes G₂ t₂ τ₂`: the event times of both forms
+* `π₁`, `π₂`: the profiles of the two components
+* the hypotheses `π₁.IsPolicy`, `π₂.IsPolicy`: both are policies
+* `x₁`, `x₂`: the start states of the two components
+* the hypothesis `t₁ x₁ = t₂ x₂`: the two start states have the same time
+* `Ts`: the common times
+
+and says that the joint law of the pairs of component states at the times `Ts` on the product
+equals the product of the joint laws `statesAt`, zipped. -/
+def ParAStatesAtProd : Prop :=
+  ∀ {S₁ S₂ : GameSig} {X₁ X₂ K D : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [DecidableEq X₁] [DecidableEq X₂] [NoWait D] [WaitWF D] {G₁ : EventGameForm S₁ X₁ K D}
+    {G₂ : EventGameForm S₂ X₂ K D} {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M} {fixed : K → D}
+    {t₁ τ₁ : X₁ → K} {t₂ τ₂ : X₂ → K},
+    GameSig.IsMatching S₁ S₂ μ κ → EventGameForm.ParMatched G₂ μ κ → G₁.WF → G₂.WF →
+    G₁.TimeInState fixed t₁ → G₂.TimeInState fixed t₂ → G₁.EventTimes t₁ τ₁ →
+    G₂.EventTimes t₂ τ₂ → ∀ {π₁ : Profile S₁ K} {π₂ : Profile S₂ K}, π₁.IsPolicy →
+    π₂.IsPolicy → ∀ {x₁ : X₁} {x₂ : X₂}, t₁ x₁ = t₂ x₂ → ∀ (Ts : List K),
+    (((G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).statesAt (parTime t₁ t₂) Ts
+        ((G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).lift (Profile.par S₁ S₂ κ π₁ π₂))
+        (x₁, x₂, .fresh)).map fun l => l.map fun x => (x.1, x.2.1)).toFinsupp
+      = (((G₁.statesAt t₁ Ts (G₁.lift π₁) x₁).prod (G₂.statesAt t₂ Ts (G₂.lift π₂) x₂)).map
+          fun p => p.1.zip p.2).toFinsupp
+
+/-- **(c2′) repaired: the joint law at finitely many common times is the product** of the
+components' joint laws when every play of both components ends with a waypoint move (the repair
+of `ParAStatesAtProd`)
 
 * `S₁`, `S₂`: the signatures of the two components
 * `X₁`, `X₂`: the states of the two components
@@ -237,6 +351,7 @@ joint laws
 * `hμ`: `μ` and `κ` are a matching of the movers
 * `hm`: every owner of a draw of `G₂` is matched back to itself
 * `hG₁`, `hG₂`: the two forms are well formed
+* `hwe₁`, `hwe₂`: every play of each form ends with a waypoint move (`WaypointBeforeEnd`)
 * `ht₁`, `ht₂`: the time is in the states of both forms (`TimeInState`)
 * `he₁`, `he₂`: `t₁`, `τ₁` and `t₂`, `τ₂` are event times (`EventTimes`)
 * `π₁`, `π₂`: the profiles of the two components
@@ -247,8 +362,9 @@ joint laws
 
 The result is the equation of the joint law of the pairs of component states at the times `Ts`
 on the product with the product of the joint laws `statesAt`, zipped (open, `sorry`). -/
-theorem parA_statesAt_prod (hμ : GameSig.IsMatching S₁ S₂ μ κ)
+theorem parA_statesAt_prod_of_waypointEnd (hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : EventGameForm.ParMatched G₂ μ κ) (hG₁ : G₁.WF) (hG₂ : G₂.WF)
+    (hwe₁ : G₁.WaypointBeforeEnd) (hwe₂ : G₂.WaypointBeforeEnd)
     (ht₁ : G₁.TimeInState fixed t₁) (ht₂ : G₂.TimeInState fixed t₂)
     (he₁ : G₁.EventTimes t₁ τ₁) (he₂ : G₂.EventTimes t₂ τ₂) {π₁ : Profile S₁ K}
     {π₂ : Profile S₂ K} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy) {x₁ : X₁} {x₂ : X₂}
@@ -268,8 +384,63 @@ variable {S₁ S₂ : GameSig} {X₁ X₂ : Type} [DecidableEq X₁] [DecidableE
   {G₁ : EventGameForm S₁ X₁ ℝ} {G₂ : EventGameForm S₂ X₂ ℝ} {μ : S₁.M → S₂.M}
   {κ : S₂.M → S₁.M} {t₁ τ₁ : X₁ → ℝ} {t₂ τ₂ : X₂ → ℝ}
 
-/-- **(PE1) on the product with pending draws**, over ℝ with the exponential factors: for
-persistent goals and product policies the capability of the pair is at least the product
+/-- **(PE1) on the product with pending draws**, over ℝ with the exponential factors: for persistent
+goals and product policies the capability of the pair is at least the product (disproved:
+`not_parAGacPairGe`, with a component 2 that ends a play in the middle of an event: the product is
+then terminal there and component 1 never moves again (counter-model in
+`Trial/Parallel/StuckEvent.lean`); the statement formerly named `parA_gac_pair_ge`, unchanged; the
+repair, with every play of both components ending with a waypoint move, is
+`parA_gac_pair_ge_of_waypointEnd`, open).
+
+It has no parameters.  The result is the proposition that quantifies over the original's
+arguments, in its order, with these roles:
+
+* `S₁`, `S₂`: the signatures of the two components
+* `X₁`, `X₂`: the states of the two components
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (pending draws)
+* `G₁`, `G₂`: the two real forms with the finite laws of waits
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `t₁`, `τ₁`: the times and event times of component 1
+* `t₂`, `τ₂`: the times and event times of component 2
+* the hypothesis `GameSig.IsMatching S₁ S₂ μ κ`: `μ` and `κ` are a matching of the movers
+* the hypothesis `ParMatched G₂ μ κ`: every owner of a draw of `G₂` is matched back to itself
+* the hypotheses `G₁.WF`, `G₂.WF`: the two forms are well formed
+* the hypotheses `TimeInState WaitLaw.fixed t₁`, `TimeInState WaitLaw.fixed t₂`: the time is in
+  the states of both forms, with the fixed laws `WaitLaw.fixed`
+* the hypotheses `EventTimes G₁ t₁ τ₁`, `EventTimes G₂ t₂ τ₂`: the event times of both forms
+* `π₁`, `π₂`: the profiles of the two components
+* the hypotheses `π₁.IsPolicy`, `π₂.IsPolicy`: both are policies
+* `g₁`, `g₂`: the goals of the two components
+* the hypotheses `G₁.Persistent g₁`, `G₂.Persistent g₂`: both goals are persistent
+* `ω`: the discount rate
+* the hypothesis `0 ≤ ω`
+* `x₁`, `x₂`: the start states of the two components
+* the hypothesis `t₁ x₁ = t₂ x₂`: the two start states have the same time
+
+and says `GAC₁(g₁, x₁) · GAC₂(g₂, x₂) ≤ GAC(g₁ ∧ g₂, (x₁, x₂, fresh))`, GAC with the standard
+weight with the factors `e^(−ω d)` and the continuation 0, under `π₁`, `π₂` and the product
+profile. -/
+def ParAGacPairGe : Prop :=
+  ∀ {S₁ S₂ : GameSig} {X₁ X₂ : Type} [DecidableEq X₁] [DecidableEq X₂]
+    {G₁ : EventGameForm S₁ X₁ ℝ} {G₂ : EventGameForm S₂ X₂ ℝ} {μ : S₁.M → S₂.M}
+    {κ : S₂.M → S₁.M} {t₁ τ₁ : X₁ → ℝ} {t₂ τ₂ : X₂ → ℝ},
+    GameSig.IsMatching S₁ S₂ μ κ → EventGameForm.ParMatched G₂ μ κ → G₁.WF → G₂.WF →
+    G₁.TimeInState WaitLaw.fixed t₁ → G₂.TimeInState WaitLaw.fixed t₂ →
+    G₁.EventTimes t₁ τ₁ → G₂.EventTimes t₂ τ₂ → ∀ {π₁ : Profile S₁ ℝ} {π₂ : Profile S₂ ℝ},
+    π₁.IsPolicy → π₂.IsPolicy → ∀ {g₁ : X₁ → Bool} {g₂ : X₂ → Bool},
+    G₁.Persistent g₁ → G₂.Persistent g₂ → ∀ {ω : ℝ}, 0 ≤ ω → ∀ {x₁ : X₁} {x₂ : X₂},
+    t₁ x₁ = t₂ x₂ →
+    G₁.gac (G₁.weight (WaitLaw.discount ω (expFactor ω))) (G₁.lift π₁) g₁ (fun _ => 0) x₁ *
+        G₂.gac (G₂.weight (WaitLaw.discount ω (expFactor ω))) (G₂.lift π₂) g₂ (fun _ => 0) x₂
+      ≤ (G₁.parA G₂ μ κ WaitLaw.fixed t₁ τ₁ t₂ τ₂).gac
+        ((G₁.parA G₂ μ κ WaitLaw.fixed t₁ τ₁ t₂ τ₂).weight (WaitLaw.discount ω (expFactor ω)))
+        ((G₁.parA G₂ μ κ WaitLaw.fixed t₁ τ₁ t₂ τ₂).lift (Profile.par S₁ S₂ κ π₁ π₂))
+        (fun x => g₁ x.1 && g₂ x.2.1) (fun _ => 0) (x₁, x₂, .fresh)
+
+/-- **(PE1) on the product with pending draws, repaired**: for persistent goals and product
+policies the capability of the pair is at least the product when every play of both components
+ends with a waypoint move (the repair of `ParAGacPairGe`)
 
 * `S₁`, `S₂`: the signatures of the two components
 * `X₁`, `X₂`: the states of the two components
@@ -282,6 +453,7 @@ persistent goals and product policies the capability of the pair is at least the
 * `hμ`: `μ` and `κ` are a matching of the movers
 * `hm`: every owner of a draw of `G₂` is matched back to itself
 * `hG₁`, `hG₂`: the two forms are well formed
+* `hwe₁`, `hwe₂`: every play of each form ends with a waypoint move (`WaypointBeforeEnd`)
 * `ht₁`, `ht₂`: the time is in the states of both forms, with the fixed laws `WaitLaw.fixed`
 * `he₁`, `he₂`: `t₁`, `τ₁` and `t₂`, `τ₂` are event times
 * `π₁`, `π₂`: the profiles of the two components
@@ -296,8 +468,9 @@ persistent goals and product policies the capability of the pair is at least the
 The result is `GAC₁(g₁, x₁) · GAC₂(g₂, x₂) ≤ GAC(g₁ ∧ g₂, (x₁, x₂, fresh))`, GAC with the
 standard weight with the factors `e^(−ω d)` and the continuation 0, under `π₁`, `π₂` and the
 product profile (open, `sorry`). -/
-theorem parA_gac_pair_ge (hμ : GameSig.IsMatching S₁ S₂ μ κ)
+theorem parA_gac_pair_ge_of_waypointEnd (hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : EventGameForm.ParMatched G₂ μ κ) (hG₁ : G₁.WF) (hG₂ : G₂.WF)
+    (hwe₁ : G₁.WaypointBeforeEnd) (hwe₂ : G₂.WaypointBeforeEnd)
     (ht₁ : G₁.TimeInState WaitLaw.fixed t₁) (ht₂ : G₂.TimeInState WaitLaw.fixed t₂)
     (he₁ : G₁.EventTimes t₁ τ₁) (he₂ : G₂.EventTimes t₂ τ₂) {π₁ : Profile S₁ ℝ}
     {π₂ : Profile S₂ ℝ} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy) {g₁ : X₁ → Bool} {g₂ : X₂ → Bool}
@@ -313,7 +486,64 @@ theorem parA_gac_pair_ge (hμ : GameSig.IsMatching S₁ S₂ μ κ)
 
 /-- **(PE2) on the product with pending draws**: if component 2 is decided at once at `r` (its
 draws there have duration 0) and component 1 has no event at the time of the start, the
-capabilities multiply
+capabilities multiply (disproved: `not_parAGacDecided`, with the counter-model of
+`not_parAGacPairGe`, whose component 2 is decided at once at its start; the statement formerly
+named `parA_gac_decided`, unchanged; the repair, with every play of both components ending with a
+waypoint move, is `parA_gac_decided_of_waypointEnd`, open).
+
+It has no parameters.  The result is the proposition that quantifies over the original's
+arguments, in its order, with these roles:
+
+* `S₁`, `S₂`: the signatures of the two components
+* `X₁`, `X₂`: the states of the two components
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (pending draws)
+* `G₁`, `G₂`: the two real forms with the finite laws of waits
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `t₁`, `τ₁`: the times and event times of component 1
+* `t₂`, `τ₂`: the times and event times of component 2
+* the hypothesis `GameSig.IsMatching S₁ S₂ μ κ`: `μ` and `κ` are a matching of the movers
+* the hypothesis `ParMatched G₂ μ κ`: every owner of a draw of `G₂` is matched back to itself
+* the hypotheses `G₁.WF`, `G₂.WF`: the two forms are well formed
+* the hypotheses `TimeInState WaitLaw.fixed t₁`, `TimeInState WaitLaw.fixed t₂`: the time is in
+  the states of both forms, with the fixed laws `WaitLaw.fixed`
+* the hypotheses `EventTimes G₁ t₁ τ₁`, `EventTimes G₂ t₂ τ₂`: the event times of both forms
+* `π₁`, `π₂`: the profiles of the two components
+* the hypotheses `π₁.IsPolicy`, `π₂.IsPolicy`: both are policies
+* `g₁`, `g₂`: the goals of the two components
+* `r`: the state of component 2
+* the hypothesis `DecidedAtOnce`: `G₂` is decided at once at `r` for `g₂`, with `r` the only
+  instant state
+* the hypothesis on the draws at `r`: every draw at `r` has the event time `t₂ r` (duration 0)
+* `x₁`: the state of component 1
+* the hypothesis `t₁ x₁ = t₂ r`: `x₁` and `r` have the same time
+* the hypothesis on the draws at `x₁`: every draw at `x₁` has an event time after `t₁ x₁`
+* `ω`: the discount rate
+
+and says `GAC(g₁ ∧ g₂, (x₁, r, fresh)) = GAC₁(g₁, x₁) · GAC₂(g₂, r)`, GAC as in
+`ParAGacPairGe`. -/
+def ParAGacDecided : Prop :=
+  ∀ {S₁ S₂ : GameSig} {X₁ X₂ : Type} [DecidableEq X₁] [DecidableEq X₂]
+    {G₁ : EventGameForm S₁ X₁ ℝ} {G₂ : EventGameForm S₂ X₂ ℝ} {μ : S₁.M → S₂.M}
+    {κ : S₂.M → S₁.M} {t₁ τ₁ : X₁ → ℝ} {t₂ τ₂ : X₂ → ℝ},
+    GameSig.IsMatching S₁ S₂ μ κ → EventGameForm.ParMatched G₂ μ κ → G₁.WF → G₂.WF →
+    G₁.TimeInState WaitLaw.fixed t₁ → G₂.TimeInState WaitLaw.fixed t₂ →
+    G₁.EventTimes t₁ τ₁ → G₂.EventTimes t₂ τ₂ → ∀ {π₁ : Profile S₁ ℝ} {π₂ : Profile S₂ ℝ},
+    π₁.IsPolicy → π₂.IsPolicy → ∀ (g₁ : X₁ → Bool) {g₂ : X₂ → Bool} {r : X₂},
+    G₂.DecidedAtOnce (fun x => decide (x = r)) g₂ r →
+    (∀ p, (G₂.pre r).Charges p → τ₂ p.2 = t₂ r) → ∀ {x₁ : X₁}, t₁ x₁ = t₂ r →
+    (∀ p, (G₁.pre x₁).Charges p → t₁ x₁ < τ₁ p.2) → ∀ (ω : ℝ),
+    (G₁.parA G₂ μ κ WaitLaw.fixed t₁ τ₁ t₂ τ₂).gac
+        ((G₁.parA G₂ μ κ WaitLaw.fixed t₁ τ₁ t₂ τ₂).weight (WaitLaw.discount ω (expFactor ω)))
+        ((G₁.parA G₂ μ κ WaitLaw.fixed t₁ τ₁ t₂ τ₂).lift (Profile.par S₁ S₂ κ π₁ π₂))
+        (fun x => g₁ x.1 && g₂ x.2.1) (fun _ => 0) (x₁, r, .fresh)
+      = G₁.gac (G₁.weight (WaitLaw.discount ω (expFactor ω))) (G₁.lift π₁) g₁ (fun _ => 0) x₁ *
+        G₂.gac (G₂.weight (WaitLaw.discount ω (expFactor ω))) (G₂.lift π₂) g₂ (fun _ => 0) r
+
+/-- **(PE2) on the product with pending draws, repaired**: if component 2 is decided at once at
+`r` (its draws there have duration 0), component 1 has no event at the time of the start, and every
+play of both components ends with a waypoint move, the capabilities multiply (the repair of
+`ParAGacDecided`)
 
 * `S₁`, `S₂`: the signatures of the two components
 * `X₁`, `X₂`: the states of the two components
@@ -326,6 +556,7 @@ capabilities multiply
 * `hμ`: `μ` and `κ` are a matching of the movers
 * `hm`: every owner of a draw of `G₂` is matched back to itself
 * `hG₁`, `hG₂`: the two forms are well formed
+* `hwe₁`, `hwe₂`: every play of each form ends with a waypoint move (`WaypointBeforeEnd`)
 * `ht₁`, `ht₂`: the time is in the states of both forms, with the fixed laws `WaitLaw.fixed`
 * `he₁`, `he₂`: `t₁`, `τ₁` and `t₂`, `τ₂` are event times
 * `π₁`, `π₂`: the profiles of the two components
@@ -340,9 +571,10 @@ capabilities multiply
 * `ω`: the discount rate
 
 The result is `GAC(g₁ ∧ g₂, (x₁, r, fresh)) = GAC₁(g₁, x₁) · GAC₂(g₂, r)`, GAC as in
-`parA_gac_pair_ge` (open, `sorry`). -/
-theorem parA_gac_decided (hμ : GameSig.IsMatching S₁ S₂ μ κ)
+`parA_gac_pair_ge_of_waypointEnd` (open, `sorry`). -/
+theorem parA_gac_decided_of_waypointEnd (hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : EventGameForm.ParMatched G₂ μ κ) (hG₁ : G₁.WF) (hG₂ : G₂.WF)
+    (hwe₁ : G₁.WaypointBeforeEnd) (hwe₂ : G₂.WaypointBeforeEnd)
     (ht₁ : G₁.TimeInState WaitLaw.fixed t₁) (ht₂ : G₂.TimeInState WaitLaw.fixed t₂)
     (he₁ : G₁.EventTimes t₁ τ₁) (he₂ : G₂.EventTimes t₂ τ₂) {π₁ : Profile S₁ ℝ}
     {π₂ : Profile S₂ ℝ} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy) (g₁ : X₁ → Bool) {g₂ : X₂ → Bool}
@@ -358,5 +590,87 @@ theorem parA_gac_decided (hμ : GameSig.IsMatching S₁ S₂ μ κ)
   sorry
 
 end Capabilities
+
+/-! ### The disproofs: a component that stops in the middle of an event -/
+
+open parSGStuckCounter in
+/-- **`ParAStateAtProd` is false**: in the product of the counter-model
+`parSGStuckCounter.world true 1` (one waypoint of duration 1 from `s₀` to `s₁`) with
+`parSGStuckCounter.world false 0` (one sub-move of duration 0 from `s₀` to the terminal `s₁`), from
+`(s₀, s₀, fresh)` component 2 wins the race and stops in the middle of its event, where the product
+is terminal; at the time 1 the pair of states of the product is `(s₀, s₀)` surely, while
+component 1 is at `s₁` and component 2 at `s₀` (ruling 112).  The repair is
+`parA_stateAt_prod_of_waypointEnd` (open).
+
+It has no parameters; the result is `¬ ParAStateAtProd`. -/
+theorem not_parAStateAtProd : ¬ ParAStateAtProd := by
+  intro h
+  have hτ : (fun _ => ((0 : ℤ) : ℝ)) St.s₀ < (fun _ => ((1 : ℤ) : ℝ)) St.s₀ := by norm_num
+  have h' := h (G₁ := (world true 1).toEventGameForm) (G₂ := (world false 0).toEventGameForm)
+    (μ := id) (κ := id) isMatching (fun _ _ _ => rfl) (gameWF true 1 (by norm_num))
+    (gameWF false 0 le_rfl) (timeInState true 1 (by simp)) (timeInState false 0 fun _ => rfl)
+    (eventTimes true 1 (by norm_num)) (eventTimes false 0 le_rfl) π₀_isPolicy π₀_isPolicy
+    (x₁ := St.s₀) (x₂ := St.s₀) rfl 1
+  have h'' := ((prod_stateAt_weight (t₁ := fun s => ((time 1 s : ℤ) : ℝ))
+    (t₂ := fun s => ((time 0 s : ℤ) : ℝ)) hτ 1).symm.trans
+    (congrArg (fun f => f (St.s₁, St.s₀)) h')).trans world_stateAt_weight
+  exact zero_ne_one h''
+
+open parSGStuckCounter in
+/-- **`ParAStatesAtProd` is false**: the counter-model of `not_parAStateAtProd` at the one time
+`[1]` (ruling 112).  The repair is `parA_statesAt_prod_of_waypointEnd` (open).
+
+It has no parameters; the result is `¬ ParAStatesAtProd`. -/
+theorem not_parAStatesAtProd : ¬ ParAStatesAtProd := by
+  intro h
+  have hτ : (fun _ => ((0 : ℤ) : ℝ)) St.s₀ < (fun _ => ((1 : ℤ) : ℝ)) St.s₀ := by norm_num
+  have h' := h (G₁ := (world true 1).toEventGameForm) (G₂ := (world false 0).toEventGameForm)
+    (μ := id) (κ := id) isMatching (fun _ _ _ => rfl) (gameWF true 1 (by norm_num))
+    (gameWF false 0 le_rfl) (timeInState true 1 (by simp)) (timeInState false 0 fun _ => rfl)
+    (eventTimes true 1 (by norm_num)) (eventTimes false 0 le_rfl) π₀_isPolicy π₀_isPolicy
+    (x₁ := St.s₀) (x₂ := St.s₀) rfl [1]
+  have h'' := ((prod_statesAt_weight (t₁ := fun s => ((time 1 s : ℤ) : ℝ))
+    (t₂ := fun s => ((time 0 s : ℤ) : ℝ)) hτ 1).symm.trans
+    (congrArg (fun f => f [(St.s₁, St.s₀)]) h')).trans world_statesAt_weight
+  exact zero_ne_one h''
+
+open parSGStuckCounter in
+/-- **`ParAGacPairGe` is false**: in the counter-model of `not_parAStateAtProd`, with `ω = 0`,
+the goal `s₁` of component 1 and the goal of all states of component 2 (both persistent), the
+components' capabilities at `s₀` are 1 and 1, the product's at `(s₀, s₀, fresh)` is 0 (ruling
+112).  The repair is `parA_gac_pair_ge_of_waypointEnd` (open).
+
+It has no parameters; the result is `¬ ParAGacPairGe`. -/
+theorem not_parAGacPairGe : ¬ ParAGacPairGe := by
+  intro h
+  have hτ : (fun _ => ((0 : ℤ) : ℝ)) St.s₀ < (fun _ => ((1 : ℤ) : ℝ)) St.s₀ := by norm_num
+  have h' := h (G₁ := (world true 1).toEventGameForm) (G₂ := (world false 0).toEventGameForm)
+    (μ := id) (κ := id) isMatching (fun _ _ _ => rfl) (gameWF true 1 (by norm_num))
+    (gameWF false 0 le_rfl) (timeInState true 1 (by simp)) (timeInState false 0 fun _ => rfl)
+    (eventTimes true 1 (by norm_num)) (eventTimes false 0 le_rfl) π₀_isPolicy π₀_isPolicy
+    (goal_persistent true 1) (true_persistent false 0) le_rfl (x₁ := St.s₀) (x₂ := St.s₀) rfl
+  rw [prod_gac_zero (eventTimes true 1 (by norm_num)) (eventTimes false 0 le_rfl) hτ
+    (prod_lift_onMenu _ _ _ _) _ _ rfl, world_gac 1 _ goal rfl rfl, world_gac_true] at h'
+  norm_num [EventGameForm.weight, world, move, WaitLaw.discount_fixed, expFactor] at h'
+
+open parSGStuckCounter in
+/-- **`ParAGacDecided` is false**: in the counter-model of `not_parAStateAtProd` component 2 is
+decided at once at `s₀` for the goal of all states, its draw there has the duration 0, and the draw
+of component 1 at `s₀` has the event time 1; with the goal `s₁` of component 1 and `ω = 0` the
+product's capability at `(s₀, s₀, fresh)` is 0, the product of the components' is 1 (ruling 112).
+The repair is `parA_gac_decided_of_waypointEnd` (open).
+
+It has no parameters; the result is `¬ ParAGacDecided`. -/
+theorem not_parAGacDecided : ¬ ParAGacDecided := by
+  intro h
+  have hτ : (fun _ => ((0 : ℤ) : ℝ)) St.s₀ < (fun _ => ((1 : ℤ) : ℝ)) St.s₀ := by norm_num
+  have h' := h (G₁ := (world true 1).toEventGameForm) (G₂ := (world false 0).toEventGameForm)
+    (μ := id) (κ := id) isMatching (fun _ _ _ => rfl) (gameWF true 1 (by norm_num))
+    (gameWF false 0 le_rfl) (timeInState true 1 (by simp)) (timeInState false 0 fun _ => rfl)
+    (eventTimes true 1 (by norm_num)) (eventTimes false 0 le_rfl) π₀_isPolicy π₀_isPolicy goal
+    decided (fun _ _ => rfl) (x₁ := St.s₀) rfl (fun _ _ => by norm_num [time]) 0
+  rw [prod_gac_zero (eventTimes true 1 (by norm_num)) (eventTimes false 0 le_rfl) hτ
+    (prod_lift_onMenu _ _ _ _) _ _ rfl, world_gac 1 _ goal rfl rfl, world_gac_true] at h'
+  simp [EventGameForm.weight, world, move, WaitLaw.discount_fixed, expFactor] at h'
 
 end SafeAgents

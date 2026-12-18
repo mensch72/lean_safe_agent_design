@@ -973,3 +973,37 @@ Still open: the six statements of `Trial/Parallel/Relations.lean` (`parA_sync_ro
 `SemiMarkovProduct.lean` (`parA_weak_of_persistent`, `parA_static_cap`, `parA_decided_cap`,
 `parA_pair_ge`, and their primed versions). All of them are laws of `parA` at common times or
 capabilities of pair goals, each a separate induction over the histories of the race.
+
+**Status (18 December 2026, wave 11, S3SG round 4).** Ten of the fourteen open statements are
+false as stated (ruling 112). Each is now a closed proposition with its disproof, and the repair is
+stated beside it, without proof:
+
+- `Trial/Parallel/Relations.lean`: `parA_stateAt_prod` (`ParAStateAtProd`, `not_parAStateAtProd`),
+  `parA_statesAt_prod` (`ParAStatesAtProd`, `not_parAStatesAtProd`), `parA_gac_pair_ge`
+  (`ParAGacPairGe`, `not_parAGacPairGe`), `parA_gac_decided` (`ParAGacDecided`,
+  `not_parAGacDecided`).
+- `TickProduct.lean`: `parA_weak_of_persistent`, `parA_decided_cap`, `parA_pair_ge`
+  (`ParAWeakOfPersistent`, `ParADecidedCap`, `ParAPairGe`, with `not_…`); `SemiMarkovProduct.lean`:
+  their primed versions.
+
+One counter-model serves all ten: `parSGStuckCounter` in the new trial file
+`Trial/Parallel/StuckEvent.lean`. It has two copies of a one-move world from `s₀` to `s₁`, which
+are members of the Tick domain (hence timed members of the SemiMarkov domain) with persistent goals
+and weak coverage. In component 2 the move is a sub-move (`wp = false`) of duration 0 that lands at
+the terminal `s₁`. Component 2 wins the race at `(s₀, s₀, fresh)`, and the product reaches phase
+`in₂` at `(s₀, s₁)`. There the pre-draw of component 2 is empty, so the product is terminal, and
+component 1 never moves. The components' capabilities at `s₀` are 1 and 1, while the pair's is 0.
+At the common time 1 the law of the product sits at `(s₀, s₀)`, whereas the product of the
+components' laws sits at `(s₁, s₀)`. None of `IsTick`, `IsSemiMarkov`, `TimeInState` or
+`EventTimes` rules out a sub-move that ends at a terminal state. `WaypointBeforeEnd` does, and each
+repair (`…_of_waypointEnd`) adds it for both components. The statements do not need `μ (κ j) = j`.
+
+Still open:
+
+- The ten repairs.
+- `parA_static_cap` and `parA_static_cap'`. These are likely true: a simulation by induction on the
+  rank, in which the product's move law is component 1's mapped by the lift, and the weights agree
+  because `parTime` is component 1's time once component 2's time is behind. A caveat is that the
+  statement may hinge on goal labels outside the carrier, whose conditional policies need not be on
+  the menu, and on the fuel of `linSolve`, which is larger in the product.
+- `parA_sync_round` and `parA_sync_gac`, which were not attempted.

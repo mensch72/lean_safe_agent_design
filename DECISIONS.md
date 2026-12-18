@@ -3064,6 +3064,21 @@ static components; `Trial/Power/SMFirstTEv.lean`). The proof uses no form of the
 (P3a), (P4a), (P5-SC), (T7-w) or (T8-SC): the two claims have one proof, and (P4a) does not block
 them. The realisation needs a gadget whose plays carry prescribed durations and values of `P`.
 
+**18 December 2026, wave 11 (S3SG round 4): a component that ends inside an event.** Ten of the
+14 open statements on the race product are false as stated, all by one counter-model
+(`parSGStuckCounter`, `Trial/Parallel/StuckEvent.lean`): two one-move worlds, members of the Tick
+and of the timed SemiMarkov domains with persistent goals and weak coverage, whose second
+component's only move is a sub-move of duration 0 to a terminal state. It wins the race, the
+product is then terminal in the phase of component 2 and component 1 never moves; so the pair
+goal has capability 0 while each component's goal has 1, and the law of the product at time 1 is
+not the product of the laws. None of `IsTick`, `IsSemiMarkov`, `TimeInState`, `EventTimes` rules
+this out. The ten stand as closed claims with their disproofs (`ParAStateAtProd`,
+`ParAStatesAtProd`, `ParAGacPairGe`, `ParAGacDecided`, `ParAWeakOfPersistent`, `ParADecidedCap`,
+`ParAPairGe` and the last three primed); the repairs beside them add `WaypointBeforeEnd` for both
+components and are open. `parA_static_cap` (both domains), `parA_sync_round` and `parA_sync_gac`
+stay open. Weak coverage at `parFreshStart`, a field of `TickSit.ParAdm`, is therefore not given
+by goal persistence alone; the docstrings that said so are corrected.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

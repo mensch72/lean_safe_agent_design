@@ -9,8 +9,9 @@ import Trial.Parallel.Relations
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Models/Domains/Parallel/TickProduct.lean`; wave 11 moved the proved
 `parA_eventPersistent` to `SafeAgents/Models/Domains/Parallel/TickProductProof.lean`. What stays
-here: the theorems whose proofs are left as `sorry`, and the false statement `ParAIsTick` with its
-counter-model; `syncProd_isTick` was moved in wave 11 to
+here: the theorems whose proofs are left as `sorry`, and the false statements `ParAIsTick`,
+`ParAWeakOfPersistent`, `ParADecidedCap` and `ParAPairGe` with their disproofs;
+`syncProd_isTick` was moved in wave 11 to
 `SafeAgents/Models/Domains/Parallel/SyncProductProof.lean`.
 
 The specification is `notes/tick-domain.md`, Sections 1.3 and 2.6.  The race product `parA`
@@ -46,10 +47,17 @@ the first component's clock.
   the proposition `ParAIsTick`, disproved by `not_parAIsTick` (counter-model in
   `parSGTickCounter`); the repair is `parA_isTick_reach` (proved, in
   `SafeAgents/Models/Domains/Parallel/SemiMarkovProductProof.lean`).
-* Stated, without proof:
+* **False as stated** (ruling 112), wave 11: the statements formerly named
   `parA_weak_of_persistent` (weak coverage at the start states with no pending draw),
-  `parA_static_cap` (a component without events), `parA_decided_cap` ((PE2) on the Tick domain),
-  `parA_pair_ge` ((PE1) on the Tick domain).
+  `parA_decided_cap` ((PE2) on the Tick domain) and `parA_pair_ge` ((PE1) on the Tick domain) are
+  the propositions `ParAWeakOfPersistent`, `ParADecidedCap` and `ParAPairGe`, disproved by
+  `not_parAWeakOfPersistent`, `not_parADecidedCap` and `not_parAPairGe`: a component whose
+  sub-move ends at a terminal state stops the product in the middle of its event, and the other
+  component can then reach nothing (counter-model in `parSGStuckCounter`, in
+  `Trial/Parallel/StuckEvent.lean`).  The repairs, with `WaypointBeforeEnd` for both components,
+  are stated without proof: `parA_weak_of_persistent_of_waypointEnd`,
+  `parA_decided_cap_of_waypointEnd`, `parA_pair_ge_of_waypointEnd`.
+* Stated, without proof: `parA_static_cap` (a component without events).
 * *14 December 2026, ruling 58*: `IsTick` has the clause `unitWeights`; the products' records take
   the weights of the first component (`HumanModel.par_unitWeights`, `HumanModel.prod_unitWeights`),
   so `parA_isTick` (now `ParAIsTick`) and `syncProd_isTick` keep their form.
@@ -156,9 +164,16 @@ def ParAIsTick : Prop :=
     IsTick (W₁.parZ W₂ μ κ t₁ τ₁ t₂ τ₂) (HumanModel.par μ κ H₁ H₂) r₁ humans₁ parStart
       (parTime t₁ t₂) (parEventTime t₁ τ₁ t₂ τ₂)
 
-/-- **weak coverage of the product under goal persistence**, at the start states with no
-pending draw and both components at start states.  At a start state with a pending draw it can
-fail (`TickExample.PendingExample`).
+/-- **weak coverage of the product under goal persistence**, at the start states with no pending
+draw and both components at start states.  At a start state with a pending draw it can fail
+(`TickExample.PendingExample`). Disproved: `not_parAWeakOfPersistent`, with a component that ends a
+play in the middle of an event: the product is then terminal there and the other component never
+moves again (counter-model in `Trial/Parallel/StuckEvent.lean`); the statement formerly named
+`parA_weak_of_persistent`, unchanged; the repair, with every play of both components ending with a
+waypoint move, is `parA_weak_of_persistent_of_waypointEnd`, open.
+
+It has no parameters.  The result is the proposition that quantifies over the original's arguments,
+in its order, with these roles (named as in the original):
 
 * `S₁`, `S₂`: the signatures of the two components
 * `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
@@ -190,12 +205,68 @@ fail (`TickExample.PendingExample`).
 * `hw₁`, `hw₂`: weak coverage of each component at its start states under its profile
   (`WeakCoverage`)
 
+and says the original's result: `WeakCoverage` of the product `W₁.parZ W₂ μ κ t₁ τ₁ t₂ τ₂`, the
+record `HumanModel.par μ κ H₁ H₂` and the profile `Profile.par S₁ S₂ κ π₁ π₂` for `humans₁` at the
+start states `parFreshStart start₁ start₂`. -/
+def ParAWeakOfPersistent : Prop :=
+  ∀ {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [DecidableEq X₁] [DecidableEq X₂] {W₁ : WorldModel S₁ X₁ K} {W₂ : WorldModel S₂ X₂ K}
+    {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
+    {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K} {r₁ : S₁.M} {r₂ : S₂.M}
+    {humans₁ : List S₁.M} {humans₂ : List S₂.M} {start₁ : X₁ → Bool} {start₂ : X₂ → Bool}
+    {t₁ τ₁ : X₁ → ℤ} {t₂ τ₂ : X₂ → ℤ} {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M},
+    IsTick W₁ H₁ r₁ humans₁ start₁ t₁ τ₁ → IsTick W₂ H₂ r₂ humans₂ start₂ t₂ τ₂ →
+    GameSig.IsMatching S₁ S₂ μ κ → W₂.toEventGameForm.ParMatched μ κ → μ r₁ = r₂ →
+    humans₁.map μ = humans₂ → GoalsPersistent W₁ H₁ humans₁ → GoalsPersistent W₂ H₂ humans₂ →
+    ∀ {π₁ : Profile S₁ K} {π₂ : Profile S₂ K}, π₁.IsPolicy → π₂.IsPolicy →
+    WeakCoverage W₁ H₁ π₁ humans₁ start₁ → WeakCoverage W₂ H₂ π₂ humans₂ start₂ →
+    WeakCoverage (W₁.parZ W₂ μ κ t₁ τ₁ t₂ τ₂) (HumanModel.par μ κ H₁ H₂)
+      (Profile.par S₁ S₂ κ π₁ π₂) humans₁ (parFreshStart start₁ start₂)
+
+/-- **weak coverage of the product under goal persistence**, at the start states with no pending
+draw and both components at start states.  At a start state with a pending draw it can fail
+(`TickExample.PendingExample`). Repaired: every play of both components ends with a waypoint move
+(the repair of `ParAWeakOfPersistent`).
+
+* `S₁`, `S₂`: the signatures of the two components
+* `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
+* `X₁`, `X₂`: the states of the two components
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars form a linearly ordered
+  field; the race compares and subtracts times
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (the pending draws of
+  the race product)
+* `W₁`, `W₂`: the world models of the two components
+* `H₁`, `H₂`: the records of the two components, whose goal families are goal sets with volume
+* `r₁`, `r₂`: the robots of the two components
+* `humans₁`, `humans₂`: the counted humans of the two components
+* `start₁`, `start₂`: the start states of the two components
+* `t₁`, `τ₁`: the times and event times of component 1, integers (cast to `K` in `parZ`)
+* `t₂`, `τ₂`: the times and event times of component 2, integers (cast to `K` in `parZ`)
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `h₁`, `h₂`: the components are members of the Tick domain with these times (`IsTick`)
+* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
+* `hm`: every owner of a draw of `W₂` is matched back to itself (`ParMatched`)
+* `hr`: the robot is sent to the robot, `μ r₁ = r₂`
+* `hh`: the counted humans are sent to the counted humans in their order,
+  `humans₁.map μ = humans₂`
+* `hwe₁`, `hwe₂`: every play of each component ends with a waypoint move
+  (`WaypointBeforeEnd` of its form)
+* `hp₁`, `hp₂`: the goals of the counted humans are persistent in each component
+  (`GoalsPersistent`)
+* `π₁`, `π₂`: the own profiles of the two components
+* `hπ₁`, `hπ₂`: they are policies (`Profile.IsPolicy`)
+* `hw₁`, `hw₂`: weak coverage of each component at its start states under its profile
+  (`WeakCoverage`)
+
 The result is `WeakCoverage` of the product `W₁.parZ W₂ μ κ t₁ τ₁ t₂ τ₂`, the record
 `HumanModel.par μ κ H₁ H₂` and the profile `Profile.par S₁ S₂ κ π₁ π₂` for `humans₁` at the start
 states `parFreshStart start₁ start₂` (open, `sorry`). -/
-theorem parA_weak_of_persistent (h₁ : IsTick W₁ H₁ r₁ humans₁ start₁ t₁ τ₁)
+theorem parA_weak_of_persistent_of_waypointEnd (h₁ : IsTick W₁ H₁ r₁ humans₁ start₁ t₁ τ₁)
     (h₂ : IsTick W₂ H₂ r₂ humans₂ start₂ t₂ τ₂) (hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : W₂.toEventGameForm.ParMatched μ κ) (hr : μ r₁ = r₂) (hh : humans₁.map μ = humans₂)
+    (hwe₁ : W₁.toEventGameForm.WaypointBeforeEnd) (hwe₂ : W₂.toEventGameForm.WaypointBeforeEnd)
     (hp₁ : GoalsPersistent W₁ H₁ humans₁) (hp₂ : GoalsPersistent W₂ H₂ humans₂)
     {π₁ : Profile S₁ K} {π₂ : Profile S₂ K} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy)
     (hw₁ : WeakCoverage W₁ H₁ π₁ humans₁ start₁) (hw₂ : WeakCoverage W₂ H₂ π₂ humans₂ start₂) :
@@ -263,7 +334,14 @@ theorem parA_static_cap (h₁ : IsTick W₁ H₁ r₁ humans₁ start₁ t₁ τ
 
 /-- **(PE2) on the Tick domain**: if component 2 is decided at once at `r` (its draws there have
 duration 0) and the next event of component 1 has duration 1, at the same time, the capabilities
-multiply, for every weight that gives the duration 0 the factor 1
+multiply, for every weight that gives the duration 0 the factor 1 (disproved: `not_parADecidedCap`,
+with a component that ends a play in the middle of an event: the product is then terminal there and
+the other component never moves again (counter-model in `Trial/Parallel/StuckEvent.lean`); the
+statement formerly named `parA_decided_cap`, unchanged; the repair, with every play of both
+components ending with a waypoint move, is `parA_decided_cap_of_waypointEnd`, open).
+
+It has no parameters.  The result is the proposition that quantifies over the original's arguments,
+in its order, with these roles (named as in the original):
 
 * `S₁`, `S₂`: the signatures of the two components
 * `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
@@ -308,12 +386,87 @@ multiply, for every weight that gives the duration 0 the factor 1
 * `hx₁`: every pre-event draw `(e, y)` charged by `W₁.pre x₁` has the event time
   `τ₁ y = t₁ x₁ + 1`
 
+and says the original's result: the equation `C_h^(g₁, g₂)(x₁, r, fresh) = C_h^g₁(x₁) · C_(μ
+h)^g₂(r)`, with `C` the capability `HumanModel.cap` under the weights `weight δ` of the moves and
+the continuation value 0. -/
+def ParADecidedCap : Prop :=
+  ∀ {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [DecidableEq X₁] [DecidableEq X₂] {W₁ : WorldModel S₁ X₁ K} {W₂ : WorldModel S₂ X₂ K}
+    {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
+    {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K} {r₁ : S₁.M} {r₂ : S₂.M}
+    {humans₁ : List S₁.M} {humans₂ : List S₂.M} {start₁ : X₁ → Bool} {start₂ : X₂ → Bool}
+    {t₁ τ₁ : X₁ → ℤ} {t₂ τ₂ : X₂ → ℤ} {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M},
+    IsTick W₁ H₁ r₁ humans₁ start₁ t₁ τ₁ → IsTick W₂ H₂ r₂ humans₂ start₂ t₂ τ₂ →
+    GameSig.IsMatching S₁ S₂ μ κ → W₂.toEventGameForm.ParMatched μ κ → μ r₁ = r₂ →
+    humans₁.map μ = humans₂ → ∀ {π₁ : Profile S₁ K} {π₂ : Profile S₂ K}, π₁.IsPolicy →
+    π₂.IsPolicy → ∀ (δ : WaitLaw K → K), δ (WaitLaw.fixed 0) = 1 → ∀ {h : S₁.M}, h ∈ humans₁ →
+    ∀ (g₁ : Γ₁) (g₂ : Γ₂) {tg₂ : X₂ → Bool}, (H₂.goals (μ h)).meaning g₂ = Meaning.reach tg₂ →
+    ∀ {x₁ : X₁} {r : X₂}, W₂.toEventGameForm.DecidedAtOnce (fun x => decide (x = r)) tg₂ r →
+    (∀ p, (W₂.pre r).Charges p → τ₂ p.2 = t₂ r) → t₁ x₁ = t₂ r →
+    (∀ p, (W₁.pre x₁).Charges p → τ₁ p.2 = t₁ x₁ + 1) →
+    (HumanModel.par μ κ H₁ H₂).cap (W₁.parZ W₂ μ κ t₁ τ₁ t₂ τ₂).toEventGameForm
+        ((W₁.parZ W₂ μ κ t₁ τ₁ t₂ τ₂).weight δ) (Profile.par S₁ S₂ κ π₁ π₂) h (fun _ _ => 0)
+        (g₁, g₂) (x₁, r, .fresh)
+      = H₁.cap W₁.toEventGameForm (W₁.weight δ) π₁ h (fun _ _ => 0) g₁ x₁ *
+        H₂.cap W₂.toEventGameForm (W₂.weight δ) π₂ (μ h) (fun _ _ => 0) g₂ r
+
+/-- **(PE2) on the Tick domain**: if component 2 is decided at once at `r` (its draws there have
+duration 0) and the next event of component 1 has duration 1, at the same time, the capabilities
+multiply, for every weight that gives the duration 0 the factor 1, repaired: every play of both
+components ends with a waypoint move (the repair of `ParADecidedCap`)
+
+* `S₁`, `S₂`: the signatures of the two components
+* `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
+* `X₁`, `X₂`: the states of the two components
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars form a linearly ordered
+  field; the race compares and subtracts times
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (the pending draws of
+  the race product)
+* `W₁`, `W₂`: the world models of the two components
+* `H₁`, `H₂`: the records of the two components, whose goal families are goal sets with volume
+* `r₁`, `r₂`: the robots of the two components
+* `humans₁`, `humans₂`: the counted humans of the two components
+* `start₁`, `start₂`: the start states of the two components
+* `t₁`, `τ₁`: the times and event times of component 1, integers (cast to `K` in `parZ`)
+* `t₂`, `τ₂`: the times and event times of component 2, integers (cast to `K` in `parZ`)
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `h₁`, `h₂`: the components are members of the Tick domain with these times (`IsTick`)
+* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
+* `hm`: every owner of a draw of `W₂` is matched back to itself (`ParMatched`)
+* `hr`: the robot is sent to the robot, `μ r₁ = r₂`
+* `hh`: the counted humans are sent to the counted humans in their order,
+  `humans₁.map μ = humans₂`
+* `hwe₁`, `hwe₂`: every play of each component ends with a waypoint move
+  (`WaypointBeforeEnd` of its form)
+* `π₁`, `π₂`: the own profiles of the two components
+* `hπ₁`, `hπ₂`: they are policies (`Profile.IsPolicy`)
+* `δ`: the weight of each law of waiting times
+* `hδ0`: `δ` gives the duration 0 the factor 1, `δ (WaitLaw.fixed 0) = 1`
+* `h`: the human
+* `hmem`: `h` is counted, `h ∈ humans₁`
+* `g₁`, `g₂`: the goal labels of `h` in component 1 and of `μ h` in component 2; the pair goal is
+  `(g₁, g₂)`
+* `tg₂`: the target states of `g₂`
+* `htg`: the goal `g₂` of `μ h` means reaching `tg₂` (`Meaning.reach`)
+* `x₁`: the state of component 1
+* `r`: the state of component 2 at which it is decided
+* `hr₂`: `W₂` is decided at once at `r` for `tg₂`, with `r` as the only instant state
+  (`DecidedAtOnce`)
+* `hr0`: every pre-event draw `(e, y)` charged by `W₂.pre r` has the event time `τ₂ y = t₂ r`
+  (duration 0)
+* `hx`: the two components are at the same time, `t₁ x₁ = t₂ r`
+* `hx₁`: every pre-event draw `(e, y)` charged by `W₁.pre x₁` has the event time
+  `τ₁ y = t₁ x₁ + 1`
+
 The result is the equation `C_h^(g₁, g₂)(x₁, r, fresh) = C_h^g₁(x₁) · C_(μ h)^g₂(r)`, with `C` the
 capability `HumanModel.cap` under the weights `weight δ` of the moves and the continuation value 0
 (open, `sorry`). -/
-theorem parA_decided_cap (h₁ : IsTick W₁ H₁ r₁ humans₁ start₁ t₁ τ₁)
+theorem parA_decided_cap_of_waypointEnd (h₁ : IsTick W₁ H₁ r₁ humans₁ start₁ t₁ τ₁)
     (h₂ : IsTick W₂ H₂ r₂ humans₂ start₂ t₂ τ₂) (hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : W₂.toEventGameForm.ParMatched μ κ) (hr : μ r₁ = r₂) (hh : humans₁.map μ = humans₂)
+    (hwe₁ : W₁.toEventGameForm.WaypointBeforeEnd) (hwe₂ : W₂.toEventGameForm.WaypointBeforeEnd)
     {π₁ : Profile S₁ K} {π₂ : Profile S₂ K} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy)
     (δ : WaitLaw K → K) (hδ0 : δ (WaitLaw.fixed 0) = 1) {h : S₁.M} (hmem : h ∈ humans₁)
     (g₁ : Γ₁) (g₂ : Γ₂) {tg₂ : X₂ → Bool}
@@ -328,10 +481,17 @@ theorem parA_decided_cap (h₁ : IsTick W₁ H₁ r₁ humans₁ start₁ t₁ �
         H₂.cap W₂.toEventGameForm (W₂.weight δ) π₂ (μ h) (fun _ _ => 0) g₂ r := by
   sorry
 
-/-- **(PE1) on the Tick domain**: for persistent goals, from a pair of states at the same time,
-the capability of the pair goal is at least the product of the capabilities, for every weight
-that gives no wait and the duration 0 the factor 1 and the duration 1 a factor in `[0, 1]` (the
-weight γ^d of formula (1) in time)
+/-- **(PE1) on the Tick domain**: for persistent goals, from a pair of states at the same time, the
+capability of the pair goal is at least the product of the capabilities, for every weight that gives
+no wait and the duration 0 the factor 1 and the duration 1 a factor in `[0, 1]` (the weight γ^d of
+formula (1) in time) (disproved: `not_parAPairGe`, with a component that ends a play in the middle
+of an event: the product is then terminal there and the other component never moves again
+(counter-model in `Trial/Parallel/StuckEvent.lean`); the statement formerly named `parA_pair_ge`,
+unchanged; the repair, with every play of both components ending with a waypoint move, is
+`parA_pair_ge_of_waypointEnd`, open).
+
+It has no parameters.  The result is the proposition that quantifies over the original's arguments,
+in its order, with these roles (named as in the original):
 
 * `S₁`, `S₂`: the signatures of the two components
 * `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
@@ -372,12 +532,86 @@ weight γ^d of formula (1) in time)
 * `x₁`, `x₂`: the states of the two components
 * `hx`: they are at the same time, `t₁ x₁ = t₂ x₂`
 
+and says the original's result: the inequality `C_h^g₁(x₁) · C_(μ h)^g₂(x₂) ≤ C_h^(g₁, g₂)(x₁, x₂,
+fresh)`, with `C` the capability `HumanModel.cap` under the weights `weight δ` of the moves and the
+continuation value 0. -/
+def ParAPairGe : Prop :=
+  ∀ {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [DecidableEq X₁] [DecidableEq X₂] {W₁ : WorldModel S₁ X₁ K} {W₂ : WorldModel S₂ X₂ K}
+    {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
+    {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K} {r₁ : S₁.M} {r₂ : S₂.M}
+    {humans₁ : List S₁.M} {humans₂ : List S₂.M} {start₁ : X₁ → Bool} {start₂ : X₂ → Bool}
+    {t₁ τ₁ : X₁ → ℤ} {t₂ τ₂ : X₂ → ℤ} {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M},
+    IsTick W₁ H₁ r₁ humans₁ start₁ t₁ τ₁ → IsTick W₂ H₂ r₂ humans₂ start₂ t₂ τ₂ →
+    GameSig.IsMatching S₁ S₂ μ κ → W₂.toEventGameForm.ParMatched μ κ → μ r₁ = r₂ →
+    humans₁.map μ = humans₂ → ∀ {π₁ : Profile S₁ K} {π₂ : Profile S₂ K}, π₁.IsPolicy →
+    π₂.IsPolicy → ∀ (δ : WaitLaw K → K), δ WaitLaw.none = 1 → δ (WaitLaw.fixed 0) = 1 →
+    0 ≤ δ (WaitLaw.fixed 1) → δ (WaitLaw.fixed 1) ≤ 1 → ∀ {h : S₁.M}, h ∈ humans₁ →
+    ∀ (g₁ : Γ₁) (g₂ : Γ₂) {tg₁ : X₁ → Bool} {tg₂ : X₂ → Bool},
+    (H₁.goals h).meaning g₁ = Meaning.reach tg₁ →
+    (H₂.goals (μ h)).meaning g₂ = Meaning.reach tg₂ →
+    W₁.toEventGameForm.Persistent tg₁ → W₂.toEventGameForm.Persistent tg₂ →
+    ∀ {x₁ : X₁} {x₂ : X₂}, t₁ x₁ = t₂ x₂ →
+    H₁.cap W₁.toEventGameForm (W₁.weight δ) π₁ h (fun _ _ => 0) g₁ x₁ *
+        H₂.cap W₂.toEventGameForm (W₂.weight δ) π₂ (μ h) (fun _ _ => 0) g₂ x₂
+      ≤ (HumanModel.par μ κ H₁ H₂).cap (W₁.parZ W₂ μ κ t₁ τ₁ t₂ τ₂).toEventGameForm
+        ((W₁.parZ W₂ μ κ t₁ τ₁ t₂ τ₂).weight δ) (Profile.par S₁ S₂ κ π₁ π₂) h (fun _ _ => 0)
+        (g₁, g₂) (x₁, x₂, .fresh)
+
+/-- **(PE1) on the Tick domain**: for persistent goals, from a pair of states at the same time, the
+capability of the pair goal is at least the product of the capabilities, for every weight that gives
+no wait and the duration 0 the factor 1 and the duration 1 a factor in `[0, 1]` (the weight γ^d of
+formula (1) in time), repaired: every play of both components ends with a waypoint move (the repair
+of `ParAPairGe`)
+
+* `S₁`, `S₂`: the signatures of the two components
+* `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
+* `X₁`, `X₂`: the states of the two components
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars form a linearly ordered
+  field; the race compares and subtracts times
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (the pending draws of
+  the race product)
+* `W₁`, `W₂`: the world models of the two components
+* `H₁`, `H₂`: the records of the two components, whose goal families are goal sets with volume
+* `r₁`, `r₂`: the robots of the two components
+* `humans₁`, `humans₂`: the counted humans of the two components
+* `start₁`, `start₂`: the start states of the two components
+* `t₁`, `τ₁`: the times and event times of component 1, integers (cast to `K` in `parZ`)
+* `t₂`, `τ₂`: the times and event times of component 2, integers (cast to `K` in `parZ`)
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `h₁`, `h₂`: the components are members of the Tick domain with these times (`IsTick`)
+* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
+* `hm`: every owner of a draw of `W₂` is matched back to itself (`ParMatched`)
+* `hr`: the robot is sent to the robot, `μ r₁ = r₂`
+* `hh`: the counted humans are sent to the counted humans in their order,
+  `humans₁.map μ = humans₂`
+* `hwe₁`, `hwe₂`: every play of each component ends with a waypoint move
+  (`WaypointBeforeEnd` of its form)
+* `π₁`, `π₂`: the own profiles of the two components
+* `hπ₁`, `hπ₂`: they are policies (`Profile.IsPolicy`)
+* `δ`: the weight of each law of waiting times
+* `hδn`: `δ` gives no wait the factor 1, `δ WaitLaw.none = 1`
+* `hδ0`: `δ` gives the duration 0 the factor 1
+* `hγ0`, `hγ1`: the factor of the duration 1 is in `[0, 1]`
+* `h`: the human
+* `hmem`: `h` is counted, `h ∈ humans₁`
+* `g₁`, `g₂`: the goal labels of `h` in component 1 and of `μ h` in component 2; the pair goal is
+  `(g₁, g₂)`
+* `tg₁`, `tg₂`: the target states of `g₁` and of `g₂`
+* `htg₁`, `htg₂`: `g₁` of `h` means reaching `tg₁`, `g₂` of `μ h` means reaching `tg₂`
+* `hp₁`, `hp₂`: `tg₁` is persistent in `W₁`, `tg₂` in `W₂` (`Persistent`)
+* `x₁`, `x₂`: the states of the two components
+* `hx`: they are at the same time, `t₁ x₁ = t₂ x₂`
+
 The result is the inequality `C_h^g₁(x₁) · C_(μ h)^g₂(x₂) ≤ C_h^(g₁, g₂)(x₁, x₂, fresh)`, with `C`
 the capability `HumanModel.cap` under the weights `weight δ` of the moves and the continuation value
 0 (open, `sorry`). -/
-theorem parA_pair_ge (h₁ : IsTick W₁ H₁ r₁ humans₁ start₁ t₁ τ₁)
+theorem parA_pair_ge_of_waypointEnd (h₁ : IsTick W₁ H₁ r₁ humans₁ start₁ t₁ τ₁)
     (h₂ : IsTick W₂ H₂ r₂ humans₂ start₂ t₂ τ₂) (hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : W₂.toEventGameForm.ParMatched μ κ) (hr : μ r₁ = r₂) (hh : humans₁.map μ = humans₂)
+    (hwe₁ : W₁.toEventGameForm.WaypointBeforeEnd) (hwe₂ : W₂.toEventGameForm.WaypointBeforeEnd)
     {π₁ : Profile S₁ K} {π₂ : Profile S₂ K} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy)
     (δ : WaitLaw K → K) (hδn : δ WaitLaw.none = 1) (hδ0 : δ (WaitLaw.fixed 0) = 1)
     (hγ0 : 0 ≤ δ (WaitLaw.fixed 1)) (hγ1 : δ (WaitLaw.fixed 1) ≤ 1) {h : S₁.M}
@@ -620,5 +854,84 @@ theorem not_parAIsTick : ¬ ParAIsTick := by
     rfl
   have hu := hP.unit _ badMove rfl
   simp [parTime, time] at hu
+
+/-! ### The disproofs: a component that stops in the middle of an event -/
+
+open parSGStuckCounter in
+/-- **`ParAWeakOfPersistent` is false**: the counter-model `parSGStuckCounter` of
+`Trial/Parallel/StuckEvent.lean`, with integer times: component 1 (`world true 1`, start states
+all states, the goal `s₁`) and component 2 (`world false 0`, start state `s₀`, the goal of all
+states) are members of the Tick domain with persistent goals and weak coverage under `π₀`; in their
+product component 2 wins the race at `(s₀, s₀, fresh)` and stops in the middle of its event, where
+the product is terminal, so the pair goal has the capability 0 there (ruling 112).  The repair is
+`parA_weak_of_persistent_of_waypointEnd` (open).
+
+It has no parameters; the result is `¬ ParAWeakOfPersistent`. -/
+theorem not_parAWeakOfPersistent : ¬ ParAWeakOfPersistent := by
+  intro h
+  have hτ : (fun _ => ((0 : ℤ) : ℝ)) St.s₀ < (fun _ => ((1 : ℤ) : ℝ)) St.s₀ := by norm_num
+  have h' := h (isTick true 1 (by norm_num) le_rfl (by simp) goal)
+    (isTick false 0 le_rfl (by norm_num) (fun _ => rfl) fun _ => true) isMatching
+    (fun _ _ _ => rfl) rfl rfl goalsPersistent goalsPersistent_true π₀_isPolicy π₀_isPolicy
+    weakCoverage weakCoverage_true
+  obtain ⟨⟨⟨⟩, ⟨⟩⟩, -, hpos⟩ := h' Mv.human (List.mem_singleton.2 rfl) (St.s₀, St.s₀, .fresh) rfl
+  have hL := prod_gac_zero (eventTimes true 1 (by norm_num)) (eventTimes false 0 le_rfl) hτ
+    (prod_aimed_onMenu _ _ _ _ goal (fun _ => true) Mv.human ((), ())) (fun _ => 1)
+    (fun x => goal x.1 && true) rfl
+  exact lt_irrefl _ (hpos.trans_eq hL)
+
+open parSGStuckCounter in
+/-- **`ParADecidedCap` is false**: in the counter-model of `not_parAWeakOfPersistent`, component 2
+is decided at once at `s₀` with a draw of duration 0, and the next event of component 1 has the
+duration 1; with the weight 1 of every move the pair's capability at `(s₀, s₀, fresh)` is 0, the
+product of the components' is 1 (ruling 112).  The repair is `parA_decided_cap_of_waypointEnd`
+(open).
+
+It has no parameters; the result is `¬ ParADecidedCap`. -/
+theorem not_parADecidedCap : ¬ ParADecidedCap := by
+  intro h
+  have hτ : (fun _ => ((0 : ℤ) : ℝ)) St.s₀ < (fun _ => ((1 : ℤ) : ℝ)) St.s₀ := by norm_num
+  have h' := h (isTick true 1 (by norm_num) le_rfl (by simp) goal)
+    (isTick false 0 le_rfl (by norm_num) (fun _ => rfl) fun _ => true) isMatching
+    (fun _ _ _ => rfl) rfl rfl π₀_isPolicy π₀_isPolicy (fun _ => 1) rfl
+    (List.mem_singleton.2 rfl) () () rfl (x₁ := St.s₀) decided (fun _ _ => rfl) rfl
+    (fun _ _ => rfl)
+  have hL := prod_gac_zero (eventTimes true 1 (by norm_num)) (eventTimes false 0 le_rfl) hτ
+    (prod_aimed_onMenu _ _ _ _ goal (fun _ => true) Mv.human ((), ())) (fun _ => 1)
+    (fun x => goal x.1 && true) rfl
+  have hR : (record goal).cap (world true 1).toEventGameForm ((world true 1).weight fun _ => 1)
+      π₀ Mv.human (fun _ _ => 0) () St.s₀ * (record fun _ => true).cap
+        (world false 0).toEventGameForm ((world false 0).weight fun _ => 1) π₀ (id Mv.human)
+        (fun _ _ => 0) () St.s₀ = 1 := by
+    rw [world_cap, world_cap_true]
+    simp [EventGameForm.weight]
+  exact zero_ne_one (hL.symm.trans (h'.trans hR))
+
+open parSGStuckCounter in
+/-- **`ParAPairGe` is false**: in the counter-model of `not_parAWeakOfPersistent`, with the weight
+1 of every move and the persistent targets `s₁` and all states, the components' capabilities at
+`s₀` are 1 and 1, the pair's at `(s₀, s₀, fresh)` is 0 (ruling 112).  The repair is
+`parA_pair_ge_of_waypointEnd` (open).
+
+It has no parameters; the result is `¬ ParAPairGe`. -/
+theorem not_parAPairGe : ¬ ParAPairGe := by
+  intro h
+  have hτ : (fun _ => ((0 : ℤ) : ℝ)) St.s₀ < (fun _ => ((1 : ℤ) : ℝ)) St.s₀ := by norm_num
+  have h' := h (isTick true 1 (by norm_num) le_rfl (by simp) goal)
+    (isTick false 0 le_rfl (by norm_num) (fun _ => rfl) fun _ => true) isMatching
+    (fun _ _ _ => rfl) rfl rfl π₀_isPolicy π₀_isPolicy (fun _ => 1) rfl rfl zero_le_one le_rfl
+    (List.mem_singleton.2 rfl) () () rfl rfl (goal_persistent true 1) (true_persistent false 0)
+    (x₁ := St.s₀) (x₂ := St.s₀) rfl
+  have hL := prod_gac_zero (eventTimes true 1 (by norm_num)) (eventTimes false 0 le_rfl) hτ
+    (prod_aimed_onMenu _ _ _ _ goal (fun _ => true) Mv.human ((), ())) (fun _ => 1)
+    (fun x => goal x.1 && true) rfl
+  have hR : (record goal).cap (world true 1).toEventGameForm ((world true 1).weight fun _ => 1)
+      π₀ Mv.human (fun _ _ => 0) () St.s₀ * (record fun _ => true).cap
+        (world false 0).toEventGameForm ((world false 0).weight fun _ => 1) π₀ (id Mv.human)
+        (fun _ _ => 0) () St.s₀ = 1 := by
+    rw [world_cap, world_cap_true]
+    simp [EventGameForm.weight]
+  have := (hR.symm.trans_le h').trans_eq hL
+  norm_num at this
 
 end SafeAgents

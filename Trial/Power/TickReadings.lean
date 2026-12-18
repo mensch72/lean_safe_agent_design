@@ -34,8 +34,9 @@ those of `Trial/Power/Axioms/Weighted.lean`.
 its Section 11.5 says).  `TickSit.par` has the start states `parStart`, so the admissibility of a
 product (`(σ₁.par σ₂ μ κ).Adm`) asked weak coverage at every start state of the product, with a
 pending draw or with a component inside an event, reachable or not, where the closure gives none
-(`parA_weak_of_persistent` gives it at `parFreshStart`; `TickExample.PendingExample` fails at a
-pending start state).  Now `TickSit.AdmAt σ wc` asks weak coverage at the states `wc`;
+(`parA_weak_of_persistent` was to give it at `parFreshStart`, which is false as stated, wave 11:
+`not_parAWeakOfPersistent`, repaired with `WaypointBeforeEnd`; `TickExample.PendingExample`
+fails at a pending start state).  Now `TickSit.AdmAt σ wc` asks weak coverage at the states `wc`;
 `TickSit.Adm σ` is `σ.AdmAt σ.start`, as before; and `TickSit.ParAdm` is the admissibility of a
 product with weak coverage at `parFreshStart`.  **The scope changed** of `AxiomI7Z` and `AxiomP8Z`
 (the hypothesis `(σ₁.par σ₂ μ κ).Adm` became `σ₁.ParAdm σ₂ μ κ`) and of `AxiomT8w` and `AxiomL5w`
