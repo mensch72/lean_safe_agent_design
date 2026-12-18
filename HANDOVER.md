@@ -21,11 +21,23 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 18 December 2026, about 10:40 UTC. Stage 2 (plan Version 3, approved by the user);
-tasks 2.14, 2.2, 2.8, 2.12, 2.16 and 2.1 (a) to (f) are done (2.17 measured, its remedy open); the
-batch that applies the model design is complete; rulings 39 to 49 are recorded. No question to the
-user is open. The gate of Checkpoint 2 is the user's review of the *statements* of task 2.1 (b) to
-(e).
+Last update: 18 December 2026, about 11:20 UTC. Stage 2 (plan Version 3, approved by the user);
+tasks 2.14, 2.2, 2.8, 2.9, 2.12, 2.13, 2.16 and 2.1 (a) to (f) are done (2.17 measured, its remedy
+open); the batch that applies the model design is complete; rulings 39 to 49 are recorded. No
+question to the user is open. The gate of Checkpoint 2 is the user's review of the *statements* of
+task 2.1 (b) to (e).
+
+**Done 18 December 2026, about 11:15 UTC: tasks 2.9 and 2.13** (public
+`Trial/Levels/Hierarchy.lean`, `Entity.lean`, `MacroWeight.lean`; result
+`notes/two-level-models.md`, Section 9; plan: Done paragraphs, results under L1 and L7; status
+lines in questions D22 and D23). At the review the one statement without proof,
+`macroForm_weight`, was moved to `MacroWeight.lean`, so `Hierarchy.lean` is in the audit;
+`Entity.lean` is not, since it imports `Trial/Steer/Strategic.lean`. The check of `Hierarchy.lean`
+peaks at about 13 GB (the kernel check `coarse_wf` alone adds about 6 GB, measured at the review);
+`scripts/gate.sh` now builds `Trial.Levels.Hierarchy` alone before the rest of `Trial`, since Lake
+builds modules in parallel and the container has 16 GB without swap. Gate: GATE-OK (1498
+`SafeAgents`, 2411 `Trial` declarations), with the unfinished `Trial/Resp/` files of task 2.3
+present and compiling.
 
 **Weekly limit, 12 to 18 December:** the weekly usage limit stopped agents (3) (task 2.3 phase 2,
 agent `a8ba94d3f70cf9cbf`) and (4) (tasks 2.9/2.13 phase 2, agent `a6a6db5f5e7efe404`) at about
@@ -67,30 +79,26 @@ an event; ten corrections, all applied). The gate passes (1498 / 567 declaration
 browser regenerated.
 
 **Lean (this container):** Lean 4.36.0 via elan; `lake exe cache get` done; `lake build` passes
-(about 37 s); `lake build Trial` passes with 10 known `sorry` plus 28 in `Trial/Steer/` (statements of the steerability note) plus 7 in
-`Trial/Aspiration/` (statements of the aspiration paper, for task 9.2) (the audit covers 864 `Trial` declarations) (GameTheoryBridge.lean:409;
-Power/Sync.lean 805, 810, 817, 828, 848; Power/Operations.lean 313, 454, 463, 1483). Part (e) drafts
-compile with `flock /tmp/lean.lock ./lc.sh <file>` in private `drafts/part-e/` (about 22 s). One
-Lean process at a time (`flock /tmp/lean.lock`).
+(about 37 s); `lake build Trial` passes with 10 known `sorry` plus 28 in `Trial/Steer/` (statements
+of the steerability note) plus 7 in `Trial/Aspiration/` (statements of the aspiration paper, for
+task 9.2) plus 1 in `Trial/Levels/MacroWeight.lean` (the audit covers 2411 `Trial` declarations)
+(GameTheoryBridge.lean:409; Power/Sync.lean 805, 810, 817, 828, 848; Power/Operations.lean 313, 454,
+463, 1483). Part (e) drafts compile with `flock /tmp/lean.lock ./lc.sh <file>` in private
+`drafts/part-e/` (about 22 s). One Lean process at a time (`flock /tmp/lean.lock`).
 
-**Agents running (if this session is gone, restart each from its brief and its PROGRESS.md):**
-(1) tasks 2.12 and 2.17: done, see below; (2) tasks 2.8 and 2.16: done, see below; (3) task 2.3 (the
-responsibility bridge, both directions; ruling 49), phase 2 running since about 19:00 UTC
-(`Trial/Resp/Unfold.lean`, `Embed.lean`, `Examples.lean`, left untracked for the gate); phase 1,
-the specification (done): brief private
+**Agents running (if this session is gone, restart each from its brief and its PROGRESS.md):** (1)
+tasks 2.12 and 2.17: done, see below; (2) tasks 2.8 and 2.16: done, see below; (3) task 2.3 (the
+responsibility bridge, both directions; ruling 49), phase 2 running since about 19:00 UTC on 12
+December, resumed 18 December at 10:35 UTC (`Trial/Resp/Unfold.lean`, `Embed.lean`, `Examples.lean`,
+left untracked for the gate); phase 1, the specification (done): brief private
 `drafts/briefs-2026-12-12/brief-resp.md` (it allows reading and building `Responsibility/`, never
 editing it), output public `notes/responsibility-bridge.md` (left untracked for the main session's
-review), progress private `drafts/task-2.3/PROGRESS.md`; phase 2 (the trial files `Trial/Resp/`)
-is sent after the review. (4) tasks 2.9 and 2.13 (two-level models: hierarchy; an entity as a
-player): the specification `notes/two-level-models.md` is reviewed and committed (`c43f8a6`;
-questions D22, D23); phase 2 running since about 14:15 UTC (`Trial/Levels/Hierarchy.lean`,
-`Entity.lean`, left untracked for the gate), with one change sent: `macroForm` over a class of
-laws with mixture and concatenation (ruling 48), the finite family as an instance; brief private
-`drafts/briefs-2026-12-12/brief-hierarchy.md`, progress private `drafts/task-2.9/PROGRESS.md`. (5) tasks 2.5, 2.6 and 2.10 (the AI player's
-mind: memory and Bayes filter, model codes, an embedded AI player), phase 1, the specification:
-brief private `drafts/briefs-2026-12-12/brief-mind.md`, output public `notes/mind.md` (untracked
-until reviewed), progress private `drafts/task-2.5/PROGRESS.md`; phase 2 (`Trial/Mind/`) after the
-review.
+review), progress private `drafts/task-2.3/PROGRESS.md`; phase 2 (the trial files `Trial/Resp/`) is
+sent after the review. (4) tasks 2.9 and 2.13 (two-level models): done, see above. (5) tasks 2.5,
+2.6 and 2.10 (the AI player's mind: memory and Bayes filter, model codes, an embedded AI player),
+phase 1, the specification: brief private `drafts/briefs-2026-12-12/brief-mind.md`, output public
+`notes/mind.md` (untracked until reviewed), progress private `drafts/task-2.5/PROGRESS.md`; phase 2
+(`Trial/Mind/`) after the review.
 
 **Ruling 49 (12 December, about 13:20 UTC): task 2.3 with the wrapper.** The user noted that the
 worlds of the responsibility library (`Responsibility/Examples/`: `Fig1`, `Climate`, `Hook`,

@@ -1379,6 +1379,11 @@ December 2026; `notes/two-level-models.md`, Section 6.2, H1).
 - *Default.* (a); the trial of task 2.9 also reports the verdict under (b) and (c).
 - *First needed.* Task 2.9 (phase 2).
 - *Sources.* `notes/two-level-models.md`, Sections 2.6 and 6.2.
+- *Status (18 December 2026; task 2.9).* The verdict is the same under (a), (b) and (c): no list
+  copy needs a law, one needs a check (`linClosedB`), one agreement lemma exceeds ten lines
+  (`macroForm_step`, 12), and no table copy was written; so the trigger of the test of L1 does not
+  occur under any option (`notes/two-level-models.md`, Section 9). The question no longer changes
+  the verdict of task 2.9.
 
 **D23. Realisability of a coarse player by a believed group** (added 12 December 2026;
 `notes/two-level-models.md`, Section 6.2, H2).
@@ -1396,6 +1401,10 @@ December 2026; `notes/two-level-models.md`, Section 6.2, H1).
   own.
 - *First needed.* Task 2.13 (phase 2); the wording of plan Section 5.1 at the next correction.
 - *Sources.* `notes/two-level-models.md`, Sections 3.2 and 6.2.
+- *Status (18 December 2026; task 2.13).* Both readings are predicates of their own in
+  `Trial/Levels/Entity.lean` (`RealisableProfile`, `RealisableJoint`; (u) implies (j)); in the coin
+  example the members' pure profiles reach 1/2 without messages and a joint policy reading the
+  tuple reaches 1, as does the coarse player. Only the wording of plan Section 5.1 remains open.
 
 **D24. Where the trial of task 2.3 takes `GTree.PosProb` from** (added 12 December 2026;
 `notes/responsibility-bridge.md`, Section 7.2, Q1).

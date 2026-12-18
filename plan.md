@@ -3186,6 +3186,15 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   Open (core-design question 1): is `α →₀ K` the reference and the weighted list the data of a
   model, although operations, laws and some kernels then exist on both layers? Default: yes; decided
   again after task 2.9.
+  Result (task 2.9, 18 December 2026; `notes/two-level-models.md`, Section 9): the test's trigger
+  does not occur. Six list copies (restriction, eliminated constant, exit kernel, aggregated
+  kernel, the joint law of landing and waits along a stretch, the landing law of the macro form)
+  have agreement lemmas of 2 to 12 lines; one exceeds ten lines (`macroForm_step`, 12), none needs
+  a law, one needs a check (`linClosedB`). The cost lies elsewhere: `bind` keeps one entry per path,
+  so lists grow exponentially along stretches (up to 8192 entries at four rounds); the macro form
+  lists its landing law in canonical form (`FinDist.normal`), and the waiting-time laws of coarse
+  moves remain the largest data. Kernel evaluation over a generic `[Field K]` at ℚ is far slower
+  than over `[Semiring K]` (about three minutes against under a second for one check).
 - **L2. States and carriers** (fixed in Stage 0; tested by the trial definitions of Stage 2). States
   are an opaque type whose components are read through functions, not a record with fixed fields;
   optional components (actual goals, codes, sensors) are then just more functions. States `X`,
@@ -3365,6 +3374,10 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   fails for a model whose denotation is lawful, such as the eliminated model of the hierarchy trial
   as an event game form (task 2.9); a view or bridge that needs a law which well-formedness does not
   state (tasks 2.3 and 2.14).
+  Result (task 2.9, 18 December 2026): no failure. The eliminated model of the hierarchy trial is
+  well formed (`coarse_wf`, by the kernel) with an option whose exit list lists 302 entries, 280 of
+  weight zero; the canonical form drops them from the landing laws, the waiting-time laws keep
+  them, and the clauses on charged draws ignore them.
   Result (task 2.14, 3 December 2026): the bridge into GameTheory needs no further law. Its
   structures ask for a transition law and a legal joint action at every state that is not terminal;
   with the pending moves that no draw produces declared terminal, the clauses of well-formedness on
@@ -4307,6 +4320,20 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   default.
 - 2.9 Hierarchy: a two-level model with a state map, an action refinement into options, and the
   statement that the composed maps commute.
+  Done (18 December 2026; specification and result in `notes/two-level-models.md`, Sections 2 and
+  9): `Trial/Levels/Hierarchy.lean`, all proved and in the audit, no core change; the one statement
+  without proof, `macroForm_weight` (the weighted macro form), is in
+  `Trial/Levels/MacroWeight.lean`. Elimination in two orders agrees (`elimination_comm`);
+  elimination and exact lumping commute on the reference layer for a saturated eliminated set
+  (`elimKernel_lump`, `elim_lump_value`); elimination keeps unresolvability only for a rank constant
+  on cells (`Unresolvable.elimKernel`). The eliminated model is an event game form (`macroForm`)
+  over any type of laws with concatenation and mixture (the class `WaitSummary`, of which `WaitLaw
+  K` is an instance; ruling 48), its closed kernel is the mixed and lumped exit kernel of the fine
+  form (`macroForm_step`), and it summarises the fine form where the exit laws lump exactly
+  (`macroForm_summarises`). Example: three rooms, three rounds, 78 fine states; reaching room 2 has
+  probability 27/32 in both forms; discounted, the coarse value is the cell average of two different
+  fine values. L1 and L7: see there. Not written: path B at the level of forms, `macroInputs`, the
+  general `macroForm_wf`.
 - 2.10 An embedded AI player: a toy reality in which an AI player's sensor reading, memory and model
   code are state components and its decision procedure is plugged in as its policy; reopening its
   choice for a counterfactual.
@@ -4342,6 +4369,18 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   input of the metric's formula at that blind spot, held next to the metric (ruling 16), which is
   the powerlessness mass for humans and, for a fleet, the additive quantity of the fleet aggregate F
   (default; question C14).
+  Done (18 December 2026; `notes/two-level-models.md`, Sections 3 and 9):
+  `Trial/Levels/Entity.lean`, all proved, no core change. Realisability is a predicate per reading:
+  of the next retained state's law, unweighted and weighted (`RealisesOutcome`, `RealisesOutcomeW`);
+  by a profile, each member reading its own information (`RealisableProfile`, reading (u)), or by a
+  joint policy reading the tuple (`RealisableJoint`, reading (j), ruling 12); (u) implies (j).
+  Exactness of values from reading (o) (`realises_value`); the coarse maximum is a ceiling without
+  understatement and a guarantee without overstatement. The candidate reader `addWith` of
+  `PeopleInputs` (ruling 30) is exact at a fine state and for the mean, brackets the fine sum, and
+  gives the fleet's additive quantity (`addWith_fleet`). Example (two members, one sees a coin):
+  pure profiles reach the goal with probability 1/2 without messages and 1 with them; a joint policy
+  reading the tuple, and the coarse player, reach 1; so the two readings of question D23 differ (1
+  against 1/2).
 - 2.14 A trial bridge into GameTheory, statements only: the tiny model of task 1.8 compiled into
   GameTheory's `FOSG.Game`, for real scalars, discount rate 0 (with the batch: the weight 1 on every
   move), a fixed start state and resolved ambiguity. It is written at the start of Stage 2, because

@@ -216,8 +216,12 @@ chance laws and durations).
   an eliminated waypoint, counts) are then not determined by the macro form (Proposition 21 of the
   trajectory-power note, task 2.12 (a)); they are exact only through the inputs (`macroInputs`).
 - *General type of laws* (ruling 48): the form is generic in its type D of laws, which the core asks
-  only for `WaitWF` and `NoWait`. The summary of a stretch needs mixtures and concatenation on D,
-  which only the finite family `WaitLaw K` has; `macroForm` is defined for that family (Section 8).
+  only for `WaitWF` and `NoWait`. The summary of a stretch needs mixtures and concatenation on D;
+  the trial asks for them in a class of its own, `WaitSummary K D` (concatenation `cat`, mixture
+  `mix`, data only), states `macroForm` over any D with that class and `NoWait`, and gives the
+  finite family `WaitLaw K` as an instance (`seq` and `mix`; Section 9). The laws of a weight that
+  `macroForm_weight` uses (multiplicative under `cat`, linear under `mix`, one at no wait) are
+  hypotheses of that statement, proved for the multiplicative weights of the finite family.
 
 ### 2.5 Exactness and brackets for values
 
@@ -503,8 +507,12 @@ recursion of the first-arrival kernel, `wfB` of the fine form).
    of cells; otherwise the composed state maps do not even agree as partial maps.
 3. The eliminated model as an event game form needs mixtures and concatenation of laws of waiting
    times with conditional weights; the general type of laws of ruling 48 provides neither, so the
-   elimination of a form is defined only for the finite family `WaitLaw K` (or a type of laws with
-   that structure).
+   elimination of a form is defined for a type of laws with that structure (the class
+   `WaitSummary` of the trial), of which the finite family `WaitLaw K` is an instance. *Remark.*
+   Probability measures on [0, ∞) carry the same two operations: concatenation is the convolution
+   of the two laws (the sum of independent waiting times) and the mixture is the weighted sum of
+   measures; so the instance of `SafeAgents/Bridges/Mathlib.lean` could be given these operations
+   too (no Lean proof in this step).
 4. A table copy of a recursively defined kernel needs a check on all listed entries, zero weights
    included, unlike the table of a linear system (reading H1).
 5. An option that ends "when the coarse state changes" is not a fixed set of states once the time
@@ -514,3 +522,124 @@ recursion of the first-arrival kernel, `wfB` of the fine form).
 6. Under rulings 12 and 43 a believed joint policy of the members can pool their information, so
    the plan's reading of realisability ("their own information") and the believed-behaviour
    reading differ; the coin example separates them (1 against 1/2; reading H2).
+
+---
+
+## 9. Result (18 December 2026)
+
+Both files pass `scripts/check.sh` (the options of the build); `Entity.lean` imports
+`Hierarchy.lean`, `Trial/Steer/Strategic.lean`, `Trial/Power/Data.lean` and
+`Trial/Models/Inputs.lean`. No core change, no other trial file changed. `Hierarchy.lean`: 986
+lines, one `sorry`; `Entity.lean`: 578 lines, no `sorry`. The check of `Hierarchy.lean` takes
+about 2 min 20 s under the lock and about 13 GB of memory at its peak (6.8 GB of it the imports),
+almost all of it the kernel checks of the example.
+
+*Main session, at the review (18 December).* The statement without proof, `macroForm_weight`, is
+moved to a file of its own, `Trial/Levels/MacroWeight.lean`, which nothing imports; so
+`Hierarchy.lean` has no `sorry` and is in the audit (`Audit/Sketch.lean`). `Entity.lean` has no
+`sorry` but imports `Trial/Steer/Strategic.lean`, which has statements without proof, so it stays
+out of the audit. Measured peaks of the check of `Hierarchy.lean` with parts of the example left
+out: the imports and the light checks 7.0 GB (16 s); with `coarse_wf` 12.8 GB (83 s); with
+`lumpB_opts` and `summarises` 9.0 GB (47 s); with `twoOrders` and `zeroEntries` 7.0 GB (19 s).
+The example is kept whole; since Lake builds independent modules in parallel and the container
+has 16 GB without swap, `scripts/gate.sh` builds `Trial.Levels.Hierarchy` alone before the rest
+of `Trial` (nothing is done when it is built).
+
+**Change of the specification (instruction of the main session).** `macroForm` is stated over any
+type D of laws with the class `WaitSummary K D` (concatenation and mixture, data only) and
+`NoWait`; `WaitLaw K` is an instance in three lines, with the laws of its multiplicative weights
+(`WaitLaw.weightOf_summaryCat`, `weightOf_summaryMix`, `weightOf_noWait`).
+
+**The tests.**
+
+- **L1: the default stands, under reading D22 and under the other options.** The list copies and
+  the proof lines of their agreement lemmas: `restrictToL_toKern` (3 lines), `elimConstTable_eq`
+  (2 lines, after the check `linClosedB`), `exitKernelL_toFinsupp` (2 lines, from the core's
+  `elimKernelL_toFinsupp`), `aggKernelL_toKern` (3 lines), `elimDurL_toFinsupp` (9 lines, through
+  `rankFix_rel`, as the core's), and the landing law of the macro form in `macroForm_step` (12
+  lines, with `FinDist.toFinsupp_normal`). None needs a law; one needs a check (`linClosedB`, for
+  the eliminated constant), so at most one kernel counts even if a check counts as a law. No table
+  copy of the first-arrival kernel was needed (`elimTable` not written): the fuel recursion is not
+  what costs time. What costs time is that `bind` keeps every path: the landing list of one coarse
+  move had up to 8192 entries at four rounds, and the kernel check of the coarse form failed after
+  60 s. The macro form therefore lists its landing law in canonical form (`FinDist.normal`, an
+  existing list operation with its agreement lemma); the waiting-time laws of the coarse moves
+  still list one sequence per path (up to 432 at three rounds). The computable quotient would merge
+  the landing states as well; it would not shorten the waiting-time laws.
+- **L7: no failure.** `coarse_wf` (kernel, 85 s) holds with the option `right0`, whose exit list
+  from `round 3 0 0` has 302 entries, 280 of weight zero (`zeroEntries`); the canonical form drops
+  them from the landing laws, and the waiting-time laws keep them. The general `macroForm_wf` was
+  not written (Section 1.1 marks it S).
+- **L3, in passing.** One action type for chance's draw, the human's directions, messages and
+  sides costs one fall-through case per landing kernel (`land … | _, _, _ => FinDist.zero`) and
+  no case split or injection in a statement. The signature built by a function (`macroSig`) has
+  its actions `O` only after unfolding: two statements name the type of a point mass
+  (`FinDist.pure (α := (macroSig …).A) o`) and one proof needs `erw`.
+- **L2.** Not reached (78 and 29 states).
+
+**Proved (`Hierarchy.lean`).** `elimKernel_congr`, `elimConst_congr`, `elimKernel_union`,
+`elimKernel_comm`, `restrictTo_elimKernel_union`, `elimConst_union`, `elimConst_comm`,
+`elimination_comm`; `Saturated`, `restrictTo_eq_bind`, `restrictTo_lump`, `elimKernel_lump`,
+`elimConst_lump`, `elim_lump_value`; `aggregation_ge`, `Unresolvable.elimKernel` (for cell weights
+supported on their cells with image the point mass, a saturated set and a rank constant on cells),
+`aggregation_elim`; the list copies above; `WaitSummary` with its instance; `elimDur`,
+`elimDurL`, `EventGameForm.stepHold`, `exitDurL`, `condHold`, `macroSig`, `MacroSpec`,
+`EventGameForm.macroForm`, `macroKernel`, `macroForm_step`, `EventGameForm.Summarises`,
+`Meas.bind_const`, `macroForm_summarises`. The example `BldgExample` (by the kernel unless said):
+`form_wf`, `coarse_wf`, `states_length` (78); the probability of reaching room 2 from room 0
+under `right` is 27/32 from both positions (`hit_fine_0`, `hit_fine_1`) and in the coarse form
+(`hit_coarse`); with the standard weight and the factors 1/2 and 1/4 of the durations 1 and 2 it
+is 513/4096 and 513/8192 from the two positions and 1539/16384 in the coarse form, their average
+(`hitW_average`); exact lumping of the exit laws of `left`, `right`, `stay` on the cells
+(`lumpB_opts`) and so `summarises` (from `macroForm_summarises`); `twoOrders` (the list copies
+of two orders of elimination and of the union agree at three states); `zeroEntries`.
+
+**Proved (`Entity.lean`).** `ActorMap`, `ActorMap.members`, `RealisesOutcome`,
+`RealisesOutcomeW`, `RealisableProfile`, `RealisableJoint`, `realisableProfile_joint`,
+`NoOverstate`, `NoUnderstate`, `realises_value` (exactness from reading (o) on the reference
+layer, by induction on the rank), `le_maxD`, `maxD_le`, `value_le_of_noUnderstate`,
+`value_ge_of_noOverstate`; `addWith`, `PeopleInputs.fromFine`, `addWith_exact`, `addWith_mean`,
+`addWith_bracket`, `aggPower_bracket`, `humanTerm`, `fleetTerm`, `addWith_fleet` (from
+`prop7a_count`). The example `CoinExample`: `fine_wf` (both variants), `coarse_wf`; over the
+members' pure profiles the goal is reached with probability at most 1/2 without messages
+(`maxU`, 8 profiles) and 1 with messages (`maxM`, 96 profiles); a joint policy reading the
+tuple of the members' information states reaches 1 without messages (`jointValue`); the coarse
+player reaches 1 (`coarseValue`); the ceiling is strict in reading (u) (`ceiling_strict`).
+
+**Without proof (`sorry`).** `macroForm_weight`: it needs a lemma that the δ-weighted marginal of
+`elimDurL` is the first-arrival kernel of the weighted fine kernel (an induction like
+`elimKernel_lump`) and the algebra of the conditional mixture, W · δ(condHold) = Σ wᵢ δ(dᵢ),
+whose case W = 0 needs non-negative weights; the example checks the statement's consequence
+(`hitW_average`) by the kernel.
+
+**Not written (marked S, or left for lack of time).** `macroForm_wf` (general), `macroForm_weight`'s
+proof, `OptionsReadCells`, `lumpForm`, `lumpForm_step`, `macro_lump_comm` (path B at the level of
+forms; the square is proved on the reference layer), `macroInputs`, `linValueRepl_macro`,
+`elimTable` (not needed), the variant `formObs` (aggregation in either direction is shown by
+`Examples/Lumping.lean` already), `RealisesAction`, `realisableJoint_of_pooled`, and the
+legality of the example's joint policy (a proof hit the type of the signature's actions).
+
+**Deviations from the specification.** Three rounds, 78 fine states, instead of four rounds and
+102 (instruction of the main session: the coarse check failed at four rounds). The state `at` is
+called `round` (`at` is a keyword). The lumping check and `summarises` cover the options `left`,
+`right`, `stay`; for `right0` the check took 68 s and about 12 GB alone and was dropped.
+`macroForm` and `condHold` ask for `[Semiring K] [Inv K]` rather than `[Field K]`: through the
+instance `Field ℚ` one kernel check of a coarse landing law took about three minutes, through
+`Semiring ℚ` well under a second. `Summarises` takes the fine first-arrival kernel as an argument;
+`macroForm_summarises` asks for exact lumping only at the states the cell weights charge.
+
+**Choices to revisit** (in addition to Section 6.3). The data of an elimination as one record
+`MacroSpec`; the canonical form of the landing law; `WaitSummary` as one class with two fields
+(`cat` takes `K` as a named argument); `mix` of the instance as `WaitLaw.mix d id`, without
+merging equal sequences; the realisability readings with a legal profile (`Profile.Legal`) rather
+than legality for the members only; the coin example's rules as lists of functions (pure
+profiles only).
+
+**Findings for the note of Checkpoint 2** (in addition to Section 8). (7) Kernel evaluation over a
+generic `[Field K]` instantiated at ℚ is far slower than over `[Semiring K]`; definitions meant
+for the kernel should ask for the weakest structure. (8) The list layer keeps one entry per path;
+along stretches the lists grow exponentially, so the macro form needs the canonical form, and the
+waiting-time laws of coarse moves remain the largest data. (9) Elimination keeps unresolvability
+only for a rank constant on cells, in addition to saturation and cell weights supported on their
+cells. (10) Two names collided with imported files (`WaitLaw.weightOf_mix` of
+`Trial/Models/Discount.lean`; the token `says`).
