@@ -21,11 +21,19 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 18 December 2026, about 20:55 UTC. Stage 2 (plan Version 3, approved by the user);
+Last update: 18 December 2026, about 21:00 UTC. Stage 2 (plan Version 3, approved by the user);
 tasks 2.14, 2.2, 2.3, 2.5, 2.6, 2.8, 2.9, 2.10, 2.11, 2.12, 2.13, 2.15, 2.16 and 2.1 (a) to (f) are
 done (2.17 measured, its remedy open); the batch that applies the model design is complete; rulings
 39 to 49 are recorded. No question to the user is open. The gate of Checkpoint 2 is the user's
 review of the *statements* of task 2.1 (b) to (e).
+
+**Checkpoint 2 note, first draft (18 December 2026, about 21:00 UTC):** private
+`drafts/checkpoint-2/CHECKPOINT-2-draft.md` (`5a373cd`), modelled on `checkpoints/CHECKPOINT-1.md`:
+the criteria table, a table of the tests of L1 to L17 with their verdicts, 14 awkward spots, the
+candidates for a second core batch (none made), the comparison of question 13, L9 with C34 and
+C19, class B, the new questions C30 to C38 and D22 to D26. Open before it can go public: tasks
+2.4 and 2.7, the remedy of 2.17, the states of 2.19 (b) (specified in `notes/model-design.md`,
+Section 2.14, no Lean file), the batch move 2.18 (then line numbers), the claims audit.
 
 **Done 18 December 2026, about 20:55 UTC: task 2.15** (model revision at one blind spot).
 Public `Trial/Levels/Revision.lean` (1589 lines, all proved, in the audit); result
