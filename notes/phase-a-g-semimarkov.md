@@ -20,7 +20,7 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | `SMFirstTheoremGAC` (S4), existing claim | expected to hold [a sketch] | 3.2 | Y4 |
 | `SMFirstTheoremIPSep` (new): separable, without (I7-S) | false (wave 11); repair with (C01) proved (wave 11) | 3.3 | Y6 |
 | `SMFirstTheoremIP` (new): log form, (I5a) as printed | false (wave 11); repair with (C01) proved (wave 11), by static race products | 3.3 | Y6 |
-| `FindingI6aPowerSM`, `FindingI6dPowerSM` (existing) | false (wave 11; I6a given a premise [by hand]); repairs with `f` increasing [open] | 3.3 | Y6 |
+| `FindingI6aPowerSM`, `FindingI6dPowerSM` (existing) | false (wave 11; I6a outright since round 7, the scaled profiles realised); repairs with `f` increasing proved (wave 11), on the restatements eight of nine, `FindingI6aPowerWCCDtEndMono` [open] | 3.3 | Y6 |
 | `SMFirstTheoremPOne` (new), one counted human, and its (C01) variant | proved (wave 11), (C01) not used | 3.4 | Y7 |
 | `SMFirstTheoremPSum` (new), weighted variant beside it | `SMFirstTheoremPSum`, `…PWeightedScale` and their (C01) and WF variants proved (wave 11), (C01) not used; the hypotheses of the first two are met (`exists_axiomsPSum`, `exists_axiomsPWScale`), of the (C01) variants too (`SMPSumC01.exists_axiomsPSumC01`, `…PWScaleC01`); `SMFirstTheoremPWeighted` false (wave 11) | 3.4 | Y7 |
 | `SMFirstTheoremPMean` (new; false on the Round domain), `…PMeanNonneg`, (C01) variants | proved (wave 11), (C01) not used; the hypotheses of each are met (`exists_axiomsPMean`, `SMPMeanC01.exists_axiomsPMeanC01`) | 3.4 | Y7 |
@@ -980,6 +980,36 @@ instant readings of (T1) to (T7) are `AxiomT1Inst` to `AxiomT7Inst` (wave 10); t
 `(2^(−η y)/(1 − γ), 1)`. With the weight 1 at the end, as in the sum per event of a play, it fails
 (`not_smInstStepAgreementPlain`). Open: the instant forms of T and their first theorem, and the link
 from `InstPath` to the step paths of plays.
+
+**Status (18 December 2026, wave 11; Y6, round 7 of S3SH: the scaled profiles, the repairs with
+`f` increasing).** The scaled profiles of `levelCEndGAC 1` are realised on both domains, for every
+`I` (`SMScaled.scaledRealisedSM_levelCEndGAC`, `SafeAgents/Power/Axioms/SMScaledReal.lean`;
+`TickScaled.scaledRealised_levelCEndGAC`, `SafeAgents/Power/Axioms/TickScaledReal.lean`). The
+proof puts no wait before the given situation; it realises the scaled profile afresh. On the
+SemiMarkov domain a wait with a cut clock at `root` has the discount weight `W > 1`
+(`SMScaled.discount_cutLaw`) and multiplies the timed profile `p / W` by `W`, so every profile
+with entries `≥ 0` and one positive is realised. On the Tick domain a gadget over coins realises
+every profile in `[0, 1]ⁿ` with a positive entry. So the conditional refutations hold outright:
+`not_findingI6aPowerSM` (`Trial/Power/SMFirstIPPow.lean`), and `not_findingI6aPowerWC`,
+`not_findingI6aPowerSMCDtEnd`, `not_findingI6aPowerSMCFtEnd`, `not_findingI6aPowerWCCDtEnd`,
+`not_findingI6aPowerWCCDtrEnd` (`Trial/Power/I6Verdicts.lean`). Eight of the nine repairs with `f`
+strictly increasing on `[0, 1]` are proved. `FindingI6aPowerSMMono` and `FindingI6dPowerSMMono`
+follow by `SMPowMono.power_of_i6a` and `SMPowMono.power_of_i6d`
+(`SafeAgents/Power/Axioms/SMPowMono.lean`): on a gadget with a sure wait before an event with two
+ends, the pairs at `mid ()` and their scalings at `root` give the strict order kept under every
+`c ∈ (0, 1)`. Continuity then gives the Jensen equalities, and F2 and F3 the power
+(`SMPowMono.power_of_scale`, `SafeAgents/Power/Axioms/SMPowMonoScale.lean`); for (I6d) a third goal
+with the target `root` is the own goal. The four restatements with (CD-t) or (CF-t) follow through
+`smFirstTheoremGACPowEnd` and `smFirstTheoremGACIdEnd`. `FindingI6aPowerWCMono` follows by
+`TickPowMono.power_of_i6a` (`SafeAgents/Power/Axioms/TickPowMono.lean`). There the profile is
+`k · {x} + m · {1}` at `node false 0`, and the random wait at `root` scales it by any
+`c ∈ (0, 1)`. (I6a) gives `f (c x) = f c / f 1 · f x` through the rationals, and
+`FindingI6aPowerWCCDtrEndMono` follows from it. Open: `FindingI6aPowerWCCDtEndMono`. Under its
+log-periodic `C` (`not_tickFirstTheoremGACPowEnd`) a random wait need not scale every capability
+alike. (I5a): the zero power fails it for `levelCEndGAC 1` on both domains
+(`SMScaled.not_axiomI5aSM_zeroI`, `TickScaled.not_axiomI5aTick_zeroI`; the profiles `{1/4, 1/2}`
+and `{1/8, 5/8}`), so the counter-model does not touch `SMZ2`, `TickZ2` and their restatements,
+which stay open.
 
 ## 7. Points for the user
 

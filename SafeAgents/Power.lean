@@ -161,3 +161,8 @@ import SafeAgents.Power.Axioms.ParDecidedCap
 import SafeAgents.Power.Axioms.ParWeakReach
 import SafeAgents.Power.Axioms.ParWeakSteps
 import SafeAgents.Power.Axioms.ParWeakCover
+import SafeAgents.Power.Axioms.SMScaledReal
+import SafeAgents.Power.Axioms.TickScaledReal
+import SafeAgents.Power.Axioms.SMPowMonoScale
+import SafeAgents.Power.Axioms.SMPowMono
+import SafeAgents.Power.Axioms.TickPowMono

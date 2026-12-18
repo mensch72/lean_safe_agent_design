@@ -1,5 +1,7 @@
 import Trial.Power.SemiMarkovReadings
 import SafeAgents.Power.Axioms.SMFirstIPPow
+import SafeAgents.Power.Axioms.SMScaledReal
+import SafeAgents.Power.Axioms.SMPowMono
 
 /-!
 # Trial: the power form of the inner function on the SemiMarkov domain (wave 11)
@@ -17,10 +19,13 @@ for it emptily, but `f` is no power (`SMLeak.not_power_negSq`).
   `s = 1` and `a = e^{−1}`.
 * `not_findingI6dPowerSM` [proved]: `FindingI6dPowerSM` is false.
 * `not_findingI6aPowerSM_of` [proved]: `FindingI6aPowerSM` is false if the realised profiles of
-  `levelCEndGAC 1` are closed under scaling (`ScaledRealisedSM`; expected to hold [by hand]: a
-  fixed wait of the duration `−ln γ` before the start state scales every capability by `γ`).
-* `FindingI6aPowerSMMono`, `FindingI6dPowerSMMono` [open]: the repairs, with `f` strictly
-  increasing on `[0, 1]`, which excludes the counter-model.
+  `levelCEndGAC 1` are closed under scaling (`ScaledRealisedSM`).
+* `not_findingI6aPowerSM` [proved]: `FindingI6aPowerSM` is false; the closure holds
+  (`SMScaled.scaledRealisedSM_levelCEndGAC`, 18 December 2026).
+* `FindingI6aPowerSMMono`, `FindingI6dPowerSMMono` [proved]: the repairs, with `f` strictly
+  increasing on `[0, 1]`, which excludes the counter-model (`findingI6aPowerSMMono`,
+  `findingI6dPowerSMMono`, by `SMPowMono.power_of_i6a` and `SMPowMono.power_of_i6d`,
+  18 December 2026).
 -/
 
 namespace SafeAgents
@@ -63,10 +68,18 @@ theorem not_findingI6aPowerSM_of (hR : ScaledRealisedSM (levelCEndGAC 1) SMLeak.
     smGACPowForm_levelCEndGAC (SMLeak.smIPSumForm_zeroI _) (SMLeak.axiomI6aSM_zeroI _) hR
     fun _ hy0 hy1 => SMLeak.realise_single _ hy0 hy1)
 
+/-- **`FindingI6aPowerSM` is false** [proved]: `not_findingI6aPowerSM_of`, with the closure of the
+realised profiles of `levelCEndGAC 1` under scaling (`SMScaled.scaledRealisedSM_levelCEndGAC`).
+
+It has no parameters; the result is `¬ FindingI6aPowerSM`. -/
+theorem not_findingI6aPowerSM : ¬ FindingI6aPowerSM :=
+  not_findingI6aPowerSM_of (SMScaled.scaledRealisedSM_levelCEndGAC _)
+
 /-- **`FindingI6aPowerSM` with an increasing inner function** (ruling 112, the repair of
-`FindingI6aPowerSM`). **Status**: [open]; expected to hold [a sketch], by the steps 2 to 4 of
-`notes/phase-a-gac-ip.md`, Section 6, with F2 and F3 (`SafeAgents/Axiomatics/Steps.lean`), on
-the profiles with two entries of the timed part.  With `f` strictly increasing on `[0, 1]` and
+`FindingI6aPowerSM`). **Status**: [proved] (`findingI6aPowerSMMono`, 18 December 2026), by
+the steps 2 to 4 of `notes/phase-a-gac-ip.md`, Section 6, with F2 and F3 on the profiles with two
+entries of the timed part (`SMPowMono.power_of_i6a`); the scaled profiles and the singletons that
+it assumes are not used.  With `f` strictly increasing on `[0, 1]` and
 `f 0 = 0`, the sum of a profile with a positive entry is positive, where `F` is strictly
 increasing, so the counter-model of `not_findingI6aPowerSM_of` is excluded.
 
@@ -80,8 +93,9 @@ def FindingI6aPowerSMMono : Prop :=
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
 /-- **`FindingI6dPowerSM` with an increasing inner function** (ruling 112, the repair of
-`FindingI6dPowerSM`). **Status**: [open]; expected to hold [a sketch], as
-`FindingI6aPowerSMMono`, with a sure wait of the duration `d` in place of the scaling by `a^(s d)`.
+`FindingI6dPowerSM`). **Status**: [proved] (`findingI6dPowerSMMono`, 18 December 2026), as
+`FindingI6aPowerSMMono`, with a sure wait of the duration `d` in place of the scaling by `a^(s d)`
+and a third goal, the start state itself (`SMPowMono.power_of_i6d`).
 The counter-model of `not_findingI6dPowerSM` is excluded.
 
 The claim has no parameters; inside it, for every `C`, `I`, `f`, `F` over ℝ, the hypotheses are
@@ -92,5 +106,21 @@ def FindingI6dPowerSMMono : Prop :=
     SMIPSumForm C I f F → StrictMonoOn f (Set.Icc 0 1) → AxiomI6dSM I →
     (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, SMIPAt C I {y} v) →
     ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
+
+/-- **`FindingI6aPowerSMMono` holds** [proved]: by `SMPowMono.power_of_i6a`, with the exponent
+`s` and the base `a` of `SMGACPowForm C`.
+
+It has no parameters; the result is the claim `FindingI6aPowerSMMono`. -/
+theorem findingI6aPowerSMMono : FindingI6aPowerSMMono :=
+  fun _ _ _ _ ⟨_, _, hs, ha0, ha1, hform⟩ hsum hfm hI6 _ _ =>
+    SMPowMono.power_of_i6a hs ha0 ha1 hform hsum hfm hI6
+
+/-- **`FindingI6dPowerSMMono` holds** [proved]: by `SMPowMono.power_of_i6d`, with the exponent
+`s` and the base `a` of `SMGACPowForm C`.
+
+It has no parameters; the result is the claim `FindingI6dPowerSMMono`. -/
+theorem findingI6dPowerSMMono : FindingI6dPowerSMMono :=
+  fun _ _ _ _ ⟨_, _, hs, ha0, ha1, hform⟩ hsum hfm hI6 _ =>
+    SMPowMono.power_of_i6d hs ha0 ha1 hform hsum hfm hI6
 
 end SafeAgents

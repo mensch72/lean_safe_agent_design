@@ -149,7 +149,11 @@ Keep this file current: update it whenever the state changes, and push.
   hypotheses of all six L claims met together (`exists_axiomsLEvAll`, `SMExistsL.lean`; T `smEvTP`,
   L `smEvLP`); Y11: the step-path agreement `SMInstStepAgreement` proved (`SMInstStep.lean`), with
   the end weight 1 false; open: the instant forms of T and their first theorem, the link from
-  `InstPath` to the step paths of plays.
+  `InstPath` to the step paths of plays. Done: S3SH round 7: the scaled profiles of `levelCEndGAC 1`
+  realised on both domains (`SMScaledReal.lean`, `TickScaledReal.lean`), so the (I6a) refutations
+  hold outright; eight of the nine `…Mono` repairs proved (`SMPowMono*.lean`, `TickPowMono.lean`),
+  `FindingI6aPowerWCCDtEndMono` open; `SMZ2`, `TickZ2` open (the zero power fails (I5a)); the proved
+  trial claims wait for `Trial/Power/LevelCEnd.lean` to move.
 - **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and

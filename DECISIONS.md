@@ -3194,6 +3194,20 @@ as in the sum per event of a play, it is false (`not_smInstStepAgreementPlain`).
 instant forms of T with their first theorem, and the link from `InstPath` to the step paths of
 plays.
 
+**Wave 11, S3SH round 7 (18 December 2026): the (I6a) refutations outright; the repairs with `f`
+increasing.** The scaled profiles of `levelCEndGAC 1` are realised on both domains, for every I
+(`SMScaled.scaledRealisedSM_levelCEndGAC`, `TickScaled.scaledRealised_levelCEndGAC`): the
+profile is built afresh, on the SemiMarkov domain by a wait with a cut clock whose discount weight
+exceeds 1, on the Tick domain by a gadget over coins. So the conditional refutations of (I6a)
+hold outright (`not_findingI6aPowerSM` and five restatements in `Trial/Power/I6Verdicts.lean`).
+Eight of the nine repairs with `f` strictly increasing on `[0, 1]` are proved, through a scaling
+argument (F2 and F3) on gadgets with a sure or random wait (`SMPowMono*.lean`,
+`TickPowMono.lean`). `FindingI6aPowerWCCDtEndMono` stays open: it does not reduce to
+`FindingI6aPowerWCMono`, since `TickFirstTheoremGACPowEnd` fails, and no counter-model is known.
+The zero power fails (I5a) for `levelCEndGAC 1` on both domains, so that counter-model does not
+touch `SMZ2` and `TickZ2`, which stay open. The proved trial claims stay in the trial for now:
+they depend on trial definitions of `Trial/Power/LevelCEnd.lean`.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
