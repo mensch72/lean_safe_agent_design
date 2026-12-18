@@ -380,8 +380,8 @@ second kind of plan Section 5.4, and belong to task 6.4.
 ### 5.2 Questions without a working default (rule 36)
 
 None. Two defaults above are readings of this note rather than wording of the plan; they are
-registered as questions D25 and D26 of class D (settled by the default unless the user objects). Neither blocks the step, since the statements are written for
-every value of the argument.
+registered as questions D25 and D26 of class D (settled by the default unless the user objects).
+Neither blocks the step, since the statements are written for every value of the argument.
 
 - **R1. The modeller's own choices inside the step.** Plan task 2.15 speaks of "the unresolved
   choices"; ruling 18 names ambiguity as what a model does not resolve. If the unresolved movers
