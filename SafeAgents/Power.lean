@@ -27,6 +27,7 @@ import SafeAgents.Power.Axioms.RoundCopy
 import SafeAgents.Power.Axioms.SemiMarkovReadings
 import SafeAgents.Power.Axioms.LevelCDead
 import SafeAgents.Power.Axioms.LevelCEndSat
+import SafeAgents.Power.Axioms.LevelCEndFind
 import SafeAgents.Power.Axioms.Weighted
 import SafeAgents.Power.Axioms.Realise
 import SafeAgents.Power.Axioms.ProfileN
@@ -58,6 +59,7 @@ import SafeAgents.Power.Axioms.FirstLT
 import SafeAgents.Power.Axioms.FirstLRound
 import SafeAgents.Power.Axioms.FirstLNec
 import SafeAgents.Power.Axioms.LimitPTL
+import SafeAgents.Power.Axioms.LimitT4
 import SafeAgents.Power.Axioms.GoalLanding
 import SafeAgents.Power.Axioms.LimitI
 import SafeAgents.Power.Axioms.BasesMin

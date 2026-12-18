@@ -2763,6 +2763,12 @@ verbatim to the library (`SafeAgents/Models/RoundImage.lean`, `Domains/TickModel
 other than the one on the right (`not_gacMinOver_le_profile`); the repair with one profile on both
 sides is proved beside it (`gacMinOver_le_profile_same`, `BasesMin.lean`; ruling 112). Open:
 `IsRound.prod_nextWaypointAt`, expected to fail over a semiring that is not commutative.
+Wave 10 (S3RE): (M3) holds with the steps read at the end of the event as with the old reading
+(`findingC4aC3tEnd`, `findingC4aC3tSMEnd`, `SafeAgents/Power/Axioms/LevelCEndFind.lean`), since the
+counter-situation's events end at start states; the restated claims of the levels I and P follow
+from the claims on the forms and the restated first theorems (`Trial/Power/LevelCEnd.lean`); and
+(T4a) excludes the normalised first form of the level T for every γ_r ∈ (0, 1)
+(`FindingT4aNormFirst`, `SafeAgents/Power/Axioms/LimitT4.lean`), which closes plan task 3.11.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

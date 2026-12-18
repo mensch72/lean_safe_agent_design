@@ -33,6 +33,14 @@ The repair (17 December 2026, S3QG): with the next start state read at the end o
 (`nextLawEnd`, `SafeAgents/Power/Axioms/LevelCEnd.lean`), (C1c), (C2a), (C3-t), (C4-t-End) and
 (C5a-End) are met on both domains (`exists_axiomsC1cC2aC3tC4tC5aEnd_Tick`, `…_SM`,
 `LevelCEndSat.lean`); the claims are restated with it in `Trial/Power/LevelCEnd.lean`, open.
+Wave 10 (18 December 2026): `FindingC4aC3tEnd` and `FindingC4aC3tSMEnd` are proved
+(`findingC4aC3tEnd`, `findingC4aC3tSMEnd`, moved to `SafeAgents/Power/Axioms/LevelCEndFind.lean`):
+the counter-situation of `FindingC4aC3t` (`domQBTimeC`) has events that end at start states
+(`LevelCEndFind.sit_eventsEndAtStart`), so its two states have the same steps on either reading.
+The eighteen restated claims of the levels I and P follow from the claims on the forms
+(`FindingI6aPowerSM`, …, `TickP8Z`) and the restated first theorems (`…_of_powEnd`, `…_of_idEnd`,
+`…_of_powRandEnd`, `Trial/Power/LevelCEnd.lean`); the premises are open. `FindingCRtSMEnd`,
+`FindingCRtTickEnd` and the restated first theorems stay open.
 
 ## 1. The operations
 

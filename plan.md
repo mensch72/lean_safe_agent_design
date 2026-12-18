@@ -4942,7 +4942,9 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   bounded by 2M² ln 2 · (2^M)⁴ · η² for |η| ≤ 1, uniformly in γ_r and the plays, and the
   uncorrected defect is O(γ_r); T, rescaled, tends to the normalised first form; L inherits a
   constant defect c of T as ρc. For the paper's T, the conclusion of (a) or (b) is a hypothesis.
-  Not stated in Lean: that (T4) excludes the normalised first form.
+  That (T4) excludes the normalised first form is proved in wave 10 for every γ_r ∈ (0, 1), in the
+  reading (T4a) of `FindingT4aForms` (`FindingT4aNormFirst`,
+  `SafeAgents/Power/Axioms/LimitT4.lean`); at γ_r = 0 the form ignores an appended entry (`limitT4Mean_zero`). So task 3.11 is done.
   Status: candidate statements. The task is scheduled after the necessity results for GAC and IP
   of task 3.8 (d), whose operations (the product of (I7) and its readings) it uses. The weaker
   forms of the failing axioms that the same review examines (which formulas satisfy each, what
