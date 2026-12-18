@@ -153,7 +153,13 @@ Keep this file current: update it whenever the state changes, and push.
   realised on both domains (`SMScaledReal.lean`, `TickScaledReal.lean`), so the (I6a) refutations
   hold outright; eight of the nine `…Mono` repairs proved (`SMPowMono*.lean`, `TickPowMono.lean`),
   `FindingI6aPowerWCCDtEndMono` open; `SMZ2`, `TickZ2` open (the zero power fails (I5a)); the proved
-  trial claims wait for `Trial/Power/LevelCEnd.lean` to move.
+  trial claims wait for `Trial/Power/LevelCEnd.lean` to move. At the user's request all three agents
+  paused for 120 minutes (19:47 to 21:47 UTC); the resume of S3SG and S3SH was blocked by auto mode
+  and waits for the user. Done: S3SE round 8 (Y11): the instant path is the step path exactly with
+  exposure, constancy and P at the end state (`SMInstPath.lean`); the link with the constancy only
+  false; two instant sums (`SMInstSums.lean`); the first theorem on step plays with the end weight 1
+  proved (`SMInstForms.lean`), with `1/(1 − γ)` and under the instant readings open
+  (`Trial/Power/SMInstClaims.lean`).
 - **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and

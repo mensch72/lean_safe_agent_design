@@ -45,6 +45,7 @@ import Trial.Power.SMFirstPC01
 import Trial.Power.SMLevels
 import Trial.Power.SMFirstPSumWF
 import Trial.Power.SMFirstTEv
+import Trial.Power.SMInstClaims
 import Trial.Power.Shape
 import Trial.Resp.Unfold
 

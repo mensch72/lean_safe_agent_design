@@ -26,7 +26,7 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | `SMFirstTheoremPMean` (new; false on the Round domain), `…PMeanNonneg`, (C01) variants | proved (wave 11), (C01) not used; the hypotheses of each are met (`exists_axiomsPMean`, `SMPMeanC01.exists_axiomsPMeanC01`) | 3.4 | Y7 |
 | `SMFirstTheoremTEvSC` (new): time weight `[d]` | proved (wave 11), via the fresh realisation per event `SMEvRealisationFresh`; the realisation at every start state `SMEvRealisationClaim` false (`not_smEvRealisationClaim`, wave 11) | 3.5 | Y9 |
 | `SMFirstTheoremTEv` (new), without (T8-SC-Ev) | proved (wave 11), the same proof as the claim above; (T8-SC-Ev) not used | 3.5 | Y9 |
-| T under the instant reading | the readings `AxiomT1Inst` to `AxiomT7Inst` (wave 10); the agreement on step paths `SMInstStepAgreement` proved, with the end weight 1 false (wave 11); the instant forms and their first theorem [open] | 3.6 | Y11 |
+| T under the instant reading | the readings `AxiomT1Inst` to `AxiomT7Inst` (wave 10); the agreement on step paths `SMInstStepAgreement` proved, with the end weight 1 false (wave 11); the link to plays false with the constancy only, proved with the exposure (wave 11); the first theorem on step plays with the end weight 1 proved (`smFirstTheoremTStepEnd`), with `1/(1 − γ)` [open] (proved if every step play has the duration 0); under the instant readings [open] | 3.6 | Y11 |
 | `SMFirstTheoremLEv` and its five variants (new) | proved (wave 11), via the abstract core `LCore.forms_pos` and the gadget `SMLGadget.realise`; (L4-SC) and (T8-SC) not used; the hypotheses of all six met together (`exists_axiomsLEvAll`) | 3.7 | Y10 |
 | G0: form of the count, `V_θ`; N2 under (CN6) | proved (wave 11) | 4.3 | J5 |
 | G0: REC holds for the Round forms iff `φ ∝ (f − f(0))^ζ`, `f ∘ F` linear | proved (wave 11) | 4.4 | J6 |
@@ -1010,6 +1010,42 @@ alike. (I5a): the zero power fails it for `levelCEndGAC 1` on both domains
 (`SMScaled.not_axiomI5aSM_zeroI`, `TickScaled.not_axiomI5aTick_zeroI`; the profiles `{1/4, 1/2}`
 and `{1/8, 5/8}`), so the counter-model does not touch `SMZ2`, `TickZ2` and their restatements,
 which stay open.
+
+**Status (18 December 2026, wave 11; the instant path of a play and the instant forms of T, ruling
+112).** Library `SafeAgents/Power/Axioms/SMInstPath.lean`: for an admissible timed situation and a
+play with the event pairs `qs ++ [(y, 1)]`, the instant path is `stepPath qs y` exactly when every
+age before the end is exposed by some split (`TimedSit.StepExposed`), every split shows at each age
+P at the last start state at or before that age (`TimedSit.StepConstant`), and P at the end state is
+`y` (`TimedSit.instPath_stepPath_iff`). The end state lies inside the last event, at the time of the
+last start state (`TimedSit.time_endState`), and need not be a start state. So the link of 3.6 with
+the constancy only, `SMInstPathStepClaim`, is false (`not_smInstPathStepClaim`): the chain
+`SMEvChain.sit` of length 0 ends its play at `z`, and an aggregate that tells the terminal states
+apart (`terminalPP`) is 0 at `x 0` and 1 at `z`. With P at the end state added,
+`SMInstPathStepEndClaim` is equivalent to the exposure of every age of every play by some split
+(`SMSplitExposure`, `smInstPathStepEndClaim_iff`), and open: the library constructs no split. With
+the exposure as well it holds (`SMInstPathStepExposed`, `smInstPathStepExposed`). Library
+`SafeAgents/Power/Axioms/SMInstSums.lean`: the two readings of the end are `instSum` (`ln(1/γ)
+∫_0^∞`, the end weight `1/(1 − γ)`) and `instEndSum` (`ln(1/γ)/(1 − γ) ∫_0^(D+1)`, the end value
+held one unit of time after the duration `D`, the end weight 1); both are `2^(−η y)` on a play with
+one start state. On a step path the second is the sum per event of its pairs (`instEndSum_stepPath`)
+and the first is that sum with the segments scaled by `1 − γ` (`instSum_stepPath`); they agree when
+the durations are 0, and the first is smaller once one is positive (`instSum_lt_instEndSum`).
+Library `SafeAgents/Power/Axioms/SMInstForms.lean`: step plays (`SMTPAtStep`, the plays whose
+instant path is the step path of their event pairs) and the forms on step plays and on all plays
+with an instant path, for both end weights (`SMTPSecondFormStep` to `SMTPThirdFormInstEnd`; the
+latter give the former, `smTPStepForms_of_inst`). With the end weight 1 the first theorem on step
+plays follows from the one per event: `SMFirstTheoremTStepEnd`, proved (`smFirstTheoremTStepEnd`).
+With the end weight `1/(1 − γ)`, `SMFirstTheoremTStep` is open. With the parameters of the form with
+the end weight 1 it holds exactly when every step play has the duration 0 (`SMStepZero`,
+`smTPStepSum_iff`), and under `SMStepZero` it is proved (`SMFirstTheoremTStepZero`,
+`smFirstTheoremTStepZero`); a step play of a positive duration needs splits that expose every age
+before its end. Under the instant readings, `SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` are
+open. Their hypotheses are those of `SMFirstTheoremTEv` on C, I and P, `AxiomT1Inst` to
+`AxiomT7Inst` without (T4a), and (T8-S). The library realises instant paths only on plays of the
+duration 0, where the path is constant from the start (`TimedSit.instPath_of_dur_zero`). The open
+claims (`SMInstPathStepEndClaim`, `SMSplitExposure`, `SMFirstTheoremTStep`, `SMFirstTheoremTInst`,
+`SMFirstTheoremTInstEnd`) and `smInstPathStepEndClaim_iff` are stated in the trial
+`Trial/Power/SMInstClaims.lean`.
 
 ## 7. Points for the user
 

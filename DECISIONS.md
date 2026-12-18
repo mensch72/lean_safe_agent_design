@@ -3208,6 +3208,25 @@ The zero power fails (I5a) for `levelCEndGAC 1` on both domains, so that counter
 touch `SMZ2` and `TickZ2`, which stay open. The proved trial claims stay in the trial for now:
 they depend on trial definitions of `Trial/Power/LevelCEnd.lean`.
 
+**Wave 11, S3SE round 8 (18 December 2026): the instant path of a play and the instant forms of
+T (step Y11).** For an admissible situation and a play with the event pairs `qs ++ [(y, 1)]`, the
+instant path is the step path exactly when every age before the end is exposed by a split, every
+split shows P at the last start state, and P at the end state is `y`
+(`TimedSit.instPath_stepPath_iff`). The note's link with the constancy only is false
+(`not_smInstPathStepClaim`: a play can end at a terminal state that is not a start state); with
+P at the end state it is equivalent to the exposure of every age by some split, open; with the
+exposure as well it holds. Of the two instant sums, the one with the end weight 1 equals the sum
+per event on step paths, and the one with the end weight `1/(1 − γ)` is strictly smaller once a
+duration is positive. So the first theorem on step plays with the end weight 1 follows from the
+one per event (`smFirstTheoremTStepEnd`); with `1/(1 − γ)` it is open and holds when every step
+play has the duration 0; under the instant readings both end weights are open, since the library
+realises instant paths only on plays of the duration 0. At the merge the five open claims and the
+equivalence moved from the library to the trial (`Trial/Power/SMInstClaims.lean`): open claims
+stay in the trial until they are settled. Observation of S3SE, not a claim: `SplitOf` ties the
+humans of a split to the original only through the law of the start time and admissibility, not
+through their goals, so `InstPath` asks splits with other goals to agree on P, which may be
+stronger than meant.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
