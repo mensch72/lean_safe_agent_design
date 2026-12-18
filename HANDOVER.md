@@ -31,28 +31,28 @@ Keep this file current: update it whenever the state changes, and push.
   specification first; S3QF, the note `notes/phase-a-g-semimarkov.md` (step (g) and the SemiMarkov
   statements); added later, S3QG, the repair of the level-C readings at dead ends (private brief
   `brief-s3qg.md`). Agents do not commit in the public repository; the main session gates, commits
-  and updates the registers per report. After a usage-limit stop, resume each agent by message once the
-  limit resets. Done: S3QF, the note `notes/phase-a-g-semimarkov.md` (by hand; 21 Lean steps, about
-  6,000 lines; critical path Y2, Y4, Y6, Y7, Y9, Y10; expected to fail: `SMFirstTheoremTEv` without
-  (T8-SC-Ev), and the additivity of I over products on 𝒟₀; `SMFirstTheoremPMean` expected to hold,
-  unlike on Round). Its two points need no ruling (DECISIONS, after ruling 112). S3QE, task 3.5:
-  `notes/goals.md`; the special goal types and the landing bound (`Models/GoalTypes.lean`);
+  and updates the registers per report. After a usage-limit stop, resume each agent by message once
+  the limit resets. Done: S3QF, the note `notes/phase-a-g-semimarkov.md` (by hand; 21 Lean steps,
+  about 6,000 lines; critical path Y2, Y4, Y6, Y7, Y9, Y10; expected to fail: `SMFirstTheoremTEv`
+  without (T8-SC-Ev), and the additivity of I over products on 𝒟₀; `SMFirstTheoremPMean` expected to
+  hold, unlike on Round). Its two points need no ruling (DECISIONS, after ruling 112). S3QE, task
+  3.5: `notes/goals.md`; the special goal types and the landing bound (`Models/GoalTypes.lean`);
   capability at most volume under it at every resolution (`Power/Axioms/GoalLanding.lean`); an
   example attaining the bound (`Trial/Models/GoalExamples.lean`). S3QD: task 3.11 (d), (e) proved
   (`Power/Axioms/LimitPTL.lean`, `Trial/Power/LimitPTL.lean`; with two or more humans P is strictly
   superadditive wherever every `I_h` adds); the gap of wave 8 closed (`firstLNecPaper_hyps`,
   `Trial/Power/Axioms/FirstLNecPaper.lean`). S3QA: on the Tick domain and the timed part of the
-  SemiMarkov domain no object meets (C1c), (C2a), (C5a) (`LevelCDead.lean`; `nextLaw` reads an
-  event that ends at a terminal non-start state as staying put), so 25 claims of
-  `LevelCSelection.lean`, `SMFirstTheoremGAC` and `TickFirstTheoremGAC` hold emptily and
-  `FindingCDtTickNotPow` is false; repair beside, without a ruling (DECISIONS, wave 9): agent
-  S3QG. S3QC: task 3.11 (a) to (c) proved on `RoundModel.prodStay` (`Power/Axioms/LimitI.lean`,
-  `Trial/Power/LimitI.lean`); one statement of (c) false as stated (`limitI_swap`), repaired beside.
-  So task 3.11 is done, except that (T4) excludes the normalised first form ([by hand]). S3QG: the
-  repaired level C (`nextLawEnd`, `Power/Axioms/LevelCEnd.lean`) is met on both domains
-  (`exists_axiomsC1cC2aC3tC4tC5aEnd_Tick`, `…_SM`, `LevelCEndSat.lean`); 29 claims restated with it
-  (`Trial/Power/LevelCEnd.lean`, open). To do once S3QB is done: the status lines of
-  `TickFirstTheoremGAC`, `SMFirstTheoremGAC` (proved emptily, `Trial/Power/LevelCEnd.lean`).
+  SemiMarkov domain no object meets (C1c), (C2a), (C5a) (`LevelCDead.lean`; `nextLaw` reads an event
+  that ends at a terminal non-start state as staying put), so 25 claims of `LevelCSelection.lean`,
+  `SMFirstTheoremGAC` and `TickFirstTheoremGAC` hold emptily and `FindingCDtTickNotPow` is false;
+  repair beside, without a ruling (DECISIONS, wave 9): agent S3QG. S3QC: task 3.11 (a) to (c) proved
+  on `RoundModel.prodStay` (`Power/Axioms/LimitI.lean`, `Trial/Power/LimitI.lean`); one statement of
+  (c) false as stated (`limitI_swap`), repaired beside. So task 3.11 is done, except that (T4)
+  excludes the normalised first form ([by hand]). S3QG: the repaired level C (`nextLawEnd`,
+  `Power/Axioms/LevelCEnd.lean`) is met on both domains (`exists_axiomsC1cC2aC3tC4tC5aEnd_Tick`,
+  `…_SM`, `LevelCEndSat.lean`); 29 claims restated with it (`Trial/Power/LevelCEnd.lean`, open). To
+  do once S3QB is done: the status lines of `TickFirstTheoremGAC`, `SMFirstTheoremGAC` (proved
+  emptily, `Trial/Power/LevelCEnd.lean`).
 - **Wave 8 of Phase A** (17 December 2026; private briefs `drafts/briefs-2026-12-17/wave8-common.md`
   and `brief-s3pj.md`, `brief-s3pk.md`, `brief-s3pl.md`, `brief-s3pw.md`; progress private
   `drafts/task-s3pj/` to `task-s3pw/`). Done: S3PK, X10T (`2512ef7`): the hypotheses on `L` give
