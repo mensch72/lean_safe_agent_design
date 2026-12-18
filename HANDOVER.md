@@ -47,7 +47,7 @@ example). Their unfinished public files (`Trial/Resp/`, `Trial/Levels/`, Section
 `notes/responsibility-bridge.md`) stay untracked or uncommitted, backed up in private
 `drafts/task-2.3/wip/` and `drafts/task-2.9/wip/`; `sorry` then: `Embed` 7, `Examples` 1,
 `Hierarchy` 2. Both were resumed with SendMessage on 18 December at about 10:35 UTC. Agent (5)
-(`a5abec1b681ad4bf3`, tasks 2.5/2.6/2.10) is still held back until these two are done. The hourly
+(`a5abec1b681ad4bf3`, tasks 2.5/2.6/2.10, the specification) was resumed at about 11:25 UTC. The hourly
 check-in task (`trig_01JV2N5RXe5dEhruy59FE5FU`) kept firing meanwhile; deleting it is left to the
 user.
 
