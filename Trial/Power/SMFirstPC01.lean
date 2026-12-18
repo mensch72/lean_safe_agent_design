@@ -1,5 +1,6 @@
 import Trial.Power.SMLevels
 import SafeAgents.Power.Axioms.SMFirstIP
+import SafeAgents.Power.Axioms.SMFirstPOneClaim
 
 /-!
 # Trial: the first theorems of the level P on the SemiMarkov domain with (C01) (wave 11)
@@ -10,40 +11,23 @@ capability in `[0, 1]` on the whole domain) of `SMFirstTheoremPOne`, `SMFirstThe
 (`Trial/Power/SMLevels.lean`), beside them (ruling 112).  Each follows from its claim
 (`smFirstTheoremPOneC01_of` and the like) [proved].
 
-All are open, as the claims.  The leak `SMLeak.leakC`, which refutes the first theorems of the
-level I, does not reach these conclusions: they relate the aggregate to the realised individual
-powers, not to the capabilities.  The proofs of the Round domain carry [a sketch], given static
-race products: (I7-S), (P8-S), (P5-S) and (P5-SC) speak only of admissible race products
-(`StaticPairSM`, `ParAdm`), and the library constructs none yet; `SMFirstTheoremPSum` and the
-weighted claim need in addition the bystanders of (P4a).  With (C01) the level I has the
-separable form (`smFirstTheoremIPSepC01`) and, given static multiples, the logarithmic form
-(`smFirstTheoremIPC01Static`).
+`SMFirstTheoremPOneC01` is proved, with `SMFirstTheoremPOne` (`smFirstTheoremPOneC01`,
+`SafeAgents/Power/Axioms/SMFirstPOneClaim.lean`; (C01) is not used).  The others are open, as
+the claims.  The leak `SMLeak.leakC`, which refutes the first theorems of the level I, does not
+reach these conclusions: they relate the aggregate to the realised individual powers, not to the
+capabilities.  The library now has admissible static race products (`SMIPC01.race_staticPair`,
+`SMIPC01.racePair`) and, without (C01), the logarithmic form of the level I on the filled
+profiles (`SMIPC01.logForm_filled`); the claims with several humans need in addition
+realisations of profiles of several humans, and `SMFirstTheoremPSum` and the weighted claim the
+bystanders of (P4a).
 -/
 
 namespace SafeAgents
 
-/-- **One counted human, with (C01)** (ruling 112, a variant of `SMFirstTheoremPOne`).
-**Status**: [open]; follows from `SMFirstTheoremPOne` (`smFirstTheoremPOneC01_of`); a proof needs
-static race products, which the library does not construct.
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
-and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and
-aggregate `P` over ℝ, the hypotheses are those of `SMFirstTheoremPOne` and (C01).
-
-The result is that proposition: under them, `P = κ I` with `κ > 0` on the realised profiles of
-one human. -/
-def SMFirstTheoremPOneC01 : Prop :=
-  QuasiArithRepSeq → QuasiArithRepLottery → AdditiveOuter →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomC01SM C →
-    AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I → AxiomI7SSM I →
-    AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P →
-    ∃ κ : ℝ, 0 < κ ∧ ∀ x v : ℝ, SMPPAt I P {x} v → v = κ * x
-
 /-- **The log-sum form of the aggregate, with (C01)** (ruling 112, a variant of
 `SMFirstTheoremPSum`). **Status**: [open]; follows from `SMFirstTheoremPSum`
-(`smFirstTheoremPSumC01_of`); a proof needs static race products and the bystanders of (P4a).
+(`smFirstTheoremPSumC01_of`); a proof needs realisations of several humans and the bystanders
+of (P4a).
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
 and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and
@@ -62,7 +46,7 @@ def SMFirstTheoremPSumC01 : Prop :=
 
 /-- **The log-mean form of the aggregate, with (C01)** (ruling 112, a variant of
 `SMFirstTheoremPMean`). **Status**: [open]; follows from `SMFirstTheoremPMean`
-(`smFirstTheoremPMeanC01_of`); a proof needs static race products.
+(`smFirstTheoremPMeanC01_of`); a proof needs realisations of several humans.
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
 and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and
@@ -81,7 +65,7 @@ def SMFirstTheoremPMeanC01 : Prop :=
 
 /-- **The log-mean form with a witness `x₁ ≥ 0` of (P7a), with (C01)** (ruling 112, a variant of
 `SMFirstTheoremPMeanNonneg`). **Status**: [open]; follows from `SMFirstTheoremPMeanNonneg`
-(`smFirstTheoremPMeanNonnegC01_of`); a proof needs static race products.
+(`smFirstTheoremPMeanNonnegC01_of`); a proof needs realisations of several humans.
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
 and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and
@@ -100,8 +84,8 @@ def SMFirstTheoremPMeanNonnegC01 : Prop :=
 
 /-- **The weighted log-sum form with the scaling of the weights, with (C01)** (ruling 112, a
 variant of `SMFirstTheoremPWeightedScale`). **Status**: [open]; follows from
-`SMFirstTheoremPWeightedScale` (`smFirstTheoremPWeightedScaleC01_of`); a proof needs static race
-products and the bystanders of (P4a).
+`SMFirstTheoremPWeightedScale` (`smFirstTheoremPWeightedScaleC01_of`); a proof needs
+realisations of several humans and the bystanders of (P4a).
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
 and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and

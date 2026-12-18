@@ -4,12 +4,13 @@ import SafeAgents.Power.Axioms.SMIPC01
 /-!
 # Trial: the first theorem of the level I with (C01), from static multiples (wave 11)
 
-`SMFirstTheoremIPC01` (`Trial/Power/SMFirstIP.lean`) [open] follows from its variant
+`SMFirstTheoremIPC01` (`SafeAgents/Power/Axioms/SMIPC01LogClaim.lean`) follows from its variant
 `SMFirstTheoremIPC01Static` [proved] (`SafeAgents/Power/Axioms/SMIPC01.lean`) as soon as every
 pair of objects that meets its hypotheses has static multiples (`SMStaticMultiples`):
-`smFirstTheoremIPC01_of_staticMultiples` [proved].  The library constructs no admissible race
-product (`ParAdm`); a static situation with `k` goals that hold at its state, raced with the
-gadget `SMIPC01.sit`, would realise `k • m` [a sketch], and with it the claim.
+`smFirstTheoremIPC01_of_staticMultiples` [proved].  The static multiples are now built in the
+library (`smStaticMultiples`, `SafeAgents/Power/Axioms/SMIPC01Race.lean`: the static situation
+`SMIPC01.stat k` raced with the gadget `SMIPC01.sit` realises `k • m`), and the claim is proved
+there directly (`smFirstTheoremIPC01`, `SafeAgents/Power/Axioms/SMIPC01LogClaim.lean`).
 -/
 
 namespace SafeAgents

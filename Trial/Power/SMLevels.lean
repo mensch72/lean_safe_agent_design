@@ -2,6 +2,7 @@ import SafeAgents.Axiomatics.Classical
 import SafeAgents.Power.Axioms.LevelCEnd
 import SafeAgents.Power.Axioms.SMLevelsT
 import SafeAgents.Power.Axioms.Weighted
+import SafeAgents.Power.Axioms.SMFirstPOneClaim
 
 /-!
 # Trial: the first theorems of the levels I, P, T and L on the SemiMarkov domain (wave 10)
@@ -22,16 +23,17 @@ arguments (rule 8a).
 
 ## What is here
 
-All claims are open: `SMFirstTheoremIPSep`, `SMFirstTheoremIP`, `SMFirstTheoremPOne`,
-`SMFirstTheoremPSum`, `SMFirstTheoremPMean`, `SMFirstTheoremPMeanNonneg`, `SMFirstTheoremPWeighted`
-(refuted up to (P4a) for the objects of `SafeAgents/Power/Axioms/SMSuffP.lean`,
-`not_smFirstTheoremPWeighted_of_P4a` in `Trial/Power/SMCounter.lean`) with the repair
-`SMFirstTheoremPWeightedScale`, `SMFirstTheoremTEvSC`, `SMFirstTheoremTEv` (expected to hold [a
-sketch]: unlike on the Round domain, (T8-S) forces a linear outer function, `linear_of_shift_logb`)
-and the six `SMFirstTheoremLEv…`. At levels T and L the compositions
-(T8-S), (T8-SC), (L4-SC) and (L5-S) are read with a static second component, as on the Round
-domain; the note names the race readings `AxiomT8wEv` and `AxiomL5wEv`, which stand beside them.
--/
+`SMFirstTheoremPOne` was proved and moved verbatim to
+`SafeAgents/Power/Axioms/SMFirstPOneClaim.lean` (wave 11, S3SH). All other claims are open:
+`SMFirstTheoremIPSep`, `SMFirstTheoremIP`, `SMFirstTheoremPSum`, `SMFirstTheoremPMean`,
+`SMFirstTheoremPMeanNonneg`, `SMFirstTheoremPWeighted` (refuted up to (P4a) for the objects of
+`SafeAgents/Power/Axioms/SMSuffP.lean`, `not_smFirstTheoremPWeighted_of_P4a` in
+`Trial/Power/SMCounter.lean`) with the repair `SMFirstTheoremPWeightedScale`, `SMFirstTheoremTEvSC`,
+`SMFirstTheoremTEv` (expected to hold [a sketch]: unlike on the Round domain, (T8-S) forces a linear
+outer function, `linear_of_shift_logb`) and the six `SMFirstTheoremLEv…`. At levels T and L the
+compositions (T8-S), (T8-SC), (L4-SC) and (L5-S) are read with a static second component, as on the
+Round domain; the note names the race readings `AxiomT8wEv` and `AxiomL5wEv`, which stand beside
+them. -/
 
 namespace SafeAgents
 
@@ -64,10 +66,10 @@ def SMFirstTheoremIPSep : Prop :=
 /-- **The first theorem of the level I on the SemiMarkov domain** (the restatement of
 `FirstTheoremIPRound`; `notes/phase-a-g-semimarkov.md`, Section 3.3). **Status**: false under its
 named hypotheses (`not_smFirstTheoremIP`, `Trial/Power/SMFirstIP.lean`, wave 11), as
-`SMFirstTheoremIPSep`; the repair with (C01) is `SMFirstTheoremIPC01` [open; proved with static
-multiples as a further hypothesis, `smFirstTheoremIPC01Static`, wave 11]. The sketch read only the
-timed part: the steps P6 to P9 of `firstTheoremIP7S` on profiles that need not contain a 1; with
-(I5a) the convexity holds on the whole `[0, 1]` (the printed form), not only on the realised
+`SMFirstTheoremIPSep`; the repair with (C01) is `SMFirstTheoremIPC01`, proved
+(`smFirstTheoremIPC01`, `SafeAgents/Power/Axioms/SMIPC01LogClaim.lean`, wave 11). The sketch read
+only the timed part: the steps P6 to P9 of `firstTheoremIP7S` on profiles that need not contain a 1;
+with (I5a) the convexity holds on the whole `[0, 1]` (the printed form), not only on the realised
 `[0, c]` as on the Round domain (`IPLogFormConvexRealised`).
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
@@ -84,25 +86,6 @@ def SMFirstTheoremIP : Prop :=
     SMIPLogForm C I ∧ (AxiomI5aSM C I → SMIPLogFormConvex C I)
 
 /-! ### Level P -/
-
-/-- **One counted human on the SemiMarkov domain** (the restatement of `FirstTheoremPOne`;
-`notes/phase-a-g-semimarkov.md`, Section 3.4). **Status**: [open]; expected to hold [a sketch]:
-the proof of `firstTheoremPOne` carries, from `SMFirstTheoremIP`.
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
-and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and
-aggregate `P` over ℝ, the hypotheses are those of `SMFirstTheoremIP` and (P1a), (P2a) and (P8-S)
-with unit weights.
-
-The result is that proposition: under them, `P = κ I` with `κ > 0` on the realised profiles of
-one human. -/
-def SMFirstTheoremPOne : Prop :=
-  QuasiArithRepSeq → QuasiArithRepLottery → AdditiveOuter →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I → AxiomI7SSM I →
-    AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P →
-    ∃ κ : ℝ, 0 < κ ∧ ∀ x v : ℝ, SMPPAt I P {x} v → v = κ * x
 
 /-- **The log-sum form of the aggregate on the SemiMarkov domain** (the restatement of
 `FirstTheoremPRoundSum`; `notes/phase-a-g-semimarkov.md`, Section 3.4). **Status**: [open];

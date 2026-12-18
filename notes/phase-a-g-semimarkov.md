@@ -19,9 +19,10 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 |---|---|---|---|
 | `SMFirstTheoremGAC` (S4), existing claim | expected to hold [a sketch] | 3.2 | Y4 |
 | `SMFirstTheoremIPSep` (new): separable, without (I7-S) | false (wave 11); repair with (C01) proved (wave 11) | 3.3 | Y6 |
-| `SMFirstTheoremIP` (new): log form, (I5a) as printed | false (wave 11); repair with (C01) [open], proved with static multiples | 3.3 | Y6 |
+| `SMFirstTheoremIP` (new): log form, (I5a) as printed | false (wave 11); repair with (C01) proved (wave 11), by static race products | 3.3 | Y6 |
 | `FindingI6aPowerSM`, `FindingI6dPowerSM` (existing) | false (wave 11; I6a given a premise [by hand]); repairs with `f` increasing [open] | 3.3 | Y6 |
-| `SMFirstTheoremPSum` (new), weighted variant beside it | expected to hold [a sketch]; (C01) variants of the five P claims stated (wave 11), open | 3.4 | Y7 |
+| `SMFirstTheoremPOne` (new), one counted human, and its (C01) variant | proved (wave 11), (C01) not used | 3.4 | Y7 |
+| `SMFirstTheoremPSum` (new), weighted variant beside it | expected to hold [a sketch]; (C01) variants stated (wave 11), open; need realisations of several humans and the (P4a) bystanders | 3.4 | Y7 |
 | `SMFirstTheoremPMean` (new; false on the Round domain) | expected to hold [a sketch] | 3.4 | Y7 |
 | `SMFirstTheoremTEvSC` (new): time weight `[d]` | weight [by hand]; rest [a sketch] | 3.5 | Y9 |
 | `SMFirstTheoremTEv` (new), without (T8-SC-Ev) | expected to hold [a sketch] (wave 11) | 3.5 | Y9 |
@@ -736,6 +737,29 @@ is stated and open. The root term scaled by `w(s)^(1−ζ)` (`scaledWeightCount`
 `RootWeightSplit`) is N2 with equal masses `p₀` (`scaledWeightCount_unit`,
 `scaledWeightCount_compat`). For `ζ ≠ 1` its count depends on the mass of the state itself, so it
 is not REC on the triples (`not_scaledWeightCount_cw1`).
+
+**Status (18 December 2026, wave 11; static race products, Y7).** Admissible static race
+products are built (`SafeAgents/Power/Axioms/SMIPC01Race.lean`): the gadget of
+`SMIPC01Gadget.lean` raced with a static situation `SMIPC01.stat k` (one state, `k` goals that
+hold there, no events, so every move of the product is a move of the gadget and the fresh pairs
+are start states); `SMIPC01.race_parAdm`, `SMIPC01.race_staticPair`. Every capability object with
+`SMGACForm` and values in `[0, 1]` on the timed part has static multiples
+(`smStaticMultiples`), so `SMFirstTheoremIPC01` is proved (`smFirstTheoremIPC01`,
+`SafeAgents/Power/Axioms/SMIPC01LogClaim.lean`, moved from the trial with its statement
+unchanged; the module enters `SafeAgents/Power.lean` once the trial copy is gone). Without (C01)
+the level I has the logarithmic form on the filled profiles, those of the timed part included
+(`SMIPC01.logForm_filled`, `SafeAgents/Power/Axioms/SMFirstPOne.lean`). Y7: `SMFirstTheoremPOne`
+is proved, and with it its variant with (C01), which is not used (`smFirstTheoremPOne`,
+`smFirstTheoremPOneC01`, `SafeAgents/Power/Axioms/SMFirstPOneClaim.lean`, moved likewise): the
+gadget realises every real power of one human, the static pair `SMIPC01.racePair` with (I7-S),
+(P8-S) and (P1a) gives `F (x + λ ld k) = F x + F (λ ld k)` for the aggregate `F` of one human, and
+(P2a) with the shift lemma on the whole line (`shift_linear_line`) makes `F` linear
+(`SMIPC01.one_linear`). `…PSum`, `…PMean`, `…PMeanNonneg`, `…PWeightedScale` and their variants
+with (C01) stay open: they need realisations of profiles of several humans on the SemiMarkov
+domain (the gadget has one counted human, and the race product counts those of its first
+component only), and `…PSum` and the weighted claim the bystanders of (P4a); `AxiomP4aSM` asks
+no laws of the models (`SemiMarkovModel.addHuman`), and whether any aggregate meets it is open
+(`AxiomP4aSMWF` is met by `smWLogSumPP`, `SMSuffP4.lean`).
 
 ## 7. Points for the user
 

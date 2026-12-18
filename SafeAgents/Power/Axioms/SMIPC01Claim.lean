@@ -4,10 +4,7 @@ import SafeAgents.Power.Axioms.SMIPC01
 # The claim `SMFirstTheoremIPSepC01`, proved
 
 The repair `SMFirstTheoremIPSepC01` of `Trial/Power/SMFirstIP.lean` (ruling 112), moved here with
-its statement unchanged, and its proof `smFirstTheoremIPSepC01`; the argument is in
-`SMIPC01.lean`.  This module stays outside `SafeAgents/Power.lean` while the trial copy exists:
-`Audit/Sketch.lean` imports both the library and that trial file, and the two copies have the
-same name.
+its statement unchanged, and its proof `smFirstTheoremIPSepC01`; the argument is in `SMIPC01.lean`.
 -/
 
 namespace SafeAgents

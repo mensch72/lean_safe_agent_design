@@ -25,8 +25,8 @@ profile (`SMIPC01.realised_of_fill`).
   `x'` on `[0, 1]` (`SMIPC01.levelOne_lt_iff`).
 * **Every filled profile** (`SMIPC01.phi_lt_iff`): pad `m` and `m'` with zeros to one size, with
   at least one 0 each ((I4b)); (I3a) with that 0 replaced by 1 moves the comparison to level one.
-  So `Φ(m) < Φ(m') ↔ Σ f(m) < Σ f(m')`.  This step replaces P4 to P8 of `firstTheoremIP7S`, which
-  need (I7-S): here the profiles need not contain a 1.
+  So `Φ(m) < Φ(m') ↔ Σ f(m) < Σ f(m')`.  This step does the work of P4 to P8 of
+  `firstTheoremIP7S`, which need (I7-S): here the profiles need not contain a 1.
 * **The outer function** `F(u) = Φ(m)` for any filled `m` with `Σ f(m) = u`: well defined and
   strictly increasing on `(0, ∞)` by the comparison, continuous by the continuity of (I2a) at
   the profiles `replicate N c` (`SMIPC01.separable_of_fill`).
@@ -36,8 +36,9 @@ profile (`SMIPC01.realised_of_fill`).
   those of the timed part; the leak (`SMLeak.leakC`) adds profiles outside `[0, 1]` only.
 * **The logarithmic form** (`smFirstTheoremIPC01Static`): (I7-S) at the static multiples gives
   `F (k u) = F u + F k`, and Q3 the logarithm (`SMIPC01.logForm_of_static`); with (I5a) the
-  transfers make `φ` strictly convex on `[0, 1]` (F7).  The library constructs no admissible race
-  product (`ParAdm`), so `SMFirstTheoremIPC01` itself stays open.
+  transfers make `φ` strictly convex on `[0, 1]` (F7).  Admissible static race products supply the
+  static multiples (`smStaticMultiples`, `SMIPC01Race.lean`), and with them
+  `SMFirstTheoremIPC01` is proved (`smFirstTheoremIPC01`, `SMIPC01LogClaim.lean`).
 -/
 
 namespace SafeAgents
@@ -885,7 +886,8 @@ end SMIPC01
 on `[0, 1]` with a positive entry and every `k ≥ 1`, a static pair (`StaticPairSM`) with a counted
 human `h` has at `x₁` the power of a realisation of `m`, for `μ h` at `x₂` that of a realisation
 of `k` ones, and at `(x₁, x₂, fresh)` in the race product that of a realisation of `k • m` (each
-entry `k` times).  The library constructs no admissible race product (`ParAdm`) yet.
+entry `k` times).  Every capability object with the form `SMGACForm` and values in `[0, 1]` on
+the timed part has them (`smStaticMultiples`, `SMIPC01Race.lean`).
 
 * `C`: the capability object over ℝ
 * `I`: the individual power object over ℝ

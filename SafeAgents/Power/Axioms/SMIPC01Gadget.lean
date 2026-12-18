@@ -470,13 +470,12 @@ theorem exists_lower {n : ℕ} (y : Fin n → ℝ) (hy : ∀ j, y j ∈ Set.Icc 
   · have := hle j hj
     linarith
 
-/-- **The gadget realises every profile in `[0, 1]ⁿ` with a positive entry**, for a capability
-object with the form `SMGACForm` whose values on the timed part lie in `[0, 1]`: at `root` of
-`sit (spec q D) n (tgt pos)`, with `c = a^D` below every positive `f (p j)` and
-`q j = (f (p j) − c)/(1 − c)`, the goal `j` has the capability `p j`.
+/-- **The gadget realises every profile in `[0, 1]ⁿ` with a positive entry, the situation
+shown**, for a capability object with the form `SMGACForm` whose values on the timed part lie in
+`[0, 1]`: at `root` of `sit (spec q D) n (tgt pos)`, with `c = a^D` below every positive
+`f (p j)` and `q j = (f (p j) − c)/(1 − c)`, the goal `j` has the capability `p j`.
 
 * `C`: the capability object (implicit)
-* `I`: the individual power object
 * `hF`: `C` has the form `SMGACForm`
 * `hmem`: `C` lies in `[0, 1]` at the start states of the admissible timed situations
 * `n`: the number of entries (implicit)
@@ -484,12 +483,16 @@ object with the form `SMGACForm` whose values on the timed part lie in `[0, 1]`:
 * `hp`: every entry lies in `[0, 1]`
 * `hpos`: some entry is positive
 
-The result is `∃ v, SMLeak.SMIPAtTimed C I (Finset.univ.val.map p) v`. -/
-theorem realise {C : GACObject ℝ} (I : IPObject ℝ) (hF : SMGACForm C)
+The result is the existence of biases `q`, a duration `D` and marks `pos` such that
+`spec q D` meets its laws, one target `tgt pos j₀` contains every state `goal b` and `dead b`,
+and the goal `j` has the capability `p j` at `root` of `sit (spec q D) n (tgt pos)`. -/
+theorem realise_sit {C : GACObject ℝ} (hF : SMGACForm C)
     (hmem : ∀ (σ : TimedSit ℝ) (h : σ.S.M) (g : σ.Γ) (x : σ.X), σ.Adm → σ.IsGoal h g →
       σ.start x = true → σ.capv C h g x ∈ Set.Icc (0 : ℝ) 1)
     {n : ℕ} (p : Fin n → ℝ) (hp : ∀ j, p j ∈ Set.Icc (0 : ℝ) 1) (hpos : ∃ j, 0 < p j) :
-    ∃ v, SMLeak.SMIPAtTimed C I (Finset.univ.val.map p) v := by
+    ∃ (q : Fin n → ℝ) (D : ℝ) (pos : Fin n → Bool), (spec q D).WF ∧
+      (∃ j₀, ∀ b, tgt pos j₀ (St.goal b) = true ∧ tgt pos j₀ (St.dead b) = true) ∧
+      ∀ j, (sit (spec q D) n (tgt pos)).capv C Mv.human j St.root = p j := by
   classical
   obtain ⟨f, a, -, hfm, hf0, hf1, ha0, ha1, hform⟩ := hF
   have h0m : (0 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
@@ -574,8 +577,30 @@ theorem realise {C : GACObject ℝ} (I : IPObject ℝ) (hF : SMGACForm C)
         simp [spec, tgt, hpj]
       rw [hp0]
       exact hfm.injOn hcm h0m hz
-  refine ⟨_, σ, Mv.human, St.root, List.finRange n, tgt pos, fun _ => 1, hA,
-    List.mem_singleton.2 rfl, rfl, List.nodup_finRange n, rfl, ?_, rfl⟩
+  exact ⟨q, D, pos, spec_wf hq hD0, ⟨j₀, fun b => by simp [tgt, hpos_def, hj₀]⟩, hcap⟩
+
+/-- **The gadget realises every profile in `[0, 1]ⁿ` with a positive entry**, for a capability
+object with the form `SMGACForm` whose values on the timed part lie in `[0, 1]`: at `root` of
+`sit (spec q D) n (tgt pos)` (`realise_sit`), the goal `j` has the capability `p j`.
+
+* `C`: the capability object (implicit)
+* `I`: the individual power object
+* `hF`: `C` has the form `SMGACForm`
+* `hmem`: `C` lies in `[0, 1]` at the start states of the admissible timed situations
+* `n`: the number of entries (implicit)
+* `p`: the entries
+* `hp`: every entry lies in `[0, 1]`
+* `hpos`: some entry is positive
+
+The result is `∃ v, SMLeak.SMIPAtTimed C I (Finset.univ.val.map p) v`. -/
+theorem realise {C : GACObject ℝ} (I : IPObject ℝ) (hF : SMGACForm C)
+    (hmem : ∀ (σ : TimedSit ℝ) (h : σ.S.M) (g : σ.Γ) (x : σ.X), σ.Adm → σ.IsGoal h g →
+      σ.start x = true → σ.capv C h g x ∈ Set.Icc (0 : ℝ) 1)
+    {n : ℕ} (p : Fin n → ℝ) (hp : ∀ j, p j ∈ Set.Icc (0 : ℝ) 1) (hpos : ∃ j, 0 < p j) :
+    ∃ v, SMLeak.SMIPAtTimed C I (Finset.univ.val.map p) v := by
+  obtain ⟨q, D, pos, hs, ⟨j₀, hj₀⟩, hcap⟩ := realise_sit hF hmem p hp hpos
+  refine ⟨_, sit (spec q D) n (tgt pos), Mv.human, St.root, List.finRange n, tgt pos, fun _ => 1,
+    sit_adm hs j₀ hj₀, List.mem_singleton.2 rfl, rfl, List.nodup_finRange n, rfl, ?_, rfl⟩
   rw [Fin.univ_val_map, List.ofFn_eq_map]
   exact congrArg _ (List.map_congr_left fun j _ => hcap j)
 

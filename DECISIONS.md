@@ -2986,6 +2986,23 @@ counter-object `n2WeightPlusCount` adds `max(q − w(c), 0) V(c)`, a term the ax
 `FirstTheoremCountWeightedAll`, is open. The root term scaled by `w(s)^(1−ζ)` is not REC on the
 triples for `ζ ≠ 1` (`not_scaledWeightCount_cw1`).
 
+**18 December 2026, wave 11 (S3SH): static race products; `SMFirstTheoremIPC01` and the level P
+for one human.** The race product of a form with a static one (no draws) runs the moves of the
+first, so its event times are those of the first (`EventGameForm.parA_eventTimes_static`). The
+gadget raced with a static situation with one state and `k` goals that hold there is admissible as
+a race product (`SMIPC01.race_parAdm`) and realises `m`, `k` ones and `k • m` together, so every
+capability object with the form `SMGACForm` has static multiples (`smStaticMultiples`).
+`SMFirstTheoremIPC01` is therefore proved and was moved verbatim to
+`SafeAgents/Power/Axioms/SMIPC01LogClaim.lean`; without (C01) the level I has the log form on the
+filled profiles (`SMIPC01.logForm_filled`). `SMFirstTheoremPOne` is proved and needs no (C01): the
+gadget realises every real power `x` of its human, the static situation the power `λ ld k`, (I7-S)
+adds the two in the race product, (P8-S) with (P1a) gives `F(x + λ ld k) = F(x) + F(λ ld k)` for the
+aggregate `F` of one human, and (P2a) with the shift lemma on the whole line makes `F` linear
+(`SMIPC01.one_linear`). It and its (C01) variant were moved verbatim to `SMFirstPOneClaim.lean`.
+The other four claims of step Y7, with or without (C01), stay open: they need realisations of
+profiles of several humans, and `SMFirstTheoremPSum` and the weighted claim the bystanders of
+(P4a).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
