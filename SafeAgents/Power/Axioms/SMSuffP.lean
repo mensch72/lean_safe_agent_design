@@ -20,6 +20,8 @@ humans with their weights (`notes/phase-a-g-semimarkov.md`, Section 3.4). For `�
 model (`SemiMarkovModel.addHuman`), that is the capabilities with the discount weights of
 `levelCEndGAC ω`, while the lemma of the operations (`SemiMarkovModel.domQB_addHuman_old`) has
 the weight 1 and the laws of the model (`SemiMarkovModel.WF`), which the reading does not ask.
+The variant with the laws of the models (`AxiomP4aSMWF`) holds for `smLdSumIP (levelCEndGAC ω) λ`
+and `ξ > 0` (`smWLogSumPP_axiomP4aSMWF`, `SafeAgents/Power/Axioms/SMSuffP4.lean`).
 -/
 
 namespace SafeAgents

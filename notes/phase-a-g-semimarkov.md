@@ -573,6 +573,29 @@ argument from Q1 for sequences on these profiles with a common inner function ac
 realised, so the leak does no harm. Y7 (`SMFirstTheoremPOne`, `…PSum`, `…PMean`, `…PMeanNonneg`,
 `…PWeightedScale`): open, on top of these.
 
+**Status (18 December 2026, wave 11; (P4a) on the SemiMarkov domain).** Library
+`SafeAgents/Power/Axioms/SMLevelsWF.lean`: `AxiomP4aSMWF`, the reading (P4a) with the laws of
+the models (`M.WF` of the old model and `(M.addHuman …).WF` of the model with the new human), weaker
+than `AxiomP4aSM` (`axiomP4aSMWF_of_axiomP4aSM`). Of them the proof reads the laws of the forms
+(the rank law and the chain rule of a round), the joint laws of the believed behaviour under the
+old goals at the start of a round, and that no goal label is listed twice in the old model; not
+the joint law without a goal or the laws of the waits. `SMSuffP4.lean`:
+`SemiMarkovModel.addHuman_cap_old` (`domQB_addHuman_old` with the weight `δ` of the law of the
+wait of every move, `δ` of no wait 1: the waits of the model with the new human read the old
+humans' actions only), `addHuman_ipv_old` (the old humans keep their powers
+`smLdSumIP (levelCEndGAC ω) λ`), and `smWLogSumPP_axiomP4aSMWF`: for `ξ > 0`
+`smWLogSumPP (smLdSumIP (levelCEndGAC ω) λ) κ ξ` meets `AxiomP4aSMWF`, with the bound
+`B = −(ld η)/ξ`, `η` the modulus of continuity of `−κ ld` at the old sum; and the transfer
+`axiomP4aSMWF_sinWeight`. Trial `Trial/Power/SMCounterWF.lean`: `SMFirstTheoremPWeightedWF`
+(the claim with `AxiomP4aSMWF`) gives `SMFirstTheoremPWeighted`
+(`smFirstTheoremPWeighted_of_WF`) and is false given Q1 and Q3 (`not_smFirstTheoremPWeightedWF`),
+proved; `SMFirstTheoremPWeightedScaleWF` gives `SMFirstTheoremPWeightedScale`
+(`smFirstTheoremPWeightedScale_of_WF`), the claim open. (P4a) as read (`AxiomP4aSM`) for the same
+objects: open; expected to hold [by hand], since an admissible situation plays the old humans'
+marginals along the reachable rounds, but the chain rule of a round is proved from the laws of
+the form (`RoundForm.domQB_gacBelow_round`), which admissibility does not give; no
+counter-situation found.
+
 ## 7. Points for the user
 
 Only what is hard to reverse (ruling 112); the claims above are to be proved or disproved, and

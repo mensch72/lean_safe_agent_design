@@ -33,6 +33,8 @@ import SafeAgents.Power.Axioms.SMSuffI
 import SafeAgents.Power.Axioms.SMSuffP
 import SafeAgents.Power.Axioms.SMSuffPW
 import SafeAgents.Power.Axioms.SMSuffT
+import SafeAgents.Power.Axioms.SMLevelsWF
+import SafeAgents.Power.Axioms.SMSuffP4
 import SafeAgents.Power.Axioms.LevelCDead
 import SafeAgents.Power.Axioms.LevelCEndSat
 import SafeAgents.Power.Axioms.LemmaMD

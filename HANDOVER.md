@@ -41,11 +41,12 @@ Keep this file current: update it whenever the state changes, and push.
   (the level-C axioms bind `C` on the timed part only; `SMFirstIP.lean`), `FindingI6dPowerSM` false
   and `FindingI6aPowerSM` false given a premise (the sum form does not ask `f` increasing;
   `SMFirstIPPow.lean`); repairs with (C01) and with `f` increasing beside them, open. Follow-ups
-  running (ruling 112, no question to the user): S3SB, a reading of (P4a) with `SemiMarkovModel.WF`
-  beside `AxiomP4aSM` and (P4a) for its objects; S3SA, the restated I6 claims: those read at the end
-  of the event fall to its counter-model (`Trial/Power/I6Verdicts.lean`), repairs beside them; then
-  S3SA stopped. New: S3SH, the (C01) repairs `SMFirstTheoremIPSepC01`, `SMFirstTheoremIPC01`
-  (private brief `brief-s3sh.md`). Y7 waits for them.
+  (ruling 112, no question to the user): S3SB, done: `AxiomP4aSMWF` (with `SemiMarkovModel.WF`)
+  beside `AxiomP4aSM`, met by its objects, so the weighted claim with it is false outright
+  (`Trial/Power/SMCounterWF.lean`); plain (P4a) for them open; S3SA, the restated I6 claims: those
+  read at the end of the event fall to its counter-model (`Trial/Power/I6Verdicts.lean`), repairs
+  beside them; then S3SA stopped. New: S3SH, the (C01) repairs `SMFirstTheoremIPSepC01`,
+  `SMFirstTheoremIPC01` (private brief `brief-s3sh.md`). Y7 waits for them.
 - **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and

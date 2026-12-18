@@ -173,7 +173,9 @@ profiles of the same total weight, so the aggregate of `SMPPWeightedLogSumForm` 
 `sin (π Σ_h w_h)` (`PPObject.sinWeight`) meets (P1a) and (Split) for weighted players, the
 continuity in a weight and, since the total weight of a profile with unit weights is a whole number,
 every hypothesis with unit weights; it differs from the form wherever a profile of a total weight
-that is not a whole number is realised. A repair is `SMFirstTheoremPWeightedScale`.
+that is not a whole number is realised. A repair is `SMFirstTheoremPWeightedScale`. With the variant
+`AxiomP4aSMWF` (the laws of the models) in place of (P4a), the claim is false outright
+(`not_smFirstTheoremPWeightedWF`, `Trial/Power/SMCounterWF.lean`).
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
 and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and
