@@ -1,6 +1,7 @@
 import Trial.Power.SMLevels
 import SafeAgents.Power.Axioms.SMFirstIP
 import SafeAgents.Power.Axioms.SMFirstPOneClaim
+import SafeAgents.Power.Axioms.SMFirstPMeanClaim
 
 /-!
 # Trial: the first theorems of the level P on the SemiMarkov domain with (C01) (wave 11)
@@ -12,14 +13,15 @@ capability in `[0, 1]` on the whole domain) of `SMFirstTheoremPOne`, `SMFirstThe
 (`smFirstTheoremPOneC01_of` and the like) [proved].
 
 `SMFirstTheoremPOneC01` is proved, with `SMFirstTheoremPOne` (`smFirstTheoremPOneC01`,
-`SafeAgents/Power/Axioms/SMFirstPOneClaim.lean`; (C01) is not used).  The others are open, as
-the claims.  The leak `SMLeak.leakC`, which refutes the first theorems of the level I, does not
-reach these conclusions: they relate the aggregate to the realised individual powers, not to the
-capabilities.  The library now has admissible static race products (`SMIPC01.race_staticPair`,
-`SMIPC01.racePair`) and, without (C01), the logarithmic form of the level I on the filled
-profiles (`SMIPC01.logForm_filled`); the claims with several humans need in addition
-realisations of profiles of several humans, and `SMFirstTheoremPSum` and the weighted claim the
-bystanders of (P4a).
+`SafeAgents/Power/Axioms/SMFirstPOneClaim.lean`; (C01) is not used).  `SMFirstTheoremPMeanC01`
+and `SMFirstTheoremPMeanNonnegC01` are proved, with `SMFirstTheoremPMean` and
+`SMFirstTheoremPMeanNonneg` (`SafeAgents/Power/Axioms/SMFirstPMeanClaim.lean`, wave 11; (C01) is
+not used).  The others are open, as the claims.  The leak `SMLeak.leakC`, which refutes the first
+theorems of the level I, does not reach these conclusions: they relate the aggregate to the
+realised individual powers, not to the capabilities.  The library has realisations of profiles
+of several humans by static race products (`SMMulti.multiPair`); `SMFirstTheoremPSum` and the
+weighted claim need in addition the bystanders of (P4a), which speaks of the situations of models
+`SemiMarkovModel` only.
 -/
 
 namespace SafeAgents
@@ -43,44 +45,6 @@ def SMFirstTheoremPSumC01 : Prop :=
     AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP3aSM I P → AxiomP4aSM I P →
     AxiomP5SCSM P →
     SMPPLogSumForm I P
-
-/-- **The log-mean form of the aggregate, with (C01)** (ruling 112, a variant of
-`SMFirstTheoremPMean`). **Status**: [open]; follows from `SMFirstTheoremPMean`
-(`smFirstTheoremPMeanC01_of`); a proof needs realisations of several humans.
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
-and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and
-aggregate `P` over ℝ, the hypotheses are those of `SMFirstTheoremPMean` and (C01).
-
-The result is that proposition: under them, `P` has `SMPPLogMeanForm`. -/
-def SMFirstTheoremPMeanC01 : Prop :=
-  QuasiArithRepSeq → QuasiArithRepLottery → AdditiveOuter →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomC01SM C →
-    AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I → AxiomI7SSM I →
-    AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP1bSM I P → AxiomP3aSM I P →
-    AxiomP5SSM P → (AxiomP6aSM I P ∨ AxiomP7aSM I P) →
-    SMPPLogMeanForm I P
-
-/-- **The log-mean form with a witness `x₁ ≥ 0` of (P7a), with (C01)** (ruling 112, a variant of
-`SMFirstTheoremPMeanNonneg`). **Status**: [open]; follows from `SMFirstTheoremPMeanNonneg`
-(`smFirstTheoremPMeanNonnegC01_of`); a proof needs realisations of several humans.
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
-and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and
-aggregate `P` over ℝ, the hypotheses are those of `SMFirstTheoremPMeanNonneg` and (C01).
-
-The result is that proposition: under them, `P` has `SMPPLogMeanForm`. -/
-def SMFirstTheoremPMeanNonnegC01 : Prop :=
-  QuasiArithRepSeq → QuasiArithRepLottery → AdditiveOuter →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomC01SM C →
-    AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I → AxiomI7SSM I →
-    AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP1bSM I P → AxiomP3aSM I P →
-    AxiomP5SSM P → (AxiomP6aSM I P ∨ AxiomP7aNonnegSM I P) →
-    SMPPLogMeanForm I P
 
 /-- **The weighted log-sum form with the scaling of the weights, with (C01)** (ruling 112, a
 variant of `SMFirstTheoremPWeightedScale`). **Status**: [open]; follows from

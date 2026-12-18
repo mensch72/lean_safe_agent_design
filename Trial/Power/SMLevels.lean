@@ -3,6 +3,7 @@ import SafeAgents.Power.Axioms.LevelCEnd
 import SafeAgents.Power.Axioms.SMLevelsT
 import SafeAgents.Power.Axioms.Weighted
 import SafeAgents.Power.Axioms.SMFirstPOneClaim
+import SafeAgents.Power.Axioms.SMFirstPMeanClaim
 
 /-!
 # Trial: the first theorems of the levels I, P, T and L on the SemiMarkov domain (wave 10)
@@ -24,9 +25,10 @@ arguments (rule 8a).
 ## What is here
 
 `SMFirstTheoremPOne` was proved and moved verbatim to
-`SafeAgents/Power/Axioms/SMFirstPOneClaim.lean` (wave 11, S3SH). All other claims are open:
-`SMFirstTheoremIPSep`, `SMFirstTheoremIP`, `SMFirstTheoremPSum`, `SMFirstTheoremPMean`,
-`SMFirstTheoremPMeanNonneg`, `SMFirstTheoremPWeighted` (refuted up to (P4a) for the objects of
+`SafeAgents/Power/Axioms/SMFirstPOneClaim.lean`, and `SMFirstTheoremPMean` and
+`SMFirstTheoremPMeanNonneg` to `SafeAgents/Power/Axioms/SMFirstPMeanClaim.lean` (wave 11, S3SH). All
+other claims are open: `SMFirstTheoremIPSep`, `SMFirstTheoremIP`, `SMFirstTheoremPSum`,
+`SMFirstTheoremPWeighted` (refuted up to (P4a) for the objects of
 `SafeAgents/Power/Axioms/SMSuffP.lean`, `not_smFirstTheoremPWeighted_of_P4a` in
 `Trial/Power/SMCounter.lean`) with the repair `SMFirstTheoremPWeightedScale`, `SMFirstTheoremTEvSC`,
 `SMFirstTheoremTEv` (expected to hold [a sketch]: unlike on the Round domain, (T8-S) forces a linear
@@ -106,48 +108,6 @@ def SMFirstTheoremPSum : Prop :=
     AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP3aSM I P → AxiomP4aSM I P →
     AxiomP5SCSM P →
     SMPPLogSumForm I P
-
-/-- **The log-mean form of the aggregate on the SemiMarkov domain** (the restatement of
-`FirstTheoremPRoundMean`, which is false on the Round domain, `not_firstTheoremPRoundMean`;
-`notes/phase-a-g-semimarkov.md`, Section 3.4). **Status**: [open]; expected to hold [a sketch]:
-negative powers are realised here, so (P7a) excludes the arithmetic mean, and the proof of
-`firstTheoremPRoundMeanNonneg` applies; to check, that the profiles of (P7a) are realised
-together. A result that differs between the domains (ruling 82 (c)).
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
-and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and
-aggregate `P` over ℝ, the hypotheses are those of `SMFirstTheoremPOne`, (P1b), (P3a), (P5-S),
-and (P6a) or (P7a), with unit weights.
-
-The result is that proposition: under them, `P` has `SMPPLogMeanForm`. -/
-def SMFirstTheoremPMean : Prop :=
-  QuasiArithRepSeq → QuasiArithRepLottery → AdditiveOuter →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I → AxiomI7SSM I →
-    AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP1bSM I P → AxiomP3aSM I P →
-    AxiomP5SSM P → (AxiomP6aSM I P ∨ AxiomP7aSM I P) →
-    SMPPLogMeanForm I P
-
-/-- **The log-mean form with a witness `x₁ ≥ 0` of (P7a), on the SemiMarkov domain** (the
-restatement of `FirstTheoremPRoundMeanNonneg`; `notes/phase-a-g-semimarkov.md`, Section 3.4).
-**Status**: [open]; expected to hold [a sketch]: the proof of `firstTheoremPRoundMeanNonneg`
-carries.
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
-and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and
-aggregate `P` over ℝ, the hypotheses are those of `SMFirstTheoremPMean` with (P7a) read with
-`x₁ ≥ 0` (`AxiomP7aNonnegSM`).
-
-The result is that proposition: under them, `P` has `SMPPLogMeanForm`. -/
-def SMFirstTheoremPMeanNonneg : Prop :=
-  QuasiArithRepSeq → QuasiArithRepLottery → AdditiveOuter →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I → AxiomI7SSM I →
-    AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP1bSM I P → AxiomP3aSM I P →
-    AxiomP5SSM P → (AxiomP6aSM I P ∨ AxiomP7aNonnegSM I P) →
-    SMPPLogMeanForm I P
 
 /-- **The weighted log-sum form on the SemiMarkov domain** (ruling 85 (b);
 `notes/phase-a-g-semimarkov.md`, Section 3.4). **Status**: [open]; refuted up to (P4a) for the

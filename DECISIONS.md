@@ -3030,6 +3030,25 @@ policy must then keep to an empty menu; the repair `parA_isSemiMarkov_of_inverse
 `μ (κ j) = j` for every mover. The other 14 (laws of `parA` at common times, capabilities of pair
 goals) stay open.
 
+**18 December 2026, wave 11 (S3SH): the level P with several humans on the SemiMarkov domain.**
+A gadget with `N` counted humans and two roots realises at each root any capabilities in `[0, 1]`
+with a positive one per human (`SMMulti.realise_sit`); raced with a static situation with `N`
+humans it realises two real profiles of one size and their shifts by `λ ld k` with unit weights
+(`SMMulti.multiPair`, by (I7-S)). `SMFirstTheoremPMean` and `SMFirstTheoremPMeanNonneg` are
+therefore proved, with their (C01) variants, which do not use (C01); all four were moved
+verbatim to `SafeAgents/Power/Axioms/SMFirstPMeanClaim.lean`. The Round lemma
+`pRound_logMean` is applied to the aggregate shifted into `[0, ∞)` (`pLine_logMean`). This
+differs between the domains (ruling 82 (c)): `FirstTheoremPRoundMean` is false on the Round
+domain, while here every real power is realised and (P7a) is not idle. The hypotheses of the two
+claims are met together (`exists_axiomsPMean`, with the log-mean aggregate `smLogMeanPP`); for
+the (C01) variants this is not shown. `SMFirstTheoremPSum` and `SMFirstTheoremPWeightedScale`
+stay open: (P4a) speaks only of the situations of models `SemiMarkovModel` with a bystander added
+by `addHuman`, and the gadgets are timed situations of another form. Beside the sum claim stands
+`SMFirstTheoremPSumWF` with (P4a) read with the laws of the models (open; it gives the claim,
+and its hypotheses are met, `exists_axiomsPSumWF`). Whether any aggregate meets plain
+`AxiomP4aSM` is open: it turns on whether admissibility gives the laws of the form that
+`addHuman_cap_old` uses.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

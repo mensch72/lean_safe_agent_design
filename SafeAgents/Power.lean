@@ -52,6 +52,11 @@ import SafeAgents.Power.Axioms.SMIPC01Race
 import SafeAgents.Power.Axioms.SMIPC01LogClaim
 import SafeAgents.Power.Axioms.SMFirstPOne
 import SafeAgents.Power.Axioms.SMFirstPOneClaim
+import SafeAgents.Power.Axioms.SMMultiGadget
+import SafeAgents.Power.Axioms.SMMultiRace
+import SafeAgents.Power.Axioms.SMFirstPMean
+import SafeAgents.Power.Axioms.SMSuffPMean
+import SafeAgents.Power.Axioms.SMFirstPMeanClaim
 import SafeAgents.Power.Axioms.TickFirstGACGadgets
 import SafeAgents.Power.Axioms.TickFirstGAC
 import SafeAgents.Power.Axioms.LevelCRt

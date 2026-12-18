@@ -22,8 +22,8 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | `SMFirstTheoremIP` (new): log form, (I5a) as printed | false (wave 11); repair with (C01) proved (wave 11), by static race products | 3.3 | Y6 |
 | `FindingI6aPowerSM`, `FindingI6dPowerSM` (existing) | false (wave 11; I6a given a premise [by hand]); repairs with `f` increasing [open] | 3.3 | Y6 |
 | `SMFirstTheoremPOne` (new), one counted human, and its (C01) variant | proved (wave 11), (C01) not used | 3.4 | Y7 |
-| `SMFirstTheoremPSum` (new), weighted variant beside it | expected to hold [a sketch]; (C01) variants stated (wave 11), open; need realisations of several humans and the (P4a) bystanders | 3.4 | Y7 |
-| `SMFirstTheoremPMean` (new; false on the Round domain) | expected to hold [a sketch] | 3.4 | Y7 |
+| `SMFirstTheoremPSum` (new), weighted variant beside it | expected to hold [a sketch]; (C01) and WF variants stated (wave 11), open; they need the (P4a) bystanders in models `SemiMarkovModel` | 3.4 | Y7 |
+| `SMFirstTheoremPMean` (new; false on the Round domain), `…PMeanNonneg`, (C01) variants | proved (wave 11), (C01) not used | 3.4 | Y7 |
 | `SMFirstTheoremTEvSC` (new): time weight `[d]` | weight [by hand]; rest [a sketch] | 3.5 | Y9 |
 | `SMFirstTheoremTEv` (new), without (T8-SC-Ev) | expected to hold [a sketch] (wave 11) | 3.5 | Y9 |
 | T under the instant reading | [open] | 3.6 | Y11 |
@@ -779,6 +779,32 @@ mass (`termW_split`, `exponentW_split`, `exponentW_const`). So the count has the
 Under the split and the readings on triples, the count is N2-w on 𝒟₂ exactly when the
 compatibility holds at every mass (the converse is `n2WeightCount_compatAll`). The compatibility at
 `p₀` alone is not enough (`not_firstTheoremCountWeightedAx`).
+
+**Status (18 December 2026, wave 11; several counted humans, Y7).** Library
+`SafeAgents/Power/Axioms/SMMultiGadget.lean`: the gadget `SMMulti.sit` with `N` counted humans
+and two roots, admissible (`SMMulti.sit_adm`), realises at each root any capabilities in
+`[0, 1]` with a positive one per human (`SMMulti.realise_sit`). `SMMultiRace.lean`: the static
+situation `SMMulti.statN N k` (each human in `k` goals at its one state, `SMMulti.statN_goalCount`,
+capability 1, `SMMulti.statN_capv`) and the race product, admissible (`SMMulti.race_parAdm`,
+`SMMulti.raceFresh_adm`), a static pair at both roots (`SMMulti.race_staticPair`).
+`SMFirstPMean.lean`: `SMMulti.multiPair` (two real profiles of one size `N ≥ 1` at the two roots,
+and their shifts by `λ ld k` in the race product, by (I7-S), all realised with unit weights), the
+analytic steps on the whole line (`pLine_formAbove`: `pRound_logMean` applied to the aggregate
+shifted by `c`; `pLine_logMean`: the rates agree, `pRound_xi_unique`), and
+`SMMulti.logMeanForm`. `SMFirstPMeanClaim.lean`: `SMFirstTheoremPMean`,
+`SMFirstTheoremPMeanNonneg` and their variants with (C01) moved verbatim and proved
+(`smFirstTheoremPMean`, `smFirstTheoremPMeanNonneg`, `smFirstTheoremPMeanC01`,
+`smFirstTheoremPMeanNonnegC01`); (C01) is not used. A result that differs between the domains:
+every real power is realised here, so (P7a) is not idle (its witness `x₁` becomes `x₁ + c ≥ 0`
+after the shift). `SMSuffPMean.lean`: the hypotheses are met together (`exists_axiomsPMean`, with
+the log-mean aggregate `smLogMeanPP` and the witnesses `0` and `1 / ξ` of (P7a)); those of the
+sum form with (P4a) on well-formed models too (`exists_axiomsPSumWF`). Trial
+`Trial/Power/SMFirstPSumWF.lean`: `SMFirstTheoremPSumWF`, which gives `SMFirstTheoremPSum`
+(`smFirstTheoremPSum_of_WF`). Open: `SMFirstTheoremPSum`, `…PSumWF`, `…PWeightedScale` (and
+`…WF`, `…C01`), since (P4a) speaks of the situations `M.sit πr πh` of models `SemiMarkovModel`
+with a bystander `M.addHuman …`, and the gadgets are timed situations of another form; whether
+any aggregate meets `AxiomP4aSM` (no laws of the models) is open; the hypotheses of the variants
+with (C01) of the mean form are not shown to be met together ((C01) with (I7-S)).
 
 ## 7. Points for the user
 
