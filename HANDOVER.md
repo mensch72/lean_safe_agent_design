@@ -63,13 +63,15 @@ Keep this file current: update it whenever the state changes, and push.
   (`Parallel/ProductProof.lean`, `ClocksProof.lean`); `parA_waypointBeforeEnd`, `parC_wf` and (PE1)
   `parC_gac_and_add_or` false, repairs beside them (the first two proved, the third open); 2 more
   proved in the trial, 2 open (`parC_gac_pair_ge`, `parC_gac_pair_eq_rate_zero`); the trial files
-  `Relations.lean`, `TickProduct.lean`, `SemiMarkovProduct.lean` not attempted. S3SG resumed on
-  these, the open ones and the move of the two proved lemmas. Done: S3SF, the ten statements on the
-  operations: `delay_sureWait` (both domains) proved; `failRisk_failRisk` (both) and
-  `randWait_randWait` false (the robot's policy may be zero at `s₀`), now closed claims
-  `FailRiskFailRisk`, `RandWaitRandWait` beside their disproofs, repaired by `…_adm` (proved); the
-  five `…_sit_adm` open (admissibility is not known to give `M.WF`; with `M.WF` the two delays are
-  proved; `LevelCOps.lean`).
+  `Relations.lean`, `TickProduct.lean`, `SemiMarkovProduct.lean` not attempted. Done: the S3SG
+  follow-up: the three open clock statements proved, all five capability statements moved to
+  `ParClockGac.lean`; `Trial/Parallel/Clocks.lean` has no `sorry` and is in the audit;
+  `Relations.lean`, `TickProduct.lean`, `SemiMarkovProduct.lean` (20 open statements) not attempted,
+  the cheapest being `parA_eventPersistent`. Done: S3SF, the ten statements on the operations:
+  `delay_sureWait` (both domains) proved; `failRisk_failRisk` (both) and `randWait_randWait` false
+  (the robot's policy may be zero at `s₀`), now closed claims `FailRiskFailRisk`, `RandWaitRandWait`
+  beside their disproofs, repaired by `…_adm` (proved); the five `…_sit_adm` open (admissibility is
+  not known to give `M.WF`; with `M.WF` the two delays are proved; `LevelCOps.lean`).
 - **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and

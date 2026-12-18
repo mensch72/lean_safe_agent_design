@@ -2966,6 +2966,14 @@ monotone or antitone as the regularity; SemiMarkov models with durations are not
 per-state reading of the note stands beside D-t as a variant (ruling 109); on the rule it fails the
 split and the zero wait, and the two agree exactly at `d = 1`.
 
+**18 December 2026, wave 11 (S3SG follow-up): the clock product.** `parC_gac_pair_ge` (PE1),
+`parC_gac_pair_eq_rate_zero` and the repair `parC_gac_and_add_or_of_nonneg` (`0 ≤ ω`) are proved, by
+one strong induction on the sum of the ranks; with `parC_gac_terminal_right` and `parC_gac_decided`
+(PE2) they are moved verbatim to `SafeAgents/Power/Axioms/ParClockGac.lean`.
+`Trial/Parallel/Clocks.lean` keeps only the two false claims with their disproofs, has no `sorry`
+and is in the audit. `Trial/Parallel/Relations.lean`, `TickProduct.lean` and
+`SemiMarkovProduct.lean` (20 open statements) are not attempted.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

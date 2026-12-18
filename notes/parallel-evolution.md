@@ -910,3 +910,27 @@ is proved (library). `parC_gac_and_add_or` is false for `ω = −1` (`ParCGacAnd
 and `parC_gac_decided` (PE2) are proved in `Trial/Parallel/Clocks.lean`; they read `gac`, so their
 place in the library is a module under `SafeAgents/Power/Axioms/`, not under `Models/`.
 `Trial/Parallel/Relations.lean`, `TickProduct.lean` and `SemiMarkovProduct.lean` were not attempted.
+
+**Status (18 December 2026, wave 11, S3SG follow-up).** `parC_gac_terminal_right` and
+`parC_gac_decided` (PE2) are moved verbatim to `SafeAgents/Power/Axioms/ParClockGac.lean`, with
+their helpers. `parC_gac_pair_ge` (PE1), `parC_gac_pair_eq_rate_zero` and the repaired identity
+`parC_gac_and_add_or_of_nonneg` (`0 ≤ ω`) are proved there too, with the statements unchanged, so
+`Trial/Parallel/Clocks.lean` has no `sorry` left (only `ParCWF` and `ParCGacAndAddOr` with their
+disproofs). The proof is the race induction of Section 5. `parC_gacBelow_idle` gives one step of
+the capability of a pair goal at an idle pair in its four cases (a joint instant, an instant of one
+component, the race). In every case the step reads `a E₁ + b E₂ + c E₁₂` (component 1 moves,
+component 2 moves, both move), and the components' steps read `kᵢ Eᵢ`. The coefficients satisfy
+`a + b k₁ m₂ + c m₂ = k₁`, `b + a k₂ m₁ + c m₁ = k₂` (`mᵢ` the mass of the move law, 1 or 0), and
+`k₁ k₂ ≤ a k₂ + b k₁ + c`, with equality at `ω = 0`. In the race,
+`a k₂ + b k₁ − k₁ k₂ = r₁ r₂ ω / ((r₁+r₂+ω)(r₁+ω)(r₂+ω))`. One strong induction on the sum of the
+ranks then gives five facts together:
+
+- (i) and (ii): if one goal holds, the pair has the capability of the other component (persistence);
+- (iii): the identity `A + O = C₁ + C₂`;
+- (iv): `C₁ C₂ ≤ A`;
+- (v): equality when `ω = 0`.
+
+`Trial/Parallel/Relations.lean`, `TickProduct.lean` and `SemiMarkovProduct.lean` are still not
+attempted. The cheapest candidate is `parA_eventPersistent`. It needs an invariant over the phases
+of `parA` that keeps the stored component-1 states (`old`, `new`) in `g₁`. The others are laws of
+`parA` at common times and its capabilities, each a separate development.

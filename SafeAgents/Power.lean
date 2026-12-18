@@ -22,6 +22,7 @@ import SafeAgents.Power.Axioms.T8b
 import SafeAgents.Power.Axioms.LSelect
 import SafeAgents.Power.Axioms.FirstTheorems
 import SafeAgents.Power.Axioms.Parallel
+import SafeAgents.Power.Axioms.ParClockGac
 import SafeAgents.Power.Axioms.TickReadings
 import SafeAgents.Power.Axioms.RoundCopy
 import SafeAgents.Power.Axioms.SemiMarkovReadings
