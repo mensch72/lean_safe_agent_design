@@ -36,6 +36,7 @@ import SafeAgents.Power.Axioms.SMSuffPW
 import SafeAgents.Power.Axioms.SMSuffT
 import SafeAgents.Power.Axioms.SMLevelsWF
 import SafeAgents.Power.Axioms.SMSuffP4
+import SafeAgents.Power.Axioms.SMSuffP4Plain
 import SafeAgents.Power.Axioms.LevelCDead
 import SafeAgents.Power.Axioms.LevelCEndSat
 import SafeAgents.Power.Axioms.LemmaMD
@@ -137,3 +138,4 @@ import SafeAgents.Power.Axioms.TickFindingsC
 import SafeAgents.Power.Axioms.RoundSim
 import SafeAgents.Power.Axioms.TickOps
 import SafeAgents.Power.Axioms.SemiMarkovOps
+import SafeAgents.Power.Axioms.ParStaticCap
