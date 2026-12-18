@@ -67,6 +67,8 @@ import SafeAgents.Power.Axioms.CountTreeCompatTheta
 import SafeAgents.Power.Axioms.CountTreeCutReadings
 import SafeAgents.Power.Axioms.CountGraph
 import SafeAgents.Power.Axioms.CountGraphB4
+import SafeAgents.Power.Axioms.CountWeighted
+import SafeAgents.Power.Axioms.CountDuration
 import SafeAgents.Power.Axioms.Weighted
 import SafeAgents.Power.Axioms.Realise
 import SafeAgents.Power.Axioms.ProfileN

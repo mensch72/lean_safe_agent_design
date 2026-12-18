@@ -4800,7 +4800,11 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   claim of the note corrected (the second example of 4.5). G1 is proved in Lean on acyclic graphs,
   the compatibility with the unfolding read as (CN1) on the larger domain (`firstTheoremCountGraph`,
   `firstTheoremCountGraphN2`, `CountGraph.lean`), and B4 with it: the count of goals as states meets
-  (CN1) there only for `ζ = 1` (`stateGoalCountFailsREC`, `CountGraphB4.lean`); G2 is next.
+  (CN1) there only for `ζ = 1` (`stateGoalCountFailsREC`, `CountGraphB4.lean`). G2 is proved with
+  the shape in which (W2) is stated taken as an axiom (`firstTheoremCountWeighted`,
+  `CountWeighted.lean`; the shape derived from count axioms on 𝒟₂ is open), and G3 on the rule of a
+  state (`firstTheoremCountDuration`, `CountDuration.lean`; SemiMarkov models with durations are not
+  built); G4 is next.
   (h) Later, not yet scheduled (the user, 3 December 2026): axioms that state properties of IP
   directly, without reference to goals, to find which of them distinguish the power metrics from
   metrics based on channel capacity, in particular `KlyubinEmpowerment` (`notes/power-axiomatics.md`).

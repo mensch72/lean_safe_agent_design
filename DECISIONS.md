@@ -2954,6 +2954,18 @@ without (C01), need admissible static race products (`ParAdm`), which the librar
 yet; the (C01) variants of the five are stated beside them (`Trial/Power/SMFirstPC01.lean`, ruling
 112).
 
+**18 December 2026, wave 11 (S3SE): steps J9 and J10, G2 and G3.** G2's compatibility is read as: on
+the models of 𝒟₂ whose masses all equal `p₀` the count is a count of G1, one that meets (CN0) to
+(CN6) on 𝒟₁ (`AxiomG2Compat`). The first theorem of G2 takes as an axiom the shape in which the note
+states (W2), N2 with a factor `W(Ψ(c))` of each successor's term (`AxiomG2Shape`), as the note does;
+the split of a successor is read on realised triples (`AxiomG2Split`). Deriving the shape from count
+axioms read on 𝒟₂ is open, a variant to add beside it (ruling 112). In the reading in which the root
+term carries the weight of its own mass, the split with a shared future forces `ζ = 1`
+(`rootWeightSplit_exponent`). G3 is read on the rule of a state, `c(d) + δ(d) Σ q^ζ x`, with `δ`
+monotone or antitone as the regularity; SemiMarkov models with durations are not built. The
+per-state reading of the note stands beside D-t as a variant (ruling 109); on the rule it fails the
+split and the zero wait, and the two agree exactly at `d = 1`.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

@@ -32,9 +32,9 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | G0: additivity of I over products of trees | **fails**, proved (wave 11) | 4.6 | J7 |
 | G1: N2 on acyclic graphs, compatibility read as (CN1) on 𝒟₁ | proved (wave 11) | 5.1 | J8 |
 | G1 (B4): REC forces every chance event into the sequence, `ζ ≠ 1` | proved for the count of goals as states (wave 11) | 5.1 | J8 |
-| G2: N2-w from the invariance under splitting | [by hand], from `weightTheorem` | 5.2 | J9 |
-| G3: the split of a wait gives D-t; D-t is N2 at unit durations | [by hand] | 5.3 | J10 |
-| G3: D-t and the SemiMarkov sum form with singleton goals differ | [by hand] | 5.3 | J10 |
+| G2: N2-w from the invariance under splitting | proved (wave 11), the shape of (W2) assumed | 5.2 | J9 |
+| G3: the split of a wait gives D-t; D-t is N2 at unit durations | proved on the rule (wave 11) | 5.3 | J10 |
+| G3: D-t and the SemiMarkov sum form with singleton goals differ | proved on the rule for the note's per-state count (wave 11) | 5.3 | J10 |
 | G4, G5, G6 | [a sketch] / [open] | 5.4–5.6 | – |
 
 ## 2. Shared tools
@@ -364,28 +364,35 @@ intuition recorded with question B4.
 
 **Domain.** As G1, with the weights `w = Ψ/p₀` of the Round model (`weight`, ruling 25).
 **Compatibility.** Splitting a state of mass `p` into micro-states of masses `p_i` with the same
-future, nature spreading by weight, leaves the count unchanged; this is (W2) of `weightTheorem`,
-and (W1) is the normalisation at `p₀`. `weightTheorem` (`SafeAgents/Power/Axioms/Weight.lean`,
-proved) gives `W(p) = (p/p₀)^(1 − ζ)` on `(0, 1]`, hence the kernel `w(s′)^(1−ζ) q(s, s′)^ζ` of
-N2-w [by hand]. With equal weights it is N2 (compatibility). [open]: whether the root term
-carries `w(s)`.
+future, nature spreading by weight, leaves the count unchanged; this is (W2) of `weightTheorem`, and
+(W1) is the normalisation at `p₀`. `weightTheorem` (`SafeAgents/Power/Axioms/Weight.lean`, proved)
+gives `W(p) = (p/p₀)^(1 − ζ)` on `(0, 1]`, hence the kernel `w(s′)^(1−ζ) q(s, s′)^ζ` of N2-w
+(proved, wave 11, with the shape in which (W2) is stated as an axiom, `AxiomG2Shape`:
+`firstTheoremCountWeighted`; the shape derived from count axioms on 𝒟₂ is [open]). With equal
+weights it is N2 (compatibility). Whether the root term carries `w(s)`: in the reading
+`V(s) = W(Ψ(s)) + Σ_c (a q_c)^ζ V(c)` the split with a shared future forces `ζ = 1`
+(`rootWeightSplit_exponent`, wave 11); the reading that scales the whole count by `w(s)^(1−ζ)` is
+[open].
 
 ### 5.3 G3: durations
 
 **Domain.** As G2, each event with a duration `d ≥ 0`; G3 lies in the SemiMarkov domain.
 **Compatibility.** (a) Splitting a wait of `d₁ + d₂` at `s` into `s` (`d₁`) and a copy (`d₂`,
-`q = 1`) leaves the count unchanged; (b) at `d = 1` the count is N2; (c) (R0): inserting an event
-of duration 0 with `q = 1` changes nothing. With the shape `V(s) = c(d) + δ(d) Σ_c q_c^ζ V(c)`
-(REC, unit weights), (a) gives `δ(d₁ + d₂) = δ(d₁) δ(d₂)` and `c(d₁ + d₂) = c(d₁) + δ(d₁) c(d₂)`,
-so by Lemma D `δ(d) = a^(ζd)` and `c(d) = (1 − a^(ζd))/(1 − a^ζ)` with (b); (c) holds
-(`c(0) = 0`). This is D-t; at `d = 1` it is N2 [by hand]; on the Tick domain only `d ∈ {0, 1}`
-occur.
+`q = 1`) leaves the count unchanged; (b) at `d = 1` the count is N2; (c) (R0): inserting an event of
+duration 0 with `q = 1` changes nothing. With the shape `V(s) = c(d) + δ(d) Σ_c q_c^ζ V(c)` (REC,
+unit weights), (a) gives `δ(d₁ + d₂) = δ(d₁) δ(d₂)` and `c(d₁ + d₂) = c(d₁) + δ(d₁) c(d₂)`, so by
+Lemma D `δ(d) = a^(ζd)` and `c(d) = (1 − a^(ζd))/(1 − a^ζ)` with (b); (c) holds (`c(0) = 0`). This
+is D-t; at `d = 1` it is N2 (proved on the rule of a state with `δ` monotone or antitone, wave 11:
+`firstTheoremCountDuration`, `dtRule_unit`; SemiMarkov models with durations are not built); on the
+Tick domain only `d ∈ {0, 1}` occur.
 
 **A second reading** [by hand]. The SemiMarkov sum form with singleton goals and `φ ∘ f⁻¹ = x^ζ`
 gives the per-state count `V(s) = 1 + a^(ζd) Σ_c q_c^ζ V(c)`, which meets (b) but neither (a) nor
-(c): a split or an insertion adds a goal (of capability `a^(d₁)`, or 1). Both are REC; they stand
-side by side (ruling 109). D-t is the sum form with each goal `{g}` weighted by `c(d_g)`, `d_g`
-the duration of `g` [by hand].
+(c) (proved on the rule, wave 11: `perStateRule_unit`, `not_perStateRule_split`,
+`not_perStateRule_zero`; the two counts agree exactly at `d = 1`, `dtRule_ne_perStateRule`; the
+derivation from the sum form is not formalised): a split or an insertion adds a goal (of capability
+`a^(d₁)`, or 1). Both are REC; they stand side by side (ruling 109). D-t is the sum form with each
+goal `{g}` weighted by `c(d_g)`, `d_g` the duration of `g` [by hand].
 
 ### 5.4 G4: partial observability
 
@@ -675,6 +682,38 @@ the log form by Q3 from `F (k u) = F u + F k`, the convexity on `[0, 1]` by F7 f
 stated in `Trial/Power/SMFirstPC01.lean`, open, as the claims, which the leak does not reach;
 both need static race products ((I7-S), (P8-S), (P5-S), (P5-SC)), `…PSum` and the weighted
 claim also the bystanders of (P4a).
+
+**Status (18 December 2026, wave 11; steps J9, J10).** G2: library
+`SafeAgents/Power/Axioms/CountWeighted.lean`. The mass of a state is its weight in the model's
+`weight` (`RoundModel.mass`); 𝒟₂ (`weightedDagDomain`) is 𝒟₁ with the masses in `(0, 1]`. N2-w
+is `n2WeightCount a ζ p₀`, `V(s) = 1 + Σ_c (Ψ(c)/p₀)^(1−ζ) (a q_c)^ζ V(c)`. The axioms:
+`AxiomG2Compat` (the compatibility axiom: on the models of 𝒟₂ with equal masses `p₀` the count is
+a count of G1, one that meets (CN0) to (CN6) on 𝒟₁), `AxiomG2Shape` (on 𝒟₂ the count is N2 for
+some `a > 0` and `ζ` with a factor `W(Ψ(c)) ≥ 0` of each successor's term, the form in which
+(W2) is stated), and `AxiomG2Split` (splitting a successor of mass `p₁ + p₂` into two of masses
+`p₁`, `p₂` with the same count, reached with `q p_i/(p₁ + p₂)`, leaves the count; read on the
+realised triples `(Ψ(c), q_c, V(c))`). `FirstTheoremCountWeighted`: the three give N2-w on 𝒟₂
+for some `a, ζ > 0`, proved (`firstTheoremCountWeighted`): the split is the binary (W2) for `W`
+(`axiomW2Binary_of_split`, realised in tree models with masses), `firstTheoremCountGraphN2`
+gives N2 with equal masses, hence `W(p₀) > 0` and the exponent of G1, and `weightTheorem_binary`
+gives `W(p) = W(p₀) (p/p₀)^(1−ζ)`. N2-w meets the three axioms (`n2WeightCount_compat`,
+`n2WeightCount_shape`, `n2WeightCount_split`); with equal masses it is N2
+(`n2WeightCount_unit`). The [open] point of 5.2: in the reading in which each goal carries the
+weight of its own mass, `V(s) = W(Ψ(s)) + Σ_c (a q_c)^ζ V(c)`, the split with a shared future
+forces `ζ = 1` (`RootWeightSplit`, `rootWeightSplit_exponent`; a constant weight meets it at
+`ζ = 1`, `rootWeightSplit_const`); the reading that scales the whole count by `w(s)^(1−ζ)` is
+not stated. G3: library `SafeAgents/Power/Axioms/CountDuration.lean`, in the note's reading on
+the rule of a state, `c(d) + δ(d) Σ q^ζ x` (`durRule`); SemiMarkov models with durations are
+not built. (a) `AxiomG3Split`, (b) `AxiomG3Unit` (at `d = 1` the rule is `n2Rule`), (c)
+`AxiomG3Zero`. `FirstTheoremCountDuration`: (a) and (b), with `δ > 0` monotone or antitone,
+give D-t, `δ(d) = a^(ζd)` and `c(d) = (1 − a^(ζd))/(1 − a^ζ)` for `0 < a ≠ 1`, `ζ > 0`, proved
+(`firstTheoremCountDuration`, by `lemmaD_mul` and `lemmaD`); for `a = 1` with `c` monotone,
+`δ = 1` and `c(d) = d` (`durationCount_one`). D-t (`dtRule`) meets (a), (b) and (c)
+(`dtRule_split`, `dtRule_unit`, `dtRule_zero`), and at `d = 1` it is N2. The per-state reading
+(`perStateRule`, `1 + a^(ζd) Σ q^ζ V(c)`, taken from the note, not derived from the SemiMarkov
+sum form) meets (b) (`perStateRule_unit`) and fails (a) and (c) (`not_perStateRule_split`,
+`not_perStateRule_zero`); its count equals that of D-t exactly at `d = 1`
+(`dtRule_ne_perStateRule`).
 
 ## 7. Points for the user
 
