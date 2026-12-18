@@ -169,7 +169,10 @@ layers of the rank or a search tree; a listing of the reachable states that the 
 phase 1, the specification, started 18 December at about 21:00 UTC (agent `a1b691ab6c7ddcc19`):
 brief private `drafts/briefs-2026-12-18/brief-remedy.md`, output Section 9 of public
 `notes/design-examples.md` (uncommitted until reviewed), progress private
-`drafts/task-2.17/PROGRESS.md`, report tag REMEDY-SPEC.
+`drafts/task-2.17/PROGRESS.md`, report tag REMEDY-SPEC. **Next agent, when one of (8) and (9)
+finishes:** task 2.19 (b), the parallel product with the world time in the state (the states are
+due before Checkpoint 2), brief private `drafts/briefs-2026-12-18/brief-parallel.md` (phase 1: the
+specification `notes/parallel-product.md`; report tag PARALLEL-SPEC).
 
 **Ruling 49 (12 December, about 13:20 UTC): task 2.3 with the wrapper.** The user noted that the
 worlds of the responsibility library (`Responsibility/Examples/`: `Fig1`, `Climate`, `Hook`,
