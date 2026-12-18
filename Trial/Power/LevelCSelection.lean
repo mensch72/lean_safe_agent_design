@@ -4,6 +4,8 @@ import SafeAgents.Power.Axioms.LevelCRt
 import SafeAgents.Power.Axioms.LevelCOps
 import SafeAgents.Power.Axioms.LevelCVerdict
 import SafeAgents.Power.Axioms.LevelCVerdictGadget
+import SafeAgents.Power.Axioms.LevelCOpsAdmClaim
+import SafeAgents.Power.Axioms.LevelCOpsAdmSMClaim
 
 /-!
 # Trial: the selection of the level-C form on the SemiMarkov and Tick domains (ruling 101)
@@ -11,33 +13,35 @@ import SafeAgents.Power.Axioms.LevelCVerdictGadget
 Statements for the user's review (plan rule 37): the open ones are proofs with `sorry` and claims
 `def … : Prop`.  The specification is `notes/phase-a-level-c-selection.md`.
 
-Status: no capability object meets (C1c), (C2a) and (C5a) on the Tick domain, nor on the timed
-part of the SemiMarkov domain (`not_axiomsC1cC2aC5aTick`, `not_axiomsC1cC2aC5aSM`, in
-`SafeAgents/Power/Axioms/LevelCDead.lean`): the domains allow an event that ends at a terminal
-state outside the start states, which `nextLaw` reads as staying at the state where the event
-began.  So the 25 claims with these three among their hypotheses hold emptily, each proved by the
-theorem of its name with a lower-case first letter (`smFirstTheoremGACPow`, …,
-`tickP8ZCDtr`), and `FindingCDtTickNotPow` is false (`not_findingCDtTickNotPow`).
-`FindingCRtOneSM` and `FindingCRtOneTick` are proved (`findingCRtOneSM`, `findingCRtOneTick`),
-from the split of the law of the hitting time at the first event
-(`SafeAgents/Power/Axioms/LevelCRt.lean`).  All twelve verdicts are proved as stated, none is
-false: where they assert that an axiom is met (`selCCandPow_axiomCDtSM`, …,
-`selCCandLogPer_axiomCDtTick`; at start states `selCPaper` is `E e^(−ω τ)`,
-`TimedSit.selCPaper_capv`, `TickSit.selCPaper_capv`), and where they assert that an axiom fails,
-by one admissible gadget each (`selCCandPow_not_axiomCFtSM`, …,
+Status: no capability object meets (C1c), (C2a) and (C5a) on the Tick domain, nor on the timed part
+of the SemiMarkov domain (`not_axiomsC1cC2aC5aTick`, `not_axiomsC1cC2aC5aSM`, in
+`SafeAgents/Power/Axioms/LevelCDead.lean`): the domains allow an event that ends at a terminal state
+outside the start states, which `nextLaw` reads as staying at the state where the event began. So
+the 25 claims with these three among their hypotheses hold emptily, each proved by the theorem of
+its name with a lower-case first letter (`smFirstTheoremGACPow`, …, `tickP8ZCDtr`), and
+`FindingCDtTickNotPow` is false (`not_findingCDtTickNotPow`). `FindingCRtOneSM` and
+`FindingCRtOneTick` are proved (`findingCRtOneSM`, `findingCRtOneTick`), from the split of the law
+of the hitting time at the first event (`SafeAgents/Power/Axioms/LevelCRt.lean`). All twelve
+verdicts are proved as stated, none is false: where they assert that an axiom is met
+(`selCCandPow_axiomCDtSM`, …, `selCCandLogPer_axiomCDtTick`; at start states `selCPaper` is
+`E e^(−ω τ)`, `TimedSit.selCPaper_capv`, `TickSit.selCPaper_capv`), and where they assert that an
+axiom fails, by one admissible gadget each (`selCCandPow_not_axiomCFtSM`, …,
 `selCCandLogPer_not_axiomCDtSM`; `selCV_cftSM`, `selCV_cftTick`, `selCV_cdtSM`, `selCV_cdtTick`,
-`selCV_cdtrTick` turn an axiom met by a function of `selCPaper` into a functional equation of
-the function; the gadgets are read in `SafeAgents/Power/Axioms/LevelCVerdict.lean`).
+`selCV_cdtrTick` turn an axiom met by a function of `selCPaper` into a functional equation of the
+function; the gadgets are read in `SafeAgents/Power/Axioms/LevelCVerdict.lean`).
 `FindingCDtrCDtTick` is proved (`findingCDtrCDtTick`), with the gadget with a wait of
-`SafeAgents/Power/Axioms/LevelCVerdictGadget.lean`.  Of the ten statements on the operations,
+`SafeAgents/Power/Axioms/LevelCVerdictGadget.lean`. Of the ten statements on the operations,
 `TickModel.delay_sureWait` and `SemiMarkovModel.delay_sureWait` are proved;
-`TickModel.FailRiskFailRisk`, `SemiMarkovModel.FailRiskFailRisk` and
-`TickModel.RandWaitRandWait` are false (`not_failRiskFailRisk`, `not_randWaitRandWait`: the
-robot's policy zero at `s₀`) and hold with admissibility and a goal of a counted human
-(`failRisk_failRisk_adm`, `randWait_randWait_adm`); the five statements that the operations do
-not lead out of the domain (`TickModel.delay_sit_adm`, …, `TickModel.randWait_sit_adm`) are open,
-the two on a delay proved with the laws `M.WF` as a further hypothesis
-(`TickModel.levelCOps_delay_sit_adm_of_wf`, `SemiMarkovModel.delay_timedSit_adm_of_wf`).
+`TickModel.FailRiskFailRisk`, `SemiMarkovModel.FailRiskFailRisk` and `TickModel.RandWaitRandWait`
+are false (`not_failRiskFailRisk`, `not_randWaitRandWait`: the robot's policy zero at `s₀`) and hold
+with admissibility and a goal of a counted human (`failRisk_failRisk_adm`, `randWait_randWait_adm`);
+the five statements that the operations do not lead out of the domain (`TickModel.delay_sit_adm`, …,
+`TickModel.randWait_sit_adm`) are proved as stated, without `M.WF`, and moved verbatim with the
+operations `failRisk`, `shiftCopy`, `randWait`, `randWaitPolicy` and `SemiMarkovModel.timedSit` to
+`SafeAgents/Power/Axioms/LevelCOpsAdmClaim.lean` and `LevelCOpsAdmSMClaim.lean` (wave 11, S3SH):
+admissibility gives the laws that the image reads (`levelCAdm_laws_of_adm`), though not `M.WF`
+(`TickModel.not_levelCAdmGivesWF`); the two on a delay were proved before with `M.WF` as a further
+hypothesis (`TickModel.levelCOps_delay_sit_adm_of_wf`, `SemiMarkovModel.delay_timedSit_adm_of_wf`).
 
 Ruling 101 asks for candidate axioms that select the function `f` of the level-C forms
 `SMGACForm` and `TickGACForm`, the claims that they select it, a verdict matrix of candidates, and
@@ -47,11 +51,12 @@ restated with (CD-t) in place of the assumed form.
 ## What is here
 
 * The operations, as relations inside one situation, as the level-C axioms read them:
-  `TimedSit.SureWait`, `TimedSit.FailRisk`, `TickSit.SureWait`, `TickSit.FailRisk`.  They are
-  realised by operations on the models: `TickModel.delay` and `SemiMarkovModel.delay` (a sure
-  wait), and the new `TickModel.failRisk` and `SemiMarkovModel.failRisk` (a risk of failure),
-  read as timed situations by `TickModel.sit` and the new `SemiMarkovModel.timedSit`; the
-  statements that they do not lead out of the domain carry `sorry` (`…_of_wf`: with `M.WF`);
+  `TimedSit.SureWait`, `TimedSit.FailRisk`, `TickSit.SureWait`, `TickSit.FailRisk`. They are
+  realised by operations on the models: `TickModel.delay` and `SemiMarkovModel.delay` (a sure wait),
+  and `TickModel.failRisk` and `SemiMarkovModel.failRisk` (a risk of failure), read as timed
+  situations by `TickModel.sit` and `SemiMarkovModel.timedSit` (these moved to the library,
+  `SafeAgents/Power/Axioms/LevelCOpsAdmClaim.lean` and `LevelCOpsAdmSMClaim.lean`, wave 11); the
+  statements that they do not lead out of the domain are proved there (`…_of_wf` here: with `M.WF`);
   those that they realise the relations are proved (`delay_sureWait`) or false and repaired
   (`FailRiskFailRisk`: `not_failRiskFailRisk`, `failRisk_failRisk_adm`).
 * The axioms: (CD-t) `AxiomCDtSM`, `AxiomCDtTick`; (CF-t) `AxiomCFtSM`, `AxiomCFtTick`; (CR-t)
@@ -64,12 +69,12 @@ restated with (CD-t) in place of the assumed form.
   `FindingCDtTickNotPow` (false: `not_findingCDtTickNotPow`).
 * Ruling 104, on the Tick domain: the wait of a random duration `TickSit.RandWait`, realised by
   `TickModel.randWait` (from `TickModel.shiftCopy`, `delay` and `failRisk`; `randWaitPolicy`,
-  `randWait_sit_adm`, `RandWaitRandWait`, false: `not_randWaitRandWait`, repaired:
-  `randWait_randWait_adm`); the axiom (CD-tr) `AxiomCDtrTick`; the claims
-  `TickFirstTheoremGACPowRand` and `FindingCDtrCDtTick` (proved: `findingCDtrCDtTick`, from
-  `selCV_lawCap_shift` and `selCV_lawCap_shift_nat`); the verdicts `…_verdictCDtr`; the four
-  Tick statements restated with (CD-tr) (suffix `CDtr`), beside those with (CD-t) (suffix `CDt`);
-  no axiom replaces another: the verdicts and the claims relate them.
+  `randWait_sit_adm`, in the library since wave 11; `RandWaitRandWait`, false:
+  `not_randWaitRandWait`, repaired: `randWait_randWait_adm`); the axiom (CD-tr) `AxiomCDtrTick`; the
+  claims `TickFirstTheoremGACPowRand` and `FindingCDtrCDtTick` (proved: `findingCDtrCDtTick`, from
+  `selCV_lawCap_shift` and `selCV_lawCap_shift_nat`); the verdicts `…_verdictCDtr`; the four Tick
+  statements restated with (CD-tr) (suffix `CDtr`), beside those with (CD-t) (suffix `CDt`); no
+  axiom replaces another: the verdicts and the claims relate them.
 * The candidates: `selCPaper` (`f = id`), `selCCandPow` (a power), `selCCandNonPow` (`f` not a
   power), `selCCandLogPer` (`f` not a power, log-periodic); the verdicts `…_verdictSM`,
   `…_verdictTick`.  Read on the laws of the hitting time: `TimedSit.selCPaper_capv`,
@@ -183,89 +188,11 @@ end TickSit
 
 /-! ### The operations on the models, and that they stay in the domain -/
 
-/-- **a model of the type `SemiMarkovModel` with a clock as a timed situation**: the situation
-`SemiMarkovModel.sit` with the time `clock` of the state at which the round began and the event
-time `clock + dur` of that state, as `TickModel.sit` has them.
-
-* `K`: the scalars (implicit)
-* `[Field K]`, `[DecidableEq K]`: the operations of the scalars, and decidable equality of them
-* `n`, `St`, `Ar`, `Ah`, `Γ`: the number of humans, the states, the robot's and the humans'
-  actions, and the goal labels of the model (implicit)
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of them
-* `M`: the model of the type `SemiMarkovModel`
-* `dur`: the duration of the round from each state (as in `SemiMarkovModel.HasClock`)
-* `clock`: the time at each state
-* `πr`: the robot's policy
-* `πh`: the humans' policies
-
-The result is a timed situation on the states `RoundState St Ar Ah`. -/
-def SemiMarkovModel.timedSit {K : Type} [Field K] [DecidableEq K] {n : ℕ} {St Ar Ah Γ : Type}
-    [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah] (M : SemiMarkovModel n St Ar Ah Γ K)
-    (dur clock : St → K) (πr : St → FinDist K Ar) (πh : Fin n → St → FinDist K Ah) :
-    TimedSit K :=
-  { M.sit πr πh with
-    t := fun x => clock x.base
-    τ := fun y => clock y.base + dur y.base }
-
 namespace TickModel
 
 variable {n : ℕ} {St Ar Ah Γ K : Type}
 
-/-- **an independent risk `1 − p` of failure before the state `s₀`**: the delay of duration 0
-before `s₀` (`TickModel.delay`), whose new state leads to `s₀` with probability `p` and to the
-state `z` (meant terminal, at the time of `s₀`) with probability `1 − p`.
-
-* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
-  humans' actions, the goal labels and the scalars (implicit)
-* `[Ring K]`: the weights `p` and `1 − p`
-* `M`: the model
-* `s₀`: the state reached without failure
-* `z`: the state of failure
-* `p`: the probability of no failure
-* `ar`: the robot's single action at the new state
-* `ah`: each human's single action at the new state
-
-The result is a model on the states `Option St` (`none` the new state). -/
-def failRisk [Ring K] (M : TickModel n St Ar Ah Γ K) (s₀ z : St) (p : K) (ar : Ar) (ah : Ah) :
-    TickModel n (Option St) Ar Ah Γ K :=
-  { M.delay s₀ ar ah false with
-    trans := fun x a as =>
-      match x with
-      | none => ⟨[(some s₀, p), (some z, 1 - p)]⟩
-      | some s => (M.trans s a as).map some
-    rank := fun
-      | none => max (M.rank s₀) (M.rank z) + 1
-      | some s => M.rank s }
-
 variable [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
-
-/-- **a delay does not lead out of the Tick domain**: if the situation of `M` is admissible, so
-is that of the delay before `s₀`, with the single actions at the new state.  Status [open.  With
-the laws of `M` (`M.WF`) as a further hypothesis it is proved,
-`TickModel.levelCOps_delay_sit_adm_of_wf`; admissibility is not known to give these laws, and
-without them the clauses of `IsTick` of the delay have to be carried over from those of `M` on
-the image].
-
-* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
-  humans' actions, the goal labels and the scalars (implicit)
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of them
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq K]`: an ordered field
-  with decidable equality
-* `M`: the model
-* `πr`: the robot's policy
-* `πh`: the humans' policies
-* `s₀`: the state before which the delay is put
-* `ar`, `ah`: the single actions at the new state
-* `d`: the duration of the delay (`true` for one unit of time)
-* `hM`: the situation of `M` is admissible
-
-The result is that the situation of `M.delay s₀ ar ah d` is admissible. -/
-theorem delay_sit_adm [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
-    (M : TickModel n St Ar Ah Γ K) (πr : St → FinDist K Ar) (πh : Fin n → St → FinDist K Ah)
-    (s₀ : St) (ar : Ar) (ah : Ah) (d : Bool) (hM : (M.sit πr πh).Adm) :
-    ((M.delay s₀ ar ah d).sit (delayPolicy πr ar)
-      fun i => RoundModel.delayPolicy (πh i) ah).Adm := by
-  sorry
 
 /-- **a delay realises a sure wait**: in the situation of the delay before `s₀`, the new state is
 a sure wait of its duration before `s₀` for every goal, and the law of the hitting time at `s₀` is
@@ -318,41 +245,6 @@ theorem delay_sureWait [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Decida
   · exact congrArg FinDist.toFinsupp (levelCOps_hitTimeLaw_sim M (M.delay s₀ ar ah d) some
       (levelCOps_delay_sim M s₀ ar ah d) 0 (fun s => by simp [TickModel.delay]) πr πh _ _
       (fun _ => rfl) h g (.round s₀))
-
-/-- **a risk of failure does not lead out of the Tick domain**: if the situation of `M` is
-admissible, `z` is terminal at the time of `s₀` and `0 < p ≤ 1`, the situation of
-`M.failRisk s₀ z p ar ah` is admissible.
-
-* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
-  humans' actions, the goal labels and the scalars (implicit)
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of them
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq K]`: an ordered field
-  with decidable equality
-* `M`: the model
-* `πr`: the robot's policy
-* `πh`: the humans' policies
-* `s₀`: the state reached without failure
-* `z`: the state of failure
-* `p`: the probability of no failure
-* `ar`, `ah`: the single actions at the new state
-* `hM`: the situation of `M` is admissible
-* `hz`: `z` is terminal
-* `hzt`: `z` has the time of `s₀`
-* `hp`: `0 < p`
-* `hp1`: `p ≤ 1`
-
-Status [open.  The route of `TickModel.levelCOps_delay_sit_adm_of_wf` needs, beyond `M.WF`, the
-laws of `M.failRisk s₀ z p ar ah` and weak coverage at its new state, read from the capability
-there].
-
-The result is that the situation of `M.failRisk s₀ z p ar ah` is admissible. -/
-theorem failRisk_sit_adm [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
-    (M : TickModel n St Ar Ah Γ K) (πr : St → FinDist K Ar) (πh : Fin n → St → FinDist K Ah)
-    (s₀ z : St) (p : K) (ar : Ar) (ah : Ah) (hM : (M.sit πr πh).Adm) (hz : M.terminal z = true)
-    (hzt : M.clock z = M.clock s₀) (hp : 0 < p) (hp1 : p ≤ 1) :
-    ((M.failRisk s₀ z p ar ah).sit (delayPolicy πr ar)
-      fun i => RoundModel.delayPolicy (πh i) ah).Adm := by
-  sorry
 
 /-- **a risk of failure realises `FailRisk`** (disproved: `TickModel.not_failRiskFailRisk`; the
 statement formerly named `failRisk_failRisk`, unchanged; the repair is `failRisk_failRisk_adm`):
@@ -570,67 +462,7 @@ namespace SemiMarkovModel
 
 variable {n : ℕ} {St Ar Ah Γ K : Type}
 
-/-- **an independent risk `1 − p` of failure before the state `s₀`**: the delay of duration 0
-before `s₀` (`SemiMarkovModel.delay` with the wait `WaitLaw.fixed 0`), whose new state leads to
-`s₀` with probability `p` and to the state `z` (meant terminal, at the time of `s₀`) with
-probability `1 − p`.
-
-* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
-  humans' actions, the goal labels and the scalars (implicit)
-* `[Ring K]`: the weights `p` and `1 − p`
-* `M`: the model
-* `s₀`: the state reached without failure
-* `z`: the state of failure
-* `p`: the probability of no failure
-* `ar`: the robot's single action at the new state
-* `ah`: each human's single action at the new state
-
-The result is a model on the states `Option St` (`none` the new state). -/
-def failRisk [Ring K] (M : SemiMarkovModel n St Ar Ah Γ K) (s₀ z : St) (p : K) (ar : Ar)
-    (ah : Ah) : SemiMarkovModel n (Option St) Ar Ah Γ K :=
-  { M.delay s₀ ar ah (WaitLaw.fixed 0) with
-    trans := fun x a as =>
-      match x with
-      | none => ⟨[(some s₀, p), (some z, 1 - p)]⟩
-      | some s => (M.trans s a as).map some
-    rank := fun
-      | none => max (M.rank s₀) (M.rank z) + 1
-      | some s => M.rank s }
-
 variable [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
-
-/-- **a delay does not lead out of the SemiMarkov domain**: if `M` has the clock `dur`, `clock`
-and its timed situation is admissible, so is that of the delay of the fixed duration `d ≥ 0`
-before `s₀`, whose new state has the duration `d` and the time of `s₀` less `d`.
-
-* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
-  humans' actions, the goal labels and the scalars (implicit)
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of them
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq K]`: an ordered field
-  with decidable equality
-* `M`: the model
-* `dur`, `clock`: the duration of the round from each state and the time at each state
-* `πr`: the robot's policy
-* `πh`: the humans' policies
-* `s₀`: the state before which the delay is put
-* `ar`, `ah`: the single actions at the new state
-* `d`: the duration of the delay
-* `hc`: `M` has the clock `dur`, `clock`
-* `hM`: the timed situation of `M` is admissible
-* `hd`: `0 ≤ d`
-
-Status [open.  With the laws of `M` (`M.WF`) as a further hypothesis it is proved,
-`SemiMarkovModel.delay_timedSit_adm_of_wf`; without them, as for `TickModel.delay_sit_adm`].
-
-The result is that the timed situation of `M.delay s₀ ar ah (WaitLaw.fixed d)` is admissible. -/
-theorem delay_timedSit_adm [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
-    (M : SemiMarkovModel n St Ar Ah Γ K) (dur clock : St → K) (πr : St → FinDist K Ar)
-    (πh : Fin n → St → FinDist K Ah) (s₀ : St) (ar : Ar) (ah : Ah) (d : K)
-    (hc : M.HasClock dur clock) (hM : (M.timedSit dur clock πr πh).Adm) (hd : 0 ≤ d) :
-    ((M.delay s₀ ar ah (WaitLaw.fixed d)).timedSit (fun o => o.elim d dur)
-      (fun o => o.elim (clock s₀ - d) clock) (RoundModel.delayPolicy πr ar)
-      fun i => RoundModel.delayPolicy (πh i) ah).Adm := by
-  sorry
 
 /-- **a delay does not lead out of the SemiMarkov domain, for a model with its laws** [proved]:
 `SemiMarkovModel.delay_timedSit_adm` with the laws of `M` (`M.WF`) as a further hypothesis.  The
@@ -746,43 +578,6 @@ theorem delay_sureWait [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Decida
   · exact congrArg FinDist.toFinsupp (levelCOps_hitTimeLaw_sim M
       (M.delay s₀ ar ah (WaitLaw.fixed d)) some (levelCOps_delay_sim M s₀ ar ah _) πr πh _ _
       (fun _ => rfl) _ _ _ _ 0 (fun y => by simp [RoundForm.levelCOps_base_map]) h g (.round s₀))
-
-/-- **a risk of failure does not lead out of the SemiMarkov domain**: if `M` has the clock `dur`,
-`clock`, its timed situation is admissible, `z` is terminal at the time of `s₀` and `0 < p ≤ 1`,
-the timed situation of `M.failRisk s₀ z p ar ah` is admissible, its new state with the duration 0
-and the time of `s₀`.
-
-* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
-  humans' actions, the goal labels and the scalars (implicit)
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of them
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq K]`: an ordered field
-  with decidable equality
-* `M`: the model
-* `dur`, `clock`: the duration of the round from each state and the time at each state
-* `πr`: the robot's policy
-* `πh`: the humans' policies
-* `s₀`: the state reached without failure
-* `z`: the state of failure
-* `p`: the probability of no failure
-* `ar`, `ah`: the single actions at the new state
-* `hc`: `M` has the clock `dur`, `clock`
-* `hM`: the timed situation of `M` is admissible
-* `hz`: `z` is terminal
-* `hzt`: `z` has the time of `s₀`
-* `hp`: `0 < p`
-* `hp1`: `p ≤ 1`
-
-Status [open, as `TickModel.failRisk_sit_adm`].
-
-The result is that the timed situation of `M.failRisk s₀ z p ar ah` is admissible. -/
-theorem failRisk_timedSit_adm [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
-    (M : SemiMarkovModel n St Ar Ah Γ K) (dur clock : St → K) (πr : St → FinDist K Ar)
-    (πh : Fin n → St → FinDist K Ah) (s₀ z : St) (p : K) (ar : Ar) (ah : Ah)
-    (hc : M.HasClock dur clock) (hM : (M.timedSit dur clock πr πh).Adm)
-    (hz : M.terminal z = true) (hzt : clock z = clock s₀) (hp : 0 < p) (hp1 : p ≤ 1) :
-    ((M.failRisk s₀ z p ar ah).timedSit (fun o => o.elim 0 dur) (fun o => o.elim (clock s₀) clock)
-      (RoundModel.delayPolicy πr ar) fun i => RoundModel.delayPolicy (πh i) ah).Adm := by
-  sorry
 
 /-- **a risk of failure realises `FailRisk`** (disproved: `SemiMarkovModel.not_failRiskFailRisk`;
 the statement formerly named `failRisk_failRisk`, unchanged; the repair is
@@ -3071,91 +2866,7 @@ namespace TickModel
 
 variable {n : ℕ} {St Ar Ah Γ K : Type}
 
-/-- **two copies of a model, the second one unit of time later**: the states `(s, false)` keep
-the time of `s`, the states `(s, true)` have it plus 1; every law is that of `s`, within each
-copy.
-
-* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
-  humans' actions, the goal labels and the scalars (implicit)
-* `M`: the model
-
-The result is a model on the states `St × Bool`. -/
-def shiftCopy (M : TickModel n St Ar Ah Γ K) : TickModel n (St × Bool) Ar Ah Γ K where
-  terminal := fun x => M.terminal x.1
-  robotMenu := fun x => M.robotMenu x.1
-  humanMenu := fun h x => M.humanMenu h x.1
-  trans := fun x a as => (M.trans x.1 a as).map fun s => (s, x.2)
-  rank := fun x => M.rank x.1
-  goals := M.goals
-  target := fun g x => M.target g x.1
-  cond := fun h g x => M.cond h g x.1
-  joint := fun x => M.joint x.1
-  weight := ⟨(M.weight.entries.map fun e => ((e.1, false), e.2)) ++
-    M.weight.entries.map fun e => ((e.1, true), e.2)⟩
-  dur := fun x => M.dur x.1
-  clock := fun x => M.clock x.1 + if x.2 then 1 else 0
-
-/-- **a wait of a random duration before the state `s₀`** (ruling 104): in `M.shiftCopy`, a delay
-of one unit before `(s₀, true)` (`TickModel.delay`), and before it a step of duration 0 to that
-delay with probability `q` and to `(s₀, false)` with probability `1 − q` (`TickModel.failRisk`).
-
-* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
-  humans' actions, the goal labels and the scalars (implicit)
-* `[Ring K]`: the weights `q` and `1 − q`
-* `M`: the model
-* `s₀`: the state before which the wait is put
-* `q`: the probability of the wait of one unit
-* `ar`: the robot's single action at the new states
-* `ah`: each human's single action at the new states
-
-The result is a model on the states `Option (Option (St × Bool))`: `none` the step of the
-chance, `some none` the delay. -/
-def randWait [Ring K] (M : TickModel n St Ar Ah Γ K) (s₀ : St) (q : K) (ar : Ar) (ah : Ah) :
-    TickModel n (Option (Option (St × Bool))) Ar Ah Γ K :=
-  (M.shiftCopy.delay (s₀, true) ar ah true).failRisk none (some (s₀, false)) q ar ah
-
 variable [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
-
-/-- a player's policy on `M.randWait`: `πr` on both copies and the single action `ar` at the two
-new states (for the robot and, entry by entry, for the humans).
-
-* `St`, `K`, `A`: the states, the scalars and the player's actions (implicit)
-* `[One K]`: the weight 1 of the point masses
-* `πr`: the player's policy on the states of `M`
-* `ar`: the player's action at the new states
-
-The result is a policy on `Option (Option (St × Bool))`. -/
-def randWaitPolicy {A : Type} [One K] (πr : St → FinDist K A) (ar : A) :
-    Option (Option (St × Bool)) → FinDist K A :=
-  RoundModel.delayPolicy (RoundModel.delayPolicy (fun x => πr x.1) ar) ar
-
-/-- **a wait of a random duration does not lead out of the Tick domain**: if the situation of `M`
-is admissible and `0 ≤ q ≤ 1`, so is that of `M.randWait s₀ q ar ah`.
-
-* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
-  humans' actions, the goal labels and the scalars (implicit)
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of them
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq K]`: an ordered field
-  with decidable equality
-* `M`: the model
-* `πr`: the robot's policy
-* `πh`: the humans' policies
-* `s₀`: the state before which the wait is put
-* `q`: the probability of the wait of one unit
-* `ar`, `ah`: the single actions at the new states
-* `hM`: the situation of `M` is admissible
-* `hq`: `0 ≤ q`
-* `hq1`: `q ≤ 1`
-
-Status [open, as `TickModel.failRisk_sit_adm`, for the operations that build `M.randWait`].
-
-The result is that the situation of `M.randWait s₀ q ar ah` is admissible. -/
-theorem randWait_sit_adm [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
-    (M : TickModel n St Ar Ah Γ K) (πr : St → FinDist K Ar) (πh : Fin n → St → FinDist K Ah)
-    (s₀ : St) (q : K) (ar : Ar) (ah : Ah) (hM : (M.sit πr πh).Adm) (hq : 0 ≤ q) (hq1 : q ≤ 1) :
-    ((M.randWait s₀ q ar ah).sit (randWaitPolicy πr ar)
-      fun i => randWaitPolicy (πh i) ah).Adm := by
-  sorry
 
 /-- **a wait of a random duration realises `RandWait`** (disproved:
 `TickModel.not_randWaitRandWait`; the statement formerly named `randWait_randWait`, unchanged; the

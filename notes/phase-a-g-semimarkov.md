@@ -22,7 +22,7 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | `SMFirstTheoremIP` (new): log form, (I5a) as printed | false (wave 11); repair with (C01) proved (wave 11), by static race products | 3.3 | Y6 |
 | `FindingI6aPowerSM`, `FindingI6dPowerSM` (existing) | false (wave 11; I6a given a premise [by hand]); repairs with `f` increasing [open] | 3.3 | Y6 |
 | `SMFirstTheoremPOne` (new), one counted human, and its (C01) variant | proved (wave 11), (C01) not used | 3.4 | Y7 |
-| `SMFirstTheoremPSum` (new), weighted variant beside it | `SMFirstTheoremPSum`, `…PWeightedScale` and their (C01) and WF variants proved (wave 11), (C01) not used; the hypotheses of the first two are met (`exists_axiomsPSum`, `exists_axiomsPWScale`), of the (C01) variants [open]; `SMFirstTheoremPWeighted` false (wave 11) | 3.4 | Y7 |
+| `SMFirstTheoremPSum` (new), weighted variant beside it | `SMFirstTheoremPSum`, `…PWeightedScale` and their (C01) and WF variants proved (wave 11), (C01) not used; the hypotheses of the first two are met (`exists_axiomsPSum`, `exists_axiomsPWScale`), of the (C01) variants too (`SMPSumC01.exists_axiomsPSumC01`, `…PWScaleC01`); `SMFirstTheoremPWeighted` false (wave 11) | 3.4 | Y7 |
 | `SMFirstTheoremPMean` (new; false on the Round domain), `…PMeanNonneg`, (C01) variants | proved (wave 11), (C01) not used; the hypotheses of each are met (`exists_axiomsPMean`, `SMPMeanC01.exists_axiomsPMeanC01`) | 3.4 | Y7 |
 | `SMFirstTheoremTEvSC` (new): time weight `[d]` | proved (wave 11), via the fresh realisation per event `SMEvRealisationFresh`; the realisation at every start state `SMEvRealisationClaim` [open], expected false [by hand] | 3.5 | Y9 |
 | `SMFirstTheoremTEv` (new), without (T8-SC-Ev) | proved (wave 11), the same proof as the claim above; (T8-SC-Ev) not used | 3.5 | Y9 |
@@ -913,6 +913,22 @@ from `not_smFirstTheoremPWeighted_of_P4a`). Library `SMSuffPMeanC01.lean`: the h
 timed part it is the power of `levelCEndGAC 1`, so (I7-S) and (P5-S) pass. Open: whether the
 hypotheses of the (C01) variants of the sum forms are met together; it needs plain (P4a) with
 `tameC`.
+
+**Status (18 December 2026, wave 11; the sum forms with (C01), and the operations of the
+level C).** Library `SafeAgents/Power/Axioms/SMSuffPSumC01.lean`: the hypotheses of
+`SMFirstTheoremPSumC01` and `SMFirstTheoremPWeightedScaleC01` are met together
+(`SMPSumC01.exists_axiomsPSumC01`, `SMPSumC01.exists_axiomsPWScaleC01`). The capability is
+`SMPSumC01.fitC (levelCEndGAC 1)`, which is `tameC` where the time is in the state. At the start
+states of an admissible situation it reads only the probability and the value of
+`levelCEndGAC 1` (`SMPSumC01.capv_fitC_start`). Adding a human keeps both (`SMP4.cap_old`), so
+plain (P4a) holds (`SMPSumC01.axiomP4aSM_smWLogSumPP_of_old`); the rest is as for `tameC`.
+Libraries `LevelCOpsAdm.lean`, `LevelCOpsAdmSM.lean` and the two `…Claim.lean`: admissibility
+does not give the laws `M.WF` (`TickModel.not_levelCAdmGivesWF`, a goal label listed twice).
+It gives the three laws that the image reads: those of the form, the conditional laws at the
+draws, and the clock or the waits along the valid rounds (`…levelCAdm_laws_of_adm`). With
+these, the delay, the risk of failure and the wait of a random duration keep admissibility
+(`SemiMarkovModel.delay_timedSit_adm`, `SemiMarkovModel.failRisk_timedSit_adm` and the Tick
+statements, moved from the trial).
 
 ## 7. Points for the user
 

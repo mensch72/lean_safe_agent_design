@@ -70,6 +70,7 @@ import SafeAgents.Power.Axioms.SMMultiRace
 import SafeAgents.Power.Axioms.SMFirstPMean
 import SafeAgents.Power.Axioms.SMSuffPMean
 import SafeAgents.Power.Axioms.SMSuffPMeanC01
+import SafeAgents.Power.Axioms.SMSuffPSumC01
 import SafeAgents.Power.Axioms.SMFirstPMeanClaim
 import SafeAgents.Power.Axioms.SMFirstPSumLat
 import SafeAgents.Power.Axioms.SMFirstPSumModel
@@ -80,6 +81,10 @@ import SafeAgents.Power.Axioms.TickFirstGACGadgets
 import SafeAgents.Power.Axioms.TickFirstGAC
 import SafeAgents.Power.Axioms.LevelCRt
 import SafeAgents.Power.Axioms.LevelCOps
+import SafeAgents.Power.Axioms.LevelCOpsAdm
+import SafeAgents.Power.Axioms.LevelCOpsAdmSM
+import SafeAgents.Power.Axioms.LevelCOpsAdmClaim
+import SafeAgents.Power.Axioms.LevelCOpsAdmSMClaim
 import SafeAgents.Power.Axioms.LevelCEndPow
 import SafeAgents.Power.Axioms.LevelCVerdict
 import SafeAgents.Power.Axioms.LevelCVerdictGadget

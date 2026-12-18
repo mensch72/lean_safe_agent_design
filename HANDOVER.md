@@ -129,7 +129,11 @@ Keep this file current: update it whenever the state changes, and push.
   wait; `SubMoveWait.lean`), repaired by `parA_gac_decided_of_subNoWait` (proved,
   `ParDecidedGac.lean`); open: `parA_pair_ge_of_carrier(')`,
   `…_weak_of_persistent_of_waypointEnd(')`, three `…_of_waypointEnd` of `Relations.lean`,
-  `parA_sync_round`, `parA_sync_gac`.
+  `parA_sync_round`, `parA_sync_gac`. Done: S3SH round 6: the hypotheses of `SMFirstTheoremPSumC01`
+  and `…PWeightedScaleC01` met (`SMSuffPSumC01.lean`, capability `SMPSumC01.fitC`); the five
+  `…_sit_adm`/`…_timedSit_adm` proved without `M.WF` and moved with the operations
+  (`LevelCOpsAdm*.lean`); admissibility does not give `M.WF` (`TickModel.not_levelCAdmGivesWF`) but
+  gives the laws the image reads.
 - **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and

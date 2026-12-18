@@ -3139,6 +3139,17 @@ event of component 1; proved, `ParDecidedGac.lean`). Open: `parA_pair_ge_of_carr
 `parA_statesAt_prod_of_waypointEnd`, `parA_gac_pair_ge_of_waypointEnd`, `parA_sync_round`,
 `parA_sync_gac`.
 
+**Wave 11, S3SH round 6 (18 December 2026): the operations of the level C keep admissibility;
+the (C01) sum forms are not empty.** The five statements that the delay, the risk of failure and
+the wait of a random duration do not lead out of the domain are proved as stated, without the
+laws `M.WF`, and moved verbatim with the operations to
+`SafeAgents/Power/Axioms/LevelCOpsAdmClaim.lean` and `LevelCOpsAdmSMClaim.lean`. Admissibility
+does not give `M.WF` (`TickModel.LevelCAdmGivesWF`, false: a goal label listed twice), but it
+gives the three laws the image reads (`levelCAdm_laws_of_adm`). The hypotheses of
+`SMFirstTheoremPSumC01` and `…PWeightedScaleC01` are met together, by the fitted capability
+`SMPSumC01.fitC (levelCEndGAC 1)` (`SMSuffPSumC01.lean`). So none of the proved log-sum,
+weighted and log-mean claims of the level P on the SemiMarkov domain holds only emptily.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
