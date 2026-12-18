@@ -24,10 +24,10 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | `SMFirstTheoremPOne` (new), one counted human, and its (C01) variant | proved (wave 11), (C01) not used | 3.4 | Y7 |
 | `SMFirstTheoremPSum` (new), weighted variant beside it | `SMFirstTheoremPSum`, `…PWeightedScale` and their (C01) and WF variants proved (wave 11), (C01) not used; the hypotheses of the first two are met (`exists_axiomsPSum`, `exists_axiomsPWScale`), of the (C01) variants too (`SMPSumC01.exists_axiomsPSumC01`, `…PWScaleC01`); `SMFirstTheoremPWeighted` false (wave 11) | 3.4 | Y7 |
 | `SMFirstTheoremPMean` (new; false on the Round domain), `…PMeanNonneg`, (C01) variants | proved (wave 11), (C01) not used; the hypotheses of each are met (`exists_axiomsPMean`, `SMPMeanC01.exists_axiomsPMeanC01`) | 3.4 | Y7 |
-| `SMFirstTheoremTEvSC` (new): time weight `[d]` | proved (wave 11), via the fresh realisation per event `SMEvRealisationFresh`; the realisation at every start state `SMEvRealisationClaim` [open], expected false [by hand] | 3.5 | Y9 |
+| `SMFirstTheoremTEvSC` (new): time weight `[d]` | proved (wave 11), via the fresh realisation per event `SMEvRealisationFresh`; the realisation at every start state `SMEvRealisationClaim` false (`not_smEvRealisationClaim`, wave 11) | 3.5 | Y9 |
 | `SMFirstTheoremTEv` (new), without (T8-SC-Ev) | proved (wave 11), the same proof as the claim above; (T8-SC-Ev) not used | 3.5 | Y9 |
 | T under the instant reading | [open] | 3.6 | Y11 |
-| `SMFirstTheoremLEv` and its five variants (new) | expected to hold [a sketch] | 3.7 | Y10 |
+| `SMFirstTheoremLEv` and its five variants (new) | proved (wave 11), via the abstract core `LCore.forms_pos` and the gadget `SMLGadget.realise`; (L4-SC) and (T8-SC) not used | 3.7 | Y10 |
 | G0: form of the count, `V_θ`; N2 under (CN6) | proved (wave 11) | 4.3 | J5 |
 | G0: REC holds for the Round forms iff `φ ∝ (f − f(0))^ζ`, `f ∘ F` linear | proved (wave 11) | 4.4 | J6 |
 | G0: additivity of I over products of trees | **fails**, proved (wave 11) | 4.6 | J7 |
@@ -929,6 +929,28 @@ draws, and the clock or the waits along the valid rounds (`…levelCAdm_laws_of_
 these, the delay, the risk of failure and the wait of a random duration keep admissibility
 (`SemiMarkovModel.delay_timedSit_adm`, `SemiMarkovModel.failRisk_timedSit_adm` and the Tick
 statements, moved from the trial).
+**Status (18 December 2026, wave 11; `SMEvRealisationClaim` refuted, and Y10).** Trial
+`Trial/Power/SMFirstTEv.lean`: `SMEvRealisationClaim` is false under Q1 and Q3
+(`not_smEvRealisationClaim`). The objects `levelCEndGAC 1`, `smLdSumIP (levelCEndGAC 1) 1` and
+`smWLogSumPP (smLdSumIP (levelCEndGAC 1) 1) 1 1` meet its hypotheses, and the list
+`[(−1, 1), (−1, 1), (−1, 1)]` with `j = 1` is not realised. The claim asks weak coverage of the race
+product at the states `(x₁, x₂, pend₁ p)` of `parStart`, which have no move when `x₁` does not
+charge `p`, and no goal of the counted human holds at a start state of negative aggregate (library
+`SafeAgents/Power/Axioms/SMParJunk.lean`: `TimedSit.charges_of_parAdm`,
+`SemiMarkovSit.ppv_nonneg_of_target`). Y10: the six claims `SMFirstTheoremLEv…` are proved and moved
+to `SafeAgents/Power/Axioms/SMFirstLEvClaim.lean`. The abstract core of the level L is
+`SafeAgents/Power/Axioms/FirstLCore.lean` (`LCore.forms_pos`, `LCore.forms_RA`, `LCore.forms_T4`):
+for a relation between laws and values, (L1a), (L2a), (L3c), (L4a), every lottery on ℝ realised,
+`Ψ δ_0 = 0` and the shift equation of the static components with some `c > 0` give the three forms.
+On the SemiMarkov domain (`SafeAgents/Power/Axioms/SMFirstLGadget.lean`) the gadget `SMIPC01.sit`
+with the duration `log_a f(c j)` at `mid j` and `N` goals that hold at the leaves gives T along the
+branch `j` the value `SMLGadget.Forms.tv N (c j)`; these values fill `(−∞, λ_T η κ λ ld N]`
+(`SMLGadget.Forms.tv_ivt`), so every lottery is realised (`SMLGadget.realise`). The race product
+with `SMIPC01.stat k`, read at its fresh pairs of start states, has `N k` goals and the same plays
+(`TimedSit.par_expect_plainLaw_static`, `SafeAgents/Power/Axioms/SMStaticLaw.lean`), which shifts
+the value by `λ_T η κ λ ld k` (`SMLGadget.Forms.tv_mul`); (L5-S) then gives the shift equation
+(`SMLGadget.lHyp`). No variant with fresh readings is needed: `StaticPairSM` asks `ParAdm`, which is
+weak coverage at `parFreshStart`. (L4-SC) and (T8-SC) are not used.
 
 ## 7. Points for the user
 

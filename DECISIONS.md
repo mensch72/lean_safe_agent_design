@@ -3150,6 +3150,23 @@ gives the three laws the image reads (`levelCAdm_laws_of_adm`). The hypotheses o
 `SMPSumC01.fitC (levelCEndGAC 1)` (`SMSuffPSumC01.lean`). So none of the proved log-sum,
 weighted and log-mean claims of the level P on the SemiMarkov domain holds only emptily.
 
+**Wave 11, S3SE (18 December 2026): `SMEvRealisationClaim` is false; the six first theorems of
+the level L per event are proved.** The realisation per event asks weak coverage of the race
+product at every state of `parStart`. With a static second component, a state
+`(x₁, x₂, pend₁ p)` whose draw `p` is not charged by `x₁` has no move, so `x₁` must lie in a
+target; for `levelCEndGAC 1`, `smLdSumIP _ 1` and `smWLogSumPP _ 1 1` no goal holds at a start
+state of negative aggregate, so the list `[(−1, 1), (−1, 1), (−1, 1)]` is not realised
+(`not_smEvRealisationClaim`, under Q1 and Q3; the closed claim stays in
+`Trial/Power/SMFirstTEv.lean`). The repair `SMEvRealisationFresh` was already proved. The six
+claims `SMFirstTheoremLEv…` are proved as stated and moved verbatim to
+`SafeAgents/Power/Axioms/SMFirstLEvClaim.lean`; no variant with fresh readings was needed, since
+`StaticPairSM` in (L5-S) asks `ParAdm`, which is weak coverage at the fresh start. The proof
+splits into an abstract core (`FirstLCore.lean`: (L1a), (L2a), (L3c), (L4a), every lottery
+realised, `Ψ δ_0 = 0` and a shift equation give the three forms) and its use on the domain
+(`SMFirstLGadget.lean`: gadgets realise every lottery on ℝ as the law of T per event, race
+products with static components shift a sure law). (L4-SC) and (T8-SC) are not used. Open:
+whether one object meets all hypotheses of the six claims.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

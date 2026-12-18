@@ -8,8 +8,10 @@ A repair of the realisation per event `SMEvRealisation`
 the shifted list as an admissible situation, with weak coverage at every state of the phases
 `fresh`, `pend₁` and `pend₂` (`parStart`). A state `(x₁, x₂, pend₁ p)` with a draw `p` that `x₁`
 does not charge has no move when the second component is static, so weak coverage there asks
-`x₁` to lie in a target of the counted human, who then has a capability 1 at `x₁`; lists whose
-first value is negative are then not expected to be realised [by hand].
+`x₁` to lie in a target of the counted human; a start state where no target holds then charges
+every draw, also a draw whose event time lies before its own time, which an admissible model
+excludes. The realisation is false for this reason (`not_smEvRealisationClaim`,
+`Trial/Power/SMFirstTEv.lean`).
 
 Here the race product is read with the fresh pairs of start states (`TimedSit.parFresh`), as for
 the static multiples (`SMIPC01.raceFresh`); its values of P and T are those of `σ₁.par σ₂ μ κ`,

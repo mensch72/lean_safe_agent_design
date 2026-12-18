@@ -65,6 +65,11 @@ import SafeAgents.Power.Axioms.SMEvChainRace
 import SafeAgents.Power.Axioms.SMEvChainPlay
 import SafeAgents.Power.Axioms.SMEvChainReal
 import SafeAgents.Power.Axioms.SMFirstTEvClaim
+import SafeAgents.Power.Axioms.SMParJunk
+import SafeAgents.Power.Axioms.FirstLCore
+import SafeAgents.Power.Axioms.SMStaticLaw
+import SafeAgents.Power.Axioms.SMFirstLGadget
+import SafeAgents.Power.Axioms.SMFirstLEvClaim
 import SafeAgents.Power.Axioms.SMMultiGadget
 import SafeAgents.Power.Axioms.SMMultiRace
 import SafeAgents.Power.Axioms.SMFirstPMean

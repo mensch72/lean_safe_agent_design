@@ -133,7 +133,13 @@ Keep this file current: update it whenever the state changes, and push.
   and `…PWeightedScaleC01` met (`SMSuffPSumC01.lean`, capability `SMPSumC01.fitC`); the five
   `…_sit_adm`/`…_timedSit_adm` proved without `M.WF` and moved with the operations
   (`LevelCOpsAdm*.lean`); admissibility does not give `M.WF` (`TickModel.not_levelCAdmGivesWF`) but
-  gives the laws the image reads.
+  gives the laws the image reads. Done: S3SE round 6: `SMEvRealisationClaim` false
+  (`not_smEvRealisationClaim`, under Q1 and Q3; no goal holds at a start state of negative
+  aggregate, so weak coverage at the junk states `(x₁, x₂, pend₁ p)` fails; `SMParJunk.lean`); Y10
+  done: the six `SMFirstTheoremLEv…` proved and moved (`SMFirstLEvClaim.lean`; abstract core
+  `FirstLCore.lean`, gadget `SMFirstLGadget.lean`, static race laws `SMStaticLaw.lean`), no fresh
+  variant needed, (L4-SC) and (T8-SC) not used; all 16 claims of `Trial/Power/SMLevels.lean`
+  settled; open: whether the hypotheses of the six L claims are met together.
 - **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and

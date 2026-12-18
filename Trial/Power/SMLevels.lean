@@ -7,6 +7,7 @@ import SafeAgents.Power.Axioms.SMFirstPMeanClaim
 import SafeAgents.Power.Axioms.SMFirstPSumClaim
 import SafeAgents.Power.Axioms.SMFirstPWScaleClaim
 import SafeAgents.Power.Axioms.SMFirstTEvClaim
+import SafeAgents.Power.Axioms.SMFirstLEvClaim
 
 /-!
 # Trial: the first theorems of the levels I, P, T and L on the SemiMarkov domain (wave 10)
@@ -33,13 +34,14 @@ arguments (rule 8a).
 `SMFirstTheoremPSum` to `SafeAgents/Power/Axioms/SMFirstPSumClaim.lean` and
 `SMFirstTheoremPWeightedScale` to `SafeAgents/Power/Axioms/SMFirstPWScaleClaim.lean` (wave 11,
 S3SH), `SMFirstTheoremTEvSC` and `SMFirstTheoremTEv` to
-`SafeAgents/Power/Axioms/SMFirstTEvClaim.lean` (wave 11, S3SE). `SMFirstTheoremIPSep` and
+`SafeAgents/Power/Axioms/SMFirstTEvClaim.lean` and the six `SMFirstTheoremLEv…` to
+`SafeAgents/Power/Axioms/SMFirstLEvClaim.lean` (wave 11, S3SE). `SMFirstTheoremIPSep` and
 `SMFirstTheoremIP` are false under their named hypotheses (`Trial/Power/SMFirstIP.lean`), with the
 repairs with (C01) proved, and so is `SMFirstTheoremPWeighted` (`not_smFirstTheoremPWeighted`,
-`Trial/Power/SMCounterP4.lean`), with the repair `SMFirstTheoremPWeightedScale` proved. Open: the
-six `SMFirstTheoremLEv…`. At levels T and L the compositions (T8-S), (T8-SC), (L4-SC) and (L5-S) are
-read with a static second component, as on the Round domain; the note names the race readings
-`AxiomT8wEv` and `AxiomL5wEv`, which stand beside them. -/
+`Trial/Power/SMCounterP4.lean`), with the repair `SMFirstTheoremPWeightedScale` proved. At levels T
+and L the compositions (T8-S), (T8-SC), (L4-SC) and (L5-S) are read with a static second component,
+as on the Round domain; the note names the race readings `AxiomT8wEv` and `AxiomL5wEv`, which stand
+beside them. -/
 
 namespace SafeAgents
 
@@ -131,155 +133,9 @@ def SMFirstTheoremPWeighted : Prop :=
 `SMFirstTheoremTEvSC` and `SMFirstTheoremTEv` were proved and moved verbatim to
 `SafeAgents/Power/Axioms/SMFirstTEvClaim.lean` (wave 11, S3SE). -/
 
-/-! ### Level L, on T per event -/
+/-! ### Level L, on T per event
 
-/-- **The first theorem of the level L per event** (the restatement of `FirstTheoremLRound`;
-`notes/phase-a-g-semimarkov.md`, Section 3.7). **Status**: [open]; expected to hold [a sketch]:
-the proofs of `firstTheoremLRound` (through `firstL_forms` and `firstLT_third`) use lotteries over
-plays, which the gadgets give with durations 0.
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences, Q3, Q1 for
-lotteries and Q2 are arguments (rule 8a); for every capability object `C`, individual power
-object `I`, aggregate `P`, trajectory-specific object `T` and long-term object `L` over ℝ, the
-hypotheses are those of `SMFirstTheoremTEv`, (T4a) per event, and (L1a), (L2a), (L3c), (L4a),
-(L4-SC) and (L5-S) per event.
-
-The result is that proposition: under them, `L` has `SMLPFirstFormEv`, `SMLPSecondFormEv` or
-`SMLPThirdFormEv`. -/
-def SMFirstTheoremLEv : Prop :=
-  QuasiArithRepSeq → AdditiveOuter → QuasiArithRepLottery → InvariantGeneratorShift →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (T : TPObject ℝ) (L : LPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I → AxiomI7SSM I →
-    AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP3aSM I P → AxiomP4aSM I P →
-    AxiomP5SCSM P →
-    AxiomT1wEv P T → AxiomT0wEv P T → AxiomTMergeEv P T → AxiomT2wEv P T → AxiomT3wEv P T →
-    AxiomT5wEv P T → AxiomT6wEv P T → AxiomT7wEv P T → AxiomT8SEv T → AxiomT4aEv P T →
-    AxiomL1aEv T L → AxiomL2aEv T L → AxiomL3cEv T L → AxiomL4aEv T L → AxiomL4SCEv L →
-    AxiomL5SEv L →
-    SMLPFirstFormEv T L ∨ SMLPSecondFormEv T L ∨ SMLPThirdFormEv T L
-
-/-- **The first theorem of the level L per event, with (L-RA)** (the restatement of
-`FirstTheoremLRoundRA`). **Status**: [open]; expected to hold [a sketch], as
-`SMFirstTheoremLEv`.
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences, Q3, Q1 for
-lotteries and Q2 are arguments (rule 8a); for every capability object `C`, individual power
-object `I`, aggregate `P`, trajectory-specific object `T` and long-term object `L` over ℝ, the
-hypotheses are those of `SMFirstTheoremLEv` and (L-RA) per event.
-
-The result is that proposition: under them, `L = −λ ld E 2^(−ρT)` with `λ > 0`, `ρ > 0` on the
-realised laws (`SMLPOfLawEv`). -/
-def SMFirstTheoremLEvRA : Prop :=
-  QuasiArithRepSeq → AdditiveOuter → QuasiArithRepLottery → InvariantGeneratorShift →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (T : TPObject ℝ) (L : LPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I → AxiomI7SSM I →
-    AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP3aSM I P → AxiomP4aSM I P →
-    AxiomP5SCSM P →
-    AxiomT1wEv P T → AxiomT0wEv P T → AxiomTMergeEv P T → AxiomT2wEv P T → AxiomT3wEv P T →
-    AxiomT5wEv P T → AxiomT6wEv P T → AxiomT7wEv P T → AxiomT8SEv T → AxiomT4aEv P T →
-    AxiomL1aEv T L → AxiomL2aEv T L → AxiomL3cEv T L → AxiomL4aEv T L → AxiomL4SCEv L →
-    AxiomL5SEv L → AxiomLRAEv T L →
-    ∃ lam ρ : ℝ, 0 < lam ∧ 0 < ρ ∧ SMLPOfLawEv T L fun ℓ =>
-      -(lam * Real.logb 2 (ℓ.sum fun x w => w * (2 : ℝ) ^ (-(ρ * x))))
-
-/-- **The first theorem of the level L per event, with (L-T4)** (the restatement of
-`FirstTheoremLRoundT4`). **Status**: [open]; expected to hold [a sketch], as
-`SMFirstTheoremLEv`.
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences, Q3, Q1 for
-lotteries and Q2 are arguments (rule 8a); for every capability object `C`, individual power
-object `I`, aggregate `P`, trajectory-specific object `T` and long-term object `L` over ℝ, the
-hypotheses are those of `SMFirstTheoremLEv` and (L-T4) per event.
-
-The result is that proposition: under them, `L` has `SMLPThirdFormEv`. -/
-def SMFirstTheoremLEvT4 : Prop :=
-  QuasiArithRepSeq → AdditiveOuter → QuasiArithRepLottery → InvariantGeneratorShift →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (T : TPObject ℝ) (L : LPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I → AxiomI7SSM I →
-    AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP3aSM I P → AxiomP4aSM I P →
-    AxiomP5SCSM P →
-    AxiomT1wEv P T → AxiomT0wEv P T → AxiomTMergeEv P T → AxiomT2wEv P T → AxiomT3wEv P T →
-    AxiomT5wEv P T → AxiomT6wEv P T → AxiomT7wEv P T → AxiomT8SEv T → AxiomT4aEv P T →
-    AxiomL1aEv T L → AxiomL2aEv T L → AxiomL3cEv T L → AxiomL4aEv T L → AxiomL4SCEv L →
-    AxiomL5SEv L → AxiomLT4Ev T L →
-    SMLPThirdFormEv T L
-
-/-- **The first theorem of the level L per event, with (T8-SC)** (the restatement of
-`FirstTheoremLRoundSC`). **Status**: [open]; expected to hold [a sketch]: it follows from
-`SMFirstTheoremTEvSC` as `firstTheoremLRoundSC_of_TRoundSC` on the Round domain.
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences, Q3, Q1 for
-lotteries and Q2 are arguments (rule 8a); for every capability object `C`, individual power
-object `I`, aggregate `P`, trajectory-specific object `T` and long-term object `L` over ℝ, the
-hypotheses are those of `SMFirstTheoremLEv` and (T8-SC) per event.
-
-The result is that proposition: under them, `L` has `SMLPFirstFormEv`, `SMLPSecondFormEv` or
-`SMLPThirdFormEv`. -/
-def SMFirstTheoremLEvSC : Prop :=
-  QuasiArithRepSeq → AdditiveOuter → QuasiArithRepLottery → InvariantGeneratorShift →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (T : TPObject ℝ) (L : LPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I → AxiomI7SSM I →
-    AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP3aSM I P → AxiomP4aSM I P →
-    AxiomP5SCSM P →
-    AxiomT1wEv P T → AxiomT0wEv P T → AxiomTMergeEv P T → AxiomT2wEv P T → AxiomT3wEv P T →
-    AxiomT5wEv P T → AxiomT6wEv P T → AxiomT7wEv P T → AxiomT8SEv T → AxiomT8SCEv T →
-    AxiomT4aEv P T →
-    AxiomL1aEv T L → AxiomL2aEv T L → AxiomL3cEv T L → AxiomL4aEv T L → AxiomL4SCEv L →
-    AxiomL5SEv L →
-    SMLPFirstFormEv T L ∨ SMLPSecondFormEv T L ∨ SMLPThirdFormEv T L
-
-/-- **The first theorem of the level L per event, with (T8-SC) and (L-RA)** (the restatement of
-`FirstTheoremLRoundSCRA`). **Status**: [open]; expected to hold [a sketch], as
-`SMFirstTheoremLEvSC`.
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences, Q3, Q1 for
-lotteries and Q2 are arguments (rule 8a); for every capability object `C`, individual power
-object `I`, aggregate `P`, trajectory-specific object `T` and long-term object `L` over ℝ, the
-hypotheses are those of `SMFirstTheoremLEvSC` and (L-RA) per event.
-
-The result is that proposition: under them, `L = −λ ld E 2^(−ρT)` with `λ > 0`, `ρ > 0` on the
-realised laws (`SMLPOfLawEv`). -/
-def SMFirstTheoremLEvSCRA : Prop :=
-  QuasiArithRepSeq → AdditiveOuter → QuasiArithRepLottery → InvariantGeneratorShift →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (T : TPObject ℝ) (L : LPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I → AxiomI7SSM I →
-    AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP3aSM I P → AxiomP4aSM I P →
-    AxiomP5SCSM P →
-    AxiomT1wEv P T → AxiomT0wEv P T → AxiomTMergeEv P T → AxiomT2wEv P T → AxiomT3wEv P T →
-    AxiomT5wEv P T → AxiomT6wEv P T → AxiomT7wEv P T → AxiomT8SEv T → AxiomT8SCEv T →
-    AxiomT4aEv P T →
-    AxiomL1aEv T L → AxiomL2aEv T L → AxiomL3cEv T L → AxiomL4aEv T L → AxiomL4SCEv L →
-    AxiomL5SEv L → AxiomLRAEv T L →
-    ∃ lam ρ : ℝ, 0 < lam ∧ 0 < ρ ∧ SMLPOfLawEv T L fun ℓ =>
-      -(lam * Real.logb 2 (ℓ.sum fun x w => w * (2 : ℝ) ^ (-(ρ * x))))
-
-/-- **The first theorem of the level L per event, with (T8-SC) and (L-T4)** (the restatement of
-`FirstTheoremLRoundSCT4`). **Status**: [open]; expected to hold [a sketch], as
-`SMFirstTheoremLEvSC`.
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences, Q3, Q1 for
-lotteries and Q2 are arguments (rule 8a); for every capability object `C`, individual power
-object `I`, aggregate `P`, trajectory-specific object `T` and long-term object `L` over ℝ, the
-hypotheses are those of `SMFirstTheoremLEvSC` and (L-T4) per event.
-
-The result is that proposition: under them, `L` has `SMLPThirdFormEv`. -/
-def SMFirstTheoremLEvSCT4 : Prop :=
-  QuasiArithRepSeq → AdditiveOuter → QuasiArithRepLottery → InvariantGeneratorShift →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (T : TPObject ℝ) (L : LPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I → AxiomI7SSM I →
-    AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP3aSM I P → AxiomP4aSM I P →
-    AxiomP5SCSM P →
-    AxiomT1wEv P T → AxiomT0wEv P T → AxiomTMergeEv P T → AxiomT2wEv P T → AxiomT3wEv P T →
-    AxiomT5wEv P T → AxiomT6wEv P T → AxiomT7wEv P T → AxiomT8SEv T → AxiomT8SCEv T →
-    AxiomT4aEv P T →
-    AxiomL1aEv T L → AxiomL2aEv T L → AxiomL3cEv T L → AxiomL4aEv T L → AxiomL4SCEv L →
-    AxiomL5SEv L → AxiomLT4Ev T L →
-    SMLPThirdFormEv T L
+The six `SMFirstTheoremLEv…` were proved and moved verbatim to
+`SafeAgents/Power/Axioms/SMFirstLEvClaim.lean` (wave 11, S3SE). -/
 
 end SafeAgents
