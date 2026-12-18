@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 18 December 2026, about 21:00 UTC. Stage 2 (plan Version 3, approved by the user);
+Last update: 18 December 2026, about 21:05 UTC. Stage 2 (plan Version 3, approved by the user);
 tasks 2.14, 2.2, 2.3, 2.5, 2.6, 2.8, 2.9, 2.10, 2.11, 2.12, 2.13, 2.15, 2.16 and 2.1 (a) to (f) are
 done (2.17 measured, its remedy open); the batch that applies the model design is complete; rulings
 39 to 49 are recorded. No question to the user is open. The gate of Checkpoint 2 is the user's
@@ -164,7 +164,12 @@ done, see above. (8) tasks 2.4 and 2.7 (assistance games; active inference), pha
 specifications, started 18 December at about 20:45 UTC (agent `a4c7425bd07ce86c8`): brief private
 `drafts/briefs-2026-12-18/brief-assist-ai.md`, outputs public `notes/assistance.md` and
 `notes/active-inference.md` (untracked until reviewed), progress private
-`drafts/task-2.4/PROGRESS.md`, report tag ASSIST-SPEC.
+`drafts/task-2.4/PROGRESS.md`, report tag ASSIST-SPEC. (9) the remedy of task 2.17 (a table by
+layers of the rank or a search tree; a listing of the reachable states that the kernel evaluates),
+phase 1, the specification, started 18 December at about 21:05 UTC (agent `a1b691ab6c7ddcc19`):
+brief private `drafts/briefs-2026-12-18/brief-remedy.md`, output Section 9 of public
+`notes/design-examples.md` (uncommitted until reviewed), progress private
+`drafts/task-2.17/PROGRESS.md`, report tag REMEDY-SPEC.
 
 **Ruling 49 (12 December, about 13:20 UTC): task 2.3 with the wrapper.** The user noted that the
 worlds of the responsibility library (`Responsibility/Examples/`: `Fig1`, `Climate`, `Hook`,
