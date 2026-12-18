@@ -862,6 +862,37 @@ used. Whether plain (P4a), on all models, is met together with the other hypothe
 does not bear on these claims. Also open: whether the hypotheses of `SMFirstTheoremPMeanC01` are
 met together.
 
+**Status (18 December 2026, wave 11; step Y9 completed, the realisation per event).**
+`SMEvRealisationClaim` (trial `Trial/Power/SMFirstTEv.lean`) stays [open] and is expected to be
+false [by hand]: it asks the race product `σ₁.par σ₂ μ κ` to be admissible, with weak coverage at
+every state of `parStart`, the phases `pend₁` and `pend₂` included; with a static second
+component a state `(x₁, x₂, pend₁ p)` with a draw `p` that `x₁` does not charge has no move, so
+`x₁` must lie in a target of the counted human, who then has a capability 1 there, and lists with
+a negative first value are not expected to be realised. The repair (ruling 112), library
+`SafeAgents/Power/Axioms/SMFirstTEvFresh.lean`: `SMEvRealisationFresh P` reads the race product
+at its fresh pairs of start states (`TimedSit.parFresh`, as `SMIPC01.raceFresh`); its values of
+P and T are those of `σ₁.par σ₂ μ κ`, so (T8-S) applies unchanged and the forms follow as before
+(`smTEv_forms_of_realisationFresh`). The repair is proved under the hypotheses of
+`SMFirstTheoremPOne`, with `c₀ = κ λ` (`SMEvChain.smEvRealisationFresh`; library
+`SMEvChainWorld.lean`, `SMEvChainLaws.lean`, `SMEvChainRace.lean`, `SMEvChainPlay.lean`,
+`SMEvChainReal.lean`). The witness for `qs ++ [(y, 1)]` is a chain of states `x 0, …, x n`
+(`n = qs.length`) with one counted human; the play runs along the chain with the durations of
+`qs`, and from `x k` the goal state `g k` of the link `k`, the target of `N` goals, is reached
+after a time `d k + D k`. With `f(capv) = E a^hit` (`smFirstTheoremGACEnd`) the capability at
+`x k` is `c k` on the goals of the link `k` and 0 on the others (`SMEvChain.capv_x`), so the
+aggregate there is `κ λ ld (N φ(c k))` (`SMIPC01.logForm_filled`, `SMIPC01.one_linear`); one `N`
+and capabilities `c k` below those that the durations allow give the prescribed values
+(`SMEvChain.exists_params`). The race product with `SMIPC01.stat j` has `j` copies of each goal
+with the same capability (`SMEvChain.race_capv`, through a bound `SMEvChain.par_capv_le` that
+needs the times only at the start pair), which adds `κ λ ld j`; its play is the lift of the play
+of the chain (`SMEvChain.parLiftHist`). Library `SMFirstTEvClaim.lean`: `SMFirstTheoremTEvSC`
+and `SMFirstTheoremTEv`, moved with their statements unchanged, are [proved]
+(`smFirstTheoremTEvSC`, `smFirstTheoremTEv`), and so is the repaired claim
+`SMEvRealisationFreshClaim` (`smEvRealisationFreshClaim`); (P3a), (P4a), (P5-SC), (T7-w) and
+(T8-SC) are not used. `SMFirstTEvCore.lean` is split into `SMFirstTEvBase.lean`,
+`SMFirstTEvPair.lean` and `SMFirstTEvCore.lean`, with the names unchanged. Open: a refutation of
+`SMEvRealisationClaim` in Lean, which needs a model of the hypotheses of `SMFirstTheoremPOne`.
+
 ## 7. Points for the user
 
 Only what is hard to reverse (ruling 112); the claims above are to be proved or disproved, and

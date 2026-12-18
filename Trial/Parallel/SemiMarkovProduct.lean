@@ -226,7 +226,14 @@ theorem parA_weak_of_persistent_of_waypointEnd' (h₁ : IsSemiMarkov W₁ H₁ r
       (Profile.par S₁ S₂ κ π₁ π₂) humans₁ (parFreshStart start₁ start₂) := by
   sorry
 
-/-- **a component without events**, as `parA_static_cap`, for every weight of the laws
+/-- **a component without events**, as `ParAStaticCap`, for every weight of the laws (disproved:
+`not_parAStaticCap'`, with a goal of component 1 outside the human's goal set, whose believed policy
+leaves the menu; counter-model in `Trial/Parallel/OffMenu.lean`; the statement formerly named
+`parA_static_cap'`, unchanged; the repair, with the goal in the goal set, is
+`parA_static_cap_of_carrier'`, proved in `SafeAgents/Power/Axioms/ParStaticCap.lean`).
+
+It has no parameters.  The result is the proposition that quantifies over the original's arguments,
+in its order, with these roles (named as in the original):
 
 * `S₁`, `S₂`: the signatures of the two components
 * `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
@@ -267,24 +274,28 @@ theorem parA_weak_of_persistent_of_waypointEnd' (h₁ : IsSemiMarkov W₁ H₁ r
 * `hx₂`: `x₂` is terminal in `W₂`
 * `ht`: component 2 is not later than component 1, `t₂ x₂ ≤ t₁ x₁`
 
-The result is the equation `C_h^(g₁, g₂)(x₁, x₂, fresh) = C_h^g₁(x₁) · [tg₂ x₂]`, with `C` the
-capability `HumanModel.cap` under the weights `weight δ` of the moves and the continuation value 0
-(open, `sorry`). -/
-theorem parA_static_cap' (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁)
-    (ht₁ : W₁.toEventGameForm.Timed WaitLaw.fixed t₁ τ₁)
-    (h₂ : IsSemiMarkov W₂ H₂ r₂ humans₂ start₂)
-    (ht₂ : W₂.toEventGameForm.Timed WaitLaw.fixed t₂ τ₂) (hμ : GameSig.IsMatching S₁ S₂ μ κ)
-    (hm : W₂.toEventGameForm.ParMatched μ κ) (hr : μ r₁ = r₂) (hh : humans₁.map μ = humans₂)
-    {π₁ : Profile S₁ K} {π₂ : Profile S₂ K} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy)
-    (δ : WaitLaw K → K) {h : S₁.M} (hmem : h ∈ humans₁) (g₁ : Γ₁) (g₂ : Γ₂) {tg₂ : X₂ → Bool}
-    (htg : (H₂.goals (μ h)).meaning g₂ = Meaning.reach tg₂) (x₁ : X₁) {x₂ : X₂}
-    (hx₂ : W₂.isTerminal x₂ = true) (ht : t₂ x₂ ≤ t₁ x₁) :
+and says the original's result: the equation `C_h^(g₁, g₂)(x₁, x₂, fresh) = C_h^g₁(x₁) · [tg₂ x₂]`,
+with `C` the capability `HumanModel.cap` under the weights `weight δ` of the moves and the
+continuation value 0. -/
+def ParAStaticCap' : Prop :=
+  ∀ {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [DecidableEq X₁] [DecidableEq X₂] {W₁ : WorldModel S₁ X₁ K} {W₂ : WorldModel S₂ X₂ K}
+    {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
+    {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K} {r₁ : S₁.M} {r₂ : S₂.M}
+    {humans₁ : List S₁.M} {humans₂ : List S₂.M} {start₁ : X₁ → Bool} {start₂ : X₂ → Bool}
+    {t₁ τ₁ : X₁ → K} {t₂ τ₂ : X₂ → K} {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M},
+    IsSemiMarkov W₁ H₁ r₁ humans₁ start₁ → W₁.toEventGameForm.Timed WaitLaw.fixed t₁ τ₁ →
+    IsSemiMarkov W₂ H₂ r₂ humans₂ start₂ → W₂.toEventGameForm.Timed WaitLaw.fixed t₂ τ₂ →
+    GameSig.IsMatching S₁ S₂ μ κ → W₂.toEventGameForm.ParMatched μ κ → μ r₁ = r₂ →
+    humans₁.map μ = humans₂ → ∀ {π₁ : Profile S₁ K} {π₂ : Profile S₂ K}, π₁.IsPolicy →
+    π₂.IsPolicy → ∀ (δ : WaitLaw K → K) {h : S₁.M}, h ∈ humans₁ →
+    ∀ (g₁ : Γ₁) (g₂ : Γ₂) {tg₂ : X₂ → Bool}, (H₂.goals (μ h)).meaning g₂ = Meaning.reach tg₂ →
+    ∀ (x₁ : X₁) {x₂ : X₂}, W₂.isTerminal x₂ = true → t₂ x₂ ≤ t₁ x₁ →
     (HumanModel.par μ κ H₁ H₂).cap (W₁.par W₂ μ κ t₁ τ₁ t₂ τ₂).toEventGameForm
         ((W₁.par W₂ μ κ t₁ τ₁ t₂ τ₂).weight δ) (Profile.par S₁ S₂ κ π₁ π₂) h (fun _ _ => 0)
         (g₁, g₂) (x₁, x₂, .fresh)
       = H₁.cap W₁.toEventGameForm (W₁.weight δ) π₁ h (fun _ _ => 0) g₁ x₁ *
-        (if tg₂ x₂ then 1 else 0) := by
-  sorry
+        (if tg₂ x₂ then 1 else 0)
 
 /-- **(PE2) on the SemiMarkov domain**: if component 2 is decided at once at `r` and the next event
 of component 1 has a positive duration `d`, at the same time, the capabilities multiply, for every
@@ -292,7 +303,9 @@ weight that gives the duration 0 the factor 1 (disproved: `not_parADecidedCap'`,
 that ends a play in the middle of an event: the product is then terminal there and the other
 component never moves again (counter-model in `Trial/Parallel/StuckEvent.lean`); the statement
 formerly named `parA_decided_cap'`, unchanged; the repair, with every play of both components ending
-with a waypoint move, is `parA_decided_cap_of_waypointEnd'`, open).
+with a waypoint move, is `ParADecidedCapOfWaypointEnd'` (formerly
+`parA_decided_cap_of_waypointEnd'`), itself false; it is repaired further by
+`parA_decided_cap_of_carrier'`, open).
 
 It has no parameters.  The result is the proposition that quantifies over the original's arguments,
 in its order, with these roles (named as in the original):
@@ -373,7 +386,15 @@ def ParADecidedCap' : Prop :=
 /-- **(PE2) on the SemiMarkov domain**: if component 2 is decided at once at `r` and the next event
 of component 1 has a positive duration `d`, at the same time, the capabilities multiply, for every
 weight that gives the duration 0 the factor 1, repaired: every play of both components ends with a
-waypoint move (the repair of `ParADecidedCap'`)
+waypoint move (the repair of `ParADecidedCap'`; disproved: `not_parADecidedCapOfWaypointEnd'`, with
+a goal of component 1 outside the human's goal set, whose believed policy leaves the menu: the
+component weighs that move by its own wait, the product by the difference of the times;
+counter-model in `Trial/Parallel/OffMenu.lean`; the statement formerly named
+`parA_decided_cap_of_waypointEnd'`, unchanged; the repair, with both goals in the goal sets, is
+`parA_decided_cap_of_carrier'`, open)
+
+It has no parameters.  The result is the proposition that quantifies over the original's arguments,
+in its order, with these roles (named as in the original):
 
 * `S₁`, `S₂`: the signatures of the two components
 * `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
@@ -424,10 +445,95 @@ waypoint move (the repair of `ParADecidedCap'`)
 * `hx₁`: every pre-event draw `(e, y)` charged by `W₁.pre x₁` has the event time
   `τ₁ y = t₁ x₁ + d`
 
+and says the original's result: the equation `C_h^(g₁, g₂)(x₁, r, fresh) = C_h^g₁(x₁) · C_(μ
+h)^g₂(r)`, with `C` the capability `HumanModel.cap` under the weights `weight δ` of the moves and
+the continuation value 0. -/
+def ParADecidedCapOfWaypointEnd' : Prop :=
+  ∀ {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [DecidableEq X₁] [DecidableEq X₂] {W₁ : WorldModel S₁ X₁ K} {W₂ : WorldModel S₂ X₂ K}
+    {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
+    {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K} {r₁ : S₁.M} {r₂ : S₂.M}
+    {humans₁ : List S₁.M} {humans₂ : List S₂.M} {start₁ : X₁ → Bool} {start₂ : X₂ → Bool}
+    {t₁ τ₁ : X₁ → K} {t₂ τ₂ : X₂ → K} {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M},
+    IsSemiMarkov W₁ H₁ r₁ humans₁ start₁ → W₁.toEventGameForm.Timed WaitLaw.fixed t₁ τ₁ →
+    IsSemiMarkov W₂ H₂ r₂ humans₂ start₂ → W₂.toEventGameForm.Timed WaitLaw.fixed t₂ τ₂ →
+    GameSig.IsMatching S₁ S₂ μ κ → W₂.toEventGameForm.ParMatched μ κ → μ r₁ = r₂ →
+    humans₁.map μ = humans₂ →
+    W₁.toEventGameForm.WaypointBeforeEnd → W₂.toEventGameForm.WaypointBeforeEnd →
+    ∀ {π₁ : Profile S₁ K} {π₂ : Profile S₂ K}, π₁.IsPolicy →
+    π₂.IsPolicy → ∀ (δ : WaitLaw K → K), δ (WaitLaw.fixed 0) = 1 → ∀ {h : S₁.M}, h ∈ humans₁ →
+    ∀ (g₁ : Γ₁) (g₂ : Γ₂) {tg₂ : X₂ → Bool}, (H₂.goals (μ h)).meaning g₂ = Meaning.reach tg₂ →
+    ∀ {x₁ : X₁} {r : X₂} {d : K}, 0 < d →
+    W₂.toEventGameForm.DecidedAtOnce (fun x => decide (x = r)) tg₂ r →
+    (∀ p, (W₂.pre r).Charges p → τ₂ p.2 = t₂ r) → t₁ x₁ = t₂ r →
+    (∀ p, (W₁.pre x₁).Charges p → τ₁ p.2 = t₁ x₁ + d) →
+    (HumanModel.par μ κ H₁ H₂).cap (W₁.par W₂ μ κ t₁ τ₁ t₂ τ₂).toEventGameForm
+        ((W₁.par W₂ μ κ t₁ τ₁ t₂ τ₂).weight δ) (Profile.par S₁ S₂ κ π₁ π₂) h (fun _ _ => 0)
+        (g₁, g₂) (x₁, r, .fresh)
+      = H₁.cap W₁.toEventGameForm (W₁.weight δ) π₁ h (fun _ _ => 0) g₁ x₁ *
+        H₂.cap W₂.toEventGameForm (W₂.weight δ) π₂ (μ h) (fun _ _ => 0) g₂ r
+
+/-- **(PE2) on the SemiMarkov domain**: if component 2 is decided at once at `r` and the next event
+of component 1 has a positive duration `d`, at the same time, the capabilities multiply, for every
+weight that gives the duration 0 the factor 1, repaired twice: every play of both components ends
+with a waypoint move, and both goals are in the goal sets (the repair of
+`ParADecidedCapOfWaypointEnd'`)
+
+* `S₁`, `S₂`: the signatures of the two components
+* `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
+* `X₁`, `X₂`: the states of the two components
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars form a linearly ordered
+  field; the race compares and subtracts times
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (the pending draws of
+  the race product)
+* `W₁`, `W₂`: the world models of the two components
+* `H₁`, `H₂`: the records of the two components, whose goal families are goal sets with volume
+* `r₁`, `r₂`: the robots of the two components
+* `humans₁`, `humans₂`: the counted humans of the two components
+* `start₁`, `start₂`: the start states of the two components
+* `t₁`, `τ₁`: the times and event times of component 1, in the scalars
+* `t₂`, `τ₂`: the times and event times of component 2, in the scalars
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `h₁`, `h₂`: the components are members of the SemiMarkov domain (`IsSemiMarkov`)
+* `ht₁`, `ht₂`: the components are timed with `t₁`, `τ₁` and with `t₂`, `τ₂`
+  (`Timed WaitLaw.fixed`)
+* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
+* `hm`: every owner of a draw of `W₂` is matched back to itself (`ParMatched`)
+* `hr`: the robot is sent to the robot, `μ r₁ = r₂`
+* `hh`: the counted humans are sent to the counted humans in their order,
+  `humans₁.map μ = humans₂`
+* `hwe₁`, `hwe₂`: every play of each component ends with a waypoint move
+  (`WaypointBeforeEnd` of its form)
+* `π₁`, `π₂`: the own profiles of the two components
+* `hπ₁`, `hπ₂`: they are policies (`Profile.IsPolicy`)
+* `δ`: the weight of each law of waiting times
+* `hδ0`: `δ` gives the duration 0 the factor 1, `δ (WaitLaw.fixed 0) = 1`
+* `h`: the human
+* `hmem`: `h` is counted, `h ∈ humans₁`
+* `g₁`, `g₂`: the goal labels of `h` in component 1 and of `μ h` in component 2; the pair goal is
+  `(g₁, g₂)`
+* `tg₂`: the target states of `g₂`
+* `htg`: the goal `g₂` of `μ h` means reaching `tg₂` (`Meaning.reach`)
+* `x₁`: the state of component 1
+* `r`: the state of component 2 at which it is decided
+* `d`: the duration of the next event of component 1
+* `hd`: `0 < d`
+* `hr₂`: `W₂` is decided at once at `r` for `tg₂`, with `r` as the only instant state
+  (`DecidedAtOnce`)
+* `hr0`: every pre-event draw `(e, y)` charged by `W₂.pre r` has the event time `τ₂ y = t₂ r`
+  (duration 0)
+* `hx`: the two components are at the same time, `t₁ x₁ = t₂ r`
+* `hx₁`: every pre-event draw `(e, y)` charged by `W₁.pre x₁` has the event time
+  `τ₁ y = t₁ x₁ + d`
+* `hg₁`: the goal `g₁` is in the goal set of `h` in component 1 (`carrier`)
+* `hg₂`: the goal `g₂` is in the goal set of `μ h` in component 2 (`carrier`)
+
 The result is the equation `C_h^(g₁, g₂)(x₁, r, fresh) = C_h^g₁(x₁) · C_(μ h)^g₂(r)`, with `C` the
 capability `HumanModel.cap` under the weights `weight δ` of the moves and the continuation value 0
 (open, `sorry`). -/
-theorem parA_decided_cap_of_waypointEnd' (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁)
+theorem parA_decided_cap_of_carrier' (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁)
     (ht₁ : W₁.toEventGameForm.Timed WaitLaw.fixed t₁ τ₁)
     (h₂ : IsSemiMarkov W₂ H₂ r₂ humans₂ start₂)
     (ht₂ : W₂.toEventGameForm.Timed WaitLaw.fixed t₂ τ₂) (hμ : GameSig.IsMatching S₁ S₂ μ κ)
@@ -439,7 +545,8 @@ theorem parA_decided_cap_of_waypointEnd' (h₁ : IsSemiMarkov W₁ H₁ r₁ hum
     (htg : (H₂.goals (μ h)).meaning g₂ = Meaning.reach tg₂) {x₁ : X₁} {r : X₂} {d : K}
     (hd : 0 < d) (hr₂ : W₂.toEventGameForm.DecidedAtOnce (fun x => decide (x = r)) tg₂ r)
     (hr0 : ∀ p, (W₂.pre r).Charges p → τ₂ p.2 = t₂ r) (hx : t₁ x₁ = t₂ r)
-    (hx₁ : ∀ p, (W₁.pre x₁).Charges p → τ₁ p.2 = t₁ x₁ + d) :
+    (hx₁ : ∀ p, (W₁.pre x₁).Charges p → τ₁ p.2 = t₁ x₁ + d)
+    (hg₁ : (H₁.goals h).carrier g₁) (hg₂ : (H₂.goals (μ h)).carrier g₂) :
     (HumanModel.par μ κ H₁ H₂).cap (W₁.par W₂ μ κ t₁ τ₁ t₂ τ₂).toEventGameForm
         ((W₁.par W₂ μ κ t₁ τ₁ t₂ τ₂).weight δ) (Profile.par S₁ S₂ κ π₁ π₂) h (fun _ _ => 0)
         (g₁, g₂) (x₁, r, .fresh)
@@ -454,7 +561,8 @@ the durations that are not negative (disproved: `not_parAPairGe'`, with a compon
 in the middle of an event: the product is then terminal there and the other component never moves
 again (counter-model in `Trial/Parallel/StuckEvent.lean`); the statement formerly named
 `parA_pair_ge'`, unchanged; the repair, with every play of both components ending with a waypoint
-move, is `parA_pair_ge_of_waypointEnd'`, open).
+move, is `ParAPairGeOfWaypointEnd'` (formerly `parA_pair_ge_of_waypointEnd'`), itself false; it is
+repaired further by `parA_pair_ge_of_carrier'`, open).
 
 It has no parameters.  The result is the proposition that quantifies over the original's arguments,
 in its order, with these roles (named as in the original):
@@ -533,7 +641,14 @@ def ParAPairGe' : Prop :=
 time, the capability of the pair goal is at least the product of the capabilities, for the standard
 weight `WaitLaw.discount ω χ` with a factor `χ` that is multiplicative, 1 at 0 and in `[0, 1]` on
 the durations that are not negative, repaired: every play of both components ends with a waypoint
-move (the repair of `ParAPairGe'`)
+move (the repair of `ParAPairGe'`; disproved: `not_parAPairGeOfWaypointEnd'`, with a goal of
+component 1 outside the human's goal set, whose believed policy leaves the menu: the component
+weighs that move by its own wait, the product by the difference of the times; counter-model in
+`Trial/Parallel/OffMenu.lean`; the statement formerly named `parA_pair_ge_of_waypointEnd'`,
+unchanged; the repair, with both goals in the goal sets, is `parA_pair_ge_of_carrier'`, open)
+
+It has no parameters.  The result is the proposition that quantifies over the original's arguments,
+in its order, with these roles (named as in the original):
 
 * `S₁`, `S₂`: the signatures of the two components
 * `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
@@ -579,10 +694,92 @@ move (the repair of `ParAPairGe'`)
 * `x₁`, `x₂`: the states of the two components
 * `hx`: they are at the same time, `t₁ x₁ = t₂ x₂`
 
+and says the original's result: the inequality `C_h^g₁(x₁) · C_(μ h)^g₂(x₂) ≤ C_h^(g₁, g₂)(x₁, x₂,
+fresh)`, with `C` the capability `HumanModel.cap` under the weights `weight (WaitLaw.discount ω χ)`
+and the continuation value 0. -/
+def ParAPairGeOfWaypointEnd' : Prop :=
+  ∀ {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [DecidableEq X₁] [DecidableEq X₂] {W₁ : WorldModel S₁ X₁ K} {W₂ : WorldModel S₂ X₂ K}
+    {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
+    {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K} {r₁ : S₁.M} {r₂ : S₂.M}
+    {humans₁ : List S₁.M} {humans₂ : List S₂.M} {start₁ : X₁ → Bool} {start₂ : X₂ → Bool}
+    {t₁ τ₁ : X₁ → K} {t₂ τ₂ : X₂ → K} {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M},
+    IsSemiMarkov W₁ H₁ r₁ humans₁ start₁ → W₁.toEventGameForm.Timed WaitLaw.fixed t₁ τ₁ →
+    IsSemiMarkov W₂ H₂ r₂ humans₂ start₂ → W₂.toEventGameForm.Timed WaitLaw.fixed t₂ τ₂ →
+    GameSig.IsMatching S₁ S₂ μ κ → W₂.toEventGameForm.ParMatched μ κ → μ r₁ = r₂ →
+    humans₁.map μ = humans₂ →
+    W₁.toEventGameForm.WaypointBeforeEnd → W₂.toEventGameForm.WaypointBeforeEnd →
+    ∀ {π₁ : Profile S₁ K} {π₂ : Profile S₂ K}, π₁.IsPolicy →
+    π₂.IsPolicy → ∀ (ω : K) (χ : K → K), χ 0 = 1 →
+    (∀ a b, 0 ≤ a → 0 ≤ b → χ (a + b) = χ a * χ b) → (∀ d, 0 ≤ d → 0 ≤ χ d ∧ χ d ≤ 1) →
+    ∀ {h : S₁.M}, h ∈ humans₁ → ∀ (g₁ : Γ₁) (g₂ : Γ₂) {tg₁ : X₁ → Bool} {tg₂ : X₂ → Bool},
+    (H₁.goals h).meaning g₁ = Meaning.reach tg₁ →
+    (H₂.goals (μ h)).meaning g₂ = Meaning.reach tg₂ →
+    W₁.toEventGameForm.Persistent tg₁ → W₂.toEventGameForm.Persistent tg₂ →
+    ∀ {x₁ : X₁} {x₂ : X₂}, t₁ x₁ = t₂ x₂ →
+    H₁.cap W₁.toEventGameForm (W₁.weight (WaitLaw.discount ω χ)) π₁ h (fun _ _ => 0) g₁ x₁ *
+        H₂.cap W₂.toEventGameForm (W₂.weight (WaitLaw.discount ω χ)) π₂ (μ h) (fun _ _ => 0) g₂
+          x₂
+      ≤ (HumanModel.par μ κ H₁ H₂).cap (W₁.par W₂ μ κ t₁ τ₁ t₂ τ₂).toEventGameForm
+        ((W₁.par W₂ μ κ t₁ τ₁ t₂ τ₂).weight (WaitLaw.discount ω χ)) (Profile.par S₁ S₂ κ π₁ π₂) h
+        (fun _ _ => 0) (g₁, g₂) (x₁, x₂, .fresh)
+
+/-- **(PE1) on the SemiMarkov domain**: for persistent goals, from a pair of states at the same
+time, the capability of the pair goal is at least the product of the capabilities, for the standard
+weight `WaitLaw.discount ω χ` with a factor `χ` that is multiplicative, 1 at 0 and in `[0, 1]` on
+the durations that are not negative, repaired twice: every play of both components ends with a
+waypoint move, and both goals are in the goal sets (the repair of `ParAPairGeOfWaypointEnd'`)
+
+* `S₁`, `S₂`: the signatures of the two components
+* `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
+* `X₁`, `X₂`: the states of the two components
+* `K`: the scalars
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars form a linearly ordered
+  field; the race compares and subtracts times
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (the pending draws of
+  the race product)
+* `W₁`, `W₂`: the world models of the two components
+* `H₁`, `H₂`: the records of the two components, whose goal families are goal sets with volume
+* `r₁`, `r₂`: the robots of the two components
+* `humans₁`, `humans₂`: the counted humans of the two components
+* `start₁`, `start₂`: the start states of the two components
+* `t₁`, `τ₁`: the times and event times of component 1, in the scalars
+* `t₂`, `τ₂`: the times and event times of component 2, in the scalars
+* `μ`: the match in `S₂` of each mover of the product
+* `κ`: the owner in the product of each mover of `S₂`
+* `h₁`, `h₂`: the components are members of the SemiMarkov domain (`IsSemiMarkov`)
+* `ht₁`, `ht₂`: the components are timed with `t₁`, `τ₁` and with `t₂`, `τ₂`
+  (`Timed WaitLaw.fixed`)
+* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
+* `hm`: every owner of a draw of `W₂` is matched back to itself (`ParMatched`)
+* `hr`: the robot is sent to the robot, `μ r₁ = r₂`
+* `hh`: the counted humans are sent to the counted humans in their order,
+  `humans₁.map μ = humans₂`
+* `hwe₁`, `hwe₂`: every play of each component ends with a waypoint move
+  (`WaypointBeforeEnd` of its form)
+* `π₁`, `π₂`: the own profiles of the two components
+* `hπ₁`, `hπ₂`: they are policies (`Profile.IsPolicy`)
+* `ω`: the discount rate of the standard weight `WaitLaw.discount ω χ`
+* `χ`: its factor of a fixed duration
+* `hχ0`: `χ 0 = 1`
+* `hχmul`: `χ (a + b) = χ a * χ b` for `a, b ≥ 0`
+* `hχ`: `0 ≤ χ d ≤ 1` for `d ≥ 0`
+* `h`: the human
+* `hmem`: `h` is counted, `h ∈ humans₁`
+* `g₁`, `g₂`: the goal labels of `h` in component 1 and of `μ h` in component 2; the pair goal is
+  `(g₁, g₂)`
+* `tg₁`, `tg₂`: the target states of `g₁` and of `g₂`
+* `htg₁`, `htg₂`: `g₁` of `h` means reaching `tg₁`, `g₂` of `μ h` means reaching `tg₂`
+* `hp₁`, `hp₂`: `tg₁` is persistent in `W₁`, `tg₂` in `W₂` (`Persistent`)
+* `x₁`, `x₂`: the states of the two components
+* `hx`: they are at the same time, `t₁ x₁ = t₂ x₂`
+* `hg₁`: the goal `g₁` is in the goal set of `h` in component 1 (`carrier`)
+* `hg₂`: the goal `g₂` is in the goal set of `μ h` in component 2 (`carrier`)
+
 The result is the inequality `C_h^g₁(x₁) · C_(μ h)^g₂(x₂) ≤ C_h^(g₁, g₂)(x₁, x₂, fresh)`, with `C`
 the capability `HumanModel.cap` under the weights `weight (WaitLaw.discount ω χ)` and the
 continuation value 0 (open, `sorry`). -/
-theorem parA_pair_ge_of_waypointEnd' (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁)
+theorem parA_pair_ge_of_carrier' (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁)
     (ht₁ : W₁.toEventGameForm.Timed WaitLaw.fixed t₁ τ₁)
     (h₂ : IsSemiMarkov W₂ H₂ r₂ humans₂ start₂)
     (ht₂ : W₂.toEventGameForm.Timed WaitLaw.fixed t₂ τ₂) (hμ : GameSig.IsMatching S₁ S₂ μ κ)
@@ -595,7 +792,8 @@ theorem parA_pair_ge_of_waypointEnd' (h₁ : IsSemiMarkov W₁ H₁ r₁ humans�
     (htg₁ : (H₁.goals h).meaning g₁ = Meaning.reach tg₁)
     (htg₂ : (H₂.goals (μ h)).meaning g₂ = Meaning.reach tg₂)
     (hp₁ : W₁.toEventGameForm.Persistent tg₁) (hp₂ : W₂.toEventGameForm.Persistent tg₂)
-    {x₁ : X₁} {x₂ : X₂} (hx : t₁ x₁ = t₂ x₂) :
+    {x₁ : X₁} {x₂ : X₂} (hx : t₁ x₁ = t₂ x₂)
+    (hg₁ : (H₁.goals h).carrier g₁) (hg₂ : (H₂.goals (μ h)).carrier g₂) :
     H₁.cap W₁.toEventGameForm (W₁.weight (WaitLaw.discount ω χ)) π₁ h (fun _ _ => 0) g₁ x₁ *
         H₂.cap W₂.toEventGameForm (W₂.weight (WaitLaw.discount ω χ)) π₂ (μ h) (fun _ _ => 0) g₂
           x₂
@@ -882,8 +1080,9 @@ theorem not_parAWeakOfPersistent' : ¬ ParAWeakOfPersistent' := by
 
 open parSGStuckCounter in
 /-- **`ParADecidedCap'` is false**: the counter-model of `not_parADecidedCap`, with the duration
-`d = 1` of the next event of component 1 (ruling 112).  The repair is
-`parA_decided_cap_of_waypointEnd'` (open).
+`d = 1` of the next event of component 1 (ruling 112).  The repair is `ParADecidedCapOfWaypointEnd'`
+(formerly `parA_decided_cap_of_waypointEnd'`), itself false; it is repaired further by
+`parA_decided_cap_of_carrier'` (open).
 
 It has no parameters; the result is `¬ ParADecidedCap'`. -/
 theorem not_parADecidedCap' : ¬ ParADecidedCap' := by
@@ -910,7 +1109,8 @@ theorem not_parADecidedCap' : ¬ ParADecidedCap' := by
 open parSGStuckCounter in
 /-- **`ParAPairGe'` is false**: the counter-model of `not_parAPairGe`, with `ω = 0` and the factor
 `χ = 1`, which is multiplicative and in `[0, 1]` (ruling 112).  The repair is
-`parA_pair_ge_of_waypointEnd'` (open).
+`ParAPairGeOfWaypointEnd'` (formerly `parA_pair_ge_of_waypointEnd'`), itself false; it is repaired
+further by `parA_pair_ge_of_carrier'` (open).
 
 It has no parameters; the result is `¬ ParAPairGe'`. -/
 theorem not_parAPairGe' : ¬ ParAPairGe' := by
