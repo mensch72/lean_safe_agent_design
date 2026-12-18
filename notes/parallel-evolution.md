@@ -484,9 +484,10 @@ with `P` the product `parT`, `Sy` the product `syncProd`, `σ = P.lift (Profile.
 time; by the order, component 1 makes its whole round (laws `none` on the sub-moves, `fixed 1` on
 the landing), then component 2 (`none`, then `fixed 0`), and the weight `δ (fixed 1) · δ (fixed 0)`
 is the factor `δ (fixed 1)` of a round of `syncProd`; under product policies the two rounds are
-independent, as in `syncProd` (whose own statement, `IsRound.prod_nextWaypointAt`, is still without
-proof). From `(z₁, z₂, ended snd)` the next two events are again a round of each, so the statement
-iterates.
+independent, as in `syncProd` (whose own statement, `IsRound.prod_nextWaypointAt`, is false as
+stated over a semiring that is not commutative and proved over a commutative one,
+`IsRound.prod_nextWaypointAt_comm`, 18 December 2026). From `(z₁, z₂, ended snd)` the next two
+events are again a round of each, so the statement iterates.
 
 **(c1′) `parT_sync_gac_persistent`** [by hand]: under the same hypotheses, for persistent g¹, g²,
 the capability of g¹ × g² at `(x₁, x₂, start)` in `P` equals that at `(x₁, x₂)` in `Sy`. Where the

@@ -1,12 +1,13 @@
 import SafeAgents.Models.Domains.Operations
+import Trial.Power.OperationsProdCounter
 import Trial.Power.Round
 
 /-!
 # Trial: the operations on models that the axioms speak about (plan task 2.1 (d))
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
-file, unchanged, to `SafeAgents/Models/Domains/Operations.lean`. What stays here: the theorems whose
-proofs are left as `sorry` and the examples.
+file, unchanged, to `SafeAgents/Models/Domains/Operations.lean`. What stays here: the examples,
+and a statement that is false as stated, with its disproof (Stage 3, plan task 3.8 (b)).
 
 The specification is `notes/model-design.md`, Section 8.4, and Section 6.4 of
 `notes/power-axiomatics.md`.  An axiom that applies an operation to a model presupposes that the
@@ -116,11 +117,20 @@ sub-move, and the images of `toGame` satisfy its hypothesis on the owners
   policy does not lead out of the Round domain), `EventGameForm.liftInfo_syncProd` (the lift of a
   product of joint policies is the product of the lifts), and
   `RoundExample.syncProd_not_hidden_of_not_injective` (see above).
-* **Statements, without proof** (`sorry`; Stage 3, plan task 3.8 (b)):
+* **A statement that is false as stated** (Stage 3, plan task 3.8 (b)): the statement formerly named
   `IsRound.prod_nextWaypointAt` (independence at the level of the waypoint chain, without
-  discounting).  `RoundModel.prod_wf` and `RoundModel.prod_stepLaw` (independence, for two joint
-  laws) are proved, in `SafeAgents/Models/Domains/Operations.lean` (Phase A, step U1), and so is
-  `RoundModel.addHuman_wf` (step X3 of `notes/phase-a-ptl-findings.md`).
+  discounting, over any semiring with a partial order) is the proposition
+  `IsRound.ProdNextWaypointAt`, and **`IsRound.not_prodNextWaypointAt` disproves it**: the weight of
+  a path of the product multiplies the factors of both components in the order of play, the product
+  of the two kernels all factors of the first component before those of the second, and over a
+  semiring that is not commutative the two differ. The counter-model is `domRFCounter`
+  (`Trial/Power/OperationsProdCounter.lean`), over the 2 × 2 matrices over `ZMod 2`, whose order is
+  not compatible with the addition. The repair beside it (ruling 112), the same statement over a
+  commutative semiring, is proved: `IsRound.prod_nextWaypointAt_comm`
+  (`SafeAgents/Models/Domains/OperationsProd.lean`). `RoundModel.prod_wf` and
+  `RoundModel.prod_stepLaw` (independence, for two joint laws) are proved, in
+  `SafeAgents/Models/Domains/Operations.lean` (Phase A, step U1), and so is `RoundModel.addHuman_wf`
+  (step X3 of `notes/phase-a-ptl-findings.md`).
 
 ## The product is a partial operation (question E2)
 
@@ -237,12 +247,18 @@ theorem syncProd_not_hidden_of_not_injective :
 
 end RoundExample
 
-/-- **Independence, for the predicate**, without discounting: at a pair of states at which rounds
-start, and under a product of profiles that are policies, the kernel of the waypoint chain of the
-product is the product of the two kernels.  With a weight on the moves the kernel of a round of the
-product is the weight of a duration of 1 times this product (`notes/model-design.md`, Section 2.11).
-In a formula: `N_{1×2}((x₁, x₂), ·) = N₁(x₁, ·) ⊗ N₂(x₂, ·)` with `N` the kernel of the waypoint
-chain (`nextWaypointAt`) under the weight 1, the product side under the lift of `π₁.prod π₂`.
+/-- **Independence, for the predicate, over any semiring with an order** (disproved:
+`IsRound.not_prodNextWaypointAt`; the statement formerly named `IsRound.prod_nextWaypointAt`,
+unchanged): at a pair of states at which rounds start, and under a product of profiles that are
+policies, the kernel of the waypoint chain of the product is the product of the two kernels.
+With a weight on the moves the kernel of a round of the product is the weight of a duration of 1
+times this product (`notes/model-design.md`, Section 2.11).  In a formula:
+`N_{1×2}((x₁, x₂), ·) = N₁(x₁, ·) ⊗ N₂(x₂, ·)` with `N` the kernel of the waypoint chain
+(`nextWaypointAt`) under the weight 1, the product side under the lift of `π₁.prod π₂`.  The
+repair over a commutative semiring is `IsRound.prod_nextWaypointAt_comm` (library).
+
+It has no parameters.  The result is the proposition that quantifies over the original's
+arguments, in its order, with these roles:
 
 * `S₁`, `S₂`: the signatures of the two world models
 * `Γ₁`, `Γ₂`: their goal labels, which are also the aims
@@ -255,31 +271,52 @@ chain (`nextWaypointAt`) under the weight 1, the product side under the lift of 
 * `humans₁`, `humans₂`: the players of a round of each, in the order of their sub-moves
 * `stage₁`, `stage₂`: the number of sub-moves made in the round of each state
 * `μ`: the matching of the movers of the first with those of the second
-* `h₁`, `h₂`: both are in the Round domain (`IsRound`) with these witnesses
-* `hn`: the two have the same number of players in a round
-* `hμ`: the owners of simultaneous draws are matched by `μ` (`OwnersMatch`)
-* `π₁`, `π₂`: the profiles of the two
-* `hπ₁`, `hπ₂`: both are policies
-* `x₁`, `x₂`: the two states
-* `hx₁`, `hx₂`: rounds start at both (stage 0)
+* the hypotheses `IsRound W₁ H₁ r₁ humans₁ stage₁` and `IsRound W₂ H₂ r₂ humans₂ stage₂`: both
+  are in the Round domain with these witnesses
+* the hypothesis `humans₁.length = humans₂.length`: the same number of players in a round
+* the hypothesis `OwnersMatch`: the owners of simultaneous draws are matched by `μ`
+* `π₁`, `π₂`: the profiles of the two, with the hypotheses that both are policies
+* `x₁`, `x₂`: the two states, with the hypotheses that rounds start at both (stage 0)
 
-The result is that equation of finite measures on `X₁ × X₂`. -/
-theorem IsRound.prod_nextWaypointAt {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Semiring K]
-    [PartialOrder K] {W₁ : WorldModel S₁ X₁ K} {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
+and says the equation of finite measures on `X₁ × X₂` above. -/
+def IsRound.ProdNextWaypointAt : Prop :=
+  ∀ {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Semiring K] [PartialOrder K]
+    {W₁ : WorldModel S₁ X₁ K} {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
     {W₂ : WorldModel S₂ X₂ K} {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K}
     {r₁ : S₁.M} {r₂ : S₂.M} {humans₁ : List S₁.M} {humans₂ : List S₂.M}
-    {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ} {μ : S₁.M → S₂.M}
-    (h₁ : IsRound W₁ H₁ r₁ humans₁ stage₁) (h₂ : IsRound W₂ H₂ r₂ humans₂ stage₂)
-    (hn : humans₁.length = humans₂.length)
-    (hμ : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂)
-    {π₁ : Profile S₁ K} {π₂ : Profile S₂ K} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy)
-    {x₁ : X₁} {x₂ : X₂}
-    (hx₁ : stage₁ x₁ = 0) (hx₂ : stage₂ x₂ = 0) :
+    {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ} {μ : S₁.M → S₂.M},
+    IsRound W₁ H₁ r₁ humans₁ stage₁ → IsRound W₂ H₂ r₂ humans₂ stage₂ →
+    humans₁.length = humans₂.length →
+    W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂ →
+    ∀ {π₁ : Profile S₁ K} {π₂ : Profile S₂ K}, π₁.IsPolicy → π₂.IsPolicy →
+    ∀ {x₁ : X₁} {x₂ : X₂}, stage₁ x₁ = 0 → stage₂ x₂ = 0 →
     (W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂).nextWaypointAt (fun _ => 1)
         ((W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂).lift (π₁.prod π₂))
         (x₁, x₂)
       = Meas.bind (W₁.nextWaypointAt (fun _ => 1) (W₁.lift π₁) x₁) fun z₁ =>
-          Meas.map (fun z₂ => (z₁, z₂)) (W₂.nextWaypointAt (fun _ => 1) (W₂.lift π₂) x₂) := by
-  sorry
+          Meas.map (fun z₂ => (z₁, z₂)) (W₂.nextWaypointAt (fun _ => 1) (W₂.lift π₂) x₂)
+
+/-- **Independence of the waypoint chain under the product fails over a semiring that is not
+commutative** (ruling 112; plan task 3.8 (b)).  The weight of a path of the product multiplies
+the factors of both components in the order of play, stage by stage; the product of the two
+kernels multiplies all factors of the first component before those of the second.  The
+counter-model (`domRFCounter`, over the 2 × 2 matrices over `ZMod 2`, all of them non-negative):
+one round of a robot's move and a chance draw, the product of the model with itself at its start
+pair, the first component under a sure action, the second under a mixed one of weights `P` and
+`1 + P`, the draw after the action `a` of weights `C` and `1 + C`.  At the pair `(za, zc)` the
+left side has the weight `(1 + P) * C`, the right side `C * (1 + P)`, and these differ
+(`domRFCounter.noncomm`).  Over a commutative semiring the statement holds:
+`IsRound.prod_nextWaypointAt_comm` (`SafeAgents/Models/Domains/OperationsProd.lean`).
+
+It has no parameters; the result is the negation of `IsRound.ProdNextWaypointAt`. -/
+theorem IsRound.not_prodNextWaypointAt : ¬ IsRound.ProdNextWaypointAt := by
+  intro hall
+  have h := congrArg (fun d => d (domRFCounter.St.za, domRFCounter.St.zc))
+    (hall (x₁ := domRFCounter.St.x) (x₂ := domRFCounter.St.x) domRFCounter.isRound
+      domRFCounter.isRound rfl domRFCounter.ownersMatch domRFCounter.prof_pure_isPolicy
+      domRFCounter.prof_mix_isPolicy rfl rfl)
+  simp only at h
+  rw [domRFCounter.nextWaypointAt_prod_at, domRFCounter.nextWaypointAt_pair_at] at h
+  exact domRFCounter.noncomm h
 
 end SafeAgents

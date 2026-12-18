@@ -25,8 +25,8 @@ Keep this file current: update it whenever the state changes, and push.
   `FindingCDtrCDtTick`, the operations); S3SE, step (g): J5 to J7 (the claims of
   `Trial/Power/CountTree.lean`, a reading of (CN2) per model beside the present one), then J8 (G1).
   Proved claims stated in a trial file nobody owns are copied verbatim into the library; the main
-  session removes the trial copy at merge. S3RF of wave 10 still runs.
-- **Wave 10 of Phase A** (18 December 2026; done except S3RF; private briefs
+  session removes the trial copy at merge.
+- **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and
   `SMFirstTheoremGACEnd` (steps Y2 to Y4 of `notes/phase-a-g-semimarkov.md`); S3RB, the restriction
@@ -49,7 +49,9 @@ Keep this file current: update it whenever the state changes, and push.
   proved (`CountTree.lean`, `CountTreeModel.lean`, `CountTreeGAC.lean`, `CountTreeIndep.lean`), the
   claims of 4.3 to 4.6 stated (`Trial/Power/CountTree.lean`, open); (CN1) follows from (CN0) and
   (CN2) in these readings. Added: S3RF, `IsRound.prod_nextWaypointAt` (private brief
-  `brief-s3rf.md`).
+  `brief-s3rf.md`); done: false over a semiring that is not commutative
+  (`IsRound.not_prodNextWaypointAt`), the commutative repair proved (`OperationsProd.lean`), 17
+  trial files added to the audit. Wave 10 is done.
 - **Wave 9 of Phase A** (17 December 2026; done; private briefs
   `drafts/briefs-2026-12-17/wave9-common.md` and `brief-s3qa.md` to `brief-s3qf.md`; progress
   private `drafts/task-s3qa/` to `task-s3qf/`). Six agents: S3QA, the claims of
@@ -82,7 +84,7 @@ Keep this file current: update it whenever the state changes, and push.
   S3QB: of the domain trial files' open statements 24 are proved and moved to the library,
   `gacMinOver_le_profile` is false (repair beside it, `BasesMin.lean`),
   `IsRound.prod_nextWaypointAt` stays open (expected false over a semiring that is not commutative;
-  for a next wave: the disproof and the commutative repair). Wave 9 is done.
+  for a next wave: the disproof and the commutative repair; done in wave 10, S3RF). Wave 9 is done.
 - **Wave 8 of Phase A** (17 December 2026; private briefs `drafts/briefs-2026-12-17/wave8-common.md`
   and `brief-s3pj.md`, `brief-s3pk.md`, `brief-s3pl.md`, `brief-s3pw.md`; progress private
   `drafts/task-s3pj/` to `task-s3pw/`). Done: S3PK, X10T (`2512ef7`): the hypotheses on `L` give

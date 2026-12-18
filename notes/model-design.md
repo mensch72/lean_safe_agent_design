@@ -3763,10 +3763,11 @@ so the statement no longer excludes the images of `toGame`.
   from that of both components (`IsRound.prod_isPolicyOn`, `IsRound.prod_dataWF`). And a chance
   draw of the product has a single action, because both of the chance draws that it pairs
   have one. **[proved in the library]**
-- *What the statement does not say.* It is about membership. That the kernel of a round of
-  the product is the product of the two kernels (`IsRound.prod_nextWaypointAt`) is stated
-  without proof, and so are the laws and the step law of the product on the Round domain as
-  a type (`prod_wf`, `prod_stepLaw`).
+- *What the statement does not say.* It is about membership. That the kernel of a round of the
+  product is the product of the two kernels (`IsRound.prod_nextWaypointAt`) is stated without proof
+  (false as stated, over a semiring that is not commutative; proved over a commutative one,
+  `IsRound.prod_nextWaypointAt_comm`, 18 December 2026), and so are the laws and the step law of the
+  product on the Round domain as a type (`prod_wf`, `prod_stepLaw`).
 
 **Volumes under the product.** For listed goal sets the volume of a pair of goals is the product
 of the volumes; in the Round domain it is 1. For trajectory goal sets this is a statement with
@@ -3787,7 +3788,7 @@ of the zipped sequence is the product of the two volumes exactly if p₀ = p₀�
 | `toGame_instantSubmoves` | open | **[proved in scratch]** (Section 2.11) |
 | `toGame_nextWaypointAt` | open | restated: the factor is δ(`fixed 1`), the policy a joint law with `IsJoint` |
 | `nextWaypointAt_eq` | proved | the same equation with w and σ |
-| `addHuman_wf`, `addHuman_stepLaw`, `prod_wf`, `prod_stepLaw`, `IsRound.addGoal`, `IsRound.prod`, `IsRound.prod_nextWaypointAt` | open | restated with the hypotheses of Section 8.4; the last without discounting; `prod_wf` and `prod_stepLaw` proved since (step U1 of Phase A, 17 December 2026), `addHuman_wf` too (step X3, `notes/phase-a-ptl-findings.md`) |
+| `addHuman_wf`, `addHuman_stepLaw`, `prod_wf`, `prod_stepLaw`, `IsRound.addGoal`, `IsRound.prod`, `IsRound.prod_nextWaypointAt` | open | restated with the hypotheses of Section 8.4; the last without discounting; `prod_wf` and `prod_stepLaw` proved since (step U1 of Phase A, 17 December 2026), `addHuman_wf` too (step X3, `notes/phase-a-ptl-findings.md`); `IsRound.prod_nextWaypointAt` false as stated, proved over a commutative semiring (`IsRound.prod_nextWaypointAt_comm`, wave 10) |
 | `FinDist.uniformOn`, `uniformOn_isProb` | proved | no longer used; kept (step 8) |
 
 In the library after step 8 (`Trial/Power/Data.lean`, which keeps its name): the lemmas of that
@@ -4421,7 +4422,9 @@ mentions it, so each of the steps 2 and 3 is one commit across all these files.
       not both believed players.
     - *Still without proof:* `IsRound.prod_nextWaypointAt`, and on the Round domain as a type
       `addHuman_wf`, `prod_wf` and `prod_stepLaw` (all three proved since: the last two in
-      step U1 of Phase A, `addHuman_wf` in step X3, 17 December 2026).
+      step U1 of Phase A, `addHuman_wf` in step X3, 17 December 2026; the first is false as
+      stated and proved over a commutative semiring, `IsRound.prod_nextWaypointAt_comm`, 18
+      December 2026).
   - Step 9: `notes/power-axiomatics.md` keeps its Sections 6.1 to 6.4 as the record of 3
     December 2026 and has a new Section 6.0, which says what the batch changed under parts (a)
     to (d). A rewrite of those four sections was not made: this note is their specification

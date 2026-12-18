@@ -2813,6 +2813,18 @@ written yet and would stand beside this one (ruling 109). Also proved: (CN6) fai
 with `θ ≠ 1` (`countThetaFailsCN6`), and B4 at one chance event whose branches are leaves
 (`chanceEventRecorded`): the count is the same for every merging of the branches iff `ζ = 1`. Not
 yet on a graph domain G1, which is not defined.
+Wave 10 (S3RF): `IsRound.prod_nextWaypointAt` is false as stated (`IsRound.not_prodNextWaypointAt`):
+a path of the product multiplies the factors of both components in the order of play, the product of
+the kernels all factors of the first before those of the second. The counter-model (`domRFCounter`,
+`Trial/Power/OperationsProdCounter.lean`) is over the 2 × 2 matrices over `ZMod 2` with the
+entrywise order, which the statement allows (`[Semiring K] [PartialOrder K]`) but which is not
+compatible with the addition: over the matrices over ℕ or ℚ, non-negative weights that sum to 1 are
+diagonal and commute. The statement stays, as the proposition `IsRound.ProdNextWaypointAt`
+(`Trial/Power/Operations.lean`); the repair over a commutative semiring is proved
+(`IsRound.prod_nextWaypointAt_comm`, `SafeAgents/Models/Domains/OperationsProd.lean`; ruling 112).
+Open: whether it holds over every ordered semiring (`IsOrderedRing`), a variant beside it. With
+this, 17 trial files enter the audit (`Audit/Sketch.lean`), among them `Trial/Power/Bases.lean`,
+`LimitI.lean`, `LimitPTL.lean` and the files of `Trial/Power/Axioms/` on the paper's forms.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

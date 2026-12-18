@@ -13,6 +13,7 @@ import SafeAgents.Models.Humans
 import SafeAgents.Models.Round
 import SafeAgents.Models.Domains.Basic
 import SafeAgents.Models.Domains.Operations
+import SafeAgents.Models.Domains.OperationsProd
 import SafeAgents.Models.Domains.Parallel.Product
 import SafeAgents.Models.Domains.Parallel.Clocks
 import SafeAgents.Models.Domains.Parallel.Relations
