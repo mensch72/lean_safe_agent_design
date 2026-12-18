@@ -148,7 +148,7 @@ column says. Sources are named by their short names above.
 | π, Π | π_i, π: policy and policy profile (Lean `Profile`, variable `π`). | H&H's prospect: "outcome distribution". Aspiration paper's memory-based policy: decision rule. |
 | σ, Σ | None in the core. | Pure profile, aiming map, successor distribution, entry distribution: by those words. |
 | τ | τ: holding time. | Others' strategy (library); trajectory goal; exit map. |
-| κ | κ: pre-event kernel of the measurable layer; finite layer `pre`. | κ = 1/ζ′ (steerability note). |
+| κ | κ: pre-event kernel of the measurable layer, with the wait; in the finite layer `pre` is its image R⁰ on E × X, and the pair `pre`, `hold` is its counterpart for forms with `DrawOnly` (corrected 18 December 2026; `notes/measurable-layer.md`, Section 8, finding 3). | κ = 1/ζ′ (steerability note). |
 | ε | ε: undesired outcome set, in the responsibility strand only. | Mistake rate (EMPO paper). |
 | Ψ, ψ | Ψ: the importance measure on states. | Path probability ψ (H&H). |
 | ϑ, Θ | ϑ: model hypothesis. | θ in the trajectory-power note. |

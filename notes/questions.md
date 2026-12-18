@@ -1102,6 +1102,53 @@ December 2026; `notes/mind.md`, Section 7.2, M1).
 - *Default.* None (rule 36). The trial of task 2.6 states the finite-grid statement only.
 - *First needed.* Stage 5 (task 5.4).
 - *Sources.* plan task 2.6; Section 5.11; `notes/mind.md`, Sections 3.2 and 7.2.
+
+**C36. Time consistency in the measurable layer: is the family M_s a datum?** (asked 18 December
+2026; `notes/measurable-layer.md`, Section 6.2, Q1).
+- *Question.* `notes/model-design.md`, Section 2.13 (property 3 of κ and O), leaves open whether the
+  measurable core takes the family M_s (the law of the state at time s after an event and before
+  the next) as a third kernel, or states time consistency with M_s determined by O for almost
+  every s.
+- *Why it matters.* The fields of the measurable form (task 7.1) and what a flow must provide (task
+  7.3).
+- *Options.* (a) M_s a datum, and time consistency a property that relates it to κ and O; (b) no
+  datum: time consistency asks that such a family exists.
+- *Default.* None (rule 36). The trial of task 2.11 writes both readings (`TimeConsistentWith M`,
+  `TimeConsistent`), so no statement of Stage 2 depends on the answer.
+- *First needed.* Stage 7 (task 7.1).
+- *Sources.* `notes/model-design.md`, Section 2.13; `notes/measurable-layer.md`, Sections 2.2 (item
+  9) and 6.2.
+
+**C37. Agreement of the layers for finite forms whose wait reads the action or the landing**
+(asked 18 December 2026; `notes/measurable-layer.md`, Section 6.2, Q2).
+- *Question.* With κ as the datum of the measurable form (ruling 34 (1)), the law of the wait of a
+  measurable move is its law given (x, e, y). A finite form may give a move a wait that depends on
+  the action or the landing state (ruling 20 (i), coarse models). Task 7.2 says that "the finite
+  layer is the discrete case of the measurable layer": for which finite forms is that stated?
+- *Why it matters.* The scope of task 7.2, and whether coarse models have a measurable image.
+- *Options.* (a) Forms with `DrawOnly` only; (b) every form, through a refinement that splits such
+  a move into an instantaneous sub-move of the action and a timed chance move whose draw carries
+  the joint law of the wait and the landing, with the path laws compared after merging pairs of
+  moves; (c) the measurable form also stores a law of the wait for every move (against ruling 34
+  (1) as written).
+- *Default.* None (rule 36). The trial of task 2.11 states (a), the only option its types allow
+  without new constructions.
+- *First needed.* Stage 7 (task 7.2).
+- *Sources.* `notes/measurable-layer.md`, Sections 2.2 (item 2), 3, 6.2 and 8 (finding 1).
+
+**C38. The occupation kernel of a finite form** (asked 18 December 2026;
+`notes/measurable-layer.md`, Section 6.2, Q3).
+- *Question.* Task 7.2 relates the layers "via the pre-event kernel and the occupation kernel", but
+  a finite form stores no occupation kernel (`DECISIONS.md`, the amendment of L4). Where does the
+  occupation kernel O of the image of a finite form come from?
+- *Why it matters.* The statements of task 7.2, and every metric that integrates over the time
+  between events.
+- *Options.* (a) Only forms whose state does not move between events, with O built from κ
+  (`occStill`); (b) O given with the finite form, as an input of the agreement.
+- *Default.* None (rule 36). The trial's `ofFinite` takes O as an argument, and `occStill` is one
+  value of it.
+- *First needed.* Stage 7 (task 7.2).
+- *Sources.* `notes/measurable-layer.md`, Sections 3, 6.2 and 8 (finding 2).
 ---
 
 ## 4. Class D: settled by the default unless the user objects
@@ -1851,20 +1898,21 @@ NM:476–478, 584–585 (places as in lit-namdp-D8); `code/empo_tree.py:106–10
 |---|---|---|
 | A | needed at Checkpoint 0 | 4 |
 | B | needed before the core is frozen (Checkpoint 2) | 12 |
-| C | needed at a later stage | 35 |
+| C | needed at a later stage | 38 |
 | D | settled by the default unless the user objects | 24 |
 | E | possible errors or gaps in the papers and notes | 21 |
-| | **Total** | **96** |
+| | **Total** | **99** |
 
 Of these, 83 were found in Stage 0; B9 to B12 were added in Stage 2 (the review of 3 December 2026).
 C30 and C31 were added on 12 December 2026 (the specification of task 2.2), and C32 on the same
 day (tasks 2.8 and 2.16). D22 and D23 were added the same day (the specification of tasks 2.9 and
 2.13), and C33 and D24 (the specification of task 2.3). C34 and C35 were added on 18 December
-2026 (the specification of tasks 2.5, 2.6 and 2.10).
+2026 (the specification of tasks 2.5, 2.6 and 2.10), and C36 to C38 on the same day (the
+specification of task 2.11).
 
 Class C by stage: Stage 3: 3 (C1 to C3); Stage 4: 16 (C4 to C16, C30, C31, C33); Stages 3 and
-4: 1 (C17); Stage 5: 5 (C18 to C20, C34, C35); Stage 6: 4 (C21 to C24); Stage 7: 1 (C25); Stage 9: 5
-(C26 to C29, C32).
+4: 1 (C17); Stage 5: 5 (C18 to C20, C34, C35); Stage 6: 4 (C21 to C24); Stage 7: 4 (C25, C36 to
+C38); Stage 9: 5 (C26 to C29, C32).
 
 Class E by source: EMPO paper 8; responsibility material 3; trajectory-power note 1;
 steerability note and short paper 3; dynamic-consistency note 1; Dima et al. (2025) 3;
