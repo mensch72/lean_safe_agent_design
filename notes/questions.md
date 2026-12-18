@@ -911,6 +911,12 @@ none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
   next to the metric. Which numbers a metric takes there, and in what form, is fixed by each
   candidate. The mathematics of the drafts stays, and so does the default on which draft Stage 6
   follows (`model-design.md`, Section 7.2; plan Sections 5.4 and 5.9).
+- *Status (18 December 2026; task 2.15).* The default that the guarantee and the ceiling of a
+  refined step are computed when needed and not kept has a Lean form: they are not affine in the
+  continuation values, so no single input of the replacement form gives them
+  (`RevisionExample.guar_not_input`), and the numbers of one vector, goal or rate are not a bracket
+  for another (`one_vector_only`); the list of the resolutions' inputs is valid for every vector
+  (`inputsGuar_eq`; `Trial/Levels/Revision.lean`, `notes/model-revision.md`, Section 9).
 
 **C22. Hierarchies (decision 14): where do nested models with ambiguity live?**
 - *Question.* (1) A construction for local refinement in plan Section 5.9 (a sub-model beneath
@@ -1363,6 +1369,13 @@ Each default is recorded in the decisions register or in `NAMES.md` and can be r
   bounds the linear value under every policy legal at the draws. In the toy reality the optimum,
   1/2, reads the hidden coin, which the AI player does not see, and is a strict ceiling over the
   closed value 13/40.
+- *Status (18 December 2026; task 2.15).* "State-wise" needs a precision: the core's `withChoice`,
+  and so `gacMinOver` and `gacMaxOver`, take the optimum at each move (x; e, y), source state
+  included, while a state policy reads the draw (e, y) only. The optimum bounds every state policy
+  legal at the draws, and is attained by one where no two states charge the same draw (`OneSource`);
+  otherwise the bound can be strict (`RevisionExample.guar_not_attained`: 0 against 1/2;
+  `Trial/Levels/Revision.lean`). No change of the core is made; a point for the note of Checkpoint
+  2.
 
 **D12. Core vocabulary.**
 - *Question.* "Landing kernel" (design document, trajectory-power note) or "post-event
@@ -1548,6 +1561,8 @@ December 2026; `notes/two-level-models.md`, Section 6.2, H1).
   30).
 - *First needed.* Task 2.15 (phase 2); Stage 6.
 - *Sources.* `notes/model-revision.md`, Sections 2.1 and 5.2; rulings 18, 24 and 30.
+- *Status (18 December 2026; task 2.15).* The default is applied: every statement of
+  `Trial/Levels/Revision.lean` takes the movers as an argument `who`.
 
 **D26. Which likelihood the responsibility bracket of a refined step bounds** (added 18 December
 2026; `notes/model-revision.md`, Section 5.2, R2).
@@ -1563,6 +1578,8 @@ December 2026; `notes/two-level-models.md`, Section 6.2, H1).
 - *First needed.* Task 2.15 (phase 2); task 6.4.
 - *Sources.* `notes/model-revision.md`, Sections 4 (T6) and 5.2; plan Section 5.4, task 6.4;
   question C24.
+- *Status (18 December 2026; task 2.15).* The default is applied: `likelihood_bracket` bounds
+  the likelihood under a fixed profile and resolution.
 
 ---
 

@@ -3,6 +3,7 @@ import Trial.CoreSketch.Views
 import Trial.Examples.Design
 import Trial.Examples.Grid
 import Trial.Levels.Hierarchy
+import Trial.Levels.Revision
 import Trial.Mind.Belief
 import Trial.Mind.Code
 import Trial.Mind.Embedded

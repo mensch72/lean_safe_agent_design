@@ -509,3 +509,130 @@ suffices and no table is needed (L15: the table evaluator is for large models).
    holds for every state resolution and is attained by pure state resolutions (attainment S), so
    it is tight only for an optimiser who observes the state, as plan Section 5.4 and question D11
    say. A confirmation, not a surprise.
+
+---
+
+## 9. Result (18 December 2026)
+
+Phase 2 wrote `Trial/Levels/Revision.lean` and `Trial/Levels/RevisionOpen.lean` (both untracked).
+`Revision.lean` imports `Trial.Models.Inputs` only, has no `sorry` and no axiom, and changes no
+other file. Sections 1 to 8 are left as reviewed; where phase 2 shows them wrong, this section says
+so (Section 9.4).
+
+### 9.1 The tests
+
+| Test | Result | Declarations that show it |
+|---|---|---|
+| T1. The coarse value with the bracket inputs bounds the refined value | passed | `readValue_bracket` (every state resolution legal at the draws, every coarse state; hypotheses: both forms well formed, the coarse state policy legal at the draws, weights and factors not negative, the entry law not negative; `ExitsBelow` is not needed for the bracket); `refined_eq_repl` (the middle term is `linValueRepl` with the sub-model's input); from `subGuar_le`, `le_subCeil`, `subValue_mono`, `readValue_mono`. Kernel: `RevisionExample.bracket_order` (both resolutions, both weights), `weight_one`, `weight_delta` |
+| T2. The bracket is exact when nothing is unresolved | passed | `subGuar_none`, `subCeil_none`, `readValue_exact`, `subGuar_forced` (both ends), `EventGameForm.Staged.withChoice_none` (P*). Kernel: `exact_mix` |
+| T3. The guarantee is no input of form (i) | passed | `RevisionExample.guar_not_input`, proved from four kernel values and the additivity of `FinDist.expect` |
+| T4. The bracket for one vector is not valid for another | passed | Kernel: `one_vector_only` (all facts of Section 4, T4); `inputsGuar_eq`, `inputsCeil_eq` (the list of the resolutions' inputs gives the ends) |
+| T5. A pair of inputs as a range is valid and loose | passed | `read_mono_input`; kernel: `range_loose` (1/2 against 1) |
+| T6. For responsibility, the bracket bounds the likelihood | passed | `likelihood_bracket`; kernel: `likelihood` ([0, 1/2]). T6′ not stated, as planned |
+| T7. The sub-model's values are computed when needed | passed | `subValue_eq_input`, `subInput_charges`, `refined_eq_repl`; kernel: `inputs` (the inputs by `elimKernelL` and `FinDist.normal`), `refined_left` (`linValueRepl` with the computed input of left is 1 for {p}, through `refined_eq_repl` and the kernel) |
+
+The three statements marked S are proved, with one added hypothesis (Section 9.4, item 1):
+`subGuar_attained`, `subCeil_attained` and `readValue_attained`. Their forms without it are false:
+`RevisionExample.guar_not_attained`, with `two_not_oneSource`.
+
+### 9.2 `sorry`
+
+None. `Revision.lean` contains no `sorry`; `RevisionOpen.lean` contains no declaration, only a
+module comment saying why (every statement of Section 1.1 is proved in `Revision.lean`). No task
+is needed to remove a `sorry`.
+
+### 9.3 Which declaration computes the example's metric
+
+Sections 1.2 and 5.3 (item 9) say that the example's metric is "in the form of `gacRepl` (value
+below the target)". That is wrong: in `Inputs.lean`, `gacRepl` is the capability C (1 on the
+target, B elsewhere); the value below the target B is `linValueRepl` with the hit terms. The
+example computes B, the reader at an entry state (Section 2.2):
+
+- `RevisionExample.coarseAt r g F` is `coarse.readValue (wc r) σc (goal g) (kill g) 0 .s0 .go .s0
+  .go F .s0`, where `goal g` is the indicator of `coarse.hit g` (read with the coarse waypoint
+  flag), `kill g` is 1 minus it, the boundary values are 0, and `wc r` is the weight 1 or
+  `coarse.weight δ`.
+- The readers `F` of the pair are `lo r g` and `hi r g` (`subGuar`, `subCeil` of the arrival
+  terms `arr g v = arrivalAt (goal g) (kill g) .s0 .go .s0 .go v`), `val r ρ g` (`subValue` under
+  the resolution ρ) and `own r g` (`EventGameForm.ownRead`, the coarse model's own step). Inside
+  the sub-model nothing is collected (`cms = 0`, `κs = 1`), with the weight `ws r`, 1 or
+  `sub.weight δ`.
+- By `refined_eq_repl` (instance `refined_left`), `readValue` with the reader `subValue ρ ∘
+  arrivalAt` is `linValueRepl` with `cm = goal g`, `κ = kill g` and `StepInputs.only … (subInput
+  …) (fun _ _ => 0)`: the B of the formula in `Inputs.lean`. At `s0`, which is in none of the
+  goals, B and C agree, so every number of Section 1.2 is unchanged.
+
+### 9.4 Findings that change Section 8 (and the sections they cite)
+
+1. **The ends are attained only where every draw is made from one state.** This corrects Section
+   2.4 ("Attained"), the S marks of Section 1.1, the row "Resolutions" of Section 5.1 and finding
+   9. The core's `withChoice` takes the minimum at each move (x; e, y), and what the action stage
+   minimises (the contribution, the factor, the weight of the move) may depend on the source state
+   x; a state policy reads (e, y) only. The ends are therefore the values of pure state
+   resolutions under the named hypothesis `EventGameForm.OneSource` (no two states charge the same
+   draw), which holds in every form whose draws keep their source as pre-event state. Without it
+   they need not be: in `RevisionExample.two` two states draw the same (e, y), and what is
+   collected depends on the source; the guarantee is 0 and every resolution legal at the draws has
+   the value 1/2 (`guar_not_attained`). The bracket itself holds for every state resolution
+   (`subGuar_le`, `readValue_bracket`); it is tight for an optimiser who observes the source state
+   of a move, not only its pre-event state. `gacMinOver` and `gacMaxOver` use the same
+   construction. No change of the core is needed; the reading of "state" in question D11 and in
+   the comment of `withChoice` may need this precision.
+2. **Fewer hypotheses than planned.** `subInput_charges` needs only `ExitsBelow` (no law of the
+   sub-model); `readValue_below` needs no `StepReadsBelow`; `readValue_own` needs no law;
+   `read_mono_input` needs no non-negative kernel. The statements with order need an ordered
+   semiring (`Semiring`, `PartialOrder`, `IsOrderedRing`, and `LinearOrder` for the minimum), not a
+   linearly ordered commutative ring (Section 7); commutativity is needed by `subValue_eq_input`
+   and by what uses it (`refined_eq_repl`, `readValue_exact`, `inputsGuar_eq`, `inputsCeil_eq`,
+   `own_in_bracket`).
+3. **Changes to Section 1.1.** The attainment statements carry `OneSource` and a state policy of
+   the other movers legal at the draws; "pure" is stated where the menu is not empty (a point mass
+   at an empty menu would charge an action off the menu). `EventGameForm.Staged.withChoice_none`
+   comes before `subValue_mono`, whose proof uses it. `inputsGuar` and `inputsCeil` are folds of
+   `min` and `max` over `StepInput.read`. Added public declarations: `readStep` and
+   `readStep_local` (the one-step operator of `readValue`), `inputsLower_only`,
+   `stepReadsBelow_read`, `ownRead` (the coarse model's own step at the pair),
+   `stepReadsBelow_subValue`, `stepReadsBelow_subGuar`, `stepReadsBelow_subCeil` (the
+   consequences of `subInput_charges` that Section 1.1 announces), `inputsCeil_eq` ("likewise the
+   ceiling") and `OneSource`. Private auxiliaries: facts on weighted lists, folds of `min` and
+   `max`, the first-arrival solution of a system read at its terminal states
+   (`linSolve_terminal`), the comparison of two staged recursions with choice, and the
+   construction of the attaining resolution.
+4. **Findings 4 and 5 confirmed.** `readValue` is written with `rankFix`. `readValue_repl`,
+   `refined_eq_repl` and `readValue_exact` need the coarse model with the finite family `WaitLaw K`
+   (through `Inputs.lean`); `readValue`, the bracket and the attainment statements hold for any
+   type of laws, in both models.
+5. **The estimate of Section 6 was low** (about 35 declarations and 600 lines planned). The
+   general part has 50 public and 24 private declarations; the bracket and attainment proofs
+   handle the action stage at the charged draws through five auxiliaries. The superposition
+   statement, the expected risk, took about 50 lines, through `elimKernel_eq` on measures and
+   `elimKernelL_toFinsupp`.
+
+No free normative parameter is added: the rule for ambiguity stays open (ruling 24), and the
+minimum and the maximum are the two ends of a bracket.
+
+### 9.5 Cost
+
+Measured under the lock with `LEAN_NUM_THREADS=2`:
+
+- `lake env lean Trial/Levels/Revision.lean`: 6.9 s, peak 7.55 GB (the general part alone: 4.9 s,
+  7.47 GB; the imports alone: 6.65 GB, Section 7). The example, with the three checks of
+  well-formedness, adds about 2 s and 0.1 GB.
+- `lake build Trial.Levels.Revision Trial.Levels.RevisionOpen`: passed without warnings, 15.6 s
+  wall time (5.0 s and 3.1 s for the two modules), peak 7.73 GB; rerun after the last edit to the
+  module docstring: 16.3 s (6.3 s and 3.6 s), peak 7.72 GB.
+
+### 9.6 Line counts
+
+- `Trial/Levels/Revision.lean`: 1589 lines; the general part 1235 lines (50 public and 24 private
+  declarations), the example `RevisionExample` 354 lines (three forms, 18 theorems, about 65 facts
+  evaluated by the kernel).
+- `Trial/Levels/RevisionOpen.lean`: 17 lines, no declaration.
+
+**Main session, at the review (18 December 2026).** `RevisionOpen.lean` held no declaration and
+was not kept: since every statement of the step is proved, `Revision.lean` is the only file of the
+step, and it is in the audit (`Audit/Sketch.lean`). The finding of Section 9.4, item 1, bears on
+the core's `withChoice` (its action stage takes the move (x; e, y), source state included) and so
+on `gacMinOver` and `gacMaxOver`: their ends are tight for an optimiser who observes the source
+state of a move, and are attained by state policies under `OneSource`. It is recorded under
+question D11 for the note of Checkpoint 2; no change of the core is made.
