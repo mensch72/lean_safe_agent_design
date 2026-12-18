@@ -28,7 +28,12 @@ Keep this file current: update it whenever the state changes, and push.
   session removes the trial copy at merge. After a usage-limit stop (the limit reset at 04:10 UTC,
   18 December 2026) every agent was resumed by message. Done: S3SD, the twelve level-C verdicts
   proved as stated and `FindingCDtrCDtTick` proved (`LevelCVerdict.lean`,
-  `LevelCVerdictGadget.lean`); open there: the ten statements on the operations.
+  `LevelCVerdictGadget.lean`); open there: the ten statements on the operations. Added: S3SF, the
+  ten statements on the operations in `Trial/Power/LevelCSelection.lean`; S3SG, the open statements
+  of `Trial/Parallel/` (private briefs `brief-s3sf.md`, `brief-s3sg.md`). Done: S3SC, the restated
+  claims of level C settled (six proved, `TickFirstTheoremGACPowEnd` false given Q1, repaired by
+  (CD-tr); `LevelCEndPow.lean`), 14 of the 18 restated claims of levels I and P reduced to the old
+  claims on the forms.
 - **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and

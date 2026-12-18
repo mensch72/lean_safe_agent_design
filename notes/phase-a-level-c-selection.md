@@ -73,6 +73,27 @@ of law 1, so a wait of one unit multiplies `lawCap` by `φ(1)`; `d ≥ 0` follow
 `not_past`, and no bound `d ≤ 1` is used. So on the Tick domain, under (C1c), (CD-tr) gives
 (CD-t), and it is strictly stronger (`selCCandLogPer_verdictCDtr`). The ten statements on the
 operations (Section 1 and Section 7) stay open.
+Wave 11 (18 December 2026, S3SC): `SMFirstTheoremGACPowEnd`, `SMFirstTheoremGACIdEnd`,
+`TickFirstTheoremGACIdEnd`, `FindingCRtSMEnd` and `FindingCRtTickEnd` are proved
+(`smFirstTheoremGACPowEnd`, …, `findingCRtTickEnd`, `Trial/Power/LevelCEnd.lean`). Under (C1c),
+(C2a), (C3-t), (C4-t-End) and (C5a-End) there is an `a` in `(0, 1)` such that at every start state
+the capability is `G(D)`, with `D = E a^τ` for the hitting time `τ` (a miss counting 0) and
+`G(q)` the capability of the law `q δ_0 + (1 − q) δ_none` (`LevelCEndPow.sm_capv_eq`,
+`LevelCEndPow.tick_capv_eq`, `SafeAgents/Power/Axioms/LevelCEndPow.lean`), and the axioms on the
+selection, read in the gadgets of the first theorems, fix `G` on the forms.
+`TickFirstTheoremGACPowEnd` is false, given `QuasiArithRepLottery`
+(`not_tickFirstTheoremGACPowEnd`): `ψ = selCLogPer 1` after `levelCEndGAC 1`
+(`LevelCEndLP.levelCEndLogPerGAC`) meets the five axioms and (CD-t), since on the Tick domain
+(CD-t) holds only at waits of whole units, where `ψ(e^(−d) v) = e^(−d) ψ(v)`; it is not of the
+power form, since `ψ(e^(−1)) = e^(−1)` and `ψ(e^(−3/4)) ≠ e^(−3/4)`. The repair is
+`TickFirstTheoremGACPowRandEnd`, with (CD-tr), proved. The relations `SureWait`, `FailRisk` and
+`RandWait` read `nextLaw`; this does not matter here, since the gadgets used have events that end
+at start states, and the splits of `SafeAgents/Power/Axioms/LevelCRt.lean` hold on that reading.
+Fourteen of the eighteen restated claims of the levels I and P now follow from the claims on the
+forms alone (`findingI6aPowerSMCDtEnd_of_form`, …, `tickP8ZCDtrEnd_of_form`); they stay open with
+their premises. The four with (CD-t) on the Tick domain (`FindingI6aPowerWCCDtEnd`,
+`TickZ2CDtEnd`, `FindingP5aExpWCCDtEnd`, `TickP8ZCDtEnd`) stay open: their premise, the restated
+first theorem, is false, and their versions with (CD-tr) follow.
 
 ## 1. The operations
 

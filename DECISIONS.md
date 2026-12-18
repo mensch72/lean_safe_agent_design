@@ -2834,6 +2834,20 @@ is proved (`findingCDtrCDtTick`, factor `φ(1)^d`): under (C1c), (CD-tr) gives (
 domain, and it is strictly stronger (`selCCandLogPer_verdictCDtr`); both stay as candidate axioms.
 Open in that file: the ten statements on the operations (`delay`, `failRisk`, `randWait`), which
 need `IsTick` carried through the operations and a simulation of the path laws.
+Wave 11 (S3SC): with the steps read at the end of the event, the restated claims of level C are
+settled (`Trial/Power/LevelCEnd.lean`). Under (C1c), (C2a), (C3-t), (C4-t-End), (C5a-End) the
+capability at a start state is a function `G` of the mean discount `D = E a^τ` for one `a ∈ (0, 1)`
+(`LevelCEndPow.sm_capv_eq`, `tick_capv_eq`), and the axioms of the selection fix `G`:
+`SMFirstTheoremGACPowEnd`, `SMFirstTheoremGACIdEnd`, `FindingCRtSMEnd`, `TickFirstTheoremGACIdEnd`,
+`FindingCRtTickEnd` and `TickFirstTheoremGACPowRandEnd` hold. `TickFirstTheoremGACPowEnd` is false
+given Q1 for lotteries (`not_tickFirstTheoremGACPowEnd`): on the Tick domain (CD-t) sees only waits
+of whole units, under which the log-periodic `ψ` after `levelCEndGAC 1` is invariant; it stays as a
+`def … : Prop` beside its disproof, and its repair is the claim with (CD-tr), proved. So the
+selection on the Tick domain needs (CD-tr), as wave 9 expected for the old readings. Of the 18
+restated claims of levels I and P, 14 follow from the old claims on the forms alone (`…_of_form`);
+the four with (CD-t) on the Tick domain stay open, their versions with (CD-tr) following. That
+`SureWait`, `FailRisk` and `RandWait` read `nextLaw` does not matter for these claims, since the
+gadgets' events end at start states.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
