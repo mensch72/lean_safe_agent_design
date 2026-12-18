@@ -94,6 +94,22 @@ forms alone (`findingI6aPowerSMCDtEnd_of_form`, …, `tickP8ZCDtrEnd_of_form`); 
 their premises. The four with (CD-t) on the Tick domain (`FindingI6aPowerWCCDtEnd`,
 `TickZ2CDtEnd`, `FindingP5aExpWCCDtEnd`, `TickP8ZCDtEnd`) stay open: their premise, the restated
 first theorem, is false, and their versions with (CD-tr) follow.
+Wave 11 (18 December 2026, S3SF): of the ten statements on the operations,
+`TickModel.delay_sureWait` and `SemiMarkovModel.delay_sureWait` are proved as stated (the clock `hc`
+is not needed). On the old states a delay, a risk of failure and the two copies of `shiftCopy`
+simulate the model, so the path laws from the copies are those of the model at every fuel, with no
+hypothesis (`SafeAgents/Power/Axioms/LevelCOps.lean`). `TickModel.FailRiskFailRisk`,
+`SemiMarkovModel.FailRiskFailRisk` and `TickModel.RandWaitRandWait` are false: with the robot's
+policy zero at a state `s₀` that is not terminal, the path law from `s₀` has mass 0, and with
+`p = 1` (`q = 0`) the law of the next start state from the new state is 0, not a point mass
+(`not_failRiskFailRisk` on both domains, `not_randWaitRandWait`, in the models `levelCOpsCex`). They
+are now closed propositions (`def … : Prop := ∀ …`, formerly the theorems `failRisk_failRisk` and
+`randWait_randWait`) beside their disproofs, statements unchanged, and hold with the admissibility
+of the situation of `M` and a goal of a counted human, under which the path laws have mass 1
+(`failRisk_failRisk_adm`, `randWait_randWait_adm`). The five statements that the operations do not
+lead out of the domain stay open: admissibility is not known to give the laws `M.WF` that the lemmas
+on the images ask; with `M.WF` as a further hypothesis the two on a delay are proved
+(`TickModel.levelCOps_delay_sit_adm_of_wf`, `SemiMarkovModel.delay_timedSit_adm_of_wf`).
 
 ## 1. The operations
 
@@ -116,8 +132,9 @@ read inside one situation, as relations, as `SMGACStep` and the wait of (I6-D)
   to `z` with `1 − p`) realise the risk. `SemiMarkovModel.timedSit` (new) reads a model with a
   clock as a timed situation, as `TickModel.sit` does. For each operation and domain:
   `…_sit_adm` (`…_timedSit_adm`), the operation does not lead out of the domain (for the risk:
-  `z` terminal at the time of `s₀`, `0 < p ≤ 1`), and `delay_sureWait`, `failRisk_failRisk`, it
-  realises the relation and keeps the law of the hitting time at `s₀` [stated in Lean, `sorry`].
+  `z` terminal at the time of `s₀`, `0 < p ≤ 1`), and `delay_sureWait`, `FailRiskFailRisk`, it
+  realises the relation and keeps the law of the hitting time at `s₀` [stated in Lean; status:
+  wave 11, S3SF, above].
   No operation was found to lead out; on the Round domain a delay does
   (`RoundModel.delay_not_wf`), which is outside these two domains.
 
@@ -178,7 +195,7 @@ Stated as `FindingCDtTickNotPow` [stated in Lean]; so the claim fails wherever Q
 **`SMFirstTheoremGACId`**, **`TickFirstTheoremGACId`**: the level C with (CF-t) gives
 `SMGACIdForm` (`TickGACIdForm`), `C = E a^(τ_g − t)`, the form with `f = id` [by hand, open].
 (ii) At a risk `1 − p` before `x`, `c(x₀) = p c(x)`, so `f(C(x₀)) = p f(C(x))`. (iii) With `x`
-in the goal (realised by `…failRisk_failRisk` for every `p ∈ (0, 1]`), (CF-t) gives `f(p) = p`;
+in the goal (realised by `…FailRiskFailRisk` for every `p ∈ (0, 1]`), (CF-t) gives `f(p) = p`;
 with `f(0) = 0`, `f = id` on `[0, 1]`. Algebraic, no functional equation; the same on both
 domains, since the event of the risk has duration 0. Q3 enters only through `SMFirstTheoremGAC`.
 
@@ -267,8 +284,8 @@ The user chose option (a) of point 1 of Section 6. Statements in `Trial/Power/Le
   `TickModel.randWait`: in `TickModel.shiftCopy` (two copies of the model, the second one unit
   later) a `delay` of one unit before `(s₀, true)`, and before it a `failRisk` step to the delay
   with `q` and to `(s₀, false)` with `1 − q`; `randWait_sit_adm` (it stays in the domain for
-  `0 ≤ q ≤ 1`) and `randWait_randWait` (it realises the relation and keeps the law at `s₀`)
-  [stated in Lean, `sorry`].
+  `0 ≤ q ≤ 1`) and `RandWaitRandWait` (it realises the relation and keeps the law at `s₀`)
+  [stated in Lean; status: wave 11, S3SF, at the top].
 - **(CD-tr)** (`AxiomCDtrTick`): there is `φ` with `C(x₀) = φ(q) C(x)` at every such wait; the law
   of the wait is fixed by `q`.
 - **`TickFirstTheoremGACPowRand`**: the level C with (CD-tr) gives `TickGACPowForm` [by hand,

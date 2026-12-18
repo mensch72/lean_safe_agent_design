@@ -1,6 +1,7 @@
 import Trial.Power.SemiMarkovReadings
 import SafeAgents.Power.Axioms.LevelCDead
 import SafeAgents.Power.Axioms.LevelCRt
+import SafeAgents.Power.Axioms.LevelCOps
 import SafeAgents.Power.Axioms.LevelCVerdict
 import SafeAgents.Power.Axioms.LevelCVerdictGadget
 
@@ -28,8 +29,15 @@ by one admissible gadget each (`selCCandPow_not_axiomCFtSM`, …,
 `selCV_cdtrTick` turn an axiom met by a function of `selCPaper` into a functional equation of
 the function; the gadgets are read in `SafeAgents/Power/Axioms/LevelCVerdict.lean`).
 `FindingCDtrCDtTick` is proved (`findingCDtrCDtTick`), with the gadget with a wait of
-`SafeAgents/Power/Axioms/LevelCVerdictGadget.lean`.  Open: the ten statements on the operations
-(`TickModel.delay_sit_adm`, …, `TickModel.randWait_randWait`).
+`SafeAgents/Power/Axioms/LevelCVerdictGadget.lean`.  Of the ten statements on the operations,
+`TickModel.delay_sureWait` and `SemiMarkovModel.delay_sureWait` are proved;
+`TickModel.FailRiskFailRisk`, `SemiMarkovModel.FailRiskFailRisk` and
+`TickModel.RandWaitRandWait` are false (`not_failRiskFailRisk`, `not_randWaitRandWait`: the
+robot's policy zero at `s₀`) and hold with admissibility and a goal of a counted human
+(`failRisk_failRisk_adm`, `randWait_randWait_adm`); the five statements that the operations do
+not lead out of the domain (`TickModel.delay_sit_adm`, …, `TickModel.randWait_sit_adm`) are open,
+the two on a delay proved with the laws `M.WF` as a further hypothesis
+(`TickModel.levelCOps_delay_sit_adm_of_wf`, `SemiMarkovModel.delay_timedSit_adm_of_wf`).
 
 Ruling 101 asks for candidate axioms that select the function `f` of the level-C forms
 `SMGACForm` and `TickGACForm`, the claims that they select it, a verdict matrix of candidates, and
@@ -43,7 +51,9 @@ restated with (CD-t) in place of the assumed form.
   realised by operations on the models: `TickModel.delay` and `SemiMarkovModel.delay` (a sure
   wait), and the new `TickModel.failRisk` and `SemiMarkovModel.failRisk` (a risk of failure),
   read as timed situations by `TickModel.sit` and the new `SemiMarkovModel.timedSit`; the
-  statements that they do not lead out of the domain and realise the relations carry `sorry`.
+  statements that they do not lead out of the domain carry `sorry` (`…_of_wf`: with `M.WF`);
+  those that they realise the relations are proved (`delay_sureWait`) or false and repaired
+  (`FailRiskFailRisk`: `not_failRiskFailRisk`, `failRisk_failRisk_adm`).
 * The axioms: (CD-t) `AxiomCDtSM`, `AxiomCDtTick`; (CF-t) `AxiomCFtSM`, `AxiomCFtTick`; (CR-t)
   `AxiomCRtSM`, `AxiomCRtTick`, and read in one situation `AxiomCRtOneSM`, `AxiomCRtOneTick`
   (with `axiomCRtOneSM_of_axiomCRtSM`, `axiomCRtOneTick_of_axiomCRtTick`, proved).
@@ -54,7 +64,8 @@ restated with (CD-t) in place of the assumed form.
   `FindingCDtTickNotPow` (false: `not_findingCDtTickNotPow`).
 * Ruling 104, on the Tick domain: the wait of a random duration `TickSit.RandWait`, realised by
   `TickModel.randWait` (from `TickModel.shiftCopy`, `delay` and `failRisk`; `randWaitPolicy`,
-  `randWait_sit_adm`, `randWait_randWait`); the axiom (CD-tr) `AxiomCDtrTick`; the claims
+  `randWait_sit_adm`, `RandWaitRandWait`, false: `not_randWaitRandWait`, repaired:
+  `randWait_randWait_adm`); the axiom (CD-tr) `AxiomCDtrTick`; the claims
   `TickFirstTheoremGACPowRand` and `FindingCDtrCDtTick` (proved: `findingCDtrCDtTick`, from
   `selCV_lawCap_shift` and `selCV_lawCap_shift_nat`); the verdicts `…_verdictCDtr`; the four
   Tick statements restated with (CD-tr) (suffix `CDtr`), beside those with (CD-t) (suffix `CDt`);
@@ -108,7 +119,7 @@ def SureWait (σ : TimedSit K) (h : σ.S.M) (g : σ.Γ) (x₀ x : σ.X) (d : K) 
 `g` of `h`, not terminal, whose event has the duration 0 and whose next start state is `x` with
 probability `p` and else a terminal state `z` outside the goal.  Then the law of the hitting time
 from `x₀` is `p` times that from `x` and `1 − p` on `none` [by hand];
-`SemiMarkovModel.failRisk` realises the relation (`SemiMarkovModel.failRisk_failRisk`).
+`SemiMarkovModel.failRisk` realises the relation (`SemiMarkovModel.FailRiskFailRisk`).
 
 * `K`, `[Field K]`: the scalars, a field (implicit)
 * `σ`: the timed situation
@@ -151,7 +162,7 @@ def SureWait (σ : TickSit K) (h : σ.S.M) (g : σ.Γ) (x₀ x : σ.X) (d : ℤ)
 
 /-- **an independent risk `1 − p` of failure before `x` on the Tick domain**: as
 `TimedSit.FailRisk`, the event of the risk of duration 0; `TickModel.failRisk` realises it
-(`TickModel.failRisk_failRisk`).
+(`TickModel.FailRiskFailRisk`).
 
 * `K`, `[Field K]`: the scalars, a field (implicit)
 * `σ`: the situation of the Tick domain
@@ -229,7 +240,11 @@ def failRisk [Ring K] (M : TickModel n St Ar Ah Γ K) (s₀ z : St) (p : K) (ar 
 variable [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
 
 /-- **a delay does not lead out of the Tick domain**: if the situation of `M` is admissible, so
-is that of the delay before `s₀`, with the single actions at the new state.
+is that of the delay before `s₀`, with the single actions at the new state.  Status [open.  With
+the laws of `M` (`M.WF`) as a further hypothesis it is proved,
+`TickModel.levelCOps_delay_sit_adm_of_wf`; admissibility is not known to give these laws, and
+without them the clauses of `IsTick` of the delay have to be carried over from those of `M` on
+the image].
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
   humans' actions, the goal labels and the scalars (implicit)
@@ -254,7 +269,9 @@ theorem delay_sit_adm [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Decidab
 
 /-- **a delay realises a sure wait**: in the situation of the delay before `s₀`, the new state is
 a sure wait of its duration before `s₀` for every goal, and the law of the hitting time at `s₀` is
-that in the situation of `M`.
+that in the situation of `M`.  Status [proved, with no hypothesis: the old states simulate `M`
+(`TickModel.levelCOps_hitTimeLaw_sim`), and the next start state after the new round is `s₀`
+(`TickModel.levelCOps_nextLaw_charges_newRound`)].
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
   humans' actions, the goal labels and the scalars (implicit)
@@ -281,7 +298,26 @@ theorem delay_sureWait [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Decida
     (((M.delay s₀ ar ah d).sit (delayPolicy πr ar)
         fun i => RoundModel.delayPolicy (πh i) ah).hitTimeLaw h g (.round (some s₀))).toFinsupp
       = ((M.sit πr πh).hitTimeLaw h g (.round s₀)).toFinsupp := by
-  sorry
+  refine ⟨⟨rfl, rfl, ?_, ?_, ?_, ?_⟩, ?_⟩
+  · cases h <;> simp [TickSit.target, TickModel.sit, toHumanModel, RoundModel.toHumanModel,
+      GoalSet.listed, Meaning.reachTarget, TickModel.delay, RoundModel.delay, RoundState.base]
+  · simp [EventGameForm.isTerminal, TickModel.sit, toWorld, toGame, RoundForm.toGame,
+      TickModel.delay, RoundModel.delay, FinDist.pure]
+  · intro p hp
+    have hp' : ((M.delay s₀ ar ah d).toRoundForm.toGame.pre (.round none)).Charges p := hp
+    rcases RoundForm.domQB_pre_charges _ hp' with ⟨s₁, hx, -, rfl⟩ | ⟨s₁, ar₁, as₁, hx, -, -⟩
+    · cases hx
+      cases d <;> simp [TickModel.sit, eventTime, time, durZ, TickModel.delay, RoundState.base]
+    · cases hx
+  · intro y hy
+    obtain ⟨as, s', h1, rfl⟩ := levelCOps_nextLaw_charges_newRound (M.delay s₀ ar ah d) _ _ h g
+      (s := none) (ar := ar) rfl (List.mem_singleton_self ar)
+      (fun a ha => FinDist.Charges.of_pure ha) (Nat.succ_pos _) hy
+    obtain rfl := FinDist.Charges.of_pure h1
+    rfl
+  · exact congrArg FinDist.toFinsupp (levelCOps_hitTimeLaw_sim M (M.delay s₀ ar ah d) some
+      (levelCOps_delay_sim M s₀ ar ah d) 0 (fun s => by simp [TickModel.delay]) πr πh _ _
+      (fun _ => rfl) h g (.round s₀))
 
 /-- **a risk of failure does not lead out of the Tick domain**: if the situation of `M` is
 admissible, `z` is terminal at the time of `s₀` and `0 < p ≤ 1`, the situation of
@@ -305,6 +341,10 @@ admissible, `z` is terminal at the time of `s₀` and `0 < p ≤ 1`, the situati
 * `hp`: `0 < p`
 * `hp1`: `p ≤ 1`
 
+Status [open.  The route of `TickModel.levelCOps_delay_sit_adm_of_wf` needs, beyond `M.WF`, the
+laws of `M.failRisk s₀ z p ar ah` and weak coverage at its new state, read from the capability
+there].
+
 The result is that the situation of `M.failRisk s₀ z p ar ah` is admissible. -/
 theorem failRisk_sit_adm [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
     (M : TickModel n St Ar Ah Γ K) (πr : St → FinDist K Ar) (πh : Fin n → St → FinDist K Ah)
@@ -314,9 +354,127 @@ theorem failRisk_sit_adm [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Deci
       fun i => RoundModel.delayPolicy (πh i) ah).Adm := by
   sorry
 
-/-- **a risk of failure realises `FailRisk`**: in the situation of `M.failRisk s₀ z p ar ah`, the
-new state puts the risk `1 − p` of failure before `s₀` for every goal that does not contain the
-terminal state `z ≠ s₀`, and the law of the hitting time at `s₀` is that in the situation of `M`.
+/-- **a risk of failure realises `FailRisk`** (disproved: `TickModel.not_failRiskFailRisk`; the
+statement formerly named `failRisk_failRisk`, unchanged; the repair is `failRisk_failRisk_adm`):
+in the situation of `M.failRisk s₀ z p ar ah`, the new state puts the risk `1 − p` of failure
+before `s₀` for every goal that does not contain the terminal state `z ≠ s₀`, and the law of the
+hitting time at `s₀` is that in the situation of `M`.  Status [false as stated, disproved in
+Lean.  The law of the next start state reads the mass of the path law from `s₀`, which is 1 only
+under a policy: with the robot's policy zero at a state `s₀` that is not terminal and `p = 1`, it
+is 0.  The second equation holds as stated.  The repair `TickModel.failRisk_failRisk_adm`
+(proved) adds the admissibility of the situation of `M` and a goal of a counted human].
+
+Since wave 11 it is stated as a proposition (`def … : Prop`) beside its disproof, as every false
+claim is; before, it was a theorem left with `sorry`. The statement is unchanged.
+
+It has no parameters.  The result is the proposition that quantifies over the original's
+arguments, in its order, with these roles:
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
+  humans' actions, the goal labels and the scalars
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of them
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq K]`: an ordered field
+  with decidable equality
+* `M`: the model
+* `πr`: the robot's policy
+* `πh`: the humans' policies
+* `s₀`: the state reached without failure
+* `z`: the state of failure
+* `p`: the probability of no failure
+* `ar`, `ah`: the single actions at the new state
+* `h`: the human
+* `g`: the goal
+* the hypothesis `M.terminal z = true`: `z` is terminal
+* the hypothesis `z ≠ s₀`: `z` is not `s₀`
+* the hypothesis `M.target g z = false`: `z` is not in the goal `g`
+
+and says: `FailRisk` at the new state before `s₀` with `p`, and the equality of the two laws of
+the hitting time at `s₀`. -/
+def FailRiskFailRisk : Prop :=
+  ∀ {n : ℕ} {St Ar Ah Γ K : Type} [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah] [Field K]
+    [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] (M : TickModel n St Ar Ah Γ K)
+    (πr : St → FinDist K Ar) (πh : Fin n → St → FinDist K Ah) (s₀ z : St) (p : K) (ar : Ar)
+    (ah : Ah) (h : RoundMover n) (g : Γ),
+    M.terminal z = true → z ≠ s₀ → M.target g z = false →
+    ((M.failRisk s₀ z p ar ah).sit (delayPolicy πr ar)
+        fun i => RoundModel.delayPolicy (πh i) ah).FailRisk h g (.round none) (.round (some s₀))
+      p ∧
+    (((M.failRisk s₀ z p ar ah).sit (delayPolicy πr ar)
+        fun i => RoundModel.delayPolicy (πh i) ah).hitTimeLaw h g (.round (some s₀))).toFinsupp
+      = ((M.sit πr πh).hitTimeLaw h g (.round s₀)).toFinsupp
+
+omit [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah] in
+/-- **a risk of failure simulates its model** along `some`.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the actions, the goal labels
+  and the scalars (implicit)
+* `[Ring K]`: the weights `p` and `1 − p`
+* `M`: the model
+* `s₀`, `z`: the states reached without and with failure
+* `p`: the probability of no failure
+* `ar`, `ah`: the single actions at the new state
+
+The result is `M.toRoundModel.LevelCOpsSim (M.failRisk s₀ z p ar ah).toRoundModel some`. -/
+theorem levelCOps_failRisk_sim [Ring K] (M : TickModel n St Ar Ah Γ K) (s₀ z : St) (p : K)
+    (ar : Ar) (ah : Ah) :
+    M.toRoundModel.LevelCOpsSim (M.failRisk s₀ z p ar ah).toRoundModel some :=
+  ⟨fun _ => rfl, fun _ => rfl, fun _ _ => rfl, fun _ _ _ => rfl, fun _ => rfl, fun _ _ => rfl,
+    fun _ _ _ => rfl, fun _ => rfl⟩
+
+/-- **the counter-model of the statements on the risk of failure and the random wait**: no human,
+the states `false` (not terminal) and `true` (terminal, of rank 0), every transition to `true`,
+no goal, the clock 0 and no duration.
+
+The result is a model of the Tick domain over `ℚ`. -/
+def levelCOpsCex : TickModel 0 Bool Unit Unit Unit ℚ where
+  terminal := fun b => b
+  robotMenu := fun _ => [()]
+  humanMenu := fun i => i.elim0
+  trans := fun _ _ _ => FinDist.pure true
+  rank := fun b => if b then 0 else 1
+  goals := fun i => i.elim0
+  target := fun _ _ => false
+  cond := fun i => i.elim0
+  joint := fun _ => FinDist.pure []
+  weight := FinDist.pure false
+  dur := fun _ => false
+  clock := fun _ => 0
+
+/-- **`TickModel.FailRiskFailRisk` is false** [proved]: in `levelCOpsCex`, with the robot's
+policy zero everywhere, the risk of failure before `false` with `p = 1` and the state of failure
+`true`, the path law from `false` has mass 0, so the law of the next start state from the new
+state is 0, not the point mass at `false`.
+
+It has no parameters; the result is `¬ TickModel.FailRiskFailRisk`, from its instance at these
+arguments. -/
+theorem not_failRiskFailRisk : ¬ FailRiskFailRisk := by
+  intro hF
+  obtain ⟨⟨-, -, -, -, -, z', -, -, -, hfs⟩, -⟩ := hF levelCOpsCex (fun _ => FinDist.zero)
+    (fun i => i.elim0) false true 1 () () RoundMover.robot () rfl (by decide) rfl
+  replace hfs := (levelCOps_nextLaw_toFinsupp_newRound (levelCOpsCex.failRisk false true 1 () ())
+    (delayPolicy (fun _ => FinDist.zero) ())
+    (fun i => RoundModel.delayPolicy (i.elim0 : Bool → FinDist ℚ Unit) ()) RoundMover.robot ()
+    (s := none) (ar := ()) (ah := ()) rfl (List.mem_singleton_self _) (fun i => i.elim0) rfl
+    (fun i => i.elim0) rfl (Nat.succ_pos _)).symm.trans hfs
+  rw [show (levelCOpsCex.failRisk false true (1 : ℚ) () ()).trans none () (List.replicate 0 ())
+      = ⟨[(some false, 1), (some true, 1 - 1)]⟩ from rfl] at hfs
+  have hm := fun k => RoundForm.levelCOps_mass_pathLaw_zero
+    (levelCOpsCex.failRisk false true (1 : ℚ) () ()).toRoundForm
+    (levelCOpsCex.failRisk false true (1 : ℚ) () ()).toWorld.toEventGameForm rfl
+    (delayPolicy (fun _ => FinDist.zero) ()) (fun i => RoundModel.delayPolicy i.elim0 ())
+    ((levelCOpsCex.failRisk false true (1 : ℚ) () ()).toInfoPolicy
+      (levelCOpsCex.failRisk false true (1 : ℚ) () ()).joint) (s := some false) rfl rfl k
+  have h := congrArg (fun f => f (RoundState.round (some false))) hfs
+  simp only [FinDist.expect, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil] at h
+  erw [hm] at h
+  simp at h
+  erw [Finsupp.zero_apply, Finsupp.single_eq_same] at h
+  exact zero_ne_one h
+
+/-- **a risk of failure realises `FailRisk` in an admissible situation** [proved], the repair of
+`TickModel.FailRiskFailRisk`: with the situation of `M` admissible and `g` a goal of the counted
+human `h`, the path law from `s₀` has mass 1, and the law of the next start state from the new
+state is `p` at `s₀` and `1 − p` at `z`.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
   humans' actions, the goal labels and the scalars (implicit)
@@ -335,20 +493,76 @@ terminal state `z ≠ s₀`, and the law of the hitting time at `s₀` is that i
 * `hz`: `z` is terminal
 * `hzs`: `z ≠ s₀`
 * `hzg`: `z` is not in the goal `g`
+* `hM`: the situation of `M` is admissible
+* `hg`: `g` is a goal of the counted human `h` in it
 
-The result is `FailRisk` at the new state before `s₀` with `p`, and the equality of the two laws
-of the hitting time at `s₀`. -/
-theorem failRisk_failRisk [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
+The result is the conjunction that `TickModel.FailRiskFailRisk` states. -/
+theorem failRisk_failRisk_adm [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
     (M : TickModel n St Ar Ah Γ K) (πr : St → FinDist K Ar) (πh : Fin n → St → FinDist K Ah)
     (s₀ z : St) (p : K) (ar : Ar) (ah : Ah) (h : RoundMover n) (g : Γ)
-    (hz : M.terminal z = true) (hzs : z ≠ s₀) (hzg : M.target g z = false) :
+    (hz : M.terminal z = true) (hzs : z ≠ s₀) (hzg : M.target g z = false)
+    (hM : (M.sit πr πh).Adm) (hg : (M.sit πr πh).IsGoal h g) :
     ((M.failRisk s₀ z p ar ah).sit (delayPolicy πr ar)
         fun i => RoundModel.delayPolicy (πh i) ah).FailRisk h g (.round none) (.round (some s₀))
       p ∧
     (((M.failRisk s₀ z p ar ah).sit (delayPolicy πr ar)
         fun i => RoundModel.delayPolicy (πh i) ah).hitTimeLaw h g (.round (some s₀))).toFinsupp
       = ((M.sit πr πh).hitTimeLaw h g (.round s₀)).toFinsupp := by
-  sorry
+  have hS := levelCOps_failRisk_sim M s₀ z p ar ah
+  have hzt : ((M.failRisk s₀ z p ar ah).sit (delayPolicy πr ar)
+      fun i => RoundModel.delayPolicy (πh i) ah).W.isTerminal (.round (some z)) = true := by
+    simp [EventGameForm.isTerminal, TickModel.sit, toWorld, toGame, RoundForm.toGame,
+      TickModel.failRisk, TickModel.delay, RoundModel.delay, hz, FinDist.zero]
+  refine ⟨⟨rfl, rfl, ?_, ?_, ?_, .round (some z), ?_, hzt, ?_, ?_⟩, ?_⟩
+  · cases h <;> simp [TickSit.target, TickModel.sit, toHumanModel, RoundModel.toHumanModel,
+      GoalSet.listed, Meaning.reachTarget, TickModel.failRisk, TickModel.delay, RoundModel.delay,
+      RoundState.base]
+  · simp [EventGameForm.isTerminal, TickModel.sit, toWorld, toGame, RoundForm.toGame,
+      TickModel.failRisk, TickModel.delay, RoundModel.delay, FinDist.pure]
+  · intro p' hp
+    have hp' : ((M.failRisk s₀ z p ar ah).toRoundForm.toGame.pre (.round none)).Charges p' := hp
+    rcases RoundForm.domQB_pre_charges _ hp' with ⟨s₁, hx, -, rfl⟩ | ⟨s₁, ar₁, as₁, hx, -, -⟩
+    · cases hx
+      simp [TickModel.sit, eventTime, time, durZ, TickModel.failRisk, TickModel.delay,
+        RoundState.base]
+    · cases hx
+  · intro hc
+    exact hzs (Option.some.inj (RoundState.round.inj hc))
+  · cases h <;> simp [TickSit.target, TickModel.sit, toHumanModel, RoundModel.toHumanModel,
+      GoalSet.listed, Meaning.reachTarget, TickModel.failRisk, TickModel.delay, RoundModel.delay,
+      RoundState.base, hzg]
+  · rw [levelCOps_nextLaw_toFinsupp_newRound (M.failRisk s₀ z p ar ah) _ _ h g (s := none)
+      (ar := ar) (ah := ah) rfl (List.mem_singleton_self ar) (fun _ => rfl) rfl (fun _ _ => rfl)
+      rfl (Nat.succ_pos _)]
+    have h0 : ∀ k, (((M.failRisk s₀ z p ar ah).sit (delayPolicy πr ar)
+        fun i => RoundModel.delayPolicy (πh i) ah).W.pathLaw
+        (((M.failRisk s₀ z p ar ah).sit (delayPolicy πr ar)
+          fun i => RoundModel.delayPolicy (πh i) ah).H.aimed
+          ((M.failRisk s₀ z p ar ah).sit (delayPolicy πr ar)
+            fun i => RoundModel.delayPolicy (πh i) ah).W.toEventGameForm
+          ((M.failRisk s₀ z p ar ah).sit (delayPolicy πr ar)
+            fun i => RoundModel.delayPolicy (πh i) ah).π h g) k (.round (some s₀))).mass = 1 := by
+      intro k
+      rw [show (RoundState.round (some s₀) : RoundState (Option St) Ar Ah)
+          = (RoundState.round s₀).map some id from rfl,
+        levelCOps_pathLaw_sim M _ some hS πr πh _ _ (fun _ => rfl) h g k]
+      exact (FinDist.levelCOps_mass_map _ _).trans (TickSit.levelCOps_mass_pathLaw hM hg k _)
+    have h1 := fun k => EventGameForm.levelCOps_mass_pathLaw_terminal _
+      (((M.failRisk s₀ z p ar ah).sit (delayPolicy πr ar)
+          fun i => RoundModel.delayPolicy (πh i) ah).H.aimed
+          ((M.failRisk s₀ z p ar ah).sit (delayPolicy πr ar)
+            fun i => RoundModel.delayPolicy (πh i) ah).W.toEventGameForm
+          ((M.failRisk s₀ z p ar ah).sit (delayPolicy πr ar)
+            fun i => RoundModel.delayPolicy (πh i) ah).π h g) hzt k
+    rw [show (M.failRisk s₀ z p ar ah).trans none ar (List.replicate n ah)
+      = ⟨[(some s₀, p), (some z, 1 - p)]⟩ from rfl]
+    simp only [FinDist.expect, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, h0, h1,
+      add_zero, Finsupp.smul_single, smul_eq_mul, mul_one]
+    rfl
+  · exact congrArg FinDist.toFinsupp (levelCOps_hitTimeLaw_sim M (M.failRisk s₀ z p ar ah) some
+      hS 0 (fun s => by simp [TickModel.failRisk, TickModel.delay]) πr πh _ _
+      (fun _ => rfl) h g (.round s₀))
+
 
 end TickModel
 
@@ -405,6 +619,9 @@ before `s₀`, whose new state has the duration `d` and the time of `s₀` less 
 * `hM`: the timed situation of `M` is admissible
 * `hd`: `0 ≤ d`
 
+Status [open.  With the laws of `M` (`M.WF`) as a further hypothesis it is proved,
+`SemiMarkovModel.delay_timedSit_adm_of_wf`; without them, as for `TickModel.delay_sit_adm`].
+
 The result is that the timed situation of `M.delay s₀ ar ah (WaitLaw.fixed d)` is admissible. -/
 theorem delay_timedSit_adm [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
     (M : SemiMarkovModel n St Ar Ah Γ K) (dur clock : St → K) (πr : St → FinDist K Ar)
@@ -415,9 +632,66 @@ theorem delay_timedSit_adm [Field K] [LinearOrder K] [IsStrictOrderedRing K] [De
       fun i => RoundModel.delayPolicy (πh i) ah).Adm := by
   sorry
 
+/-- **a delay does not lead out of the SemiMarkov domain, for a model with its laws** [proved]:
+`SemiMarkovModel.delay_timedSit_adm` with the laws of `M` (`M.WF`) as a further hypothesis.  The
+clock of the delay is not a `HasClock` (its wait to the new state from inside an old round is
+the new law), so the image is shown timed with the clock asked only along the transitions
+(`SemiMarkovModel.levelCOps_toWorld_timed`).
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
+  humans' actions, the goal labels and the scalars (implicit)
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of them
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq K]`: an ordered field
+  with decidable equality
+* `M`: the model
+* `dur`, `clock`: the duration of the round from each state and the time at each state
+* `πr`: the robot's policy
+* `πh`: the humans' policies
+* `s₀`: the state before which the delay is put
+* `ar`, `ah`: the single actions at the new state
+* `d`: the duration of the delay
+* `hc`: `M` has the clock `dur`, `clock`
+* `hWF`: the laws of `M`
+* `hM`: the timed situation of `M` is admissible
+* `hd`: `0 ≤ d`
+
+The result is that the timed situation of `M.delay s₀ ar ah (WaitLaw.fixed d)` is admissible. -/
+theorem delay_timedSit_adm_of_wf [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [DecidableEq K] (M : SemiMarkovModel n St Ar Ah Γ K) (dur clock : St → K)
+    (πr : St → FinDist K Ar) (πh : Fin n → St → FinDist K Ah) (s₀ : St) (ar : Ar) (ah : Ah)
+    (d : K) (hc : M.HasClock dur clock) (hWF : M.WF) (hM : (M.timedSit dur clock πr πh).Adm)
+    (hd : 0 ≤ d) :
+    ((M.delay s₀ ar ah (WaitLaw.fixed d)).timedSit (fun o => o.elim d dur)
+      (fun o => o.elim (clock s₀ - d) clock) (RoundModel.delayPolicy πr ar)
+      fun i => RoundModel.delayPolicy (πh i) ah).Adm := by
+  obtain ⟨⟨-, hπ, hw⟩, -⟩ := hM
+  refine ⟨⟨toWorld_isSemiMarkov _ (delay_wf hWF s₀ ar ah (WaitLaw.fixed_wf hd)),
+    M.toRoundModel.levelCOps_delay_isPolicy s₀ ar ah hπ,
+    delay_weak M hWF s₀ ar ah _ (M.toRoundForm.levelCOps_isPolicy_of_toProfile hπ).1 πh _ hw⟩,
+    levelCOps_toWorld_timed (M.delay s₀ ar ah (WaitLaw.fixed d)) (dur := fun o => o.elim d dur)
+      (clock := fun o => o.elim (clock s₀ - d) clock) (fun o => ?_)
+      (fun s a as s' hv hl hch => ?_) (fun s a as s' hv hl hch => ?_)⟩
+  · cases o
+    exacts [hd, hc.dur_nonneg _]
+  · cases s with
+    | none =>
+      obtain rfl := FinDist.Charges.of_pure hch
+      simp
+    | some s =>
+      obtain ⟨s'', hs'', rfl⟩ := FinDist.charges_map_iff.1 hch
+      obtain ⟨ht, har, hok⟩ := (RoundForm.domQB_validMid_iff _ (some s) a as).1 hv
+      exact hc.clock_step s ht a har as ⟨hl, hok⟩ s'' hs''
+  · cases s with
+    | none => rfl
+    | some s =>
+      obtain ⟨s'', hs'', rfl⟩ := FinDist.charges_map_iff.1 hch
+      exact hc.wait_eq s a as s''
+
 /-- **a delay realises a sure wait**: in the timed situation of the delay of duration `d` before
 `s₀`, the new state is a sure wait of duration `d` before `s₀` for every goal, and the law of the
-hitting time at `s₀` is that in the timed situation of `M`.
+hitting time at `s₀` is that in the timed situation of `M`.  Status [proved; the clock `hc` is not
+needed: the old states simulate `M` (`SemiMarkovModel.levelCOps_hitTimeLaw_sim`), and the next
+start state after the new round is `s₀` (`SemiMarkovModel.levelCOps_nextLaw_charges_newRound`)].
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
   humans' actions, the goal labels and the scalars (implicit)
@@ -449,7 +723,29 @@ theorem delay_sureWait [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Decida
         (fun o => o.elim (clock s₀ - d) clock) (RoundModel.delayPolicy πr ar)
         fun i => RoundModel.delayPolicy (πh i) ah).hitTimeLaw h g (.round (some s₀))).toFinsupp
       = ((M.timedSit dur clock πr πh).hitTimeLaw h g (.round s₀)).toFinsupp := by
-  sorry
+  have _ := hc
+  refine ⟨⟨rfl, rfl, ?_, ?_, ?_, ?_⟩, ?_⟩
+  · cases h <;> simp [SemiMarkovSit.target, SemiMarkovModel.timedSit, SemiMarkovModel.sit,
+      toHumanModel, RoundModel.toHumanModel, GoalSet.listed, Meaning.reachTarget,
+      SemiMarkovModel.delay, RoundModel.delay, RoundState.base]
+  · simp [EventGameForm.isTerminal, SemiMarkovModel.timedSit, SemiMarkovModel.sit, toWorld,
+      toGame, RoundForm.toGame, SemiMarkovModel.delay, RoundModel.delay, FinDist.pure]
+  · intro p hp
+    have hp' : ((M.delay s₀ ar ah (WaitLaw.fixed d)).toRoundForm.toGame.pre
+      (.round none)).Charges p := hp
+    rcases RoundForm.domQB_pre_charges _ hp' with ⟨s₁, hx, -, rfl⟩ | ⟨s₁, ar₁, as₁, hx, -, -⟩
+    · cases hx
+      simp [SemiMarkovModel.timedSit, RoundState.base]
+    · cases hx
+  · intro y hy
+    obtain ⟨as, s', h1, rfl⟩ := levelCOps_nextLaw_charges_newRound
+      (M.delay s₀ ar ah (WaitLaw.fixed d)) _ _ _ _ h g (s := none) (ar := ar) rfl
+      (List.mem_singleton_self ar) (fun a ha => FinDist.Charges.of_pure ha) (Nat.succ_pos _) hy
+    obtain rfl := FinDist.Charges.of_pure h1
+    rfl
+  · exact congrArg FinDist.toFinsupp (levelCOps_hitTimeLaw_sim M
+      (M.delay s₀ ar ah (WaitLaw.fixed d)) some (levelCOps_delay_sim M s₀ ar ah _) πr πh _ _
+      (fun _ => rfl) _ _ _ _ 0 (fun y => by simp [RoundForm.levelCOps_base_map]) h g (.round s₀))
 
 /-- **a risk of failure does not lead out of the SemiMarkov domain**: if `M` has the clock `dur`,
 `clock`, its timed situation is admissible, `z` is terminal at the time of `s₀` and `0 < p ≤ 1`,
@@ -476,6 +772,8 @@ and the time of `s₀`.
 * `hp`: `0 < p`
 * `hp1`: `p ≤ 1`
 
+Status [open, as `TickModel.failRisk_sit_adm`].
+
 The result is that the timed situation of `M.failRisk s₀ z p ar ah` is admissible. -/
 theorem failRisk_timedSit_adm [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
     (M : SemiMarkovModel n St Ar Ah Γ K) (dur clock : St → K) (πr : St → FinDist K Ar)
@@ -486,10 +784,135 @@ theorem failRisk_timedSit_adm [Field K] [LinearOrder K] [IsStrictOrderedRing K] 
       (RoundModel.delayPolicy πr ar) fun i => RoundModel.delayPolicy (πh i) ah).Adm := by
   sorry
 
-/-- **a risk of failure realises `FailRisk`**: in the timed situation of `M.failRisk s₀ z p ar ah`,
-the new state puts the risk `1 − p` of failure before `s₀` for every goal that does not contain
-the terminal state `z ≠ s₀`, and the law of the hitting time at `s₀` is that in the timed situation
-of `M`.
+/-- **a risk of failure realises `FailRisk`** (disproved: `SemiMarkovModel.not_failRiskFailRisk`;
+the statement formerly named `failRisk_failRisk`, unchanged; the repair is
+`failRisk_failRisk_adm`): in the timed situation of `M.failRisk s₀ z p ar ah`, the new state puts
+the risk `1 − p` of failure before `s₀` for every goal that does not contain the terminal state
+`z ≠ s₀`, and the law of the hitting time at `s₀` is that in the timed situation of `M`.  Status
+[false as stated, disproved in Lean, as `TickModel.FailRiskFailRisk`: with the robot's policy zero
+at `s₀` the path law from `s₀` has mass 0.  The second equation holds as stated.  The repair
+`SemiMarkovModel.failRisk_failRisk_adm` (proved) adds the admissibility of the timed situation of
+`M` and a goal of a counted human].
+
+Since wave 11 it is stated as a proposition (`def … : Prop`) beside its disproof, as every false
+claim is; before, it was a theorem left with `sorry`. The statement is unchanged.
+
+It has no parameters.  The result is the proposition that quantifies over the original's
+arguments, in its order, with these roles:
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
+  humans' actions, the goal labels and the scalars
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of them
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq K]`: an ordered field
+  with decidable equality
+* `M`: the model
+* `dur`, `clock`: the duration of the round from each state and the time at each state
+* `πr`: the robot's policy
+* `πh`: the humans' policies
+* `s₀`: the state reached without failure
+* `z`: the state of failure
+* `p`: the probability of no failure
+* `ar`, `ah`: the single actions at the new state
+* `h`: the human
+* `g`: the goal
+* the hypothesis `M.HasClock dur clock`: `M` has the clock `dur`, `clock`
+* the hypothesis `M.terminal z = true`: `z` is terminal
+* the hypothesis `z ≠ s₀`: `z` is not `s₀`
+* the hypothesis `M.target g z = false`: `z` is not in the goal `g`
+
+and says: `FailRisk` at the new state before `s₀` with `p`, and the equality of the two laws of
+the hitting time at `s₀`. -/
+def FailRiskFailRisk : Prop :=
+  ∀ {n : ℕ} {St Ar Ah Γ K : Type} [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah] [Field K]
+    [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] (M : SemiMarkovModel n St Ar Ah Γ K)
+    (dur clock : St → K) (πr : St → FinDist K Ar) (πh : Fin n → St → FinDist K Ah) (s₀ z : St)
+    (p : K) (ar : Ar) (ah : Ah) (h : RoundMover n) (g : Γ),
+    M.HasClock dur clock → M.terminal z = true → z ≠ s₀ → M.target g z = false →
+    ((M.failRisk s₀ z p ar ah).timedSit (fun o => o.elim 0 dur)
+        (fun o => o.elim (clock s₀) clock) (RoundModel.delayPolicy πr ar)
+        fun i => RoundModel.delayPolicy (πh i) ah).FailRisk h g (.round none)
+      (.round (some s₀)) p ∧
+    (((M.failRisk s₀ z p ar ah).timedSit (fun o => o.elim 0 dur)
+        (fun o => o.elim (clock s₀) clock) (RoundModel.delayPolicy πr ar)
+        fun i => RoundModel.delayPolicy (πh i) ah).hitTimeLaw h g (.round (some s₀))).toFinsupp
+      = ((M.timedSit dur clock πr πh).hitTimeLaw h g (.round s₀)).toFinsupp
+
+omit [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah] in
+/-- **a risk of failure simulates its model** along `some`.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the actions, the goal labels
+  and the scalars (implicit)
+* `[Ring K]`: the weights `p` and `1 − p`
+* `M`: the model
+* `s₀`, `z`: the states reached without and with failure
+* `p`: the probability of no failure
+* `ar`, `ah`: the single actions at the new state
+
+The result is `M.toRoundModel.LevelCOpsSim (M.failRisk s₀ z p ar ah).toRoundModel some`. -/
+theorem levelCOps_failRisk_sim [Ring K] (M : SemiMarkovModel n St Ar Ah Γ K) (s₀ z : St)
+    (p : K) (ar : Ar) (ah : Ah) :
+    M.toRoundModel.LevelCOpsSim (M.failRisk s₀ z p ar ah).toRoundModel some :=
+  ⟨fun _ => rfl, fun _ => rfl, fun _ _ => rfl, fun _ _ _ => rfl, fun _ => rfl, fun _ _ => rfl,
+    fun _ _ _ => rfl, fun _ => rfl⟩
+
+/-- **the counter-model of the SemiMarkov statement on the risk of failure**: as
+`TickModel.levelCOpsCex`, with every wait fixed at 0.
+
+The result is a model of the SemiMarkov domain over `ℚ`. -/
+def levelCOpsCex : SemiMarkovModel 0 Bool Unit Unit Unit ℚ where
+  terminal := fun b => b
+  robotMenu := fun _ => [()]
+  humanMenu := fun i => i.elim0
+  trans := fun _ _ _ => FinDist.pure true
+  rank := fun b => if b then 0 else 1
+  goals := fun i => i.elim0
+  target := fun _ _ => false
+  cond := fun i => i.elim0
+  joint := fun _ => FinDist.pure []
+  weight := FinDist.pure false
+  wait := fun _ _ => WaitLaw.fixed 0
+
+/-- the counter-model has the clock 0 with no duration.
+
+The result is `levelCOpsCex.HasClock (fun _ => 0) (fun _ => 0)`. -/
+theorem levelCOpsCex_hasClock : levelCOpsCex.HasClock (fun _ => 0) (fun _ => 0) :=
+  ⟨fun _ => le_refl 0, fun _ _ _ _ _ _ _ _ => (add_zero 0).symm, fun _ _ _ _ => rfl⟩
+
+/-- **`SemiMarkovModel.FailRiskFailRisk` is false** [proved]: in `levelCOpsCex`, with the
+robot's policy zero everywhere, the risk of failure before `false` with `p = 1` and the state of
+failure `true`, the path law from `false` has mass 0, so the law of the next start state from the
+new state is 0, not the point mass at `false`.
+
+It has no parameters; the result is `¬ SemiMarkovModel.FailRiskFailRisk`, from its instance at
+these arguments. -/
+theorem not_failRiskFailRisk : ¬ FailRiskFailRisk := by
+  intro hF
+  obtain ⟨⟨-, -, -, -, -, z', -, -, -, hfs⟩, -⟩ := hF levelCOpsCex (fun _ => 0) (fun _ => 0)
+    (fun _ => FinDist.zero) (fun i => i.elim0) false true 1 () () RoundMover.robot ()
+    levelCOpsCex_hasClock rfl (by decide) rfl
+  replace hfs := (levelCOps_nextLaw_toFinsupp_newRound (levelCOpsCex.failRisk false true 1 () ())
+    (RoundModel.delayPolicy (fun _ => FinDist.zero) ())
+    (fun i => RoundModel.delayPolicy (i.elim0 : Bool → FinDist ℚ Unit) ()) _ _ .robot ()
+    (s := none) (ar := ()) (ah := ()) rfl (List.mem_singleton_self _) (fun i => i.elim0) rfl
+    (fun i => i.elim0) rfl (Nat.succ_pos _)).symm.trans hfs
+  rw [show (levelCOpsCex.failRisk false true (1 : ℚ) () ()).trans none () (List.replicate 0 ())
+      = ⟨[(some false, 1), (some true, 1 - 1)]⟩ from rfl] at hfs
+  have hm := fun k => RoundForm.levelCOps_mass_pathLaw_zero
+    (levelCOpsCex.failRisk false true (1 : ℚ) () ()).toRoundForm
+    (levelCOpsCex.failRisk false true (1 : ℚ) () ()).toWorld.toEventGameForm rfl
+    (RoundModel.delayPolicy (fun _ => FinDist.zero) ()) (fun i => RoundModel.delayPolicy i.elim0 ())
+    ((levelCOpsCex.failRisk false true (1 : ℚ) () ()).toInfoPolicy
+      (levelCOpsCex.failRisk false true (1 : ℚ) () ()).joint) (s := some false) rfl rfl k
+  have h := congrArg (fun f => f (RoundState.round (some false))) hfs
+  simp only [FinDist.expect, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil] at h
+  erw [hm] at h
+  simp at h
+  erw [Finsupp.zero_apply, Finsupp.single_eq_same] at h
+  exact zero_ne_one h
+
+/-- **a risk of failure realises `FailRisk` in an admissible timed situation** [proved], the
+repair of `SemiMarkovModel.FailRiskFailRisk`: with the timed situation of `M` admissible and `g`
+a goal of the counted human `h`, the path law from `s₀` has mass 1.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
   humans' actions, the goal labels and the scalars (implicit)
@@ -510,14 +933,16 @@ of `M`.
 * `hz`: `z` is terminal
 * `hzs`: `z ≠ s₀`
 * `hzg`: `z` is not in the goal `g`
+* `hM`: the timed situation of `M` is admissible
+* `hg`: `g` is a goal of the counted human `h` in it
 
-The result is `FailRisk` at the new state before `s₀` with `p`, and the equality of the two laws
-of the hitting time at `s₀`. -/
-theorem failRisk_failRisk [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
+The result is the conjunction that `SemiMarkovModel.FailRiskFailRisk` states. -/
+theorem failRisk_failRisk_adm [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
     (M : SemiMarkovModel n St Ar Ah Γ K) (dur clock : St → K) (πr : St → FinDist K Ar)
     (πh : Fin n → St → FinDist K Ah) (s₀ z : St) (p : K) (ar : Ar) (ah : Ah) (h : RoundMover n)
     (g : Γ) (hc : M.HasClock dur clock) (hz : M.terminal z = true) (hzs : z ≠ s₀)
-    (hzg : M.target g z = false) :
+    (hzg : M.target g z = false) (hM : (M.timedSit dur clock πr πh).Adm)
+    (hg : (M.timedSit dur clock πr πh).IsGoal h g) :
     ((M.failRisk s₀ z p ar ah).timedSit (fun o => o.elim 0 dur)
         (fun o => o.elim (clock s₀) clock) (RoundModel.delayPolicy πr ar)
         fun i => RoundModel.delayPolicy (πh i) ah).FailRisk h g (.round none)
@@ -526,7 +951,63 @@ theorem failRisk_failRisk [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Dec
         (fun o => o.elim (clock s₀) clock) (RoundModel.delayPolicy πr ar)
         fun i => RoundModel.delayPolicy (πh i) ah).hitTimeLaw h g (.round (some s₀))).toFinsupp
       = ((M.timedSit dur clock πr πh).hitTimeLaw h g (.round s₀)).toFinsupp := by
-  sorry
+  have _ := hc
+  have hS := levelCOps_failRisk_sim M s₀ z p ar ah
+  have hzt : ((M.failRisk s₀ z p ar ah).sit (RoundModel.delayPolicy πr ar)
+      fun i => RoundModel.delayPolicy (πh i) ah).W.isTerminal (.round (some z)) = true := by
+    simp [EventGameForm.isTerminal, SemiMarkovModel.sit, toWorld, toGame, RoundForm.toGame,
+      SemiMarkovModel.failRisk, SemiMarkovModel.delay, RoundModel.delay, hz, FinDist.zero]
+  refine ⟨⟨rfl, rfl, ?_, ?_, ?_, .round (some z), ?_, hzt, ?_, ?_⟩, ?_⟩
+  · cases h <;> simp [SemiMarkovSit.target, SemiMarkovModel.timedSit, SemiMarkovModel.sit,
+      toHumanModel, RoundModel.toHumanModel, GoalSet.listed, Meaning.reachTarget,
+      SemiMarkovModel.failRisk, SemiMarkovModel.delay, RoundModel.delay, RoundState.base]
+  · simp [EventGameForm.isTerminal, SemiMarkovModel.timedSit, SemiMarkovModel.sit, toWorld,
+      toGame, RoundForm.toGame, SemiMarkovModel.failRisk, SemiMarkovModel.delay, RoundModel.delay,
+      FinDist.pure]
+  · intro p' hp
+    have hp' : ((M.failRisk s₀ z p ar ah).toRoundForm.toGame.pre (.round none)).Charges p' := hp
+    rcases RoundForm.domQB_pre_charges _ hp' with ⟨s₁, hx, -, rfl⟩ | ⟨s₁, ar₁, as₁, hx, -, -⟩
+    · cases hx
+      simp [SemiMarkovModel.timedSit, RoundState.base]
+    · cases hx
+  · intro hc
+    exact hzs (Option.some.inj (RoundState.round.inj hc))
+  · cases h <;> simp [SemiMarkovSit.target, SemiMarkovModel.timedSit, SemiMarkovModel.sit,
+      toHumanModel, RoundModel.toHumanModel, GoalSet.listed, Meaning.reachTarget,
+      SemiMarkovModel.failRisk, SemiMarkovModel.delay, RoundModel.delay, RoundState.base, hzg]
+  · refine (levelCOps_nextLaw_toFinsupp_newRound (M.failRisk s₀ z p ar ah)
+      (RoundModel.delayPolicy πr ar) (fun i => RoundModel.delayPolicy (πh i) ah) _ _ h g
+      (s := none) (ar := ar) (ah := ah) rfl (List.mem_singleton_self ar) (fun _ => rfl) rfl
+      (fun _ _ => rfl) rfl (Nat.succ_pos _)).trans ?_
+    have h0 : ∀ k, (((M.failRisk s₀ z p ar ah).sit (RoundModel.delayPolicy πr ar)
+        fun i => RoundModel.delayPolicy (πh i) ah).W.pathLaw
+        (((M.failRisk s₀ z p ar ah).sit (RoundModel.delayPolicy πr ar)
+          fun i => RoundModel.delayPolicy (πh i) ah).H.aimed
+          ((M.failRisk s₀ z p ar ah).sit (RoundModel.delayPolicy πr ar)
+            fun i => RoundModel.delayPolicy (πh i) ah).W.toEventGameForm
+          ((M.failRisk s₀ z p ar ah).sit (RoundModel.delayPolicy πr ar)
+            fun i => RoundModel.delayPolicy (πh i) ah).π h g) k (.round (some s₀))).mass = 1 := by
+      intro k
+      rw [show (RoundState.round (some s₀) : RoundState (Option St) Ar Ah)
+          = (RoundState.round s₀).map some id from rfl,
+        levelCOps_pathLaw_sim M _ some hS πr πh _ _ (fun _ => rfl) h g k]
+      exact (FinDist.levelCOps_mass_map _ _).trans
+        (SemiMarkovSit.levelCOps_mass_pathLaw (σ := M.sit πr πh) hM.1 hg k _)
+    have h1 := fun k => EventGameForm.levelCOps_mass_pathLaw_terminal _
+      (((M.failRisk s₀ z p ar ah).sit (RoundModel.delayPolicy πr ar)
+          fun i => RoundModel.delayPolicy (πh i) ah).H.aimed
+          ((M.failRisk s₀ z p ar ah).sit (RoundModel.delayPolicy πr ar)
+            fun i => RoundModel.delayPolicy (πh i) ah).W.toEventGameForm
+          ((M.failRisk s₀ z p ar ah).sit (RoundModel.delayPolicy πr ar)
+            fun i => RoundModel.delayPolicy (πh i) ah).π h g) hzt k
+    rw [show (M.failRisk s₀ z p ar ah).trans none ar (List.replicate n ah)
+      = ⟨[(some s₀, p), (some z, 1 - p)]⟩ from rfl]
+    simp only [FinDist.expect, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, h0, h1,
+      add_zero, Finsupp.smul_single, smul_eq_mul, mul_one]
+    rfl
+  · exact congrArg FinDist.toFinsupp (levelCOps_hitTimeLaw_sim M (M.failRisk s₀ z p ar ah) some
+      hS πr πh _ _ (fun _ => rfl) _ _ _ _ 0 (fun y => by simp [RoundForm.levelCOps_base_map]) h g
+      (.round s₀))
 
 end SemiMarkovModel
 
@@ -763,7 +1244,7 @@ theorem smFirstTheoremGACPow : SMFirstTheoremGACPow := by
 (`notes/phase-a-level-c-selection.md`, Section 3): (i) as in `SMFirstTheoremGACPow`.  (ii) At a risk
 `1 − p` of failure before `x`, the law of the hitting time is `p` times that at `x`, with `1 − p` on
 `none`: `f(C(x₀)) = p f(C(x))`.  (iii) With `x` in the goal (realised by
-`SemiMarkovModel.failRisk_failRisk`), (CF-t) gives `f p = p` for `p ∈ (0, 1]`; with `f 0 = 0`,
+`SemiMarkovModel.FailRiskFailRisk`), (CF-t) gives `f p = p` for `p ∈ (0, 1]`; with `f 0 = 0`,
 `f = id` on `[0, 1]` and `C = E a^τ`.  Q3 enters only through `SMFirstTheoremGAC`.
 
 The claim has no parameters; inside it, the named hypotheses Q1 for lotteries
@@ -843,7 +1324,7 @@ theorem tickFirstTheoremGACPow : TickFirstTheoremGACPow := by
 /-- **the level C with (CF-t) gives `f = id` on the Tick domain**, as a claim (ruling 101).  Status
 [holds emptily, proved in Lean: `tickFirstTheoremGACId`; no capability object meets (C1c), (C2a) and
 (C5a) on the Tick domain, `not_axiomsC1cC2aC5aTick`].  The argument by hand is that of
-`SMFirstTheoremGACId`, with `TickFirstTheoremGAC` for step (i) and `TickModel.failRisk_failRisk` for
+`SMFirstTheoremGACId`, with `TickFirstTheoremGAC` for step (i) and `TickModel.FailRiskFailRisk` for
 the risks; the event of the risk has the duration 0, which the domain allows.
 
 The claim has no parameters; inside it, the named hypothesis Q1 for lotteries
@@ -2566,7 +3047,7 @@ of one unit before a state `x'` with the law of the hitting time of `x`.  The wa
 probability `q` and 0 else, independent of the rest; `x'` is a copy of `x` one unit later, since
 the time is in the state.  The law of the hitting time from `x₀` is `(1 − q) L + q L(· − 1)`, `L`
 that from `x` [by hand]; `TickModel.randWait` realises the relation
-(`TickModel.randWait_randWait`).
+(`TickModel.RandWaitRandWait`).
 
 * `K`, `[Field K]`: the scalars, a field (implicit)
 * `σ`: the situation of the Tick domain
@@ -2666,6 +3147,8 @@ is admissible and `0 ≤ q ≤ 1`, so is that of `M.randWait s₀ q ar ah`.
 * `hq`: `0 ≤ q`
 * `hq1`: `q ≤ 1`
 
+Status [open, as `TickModel.failRisk_sit_adm`, for the operations that build `M.randWait`].
+
 The result is that the situation of `M.randWait s₀ q ar ah` is admissible. -/
 theorem randWait_sit_adm [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
     (M : TickModel n St Ar Ah Γ K) (πr : St → FinDist K Ar) (πh : Fin n → St → FinDist K Ah)
@@ -2674,10 +3157,105 @@ theorem randWait_sit_adm [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Deci
       fun i => randWaitPolicy (πh i) ah).Adm := by
   sorry
 
-/-- **a wait of a random duration realises `RandWait`**: in the situation of
-`M.randWait s₀ q ar ah`, the new state `none` puts the wait of law `q` before `(s₀, false)` for
-every goal, and the law of the hitting time at `(s₀, false)` is that at `s₀` in the situation of
-`M`.
+/-- **a wait of a random duration realises `RandWait`** (disproved:
+`TickModel.not_randWaitRandWait`; the statement formerly named `randWait_randWait`, unchanged; the
+repair is `randWait_randWait_adm`): in the situation of `M.randWait s₀ q ar ah`, the new state
+`none` puts the wait of law `q` before `(s₀, false)` for every goal, and the law of the hitting
+time at `(s₀, false)` is that at `s₀` in the situation of `M`.  Status [false as stated,
+disproved in Lean: with the robot's policy zero at a state `s₀` that is not terminal and `q = 0`,
+the path law from `(s₀, false)` has mass 0 and the law of the next start state from `none` is 0.
+The second equation holds as stated.  The repair `TickModel.randWait_randWait_adm` (proved) adds
+the admissibility of the situation of `M` and a goal of a counted human].
+
+Since wave 11 it is stated as a proposition (`def … : Prop`) beside its disproof, as every false
+claim is; before, it was a theorem left with `sorry`. The statement is unchanged.
+
+It has no parameters.  The result is the proposition that quantifies over the original's
+arguments, in its order, with these roles:
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
+  humans' actions, the goal labels and the scalars
+* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of them
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`, `[DecidableEq K]`: an ordered field
+  with decidable equality
+* `M`: the model
+* `πr`: the robot's policy
+* `πh`: the humans' policies
+* `s₀`: the state before which the wait is put
+* `q`: the probability of the wait of one unit
+* `ar`, `ah`: the single actions at the new states
+* `h`: the human
+* `g`: the goal
+
+and says: `RandWait` at the new state before `(s₀, false)` with `q`, and the equality of the two
+laws of the hitting time. -/
+def RandWaitRandWait : Prop :=
+  ∀ {n : ℕ} {St Ar Ah Γ K : Type} [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah] [Field K]
+    [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K] (M : TickModel n St Ar Ah Γ K)
+    (πr : St → FinDist K Ar) (πh : Fin n → St → FinDist K Ah) (s₀ : St) (q : K) (ar : Ar)
+    (ah : Ah) (h : RoundMover n) (g : Γ),
+    ((M.randWait s₀ q ar ah).sit (randWaitPolicy πr ar)
+        fun i => randWaitPolicy (πh i) ah).RandWait h g (.round none)
+      (.round (some (some (s₀, false)))) q ∧
+    (((M.randWait s₀ q ar ah).sit (randWaitPolicy πr ar)
+        fun i => randWaitPolicy (πh i) ah).hitTimeLaw h g
+          (.round (some (some (s₀, false))))).toFinsupp
+      = ((M.sit πr πh).hitTimeLaw h g (.round s₀)).toFinsupp
+
+omit [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah] in
+/-- **a wait of a random duration simulates its model** along `s ↦ some (some (s, b))`, for each
+copy `b`.
+
+* `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the actions, the goal labels
+  and the scalars (implicit)
+* `[Ring K]`: the weights `q` and `1 − q`
+* `M`: the model
+* `s₀`: the state before which the wait is put
+* `q`: the probability of the wait of one unit
+* `ar`, `ah`: the single actions at the new states
+* `b`: the copy (`true` one unit later)
+
+The result is the simulation. -/
+theorem levelCOps_randWait_sim [Ring K] (M : TickModel n St Ar Ah Γ K) (s₀ : St) (q : K)
+    (ar : Ar) (ah : Ah) (b : Bool) :
+    M.toRoundModel.LevelCOpsSim (M.randWait s₀ q ar ah).toRoundModel
+      fun s => some (some (s, b)) := by
+  refine ⟨fun _ => rfl, fun _ => rfl, fun _ _ => rfl, fun s a as => ?_, fun _ => rfl,
+    fun _ _ => rfl, fun _ _ _ => rfl, fun _ => rfl⟩
+  change (((M.trans s a as).map fun s => (s, b)).map some).map some = _
+  rw [FinDist.levelCOps_map_map, FinDist.levelCOps_map_map]
+
+/-- **`TickModel.RandWaitRandWait` is false** [proved]: in `levelCOpsCex`, with the robot's
+policy zero everywhere, the wait before `false` with `q = 0`, the path law from `(false, false)`
+has mass 0, so the law of the next start state from the new state is 0.
+
+It has no parameters; the result is `¬ TickModel.RandWaitRandWait`, from its instance at these
+arguments. -/
+theorem not_randWaitRandWait : ¬ RandWaitRandWait := by
+  intro hF
+  obtain ⟨⟨-, -, -, -, -, w, x', -, -, -, hfs⟩, -⟩ := hF levelCOpsCex (fun _ => FinDist.zero)
+    (fun i => i.elim0) false 0 () () RoundMover.robot ()
+  rw [levelCOps_nextLaw_toFinsupp_newRound _ _ _ _ _ (s := none) (ar := ()) (ah := ()) rfl
+    (List.mem_singleton_self _) (fun i => i.elim0) rfl (fun i => i.elim0) rfl (Nat.succ_pos _),
+    show (levelCOpsCex.randWait false (0 : ℚ) () ()).trans none () (List.replicate 0 ())
+      = ⟨[(some none, 0), (some (some (false, false)), 1 - 0)]⟩ from rfl] at hfs
+  have hm := fun k => RoundForm.levelCOps_mass_pathLaw_zero
+    (levelCOpsCex.randWait false (0 : ℚ) () ()).toRoundForm
+    (levelCOpsCex.randWait false (0 : ℚ) () ()).toWorld.toEventGameForm rfl
+    (randWaitPolicy (fun _ => FinDist.zero) ()) (fun i => randWaitPolicy i.elim0 ())
+    ((levelCOpsCex.randWait false (0 : ℚ) () ()).toInfoPolicy
+      (levelCOpsCex.randWait false (0 : ℚ) () ()).joint) (s := some (some (false, false))) rfl
+    rfl k
+  have h := congrArg (fun f => f (RoundState.round (some (some (false, false))))) hfs
+  simp only [FinDist.expect, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil] at h
+  erw [hm] at h
+  simp at h
+  erw [Finsupp.zero_apply, Finsupp.single_eq_same] at h
+  exact zero_ne_one h
+
+/-- **a wait of a random duration realises `RandWait` in an admissible situation** [proved], the
+repair of `TickModel.RandWaitRandWait`: with the situation of `M` admissible and `g` a goal of
+the counted human `h`, the path laws from both copies of `s₀` have mass 1.
 
 * `n`, `St`, `Ar`, `Ah`, `Γ`, `K`: the number of humans, the states, the robot's and the
   humans' actions, the goal labels and the scalars (implicit)
@@ -2692,12 +3270,14 @@ every goal, and the law of the hitting time at `(s₀, false)` is that at `s₀`
 * `ar`, `ah`: the single actions at the new states
 * `h`: the human
 * `g`: the goal
+* `hM`: the situation of `M` is admissible
+* `hg`: `g` is a goal of the counted human `h` in it
 
-The result is `RandWait` at the new state before `(s₀, false)` with `q`, and the equality of the
-two laws of the hitting time. -/
-theorem randWait_randWait [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
+The result is the conjunction that `TickModel.RandWaitRandWait` states. -/
+theorem randWait_randWait_adm [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq K]
     (M : TickModel n St Ar Ah Γ K) (πr : St → FinDist K Ar) (πh : Fin n → St → FinDist K Ah)
-    (s₀ : St) (q : K) (ar : Ar) (ah : Ah) (h : RoundMover n) (g : Γ) :
+    (s₀ : St) (q : K) (ar : Ar) (ah : Ah) (h : RoundMover n) (g : Γ)
+    (hM : (M.sit πr πh).Adm) (hg : (M.sit πr πh).IsGoal h g) :
     ((M.randWait s₀ q ar ah).sit (randWaitPolicy πr ar)
         fun i => randWaitPolicy (πh i) ah).RandWait h g (.round none)
       (.round (some (some (s₀, false)))) q ∧
@@ -2705,7 +3285,98 @@ theorem randWait_randWait [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Dec
         fun i => randWaitPolicy (πh i) ah).hitTimeLaw h g
           (.round (some (some (s₀, false))))).toFinsupp
       = ((M.sit πr πh).hitTimeLaw h g (.round s₀)).toFinsupp := by
-  sorry
+  have hS := levelCOps_randWait_sim M s₀ q ar ah
+  have hx : ((M.randWait s₀ q ar ah).sit (randWaitPolicy πr ar)
+      fun i => randWaitPolicy (πh i) ah).hitTimeLaw h g (.round (some (some (s₀, false))))
+      = (M.sit πr πh).hitTimeLaw h g (.round s₀) :=
+    levelCOps_hitTimeLaw_sim M (M.randWait s₀ q ar ah) _ (hS false) 0
+      (fun s => by simp [randWait, failRisk, TickModel.delay, shiftCopy]) πr πh _ _
+      (fun _ => rfl) h g (.round s₀)
+  have hx' : ((M.randWait s₀ q ar ah).sit (randWaitPolicy πr ar)
+      fun i => randWaitPolicy (πh i) ah).hitTimeLaw h g (.round (some (some (s₀, true))))
+      = (M.sit πr πh).hitTimeLaw h g (.round s₀) :=
+    levelCOps_hitTimeLaw_sim M (M.randWait s₀ q ar ah) _ (hS true) 1
+      (fun s => by simp [randWait, failRisk, TickModel.delay, shiftCopy]) πr πh _ _
+      (fun _ => rfl) h g (.round s₀)
+  have hmass : ∀ (b : Bool) k, (((M.randWait s₀ q ar ah).sit (randWaitPolicy πr ar)
+      fun i => randWaitPolicy (πh i) ah).W.pathLaw
+        (((M.randWait s₀ q ar ah).sit (randWaitPolicy πr ar)
+          fun i => randWaitPolicy (πh i) ah).H.aimed
+          ((M.randWait s₀ q ar ah).sit (randWaitPolicy πr ar)
+            fun i => randWaitPolicy (πh i) ah).W.toEventGameForm
+          ((M.randWait s₀ q ar ah).sit (randWaitPolicy πr ar)
+            fun i => randWaitPolicy (πh i) ah).π h g) k
+        (.round (some (some (s₀, b))))).mass = 1 := by
+    intro b k
+    rw [show (RoundState.round (some (some (s₀, b))) : RoundState (Option (Option (St × Bool)))
+        Ar Ah) = (RoundState.round s₀).map (fun s => some (some (s, b))) id from rfl,
+      levelCOps_pathLaw_sim M _ _ (hS b) πr πh _ _ (fun _ => rfl) h g k]
+    exact (FinDist.levelCOps_mass_map _ _).trans (TickSit.levelCOps_mass_pathLaw hM hg k _)
+  have hw : ∀ k, (((M.randWait s₀ q ar ah).sit (randWaitPolicy πr ar)
+      fun i => randWaitPolicy (πh i) ah).W.pathLaw
+        (((M.randWait s₀ q ar ah).sit (randWaitPolicy πr ar)
+          fun i => randWaitPolicy (πh i) ah).H.aimed
+          ((M.randWait s₀ q ar ah).sit (randWaitPolicy πr ar)
+            fun i => randWaitPolicy (πh i) ah).W.toEventGameForm
+          ((M.randWait s₀ q ar ah).sit (randWaitPolicy πr ar)
+            fun i => randWaitPolicy (πh i) ah).π h g) (k + n + 2)
+        (.round (some none))).mass = 1 := by
+    intro k
+    rw [levelCOps_mass_newRound (M.randWait s₀ q ar ah) _ _ h g (s := some none) (ar := ar)
+      (ah := ah) rfl (List.mem_singleton_self ar) (fun _ => rfl) rfl (fun _ _ => rfl) rfl k]
+    rw [show (M.randWait s₀ q ar ah).trans (some none) ar (List.replicate n ah)
+      = FinDist.pure (some (some (s₀, true))) from rfl, FinDist.expect_pure]
+    exact hmass true k
+  refine ⟨⟨rfl, rfl, ?_, ?_, ?_, .round (some none), .round (some (some (s₀, true))),
+    (fun hc => by cases Option.some.inj (RoundState.round.inj hc)),
+    ⟨rfl, rfl, ?_, ?_, ?_, ?_⟩, congrArg FinDist.toFinsupp (hx'.trans hx.symm), ?_⟩,
+    congrArg FinDist.toFinsupp hx⟩
+  · cases h <;> simp [TickSit.target, TickModel.sit, toHumanModel, RoundModel.toHumanModel,
+      GoalSet.listed, Meaning.reachTarget, randWait, TickModel.failRisk, TickModel.delay,
+      RoundModel.delay, RoundState.base]
+  · simp [EventGameForm.isTerminal, TickModel.sit, toWorld, toGame, RoundForm.toGame, randWait,
+      TickModel.failRisk, TickModel.delay, RoundModel.delay, FinDist.pure]
+  · intro p' hp
+    have hp' : ((M.randWait s₀ q ar ah).toRoundForm.toGame.pre (.round none)).Charges p' := hp
+    rcases RoundForm.domQB_pre_charges _ hp' with ⟨s₁, hx, -, rfl⟩ | ⟨s₁, ar₁, as₁, hx, -, -⟩
+    · cases hx
+      simp [TickModel.sit, eventTime, time, durZ, randWait, TickModel.failRisk, TickModel.delay,
+        RoundState.base]
+    · cases hx
+  · cases h <;> simp [TickSit.target, TickModel.sit, toHumanModel, RoundModel.toHumanModel,
+      GoalSet.listed, Meaning.reachTarget, randWait, TickModel.failRisk, TickModel.delay,
+      RoundModel.delay, RoundState.base]
+  · simp [EventGameForm.isTerminal, TickModel.sit, toWorld, toGame, RoundForm.toGame, randWait,
+      TickModel.failRisk, TickModel.delay, RoundModel.delay, FinDist.pure]
+  · intro p' hp
+    have hp' : ((M.randWait s₀ q ar ah).toRoundForm.toGame.pre
+      (.round (some none))).Charges p' := hp
+    rcases RoundForm.domQB_pre_charges _ hp' with ⟨s₁, hx, -, rfl⟩ | ⟨s₁, ar₁, as₁, hx, -, -⟩
+    · cases hx
+      simp [TickModel.sit, eventTime, time, durZ, randWait, TickModel.failRisk, TickModel.delay,
+        RoundState.base]
+    · cases hx
+  · intro y hy
+    obtain ⟨as, s', h1, rfl⟩ := levelCOps_nextLaw_charges_newRound (M.randWait s₀ q ar ah) _ _ h g
+      (s := some none) (ar := ar) rfl (List.mem_singleton_self ar)
+      (fun a ha => FinDist.Charges.of_pure ha) (Nat.succ_pos _) hy
+    obtain ⟨a, ha, rfl⟩ := FinDist.charges_map_iff.1 h1
+    obtain rfl := FinDist.Charges.of_pure ha
+    rfl
+  · rw [levelCOps_nextLaw_toFinsupp_newRound (M.randWait s₀ q ar ah) _ _ h g (s := none)
+      (ar := ar) (ah := ah) rfl (List.mem_singleton_self ar) (fun _ => rfl) rfl (fun _ _ => rfl)
+      rfl (Nat.succ_pos _)]
+    rw [show (n + 2) * ((M.randWait s₀ q ar ah).rank none - 1) + n + 1
+        = ((n + 2) * M.rank s₀ + n + 1) + n + 2 by
+      simp only [randWait, TickModel.failRisk, TickModel.delay, RoundModel.delay, shiftCopy,
+        Nat.add_sub_cancel]
+      rw [max_eq_left (Nat.le_succ _), Nat.succ_eq_add_one]
+      ring]
+    rw [show (M.randWait s₀ q ar ah).trans none ar (List.replicate n ah)
+      = ⟨[(some none, q), (some (some (s₀, false)), 1 - q)]⟩ from rfl]
+    simp only [FinDist.expect, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, hw,
+      hmass, add_zero, Finsupp.smul_single, smul_eq_mul, mul_one]
+    rfl
 
 end TickModel
 
@@ -2731,7 +3402,7 @@ Status [holds emptily, proved in Lean: `tickFirstTheoremGACPowRand`; no capabili
 (`notes/phase-a-level-c-selection.md`, Section 7): (i) as in `SMFirstTheoremGACPow`, with
 `TickFirstTheoremGAC`: `C = f⁻¹(c)`, `c = E a^τ` [a sketch].  (ii) At a wait of law `q`,
 `c(x₀) = m(q) c(x)` with `m(q) = 1 − q (1 − a)`, so `f(C(x₀)) = m(q) f(C(x))`.  (iii) With `x` in
-the goal (realised by `TickModel.randWait_randWait`), `f(φ q) = m(q)`; `m` maps `[0, 1]` onto
+the goal (realised by `TickModel.RandWaitRandWait`), `f(φ q) = m(q)`; `m` maps `[0, 1]` onto
 `[a, 1]`, so the factors `φ q` fill `[b, 1]`, `b = f⁻¹(a) ∈ (0, 1)`.  (iv) The values `C(x)` before
 such waits fill `[0, 1]` ((M6)), so `f(v u) = f(v) f(u)` for `v ∈ [b, 1]`, `u ∈ [0, 1]`.  (v) Every
 `v ∈ (0, 1]` is `w^k` with `w = v^(1/k) ∈ [b, 1]`, and induction gives `f(w^k u) = f(w)^k f(u)` and

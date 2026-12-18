@@ -2930,6 +2930,17 @@ component has a negative rate at an instant state (`not_parCWF`), its repair wit
 open. The false claims stay as `def … : Prop` with their statements unchanged, the repairs beside
 them (ruling 112).
 
+**18 December 2026, wave 11 (S3SF): the operations of the level-C selection.** Of the ten statements
+on the operations in `Trial/Power/LevelCSelection.lean`, `delay_sureWait` (both domains) is proved
+as stated. `failRisk_failRisk` (both domains) and `randWait_randWait` are false: the robot's policy
+may be zero at the non-terminal `s₀`, so the path law from `s₀` has mass 0 and the law of the next
+start state is no point mass (counter-model `levelCOpsCex`). They become the closed claims
+`FailRiskFailRisk` and `RandWaitRandWait`, statements unchanged, beside `not_failRiskFailRisk` and
+`not_randWaitRandWait`; the repairs `…_adm` add admissibility and that `g` is a goal of `h`
+(proved). The five statements that an operation keeps a situation admissible stay open, since
+admissibility is not known to give the laws of the model (`M.WF`); with `M.WF` added the two delays
+are proved (`TickModel.levelCOps_delay_sit_adm_of_wf`, `SemiMarkovModel.delay_timedSit_adm_of_wf`).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
