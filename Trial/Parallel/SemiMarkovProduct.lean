@@ -1,4 +1,5 @@
 import Trial.Parallel.TickProduct
+import SafeAgents.Models.Domains.Parallel.SemiMarkovProductProof
 import SafeAgents.Power.Axioms.Common
 import SafeAgents.Power.Axioms.Objects
 
@@ -14,13 +15,21 @@ product has positive weights where the first component has.
 
 ## Statements
 
-* Stated, without proof (`sorry`): `parA_isSemiMarkov` (the clauses, with the start states
-  `parStart`), `parA_timed` (the product is timed with `parTime` and `parEventTime`),
-  `parA_weak_of_persistent'` (weak coverage at `parFreshStart` under goal persistence),
-  `parA_static_cap'` (a component without events, every weight), `parA_decided_cap'` ((PE2), with
+* Proved, and moved in wave 11 to `SafeAgents/Models/Domains/Parallel/SemiMarkovProductProof.lean`:
+  `parA_timed` (the product is timed with `parTime` and `parEventTime`); and to
+  `SafeAgents/Models/Domains/Parallel/SyncProductProof.lean`: `syncProd_isSemiMarkov` (the
+  synchronous product, with the first component's waits).
+* **False as stated** (ruling 112): the statement formerly named `parA_isSemiMarkov` (the
+  clauses, with the start states `parStart`) is the proposition `ParAIsSemiMarkov`, disproved by
+  `not_parAIsSemiMarkov` (a mover of component 2 that is no player is sent back to a believed
+  human, whose joint policy then charges actions off the menu; counter-model in
+  `parSGSemiCounter`); the repair, with `μ (κ j) = j` for every mover `j`, is
+  `parA_isSemiMarkov_of_inverse` (proved, in `SemiMarkovProductProof.lean`).
+* Stated, without proof (`sorry`): `parA_weak_of_persistent'` (weak coverage at
+  `parFreshStart` under goal persistence), `parA_static_cap'` (a component without events, every
+  weight), `parA_decided_cap'` ((PE2), with
   the next event of component 1 of a positive duration `d`), `parA_pair_ge'` ((PE1), for the
-  standard weight `WaitLaw.discount ω χ` with a multiplicative `χ` in `[0, 1]`),
-  `syncProd_isSemiMarkov` (the synchronous product, with the first component's waits).
+  standard weight `WaitLaw.discount ω χ` with a multiplicative `χ` in `[0, 1]`).
 * Not stated: the product `parC` with clocks and instants, which is untimed (the specification,
   Section 3.3).
 -/
@@ -41,9 +50,14 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq X₁] [D
   {start₁ : X₁ → Bool} {start₂ : X₂ → Bool} {t₁ τ₁ : X₁ → K} {t₂ τ₂ : X₂ → K}
   {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M}
 
-/-- **the race product does not lead out of the SemiMarkov domain**, for timed members, along a
+/-- **The race product does not lead out of the SemiMarkov domain**, for timed members, along a
 matching that sends the robot to the robot and the counted humans to the counted humans in their
-order, with the start states `parStart`
+order, with the start states `parStart` (disproved: `not_parAIsSemiMarkov`; the statement formerly
+named `parA_isSemiMarkov`, unchanged; the repair, with the map back a right inverse of the
+matching, is `parA_isSemiMarkov_of_inverse`).
+
+It has no parameters.  The result is the proposition that quantifies over the original's
+arguments, in its order, with these roles:
 
 * `S₁`, `S₂`: the signatures of the two components
 * `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
@@ -62,62 +76,31 @@ order, with the start states `parStart`
 * `t₂`, `τ₂`: the times and event times of component 2, in the scalars
 * `μ`: the match in `S₂` of each mover of the product
 * `κ`: the owner in the product of each mover of `S₂`
-* `h₁`, `h₂`: the components are members of the SemiMarkov domain (`IsSemiMarkov`)
-* `ht₁`, `ht₂`: the components are timed with `t₁`, `τ₁` and with `t₂`, `τ₂`
-  (`Timed WaitLaw.fixed`)
-* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
-* `hm`: every owner of a draw of `W₂` is matched back to itself (`ParMatched`)
-* `hr`: the robot is sent to the robot, `μ r₁ = r₂`
-* `hh`: the counted humans are sent to the counted humans in their order,
-  `humans₁.map μ = humans₂`
+* the hypotheses `IsSemiMarkov W₁ H₁ r₁ humans₁ start₁` and `Timed WaitLaw.fixed t₁ τ₁` of the
+  form of `W₁`: component 1 is a timed member of the SemiMarkov domain
+* the hypotheses `IsSemiMarkov W₂ H₂ r₂ humans₂ start₂` and `Timed WaitLaw.fixed t₂ τ₂` of the
+  form of `W₂`: component 2 is a timed member of the SemiMarkov domain
+* the hypothesis `GameSig.IsMatching S₁ S₂ μ κ`: `μ` and `κ` are a matching of the movers
+* the hypothesis `ParMatched`: every owner of a draw of `W₂` is matched back to itself
+* the hypothesis `μ r₁ = r₂`: the robot is sent to the robot
+* the hypothesis `humans₁.map μ = humans₂`: the counted humans are sent to the counted humans in
+  their order
 
-The result is `IsSemiMarkov` of the product world model `W₁.par W₂ μ κ t₁ τ₁ t₂ τ₂` and record
-`HumanModel.par μ κ H₁ H₂`, with robot `r₁`, counted humans `humans₁` and start states `parStart`
-(open, `sorry`). -/
-theorem parA_isSemiMarkov (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁)
-    (ht₁ : W₁.toEventGameForm.Timed WaitLaw.fixed t₁ τ₁)
-    (h₂ : IsSemiMarkov W₂ H₂ r₂ humans₂ start₂)
-    (ht₂ : W₂.toEventGameForm.Timed WaitLaw.fixed t₂ τ₂) (hμ : GameSig.IsMatching S₁ S₂ μ κ)
-    (hm : W₂.toEventGameForm.ParMatched μ κ) (hr : μ r₁ = r₂) (hh : humans₁.map μ = humans₂) :
-    IsSemiMarkov (W₁.par W₂ μ κ t₁ τ₁ t₂ τ₂) (HumanModel.par μ κ H₁ H₂) r₁ humans₁ parStart := by
-  sorry
-
-/-- **the race product of timed members is timed**, with the later of the two times and the
-winner's event time
-
-* `S₁`, `S₂`: the signatures of the two components
-* `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
-* `X₁`, `X₂`: the states of the two components
-* `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars form a linearly ordered
-  field; the race compares and subtracts times
-* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (the pending draws of
-  the race product)
-* `W₁`, `W₂`: the world models of the two components
-* `H₁`, `H₂`: the records of the two components, whose goal families are goal sets with volume
-* `r₁`, `r₂`: the robots of the two components
-* `humans₁`, `humans₂`: the counted humans of the two components
-* `start₁`, `start₂`: the start states of the two components
-* `t₁`, `τ₁`: the times and event times of component 1, in the scalars
-* `t₂`, `τ₂`: the times and event times of component 2, in the scalars
-* `μ`: the match in `S₂` of each mover of the product
-* `κ`: the owner in the product of each mover of `S₂`
-* `h₁`, `h₂`: the components are members of the SemiMarkov domain (`IsSemiMarkov`)
-* `ht₁`, `ht₂`: the components are timed with `t₁`, `τ₁` and with `t₂`, `τ₂`
-  (`Timed WaitLaw.fixed`)
-* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
-* `hm`: every owner of a draw of `W₂` is matched back to itself (`ParMatched`)
-
-The result is `Timed WaitLaw.fixed (parTime t₁ t₂) (parEventTime t₁ τ₁ t₂ τ₂)` for the form of
-`W₁.par W₂ μ κ t₁ τ₁ t₂ τ₂` (open, `sorry`). -/
-theorem parA_timed (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁)
-    (ht₁ : W₁.toEventGameForm.Timed WaitLaw.fixed t₁ τ₁)
-    (h₂ : IsSemiMarkov W₂ H₂ r₂ humans₂ start₂)
-    (ht₂ : W₂.toEventGameForm.Timed WaitLaw.fixed t₂ τ₂) (hμ : GameSig.IsMatching S₁ S₂ μ κ)
-    (hm : W₂.toEventGameForm.ParMatched μ κ) :
-    (W₁.par W₂ μ κ t₁ τ₁ t₂ τ₂).toEventGameForm.Timed WaitLaw.fixed (parTime t₁ t₂)
-      (parEventTime t₁ τ₁ t₂ τ₂) := by
-  sorry
+and says `IsSemiMarkov` of the product world model `W₁.par W₂ μ κ t₁ τ₁ t₂ τ₂` and record
+`HumanModel.par μ κ H₁ H₂`, with robot `r₁`, counted humans `humans₁` and start states
+`parStart`. -/
+def ParAIsSemiMarkov : Prop :=
+  ∀ {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [DecidableEq X₁] [DecidableEq X₂] {W₁ : WorldModel S₁ X₁ K} {W₂ : WorldModel S₂ X₂ K}
+    {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
+    {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K} {r₁ : S₁.M} {r₂ : S₂.M}
+    {humans₁ : List S₁.M} {humans₂ : List S₂.M} {start₁ : X₁ → Bool} {start₂ : X₂ → Bool}
+    {t₁ τ₁ : X₁ → K} {t₂ τ₂ : X₂ → K} {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M},
+    IsSemiMarkov W₁ H₁ r₁ humans₁ start₁ → W₁.toEventGameForm.Timed WaitLaw.fixed t₁ τ₁ →
+    IsSemiMarkov W₂ H₂ r₂ humans₂ start₂ → W₂.toEventGameForm.Timed WaitLaw.fixed t₂ τ₂ →
+    GameSig.IsMatching S₁ S₂ μ κ → W₂.toEventGameForm.ParMatched μ κ → μ r₁ = r₂ →
+    humans₁.map μ = humans₂ →
+    IsSemiMarkov (W₁.par W₂ μ κ t₁ τ₁ t₂ τ₂) (HumanModel.par μ κ H₁ H₂) r₁ humans₁ parStart
 
 /-- **weak coverage of the product under goal persistence**, at the start states with no pending
 draw and both components at start states, as `parA_weak_of_persistent`
@@ -375,54 +358,254 @@ theorem parA_pair_ge' (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁)
 
 end Race
 
-/-! ### The synchronous product of two members -/
+/-! ### The counter-model to `ParAIsSemiMarkov` -/
 
-section Round
+namespace parSGSemiCounter
 
-variable [Ring K] [LinearOrder K] [IsStrictOrderedRing K]
-  {W₁ : WorldModel S₁ X₁ K} {W₂ : WorldModel S₂ X₂ K}
-  {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
-  {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K}
-  {r₁ : S₁.M} {r₂ : S₂.M} {humans₁ : List S₁.M} {humans₂ : List S₂.M}
-  {start₁ : X₁ → Bool} {start₂ : X₂ → Bool}
-  {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ} {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M}
+/-- **The movers of component 1 of the counter-model**: the robot and a human.
 
-/-- **the synchronous product does not lead out of the SemiMarkov domain**, with the first
-component's waits, as `syncProd_isTick`; no time is needed
+The result is the type of the two movers; its constructors are below. -/
+inductive Mv₁ : Type
+  /-- the robot, the modeller's own mover -/
+  | robot
+  /-- a human, a player that is not own, hence believed -/
+  | human
+  deriving DecidableEq
 
-* `S₁`, `S₂`: the signatures of the two components
-* `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
-* `X₁`, `X₂`: the states of the two components
-* `K`: the scalars
-* `[Ring K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars form a linearly ordered
-  ring
-* `W₁`, `W₂`: the world models of the two components
-* `H₁`, `H₂`: the records of the two components, whose goal families are goal sets with volume
-* `r₁`, `r₂`: the robots of the two components
-* `humans₁`, `humans₂`: the counted humans of the two components
-* `start₁`, `start₂`: the start states of the two components
-* `stage₁`, `stage₂`: the number of sub-moves made in the round of each state, in each component
-* `μ`: the match in `S₂` of each mover of `S₁`
-* `κ`: the map back, from the movers of `S₂` to those of `S₁`
-* `h₁`, `h₂`: the components are members of the SemiMarkov domain (`IsSemiMarkov`)
-* `hs₁`, `hs₂`: the components have rounds with these stages (`RoundClauses`)
-* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
-* `hr`: the robot is sent to the robot, `μ r₁ = r₂`
-* `hh`: the counted humans are sent to the counted humans in their order,
-  `humans₁.map μ = humans₂`
-* `hown`: the owners of simultaneous draws are matched (`OwnersMatch`)
+/-- **The movers of component 2 of the counter-model**: the robot, a human and a ghost, a mover of
+the kind chance that owns the one event type.
 
-The result is `IsSemiMarkov` of `W₁.syncProd W₂ μ stage₁ stage₂` and `HumanModel.prod μ κ H₁ H₂`,
-with robot `r₁`, counted humans `humans₁` and the pairs of start states (open, `sorry`). -/
-theorem syncProd_isSemiMarkov (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁)
-    (h₂ : IsSemiMarkov W₂ H₂ r₂ humans₂ start₂) (hs₁ : RoundClauses W₁ r₁ humans₁ stage₁)
-    (hs₂ : RoundClauses W₂ r₂ humans₂ stage₂) (hμ : GameSig.IsMatching S₁ S₂ μ κ)
-    (hr : μ r₁ = r₂) (hh : humans₁.map μ = humans₂)
-    (hown : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂) :
-    IsSemiMarkov (W₁.syncProd W₂ μ stage₁ stage₂) (HumanModel.prod μ κ H₁ H₂) r₁ humans₁
-      fun x => start₁ x.1 && start₂ x.2 := by
-  sorry
+The result is the type of the three movers; its constructors are below. -/
+inductive Mv₂ : Type
+  /-- the robot, the modeller's own mover -/
+  | robot
+  /-- a human, the match of the human of component 1 -/
+  | human
+  /-- a mover of the kind chance, sent back to the human by `κ` -/
+  | ghost
+  deriving DecidableEq
 
-end Round
+/-- **The signature of component 1**: the movers `Mv₁`, all players; one event type, owned by the
+robot, with the menu `[()]`.
+
+It has no parameters; the result is the signature. -/
+@[reducible] def sig₁ : GameSig where
+  M := Mv₁
+  E := Unit
+  B := Unit
+  A := Unit
+  kind := fun _ => Kind.player
+  owner := fun _ => Mv₁.robot
+  menu := fun _ _ => [()]
+
+/-- **The signature of component 2**: the movers `Mv₂`, the ghost of the kind chance; one event
+type, owned by the ghost, with the empty menu.
+
+It has no parameters; the result is the signature. -/
+@[reducible] def sig₂ : GameSig where
+  M := Mv₂
+  E := Unit
+  B := Unit
+  A := Unit
+  kind := fun
+    | .ghost => Kind.chance
+    | _ => Kind.player
+  owner := fun _ => Mv₂.ghost
+  menu := fun _ _ => []
+
+/-- **The matching of the counter-model**: the robot to the robot, the human to the human.
+
+* `i`: a mover of component 1
+
+The result is its match in component 2. -/
+def μ : Mv₁ → Mv₂
+  | .robot => .robot
+  | .human => .human
+
+/-- **The map back of the counter-model**: the robot to the robot, the human and the ghost to the
+human.  It is not a right inverse of `μ` at the ghost.
+
+* `j`: a mover of component 2
+
+The result is its owner in the product. -/
+def κ : Mv₂ → Mv₁
+  | .robot => .robot
+  | _ => .human
+
+/-- **The world model of a component of the counter-model**: one state, no draws (the state is
+terminal), every move a waypoint with the fixed wait 0, the rank 0.
+
+* `S`: the signature
+* `b`: the information state of every mover
+
+The result is the world model over ℚ with the one state `()`. -/
+def world (S : GameSig) (b : S.B) : WorldModel S Unit ℚ where
+  info := fun _ _ => b
+  pre := fun _ => FinDist.zero
+  land := fun _ _ _ => FinDist.zero
+  hold := fun _ => WaitLaw.fixed 0
+  wp := fun _ _ => true
+  rank := fun _ => 0
+  importance := FinDist.zero
+
+/-- The world model `world S b` has no draws.
+
+* `S`: the signature
+* `b`: the information state of every mover
+* `x`: the state
+* `p`: a draw
+
+The result is that the law of the draws at `x` does not charge `p`. -/
+private theorem not_charges (S : GameSig) (b : S.B) (x : Unit) (p : S.E × Unit) :
+    ¬ ((world S b).pre x).Charges p :=
+  FinDist.not_charges_zero _
+
+/-- The world model `world S b` has no moves.
+
+* `S`: the signature
+* `b`: the information state of every mover
+* `m`: a move
+
+The result is that `m` is not a move of `world S b`. -/
+private theorem not_isMove (S : GameSig) (b : S.B) (m : Move S Unit) :
+    ¬ (world S b).IsMove m :=
+  fun hm => not_charges S b _ _ hm.1
+
+/-- The event game form of `world S b` is well formed.
+
+* `S`: the signature
+* `b`: the information state of every mover
+
+The result is `(world S b).toEventGameForm.WF`. -/
+private theorem gameWF (S : GameSig) (b : S.B) : (world S b).toEventGameForm.WF where
+  pre_nonneg := by intro x p hp; simp [world, FinDist.zero] at hp
+  pre_mass := by intro x; simp [EventGameForm.isTerminal, world, FinDist.zero]
+  menu_ok := fun _ p hp => absurd hp (not_charges S b _ p)
+  chance_forced := fun _ p hp => absurd hp (not_charges S b _ p)
+  land_prob := fun _ p hp => absurd hp (not_charges S b _ p)
+  rank_lt := fun m hm => absurd hm (not_isMove S b m)
+  hold_wf := fun m hm => absurd hm (not_isMove S b m)
+
+/-- The world model `world S b` is timed with the times 0 and the event times 0.
+
+* `S`: the signature
+* `b`: the information state of every mover
+
+The result is `Timed WaitLaw.fixed (fun _ => 0) (fun _ => 0)` of the form of `world S b`. -/
+private theorem timed (S : GameSig) (b : S.B) :
+    (world S b).toEventGameForm.Timed WaitLaw.fixed (fun _ => 0) fun _ => 0 :=
+  ⟨fun m hm => absurd hm (not_isMove S b m), fun m hm => absurd hm (not_isMove S b m),
+    fun m hm => absurd hm (not_isMove S b m), fun _ p hp => absurd hp (not_charges S b _ p)⟩
+
+/-- **The record of component 1**: the robot is the own mover, nobody counts, the goal sets are
+empty, no believed behaviour is charged, every weight is 1.
+
+It has no parameters; the result is the record over ℚ. -/
+def record₁ : HumanModel sig₁ (GoalSet Unit Unit Unit ℚ) Unit Unit ℚ where
+  own := fun i => decide (i = Mv₁.robot)
+  relevant := fun _ => []
+  goals := fun _ => GoalSet.listed [] (fun _ _ => false) fun _ => 1
+  cond := fun _ _ _ _ => FinDist.zero
+  joint := fun _ _ => FinDist.zero
+  weight := fun _ => 1
+
+/-- **The record of component 2**: as `record₁`, but the joint policy charges the action `()` at
+every event type.  This is allowed: the one event type is owned by the ghost, who is no believed
+player, so `IsPolicyOn` asks nothing there.
+
+It has no parameters; the result is the record over ℚ. -/
+def record₂ : HumanModel sig₂ (GoalSet Unit Unit Unit ℚ) Unit Unit ℚ where
+  own := fun i => decide (i = Mv₂.robot)
+  relevant := fun _ => []
+  goals := fun _ => GoalSet.listed [] (fun _ _ => false) fun _ => 1
+  cond := fun _ _ _ _ => FinDist.zero
+  joint := fun _ _ => FinDist.pure ()
+  weight := fun _ => 1
+
+/-- Component 1 is a member of the SemiMarkov domain, with no counted humans and every state a
+start state.
+
+It has no parameters; the result is `IsSemiMarkov (world sig₁ ()) record₁ Mv₁.robot []` with
+every state a start state. -/
+private theorem isSemiMarkov₁ :
+    IsSemiMarkov (world sig₁ ()) record₁ Mv₁.robot [] fun _ => true where
+  gameWF := gameWF sig₁ ()
+  dataWF := by
+    refine ⟨⟨fun i _ => rfl, fun _ => List.nodup_nil, fun _ _ hh => absurd hh List.not_mem_nil,
+      ⟨fun e _ y a ha => ?_, fun x p hp => absurd hp (not_charges sig₁ () x p)⟩,
+      fun _ _ hh => absurd hh List.not_mem_nil⟩, fun _ hh => absurd hh List.not_mem_nil⟩
+    exact absurd ha (FinDist.not_charges_zero _)
+  flat := fun _ _ hh => absurd hh List.not_mem_nil
+  posWeights := fun _ _ hh => absurd hh List.not_mem_nil
+  robot := fun i => by simp [record₁]
+  relevant_eq := fun _ => rfl
+  listed := fun _ hh => absurd hh List.not_mem_nil
+  reach := fun _ hh => absurd hh List.not_mem_nil
+  starts := ⟨fun m hm => absurd hm (not_isMove sig₁ () m),
+    fun m hm => absurd hm (not_isMove sig₁ () m)⟩
+  sub := fun m hm => absurd hm (not_isMove sig₁ () m)
+
+/-- Component 2 is a member of the SemiMarkov domain, with no counted humans and every state a
+start state.
+
+It has no parameters; the result is `IsSemiMarkov (world sig₂ ()) record₂ Mv₂.robot []` with
+every state a start state. -/
+private theorem isSemiMarkov₂ :
+    IsSemiMarkov (world sig₂ ()) record₂ Mv₂.robot [] fun _ => true where
+  gameWF := gameWF sig₂ ()
+  dataWF := by
+    refine ⟨⟨fun i hi => ?_, fun _ => List.nodup_nil, fun _ _ hh => absurd hh List.not_mem_nil,
+      ⟨fun e he y a _ => ?_, fun x p hp => absurd hp (not_charges sig₂ () x p)⟩,
+      fun _ _ hh => absurd hh List.not_mem_nil⟩, fun _ hh => absurd hh List.not_mem_nil⟩
+    · have : i = Mv₂.robot := of_decide_eq_true hi
+      subst this
+      rfl
+    · simp [believed] at he
+  flat := fun _ _ hh => absurd hh List.not_mem_nil
+  posWeights := fun _ _ hh => absurd hh List.not_mem_nil
+  robot := fun i => by simp [record₂]
+  relevant_eq := fun _ => rfl
+  listed := fun _ hh => absurd hh List.not_mem_nil
+  reach := fun _ hh => absurd hh List.not_mem_nil
+  starts := ⟨fun m hm => absurd hm (not_isMove sig₂ () m),
+    fun m hm => absurd hm (not_isMove sig₂ () m)⟩
+  sub := fun m hm => absurd hm (not_isMove sig₂ () m)
+
+/-- `μ` and `κ` are a matching of the movers: `κ` undoes `μ`, every player of component 2 is
+matched, and kinds are kept.  The ghost, no player, is not matched.
+
+It has no parameters; the result is `GameSig.IsMatching sig₁ sig₂ μ κ`. -/
+private theorem isMatching : GameSig.IsMatching sig₁ sig₂ μ κ where
+  back_to := by intro i; cases i <;> rfl
+  to_back := by intro j hj; cases j <;> first | rfl | exact absurd hj (by decide)
+  kind_eq := by intro i; cases i <;> rfl
+
+end parSGSemiCounter
+
+open parSGSemiCounter in
+/-- **`ParAIsSemiMarkov` is false** (ruling 112): `HumanModel.WF` asks the joint policy of the
+record to charge only actions of the menu at every event type whose owner is a believed player,
+also at event types without draws.  In the product the owner of an event type of component 2 is
+`κ` of its owner there; `GameSig.IsMatching` and `ParMatched` ask `μ (κ j) = j` only for players
+`j` and for owners of draws, so a mover of component 2 of the kind chance with no draws can be
+sent back to a believed human.  The counter-model (`parSGSemiCounter`): the event type of
+component 2 is owned by the ghost, with the empty menu, and the joint policy of `record₂` charges
+`()` there, which component 2 allows (the ghost is not believed); `κ` sends the ghost to the
+human, who is believed in the product, and the lifted joint policy of the product charges
+`Sum.inr ()` off the empty menu.  The repair, with `μ (κ j) = j` for every mover `j` of `S₂`, is
+`parA_isSemiMarkov_of_inverse` (`SafeAgents/Models/Domains/Parallel/SemiMarkovProductProof.lean`).
+
+It has no parameters; the result is `¬ ParAIsSemiMarkov`. -/
+theorem not_parAIsSemiMarkov : ¬ ParAIsSemiMarkov := by
+  intro h
+  have hP := h (K := ℚ) isSemiMarkov₁ (timed sig₁ ()) isSemiMarkov₂ (timed sig₂ ()) isMatching
+    (fun x p hp => absurd hp (not_charges sig₂ () x p)) rfl rfl
+  have hc := hP.dataWF.1.joint_isPolicy.onMenu (Sum.inr ()) (by decide) ((), (), .fresh)
+    (Sum.inr ()) (by
+      simp only [EventGameForm.liftInfo, InfoPolicy.par, record₂, FinDist.Charges, FinDist.map,
+        FinDist.pure, HumanModel.par]
+      exact ⟨1, List.mem_singleton.2 rfl, one_ne_zero⟩)
+  simp only [EventGameForm.menuAt, GameSig.par, List.map_nil] at hc
+  exact List.not_mem_nil hc
 
 end SafeAgents

@@ -1,4 +1,5 @@
-import SafeAgents.Models.Domains.Parallel.TickProduct
+import SafeAgents.Models.Domains.Parallel.TickProductProof
+import SafeAgents.Models.Domains.Parallel.SyncProductProof
 import SafeAgents.Power.Axioms.Domains
 import Trial.Parallel.Relations
 
@@ -6,8 +7,11 @@ import Trial.Parallel.Relations
 # Trial: the parallel products on the Tick domain (plan task 2.20)
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
-file, unchanged, to `SafeAgents/Models/Domains/Parallel/TickProduct.lean`. What stays here: the
-theorems whose proofs are left as `sorry`.
+file, unchanged, to `SafeAgents/Models/Domains/Parallel/TickProduct.lean`; wave 11 moved the proved
+`parA_eventPersistent` to `SafeAgents/Models/Domains/Parallel/TickProductProof.lean`. What stays
+here: the theorems whose proofs are left as `sorry`, and the false statement `ParAIsTick` with its
+counter-model; `syncProd_isTick` was moved in wave 11 to
+`SafeAgents/Models/Domains/Parallel/SyncProductProof.lean`.
 
 The specification is `notes/tick-domain.md`, Sections 1.3 and 2.6.  The race product `parA`
 (`Trial/Parallel/Product.lean`) of two members of the Tick domain, along a matching that sends the
@@ -32,15 +36,23 @@ the first component's clock.
 * Proved: `parTime_cast`, `parEventTime_cast` (the times commute with the cast);
   `FinDist.not_charges_zero`, `FinDist.race_charges` (a point of a race is a win or a tie);
   `parPre_charges` (the draws of the product are inside events) and `parA_startStates` (the
-  start states of the product are those of `parStart`).
-* Stated, without proof: `parA_isTick` (the clauses), `parA_eventPersistent` (persistent goals give
-  pair goals that are kept by the events of the product from its start states),
+  start states of the product are those of `parStart`); `parA_eventPersistent` (persistent goals
+  give pair goals that are kept by the events of the product from its start states; proved, in
+  `TickProductProof.lean`).
+* Proved in wave 11 and moved, with the statement unchanged, to
+  `SafeAgents/Models/Domains/Parallel/SyncProductProof.lean`: `syncProd_isTick` (the synchronous
+  product, with the first component's clock).
+* **False as stated** (ruling 112): the statement formerly named `parA_isTick` (the clauses) is
+  the proposition `ParAIsTick`, disproved by `not_parAIsTick` (counter-model in
+  `parSGTickCounter`); the repair is `parA_isTick_reach` (proved, in
+  `SafeAgents/Models/Domains/Parallel/SemiMarkovProductProof.lean`).
+* Stated, without proof:
   `parA_weak_of_persistent` (weak coverage at the start states with no pending draw),
   `parA_static_cap` (a component without events), `parA_decided_cap` ((PE2) on the Tick domain),
-  `parA_pair_ge` ((PE1) on the Tick domain), `syncProd_isTick`.
+  `parA_pair_ge` ((PE1) on the Tick domain).
 * *14 December 2026, ruling 58*: `IsTick` has the clause `unitWeights`; the products' records take
   the weights of the first component (`HumanModel.par_unitWeights`, `HumanModel.prod_unitWeights`),
-  so `parA_isTick` and `syncProd_isTick` keep their form.
+  so `parA_isTick` (now `ParAIsTick`) and `syncProd_isTick` keep their form.
 
 ## Findings
 
@@ -56,6 +68,14 @@ the first component's clock.
   statement is therefore made at `parFreshStart`.  *14 December 2026*: the readings of products
   on the Tick domain now ask weak coverage there (`TickSit.ParAdm` in
   `Trial/Power/TickReadings.lean`, whose header names the axioms whose scope changed).
+* *Wave 11*: the clause `unit` of `IsTick` asks for waits of 0 or 1 units at every move, also at
+  states that no start state reaches; at a state of phase `joint₂` whose stored landing of
+  component 1 is far ahead of the time of component 1 the move that ends the event lasts longer
+  (`not_parAIsTick`).  Along the histories from the start states the stored landing is at most one
+  unit ahead, and the clause holds (`parA_unit_of_history`).  The record of the product also
+  needs the map back to be a right inverse of the matching, `μ (κ j) = j`: otherwise a mover of
+  `S₂` that is not a player can be sent back to a believed human, whose joint policy then has to
+  choose for that mover's events (`not_parAIsSemiMarkov` in the trial of the SemiMarkov domain).
 * `syncProd_isTick` needs no hypothesis on the horizons: the first component's clock gives the
   clauses at every pair.  Equal horizons are what makes the product keep the second component's
   time.
@@ -75,43 +95,6 @@ namespace SafeAgents
 
 variable {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type}
 
-/-! ### Goal persistence in the race product -/
-
-namespace EventGameForm
-
-variable {D : Type} [Ring K] [LinearOrder K] [DecidableEq X₁] [DecidableEq X₂] [NoWait D]
-  {G₁ : EventGameForm S₁ X₁ K D} {G₂ : EventGameForm S₂ X₂ K D} {μ : S₁.M → S₂.M}
-  {κ : S₂.M → S₁.M} {fixed : K → D} {t₁ τ₁ : X₁ → K} {t₂ τ₂ : X₂ → K}
-
-/-- **pair goals of persistent goals are kept by the events of the product** from its start
-states.  They are not persistent in the strong sense (`TickExample.PersistExample`): inside a
-joint event the first component is shown at its state before the instant.
-
-* `S₁`, `S₂`, `X₁`, `X₂`: the signatures and the states of the two components
-* `K`, `D`: the scalars and the laws of waiting times
-* `[Ring K]`, `[LinearOrder K]`: the times are subtracted and compared (the race)
-* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (pending draws)
-* `[NoWait D]`: the law of no wait in `D`
-* `G₁`, `G₂`: the forms of the two components
-* `μ`: the match in `S₂` of each mover of the product
-* `κ`: the owner in the product of each mover of `S₂`
-* `fixed`: the law in `D` of a fixed duration
-* `t₁`, `τ₁`: the times and event times of component 1
-* `t₂`, `τ₂`: the times and event times of component 2
-* `hm`: every owner of a draw of `G₂` is matched back to itself (`ParMatched`)
-* `g₁`, `g₂`: the goals of the two components, sets of states as indicators
-* `hp₁`, `hp₂`: `g₁` is persistent in `G₁`, `g₂` in `G₂` (`Persistent`)
-
-The result is `EventPersistent parStart (fun x => g₁ x.1 && g₂ x.2.1)` for the form
-`G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂` (open, `sorry`). -/
-theorem parA_eventPersistent (hm : ParMatched G₂ μ κ) {g₁ : X₁ → Bool} {g₂ : X₂ → Bool}
-    (hp₁ : G₁.Persistent g₁) (hp₂ : G₂.Persistent g₂) :
-    (G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).EventPersistent parStart
-      (fun x => g₁ x.1 && g₂ x.2.1) := by
-  sorry
-
-end EventGameForm
-
 /-! ### The race product of two members -/
 
 section Race
@@ -124,10 +107,13 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K] [DecidableEq X₁] [D
   {start₁ : X₁ → Bool} {start₂ : X₂ → Bool} {t₁ τ₁ : X₁ → ℤ} {t₂ τ₂ : X₂ → ℤ}
   {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M}
 
-/-- **the race product does not lead out of the clauses of the Tick domain**, along a matching
-that sends the robot to the robot and the counted humans to the counted humans in their order,
-with the time `parTime`, the event time `parEventTime` and the start states `parStart`.  No
-hypothesis on the horizons.
+/-- **The race product does not lead out of the clauses of the Tick domain** (disproved:
+`not_parAIsTick`; the statement formerly named `parA_isTick`, unchanged; the repair, with the map
+back a right inverse of the matching and the waits of 0 or 1 units along the histories from the
+start states, is `parA_isTick_reach`).
+
+It has no parameters.  The result is the proposition that quantifies over the original's
+arguments, in its order, with these roles:
 
 * `S₁`, `S₂`: the signatures of the two components
 * `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
@@ -146,22 +132,29 @@ hypothesis on the horizons.
 * `t₂`, `τ₂`: the times and event times of component 2, integers (cast to `K` in `parZ`)
 * `μ`: the match in `S₂` of each mover of the product
 * `κ`: the owner in the product of each mover of `S₂`
-* `h₁`, `h₂`: the components are members of the Tick domain with these times (`IsTick`)
-* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
-* `hm`: every owner of a draw of `W₂` is matched back to itself (`ParMatched`)
-* `hr`: the robot is sent to the robot, `μ r₁ = r₂`
-* `hh`: the counted humans are sent to the counted humans in their order,
-  `humans₁.map μ = humans₂`
+* the hypotheses `IsTick W₁ H₁ r₁ humans₁ start₁ t₁ τ₁`, `IsTick W₂ H₂ r₂ humans₂ start₂ t₂ τ₂`:
+  the components are members of the Tick domain with these times
+* the hypothesis `GameSig.IsMatching S₁ S₂ μ κ`: `μ` and `κ` are a matching of the movers
+* the hypothesis `ParMatched`: every owner of a draw of `W₂` is matched back to itself
+* the hypothesis `μ r₁ = r₂`: the robot is sent to the robot
+* the hypothesis `humans₁.map μ = humans₂`: the counted humans are sent to the counted humans in
+  their order
 
-The result is `IsTick` of the product world model `W₁.parZ W₂ μ κ t₁ τ₁ t₂ τ₂` and record
+and says `IsTick` of the product world model `W₁.parZ W₂ μ κ t₁ τ₁ t₂ τ₂` and record
 `HumanModel.par μ κ H₁ H₂`, with robot `r₁`, counted humans `humans₁`, start states `parStart`, time
-`parTime t₁ t₂` and event time `parEventTime t₁ τ₁ t₂ τ₂` (open, `sorry`). -/
-theorem parA_isTick (h₁ : IsTick W₁ H₁ r₁ humans₁ start₁ t₁ τ₁)
-    (h₂ : IsTick W₂ H₂ r₂ humans₂ start₂ t₂ τ₂) (hμ : GameSig.IsMatching S₁ S₂ μ κ)
-    (hm : W₂.toEventGameForm.ParMatched μ κ) (hr : μ r₁ = r₂) (hh : humans₁.map μ = humans₂) :
+`parTime t₁ t₂` and event time `parEventTime t₁ τ₁ t₂ τ₂`. -/
+def ParAIsTick : Prop :=
+  ∀ {S₁ S₂ : GameSig} {Γ₁ Γ₂ X₁ X₂ K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [DecidableEq X₁] [DecidableEq X₂] {W₁ : WorldModel S₁ X₁ K} {W₂ : WorldModel S₂ X₂ K}
+    {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
+    {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K} {r₁ : S₁.M} {r₂ : S₂.M}
+    {humans₁ : List S₁.M} {humans₂ : List S₂.M} {start₁ : X₁ → Bool} {start₂ : X₂ → Bool}
+    {t₁ τ₁ : X₁ → ℤ} {t₂ τ₂ : X₂ → ℤ} {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M},
+    IsTick W₁ H₁ r₁ humans₁ start₁ t₁ τ₁ → IsTick W₂ H₂ r₂ humans₂ start₂ t₂ τ₂ →
+    GameSig.IsMatching S₁ S₂ μ κ → W₂.toEventGameForm.ParMatched μ κ → μ r₁ = r₂ →
+    humans₁.map μ = humans₂ →
     IsTick (W₁.parZ W₂ μ κ t₁ τ₁ t₂ τ₂) (HumanModel.par μ κ H₁ H₂) r₁ humans₁ parStart
-      (parTime t₁ t₂) (parEventTime t₁ τ₁ t₂ τ₂) := by
-  sorry
+      (parTime t₁ t₂) (parEventTime t₁ τ₁ t₂ τ₂)
 
 /-- **weak coverage of the product under goal persistence**, at the start states with no
 pending draw and both components at start states.  At a start state with a pending draw it can
@@ -402,61 +395,230 @@ theorem parA_pair_ge (h₁ : IsTick W₁ H₁ r₁ humans₁ start₁ t₁ τ₁
 
 end Race
 
-/-! ### The synchronous product of two members -/
+/-! ### The counter-model to `ParAIsTick` -/
 
-section Round
+namespace parSGTickCounter
 
-variable [Ring K] [LinearOrder K] [IsStrictOrderedRing K]
-  {W₁ : WorldModel S₁ X₁ K} {W₂ : WorldModel S₂ X₂ K}
-  {H₁ : HumanModel S₁ (GoalSet Γ₁ Γ₁ X₁ K) Γ₁ X₁ K}
-  {H₂ : HumanModel S₂ (GoalSet Γ₂ Γ₂ X₂ K) Γ₂ X₂ K}
-  {r₁ : S₁.M} {r₂ : S₂.M} {humans₁ : List S₁.M} {humans₂ : List S₂.M}
-  {start₁ : X₁ → Bool} {start₂ : X₂ → Bool} {t₁ τ₁ : X₁ → ℤ} {t₂ τ₂ : X₂ → ℤ}
-  {stage₁ : X₁ → ℕ} {stage₂ : X₂ → ℕ} {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M}
+/-- **The movers of the counter-model**: the robot and chance.
 
-/-- **the synchronous product does not lead out of the clauses of the Tick domain**, with the
-first component's clock: two members with synchronous rounds, along a matching that sends the
-robot to the robot and the counted humans to the counted humans, under which the owners of
-simultaneous draws are matched.  The start states are the pairs of start states.  No hypothesis on
-the horizons is needed; where the two rounds of a pair have different durations the product runs
-the second component at the first one's pace.
+The result is the type of the two movers; its constructors are below. -/
+inductive Mv : Type
+  /-- the robot, the modeller's own mover -/
+  | robot
+  /-- chance, which owns the event -/
+  | chance
+  deriving DecidableEq
 
-* `S₁`, `S₂`: the signatures of the two components
-* `Γ₁`, `Γ₂`: the goal labels (and aim labels) of the two records
-* `X₁`, `X₂`: the states of the two components
-* `K`: the scalars
-* `[Ring K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the scalars form a linearly ordered
-  ring
-* `W₁`, `W₂`: the world models of the two components
-* `H₁`, `H₂`: the records of the two components, whose goal families are goal sets with volume
-* `r₁`, `r₂`: the robots of the two components
-* `humans₁`, `humans₂`: the counted humans of the two components
-* `start₁`, `start₂`: the start states of the two components
-* `t₁`, `τ₁`: the integer times and event times of component 1
-* `t₂`, `τ₂`: the integer times and event times of component 2
-* `stage₁`, `stage₂`: the number of sub-moves made in the round of each state, in each component
-* `μ`: the match in `S₂` of each mover of `S₁`
-* `κ`: the map back, from the movers of `S₂` to those of `S₁`
-* `h₁`, `h₂`: the components are members of the Tick domain with these times (`IsTick`)
-* `hs₁`, `hs₂`: the components have rounds with these stages (`RoundClauses`)
-* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
-* `hr`: the robot is sent to the robot, `μ r₁ = r₂`
-* `hh`: the counted humans are sent to the counted humans in their order,
-  `humans₁.map μ = humans₂`
-* `hown`: the owners of simultaneous draws are matched (`OwnersMatch`)
+/-- **The states of the counter-model**: `o` and `n`, two terminal states two units of time
+apart; `a`, where the one event starts; `b`, where it lands.
 
-The result is `IsTick` of `W₁.syncProd W₂ μ stage₁ stage₂` and `HumanModel.prod μ κ H₁ H₂`, with
-robot `r₁`, counted humans `humans₁`, the pairs of start states and the times `t₁`, `τ₁` of
-component 1 (open, `sorry`). -/
-theorem syncProd_isTick (h₁ : IsTick W₁ H₁ r₁ humans₁ start₁ t₁ τ₁)
-    (h₂ : IsTick W₂ H₂ r₂ humans₂ start₂ t₂ τ₂) (hs₁ : RoundClauses W₁ r₁ humans₁ stage₁)
-    (hs₂ : RoundClauses W₂ r₂ humans₂ stage₂) (hμ : GameSig.IsMatching S₁ S₂ μ κ)
-    (hr : μ r₁ = r₂) (hh : humans₁.map μ = humans₂)
-    (hown : W₁.toEventGameForm.OwnersMatch W₂.toEventGameForm μ stage₁ stage₂) :
-    IsTick (W₁.syncProd W₂ μ stage₁ stage₂) (HumanModel.prod μ κ H₁ H₂) r₁ humans₁
-      (fun x => start₁ x.1 && start₂ x.2) (fun x => t₁ x.1) (fun x => τ₁ x.1) := by
-  sorry
+The result is the type of the four states; its constructors are below. -/
+inductive St : Type
+  /-- a terminal state at time 0 -/
+  | o
+  /-- a terminal state at time 2 -/
+  | n
+  /-- the state where the event starts, at time 0 -/
+  | a
+  /-- the landing state of the event, at time 0 -/
+  | b
+  deriving DecidableEq
 
-end Round
+/-- **The signature of the counter-model**: the movers `Mv`, one event type, one belief and one
+action; the event is owned by chance; the menu is `[()]`.
+
+It has no parameters; the result is the signature. -/
+@[reducible] def sig : GameSig where
+  M := Mv
+  E := Unit
+  B := Unit
+  A := Unit
+  kind := fun
+    | .chance => Kind.chance
+    | .robot => Kind.player
+  owner := fun _ => Mv.chance
+  menu := fun _ _ => [()]
+
+/-- **The world model of the counter-model**: at `a` the event starts surely and lands at `b`
+with the fixed wait 0; every other state is terminal; every move is a waypoint; the rank is 1 at
+`a` and 0 elsewhere.
+
+It has no parameters; the result is the world model over ℚ. -/
+def world : WorldModel sig St ℚ where
+  info := fun _ _ => ()
+  pre := fun
+    | .a => FinDist.pure ((), St.a)
+    | _ => FinDist.zero
+  land := fun _ y _ => match y with
+    | .a => FinDist.pure St.b
+    | _ => FinDist.zero
+  hold := fun _ => WaitLaw.fixed 0
+  wp := fun _ _ => true
+  rank := fun
+    | .a => 1
+    | _ => 0
+  importance := FinDist.zero
+
+/-- **The record of the counter-model**: the robot is the own mover, nobody counts, the goal
+sets are empty, no believed behaviour is charged, every weight is 1.
+
+It has no parameters; the result is the record over ℚ. -/
+def record : HumanModel sig (GoalSet Unit Unit St ℚ) Unit St ℚ where
+  own := fun i => decide (i = Mv.robot)
+  relevant := fun _ => []
+  goals := fun _ => GoalSet.listed [] (fun _ _ => false) fun _ => 1
+  cond := fun _ _ _ _ => FinDist.zero
+  joint := fun _ _ => FinDist.zero
+  weight := fun _ => 1
+
+/-- **The integer times of the counter-model**: 2 at `n`, 0 elsewhere.
+
+* `s`: the state
+
+The result is the time at `s`. -/
+def time (s : St) : ℤ :=
+  match s with
+  | .n => 2
+  | _ => 0
+
+/-- The moves of the counter-model: the one move from `a` to `b`.
+
+* `m`: the move
+
+The result is that `m` is a move of `world` exactly when it is that move. -/
+private theorem isMove_iff (m : Move sig St) :
+    world.IsMove m ↔ m = ⟨St.a, (), St.a, (), St.b⟩ := by
+  obtain ⟨src, e, y, act, dst⟩ := m
+  cases e
+  cases act
+  cases src <;> cases y <;> cases dst <;>
+    simp [EventGameForm.IsMove, world, FinDist.Charges, FinDist.pure, FinDist.zero,
+      EventGameForm.menuAt, sig]
+
+/-- The draws of the counter-model: the one draw `((), a)` at `a`.
+
+* `s`: the state
+* `p`: the draw
+
+The result is that the law of the draws at `s` charges `p` exactly when `s = a` and
+`p = ((), a)`. -/
+private theorem pre_charges_iff (s : St) (p : Unit × St) :
+    (world.pre s).Charges p ↔ s = St.a ∧ p = ((), St.a) := by
+  obtain ⟨e, y⟩ := p
+  cases e
+  cases s <;> cases y <;> simp [world, FinDist.Charges, FinDist.pure, FinDist.zero]
+
+/-- The event game form of the counter-model is well formed.
+
+It has no parameters; the result is `world.toEventGameForm.WF`. -/
+private theorem gameWF : world.toEventGameForm.WF where
+  pre_nonneg := by
+    intro s p hp
+    cases s <;> simp [world, FinDist.zero, FinDist.pure] at hp
+    subst hp
+    norm_num
+  pre_mass := by
+    intro s
+    cases s <;> simp [EventGameForm.isTerminal, world, FinDist.mass, FinDist.zero, FinDist.pure]
+  menu_ok := by intro s p _; simp [EventGameForm.menuAt]
+  chance_forced := by intro s p _ _; simp [EventGameForm.menuAt]
+  land_prob := by
+    intro s p hp act _
+    obtain ⟨rfl, rfl⟩ := (pre_charges_iff s p).1 hp
+    exact FinDist.isProb_pure _
+  rank_lt := by
+    intro m hm
+    rw [(isMove_iff m).1 hm]
+    simp [world]
+  hold_wf := by
+    intro m _
+    simp [world, WaitWF.WF, WaitLaw.WF, WaitLaw.fixed, FinDist.IsProb, FinDist.NonNeg,
+      FinDist.mass, FinDist.pure, FinDist.Charges, WaitPiece.WF]
+
+/-- The record of the counter-model is well formed.
+
+It has no parameters; the result is `record.WF world.toEventGameForm GoalSet.toGoalFamily`. -/
+private theorem recordWF : record.WF world.toEventGameForm GoalSet.toGoalFamily where
+  own_player := by intro i hi; cases i <;> simp_all [record, sig]
+  relevant_nodup := by intro _; simp [record]
+  relevant_believed := by intro _ i hi; simp [record] at hi
+  joint_isPolicy := by
+    refine ⟨fun e he => ?_, fun s p _ hg => ?_⟩
+    · simp [believed, record, sig] at he
+    · simp [believed, record, sig] at hg
+  cond_isPolicy := by intro _ _ hh; simp [record] at hh
+
+/-- The counter-model is a member of the Tick domain, with every state a start state, the times
+`time` and the event times 0.
+
+It has no parameters; the result is `IsTick world record Mv.robot [] (fun _ => true) time 0`. -/
+private theorem isTick : IsTick world record Mv.robot [] (fun _ => true) time fun _ => 0 where
+  gameWF := gameWF
+  dataWF := ⟨recordWF, fun _ hh => absurd hh List.not_mem_nil⟩
+  flat := by intro _ h hh; simp [record] at hh
+  unitWeights := by intro _ _ _; rfl
+  robot := by intro i; cases i <;> simp [record]
+  relevant_eq := by intro _; rfl
+  listed := by intro _ hh; exact absurd hh List.not_mem_nil
+  reach := by intro _ hh; exact absurd hh List.not_mem_nil
+  starts := ⟨fun _ _ _ => rfl, fun m _ hw => by simp [world] at hw⟩
+  time := by
+    intro m hm
+    rw [(isMove_iff m).1 hm]
+    refine ⟨fun _ => ?_, fun hw => by simp [world] at hw⟩
+    simp [world, time]
+  unit := by
+    intro m hm _
+    rw [(isMove_iff m).1 hm]
+    left
+    rfl
+  sub := by intro m _ hw; simp [world] at hw
+  events := by
+    refine ⟨fun m hm _ => ?_, fun m _ hw => by simp [world] at hw, fun s p hp => ?_⟩
+    · rw [(isMove_iff m).1 hm]
+      rfl
+    · obtain ⟨rfl, rfl⟩ := (pre_charges_iff s p).1 hp
+      simp [time]
+
+/-- **The move of the product that breaks the clause on the waits**: from the state
+`(o, a, joint₂ n)`, in component 2's part of a joint event whose stored landing of component 1
+is `n`, two units of time after `o`, component 2's event ends and the product lands at
+`(n, b, fresh)`.
+
+It has no parameters; the result is that this is a move of the product of `world` with itself. -/
+private theorem badMove :
+    (world.parZ world id id time (fun _ => 0) time fun _ => 0).IsMove
+      ⟨(St.o, St.a, .joint₂ St.n), Sum.inr (), (St.o, St.a, .joint₂ St.n), Sum.inr (),
+        (St.n, St.b, .fresh)⟩ := by
+  refine ⟨?_, ?_, ?_⟩
+  · show (EventGameForm.parPre world.toEventGameForm world.toEventGameForm _ _ _
+      (St.o, St.a, .joint₂ St.n)).Charges _
+    simp only [EventGameForm.parPre, world, time, FinDist.Charges, FinDist.map, FinDist.pure]
+    exact ⟨1, List.mem_singleton.2 rfl, one_ne_zero⟩
+  · exact List.mem_singleton.2 rfl
+  · show (EventGameForm.parLand world.toEventGameForm world.toEventGameForm (Sum.inr ())
+      (St.o, St.a, .joint₂ St.n) (Sum.inr ())).Charges _
+    simp [EventGameForm.parLand, world, FinDist.Charges, FinDist.map, FinDist.pure]
+
+end parSGTickCounter
+
+open parSGTickCounter in
+/-- **`ParAIsTick` is false**: the product of the counter-model `parSGTickCounter.world` with
+itself (a member of the Tick domain with one event, of duration 0) has a move that ends an event
+and lasts two units of time, from a state of phase `joint₂` that no start state reaches, whose
+stored landing `n` of component 1 is two units after the state `o` shown.  The clause `unit` of
+`IsTick` fails there (ruling 112).  A second gap is closed by the hypothesis `μ (κ j) = j`: see
+`not_parAIsSemiMarkov` in the trial of the products on the SemiMarkov domain.  The repair is
+`parA_isTick_reach` (`SafeAgents/Models/Domains/Parallel/SemiMarkovProductProof.lean`): the
+clauses of `IsTick` except `unit`, which holds along the histories from the start states.
+
+It has no parameters; the result is `¬ ParAIsTick`. -/
+theorem not_parAIsTick : ¬ ParAIsTick := by
+  intro h
+  have hP := h (K := ℚ) (W₁ := world) (W₂ := world) (H₁ := record) (H₂ := record) (μ := id)
+    (κ := id) isTick isTick ⟨fun _ => rfl, fun _ _ => rfl, fun _ => rfl⟩ (fun _ _ _ => rfl) rfl
+    rfl
+  have hu := hP.unit _ badMove rfl
+  simp [parTime, time] at hu
 
 end SafeAgents

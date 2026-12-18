@@ -3014,6 +3014,22 @@ which is the shape of G2 with `W = A^ζ`. With `n2WeightCount_compatAll` and
 `not_firstTheoremCountWeightedAx`: under the split and the readings on triples, the count is N2-w
 on 𝒟₂ exactly when the compatibility holds at every mass; at `p₀` alone it is not enough.
 
+**18 December 2026, wave 11 (S3SG): the race product on the Tick and SemiMarkov domains.** Of
+the 20 open statements of `Trial/Parallel/Relations.lean`, `TickProduct.lean` and
+`SemiMarkovProduct.lean`, four are proved and moved verbatim to the library
+(`parA_eventPersistent`, `parA_timed`, `syncProd_isTick`, `syncProd_isSemiMarkov`; the files
+`TickProductProof.lean`, `SemiMarkovProductProof.lean`, `SyncProductProof.lean` in
+`SafeAgents/Models/Domains/Parallel/`).
+Two are false and stand as the closed claims `ParAIsTick` and `ParAIsSemiMarkov` with their
+disproofs. The clause `unit` of the Tick domain fails at a state of phase `joint₂` that no start
+state reaches, where the stored landing of component 1 lies two units ahead; it holds along every
+history from a start state (`parA_unit_of_history`), and the repair `parA_isTick_reach` asks it
+there. `IsMatching` and `ParMatched` ask `μ (κ j) = j` only for players and owners of draws, so a
+chance mover of component 2 without draws can be sent back to a believed human, whose joint
+policy must then keep to an empty menu; the repair `parA_isSemiMarkov_of_inverse` asks
+`μ (κ j) = j` for every mover. The other 14 (laws of `parA` at common times, capabilities of pair
+goals) stay open.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

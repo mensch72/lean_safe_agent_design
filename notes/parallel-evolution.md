@@ -934,3 +934,42 @@ ranks then gives five facts together:
 attempted. The cheapest candidate is `parA_eventPersistent`. It needs an invariant over the phases
 of `parA` that keeps the stored component-1 states (`old`, `new`) in `g₁`. The others are laws of
 `parA` at common times and its capabilities, each a separate development.
+
+**Status (18 December 2026, wave 11, S3SG Relations/Tick/SemiMarkov).** Six of the twenty open
+statements are settled. Proved and moved verbatim (only the status in the documentation changed):
+
+- `parA_eventPersistent`, to `SafeAgents/Models/Domains/Parallel/TickProductProof.lean`. The
+  invariant over the phases of `parA` keeps both component states in their goals, and the stored
+  state `old` (phase `joint₁`) or `new` (phases `jointMid`, `joint₂`) in `g₁`; every move of
+  `parA` keeps it.
+- `parA_timed`, to `SafeAgents/Models/Domains/Parallel/SemiMarkovProductProof.lean`, from
+  `parA_timeInState` and the new `EventGameForm.parA_eventTimes` (event times of `parA`).
+- `syncProd_isTick` and `syncProd_isSemiMarkov`, to
+  `SafeAgents/Models/Domains/Parallel/SyncProductProof.lean`. The laws of the form and of the
+  record are those of `IsRound.prod`, whose proofs read only clauses that `IsSemiMarkov` has. The
+  rounds make a move of the product end an event exactly where the first component's move does.
+
+False as stated (ruling 112), each kept as a closed proposition with its disproof and a proved
+repair:
+
+- `parA_isTick` (`ParAIsTick`, `not_parAIsTick`). The clause `unit` of `IsTick` asks for waits of
+  0 or 1 units at every move. At a state of phase `joint₂` that no start state reaches, the stored
+  landing of component 1 can lie further ahead, and the move that ends the event lasts longer.
+  The new `EventGameForm.parA_unit_of_history` shows the clause along every history from a start
+  state. The repair `parA_isTick_reach` states all clauses of `IsTick` but `unit`, and `unit` along
+  those histories.
+- `parA_isSemiMarkov` (`ParAIsSemiMarkov`, `not_parAIsSemiMarkov`). `HumanModel.WF` asks the joint
+  policy to keep to the menus at every event type owned by a believed player, also at event types
+  without draws. `IsMatching` and `ParMatched` ask `μ (κ j) = j` only for players and for owners of
+  draws. So a chance mover of component 2 can be sent back to a believed human of the product, and
+  the product's joint policy then charges an action off the empty menu. The repair
+  `parA_isSemiMarkov_of_inverse` adds `μ (κ j) = j` for every mover `j`. It rests on
+  `HumanModel.par_wf`, `EventGameForm.parA_isPolicyOn` and `GoalSet.par_wf`, all new and in the
+  library.
+
+Still open: the six statements of `Trial/Parallel/Relations.lean` (`parA_sync_round`,
+`parA_sync_gac`, `parA_stateAt_prod`, `parA_statesAt_prod`, `parA_gac_pair_ge`,
+`parA_gac_decided`), and four statements in each of `TickProduct.lean` and
+`SemiMarkovProduct.lean` (`parA_weak_of_persistent`, `parA_static_cap`, `parA_decided_cap`,
+`parA_pair_ge`, and their primed versions). All of them are laws of `parA` at common times or
+capabilities of pair goals, each a separate induction over the histories of the race.

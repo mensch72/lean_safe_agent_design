@@ -21,8 +21,11 @@ import SafeAgents.Models.Domains.Parallel.ClocksProof
 import SafeAgents.Models.Domains.Parallel.Relations
 import SafeAgents.Models.Domains.Tick
 import SafeAgents.Models.Domains.Parallel.TickProduct
+import SafeAgents.Models.Domains.Parallel.TickProductProof
 import SafeAgents.Models.Domains.RoundCopy
 import SafeAgents.Models.Domains.SemiMarkov
+import SafeAgents.Models.Domains.Parallel.SemiMarkovProductProof
+import SafeAgents.Models.Domains.Parallel.SyncProductProof
 import SafeAgents.Models.Domains.TickModel
 import SafeAgents.Models.Domains.SemiMarkovModel
 import SafeAgents.Models.Waypoints

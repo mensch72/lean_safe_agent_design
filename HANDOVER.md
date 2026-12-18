@@ -75,11 +75,18 @@ Keep this file current: update it whenever the state changes, and push.
   follow-up: the three open clock statements proved, all five capability statements moved to
   `ParClockGac.lean`; `Trial/Parallel/Clocks.lean` has no `sorry` and is in the audit;
   `Relations.lean`, `TickProduct.lean`, `SemiMarkovProduct.lean` (20 open statements) not attempted,
-  the cheapest being `parA_eventPersistent`. Done: S3SF, the ten statements on the operations:
-  `delay_sureWait` (both domains) proved; `failRisk_failRisk` (both) and `randWait_randWait` false
-  (the robot's policy may be zero at `s₀`), now closed claims `FailRiskFailRisk`, `RandWaitRandWait`
-  beside their disproofs, repaired by `…_adm` (proved); the five `…_sit_adm` open (admissibility is
-  not known to give `M.WF`; with `M.WF` the two delays are proved; `LevelCOps.lean`).
+  the cheapest being `parA_eventPersistent`. Done: S3SG round 3 on them: `parA_eventPersistent`,
+  `parA_timed`, `syncProd_isTick`, `syncProd_isSemiMarkov` proved and moved
+  (`Parallel/{TickProductProof,SemiMarkovProductProof,SyncProductProof}.lean`); `parA_isTick` and
+  `parA_isSemiMarkov` false (closed claims `ParAIsTick`, `ParAIsSemiMarkov`), repaired by
+  `parA_isTick_reach` (the clause `unit` along histories from a start state) and
+  `parA_isSemiMarkov_of_inverse` (`μ (κ j) = j` for every mover), proved; 14 open (laws of `parA` at
+  common times, capabilities of pair goals); S3SG stopped. Done: S3SF, the ten statements on the
+  operations: `delay_sureWait` (both domains) proved; `failRisk_failRisk` (both) and
+  `randWait_randWait` false (the robot's policy may be zero at `s₀`), now closed claims
+  `FailRiskFailRisk`, `RandWaitRandWait` beside their disproofs, repaired by `…_adm` (proved); the
+  five `…_sit_adm` open (admissibility is not known to give `M.WF`; with `M.WF` the two delays are
+  proved; `LevelCOps.lean`).
 - **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and
