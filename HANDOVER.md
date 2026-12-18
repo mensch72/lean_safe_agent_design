@@ -21,11 +21,24 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 18 December 2026, about 20:35 UTC. Stage 2 (plan Version 3, approved by the user);
-tasks 2.14, 2.2, 2.3, 2.8, 2.9, 2.11, 2.12, 2.13, 2.16 and 2.1 (a) to (f) are done (2.17 measured,
-its remedy open); the batch that applies the model design is complete; rulings 39 to 49 are
-recorded. No question to the user is open. The gate of Checkpoint 2 is the user's review of the
-*statements* of task 2.1 (b) to (e).
+Last update: 18 December 2026, about 20:45 UTC. Stage 2 (plan Version 3, approved by the user);
+tasks 2.14, 2.2, 2.3, 2.5, 2.6, 2.8, 2.9, 2.10, 2.11, 2.12, 2.13, 2.16 and 2.1 (a) to (f) are done
+(2.17 measured, its remedy open); the batch that applies the model design is complete; rulings 39 to
+49 are recorded. No question to the user is open. The gate of Checkpoint 2 is the user's review of
+the *statements* of task 2.1 (b) to (e).
+
+**Done 18 December 2026, about 20:45 UTC: tasks 2.5, 2.6 and 2.10** (the AI player's mind).
+Public `Trial/Mind/Belief.lean`, `Code.lean`, `Embedded.lean` (all proved, in the audit) and
+`Open.lean` (three statements for tasks 5.2 and 5.4, and three theorems resting on them, moved there
+at the review; nothing imports it); result `notes/mind.md`, Section 10; plan: Done paragraphs,
+results under L2, L3, L6, L12 and L14; status lines in C19, D10, D11. Memory is the record of the AI
+player's own labels and actions (`withRecord`, no change of the core); given the record the filter
+does not read the player's own policy, without a hypothesis of recall; every linear staged
+recursion is the expectation of its contributions under the list path law
+(`linear_value_eq_pathLaw`, L14), a candidate for the core. The embedded player's closed value is
+13/40 against the reopened ceiling 1/2. Open for the main session: the tree-view link for
+`SafeAgents.Resp.treeView` (Section 10.6), and the kernel not finishing the tree view of the toy
+from its start state. Gate: GATE-OK (1498 `SafeAgents`, 3935 `Trial` declarations).
 
 **Done 18 December 2026, about 20:35 UTC: task 2.11** (the measurable layer in signature).
 Public `Trial/Measurable/Signatures.lean` (859 lines; 14 statements without proof, for tasks 7.1
@@ -116,7 +129,8 @@ browser regenerated.
 (about 37 s); `lake build Trial` passes with 10 known `sorry` plus 28 in `Trial/Steer/` (statements
 of the steerability note) plus 7 in `Trial/Aspiration/` (statements of the aspiration paper, for
 task 9.2) plus 1 in `Trial/Levels/MacroWeight.lean` plus 14 in `Trial/Measurable/Signatures.lean`
-(statements for tasks 7.1 and 7.2) (the audit covers 3052 `Trial` declarations)
+(statements for tasks 7.1 and 7.2) plus 3 in `Trial/Mind/Open.lean` (statements for tasks 5.2 and
+5.4) (the audit covers 3935 `Trial` declarations)
 (GameTheoryBridge.lean:409; Power/Sync.lean 805, 810, 817, 828, 848; Power/Operations.lean 313, 454,
 463, 1483). Part (e) drafts compile with `flock /tmp/lean.lock ./lc.sh <file>` in private
 `drafts/part-e/` (about 22 s). One Lean process at a time (`flock /tmp/lean.lock`).
@@ -124,19 +138,15 @@ task 9.2) plus 1 in `Trial/Levels/MacroWeight.lean` plus 14 in `Trial/Measurable
 **Agents running (if this session is gone, restart each from its brief and its PROGRESS.md):** (1)
 tasks 2.12 and 2.17: done, see below; (2) tasks 2.8 and 2.16: done, see below; (3) task 2.3 (the
 responsibility bridge, both directions; ruling 49): done, see above. (4) tasks 2.9 and 2.13
-(two-level models): done, see above. (5) tasks 2.5, 2.6 and 2.10 (the AI player's mind: memory and
-Bayes filter, model codes, an embedded AI player; agent `a5abec1b681ad4bf3`): the specification
-`notes/mind.md` is reviewed and committed (18 December, about 11:20 UTC; questions C34 on L9,
-beliefs after probability zero, to be put to the user with C19 at Checkpoint 2, and C35, both
-without a default and blocking nothing); phase 2 (`Trial/Mind/Belief.lean`, `Code.lean`,
-`Embedded.lean`, left untracked for the gate) sent at about 11:20 UTC; brief private
-`drafts/briefs-2026-12-12/brief-mind.md`, progress private `drafts/task-2.5/PROGRESS.md`. (6) task
-2.11 (the measurable layer; agent `ab10333b9bfd9d114`): done, see above. (7) task 2.15 (model
-revision at one blind spot; agent `a1fc251063b26032c`): the specification `notes/model-revision.md`
-is reviewed and committed (`013e3db`; its readings registered as D25 and D26); phase 2
-(`Trial/Levels/Revision.lean`, free of `sorry`, and `RevisionOpen.lean` with the statements left
-open; result in Section 9 of the note, report tag REV-RESULT) sent at about 16:10 UTC; brief private
-`drafts/briefs-2026-12-18/brief-revision.md`, progress private `drafts/task-2.15/PROGRESS.md`.
+(two-level models): done, see above. (5) tasks 2.5, 2.6 and 2.10 (the AI player's mind; agent
+`a5abec1b681ad4bf3`): done, see above. (6) task 2.11 (the measurable layer; agent
+`ab10333b9bfd9d114`): done, see above. (7) task 2.15 (model revision at one blind spot; agent
+`a1fc251063b26032c`): the specification `notes/model-revision.md` is reviewed and committed
+(`013e3db`; its readings registered as D25 and D26); phase 2 (`Trial/Levels/Revision.lean`, free of
+`sorry`, and `RevisionOpen.lean` with the statements left open; result in Section 9 of the note,
+report tag REV-RESULT) sent at about 16:10 UTC, resumed after the second limit at about 20:30 UTC;
+brief private `drafts/briefs-2026-12-18/brief-revision.md`, progress private
+`drafts/task-2.15/PROGRESS.md`.
 
 **Ruling 49 (12 December, about 13:20 UTC): task 2.3 with the wrapper.** The user noted that the
 worlds of the responsibility library (`Responsibility/Examples/`: `Fig1`, `Climate`, `Hook`,
