@@ -2880,9 +2880,15 @@ false (`not_findingI6dPowerSM`), and `FindingI6aPowerSM` is false given that the
 `levelCEndGAC 1` are realised (`not_findingI6aPowerSM_of`; the premise [by hand]). The definition
 stays; the repairs `FindingI6aPowerSMMono`, `FindingI6dPowerSMMono` add
 `StrictMonoOn f (Set.Icc 0 1)`, open. `TickIPSumForm` has the same shape, so the restated I6 claims
-on both domains (with (CD-t), (CF-t), (CD-tr), at the end of the event) are to be checked against
-the same counter-model (S3SA, follow-up). Y7 (necessity at level P) is open; the leak does not
-refute those claims [by hand].
+on both domains (with (CD-t), (CF-t), (CD-tr), at the end of the event) fall to the same
+counter-model where they read the steps at the end of the event: `FindingI6dPowerSMCDtEnd`,
+`…SMCFtEnd` are false, and `FindingI6aPowerSMCDtEnd`, `…SMCFtEnd`, `FindingI6aPowerWC`, `…WCCDtEnd`,
+`…WCCDtrEnd` false given the same premise (`Trial/Power/I6Verdicts.lean`), each with a `…Mono`
+repair beside it; those read at the start of the event hold emptily; `SMZ2`, `TickZ2` and their
+restatements assume (I5a), which the zero power fails, and stay open. Ruling 100 is not reopened:
+the sum forms stay as defined, and the repairs that ask `f` increasing stand beside the claims (the
+method of rulings 107 to 112). Y7 (necessity at level P) is open; the leak does not refute those
+claims [by hand].
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

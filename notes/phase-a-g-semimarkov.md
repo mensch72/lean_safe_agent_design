@@ -547,6 +547,32 @@ hand], by a fixed wait before the start state), proved; the repairs `FindingI6aP
 not refute them [by hand], since (P1a) ties the aggregate to the individual powers, whose values
 on the timed part already fill the line.
 
+**Status (18 December 2026, wave 11; the restated claims (I6a), (I6d) and the zero power).** The
+sum form (A-I) on the Tick domain (`TickIPSumForm`) does not ask `f` increasing either: the zero
+power `SMLeak.zeroI` has it with `f x = −(x − x²)²` and `F z = max z 0` and meets (I6a) there
+emptily (`SMLeak.tickIPSumForm_zeroI`, `SMLeak.axiomI6aTick_zeroI`); a gadget of the Tick domain
+with the one goal `later` realises `{1}` for `levelCEndGAC 1` (`SMLeak.tick_realise_one`;
+library `SafeAgents/Power/Axioms/SMFirstIPTick.lean`). At the start states `levelCEndGAC ω` is
+`selCPaper ω`, so `levelCEndGAC 1` meets (CD-t) and (CF-t) on the timed part and (CD-t) and
+(CD-tr) on the Tick domain, and has `TickGACPowForm` (trial `Trial/Power/I6Verdicts.lean`).
+Verdicts there, proved: `FindingI6dPowerSMCDtEnd` and `FindingI6dPowerSMCFtEnd` are false under
+Q1 for lotteries and Q3 (`not_findingI6dPowerSMCDtEnd`, `not_findingI6dPowerSMCFtEnd`);
+`FindingI6aPowerSMCDtEnd`, `FindingI6aPowerSMCFtEnd`, `FindingI6aPowerWC`,
+`FindingI6aPowerWCCDtEnd` and `FindingI6aPowerWCCDtrEnd` are false if the scaled profiles of
+`levelCEndGAC 1` are realised on the domain (`ScaledRealisedSM`, `ScaledRealised`; expected to
+hold [by hand], unproved: it needs a wait put before the start state of an arbitrary admissible
+situation). The repairs `…Mono` add `StrictMonoOn f (Set.Icc 0 1)`, open. The claims of
+`Trial/Power/LevelCSelection.lean` read at the start of the event hold emptily and are not
+touched. `SMZ2`, `TickZ2` and their restatements assume (I5a), which the zero power fails wherever
+two profiles `{x, y} + r` and `{x − δ, y + δ} + r` with `x < y` are realised [by hand]: not
+refuted by it, open. `SMFirstTheoremIPSepC01` and `SMFirstTheoremIPC01`: open; the proof needs
+(i) a timed gadget with `n` goals realising every profile in `[0, 1]^n` with a positive entry
+(the form `SMGACForm` of the level C turns the hitting times into the capabilities), and (ii) the
+argument from Q1 for sequences on these profiles with a common inner function across the sizes
+(the analogue of `ip7S_separable` without (I7-S)); with (C01) and (C2a) no other profile is
+realised, so the leak does no harm. Y7 (`SMFirstTheoremPOne`, `…PSum`, `…PMean`, `…PMeanNonneg`,
+`…PWeightedScale`): open, on top of these.
+
 ## 7. Points for the user
 
 Only what is hard to reverse (ruling 112); the claims above are to be proved or disproved, and

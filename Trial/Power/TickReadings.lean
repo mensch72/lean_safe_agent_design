@@ -168,16 +168,18 @@ def FindingI6nI2aTick : Prop :=
     (∃ v, TickIPAt C I {1, 1, 1} v) → (∃ v, TickIPAt C I {1, 1} v) →
     ¬ (AxiomI2aTick C I ∧ AxiomI6nTick C I)
 
-/-- **(M8) at level I: under weak coverage (I6a) with (A-I) gives the power form**, as a claim:
-the inner function is `α x^ζ` on `[0, 1]`.  The level C enters as the form `TickGACPowForm`
-(plan task 3.8 (d); added 15 December 2026): the gadget of (M8) (`notes/tick-domain.md`,
-Section 3.3), a random wait before a state, scales every capability of the state alike where `C`
-is a power of formula (1) in time; for `f` of `TickGACForm` not a power the premise of (I6a) is
-met only for special profiles [open].  The argument of the specification cites the scaling
-theorem; no named hypothesis is taken for it: the scaling step is to be proved directly, as in
-`notes/phase-a-gac-ip.md`, Section 6, steps 2 to 4, with F2 and F3
-(`SafeAgents/Axiomatics/Steps.lean`); the trial's `InvariantGeneratorScale` is excluded (rule 8a,
-ruling 99).
+/-- **(M8) at level I: under weak coverage (I6a) with (A-I) gives the power form**, as a claim: the
+inner function is `α x^ζ` on `[0, 1]`. The level C enters as the form `TickGACPowForm` (plan task
+3.8 (d); added 15 December 2026): the gadget of (M8) (`notes/tick-domain.md`, Section 3.3), a random
+wait before a state, scales every capability of the state alike where `C` is a power of formula (1)
+in time; for `f` of `TickGACForm` not a power the premise of (I6a) is met only for special profiles
+[open]. The argument of the specification cites the scaling theorem; no named hypothesis is taken
+for it: the scaling step is to be proved directly, as in `notes/phase-a-gac-ip.md`, Section 6, steps
+2 to 4, with F2 and F3 (`SafeAgents/Axiomatics/Steps.lean`); the trial's `InvariantGeneratorScale`
+is excluded (rule 8a, ruling 99). **Status (wave 11)**: false if the scaled profiles of
+`levelCEndGAC 1` are realised (`not_findingI6aPowerWC_of`, `Trial/Power/I6Verdicts.lean`; that
+premise [by hand]): `TickIPSumForm` does not ask `f` increasing; the repair is
+`FindingI6aPowerWCMono` [open].
 
 The claim has no parameters; inside it, for every capability object `C`, individual power `I` and
 functions `f`, `F` over ℝ, the hypotheses are: `C` has the form `TickGACPowForm`, `I` the sum
