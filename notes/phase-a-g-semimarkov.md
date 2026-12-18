@@ -24,8 +24,8 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | `SMFirstTheoremPOne` (new), one counted human, and its (C01) variant | proved (wave 11), (C01) not used | 3.4 | Y7 |
 | `SMFirstTheoremPSum` (new), weighted variant beside it | expected to hold [a sketch]; (C01) and WF variants stated (wave 11), open; they need the (P4a) bystanders in models `SemiMarkovModel` | 3.4 | Y7 |
 | `SMFirstTheoremPMean` (new; false on the Round domain), `…PMeanNonneg`, (C01) variants | proved (wave 11), (C01) not used | 3.4 | Y7 |
-| `SMFirstTheoremTEvSC` (new): time weight `[d]` | weight [by hand]; rest [a sketch] | 3.5 | Y9 |
-| `SMFirstTheoremTEv` (new), without (T8-SC-Ev) | expected to hold [a sketch] (wave 11) | 3.5 | Y9 |
+| `SMFirstTheoremTEvSC` (new): time weight `[d]` | the analysis proved (wave 11); reduced to the realisation per event [open] | 3.5 | Y9 |
+| `SMFirstTheoremTEv` (new), without (T8-SC-Ev) | the same proof as the claim above, reduced to the realisation per event [open] (wave 11) | 3.5 | Y9 |
 | T under the instant reading | [open] | 3.6 | Y11 |
 | `SMFirstTheoremLEv` and its five variants (new) | expected to hold [a sketch] | 3.7 | Y10 |
 | G0: form of the count, `V_θ`; N2 under (CN6) | proved (wave 11) | 4.3 | J5 |
@@ -805,6 +805,37 @@ sum form with (P4a) on well-formed models too (`exists_axiomsPSumWF`). Trial
 with a bystander `M.addHuman …`, and the gadgets are timed situations of another form; whether
 any aggregate meets `AxiomP4aSM` (no laws of the models) is open; the hypotheses of the variants
 with (C01) of the mean form are not shown to be met together ((C01) with (I7-S)).
+
+**Status (18 December 2026, wave 11; step Y9, level T per event).** Library
+`SafeAgents/Power/Axioms/SMFirstTEvCore.lean`, the analytic core: a function `Φ` of the lists of
+event pairs that plays can give (`EvValid`: durations not negative, the last pair of duration 1)
+that meets (T0-w), the merge, (T2-w), (T3-w), (T5-w), (T6-w) on these lists and the shift
+`Φ (ps + c₀ ld j) = Φ ps + Φ [(c₀ ld j, 1)]` for `j ≥ 1` (`FirstTEvHyp`) is, under Q1 for
+sequences, `s · (−ld Σ_k γ^(t_k − t_0) [d_k] 2^(−η P_k)) / η` with `s > 0`, `γ ∈ (0, 1)`,
+`η ≠ 0` (`firstTEv_core`), and `η > 0` under (T4a) (`firstTEv_core_T4a`). The route differs from
+the sketch of Section 3.5 at the durations. The Round core (`firstTSC_core`) gives the form on
+unit durations; (T5-w) reduces `Φ` to a map `Θ_d` of the first pair and the value of the rest;
+`Θ_d` is periodic under the shifts `c₀ ld j`, continuous, and the values `c₀ (ld k − ld N)` are
+dense, so it commutes with every real shift; in the weights, `K_d(a, m) = 2^(−η Θ_d)`, the merge
+gives `K_(d + d′) = K_d ∘ K_(d′)`, and (T3-w) between `(x, h) (y, h) (z, 1)` and
+`(u, 2h) (z, 1)` makes `K_h` affine when `K_(2h)` is (`evAffine_of_comp`); dyadic induction and
+the continuity in `d` give `K_d(a, m) = [d] a + γ^d m` (`FirstTEvUnit.K_eq`).
+`SMFirstTEvForm.lean`: the hypotheses of the core are met (`firstTEvHyp_evCE`: the form with any
+`γ ∈ (0, 1)`, `η > 0`, `c₀ > 0`). `SMFirstTEv.lean`, the bridge: the lists of plays are valid,
+since `Timed` makes the times along a play weakly increasing (`smTPAtEv_valid`); with the
+realisation hypothesis `SMEvRealisation P` (every valid list realised at a play of a situation
+with one counted human that is the first component of a static pair, the second component of
+the list `[(c₀ ld j, 1)]`, and the race product realising the shifted list), (T1-w), (T0-w), the
+merge, (T2-w), (T3-w), (T5-w), (T6-w), (T8-S) per event and Q1 give the second or the third
+form, and the third under (T4a-Ev) (`smTEv_forms_of_realisation`). Trial
+`Trial/Power/SMFirstTEv.lean`: `SMEvRealisationClaim` [open] (the hypotheses of
+`SMFirstTheoremPOne` give `SMEvRealisation P`) gives both claims
+(`smFirstTheoremTEv_of_realisation`, `smFirstTheoremTEvSC_of_realisation`). No P-level form is
+used, nor (P3a), (P4a), (P5-SC), (T7-w) or (T8-SC-Ev): the two claims have one proof, (P4a) does
+not block them, and they are open only through the realisation, which needs a gadget with one
+counted human whose plays carry prescribed durations and values of `P` at their states, raced
+with `SMIPC01.stat k`. Neither claim is refuted: a counter-model would have to fail the
+realisation.
 
 ## 7. Points for the user
 

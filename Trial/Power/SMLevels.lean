@@ -165,12 +165,13 @@ def SMFirstTheoremPWeightedScale : Prop :=
 /-! ### Level T, per event -/
 
 /-- **The first theorem of the level T per event, with (T8-SC)** (the restatement of
-`FirstTheoremTRoundSC`; `notes/phase-a-g-semimarkov.md`, Section 3.5). **Status**: [open];
-expected to hold [a sketch]: the forms of `firstTheoremTRoundSC` give a weighted quasi-arithmetic
-sum with a weight `A(t) w(d)` per event; stationarity gives `A(t) = γ^t`, the merge
-`w(d + d') = w(d) + γ^d w(d')`, so `w(d) = [d]` with `w(1) = 1` [by hand]. The forms meet (T0-w)
-and the merge (`evDiscSum_zero_dur`, `evDiscSum_merge`) and are the Round forms on unit
-durations (`evDiscSum_unit`).
+`FirstTheoremTRoundSC`; `notes/phase-a-g-semimarkov.md`, Section 3.5). **Status**: [open]; reduced
+to `SMEvRealisationClaim` (`smFirstTheoremTEvSC_of_realisation`, `Trial/Power/SMFirstTEv.lean`, wave
+11); expected to hold [a sketch]: the forms of `firstTheoremTRoundSC` give a weighted
+quasi-arithmetic sum with a weight `A(t) w(d)` per event; stationarity gives `A(t) = γ^t`, the merge
+`w(d + d') = w(d) + γ^d w(d')`, so `w(d) = [d]` with `w(1) = 1` [by hand]. The forms meet (T0-w) and
+the merge (`evDiscSum_zero_dur`, `evDiscSum_merge`) and are the Round forms on unit durations
+(`evDiscSum_unit`).
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
 and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I`,
@@ -193,12 +194,13 @@ def SMFirstTheoremTEvSC : Prop :=
 
 /-- **The first theorem of the level T per event, without (T8-SC)** (the restatement of
 `FirstTheoremTRound`, which is false, `not_firstTheoremTRound`; `notes/phase-a-g-semimarkov.md`,
-Section 3.5). **Status**: [open]; expected to hold [a sketch]: the counter-model X8
-(`firstTRound_counter`) does not extend. On this domain the powers of one counted human fill the
-line, so (T8-S) asks of the outer function `Ψ` the shift identity `Ψ(v + s ld k) = Ψ v + Ψ(s ld k)`
-on the whole line (`s = κ ξ λ`), which the kink of X8 fails (`not_shift_firstTKink`) and which makes
-a continuous `Ψ` linear (`linear_of_shift_logb`, `SafeAgents/Power/Axioms/SMSuffT.lean`); the proof
-of `firstTheoremTRoundSC` then applies.
+Section 3.5). **Status**: [open]; reduced to `SMEvRealisationClaim`
+(`smFirstTheoremTEv_of_realisation`, `Trial/Power/SMFirstTEv.lean`, wave 11); expected to hold
+[a sketch]: the counter-model X8 (`firstTRound_counter`) does not extend. On this domain the powers
+of one counted human fill the line, so (T8-S) asks of the outer function `Ψ` the shift identity
+`Ψ(v + s ld k) = Ψ v + Ψ(s ld k)` on the whole line (`s = κ ξ λ`), which the kink of X8 fails
+(`not_shift_firstTKink`) and which makes a continuous `Ψ` linear (`linear_of_shift_logb`,
+`SafeAgents/Power/Axioms/SMSuffT.lean`); the proof of `firstTheoremTRoundSC` then applies.
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
 and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I`,

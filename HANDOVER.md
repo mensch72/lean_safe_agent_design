@@ -60,9 +60,13 @@ Keep this file current: update it whenever the state changes, and push.
   to `SMFirstPMeanClaim.lean`, hypotheses met (`exists_axiomsPMean`); `SMFirstTheoremPSum` and
   `…PWeightedScale` open: (P4a) speaks only of models `SemiMarkovModel` with `addHuman`;
   `SMFirstTheoremPSumWF` beside the sum claim (`Trial/Power/SMFirstPSumWF.lean`, open, hypotheses
-  met). S3SE resumed on Y9 (level T per event); S3SG resumed (round 4) on the 14 open `parA`
-  statements. A usage-limit stop at about 11:00 UTC; the three running agents were resumed after the
-  reset at 11:10 UTC. Done: S3SE, J5 to J7 (G0 proved, the trial claims moved to
+  met). S3SE on Y9 (level T per event), done: the analysis proved (`SMFirstTEvCore.lean`,
+  `SMFirstTEvForm.lean`, `SMFirstTEv.lean`); `SMFirstTheoremTEv` and `…TEvSC` reduced to one open
+  statement, `SMEvRealisationClaim` (`Trial/Power/SMFirstTEv.lean`; a gadget with prescribed
+  durations and values of `P` along a play), no P-level form and no (P4a) used; S3SH resumed (round
+  4) on `SMFirstTheoremPSum`, `…PWeightedScale` and (P4a); S3SG resumed (round 4) on the 14 open
+  `parA` statements. A usage-limit stop at about 11:00 UTC; the three running agents were resumed
+  after the reset at 11:10 UTC. Done: S3SE, J5 to J7 (G0 proved, the trial claims moved to
   `CountTree{First,Compat,CompatTheta,Examples}.lean`; the note's (CN2) claim for the second example
   false, repaired by `AxiomCN2Cut`); J8 done (S3SE: G1 on acyclic graphs, `firstTheoremCountGraph`,
   `firstTheoremCountGraphN2`; B4, `stateGoalCountFailsREC`; (CN3) and continuity read on one model

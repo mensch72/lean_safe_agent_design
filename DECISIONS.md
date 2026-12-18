@@ -3049,6 +3049,21 @@ and its hypotheses are met, `exists_axiomsPSumWF`). Whether any aggregate meets 
 `AxiomP4aSM` is open: it turns on whether admissibility gives the laws of the form that
 `addHuman_cap_old` uses.
 
+**18 December 2026, wave 11 (S3SE): step Y9, the level T per event on the SemiMarkov domain.**
+The analysis is proved: a function of the lists of event pairs that plays can give, with (T0-w),
+the merge, (T2-w), (T3-w), (T5-w), (T6-w) and the shift by static components, has the form
+`s · (−ld Σ_k γ^(t_k − t_0) [d_k] 2^(−η P_k)) / η` under Q1 for sequences, with `η > 0` under
+(T4a) (`firstTEv_core`, `firstTEv_core_T4a`, `SafeAgents/Power/Axioms/SMFirstTEvCore.lean`), and
+the form meets these hypotheses (`firstTEvHyp_evCE`). The sketch of the note's Section 3.5 assumed
+the weighted form per event; the step at the durations is new: (T3-w) between
+`(x, h) (y, h) (z, 1)` and `(u, 2h) (z, 1)` makes the map of a duration `h` affine when that of
+`2h` is (`evAffine_of_comp`), and dyadic induction with continuity gives the weight `[d]`.
+`SMFirstTheoremTEv` and `SMFirstTheoremTEvSC` both follow from one open statement on the domain,
+`SMEvRealisationClaim` (every list of a play realised with one counted human, with its shifts by
+static components; `Trial/Power/SMFirstTEv.lean`). The proof uses no form of the level P, nor
+(P3a), (P4a), (P5-SC), (T7-w) or (T8-SC): the two claims have one proof, and (P4a) does not block
+them. The realisation needs a gadget whose plays carry prescribed durations and values of `P`.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
