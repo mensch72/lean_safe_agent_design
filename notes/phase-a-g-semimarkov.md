@@ -27,9 +27,9 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | `SMFirstTheoremTEv` (new), without (T8-SC-Ev) | expected to hold [a sketch] (wave 11) | 3.5 | Y9 |
 | T under the instant reading | [open] | 3.6 | Y11 |
 | `SMFirstTheoremLEv` and its five variants (new) | expected to hold [a sketch] | 3.7 | Y10 |
-| G0: form of the count, `V_θ`; N2 under (CN6) | [by hand] | 4.3 | J5 |
-| G0: REC holds for the Round forms iff `φ ∝ (f − f(0))^ζ`, `f ∘ F` linear | [by hand] | 4.4 | J6 |
-| G0: additivity of I over products of trees | **fails** [by hand] | 4.6 | J7 |
+| G0: form of the count, `V_θ`; N2 under (CN6) | proved (wave 11) | 4.3 | J5 |
+| G0: REC holds for the Round forms iff `φ ∝ (f − f(0))^ζ`, `f ∘ F` linear | proved (wave 11) | 4.4 | J6 |
+| G0: additivity of I over products of trees | **fails**, proved (wave 11) | 4.6 | J7 |
 | G1 (B4): REC forces every chance event into the sequence, `ζ ≠ 1` | [by hand] | 5.1 | J8 |
 | G2: N2-w from the invariance under splitting | [by hand], from `weightTheorem` | 5.2 | J9 |
 | G3: the split of a wait gives D-t; D-t is N2 at unit durations | [by hand] | 5.3 | J10 |
@@ -309,10 +309,14 @@ replaced.
 
 ### 4.5 Independence [by hand]
 
-`V_θ` with `θ ≠ 1` meets (CN0) to (CN5) and fails (CN6). `V = 1 + Σ_g a^(k_g)(p_g + p_g²)/2`
-fails (CN1) (the term of a child is not a function of `(q, V(c))`) and meets (CN0), (CN2), (CN3),
-(CN5) and continuity. `G(q, v) = q² + q(v − 1)` meets (CN0) to (CN4) and fails (CN5). The others are
-needed for the shape of the recursion (no counter-model written).
+`V_θ` with `θ ≠ 1` meets (CN0) to (CN5) and fails (CN6). `V = 1 + Σ_g a^(k_g)(p_g + p_g²)/2` fails
+(CN1) (the term of a child is not a function of `(q, V(c))`) and meets (CN0), (CN2), (CN3), (CN5)
+and continuity. `G(q, v) = q² + q(v − 1)` meets (CN0) to (CN4) and fails (CN5). The others are
+needed for the shape of the recursion (no counter-model written). Corrected in wave 11: in the
+readings on realised multisets (CN0) and (CN2) give (CN1) (`axiomCN1_of_CN2`), so the second example
+cannot meet (CN2) there (`not_countMixIndepNote`); it meets (CN0), (CN5) and (CN2) read on the
+children of one model (`AxiomCN2Cut`), and fails (CN1) (`countMixIndepCut`). (CN3) and continuity in
+a reading on one model are not stated (Section 6).
 
 ### 4.6 What fails on 𝒟₀
 
@@ -595,6 +599,32 @@ objects: open; expected to hold [by hand], since an admissible situation plays t
 marginals along the reachable rounds, but the chain rule of a round is proved from the laws of
 the form (`RoundForm.domQB_gacBelow_round`), which admissibility does not give; no
 counter-situation found.
+
+**Status (18 December 2026, wave 11; steps J5 to J7).** The six claims of the trial
+`Trial/Power/CountTree.lean` are proved and moved to the library; the trial holds no claim.
+Library `SafeAgents/Power/Axioms/CountTreeTwo.lean`: two-level tree models (`twoModel`) with
+their children, aim probabilities and goals, and the aim probability 1 of an only child in
+general models (`RoundModel.aimProb_only`). `CountTreeFirst.lean` (J5): `FirstTheoremCountTree`
+((CN0) to (CN5) on 𝒟₀ give `V = V_θ` with `a, ζ, θ > 0` on the admissible pairs;
+`firstTheoremCountTree`) and `FirstTheoremCountTreeN2` (with (CN6), N2;
+`firstTheoremCountTreeN2`): the realised rule is read off two-level tree models
+(`countReal_gen`) and has the form `(a q)^ζ (θ + x − 1)` by the merge and exchange of leaves and
+Lemma M (`countG_form`). `CountTreeCompat.lean` (J6): `CountCompatRound` with `countOfIP`, both
+directions (`countCompatRound`). `CountTreeCompatTheta.lean`: the consequences (a) and (b) of
+4.4 as `CountCompatCN5` (with (CN1) and (CN5) the count `2^(I/λ)` is `V_θ`; the local rule is
+extended beyond `[0, 1]` and the first theorem applies; `countCompatCN5`) and `CountCompatTheta`
+(if the count is `V_θ` with `(a, ζ′, θ)`, then `a = α`, `ζ′ = ζ` and `θ = c′ (f(1) − f(0))^ζ`;
+`countCompatTheta`). `CountTreeExamples.lean` (J7): `CountSquareIndep`, `CountMixIndep` (as
+stated: (CN0) and (CN5), not (CN1)) and `CountProdShort`, proved. The claim of 4.5 that the
+second example also meets (CN2), (CN3) and continuity is false in the readings on realised
+multisets, since there (CN0) and (CN2) give (CN1): `CountMixIndepNote`, disproved
+(`not_countMixIndepNote`). Beside it, (CN2) on the children of one model, `AxiomCN2Cut`: in a
+tree model whose state `x` has its children split into two parts of at least two children each,
+`V(x) − 1` is the sum of `V(x) − 1` in the two trees with one part cut off (`FinTree.cutAt`).
+`CountMixIndepCut`: the second example meets (CN0), (CN2) in this reading and (CN5), and fails
+(CN1), proved (`countMixIndepCut`); so in this reading (CN1) does not follow from (CN0), (CN2)
+and (CN5). (CN3) and continuity in a reading on one model are not stated. J8 (G1 and B4 on
+graphs) is not started.
 
 ## 7. Points for the user
 

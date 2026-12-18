@@ -46,7 +46,9 @@ Keep this file current: update it whenever the state changes, and push.
   (`Trial/Power/SMCounterWF.lean`); plain (P4a) for them open; S3SA, the restated I6 claims: those
   read at the end of the event fall to its counter-model (`Trial/Power/I6Verdicts.lean`), repairs
   beside them; then S3SA stopped. New: S3SH, the (C01) repairs `SMFirstTheoremIPSepC01`,
-  `SMFirstTheoremIPC01` (private brief `brief-s3sh.md`). Y7 waits for them.
+  `SMFirstTheoremIPC01` (private brief `brief-s3sh.md`). Y7 waits for them. Done: S3SE, J5 to J7 (G0
+  proved, the trial claims moved to `CountTree{First,Compat,CompatTheta,Examples}.lean`; the note's
+  (CN2) claim for the second example false, repaired by `AxiomCN2Cut`); J8 next.
 - **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and

@@ -2893,6 +2893,16 @@ restatements assume (I5a), which the zero power fails, and stay open. Ruling 100
 the sum forms stay as defined, and the repairs that ask `f` increasing stand beside the claims (the
 method of rulings 107 to 112). Y7 (necessity at level P) is open; the leak does not refute those
 claims [by hand].
+Wave 11 (S3SE): step (g), G0 on singleton trees, is proved (J5 to J7): the first theorems of the
+count `FirstTheoremCountTree`, `FirstTheoremCountTreeN2`, the compatibility `CountCompatRound` with
+its consequences `CountCompatCN5`, `CountCompatTheta`, and the examples `CountSquareIndep`,
+`CountMixIndep`, `CountProdShort`
+(`SafeAgents/Power/Axioms/CountTree{First,Compat,CompatTheta,Examples}.lean`; the six trial claims
+moved verbatim). The note's claim that the second example of 4.5 meets (CN2) is false in the
+readings on realised multisets, where (CN0) and (CN2) give (CN1) (`not_countMixIndepNote`); beside
+`AxiomCN2` stands (CN2) read on the children of one model, `AxiomCN2Cut` (ruling 112), in which the
+example meets (CN0), (CN2) and (CN5) and fails (CN1) (`countMixIndepCut`). J8 (G1 on graphs) is
+next.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

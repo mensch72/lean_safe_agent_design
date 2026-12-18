@@ -4795,7 +4795,9 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   consequences of stated axioms, not choices. G0 narrows the domain and replaces GAC and IP by one
   abstract object, the count, which a compatibility axiom ties to IP; each of G1 to G6 widens the
   domain. Every step states its domain, and on a new domain a characterisation is proved anew, not
-  inherited (decision 16 (a)).
+  inherited (decision 16 (a)). Result (18 December 2026, wave 11): G0 is proved in Lean
+  (`notes/phase-a-g-semimarkov.md`, Section 4; `SafeAgents/Power/Axioms/CountTree*.lean`), with one
+  claim of the note corrected (the second example of 4.5); G1 is next.
   (h) Later, not yet scheduled (the user, 3 December 2026): axioms that state properties of IP
   directly, without reference to goals, to find which of them distinguish the power metrics from
   metrics based on channel capacity, in particular `KlyubinEmpowerment` (`notes/power-axiomatics.md`).
