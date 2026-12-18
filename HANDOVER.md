@@ -190,14 +190,14 @@ N17 to N20; Section 6).
 **Order of work before Checkpoint 2** (plan Section 7.4, Stage 2: "task 2.14 at the start; then task
 2.1; then the other trials; task 2.18 last"): part (f) of task 2.1 (the shape tests of Section 6.2
 and the report that compares the two representations of the domain; its specification is
-`notes/power-axiomatics.md`, Section 6.5, written 12 December; the Lean file `Trial/Power/Shape.lean`
-and the comparison are being done by two agents); the other trials of Stage 2,
-tasks 2.2 to 2.13 and 2.15 to 2.17, each a step under plan Section 8.7 (specification first; open
-points with a working default may start); then the batch move of task 2.18; question 13 (predicate
-or type for domains; decided by its criterion, which compares parts (c) to (e)); a claims audit
-(rule 34); the checkpoint note (it proposes to move what remains of B3, the optional exact module,
-to the examples of Stage 3; `notes/questions.md`, B3, status of 11 December); the user's review of
-the statements and approval of the freeze.
+`notes/power-axiomatics.md`, Section 6.5, written 12 December; the Lean file
+`Trial/Power/Shape.lean` and the comparison are being done by two agents); the other trials of
+Stage 2, tasks 2.2 to 2.13 and 2.15 to 2.17, each a step under plan Section 8.7 (specification
+first; open points with a working default may start); then the batch move of task 2.18; question 13
+(predicate or type for domains; decided by its criterion, which compares parts (c) to (e)); a claims
+audit (rule 34); the checkpoint note (it proposes to move what remains of B3, the optional exact
+module, to the examples of Stage 3; `notes/questions.md`, B3, status of 11 December); the user's
+review of the statements and approval of the freeze.
 
 **Done since the takeover (10 to 12 December):** ruling 44 (weaker forms of the failed axioms:
 private report, checked independently, sent; plan task 3.11; `notes/normative-parameters.md`,
@@ -278,8 +278,8 @@ The paths are listed in `.gitignore`; never commit them here.
 
 - Repository: `mensch72/lean_safe_agent_design`, public, Apache 2.0, root namespace `SafeAgents`.
 - No continuous integration (too slow and too expensive).
-- Pull requests only at checkpoints; frequent automatic reviews must be avoided. Between checkpoints,
-  push to the working branch without a pull request.
+- Pull requests only at checkpoints; frequent automatic reviews must be avoided. Between
+  checkpoints, push to the working branch without a pull request.
 - `plan.md` is a living document: keep it up to date.
 - Goals: both reach-type goals (sets of states, as in the EMPO paper) and waypoint-sequence goals
   are supported from the start.
