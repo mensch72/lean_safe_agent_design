@@ -14,7 +14,9 @@ form (`not_both_weightedLogSumForm_sinWeight`). With the objects of
 `SafeAgents/Power/Axioms/SMSuffI.lean` and `SafeAgents/Power/Axioms/SMSuffP.lean`
 (`levelCEndGAC 1`, `smLdSumIP (levelCEndGAC 1) 1`, `smWLogSumPP (smLdSumIP (levelCEndGAC 1) 1) 1 1`)
 and the weighted witnesses `smWPPAt_witness`, every hypothesis but (P4a) is proved: the claim
-fails unless (P4a) fails for that aggregate (`not_smFirstTheoremPWeighted_of_P4a`).
+fails unless (P4a) fails for that aggregate (`not_smFirstTheoremPWeighted_of_P4a`). (P4a) holds
+for it (`smWLogSumPP_axiomP4aSM`, `SafeAgents/Power/Axioms/SMSuffP4Plain.lean`, wave 11), so the
+claim is false (`not_smFirstTheoremPWeighted`, `Trial/Power/SMCounterP4.lean`).
 
 The trial imports `SafeAgents.Power.Axioms.SMSuffP`, `SafeAgents.Power.Axioms.SMSuffPW` and
 `Trial.Power.SMLevels` (for the claims); it has no `sorry`.

@@ -10,8 +10,8 @@ of the models (`AxiomP4aSMWF`, `SafeAgents/Power/Axioms/SMLevelsWF.lean`) in pla
 `AxiomP4aSM`, beside it (ruling 112). Both were proved and moved verbatim to
 `SafeAgents/Power/Axioms/SMFirstPSumClaim.lean` (wave 11, S3SH). The variant asks less of the
 aggregate, so it gives the claim (`smFirstTheoremPSum_of_WF`, kept here); its hypotheses are met
-together (`exists_axiomsPSumWF`, `SafeAgents/Power/Axioms/SMSuffPMean.lean`), while whether any
-aggregate meets `AxiomP4aSM` is open, so the claim may hold only vacuously.
+together (`exists_axiomsPSumWF`, `SafeAgents/Power/Axioms/SMSuffPMean.lean`), and so are those
+of the claim (`exists_axiomsPSum`, `SafeAgents/Power/Axioms/SMSuffP4Plain.lean`).
 -/
 
 namespace SafeAgents

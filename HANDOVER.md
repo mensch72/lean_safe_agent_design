@@ -113,7 +113,14 @@ Keep this file current: update it whenever the state changes, and push.
   `c82e772`, the gate passed afterwards), and both resumed on round 5: S3SH on plain (P4a)
   (`SMSuffP4Plain.lean`), S3SG on `OffMenu.lean` (`parA_static_cap(')` false, repairs
   `…_of_carrier(')` proved; the `…_of_waypointEnd` repairs of the decided capability and the pair
-  bound refuted by a goal outside the human's goal set, further repairs stated).
+  bound refuted by a goal outside the human's goal set, further repairs stated). Done: S3SH round 5:
+  plain (P4a) for `smWLogSumPP` on every model with admissible situations (`smWLogSumPP_axiomP4aSM`,
+  `SMSuffP4Plain.lean`); the hypotheses of `SMFirstTheoremPSum` and `…PWeightedScale` met
+  (`exists_axiomsPSum`, `exists_axiomsPWScale`), of the PMean (C01) variants too
+  (`SMSuffPMeanC01.lean`); `SMFirstTheoremPWeighted` false under Q1 and Q3
+  (`Trial/Power/SMCounterP4.lean`); open: the hypotheses of the (C01) variants of the sum forms.
+  Pitfall: `tools/browser/build.py` takes `/tmp/lean.lock` itself; never run it under
+  `flock /tmp/lean.lock` (it deadlocks and blocks every Lean run).
 - **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and

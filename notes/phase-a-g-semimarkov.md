@@ -22,8 +22,8 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | `SMFirstTheoremIP` (new): log form, (I5a) as printed | false (wave 11); repair with (C01) proved (wave 11), by static race products | 3.3 | Y6 |
 | `FindingI6aPowerSM`, `FindingI6dPowerSM` (existing) | false (wave 11; I6a given a premise [by hand]); repairs with `f` increasing [open] | 3.3 | Y6 |
 | `SMFirstTheoremPOne` (new), one counted human, and its (C01) variant | proved (wave 11), (C01) not used | 3.4 | Y7 |
-| `SMFirstTheoremPSum` (new), weighted variant beside it | `SMFirstTheoremPSum`, `…PWeightedScale` and their (C01) and WF variants proved (wave 11), (C01) not used; whether plain (P4a) is met with the other hypotheses [open] | 3.4 | Y7 |
-| `SMFirstTheoremPMean` (new; false on the Round domain), `…PMeanNonneg`, (C01) variants | proved (wave 11), (C01) not used | 3.4 | Y7 |
+| `SMFirstTheoremPSum` (new), weighted variant beside it | `SMFirstTheoremPSum`, `…PWeightedScale` and their (C01) and WF variants proved (wave 11), (C01) not used; the hypotheses of the first two are met (`exists_axiomsPSum`, `exists_axiomsPWScale`), of the (C01) variants [open]; `SMFirstTheoremPWeighted` false (wave 11) | 3.4 | Y7 |
+| `SMFirstTheoremPMean` (new; false on the Round domain), `…PMeanNonneg`, (C01) variants | proved (wave 11), (C01) not used; the hypotheses of each are met (`exists_axiomsPMean`, `SMPMeanC01.exists_axiomsPMeanC01`) | 3.4 | Y7 |
 | `SMFirstTheoremTEvSC` (new): time weight `[d]` | proved (wave 11), via the fresh realisation per event `SMEvRealisationFresh`; the realisation at every start state `SMEvRealisationClaim` [open], expected false [by hand] | 3.5 | Y9 |
 | `SMFirstTheoremTEv` (new), without (T8-SC-Ev) | proved (wave 11), the same proof as the claim above; (T8-SC-Ev) not used | 3.5 | Y9 |
 | T under the instant reading | [open] | 3.6 | Y11 |
@@ -188,7 +188,8 @@ so it is stated on both (ruling 82 (c)).
 sketch]: (Split) makes a player of weight `w₁ + w₂` two players of weights `w₁`, `w₂` with its
 power, so the weighted sum is the unit-weight sum on rational weights, then by continuity.
 Corrected: (Split) relates only profiles of the same total weight, so this fails [by hand]; refuted
-up to (P4a) in wave 11 (Section 6), with the repair `SMFirstTheoremPWeightedScale`.
+up to (P4a) in wave 11 (Section 6), then outright once plain (P4a) was proved for the aggregate
+(`not_smFirstTheoremPWeighted`); the repair `SMFirstTheoremPWeightedScale` is proved.
 
 ### 3.5 Level T, per event
 
@@ -892,6 +893,26 @@ and `SMFirstTheoremTEv`, moved with their statements unchanged, are [proved]
 (T8-SC) are not used. `SMFirstTEvCore.lean` is split into `SMFirstTEvBase.lean`,
 `SMFirstTEvPair.lean` and `SMFirstTEvCore.lean`, with the names unchanged. Open: a refutation of
 `SMEvRealisationClaim` in Lean, which needs a model of the hypotheses of `SMFirstTheoremPOne`.
+
+**Status (18 December 2026, wave 11; plain (P4a) and the non-emptiness of the sum forms).**
+Library `SafeAgents/Power/Axioms/SMSuffP4Plain.lean`: the weighted log-sum aggregate meets plain
+(P4a) (`smWLogSumPP_axiomP4aSM`, `ξ > 0`), on every model with admissible situations and without
+the laws of the models. A round is compared sub-move by sub-move. The old humans' conditional
+laws read the old marginal only (`SMP4.condNext_eq`), and the new human's has the mass 1 at a
+valid draw, since the aimed policy is a policy at the draws (`SMP4.condNext_mass_one`). The
+transition and the wait after it read the old humans' actions only. So the old humans keep their
+capabilities and powers (`SMP4.cap_old`, `SMP4.ipv_old`), with induction on the rank of the model
+and on the humans still to move. The hypotheses of `SMFirstTheoremPSum` are met together
+(`exists_axiomsPSum`), and with `smWLogSumPP_axiomPWScale` (the change is `−κ ld c`) those of
+`SMFirstTheoremPWeightedScale` (`exists_axiomsPWScale`). `SMFirstTheoremPWeighted` is refuted
+outright under Q1 and Q3 (trial `Trial/Power/SMCounterP4.lean`, `not_smFirstTheoremPWeighted`,
+from `not_smFirstTheoremPWeighted_of_P4a`). Library `SMSuffPMeanC01.lean`: the hypotheses of
+`SMFirstTheoremPMeanC01` and `SMFirstTheoremPMeanNonnegC01` are met together
+(`SMPMeanC01.exists_axiomsPMeanC01`) by `tameC (levelCEndGAC 1)` and the log-mean aggregate of
+`smLdSumIP` of it. On realised profiles that power is `logSumI` of the capability, and on the
+timed part it is the power of `levelCEndGAC 1`, so (I7-S) and (P5-S) pass. Open: whether the
+hypotheses of the (C01) variants of the sum forms are met together; it needs plain (P4a) with
+`tameC`.
 
 ## 7. Points for the user
 

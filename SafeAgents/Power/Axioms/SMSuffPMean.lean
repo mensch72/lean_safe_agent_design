@@ -17,7 +17,8 @@ number of counted humans (`notes/phase-a-g-semimarkov.md`, Section 3.4). For `κ
 With `levelCEndGAC ω` (`ω > 0`) and `smLdSumIP (levelCEndGAC ω) λ` (`λ > 0`) every hypothesis of
 `SMFirstTheoremPMean` and `SMFirstTheoremPMeanNonneg` is met (`exists_axiomsPMean`), and with
 `smWLogSumPP` every hypothesis of the sum form with (P4a) read on well-formed models
-(`exists_axiomsPSumWF`; whether any aggregate meets (P4a) as read, `AxiomP4aSM`, is open).
+(`exists_axiomsPSumWF`); with (P4a) as read, `AxiomP4aSM`, too (`exists_axiomsPSum`,
+`SafeAgents/Power/Axioms/SMSuffP4Plain.lean`).
 -/
 
 namespace SafeAgents

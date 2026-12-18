@@ -3109,6 +3109,20 @@ hypotheses of `SMFirstTheoremPOne` with `c₀ = κ λ` (`SMEvChain.smEvRealisati
 holds. `SMFirstTEvCore.lean` was split into `SMFirstTEvBase`, `SMFirstTEvPair` and
 `SMFirstTEvCore`, names unchanged.
 
+**Wave 11, S3SH round 5 (18 December 2026): plain (P4a) holds for the weighted log-sum
+aggregate.** The question left open in round 4 is settled: `smWLogSumPP` meets (P4a) as read
+(`smWLogSumPP_axiomP4aSM`, `ξ > 0`) on every model with admissible situations, without the laws of
+the models (`SafeAgents/Power/Axioms/SMSuffP4Plain.lean`). A round is compared sub-move by
+sub-move: the old humans' conditional laws read the old marginal only, the new human's has mass 1
+at a valid draw, and the transition and wait read the old actions only, so the old humans keep
+their capabilities and powers (`SMP4.cap_old`, `SMP4.ipv_old`). Consequences: the hypotheses of
+`SMFirstTheoremPSum` and `SMFirstTheoremPWeightedScale` are met together (`exists_axiomsPSum`,
+`exists_axiomsPWScale`), so neither holds only emptily; and `SMFirstTheoremPWeighted` is false
+under Q1 and Q3 alone (`not_smFirstTheoremPWeighted`, `Trial/Power/SMCounterP4.lean`). The
+hypotheses of `SMFirstTheoremPMeanC01` and `…PMeanNonnegC01` are met by the tamed capability
+(`SMPMeanC01.exists_axiomsPMeanC01`). Open: whether those of `SMFirstTheoremPSumC01` and
+`…PWeightedScaleC01` are met together (plain (P4a) for the aggregate on `tameC`).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

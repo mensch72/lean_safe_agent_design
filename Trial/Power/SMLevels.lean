@@ -35,11 +35,11 @@ arguments (rule 8a).
 S3SH), `SMFirstTheoremTEvSC` and `SMFirstTheoremTEv` to
 `SafeAgents/Power/Axioms/SMFirstTEvClaim.lean` (wave 11, S3SE). `SMFirstTheoremIPSep` and
 `SMFirstTheoremIP` are false under their named hypotheses (`Trial/Power/SMFirstIP.lean`), with the
-repairs with (C01) proved. Open: `SMFirstTheoremPWeighted` (refuted up to (P4a) for the objects of
-`SafeAgents/Power/Axioms/SMSuffP.lean`, `not_smFirstTheoremPWeighted_of_P4a` in
-`Trial/Power/SMCounter.lean`) and the six `SMFirstTheoremLEv…`. At levels T and L the compositions
-(T8-S), (T8-SC), (L4-SC) and (L5-S) are read with a static second component, as on the Round domain;
-the note names the race readings `AxiomT8wEv` and `AxiomL5wEv`, which stand beside them. -/
+repairs with (C01) proved, and so is `SMFirstTheoremPWeighted` (`not_smFirstTheoremPWeighted`,
+`Trial/Power/SMCounterP4.lean`), with the repair `SMFirstTheoremPWeightedScale` proved. Open: the
+six `SMFirstTheoremLEv…`. At levels T and L the compositions (T8-S), (T8-SC), (L4-SC) and (L5-S) are
+read with a static second component, as on the Round domain; the note names the race readings
+`AxiomT8wEv` and `AxiomL5wEv`, which stand beside them. -/
 
 namespace SafeAgents
 
@@ -94,18 +94,20 @@ def SMFirstTheoremIP : Prop :=
 /-! ### Level P -/
 
 /-- **The weighted log-sum form on the SemiMarkov domain** (ruling 85 (b);
-`notes/phase-a-g-semimarkov.md`, Section 3.4). **Status**: [open]; refuted up to (P4a) for the
-objects `smLdSumIP` and `smWLogSumPP` (`not_smFirstTheoremPWeighted_of_P4a`,
-`Trial/Power/SMCounter.lean`; outright for any objects that meet the hypotheses and realise one
-human with the weights 1, 2 and 1/2, `not_smFirstTheoremPWeighted_of_witness`): (Split) relates only
-profiles of the same total weight, so the aggregate of `SMPPWeightedLogSumForm` plus
-`sin (π Σ_h w_h)` (`PPObject.sinWeight`) meets (P1a) and (Split) for weighted players, the
-continuity in a weight and, since the total weight of a profile with unit weights is a whole number,
-every hypothesis with unit weights; it differs from the form wherever a profile of a total weight
-that is not a whole number is realised. A repair is `SMFirstTheoremPWeightedScale`, proved
-(`SafeAgents/Power/Axioms/SMFirstPWScaleClaim.lean`, wave 11). With the variant `AxiomP4aSMWF` (the
-laws of the models) in place of (P4a), the claim is false outright (`not_smFirstTheoremPWeightedWF`,
-`Trial/Power/SMCounterWF.lean`).
+`notes/phase-a-g-semimarkov.md`, Section 3.4). **Status**: false under its named hypotheses
+(`not_smFirstTheoremPWeighted`, `Trial/Power/SMCounterP4.lean`, wave 11): the objects `smLdSumIP`
+and `smWLogSumPP` meet (P4a) (`smWLogSumPP_axiomP4aSM`,
+`SafeAgents/Power/Axioms/SMSuffP4Plain.lean`), so the refutation up to (P4a) applies
+(`not_smFirstTheoremPWeighted_of_P4a`, `Trial/Power/SMCounter.lean`; outright for any objects that
+meet the hypotheses and realise one human with the weights 1, 2 and 1/2,
+`not_smFirstTheoremPWeighted_of_witness`): (Split) relates only profiles of the same total weight,
+so the aggregate of `SMPPWeightedLogSumForm` plus `sin (π Σ_h w_h)` (`PPObject.sinWeight`) meets
+(P1a) and (Split) for weighted players, the continuity in a weight and, since the total weight of a
+profile with unit weights is a whole number, every hypothesis with unit weights; it differs from the
+form wherever a profile of a total weight that is not a whole number is realised. A repair is
+`SMFirstTheoremPWeightedScale`, proved (`SafeAgents/Power/Axioms/SMFirstPWScaleClaim.lean`, wave
+11). With the variant `AxiomP4aSMWF` (the laws of the models) in place of (P4a), the claim is false
+outright (`not_smFirstTheoremPWeightedWF`, `Trial/Power/SMCounterWF.lean`).
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
 and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and

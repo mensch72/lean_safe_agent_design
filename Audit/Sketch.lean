@@ -38,6 +38,7 @@ import Trial.Power.OperationsProdCounter
 import Trial.Power.Round
 import Trial.Power.SMCounter
 import Trial.Power.SMCounterWF
+import Trial.Power.SMCounterP4
 import Trial.Power.SMFirstIP
 import Trial.Power.SMIPC01
 import Trial.Power.SMFirstPC01
