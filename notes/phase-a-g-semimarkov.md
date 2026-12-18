@@ -24,8 +24,8 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | `SMFirstTheoremPOne` (new), one counted human, and its (C01) variant | proved (wave 11), (C01) not used | 3.4 | Y7 |
 | `SMFirstTheoremPSum` (new), weighted variant beside it | `SMFirstTheoremPSum`, `…PWeightedScale` and their (C01) and WF variants proved (wave 11), (C01) not used; whether plain (P4a) is met with the other hypotheses [open] | 3.4 | Y7 |
 | `SMFirstTheoremPMean` (new; false on the Round domain), `…PMeanNonneg`, (C01) variants | proved (wave 11), (C01) not used | 3.4 | Y7 |
-| `SMFirstTheoremTEvSC` (new): time weight `[d]` | the analysis proved (wave 11); reduced to the realisation per event [open] | 3.5 | Y9 |
-| `SMFirstTheoremTEv` (new), without (T8-SC-Ev) | the same proof as the claim above, reduced to the realisation per event [open] (wave 11) | 3.5 | Y9 |
+| `SMFirstTheoremTEvSC` (new): time weight `[d]` | proved (wave 11), via the fresh realisation per event `SMEvRealisationFresh`; the realisation at every start state `SMEvRealisationClaim` [open], expected false [by hand] | 3.5 | Y9 |
+| `SMFirstTheoremTEv` (new), without (T8-SC-Ev) | proved (wave 11), the same proof as the claim above; (T8-SC-Ev) not used | 3.5 | Y9 |
 | T under the instant reading | [open] | 3.6 | Y11 |
 | `SMFirstTheoremLEv` and its five variants (new) | expected to hold [a sketch] | 3.7 | Y10 |
 | G0: form of the count, `V_θ`; N2 under (CN6) | proved (wave 11) | 4.3 | J5 |

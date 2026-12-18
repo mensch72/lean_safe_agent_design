@@ -6,6 +6,7 @@ import SafeAgents.Power.Axioms.SMFirstPOneClaim
 import SafeAgents.Power.Axioms.SMFirstPMeanClaim
 import SafeAgents.Power.Axioms.SMFirstPSumClaim
 import SafeAgents.Power.Axioms.SMFirstPWScaleClaim
+import SafeAgents.Power.Axioms.SMFirstTEvClaim
 
 /-!
 # Trial: the first theorems of the levels I, P, T and L on the SemiMarkov domain (wave 10)
@@ -31,14 +32,14 @@ arguments (rule 8a).
 `SMFirstTheoremPMeanNonneg` to `SafeAgents/Power/Axioms/SMFirstPMeanClaim.lean`,
 `SMFirstTheoremPSum` to `SafeAgents/Power/Axioms/SMFirstPSumClaim.lean` and
 `SMFirstTheoremPWeightedScale` to `SafeAgents/Power/Axioms/SMFirstPWScaleClaim.lean` (wave 11,
-S3SH). `SMFirstTheoremIPSep` and `SMFirstTheoremIP` are false under their named hypotheses
-(`Trial/Power/SMFirstIP.lean`), with the repairs with (C01) proved. Open: `SMFirstTheoremPWeighted`
-(refuted up to (P4a) for the objects of `SafeAgents/Power/Axioms/SMSuffP.lean`,
-`not_smFirstTheoremPWeighted_of_P4a` in `Trial/Power/SMCounter.lean`), `SMFirstTheoremTEvSC` and
-`SMFirstTheoremTEv` (reduced to `SMEvRealisationClaim`, `Trial/Power/SMFirstTEv.lean`) and the six
-`SMFirstTheoremLEv…`. At levels T and L the compositions (T8-S), (T8-SC), (L4-SC) and (L5-S) are
-read with a static second component, as on the Round domain; the note names the race readings
-`AxiomT8wEv` and `AxiomL5wEv`, which stand beside them. -/
+S3SH), `SMFirstTheoremTEvSC` and `SMFirstTheoremTEv` to
+`SafeAgents/Power/Axioms/SMFirstTEvClaim.lean` (wave 11, S3SE). `SMFirstTheoremIPSep` and
+`SMFirstTheoremIP` are false under their named hypotheses (`Trial/Power/SMFirstIP.lean`), with the
+repairs with (C01) proved. Open: `SMFirstTheoremPWeighted` (refuted up to (P4a) for the objects of
+`SafeAgents/Power/Axioms/SMSuffP.lean`, `not_smFirstTheoremPWeighted_of_P4a` in
+`Trial/Power/SMCounter.lean`) and the six `SMFirstTheoremLEv…`. At levels T and L the compositions
+(T8-S), (T8-SC), (L4-SC) and (L5-S) are read with a static second component, as on the Round domain;
+the note names the race readings `AxiomT8wEv` and `AxiomL5wEv`, which stand beside them. -/
 
 namespace SafeAgents
 
@@ -123,63 +124,10 @@ def SMFirstTheoremPWeighted : Prop :=
     Weighted.AxiomP1a (SMWPPAt I P) → Weighted.AxiomSplit (SMWPPAt I P) → AxiomPWContSM I P →
     SMPPWeightedLogSumForm I P
 
-/-! ### Level T, per event -/
+/-! ### Level T, per event
 
-/-- **The first theorem of the level T per event, with (T8-SC)** (the restatement of
-`FirstTheoremTRoundSC`; `notes/phase-a-g-semimarkov.md`, Section 3.5). **Status**: [open]; reduced
-to `SMEvRealisationClaim` (`smFirstTheoremTEvSC_of_realisation`, `Trial/Power/SMFirstTEv.lean`, wave
-11); expected to hold [a sketch]: the forms of `firstTheoremTRoundSC` give a weighted
-quasi-arithmetic sum with a weight `A(t) w(d)` per event; stationarity gives `A(t) = γ^t`, the merge
-`w(d + d') = w(d) + γ^d w(d')`, so `w(d) = [d]` with `w(1) = 1` [by hand]. The forms meet (T0-w) and
-the merge (`evDiscSum_zero_dur`, `evDiscSum_merge`) and are the Round forms on unit durations
-(`evDiscSum_unit`).
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
-and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I`,
-aggregate `P` and trajectory-specific object `T` over ℝ, the hypotheses are those of
-`SMFirstTheoremPSum`, and (T1-w), (T0-w), the merge, (T2-w), (T3-w), (T5-w), (T6-w), (T7-w),
-(T8-S) and (T8-SC) per event.
-
-The result is that proposition: under them, `T` has `SMTPSecondFormEv` or `SMTPThirdFormEv`,
-and `SMTPThirdFormEv` if (T4a) per event holds as well. -/
-def SMFirstTheoremTEvSC : Prop :=
-  QuasiArithRepSeq → QuasiArithRepLottery → AdditiveOuter →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (T : TPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I → AxiomI7SSM I →
-    AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP3aSM I P → AxiomP4aSM I P →
-    AxiomP5SCSM P →
-    AxiomT1wEv P T → AxiomT0wEv P T → AxiomTMergeEv P T → AxiomT2wEv P T → AxiomT3wEv P T →
-    AxiomT5wEv P T → AxiomT6wEv P T → AxiomT7wEv P T → AxiomT8SEv T → AxiomT8SCEv T →
-    (SMTPSecondFormEv P T ∨ SMTPThirdFormEv P T) ∧ (AxiomT4aEv P T → SMTPThirdFormEv P T)
-
-/-- **The first theorem of the level T per event, without (T8-SC)** (the restatement of
-`FirstTheoremTRound`, which is false, `not_firstTheoremTRound`; `notes/phase-a-g-semimarkov.md`,
-Section 3.5). **Status**: [open]; reduced to `SMEvRealisationClaim`
-(`smFirstTheoremTEv_of_realisation`, `Trial/Power/SMFirstTEv.lean`, wave 11); expected to hold
-[a sketch]: the counter-model X8 (`firstTRound_counter`) does not extend. On this domain the powers
-of one counted human fill the line, so (T8-S) asks of the outer function `Ψ` the shift identity
-`Ψ(v + s ld k) = Ψ v + Ψ(s ld k)` on the whole line (`s = κ ξ λ`), which the kink of X8 fails
-(`not_shift_firstTKink`) and which makes a continuous `Ψ` linear (`linear_of_shift_logb`,
-`SafeAgents/Power/Axioms/SMSuffT.lean`); the proof of `firstTheoremTRoundSC` then applies.
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
-and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I`,
-aggregate `P` and trajectory-specific object `T` over ℝ, the hypotheses are those of
-`SMFirstTheoremTEvSC` without (T8-SC).
-
-The result is that proposition: under them, `T` has `SMTPSecondFormEv` or `SMTPThirdFormEv`,
-and `SMTPThirdFormEv` if (T4a) per event holds as well. -/
-def SMFirstTheoremTEv : Prop :=
-  QuasiArithRepSeq → QuasiArithRepLottery → AdditiveOuter →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (T : TPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I → AxiomI7SSM I →
-    AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP3aSM I P → AxiomP4aSM I P →
-    AxiomP5SCSM P →
-    AxiomT1wEv P T → AxiomT0wEv P T → AxiomTMergeEv P T → AxiomT2wEv P T → AxiomT3wEv P T →
-    AxiomT5wEv P T → AxiomT6wEv P T → AxiomT7wEv P T → AxiomT8SEv T →
-    (SMTPSecondFormEv P T ∨ SMTPThirdFormEv P T) ∧ (AxiomT4aEv P T → SMTPThirdFormEv P T)
+`SMFirstTheoremTEvSC` and `SMFirstTheoremTEv` were proved and moved verbatim to
+`SafeAgents/Power/Axioms/SMFirstTEvClaim.lean` (wave 11, S3SE). -/
 
 /-! ### Level L, on T per event -/
 

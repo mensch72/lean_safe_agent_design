@@ -3094,6 +3094,21 @@ used. Open: whether plain (P4a), on all models, is met together with the other h
 not, `SMFirstTheoremPSum` and `SMFirstTheoremPWeightedScale` hold only emptily, while the
 hypotheses of `SMFirstTheoremPSumWF` are met (`exists_axiomsPSumWF`).
 
+**Wave 11, S3SE (18 December 2026): the first theorems of the level T per event proved (step
+Y9).** `SMFirstTheoremTEvSC` and `SMFirstTheoremTEv` are proved and moved verbatim to
+`SafeAgents/Power/Axioms/SMFirstTEvClaim.lean`. They do not go through `SMEvRealisationClaim`,
+which asks the race product of a chain and a static component to be admissible at every start
+state (`parStart`, the phases fresh, pend₁ and pend₂). It is expected to be false [by hand]: with a
+draw that the chain does not charge, the state in phase pend₁ has no move, weak coverage then
+puts the chain state in a target, and lists with a negative first value cannot be realised. It
+stays open in `Trial/Power/SMFirstTEv.lean`. Beside it (ruling 112), `SMEvRealisationFresh` reads
+the race product at its fresh pairs of start states (`TimedSit.parFresh`) and is proved from the
+hypotheses of `SMFirstTheoremPOne` with `c₀ = κ λ` (`SMEvChain.smEvRealisationFresh`, chains of
+`SMEvChain*.lean`); both claims follow (`smTEv_forms_of_realisationFresh`), with no use of (P3a),
+(P4a), (P5-SC), (T7-w) or (T8-SC). So, unlike on the Round domain, the claim without (T8-SC)
+holds. `SMFirstTEvCore.lean` was split into `SMFirstTEvBase`, `SMFirstTEvPair` and
+`SMFirstTEvCore`, names unchanged.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

@@ -103,7 +103,17 @@ Keep this file current: update it whenever the state changes, and push.
   `randWait_randWait` false (the robot's policy may be zero at `s₀`), now closed claims
   `FailRiskFailRisk`, `RandWaitRandWait` beside their disproofs, repaired by `…_adm` (proved); the
   five `…_sit_adm` open (admissibility is not known to give `M.WF`; with `M.WF` the two delays are
-  proved; `LevelCOps.lean`).
+  proved; `LevelCOps.lean`). Done: S3SE, the realisation per event: `SMFirstTheoremTEv` and `…TEvSC`
+  proved and moved (`SMFirstTEvClaim.lean`) via the fresh repair `SMEvRealisationFresh` (race
+  products read at `parFreshStart`; chains `SMEvChain*.lean`); `SMEvRealisationClaim` open, expected
+  false [by hand] (the race product at every start state); `SMFirstTEvCore.lean` split in three;
+  next for S3SE: a Lean refutation of `SMEvRealisationClaim`, then Y10 (six `SMFirstTheoremLEv…`,
+  likely with the fresh reading). The user asked to slow down, then to go on only when told; S3SH
+  and S3SG were paused, their work in progress pushed ungated at the user's request (commit
+  `c82e772`, the gate passed afterwards), and both resumed on round 5: S3SH on plain (P4a)
+  (`SMSuffP4Plain.lean`), S3SG on `OffMenu.lean` (`parA_static_cap(')` false, repairs
+  `…_of_carrier(')` proved; the `…_of_waypointEnd` repairs of the decided capability and the pair
+  bound refuted by a goal outside the human's goal set, further repairs stated).
 - **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and
