@@ -2748,6 +2748,14 @@ lands at the terminal state where it ends, is added beside `nextLaw`, with the s
 stay possible, to be added beside if wanted: a domain clause that every event ends at a start state
 (on which the two readings agree), and reading (C4-t) and (C5a) only at states whose events cannot
 end so.
+Result of the repair (S3QG; `SafeAgents/Power/Axioms/LevelCEnd.lean`, `LevelCEndSat.lean`): with the
+next start state read at the end of the event (`nextLawEnd`), (C1c), (C2a), (C3-t), (C4-t-End) and
+(C5a-End) are met on both domains (`exists_axiomsC1cC2aC3tC4tC5aEnd_Tick`, `…_SM`), by the
+capability in time `E e^(−τ)`, set to 0 where a move inside an event lands; it has the forms (M4)
+and (S4) with `f = id` (`levelCEndGAC_tickGACForm`, `…_smGACForm`), so the restated first theorems
+(`Trial/Power/LevelCEnd.lean`, 29 claims, open) are not empty. The paper's capability, which is 1 at
+a goal state where a move inside an event lands, is no witness [by hand]. The two other repairs are
+not added.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

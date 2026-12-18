@@ -119,7 +119,8 @@ selection of `f` (identity or a power) is the subject of `notes/phase-a-level-c-
 the timed part (`not_axiomsC1cC2aC5aSM`; `notes/phase-a-level-c-selection.md`), so
 `SMFirstTheoremGAC` holds emptily. The sketch above is meant for the second reading of the next
 start state added in wave 9 (`DECISIONS.md`), and step Y4 is to prove the statement restated with
-it.
+it, `SMFirstTheoremGACEnd` (`Trial/Power/LevelCEnd.lean`), whose hypotheses some object meets
+(`exists_axiomsC1cC2aC3tC4tC5aEnd_SM`).
 
 ### 3.3 Level I
 

@@ -29,6 +29,10 @@ state where the event began. So every claim below whose hypotheses include the t
 The repair, a second reading of the next start state in which such a history lands at the terminal
 state where it ends, is added beside the first, with the claims restated with it (`DECISIONS.md`,
 wave 9); the claims below stay as stated.
+The repair (17 December 2026, S3QG): with the next start state read at the end of the event
+(`nextLawEnd`, `SafeAgents/Power/Axioms/LevelCEnd.lean`), (C1c), (C2a), (C3-t), (C4-t-End) and
+(C5a-End) are met on both domains (`exists_axiomsC1cC2aC3tC4tC5aEnd_Tick`, `…_SM`,
+`LevelCEndSat.lean`); the claims are restated with it in `Trial/Power/LevelCEnd.lean`, open.
 
 ## 1. The operations
 
