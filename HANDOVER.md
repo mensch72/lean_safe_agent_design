@@ -14,7 +14,19 @@ Keep this file current: update it whenever the state changes, and push.
   `FirstTheoremTRound`. Every Lean step W1 to W18, X1 to X10 of `notes/phase-a-ptl-findings.md` is
   done. Task 3.4 is done (the weight theorem). Left in Phase A: tasks 3.5 and 3.11; of task 3.8,
   step (g) (G0 to G6) and the SemiMarkov statements (ruling 82).
-- **Wave 10 of Phase A** (18 December 2026; running; private briefs
+- **Wave 11 of Phase A** (18 December 2026; running; private briefs
+  `drafts/briefs-2026-12-18b/wave11-common.md` and `brief-s3sa.md` to `brief-s3se.md`; progress
+  private `drafts/task-s3sa/` to `task-s3se/`). S3SA, steps Y6 and Y7 (necessity) on the SemiMarkov
+  domain: `SMFirstTheoremIPSep`, `…IP`, `FindingI6aPowerSM`, `FindingI6dPowerSM`, the first theorems
+  of level P; S3SB, objects that meet the SemiMarkov hypotheses and the counter-models of
+  `SMFirstTheoremPWeighted` and `SMFirstTheoremTEv`; S3SC, the restated claims of level C in
+  `Trial/Power/LevelCEnd.lean`, then the 18 restated claims of levels I and P from the old ones;
+  S3SD, the open parts of `Trial/Power/LevelCSelection.lean` (failures in the verdicts,
+  `FindingCDtrCDtTick`, the operations); S3SE, step (g): J5 to J7 (the claims of
+  `Trial/Power/CountTree.lean`, a reading of (CN2) per model beside the present one), then J8 (G1).
+  Proved claims stated in a trial file nobody owns are copied verbatim into the library; the main
+  session removes the trial copy at merge. S3RF of wave 10 still runs.
+- **Wave 10 of Phase A** (18 December 2026; done except S3RF; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and
   `SMFirstTheoremGACEnd` (steps Y2 to Y4 of `notes/phase-a-g-semimarkov.md`); S3RB, the restriction
