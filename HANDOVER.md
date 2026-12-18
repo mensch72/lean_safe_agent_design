@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 18 December 2026, about 15:35 UTC. Stage 2 (plan Version 3, approved by the user);
+Last update: 18 December 2026, about 15:45 UTC. Stage 2 (plan Version 3, approved by the user);
 tasks 2.14, 2.2, 2.3, 2.8, 2.9, 2.12, 2.13, 2.16 and 2.1 (a) to (f) are done (2.17 measured, its
 remedy open); the batch that applies the model design is complete; rulings 39 to 49 are recorded. No
 question to the user is open. The gate of Checkpoint 2 is the user's review of the *statements* of
@@ -120,7 +120,11 @@ default; the κ row of `NAMES.md` corrected); phase 2 (`Trial/Measurable/Signatu
 declarations, left untracked for the gate; result in Section 9 of the note, report tag
 MEAS-RESULT) sent at about 15:35 UTC; brief private `drafts/briefs-2026-12-18/brief-measurable.md`
 (its prompt overrides the outdated branch and commit trailer of `brief-common.md`), progress
-private `drafts/task-2.11/PROGRESS.md`.
+private `drafts/task-2.11/PROGRESS.md`. (7) task 2.15 (model revision at one blind spot: one coarse state–action
+pair refined by a sub-model, its guarantee and ceiling computed from it and not stored), phase 1,
+the specification, started 18 December at about 15:45 UTC (agent `a1fc251063b26032c`): brief
+private `drafts/briefs-2026-12-18/brief-revision.md`, output public `notes/model-revision.md`
+(untracked until reviewed), progress private `drafts/task-2.15/PROGRESS.md`, report tag REV-SPEC.
 
 **Ruling 49 (12 December, about 13:20 UTC): task 2.3 with the wrapper.** The user noted that the
 worlds of the responsibility library (`Responsibility/Examples/`: `Fig1`, `Climate`, `Hook`,
