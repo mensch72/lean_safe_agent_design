@@ -1,6 +1,8 @@
 import Trial.Power.LevelCSelection
 import SafeAgents.Power.Axioms.LevelCEndSat
 import SafeAgents.Power.Axioms.LevelCEndFind
+import SafeAgents.Power.Axioms.SMFirstGAC
+import SafeAgents.Power.Axioms.TickFirstGAC
 
 /-!
 # Trial: the level-C claims with the steps read at the end of the event (wave 9)
@@ -28,8 +30,11 @@ old statements stand as they are (ruling 109).  The relations `SureWait`, `FailR
 ## What is here
 
 * Proved, emptily: `tickFirstTheoremGAC`, `smFirstTheoremGAC`.
-* The claims with the readings at the end of the event, open: `SMFirstTheoremGACEnd`,
-  `TickFirstTheoremGACEnd` (the first theorems); `SMFirstTheoremGACPowEnd`,
+* Proved in wave 10 and moved verbatim to the library: the first theorems with the readings at
+  the end of the event, `SMFirstTheoremGACEnd` (`smFirstTheoremGACEnd`,
+  `SafeAgents/Power/Axioms/SMFirstGAC.lean`) and `TickFirstTheoremGACEnd`
+  (`tickFirstTheoremGACEnd`, `SafeAgents/Power/Axioms/TickFirstGAC.lean`).
+* The claims with the readings at the end of the event, open: `SMFirstTheoremGACPowEnd`,
   `SMFirstTheoremGACIdEnd`, `FindingCRtSMEnd`, `TickFirstTheoremGACPowEnd`,
   `TickFirstTheoremGACIdEnd`, `FindingCRtTickEnd`, `TickFirstTheoremGACPowRandEnd` (rulings 101
   and 104); `FindingI6aPowerSMCDtEnd`, `FindingI6dPowerSMCDtEnd`, `SMZ2CDtEnd`,
@@ -74,37 +79,6 @@ theorem smFirstTheoremGAC : SMFirstTheoremGAC := by
   exact (not_axiomsC1cC2aC5aSM ⟨C, ‹_›, ‹_›, ‹_›⟩).elim
 
 /-! ### The claims with the steps read at the end of the event -/
-
-/-- **`SMFirstTheoremGAC` with the steps read at the end of the event** (wave 9): the claim
-`SMFirstTheoremGAC` with (C4-t) and (C5a) read on the steps `SMGACStepEnd` (`AxiomC4tSMEnd`,
-`AxiomC5aSMEnd`) in place of `AxiomC4tSM` and `AxiomC5aSM`; nothing else changes.  Status [open].
-The sketch of `notes/phase-a-g-semimarkov.md`, Section 3.2, is meant for this reading (step Y4); its
-hypotheses on `C` are met together (`exists_axiomsC1cC2aC3tC4tC5aEnd_SM`), by an object that
-has the form `SMGACForm` (`levelCEndGAC_smGACForm`).
-
-The claim has no parameters; inside it, the hypotheses and the conclusion are those of
-`SMFirstTheoremGAC`, with `AxiomC4tSMEnd C` and `AxiomC5aSMEnd C` in place of `AxiomC4tSM C` and
-`AxiomC5aSM C`. -/
-def SMFirstTheoremGACEnd : Prop :=
-  QuasiArithRepLottery → AdditiveOuter →
-  ∀ (C : GACObject ℝ), AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C →
-    AxiomC5aSMEnd C → SMGACForm C
-
-/-- **`TickFirstTheoremGAC` with the steps read at the end of the event** (wave 9): the claim
-`TickFirstTheoremGAC` with (C4-t) and (C5a) read on the steps `TickGACStepEnd` (`AxiomC4tEnd`,
-`AxiomC5aTickEnd`) in place of `AxiomC4t` and `AxiomC5aTick`; nothing else changes.  Status [open].
-The sketch of `notes/phase-a-g-semimarkov.md`, Section 3.2, with the durations 0 and 1, is meant
-for this reading; its hypotheses on `C` are met together
-(`exists_axiomsC1cC2aC3tC4tC5aEnd_Tick`), by an object that has the form `TickGACForm`
-(`levelCEndGAC_tickGACForm`).
-
-The claim has no parameters; inside it, the hypotheses and the conclusion are those of
-`TickFirstTheoremGAC`, with `AxiomC4tEnd C` and `AxiomC5aTickEnd C` in place of `AxiomC4t C` and
-`AxiomC5aTick C`. -/
-def TickFirstTheoremGACEnd : Prop :=
-  QuasiArithRepLottery →
-  ∀ (C : GACObject ℝ), AxiomC1cTick C → AxiomC2aTick C →
-    AxiomC3t C → AxiomC4tEnd C → AxiomC5aTickEnd C → TickGACForm C
 
 /-- **`SMFirstTheoremGACPow` with the steps read at the end of the event** (wave 9): the claim
 `SMFirstTheoremGACPow` with (C4-t) and (C5a) read on the steps `SMGACStepEnd` (`AxiomC4tSMEnd`,

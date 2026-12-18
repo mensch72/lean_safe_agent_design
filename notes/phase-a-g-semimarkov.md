@@ -442,6 +442,26 @@ the form plus `sin(πW)`, `W` the total weight, meets its hypotheses; the repair
 hypotheses on the SemiMarkov domain (step Y6) and lemmas on the plays of a race product with a
 static component.
 
+**Status (18 December 2026, wave 10; steps Y2, Y3, Y4).** `SMFirstTheoremGACEnd` is proved
+(`smFirstTheoremGACEnd`, `SafeAgents/Power/Axioms/SMFirstGAC.lean`); its hypotheses Q1 for
+lotteries and Q3 are not used. The proof follows the sketch of 3.2 with three changes. The function
+`f` of the form is the inverse of the capability `K q 0` of a hit now with the probability `q`
+(continuous and strictly increasing by (C5a) at the duration 0, 0 at 0 by (C2a), 1 at 1 by
+(C3-t)), and (C4-t) at the duration 0 gives the mixture rule `f(C) = Σ p_i f(x_i)` directly. The
+shift `f(K 1 (d + t)) = f(K 1 d) f(K 1 t)` comes from (C4-t) at the duration `d`, and Lemma D in
+its multiplicative form (`lemmaD_mul`, monotone and positive) gives `a^t`. The induction of step
+(4) is one mixture, since every law of a hitting time is that of a gadget of two levels. Y2:
+`SafeAgents/Power/Axioms/SMGadgets.lean`, one family of two-level gadgets `SMGadget.sit` (a
+chance event at `root` to the states `mid j`, each with one event to `goal j` or `dead j`),
+members of the timed part (`SMGadget.sit_adm`) whose events end at start states
+(`SMGadget.sit_eventsEndAtStart`); (i) to (iv) of 2.4 are instances. Y3:
+`SafeAgents/Power/Axioms/LemmaMD.lean`: `lemmaM`, `lemmaD`, `lemmaD_mul`,
+`additive_monotoneOn_linear` and the shift lemma on the whole line `shift_linear_line`, proved.
+`TickFirstTheoremGACEnd` is proved the same way (`tickFirstTheoremGACEnd`,
+`SafeAgents/Power/Axioms/TickFirstGAC.lean`; Q1 not used), in gadgets with chains of events of the
+durations 0 and 1 (`TickGadget.sit`, `SafeAgents/Power/Axioms/TickFirstGACGadgets.lean`); the
+shift is by one tick, so `a^n` follows by induction.
+
 ## 7. Points for the user
 
 Only what is hard to reverse (ruling 112); the claims above are to be proved or disproved, and

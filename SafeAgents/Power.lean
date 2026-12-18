@@ -30,6 +30,11 @@ import SafeAgents.Power.Axioms.SMLevels
 import SafeAgents.Power.Axioms.SMLevelsT
 import SafeAgents.Power.Axioms.LevelCDead
 import SafeAgents.Power.Axioms.LevelCEndSat
+import SafeAgents.Power.Axioms.LemmaMD
+import SafeAgents.Power.Axioms.SMGadgets
+import SafeAgents.Power.Axioms.SMFirstGAC
+import SafeAgents.Power.Axioms.TickFirstGACGadgets
+import SafeAgents.Power.Axioms.TickFirstGAC
 import SafeAgents.Power.Axioms.LevelCRt
 import SafeAgents.Power.Axioms.LevelCEndFind
 import SafeAgents.Power.Axioms.Weighted

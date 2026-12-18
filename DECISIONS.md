@@ -2791,6 +2791,15 @@ operations. The proofs stay in `Trial/Power/LevelCSelection.lean`, since the cla
 definitions. Repaired there without a ruling (the standing rule): `FindingCDtTickNotPow`, false
 since wave 9 but still a theorem with `sorry`, is now a `def … : Prop` beside
 `not_findingCDtTickNotPow`, its statement unchanged.
+Wave 10 (S3RA): the first theorems of level C with the steps read at the end of the event hold on
+the timed part of the SemiMarkov domain and on the Tick domain (`smFirstTheoremGACEnd`,
+`SafeAgents/Power/Axioms/SMFirstGAC.lean`; `tickFirstTheoremGACEnd`, `TickFirstGAC.lean`),
+statements unchanged and moved from the trial. The named hypotheses Q1 for lotteries and Q3 are not
+used: (C4-t) at the duration 0 gives the mixture rule for `f`, the inverse of the capability of a
+hit now with the probability `q`, and (C4-t) at a duration `d` gives the shift, so that Lemma D in
+its multiplicative form (`lemmaD_mul`, SemiMarkov) or induction over ticks (Tick) gives `a^t`. Every
+law of a hitting time is realised at the root of one gadget of two levels (`SMGadget.sit`,
+`TickGadget.sit`). The hypotheses stay in the statements (ruling 109).
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

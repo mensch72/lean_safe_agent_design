@@ -12,13 +12,13 @@ the Round theorems stand beside them). The readings are in
 `SafeAgents/Power/Axioms/SMLevels.lean` and `SafeAgents/Power/Axioms/SMLevelsT.lean`.
 
 Level C enters through the hypotheses of `SMFirstTheoremGACEnd`
-(`Trial/Power/LevelCEnd.lean`): (C1c), (C2a), (C3-t) and the readings of (C4-t) and (C5a) at
-the end of the event (`AxiomC4tSMEnd`, `AxiomC5aSMEnd`). With the readings `AxiomC4tSM` and
-`AxiomC5aSM` no object meets the hypotheses (`smFirstTheoremGAC` holds emptily), so the claims
-use the repaired readings, which one object meets together
-(`exists_axiomsC1cC2aC3tC4tC5aEnd_SM`). The named hypotheses are Q1 for sequences
-(`QuasiArithRepSeq`) and for lotteries (`QuasiArithRepLottery`), Q3 (`AdditiveOuter`) and, at
-level L, Q2 (`InvariantGeneratorShift`), as arguments (rule 8a).
+(`SafeAgents/Power/Axioms/SMFirstGAC.lean`, proved): (C1c), (C2a), (C3-t) and the readings of (C4-t)
+and (C5a) at the end of the event (`AxiomC4tSMEnd`, `AxiomC5aSMEnd`). With the readings `AxiomC4tSM`
+and `AxiomC5aSM` no object meets the hypotheses (`smFirstTheoremGAC` holds emptily), so the claims
+use the repaired readings, which one object meets together (`exists_axiomsC1cC2aC3tC4tC5aEnd_SM`).
+The named hypotheses are Q1 for sequences (`QuasiArithRepSeq`) and for lotteries
+(`QuasiArithRepLottery`), Q3 (`AdditiveOuter`) and, at level L, Q2 (`InvariantGeneratorShift`), as
+arguments (rule 8a).
 
 ## What is here
 
