@@ -462,6 +462,25 @@ members of the timed part (`SMGadget.sit_adm`) whose events end at start states
 durations 0 and 1 (`TickGadget.sit`, `SafeAgents/Power/Axioms/TickFirstGACGadgets.lean`); the
 shift is by one tick, so `a^n` follows by induction.
 
+**Status (18 December 2026, wave 10; steps J1 to J4, statements of J5 to J8).** Library:
+`SafeAgents/Power/Axioms/CountTree.lean` (J1, J4): `RoundModel.IsChild`, `children`,
+`UniqueParent` (the reading of "tree-shaped": at most one predecessor per state),
+`SingletonGoals`, `aimProb`, `AssumptionT` (for every robot policy), `singletonTreeDomain`;
+`childPairs`, `CountRecAt`, `CountGoalsAt` and `AxiomCN0` to `AxiomCN6` in readings on realised
+multisets, as `IPAt`; `n2Count` meets (CN0) to (CN6), `n2CountTheta` (CN0) to (CN5), proved.
+`CountTreeModel.lean` (J2): `FinTree`, `FinTree.treeModel` with `treeModel_wf` and
+`treeModel_singletonTree`; every family `q` is realised, except that an only child has
+`q = 1` in 𝒟₀ (the step law is a probability on the successors). `CountTreeGAC.lean` (J3):
+`GACFormWith`, `gacStep` (`ψ_q`), `gac_tree_self`, `gac_tree_off`, `gac_tree_child`, and
+`gac_tree_fill` (the values below 1 fill `[0, F (f 1)]`), proved. `CountTreeIndep.lean`:
+`countThetaFailsCN6` (4.5, first claim) and `chanceEventRecorded` (B4 at one chance event with
+leaves as branches: the count is the same for every merging of the branches iff `ζ = 1`),
+proved. Finding: in the readings on realised multisets (CN0) and (CN2) give (CN1)
+(`axiomCN1_of_CN2`), so the second example of 4.5 meets (CN0) and (CN5) but not (CN2); its
+claim needs a reading of (CN2) on the children of one model. Trial `Trial/Power/CountTree.lean`:
+`FirstTheoremCountTree`, `FirstTheoremCountTreeN2`, `CountCompatRound`, `CountSquareIndep`,
+`CountMixIndep`, `CountProdShort`, open in Lean.
+
 ## 7. Points for the user
 
 Only what is hard to reverse (ruling 112); the claims above are to be proved or disproved, and

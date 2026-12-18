@@ -33,8 +33,11 @@ Keep this file current: update it whenever the state changes, and push.
   positive parts (four in full); open: the failures they assert, the operations,
   `FindingCDtrCDtTick`. Done: S3RA, `SMFirstTheoremGACEnd` and `TickFirstTheoremGACEnd` proved
   without Q1 for lotteries and Q3 (`SMFirstGAC.lean`, `TickFirstGAC.lean`; gadgets `SMGadgets.lean`,
-  `TickFirstGACGadgets.lean`; Lemmas M and D, `LemmaMD.lean`). Added: S3RF,
-  `IsRound.prod_nextWaypointAt` (private brief `brief-s3rf.md`).
+  `TickFirstGACGadgets.lean`; Lemmas M and D, `LemmaMD.lean`). Done: S3RC, G0 on trees: J1 to J4
+  proved (`CountTree.lean`, `CountTreeModel.lean`, `CountTreeGAC.lean`, `CountTreeIndep.lean`), the
+  claims of 4.3 to 4.6 stated (`Trial/Power/CountTree.lean`, open); (CN1) follows from (CN0) and
+  (CN2) in these readings. Added: S3RF, `IsRound.prod_nextWaypointAt` (private brief
+  `brief-s3rf.md`).
 - **Wave 9 of Phase A** (17 December 2026; done; private briefs
   `drafts/briefs-2026-12-17/wave9-common.md` and `brief-s3qa.md` to `brief-s3qf.md`; progress
   private `drafts/task-s3qa/` to `task-s3qf/`). Six agents: S3QA, the claims of

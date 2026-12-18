@@ -2800,6 +2800,19 @@ hit now with the probability `q`, and (C4-t) at a duration `d` gives the shift, 
 its multiplicative form (`lemmaD_mul`, SemiMarkov) or induction over ticks (Tick) gives `a^t`. Every
 law of a hitting time is realised at the root of one gadget of two levels (`SMGadget.sit`,
 `TickGadget.sit`). The hypotheses stay in the statements (ruling 109).
+Wave 10 (S3RC; step (g), G0): readings taken without a ruling (reversible; ruling 112): tree-shaped
+means at most one predecessor per state (`RoundModel.UniqueParent`), not the core's `TreeShaped`;
+Assumption T is asked for every robot policy; the count axioms (CN0) to (CN6) are read on realised
+multisets, as `IPAt`, (CN5) on goals of nonzero probability, and (CN4) is split into monotonicity
+and continuity. In 𝒟₀ an only child is aimed at with probability 1, since the step law is a
+probability on the successors; every other family of probabilities is realised
+(`FinTree.treeModel`). Finding [proved]: in these readings (CN1) follows from (CN0) and (CN2)
+(`axiomCN1_of_CN2`), so the second example of Section 4.5, `(p + p²)/2`, cannot fail (CN1) while
+meeting (CN2); that claim needs a reading of (CN2) on the children of one model, which is not
+written yet and would stand beside this one (ruling 109). Also proved: (CN6) fails for the count
+with `θ ≠ 1` (`countThetaFailsCN6`), and B4 at one chance event whose branches are leaves
+(`chanceEventRecorded`): the count is the same for every merging of the branches iff `ζ = 1`. Not
+yet on a graph domain G1, which is not defined.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

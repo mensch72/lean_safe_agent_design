@@ -12,6 +12,7 @@ import Trial.Models.Goals
 import Trial.Models.Humans
 import Trial.Models.Inputs
 import Trial.Power.Axioms.FirstPRound
+import Trial.Power.CountTree
 import Trial.Power.Data
 import Trial.Power.Objects
 import Trial.Power.Round
