@@ -14,7 +14,15 @@ Keep this file current: update it whenever the state changes, and push.
   `FirstTheoremTRound`. Every Lean step W1 to W18, X1 to X10 of `notes/phase-a-ptl-findings.md` is
   done. Task 3.4 is done (the weight theorem). Left in Phase A: tasks 3.5 and 3.11; of task 3.8,
   step (g) (G0 to G6) and the SemiMarkov statements (ruling 82).
-- **Wave 9 of Phase A** (17 December 2026; running; private briefs
+- **Wave 10 of Phase A** (18 December 2026; running; private briefs
+  `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
+  private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and
+  `SMFirstTheoremGACEnd` (steps Y2 to Y4 of `notes/phase-a-g-semimarkov.md`); S3RB, the restriction
+  maps and the SemiMarkov statements of the levels I, P, T, L (Y1, Y5, Y7, Y8, Y11); S3RC, step
+  (g), G0 on trees (J1 to J4, statements of J5 to J8); S3RD, the open claims of
+  `Trial/Power/LevelCSelection.lean`; S3RE, the claims of `Trial/Power/LevelCEnd.lean` and (T4)
+  against the normalised first form (task 3.11 (e)). S3QB of wave 9 still runs.
+- **Wave 9 of Phase A** (17 December 2026; S3QB running, the rest done; private briefs
   `drafts/briefs-2026-12-17/wave9-common.md` and `brief-s3qa.md` to `brief-s3qf.md`; progress
   private `drafts/task-s3qa/` to `task-s3qf/`). Six agents: S3QA, the claims of
   `Trial/Power/LevelCSelection.lean`; S3QB, the open statements of the domain trial files (`Round`,
