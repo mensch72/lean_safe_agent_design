@@ -24,7 +24,11 @@ Keep this file current: update it whenever the state changes, and push.
   against the normalised first form (task 3.11 (e)). Done: S3RE, (M3) with the repaired reading
   proved (`LevelCEndFind.lean`), the 18 restated claims of the levels I and P reduced to the claims
   on the forms, (T4a) excludes the normalised first form (`LimitT4.lean`), so task 3.11 is done;
-  open: `FindingCRtSMEnd`, `FindingCRtTickEnd`, the restated first theorems.
+  open: `FindingCRtSMEnd`, `FindingCRtTickEnd`, the restated first theorems. Done: S3RB, the
+  restriction maps (`OnRound.lean`, agreement lemmas proved), the readings of the levels I, P, T, L
+  on the SemiMarkov domain (`SMLevels.lean`, `SMLevelsT.lean`) and their 16 first theorems
+  (`Trial/Power/SMLevels.lean`, all open; `SMFirstTheoremPWeighted` expected to fail, repair
+  `…PWeightedScale`; `SMFirstTheoremTEv` not yet disproved, needs Y6).
 - **Wave 9 of Phase A** (17 December 2026; done; private briefs
   `drafts/briefs-2026-12-17/wave9-common.md` and `brief-s3qa.md` to `brief-s3qf.md`; progress
   private `drafts/task-s3qa/` to `task-s3qf/`). Six agents: S3QA, the claims of

@@ -25,6 +25,9 @@ import SafeAgents.Power.Axioms.Parallel
 import SafeAgents.Power.Axioms.TickReadings
 import SafeAgents.Power.Axioms.RoundCopy
 import SafeAgents.Power.Axioms.SemiMarkovReadings
+import SafeAgents.Power.Axioms.OnRound
+import SafeAgents.Power.Axioms.SMLevels
+import SafeAgents.Power.Axioms.SMLevelsT
 import SafeAgents.Power.Axioms.LevelCDead
 import SafeAgents.Power.Axioms.LevelCEndSat
 import SafeAgents.Power.Axioms.LevelCEndFind

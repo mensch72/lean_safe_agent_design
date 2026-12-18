@@ -15,6 +15,7 @@ import Trial.Power.Axioms.FirstPRound
 import Trial.Power.Data
 import Trial.Power.Objects
 import Trial.Power.Round
+import Trial.Power.SMLevels
 import Trial.Power.Shape
 import Trial.Resp.Unfold
 

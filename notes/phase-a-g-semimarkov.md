@@ -422,6 +422,26 @@ independent chains. The critical path is Y2, Y4, Y6, Y7, Y9, Y10 (about 2 850 li
 Y5 and Y8 beside it and Y1, Y11 aside. Step (g): J1, J2 and J4, J5, J6 (about 1 100 lines on its
 longest path), then J3 for J6, and J7 to J10. J10 uses Lemma D of Y3 only.
 
+**Status (18 December 2026, wave 10; steps Y1, Y5, Y7, Y8, Y11).** Statements, with few proofs.
+`SafeAgents/Power/Axioms/OnRound.lean`: the restriction maps `GACObject.onRound` to
+`LPObject.onRound`, read through the image of a Round model as a situation of the SemiMarkov domain
+(`RoundModel.imageSit`), and the agreement lemmas `RoundModel.imageSit_capv` to
+`RoundModel.imageSit_tpv` (proved; at level T under the hypothesis that the object reads only the
+start states of the history). `SafeAgents/Power/Axioms/SMLevels.lean` and
+`SafeAgents/Power/Axioms/SMLevelsT.lean`: the readings of 3.3 to 3.7 and the instant readings
+`AxiomT1Inst` to `AxiomT7Inst` (the compositions of T8 are statements on the values of T and serve
+both readings), with the forms and the sum per event `evDiscSum` (`evDiscSum_unit`,
+`evDiscSum_zero_dur`, `evDiscSum_merge`, proved). `Trial/Power/SMLevels.lean`: the claims of 3.3 to
+3.7, all [open], with the level-C readings at the end of the event (`AxiomC4tSMEnd`,
+`AxiomC5aSMEnd`). Choices: (T8-S), (T8-SC), (L4-SC) and (L5-S) are read with a static second
+component (`StaticPairSM`), as on the Round domain, beside the race readings `AxiomT8wEv` and
+`AxiomL5wEv`. `SMFirstTheoremPWeighted` with (Split) is expected to fail [by hand]: the aggregate of
+the form plus `sin(πW)`, `W` the total weight, meets its hypotheses; the repair
+`SMFirstTheoremPWeightedScale` adds the scaling of the weights (`AxiomPWScaleSM`).
+`SMFirstTheoremTEv` is not disproved yet: extending X8 needs objects for C, I and P that meet the
+hypotheses on the SemiMarkov domain (step Y6) and lemmas on the plays of a race product with a
+static component.
+
 ## 7. Points for the user
 
 Only what is hard to reverse (ruling 112); the claims above are to be proved or disproved, and

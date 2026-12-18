@@ -2769,6 +2769,18 @@ counter-situation's events end at start states; the restated claims of the level
 from the claims on the forms and the restated first theorems (`Trial/Power/LevelCEnd.lean`); and
 (T4a) excludes the normalised first form of the level T for every γ_r ∈ (0, 1)
 (`FindingT4aNormFirst`, `SafeAgents/Power/Axioms/LimitT4.lean`), which closes plan task 3.11.
+Wave 10 (S3RB): the readings of the levels I, P, T and L on the SemiMarkov domain and their 16 first
+theorems (`SafeAgents/Power/Axioms/SMLevels.lean`, `SMLevelsT.lean`; `Trial/Power/SMLevels.lean`,
+all open), with level C read at the end of the event, since the old readings admit no object.
+Choices, reversible and taken without a ruling (ruling 112): the compositions (I7-S), (P5-S),
+(P5-SC), (P8-S), (T8-S), (T8-SC), (L4-SC) and (L5-S) are read on the race product with a static
+second component (`StaticPairSM`), as on the Round domain, beside the race readings `AxiomT8wEv` and
+`AxiomL5wEv`; the restriction to the Round domain (`SafeAgents/Power/Axioms/OnRound.lean`) fixes
+each human's policy to the first action of the menu; the instant reading of T reads P inside a wait
+at a split with a start state at that age. `SMFirstTheoremPWeighted` with (Split) is expected to
+fail [by hand]: the form plus `sin(πW)`, `W` the total weight, meets its hypotheses, since `W` is an
+integer whenever all weights are 1. The repair `SMFirstTheoremPWeightedScale` adds the scaling of
+the weights (`AxiomPWScaleSM`). New candidate axioms: `AxiomPWScaleSM`, `AxiomT8SEv`, `AxiomL5SEv`.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
