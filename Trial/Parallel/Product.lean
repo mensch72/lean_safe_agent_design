@@ -1,4 +1,4 @@
-import SafeAgents.Models.Domains.Parallel.Product
+import SafeAgents.Models.Domains.Parallel.ProductProof
 import Trial.Power.Operations
 
 /-!
@@ -6,7 +6,8 @@ import Trial.Power.Operations
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Models/Domains/Parallel/Product.lean`. What stays here: the theorems
-whose proofs are left as `sorry`.
+whose proofs were left as `sorry` until wave 11 (now proved in the library), and a statement that
+is false as stated, with its disproof.
 
 Specification: `notes/parallel-evolution.md`, Sections 1.1 and 2; the rule at ties is ruling 55:
 simultaneous events of the two components form **one joint event**, in which neither component
@@ -39,8 +40,14 @@ of the joint event is a waypoint.  The product reads of `D` only `fixed` and `No
   its state before the instant); `HumanModel.par_unitWeights` (14 December 2026, ruling 58: the
   record of the product takes the weights of the first component, so it has unit weights if
   that component has).
-* Stated, without proof: `parA_rankLaw`, `parA_timeInState`, `parA_waypointBeforeEnd`,
-  `parA_wf`.
+* Proved in Stage 3 (wave 11), in `SafeAgents/Models/Domains/Parallel/ProductProof.lean`, with
+  the statements unchanged: `parA_rankLaw`, `parA_timeInState`, `parA_wf`; their copies here, with
+  `sorry`, were removed at the merge.
+* **False as stated**: the statement formerly named `parA_waypointBeforeEnd` is the proposition
+  `ParAWaypointBeforeEnd`, and `not_parAWaypointBeforeEnd` disproves it (counter-model
+  `parSGCounter`: a sub-move of component 1 that goes back in time inside a joint event lands at
+  a terminal state). The repair beside it, with `TimeInState` of component 1, is proved:
+  `parA_waypointBeforeEnd_of_timeInState` (library).
 
 ## Choices to revisit
 
@@ -65,36 +72,12 @@ variable {S₁ S₂ : GameSig} {X₁ X₂ K D : Type}
 
 namespace EventGameForm
 
-section ParA
+/-- **No play of the product ends inside an event**, from the same property of the components and
+the event times of component 1 (disproved: `not_parAWaypointBeforeEnd`; the statement formerly
+named `parA_waypointBeforeEnd`, unchanged).
 
-variable [Ring K] [LinearOrder K] [DecidableEq X₁] [DecidableEq X₂]
-
-variable [NoWait D] (G₁ : EventGameForm S₁ X₁ K D) (G₂ : EventGameForm S₂ X₂ K D)
-  (μ : S₁.M → S₂.M) (κ : S₂.M → S₁.M) (fixed : K → D) (t₁ τ₁ : X₁ → K) (t₂ τ₂ : X₂ → K)
-
-/-- **the rank law of the product**, from those of the components; the matching of the second
-component's owners makes the product's menus the components' menus
-
-* `S₁`, `S₂`, `X₁`, `X₂`: the signatures and the states of the two components
-* `K`, `D`: the scalars and the laws of waiting times
-* `[Ring K]`, `[LinearOrder K]`: the times are subtracted and compared (the race)
-* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (pending draws)
-* `[NoWait D]`: the law of no wait in `D`
-* `G₁`, `G₂`: the two forms
-* `μ`: the match in `S₂` of each mover of the product, whose information it reads there
-* `κ`: the owner in the product of each mover of `S₂`
-* `fixed`: the law in `D` of a fixed duration
-* `t₁`, `τ₁`: the times and event times of component 1
-* `t₂`, `τ₂`: the times and event times of component 2
-* `hm`: every owner of a draw of `G₂` is matched back to itself (`ParMatched`)
-* `h₁`, `h₂`: the rank laws of `G₁` and `G₂`
-
-The result is the rank law of `parA G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂` (open, `sorry`). -/
-theorem parA_rankLaw (hm : ParMatched G₂ μ κ) (h₁ : G₁.RankLaw) (h₂ : G₂.RankLaw) :
-    (parA G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂).RankLaw := by
-  sorry
-
-/-- **the time is in the state of the product**, from the sub-move clauses of the components
+It has no parameters.  The result is the proposition that quantifies over the original's
+arguments, in its order, with these roles:
 
 * `S₁`, `S₂`, `X₁`, `X₂`: the signatures and the states of the two components
 * `K`, `D`: the scalars and the laws of waiting times
@@ -107,71 +90,234 @@ theorem parA_rankLaw (hm : ParMatched G₂ μ κ) (h₁ : G₁.RankLaw) (h₂ : 
 * `fixed`: the law in `D` of a fixed duration
 * `t₁`, `τ₁`: the times and event times of component 1
 * `t₂`, `τ₂`: the times and event times of component 2
-* `hm`: every owner of a draw of `G₂` is matched back to itself
-* `h₁`, `h₂`: the time is in the states of `G₁` and of `G₂` (`TimeInState`)
+* the hypothesis `ParMatched G₂ μ κ`: every owner of a draw of `G₂` is matched back to itself
+* the hypotheses `G₁.WaypointBeforeEnd`, `G₂.WaypointBeforeEnd`: every play of `G₁`, of `G₂`,
+  ends with a waypoint move
+* the hypothesis `EventTimes G₁ t₁ τ₁`: `t₁`, `τ₁` are event times of `G₁`
 
-The result is `TimeInState fixed (parTime t₁ t₂)` for the product (open, `sorry`). -/
-theorem parA_timeInState (hm : ParMatched G₂ μ κ) (h₁ : G₁.TimeInState fixed t₁)
-    (h₂ : G₂.TimeInState fixed t₂) :
-    (parA G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂).TimeInState fixed (parTime t₁ t₂) := by
-  sorry
+and says `WaypointBeforeEnd` for the product. -/
+def ParAWaypointBeforeEnd : Prop :=
+  ∀ {S₁ S₂ : GameSig} {X₁ X₂ K D : Type} [Ring K] [LinearOrder K] [DecidableEq X₁]
+    [DecidableEq X₂] [NoWait D] (G₁ : EventGameForm S₁ X₁ K D) (G₂ : EventGameForm S₂ X₂ K D)
+    (μ : S₁.M → S₂.M) (κ : S₂.M → S₁.M) (fixed : K → D) (t₁ τ₁ : X₁ → K) (t₂ τ₂ : X₂ → K),
+    ParMatched G₂ μ κ → G₁.WaypointBeforeEnd → G₂.WaypointBeforeEnd → EventTimes G₁ t₁ τ₁ →
+    (parA G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂).WaypointBeforeEnd
 
-/-- **no play of the product ends inside an event**, from the same property of the components and
-the event times of component 1 (which keep a joint event's stored times in order)
+end EventGameForm
 
-* `S₁`, `S₂`, `X₁`, `X₂`: the signatures and the states of the two components
-* `K`, `D`: the scalars and the laws of waiting times
-* `[Ring K]`, `[LinearOrder K]`: the times are subtracted and compared
-* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared
-* `[NoWait D]`: the law of no wait in `D`
-* `G₁`, `G₂`: the two forms
-* `μ`: the match in `S₂` of each mover of the product
-* `κ`: the owner in the product of each mover of `S₂`
-* `fixed`: the law in `D` of a fixed duration
-* `t₁`, `τ₁`: the times and event times of component 1
-* `t₂`, `τ₂`: the times and event times of component 2
-* `hm`: every owner of a draw of `G₂` is matched back to itself
-* `h₁`, `h₂`: every play of `G₁`, of `G₂`, ends with a waypoint move (`WaypointBeforeEnd`)
-* `he₁`: `t₁`, `τ₁` are event times of `G₁` (`EventTimes`)
+namespace parSGCounter
 
-The result is `WaypointBeforeEnd` for the product (open, `sorry`). -/
-theorem parA_waypointBeforeEnd (hm : ParMatched G₂ μ κ) (h₁ : G₁.WaypointBeforeEnd)
-    (h₂ : G₂.WaypointBeforeEnd) (he₁ : EventTimes G₁ t₁ τ₁) :
-    (parA G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂).WaypointBeforeEnd := by
-  sorry
+/-- **The signature of the counter-model**: one mover, chance, with one event type and one
+action; the information states are trivial.
 
-/-- **the laws of the product**, from those of the components, the matching, the event times and
-the well-formedness of fixed durations that are not negative and of no wait
+It has no parameters; the result is the signature. -/
+@[reducible] def sig : GameSig where
+  M := Unit
+  E := Unit
+  B := Unit
+  A := Unit
+  kind := fun _ => Kind.chance
+  owner := fun _ => ()
+  menu := fun _ _ => [()]
 
-* `S₁`, `S₂`, `X₁`, `X₂`: the signatures and the states of the two components
-* `K`, `D`: the scalars and the laws of waiting times
-* `[Ring K]`, `[LinearOrder K]`: the times are subtracted and compared
-* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared
-* `[NoWait D]`: the law of no wait in `D`
-* `G₁`, `G₂`: the two forms
-* `fixed`: the law in `D` of a fixed duration
-* `t₁`, `τ₁`: the times and event times of component 1
-* `t₂`, `τ₂`: the times and event times of component 2
-* `[IsOrderedRing K]`: the order is compatible with the arithmetic
-* `[WaitWF D]`: the well-formedness of the laws of waiting times
-* `μ`: the match in `S₂` of each mover of the product
-* `κ`: the owner in the product of each mover of `S₂`
-* `hμ`: `μ` and `κ` are a matching of the movers (`GameSig.IsMatching`)
-* `hm`: every owner of a draw of `G₂` is matched back to itself
-* `hfix`: the law of every fixed duration `d ≥ 0` is well formed
-* `hnone`: the law of no wait is well formed
-* `hG₁`, `hG₂`: the two forms are well formed
-* `he₁`, `he₂`: `t₁`, `τ₁` and `t₂`, `τ₂` are event times of `G₁` and `G₂`
+/-- **The states of component 1**.
 
-The result is `(parA G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂).WF` (open, `sorry`). -/
-theorem parA_wf [IsOrderedRing K] [WaitWF D] {μ : S₁.M → S₂.M} {κ : S₂.M → S₁.M}
-    (hμ : GameSig.IsMatching S₁ S₂ μ κ) (hm : ParMatched G₂ μ κ)
-    (hfix : ∀ d, 0 ≤ d → WaitWF.WF (fixed d)) (hnone : WaitWF.WF (NoWait.noWait : D))
-    (hG₁ : G₁.WF) (hG₂ : G₂.WF) (he₁ : EventTimes G₁ t₁ τ₁) (he₂ : EventTimes G₂ t₂ τ₂) :
-    (parA G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂).WF := by
-  sorry
+The result is the type of the three states; its constructors are below. -/
+inductive St₁ : Type
+  /-- the start state, at the time 0 -/
+  | a
+  /-- the state after the first sub-move, at the time -1 -/
+  | b
+  /-- the landing state of the event, at the time 1 -/
+  | c
+  deriving DecidableEq
 
-end ParA
+/-- **The states of component 2**.
+
+The result is the type of the two states; its constructors are below. -/
+inductive St₂ : Type
+  /-- the start state, at the time 0 -/
+  | a
+  /-- the landing state of the event, at the time 1 -/
+  | c
+  deriving DecidableEq
+
+/-- **Component 1**: one event of two moves, from `a` by a sub-move to `b` and from `b` by the
+move that ends the event to `c`, which is terminal; every draw keeps its source as the pre-event
+state.
+
+It has no parameters; the result is an event game form over `sig` with states `St₁`. -/
+def G₁ : EventGameForm sig St₁ ℤ where
+  info := fun _ _ => ()
+  pre := fun x => match x with
+    | .a => FinDist.pure ((), .a)
+    | .b => FinDist.pure ((), .b)
+    | .c => FinDist.zero
+  land := fun _ y _ => match y with
+    | .a => FinDist.pure .b
+    | _ => FinDist.pure .c
+  hold := fun _ => NoWait.noWait
+  wp := fun _ y => match y with
+    | .b => true
+    | _ => false
+  rank := fun x => match x with
+    | .a => 2
+    | .b => 1
+    | .c => 0
+
+/-- **Component 2**: one event of one move, from `a` to the terminal state `c`.
+
+It has no parameters; the result is an event game form over `sig` with states `St₂`. -/
+def G₂ : EventGameForm sig St₂ ℤ where
+  info := fun _ _ => ()
+  pre := fun x => match x with
+    | .a => FinDist.pure ((), .a)
+    | .c => FinDist.zero
+  land := fun _ _ _ => FinDist.pure .c
+  hold := fun _ => NoWait.noWait
+  wp := fun _ _ => true
+  rank := fun x => match x with
+    | .a => 1
+    | .c => 0
+
+/-- **The times of component 1**: 0 at `a`, -1 at `b`, 1 at `c`; the sub-move from `a` to `b`
+goes back in time, which `EventTimes` allows.
+
+* `x`: the state
+
+The result is an integer. -/
+def t₁ (x : St₁) : ℤ := match x with
+  | .a => 0
+  | .b => -1
+  | .c => 1
+
+/-- **The event times of component 1**: 1 at every pre-event state.
+
+* `x`: the pre-event state
+
+The result is the integer 1. -/
+def τ₁ (_ : St₁) : ℤ := 1
+
+/-- **The times of component 2**: 0 at `a`, 1 at `c`.
+
+* `x`: the state
+
+The result is an integer. -/
+def t₂ (x : St₂) : ℤ := match x with
+  | .a => 0
+  | .c => 1
+
+/-- **The event times of component 2**: 1 at every pre-event state.
+
+* `x`: the pre-event state
+
+The result is the integer 1. -/
+def τ₂ (_ : St₂) : ℤ := 1
+
+/-- The draws of component 1 are its sources: `a` draws `((), a)`, `b` draws `((), b)`.
+
+* `x`: the state
+* `p`: the draw
+* `h`: `G₁.pre x` charges `p`
+
+The result is `p = ((), x)` and `x ≠ c`. -/
+theorem G₁_charges {x : St₁} {p : Unit × St₁} (h : (G₁.pre x).Charges p) :
+    p = ((), x) ∧ x ≠ .c := by
+  cases x
+  · exact ⟨FinDist.Charges.of_pure h, by decide⟩
+  · exact ⟨FinDist.Charges.of_pure h, by decide⟩
+  · obtain ⟨w, hw, -⟩ := h
+    simp [G₁, FinDist.zero] at hw
+
+/-- The draws of component 2 are its sources: `a` draws `((), a)`.
+
+* `x`: the state
+* `p`: the draw
+* `h`: `G₂.pre x` charges `p`
+
+The result is `p = ((), x)` and `x = a`. -/
+theorem G₂_charges {x : St₂} {p : Unit × St₂} (h : (G₂.pre x).Charges p) :
+    p = ((), x) ∧ x = .a := by
+  cases x
+  · exact ⟨FinDist.Charges.of_pure h, rfl⟩
+  · obtain ⟨w, hw, -⟩ := h
+    simp [G₂, FinDist.zero] at hw
+
+/-- `t₁`, `τ₁` are event times of component 1.
+
+It has no parameters; the result is `EventTimes G₁ t₁ τ₁`. -/
+theorem eventTimes₁ : EventGameForm.EventTimes G₁ t₁ τ₁ where
+  land_time := by
+    rintro ⟨src, e, y, a, dst⟩ ⟨hpre, -, hland⟩ hw
+    obtain ⟨hp, -⟩ := G₁_charges hpre
+    cases hp
+    cases src
+    · simp [G₁] at hw
+    · rw [FinDist.Charges.of_pure hland]; rfl
+    · simp [G₁] at hw
+  keep := by
+    intro m _ _ p _
+    rfl
+  not_past := by
+    intro x p hp
+    obtain ⟨rfl, hx⟩ := G₁_charges hp
+    cases x <;> simp_all [t₁, τ₁]
+
+/-- Every play of component 1 ends with a waypoint move.
+
+It has no parameters; the result is `G₁.WaypointBeforeEnd`. -/
+theorem wbe₁ : G₁.WaypointBeforeEnd := by
+  rintro ⟨src, e, y, a, dst⟩ ⟨hpre, -, hland⟩ hterm
+  obtain ⟨hp, -⟩ := G₁_charges hpre
+  cases hp
+  cases src
+  · rw [FinDist.Charges.of_pure hland] at hterm
+    simp [EventGameForm.isTerminal, G₁, FinDist.pure] at hterm
+  · rfl
+  · obtain ⟨w, hw, -⟩ := hpre
+    cases hw
+
+/-- Every play of component 2 ends with a waypoint move (every move is one).
+
+It has no parameters; the result is `G₂.WaypointBeforeEnd`. -/
+theorem wbe₂ : G₂.WaypointBeforeEnd := fun _ _ _ => rfl
+
+/-- The matching of the counter-model: every owner is matched back to itself (one mover).
+
+It has no parameters; the result is `ParMatched G₂ id id`. -/
+theorem matched : EventGameForm.ParMatched G₂ (id : sig.M → sig.M) id := fun _ _ _ => rfl
+
+/-- **The move of the product that falsifies `WaypointBeforeEnd`**: from the start state
+`(a, a, fresh)` the race ties at the time 1 and component 1's first sub-move, to `b` at the time
+-1, is the first move of the joint event; it is no waypoint, and its landing state is terminal,
+since the guard `t₁ old ≤ t₁ b` of the joint event fails.
+
+It has no parameters; the result is a move of the product. -/
+def badMove : Move (GameSig.par sig sig id) (ParState sig sig St₁ St₂) :=
+  ⟨(.a, .a, .fresh), .inl (), (.a, .a, .joint₁ .a ((), .a)), .inl (),
+    (.b, .a, .joint₁ .a ((), .a))⟩
+
+end parSGCounter
+
+namespace EventGameForm
+
+open parSGCounter in
+/-- **`ParAWaypointBeforeEnd` is false** (ruling 112): `EventTimes` bounds the time of a component
+only at the end of its events, so a sub-move of component 1 may go back in time; inside a joint
+event that sub-move lands at a state whose guard `t₁ old ≤ t₁ x₁` fails, a terminal state, and the
+move is no waypoint.  The counter-model (`parSGCounter`): component 1 has the event `a → b → c`
+with the times `0, -1, 1` and the event time 1, component 2 the event `a → c` with the times
+`0, 1` and the event time 1; from `(a, a, fresh)` the race ties, and `badMove` is the move of the
+product into the terminal state `(b, a, joint₁ a ((), a))`.  The repair beside it, with the time in
+the state of component 1, is `parA_waypointBeforeEnd_of_timeInState`
+(`SafeAgents/Models/Domains/Parallel/ProductProof.lean`).
+
+It has no parameters; the result is the negation of `ParAWaypointBeforeEnd`. -/
+theorem not_parAWaypointBeforeEnd : ¬ ParAWaypointBeforeEnd := by
+  intro h
+  have := h G₁ G₂ id id (fun _ => NoWait.noWait) t₁ τ₁ t₂ τ₂ matched wbe₁ wbe₂ eventTimes₁
+    badMove (by decide) (by decide)
+  exact absurd this (by decide)
 
 end EventGameForm
 

@@ -15,7 +15,9 @@ import SafeAgents.Models.Domains.Basic
 import SafeAgents.Models.Domains.Operations
 import SafeAgents.Models.Domains.OperationsProd
 import SafeAgents.Models.Domains.Parallel.Product
+import SafeAgents.Models.Domains.Parallel.ProductProof
 import SafeAgents.Models.Domains.Parallel.Clocks
+import SafeAgents.Models.Domains.Parallel.ClocksProof
 import SafeAgents.Models.Domains.Parallel.Relations
 import SafeAgents.Models.Domains.Tick
 import SafeAgents.Models.Domains.Parallel.TickProduct

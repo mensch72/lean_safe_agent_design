@@ -2904,6 +2904,21 @@ readings on realised multisets, where (CN0) and (CN2) give (CN1) (`not_countMixI
 example meets (CN0), (CN2) and (CN5) and fails (CN1) (`countMixIndepCut`). J8 (G1 on graphs) is
 next.
 
+**18 December 2026, wave 11 (S3SG): the parallel products.** Of the 4 open statements of
+`Trial/Parallel/Product.lean`, `parA_rankLaw`, `parA_timeInState` and `parA_wf` are proved and moved
+(`SafeAgents/Models/Domains/Parallel/ProductProof.lean`); `parA_waypointBeforeEnd` is false
+(`not_parAWaypointBeforeEnd`: `EventTimes` bounds the time of a component only at the end of its
+events, so inside a joint event a sub-move of the first component can go back in time and land at a
+terminal state), and its repair with `TimeInState` of the first component is proved
+(`parA_waypointBeforeEnd_of_timeInState`). Of the 8 of `Trial/Parallel/Clocks.lean`, `parC_rankLaw`
+and `parC_rates` are proved and moved (`ClocksProof.lean`); `parC_wf` is false when the first
+component has a negative rate at an instant state (`not_parCWF`), its repair with `0 ≤ Λ₁` is proved
+(`parC_wf_of_rate_nonneg`); (PE1) `parC_gac_and_add_or` is false for `ω = −1`
+(`not_parCGacAndAddOr`), its repair with `0 ≤ ω` is open; `parC_gac_terminal_right` and
+`parC_gac_decided` are proved in the trial; `parC_gac_pair_ge` and `parC_gac_pair_eq_rate_zero` stay
+open. The false claims stay as `def … : Prop` with their statements unchanged, the repairs beside
+them (ruling 112).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

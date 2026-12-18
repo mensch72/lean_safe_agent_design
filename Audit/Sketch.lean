@@ -11,6 +11,7 @@ import Trial.Models.GoalExamples
 import Trial.Models.Goals
 import Trial.Models.Humans
 import Trial.Models.Inputs
+import Trial.Parallel.Product
 import Trial.Power.Axioms.Duration
 import Trial.Power.Axioms.Findings
 import Trial.Power.Axioms.FirstIP34E

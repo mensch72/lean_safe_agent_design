@@ -48,7 +48,12 @@ Keep this file current: update it whenever the state changes, and push.
   beside them; then S3SA stopped. New: S3SH, the (C01) repairs `SMFirstTheoremIPSepC01`,
   `SMFirstTheoremIPC01` (private brief `brief-s3sh.md`). Y7 waits for them. Done: S3SE, J5 to J7 (G0
   proved, the trial claims moved to `CountTree{First,Compat,CompatTheta,Examples}.lean`; the note's
-  (CN2) claim for the second example false, repaired by `AxiomCN2Cut`); J8 next.
+  (CN2) claim for the second example false, repaired by `AxiomCN2Cut`); J8 next. Done: S3SG, the
+  open statements of `Trial/Parallel/`: 3 of `Product.lean` and 2 of `Clocks.lean` proved and moved
+  (`Parallel/ProductProof.lean`, `ClocksProof.lean`); `parA_waypointBeforeEnd`, `parC_wf` and (PE1)
+  `parC_gac_and_add_or` false, repairs beside them (the first two proved, the third open); 2 more
+  proved in the trial, 2 open (`parC_gac_pair_ge`, `parC_gac_pair_eq_rate_zero`); the trial files
+  `Relations.lean`, `TickProduct.lean`, `SemiMarkovProduct.lean` not attempted.
 - **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and

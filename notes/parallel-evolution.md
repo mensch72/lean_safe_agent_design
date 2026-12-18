@@ -802,13 +802,13 @@ in Lean; [stated] with `sorry` (rule 37); [evaluated] by the kernel over ℚ.
   inside component 1's part of a joint event no move is a waypoint (`parA_wp_joint₁`); during
   and before component 2's part every mover sees component 1 at its state before the instant
   (`parA_info_joint₂`, `parA_info_jointMid`). [Stated]: `parA_rankLaw`, `parA_timeInState`,
-  `parA_waypointBeforeEnd`, `parA_wf`.
+  `parA_waypointBeforeEnd`, `parA_wf` (wave 11: see the status paragraph at the end).
 - `Trial/Parallel/Clocks.lean`: `clockLaw`, `ClockPhase` (`idle`, `joint₁ old`, `joint₂ new`),
   `EventGameForm.parC` with joint instants; `rateAt`, `ClockLaws`, `OneMoveEvents`, `ClockForm`,
   `Persistent`, `DecidedAtOnce`. [Proved]: `discount_clockLaw`, `discount_none`,
   `parC_wp_joint₁`. [Stated]: `parC_rankLaw`, `parC_rates`, `parC_wf`, `parC_gac_terminal_right`,
   `parC_gac_pair_ge` (PE1), `parC_gac_pair_eq_rate_zero`, `parC_gac_and_add_or`,
-  `parC_gac_decided` (PE2).
+  `parC_gac_decided` (PE2) (wave 11: see the status paragraph at the end).
 - `Trial/Parallel/Relations.lean`: `lastWaypointBy`, `stateAt`, `statesAt`, `roundTime`,
   `roundEventTime`. [Proved]: `IsRound.timeInState`, `IsRound.eventTimes` (a member of the Round
   domain with a horizon has the time in the state, with `t = -T` and event times `1 - T`).
@@ -891,3 +891,22 @@ New findings:
 5. In `parC` an instant component moves before a clock, and two instants form a joint event.
 6. Not built: `Side`, `parT`, `parA_law`, `liftInfo_par`, `RoundTieExample`. Each is either no
    longer needed or would test a construction that is not the default.
+
+**Status (18 December 2026, wave 11, S3SG).** Product: `parA_rankLaw`, `parA_timeInState` and
+`parA_wf` are proved and moved verbatim to `SafeAgents/Models/Domains/Parallel/ProductProof.lean`.
+`parA_waypointBeforeEnd` is false as stated: a sub-move of component 1 that goes back in time inside
+a joint event lands at a terminal state, which is no waypoint, since `EventTimes` does not bound
+`t₁` along sub-moves; the statement is the proposition `ParAWaypointBeforeEnd`, disproved by
+`not_parAWaypointBeforeEnd` (`Trial/Parallel/Product.lean`), and the repair with `TimeInState` of
+component 1, `parA_waypointBeforeEnd_of_timeInState`, is proved (library).
+`Trial/Parallel/Product.lean` has no `sorry` left and is in the audit. Clocks: `parC_rankLaw`,
+`parC_rates` are proved and moved verbatim to `ClocksProof.lean`. `parC_wf` is false (`ParCWF`,
+`not_parCWF`): at a `joint₂` state that no idle state reaches the clock gets `Λ₁ + Λ₂`, and
+`ClockForm` leaves `Λ₁` free at instant states; the repair with `0 ≤ Λ₁`, `parC_wf_of_rate_nonneg`,
+is proved (library). `parC_gac_and_add_or` is false for `ω = −1` (`ParCGacAndAddOr`,
+`not_parCGacAndAddOr`; the weight `1/(1 − 1)` is 0 in a field); its repair with `0 ≤ ω`,
+`parC_gac_and_add_or_of_nonneg`, is open, as are `parC_gac_pair_ge` (PE1) and
+`parC_gac_pair_eq_rate_zero` [by hand above; a race induction is missing]. `parC_gac_terminal_right`
+and `parC_gac_decided` (PE2) are proved in `Trial/Parallel/Clocks.lean`; they read `gac`, so their
+place in the library is a module under `SafeAgents/Power/Axioms/`, not under `Models/`.
+`Trial/Parallel/Relations.lean`, `TickProduct.lean` and `SemiMarkovProduct.lean` were not attempted.
