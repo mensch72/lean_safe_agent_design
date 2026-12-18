@@ -1064,6 +1064,9 @@ December 2026; `notes/responsibility-bridge.md`, Section 7.2, Q2).
   depends on it, and its examples compute with (a).
 - *First needed.* Stage 4 (task 4.4).
 - *Sources.* `notes/responsibility-bridge.md`, Sections 3.3 and 7.2; register ST-16.
+- *Status (18 December 2026; task 2.3).* Still without a default. The round trip is proved for
+  every flag (`occLabels_embed_wp`, `unfold_embed_wp`, `roundTrip_renaming` in
+  `Trial/Resp/Embed.lean`), so the answer matters only at task 4.4.
 
 ---
 
@@ -1199,6 +1202,11 @@ register or in `NAMES.md` and can be revised there.
 - *First needed.* Stage 2 (trial file 2.3); Stage 4 (task 4.1).
 - *Sources.* rt-core-Q1, -D2, -M1; rt-results-VQ4, -M2; rt-note Q3; lit-resp-D8, -D13;
   brief C15, C26.
+- *Status (18 December 2026; task 2.3).* The default is applied and proved for the unfolding:
+  the view has no unary node and, for a well-formed model and a legal profile, no branch of
+  probability zero (`treeView_noUnary`, `treeView_posProb`). For the embedding, a round trip is a
+  renaming of the tree exactly when the tree has `GTree.PosProb` and `GTree.NoUnary`
+  (`roundTrip_renaming`, `roundTrip_needs`); `MinProb.T 0 1` and `DmuNeg.T` lose positions.
 
 **D8. Recall predicates.**
 - *Question.* The glossary gives one informal definition of perfect recall. May the framework
@@ -1420,6 +1428,8 @@ December 2026; `notes/two-level-models.md`, Section 6.2, H1).
   `Ix.elems_nodup`); easy to reverse by an import.
 - *First needed.* Task 2.3 (phase 2).
 - *Sources.* `notes/responsibility-bridge.md`, Sections 6, 7.2 and 9.
+- *Status (18 December 2026; task 2.3).* The default (b) is applied (`Trial/Resp/Unfold.lean`,
+  `posB` and `PosProb`, with their source; `DECISIONS.md`, Section 6).
 
 ---
 

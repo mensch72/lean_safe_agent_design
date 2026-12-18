@@ -1473,4 +1473,9 @@ Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reas
   the trial imports otherwise; each copy is a few lines. The statement that a copy agrees with the
   library's declaration is left to the first file that imports the library's module. The copies
   are trial code, not library code, and are removed by an import if the cost is accepted.
+  Applied (18 December 2026): `posB`, `PosProb`, `allPos` (of `Path.all`) and `height` in
+  `Trial/Resp/Unfold.lean`, `elems_nodup` in `Trial/Resp/Embed.lean`. `height` is a local version
+  for every scalar type (the library's is over ℚ only); in place of the decomposition of
+  `countLabel`, the trial proves the lemma it needs, `countLabel_eq_zero`, about the library's own
+  `countLabel`.
 

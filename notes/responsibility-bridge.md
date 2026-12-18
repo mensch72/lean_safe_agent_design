@@ -626,3 +626,69 @@ statements on the image, and the second for the round trip. The riskiest proof i
 9. The toy model's degree depends on the opened set: 1/6 with both opened, 0 with the robot closed
    (question C5).
 10. `Climate` dominates the build cost (74 s of 121 s).
+
+---
+
+## 10. Result (18 December 2026)
+
+Phase 2 wrote the three trial files. Each compiles with `scripts/check.sh` without `sorry` and
+without warnings, and `Trial.Resp.Unfold` and `Trial.Resp.Embed` are built as modules. The
+library was imported module by module (15 modules, those of Section 6) and not edited.
+`GTree.PosProb` is the copy of question D24, default (b). The flag wp is an argument (question
+C33), and the examples use reading (a), `wpOutcomeChild`. For every theorem named below,
+`#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`.
+
+**`Trial/Resp/Unfold.lean`.** The definitions of Section 1.1, the copies `posB`, `PosProb`,
+`height` and `allPos` with their sources, and the five statements, all proved for every model,
+opened set, profile and start state: `treeView_wf` (under `WF`, `Profile.Legal` and the label
+condition, question D8; perfect recall is not used), `treeView_leaves` (under `Profile.OnMenu`),
+`treeView_terminal` (under `WF` and `Profile.Legal`), `treeView_noUnary` and `treeView_posProb`
+(under `WF` and `Profile.Legal`). Each is an induction on the fuel of `unfold` (`unfold_wf`,
+`unfold_leaves`, `unfold_terminal`, `unfold_posB`). Also proved: `mem_occLabels`, and the toy
+model's view by the kernel (`toy_occLabels`, `toy_treeView_wf`, 18 leaves, every leaf a history,
+`noUnaryB` and `posB`).
+
+**`Trial/Resp/Embed.lean`.** The data of Section 3.2, the statements on the image, `rtSigHom`,
+`Renaming` and the round trip, all proved: `embed_wf` (under `T.WF`),
+`embed_noAbsentMindedness` (under `T.WF`), `embed_treeShaped`, `embed_ambiguityObservesState`,
+`embed_instantSubmoves`, `embed_waypointBeforeEnd_iff` (under `PosProb T`),
+`embed_isDecision_iff`, `occLabels_embed_wp` and `unfold_embed_wp` (the round trip does not
+depend on wp), `occLabels_embed_dec`, `rtSigHom_injective`, `rtOwner_compat`,
+`Renaming.noUnary_iff`, `Renaming.posProb_iff`, `Renaming.toChain`, the two lemmas on `mapO`,
+`roundTrip_renaming` (under `T.WF`, `PosProb T` and `T.NoUnary`, for every profile) and
+`roundTrip_needs`. The round trip is proved node by node (`rt_main`): a decision node keeps its
+label up to `rtSigHom`, an ambiguity or chance node is re-indexed by position in `Ix.elems`.
+`Renaming.toChain` gives one `Ctx (SigHom.id _) Reindex` step per ambiguity or chance node, lifted
+through the other nodes (`lift_family`).
+
+**`Trial/Resp/Examples.lean`.** Every statement by `decide +kernel` over ℚ. For `Throw`,
+`Shoot`, `Climate` and `MinProb.T (1/4) (3/4)`, the round trip is well formed, has as many
+positions as the tree, and at every position has the same degrees: variant 3 backward (all four
+trees) and forward (`Shoot`), variant 0 backward (`Throw`, group {j}), variant 1 backward
+(`Shoot`), variant 2 forward (`Climate`). At the image of `v6`, variant 3 backward for {i, j} is
+2, proved by rewriting with the library's `Throw.Rb_odquws_v6_ij`. Failures (question D7): the
+round trip of `MinProb.T 0 1` has 3 positions against 7, that of `DmuNeg.T` 7 against 11, and at
+the four outcomes of `DmuNeg` variant 3 backward for {i, j} is 1 in both. On the toy model's
+view, variant 3 forward at the root is 1/6 for the human and for the robot with both opened, and
+0 for the human with the robot closed (question C5).
+
+**Tests.** L13 and L15: pass (the view needs no enumeration of labels; the kernel evaluates the
+library's degrees on unfolded and embedded trees). L16 and the two directions of ruling 49: pass;
+every statement of Sections 2 and 3 is written against the core and the library as they are and
+proved. No change of the core or of the library was needed.
+
+**Deviations from Sections 1 to 6.** `height` and `allPos` sit in `Unfold.lean`, because the toy
+model's test counts leaves with `allPos`. `treeView_embed_wp` became two lemmas
+(`occLabels_embed_wp`, `unfold_embed_wp`): the two views have types that are equal only after
+unfolding, so an equation between them does not elaborate. The round trip's owner map is
+`ag ∘ (rtSigHom T ag wp).f` without a default agent. `rtSigHom` needs the helpers `decLabel`
+and `rtAct` and the lemma `occLabels_embed_dec`. `Renaming` is a proposition. The local lemmas
+`elems_length_eq` and `all_elems_iff`, the index bijection `ixEquiv`, the derivation `ctxRefl`
+and the definition `ReindexStep` are new; `Embed.lean` also has about 60 proof lemmas, among them
+the path length `plen` and `snoc_inj`. `embed_waypointBeforeEnd_iff` assumes `PosProb`, since a
+child of probability zero is reached by no move. The pointwise statement for `Climate` is left
+out.
+
+**For the main session.** No change of `lakefile.toml` or `scripts/gate.sh`. Nothing in the three
+files uses `sorry`, so `Audit/Sketch.lean` can import them once they pass the gate. Rows for
+`Trial/README.md` and the names for `NAMES.md` follow Section 1.

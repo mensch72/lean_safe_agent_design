@@ -3532,6 +3532,9 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   model whose information states are its states had to enumerate them). *Test.* A definition of
   Stage 1, not a checker, that needs a sum over all elements of a carrier; such a sum must be over a
   `Finset`.
+  Result (task 2.3, 18 December 2026): the tree view needs no enumeration: its labels are those that
+  occur from the start state (`occLabels`), and the library's degrees are evaluated on it without an
+  `Enum` of event types or information states.
 - **L14. Histories and the path law** (fixed in Stage 0; tested by the trial definitions of
   Stage 2). A history is a list of moves, `List (Move S X)`, and a move records its source state,
   event type, pre-event state, action and landing state (fields `src`, `e`, `y`, `a`, `dst`). The
@@ -3576,6 +3579,9 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   states the lookups take about 35 of the 60 s of the table, and `reachableStates` does not
   evaluate in the kernel (its sort is defined by well-founded recursion). The remedy is still to
   be tried (task 2.17).
+  Result (task 2.3, 18 December 2026): the evaluation route passes for the responsibility degrees:
+  the kernel evaluates the library's variants 0 to 3, unchanged, on unfolded and embedded trees over
+  ℚ (`Trial/Resp/Examples.lean`).
 - **L16. Views and bridges** (fixed in Stage 0; tested by the trial definitions of Stage 2). Views
   are rooted functions above the core. The tree view `treeView` unfolds a game form from a start
   state, for a set of opened movers and a profile, into the responsibility library's tree type
@@ -3595,6 +3601,13 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   Open (Stage 2, trial of task 2.3): the proofs of `TreeViewWF` and `TreeViewLeaves`, which need
   the library. The design would prove them in Stage 1; the plan keeps them in task 2.3, although
   the library is in this repository since the answer to question A1.
+  Result (task 2.3, 18 December 2026; `notes/responsibility-bridge.md`, Section 10): the first half
+  of the test does not occur. Against the library's own tree type, `TreeViewWF` is proved under the
+  model's well-formedness, the profile's legality and the label condition of the opened players
+  (question D8), without perfect recall, and `TreeViewLeaves` under the profile's menus only; so are
+  that every leaf is a whole play, that the view has no unary node and no branch of probability zero
+  (`Trial/Resp/Unfold.lean`). The comparison of the view's likelihoods with the masses of the path
+  law is the correctness of the view, left to task 4.1 by the specification; it was not run.
   Done (task 2.14, 3 December 2026): the data of the bridge type-check against GameTheory at its
   release tag, with three changes (`Trial/GameTheoryBridge.lean`, header).
   Amendment (approved in rulings 4 and 12; recorded with the batch of 9 and 10 December 2026): the
@@ -4295,6 +4308,22 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   imports the library (read and built, never edited) in place of the structural copy `TreeTarget`
   of `Trial/CoreSketch/Views.lean`, and `TreeViewWF` and `TreeViewLeaves` are stated against the
   library's own tree type.
+  Done (18 December 2026; specification and result in `notes/responsibility-bridge.md`, Sections 1
+  to 6 and 10): `Trial/Resp/Unfold.lean`, `Embed.lean`, `Examples.lean`, all proved and in the
+  audit, no change of the core or of the library, which is imported module by module (15 modules).
+  The unfolding: the five statements on the view (`treeView_wf`, `treeView_leaves`,
+  `treeView_terminal`, `treeView_noUnary`, `treeView_posProb`) for every model, opened set, profile
+  and start state. The embedding (ruling 49): the image is well formed, satisfies the label
+  condition and is tree-shaped (`embed_wf`, `embed_noAbsentMindedness`, `embed_treeShaped`); for
+  trees with `GTree.WF`, `PosProb` and `NoUnary` the round trip gives the tree back up to renaming
+  for every profile (`roundTrip_renaming`), and a round trip that is a renaming forces `PosProb` and
+  `NoUnary` (`roundTrip_needs`); it does not depend on the flag wp (question C33). A renaming is a
+  chain of the library's relabelling, map of outcomes and single re-indexings (`Renaming.toChain`);
+  the transfer of degrees along it is task 4.2. Examples over ℚ, by the kernel: the round trips of
+  `Throw`, `Shoot`, `Climate` and `MinProb.T (1/4) (3/4)` have the tree's degrees at every position
+  for variants 0 to 3; `MinProb.T 0 1` and `DmuNeg.T` lose positions (question D7); on the toy
+  model, variant 3 forward at the root is 1/6 for the human with both movers opened and 0 with the
+  robot closed (question C5). Copies of library declarations: `DECISIONS.md`, Section 6.
 - 2.4 Assistance games: the optional utility label; the AI player's belief as a conditional
   probability; the value as an expected discounted sum. Utility goals are a goal family without a
   volume, the prior over them is a probability that belongs to `CIRL`, and the human's own
