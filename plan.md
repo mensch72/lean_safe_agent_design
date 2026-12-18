@@ -4256,7 +4256,11 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   that it does not lead out of the Round domain as a predicate (`IsRound.prod`, with
   `IsRound.prod_hidden`). Still without proof: that the kernel of a round of the product is the
   product of the two kernels (`IsRound.prod_nextWaypointAt`; task 3.8 (b)). The product on the Round
-  domain as a type was not affected (`notes/model-design.md`, Sections 8.3 and 8.4).
+  domain as a type was not affected (`notes/model-design.md`, Sections 8.3 and 8.4). *Result (17
+  December 2026, wave 9):* the other open statements of the domain trial files are settled (24
+  proved and moved to the library, `gacMinOver_le_profile` false with a repair beside it;
+  `DECISIONS.md`); `IsRound.prod_nextWaypointAt` stays open, expected to fail over a semiring that
+  is not commutative.
   (e) The paper's 35 axioms as predicates on the abstract objects and the domain (task 3.8 (c)); the
   representation results Q1 to Q3 as named hypotheses (rule 8a); and the statements of the first
   theorems of Phase A: the form of GAC that (C1) to (C6) imply, the necessity statement of the IP

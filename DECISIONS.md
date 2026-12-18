@@ -2756,6 +2756,13 @@ and (S4) with `f = id` (`levelCEndGAC_tickGACForm`, `…_smGACForm`), so the res
 (`Trial/Power/LevelCEnd.lean`, 29 claims, open) are not empty. The paper's capability, which is 1 at
 a goal state where a move inside an event lands, is no witness [by hand]. The two other repairs are
 not added.
+The open statements of the domain trial files (wave 9, S3QB; task 3.8 (b)): 24 are proved and moved
+verbatim to the library (`SafeAgents/Models/RoundImage.lean`, `Domains/TickModelImage.lean`,
+`Domains/SemiMarkovModelImage.lean`, `SafeAgents/Power/Axioms/TickOps.lean`, `SemiMarkovOps.lean`,
+`TickFindingsC.lean`). `gacMinOver_le_profile` is false as stated, since its minimum reads a profile
+other than the one on the right (`not_gacMinOver_le_profile`); the repair with one profile on both
+sides is proved beside it (`gacMinOver_le_profile_same`, `BasesMin.lean`; ruling 112). Open:
+`IsRound.prod_nextWaypointAt`, expected to fail over a semiring that is not commutative.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

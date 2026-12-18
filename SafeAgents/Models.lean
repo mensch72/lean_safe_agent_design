@@ -23,3 +23,6 @@ import SafeAgents.Models.Domains.SemiMarkov
 import SafeAgents.Models.Domains.TickModel
 import SafeAgents.Models.Domains.SemiMarkovModel
 import SafeAgents.Models.Waypoints
+import SafeAgents.Models.RoundImage
+import SafeAgents.Models.Domains.TickModelImage
+import SafeAgents.Models.Domains.SemiMarkovModelImage

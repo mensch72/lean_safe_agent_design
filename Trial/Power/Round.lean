@@ -1,4 +1,5 @@
 import SafeAgents.Models.Round
+import SafeAgents.Models.RoundImage
 import SafeAgents.Models.Waypoints
 import SafeAgents.Power.Axioms.Capability
 
@@ -6,8 +7,9 @@ import SafeAgents.Power.Axioms.Capability
 # Trial: the Round domain (step 7 of the batch)
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
-file, unchanged, to `SafeAgents/Models/Round.lean`. What stays here: the theorems whose proofs are
-left as `sorry` and the examples.
+file, unchanged, to `SafeAgents/Models/Round.lean`.  Phase A (plan task 3.8 (b)) proved the five
+statements that were open here and moved them, with `RoundModel.toGame_inRoundDomain`, unchanged
+to `SafeAgents/Models/RoundImage.lean`.  What stays here: the examples.
 
 The specification is `notes/model-design.md`, Sections 8.2 and 8.3, with Section 3.3 (a
 simultaneous selection written move by move) and Section 2.11 (the durations of the image).  The
@@ -60,11 +62,11 @@ metric is defined.
   unweighted.  The record `toHumanModel` gives every mover the weight 1, and `IsRound` has the new
   clause `unitWeights` (the counted players have the weight 1), a change of its scope: a record
   with other weights is not a member.  `RoundModel.toGame_isRound` keeps its form.
-* Without proof (`sorry`; Stage 3, plan task 3.1): `RoundForm.toGame_wf`,
-  `RoundForm.toGame_waypointBeforeEnd`, `RoundForm.probAtDraws_of_isJoint` (the one open
-  obligation between `IsJoint` and the laws of the record), `RoundForm.toGame_nextWaypointAt` (the
-  correspondence at the level of the waypoint chain), `RoundModel.toGame_isRound`.
-  `RoundModel.toGame_inRoundDomain` follows from the last.
+* Proved in Phase A (plan task 3.8 (b)) and moved to `SafeAgents/Models/RoundImage.lean`:
+  `RoundForm.toGame_wf`, `RoundForm.toGame_waypointBeforeEnd`, `RoundForm.probAtDraws_of_isJoint`
+  (the obligation between `IsJoint` and the laws of the record), `RoundForm.toGame_nextWaypointAt`
+  (the correspondence at the level of the waypoint chain, by the chain rule of the conditional
+  laws), `RoundModel.toGame_isRound`; `RoundModel.toGame_inRoundDomain` follows from the last.
 * Tests by evaluation (`RoundExample`): with one human and with two humans whose actions the
   transition kernel treats differently, the path law of the image under the interpreted joint
   law, read at the state in which play ends, is the image of the step law; so it is for the
@@ -137,154 +139,6 @@ example [Semiring K] (M : RoundModel n St Ar Ah Γ K) :
     M.toWorld.toEventGameForm = M.toRoundForm.toGame ∧
       M.toWorld.importance = M.weight.map RoundState.round :=
   ⟨rfl, rfl⟩
-
-end RoundModel
-
-/-! ### Statements without proof: the map into the domain, and the correspondence -/
-
-namespace RoundForm
-
-variable {n : ℕ} {St Ar Ah K : Type} [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
-
-/-- **Statement 1.**  The image of a well-formed form is a well-formed event game form.
-
-* `n`: the number of humans
-* `St`, `Ar`, `Ah`: the paper's states, the robot's actions and the humans' actions
-* `K`: the scalars
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
-  actions, which the interpreted signature needs
-* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered semiring
-* `F`: the form of the Round domain (its image `F.toGame` is an event game form)
-* `hF`: the laws of the form (`F.WF`)
-
-The result is `F.toGame.WF`. -/
-theorem toGame_wf [Semiring K] [PartialOrder K] [IsOrderedRing K]
-    (F : RoundForm n St Ar Ah K) (hF : F.WF) : F.toGame.WF := by
-  sorry
-
-/-- **Statement 1, continued.**  Every play ends with a waypoint move.
-
-* `n`: the number of humans
-* `St`, `Ar`, `Ah`: the paper's states, the robot's actions and the humans' actions
-* `K`: the scalars
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
-  actions, which the interpreted signature needs
-* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: `K` is an ordered semiring
-* `F`: the form of the Round domain (its image `F.toGame` is an event game form)
-* `hF`: the laws of the form (`F.WF`)
-
-The result is `F.toGame.WaypointBeforeEnd`. -/
-theorem toGame_waypointBeforeEnd [Semiring K] [PartialOrder K] [IsOrderedRing K]
-    (F : RoundForm n St Ar Ah K) (hF : F.WF) : F.toGame.WaypointBeforeEnd := by
-  sorry
-
-/-- **The open obligation between `IsJoint` and the laws of the record**
-(`notes/model-design.md`, Sections 8.2 and 11.2): at every draw of a human's sub-move the
-conditional law of a joint law is a probability.
-
-* `n`: the number of humans
-* `St`, `Ar`, `Ah`: the paper's states, the robot's actions and the humans' actions
-* `K`: the scalars
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
-  actions, which the interpreted signature needs
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
-* `F`: the form of the Round domain (its image `F.toGame` is an event game form)
-* `hF`: the laws of the form (`F.WF`)
-* `ν`: the joint law of the humans' joint action at each state
-* `hν`: `ν` is a joint law of the form (`IsJoint`: a probability on joint actions at every state
-  that is not terminal)
-
-The result is `F.ProbAtDraws ν`. -/
-theorem probAtDraws_of_isJoint [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (F : RoundForm n St Ar Ah K) (hF : F.WF) {ν : St → FinDist K (List Ah)}
-    (hν : F.IsJoint ν) : F.ProbAtDraws ν := by
-  sorry
-
-/-- **Statement 4: the correspondence at the level of the waypoint chain** (plan task 3.1, point
-(f)).  The robot follows its policy and the humans a joint law.  From the start of a round at a
-state that is not terminal, the kernel of the waypoint chain of the image, with the weight of
-every move given by a weight function `δ` on laws of waiting times that gives no wait the weight
-1, is the weight of the duration 1 times the image of the paper's law of the next state.  The
-humans' part `πh` of the profile is not read: the humans are believed players.
-In a formula: `N((round s), ·) = 0` if `s` is terminal, else `δ(fixed 1) · (round)_* T(s, πr, ν)`,
-with `N` the kernel of the waypoint chain (`nextWaypointAt`) of the image under the weight
-`F.toGame.weight δ` and the policy that closes the image with the robot as the own mover
-(`closeWith`), and `T` the paper's law of the next state (`stepLaw`).
-
-* `n`: the number of humans
-* `St`, `Ar`, `Ah`: the paper's states, the robot's actions and the humans' actions
-* `K`: the scalars
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
-  actions, which the interpreted signature needs
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
-* `F`: the form of the Round domain (its image `F.toGame` is an event game form)
-* `hF`: the laws of the form (`F.WF`)
-* `δ`: the weight of a law of waiting time; a move weighs `δ` of the law of its wait
-* `hδ`: no wait weighs 1, `δ WaitLaw.none = 1`
-* `πr`: the robot's policy, a finite law of its action at each state
-* `hr`: `πr` is a policy on the robot's menu
-* `πh`: the policy of each human (not read)
-* `ν`: the joint law of the humans' joint action at each state
-* `hν`: `ν` is a joint law of the form (`IsJoint`)
-* `s`: the paper's state at which the round starts
-
-The result is that equation of finite measures on the states of the image. -/
-theorem toGame_nextWaypointAt [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (F : RoundForm n St Ar Ah K) (hF : F.WF) (δ : WaitLaw K → K) (hδ : δ WaitLaw.none = 1)
-    {πr : St → FinDist K Ar} (hr : IsPolicy F.robotMenu πr) (πh : Fin n → St → FinDist K Ah)
-    {ν : St → FinDist K (List Ah)} (hν : F.IsJoint ν) (s : St) :
-    F.toGame.nextWaypointAt (F.toGame.weight δ)
-        (F.toGame.closeWith (fun i => decide (i = RoundMover.robot)) (F.toProfile πr πh)
-          (F.toInfoPolicy ν)) (RoundState.round s)
-      = if F.terminal s then 0
-        else δ (WaitLaw.fixed 1) • ((F.stepLaw πr ν s).map RoundState.round).toFinsupp := by
-  sorry
-
-end RoundForm
-
-namespace RoundModel
-
-variable {n : ℕ} {St Ar Ah Γ K : Type} [DecidableEq St] [DecidableEq Ar] [DecidableEq Ah]
-
-/-- **Statement 3, continued: the image lies in the domain.**  The witnesses are the robot, the
-humans in their order and the number of sub-moves made.  Its clause on the laws of the record
-needs `RoundForm.probAtDraws_of_isJoint`.
-
-* `n`: the number of humans
-* `St`, `Ar`, `Ah`: the paper's states, the robot's actions and the humans' actions
-* `Γ`: the goal labels
-* `K`: the scalars
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
-  actions, which the interpreted signature needs
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
-* `M`: the model of the Round domain (as a type)
-* `hM`: the laws of `M` (`M.WF`)
-
-The result is `IsRound` of the image (`M.toWorld`, `M.toHumanModel`) with the robot, the humans
-in their order and the stage `RoundState.stage`. -/
-theorem toGame_isRound [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (M : RoundModel n St Ar Ah Γ K) (hM : M.WF) :
-    IsRound M.toWorld M.toHumanModel RoundMover.robot ((List.finRange n).map RoundMover.human)
-      RoundState.stage := by
-  sorry
-
-/-- the image of a well-formed model is a member of the Round domain.
-
-
-* `n`: the number of humans
-* `St`, `Ar`, `Ah`: the paper's states, the robot's actions and the humans' actions
-* `Γ`: the goal labels
-* `K`: the scalars
-* `[DecidableEq St]`, `[DecidableEq Ar]`, `[DecidableEq Ah]`: decidable equality of states and
-  actions, which the interpreted signature needs
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
-* `M`: the model of the Round domain (as a type)
-* `hM`: the laws of `M` (`M.WF`)
-
-The result is `InRoundDomain M.toWorld M.toHumanModel`. -/
-theorem toGame_inRoundDomain [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (M : RoundModel n St Ar Ah Γ K) (hM : M.WF) : InRoundDomain M.toWorld M.toHumanModel :=
-  ⟨_, _, _, M.toGame_isRound hM⟩
 
 end RoundModel
 

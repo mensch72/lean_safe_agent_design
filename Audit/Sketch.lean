@@ -8,10 +8,14 @@ import Trial.Measurable.Embed
 import Trial.Measurable.Form
 import Trial.Models.Discount
 import Trial.Models.GoalExamples
+import Trial.Models.Goals
+import Trial.Models.Humans
 import Trial.Models.Inputs
-import Trial.Power.Data
-import Trial.Power.Shape
 import Trial.Power.Axioms.FirstPRound
+import Trial.Power.Data
+import Trial.Power.Objects
+import Trial.Power.Round
+import Trial.Power.Shape
 import Trial.Resp.Unfold
 
 /-! Axiom audit of the trial definitions (`Trial/`), which are outside the main library: the same

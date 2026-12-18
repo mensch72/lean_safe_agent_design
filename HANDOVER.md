@@ -21,8 +21,8 @@ Keep this file current: update it whenever the state changes, and push.
   maps and the SemiMarkov statements of the levels I, P, T, L (Y1, Y5, Y7, Y8, Y11); S3RC, step
   (g), G0 on trees (J1 to J4, statements of J5 to J8); S3RD, the open claims of
   `Trial/Power/LevelCSelection.lean`; S3RE, the claims of `Trial/Power/LevelCEnd.lean` and (T4)
-  against the normalised first form (task 3.11 (e)). S3QB of wave 9 still runs.
-- **Wave 9 of Phase A** (17 December 2026; S3QB running, the rest done; private briefs
+  against the normalised first form (task 3.11 (e)).
+- **Wave 9 of Phase A** (17 December 2026; done; private briefs
   `drafts/briefs-2026-12-17/wave9-common.md` and `brief-s3qa.md` to `brief-s3qf.md`; progress
   private `drafts/task-s3qa/` to `task-s3qf/`). Six agents: S3QA, the claims of
   `Trial/Power/LevelCSelection.lean`; S3QB, the open statements of the domain trial files (`Round`,
@@ -50,9 +50,11 @@ Keep this file current: update it whenever the state changes, and push.
   (c) false as stated (`limitI_swap`), repaired beside. So task 3.11 is done, except that (T4)
   excludes the normalised first form ([by hand]). S3QG: the repaired level C (`nextLawEnd`,
   `Power/Axioms/LevelCEnd.lean`) is met on both domains (`exists_axiomsC1cC2aC3tC4tC5aEnd_Tick`,
-  `…_SM`, `LevelCEndSat.lean`); 29 claims restated with it (`Trial/Power/LevelCEnd.lean`, open). To
-  do once S3QB is done: the status lines of `TickFirstTheoremGAC`, `SMFirstTheoremGAC` (proved
-  emptily, `Trial/Power/LevelCEnd.lean`).
+  `…_SM`, `LevelCEndSat.lean`); 29 claims restated with it (`Trial/Power/LevelCEnd.lean`, open).
+  S3QB: of the domain trial files' open statements 24 are proved and moved to the library,
+  `gacMinOver_le_profile` is false (repair beside it, `BasesMin.lean`),
+  `IsRound.prod_nextWaypointAt` stays open (expected false over a semiring that is not commutative;
+  for a next wave: the disproof and the commutative repair). Wave 9 is done.
 - **Wave 8 of Phase A** (17 December 2026; private briefs `drafts/briefs-2026-12-17/wave8-common.md`
   and `brief-s3pj.md`, `brief-s3pk.md`, `brief-s3pl.md`, `brief-s3pw.md`; progress private
   `drafts/task-s3pj/` to `task-s3pw/`). Done: S3PK, X10T (`2512ef7`): the hypotheses on `L` give

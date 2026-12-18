@@ -1,5 +1,6 @@
 import SafeAgents.Axiomatics.Classical
 import SafeAgents.Power.Axioms.TickReadings
+import SafeAgents.Power.Axioms.TickFindingsC
 import Trial.Parallel.TickProduct
 import Trial.Power.TickModel
 
@@ -7,8 +8,10 @@ import Trial.Power.TickModel
 # Trial: the readings of part (e) on the Tick domain (plan task 2.20)
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
-file, unchanged, to `SafeAgents/Power/Axioms/TickReadings.lean`. What stays here: the theorems whose
-proofs are left as `sorry` and the claims (`def … : Prop`), which move once proved.
+file, unchanged, to `SafeAgents/Power/Axioms/TickReadings.lean`. What stays here: the claims
+(`def … : Prop`), which move once proved.  Phase A (plan task 3.8 (b)) proved the two theorems that
+were open here, `FindingC3StatesC1c` and `FindingC4aC3t`, and moved them unchanged to
+`SafeAgents/Power/Axioms/TickFindingsC.lean`.
 
 The specification is `notes/tick-domain.md`, Sections 1.4, 3 and 4, with rulings 56, 59, 62 and
 63.  The readings are predicates on the general objects of `Trial/Power/Objects.lean`
@@ -56,7 +59,7 @@ a theorem, without proof.
   `TickSit.EventDuration`, `TickSit.nextLaw`, `TickSit.AttainedNow`, `TickGACStep`;
   `AxiomC1cTick`, `AxiomC2aTick`, `AxiomC3Tick` (at states), `AxiomC3t` (in time),
   `AxiomC4aTick` (one dependence), `AxiomC4t` (one for each duration), `AxiomC5aTick`,
-  `TickGACForm`; `FindingC3StatesC1c` (M2), `FindingC4aC3t` (M3), `TickFirstTheoremGAC` (M4);
+  `TickGACForm`; `TickFirstTheoremGAC` (M4);
   `TickGACPowForm` (that form with `f` a power, the level below `FindingI6aPowerWC`, `TickZ2`
   and the claims of the level P).
 * Level I and P: `TickIPAt`, `AxiomI1aTick`, `AxiomI2aTick`, `AxiomI4bTick`, `AxiomI5aTick`,
@@ -75,7 +78,8 @@ a theorem, without proof.
 
 * Proved: `FindingSplitConflict` (a strictly increasing dependence with `ψ 1 < 1` puts the copy
   inside a wait above the start of the wait).
-* Stated, without proof: `FindingC3StatesC1c`, `FindingC4aC3t`.
+* Proved and moved to `SafeAgents/Power/Axioms/TickFindingsC.lean`: `FindingC3StatesC1c` (M2),
+  `FindingC4aC3t` (M3).
 * Stated as propositions (claims whose argument is a sketch or cites a theorem):
   `TickFirstTheoremGAC`, `FindingI6nI2aTick`, `FindingI6aPowerWC`, `FindingP5aExpWC`, `TickZ2`,
   `TickP8Z`.
@@ -103,33 +107,6 @@ variable {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-! ### Level C -/
 
-/-- **(M2): (C1c) and the strict part of (C3) read at states conflict on the Tick domain**.  A
-start state outside the goal whose one event, of duration 0, leads into the goal has the hitting
-time 0, as a state in the goal has.
-
-* `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
-* `C`: the capability object on the general layer (level C)
-
-The result: if `C` meets (C1c) on the Tick domain (`AxiomC1cTick`), it fails (C3) read at states
-(`AxiomC3Tick`). -/
-theorem FindingC3StatesC1c (C : GACObject K) :
-    AxiomC1cTick C → ¬ AxiomC3Tick C := by
-  sorry
-
-/-- **(M3): (C4a), one dependence for all durations, conflicts with (C3-t)**.  A state with a
-sure event of duration 0 and a state with a sure event of duration 1 to the same state of
-capability 1 have the same law of the next capability.
-
-* `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
-* `C`: the capability object on the general layer (level C)
-
-The result: if `C` meets (C4a) on the Tick domain (`AxiomC4aTick`), it fails (C3-t) (`AxiomC3t`). -/
-theorem FindingC4aC3t (C : GACObject K) :
-    AxiomC4aTick C → ¬ AxiomC3t C := by
-  sorry
-
 /-- **(M4), the first theorem at level C on the Tick domain**, as a claim: (C1c), (C2a), (C3-t),
 (C4-t) and (C5a) give the form `TickGACForm`.  The argument of the specification is a sketch and
 cites the theorem on quasi-arithmetic means (step 2 of (M4), the steps of duration 0, whose
@@ -140,7 +117,11 @@ The claim has no parameters; inside it, the named hypothesis Q1 for lotteries
 (`QuasiArithRepLottery`) comes first, then for every capability object `C` on the general layer
 over ℝ the readings (C1c), (C2a), (C3-t), (C4-t) and (C5a) on the Tick domain (`AxiomC1cTick`,
 `AxiomC2aTick`, `AxiomC3t`, `AxiomC4t`, `AxiomC5aTick`).  Its conclusion is the form of (M4),
-`TickGACForm C`. -/
+`TickGACForm C`.
+
+Status (wave 9): holds emptily, since no object meets (C1c), (C2a) and (C5a) on the Tick domain
+(`not_axiomsC1cC2aC5aTick`); proved so as `tickFirstTheoremGAC` (`Trial/Power/LevelCEnd.lean`), and
+restated with the steps read at the end of the event as `TickFirstTheoremGACEnd`. -/
 def TickFirstTheoremGAC : Prop :=
   QuasiArithRepLottery →
   ∀ (C : GACObject ℝ), AxiomC1cTick C → AxiomC2aTick C →

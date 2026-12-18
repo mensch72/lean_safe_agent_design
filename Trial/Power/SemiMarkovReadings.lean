@@ -1,4 +1,5 @@
 import SafeAgents.Power.Axioms.SemiMarkovReadings
+import SafeAgents.Power.Axioms.TickFindingsC
 import Trial.Parallel.SemiMarkovProduct
 import Trial.Power.Axioms.Parallel
 import Trial.Power.SemiMarkovModel
@@ -8,9 +9,10 @@ import Trial.Power.TickReadings
 # Trial: the readings of part (e) on the SemiMarkov domain (plan tasks 2.20 and 2.1 (b))
 
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
-file, unchanged, to `SafeAgents/Power/Axioms/SemiMarkovReadings.lean`. What stays here: the theorems
-whose proofs are left as `sorry`; the claims (`def … : Prop`), which move once proved; and the
-paper's formulas and what reads them (Phase B).
+file, unchanged, to `SafeAgents/Power/Axioms/SemiMarkovReadings.lean`. What stays here: the claims
+(`def … : Prop`), which move once proved; and the paper's formulas and what reads them (Phase B).
+Phase A (plan task 3.8 (b)) proved the two theorems that were open here, `FindingC3StatesC1cSM` and
+`FindingC4aC3tSM`, and moved them unchanged to `SafeAgents/Power/Axioms/TickFindingsC.lean`.
 
 The specification is `notes/semi-markov-domain.md`, Sections 6, 8.4, 11.4 and 11.5, with rulings
 84 and 85.  The readings are predicates on the general objects of `Trial/Power/Objects.lean`, as
@@ -40,9 +42,9 @@ T that they read.
   `Adm`, `hitTimeLaw`, `nextLaw`, `EventDuration`, `AttainedNow`, `par`, `ParAdm`,
   `startTimesLaw`, `SplitOf`); `EventGameForm.hitTimeIn` (the hitting time in the scalars).
 * Level C: `SMGACStep`, `AxiomC1cSM`, `AxiomC2aSM`, `AxiomC3SM`, `AxiomC3tSM`, `AxiomC4aSM`,
-  `AxiomC4tSM`, `AxiomC5aSM`, `SMGACForm` (with `Real.rpow`); `FindingC3StatesC1cSM`,
-  `FindingC4aC3tSM`, `SMFirstTheoremGAC` (the claim (S4)); `SMGACPowForm` (that form with `f` a
-  power, the level below the claims of the levels I and P).
+  `AxiomC4tSM`, `AxiomC5aSM`, `SMGACForm` (with `Real.rpow`); `SMFirstTheoremGAC` (the claim
+  (S4)); `SMGACPowForm` (that form with `f` a power, the level below the claims of the levels I and
+  P).
 * Levels I and P: `SMIPAt`, `AxiomI1aSM`, `AxiomI2aSM`, `AxiomI4bSM`, `AxiomI5aSM`,
   `AxiomI6aSM`, `AxiomI6nSM`, `ScaledRealisedSM`, `SMIPSumForm`, `FindingI6nI2aSM`,
   `FindingI6aPowerSM`, `AxiomI6dSM` (a sure wait of every duration, `AxiomI6D` on
@@ -66,7 +68,8 @@ T that they read.
 ## Statements
 
 * Proved: `FindingSplitConflictSM`.
-* Stated, without proof: `FindingC3StatesC1cSM`, `FindingC4aC3tSM`.
+* Proved and moved to `SafeAgents/Power/Axioms/TickFindingsC.lean`: `FindingC3StatesC1cSM`,
+  `FindingC4aC3tSM`.
 * Stated as propositions: `SMFirstTheoremGAC`, `FindingI6nI2aSM`, `FindingI6aPowerSM`,
   `FindingI6dPowerSM`, `FindingP5aExpSM`, `SMZ2`, `SMP8Z`.  Since 15 December 2026
   (`notes/phase-a-gac-ip.md`, Section 12) `FindingI6aPowerSM`, `FindingI6dPowerSM` and `SMZ2`
@@ -89,29 +92,6 @@ variable {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-! ### Level C -/
 
-/-- **(M2) on the timed part**: (C1c) and the strict part of (C3) read at states conflict.
-
-* `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
-* `C`: the capability object on the general layer (level C)
-
-The result: if `C` meets (C1c) on the timed part (`AxiomC1cSM`), it fails (C3) read at states
-(`AxiomC3SM`). -/
-theorem FindingC3StatesC1cSM (C : GACObject K) :
-    AxiomC1cSM C → ¬ AxiomC3SM C := by
-  sorry
-
-/-- **(M3) on the timed part**: (C4a) conflicts with (C3-t).
-
-* `K`: the scalars
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: `K` is an ordered field
-* `C`: the capability object on the general layer (level C)
-
-The result: if `C` meets (C4a) on the timed part (`AxiomC4aSM`), it fails (C3-t) (`AxiomC3tSM`). -/
-theorem FindingC4aC3tSM (C : GACObject K) :
-    AxiomC4aSM C → ¬ AxiomC3tSM C := by
-  sorry
-
 /-- **(S4), the first theorem at level C on the timed part**, as a claim; it needs the events of
 every duration that the domain has.  The argument [a sketch] (`notes/phase-a-gac-ip.md`,
 Section 8) applies the lottery representation to the steps of duration 0, whose values fill
@@ -123,7 +103,11 @@ The claim has no parameters; inside it, the named hypotheses Q1 for lotteries
 (`QuasiArithRepLottery`) and Q3 (`AdditiveOuter`) come first, then for every capability object
 `C` on the general layer over ℝ the readings (C1c), (C2a), (C3-t), (C4-t) and (C5a) on the timed
 part (`AxiomC1cSM`, `AxiomC2aSM`, `AxiomC3tSM`, `AxiomC4tSM`, `AxiomC5aSM`).  Its conclusion is
-the form of (S4), `SMGACForm C`. -/
+the form of (S4), `SMGACForm C`.
+
+Status (wave 9): holds emptily, since no object meets (C1c), (C2a) and (C5a) on the timed part
+(`not_axiomsC1cC2aC5aSM`); proved so as `smFirstTheoremGAC` (`Trial/Power/LevelCEnd.lean`), and
+restated with the steps read at the end of the event as `SMFirstTheoremGACEnd`. -/
 def SMFirstTheoremGAC : Prop :=
   QuasiArithRepLottery → AdditiveOuter →
   ∀ (C : GACObject ℝ), AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSM C →
