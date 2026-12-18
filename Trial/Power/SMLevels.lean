@@ -4,6 +4,8 @@ import SafeAgents.Power.Axioms.SMLevelsT
 import SafeAgents.Power.Axioms.Weighted
 import SafeAgents.Power.Axioms.SMFirstPOneClaim
 import SafeAgents.Power.Axioms.SMFirstPMeanClaim
+import SafeAgents.Power.Axioms.SMFirstPSumClaim
+import SafeAgents.Power.Axioms.SMFirstPWScaleClaim
 
 /-!
 # Trial: the first theorems of the levels I, P, T and L on the SemiMarkov domain (wave 10)
@@ -25,17 +27,18 @@ arguments (rule 8a).
 ## What is here
 
 `SMFirstTheoremPOne` was proved and moved verbatim to
-`SafeAgents/Power/Axioms/SMFirstPOneClaim.lean`, and `SMFirstTheoremPMean` and
-`SMFirstTheoremPMeanNonneg` to `SafeAgents/Power/Axioms/SMFirstPMeanClaim.lean` (wave 11, S3SH). All
-other claims are open: `SMFirstTheoremIPSep`, `SMFirstTheoremIP`, `SMFirstTheoremPSum`,
-`SMFirstTheoremPWeighted` (refuted up to (P4a) for the objects of
-`SafeAgents/Power/Axioms/SMSuffP.lean`, `not_smFirstTheoremPWeighted_of_P4a` in
-`Trial/Power/SMCounter.lean`) with the repair `SMFirstTheoremPWeightedScale`, `SMFirstTheoremTEvSC`,
-`SMFirstTheoremTEv` (expected to hold [a sketch]: unlike on the Round domain, (T8-S) forces a linear
-outer function, `linear_of_shift_logb`) and the six `SMFirstTheoremLEv…`. At levels T and L the
-compositions (T8-S), (T8-SC), (L4-SC) and (L5-S) are read with a static second component, as on the
-Round domain; the note names the race readings `AxiomT8wEv` and `AxiomL5wEv`, which stand beside
-them. -/
+`SafeAgents/Power/Axioms/SMFirstPOneClaim.lean`, `SMFirstTheoremPMean` and
+`SMFirstTheoremPMeanNonneg` to `SafeAgents/Power/Axioms/SMFirstPMeanClaim.lean`,
+`SMFirstTheoremPSum` to `SafeAgents/Power/Axioms/SMFirstPSumClaim.lean` and
+`SMFirstTheoremPWeightedScale` to `SafeAgents/Power/Axioms/SMFirstPWScaleClaim.lean` (wave 11,
+S3SH). `SMFirstTheoremIPSep` and `SMFirstTheoremIP` are false under their named hypotheses
+(`Trial/Power/SMFirstIP.lean`), with the repairs with (C01) proved. Open: `SMFirstTheoremPWeighted`
+(refuted up to (P4a) for the objects of `SafeAgents/Power/Axioms/SMSuffP.lean`,
+`not_smFirstTheoremPWeighted_of_P4a` in `Trial/Power/SMCounter.lean`), `SMFirstTheoremTEvSC` and
+`SMFirstTheoremTEv` (reduced to `SMEvRealisationClaim`, `Trial/Power/SMFirstTEv.lean`) and the six
+`SMFirstTheoremLEv…`. At levels T and L the compositions (T8-S), (T8-SC), (L4-SC) and (L5-S) are
+read with a static second component, as on the Round domain; the note names the race readings
+`AxiomT8wEv` and `AxiomL5wEv`, which stand beside them. -/
 
 namespace SafeAgents
 
@@ -89,26 +92,6 @@ def SMFirstTheoremIP : Prop :=
 
 /-! ### Level P -/
 
-/-- **The log-sum form of the aggregate on the SemiMarkov domain** (the restatement of
-`FirstTheoremPRoundSum`; `notes/phase-a-g-semimarkov.md`, Section 3.4). **Status**: [open];
-expected to hold [a sketch]: `pRound_logSum` and the shift lemma carry, the latter on the whole
-line, since under weak coverage the individual powers take every real value.
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
-and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and
-aggregate `P` over ℝ, the hypotheses are those of `SMFirstTheoremPOne` and (P3a), (P4a) and
-(P5-SC) with unit weights.
-
-The result is that proposition: under them, `P` has `SMPPLogSumForm`. -/
-def SMFirstTheoremPSum : Prop :=
-  QuasiArithRepSeq → QuasiArithRepLottery → AdditiveOuter →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I → AxiomI7SSM I →
-    AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP3aSM I P → AxiomP4aSM I P →
-    AxiomP5SCSM P →
-    SMPPLogSumForm I P
-
 /-- **The weighted log-sum form on the SemiMarkov domain** (ruling 85 (b);
 `notes/phase-a-g-semimarkov.md`, Section 3.4). **Status**: [open]; refuted up to (P4a) for the
 objects `smLdSumIP` and `smWLogSumPP` (`not_smFirstTheoremPWeighted_of_P4a`,
@@ -118,9 +101,10 @@ profiles of the same total weight, so the aggregate of `SMPPWeightedLogSumForm` 
 `sin (π Σ_h w_h)` (`PPObject.sinWeight`) meets (P1a) and (Split) for weighted players, the
 continuity in a weight and, since the total weight of a profile with unit weights is a whole number,
 every hypothesis with unit weights; it differs from the form wherever a profile of a total weight
-that is not a whole number is realised. A repair is `SMFirstTheoremPWeightedScale`. With the variant
-`AxiomP4aSMWF` (the laws of the models) in place of (P4a), the claim is false outright
-(`not_smFirstTheoremPWeightedWF`, `Trial/Power/SMCounterWF.lean`).
+that is not a whole number is realised. A repair is `SMFirstTheoremPWeightedScale`, proved
+(`SafeAgents/Power/Axioms/SMFirstPWScaleClaim.lean`, wave 11). With the variant `AxiomP4aSMWF` (the
+laws of the models) in place of (P4a), the claim is false outright (`not_smFirstTheoremPWeightedWF`,
+`Trial/Power/SMCounterWF.lean`).
 
 The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
 and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and
@@ -137,29 +121,6 @@ def SMFirstTheoremPWeighted : Prop :=
     AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP3aSM I P → AxiomP4aSM I P →
     AxiomP5SCSM P →
     Weighted.AxiomP1a (SMWPPAt I P) → Weighted.AxiomSplit (SMWPPAt I P) → AxiomPWContSM I P →
-    SMPPWeightedLogSumForm I P
-
-/-- **The weighted log-sum form with the scaling of the weights** (ruling 112, the repair of
-`SMFirstTheoremPWeighted`). **Status**: [open]; expected to hold [a sketch]: by (Split) a whole
-multiple of a profile with whole weights is a profile with unit weights, so the change under the
-scaling by `c` (`AxiomPWScaleSM`) is `−κ ld c` at whole `c`, hence at rational `c`, and with it
-the form holds at rational weights, then by the continuity in a weight.
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
-and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and
-aggregate `P` over ℝ, the hypotheses are those of `SMFirstTheoremPWeighted` and the scaling
-(`AxiomPWScaleSM`).
-
-The result is that proposition: under them, `P` has `SMPPWeightedLogSumForm`. -/
-def SMFirstTheoremPWeightedScale : Prop :=
-  QuasiArithRepSeq → QuasiArithRepLottery → AdditiveOuter →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I → AxiomI7SSM I →
-    AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP3aSM I P → AxiomP4aSM I P →
-    AxiomP5SCSM P →
-    Weighted.AxiomP1a (SMWPPAt I P) → Weighted.AxiomSplit (SMWPPAt I P) → AxiomPWContSM I P →
-    AxiomPWScaleSM I P →
     SMPPWeightedLogSumForm I P
 
 /-! ### Level T, per event -/

@@ -60,6 +60,11 @@ import SafeAgents.Power.Axioms.SMMultiRace
 import SafeAgents.Power.Axioms.SMFirstPMean
 import SafeAgents.Power.Axioms.SMSuffPMean
 import SafeAgents.Power.Axioms.SMFirstPMeanClaim
+import SafeAgents.Power.Axioms.SMFirstPSumLat
+import SafeAgents.Power.Axioms.SMFirstPSumModel
+import SafeAgents.Power.Axioms.SMFirstPWScale
+import SafeAgents.Power.Axioms.SMFirstPSumClaim
+import SafeAgents.Power.Axioms.SMFirstPWScaleClaim
 import SafeAgents.Power.Axioms.TickFirstGACGadgets
 import SafeAgents.Power.Axioms.TickFirstGAC
 import SafeAgents.Power.Axioms.LevelCRt

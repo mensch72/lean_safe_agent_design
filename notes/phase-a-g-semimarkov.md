@@ -22,7 +22,7 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | `SMFirstTheoremIP` (new): log form, (I5a) as printed | false (wave 11); repair with (C01) proved (wave 11), by static race products | 3.3 | Y6 |
 | `FindingI6aPowerSM`, `FindingI6dPowerSM` (existing) | false (wave 11; I6a given a premise [by hand]); repairs with `f` increasing [open] | 3.3 | Y6 |
 | `SMFirstTheoremPOne` (new), one counted human, and its (C01) variant | proved (wave 11), (C01) not used | 3.4 | Y7 |
-| `SMFirstTheoremPSum` (new), weighted variant beside it | expected to hold [a sketch]; (C01) and WF variants stated (wave 11), open; they need the (P4a) bystanders in models `SemiMarkovModel` | 3.4 | Y7 |
+| `SMFirstTheoremPSum` (new), weighted variant beside it | `SMFirstTheoremPSum`, `…PWeightedScale` and their (C01) and WF variants proved (wave 11), (C01) not used; whether plain (P4a) is met with the other hypotheses [open] | 3.4 | Y7 |
 | `SMFirstTheoremPMean` (new; false on the Round domain), `…PMeanNonneg`, (C01) variants | proved (wave 11), (C01) not used | 3.4 | Y7 |
 | `SMFirstTheoremTEvSC` (new): time weight `[d]` | the analysis proved (wave 11); reduced to the realisation per event [open] | 3.5 | Y9 |
 | `SMFirstTheoremTEv` (new), without (T8-SC-Ev) | the same proof as the claim above, reduced to the realisation per event [open] (wave 11) | 3.5 | Y9 |
@@ -836,6 +836,31 @@ not block them, and they are open only through the realisation, which needs a ga
 counted human whose plays carry prescribed durations and values of `P` at their states, raced
 with `SMIPC01.stat k`. Neither claim is refuted: a counter-model would have to fail the
 realisation.
+
+**Status (18 December 2026, wave 11; the log-sum forms, ruling 112).** `SMFirstTheoremPSum`,
+`SMFirstTheoremPWeightedScale` and their variants with (P4a) on the well-formed models and with
+(C01) are proved. No counter-object exists: (P4a) binds only the situations `M.sit πr πh` of the
+models `SemiMarkovModel`, but that suffices. Library
+`SafeAgents/Power/Axioms/SMFirstPSumModel.lean`: the models with one terminal state in every goal
+(`SMLat.latModel`) are well-formed and their situations admissible; by (C3t) every capability
+there is 1, so the powers are `λ ld (#goals)` and these models realise the profiles of whole goal
+counts `{λ ld j : j ≥ 1}`, with a bystander of power `λ ld k` added by `addHuman`
+(`SMLat.latAdd`, which keeps the old behaviour). (P4a) on the well-formed models gives the limit
+of `Φ = ppF I P` at those profiles (`SMLat.latLimAt`).
+`SMFirstPSumLat.lean`: the Round steps of `pRound_logSum` run with that limit at the profiles of
+whole goal counts only (`pLat_formN`, `pLat_descentAt`); (P5-SC), whose shifts by `λ ld k` reach
+such profiles from near any profile (`pLat_approx`), and the continuity of (P2a) carry the form
+to every profile in `[0, ∞)` (`pLat_dense`), then to all reals (`pLatLine_logSum`); together
+`SMLat.logSumForm`. `SMFirstPWScale.lean`: the gadget of several humans with other positive
+weights (`SMWLat.wsit`) is admissible and its capabilities do not read the weights, so every
+non-empty weighted profile with positive weights is realised (`SMWLat.realise`), those with unit
+weights also with unit weights. (Split) carries the log-sum form to whole weights, the scaling by
+a whole `q` against `{(1, 0)}` to the weights with a common denominator, and the continuity in a
+weight, one entry at a time, to all positive weights (`SMWLat.weightedForm`). The claims, with
+their statements, are in `SMFirstPSumClaim.lean` and `SMFirstPWScaleClaim.lean`. (C01) is not
+used. Whether plain (P4a), on all models, is met together with the other hypotheses is open; it
+does not bear on these claims. Also open: whether the hypotheses of `SMFirstTheoremPMeanC01` are
+met together.
 
 ## 7. Points for the user
 

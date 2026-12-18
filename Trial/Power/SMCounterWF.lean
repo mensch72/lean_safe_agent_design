@@ -1,5 +1,6 @@
 import SafeAgents.Power.Axioms.SMSuffP4
 import Trial.Power.SMCounter
+import SafeAgents.Power.Axioms.SMFirstPWScaleClaim
 
 /-!
 # Trial: the weighted log-sum form with (P4a) on well-formed models (wave 11)
@@ -9,6 +10,8 @@ The variants of `SMFirstTheoremPWeighted` and `SMFirstTheoremPWeightedScale`
 (`AxiomP4aSMWF`, `SafeAgents/Power/Axioms/SMLevelsWF.lean`) in place of `AxiomP4aSM`. The variant
 asks less of the aggregate, so each variant of a claim gives the claim
 (`smFirstTheoremPWeighted_of_WF`, `smFirstTheoremPWeightedScale_of_WF`).
+`SMFirstTheoremPWeightedScale` and `SMFirstTheoremPWeightedScaleWF` were proved and moved verbatim
+to `SafeAgents/Power/Axioms/SMFirstPWScaleClaim.lean` (wave 11, S3SH).
 
 `SMFirstTheoremPWeightedWF` is refuted outright, given the named hypotheses Q1 and Q3
 (`not_smFirstTheoremPWeightedWF`): the objects `levelCEndGAC 1`, `smLdSumIP (levelCEndGAC 1) 1`
@@ -122,27 +125,6 @@ theorem not_smFirstTheoremPWeightedWF (hQ1 : QuasiArithRepSeq) (hQL : QuasiArith
     (smWLogSumPP_axiomP4aSMWF one_pos) (smWLogSumPP_axiomP5SC zero_le_one) w1 ws wc 1
     (smWPPAt_witness 1 1 _ one_pos) (smWPPAt_witness 1 1 _ two_pos)
     (smWPPAt_witness 1 1 _ (by norm_num))
-
-/-- **The weighted log-sum form with the scaling of the weights, with (P4a) on well-formed
-models** (ruling 112, a variant of `SMFirstTheoremPWeightedScale`). **Status**: [open]; expected
-to hold [a sketch], as `SMFirstTheoremPWeightedScale`, whose proof sketch does not read (P4a).
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
-and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and
-aggregate `P` over ℝ, the hypotheses are those of `SMFirstTheoremPWeightedScale` with
-`AxiomP4aSMWF` in place of `AxiomP4aSM`.
-
-The result is that proposition: under them, `P` has `SMPPWeightedLogSumForm`. -/
-def SMFirstTheoremPWeightedScaleWF : Prop :=
-  QuasiArithRepSeq → QuasiArithRepLottery → AdditiveOuter →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I → AxiomI7SSM I →
-    AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP3aSM I P → AxiomP4aSMWF I P →
-    AxiomP5SCSM P →
-    Weighted.AxiomP1a (SMWPPAt I P) → Weighted.AxiomSplit (SMWPPAt I P) → AxiomPWContSM I P →
-    AxiomPWScaleSM I P →
-    SMPPWeightedLogSumForm I P
 
 /-- **The variant gives the claim** [proved]: (P4a) gives (P4a) with the laws of the models
 (`axiomP4aSMWF_of_axiomP4aSM`).

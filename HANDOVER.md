@@ -63,21 +63,24 @@ Keep this file current: update it whenever the state changes, and push.
   met). S3SE on Y9 (level T per event), done: the analysis proved (`SMFirstTEvCore.lean`,
   `SMFirstTEvForm.lean`, `SMFirstTEv.lean`); `SMFirstTheoremTEv` and `…TEvSC` reduced to one open
   statement, `SMEvRealisationClaim` (`Trial/Power/SMFirstTEv.lean`; a gadget with prescribed
-  durations and values of `P` along a play), no P-level form and no (P4a) used; S3SH resumed (round
-  4) on `SMFirstTheoremPSum`, `…PWeightedScale` and (P4a); S3SG round 4 on the 14 open `parA`
-  statements, done: 10 false by one counter-model (`parSGStuckCounter`,
-  `Trial/Parallel/StuckEvent.lean`: a component ends inside an event at a terminal state, the
-  product stops), closed claims with disproofs, repairs with `WaypointBeforeEnd` of both components
-  beside them (open); `parA_static_cap` (both), `parA_sync_round`, `parA_sync_gac` open. A
-  usage-limit stop at about 11:00 UTC; the three running agents were resumed after the reset at
-  11:10 UTC. Done: S3SE, J5 to J7 (G0 proved, the trial claims moved to
-  `CountTree{First,Compat,CompatTheta,Examples}.lean`; the note's (CN2) claim for the second example
-  false, repaired by `AxiomCN2Cut`); J8 done (S3SE: G1 on acyclic graphs, `firstTheoremCountGraph`,
-  `firstTheoremCountGraphN2`; B4, `stateGoalCountFailsREC`; (CN3) and continuity read on one model
-  beside the old ones, `CountTreeCutReadings.lean`); J9 and J10 done (S3SE: G2 with the shape of
-  (W2) as an axiom, `firstTheoremCountWeighted`; G3 on the rule of a state,
-  `firstTheoremCountDuration`; the per-state reading fails the split; open: SemiMarkov models with
-  durations). G2 from count axioms (S3SE, ruling 112): false when they are read on triples
+  durations and values of `P` along a play), no P-level form and no (P4a) used; S3SH round 4, done:
+  `SMFirstTheoremPSum`, `…PWeightedScale` and their WF and (C01) variants proved and moved
+  (`SMFirstPSumClaim.lean`, `SMFirstPWScaleClaim.lean`; models with one terminal state per goal
+  realise the profiles of whole goal counts, bystanders by `addHuman`; (C01) not used); open:
+  whether plain (P4a) is met with the other hypotheses (else the two hold emptily; the hypotheses of
+  the WF variant of PSum are met); S3SG round 4 on the 14 open `parA` statements, done: 10 false by
+  one counter-model (`parSGStuckCounter`, `Trial/Parallel/StuckEvent.lean`: a component ends inside
+  an event at a terminal state, the product stops), closed claims with disproofs, repairs with
+  `WaypointBeforeEnd` of both components beside them (open); `parA_static_cap` (both),
+  `parA_sync_round`, `parA_sync_gac` open. A usage-limit stop at about 11:00 UTC; the three running
+  agents were resumed after the reset at 11:10 UTC. Done: S3SE, J5 to J7 (G0 proved, the trial
+  claims moved to `CountTree{First,Compat,CompatTheta,Examples}.lean`; the note's (CN2) claim for
+  the second example false, repaired by `AxiomCN2Cut`); J8 done (S3SE: G1 on acyclic graphs,
+  `firstTheoremCountGraph`, `firstTheoremCountGraphN2`; B4, `stateGoalCountFailsREC`; (CN3) and
+  continuity read on one model beside the old ones, `CountTreeCutReadings.lean`); J9 and J10 done
+  (S3SE: G2 with the shape of (W2) as an axiom, `firstTheoremCountWeighted`; G3 on the rule of a
+  state, `firstTheoremCountDuration`; the per-state reading fails the split; open: SemiMarkov models
+  with durations). G2 from count axioms (S3SE, ruling 112): false when they are read on triples
   (`not_firstTheoremCountWeightedAx`, counter-object `n2WeightPlusCount`); with the compatibility at
   every mass proved, (CW4) and (CW6) not needed (`firstTheoremCountWeightedAll`,
   `CountWeightedAll.lean`); S3SE stopped. Done: S3SG, the open statements of `Trial/Parallel/`: 3 of

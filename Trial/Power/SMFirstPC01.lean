@@ -2,6 +2,8 @@ import Trial.Power.SMLevels
 import SafeAgents.Power.Axioms.SMFirstIP
 import SafeAgents.Power.Axioms.SMFirstPOneClaim
 import SafeAgents.Power.Axioms.SMFirstPMeanClaim
+import SafeAgents.Power.Axioms.SMFirstPSumClaim
+import SafeAgents.Power.Axioms.SMFirstPWScaleClaim
 
 /-!
 # Trial: the first theorems of the level P on the SemiMarkov domain with (C01) (wave 11)
@@ -16,57 +18,15 @@ capability in `[0, 1]` on the whole domain) of `SMFirstTheoremPOne`, `SMFirstThe
 `SafeAgents/Power/Axioms/SMFirstPOneClaim.lean`; (C01) is not used).  `SMFirstTheoremPMeanC01`
 and `SMFirstTheoremPMeanNonnegC01` are proved, with `SMFirstTheoremPMean` and
 `SMFirstTheoremPMeanNonneg` (`SafeAgents/Power/Axioms/SMFirstPMeanClaim.lean`, wave 11; (C01) is
-not used).  The others are open, as the claims.  The leak `SMLeak.leakC`, which refutes the first
-theorems of the level I, does not reach these conclusions: they relate the aggregate to the
-realised individual powers, not to the capabilities.  The library has realisations of profiles
-of several humans by static race products (`SMMulti.multiPair`); `SMFirstTheoremPSum` and the
-weighted claim need in addition the bystanders of (P4a), which speaks of the situations of models
-`SemiMarkovModel` only.
+not used).  `SMFirstTheoremPSumC01` and `SMFirstTheoremPWeightedScaleC01` are proved, with
+`SMFirstTheoremPSum` and `SMFirstTheoremPWeightedScale`
+(`SafeAgents/Power/Axioms/SMFirstPSumClaim.lean` and `SMFirstPWScaleClaim.lean`, wave 11; (C01)
+is not used).  The leak `SMLeak.leakC`, which refutes the first theorems of the level I, does not
+reach these conclusions: they relate the aggregate to the realised individual powers, not to the
+capabilities.
 -/
 
 namespace SafeAgents
-
-/-- **The log-sum form of the aggregate, with (C01)** (ruling 112, a variant of
-`SMFirstTheoremPSum`). **Status**: [open]; follows from `SMFirstTheoremPSum`
-(`smFirstTheoremPSumC01_of`); a proof needs realisations of several humans and the bystanders
-of (P4a).
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
-and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and
-aggregate `P` over ℝ, the hypotheses are those of `SMFirstTheoremPSum` and (C01).
-
-The result is that proposition: under them, `P` has `SMPPLogSumForm`. -/
-def SMFirstTheoremPSumC01 : Prop :=
-  QuasiArithRepSeq → QuasiArithRepLottery → AdditiveOuter →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomC01SM C →
-    AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I → AxiomI7SSM I →
-    AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP3aSM I P → AxiomP4aSM I P →
-    AxiomP5SCSM P →
-    SMPPLogSumForm I P
-
-/-- **The weighted log-sum form with the scaling of the weights, with (C01)** (ruling 112, a
-variant of `SMFirstTheoremPWeightedScale`). **Status**: [open]; follows from
-`SMFirstTheoremPWeightedScale` (`smFirstTheoremPWeightedScaleC01_of`); a proof needs
-realisations of several humans and the bystanders of (P4a).
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
-and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I` and
-aggregate `P` over ℝ, the hypotheses are those of `SMFirstTheoremPWeightedScale` and (C01).
-
-The result is that proposition: under them, `P` has `SMPPWeightedLogSumForm`. -/
-def SMFirstTheoremPWeightedScaleC01 : Prop :=
-  QuasiArithRepSeq → QuasiArithRepLottery → AdditiveOuter →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomC01SM C →
-    AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I → AxiomI7SSM I →
-    AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP3aSM I P → AxiomP4aSM I P →
-    AxiomP5SCSM P →
-    Weighted.AxiomP1a (SMWPPAt I P) → Weighted.AxiomSplit (SMWPPAt I P) → AxiomPWContSM I P →
-    AxiomPWScaleSM I P →
-    SMPPWeightedLogSumForm I P
 
 /-- `SMFirstTheoremPOneC01` follows from `SMFirstTheoremPOne` [proved]: it adds a hypothesis.
 

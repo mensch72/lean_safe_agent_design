@@ -3079,6 +3079,21 @@ components and are open. `parA_static_cap` (both domains), `parA_sync_round` and
 stay open. Weak coverage at `parFreshStart`, a field of `TickSit.ParAdm`, is therefore not given
 by goal persistence alone; the docstrings that said so are corrected.
 
+**Wave 11, S3SH round 4 (18 December 2026): the log-sum claims of the level P on the SemiMarkov
+domain proved.** `SMFirstTheoremPSum`, `SMFirstTheoremPWeightedScale` and their variants with
+(P4a) on the well-formed models and with (C01) are proved and moved verbatim to
+`SafeAgents/Power/Axioms/SMFirstPSumClaim.lean` and `SMFirstPWScaleClaim.lean`. (P4a) speaks only
+of the situations of models `SemiMarkovModel`, and that suffices: the models with one terminal
+state per goal (`SMLat.latModel`) are well-formed, every capability there is 1 by (C3t), so they
+realise the profiles `{λ ld j : j ≥ 1}`, with bystanders added by `addHuman` (`SMLat.latAdd`).
+The Round steps run at these profiles only, and (P5-SC) with the continuity of (P2a) carries the
+form to every profile (`SMLat.logSumForm`). The weighted case realises every weighted profile
+with positive weights by a gadget whose capabilities do not read the weights (`SMWLat.realise`),
+then uses (Split), the scaling and the continuity in a weight (`SMWLat.weightedForm`). (C01) is not
+used. Open: whether plain (P4a), on all models, is met together with the other hypotheses; if
+not, `SMFirstTheoremPSum` and `SMFirstTheoremPWeightedScale` hold only emptily, while the
+hypotheses of `SMFirstTheoremPSumWF` are met (`exists_axiomsPSumWF`).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
