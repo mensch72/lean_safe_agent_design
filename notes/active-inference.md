@@ -357,3 +357,88 @@ phase 2. The questions without a default are registered as C41 (I1) and C42 (I2)
 `notes/normative-parameters.md`, Section 6. References to "Stage 9.1" and "Stage 9.3" were
 corrected to tasks 9.1 and 9.3. The citations of `SafeAgents/Metrics/Goals.lean` here and in the
 trial will follow the batch move of task 2.18.
+
+---
+
+## 8. Result (phase 2, 19 December 2026)
+
+**Files.** `Trial/Mind/Inference.lean`: 926 lines, no `sorry`, no warning (13 s). It imports
+`Trial.Mind.Belief` and `Mathlib.Analysis.SpecialFunctions.Log.Base` (for `Real.logb`; it
+imports `Log.Basic`), and neither `Open.lean` nor an open file. `Trial/Mind/InferenceOpen.lean`:
+65 lines, imports `Open.lean` and `Inference.lean`; one `sorry`, the statement
+`sophFixed_eq_linear`, from which `sophFixed_eq_linear_efeCost` is derived. Both files are
+untracked in the public tree.
+
+**Tests.**
+
+| Test | Result | Declarations |
+|---|---|---|
+| T1 | pass | `endBefore`, `obsLaw`, `predLand`, `predObs`; `obsLaw_update`; `obsLaw_mass` (from `nextOwn_mass_add_endBefore`) |
+| T2 | pass | `fwdGo_append`, `fwdMass_snoc`, `beliefUpdate_mass`, `bayesFilter_snoc` (no recall); example: `filter_snoc`, `filter_snoc₂` |
+| T3 | pass | `riskWith`, `entWith`, `efeCost` generic in `lg`; `riskList_eq`, `entList_eq`, `efeCost_list`; example: `costs` |
+| T4 | pass | example: `soph_start` (2 and 4), `soph_choice` (look, then the door shown) |
+| T5 | pass (statement and instance) | `sophFixed_eq_linear` stated (`sorry`); example: `sophFixed_eq_linear_start`, both sides 4 |
+| T6 | pass | `sophProfile_readsInfo` (from `lift_readsInfo`) |
+| T7 | pass | example: `classical_three` (2, 4, 3), `sophFixed_four` (4, and 3 < 4) |
+| T8 | pass for the table; costs over ℝ not derived | `lg2_table`; `lg2_logb`: the table is `Real.logb 2` on 2^k and 2^−k for k ≤ 10, through the cast |
+| T9 | pass | no statement splits cases on, or injects, the action or the information type; `fixedAug`, `efeMoveCost` and `sophProfile` test the owner of the event |
+
+**The kernel's numbers.** All equal the hand computations of Section 1.3; the note needed no
+correction.
+
+1. The filter: at the start 1/2 on each door (`filter_start`); after looking and the bit b,
+   certainty of door b (`filter_look`); after resting, 1/2 on each door (`filter_rest`); the
+   forward masses at both records are non-zero (`fwd_mass_ne_zero`), so `bayesFilter_snoc`
+   applies there (`filter_snoc`, `filter_snoc₂`). The filter is computed through `filterList` and
+   `filterList_toFinsupp` (semiring forms, as `bayesFilter_apply`).
+2. Costs: look 1, rest 2; after looking, the door shown 1 and the other 5; after resting, 2 and
+   2; collecting 0. `soph` with `efeArgmin` (tie rule: the first of the least), fuel 2: look 2,
+   rest 4; the rule looks and then opens the door shown.
+3. `classicalEFE` with T = 3: "look, open the door shown" 2, "rest, open door 0" 4, "look, open
+   door 0" 3; `sophFixed` of "look, open door 0": 4.
+4. The instance of `sophFixed_eq_linear` at the start: 4 = 4, at fuel 4 (the rank of the start
+   is 5; fuel 2 gives the same value).
+5. Risk against 1/2 on "found" and 1/8 on "not found": 1 for certainty of "found", 1 for a fair
+   chance (`risk_certain_fair`).
+
+**Deviations from the specification.**
+
+1. Names: `update` and `update_mass` are `beliefUpdate` and `beliefUpdate_mass`; `classical` is
+   `classicalEFE`; new helpers `landAfter` (the law of the landing state after r's next action)
+   and `obsAt`. The example's namespace is `SafeAgents.Mind.TwoDoors` (proposed: `Mind.EFE`).
+2. `soph`, `sophFixed` and `sophProfile` take a cost function of the belief, the label and the
+   action, with values in a module, not `lg` and p̃; the EFE is the case
+   `fun β l a => efeCost σ r lg p̃ β l.1 a`. `sophFixed` takes the fixed policy as a function of
+   the record and the label.
+3. Computing forms in a semiring with `Inv` (`filterList`, `obsList`, `predLandList`,
+   `predObsList`, `landList`, `obsAtList`, `efeCostList`, `sophList`, `classicalList`), each with
+   an agreement lemma, so that the kernel evaluates ℚ without `Field ℚ`.
+4. For the open statement: `fixedAug` (the fixed policy as a state policy of `withRecord`),
+   `augActValue` (the value of r's move under `Staged.linear` there, factor 1, continuation 0),
+   `efeMoveCost` with `efeMoveCostList` and `efeMoveCost_list`. `sophFixed_eq_linear` is stated
+   for any cost, with `G.WF`, σ legal at the draws, the policy on the menus, non-zero forward
+   mass, and the fuel hypothesis `rank x₀ ≤ n + 1 + rec.length`.
+5. The ℝ form stops at the table (Section 5.4, item 4). Deriving `efeCostReal` at `Real.logb 2`
+   needs the game over ℝ (its weights mapped through the cast) and lemmas that `nextOwn`,
+   `endBefore`, the filter and the cost commute with the cast: more than a few lemmas. The gap
+   is recorded here.
+6. The import is `Log.Base`, not `Log.Basic`.
+
+**Findings for Checkpoint 2.**
+
+1. The identity of T5 does not depend on the EFE: it is stated for any cost of the belief, the
+   label and the action. The route sketched in `InferenceOpen.lean` uses `bayesFilter_snoc` and
+   `beliefUpdate_mass` (both proved here) and a decomposition of the linear value at r's next
+   move, but not the filter theorem of task 5.2. If the route closes, the statement can leave
+   the open file. It has not been carried out.
+2. The fuel of `soph` must cover the rest of the play. A bound on the rank of the start minus the
+   length of the record suffices. A bound on the ranks of the filter's support would not, since
+   the rank law bounds the source states of moves and not their pre-event states.
+3. Finding 6 of Section 7 holds on the example by the kernel: classical 3 against sophisticated
+   4 for "look, open door 0".
+4. Kernel practice: `∀ b : Fin 2` over an equality of lists of pairs found no `Decidable`
+   instance, while `∀ b : Fin 2` over ≠ on ℚ or an equality of lists of ℚ did;
+   `fin_cases b <;> decide +kernel` serves.
+
+**Left undone.** The proof of `sophFixed_eq_linear`; the costs of the example over ℝ; an example
+of `efeSoftmax` (over ℝ, which the kernel cannot evaluate).

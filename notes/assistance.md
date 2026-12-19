@@ -356,3 +356,76 @@ phase 2. The questions without a default are registered as C39 (A1) and C40 (A2)
 `notes/questions.md`; the normative parameters of Section 5.3 are recorded as pending entries in
 `notes/normative-parameters.md`, Section 6. The citations of `SafeAgents/Metrics/Goals.lean` here
 and in the trial will follow the batch move of task 2.18.
+
+---
+
+## 8. Result (phase 2, 19 December 2026)
+
+**Files.** `Trial/Mind/Assist.lean`: 624 lines, no `sorry`, no warning (17 s, peak 7.0 GB, of
+which about 6.6 GB are the imports). It imports `Trial.Mind.Belief`, `Trial.Models.Humans` and
+`SafeAgents.Metrics.Goals` (for `gac` and `gacBelow`; it moves with task 2.18), and neither
+`Open.lean` nor an open file. `Trial/Mind/AssistOpen.lean`: 49 lines, imports `Assist.lean` and
+`Open.lean`; no `sorry` of its own. Its two theorems are proved from `bayesFilter_isPosterior`
+and `belief_eq_bayesFilter`, which rest on the two statements of task 5.2. Both files are
+untracked in the public tree. The four new files of tasks 2.4 and 2.7 import together without a
+clash of names.
+
+**Tests.**
+
+| Test | Result | Declarations |
+|---|---|---|
+| T1 | pass | `UtilityMeaning`, `GoalFamily.utility`; the `example` with `H.WF G id`; example: `H_wf` |
+| T2 | pass | `actualMeaning` reads reward, factor and weight from `U (actual m.dst)`; the form has no rate; the example's `util` has the weights 9/10 and 1/2 |
+| T3 | pass | `utilValue_ofReach` (`rfl`), `gac_eq_utilValue` |
+| T4 | pass | `utilStaged_local`, `utilValue_eq_staged`, `assistStaged_local`, `assistValue_eq_util`, `assistValue_start` |
+| T5 | pass | `actual` is a function on the states; `DrawsHypothesis` (example: `draws`), `DrawsPrior` (example: `drawsPrior`) |
+| T6 | pass | `utilBelief_update`, `utilBelief_apply`, `IsPosterior.map` (over a semiring); `utilBelief_isPosterior`, `utilBelief_eq_atLabel` in the open file; example: `belief_after_word` |
+| T7 | pass | `actualPolicy_readsInfo` under `SeenByBelieved`; example: `seen`, `pol_readsInfo` |
+| T8 | pass | no statement splits cases on, or injects, the action or the information type; in the example only the model's definition `drinkOf` (the drink an action brings) matches on actions |
+| T9 | pass | `ceiling`: 53/100 against 1023/2500 |
+| T10 | pass | `values_nine`, `q_values`, `proc_follows_word`, `values_same`, `proc_same` |
+
+**The kernel's numbers.** All equal the hand computations of Section 1.3; the note needed no
+correction.
+
+1. `game_wf` (by `wfB_iff`), `H_wf`, `hPol_legal`, `pol_legal`, `assist_wf`.
+2. The belief after either word: 3/4 for the utility the word names (`belief_after_word`, by
+   `utilBelief_apply`). The forward weights equal `recordJoint` at every state for the label
+   after "coffee" (`fwd_eq_recordJoint_here`: the identity under `utilBelief_isPosterior`, an
+   instance, not a proof).
+3. The nine values (weights 9/10 and 1/2), in the order tea/coffee/ask after "tea" times the same
+   after "coffee": 81/200, 159/400, 1023/2500, 53/400, 1/8, 1367/10000, 3551/10000, 869/2500,
+   3593/10000. The best is "tea after 'tea', ask after 'coffee'", 1023/2500.
+4. The action values at the filter: after "coffee" 9/40, 3/8, 69/250; after "tea" 27/40, 1/8,
+   289/500. The procedure follows the word (`proc_follows_word`), worth 159/400. The filter
+   weighted by the principal's weights (3/8, 5/8), which gives back "ask", is a hand computation
+   and not in the file.
+5. One weight 9/10: 81/200, 243/400, 3159/5000, 81/400, 81/200, 4293/10000, 4293/10000,
+   3159/5000, 6561/10000; the best is "always ask", and the procedure asks after either word.
+6. The state-wise optimum (`withChoice` with `max`): 53/100.
+
+**Deviations from the specification.**
+
+1. The example's namespace is `SafeAgents.Mind.TeaCoffee` (proposed: `Mind.Assist`).
+2. Added: `filterQ`, the computing form of `beliefQ` at the filter (a semiring with division, so
+   that the kernel evaluates ℚ without `Field ℚ`), with `beliefQ_bayesFilter`; `bestOf`,
+   `tieFirst`; `utilBelief_apply`. `assistProc` is defined on `filterQ`; `beliefQ_bayesFilter`
+   says that this is `beliefQ` at the filter.
+3. `DrawsPrior` is checked for one policy (`pol .tea .ask`). The draw at the start is a chance
+   move and the same under every policy, but no lemma states this in general.
+4. `utility_record_wf` is an anonymous `example`, as Section 1.1 allows.
+
+**Findings for Checkpoint 2.**
+
+1. Findings 1, 2, 5 and 6 of Section 7 are confirmed on the example by the kernel; for finding 6:
+   1023/2500 at the start against 159/400 for the procedure at the filter with two weights, and
+   agreement ("always ask") with one weight. Question C40 (A2) stands as registered.
+2. `IsPosterior.map` holds over a semiring, so the belief about the utility inherits the
+   posterior property of the filter with no order hypothesis. The open part of task 2.4 is
+   exactly the open part of task 5.2: no new statement was needed.
+3. Kernel practice: `IsProb` and equalities of ℚ-valued lists need `decide +kernel` (plain
+   `decide` gets stuck on `Rat`); an equality of `FinDist`s is checked on `entries`, since
+   `FinDist` has no decidable equality.
+
+**Left undone.** Nothing of Sections 1.1 to 1.3, apart from the weighted filter of item 4 of
+Section 1.3, which stays a hand computation.

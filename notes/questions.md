@@ -1176,6 +1176,8 @@ December 2026; `notes/mind.md`, Section 7.2, M1).
   trial of task 2.4 depends on the answer.
 - *First needed.* Stage 5 (task 5.3).
 - *Sources.* plan decision 6, Section 5.5; `notes/assistance.md`, Sections 5.2 and 7 (finding 2).
+- *Status (19 December 2026; task 2.4).* The trial takes (a): `utilValue_ofReach` (by `rfl`) and
+  `gac_eq_utilValue` (at a state outside the goal), in `Trial/Mind/Assist.lean`.
 
 **C40. Which value does the assisting AI player's decision rule use at a later decision point,
 when utility goals discount differently?** (asked 18 December 2026; `notes/assistance.md`,
@@ -1195,6 +1197,10 @@ Section 5.2, A2).
 - *First needed.* Stage 5 (task 5.3).
 - *Sources.* plan Section 5.7, task 5.3; ruling 21; `notes/assistance.md`, Sections 1.3, 5.2 and
   7 (finding 6).
+- *Status (19 December 2026; task 2.4).* The numbers are confirmed by the kernel on the example
+  (`values_nine`, `q_values`, `proc_follows_word`, `values_same`, `proc_same` in
+  `Trial/Mind/Assist.lean`): with two weights 1023/2500 at the start against 159/400 for the
+  procedure at the filter; with one weight both give "always ask" (6561/10000).
 
 **C41. What does the end of the play cost in the expected free energy?** (asked 18 December
 2026; `notes/active-inference.md`, Section 5.2, I1).

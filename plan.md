@@ -4385,6 +4385,17 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   probability; the value as an expected discounted sum. Utility goals are a goal family without a
   volume, the prior over them is a probability that belongs to `CIRL`, and the human's own
   discounting is part of the utility goal (ruling 21).
+  Done (19 December 2026; specification and result in `notes/assistance.md`):
+  `Trial/Mind/Assist.lean`, all proved, in the audit; `Trial/Mind/AssistOpen.lean` holds two
+  theorems proved from the statements of task 5.2. No change of the core or of a trial file. Utility
+  goals are a `GoalFamily` whose meaning carries the reward, the factor and the principal's own
+  weight of each move, with no volume; the assistance value is a local linear staged recursion; a
+  reach goal is the special case below the start state (`gac_eq_utilValue`; at a start state inside
+  the goal, question C39); the belief about the utility is the image of the filter of task 2.5 and
+  does not read the AI player's own policy. On the example (tea or coffee, over ℚ, by the kernel)
+  the principal's own discounting changes the assisting policy, and with two weights the optimum of
+  the value at the start (1023/2500) and the procedure at the filter (159/400) differ (question
+  C40).
 - 2.5 World-model updating in the sense of belief updating (Section 5.7): an AI player's memory
   and Bayes filter; model hypotheses ϑ chosen by an initial chance or ambiguity move.
   Done (18 December 2026; specification and result in `notes/mind.md`, with tasks 2.6 and 2.10):
@@ -4408,6 +4419,18 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   `Open.lean`), checked on an instance by the kernel.
 - 2.7 Active inference: expected free energy (risk plus ambiguity) of a policy in an agent's own
   model; the sophisticated-inference recursion on reachable beliefs.
+  Done (19 December 2026; specification and result in `notes/active-inference.md`):
+  `Trial/Mind/Inference.lean`, all proved, in the audit; `Trial/Mind/InferenceOpen.lean` holds the
+  statement that the sophisticated EFE of a fixed policy is a linear value on the record
+  augmentation (`sophFixed_eq_linear`, for any cost; checked on the example). No change of the core
+  or of a trial file. Observations are the agent's next labels (decision 12); the risk and ambiguity
+  terms are written for a logarithm parameter, the Shannon quantities at `Real.log`; the
+  sophisticated recursion runs on records, since an EFE rule needs action values at a belief, which
+  no act stage of `Staged` sees; with the pre-event state as the hidden state the ambiguity term
+  vanishes, so the hidden state is the landing state. On the example (two doors, over ℚ, base-2
+  logarithm by a table that equals `Real.logb 2` on the powers of 2 that occur) the classical EFE of
+  a policy is smaller than its sophisticated EFE (3 against 4); the costs over ℝ are not derived.
+  Questions C41 and C42.
 - 2.8 Extension point B: the set-valued recursion with explicit stages (state; drawn event type
   and pre-event state; action), as an instance of the generic recursion of task 1.9;
   self-supporting families; how an aspiration crosses the events of other players (signatures

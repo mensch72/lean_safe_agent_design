@@ -5,8 +5,10 @@ import Trial.Examples.Grid
 import Trial.Levels.Hierarchy
 import Trial.Levels.Revision
 import Trial.Mind.Belief
+import Trial.Mind.Assist
 import Trial.Mind.Code
 import Trial.Mind.Embedded
+import Trial.Mind.Inference
 import Trial.Models.Discount
 import Trial.Models.Inputs
 import Trial.Power.Data
