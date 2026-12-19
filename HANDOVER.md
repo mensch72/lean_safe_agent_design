@@ -15,6 +15,17 @@ Keep this file current: update it whenever the state changes, and push.
   before work, commit and push to `main` directly, no other branch. The old branches stay, unused.
   The public repository's default branch on GitHub is still `claude/sweet-gates-o2r9qv` (a
   setting only the user changes).
+- **Running (19 December 2026, from about 10:50 UTC): the port of task 2.15 onto `main`** (the
+  user: "contribute your original work but don't contradict anything from the other session. if
+  in doubt, ask me"). One background agent; brief private
+  `drafts/briefs-2026-12-19/brief-port-2.15.md`, progress `drafts/task-2.15-port/PROGRESS.md`.
+  The branch's `Trial/Levels/Revision.lean` compiles on `main` after renaming `LegalAtDraws` to
+  `IsPolicyAtDraws` (ruling 61); the agent writes the docstrings of ruling 102, the wording of
+  rulings 61, 65 and 83, and the note `notes/model-revision.md` (questions D25 and D26, free on
+  `main`); the main session then gates and commits. If the agent is gone, start a new one from
+  the brief. **Task 2.7 (active inference) waits for the user:** the branch's file rests on that
+  branch's `Trial/Mind/Belief.lean` (the belief is the Bayes posterior), while `main` makes the
+  updating rule a parameter with the Bayes filter as one candidate (`UpdateRule`, `bayes`).
 - **Standing rule (ruling 113, 19 December 2026):** during work, commit and push at least every
   15 minutes, with this file current: gated work to the public branch, work in progress to the
   private `drafts/task-*/` (named here by its commit). A push of this file alone will do.
