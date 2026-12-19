@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 19 December 2026, about 07:15 UTC. Stage 2 (plan Version 3, approved by the user) is
+Last update: 19 December 2026, about 07:35 UTC. Stage 2 (plan Version 3, approved by the user) is
 finished up to Checkpoint 2: tasks 2.14, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12,
 2.13, 2.15, 2.16, 2.17, 2.18, 2.19 (a) and (b) and 2.1 (a) to (f) are done (every task of Stage 2);
 the batch that applies the model design is complete; rulings 39 to 49 are recorded; the checkpoint
@@ -32,23 +32,21 @@ those of the note's Section 7 (questions C43, C44 and D27 wait for the stage tha
 batches of Stage 2 meet the criterion, B3's move, and the approval of the freeze. Stage 3 starts
 only after that approval.
 
-**Running (19 December 2026, from about 07:15 UTC): the proof of `par_split`, phase 2** (task 2.19),
-trial work that changes neither the core nor an existing trial file, so it does not wait for the
-freeze. Phase 1 (07:00 to 07:15) found the statement as first written false and the main session
-corrected it (`7132733`, GATE-OK, 1498 / 5700 declarations): a profile off the menu lets the product
+**Done 19 December 2026, about 07:35 UTC: `par_split` corrected and proved** (task 2.19). As first
+written it assumed nothing of the profiles and is false so: a profile off the menu lets the product
 move one component more often than its own path law does (`Trial/Power/ParallelCounter.lean`,
-`ParSplitCounter.not_parSplitNoMenu`, in the audit); `par_split` in `Trial/Power/ParallelOpen.lean`
-now asks `π₁.OnMenu` and `π₂.OnMenu`; `notes/parallel-product.md` Section 8; plan task 2.19
-correction; an addendum to the checkpoint note. Phase 2, the proof of the amended statement, runs in
-the same background agent; brief private `drafts/briefs-2026-12-19/brief-par-split.md` (`2ea7ebb`)
-with the changes of the phase-2 message (the public file `Trial/Power/ParallelSplit.lean`,
-untracked, with the theorem named `par_split'` while the open file exists; the main session then
-deletes `ParallelOpen.lean`, renames the theorem to `par_split`, adds the file to
-`Audit/Sketch.lean`, and updates the note, the plan, `Trial/README.md` and the checkpoint note's
-addendum). Progress: the section "par_split" of private `drafts/task-2.19/PROGRESS.md` (the route on
-paper is steps 1 to 7 there). If the agent is gone (another account), start a new one from the
-brief, this paragraph and the progress file. Budget: about 1500 lines or six hours, then it stops
-and reports.
+`ParSplitCounter.not_parSplitNoMenu`; `7132733`). It now asks `π₁.OnMenu` and `π₂.OnMenu`, and with
+them it is proved in `Trial/Power/ParallelSplit.lean` (783 lines, no `sorry`, in the audit;
+`c39bd63`), by induction on the fuel over the reachable states; `InstantSubmoves` is not used;
+`ParallelOpen.lean` is deleted. One background agent did both phases (brief private
+`drafts/briefs-2026-12-19/brief-par-split.md`, progress in `drafts/task-2.19/PROGRESS.md`); the main
+session checked the counterexample and the type of the proved theorem against the open statement
+itself. Candidates for the core, not made: the fuel lemma
+`EventGameForm.pathLaw_toFinsupp_of_rank_le` and `Meas.bind_comm`. Updated: `notes/parallel-
+product.md` Sections 8 and 9, plan task 2.19, question D27 (status), `Trial/README.md`, and a dated
+addendum to `checkpoints/CHECKPOINT-2.md` (before its Section 11). Gate: GATE-OK (1498 `SafeAgents`,
+5789 `Trial` declarations); `check_cites` with `--lib Trial`: 278 citations, ok. Parts (c) and (d)
+of task 2.19 remain, before task 3.8 (after the freeze).
 
 **Done 19 December 2026, about 07:00 UTC: the Checkpoint 2 note is public**
 (`checkpoints/CHECKPOINT-2.md`, `5a1edc1`; the final private draft and its table of names are
