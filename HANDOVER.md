@@ -21,11 +21,25 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 19 December 2026, about 01:40 UTC. Stage 2 (plan Version 3, approved by the user);
-tasks 2.14, 2.2, 2.3, 2.5, 2.6, 2.8, 2.9, 2.10, 2.11, 2.12, 2.13, 2.15, 2.16 and 2.1 (a) to (f) are
-done (2.17 measured, its remedy open); the batch that applies the model design is complete; rulings
-39 to 49 are recorded. No question to the user is open. The gate of Checkpoint 2 is the user's
-review of the *statements* of task 2.1 (b) to (e).
+Last update: 19 December 2026, about 01:50 UTC. Stage 2 (plan Version 3, approved by the user);
+tasks 2.14, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12, 2.13, 2.15, 2.16 and 2.1 (a)
+to (f) are done (2.17 measured, its remedy open); the batch that applies the model design is
+complete; rulings 39 to 49 are recorded. No question to the user is open. The gate of Checkpoint 2
+is the user's review of the *statements* of task 2.1 (b) to (e).
+
+**Done 19 December 2026, about 01:50 UTC: tasks 2.4 and 2.7** (assistance games; active
+inference). Public `Trial/Mind/Assist.lean` (624 lines) and `Inference.lean` (926 lines), all
+proved, in the audit; `AssistOpen.lean` (two theorems proved from the statements of task 5.2) and
+`InferenceOpen.lean` (one statement, `sophFixed_eq_linear`), which nothing imports; results in
+Section 8 of `notes/assistance.md` and `notes/active-inference.md`; plan: Done paragraphs; status
+lines in C39, C40. Every number of the examples computed by the kernel equals the specification's.
+No change of the core or of a trial file. Findings for Checkpoint 2: the principal's own
+discounting inside a utility goal changes the assisting policy, and with two weights the optimum
+at the start and the procedure at the filter differ (C40); an EFE rule needs action values at a
+belief, so it recurses on records and not through `Staged`; with the pre-event state as hidden
+state the ambiguity term vanishes; the costs over ℝ are not derived (the table equals
+`Real.logb 2` on the powers of 2 that occur). Gate: GATE-OK (1498 `SafeAgents`, 4901 `Trial`
+declarations).
 
 **Third five-hour limit, 18/19 December:** a usage limit stopped agents (8) (phase 2 of tasks
 2.4/2.7; `Trial/Mind/Assist.lean` and `AssistOpen.lean` compiled, untracked; `Inference.lean` in
@@ -162,7 +176,8 @@ browser regenerated.
 of the steerability note) plus 7 in `Trial/Aspiration/` (statements of the aspiration paper, for
 task 9.2) plus 1 in `Trial/Levels/MacroWeight.lean` plus 14 in `Trial/Measurable/Signatures.lean`
 (statements for tasks 7.1 and 7.2) plus 3 in `Trial/Mind/Open.lean` (statements for tasks 5.2 and
-5.4) (the audit covers 4348 `Trial` declarations)
+5.4) plus 1 in `Trial/Mind/InferenceOpen.lean` (a statement for task 2.7) (the audit covers 4901
+`Trial` declarations)
 (GameTheoryBridge.lean:409; Power/Sync.lean 805, 810, 817, 828, 848; Power/Operations.lean 313, 454,
 463, 1483). Part (e) drafts compile with `flock /tmp/lean.lock ./lc.sh <file>` in private
 `drafts/part-e/` (about 22 s). One Lean process at a time (`flock /tmp/lean.lock`).
@@ -173,25 +188,19 @@ responsibility bridge, both directions; ruling 49): done, see above. (4) tasks 2
 level models): done, see above. (5) tasks 2.5, 2.6 and 2.10 (the AI player's mind; agent
 `a5abec1b681ad4bf3`): done, see above. (6) task 2.11 (the measurable layer; agent
 `ab10333b9bfd9d114`): done, see above. (7) task 2.15 (model revision; agent `a1fc251063b26032c`):
-done, see above. (8) tasks 2.4 and 2.7 (assistance games; active inference; agent
-`a4c7425bd07ce86c8`): phase 1 done, the specifications `notes/assistance.md` and `notes/active-
-inference.md` reviewed and committed (`00c0039`; questions C39 to C42 without default; pending
-entries in `notes/normative-parameters.md`); phase 2 sent at about 21:15 UTC (files
-`Trial/Mind/Assist.lean`, `AssistOpen.lean`, `Inference.lean`, `InferenceOpen.lean`, developed in
-private `drafts/task-2.4/scratch/` and copied to `Trial/` only when they compile; backups in private
-`drafts/task-2.4/wip/Mind/`; report tag ASSIST-DONE). Brief private `drafts/briefs-2026-12-18/brief-
-assist-ai.md`, progress private `drafts/task-2.4/PROGRESS.md`. (9) the remedy of task 2.17 (agent
-`a1b691ab6c7ddcc19`): phase 1 done, the specification `notes/design-examples.md`, Section 9,
-reviewed and committed (`73d3a54`: a table by layers of the rank with a keyed trie per layer, a
-check by a mask of keys, a listing layer by layer; prototype timings on the grid of 2,440 states:
-check 38 s → 7 s, table 56 s → 27 s, of which 19 s is the arithmetic of the staged step, the listing
-evaluates in 7 to 8 s; the mask needs a key injective on the whole state type; the kernel stops
-tables at about 100 layers); phase 2 sent at about 01:40 UTC (files `Trial/Eval/Layers.lean`,
-`Trial/Examples/GridLayers.lean`, developed in private `drafts/task-2.17/scratch/`; report tag
-REMEDY-DONE). (10) task 2.19 (b), the parallel product (agent `ad40a1f353165a776`), phase 1, the
-specification, started 19 December at about 01:40 UTC: brief private
-`drafts/briefs-2026-12-18/brief-parallel.md`, output public `notes/parallel-product.md` (untracked
-until reviewed), progress private `drafts/task-2.19/PROGRESS.md`, report tag PARALLEL-SPEC.
+done, see above. (8) tasks 2.4 and 2.7 (agent `a4c7425bd07ce86c8`): done, see above. (9) the remedy
+of task 2.17 (agent `a1b691ab6c7ddcc19`): phase 1 done, the specification `notes/design-
+examples.md`, Section 9, reviewed and committed (`73d3a54`: a table by layers of the rank with a
+keyed trie per layer, a check by a mask of keys, a listing layer by layer; prototype timings on the
+grid of 2,440 states: check 38 s → 7 s, table 56 s → 27 s, of which 19 s is the arithmetic of the
+staged step, the listing evaluates in 7 to 8 s; the mask needs a key injective on the whole state
+type; the kernel stops tables at about 100 layers); phase 2 sent at about 01:40 UTC (files
+`Trial/Eval/Layers.lean`, `Trial/Examples/GridLayers.lean`, developed in private
+`drafts/task-2.17/scratch/`; report tag REMEDY-DONE). (10) task 2.19 (b), the parallel product
+(agent `ad40a1f353165a776`), phase 1, the specification, started 19 December at about 01:40 UTC:
+brief private `drafts/briefs-2026-12-18/brief-parallel.md`, output public `notes/parallel-
+product.md` (untracked until reviewed), progress private `drafts/task-2.19/PROGRESS.md`, report tag
+PARALLEL-SPEC.
 
 **Ruling 49 (12 December, about 13:20 UTC): task 2.3 with the wrapper.** The user noted that the
 worlds of the responsibility library (`Responsibility/Examples/`: `Fig1`, `Climate`, `Hook`,
