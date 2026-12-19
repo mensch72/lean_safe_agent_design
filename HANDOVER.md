@@ -15,7 +15,7 @@ Keep this file current: update it whenever the state changes, and push.
   before work, commit and push to `main` directly, no other branch. The old branches stay, unused.
   The public repository's default branch on GitHub is still `claude/sweet-gates-o2r9qv` (a
   setting only the user changes).
-- **19 December 2026, about 10:45 UTC: the port of task 2.15 is applied, the gate runs.** The agent
+- **19 December 2026, about 10:35 UTC: the port of task 2.15 is applied, the gate runs.** The agent
   (brief private `drafts/briefs-2026-12-19/brief-port-2.15.md`, result
   `drafts/task-2.15-port/wip/result.md`) wrote `Trial/Levels/Revision.lean` (3061 lines; code
   tokens equal to the branch's file after the rename `LegalAtDraws` to `IsPolicyAtDraws`;
