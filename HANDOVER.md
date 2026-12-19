@@ -35,6 +35,10 @@ Keep this file current: update it whenever the state changes, and push.
   untracked) then a review by the main session, then phase 2 (the Lean); brief private
   `drafts/briefs-2026-12-19/brief-port-2.7.md`, progress `drafts/task-2.7-port/PROGRESS.md`. If
   the agent is gone, start a new one from the brief and the progress file.
+  The agent stopped at the five-hour usage limit before writing anything (about 11:10 UTC) and
+  was resumed at 11:30 UTC. A loop in this session copies untracked public files to private
+  `drafts/task-2.7-port/autobackup/` every 10 minutes and pushes them (the user: nothing may be
+  lost).
 - **Standing rule (ruling 113, 19 December 2026):** during work, commit and push at least every
   15 minutes, with this file current: gated work to the public branch, work in progress to the
   private `drafts/task-*/` (named here by its commit). A push of this file alone will do.
