@@ -3634,6 +3634,17 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   Result (task 2.3, 18 December 2026): the evaluation route passes for the responsibility degrees:
   the kernel evaluates the library's variants 0 to 3, unchanged, on unfolded and embedded trees over
   ℚ (`Trial/Resp/Examples.lean`).
+  Result (remedy of task 2.17, 19 December 2026): the remedy passes every test of `notes/design-
+  examples.md`, Section 9.4. A table indexed by layers of the rank, each layer a keyed trie
+  (`layerValue`), equals `tableValue` with no condition (`layerValue_eq_tableValue`); a check by a
+  mask of keys equals `closedB` for an injective key (`closedKB_eq_closedB`), and an exact check
+  needs no condition (`closedLB_eq_closedB`); a listing layer by layer down the rank
+  (`reachableLayers`) evaluates in the kernel and passes `closedB` under the rank law
+  (`closedB_reachableLayers`). On the grid of 2,440 states the check takes 7 s (before 38 s), the
+  table 30 s, of which 21 s is the arithmetic of the staged step (the lookups before about 35 s),
+  and the listing 8 s; every figure grows at most 1.2 times as fast as the number of states
+  (`Trial/Eval/Layers.lean`, `Trial/Examples/GridLayers.lean`). A change of `Core/Eval` is a
+  candidate of a second core batch, not made.
 - **L16. Views and bridges** (fixed in Stage 0; tested by the trial definitions of Stage 2). Views
   are rooted functions above the core. The tree view `treeView` unfolds a game form from a start
   state, for a set of opened movers and a profile, into the responsibility library's tree type
@@ -4589,6 +4600,13 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   and the search alone took 65 s on 185 states; the file uses a generated list, whose check holds by
   the general theorem. Open: the remedy, a table indexed by layers of the rank or by a search tree,
   and a listing of the reachable states that the kernel evaluates.
+  Done (19 December 2026; specification and result in `notes/design-examples.md`, Section 9):
+  `Trial/Eval/Layers.lean` (the table by layers, the check by a mask of keys and its exact variant,
+  the listing by layers and its exact variant, each with its agreement lemma) and
+  `Trial/Examples/GridLayers.lean` (the grid through the three), all proved, in the audit. No change
+  of the core or of a trial file. Every test of Section 9.4 passes (L15, result of 19 December
+  2026). The kernel stops tables at about 100 layers of the rank whatever the layout (Section 9.3),
+  which bounds the route on deep models.
 - 2.18 The batch move into the layout of Section 7.3 (decision 17), after the trials of tasks 2.1
   and 2.2 and before the checkpoint (questions 11 and 12 of Section 10 are answered). One existing
   file moves: `Metrics/Goals.lean` is split. Goal labels, meaning maps, goal specifications and the

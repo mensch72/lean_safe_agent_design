@@ -452,3 +452,75 @@ point 2), and the kernel stops tables at about 100 layers of the rank (open poin
 the evaluation route of L15 on deep models whatever the layout. Phase 2 also writes the exact
 check and listing without a condition on the key, if they are short, so that a core batch can
 choose between the two.
+
+### 9.7 Result
+
+Added on 19 December 2026, after the files. Both files pass `scripts/check.sh` without `sorry` or
+warnings; the key theorems use the standard axioms only (`propext`, `Quot.sound`, and for some
+`Classical.choice`). The core is not changed.
+
+- `Trial/Eval/Layers.lean`, 619 lines, checked in 6 s: everything of 9.1 and 9.2 marked def or P,
+  with the names given there, and the exact check and listing (about 105 lines together):
+  `closedLB G key d xs` decides the membership in the tail by the table by layers of the tail
+  with values in `Bool` (`layerMem`, any key and depth), and `closedLB_eq_closedB` holds with no
+  condition; `reachLayersExact` removes duplicates by states (`dedupState`), and
+  `mem_reachLayersExact`, `reachLayersExact_closed`, `closedB_reachableLayersExact` need the rank
+  law only. `reachLayersExact_pairwise` and `reachLayersExact_nodup` need nothing.
+- `Trial/Examples/GridLayers.lean`, 86 lines, checked in 56 s (wall clock of `scripts/check.sh`),
+  3.7 GB: `key_injective` (`Nat.pair`); `closedK`, the check with the mask on `states 40 70`, and
+  from it `closed'`, the check `closedB`; `layers_eq`, the listing from `(0, 20)` evaluates and
+  equals `states 40 70` (the same order), so `layers_length` = 2,440; `table_start`, the table by
+  layers of GAC of the last row; `gac_start` = (9/10)^70 through the check with the mask, and
+  `gac_start_layers`, the same value through the listing, which passes the check by
+  `closedB_reachableLayers`, with no check by the kernel.
+
+**The tests of 9.4** (one file per figure against the module `Trial.Eval.Layers`, median of two
+runs, net of the definitions, 5 s):
+
+| test | figure | bound (9.4) | result |
+|---|---|---|---|
+| 1. `closedKB` on `states 40 70` | 7.3 s, 1.3 GB (old 38 s) | at most 10 s | pass |
+| 2. table of `gac_start` | 29.7 s, 3.7 GB; staged step alone 20.6 s, so lookups 9.1 s (old about 36 s) | lookups at most 12 s, under 8 GB | pass |
+| 3. listing from `(0, 20)` | 8.0 s, 1.5 GB, 2,440 states; `gac_start_layers` proved | at most 15 s | pass |
+| 4. growth, table to `grid 80 70` | 56.4 s, 6.1 GB: 1.90 times for 1.67 times the states (1.14) | at most 1.5 | pass |
+| 4. growth, check to `grid 100 100` | 23.0 s, 3.3 GB: 3.15 times for 3.11 times the states (1.01) | at most 1.5 | pass |
+| 4. growth, listing to `grid 100 100` | 28.8 s, 4.0 GB: 3.6 times (1.16) | at most 1.5 | pass |
+
+None of the signs of failure appears: the listing evaluates, the lookups take 31 % of the table,
+and no figure grows faster than 1.2 times the ratio of the states. The staged step alone grows
+exactly with the states (34.5 s on `grid 80 70`); the lookups grow 2.4-fold there, as the depth
+of the tries grows with the width of the layers. The listing followed by the table in one kernel
+check takes 36.9 s and 4.6 GB. The exact variants: `closedLB` 16.2 s, 2.4 GB (the runs searched by
+the tries, so faster than the 23.5 s of the scanned runs in 9.3); `reachLayersExact` 15.9 s,
+2.5 GB; that is about twice the mask, for no condition on the key.
+
+**Deviations from 9.1 to 9.6.**
+1. `layersFrom succ rank key` is defined as `layersWith succ rank (dedupKey key 0)`, an instance
+   of the listing by layers with a function `dd` that removes duplicates; its theorems are proved
+   once for `layersWith`, from three properties of `dd` (it keeps only states of its argument,
+   without repetitions, and, for completeness, every state of it). The exact listing is the
+   instance with `dedupState []`. The listing needs no decidable equality of the states.
+2. Helpers not named in 9.1: `KeyTrie.bucket`, `KeyTrie.left`, `KeyTrie.right`,
+   `layerLook_layerFix`, `testBit_keyMask_iff`, `mem_of_mem_dedupKey`, `dedupKey_keys`,
+   `mem_dedupKey`, `dedupState_spec`, the theorems of `layersWith` (`rank_of_mem_layersWith`,
+   `layersWith_pairwise`, `layersWith_nodup`, `layersWith_sound`, `mem_layersWith`,
+   `layersWith_closed`) and `mem_reachableLayers`, the game-form form of `mem_reachLayers`.
+3. `Staged.layer_eq_reachable` uses one key for the listing and the table.
+4. The grid file evaluates the table over the listing once, over the generated list it equals
+   (`layers_eq`), since the evaluation of both in one kernel check needs 4.6 GB and the file is
+   to stay under 4 GB; that evaluation is measured as above.
+
+**Findings.** The listing by layers lists the grid's states in the order of the generated list.
+The key and the depth of the tries hardly matter for the table on this grid (`Nat.pair` at depth
+6, 7 or 8, or a key with the cell in its low bits: 35 to 37 s with the definitions). The proofs
+are short: the agreement of the table by layers is an induction on the list with no invariant.
+
+**Main session, at the review (19 December 2026).** Accepted. The statements are those of 9.1 and
+9.2; the agreement of the table by layers and of the exact check hold with no condition, the check
+by a mask and the listing by keys for an injective key, and the exact listing under the rank law
+only, so a core batch can choose between the two. The deviations are accepted: the common
+`layersWith` proves both listings at once, and the grid file evaluates the table over the generated
+list after `layers_eq` to stay under 4 GB. Both files are in the audit. Recorded in the plan (L15,
+result of 19 December 2026; task 2.17, Done); a change of `Core/Eval` stays a candidate of a second
+core batch for Checkpoint 2. The bound of about 100 layers in the kernel (Section 9.3) is not
+removed by the layout and stays an open point of the evaluation route.

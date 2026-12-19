@@ -1,7 +1,9 @@
 import Audit.Axioms
 import Trial.CoreSketch.Views
+import Trial.Eval.Layers
 import Trial.Examples.Design
 import Trial.Examples.Grid
+import Trial.Examples.GridLayers
 import Trial.Levels.Hierarchy
 import Trial.Levels.Revision
 import Trial.Mind.Belief
