@@ -15,7 +15,7 @@ Keep this file current: update it whenever the state changes, and push.
   before work, commit and push to `main` directly, no other branch. The old branches stay, unused.
   The public repository's default branch on GitHub is still `claude/sweet-gates-o2r9qv` (a
   setting only the user changes).
-- **Running (19 December 2026, from about 10:50 UTC): the port of task 2.15 onto `main`** (the
+- **Running (19 December 2026, from about 10:10 UTC): the port of task 2.15 onto `main`** (the
   user: "contribute your original work but don't contradict anything from the other session. if
   in doubt, ask me"). One background agent; brief private
   `drafts/briefs-2026-12-19/brief-port-2.15.md`, progress `drafts/task-2.15-port/PROGRESS.md`.
