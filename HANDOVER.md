@@ -209,6 +209,10 @@ recorded in `notes/model-design.md`; state-wise optima of the product read the p
 questions C43 and C44, no default; class C of `notes/questions.md` regrouped under the headings of
 the stages); phase 2 sent at about 02:10 UTC (files `Trial/Power/Parallel.lean`, all proved, and
 `ParallelOpen.lean`, developed in private `drafts/task-2.19/scratch/`; report tag PARALLEL-DONE).
+(11) the claims audit of Checkpoint 2 (rule 34; agent `a54ef36baa94a1e75`, started 19 December at
+about 02:15 UTC): an independent reader compares Sections 1 to 6 of the private checkpoint draft
+with the cited Lean statements (2.19 (b) and 2.18 excluded, audited after them); read only; report
+private `drafts/checkpoint-2/claims-audit.md`, tag CLAIMS-AUDIT-DONE.
 
 **Ruling 49 (12 December, about 13:20 UTC): task 2.3 with the wrapper.** The user noted that the
 worlds of the responsibility library (`Responsibility/Examples/`: `Fig1`, `Climate`, `Hook`,
