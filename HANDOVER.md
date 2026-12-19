@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 19 December 2026, about 07:05 UTC. Stage 2 (plan Version 3, approved by the user) is
+Last update: 19 December 2026, about 07:00 UTC. Stage 2 (plan Version 3, approved by the user) is
 finished up to Checkpoint 2: tasks 2.14, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12,
 2.13, 2.15, 2.16, 2.17, 2.18, 2.19 (a) and (b) and 2.1 (a) to (f) are done (every task of Stage 2);
 the batch that applies the model design is complete; rulings 39 to 49 are recorded; the checkpoint
@@ -32,7 +32,7 @@ those of the note's Section 7 (questions C43, C44 and D27 wait for the stage tha
 batches of Stage 2 meet the criterion, B3's move, and the approval of the freeze. Stage 3 starts
 only after that approval.
 
-**Running (19 December 2026, from about 07:05 UTC): the proof of `par_split`** (task 2.19; the one
+**Running (19 December 2026, from about 07:00 UTC): the proof of `par_split`** (task 2.19; the one
 statement of `Trial/Power/ParallelOpen.lean`), trial work that changes neither the core nor an
 existing trial file, so it does not wait for the freeze. One background agent; brief private
 `drafts/briefs-2026-12-19/brief-par-split.md` (`2ea7ebb`), progress in the section "par_split" of
