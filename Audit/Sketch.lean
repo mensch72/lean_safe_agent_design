@@ -16,6 +16,7 @@ import Trial.Models.Inputs
 import Trial.Power.Data
 import Trial.Power.Parallel
 import Trial.Power.ParallelCounter
+import Trial.Power.ParallelSplit
 import Trial.Power.Shape
 import Trial.Power.Waypoints
 import Trial.Resp.Embed

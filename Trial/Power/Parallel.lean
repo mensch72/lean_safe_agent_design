@@ -30,7 +30,7 @@ what holds of it.
 * **Policies and the record.**  `Profile.par` with `Profile.par_legal`, `lift_par_inl`,
   `lift_par_inr`, `InfoPolicy.par` with `liftInfo_par_inl`, `liftInfo_par_inr`, `Meaning.par`,
   `GoalSet.par`, `HumanModel.par`, `WorldModel.par`, `parSplit`.  Independence (`par_split`) is
-  the open statement of `ParallelOpen.lean`.
+  proved in `ParallelSplit.lean`.
 * **Example over ℚ, by the kernel** (`ParExample`): Section 1.3 of the specification, with the
   instances `prodF_wf`, `prodF_timeInState` and `ex1_split` (`par_split` on ex1).
 -/

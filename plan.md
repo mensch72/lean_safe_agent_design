@@ -4718,6 +4718,12 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   `par_split` assumed nothing of the profiles and is false so (`Trial/Power/ParallelCounter.lean`,
   `ParSplitCounter.not_parSplitNoMenu`: a profile off the menu lets the product move one component
   more often than its own path law does); it now asks the profiles on the menu (`OnMenu`).
+  Done (19 December 2026; `notes/parallel-product.md`, Section 9): `par_split` with the profiles on
+  the menu is proved in `Trial/Power/ParallelSplit.lean` (in the audit; `ParallelOpen.lean` is
+  deleted), by induction on the fuel over the reachable states; `InstantSubmoves` is not used.
+  Candidates for the core, not made: the fuel lemma (the path law is the same for every fuel at
+  least the rank) and the commutation of independent binds. Parts (c) and (d) remain, before task
+  3.8.
 
 *Checkpoint 2 (freeze of the core interface, version 0.1).* Every trial file typechecks against the
 unchanged core, or the core was changed once, in one batch, and everything was checked again (the

@@ -3,13 +3,13 @@ import Trial.Power.Parallel
 /-!
 # Trial: `par_split` without the profiles on the menu is false (plan task 2.19)
 
-`par_split` (`ParallelOpen.lean`; the statement marked S in `notes/parallel-product.md`,
+`par_split` (`ParallelSplit.lean`; the statement marked S in `notes/parallel-product.md`,
 Section 1.1) says that from a start state with equal times, under the goal-wise product of two
 profiles, the law of the component moves of the product's histories is the product of the
 components' path laws.  As first written (19 December 2026) it assumed nothing of the profiles.
 This file shows, by the kernel, that that statement is false: it fails for a profile that charges
-an action off the menu.  `par_split` now asks the profiles on the menu (`π₁.OnMenu`,
-`π₂.OnMenu`; implied by `Profile.Legal`).
+an action off the menu.  `par_split` asks the profiles on the menu (`π₁.OnMenu`, `π₂.OnMenu`;
+implied by `Profile.Legal`), and with them it is proved (`ParallelSplit.lean`).
 
 * **Why.**  A landing after an action off the menu is no move of the form, so the rank law does
   not bound it.  A component's path law is cut at the component's rank; the product's at the sum

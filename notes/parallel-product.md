@@ -389,3 +389,51 @@ the statement as first written (a scratch file importing `ParallelOpen.lean`:
 `Quot.sound`). `ParallelCounter.lean` is in the audit; gate GATE-OK (1498 `SafeAgents`, 5700
 `Trial` declarations). The review of Section 7 missed that dropping legality makes the rank law
 unusable on one side; the checkpoint note has an addendum.
+
+---
+
+## 9. Result of the proof of `par_split` (19 December 2026)
+
+**Proved.** `par_split` with the profiles on the menu (the statement of Section 8), in
+`Trial/Power/ParallelSplit.lean`: 783 lines, no `sorry`, no warning; checked with
+`scripts/check.sh` in 6.2 s, peak 6.4 GB (the imports dominate). Axioms: `propext`,
+`Classical.choice`, `Quot.sound`. `Trial/Power/ParallelOpen.lean` is deleted.
+
+**Route** (as planned in Section 8). Induction on the product's fuel, at least the sum of the
+ranks, over the reachable states (`ParInv` of `Parallel.lean`, and `ParMid`: inside an event a
+component is not terminal). The law of the remaining component moves at a product state is a
+pairing of one law per component (`parLaw`): its path law, or the continuation of its pending
+draw (`contLaw`: policy, landing, then the path law) where the other component moved last. One
+step (`parStep`) is a draw of one component (`parStep_inl`, `parStep_inr`) or a race
+(`parStep_race`: both outcomes give the pair of continuations); `parLaw_step` takes the phases one
+by one, `parLaw_terminal` the terminal states; `par_split_fuel` is the induction.
+
+**Candidates for the core** (a section of their own in the file; nothing about the product):
+`Meas.bind_comm` (binds of independent measures commute; commutative scalars); the pairing
+`Meas.pair` with its laws; `Meas.map_bind`, `bind_map`, `map_pure`, `bind_congr`; the fuel lemma
+`EventGameForm.pathLaw_toFinsupp_of_rank_le` (under `WF` and a state policy on the menu, the path
+law is the same for every fuel at least the rank), which needs that a state of rank 0 is terminal
+(`isTerminal_of_rank_eq_zero`, from `exists_isMove`: a non-terminal state of a well-formed form
+has a move, with no policy), so a non-trivial ring (`par_split` treats the trivial ring apart:
+both sides are equal there); `pathLawFrom_toFinsupp_unfold` (from a non-terminal state the path
+law is a draw, then `contLaw`); `moveLaw_bind_toFinsupp`, `pathLaw_of_terminal`, `lift_onMenu`,
+and three facts about empty weighted lists.
+
+**Findings.**
+1. `InstantSubmoves` of the components is not used (the hypotheses stay, named `_hi₁`, `_hi₂`;
+   rule 37). Every other hypothesis is used: `TimeInState`, `EventTimeAt`, `EventNotEarly` and
+   the equal start times only through `ParInv` (the guard cuts no reachable state);
+   `WaypointBeforeEnd` for `ParMid` (question D27: on such forms the two options agree); `WF` of
+   both for the fuel lemma; `ParInfoAgrees` for the lifts and the rank law; `OnMenu` for the rank
+   law along charged moves.
+2. Of the profiles only `OnMenu` is used, not the probability clause; nothing of the order at
+   ties.
+3. The core lacks the fuel lemma and `Meas.bind_comm`; both are general and short (candidates for
+   a second batch; none is made).
+
+**Main session, at the review (19 December 2026).** Accepted. Checked again: a scratch copy that
+imported the open file elaborated `example : type_of% @par_split := @par_split'` (the name
+while both existed); axioms as above. The theorem is renamed `par_split`, `ParallelOpen.lean`
+deleted, `ParallelSplit.lean` entered in the audit and `Trial/README.md`. Gate: GATE-OK (1498
+`SafeAgents`, 5789 `Trial` declarations), 50 s. Parts (c) and (d) of task 2.19 remain, before
+task 3.8.

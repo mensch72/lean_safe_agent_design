@@ -1695,8 +1695,10 @@ operation changes; no axiom is involved.
 - *Options.* (a) The product stops (the trial's definition); (b) it hands over to the pending draw.
 - *Default.* (a), as in `Trial/Power/Parallel.lean`; on forms with `WaypointBeforeEnd` the two
 agree.
-- *First needed.* The proof of `par_split`; task 2.19 (c) and (d), before task 3.8.
-- *Sources.* `notes/parallel-product.md`, Sections 2 and 7; plan task 2.19 (b).
+- *First needed.* Task 2.19 (c) and (d), before task 3.8.
+- *Sources.* `notes/parallel-product.md`, Sections 2, 7 and 9; plan task 2.19 (b).
+- *Status (19 December 2026).* `par_split` is proved under `WaypointBeforeEnd` of both components
+(`Trial/Power/ParallelSplit.lean`), where the two options agree; the question stays open.
 
 ---
 

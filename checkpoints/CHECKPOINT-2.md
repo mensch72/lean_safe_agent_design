@@ -424,15 +424,20 @@ analysis and has no Lean statement.
 After the answers and the approval of the freeze: Stage 3, Phase A (the axioms, tasks 3.8, 3.4,
 3.5 and 3.11), plan Section 7.4.
 
-**Addendum (19 December 2026, after publication): `par_split` corrected.** As first written, the
-statement of independence of the parallel product (awkward spot 20; Section 9) assumed nothing of
-the profiles, and it is false so: a profile that charges an action off the menu lets the product
-move one component more often than that component's own path law does (the landing after such an
-action is no move, so the rank law does not bound it). The counterexample is checked by the kernel:
-`SafeAgents.ParSplitCounter.not_parSplitNoMenu` (`Trial/Power/ParallelCounter.lean:173`), in the
-audit. `par_split` now asks the profiles on the menu (`OnMenu`, implied by `Profile.Legal`) and
-stays without proof; no claim of this note rests on it, and no core change follows. Details in
-`notes/parallel-product.md`, Section 8.
+**Addendum (19 December 2026, after publication): `par_split` corrected, then proved.** As first
+written, the statement of independence of the parallel product (awkward spot 20; Section 9) assumed
+nothing of the profiles, and it is false so: a profile that charges an action off the menu lets the
+product move one component more often than that component's own path law does (the landing after
+such an action is no move, so the rank law does not bound it). The counterexample is checked by the
+kernel: `SafeAgents.ParSplitCounter.not_parSplitNoMenu` (`Trial/Power/ParallelCounter.lean:173`), in
+the audit. `par_split` now asks the profiles on the menu (`OnMenu`, implied by `Profile.Legal`), and
+with them it is proved (`Trial/Power/ParallelSplit.lean`, in the audit; `ParallelOpen.lean` is
+deleted), so Section 9's list of what is not done loses it; `InstantSubmoves` is not used. Two
+candidates for a second core batch join Section 5 (none is made): the fuel lemma
+`SafeAgents.EventGameForm.pathLaw_toFinsupp_of_rank_le` (under `WF` and a state policy on the menu,
+the path law is the same for every fuel at least the rank) and `SafeAgents.Meas.bind_comm` (binds of
+independent measures commute; commutative scalars). Gate: GATE-OK (1498 `SafeAgents`, 5789 `Trial`
+declarations). Details in `notes/parallel-product.md`, Sections 8 and 9.
 
 ## 11. The cited declarations
 
@@ -548,7 +553,7 @@ not listed.
 | `par_instantSubmoves` | `SafeAgents.par_instantSubmoves` (`Trial/Power/Parallel.lean:784`) |
 | `par_rankLaw` | `SafeAgents.par_rankLaw` (`Trial/Power/Parallel.lean:618`) |
 | `par_reach_ok` | `SafeAgents.par_reach_ok` (`Trial/Power/Parallel.lean:1028`) |
-| `par_split` | `SafeAgents.par_split` (`Trial/Power/ParallelOpen.lean:30`) |
+| `par_split` | `SafeAgents.par_split` (`Trial/Power/ParallelSplit.lean:757`) |
 | `par_timeInState` | `SafeAgents.par_timeInState` (`Trial/Power/Parallel.lean:765`) |
 | `par_wf` | `SafeAgents.par_wf` (`Trial/Power/Parallel.lean:686`) |
 | `ex1_pairGoal` | `SafeAgents.ParExample.ex1_pairGoal` (`Trial/Power/Parallel.lean:1424`) |
