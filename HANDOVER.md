@@ -27,23 +27,24 @@ Keep this file current: update it whenever the state changes, and push.
   Finding of the port: four statements of the file take the default `WaitLaw K` though
   `Trial/Models/Inputs.lean` is now generic (ruling 85 (a)); with `D` they elaborate with the same
   proofs; left unchanged (statements are not reworded).
-- **Running (19 December 2026, from about 11:05 UTC): the port of task 2.7 (active inference) to
-  the general case** (the user: "2.7: port it to the general case"): every object takes the
-  updating rule as a parameter (`UpdateRule` of `main`'s `Trial/Mind/Belief.lean`; ruling 54),
-  results stated for every rule where they hold, else with the candidate axiom that suffices or
-  for `bayes`. One background agent, phase 1 (the specification `notes/active-inference.md`)
-  then a review by the main session, then phase 2 (the Lean); brief private
-  `drafts/briefs-2026-12-19/brief-port-2.7.md`, progress `drafts/task-2.7-port/PROGRESS.md`. If
-  the agent is gone, start a new one from the brief and the progress file.
-  The agent stopped at the five-hour usage limit before writing anything (about 11:10 UTC) and
-  was resumed at 11:30 UTC. A loop in this session copies untracked public files to private
-  `drafts/task-2.7-port/autobackup/` every 10 minutes and pushes them (the user: nothing may be
-  lost). Phase 1 done; reviewed and committed at 11:53 UTC (`ec3afd2`: the note with a review
-  section, questions C38 and C39 in `notes/questions.md`, class C 39, total 102; rows N23, N24,
-  C12, C13 of `notes/normative-parameters.md`; README rows for `model-revision.md`, missed at the
-  2.15 port, and `active-inference.md`). Phase 2 (`Trial/Mind/Inference.lean` and
-  `InferenceOpen.lean`, about four hours) started at 11:54 UTC; then review, gate, commit by the
-  main session.
+- **19 December 2026, 12:53 UTC: the port of task 2.7 (active inference) to the general case;
+  committed after GATE-OK (`f5d7bb7`).** The user: "2.7: port it to the general case". One agent
+  (brief private `drafts/briefs-2026-12-19/brief-port-2.7.md`, result
+  `drafts/task-2.7-port/wip/result.md`): phase 1 the specification `notes/active-inference.md`,
+  reviewed by the main session (`ec3afd2`: questions C38, C39; rows N23, N24, C12, C13 of
+  `notes/normative-parameters.md`); phase 2 `Trial/Mind/Inference.lean` (2303 lines, 130
+  declarations, no `sorry`; every general statement for any `UpdateRule` and the generic law type)
+  and `Trial/Mind/InferenceOpen.lean` (two statements). New candidate axiom `BelievesSuccessors`:
+  `bayes`, `predictOnly`, `partialBayes` satisfy it, `resetAt`, `noUpdate` fail it. Two
+  corrections of the specification, reported by the agent and kept: `sophFixed_eq_linear` is false
+  with `IsBeliefAt` alone (kernel counterexample `TwoDoors.fixed_noUpdate_occ`, 3 against 111/64),
+  so the open statement also assumes `BelievesSuccessors`; the classical EFE of "look, open the
+  door shown" is 1, not 2 (the reading shows the action), registered as question C40 (class C 40,
+  total 103). Gate: GATE-OK (12107 `SafeAgents`, 3820 `Trial` declarations; the new files are
+  built by `lake build Trial` but not in the audit, since they import `Trial/Mind/Belief.lean`,
+  which has `sorry`); `check_cites` ok (120 citations in 45 documents), `check_sources` ok. Also
+  added: plan task 2.7 Done, README rows, NAMES rows (with those of task 2.15, missed at its port),
+  the merge note's row. The automatic back-up loop is stopped. No agent is running.
 - **Standing rule (ruling 113, 19 December 2026):** during work, commit and push at least every
   15 minutes, with this file current: gated work to the public branch, work in progress to the
   private `drafts/task-*/` (named here by its commit). A push of this file alone will do.
