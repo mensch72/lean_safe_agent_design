@@ -21,11 +21,12 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 19 December 2026, about 01:50 UTC. Stage 2 (plan Version 3, approved by the user);
+Last update: 19 December 2026, about 02:10 UTC. Stage 2 (plan Version 3, approved by the user);
 tasks 2.14, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12, 2.13, 2.15, 2.16 and 2.1 (a)
 to (f) are done (2.17 measured, its remedy open); the batch that applies the model design is
-complete; rulings 39 to 49 are recorded. No question to the user is open. The gate of Checkpoint 2
-is the user's review of the *statements* of task 2.1 (b) to (e).
+complete; rulings 39 to 49 are recorded. No question to the user is open (questions C43 and C44 wait
+for the stage that first needs them). The gate of Checkpoint 2 is the user's review of the
+*statements* of task 2.1 (b) to (e).
 
 **Done 19 December 2026, about 01:50 UTC: tasks 2.4 and 2.7** (assistance games; active
 inference). Public `Trial/Mind/Assist.lean` (624 lines) and `Inference.lean` (926 lines), all
@@ -197,10 +198,13 @@ staged step, the listing evaluates in 7 to 8 s; the mask needs a key injective o
 type; the kernel stops tables at about 100 layers); phase 2 sent at about 01:40 UTC (files
 `Trial/Eval/Layers.lean`, `Trial/Examples/GridLayers.lean`, developed in private
 `drafts/task-2.17/scratch/`; report tag REMEDY-DONE). (10) task 2.19 (b), the parallel product
-(agent `ad40a1f353165a776`), phase 1, the specification, started 19 December at about 01:40 UTC:
-brief private `drafts/briefs-2026-12-18/brief-parallel.md`, output public `notes/parallel-
-product.md` (untracked until reviewed), progress private `drafts/task-2.19/PROGRESS.md`, report tag
-PARALLEL-SPEC.
+(agent `ad40a1f353165a776`): phase 1 done, the specification `notes/parallel-product.md` reviewed
+and committed (`cd00699`: sums of events and actions, the pending draw in the state, the event time,
+the race with a guard; the rank of the product is the sum of the ranks only under the guard,
+recorded in `notes/model-design.md`; state-wise optima of the product read the pending draw;
+questions C43 and C44, no default; class C of `notes/questions.md` regrouped under the headings of
+the stages); phase 2 sent at about 02:10 UTC (files `Trial/Power/Parallel.lean`, all proved, and
+`ParallelOpen.lean`, developed in private `drafts/task-2.19/scratch/`; report tag PARALLEL-DONE).
 
 **Ruling 49 (12 December, about 13:20 UTC): task 2.3 with the wrapper.** The user noted that the
 worlds of the responsibility library (`Responsibility/Examples/`: `Fig1`, `Climate`, `Hook`,
