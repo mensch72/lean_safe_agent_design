@@ -5,6 +5,16 @@ Keep this file current: update it whenever the state changes, and push.
 
 ## Resume here (19 December 2026)
 
+- **One branch, `main` (ruling 114, 19 December 2026).** Both repositories were merged into
+  `main` on 19 December 2026 (`notes/branch-merge-2026-12-19.md`): public `main` is a merge commit
+  of `ccr-bf0cd22b-nf1891` and `claude/focused-albattani-qeqytd` with the tree of the first (the
+  second's items are all superseded or listed there as candidates to port: task 2.15, model
+  revision, and task 2.7, active inference, are not done on `main`); private `main` keeps the
+  content of both, with the second's versions of the 17 draft files changed on both sides under
+  `lean_safe_agent_design/drafts/from-focused-albattani/`. Work only on `main`: fetch and merge
+  before work, commit and push to `main` directly, no other branch. The old branches stay, unused.
+  The public repository's default branch on GitHub is still `claude/sweet-gates-o2r9qv` (a
+  setting only the user changes).
 - **Standing rule (ruling 113, 19 December 2026):** during work, commit and push at least every
   15 minutes, with this file current: gated work to the public branch, work in progress to the
   private `drafts/task-*/` (named here by its commit). A push of this file alone will do.

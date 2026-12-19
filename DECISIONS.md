@@ -3238,6 +3238,16 @@ public branch; work in progress that has not goes, at the same interval, to the 
 `drafts/task-*/` (`wip/roundN/`, `PROGRESS.md`), and HANDOVER names the private commit. A push
 of HANDOVER alone, without a change of the library, is enough when nothing has passed the gate.
 
+### Ruling 114. One branch: `main`; work only in `main`
+
+Ruled on 19 December 2026. The user, on finding that two sessions had worked for a week on separate
+branches (`ccr-bf0cd22b-nf1891` and `claude/focused-albattani-qeqytd`): "do a careful merge of this
+and the other session's branch into main. [...] from now on you will only work in main directly." So
+both repositories have one working branch, `main`; every session commits and pushes to `main`
+directly, starts no branch of its own, and before work fetches `main` and merges what another
+session pushed. The merge itself is recorded in `notes/branch-merge-2026-12-19.md`. Ruling 113 (push
+at least every 15 minutes) applies to `main`.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
