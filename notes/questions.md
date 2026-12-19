@@ -1168,10 +1168,10 @@ M3).
 
 ## 4. Class D: settled by the default unless the user objects
 
-Listed for information. D1 to D11 concern definitions (goals, the core, decision rules), D12 to
-D15 names, D16 to D21 sources, scope and housekeeping, D22 and D23 readings in the trial of tasks
-2.9 and 2.13, D24 a copy in the trial of task 2.3. Each default is recorded in the decisions
-register or in `NAMES.md` and can be revised there.
+Listed for information. D1 to D11 concern definitions (goals, the core, decision rules), D12 to D15
+names, D16 to D21 sources, scope and housekeeping, D22 and D23 readings in the trial of tasks 2.9
+and 2.13, D24 a copy in the trial of task 2.3, D25 and D26 readings in the trial of task 2.15. Each
+default is recorded in the decisions register or in `NAMES.md` and can be revised there.
 
 **D1. Goal types from the start, and what a goal label means.**
 - *Question.* May decision 10 be amended so that goals given as sets of states (reach goals, as
@@ -1544,6 +1544,40 @@ December 2026; `notes/two-level-models.md`, Section 6.2, H1).
 - *First needed.* Task 2.3 (phase 2).
 - *Sources.* `notes/responsibility-bridge.md`, Sections 6, 7.2 and 9.
 - *Answered (13 December 2026).* The default (b).
+
+**D25. Which movers a bracket at a blind spot ranges over** (added 18 December 2026; registered
+on `main` on 19 December 2026; `notes/model-revision.md`, Section 5.2, R1).
+- *Question.* Plan task 2.15 brackets a refined step by "the unresolved choices"; ruling 18 names
+  ambiguity as what a model does not resolve. May the unresolved movers also include the
+  modeller's own movers inside the step (the implementations of a coarse action), so that the
+  guarantee is a worst case over its own later choices?
+- *Why it matters.* Which minimum and maximum a candidate metric takes at a refined step.
+- *Options.* Only the ambiguity agent of the sub-model; any set of movers, given with the
+  delegation.
+- *Default.* Any set of movers, as an argument of every statement (`who`); the example takes the
+  ambiguity agent. Which movers a given candidate metric brackets is part of that candidate (ruling
+  30).
+- *First needed.* Task 2.15 (phase 2); Stage 6.
+- *Sources.* `notes/model-revision.md`, Sections 2.1 and 5.2; rulings 18, 24 and 30.
+- *Status (19 December 2026; task 2.15, ported to `main`).* The default is applied: every
+  statement of `Trial/Levels/Revision.lean` takes the movers as an argument `who`.
+
+**D26. Which likelihood the responsibility bracket of a refined step bounds** (added 18 December
+2026; registered on `main` on 19 December 2026; `notes/model-revision.md`, Section 5.2, R2).
+- *Question.* Plan Section 5.4 brackets "the likelihood of the undesired outcome set per option
+  profile", and task 6.4 names the guaranteed and the minimax likelihoods γ and μ. Which does the
+  trial of task 2.15 bracket?
+- *Why it matters.* The likelihood under a fixed profile and resolution is a linear metric and is
+  bracketed by the general statements; γ and μ are optima over a group's strategies and need the
+  responsibility library.
+- *Options.* The likelihood under a fixed profile and resolution; γ and μ.
+- *Default.* The likelihood under a fixed profile and resolution in task 2.15
+  (`likelihood_bracket`); γ and μ in task 6.4. Neither bounds the degrees (question C24).
+- *First needed.* Task 2.15 (phase 2); task 6.4.
+- *Sources.* `notes/model-revision.md`, Sections 4 (T6) and 5.2; plan Section 5.4, task 6.4;
+  question C24.
+- *Status (19 December 2026; task 2.15, ported to `main`).* The default is applied:
+  `likelihood_bracket` bounds the likelihood under a fixed profile and resolution.
 
 ---
 
@@ -1936,16 +1970,17 @@ NM:476–478, 584–585 (places as in lit-namdp-D8); `code/empo_tree.py:106–10
 | A | needed at Checkpoint 0 | 4 |
 | B | needed before the core is frozen (Checkpoint 2) | 12 |
 | C | needed at a later stage | 37 |
-| D | settled by the default unless the user objects | 24 |
+| D | settled by the default unless the user objects | 26 |
 | E | possible errors or gaps in the papers and notes | 21 |
-| | **Total** | **98** |
+| | **Total** | **100** |
 
 Of these, 83 were found in Stage 0; B9 to B12 were added in Stage 2 (the review of 3 December 2026).
-C30 and C31 were added on 12 December 2026 (the specification of task 2.2), and C32 on the same
-day (tasks 2.8 and 2.16). D22 and D23 were added the same day (the specification of tasks 2.9 and
-2.13), and C33 and D24 (the specification of task 2.3). C34 to C36 were added on 13 December 2026
-(the specification of tasks 2.5, 2.6 and 2.10). C37 was added the same day (the specification of
-task 2.19).
+C30 and C31 were added on 12 December 2026 (the specification of task 2.2), and C32 on the same day
+(tasks 2.8 and 2.16). D22 and D23 were added the same day (the specification of tasks 2.9 and 2.13),
+and C33 and D24 (the specification of task 2.3). C34 to C36 were added on 13 December 2026 (the
+specification of tasks 2.5, 2.6 and 2.10). C37 was added the same day (the specification of task
+2.19). D25 and D26 were added on 18 December 2026 (the specification of task 2.15) and registered on
+`main` on 19 December 2026, with the port of that task.
 
 Class C by stage: Stage 3: 3 (C1 to C3); Stage 4: 16 (C4 to C16, C30, C31, C33); Stages 3 and
 4: 1 (C17); Stage 5: 5 (C18 to C20, C34, C35); Stage 6: 4 (C21 to C24); Stage 7: 1 (C25); Stage 8: 1 (C36); Stage 9: 5

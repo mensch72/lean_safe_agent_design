@@ -15,15 +15,15 @@ Keep this file current: update it whenever the state changes, and push.
   before work, commit and push to `main` directly, no other branch. The old branches stay, unused.
   The public repository's default branch on GitHub is still `claude/sweet-gates-o2r9qv` (a
   setting only the user changes).
-- **19 December 2026, about 10:35 UTC: the port of task 2.15 is applied, the gate runs.** The agent
+- **19 December 2026, about 10:35 UTC: the port of task 2.15; committed after GATE-OK.** The agent
   (brief private `drafts/briefs-2026-12-19/brief-port-2.15.md`, result
   `drafts/task-2.15-port/wip/result.md`) wrote `Trial/Levels/Revision.lean` (3061 lines; code
   tokens equal to the branch's file after the rename `LegalAtDraws` to `IsPolicyAtDraws`;
   `check_argdocs` 0 of 1293 arguments without an entry) and `notes/model-revision.md`; the main
   session added D25, D26 to `notes/questions.md`, the Done paragraph of plan task 2.15, the README
   row and the audit import, and runs `scripts/gate.sh` on the whole of `main` (first full build
-  of `main` in this container). If this session is gone: the edits are uncommitted in the public
-  checkout; copies of the two files are in the private wip folder; rerun the gate, then commit.
+  of `main` in this container): GATE-OK (12107 `SafeAgents`, 3820 `Trial` declarations),
+  `check_cites` ok (120 citations in 44 documents), `check_sources` ok (211 files); committed.
   Finding of the port: four statements of the file take the default `WaitLaw K` though
   `Trial/Models/Inputs.lean` is now generic (ruling 85 (a)); with `D` they elaborate with the same
   proofs; left unchanged (statements are not reworded). **Task 2.7 (active inference) waits for

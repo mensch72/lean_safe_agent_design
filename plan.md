@@ -4527,6 +4527,23 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   metric's formula at that blind spot of the coarse model (ruling 16). How nested models enter was
   open (question C22); question C22 is overtaken by rulings 11 and 13 to 16, and models of partial
   scope are designed anew at Stage 6 (Section 5.9).
+  Done (18 December 2026 on the other branch of `notes/branch-merge-2026-12-19.md`, ported to
+  `main` on 19 December 2026; specification and result in `notes/model-revision.md`):
+  `Trial/Levels/Revision.lean`, all proved, in the audit; no change of the core or of
+  `Trial/Models/Inputs.lean`. A sub-model beneath one coarse (state, draw, action) is given by an
+  entry law, an exit map and the unresolved movers (question D25). For one resolution its value at
+  the pair is one input of the replacement form (`subValue_eq_input`), so the refined value is
+  `linValueRepl` with that input (`refined_eq_repl`). The guarantee and the ceiling are the
+  state-wise minimum and maximum over the unresolved choices (`subGuar`, `subCeil`, by the core's
+  `withChoice`); the coarse value read with them bounds the refined value for every resolution
+  that gives a policy at the draws (`readValue_bracket`), and is exact when nothing is unresolved
+  (`readValue_exact`). They are not affine in the continuation values, so they are not inputs of
+  the replacement form and are valid for one vector only (question C21; `guar_not_input`,
+  `one_vector_only`); a pair of inputs as a range is valid but loose; for responsibility the
+  bracket bounds the likelihood (`likelihood_bracket`; question D26). The ends are state-wise: they
+  are attained by state resolutions where every draw comes from one state (`OneSource`), and need
+  not be otherwise (`guar_not_attained`), since `withChoice` reads the source state of a move; for
+  optima on information states they are bounds (ruling 65; question D11).
 - 2.16 The aspiration rule as a decision rule with memory, next to task 2.8: a policy together
   with a memory update, on a model augmented by a memory type. First with the aspiration as a
   function of the AI player's history of states and own actions, stored as a finite label with a

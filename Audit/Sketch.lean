@@ -11,6 +11,7 @@ import Trial.Models.GoalExamples
 import Trial.Models.Goals
 import Trial.Models.Humans
 import Trial.Models.Inputs
+import Trial.Levels.Revision
 import Trial.Parallel.Product
 import Trial.Parallel.Clocks
 import Trial.Parallel.StuckEvent
