@@ -31,14 +31,19 @@ Keep this file current: update it whenever the state changes, and push.
   the general case** (the user: "2.7: port it to the general case"): every object takes the
   updating rule as a parameter (`UpdateRule` of `main`'s `Trial/Mind/Belief.lean`; ruling 54),
   results stated for every rule where they hold, else with the candidate axiom that suffices or
-  for `bayes`. One background agent, phase 1 (the specification `notes/active-inference.md`,
-  untracked) then a review by the main session, then phase 2 (the Lean); brief private
+  for `bayes`. One background agent, phase 1 (the specification `notes/active-inference.md`)
+  then a review by the main session, then phase 2 (the Lean); brief private
   `drafts/briefs-2026-12-19/brief-port-2.7.md`, progress `drafts/task-2.7-port/PROGRESS.md`. If
   the agent is gone, start a new one from the brief and the progress file.
   The agent stopped at the five-hour usage limit before writing anything (about 11:10 UTC) and
   was resumed at 11:30 UTC. A loop in this session copies untracked public files to private
   `drafts/task-2.7-port/autobackup/` every 10 minutes and pushes them (the user: nothing may be
-  lost).
+  lost). Phase 1 done; reviewed and committed at 11:53 UTC (`ec3afd2`: the note with a review
+  section, questions C38 and C39 in `notes/questions.md`, class C 39, total 102; rows N23, N24,
+  C12, C13 of `notes/normative-parameters.md`; README rows for `model-revision.md`, missed at the
+  2.15 port, and `active-inference.md`). Phase 2 (`Trial/Mind/Inference.lean` and
+  `InferenceOpen.lean`, about four hours) started at 11:54 UTC; then review, gate, commit by the
+  main session.
 - **Standing rule (ruling 113, 19 December 2026):** during work, commit and push at least every
   15 minutes, with this file current: gated work to the public branch, work in progress to the
   private `drafts/task-*/` (named here by its commit). A push of this file alone will do.
