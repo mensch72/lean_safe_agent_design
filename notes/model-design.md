@@ -1146,6 +1146,12 @@ The condition on the rate is needed: if the two moves of a state have clocks of 
 each with the probability 1/2, against a clock of the rate 2, then after the other component's event
 the pending move is the slow one with the probability 5/8, not 1/2.
 
+*19 December 2026: the specification of task 2.19 (b), `notes/parallel-product.md`, corrects one
+claim here: the sum of the two ranks is a rank of the product only where a guard removes the
+phases whose pending draw its component's state does not charge, or which lie before the product
+time (`WF` and `RankLaw` quantify over all states; Section 2 of that note, finding 4). It also
+finds that the pending draw in the state makes state-wise optima clairvoyant (finding 3).*
+
 **Results that stay with the finite family** (plan task 2.19 (a), by hand, checked independently):
 its closure under races, and what a closed family over a field without an exponential needs. They
 are results about one instance, not requirements of the framework.

@@ -585,6 +585,40 @@ adopted).
 - *First needed.* Stage 3.
 - *Sources.* lit-dyncon-Q4, -VQ6, -D3, -M3; lit-traj-VQ (last sentence).
 
+**C43. What a mover of the parallel product observes of the other component** (asked 19 December
+2026; `notes/parallel-product.md`, Section 5.2, P1).
+- *Question.* In the product of two forms racing on one time axis (plan task 2.19 (b)), what is
+  the information state of a mover: its own component's information only, or also something of
+  the other component?
+- *Why it matters.* Which policies the product admits, and so the capabilities that the composition
+  axioms on the product (task 2.19 (d), before task 3.8) compare; with observation the law of the
+  two streams of events depends on the order of ties (`notes/parallel-product.md`, `ex2_order`).
+- *Options.* (a) Its match's information in the other component (`parInfo`, as in the synchronous
+  product; the example uses it); (b) nothing of the other component; (c) more, such as the other
+  component's time.
+- *Default.* None (rule 36). `notes/model-design.md`, Section 2.14, allows the movers to observe the
+  other component's state at its last event and its time, and gives no default. The trial takes
+  the information map as an argument, and every statement holds for each map with
+  `ParInfoAgrees`.
+- *First needed.* Task 2.19 (d), before task 3.8.
+- *Sources.* plan task 2.19; ruling 47 (c); `notes/model-design.md`, Section 2.14;
+  `notes/parallel-product.md`, Section 5.2.
+
+**C44. A parallel product for coarse forms whose duration depends on the action** (asked 19
+December 2026; `notes/parallel-product.md`, Section 5.2, P2).
+- *Question.* The product of task 2.19 (b) assumes that the time of an event is fixed by the state
+  at its start and its first draw (`EventTimeAt`, condition 1 of `notes/model-design.md`, Section
+  2.5). Coarse forms whose duration depends on the action (ruling 20 (i)) do not satisfy it. Is a
+  product for them needed?
+- *Why it matters.* Such a product would race the end of a running action of one component against
+  the other's events, with a pending landing in the state rather than a pending draw: a different
+  construction.
+- *Options.* (a) Not needed: the product is defined for forms with `EventTimeAt`; (b) needed, as a
+  second construction.
+- *Default.* None (rule 36).
+- *First needed.* Task 2.19 (d), before task 3.8.
+- *Sources.* ruling 20 (i); `notes/parallel-product.md`, Section 5.2.
+
 ### Stage 4 (responsibility, steerability, ambiguity, groups)
 
 **C4. Which responsibility measure does the framework apply first?**
@@ -817,6 +851,27 @@ none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
 - *First needed.* Stage 4 (task 4.5).
 - *Sources.* `notes/steerability.md`, Section 6.2.
 
+**C33. The waypoint flag of an embedded tree: which reading of the default of C6** (asked 12
+December 2026; `notes/responsibility-bridge.md`, Section 7.2, Q2).
+- *Question.* The default of C6 flags "the moves that land in an outcome node". The core's flag
+  reads the event type and the pre-event state, not the landing, so in the embedding of a tree it
+  is a function of the node. Which reading: (a) the nodes with some outcome among their children;
+  (b) the nodes all of whose children are outcomes; (c) a forced closing move inserted before
+  every outcome node, flagged alone (the embedding gains states); (d) every move, so that each
+  node is an event?
+- *Why it matters.* The readings differ only on trees with a node that has both outcome and other
+  children (the library's `Hesitation` example has one); there no reading with a flag per node
+  makes a whole tree one event, so the default's reason holds only under (c). `WaypointBeforeEnd`
+  holds under (a), (c) and (d) and fails under (b) for such trees. It bears on task 4.4.
+- *Options.* (a) to (d).
+- *Default.* None (rule 36). The trial of task 2.3 takes the flag as an argument; no statement
+  depends on it, and its examples compute with (a).
+- *First needed.* Stage 4 (task 4.4).
+- *Sources.* `notes/responsibility-bridge.md`, Sections 3.3 and 7.2; register ST-16.
+- *Status (18 December 2026; task 2.3).* Still without a default. The round trip is proved for
+  every flag (`occLabels_embed_wp`, `unfold_embed_wp`, `roundTrip_renaming` in
+  `Trial/Resp/Embed.lean`), so the answer matters only at task 4.4.
+
 ### Stages 3 and 4 (bridges to GameTheory)
 
 **C17. How far do the bridges to GameTheory go?**
@@ -889,6 +944,80 @@ none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
   attaches the behavioural assumptions to the two sentences.
 - *First needed.* Stage 5 (task 5.5); Stage 8 (task 8.3).
 - *Sources.* gt-strands-Q1, -VQ2, -D4, -D5; gt-note 12.
+
+**C34. The exact belief after an observation history of probability zero (L9)** (asked 18
+December 2026; `notes/mind.md`, Section 7.2, M1).
+- *Question.* Plan L9 is open: what is the exact belief of an AI player after an observation
+  history that had probability zero? The options of L9: (a) beliefs are defined only at positive
+  probability; (b) a default belief; (c) no convention, but a predicate "is a posterior" in product
+  form (β(y) · mass J = J(y)), which needs no division and holds at mass zero; (d) a conditional
+  probability system.
+- *Why it matters.* The form of every statement on beliefs in Stage 5 (tasks 5.2 to 5.4). Under (c)
+  the filter theorem of task 2.5 holds without a hypothesis on the mass and (a) follows from it as
+  a corollary; under (b) a statement depends on the default chosen; (d) needs conditional
+  probabilities given events of probability zero, which the finite path law does not provide.
+- *Options.* (a) to (d).
+- *Default.* None (rule 36; L9 asks the user). Proposal of the specification: (c) as the form of
+  every statement, (a) as its corollaries, (b) and (d) not in the finite layer. The trial of task
+  2.5 states its filter theorem in form (c) (`IsPosterior`), so no statement of Stage 2 depends on
+  the answer.
+- *First needed.* Stage 5 (task 5.2); put to the user with C19 in the note of Checkpoint 2.
+- *Sources.* plan L9; `notes/mind.md`, Sections 2.5 and 7.2.
+
+**C35. Exactness of Dirichlet counts against a continuous prior** (asked 18 December 2026;
+`notes/mind.md`, Section 7.2, M2).
+- *Question.* The plan names Dirichlet counts as the example of a learning update (task 2.6). Over
+  a finite list of hypotheses the counts are a sufficient statistic and the grid posterior is
+  exact (task 2.6 states it). Against a Beta or Dirichlet prior on a continuous parameter, the
+  Laplace predictive is exact by an integral identity over ℝ, which the finite layer cannot state.
+  Is that identity to become a theorem, and where?
+- *Why it matters.* Whether the framework claims exactness of the Laplace rule, or only of the
+  grid posterior; the claims audit compares every such claim with a Lean statement.
+- *Options.* A theorem over ℝ in task 5.4 (if Mathlib's Beta integrals suffice); a theorem in the
+  measurable layer (Stage 7); motivation only, with no claim.
+- *Default.* None (rule 36). The trial of task 2.6 states the finite-grid statement only.
+- *First needed.* Stage 5 (task 5.4).
+- *Sources.* plan task 2.6; Section 5.11; `notes/mind.md`, Sections 3.2 and 7.2.
+
+**C39. Does a utility goal have a term at the start state?** (asked 18 December 2026;
+`notes/assistance.md`, Section 5.2, A1).
+- *Question.* Decision 6 makes a goal the special case u_h = U_h(·, g_h) of a utility, and GAC at a
+  start state inside the goal is 1 (Section 5.5). A utility accumulated over moves has no term at
+  the start state, so the two agree at start states outside the goal only.
+- *Why it matters.* Whether "a goal is the special case" holds at every state or below the start
+  state only; the statements of task 5.3 that compare assistance values with capabilities.
+- *Options.* (a) No start term: the special case holds below the start state, and the indicator
+  is GAC's own convention; (b) a field `init : X → K` of the meaning, added at the state where the
+  value is taken, with a flag that ends the accumulation there.
+- *Default.* None (rule 36). Proposal of the specification: (a) for the trial; no statement of the
+  trial of task 2.4 depends on the answer.
+- *First needed.* Stage 5 (task 5.3).
+- *Sources.* plan decision 6, Section 5.5; `notes/assistance.md`, Sections 5.2 and 7 (finding 2).
+- *Status (19 December 2026; task 2.4).* The trial takes (a): `utilValue_ofReach` (by `rfl`) and
+  `gac_eq_utilValue` (at a state outside the goal), in `Trial/Mind/Assist.lean`.
+
+**C40. Which value does the assisting AI player's decision rule use at a later decision point,
+when utility goals discount differently?** (asked 18 December 2026; `notes/assistance.md`,
+Section 5.2, A2).
+- *Question.* With the principal's own discounting inside each utility goal (ruling 21), two
+  candidates rank the AI player's actions differently at a decision point after the start: (a)
+  the value at the start, which there equals the optimum against the filter weighted by the
+  principal's own weights of the moves already made; (b) the value from the decision point on
+  against the filter, the reading of the partially observed decision problem of plan Section 5.7
+  and task 5.3. They agree when the accumulated weight is the same on all paths that agree with
+  the AI player's record, for instance with one common weight.
+- *Why it matters.* Task 5.3 cannot state its theorem for different weights before the answer;
+  (b) is not time-consistent with (a), and (a) needs a forward mass with the weights as factors.
+- *Options.* (a); (b); both as candidates of their own.
+- *Default.* None (rule 36). The trial of task 2.4 computes both on its example (by hand: 1023/2500
+  for the optimum at the start, 159/400 for the rule at the filter) and decides neither.
+- *First needed.* Stage 5 (task 5.3).
+- *Sources.* plan Section 5.7, task 5.3; ruling 21; `notes/assistance.md`, Sections 1.3, 5.2 and
+  7 (finding 6).
+- *Status (19 December 2026; task 2.4).* The numbers are confirmed by the kernel on the example
+  (`values_nine`, `q_values`, `proc_follows_word`, `values_same`, `proc_same` in
+  `Trial/Mind/Assist.lean`): with two weights 1023/2500 at the start against 159/400 for the
+  procedure at the filter; with one weight both give "always ask" (6561/10000).
 
 ### Stage 6 (hierarchies)
 
@@ -991,6 +1120,53 @@ none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
   has the waypoint flag of its draw, so "not a waypoint" cannot be asked there (plan Section 5.3,
   decision 11; `model-design.md`, Section 2.9).
 
+**C36. Time consistency in the measurable layer: is the family M_s a datum?** (asked 18 December
+2026; `notes/measurable-layer.md`, Section 6.2, Q1).
+- *Question.* `notes/model-design.md`, Section 2.13 (property 3 of κ and O), leaves open whether the
+  measurable core takes the family M_s (the law of the state at time s after an event and before
+  the next) as a third kernel, or states time consistency with M_s determined by O for almost
+  every s.
+- *Why it matters.* The fields of the measurable form (task 7.1) and what a flow must provide (task
+  7.3).
+- *Options.* (a) M_s a datum, and time consistency a property that relates it to κ and O; (b) no
+  datum: time consistency asks that such a family exists.
+- *Default.* None (rule 36). The trial of task 2.11 writes both readings (`TimeConsistentWith M`,
+  `TimeConsistent`), so no statement of Stage 2 depends on the answer.
+- *First needed.* Stage 7 (task 7.1).
+- *Sources.* `notes/model-design.md`, Section 2.13; `notes/measurable-layer.md`, Sections 2.2 (item
+  9) and 6.2.
+
+**C37. Agreement of the layers for finite forms whose wait reads the action or the landing**
+(asked 18 December 2026; `notes/measurable-layer.md`, Section 6.2, Q2).
+- *Question.* With κ as the datum of the measurable form (ruling 34 (1)), the law of the wait of a
+  measurable move is its law given (x, e, y). A finite form may give a move a wait that depends on
+  the action or the landing state (ruling 20 (i), coarse models). Task 7.2 says that "the finite
+  layer is the discrete case of the measurable layer": for which finite forms is that stated?
+- *Why it matters.* The scope of task 7.2, and whether coarse models have a measurable image.
+- *Options.* (a) Forms with `DrawOnly` only; (b) every form, through a refinement that splits such
+  a move into an instantaneous sub-move of the action and a timed chance move whose draw carries
+  the joint law of the wait and the landing, with the path laws compared after merging pairs of
+  moves; (c) the measurable form also stores a law of the wait for every move (against ruling 34
+  (1) as written).
+- *Default.* None (rule 36). The trial of task 2.11 states (a), the only option its types allow
+  without new constructions.
+- *First needed.* Stage 7 (task 7.2).
+- *Sources.* `notes/measurable-layer.md`, Sections 2.2 (item 2), 3, 6.2 and 8 (finding 1).
+
+**C38. The occupation kernel of a finite form** (asked 18 December 2026;
+`notes/measurable-layer.md`, Section 6.2, Q3).
+- *Question.* Task 7.2 relates the layers "via the pre-event kernel and the occupation kernel", but
+  a finite form stores no occupation kernel (`DECISIONS.md`, the amendment of L4). Where does the
+  occupation kernel O of the image of a finite form come from?
+- *Why it matters.* The statements of task 7.2, and every metric that integrates over the time
+  between events.
+- *Options.* (a) Only forms whose state does not move between events, with O built from κ
+  (`occStill`); (b) O given with the finite form, as an input of the agreement.
+- *Default.* None (rule 36). The trial's `ofFinite` takes O as an argument, and `occStill` is one
+  value of it.
+- *First needed.* Stage 7 (task 7.2).
+- *Sources.* `notes/measurable-layer.md`, Sections 3, 6.2 and 8 (finding 2).
+
 ### Stage 9 (extensions)
 
 **C26. Memory of the aspiration rule.**
@@ -1058,149 +1234,6 @@ none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
 - *Default.* None (rule 36). No statement of tasks 2.8 and 2.16 depends on it.
 - *First needed.* Stage 9 (task 9.2).
 - *Sources.* `notes/aspiration.md`, Sections 5 and 7.
-
-**C33. The waypoint flag of an embedded tree: which reading of the default of C6** (asked 12
-December 2026; `notes/responsibility-bridge.md`, Section 7.2, Q2).
-- *Question.* The default of C6 flags "the moves that land in an outcome node". The core's flag
-  reads the event type and the pre-event state, not the landing, so in the embedding of a tree it
-  is a function of the node. Which reading: (a) the nodes with some outcome among their children;
-  (b) the nodes all of whose children are outcomes; (c) a forced closing move inserted before
-  every outcome node, flagged alone (the embedding gains states); (d) every move, so that each
-  node is an event?
-- *Why it matters.* The readings differ only on trees with a node that has both outcome and other
-  children (the library's `Hesitation` example has one); there no reading with a flag per node
-  makes a whole tree one event, so the default's reason holds only under (c). `WaypointBeforeEnd`
-  holds under (a), (c) and (d) and fails under (b) for such trees. It bears on task 4.4.
-- *Options.* (a) to (d).
-- *Default.* None (rule 36). The trial of task 2.3 takes the flag as an argument; no statement
-  depends on it, and its examples compute with (a).
-- *First needed.* Stage 4 (task 4.4).
-- *Sources.* `notes/responsibility-bridge.md`, Sections 3.3 and 7.2; register ST-16.
-- *Status (18 December 2026; task 2.3).* Still without a default. The round trip is proved for
-  every flag (`occLabels_embed_wp`, `unfold_embed_wp`, `roundTrip_renaming` in
-  `Trial/Resp/Embed.lean`), so the answer matters only at task 4.4.
-
-
-**C34. The exact belief after an observation history of probability zero (L9)** (asked 18
-December 2026; `notes/mind.md`, Section 7.2, M1).
-- *Question.* Plan L9 is open: what is the exact belief of an AI player after an observation
-  history that had probability zero? The options of L9: (a) beliefs are defined only at positive
-  probability; (b) a default belief; (c) no convention, but a predicate "is a posterior" in product
-  form (β(y) · mass J = J(y)), which needs no division and holds at mass zero; (d) a conditional
-  probability system.
-- *Why it matters.* The form of every statement on beliefs in Stage 5 (tasks 5.2 to 5.4). Under (c)
-  the filter theorem of task 2.5 holds without a hypothesis on the mass and (a) follows from it as
-  a corollary; under (b) a statement depends on the default chosen; (d) needs conditional
-  probabilities given events of probability zero, which the finite path law does not provide.
-- *Options.* (a) to (d).
-- *Default.* None (rule 36; L9 asks the user). Proposal of the specification: (c) as the form of
-  every statement, (a) as its corollaries, (b) and (d) not in the finite layer. The trial of task
-  2.5 states its filter theorem in form (c) (`IsPosterior`), so no statement of Stage 2 depends on
-  the answer.
-- *First needed.* Stage 5 (task 5.2); put to the user with C19 in the note of Checkpoint 2.
-- *Sources.* plan L9; `notes/mind.md`, Sections 2.5 and 7.2.
-
-**C35. Exactness of Dirichlet counts against a continuous prior** (asked 18 December 2026;
-`notes/mind.md`, Section 7.2, M2).
-- *Question.* The plan names Dirichlet counts as the example of a learning update (task 2.6). Over
-  a finite list of hypotheses the counts are a sufficient statistic and the grid posterior is
-  exact (task 2.6 states it). Against a Beta or Dirichlet prior on a continuous parameter, the
-  Laplace predictive is exact by an integral identity over ℝ, which the finite layer cannot state.
-  Is that identity to become a theorem, and where?
-- *Why it matters.* Whether the framework claims exactness of the Laplace rule, or only of the
-  grid posterior; the claims audit compares every such claim with a Lean statement.
-- *Options.* A theorem over ℝ in task 5.4 (if Mathlib's Beta integrals suffice); a theorem in the
-  measurable layer (Stage 7); motivation only, with no claim.
-- *Default.* None (rule 36). The trial of task 2.6 states the finite-grid statement only.
-- *First needed.* Stage 5 (task 5.4).
-- *Sources.* plan task 2.6; Section 5.11; `notes/mind.md`, Sections 3.2 and 7.2.
-
-**C36. Time consistency in the measurable layer: is the family M_s a datum?** (asked 18 December
-2026; `notes/measurable-layer.md`, Section 6.2, Q1).
-- *Question.* `notes/model-design.md`, Section 2.13 (property 3 of κ and O), leaves open whether the
-  measurable core takes the family M_s (the law of the state at time s after an event and before
-  the next) as a third kernel, or states time consistency with M_s determined by O for almost
-  every s.
-- *Why it matters.* The fields of the measurable form (task 7.1) and what a flow must provide (task
-  7.3).
-- *Options.* (a) M_s a datum, and time consistency a property that relates it to κ and O; (b) no
-  datum: time consistency asks that such a family exists.
-- *Default.* None (rule 36). The trial of task 2.11 writes both readings (`TimeConsistentWith M`,
-  `TimeConsistent`), so no statement of Stage 2 depends on the answer.
-- *First needed.* Stage 7 (task 7.1).
-- *Sources.* `notes/model-design.md`, Section 2.13; `notes/measurable-layer.md`, Sections 2.2 (item
-  9) and 6.2.
-
-**C37. Agreement of the layers for finite forms whose wait reads the action or the landing**
-(asked 18 December 2026; `notes/measurable-layer.md`, Section 6.2, Q2).
-- *Question.* With κ as the datum of the measurable form (ruling 34 (1)), the law of the wait of a
-  measurable move is its law given (x, e, y). A finite form may give a move a wait that depends on
-  the action or the landing state (ruling 20 (i), coarse models). Task 7.2 says that "the finite
-  layer is the discrete case of the measurable layer": for which finite forms is that stated?
-- *Why it matters.* The scope of task 7.2, and whether coarse models have a measurable image.
-- *Options.* (a) Forms with `DrawOnly` only; (b) every form, through a refinement that splits such
-  a move into an instantaneous sub-move of the action and a timed chance move whose draw carries
-  the joint law of the wait and the landing, with the path laws compared after merging pairs of
-  moves; (c) the measurable form also stores a law of the wait for every move (against ruling 34
-  (1) as written).
-- *Default.* None (rule 36). The trial of task 2.11 states (a), the only option its types allow
-  without new constructions.
-- *First needed.* Stage 7 (task 7.2).
-- *Sources.* `notes/measurable-layer.md`, Sections 2.2 (item 2), 3, 6.2 and 8 (finding 1).
-
-**C38. The occupation kernel of a finite form** (asked 18 December 2026;
-`notes/measurable-layer.md`, Section 6.2, Q3).
-- *Question.* Task 7.2 relates the layers "via the pre-event kernel and the occupation kernel", but
-  a finite form stores no occupation kernel (`DECISIONS.md`, the amendment of L4). Where does the
-  occupation kernel O of the image of a finite form come from?
-- *Why it matters.* The statements of task 7.2, and every metric that integrates over the time
-  between events.
-- *Options.* (a) Only forms whose state does not move between events, with O built from κ
-  (`occStill`); (b) O given with the finite form, as an input of the agreement.
-- *Default.* None (rule 36). The trial's `ofFinite` takes O as an argument, and `occStill` is one
-  value of it.
-- *First needed.* Stage 7 (task 7.2).
-- *Sources.* `notes/measurable-layer.md`, Sections 3, 6.2 and 8 (finding 2).
-
-**C39. Does a utility goal have a term at the start state?** (asked 18 December 2026;
-`notes/assistance.md`, Section 5.2, A1).
-- *Question.* Decision 6 makes a goal the special case u_h = U_h(·, g_h) of a utility, and GAC at a
-  start state inside the goal is 1 (Section 5.5). A utility accumulated over moves has no term at
-  the start state, so the two agree at start states outside the goal only.
-- *Why it matters.* Whether "a goal is the special case" holds at every state or below the start
-  state only; the statements of task 5.3 that compare assistance values with capabilities.
-- *Options.* (a) No start term: the special case holds below the start state, and the indicator
-  is GAC's own convention; (b) a field `init : X → K` of the meaning, added at the state where the
-  value is taken, with a flag that ends the accumulation there.
-- *Default.* None (rule 36). Proposal of the specification: (a) for the trial; no statement of the
-  trial of task 2.4 depends on the answer.
-- *First needed.* Stage 5 (task 5.3).
-- *Sources.* plan decision 6, Section 5.5; `notes/assistance.md`, Sections 5.2 and 7 (finding 2).
-- *Status (19 December 2026; task 2.4).* The trial takes (a): `utilValue_ofReach` (by `rfl`) and
-  `gac_eq_utilValue` (at a state outside the goal), in `Trial/Mind/Assist.lean`.
-
-**C40. Which value does the assisting AI player's decision rule use at a later decision point,
-when utility goals discount differently?** (asked 18 December 2026; `notes/assistance.md`,
-Section 5.2, A2).
-- *Question.* With the principal's own discounting inside each utility goal (ruling 21), two
-  candidates rank the AI player's actions differently at a decision point after the start: (a)
-  the value at the start, which there equals the optimum against the filter weighted by the
-  principal's own weights of the moves already made; (b) the value from the decision point on
-  against the filter, the reading of the partially observed decision problem of plan Section 5.7
-  and task 5.3. They agree when the accumulated weight is the same on all paths that agree with
-  the AI player's record, for instance with one common weight.
-- *Why it matters.* Task 5.3 cannot state its theorem for different weights before the answer;
-  (b) is not time-consistent with (a), and (a) needs a forward mass with the weights as factors.
-- *Options.* (a); (b); both as candidates of their own.
-- *Default.* None (rule 36). The trial of task 2.4 computes both on its example (by hand: 1023/2500
-  for the optimum at the start, 159/400 for the rule at the filter) and decides neither.
-- *First needed.* Stage 5 (task 5.3).
-- *Sources.* plan Section 5.7, task 5.3; ruling 21; `notes/assistance.md`, Sections 1.3, 5.2 and
-  7 (finding 6).
-- *Status (19 December 2026; task 2.4).* The numbers are confirmed by the kernel on the example
-  (`values_nine`, `q_values`, `proc_follows_word`, `values_same`, `proc_same` in
-  `Trial/Mind/Assist.lean`): with two weights 1023/2500 at the start against 159/400 for the
-  procedure at the filter; with one weight both give "always ask" (6561/10000).
 
 **C41. What does the end of the play cost in the expected free energy?** (asked 18 December
 2026; `notes/active-inference.md`, Section 5.2, I1).
@@ -2036,10 +2069,10 @@ NM:476–478, 584–585 (places as in lit-namdp-D8); `code/empo_tree.py:106–10
 |---|---|---|
 | A | needed at Checkpoint 0 | 4 |
 | B | needed before the core is frozen (Checkpoint 2) | 12 |
-| C | needed at a later stage | 42 |
+| C | needed at a later stage | 44 |
 | D | settled by the default unless the user objects | 26 |
 | E | possible errors or gaps in the papers and notes | 21 |
-| | **Total** | **105** |
+| | **Total** | **107** |
 
 Of these, 83 were found in Stage 0; B9 to B12 were added in Stage 2 (the review of 3 December 2026).
 C30 and C31 were added on 12 December 2026 (the specification of task 2.2), and C32 on the same
@@ -2047,11 +2080,14 @@ day (tasks 2.8 and 2.16). D22 and D23 were added the same day (the specification
 2.13), and C33 and D24 (the specification of task 2.3). C34 and C35 were added on 18 December
 2026 (the specification of tasks 2.5, 2.6 and 2.10), and C36 to C38 on the same day (the
 specification of task 2.11), and D25 and D26 (the specification of task 2.15), and C39 to C42 (the
-specifications of tasks 2.4 and 2.7).
+specifications of tasks 2.4 and 2.7), and C43 and C44 on 19 December 2026 (the specification of
+task 2.19 (b)).
 
-Class C by stage: Stage 3: 3 (C1 to C3); Stage 4: 16 (C4 to C16, C30, C31, C33); Stages 3 and
-4: 1 (C17); Stage 5: 7 (C18 to C20, C34, C35, C39, C40); Stage 6: 4 (C21 to C24); Stage 7: 4 (C25,
-C36 to C38); Stage 9: 7 (C26 to C29, C32, C41, C42).
+Class C by stage: Stage 3: 5 (C1 to C3, C43, C44); Stage 4: 16 (C4 to C16, C30, C31, C33); Stages 3
+and 4: 1 (C17); Stage 5: 7 (C18 to C20, C34, C35, C39, C40); Stage 6: 4 (C21 to C24); Stage 7: 4
+(C25, C36 to C38); Stage 9: 7 (C26 to C29, C32, C41, C42). The entries of class C stand under the
+heading of their stage (regrouped on 19 December 2026; until then the entries from C32 on stood
+under Stage 9 whatever their stage; their text is unchanged).
 
 Class E by source: EMPO paper 8; responsibility material 3; trajectory-power note 1;
 steerability note and short paper 3; dynamic-consistency note 1; Dima et al. (2025) 3;

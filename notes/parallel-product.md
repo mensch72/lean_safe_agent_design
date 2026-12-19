@@ -1,0 +1,257 @@
+# The independent parallel evolution: specification of plan task 2.19 (b) (draft, 19 December 2026)
+
+Written before the trial file of the step (plan rule 35). The frame is plan task 2.19 with
+decision 16, task 2.1 (d) and its Done paragraph, Section 5.3, L4 and L7 with their amendments;
+`DECISIONS.md`, rulings 39, 47 and 48; `notes/model-design.md`, Sections 2.5, 2.7, 2.11 and 2.14
+(the proposal "The product of plan task 2.19 (b)" is the starting point);
+`notes/power-axiomatics.md`, Sections 2 and 6.4; questions E2 and E10 of `notes/questions.md`; the
+code `SafeAgents/Core/Fin.lean`, `Core/Wait.lean`, `Trial/Power/Operations.lean`, `Trial/Models/`
+and `Trial/README.md`. This note is
+phase 1: it contains no Lean file. Marked **[checked]**: elaborated against the code in a private
+scratch file in phase 1 (every definition and the type of every statement below; the facts of the
+example by the kernel).
+
+**What the step tests.** Two forms with the world time in the state run side by side on one time
+axis; a race between their next events decides which moves next and in which component (ruling
+47 (c)). Is this product an event game form of the existing core types, with the time in the state
+(ruling 48 (b))? Does the core lack anything that the product needs? A missing part is a finding
+(Section 2); no change is made.
+
+**Method (ruling 46; plan rule 41).** The product is an operation on models; this note says what
+holds of it. Nothing is said about which axioms about it are wanted.
+
+**Words.** Component 1 and 2 are the forms G₁, G₂. A *product state* has the two component states
+and a *phase*. A component's *pending draw* is the draw (e, y) of its next event, made and not yet
+moved. The *event time* of a draw is the time at which the event it begins happens. A *start state*
+has the phase `start` and equal component times.
+
+---
+
+## 1. The step and its file
+
+One trial file, `Trial/Power/Parallel.lean`: the product is an operation on models of the kind of
+`Operations.lean` (row `Models/Domains` of plan Section 7.3). It imports `Trial.Models.Humans` only,
+not `Operations.lean`, which has `sorry` (through `Sync.lean`) and would keep the file out of the
+audit. Statements marked S go to `Trial/Power/ParallelOpen.lean`, which nothing imports. Namespaces
+`SafeAgents` and `SafeAgents.ParExample`; the names are proposals.
+
+### 1.1 Declarations
+
+| Proposed name | Type, in words | Mark |
+|---|---|---|
+| `GameSig.par S₁ S₂ κ` | movers and kinds of S₁; event types `S₁.E ⊕ S₂.E`; information states `S₁.B × S₂.B`; actions `S₁.A ⊕ S₂.A`; owner of `inl e₁` is `S₁.owner e₁`, of `inr e₂` is `κ (S₂.owner e₂)`; menu of `inl e₁` at b is `S₁.menu e₁ b.1` mapped by `inl` (`inr` alike) | def [checked] |
+| `ParPhase E₁ X₁ E₂ X₂` | `start`; `last₁ (mid : Bool) (pend : Option (E₂ × X₂))`: component 1 moved last, `mid` if that move did not end an event, `pend` component 2's pending draw; `last₂` alike; with `setLast₁`, `setLast₂` and `shape` (the phase without the pending draw) | def [checked] |
+| `ParState S₁ S₂ X₁ X₂` | the structure of `s₁ : X₁`, `s₂ : X₂`, `ph : ParPhase S₁.E X₁ S₂.E X₂` | def [checked] |
+| `TimeData S X K` | `t : X → K`, the time at a state; `et : X → S.E → X → K`, the event time of a draw (e, y) from x | def [checked] |
+| `EventGameForm.EventTimeAt G c` | **condition 1 of Section 2.5 with the time in the state**: a move that ends an event lands at the event time of its draw, `t dst = et src e y`; after a sub-move every draw from the landing state has that event time | def [checked] |
+| `EventGameForm.EventNotEarly G c` | every charged draw from x has `t x ≤ et x e y` | def [checked] |
+| `EventGameForm.MatchedOwners G₂ S₁ μ κ` | at every charged draw of G₂ with owner j: `μ (κ j) = j` and `S₁.kind (κ j) = S₂.kind j` | def [checked] |
+| `ParState.time c₁ c₂` | `max (t₁ s₁) (t₂ s₂)`: the time of the last product event | def [checked] |
+| `parRace c₁ c₂ tie x₁ x₂ p₁ p₂` | the product draw of a race: `inl` with p₂ pending if `et₁ < et₂`, or equal and `tie` says 1; else `inr` with p₁ pending | def [checked] |
+| `parOK G₁ G₂ c₁ c₂ x` | **the guard** (Boolean): at `start` equal times; a pending draw is charged by its component's state and not earlier than the product time; every charged draw of the component that draws is not earlier than it | def [checked] |
+| `parPre G₁ G₂ c₁ c₂ tie` | the pre-event kernel before the guard (Section 1.2) | def [checked] |
+| `parInfo G₁ G₂ μ` | `i, x ↦ (G₁.info i s₁, G₂.info (μ i) s₂)`, the pair along the matching | def [checked] |
+| `EventGameForm.par G₁ G₂ c₁ c₂ κ I fixed tie` | **the product**: information `I`; pre-event kernel `parPre` where `parOK`, else none; landing of the moving component, phase set by its flag; law `fixed (time dst − time src)` on moves that end an event, `NoWait.noWait` on sub-moves; flag of the component's draw; rank `rank₁ s₁ + rank₂ s₂` | def [checked] |
+| `ParInfoAgrees G₁ G₂ κ I` | `(I (owner e₁) y).1 = G₁.infoAt e₁ s₁`, and for a charged draw (e₂, y₂) of G₂ and `y.s₂ = y₂`, `(I (κ (owner e₂)) y).2 = G₂.infoAt e₂ y₂` | def [checked] |
+| `ParInfoBlind I` | `I i y` depends on `y.s₁`, `y.s₂` only | def [checked] |
+| `StatePolicy.ReadsNoPending σ` | σ e y depends on `y.s₁`, `y.s₂` and `y.ph.shape` only | def [checked] |
+| `parInfo_agrees` | `MatchedOwners` gives `ParInfoAgrees` for `parInfo` | P [checked] |
+| `par_isMove_inl`, `_inr` | a product move of component 1 (2) is a move of G₁ (G₂), and the other state is unchanged; under `ParInfoAgrees` | P [checked] |
+| `par_rankLaw` | from `G₁.RankLaw`, `G₂.RankLaw` and `ParInfoAgrees` | P |
+| `par_wf` | **well-formed** from `G₁.WF`, `G₂.WF`, `ParInfoAgrees`, the kinds of the owners matched, `fixed d` well-formed for `0 ≤ d`, `noWait` well-formed, and `EventTimeAt` of both | P [checked] |
+| `par_timeInState` | `TimeInState fixed (ParState.time c₁ c₂)` from `TimeInState` of both (only "a sub-move keeps the time" is used) | P [checked] |
+| `par_instantSubmoves` | from `InstantSubmoves` of both and `ParInfoAgrees` | P [checked] |
+| `par_hold_inl`, `_inr` | at a move that ends an event of component 1 from a state with `t₂ s₂ ≤ t₁ s₁`, the product's law is G₁'s, under `TimeInState` of G₁ | P [checked] |
+| `lift_par_readsNoPending` | under `ParInfoBlind I` the lift of every profile reads no pending draw | P [checked] |
+| `Profile.par π₁ π₂` | goal-wise product: `inl e₁` reads `b.1` with π₁, `inr e₂` reads `b.2` with π₂ | def [checked] |
+| `Profile.par_legal` | legal (on the menu, probabilities) if both are | P |
+| `InfoPolicy.par κ own₁ own₂ τ₁ τ₂`, `liftInfo_par` | product of joint policies as `InfoPolicy.prod`, with no condition on owners (a move is one component's); its lift under `parInfo` is the components' lifts mapped by `inl`, `inr` | def [checked]; P |
+| `Meaning.par`, `GoalSet.par` | goals g¹ × g² on product states: a pair of reach goals is attained at the first product waypoint where both hold; pairs of sequences cell by cell; volumes multiply | def [checked] |
+| `HumanModel.par μ κ H₁ H₂`, `WorldModel.par` | the record as `HumanModel.prod`; the world model with Ψ₁ × Ψ₂ at the start states | def [checked] |
+| `parSplit κ` | the component moves of a product history, as a pair of lists | def [checked] |
+| `par_reach_ok` | every state on a history from a start state passes the guard (under `ParInfoAgrees`, `TimeInState`, `InstantSubmoves`, `EventTimeAt`, `EventNotEarly` of both) | S [checked]; attempted |
+| `par_split` | **independence**: from a start state, under `Profile.par π₁ π₂`, the law of `parSplit` of the product's histories is the product of the two path laws (denotations), for both values of `tie` | S [checked] |
+| `ParExample.*` | Section 1.3 | def, kernel |
+
+### 1.2 The construction
+
+- **Pre-event kernel.** At `start` both components draw (a `bind` of the two kernels) and every pair
+  races; a terminal component lets the other run alone. At `last₁ false (some p₂)` component 1
+  draws and each draw races p₂; if component 1 is terminal, p₂ moves. At `last₁ true pend`
+  component 1 continues its event without a race: the race was decided at its first draw, and no
+  event of the other comes between the sub-moves of one event (Section 2.14). At `last₁ false
+  none` component 1 runs alone. `last₂` alike. A product draw is `(inl e₁, ⟨y₁, x₂, ph′⟩)`, whose
+  phase carries the pending draw for the landing.
+- **The time.** Not stored: `ParState.time` is the larger component time. Under `TimeInState` a
+  state inside an event carries the time of the previous event of its component, so the component
+  that moved last does not carry the product's time while it is inside an event; the maximum does.
+- **The guard.** `WF` and `RankLaw` quantify over all states. A phase with a pending draw that its
+  component's state does not charge has moves that need not lower the rank, and a pending draw
+  earlier than the time gives a negative duration. `parOK` removes the draws there, as `syncProd`
+  removes them where the stages differ. `par_reach_ok` says that no state that a play from a start
+  state reaches is cut.
+- **Laws.** The product reads no law of a component: under `TimeInState` its laws are fixed
+  durations from the times, and `par_hold_inl` shows that they agree with the component's where
+  that component moved last. It asks of `D` only `NoWait` and the map `fixed` that `TimeInState`
+  already takes.
+
+### 1.3 The example `ParExample` (over ℚ)
+
+One human h, kind player, owns every move in both components; the information state is the
+component state; the matching is the identity. Component A: `a0 → a1 → a2` with events at the times
+1 and 2 (forced action), and `c0 → cL | cR`, where h decides at the time d. Component B: from `b0`
+one event of nature at the time u or v, probability 1/2 each (pre-event states `p1`, `p3`), forced.
+All laws are fixed durations. Facts, by the kernel **[checked]**:
+
+| Fact | Value |
+|---|---|
+| `formA_wf`, `formB_wf` | by `wfB` |
+| `ex1_tieA` (d, u, v = 1, 1, 3; A first at ties) | histories A, B, A with durations 1, 0, 1 and A, A, B with 1, 1, 1; weight 1/2 each |
+| `ex1_tieB` (B first) | B, A, A with 1, 0, 1, and A, A, B with 1, 1, 1 |
+| `ex1_pairGoal` (pair goal (a1, b0), weight 1) | 1 with A first, 1/2 with B first |
+| `guard_cuts` | a pending draw not charged by `b0`, or earlier than the time, gives no draw |
+| `ex2_order` (d, u, v = 1, 1, 1; h observes B, plays L once B has moved) | R with A first, L with B first; under the product profile L in both orders |
+| `ex3_clairvoyant` (d, u, v = 2, 3, 4; goal (cL, b1) or (cR, b3)) | `gacMaxOver` 1; each policy that does not read the pending draw 1/2 |
+
+Phase 2 adds the instances of `par_wf` and `par_timeInState` for the example, and checks
+`par_split` on ex1 by the kernel.
+
+---
+
+## 2. Relation to existing declarations
+
+**Reused unchanged.** The core: `EventGameForm`, `IsMove`, `WF`, `RankLaw`, `TimeInState`,
+`InstantSubmoves`, `NoWait`, `WaitWF`, `lift`, `liftInfo`, `believed`, `pathLawFrom`, `gacMaxOver`,
+`FinDist` with `bind`, `map`, `support`, `Charges`. The trial: `HumanModel`, `GoalSet`,
+`WorldModel`, `WaitLaw.fixed_wf`, `WaitLaw.none_wf`. From `Operations.lean` the pattern, not the
+code: the matching of ruling 39 (movers of the first component, `μ` and `κ`), the information pair
+along `μ`, `InfoPolicy.prod`, `HumanModel.prod`, the product weight of `WorldModel.syncProd`.
+
+**Considered and not used.** `GameSig.prod` does not fit: its event types are pairs owned by the
+owner of the first, and its actions pairs with the product of the menus, because both components
+move at once; here a move is one component's, so event types and actions are sums and the owner of
+a move of component 2 is found by `κ`. `syncProd` and `OwnersMatch` belong to that signature.
+`GameSig.IsMatching` is not imported: `par_wf` needs only `MatchedOwners`, which `IsMatching` gives
+for the players (the movers of other kinds need it as a hypothesis, as for `OwnersMatch`).
+`FinDist.prod` is replaced by a `bind`. `ofDraw` and `DrawOnly`: not needed.
+
+**What of the core is missing** (findings for Checkpoint 2; no change made).
+
+1. *For the product as an event game form: nothing.* Every field, `WF`, `TimeInState` and
+   `InstantSubmoves` are stated with the existing types, if the tests of Section 3 pass.
+2. *The event time.* `TimeInState` gives the time at states, not the event time of a draw; the
+   race needs it, so `TimeData.et` and `EventTimeAt` are new (trial). With the measurable
+   convention (the time at the pre-event state, `notes/measurable-layer.md`) `et` would be read
+   from y for forms whose every event is one move; with sub-moves it cannot be, since a state inside
+   an event carries the time of the previous event.
+3. *A hidden part of the state.* State policies, `Staged.withChoice` with `gacMaxOver` and
+   `gacMinOver`, and `AmbiguityObservesState` read the whole state, and here the state holds the
+   future: the state-wise optimum is clairvoyant (`ex3_clairvoyant`: 1 against 1/2), and no
+   information map of the type `S₁.B × S₂.B` is injective on states that differ only in the phase.
+   The core has no optimum over the state policies that do not read a given part of the state.
+   Lifts of profiles and joint policies are fine (`lift_par_readsNoPending`). Ways without a core
+   change, not in this step: the maximum over a list of policies that do not read it, or the
+   product with the pending draw drawn afresh after every event from its law given its age, which
+   has no hidden part but needs conditional laws, so a field.
+4. *Global laws.* The guard (Section 1.2) needs decidable equality of K and of the component states.
+   The sum of the ranks is a rank only with it (Section 2.14 states it without a condition).
+5. *Laws of waiting times.* The product needs no race of laws (plan task 2.19 (a) confirmed): `D`
+   is used through `NoWait`, `fixed` and `WaitWF`, and the product adds the hypotheses that `fixed
+   d` (d ≥ 0) and `noWait` are well-formed.
+
+---
+
+## 3. The tests
+
+| Test | What phase 2 shows | Passes if | A change of the core is needed if |
+|---|---|---|---|
+| T1. An event game form | `EventGameForm.par` elaborates **[checked]**; `par_wf`, `par_rankLaw` | proved with the hypotheses listed | a clause of `WF` cannot hold for the product under any guard that keeps the reachable states (`par_reach_ok`) |
+| T2. The time in the state | `par_timeInState`, `par_instantSubmoves`, `par_hold_inl`; ex1 durations | proved | `TimeInState` cannot be stated for the product time |
+| T3. The race and ties | ex1 (both orders), `ex1_pairGoal`, `ex2_order` | kernel facts | — |
+| T4. Independence | `par_split`; checked on ex1 by the kernel | proved, or stays S with the kernel instance | — (an S statement is not a failure) |
+| T5. The pending draw | `lift_par_readsNoPending`; `ex3_clairvoyant` | proved; kernel | — (finding 3 of Section 2 is a finding, not a failure of T5) |
+| T6. The record | `parInfo_agrees`, `Profile.par_legal`, `liftInfo_par` | proved | — |
+
+---
+
+## 4. Scalars
+
+- **No scalars**: `GameSig.par`, `ParPhase`, `ParState`, `parSplit`.
+- **`[Semiring K] [LinearOrder K] [Sub K] [NoWait D]`** and decidable equality of the component
+  states: `parRace`, `parOK`, `parPre`, `EventGameForm.par`; `[Zero K]` for the named predicates;
+  `[Mul K]` for `GoalSet.par` and `HumanModel.par`.
+- **`[Ring K] [LinearOrder K] [IsOrderedRing K]`** (the generic ordered field included), with
+  `[WaitWF D]`: every P and S statement. `WorldModel.par` asks `[Ring K]` (the finite family).
+- **ℚ**: the example by the kernel, through `Semiring ℚ`, `LinearOrder ℚ` and `Sub ℚ` only, never
+  `Field ℚ`. Cost in phase 1: 6.4 s and 6.6 GB, the imports dominating.
+
+---
+
+## 5. Open points
+
+### 5.1 With a working default
+
+| Point | Working default | Source |
+|---|---|---|
+| Ties | an order of the components, as the argument `tie` on the two draws (example: both constants); a component whose last move did not end an event moves first | Section 2.14 |
+| Ties and goals | the product visits the state between two simultaneous events, so a pair goal can depend on the order without observation (`ex1_pairGoal`); kept | consequence of the default |
+| The pending draw | read by no information map and no lift; ambiguity movers read no pending draw, so `AmbiguityObservesState` fails, and views that assume it need a version up to the phase (not in this step) | Section 2.14 |
+| Movers of the product | those of component 1, along a matching | ruling 39 |
+| Goals | pairs g¹ × g², a pair of reach goals attained at the first product waypoint where both hold | plan task 2.19 (b); `Meaning.prod` |
+| Policies | goal-wise products (`Profile.par`, `InfoPolicy.par`) | plan task 2.19 (b); `InfoPolicy.prod` |
+| Ψ of the product | the product weight, at the start states | `WorldModel.syncProd`; `SyncModel.toWorld` puts the weight at the round states |
+| Event time | an argument `et` with `EventTimeAt` | condition 1, Section 2.5 |
+
+### 5.2 Questions without a working default (rule 36)
+
+- **P1. What a mover observes of the other component.** The definition takes the information map
+  `I` as an argument and every statement holds for each I with `ParInfoAgrees` (and, where needed,
+  `ParInfoBlind`), so nothing is decided. Options: (a) its match's information there, `parInfo`, as
+  in the synchronous product; the example uses it; (b) nothing of it; (c) more, such as the other
+  component's time. Section 2.14 says that the movers may observe the other component's state at
+  its last event and its time, and gives no default.
+- **P2. Coarse forms whose duration depends on the action** (ruling 20 (i)). `EventTimeAt` excludes
+  them. A product for them would race the end of a running action of one component against the
+  other's events, with a pending landing in the state rather than a pending draw. Is it needed?
+
+### 5.3 Choices to revisit (easy to reverse)
+
+1. The file, its imports and the namespaces; `Operations.lean` not imported.
+2. The time is derived (`ParState.time`), not stored; a stored copy needs the same guard.
+3. The guard as a Boolean on the state rather than a rank built from the landings of the draw.
+4. `et` reads the source, the event type and the pre-event state.
+5. Sub-moves of the product take `NoWait.noWait`, not the component's law.
+6. `tie` reads the two draws only.
+
+---
+
+## 6. What is not in this step
+
+- Part (c): that on models of the first domain with equal horizons the product, sampled at the
+  ends of the rounds under product policies, has the law of `syncProd` (every round is a tie;
+  with the order, the whole round of component 1, then that of component 2). It needs a sampling
+  operation on forms (the macro form of task 2.9 by cells is the nearest), and `syncProd`, in a
+  file with `sorry`. Not cheap; not stated.
+- Part (d): the composition axioms on the product. They need the capability of a pair goal and the
+  axioms of task 2.1 (e), which are not in the library. Not stated.
+- The tie as one joint sub-move: event types and actions for pairs (a third summand), defined only
+  where the owners of the two draws are matched. The product with fresh draws (Section 2, finding
+  3). Optima that do not read the pending draw. Perfect recall and the label condition of the
+  product.
+- Any change of the core or of other trial files; the entries in `Trial/README.md`, `NAMES.md`
+  and the audit.
+
+**Size of phase 2 (estimate).** About 30 declarations and 600 to 800 lines; `par_wf` (case
+analysis over the phases, about 150 lines) and `par_reach_ok` (an invariant on the phase, about
+150) are the longest; the example about 150 lines. One run of an agent; `par_split` may stay S.
+
+**Main session, at the review (19 December 2026).** Accepted as the specification of phase 2. The
+two points P1 and P2 of Section 5 have no working default and are registered as questions C43 (what
+a mover of the product observes of the other component) and C44 (a product for coarse forms whose
+duration depends on the action) in `notes/questions.md`; the trial takes the information map as an
+argument, so it does not answer C43. The correction of finding 4 (the rank of the product is the sum
+of the ranks only under the guard) is recorded in `notes/model-design.md` beside the proposal of
+task 2.19 (b). Findings 3 (state-wise optima of the product read the pending draw) and 4 go to the
+Checkpoint 2 note. Phase 2 writes the Lean file as specified, with no `sorry`, the statements marked
+S in a separate open file, and tries to prove `par_reach_ok`; parts (c) and (d) stay out of this
+step.
