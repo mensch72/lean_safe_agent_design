@@ -4673,6 +4673,22 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   December 2026); (a) and the states of (b) before Checkpoint 2, since the general type of duration
   law changes the core (ruling 48); the rest before task 3.8 (d) uses a product other than the
   synchronous one.
+  Done (b) (19 December 2026; specification and result in `notes/parallel-product.md`):
+  `Trial/Power/Parallel.lean`, all proved, in the audit; `Trial/Power/ParallelOpen.lean` holds one
+  statement, `par_split` (independence: the law of the component moves is the product of the
+  components' path laws), checked by the kernel on the example. No change of the core or of a trial
+  file. The product has sums of event types and actions, the pending draw of the other component in
+  the state, an event time from the state, a race of the drawn times with an order at ties, and a
+  guard on the pending draws; the information map is an argument (question C43). Proved: the product
+  is well formed (`par_wf`), has the rank law with the sum of the ranks under the guard
+  (`par_rankLaw`), keeps the time in the state (`par_timeInState`), has instant sub-moves
+  (`par_instantSubmoves`), takes each component's law where that component moved (`par_hold_inl`,
+  `par_hold_inr`), and the guard cuts no reachable state (`par_reach_ok`). On the example the order
+  at ties changes a pair goal (1 against 1/2) and the state-wise optimum reads the pending draw (1
+  against 1/2 for every policy that does not). Independence needs commutative scalars and
+  `WaypointBeforeEnd` of both components; where a component ends inside an event the product stops
+  (question D27). The proof of `par_split` (300 to 500 lines estimated) belongs with part (c),
+  before task 3.8.
 
 *Checkpoint 2 (freeze of the core interface, version 0.1).* Every trial file typechecks against the
 unchanged core, or the core was changed once, in one batch, and everything was checked again (the

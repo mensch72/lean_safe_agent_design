@@ -1683,6 +1683,21 @@ December 2026; `notes/two-level-models.md`, Section 6.2, H1).
 - *Status (18 December 2026; task 2.15).* The default is applied: `likelihood_bracket` bounds
   the likelihood under a fixed profile and resolution.
 
+**D27. The parallel product where a component's play ends inside an event** (added 19 December
+2026; `notes/parallel-product.md`, Section 7, finding 2).
+- *Question.* When a component of the parallel product reaches a terminal state after a move that
+did not end an event, the other component may still hold a pending draw. Does the product stop
+there, or does it hand over to the pending draw?
+- *Why it matters.* If the product stops, the other component's pending draw is lost; the product
+stays well formed, but independence (`par_split`) needs `WaypointBeforeEnd` of both components. If
+it hands over, that hypothesis moves to `par_instantSubmoves` instead. The definition of the
+operation changes; no axiom is involved.
+- *Options.* (a) The product stops (the trial's definition); (b) it hands over to the pending draw.
+- *Default.* (a), as in `Trial/Power/Parallel.lean`; on forms with `WaypointBeforeEnd` the two
+agree.
+- *First needed.* The proof of `par_split`; task 2.19 (c) and (d), before task 3.8.
+- *Sources.* `notes/parallel-product.md`, Sections 2 and 7; plan task 2.19 (b).
+
 ---
 
 ## 5. Class E: possible errors or gaps in the papers and notes
@@ -2070,18 +2085,18 @@ NM:476–478, 584–585 (places as in lit-namdp-D8); `code/empo_tree.py:106–10
 | A | needed at Checkpoint 0 | 4 |
 | B | needed before the core is frozen (Checkpoint 2) | 12 |
 | C | needed at a later stage | 44 |
-| D | settled by the default unless the user objects | 26 |
+| D | settled by the default unless the user objects | 27 |
 | E | possible errors or gaps in the papers and notes | 21 |
-| | **Total** | **107** |
+| | **Total** | **108** |
 
 Of these, 83 were found in Stage 0; B9 to B12 were added in Stage 2 (the review of 3 December 2026).
-C30 and C31 were added on 12 December 2026 (the specification of task 2.2), and C32 on the same
-day (tasks 2.8 and 2.16). D22 and D23 were added the same day (the specification of tasks 2.9 and
-2.13), and C33 and D24 (the specification of task 2.3). C34 and C35 were added on 18 December
-2026 (the specification of tasks 2.5, 2.6 and 2.10), and C36 to C38 on the same day (the
-specification of task 2.11), and D25 and D26 (the specification of task 2.15), and C39 to C42 (the
-specifications of tasks 2.4 and 2.7), and C43 and C44 on 19 December 2026 (the specification of
-task 2.19 (b)).
+C30 and C31 were added on 12 December 2026 (the specification of task 2.2), and C32 on the same day
+(tasks 2.8 and 2.16). D22 and D23 were added the same day (the specification of tasks 2.9 and 2.13),
+and C33 and D24 (the specification of task 2.3). C34 and C35 were added on 18 December 2026 (the
+specification of tasks 2.5, 2.6 and 2.10), and C36 to C38 on the same day (the specification of task
+2.11), and D25 and D26 (the specification of task 2.15), and C39 to C42 (the specifications of tasks
+2.4 and 2.7), and C43 and C44 on 19 December 2026 (the specification of task 2.19 (b)), and D27 on
+the same day (its result).
 
 Class C by stage: Stage 3: 5 (C1 to C3, C43, C44); Stage 4: 16 (C4 to C16, C30, C31, C33); Stages 3
 and 4: 1 (C17); Stage 5: 7 (C18 to C20, C34, C35, C39, C40); Stage 6: 4 (C21 to C24); Stage 7: 4

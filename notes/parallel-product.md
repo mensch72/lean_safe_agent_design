@@ -255,3 +255,97 @@ task 2.19 (b). Findings 3 (state-wise optima of the product read the pending dra
 Checkpoint 2 note. Phase 2 writes the Lean file as specified, with no `sorry`, the statements marked
 S in a separate open file, and tries to prove `par_reach_ok`; parts (c) and (d) stay out of this
 step.
+
+---
+
+## 7. Result (phase 2, 19 December 2026)
+
+**Files.** `Trial/Power/Parallel.lean`, 1489 lines, no `sorry`; it imports `Trial.Models.Humans`
+only. `Trial/Power/ParallelOpen.lean`, 47 lines, one `sorry` (`par_split`); nothing imports it.
+`Parallel.lean` was checked with `lake env lean` and the options of `scripts/check.sh`: no error,
+no warning, 10.2 s, peak 6.7 GB (the imports dominate). The open file was checked joined to
+`Parallel.lean` in one scratch file. The laws use only `propext` and `Quot.sound`; the kernel
+facts also use `Classical.choice`.
+
+**Proved.**
+- The draws: `par_pre_charges`, `parPre_charges_inl`/`_inr` (the case analysis over the phases),
+  `parPre_mid₁`/`₂`, `par_draw_inl`/`_inr`, `par_land_inl`/`_inr`, `par_menuAt_inl`/`_inr`.
+- The moves: `par_isMove_inl`/`_inr`.
+- The laws: `parInfo_agrees`, `par_rankLaw`, `par_wf`, `par_timeInState`, `par_instantSubmoves`,
+  `par_hold_inl`/`_inr`, `lift_par_readsNoPending`.
+- The guard: `parOK_of_inv`, `parInv_start`, `parInv_of_inl`/`_inr`, `parInv_step` and
+  **`par_reach_ok`**. `par_reach_ok` was marked S; it is proved.
+- The record: `Profile.par_legal`, `lift_par_inl`/`_inr`, `liftInfo_par_inl`/`_inr`.
+- The example: `formA_moves`, `formB_moves`, `formA_eventTime`, `formB_eventTime`, `formA_time`,
+  `formB_time`, and the instances `prodF_wf` (from `par_wf`) and `prodF_timeInState` (from
+  `par_timeInState`).
+
+**Open.** `par_split` (independence) stays S. A proof needs a coupling by induction on the fuel,
+over the states that satisfy `ParInv`. A component with a pending draw contributes the
+continuation of that draw (policy, landing, then the path law). Binds of independent laws must
+commute in the denotation. The route is in the header of `ParallelOpen.lean`; its size is
+estimated at 300 to 500 lines. The kernel checks the statement on ex1 for both orders at ties
+(`ex1_split`).
+
+**Kernel facts** (all as in Section 1.3):
+- `ex1_tieA`: histories A, B, A with durations 1, 0, 1, and A, A, B with 1, 1, 1; weight 1/2
+  each.
+- `ex1_tieB`: B, A, A and A, A, B, with the same durations.
+- `ex1_pairGoal`: 1 with A first, 1/2 with B first.
+- `guard_cuts`: no draw at a pending draw that is not charged or is earlier than the time; one
+  draw at a valid one.
+- `ex2_order`: R with A first, L with B first; under the product profile L in both orders.
+- `ex3_clairvoyant`: `gacMaxOver` 1; each policy that does not read the pending draw 1/2.
+- `ex1_split`: the two denotations are equal for both orders.
+
+**Findings beyond the specification.**
+1. *The invariant of the reachable states* (`ParInv`) carries one fact that the guard does not
+   check. Inside an event of one component, its draws are not later than the other component's
+   pending draw: the race was decided at the first draw of the event, and `EventTimeAt` keeps
+   the event time through the sub-moves. `par_reach_ok` needs neither `InstantSubmoves` nor more
+   of `TimeInState` than "a sub-move keeps the time".
+2. *A component that ends inside an event stops the product.* At `last₁ true pend` with
+   component 1 terminal there is no draw, so component 2's pending draw is lost. The product is
+   still well-formed. `par_split` needs `WaypointBeforeEnd` of both components. Handing over to
+   the pending draw there would move that hypothesis to `par_instantSubmoves` instead.
+3. *Independence needs commutative scalars.* The product interleaves the weights of the two
+   components, so `par_split` is stated over `CommRing K`. The proved statements need only
+   `[Ring K] [LinearOrder K]`, with `[IsOrderedRing K]` and `[WaitWF D]` where `WF` is involved.
+4. *The lift of a product of joint policies needs the matching of the players of component 2*
+   (`μ (κ j) = j`, kinds equal), as `liftInfo_syncProd` does through `IsMatching`.
+   `InfoPolicy.par` itself has no condition on owners, as specified.
+5. *Size.* The file has 1489 lines against the estimate of 600 to 800. The two components are
+   treated by symmetric pairs of lemmas: the signature is not symmetric (the movers are
+   component 1's), so a symmetry argument would cost more than the duplication. The case
+   analysis over the phases takes about 80 lines per component.
+
+**Deviations from the specification, with reasons.**
+- `par_isMove_inl`/`_inr` give the action as `∃ a₁, m.a = inl a₁` rather than taking it as a
+  hypothesis. They also say that the pre-event state keeps the other component's state, and give
+  the phase of the landing. All later proofs use this form.
+- `par_hold_inl`/`_inr` also take `EventTimeAt` of the component. Without it the landing time
+  could be earlier than the other component's time.
+- `par_reach_ok` drops `InstantSubmoves`, which it does not need.
+- `par_split` adds `WaypointBeforeEnd` of both (finding 2) and `CommRing K` (finding 3). It drops
+  the legality of the profiles: weights enter both sides alike.
+- Not in Section 1.1, added as tools: `ParWins` (the race as a proposition), `parWp`, `par_hold`
+  and the lemmas of the draws. `liftInfo_par` is split into `_inl` and `_inr`.
+  `Profile.par` needs no `[Zero K]`.
+- `GameSig.par` is reducible, so that rewriting works across `(S₁.par S₂ κ).E` and
+  `S₁.E ⊕ S₂.E`.
+- The time laws of the example are proved by listing the moves (`formA_moves`, `formB_moves`),
+  not by the kernel: laws of waiting times have no decidable equality.
+
+**For the main session.**
+- Enter the two files in `Trial/README.md`, `NAMES.md` and the audit.
+- Decide whether `par_split` is worth a step of its own.
+- Decide whether the product should hand over to the pending draw where a component ends inside
+  an event (finding 2).
+
+**Main session, at the review of phase 2 (19 December 2026).** Accepted. `Parallel.lean` is entered
+in the audit and `Trial/README.md`. The deviations are accepted; `par_reach_ok`, marked S, is
+proved. `par_split` drops the legality of the profiles; if a proof needs it, it is added (no claim
+rests on the statement). Finding 2 is registered as question D27 with the trial's definition (the
+product stops) as its default; the proof of `par_split` is left for part (c), before task 3.8 (plan
+task 2.19, Done (b)). Findings 2 and 3 go to the Checkpoint 2 note beside findings 3 and 4 of
+Section 2.
