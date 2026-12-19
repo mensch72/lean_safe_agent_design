@@ -15,17 +15,21 @@ Keep this file current: update it whenever the state changes, and push.
   before work, commit and push to `main` directly, no other branch. The old branches stay, unused.
   The public repository's default branch on GitHub is still `claude/sweet-gates-o2r9qv` (a
   setting only the user changes).
-- **Running (19 December 2026, from about 10:10 UTC): the port of task 2.15 onto `main`** (the
-  user: "contribute your original work but don't contradict anything from the other session. if
-  in doubt, ask me"). One background agent; brief private
-  `drafts/briefs-2026-12-19/brief-port-2.15.md`, progress `drafts/task-2.15-port/PROGRESS.md`.
-  The branch's `Trial/Levels/Revision.lean` compiles on `main` after renaming `LegalAtDraws` to
-  `IsPolicyAtDraws` (ruling 61); the agent writes the docstrings of ruling 102, the wording of
-  rulings 61, 65 and 83, and the note `notes/model-revision.md` (questions D25 and D26, free on
-  `main`); the main session then gates and commits. If the agent is gone, start a new one from
-  the brief. **Task 2.7 (active inference) waits for the user:** the branch's file rests on that
-  branch's `Trial/Mind/Belief.lean` (the belief is the Bayes posterior), while `main` makes the
-  updating rule a parameter with the Bayes filter as one candidate (`UpdateRule`, `bayes`).
+- **19 December 2026, about 10:45 UTC: the port of task 2.15 is applied, the gate runs.** The agent
+  (brief private `drafts/briefs-2026-12-19/brief-port-2.15.md`, result
+  `drafts/task-2.15-port/wip/result.md`) wrote `Trial/Levels/Revision.lean` (3061 lines; code
+  tokens equal to the branch's file after the rename `LegalAtDraws` to `IsPolicyAtDraws`;
+  `check_argdocs` 0 of 1293 arguments without an entry) and `notes/model-revision.md`; the main
+  session added D25, D26 to `notes/questions.md`, the Done paragraph of plan task 2.15, the README
+  row and the audit import, and runs `scripts/gate.sh` on the whole of `main` (first full build
+  of `main` in this container). If this session is gone: the edits are uncommitted in the public
+  checkout; copies of the two files are in the private wip folder; rerun the gate, then commit.
+  Finding of the port: four statements of the file take the default `WaitLaw K` though
+  `Trial/Models/Inputs.lean` is now generic (ruling 85 (a)); with `D` they elaborate with the same
+  proofs; left unchanged (statements are not reworded). **Task 2.7 (active inference) waits for
+  the user** (put off at Checkpoint 2 by ruling 77; the branch's file rests on that branch's
+  `Trial/Mind/Belief.lean`, where the belief is the Bayes posterior, while `main` makes the
+  updating rule a parameter, `UpdateRule`, with `bayes` one candidate).
 - **Standing rule (ruling 113, 19 December 2026):** during work, commit and push at least every
   15 minutes, with this file current: gated work to the public branch, work in progress to the
   private `drafts/task-*/` (named here by its commit). A push of this file alone will do.
