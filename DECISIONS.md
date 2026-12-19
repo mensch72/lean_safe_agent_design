@@ -3227,6 +3227,17 @@ humans of a split to the original only through the law of the start time and adm
 through their goals, so `InstPath` asks splits with other goals to agree on P, which may be
 stronger than meant.
 
+### Ruling 113. Commit and push at least every 15 minutes during work, with HANDOVER current
+
+Ruled on 19 December 2026. The user: "new rule: at least every 15 minutes during work you MUST
+commit and push the current state with an up to date HANDOVER.md". So, while any work runs
+(the main session or its agents), at most 15 minutes pass between pushes, and each push carries
+a `HANDOVER.md` that says what runs, where its unfinished work lies and what comes next. Read
+with the rules before it: work that has passed `scripts/gate.sh` and both checks goes to the
+public branch; work in progress that has not goes, at the same interval, to the private
+`drafts/task-*/` (`wip/roundN/`, `PROGRESS.md`), and HANDOVER names the private commit. A push
+of HANDOVER alone, without a change of the library, is enough when nothing has passed the gate.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

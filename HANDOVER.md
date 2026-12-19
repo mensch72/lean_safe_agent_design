@@ -5,6 +5,9 @@ Keep this file current: update it whenever the state changes, and push.
 
 ## Resume here (19 December 2026)
 
+- **Standing rule (ruling 113, 19 December 2026):** during work, commit and push at least every
+  15 minutes, with this file current: gated work to the public branch, work in progress to the
+  private `drafts/task-*/` (named here by its commit). A push of this file alone will do.
 - **No agent is running.** At the user's request the three agents of wave 11 (S3SE, S3SG, S3SH)
   paused on 18 December 2026 at 19:47 UTC, and the user will have another session take over. That
   session cannot resume these agents; it starts new ones from the private briefs
@@ -1174,13 +1177,13 @@ The agents' prompts and paths refer to `/home/user/stage0/`, hence the link.
   material (unpublished papers, the user's drafts) goes only to the private repository.
 - Pull requests only at checkpoints, and only when the user asks.
 - No model identifiers in repository files; British spelling; brief and precise text.
-- The user, 10 December 2026: "when you resume, make sure you always push and keep the
-  HANDOVER.md up to date frequently so that a different account can take over at any time."
-  So: commit and push after every unit of work, in both repositories; write the state of a
-  running task into this file (and, for private work, into a `PROGRESS.md` beside it) before
-  starting anything long; never leave results only in a session. A background agent of one
-  account cannot be resumed by another: its brief and its progress file must suffice to start a
-  new one.
+- The user, 10 December 2026: "when you resume, make sure you always push and keep the HANDOVER.md
+  up to date frequently so that a different account can take over at any time." So: commit and push
+  after every unit of work, in both repositories, and at least every 15 minutes during work (ruling
+  113); write the state of a running task into this file (and, for private work, into a
+  `PROGRESS.md` beside it) before starting anything long; never leave results only in a session. A
+  background agent of one account cannot be resumed by another: its brief and its progress file must
+  suffice to start a new one.
 
 **Addition of 4 December 2026, later: Version 2 of the specification.** `notes/model-design.md` is
 now Version 2 and replaces what Section 5 above says about its layout: Sections 0 to 9 are the
