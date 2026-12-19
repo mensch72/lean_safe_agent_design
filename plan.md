@@ -4714,6 +4714,10 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   `WaypointBeforeEnd` of both components; where a component ends inside an event the product stops
   (question D27). The proof of `par_split` (300 to 500 lines estimated) belongs with part (c),
   before task 3.8.
+  Correction (19 December 2026; `notes/parallel-product.md`, Section 8): as first written
+  `par_split` assumed nothing of the profiles and is false so (`Trial/Power/ParallelCounter.lean`,
+  `ParSplitCounter.not_parSplitNoMenu`: a profile off the menu lets the product move one component
+  more often than its own path law does); it now asks the profiles on the menu (`OnMenu`).
 
 *Checkpoint 2 (freeze of the core interface, version 0.1).* Every trial file typechecks against the
 unchanged core, or the core was changed once, in one batch, and everything was checked again (the

@@ -349,3 +349,43 @@ rests on the statement). Finding 2 is registered as question D27 with the trial'
 product stops) as its default; the proof of `par_split` is left for part (c), before task 3.8 (plan
 task 2.19, Done (b)). Findings 2 and 3 go to the Checkpoint 2 note beside findings 3 and 4 of
 Section 2.
+
+---
+
+## 8. The proof of `par_split`: the statement corrected (19 December 2026)
+
+**Result.** As first written, `par_split` assumed nothing of the profiles (Section 7, deviations:
+"It drops the legality of the profiles"). It is false so: `Trial/Power/ParallelCounter.lean`
+proves `ParSplitCounter.not_parSplitNoMenu`, where `ParSplitNoMenu` is that statement as a
+proposition, binder for binder (checked: `@par_split` had this type). A landing after an action
+off the menu is no move of the form, so the rank law does not bound it; a component's path law is
+cut at its own rank, the product's at the sum of the ranks, so the product lets one component make
+more moves than its own path law does.
+
+**The instance** (over ℚ, by the kernel). One mover, one event type, one information state;
+actions `Bool` with the menu `[true]`. From the state `false` one event at the time 1: `true`
+lands at `true` (terminal, rank 0), `false` lands at `false` again (rank 1). The product of the
+form with itself (`κ = id`, `parInfo`, component 1 first at ties) from `false`, `false`, under the
+profile that plays `false` (a probability at every label; only the menu clause of `Profile.Legal`
+fails); every other hypothesis holds. The product gives `([mv, mv], [])` with weight 1 (component
+1 moves twice), the product of the path laws `([mv], [mv])` with weight 1 (`lhs_entries`,
+`rhs_entries`). Under the profile on the menu the two sides agree (`split_on`). The file has 183
+lines, no `sorry`; check 5.6 s, peak 6.4 GB.
+
+**The correction.** `par_split` now asks the profiles on the menu, `π₁.OnMenu` and `π₂.OnMenu`
+(implied by `Profile.Legal`), as the review of Section 7 provided ("if a proof needs it, it is
+added"). No claim rested on the statement. A route of the proof with these hypotheses is worked
+out on paper, not in Lean (private progress file of the step): induction on the product's fuel
+over the reachable states, the law at a state as a pairing of one law per component (its path
+law, or the continuation of its pending draw), binds of independent laws commuting in the
+denotation. It uses no more of the profiles than `OnMenu`, and not `InstantSubmoves`; it needs a
+fuel lemma (with `WF` and a state policy on the menu, the path law is the same for every fuel at
+least the rank), a candidate for the core, and the commutation of independent binds
+(commutative scalars).
+
+**Main session, at the review (19 December 2026).** The counterexample is checked again against
+the statement as first written (a scratch file importing `ParallelOpen.lean`:
+`example : ParSplitNoMenu := @par_split` elaborates; axioms `propext`, `Classical.choice`,
+`Quot.sound`). `ParallelCounter.lean` is in the audit; gate GATE-OK (1498 `SafeAgents`, 5700
+`Trial` declarations). The review of Section 7 missed that dropping legality makes the rank law
+unusable on one side; the checkpoint note has an addendum.

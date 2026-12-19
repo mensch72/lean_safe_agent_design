@@ -424,6 +424,16 @@ analysis and has no Lean statement.
 After the answers and the approval of the freeze: Stage 3, Phase A (the axioms, tasks 3.8, 3.4,
 3.5 and 3.11), plan Section 7.4.
 
+**Addendum (19 December 2026, after publication): `par_split` corrected.** As first written, the
+statement of independence of the parallel product (awkward spot 20; Section 9) assumed nothing of
+the profiles, and it is false so: a profile that charges an action off the menu lets the product
+move one component more often than that component's own path law does (the landing after such an
+action is no move, so the rank law does not bound it). The counterexample is checked by the kernel:
+`SafeAgents.ParSplitCounter.not_parSplitNoMenu` (`Trial/Power/ParallelCounter.lean:173`), in the
+audit. `par_split` now asks the profiles on the menu (`OnMenu`, implied by `Profile.Legal`) and
+stays without proof; no claim of this note rests on it, and no core change follows. Details in
+`notes/parallel-product.md`, Section 8.
+
 ## 11. The cited declarations
 
 Every declaration that Sections 1 to 6 cite, by the name used in the text, with its full name, file
@@ -538,7 +548,7 @@ not listed.
 | `par_instantSubmoves` | `SafeAgents.par_instantSubmoves` (`Trial/Power/Parallel.lean:784`) |
 | `par_rankLaw` | `SafeAgents.par_rankLaw` (`Trial/Power/Parallel.lean:618`) |
 | `par_reach_ok` | `SafeAgents.par_reach_ok` (`Trial/Power/Parallel.lean:1028`) |
-| `par_split` | `SafeAgents.par_split` (`Trial/Power/ParallelOpen.lean:28`) |
+| `par_split` | `SafeAgents.par_split` (`Trial/Power/ParallelOpen.lean:30`) |
 | `par_timeInState` | `SafeAgents.par_timeInState` (`Trial/Power/Parallel.lean:765`) |
 | `par_wf` | `SafeAgents.par_wf` (`Trial/Power/Parallel.lean:686`) |
 | `ex1_pairGoal` | `SafeAgents.ParExample.ex1_pairGoal` (`Trial/Power/Parallel.lean:1424`) |

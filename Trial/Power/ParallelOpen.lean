@@ -5,7 +5,9 @@ import Trial.Power.Parallel
 
 The statement marked S in `notes/parallel-product.md`, Section 1.1: independence.  It may stay
 `sorry`; nothing imports this file.  Its instance on the example ex1, for both orders at ties, is
-checked by the kernel in `Parallel.lean` (`ParExample.ex1_split`).
+checked by the kernel in `Parallel.lean` (`ParExample.ex1_split`).  The profiles are on the menu
+(added on 19 December 2026): without it the statement is false (`ParallelCounter.lean`,
+`ParSplitCounter.not_parSplitNoMenu`).
 
 Route of a proof (not carried out): induction on the fuel over the states that satisfy
 `ParInv`, with the law of the remaining component moves as a product of two laws, one per
@@ -22,9 +24,9 @@ namespace SafeAgents
 variable {S₁ S₂ : GameSig} {X₁ X₂ K D : Type}
 
 /-- **statement (`sorry`): independence of the parallel product** (ruling 47 (c)): from a start
-state with equal times, under the goal-wise product of two profiles, the law of the component
-moves of the product's histories is the product of the components' path laws, whatever the order
-at ties. -/
+state with equal times, under the goal-wise product of two profiles on the menu, the law of the
+component moves of the product's histories is the product of the components' path laws, whatever
+the order at ties. -/
 theorem par_split [CommRing K] [LinearOrder K] [IsOrderedRing K] [NoWait D] [WaitWF D]
     [DecidableEq X₁] [DecidableEq X₂] {G₁ : EventGameForm S₁ X₁ K D}
     {G₂ : EventGameForm S₂ X₂ K D} {c₁ : TimeData S₁ X₁ K} {c₂ : TimeData S₂ X₂ K}
@@ -36,7 +38,8 @@ theorem par_split [CommRing K] [LinearOrder K] [IsOrderedRing K] [NoWait D] [Wai
     (hw₁ : G₁.WaypointBeforeEnd) (hw₂ : G₂.WaypointBeforeEnd)
     (he₁ : G₁.EventTimeAt c₁) (he₂ : G₂.EventTimeAt c₂)
     (hn₁ : G₁.EventNotEarly c₁) (hn₂ : G₂.EventNotEarly c₂) {x₁ : X₁} {x₂ : X₂}
-    (h0 : c₁.t x₁ = c₂.t x₂) (π₁ : Profile S₁ K) (π₂ : Profile S₂ K) :
+    (h0 : c₁.t x₁ = c₂.t x₂) (π₁ : Profile S₁ K) (π₂ : Profile S₂ K) (hπ₁ : π₁.OnMenu)
+    (hπ₂ : π₂.OnMenu) :
     (((G₁.par G₂ c₁ c₂ κ I fixed tie).pathLawFrom
         ((G₁.par G₂ c₁ c₂ κ I fixed tie).lift (Profile.par π₁ π₂)) ⟨x₁, x₂, .start⟩).map
         (parSplit κ)).toFinsupp
