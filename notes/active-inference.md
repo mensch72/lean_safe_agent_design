@@ -57,8 +57,9 @@ is a logarithm parameter of type K → K.
   task 5.2. It imports `Trial/Mind/Open.lean`. Nothing imports it.
 
 Alternative path, not taken: `Trial/ActiveInference/` after plan Section 7.3. The move is the main
-session's. Namespace `SafeAgents.EventGameForm` for the constructions and `SafeAgents.Mind.EFE`
-for the example; names are proposals for `NAMES.md`.
+session's. Namespace `SafeAgents.EventGameForm` for the constructions and a namespace `Mind.EFE`
+for the example; names are proposals for `NAMES.md`. (Phase 2 put the example in
+`SafeAgents.Mind.TwoDoors`.)
 
 **When a test passes**: as in `notes/mind.md`, Section 1.
 

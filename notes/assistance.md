@@ -60,8 +60,8 @@ trial is small and its substance is the belief of task 2.5; the move to `CIRL/` 
 session's when Stage 5 sets up that library.
 
 Namespace `SafeAgents`, with constructions on a form under `SafeAgents.EventGameForm` and the
-example under `SafeAgents.Mind.Assist`. The names are proposals, fixed in phase 2 and entered in
-`NAMES.md` by the main session.
+example under a namespace `Mind.Assist` (phase 2: `SafeAgents.Mind.TeaCoffee`). The names are
+proposals, fixed in phase 2 and entered in `NAMES.md` by the main session.
 
 **When a test passes** (as in `notes/mind.md`, Section 1). A test passes if its statements can be
 written and proved against the core and the trial files as they are. It fails if a statement
