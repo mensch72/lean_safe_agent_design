@@ -9,7 +9,8 @@ rule 41): each example states what holds in one model and what fails in another.
 
 Contents: 1. What the step delivers. 2. The objects of the examples. 3. Task 2.12, examples (a)
 to (d). 4. Task 2.12, the three pitfalls. 5. Task 2.17, the grid model. 6. Open points, with
-working defaults. 7. What is not in this step. 8. Result (added after the files).
+working defaults. 7. What is not in this step. 8. Result (added after the files). 9. The remedy
+of task 2.17 (specification of 19 December 2026).
 
 ---
 
@@ -286,3 +287,168 @@ fuel, without a proof that it finds all of them (the count kernel is defined on 
 missed target would change the object, not the proofs); (P3) is stated for the two pure actions
 of the human only; (P2) is truncated after one fictitious event; the factor function is constant
 in all examples; (d) imports the shape tests (`Trial/Power/Shape.lean`).
+
+## 9. The remedy of task 2.17
+
+Specification of 19 December 2026, written before the trial files (plan rule 35), of the remedy
+that plan L15 and task 2.17 name: a table indexed by layers of the rank or by a search tree, and
+a listing of the reachable states that the kernel evaluates. Prototypes of every variant were
+measured first and are kept aside. Figures: wall clock of one `lake env lean` process with two
+threads, net of the definitions (4 to 5 s), and peak anonymous memory; on the grid of Section 5
+unless said otherwise. The core is not changed (9.5 is a finding only).
+
+### 9.1 Definitions
+
+Two trial files: `Trial/Eval/Layers.lean` (namespace `SafeAgents`), general, independent of the
+grid and without `sorry`, so that it can enter the audit; `Trial/Examples/GridLayers.lean`
+(namespace `SafeAgents.GridLayers`, importing `Trial/Examples/Grid.lean`), the measurement.
+Marks: def; P, proved in the trial files. No statement is planned to stay open (S).
+
+Keyed tries, the search structure:
+- def `KeyTrie α`: a binary trie on the low bits of a natural key, with a list (bucket) at each
+  leaf; `KeyTrie.find d k t`, the bucket of the key `k` at depth `d`; `KeyTrie.insert d k a t`,
+  the trie with `a` put in front of that bucket. Keys that agree on their low `d` bits share a
+  bucket, so every depth is correct; only the speed depends on it.
+- P `KeyTrie.find_empty`; `KeyTrie.find_insert_self` (after inserting `a` at `k` the bucket of `k`
+  is `a` followed by the old one); `KeyTrie.find_insert` (the bucket of any `k′` is then `a`
+  followed by the old one, or the old one).
+
+The table by layers, variant (c): layers of the rank, a keyed trie in each:
+- def `layerLook rank key d bot T y : β`: look `y` up in a table by layers `T`, a list of runs
+  `(r, trie of pairs (state, value))`: in a run of rank `rank y` the bucket of `key y` is searched
+  for `y`; runs of other ranks are skipped; if no run holds `y`, the default `bot y`.
+- def `layerFix rank key d F bot xs : List (ℕ × KeyTrie (X × β))`: the table by layers of the
+  listed states, filled from the end of the list as `tableFix` is: the value of `x` is `F x` of
+  the lookup in the table of the tail; `x` joins the first run if it has its rank, else opens one.
+- def `layerValue rank key d F bot xs x : β`: the value of `x` read from it.
+
+The check with a mask of keys:
+- def `keyMask key xs : ℕ`, the natural number with the bit `key x` set for every listed `x`;
+  P `testBit_keyMask`: bit `k` is set iff some listed state has the key `k`.
+- def `EventGameForm.closedKB G key xs : Bool`: `closedB` with `m.dst ∈ xs` replaced by the bit
+  `key m.dst` of the mask of the tail.
+
+The listing, layer by layer down the rank, by structural recursion on a fuel:
+- def `dedupKey key m ys : List X`: the states of `ys` whose key is neither in the mask `m` nor
+  the key of a state kept before them (the first occurrence of each key).
+- def `layersFrom succ rank key n pending : List X`: with fuel `n + 1`, the pending states of
+  rank `n` by `dedupKey` from the empty mask, followed by `layersFrom … n` of the pending states
+  of rank below `n` and the successors of those just listed; with fuel 0, nothing.
+- def `reachLayers succ rank key x₀ := layersFrom succ rank key (rank x₀ + 1) [x₀]` and
+  `EventGameForm.reachableLayers G key x₀ := reachLayers G.succStates G.rank key x₀`.
+- P, no hypothesis: `reachLayers_sound` (every listed state is reachable from `x₀`),
+  `reachLayers_pairwise` (sorted by decreasing rank), `reachLayers_nodup` (each state once, since
+  the kept keys are distinct), `start_mem_reachLayers`.
+- P, with the rank law `∀ x, ∀ y ∈ succ x, rank y < rank x` (as for `mem_reach`) and an injective
+  key: `reachLayers_closed` (every successor of a listed state is listed), `mem_reachLayers`
+  (listed iff reachable); for game forms `closedB_reachableLayers` from `G.RankLaw`, through
+  `closedB_of_sorted`.
+
+### 9.2 Agreement lemmas and their conditions
+
+- P `layerValue_eq_tableValue : layerValue rank key d F bot xs = tableValue F bot xs`, with **no
+  condition**: every rank, key, depth and list, sorted or not. A run is skipped only when its rank
+  is not `rank y`, and the same runs are skipped before and after an insertion, so the induction
+  on the list needs no invariant (proved in the prototype). With `tableValue_eq` it gives P
+  `layerValue_eq` (equal to `rankFix` under `ReadsBelow`) and P `Staged.layer_eq` (equal to
+  `T.value` after `closedB`). A metric is reached by rewriting its `*_eq_table` lemma with
+  `layerValue_eq_tableValue`; no metric lemma is added.
+- P `closedKB_eq_closedB (hkey : Function.Injective key) : G.closedKB key xs = G.closedB xs`.
+  The condition is on the key, not on the listed states: a destination outside the list with the
+  key of a listed state would pass the mask. It is proved once per state type (for `ℕ × ℕ`,
+  `Nat.pair`, by `Nat.pair_eq_pair`); no rank law, no enumeration of the states.
+- P `Staged.layer_eq_reachable (hG : G.RankLaw) (hkey) (hT : T.Local)`: on the listing the
+  table by layers computes `T.value` at every reachable state, with no check by the kernel.
+- The listing is sound, sorted and without repetitions unconditionally; it is complete only for an
+  injective key, since `dedupKey` drops a state whose key a kept state has.
+
+### 9.3 What the prototypes showed; the proposed variant
+
+| `grid 40 70`, 2,440 states | old (Section 8) | prototype |
+|---|---|---|
+| check | `closedB` 38 s, 6.3 GB | `closedKB` 6.7 s, 1.3 GB (the moves alone 5.6 s) |
+| table of `gac_start` | 56 s, above 8 GB | (c) 25.6 to 28.3 s, 3.6 GB |
+| staged step alone, lookups constant | 19.3 to 19.8 s, 2.6 GB | |
+| listing from `(0, 20)` | does not evaluate | 7.1 to 8.3 s, 1.5 GB, 2,440 states |
+| listing, then table (c) over it | | 37 s |
+
+Other variants of the table: (a) runs scanned, with the keys stored, 29.5 s, 4.5 GB; (a) without
+keys 42 s, 5.6 GB; (b) one keyed trie of depth 14 for all states 35.6 s. Checks: a keyed trie of
+the tail 21.7 s; exact membership in the runs of the tail 23.5 s, 3.7 GB. Listings: duplicates
+removed by a trie 22 s, by a scan of the kept keys 11.2 s, of the kept states 15.6 s, 2.6 GB.
+Larger grids: `grid 80 70` (4,080 states, layers up to 80 wide): table (c) 49.9 s, 6.1 GB (staged
+step alone 31.6 s), (a) killed at 8 GB after 51 s, check 11.8 s, listing 14.0 s; `grid 100 100`
+(7,600 states): check 20.4 to 25.3 s, 3.3 GB, listing 27.1 to 34.4 s, 4.1 GB; every table there
+stops with "deep recursion detected" in the kernel; with `maxRecDepth` raised (a) exceeded 8 GB,
+and (b) was killed by the system for lack of memory.
+
+Findings. (1) A step of a structural recursion costs the kernel about 50 to 100 µs, so the number
+of steps per lookup decides: about 60 entries scanned in the old table, about 20 in a run of (a),
+6 levels in (c), 14 in (b); building a trie by insertion costs more than looking up in it (5.5 of
+7.3 s for 2,440 states, micro test). (2) The bit operations of natural numbers are computed by GMP
+in the kernel, so a mask of keys is almost free, given an injective key of small range (one bit
+per value). (3) After the remedy the arithmetic of the staged step in ℚ dominates the table (19 of
+26 to 28 s); no layout of the table removes it. (4) The old table needs more than 8 GB.
+
+**Proposed**: the table (c), the check `closedKB`, the listing `reachLayers` with the mask. (a) is
+simpler by one structure but scans whole layers, so its cost grows with their width; on
+`grid 80 70` it exceeded 8 GB. (b) is slower than (c) and ran out of memory. The exact check and
+listing, with no condition on the key, are 2 to 3 times slower than the mask (open point 2).
+
+### 9.4 The tests
+
+On `grid 40 70`, by `decide +kernel`, one file per figure, net of the definitions, median of two
+runs, the remedy works if:
+1. `closedKB` on `states 40 70` takes at most 10 s (old 38 s);
+2. the table of `gac_start` spends at most a third of the old time on lookups, that is at most
+   12 s above the staged step alone (old about 36 s), and stays under 8 GB;
+3. the listing from `(0, 20)` evaluates to 2,440 states in at most 15 s, and `gac_start` holds
+   through the listing and the table with no check by the kernel;
+4. the growth is about linear: from 2,440 to 4,080 states (`grid 80 70`) for the table, and to
+   7,600 states (`grid 100 100`) for the check and the listing, each figure grows by at most 1.5
+   times the ratio of the states (prototype: 1.1 for the table, 1.0 to 1.2 for the check, 1.1 to
+   1.6 for the listing).
+It does not work if the listing does not evaluate, if lookups still take half of the table or
+more, or if a figure grows by more than 2.5 times the ratio of the states (the old lookups grew
+46-fold for 13 times the states). A test of the table and the check together under 15 s cannot
+pass on this grid: the staged step alone takes 19 s.
+
+### 9.5 A core change, if the remedy works (finding only)
+
+`Core/Eval.lean` would gain `KeyTrie` with its lemmas, `layerLook`, `layerFix`, `layerValue`,
+`layerValue_eq_tableValue`, `layerValue_eq`, `keyMask`, `testBit_keyMask`, `dedupKey`,
+`layersFrom`, `reachLayers` and their theorems, after the section on `reach`; `Core/Fin.lean`
+would gain `closedKB`, `closedKB_eq_closedB`, `reachableLayers`, `closedB_reachableLayers`,
+`Staged.layer_eq` and `Staged.layer_eq_reachable`. Nothing would be removed: `tableValue`,
+`closedB` and `reachableStates` stay the reference, and L15 would name the table by layers as the
+evaluator of large models. Whether `reachSorted`, which does not evaluate, then goes is a
+question for that batch.
+
+### 9.6 Open points, with working defaults
+
+1. The variant: (c) with the mask (9.3).
+2. The key: an argument with a proof of injectivity on the whole state type, with about as many
+   values as states (the mask has one bit per value); for the grid `Nat.pair`. It is a condition
+   on the key, not a Boolean check on the listed states as `closedB` is; without it, the exact
+   check and listing (9.3) need no condition and are 2 to 3 times slower.
+3. The depth of the tries: an argument, correct for every value; the bit length of the widest
+   layer (6 for the grid).
+4. `closedKB` builds a mask per tail (memory: the number of states times the range of the key);
+   one mask of the whole list with a check of the order would save it. Default: a mask per tail.
+5. The kernel stops tables about 100 layers deep (`maxRecDepth`), and memory then limits them; the
+   tests of the table stay at 70 layers.
+6. Within a layer, the listing keeps the order of first discovery.
+7. Definitions by the recursors (`noncomputable`) were 1.6 times faster for the trie in a micro
+   test; not proposed.
+8. Names and files as above.
+
+Questions without a working default: none.
+
+**Main session, at the review (19 December 2026).** Reviewed and accepted as the specification of
+phase 2, with the working defaults of 9.6. Two points for the note of Checkpoint 2: the check
+`closedKB` and the completeness of the listing need a key that is injective on the whole state
+type (a proof once per state type, not a Boolean check on the listed states as `closedB` is; open
+point 2), and the kernel stops tables at about 100 layers of the rank (open point 5), which bounds
+the evaluation route of L15 on deep models whatever the layout. Phase 2 also writes the exact
+check and listing without a condition on the key, if they are short, so that a core batch can
+choose between the two.
