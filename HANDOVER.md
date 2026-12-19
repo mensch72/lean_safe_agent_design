@@ -26,10 +26,15 @@ Keep this file current: update it whenever the state changes, and push.
   `check_cites` ok (120 citations in 44 documents), `check_sources` ok (211 files); committed.
   Finding of the port: four statements of the file take the default `WaitLaw K` though
   `Trial/Models/Inputs.lean` is now generic (ruling 85 (a)); with `D` they elaborate with the same
-  proofs; left unchanged (statements are not reworded). **Task 2.7 (active inference) waits for
-  the user** (put off at Checkpoint 2 by ruling 77; the branch's file rests on that branch's
-  `Trial/Mind/Belief.lean`, where the belief is the Bayes posterior, while `main` makes the
-  updating rule a parameter, `UpdateRule`, with `bayes` one candidate).
+  proofs; left unchanged (statements are not reworded).
+- **Running (19 December 2026, from about 11:05 UTC): the port of task 2.7 (active inference) to
+  the general case** (the user: "2.7: port it to the general case"): every object takes the
+  updating rule as a parameter (`UpdateRule` of `main`'s `Trial/Mind/Belief.lean`; ruling 54),
+  results stated for every rule where they hold, else with the candidate axiom that suffices or
+  for `bayes`. One background agent, phase 1 (the specification `notes/active-inference.md`,
+  untracked) then a review by the main session, then phase 2 (the Lean); brief private
+  `drafts/briefs-2026-12-19/brief-port-2.7.md`, progress `drafts/task-2.7-port/PROGRESS.md`. If
+  the agent is gone, start a new one from the brief and the progress file.
 - **Standing rule (ruling 113, 19 December 2026):** during work, commit and push at least every
   15 minutes, with this file current: gated work to the public branch, work in progress to the
   private `drafts/task-*/` (named here by its commit). A push of this file alone will do.
