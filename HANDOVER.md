@@ -3,7 +3,54 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (17 December 2026; the user's credits are running low)
+## Resume here (19 December 2026)
+
+- **No agent is running.** At the user's request the three agents of wave 11 (S3SE, S3SG, S3SH)
+  paused on 18 December 2026 at 19:47 UTC, and the user will have another session take over. That
+  session cannot resume these agents; it starts new ones from the private briefs
+  `drafts/briefs-2026-12-18b/` (`wave11-common.md`, `brief-s3se.md`, `brief-s3sg.md`,
+  `brief-s3sh.md`, and `wave11-next-rounds.md` with the open rounds and the rules sent with each
+  round) and the private progress files `drafts/task-s3se/`, `task-s3sg/`, `task-s3sh/`
+  (`PROGRESS.md`, `wip/roundN/`).
+- **Last commit** `ff8bd40`. Every round up to it is merged, through `scripts/gate.sh`,
+  `python3 scripts/check_cites.py --lib SafeAgents --lib Trial` and
+  `python3 scripts/check_sources.py`; the results are in the wave-11 bullet below and in
+  `notes/phase-a-g-semimarkov.md`, Section 1.
+- **Work in progress outside the public repository:**
+  - S3SG, round 7, part (a): `ParPairComp.lean`, `ParPairMoves.lean`, `ParPairV.lean` (library
+    files in `SafeAgents/Power/Axioms/`; they compile, have no `sorry`, are not imported yet) and
+    a draft lemma, in private `drafts/task-s3sg/wip/round7/`. A fresh clone lacks them: copy them
+    in before resuming.
+  - S3SH, round 8, part (a): the closure of the proved I6 claims in the trial (no `sorry`), in
+    private `drafts/task-s3sh/wip/round8/`; nothing is written in the public repository yet.
+  - S3SE: round 8 done and merged; round 9 proposed, not started.
+- **The open rounds** (ruling 112; details in `wave11-next-rounds.md`):
+  - S3SG, round 7: (a) `parA_pair_ge_of_carrier(')` with a division-free form of the discounted
+    values, else a variant with the factor `χ` positive; (b) the three `…_of_waypointEnd` of
+    `Trial/Parallel/Relations.lean` (a coupling, or a counter-model); (c) `parA_sync_round`,
+    `parA_sync_gac`.
+  - S3SH, round 8: (a) move the definitions of `Trial/Power/LevelCEnd.lean` that the proved I6
+    claims need verbatim to the library, then those claims to `…Claim.lean` files; (b)
+    `FindingI6aPowerWCCDtEndMono`; (c) `SMZ2`, `TickZ2`.
+  - S3SE, round 9: a construction of the splits of waits, for `SMSplitExposure` and with it the
+    open claims of `Trial/Power/SMInstClaims.lean`; check first S3SE's observation that `SplitOf`
+    does not tie the goals of a split's humans to the original ones.
+  - Later: G4 to G6, G3 on models, `SMFirstTheoremGAC` (S4), a design note for `parA`.
+- **Merging a round** (the routine of wave 11): copy the agent's files into a second checkout at
+  the last commit; check that moved statements are unchanged (private `drafts/merge-tools/`:
+  `blocks.py`, `closedcmp.py`, `elig.py`, with a README); add the imports to
+  `SafeAgents/Power.lean` and the agent's Status paragraph to the note; remove the trial copies;
+  add trial files whose import closure has no `sorry` to `Audit/Sketch.lean`; run the gate and
+  both checks, and read their results before committing; write NAMES, `Trial/README.md`,
+  DECISIONS (before Section 6), the note's table and this file; commit, push, and reset the main
+  checkout to the commit without losing the agents' uncommitted files. Open claims stay in the
+  trial until settled; proved ones move verbatim to the library.
+- **Pitfalls of wave 11:** `tools/browser/build.py` takes `/tmp/lean.lock` itself (never run it
+  under that lock); `check_sources` fails for a library file that `SafeAgents.lean` does not
+  reach; in this session auto mode blocked the resumption of agents by a scheduled task, so ask
+  the user before resuming agents after a pause.
+
+## State on 17 and 18 December 2026 (before the pause)
 
 - **State.** Branch `ccr-bf0cd22b-nf1891`. Phase A, plan task 3.8 (d) on the Round domain: every
   level has a proved first theorem, standard axioms only, under the named hypotheses Q1 to Q3: C
@@ -14,7 +61,7 @@ Keep this file current: update it whenever the state changes, and push.
   `FirstTheoremTRound`. Every Lean step W1 to W18, X1 to X10 of `notes/phase-a-ptl-findings.md` is
   done. Task 3.4 is done (the weight theorem). Left in Phase A: tasks 3.5 and 3.11; of task 3.8,
   step (g) (G0 to G6) and the SemiMarkov statements (ruling 82).
-- **Wave 11 of Phase A** (18 December 2026; running; private briefs
+- **Wave 11 of Phase A** (18 December 2026; paused at 19:47 UTC; private briefs
   `drafts/briefs-2026-12-18b/wave11-common.md` and `brief-s3sa.md` to `brief-s3se.md`; progress
   private `drafts/task-s3sa/` to `task-s3se/`). S3SA, steps Y6 and Y7 (necessity) on the SemiMarkov
   domain: `SMFirstTheoremIPSep`, `…IP`, `FindingI6aPowerSM`, `FindingI6dPowerSM`, the first theorems
@@ -154,12 +201,12 @@ Keep this file current: update it whenever the state changes, and push.
   hold outright; eight of the nine `…Mono` repairs proved (`SMPowMono*.lean`, `TickPowMono.lean`),
   `FindingI6aPowerWCCDtEndMono` open; `SMZ2`, `TickZ2` open (the zero power fails (I5a)); the proved
   trial claims wait for `Trial/Power/LevelCEnd.lean` to move. At the user's request all three agents
-  paused for 120 minutes (19:47 to 21:47 UTC); the resume of S3SG and S3SH was blocked by auto mode
-  and waits for the user. Done: S3SE round 8 (Y11): the instant path is the step path exactly with
-  exposure, constancy and P at the end state (`SMInstPath.lean`); the link with the constancy only
-  false; two instant sums (`SMInstSums.lean`); the first theorem on step plays with the end weight 1
-  proved (`SMInstForms.lean`), with `1/(1 − γ)` and under the instant readings open
-  (`Trial/Power/SMInstClaims.lean`).
+  paused for 120 minutes (19:47 to 21:47 UTC); S3SE resumed and finished round 8; S3SG and S3SH stay
+  paused, and the user will have another session take over (see "Resume here"). Done: S3SE round 8
+  (Y11): the instant path is the step path exactly with exposure, constancy and P at the end state
+  (`SMInstPath.lean`); the link with the constancy only false; two instant sums (`SMInstSums.lean`);
+  the first theorem on step plays with the end weight 1 proved (`SMInstForms.lean`), with
+  `1/(1 − γ)` and under the instant readings open (`Trial/Power/SMInstClaims.lean`).
 - **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and
