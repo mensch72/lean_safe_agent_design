@@ -1,4 +1,4 @@
-import SafeAgents.Metrics.Goals
+import SafeAgents.Power.Metrics
 
 /-!
 # Trial: a generated grid model for the table evaluator (plan task 2.17)

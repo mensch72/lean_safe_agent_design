@@ -1,5 +1,11 @@
 # Checkpoint 1: the finite core
 
+*19 December 2026: the paths of declarations moved by task 2.18 were updated; no statement changed.
+`SafeAgents/Metrics/Goals.lean` was split into `SafeAgents/Models/Goals.lean` (`Meaning`,
+`GoalSpec`, `GoalPolicy`, `AimPolicy`) and `SafeAgents/Power/Metrics.lean` (`hit`, `gac` and the
+other first metrics, with their lemmas); where this document names the old file in describing what a
+step did or read, it describes the state at that time.*
+
 Date: 3 December 2026. Stage 1 of the plan (Section 7.4, tasks 1.1 to 1.12) is finished up to this
 checkpoint. Work stops here until the user has answered the questions of Section 3.
 
@@ -99,11 +105,11 @@ a non-zero weight (`FinDist.Charges`).
   `SafeAgents.EventGameForm.pathWeight_mapK` (`SafeAgents/Core/Fin.lean:1507`); linear values,
   `SafeAgents.EventGameForm.linValue_mapK` (`SafeAgents/Core/Fin.lean:1517`); staged values,
   `SafeAgents.EventGameForm.Staged.value_map` (`SafeAgents/Core/Fin.lean:1543`); the metrics,
-  `SafeAgents.EventGameForm.gacMinOver_mapK` (`SafeAgents/Metrics/Goals.lean:243`) and
-  `SafeAgents.EventGameForm.gacMaxOver_mapK` (`SafeAgents/Metrics/Goals.lean:256`) (monotone φ
+  `SafeAgents.EventGameForm.gacMinOver_mapK` (`SafeAgents/Power/Metrics.lean:220`) and
+  `SafeAgents.EventGameForm.gacMaxOver_mapK` (`SafeAgents/Power/Metrics.lean:233`) (monotone φ
   between linear orders), `SafeAgents.EventGameForm.seqCap_mapK`
-  (`SafeAgents/Metrics/Goals.lean:361`) and `SafeAgents.EventGameForm.capability_mapK`
-  (`SafeAgents/Metrics/Goals.lean:395`).
+  (`SafeAgents/Power/Metrics.lean:338`) and `SafeAgents.EventGameForm.capability_mapK`
+  (`SafeAgents/Power/Metrics.lean:372`).
 - **1.8 Exact examples over ℚ.** `Examples/Toy`: two players, chance and an ambiguity move; exact
   values by the table evaluator on the list of reachable states
   (`SafeAgents.Toy.game_reachable_closed` (`SafeAgents/Examples/Toy.lean:151`)), and their

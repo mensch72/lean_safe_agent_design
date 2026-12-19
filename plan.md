@@ -3115,6 +3115,13 @@ that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1
     the core, and another strand library only where Section 7.3 says so; a source check enforces
     this. A quantity that two strands read belongs to `Models/`, under a name that belongs to
     neither strand.
+    Finding of task 2.18 (19 December 2026): trial files read candidates of `Power/Metrics` from
+    outside the strand, namely `Trial/Models/Humans.lean` (`gac`, `seqCap`),
+    `Trial/Models/Inputs.lean` (`Leg`, `seqConst`, `seqKernel`, `seqCap`, `gac`, `hit`) and
+    `Trial/Mind/Assist.lean`, of the strand CIRL (`hit`, `gac`); trial files are not under the
+    source check, but when these trials move into `Models/` and `CIRL/`, `hit`, the legs and the
+    sequence kernel would sit in `Models/` under names of no strand, and the bridge lemmas above
+    both strands. Not decided; recorded for the stages that move them (3 and 5).
 
     All declarations stay in the root namespace `SafeAgents`; those of a strand library are in
     `SafeAgents.Power`, `SafeAgents.Steerability` or `SafeAgents.CIRL`; existing declarations keep
@@ -3363,6 +3370,9 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   `GoalPolicy`, `AimPolicy` and the `capability` built on the last any more, but they are still in
   `Metrics/Goals.lean`, and the note of Checkpoint 1 cites `capability_mapK`. They stay until the
   move of task 2.18, which splits that file (the user: "2 keep"). Nothing new is built on them.
+  Done (task 2.18, 19 December 2026): `GoalSpec`, `GoalPolicy`, `AimPolicy` are in
+  `SafeAgents/Models/Goals.lean`, `capability` and `capability_mapK` in
+  `SafeAgents/Power/Metrics.lean`.
   Open (`notes/model-design.md`, Section 11.1, items 5, 7 and 13): how the record serves goals of
   every kind, how the boundary values of a sequence goal are represented, and the carrier of a goal
   family. Working defaults: a record generic in the type of its goal families; a function of the
@@ -3878,7 +3888,8 @@ the humans' policy models and the first quantities of the linear machinery (disc
 probabilities, sequence capabilities). Only this last file moves: task 2.18 splits it between
 `Models/Goals` and `Power/Metrics`, and the folder `Metrics/` of Stage 1 ceases to exist. Until then
 every document cites the existing files by their present paths, and a text that names `Metrics/`, as
-the paragraph above on the compiled sketch does and as the registers do, means this file.
+the paragraph above on the compiled sketch does and as the registers do, means this file. Done on
+19 December 2026 (task 2.18): `Metrics/` no longer exists.
 
 Answered (question A1, 3 December 2026; register DR-2): the responsibility library is the Lake
 library `Responsibility` of this repository, outside the default build (Section 8.6); the first
@@ -4623,6 +4634,20 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   of the trial files; and every citation of a moved declaration in the documents, the checkpoint
   notes included, each of which gets a dated line saying that its paths were updated. It is made as
   one commit through the gate, with `scripts/check_cites.py` passing (rules 10, 19 and 30).
+  Done (19 December 2026): `SafeAgents/Metrics/Goals.lean` is split into
+  `SafeAgents/Models/Goals.lean` (`Meaning`, `GoalSpec`, `GoalPolicy`, `AimPolicy`) and
+  `SafeAgents/Power/Metrics.lean` (`hit`, `gac`, `gacMinOver`, `gacMaxOver`, `Leg`, `seqKernel`,
+  `seqConst`, `seqCap`, `capability` and their lemmas, as candidates), with no statement changed and
+  no rename (so `NAMES.md` lists no rename); the folder `Metrics/` is gone. Root files
+  `SafeAgents/Models.lean` and `SafeAgents/Power.lean`; import lines of the library and of the trial
+  (`Trial/Models/Humans.lean` now imports `SafeAgents.Power.Metrics` itself, since
+  `Trial/Models/Goals.lean` reads only `Meaning`); the layer rules in `scripts/check_sources.py`
+  (check 4); the declaration browser regenerated; every cited line and module updated, and each
+  document that names the old file has a dated line. The gate gave the same counts before and after
+  (1,498 `SafeAgents`, 5,664 `Trial` declarations), and `scripts/check_cites.py` reports no problem
+  that the move causes (the 29 it reports are earlier: namespaces of trial files, which the dump of
+  the main library does not contain). The finding on trial files that read `Power/Metrics` is
+  recorded under decision 17.
 - 2.19 The independent parallel evolution (ruling 47). The user: "two models evolving on the same
   continuous time axis independently side by side, with a race between their decision points
   determining who moves next and in which of the two models." It is the product that the user's
@@ -6100,8 +6125,9 @@ The finite core was designed in Stage 0 (task 0.5) as Lean files that compile wi
 `v4.36.0`: nine files, with no `sorry` and no added axiom. Section 6.2 records its decisions (L1 to
 L7, L10 to L16). Since the start of Stage 1 the sketch is the main library: its files are the
 modules `SafeAgents.Core.Dist.Meas`, `SafeAgents.Core.Dist.FinDist`, `SafeAgents.Core.Linear`,
-`SafeAgents.Core.Eval`, `SafeAgents.Core.Fin`, `SafeAgents.Metrics.Goals`, `SafeAgents.Examples.Toy`
-and `SafeAgents.Bridges.Mathlib` (in the sketch: `Trial.CoreSketch.Meas`, `Dist`, `Linear`, `Eval`,
+`SafeAgents.Core.Eval`, `SafeAgents.Core.Fin`, `SafeAgents.Metrics.Goals` (split by task 2.18 into
+`SafeAgents.Models.Goals` and `SafeAgents.Power.Metrics`), `SafeAgents.Examples.Toy` and
+`SafeAgents.Bridges.Mathlib` (in the sketch: `Trial.CoreSketch.Meas`, `Dist`, `Linear`, `Eval`,
 `Game`, `Metric`, `Toy` and `Bridges`), to which the batch of 9 and 10 December 2026 added
 `SafeAgents.Core.Wait`; the tree view and the set-valued operator stay in
 `Trial/CoreSketch/Views.lean` until task 2.3. The namespace is `SafeAgents`. The blocks below are
@@ -6396,7 +6422,8 @@ structure Staged (G : EventGameForm S X K) (β γ δ : Type) where
   land : (x : X) → (e : S.E) → (y : X) → (a : S.A) → (X → β) → γ
 ```
 
-Module `SafeAgents.Metrics.Goals`: the meaning of a goal label (L6).
+Module `SafeAgents.Models.Goals` (until task 2.18 `SafeAgents.Metrics.Goals`): the meaning of a goal
+label (L6).
 
 ```lean
 /-- the meaning of a goal label -/

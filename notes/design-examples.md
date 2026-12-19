@@ -1,5 +1,11 @@
 # Design counterexamples and a large model: specification of plan tasks 2.12 and 2.17
 
+*19 December 2026: the paths of declarations moved by task 2.18 were updated; no statement changed.
+`SafeAgents/Metrics/Goals.lean` was split into `SafeAgents/Models/Goals.lean` (`Meaning`,
+`GoalSpec`, `GoalPolicy`, `AimPolicy`) and `SafeAgents/Power/Metrics.lean` (`hit`, `gac` and the
+other first metrics, with their lemmas); where this document names the old file in describing what a
+step did or read, it describes the state at that time.*
+
 Draft of 12 December 2026, written before the trial files of the two tasks (plan rule 35), after
 the core batch of ruling 48, so the examples run against the core with `hold` and a general type
 of laws of waiting times. The frame is plan Section 7.4, Stage 2, tasks 2.12 and 2.17; decisions

@@ -1,5 +1,11 @@
 # Model revision at one blind spot: specification of plan task 2.15 (draft, 18 December 2026)
 
+*19 December 2026: the paths of declarations moved by task 2.18 were updated; no statement changed.
+`SafeAgents/Metrics/Goals.lean` was split into `SafeAgents/Models/Goals.lean` (`Meaning`,
+`GoalSpec`, `GoalPolicy`, `AimPolicy`) and `SafeAgents/Power/Metrics.lean` (`hit`, `gac` and the
+other first metrics, with their lemmas); where this document names the old file in describing what a
+step did or read, it describes the state at that time.*
+
 Written before the trial file of the task (plan rule 35). The frame is the plan's task 2.15 with its
 neighbours 2.9 and 2.13 and their Done paragraphs (Section 7.4, Stage 2); Section 5.7, the item
 "World-model updating (the AI player's view)", which keeps belief updating and model revision apart
@@ -54,12 +60,13 @@ the note of Checkpoint 2.
 One trial file, `Trial/Levels/Revision.lean`, the path the brief proposes. Reasons: it is a
 two-level construction like `Hierarchy.lean` and `Entity.lean`; its general part (the reader of a
 function of the continuation values, the values computed from a sub-model) belongs to the inputs at
-blind spots of the row `Models/Macro` of plan Section 7.3, and the entry law and the exit map to
-the links of `Models/Hierarchy`, which Stage 6 designs. It imports `Trial.Models.Inputs` only
-(which brings `SafeAgents.Core.Fin`, `SafeAgents.Metrics.Goals` and `Trial.Models.Discount`). It
-does not import `Hierarchy.lean` (nothing of it is needed, Section 3) nor `Entity.lean` (which
-imports `Trial/Steer/Strategic.lean`, a file with `sorry`, and so would keep the new file out of
-the audit). It changes neither the core, nor `Inputs.lean`, nor another trial file.
+blind spots of the row `Models/Macro` of plan Section 7.3, and the entry law and the exit map to the
+links of `Models/Hierarchy`, which Stage 6 designs. It imports `Trial.Models.Inputs` only (which
+brings `SafeAgents.Core.Fin`, `SafeAgents.Models.Goals` and `Trial.Models.Discount`; until task 2.18
+`Metrics/Goals.lean`). It does not import `Hierarchy.lean` (nothing of it is needed, Section 3) nor
+`Entity.lean` (which imports `Trial/Steer/Strategic.lean`, a file with `sorry`, and so would keep
+the new file out of the audit). It changes neither the core, nor `Inputs.lean`, nor another trial
+file.
 
 General declarations are in the namespace `SafeAgents`, so that they can move to `Models/Macro`
 unchanged; the example is in `SafeAgents.RevisionExample`. The names are proposals, fixed in phase

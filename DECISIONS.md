@@ -1,5 +1,11 @@
 # Decisions register
 
+*19 December 2026: the paths of declarations moved by task 2.18 were updated; no statement changed.
+`SafeAgents/Metrics/Goals.lean` was split into `SafeAgents/Models/Goals.lean` (`Meaning`,
+`GoalSpec`, `GoalPolicy`, `AimPolicy`) and `SafeAgents/Power/Metrics.lean` (`hit`, `gac` and the
+other first metrics, with their lemmas); where this document names the old file in describing what a
+step did or read, it describes the state at that time.*
+
 The short register of decisions and representation choices is Section 6 of `plan.md` (6.1 design
 decisions, 6.2 Lean representation choices). This file holds the long form of the representation
 choices fixed in Stage 0 (task 0.5): for each, the decision, the evidence, the alternatives

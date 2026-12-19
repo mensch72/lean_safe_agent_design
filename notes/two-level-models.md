@@ -1,5 +1,11 @@
 # Two-level models: specification of plan tasks 2.9 and 2.13 (draft, 12 December 2026)
 
+*19 December 2026: the paths of declarations moved by task 2.18 were updated; no statement changed.
+`SafeAgents/Metrics/Goals.lean` was split into `SafeAgents/Models/Goals.lean` (`Meaning`,
+`GoalSpec`, `GoalPolicy`, `AimPolicy`) and `SafeAgents/Power/Metrics.lean` (`hit`, `gac` and the
+other first metrics, with their lemmas); where this document names the old file in describing what a
+step did or read, it describes the state at that time.*
+
 Written before the trial files of the two tasks (plan rule 35). The frame is the plan's tasks 2.9
 and 2.13 (Section 7.4, Stage 2), the tests of L1, L2, L3 and L7 with the results recorded so far,
 the glossary (Section 4.6; "Players need not be individuals", "Elimination", "Aggregation",

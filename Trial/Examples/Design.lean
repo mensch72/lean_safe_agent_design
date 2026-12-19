@@ -1,4 +1,4 @@
-import SafeAgents.Metrics.Goals
+import SafeAgents.Power.Metrics
 import Trial.Models.Discount
 import Trial.Power.Shape
 

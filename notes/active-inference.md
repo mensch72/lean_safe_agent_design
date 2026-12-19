@@ -1,5 +1,11 @@
 # Active inference: specification of plan task 2.7 (draft, 18 December 2026)
 
+*19 December 2026: the paths of declarations moved by task 2.18 were updated; no statement changed.
+`SafeAgents/Metrics/Goals.lean` was split into `SafeAgents/Models/Goals.lean` (`Meaning`,
+`GoalSpec`, `GoalPolicy`, `AimPolicy`) and `SafeAgents/Power/Metrics.lean` (`hit`, `gac` and the
+other first metrics, with their lemmas); where this document names the old file in describing what a
+step did or read, it describes the state at that time.*
+
 Written before the trial file of the task (plan rule 35). The frame is the plan: task 2.7 of Stage
 2 with the Done paragraphs of tasks 2.5 and 2.6; Section 5.11, test case 1 (expected free energy,
 EFE); Section 5.4 (values as expected discounted sums; L5); the bridge "satisficing active
@@ -356,7 +362,7 @@ phase 2. The questions without a default are registered as C41 (I1) and C42 (I2)
 `notes/questions.md`; the normative parameters of Section 5.3 are recorded as pending entries in
 `notes/normative-parameters.md`, Section 6. References to "Stage 9.1" and "Stage 9.3" were
 corrected to tasks 9.1 and 9.3. The citations of `SafeAgents/Metrics/Goals.lean` here and in the
-trial will follow the batch move of task 2.18.
+trial followed the batch move of task 2.18 (19 December 2026).
 
 ---
 

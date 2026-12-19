@@ -1,4 +1,4 @@
-import SafeAgents.Metrics.Goals
+import SafeAgents.Power.Metrics
 
 /-!
 # A toy model over `ℚ`

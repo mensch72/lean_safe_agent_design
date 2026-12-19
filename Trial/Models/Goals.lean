@@ -1,4 +1,4 @@
-import SafeAgents.Metrics.Goals
+import SafeAgents.Models.Goals
 import Trial.Models.World
 
 /-!
@@ -8,8 +8,8 @@ The specification is `notes/model-design.md`, Section 5, and `GoalSet.trajectory
 Section 4.1: goal families of every kind; goal sets with volume, listed and of trajectories; the
 integral over a goal family; the merge of two goal sets; capability at most volume.
 
-* Section 5.3 (legs, `seqKernel`, `seqConst`, `seqCap`) is the core's
-  (`SafeAgents/Metrics/Goals.lean`).  The capability of a sequence is defined leg by leg, under
+* Section 5.3 (legs, `seqKernel`, `seqConst`, `seqCap`) is the main library's
+  (`SafeAgents/Power/Metrics.lean`).  The capability of a sequence is defined leg by leg, under
   Assumption T ("one target at a time", ruling 19): an assumption of the modeller's belief, cited
   by every statement that rests on it; it is not a hypothesis in Lean, since the record has no
   belief for a whole sequence (Section 5.3).

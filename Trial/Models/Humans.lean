@@ -1,3 +1,4 @@
+import SafeAgents.Power.Metrics
 import Trial.Models.Goals
 
 /-!

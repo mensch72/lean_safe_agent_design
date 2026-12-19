@@ -1,5 +1,11 @@
 # What belongs where: world model, model of the agents, metric, preferences
 
+*19 December 2026: the paths of declarations moved by task 2.18 were updated; no statement changed.
+`SafeAgents/Metrics/Goals.lean` was split into `SafeAgents/Models/Goals.lean` (`Meaning`,
+`GoalSpec`, `GoalPolicy`, `AimPolicy`) and `SafeAgents/Power/Metrics.lean` (`hit`, `gac` and the
+other first metrics, with their lemmas); where this document names the old file in describing what a
+step did or read, it describes the state at that time.*
+
 Status: the record of a review made on 3 December 2026 at the user's request, with the questions it
 leaves open. It is not a decision and it changes nothing: no Lean file, no decision of the plan and
 no register entry is changed by it. The batch that applies it is listed in Section 8 and waits for

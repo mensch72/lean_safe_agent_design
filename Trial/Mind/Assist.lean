@@ -1,6 +1,6 @@
 import Trial.Mind.Belief
 import Trial.Models.Humans
-import SafeAgents.Metrics.Goals
+import SafeAgents.Power.Metrics
 
 /-!
 # Trial: assistance games (plan task 2.4)

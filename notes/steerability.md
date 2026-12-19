@@ -1,5 +1,11 @@
 # Steerability: specification of plan task 2.2 (draft, 12 December 2026)
 
+*19 December 2026: the paths of declarations moved by task 2.18 were updated; no statement changed.
+`SafeAgents/Metrics/Goals.lean` was split into `SafeAgents/Models/Goals.lean` (`Meaning`,
+`GoalSpec`, `GoalPolicy`, `AimPolicy`) and `SafeAgents/Power/Metrics.lean` (`hit`, `gac` and the
+other first metrics, with their lemmas); where this document names the old file in describing what a
+step did or read, it describes the state at that time.*
+
 Written before the trial files of the task (plan rule 35). The source is the steerability note
 (Heitzig 2026a, `literature/steerability-note/`), cited by section, equation and proposition. Where
 the short paper based on it differs, the note is followed (plan Section 3.2; question E15). The

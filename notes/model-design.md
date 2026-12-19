@@ -1,5 +1,11 @@
 # Models after the rulings of 3 to 5 December 2026: specification, Version 2.3
 
+*19 December 2026: the paths of declarations moved by task 2.18 were updated; no statement changed.
+`SafeAgents/Metrics/Goals.lean` was split into `SafeAgents/Models/Goals.lean` (`Meaning`,
+`GoalSpec`, `GoalPolicy`, `AimPolicy`) and `SafeAgents/Power/Metrics.lean` (`hit`, `gac` and the
+other first metrics, with their lemmas); where this document names the old file in describing what a
+step did or read, it describes the state at that time.*
+
 Status: a specification for the user's review (plan Section 8.7, rule 35: specification before
 code). It is applied: the batch of Section 10 changed the Lean files, the plan and the registers
 on 9 and 10 December 2026 (ruling 37), before the three questions of Section 11.3 were answered;

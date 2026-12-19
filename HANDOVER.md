@@ -21,12 +21,27 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 19 December 2026, about 06:45 UTC. Stage 2 (plan Version 3, approved by the user);
-tasks 2.14, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12, 2.13, 2.15, 2.16, 2.17, 2.19
-(a) and (b) and 2.1 (a) to (f) are done; the batch move 2.18 is in progress; the batch that applies
-the model design is complete; rulings 39 to 49 are recorded. No question to the user is open
-(questions C43 and C44 wait for the stage that first needs them). The gate of Checkpoint 2 is the
-user's review of the *statements* of task 2.1 (b) to (e).
+Last update: 19 December 2026, about 06:55 UTC. Stage 2 (plan Version 3, approved by the user);
+tasks 2.14, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12, 2.13, 2.15, 2.16, 2.17, 2.18,
+2.19 (a) and (b) and 2.1 (a) to (f) are done (every task of Stage 2); the batch that applies the
+model design is complete; rulings 39 to 49 are recorded. No question to the user is open (questions
+C43, C44 and D27 wait for the stage that first needs them). The gate of Checkpoint 2 is the user's
+review of the *statements* of task 2.1 (b) to (e).
+
+**Done 19 December 2026, about 06:55 UTC: task 2.18, the batch move.**
+`SafeAgents/Metrics/Goals.lean` is split into `SafeAgents/Models/Goals.lean` (`Meaning`, `GoalSpec`,
+`GoalPolicy`, `AimPolicy`) and `SafeAgents/Power/Metrics.lean` (`hit`, `gac`, the sequence
+capability, `capability`, their lemmas), with root files `SafeAgents/Models.lean` and
+`SafeAgents/Power.lean`; no statement changed, no rename; `Metrics/` is gone. Import lines of the
+library and the trial (`Trial/Models/Humans.lean` imports `SafeAgents.Power.Metrics` itself); layer
+rules in `scripts/check_sources.py` (check 4); the browser regenerated; cited lines and modules
+updated, with a dated line in each document that names the old file; plan: task 2.18 Done, the L6
+amendment, decision 17 (trial files that read `Power/Metrics` candidates:
+`Trial/Models/Humans.lean`, `Inputs.lean`, `Trial/Mind/Assist.lean`). Gate: GATE-OK with the same
+counts as before (1498 `SafeAgents`, 5664 `Trial` declarations); `check_cites.py` reports only the
+29 earlier problems (namespaces of trial files, absent from the dump). Next: the claims audit of the
+parts on 2.19 (b) and 2.18, line numbers, and the move of the Checkpoint 2 note to
+`checkpoints/CHECKPOINT-2.md`.
 
 **Done 19 December 2026, about 06:45 UTC: task 2.19 (b), the parallel product** (`9aba5b7`). Public
 `Trial/Power/Parallel.lean` (1489 lines, all proved, in the audit) and
@@ -82,11 +97,9 @@ in 8 to 22 s.
 the criteria table, a table of the tests of L1 to L17 with their verdicts, 14 awkward spots, the
 candidates for a second core batch (none made), the comparison of question 13, L9 with C34 and C19,
 class B, the new questions C30 to C38 and D22 to D26. Open before it can go public (updated 19
-December, about 02:15 UTC; tasks 2.4, 2.7 and the remedy of 2.17 are done and entered in the draft):
-the trial of 2.19 (b) (phase 2 running), the batch move 2.18 (then line numbers), the claims audit.
-The batch move is prepared (private `drafts/task-2.18/PLAN.md`: the split of `Metrics/Goals.lean`
-into `Models/Goals.lean` and `Power/Metrics.lean`, the imports, the layer rules, the documents); it
-is executed last, when no agent edits files.
+December, about 06:55 UTC; tasks 2.4, 2.7, 2.17, 2.18 and 2.19 (b) are done; the claims audit of
+Sections 1 to 6 is done and its corrections made): the audit of the parts on 2.19 (b) and 2.18, the
+line numbers, the full names of Section 8, a check for private references.
 
 **Done 18 December 2026, about 20:55 UTC: task 2.15** (model revision at one blind spot).
 Public `Trial/Levels/Revision.lean` (1589 lines, all proved, in the audit); result
@@ -467,7 +480,7 @@ The paths are listed in `.gitignore`; never commit them here.
     `Models/Flows`); the strand libraries `Power`, `Steerability`, `CIRL` next to
     `Responsibility`, each with `Axioms` and `Metrics`. All are folders of the one Lake library
     `SafeAgents`. Files move only in the batch of task 2.18 (one existing file:
-    `Metrics/Goals.lean`).
+    `Metrics/Goals.lean`; done on 19 December 2026).
   - **Step protocol** (plan Section 8.7, rules 35 to 40): specification before code; open points are
     asked, not assumed; statements before proofs; nothing that does not compile enters the
     repository (drafts stay outside it, in private storage if they must survive); one step at a
@@ -609,9 +622,9 @@ Done (public repository):
 - `DECISIONS.md`: the long form of the representation choices L1 to L7 and L10 to L16.
 - `NAMES.md`: terms, symbols and the map from literature names to Lean names.
 - `SafeAgents/`: the main library. Since Stage 1 it holds the compiled core sketch of Stage 0
-  (`Core/Dist`, `Core/Linear`, `Core/Eval`, `Core/Fin`, `Metrics/Goals`, `Bridges/Mathlib`,
-  `Examples/Toy`); `lake build`. The tree view stays in `Trial/CoreSketch/Views.lean` until task
-  2.3 (`lake build Trial`).
+  (`Core/Dist`, `Core/Linear`, `Core/Eval`, `Core/Fin`, `Models/Goals` and `Power/Metrics` (since
+  task 2.18; before, `Metrics/Goals`), `Bridges/Mathlib`, `Examples/Toy`); `lake build`. The tree
+  view stays in `Trial/CoreSketch/Views.lean` until task 2.3 (`lake build Trial`).
 - Tooling: `scripts/check.sh`, `scripts/audit.sh` (textual), `lake build Audit` (semantic axiom
   audit of `SafeAgents` and of the sketch), `scripts/check_sources.py` (import rules,
   reachability), `scripts/check_cites.py`, `tools/browser/`.

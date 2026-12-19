@@ -6,6 +6,10 @@
    (a file that is not reachable is never built).
 3. No file under SafeAgents/Core/ imports GameTheory, the responsibility library or
    RevealingGoals (import rule of plan Section 7.3).
+4. Layer rules (plan task 2.18, Section 7.3): a file under SafeAgents/Core/ imports only Mathlib
+   and SafeAgents.Core.*; a file under SafeAgents/Models/ imports no strand library and nothing
+   of Rules/, Examples/ or Bridges/; a file of a strand library (Power, Steerability, CIRL,
+   ActiveInference) imports no other strand library and nothing of Rules/ or Examples/.
 Exit code 1 if a check fails.
 """
 import sys
@@ -63,6 +67,26 @@ def module_of(path):
     return '.'.join(path.relative_to(ROOT).with_suffix('').parts)
 
 
+STRANDS = ('Power', 'Steerability', 'CIRL', 'ActiveInference')
+
+
+def layer_error(mod, imp):
+    """The layer rule (check 4) that the import `imp` of the module `mod` breaks, or None."""
+    parts = mod.split('.')
+    if len(parts) < 3 or parts[0] != 'SafeAgents':
+        return None
+    lib = parts[1]
+    ip = imp.split('.')
+    sub = ip[1] if ip[0] == 'SafeAgents' and len(ip) > 1 else None
+    if lib == 'Core' and not (ip[0] == 'Mathlib' or sub == 'Core'):
+        return f'Core file imports {imp}'
+    if lib == 'Models' and sub in STRANDS + ('Rules', 'Examples', 'Bridges'):
+        return f'Models file imports {imp}'
+    if lib in STRANDS and sub in tuple(s for s in STRANDS if s != lib) + ('Rules', 'Examples'):
+        return f'{lib} file imports {imp}'
+    return None
+
+
 def main():
     files = sorted((ROOT / 'SafeAgents').rglob('*.lean'))
     errors = []
@@ -73,6 +97,9 @@ def main():
             if module_of(f).startswith('SafeAgents.Core.') and \
                     imp.split('.')[0] in ('GameTheory', 'Responsibility', 'RevealingGoals'):
                 errors.append(f'{f.relative_to(ROOT)}: Core file imports {imp}')
+            err = layer_error(module_of(f), imp)
+            if err:
+                errors.append(f'{f.relative_to(ROOT)}: {err}')
     reached, todo = set(), ['SafeAgents']
     while todo:
         m = todo.pop()

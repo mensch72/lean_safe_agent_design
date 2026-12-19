@@ -2,8 +2,9 @@
 
 The compiled sketch of the finite core (Stage 0, task 0.5) moved into the main library at the start
 of Stage 1, unchanged in content: `SafeAgents/Core/Dist` (from `Meas` and `Dist`), `Core/Linear`,
-`Core/Eval`, `Core/Fin` (from `Game`), `Metrics/Goals` (from `Metric`), `Examples/Toy` and
-`Bridges/Mathlib` (from `Bridges`); see plan Appendix A.
+`Core/Eval`, `Core/Fin` (from `Game`), `Metrics/Goals` (from `Metric`; since task 2.18
+`Models/Goals` and `Power/Metrics`), `Examples/Toy` and `Bridges/Mathlib` (from `Bridges`); see plan
+Appendix A.
 
 Only `Views.lean` stays here: the tree view, compiled against a structural copy of the
 responsibility library's tree type, and the set-valued staged operator of extension point B

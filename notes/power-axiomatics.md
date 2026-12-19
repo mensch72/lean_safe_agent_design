@@ -1,5 +1,11 @@
 # Axiomatics of the power metrics: work plan, axioms, findings, candidates (draft)
 
+*19 December 2026: the paths of declarations moved by task 2.18 were updated; no statement changed.
+`SafeAgents/Metrics/Goals.lean` was split into `SafeAgents/Models/Goals.lean` (`Meaning`,
+`GoalSpec`, `GoalPolicy`, `AimPolicy`) and `SafeAgents/Power/Metrics.lean` (`hit`, `gac` and the
+other first metrics, with their lemmas); where this document names the old file in describing what a
+step did or read, it describes the state at that time.*
+
 Status: a draft for the user's review (3 December 2026; revised with plan Version 3). Everything
 here may change; nothing here is a decision, and no formula below is adopted. Plan: decision 16;
 task 2.1 (the statements, as a trial of Stage 2) and task 3.8 (the proofs, Phase A of Stage 3).
@@ -427,10 +433,10 @@ no answer.
 **What the step delivers.**
 
 1. One file, `Trial/Power/Data.lean`, in the Lake library `Trial`. It imports
-   `SafeAgents.Metrics.Goals` and nothing else. It contains data, laws on the data as named
-   predicates, and a few statements about them; it contains no metric and no formula of a metric
-   (plan decision 16). Scalars are generic: a law that needs an order asks for an ordered semiring,
-   and only the uniform distribution asks for a field.
+   `SafeAgents.Power.Metrics` (until task 2.18 `Metrics/Goals.lean`) and nothing else. It contains
+   data, laws on the data as named predicates, and a few statements about them; it contains no
+   metric and no formula of a metric (plan decision 16). Scalars are generic: a law that needs an
+   order asks for an ordered semiring, and only the uniform distribution asks for a field.
 
 2. The data for the toy model of task 1.8, over ℚ, with their laws stated.
 
@@ -534,16 +540,17 @@ question E12.
 
 **Result (3 December 2026).** `Trial/Power/Data.lean` compiles with the options of the build,
 without `sorry`. Differences from the specification above: the file imports
-`SafeAgents.Examples.Toy` (which imports `SafeAgents.Metrics.Goals`), because the data for the toy
-model need it; and one lemma was added, `Meas.apply_le_one` (a point of a probability measure
-has weight at most 1), for the statement that `LandingBound` holds for the weight 1. Awkward spots,
-recorded in the file's header for the note of Checkpoint 2: (i) the goal-averaging measure is
-indexed by the state, but a profile reads the information state, so the averaged policy is a profile
-only under `PowerData.AvgReadsInfo` and then only through a section of the information map; a
-measure indexed by the human's information state would give the profile directly and agrees with the
-state-indexed one in the paper's setting; (ii) in the toy model the human's move is a waypoint move
-with a deterministic landing, so `LandingBound` holds there only for weights that are at least 1 on
-the states it lands in, which is the difference from the note's form recorded above.
+`SafeAgents.Examples.Toy` (which imports `SafeAgents.Power.Metrics`, until task 2.18
+`Metrics/Goals.lean`), because the data for the toy model need it; and one lemma was added,
+`Meas.apply_le_one` (a point of a probability measure has weight at most 1), for the statement that
+`LandingBound` holds for the weight 1. Awkward spots, recorded in the file's header for the note of
+Checkpoint 2: (i) the goal-averaging measure is indexed by the state, but a profile reads the
+information state, so the averaged policy is a profile only under `PowerData.AvgReadsInfo` and then
+only through a section of the information map; a measure indexed by the human's information state
+would give the profile directly and agrees with the state-indexed one in the paper's setting; (ii)
+in the toy model the human's move is a waypoint move with a deterministic landing, so `LandingBound`
+holds there only for weights that are at least 1 on the states it lands in, which is the difference
+from the note's form recorded above.
 
 ### 6.2 Part (b): the first domain in both representations (3 December 2026)
 

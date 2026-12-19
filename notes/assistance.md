@@ -1,5 +1,11 @@
 # Assistance games: specification of plan task 2.4 (draft, 18 December 2026)
 
+*19 December 2026: the paths of declarations moved by task 2.18 were updated; no statement changed.
+`SafeAgents/Metrics/Goals.lean` was split into `SafeAgents/Models/Goals.lean` (`Meaning`,
+`GoalSpec`, `GoalPolicy`, `AimPolicy`) and `SafeAgents/Power/Metrics.lean` (`hit`, `gac` and the
+other first metrics, with their lemmas); where this document names the old file in describing what a
+step did or read, it describes the state at that time.*
+
 Written before the trial file of the task (plan rule 35). The frame is the plan: task 2.4 of Stage
 2 with the Done paragraphs of tasks 2.5, 2.6 and 2.10; Section 5.7, the items "Assistance games"
 and "World-model updating (the AI player's view)"; Section 5.4 (values as expected discounted
@@ -355,20 +361,20 @@ fewer than 30 states).
 phase 2. The questions without a default are registered as C39 (A1) and C40 (A2) in
 `notes/questions.md`; the normative parameters of Section 5.3 are recorded as pending entries in
 `notes/normative-parameters.md`, Section 6. The citations of `SafeAgents/Metrics/Goals.lean` here
-and in the trial will follow the batch move of task 2.18.
+and in the trial followed the batch move of task 2.18 (19 December 2026).
 
 ---
 
 ## 8. Result (phase 2, 19 December 2026)
 
-**Files.** `Trial/Mind/Assist.lean`: 624 lines, no `sorry`, no warning (17 s, peak 7.0 GB, of
-which about 6.6 GB are the imports). It imports `Trial.Mind.Belief`, `Trial.Models.Humans` and
-`SafeAgents.Metrics.Goals` (for `gac` and `gacBelow`; it moves with task 2.18), and neither
-`Open.lean` nor an open file. `Trial/Mind/AssistOpen.lean`: 49 lines, imports `Assist.lean` and
-`Open.lean`; no `sorry` of its own. Its two theorems are proved from `bayesFilter_isPosterior`
-and `belief_eq_bayesFilter`, which rest on the two statements of task 5.2. Both files are
-untracked in the public tree. The four new files of tasks 2.4 and 2.7 import together without a
-clash of names.
+**Files.** `Trial/Mind/Assist.lean`: 624 lines, no `sorry`, no warning (17 s, peak 7.0 GB, of which
+about 6.6 GB are the imports). It imports `Trial.Mind.Belief`, `Trial.Models.Humans` and
+`SafeAgents.Power.Metrics` (for `gac` and `gacBelow`; until task 2.18 `Metrics/Goals.lean`), and
+neither `Open.lean` nor an open file. `Trial/Mind/AssistOpen.lean`: 49 lines, imports `Assist.lean`
+and `Open.lean`; no `sorry` of its own. Its two theorems are proved from `bayesFilter_isPosterior`
+and `belief_eq_bayesFilter`, which rest on the two statements of task 5.2. Both files are untracked
+in the public tree. The four new files of tasks 2.4 and 2.7 import together without a clash of
+names.
 
 **Tests.**
 
