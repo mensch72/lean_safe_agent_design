@@ -27,6 +27,11 @@ Keep this file current: update it whenever the state changes, and push.
   Finding of the port: four statements of the file take the default `WaitLaw K` though
   `Trial/Models/Inputs.lean` is now generic (ruling 85 (a)); with `D` they elaborate with the same
   proofs; left unchanged (statements are not reworded).
+- **19 December 2026, 14:05 UTC: this session stops; the other session continues.** The
+  user, asked whether the session of the merge should go on with the Stage 3 tasks on `main`:
+  "no, don't continue, the other session will." The session of the merge does no further work;
+  the next tasks (Stage 3 Phase A: 3.5, 3.11, 3.8 (g), the SemiMarkov statements) are the other
+  session's, on `main` (ruling 114).
 - **19 December 2026, 12:53 UTC: the port of task 2.7 (active inference) to the general case;
   committed after GATE-OK (`f5d7bb7`).** The user: "2.7: port it to the general case". One agent
   (brief private `drafts/briefs-2026-12-19/brief-port-2.7.md`, result
