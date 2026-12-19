@@ -59,6 +59,8 @@ as such.
 | N16 | I° | The term of a human who is not alive in the sum (3), rule FIX(I°) (private catalogue part AG, Section 4.2) | The power at which someone not alive is counted. | Open; "no gain from a death" (bystander form) holds under (A) and (C) with FIX(I°) exactly when I° ≤ 0; "no sadistic conclusion" with a neutral level I⁰ (N21) holds under (A) with FIX(I°) exactly when I° = I⁰ (part AG, checked independently) | None. | Exactly a critical level: (A) with FIX(I°) adds the living from the level I° (critical-level utilitarianism, Blackorby, Bossert and Donaldson 1995, 2005). |
 | N21 | I⁰ | The axiom "no sadistic conclusion" (Arrhenius 2000), stated with a neutral level (private catalogue part AG, AG-13, as restated after its independent check) | The power of a life that counts as neither good nor bad: additions below it may not be better than additions above it. | Open | The axiom itself: it is a parameter of the axiom, not of a metric; (A) with FIX(I°) satisfies it exactly when I° = I⁰ (checked independently). | The neutral level of population ethics (Broome 2004), which differs from a critical level (Blackorby, Bossert and Donaldson 2005); for Arrhenius the two are independent. |
 | N22 | α | The goal-free capacities C_α of the human's strategy channel, the Sibson capacities of order α (private catalogue part IT, Section 4) | How an observed chance move that decides which game is played enters power: power before the move is a certainty equivalent of the powers of the games, averse to the spread for α < 1, neutral for α = 1 (Shannon), seeking for α > 1. | α ∈ [0, ∞]. Klyubin's empowerment is α = 1; the paper's I with singleton end-state goals, ζ = γ_h = 1 and rational aim is α = ∞ (maximal leakage); none in use. | The chance law of the Sibson capacities (part IT, IT-24; proved on paper, checked independently): over an observed chance move with probabilities p_x, 2^(βC_α) = Σ_x p_x 2^(βC_α(m_x)), β = (α − 1)/α. So the order is fixed by which chance law is asked; that this law with product additivity, the sum-channel law and data processing characterises C_α is a conjecture (part IT, Section 3). Convexity in the kernel holds iff α ≤ 1 (IT-23). | Exactly the certainty equivalent under exponential utility (Pratt 1964; Arrow 1965) of the powers C_α(m_x), in bits, with absolute risk aversion (1 − α) ln 2 / α: risk neutral at α = 1, the minimum at α = 0. The order of Rényi entropy and divergence (Rényi 1961; Sibson 1969). |
+| N23 | p̃ | The expected free energy of an AI player's own policy, risk term (task 2.7; `notes/active-inference.md`, Section 6.3) | Which readings of its own moves the AI player prefers, where the EFE drives its rule. For a human it is descriptive (K4). | Positive weights on the readings, the same at every move, not normalised; zero weights are question C39 | None: a choice of the candidate (planned trial statements of task 2.7). | The preference prior of active inference (Da Costa et al. 2020; Friston et al. 2021). |
+| N24 | ex, with the precision | The soft rule `efeSoftmax` on the EFE (task 2.7; ruling 88) | How decidedly the AI player prefers actions of lower EFE; with the soft rule the base of the logarithm and the precision are one parameter. | Positive; `Real.exp` over ℝ, 2^(−t) in the example | None. | As N8. |
 
 ## 3a. Parameters and functions left free by weaker forms of the paper's axioms (ruling 44)
 
@@ -95,6 +97,8 @@ Scales and additive constants that these forms leave free are conventions (K1, K
 | C9 | Weights on humans and on actions | Plan, step G6 of the path of generalisation (`power-axiomatics.md`, Section 3) | Whether, and how, some humans or actions count more. | Not yet; candidates from the user's private draft | Weighted utilitarianism (Harsanyi 1955); generalised social marginal welfare weights (Saez and Stantcheva 2016). |
 | C10 | Combining the strands | Power, steerability, responsibility, assistance games | How metrics of different strands enter one decision. | Not yet | — |
 | C11 | Which behaviour the capability reads | (1); ruling 22; specification Section 4 | For the human itself: the believed behaviour given the goal (the paper; ruling 22) or the best behaviour (rational aim), over which Klyubin's empowerment, the capacities and Turner et al.'s POWER maximise. For the others: their believed behaviour (the expected reading), the worst case (what h can guarantee, the α-reading) or a best response to their known choice (the β-reading). | The paper: the believed behaviour of all (ruling 22). The other readings are candidates with axioms of their own: power depends only on the kernel, more rational is not less powerful (private catalogue part IT, IT-34 to IT-36); power does not depend on the others' believed behaviour, others losing options does not lower power (part FC, FC-27, FC-28; C_α ≤ C_β ≤ C under rational aim with mixed strategies, proved there and checked independently; with pure strategies C_β ≤ C fails). | Rights as game forms (Gaertner, Pattanaik and Suzumura 1992); α- and β-effectivity (Moulin and Peleg 1982); capability against achieved functioning (Sen 1985). |
+| C12 | The updating rule of an agent's mind | `Trial/Mind/Belief.lean` (`UpdateRule`); ruling 54; tasks 2.5 and 2.7 | How an AI player's memory changes with what it sees: Bayes, no update, prediction only, a reset, a partial update, or another candidate. For a human it is descriptive (K4). | Per agent; the results say which candidate axioms on rules each result needs (`notes/updating-axioms.md`) | Non-Bayesian updating, axiomatically (Epstein 2006). |
+| C13 | An AI player's self-model | Its part of the state policy σ passed to its updating rule (task 2.7; `notes/active-inference.md`, Sections 6.1 and 8) | What the AI player believes about its own later actions, read by the rules that read it; with `bayes`, a self-model that excludes an action makes the belief after it the zero measure. Alternatively the own action is an input of the update (`UpdateRule.ownInput`). | Per agent; default (a) of question C19 | Sophisticated against naive planning (Strotz 1955; O'Donoghue and Rabin 1999). |
 
 ## 5. Conventions that are not normative, and parameters that are not normative
 
@@ -141,6 +145,11 @@ Scales and additive constants that these forms leave free are conventions (K1, K
   delay by a wait of any real duration (the user's world model); the risk attitude of the level L is
   separated by one comparison of a fair lottery against its sure midpoint, ρ staying free within its
   sign.
+- 19 December 2026 (specification of task 2.7, ported to any updating rule): rows N23 (the
+  preference distribution p̃ of the expected free energy), N24 (the exponential and precision of its
+  soft rule), C12 (the updating rule of an agent's mind, ruling 54) and C13 (an AI player's self-
+  model) are new. None is proved in Lean yet; the trial file of task 2.7 is to state which results
+  need which rule.
 
 ## References
 
@@ -150,9 +159,9 @@ Scales and additive constants that these forms leave free are conventions (K1, K
   University Press.
 - Allais, M. (1953) 'Le comportement de l'homme rationnel devant le risque: critique des postulats
   et axiomes de l'école américaine', *Econometrica*, 21(4), pp. 503–546.
-- Arrow, K.J. (1965) *Aspects of the Theory of Risk-Bearing*. Helsinki: Yrjö Jahnssonin Säätiö.
 - Arrhenius, G. (2000) 'An impossibility theorem for welfarist axiologies', *Economics and
   Philosophy*, 16(2), pp. 247–266.
+- Arrow, K.J. (1965) *Aspects of the Theory of Risk-Bearing*. Helsinki: Yrjö Jahnssonin Säätiö.
 - Atkinson, A.B. (1970) 'On the measurement of inequality', *Journal of Economic Theory*, 2(3),
   pp. 244–263.
 - Blackorby, C., Bossert, W. and Donaldson, D. (1995) 'Intertemporal population ethics:
@@ -162,15 +171,22 @@ Scales and additive constants that these forms leave free are conventions (K1, K
 - Broome, J. (2004) *Weighing Lives*. Oxford: Oxford University Press.
 - Coleman, J.S. (1971) 'Control of collectivities and the power of a collectivity to act', in
   Liebermann, B. (ed.) *Social Choice*. New York: Gordon and Breach, pp. 192–225.
+- Da Costa, L., Parr, T., Sajid, N., Veselic, S., Neacsu, V. and Friston, K. (2020) 'Active
+  inference on discrete state-spaces: a synthesis', *Journal of Mathematical Psychology*, 99,
+  102447.
 - Diamond, P.A. (1967) 'Cardinal welfare, individualistic ethics, and interpersonal comparison of
   utility: comment', *Journal of Political Economy*, 75(5), pp. 765–766.
 - Dima, S., Fischer, S., Heitzig, J. and Oliver, J. (2025) 'Non-maximizing policies that fulfill
   multi-criterion aspirations in expectation', in Freeman, R. and Mattei, N. (eds) *Algorithmic
   Decision Theory. ADT 2024*. Lecture Notes in Computer Science, 15248. Cham: Springer.
+- Epstein, L.G. (2006) 'An axiomatic model of non-Bayesian updating', *Review of Economic
+  Studies*, 73(2), pp. 413–436.
 - Epstein, L.G. and Zin, S.E. (1989) 'Substitution, risk aversion, and the temporal behavior of
   consumption and asset returns: a theoretical framework', *Econometrica*, 57(4), pp. 937–969.
 - Fleurbaey, M. (2010) 'Assessing risky social situations', *Journal of Political Economy*,
   118(4), pp. 649–680.
+- Friston, K., Da Costa, L., Hafner, D., Hesp, C. and Parr, T. (2021) 'Sophisticated inference',
+  *Neural Computation*, 33(3), pp. 713–763.
 - Gaertner, W., Pattanaik, P.K. and Suzumura, K. (1992) 'Individual rights revisited',
   *Economica*, 59(234), pp. 161–177.
 - Ghirardato, P., Maccheroni, F. and Marinacci, M. (2004) 'Differentiating ambiguity and
@@ -203,6 +219,8 @@ Scales and additive constants that these forms leave free are conventions (K1, K
   *Journal of Mathematical Economics*, 10(1), pp. 115–145.
 - Narveson, J. (1973) 'Moral problems of population', *The Monist*, 57(1), pp. 62–86.
 - Nehring, K. and Puppe, C. (2002) 'A theory of diversity', *Econometrica*, 70(3), pp. 1155–1198.
+- O'Donoghue, T. and Rabin, M. (1999) 'Doing it now or later', *American Economic Review*, 89(1),
+  pp. 103–124.
 - Parfit, D. (1997) 'Equality and priority', *Ratio*, 10(3), pp. 202–221.
 - Pattanaik, P.K. and Xu, Y. (1990) 'On ranking opportunity sets in terms of freedom of choice',
   *Recherches Économiques de Louvain*, 56(3–4), pp. 383–390.
@@ -227,6 +245,8 @@ Scales and additive constants that these forms leave free are conventions (K1, K
 - Simon, H.A. (1955) 'A behavioral model of rational choice', *Quarterly Journal of Economics*,
   69(1), pp. 99–118.
 - Stern, N. (2007) *The Economics of Climate Change: The Stern Review*. Cambridge University Press.
+- Strotz, R.H. (1955) 'Myopia and inconsistency in dynamic utility maximization', *Review of
+  Economic Studies*, 23(3), pp. 165–180.
 - Temkin, L.S. (1993) *Inequality*. Oxford University Press.
 - von Neumann, J. and Morgenstern, O. (1944) *Theory of Games and Economic Behavior*. Princeton
   University Press.

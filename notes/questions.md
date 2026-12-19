@@ -1164,6 +1164,33 @@ M3).
 - *Sources.* `notes/parallel-evolution.md`, Sections 2.8, 4.1 and 7.2.
 - *Answered (13 December 2026; ruling 55).* (b), one joint event.
 
+**C38. What the end of the play costs in the classical expected free energy** (asked 19 December
+2026; `notes/active-inference.md`, Section 6.2; the earlier version's I1).
+- *Question.* In the classical EFE of a closed policy, the law of the reading of r's (k + 1)-th
+  move has mass below 1 where r may have fewer moves. What does the end of the play cost?
+- *Why it matters.* It fixes the risk term of plays in which r stops moving, and so the
+  comparison of policies that end the play at different times. The sophisticated recursion is not
+  affected: there the observation is the reading of an existing move.
+- *Options.* (a) a reading for "no further move of r", with a preference weight of its own;
+  (b) the sub-probability as it is, the risk summing over the readings that occur; (c) the end as
+  a state of the form, with a move and a reading of its own (a change of the model).
+- *Default.* None (rule 36). The specification proposes (b), which needs nothing new; the example
+  of task 2.7 has a fixed number of r's moves.
+- *First needed.* Task 9.1.
+- *Sources.* `notes/active-inference.md`, Sections 1 and 6.2.
+
+**C39. Preferences of weight zero in the risk term** (asked 19 December 2026;
+`notes/active-inference.md`, Section 6.2; the earlier version's I2).
+- *Question.* With `Real.log 0 = 0`, the divergence against a preference distribution p̃ that is 0
+  on a reading of positive probability is finite. How are such readings treated?
+- *Why it matters.* Otherwise a policy that reaches a reading the agent rejects outright is not
+  penalised as the expected free energy intends.
+- *Options.* (a) a named hypothesis that p̃ is positive on every reading that can occur; (b) values
+  in `EReal` or `WithTop`; (c) a large finite penalty, a normative parameter.
+- *Default.* None (rule 36). The specification proposes (a).
+- *First needed.* Task 9.1.
+- *Sources.* `notes/active-inference.md`, Section 6.2; `notes/normative-parameters.md`, row N23.
+
 ---
 
 ## 4. Class D: settled by the default unless the user objects
@@ -1969,10 +1996,10 @@ NM:476–478, 584–585 (places as in lit-namdp-D8); `code/empo_tree.py:106–10
 |---|---|---|
 | A | needed at Checkpoint 0 | 4 |
 | B | needed before the core is frozen (Checkpoint 2) | 12 |
-| C | needed at a later stage | 37 |
+| C | needed at a later stage | 39 |
 | D | settled by the default unless the user objects | 26 |
 | E | possible errors or gaps in the papers and notes | 21 |
-| | **Total** | **100** |
+| | **Total** | **102** |
 
 Of these, 83 were found in Stage 0; B9 to B12 were added in Stage 2 (the review of 3 December 2026).
 C30 and C31 were added on 12 December 2026 (the specification of task 2.2), and C32 on the same day
@@ -1980,11 +2007,12 @@ C30 and C31 were added on 12 December 2026 (the specification of task 2.2), and 
 and C33 and D24 (the specification of task 2.3). C34 to C36 were added on 13 December 2026 (the
 specification of tasks 2.5, 2.6 and 2.10). C37 was added the same day (the specification of task
 2.19). D25 and D26 were added on 18 December 2026 (the specification of task 2.15) and registered on
-`main` on 19 December 2026, with the port of that task.
+`main` on 19 December 2026, with the port of that task. C38 and C39 were added on 19 December 2026
+(the specification of task 2.7, ported to any updating rule).
 
 Class C by stage: Stage 3: 3 (C1 to C3); Stage 4: 16 (C4 to C16, C30, C31, C33); Stages 3 and
-4: 1 (C17); Stage 5: 5 (C18 to C20, C34, C35); Stage 6: 4 (C21 to C24); Stage 7: 1 (C25); Stage 8: 1 (C36); Stage 9: 5
-(C26 to C29, C32).
+4: 1 (C17); Stage 5: 5 (C18 to C20, C34, C35); Stage 6: 4 (C21 to C24); Stage 7: 1 (C25); Stage 8: 1 (C36); Stage 9: 7
+(C26 to C29, C32, C38, C39).
 
 Class E by source: EMPO paper 8; responsibility material 3; trajectory-power note 1;
 steerability note and short paper 3; dynamic-consistency note 1; Dima et al. (2025) 3;
