@@ -282,7 +282,7 @@ over ℚ; the trial imports the real library in place of the structural copy `Tr
 Responsibility`, under flock); editing it is not. Under way: the specification first
 (`notes/responsibility-bridge.md`, agent (3) below), then the trial (`Trial/Resp/`).
 
-**Usage limit 12 December, about 14:20 UTC, and the weekly limit is near (the user, 18:30 UTC:
+**Usage limit 12 December, about 14:20 UTC, and the weekly limit is near (the user, 14:16 UTC:
 "keep pushing and updating HANDOVER very regularly").** All four agents stopped; the limit reset
 at 18:20 UTC. Resumed at 18:35 UTC, in this order of priority: (3) task 2.3 spec (the user's own
 request), (1) tasks 2.12/2.17, (4) tasks 2.9/2.13 phase 2. **Held back, not resumed:** (5) tasks
