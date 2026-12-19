@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 19 December 2026, about 07:00 UTC. Stage 2 (plan Version 3, approved by the user) is
+Last update: 19 December 2026, about 07:20 UTC. Stage 2 (plan Version 3, approved by the user) is
 finished up to Checkpoint 2: tasks 2.14, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12,
 2.13, 2.15, 2.16, 2.17, 2.18, 2.19 (a) and (b) and 2.1 (a) to (f) are done (every task of Stage 2);
 the batch that applies the model design is complete; rulings 39 to 49 are recorded; the checkpoint
@@ -32,18 +32,23 @@ those of the note's Section 7 (questions C43, C44 and D27 wait for the stage tha
 batches of Stage 2 meet the criterion, B3's move, and the approval of the freeze. Stage 3 starts
 only after that approval.
 
-**Running (19 December 2026, from about 07:00 UTC): the proof of `par_split`** (task 2.19; the one
-statement of `Trial/Power/ParallelOpen.lean`), trial work that changes neither the core nor an
-existing trial file, so it does not wait for the freeze. One background agent; brief private
-`drafts/briefs-2026-12-19/brief-par-split.md` (`2ea7ebb`), progress in the section "par_split" of
-private `drafts/task-2.19/PROGRESS.md`, scratch `drafts/task-2.19/scratch/ParSplit.lean`.
-Deliverable: a new public file `Trial/Power/ParallelSplit.lean` (untracked until reviewed) with the
-statement unchanged (rule 37), and a result section in private `drafts/task-2.19/wip/par-split-
-result.md`. Then the main session reviews, gates, commits, deletes `ParallelOpen.lean`, adds the
-file to `Audit/Sketch.lean`, and updates `notes/parallel-product.md`, plan task 2.19,
-`Trial/README.md` and the checkpoint note's list of what is not done (an addendum). If the agent is
-gone (another account), start a new one from the brief and the progress file. Budget: about 1500
-lines or six hours, then it stops and reports.
+**Running (19 December 2026, from about 07:20 UTC): the proof of `par_split`, phase 2** (task 2.19),
+trial work that changes neither the core nor an existing trial file, so it does not wait for the
+freeze. Phase 1 (07:00 to 07:15) found the statement as first written false and the main session
+corrected it (`7132733`, GATE-OK, 1498 / 5700 declarations): a profile off the menu lets the product
+move one component more often than its own path law does (`Trial/Power/ParallelCounter.lean`,
+`ParSplitCounter.not_parSplitNoMenu`, in the audit); `par_split` in `Trial/Power/ParallelOpen.lean`
+now asks `π₁.OnMenu` and `π₂.OnMenu`; `notes/parallel-product.md` Section 8; plan task 2.19
+correction; an addendum to the checkpoint note. Phase 2, the proof of the amended statement, runs in
+the same background agent; brief private `drafts/briefs-2026-12-19/brief-par-split.md` (`2ea7ebb`)
+with the changes of the phase-2 message (the public file `Trial/Power/ParallelSplit.lean`,
+untracked, with the theorem named `par_split'` while the open file exists; the main session then
+deletes `ParallelOpen.lean`, renames the theorem to `par_split`, adds the file to
+`Audit/Sketch.lean`, and updates the note, the plan, `Trial/README.md` and the checkpoint note's
+addendum). Progress: the section "par_split" of private `drafts/task-2.19/PROGRESS.md` (the route on
+paper is steps 1 to 7 there). If the agent is gone (another account), start a new one from the
+brief, this paragraph and the progress file. Budget: about 1500 lines or six hours, then it stops
+and reports.
 
 **Done 19 December 2026, about 07:00 UTC: the Checkpoint 2 note is public**
 (`checkpoints/CHECKPOINT-2.md`, `5a1edc1`; the final private draft and its table of names are
