@@ -21,12 +21,23 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 19 December 2026, about 02:10 UTC. Stage 2 (plan Version 3, approved by the user);
-tasks 2.14, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12, 2.13, 2.15, 2.16 and 2.1 (a)
-to (f) are done (2.17 measured, its remedy open); the batch that applies the model design is
-complete; rulings 39 to 49 are recorded. No question to the user is open (questions C43 and C44 wait
-for the stage that first needs them). The gate of Checkpoint 2 is the user's review of the
-*statements* of task 2.1 (b) to (e).
+Last update: 19 December 2026, about 02:15 UTC. Stage 2 (plan Version 3, approved by the user);
+tasks 2.14, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12, 2.13, 2.15, 2.16, 2.17 and 2.1
+(a) to (f) are done; the batch that applies the model design is complete; rulings 39 to 49 are
+recorded. No question to the user is open (questions C43 and C44 wait for the stage that first needs
+them). The gate of Checkpoint 2 is the user's review of the *statements* of task 2.1 (b) to (e).
+
+**Done 19 December 2026, about 02:15 UTC: the remedy of task 2.17** (`939c408`). Public
+`Trial/Eval/Layers.lean` (619 lines) and `Trial/Examples/GridLayers.lean` (86 lines), all proved, in
+the audit; result and review in `notes/design-examples.md`, Section 9.7; plan: L15 result and task
+2.17 Done. The table by layers of the rank (a keyed trie per layer) equals `tableValue` with no
+condition; the check by a mask of keys equals `closedB` for an injective key, an exact check with no
+condition; the listing by layers evaluates in the kernel and passes `closedB` under the rank law (an
+exact listing needs nothing else). Grid of 2,440 states: check 7 s (before 38 s), table 30 s (21 s
+of it the arithmetic of the staged step), listing 8 s; every figure grows at most 1.2 times as fast
+as the states. No change of the core; a change of `Core/Eval` is a candidate of a second core batch.
+The kernel still stops tables at about 100 layers. Gate: GATE-OK (1498 `SafeAgents`, 5160 `Trial`
+declarations), 82 s.
 
 **Done 19 December 2026, about 01:50 UTC: tasks 2.4 and 2.7** (assistance games; active
 inference). Public `Trial/Mind/Assist.lean` (624 lines) and `Inference.lean` (926 lines), all
@@ -55,13 +66,13 @@ in 8 to 22 s.
 **Checkpoint 2 note, first draft (18 December 2026, about 21:00 UTC):** private
 `drafts/checkpoint-2/CHECKPOINT-2-draft.md` (`5a373cd`), modelled on `checkpoints/CHECKPOINT-1.md`:
 the criteria table, a table of the tests of L1 to L17 with their verdicts, 14 awkward spots, the
-candidates for a second core batch (none made), the comparison of question 13, L9 with C34 and
-C19, class B, the new questions C30 to C38 and D22 to D26. Open before it can go public: tasks
-2.4 and 2.7, the remedy of 2.17, the states of 2.19 (b) (specified in `notes/model-design.md`,
-Section 2.14, no Lean file), the batch move 2.18 (then line numbers), the claims audit. The batch
-move is prepared (private `drafts/task-2.18/PLAN.md`: the split of `Metrics/Goals.lean` into
-`Models/Goals.lean` and `Power/Metrics.lean`, the imports, the layer rules, the documents); it is
-executed last, when no agent edits files.
+candidates for a second core batch (none made), the comparison of question 13, L9 with C34 and C19,
+class B, the new questions C30 to C38 and D22 to D26. Open before it can go public (updated 19
+December, about 02:15 UTC; tasks 2.4, 2.7 and the remedy of 2.17 are done and entered in the draft):
+the trial of 2.19 (b) (phase 2 running), the batch move 2.18 (then line numbers), the claims audit.
+The batch move is prepared (private `drafts/task-2.18/PLAN.md`: the split of `Metrics/Goals.lean`
+into `Models/Goals.lean` and `Power/Metrics.lean`, the imports, the layer rules, the documents); it
+is executed last, when no agent edits files.
 
 **Done 18 December 2026, about 20:55 UTC: task 2.15** (model revision at one blind spot).
 Public `Trial/Levels/Revision.lean` (1589 lines, all proved, in the audit); result
@@ -177,11 +188,11 @@ browser regenerated.
 of the steerability note) plus 7 in `Trial/Aspiration/` (statements of the aspiration paper, for
 task 9.2) plus 1 in `Trial/Levels/MacroWeight.lean` plus 14 in `Trial/Measurable/Signatures.lean`
 (statements for tasks 7.1 and 7.2) plus 3 in `Trial/Mind/Open.lean` (statements for tasks 5.2 and
-5.4) plus 1 in `Trial/Mind/InferenceOpen.lean` (a statement for task 2.7) (the audit covers 4901
-`Trial` declarations)
-(GameTheoryBridge.lean:409; Power/Sync.lean 805, 810, 817, 828, 848; Power/Operations.lean 313, 454,
-463, 1483). Part (e) drafts compile with `flock /tmp/lean.lock ./lc.sh <file>` in private
-`drafts/part-e/` (about 22 s). One Lean process at a time (`flock /tmp/lean.lock`).
+5.4) plus 1 in `Trial/Mind/InferenceOpen.lean` (a statement for task 2.7) (the audit covers 5160
+`Trial` declarations) (GameTheoryBridge.lean:409; Power/Sync.lean 805, 810, 817, 828, 848;
+Power/Operations.lean 313, 454, 463, 1483). Part (e) drafts compile with `flock /tmp/lean.lock
+./lc.sh <file>` in private `drafts/part-e/` (about 22 s). One Lean process at a time (`flock
+/tmp/lean.lock`).
 
 **Agents running (if this session is gone, restart each from its brief and its PROGRESS.md):** (1)
 tasks 2.12 and 2.17: done, see below; (2) tasks 2.8 and 2.16: done, see below; (3) task 2.3 (the
@@ -190,14 +201,7 @@ level models): done, see above. (5) tasks 2.5, 2.6 and 2.10 (the AI player's min
 `a5abec1b681ad4bf3`): done, see above. (6) task 2.11 (the measurable layer; agent
 `ab10333b9bfd9d114`): done, see above. (7) task 2.15 (model revision; agent `a1fc251063b26032c`):
 done, see above. (8) tasks 2.4 and 2.7 (agent `a4c7425bd07ce86c8`): done, see above. (9) the remedy
-of task 2.17 (agent `a1b691ab6c7ddcc19`): phase 1 done, the specification `notes/design-
-examples.md`, Section 9, reviewed and committed (`73d3a54`: a table by layers of the rank with a
-keyed trie per layer, a check by a mask of keys, a listing layer by layer; prototype timings on the
-grid of 2,440 states: check 38 s → 7 s, table 56 s → 27 s, of which 19 s is the arithmetic of the
-staged step, the listing evaluates in 7 to 8 s; the mask needs a key injective on the whole state
-type; the kernel stops tables at about 100 layers); phase 2 sent at about 01:40 UTC (files
-`Trial/Eval/Layers.lean`, `Trial/Examples/GridLayers.lean`, developed in private
-`drafts/task-2.17/scratch/`; report tag REMEDY-DONE). (10) task 2.19 (b), the parallel product
+of task 2.17 (agent `a1b691ab6c7ddcc19`): done, see above. (10) task 2.19 (b), the parallel product
 (agent `ad40a1f353165a776`): phase 1 done, the specification `notes/parallel-product.md` reviewed
 and committed (`cd00699`: sums of events and actions, the pending draw in the state, the event time,
 the race with a guard; the rank of the product is the sum of the ranks only under the guard,
