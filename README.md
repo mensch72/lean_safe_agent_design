@@ -12,12 +12,15 @@ theories about AI systems acting among people in one mathematical framework:
 Results that are proved once (backward induction, reduction of a model to a coarser one, updating
 of beliefs) should then serve every strand, and the strands should become combinable.
 
-**Status: Stage 1 (the finite core) is finished up to Checkpoint 1** (`checkpoints/CHECKPOINT-1.md`):
-finite distributions over a generic field, the finite event game form, the rank-based linear
-system with elimination, aggregation and bounds for the event cut, transfer lemmas, and bridges to
-Mathlib's `StdSimplex` and `PMF`. The interface may still change; nothing here should be cited as a
-result yet. Checkpoint 1 is approved (pull request #2), and Stage 2 (trial definitions) has begun.
-The plan (Version 3) puts axioms before formulas: no formula of a power metric is adopted yet.
+**Status: Stage 2 (trial definitions) is finished up to Checkpoint 2**
+(`checkpoints/CHECKPOINT-2.md`, awaiting the user's review and approval of the freeze of the core
+interface). Stage 1 (the finite core) ended with Checkpoint 1 (`checkpoints/CHECKPOINT-1.md`,
+approved in pull request #2): finite distributions over a generic field, the finite event game form,
+the rank-based linear system with elimination, aggregation and bounds for the event cut, transfer
+lemmas, and bridges to Mathlib's `StdSimplex` and `PMF`. Stage 2 tested the core against every
+intended use in trial files (`Trial/`), outside the main library. The interface may still change;
+nothing here should be cited as a result yet. The plan (Version 3) puts axioms before formulas: no
+formula of a power metric is adopted yet.
 
 ## Documents
 
