@@ -44,7 +44,9 @@ Keep this file current: update it whenever the state changes, and push.
   built by `lake build Trial` but not in the audit, since they import `Trial/Mind/Belief.lean`,
   which has `sorry`); `check_cites` ok (120 citations in 45 documents), `check_sources` ok. Also
   added: plan task 2.7 Done, README rows, NAMES rows (with those of task 2.15, missed at its port),
-  the merge note's row. The automatic back-up loop is stopped. No agent is running.
+  the merge note's row. The automatic back-up loop is stopped. No agent is running. The hourly
+  check-in (`trig_01JV2N5RXe5dEhruy59FE5FU`) was deleted at 14:03 UTC with the user's
+  permission; older entries below that call it active are history.
 - **Standing rule (ruling 113, 19 December 2026):** during work, commit and push at least every
   15 minutes, with this file current: gated work to the public branch, work in progress to the
   private `drafts/task-*/` (named here by its commit). A push of this file alone will do.
