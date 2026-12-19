@@ -21,7 +21,7 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 19 December 2026, about 02:15 UTC. Stage 2 (plan Version 3, approved by the user);
+Last update: 19 December 2026, about 06:30 UTC. Stage 2 (plan Version 3, approved by the user);
 tasks 2.14, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12, 2.13, 2.15, 2.16, 2.17 and 2.1
 (a) to (f) are done; the batch that applies the model design is complete; rulings 39 to 49 are
 recorded. No question to the user is open (questions C43 and C44 wait for the stage that first needs
@@ -85,18 +85,19 @@ included, while a state policy reads (e, y); the ends are attained by state poli
 `OneSource` and need not be otherwise (D11). The empty `RevisionOpen.lean` of the agent was not
 kept. Gate: GATE-OK (1498 `SafeAgents`, 4348 `Trial` declarations).
 
-**Done 18 December 2026, about 20:45 UTC: tasks 2.5, 2.6 and 2.10** (the AI player's mind).
-Public `Trial/Mind/Belief.lean`, `Code.lean`, `Embedded.lean` (all proved, in the audit) and
-`Open.lean` (three statements for tasks 5.2 and 5.4, and three theorems resting on them, moved there
-at the review; nothing imports it); result `notes/mind.md`, Section 10; plan: Done paragraphs,
-results under L2, L3, L6, L12 and L14; status lines in C19, D10, D11. Memory is the record of the AI
+**Done 18 December 2026, about 20:45 UTC: tasks 2.5, 2.6 and 2.10** (the AI player's mind). Public
+`Trial/Mind/Belief.lean`, `Code.lean`, `Embedded.lean` (all proved, in the audit) and `Open.lean`
+(three statements for tasks 5.2 and 5.4, and three theorems resting on them, moved there at the
+review; nothing imports it); result `notes/mind.md`, Section 10; plan: Done paragraphs, results
+under L2, L3, L6, L12 and L14; status lines in C19, D10, D11. Memory is the record of the AI
 player's own labels and actions (`withRecord`, no change of the core); given the record the filter
-does not read the player's own policy, without a hypothesis of recall; every linear staged
-recursion is the expectation of its contributions under the list path law
-(`linear_value_eq_pathLaw`, L14), a candidate for the core. The embedded player's closed value is
-13/40 against the reopened ceiling 1/2. Open for the main session: the tree-view link for
-`SafeAgents.Resp.treeView` (Section 10.6), and the kernel not finishing the tree view of the toy
-from its start state. Gate: GATE-OK (1498 `SafeAgents`, 3935 `Trial` declarations).
+does not read the player's own policy, without a hypothesis of recall; every linear staged recursion
+without factor and continuation value is the expectation of its contributions under the list path
+law (`linear_value_eq_pathLaw`, L14; scope corrected at the claims audit), a candidate for the core.
+The embedded player's closed value is 13/40 against the reopened ceiling 1/2. Open for the main
+session: the tree-view link for `SafeAgents.Resp.treeView` (Section 10.6), and the kernel not
+finishing the tree view of the toy from its start state. Gate: GATE-OK (1498 `SafeAgents`, 3935
+`Trial` declarations).
 
 **Done 18 December 2026, about 20:35 UTC: task 2.11** (the measurable layer in signature).
 Public `Trial/Measurable/Signatures.lean` (859 lines; 14 statements without proof, for tasks 7.1
@@ -207,12 +208,20 @@ and committed (`cd00699`: sums of events and actions, the pending draw in the st
 the race with a guard; the rank of the product is the sum of the ranks only under the guard,
 recorded in `notes/model-design.md`; state-wise optima of the product read the pending draw;
 questions C43 and C44, no default; class C of `notes/questions.md` regrouped under the headings of
-the stages); phase 2 sent at about 02:10 UTC (files `Trial/Power/Parallel.lean`, all proved, and
-`ParallelOpen.lean`, developed in private `drafts/task-2.19/scratch/`; report tag PARALLEL-DONE).
-(11) the claims audit of Checkpoint 2 (rule 34; agent `a54ef36baa94a1e75`, started 19 December at
-about 02:15 UTC): an independent reader compares Sections 1 to 6 of the private checkpoint draft
-with the cited Lean statements (2.19 (b) and 2.18 excluded, audited after them); read only; report
-private `drafts/checkpoint-2/claims-audit.md`, tag CLAIMS-AUDIT-DONE.
+the stages); phase 2 sent at about 02:10 UTC (stopped by the five-hour limit at about 02:30 UTC;
+resumed at about 06:30 UTC after the reset, from its scratch file, snapshotted privately in
+`2b0f211`) (files `Trial/Power/Parallel.lean`, all proved, and `ParallelOpen.lean`, developed in
+private `drafts/task-2.19/scratch/`; report tag PARALLEL-DONE). (11) the claims audit of Checkpoint
+2 (rule 34; agent `a54ef36baa94a1e75`): done at about 02:30 UTC, report private
+`drafts/checkpoint-2/claims-audit.md` (`689a94c`): of 104 claims of Sections 1 to 6 of the draft, 63
+correct, 29 needing a correction, 11 lacking a citation, no wrong name. Two claims were false (the
+grid of task 2.17 is checked for the table, not shown well formed; the model files that read
+`Power/Metrics` candidates are `Trial/Models/Humans.lean` and `Inputs.lean`, not
+`Trial/Models/Goals.lean`, also corrected in the private plan of task 2.18), and the core was
+changed by two batches in Stage 2 (the model-design batch of 9 and 10 December and that of ruling
+48), which the draft now states. All corrections are made in the draft (`2b5ce89`), and the scope of
+`linear_value_eq_pathLaw` (factor 1, continuation 0) is corrected in the plan (L14), `notes/mind.md`
+and here. Audit of 2.19 (b) and 2.18 after them.
 
 **Ruling 49 (12 December, about 13:20 UTC): task 2.3 with the wrapper.** The user noted that the
 worlds of the responsibility library (`Responsibility/Examples/`: `Fig1`, `Climate`, `Hook`,

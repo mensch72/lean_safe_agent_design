@@ -744,7 +744,7 @@ with five. Two of the three statements are checked on an instance by the kernel:
 
 | Test | Verdict | Evidence |
 |---|---|---|
-| L14 | passes; the trigger does not occur | `linear_value_eq_pathLaw` (proved by induction on the fuel): the value of every linear staged recursion is the expectation, under the list path law, of the sum of its contributions. Hence `occ_eq_labelJoint` and `occAt_eq`. No path law on the reference layer is needed. `Mind.Ladder` at N = 20: the joint law at the label after 7 heads in 20 tosses, `ladder_biased` and `ladder_fair` (the closed forms with `Nat.choose 20 7 = 77520`), by the table evaluator over a generated list of states, while the path law has 2 · 2²⁰ histories |
+| L14 | passes; the trigger does not occur | `linear_value_eq_pathLaw` (proved by induction on the fuel): the value of every linear staged recursion with factor 1 and continuation 0 is the expectation, under the list path law, of the sum of its contributions, for a well-formed model and a policy legal at the draws (scope corrected on 19 December 2026). Hence `occ_eq_labelJoint` and `occAt_eq`. No path law on the reference layer is needed. `Mind.Ladder` at N = 20: the joint law at the label after 7 heads in 20 tosses, `ladder_biased` and `ladder_fair` (the closed forms with `Nat.choose 20 7 = 77520`), by the table evaluator over a generated list of states, while the path law has 2 · 2²⁰ histories |
 | L2 | passes | Memory, sensor and code are functions on the states with `ComponentFollows` (`mem_follows`, `code_follows`). `withRecord_wf` is proved by transfer, with no check. The toy's `reality_wf` is proved by hand: about 100 lines (lines 285 to 383 of `Embedded.lean`, with the helpers `pre_charges`, `land_cases`, `rank_eq`, `reality_rankLaw`, `menu_ok'`) for five event types, almost all of it the case analysis of the draw and landing kernels |
 | L3 | passes | No statement splits cases on the action type or on the information type. One action type `Mind.Act` serves the bet model and the toy; the toy's information states are states with blanked components. One statement uses the injectivity of the state constructor on information states: `readsComponents_iff_readsInfo` |
 | L6 | passes | The belief is the meaning of the record (`bayesFilter`), with a finite list of reachable beliefs (`bayesFilter_mem_reachable`). A code is a label with a meaning map (`CodeSpec`, `laplaceCode`, `gridCode`, `packCode`). In the toy, record and code are folds over `r`'s own record (`mem_eq_foldl`, `code_eq_foldl`) |
@@ -838,9 +838,10 @@ with five. Two of the three statements are checked on an instance by the kernel:
 
 ### 10.5 Findings for Checkpoint 2
 
-1. **L14 confirmed for task 2.5** (Section 9, item 5). The statement `linear_value_eq_pathLaw` is
-   general: it relates every linear staged recursion to the list path law and is a candidate for
-   the core.
+1. **L14 confirmed for task 2.5** (Section 9, item 5). The statement `linear_value_eq_pathLaw`
+   relates every linear staged recursion with factor 1 and continuation 0 to the list path law,
+   for a well-formed model and a policy legal at the draws, and is a candidate for the core. (Scope
+   corrected on 19 December 2026 at the claims audit of Checkpoint 2; it said "general".)
 2. **C19 confirmed** (Section 9, item 3). `bayesFilter_update` holds with no hypothesis of
    recall. In `Forgetful`, the belief at a label depends on `r`'s own policy without recall, and
    the record filter does not.

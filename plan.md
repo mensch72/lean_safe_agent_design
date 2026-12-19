@@ -3600,12 +3600,14 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   takes a state policy, and so do `moveWeight`, `pathWeight` and `PrefixWeightAgrees`
   (`notes/model-design.md`, Section 10.3).
   Result (task 2.5, 18 December 2026; `notes/mind.md`, Section 10): the trigger does not occur.
-  The value of every linear staged recursion is the expectation, under the list path law, of the
-  sum of its contributions (`linear_value_eq_pathLaw`, proved by induction on the fuel), so a
+  The value of every linear staged recursion without factor and continuation value is the
+  expectation, under the list path law, of the sum of its contributions, for a well-formed model
+  and a policy legal at the draws (`linear_value_eq_pathLaw`, proved by induction on the fuel), so a
   path-level quantity such as the belief at a label is a local recursion on states (`occAt_eq`),
   and no path law on the reference layer is needed. On a hidden coin tossed 20 times, whose paths
   meet again, the table evaluator gives the belief after 7 heads, while the path law has 2 · 2²⁰
-  histories (`Mind.Ladder`). `linear_value_eq_pathLaw` is general and a candidate for the core.
+  histories (`Mind.Ladder`). `linear_value_eq_pathLaw` is a candidate for the core. (Scope
+  corrected on 19 December 2026 at the claims audit of Checkpoint 2: factor 1 and continuation 0.)
 - **L15. Evaluation** (fixed in Stage 0; tested by the trial definitions of Stage 2). Examples are
   evaluated by one table evaluator, `tableValue F bot xs x`: a table of values filled over a list
   `xs` of states in which successors come after their predecessors. Its agreement lemma
