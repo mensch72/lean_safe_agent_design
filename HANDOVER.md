@@ -21,11 +21,25 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 19 December 2026, about 06:30 UTC. Stage 2 (plan Version 3, approved by the user);
-tasks 2.14, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12, 2.13, 2.15, 2.16, 2.17 and 2.1
-(a) to (f) are done; the batch that applies the model design is complete; rulings 39 to 49 are
-recorded. No question to the user is open (questions C43 and C44 wait for the stage that first needs
-them). The gate of Checkpoint 2 is the user's review of the *statements* of task 2.1 (b) to (e).
+Last update: 19 December 2026, about 06:45 UTC. Stage 2 (plan Version 3, approved by the user);
+tasks 2.14, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12, 2.13, 2.15, 2.16, 2.17, 2.19
+(a) and (b) and 2.1 (a) to (f) are done; the batch move 2.18 is in progress; the batch that applies
+the model design is complete; rulings 39 to 49 are recorded. No question to the user is open
+(questions C43 and C44 wait for the stage that first needs them). The gate of Checkpoint 2 is the
+user's review of the *statements* of task 2.1 (b) to (e).
+
+**Done 19 December 2026, about 06:45 UTC: task 2.19 (b), the parallel product** (`9aba5b7`). Public
+`Trial/Power/Parallel.lean` (1489 lines, all proved, in the audit) and
+`Trial/Power/ParallelOpen.lean` (one statement, `par_split`, independence, checked by the kernel on
+the example; nothing imports it); result and review in `notes/parallel-product.md`, Section 7; plan:
+task 2.19, Done (b). Proved: `par_wf`, `par_rankLaw` (sum of the ranks under the guard),
+`par_timeInState`, `par_instantSubmoves`, `par_hold_inl`/`_inr`, and `par_reach_ok` (the guard cuts
+no reachable state; it was marked S). Kernel facts as specified: the order at ties changes a pair
+goal (1 against 1/2); the state-wise optimum reads the pending draw (1 against 1/2). Findings: where
+a component ends inside an event the product stops (question D27, default: as in the trial);
+independence needs commutative scalars and `WaypointBeforeEnd`. The proof of `par_split` (300 to 500
+lines estimated) is left for part (c), before task 3.8. No change of the core. Gate: GATE-OK (1498
+`SafeAgents`, 5664 `Trial` declarations), 45 s.
 
 **Done 19 December 2026, about 02:15 UTC: the remedy of task 2.17** (`939c408`). Public
 `Trial/Eval/Layers.lean` (619 lines) and `Trial/Examples/GridLayers.lean` (86 lines), all proved, in
@@ -189,8 +203,9 @@ browser regenerated.
 of the steerability note) plus 7 in `Trial/Aspiration/` (statements of the aspiration paper, for
 task 9.2) plus 1 in `Trial/Levels/MacroWeight.lean` plus 14 in `Trial/Measurable/Signatures.lean`
 (statements for tasks 7.1 and 7.2) plus 3 in `Trial/Mind/Open.lean` (statements for tasks 5.2 and
-5.4) plus 1 in `Trial/Mind/InferenceOpen.lean` (a statement for task 2.7) (the audit covers 5160
-`Trial` declarations) (GameTheoryBridge.lean:409; Power/Sync.lean 805, 810, 817, 828, 848;
+5.4) plus 1 in `Trial/Mind/InferenceOpen.lean` (a statement for task 2.7) plus 1 in
+`Trial/Power/ParallelOpen.lean` (`par_split`, task 2.19 (b)) (the audit covers 5664 `Trial`
+declarations) (GameTheoryBridge.lean:409; Power/Sync.lean 805, 810, 817, 828, 848;
 Power/Operations.lean 313, 454, 463, 1483). Part (e) drafts compile with `flock /tmp/lean.lock
 ./lc.sh <file>` in private `drafts/part-e/` (about 22 s). One Lean process at a time (`flock
 /tmp/lean.lock`).
@@ -203,25 +218,16 @@ level models): done, see above. (5) tasks 2.5, 2.6 and 2.10 (the AI player's min
 `ab10333b9bfd9d114`): done, see above. (7) task 2.15 (model revision; agent `a1fc251063b26032c`):
 done, see above. (8) tasks 2.4 and 2.7 (agent `a4c7425bd07ce86c8`): done, see above. (9) the remedy
 of task 2.17 (agent `a1b691ab6c7ddcc19`): done, see above. (10) task 2.19 (b), the parallel product
-(agent `ad40a1f353165a776`): phase 1 done, the specification `notes/parallel-product.md` reviewed
-and committed (`cd00699`: sums of events and actions, the pending draw in the state, the event time,
-the race with a guard; the rank of the product is the sum of the ranks only under the guard,
-recorded in `notes/model-design.md`; state-wise optima of the product read the pending draw;
-questions C43 and C44, no default; class C of `notes/questions.md` regrouped under the headings of
-the stages); phase 2 sent at about 02:10 UTC (stopped by the five-hour limit at about 02:30 UTC;
-resumed at about 06:30 UTC after the reset, from its scratch file, snapshotted privately in
-`2b0f211`) (files `Trial/Power/Parallel.lean`, all proved, and `ParallelOpen.lean`, developed in
-private `drafts/task-2.19/scratch/`; report tag PARALLEL-DONE). (11) the claims audit of Checkpoint
-2 (rule 34; agent `a54ef36baa94a1e75`): done at about 02:30 UTC, report private
-`drafts/checkpoint-2/claims-audit.md` (`689a94c`): of 104 claims of Sections 1 to 6 of the draft, 63
-correct, 29 needing a correction, 11 lacking a citation, no wrong name. Two claims were false (the
-grid of task 2.17 is checked for the table, not shown well formed; the model files that read
-`Power/Metrics` candidates are `Trial/Models/Humans.lean` and `Inputs.lean`, not
-`Trial/Models/Goals.lean`, also corrected in the private plan of task 2.18), and the core was
-changed by two batches in Stage 2 (the model-design batch of 9 and 10 December and that of ruling
-48), which the draft now states. All corrections are made in the draft (`2b5ce89`), and the scope of
-`linear_value_eq_pathLaw` (factor 1, continuation 0) is corrected in the plan (L14), `notes/mind.md`
-and here. Audit of 2.19 (b) and 2.18 after them.
+(agent `ad40a1f353165a776`): done, see above. (11) the claims audit of Checkpoint 2 (rule 34; agent
+`a54ef36baa94a1e75`): done at about 02:30 UTC, report private `drafts/checkpoint-2/claims-audit.md`
+(`689a94c`): of 104 claims of Sections 1 to 6 of the draft, 63 correct, 29 needing a correction, 11
+lacking a citation, no wrong name. Two claims were false (the grid of task 2.17 is checked for the
+table, not shown well formed; the model files that read `Power/Metrics` candidates are
+`Trial/Models/Humans.lean` and `Inputs.lean`, not `Trial/Models/Goals.lean`, also corrected in the
+private plan of task 2.18), and the core was changed by two batches in Stage 2 (the model-design
+batch of 9 and 10 December and that of ruling 48), which the draft now states. All corrections are
+made in the draft (`2b5ce89`), and the scope of `linear_value_eq_pathLaw` (factor 1, continuation 0)
+is corrected in the plan (L14), `notes/mind.md` and here. Audit of 2.19 (b) and 2.18 after them.
 
 **Ruling 49 (12 December, about 13:20 UTC): task 2.3 with the wrapper.** The user noted that the
 worlds of the responsibility library (`Responsibility/Examples/`: `Fig1`, `Climate`, `Hook`,
