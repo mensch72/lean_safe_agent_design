@@ -21,11 +21,21 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 18 December 2026, about 21:15 UTC. Stage 2 (plan Version 3, approved by the user);
+Last update: 19 December 2026, about 01:30 UTC. Stage 2 (plan Version 3, approved by the user);
 tasks 2.14, 2.2, 2.3, 2.5, 2.6, 2.8, 2.9, 2.10, 2.11, 2.12, 2.13, 2.15, 2.16 and 2.1 (a) to (f) are
 done (2.17 measured, its remedy open); the batch that applies the model design is complete; rulings
 39 to 49 are recorded. No question to the user is open. The gate of Checkpoint 2 is the user's
 review of the *statements* of task 2.1 (b) to (e).
+
+**Third five-hour limit, 18/19 December:** a usage limit stopped agents (8) (phase 2 of tasks
+2.4/2.7; `Trial/Mind/Assist.lean` and `AssistOpen.lean` compiled, untracked; `Inference.lean` in
+private scratch) and (9) (the specification of the remedy of task 2.17; prototypes and timings in
+private `drafts/task-2.17/`, no note section yet) at about 21:35 UTC; their files are backed up
+privately (`2236dc0`). The limit reset at 01:20 UTC, and both agents were resumed with SendMessage
+at about 01:30 UTC. Prototype timings of the remedy on the grid of 2,440 states (agent (9), not
+yet reviewed): the check 38 s → 6.9 s (bitmask of keys), the table 56 s → about 26 s (layers with a
+keyed trie per layer; the staged step alone costs 19 s), the listing from the start state evaluates
+in 8 to 22 s.
 
 **Checkpoint 2 note, first draft (18 December 2026, about 21:00 UTC):** private
 `drafts/checkpoint-2/CHECKPOINT-2-draft.md` (`5a373cd`), modelled on `checkpoints/CHECKPOINT-1.md`:
