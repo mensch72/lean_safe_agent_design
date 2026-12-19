@@ -21,12 +21,28 @@ for candidates and are recorded as working views when the user states them; the 
 is ultimately society's, and the theory says which metrics result from each choice. Every brief
 for an agent carries this rule (private `drafts/briefs-2026-12-09/brief-common.md`).
 
-Last update: 19 December 2026, about 06:55 UTC. Stage 2 (plan Version 3, approved by the user);
-tasks 2.14, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12, 2.13, 2.15, 2.16, 2.17, 2.18,
-2.19 (a) and (b) and 2.1 (a) to (f) are done (every task of Stage 2); the batch that applies the
-model design is complete; rulings 39 to 49 are recorded. No question to the user is open (questions
-C43, C44 and D27 wait for the stage that first needs them). The gate of Checkpoint 2 is the user's
-review of the *statements* of task 2.1 (b) to (e).
+Last update: 19 December 2026, about 07:00 UTC. Stage 2 (plan Version 3, approved by the user) is
+finished up to Checkpoint 2: tasks 2.14, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12,
+2.13, 2.15, 2.16, 2.17, 2.18, 2.19 (a) and (b) and 2.1 (a) to (f) are done (every task of Stage 2);
+the batch that applies the model design is complete; rulings 39 to 49 are recorded; the checkpoint
+note is public (`checkpoints/CHECKPOINT-2.md`, `5a1edc1`). No question to the user is open beyond
+those of the note's Section 7 (questions C43, C44 and D27 wait for the stage that first needs them).
+**Everything that remains needs the user:** the gate of Checkpoint 2 is the user's review of the
+*statements* of task 2.1 (b) to (e); then the answers to the note's Section 7, whether the two core
+batches of Stage 2 meet the criterion, B3's move, and the approval of the freeze. Stage 3 starts
+only after that approval.
+
+**Done 19 December 2026, about 07:00 UTC: the Checkpoint 2 note is public**
+(`checkpoints/CHECKPOINT-2.md`, `5a1edc1`; the final private draft and its table of names are
+`e9809fa`). An independent reader audited its claims (104 claims: 63 correct, 29 corrected, 11 given
+a citation, no wrong names; report in private `drafts/checkpoint-2/claims-audit.md`); the
+corrections are made in the note, in plan L14, `notes/mind.md` and here (`066901d`). Section 11 of
+the note lists the full name and place of each of its 156 cited declarations. `README.md` status:
+Stage 2 finished up to Checkpoint 2. Citation check: run `python3 scripts/check_cites.py --index
+source --lib SafeAgents --lib Trial`, which indexes the trial library from the sources; with it
+every document passes (275 citations in 32 documents). The default index
+(`tools/browser/out/decls.json`) covers `SafeAgents` only, so without the option the 29 citations of
+trial names are reported.
 
 **Done 19 December 2026, about 06:55 UTC: task 2.18, the batch move.**
 `SafeAgents/Metrics/Goals.lean` is split into `SafeAgents/Models/Goals.lean` (`Meaning`, `GoalSpec`,
@@ -39,9 +55,8 @@ updated, with a dated line in each document that names the old file; plan: task 
 amendment, decision 17 (trial files that read `Power/Metrics` candidates:
 `Trial/Models/Humans.lean`, `Inputs.lean`, `Trial/Mind/Assist.lean`). Gate: GATE-OK with the same
 counts as before (1498 `SafeAgents`, 5664 `Trial` declarations); `check_cites.py` reports only the
-29 earlier problems (namespaces of trial files, absent from the dump). Next: the claims audit of the
-parts on 2.19 (b) and 2.18, line numbers, and the move of the Checkpoint 2 note to
-`checkpoints/CHECKPOINT-2.md`.
+29 earlier problems (namespaces of trial files, absent from the dump). (The claims audit, line
+numbers and the move of the note followed; see above.)
 
 **Done 19 December 2026, about 06:45 UTC: task 2.19 (b), the parallel product** (`9aba5b7`). Public
 `Trial/Power/Parallel.lean` (1489 lines, all proved, in the audit) and
@@ -96,10 +111,8 @@ in 8 to 22 s.
 `drafts/checkpoint-2/CHECKPOINT-2-draft.md` (`5a373cd`), modelled on `checkpoints/CHECKPOINT-1.md`:
 the criteria table, a table of the tests of L1 to L17 with their verdicts, 14 awkward spots, the
 candidates for a second core batch (none made), the comparison of question 13, L9 with C34 and C19,
-class B, the new questions C30 to C38 and D22 to D26. Open before it can go public (updated 19
-December, about 06:55 UTC; tasks 2.4, 2.7, 2.17, 2.18 and 2.19 (b) are done; the claims audit of
-Sections 1 to 6 is done and its corrections made): the audit of the parts on 2.19 (b) and 2.18, the
-line numbers, the full names of Section 8, a check for private references.
+class B, the new questions C30 to C38 and D22 to D26. Finalised and published on 19 December 2026
+(see the entry at the top).
 
 **Done 18 December 2026, about 20:55 UTC: task 2.15** (model revision at one blind spot).
 Public `Trial/Levels/Revision.lean` (1589 lines, all proved, in the audit); result
@@ -698,6 +711,8 @@ The agents' prompts and paths refer to `/home/user/stage0/`, hence the link.
   audit): `scripts/gate.sh && git add … && git commit …`. A pushed commit once broke the build
   because `&&` after a pipeline without `pipefail` always succeeds.
 - Single files: `scripts/check.sh <file>` after building its imports.
+- Citations: `python3 scripts/check_cites.py --index source --lib SafeAgents --lib Trial`
+  (the default index, the browser's dump, holds `SafeAgents` only).
 - Do not fix a formula or a decision the user has left open; write it as "Open" and ask. Private
   material (unpublished papers, the user's drafts) goes only to the private repository.
 - Pull requests only at checkpoints, and only when the user asks.
