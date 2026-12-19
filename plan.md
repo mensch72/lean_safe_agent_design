@@ -4427,6 +4427,20 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   a learning update of the code (for example Dirichlet counts).
 - 2.7 Active inference: expected free energy (risk plus ambiguity) of a policy in an agent's own
   model; the sophisticated-inference recursion on reachable beliefs.
+  Done (19 December 2026, for any updating rule; put off at Checkpoint 2, ruling 77, then asked for
+  by the user; specification and result in `notes/active-inference.md`, Section 10):
+  `Trial/Mind/Inference.lean` (no `sorry`) and `InferenceOpen.lean` (two statements). The
+  expected free energy for any updating rule: the observation of an action is the reading of
+  r's own move, the cost is risk plus ambiguity with a logarithm as a parameter, and the
+  sophisticated recursion runs on beliefs with the rule's update. Value consistency in r's own
+  predictive law and the rule as a policy of the form with a mind hold for every rule; a horizon
+  that covers the play exists under the new candidate axiom `BelievesSuccessors` (`bayes`,
+  `predictOnly`, `partialBayes λ` satisfy it, `resetAt` and `noUpdate` fail it). The linear form
+  of a fixed procedure (`sophFixed_eq_linear`, open) needs that axiom besides memories that are
+  beliefs given the memory: without it the example has 3 against 111/64. The two-doors example
+  by the kernel; one number of the specification differs (the classical EFE of "look, open the
+  door shown" is 1, not 2: the reading shows the action). Questions C38 to C40 have no working
+  default.
 - 2.8 Extension point B: the set-valued recursion with explicit stages (state; drawn event type
   and pre-event state; action), as an instance of the generic recursion of task 1.9;
   self-supporting families; how an aspiration crosses the events of other players (signatures

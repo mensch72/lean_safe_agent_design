@@ -1191,6 +1191,23 @@ M3).
 - *First needed.* Task 9.1.
 - *Sources.* `notes/active-inference.md`, Section 6.2; `notes/normative-parameters.md`, row N23.
 
+**C40. Which part of a reading the preference weights read in the classical expected free
+energy** (asked 19 December 2026; `notes/active-inference.md`, Section 10, correction 2).
+- *Question.* A sensor that shows r its own play puts r's action into every reading of its moves.
+  In the classical EFE the risk term then counts the entropy of an action that varies with the
+  state as a gain: "look, open the door shown" costs 1, not 2. Which part of the reading do the
+  preference weights read?
+- *Why it matters.* It decides whether the classical EFE rewards varying one's own action, and
+  so the ranking of closed policies in the example and in task 9.1. The sophisticated EFE is not
+  affected.
+- *Options.* (a) the whole reading, the action included (the definition as it stands); (b) the
+  outcome alone, by a sensor that shows only it (`seeOut` in the example); (c) the whole reading,
+  with weights that price the action as well.
+- *Default.* None (rule 36). The trial file states both (a) and (b) in the example
+  (`classicalEFE_values`, `classicalEFE_out`).
+- *First needed.* Task 9.1.
+- *Sources.* `notes/active-inference.md`, Section 10.
+
 ---
 
 ## 4. Class D: settled by the default unless the user objects
@@ -1996,10 +2013,10 @@ NM:476–478, 584–585 (places as in lit-namdp-D8); `code/empo_tree.py:106–10
 |---|---|---|
 | A | needed at Checkpoint 0 | 4 |
 | B | needed before the core is frozen (Checkpoint 2) | 12 |
-| C | needed at a later stage | 39 |
+| C | needed at a later stage | 40 |
 | D | settled by the default unless the user objects | 26 |
 | E | possible errors or gaps in the papers and notes | 21 |
-| | **Total** | **102** |
+| | **Total** | **103** |
 
 Of these, 83 were found in Stage 0; B9 to B12 were added in Stage 2 (the review of 3 December 2026).
 C30 and C31 were added on 12 December 2026 (the specification of task 2.2), and C32 on the same day
@@ -2008,11 +2025,11 @@ and C33 and D24 (the specification of task 2.3). C34 to C36 were added on 13 Dec
 specification of tasks 2.5, 2.6 and 2.10). C37 was added the same day (the specification of task
 2.19). D25 and D26 were added on 18 December 2026 (the specification of task 2.15) and registered on
 `main` on 19 December 2026, with the port of that task. C38 and C39 were added on 19 December 2026
-(the specification of task 2.7, ported to any updating rule).
+(the specification of task 2.7, ported to any updating rule), and C40 the same day (its result).
 
 Class C by stage: Stage 3: 3 (C1 to C3); Stage 4: 16 (C4 to C16, C30, C31, C33); Stages 3 and
-4: 1 (C17); Stage 5: 5 (C18 to C20, C34, C35); Stage 6: 4 (C21 to C24); Stage 7: 1 (C25); Stage 8: 1 (C36); Stage 9: 7
-(C26 to C29, C32, C38, C39).
+4: 1 (C17); Stage 5: 5 (C18 to C20, C34, C35); Stage 6: 4 (C21 to C24); Stage 7: 1 (C25); Stage 8: 1 (C36); Stage 9: 8
+(C26 to C29, C32, C38 to C40).
 
 Class E by source: EMPO paper 8; responsibility material 3; trajectory-power note 1;
 steerability note and short paper 3; dynamic-consistency note 1; Dima et al. (2025) 3;

@@ -155,7 +155,7 @@ The example (Section 1.3) is P by the kernel.
 
 | Name | Type, in words | Mark | Rests on |
 |---|---|---|---|
-| `sophFixed_eq_linear` | for **every** rule U: if each memory is the belief given the memory on `withMind G see (U G σ see)` under `mindPolicy G r pol σ` from (x₀, b₀) (`IsBeliefAt … Prod.snd Prod.fst id`), with `G.WF`, σ a policy at the draws, `pol` a policy on the menus and n at least the rank of x₀, then `fixedValue … pol (x₀, b₀) = sophFixed … pol n b₀` | S | a new statement (value consistency in the path law, ruling 94 (a)); phase 2 tries it by induction on the rank with `linValue_eq` |
+| `sophFixed_eq_linear` | for **every** rule U: if each memory is the belief given the memory on `withMind G see (U G σ see)` under `mindPolicy G r pol σ` from (x₀, b₀) (`IsBeliefAt … Prod.snd Prod.fst id`), with `G.WF`, σ a policy at the draws, `pol` a policy on the menus and n at least the rank of x₀, then `fixedValue … pol (x₀, b₀) = sophFixed … pol n b₀`. *Corrected in phase 2 (Section 10, correction 1): false as stated; the open file adds the pointwise form of `BelievesSuccessors`* | S | a new statement (value consistency in the path law, ruling 94 (a)); phase 2 tries it by induction on the rank with `linValue_eq` |
 | `sophFixed_eq_linear_bayes` | the hypothesis for `ownInput r dec bayes` under `SeesOwnPlay`, b₀ the point mass at x₀ | S | `Filter.exact`, `fwd_factor` (task 5.2, `sorry` on `main`) |
 
 Its instances on the example, by the kernel, go into `Inference.lean` (Section 1.3).
@@ -231,7 +231,7 @@ memories are beliefs).
 | `fwdGo_append`, `fwdMass_snoc`, `beliefUpdate`, `beliefUpdate_mass`, `bayesFilter_snoc`, `filterList` | the record filter of that branch; on `main` the update is the rule U, and for `bayes` the counterparts are proved (`fwd_append`, `Filter.history_isBayes`, `normalise_bayesStep_normalise`) |
 | `sophProfile`, `sophProfile_readsInfo`, `lift_readsInfo` | a profile of the record augmentation; on `main` the procedure is `mindPolicy` on `withMind` (route M); a profile on route I (`augmentInfo`) is not stated |
 | `soph_choice` with `efeArgmin` as r's rule | ruling 88: the argmin is a reference point; its values stay (item 1 above), the AI player's rule is soft |
-| `sophFixed_eq_linear` for the Bayes filter alone | for a general rule it is false (`noUpdate`, item 5); it carries over with the hypothesis `IsBeliefAt` |
+| `sophFixed_eq_linear` for the Bayes filter alone | for a general rule it is false (`noUpdate`, item 5); it carries over with the hypothesis `IsBeliefAt` and, by Section 10 (correction 1), the pointwise form of `BelievesSuccessors` |
 | `fixedAug`, `augActValue`, `efeMoveCost` on the record augmentation | replaced by `mindPolicy` and `linValue` on `withMind` |
 | the fuel bound "rank of the start minus the length of the record" | replaced by "every rank charged by the memory", and only under `BelievesSuccessors` (fails for `noUpdate`) |
 
@@ -255,7 +255,7 @@ utility goals; the EFE's cost is not linear in the belief, so it is not an insta
 | `sophPolicy_readsMind`, `sophPolicy_isPolicyAtDraws`, `softWith_isPolicy` | every rule | rule's laws on the menus; ex positive |
 | `soph_update` (r's self-model does not matter) | rules that do not read r's part at (G, see) | for `ownInput r dec bayes`: `SeesOwnPlay` (proved); `noUpdate` (trivially); `predictOnly`, `partialBayes λ` read it (by hand) |
 | `sophV_fuel`, `sophPol_consistent` (ruling 94 (b) at a fixed horizon) | rules with `BelievesSuccessors` (pointwise) | `bayes`, `predictOnly`, `partialBayes λ` (proved); fails for `noUpdate` (item 3) and `resetAt b₀` (`Forgetful`) |
-| `sophFixed_eq_linear` (ruling 94 (a) in the path law) | rules whose memories are beliefs given the memory | S for every such rule; S for `ownInput r dec bayes` (via `Filter.exact`, `fwd_factor`); fails for `noUpdate` (item 5) |
+| `sophFixed_eq_linear` (ruling 94 (a) in the path law) | rules whose memories are beliefs given the memory and that believe only successors (Section 10, correction 1) | S for every such rule; S for `ownInput r dec bayes` (via `Filter.exact`, `fwd_factor`); fails for `noUpdate` (item 5) |
 | the example's choice "look, then the door shown" | `bayes` (uniform self-model), `ownInput r dec bayes` | `ownInput r dec predictOnly` prefers looking (3 < 4) without using the bit |
 
 `BelievesSuccessors` and `AgreesAtPositive` are independent: `predictOnly` satisfies the first and
@@ -402,7 +402,9 @@ needed list forms in a semiring with `Inv`), the size of the five-rule evaluatio
    support.
 4. **Value consistency has two readings here.** In r's own predictive law it holds for every
    rule by definition; in the path law it needs memories that are beliefs given the memory, and
-   fails for `noUpdate` (1 against 3).
+   fails for `noUpdate` (1 against 3). By phase 2 (Section 10, correction 1), beliefs given the
+   memory do not suffice either; the open statement also assumes that the rule believes only
+   successors.
 5. **A horizon that covers the play exists only for some rules.** Under `BelievesSuccessors` the
    values stop changing once the horizon passes every rank; under `noUpdate` they grow without
    bound. The new axiom and `AgreesAtPositive` are independent.
@@ -429,3 +431,107 @@ Remarks for it: the statements that do not need `bayes` take any `UpdateRule`, a
 whose proof uses the default law type of `Inputs` is stated for the generic one where the same
 proof goes through; the example's numbers by hand are checked by the kernel, and a number that
 differs is reported, not adjusted.
+
+---
+
+## 10. Result (phase 2, 19 December 2026)
+
+**Files.** `Trial/Mind/Inference.lean`: 2303 lines, 130 declarations (71 theorems), no `sorry`,
+no warning in `scripts/check.sh` (about 65 s, the example about 40 s of it); `check_argdocs`:
+0 of 960 arguments without an entry. `Trial/Mind/InferenceOpen.lean`: 108 lines, the two
+statements with `sorry`; 0 of 56 arguments without an entry. No change of `main` was needed;
+every general statement is over the generic law type `D`.
+
+**Proved for every rule** (any `UpdateRule`). The observation model (`ownObs_isProb`,
+`decBelief_isPosteriorOf`, `predObs_isProb`); the cost (`efeCost_split`, `riskList_eq`,
+`entList_eq`, `efeCost_list`); `ownInput_bayes`, `ownInput_bayes_update`; `sophV_succ`,
+`sophQ_eq`; `soph_update`, `sophQ_update`, `soph_update_bayes`; `sophV_fuel`, `sophV_fuel_le`,
+`sophQ_fuel_le`, `sophPol_consistent` (under `G.RankLaw` and the pointwise form of
+`BelievesSuccessors`, with no hypothesis on menus or signs); `softWith_isPolicy`;
+`sophPolicy_readsMind`, `sophPolicy_isPolicyAtDraws`; `linList_eq`, `ownDrawList_toFinsupp`,
+`fixedValue_eq_linList`; the occupation measure through linear metrics
+(`linearCombination_occ`, `map_fibre_apply`, `mass_map_fibre`, `linList_congr`, `linList_zero`).
+
+**The candidate axiom.** `bayes`, `predictOnly` and `partialBayes λ` satisfy `BelievesSuccessors`
+(`bayes_believesSuccessors`, `predictOnly_believesSuccessors`, `partialBayes_believesSuccessors`);
+`resetAt` fails it on `Forgetful` (`Forgetful.resetAt_not_believesSuccessors`) and `noUpdate` on
+the two doors (`TwoDoors.noUpdate_not_believesSuccessors`, through `sophV_fuel`).
+
+**Open (S).** `sophFixed_eq_linear`, now with the hypothesis `hU` (correction 1 below), and
+`sophFixed_eq_linear_bayes`, unchanged (it rests on `Filter.exact` and `fwd_factor`). No proof was
+attempted beyond the statements.
+
+**The kernel's numbers against Section 1.3** (all in `Mind.TwoDoors`).
+
+| Item | By hand | Kernel | Theorem |
+|---|---|---|---|
+| costs | 1, 2; 1, 5; 2, 2 | 1, 2; 1, 5; 2, 2 | `cost_first`, `cost_second` |
+| 1 | `bayes`, reference rule: look 2, rest 4 | 2, 4 | `sophQ_bayes_argmin` |
+| 1 | soft rule: 38/17, 4 | 38/17, 4 | `sophQ_bayes_soft` |
+| 1 | value of the start 2 | 2 | `sophV_bayes_start` |
+| 1 | `ownInput r dec bayes`, self-model "look, open door 0": 2, 4 | 2, 4 | `sophQ_ownInput_bayes` |
+| 2 | self-model "look, open the door shown": 2, 2 | 2, 2 | `sophQ_bayes_lookShown` |
+| 3 | `ownInput r dec predictOnly`: 3, 4 | 3, 4 | `sophQ_ownInput_predictOnly` |
+| 3 | `noUpdate`: 1 + n, 2 + n | the same for n ≤ 2 | `sophQ_noUpdate` |
+| 4 | classical: 2, 4, 3 | **1**, 4, 3 | `classicalEFE_values` |
+| 4 | classical on the codes alone | 2, 4, 3 | `classicalEFE_out` |
+| 4 | `sophFixed`, `bayes`, "look, open door 0": 4 | 4 | `sophFixed_bayes_lookOpen0` |
+| 5 | `bayes`: 4 = 4 | 4, 4 | `fixed_bayes` |
+| 5 | `ownInput r dec predictOnly`: 3 = 3 | 3, 3 | `fixed_ownInput_predictOnly` |
+| 5 | `noUpdate` from (start, b₁): 1 against 3 | 1, 3 | `fixed_noUpdate` |
+| 5 | `noUpdate` from (start, `bStar`), a belief given the memory | 3 against 111/64 | `fixed_noUpdate_occ` |
+| 6 | 1, 1 | 1, 1 | `risk_certain_fair` |
+
+One number differs, reported and not adjusted: the classical EFE of "look, open the door shown"
+is 1, not 2 (correction 2).
+
+**Corrections to the specification.**
+
+1. *`sophFixed_eq_linear` as specified is false.* In `fixed_noUpdate_occ` all its hypotheses hold
+   (`game_wf`, `unif_isPolicy`, `lookOpen0P_isPolicy`, the rank 3 of the start, and
+   `noUpdate_isBeliefAt`), and the linear value 3 differs from the sophisticated value 111/64 at
+   the horizon 3. `IsBeliefAt` conditions on the occupation measure of all times: under
+   `noUpdate` the memory is the same at every state, so the belief given the memory is the
+   normalised occupation measure `bStar` (terminal states included), and the recursion applies
+   it at every move; its values 3 − 3 · (3/4)^n tend to 3 and never reach it. The statement in
+   the open file adds the pointwise form of `BelievesSuccessors` (`hU`), under which a memory
+   cannot recur along a play and the rank of the start is a sufficient horizon. The row
+   `sophFixed_eq_linear` of Section 3 and finding 4 hold with this hypothesis.
+   `sophFixed_eq_linear_bayes` keeps its form: `ownInput r dec bayes` charges only successors at
+   the readings of moves on the menu, the only readings that occur.
+2. *The classical EFE on the readings of `see` counts the entropy of r's own action.* The sensor
+   shows r its own play, so a reading contains the action. Under "look, open the door shown" the
+   action at the second move varies with the bit, the law of that reading is 1/2 on each of two
+   readings with "found", and the risk term is 0 instead of 1. The sophisticated EFE is not
+   affected: within `predObs` the label and the action are fixed. With the sensor `seeOut` that
+   shows the code alone and `prefOut` the values are those of Section 1.3. Which part of the
+   reading the preference weights read in the classical EFE is open (task 9.1, next to C38).
+
+**Deviations from Section 1.1.** `classicalEFE` is the list form itself, with a horizon for each
+search of the next draw (`ownDrawList`, `ownDrawLaw`, `obsAt`); `ownDraw` (`linValue` in `Meas`)
+is the reference, linked by `ownDrawList_toFinsupp`; there is no separate `classicalList`.
+`UpdateRule.ownInput` needs `[One K]`. `soph_update` is two theorems (`soph_update`,
+`sophQ_update`). `sophPol_consistent` is the equality of the procedures at two horizons above
+every rank that the memory charges. `softWith` and `efeArgmin` take the memory as an argument
+they do not read. Added: `pendingBelief_nonNeg`, `normal_sum_eq`, `sophV_zero`,
+`succ_of_charges_bind`, `succ_of_charges_predict`, `succ_of_charges_bayesStep`,
+`rank_lt_of_believesSuccessors`, `expect_eq_zero_of_not_charges`, `linList`, the occupation
+lemmas, `Forgetful.not_succ_sL`; in the example `ex2` (2^(−t) at the integers, 1 elsewhere, a
+table as `lg2`), `ex2_pos`, `soft_isPolicy`, `cost_eq`, `unif_isPolicy`, `lookOpen0P_isPolicy`,
+`seesOwnPlay`, `seeOut`, `prefOut`, `bStar` and an instance of `DecidableEq (FinDist ℚ St)` by the
+lists. The growth under `noUpdate` is checked for n ≤ 2, and the failure of `sophV_fuel` with the
+fixed procedure "look, open door 0" from the certain belief at the second decision (2 against 3).
+
+**Findings.**
+
+9. The linear form of a fixed procedure needs more than memories that are beliefs given the
+   memory: a memory that recurs at several times (correction 1).
+10. With a sensor that shows r its own play, the classical EFE rewards an action that varies with
+    the state, unless the preference weights read the action (correction 2).
+11. The kernel's cost of `sophV` grows about 36-fold per move with the reference rule in the
+    example: the rule reads each action value several times and nothing is shared. The horizon 4
+    under `noUpdate` from b₁ needed more than 9 GB; the example keeps horizons at most 3.
+
+**Questions.** C38 is cited in the docstring of `classicalEFE`, C39 in that of `riskWith`. The
+question from correction 2, which part of the reading the preference weights read in the
+classical EFE, is registered as C40 (main session, 19 December 2026).
