@@ -10,6 +10,16 @@ Keep this file current: update it whenever the state changes, and push.
   Use lightweight agents for independent triage. After roughly two or three elaboration failures,
   simplify the proof design or inspect exact signatures instead of continuing tactical patches.
   Full gates remain for public Lean migrations, not intermediate development.
+- **21 December 2026: path-invariant preservation merged after GATE-OK (`9cea916`).**
+  `ParPathProj.lean` adds `parSG_pre_joint₂_phase`. `ParPathLaw.lean` strengthens `parPathInv`
+  with stored-draw charge guards and proves `parPathInv_pre_isEmpty`, both stored-charge
+  projections, and `parPathInv_move`. Preservation uses `G₁.TimeInState fixed t₁`, since
+  `EventTimes` alone does not keep component 1's state time across a sub-move. This completes the
+  phase bookkeeping before the marginal projected path-law induction; both sampling claims remain
+  open. Gate: 12578 `SafeAgents`, 3817 `Trial` declarations, standard axioms only; `check_cites`
+  ok (121 citations in 45 documents), `check_sources` ok (226 files), argument docs 0 of 269
+  missing and 0 misfit. NAMES, DECISIONS, `Trial/README.md`, and the parallel note are updated.
+  Final private backup `197d03e`.
 - **21 December 2026: path-law helpers merged after GATE-OK (`2c850ad`).**
   `ParPathLaw.lean` proves extra-fuel stabilization for `pathLaw.toFinsupp`, component/product
   rank bounds, the empty-race characterization, and the phase-guard invariant with its fresh
