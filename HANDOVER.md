@@ -5,12 +5,14 @@ Keep this file current: update it whenever the state changes, and push.
 
 ## Resume here (21 December 2026)
 
-- **21 December 2026: component history projections compile in `ParPathProj.lean` (237 lines).**
-  `parHistSrc₁_eq_self`, `parHistSrc₁_eq_new_of_pre_joint₂`, `parHist₁_isHistory`, and
-  `parHist₂_isHistory` prove that the existing product-history projections are genuine component
-  histories, with component 1's stored landing handled in joint phases. The module passes
-  `scripts/check.sh` without warnings. This is the first reusable step of the single-time path
-  coupling. Next: projected path-law recurrence; then the list-time law by mapping.
+- **21 December 2026: component history projections merged after GATE-OK (`52fe26e`).**
+  `ParPathProj.lean` proves `parHistSrc₁_eq_self`, `parHistSrc₁_eq_new_of_pre_joint₂`,
+  `parHist₁_isHistory`, and `parHist₂_isHistory`: the existing product-history projections are
+  genuine component histories, including component 1's stored landing in joint phases. This is
+  the first reusable step of the single-time path coupling; the projected path-law recurrence and
+  both sampling claims remain open. Gate: 12541 `SafeAgents`, 3817 `Trial` declarations,
+  standard axioms only; `check_cites` ok (121 citations in 45 documents), `check_sources` ok
+  (225 files), argument docs 0 of 92 missing and 0 misfit. Private backup `b987bee`.
 - **21 December 2026: economical triage after `ba07c5b`; no new Lean changes.** A lightweight
   read-only agent found no counterexample to `SMSplitExposure` or `SMInstPathStepEndClaim` from
   `SplitOf`'s unconstrained goals: they strengthen the intended claims, but exposure asks only for
@@ -114,7 +116,7 @@ Keep this file current: update it whenever the state changes, and push.
   `brief-s3sh.md`, and `wave11-next-rounds.md` with the open rounds and the rules sent with each
   round) and the private progress files `drafts/task-s3se/`, `task-s3sg/`, `task-s3sh/`
   (`PROGRESS.md`, `wip/roundN/`).
-- **Latest gated library commit** `6e501e5`. Every round up to it is merged, through
+- **Latest gated library commit** `52fe26e`. Every round up to it is merged, through
   `scripts/gate.sh`,
   `python3 scripts/check_cites.py --lib SafeAgents --lib Trial` and
   `python3 scripts/check_sources.py`; the results are in the wave-11 bullet below and in
