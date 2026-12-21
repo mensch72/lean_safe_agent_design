@@ -5,6 +5,13 @@ Keep this file current: update it whenever the state changes, and push.
 
 ## Resume here (21 December 2026)
 
+- **21 December 2026: S3SG round 7 (b), a strengthened capability repair compiles.**
+  `parA_gac_pair_ge_of_waypointEnd_of_subNoWait_of_goalAtWaypoint` is proved in the new
+  `ParRelationsCap.lean` and passes `scripts/check.sh`. The original capability repair needs both
+  additional hypotheses: sub-move no-wait, since `TimeInState` alone lets a component wait where
+  the product does not, and waypoint goal entry, as in round 7 (a). The two path-law repairs have
+  no counter-model so far and need a coupling. Private backup `7d6f203`; next: imports and gate,
+  then the single-time path coupling.
 - **21 December 2026: S3SG round 7 (a), repaired pair bounds merged after GATE-OK
   (`5ce38f5`).** `parA_pair_ge_of_carrier_of_goalAtWaypoint` and its primed SemiMarkov variant
   are proved in `ParPairCap.lean`; each preserves its still-open original and adds only
@@ -97,6 +104,8 @@ Keep this file current: update it whenever the state changes, and push.
   `python3 scripts/check_sources.py`; the results are in the wave-11 bullet below and in
   `notes/phase-a-g-semimarkov.md`, Section 1.
 - **Work in progress outside the public repository:**
+  - S3SG, round 7, part (b): `ParRelationsCap.lean` in private `drafts/task-s3sg/wip/round7b/`
+    at `7d6f203`; the strengthened capability repair compiles and awaits its gated import.
   - S3SE: round 8 done and merged; round 9 proposed, not started.
 - **The open rounds** (ruling 112; details in `wave11-next-rounds.md`):
   - S3SG, round 7: (a) repaired variants merged (`5ce38f5`), with the original
