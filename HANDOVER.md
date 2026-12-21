@@ -10,6 +10,15 @@ Keep this file current: update it whenever the state changes, and push.
   Use lightweight agents for independent triage. After roughly two or three elaboration failures,
   simplify the proof design or inspect exact signatures instead of continuing tactical patches.
   Full gates remain for public Lean migrations, not intermediate development.
+- **21 December 2026: projected path recursion merged after GATE-OK (`b9807c1`).**
+  `parPathInv_endState_of_isHistory` and `parPathInv_endState_of_pathLaw_charges` extend the phase
+  invariant to all product-history and charged-path endpoints. `parMove₁` and `parHist₁_cons`
+  expose the optional component-1 projection of a product move, and
+  `parSG_pathLaw_map_proj₁_succ` proves the exact one-step projected path-law recursion. The
+  remaining proof is the stuttering/marginal analysis of component-2-only prefixes; both sampling
+  claims remain open. Gate: 12595 `SafeAgents`, 3817 `Trial` declarations, standard axioms only;
+  `check_cites` ok (121 citations in 45 documents), `check_sources` ok (226 files), argument docs
+  0 of 366 missing and 0 misfit. Final private backup `5dcddd6`.
 - **21 December 2026: path-invariant preservation merged after GATE-OK (`9cea916`).**
   `ParPathProj.lean` adds `parSG_pre_joint₂_phase`. `ParPathLaw.lean` strengthens `parPathInv`
   with stored-draw charge guards and proves `parPathInv_pre_isEmpty`, both stored-charge
