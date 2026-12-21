@@ -5,6 +5,13 @@ Keep this file current: update it whenever the state changes, and push.
 
 ## Resume here (21 December 2026)
 
+- **21 December 2026: S3SG round 7 (a), the first division-free draw lemma compiles.** The
+  restored `ParPairComp`, `ParPairMoves` and `ParPairV` build on public `9e6272e` in scratch
+  `/tmp/lean-safe-agent-design-s3sg-r7`. `parSG_pr_draw_in₁` is now inserted in `ParPairV.lean`
+  and passes `scripts/check.sh` with no warning and no line over 100 (784 lines). Its elaboration
+  fixes are recorded in private `drafts/task-s3sg/PROGRESS.md`; backup `ca3fb08`. Next: L2, L3
+  and L4 in a new `ParPairDraws.lean`, then `ParPairSteps` and `ParPairCap`. Nothing of S3SG is
+  imported by `SafeAgents/Power.lean` yet.
 - **21 December 2026: S3SH round 8 (a) merged after GATE-OK (`bfc2ea7`).** Five new library
   modules, `PaperGAC`, `LevelCSelectionForms`, `LevelCEndClaims`, `SMFirstIPPowClaim` and
   `I6VerdictsClaim`, contain the fully proved closure of the I6 claims; their trial copies are
@@ -82,9 +89,9 @@ Keep this file current: update it whenever the state changes, and push.
   `notes/phase-a-g-semimarkov.md`, Section 1.
 - **Work in progress outside the public repository:**
   - S3SG, round 7, part (a): `ParPairComp.lean`, `ParPairMoves.lean`, `ParPairV.lean` (library
-    files in `SafeAgents/Power/Axioms/`; they compile, have no `sorry`, are not imported yet) and
-    a draft lemma, in private `drafts/task-s3sg/wip/round7/`. A fresh clone lacks them: copy them
-    in before resuming.
+    files in `SafeAgents/Power/Axioms/`; they compile, are not imported yet), now with L1
+    `parSG_pr_draw_in₁` compiled and checked, in private `drafts/task-s3sg/wip/round7/` at
+    `ca3fb08`. A fresh clone lacks them: copy them in before resuming.
   - S3SE: round 8 done and merged; round 9 proposed, not started.
 - **The open rounds** (ruling 112; details in `wave11-next-rounds.md`):
   - S3SG, round 7: (a) `parA_pair_ge_of_carrier(')` with a division-free form of the discounted
