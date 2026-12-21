@@ -3266,6 +3266,13 @@ stored landing in `jointMid` and `joint₂`, and pre-event charges determine whe
 These are the first reusable lemmas for the single-time path coupling; the sampling claims and
 their path-law recurrence remain open.
 
+**Wave 11, S3SG round 7 (b), 21 December 2026: path-law helper lemmas.**
+`ParPathLaw.lean` proves extra-fuel stabilization for `pathLaw.toFinsupp`, the component/product
+rank bounds, the empty-race characterization, and the phase-guard invariant with its fresh
+witness. These address the fuel and phase bookkeeping of the marginal path-law induction. A first
+terminal-characterization attempt was removed after repeated dependent-type normalization
+failures; terminal handling and both sampling claims remain open.
+
 ### Ruling 113. Commit and push at least every 15 minutes during work, with HANDOVER current
 
 Ruled on 19 December 2026. The user: "new rule: at least every 15 minutes during work you MUST

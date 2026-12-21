@@ -1143,3 +1143,13 @@ outside `jointMid` and `joint₂`; in those phases it is the landing stored in t
 `parHistSrc₁_eq_new_of_pre_joint₂`). The two projection theorems are the first reusable step of
 the path coupling for `parA_stateAt_prod_of_waypointEnd`; the path-law recurrence and the two
 sampling claims remain open.
+
+**Status (21 December 2026, wave 11, S3SG round 7 (b), path-law helpers).**
+`ParPathLaw.lean` proves the fuel-stabilization lemma
+`parSG_pathLaw_toFinsupp_of_rank_le`: above the start state's rank, extra path-law fuel has no
+effect on the finite measure. The component ranks are bounded by the product rank
+(`parSG_rank_histSrc₁_le`, `parSG_rank_right_le`). It also proves that a race has no entries
+exactly when both input laws do (`parSG_race_isEmpty`) and introduces the phase-guard invariant
+`parPathInv` with its fresh witness. These are the bookkeeping lemmas for the marginal path-law
+induction. A first terminal-characterization attempt was removed after repeated dependent-type
+normalization failures; terminal handling and the sampling claims remain open.
