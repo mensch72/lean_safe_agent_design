@@ -5,17 +5,17 @@ Keep this file current: update it whenever the state changes, and push.
 
 ## Resume here (21 December 2026)
 
-- **21 December 2026: S3SG round 7 (a), L1 to L3 compile; L4 needs an explicit repair.** The
-  restored `ParPairComp`, `ParPairMoves` and `ParPairV` build on public `ad1373a` in scratch
-  `/tmp/lean-safe-agent-design-s3sg-r7`. `parSG_pr_draw_in₁` is in `ParPairV.lean`;
-  `parSG_pr_draw_in₂` and `parSG_pr_draw_joint₁` are in the new 351-line `ParPairDraws.lean`;
-  all pass `scripts/check.sh` without warnings. Private backup `9861afd`. For L4, `Persistent`
-  permits component 2 to enter its goal by a sub-move while component 1 is already in its goal;
-  the candidate `parSGPrV` then falls from `1 * O₂` to `χΔ * Γ₁`, so this sub-solution does not
-  prove the general claim. This is not a counter-model to the original capability bound. Next:
-  prove L4 and the final variant with `parSGGoalAtWaypoint` (goals entered from outside only at
-  waypoints), leaving the original claims open, then `ParPairSteps` and `ParPairCap`. Nothing of
-  S3SG is imported by `SafeAgents/Power.lean` yet.
+- **21 December 2026: S3SG round 7 (a), all four draw lemmas compile; L4 has an explicit
+  repair.** The restored `ParPairComp`, `ParPairMoves` and `ParPairV` build on public `9e8bbf6`
+  in scratch `/tmp/lean-safe-agent-design-s3sg-r7`. `parSG_pr_draw_in₁` is in `ParPairV.lean`;
+  `parSG_pr_draw_in₂`, `parSG_pr_draw_joint₁` and the repaired `parSG_pr_draw_joint₂` are in the
+  new 590-line `ParPairDraws.lean`; all pass `scripts/check.sh` without warnings. L4 assumes
+  `parSGGoalAtWaypoint G₂ g₂`: a goal entered from outside is entered only at a waypoint. This is
+  needed because `Persistent` alone allows a sub-move into component 2's goal while component 1
+  is already in its goal, where the candidate value falls from `1 * O₂` to `χΔ * Γ₁`. This is a
+  limitation of the candidate sub-solution, not a counter-model to the original capability bound;
+  the original claims stay open beside the repaired variant. Private backup `1997d03`. Next:
+  `ParPairSteps` and `ParPairCap`. Nothing of S3SG is imported by `SafeAgents/Power.lean` yet.
 - **21 December 2026: S3SH round 8 (a) merged after GATE-OK (`bfc2ea7`).** Five new library
   modules, `PaperGAC`, `LevelCSelectionForms`, `LevelCEndClaims`, `SMFirstIPPowClaim` and
   `I6VerdictsClaim`, contain the fully proved closure of the I6 claims; their trial copies are
