@@ -5,6 +5,12 @@ Keep this file current: update it whenever the state changes, and push.
 
 ## Resume here (21 December 2026)
 
+- **21 December 2026: component history projections compile in `ParPathProj.lean` (237 lines).**
+  `parHistSrc₁_eq_self`, `parHistSrc₁_eq_new_of_pre_joint₂`, `parHist₁_isHistory`, and
+  `parHist₂_isHistory` prove that the existing product-history projections are genuine component
+  histories, with component 1's stored landing handled in joint phases. The module passes
+  `scripts/check.sh` without warnings. This is the first reusable step of the single-time path
+  coupling. Next: projected path-law recurrence; then the list-time law by mapping.
 - **21 December 2026: economical triage after `ba07c5b`; no new Lean changes.** A lightweight
   read-only agent found no counterexample to `SMSplitExposure` or `SMInstPathStepEndClaim` from
   `SplitOf`'s unconstrained goals: they strengthen the intended claims, but exposure asks only for
