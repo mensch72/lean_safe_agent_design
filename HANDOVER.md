@@ -14,8 +14,10 @@ Keep this file current: update it whenever the state changes, and push.
   needed because `Persistent` alone allows a sub-move into component 2's goal while component 1
   is already in its goal, where the candidate value falls from `1 * O₂` to `χΔ * Γ₁`. This is a
   limitation of the candidate sub-solution, not a counter-model to the original capability bound;
-  the original claims stay open beside the repaired variant. Private backup `1997d03`. Next:
-  `ParPairSteps` and `ParPairCap`. Nothing of S3SG is imported by `SafeAgents/Power.lean` yet.
+  the original claims stay open beside the repaired variant. The five non-race steps are proved
+  in the new 190-line `ParPairSteps.lean` and pass `scripts/check.sh`; private backup `8d90c58`.
+  Next: the race step (`fresh`, `pend₁`, `pend₂`) and `ParPairCap`. Nothing of S3SG is imported
+  by `SafeAgents/Power.lean` yet.
 - **21 December 2026: S3SH round 8 (a) merged after GATE-OK (`bfc2ea7`).** Five new library
   modules, `PaperGAC`, `LevelCSelectionForms`, `LevelCEndClaims`, `SMFirstIPPowClaim` and
   `I6VerdictsClaim`, contain the fully proved closure of the I6 claims; their trial copies are
