@@ -5,13 +5,14 @@ Keep this file current: update it whenever the state changes, and push.
 
 ## Resume here (21 December 2026)
 
-- **21 December 2026: S3SG round 7 (b), a strengthened capability repair compiles.**
-  `parA_gac_pair_ge_of_waypointEnd_of_subNoWait_of_goalAtWaypoint` is proved in the new
-  `ParRelationsCap.lean` and passes `scripts/check.sh`. The original capability repair needs both
-  additional hypotheses: sub-move no-wait, since `TimeInState` alone lets a component wait where
-  the product does not, and waypoint goal entry, as in round 7 (a). The two path-law repairs have
-  no counter-model so far and need a coupling. Private backup `7d6f203`; next: imports and gate,
-  then the single-time path coupling.
+- **21 December 2026: S3SG round 7 (b), strengthened capability repair merged after GATE-OK
+  (`6e501e5`).** `parA_gac_pair_ge_of_waypointEnd_of_subNoWait_of_goalAtWaypoint` is proved in
+  `ParRelationsCap.lean`. The original capability repair remains open: the variant adds both
+  sub-move no-wait and component 2's waypoint-entry hypothesis. The two path-law repairs remain
+  open too; no counter-model was found, and the next route is a coupling of product and component
+  paths. Gate: 12515 `SafeAgents`, 3817 `Trial` declarations, standard axioms only;
+  `check_cites` ok (121 citations in 45 documents), `check_sources` ok (224 files), argument docs
+  0 of 40 missing for the new theorem. Private backup `7d6f203`.
 - **21 December 2026: S3SG round 7 (a), repaired pair bounds merged after GATE-OK
   (`5ce38f5`).** `parA_pair_ge_of_carrier_of_goalAtWaypoint` and its primed SemiMarkov variant
   are proved in `ParPairCap.lean`; each preserves its still-open original and adds only
@@ -98,20 +99,18 @@ Keep this file current: update it whenever the state changes, and push.
   `brief-s3sh.md`, and `wave11-next-rounds.md` with the open rounds and the rules sent with each
   round) and the private progress files `drafts/task-s3se/`, `task-s3sg/`, `task-s3sh/`
   (`PROGRESS.md`, `wip/roundN/`).
-- **Latest gated library commit** `5ce38f5`. Every round up to it is merged, through
+- **Latest gated library commit** `6e501e5`. Every round up to it is merged, through
   `scripts/gate.sh`,
   `python3 scripts/check_cites.py --lib SafeAgents --lib Trial` and
   `python3 scripts/check_sources.py`; the results are in the wave-11 bullet below and in
   `notes/phase-a-g-semimarkov.md`, Section 1.
 - **Work in progress outside the public repository:**
-  - S3SG, round 7, part (b): `ParRelationsCap.lean` in private `drafts/task-s3sg/wip/round7b/`
-    at `7d6f203`; the strengthened capability repair compiles and awaits its gated import.
   - S3SE: round 8 done and merged; round 9 proposed, not started.
 - **The open rounds** (ruling 112; details in `wave11-next-rounds.md`):
   - S3SG, round 7: (a) repaired variants merged (`5ce38f5`), with the original
     `parA_pair_ge_of_carrier(')` still open; (b) the three `…_of_waypointEnd` of
-    `Trial/Parallel/Relations.lean` (a coupling, or a counter-model); (c) `parA_sync_round`,
-    `parA_sync_gac`.
+    `Trial/Parallel/Relations.lean` (a strengthened capability repair merged `6e501e5`; the
+    original and two path-law claims stay open); (c) `parA_sync_round`, `parA_sync_gac`.
   - S3SH, round 8: (a) done (`bfc2ea7`); (b) `FindingI6aPowerWCCDtEndMono`;
     (c) `SMZ2`, `TickZ2`.
   - S3SE, round 9: a construction of the splits of waits, for `SMSplitExposure` and with it the
