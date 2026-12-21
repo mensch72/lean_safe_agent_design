@@ -3259,6 +3259,13 @@ sub-move waits. The two path-law repairs stay open; the stuck terminal sub-move 
 `WaypointBeforeEnd`, and no new counter-model was found, leaving a path coupling as the proof
 route.
 
+**Wave 11, S3SG round 7 (b), 21 December 2026: component history projections.**
+`ParPathProj.lean` proves `parHist₁_isHistory` and `parHist₂_isHistory`: the existing projections
+of a race-product history are genuine component histories. `parHistSrc₁` reads component 1's
+stored landing in `jointMid` and `joint₂`, and pre-event charges determine when that is required.
+These are the first reusable lemmas for the single-time path coupling; the sampling claims and
+their path-law recurrence remain open.
+
 ### Ruling 113. Commit and push at least every 15 minutes during work, with HANDOVER current
 
 Ruled on 19 December 2026. The user: "new rule: at least every 15 minutes during work you MUST

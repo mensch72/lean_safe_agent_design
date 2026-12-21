@@ -1134,3 +1134,12 @@ factor, whose multiplicativity holds on the full scalar domain. The original cap
 stays open. The two path-law repairs also stay open: the terminal sub-move of `StuckEvent` is
 excluded by `WaypointBeforeEnd`, and no new counter-model was found, so they need a coupling of
 product and component paths.
+
+**Status (21 December 2026, wave 11, S3SG round 7 (b), history projections).**
+`ParPathProj.lean` proves that the existing `parHist₁` and `parHist₂` projections of a product
+history are histories of the component forms. Component 1's current state is its displayed state
+outside `jointMid` and `joint₂`; in those phases it is the landing stored in the phase
+(`parHistSrc₁`). Pre-event charges determine both cases (`parHistSrc₁_eq_self`,
+`parHistSrc₁_eq_new_of_pre_joint₂`). The two projection theorems are the first reusable step of
+the path coupling for `parA_stateAt_prod_of_waypointEnd`; the path-law recurrence and the two
+sampling claims remain open.

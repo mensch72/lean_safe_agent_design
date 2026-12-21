@@ -175,6 +175,7 @@ import SafeAgents.Power.Axioms.ParPairSteps
 import SafeAgents.Power.Axioms.ParPairRace
 import SafeAgents.Power.Axioms.ParPairCap
 import SafeAgents.Power.Axioms.ParRelationsCap
+import SafeAgents.Power.Axioms.ParPathProj
 import SafeAgents.Power.Axioms.SMScaledReal
 import SafeAgents.Power.Axioms.TickScaledReal
 import SafeAgents.Power.Axioms.SMPowMonoScale
