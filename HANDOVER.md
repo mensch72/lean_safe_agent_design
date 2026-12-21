@@ -17,8 +17,12 @@ Keep this file current: update it whenever the state changes, and push.
   the original claims stay open beside the repaired variant. The five non-race steps are proved
   in the new 190-line `ParPairSteps.lean`; `ParPairRace.lean` proves nonnegativity and the step at
   `fresh`, `pend₁` and `pend₂`, including all empty-law and event-time cases. Both files pass
-  `scripts/check.sh`; private backup `98f5609`. Next: `ParPairCap`, fresh-state initialization and
-  the product unit-weight property. Nothing of S3SG is imported by `SafeAgents/Power.lean` yet.
+  `scripts/check.sh`. `ParPairCap.lean` now proves the fresh-state invariant and initialization,
+  the product unit-weight property, the all-phase step and the generic capability inequality;
+  it also passes the focused checker. Private backup `f67bbbd`. Next: the closed-policy wrapper
+  and repaired domain variants. The Tick wrapper still needs an integer-duration specialization:
+  the generic factor laws are stronger than the Tick claim's bound at duration 1. Nothing of
+  S3SG is imported by `SafeAgents/Power.lean` yet.
 - **21 December 2026: S3SH round 8 (a) merged after GATE-OK (`bfc2ea7`).** Five new library
   modules, `PaperGAC`, `LevelCSelectionForms`, `LevelCEndClaims`, `SMFirstIPPowClaim` and
   `I6VerdictsClaim`, contain the fully proved closure of the I6 claims; their trial copies are
@@ -96,9 +100,9 @@ Keep this file current: update it whenever the state changes, and push.
   `notes/phase-a-g-semimarkov.md`, Section 1.
 - **Work in progress outside the public repository:**
   - S3SG, round 7, part (a): `ParPairComp.lean`, `ParPairMoves.lean`, `ParPairV.lean`,
-    `ParPairDraws.lean`, `ParPairSteps.lean` and `ParPairRace.lean` (library files in
-    `SafeAgents/Power/Axioms/`; they compile, are not imported yet), in private
-    `drafts/task-s3sg/wip/round7/` at `98f5609`. A fresh clone lacks them: copy them in before
+    `ParPairDraws.lean`, `ParPairSteps.lean`, `ParPairRace.lean` and `ParPairCap.lean` (library
+    files in `SafeAgents/Power/Axioms/`; they compile, are not imported yet), in private
+    `drafts/task-s3sg/wip/round7/` at `f67bbbd`. A fresh clone lacks them: copy them in before
     resuming.
   - S3SE: round 8 done and merged; round 9 proposed, not started.
 - **The open rounds** (ruling 112; details in `wave11-next-rounds.md`):
