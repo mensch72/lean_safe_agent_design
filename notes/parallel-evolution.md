@@ -1153,3 +1153,13 @@ exactly when both input laws do (`parSG_race_isEmpty`) and introduces the phase-
 `parPathInv` with its fresh witness. These are the bookkeeping lemmas for the marginal path-law
 induction. A first terminal-characterization attempt was removed after repeated dependent-type
 normalization failures; terminal handling and the sampling claims remain open.
+
+**Status (21 December 2026, wave 11, S3SG round 7 (b), invariant preservation).**
+`parPathInv` now also requires stored draws in pending and in-event phases to be charged.
+`parPathInv_pre_isEmpty` characterizes an empty product pre-event law by terminality of both
+tracked components, and `parPathInv_move` preserves the invariant along every product move. The
+latter uses `G₁.TimeInState fixed t₁`: without it, a component-1 sub-move need not keep the state
+time required by the joint-phase guards. Stored-charge projections handle the losing draw in a
+race, and `parSG_pre_joint₂_phase` identifies the possible sources of a `joint₂` draw. This
+completes the phase bookkeeping needed before the marginal projected path-law induction; the
+single-time and finite-list sampling claims remain open.

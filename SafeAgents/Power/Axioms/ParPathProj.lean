@@ -79,11 +79,11 @@ component 1.**
 * `new`: component 1's stored landing
 * `h`: the charge
 
-The result is `parHistSrc₁ src = new`. -/
-theorem parHistSrc₁_eq_new_of_pre_joint₂ {src : ParState S₁ S₂ X₁ X₂}
+The result is `jointMid new p` for some `p`, or `joint₂ new`, as the source phase. -/
+theorem parSG_pre_joint₂_phase {src : ParState S₁ S₂ X₁ X₂}
     {e : S₁.E ⊕ S₂.E} {y₁ : X₁} {y₂ : X₂} {new : X₁}
     (h : (EventGameForm.parPre G₁ G₂ t₁ τ₁ τ₂ src).Charges (e, (y₁, y₂, .joint₂ new))) :
-    parHistSrc₁ src = new := by
+    (∃ p, src.2.2 = .jointMid new p) ∨ src.2.2 = .joint₂ new := by
   obtain ⟨x₁, x₂, φ⟩ := src
   cases φ with
   | in₁ q =>
@@ -104,7 +104,7 @@ theorem parHistSrc₁_eq_new_of_pre_joint₂ {src : ParState S₁ S₂ X₁ X₂
     · have ha := FinDist.Charges.of_pure h
       simp only [Prod.mk.injEq, ParPhase.joint₂.injEq] at ha
       obtain ⟨-, -, -, rfl⟩ := ha
-      rfl
+      exact Or.inl ⟨p, rfl⟩
     · exact absurd h (FinDist.not_charges_zero _)
   | joint₂ new' =>
     simp only [EventGameForm.parPre] at h
@@ -112,7 +112,7 @@ theorem parHistSrc₁_eq_new_of_pre_joint₂ {src : ParState S₁ S₂ X₁ X₂
     · obtain ⟨a, -, ha⟩ := FinDist.charges_map_iff.1 h
       simp only [Prod.mk.injEq, ParPhase.joint₂.injEq] at ha
       obtain ⟨-, -, -, rfl⟩ := ha
-      rfl
+      exact Or.inr rfl
     · exact absurd h (FinDist.not_charges_zero _)
   | fresh =>
     rcases FinDist.race_charges h with ⟨a, q, ha⟩ | ⟨b, q, ha⟩ | ⟨a, b, ha⟩ <;>
@@ -123,6 +123,36 @@ theorem parHistSrc₁_eq_new_of_pre_joint₂ {src : ParState S₁ S₂ X₁ X₂
   | pend₂ p =>
     rcases FinDist.race_charges h with ⟨a, q, ha⟩ | ⟨b, q, ha⟩ | ⟨a, b, ha⟩ <;>
       simp at ha
+
+omit [IsStrictOrderedRing K] in
+/-- **Component 1's tracked state at a draw in the second part of a joint event is the stored
+landing.**
+
+* `S₁`, `S₂`, `X₁`, `X₂`, `K`, `D`: the signatures, states, scalars and waiting laws
+* `[Field K]`, `[LinearOrder K]`: the ordered scalars
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: decidable component-state equality
+* `G₁`, `G₂`, `t₁`, `τ₁`, `τ₂`: the data of `EventGameForm.parPre`
+* `src`: the source product state
+* `e`: the event type
+* `y₁`, `y₂`: the component states of the draw
+* `new`: component 1's stored landing
+* `h`: the charge
+
+The result is `parHistSrc₁ src = new`. -/
+theorem parHistSrc₁_eq_new_of_pre_joint₂ {src : ParState S₁ S₂ X₁ X₂}
+    {e : S₁.E ⊕ S₂.E} {y₁ : X₁} {y₂ : X₂} {new : X₁}
+    (h : (EventGameForm.parPre G₁ G₂ t₁ τ₁ τ₂ src).Charges (e, (y₁, y₂, .joint₂ new))) :
+    parHistSrc₁ src = new := by
+  rcases parSG_pre_joint₂_phase h with ⟨p, hφ⟩ | hφ
+  · obtain ⟨x₁, x₂, φ⟩ := src
+    simp only at hφ
+    subst φ
+    rfl
+  · obtain ⟨x₁, x₂, φ⟩ := src
+    simp only at hφ
+    subst φ
+    rfl
+
 
 end PrePhases
 

@@ -3273,6 +3273,16 @@ witness. These address the fuel and phase bookkeeping of the marginal path-law i
 terminal-characterization attempt was removed after repeated dependent-type normalization
 failures; terminal handling and both sampling claims remain open.
 
+**Wave 11, S3SG round 7 (b), 21 December 2026: terminal characterization and invariant
+preservation.** The strengthened `parPathInv` requires pending and in-event stored draws to be
+charged. Under that invariant, `parPathInv_pre_isEmpty` proves that the product pre-event law is
+empty exactly when both tracked components are terminal. The two stored-charge projections and
+`parPathInv_move` prove that every product move preserves the invariant. Preservation assumes
+`G₁.TimeInState fixed t₁`, since `EventTimes` alone does not keep component 1's state time across
+a sub-move, while the joint-phase guard needs that equality. `parSG_pre_joint₂_phase` identifies
+the source phases of a `joint₂` pre-event draw. Both sampling claims remain open; the next step is
+the marginal projected path-law induction.
+
 ### Ruling 113. Commit and push at least every 15 minutes during work, with HANDOVER current
 
 Ruled on 19 December 2026. The user: "new rule: at least every 15 minutes during work you MUST

@@ -134,8 +134,8 @@ theorem parSG_race_isEmpty {α β γ : Type} (d₁ : FinDist K α) (d₂ : FinDi
     | cons q qs =>
       simp [FinDist.race, h₁, h₂, FinDist.prod, FinDist.bind, FinDist.map]
 
-/-- **The phase invariant used by the path-law induction**: the moving component is not
-terminal and the guards of joint phases hold.
+/-- **The phase invariant used by the path-law induction**: pending draws are charged,
+the moving component is not terminal, and the guards of joint phases hold.
 
 * `S₁`, `S₂`: the signatures
 * `X₁`, `X₂`, `K`, `D`: the states, scalars and waiting laws
@@ -145,8 +145,12 @@ terminal and the guards of joint phases hold.
 
 The result is a proposition. -/
 def parPathInv : ParState S₁ S₂ X₁ X₂ → Prop
-  | (a, _, .in₁ _) => G₁.isTerminal a = false
-  | (_, b, .in₂ _) => G₂.isTerminal b = false
+  | (a, _, .pend₁ p) => (G₁.pre a).Charges p
+  | (_, b, .pend₂ q) => (G₂.pre b).Charges q
+  | (a, b, .in₁ q) => G₁.isTerminal a = false ∧
+      ∀ q', q = some q' → (G₂.pre b).Charges q'
+  | (a, b, .in₂ q) => G₂.isTerminal b = false ∧
+      ∀ q', q = some q' → (G₁.pre a).Charges q'
   | (a, b, .joint₁ old q) => G₁.isTerminal a = false ∧ (G₂.pre b).Charges q ∧ t₁ old ≤ t₁ a
   | (old, b, .jointMid new q) => (G₂.pre b).Charges q ∧ t₁ old ≤ t₁ new
   | (old, b, .joint₂ new) => G₂.isTerminal b = false ∧ t₁ old ≤ t₁ new
@@ -165,6 +169,260 @@ omit [IsStrictOrderedRing K] [DecidableEq X₁] [DecidableEq X₂] [NoWait D] [W
 The result is `parPathInv (a, b, fresh)`. -/
 theorem parPathInv_fresh (a : X₁) (b : X₂) : parPathInv G₁ G₂ t₁ (a, b, .fresh) :=
   trivial
+
+omit [IsStrictOrderedRing K] [NoWait D] [WaitWF D] in
+/-- **Under the path invariant, the product pre-event law is empty exactly when both tracked
+components are terminal.**
+
+* `S₁`, `S₂`: the signatures
+* `X₁`, `X₂`, `K`, `D`: the states, scalars and waiting laws
+* `[Field K]`, `[LinearOrder K]`: the ordered scalars
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: decidable state equality
+* `G₁`, `G₂`, `t₁`, `τ₁`, `τ₂`: the component forms and times used by `parPre`
+* `x`: the product state
+* `hI`: the path invariant at `x`
+
+The result is the empty flag of `parPre` against the conjunction of component terminal flags,
+reading component 1 through `parHistSrc₁`. -/
+theorem parPathInv_pre_isEmpty (x : ParState S₁ S₂ X₁ X₂)
+    (hI : parPathInv G₁ G₂ t₁ x) :
+    (EventGameForm.parPre G₁ G₂ t₁ τ₁ τ₂ x).entries.isEmpty =
+      (G₁.isTerminal (parHistSrc₁ x) && G₂.isTerminal x.2.1) := by
+  obtain ⟨a, b, φ⟩ := x
+  cases φ with
+  | fresh | pend₁ _ | pend₂ _ | in₁ _ | in₂ _ | joint₁ _ _ =>
+    cases h₁ : (G₁.pre a).entries <;> cases h₂ : (G₂.pre b).entries <;>
+      simp_all [parPathInv, EventGameForm.parPre, EventGameForm.isTerminal, parHistSrc₁,
+        EventGameForm.parLaw₁, EventGameForm.parLaw₂, FinDist.race, FinDist.prod, FinDist.bind, FinDist.map, FinDist.pure, FinDist.Charges]
+  | jointMid new q =>
+    cases h₁ : (G₁.pre new).entries <;> cases h₂ : (G₂.pre b).entries <;>
+      simp_all [parPathInv, EventGameForm.parPre, EventGameForm.isTerminal, parHistSrc₁,
+        FinDist.pure, FinDist.Charges]
+  | joint₂ new =>
+    cases h₁ : (G₁.pre new).entries <;> cases h₂ : (G₂.pre b).entries <;>
+      simp_all [parPathInv, EventGameForm.parPre, EventGameForm.isTerminal, parHistSrc₁,
+        FinDist.map]
+
+omit [IsStrictOrderedRing K] [NoWait D] [WaitWF D] in
+/-- **A stored draw of component 2 is charged when component 1 moves outside a joint event.**
+
+* `S₁`, `S₂`: the signatures
+* `X₁`, `X₂`, `K`, `D`: the states, scalars and waiting laws
+* `[Field K]`, `[LinearOrder K]`: the ordered scalars
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: decidable state equality
+* `G₁`, `G₂`, `t₁`, `τ₁`, `τ₂`: the data of `parPre`
+* `src`: the source product state
+* `e`, `y₁`, `q`: the event type, component 1's pre-event state and the stored draw
+* `hI`: the path invariant at `src`
+* `hpre`: the product charge in phase `in₁ (some q)`
+
+The result is that `G₂.pre src.2.1` charges `q`. -/
+theorem parPathInv_stored₂_of_pre {src : ParState S₁ S₂ X₁ X₂} {e : S₁.E ⊕ S₂.E}
+    {y₁ : X₁} {q : S₂.E × X₂} (hI : parPathInv G₁ G₂ t₁ src)
+    (hpre : (EventGameForm.parPre G₁ G₂ t₁ τ₁ τ₂ src).Charges
+      (e, (y₁, src.2.1, .in₁ (some q)))) : (G₂.pre src.2.1).Charges q := by
+  obtain ⟨x₁, x₂, φ⟩ := src
+  cases φ with
+  | in₁ q₀ =>
+    cases q₀ with
+    | none =>
+      simp only [EventGameForm.parPre] at hpre
+      obtain ⟨p, hp, he⟩ := FinDist.charges_map_iff.1 hpre
+      simp at he
+    | some q₀ =>
+      simp only [EventGameForm.parPre] at hpre
+      obtain ⟨p, hp, he⟩ := FinDist.charges_map_iff.1 hpre
+      simp only [Prod.mk.injEq, ParPhase.in₁.injEq] at he
+      obtain ⟨-,-,-,hφ⟩ := he
+      injection hφ with hq
+      subst q₀
+      exact hI.2 q rfl
+  | fresh | pend₁ _ | pend₂ _ =>
+    simp only [EventGameForm.parPre] at hpre
+    unfold FinDist.race at hpre
+    split_ifs at hpre with hE₁ hE₂
+    · obtain ⟨b, hb, he⟩ := FinDist.charges_map_iff.1 hpre
+      simp at he
+    · obtain ⟨a, ha, he⟩ := FinDist.charges_map_iff.1 hpre
+      simp at he
+    · obtain ⟨p, hp, he⟩ := FinDist.charges_map_iff.1 hpre
+      obtain ⟨hp₁, hp₂⟩ := FinDist.Charges.of_prod hp
+      split_ifs at he with hlt hgt
+      · simp at he
+        simpa only [he.2.2] using parSG_pr_law₂_charges G₂ hp₂
+      · simp at he
+      · simp at he
+  | in₂ q₀ =>
+    obtain ⟨p, hp, he⟩ := FinDist.charges_map_iff.1 hpre
+    simp at he
+  | joint₁ old q₀ =>
+    simp only [EventGameForm.parPre] at hpre
+    split_ifs at hpre with hg
+    · obtain ⟨p, hp, he⟩ := FinDist.charges_map_iff.1 hpre
+      simp at he
+    · exact absurd hpre (FinDist.not_charges_zero _)
+  | jointMid new q₀ =>
+    simp only [EventGameForm.parPre] at hpre
+    split_ifs at hpre with hg
+    · have he := FinDist.Charges.of_pure hpre
+      simp at he
+    · exact absurd hpre (FinDist.not_charges_zero _)
+  | joint₂ new =>
+    simp only [EventGameForm.parPre] at hpre
+    split_ifs at hpre with hg
+    · obtain ⟨p, hp, he⟩ := FinDist.charges_map_iff.1 hpre
+      simp at he
+    · exact absurd hpre (FinDist.not_charges_zero _)
+
+omit [IsStrictOrderedRing K] [NoWait D] [WaitWF D] in
+/-- **A stored draw of component 1 is charged when component 2 moves outside a joint event.**
+
+* `S₁`, `S₂`: the signatures
+* `X₁`, `X₂`, `K`, `D`: the states, scalars and waiting laws
+* `[Field K]`, `[LinearOrder K]`: the ordered scalars
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: decidable state equality
+* `G₁`, `G₂`, `t₁`, `τ₁`, `τ₂`: the data of `parPre`
+* `src`: the source product state
+* `e`, `y₂`, `q`: the event type, component 2's pre-event state and the stored draw
+* `hI`: the path invariant at `src`
+* `hpre`: the product charge in phase `in₂ (some q)`
+
+The result is that `G₁.pre src.1` charges `q`. -/
+theorem parPathInv_stored₁_of_pre {src : ParState S₁ S₂ X₁ X₂} {e : S₁.E ⊕ S₂.E}
+    {y₂ : X₂} {q : S₁.E × X₁} (hI : parPathInv G₁ G₂ t₁ src)
+    (hpre : (EventGameForm.parPre G₁ G₂ t₁ τ₁ τ₂ src).Charges
+      (e, (src.1, y₂, .in₂ (some q)))) : (G₁.pre src.1).Charges q := by
+  obtain ⟨x₁, x₂, φ⟩ := src
+  cases φ with
+  | in₂ q₀ =>
+    cases q₀ with
+    | none =>
+      simp only [EventGameForm.parPre] at hpre
+      obtain ⟨p, hp, he⟩ := FinDist.charges_map_iff.1 hpre
+      simp at he
+    | some q₀ =>
+      simp only [EventGameForm.parPre] at hpre
+      obtain ⟨p, hp, he⟩ := FinDist.charges_map_iff.1 hpre
+      simp only [Prod.mk.injEq, ParPhase.in₂.injEq] at he
+      obtain ⟨-,-,-,hφ⟩ := he
+      injection hφ with hq
+      subst q₀
+      exact hI.2 q rfl
+  | fresh | pend₁ _ | pend₂ _ =>
+    simp only [EventGameForm.parPre] at hpre
+    unfold FinDist.race at hpre
+    split_ifs at hpre with hE₁ hE₂
+    · obtain ⟨b, hb, he⟩ := FinDist.charges_map_iff.1 hpre
+      simp at he
+    · obtain ⟨a, ha, he⟩ := FinDist.charges_map_iff.1 hpre
+      simp at he
+    · obtain ⟨p, hp, he⟩ := FinDist.charges_map_iff.1 hpre
+      obtain ⟨hp₁, hp₂⟩ := FinDist.Charges.of_prod hp
+      split_ifs at he with hlt hgt
+      · simp at he
+      · simp at he
+        simpa only [he.2.2] using parSG_pr_law₁_charges G₁ hp₁
+      · simp at he
+  | in₁ q₀ =>
+    obtain ⟨p, hp, he⟩ := FinDist.charges_map_iff.1 hpre
+    simp at he
+  | joint₁ old q₀ =>
+    simp only [EventGameForm.parPre] at hpre
+    split_ifs at hpre with hg
+    · obtain ⟨p, hp, he⟩ := FinDist.charges_map_iff.1 hpre
+      simp at he
+    · exact absurd hpre (FinDist.not_charges_zero _)
+  | jointMid new q₀ =>
+    simp only [EventGameForm.parPre] at hpre
+    split_ifs at hpre with hg
+    · have he := FinDist.Charges.of_pure hpre
+      simp at he
+    · exact absurd hpre (FinDist.not_charges_zero _)
+  | joint₂ new =>
+    simp only [EventGameForm.parPre] at hpre
+    split_ifs at hpre with hg
+    · obtain ⟨p, hp, he⟩ := FinDist.charges_map_iff.1 hpre
+      simp at he
+    · exact absurd hpre (FinDist.not_charges_zero _)
+
+omit [IsStrictOrderedRing K] [WaitWF D] in
+/-- **Every product move preserves the path invariant.**
+
+* `S₁`, `S₂`: the signatures
+* `X₁`, `X₂`, `K`, `D`: the states, scalars and waiting laws
+* `[Field K]`, `[LinearOrder K]`: the ordered scalars
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: decidable state equality
+* `[NoWait D]`: `D` has a law of no wait
+* `G₁`, `G₂`, `μ`, `κ`, `fixed`, `t₁`, `τ₁`, `t₂`, `τ₂`: the data of the race product
+* `hm`: every owner of a draw of component 2 is matched back to itself
+* `hwe₁`, `hwe₂`: every play of each component ends with a waypoint move
+* `hti₁`: component 1's time is in its state
+* `he₁`: component 1's times are event times
+* `m`: the product move
+* `hmv`: it is a move of the product
+* `hI`: the path invariant at its source
+
+The result is the path invariant at its landing. -/
+theorem parPathInv_move (hm : EventGameForm.ParMatched G₂ μ κ)
+    (hwe₁ : G₁.WaypointBeforeEnd) (hwe₂ : G₂.WaypointBeforeEnd)
+    (hti₁ : G₁.TimeInState fixed t₁) (he₁ : G₁.EventTimes t₁ τ₁) {m : Move (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂)}
+    (hmv : (G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).IsMove m)
+    (hI : parPathInv G₁ G₂ t₁ m.src) : parPathInv G₁ G₂ t₁ m.dst := by
+  obtain ⟨src, e, y, a, dst⟩ := m
+  have hpre := hmv.1
+  rcases EventGameForm.parA_isMove_cases hm hmv with
+    ⟨x₁, x₂, e₁, y₁, a₁, x₁', q, hmv₁, rfl, rfl, -, -, rfl, rfl, rfl, rfl⟩ |
+    ⟨x₁, x₂, e₂, y₂, a₂, x₂', q, hmv₂, rfl, rfl, -, -, rfl, rfl, rfl, rfl⟩ |
+    ⟨x₁, x₂, old, p₂, e₁, y₁, a₁, x₁', hmv₁, rfl, rfl, hp₂, hold, -, -, rfl, rfl, rfl, rfl⟩ |
+    ⟨x₁, x₂, new, e₂, y₂, a₂, x₂', hmv₂, rfl, rfl, hnew, -, -, rfl, rfl, rfl, rfl⟩
+  · cases hwp : G₁.wp e₁ y₁ with
+    | false =>
+      have hnt : G₁.isTerminal x₁' = false := Bool.eq_false_of_not_eq_true fun ht => by
+        have hw := hwe₁ _ hmv₁ ht
+        rw [hwp] at hw
+        cases hw
+      exact ⟨hnt, fun q' hq => by
+        subst q
+        exact parPathInv_stored₂_of_pre (G₁ := G₁) (G₂ := G₂) (t₁ := t₁) (τ₁ := τ₁) (τ₂ := τ₂) (e := Sum.inl e₁) (y₁ := y₁) (q := q') hI (by simpa only [EventGameForm.parA, GameSig.par] using hpre)⟩
+    | true =>
+      cases q with
+      | none => simpa [ParPhase.after₁] using parPathInv_fresh G₁ G₂ t₁ x₁' src.2.1
+      | some q' => exact parPathInv_stored₂_of_pre (G₁ := G₁) (G₂ := G₂) (t₁ := t₁) (τ₁ := τ₁) (τ₂ := τ₂) (e := Sum.inl e₁) (y₁ := y₁) (q := q') hI (by simpa only [EventGameForm.parA, GameSig.par] using hpre)
+  · cases hwp : G₂.wp e₂ y₂ with
+    | false =>
+      have hnt : G₂.isTerminal x₂' = false := Bool.eq_false_of_not_eq_true fun ht => by
+        have hw := hwe₂ _ hmv₂ ht
+        rw [hwp] at hw
+        cases hw
+      exact ⟨hnt, fun q' hq => by
+        subst q
+        exact parPathInv_stored₁_of_pre (G₁ := G₁) (G₂ := G₂) (t₁ := t₁) (τ₁ := τ₁) (τ₂ := τ₂) (e := Sum.inr e₂) (y₂ := y₂) (q := q') hI (by simpa only [EventGameForm.parA, GameSig.par] using hpre)⟩
+    | true =>
+      cases q with
+      | none => simpa [ParPhase.after₂] using parPathInv_fresh G₁ G₂ t₁ src.1 x₂'
+      | some q' => exact parPathInv_stored₁_of_pre (G₁ := G₁) (G₂ := G₂) (t₁ := t₁) (τ₁ := τ₁) (τ₂ := τ₂) (e := Sum.inr e₂) (y₂ := y₂) (q := q') hI (by simpa only [EventGameForm.parA, GameSig.par] using hpre)
+  · cases hwp : G₁.wp e₁ y₁ with
+    | false =>
+      refine ⟨?_, hp₂, ?_⟩
+      · exact Bool.eq_false_of_not_eq_true fun ht => by
+          have hw := hwe₁ _ hmv₁ ht
+          rw [hwp] at hw
+          cases hw
+      · rw [(hti₁ _ hmv₁).2 hwp]
+        exact hold
+    | true =>
+      refine ⟨hp₂, ?_⟩
+      have ht : t₁ x₁' = τ₁ y₁ := he₁.land_time _ hmv₁ hwp
+      rw [ht]
+      exact hold.trans (he₁.not_past src.1 (e₁, y₁) hmv₁.1)
+  · cases hwp : G₂.wp e₂ y₂ with
+    | false =>
+      refine ⟨?_, hnew⟩
+      exact Bool.eq_false_of_not_eq_true fun ht => by
+        have hw := hwe₂ _ hmv₂ ht
+        rw [hwp] at hw
+        cases hw
+    | true => simpa using parPathInv_fresh G₁ G₂ t₁ new x₂'
 
 end PathInvariant
 
