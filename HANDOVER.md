@@ -5,6 +5,15 @@ Keep this file current: update it whenever the state changes, and push.
 
 ## Resume here (21 December 2026)
 
+- **21 December 2026: economical triage after `ba07c5b`; no new Lean changes.** A lightweight
+  read-only agent found no counterexample to `SMSplitExposure` or `SMInstPathStepEndClaim` from
+  `SplitOf`'s unconstrained goals: they strengthen the intended claims, but exposure asks only for
+  some admissible split, so a refutation must rule out every split. `SMZ2` and `TickZ2` depend on
+  the same unsettled product arguments; `FindingI6aPowerWCCDtEndMono` has no short reduction since
+  its log-periodic capability blocks the scaling proof used by the other repairs. Current focused
+  route: reusable lemmas for the single-time path coupling in S3SG round 7 (b), then the list-time
+  version by mapping. Development uses module builds and focused checks; the full gate remains for
+  public Lean migrations.
 - **21 December 2026: S3SG round 7 (b), strengthened capability repair merged after GATE-OK
   (`6e501e5`).** `parA_gac_pair_ge_of_waypointEnd_of_subNoWait_of_goalAtWaypoint` is proved in
   `ParRelationsCap.lean`. The original capability repair remains open: the variant adds both
