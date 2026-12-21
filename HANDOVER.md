@@ -10,11 +10,13 @@ Keep this file current: update it whenever the state changes, and push.
   Use lightweight agents for independent triage. After roughly two or three elaboration failures,
   simplify the proof design or inspect exact signatures instead of continuing tactical patches.
   Full gates remain for public Lean migrations, not intermediate development.
-- **21 December 2026: path-law fuel stabilization compiles in `ParPathLaw.lean`.**
-  `parSG_pathLaw_toFinsupp_of_rank_le` proves that extra fuel above the rank does not change
-  `pathLaw.toFinsupp`; `parSG_rank_histSrc₁_le` and `parSG_rank_right_le` bound component ranks by
-  the product rank. These address the product/component fuel mismatch for the marginal projected
-  path-law induction. Focused checks are clean; next is that induction, then the single-time law.
+- **21 December 2026: path-law helpers compile in `ParPathLaw.lean` (161 lines).**
+  `parSG_pathLaw_toFinsupp_of_rank_le` proves extra fuel above rank does not change
+  `pathLaw.toFinsupp`; `parSG_rank_histSrc₁_le` and `parSG_rank_right_le` give component/product
+  rank bounds; `parSG_race_isEmpty` characterizes empty races; `parPathInv` records phase guards
+  and `parPathInv_fresh` its initial witness. A first terminal-characterization attempt was removed
+  after repeated dependent-type failures; it needs a different formulation, not more tactical
+  patching. Focused checks are clean. Next: terminal handling in the marginal path-law induction.
 - **21 December 2026: component history projections merged after GATE-OK (`52fe26e`).**
   `ParPathProj.lean` proves `parHistSrc₁_eq_self`, `parHistSrc₁_eq_new_of_pre_joint₂`,
   `parHist₁_isHistory`, and `parHist₂_isHistory`: the existing product-history projections are
