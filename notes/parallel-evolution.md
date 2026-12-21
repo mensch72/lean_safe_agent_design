@@ -1122,3 +1122,15 @@ is false. Instead `parSG_gac_congr_reachable` proves capability congruence by ra
 the reachable closure, and `parA_unit_of_history` shows that every waypoint duration from the
 fresh start is 0 or 1. Thus the Tick theorem keeps the original hypotheses on `δ`, with no
 multiplicativity assumption added.
+
+**Status (21 December 2026, wave 11, S3SG round 7 (b), strengthened capability repair).**
+`parA_gac_pair_ge_of_waypointEnd_of_subNoWait_of_goalAtWaypoint` is proved in
+`SafeAgents/Power/Axioms/ParRelationsCap.lean`. Beside `WaypointBeforeEnd`, it assumes no wait on
+sub-moves of both components and `parSGGoalAtWaypoint` of component 2. The first extra hypothesis
+is necessary for this proof route because `TimeInState` alone permits a component wait that the
+race product discards; the second is the joint-second obstruction of round 7 (a). The proof uses
+lifted profiles directly and the generic division-free pair theorem with the standard exponential
+factor, whose multiplicativity holds on the full scalar domain. The original capability repair
+stays open. The two path-law repairs also stay open: the terminal sub-move of `StuckEvent` is
+excluded by `WaypointBeforeEnd`, and no new counter-model was found, so they need a coupling of
+product and component paths.

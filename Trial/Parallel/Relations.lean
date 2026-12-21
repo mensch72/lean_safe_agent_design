@@ -473,7 +473,10 @@ ends with a waypoint move (the repair of `ParAGacPairGe`)
 
 The result is `GAC₁(g₁, x₁) · GAC₂(g₂, x₂) ≤ GAC(g₁ ∧ g₂, (x₁, x₂, fresh))`, GAC with the
 standard weight with the factors `e^(−ω d)` and the continuation 0, under `π₁`, `π₂` and the
-product profile (open, `sorry`). -/
+product profile (open, `sorry`; strengthened further by
+`parA_gac_pair_ge_of_waypointEnd_of_subNoWait_of_goalAtWaypoint`, proved in
+`SafeAgents/Power/Axioms/ParRelationsCap.lean`, with no wait on sub-moves of both components and
+component 2's goal entered from outside only at a waypoint). -/
 theorem parA_gac_pair_ge_of_waypointEnd (hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : EventGameForm.ParMatched G₂ μ κ) (hG₁ : G₁.WF) (hG₂ : G₂.WF)
     (hwe₁ : G₁.WaypointBeforeEnd) (hwe₂ : G₂.WaypointBeforeEnd)

@@ -3250,6 +3250,15 @@ additive time domain. On Tick it is the integer-cast domain and the factor is `Î
 where `parA_unit_of_history` bounds every duration by 0 or 1, so a separate reachable induction
 (`parSG_gac_congr_reachable`) is used rather than the false global `parA_isTick`.
 
+**Wave 11, S3SG round 7 (b), 21 December 2026: a strengthened capability repair.**
+`parA_gac_pair_ge_of_waypointEnd_of_subNoWait_of_goalAtWaypoint` is proved in
+`ParRelationsCap.lean` with lifted profiles. The original `parA_gac_pair_ge_of_waypointEnd`
+stays open: besides the waypoint-entry issue of round 7 (a), its `TimeInState` hypothesis permits
+a wait on a component sub-move that the product discards, so the new variant also assumes no
+sub-move waits. The two path-law repairs stay open; the stuck terminal sub-move is excluded by
+`WaypointBeforeEnd`, and no new counter-model was found, leaving a path coupling as the proof
+route.
+
 ### Ruling 113. Commit and push at least every 15 minutes during work, with HANDOVER current
 
 Ruled on 19 December 2026. The user: "new rule: at least every 15 minutes during work you MUST
