@@ -10,6 +10,15 @@ Keep this file current: update it whenever the state changes, and push.
   Use lightweight agents for independent triage. After roughly two or three elaboration failures,
   simplify the proof design or inspect exact signatures instead of continuing tactical patches.
   Full gates remain for public Lean migrations, not intermediate development.
+- **21 December 2026: both parallel sampling repairs merged after GATE-OK (`95121ff`).**
+  `ParPathTime.lean` proves the product-time invariant, joint-block and resting-state waypoint
+  identities, `parHistPair_lastWaypoint_terminal`, and the single-time and finite-list sampling
+  laws. The original Trial claims are proved wrappers. The path-law API now needs only product
+  `RankLaw` and `parSGMoveExistence`, not product `WF`; `parSG_exists_move` derives the latter
+  from component `WF`. Gate: 12873 `SafeAgents`, 3813 `Trial` declarations, standard axioms only;
+  `check_cites` ok (121 citations in 45 documents), `check_sources` ok (227 files), argument docs
+  0 of 2208 missing and 0 misfit in the two path modules. Private backup `962d1e0`. Next: round
+  7 (c), or the original capability repair.
 - **21 December 2026: joint path-law independence merged after GATE-OK (`7c2202a`).**
   `ParPathLaw.lean` now proves the pending-draw frontier recurrence in every phase and the
   finite-fuel induction `parSG_pathLaw_expect_projPair`. `parSG_pathLawFrom_map_projPair` gives
