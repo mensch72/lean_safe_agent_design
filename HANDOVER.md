@@ -3,8 +3,21 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (19 December 2026)
+## Resume here (21 December 2026)
 
+- **21 December 2026: S3SH round 8 (a) migrated in a scratch worktree; final gate and registers
+  pending.** Both repositories were fetched on `main`; the public base is `c65f519`. The work is
+  in `/tmp/lean-safe-agent-design-s3sh-r8`, not in the public main checkout (whose three modified
+  browser-output files predate this session and are untouched). Five new library modules,
+  `PaperGAC`, `LevelCSelectionForms`, `LevelCEndClaims`, `SMFirstIPPowClaim` and
+  `I6VerdictsClaim`, contain the no-`sorry` closure of the proved I6 claims; their trial copies
+  are removed. All 79 migrated declarations were checked verbatim against the base before
+  status-only documentation updates. `lake build SafeAgents.Power Trial Audit` passed (12198
+  `SafeAgents`, 3820 `Trial` declarations, standard axioms only), as did focused `check.sh`,
+  `check_cites` and `check_sources` (216 files). Private backup `60e137e`,
+  `drafts/task-s3sh/wip/round8/migration/`; only `FindingI6aPowerWCCDtEndMono` remains open of
+  these claims. Next: finish NAMES/DECISIONS/the phase note, run the full gate, commit and push,
+  then resume S3SH round 8 (b) or S3SG round 7.
 - **One branch, `main` (ruling 114, 19 December 2026).** Both repositories were merged into
   `main` on 19 December 2026 (`notes/branch-merge-2026-12-19.md`): public `main` is a merge commit
   of `ccr-bf0cd22b-nf1891` and `claude/focused-albattani-qeqytd` with the tree of the first (the
@@ -62,7 +75,7 @@ Keep this file current: update it whenever the state changes, and push.
   `brief-s3sh.md`, and `wave11-next-rounds.md` with the open rounds and the rules sent with each
   round) and the private progress files `drafts/task-s3se/`, `task-s3sg/`, `task-s3sh/`
   (`PROGRESS.md`, `wip/roundN/`).
-- **Last commit** `ff8bd40`. Every round up to it is merged, through `scripts/gate.sh`,
+- **Base for the current work** `c65f519`. Every round up to it is merged, through `scripts/gate.sh`,
   `python3 scripts/check_cites.py --lib SafeAgents --lib Trial` and
   `python3 scripts/check_sources.py`; the results are in the wave-11 bullet below and in
   `notes/phase-a-g-semimarkov.md`, Section 1.
@@ -71,8 +84,9 @@ Keep this file current: update it whenever the state changes, and push.
     files in `SafeAgents/Power/Axioms/`; they compile, have no `sorry`, are not imported yet) and
     a draft lemma, in private `drafts/task-s3sg/wip/round7/`. A fresh clone lacks them: copy them
     in before resuming.
-  - S3SH, round 8, part (a): the closure of the proved I6 claims in the trial (no `sorry`), in
-    private `drafts/task-s3sh/wip/round8/`; nothing is written in the public repository yet.
+  - S3SH, round 8, part (a): the migration is applied in the scratch worktree named above and
+    backed up at private `60e137e`; the full build and both checks passed, the final gate and the
+    register updates are not yet committed. Nothing is written in the public main checkout.
   - S3SE: round 8 done and merged; round 9 proposed, not started.
 - **The open rounds** (ruling 112; details in `wave11-next-rounds.md`):
   - S3SG, round 7: (a) `parA_pair_ge_of_carrier(')` with a division-free form of the discounted
