@@ -5,31 +5,22 @@ Keep this file current: update it whenever the state changes, and push.
 
 ## Resume here (21 December 2026)
 
-- **21 December 2026: S3SG round 7 (a), all four draw lemmas compile; L4 has an explicit
-  repair.** The restored `ParPairComp`, `ParPairMoves` and `ParPairV` build on public `9e8bbf6`
-  in scratch `/tmp/lean-safe-agent-design-s3sg-r7`. `parSG_pr_draw_in₁` is in `ParPairV.lean`;
-  `parSG_pr_draw_in₂`, `parSG_pr_draw_joint₁` and the repaired `parSG_pr_draw_joint₂` are in the
-  new 590-line `ParPairDraws.lean`; all pass `scripts/check.sh` without warnings. L4 assumes
-  `parSGGoalAtWaypoint G₂ g₂`: a goal entered from outside is entered only at a waypoint. This is
-  needed because `Persistent` alone allows a sub-move into component 2's goal while component 1
-  is already in its goal, where the candidate value falls from `1 * O₂` to `χΔ * Γ₁`. This is a
-  limitation of the candidate sub-solution, not a counter-model to the original capability bound;
-  the original claims stay open beside the repaired variant. The five non-race steps are proved
-  in the new 190-line `ParPairSteps.lean`; `ParPairRace.lean` proves nonnegativity and the step at
-  `fresh`, `pend₁` and `pend₂`, including all empty-law and event-time cases. Both files pass
-  `scripts/check.sh`. `ParPairCap.lean` now proves the fresh-state invariant and initialization,
-  the product unit-weight property, the all-phase step and the generic capability inequality;
-  it also passes the focused checker. The closed-policy wrapper and the repaired
-  `parA_pair_ge_of_carrier_of_goalAtWaypoint'` are now proved; the latter preserves the original
-  open SemiMarkov claim and adds only component 2's waypoint-entry hypothesis. Private backup
-  `42d5aa1`. Multiplicativity is now localized to an implicit additive time domain, and reachable
-  weight congruence handles the fact that `parA_isTick` can fail at unreachable states. Both
-  `parA_pair_ge_of_carrier_of_goalAtWaypoint` and its primed SemiMarkov variant are proved; each
-  preserves its still-open original and adds only component 2's waypoint-entry hypothesis. All
-  seven pair modules pass the focused checker. Their imports and status documentation are now
-  integrated in scratch; power, trial and audit build (12511 and 3820 declarations, standard
-  axioms), citation and source checks pass, and argument docs report 0 of 2432 missing. Private
-  backup `9061bfd`. Next: the full gate and gated merge.
+- **21 December 2026: S3SG round 7 (a), repaired pair bounds merged after GATE-OK
+  (`5ce38f5`).** `parA_pair_ge_of_carrier_of_goalAtWaypoint` and its primed SemiMarkov variant
+  are proved in `ParPairCap.lean`; each preserves its still-open original and adds only
+  `parSGGoalAtWaypoint` for component 2. The extra hypothesis is needed because persistence alone
+  allows a sub-move into that goal while component 1 is already in its goal, where this candidate
+  division-free value is not a sub-solution; it is not a counter-model to either original bound.
+  Seven modules now carry the division-free values, phase invariant, draw and one-step proofs,
+  closed-policy assembly, localized duration multiplicativity, and reachable weight congruence.
+  Tick uses integer powers on the integer-cast time domain and `parA_unit_of_history`, not the
+  false global `parA_isTick`. The full gate passed (12511 `SafeAgents`, 3820 `Trial`
+  declarations, standard axioms only), `check_cites` is ok (121 citations in 45 documents),
+  `check_sources` is ok (223 files), and `check_argdocs` reports 0 of 2432 arguments without an
+  entry in the pair modules. NAMES, DECISIONS, `Trial/README.md` and the parallel note are
+  updated. Final private backup `9061bfd`. Next: round 7 (b), the three
+  `…_of_waypointEnd` claims in `Trial/Parallel/Relations.lean`, or (c), `parA_sync_round` and
+  `parA_sync_gac`; the two original pair claims remain open.
 - **21 December 2026: S3SH round 8 (a) merged after GATE-OK (`bfc2ea7`).** Five new library
   modules, `PaperGAC`, `LevelCSelectionForms`, `LevelCEndClaims`, `SMFirstIPPowClaim` and
   `I6VerdictsClaim`, contain the fully proved closure of the I6 claims; their trial copies are
@@ -100,21 +91,16 @@ Keep this file current: update it whenever the state changes, and push.
   `brief-s3sh.md`, and `wave11-next-rounds.md` with the open rounds and the rules sent with each
   round) and the private progress files `drafts/task-s3se/`, `task-s3sg/`, `task-s3sh/`
   (`PROGRESS.md`, `wip/roundN/`).
-- **Latest gated library commit** `bfc2ea7`. Every round up to it is merged, through
+- **Latest gated library commit** `5ce38f5`. Every round up to it is merged, through
   `scripts/gate.sh`,
   `python3 scripts/check_cites.py --lib SafeAgents --lib Trial` and
   `python3 scripts/check_sources.py`; the results are in the wave-11 bullet below and in
   `notes/phase-a-g-semimarkov.md`, Section 1.
 - **Work in progress outside the public repository:**
-  - S3SG, round 7, part (a): `ParPairComp.lean`, `ParPairMoves.lean`, `ParPairV.lean`,
-    `ParPairDraws.lean`, `ParPairSteps.lean`, `ParPairRace.lean` and `ParPairCap.lean` (library
-    files in `SafeAgents/Power/Axioms/`; they compile, are not imported yet), in private
-    `drafts/task-s3sg/wip/round7/` at `9061bfd`. The same seven modules are integrated in scratch
-    at public `c74e9d2`, awaiting the full gate.
   - S3SE: round 8 done and merged; round 9 proposed, not started.
 - **The open rounds** (ruling 112; details in `wave11-next-rounds.md`):
-  - S3SG, round 7: (a) `parA_pair_ge_of_carrier(')` with a division-free form of the discounted
-    values, else a variant with the factor `χ` positive; (b) the three `…_of_waypointEnd` of
+  - S3SG, round 7: (a) repaired variants merged (`5ce38f5`), with the original
+    `parA_pair_ge_of_carrier(')` still open; (b) the three `…_of_waypointEnd` of
     `Trial/Parallel/Relations.lean` (a coupling, or a counter-model); (c) `parA_sync_round`,
     `parA_sync_gac`.
   - S3SH, round 8: (a) done (`bfc2ea7`); (b) `FindingI6aPowerWCCDtEndMono`;
