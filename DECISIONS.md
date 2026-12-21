@@ -3292,6 +3292,18 @@ recursion of the projected product path law: a product move prefixes either one 
 or nothing. This is the algebraic basis for the remaining stuttering/marginal analysis; it does
 not yet assert the full component path-law equality, and both sampling claims remain open.
 
+**Wave 11, S3SG round 7 (b), 21 December 2026: joint path-law independence is proved.**
+`parSGPathOptionFrom` represents a component path frontier with an optional already-sampled draw,
+which is necessary because plain `pathLawFrom` cannot describe pending race phases. The five
+non-race frontier steps and the fresh/pending race steps prove `parSGFrontier_step`; in the race,
+independent expectations are rearranged draw-by-draw and left, right, and tie outcomes all reduce
+to rank-fuel stabilization. `parSG_pathLaw_expect_projPair` generalizes the integrand and proves
+the finite-fuel induction using invariant preservation. Its `toFinsupp` corollary,
+`parSG_pathLawFrom_map_projPair`, gives the joint path-law identity, and
+`parSG_pathLawFrom_map_projPair_fresh` specializes it to exactly the product of the component path
+laws from fresh starts. This proves independence of complete paths, not yet the waypoint-based
+`stateAt`/`statesAt` equalities; those need the separate product-time and last-waypoint analysis.
+
 ### Ruling 113. Commit and push at least every 15 minutes during work, with HANDOVER current
 
 Ruled on 19 December 2026. The user: "new rule: at least every 15 minutes during work you MUST

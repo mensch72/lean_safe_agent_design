@@ -1172,3 +1172,14 @@ at its head. With these, `parSG_pathLaw_map_proj₁_succ` proves the exact one-s
 projected product path law. The remaining issue is the stuttering/marginal argument that sums
 component-2-only prefixes; no over-strong full path equality is asserted yet, and both sampling
 claims remain open.
+
+**Status (21 December 2026, wave 11, S3SG round 7 (b), joint path-law independence).**
+The optional-draw frontier `parSGPathOptionFrom` generalizes component path laws to pending race
+phases. `parSGFrontier_step` proves its one-step recurrence in every phase. The race proof uses
+`parSGPrOpt`, expectation exchange, and rank-fuel stabilization for left, right, and joint ties;
+the other phases use the existing component move-law decompositions. The finite-fuel induction
+`parSG_pathLaw_expect_projPair` then yields `parSG_pathLawFrom_map_projPair`, and its fresh-start
+specialization proves that the paired component-history projection of the product path law is
+exactly the product of the two component path laws. The original `stateAt` and `statesAt` repairs
+remain open: mapping this independence through `lastWaypointBy` requires a separate invariant
+relating component and product times.

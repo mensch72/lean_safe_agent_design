@@ -58,6 +58,96 @@ theorem parHist₁_cons {S₁ S₂ : GameSig} {X₁ X₂ : Type} {κ : S₂.M �
   obtain ⟨src, e, y, a, dst⟩ := m
   cases e <;> cases a <;> rfl
 
+/-- **The component-2 projection of a product move**, if it is a move of component 2.
+
+* `S₁`, `S₂`: the signatures
+* `X₁`, `X₂`: the component states
+* `κ`: the matching used by the product signature
+* `m`: the product move
+
+The result is the corresponding component-2 move, or `none` for a component-1 move. -/
+def parMove₂ {S₁ S₂ : GameSig} {X₁ X₂ : Type} {κ : S₂.M → S₁.M}
+    (m : Move (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂)) : Option (Move S₂ X₂) :=
+  match m.e, m.a with
+  | .inr e, .inr a => some ⟨m.src.2.1, e, m.y.2.1, a, m.dst.2.1⟩
+  | _, _ => none
+
+/-- **Projecting a nonempty product history to component 2 prefixes its first projected move.**
+
+* `S₁`, `S₂`: the signatures
+* `X₁`, `X₂`: the component states
+* `κ`: the matching used by the product signature
+* `m`: the first product move
+* `hist`: the remaining product history
+
+The result is the decomposition of `parHist₂ (m :: hist)`. -/
+theorem parHist₂_cons {S₁ S₂ : GameSig} {X₁ X₂ : Type} {κ : S₂.M → S₁.M}
+    (m : Move (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂))
+    (hist : List (Move (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂))) :
+    parHist₂ (m :: hist) = (parMove₂ m).toList ++ parHist₂ hist := by
+  obtain ⟨src, e, y, a, dst⟩ := m
+  cases e <;> cases a <;> rfl
+
+/-- **The two component histories of a product history.**
+
+* `S₁`, `S₂`: the signatures
+* `X₁`, `X₂`: the component states
+* `κ`: the matching used by the product signature
+* `hist`: the product history
+
+The result is the pair `(parHist₁ hist, parHist₂ hist)`. -/
+def parHistPair {S₁ S₂ : GameSig} {X₁ X₂ : Type} {κ : S₂.M → S₁.M}
+    (hist : List (Move (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂))) :
+    List (Move S₁ X₁) × List (Move S₂ X₂) :=
+  (parHist₁ hist, parHist₂ hist)
+
+/-- **The paired projection of a nonempty product history.**
+
+* `S₁`, `S₂`: the signatures
+* `X₁`, `X₂`: the component states
+* `κ`: the matching used by the product signature
+* `m`: the first product move
+* `hist`: the remaining product history
+
+The result prefixes each component history by the optional projection of `m`. -/
+theorem parHistPair_cons {S₁ S₂ : GameSig} {X₁ X₂ : Type} {κ : S₂.M → S₁.M}
+    (m : Move (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂))
+    (hist : List (Move (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂))) :
+    parHistPair (m :: hist) =
+      ((parMove₁ m).toList ++ (parHistPair hist).1,
+        (parMove₂ m).toList ++ (parHistPair hist).2) := by
+  rw [parHistPair, parHistPair, parHist₁_cons, parHist₂_cons]
+
+/-- **Component 1's pending pre-event draw stored in a product state**, if any.
+
+* `S₁`, `S₂`: the signatures
+* `X₁`, `X₂`: the component states
+* `x`: the product state
+
+The result is the stored draw in `pend₁` or `in₂`, and `none` otherwise. -/
+def parPending₁ {S₁ S₂ : GameSig} {X₁ X₂ : Type} (x : ParState S₁ S₂ X₁ X₂) :
+    Option (S₁.E × X₁) :=
+  match x.2.2 with
+  | .pend₁ p => some p
+  | .in₂ q => q
+  | _ => none
+
+/-- **Component 2's pending pre-event draw stored in a product state**, if any.
+
+* `S₁`, `S₂`: the signatures
+* `X₁`, `X₂`: the component states
+* `x`: the product state
+
+The result is the draw stored in `pend₂`, `in₁`, `joint₁`, or `jointMid`, and `none` otherwise. -/
+def parPending₂ {S₁ S₂ : GameSig} {X₁ X₂ : Type} (x : ParState S₁ S₂ X₁ X₂) :
+    Option (S₂.E × X₂) :=
+  match x.2.2 with
+  | .pend₂ p => some p
+  | .in₁ q => q
+  | .joint₁ _ p => some p
+  | .jointMid _ p => some p
+  | _ => none
+
 section PrePhases
 
 variable {S₁ S₂ : GameSig} {X₁ X₂ K D : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
