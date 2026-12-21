@@ -1163,3 +1163,12 @@ time required by the joint-phase guards. Stored-charge projections handle the lo
 race, and `parSG_pre_joint₂_phase` identifies the possible sources of a `joint₂` draw. This
 completes the phase bookkeeping needed before the marginal projected path-law induction; the
 single-time and finite-list sampling claims remain open.
+
+**Status (21 December 2026, wave 11, S3SG round 7 (b), projected path recursion).**
+`parPathInv_endState_of_isHistory` and `parPathInv_endState_of_pathLaw_charges` extend the phase
+invariant to the endpoints of all product histories and all charged paths. `parMove₁` isolates the
+optional component-1 move in a product move, and `parHist₁_cons` decomposes the projected history
+at its head. With these, `parSG_pathLaw_map_proj₁_succ` proves the exact one-step recursion of the
+projected product path law. The remaining issue is the stuttering/marginal argument that sums
+component-2-only prefixes; no over-strong full path equality is asserted yet, and both sampling
+claims remain open.

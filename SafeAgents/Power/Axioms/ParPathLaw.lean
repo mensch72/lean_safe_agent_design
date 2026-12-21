@@ -424,6 +424,101 @@ theorem parPathInv_move (hm : EventGameForm.ParMatched G₂ μ κ)
         cases hw
     | true => simpa using parPathInv_fresh G₁ G₂ t₁ new x₂'
 
+omit [IsStrictOrderedRing K] [WaitWF D] in
+/-- **The path invariant holds at the end of every product history from an invariant state.**
+
+* `S₁`, `S₂`: the signatures
+* `X₁`, `X₂`, `K`, `D`: the states, scalars and waiting laws
+* `[Field K]`, `[LinearOrder K]`: the ordered scalars
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: decidable state equality
+* `[NoWait D]`: `D` has a law of no wait
+* `G₁`, `G₂`, `μ`, `κ`, `fixed`, `t₁`, `τ₁`, `t₂`, `τ₂`: the data of the race product
+* `hm`: every owner of a draw of component 2 is matched back to itself
+* `hwe₁`, `hwe₂`: every play of each component ends with a waypoint move
+* `hti₁`: component 1's time is in its state
+* `he₁`: component 1's times are event times
+* `x`, `h`: the start state and product history
+* `hh`: `h` is a history from `x`
+* `hI`: the path invariant at `x`
+
+The result is the path invariant at `endState x h`. -/
+theorem parPathInv_endState_of_isHistory (hm : EventGameForm.ParMatched G₂ μ κ)
+    (hwe₁ : G₁.WaypointBeforeEnd) (hwe₂ : G₂.WaypointBeforeEnd)
+    (hti₁ : G₁.TimeInState fixed t₁) (he₁ : G₁.EventTimes t₁ τ₁)
+    {x : ParState S₁ S₂ X₁ X₂}
+    {h : List (Move (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂))}
+    (hh : (G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).IsHistory x h)
+    (hI : parPathInv G₁ G₂ t₁ x) : parPathInv G₁ G₂ t₁ (EventGameForm.endState x h) := by
+  induction h generalizing x with
+  | nil => simpa [EventGameForm.endState] using hI
+  | cons m h ih =>
+    obtain ⟨rfl, hmv, hh⟩ := hh
+    rw [EventGameForm.endState_cons]
+    exact ih hh (parPathInv_move (G₁ := G₁) (G₂ := G₂) (μ := μ) (κ := κ)
+      (fixed := fixed) (t₁ := t₁) (τ₁ := τ₁) (t₂ := t₂) (τ₂ := τ₂)
+      hm hwe₁ hwe₂ hti₁ he₁ hmv hI)
+
+omit [IsStrictOrderedRing K] [WaitWF D] in
+/-- **The path invariant holds at the end of every path charged by the product path law.**
+
+* `S₁`, `S₂`: the signatures
+* `X₁`, `X₂`, `K`, `D`: the states, scalars and waiting laws
+* `[Field K]`, `[LinearOrder K]`: the ordered scalars
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: decidable state equality
+* `[NoWait D]`: `D` has a law of no wait
+* `G₁`, `G₂`, `μ`, `κ`, `fixed`, `t₁`, `τ₁`, `t₂`, `τ₂`: the data of the race product
+* `hm`: every owner of a draw of component 2 is matched back to itself
+* `hwe₁`, `hwe₂`: every play of each component ends with a waypoint move
+* `hti₁`: component 1's time is in its state
+* `he₁`: component 1's times are event times
+* `σ`: a state policy of the product
+* `hσ`: its actions are on the menu
+* `n`, `x`, `h`: the fuel, start state and path
+* `hc`: the product path law charges `h`
+* `hI`: the path invariant at `x`
+
+The result is the path invariant at `endState x h`. -/
+theorem parPathInv_endState_of_pathLaw_charges (hm : EventGameForm.ParMatched G₂ μ κ)
+    (hwe₁ : G₁.WaypointBeforeEnd) (hwe₂ : G₂.WaypointBeforeEnd)
+    (hti₁ : G₁.TimeInState fixed t₁) (he₁ : G₁.EventTimes t₁ τ₁)
+    {σ : StatePolicy (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂) K}
+    (hσ : σ.OnMenu (G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂))
+    {n : ℕ} {x : ParState S₁ S₂ X₁ X₂}
+    {h : List (Move (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂))}
+    (hc : ((G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).pathLaw σ n x).Charges h)
+    (hI : parPathInv G₁ G₂ t₁ x) : parPathInv G₁ G₂ t₁ (EventGameForm.endState x h) :=
+  parPathInv_endState_of_isHistory (G₁ := G₁) (G₂ := G₂) (μ := μ) (κ := κ)
+    (fixed := fixed) (t₁ := t₁) (τ₁ := τ₁) (t₂ := t₂) (τ₂ := τ₂)
+    hm hwe₁ hwe₂ hti₁ he₁ ((G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).pathLaw_sound hσ n x h hc).1 hI
+
+omit [IsStrictOrderedRing K] [WaitWF D] in
+/-- **One-step recursion of the product path law projected to component 1.**
+
+* `S₁`, `S₂`: the signatures
+* `X₁`, `X₂`, `K`, `D`: the states, scalars and waiting laws
+* `[Field K]`, `[LinearOrder K]`: the ordered scalars
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: decidable state equality
+* `[NoWait D]`: `D` has a law of no wait
+* `G₁`, `G₂`, `μ`, `κ`, `fixed`, `t₁`, `τ₁`, `t₂`, `τ₂`: the data of the race product
+* `σ`: a state policy of the product
+* `n`: the remaining path-law fuel
+* `x`: the product start state
+
+The result prefixes the optional projection of the first move to the projected remaining path. -/
+theorem parSG_pathLaw_map_proj₁_succ
+    (σ : StatePolicy (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂) K)
+    (n : ℕ) (x : ParState S₁ S₂ X₁ X₂) :
+    ((G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).pathLaw σ (n + 1) x).map parHist₁ =
+      if (G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).isTerminal x then FinDist.pure []
+      else ((G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).moveLaw σ x).bind fun m =>
+        ((G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).pathLaw σ n m.dst).map parHist₁ |>.map fun h =>
+          (parMove₁ m).toList ++ h := by
+  rw [EventGameForm.pathLaw]
+  split_ifs with ht
+  · simp [FinDist.pure, FinDist.map, parHist₁]
+  · simp [FinDist.map, FinDist.bind, List.map_flatMap, List.map_map, Function.comp_def,
+      parHist₁_cons]
+
 end PathInvariant
 
 end SafeAgents

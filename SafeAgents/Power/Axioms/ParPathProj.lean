@@ -26,6 +26,38 @@ def parHistSrc₁ {S₁ S₂ : GameSig} {X₁ X₂ : Type}
   | .joint₂ new => new
   | _ => x.1
 
+/-- **The component-1 projection of a product move**, if it is a move of component 1.
+
+* `S₁`, `S₂`: the signatures
+* `X₁`, `X₂`: the component states
+* `κ`: the matching used by the product signature
+* `m`: the product move
+
+The result is the component move, with its landing read from a `jointMid` phase if needed. -/
+def parMove₁ {S₁ S₂ : GameSig} {X₁ X₂ : Type} {κ : S₂.M → S₁.M}
+    (m : Move (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂)) : Option (Move S₁ X₁) :=
+  match m.e, m.a with
+  | .inl e, .inl a => some ⟨m.src.1, e, m.y.1, a, match m.dst.2.2 with
+      | .jointMid new _ => new
+      | _ => m.dst.1⟩
+  | _, _ => none
+
+/-- **Projecting a nonempty product history prefixes the projection of its first move.**
+
+* `S₁`, `S₂`: the signatures
+* `X₁`, `X₂`: the component states
+* `κ`: the matching used by the product signature
+* `m`: the first product move
+* `hist`: the remaining product history
+
+The result is the decomposition of `parHist₁ (m :: hist)`. -/
+theorem parHist₁_cons {S₁ S₂ : GameSig} {X₁ X₂ : Type} {κ : S₂.M → S₁.M}
+    (m : Move (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂))
+    (hist : List (Move (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂))) :
+    parHist₁ (m :: hist) = (parMove₁ m).toList ++ parHist₁ hist := by
+  obtain ⟨src, e, y, a, dst⟩ := m
+  cases e <;> cases a <;> rfl
+
 section PrePhases
 
 variable {S₁ S₂ : GameSig} {X₁ X₂ K D : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]

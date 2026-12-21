@@ -3283,6 +3283,15 @@ a sub-move, while the joint-phase guard needs that equality. `parSG_pre_joint₂
 the source phases of a `joint₂` pre-event draw. Both sampling claims remain open; the next step is
 the marginal projected path-law induction.
 
+**Wave 11, S3SG round 7 (b), 21 December 2026: history endpoints and projected one-step
+recursion.** `parPathInv_endState_of_isHistory` extends invariant preservation to every product
+history, and `parPathInv_endState_of_pathLaw_charges` applies it to every charged product path.
+`parMove₁` names the optional component-1 projection of a product move, with `parHist₁_cons`
+giving its list decomposition. `parSG_pathLaw_map_proj₁_succ` then proves the exact finite-list
+recursion of the projected product path law: a product move prefixes either one component-1 move
+or nothing. This is the algebraic basis for the remaining stuttering/marginal analysis; it does
+not yet assert the full component path-law equality, and both sampling claims remain open.
+
 ### Ruling 113. Commit and push at least every 15 minutes during work, with HANDOVER current
 
 Ruled on 19 December 2026. The user: "new rule: at least every 15 minutes during work you MUST
