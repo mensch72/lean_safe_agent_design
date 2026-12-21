@@ -5,21 +5,19 @@ Keep this file current: update it whenever the state changes, and push.
 
 ## Resume here (21 December 2026)
 
-- **21 December 2026: S3SH round 8 (a) migrated in a scratch worktree; GATE-OK, ready to
-  commit.** Both repositories were fetched on `main`; the public base is `c65f519`. The work is
-  in `/tmp/lean-safe-agent-design-s3sh-r8`, not in the public main checkout (whose three modified
-  browser-output files predate this session and are untouched). Five new library modules,
-  `PaperGAC`, `LevelCSelectionForms`, `LevelCEndClaims`, `SMFirstIPPowClaim` and
-  `I6VerdictsClaim`, contain the no-`sorry` closure of the proved I6 claims; their trial copies
-  are removed. All 79 migrated declarations were checked verbatim against the base before
-  status-only documentation updates. `lake build SafeAgents.Power Trial Audit` passed (12198
-  `SafeAgents`, 3820 `Trial` declarations, standard axioms only), as did focused `check.sh`,
-  `check_cites` and `check_sources` (216 files). NAMES, DECISIONS, `Trial/README.md` and the
-  phase note are updated; the full gate is GATE-OK, `check_cites` now checks 121 citations, and
-  `check_argdocs` reports 0 of 156 arguments without an entry. Private backup `60e137e`,
-  `drafts/task-s3sh/wip/round8/migration/`; only `FindingI6aPowerWCCDtEndMono` remains open of
-  these claims. Next: commit and push the migration, refresh the private backup and this file,
-  then resume S3SH round 8 (b) or S3SG round 7.
+- **21 December 2026: S3SH round 8 (a) merged after GATE-OK (`bfc2ea7`).** Five new library
+  modules, `PaperGAC`, `LevelCSelectionForms`, `LevelCEndClaims`, `SMFirstIPPowClaim` and
+  `I6VerdictsClaim`, contain the fully proved closure of the I6 claims; their trial copies are
+  removed. All 79 migrated statements and proofs were checked verbatim against the base; only
+  status documentation changed. The full gate passed (12198 `SafeAgents`, 3820 `Trial`
+  declarations, standard axioms only), `check_cites` is ok (121 citations in 45 documents),
+  `check_sources` is ok (216 files), and `check_argdocs` reports 0 of 156 arguments without an
+  entry. NAMES, DECISIONS, `Trial/README.md` and the phase note are updated. Final private backup
+  `2c1b12c`, `drafts/task-s3sh/wip/round8/migration/`. Only
+  `FindingI6aPowerWCCDtEndMono` remains open of these claims. Next: S3SH round 8 (b), then (c),
+  or S3SG round 7. The scratch worktree `/tmp/lean-safe-agent-design-s3sh-r8` is clean; the three
+  modified browser-output files in the public main checkout predate this session and stay
+  untouched.
 - **One branch, `main` (ruling 114, 19 December 2026).** Both repositories were merged into
   `main` on 19 December 2026 (`notes/branch-merge-2026-12-19.md`): public `main` is a merge commit
   of `ccr-bf0cd22b-nf1891` and `claude/focused-albattani-qeqytd` with the tree of the first (the
@@ -77,7 +75,8 @@ Keep this file current: update it whenever the state changes, and push.
   `brief-s3sh.md`, and `wave11-next-rounds.md` with the open rounds and the rules sent with each
   round) and the private progress files `drafts/task-s3se/`, `task-s3sg/`, `task-s3sh/`
   (`PROGRESS.md`, `wip/roundN/`).
-- **Base for the current work** `c65f519`. Every round up to it is merged, through `scripts/gate.sh`,
+- **Latest gated library commit** `bfc2ea7`. Every round up to it is merged, through
+  `scripts/gate.sh`,
   `python3 scripts/check_cites.py --lib SafeAgents --lib Trial` and
   `python3 scripts/check_sources.py`; the results are in the wave-11 bullet below and in
   `notes/phase-a-g-semimarkov.md`, Section 1.
@@ -86,18 +85,14 @@ Keep this file current: update it whenever the state changes, and push.
     files in `SafeAgents/Power/Axioms/`; they compile, have no `sorry`, are not imported yet) and
     a draft lemma, in private `drafts/task-s3sg/wip/round7/`. A fresh clone lacks them: copy them
     in before resuming.
-  - S3SH, round 8, part (a): the migration is complete and gated in the scratch worktree named
-    above and backed up at private `60e137e`; its commit is the next action. Nothing is written
-    in the public main checkout.
   - S3SE: round 8 done and merged; round 9 proposed, not started.
 - **The open rounds** (ruling 112; details in `wave11-next-rounds.md`):
   - S3SG, round 7: (a) `parA_pair_ge_of_carrier(')` with a division-free form of the discounted
     values, else a variant with the factor `χ` positive; (b) the three `…_of_waypointEnd` of
     `Trial/Parallel/Relations.lean` (a coupling, or a counter-model); (c) `parA_sync_round`,
     `parA_sync_gac`.
-  - S3SH, round 8: (a) move the definitions of `Trial/Power/LevelCEnd.lean` that the proved I6
-    claims need verbatim to the library, then those claims to `…Claim.lean` files; (b)
-    `FindingI6aPowerWCCDtEndMono`; (c) `SMZ2`, `TickZ2`.
+  - S3SH, round 8: (a) done (`bfc2ea7`); (b) `FindingI6aPowerWCCDtEndMono`;
+    (c) `SMZ2`, `TickZ2`.
   - S3SE, round 9: a construction of the splits of waits, for `SMSplitExposure` and with it the
     open claims of `Trial/Power/SMInstClaims.lean`; check first S3SE's observation that `SplitOf`
     does not tie the goals of a split's humans to the original ones.
