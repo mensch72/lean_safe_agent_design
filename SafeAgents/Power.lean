@@ -167,6 +167,13 @@ import SafeAgents.Power.Axioms.ParDecidedCap
 import SafeAgents.Power.Axioms.ParWeakReach
 import SafeAgents.Power.Axioms.ParWeakSteps
 import SafeAgents.Power.Axioms.ParWeakCover
+import SafeAgents.Power.Axioms.ParPairComp
+import SafeAgents.Power.Axioms.ParPairMoves
+import SafeAgents.Power.Axioms.ParPairV
+import SafeAgents.Power.Axioms.ParPairDraws
+import SafeAgents.Power.Axioms.ParPairSteps
+import SafeAgents.Power.Axioms.ParPairRace
+import SafeAgents.Power.Axioms.ParPairCap
 import SafeAgents.Power.Axioms.SMScaledReal
 import SafeAgents.Power.Axioms.TickScaledReal
 import SafeAgents.Power.Axioms.SMPowMonoScale

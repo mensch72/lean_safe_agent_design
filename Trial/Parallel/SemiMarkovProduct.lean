@@ -654,7 +654,9 @@ waypoint move, and both goals are in the goal sets (the repair of `ParAPairGeOfW
 
 The result is the inequality `C_h^g₁(x₁) · C_(μ h)^g₂(x₂) ≤ C_h^(g₁, g₂)(x₁, x₂, fresh)`, with `C`
 the capability `HumanModel.cap` under the weights `weight (WaitLaw.discount ω χ)` and the
-continuation value 0 (open, `sorry`). -/
+continuation value 0 (open, `sorry`; repaired further by
+`parA_pair_ge_of_carrier_of_goalAtWaypoint'`, proved in `SafeAgents/Power/Axioms/ParPairCap.lean`,
+with component 2's goal entered from outside only at a waypoint). -/
 theorem parA_pair_ge_of_carrier' (h₁ : IsSemiMarkov W₁ H₁ r₁ humans₁ start₁)
     (ht₁ : W₁.toEventGameForm.Timed WaitLaw.fixed t₁ τ₁)
     (h₂ : IsSemiMarkov W₂ H₂ r₂ humans₂ start₂)

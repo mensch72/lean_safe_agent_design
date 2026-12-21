@@ -1092,3 +1092,33 @@ round 5 (ruling 112):
 - `parA_sync_round` and `parA_sync_gac` were not attempted. They need a simulation of the joint
   events of the race through all the sub-moves of a round (the law of the next waypoint of `parA`
   against that of `syncProd`).
+
+**Status (21 December 2026, wave 11, S3SG round 7 (a)).** The pair bound now has a division-free
+proof with an explicit additional hypothesis. `parA_pair_ge_of_carrier_of_goalAtWaypoint` and
+`parA_pair_ge_of_carrier_of_goalAtWaypoint'` are proved in
+`SafeAgents/Power/Axioms/ParPairCap.lean`; the original `parA_pair_ge_of_carrier(')` stay open.
+The extra hypothesis `parSGGoalAtWaypoint G₂ g₂` says that component 2's goal is entered from
+outside only by a waypoint move. It is needed at `jointMid` and `joint₂`: if component 1 is
+already in its goal, persistence alone permits component 2 to enter its goal by a sub-move, but
+the candidate value then changes from `1 * O₂` to `χΔ * Γ₁`. This is a failure of the candidate
+sub-solution, not a counter-model to the original capability bounds.
+
+The proof is split into `ParPairComp.lean` (relative values and the sub-solution principle),
+`ParPairMoves.lean` (product moves), `ParPairV.lean` (stored values, the phase invariant and the
+first draw), `ParPairDraws.lean` (the other draws), `ParPairSteps.lean` (non-race phases),
+`ParPairRace.lean` (races and nonnegativity) and `ParPairCap.lean` (assembly). No value is
+divided: a discount factor from the product time to an event time is carried as a multiplier.
+The function `parSGPrV` is nonnegative on the invariant and satisfies the one-step inequality at
+every phase, so `parSG_le_gacBelow` applies. At a fresh state with equal component times it is
+exactly the product of the component capabilities. The closed product policy is replaced by its
+part on the menu, as in rounds 5 and 6.
+
+Multiplicativity of the duration factor is needed only at differences of component times, so
+`parSGPrHyps` carries an implicit additive `timeDom`. SemiMarkov uses the full domain. Tick uses
+integer casts and `parSGTickFactor γ`, defined as `γ^n` at a natural cast and 0 elsewhere; its
+`[0,1]` bounds are global, while multiplicativity is proved on the integer domain. The abstract
+product weight cannot be identified with `weight δ` at unreachable states, where `parA_isTick`
+is false. Instead `parSG_gac_congr_reachable` proves capability congruence by rank induction on
+the reachable closure, and `parA_unit_of_history` shows that every waypoint duration from the
+fresh start is 0 or 1. Thus the Tick theorem keeps the original hypotheses on `δ`, with no
+multiplicativity assumption added.

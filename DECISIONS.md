@@ -3236,6 +3236,20 @@ monotone repairs are therefore library results beside the disproofs, while
 `FindingI6aPowerWCCDtEndMono` stays open in `Trial/Power/I6Verdicts.lean`. Round 8 (b), that open
 claim, and (c), `SMZ2` and `TickZ2`, remain the next S3SH proof tasks.
 
+**Wave 11, S3SG round 7 (a), migration of 21 December 2026: pair-capability bounds with waypoint
+goal entry.** `parA_pair_ge_of_carrier_of_goalAtWaypoint` and its primed SemiMarkov form are
+proved in `ParPairCap.lean`, beside the still-open `parA_pair_ge_of_carrier(')`. Each repaired
+theorem adds `parSGGoalAtWaypoint` for component 2: `Persistent` alone lets component 2 enter its
+goal by a sub-move while component 1 is already in its goal, where the candidate division-free
+value is not a sub-solution. This is a limitation of that proof route, not a counter-model to the
+original bounds. The value `parSGPrV` uses multipliers rather than division and is proved below
+the pair capability at every phase (`ParPairComp.lean`, `ParPairMoves.lean`, `ParPairV.lean`,
+`ParPairDraws.lean`, `ParPairSteps.lean`, `ParPairRace.lean`). Multiplicativity is localized to an
+additive time domain. On Tick it is the integer-cast domain and the factor is `γ^n`
+(`parSGTickFactor`); the actual and abstract product weights agree only on the reachable closure,
+where `parA_unit_of_history` bounds every duration by 0 or 1, so a separate reachable induction
+(`parSG_gac_congr_reachable`) is used rather than the false global `parA_isTick`.
+
 ### Ruling 113. Commit and push at least every 15 minutes during work, with HANDOVER current
 
 Ruled on 19 December 2026. The user: "new rule: at least every 15 minutes during work you MUST

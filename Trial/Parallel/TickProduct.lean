@@ -683,7 +683,9 @@ both goals are in the goal sets (the repair of `ParAPairGeOfWaypointEnd`)
 
 The result is the inequality `C_h^g₁(x₁) · C_(μ h)^g₂(x₂) ≤ C_h^(g₁, g₂)(x₁, x₂, fresh)`, with `C`
 the capability `HumanModel.cap` under the weights `weight δ` of the moves and the continuation value
-0 (open, `sorry`). -/
+0 (open, `sorry`; repaired further by `parA_pair_ge_of_carrier_of_goalAtWaypoint`, proved in
+`SafeAgents/Power/Axioms/ParPairCap.lean`, with component 2's goal entered from outside only at a
+waypoint). -/
 theorem parA_pair_ge_of_carrier (h₁ : IsTick W₁ H₁ r₁ humans₁ start₁ t₁ τ₁)
     (h₂ : IsTick W₂ H₂ r₂ humans₂ start₂ t₂ τ₂) (hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : W₂.toEventGameForm.ParMatched μ κ) (hr : μ r₁ = r₂) (hh : humans₁.map μ = humans₂)
