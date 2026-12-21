@@ -5,8 +5,8 @@ Keep this file current: update it whenever the state changes, and push.
 
 ## Resume here (21 December 2026)
 
-- **21 December 2026: S3SH round 8 (a) migrated in a scratch worktree; final gate and registers
-  pending.** Both repositories were fetched on `main`; the public base is `c65f519`. The work is
+- **21 December 2026: S3SH round 8 (a) migrated in a scratch worktree; GATE-OK, ready to
+  commit.** Both repositories were fetched on `main`; the public base is `c65f519`. The work is
   in `/tmp/lean-safe-agent-design-s3sh-r8`, not in the public main checkout (whose three modified
   browser-output files predate this session and are untouched). Five new library modules,
   `PaperGAC`, `LevelCSelectionForms`, `LevelCEndClaims`, `SMFirstIPPowClaim` and
@@ -14,9 +14,11 @@ Keep this file current: update it whenever the state changes, and push.
   are removed. All 79 migrated declarations were checked verbatim against the base before
   status-only documentation updates. `lake build SafeAgents.Power Trial Audit` passed (12198
   `SafeAgents`, 3820 `Trial` declarations, standard axioms only), as did focused `check.sh`,
-  `check_cites` and `check_sources` (216 files). Private backup `60e137e`,
+  `check_cites` and `check_sources` (216 files). NAMES, DECISIONS, `Trial/README.md` and the
+  phase note are updated; the full gate is GATE-OK, `check_cites` now checks 121 citations, and
+  `check_argdocs` reports 0 of 156 arguments without an entry. Private backup `60e137e`,
   `drafts/task-s3sh/wip/round8/migration/`; only `FindingI6aPowerWCCDtEndMono` remains open of
-  these claims. Next: finish NAMES/DECISIONS/the phase note, run the full gate, commit and push,
+  these claims. Next: commit and push the migration, refresh the private backup and this file,
   then resume S3SH round 8 (b) or S3SG round 7.
 - **One branch, `main` (ruling 114, 19 December 2026).** Both repositories were merged into
   `main` on 19 December 2026 (`notes/branch-merge-2026-12-19.md`): public `main` is a merge commit
@@ -84,9 +86,9 @@ Keep this file current: update it whenever the state changes, and push.
     files in `SafeAgents/Power/Axioms/`; they compile, have no `sorry`, are not imported yet) and
     a draft lemma, in private `drafts/task-s3sg/wip/round7/`. A fresh clone lacks them: copy them
     in before resuming.
-  - S3SH, round 8, part (a): the migration is applied in the scratch worktree named above and
-    backed up at private `60e137e`; the full build and both checks passed, the final gate and the
-    register updates are not yet committed. Nothing is written in the public main checkout.
+  - S3SH, round 8, part (a): the migration is complete and gated in the scratch worktree named
+    above and backed up at private `60e137e`; its commit is the next action. Nothing is written
+    in the public main checkout.
   - S3SE: round 8 done and merged; round 9 proposed, not started.
 - **The open rounds** (ruling 112; details in `wave11-next-rounds.md`):
   - S3SG, round 7: (a) `parA_pair_ge_of_carrier(')` with a division-free form of the discounted

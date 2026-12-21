@@ -1,4 +1,5 @@
 import SafeAgents.Power.Axioms.SemiMarkovReadings
+import SafeAgents.Power.Axioms.LevelCSelectionForms
 import SafeAgents.Power.Axioms.TickFindingsC
 import Trial.Parallel.SemiMarkovProduct
 import Trial.Power.Axioms.Parallel
@@ -113,28 +114,6 @@ def SMFirstTheoremGAC : Prop :=
   ∀ (C : GACObject ℝ), AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSM C →
     AxiomC5aSM C → SMGACForm C
 
-/-- **the form of (S4) with `f` a power** (added 15 December 2026, for review, rule 37): the
-capability is the `s`-th power of formula (1) in time, `C = (E a^(τ_g − t))^s`, at every start
-state of every admissible timed situation.  This is `SMGACForm` with `f x = x^(1/s)` [by hand];
-`s = 1` is the EMPO paper's capability with `γ_h = a`.  The claims of the levels I and P below
-are stated on it, the form below them (plan task 3.8 (d)): for `f` of `SMGACForm` not a
-power, a wait multiplies `f(C)` by its factor but not `C`, and `FindingI6dPowerSM` and `SMZ2`
-fail [a sketch] (`notes/phase-a-gac-ip.md`, Section 12).
-In a formula: there are `s > 0` and `a ∈ (0, 1)` with `C_h^g(x) = (E[a^(τ_g − t(x))])^s` for every
-admissible timed situation `σ`, every human `h` and goal `g` of `h` (`IsGoal`) and every start state
-`x`; the expectation is over the law of the hitting time (`hitTimeLaw`), a play that does not hit
-the goal counting 0.
-
-* `C`: the capability object on the general layer over ℝ, whose form is claimed
-
-The result is the proposition that `C` has this form for some `s` and `a`. -/
-def SMGACPowForm (C : GACObject ℝ) : Prop :=
-  ∃ (s a : ℝ), 0 < s ∧ 0 < a ∧ a < 1 ∧
-    ∀ (σ : TimedSit ℝ) (h : σ.S.M) (g : σ.Γ) (x : σ.X), σ.Adm → σ.IsGoal h g →
-      σ.start x = true →
-      σ.capv C h g x = ((σ.hitTimeLaw h g x).expect fun o => match o with
-        | some k => Real.rpow a k
-        | none => 0) ^ s
 
 /-! ### Level I -/
 
@@ -152,50 +131,6 @@ def FindingI6nI2aSM : Prop :=
     (∃ v, SMIPAt C I {1, 1, 1} v) → (∃ v, SMIPAt C I {1, 1} v) →
     ¬ (AxiomI2aSM C I ∧ AxiomI6nSM C I)
 
-/-- **(M8) at level I on the domain**, as a claim: (I6a) with (A-I) gives the power form. The level
-C enters as the form `SMGACPowForm` (plan task 3.8 (d); added 15 December 2026): the argument scales
-every capability of a state alike by a wait before it (`notes/tick-domain.md`, Section 3.3, (M8);
-`notes/semi-markov-domain.md`, Section 6.1, (S5)), which a wait does where `C` is a power of formula
-(1) in time; for `f` of `SMGACForm` not a power the premise of (I6a) is met only for special
-profiles [open]. No named hypothesis: the scaling step is to be proved directly, as in
-`notes/phase-a-gac-ip.md`, Section 6, steps 2 to 4, with F2 and F3
-(`SafeAgents/Axiomatics/Steps.lean`); the trial's `InvariantGeneratorScale` is excluded (rule 8a,
-ruling 99). **Status (wave 11)**: false if the scaled profiles of `levelCEndGAC 1` are realised
-(`not_findingI6aPowerSM_of`, `Trial/Power/SMFirstIPPow.lean`; that premise holds [by hand]):
-`SMIPSumForm` does not ask `f` increasing; the repair is `FindingI6aPowerSMMono` [open].
-
-The claim has no parameters; inside it, for every capability object `C`, individual power `I` and
-functions `f`, `F` over ℝ, the hypotheses are: `C` has the form `SMGACPowForm`, `I` the sum form
-(A-I) `I = F(∑ f(C))` (`SMIPSumForm C I f F`), (I6a) on the domain (`AxiomI6aSM`), the scaled
-profiles are realised, and every profile `{y}` with `y ∈ (0, 1]` is realised.  Its conclusion:
-there are `α` and `ζ > 0` with `f x = α x^ζ` on `[0, 1]`. -/
-def FindingI6aPowerSM : Prop :=
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ), SMGACPowForm C →
-    SMIPSumForm C I f F → AxiomI6aSM C I → ScaledRealisedSM C I →
-    (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, SMIPAt C I {y} v) →
-    ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
-
-/-- **(S5)**, as a claim: with (A-I), (I6d) and the sure waits of every duration whose factors fill
-`(0, 1]`, the inner function is a power. The level C enters as the form `SMGACPowForm` (plan task
-3.8 (d); added 15 December 2026): a sure wait of duration `d` before a state multiplies its
-capabilities by `a^(s d)`. Without it the claim fails [a sketch]: with `C = g⁻¹(E a^(τ_g − t))`,
-`g x = (x + x²) / 2`, and `I = ∑ g(C)²`, the inner function is `g²` (`notes/phase-a-gac-ip.md`,
-Section 12). No named hypothesis: the scaling step is to be proved directly, as in
-`notes/phase-a-gac-ip.md`, Section 6, steps 2 to 4, with F2 and F3
-(`SafeAgents/Axiomatics/Steps.lean`); the trial's `InvariantGeneratorScale` is excluded (rule 8a,
-ruling 99). **Status (wave 11)**: false (`not_findingI6dPowerSM`, `Trial/Power/SMFirstIPPow.lean`):
-`SMIPSumForm` does not ask `f` increasing, so the zero power has it with `f x = −(x − x²)²`; the
-repair is `FindingI6dPowerSMMono` [open].
-
-The claim has no parameters; inside it, for every `C`, `I`, `f`, `F` over ℝ, the hypotheses are:
-`SMGACPowForm C`, the sum form `SMIPSumForm C I f F`, (I6d) (`AxiomI6dSM I`), and every profile
-`{y}` with `y ∈ (0, 1]` is realised.  Its conclusion: there are `α` and `ζ > 0` with `f x = α
-x^ζ` on `[0, 1]`. -/
-def FindingI6dPowerSM : Prop :=
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ), SMGACPowForm C →
-    SMIPSumForm C I f F → AxiomI6dSM I →
-    (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, SMIPAt C I {y} v) →
-    ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
 /-! ### Level P (unit weights) -/
 

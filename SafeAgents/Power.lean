@@ -22,6 +22,7 @@ import SafeAgents.Power.Axioms.T8b
 import SafeAgents.Power.Axioms.LSelect
 import SafeAgents.Power.Axioms.FirstTheorems
 import SafeAgents.Power.Axioms.Parallel
+import SafeAgents.Power.Axioms.PaperGAC
 import SafeAgents.Power.Axioms.ParClockGac
 import SafeAgents.Power.Axioms.TickReadings
 import SafeAgents.Power.Axioms.RoundCopy
@@ -100,6 +101,8 @@ import SafeAgents.Power.Axioms.LevelCOpsAdmSM
 import SafeAgents.Power.Axioms.LevelCOpsAdmClaim
 import SafeAgents.Power.Axioms.LevelCOpsAdmSMClaim
 import SafeAgents.Power.Axioms.LevelCEndPow
+import SafeAgents.Power.Axioms.LevelCSelectionForms
+import SafeAgents.Power.Axioms.LevelCEndClaims
 import SafeAgents.Power.Axioms.LevelCVerdict
 import SafeAgents.Power.Axioms.LevelCVerdictGadget
 import SafeAgents.Power.Axioms.LevelCEndFind
@@ -169,3 +172,5 @@ import SafeAgents.Power.Axioms.TickScaledReal
 import SafeAgents.Power.Axioms.SMPowMonoScale
 import SafeAgents.Power.Axioms.SMPowMono
 import SafeAgents.Power.Axioms.TickPowMono
+import SafeAgents.Power.Axioms.SMFirstIPPowClaim
+import SafeAgents.Power.Axioms.I6VerdictsClaim

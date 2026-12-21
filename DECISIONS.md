@@ -3227,6 +3227,15 @@ humans of a split to the original only through the law of the start time and adm
 through their goals, so `InstPath` asks splits with other goals to agree on P, which may be
 stronger than meant.
 
+**Wave 11, S3SH round 8 (a), migration of 21 December 2026: the proved I6 closure is in the
+library.** The no-`sorry` closure of the proved I6 claims moved without a change of statement to
+`PaperGAC.lean`, `LevelCSelectionForms.lean`, `LevelCEndClaims.lean`, `SMFirstIPPowClaim.lean`
+and `I6VerdictsClaim.lean`. Seventy-nine declarations were checked verbatim against their trial
+sources; only status comments changed afterwards. The original claims and their eight proved
+monotone repairs are therefore library results beside the disproofs, while
+`FindingI6aPowerWCCDtEndMono` stays open in `Trial/Power/I6Verdicts.lean`. Round 8 (b), that open
+claim, and (c), `SMZ2` and `TickZ2`, remain the next S3SH proof tasks.
+
 ### Ruling 113. Commit and push at least every 15 minutes during work, with HANDOVER current
 
 Ruled on 19 December 2026. The user: "new rule: at least every 15 minutes during work you MUST

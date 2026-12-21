@@ -1,4 +1,5 @@
 import SafeAgents.Power.Axioms.Parallel
+import SafeAgents.Power.Axioms.PaperGAC
 import Trial.Parallel.Clocks
 import Trial.Power.Axioms.FirstTheorems
 
@@ -12,7 +13,8 @@ file, unchanged, to `SafeAgents/Models/Domains/Basic.lean` and
 once proved and the paper's formulas and what reads them (Phase B). Added on 15 December 2026,
 for review (rule 37): the corrected statement `FirstTheoremIPZRel` of `notes/phase-a-gac-ip.md`,
 Section 7, with its axioms `AxiomI7ZGenRel` and `AxiomI7SGenRel` and its conclusion
-`IPPaperFormGenRel`.
+`IPPaperFormGenRel`. On 21 December 2026 `paperGAC` moved unchanged to
+`SafeAgents/Power/Axioms/PaperGAC.lean`, as part of the no-`sorry` closure of the proved I6 claims.
 
 The parallel evolution `parA` of task 2.19 (`Trial/Parallel/Product.lean`: two world models side
 by side on one time axis, ties as one joint event, ruling 55) gives (I7) a reading on the general
@@ -57,22 +59,6 @@ variable {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-! ### The corrected statement of Proposition 2 in the world model with continuous time -/
 
-/-- **The EMPO paper's capability on the general layer**: for a reach goal with one aim `a`, the
-goal-attainment capability of the record (`HumanModel.cap`: first-hit semantics, value 0 at
-terminal states outside the goal) under the policy that closes the model with the believed
-behaviour for `a`, each move weighted by the human's discount of its waiting time; the goals of
-other kinds are read as the record reads them, with boundary values 0.  The rule is the
-family `ρ`; the paper's is `RuleFamily.paper dr dh`.
-In a formula: `C_h^g(x)` is `H.cap` at `x` with the weight per move `(ρ W).weight` for the human `h`
-(`E[e^{−ω_h T_m}]` for the wait `T_m` of the move `m`) and the continuation 0.
-
-* `ρ`: the rule family, a discount rule for each world model (the object's field `rule`)
-
-The result is an object of the capability on the general layer over ℝ, with the rule `ρ`. -/
-noncomputable def paperGAC (ρ : RuleFamily ℝ) : GACObject ℝ where
-  rule := ρ
-  val := fun {_ _ _ _} W H π h g x =>
-    H.cap W.toEventGameForm ((ρ W).weight W.toEventGameForm (some h)) π h (fun _ _ => 0) g x
 
 /-- **Proposition 2 corrected in the world model with continuous time**: with one rate `ω > 0`
 of the humans (the robot's discount `dr` arbitrary) and the EMPO paper's capability with the

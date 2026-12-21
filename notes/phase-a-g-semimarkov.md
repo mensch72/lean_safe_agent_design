@@ -1047,6 +1047,22 @@ claims (`SMInstPathStepEndClaim`, `SMSplitExposure`, `SMFirstTheoremTStep`, `SMF
 `SMFirstTheoremTInstEnd`) and `smInstPathStepEndClaim_iff` are stated in the trial
 `Trial/Power/SMInstClaims.lean`.
 
+**Status (21 December 2026, wave 11; S3SH round 8 (a), the I6 closure in the library).**
+The no-`sorry` trial closure of the proved I6 claims moved to the library without a change of
+statement: `PaperGAC.lean` (`paperGAC`); `LevelCSelectionForms.lean` (the power and identity
+forms, the wait and risk relations, the selection axioms, `selCPaper` and the supporting lemmas,
+and the original three I6 claims); `LevelCEndClaims.lean` (the three proved first theorems with
+the steps read at the end of the event, the six settled restated I6 claims, and
+`smGACPowForm_of_smGACIdForm`); `SMFirstIPPowClaim.lean` (the two outright refutations and the
+two monotone repairs); `I6VerdictsClaim.lean` (the supporting lemmas, the outright restated
+refutations, and the six proved monotone repairs there). Seventy-nine declarations were checked
+verbatim against the base; only status comments changed afterwards. The trial copies are removed,
+and only `FindingI6aPowerWCCDtEndMono` of these claims remains open in
+`Trial/Power/I6Verdicts.lean`. The full `SafeAgents.Power`, `Trial` and `Audit` build passed with
+standard axioms only (12198 `SafeAgents`, 3820 `Trial` declarations). The full gate is GATE-OK;
+focused `check.sh`, `check_cites` (121 citations in 45 documents), `check_sources` (216 files) and
+`check_argdocs` (0 of 156 arguments without an entry) passed as well.
+
 ## 7. Points for the user
 
 Only what is hard to reverse (ruling 112); the claims above are to be proved or disproved, and

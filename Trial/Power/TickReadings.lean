@@ -1,5 +1,6 @@
 import SafeAgents.Axiomatics.Classical
 import SafeAgents.Power.Axioms.TickReadings
+import SafeAgents.Power.Axioms.LevelCSelectionForms
 import SafeAgents.Power.Axioms.TickFindingsC
 import Trial.Parallel.TickProduct
 import Trial.Power.TickModel
@@ -128,28 +129,6 @@ def TickFirstTheoremGAC : Prop :=
   ∀ (C : GACObject ℝ), AxiomC1cTick C → AxiomC2aTick C →
     AxiomC3t C → AxiomC4t C → AxiomC5aTick C → TickGACForm C
 
-/-- **the form of (M4) with `f` a power** (added 15 December 2026, for review, rule 37): the
-capability is the `s`-th power of formula (1) in time, `C = (E a^(τ_g − t))^s`, at every start
-state of every admissible situation.  This is `TickGACForm` with `f x = x^(1/s)` [by hand];
-`s = 1` is the EMPO paper's capability with `γ_h = a`.  The claims of the levels I and P below
-are stated on it, the form below them (plan task 3.8 (d)): for `f` of `TickGACForm` not a
-power, a wait multiplies `f(C)` by its factor but not `C`, and `TickZ2` fails [a sketch]
-(`notes/phase-a-gac-ip.md`, Section 12).
-In a formula: there are `s > 0` and `a ∈ (0, 1)` with `C_h^g(x) = (E[a^(τ_g − t(x))])^s` for every
-admissible situation `σ` of the Tick domain, every human `h` and goal `g` of `h` (`IsGoal`) and
-every start state `x`; the expectation is over the law of the hitting time (`hitTimeLaw`, an integer
-number of units), a play that does not hit the goal counting 0.
-
-* `C`: the capability object on the general layer over ℝ, whose form is claimed
-
-The result is the proposition that `C` has this form for some `s` and `a`. -/
-def TickGACPowForm (C : GACObject ℝ) : Prop :=
-  ∃ (s a : ℝ), 0 < s ∧ 0 < a ∧ a < 1 ∧
-    ∀ (σ : TickSit ℝ) (h : σ.S.M) (g : σ.Γ) (x : σ.X), σ.Adm → σ.IsGoal h g →
-      σ.start x = true →
-      σ.capv C h g x = ((σ.hitTimeLaw h g x).expect fun o => match o with
-        | some k => a ^ k.toNat
-        | none => 0) ^ s
 
 /-! ### Level I -/
 
@@ -169,29 +148,6 @@ def FindingI6nI2aTick : Prop :=
     (∃ v, TickIPAt C I {1, 1, 1} v) → (∃ v, TickIPAt C I {1, 1} v) →
     ¬ (AxiomI2aTick C I ∧ AxiomI6nTick C I)
 
-/-- **(M8) at level I: under weak coverage (I6a) with (A-I) gives the power form**, as a claim: the
-inner function is `α x^ζ` on `[0, 1]`. The level C enters as the form `TickGACPowForm` (plan task
-3.8 (d); added 15 December 2026): the gadget of (M8) (`notes/tick-domain.md`, Section 3.3), a random
-wait before a state, scales every capability of the state alike where `C` is a power of formula (1)
-in time; for `f` of `TickGACForm` not a power the premise of (I6a) is met only for special profiles
-[open]. The argument of the specification cites the scaling theorem; no named hypothesis is taken
-for it: the scaling step is to be proved directly, as in `notes/phase-a-gac-ip.md`, Section 6, steps
-2 to 4, with F2 and F3 (`SafeAgents/Axiomatics/Steps.lean`); the trial's `InvariantGeneratorScale`
-is excluded (rule 8a, ruling 99). **Status (wave 11)**: false if the scaled profiles of
-`levelCEndGAC 1` are realised (`not_findingI6aPowerWC_of`, `Trial/Power/I6Verdicts.lean`; that
-premise [by hand]): `TickIPSumForm` does not ask `f` increasing; the repair is
-`FindingI6aPowerWCMono` [open].
-
-The claim has no parameters; inside it, for every capability object `C`, individual power `I` and
-functions `f`, `F` over ℝ, the hypotheses are: `C` has the form `TickGACPowForm`, `I` the sum
-form (A-I) `I = F(∑ f(C))` (`TickIPSumForm C I f F`), (I6a) on the Tick domain (`AxiomI6aTick`),
-`ScaledRealised`, and every profile `{y}` with `y ∈ (0, 1]` is realised.  Its conclusion: there
-are `α` and `ζ > 0` with `f x = α x^ζ` on `[0, 1]`. -/
-def FindingI6aPowerWC : Prop :=
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (f F : ℝ → ℝ), TickGACPowForm C →
-    TickIPSumForm C I f F → AxiomI6aTick C I → ScaledRealised C I →
-    (∀ y : ℝ, 0 < y → y ≤ 1 → ∃ v, TickIPAt C I {y} v) →
-    ∃ α ζ : ℝ, 0 < ζ ∧ ∀ x ∈ Set.Icc (0 : ℝ) 1, f x = α * x ^ ζ
 
 /-! ### Level P -/
 
