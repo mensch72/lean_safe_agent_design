@@ -5,6 +5,11 @@ Keep this file current: update it whenever the state changes, and push.
 
 ## Resume here (21 December 2026)
 
+- **Current working mode (user, 21 December 2026).** Run needed Lean builds with logs redirected
+  to files and inspect targeted errors only; do not dump full build traces into the conversation.
+  Use lightweight agents for independent triage. After roughly two or three elaboration failures,
+  simplify the proof design or inspect exact signatures instead of continuing tactical patches.
+  Full gates remain for public Lean migrations, not intermediate development.
 - **21 December 2026: component history projections merged after GATE-OK (`52fe26e`).**
   `ParPathProj.lean` proves `parHistSrc₁_eq_self`, `parHistSrc₁_eq_new_of_pre_joint₂`,
   `parHist₁_isHistory`, and `parHist₂_isHistory`: the existing product-history projections are
