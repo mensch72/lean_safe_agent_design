@@ -1494,6 +1494,21 @@ theorem parSGFrontier_step (hmatch : EventGameForm.ParMatched G₂ μ κ)
     exact parSGFrontier_step_joint₂ G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hmatch hG₂ hσ₂ hpol₂
       a new b hI hnt f
 
+/-- **Existence of a charged product move at each nonterminal state.**
+
+* `S₁`, `S₂`: the signatures
+* `X₁`, `X₂`, `K`, `D`: the states, scalars and waiting laws
+* `[Field K]`, `[LinearOrder K]`: the ordered scalars
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: decidable state equality
+* `[NoWait D]`: `D` has a law of no wait
+* `G₁`, `G₂`, `μ`, `κ`, `fixed`, `t₁`, `τ₁`, `t₂`, `τ₂`: the data of the race product
+
+For every product policy at the draws and nonterminal state, a product move has that source. -/
+def parSGMoveExistence : Prop :=
+  ∀ {σP : StatePolicy (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂) K},
+    σP.IsPolicyAtDraws 𝒫 → ∀ {x : ParState S₁ S₂ X₁ X₂},
+      (𝒫).isTerminal x = false → ∃ m, (𝒫).IsMove m ∧ m.src = x
+
 /-- **The product path law projects to the independent component-path frontier.**
 
 * `S₁`, `S₂`: the signatures
@@ -1504,7 +1519,8 @@ theorem parSGFrontier_step (hmatch : EventGameForm.ParMatched G₂ μ κ)
 * `G₁`, `G₂`, `μ`, `κ`, `fixed`, `t₁`, `τ₁`, `t₂`, `τ₂`: the data of the race product
 * `hmatch`: every owner of a component-2 draw is matched back to itself
 * `hG₁`, `hG₂`: both component forms are well formed
-* `hP`: the product form is well formed
+* `hPrank`: the product rank law
+* `hPmove`: a charged product move exists at each nonterminal state
 * `hwe₁`, `hwe₂`: every component play ends with a waypoint move
 * `hti₁`: component 1's time is in its state
 * `he₁`: component 1's times are event times
@@ -1517,7 +1533,8 @@ theorem parSGFrontier_step (hmatch : EventGameForm.ParMatched G₂ μ κ)
 For every integrand `f`, rank bound `hx`, and invariant `hI`, the result is equality of the
 projected product-path expectation and the independent frontier. -/
 theorem parSG_pathLaw_expect_projPair (hmatch : EventGameForm.ParMatched G₂ μ κ)
-    (hG₁ : G₁.WF) (hG₂ : G₂.WF) (hP : (𝒫).WF)
+    (hG₁ : G₁.WF) (hG₂ : G₂.WF) (hPrank : (𝒫).RankLaw)
+    (hPmove : parSGMoveExistence G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂)
     (hwe₁ : G₁.WaypointBeforeEnd) (hwe₂ : G₂.WaypointBeforeEnd)
     (hti₁ : G₁.TimeInState fixed t₁) (he₁ : G₁.EventTimes t₁ τ₁)
     {σP : StatePolicy (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂) K}
@@ -1548,8 +1565,8 @@ theorem parSG_pathLaw_expect_projPair (hmatch : EventGameForm.ParMatched G₂ μ
       cases n with
       | zero =>
         change (𝒫).rank x ≤ 0 at hx
-        obtain ⟨m, hm, hs⟩ := (𝒫).exists_move hP hσP hnt
-        have hlt := hP.rank_lt m hm
+        obtain ⟨m, hm, hs⟩ := hPmove hσP hnt
+        have hlt := hPrank m hm
         rw [hs] at hlt
         omega
       | succ n =>
@@ -1563,7 +1580,7 @@ theorem parSG_pathLaw_expect_projPair (hmatch : EventGameForm.ParMatched G₂ μ
         have hI' := parPathInv_move (G₁ := G₁) (G₂ := G₂) (μ := μ) (κ := κ)
           (fixed := fixed) (t₁ := t₁) (τ₁ := τ₁) (t₂ := t₂) (τ₂ := τ₂)
           hmatch hwe₁ hwe₂ hti₁ he₁ hmv (hsrc.symm ▸ hI)
-        have hlt := hP.rank_lt m hmv
+        have hlt := hPrank m hmv
         rw [hsrc] at hlt
         change (𝒫).rank x ≤ n + 1 at hx
         have hbound : (𝒫).rank m.dst ≤ n := by omega
@@ -1579,7 +1596,9 @@ theorem parSG_pathLaw_expect_projPair (hmatch : EventGameForm.ParMatched G₂ μ
 * `[NoWait D]`, `[WaitWF D]`: the no-wait law and well-formed waiting laws
 * `G₁`, `G₂`, `μ`, `κ`, `fixed`, `t₁`, `τ₁`, `t₂`, `τ₂`: the data of the race product
 * `hmatch`: every owner of a component-2 draw is matched back to itself
-* `hG₁`, `hG₂`, `hP`: the component and product forms are well formed
+* `hG₁`, `hG₂`: the component forms are well formed
+* `hPrank`: the product rank law
+* `hPmove`: a charged product move exists at each nonterminal state
 * `hwe₁`, `hwe₂`: every component play ends with a waypoint move
 * `hti₁`, `he₁`: component 1's time is in its state and its times are event times
 * `σP`, `σ₁`, `σ₂`: state policies of the product and its components
@@ -1591,7 +1610,8 @@ theorem parSG_pathLaw_expect_projPair (hmatch : EventGameForm.ParMatched G₂ μ
 
 The result is the complete-path expectation identity. -/
 theorem parSG_pathLawFrom_expect_projPair (hmatch : EventGameForm.ParMatched G₂ μ κ)
-    (hG₁ : G₁.WF) (hG₂ : G₂.WF) (hP : (𝒫).WF)
+    (hG₁ : G₁.WF) (hG₂ : G₂.WF) (hPrank : (𝒫).RankLaw)
+    (hPmove : parSGMoveExistence G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂)
     (hwe₁ : G₁.WaypointBeforeEnd) (hwe₂ : G₂.WaypointBeforeEnd)
     (hti₁ : G₁.TimeInState fixed t₁) (he₁ : G₁.EventTimes t₁ τ₁)
     {σP : StatePolicy (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂) K}
@@ -1603,7 +1623,7 @@ theorem parSG_pathLawFrom_expect_projPair (hmatch : EventGameForm.ParMatched G�
     {x : ParState S₁ S₂ X₁ X₂} (hI : parPathInv G₁ G₂ t₁ x)
     (f : List (Move S₁ X₁) × List (Move S₂ X₂) → K) :
     ((𝒫).pathLawFrom σP x).expect (f ∘ parHistPair) = (parSGFrontier G₁ G₂ σ₁ σ₂ x).expect f :=
-  parSG_pathLaw_expect_projPair G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hmatch hG₁ hG₂ hP hwe₁ hwe₂
+  parSG_pathLaw_expect_projPair G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hmatch hG₁ hG₂ hPrank hPmove hwe₁ hwe₂
     hti₁ he₁ hσP hσ₁ hσ₂ hpol₁ hpol₂ ((𝒫).rank x) x le_rfl hI f
 
 /-- **The complete product path law has the independent component path laws as its joint law.**
@@ -1615,7 +1635,9 @@ theorem parSG_pathLawFrom_expect_projPair (hmatch : EventGameForm.ParMatched G�
 * `[NoWait D]`, `[WaitWF D]`: the no-wait law and well-formed waiting laws
 * `G₁`, `G₂`, `μ`, `κ`, `fixed`, `t₁`, `τ₁`, `t₂`, `τ₂`: the data of the race product
 * `hmatch`: every owner of a component-2 draw is matched back to itself
-* `hG₁`, `hG₂`, `hP`: the component and product forms are well formed
+* `hG₁`, `hG₂`: the component forms are well formed
+* `hPrank`: the product rank law
+* `hPmove`: a charged product move exists at each nonterminal state
 * `hwe₁`, `hwe₂`: every component play ends with a waypoint move
 * `hti₁`, `he₁`: component 1's time is in its state and its times are event times
 * `σP`, `σ₁`, `σ₂`: state policies of the product and its components
@@ -1626,7 +1648,8 @@ theorem parSG_pathLawFrom_expect_projPair (hmatch : EventGameForm.ParMatched G�
 
 The result is equality of finite measures for the paired path projections and independent frontier. -/
 theorem parSG_pathLawFrom_map_projPair (hmatch : EventGameForm.ParMatched G₂ μ κ)
-    (hG₁ : G₁.WF) (hG₂ : G₂.WF) (hP : (𝒫).WF)
+    (hG₁ : G₁.WF) (hG₂ : G₂.WF) (hPrank : (𝒫).RankLaw)
+    (hPmove : parSGMoveExistence G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂)
     (hwe₁ : G₁.WaypointBeforeEnd) (hwe₂ : G₂.WaypointBeforeEnd)
     (hti₁ : G₁.TimeInState fixed t₁) (he₁ : G₁.EventTimes t₁ τ₁)
     {σP : StatePolicy (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂) K}
@@ -1640,8 +1663,8 @@ theorem parSG_pathLawFrom_map_projPair (hmatch : EventGameForm.ParMatched G₂ �
   apply parSG_toFinsupp_eq_of_expect_eq
   intro f
   rw [FinDist.expect_map]
-  exact parSG_pathLawFrom_expect_projPair G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hmatch hG₁ hG₂ hP
-    hwe₁ hwe₂ hti₁ he₁ hσP hσ₁ hσ₂ hpol₁ hpol₂ hI f
+  exact parSG_pathLawFrom_expect_projPair G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hmatch hG₁ hG₂
+    hPrank hPmove hwe₁ hwe₂ hti₁ he₁ hσP hσ₁ hσ₂ hpol₁ hpol₂ hI f
 
 /-- **From fresh starts, the product path law is the product of the component path laws.**
 
@@ -1652,7 +1675,9 @@ theorem parSG_pathLawFrom_map_projPair (hmatch : EventGameForm.ParMatched G₂ �
 * `[NoWait D]`, `[WaitWF D]`: the no-wait law and well-formed waiting laws
 * `G₁`, `G₂`, `μ`, `κ`, `fixed`, `t₁`, `τ₁`, `t₂`, `τ₂`: the data of the race product
 * `hmatch`: every owner of a component-2 draw is matched back to itself
-* `hG₁`, `hG₂`, `hP`: the component and product forms are well formed
+* `hG₁`, `hG₂`: the component forms are well formed
+* `hPrank`: the product rank law
+* `hPmove`: a charged product move exists at each nonterminal state
 * `hwe₁`, `hwe₂`: every component play ends with a waypoint move
 * `hti₁`, `he₁`: component 1's time is in its state and its times are event times
 * `σP`, `σ₁`, `σ₂`: state policies of the product and its components
@@ -1662,7 +1687,8 @@ theorem parSG_pathLawFrom_map_projPair (hmatch : EventGameForm.ParMatched G₂ �
 
 The result is equality of the joint path law and the product of component path laws. -/
 theorem parSG_pathLawFrom_map_projPair_fresh (hmatch : EventGameForm.ParMatched G₂ μ κ)
-    (hG₁ : G₁.WF) (hG₂ : G₂.WF) (hP : (𝒫).WF)
+    (hG₁ : G₁.WF) (hG₂ : G₂.WF) (hPrank : (𝒫).RankLaw)
+    (hPmove : parSGMoveExistence G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂)
     (hwe₁ : G₁.WaypointBeforeEnd) (hwe₂ : G₂.WaypointBeforeEnd)
     (hti₁ : G₁.TimeInState fixed t₁) (he₁ : G₁.EventTimes t₁ τ₁)
     {σP : StatePolicy (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂) K}
@@ -1675,8 +1701,50 @@ theorem parSG_pathLawFrom_map_projPair_fresh (hmatch : EventGameForm.ParMatched 
     (((𝒫).pathLawFrom σP (x₁, x₂, .fresh)).map parHistPair).toFinsupp =
       ((G₁.pathLawFrom σ₁ x₁).prod (G₂.pathLawFrom σ₂ x₂)).toFinsupp := by
   simpa [parSGFrontier, parPending₁, parPending₂, parHistSrc₁, parSGPathOptionFrom] using
-    parSG_pathLawFrom_map_projPair G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hmatch hG₁ hG₂ hP hwe₁ hwe₂
+    parSG_pathLawFrom_map_projPair G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hmatch hG₁ hG₂ hPrank hPmove hwe₁ hwe₂
       hti₁ he₁ hσP hσ₁ hσ₂ hpol₁ hpol₂ (parPathInv_fresh G₁ G₂ t₁ x₁ x₂)
+
+omit [WaitWF D] in
+/-- **Charged product paths are exactly complete histories, without product waiting-law WF.**
+
+* `S₁`, `S₂`: the signatures
+* `X₁`, `X₂`, `K`, `D`: the states, scalars and waiting laws
+* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field
+* `[DecidableEq X₁]`, `[DecidableEq X₂]`: decidable state equality
+* `[NoWait D]`: `D` has a law of no wait
+* `G₁`, `G₂`, `μ`, `κ`, `fixed`, `t₁`, `τ₁`, `t₂`, `τ₂`: the data of the race product
+* `hPrank`: the product rank law
+* `hPmove`: a charged product move exists at each nonterminal state
+* `σP`: the product state policy
+* `hσP`: it is a policy at the draws
+* `x`: the start state
+* `h`: a candidate history
+
+The result characterizes charged paths by history, terminal endpoint, and charged actions. -/
+theorem parSG_charges_pathLawFrom_iff (hPrank : (𝒫).RankLaw)
+    (hPmove : parSGMoveExistence G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂)
+    {σP : StatePolicy (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂) K}
+    (hσP : σP.IsPolicyAtDraws 𝒫) (x : ParState S₁ S₂ X₁ X₂)
+    (h : List (Move (GameSig.par S₁ S₂ κ) (ParState S₁ S₂ X₁ X₂))) :
+    ((𝒫).pathLawFrom σP x).Charges h ↔ (𝒫).IsHistory x h ∧
+      (𝒫).isTerminal (EventGameForm.endState x h) = true ∧
+      ∀ m ∈ h, (σP m.e m.y).Charges m.a := by
+  constructor
+  · intro hc
+    obtain ⟨hh, hend, hact⟩ := (𝒫).pathLaw_sound hσP.onMenu _ x h hc
+    refine ⟨hh, hend.elim id fun hl => ?_, hact⟩
+    have hr := (𝒫).rank_endState_add_length hPrank h x hh
+    cases hte : (𝒫).isTerminal (EventGameForm.endState x h) with
+    | true => rfl
+    | false =>
+      exfalso
+      obtain ⟨m, hm, hs⟩ := hPmove hσP hte
+      have := hPrank m hm
+      rw [hs] at this
+      omega
+  · rintro ⟨hh, hend, hact⟩
+    exact (𝒫).pathLaw_charges_of σP _ x h hh hend
+      ((𝒫).isHistory_length_le hPrank h x hh) hact
 
 end PathInvariant
 

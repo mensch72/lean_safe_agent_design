@@ -1,4 +1,5 @@
 import SafeAgents.Models.Domains.Parallel.Relations
+import SafeAgents.Power.Axioms.ParPathTime
 import Trial.Parallel.Clocks
 import Trial.Parallel.StuckEvent
 
@@ -198,7 +199,7 @@ policies, from a start pair with equal times (disproved: `not_parAStateAtProd`, 
 that ends a play in the middle of an event: the product is then terminal there and component 1 never
 moves again (counter-model in `Trial/Parallel/StuckEvent.lean`); the statement formerly named
 `parA_stateAt_prod`, unchanged; the repair, with every play of both components ending with a
-waypoint move, is `parA_stateAt_prod_of_waypointEnd`, open).
+waypoint move, is `parA_stateAt_prod_of_waypointEnd`, proved).
 
 It has no parameters.  The result is the proposition that quantifies over the original's
 arguments, in its order, with these roles:
@@ -260,11 +261,11 @@ every play of both components ends with a waypoint move (the repair of `ParAStat
 * `fixed`: the law in `D` of a fixed duration
 * `t₁`, `τ₁`: the times and event times of component 1
 * `t₂`, `τ₂`: the times and event times of component 2
-* `hμ`: `μ` and `κ` are a matching of the movers
+* `_hμ`: `μ` and `κ` are a matching of the movers
 * `hm`: every owner of a draw of `G₂` is matched back to itself
 * `hG₁`, `hG₂`: the two forms are well formed
 * `hwe₁`, `hwe₂`: every play of each form ends with a waypoint move (`WaypointBeforeEnd`)
-* `ht₁`, `ht₂`: the time is in the states of both forms (`TimeInState`)
+* `ht₁`, `_ht₂`: the time is in the states of both forms (`TimeInState`)
 * `he₁`, `he₂`: `t₁`, `τ₁` and `t₂`, `τ₂` are event times (`EventTimes`)
 * `π₁`, `π₂`: the profiles of the two components
 * `hπ₁`, `hπ₂`: both are policies
@@ -273,14 +274,12 @@ every play of both components ends with a waypoint move (the repair of `ParAStat
 * `T`: the common time
 
 The result is the equation of the law of the pair of component states at the time `T` on the
-product with the product of the laws `stateAt` of the components (open, `sorry`; the component
-history projections used by a path coupling are proved in
-`SafeAgents/Power/Axioms/ParPathProj.lean`, with fuel and phase helpers in
-`SafeAgents/Power/Axioms/ParPathLaw.lean`). -/
-theorem parA_stateAt_prod_of_waypointEnd (hμ : GameSig.IsMatching S₁ S₂ μ κ)
+product with the product of the laws `stateAt` of the components. It is a wrapper around
+`parSG_stateAt_prod_of_waypointEnd` in `SafeAgents/Power/Axioms/ParPathTime.lean`. -/
+theorem parA_stateAt_prod_of_waypointEnd (_hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : EventGameForm.ParMatched G₂ μ κ) (hG₁ : G₁.WF) (hG₂ : G₂.WF)
     (hwe₁ : G₁.WaypointBeforeEnd) (hwe₂ : G₂.WaypointBeforeEnd)
-    (ht₁ : G₁.TimeInState fixed t₁) (ht₂ : G₂.TimeInState fixed t₂)
+    (ht₁ : G₁.TimeInState fixed t₁) (_ht₂ : G₂.TimeInState fixed t₂)
     (he₁ : G₁.EventTimes t₁ τ₁) (he₂ : G₂.EventTimes t₂ τ₂) {π₁ : Profile S₁ K}
     {π₂ : Profile S₂ K} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy) {x₁ : X₁} {x₂ : X₂}
     (hx : t₁ x₁ = t₂ x₂) (T : K) :
@@ -288,12 +287,46 @@ theorem parA_stateAt_prod_of_waypointEnd (hμ : GameSig.IsMatching S₁ S₂ μ 
         ((G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).lift (Profile.par S₁ S₂ κ π₁ π₂))
         (x₁, x₂, .fresh)).map fun x => (x.1, x.2.1)).toFinsupp
       = ((G₁.stateAt t₁ T (G₁.lift π₁) x₁).prod (G₂.stateAt t₂ T (G₂.lift π₂) x₂)).toFinsupp := by
-  sorry
+  have hPrank := EventGameForm.parA_rankLaw G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hm hG₁.rank_lt hG₂.rank_lt
+  have hPmove : parSGMoveExistence G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ := by
+    intro σP hσP x ht
+    exact parSG_exists_move G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hG₁ hG₂ hm hσP ht
+  have hσ₁ : (G₁.lift π₁).IsPolicyAtDraws G₁ :=
+    ⟨fun e y a ha => hπ₁.onMenu e _ a ha, fun _ p _ hne => hπ₁.prob p.1 _ hne⟩
+  have hσ₂ : (G₂.lift π₂).IsPolicyAtDraws G₂ :=
+    ⟨fun e y a ha => hπ₂.onMenu e _ a ha, fun _ p _ hne => hπ₂.prob p.1 _ hne⟩
+  have hpol₁ : ∀ e y, (G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).lift
+      (Profile.par S₁ S₂ κ π₁ π₂) (Sum.inl e) y = ((G₁.lift π₁) e y.1).map Sum.inl := by
+    intro e y
+    rfl
+  have hpol₂ : ∀ e y, μ (κ (S₂.owner e)) = S₂.owner e →
+      (G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).lift (Profile.par S₁ S₂ κ π₁ π₂) (Sum.inr e) y
+        = ((G₂.lift π₂) e y.2.1).map Sum.inr := by
+    intro e y he
+    simp only [EventGameForm.lift, EventGameForm.infoAt, EventGameForm.parA, Profile.par, GameSig.par]
+    rw [he]
+  have hσP : ((G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).lift
+      (Profile.par S₁ S₂ κ π₁ π₂)).IsPolicyAtDraws
+      (G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂) := by
+    refine ⟨parSG_lift_par_onMenu G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hπ₁.onMenu hπ₂.onMenu, ?_⟩
+    rintro x ⟨e | e, y⟩ hp hne
+    · rw [hpol₁]
+      obtain ⟨z, hz⟩ : ∃ z, (G₁.pre z).Charges (e, y.1) := by
+        rcases parSG_pre_charges G₁ G₂ t₁ τ₁ τ₂ hp with ⟨e₁, z₁, he, hz⟩ | ⟨e₂, z₂, he, -⟩
+        · cases he
+          exact ⟨z₁, hz⟩
+        · cases he
+      exact (hσ₁.prob z (e, y.1) hz (hG₁.menu_ok z _ hz).1).map _
+    · obtain ⟨z, hz⟩ := parSG_pre_charges_inr G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hp
+      rw [hpol₂ e y (hm z (e, y.2.1) hz)]
+      exact (hσ₂.prob z (e, y.2.1) hz (hG₂.menu_ok z _ hz).1).map _
+  exact parSG_stateAt_prod_of_waypointEnd G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂
+    hm hG₁ hG₂ hPrank hPmove hwe₁ hwe₂ ht₁ he₁ he₂ hσP hσ₁ hσ₂ hpol₁ hpol₂ hx T
 
 /-- **(c2′) the joint law at finitely many common times is the product** of the components'
 joint laws (disproved: `not_parAStatesAtProd`, with the counter-model of `not_parAStateAtProd`;
 the statement formerly named `parA_statesAt_prod`, unchanged; the repair, with every play of both
-components ending with a waypoint move, is `parA_statesAt_prod_of_waypointEnd`, open).
+components ending with a waypoint move, is `parA_statesAt_prod_of_waypointEnd`, proved).
 
 It has no parameters.  The result is the proposition that quantifies over the original's
 arguments, in its order, with these roles:
@@ -357,11 +390,11 @@ of `ParAStatesAtProd`)
 * `fixed`: the law in `D` of a fixed duration
 * `t₁`, `τ₁`: the times and event times of component 1
 * `t₂`, `τ₂`: the times and event times of component 2
-* `hμ`: `μ` and `κ` are a matching of the movers
+* `_hμ`: `μ` and `κ` are a matching of the movers
 * `hm`: every owner of a draw of `G₂` is matched back to itself
 * `hG₁`, `hG₂`: the two forms are well formed
 * `hwe₁`, `hwe₂`: every play of each form ends with a waypoint move (`WaypointBeforeEnd`)
-* `ht₁`, `ht₂`: the time is in the states of both forms (`TimeInState`)
+* `ht₁`, `_ht₂`: the time is in the states of both forms (`TimeInState`)
 * `he₁`, `he₂`: `t₁`, `τ₁` and `t₂`, `τ₂` are event times (`EventTimes`)
 * `π₁`, `π₂`: the profiles of the two components
 * `hπ₁`, `hπ₂`: both are policies
@@ -370,14 +403,12 @@ of `ParAStatesAtProd`)
 * `Ts`: the common times
 
 The result is the equation of the joint law of the pairs of component states at the times `Ts`
-on the product with the product of the joint laws `statesAt`, zipped (open, `sorry`; the component
-history projections used by a path coupling are proved in
-`SafeAgents/Power/Axioms/ParPathProj.lean`, with fuel and phase helpers in
-`SafeAgents/Power/Axioms/ParPathLaw.lean`). -/
-theorem parA_statesAt_prod_of_waypointEnd (hμ : GameSig.IsMatching S₁ S₂ μ κ)
+on the product with the product of the joint laws `statesAt`, zipped. It is a wrapper around
+`parSG_statesAt_prod_of_waypointEnd` in `SafeAgents/Power/Axioms/ParPathTime.lean`. -/
+theorem parA_statesAt_prod_of_waypointEnd (_hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : EventGameForm.ParMatched G₂ μ κ) (hG₁ : G₁.WF) (hG₂ : G₂.WF)
     (hwe₁ : G₁.WaypointBeforeEnd) (hwe₂ : G₂.WaypointBeforeEnd)
-    (ht₁ : G₁.TimeInState fixed t₁) (ht₂ : G₂.TimeInState fixed t₂)
+    (ht₁ : G₁.TimeInState fixed t₁) (_ht₂ : G₂.TimeInState fixed t₂)
     (he₁ : G₁.EventTimes t₁ τ₁) (he₂ : G₂.EventTimes t₂ τ₂) {π₁ : Profile S₁ K}
     {π₂ : Profile S₂ K} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy) {x₁ : X₁} {x₂ : X₂}
     (hx : t₁ x₁ = t₂ x₂) (Ts : List K) :
@@ -386,7 +417,41 @@ theorem parA_statesAt_prod_of_waypointEnd (hμ : GameSig.IsMatching S₁ S₂ μ
         (x₁, x₂, .fresh)).map fun l => l.map fun x => (x.1, x.2.1)).toFinsupp
       = (((G₁.statesAt t₁ Ts (G₁.lift π₁) x₁).prod (G₂.statesAt t₂ Ts (G₂.lift π₂) x₂)).map
           fun p => p.1.zip p.2).toFinsupp := by
-  sorry
+  have hPrank := EventGameForm.parA_rankLaw G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hm hG₁.rank_lt hG₂.rank_lt
+  have hPmove : parSGMoveExistence G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ := by
+    intro σP hσP x ht
+    exact parSG_exists_move G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hG₁ hG₂ hm hσP ht
+  have hσ₁ : (G₁.lift π₁).IsPolicyAtDraws G₁ :=
+    ⟨fun e y a ha => hπ₁.onMenu e _ a ha, fun _ p _ hne => hπ₁.prob p.1 _ hne⟩
+  have hσ₂ : (G₂.lift π₂).IsPolicyAtDraws G₂ :=
+    ⟨fun e y a ha => hπ₂.onMenu e _ a ha, fun _ p _ hne => hπ₂.prob p.1 _ hne⟩
+  have hpol₁ : ∀ e y, (G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).lift
+      (Profile.par S₁ S₂ κ π₁ π₂) (Sum.inl e) y = ((G₁.lift π₁) e y.1).map Sum.inl := by
+    intro e y
+    rfl
+  have hpol₂ : ∀ e y, μ (κ (S₂.owner e)) = S₂.owner e →
+      (G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).lift (Profile.par S₁ S₂ κ π₁ π₂) (Sum.inr e) y
+        = ((G₂.lift π₂) e y.2.1).map Sum.inr := by
+    intro e y he
+    simp only [EventGameForm.lift, EventGameForm.infoAt, EventGameForm.parA, Profile.par, GameSig.par]
+    rw [he]
+  have hσP : ((G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂).lift
+      (Profile.par S₁ S₂ κ π₁ π₂)).IsPolicyAtDraws
+      (G₁.parA G₂ μ κ fixed t₁ τ₁ t₂ τ₂) := by
+    refine ⟨parSG_lift_par_onMenu G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hπ₁.onMenu hπ₂.onMenu, ?_⟩
+    rintro x ⟨e | e, y⟩ hp hne
+    · rw [hpol₁]
+      obtain ⟨z, hz⟩ : ∃ z, (G₁.pre z).Charges (e, y.1) := by
+        rcases parSG_pre_charges G₁ G₂ t₁ τ₁ τ₂ hp with ⟨e₁, z₁, he, hz⟩ | ⟨e₂, z₂, he, -⟩
+        · cases he
+          exact ⟨z₁, hz⟩
+        · cases he
+      exact (hσ₁.prob z (e, y.1) hz (hG₁.menu_ok z _ hz).1).map _
+    · obtain ⟨z, hz⟩ := parSG_pre_charges_inr G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂ hp
+      rw [hpol₂ e y (hm z (e, y.2.1) hz)]
+      exact (hσ₂.prob z (e, y.2.1) hz (hG₂.menu_ok z _ hz).1).map _
+  exact parSG_statesAt_prod_of_waypointEnd G₁ G₂ μ κ fixed t₁ τ₁ t₂ τ₂
+    hm hG₁ hG₂ hPrank hPmove hwe₁ hwe₂ ht₁ he₁ he₂ hσP hσ₁ hσ₂ hpol₁ hpol₂ hx Ts
 
 end Sampling
 

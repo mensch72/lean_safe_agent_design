@@ -228,7 +228,7 @@ components are well formed (a helper of this file).
 * `x`: the product state
 
 The result is that `parPre G₁ G₂ t₁ τ₁ τ₂ x` is a probability or empty. -/
-private theorem parSG_parPre_isProb_or_nil [IsOrderedRing K] [WaitWF D] (hG₁ : G₁.WF)
+theorem parSG_parPre_isProb_or_nil [IsOrderedRing K] [WaitWF D] (hG₁ : G₁.WF)
     (hG₂ : G₂.WF) (x : ParState S₁ S₂ X₁ X₂) :
     (parPre G₁ G₂ t₁ τ₁ τ₂ x).IsProb ∨ (parPre G₁ G₂ t₁ τ₁ τ₂ x).entries = [] := by
   obtain ⟨x₁, x₂, φ⟩ := x

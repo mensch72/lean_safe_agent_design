@@ -1183,3 +1183,16 @@ specialization proves that the paired component-history projection of the produc
 exactly the product of the two component path laws. The original `stateAt` and `statesAt` repairs
 remain open: mapping this independence through `lastWaypointBy` requires a separate invariant
 relating component and product times.
+
+
+**Status (21 December 2026, wave 11, S3SG round 7 (b), sampling repairs proved).**
+`ParPathTime.lean` completes the product-time argument. `parTimeGuard` and `parSampleInv` are
+preserved by every product move. A completed joint block has exactly one component-1 waypoint,
+whose landing is stored in `jointMid` or `joint₂`; incomplete trailing joint blocks are trimmed
+until completion. Resting-state lemmas identify each displayed component state with its last
+waypoint at every time at or after its state time. These facts yield
+`parHistPair_lastWaypoint_terminal` and, by expectation congruence over charged terminal paths,
+`parSG_stateAt_prod_of_waypointEnd` and `parSG_statesAt_prod_of_waypointEnd`. The original Trial
+claims are now proved wrappers, so only the original capability repair and round 7 (c) remain
+open here. The path-law API assumes only product `RankLaw` and `parSGMoveExistence`, not product
+`WF`; the latter is proved from component `WF` by `parSG_exists_move`.

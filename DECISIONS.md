@@ -3304,6 +3304,18 @@ the finite-fuel induction using invariant preservation. Its `toFinsupp` corollar
 laws from fresh starts. This proves independence of complete paths, not yet the waypoint-based
 `stateAt`/`statesAt` equalities; those need the separate product-time and last-waypoint analysis.
 
+**Wave 11, S3SG round 7 (b), 21 December 2026: both sampling repairs are proved.**
+`ParPathTime.lean` preserves a product sampling invariant, identifies the unique component-1
+waypoint of a completed joint block, and proves that resting states are their own last waypoints.
+`parHistPair_lastWaypoint_terminal` then identifies the product and component last-waypoint pairs.
+Mapping the fresh joint path law through this function proves
+`parSG_stateAt_prod_of_waypointEnd` and `parSG_statesAt_prod_of_waypointEnd`; the original Trial
+claims are thin wrappers around them. The original statement has component but not product `WF`,
+so the path-law API now takes only product `RankLaw` and `parSGMoveExistence`.
+`parSG_moveLaw_isProb` and `parSG_exists_move` prove the latter from the component forms, using
+`parSG_parPre_isProb_or_nil` (now public). No waiting-law well-formedness hypothesis is added.
+The original capability repair and round 7 (c) remain open.
+
 ### Ruling 113. Commit and push at least every 15 minutes during work, with HANDOVER current
 
 Ruled on 19 December 2026. The user: "new rule: at least every 15 minutes during work you MUST
