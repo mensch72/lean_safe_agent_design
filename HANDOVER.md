@@ -15,9 +15,10 @@ Keep this file current: update it whenever the state changes, and push.
   is already in its goal, where the candidate value falls from `1 * O₂` to `χΔ * Γ₁`. This is a
   limitation of the candidate sub-solution, not a counter-model to the original capability bound;
   the original claims stay open beside the repaired variant. The five non-race steps are proved
-  in the new 190-line `ParPairSteps.lean` and pass `scripts/check.sh`; private backup `8d90c58`.
-  Next: the race step (`fresh`, `pend₁`, `pend₂`) and `ParPairCap`. Nothing of S3SG is imported
-  by `SafeAgents/Power.lean` yet.
+  in the new 190-line `ParPairSteps.lean`; `ParPairRace.lean` proves nonnegativity and the step at
+  `fresh`, `pend₁` and `pend₂`, including all empty-law and event-time cases. Both files pass
+  `scripts/check.sh`; private backup `98f5609`. Next: `ParPairCap`, fresh-state initialization and
+  the product unit-weight property. Nothing of S3SG is imported by `SafeAgents/Power.lean` yet.
 - **21 December 2026: S3SH round 8 (a) merged after GATE-OK (`bfc2ea7`).** Five new library
   modules, `PaperGAC`, `LevelCSelectionForms`, `LevelCEndClaims`, `SMFirstIPPowClaim` and
   `I6VerdictsClaim`, contain the fully proved closure of the I6 claims; their trial copies are
@@ -94,10 +95,11 @@ Keep this file current: update it whenever the state changes, and push.
   `python3 scripts/check_sources.py`; the results are in the wave-11 bullet below and in
   `notes/phase-a-g-semimarkov.md`, Section 1.
 - **Work in progress outside the public repository:**
-  - S3SG, round 7, part (a): `ParPairComp.lean`, `ParPairMoves.lean`, `ParPairV.lean` (library
-    files in `SafeAgents/Power/Axioms/`; they compile, are not imported yet), now with L1
-    `parSG_pr_draw_in₁` compiled and checked, in private `drafts/task-s3sg/wip/round7/` at
-    `ca3fb08`. A fresh clone lacks them: copy them in before resuming.
+  - S3SG, round 7, part (a): `ParPairComp.lean`, `ParPairMoves.lean`, `ParPairV.lean`,
+    `ParPairDraws.lean`, `ParPairSteps.lean` and `ParPairRace.lean` (library files in
+    `SafeAgents/Power/Axioms/`; they compile, are not imported yet), in private
+    `drafts/task-s3sg/wip/round7/` at `98f5609`. A fresh clone lacks them: copy them in before
+    resuming.
   - S3SE: round 8 done and merged; round 9 proposed, not started.
 - **The open rounds** (ruling 112; details in `wave11-next-rounds.md`):
   - S3SG, round 7: (a) `parA_pair_ge_of_carrier(')` with a division-free form of the discounted
