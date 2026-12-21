@@ -10,6 +10,15 @@ Keep this file current: update it whenever the state changes, and push.
   Use lightweight agents for independent triage. After roughly two or three elaboration failures,
   simplify the proof design or inspect exact signatures instead of continuing tactical patches.
   Full gates remain for public Lean migrations, not intermediate development.
+- **21 December 2026: joint path-law independence merged after GATE-OK (`7c2202a`).**
+  `ParPathLaw.lean` now proves the pending-draw frontier recurrence in every phase and the
+  finite-fuel induction `parSG_pathLaw_expect_projPair`. `parSG_pathLawFrom_map_projPair` gives
+  the complete joint path-law identity, and `parSG_pathLawFrom_map_projPair_fresh` specializes it
+  to exactly the product of the two component path laws from fresh starts. The remaining
+  `stateAt`/`statesAt` repairs require a separate product-time and last-waypoint invariant; both
+  sampling claims remain open. Gate: 12701 `SafeAgents`, 3817 `Trial` declarations, standard
+  axioms only; `check_cites` ok (121 citations in 45 documents), `check_sources` ok (226 files),
+  argument docs 0 of 1059 missing and 0 misfit. Final private backup `a74bdd1`.
 - **21 December 2026: projected path recursion merged after GATE-OK (`b9807c1`).**
   `parPathInv_endState_of_isHistory` and `parPathInv_endState_of_pathLaw_charges` extend the phase
   invariant to all product-history and charged-path endpoints. `parMove₁` and `parHist₁_cons`
