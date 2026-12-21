@@ -10,13 +10,15 @@ Keep this file current: update it whenever the state changes, and push.
   Use lightweight agents for independent triage. After roughly two or three elaboration failures,
   simplify the proof design or inspect exact signatures instead of continuing tactical patches.
   Full gates remain for public Lean migrations, not intermediate development.
-- **21 December 2026: path-law helpers compile in `ParPathLaw.lean` (161 lines).**
-  `parSG_pathLaw_toFinsupp_of_rank_le` proves extra fuel above rank does not change
-  `pathLaw.toFinsupp`; `parSG_rank_histSrc₁_le` and `parSG_rank_right_le` give component/product
-  rank bounds; `parSG_race_isEmpty` characterizes empty races; `parPathInv` records phase guards
-  and `parPathInv_fresh` its initial witness. A first terminal-characterization attempt was removed
-  after repeated dependent-type failures; it needs a different formulation, not more tactical
-  patching. Focused checks are clean. Next: terminal handling in the marginal path-law induction.
+- **21 December 2026: path-law helpers merged after GATE-OK (`2c850ad`).**
+  `ParPathLaw.lean` proves extra-fuel stabilization for `pathLaw.toFinsupp`, component/product
+  rank bounds, the empty-race characterization, and the phase-guard invariant with its fresh
+  witness. These are the bookkeeping lemmas for the marginal path-law induction. A first
+  terminal-characterization attempt was removed after repeated dependent-type failures; terminal
+  handling and both sampling claims remain open. Gate: 12555 `SafeAgents`, 3817 `Trial`
+  declarations, standard axioms only; `check_cites` ok (121 citations in 45 documents),
+  `check_sources` ok (226 files), argument docs 0 of 69 missing and 0 misfit. Private backup
+  `9e87098`.
 - **21 December 2026: component history projections merged after GATE-OK (`52fe26e`).**
   `ParPathProj.lean` proves `parHistSrc₁_eq_self`, `parHistSrc₁_eq_new_of_pre_joint₂`,
   `parHist₁_isHistory`, and `parHist₂_isHistory`: the existing product-history projections are
@@ -128,7 +130,7 @@ Keep this file current: update it whenever the state changes, and push.
   `brief-s3sh.md`, and `wave11-next-rounds.md` with the open rounds and the rules sent with each
   round) and the private progress files `drafts/task-s3se/`, `task-s3sg/`, `task-s3sh/`
   (`PROGRESS.md`, `wip/roundN/`).
-- **Latest gated library commit** `52fe26e`. Every round up to it is merged, through
+- **Latest gated library commit** `2c850ad`. Every round up to it is merged, through
   `scripts/gate.sh`,
   `python3 scripts/check_cites.py --lib SafeAgents --lib Trial` and
   `python3 scripts/check_sources.py`; the results are in the wave-11 bullet below and in
