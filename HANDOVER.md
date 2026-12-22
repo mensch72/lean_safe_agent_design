@@ -10,7 +10,7 @@ Keep this file current: update it whenever the state changes, and push.
   Use lightweight agents for independent triage. After roughly two or three elaboration failures,
   simplify the proof design or inspect exact signatures instead of continuing tactical patches.
   Full gates remain for public Lean migrations, not intermediate development.
-- **22 December 2026: CIRL `utilValue_eq_pathLaw` merged after GATE-OK.** The utility value is
+- **22 December 2026: CIRL `utilValue_eq_pathLaw` merged after GATE-OK (`4b8adf6`).** The utility value is
   the expectation of `histSum` under `pathLawFrom`, by induction on any path-law fuel at least the
   start rank. The statement's `Semiring` assumption was repaired to `CommSemiring`, which the
   Fubini step needs; the trivial semiring is handled separately. The file has no `sorry`, and the
