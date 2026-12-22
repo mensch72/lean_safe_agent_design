@@ -1024,7 +1024,10 @@ apart (`terminalPP`) is 0 at `x 0` and 1 at `z`. With P at the end state added,
 `SMInstPathStepEndClaim` is equivalent to the exposure of every age of every play by some split
 (`SMSplitExposure`, `smInstPathStepEndClaim_iff`). Both are now proved in
 `SafeAgents/Power/Axioms/SMSplitExposure.lean`: the explicit refinement of every straddling event
-exposes each age, and the equivalence gives the path claim. With the exposure assumed directly,
+exposes each age, and the equivalence gives the path claim. This proves the current existential
+`SplitOf` formulation. The split uses a universal unit-weight goal record, and `SplitOf` does not
+couple its humans' goals to the original ones; a stronger intended formulation with that coupling
+is not established by this construction. With the exposure assumed directly,
 the path claim was already available as `SMInstPathStepExposed` (`smInstPathStepExposed`). Library
 `SafeAgents/Power/Axioms/SMInstSums.lean`: the two readings of the end are `instSum` (`ln(1/γ)
 ∫_0^∞`, the end weight `1/(1 − γ)`) and `instEndSum` (`ln(1/γ)/(1 − γ) ∫_0^(D+1)`, the end value

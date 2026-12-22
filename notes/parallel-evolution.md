@@ -1217,4 +1217,8 @@ original assumptions. A sub-move with well-formed `WaitPiece.cut 2 1 (1/2)` is f
 zero-duration waypoint; component 2 is terminal and already in its goal. Its discount at rate 1
 is `4/3 − (2/3)e⁻¹ > 1`, but product GAC is at most 1. Thus waypoint-ending alone cannot repair
 the pair-capability bound. The strengthened theorem with no sub-move waits and waypoint goal
-entry remains valid. This settles the last open item of round 7.
+entry remains valid. This settles the last open item of round 7 **under the current `WF`
+definitions**. The counterexample essentially uses the fact that `WF` does not bound wait
+discounts by 1: a unit-discount domain excludes `badWait`, and the disproof says nothing about
+the claim restricted to that stronger domain. Whether `WF` itself should impose that bound is a
+separate model-design question.

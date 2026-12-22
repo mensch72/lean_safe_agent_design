@@ -10,6 +10,15 @@ Keep this file current: update it whenever the state changes, and push.
   Use lightweight agents for independent triage. After roughly two or three elaboration failures,
   simplify the proof design or inspect exact signatures instead of continuing tactical patches.
   Full gates remain for public Lean migrations, not intermediate development.
+- **22 December 2026: reviewer qualifications and module-size refactor in progress.** The
+  original capability disproof is valid under current `WF`, but its `badWait` has discount above
+  1 and would be excluded by a stronger unit-discount domain; whether `WF` should impose that
+  bound is a model-design question. Split exposure proves the current existential `SplitOf`
+  claim using a universal unit-weight goal record, not a stronger coupling of split and original
+  human goals. Both qualifications are now explicit in the source and notes. Mechanical import
+  chain refactors are bringing `ParPathTime`, `ParSyncRound`, and `SMSplitExposure` under 900
+  lines per file without changing declarations; the generated `DecidableEq` doc gaps are being
+  removed. Focused checks and one migration gate will follow.
 - **22 December 2026: CIRL `utilValue_eq_pathLaw` merged after GATE-OK (`4b8adf6`).** The utility value is
   the expectation of `histSum` under `pathLawFrom`, by induction on any path-law fuel at least the
   start rank. The statement's `Semiring` assumption was repaired to `CommSemiring`, which the

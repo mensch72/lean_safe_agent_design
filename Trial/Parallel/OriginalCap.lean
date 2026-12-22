@@ -14,6 +14,11 @@ discount is greater than `1`.
 The first component has one sub-move followed by a zero-duration waypoint.  The second component
 is terminal and already in its goal.  Thus the product capability is at most `1`, whereas the
 first component's capability is the discount of the sub-move, which is greater than `1`.
+
+**Scope of the verdict.** The counterexample depends essentially on `WF` permitting a wait whose
+discount exceeds `1`. A domain that explicitly requires all wait discounts to lie in `[0,1]`
+excludes `badWait`; the disproof does not refute the claim restricted to that stronger domain.
+Whether that bound belongs in `WF` is a model-design question, not a consequence of this file.
 -/
 
 namespace SafeAgents

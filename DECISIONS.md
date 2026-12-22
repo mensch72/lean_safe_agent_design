@@ -3332,7 +3332,9 @@ is terminal and already in its goal. At rate 1 the discarded sub-move discount i
 `4/3 − (2/3)e⁻¹ > 1`, while product GAC is at most 1. Persistence does close the former
 `henter` branch and sub-move weights in `[0,1]` are safe; the original assumptions impose no such
 upper bound. The strengthened theorem with no sub-move waits and waypoint goal entry remains
-proved. Round 7 is now fully settled.
+proved. Round 7 is now fully settled under the current definitions. The counterexample does not
+address a stronger unit-discount domain: `badWait` would be excluded there. Whether `WF` should
+require discounts in `[0,1]` remains a model-design question.
 
 ### Ruling 113. Commit and push at least every 15 minutes during work, with HANDOVER current
 
@@ -3366,7 +3368,10 @@ Thus `SMSplitExposure.smSplitExposure` proves `SMSplitExposure`, and
 `SMSplitExposure.smInstPathStepEndClaim` follows by `smInstPathStepEndClaim_iff`. Both claim
 statements and the equivalence moved from the trial without a change of statement. The three
 first-theorem claims in `Trial/Power/SMInstClaims.lean` remain open: exposure removes their split
-obstruction, but does not by itself derive their trajectory-value forms.
+obstruction, but does not by itself derive their trajectory-value forms. The construction uses a
+universal unit-weight goal record because `SplitOf` does not couple split humans' goals to the
+original ones. It therefore proves the current existential claim, not a stronger intended claim
+with such a coupling; strengthening `SplitOf` would require a new construction.
 
 **CIRL utility path law (22 December 2026): proved with commutative scalars.**
 `Trial/CIRL/Utility.lean` now proves `utilValue_eq_pathLaw`: the utility value is the expectation
