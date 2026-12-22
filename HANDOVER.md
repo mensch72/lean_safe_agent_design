@@ -11,10 +11,13 @@ Keep this file current: update it whenever the state changes, and push.
   simplify the proof design or inspect exact signatures instead of continuing tactical patches.
   Full gates remain for public Lean migrations, not intermediate development.
 - **22 December 2026: follow-up investigations; no unresolved WIP in the public tree.**
-  S3SE split-exposure infrastructure is validated privately, but the remaining `SplitOf`
-  path-law induction over doubled rank/fuel is unproved; private backup `1425174`.
+  S3SE now proves `split_pathLawFrom_project` and `startTimes_project` privately, including
+  deterministic second-half removal through `FinDist.bind`; `split_startTimesLaw` still needs two
+  extensional map equalities at lines 1006 and 1019. Private backup `7b60495`.
   S3SH I6a proves `one_scale_mul` and `one_scale_does_not_force_power`, but no proof or
-  counter-model of `FindingI6aPowerWCCDtEndMono`; private backup `10dd2d7`. SMZ2/TickZ2 have
+  counter-model of `FindingI6aPowerWCCDtEndMono`; the strict-mono attempt additionally shows the
+  log-periodic candidate satisfies the sure-wait scale law but all-scale order preservation would
+  force a power form. Private backups `10dd2d7` and `620bfbe`. SMZ2/TickZ2 have
   negative-power and strict-concavity lemmas, but lack the M13 product sum forms and multiplicative
   pair profiles; private backup `d4580f0`. Next concrete action: the `SplitOf` projection/path-law
   identity, or a counter-model satisfying the I6a strict-monotonicity hypothesis.
