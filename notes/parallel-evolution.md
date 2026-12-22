@@ -1196,3 +1196,16 @@ waypoint at every time at or after its state time. These facts yield
 claims are now proved wrappers, so only the original capability repair and round 7 (c) remain
 open here. The path-law API assumes only product `RankLaw` and `parSGMoveExistence`, not product
 `WF`; the latter is proved from component `WF` by `parSG_exists_move`.
+
+
+**Status (22 December 2026, wave 11, S3SG round 7 (c), synchronous round and GAC).**
+`ParSyncRound.lean` proves `parA_nextWaypointAt_fresh_of_round`: from a fresh equal-horizon round
+start, the weighted first-waypoint kernel of `parA` is the product of the component waypoint
+kernels, mapped to the fresh phase. Its fresh, `joint₁`, `jointMid`, and `joint₂` recurrences run
+the two parts of a joint event separately. `parA_sync_round_of_round` identifies this with the
+synchronous product using the unit-weight independence theorem and waypoint weight scaling.
+`ParRoundGac.lean` supplies the generic next-waypoint and terminal GAC recurrences, proves that
+every charged synchronous next-waypoint landing starts both rounds with equal horizons and lower
+rank, and derives `parA_sync_gac_of_round` by induction on the sum of component ranks. The two
+original Trial theorems are thin wrappers; round 7 (c) is complete. Only the original capability
+repair of round 7 (b) remains open in `Relations.lean`.

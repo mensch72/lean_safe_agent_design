@@ -3136,8 +3136,7 @@ which the race product drops: `parA_gac_decided_of_waypointEnd` is false
 (`Trial/Parallel/SubMoveWait.lean`), repaired by `parA_gac_decided_of_subNoWait` (no wait inside an
 event of component 1; proved, `ParDecidedGac.lean`). Open: `parA_pair_ge_of_carrier(')`,
 `parA_weak_of_persistent_of_waypointEnd(')`, `parA_stateAt_prod_of_waypointEnd`,
-`parA_statesAt_prod_of_waypointEnd`, `parA_gac_pair_ge_of_waypointEnd`, `parA_sync_round`,
-`parA_sync_gac`.
+`parA_statesAt_prod_of_waypointEnd`, `parA_gac_pair_ge_of_waypointEnd`.
 
 **Wave 11, S3SH round 6 (18 December 2026): the operations of the level C keep admissibility;
 the (C01) sum forms are not empty.** The five statements that the delay, the risk of failure and
@@ -3314,7 +3313,16 @@ claims are thin wrappers around them. The original statement has component but n
 so the path-law API now takes only product `RankLaw` and `parSGMoveExistence`.
 `parSG_moveLaw_isProb` and `parSG_exists_move` prove the latter from the component forms, using
 `parSG_parPre_isProb_or_nil` (now public). No waiting-law well-formedness hypothesis is added.
-The original capability repair and round 7 (c) remain open.
+The original capability repair and round 7 (c) remain open at that point.
+
+**Wave 11, S3SG round 7 (c), 22 December 2026: the synchronous round and GAC claims are proved.**
+`ParSyncRound.lean` proves `parA_nextWaypointAt_fresh_of_round` by a direct pending-draw
+round-block induction, and `parA_sync_round_of_round` by scaling the unit-weight waypoint kernel.
+`ParRoundGac.lean` proves the next-waypoint and terminal recurrences for GAC, characterizes every
+charged synchronous next-waypoint landing by round starts, equal horizons, and lower rank, then
+derives `parA_sync_gac_of_round` by strong induction on the sum of component ranks. The original
+Trial claims are thin wrappers. Round 7 (b) and (c) are now complete; the original capability
+repair `parA_gac_pair_ge_of_waypointEnd` remains open.
 
 ### Ruling 113. Commit and push at least every 15 minutes during work, with HANDOVER current
 

@@ -178,6 +178,8 @@ import SafeAgents.Power.Axioms.ParRelationsCap
 import SafeAgents.Power.Axioms.ParPathProj
 import SafeAgents.Power.Axioms.ParPathLaw
 import SafeAgents.Power.Axioms.ParPathTime
+import SafeAgents.Power.Axioms.ParSyncRound
+import SafeAgents.Power.Axioms.ParRoundGac
 import SafeAgents.Power.Axioms.SMScaledReal
 import SafeAgents.Power.Axioms.TickScaledReal
 import SafeAgents.Power.Axioms.SMPowMonoScale

@@ -1,5 +1,7 @@
 import SafeAgents.Models.Domains.Parallel.Relations
 import SafeAgents.Power.Axioms.ParPathTime
+import SafeAgents.Power.Axioms.ParSyncRound
+import SafeAgents.Power.Axioms.ParRoundGac
 import Trial.Parallel.Clocks
 import Trial.Parallel.StuckEvent
 
@@ -26,8 +28,8 @@ of the product is one joint event of a round of each component, and only its end
 
 * Proved: `IsRound.timeInState`, `IsRound.eventTimes` (a member of the Round domain with a horizon
   has the time in the state and event times).
-* Stated, without proof: `parA_sync_round` ((c1): one event of the product is one round of the
-  synchronous product), `parA_sync_gac` ((c1′): the capabilities of pairs of reach goals agree).
+* Proved: `parA_sync_round` ((c1): one event of the product is one round of the synchronous
+  product), `parA_sync_gac` ((c1′): the capabilities of pairs of reach goals agree).
 * **False as stated** (ruling 112, wave 11): the statements formerly named `parA_stateAt_prod`,
   `parA_statesAt_prod` ((c2), (c2′): the law at common times under product policies is the product
   of the components' laws), `parA_gac_pair_ge` ((PE1) on `parA`, over ℝ) and `parA_gac_decided`
@@ -96,7 +98,7 @@ synchronous product (ruling 55: the two rounds form one joint event)
 
 The result is the equation of the kernel of the waypoint chain (`nextWaypointAt`) of the
 product `parA` at `(x₁, x₂, fresh)` with the image of that of the synchronous product
-`syncProd` at `(x₁, x₂)` (open, `sorry`). -/
+`syncProd` at `(x₁, x₂)`. -/
 theorem parA_sync_round (h₁ : IsRound W₁ H₁ r₁ humans₁ stage₁)
     (h₂ : IsRound W₂ H₂ r₂ humans₂ stage₂) (hn : humans₁.length = humans₂.length)
     (hμ : GameSig.IsMatching S₁ S₂ μ κ)
@@ -120,7 +122,7 @@ theorem parA_sync_round (h₁ : IsRound W₁ H₁ r₁ humans₁ stage₁)
             ((W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂).lift
               (π₁.prod π₂))
             (x₁, x₂)) := by
-  sorry
+  exact parA_sync_round_of_round h₁ h₂ hn hμ ho hm hT₁ hT₂ hπ₁ hπ₂ hx₁ hx₂ hT δ hδ
 
 /-- **(c1′) the capabilities of pairs of reach goals agree** with those of the synchronous
 product at pairs of round states, under the hypotheses of (c1) (no persistence is needed: inside
@@ -157,7 +159,7 @@ a joint event nothing is a waypoint)
 * `g₁`, `g₂`: the reach goals of the two components
 
 The result is the equation of GAC of `g₁ ∧ g₂` (weight `δ`, continuation 0) on `parA` at
-`(x₁, x₂, fresh)` with that on `syncProd` at `(x₁, x₂)` (open, `sorry`). -/
+`(x₁, x₂, fresh)` with that on `syncProd` at `(x₁, x₂)`. -/
 theorem parA_sync_gac (h₁ : IsRound W₁ H₁ r₁ humans₁ stage₁)
     (h₂ : IsRound W₂ H₂ r₂ humans₂ stage₂) (hn : humans₁.length = humans₂.length)
     (hμ : GameSig.IsMatching S₁ S₂ μ κ)
@@ -181,7 +183,9 @@ theorem parA_sync_gac (h₁ : IsRound W₁ H₁ r₁ humans₁ stage₁)
           ((W₁.toEventGameForm.syncProd W₂.toEventGameForm μ stage₁ stage₂).lift
             (π₁.prod π₂))
           (fun x => g₁ x.1 && g₂ x.2) (fun _ => 0) (x₁, x₂) := by
-  sorry
+  exact parA_sync_gac_of_round h₁ h₂ hn hμ ho hm hT₁ hT₂ hπ₁ hπ₂ δ hδ
+    (fun hx₁ hx₂ hT => parA_sync_round_of_round h₁ h₂ hn hμ ho hm hT₁ hT₂ hπ₁ hπ₂
+      hx₁ hx₂ hT δ hδ) g₁ g₂ hx₁ hx₂ hT
 
 end Round
 
