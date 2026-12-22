@@ -3355,6 +3355,19 @@ directly, starts no branch of its own, and before work fetches `main` and merges
 session pushed. The merge itself is recorded in `notes/branch-merge-2026-12-19.md`. Ruling 113 (push
 at least every 15 minutes) applies to `main`.
 
+**Wave 11, S3SE round 9 (22 December 2026): split exposure and the end-state instant-path claim
+proved.** `SafeAgents/Power/Axioms/SMSplitExposure.lean` constructs an admissible unit-weight
+split at any absolute time `T`. It doubles old ranks, gives midpoint states odd intermediate
+ranks, refines events containing sub-moves as a whole, and projects away the deterministic second
+half of each cut waypoint. The split preserves the path law and start-time law (`SplitOf`). For
+any age before the end of a play, the directly lifted play has either an old boundary start state
+or a constructed midpoint at that age; monotonicity makes every later start state strictly later.
+Thus `SMSplitExposure.smSplitExposure` proves `SMSplitExposure`, and
+`SMSplitExposure.smInstPathStepEndClaim` follows by `smInstPathStepEndClaim_iff`. Both claim
+statements and the equivalence moved from the trial without a change of statement. The three
+first-theorem claims in `Trial/Power/SMInstClaims.lean` remain open: exposure removes their split
+obstruction, but does not by itself derive their trajectory-value forms.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

@@ -25,12 +25,12 @@ readings of the end (`SafeAgents/Power/Axioms/SMInstSums.lean`): `instSum`, the 
 * **End weight `1/(1 − γ)`** (`SMFirstTheoremTStep`): [open]. With the parameters of the form
   with the end weight 1 it holds exactly when every step play has the duration 0
   (`SMStepZero`, `smTPStepSum_iff`); so it holds when every step play has the duration 0
-  (`SMFirstTheoremTStepZero`, [proved]). A step play of a positive duration needs splits that
-  expose every age before its end (`SMSplitExposure`), which the library does not construct.
-* **Under the instant readings** (`SMFirstTheoremTInst`, `SMFirstTheoremTInstEnd`): [open]. The
-  library realises instant paths only on plays of the duration 0, where the path is constant from
-  the start (`TimedSit.instPath_of_dur_zero`), so (T1) to (T7) on the instant reading are not
-  known to constrain T anywhere else.
+  (`SMFirstTheoremTStepZero`, [proved]). Positive durations make the two instant sums differ
+  (`instSum_lt_instEndSum`), so the end-weight-1 proof does not transfer.
+* **Under the instant readings** (`SMFirstTheoremTInst`, `SMFirstTheoremTInstEnd`): [open].
+  `SafeAgents/Power/Axioms/SMSplitExposure.lean` proves exposure and the end-state path claim,
+  but exposure does not convert the instant readings of (T1) to (T7) into the event-level
+  hypotheses of `SMFirstTheoremTEv`.
 
 The open claims `SMFirstTheoremTStep`, `SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` are
 stated in `Trial/Power/SMInstClaims.lean`.

@@ -80,6 +80,7 @@ import SafeAgents.Power.Axioms.SMInstStep
 import SafeAgents.Power.Axioms.SMInstPath
 import SafeAgents.Power.Axioms.SMInstSums
 import SafeAgents.Power.Axioms.SMInstForms
+import SafeAgents.Power.Axioms.SMSplitExposure
 import SafeAgents.Power.Axioms.SMMultiGadget
 import SafeAgents.Power.Axioms.SMMultiRace
 import SafeAgents.Power.Axioms.SMFirstPMean

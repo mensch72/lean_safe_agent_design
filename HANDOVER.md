@@ -10,17 +10,26 @@ Keep this file current: update it whenever the state changes, and push.
   Use lightweight agents for independent triage. After roughly two or three elaboration failures,
   simplify the proof design or inspect exact signatures instead of continuing tactical patches.
   Full gates remain for public Lean migrations, not intermediate development.
-- **22 December 2026: follow-up investigations; no unresolved WIP in the public tree.**
-  S3SE now proves `split_pathLawFrom_project` and `startTimes_project` privately, including
-  deterministic second-half removal through `FinDist.bind`; `split_startTimesLaw` still needs two
-  extensional map equalities at lines 1006 and 1019. Private backup `7b60495`.
-  S3SH I6a proves `one_scale_mul` and `one_scale_does_not_force_power`, but no proof or
-  counter-model of `FindingI6aPowerWCCDtEndMono`; the strict-mono attempt additionally shows the
-  log-periodic candidate satisfies the sure-wait scale law but all-scale order preservation would
-  force a power form. Private backups `10dd2d7` and `620bfbe`. SMZ2/TickZ2 have
-  negative-power and strict-concavity lemmas, but lack the M13 product sum forms and multiplicative
-  pair profiles; private backup `d4580f0`. Next concrete action: the `SplitOf` projection/path-law
-  identity, or a counter-model satisfying the I6a strict-monotonicity hypothesis.
+- **22 December 2026: S3SE round 9 split exposure merged after GATE-OK.**
+  `SMSplitExposure.lean` constructs admissible unit-weight splits at every absolute time, proves
+  the path-law and start-time projections and `SplitOf`, and lifts every play with deterministic
+  second halves after cut waypoints. An old boundary state or constructed midpoint exposes every
+  age before the end. Thus `SMSplitExposure.smSplitExposure` and
+  `SMSplitExposure.smInstPathStepEndClaim` are proved. The two claims and their equivalence moved
+  from `Trial/Power/SMInstClaims.lean` to the library. Gate: 13187 `SafeAgents`, 3810 `Trial`
+  declarations, standard axioms only; `check_cites` ok (121 citations in 45 documents),
+  `check_sources` ok (230 files); argument docs have 0 mismatches and 6 missing entries of 386,
+  all on the two generated `DecidableEq` declarations. Private backup `f969480`.
+- **22 December 2026: remaining S3SE/S3SH investigations.** The three first-theorem claims in
+  `Trial/Power/SMInstClaims.lean` remain open: exposure does not convert instant axioms to event
+  axioms, and the step claim has the positive-duration end-weight mismatch. S3SH I6a proves
+  `one_scale_mul` and `one_scale_does_not_force_power`, but no proof or counter-model of
+  `FindingI6aPowerWCCDtEndMono`; the strict-mono attempt additionally shows the log-periodic
+  candidate satisfies the sure-wait scale law but all-scale order preservation would force a
+  power form. Private backups `10dd2d7` and `620bfbe`. SMZ2/TickZ2 have negative-power and
+  strict-concavity lemmas, but lack the M13 product sum forms and multiplicative pair profiles;
+  private backup `d4580f0`. Next after the migration: one of those three S3SE claims, or a
+  counter-model satisfying the I6a strict-monotonicity hypothesis.
 - **22 December 2026: original capability repair disproved and merged after GATE-OK (`44e8646`).**
   `Trial/Parallel/OriginalCap.lean` proves `not_ParAGacPairGeOfWaypointEnd`: a well-formed
   sub-move wait has discount `4/3 − (2/3)e⁻¹ > 1`, while product GAC is at most 1. The original
@@ -201,7 +210,7 @@ Keep this file current: update it whenever the state changes, and push.
   `python3 scripts/check_sources.py`; the results are in the wave-11 bullet below and in
   `notes/phase-a-g-semimarkov.md`, Section 1.
 - **Work in progress outside the public repository:**
-  - S3SE: round 8 done and merged; round 9 proposed, not started.
+  - S3SE: round 9 proved and merged; the three first-theorem claims remain open.
 - **The open rounds** (ruling 112; details in `wave11-next-rounds.md`):
   - S3SG, round 7: (a) repaired variants merged (`5ce38f5`), with the original
     `parA_pair_ge_of_carrier(')` still open; (b) the three `…_of_waypointEnd` of
@@ -209,9 +218,10 @@ Keep this file current: update it whenever the state changes, and push.
     original and two path-law claims stay open); (c) `parA_sync_round`, `parA_sync_gac`.
   - S3SH, round 8: (a) done (`bfc2ea7`); (b) `FindingI6aPowerWCCDtEndMono`;
     (c) `SMZ2`, `TickZ2`.
-  - S3SE, round 9: a construction of the splits of waits, for `SMSplitExposure` and with it the
-    open claims of `Trial/Power/SMInstClaims.lean`; check first S3SE's observation that `SplitOf`
-    does not tie the goals of a split's humans to the original ones.
+  - S3SE, round 9: split exposure and the end-state path claim are proved and merged; the
+    remaining claims are `SMFirstTheoremTStep`, `SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd`
+    in `Trial/Power/SMInstClaims.lean`. `SplitOf` does not tie the goals of a split's humans to
+    the original ones; the construction uses a universal unit-weight goal record.
   - Later: G4 to G6, G3 on models, `SMFirstTheoremGAC` (S4), a design note for `parA`.
 - **Merging a round** (the routine of wave 11): copy the agent's files into a second checkout at
   the last commit; check that moved statements are unchanged (private `drafts/merge-tools/`:
@@ -383,7 +393,9 @@ Keep this file current: update it whenever the state changes, and push.
   (Y11): the instant path is the step path exactly with exposure, constancy and P at the end state
   (`SMInstPath.lean`); the link with the constancy only false; two instant sums (`SMInstSums.lean`);
   the first theorem on step plays with the end weight 1 proved (`SMInstForms.lean`), with
-  `1/(1 − γ)` and under the instant readings open (`Trial/Power/SMInstClaims.lean`).
+  `1/(1 − γ)` and under the instant readings open (`Trial/Power/SMInstClaims.lean`). Done in
+  round 9: explicit splits of waits prove `SMSplitExposure` and `SMInstPathStepEndClaim`; the
+  three first-theorem claims stay open.
 - **Wave 10 of Phase A** (18 December 2026; done; private briefs
   `drafts/briefs-2026-12-18/wave10-common.md` and `brief-s3ra.md` to `brief-s3re.md`; progress
   private `drafts/task-s3ra/` to `task-s3re/`). S3RA, the SemiMarkov gadgets, Lemmas M and D and

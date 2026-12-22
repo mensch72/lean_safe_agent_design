@@ -22,10 +22,10 @@ the path of P that the splits expose (`InstPath`) should be the step path of its
   (`not_smInstPathStepClaim`). The chain `SMEvChain.sit` of length 0 ends its play at `z`, which
   is not a start state, and an aggregate that tells the terminal states apart has 0 at `x 0` and
   1 at `z`.
-* **With the end state** (`SMInstPathStepEndClaim`): equivalent to the exposure of every age of
-  every play of an admissible situation by some split (`SMSplitExposure`,
-  `smInstPathStepEndClaim_iff`), which needs a construction of splits of waits; open, so both
-  claims and the equivalence are in `Trial/Power/SMInstClaims.lean`.
+* **With the end state** (`SMInstPathStepEndClaim`): proved in
+  `SafeAgents/Power/Axioms/SMSplitExposure.lean`. It is equivalent to the exposure of every age
+  of every play of an admissible situation by some split (`SMSplitExposure`,
+  `smInstPathStepEndClaim_iff`), and the explicit split construction proves that exposure.
 * **With the end state and the exposure** (`SMInstPathStepExposed`): proved
   (`smInstPathStepExposed`).
 

@@ -1022,8 +1022,10 @@ the constancy only, `SMInstPathStepClaim`, is false (`not_smInstPathStepClaim`):
 `SMEvChain.sit` of length 0 ends its play at `z`, and an aggregate that tells the terminal states
 apart (`terminalPP`) is 0 at `x 0` and 1 at `z`. With P at the end state added,
 `SMInstPathStepEndClaim` is equivalent to the exposure of every age of every play by some split
-(`SMSplitExposure`, `smInstPathStepEndClaim_iff`), and open: the library constructs no split. With
-the exposure as well it holds (`SMInstPathStepExposed`, `smInstPathStepExposed`). Library
+(`SMSplitExposure`, `smInstPathStepEndClaim_iff`). Both are now proved in
+`SafeAgents/Power/Axioms/SMSplitExposure.lean`: the explicit refinement of every straddling event
+exposes each age, and the equivalence gives the path claim. With the exposure assumed directly,
+the path claim was already available as `SMInstPathStepExposed` (`smInstPathStepExposed`). Library
 `SafeAgents/Power/Axioms/SMInstSums.lean`: the two readings of the end are `instSum` (`ln(1/γ)
 ∫_0^∞`, the end weight `1/(1 − γ)`) and `instEndSum` (`ln(1/γ)/(1 − γ) ∫_0^(D+1)`, the end value
 held one unit of time after the duration `D`, the end weight 1); both are `2^(−η y)` on a play with
@@ -1038,14 +1040,13 @@ plays follows from the one per event: `SMFirstTheoremTStepEnd`, proved (`smFirst
 With the end weight `1/(1 − γ)`, `SMFirstTheoremTStep` is open. With the parameters of the form with
 the end weight 1 it holds exactly when every step play has the duration 0 (`SMStepZero`,
 `smTPStepSum_iff`), and under `SMStepZero` it is proved (`SMFirstTheoremTStepZero`,
-`smFirstTheoremTStepZero`); a step play of a positive duration needs splits that expose every age
-before its end. Under the instant readings, `SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` are
+`smFirstTheoremTStepZero`); positive durations make the two instant sums differ. Under the instant
+readings, `SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` are
 open. Their hypotheses are those of `SMFirstTheoremTEv` on C, I and P, `AxiomT1Inst` to
-`AxiomT7Inst` without (T4a), and (T8-S). The library realises instant paths only on plays of the
-duration 0, where the path is constant from the start (`TimedSit.instPath_of_dur_zero`). The open
-claims (`SMInstPathStepEndClaim`, `SMSplitExposure`, `SMFirstTheoremTStep`, `SMFirstTheoremTInst`,
-`SMFirstTheoremTInstEnd`) and `smInstPathStepEndClaim_iff` are stated in the trial
-`Trial/Power/SMInstClaims.lean`.
+`AxiomT7Inst` without (T4a), and (T8-S). Split exposure no longer blocks these claims: every age
+is exposed and `SMInstPathStepEndClaim` holds. The three still-open first-theorem claims
+(`SMFirstTheoremTStep`, `SMFirstTheoremTInst`, `SMFirstTheoremTInstEnd`) remain in
+`Trial/Power/SMInstClaims.lean`; the two path claims and their equivalence are in the library.
 
 **Status (21 December 2026, wave 11; S3SH round 8 (a), the I6 closure in the library).**
 The no-`sorry` trial closure of the proved I6 claims moved to the library without a change of
