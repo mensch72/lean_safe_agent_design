@@ -3368,6 +3368,15 @@ statements and the equivalence moved from the trial without a change of statemen
 first-theorem claims in `Trial/Power/SMInstClaims.lean` remain open: exposure removes their split
 obstruction, but does not by itself derive their trajectory-value forms.
 
+**CIRL utility path law (22 December 2026): proved with commutative scalars.**
+`Trial/CIRL/Utility.lean` now proves `utilValue_eq_pathLaw`: the utility value is the expectation
+of `histSum` under `pathLawFrom`. The proof strengthens the fuel statement to every `n` with
+`G.rank x ≤ n` and inducts on `n`, so destinations use the remaining fuel directly and no
+extra-fuel stabilization lemma is needed. The original `Semiring` assumption was repaired to
+`CommSemiring`: the Fubini step moves utility discounts through path-law probabilities and is not
+valid in a general noncommutative semiring. A trivial semiring is handled by `Subsingleton.elim`;
+the nontrivial case uses the rank law and path-law probability. Only standard axioms remain.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

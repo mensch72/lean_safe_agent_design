@@ -4409,11 +4409,11 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   volume, the prior over them is a probability that belongs to `CIRL`, and the human's own
   discounting is part of the utility goal (ruling 21).
   Done (14 December 2026; specification and result in `notes/assistance-games.md`; ruling 86):
-  `Trial/CIRL/Utility.lean`, `Belief.lean` and `Kitchen.lean`; three statements are left with
-  `sorry` (the statements of plan tasks 5.2 and 5.3, `utilValue_eq_pathLaw` and
-  `cirlStep_exact`, and the reduction of the belief value to the mean value,
+  `Trial/CIRL/Utility.lean`, `Belief.lean` and `Kitchen.lean`; two statements are left with
+  `sorry` (`cirlStep_exact` and the reduction of the belief value to the mean value,
   `beliefValue_eq_mean`, checked by the kernel at the states reached in one round for C1a under
-  both rules and C1b under `tiltRule`). The task's halves of the
+  both rules and C1b under `tiltRule`). `utilValue_eq_pathLaw` is now proved for `CommSemiring`
+  (22 December 2026); its Fubini step requires commutative scalars. The task's halves of the
   tests of L1 and L3 are passed by the bars of ruling 86 (c).
 - 2.5 World-model updating in the sense of belief updating (Section 5.7): an AI player's memory
   and Bayes filter; model hypotheses ϑ chosen by an initial chance or ambiguity move.

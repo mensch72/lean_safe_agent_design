@@ -297,8 +297,11 @@ attached to the moves (the semi-Markov property of the form: a wait's law is a f
 move), so the mean of e^(−ωT_k) given the moves is the product of the weights of the first k
 moves; (2) the mean over the path law of the sum of these products times the rewards is
 `utilValue`. Step (1) is by hand; its statement over the measurable layer belongs to task 2.11.
-Step (2) is `utilValue_eq_pathLaw` (task 5.2, as `occ_eq_pathLaw` of task 2.5; the agreement
-with `pathLawFrom` is the open `PrefixWeightAgrees` kind).
+Step (2) is `utilValue_eq_pathLaw` (task 5.2, as `occ_eq_pathLaw` of task 2.5), proved by
+induction on the available path-law fuel. The statement now takes `CommSemiring`: moving utility
+discounts through path-law probabilities is the Fubini step and requires commutativity; the
+trivial semiring needs no separate algebraic argument. The agreement with `pathLawFrom` remains
+the open `PrefixWeightAgrees` kind.
 
 ### 3.3 The value of an assistance game, and the tilted belief
 
@@ -543,9 +546,9 @@ C1b's joint lists on an observed world. The note of Checkpoint 2 should say so.
 **Verdict (phase 2).** L1 holds for task 2.4's setting: none of F1 to F4 is met.
 
 - **F1, not met.** Every statement of Section 6 that the trial needs is written for C1a (and C0)
-  and proved, except the three left `sorry` as planned: `utilValue_eq_pathLaw` (task 5.2),
-  `beliefValue_eq_mean`, with kernel instances at every state reachable in one round (C1a under both
-  rules, C1b under `tiltRule`), and `cirlStep_exact` (task 5.3). For C1b `IsTilted` and
+  and proved, except the two left `sorry`: `beliefValue_eq_mean`, with kernel instances at every
+  state reachable in one round (C1a under both rules, C1b under `tiltRule`), and `cirlStep_exact`
+  (task 5.3). `utilValue_eq_pathLaw` is now proved for commutative scalars. For C1b `IsTilted` and
   `RespectsMeaning` are false (kernel counterexamples): its update reads the world component of the
   joint list, which its meaning forgets. F1 asks for a failure with C1a and C1b.
 - **F2, not met.** Two congruence lemmas, for one operation (`linValue`), neither needing a law of
@@ -816,7 +819,7 @@ either needs `DecidableEq` of the states):
 |---|---|---|---|
 | `utilValue_eq`, `utilValue_ofReach` | Utility | expected (`linValue_eq`; `rfl`) | Section 3.1 |
 | `utilWeight_unitWeight` | Utility | expected | Section 3.2 |
-| `utilValue_eq_pathLaw` | Utility | task 5.2, `sorry` | Section 3.2 |
+| `utilValue_eq_pathLaw` | Utility | proved for `CommSemiring` (task 5.2) | Section 3.2 |
 | `withLabel_hypFixed`, `withLabel_wf` | Utility | expected (`augment_wf`) | Section 1.1 |
 | `labelValue_withLabel`, `value_atPrior` | Utility | expected | Section 3.3 |
 | `cirlStep_exact` | Belief | task 5.3, `sorry` | Section 2 |
@@ -839,7 +842,8 @@ fails is reported with its counterexample, not weakened silently.
 | Statement | Status |
 |---|---|
 | `utilValue_eq`, `utilValue_ofReach`, `utilWeight_unitWeight` | proved (the last with a bound 1 on the discount of the pieces) |
-| `utilValue_eq_pathLaw`, `cirlStep_exact` | `sorry` (tasks 5.2, 5.3) |
+| `utilValue_eq_pathLaw` | proved for `CommSemiring` (task 5.2) |
+| `cirlStep_exact` | `sorry` (task 5.3) |
 | `withLabel_hypFixed`, `withLabel_wf`, `labelValue_withLabel`, `value_atPrior` | proved |
 | `beliefForm_wf`, `beliefPolicy_onMenu`, `memPolicy_onMenu` | proved |
 | `histFilter_isTilted`, `tiltFilter_isTilted`, `measFilter_isTilted` | proved |
@@ -912,8 +916,8 @@ share, and evaluates the options it can.
 
 ## 8. What is not in this step
 
-The proofs of `cirlStep_exact` (task 5.3) and of `utilValue_eq_pathLaw` (task 5.2); the
-measurable reading of the expected discounted sum (task 2.11); optimal decision rules and the
+The proof of `cirlStep_exact` (task 5.3); the measurable reading of the expected discounted sum
+(task 2.11); optimal decision rules and the
 process of the AI player over joint beliefs when part of the world is hidden (task 5.3);
 models of the human's reasoning about the AI player (pedagogic or noisily rational behaviour),
 beyond a given believed behaviour; several principals, several AI players and messages (task

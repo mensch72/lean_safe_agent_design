@@ -17,7 +17,8 @@ in the namespace `SafeAgents.CIRL`, the name of the planned strand library.
   `utilWeight_unitWeight_laplace` only.
 * **The prior** (Section 1.3).  `Assist` with `Assist.WF`, `Assist.closed`.
 * **The values** (Section 3).  `utilValue` with `utilValue_eq` and `utilValue_ofReach` (a reach
-  goal is GAC, by `rfl`); `histSum` and `utilValue_eq_pathLaw` (statement, task 5.2);
+  goal is GAC, by `rfl`); `histSum` and `utilValue_eq_pathLaw` (proved for commutative scalars,
+  task 5.2);
   `Assist.value`, `meanValue` (the value from a state under a belief).
 * **The label** (Section 1.1).  `withLabel`, `withLabel_hypFixed`, `withLabel_wf`, `byLabel`,
   `labelValue`, `labelValue_withLabel`, `value_atPrior`.
@@ -390,11 +391,159 @@ def histSum [Semiring K] (G : EventGameForm S X K D) (u : UtilMeaning S X K D) :
   | x, [] => if G.isTerminal x then u.final x else 0
   | _, m :: h => G.weight u.disc m * (u.reward m + u.factor m * histSum G u m.dst h)
 
-/-- statement (task 5.2): the value of a meaning is the mean of its discounted sum under the path
-law (step (2) of Section 3.2; step (1), the waits given the moves, is task 2.11's)
+/-- **A constant factor leaves a finite expectation** over a commutative semiring.
+
+* `α`, `K`: the points and the scalars
+* `[CommSemiring K]`: commutative multiplication for moving the factor through the weights
+* `d`: the finite distribution
+* `c`: the constant factor
+* `f`: the integrand
+
+The result is `d.expect (fun a => c * f a) = c * d.expect f`. -/
+private theorem expect_mul_left [CommSemiring K] {α : Type} (d : FinDist K α) (c : K)
+    (f : α → K) : d.expect (fun a => c * f a) = c * d.expect f := by
+  simp only [FinDist.expect, smul_eq_mul]
+  rw [← List.sum_map_mul_left]
+  congr 1
+  refine List.map_congr_left fun p _ => ?_
+  ring
+
+/-- **The expectation of a constant is the constant times the mass.**
+
+* `α`, `K`: the points and the scalars
+* `[CommSemiring K]`: commutative multiplication for the expectation algebra
+* `d`: the finite distribution
+* `c`: the constant
+
+The result is `d.expect (fun _ => c) = c * d.mass`. -/
+private theorem expect_const [CommSemiring K] {α : Type} (d : FinDist K α) (c : K) :
+    d.expect (fun _ => c) = c * d.mass := by
+  rw [FinDist.mass_eq_expect, ← expect_mul_left, mul_one]
+
+/-- **There is no charged move from a terminal state**, so every expectation under its move law
+is zero.
+
+* `S`, `X`, `K`, `D`: the signature, states, scalars and laws of waiting times
+* `[Semiring K]`: the arithmetic of the move weights
+* `G`: the event game form
+* `σ`: the state policy
+* `x`: the state
+* `hx`: `x` is terminal
+* `f`: the integrand
+
+The result is `(G.moveLaw σ x).expect f = 0`. -/
+private theorem expect_moveLaw_terminal [Semiring K] (G : EventGameForm S X K D)
+    (σ : StatePolicy S X K) {x : X} (hx : G.isTerminal x = true) (f : Move S X → K) :
+    (G.moveLaw σ x).expect f = 0 := by
+  have h : (G.pre x).entries = [] := by simpa [EventGameForm.isTerminal] using hx
+  rw [EventGameForm.moveLaw, FinDist.expect_bind]
+  simp [FinDist.expect, h]
+
+/-- **The utility value at a terminal state is its final value.**
+
+* `S`, `X`, `K`, `D`: the signature, states, scalars and laws of waiting times
+* `[Semiring K]`: the arithmetic of the utility values
+* `G`: the event game form
+* `hG`: `G` obeys the rank law
+* `u`: the utility meaning
+* `σ`: the state policy
+* `hσ`: `σ` charges only menu actions
+* `x`: the state
+* `hx`: `x` is terminal
+
+The result is `utilValue G u σ x = u.final x`. -/
+private theorem utilValue_terminal [Semiring K] (G : EventGameForm S X K D) (hG : G.RankLaw)
+    (u : UtilMeaning S X K D) (σ : StatePolicy S X K) (hσ : σ.OnMenu G) {x : X}
+    (hx : G.isTerminal x = true) : utilValue G u σ x = u.final x := by
+  rw [utilValue_eq G hG u σ hσ x]
+  simp only [hx, ↓reduceIte]
+  rw [EventGameForm.moveLawAt, FinDist.expect_reweight, expect_moveLaw_terminal G σ hx,
+    add_zero]
+
+/-- **The path-law expectation computes the utility value with any fuel at least the rank.**
+
+* `S`, `X`, `K`, `D`: the signature, states, scalars and laws of waiting times
+* `[CommSemiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`, `[Nontrivial K]`: the ordered
+  nontrivial commutative scalars
+* `[WaitWF D]`: well-formed waiting laws
+* `G`: the event game form
+* `hG`: `G` is well formed
+* `u`: the utility meaning
+* `σ`: the state policy
+* `hσ`: `σ` is a policy at the draws
+* `n`: the available fuel
+* `x`: the start state
+
+The premise is `G.rank x ≤ n`. The result is
+`utilValue G u σ x = (G.pathLaw σ n x).expect (histSum G u x)`. -/
+private theorem utilValue_eq_pathLaw_of_rank_le [CommSemiring K] [PartialOrder K]
+    [IsOrderedRing K] [Nontrivial K] [WaitWF D] (G : EventGameForm S X K D) (hG : G.WF)
+    (u : UtilMeaning S X K D) (σ : StatePolicy S X K) (hσ : σ.IsPolicyAtDraws G) :
+    ∀ (n : ℕ) (x : X), G.rank x ≤ n →
+      utilValue G u σ x = (G.pathLaw σ n x).expect (histSum G u x) := by
+  intro n
+  induction n with
+  | zero =>
+    intro x hx
+    have hzero : G.rank x = 0 := Nat.eq_zero_of_le_zero hx
+    by_cases ht : G.isTerminal x = true
+    · rw [utilValue_terminal G hG.rank_lt u σ hσ.onMenu ht]
+      simp [EventGameForm.pathLaw, histSum, ht]
+    · obtain ⟨m, hm, hsrc⟩ := G.exists_move hG hσ (Bool.eq_false_of_not_eq_true ht)
+      have hlt := hG.rank_lt m hm
+      rw [hsrc, hzero] at hlt
+      omega
+  | succ n ih =>
+    intro x hx
+    by_cases ht : G.isTerminal x = true
+    · rw [utilValue_terminal G hG.rank_lt u σ hσ.onMenu ht]
+      simp [EventGameForm.pathLaw, histSum, ht]
+    · have hnt : G.isTerminal x = false := Bool.eq_false_of_not_eq_true ht
+      rw [utilValue_eq G hG.rank_lt u σ hσ.onMenu x]
+      simp only [hnt, Bool.false_eq_true, ↓reduceIte, zero_add, EventGameForm.pathLaw,
+        FinDist.expect_bind, FinDist.expect_map, EventGameForm.moveLawAt,
+        FinDist.expect_reweight, smul_eq_mul]
+      apply FinDist.expect_congr
+      rintro ⟨m, w⟩ hm hw
+      have hmc : (G.moveLaw σ x).Charges m := ⟨w, hm, hw⟩
+      obtain ⟨hsrc, hmv, -⟩ := G.moveLaw_charges hσ.onMenu hmc
+      have hbound : G.rank m.dst ≤ n := by
+        have hlt := hG.rank_lt m hmv
+        rw [hsrc] at hlt
+        omega
+      change G.weight u.disc m * (u.reward m + u.factor m * utilValue G u σ m.dst) =
+        (G.pathLaw σ n m.dst).expect (fun h =>
+          G.weight u.disc m * (u.reward m + u.factor m * histSum G u m.dst h))
+      rw [ih m.dst hbound]
+      have hmass : (G.pathLaw σ n m.dst).mass = 1 := (G.pathLaw_isProb hG σ hσ n m.dst).2
+      calc
+        G.weight u.disc m * (u.reward m + u.factor m *
+            (G.pathLaw σ n m.dst).expect (histSum G u m.dst)) =
+            (G.weight u.disc m * u.reward m) * (G.pathLaw σ n m.dst).mass +
+              (G.weight u.disc m * u.factor m) *
+                (G.pathLaw σ n m.dst).expect (histSum G u m.dst) := by
+            rw [hmass]
+            ring
+        _ = (G.pathLaw σ n m.dst).expect (fun _ => G.weight u.disc m * u.reward m) +
+              (G.pathLaw σ n m.dst).expect (fun h =>
+                (G.weight u.disc m * u.factor m) * histSum G u m.dst h) := by
+            rw [expect_const, expect_mul_left]
+        _ = (G.pathLaw σ n m.dst).expect (fun h =>
+              G.weight u.disc m * u.reward m +
+                (G.weight u.disc m * u.factor m) * histSum G u m.dst h) :=
+            (FinDist.expect_add_fun _ _ _).symm
+        _ = (G.pathLaw σ n m.dst).expect (fun h =>
+              G.weight u.disc m * (u.reward m + u.factor m * histSum G u m.dst h)) := by
+            congr 1
+            funext h
+            ring
+
+/-- **The value of a meaning is the mean of its discounted sum under the path law** (task 5.2;
+step (2) of Section 3.2). Commutativity is needed to move the utility discounts through the
+path-law probabilities; the trivial semiring is handled separately.
 
 * `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times
-* `[Semiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: an ordered semiring
+* `[CommSemiring K]`, `[PartialOrder K]`, `[IsOrderedRing K]`: an ordered commutative semiring
 * `[WaitWF D]`: the well-formedness of the laws of waiting times
 * `G`: the event game form
 * `hG`: `G` is well formed
@@ -403,12 +552,14 @@ law (step (2) of Section 3.2; step (1), the waits given the moves, is task 2.11'
 * `hσ`: `σ` is a policy at the draws of `G` (`IsPolicyAtDraws`)
 * `x`: the start state
 
-The result is `utilValue G u σ x = E_{h ∼ pathLawFrom σ x}[histSum G u x h]` (open, `sorry`). -/
-theorem utilValue_eq_pathLaw [Semiring K] [PartialOrder K] [IsOrderedRing K] [WaitWF D]
+The result is `utilValue G u σ x = E_{h ∼ pathLawFrom σ x}[histSum G u x h]`. -/
+theorem utilValue_eq_pathLaw [CommSemiring K] [PartialOrder K] [IsOrderedRing K] [WaitWF D]
     (G : EventGameForm S X K D) (hG : G.WF) (u : UtilMeaning S X K D) (σ : StatePolicy S X K)
     (hσ : σ.IsPolicyAtDraws G) (x : X) :
     utilValue G u σ x = (G.pathLawFrom σ x).expect (histSum G u x) := by
-  sorry
+  cases subsingleton_or_nontrivial K
+  · exact Subsingleton.elim _ _
+  · exact utilValue_eq_pathLaw_of_rank_le G hG u σ hσ (G.rank x) x le_rfl
 
 /-! ### Section 3.3: the value of an assistance game -/
 

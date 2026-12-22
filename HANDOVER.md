@@ -10,6 +10,14 @@ Keep this file current: update it whenever the state changes, and push.
   Use lightweight agents for independent triage. After roughly two or three elaboration failures,
   simplify the proof design or inspect exact signatures instead of continuing tactical patches.
   Full gates remain for public Lean migrations, not intermediate development.
+- **22 December 2026: CIRL `utilValue_eq_pathLaw` merged after GATE-OK.** The utility value is
+  the expectation of `histSum` under `pathLawFrom`, by induction on any path-law fuel at least the
+  start rank. The statement's `Semiring` assumption was repaired to `CommSemiring`, which the
+  Fubini step needs; the trivial semiring is handled separately. The file has no `sorry`, and the
+  theorem uses standard axioms only. Gate: 13187 `SafeAgents`, 3810 `Trial` declarations (this
+  module is outside the audit because it imports `CIRL/Belief.lean`); `check_cites` ok (121
+  citations in 45 documents), `check_sources` ok (230 files), argument docs 0 of 375 missing and
+  0 misfit. Private backup `104e641`.
 - **22 December 2026: S3SE round 9 split exposure merged after GATE-OK (`0e01418`).**
   `SMSplitExposure.lean` constructs admissible unit-weight splits at every absolute time, proves
   the path-law and start-time projections and `SplitOf`, and lifts every play with deterministic
