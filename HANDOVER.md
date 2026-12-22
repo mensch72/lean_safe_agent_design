@@ -10,7 +10,8 @@ Keep this file current: update it whenever the state changes, and push.
   Use lightweight agents for independent triage. After roughly two or three elaboration failures,
   simplify the proof design or inspect exact signatures instead of continuing tactical patches.
   Full gates remain for public Lean migrations, not intermediate development.
-- **22 December 2026: reviewer qualifications and module-size refactor passed GATE-OK.** The
+- **22 December 2026: reviewer qualifications and module-size refactor merged after GATE-OK
+  (`0482f18`).** The
   original capability disproof is valid under current `WF`, but its `badWait` has discount above
   1 and would be excluded by a stronger unit-discount domain; whether `WF` should impose that
   bound is a model-design question. Split exposure proves the current existential `SplitOf`
