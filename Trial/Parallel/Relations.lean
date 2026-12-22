@@ -279,7 +279,7 @@ every play of both components ends with a waypoint move (the repair of `ParAStat
 
 The result is the equation of the law of the pair of component states at the time `T` on the
 product with the product of the laws `stateAt` of the components. It is a wrapper around
-`parSG_stateAt_prod_of_waypointEnd` in `SafeAgents/Power/Axioms/ParPathTime.lean`. -/
+`parSG_stateAt_prod_of_waypointEnd` in `SafeAgents/Power/Axioms/ParPathTimeSampling.lean`. -/
 theorem parA_stateAt_prod_of_waypointEnd (_hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : EventGameForm.ParMatched G₂ μ κ) (hG₁ : G₁.WF) (hG₂ : G₂.WF)
     (hwe₁ : G₁.WaypointBeforeEnd) (hwe₂ : G₂.WaypointBeforeEnd)
@@ -408,7 +408,7 @@ of `ParAStatesAtProd`)
 
 The result is the equation of the joint law of the pairs of component states at the times `Ts`
 on the product with the product of the joint laws `statesAt`, zipped. It is a wrapper around
-`parSG_statesAt_prod_of_waypointEnd` in `SafeAgents/Power/Axioms/ParPathTime.lean`. -/
+`parSG_statesAt_prod_of_waypointEnd` in `SafeAgents/Power/Axioms/ParPathTimeSampling.lean`. -/
 theorem parA_statesAt_prod_of_waypointEnd (_hμ : GameSig.IsMatching S₁ S₂ μ κ)
     (hm : EventGameForm.ParMatched G₂ μ κ) (hG₁ : G₁.WF) (hG₂ : G₂.WF)
     (hwe₁ : G₁.WaypointBeforeEnd) (hwe₂ : G₂.WaypointBeforeEnd)

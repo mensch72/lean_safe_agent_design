@@ -3382,6 +3382,14 @@ extra-fuel stabilization lemma is needed. The original `Semiring` assumption was
 valid in a general noncommutative semiring. A trivial semiring is handled by `Subsingleton.elim`;
 the nontrivial case uses the rank law and path-law probability. Only standard axioms remain.
 
+**Module-size review (22 December 2026): import-chain splits, no public API changes.** The
+large path-time, synchronous-round, and split-exposure modules were split at existing proof
+boundaries. `ParPathTime.lean`, `ParSyncRound.lean`, and `SMSplitExposure.lean` remain as root
+import shims, so downstream imports and fully qualified names are unchanged. Every resulting
+file is below 900 lines. The derived `SplitState` equality instance was replaced by a documented
+explicit `.decEq` and instance with the same name and signature; the focused audit now has no
+missing or malformed argument entries.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

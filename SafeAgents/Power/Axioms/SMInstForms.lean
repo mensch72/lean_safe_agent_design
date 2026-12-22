@@ -28,7 +28,7 @@ readings of the end (`SafeAgents/Power/Axioms/SMInstSums.lean`): `instSum`, the 
   (`SMFirstTheoremTStepZero`, [proved]). Positive durations make the two instant sums differ
   (`instSum_lt_instEndSum`), so the end-weight-1 proof does not transfer.
 * **Under the instant readings** (`SMFirstTheoremTInst`, `SMFirstTheoremTInstEnd`): [open].
-  `SafeAgents/Power/Axioms/SMSplitExposure.lean` proves exposure and the end-state path claim,
+  `SafeAgents/Power/Axioms/SMSplitExposure*.lean` proves exposure and the end-state path claim,
   but exposure does not convert the instant readings of (T1) to (T7) into the event-level
   hypotheses of `SMFirstTheoremTEv`.
 

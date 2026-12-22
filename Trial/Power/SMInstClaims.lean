@@ -10,7 +10,7 @@ and the disproved ones of the same step are in the library, in
 (`SMFirstTheoremTStepEnd`, `SMFirstTheoremTStepZero`, proved).
 
 * `SMInstPathStepEndClaim` and `SMSplitExposure` moved to
-  `SafeAgents/Power/Axioms/SMSplitExposure.lean`: the construction of splits proves exposure,
+  `SafeAgents/Power/Axioms/SMSplitExposure*.lean`: the construction of splits proves exposure,
   and the equivalence `smInstPathStepEndClaim_iff` gives the path claim.
 * `SMFirstTheoremTStep`, the first theorem of the level T on step plays with the end weight
   `1/(1 − γ)`, open; it holds when every step play has the duration 0
@@ -50,7 +50,7 @@ def SMFirstTheoremTStep : Prop :=
 
 /-- **The first theorem of the level T under the instant reading, end weight `1/(1 − γ)`**
 (`notes/phase-a-g-semimarkov.md`, Section 3.6; ruling 112). **Status**: [open]. Split exposure
-and the end-state path claim are proved in `SafeAgents/Power/Axioms/SMSplitExposure.lean`; the
+and the end-state path claim are proved in `SafeAgents/Power/Axioms/SMSplitExposure*.lean`; the
 remaining issue is deriving the instant forms from the instant readings of (T1) to (T7), not
 constructing the splits.
 

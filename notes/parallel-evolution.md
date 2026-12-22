@@ -1186,7 +1186,7 @@ relating component and product times.
 
 
 **Status (21 December 2026, wave 11, S3SG round 7 (b), sampling repairs proved).**
-`ParPathTime.lean` completes the product-time argument. `parTimeGuard` and `parSampleInv` are
+`ParPathTime*.lean` completes the product-time argument. `parTimeGuard` and `parSampleInv` are
 preserved by every product move. A completed joint block has exactly one component-1 waypoint,
 whose landing is stored in `jointMid` or `joint₂`; incomplete trailing joint blocks are trimmed
 until completion. Resting-state lemmas identify each displayed component state with its last
@@ -1199,7 +1199,7 @@ open here. The path-law API assumes only product `RankLaw` and `parSGMoveExisten
 
 
 **Status (22 December 2026, wave 11, S3SG round 7 (c), synchronous round and GAC).**
-`ParSyncRound.lean` proves `parA_nextWaypointAt_fresh_of_round`: from a fresh equal-horizon round
+`ParSyncRound*.lean` proves `parA_nextWaypointAt_fresh_of_round`: from a fresh equal-horizon round
 start, the weighted first-waypoint kernel of `parA` is the product of the component waypoint
 kernels, mapped to the fresh phase. Its fresh, `joint₁`, `jointMid`, and `joint₂` recurrences run
 the two parts of a joint event separately. `parA_sync_round_of_round` identifies this with the

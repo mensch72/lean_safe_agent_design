@@ -1023,7 +1023,7 @@ the constancy only, `SMInstPathStepClaim`, is false (`not_smInstPathStepClaim`):
 apart (`terminalPP`) is 0 at `x 0` and 1 at `z`. With P at the end state added,
 `SMInstPathStepEndClaim` is equivalent to the exposure of every age of every play by some split
 (`SMSplitExposure`, `smInstPathStepEndClaim_iff`). Both are now proved in
-`SafeAgents/Power/Axioms/SMSplitExposure.lean`: the explicit refinement of every straddling event
+`SafeAgents/Power/Axioms/SMSplitExposure*.lean`: the explicit refinement of every straddling event
 exposes each age, and the equivalence gives the path claim. This proves the current existential
 `SplitOf` formulation. The split uses a universal unit-weight goal record, and `SplitOf` does not
 couple its humans' goals to the original ones; a stronger intended formulation with that coupling

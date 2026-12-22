@@ -23,7 +23,7 @@ the path of P that the splits expose (`InstPath`) should be the step path of its
   is not a start state, and an aggregate that tells the terminal states apart has 0 at `x 0` and
   1 at `z`.
 * **With the end state** (`SMInstPathStepEndClaim`): proved in
-  `SafeAgents/Power/Axioms/SMSplitExposure.lean`. It is equivalent to the exposure of every age
+  `SafeAgents/Power/Axioms/SMSplitExposure*.lean`. It is equivalent to the exposure of every age
   of every play of an admissible situation by some split (`SMSplitExposure`,
   `smInstPathStepEndClaim_iff`), and the explicit split construction proves that exposure.
 * **With the end state and the exposure** (`SMInstPathStepExposed`): proved

@@ -10,15 +10,17 @@ Keep this file current: update it whenever the state changes, and push.
   Use lightweight agents for independent triage. After roughly two or three elaboration failures,
   simplify the proof design or inspect exact signatures instead of continuing tactical patches.
   Full gates remain for public Lean migrations, not intermediate development.
-- **22 December 2026: reviewer qualifications and module-size refactor in progress.** The
+- **22 December 2026: reviewer qualifications and module-size refactor passed GATE-OK.** The
   original capability disproof is valid under current `WF`, but its `badWait` has discount above
   1 and would be excluded by a stronger unit-discount domain; whether `WF` should impose that
   bound is a model-design question. Split exposure proves the current existential `SplitOf`
   claim using a universal unit-weight goal record, not a stronger coupling of split and original
-  human goals. Both qualifications are now explicit in the source and notes. Mechanical import
-  chain refactors are bringing `ParPathTime`, `ParSyncRound`, and `SMSplitExposure` under 900
-  lines per file without changing declarations; the generated `DecidableEq` doc gaps are being
-  removed. Focused checks and one migration gate will follow.
+  human goals. Both qualifications are explicit in the source and notes (`517762b`). The three
+  oversized modules are now import chains whose largest file has 848 lines; root shims preserve
+  every existing import and public declaration name. The explicit documented `SplitState`
+  equality instance removes all generated-doc gaps. Gate: 13285 `SafeAgents`, 3810 `Trial`
+  declarations, standard axioms only; `check_cites` ok (121 citations in 45 documents),
+  `check_sources` ok (240 files), split-module argument docs 0 of 2206 missing and 0 misfit.
 - **22 December 2026: CIRL `utilValue_eq_pathLaw` merged after GATE-OK (`4b8adf6`).** The utility value is
   the expectation of `histSum` under `pathLawFrom`, by induction on any path-law fuel at least the
   start rank. The statement's `Semiring` assumption was repaired to `CommSemiring`, which the
