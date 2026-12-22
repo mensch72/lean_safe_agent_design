@@ -10,6 +10,14 @@ Keep this file current: update it whenever the state changes, and push.
   Use lightweight agents for independent triage. After roughly two or three elaboration failures,
   simplify the proof design or inspect exact signatures instead of continuing tactical patches.
   Full gates remain for public Lean migrations, not intermediate development.
+- **22 December 2026: follow-up investigations; no unresolved WIP in the public tree.**
+  S3SE split-exposure infrastructure is validated privately, but the remaining `SplitOf`
+  path-law induction over doubled rank/fuel is unproved; private backup `1425174`.
+  S3SH I6a proves `one_scale_mul` and `one_scale_does_not_force_power`, but no proof or
+  counter-model of `FindingI6aPowerWCCDtEndMono`; private backup `10dd2d7`. SMZ2/TickZ2 have
+  negative-power and strict-concavity lemmas, but lack the M13 product sum forms and multiplicative
+  pair profiles; private backup `d4580f0`. Next concrete action: the `SplitOf` projection/path-law
+  identity, or a counter-model satisfying the I6a strict-monotonicity hypothesis.
 - **22 December 2026: original capability repair disproved and merged after GATE-OK (`44e8646`).**
   `Trial/Parallel/OriginalCap.lean` proves `not_ParAGacPairGeOfWaypointEnd`: a well-formed
   sub-move wait has discount `4/3 − (2/3)e⁻¹ > 1`, while product GAC is at most 1. The original
