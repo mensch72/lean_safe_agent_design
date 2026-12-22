@@ -10,6 +10,15 @@ Keep this file current: update it whenever the state changes, and push.
   Use lightweight agents for independent triage. After roughly two or three elaboration failures,
   simplify the proof design or inspect exact signatures instead of continuing tactical patches.
   Full gates remain for public Lean migrations, not intermediate development.
+- **22 December 2026: synchronous round and GAC merged after GATE-OK (`032381e`).**
+  `ParSyncRound.lean` proves `parA_nextWaypointAt_fresh_of_round` and
+  `parA_sync_round_of_round` by direct round-block induction. `ParRoundGac.lean` proves generic
+  next-waypoint and terminal GAC recurrences, the synchronous landing characterization, and
+  `parA_sync_gac_of_round` by rank induction. Both original Trial claims are thin wrappers with
+  no `sorry`; only the original capability repair remains open in that file. Gate: 12941
+  `SafeAgents`, 3813 `Trial` declarations, standard axioms only; `check_cites` ok (121 citations
+  in 45 documents), `check_sources` ok (229 files), argument docs 0 of 725 missing and 0 misfit.
+  Private backup `a68f745`. Next: the original capability repair or S3SE/S3SH open rounds.
 - **21 December 2026: both parallel sampling repairs merged after GATE-OK (`95121ff`).**
   `ParPathTime.lean` proves the product-time invariant, joint-block and resting-state waypoint
   identities, `parHistPair_lastWaypoint_terminal`, and the single-time and finite-list sampling
