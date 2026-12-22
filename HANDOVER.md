@@ -10,7 +10,7 @@ Keep this file current: update it whenever the state changes, and push.
   Use lightweight agents for independent triage. After roughly two or three elaboration failures,
   simplify the proof design or inspect exact signatures instead of continuing tactical patches.
   Full gates remain for public Lean migrations, not intermediate development.
-- **22 December 2026: S3SE round 9 split exposure merged after GATE-OK.**
+- **22 December 2026: S3SE round 9 split exposure merged after GATE-OK (`0e01418`).**
   `SMSplitExposure.lean` constructs admissible unit-weight splits at every absolute time, proves
   the path-law and start-time projections and `SplitOf`, and lifts every play with deterministic
   second halves after cut waypoints. An old boundary state or constructed midpoint exposes every
