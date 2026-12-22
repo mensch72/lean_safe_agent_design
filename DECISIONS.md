@@ -3313,7 +3313,7 @@ claims are thin wrappers around them. The original statement has component but n
 so the path-law API now takes only product `RankLaw` and `parSGMoveExistence`.
 `parSG_moveLaw_isProb` and `parSG_exists_move` prove the latter from the component forms, using
 `parSG_parPre_isProb_or_nil` (now public). No waiting-law well-formedness hypothesis is added.
-The original capability repair and round 7 (c) remain open at that point.
+The original capability repair remains open at that point, and round 7 (c) is proved next.
 
 **Wave 11, S3SG round 7 (c), 22 December 2026: the synchronous round and GAC claims are proved.**
 `ParSyncRound.lean` proves `parA_nextWaypointAt_fresh_of_round` by a direct pending-draw
@@ -3322,7 +3322,17 @@ round-block induction, and `parA_sync_round_of_round` by scaling the unit-weight
 charged synchronous next-waypoint landing by round starts, equal horizons, and lower rank, then
 derives `parA_sync_gac_of_round` by strong induction on the sum of component ranks. The original
 Trial claims are thin wrappers. Round 7 (b) and (c) are now complete; the original capability
-repair `parA_gac_pair_ge_of_waypointEnd` remains open.
+repair is subsequently disproved by a sub-move discount greater than 1.
+
+**Wave 11, S3SG round 7 (b), 22 December 2026: the original capability repair is false.**
+`Trial/Parallel/OriginalCap.lean` defines `ParAGacPairGeOfWaypointEnd` with exactly the original
+assumptions and proves `not_ParAGacPairGeOfWaypointEnd`. The counter-model has one sub-move with
+the well-formed wait `WaitPiece.cut 2 1 (1/2)`, followed by a zero-duration waypoint; component 2
+is terminal and already in its goal. At rate 1 the discarded sub-move discount is
+`4/3 − (2/3)e⁻¹ > 1`, while product GAC is at most 1. Persistence does close the former
+`henter` branch and sub-move weights in `[0,1]` are safe; the original assumptions impose no such
+upper bound. The strengthened theorem with no sub-move waits and waypoint goal entry remains
+proved. Round 7 is now fully settled.
 
 ### Ruling 113. Commit and push at least every 15 minutes during work, with HANDOVER current
 

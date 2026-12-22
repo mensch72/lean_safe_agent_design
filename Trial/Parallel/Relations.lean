@@ -2,6 +2,7 @@ import SafeAgents.Models.Domains.Parallel.Relations
 import SafeAgents.Power.Axioms.ParPathTime
 import SafeAgents.Power.Axioms.ParSyncRound
 import SafeAgents.Power.Axioms.ParRoundGac
+import Trial.Parallel.OriginalCap
 import Trial.Parallel.Clocks
 import Trial.Parallel.StuckEvent
 
@@ -39,8 +40,7 @@ of the product is one joint event of a round of each component, and only its end
   `Trial/Parallel/StuckEvent.lean`) has a component whose play ends with a sub-move: the product
   is terminal in the middle of that component's event, and the other component never moves again.
   The repairs add `WaypointBeforeEnd` of both forms: `parA_stateAt_prod_of_waypointEnd`,
-  `parA_statesAt_prod_of_waypointEnd`, `parA_gac_pair_ge_of_waypointEnd` (stated, without
-  proof), and the repair formerly named `parA_gac_decided_of_waypointEnd`.
+  `parA_statesAt_prod_of_waypointEnd`, `ParAGacPairGeOfWaypointEnd` (disproved), and the repair formerly named `parA_gac_decided_of_waypointEnd`.
 * **False as stated** (ruling 112, wave 11, round 5): that repair of (PE2) is the proposition
   `ParAGacDecidedOfWaypointEnd`, disproved by `not_parAGacDecidedOfWaypointEnd`: a move of
   component 1 inside an event may have a wait (the time in the state does not ask it to have none),
@@ -471,7 +471,7 @@ goals and product policies the capability of the pair is at least the product (d
 then terminal there and component 1 never moves again (counter-model in
 `Trial/Parallel/StuckEvent.lean`); the statement formerly named `parA_gac_pair_ge`, unchanged; the
 repair, with every play of both components ending with a waypoint move, is
-`parA_gac_pair_ge_of_waypointEnd`, open).
+`ParAGacPairGeOfWaypointEnd`, disproved).
 
 It has no parameters.  The result is the proposition that quantifies over the original's
 arguments, in its order, with these roles:
@@ -518,55 +518,6 @@ def ParAGacPairGe : Prop :=
         ((G₁.parA G₂ μ κ WaitLaw.fixed t₁ τ₁ t₂ τ₂).weight (WaitLaw.discount ω (expFactor ω)))
         ((G₁.parA G₂ μ κ WaitLaw.fixed t₁ τ₁ t₂ τ₂).lift (Profile.par S₁ S₂ κ π₁ π₂))
         (fun x => g₁ x.1 && g₂ x.2.1) (fun _ => 0) (x₁, x₂, .fresh)
-
-/-- **(PE1) on the product with pending draws, repaired**: for persistent goals and product
-policies the capability of the pair is at least the product when every play of both components
-ends with a waypoint move (the repair of `ParAGacPairGe`)
-
-* `S₁`, `S₂`: the signatures of the two components
-* `X₁`, `X₂`: the states of the two components
-* `[DecidableEq X₁]`, `[DecidableEq X₂]`: component states are compared (pending draws)
-* `G₁`, `G₂`: the two real forms with the finite laws of waits
-* `μ`: the match in `S₂` of each mover of the product
-* `κ`: the owner in the product of each mover of `S₂`
-* `t₁`, `τ₁`: the times and event times of component 1
-* `t₂`, `τ₂`: the times and event times of component 2
-* `hμ`: `μ` and `κ` are a matching of the movers
-* `hm`: every owner of a draw of `G₂` is matched back to itself
-* `hG₁`, `hG₂`: the two forms are well formed
-* `hwe₁`, `hwe₂`: every play of each form ends with a waypoint move (`WaypointBeforeEnd`)
-* `ht₁`, `ht₂`: the time is in the states of both forms, with the fixed laws `WaitLaw.fixed`
-* `he₁`, `he₂`: `t₁`, `τ₁` and `t₂`, `τ₂` are event times
-* `π₁`, `π₂`: the profiles of the two components
-* `hπ₁`, `hπ₂`: both are policies
-* `g₁`, `g₂`: the goals of the two components
-* `hp₁`, `hp₂`: both goals are persistent
-* `ω`: the discount rate
-* `hω`: `ω ≥ 0`
-* `x₁`, `x₂`: the start states of the two components
-* `hx`: the two start states have the same time
-
-The result is `GAC₁(g₁, x₁) · GAC₂(g₂, x₂) ≤ GAC(g₁ ∧ g₂, (x₁, x₂, fresh))`, GAC with the
-standard weight with the factors `e^(−ω d)` and the continuation 0, under `π₁`, `π₂` and the
-product profile (open, `sorry`; strengthened further by
-`parA_gac_pair_ge_of_waypointEnd_of_subNoWait_of_goalAtWaypoint`, proved in
-`SafeAgents/Power/Axioms/ParRelationsCap.lean`, with no wait on sub-moves of both components and
-component 2's goal entered from outside only at a waypoint). -/
-theorem parA_gac_pair_ge_of_waypointEnd (hμ : GameSig.IsMatching S₁ S₂ μ κ)
-    (hm : EventGameForm.ParMatched G₂ μ κ) (hG₁ : G₁.WF) (hG₂ : G₂.WF)
-    (hwe₁ : G₁.WaypointBeforeEnd) (hwe₂ : G₂.WaypointBeforeEnd)
-    (ht₁ : G₁.TimeInState WaitLaw.fixed t₁) (ht₂ : G₂.TimeInState WaitLaw.fixed t₂)
-    (he₁ : G₁.EventTimes t₁ τ₁) (he₂ : G₂.EventTimes t₂ τ₂) {π₁ : Profile S₁ ℝ}
-    {π₂ : Profile S₂ ℝ} (hπ₁ : π₁.IsPolicy) (hπ₂ : π₂.IsPolicy) {g₁ : X₁ → Bool} {g₂ : X₂ → Bool}
-    (hp₁ : G₁.Persistent g₁) (hp₂ : G₂.Persistent g₂) {ω : ℝ} (hω : 0 ≤ ω) {x₁ : X₁}
-    {x₂ : X₂} (hx : t₁ x₁ = t₂ x₂) :
-    G₁.gac (G₁.weight (WaitLaw.discount ω (expFactor ω))) (G₁.lift π₁) g₁ (fun _ => 0) x₁ *
-        G₂.gac (G₂.weight (WaitLaw.discount ω (expFactor ω))) (G₂.lift π₂) g₂ (fun _ => 0) x₂
-      ≤ (G₁.parA G₂ μ κ WaitLaw.fixed t₁ τ₁ t₂ τ₂).gac
-        ((G₁.parA G₂ μ κ WaitLaw.fixed t₁ τ₁ t₂ τ₂).weight (WaitLaw.discount ω (expFactor ω)))
-        ((G₁.parA G₂ μ κ WaitLaw.fixed t₁ τ₁ t₂ τ₂).lift (Profile.par S₁ S₂ κ π₁ π₂))
-        (fun x => g₁ x.1 && g₂ x.2.1) (fun _ => 0) (x₁, x₂, .fresh) := by
-  sorry
 
 /-- **(PE2) on the product with pending draws**: if component 2 is decided at once at `r` (its
 draws there have duration 0) and component 1 has no event at the time of the start, the

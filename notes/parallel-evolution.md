@@ -1209,3 +1209,12 @@ every charged synchronous next-waypoint landing starts both rounds with equal ho
 rank, and derives `parA_sync_gac_of_round` by induction on the sum of component ranks. The two
 original Trial theorems are thin wrappers; round 7 (c) is complete. Only the original capability
 repair of round 7 (b) remains open in `Relations.lean`.
+
+
+**Status (22 December 2026, wave 11, S3SG round 7 (b), original capability repair disproved).**
+`Trial/Parallel/OriginalCap.lean` proves `not_ParAGacPairGeOfWaypointEnd` with exactly the
+original assumptions. A sub-move with well-formed `WaitPiece.cut 2 1 (1/2)` is followed by a
+zero-duration waypoint; component 2 is terminal and already in its goal. Its discount at rate 1
+is `4/3 − (2/3)e⁻¹ > 1`, but product GAC is at most 1. Thus waypoint-ending alone cannot repair
+the pair-capability bound. The strengthened theorem with no sub-move waits and waypoint goal
+entry remains valid. This settles the last open item of round 7.
