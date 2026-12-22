@@ -10,6 +10,14 @@ Keep this file current: update it whenever the state changes, and push.
   Use lightweight agents for independent triage. After roughly two or three elaboration failures,
   simplify the proof design or inspect exact signatures instead of continuing tactical patches.
   Full gates remain for public Lean migrations, not intermediate development.
+- **22 December 2026: original capability repair disproved and merged after GATE-OK (`44e8646`).**
+  `Trial/Parallel/OriginalCap.lean` proves `not_ParAGacPairGeOfWaypointEnd`: a well-formed
+  sub-move wait has discount `4/3 − (2/3)e⁻¹ > 1`, while product GAC is at most 1. The original
+  theorem is removed and replaced by the closed false proposition and disproof; the strengthened
+  proved variant is unchanged. `Relations.lean` now has no `sorry`. Gate: 12941 `SafeAgents`, 3813
+  `Trial` declarations, standard axioms only; `check_cites` ok (121 citations in 45 documents),
+  `check_sources` ok (229 files), counterexample argument docs 0 of 9 missing and 0 misfit.
+  Private backup `6604d83`. Round 7 is fully settled. Next: S3SE split exposure or S3SH I6a.
 - **22 December 2026: synchronous round and GAC merged after GATE-OK (`032381e`).**
   `ParSyncRound.lean` proves `parA_nextWaypointAt_fresh_of_round` and
   `parA_sync_round_of_round` by direct round-block induction. `ParRoundGac.lean` proves generic
