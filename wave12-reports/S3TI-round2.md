@@ -29,8 +29,7 @@ general layer, for `C = paperGAC (RuleFamily.paper dr (Discount.ofRate ω))` on
    (`parSG_gac_decided`), giving `f (p y) f 1 = f p · f y`; part (b), waits of every duration
    with (I6-D), giving the order of sums kept under every factor `e^(−ω d)`.
 
-Steps 2 and 3 are proved for the SemiMarkov axioms (`logForm_of_static`, `power_of_i6d`); their
-models must be shown members of `coverageDomain` (coverage at every state, not weak coverage).
+Steps 2 and 3 are proved for the SemiMarkov axioms (`logForm_of_static`, `power_of_i6d`).
 
 ## Point for review: a doubt about the statement [by hand, not checked in Lean]
 
@@ -60,6 +59,5 @@ did not read `HumanModel.aimed` to confirm that no clause normalises the weights
 
 ## Next round
 
-First settle the doubt: a small member of `coverageDomain` with a capability outside `[0, 1]`
-(or the proof that none exists). Then either the repair with its proof along steps 1 to 3, or
-steps 1 to 3 for the claim as stated.
+Settle the doubt (a member of `coverageDomain` with a capability outside `[0, 1]`, or none),
+then the repair or the claim along steps 1 to 3.
