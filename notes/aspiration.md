@@ -148,7 +148,7 @@ are the paper's conditions (6) and (7) (Section 3), with the draw stage and the 
 stage added and with the hull of the union in (6). `mix_subset_convexHull`: the paper's form of
 (6), the union over laws on the menu of the weighted sums, lies in the hull of the union, so a
 family that satisfies the paper's (6) satisfies the form here; the converse inclusion for convex
-non-empty sets (`convexHull_subset_mix`) is a statement. Results:
+non-empty sets (`convexHull_subset_mix`) is a statement (proved since, Section 9). Results:
 
 - `SelfSupporting.subset_feas`: a self-supporting family lies inside the feasibility sets, at all
   three stages (the plan's "lemma that a self-supporting family lies inside the feasibility
@@ -175,11 +175,11 @@ aspiration is a set `ℰ ⊆ V`. There are three kinds of step, one per stage:
 
 The draw and the moves of other players are fixed-probability splits like the landing; only the
 free mover's move chooses probabilities. Statements `exists_drawSplit`, `exists_actSplit`,
-`exists_landSplit`: for a self-supporting family and a non-empty aspiration inside its set at
-that stage, a split exists (singletons suffice, as the paper's footnote to Section 3 notes; at a
-free mover's move, merging the points that belong to the same action needs the convexity of
-`F.act`). The paper's shift-and-shrink maps (Section 4) are particular splits and are not
-defined here.
+`exists_landSplit` (proved since, Section 9): for a self-supporting family and a non-empty
+aspiration inside its set at that stage, a split exists (singletons suffice, as the paper's footnote
+to Section 3 notes; at a free mover's move, merging the points that belong to the same action needs
+the convexity of `F.act`). The paper's shift-and-shrink maps (Section 4) are particular splits and
+are not defined here.
 
 ## 5. Memory and the aspiration
 
@@ -329,6 +329,12 @@ on `withMemory` and `withMemoryFor`, `writeMem_rankLaw`, `MemRule.value_eq`, and
 Without proof (`sorry`, task 9.2): `convexHull_subset_mix`, `SetSpec.feas_eq_convexHull_pure`
 (Lemma 1), `SetSpec.exists_drawSplit`, `SetSpec.exists_actSplit`, `SetSpec.exists_landSplit`,
 `feas_eq_values_hist`, `exists_rule`.
+
+*Status (24 December 2026).* `convexHull_subset_mix`, `SetSpec.exists_drawSplit`,
+`SetSpec.exists_actSplit` and `SetSpec.exists_landSplit` are proved, statements unchanged, in
+`Trial/Aspiration/SetValuedSplit.lean`; the first holds without a hypothesis on the sets
+(`convexHull_subset_mix_of_any`). Open: Lemma 1, now in `Trial/Aspiration/SetValuedLemma1.lean`,
+`feas_eq_values_hist` and `exists_rule`.
 
 Choices to revisit (easy to reverse): the data of the recursion as one record `SetSpec`; the
 value below the rank is `∅` for sets and `[]` for lists (never read under the rank law); the

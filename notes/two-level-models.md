@@ -601,6 +601,11 @@ or mixed); `#print axioms` shows `propext`, `Classical.choice` and `Quot.sound` 
 
 ### 9.2 What is left (`sorry`)
 
+*24 December 2026: `macroForm_weight` is proved as `macroForm_weight'` in
+`Trial/Levels/HierarchyWeight.lean`, along the plan of the first item; its hypothesis `hnone` (the
+weight 1 at no wait) is not used. The statement with `sorry` stays in `Hierarchy.lean` for now;
+`macroForm_wf` is open.*
+
 - `macroForm_weight`. Not proved. The proof along the definitions needs two inductions on the
   rank that are not written: the landing marginal of `exitDurL` is `exitKernelL` (denotations),
   and the exit law of the weighted fine kernel is the image of the joint law of landing and

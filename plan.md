@@ -3641,8 +3641,9 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   `Trial/Resp/Unfold.lean` against the library's own `GTree`, for every model and every linearly
   ordered field, together with the statements on terminal leaves, unary nodes and branches of
   probability zero. The embedding of a tree (`Trial/Resp/Embed.lean`) is well formed; that the
-  round trip is a renaming of the tree under the hypotheses of D7 is stated and open
-  (`roundTrip_renaming`), while their necessity is proved. Degrees agree by the kernel on four
+  round trip is a renaming of the tree under the hypotheses of D7 is proved since 24 December 2026
+  (`roundTrip_renaming`, `Trial/Resp/EmbedRoundTrip.lean`), and so is their necessity.
+  Degrees agree by the kernel on four
   embedded library examples (`Trial/Resp/Examples.lean`). L13, L15 and L16 pass with no change
   to the core or the library.
   Done (task 2.14, 3 December 2026): the data of the bridge type-check against GameTheory at its
@@ -4402,7 +4403,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   library's own tree type.
   Result (13 December 2026): under L16 (Section 6.2, "Result (task 2.3 …)") and in
   `notes/responsibility-bridge.md`, Section 10; `Trial/Resp/Unfold.lean`, `Embed.lean` (one
-  `sorry`, `roundTrip_renaming`) and `Examples.lean`. Left: the superseded copy `TreeTarget` in
+  `sorry`, `roundTrip_renaming`, proved on 24 December 2026 in `EmbedRoundTrip.lean`) and
+  `Examples.lean`. Left: the superseded copy `TreeTarget` in
   `Trial/CoreSketch/Views.lean`.
 - 2.4 Assistance games: the optional utility label; the AI player's belief as a conditional
   probability; the value as an expected discounted sum. Utility goals are a goal family without a
@@ -4452,7 +4454,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   at charged draws are, and sound; self-supporting families lie inside them, and the
   reference hulls of any finite list of policies are self-supporting without an assumption of
   nondegeneracy; five statements (Lemma 1 of the aspiration paper, the converse of
-  `mix_subset_convexHull`, the existence of the three propagation steps) are left for task 9.2.
+  `mix_subset_convexHull`, the existence of the three propagation steps) are left for task 9.2;
+  all but Lemma 1 are proved since 24 December 2026 (`Trial/Aspiration/SetValuedSplit.lean`).
   Question C32 (how an aspiration crosses events the AI player does not observe) has no working
   default.
 - 2.9 Hierarchy: a two-level model with a state map, an action refinement into options, and the
@@ -4465,7 +4468,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   kernel (one well-formedness evaluation exceeds 15 GB, so the check is split in two); the coarse
   player for two members, realisability readings (j) and (u) separated by the coin example. As
   specified, `macroForm_wf` is false (counterexample `LiveExample.not_wf`, a landing law of mass
-  0); it now has the hypothesis `hlive`. Two `sorry` remain: `macroForm_weight`, `macroForm_wf`.
+  0); it now has the hypothesis `hlive`. Two `sorry` remain: `macroForm_weight`, `macroForm_wf`
+  (the first proved on 24 December 2026 in `Trial/Levels/HierarchyWeight.lean`).
 - 2.10 An embedded AI player: a toy reality in which an AI player's sensor reading, memory and model
   code are state components and its decision procedure is plugged in as its policy; reopening its
   choice for a counterfactual.
@@ -4486,7 +4490,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   to check early that the two layers can share their vocabulary.
   Done (14 December 2026; specification and result in `notes/measurable-layer.md`; ruling 87):
   `Trial/Measurable/Form.lean`, `Embed.lean` and `Clock.lean` without `sorry`, and
-  `Trial/Measurable/Stated.lean` with ten statements left with `sorry`; the law of the waiting
+  `Trial/Measurable/Stated.lean` with ten statements left with `sorry` (six since 24 December 2026,
+  the others proved in `Trial/Measurable/Proofs*.lean`); the law of the waiting
   time is one per whole move. The second half of the test of L4 is passed, with the
   qualifications of ruling 87.
 - 2.12 The design counterexamples over ℚ, *with proofs* (they are cheap; (a) to (c) justify
@@ -4837,7 +4842,9 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   (`not_firstTheoremCountWeightedAx`, `CountWeightedAx.lean`), and with the compatibility at every
   mass it is proved, without (CW4) and (CW6) (`firstTheoremCountWeightedAll`,
   `CountWeightedAll.lean`). G3 is proved on the rule of a state (`firstTheoremCountDuration`,
-  `CountDuration.lean`; SemiMarkov models with durations are not built); G4 is next.
+  `CountDuration.lean`; SemiMarkov models with durations are not built); G4 is next. Result (24
+  December 2026): the random waits of G5 are settled on the rule of a state
+  (`Trial/Power/CountRand*.lean`, definitions for review); models and several robots are open.
   (h) Later, not yet scheduled (the user, 3 December 2026): axioms that state properties of IP
   directly, without reference to goals, to find which of them distinguish the power metrics from
   metrics based on channel capacity, in particular `KlyubinEmpowerment` (`notes/power-axiomatics.md`).
@@ -5169,6 +5176,8 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   defined through the agent's own record of (label, action) pairs, in two named strengths with
   the implication between them (at the agent's decision points, which the compiled sketch states;
   at all histories), and each statement uses the weakest that suffices (default; question D8).
+  Done in the trial (24 December 2026): `Trial/Resp/Recall.lean`, `RecallCheck.lean`, the
+  definitions for review.
 - 4.4 Invariance of the waypoint chain, and of the linear metrics, under reordering hidden sub-moves
   within an event. The statement gives the correspondence of policy profiles explicitly, at the
   level of the waypoint chain (one composed kernel per event), and has a time box; the bridge to

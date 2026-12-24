@@ -1071,6 +1071,13 @@ Trial.Measurable.Stated` passes [checked]. `Form.lean` (738 lines), `Embed.lean`
 - **S**: the eight statements of Section 6.5, with `WaitLaw.toMeasure` defined (a cut clock is
   `expWait Λ` conditioned on `[0, d)`; a sequence the image of the product under the sum).
 
+*Status (24 December 2026).* Four of the ten statements are proved under their names and have left
+`Stated.lean`, which has 6 `sorry`: `measurable_cons` (`Trial/Measurable/ProofsCons.lean`), so the
+path law is not the junk value 0; `restLaw_expWait` and `raceKernel_eq_race` (`ProofsClock.lean`);
+`WaitLaw.isProbabilityMeasure_toMeasure` (`ProofsFamily.lean`). Open:
+`isProbabilityMeasure_moveLaw`, `stepAt_le_one`, `pathLaw_isProb`, `measurable_linValue`,
+`pathLaw_toKernelForm` (E6) and `WaitLaw.laplaceWeight_toMeasure`.
+
 ### 11.2 The half-test (Section 5.3), as found
 
 | Item | Finite | Counterpart found | Class |
@@ -1142,4 +1149,4 @@ are written and their values proved.
 qualifications of Section 5.5 (the first is now ruling 87) and these: E5 takes measurable
 weights; `measurable_cons` and E6 are not proved, so the path law is untested; the race's
 identity with the race of the two rests (`raceKernel_eq_race`) and memorylessness are statements
-only.
+only (all but E6 proved since: the status in 11.1).

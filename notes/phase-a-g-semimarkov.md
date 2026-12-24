@@ -36,7 +36,8 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | G2: N2-w from the invariance under splitting | proved (wave 11), the shape of (W2) assumed; without it false (count axioms on triples), with compatibility at every mass proved (wave 11) | 5.2 | J9 |
 | G3: the split of a wait gives D-t; D-t is N2 at unit durations | proved on the rule (wave 11) | 5.3 | J10 |
 | G3: D-t and the SemiMarkov sum form with singleton goals differ | proved on the rule for the note's per-state count (wave 11) | 5.3 | J10 |
-| G4, G5, G6 | [a sketch] / [open] | 5.4–5.6 | – |
+| G5: a random wait on the rule of a state: the event rule and the capability rule, each characterised; both kernels only at `ζ = 1` | proved on the rule (wave 12, trial); models and several robots [open] | 5.5 | – |
+| G4, G6 | [a sketch] / [open] | 5.4, 5.6 | – |
 
 ## 2. Shared tools
 
@@ -341,7 +342,7 @@ fails on the new domain is reported (rule 37).
 | G2 | weights on states, `w = Ψ/p₀` | splitting into micro-states | N2-w [by hand] |
 | G3 | durations per event | the split of a wait; N2 at `d = 1` | D-t [by hand] |
 | G4 | information maps | full information gives G3 | form unchanged [a sketch] |
-| G5 | continuous time, several robots | step paths give G3 | [open] |
+| G5 | continuous time, several robots | sure waits give G3 | two rules, proved on the rule; models [open] |
 | G6 | weights on humans and actions | unit weights give G5 | (Split) at P; actions [open] |
 
 ### 5.1 G1: acyclic graphs and B4
@@ -411,6 +412,25 @@ A random wait is a chance event followed by sure waits: the capability-based ker
 `(q E a^D)^ζ` and the event kernel `E a^(ζD)` differ for a non-degenerate `D` and `ζ ≠ 1`
 (Jensen), as B4 does; the immediate term of a random wait is [open]. With several robots, `q` is
 read under the profile of all AI players. Compatibility: on step paths with sure durations, G3.
+
+**Status (24 December 2026, wave 12): proved on the rule of a state** (`Trial/Power/CountRand.lean`,
+`CountRandCap.lean`, `CountRandSplit.lean`; the definitions are for review). With the compatibility
+`AxiomG5Sure` (a sure wait gives D-t):
+
+- (Chance), `AxiomG5Chance` (the count is the mean over the wait of the counts with the sure waits),
+  characterises the event rule, with the kernel `E a^(ζD) q^ζ` and the immediate term
+  `(1 − E a^(ζD))/(1 − a^ζ)` (`eventRule_of_axioms`, `eventRule_eq`). For `0 < a < 1` and `ζ > 0`
+  the axiom that the count reads the wait only through `E a^(ζD)` (`AxiomG5CapZ`) does the same
+  (`eventRule_of_capZ`).
+- (Cap), `AxiomG5Cap` (the count reads the wait only through `E a^D`), characterises the capability
+  rule for `0 < a < 1`, with the immediate term `(1 − (E a^D)^ζ)/(1 − a^ζ)`, which was open
+  (`capRule_of_axioms`). With the immediate term of the event rule instead, (Cap) fails
+  for `ζ ≠ 1` (`not_capMeanRule_cap`).
+- Both rules meet the split of a random wait (`eventRule_split`, `capRule_split`), so the split does
+  not separate them; at `ζ = 1` they agree, and (Sure), (Chance) and (Cap) together force `ζ = 1`
+  (`g5_exponent_one`, for `0 < a < 1`, `ζ > 0`).
+
+Open: models with random waits, and the definition of `q` with several robots on a model.
 
 ### 5.6 G6: weights on humans and on actions
 
@@ -1027,7 +1047,8 @@ apart (`terminalPP`) is 0 at `x 0` and 1 at `z`. With P at the end state added,
 exposes each age, and the equivalence gives the path claim. This proves the current existential
 `SplitOf` formulation. The split uses a universal unit-weight goal record, and `SplitOf` does not
 couple its humans' goals to the original ones; a stronger intended formulation with that coupling
-is not established by this construction. With the exposure assumed directly,
+is not established by this construction (stated since, see the status of wave 12 at the end of this
+section). With the exposure assumed directly,
 the path claim was already available as `SMInstPathStepExposed` (`smInstPathStepExposed`). Library
 `SafeAgents/Power/Axioms/SMInstSums.lean`: the two readings of the end are `instSum` (`ln(1/γ)
 ∫_0^∞`, the end weight `1/(1 − γ)`) and `instEndSum` (`ln(1/γ)/(1 − γ) ∫_0^(D+1)`, the end value
@@ -1066,6 +1087,20 @@ and only `FindingI6aPowerWCCDtEndMono` of these claims remains open in
 standard axioms only (12198 `SafeAgents`, 3820 `Trial` declarations). The full gate is GATE-OK;
 focused `check.sh`, `check_cites` (121 citations in 45 documents), `check_sources` (216 files) and
 `check_argdocs` (0 of 156 arguments without an entry) passed as well.
+
+**Status (24 December 2026, wave 12): the split coupled with goals; Q3 proved.** The relation
+`TimedSit.GoalSplitOf` (`Trial/Power/SMSplitGoal.lean`, for review) strengthens `SplitOf`: the split
+carries the counted humans, the relevant humans, the weights, the goals with their volumes and the
+targets at the old states; the targets and the relevant humans at the new states are free. The two
+claims read with it verbatim, `SMGoalSplitExposure` and `SMGoalInstPathStepEndClaim`, are false
+(`not_SMGoalSplitExposure`, `not_SMGoalInstPathStepEndClaim`): the exposure asks a split with unit
+weights and the coupling keeps the weights, so the chain of one link of duration 1 with the weight 2
+has none. The repairs restricted to situations with unit weights, `SMGoalSplitExposureUnit` and
+`SMGoalInstPathStepEndClaimUnit`, are open. Q3 (`AdditiveOuter`) is a theorem
+(`additiveOuter_holds`, `SafeAgents/Axiomatics/ClassicalProofs.lean`), so every result of this note
+"under Q3" holds without it; four of them are restated so in
+`SafeAgents/Power/Axioms/UncondQ3.lean` (`logMeanForm_uncond`, `logSumForm_uncond`,
+`weightedForm_uncond`, `separable_of_C01_uncond`). Q1 remains an argument.
 
 ## 7. Points for the user
 

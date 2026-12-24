@@ -722,6 +722,12 @@ alias, and a term built from the library's constructors is shown with the librar
 
 ### 10.3 What is stated and not proved
 
+*24 December 2026: `roundTrip_renaming` is proved, with the statement verbatim, as
+`RoundTripProof.roundTrip_renaming` in `Trial/Resp/EmbedRoundTrip.lean` (tools in
+`EmbedRenaming.lean`); the hypothesis `T.WF` is not used. So the two hypotheses of question D7 are
+necessary (`roundTrip_needs`) and sufficient. The statement with `sorry` stays in `Embed.lean`,
+since `Examples.lean` uses it. The text below is the state of phase 2.*
+
 One statement of `Embed.lean` is `sorry`. It is stated in full.
 
 - `roundTrip_renaming`: `T.WF → PosProb T → T.NoUnary →` for every profile π,
@@ -800,7 +806,7 @@ rock-throwing tree, so it depends on that statement. No other declaration of `Ex
    (`roundTrip_wf`), with no hypothesis on unary nodes or zero probabilities.
 5. `roundTrip_needs` holds without `roundTrip_renaming`: the two hypotheses of question D7 are
    necessary for the round trip to be a renaming, whether or not they are sufficient. That they
-   are sufficient is the unproved statement.
+   are sufficient was the unproved statement (proved since, 10.3).
 6. `TreeViewTerminal` uses the label list of the view: a decision move of an opened player whose
    label were missing from `occLabels` would become a leaf at a state that is not terminal. The
    proof shows through `mem_occLabels` that this case does not occur.

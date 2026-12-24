@@ -7,3 +7,4 @@ import SafeAgents.Axiomatics.Steps
 import SafeAgents.Axiomatics.Translation
 import SafeAgents.Axiomatics.Lotteries
 import SafeAgents.Axiomatics.Classical
+import SafeAgents.Axiomatics.ClassicalProofs

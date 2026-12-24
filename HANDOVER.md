@@ -33,14 +33,68 @@ Keep this file current: update it whenever the state changes, and push.
     `Trial/Aspiration/`, `Trial/Mind/InferenceOpen.lean`, `Trial/Measurable/Stated.lean`,
     `Trial/Levels/Hierarchy.lean`, a goal-coupled `SplitOf`, `FirstTheoremIPZRel`, G5 and G6,
     proofs of the named hypotheses Q2 and Q3, the worked example over ℚ, task 3.9.
-- **Usage limits.** At 10:13 UTC all seventeen agents and both helper sessions stopped at the
-  five-hour usage limit, nine minutes after the launch; nothing was lost (the agents had only
-  read). After the reset (14:20 UTC) they were resumed at 14:27 UTC with `SendMessage` (ids:
-  private `drafts/briefs-2026-12-24/agents.txt`), the helpers with a session message. The user
-  asked that the work resume automatically after each reset, helpers included: the scheduled
-  task "Wave 12 watchdog" (`trig_015Bnc1RdwxrDKMjox8xkmjx`, hourly at minute 26) does that
-  and disables itself after 08:30 UTC on 25 December. With this many agents a window is
-  used up quickly; tokens, not Lean time, are then the binding constraint.
+- **Usage limits (the binding constraint).** A five-hour usage window is used up in about ten
+  minutes when all seventeen agents here and the two helper sessions with their eleven agents
+  run, and a large part of that goes into re-reading contexts after a resume (an agent's
+  context is about 250 000 tokens). Windows so far: launch 10:04 UTC, all stopped 10:13; reset
+  14:20, resumed 14:27, all stopped by 14:38; reset 19:20. Rules since the third window:
+  (1) merge first, with nothing else running; (2) resume few agents, by priority, and let
+  each run to a finished round; (3) registers by an agent on a cheaper model. Priority: the
+  criteria of Checkpoint 3 (tasks 3.1, 3.2, 3.3, 3.6, the worked example over ℚ, step (g)),
+  then the open claims of Phase A, then Stages 4 to 9. Resumed at 19:42 UTC: S3BA, S3BB,
+  S3BC, S3BD, S3BE, S3TG here; S3TI, S3TF, S3TK, S3TH in helper A; S3BG, S7A in helper B.
+  Stopped, with their work saved (private `wip/`, files in the main checkout): S3TA, S3TB,
+  S3TC, S3TD, S3TE, S3BF, S3BH, S4B, S4C, S5A, S5B here; S4A, S4D in helper A; S9A, S9B, S6A
+  in helper B. Resume them with `SendMessage` (ids: private
+  `drafts/briefs-2026-12-24/agents.txt`) as rounds finish or in the next window. The
+  scheduled task "Wave 12 watchdog" (`trig_015Bnc1RdwxrDKMjox8xkmjx`, hourly at minute 26)
+  wakes this session after each reset; it disables itself after 08:30 UTC on 25 December.
+  The machine was restarted during the second pause: background scripts die then, and the
+  first Lean build afterwards reads from a cold disk.
+- **Merge batch 1 (24 December, GATE-OK at 19:46 UTC): the helpers' first rounds**, twenty-three
+  Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
+  `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
+  - S3TK: the named hypothesis Q3 is proved (`additiveOuter_holds`,
+    `SafeAgents/Axiomatics/ClassicalProofs.lean`); five corollaries `_uncond` without it
+    (`SafeAgents/Power/Axioms/UncondQ3.lean`), Q1 still an argument. Q2 not started.
+  - S3TI: `FirstTheoremIP` is false under the hypotheses `QuasiArithRepSeq` and
+    `InvariantGeneratorScale` (`not_firstTheoremIP'`); `FirstTheoremIP4S` is false outright
+    (`not_firstTheoremIP4S'`; counter-model `paperC (1/2)`;
+    `Trial/Power/Axioms/FirstIPVerdict*.lean`). `FirstTheoremIPZRel` is open; its last step
+    is proved.
+  - S3TF: the goal-coupled split of waits is stated (`Trial/Power/SMSplitGoal.lean`); both
+    verbatim claims are false (a chain with weight 2); two unit-weight repairs are open.
+  - S3TH: G5 proved on the rule of a state (`Trial/Power/CountRand*.lean`): the event rule
+    and the capability rule are characterised, both only at ζ = 1. Models and several robots
+    are open; G6 is next.
+  - S4D: task 4.3 done in the trial (`Trial/Resp/Recall.lean`, `RecallCheck.lean`), with a
+    toy as separating example. Task 4.4 not started.
+  - S4A: `roundTrip_renaming` proved in the namespace `RoundTripProof`
+    (`Trial/Resp/EmbedRoundTrip.lean`); the copy with `sorry` stays in `Trial/Resp/Embed.lean`
+    because `Trial/Resp/Examples.lean` uses it.
+  - S9A: `convexHull_subset_mix` and the three splits proved
+    (`Trial/Aspiration/SetValuedSplit.lean`). Lemma 1, `feas_eq_values_hist`, `exists_rule`
+    are open.
+  - S9B: lemmas on the occupation measure proved (`Trial/Mind/InferenceOcc.lean`). By hand:
+    `sophFixed_eq_linear` fails at n = rank x₀ when b₀ lists cancelling entries; the repair
+    is not yet in Lean.
+  - S7A: four statements of the measurable layer proved (`Trial/Measurable/Proofs*.lean`);
+    six `sorry` are left in `Stated.lean`. Next: `isProbabilityMeasure_moveLaw`.
+  - S6A: `macroForm_weight'` proved (`Trial/Levels/HierarchyWeight.lean`); `macroForm_wf` open.
+  - S3BG: count-level definitions on a Round model (`Trial/Examples/PowerCount.lean`); the
+    worked example over ℚ is not yet in.
+  - Handed back to the helpers (text checks): argument lists in `UncondQ3.lean`,
+    `EmbedRenaming.lean`, `ProofsCons.lean`; one line of 105 characters in
+    `EmbedRenaming.lean`; headers that name files not yet committed. `check_argdocs.py`
+    sees nothing in the new files until `tools/browser/build.py` has been rerun.
+  - **For the user's review (plan rule 37), new trial definitions that carry meaning:**
+    `TimedSit.GoalSplitOf`, `GoalSplitExposes`, `GoalStepExposed`, `GoalInstValue`,
+    `GoalInstPath`, `GoalStepConstant` (`Trial/Power/SMSplitGoal.lean`); `IsWait`, `waitMean`,
+    `eventRule`, `capRule`, `capMeanRule`, `AxiomG5Sure`, `AxiomG5Chance`, `AxiomG5Cap`,
+    `AxiomG5CapZ`, `waitAdd`, `AxiomG5Split` (`Trial/Power/CountRand*.lean`); `groupRecord`,
+    `CompleteInformation`, `PerfectGroupRecall`, `PerfectGroupRecallAll`, `PerfectRecallAll`
+    (`Trial/Resp/Recall.lean`); `countPower`, `countAggregate`, `countLongTerm`
+    (`Trial/Examples/PowerCount.lean`).
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

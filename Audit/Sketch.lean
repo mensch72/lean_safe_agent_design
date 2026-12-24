@@ -49,6 +49,20 @@ import Trial.Power.SMFirstTEv
 import Trial.Power.SMInstClaims
 import Trial.Power.Shape
 import Trial.Resp.Unfold
+import Trial.Aspiration.SetValued
+import Trial.Aspiration.SetValuedSplit
+import Trial.Examples.PowerCount
+import Trial.Measurable.ProofsClock
+import Trial.Measurable.ProofsCons
+import Trial.Power.Axioms.FirstIPVerdict
+import Trial.Power.Axioms.FirstIPVerdictUncond
+import Trial.Power.Axioms.FirstIPVerdictZ
+import Trial.Power.CountRand
+import Trial.Power.CountRandCap
+import Trial.Power.CountRandSplit
+import Trial.Power.SMSplitGoal
+import Trial.Resp.Recall
+import Trial.Resp.RecallCheck
 
 /-! Axiom audit of the trial definitions (`Trial/`), which are outside the main library: the same
 check as `Audit.Axioms`, for the modules under `Trial` that are imported here.  These are the trial

@@ -28,8 +28,8 @@ are named but not all written; [open]; [proposed].
 | Statement | Status on the Round domain | Uses |
 |---|---|---|
 | `FirstTheoremGAC` | holds as stated [proved in Lean: `firstTheoremGAC`] | Q1 for lotteries; (C1a) not used |
-| `FirstTheoremIP` | parts 1 to 3 fail [proved in Lean: `FindingIPLexCounter`], part 4 holds emptily [by hand] | – |
-| `FirstTheoremIP4S` | part 1 holds [proved in Lean]; part 2 fails as stated [proved in Lean: `FindingIP4SConvexCounter`], holds corrected [proved in Lean: `firstTheoremIP4SRound`] | Q3 |
+| `FirstTheoremIP` | false [proved in Lean under Q1, Q2 and Q3: `not_firstTheoremIP`; without Q3: `not_firstTheoremIP'`]: parts 1 to 3 fail [proved in Lean: `FindingIPLexCounter`], part 4 holds emptily [by hand] | – |
+| `FirstTheoremIP4S` | false [proved in Lean: `not_firstTheoremIP4S'`]: part 1 holds [proved in Lean]; part 2 fails as stated [proved in Lean: `FindingIP4SConvexCounter`], holds corrected [proved in Lean: `firstTheoremIP4SRound`] | Q3 |
 | `FirstTheoremIP34E` | holds as stated [proved in Lean: `firstTheoremIP34E`]; its hypothesis Q2 (scaling) is not used | Q3 |
 | `FirstTheoremIPZ` | holds emptily: its hypotheses contradict each other [proved in Lean: `FindingIPZEmpty`, `firstTheoremIPZ`] | – |
 
@@ -45,7 +45,9 @@ stated, after an extension of the realised laws to all lotteries on `[0, 1]` (Se
 (H)); `AdditiveOuter` is applied as stated, after an extension of the multipliers (Section 5.1);
 `QuasiArithRepSeq`, `InvariantGeneratorScale` and `InvariantGeneratorShift` are used by no proof of
 this note. The restricted scaling result that `FirstTheoremIP34E` needs is proved directly
-(Section 6, about 250 lines of Lean).
+(Section 6, about 250 lines of Lean). Since 24 December 2026 Q3 is a theorem
+(`additiveOuter_holds`, `SafeAgents/Axiomatics/ClassicalProofs.lean`); `AdditiveOuter` stays as a
+named hypothesis in the statements.
 
 ## 2. The values on the Round domain, and the realisation lemmas
 
@@ -166,11 +168,12 @@ profile at the state. Then:
 So the hypotheses of the first three parts hold and `IPSeparable` fails; `IPConvex` and `IPPower`
 imply the separable form and fail too. Since Q1 for sequences, Q2 and Q3 are true (the checks
 of 14 December 2026 recorded with their statements), `FirstTheoremIP` is false. In Lean,
-`¬ FirstTheoremIP` would need proofs of the three named hypotheses; the finding is stated without
-them (Section 9, step T2). The third part also fails with separability (`FindingIPPowerCounter`,
-[stated in Lean]); the fourth part holds emptily (`ConflictI7Coverage`, [proved in Lean], step
-U8). The docstring of `FirstTheoremIP`, which says that the third and fourth parts are not
-theorems, leaves out that the first two are not either.
+`¬ FirstTheoremIP` needs the three named hypotheses; the finding is stated without them (Section 9,
+step T2), and since 24 December 2026 the verdict is proved from Q1 and Q2 (`not_firstTheoremIP'`,
+`Trial/Power/Axioms/FirstIPVerdictUncond.lean`; Q3 is proved). The third part also fails with
+separability (`FindingIPPowerCounter`, [stated in Lean]); the fourth part holds emptily
+(`ConflictI7Coverage`, [proved in Lean], step U8). The docstring of `FirstTheoremIP`, which says
+that the third and fourth parts are not theorems, leaves out that the first two are not either.
 
 **Why the paper's argument fails.** Debreu's theorem (Q1 for sequences) asks a product of
 connected sets; the realised profiles of a size are `{1} × V₀ⁿ`, with `V₀` not connected.
@@ -212,6 +215,8 @@ Counterexample. For `C` with (C1a) to (C6a), write `γ = γ_C`; take an integer
 But the profiles `{1, 1}` and `{1, x}` force `λ = 1` and `φ′ = φ` on `[0, γ]` for any `λ`, `φ′`
 of `IPLogFormConvex`; a convex `φ′` with these values has `φ′ 1 ≥ 1/2 + (k / 2γ)(1 − γ) > 1`,
 against `φ′ 1 = 1`. With the paper's capability and `γ_h = 1/4`: `φ x = 8 x²` on `[0, 1/4]`.
+Hence `¬ FirstTheoremIP4S`, without a hypothesis since Q3 is proved (`not_firstTheoremIP4S'`,
+`Trial/Power/Axioms/FirstIPVerdictUncond.lean`, 24 December 2026).
 
 ### 5.3 Part 2 corrected [proved in Lean]
 

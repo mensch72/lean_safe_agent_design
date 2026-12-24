@@ -461,6 +461,14 @@ the two doors (`TwoDoors.noUpdate_not_believesSuccessors`, through `sophV_fuel`)
 `sophFixed_eq_linear_bayes`, unchanged (it rests on `Filter.exact` and `fwd_factor`). No proof was
 attempted beyond the statements.
 
+*Status (24 December 2026).* Both stay open. General facts for a proof through the occupation
+measure are proved in `Trial/Mind/InferenceOcc.lean`: a linear metric with weight and factor 1 and
+continuation 0 is the occupation measure paired with the mean contribution of the next move
+(`linValue_eq_expect_occ`), and the flow equation (`expect_occ_eq`). A finding [by hand]:
+`sophFixed_eq_linear` as stated fails at the horizon `n = G.rank x₀` if the list `b₀` has entries
+that cancel, since `hU` reads the list (`Charges`) and `hbel` the measure; the proposed repair adds
+that every state charged by `b₀` has a rank below `n` (or at most `n`).
+
 **The kernel's numbers against Section 1.3** (all in `Mind.TwoDoors`).
 
 | Item | By hand | Kernel | Theorem |

@@ -3390,6 +3390,124 @@ file is below 900 lines. The derived `SplitState` equality instance was replaced
 explicit `.decEq` and instance with the same name and signature; the focused audit now has no
 missing or malformed argument entries.
 
+**Wave 12, S3TK round 1 (24 December 2026): Q3 proved.**
+`SafeAgents/Axiomatics/ClassicalProofs.lean` proves the named hypothesis Q3 as
+`additiveOuter_holds : AdditiveOuter`, through the linearity of a strictly increasing additive
+function on the line (`additive_strictMono_linear`); the multiple of `log₂` is `G e · log 2`. The
+definition stays in `Classical.lean` (rule 8a), and no theorem loses its argument: corollaries
+without it stand beside the originals (ruling 112). `SafeAgents/Power/Axioms/UncondQ3.lean` has
+five: `logMeanForm_uncond`, `logSumForm_uncond`, `weightedForm_uncond`, `separable_of_C01_uncond`
+and `firstTheoremPRoundSum_uncond`; Q1 remains an argument of each, for sequences and, in the first
+four, also for lotteries. Q2 (`InvariantGeneratorShift`, and the trial's `InvariantGeneratorScale`)
+is not started in Lean. For the user: whether theorems should later drop the argument for Q3 or
+keep both forms (default: both).
+
+**Wave 12, S3TI rounds 1 and 2 (24 December 2026): Proposition 2 on the Round domain, both verbatim
+claims disproved.** `Trial/Power/Axioms/FirstIPVerdict.lean` proves `not_firstTheoremIP` from Q1, Q2
+(`InvariantGeneratorScale`) and Q3, and `not_firstTheoremIP4S` from Q3. The hypotheses are needed
+only because each claim is an implication from them. For `FirstTheoremIP` the first part
+(separability) fails for the lexicographic power `lexIP`; for `FirstTheoremIP4S` the second part
+(strict convexity on all of `[0, 1]`) fails for `convexCounterIP`; both are read at the EMPO paper's
+capability `paperC (1/2)`, which meets (C1a) to (C6a), and the forms `…_of` hold for any capability
+that does. With Q3 proved (`FirstIPVerdictUncond.lean`), `not_firstTheoremIP4S'` has no hypothesis
+and `not_firstTheoremIP'` keeps Q1 and Q2. The repairs were proved before: `FirstTheoremIP7S`
+(ruling 97) and `FirstTheoremIP4SRound` (ruling 98). `FirstTheoremIPZRel` stays open and is expected
+to hold [by hand]; `FirstIPVerdictZ.lean` proves its last step (`ipPaperFormGenRel_of_forms`) and
+lists the others: the capabilities of carried goals, the outer function from parallel evolutions
+with static members, and the inner function.
+
+**Wave 12, S3TF round 1 (24 December 2026): a split of waits coupled with the humans' goals.**
+`Trial/Power/SMSplitGoal.lean` states `TimedSit.GoalSplitOf` beside `TimedSit.SplitOf` (ruling 112):
+the split also carries the counted humans, the relevant humans at the old states, the weights, the
+goals with their volumes, and the targets at the old states. The exposure and the instant path are
+read with it. Read verbatim, the two claims `SMGoalSplitExposure` and `SMGoalInstPathStepEndClaim`
+are false: the exposure asks a split with unit weights and the coupling keeps the weights, so the
+counter-model `SMSplitGoal.sit2`, the chain of one link of duration 1 with the weight 2, has no such
+split. The repairs restricted to situations with unit weights, `SMGoalSplitExposureUnit` and
+`SMGoalInstPathStepEndClaimUnit`, are stated and open. For the user: whether the relation should
+also fix the goals at the new states, which it leaves free, and whether the split should be allowed
+other weights than 1 in place of the restriction. The library's `SMSplitExposure`, proved in wave
+11, is not affected.
+
+**Wave 12, S3TH round 1 (24 December 2026): step (g), G5, random waits on the rule of a state.** In
+`Trial/Power/CountRand.lean` a random wait is a finite family of pairs (probability, duration). The
+event rule is the mean of D-t over the wait; the capability rule has the kernel `(q E a^D)^ζ`. With
+the compatibility at sure waits (`AxiomG5Sure`), `AxiomG5Chance` characterises the event rule and
+`AxiomG5Cap` the capability rule, for `0 < a < 1`; the latter forces the immediate term
+`(1 − (E a^D)^ζ)/(1 − a^ζ)`, which the note had left open. The rules agree at `ζ = 1`, and the three
+axioms together force `ζ = 1` (`g5_exponent_one`). The mixed variant `capMeanRule` fails (Cap) for
+`ζ ≠ 1`. `CountRandCap.lean`: (Cap) read through `E a^(ζD)` characterises the event rule, for
+`0 < a < 1` and `ζ > 0`. `CountRandSplit.lean`: both rules meet the split of a random wait, so it
+does not separate them. All theorems are proved; the axioms stand side by side (ruling 109), and
+which of them is the reading of a random wait is for the user. Open: models with random waits, and
+the aim probability `q` under several robots on a model.
+
+**Wave 12, S4D round 1 (24 December 2026): the recall predicates (plan task 4.3).**
+`Trial/Resp/Recall.lean` defines for an event game form, from a start state, `CompleteInformation`
+of a group, `PerfectGroupRecall` at decision points (the strength of the core's `PerfectRecall`),
+and `PerfectGroupRecallAll` and `PerfectRecallAll` at all histories. Proved: all histories imply
+decision points; a group of one member has the recall of that member; complete information implies
+perfect group recall at decision points, and either of these implies no absent-mindedness.
+`RecallCheck.lean` has a Boolean check, sound under the rank law, and the toy as a separating
+example: its human has perfect recall at its decision points, but neither complete information nor
+perfect recall at all histories. Readings for review: a move of the group is any move owned by a
+member, forced moves included; the strength at all histories reads the information map at the
+pre-event state of the next move, whoever moves; a group's records must agree as soon as one member
+cannot tell the two states apart. No bridge to `GTree.PerfectGroupRecall` is stated. Task 4.4 is not
+started.
+
+**Wave 12, S4A (24 December 2026): the round trip gives the tree back up to renaming, proved.**
+`RoundTripProof.roundTrip_renaming` (`Trial/Resp/EmbedRoundTrip.lean`, tools in
+`EmbedRenaming.lean`) proves the open statement of `Trial/Resp/Embed.lean` verbatim: for a tree
+without branches of probability zero and without unary nodes, and every profile, the unfolding of
+its image is a renaming of the tree. The well-formedness of the tree is not used. With
+`roundTrip_needs` the two hypotheses of question D7 are necessary and sufficient. The statement with
+`sorry` stays in `Embed.lean`, since `Trial/Resp/Examples.lean` uses it; replacing it by the theorem
+is left for a later step.
+
+**Wave 12, S9A round 1 (24 December 2026): the splits of an aspiration exist.**
+`Trial/Aspiration/SetValuedSplit.lean` proves four statements that `SetValued.lean` had left with
+`sorry`, unchanged: `convexHull_subset_mix` (also without a hypothesis on the sets,
+`convexHull_subset_mix_of_any`), `SetSpec.exists_drawSplit`, `SetSpec.exists_actSplit` and
+`SetSpec.exists_landSplit`, by merging the points of the entries that list the same point.
+`SetValued.lean` has no `sorry` left and enters the audit. Lemma 1 of the aspiration paper,
+`SetSpec.feas_eq_convexHull_pure`, moved unchanged to `SetValuedLemma1.lean` and is open, as are
+`feas_eq_values_hist` and `exists_rule` in `Rule.lean`.
+
+**Wave 12, S9B round 1 (24 December 2026): the occupation measure and linear metrics.**
+`Trial/Mind/InferenceOcc.lean` proves general facts for the linear value of a fixed procedure: a
+linear metric with weight 1, factor 1 and continuation 0 is the occupation measure paired with the
+mean contribution of the next move, the flow equation of the occupation measure, its non-negativity
+and its support. The two statements of `InferenceOpen.lean` stay open. A finding [by hand]:
+`sophFixed_eq_linear` as stated fails at the horizon `n = G.rank x₀` if the start memory `b₀` lists
+entries that cancel, because the hypothesis on successors reads the list and the one on beliefs the
+measure; the proposed repair, a bound on the ranks of the states that `b₀` charges, is not yet
+stated in Lean.
+
+**Wave 12, S7A round 1 (24 December 2026): four statements of the measurable layer proved.** Under
+their names and unchanged: `restLaw_expWait` and `raceKernel_eq_race`
+(`Trial/Measurable/ProofsClock.lean`), `measurable_cons` (`ProofsCons.lean`), so that the path law
+of a kernel form is not the junk value 0, and `WaitLaw.isProbabilityMeasure_toMeasure`
+(`ProofsFamily.lean`). They left `Stated.lean`, which has 6 `sorry` instead of 10: the laws of
+probability of the move law, the weighted step law and the path law, the measurability of values,
+the path law of the embedding (E6), and the Laplace weight of the finite family.
+
+**Wave 12, S6A round 1 (24 December 2026): the weighted macro form.**
+`Trial/Levels/HierarchyWeight.lean` proves `macroForm_weight'`, the statement `macroForm_weight` of
+`Hierarchy.lean`: for a weight of laws that is multiplicative under concatenation and linear under
+mixtures, and non-negative fine weights and cell weights, the weighted closed kernel of the macro
+form is the mixture of the lumped exit kernels of the weighted fine kernel. The hypothesis `hnone`
+(weight 1 at no wait) is not used. Until `macroForm_wf` is proved too, the statement with `sorry`
+stays in `Hierarchy.lean` and the theorem keeps its prime.
+
+**Wave 12, S3BG round 1 (24 December 2026): count-level quantities on a Round model, for review.**
+`Trial/Examples/PowerCount.lean` defines the quantities of the chain without logarithms, with
+natural exponents and over any field: `countPower` (`X_h`, the sum of the powers of the capabilities
+over the goals), `countAggregate` (`Y`, the sum over the humans of `X_h^(−a)`) and `countLongTerm`
+(`W`, the expected discounted sum of `Y^b`, for `ρ = 1`), with the capability as a parameter.
+Proved: they read the capability at the listed goals only. They are meant for a worked example over
+ℚ (Checkpoint 3), which is not written yet. The logarithmic scales (question B1) are not touched.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

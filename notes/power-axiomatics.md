@@ -319,7 +319,9 @@ makes a human relevant at a pair only where it is relevant in both components; w
   at `x₁` and `x₂`. Lean: `AxiomI7SGenRel`.
 
 Both enter `FirstTheoremIPZRel`, whose conclusion is formula (2) for relevant humans
-(`IPPaperFormGenRel`); open.
+(`IPPaperFormGenRel`); open. Its last step, from the forms of the inner and the outer function to
+formula (2), is proved (`ipPaperFormGenRel_of_forms`, `Trial/Power/Axioms/FirstIPVerdictZ.lean`,
+24 December 2026).
 
 **Later: axioms on IP without goals** (the user, 3 December 2026). At some point, a further set of
 axioms that states properties of IP directly, as a function of the game form, the human's policy
