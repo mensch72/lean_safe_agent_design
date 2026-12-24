@@ -3,6 +3,27 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
+## Resume here (24 December 2026)
+
+- **24 December 2026, 09:47 UTC: the session of waves 1 to 11 took over again** from the
+  session of 19 to 22 December, at the user's request ("pull the latest changes and continue
+  at maximum speed"; the window is about 22 hours). Both repositories are worked on in `main`
+  (ruling 114); the public branch `ccr-bf0cd22b-nf1891` is kept at the same commit as `main`.
+  The entry of 22 December below is the state taken over. A full gate of that state
+  (`72a455a`) was started at 09:52 UTC in `/home/user/lsad-gate`; its result is recorded here.
+- **Wave 12 (being launched).** Stages 3, 4 and 5 run in parallel (plan Section 7.2): the open
+  claims of Phase A, Phase B (tasks 3.1, 3.2, 3.3, 3.6, 3.7), step (g) of task 3.8, the trial
+  statements of steerability (task 4.5) and of beliefs (tasks 5.2, 5.3). The agents, their
+  files and their state are listed in the next entry once they run. Rules and briefs: private
+  `drafts/briefs-2026-12-24/` (`wave12-common.md` first); each agent keeps
+  `drafts/task-<name>/PROGRESS.md` and `wip/` there, pushed at least every 15 minutes.
+- **Lean slots (new, for this container: 4 cores, 15 GB).** Agents start Lean only through
+  `/home/user/bin/leanslot <command>` (four slot locks `/tmp/lean-slot-N.lock`; it waits for a
+  free slot and for 3.5 GB of available memory) or `/home/user/bin/leancheck <file>` (one file,
+  summary only). The gate of the merging session runs in `/home/user/lsad-gate` and holds slot
+  4. Agents run no full builds. Copies of both scripts are in private `drafts/merge-tools/`. A
+  fresh container needs them again (plus one full build before the slots are released).
+
 ## Resume here (22 December 2026)
 
 - **Current working mode (user, 21 December 2026).** Run needed Lean builds with logs redirected
