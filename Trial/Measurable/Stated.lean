@@ -1,66 +1,26 @@
 import Trial.Measurable.Clock
 
 /-!
-# Statements of the measurable layer that are not proved (trial of task 2.11)
+# The finite family as measures (trial of task 2.11)
 
-Specification `notes/measurable-layer.md`, Section 6.5: the statements marked S, so that
-`Form.lean`, `Embed.lean` and `Clock.lean` are free of `sorry`. Each `sorry` below is a statement
-that is not proved, not a claim. E6 (`pathLaw_toKernelForm`) was marked P in the note and is not
-proved in phase 2.
+Specification `notes/measurable-layer.md`, Sections 3.3 and 6.5. This file held the statements
+of the measurable layer that were not proved; all ten are proved now, under the same names, and
+only the definitions of the finite family as measures remain here: `WaitPiece.toMeasure`,
+`WaitPiece.seqMeasure`, `WaitLaw.toMeasure`.
 
-Proved since, under the same names: `measurable_cons` in `Trial/Measurable/ProofsCons.lean`;
-`restLaw_expWait` and `raceKernel_eq_race` in `Trial/Measurable/ProofsClock.lean`;
-`WaitLaw.isProbabilityMeasure_toMeasure` in `Trial/Measurable/ProofsFamily.lean`;
+Where the statements are proved (all in `Trial/Measurable/`): `measurable_cons` in
+`ProofsCons.lean`; `restLaw_expWait` and `raceKernel_eq_race` in `ProofsClock.lean`;
+`WaitLaw.isProbabilityMeasure_toMeasure` in `ProofsFamily.lean`;
 `KernelForm.isProbabilityMeasure_moveLaw`, `KernelForm.stepAt_le_one` and
-`KernelForm.pathLaw_isProb` in `Trial/Measurable/ProofsLaws.lean`;
-`WaitLaw.laplaceWeight_toMeasure` in `Trial/Measurable/ProofsLaplace.lean`;
-`KernelForm.measurable_linValue` in `Trial/Measurable/ProofsValue.lean`.
-
-The finite family as measures (Section 3.3) is defined here, since only its statements use it.
+`KernelForm.pathLaw_isProb` in `ProofsLaws.lean`; `WaitLaw.laplaceWeight_toMeasure` in
+`ProofsLaplace.lean`; `KernelForm.measurable_linValue` in `ProofsValue.lean`;
+`EventGameForm.pathLaw_toKernelForm` (E6) in `ProofsPath.lean`.
 -/
 
 namespace SafeAgents
 
 open MeasureTheory ProbabilityTheory
 open scoped NNReal ENNReal
-
-namespace KernelForm
-
-variable {S : GameSig} {X D : Type} [MeasurableSpace X] (G : KernelForm S X D)
-  [Countable S.E] [Countable S.A]
-
-end KernelForm
-
-/-! ### The embedding of the path law -/
-
-namespace EventGameForm
-
-variable {S : GameSig} {X D : Type} [MeasurableSpace X] [DiscreteMeasurableSpace X]
-  [Countable S.A] [Countable S.E] [WaitWF D]
-
-/-- **E6: the path law** of the embedded form is the sum of the point masses of the finite one,
-for countable states and every fuel (marked P in the note; not proved)
-
-* `S`, `X`, `D`: the signature, the states and the laws of waiting times
-* `[MeasurableSpace X]`, `[DiscreteMeasurableSpace X]`: the discrete σ-algebra on the states
-* `[Countable S.A]`, `[Countable S.E]`: countable actions and event types
-* `[WaitWF D]`: the well-formedness of the laws of waiting times
-* `[Countable X]`: countable states
-* `G`: the finite form over ℝ
-* `hG`: `G` is well formed
-* `σ`: the state policy
-* `hσ`: `σ` is a policy at the draws of `G`
-* `n`: the fuel
-* `x`: the start state
-
-The result is `G.toKernelForm.pathLaw σ n x = (G.pathLaw σ n x).toFinsupp.toMeasure` (open,
-`sorry`). -/
-theorem pathLaw_toKernelForm [Countable X] {G : EventGameForm S X ℝ D} (hG : G.WF)
-    {σ : StatePolicy S X ℝ} (hσ : σ.IsPolicyAtDraws G) (n : ℕ) (x : X) :
-    G.toKernelForm.pathLaw σ n x = (G.pathLaw σ n x).toFinsupp.toMeasure := by
-  sorry
-
-end EventGameForm
 
 /-! ### The finite family as measures (Section 3.3) -/
 
