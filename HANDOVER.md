@@ -10,13 +10,33 @@ Keep this file current: update it whenever the state changes, and push.
   at maximum speed"; the window is about 22 hours). Both repositories are worked on in `main`
   (ruling 114); the public branch `ccr-bf0cd22b-nf1891` is kept at the same commit as `main`.
   The entry of 22 December below is the state taken over. A full gate of that state
-  (`72a455a`) was started at 09:52 UTC in `/home/user/lsad-gate`; its result is recorded here.
-- **Wave 12 (being launched).** Stages 3, 4 and 5 run in parallel (plan Section 7.2): the open
-  claims of Phase A, Phase B (tasks 3.1, 3.2, 3.3, 3.6, 3.7), step (g) of task 3.8, the trial
-  statements of steerability (task 4.5) and of beliefs (tasks 5.2, 5.3). The agents, their
-  files and their state are listed in the next entry once they run. Rules and briefs: private
-  `drafts/briefs-2026-12-24/` (`wave12-common.md` first); each agent keeps
-  `drafts/task-<name>/PROGRESS.md` and `wip/` there, pushed at least every 15 minutes.
+  (`72a455a`) in `/home/user/lsad-gate` gave GATE-OK at 10:05 UTC, from a cold cache in 13.5
+  minutes: 13285 declarations in `SafeAgents`, 3810 in `Trial`, standard axioms only.
+- **Wave 12 (launched at 10:04 UTC; seventeen agents run).** Stages 3, 4 and 5 run in
+  parallel (plan Section 7.2). Rules and briefs: private `drafts/briefs-2026-12-24/`
+  (`wave12-common.md`, then `wave12-briefs.md`, one section per agent); each agent keeps
+  `drafts/task-<name>/PROGRESS.md` and `wip/` there, pushed at least every 15 minutes, and
+  works in the main checkout without committing. Nothing of wave 12 is merged yet.
+  - Phase B: S3BA (task 3.1, the embedding theorem), S3BB (task 3.2 (b), the weighted
+    trajectory count), S3BC (task 3.2 (a) and the Bellman equation of LP), S3BD (task 3.3,
+    relabelling), S3BE (task 3.6, decision 13), S3BF (task 3.7, Corollary 1 and Proposition 7).
+  - Phase A: S3TA (`SMFirstTheoremTStep`, `…TInst`, `…TInstEnd`), S3TB
+    (`FindingI6aPowerWCCDtEndMono`), S3TC (`SMZ2`, `TickZ2`, `SMP8Z`, `TickP8Z`), S3TD
+    (`FindingI6nI2aSM`, `FindingP5aExpSM`, `FindingI6nI2aTick`, `FindingP5aExpWC`), S3TE (the
+    primed parallel claims, two `sorry`, the unit-discount variant), S3TG (step (g): G3 on
+    models, G4).
+  - S3BH: the candidate metric on a hierarchy of models (the public note of December 2026),
+    as trial definitions for review.
+  - Stage 4: S4B (`Trial/Steer/Strategic.lean`), S4C (`Trial/Steer/Sequential.lean`).
+    Stage 5: S5A (`Trial/Mind/Belief.lean`), S5B (`Trial/CIRL/Belief.lean`).
+  - Not yet started (second tranche): tasks 4.1 to 4.4, the trial statements of
+    `Trial/Aspiration/`, `Trial/Mind/InferenceOpen.lean`, `Trial/Measurable/Stated.lean`,
+    `Trial/Levels/Hierarchy.lean`, a goal-coupled `SplitOf`, `FirstTheoremIPZRel`, G5 and G6,
+    proofs of the named hypotheses Q2 and Q3, the worked example over ℚ, task 3.9.
+- **The two build trees share their files.** `/home/user/lean_safe_agent_design/.lake/build`
+  is a hard-link copy (`cp -al`) of `/home/user/lsad-gate/.lake/build`, made after the gate, so
+  that the page cache holds one copy (disk reads are about 20 MB/s after a restart). Lake
+  accepts it (`lake build` in the main checkout: up to date in 5 seconds).
 - **Lean slots (new, for this container: 4 cores, 15 GB).** Agents start Lean only through
   `/home/user/bin/leanslot <command>` (four slot locks `/tmp/lean-slot-N.lock`; it waits for a
   free slot and for 3.5 GB of available memory) or `/home/user/bin/leancheck <file>` (one file,
