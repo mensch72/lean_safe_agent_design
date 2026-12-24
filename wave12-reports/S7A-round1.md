@@ -4,8 +4,7 @@ Seven of the ten `sorry` statements of `Trial/Measurable/Stated.lean` are proved
 its name and with its statement unchanged, in four new files. Three remain open (not attempted).
 
 ## Items
-- proved `restLaw_expWait` (memorylessness): `Trial/Measurable/ProofsClock.lean`
-- proved `raceKernel_eq_race`: `Trial/Measurable/ProofsClock.lean`
+- proved `restLaw_expWait`, `raceKernel_eq_race`: `Trial/Measurable/ProofsClock.lean`
 - proved `measurable_cons`: `Trial/Measurable/ProofsCons.lean`
 - proved `WaitLaw.isProbabilityMeasure_toMeasure`: `Trial/Measurable/ProofsFamily.lean`
 - proved `KernelForm.isProbabilityMeasure_moveLaw`: `Trial/Measurable/ProofsLaws.lean`
@@ -42,7 +41,6 @@ ProofsLaws ← ProofsCons, Embed. Changed: `Trial/Measurable/Stated.lean`.
 - `lake build` of the five modules: "Build completed successfully (18283 jobs)".
 - `#print axioms` of each of the seven proved statements:
   `[propext, Classical.choice, Quot.sound]` (the lines are at the end of each file).
-- The machine's first build: SETUP_DONE, BUILD_OK and TRIAL_OK were all in the log.
 
 ## Proposed rows
 - `Trial/README.md`: `Measurable/Proofs{Clock,Cons,Family,Laws}.lean`: proofs of seven
