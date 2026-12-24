@@ -1,9 +1,7 @@
 # S3BG, round 1: one worked example over ℚ with exact numbers (Checkpoint 3)
 
-Files (new): `Trial/Examples/PowerCount.lean` (133 lines), `Trial/Examples/PowerRound.lean`.
-No `sorry`; no library file changed. Import lines for `Trial.lean`:
-`import Trial.Examples.PowerCount`, `import Trial.Examples.PowerRound`.
-
+New files `Trial/Examples/PowerCount.lean`, `Trial/Examples/PowerRound.lean` (no `sorry`; no
+library file changed); for `Trial.lean`: `import Trial.Examples.PowerCount`, `…PowerRound`.
 ## Items
 - **proved** `cap_val` (`PowerRound.lean`): `C_h^g(s) = capVal g s` for every listed goal of
   both humans at all 8 states (48 values); `cap` is the library's `HumanModel.cap` at
@@ -22,7 +20,6 @@ No `sorry`; no library file changed. Import lines for `Trial.lean`:
 - **proved** `countPower_congr`, `countAggregate_congr`, `countLongTerm_congr` (`PowerCount.lean`).
 - **open** `model.WF` (laws of the model, with coverage): not attempted; the library has no
   Boolean checker for `RoundModel.WF`. The general Bellman equation of `countLongTerm`: S3BC.
-
 ## New definitions that carry meaning (for review, plan rule 37)
 ```lean
 def countPower [Semiring K] (M : RoundModel n St Ar Ah Γ K) (C : Fin n → Γ → St → K) (ζ : ℕ)
@@ -34,24 +31,20 @@ def countLongTerm [Field K] (M : RoundModel n St Ar Ah Γ K) (πr : St → FinDi
     (C : Fin n → Γ → St → K) (ζ a b : ℕ) (who : List (Fin n)) (γ : K) (s : St) : K :=
   (M.toRoundForm.restLaw πr M.joint s).expect fun rest =>
     discSum γ ((s :: rest).map fun s' => countAggregate M C ζ a who s' ^ b)
-noncomputable def cap (h : Fin 2) (g : Gl) (s : St) : ℚ :=
-  model.toHumanModel.cap model.toWorld.toEventGameForm wt (model.roundProfile πr)
-    (RoundMover.human h) (fun _ _ => 0) g (.round s)
-def wt := game.weight (WaitLaw.discount 0 fun _ => 9 / 10)
 ```
-and `model : RoundModel 2 St Ar Ah Gl ℚ`, `πr`, `aim`, `unif` (module docstring of
+and `cap h g s := model.toHumanModel.cap model.toWorld.toEventGameForm wt (model.roundProfile πr)
+(.human h) (fun _ _ => 0) g (.round s)`, `wt := game.weight (WaitLaw.discount 0 fun _ => 9/10)`,
+`model : RoundModel 2 St Ar Ah Gl ℚ`, `πr`, `aim`, `unif` (module docstring of
 `PowerRound.lean`: 8 states, 3 rounds, chance moves at `s0` (robot idle), `u1`, `d1`, `d2`;
 goals of human 0: `{tA}`, `{tB}`, rest; of human 1: `{u2, tA}`, `{d2, tC}`, rest).
-
 ## Checks
-- `leancheck Trial/Examples/PowerCount.lean: rc=0 errors=0 warnings=0 seconds=6`
-- `leancheck Trial/Examples/PowerRound.lean: rc=0 errors=0 warnings=0 seconds=57`
-- `lake build Trial.Examples.PowerCount Trial.Examples.PowerRound`: completed successfully.
+- `leancheck Trial/Examples/PowerCount.lean: rc=0 errors=0 warnings=0 seconds=6`;
+  `leancheck Trial/Examples/PowerRound.lean: rc=0 errors=0 warnings=0 seconds=57`;
+  `lake build Trial.Examples.PowerCount Trial.Examples.PowerRound`: completed successfully.
 - `#print axioms` of `cap_val`, `cap_s0_gA`, `countPower_two_h0`, `countAggregate_1_1`,
   `countLongTerm_1_1_1`, `countLongTerm_bellman_s0`: `[propext, Classical.choice, Quot.sound]`.
 - Every value was also computed outside Lean in exact fractions by a direct recursion on the
   rounds (not through the event game form); the two computations agree [by hand: a script].
-
 ## Points for the user's review
 1. A state inside a goal has GAC 1 (`gac`), so with (G1) every `X_h ≥ 1` and `Y` is defined at
    terminal states (there `X_h = 1`, `Y = 2`); `W` sums `Y^b` over all states of the trajectory,
@@ -60,15 +53,10 @@ goals of human 0: `{tA}`, `{tB}`, rest; of human 1: `{u2, tA}`, `{d2, tC}`, rest
    factor (9/10, in `wt`) and the robot's `γ` are separate parameters.
 3. The count-level definitions take the capability as a parameter `C`; S3BB/S3BC can use the
    tables as test cases by instantiating `C` (congruence lemmas reduce to listed goals).
-4. Setting chosen without a ruling (112): exponents (ζ, a, b) ∈ {(1,1,1), (2,1,1), (1,2,1),
-   (1,1,2)}; both humans counted.
-
+4. Chosen without a ruling (112): (ζ, a, b) ∈ {(1,1,1), (2,1,1), (1,2,1), (1,1,2)}.
 ## Proposed rows
-- `NAMES.md` / `Trial/README.md`: count-level quantities on a Round model | `PowerCount.countPower`,
-  `.countAggregate`, `.countLongTerm`, `…_congr` | exists (trial, for review);
-  worked example over ℚ | `PowerRound.model`, `cap_val`, `countPower_*`, `countAggregate_*`,
-  `countLongTerm_*`, `countLongTerm_bellman_s0` | exists (trial, proved).
-
+- `NAMES.md`, `Trial/README.md`: count-level quantities on a Round model | `PowerCount.countPower`,
+  `.countAggregate`, `.countLongTerm`, `…_congr` | exists (trial, for review); worked example over
+  ℚ | `PowerRound.model`, `cap_val`, `countPower_*`, `countAggregate_*`, `countLongTerm_*` | proved.
 ## Next round
-`model.WF` and `ProbAtDraws` (then `toGame_inRoundDomain` applies); the values over every
-ordered field by `gac_mapK`; a move to `SafeAgents/Examples/` once the definitions are accepted.
+`model.WF`, `ProbAtDraws`; transfer by `gac_mapK`; move to `SafeAgents/Examples/` once accepted.
