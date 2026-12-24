@@ -1,5 +1,4 @@
 # S3TK, round 3: `InvariantGeneratorScale` proved; corollaries without Q2; what remains
-
 ## Items
 - **proved** `invariantGeneratorScale_holds` (`SafeAgents/Axiomatics/ClassicalProofsScale.lean`):
   the statement of the trial claim `InvariantGeneratorScale`, unfolded verbatim. The `def` was
@@ -40,8 +39,7 @@ carry `AdditiveOuter` or `InvariantGeneratorShift` (75 and 21 occurrences):
 The list is by file, from `grep -E`; it was not checked theorem by theorem.
 
 ## Checks
-- `leancheck SafeAgents/Axiomatics/ClassicalProofsScale.lean: rc=0 errors=0 warnings=0`
-- `leancheck SafeAgents/Power/Axioms/UncondQ2.lean: rc=0 errors=0 warnings=0`
+- `leancheck` of `ClassicalProofsScale.lean` and of `UncondQ2.lean`: `rc=0 errors=0 warnings=0`
 - `lake build SafeAgents.Axiomatics.ClassicalProofsScale SafeAgents.Power.Axioms.UncondQ2`:
   completed successfully (18341 jobs).
 - `'SafeAgents.invariantGeneratorScale_holds' depends on axioms: [propext, Classical.choice,
@@ -58,6 +56,5 @@ The list is by file, from `grep -E`; it was not checked theorem by theorem.
 ## For the user's review; next
 - `InvariantGeneratorScale` was excluded as a named hypothesis because it is stronger than its
   sources (rule 8a); it is now a theorem, so results may use it freely.
-- Both invariance results hold without continuity of the generator.
 - Next round (proposal): the trial verdicts without `InvariantGeneratorScale`; a table of
   remaining hypotheses theorem by theorem; Q1 stays out of scope.
