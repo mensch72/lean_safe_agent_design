@@ -33,6 +33,14 @@ Keep this file current: update it whenever the state changes, and push.
     `Trial/Aspiration/`, `Trial/Mind/InferenceOpen.lean`, `Trial/Measurable/Stated.lean`,
     `Trial/Levels/Hierarchy.lean`, a goal-coupled `SplitOf`, `FirstTheoremIPZRel`, G5 and G6,
     proofs of the named hypotheses Q2 and Q3, the worked example over ℚ, task 3.9.
+- **Usage limits.** At 10:13 UTC all seventeen agents and both helper sessions stopped at the
+  five-hour usage limit, nine minutes after the launch; nothing was lost (the agents had only
+  read). After the reset (14:20 UTC) they were resumed at 14:27 UTC with `SendMessage` (ids:
+  private `drafts/briefs-2026-12-24/agents.txt`), the helpers with a session message. The user
+  asked that the work resume automatically after each reset, helpers included: the scheduled
+  task "Wave 12 watchdog" (`trig_015Bnc1RdwxrDKMjox8xkmjx`, hourly at minute 26) does that
+  and disables itself after 08:30 UTC on 25 December. With this many agents a window is
+  used up quickly; tokens, not Lean time, are then the binding constraint.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 
