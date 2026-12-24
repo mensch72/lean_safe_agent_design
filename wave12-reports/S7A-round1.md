@@ -17,14 +17,11 @@ its name and with its statement unchanged, in four new files. Three remain open 
 Nothing disproved; no statement changed; no new definition that carries meaning.
 
 ## Auxiliary lemmas (new, proved)
-- `expWait_Ici`: `expWait Λ (Ici c) = ofReal (e^(−Λc))` (ProofsClock; the same computation is
-  inside `raceKernel_fixed` of `Clock.lean`, which could use it).
-- `measurable_sigmaMk`, `measurableEmbedding_sigmaMk`, `measurable_of_prod_sigma`,
-  `measurable_finCons` (ProofsCons): Mathlib has no such lemmas on its `Sigma` σ-algebra.
-- `expWait_Iio_ne_zero`, `WaitPiece.isProbabilityMeasure_toMeasure`,
-  `WaitPiece.isProbabilityMeasure_seqMeasure`, `WaitPiece.mixture_univ` (ProofsFamily).
-- `KernelForm.moveLaw_univ` (`G.moveLaw σ x univ = G.pre x univ`),
-  `KernelForm.isMarkovKernel_pathLaw` (ProofsLaws).
+`expWait_Ici` (ProofsClock); `measurable_sigmaMk`, `measurableEmbedding_sigmaMk`,
+`measurable_of_prod_sigma`, `measurable_finCons` (ProofsCons; Mathlib lacks them);
+`expWait_Iio_ne_zero`, `WaitPiece.isProbabilityMeasure_toMeasure`,
+`WaitPiece.isProbabilityMeasure_seqMeasure`, `WaitPiece.mixture_univ` (ProofsFamily);
+`KernelForm.moveLaw_univ`, `KernelForm.isMarkovKernel_pathLaw` (ProofsLaws).
 
 ## Trial copies
 The seven `sorry` copies are already deleted from `Stated.lean` (I own it; nothing else used
@@ -63,10 +60,6 @@ ProofsLaws ← ProofsCons, Embed. Changed: `Trial/Measurable/Stated.lean`.
 - The proof files end with `#print axioms` lines, which print at each build; remove if unwanted.
 
 ## Next round
-1. `WaitLaw.laplaceWeight_toMeasure`: by pieces (fixed: Dirac; clock: `laplaceWeight_expWait`;
-   cut: an integral on `[0, d)`), then convolution = product of the weights, then the mixture.
-   First compare with `WaitPiece.discount` of the core for the cut piece: if the forms differ,
-   the statement is to be disproved and repaired (ruling 108).
-2. `measurable_linValue`: by strong induction on the rank, with `MeasurableData.rank`.
-3. `pathLaw_toKernelForm` (E6): by induction on the fuel with `moveLaw_toKernelForm` and
-   `measurable_cons`.
+1. `WaitLaw.laplaceWeight_toMeasure`: first compare the cut piece with `WaitPiece.discount` of
+   the core (if the forms differ: disprove and repair, ruling 108); then pieces, sums, mixture.
+2. `measurable_linValue`: induction on the rank. 3. E6: induction on the fuel.
