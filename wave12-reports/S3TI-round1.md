@@ -20,7 +20,7 @@ Proposition 2. `FirstTheoremIPZRel` is left for round 2.
   the statement and its docstring were read.
 
 The named hypotheses stay hypotheses (each claim is an implication from them). With S3TK's
-`AdditiveOuter`, `¬ FirstTheoremIP4S` becomes unconditional; `¬ FirstTheoremIP` still needs Q1.
+`AdditiveOuter`, `¬ FirstTheoremIP4S` becomes unconditional; `¬ FirstTheoremIP` still needs Q1 and Q2.
 
 ## Repairs (ruling 112)
 
