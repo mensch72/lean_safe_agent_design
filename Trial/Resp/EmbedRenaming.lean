@@ -310,6 +310,18 @@ theorem stepAll_chn_idxOf (ι : Responsibility.Ix) (p : ι.T → K) (child : ι.
   have hj := List.idxOf_lt_length_of_mem (ι.mem_elems j)
   simp [Step.all, List.getElem?_eq_getElem hj]
 
+/-- the step at the position of an action in `Ix.elems`, for a decision node.
+
+* `S`, `O`, `K`: the tree signature, the outcomes and the scalars
+* `y`, `child`: the label and the successors of the node
+* `a`: the action
+
+The result is `(Step.all (.decision y child))[idxOf a]? = some (.dec a)`. -/
+theorem stepAll_dec_idxOf (y : S.Y) (child : S.Act y → GTree S O K) (a : S.Act y) :
+    (Step.all (.decision y child))[(S.act y).elems.idxOf a]? = some (Step.dec a) := by
+  have hj := List.idxOf_lt_length_of_mem ((S.act y).mem_elems a)
+  simp [Step.all, List.getElem?_eq_getElem hj]
+
 /-- **an ambiguity node of the unfolding against the steps of the target**: if the list `L` has
 one tree per step of an ambiguity node `t`, each a renaming of the step's target, then
 `mkAmbiguity d L` is a renaming of `t`.
@@ -323,14 +335,14 @@ one tree per step of an ambiguity node `t`, each a renaming of the step's target
 * `hn`: the hypothesis `nodeEv t = some .amb`
 * `hlen`: the hypothesis that `L` has one entry per step of `t`
 * `h2`: the hypothesis `2 ≤ L.length`
-* `H`: the renamings, entry `k` of `L` to the target of step `k` of `Step.all t`
+* `H`: the renamings, entry `k` of `L` (named `u`) to the target of step `k` of `Step.all t`
 
 The result is a renaming from `mkAmbiguity d L` to `t.mapO g'`. -/
 theorem renaming_amb_of {O' : Type} {g : O₁ → O'} (g' : O → O') (d : GTree S₁ O₁ K)
     (L : List (GTree S₁ O₁ K)) (t : GTree S O K) (hn : nodeEv t = some .amb)
     (hlen : L.length = (Step.all t).length) (h2 : 2 ≤ L.length)
-    (H : ∀ (k : ℕ) (s : Step t) (hk : k < L.length), (Step.all t)[k]? = some s →
-      Nonempty (Renaming ψ g L[k] (s.target.mapO g'))) :
+    (H : ∀ (k : ℕ) (s : Step t) (u : GTree S₁ O₁ K), L[k]? = some u →
+      (Step.all t)[k]? = some s → Nonempty (Renaming ψ g u (s.target.mapO g'))) :
     Nonempty (Renaming ψ g (mkAmbiguity d L) (t.mapO g')) := by
   cases t with
   | outcome o => simp [nodeEv] at hn
@@ -339,7 +351,7 @@ theorem renaming_amb_of {O' : Type} {g : O₁ → O'} (g' : O → O') (d : GTree
   | ambiguity ι child =>
       have hl : L.length = ι.elems.length := by simpa [Step.all] using hlen
       exact renaming_mkAmbiguity d L h2 ι (ixEquiv ι L.length hl).symm _ fun j =>
-        H _ (.amb j) _ (stepAll_amb_idxOf ι child j)
+        H _ (.amb j) _ (List.getElem?_eq_getElem _) (stepAll_amb_idxOf ι child j)
 
 /-- **a chance node of the unfolding against the steps of the target**: if the list `L` has one
 weight and tree per step of a chance node `t`, the weight that of the step and the tree a
@@ -355,15 +367,16 @@ renaming of the step's target, then `mkChance d L` is a renaming of `t`.
 * `hn`: the hypothesis `nodeEv t = some .chn`
 * `hlen`: the hypothesis that `L` has one entry per step of `t`
 * `h2`: the hypothesis `2 ≤ L.length`
-* `H`: for entry `k` of `L` and step `k` of `Step.all t`, the weights agree and the tree is a
+* `H`: for entry `k` of `L` (named `u`) and step `k` of `Step.all t`, the weights agree and the tree is a
   renaming of the step's target
 
 The result is a renaming from `mkChance d L` to `t.mapO g'`. -/
 theorem renaming_chn_of [One K] [Zero K] {O' : Type} {g : O₁ → O'} (g' : O → O')
     (d : GTree S₁ O₁ K) (L : List (K × GTree S₁ O₁ K)) (t : GTree S O K)
     (hn : nodeEv t = some .chn) (hlen : L.length = (Step.all t).length) (h2 : 2 ≤ L.length)
-    (H : ∀ (k : ℕ) (s : Step t) (hk : k < L.length), (Step.all t)[k]? = some s →
-      L[k].1 = stepWeight s ∧ Nonempty (Renaming ψ g L[k].2 (s.target.mapO g'))) :
+    (H : ∀ (k : ℕ) (s : Step t) (u : K × GTree S₁ O₁ K), L[k]? = some u →
+      (Step.all t)[k]? = some s →
+      u.1 = stepWeight s ∧ Nonempty (Renaming ψ g u.2 (s.target.mapO g'))) :
     Nonempty (Renaming ψ g (mkChance d L) (t.mapO g')) := by
   cases t with
   | outcome o => simp [nodeEv] at hn
@@ -372,8 +385,9 @@ theorem renaming_chn_of [One K] [Zero K] {O' : Type} {g : O₁ → O'} (g' : O �
   | chance ι p child =>
       have hl : L.length = ι.elems.length := by simpa [Step.all] using hlen
       exact renaming_mkChance d L h2 ι (ixEquiv ι L.length hl).symm _ _
-        (fun j => ((H _ (.chn j) _ (stepAll_chn_idxOf ι p child j)).1).symm)
-        fun j => (H _ (.chn j) _ (stepAll_chn_idxOf ι p child j)).2
+        (fun j => ((H _ (.chn j) _ (List.getElem?_eq_getElem _)
+          (stepAll_chn_idxOf ι p child j)).1).symm)
+        fun j => (H _ (.chn j) _ (List.getElem?_eq_getElem _) (stepAll_chn_idxOf ι p child j)).2
 
 end Build
 
