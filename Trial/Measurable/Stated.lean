@@ -13,7 +13,8 @@ Proved since, under the same names: `measurable_cons` in `Trial/Measurable/Proof
 `WaitLaw.isProbabilityMeasure_toMeasure` in `Trial/Measurable/ProofsFamily.lean`;
 `KernelForm.isProbabilityMeasure_moveLaw`, `KernelForm.stepAt_le_one` and
 `KernelForm.pathLaw_isProb` in `Trial/Measurable/ProofsLaws.lean`;
-`WaitLaw.laplaceWeight_toMeasure` in `Trial/Measurable/ProofsLaplace.lean`.
+`WaitLaw.laplaceWeight_toMeasure` in `Trial/Measurable/ProofsLaplace.lean`;
+`KernelForm.measurable_linValue` in `Trial/Measurable/ProofsValue.lean`.
 
 The finite family as measures (Section 3.3) is defined here, since only its statements use it.
 -/
@@ -27,37 +28,6 @@ namespace KernelForm
 
 variable {S : GameSig} {X D : Type} [MeasurableSpace X] (G : KernelForm S X D)
   [Countable S.E] [Countable S.A]
-
-/-! ### Values -/
-
-/-- a linear metric with measurable bounded data is measurable in the state
-
-* `S`, `X`, `D`: the signature, the states and the laws of waiting times
-* `[MeasurableSpace X]`: the σ-algebra on the states
-* `G`: the measurable form
-* `[Countable S.E]`, `[Countable S.A]`: countable event types and actions
-* `[MeasurableSpace D]`: the σ-algebra on the laws
-* `[IsSFiniteKernel G.pre]`, `[IsSFiniteKernel G.landKernel]`: the kernels are s-finite
-* `hd`: the data of `G` that are not kernels are measurable
-* `σ`: the state policy
-* `hσm`: the weights of `σ` are measurable
-* `w`: the weight of each move
-* `cm`: the contribution of each move
-* `κ`: the factor of each move
-* `cont`: the continuation value at terminal states
-* `hw`, `hcm`, `hκ`, `hcont`: `w`, `cm`, `κ` and `cont` are measurable
-* `C`: a common bound
-* `hb`: `|w|`, `|cm|` and `|κ|` are at most `C` at every move
-* `hc`: `|cont|` is at most `C` at every state
-
-The result is the measurability of `G.linValue w σ cm κ cont` (open, `sorry`). -/
-theorem measurable_linValue [MeasurableSpace D] [IsSFiniteKernel G.pre]
-    [IsSFiniteKernel G.landKernel] (hd : G.MeasurableData) {σ : StatePolicy S X ℝ}
-    (hσm : σ.MeasurableIn) {w cm κ : Move S X → ℝ} {cont : X → ℝ} (hw : Measurable w)
-    (hcm : Measurable cm) (hκ : Measurable κ) (hcont : Measurable cont) (C : ℝ)
-    (hb : ∀ m, |w m| ≤ C ∧ |cm m| ≤ C ∧ |κ m| ≤ C) (hc : ∀ x, |cont x| ≤ C) :
-    Measurable (G.linValue w σ cm κ cont) := by
-  sorry
 
 end KernelForm
 
