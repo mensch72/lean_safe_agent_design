@@ -3,7 +3,6 @@
 Branch `wave12-a`. Round 1 delivers task 4.3 complete; task 4.4 is not started in Lean (its
 time box of two rounds has not begun). No `sorry`. Nothing in `Responsibility/` was opened; the
 files import only `SafeAgents.Examples.Toy` (hence the core), not `Trial/Resp/Unfold.lean`.
-
 ## Items
 `Trial/Resp/Recall.lean` (namespace `SafeAgents.EventGameForm`):
 - stated (definition, for review): `groupRecord`, `CompleteInformation`, `PerfectGroupRecall`
@@ -23,7 +22,6 @@ files import only `SafeAgents.Examples.Toy` (hence the core), not `Trial/Resp/Un
   is strictly stronger than perfect recall at decision points, and the all-histories strength is
   strictly stronger than the decision-point strength.
 - open: task 4.4 (reordering relation, invariance of the waypoint chain and linear metrics).
-
 ## New statements that carry meaning
 Full text with docstrings: `Trial/Resp/Recall.lean`. Each quantifies histories `h ++ [m]`,
 `h' ++ [m']` from `x₀`. `groupRecord who h`: the (label, action) pairs of the moves of `h`
@@ -32,16 +30,13 @@ owned by members. `CompleteInformation who x₀`: moves of members with equal la
 `PerfectGroupRecallAll who x₀`: some member `i` with `G.info i m.y = G.info i m'.y` (any
 movers of `m`, `m'`) ⟹ equal group records. `PerfectRecallAll x₀ i`: `G.info i m.y =
 G.info i m'.y` ⟹ `G.ownRecord i h = G.ownRecord i h'`.
-
 ## Checks
-- `leancheck Trial/Resp/Recall.lean: rc=0 errors=0 warnings=1` (a deprecated lemma name, since
-  replaced; `lake build Trial.Resp.Recall` then succeeded).
+- `leancheck Trial/Resp/Recall.lean: rc=0 errors=0 warnings=1` (deprecated name, replaced).
 - `leancheck Trial/Resp/RecallCheck.lean: rc=0 errors=0 warnings=0`; `lake build
   Trial.Resp.RecallCheck` succeeded.
 - `#print axioms`: `PerfectGroupRecallAll.atDecisions`: none;
   `PerfectGroupRecall.noAbsentMindedness`: `[propext, Quot.sound]`; `toy_human_perfectRecall`,
   `toy_human_not_perfectRecallAll`: `[propext, Classical.choice, Quot.sound]`.
-
 ## To merge
 - Import lines for `Trial.lean`: `import Trial.Resp.Recall`, `import Trial.Resp.RecallCheck`.
 - `NAMES.md` (rows proposed): recall, complete information: `CompleteInformation`; perfect
@@ -49,9 +44,7 @@ G.info i m'.y` ⟹ `G.ownRecord i h = G.ownRecord i h'`.
   library's `GTree.PerfectGroupRecall`); at all histories: `PerfectGroupRecallAll`,
   `PerfectRecallAll`. Section 6, item 4: the core's `PerfectRecall` keeps its name as the
   decision-point form; the all-histories form has the suffix `All`.
-- `Trial/README.md`: `Resp/Recall.lean`: recall predicates and their implications (task 4.3);
-  `Resp/RecallCheck.lean`: Boolean check and the toy as separating example.
-
+- `Trial/README.md`: `Resp/Recall.lean`, `Resp/RecallCheck.lean` (task 4.3, as titled above).
 ## Points for the user's review
 1. "Move of the group" means any move owned by a member (forced moves and non-player kinds
    included, as in the core's `PerfectRecall`); `NoAbsentMindedness` speaks of decision moves of
@@ -62,9 +55,7 @@ G.info i m'.y` ⟹ `G.ownRecord i h = G.ownRecord i h'`.
 3. `PerfectGroupRecallAll` asks equal group records whenever *some* member cannot tell the two
    pre-event states apart (the owner-information reading); a pooled reading (all members' states
    equal) is weaker and does not imply the decision-point form by the same argument.
-4. No bridge to `GTree.PerfectGroupRecall` of the library is stated (that needs
-   `Responsibility/`, which this task does not open).
-
+4. No bridge to the library's `GTree.PerfectGroupRecall` is stated (`Responsibility/` not opened).
 ## Next round (task 4.4; its time box of two rounds starts) [a sketch, nothing compiled]
 `Trial/Models/Reorder.lean`: a relation between two game forms that differ in the order of the
 hidden (non-waypoint) sub-moves of an event, with the correspondence of profiles at the level
