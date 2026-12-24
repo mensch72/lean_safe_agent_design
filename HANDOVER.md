@@ -33,6 +33,14 @@ Keep this file current: update it whenever the state changes, and push.
     `Trial/Aspiration/`, `Trial/Mind/InferenceOpen.lean`, `Trial/Measurable/Stated.lean`,
     `Trial/Levels/Hierarchy.lean`, a goal-coupled `SplitOf`, `FirstTheoremIPZRel`, G5 and G6,
     proofs of the named hypotheses Q2 and Q3, the worked example over ℚ, task 3.9.
+- **Helper sessions (new).** Because Lean compute on one machine is the bottleneck, the tasks
+  of the second tranche run in helper sessions on machines of their own: brief
+  `notes/helper-sessions.md` (rules, groups A and B). Each helper works on a branch
+  `wave12-<group>` of the public repository, pushes only there, writes its reports under
+  `wave12-reports/` on that branch and messages this session after each round; this session
+  merges their files into `main` through the gate. The branches are deleted after the merge.
+- **Reports of the agents here** are files `drafts/task-<name>/REPORT-round<N>.md` in the
+  private repository; the final message of a round names the file.
 - **The two build trees share their files.** `/home/user/lean_safe_agent_design/.lake/build`
   is a hard-link copy (`cp -al`) of `/home/user/lsad-gate/.lake/build`, made after the gate, so
   that the page cache holds one copy (disk reads are about 20 MB/s after a restart). Lake
