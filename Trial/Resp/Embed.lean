@@ -14,8 +14,9 @@ are the positions `Responsibility.Path T` (a node is named by its path from the 
   `embed_isDecision_iff`, `unfold_embed_wp`.
 * the round trip: `roundTrip`, `rtSigHom`, `rtOwner`, `histOutcome`, `liftEv`, the relation
   `Renaming` with `Renaming.toChain`, `Renaming.noUnary_iff`, `Renaming.posProb_iff`;
-  `roundTrip_wf` and `roundTrip_needs` (proved); `roundTrip_renaming` (stated, not proved: the
-  one `sorry` of the file).
+  `roundTrip_wf` and `roundTrip_needs` (proved); `roundTrip_renaming` (stated here with the one
+  `sorry` of the file; proved, statement verbatim, as `RoundTripProof.roundTrip_renaming` in
+  `Trial/Resp/EmbedRoundTrip.lean`).
 
 The library's namespace is not opened at file level (plan Section 8.6, rule 25).
 -/
@@ -1870,7 +1871,8 @@ profile, the unfolding of the image is a renaming of the tree, the outcomes comp
 * `π`: the profile (never read)
 
 The result is a renaming `Renaming (rtSigHom T ag wp) (histOutcome T ag)` from the round trip to
-`T.mapO some` (stated, not proved: `sorry`). -/
+`T.mapO some` (stated here with `sorry`; the proof is `RoundTripProof.roundTrip_renaming` in
+`Trial/Resp/EmbedRoundTrip.lean`). -/
 theorem roundTrip_renaming [LinearOrder K] [IsStrictOrderedRing K] (hT : T.WF)
     (hpos : PosProb T) (hun : T.NoUnary) (π : Profile (embSig T ag) K) :
     Nonempty (Renaming (rtSigHom T ag wp) (histOutcome T ag) (roundTrip T ag wp π)
