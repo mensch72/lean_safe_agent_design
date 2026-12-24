@@ -1,5 +1,4 @@
 # S3TI, round 2 (wave 12, Group A, branch `wave12-a`)
-
 ## Items
 
 - **proved** `not_firstTheoremIP4S' : ¬ FirstTheoremIP4S` (no hypothesis) and
