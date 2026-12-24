@@ -10,7 +10,9 @@ proved in phase 2.
 
 Proved since, under the same names: `measurable_cons` in `Trial/Measurable/ProofsCons.lean`;
 `restLaw_expWait` and `raceKernel_eq_race` in `Trial/Measurable/ProofsClock.lean`;
-`WaitLaw.isProbabilityMeasure_toMeasure` in `Trial/Measurable/ProofsFamily.lean`.
+`WaitLaw.isProbabilityMeasure_toMeasure` in `Trial/Measurable/ProofsFamily.lean`;
+`KernelForm.isProbabilityMeasure_moveLaw`, `KernelForm.stepAt_le_one` and
+`KernelForm.pathLaw_isProb` in `Trial/Measurable/ProofsLaws.lean`.
 
 The finite family as measures (Section 3.3) is defined here, since only its statements use it.
 -/
@@ -24,77 +26,6 @@ namespace KernelForm
 
 variable {S : GameSig} {X D : Type} [MeasurableSpace X] (G : KernelForm S X D)
   [Countable S.E] [Countable S.A]
-
-/-! ### Laws of probability -/
-
-/-- the law of one move from a state that is not terminal is a probability
-
-* `S`: the signature
-* `X`: the states
-* `D`: the laws of waiting times
-* `[MeasurableSpace X]`: the σ-algebra on the states
-* `G`: the measurable form
-* `[Countable S.E]`, `[Countable S.A]`: countable event types and actions (for the kernels of
-  the policy and of the landing)
-* `[WaitWF D]`: the well-formedness of the laws of waiting times
-* `[IsSFiniteKernel G.landKernel]`: the landing kernel is s-finite
-* `hG`: `G` is well formed
-* `σ`: the state policy
-* `hσm`: the weights of `σ` are measurable in the pre-event state
-* `hσ`: `σ` is a policy at almost every draw of `G`
-* `x`: the source state
-* `hx`: `x` is not terminal
-
-The result is that `G.moveLaw σ x` is a probability measure (open, `sorry`). -/
-theorem isProbabilityMeasure_moveLaw [WaitWF D] [IsSFiniteKernel G.landKernel] (hG : G.WF)
-    {σ : StatePolicy S X ℝ} (hσm : σ.MeasurableIn) (hσ : G.IsPolicyAtDraws σ) {x : X}
-    (hx : ¬G.IsTerminal x) : IsProbabilityMeasure (G.moveLaw σ x) := by
-  sorry
-
-/-- with a unit weight the weighted step law is a sub-probability
-
-* `S`, `X`, `D`: the signature, the states and the laws of waiting times
-* `[MeasurableSpace X]`: the σ-algebra on the states
-* `G`: the measurable form
-* `[Countable S.E]`, `[Countable S.A]`: countable event types and actions
-* `[WaitWF D]`: the well-formedness of the laws of waiting times
-* `[IsSFiniteKernel G.landKernel]`: the landing kernel is s-finite
-* `hG`: `G` is well formed
-* `σ`: the state policy
-* `hσm`: the weights of `σ` are measurable
-* `hσ`: `σ` is a policy at almost every draw of `G`
-* `w`: the weight of each move
-* `hw`: `w` is measurable
-* `hw1`: `w` lies in `[0, 1]` at almost every move
-* `x`: the source state
-
-The result is `G.stepAt w σ x (univ) ≤ 1` (open, `sorry`). -/
-theorem stepAt_le_one [WaitWF D] [IsSFiniteKernel G.landKernel] (hG : G.WF)
-    {σ : StatePolicy S X ℝ} (hσm : σ.MeasurableIn) (hσ : G.IsPolicyAtDraws σ)
-    {w : Move S X → ℝ} (hw : Measurable w) (hw1 : G.UnitWeight w) (x : X) :
-    G.stepAt w σ x Set.univ ≤ 1 := by
-  sorry
-
-/-- the path law is a probability, for every fuel
-
-* `S`, `X`, `D`: the signature, the states and the laws of waiting times
-* `[MeasurableSpace X]`: the σ-algebra on the states
-* `G`: the measurable form
-* `[Countable S.E]`, `[Countable S.A]`: countable event types and actions
-* `[WaitWF D]`: the well-formedness of the laws of waiting times
-* `[IsSFiniteKernel G.landKernel]`: the landing kernel is s-finite
-* `hG`: `G` is well formed
-* `σ`: the state policy
-* `hσm`: the weights of `σ` are measurable
-* `hσ`: `σ` is a policy at almost every draw of `G`
-* `n`: the fuel, the largest number of moves
-* `x`: the start state
-
-The result is that `G.pathLaw σ n x` is a probability measure (open, `sorry`). -/
-theorem pathLaw_isProb [WaitWF D] [IsSFiniteKernel G.landKernel] (hG : G.WF)
-    {σ : StatePolicy S X ℝ} (hσm : σ.MeasurableIn) (hσ : G.IsPolicyAtDraws σ) (n : ℕ) (x : X) :
-    IsProbabilityMeasure (G.pathLaw σ n x) := by
-  sorry
 
 /-! ### Values -/
 
