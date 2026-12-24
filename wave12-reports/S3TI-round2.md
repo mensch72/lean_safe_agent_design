@@ -11,7 +11,7 @@
   `F X = λ log₂ (X / α)` for `X ≥ α`, capabilities of carried goals in `[0, 1]` (`hC`) and
   `∑ C^ζ ≥ 1` for a relevant human (`hge`), it gives `IPPaperFormGenRel C I 𝒟 0`.
 - **open** `FirstTheoremIPZRel` (`Trial/Power/Axioms/Parallel.lean`): neither proved nor
-  disproved. No trial copy to remove, no move to `SafeAgents/`.
+  disproved.
 
 ## `FirstTheoremIPZRel`: what remains [by hand]
 
@@ -51,11 +51,9 @@ did not read `HumanModel.aimed` to confirm that no clause normalises the weights
 - New: `Trial/Power/Axioms/FirstIPVerdictUncond.lean` (imports `Trial.Power.Axioms.FirstIPVerdict`,
   `SafeAgents.Axiomatics.ClassicalProofs`), `Trial/Power/Axioms/FirstIPVerdictZ.lean` (imports
   `Trial.Power.Axioms.Parallel`). Import lines for `Trial.lean`: both modules.
-- `leancheck Trial/Power/Axioms/FirstIPVerdictUncond.lean: rc=0 errors=0 warnings=0 seconds=7`
-- `leancheck Trial/Power/Axioms/FirstIPVerdictZ.lean: rc=0 errors=0 warnings=0 seconds=7`
-- Both modules built by `scripts/leanslot.sh lake build` (completed successfully).
+- `leancheck Trial/Power/Axioms/FirstIPVerdictUncond.lean: rc=0 errors=0 warnings=0 seconds=7` (both modules built)
+- `leancheck Trial/Power/Axioms/FirstIPVerdictZ.lean: rc=0 errors=0 warnings=0 seconds=7` (both modules built)
 - `'SafeAgents.not_firstTheoremIP4S'' depends on axioms: [propext, Classical.choice, Quot.sound]`
-- Round-1 report corrected: `¬ FirstTheoremIP` needs Q1 and Q2.
 
 ## Next round
 
