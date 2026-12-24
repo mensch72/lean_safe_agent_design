@@ -24,21 +24,14 @@ files import only `SafeAgents.Examples.Toy` (hence the core), not `Trial/Resp/Un
   strictly stronger than the decision-point strength.
 - open: task 4.4 (reordering relation, invariance of the waypoint chain and linear metrics).
 
-## New statements that carry meaning (all quantify `h h' m m'` with
-`G.IsHistory x₀ (h ++ [m])` and `G.IsHistory x₀ (h' ++ [m'])`)
-```lean
-def groupRecord (who : S.M → Bool) (h : List (Move S X)) : List (S.Label × S.A) :=
-  (h.filter fun m => who (S.owner m.e)).map fun m => (G.labelOf m, m.a)
-def CompleteInformation (who : S.M → Bool) (x₀ : X) : Prop := ∀ h h' m m', … → … →
-  who (S.owner m.e) = true → who (S.owner m'.e) = true → G.labelOf m = G.labelOf m' → h = h'
-def PerfectGroupRecall (who : S.M → Bool) (x₀ : X) : Prop := ∀ h h' m m', … → … →
-  who (S.owner m.e) = true → who (S.owner m'.e) = true → G.labelOf m = G.labelOf m' →
-  G.groupRecord who h = G.groupRecord who h'
-def PerfectGroupRecallAll (who : S.M → Bool) (x₀ : X) : Prop := ∀ h h' m m' i, … → … →
-  who i = true → G.info i m.y = G.info i m'.y → G.groupRecord who h = G.groupRecord who h'
-def PerfectRecallAll (x₀ : X) (i : S.M) : Prop := ∀ h h' m m', … → … →
-  G.info i m.y = G.info i m'.y → G.ownRecord i h = G.ownRecord i h'
-```
+## New statements that carry meaning
+Full text with docstrings: `Trial/Resp/Recall.lean`. Each quantifies histories `h ++ [m]`,
+`h' ++ [m']` from `x₀`. `groupRecord who h`: the (label, action) pairs of the moves of `h`
+owned by members. `CompleteInformation who x₀`: moves of members with equal labels ⟹ `h = h'`.
+`PerfectGroupRecall who x₀`: same hypotheses ⟹ equal group records of `h`, `h'`.
+`PerfectGroupRecallAll who x₀`: some member `i` with `G.info i m.y = G.info i m'.y` (any
+movers of `m`, `m'`) ⟹ equal group records. `PerfectRecallAll x₀ i`: `G.info i m.y =
+G.info i m'.y` ⟹ `G.ownRecord i h = G.ownRecord i h'`.
 
 ## Checks
 - `leancheck Trial/Resp/Recall.lean: rc=0 errors=0 warnings=1` (a deprecated lemma name, since
@@ -72,10 +65,7 @@ def PerfectRecallAll (x₀ : X) (i : S.M) : Prop := ∀ h h' m m', … → … �
 4. No bridge to `GTree.PerfectGroupRecall` of the library is stated (that needs
    `Responsibility/`, which this task does not open).
 
-## Next round (task 4.4, time box of two rounds starts) [a sketch, nothing compiled]
-`Trial/Models/Reorder.lean`: a relation `ReorderWithinEvent G G' …` between two game forms on
-the same waypoint states that differ in the order of the non-waypoint (hidden) sub-moves of an
-event, with the correspondence of profiles given at the level of one composed kernel per event;
-claims: equal waypoint chains, hence equal linear metrics. First step: read the core's waypoint
-chain and the composed kernel per event, then the smallest case (two adjacent hidden sub-moves
-of different owners, neither seeing the other).
+## Next round (task 4.4; its time box of two rounds starts) [a sketch, nothing compiled]
+`Trial/Models/Reorder.lean`: a relation between two game forms that differ in the order of the
+hidden (non-waypoint) sub-moves of an event, with the correspondence of profiles at the level
+of one composed kernel per event; claims: equal waypoint chains, hence equal linear metrics.
