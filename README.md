@@ -87,6 +87,8 @@ the default build compiles nothing of it.
 | `Audit/` | axiom audits (`lake build Audit`, `AuditResponsibility`, `AuditRevealingGoals`) |
 | `scripts/gate.sh` | the commit gate: full build, `Trial`, `Audit`, textual audit |
 | `scripts/check.sh` | checks single Lean files without building anything downstream |
+| `scripts/leanslot.sh` | runs one Lean or lake command in a free slot (sessions with several agents) |
+| `scripts/leancheck.sh` | checks one Lean file in a slot and prints a summary of its errors |
 | `scripts/audit.sh` | textual audit of the main library (`sorry`, `admit`, `native_decide`, `axiom`) |
 | `scripts/check_cites.py` | checks citations of Lean declarations in documents |
 | `tools/browser/` | declaration dump and a static browser page generated from the compiled library |
