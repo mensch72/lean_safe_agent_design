@@ -1,7 +1,5 @@
 # S3TK, round 3: `InvariantGeneratorScale` proved; corollaries without Q2; what remains
 
-Branch `wave12-a`. The named hypotheses in `Classical.lean` and the trial file are unchanged.
-
 ## Items
 - **proved** `invariantGeneratorScale_holds` (`SafeAgents/Axiomatics/ClassicalProofsScale.lean`):
   the statement of the trial claim `InvariantGeneratorScale`, unfolded verbatim. The `def` was
@@ -48,7 +46,6 @@ The list is by file, from `grep -E`; it was not checked theorem by theorem.
   completed successfully (18341 jobs).
 - `'SafeAgents.invariantGeneratorScale_holds' depends on axioms: [propext, Classical.choice,
   Quot.sound]`; the same for `SafeAgents.firstL_forms_uncond`.
-- New names were grepped for clashes in `SafeAgents` and `Trial` before use (none).
 
 ## To merge
 - New files: `SafeAgents/Axiomatics/ClassicalProofsScale.lean` (about 375 lines),
@@ -57,13 +54,10 @@ The list is by file, from `grep -E`; it was not checked theorem by theorem.
   `import SafeAgents.Power.Axioms.UncondQ2` (`SafeAgents/Power.lean`).
 - No new definition that carries meaning. `NAMES.md` rows: the eight theorems of
   `ClassicalProofsScale.lean` and the five `_uncond` theorems of `UncondQ2.lean`.
-- `Trial/README.md`: `InvariantGeneratorScale` is proved (`invariantGeneratorScale_holds`).
 
-## For the user's review
+## For the user's review; next
 - `InvariantGeneratorScale` was excluded as a named hypothesis because it is stronger than its
   sources (rule 8a); it is now a theorem, so results may use it freely.
 - Both invariance results hold without continuity of the generator.
-
-## Next round (proposal)
-Unconditional forms of the trial verdicts that take `InvariantGeneratorScale`; a theorem-by-
-theorem table of remaining hypotheses; Q1 stays out of scope.
+- Next round (proposal): the trial verdicts without `InvariantGeneratorScale`; a table of
+  remaining hypotheses theorem by theorem; Q1 stays out of scope.
