@@ -32,13 +32,11 @@ Hence the proof sits in the sub-namespace `RoundTripProof`. To finish (main sess
 2. in `EmbedRoundTrip.lean` remove `namespace RoundTripProof` / `end RoundTripProof`;
 3. in `Examples.lean` change the import to `import Trial.Resp.EmbedRoundTrip`.
 No new definition that carries meaning in this round (plan rule 37: nothing to review).
-
 ## Files and import lines
 - new `Trial/Resp/EmbedRenaming.lean` (about 400 lines; imports `Trial.Resp.Embed`)
 - new `Trial/Resp/EmbedRoundTrip.lean` (about 455 lines; imports `Trial.Resp.EmbedRenaming`)
 - changed `Trial/Resp/Embed.lean`: two docstring passages only.
 - for `Trial.lean`: `import Trial.Resp.EmbedRenaming`, `import Trial.Resp.EmbedRoundTrip`.
-
 ## Checks
     leancheck Trial/Resp/EmbedRenaming.lean: rc=0 errors=0 warnings=0
     leancheck Trial/Resp/EmbedRoundTrip.lean: rc=0 errors=0 warnings=0
@@ -50,17 +48,12 @@ No new definition that carries meaning in this round (plan rule 37: nothing to r
     'SafeAgents.Resp.roundTrip_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 ## Proposed rows
-- `Trial/README.md`: `Resp/EmbedRenaming.lean` (tools: canonical forms, renamings from
-  contracted nodes), `Resp/EmbedRoundTrip.lean` (`roundTrip_renaming` proved; question D7 /
-  ruling 49 closed for trees with `PosProb` and `NoUnary`; `roundTrip_needs` shows both are needed).
-- `NAMES.md`: `roundTrip_aux`, `renaming_amb_of`, `renaming_chn_of`, `renaming_dec_of`,
-  `normal_entries_of_nodup`.
-
+- `Trial/README.md`: `Resp/EmbedRenaming.lean` (tools), `Resp/EmbedRoundTrip.lean`
+  (`roundTrip_renaming` proved: question D7, ruling 49). `NAMES.md`: `roundTrip_aux`.
 ## Points for review
 - `hT : T.WF` is superfluous in `roundTrip_renaming` (kept, statement verbatim).
 - `Embed.lean` has four lines over 100 characters from before this round (193, 581, 1214,
   1350); not touched.
-
 ## Next round
 1. Correctness of the unfolding (4.1) in `Trial/Resp/UnfoldCorrect*.lean`: first fix the
    library's notions of likelihood and reach probability on `GTree` for a pure profile and the
