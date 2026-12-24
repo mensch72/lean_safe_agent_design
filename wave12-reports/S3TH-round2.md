@@ -1,14 +1,11 @@
 # S3TH, round 2: step G6 (weights on actions) and the variant of (Cap) of G5
-
 Branch `wave12-a`. New files (0 `sorry`): `SafeAgents/Power/Axioms/CountAct.lean` (library),
 `Trial/Power/CountAct.lean`, `Trial/Power/CountRandCap.lean`. No existing Lean file edited.
 Round 1's report corrected (its point 2 now names `AxiomG5CapZ`).
-
 ## Reading of G6
 On the kernel of one contribution: a goal "the action of volume `v`, then the state of mass
 `p`", aimed at with the discounted probability `q`, contributes `W v p · q^ζ`; volumes and
 masses in `(0, 1]`, as in `AxiomW2`.
-
 ## Meanings for review (`Trial/Power/CountAct.lean`, `Trial/Power/CountRandCap.lean`)
     def AxiomG6ActSplit (θ ζ : ℝ) (W : ℝ → ℝ) : Prop :=
       ∀ v₁ v₂ q : ℝ, 0 < v₁ → 0 < v₂ → v₁ + v₂ ≤ 1 → 0 < q → q ≤ 1 →
@@ -19,7 +16,6 @@ masses in `(0, 1]`, as in `AxiomW2`.
 `θ` is the share exponent: the copy `i` of a split action is reached with `q (vᵢ/v)^θ`. At
 `θ = 1` the human does not tell the copies apart and the tie rule of ruling 64 chooses by
 volume; at `θ = 0` the human can aim at a copy. The readings stand side by side (ruling 109).
-
 ## Items
 - proved `weightTheorem_two` (`SafeAgents/Power/Axioms/CountAct.lean`, library names only):
   `W ≥ 0` on `(0,1]²`, `W 1 p₀ = 1`, `AxiomW2 ζ` in the volume at every mass and in the mass
@@ -43,7 +39,6 @@ volume; at `θ = 0` the human can aim at a copy. The readings stand side by side
   states only (by hand: with states only and the tie rule of ruling 64, `q` is unchanged by a
   split, so the split puts no condition on a weight); weights on humans at level P (Split):
   not touched; several robots on models: not touched.
-
 ## Checks
     leancheck SafeAgents/Power/Axioms/CountAct.lean: rc=0 errors=0 warnings=0
     leancheck Trial/Power/CountAct.lean: rc=0 errors=0 warnings=0
@@ -51,7 +46,6 @@ volume; at `θ = 0` the human can aim at a copy. The readings stand side by side
     lake build of the three modules: completed successfully
     weightTheorem_two, actSplit_iff, actKernel_forced, eventRule_of_capZ:
       [propext, Classical.choice, Quot.sound]
-
 ## To merge
 `SafeAgents/Power.lean`: `import SafeAgents.Power.Axioms.CountAct`. `Trial.lean`:
 `import Trial.Power.CountAct`, `import Trial.Power.CountRandCap`. `NAMES.md`:
@@ -61,7 +55,6 @@ Note, Section 5.6, proposed status (not edited by me): "Proved on the kernel (wa
 `c v^(1 − θζ)` (`actSplit_iff`); with the volumes of ruling 64 (`θ = 1`) and (W2) in the mass
 the kernel is `(v p/p₀)^(1 − ζ) q^ζ` (`actKernel_forced`). Models with weighted actions are
 not built."
-
 ## Points for the user's review
 1. Which `θ` reads the split of an action: 1 (ruling 64, copies chosen by volume) gives
    `1 − ζ`; 0 (copies can be aimed at) gives a weight linear in the volume.
