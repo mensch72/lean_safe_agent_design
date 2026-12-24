@@ -11,7 +11,7 @@ both; the second carries the same flag in both.  This is a relation (ruling 107)
 
 The correspondence of policies is explicit, a field of the relation: the policy of `e₁` at `z`
 in `G` is its policy at every middle state of `G'`, and likewise for `e₂`.  For profiles this
-follows from equalities of information states (`IsSwapAt.of_profiles` in `ReorderChain.lean`).
+follows from equalities of information states [open: that lemma is not yet stated].
 
 Result here: `IsSwapAt.nextWaypointAt_eq`, the kernel of the waypoint chain at `z` is the same
 in both models (given, if the second sub-move is hidden too, that it is the same after the pair).
@@ -195,7 +195,7 @@ theorem IsSwapAt.nextWaypointAt_eq {G G' : EventGameForm S X K} {σ σ' : StateP
   rw [G.nextWaypointAt_eq hG w σ hσ z, G'.nextWaypointAt_eq hG' w' σ' hσ' z]
   simp only [moveLawAt, moveLaw, h.pre, h.land₁, h.wp₁, h.pre', h.land₁', h.wp₁',
     FinDist.expect_reweight, FinDist.expect_bind, FinDist.expect_pure, FinDist.expect_map,
-    Bool.false_eq_true, if_false, h2, h2', FinDist.smul_expect, smul_smul]
+    Bool.false_eq_true, ite_false, h2, h2', FinDist.smul_expect, smul_smul]
   rw [FinDist.expect_comm]
   refine FinDist.expect_congr _ _ _ fun p _ _ => FinDist.expect_congr _ _ _ fun q _ _ =>
     FinDist.expect_congr _ _ _ fun r hr hr0 => ?_
