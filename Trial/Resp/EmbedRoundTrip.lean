@@ -410,13 +410,9 @@ theorem roundTrip_aux [LinearOrder K] [IsStrictOrderedRing K]
 
 end RoundTrip
 
-/-! ### The theorem
+/-! ### The theorem -/
 
-The statement is the one of `Trial/Resp/Embed.lean`, verbatim.  It sits in the namespace
-`RoundTripProof` as long as the statement with `sorry` is in `Embed.lean`, which
-`Trial/Resp/Examples.lean` uses. -/
-
-namespace RoundTripProof
+section Main
 
 variable {S : Responsibility.Sig} {O K I : Type}
 variable [DecidableEq I] [DecidableEq O] [DecidableEq K] [Field K]
@@ -449,6 +445,6 @@ theorem roundTrip_renaming [LinearOrder K] [IsStrictOrderedRing K] (hT : T.WF)
   have _ := hT
   exact roundTrip_aux T ag wp π (height T) [] .here trivial rfl (by simp) le_rfl hpos hun
 
-end RoundTripProof
+end Main
 
 end SafeAgents.Resp
