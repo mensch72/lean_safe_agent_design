@@ -33,6 +33,13 @@ Keep this file current: update it whenever the state changes, and push.
     `Trial/Aspiration/`, `Trial/Mind/InferenceOpen.lean`, `Trial/Measurable/Stated.lean`,
     `Trial/Levels/Hierarchy.lean`, a goal-coupled `SplitOf`, `FirstTheoremIPZRel`, G5 and G6,
     proofs of the named hypotheses Q2 and Q3, the worked example over ℚ, task 3.9.
+- **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
+  which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
+
+<!-- wave12-status:start -->
+  (no status yet)
+<!-- wave12-status:end -->
+
 - **Helper sessions (new).** Because Lean compute on one machine is the bottleneck, the tasks
   of the second tranche run in helper sessions on machines of their own: brief
   `notes/helper-sessions.md` (rules, groups A and B). Each helper works on a branch
