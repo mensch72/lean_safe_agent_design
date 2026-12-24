@@ -45,23 +45,23 @@ Keep this file current: update it whenever the state changes, and push.
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 
 <!-- wave12-status:start -->
-  Status at 24 December, 14:26 UTC (written by a script from the private progress commits):
-  S3BA: backup 10:06, "S3BA: start, PROGRESS"
-  S3BB: backup 10:07, "S3BB: start, PROGRESS"
+  Status at 24 December, 14:40 UTC (written by a script from the private progress commits):
+  S3BA: backup 14:37, "S3BA: level C of the embedding theorem (EmbeddingGAC), PROGRES"
+  S3BB: backup 14:29, "S3BB: PROGRESS, design after the pause"
   S3BC: backup 10:08, "S3BC: start, PROGRESS"
-  S3BD: backup 10:09, "S3BD: start, PROGRESS"
+  S3BD: backup 14:34, "S3BD: wip, RelabelLinear (linear core and GAC along maps), che"
   S3BE: backup 10:11, "S3BE: PROGRESS, reading and first design"
-  S3BF: no backup yet
+  S3BF: backup 14:33, "S3BF: start, PROGRESS (wave 12): design by hand for both items"
   S3TA: backup 10:10, "S3TA: start, PROGRESS (wave 12)"
   S3TB: backup 10:09, "S3TB: progress file, plan of round 1"
   S3TC: backup 10:10, "S3TC: PROGRESS at start (wave 12)"
-  S3TD: no backup yet
-  S3TE: backup 10:06, "S3TE: start, PROGRESS"
-  S3TG: no backup yet
+  S3TD: backup 14:31, "S3TD: start, PROGRESS (wave 12): verdicts by hand and plan"
+  S3TE: backup 14:34, "S3TE: verdicts by hand, plan of round 1"
+  S3TG: backup 14:27, "S3TG: PROGRESS, design of round 1 (G3 on models)"
   S3BH: backup 10:07, "S3BH: start, PROGRESS"
-  S4B: no backup yet
-  S4C: no backup yet
-  S5A: no backup yet
+  S4B: backup 14:27, "S4B: start, PROGRESS"
+  S4C: backup 14:27, "S4C: PROGRESS, verdicts by hand and design (wave 12)"
+  S5A: backup 14:37, "S5A: Belief.lean cut (no sorry), BeliefOpen, BeliefRecall (ite"
   S5B: backup 10:08, "S5B: start, PROGRESS"
 <!-- wave12-status:end -->
 
