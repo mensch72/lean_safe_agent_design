@@ -48,7 +48,6 @@ and at `cutMid m` it is that at `m.dst`. The move laws under the aimed policy ar
 ## Checks
 - `leancheck Trial/Power/SMSplitGoalUnit.lean: rc=0 errors=0 warnings=0`
 - `leancheck Trial/Power/SMSplitGoalSit.lean: rc=0 errors=0 warnings=0 seconds=5`
-- both modules built with `lake build`.
 - `#print axioms` of `smGoalSplitExposureUnit_of_coverage`, `exposure_strictW_of_coverage`,
   `InstPathStepEndBy.exposure`: `[propext, Classical.choice, Quot.sound]`.
 ## To merge
@@ -56,12 +55,6 @@ and at `cutMid m` it is that at `m.dst`. The move laws under the aimed policy ar
 - `Trial/README.md` rows: `Power/SMSplitGoalUnit.lean` (repairs side by side, generic
   readings); `Power/SMSplitGoalSit.lean` (split with the record; repairs from
   `AimSitWorld` and `GoalSplitCoverage`, both open).
-- `NAMES.md` rows: `GoalSplitOfStrict`, `SplitCond`, `SplitExposureBy`, `InstPathStepEndBy`,
-  `SMSplitGoal.gsit`, `GoalSplitCoverage`, `AimSitWorld`.
-## Points for the user's review
-1. `gsit`: targets false at all new states; midpoints of uncut moves are not start states.
-2. Which reading is the intended one: `goalStrictW` (general weights, strict) is the strongest
-   and follows from the same two claims as the others.
-## Next round
+## Review: is `goalStrictW` (general weights, strict) the intended reading? Next round
 Close `AimSitWorld` (find why `rfl` fails, or define `cond` by a lift with an explicit
 policy argument), prove `GoalSplitCoverage` by the rank induction, then exposure ⇒ path.
