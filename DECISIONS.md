@@ -3508,6 +3508,64 @@ over the goals), `countAggregate` (`Y`, the sum over the humans of `X_h^(−a)`)
 Proved: they read the capability at the listed goals only. They are meant for a worked example over
 ℚ (Checkpoint 3), which is not written yet. The logarithmic scales (question B1) are not touched.
 
+**Wave 12, S3BA round 1 (24 December 2026): task 3.1, the embedding theorem at level C.**
+`SafeAgents/Power/EmbeddingGAC.lean` proves that the framework's capability, on the image of a
+well-formed Round model and at the starts of rounds, obeys the EMPO paper's equation (1)
+(`RoundModel.embedded_cap_step`), over every ordered field, with `γ_h` the weight of the duration 1
+and for every weight that is 1 at no wait; at a terminal state the value is 1 in the goal and 0
+outside it. For the paper's object `paperGAC`, restricted to the Round domain, the equation holds
+with `γ_h = χ_h(1)`, one pair of rate and factor for all humans (`paperGAC_onRound_step`), and for
+`0 < χ_h(1) < 1` it has the form of Proposition 1 with `f = id` and `F = γ_h · id`
+(`paperGAC_onRound_gacFormWith`, `paperGAC_onRound_gacForm`). No form is selected. Open: the rank
+from the paper's acyclicity, the agreement with `paperC`, and the levels I, P and L.
+
+**Wave 12, S3BB round 1 (24 December 2026): task 3.2 (b), lemmas for the weighted trajectory
+count.** The count itself is not defined yet. `SafeAgents/Power/TrajCountSeq.lean`: with boundary
+values 0 the capability of a waypoint sequence is, by its first leg, the expectation under the
+kernel to the next waypoint (`EventGameForm.seqCap_cons_zero`), and a product at a one-state cell
+(`EventGameForm.seqCap_cons_point`). `SafeAgents/Power/TrajCountPaths.lean`: for a listed kernel
+that lowers the rank the solution of `V = 1 + K V` is the sum of the path weights
+(`linSolve_one_eq_sum_pathWeight`); `listsUpTo` and `pathWeight` are devices of that proof. Open:
+the count kernel, the count with its recursion, the agreement theorem, its special case on trees,
+and the statement of which axioms the count satisfies.
+
+**Wave 12, S3BC round 1 (24 December 2026): task 3.2, the Bellman equation of level L for `ρ = 1`,
+and part (a).** `SafeAgents/Power/LPBellman.lean` proves on the Round domain, for the positive sum
+`W(s) = E ∑_u γ^u c(s_u)` over every ordered commutative semiring, `W(s) = c(s) + γ E W(s′)`, with
+the second term absent at terminal states (`RoundModel.lpBellman_restLaw`). The paper's recursion
+(7) is a corollary over `ℝ` for the third forms of Propositions 5 and 6 with scale factors `lamT`
+and `lamL`, under `ρ · lamT = 1` and `κ · lamL = 1` (`RoundModel.lpBellman_paper_form`,
+`RoundModel.lpBellman_paper_signed`); this covers the paper's scale and the rescaled one (ruling
+70). `Trial/Power/IPPointwise.lean` states the count-level individual power with a natural exponent
+(`listPowSum`, `RoundGACObject.powerCount`, for review) and proves its laws and those of its scaled
+logarithm. The note is `notes/phase-b-ip-lp.md`. Open: that `W` is the solution `linSolve` of the
+linear core, the general layer, the instance for `paperT` and `paperL`, the candidates of ruling 71,
+and individual power for any goal set.
+
+**Wave 12, S3BD round 1 (24 December 2026): task 3.3, relabelling of signatures, forms and state
+policies.** `SafeAgents/Power/RelabelLinear.lean` proves that the solution of the linear core, the
+law of one move, every linear metric of the core and GAC are carried along maps of event types,
+actions and states that carry the laws up to denotation; the maps need not be bijections
+(`linSolve_map`, `EventGameForm.moveLaw_toFinsupp_map`, `linValue_map`, `gac_map`).
+`Trial/Power/Relabel.lean` states relabelling as a relation along bijections (ruling 107):
+`GameSig.Relabelling`, `EventGameForm.RelabelledAlong`, `StatePolicy.RelabelledAlong`, for review;
+the relations are closed under identity, inverse and composition, and linear metrics and GAC are
+invariant. Choices for review: the weighted lists agree entry by entry, not only in what they
+denote; the rank is carried; menus are carried as lists in their order; the laws of the waits are
+kept; the information states are renamed by a bijection of their own. Open: goal labels, records and
+world models, sequence goals, the capability read from the record, and the metrics above GAC.
+
+**Wave 12, S3BE round 1 (24 December 2026): task 3.6 (decision 13), comparison lemmas.**
+`SafeAgents/Power/PolicyModelCompare.lean`: a mean over least points is at most every mean of a
+larger function (`FinDist.expect_le_of_least`); two staged recursions on one form whose stages carry
+three relations forward have related values, also with different types of values
+(`EventGameForm.Staged.value_rel`); the case of the order is a comparison principle
+(`EventGameForm.Staged.value_le_value`). Open: the definitions of policy model, decision rule and
+tie rule, the uniqueness of the joint backward induction, the candidate theorem and the
+counterexample for the actual policy on those definitions. The candidate theorem is expected to hold
+[by hand] in the form in which power is evaluated under policy models that read the capability
+components only.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

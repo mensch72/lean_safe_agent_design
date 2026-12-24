@@ -63,6 +63,8 @@ import Trial.Power.CountRandSplit
 import Trial.Power.SMSplitGoal
 import Trial.Resp.Recall
 import Trial.Resp.RecallCheck
+import Trial.Power.IPPointwise
+import Trial.Power.Relabel
 
 /-! Axiom audit of the trial definitions (`Trial/`), which are outside the main library: the same
 check as `Audit.Axioms`, for the modules under `Trial` that are imported here.  These are the trial

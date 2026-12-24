@@ -51,7 +51,7 @@ Keep this file current: update it whenever the state changes, and push.
   wakes this session after each reset; it disables itself after 08:30 UTC on 25 December.
   The machine was restarted during the second pause: background scripts die then, and the
   first Lean build afterwards reads from a cold disk.
-- **Merge batch 1 (24 December, GATE-OK at 19:46 UTC): the helpers' first rounds**, twenty-three
+- **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
   - S3TK: the named hypothesis Q3 is proved (`additiveOuter_holds`,
@@ -95,6 +95,38 @@ Keep this file current: update it whenever the state changes, and push.
     `CompleteInformation`, `PerfectGroupRecall`, `PerfectGroupRecallAll`, `PerfectRecallAll`
     (`Trial/Resp/Recall.lean`); `countPower`, `countAggregate`, `countLongTerm`
     (`Trial/Examples/PowerCount.lean`).
+- **Merge batch 2 (24 December, GATE-OK at 19:48 UTC): first rounds of Phase B**, the four
+  tasks that Checkpoint 3 asks for; none of them is complete. Nine files, registers written.
+  - S3BA (task 3.1, embedding): level C proved (`SafeAgents/Power/EmbeddingGAC.lean`): the
+    capability of the embedded model obeys equation (1) of the paper
+    (`RoundModel.embedded_cap_step`), and `paperGAC` on the Round domain has the form of
+    Proposition 1 (`paperGAC_onRound_gacForm`). Open: the rank from acyclicity, agreement
+    with the trial `paperC`, levels I, P and L.
+  - S3BB (task 3.2 (b), trajectory count): lemmas only (`SafeAgents/Power/TrajCountSeq.lean`,
+    `TrajCountPaths.lean`): the sequence capability by its first leg, and `V = 1 + K V` as a
+    sum over paths. The count and the agreement theorem are not yet stated.
+  - S3BC (task 3.2 (a) and level L): the Bellman equation of L for ρ = 1 on the Round domain,
+    for the positive sum and in the paper's form (7) (`SafeAgents/Power/LPBellman.lean`,
+    `RoundModel.lpBellman_paper_form`); count-level individual power in the trial
+    (`Trial/Power/IPPointwise.lean`); note `notes/phase-b-ip-lp.md`. Open: `W = linSolve`,
+    the general layer, the instance for `paperT`/`paperL`, the candidates of ruling 71.
+  - S3BD (task 3.3, relabelling): linear metrics and GAC proved invariant along maps of
+    models (`SafeAgents/Power/RelabelLinear.lean`); the relabelling relation in the trial
+    (`Trial/Power/Relabel.lean`). Open: goal labels, records, world models, `seqCap`, the
+    metrics above GAC.
+  - S3BE (task 3.6, decision 13): three comparison lemmas
+    (`SafeAgents/Power/PolicyModelCompare.lean`, `EventGameForm.Staged.value_rel`). Open: the
+    policy model, the decision and tie rules, uniqueness, the candidate theorem (true by hand
+    only so far), the counterexample on the new definitions.
+  - **For the user's review (plan rule 37):** `listPowSum`, `RoundGACObject.powerCount`
+    (`Trial/Power/IPPointwise.lean`; the same sum as `countPower` of batch 1, to be unified);
+    `GameSig.Relabelling`, `EventGameForm.RelabelledAlong`, `StatePolicy.RelabelledAlong`
+    (`Trial/Power/Relabel.lean`). Readings inside library theorems: γ_h is χ_h(1)
+    (`EmbeddingGAC.lean`); L is read through 2^(−κL) with κ·lamL = 1 (`LPBellman.lean`).
+  - Open housekeeping: the Phase B files sit directly in `SafeAgents/Power/`, which the plan's
+    Section 7.3 and the header of `SafeAgents/Power.lean` do not yet describe; several trial
+    files could now enter `Audit/Sketch.lean` (their rows in `Trial/README.md` give stale
+    reasons for staying out).
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

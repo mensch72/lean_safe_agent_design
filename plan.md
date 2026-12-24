@@ -5035,6 +5035,8 @@ user's choice among the candidates. Until then a formula appears here only as a 
   policy profiles of the two models correspond at the level of the waypoint chain (one composed
   kernel per event); the correspondence is stated explicitly, and this part of the task has a time
   box.
+  State (24 December 2026): level C proved (`SafeAgents/Power/EmbeddingGAC.lean`); open: point (a),
+  the agreement with `paperC`, the levels I, P and L.
 - 3.2 GAC as a linear metric. Individual power in its two definitions (Section 5.6): (a) the paper's
   I_h for any goal set, computed pointwise from the GAC values, in the exact layer as the
   count-level quantity Σ_g C^ζ with natural ζ and over ℝ through logarithms; (b) the weighted
@@ -5059,7 +5061,11 @@ user's choice among the candidates. Until then a formula appears here only as a 
   the rescaled quantities carrying a mark. The robot's policy on the rescaled scale is not fixed
   (ruling 71; question B2): the forms (a) to (c) of question B2 are candidates, with candidate
   axioms on decision rules and theorems on which axioms force which form.
+  State (24 December 2026): the Bellman equation for ρ = 1 proved on the Round domain
+  (`notes/phase-b-ip-lp.md`), (a) begun in the trial; open: the general layer, the count of (b).
 - 3.3 Invariance of all metrics under relabelling of states, events and goal labels.
+  State (24 December 2026): proved for the linear metrics of the core and GAC, the relation in
+  `Trial/Power/Relabel.lean` for review; open: goal labels, records, the metrics above GAC.
 - 3.6 Decision 13: power under a policy model of the AI player that depends on the metrics, actual
   and hypothetical, computed by one backward induction. Two parameters are kept apart: the policy
   model under which power is evaluated, and the policy that generates the path law. Commitments are
@@ -5076,6 +5082,8 @@ user's choice among the candidates. Until then a formula appears here only as a 
   Settled (ruling 74 (c); question E4; register EM-1): the hypothetical policy model "one that might
   turn harmful" is the switching basis of rulings 63 and 69 and is part of the task; the sign-flip
   forms are not defined.
+  State (24 December 2026): comparison lemmas proved (`SafeAgents/Power/PolicyModelCompare.lean`);
+  open: the definitions, the uniqueness and the candidate theorem.
 - 3.7 Selected results of the paper that are within reach. Start with two. (a) The corollary that
   protects a person's last bit of power (Corollary 1: if k ≤ 2^ξ − 1, reducing one person's power
   from 1 bit to 0 cannot be made up by raising k others' powers from 1 bit each to any values). (b)
