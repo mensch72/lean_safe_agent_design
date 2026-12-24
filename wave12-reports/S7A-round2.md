@@ -31,10 +31,8 @@ Nothing moves to `SafeAgents/`: all statements name objects of `Trial/Measurable
 Chains: ProofsLaplace ← ProofsFamily; ProofsValue ← Form; ProofsPath ← ProofsCons, Embed.
 
 ## Checks
-- `leancheck Trial/Measurable/ProofsLaplace.lean: rc=0 errors=0 warnings=0`
-- `leancheck Trial/Measurable/ProofsValue.lean: rc=0 errors=0 warnings=3`
-- `leancheck Trial/Measurable/ProofsPath.lean: rc=0 errors=0 warnings=0`
-- `leancheck Trial/Measurable/Stated.lean: rc=0 errors=0 warnings=0`
+- `leancheck` of `ProofsLaplace.lean`, `ProofsPath.lean`, `Stated.lean`: each
+  `rc=0 errors=0 warnings=0`; of `ProofsValue.lean`: `rc=0 errors=0 warnings=3`
 - `lake build` of the eight modules (Stated and the seven proof files): "Build completed
   successfully (18289 jobs)".
 - `#print axioms` of each of the three: `[propext, Classical.choice, Quot.sound]`.
@@ -45,12 +43,10 @@ Chains: ProofsLaplace ← ProofsFamily; ProofsValue ← Form; ProofsPath ← Pro
   `w`, `cm`, `κ`, `cont`; neither the bounds `C` nor the s-finite instances are needed.
   The stronger form is `KernelForm.measurable_linValue_of_rank`. Reason: the Bochner integral
   of a measurable function against a kernel is measurable in the source, integrable or not.
-  Whether the value means anything without the bounds is another question (the integral is 0
-  where the integrand is not integrable).
+  (The integral is 0 where the integrand is not integrable, so the bounds still give meaning.)
 - `WaitLaw.laplaceWeight_toMeasure`: the core's weight of a cut piece,
   `Λ/(Λ+ω) · (1 − s χ(d))/(1 − s)`, agrees with the conditioned exponential law exactly when
   `s = e^(−Λ d)`, as the hypothesis `hcut` says; no repair was needed.
-- `measurable_linValue` and E6 did not need `linValue_eq` or the rank law.
 
 ## Proposed rows
 - `Trial/README.md`: `Measurable/Proofs{Laplace,Value,Path}.lean` as above; `Stated.lean`: the
@@ -61,6 +57,5 @@ Chains: ProofsLaplace ← ProofsFamily; ProofsValue ← Form; ProofsPath ← Pro
 - `NAMES.md`: the three names with their files, and the auxiliary names above.
 
 ## Next round
-The task of Section 4 ("the statements not yet proved") is finished. Possible follow-ups, for
-a decision: the rename of `Stated.lean`; `raceKernel_fixed` in `Clock.lean` through
-`expWait_Ici`; the removal of the `#print axioms` lines at the end of the proof files.
+The task of Section 4 is finished. Follow-ups for a decision: the rename of `Stated.lean`; the
+removal of the `#print axioms` lines at the end of the proof files.
