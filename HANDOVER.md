@@ -37,7 +37,24 @@ Keep this file current: update it whenever the state changes, and push.
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 
 <!-- wave12-status:start -->
-  (no status yet)
+  Status at 24 December, 14:26 UTC (written by a script from the private progress commits):
+  S3BA: backup 10:06, "S3BA: start, PROGRESS"
+  S3BB: backup 10:07, "S3BB: start, PROGRESS"
+  S3BC: backup 10:08, "S3BC: start, PROGRESS"
+  S3BD: backup 10:09, "S3BD: start, PROGRESS"
+  S3BE: backup 10:11, "S3BE: PROGRESS, reading and first design"
+  S3BF: no backup yet
+  S3TA: backup 10:10, "S3TA: start, PROGRESS (wave 12)"
+  S3TB: backup 10:09, "S3TB: progress file, plan of round 1"
+  S3TC: backup 10:10, "S3TC: PROGRESS at start (wave 12)"
+  S3TD: no backup yet
+  S3TE: backup 10:06, "S3TE: start, PROGRESS"
+  S3TG: no backup yet
+  S3BH: backup 10:07, "S3BH: start, PROGRESS"
+  S4B: no backup yet
+  S4C: no backup yet
+  S5A: no backup yet
+  S5B: backup 10:08, "S5B: start, PROGRESS"
 <!-- wave12-status:end -->
 
 - **Helper sessions (new).** Because Lean compute on one machine is the bottleneck, the tasks
