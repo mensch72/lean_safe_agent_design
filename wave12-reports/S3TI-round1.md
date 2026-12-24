@@ -37,8 +37,6 @@ alone is `ipLogForm_of_separable`. No new definition that carries meaning.
   `import Trial.Power.Axioms.FirstIPVerdict`.
 - No move to `SafeAgents/` (disproofs; the claims stay in the trial file as closed `def`s with
   `not_…` beside them, ruling 108). No trial copy to remove.
-- Docstrings of `FirstTheoremIP` and `FirstTheoremIP4S` (not my file): the status lines could
-  now say "false under its named hypotheses, proved in Lean: `not_firstTheoremIP…`".
 
 ## Checks
 
@@ -58,7 +56,5 @@ alone is `ipLogForm_of_separable`. No new definition that carries meaning.
 
 ## Next round
 
-`FirstTheoremIPZRel`: work out by hand whether parts (a) and (b) hold as stated (the sketch of
-15 December leaves `F` free below `f 1` and asks the form only at relevant humans), then prove or
-disprove in Lean; proof to `SafeAgents/Power/Axioms/FirstIPRel*.lean` only if everything named
-is in the library, else to `Trial/Power/Axioms/FirstIPVerdictZ.lean`.
+`FirstTheoremIPZRel`: verdict by hand on parts (a) and (b), then proof or disproof in Lean
+(`SafeAgents/Power/Axioms/FirstIPRel*.lean` or `Trial/Power/Axioms/FirstIPVerdictZ.lean`).
