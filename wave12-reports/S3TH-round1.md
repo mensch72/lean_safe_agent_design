@@ -58,7 +58,8 @@ waits and the `q` of several robots are not built."
 1. (Chance) and (Cap) stand side by side (ruling 109); they are incompatible for `ζ ≠ 1`.
    Which is the reading of a random wait is a modelling decision; B4 has the same shape.
 2. (Cap) is stated through `E a^D` with the discount `a` of the capability; a variant through
-   `E a^(ζD)` would make it equivalent to the event rule's dependence. Not stated.
+   `E a^(ζD)` is `AxiomG5CapZ` (`Trial/Power/CountRandCap.lean`, added in round 2): with Sure it
+   characterises the event rule (`eventRule_of_capZ`, proved).
 ## Next round
 G6: weights on actions, the splitting axiom with the volumes of ruling 64, the exponent of the
 weight (`CountAct*.lean`); if wanted first, `q` of several robots on a model.
