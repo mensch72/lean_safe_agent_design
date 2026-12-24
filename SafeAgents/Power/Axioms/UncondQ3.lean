@@ -18,8 +18,8 @@ namespace SafeAgents
 
 * `C`, `I`, `P`: the capability, individual power and aggregate objects (implicit)
 * `hQ1`, `hQL`: Q1 for sequences and for lotteries
-* `h1`–`h5`: (C1c), (C2a), (C3-t), (C4-t), (C5a), read at the end of the event
-* `hI1`–`hI4`, `hI7`: (I1a), (I2a), (I3a), (I4b) and (I7-S)
+* `h1`, `h2`, `h3`, `h4`, `h5`: (C1c), (C2a), (C3-t), (C4-t), (C5a), read at the end of the event
+* `hI1`, `hI2`, `hI3`, `hI4`, `hI7`: (I1a), (I2a), (I3a), (I4b) and (I7-S)
 * `hP1`, `hP2`, `hP8`, `hP1b`, `hP3`, `hP5`: (P1a), (P2a), (P8-S), (P1b), (P3a) and (P5-S)
 * `hP67`: (P6a) or (P7a)
 
@@ -38,8 +38,8 @@ theorem logMeanForm_uncond {C : GACObject ℝ} {I : IPObject ℝ} {P : PPObject 
 
 * `C`, `I`, `P`: the capability, individual power and aggregate objects (implicit)
 * `hQ1`, `hQL`: Q1 for sequences and for lotteries
-* `h1`–`h5`: (C1c), (C2a), (C3-t), (C4-t), (C5a), read at the end of the event
-* `hI1`–`hI4`, `hI7`: (I1a), (I2a), (I3a), (I4b) and (I7-S)
+* `h1`, `h2`, `h3`, `h4`, `h5`: (C1c), (C2a), (C3-t), (C4-t), (C5a), read at the end of the event
+* `hI1`, `hI2`, `hI3`, `hI4`, `hI7`: (I1a), (I2a), (I3a), (I4b) and (I7-S)
 * `hP1`, `hP2`, `hP8`, `hP3`: (P1a), (P2a), (P8-S) and (P3a)
 * `hP4`: (P4a) on the well-formed models
 * `hP5`: (P5-SC)
@@ -59,8 +59,8 @@ theorem logSumForm_uncond {C : GACObject ℝ} {I : IPObject ℝ} {P : PPObject �
 
 * `C`, `I`, `P`: the capability, individual power and aggregate objects (implicit)
 * `hQ1`, `hQL`: Q1 for sequences and for lotteries
-* `h1`–`h5`: (C1c), (C2a), (C3t), (C4t), (C5a) at the end of time
-* `hI1`–`hI4`, `hI7`: (I1a), (I2a), (I3a), (I4b) and (I7-S)
+* `h1`, `h2`, `h3`, `h4`, `h5`: (C1c), (C2a), (C3t), (C4t), (C5a) at the end of time
+* `hI1`, `hI2`, `hI3`, `hI4`, `hI7`: (I1a), (I2a), (I3a), (I4b) and (I7-S)
 * `hP1`, `hP2`, `hP8`, `hP3`: (P1a), (P2a), (P8-S) and (P3a)
 * `hP4`: (P4a) on the well-formed models
 * `hP5`: (P5-SC)
@@ -84,9 +84,9 @@ theorem weightedForm_uncond {C : GACObject ℝ} {I : IPObject ℝ} {P : PPObject
 
 * `C`, `I`: the capability and individual power objects (implicit)
 * `hQ1`, `hQL`: Q1 for sequences and for lotteries
-* `h1`–`h5`: (C1c), (C2a), (C3-t), (C4-t), (C5a), read at the end of the event
+* `h1`, `h2`, `h3`, `h4`, `h5`: (C1c), (C2a), (C3-t), (C4-t), (C5a), read at the end of the event
 * `h01`: (C01)
-* `hI1`–`hI4`: (I1a), (I2a), (I3a) and (I4b)
+* `hI1`, `hI2`, `hI3`, `hI4`: (I1a), (I2a), (I3a) and (I4b)
 
 The result is `SMIPSeparable C I`. -/
 theorem separable_of_C01_uncond {C : GACObject ℝ} {I : IPObject ℝ}
@@ -101,8 +101,8 @@ theorem separable_of_C01_uncond {C : GACObject ℝ} {I : IPObject ℝ}
 
 * `hQ1`: Q1 for sequences
 * `C`, `I`, `P`: the capability, individual power and aggregate objects on the Round domain
-* `h1`–`h6`: (C1a), (C2a), (C3), (C4a), (C5a), (C6a)
-* `i1`–`i4`, `i7`: (I1a), (I2a), (I3a), (I4a) and (I7-S)
+* `h1`, `h2`, `h3`, `h4`, `h5`, `h6`: (C1a), (C2a), (C3), (C4a), (C5a), (C6a)
+* `i1`, `i2`, `i3`, `i4`, `i7`: (I1a), (I2a), (I3a), (I4a) and (I7-S)
 * `hP1`, `hP2`, `hP8`, `hP3`, `hP4`, `hP5`: (P1a), (P2a), (P8-S), (P3a), (P4a) and (P5-SC)
 
 The result is `PPLogSumForm I P (roundDomain ℝ)`. -/
