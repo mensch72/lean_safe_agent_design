@@ -12,8 +12,7 @@ For `Trial.lean`: `import Trial.Examples.PowerRoundWF`, `import Trial.Examples.P
   actions (the robot's help does not change the law of the next state under `π⁰_H`).
 - **proved** `powerLawWeight_s0`: the paper's power-law policy (5) at `s0`, β_r = 1, is
   (1/2, 1/2), which is what `πr` plays at `s0`. **proved** `countAction_congr`.
-- **done** (item 4): the docstring of `countPower` names `RoundGACObject.powerCount` /
-  `listPowSum` of `Trial/Power/IPPointwise.lean` (bridging lemma on the other side).
+- **done**: the docstring of `countPower` names `RoundGACObject.powerCount` / `listPowSum`.
 - The dictionary to the paper (module docstring of `PowerRoundPaper.lean`): `2^(I_h) = X_h`
   (`countPower`), `2^(−P) = Y` (`countAggregate`, ξ = a), `2^(−L) = W` (`countLongTerm`, η = b,
   ρ = 1). So the tables of round 1 are the paper's values in this form. `I_h`, `P`, `L` themselves
@@ -29,22 +28,20 @@ def powerLawWeight [Field K] (M : RoundModel n St Ar Ah Γ K) (πr : St → FinD
   (countAction M πr C ζ a b who γ s ar ^ β)⁻¹ /
     ((M.robotMenu s).map fun ar' => (countAction M πr C ζ a b who γ s ar' ^ β)⁻¹).sum
 ```
-(both in the namespace `SafeAgents.PowerCount`; the names were searched in the repository first).
+(namespace `SafeAgents.PowerCount`; the names were searched in the repository first).
 ## Checks
 - `leancheck Trial/Examples/PowerRoundWF.lean: rc=0 errors=0 warnings=0 seconds=7`;
   `leancheck Trial/Examples/PowerRoundPaper.lean: rc=0 errors=0 warnings=0 seconds=14`;
   `leancheck Trial/Examples/PowerCount.lean: rc=0 errors=0 warnings=0 seconds=5`.
-- `lake build Trial.Examples.PowerCount Trial.Examples.PowerRound Trial.Examples.PowerRoundWF
-  Trial.Examples.PowerRoundPaper`: completed successfully, no warning.
+- `lake build` of the four modules `Trial.Examples.Power*`: completed successfully, no warning.
 - `#print axioms` of `model_wf`, `game_wf`, `paper_eq7`, `countAction_s0`, `powerLawWeight_s0`:
   `[propext, Classical.choice, Quot.sound]`.
 ## Which results rest on kernel evaluation (`decide +kernel`)
 - Every numerical value: `game_closed`, `states_length`, `round_mem_states`, `cap_val` (and the
   six `cap_s0_*` through it), `countPower_*`, `countAggregate_*`, `countLongTerm_*`,
   `countLongTerm_bellman_s0`, `paper_eq7`, `countAction_s0`, `powerLawWeight_s0`.
-- In `model_wf`: the finite checks of `form_wf` (`trans_prob`, `rank_lt`) and of the two
-  policy lemmas. Not by evaluation: `cap_eq_capTab` (`gac_eq_table`), the congruence lemmas,
-  the joint laws (`prodJoint_isJoint`), `game_wf` (`toGame_wf`).
+- In `model_wf`: the finite checks of `form_wf` and of the two policy lemmas. Not by
+  evaluation: `cap_eq_capTab`, the congruence lemmas, the joint laws, `game_wf`.
 ## What the criterion "one worked example over ℚ with exact numbers" still lacks
 1. Nothing for the levels C, I, P, L at the count level: values, laws and equation (7) are proved.
 2. The definitions `countPower`, `countAggregate`, `countLongTerm`, `countAction`,
@@ -55,13 +52,9 @@ def powerLawWeight [Field K] (M : RoundModel n St Ar Ah Γ K) (πr : St → FinD
    (`πr` is given; it equals the power-law policy at `s0` only); the model's `ProbAtDraws`
    (needed for `toGame_inRoundDomain`, i.e. membership of the image in `roundDomain ℚ`).
 ## Points for the user's review
-- The exponent settings (ζ, a, b) ∈ {(1,1,1), (2,1,1), (1,2,1), (1,1,2)} and β_r = 1 were chosen
-  without a ruling (112); unchanged.
+- (ζ, a, b) ∈ {(1,1,1), (2,1,1), (1,2,1), (1,1,2)} and β_r = 1: chosen without a ruling; unchanged.
 - In this model the robot's action is irrelevant under `π⁰_H`; an example in which the
   power-law policy is not uniform needs another transition kernel (a variant, not made).
-## Proposed rows
-- `NAMES.md`, `Trial/README.md`: `PowerRound.model_wf`, `game_wf` | proved; `PowerCount.countAction`,
-  `.powerLawWeight` | trial, for review; `PowerRound.paper_eq7`, `countAction_s0`,
-  `powerLawWeight_s0` | proved.
-## Next round
-`ProbAtDraws` and `toGame_inRoundDomain`; a variant in which the robot's action matters.
+## Proposed rows (`NAMES.md`, `Trial/README.md`) and next round
+`PowerRound.model_wf`, `game_wf`, `paper_eq7`, `countAction_s0`, `powerLawWeight_s0` | proved;
+`PowerCount.countAction`, `.powerLawWeight` | trial, for review. Next: `ProbAtDraws`, a variant.
