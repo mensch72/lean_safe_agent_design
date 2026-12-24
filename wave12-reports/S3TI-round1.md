@@ -19,10 +19,8 @@ Proposition 2. `FirstTheoremIPZRel` is left for round 2.
 - **open** `FirstTheoremIPZRel` (`Trial/Power/Axioms/Parallel.lean`): not started in Lean; only
   the statement and its docstring were read.
 
-The named hypotheses are kept as hypotheses: each claim is an implication from them, so the
-unconditional `¬` is not available without proofs of Q1, Q2, Q3 (Q2, Q3: task S3TK; Q1 out of
-scope). Once S3TK delivers `AdditiveOuter`, `¬ FirstTheoremIP4S` becomes unconditional by one
-line; `¬ FirstTheoremIP` still needs Q1.
+The named hypotheses stay hypotheses (each claim is an implication from them). With S3TK's
+`AdditiveOuter`, `¬ FirstTheoremIP4S` becomes unconditional; `¬ FirstTheoremIP` still needs Q1.
 
 ## Repairs (ruling 112)
 
@@ -34,7 +32,7 @@ alone is `ipLogForm_of_separable`. No new definition that carries meaning.
 
 ## Files, moves, imports
 
-- New: `Trial/Power/Axioms/FirstIPVerdict.lean` (95 lines; imports
+- New: `Trial/Power/Axioms/FirstIPVerdict.lean` (92 lines; imports
   `Trial.Power.Axioms.Counters`, `Trial.Power.Axioms.PaperC`). Import line for `Trial.lean`:
   `import Trial.Power.Axioms.FirstIPVerdict`.
 - No move to `SafeAgents/` (disproofs; the claims stay in the trial file as closed `def`s with
@@ -49,22 +47,14 @@ alone is `ipLogForm_of_separable`. No new definition that carries meaning.
     'SafeAgents.not_firstTheoremIP' depends on axioms: [propext, Classical.choice, Quot.sound]
     'SafeAgents.not_firstTheoremIP4S' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-(The `#print axioms` lines were removed from the file after the check; the build above is of the
-file as committed.)
+(`#print axioms` lines removed after the check; the build is of the committed file.)
 
 ## Proposed rows
 
-- `NAMES.md` / `Trial/README.md`: `not_firstTheoremIP`, `not_firstTheoremIP4S` (and the `_of`
-  forms), `Trial/Power/Axioms/FirstIPVerdict.lean`: "Proposition 2 as printed, and its part 4
-  with (I7-S) and convexity on `[0, 1]`, are false on the Round domain under Q1 to Q3
-  (resp. Q3); proved".
-- `notes/phase-a-gac-ip.md`, Sections 4 and 5.2: the verdicts are now Lean theorems.
-
-## Points for review
-
-- The verdicts are conditional on the named hypotheses by the shape of the claims, not by a gap
-  in the counter-models (these are unconditional: `FindingIPLexCounter`,
-  `FindingIP4SConvexCounter`, `PaperCSatisfies`).
+- `NAMES.md`, `Trial/README.md`: `not_firstTheoremIP`, `not_firstTheoremIP4S` (and the `_of`
+  forms), `Trial/Power/Axioms/FirstIPVerdict.lean`. `notes/phase-a-gac-ip.md`, Sections 4 and
+  5.2: the verdicts are now Lean theorems. Review: the verdicts are conditional only by the
+  shape of the claims; the counter-models are unconditional.
 
 ## Next round
 
