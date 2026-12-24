@@ -36,10 +36,8 @@ Chains: ProofsClock ← Clock; ProofsCons ← Form; ProofsFamily ← ProofsClock
 ProofsLaws ← ProofsCons, Embed. Changed: `Trial/Measurable/Stated.lean`.
 
 ## Checks
-- `leancheck Trial/Measurable/ProofsClock.lean: rc=0 errors=0 warnings=0`
-- `leancheck Trial/Measurable/ProofsCons.lean: rc=0 errors=0 warnings=0`
-- `leancheck Trial/Measurable/ProofsFamily.lean: rc=0 errors=0 warnings=0`
-- `leancheck Trial/Measurable/ProofsLaws.lean: rc=0 errors=0 warnings=0`
+- `leancheck` of `ProofsClock.lean`, `ProofsCons.lean`, `ProofsFamily.lean`, `ProofsLaws.lean`
+  (all in `Trial/Measurable/`): each `rc=0 errors=0 warnings=0`
 - `leancheck Trial/Measurable/Stated.lean: rc=0 errors=0 warnings=3` (the 3 `sorry`)
 - `lake build` of the five modules: "Build completed successfully (18283 jobs)".
 - `#print axioms` of each of the seven proved statements:
@@ -57,7 +55,6 @@ ProofsLaws ← ProofsCons, Embed. Changed: `Trial/Measurable/Stated.lean`.
 - `stepAt_le_one` and `pathLaw_isProb` hold at terminal states too (mass 0, point mass at `[]`).
 - `WaitLaw.isProbabilityMeasure_toMeasure` uses of `WaitPiece.WF` only `0 < Λ` and `0 < d`
   for a cut piece; the survival field `s` plays no role in `toMeasure`.
-- The proof files end with `#print axioms` lines, which print at each build; remove if unwanted.
 
 ## Next round
 1. `WaitLaw.laplaceWeight_toMeasure`: first compare the cut piece with `WaitPiece.discount` of
