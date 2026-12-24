@@ -12,7 +12,8 @@ Proved since, under the same names: `measurable_cons` in `Trial/Measurable/Proof
 `restLaw_expWait` and `raceKernel_eq_race` in `Trial/Measurable/ProofsClock.lean`;
 `WaitLaw.isProbabilityMeasure_toMeasure` in `Trial/Measurable/ProofsFamily.lean`;
 `KernelForm.isProbabilityMeasure_moveLaw`, `KernelForm.stepAt_le_one` and
-`KernelForm.pathLaw_isProb` in `Trial/Measurable/ProofsLaws.lean`.
+`KernelForm.pathLaw_isProb` in `Trial/Measurable/ProofsLaws.lean`;
+`WaitLaw.laplaceWeight_toMeasure` in `Trial/Measurable/ProofsLaplace.lean`.
 
 The finite family as measures (Section 3.3) is defined here, since only its statements use it.
 -/
@@ -118,21 +119,5 @@ noncomputable def WaitPiece.seqMeasure : List (WaitPiece ℝ) → Measure ℝ≥
 The result is a measure on `ℝ≥0`. -/
 noncomputable def WaitLaw.toMeasure (l : WaitLaw ℝ) : Measure ℝ≥0 :=
   (l.entries.map fun q => ENNReal.ofReal q.2 • WaitPiece.seqMeasure q.1).sum
-
-/-- **the Laplace weight of a law of the finite family** is its standard weight with the factor
-e^(−ωd), for a well-formed law whose cut pieces carry the exact survival probability
-
-* `l`: the law
-* `hl`: `l` is well formed
-* `hcut`: every cut piece `cut Λ d s` of a charged sequence has `s = e^(−Λ d)`
-* `ω`: the discount rate
-* `hω`: the rate is `≥ 0`
-
-The result is `∫ e^(−ω t) d(l.toMeasure)(t) = l.discount ω (d ↦ e^(−ω d))` (open, `sorry`). -/
-theorem WaitLaw.laplaceWeight_toMeasure {l : WaitLaw ℝ} (hl : l.WF)
-    (hcut : ∀ ps, l.Charges ps → ∀ Λ d s, WaitPiece.cut Λ d s ∈ ps → s = Real.exp (-(Λ * d)))
-    {ω : ℝ} (hω : 0 ≤ ω) :
-    ∫ t, Real.exp (-(ω * t)) ∂l.toMeasure = l.discount ω fun d => Real.exp (-(ω * d)) := by
-  sorry
 
 end SafeAgents
