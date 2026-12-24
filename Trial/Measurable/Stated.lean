@@ -9,7 +9,8 @@ that is not proved, not a claim. E6 (`pathLaw_toKernelForm`) was marked P in the
 proved in phase 2.
 
 Proved since, under the same names: `measurable_cons` in `Trial/Measurable/ProofsCons.lean`;
-`restLaw_expWait` and `raceKernel_eq_race` in `Trial/Measurable/ProofsClock.lean`.
+`restLaw_expWait` and `raceKernel_eq_race` in `Trial/Measurable/ProofsClock.lean`;
+`WaitLaw.isProbabilityMeasure_toMeasure` in `Trial/Measurable/ProofsFamily.lean`.
 
 The finite family as measures (Section 3.3) is defined here, since only its statements use it.
 -/
@@ -186,16 +187,6 @@ noncomputable def WaitPiece.seqMeasure : List (WaitPiece ℝ) → Measure ℝ≥
 The result is a measure on `ℝ≥0`. -/
 noncomputable def WaitLaw.toMeasure (l : WaitLaw ℝ) : Measure ℝ≥0 :=
   (l.entries.map fun q => ENNReal.ofReal q.2 • WaitPiece.seqMeasure q.1).sum
-
-/-- a well-formed law is a probability measure
-
-* `l`: the law
-* `hl`: `l` is well formed
-
-The result is that `l.toMeasure` is a probability measure (open, `sorry`). -/
-theorem WaitLaw.isProbabilityMeasure_toMeasure {l : WaitLaw ℝ} (hl : l.WF) :
-    IsProbabilityMeasure l.toMeasure := by
-  sorry
 
 /-- **the Laplace weight of a law of the finite family** is its standard weight with the factor
 e^(−ωd), for a well-formed law whose cut pieces carry the exact survival probability

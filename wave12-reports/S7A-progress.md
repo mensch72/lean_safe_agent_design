@@ -7,7 +7,8 @@ Round 1.
   `Trial/Measurable/ProofsClock.lean` (imports `Trial.Measurable.Clock`).
 
 ## In progress
-- `measurable_cons`: `Trial/Measurable/ProofsCons.lean` (imports `Trial.Measurable.Form`), with
+- DONE `measurable_cons` (ProofsCons.lean), DONE `WaitLaw.isProbabilityMeasure_toMeasure`
+  (ProofsFamily.lean, imports ProofsClock and Stated); 6 `sorry` left in Stated.lean. Was:
   lemmas on the σ-algebra of a `Sigma` type; being checked.
 - The proved statements are deleted from `Trial/Measurable/Stated.lean` (to be re-checked).
 
