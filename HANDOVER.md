@@ -99,12 +99,12 @@ Keep this file current: update it whenever the state changes, and push.
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 
 <!-- wave12-status:start -->
-  Status at 24 December, 14:40 UTC (written by a script from the private progress commits):
-  S3BA: backup 14:37, "S3BA: level C of the embedding theorem (EmbeddingGAC), PROGRES"
-  S3BB: backup 14:29, "S3BB: PROGRESS, design after the pause"
+  Status at 24 December, 19:41 UTC (written by a script from the private progress commits):
+  S3BA: backup 19:40, "S3BA: round 1 report, PROGRESS"
+  S3BB: backup 19:41, "S3BB: round 1 report, wip, PROGRESS"
   S3BC: backup 10:08, "S3BC: start, PROGRESS"
-  S3BD: backup 14:34, "S3BD: wip, RelabelLinear (linear core and GAC along maps), che"
-  S3BE: backup 10:11, "S3BE: PROGRESS, reading and first design"
+  S3BD: backup 19:40, "S3BD: wip, both files of round 1 with completed docstrings (be"
+  S3BE: backup 19:40, "S3BE: backup of the library file, PROGRESS"
   S3BF: backup 14:33, "S3BF: start, PROGRESS (wave 12): design by hand for both items"
   S3TA: backup 10:10, "S3TA: start, PROGRESS (wave 12)"
   S3TB: backup 10:09, "S3TB: progress file, plan of round 1"
