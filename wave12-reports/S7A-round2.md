@@ -8,7 +8,7 @@ proved; the directory `Trial/Measurable/` has no `sorry`.
 - proved `WaitLaw.laplaceWeight_toMeasure`: `Trial/Measurable/ProofsLaplace.lean`
 - proved `KernelForm.measurable_linValue`: `Trial/Measurable/ProofsValue.lean`
 - proved `EventGameForm.pathLaw_toKernelForm` (E6): `Trial/Measurable/ProofsPath.lean`
-Nothing disproved, nothing open; no new definition that carries meaning.
+- nothing disproved, nothing open; no new definition that carries meaning
 
 ## Auxiliary lemmas (new, proved)
 - ProofsLaplace: `measurable_expNeg`, `norm_expNeg_le_one`, `integrable_of_le_one`,
@@ -36,7 +36,6 @@ Chains: ProofsLaplace ← ProofsFamily; ProofsValue ← Form; ProofsPath ← Pro
 - `lake build` of the eight modules (Stated and the seven proof files): "Build completed
   successfully (18289 jobs)".
 - `#print axioms` of each of the three: `[propext, Classical.choice, Quot.sound]`.
-
 ## Points for review
 - `measurable_linValue` holds without three of its hypotheses: the 3 warnings are the unused
   `hσm`, `hb` and `hc`. The proof uses only the measurability of the rank (from `hd`) and of
