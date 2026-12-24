@@ -15,7 +15,6 @@ File: `Trial/Power/SMSplitGoal.lean` (new, 330 lines, no `sorry`). Nothing moved
     (∀ h g, (σ'.H.goals (μ h)).volume (γ g) = (σ.H.goals h).volume g) ∧
     ∀ h g x, σ'.target (μ h) (γ g) (ι x) = σ.target h g x
   ```
-  A relation (ruling 107); `μ`, `γ` because the signature and labels of a split may differ.
 - **stated** the readings with it, same file: `TimedSit.GoalSplitExposes`,
   `TimedSit.GoalStepExposed`, `GoalInstValue`, `GoalInstPath`, `GoalStepConstant` (each the
   library definition with `GoalSplitOf` for `SplitOf`, `σ'.Adm ∧ σ'.Unit` kept).
@@ -43,8 +42,7 @@ moves whose destination is a start state of `σ`, or targets on new states set f
 `GoalSplitOf` leaves targets on new states free, so a split may declare every midpoint a goal
 state: that satisfies the relation but changes hitting times. See review point 1.
 ## Checks
-- `leancheck Trial/Power/SMSplitGoal.lean: rc=0 errors=0 warnings=0 seconds=7`
-- `lake build Trial.Power.SMSplitGoal`: built.
+- `leancheck Trial/Power/SMSplitGoal.lean: rc=0 errors=0 warnings=0 seconds=7`; module built.
 - `#print axioms` of `not_SMGoalSplitExposure`, `not_SMGoalInstPathStepEndClaim`,
   `TimedSit.GoalSplitOf.unit`: `[propext, Classical.choice, Quot.sound]`.
 ## To merge
@@ -53,15 +51,11 @@ state: that satisfies the relation but changes hitting times. See review point 1
   exposure and path-step-end claims false (weight 2 chain); unit repairs open.
 - `NAMES.md` rows: `TimedSit.GoalSplitOf` (split carrying humans, goals, weights),
   `SMGoalSplitExposure` / `SMGoalInstPathStepEndClaim` (false), `…Unit` (open repairs).
-- `SMSplitExposureCore.lean` header could point to this file (not edited: read only).
 ## Points for the user's review
 1. Should `GoalSplitOf` also fix the goals on the new states (for example target `false`
    there, or the law of hitting times of each goal kept)? As stated they are free.
 2. The disproof rests on `σ'.Unit` in `SplitExposes`/`InstValue`. Variant not yet stated: drop
    `σ'.Unit` from the coupled reading instead of restricting to `σ.Unit`.
-3. `relevant` is coupled at old states only; weights and goals are coupled for all movers.
 ## Next round
-Decide `SMGoalSplitExposureUnit`: build the split with the pulled-back record (new start set),
-prove its admissibility (weak coverage at midpoints from that at the destination) or find the
-counter-model where a midpoint's destination is not covered; then the path-step-end repair by
-the equivalence (as `smInstPathStepEndClaim_iff`).
+Decide `SMGoalSplitExposureUnit` (split with the pulled-back record and a narrower start set, or
+a counter-model at an uncovered midpoint); then the path repair by the equivalence.
