@@ -34,9 +34,11 @@ The capability is the library's reference definition (`HumanModel.cap` at the im
 fractions, by a direct recursion on the rounds, with the same results.  All statements are
 proved by kernel evaluation (`decide +kernel`); no `sorry`, no change to the library.
 
-Main results: `cap_val` (the table of `C_h^g(s)` at all states), `cap_s0_gA` to `cap_s0_gMid`,
-`countPower_one`, `countPower_two` (`X_h` for `ζ = 1, 2`, all states), `countAggregate_s0` and
-its variants, `countLongTerm_s0` and its variants, `countLongTerm_bellman_s0`.
+Main results: `cap_val` (the table of `C_h^g(s)` at all states), `cap_s0_gA` to `cap_s0_gMid`;
+`countPower_one_h0`, `…_h1`, `countPower_two_h0`, `…_h1` (`X_h` for `ζ = 1, 2`);
+`countAggregate_1_1`, `…_2_1`, `…_1_2` (`Y`); `countLongTerm_1_1_1`, `…_2_1_1`, `…_1_2_1`,
+`…_1_1_2` (`W`), each at all eight states; `countLongTerm_bellman_s0`.
+Not proved here: the laws `model.WF` of the model (no Boolean checker in the library) [open].
 -/
 
 namespace SafeAgents.PowerRound
@@ -277,5 +279,156 @@ theorem cap_val (h : Fin 2) (g : Gl) (hg : g ∈ model.goals h) (s : St) :
   rw [cap_eq_capTab]
   fin_cases h <;> simp [model] at hg <;> rcases hg with rfl | rfl | rfl <;> cases s <;>
     decide +kernel
+
+/-- **GAC of the goal `gA` of human 0 from `s0`** is `8019/32000`. -/
+theorem cap_s0_gA : cap 0 .gA .s0 = 8019 / 32000 := by
+  rw [cap_val 0 .gA (by decide)]; rfl
+
+/-- **GAC of the goal `gB` of human 0 from `s0`** is `17739/32000`. -/
+theorem cap_s0_gB : cap 0 .gB .s0 = 17739 / 32000 := by
+  rw [cap_val 0 .gB (by decide)]; rfl
+
+/-- **GAC of the goal `gRest` of human 0 from `s0`** is `1`. -/
+theorem cap_s0_gRest : cap 0 .gRest .s0 = 1 := by
+  rw [cap_val 0 .gRest (by decide)]; rfl
+
+/-- **GAC of the goal `gHi` of human 1 from `s0`** is `81/160`. -/
+theorem cap_s0_gHi : cap 1 .gHi .s0 = 81 / 160 := by
+  rw [cap_val 1 .gHi (by decide)]; rfl
+
+/-- **GAC of the goal `gLo` of human 1 from `s0`** is `81/100`. -/
+theorem cap_s0_gLo : cap 1 .gLo .s0 = 81 / 100 := by
+  rw [cap_val 1 .gLo (by decide)]; rfl
+
+/-- **GAC of the goal `gMid` of human 1 from `s0`** is `1`. -/
+theorem cap_s0_gMid : cap 1 .gMid .s0 = 1 := by
+  rw [cap_val 1 .gMid (by decide)]; rfl
+
+/-! ### Levels I, P and L at the count level -/
+
+open PowerCount
+
+/-- The eight states, in the order of the tables below.  It has no parameters. -/
+def allStates : List St := [.s0, .u1, .d1, .u2, .d2, .tA, .tB, .tC]
+
+/-- `cap_val` in the form the congruence lemmas of the count-level quantities read: the
+capability agrees with the table `capVal` at every listed goal of every human. -/
+theorem cap_val' :
+    ∀ h : Fin 2, ∀ g ∈ model.goals h, ∀ s, cap h g s = (fun _ => capVal) h g s :=
+  cap_val
+
+/-- **Count-level individual power of human 0 for `ζ = 1`**, `X_0(s) = Σ_g C^1`, at the
+eight states (in the order of `allStates`). -/
+theorem countPower_one_h0 :
+    allStates.map (countPower model cap 1 0) =
+      [28879 / 16000, 389 / 200, 181 / 100, 14 / 5, 8 / 5, 1, 1, 1] := by
+  rw [countPower_congr model cap_val' 1]
+  decide +kernel
+
+/-- **Count-level individual power of human 1 for `ζ = 1`**, `X_1(s) = Σ_g C^1`, at the
+eight states (in the order of `allStates`). -/
+theorem countPower_one_h1 :
+    allStates.map (countPower model cap 1 1) =
+      [1853 / 800, 103 / 40, 47 / 20, 29 / 20, 8 / 5, 1, 1, 1] := by
+  rw [countPower_congr model cap_val' 1]
+  decide +kernel
+
+/-- **Count-level individual power of human 0 for `ζ = 2`**, `X_0(s) = Σ_g C^2`, at the
+eight states (in the order of `allStates`). -/
+theorem countPower_two_h0 :
+    allStates.map (countPower model cap 2 0) =
+      [701488241 / 512000000, 481109 / 320000, 22561 / 16000, 131 / 50, 34 / 25, 1, 1, 1] := by
+  rw [countPower_congr model cap_val' 2]
+  decide +kernel
+
+/-- **Count-level individual power of human 1 for `ζ = 2`**, `X_1(s) = Σ_g C^2`, at the
+eight states (in the order of `allStates`). -/
+theorem countPower_two_h1 :
+    allStates.map (countPower model cap 2 1) =
+      [1223929 / 640000, 145 / 64, 161 / 80, 481 / 400, 34 / 25, 1, 1, 1] := by
+  rw [countPower_congr model cap_val' 2]
+  decide +kernel
+
+/-- **Count-level aggregate of the level P for `ζ = 1`, `a = 1`**, both humans counted:
+`Y(s) = X_0(s)^(−1) + X_1(s)^(−1)` at the eight states (in the order of `allStates`). -/
+theorem countAggregate_1_1 :
+    allStates.map (countAggregate model cap 1 1 [0, 1]) =
+      [52751200 / 53512787, 36160 / 40067, 8320 / 8507, 425 / 406, 5 / 4, 2, 2, 2] := by
+  rw [countAggregate_congr model cap_val' 1 1]
+  decide +kernel
+
+/-- **Count-level aggregate of the level P for `ζ = 2`, `a = 1`**, both humans counted:
+`Y(s) = X_0(s)^(−1) + X_1(s)^(−1)` at the eight states (in the order of `allStates`). -/
+theorem countAggregate_2_1 :
+    allStates.map (countAggregate model cap 2 1 [0, 1]) =
+      [1075604122240000 / 858571801318889, 77190976 / 69760805, 625840 / 518903, 76450 / 63011,
+        25 / 17, 2, 2, 2] := by
+  rw [countAggregate_congr model cap_val' 2 1]
+  decide +kernel
+
+/-- **Count-level aggregate of the level P for `ζ = 1`, `a = 2`**, both humans counted:
+`Y(s) = X_0(s)^(−2) + X_1(s)^(−2)` at the eight states (in the order of `allStates`). -/
+theorem countAggregate_1_2 :
+    allStates.map (countAggregate model cap 1 2 [0, 1]) =
+      [1412761754240000 / 2863618372507369, 666473600 / 1605364489, 35194400 / 72369049,
+        99425 / 164836, 25 / 32, 2, 2, 2] := by
+  rw [countAggregate_congr model cap_val' 1 2]
+  decide +kernel
+
+/-- **Count-level long-term aggregate (the positive sum of the level L, `ρ = 1`) for
+`ζ = 1`, `a = 1`, `b = 1`**, both humans counted, the robot's factor 9/10:
+`W(s) = E Σ_u (9/10)^u Y(s_u)^1` at the eight states (in the order of `allStates`). -/
+theorem countLongTerm_1_1_1 :
+    allStates.map (countLongTerm model πr cap 1 1 1 [0, 1] (9 / 10)) =
+      [503690933654091514071529 / 118485947308188205088000, 46575051167 / 13013761600,
+        5080322041 / 1381536800, 5779 / 2030, 61 / 20, 2, 2, 2] := by
+  rw [countLongTerm_congr model πr cap_val' 1 1 1]
+  decide +kernel
+
+/-- **Count-level long-term aggregate (the positive sum of the level L, `ρ = 1`) for
+`ζ = 2`, `a = 1`, `b = 1`**, both humans counted, the robot's factor 9/10:
+`W(s) = E Σ_u (9/10)^u Y(s_u)^1` at the eight states (in the order of `allStates`). -/
+theorem countLongTerm_2_1_1 :
+    allStates.map (countLongTerm model πr cap 2 1 1 [0, 1] (9 / 10)) =
+      [5302251144232777566935741300503426129 / 1087084945813312558830358949727848000,
+        23692584979259921 / 5978149394042800, 454869857749589 / 111168429572200, 949349 / 315055,
+        278 / 85, 2, 2, 2] := by
+  rw [countLongTerm_congr model πr cap_val' 2 1 1]
+  decide +kernel
+
+/-- **Count-level long-term aggregate (the positive sum of the level L, `ρ = 1`) for
+`ζ = 1`, `a = 2`, `b = 1`**, both humans counted, the robot's factor 9/10:
+`W(s) = E Σ_u (9/10)^u Y(s_u)^1` at the eight states (in the order of `allStates`). -/
+theorem countLongTerm_1_2_1 :
+    allStates.map (countLongTerm model πr cap 1 2 1 [0, 1] (9 / 10)) =
+      [
+        10335271658885576735220225388685987590919063 / 3509729927379687940785941606840787271936000,
+        2267854947773296561 / 846789954908172800, 52857538095629063 / 19086439297542400,
+        1980649 / 824180, 413 / 160, 2, 2, 2] := by
+  rw [countLongTerm_congr model πr cap_val' 1 2 1]
+  decide +kernel
+
+/-- **Count-level long-term aggregate (the positive sum of the level L, `ρ = 1`) for
+`ζ = 1`, `a = 1`, `b = 2`**, both humans counted, the robot's factor 9/10:
+`W(s) = E Σ_u (9/10)^u Y(s_u)^2` at the eight states (in the order of `allStates`). -/
+theorem countLongTerm_1_1_2 :
+    allStates.map (countLongTerm model πr cap 1 1 2 [0, 1] (9 / 10)) =
+      [
+        10234686456353961769164645291166926645516563 / 1754864963689843970392970803420393635968000,
+        2245356396134643061 / 423394977454086400, 52466319662064563 / 9543219648771200,
+        3870173 / 824180, 413 / 80, 4, 4, 4] := by
+  rw [countLongTerm_congr model πr cap_val' 1 1 2]
+  decide +kernel
+
+/-- **The Bellman equation of the positive sum at `s0`**, for `ζ = a = b = 1`:
+`W(s0) = Y(s0) + (9/10) E W(s′)`, with `s′` drawn by the step law under `πr` and the joint law
+of the humans. -/
+theorem countLongTerm_bellman_s0 :
+    countLongTerm model πr cap 1 1 1 [0, 1] (9 / 10) .s0 =
+      countAggregate model cap 1 1 [0, 1] .s0 ^ 1 +
+        9 / 10 * (model.toRoundForm.stepLaw πr model.joint .s0).expect
+          (countLongTerm model πr cap 1 1 1 [0, 1] (9 / 10)) := by
+  rw [countLongTerm_congr model πr cap_val' 1 1 1, countAggregate_congr model cap_val' 1 1]
+  decide +kernel
 
 end SafeAgents.PowerRound
