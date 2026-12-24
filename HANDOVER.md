@@ -3,13 +3,21 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (21 December 2026)
+## Resume here (22 December 2026)
 
 - **Current working mode (user, 21 December 2026).** Run needed Lean builds with logs redirected
   to files and inspect targeted errors only; do not dump full build traces into the conversation.
   Use lightweight agents for independent triage. After roughly two or three elaboration failures,
   simplify the proof design or inspect exact signatures instead of continuing tactical patches.
   Full gates remain for public Lean migrations, not intermediate development.
+- **22 December 2026: session stopped at the user's request; no agents are running.** Public
+  `main` is clean and everything validated is pushed. The latest gated code is `0482f18`; this
+  handover is the final administrative commit. The user did not choose a stronger semantic
+  formulation, so leave `WF` and `SplitOf` unchanged unless a later session asks. Resume either
+  with the remaining claims below or, if explicitly requested, the unit-discount capability
+  variant or a goal-coupled `SplitOf`. A read-only triage of `beliefValue_eq_mean` found a direct
+  rank-induction route; its unresolved step is cancelling tilted reward/factor ratios, including
+  the zero-mass case. No Lean WIP from that triage exists.
 - **22 December 2026: reviewer qualifications and module-size refactor merged after GATE-OK
   (`0482f18`).** The
   original capability disproof is valid under current `WF`, but its `badWait` has discount above
@@ -48,8 +56,11 @@ Keep this file current: update it whenever the state changes, and push.
   candidate satisfies the sure-wait scale law but all-scale order preservation would force a
   power form. Private backups `10dd2d7` and `620bfbe`. SMZ2/TickZ2 have negative-power and
   strict-concavity lemmas, but lack the M13 product sum forms and multiplicative pair profiles;
-  private backup `d4580f0`. Next after the migration: one of those three S3SE claims, or a
-  counter-model satisfying the I6a strict-monotonicity hypothesis.
+  private backup `d4580f0`. A possible `SMFirstTheoremTStep` counterexample still needs a
+  positive-duration `SMTPAtStep` for the objects of `exists_axiomsLEvAll` (including
+  `StepConstant` and the end-value equality); the simpler `SMLeak.zeroI`/`zeroPP` route fails
+  `AxiomI2aSM`. Next: one of those three S3SE claims, a counter-model satisfying the I6a
+  strict-monotonicity hypothesis, or the separately triaged `beliefValue_eq_mean`.
 - **22 December 2026: original capability repair disproved and merged after GATE-OK (`44e8646`).**
   `Trial/Parallel/OriginalCap.lean` proves `not_ParAGacPairGeOfWaypointEnd`: a well-formed
   sub-move wait has discount `4/3 − (2/3)e⁻¹ > 1`, while product GAC is at most 1. The original
