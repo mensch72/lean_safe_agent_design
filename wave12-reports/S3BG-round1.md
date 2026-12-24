@@ -1,5 +1,4 @@
 # S3BG, round 1: one worked example over ℚ with exact numbers (Checkpoint 3)
-
 New files `Trial/Examples/PowerCount.lean`, `Trial/Examples/PowerRound.lean` (no `sorry`; no
 library file changed); for `Trial.lean`: `import Trial.Examples.PowerCount`, `…PowerRound`.
 ## Items
