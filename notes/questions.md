@@ -1057,7 +1057,7 @@ none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
   default stands, and its claim is restated for weights, with its hypotheses: a hazard at the rate
   λ_∂ changes a metric's weight function from (ω, χ) to (ω + λ_∂, χθ), where χ is the metric's
   factor function and θ(d) = e^(−λ_∂ d). For one piece of a law of a waiting time this is proved
-  (`hazard_piece`, `Trial/Models/Discount.lean`); for whole laws and for moves it is checked
+  (`hazard_piece`, `SafeAgents/Models/Discount.lean`); for whole laws and for moves it is checked
   numerically and still to be proved. Where the landing law carries the survival, the hazard move
   has the waypoint flag of its draw, so "not a waypoint" cannot be asked there (plan Section 5.3,
   decision 11; `model-design.md`, Section 2.9).
@@ -1200,8 +1200,11 @@ M3).
 - *Why it matters.* It fixes what "the AI player's beliefs are exact" means when its model is not
   the analyst's. A question of scope.
 - *Options.* Not listed yet; Stage 8 proposes them.
-- *Default.* None (rule 36). The trial states exactness for one form only; the interpretation maps
-  of `Trial/Analyst/` compare metric values, not beliefs (25 December 2026).
+- *Default.* None (rule 36). The trial states exactness for one form, and along an interpretation
+  map that commutes: Bayes' rule in the AI player's own model gives exact beliefs in reality if
+  its sensor reads only what the model contains, the start is known and the believed behaviour is
+  the image of the actual one (`CommutesOpen.filter_exact`, `Trial/Analyst/BeliefImage.lean`;
+  25 December 2026).
 - *First needed.* Stage 8.
 - *Sources.* `notes/mind.md`, Section 7.2.
 - *Withdrawn (13 December 2026; ruling 54).* Updating rules are candidates, studied axiomatically;

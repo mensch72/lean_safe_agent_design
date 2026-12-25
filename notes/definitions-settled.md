@@ -59,6 +59,7 @@ lists it here.
 |---|---|---|
 | `MacroSpec`, `macroForm` | A coarser model in which one player chooses options, each of which lasts until play enters a cell that ends it. | One deciding player at a time. |
 | `InputsAgree` | What the metric reads at a coarse state is what it reads at the fine states that it stands for. | A named hypothesis: the coarse model is exact under it, not in general. |
+| `CellsKept` | From the weights of a cell every option ends in the weights of the cells that it reaches. The data may differ within a cell. | A named hypothesis: the coarse model is exact on average over the weights of a cell. |
 | `optionForm`, `optionMemory` | The choice of an option is a move of its own; or the running option is part of the state. | Both. |
 
 ## 5. Waits
@@ -253,9 +254,11 @@ An open point does not hold up work: the default is used, or the variants stand 
 
 | Definition | Meaning taken | Other readings |
 |---|---|---|
-| `EventGameForm.optValue` | Every step of a coarse model is read by some function of the later values: the model's own law, an input, a sub-model, or one end of a bracket. Players who optimise choose state by state, so they see the state. | Optima over policies. The two agree where every draw is made from one state (`optValue_saddle`). |
-| `EventGameForm.coarseGamma`, `coarseMu` | The guaranteed likelihood γ and the minimax likelihood μ of a set of terminal states, as such optima. Which players are open is an argument. | γ and μ on the tree view of a refined model. |
-| `StepUpdate.Sound` | New inputs of a step are functions that hold for all later values. | Numbers that hold for the present values only (`optValue_kept_number`). |
+| `EventGameForm.optValue` | Every step of a coarse model is read by some function of the later values: the model's own law, an input, a sub-model, or one end of a bracket. Players who optimise choose state by state, so they see the state. | Optima over policies. The two agree where every draw is made from one state (`optValue_saddle`). For a player who sees less, the minimum state by state is a lower bound for each of its policies (`optValue_le_policy`); optima on information states (ruling 65) have no theorem here. |
+| `EventGameForm.coarseGamma`, `coarseMu` | For a set of terminal states, with the choices of all players who are not open given: γ is the likelihood that the set has at least, whatever the open players do; μ is the lowest bound on this likelihood that one group of open players can secure against the others. Both are taken state by state. Which players are open is an argument. | γ and μ on the tree view of a refined model; that they agree with these is not proved. |
+| `StepUpdate.Sound` | New inputs of a step are functions of the later values that bound the refined step whatever these values are. | Numbers, computed for the present values. A lower one may be kept if the later values that it was computed for were lower bounds (`optValue_kept_number`). |
+| `StepUpdate.accLow`, `accHigh` | Accumulation: of an old and a new lower input the larger is used, of two upper ones the smaller. | Replacement of the old input by the new one: the bracket can become wider (`not_ReplaceNarrows`). |
+| `subOpt` | The value of a step from a sub-model whose players optimise, too, state by state; the later values are read where the sub-model ends. | One model spliced from the coarse model and the sub-model: not in Lean. |
 
 ## 20. Discretised and truncated models
 
@@ -264,9 +267,9 @@ An open point does not hold up work: the default is used, or the variants stand 
 | Definition | Meaning taken | Other readings |
 |---|---|---|
 | `waitValue` with `roundUp` | One event per step: every wait is rounded up to the next grid point, and the next clock starts there. So the errors add up over the events. | Only the times of the payments are rounded, so that several events may fall into one step: then one factor `e^(−ωδ)` covers the whole model [by hand]. |
-| `RateLE` | Events come at a rate of at most `Λ`: at every age of the wait the event has come with at most the probability of a clock of this rate. The rate may depend on the history. | A mean wait of at least `1/Λ`: not enough (`not_meanWaitBound`). Events forced by a fixed time are excluded. |
+| `RateLE` | Events come at a rate of at most `Λ`: at every age of the wait the event has come with at most the probability of a clock of this rate. The rate may depend on the history. | An intensity of at most `Λ` at every age: stronger, and implies it (`rateLE_of_hazard`). A mean wait of at least `1/Λ`: not enough (`not_meanWaitBound`). Events forced by a fixed time are excluded. |
 | `reach`, `horizonStep`, `hazardStep` | The probability of at least `n` more events. The time left is part of the state; a hazard of the end acts as an additional discount. | |
-| `PartRates`, `syncStep`, `eulerStep` | Several parts, each with its own clock: during a step the rates stay as they were at its beginning, and each part changes at most once. | |
+| `PartRates`, `syncStep`, `eulerStep` | Several parts, each with its own clock: during a step the rates stay as they were at its beginning, and each part changes at most once. | In `syncStep` a part with the rate `λ` changes with the probability `1 − e^(−λδ)`, in `eulerStep` with `λδ`. In continuous time (`gen`) two parts never change at the same time. |
 | `emptyCount` | A step in which nothing happens is a waypoint. This is a choice of the model, and the results say what follows from it. | Only events are waypoints: then the count does not depend on the grid (`count_without_empty`). |
 
 ## 21. Several AI players, maps, and motion
@@ -276,10 +279,15 @@ An open point does not hold up work: the default is used, or the variants stand 
 | Definition | Meaning taken | Other readings |
 |---|---|---|
 | `Minds`, `Minds.close`, `Minds.reopen` | All memories are part of the state. A closed AI player acts by its procedure on its memory; an open one has a free policy at its moves. Closing and opening change the policy, never the model. | A new model without the closed AI player's moves. |
-| `EventGameForm.leave` | The probability that play lands outside a set at least once; an end outside the set counts. | Only landings before the goal count: smaller, with the same proof [by hand]. |
+| `EventGameForm.leave` | The probability that play lands outside a set at least once; an end outside the set counts, the start does not. It is read at states inside the set. | Only landings before the goal count: smaller, with the same proof [by hand]. |
+| `InterpMap.ComparableOn` | A map that is defined for all states but fits only at the states of a set, up to a tolerance per event. | A map that is defined on a part of the states. |
 | `InterpMap.ReadsImage` | The sensor of an AI player reads nothing of reality but what its model contains. | |
+| `Motion`, `Motion.Agrees` | The law of the next event (type, state before it, wait) and the expected time spent before it, both given the state. They agree if the time spent near `s` is the probability that no event has come by `s`. | Waits that depend on the action as well: then there is no such kernel on states (ruling 87). |
+| `Motion.NoAccumulation` | For every time, the probability of at least `n` events up to it tends to 0. | A finite expected number of events up to every time: stronger. |
+| `PowerSpec`, `Agreement` | Everything that the power quantities read besides the model; and the equality of all of them, of the laws and of the linear values in a finite and in a measurable model. | |
 | `Motion.TimeConsistent` | There is a family of laws of the state at every time while no event has come, and starting anew after a cut gives the same law of the event. The family is not part of the model. | The family is a third kernel of the model. |
-| `FlowModel` | Between events the state follows a flow; events come with an intensity that is bounded and depends on the state; no event is forced; an event comes almost surely. | Forced events at the border of a region (guards): not in Lean. |
+| `FlowModel`, `FlowModel.WF` | Between events the state follows a flow; events come with an intensity that is bounded and depends on the state; no event is forced; an event comes almost surely; the play ends at events only. | Forced events at the border of a region (guards): not in Lean. |
+| `WholeLow.powerAt`, `staySum` | Power along one path, constant between its finitely many events; and the sum over the stays, each with its discount. For `ρ = 1` the integral over real time is this sum, with the unit `1/ω` (`integral_path`). | Power that changes between events; the mean over random paths. |
 
 ## 22. The pool of candidate axioms
 
@@ -293,6 +301,11 @@ An open point does not hold up work: the default is used, or the variants stand 
 | `Pool.Menu` | The options of one person at one choice, each a law of the outcome; the others' believed behaviour and chance are folded in. An outcome may contain the own act (`recorded`), as the waypoints of the note do. | Sets of laws; then a second copy of an option is no option. |
 | `Pool.goalCount`, `Pool.noteMenu` | The person aims well: for each goal the option that serves it best. | `Pool.aimedCount`: a given behaviour for each goal. |
 | `Pool.Tree` | One person's choices in a row; every landing is a waypoint with a volume and a time. | Landings that are no waypoints: their times add up. |
+| `Pool.Duel`, `.against`, `.together` | A round in which one other player moves at the same time; an act of the other may be a rule for answering. The human's menu is taken against the believed behaviour of the other; a group is one player who decides for both. | The guaranteed chance, against every act of the other (`Pool.Duel.guaranteed`). |
+| `Pool.AxiomSameScope` | "Power follows from the rules of the game" is read on which goals are within reach at all, for beliefs that exclude no act of the other. | The same chance for all beliefs (`Pool.AxiomRightsOnly`), which the note's metric fails. |
+| `Pool.through` | An outcome behind a channel gets as its volume the mean volume that flows to it. | Volumes given anew behind the channel. |
+| `Births.AxiomDeathPasses` | The dead have at most the power that they would have had alive; the others are not affected. | A number for the dead that is given in advance. |
+| `Births.AxiomTradeLater` | A trade against those who are not yet born is no better than the same trade against the own future. | "Worse": no rule considered here meets it. |
 
 ## 23. Active inference and satisficing
 

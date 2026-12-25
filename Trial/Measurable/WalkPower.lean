@@ -9,8 +9,8 @@ For the model of `WalkForm.lean`, with the speeds `v s > 0`, the rate `Λ > 0` o
 * the capability is `Λ/(Λ + ω) (e^(−(Λ + ω)(a − p)/v) − e^(−(Λ + ω)(b − p)/v))` (`rideCap`), with
   the speed `v` of the vehicle: during the ride (`cap_ride`), and before the robot's choice with the
   speed that the robot will choose (`cap_choice`);
-* count, individual and present power are the sums and logarithms of these numbers (`count_choice`,
-  `individual_choice`, `present_choice`);
+* count, individual and present power are the sums and logarithms of these numbers
+  (`powers_choice`);
 * the powerlessness of long-term power during the ride is
   `κ ω_r/(Λ + ω_r) 2^(−η P) + Λ/(Λ + ω_r) c`, with `c` at the end; before the choice, which takes
   no time, it is that of the chosen vehicle [by hand, from `KernelForm.powerLow_eq`].

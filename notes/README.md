@@ -44,7 +44,7 @@ of plan Version 2 (`Views/SG`, `Views/EFG`, `Views/Macro`, `Hierarchy/`, `Agents
 | `active-inference.md` | specification of plan task 2.7, ported to any updating rule (19 December 2026): the expected free energy of a policy in the agent's own model, the sophisticated recursion on beliefs, the classical EFE, and the two-doors example |
 | `assistance-games.md` | plan task 2.4: assistance games as models in which the robot does not observe the human's goal; the trial and its example |
 | `goals.md` | plan task 3.5: sets of goals with volume, the bound for goals reached at a landing, goals about goals |
-| `measurable-layer.md` | plan tasks 2.11, 7.1 to 7.3 and 7.5: the trial of a layer with general probability measures beside the finite one; agreement of the power quantities, motion, a continuous example (Section 12, not yet audited) |
+| `measurable-layer.md` | plan tasks 2.11, 7.1 to 7.3 and 7.5: the trial of a layer with general probability measures beside the finite one; agreement of the power quantities, motion, a continuous example (Section 12) |
 | `semi-markov-domain.md` | the SemiMarkov domain: models with waits of any length, their data and laws |
 | `phase-a-move.md` | Phase A: the move of the reviewed definitions of the power strand into the library |
 | `phase-a-gac-ip.md` | Phase A, levels C and I on the Round domain: which axioms force the capability and the power of one person; the reductions to functional equations |
@@ -66,4 +66,4 @@ of plan Version 2 (`Views/SG`, `Views/EFG`, `Views/Macro`, `Hierarchy/`, `Agents
 | `updating-axioms.md` | candidate axioms on rules for updating beliefs and models (for plan task 2.5) |
 | `browser-design.md` | the design of the project browser (`tools/browser/`) |
 | `helper-sessions.md` | how the helper sessions of wave 12 work (24 December 2026) |
-| `analyst.md` | plan tasks 8.1 to 8.4 (25 December 2026): interpretation maps and exactness, bounds for misspecified models, maps through several levels and on a part of the states, several AI players in one reality, beliefs along a map, examples, and decision 13 in this setting; Sections 5 to 9 are not yet audited |
+| `analyst.md` | plan tasks 8.1 to 8.4 (25 December 2026): interpretation maps and exactness, bounds for misspecified models, maps through several levels and on a part of the states, several AI players in one reality, beliefs along a map, examples, and decision 13 in this setting |

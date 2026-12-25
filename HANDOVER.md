@@ -3,41 +3,41 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 14:48 UTC)
+## Resume here (25 December 2026, 15:11 UTC)
 
-- **State.** `main` is at merge batch 31 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
-  5 are complete: Checkpoint 3 (`checkpoints/CHECKPOINT-3.md`), audited in five passes, Checkpoint 4
-  (`CHECKPOINT-4.md`), audited in two, and Checkpoint 5 (`CHECKPOINT-5.md`), audited in one; of
-  Stage 4 task 4.2 is done for the variants 0 to 4 and 4.4 for metrics that read a model at its
-  waypoints. Of Stage 6 the tasks 6.2 (in part) to 6.5 have their first round, of Stage 7 all but
-  7.6, of Stage 8 all, of Stage 9 all. The definitions are in the trial, for review. Rulings of 25
-  December: 116 (decision 1), 117 (questions one at a time, only what the main session cannot
-  decide), 118 (no version of the robot's rule is singled out; versions are told apart by axioms),
-  119 (the code base recommends nothing on normative grounds, at most on technical ones), 120
-  (candidate axioms in Lean with numbers of humans, in the reading that the note's metrics are more
-  likely to meet). No question to the user is open that holds work up.
+- **State.** `main` is at merge batch 32 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+  5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
+  `-8`), and so has Stage 6 on its criteria (`CHECKPOINT-6.md`), with the tasks 6.1 and 6.6 still to
+  be done; of Stage 4 task 4.2 is done for the variants 0 to 4 and 4.4 for metrics that read a model
+  at its waypoints; of Stage 9 all tasks have their first round. The definitions are in the trial,
+  for review. Rulings of 25 December: 116 (decision 1), 117 (questions one at a time, only what the
+  main session cannot decide), 118 (no version of the robot's rule is singled out; versions are told
+  apart by axioms), 119 (the code base recommends nothing on normative grounds, at most on technical
+  ones), 120 (candidate axioms in Lean with numbers of humans, in the reading that the note's
+  metrics are more likely to meet). No question to the user is open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
   K1 (candidate axioms on adding up over humans and on trades; `Trial/AxiomPool/`;
-  `drafts/task-pool/k1/`), K2 (those on chance and time; `drafts/task-pool/k2/`), AU7 (claims audit
-  of the Checkpoints 6, 7 and 8; `drafts/audit-6/`). Briefs: `drafts/briefs-2026-12-24/`,
-  `axiom-pool.md`, `audit-6-8.md`. Ready to start when a place is free: K4 to K7 (freedom of choice,
-  axioms without goals; brief `axiom-pool-2.md`). The main session does the rest of the axioms on
-  births (K3). Parked: `Trial/Rules/SeveralForm.lean`, constrained rules with several constraints
-  (the form is proved; copy in `drafts/task-rules/wip/`). S7A, S8B and S9A have delivered and are
-  retired. The helper sessions A and B are idle. After a usage limit the container is new: the
+  `drafts/task-pool/k1/`), K2 (those on chance and time; `drafts/task-pool/k2/`), K4 (freedom of
+  choice; `Options*.lean`; `drafts/task-pool/k4/`). Briefs: `drafts/briefs-2026-12-24/`,
+  `axiom-pool.md`, `axiom-pool-2.md`. The main session does package K5 (a second player, groups,
+  mediated power, trees; `Others*.lean`). Ready to start when a place is free: K6 and K7 (axioms
+  without goals). Parked: `Trial/Rules/SeveralForm.lean`, constrained rules with several constraints
+  (the form is proved; copy in `drafts/task-rules/wip/`). AU7, S7A, S8B and S9A have delivered and
+  are retired. The helper sessions A and B are idle. After a usage limit the container is new: the
   hourly scheduled task "Wave 12 watchdog" (minute 3, three minutes after the resets at the full
   hour) starts the main session again; it is to follow the minute of the resets if that moves.
-- **Next, in this order.** The pool of candidate axioms (plan task 3.13): merge K1 and K2, start K4
-  to K7 as places become free, a public note with the verdict table, the private overview brought up
-  to date and sent to the user. Then: the notes of the Checkpoints 6, 7 and 8 from the audit;
-  constrained rules with several constraints; a third round of the private paper draft (compile,
-  cut). Without an owner: tasks 3.9, 6.1 and 6.6; the eight claims at the end of the event with the
-  repaired axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of
-  `notes/constrained-rules.md`, last section; the open points of `drafts/task-births/REPORT.md` (the
-  mean per human and the critical level characterised); from S9A: exact beliefs for the Bayes
-  filter, and soundness of macro aspirations from a relation of two models. An objection of the user
-  to a row of `notes/definitions-settled.md` reopens its definition (ruling 117).
+- **Next, in this order.** The pool of candidate axioms (plan task 3.13): the rest of K5, merge K1,
+  K2 and K4, start K6 and K7 as places become free, a public note with the verdict table, the
+  private overview brought up to date and sent to the user. Then: constrained rules with several
+  constraints; a third round of the private paper draft (compile, cut). Without an owner: tasks 3.9,
+  6.1 and 6.6; the eight claims at the end of the event with the repaired axioms
+  (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of `notes/constrained-rules.md`,
+  last section; the open points of `drafts/task-births/REPORT.md` (the mean per human and the
+  critical level characterised); from S9A: exact beliefs for the Bayes filter, and soundness of
+  macro aspirations from a relation of two models; the points under "What is left" in the notes of
+  the Checkpoints 6 to 8. An objection of the user to a row of `notes/definitions-settled.md`
+  reopens its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -75,7 +75,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 31 below.
+  of the merge batches 1 to 32 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -703,8 +703,8 @@ Keep this file current: update it whenever the state changes, and push.
   `Trial/Analyst/Several.lean`, `Compose.lean`, `Partial.lean`, `BeliefImage.lean`, `RealExp.lean`,
   `SeveralEx.lean`; `notes/analyst.md`, Sections 5 to 9). S7A (tasks 7.1 to 7.3 and 7.5;
   `Trial/Measurable/Agree.lean`, `Occupation*.lean`, `FlowModel.lean`, `Walk*.lean`,
-  `LongTerm.lean`; `notes/measurable-layer.md`, Section 12). Both notes parts are not audited yet;
-  the drafts of the Checkpoints 7 and 8 are in the private folders of these tasks. The main session:
+  `LongTerm.lean`; `notes/measurable-layer.md`, Section 12). Both notes parts were audited with
+  batch 32. The main session:
   `Trial/AxiomPool/Orders.lean`, the common setting for the candidate axioms (ruling 120, plan task
   3.13), with the proof that its first order of adding up is the recursion of the published note.
 - **Merge batch 31 (25 December, GATE-OK at 14:48 UTC): active inference with the real logarithm,
@@ -714,6 +714,13 @@ Keep this file current: update it whenever the state changes, and push.
   `Trees.lean`, the setting for the axioms on freedom of choice and those without goals, with the
   proof that the count of the published note over several rounds is a count of goals on the menu of
   plans (`Tree.count_eq_goalCount`).
+- **Merge batch 32 (25 December, GATE-OK at 15:11 UTC): Checkpoints 6, 7 and 8 closed; axioms on
+  births, on a second player and on groups.** AU7's claims audit (69 findings, no error in a Lean
+  statement; `drafts/audit-6/`), its corrections in five notes, the plan and the list of settled
+  definitions, and the notes `checkpoints/CHECKPOINT-6.md` to `CHECKPOINT-8.md`. The main session,
+  `Trial/AxiomPool/`: `Newborn.lean` (who is counted when humans are born, die or trade with those
+  who come later), `Volumes.lean` (volumes of goals behind a channel), `Others.lean` and
+  `OthersGames.lean` (rounds with a second player; the power of a group).
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

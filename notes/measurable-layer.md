@@ -825,7 +825,9 @@ of its test is passed. Qualifications, recorded with the result:
    values take any real weight. No metric uses negative weights.
 4. **Limitation.** One continuous example; flows with guards (task 7.3), assumed kernels
    (diffusions) and ruling 34's properties 3 and 4 (time consistency, no accumulation of events)
-   are not tested. The note of Checkpoint 2 should say so.
+   are not tested. The note of Checkpoint 2 should say so. (25 December 2026: the properties 3
+   and 4 are stated, and proved for flows without guards, Section 12; guards and assumed kernels
+   are still not in Lean.)
 
 ---
 
@@ -926,7 +928,8 @@ Laplace weight of the time until the next event, the formula of Section 4.4).
 | V | the values in `ℝ≥0∞` (option (k1)); the uniqueness of `condKernel` almost everywhere; `race_laplace`; `Occupation.agrees_of_still` (the occupation kernel of a form whose state does not move between events agrees) |
 
 For the half-test, phase 2 adds to this table the class of Section 5.3 for every counterpart and
-the number of definitions duplicated with the same bodies.
+the number of definitions duplicated with the same bodies. (25 December 2026: every statement of
+the row S is proved, Section 11.1.)
 
 ---
 
@@ -975,7 +978,8 @@ the measurable layer; the predicates of the domains (`IsSemiMarkov`, `IsTick`, `
 truncation bounds (task 7.4); a counterpart of `Staged`, `withChoice` and the optima; the views
 and bridges; Boolean checkers (a checker needs an enumeration of the states); the proof of
 `laplaceWeight_toMeasure` (task 7.2); infinite paths (`Kernel.traj`); ruling 34's properties 3
-and 4.
+and 4. (25 December 2026: done since are the truncation bounds, `notes/error-bounds.md`, Section
+5; `laplaceWeight_toMeasure`; and, for flows without guards, the properties 3 and 4, Section 12.)
 
 ---
 
@@ -1078,6 +1082,10 @@ path law is not the junk value 0; `restLaw_expWait` and `raceKernel_eq_race` (`P
 `stepAt_le_one` and `pathLaw_isProb` (`ProofsLaws.lean`). Open: `measurable_linValue`,
 `pathLaw_toKernelForm` (E6) and `WaitLaw.laplaceWeight_toMeasure`.
 
+*Status (25 December 2026).* These three are proved, too, under their names (`ProofsValue.lean`,
+`ProofsPath.lean`, `ProofsLaplace.lean`). `Stated.lean` holds definitions only, and no file of
+`Trial/Measurable/` has a `sorry`.
+
 ### 11.2 The half-test (Section 5.3), as found
 
 | Item | Finite | Counterpart found | Class |
@@ -1149,7 +1157,7 @@ are written and their values proved.
 qualifications of Section 5.5 (the first is now ruling 87) and these: E5 takes measurable
 weights; `measurable_cons` and E6 are not proved, so the path law is untested; the race's
 identity with the race of the two rests (`raceKernel_eq_race`) and memorylessness are statements
-only (all but E6 proved since: the status in 11.1).
+only (all of these are proved since, so the path law is tested: the status in 11.1).
 
 ## 12. Agreement of the power quantities, motion, an example (25 December 2026)
 
@@ -1162,7 +1170,8 @@ discounts, behaviours, values at the end. `powerCap`, `countOf`, `indivOf`, `pre
 and `powerLong` are the same formulas for both kinds of forms (`Agree.lean`). `Agreement` collects
 the equalities; `agreement` proves them for `G` and `G.toKernelForm` with any type of laws,
 `agreement_laws` for the finite family of laws and Mathlib's probability measures
-(`WaitLaw.toProb`).
+(`WaitLaw.toProb`), if every cut clock carries the exact number `e^(−Λ d)`. Both are for a
+well-formed `G` with countably many states and for behaviours that are policies at its draws.
 `KernelForm.powerLow_eq` is the recursion `V(x) = E[κ (1 − w) 2^(−η P(x)) + w V(x′)]`.
 
 ### 12.2 The two kernels and the four properties (`Occupation.lean`)
@@ -1170,17 +1179,20 @@ the equalities; `agreement` proves them for `G` and `G.toKernelForm` with any ty
 `Motion` has the event kernel `κ(x; (e, y), τ)` and the occupation kernel `O(x; ds, dz)`; both are 0
 where the play has ended. `Meas`, `Agrees` (for a form: `Occupation.Agrees`, by definition),
 `TimeConsistent`, `NoAccumulation` (for a landing kernel, `P(at least n events by T) → 0`). The
-family
-`M_s` is not a third kernel: time consistency asks that one exists, with its laws at all times
-(`IsFamily`). Rates of at most `Λ` exclude accumulation (`noAccumulation_of_rateLE`).
+family `M_s` is not a third kernel: time consistency asks that one exists, with its laws at all
+times (`IsFamily`). Rates of at most `Λ` exclude accumulation (`noAccumulation_of_rateLE`). Two
+examples (`OccupationNot.lean`): a fixed wait whose elapsed time is not in the state has the first
+two properties and is not time consistent (`fixedWait_meas_agrees`, `fixedWait_not_consistent`);
+events without any wait accumulate (`atOnce_accumulates`).
 
 ### 12.3 Flows (`FlowModel.lean`)
 
-A jointly measurable flow, a measurable intensity `≤ Λ`, a law of the type of event, no guards. The
-wait has the survival function `e^(−H(x, t))` with `H` the intensity met so far; `M_s(x; ·)` is the
-point mass at `φ_s x` with this weight. All four properties hold (`WF.properties`). An event comes
-almost surely by hypothesis (`exhaust`); otherwise the wait may be infinite, and property 2 in the
-form of the note fails [by hand].
+A jointly measurable flow, a measurable intensity `≤ Λ` with `Λ > 0`, a law of the type of event, no
+guards; the flow does not leave the states where the play goes on, so the play ends at events only.
+The wait has the survival function `e^(−H(x, t))` with `H` the intensity met so far; `M_s(x; ·)` is
+the point mass at `φ_s x` with this weight. All four properties hold (`FlowModel.WF.properties`). An
+event comes almost surely by hypothesis (`exhaust`); otherwise the wait may be infinite, and
+property 2 in the form of the note fails [by hand].
 
 With guards [not in Lean]: at the first entry `t*` of the flow into a closed set an event is forced,
 the wait is the minimum of `t*` and the wait above, and `M_s = 0` for `s > t*`. Forced events that
@@ -1188,6 +1200,12 @@ have a least distance `δ` in time are at most `T/δ + 1` in a time `T`.
 
 ### 12.4 Example and real time
 
-`WalkForm.lean`, `WalkPower.lean`: a ride on a line with states in `ℝ`, closed expressions for
-capability, count, individual and present power. `LongTerm.lean`: for `ρ = 1` the integral over real
-time of the discounted powerlessness is the sum over the stays (`integral_path`), so `κ = 1/ω`.
+`WalkForm.lean`, `WalkPower.lean`: a ride on a line, the position in `ℝ`. For goals "end in an
+interval to the right of the start" and one fixed behaviour, in which the person gets off at the
+bell, closed expressions for capability, count, individual and present power (`cap_choice`,
+`powers_choice`); that for long-term power is by hand. This behaviour is a best one for a goal that
+does not contain the position 0 [by hand].
+
+`LongTerm.lean`: for `ρ = 1`, along one path on which power is constant between its finitely many
+events, the integral over real time of the discounted powerlessness is the sum over the stays
+(`integral_path`), so `κ = 1/ω`.

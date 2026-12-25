@@ -1,9 +1,10 @@
 # The analyst's model and the AI players' models (plan tasks 8.1 to 8.4)
 
 Status: 25 December 2026. Everything below that names a Lean theorem is proved in `Trial/Analyst/`;
-[by hand] marks what is not. `K` is any linearly ordered field in Section 2, any semiring in
-Section 1, and ℚ in the examples;
-real exponents need ℝ. Sections 5 to 9 were added on the same day and are not yet audited.
+[by hand] marks what is not. The statements on maps that commute hold over any semiring `K`
+(Sections 1, 5 and 6), the bounds over any linearly ordered field (Sections 2, 6 and 7); the
+examples are over ℚ, and real exponents need ℝ. A claims audit of the Sections 5 to 9 was made on
+the same day, and its corrections are applied.
 
 ## 1. Interpretation maps and exactness
 
@@ -123,10 +124,11 @@ says nothing about equilibria or about messages that are sent strategically.
 ## 5. Several AI players inside one reality
 
 `Several.lean`. A family of AI players (`Minds`) lives in one world: each has a sensor, a memory, an
-update of the memory by its readings, and a procedure, a rule on its memory; a model code may be a
-part of the memory. A table says which AI player, if any, moves for a mover, so no mover is claimed
-twice. All memories are in the state (`Minds.form`). This is the form for one memory with the joint
-sensor and the joint memory, so it is well formed and keeps the rank law if the world does.
+update of the memory by its readings, and a procedure, a rule that reads its memory, the type of the
+event and what the mover observes; a model code may be a part of the memory. A table says which AI
+player, if any, moves for a mover, so no mover is claimed twice. All memories are in the state
+(`Minds.form`). This is the form for one memory with the joint sensor and the joint memory, so it is
+well formed and keeps the rank law if the world does.
 
 * *Closing* a group (`close`) puts the procedures of its members at their moves. Closing first some
   and then others is closing at once (`close_close`).
@@ -136,11 +138,12 @@ sensor and the joint memory, so it is well formed and keeps the rank law if the 
   closed model back (`close_reopen`).
 * *The law of the world.* The histories of the world have the law that the world alone has under the
   behaviour in which each closed AI player acts on the memory that its own readings of the history
-  give (`pathLawFrom_close`).
+  give (`pathLawFrom_close`), if the policy of all others reads the world only, not the memories.
 * *Seen from one AI player*, the others with their memories are a part of the world: a renaming of
   the states carries the closed reality to the model with this one mind over the world of the
-  others (`split_bijective`, `split_commutesOpen`; `split_commutes` if the AI player moves for one
-  mover only). So the theorems on one memory (`withMind`, `mindPolicy`) apply.
+  others (`split_bijective`, `split_commutesOpen`; `split_commutes` if all AI players are closed,
+  this one moves for exactly one mover, and the policy of the others reads the world only). So the
+  theorems on one memory (`withMind`, `mindPolicy`) apply.
 
 ## 6. Several levels
 
@@ -162,9 +165,10 @@ example a coarse level of the analyst.
 
 ## 7. Maps that fit on a part of the states
 
-`Partial.lean`. Let the map commute at the states of a set `U`, with weights and flags that agree
-there; of the other states nothing is known. Let `p` be the probability that play lands outside `U`
-at least once (`leave`, `leave_eq_pathLaw`; a terminal state counts like any other).
+`Partial.lean`. Let the map commute at the states of a set `U`, with weights, flags and values at
+terminal states that agree there; of the other states nothing is known. Let play start in `U`, and
+let `p` be the probability that it lands outside `U` at least once (`leave`, `leave_eq_pathLaw`; a
+terminal state counts like any other).
 
 * *Capability*: wrong by at most `p` (`gac_error_le_leave`), with weights and terminal values in
   `[0, 1]`. If the map fits on `U` only up to the tolerance `ε` per event: at most `n ε + p`
@@ -173,7 +177,8 @@ at least once (`leave`, `leave_eq_pathLaw`; a terminal state counts like any oth
   the model fails by at most `η` within `U`, and the values differ by at most `R` outside `U`, for
   example the range of the metric (`linValue_error_le_leave`).
 * *Power count* of `N` goals: `N (1 - (1 - b)^ζ)`, if each capability is wrong by at most `b`
-  and `b ≤ 1` (`capCount_sub_le`); `p` depends on the policy of each goal, so `b` is the largest.
+  and `b ≤ 1` (`capCount_sub_le` for natural `ζ`, `capCountR_sub_le` for real `ζ ≥ 1`); `p` depends
+  on the policy of each goal, so `b` is the largest.
 
 The example of Section 9 attains the first bound.
 
@@ -186,9 +191,10 @@ but what the model contains (`ReadsImage`).
   reality is the exact posterior in the model (`Commutes.isPosteriorOf`).
 * For a memory and a question that the model contains, the beliefs attached to the memory are exact
   in the model if and only if they are exact in reality (`Commutes.isBeliefAt_iff`).
-* So an AI player that filters by Bayes' rule in its own coarser model has exact beliefs in reality
-  about the state of the model that is the case (`CommutesOpen.filter_exact`; the believed
-  behaviour reads the state only, not the memory).
+* So an AI player that knows the state of the model at the start, and filters by Bayes' rule in its
+  own coarser model, has exact beliefs in reality about the state of the model that is the case
+  (`CommutesOpen.filter_exact`; the believed behaviour is the image of the behaviour in force and
+  reads the state only, not the memory).
 
 *The hypothesis on the sensor is needed.* In `NoisySensor` the model leaves out the thermometer that
 the sensor reads. The map commutes. After the reading "warm" it is warm with probability 3/4 in
@@ -208,8 +214,9 @@ memory, or never.
   remembers none; play leaves these states with probability 1/10. The bound 1/10 (`errorA`) is
   attained if `b` never salts; if it salts, the error is 1/40.
 * *The model of `b`* has its own memory, not that of `a`, and ice with probability 1/5; it gives
-  19/20. Its map is the exact renaming of Section 5 followed by a map with the tolerance 1/10 per
-  event, so the bound for three events is 271/1000 (`errorB`); the error is 1/40.
+  19/20 if `b` salts on its memory. Its map is the exact renaming of Section 5 followed by a map
+  with the tolerance 1/10 per event, so the bound for three events is 271/1000 (`errorB`); the error
+  is 1/40, and 1/10 for a `b` that never salts [by hand].
 
 ## 10. Open
 

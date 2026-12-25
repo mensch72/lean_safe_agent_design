@@ -13,7 +13,7 @@ event is forced (no guards). With the intensity met until the time `t`,
 * `κ(x; ·)`: the law of `((e, φ_τ x), τ)`;
 * `O(x; ds, dz) = M_s(x; dz) ds` with `M_s(x; ·) = e^(−H(x, s)) δ_(φ_s x)` (`alive`).
 
-`FlowModel.properties`: the motion has the four named properties of `Occupation.lean`. The intensity
+`WF.properties`: the motion has the four named properties of `Occupation.lean`. The intensity
 need only be measurable and bounded. Outside the set `live` the play has ended, and both kernels
 are 0.
 

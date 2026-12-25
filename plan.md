@@ -1568,7 +1568,7 @@ hazard that ends the world at the rate λ_∂ acts on the kernels between waypoi
 and on counts as a change of the weight function from (ω, χ) to (ω + λ_∂, χθ), where χ is the
 metric's factor function and θ(d) = e^(−λ_∂ d) is the probability that the hazard does not strike
 within the time d; it does not act so on the discounted length of a step. Piece by piece this is
-proved in the trial library (`hazard_piece`, `Trial/Models/Discount.lean`); law by law and move by
+proved in the library (`hazard_piece`, `SafeAgents/Models/Discount.lean`); law by law and move by
 move it is checked numerically, not proved. Its hypotheses: the model with the hazard is a game form
 on the same states and pre-event states exactly if the survival probability of every move is a
 product of a factor of the draw and a factor of the landing (sufficient: `DrawOnly`, or a survival
@@ -2314,7 +2314,7 @@ Special cases are theorems about the core; views are constructions on it.
   hazard or a time horizon. The note's own micro-model has deterministic flows and no cut;
   diffusion-driven clocks and the three kinds of cut are extensions of it. For counts, the
   termination event of a terminal hazard is not a waypoint and the terminal count is 1, as the
-  proposed amendment of decision 11 in Section 5.3 says (question C25).
+  amendment of decision 11 in Section 5.3 says (question C25).
 - **View: extensive form.** The unfolding into `GTree` (Section 5.7).
 - **View: macro model.** Choose retained states Y ⊆ X, a partition of Y into cells, groups of
   actors, and sets of options (partial policies that run until the chain returns to Y). The result
@@ -2979,7 +2979,7 @@ that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1
     Section 5.3: the model with the hazard is a game form (sufficient: `DrawOnly`, or a survival
     that does not depend on the source state); the new terminal state lies in no target and in no
     cell, has Ψ = 0 and the capability 0; and the weights at (λ_∂, θ) lie in [0, 1]. Piece by piece
-    this is proved in the trial library (`hazard_piece`), law by law and move by move it is checked;
+    this is proved in the library (`hazard_piece`), law by law and move by move it is checked;
     those two proofs are still to be done (question C25; `notes/model-design.md`, Section 2.9).
 12. **Post-event kernels** (decided). The general post-event kernel only. What an agent has observed
     is part of the state and is read by its information map; likelihoods are derived conditional
@@ -3024,8 +3024,8 @@ that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1
     robot. Working default: this reading.
 14. **Analyst, AI players and non-AI players; hierarchical models** (provisional, 1 December 2026).
     Sections 5.9 and 5.10. *Levels and maps freeze at Stage 6; the representation of codes freezes
-    at Stage 5, where it is first used, and interpretation maps freeze at Stage 8
-    (default, to be confirmed; register HX-4).*
+    at Stage 5, where it is first used, and interpretation maps freeze at Stage 8 (register HX-4;
+    both done, Checkpoints 5 and 8). Levels and maps are not frozen: they wait for task 6.1.*
 
     Open (question C22; register HX-1): the hierarchy of Section 5.9 (global levels, total state
     maps, one option per coarse action) does not express the nested-model drafts (local sub-models
@@ -3750,7 +3750,7 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
 | 5 Beliefs, assistance games | Exact beliefs, learning, several AI players | Bayes filter = posterior; assistance game as a POMDP; model codes; sharing examples | Decision 4; L9; the representation of codes (default, to be confirmed; register HX-4) | Filter theorem over the generic field |
 | 6 Hierarchies | Levels and maps between models | Exactness of macro models; aggregation; error bounds; brackets for the likelihood of the undesired outcome set, under stated hypotheses (default; question C24) | Decision 14 (levels, maps) | Exactness theorem and one bound |
 | 7 Measurable layer | Continuous time and "reality" | Path law; agreement with the finite layer; flows; truncation bounds; LP in continuous time | Decisions 2, 11 | Agreement theorem |
-| 8 Analyst and embedded AI players | Reality with AI players inside | Interpretation maps; misspecification bound; several AI players | Decision 14 (interpretation maps) (default, to be confirmed; register HX-4) | One misspecification bound |
+| 8 Analyst and embedded AI players | Reality with AI players inside | Interpretation maps; misspecification bound; several AI players | Decision 14 (interpretation maps) (frozen at Checkpoint 8, default for objection; register HX-4) | One misspecification bound |
 | 9 Extensions | Active inference and aspiration-based rules | EFE results; feasibility sets; aspiration propagation; satisficing active inference | — | Proved through extension points, no core change |
 
 **Dependencies between stages.** Stage 1 needs Stage 0; Stage 2 needs Stage 1; Stages 3, 4 and 5
@@ -5223,8 +5223,11 @@ user's choice among the candidates. Until then a formula appears here only as a 
   common setting for adding up over humans, time and chance in three orders, with the proof that the
   first order is the recursion of the note (`Trial/AxiomPool/Orders.lean`); the setting for what one
   person can bring about, by one choice (`Menus.lean`) or by several in a row (`Trees.lean`), with
-  the proof that the note's count over several rounds is a count of goals on the menu of plans;
-  births and deaths are done (`Trial/Power/Births*.lean`); the other groups follow.
+  the proof that the note's count over several rounds is a count of goals on the menu of plans.
+  Done: births, deaths and trades with those who come later (`Trial/Power/Births*.lean`,
+  `Trial/AxiomPool/Newborn.lean`); volumes of goals behind a channel (`Volumes.lean`); rounds with a
+  second player and the power of groups (`Others.lean`, `OthersGames.lean`). The other groups
+  follow.
 
 *Checkpoint 3.* Phase A: the Round domain, the abstract objects, the operations and the paper's
 axioms in the library, as reviewed at Checkpoint 2; the necessity results for the levels GAC, IP and
@@ -5508,8 +5511,8 @@ refinement belongs to Stage 6 and to extension point A (Section 5.7).
 - 5.4 Model codes (extension point A): a mental state with a code; a learning update; finiteness of
   the set of reachable beliefs. Theorems that evaluate inner models assume a well-founded order on
   codes; a model that contains itself is a separate, marked fixed-point construction. The
-  representation of codes freezes at Checkpoint 5, where it is first used; interpretation maps
-  freeze at Stage 8 (default, to be confirmed; register HX-4).
+  representation of codes froze at Checkpoint 5, where it is first used; interpretation maps froze
+  at Checkpoint 8 (register HX-4).
   State (25 December 2026, trial, for review): in a model with the rank law finitely many beliefs
   and codes are reachable, for every sensor, updating rule and learning update
   (`reachable_beliefs`, `reachable_codes`). The hypothesis on codes as first formalised admits no
@@ -5588,20 +5591,23 @@ beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 
   Proposition 20 (its Assumption A, and no part of a cell is harder to aim at than the cell as a
   whole); where they fail, aggregation can overstate the count, which an acyclic counterexample
   shows (the note's own example is cyclic).
-  State (25 December 2026, trial, for review): the macro model with its inputs is exact for every
-  linear metric and every policy over its options (`linValueRepl_macro_options`,
+  State (25 December 2026, trial, for review): the macro model with its inputs, means over a cell,
+  is exact for every linear metric and every policy over its options, at each retained state at
+  which the inputs are the fine data (`InputsAgree`; `linValueRepl_macro_options`,
   `Trial/Levels/HierarchyOptionsExact.lean`); an example meets the hypotheses
   (`HierarchyOptionsEx.lean`). Where the data differ within a cell it is exact on average, if the
-  options keep the weights of the cells (`linValueRepl_macro_mean`). Open: the exact aggregation of
-  the trajectory count and the one-sided bounds.
+  options keep the weights of the cells (`CellsKept`, `linValueRepl_macro_mean`). Open: the exact
+  aggregation of the trajectory count of a macro model and the one-sided bounds. The lemmas for
+  linear systems are in the core (`aggregation`, `linSolve_lump`, `aggregation_le`).
 - 6.3 Error bounds for the synchronous discretisation of expected-value metrics, in terms of event
   rates and the step length.
   State (25 December 2026): done in the trial for a fixed policy (`Trial/Levels/Discrete*.lean`;
   `notes/error-bounds.md`, Sections 1 to 4 and 6). One event per step with its time rounded up: the
-  error is at most `n ω δ V` for at most `n` events. Several clocks drawn at once in a step: at most
-  `R T Λ² δ / 2`, and the order `δ` is attained. A power count that counts empty steps as waypoints
-  has no bound of the form `A δ`. Left: payments over time with several clocks; a maximum over
-  policies in Lean.
+  error is at most `n ω δ V` for at most `n` events, if the payments come on entering the states and
+  are not negative. Several clocks drawn at once in a step: at most `R T Λ² δ / 2` for a function of
+  the state at the horizon `T`, with finitely many states, and the order `δ` is attained. A power
+  count that counts empty steps as waypoints has no bound of the form `A δ`. Left: payments over
+  time with several clocks; a maximum over policies in Lean.
 - 6.4 Brackets for responsibility on macro models. What is bracketed is the likelihood of the
   undesired outcome set per option profile (the guaranteed likelihood γ and the minimax likelihood μ
   of the responsibility paper, under perfect information), not the degrees of responsibility, which
@@ -5611,16 +5617,18 @@ beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 
   its own definition. Soundness and monotonicity under refinement are stated with their hypotheses:
   consistency (in the analyst's hierarchy a proof obligation derived from the finer model),
   non-emptiness and, for inputs kept from before a refinement, accumulation. The optima are taken
-  state by state, so the theorems assume that the optimising mover's information map determines the
-  state (default; question D11).
+  state by state. If the optimising mover's information determines the state from which it draws,
+  they are optima over its policies; otherwise they are bounds (ruling 65; question D11).
   State (25 December 2026, trial, for review): proved for coarse models in which every step is read
   by a function of the later values (`Trial/Levels/BracketRead.lean`, `BracketSaddle.lean`,
   `BracketLike.lean`). Lower and upper readings give lower and upper values of γ and μ at every
   state and after every option (`coarse_gamma_mu_bracket`). Where every draw is made from one state,
   the optima taken state by state are optima over state policies (`optValue_saddle`,
   `isLeast_coarseGamma`, `isLeast_coarseMu`). Ranges of the likelihood do not determine its
-  differences, by an example over ℚ (`not_RangesDetermineDifference`). Open: the refined model as a
-  model of its own, and the identity with γ and μ of the tree view.
+  differences, by an example over ℚ (`not_RangesDetermineDifference`). For movers that observe less
+  than the state only one bound is proved: the minimum state by state is at most the value of each
+  of their policies (`optValue_le_policy`). Open: the same for μ, and optima on information states
+  (ruling 65); the refined model as a model of its own; the identity with γ and μ of the tree view.
 - 6.5 Consistency under updates: a refinement reduces back to the old model, exactly or inside its
   brackets, under the hypotheses of task 6.4. For linear metrics under fixed policies a local
   refinement leaves the rest of a coarse model unchanged. For minimum and maximum metrics and for
@@ -5630,12 +5638,14 @@ beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 
   nested-model draft, in which replacing a kept summary on refinement lowers the computed value, so
   that monotonicity needs accumulation.
   State (25 December 2026, trial, for review): proved for the same models
-  (`Trial/Levels/UpdateStep.lean`, `UpdateAccum.lean`, `UpdateDrop.lean`). With the sub-model's own
-  input every coarse state has the refined value (`optValue_subInput`); a state from which the
-  refined step cannot be reached keeps its value for every input (`optValue_unreached`); a narrower
-  bracket at a step gives narrower brackets at all states (`optValue_refine_bracket`). The example
-  `ex:drop` is a theorem (`not_ReplaceNarrows`: −1/2 falls to −11/5), and with accumulated inputs
-  every sequence of refinements narrows the bracket (`accumulate_bracket`).
+  (`Trial/Levels/UpdateStep.lean`, `UpdateAccum.lean`, `UpdateDrop.lean`). If the policy inside the
+  sub-model is fixed, the sub-model's own input gives every coarse state the refined value
+  (`optValue_subInput`); a state from which the refined step cannot be reached keeps its value for
+  every input (`optValue_unreached`); a bracket that is narrower at a step, for all later values,
+  gives narrower brackets at all states (`optValue_refine_bracket`). The example `ex:drop` is a
+  theorem (`not_ReplaceNarrows`: −1/2 falls to −11/5), and with accumulated inputs that hold for all
+  later values no refinement widens the bracket (`accumulate_bracket`). Open: consistency with a
+  spliced model.
 - 6.6 Entities as players (Section 5.1): realisability of a coarse player's behaviour by its members
   (exactness), one-sided bounds otherwise; the members' power quantities as inputs of a metric at
   that blind spot (ruling 16) for entities that stand for several humans; an entity's responsibility
@@ -5648,6 +5658,14 @@ beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 
 
 *Checkpoint 6.* An exactness theorem and at least one error bound; a claims audit; a checkpoint
 note.
+*State (25 December 2026; `checkpoints/CHECKPOINT-6.md`):* both mathematical criteria are met in
+the trial: the macro model is exact for policies over its options where its inputs are the fine
+data (`linValueRepl_macro_options`), and the errors of discretised models are bounded for a fixed
+policy (`waitValue_roundUp_mem`, `value_sync_le`). The claims audit is done. The tasks 6.1
+(families of models of partial scope; so far on paper, `notes/model-families.md`) and 6.6
+(entities as players; so far the trial of task 2.13) are no criteria and are still to be done.
+The part of decision 14 on levels and maps does not freeze before task 6.1 has its design
+(default).
 
 *Pitfalls.* Where wrong beliefs break consistent goal pursuit, a coarse goal can overstate counts.
 Uniformisation, which inserts fictitious self-transitions, preserves expected discounted sums but
@@ -5666,16 +5684,19 @@ not counts, because it adds waypoints.
   (ruling 34 (1); their form is proposed, `notes/model-design.md`, Section 2.13). Diffusions are
   admitted as assumed kernels from this task on: a model posits κ and O with the named properties
   without constructing them (ruling 34 (3)).
-  State (25 December 2026): the two kernels and the four named properties are propositions in the
-  trial (`Motion`, `Trial/Measurable/Occupation.lean`), with an example that lacks time consistency
-  and one in which events accumulate (`OccupationNot.lean`).
+  State (25 December 2026): the form, its path law and its linear values are those of task 2.11
+  (`KernelForm`, `Trial/Measurable/Form.lean`), whose statements are all proved. The two kernels are
+  a structure (`Motion`, `Trial/Measurable/Occupation.lean`), without a rate, so a model may posit
+  them; the four named properties are propositions on it, with an example that lacks time
+  consistency and one in which events accumulate (`OccupationNot.lean`).
 - 7.2 Agreement: the finite layer is the discrete case of the measurable layer (for real scalars),
   by sums of point masses of the finite denotation with the same laws of the waiting times
   (`notes/measurable-layer.md`, Section 3); a metric's discounted kernels are derived on both
   sides.
-  State (25 December 2026): proved in the trial, for the end, the laws of a move and of a path,
-  linear values, capability, count, individual, present and long-term power (`agreement`,
-  `agreement_laws`, `Trial/Measurable/Agree.lean`).
+  State (25 December 2026): proved in the trial for well-formed models with countably many states,
+  for the end, the laws of a move and of a path, linear values, capability, count, individual,
+  present and long-term power (`agreement`; `agreement_laws`, if every cut clock carries its exact
+  probability; `Trial/Measurable/Agree.lean`).
 - 7.3 Flows (`Models/Flows`): flows with hazard and threshold events (piecewise-deterministic
   processes), the only class that is built for now (ruling 34 (2)); the proposition on flows from
   the trajectory-power note. The task builds the class with players (modes, locally Lipschitz vector
@@ -5683,8 +5704,10 @@ not counts, because it adds waypoints.
   `notes/model-design.md`, Section 2.13: its data give κ and O with the named properties, and no
   accumulation of events holds if no forced event comes within a fixed time after any event.
   State (25 December 2026): proved in the trial for a measurable flow with a bounded intensity and
-  without guards (`FlowModel.WF.properties`); a continuous example with closed formulas of the power
-  quantities (`Trial/Measurable/Walk*.lean`). Left: guards, vector fields, players.
+  without guards, if an event comes almost surely (`FlowModel.WF.properties`). Beside it stands a
+  continuous example with closed formulas of capability, count, individual and present power under
+  one fixed behaviour (`Trial/Measurable/Walk*.lean`). Left: guards, vector fields, players, and the
+  proposition on flows from the trajectory-power note.
 - 7.4 Truncation error bounds: geometric tails under a terminal hazard, Poisson tails under a time
   horizon. Both are derived from the bound of the finite layer, which has no intensities: for a
   bounded metric the error of a cut after n events is at most the range times q^(n+1), where q < 1
@@ -5697,11 +5720,11 @@ not counts, because it adds waypoints.
   a bound of the rates that may depend on the history; a mean wait of at least `1/Λ` is not enough.
   Left: the probability of `n` more events as one under the path law of the library, and the part
   that follows here.
-  If the proposed amendment of decision 11 in Section 5.3 is approved (the termination event is
-  not a waypoint, and the count at the terminal state is 1), this task also proves that under a
+  By the amendment of decision 11 (approved at Checkpoint 0: the termination event is not a
+  waypoint, and the count at the terminal state is 1) this task also proves that under a
   terminal hazard at a constant rate λ_∂ the count is the count at the rate ω_h + λ_∂
   (question C25; register CO-13), in the form restated for weights, with its hypotheses (decision
-  11; Section 5.3).
+  11; Section 5.3). Open; proved for one piece of a law of waiting times (`hazard_piece`).
 - 7.5 LP in continuous time with ρ = 1 (decision 2): restate the axioms for aggregation over time
   and derive the integral form.
   State (25 December 2026): along a path on which power is constant between events the integral over
@@ -5719,6 +5742,10 @@ not counts, because it adds waypoints.
 
 *Checkpoint 7.* The agreement theorem; one continuous example; the truncation bound; a claims audit;
 a checkpoint note.
+*State (25 December 2026; `checkpoints/CHECKPOINT-7.md`):* the three mathematical criteria are met
+in the trial: agreement for models with countably many states (`agreement`), a ride on a line under
+one fixed behaviour (`powers_choice`), and two bounds for metrics given by their one-step equations
+(`cut_error_hazard`, `cut_error_horizon`). The claims audit is done.
 
 *Pitfalls.* Control that acts continuously between events makes counts degenerate: a control is
 chosen at an event and held until the next one. Threshold events can coincide; a fixed order plus
@@ -5737,26 +5764,33 @@ hidden information resolves such ties. Uniformisation adds waypoints and so chan
   of its world (`Trial/Analyst/Several.lean`; `notes/analyst.md`, Section 5).
 - 8.2 Interpretation maps; exactness when they commute with the dynamics; a misspecification bound
   for at least one metric. The representation of interpretation maps freezes at this stage; that of
-  codes froze at Stage 5 (default, to be confirmed; register HX-4).
+  codes froze at Stage 5 (register HX-4). Settled at Checkpoint 8, for objection: three maps, of
+  states, event types and actions (`InterpMap`).
   State (25 December 2026, trial, for review): exactness is proved for path laws, linear metrics,
   capabilities and the power count; the error of a misspecified model is given exactly for linear
   metrics with scalar values and bounded for capabilities and the power count. Examples attain the
   bound for a capability with any number of events to go, and that for the power count with one
   (`Trial/Analyst/`; `notes/analyst.md`). Maps compose and their errors add; a map that fits on a
-  part of the states costs at most the probability of leaving this part; beliefs are exact along a
-  map if the sensor reads only what the model contains; real exponents. Open: weights that differ
-  along the map, a measurable reality.
+  part of the states makes a capability wrong by at most the probability of leaving this part, if
+  play starts in it; beliefs are exact along a map if the sensor reads only what the model contains;
+  real exponents. Open: weights that differ along the map, a measurable reality.
 - 8.3 Several AI players with a shared no-disempowerment objective and different principals;
   information sharing; examples. As in task 5.5, the statements of Section 5.10 on teams and on
   strategic communication stay motivation, and the task proves exact examples only
   (default; question C20).
   State (25 December 2026, trial, for review): one example with two AI players, one message and
-  different principals (`Trial/Analyst/TwoAI.lean`).
+  different principals (`Trial/Analyst/TwoAI.lean`); a second one with two AI players that differ in
+  model and memory (`Trial/Analyst/SeveralEx.lean`).
 - 8.4 Decision 13 revisited in this setting.
   State (25 December 2026): `notes/analyst.md`, Section 4.
 
 *Checkpoint 8.* At least one misspecification bound; one example with several AI players; a claims
 audit; a checkpoint note.
+*State (25 December 2026; `checkpoints/CHECKPOINT-8.md`):* both mathematical criteria are met in
+the trial: a capability in a misspecified model is wrong by at most a bound that is attained
+(`gac_error_le`, `chain_error`), and a power count by at most the bound that follows from it
+(`capCount_error_le`); two examples have two AI players each (`TwoAI.lean`, `SeveralEx.lean`).
+The claims audit is done.
 
 #### Stage 9: extensions through the extension points
 

@@ -19,7 +19,7 @@ value in the discretised model. `R` is the range of the metric, its highest minu
 | the same, probabilities `λ_i δ` (Euler) | `R T Λ² δ` | `value_euler_le` |
 | cut after `n` events, hazard `h` of the end | `R (Λ/(Λ + h))^(n+1)` | `cut_error_hazard` |
 | cut after `n` events, horizon `T` | `R P(Poisson(Λ T) > n)` | `cut_error_horizon` |
-| power count, with empty steps as waypoints | there is none | `not_countStepError` |
+| power count, with empty steps as waypoints | none of the form `A δ` | `not_countStepError` |
 
 The conditions are in the sections below.
 
@@ -56,7 +56,9 @@ events come.
   (`waitValue_euler_implicit`).
 * *Payments while waiting.* Rounding up makes the waits longer, so the value can also grow:
   `e^(-n ω δ) V ≤ V_δ ≤ V + δ U`, where `U` is the expected discounted sum of the rates of payment
-  at the states visited (`waitValue_flow_mem`). For a pure flow `V_δ > V` (`flow_larger`).
+  at the states visited (`waitValue_flow_mem`). For one clock and a flow of the rate 1 until it
+  rings, `V_δ > V` (`flow_larger`). With several states a pure flow can also lose value: if the
+  rate of payment is higher in a later state, rounding up delays its start [by hand].
 
 ## 4. Several clocks in one step
 
@@ -100,14 +102,14 @@ condition (`not_rateLE_of_forced`). A mean wait of at least `1/Λ` is not enough
 * *Hazard `h` of the end.* The next event comes before the end with a probability of at most
   `Λ/(Λ + h)` (`prob_before_end`, `laplace_le_of_rateLE`), so the error is at most
   `R (Λ/(Λ + h))^(n+1)` (`cut_error_hazard`; for general states `cut_error_hazardStep`). A discount
-  rate can be added to `h`. If instead every wait is at least `d`, the factor for one event is
-  `e^(-h d)` (`laplace_le_of_min`), also for forced events. If events come at once, without any
+  rate can be added to `h`. If instead every wait is at least `d`, the factor for one event is at
+  most `e^(-h d)` (`laplace_le_of_min`), also for forced events. If events come at once, without any
   wait, there is no such bound (`reach_hazard_instant`).
 * *Horizon `T`.* At least `n` events come by `T` with a probability of at most
   `P(Poisson(Λ T) ≥ n)` (`reach_horizon_le`, by induction on `n` with the stochastic order of the
-  waits), with equality for clocks (`reach_horizon_clock`). So the error is at most
-  `R P(Poisson(Λ T) > n) ≤ R (Λ T)^(n+1) / (n+1)!` (`cut_error_horizon`). For `Λ T = 2` and `n = 5`
-  the probability is 0.017, and the simpler bound is 4/45, about 0.089.
+  waits), with equality if every wait is a clock of the rate `Λ` (`reach_horizon_clock`). So the
+  error is at most `R P(Poisson(Λ T) > n) ≤ R (Λ T)^(n+1) / (n+1)!` (`cut_error_horizon`). For
+  `Λ T = 2` and `n = 5` the probability is 0.017, and the simpler bound is 4/45, about 0.089.
 
 ## 6. Counts
 
@@ -129,12 +131,16 @@ rises from 5/4 to 11/8.
 
 ## 7. Scope
 
-* The bounds are for a fixed policy. They do not depend on it, so they carry over to a maximum over
-  policies, if both models allow the same ones and nobody decides in an empty step [by hand].
+* The bounds are for a fixed policy. Their factors do not depend on it, so they carry over to a
+  maximum over policies, if both models allow the same ones and nobody decides in an empty step
+  [by hand].
 * Section 4 is for finitely many states and a function of the state at the horizon. Payments that
   run over time are not covered. If the rates of each part depend on its own state only, and its
-  step has the exact law of continuous time, there is no error [by hand].
-* In Section 5 the metric and its cuts are given by their one-step equations. For general states
-  their integrability is a hypothesis; it holds if they are bounded and measurable [by hand]. That
-  `reach` is the probability under the path law of the library is not proved.
+  step has the exact law of continuous time, there is no error [by hand]. In Lean the matrix
+  `exp (t Q)` is the asynchronous model; that its rows are the laws of the process with these
+  clocks is standard and not proved.
+* In the Sections 3 and 5 the metric and its cuts are given by their one-step equations. For the
+  general states of Section 5 their integrability is a hypothesis; it holds if they are bounded and
+  measurable [by hand]. That `reach` is the probability under the path law of the library is not
+  proved.
 * Not treated: the effect of a hazard of the end on a power count.

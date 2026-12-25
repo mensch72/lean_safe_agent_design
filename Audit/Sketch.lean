@@ -29,8 +29,12 @@ import Trial.Aspiration.SetValuedLemma1
 import Trial.Aspiration.SetValuedMarkov
 import Trial.Aspiration.SetValuedSplit
 import Trial.AxiomPool.Menus
+import Trial.AxiomPool.Newborn
 import Trial.AxiomPool.Orders
+import Trial.AxiomPool.Others
+import Trial.AxiomPool.OthersGames
 import Trial.AxiomPool.Trees
+import Trial.AxiomPool.Volumes
 import Trial.CIRL.Belief
 import Trial.CIRL.BeliefAlg
 import Trial.CIRL.BeliefDefect

@@ -4768,7 +4768,7 @@ in `MetricAxiomsUnit`: the statements are shorter, and the proof needs no realis
 `notes/definitions-settled.md`, Section 14.
 
 **Wave 12, S6B round 1 (25 December 2026): tasks 6.4 and 6.5.** A refinement is a reader of a coarse
-step, not a spliced model; optima are taken state by state (question D11, default). What is
+step, not a spliced model; optima are taken state by state (question D11; ruling 65). What is
 bracketed is γ and μ, not the degrees (question C24, default). Kept inputs are accumulated (question
 C21, default); that replacing them can lower a bound is proved (`Trial/Levels/Bracket*.lean`,
 `Update*.lean`).
@@ -4798,14 +4798,15 @@ more, (K18) and (K19), with a verdict for every version (`notes/constrained-rule
 state holds the memories of all AI players; closing an AI player puts its procedure at its moves and
 changes the policy, not the form; a model is open for an AI player if the policy at its moves is a
 free argument. A model that fits only on a part of the states is wrong about a capability by at most
-the probability that play leaves this part (`notes/analyst.md`, Sections 5 to 9; not yet audited).
+the probability that play leaves this part, if play starts in it (`notes/analyst.md`, Sections 5 to
+9; audited for Checkpoint 8).
 
 **The continuous layer: agreement and the two kernels (wave 12, S7A, 25 December 2026; plan tasks
 7.1 to 7.3 and 7.5).** Every power quantity of a finite model is that of its measurable image. The
 four named properties of the two kernels are propositions on a motion (`Motion`); time consistency
 asks that a family of laws of the state at every time exists, and the model does not store it. Flows
 with a bounded intensity of events and without forced events have all four
-(`notes/measurable-layer.md`, Section 12; not yet audited).
+(`notes/measurable-layer.md`, Section 12; audited for Checkpoint 7).
 
 **Active inference with the real logarithm, and satisficing (wave 12, S9A, 25 December 2026; plan
 tasks 9.1 and 9.3).** A threshold for the classical expected free energy is met by some behaviour
@@ -4813,6 +4814,22 @@ with memory exactly if a convex set of totals meets the feasibility set; no hypo
 or length is needed (`exists_histEFE_le_iff`). For beliefs that are exact at the agent's own moves
 the classical value is at most the mean of the costs at these beliefs, and the difference is the
 expected information (`sum_cost_eq_classicalEFE_add_info`); the exactness is a named hypothesis.
+
+**Checkpoints 6, 7 and 8 (25 December 2026).** Closed by the main session after one claims audit of
+69 findings (`checkpoints/CHECKPOINT-6.md` to `CHECKPOINT-8.md`). Frozen with Checkpoint 7: decision
+2, long-term power in continuous time as the integral with the unit `1/ω`, and decision 11 on
+horizons with its amendment; no result asked for a change. Frozen with Checkpoint 8, settled with a
+default for objection (ruling 117): interpretation maps are three maps, of states, event types and
+actions (register HX-4). Not frozen: the part of decision 14 on levels and maps, because models of
+partial scope (task 6.1) have no design yet.
+
+**The pool of candidate axioms: births, and rounds with a second player (wave 12, 25 December 2026;
+plan task 3.13).** Who is counted is told apart by six axioms more; the rule of the published note
+meets all six (`Trial/AxiomPool/Newborn.lean`). A round with a second player is read through the
+menu against the believed behaviour of the other. For the note, which goals are within reach at all
+does not depend on the belief, as long as it excludes no act, but how likely they are does. The
+power of a group is not a sum of the powers of its members: it can be far more, and for two members
+of one human each it can be less (`Others.lean`, `OthersGames.lean`).
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
