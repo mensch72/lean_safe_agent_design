@@ -37,7 +37,14 @@ Done (compiled, committed):
   `fixedPoint_model_existsUnique` (exactly one value if the expected total weight on inner values
   is at most `q < 1`); `fixedPoint_model_eq_innerBelow` (agreement for well nested codes).
 
-In progress: `CodeFixedPointEx.lean` (no solution, several solutions, levels of nesting, two
-players that model each other; the two readings of a self-model differ).
+- `Trial/Mind/CodeFixedPointEx.lean` (new, no `sorry`): the guessing game on `iidWorld`, over ℚ.
+  Levels: nesting depth exactly `k`, guesses `50 (2/3)ᵏ`. MARKED: `guess_fixedPoint_existsUnique`
+  (instance for the discounted theorem), `self_equilibrium` (one solution), `self_noSolution`
+  (`v = v + 1`), `self_everySolution` (`v = v`), `mutual_fixedPoint_iff` (4/3 and 2/3);
+  `twoLevels_agree` (instance for (d)); `self_readings_differ` (the two readings of a model that
+  contains itself: 2 against 1; over two steps none against 5/2).
+
+In progress: `CodeStaged.lean` (an extension of (b): quantities with choices, such as maxima or soft
+choices, that read inner values; the linear value is only one case).
 
 Next: the report `wave12-reports/S5D-round1.md`.
