@@ -62,7 +62,7 @@ theorem Meas.bind_single [Semiring K] {α β : Type} (a : α) (c : K) (k : α �
 * `b`: the point
 
 The result is `(m >>= fun a => single a (g a)) b = m b * g b`. -/
-theorem Meas.reweight_apply' [Semiring K] {α : Type} (m : Meas K α) (g : α → K) (b : α) :
+theorem Meas.bind_single_apply [Semiring K] {α : Type} (m : Meas K α) (g : α → K) (b : α) :
     Meas.bind m (fun a => Finsupp.single a (g a)) b = m b * g b := by
   classical
   rw [Meas.bind_apply, Meas.expect, Finsupp.sum]
@@ -507,7 +507,7 @@ theorem macroForm_weight_option [LinearOrder K] [IsStrictOrderedRing K]
     funext y
     rw [Meas.landWeight_map, exitDurL_landWeight _ (fun _ _ => (mul_one 1).symm), hk1]
   ext d
-  rw [Meas.reweight_apply', h1, ← FinDist.mass_filter_fst, ← hδ, ← FinDist.expect_filter_fst]
+  rw [Meas.bind_single_apply, h1, ← FinDist.mass_filter_fst, ← hδ, ← FinDist.expect_filter_fst]
   exact condHold_weight δ hmix J hJ d
 
 /-- **the weighted macro form** (the statement of `macroForm_weight` in
