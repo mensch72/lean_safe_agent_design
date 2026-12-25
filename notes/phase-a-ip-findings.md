@@ -113,7 +113,7 @@ should give the argument of Section 2.2 (Section 8, point 1).
 
 `ReadingRelationsC` gives (C3) ⇒ (C3w), and `ConflictI7Coverage ℝ` applies to (C2a), (C3w),
 (C4a), (I1a), (I2a), (I4a) and (I7o). Not used: (C1a), (C5a), (C6a), (CM), (I3a), (I5a), (I6a),
-and the strict part of (C3), as the docstring says.
+and the strict part of (C3).
 
 ### 2.6 `ConflictC3I7Absorbing`: true with Q1 [a sketch]
 
@@ -142,7 +142,7 @@ in it, and so the profile of the product is the multiset of the products `c c′
 
 Used: Q1, (C2a), (C3) with its strict part, (C4a), (C5a), (I1a) to (I4a), (I7o). Not used: (C1a),
 (C6a), (CM), (I5a), (I6a). Whether the statement holds without Q1 is open. For review (rule 8a):
-the only argument found uses Q1, which the statement does not name (Section 8, point 2). Lean:
+the only argument found uses Q1, which the statement names since (Section 8, point 2). Lean:
 the realisation lemmas (R1 to R3, `GACSim`, V1 to V5) are stated on `roundDomain ℝ`; this proof
 needs them on a part of it that contains R1 to R4, `A_K`, `X` and their products, with the axioms
 on that part, and `prod_stepLaw` for `R3 × A_K` (steps U16 and U17; proved by a transfer to the
@@ -630,10 +630,11 @@ moved statement; the two imports are not counted.
 
 ## 9. Not covered: the statements of the levels P, T and L
 
-One line each; to be specified with their level.
+One line each; to be specified with their level. All are proved since, except `FindingT8bForms`,
+which is false as stated (`not_findingT8bForms`).
 - `ConflictP8Coverage`: as Section 2.2 with `Ψ ∘ Φ` for `Φ`, after (P0a) to (P2a) give `Ψ`.
-- `ConflictP8CoverageArch`: its docstring cites that of `ConflictI7CoverageArch`; the gap of
-  Section 2.4 is expected there too.
+- `ConflictP8CoverageArch`: its docstring cited that of `ConflictI7CoverageArch`; the gap of
+  Section 2.4 was expected there too, and the proof (`conflictP8Core`) does without the argument.
 - `FindingP5aEmpty`, `FindingT7cEmpty`, `FindingL4bEmpty`: as `FindingI6aEmpty`.
 - `FindingDelayOpEmpty` (levels I and P): both parts from `delay_not_wf` (for (I6d), `h : Fin n`
   gives `0 < n`; for (P5d), `who ≠ []`); in step U7.

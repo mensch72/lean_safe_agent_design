@@ -362,3 +362,7 @@ moved twice.
 - 15 December 2026, step T5 of Phase A: `PaperCSatisfies` is proved and has moved, with its
   statement unchanged, within the trial to `Trial/Power/Axioms/PaperC.lean`; it stays in the trial
   with the paper's formulas (Section 1, group 3) until Phase B.
+- Later moves are recorded with their steps, not here. Of the claims and formulas that Section 3
+  lists as staying, `ConflictC3I7Absorbing`, `FindingC1aFromC4a`, `FindingI6aPowerWC`,
+  `FindingI6aPowerSM`, `FindingI6dPowerSM` and `paperGAC` are in the library now; the statements
+  left with `sorry` there are since proved, or refuted and restated under other names.

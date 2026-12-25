@@ -3,8 +3,11 @@
 Specification (plan rule 35), by hand, before any proof, of two things: the proofs of the
 statements of the levels P, T and L that are still `sorry` or claims (`def … : Prop`) in
 `Trial/Power/Axioms/Findings.lean` and `Trial/Power/Axioms/Duration.lean`; and the first theorems
-of the three levels on the Round domain. Written 17 December 2026; nothing here is checked by Lean.
-Tags: **[by hand]** derived by hand in this note, **[a sketch]** derived by hand with a step not
+of the three levels on the Round domain. Written 17 December 2026, before the Lean proofs; the tags
+of Sections 1 to 6 are those of that day. Since then Lean has decided every statement of the table
+of Section 1, each as the table says; for the first theorems see the end of Section 1, for the steps
+Section 7. Tags: **[by hand]** derived by hand in this note, **[a sketch]** derived by hand with a
+step not
 checked in detail. A statement found false, vacuous or saying something other than its docstring
 is reported for review (rule 37), not reworded; every new statement proposed here is for review.
 The readings of the first theorems are set side by side as candidates (ruling 109).
@@ -44,8 +47,16 @@ First theorems (Section 6, proposed for review): level P, one human: (P1a), (P2a
 (P6a) or (P7a)) [a sketch]; level T: (T1a), (T2a), (T3a), (T5b), (T6), (T7d), (T8-S) give the
 second or the third form of Proposition 5, and (T4a) selects the third [a sketch]; level L:
 (L1a), (L2a), (L3c), (L4a), (L4-SC), (L5-S) give the three forms of Proposition 6 and select
-none [a sketch]. New conflict: (L3b) with the strict part of (L2) (`ConflictL3bRaises`,
-Section 5.5) [by hand].
+none [a sketch]. New conflict: (L3b) with the strict part of (L2) (`ConflictL3bRaises`, Section 5.5)
+[by hand].
+
+*Since decided in Lean* (Section 7): the claims for one human (`firstTheoremPOne`), for the sum form
+(`firstTheoremPRoundSum`) and for the level L, with (T4a) among the hypotheses
+(`firstTheoremLRound`), are proved, and so is the conflict. Two claims are false as stated, under Q1
+and Q3. The mean form does not follow (`not_firstTheoremPRoundMean`): (P7a) holds there for every
+aggregate; it follows with (P6a), or with (P7a) read at powers `≥ 0`
+(`firstTheoremPRoundMeanNonneg`). The second or third form of Proposition 5 does not follow
+(`not_firstTheoremTRound`); it follows with (T8-SC) added (`firstTheoremTRoundSC`).
 
 ## 2. Shared tools
 
@@ -392,10 +403,12 @@ docstrings of the other candidates below follow this one, with their hypotheses 
 `PPLogSumForm I P 𝒟 := ∃ κ ξ, 0 < κ ∧ 0 < ξ ∧ ∀ m v, PPAt I P 𝒟 m v →
 v = −κ ld ∑_{x ∈ m} 2^(−ξx)` (the paper's) and `PPLogMeanForm` (the same with the sum divided by
 `card m`), the candidates are
-- `FirstTheoremPRoundSum`: the hypotheses of `FirstTheoremPOne`, with (P3a), (P4a) and (P5-SC),
-  give `PPLogSumForm`;
+- `FirstTheoremPRoundSum`: the hypotheses of `FirstTheoremPOne`, with (P3a), (P4a) and (P5-SC), give
+  `PPLogSumForm` (since proved: `firstTheoremPRoundSum`);
 - `FirstTheoremPRoundMean`: the hypotheses of `FirstTheoremPOne`, with (P1b), (P3a), (P5-S), and
-  (P6a) or (P7a), give `PPLogMeanForm`.
+  (P6a) or (P7a), give `PPLogMeanForm`. *Since*: false as stated, under Q1 and Q3
+  (`not_firstTheoremPRoundMean`); proved with (P7a) read at powers `≥ 0`
+  (`firstTheoremPRoundMeanNonneg`; Section 7, X6).
 
 Proof of the sum form. (1) Realised profiles: all non-empty finite multisets of `[0, ∞)` (6.1).
 (2) `P = F(m)`, continuous, strictly increasing in each entry. (3) For `n ≥ 3`, Q1 on `[0, ∞)ⁿ`
@@ -412,8 +425,8 @@ the translation step gives `f` affine or exponential. (6) Bounded above: `f = �
 outer function: `FirstTheoremPOne` gives `G̃(2^(−ξx)) = κ ξ x`, so `G̃ = −κ ld` on `(0, 1]`, with
 `G̃(S) := G(−a S)`; (P5-SC) gives `G̃(2^(−ξc) S) − G̃(S) = κξc` and extends it to `(0, n]`.
 Proof of the mean form: (4) by (P1b) (replicas reduce every size to `n ≥ 3` and give one `f`,
-and `G_n(S) = H(S/n)`); (6) by (P6a) (`f` strictly concave) or (P7a) (`f` bounded above);
-(7) by (P8-S) alone, since `S/n ≤ 1` (the shift (5) needs only (P5-S), or (P5e)).
+and `G_n(S) = H(S/n)`); (6) by (P6a) (`f` strictly concave) or (P7a), read at powers `≥ 0` (`f`
+bounded above); (7) by (P8-S) alone, since `S/n ≤ 1` (the shift (5) needs only (P5-S), or (P5e)).
 
 Necessity [by hand]: `PPLogSumForm` satisfies (P1a), (P2a), (P3a), (P3b), (P4a) (old powers kept,
 by (C1a) and (I1a)), (P5e), (P5-S), (P5-SC), (P6a), (P7a), (P8-S), and fails (P1b) (as 3.6);
@@ -433,8 +446,9 @@ Candidate `FirstTheoremTRound : Prop`: the named hypotheses and the hypotheses o
 `FirstTheoremPRoundSum` for `C, I, P`, and
 (T1a), (T2a), (T3a), (T5b), (T6), (T7d), (T8-S) for `T`, give
 `(TPSecondForm P T 𝒟 ∨ TPThirdForm P T 𝒟) ∧ (AxiomT4a P T 𝒟 → TPThirdForm P T 𝒟)`. Docstring as
-`FirstTheoremIPRound`'s, with these hypotheses; the result is that `T` has the second or the
-third form of Proposition 5, and the third under (T4a).
+`FirstTheoremIPRound`'s, with these hypotheses; the result is that `T` has the second or the third
+form of Proposition 5, and the third under (T4a). *Since*: false as stated, under Q1 and Q3
+(`not_firstTheoremTRound`); proved with (T8-SC) added (`firstTheoremTRoundSC`; Section 7, X8).
 
 Realised sequences need a chain model with side goals (new, X7): along the play each state has a
 side branch that only the believed behaviour under that state's side goals takes, so the
@@ -452,10 +466,13 @@ extreme values (realised with many humans) makes the constants of `G` equal at a
 discrete last entry (fixed, then joined by (T4a) or (T5b)), and (6).
 
 Where the axioms do not select: without (T4a), the second form satisfies (T1a), (T2a), (T3a),
-(T5b), (T6), (T7a), (T8-S) [by hand], so these axioms leave the second and the third form;
-(T4a), with realised extensions by large values (true under `PPLogSumForm`: `P = κξλ_I ld k` at a
-terminal state of one human), selects the third (4.4). Without (T8-S): `H(∑_u γ^u 2^(−ηx_u))` with
-any continuous strictly decreasing `H`. Whether (T7d) is needed beside (T8-S) is not checked.
+(T5b), (T6), (T7a), (T8-S) [by hand], so these axioms leave the second and the third form, and
+others besides (`firstTRound_counter`, which meets (T4a) too), which (T8-SC) excludes; (T4a), with
+realised extensions by large values (true under `PPLogSumForm`: `P = κξλ_I ld k` at a
+terminal state of one human), selects the third of the two (4.4). Without (T8-S):
+`H(∑_u γ^u 2^(−ηx_u))` with
+any continuous strictly decreasing `H`. Beside (T8-S) and (T8-SC), (T7d) is not needed
+(`firstTSC_forms`).
 (T8a) excludes the second and third forms (4.1) and (T4a) the first and second (4.4); (T7c) holds
 for every `T` (3.2): none of the three is in the candidate.
 
@@ -479,7 +496,8 @@ exponential. (4) (L5-S) and (T8-S): at `(s, t₂)` the law of `T` is that at `s`
 carries it to every number of humans. Not checked in detail: (2) on the realised set, and the
 lottery model.
 
-Where the axioms do not select: each of the three forms satisfies (L1a), (L2a), (L3a), (L3c),
+Where the axioms do not select: each of the three forms with `λ > 0` satisfies (L1a), (L2a), (L3a),
+(L3c),
 (L4a), (L4-S), (L4-SC), (L5-S) [by hand: the shift `c` of `T` raises `λ E T` by `λc` and
 `±λ ld E 2^(−ρT)` by `∓λρ c`], so the axioms select none (Section 8, point 3). (L2b) excludes all
 three where laws with far atoms of small mass are realised (5.6); (L3b) conflicts with (L2)
@@ -562,8 +580,9 @@ Order. Independent, in parallel: W1, W2, W3, W5, W8, W9, W13, X1, X2, X3. Then W
 W7, W11, W12, W14, W15, W16; W18 after point 1. The first theorems: X5 after X1; X4 after X3;
 X6, X7, X8, X9, X10 in that order. W17 is optional. New theorems and forms (`ConflictL3bRaises`,
 the repaired `FindingT8bForms`, the first theorems and their forms, the two claims made theorems)
-wait for their review (rule 37); helper lemmas and the proofs of the existing statements do
-not.
+wait for their review (rule 37); helper lemmas and the proofs of the existing statements do not. The
+status paragraphs below stand in the order in which they were written: where a later one proves or
+disproves a claim that an earlier one calls open, the later one holds.
 
 **Status of W4, W7 and W14** (17 December 2026) [proved in Lean, standard axioms only], in the
 new file `SafeAgents/Power/Axioms/TForms.lean` (imported by `SafeAgents/Power.lean`), and for
@@ -663,7 +682,8 @@ only in status; the trial copy is deleted. X4, in the new file
 `SafeAgents/Power/Axioms/ProfileN.lean`: `profileNModel` (R3 for `n + 1` humans, 6.1) with
 `profileNModel_capProfile` (the profile `1 ::ₘ vss h` on `V₀`), `profileNModel_ip_realised`
 (every family of powers in `[0, ∞)` at the root) and `profileN_ppAt` (every non-empty finite
-multiset of `[0, ∞)` is a realised profile, `PPAt`); the bystander `RoundModel.addBystander M a k`
+multiset of `[0, ∞)` is a realised profile, `PPAt`), both under (C2a) to (C5a) with `I` of the form
+of `IPLogForm`; the bystander `RoundModel.addBystander M a k`
 (`addHuman` with the menu `[a]` and `k` goals of all states), with `addBystander_wf` (from X3),
 `addBystander_keepsOld`, the old capabilities and powers kept, and the power `λ ld k` of the
 bystander; `profileN_realised` puts them together. The bystander's power is `λ ld k`, not any
@@ -678,7 +698,8 @@ branches of the entries of `vss u`; under a side goal of the node `u` the human 
 at `u` and quits elsewhere, under a final goal `{node L}` it quits), with `chainModel_isPlay`,
 `chainModel_restLaw_joint` (the play along the chain has probability 1 under `joint`),
 `chainModel_tpAt` (`TPAt` and `TPAtProb` for every `P` and `T`), `chainModel_ip`,
-`chainModel_ip_last` and `chain_realised`: where `I` has the form of `IPLogForm`, every family
+`chainModel_ip_last` and `chain_realised`: under (C2a) to (C5a), where `I` has the form of
+`IPLogForm`, every family
 `xs u h ≥ 0` at the nodes `u < L` is realised along the play, and at the last node, terminal, the
 power of `h` is `λ ld (1 + j_h)` for any `j_h ≥ 0`. The entries lie in `[0, γ_C]`: an entry 1
 needs a goal of all states, which would count at every node. The line counts include the
@@ -822,7 +843,8 @@ open; in Lean, standard axioms only]. X9, in the new file `SafeAgents/Power/Axio
 picks one of `m` branches, each a copy of the chain model of X7; the probabilities `ps` enter the
 law without a goal only, and under every goal all humans quit at the root, so the capabilities do
 not depend on `ps`, as in 5.6), `lotteryModel_wf`, `lotteryModel_adm`, the capabilities and
-individual powers at the root and in the branches, and `lottery_realised`: where `I` has a sum form,
+individual powers at the root and in the branches, and `lottery_realised`: under (C2a) to (C5a),
+where `I` has the form of `IPLogForm`,
 `P` is a function of the profile and `T` a function of the sequence of `P`, the law of `T` at the
 root is `∑_i ps i δ` of its values along the branches. X10, in the new file
 `SafeAgents/Power/Axioms/FirstL.lean` (imported by `SafeAgents/Power.lean`), with `IPLogForm`,
@@ -838,7 +860,8 @@ of Proposition 6, with `λ > 0`), `firstL_forms` (the conclusion of `FirstTheore
 are not checked in Lean (proved later in wave 8: `firstL_forms_necessity_full`). (T8-S) is not used;
 (T4a) enters through the third form of `T`. Departure: the library theorem takes the third form of
 Proposition 5, which `FirstTheoremTRound` concludes under (T4a), a hypothesis of the claim, not "the
-second or the third". In the new trial file `Trial/Power/Axioms/FirstLRound.lean` (no `sorry`): the
+second or the third". In the new trial file `Trial/Power/Axioms/FirstLRound.lean` (no `sorry`; now
+`SafeAgents/Power/Axioms/FirstLRound.lean`): the
 claims `FirstTheoremLRound`, `FirstTheoremLRoundRA` and `FirstTheoremLRoundT4` [open];
 `FirstTheoremTRound` being false, `firstTheoremLRound_of_TRound` is not given. The counter-model of
 X8 does not refute `FirstTheoremLRound` [by hand: with the kinked `T` every lottery is realised;
@@ -1000,8 +1023,9 @@ of the counts, for any goals (`limitICount_prodStay_one_le`); that it is less wh
 have height at least 1 is false as stated (`limitI_swap`: a tree of height 1 with singleton goals
 whose believed behaviours avoid their goals has equality), and holds when a goal below the first
 start is reached with positive probability and a goal of the second model holds at its start only
-(`limitICount_prodStay_one_lt`); with one common height the count is `∑_k A¹_k A²_k`
-(`limitICount_prodStay_layers`), with the heights 1 and 2 it is not (`limitI_chains_unequal`: 3
+(`limitICount_prodStay_one_lt`); with one common height and each goal at one depth only the count is
+`∑_k A¹_k A²_k` (`limitICount_prodStay_layers`), with the heights 1 and 2 it is not
+(`limitI_chains_unequal`: 3
 against 2). In the trial `Trial/Power/LimitI.lean`, for `paperIP`: (a) under (G1) with absorbing
 goals `0 ≤ Δ_I ≤ ld(1 + ζ (1 − γ_h) N min(H₁, H₂))` (`limitI_persistent_bound`), `Δ_I = 0` at
 `γ_h = 1` and `Δ_I → 0` as `γ_h → 1` from below (`limitI_persistent_limit`), not uniformly: fans
