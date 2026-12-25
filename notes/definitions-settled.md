@@ -385,6 +385,7 @@ Namespace `SafeAgents.GoalFree`, `Trial/GoalFree/`; plan task 3.8 (h), rulings 1
 | `GoalFree.Situation.andThen` | The plan for the second situation may depend on the outcome of the first. | One plan for both, made at the start. |
 | `GoalFree.AxiomSeenLot` | The mean is taken on some strictly increasing scale, one for all lots. | In bits (`GoalFree.AxiomSeenLotBits`). |
 | `GoalFree.courses` | The plans are the policies with a rule where to stop, the outcomes the courses of play up to the stop. | |
+| `GoalFree.playTree` | A play of the goal-revelation paper as a tree: the waypoints are the states after each act, with volumes 1 and times 0; the person sees each of them. | The act as a part of the waypoint. |
 | `GoalFree.klyubin` | The capacity of the channel from these plans to these outcomes. | Klyubin's own setting: sequences of acts chosen at the start, and the state at a fixed later time. |
 | `GoalFree.regKlyubin` | The residual entropy is taken relative to the volumes, and the mean delay is charged at the rate `ζ r`. | All outcomes alike, whatever their volumes (`GoalFree.regKlyubinEmpowerment`), which depends on how finely the outcomes are described (`GoalFree.not_unsteered_menuVersion`). |
 | `GoalFree.AxiomSeenLotOptions`, `GoalFree.AxiomSeenLotBits` | The mean after a lot that is seen: arithmetic or geometric, of the numbers of options `2^X`. | A mean of any order between the two (`GoalFree.AxiomSeenLotMean`). |

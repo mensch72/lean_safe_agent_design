@@ -3788,7 +3788,7 @@ module table, extended by the layers of decision 17.
 | `Rules/` | Power-law policy; constrained assistance-game policy (the soft rule of ruling 90 with its candidate axioms; the secondary constraint on steerability of ruling 91); aspiration propagation; softmax of expected free energy | `Power/Metrics`, `CIRL/Metrics`, `ActiveInference/Metrics`, `Core/Sets` |
 | `Bridges/Mathlib` | Bridges of finite distributions into Mathlib's `Convexity.StdSimplex` and, for real scalars, into `PMF` (task 1.11); part of the main library, outside `Core/` | `Core/Dist`, Mathlib |
 | `RevealingGoals` (copied) | The goal-revelation paper's Lean development, copied from its repository at commit 56efe0f (MIT licence) as a Lake library outside the default build; it compiles unchanged under this project's versions; later it may be renamed or rebased on the core, each change recorded in its README (task 3.10) | Mathlib |
-| `Bridges/RevealingGoals` | Planned (task 3.10): bridge theorems into `RevealingGoals` (its `Game`, capability, individual power, `KlyubinEmpowerment`); a Lake library of its own, outside the default build | `Power/Metrics`, `RevealingGoals` |
+| `Bridges/RevealingGoals` | Planned (task 3.10): bridge theorems into `RevealingGoals` (its `Game`, capability, individual power, `KlyubinEmpowerment`); a Lake library of its own, outside the default build; a first one, on `KlyubinEmpowerment`, is in the trial (`Trial/GoalFree/RevealingGame.lean`) | `Power/Metrics`, `RevealingGoals` |
 | `Bridges/GameTheory` | Bridge theorems into GameTheory's types, for real scalars, discount rate 0 (with the batch: the weight 1 on every move, and uncorrelated behaviour), a fixed start state and resolved ambiguity; the target for sequential models is `FOSG.Game`, never `Stochastic.Game`; a Lake library of its own, outside the default build (question A2, answered) | `Core/Fin`, `Models/Round`, `Bridges/Mathlib`, GameTheory at a pinned release tag |
 | `Examples/` | Exact examples: the EMPO paper's situations, small economies on finite grids, the Heitzig–Hiller figures (they exist in the responsibility library and are reused from there) | all |
 | `Trial/` | Trial definitions (Stage 2); a Lake library of its own, outside the default build; not imported by the root file or by any file of the main library (checked by script, task 0.6) | all |
@@ -4898,10 +4898,11 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   `tendsto_betweenPower_one`). If the number of options does not rise on average when a lot is drawn,
   only `ζ` times IP is left (`options_noGain_iff`). Each metric of the family is the greatest `E^ζ`
   over all worlds with other chances if each bit of change costs `ζ − 1 + 1/β` bits
-  (`familyPower_bent`), and the axioms allow no price below `ζ` (`price_iff`). Open: whether the
-  axioms of the family hold for no other metric; infinitely many plans or outcomes. The
-  goal-revelation paper (Ruiz-Serra, Gavenčiak and Heitzig 2026)
-  proves a chain from a floor of IP through goal revelation to `KlyubinEmpowerment`, and its
+  (`familyPower_bent`), and the axioms allow no price below `ζ` (`price_iff`). The five common
+  axioms, some mean after a seen lot, and no gain on average through such a lot hold exactly for the
+  family with its two ends (`family_iff`, `betweenPower_unique`). Open: infinitely many plans or
+  outcomes. The goal-revelation paper (Ruiz-Serra, Gavenčiak and Heitzig 2026) proves a
+  chain from a floor of IP through goal revelation to `KlyubinEmpowerment`, and its
   Propositions 2 and 3 are test cases for such axioms (`notes/revealing-goals.md`).
 
   *Workflow for characterisations* (provisional, 3 December 2026; modelled on the responsibility
@@ -5207,10 +5208,12 @@ user's choice among the candidates. Until then a formula appears here only as a 
   paper's `Game.capability` and individual power, so that its chain (Fano floor ≤ goal revelation ≤
   directed information ≤ `KlyubinEmpowerment`) applies to the project's IP. Part (b) starts after
   task 3.8 (h) has begun, with its statements put to the user first (rule 37). *State (25 December
-  2026, the user's question of that day):* the chain is proved for situations, without a bridge to
-  the copied library, in `Trial/GoalFree/Revelation.lean` and `Floor.lean`, for the metrics of task
-  3.8 (h) (`notes/goal-free.md`, Section 11). Open: a theorem that links the copy's closed-loop
-  capacity `empow` with `klyubin` of a play, and its capabilities with the project's GAC.
+  2026, the user's question of that day):* the chain is proved for situations in
+  `Trial/GoalFree/Revelation.lean` and `Floor.lean`, for the metrics of task 3.8 (h)
+  (`notes/goal-free.md`, Section 11). The first bridge theorem to the copy is in the trial file
+  `Trial/GoalFree/RevealingGame.lean`, which imports it: its closed-loop capacity `empow` is
+  `klyubin` of the whole play (`empow_eq_klyubin`), so its chain ends in the metrics of task 3.8 (h)
+  (`game_chain`). Open: a theorem that links its capabilities with the project's GAC.
 
 - 3.12 One list of axioms for the complete weighted metric (added 25 December 2026, on the user's
   question whether the weighted metric of the published note is characterised by formalised axioms;

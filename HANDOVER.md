@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 22:36 UTC)
+## Resume here (25 December 2026, 22:42 UTC)
 
-- **State.** `main` is at merge batch 46 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 47 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have a first round; of Stage 4 task
@@ -19,32 +19,22 @@ Keep this file current: update it whenever the state changes, and push.
   open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
-  agent GF4 (since 21:43 UTC, resumed at 22:08 UTC after a restart of the container; brief
-  `drafts/briefs-2026-12-24/goal-free-5.md`, working copies in `drafts/task-klyubin/gf4/`): the
-  proof that the axioms with the mean of order `β` hold for no other metrics than `betweenPower β ζ
-  r`; by its progress file the theorem is proved, and it checks the files that depend on its
-  changes. Its files in the main checkout are `Trial/GoalFree/Mean*.lean` (not `MeanOrder.lean`),
-  and it may change `RegBasics`, `RegDraws`, `RegWords`, `RegCopies` and `RegLots` there. The helper
-  sessions A and B are idle. After a usage limit the container is new: the hourly scheduled task
-  "Wave 12 watchdog" (minute 3, three minutes after the resets at the full hour) starts the main
-  session again; it is to follow the minute of the resets if that moves.
-- **Next, in this order.** (1) What is left of ruling 122, for batch 47: merge GF4's result; then
-  put the theorem `family_iff` into `Trial/GoalFree/Family.lean`: the option axioms, some mean after
-  a lot that is seen, and `AxiomLotNoGain` hold exactly for `familyPower β ζ r`. It is finished in
-  `drafts/task-klyubin/wip/Family.lean`, with GF4's theorem as a hypothesis. In the same batch, two
-  new files in the main checkout (copies in `drafts/task-klyubin/wip/`), proved without `sorry`:
-  `Trial/GoalFree/RevealingPlay.lean` and `RevealingGame.lean`; the closed-loop capacity `empow` of
-  `RevealingGoals/` is `klyubin` of the play as a tree. Then the notes and registers, and Section 9
-  of the private paper (`drafts/paper-power/`). (2) The paper draft: the authors are open, and the
-  general readings of the axioms are to be entered. (3) The open points of the pool
-  (`notes/axiom-pool.md`, Section 9), and second rounds of the tasks 6.1 and 6.6 (their states in
-  `plan.md`). Without an owner: task 3.9; the eight claims at the end of the event with the repaired
-  axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of
-  `notes/constrained-rules.md`, last section; the open points of `drafts/task-births/REPORT.md` (the
-  mean per human and the critical level characterised); from S9A: exact beliefs for the Bayes
-  filter, and soundness of macro aspirations from a relation of two models; the points under "What
-  is left" in the notes of the Checkpoints 6 to 9. An objection of the user to a row of
-  `notes/definitions-settled.md` reopens its definition (ruling 117).
+  no agent at the moment (`w12status` lists them). The helper sessions A and B are idle. After a
+  usage limit the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3, three
+  minutes after the resets at the full hour) starts the main session again; it is to follow the
+  minute of the resets if that moves.
+- **Next, in this order.** (1) Section 9 of the private paper (`drafts/paper-power/`) follows batch
+  47: the family is characterised in Lean, and the capacity of the goal-revelation paper is linked;
+  then the new version goes to the user. (2) The eight claims at the end of the event with the
+  repaired axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8). (3) The paper draft: the authors
+  are open, and the general readings of the axioms are to be entered. (4) The open points of the
+  pool (`notes/axiom-pool.md`, Section 9), and second rounds of the tasks 6.1 and 6.6 (their states
+  in `plan.md`). Without an owner: task 3.9; the open items of `notes/constrained-rules.md`, last
+  section; the open points of `drafts/task-births/REPORT.md` (the mean per human and the critical
+  level characterised); from S9A: exact beliefs for the Bayes filter, and soundness of macro
+  aspirations from a relation of two models; the points under "What is left" in the notes of the
+  Checkpoints 6 to 9. An objection of the user to a row of `notes/definitions-settled.md` reopens
+  its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -81,7 +71,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 46 below.
+  of the merge batches 1 to 47 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -818,6 +808,14 @@ Keep this file current: update it whenever the state changes, and push.
   and `ζ` times the individual power is the greatest regularised empowerment over all changes of the
   chances, if each bit of change costs `ζ − 1 + 1/β` bits; and a price gives a metric that meets the
   shared axioms iff it is at least `ζ`. Private: `drafts/task-klyubin/`.
+- **Merge batch 47 (25 December, GATE-OK at 22:42 UTC): one list of axioms for the whole family.**
+  `Trial/GoalFree/` (plan tasks 3.8 (h) and 3.10; ruling 122; `notes/goal-free.md`, Sections 9 and
+  11). GF4 (`Mean*.lean` without `MeanOrder.lean`): with the mean of order `β` the axioms hold for
+  no other metric than `betweenPower β ζ r`. So one list of axioms holds exactly for the family from
+  the regularised empowerment to `ζ` times the individual power (`family_iff`). The main session
+  (`RevealingPlay.lean`, `RevealingGame.lean`): the capacity `empow` of the copied goal-revelation
+  development is Klyubin's empowerment of the whole play, so its chain of inequalities ends in the
+  metrics of this folder. Private: `drafts/task-klyubin/`.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

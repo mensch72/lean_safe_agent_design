@@ -5029,7 +5029,10 @@ family with one more number `β` in `(0, 1)`, the order of the mean after a lot 
 (`betweenPower β ζ r`; `notes/goal-free.md`, Section 9). It can be read as a price for luck: each
 metric of the family is the greatest regularised empowerment over all changed chances if a bit of
 change costs `ζ − 1 + 1/β` bits (`familyPower_bent`). Default for objection: the change is measured
-for each plan by the relative entropy of the new law to the true one.
+for each plan by the relative entropy of the new law to the true one. One list of axioms holds
+exactly for the family with its two ends (`family_iff`). The capacity in the Lean development of the
+goal-revelation paper is Klyubin's empowerment of the whole play (`empow_eq_klyubin`); the file with
+this theorem imports the copy `RevealingGoals/`, which stays unchanged.
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

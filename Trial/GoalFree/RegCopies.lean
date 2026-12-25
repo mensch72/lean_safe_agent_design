@@ -45,8 +45,9 @@ noncomputable def copiesProd (S : Situation) (g : S.Out → ℝ) : ∀ n, (copie
 * `S`: the situation (implicit)
 * `g`: the number of each outcome (implicit), with `h`: positive
 * `n`: how many rounds
+* `z`: the course
 
-The result is the inequality for each course. -/
+The result is the inequality. -/
 theorem copiesProd_pos {g : S.Out → ℝ} (h : ∀ y, 0 < g y) (n : ℕ) :
     ∀ z, 0 < copiesProd S g n z := by
   induction n with
@@ -77,8 +78,9 @@ theorem sum_copiesProd (g : S.Out → ℝ) (n : ℕ) :
 * `S`: the situation (implicit)
 * `g`, `g'`: the two numbers of each outcome
 * `n`: how many rounds
+* `z`: the course
 
-The result is the equation for each course. -/
+The result is the equation. -/
 theorem copiesProd_mul (g g' : S.Out → ℝ) (n : ℕ) : ∀ z,
     copiesProd S g n z * copiesProd S g' n z = copiesProd S (fun y => g y * g' y) n z := by
   induction n with
@@ -95,8 +97,9 @@ theorem copiesProd_mul (g g' : S.Out → ℝ) (n : ℕ) : ∀ z,
 * `g`: the number of each outcome (implicit), with `h`: positive
 * `e`: the exponent
 * `n`: how many rounds
+* `z`: the course
 
-The result is the equation for each course. -/
+The result is the equation. -/
 theorem copiesProd_rpow {g : S.Out → ℝ} (h : ∀ y, 0 < g y) (e : ℝ) (n : ℕ) : ∀ z,
     copiesProd S g n z ^ e = copiesProd S (fun y => g y ^ e) n z := by
   induction n with
@@ -110,8 +113,9 @@ theorem copiesProd_rpow {g : S.Out → ℝ} (h : ∀ y, 0 < g y) (e : ℝ) (n : 
 
 * `S`: the situation (implicit)
 * `n`: how many rounds
+* `z`: the course
 
-The result is the equation for each course. -/
+The result is the equation. -/
 theorem vol_copies (n : ℕ) : ∀ z, (copies S n).vol z = copiesProd S S.vol n z := by
   induction n with
   | zero => exact fun _ => rfl
@@ -122,8 +126,9 @@ theorem vol_copies (n : ℕ) : ∀ z, (copies S n).vol z = copiesProd S S.vol n 
 * `b`, `ρ`: the two numbers of the metric (implicit)
 * `S`: the situation (implicit), with `hS`: its laws
 * `n`: how many rounds
+* `z`: the course
 
-The result is the equation for each course. -/
+The result is the equation. -/
 theorem sureCount_copies (hS : S.Ok) (n : ℕ) : ∀ z,
     sureCount b ρ ((copies S n).vol z) ((copies S n).delay z)
       = copiesProd S (fun y => sureCount b ρ (S.vol y) (S.delay y)) n z := by
@@ -142,8 +147,9 @@ theorem sureCount_copies (hS : S.Ok) (n : ℕ) : ∀ z,
 * `S`: the situation (implicit)
 * `D`: a time (implicit), with `h`: no outcome of one round comes later
 * `n`: how many rounds
+* `z`: the course
 
-The result is the inequality for each course. -/
+The result is the inequality. -/
 theorem delay_copies_le {D : ℝ} (h : ∀ y, S.delay y ≤ D) (n : ℕ) :
     ∀ z, (copies S n).delay z ≤ n * D := by
   induction n with
@@ -198,6 +204,7 @@ theorem RegForm.abs_copies_le (h : RegForm X b ρ) (hS : S.Ok) :
 * `θ`: the exponent (implicit)
 * `B`: the bound (implicit), with `B0`: not negative, `h`: it holds for every plan
 * `n`: how many rounds
+* `i`: the plan for all rounds
 
 The result is the bound `B^n` for every plan of the copies; its reference is the product. -/
 theorem ratioMean_copies (hS : S.Ok) {g : S.Out → ℝ} (g0 : ∀ y, 0 < g y) {θ B : ℝ} (B0 : 0 ≤ B)

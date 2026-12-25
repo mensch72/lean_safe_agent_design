@@ -144,7 +144,15 @@ import Trial.GoalFree.Family
 import Trial.GoalFree.Floor
 import Trial.GoalFree.Guess
 import Trial.GoalFree.Information
+import Trial.GoalFree.MeanAbove
+import Trial.GoalFree.MeanBelow
+import Trial.GoalFree.MeanCentre
+import Trial.GoalFree.MeanCover
+import Trial.GoalFree.MeanLots
 import Trial.GoalFree.MeanOrder
+import Trial.GoalFree.MeanTypes
+import Trial.GoalFree.MeanUnique
+import Trial.GoalFree.MeanWords
 import Trial.GoalFree.Needed
 import Trial.GoalFree.NeededPlans
 import Trial.GoalFree.Options
@@ -166,6 +174,8 @@ import Trial.GoalFree.Regularised
 import Trial.GoalFree.RegularisedAxioms
 import Trial.GoalFree.RegularisedLots
 import Trial.GoalFree.RegularisedMore
+import Trial.GoalFree.RevealingGame
+import Trial.GoalFree.RevealingPlay
 import Trial.GoalFree.Revelation
 import Trial.GoalFree.Rounds
 import Trial.GoalFree.RoundsCapacity

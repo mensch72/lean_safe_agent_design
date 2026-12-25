@@ -20,6 +20,7 @@ This note compares the three by axioms that name no goal either.
 | `E` | none | six axioms; among them: after a lot that is seen, the bits are averaged | 7 |
 | `ζ I_h` | `ζ ≥ 1`, `r ≥ 0` | five axioms, and: after a lot that is seen, the number of options is the arithmetic mean | 9 |
 | `E^ζ` | `ζ ≥ 1`, `r ≥ 0` | the same five axioms, and: after a lot that is seen, it is the geometric mean | 9 |
+| the family from `E^ζ` to `ζ I_h` | `0 ≤ β ≤ 1`, `ζ ≥ 1`, `r ≥ 0` | the same five axioms, and: after a lot that is seen, some mean is taken; and to draw such a lot does not raise the metric on average | 9 |
 
 Here the number of options is `2^X` for a metric `X` in bits.
 
@@ -31,14 +32,16 @@ Here the number of options is `2^X` for a metric `X` in bits.
   with a small chance to miss it (Section 11).
 * `E` and `E^ζ` fail the axiom on a lot in the place of a choice, and so does every metric that puts
   all situations in the same order as one of them (Sections 6 and 9).
-* Between `E^ζ` and `ζ I_h` lies a family of metrics with one more number `β` between 0 and 1, the
-  order of the mean that is taken after a lot that is seen (Section 9).
+* The family from `E^ζ` to `ζ I_h` has one more number `β` between 0 and 1, the order of the mean
+  that is taken after a lot that is seen: `β = 0` gives `E^ζ` and `β = 1` gives `ζ I_h` (Section 9).
 * Each metric of this family is the greatest `E^ζ` over all worlds with other chances, if each bit
   of change costs `ζ − 1 + 1/β` bits. For `ζ I_h` this price is `ζ`, and at a lower one the axioms
   that they share fail (Section 9).
 * On the further axioms about volumes, delays and the number of plans, `I_h` and `E^ζ` agree for all
   numbers `ζ` and `r`. They differ where chance is averaged, and on a further plan that is for no
   outcome the surest way (Section 13).
+* The capacity in the paper of Ruiz-Serra, Gavenčiak and Heitzig (2026) on how a person's goal shows
+  in what they do is `E` of the whole play (Section 11).
 
 ## 2. Situations
 
@@ -242,8 +245,9 @@ asks for the mean of order `β` of the numbers of options after a lot that is se
 
 `2^(β X (lot γ S)) = ∑_c γ_c 2^(β X (S_c))`.
 
-One metric for each `ζ ≥ 1` and `r ≥ 0` meets it together with the five axioms
-(`betweenPower_axioms`). With `u_y = v_y^(1−ζ) e^(−ζ r d_y)`, `betweenPower β ζ r` is
+Together with the five axioms it holds exactly for `betweenPower β ζ r` with `ζ ≥ 1`, `r ≥ 0`
+(`betweenPower_axioms`, **`betweenPower_unique`**). With `u_y = v_y^(1−ζ) e^(−ζ r d_y)` this metric
+is
 
 `X = (1/β) log₂ max_p ∑_y u_y^β (∑_a p_a P(y | a)^((1 + (ζ−1) β)/(1 − β)))^(1 − β)`,
 
@@ -264,6 +268,8 @@ the greatest value over the laws `p` on the plans. These metrics lie between the
   `not_mean_of_bits`). Orders below 0 are excluded by `AxiomLotNoGain`: to draw a lot that is seen
   does not raise the metric on average, `∑_c γ_c X(S_c) ≤ X(lot γ S)` (`bits_or_mean`). The whole
   family meets it (`familyPower_axioms`).
+* **One list for all three numbers** (**`family_iff`**). So the five axioms, `AxiomSeenLot` and
+  `AxiomLotNoGain` hold exactly for `familyPower β ζ r` with `0 ≤ β ≤ 1`, `ζ ≥ 1` and `r ≥ 0`.
 * **An inequality is enough for `β = 1`** (`options_noGain_iff`). If in addition the *number of
   options* does not rise on average when a lot is drawn, `∑_c γ_c 2^(X(S_c)) ≤ 2^(X(lot γ S))`
   (`AxiomLotNoGainOptions`), then only `ζ · power ζ r` is left.
@@ -362,9 +368,23 @@ it, the same estimate gives a lower bound of `E^ζ`:
   mean chance to miss, with the outcomes weighted by `v_y^(1−ζ) e^(−ζ r d_y)`, and `Δ` is the
   greatest difference between the logarithms of two weights.
 
-These lower bounds need that every outcome is a goal. A high `E` alone says neither that the goals
-of a given person show in the outcome, nor that they are attained: see the constructions
-`CapSep.capacity_without_revelation` and `ScrGame.no_converse_game` in `RevealingGoals/`.
+**The play of the paper** (`RevealingPlay.lean`, `RevealingGame.lean`). In the paper a play has `T`
+rounds, and each act may depend on all acts and states before it. The capacity there, `empow κ s T`
+in `RevealingGoals/`, is the greatest directed information from the acts to the states over all ways
+to draw the acts at random. Here a play is one situation, whose plans are policies and whose
+outcomes are the courses of the states.
+
+* **`empow_eq_klyubin`.** The two agree: `empow κ s T` is `E` of that situation, for every channel
+  `κ`, first state `s` and number of rounds `T`. So it makes no difference whether each act is drawn
+  when it is due, or a plan for the whole play at the start.
+* **`game_chain`.** The chain of the paper therefore ends in the metrics of this note, for each of
+  its games with equally likely, disjoint goals: floor ≤ revelation ≤ directed information ≤ `E` of
+  the play ≤ `I_h` of the play for `ζ = 1`, `r = 0`, with every course of the states as a goal.
+
+The lower bounds of `E^ζ` above need that every outcome is a goal. A high `E` alone says neither
+that the goals of a given person show in the outcome, nor that they are attained: see the
+constructions `CapSep.capacity_without_revelation` and `ScrGame.no_converse_game` in
+`RevealingGoals/`.
 
 ## 12. What cannot be left out
 
@@ -463,6 +483,21 @@ monotone in `β` and bounded, both limits exist; the axioms carry over to them, 
 `β` becomes the one in bits or the arithmetic one; so each limit is a metric of the known form, and
 the sure outcomes fix its two numbers.
 
+**The mean of order `β` leaves only `betweenPower β ζ r`** (`Mean*.lean`). Sure outcomes fix `ζ` and
+`r`. Both halves hold up to a constant and a power of the number of levels or types; for `n` copies
+of a situation the main terms are `n`-th powers and these numbers grow in proportion to `n`, so the
+factors disappear.
+
+1. *Not more.* For a measure `g` on the outcomes, each plan sorts them into levels by
+   `P(y | a) / g_y`, up to the factor 2. To be told the level first is a lot that is seen; given the
+   level, the plan stays below a multiple of `g`, and public random numbers imitate it. The best `g`
+   comes from the first-order condition at a best law `p` (`exists_betweenFirst`).
+2. *Not less.* Sort the pairs of a plan and an outcome by chance and volume, up to the factor 2, and
+   by delay, up to the time 1. Disjoint sets of outcomes, each of which some plan hits evenly, serve
+   as the words of a code; the axioms bound how many there can be. Hölder's inequality turns this,
+   over the sizes 1, 2, 4, … of the sets, into a bound for the sum that defines the metric
+   (`cover_sum_le`).
+
 **The price for luck** (`Bent.lean`, `BetweenFirst.lean`, `BetweenBent.lean`). At a best law `p` no
 small step towards a single plan raises the sum. With `t = z / (1 − β)`, `B_y = ∑_a p_a P(y | a)^t`
 and `F` for the greatest sum this says that `∑_y u_y^β B_y^(−β) P(y | a)^t ≤ F` for every plan `a`,
@@ -477,6 +512,15 @@ numbers a free choice among about `2^(n E)` sure outcomes imitates `n` copies, u
 *Not less*: among the plans for `n` copies there are about `2^(n E)` whose outcomes are nearly never
 confused. For the regularised version each of these sure outcomes gets a volume and a delay that
 match the law of the plan on the `n` copies.
+
+**The capacity of the goal-revelation paper** (`RevealingPlay.lean`, `RevealingGame.lean`). The
+directed information of a policy is the mean of the logarithms of all chances of the channel along
+the play, plus the entropy of the course of the states (`dirInfo_roll`). The recursion of Section 10
+gives for each state and number of rounds a law `c` on the next state such that, for every act `a`,
+`D(P(· | a) ‖ c)` and the mean value of what follows add up to at most the value. Taken together
+these laws are a law on the courses. By Gibbs' inequality the entropy of the course is at most its
+cross entropy to that law, and then the bounds of all rounds add up to the value of the play. The
+policy that draws each act in the best way of the recursion attains this value.
 
 ## 15. Known quantities
 
@@ -504,13 +548,11 @@ match the law of the plan on the `n` copies.
 
 ## 16. Open
 
-* Whether the five axioms of Section 9 and `AxiomSeenLotMean β` hold for no other metrics than
-  `betweenPower β ζ r` with `ζ ≥ 1`, `r ≥ 0`: there is a proof by hand, and its Lean proof is in
-  work. For `β < 0` some metrics meet the six axioms, among them the capacities of order
-  `α = 1/(1 − β)` [by hand], but it is open whether there are others.
-* The closed-loop capacity of `RevealingGoals/` (`empow`, a greatest value over all ways to act that
-  may depend on the past) and `klyubin` of the play as one situation (a greatest value over laws on
-  whole policies) should agree; there is no theorem yet that links the two definitions.
+* For `β < 0` some metrics meet the five axioms of Section 9 and `AxiomSeenLotMean β`, among them
+  the capacities of order `α = 1/(1 − β)` [by hand]; it is open whether there are others.
+* The capabilities of `RevealingGoals/` are discounted up to the moment at which the goal is
+  certain, those of the published note up to the last waypoint of the goal. No theorem links the
+  two.
 * Infinitely many plans or outcomes.
 * The step from one person to several: the axioms of the published note on the sum over persons are
   treated in `notes/weighted-metric.md` and `notes/axiom-pool.md`, for any individual metric in

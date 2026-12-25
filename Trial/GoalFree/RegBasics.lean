@@ -16,8 +16,12 @@ First part of the proof that the axioms `RegAxioms` hold for no metric but `regK
 * `RegForm.le_logb`: no menu on given outcomes has more options than the free choice among these
   outcomes. `RegForm.le_of_delay`: a lower bound of the power, for all menus on given outcomes.
 
+None of these uses the mean after a seen lot, so they are proved for each metric with the shared
+axioms over whose choices the options add up (`SureForm X b ρ`, `exists_sureForm`). The metrics of
+`Between.lean` need them in this form (`MeanUnique.lean`).
+
 **Status**: proved with the standard axioms only; no `sorry`. New definitions: `RegForm`,
-`sureCount`, `Situation.withMenu`, devices of the proof.
+`SureForm`, `sureCount`, `Situation.withMenu`, devices of the proof.
 -/
 
 namespace SafeAgents
@@ -47,6 +51,35 @@ structure RegForm (X : Situation → ℝ) (b ρ : ℝ) : Prop where
   /-- the power of a sure outcome of volume `a` after the delay `δ` -/
   sure : ∀ {a δ : ℝ}, 0 < a → 0 ≤ δ → X (sure a δ) = -(b * Real.logb 2 a) - ρ * δ
 
+/-- **A metric with the shared axioms, over whose choices the options add up, and the two numbers
+that fix its values of sure outcomes.** This is what `RegForm` keeps if nothing is said about the
+mean after a seen lot; it also serves the metrics of `Between.lean`.
+
+* `X`: the metric
+* `b`: how much power falls if the volume of a sure outcome doubles
+* `ρ`: how much power falls for each unit of time that a sure outcome comes later
+
+The result is a proposition, the conjunction of the fields. -/
+structure SureForm (X : Situation → ℝ) (b ρ : ℝ) : Prop where
+  /-- the metric meets the four shared axioms -/
+  shared : AxiomsShared X
+  /-- over a choice the numbers of options add up -/
+  optionsAdd : AxiomOptionsAdd X
+  /-- more volume does not raise the power of a sure outcome -/
+  vol : 0 ≤ b
+  /-- a longer delay does not raise it -/
+  rate : 0 ≤ ρ
+  /-- the power of a sure outcome of volume `a` after the delay `δ` -/
+  sure : ∀ {a δ : ℝ}, 0 < a → 0 ≤ δ → X (sure a δ) = -(b * Real.logb 2 a) - ρ * δ
+
+/-- a metric on the list has this form.
+
+* `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
+
+The result is the property. -/
+theorem RegForm.sureForm (h : RegForm X b ρ) : SureForm X b ρ :=
+  ⟨h.onList.shared, h.onList.optionsAdd, h.vol, h.rate, h.sure⟩
+
 /-- a sure outcome of volume 2 has a power of at most 0: a seen lot between the volumes 2 (chance
 1/3) and 1/2 (chance 2/3) can be merged into one sure outcome of volume 1.
 
@@ -72,20 +105,30 @@ theorem sure_two_nonpos (hX : RegAxioms X) : X (sure 2 0) ≤ 0 := by
   rw [mul_one_div_cancel two_ne_zero, add_zero, s0] at e
   linarith
 
+/-- **the power of sure outcomes** under a metric with the shared axioms, over whose choices the
+options add up.
+
+* `X`: the metric (implicit), with `h`: it meets the shared axioms, `ho`: over a choice the options
+  add up, `h2`: a sure outcome of volume 2 has a power of at most 0
+
+The result is the existence of the two numbers. -/
+theorem exists_sureForm (h : AxiomsShared X) (ho : AxiomOptionsAdd X) (h2 : X (sure 2 0) ≤ 0) :
+    ∃ b ρ : ℝ, SureForm X b ρ := by
+  obtain ⟨ρ, r0, hρ⟩ := sure_delay h
+  refine ⟨-X (sure 2 0), ρ, h, ho, neg_nonneg.2 h2, r0, fun {a δ} ha hδ => ?_⟩
+  have e := sure_andThen h ha one_pos (le_refl 0) hδ
+  rw [mul_one, zero_add, sure_volume h h2 ha, hρ δ hδ] at e
+  rw [e]
+  ring
+
 /-- **the power of sure outcomes, under every metric on the list.**
 
 * `X`: the metric (implicit), with `hX`: it meets the axioms of the list
 
 The result is the existence of the two numbers. -/
-theorem exists_regForm (hX : RegAxioms X) : ∃ b ρ : ℝ, RegForm X b ρ := by
-  have h := hX.shared
-  have h2 := sure_two_nonpos hX
-  obtain ⟨ρ, r0, hρ⟩ := sure_delay h
-  refine ⟨-X (sure 2 0), ρ, hX, neg_nonneg.2 h2, r0, fun {a δ} ha hδ => ?_⟩
-  have e := sure_andThen h ha one_pos (le_refl 0) hδ
-  rw [mul_one, zero_add, sure_volume h h2 ha, hρ δ hδ] at e
-  rw [e]
-  ring
+theorem exists_regForm (hX : RegAxioms X) : ∃ b ρ : ℝ, RegForm X b ρ :=
+  let ⟨b, ρ, h⟩ := exists_sureForm hX.shared hX.optionsAdd (sure_two_nonpos hX)
+  ⟨b, ρ, hX, h.vol, h.rate, h.sure⟩
 
 /-! ### The number of options -/
 
@@ -124,12 +167,12 @@ theorem logb_sureCount {a : ℝ} (ha : 0 < a) (δ : ℝ) :
 
 /-- **`2^X` of a sure outcome.**
 
-* `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
+* `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form
 * `a`: the volume (implicit), with `ha`: positive
 * `δ`: the delay (implicit), with `hδ`: not negative
 
 The result is the equation. -/
-theorem RegForm.two_rpow_sure (h : RegForm X b ρ) {a δ : ℝ} (ha : 0 < a) (hδ : 0 ≤ δ) :
+theorem SureForm.two_rpow_sure (h : SureForm X b ρ) {a δ : ℝ} (ha : 0 < a) (hδ : 0 ≤ δ) :
     (2 : ℝ) ^ X (GoalFree.sure a δ) = sureCount b ρ a δ := by
   rw [h.sure ha hδ, ← logb_sureCount ha, Real.rpow_logb two_pos (by norm_num) (sureCount_pos ha δ)]
 
@@ -177,13 +220,13 @@ theorem sureCount_smul {a c : ℝ} (ha : 0 < a) (hc : 0 < c) (δ : ℝ) :
 
 /-- **a free choice among sure outcomes has as many options as they have together.**
 
-* `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
+* `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form
 * `ι`: the outcomes, finitely many and at least one
 * `a`: the volumes, positive
 * `δ`: the delays, not negative
 
 The result is the equation. -/
-theorem RegForm.two_rpow_pick (h : RegForm X b ρ) (ι : Type) [Finite ι] :
+theorem SureForm.two_rpow_pick (h : SureForm X b ρ) (ι : Type) [Finite ι] :
     ∀ [Fintype ι] [Nonempty ι] (a δ : ι → ℝ), (∀ i, 0 < a i) → (∀ i, 0 ≤ δ i) →
       (2 : ℝ) ^ X (pick ι a δ) = ∑ i, sureCount b ρ (a i) (δ i) := by
   refine Finite.induction_empty_option (P := fun ι => ∀ [Fintype ι] [Nonempty ι] (a δ : ι → ℝ),
@@ -192,12 +235,12 @@ theorem RegForm.two_rpow_pick (h : RegForm X b ρ) (ι : Type) [Finite ι] :
   · intro α β e ih _ _ a δ ha hδ
     let _ := Fintype.ofEquiv β e.symm
     have : Nonempty α := e.nonempty
-    rw [pick_equiv h.onList.shared e ha hδ, ih _ _ (fun i => ha (e i)) fun i => hδ (e i)]
+    rw [pick_equiv h.shared e ha hδ, ih _ _ (fun i => ha (e i)) fun i => hδ (e i)]
     exact Fintype.sum_equiv e _ _ fun _ => rfl
   · intro _ hn
     exact (not_nonempty_pempty hn).elim
   · intro α _ ih _ _ a δ ha hδ
-    have hX := h.onList.shared
+    have hX := h.shared
     rcases isEmpty_or_nonempty α with hα | hα
     · have e : Unit ≃ Option α := ⟨fun _ => none, fun _ => (), fun _ => rfl, fun x => by
         rcases x with _ | x
@@ -236,7 +279,7 @@ theorem RegForm.two_rpow_pick (h : RegForm X b ρ) (ι : Type) [Finite ι] :
           · exact (pickOne_law_ne (B := Option α) (hn i).symm).symm
           · exact (pickOne_law_ne (B := Option α) (hn y)).symm
           · exact (pickOne_law_self (B := Option α) _).symm
-      rw [s, h.onList.optionsAdd _ _ hp hs, h.two_rpow_sure (ha _) (hδ _),
+      rw [s, h.optionsAdd _ _ hp hs, h.two_rpow_sure (ha _) (hδ _),
         ih _ _ (fun i => ha _) fun i => hδ _]
       rw [Fintype.sum_equiv (Equiv.optionEquivSumPUnit α) _ (fun z : α ⊕ Unit =>
         sureCount b ρ (Sum.elim (fun i => a (some i)) (fun _ => a none) z)
@@ -245,28 +288,37 @@ theorem RegForm.two_rpow_pick (h : RegForm X b ρ) (ι : Type) [Finite ι] :
       · simp
       · rcases x with _ | x <;> rfl
 
-/-- **the free choice among `n` sure outcomes of volume 1 at once gives `log₂ n` bits**, under every
-metric on the list.
+/-- **the free choice among `n` sure outcomes of volume 1 at once gives `log₂ n` bits.**
 
-* `X`: the metric (implicit), with `hX`: it meets the axioms of the list
+* `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form
 * `B`: the outcomes, finitely many and at least one
 
 The result is the equation. -/
-theorem RegAxioms.freeChoice_eq (hX : RegAxioms X) (B : Type) [Fintype B] [Nonempty B] :
+theorem SureForm.freeChoice_eq (h : SureForm X b ρ) (B : Type) [Fintype B] [Nonempty B] :
     X (freeChoice B) = Real.logb 2 (Fintype.card B) := by
-  obtain ⟨b, ρ, h⟩ := exists_regForm hX
   have e : (2 : ℝ) ^ X (freeChoice B) = _ :=
     h.two_rpow_pick B (fun _ => 1) (fun _ => 0) (fun _ => one_pos) fun _ => le_rfl
   simp only [sureCount, Real.one_rpow, mul_zero, neg_zero, Real.rpow_zero, mul_one,
     Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at e
   rw [← e, Real.logb_rpow two_pos (by norm_num)]
 
-/-- the free choice between two sure outcomes of volume 1/2 has `1 + b` bits.
+/-- the same under every metric on the list.
 
-* `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
+* `X`: the metric (implicit), with `hX`: it meets the axioms of the list
+* `B`: the outcomes, finitely many and at least one
 
 The result is the equation. -/
-theorem RegForm.twoHalves_eq (h : RegForm X b ρ) : X twoHalves = 1 + b := by
+theorem RegAxioms.freeChoice_eq (hX : RegAxioms X) (B : Type) [Fintype B] [Nonempty B] :
+    X (freeChoice B) = Real.logb 2 (Fintype.card B) :=
+  let ⟨_, _, h⟩ := exists_regForm hX
+  h.sureForm.freeChoice_eq B
+
+/-- the free choice between two sure outcomes of volume 1/2 has `1 + b` bits.
+
+* `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form
+
+The result is the equation. -/
+theorem SureForm.twoHalves_eq (h : SureForm X b ρ) : X twoHalves = 1 + b := by
   have e : (2 : ℝ) ^ X twoHalves = _ := h.two_rpow_pick Bool (fun _ => 1 / 2) (fun _ => 0)
     (fun _ => half_pos one_pos) fun _ => le_rfl
   have e2 : ∑ _ : Bool, sureCount b ρ (1 / 2) 0 = 2 ^ (1 + b) := by
@@ -300,26 +352,26 @@ theorem Situation.Ok.withMenu {S : Situation} (hS : S.Ok) {M : Menu S.Out} (hM :
 /-- **no menu on given outcomes has more options than the free choice among these outcomes**: each
 law is a mixture of sure outcomes.
 
-* `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
+* `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form
 * `S`: the situation (implicit), with `hS`: its laws
 
 The result is the inequality; the right side does not depend on the menu. -/
-theorem RegForm.le_logb (h : RegForm X b ρ) {S : Situation} (hS : S.Ok) :
+theorem SureForm.le_logb (h : SureForm X b ρ) {S : Situation} (hS : S.Ok) :
     X S ≤ Real.logb 2 (∑ y, sureCount b ρ (S.vol y) (S.delay y)) := by
   have := nonempty_out hS.menu
   rw [← h.two_rpow_pick S.Out S.vol S.delay hS.vol hS.delay, Real.logb_rpow two_pos (by norm_num)]
-  exact h.onList.morePlans S.Out S.vol S.delay S.menu (pickOne S.Out) hS.vol hS.delay hS.menu
+  exact h.shared.morePlans S.Out S.vol S.delay S.menu (pickOne S.Out) hS.vol hS.delay hS.menu
     (pickOne_ok _).1 fun i => ⟨S.menu.law i, (hS.menu i).1, (hS.menu i).2, fun y =>
       (mix_pickOne (S.menu.law i) y).symm⟩
 
 /-- **a lower bound of power for all menus on given outcomes**: merge all outcomes into one.
 
-* `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
+* `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form
 * `S`: the situation (implicit), with `hS`: its laws
 * `D`: a time (implicit), with `hD`: no outcome comes later
 
 The result is the inequality; the left side does not depend on the menu. -/
-theorem RegForm.le_of_delay (h : RegForm X b ρ) {S : Situation} (hS : S.Ok) {D : ℝ}
+theorem SureForm.le_of_delay (h : SureForm X b ρ) {S : Situation} (hS : S.Ok) {D : ℝ}
     (hD : ∀ y, S.delay y ≤ D) : -(b * Real.logb 2 (∑ y, S.vol y)) - ρ * D ≤ X S := by
   obtain ⟨i⟩ := S.menu.ne
   have := nonempty_out hS.menu
@@ -327,9 +379,61 @@ theorem RegForm.le_of_delay (h : RegForm X b ρ) {S : Situation} (hS : S.Ok) {D 
   have v0 : 0 < ∑ y, S.vol y := Finset.sum_pos (fun y _ => hS.vol y) Finset.univ_nonempty
   have d0 : 0 ≤ D := (hS.delay y).trans (hD y)
   rw [← h.sure v0 d0]
-  refine le_of_merge h.onList.shared hS (ok_sure v0 d0) (fun _ => ())
+  refine le_of_merge h.shared hS (ok_sure v0 d0) (fun _ => ())
     (fun z => (sum_mergeBy_unit S.vol z).symm) hD fun _ => ⟨i, fun z => ?_⟩
   exact ((sum_mergeBy_unit (S.menu.law i) z).trans (hS.menu i).2).symm
+
+/-! ### The same for a metric on the list -/
+
+/-- `2^X` of a sure outcome (`SureForm.two_rpow_sure`).
+
+* `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
+* `a`: the volume (implicit), with `ha`: positive
+* `δ`: the delay (implicit), with `hδ`: not negative
+
+The result is the equation. -/
+theorem RegForm.two_rpow_sure (h : RegForm X b ρ) {a δ : ℝ} (ha : 0 < a) (hδ : 0 ≤ δ) :
+    (2 : ℝ) ^ X (GoalFree.sure a δ) = sureCount b ρ a δ := h.sureForm.two_rpow_sure ha hδ
+
+/-- the options of a free choice among sure outcomes (`SureForm.two_rpow_pick`).
+
+* `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
+* `ι`: the outcomes, finitely many and at least one
+* `a`: the volumes, with `ha`: positive
+* `δ`: the delays, with `hδ`: not negative
+
+The result is the equation. -/
+theorem RegForm.two_rpow_pick (h : RegForm X b ρ) (ι : Type) [Finite ι] [Fintype ι] [Nonempty ι]
+    (a δ : ι → ℝ) (ha : ∀ i, 0 < a i) (hδ : ∀ i, 0 ≤ δ i) :
+    (2 : ℝ) ^ X (pick ι a δ) = ∑ i, sureCount b ρ (a i) (δ i) :=
+  h.sureForm.two_rpow_pick ι a δ ha hδ
+
+/-- the free choice between two sure outcomes of volume 1/2 (`SureForm.twoHalves_eq`).
+
+* `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
+
+The result is the equation. -/
+theorem RegForm.twoHalves_eq (h : RegForm X b ρ) : X twoHalves = 1 + b := h.sureForm.twoHalves_eq
+
+/-- the upper bound for all menus on given outcomes (`SureForm.le_logb`).
+
+* `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
+* `S`: the situation (implicit), with `hS`: its laws
+
+The result is the inequality. -/
+theorem RegForm.le_logb (h : RegForm X b ρ) {S : Situation} (hS : S.Ok) :
+    X S ≤ Real.logb 2 (∑ y, sureCount b ρ (S.vol y) (S.delay y)) := h.sureForm.le_logb hS
+
+/-- the lower bound for all menus on given outcomes (`SureForm.le_of_delay`).
+
+* `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
+* `S`: the situation (implicit), with `hS`: its laws
+* `D`: a time (implicit), with `hD`: no outcome comes later
+
+The result is the inequality. -/
+theorem RegForm.le_of_delay (h : RegForm X b ρ) {S : Situation} (hS : S.Ok) {D : ℝ}
+    (hD : ∀ y, S.delay y ≤ D) : -(b * Real.logb 2 (∑ y, S.vol y)) - ρ * D ≤ X S :=
+  h.sureForm.le_of_delay hS hD
 
 end GoalFree
 

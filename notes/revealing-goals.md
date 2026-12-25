@@ -1,10 +1,11 @@
 # The goal-revelation paper and its Lean development: digest, and how it is taken over
 
-Status (3 December 2026): the copy is made (option (ii), the user's decision; plan task 3.10 (a));
-the bridge theorems of Section 3 are planned, and their statements go to the user first (plan task
-3.10 (b)). Source: Ruiz-Serra, Gavenčiak and Heitzig, "Goal Revelation as a Bridge Between
-Information-Theoretic Empowerment and Capability-Based Human Power" (arXiv:2611.07247; the draft of
-version 2, dated 23 November 2026, is in private storage), and the repository
+Status (25 December 2026): the copy is made (option (ii), the user's decision of 3 December; plan
+task 3.10 (a)); of the bridge theorems of Section 3 (plan task 3.10 (b)) the one for the capacity is
+proved in the trial, the others are planned. Source: Ruiz-Serra, Gavenčiak and Heitzig,
+"Goal Revelation as a Bridge Between Information-Theoretic Empowerment and Capability-Based Human
+Power" (arXiv:2611.07247; the draft of version 2, dated 23 November 2026, is in private storage),
+and the repository
 `RuizSerra/revealing-goals` (MIT licence; Lean 4.35.0, Mathlib v4.35.0, branch `lean-v2`, directory
 `lean/`, 18 files, about 6,500 lines, no `sorry`, standard axioms only according to its `audit.py`).
 The copy in this repository, `RevealingGoals/`, builds unchanged under Lean and Mathlib v4.36.0, and
@@ -50,8 +51,11 @@ all over ℝ.
    individual power of the published note and for `KlyubinEmpowerment`, without bounded rationality:
    the two differ by how they read chance, as expected here. Its Section 11 states the chain of the
    paper for situations: goals as disjoint sets of outcomes, any way to pursue them, the same floor,
-   and a lower bound of the entropy-regularised version of `KlyubinEmpowerment` by the individual
-   power (`Trial/GoalFree/Revelation.lean`, `Floor.lean`).
+   and a lower bound of the
+   entropy-regularised version of `KlyubinEmpowerment` by the individual power
+   (`Trial/GoalFree/Revelation.lean`, `Floor.lean`). The capacity `empow` of the copied library is
+   `KlyubinEmpowerment` of the whole play, taken as one situation (`empow_eq_klyubin`,
+   `Trial/GoalFree/RevealingGame.lean`), so the chain holds with it for every game of the paper.
 2. **Trajectory goals (G1, question B4, decision 10).** Definition 1 is a general GAC for goals
    that are sets of trajectories in a finite window, with the certificate time as the discount
    clock. It is a *candidate* (a row of the verdict matrix at step G1), not an axiom; but any
@@ -84,8 +88,8 @@ all over ℝ.
   `Game` structure of the copy. For one human, a Markov robot policy and first-outcome reach goals,
   the project's GAC (in `Power/Metrics`) equals `Game.capability` and IP equals their `indPower`;
   their chain then applies to the project's IP. Their `empow` is referred to as `KlyubinEmpowerment`
-  there. The copy and this bridge are the only places where a channel-capacity quantity is defined
-  or used (plan Section 2.4).
+  there. The copy, this bridge and, since ruling 121, the trial folder `Trial/GoalFree/` are the only
+  places where a channel-capacity quantity is defined or used (plan Section 2.4).
 - **When.** The bridge theorems: after the IP form is selected (Phase B of the IP level) and task
   3.8 (h) has begun; their statements go to the user first. They are not a criterion of Checkpoint
   3.

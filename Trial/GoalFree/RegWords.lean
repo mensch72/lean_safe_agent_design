@@ -18,6 +18,9 @@ and not late.
   a small volume, and one sure outcome for the rest (`partly_le`).
 * `RegForm.le_of_typical`: both together, for one situation.
 
+The comparison with the lot uses no mean after a seen lot, so it is proved for each metric of the
+form `SureForm X b ρ` (`SureForm.exists_wordLot`).
+
 **Status**: proved with the standard axioms only; no `sorry`; no new definition.
 -/
 
@@ -159,54 +162,57 @@ theorem RegForm.le_pick (h : RegForm X b ρ) {W : Type} [Fintype W] [Nonempty W]
   linarith
 
 open Classical in
-/-- **the power of a menu with a code whose words are read off good outcomes.**
+/-- **a menu with a code, compared with a seen lot between a free choice of a word and one sure
+outcome.** This uses no mean after a seen lot.
 
-* `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
+* `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: their form
 * `S`: the situation (implicit), with `hS`: its laws
 * `L`: the menu on its outcomes (implicit), with `hL`: probability laws
 * `W`: the words, finitely many and at least one (implicit)
 * `c`: the plan for each word (implicit)
 * `d`: the decoder (implicit)
-* `β`: the chance that a word is read wrongly (implicit), with `b0`, `b1`: positive and at most 1/2,
-  `hw`: each word is read correctly with a chance of at least `1 − β`
-* `t`: a threshold (implicit), with `t0`: positive
-* `δ`: a time (implicit), with `δ0`: not negative, `hg`: words are read only off outcomes with at
-  least `t` times their volume as chance, and not later than `δ`
+* `κ`: a chance (implicit), with `k0`, `k1`: strictly between 0 and 1, `hw`: each word is read
+  correctly with a chance of at least `κ`
+* `δ`: a time (implicit), with `δ0`: not negative, `hδ`: words are read only off outcomes that come
+  not later
 * `D`: a time (implicit), with `hD`: no outcome comes later
 
-The result is the inequality; the last summand on the right pays for the knowledge whether the word
-is right. -/
-theorem RegForm.words_le (h : RegForm X b ρ) (hS : S.Ok) {L : Menu S.Out} (hL : L.Ok) {W : Type}
-    [Fintype W] [Nonempty W] {c : W → L.Opt} {d : S.Out → Option W} {β : ℝ} (b0 : 0 < β)
-    (b1 : β ≤ 1 / 2) (hw : ∀ w, 1 - β ≤ ∑ y, if d y = some w then L.law (c w) y else 0)
-    {t δ D : ℝ} (t0 : 0 < t) (δ0 : 0 ≤ δ)
-    (hg : ∀ w y, d y = some w → t * S.vol y ≤ L.law (c w) y ∧ S.delay y ≤ δ)
+The result: there are the volume `a w` for each word, half the volume of its outcomes divided by
+`κ`, and the volume `R` of the rest, such that the lot which yields the choice among the words with
+the chance `κ` has at most the power of the menu and `1 + b`; the summand `1 + b` pays for the
+knowledge whether the word is right. -/
+theorem SureForm.exists_wordLot (h : SureForm X b ρ) (hS : S.Ok) {L : Menu S.Out} (hL : L.Ok)
+    {W : Type} [Fintype W] [Nonempty W] {c : W → L.Opt} {d : S.Out → Option W} {κ : ℝ}
+    (k0 : 0 < κ) (k1 : κ < 1) (hw : ∀ w, κ ≤ ∑ y, if d y = some w then L.law (c w) y else 0)
+    {δ D : ℝ} (δ0 : 0 ≤ δ) (hδ : ∀ w y, d y = some w → S.delay y ≤ δ)
     (hD : ∀ y, S.delay y ≤ D) :
-    (1 - β) * (Real.logb 2 (Fintype.card W) + b * Real.logb 2 t - ρ * δ)
-      - β * (b * Real.logb 2 ((∑ y, S.vol y) / β) + ρ * D) ≤ X (S.withMenu L) + (1 + b) := by
-  have b2 : 0 < 1 - β := by linarith
+    ∃ (a : W → ℝ) (R : ℝ), (∀ w, 0 < a w) ∧
+      (∀ w, κ * a w = ∑ y, if d y = some w then S.vol y / 2 else 0) ∧ 0 < R ∧
+        (1 - κ) * R ≤ ∑ y, S.vol y ∧ (pick W a fun _ => δ).Ok ∧ (GoalFree.sure R D).Ok ∧
+          X ((pick W a fun _ => δ).either κ (GoalFree.sure R D)) ≤ X (S.withMenu L) + (1 + b) := by
+  have k2 : 0 < 1 - κ := sub_pos.2 k1
   obtain ⟨y₀⟩ := nonempty_out hS.menu
   have D0 : 0 ≤ D := (hS.delay y₀).trans (hD y₀)
   obtain ⟨G, hG⟩ : ∃ G : W → ℝ, ∀ w, ∑ y, (if d y = some w then L.law (c w) y else 0) = G w :=
     ⟨_, fun _ => rfl⟩
-  have G1 : ∀ w, 1 - β ≤ G w := fun w => hG w ▸ hw w
-  have G0 : ∀ w, 0 < G w := fun w => b2.trans_le (G1 w)
-  -- the part of the chance that is told to be right: exactly `1 − β` for each word
+  have G1 : ∀ w, κ ≤ G w := fun w => hG w ▸ hw w
+  have G0 : ∀ w, 0 < G w := fun w => k0.trans_le (G1 w)
+  -- the part of the chance that is told to be right: exactly `κ` for each word
   obtain ⟨P, hP⟩ : ∃ P : W → S.Out → ℝ, ∀ w y,
-      P w y = (1 - β) / G w * if d y = some w then L.law (c w) y else 0 := ⟨_, fun _ _ => rfl⟩
+      P w y = κ / G w * if d y = some w then L.law (c w) y else 0 := ⟨_, fun _ _ => rfl⟩
   have P0 : ∀ w y, 0 ≤ P w y := fun w y => by
     rw [hP]
-    refine mul_nonneg (div_pos b2 (G0 w)).le ?_
+    refine mul_nonneg (div_pos k0 (G0 w)).le ?_
     split_ifs
     exacts [(hL _).1 y, le_rfl]
   have P1 : ∀ w y, P w y ≤ L.law (c w) y := fun w y => by
-    have r1 : (1 - β) / G w ≤ 1 := (div_le_one (G0 w)).2 (G1 w)
+    have r1 : κ / G w ≤ 1 := (div_le_one (G0 w)).2 (G1 w)
     rw [hP]
     split_ifs
     · exact mul_le_of_le_one_left ((hL _).1 y) r1
     · rw [mul_zero]
       exact (hL _).1 y
-  have P2 : ∀ w, ∑ y, P w y = 1 - β := fun w => by
+  have P2 : ∀ w, ∑ y, P w y = κ := fun w => by
     simp only [hP]
     rw [← Finset.mul_sum, hG, div_mul_cancel₀ _ (G0 w).ne']
   obtain ⟨M, hO, hf, ht⟩ : ∃ M : Menu (S.Out × Bool), M.Ok ∧ (forget M).Sub L ∧
@@ -222,10 +228,10 @@ theorem RegForm.words_le (h : RegForm X b ρ) (hS : S.Ok) {L : Menu S.Out} (hL :
     · show L.law (c w) y = ∑ b, cond b (P w y) (L.law (c w) y - P w y)
       rw [Fintype.sum_bool]
       exact (add_sub_cancel _ _).symm
-  have told := told_of h.onList.shared S.Out S.vol S.delay M hS.vol hS.delay hO
+  have told := told_of h.shared S.Out S.vol S.delay M hS.vol hS.delay hO
   rw [h.twoHalves_eq] at told
   have more : X ⟨S.Out, forget M, S.vol, S.delay⟩ ≤ X (S.withMenu L) :=
-    h.onList.morePlans S.Out S.vol S.delay _ _ hS.vol hS.delay (ok_forget hO) hL hf.within
+    h.shared.morePlans S.Out S.vol S.delay _ _ hS.vol hS.delay (ok_forget hO) hL hf.within
   have okT : (⟨S.Out × Bool, M, fun z => S.vol z.1 / 2, fun z => S.delay z.1⟩ : Situation).Ok :=
     ⟨hO, fun z => half_pos (hS.vol z.1), fun z => hS.delay z.1⟩
   obtain ⟨f, f0, f1⟩ : ∃ f : S.Out × Bool → W ⊕ Unit, (∀ y, f (y, false) = Sum.inr ()) ∧
@@ -257,16 +263,6 @@ theorem RegForm.words_le (h : RegForm X b ρ) (hS : S.Ok) {L : Menu S.Out} (hL :
       exacts [(half_pos (hS.vol y)).le, le_rfl]
     · rw [ite_eq_left hy]
       exact half_pos (hS.vol y)
-  have A2 : ∀ w, A (Sum.inl w) / (1 - β) ≤ 1 / t := fun w => by
-    have a : A (Sum.inl w) * (2 * t) ≤ 1 := by
-      rw [A1, ← (hL (c w)).2, Finset.sum_mul]
-      refine Finset.sum_le_sum fun y _ => ?_
-      split_ifs with hy
-      · linarith [(hg w y hy).1]
-      · rw [zero_mul]
-        exact (hL _).1 y
-    rw [div_le_div_iff₀ b2 t0]
-    nlinarith [mul_pos (A0 w) t0]
   have R0 : 0 < A (Sum.inr ()) := by
     rw [← hA]
     refine Finset.sum_pos' (fun z _ => mul_nonneg (half_pos (hS.vol z.1)).le
@@ -284,13 +280,13 @@ theorem RegForm.words_le (h : RegForm X b ρ) (hS : S.Ok) {L : Menu S.Out} (hL :
     rw [Fintype.sum_bool]
     linarith [mul_le_mul_of_nonneg_left (le (y, true)) v0,
       mul_le_mul_of_nonneg_left (le (y, false)) v0]
-  have okP : (pick W (fun w => A (Sum.inl w) / (1 - β)) fun _ => δ).Ok :=
-    ok_pick (fun w => div_pos (A0 w) b2) fun _ => δ0
-  have le1 := partly_le h.onList okT okP (c := 1 - β) (a := A (Sum.inr ()) / β) (D := D) b2
-    (by linarith) (div_pos R0 b0) D0 f
-    (fun w => (mul_div_cancel₀ _ b2.ne').trans (hA (Sum.inl w)).symm)
+  have okP : (pick W (fun w => A (Sum.inl w) / κ) fun _ => δ).Ok :=
+    ok_pick (fun w => div_pos (A0 w) k0) fun _ => δ0
+  have le1 := either_le h.shared okT okP (c := κ) (a := A (Sum.inr ()) / (1 - κ)) (D := D) k0 k1
+    (div_pos R0 k2) D0 f
+    (fun w => (mul_div_cancel₀ _ k0.ne').trans (hA (Sum.inl w)).symm)
     (by
-      rw [sub_sub_cancel, mul_div_cancel₀ _ b0.ne']
+      rw [mul_div_cancel₀ _ k2.ne']
       exact (hA (Sum.inr ())).symm)
     (by
       rintro ⟨y, _ | _⟩
@@ -299,11 +295,11 @@ theorem RegForm.words_le (h : RegForm X b ρ) (hS : S.Ok) {L : Menu S.Out} (hL :
       · rw [f1]
         cases hy : d y with
         | none => exact hD y
-        | some w => exact (hg w y hy).2)
+        | some w => exact hδ w y hy)
     fun (w : W) => by
       obtain ⟨j, hj⟩ := ht w
       refine ⟨j, fun (v : W) => ?_⟩
-      show ∑ z : S.Out × Bool, M.law j z * mergeBy f z (Sum.inl v) = (1 - β) * (pickOne W).law w v
+      show ∑ z : S.Out × Bool, M.law j z * mergeBy f z (Sum.inl v) = κ * (pickOne W).law w v
       rw [Fintype.sum_prod_type]
       simp only [Fintype.sum_bool, m0, m1, hj, mul_zero, add_zero]
       by_cases hv : v = w
@@ -318,14 +314,61 @@ theorem RegForm.words_le (h : RegForm X b ρ) (hS : S.Ok) {L : Menu S.Out} (hL :
         · have : d y ≠ some w := fun h' => hv (Option.some.inj (hy.symm.trans h'))
           rw [ite_eq_right this, mul_zero, zero_mul]
         · rw [ite_eq_right hy, mul_zero]
-  have le2 := h.le_pick (fun w => div_pos (A0 w) b2) t0 A2 δ0
-  have le3 : -(b * Real.logb 2 ((∑ y, S.vol y) / β)) - ρ * D
-      ≤ X (GoalFree.sure (A (Sum.inr ()) / β) D) := by
-    rw [h.sure (div_pos R0 b0) D0]
-    have := mul_le_mul_of_nonneg_left (Real.logb_le_logb_of_le one_lt_two (div_pos R0 b0)
-      (div_le_div_of_nonneg_right R1 b0.le)) h.vol
+  refine ⟨_, A (Sum.inr ()) / (1 - κ), fun w => div_pos (A0 w) k0,
+    fun w => (mul_div_cancel₀ _ k0.ne').trans (A1 w), div_pos R0 k2, ?_, okP,
+    ok_sure (div_pos R0 k2) D0, ?_⟩
+  · rw [mul_div_cancel₀ _ k2.ne']
+    exact R1
+  · exact le1.trans (told.trans (add_le_add_left more _))
+
+open Classical in
+/-- **the power of a menu with a code whose words are read off good outcomes.**
+
+* `X`, `b`, `ρ`: the metric and its two numbers (implicit), with `h`: it is on the list
+* `S`: the situation (implicit), with `hS`: its laws
+* `L`: the menu on its outcomes (implicit), with `hL`: probability laws
+* `W`: the words, finitely many and at least one (implicit)
+* `c`: the plan for each word (implicit)
+* `d`: the decoder (implicit)
+* `β`: the chance that a word is read wrongly (implicit), with `b0`, `b1`: positive and at most 1/2,
+  `hw`: each word is read correctly with a chance of at least `1 − β`
+* `t`: a threshold (implicit), with `t0`: positive
+* `δ`: a time (implicit), with `δ0`: not negative, `hg`: words are read only off outcomes with at
+  least `t` times their volume as chance, and not later than `δ`
+* `D`: a time (implicit), with `hD`: no outcome comes later
+
+The result is the inequality; the last summand on the right pays for the knowledge whether the word
+is right. -/
+theorem RegForm.words_le (h : RegForm X b ρ) (hS : S.Ok) {L : Menu S.Out} (hL : L.Ok) {W : Type}
+    [Fintype W] [Nonempty W] {c : W → L.Opt} {d : S.Out → Option W} {β : ℝ} (b0 : 0 < β)
+    (b1 : β ≤ 1 / 2) (hw : ∀ w, 1 - β ≤ ∑ y, if d y = some w then L.law (c w) y else 0)
+    {t δ D : ℝ} (t0 : 0 < t) (δ0 : 0 ≤ δ)
+    (hg : ∀ w y, d y = some w → t * S.vol y ≤ L.law (c w) y ∧ S.delay y ≤ δ)
+    (hD : ∀ y, S.delay y ≤ D) :
+    (1 - β) * (Real.logb 2 (Fintype.card W) + b * Real.logb 2 t - ρ * δ)
+      - β * (b * Real.logb 2 ((∑ y, S.vol y) / β) + ρ * D) ≤ X (S.withMenu L) + (1 + b) := by
+  have b2 : 0 < 1 - β := by linarith
+  have v0 : 0 ≤ ∑ y, S.vol y := Finset.sum_nonneg fun y _ => (hS.vol y).le
+  obtain ⟨a, R, a0, a1, R0, R1, okP, okR, le1⟩ := h.sureForm.exists_wordLot hS hL b2 (by linarith)
+    hw δ0 (fun w y hy => (hg w y hy).2) hD
+  rw [either_eq h.onList okP okR b2 (by linarith), sub_sub_cancel] at le1
+  rw [sub_sub_cancel] at R1
+  have a2 : ∀ w, a w ≤ 1 / t := fun w => by
+    have e : (1 - β) * a w * (2 * t) ≤ 1 := by
+      rw [a1, ← (hL (c w)).2, Finset.sum_mul]
+      refine Finset.sum_le_sum fun y _ => ?_
+      split_ifs with hy
+      · linarith [(hg w y hy).1]
+      · rw [zero_mul]
+        exact (hL _).1 y
+    rw [le_div_iff₀ t0]
+    nlinarith [mul_pos (a0 w) t0]
+  have le2 := h.le_pick a0 t0 a2 δ0
+  have le3 : -(b * Real.logb 2 ((∑ y, S.vol y) / β)) - ρ * D ≤ X (GoalFree.sure R D) := by
+    rw [h.sure R0 (show 0 ≤ D from okR.delay ())]
+    have := mul_le_mul_of_nonneg_left (Real.logb_le_logb_of_le one_lt_two R0
+      ((le_div_iff₀' b0).2 R1)) h.vol
     linarith
-  rw [sub_sub_cancel] at le1
   have le4 := mul_le_mul_of_nonneg_left le2 b2.le
   have le5 := mul_le_mul_of_nonneg_left le3 b0.le
   linarith

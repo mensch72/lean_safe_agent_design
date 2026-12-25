@@ -1,4 +1,5 @@
 import Trial.GoalFree.MeanOrder
+import Trial.GoalFree.MeanUnique
 
 /-!
 # One list of axioms for the whole family (trial, for review)
@@ -15,6 +16,7 @@ metric takes after a lot that is seen.
   (`AxiomLotNoGain`).
 * `bits_or_mean`: under these axioms the mean is the one in bits, or that of an order between 0 and
   1.
+* `family_iff`: the axioms hold exactly for the metrics of the family.
 * `family_numbers`: the metric fixes all three numbers.
 * `options_noGain_iff`: if the *number of options* does not rise on average when a lot is drawn,
   only `ζ` times the individual power is left.
@@ -271,6 +273,38 @@ theorem OptionAxioms.congr {Y : Situation → ℝ} (hY : OptionAxioms Y)
     exact hY.oneAfterOther S T hS hT
   · rw [h _ (hS.choice hT), h _ hS, h _ hT]
     exact hY.optionsAdd S T hS hT
+
+/-- **The list holds exactly for the family.** A metric meets the five option axioms, takes some
+mean after a lot that is seen, and does not rise on average when such a lot is drawn, if and only if
+it is a metric of the family, for some `β` between 0 and 1, `ζ ≥ 1` and `r ≥ 0`.
+
+* `X`: the metric
+
+The result is the equivalence. -/
+theorem family_iff (X : Situation → ℝ) :
+    (OptionAxioms X ∧ AxiomSeenLot X ∧ AxiomLotNoGain X) ↔
+      ∃ β ζ r : ℝ, 0 ≤ β ∧ β ≤ 1 ∧ 1 ≤ ζ ∧ 0 ≤ r ∧
+        ∀ S : Situation, S.Ok → X S = familyPower β ζ r S := by
+  constructor
+  · rintro ⟨hX, hs, hg⟩
+    rcases bits_or_mean hX hs hg with hb | ⟨β, h0, h1, hm⟩
+    · obtain ⟨ζ, r, hζ, hr, e⟩ := regKlyubin_unique
+        ⟨hX.unsteered, hX.morePlans, hX.oneAfterOther, hb, hX.optionsAdd⟩
+      exact ⟨0, ζ, r, le_rfl, zero_le_one, hζ, hr, by rwa [familyPower_zero]⟩
+    · rcases h1.eq_or_lt with rfl | h1
+      · obtain ⟨ζ, r, hζ, hr, e⟩ := (optionsMean_iff X).1 ⟨hX, fun C _ γ S hγ hγ1 hS => by
+          simpa only [one_mul] using hm C γ S hγ hγ1 hS⟩
+        exact ⟨1, ζ, r, zero_le_one, le_rfl, hζ, hr, by rwa [familyPower_one]⟩
+      · obtain ⟨ζ, r, hζ, hr, e⟩ := betweenPower_unique h0 h1 hX hm
+        exact ⟨β, ζ, r, h0.le, h1.le, hζ, hr, by rwa [familyPower_between h0 h1]⟩
+  · rintro ⟨β, ζ, r, h0, h1, hζ, hr, e⟩
+    obtain ⟨hY, ⟨φ, hφ, hl⟩, hg⟩ := familyPower_axioms h0 h1 hζ hr
+    refine ⟨hY.congr e, ⟨φ, hφ, fun C _ γ S hγ hγ1 hS => ?_⟩, fun C _ γ S hγ hγ1 hS => ?_⟩
+    · rw [e _ (ok_lot hγ hγ1 hS), hl C γ S hγ hγ1 hS]
+      exact Finset.sum_congr rfl fun c _ => by rw [e _ (hS c)]
+    · rw [e _ (ok_lot hγ hγ1 hS)]
+      refine le_trans (le_of_eq ?_) (hg C γ S hγ hγ1 hS)
+      exact Finset.sum_congr rfl fun c _ => by rw [e _ (hS c)]
 
 /-- **the metric fixes all three numbers.**
 
