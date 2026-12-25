@@ -10,8 +10,9 @@ and a profile of the closed movers that is a policy:
 * `unfold_marks`: for every node of the unfolding there is a partial history `s` such that the
   histories at the leaves below the node are exactly those outcomes of the tree that begin with
   `s`; all chance nodes of the unfolding have total weight one;
-* `nodeProb_unfold`: the probability of reaching the node (`nodeProb`) is then the probability,
-  in the closed model, of the set of histories that begin with `s`;
+* `nodeProb_eq_closedLike`: the probability of reaching the node (`nodeProb`) is the probability,
+  in the closed model, of every event that marks it, hence of the set of histories that begin
+  with `s`;
 * `nodeProb_treeView`: the same for the view from the start state;
 * `nodeProb_treeView_leavesBelow`: it is also the probability of the set of the histories at the
   leaves below the node.

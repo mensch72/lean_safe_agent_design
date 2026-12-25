@@ -432,6 +432,23 @@ theorem like_treeView (hG : G.WF) (hπ : π.IsPolicy) (x₀ : X) (Gr : Responsib
   like_unfold G opened π _ Gr ε σ τ hG hπ _ ρ [] x₀ fun h' hh' hn l hl =>
     (mem_occLabels G opened x₀ l).2 ⟨h', hh', hn, hl⟩
 
+/-- the same for one pure profile of all opened movers, whatever the group is.
+
+* `S`, `X`, `K`, `G`, `opened`, `π`, `ε`, `hG`, `hπ`, `x₀`, `Gr`, `ρ`: as in `like_treeView`
+* `κ`: the pure profile of the opened movers
+
+The result is `like (treeView G opened π x₀) (treeRes … ρ) = closedLike … κ ε ρ (rank x₀) [] x₀`
+for the library's `like` with the profile `κ` for the group and for the others. -/
+theorem like_treeView_profile (hG : G.WF) (hπ : π.IsPolicy) (x₀ : X)
+    (Gr : Responsibility.Group S.M)
+    (κ : Responsibility.Profile (treeSig S (occLabels G opened x₀))) (ρ : HistRes S X) :
+    Responsibility.like (treeOwner S (occLabels G opened x₀)) Gr ε κ κ (treeView G opened π x₀)
+        (treeRes G opened π (occLabels G opened x₀) (G.rank x₀) ρ [] x₀) =
+      closedLike G opened π (occLabels G opened x₀) κ ε ρ (G.rank x₀) [] x₀ := by
+  have h := like_treeView G opened π ε hG hπ x₀ Gr κ κ ρ
+  simp only [ite_self] at h
+  exact h
+
 end Like
 
 end SafeAgents.Resp
