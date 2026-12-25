@@ -328,7 +328,9 @@ end-to-end work packages that test the core one application at a time.
   the goal-revelation paper's Lean development, copied into this repository as the library
   `RevealingGoals`, defines that measure under its own name `empow`, and the comparison library
   `Bridges/RevealingGoals` refers to it as `KlyubinEmpowerment`. The framework's own libraries
-  define nothing of the channel-capacity literature.
+  define nothing of the channel-capacity literature. Second exception (ruling 121, 25 December
+  2026): for the axiomatic comparison of task 3.8 (h) the trial defines the measure, under the name
+  `klyubinEmpowerment`, in `Trial/Klyubin/`.
 
 ---
 
@@ -4879,10 +4881,11 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   on the kernel of one contribution (`Trial/Power/CountAct.lean`) and on trees whose actions have
   volumes (`CountActTree.lean`, `CountActLink.lean`); the definitions are for review.
   Open: G4, and G5 and G6 on models and with several robots.
-  (h) Later, not yet scheduled (the user, 3 December 2026): axioms that state properties of IP
-  directly, without reference to goals, to find which of them distinguish the power metrics from
-  metrics based on channel capacity, in particular `KlyubinEmpowerment`
-  (`notes/power-axiomatics.md`). The goal-revelation paper (Ruiz-Serra, Gavenčiak and Heitzig 2026)
+  (h) Started on 25 December 2026 (ruling 121; first asked for by the user on 3 December): axioms
+  that state properties of IP directly, on models and without reference to goals, to find which of
+  them distinguish the power metrics from metrics based on channel capacity, in particular
+  `KlyubinEmpowerment` (`notes/power-axiomatics.md`). Trial files `Trial/Klyubin/`, note
+  `notes/klyubin.md` (both to come). The goal-revelation paper (Ruiz-Serra, Gavenčiak and Heitzig 2026)
   proves a chain from a floor of IP through goal revelation to `KlyubinEmpowerment`, and its
   Propositions 2 and 3 are test cases for such axioms (`notes/revealing-goals.md`).
 

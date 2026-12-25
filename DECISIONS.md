@@ -3540,6 +3540,23 @@ Read as follows.
 * The verdicts are proved either way; an axiom that the note's metrics fail in every reading stays
   in the pool with that verdict.
 
+### Ruling 121. The comparison with metrics of channel capacity starts, and it is made on models
+
+Ruled on 25 December 2026, after the user had read the paper draft on the power metrics: "i think it
+is now time to also compare our candidates for I_h with klyubin-style channel capacity-based
+"empowerment" metrics E in an axiomatic way. go about that! the challenge is that E is not based on
+goal attainment capabilities but on mdps directly...".
+
+Read as follows.
+* This starts step (h) of plan task 3.8.
+* The axioms are stated for metrics that read a model itself: which law of the outcome belongs to
+  each plan of the person, and operations on models. No axiom of the comparison needs a goal. That
+  a metric reads a model only through the capabilities for goals is itself an axiom with a verdict.
+* For this comparison the trial may define the channel capacity. Its name stays
+  `KlyubinEmpowerment` (in Lean `klyubinEmpowerment`), never just "empowerment". The framework's own
+  definitions still use nothing of it (plan Section 2.4).
+* Both kinds of metric are compared by axioms, as in rulings 118 and 119: neither is called better.
+
 **Wave 11, S3SE round 9 (22 December 2026): split exposure and the end-state instant-path claim
 proved.** `SafeAgents/Power/Axioms/SMSplitExposure.lean` constructs an admissible unit-weight
 split at any absolute time `T`. It doubles old ranks, gives midpoint states odd intermediate
