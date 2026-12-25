@@ -12,8 +12,8 @@ particular the hypothesis `hC` of `ipPaperFormGenRel_of_forms` (capabilities in 
 
 The laws of the record do not suffice for `hC`: a cut clock of the finite family of waiting times
 stores its survival probability as a number of its own, and with a wrong number its discount weight
-exceeds 1.  So `hC` fails on `coverageRecDomain` too (`not_coverageRecDomain_cap_mem`); it holds with
-exact waits (`coverageExactDomain`, `paperGAC_mem_Icc`).
+exceeds 1.  So `hC` fails on `coverageRecDomain` too (`not_coverageRecDomain_cap_mem`); it holds
+with exact waits (`coverageExactDomain`, `paperGAC_mem_Icc`).
 -/
 
 namespace SafeAgents

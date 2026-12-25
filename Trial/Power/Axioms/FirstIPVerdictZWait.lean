@@ -13,10 +13,10 @@ contradict each other (`FindingI6DGenEmpty`), already on `coverageExactDomain`. 
 `AxiomI6DGenRel`, in `FirstTheoremIPZFaithful`.
 
 The instance (namespace `IPZJunk`): chance leads from `wait` to `root` in no time; at `root` the
-human's menu has the one action `true`, which leads to `hit`; the action `false`, outside the menu,
-leads back to `root`.  The human is relevant nowhere, and its conditioned policy gives `true` the
-weight `α` and `false` the weight `β`.  The capability of the goal `hit` is `α (1 + β)` at `root` and
-`α (1 + β + β² + β³)` at `wait`, for the rank 4 of `wait`.
+human's menu has the one action `true`, which leads to `hit`; the action `false`, outside the
+menu, leads back to `root`.  The human is relevant nowhere, and its conditioned policy gives `true`
+the weight `α` and `false` the weight `β`.  The capability of the goal `hit` is `α (1 + β)` at
+`root` and `α (1 + β + β² + β³)` at `wait`, for the rank 4 of `wait`.
 -/
 
 namespace SafeAgents
@@ -37,8 +37,8 @@ inductive St : Type
   | hit
   deriving DecidableEq
 
-/-- the signature: the human `false` and chance `true`, an event type of each, and the menu `true` at
-every event; the action `false` is on no menu.
+/-- the signature: the human `false` and chance `true`, an event type of each, and the menu `true`
+at every event; the action `false` is on no menu.
 
 It has no parameters; the result is the signature. -/
 abbrev sig : GameSig where
@@ -189,8 +189,8 @@ def step (α β : ℝ) (g : St → Bool) (v : St → ℝ) : St → ℝ
   | .root => α * (if g .hit then 1 else v .hit) + β * (if g .root then 1 else v .root)
   | .hit => 0
 
-/-- **The capability on the instance is the iterate of `step`** with as many steps as the rank of the
-state plus 1.
+/-- **The capability on the instance is the iterate of `step`** with as many steps as the rank of
+the state plus 1.
 
 * `dr`, `ω`: the discount of the robot and the rate of the humans
 * `α`, `β`: the weights of the conditioned policy
@@ -232,7 +232,8 @@ theorem cap_eq (dr : Discount ℝ) (ω α β : ℝ) (a : Bool) (x : St) :
       split_ifs <;> simp
     · simp [EventGameForm.moveLaw, world, pol, step, FinDist.pure, FinDist.bind, FinDist.map,
         FinDist.expect, FinDist.reweight, EventGameForm.isTerminal]
-      split_ifs <;> (simp; ring)
+      split_ifs <;> simp
+      ring
     · simp [EventGameForm.moveLaw, world, step, FinDist.zero, FinDist.bind, FinDist.map,
         FinDist.expect, FinDist.reweight, EventGameForm.isTerminal]
   rw [← hstep]
@@ -260,9 +261,9 @@ theorem cap_values (dr : Discount ℝ) (ω α β : ℝ) :
 end IPZJunk
 
 open IPZJunk in
-/-- **The separable form for the paper's capability excludes (I6-D)** on `coverageExactDomain`, hence
-on every larger domain [proved]: `AxiomI6D` and `IPSumFormGen` speak of every mover, and the laws of
-the record leave the conditioned policies of movers that are relevant nowhere free.
+/-- **The separable form for the paper's capability excludes (I6-D)** on `coverageExactDomain`,
+hence on every larger domain [proved]: `AxiomI6D` and `IPSumFormGen` speak of every mover, and the
+laws of the record leave the conditioned policies of movers that are relevant nowhere free.
 
 The instance: `IPZJunk.world` with the weights `(1/4, 1)` and `(3/4, 0)`.  At `root` the sums are
 `f (1/2) < f (3/4)`, at `wait` they are `f 1 + f 1 > f 1 + f (3/4)`; the wait takes no time.
