@@ -18,9 +18,10 @@ For `Trial.lean`: `import Trial.Levels.HierarchyWeight`, `import Trial.Levels.Hi
 - The two `sorry` statements left `Trial/Levels/Hierarchy.lean` (2738 lines before, 2659 now) for
   the two files above, under their original names. `Hierarchy.lean` points to the new files in its
   header and at the two places. Nothing else in the repository used the two statements.
-- **Rename**: `macroForm_weight'` (on `main` since batch 1) is now `macroForm_weight`. On `main` the
-  primed name occurs in `DECISIONS.md` (near line 3497), `HANDOVER.md` (82), `Trial/README.md`
-  (125) and `notes/two-level-models.md` (604). `macroForm_wf'` never reached `main`.
+- **Rename**: `macroForm_weight'` and `macroForm_wf'`, on `main` since batches 1 and 5, are now
+  `macroForm_weight` and `macroForm_wf`. The three files `Hierarchy*.lean` must be merged together
+  (`main` still has the two `sorry` statements under these names). On `main` the primed name occurs
+  in `DECISIONS.md` (3498), `HANDOVER.md` (86), `Trial/README.md` (134), `two-level-models.md` (604).
 ## Checks
 - Unchanged statements: the texts are equal up to white space, and Lean derives each original
   statement, in its original variable context, from the moved theorem (scratch file: 0 errors).
