@@ -4883,8 +4883,16 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   (`goalFree_iff`), also over several rounds (`goalFree_rounds`); none can be left out;
   `KlyubinEmpowerment` meets four and fails the fifth, "a fair lot in the place of the choice
   between two separate situations costs exactly one bit", and so does every metric that orders the
-  situations as it does (`not_lotLoss_of_order`); on eight more axioms the two differ. Open: the
-  axioms that hold exactly for `KlyubinEmpowerment`; its recursion over several rounds; infinitely
+  situations as it does (`not_lotLoss_of_order`); on nine more axioms the two differ. *Second round
+  (25 December 2026, ruling 122):* six axioms hold exactly for `KlyubinEmpowerment` (`klyubin_iff`).
+  Its entropy-regularised version `E^ζ` (`regKlyubin`, with volumes and delays) is at most `ζ` times
+  IP for every `ζ > 0` (`regKlyubin_le`), also over several rounds and with a discount for each
+  round (`roundsCapacity_le`), and the two are equal without chance. Five common axioms and the
+  arithmetic mean of the numbers of options `2^X` after a lot that is seen hold exactly for `ζ` times
+  IP (`optionsMean_iff`), with the geometric mean exactly for `E^ζ` (`regAxioms_iff`). How well the
+  outcome predicts a person's goal lies between a floor in terms of the chances to attain the goals
+  and `KlyubinEmpowerment` (`floor_le_goalInfo`, `goalInfo_le`), and `E^ζ` has a lower bound in terms
+  of IP (`regKlyubinEmpowerment_between`). Open: a family between `E^ζ` and `ζ` times IP; infinitely
   many plans or outcomes. The goal-revelation paper (Ruiz-Serra, Gavenčiak and Heitzig 2026)
   proves a chain from a floor of IP through goal revelation to `KlyubinEmpowerment`, and its
   Propositions 2 and 3 are test cases for such axioms (`notes/revealing-goals.md`).
@@ -5191,7 +5199,11 @@ user's choice among the candidates. Until then a formula appears here only as a 
   policy and first-outcome reach goals, the project's GAC and IP (as selected in Phase B) equal the
   paper's `Game.capability` and individual power, so that its chain (Fano floor ≤ goal revelation ≤
   directed information ≤ `KlyubinEmpowerment`) applies to the project's IP. Part (b) starts after
-  task 3.8 (h) has begun, with its statements put to the user first (rule 37).
+  task 3.8 (h) has begun, with its statements put to the user first (rule 37). *State (25 December
+  2026, the user's question of that day):* the chain is proved for situations, without a bridge to
+  the copied library, in `Trial/GoalFree/Revelation.lean` and `Floor.lean`, for the metrics of task
+  3.8 (h) (`notes/goal-free.md`, Section 11). Open: a theorem that links the copy's closed-loop
+  capacity `empow` with `klyubin` of a play, and its capabilities with the project's GAC.
 
 - 3.12 One list of axioms for the complete weighted metric (added 25 December 2026, on the user's
   question whether the weighted metric of the published note is characterised by formalised axioms;

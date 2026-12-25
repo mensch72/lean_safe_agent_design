@@ -5016,6 +5016,16 @@ value does not depend on how finely the outcomes are described; with all volumes
 formula of the paper. It is compared by axioms on situations, like the other metrics (Ruling 121),
 and gets a list of axioms of its own if there is one. Plan task 3.8 (h).
 
+**The entropy-regularised version and goal predictability (wave 12, 25 December 2026; ruling 122;
+plan tasks 3.8 (h) and 3.10; `notes/goal-free.md`, Sections 7 to 13).** Two lists of axioms on
+situations are one axiom apart: after a lot that is seen, the number of options `2^X` is the
+arithmetic mean for `ζ` times the individual power, and the geometric mean for the regularised
+version. The goal-revelation inequalities of Ruiz-Serra, Gavenčiak and Heitzig, proved by them in
+`RevealingGoals/`, are stated for situations too, on the user's question of 25 December ("did you
+also formalize the ruiz serra paper's inequalities?"). Defaults for objection: with volumes the
+residual entropy is taken relative to them, and the mean delay is charged at the rate `ζ r`; the
+goals are outcomes or disjoint sets of outcomes, equally likely.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

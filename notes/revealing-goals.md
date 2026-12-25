@@ -48,7 +48,10 @@ all over ℝ.
    model (bounded rationality), as the EMPO paper's Proposition 3 (`prop:klyubin`) suggests.
    *State (25 December 2026):* `notes/goal-free.md` has goal-free axioms with verdicts for the
    individual power of the published note and for `KlyubinEmpowerment`, without bounded rationality:
-   the two differ by how they read chance, as expected here.
+   the two differ by how they read chance, as expected here. Its Section 11 states the chain of the
+   paper for situations: goals as disjoint sets of outcomes, any way to pursue them, the same floor,
+   and a lower bound of the entropy-regularised version of `KlyubinEmpowerment` by the individual
+   power (`Trial/GoalFree/Revelation.lean`, `Floor.lean`).
 2. **Trajectory goals (G1, question B4, decision 10).** Definition 1 is a general GAC for goals
    that are sets of trajectories in a finite window, with the certificate time as the discount
    clock. It is a *candidate* (a row of the verdict matrix at step G1), not an axiom; but any

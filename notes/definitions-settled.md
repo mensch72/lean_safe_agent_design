@@ -373,7 +373,7 @@ An open point does not hold up work: the default is used, or the variants stand 
 
 ## 25. Power without goals
 
-Namespace `SafeAgents.GoalFree`, `Trial/GoalFree/`; plan task 3.8 (h), ruling 121; note
+Namespace `SafeAgents.GoalFree`, `Trial/GoalFree/`; plan task 3.8 (h), rulings 121 and 122; note
 `notes/goal-free.md`.
 
 | Definition | Meaning taken | Other readings |
@@ -386,3 +386,9 @@ Namespace `SafeAgents.GoalFree`, `Trial/GoalFree/`; plan task 3.8 (h), ruling 12
 | `GoalFree.AxiomSeenLot` | The mean is taken on some strictly increasing scale, one for all lots. | In bits (`GoalFree.AxiomSeenLotBits`). |
 | `GoalFree.courses` | The plans are the policies with a rule where to stop, the outcomes the courses of play up to the stop. | |
 | `GoalFree.klyubin` | The capacity of the channel from these plans to these outcomes. | Klyubin's own setting: sequences of acts chosen at the start, and the state at a fixed later time. |
+| `GoalFree.regKlyubin` | The residual entropy is taken relative to the volumes, and the mean delay is charged at the rate `ζ r`. | All outcomes alike, whatever their volumes (`GoalFree.regKlyubinEmpowerment`), which depends on how finely the outcomes are described (`GoalFree.not_unsteered_menuVersion`). |
+| `GoalFree.AxiomSeenLotOptions`, `GoalFree.AxiomSeenLotBits` | The mean after a lot that is seen: arithmetic or geometric, of the numbers of options `2^X`. | A mean of any order between the two. |
+| `GoalFree.TellsActs` | Every waypoint records the person's own act. | Landings only: then acts with the same landing count together. |
+| `GoalFree.roundsCapacity` | The play goes to its end; the discount applies once in each round to the value that follows. | With the option to stop at every place (`GoalFree.courses`); a discount inside the capabilities. |
+| `GoalFree.pursuit`, `GoalFree.goalInfo` | The goal is drawn first, then a plan, with chances that depend on the goal; the observer sees the outcome and no act that it does not record. | The observer sees the acts too: then each act is a part of the outcome. |
+| `GoalFree.missed` | Every outcome is a goal, drawn in proportion to its weight in the count, and pursued with the plan that is the surest for it. | |
