@@ -13,9 +13,14 @@ Done (compiled, committed):
   `withMind_reach_iff` (the memory is the fold of the update over the readings); the numbers
   `readingHistories_ncard_le` and `reachable_counts_ncard_le`.
 
-In progress: `CodeDepth.lean`.
+- `Trial/Mind/CodeDepth.lean` (new, no `sorry`): `NestLE` (nesting depth), `rankRec_eq_of_nestLE`
+  (the cut-off evaluation is exact), `nestLE_iff_cut` (the depth is sharp);
+  `wellNested_iff_nestLE_refersAfter` (well-founded order = finite nesting depth of every code);
+  the order by the horizon `nestLE_of_horizon`, met by `urnSpec_wellNested`; codes paired with a
+  state `CodeSpec.atState`, `wellNested_atState`, met by `selfModel_wellNested_atState`;
+  `selfModel_not_wellNested` (from its own start state the self-model contains itself).
 
-Next: `CodeDepth.lean` (nesting depth, the cut-off evaluation, the order by the horizon, codes
-paired with a state); `CodeInner.lean` (the linear value that reads inner values), with instances;
-`CodeFixedPoint.lean` (the separate, marked construction (c)), with the examples without a
+In progress: `CodeInner.lean` (the linear value that reads inner values), with instances.
+
+Next: `CodeFixedPoint.lean` (the separate, marked construction (c)), with the examples without a
 solution and with several; the agreement (d).
