@@ -3,9 +3,10 @@ import Trial.Levels.HierarchyWeight
 /-!
 # Trial: the macro form is well-formed (plan task 2.9, Stage 6; the test of L7)
 
-The proof of `macroForm_wf`, stated in `Trial/Levels/Hierarchy.lean`: the eliminated model is an
-event game form that meets every clause of `EventGameForm.WF`, under the hypotheses listed
-there (with `hlive`, without which the statement fails: `LiveExample.not_wf`).
+`macroForm_wf` with its proof: the eliminated model is an event game form that meets every
+clause of `EventGameForm.WF`, under the hypotheses of the statement (with `hlive`, without which
+it fails: `LiveExample.not_wf`).  The statement stood in `Trial/Levels/Hierarchy.lean` without a
+proof; it is here unchanged (large-file rule).
 
 * `elimKernelL_isProb`: the first-arrival law from a live state is a probability (the clause
   `land_prob`; induction on the fuel).
@@ -197,13 +198,13 @@ theorem macroForm_pre_charges (G : EventGameForm S X K D) (M : MacroSpec S X K X
     exact ⟨by simpa using ht, FinDist.Charges.of_pure h'⟩
 
 set_option linter.unusedSectionVars false in
-/-- **the macro form is well-formed** (the statement of `macroForm_wf` in
-`Trial/Levels/Hierarchy.lean`, proved): the fine form is well-formed, every refinement is a
-policy at its draws, every terminal fine state is retained, the cell weights of the coarse
-states that are not terminal are probabilities that charge only fine states that are not
-terminal, the menu of options is non-empty without repetitions, the deciding mover is a player,
-the coarse rank falls along the images of the charged exits, and the laws of waiting times are
-closed under concatenation and mixtures.  Without `hlive` the statement fails
+/-- **the macro form is well-formed** (the general statement of the test of L7; it stood in
+`Trial/Levels/Hierarchy.lean` without a proof and is unchanged): the fine form is well-formed,
+every refinement is a policy at its draws, every terminal fine state is retained, the cell
+weights of the coarse states that are not terminal are probabilities that charge only fine
+states that are not terminal, the menu of options is non-empty without repetitions, the deciding
+mover is a player, the coarse rank falls along the images of the charged exits, and the laws of
+waiting times are closed under concatenation and mixtures.  Without `hlive` the statement fails
 (`LiveExample.not_wf`).
 
 * `S`: the fine signature
@@ -234,7 +235,7 @@ closed under concatenation and mixtures.  Without `hlive` the statement fails
 * `hmix`: a mixture with probability weights of well-formed laws is well formed
 
 The result is `(G.macroForm M).WF`. -/
-theorem macroForm_wf' [IsStrictOrderedRing K] (G : EventGameForm S X K D)
+theorem macroForm_wf [IsStrictOrderedRing K] (G : EventGameForm S X K D)
     (M : MacroSpec S X K Xc C Bc O) (hG : G.WF)
     (hσ : ∀ o ∈ M.opts, (M.refine o).IsPolicyAtDraws G)
     (hterm : ∀ x, G.isTerminal x = true → M.term x = true)

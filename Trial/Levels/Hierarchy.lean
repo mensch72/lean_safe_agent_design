@@ -19,8 +19,10 @@ or a link (rulings 11, 13 to 16; Stage 6).
 * **Laws of waiting times of a stretch** (ruling 48): the class `WaitSummary` (concatenation and
   mixture), with the finite family `WaitLaw K` as an instance.
 * **The eliminated model as an event game form**: `EventGameForm.macroForm`, `condHold`,
-  `macroForm_step`, `EventGameForm.Summarises`, `macroForm_summarises`, `macroForm_weight`.
-* **Well-formedness of the macro form** (the test of L7): `macroForm_wf` (general statement),
+  `macroForm_step`, `EventGameForm.Summarises`, `macroForm_summarises`; `macroForm_weight` is
+  proved in `Trial/Levels/HierarchyWeight.lean`.
+* **Well-formedness of the macro form** (the test of L7): `macroForm_wf` (general statement,
+  proved in `Trial/Levels/HierarchyWF.lean`),
   `EventGameForm.wf_of_wfNoHoldB` and `macroForm_hold_wf` (the check by evaluation, split).
 * **The two paths at the level of forms**: `EventGameForm.lumpForm`, `OptionsReadCells`,
   `lumpForm_step`, `macro_lump_comm`.
@@ -1264,45 +1266,10 @@ theorem macroForm_summarises (G : EventGameForm S X K D) (M : MacroSpec S X K Xc
       fun y' hy' => hlump y hy y' hy', ← Meas.bind_eq_expect, Meas.bind_const, hmass y hy,
     one_smul]
 
-/-- **the weighted macro form**: for a weight of laws that is multiplicative under concatenation,
-linear under mixtures and one at no wait, and non-negative fine weights, the weighted closed
+/-! **The weighted macro form**, `macroForm_weight`: for a weight of laws that is multiplicative
+under concatenation and linear under mixtures, and non-negative fine weights, the weighted closed
 kernel of the macro form is the mixture of the lumped exit kernels of the weighted fine kernel.
-
-* `S`: the fine signature
-* `K`: the scalars
-* `D`: the laws of waiting times
-* `X`, `Xc`: the fine and the coarse states
-* `C`, `Bc`, `O`: the cells that end an option, the coarse information states and the options
-* `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
-  `[DecidableEq O]`: the division of the conditional laws, and the comparisons of the list copies
-* `[NoWait D]`, `[WaitSummary K D]`: the law of no wait, and the concatenation and mixture of laws
-* `[LinearOrder K]`, `[IsStrictOrderedRing K]`: an ordered field
-* `G`: the fine form
-* `M`: the data of the elimination
-* `δ`: the weight of a law of waiting time (the metric's discount)
-* `hcat`: `δ` is multiplicative under concatenation
-* `hmix`: `δ` is linear under mixtures
-* `hnone`: `δ noWait = 1`
-* `hnn`: the fine closed kernels of the options have no negative weight
-* `hμ`: the cell weights have no negative weight
-* `σc`: the coarse state policy
-* `xc`: the coarse state
-
-The result is the equation of the weighted closed kernel of the macro form at `xc` and the
-mixture of the lumped exit kernels of the weighted fine kernels. -/
-theorem macroForm_weight [LinearOrder K] [IsStrictOrderedRing K] (G : EventGameForm S X K D)
-    (M : MacroSpec S X K Xc C Bc O) (δ : D → K)
-    (hcat : ∀ a b, δ (WaitSummary.cat (K := K) a b) = δ a * δ b)
-    (hmix : ∀ d : FinDist K D, δ (WaitSummary.mix d) = d.expect δ)
-    (hnone : δ NoWait.noWait = 1)
-    (hnn : ∀ o x, (G.step (M.refine o) x).NonNeg) (hμ : ∀ xc, (M.μ xc).NonNeg)
-    (σc : StatePolicy (macroSig S M.who Bc O M.opts) Xc K) (xc : Xc) :
-    ((G.macroForm M).stepAt ((G.macroForm M).weight δ) σc xc).toFinsupp
-      = if M.termC xc then 0 else
-          Meas.bind (σc () xc).toFinsupp fun o => Meas.bind (M.μ xc).toFinsupp fun y =>
-            Meas.map M.p (exitKernel G.rank (G.stepAt (G.weight δ) (M.refine o)).toKern
-              M.cellOf M.term y) := by
-  sorry
+It is stated and proved in `Trial/Levels/HierarchyWeight.lean` (large-file rule). -/
 
 end MacroSummary
 
@@ -1393,57 +1360,11 @@ theorem macroForm_hold_wf [Enum Xc] (G : EventGameForm S X K D) (M : MacroSpec S
   simp only [List.all_eq_true, decide_eq_true_eq, Enum.forall_mem] at h
   exact h m.y m.a hm.2.1 m.dst
 
-/-- **the macro form is well-formed** (the general statement of the test of L7): the fine form
-is well-formed, every refinement is a policy at its draws, every terminal fine state is retained,
-the cell weights of the coarse states that are not terminal are probabilities that charge only
-fine states that are not terminal, the menu of options is non-empty without repetitions, the
-deciding mover is a player, the coarse rank falls along the images of the charged exits, and
-the laws of waiting times are closed under concatenation and mixtures.  Without `hlive` the
-statement fails (`LiveExample.not_wf`).
-
-* `S`: the fine signature
-* `X`: the fine states
-* `K`: the scalars
-* `D`: the laws of waiting times
-* `Xc`: the coarse states
-* `C`, `Bc`, `O`: the cells that end an option, the coarse information states and the options
-* `[Field K]`: the field of scalars, as in `macroForm`
-* `[LinearOrder K]`: the order of the weights
-* `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`, `[DecidableEq O]`: as in `macroForm`
-* `[NoWait D]`, `[WaitSummary K D]`: the law of no wait, and the concatenation and mixture
-* `[WaitWF D]`, `[DecidablePred (WaitWF.WF : D → Prop)]`: the well-formedness of laws, decidable
-* `[IsStrictOrderedRing K]`: with `[LinearOrder K]`, an ordered field
-* `G`: the fine form
-* `M`: the data of the elimination
-* `hG`: `G` is well formed
-* `hσ`: every refinement of a listed option is a policy at the draws of `G`
-* `hterm`: every terminal fine state ends an option (`M.term`)
-* `hμ`: the cell weight of every coarse state that is not terminal is a probability
-* `hlive`: those cell weights charge only fine states that are not terminal
-* `hopts`: the menu of options is not empty and has no repetitions
-* `hwho`: the deciding mover is a player
-* `hrank`: the coarse rank falls along the images of the charged exits
-* `hnone`: no wait is a well-formed law
-* `hcat`: concatenation keeps well-formedness
-* `hmix`: a mixture with probability weights of well-formed laws is well formed
-
-The result is `(G.macroForm M).WF`. -/
-theorem macroForm_wf [IsStrictOrderedRing K] (G : EventGameForm S X K D)
-    (M : MacroSpec S X K Xc C Bc O) (hG : G.WF)
-    (hσ : ∀ o ∈ M.opts, (M.refine o).IsPolicyAtDraws G)
-    (hterm : ∀ x, G.isTerminal x = true → M.term x = true)
-    (hμ : ∀ xc, M.termC xc = false → (M.μ xc).IsProb)
-    (hlive : ∀ xc y, M.termC xc = false → (M.μ xc).Charges y → G.isTerminal y = false)
-    (hopts : M.opts ≠ [] ∧ M.opts.Nodup) (hwho : S.kind M.who = Kind.player)
-    (hrank : ∀ xc o y x', M.termC xc = false → o ∈ M.opts → (M.μ xc).Charges y →
-      (exitKernelL G.rank (G.step (M.refine o)) M.cellOf M.term y).Charges x' →
-      M.rankC (M.p x') < M.rankC xc)
-    (hnone : WaitWF.WF (NoWait.noWait : D))
-    (hcat : ∀ a b : D, WaitWF.WF a → WaitWF.WF b → WaitWF.WF (WaitSummary.cat (K := K) a b))
-    (hmix : ∀ d : FinDist K D, d.IsProb → (∀ a, d.Charges a → WaitWF.WF a) →
-      WaitWF.WF (WaitSummary.mix d)) :
-    (G.macroForm M).WF := by
-  sorry
+/-! **The macro form is well-formed**, `macroForm_wf` (the general statement of the test of
+L7): under the hypotheses on the fine form, the refinements, the cell weights (with `hlive`:
+they charge only fine states that are not terminal; without it the statement fails,
+`LiveExample.not_wf`), the menu, the coarse rank and the laws of waiting times.  It is stated and
+proved in `Trial/Levels/HierarchyWF.lean` (large-file rule). -/
 
 end WFChecks
 
