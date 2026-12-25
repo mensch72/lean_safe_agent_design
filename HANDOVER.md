@@ -6,11 +6,10 @@ Keep this file current: update it whenever the state changes, and push.
 ## Resume here (25 December 2026, 13:51 UTC)
 
 - **State.** `main` is at merge batch 28 of wave 12 (GATE-OK, standard axioms only). The Stages 3
-  and 4 are complete: Checkpoint 3 (`checkpoints/CHECKPOINT-3.md`), audited in five passes, and
-  Checkpoint 4 (`checkpoints/CHECKPOINT-4.md`), audited in two; of Stage 4 task 4.2 is done for the
-  variants 0 to 4 and 4.4 for metrics that read a model at its waypoints. The claims audit for
-  Checkpoint 5 is done (`drafts/audit-5/`), its corrections and the note come next. The definitions
-  are in the trial, for review. Rulings of 25 December: 116 (decision 1), 117 (questions one at a
+  to 5 are complete: Checkpoint 3 (`checkpoints/CHECKPOINT-3.md`), audited in five passes,
+  Checkpoint 4 (`CHECKPOINT-4.md`), audited in two, and Checkpoint 5 (`CHECKPOINT-5.md`), audited in
+  one; of Stage 4 task 4.2 is done for the variants 0 to 4 and 4.4 for metrics that read a model at
+  its waypoints. The definitions are in the trial, for review. Rulings of 25 December: 116 (decision 1), 117 (questions one at a
   time, only what the main session cannot decide), 118 (no version of the robot's rule is singled
   out; versions are told apart by axioms), 119 (the code base recommends nothing on normative
   grounds, at most on technical ones; normative recommendations are reserved for papers). No
@@ -20,14 +19,14 @@ Keep this file current: update it whenever the state changes, and push.
   S6C (tasks 6.3 and 7.4, errors of discretised and truncated models; `Trial/Levels/Discrete*.lean`,
   `Trial/Measurable/Truncate*.lean`; `drafts/task-s6c/`). AU6 and S6B have delivered
   (`drafts/audit-5/REPORT.md`, `drafts/task-s6b/REPORT-round1.md`) and are retired. The main session
-  applies the corrections of the audit and writes the note of Checkpoint 5. The private paper draft
+  updates the published note and prepares the next tasks of Stages 6 to 8. The private paper draft
   has its second round (`drafts/paper-power/`, `REPORT-round2.md`). The helper sessions A and B are
   idle. After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog"
   (minute 3, three minutes after the resets at the full hour) starts the main session again; it is
   to follow the minute of the resets if that moves.
-- **Next, in this order.** The corrections of the claims audit (`drafts/audit-5/fix-1.py` to
-  `fix-7.py`) and the note of Checkpoint 5. The report of S6C: review, merge, notes. The scope
-  sentence of the published note (durations of any law are covered now). A third round of the
+- **Next, in this order.** The scope sentence of the published note (durations of any law are
+  covered now). The report of S6C: review, merge, notes. The next tasks of Stages 6 to 8. A third
+  round of the
   private paper draft (compile, cut). Without an owner: tasks 3.9, 6.6 and 8.1; the eight claims at
   the end of the event with the repaired axioms (`drafts/task-s3ti/REPORT-round1.md`, Section 8);
   the open items of `notes/constrained-rules.md`, Section 10; the open points of
@@ -677,6 +676,11 @@ Keep this file current: update it whenever the state changes, and push.
   levels in recursive form. S6B (tasks 6.4 and 6.5; `Trial/Levels/Bracket*.lean`, `Update*.lean`):
   brackets for optima taken state by state and for γ and μ, nested under refinement; replacing a
   kept input can lower a bound, accumulated inputs only narrow the bracket.
+- **Checkpoint 5 is closed (25 December).** The claims audit (AU6; about 525 claims, 51 findings,
+  none in a Lean statement; `drafts/audit-5/`) is applied, and the note is written
+  (`checkpoints/CHECKPOINT-5.md`). The hypothesis on references between model codes (register HX-4)
+  and the reading of beliefs after readings of probability zero (L9) are settled with defaults, for
+  objection (ruling 117).
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 
