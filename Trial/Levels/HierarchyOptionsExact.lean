@@ -3,8 +3,9 @@ import Trial.Levels.HierarchyOptionsValue
 /-!
 # Trial: the macro model is exact for policies over its options (plan task 6.2, Stage 6)
 
-* **The coarse kernel with inputs** in terms of the fine form: `macro_replKernel_toKern`; it obeys
-  the rank law when the macro form does: `macroInputs_rankDecreasing`.
+* **The coarse constant and kernel with inputs** in terms of the fine form: `macro_replConst`,
+  `macro_replKernel_toKern`; the kernel obeys the rank law when the macro form does:
+  `macroInputs_rankDecreasing`.
 * **The coarse value is the recursion over exits** at the retained states:
   `linValueRepl_macro_optionsValue`, under `InputsAgree`.
 * **The theorem**: `linValueRepl_macro_options`, coarse value with inputs = fine value of the
@@ -54,6 +55,50 @@ section Exactness
 
 variable {S : GameSig} {X K V Xc C Bc O : Type} [Field K] [DecidableEq K] [DecidableEq C]
   [DecidableEq Xc] [DecidableEq Bc] [DecidableEq O] [AddCommMonoid V] [Module K V]
+
+/-- **the coarse constant with the inputs, in terms of the fine form**: at a terminal coarse state
+the mean of the continuation over the cell weights, else the mean, over the option drawn and over
+the cell weights, of what the metric collects until the option ends.
+
+* `S`: the fine signature
+* `X`: the fine states
+* `K`, `V`: the scalars and the values
+* `Xc`, `C`, `Bc`, `O`: the coarse states, the cells that end an option, the coarse information
+  states and the options
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
+  `[DecidableEq O]`: as in `macroForm`
+* `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over `K`
+* `G`: the fine form
+* `M`: the data of the elimination
+* `w`: the weight of each fine move (the metric's discounting)
+* `cm`: the contribution of each fine move
+* `κ`: the factor of each fine move on the value of its landing state
+* `cont`: the continuation value at the terminal fine states
+* `σc`: the policy over options
+* `xc`: the coarse state
+
+The result is the equation of the constant and the two means. -/
+theorem macro_replConst (G : EventGameForm S X K) (M : MacroSpec S X K Xc C Bc O)
+    (w : Move S X → K) (cm : Move S X → V) (κ : Move S X → K) (cont : X → V)
+    (σc : StatePolicy (macroSig S M.who Bc O M.opts) Xc K) (xc : Xc) :
+    (G.macroForm M).replConst (fun _ => 1) (macroInputs G M w cm κ cont) σc (fun _ => 0) xc
+      = if M.termC xc then (M.μ xc).expect cont else (show FinDist K O from σc () xc).expect
+          fun o => (M.μ xc).expect fun y => elimConst G.rank
+            (G.linConst (M.refine o) (fun m => w m • cm m) cont)
+            (G.linKernel (M.refine o) fun m => w m * κ m).toKern (exitSet M.cellOf M.term y) y := by
+  by_cases ht : M.termC xc = true
+  · have hpc : (G.macroForm M).pre xc = FinDist.zero := by simp [EventGameForm.macroForm, ht]
+    rw [EventGameForm.replConst, EventGameForm.isTerminal, hpc, ite_eq_left ht,
+      FinDist.expect_zero, add_zero]
+    rfl
+  · have hf : M.termC xc = false := by simpa using ht
+    have hpc : (G.macroForm M).pre xc
+        = FinDist.pure (α := (macroSig S M.who Bc O M.opts).E × Xc) ((), xc) := by
+      simp [EventGameForm.macroForm, hf]
+    rw [EventGameForm.replConst, EventGameForm.isTerminal, hpc, ite_eq_right ht,
+      FinDist.expect_pure]
+    refine (zero_add _).trans (FinDist.expect_congr _ _ _ fun o _ _ => ?_)
+    simp [EventGameForm.stepWith, macroInputs, FinDist.expect]
 
 /-- **the coarse kernel with the inputs, in terms of the fine form**: 0 at a terminal coarse
 state, else the mixture, over the option drawn and over the cell weights, of the images of the
@@ -199,22 +244,12 @@ theorem linValueRepl_macro_optionsValue (G : EventGameForm S X K)
   | _ n ih =>
     have hcst : (G.macroForm M).replConst (fun _ => 1) (macroInputs G M w cm κ cont) σc
         (fun _ => 0) (M.p y) = optionsConst G M w cm κ cont (σc ()) y := by
+      rw [macro_replConst, hI.term y hy]
       unfold optionsConst
-      by_cases ht : G.isTerminal y = true
-      · have hpc : (G.macroForm M).pre (M.p y) = FinDist.zero := by
-          simp [EventGameForm.macroForm, hI.term y hy, ht]
-        rw [EventGameForm.replConst, EventGameForm.isTerminal, hpc, ite_eq_left ht,
-          FinDist.expect_zero, add_zero]
-        exact hI.bound y hy ht
-      · have hf : G.isTerminal y = false := by simpa using ht
-        have hpc : (G.macroForm M).pre (M.p y)
-            = FinDist.pure (α := (macroSig S M.who Bc O M.opts).E × Xc) ((), M.p y) := by
-          simp [EventGameForm.macroForm, hI.term y hy, hf]
-        rw [EventGameForm.replConst, EventGameForm.isTerminal, hpc, ite_eq_right ht,
-          FinDist.expect_pure]
-        refine (zero_add _).trans (FinDist.expect_congr _ _ _ fun o ho hne => ?_)
-        rw [← hI.const y hy hf o.1 (hσc _ o.1 ⟨o.2, ho, hne⟩)]
-        simp [EventGameForm.stepWith, macroInputs, FinDist.expect]
+      split_ifs with ht
+      · exact hI.bound y hy ht
+      · exact FinDist.expect_congr _ _ _ fun o ho hne => hI.const y hy (by simpa using ht) o.1
+          (hσc _ o.1 ⟨o.2, ho, hne⟩)
     have hker : ((G.macroForm M).replKernel (fun _ => 1) (macroInputs G M w cm κ cont) σc
         (fun _ => 1)).toKern (M.p y) = Meas.map M.p (optionsKernel G M w κ (σc ()) y) := by
       rw [macro_replKernel_toKern, hI.term y hy]
@@ -280,7 +315,8 @@ theorem linValueRepl_macro_options (G : EventGameForm S X K) (M : MacroSpec S X 
           (y, none) := by
   rw [linValueRepl_macro_optionsValue G M w cm κ cont σc hG hopt (fun xc o ho => hσc () xc o ho)
     hGc ret hI y hy]
-  exact (linValue_optionForm G M knows hG hopt σc (fun xc o ho => hσc () xc o ho) w cm κ cont y).1.symm
+  exact (linValue_optionForm G M knows hG hopt σc (fun xc o ho => hσc () xc o ho) w cm κ cont
+    y).1.symm
 
 end Exactness
 

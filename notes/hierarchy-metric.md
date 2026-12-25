@@ -1,118 +1,159 @@
 # The candidate metric on a hierarchy of models, in Lean (trial, for review)
 
-Written 24 December 2026 (wave 12). Source: the public note "A candidate power metric for a
-hierarchy of models" (21 December 2026), called "the note" below. This file says how the trial
-files `Trial/Power/Compound*.lean` render the note's objects, what is proved about them, and what
-is not yet defined. Nothing here is adopted (ruling 109): the count is a candidate, and the
-note's axioms (H1) to (H4) and (GR) are to stand beside it as predicates. Tags: **[Lean]** proved
+Written 24 December 2026, extended 25 December 2026 (wave 12, rounds 1 and 2). Source: the public
+note "A candidate power metric for a hierarchy of models" (21 December 2026), called "the note"
+below. This file says how the trial files `Trial/Power/Compound*.lean` render the note's objects,
+what is proved about them, and what is not yet defined. Nothing here is adopted (ruling 109): the
+metric is a candidate, and the note's axioms stand beside it as predicates. Tags: **[Lean]** proved
 in Lean with the standard axioms, **[by hand]**, **[open]**.
 
-## 1. The definitions (for review, plan rule 37)
+## 1. The count (`Compound.lean`; for review, plan rule 37)
 
-All in `Trial/Power/Compound.lean`, except the reading of a Round model, which is in
-`Trial/Power/CompoundSingle.lean` and described in Section 2.
+* **A model, as far as the metric reads it**: `WayModel K D H A Ar X`. The terminal states; the
+  weights `Ψ` (`stateW`) and `Ψ_h` (`actW`; not acting is `none`, with the weight 1); the waypoints
+  `(a, x′)` of each human (`ways`); the law of the duration of a move that ends at the waypoint
+  aimed at (`aimLaw`); the menu of the robot (`robotMenu`); the law of duration and landing under
+  `π⁰_H` (`moveLaw`, and `moveLawOf` given the robot's action); a rank. `WayModel.Absent M h`: the
+  player `h` does not appear in `M` (no action, all landings, and the aim changes nothing).
+* **`Ψ_h(y) = Ψ_h(a) Ψ(x′)`**: `WayModel.wayW`. **`q_h(y ∣ x)`**: `WayModel.aimQ disc`, the
+  expectation of the discount `disc` of the duration under `aimLaw`.
+* **The term of a waypoint**: `WayModel.wayTerm term p₀ disc`, with `term` a parameter:
+  `termReal ζ w q = w^(1−ζ) q^ζ` over ℝ, `powContribution n w q = w (q/w)^n` over a field
+  (`Trial/Power/TrajCount.lean`). `Hierarchy.count` is the metric of the note only for a term with
+  `term (w r) (q r) = r term(w, q)` (`TermSplits`); both terms have this property [Lean].
+* **`V_h` on one model**: `WayModel.count`, the core's `linSolve` with the constant `V̄_h` at the
+  terminal states and 1 elsewhere.
+* **The hierarchy**: `Hierarchy K D H A Ar ι St`. A model per node; `root`, `parent`, `depth`;
+  `enter i x` names the child that refines the stretch starting at `x`, with its entry law;
+  `exit c e` is the exit law; `humans` is `ω_h`; a rank on the situations. A situation (`Sit`) is
+  the list of the states on the chain, finest first.
+* **Hand-overs**: `Hierarchy.hand` (one step), `Hierarchy.settle` (the law `R(s′ ∣ s, x′)`),
+  `Hierarchy.atEdge` (the edge).
+* **`V_h` on situations**: `Hierarchy.count`. A situation that is not settled has the constant 0
+  and the hand-over as its kernel; the edge has `V̄_h`; every other settled situation has 1 and the
+  moves of the finest model.
 
-* **A model, as far as the metric reads it**: `WayModel K D H A Ar X`. The terminal states;
-  the weights `Ψ` (`stateW`) and `Ψ_h` (`actW`; not acting is `none`, with the weight 1); the
-  waypoints `(a, x′)` of each human (`ways`); the law of the duration of a move that ends at the
-  waypoint aimed at (`aimLaw`); the law of duration and landing under `π⁰_H` (`moveLaw`, and
-  `moveLawOf` given the robot's action); a rank.
-* **`Ψ_h(y) = Ψ_h(a) Ψ(x′)`**: `WayModel.wayW`.
-* **`q_h(y ∣ x)`**: `WayModel.aimQ disc`, the expectation of the discount `disc` of the duration
-  under `aimLaw`. The discount is a parameter of the metric, not a part of the model (the ruling
-  of 3 December 2026).
-* **`(Ψ_h(y)/p₀)^(1−ζ) q^ζ`**: `WayModel.wayTerm term p₀ disc`. The term is a parameter:
-  `termReal ζ w q = w^(1−ζ) q^ζ` over ℝ, `termNat n w q = w (q/w)^n` over a field (the exact
-  layer).
-* **`V_h` on one model**: `WayModel.count`, the core's `linSolve` with the constant `V̄_h` at
-  the terminal states and 1 elsewhere; `WayModel.RankLaw` says that moves lower the rank.
-* **The hierarchy**: `Hierarchy K D H A Ar ι St`. A model per node `i : ι`; `root`, `parent`
-  (the root is its own parent), `depth`; `enter i x` names the child that refines the stretch
-  starting at `x`, with its entry law; `exit c e` is the exit law `ε_c(· ∣ e)`; `humans` is
-  `ω_h`; a rank on the situations. `Hierarchy.IsTree` holds the laws of the tree.
-* **A situation**: `Sit ι St`, the list of the states on the chain, finest first;
-  `Hierarchy.IsSit` picks the chains from the root.
-* **A hand-over**: `Hierarchy.hand`, one step: at an exit the chain is shortened and the
-  parent's state is drawn anew (`exitStep`), at the start of a refined stretch it is extended
-  (`enterStep`); `none` at a settled situation.
-* **`R(s′ ∣ s, x′)`**: `Hierarchy.settle`, hand-overs repeated until the situation is settled,
-  by the core's `rankFix`; for a move from `⟨i, x⟩ :: up` that lands at `x′`, `R` is
-  `settle (⟨i, x′⟩ :: up)`.
-* **The edge**: `Hierarchy.atEdge`, the settled situations whose finest state is terminal.
-* **`V_h` on situations**: `Hierarchy.count`, `linSolve` on all situations. A situation that is
-  not settled has the constant 0 and the hand-over as its kernel (no goal is added, no factor);
-  the edge has `V̄_h`; every other settled situation has 1 and the moves of the finest model.
-  `HandLaw` and `WayLaw` say that hand-overs and moves lower the rank.
-* **A hierarchy of one model**: `Hierarchy.single`, with the edge data `Hierarchy.singleBar`.
+**Scope, and readings that depart from the letter of the note or add to it.**
 
-**Readings that depart from the letter of the note, or add to it.**
+1. *Acyclic models only.* A rank that every hand-over and every move lowers is a hypothesis
+   (`HandLaw`, `WayLaw`, `RankLaw`). The note sums over itineraries of any length, so states may
+   recur there. Then the sum is the solution of the linear system only if it is finite: one state
+   with two loops of capability 9/10 and `ζ = 2` has an infinite sum, while the system has the
+   solution −50/31 [by hand].
+2. *Laws with finite support.* An exponential duration is no model here. Nothing normalises a law;
+   that entry and exit laws are probabilities is part of `Hierarchy.Sound`.
+3. *What a waypoint of the compound model is.* The note's equation sums over the landing `x′` of
+   the finest model and the settled situation `s′`, its text says `(a, s′)`. Both readings are
+   defined and none is chosen: `Hierarchy.count` with the waypoints `(a, x′, s′)` (`count_split`),
+   and `Hierarchy.mergedCount` with `(a, s′)`, where the volumes and the probabilities of the
+   landings that lead to `s′` add up (`CompoundMerge.lean`). For `ζ ≥ 1` the second is at most the
+   first (`mergedCount_le_count`) [Lean]. Example [by hand]: under `a` the exits `e₁` (9/10) and
+   `e₂` (1/10), both to `T`, all weights 1, `ζ = 2`: 91/50 against 3/2.
+4. *The starts of stretches.* `IsSit` asks that the coarse state starts the stretch that the next
+   model refines; the note says that it lies in it. This matters only for a situation that is
+   observed in the middle of a coarse move.
+5. *Hand-overs are steps of the linear system*, so the count is defined at every situation; the
+   note's equation with `R` is then a theorem (`count_handover`).
+6. *One type of actions and one set of player labels for all models*; the edge data are a function
+   of the situation, read at the edge only.
 
-1. *The landing is part of the waypoint of the compound model.* The note's equation sums over
-   the landings `x′` of the finest model and then over the settled situations `s′`; two exits
-   that lead to the same state of the parent are two waypoints. `Hierarchy.count` follows the
-   equation, so a waypoint of the compound model is `(a, x′, s′)`, not `(a, s′)`.
-2. *Hand-overs are steps of the linear system.* The count is defined on every situation, settled
-   or not; at a situation that is not settled it is the expectation under the hand-over. The
-   note's equation with `R` is then a theorem (`count_handover`), not the definition.
-3. *The rank of the compound model is a datum.* `Hierarchy.rank` with the laws `HandLaw` and
-   `WayLaw` witnesses that the compound model is acyclic, as `rank` does for a Round form. A
-   rank derived from the ranks of the models (lexicographic along the chain) is [open].
-4. *One type of actions and one set of player labels for all models.* A player absent from a
-   model has waypoints with the action `none` there.
-5. *The edge data are a function of the situation* (`Vbar : H → Sit ι St → K`), read at the edge
-   only.
+## 2. The metric in bits (`CompoundMetric.lean`; for review)
 
-## 2. What is proved [Lean]
+`MetricPar` holds the numbers `ζ, ξ, η, β, p₀, ω_H, ω_r`. Each quantity has the prefactor that
+fixes its scale, and a form without logarithms on the level of counts.
 
-`Trial/Power/CompoundRec.lean`, for every field `K` and every term:
+| Note | Lean | Form without logarithms [Lean] |
+|---|---|---|
+| `V_h` | `Hierarchy.metricV` | itself |
+| `I_h = (1/ζ) log₂ V_h` | `metricI` (`levelI`) | `2^(ζ I_h) = V_h` |
+| `P = −(1/ξ) log₂ ∑ ω_h 2^(−ξ I_h)` | `metricP` (`levelP`) | `2^(−ξ P) = ∑ ω_h V_h^(−ξ/ζ)` (`metricP_eq`) |
+| `V_L` | `metricVL` (`lowCount`) | the linear system with `lowConst` (`metricVL_eq`) |
+| `L = −(1/η) log₂ V_L` | `metricL` (`levelL`) | `2^(−η L) = V_L` |
+| `Q_r` | `metricQ` (`afterLow`) | `2^(−η Q_r) = E[∑ R V_L ∣ a]` |
+| `π_r ∝ 2^(β Q_r)` | `metricPi` (`softRule`) | `π_r ∝ E[∑ R V_L ∣ a]^(−β/η)` (`metricPi_eq`) |
 
-* `countKern_rankDecreasing`: under `HandLaw` and `WayLaw` the kernel of the count lowers the
-  rank; so the count is the unique solution of its linear system (`count_eq`, `count_unique`).
-* `count_hand`, `count_edge`, `count_move`: the equations at the three kinds of situations.
-* `settle_none`, `settle_some`: the law `R` is well defined under `HandLaw`.
-* `count_settle`: the count at any situation is its expectation under `R`.
-* `count_handover`: the note's equation,
-  `V_h(s) = 1 + ∑_y term(Ψ_h(y)/p₀, q_h(y ∣ x)) ∑_s′ R(s′ ∣ s, x′) V_h(s′)`.
+* **Two forms of `Q_r`.** The note's expectation has neither the discount nor the powerlessness of
+  the move itself (`afterLow`, `metricQ`). Two actions with the same landings are then alike, also
+  when one takes ten times as long (`afterLow_congr`). The other form counts the move (`actLow`,
+  `metricQMove`, `metricPiMove`); `V_L` is the mean of this one over the robot's rule
+  (`lowCount_mix`), not of the first. If all moves have one duration, both order the actions alike
+  (`actLow_of_duration`).
+* **Scale.** If `P` is constant, `L` is that constant minus `(1/η) log₂(1/ω_r)`
+  (`metricL_const`). With `ω_h ≥ 1` the total `P` is at most every `I_h` (`levelP_le`), and it is at
+  least their minimum minus `(1/ξ) log₂ ∑ ω_h` (`le_levelP`).
 
-`Trial/Power/CompoundSplit.lean`, over ℝ:
+## 3. The axioms for a hierarchy, and the verdicts
 
-* `splitTerm_prop`: if a hand-over splits a waypoint into parts whose volumes and probabilities
-  are both in proportion to `R`, its term is `term(w, q) ∑ R V`: the identity
-  `(Ψ R/p₀)^(1−ζ) (q R)^ζ = (Ψ/p₀)^(1−ζ) q^ζ R` behind the note's equation.
-* `handoverNeutral_iff`: for `ζ > 1`, among the splits `S` of the volume with positive parts
-  that add up to the volume, the hand-over is neutral (`HandoverNeutral`: outcomes with equal
-  counts leave the term unchanged) exactly for `S = R`. Any other split makes the hand-over
-  create power (`one_lt_split_sum`); none destroys it (`one_le_split_sum`, Jensen). Without the
-  hypothesis that the parts add up there are other solutions, so it is part of the statement.
+The predicates are about any count on hierarchies (`HierCount`), in `CompoundAxioms.lean`. That a
+model is added is a relation between two hierarchies (`AddsModel`, ruling 107).
 
-`Trial/Power/CompoundSingle.lean`:
+| Axiom | Predicate | Verdict for the candidate count |
+|---|---|---|
+| (H1) no gain from consistent detail, as worded | `AxiomH1` | **false** (`not_axiomH1_real`: every `ζ`, every `p₀ > 0`): coarse `x → T`, fine `z → m → e`, all volumes and capabilities 1; the count is 2 before and 3 after |
+| (H1) for stretches of one fine move | `AxiomH1Step` | true, every `ζ` (`axiomH1Step_compoundCount`) |
+| (H2) locality, inside and outside the stretch | `AxiomH2In`, `AxiomH2Out` | true for every term (`axiomH2In_compoundCount`, `axiomH2Out_compoundCount`) |
+| (H3) monotone refinement | `AxiomH3` | true for `ζ ≥ 1` (`axiomH3_compoundCount`) |
+| (H4) one hierarchy for all actions | `SameHierarchy` | a condition on the decision; `metricQ` and `metricPi` meet it by construction; without it two actions with the same consequence can get the values 2 and 3 (`evalOn_differ`) |
+| (GR) generic refinement | `AxiomGR` | true exactly for the yardstick `p₁ = p₀ C^(1/(ζ−1))` (`axiomGR_iff`), so with one yardstick only for `C = 1` (`axiomGR_same_iff`) |
 
-* `WayModel.count_unique`, `Hierarchy.single_count`: a hierarchy of one model has the count of
-  that model.
-* `RoundModel.wayModel` (a definition, for review): the reading of a model of the Round domain.
-  The waypoints of a human are the successors of the state with the action `none`, so the weight
-  of a waypoint is the mass of the landing; every round has the duration 1; the move ends at the
-  successor aimed at with the aim probability `aimProb`; `π⁰_H` is the joint law of the model.
-* `RoundModel.single_count_eq_n2Weight`: for a Round model with the laws of the form, the count
-  of the hierarchy of its reading, with `termReal ζ`, a discount with `disc 1 = a` and the
-  continuation count 1, is the weighted count N2-w, `n2WeightCount a ζ p₀`
-  (`SafeAgents/Power/Axioms/CountWeighted.lean`), for every real `ζ` and `p₀`.
+* **Why (H1) fails.** The count after a refinement is the count of the goals that end inside the
+  new model plus the contribution of the itineraries through it (`count_eq_within_add`), and under
+  consistency and proportionality the second part is exactly what the coarse move contributed
+  (`passage_of_proportional`). The goals that end at an intermediate state are new. In a variant of
+  the metric that counts goals at coarse events only, (H1) holds as worded [by hand].
+* **What "consistent" has to say.** (H3) needs only that the volumes of the parts add up to at most
+  the volume of the whole, and their capabilities to at least its capability (`SubConsistent`). The
+  note asks for equality of the capabilities; that excludes the case in which the human can steer
+  between the parts, where the capabilities add up to more.
+* **(H3) is about the count.** The powerlessness `L` weighs the lengths of stretches, so a
+  consistent refinement can lower it [by hand].
+* **(GR) assumes a new draw at every waypoint.** With one draw shared by all waypoints the factors
+  of an itinerary are not independent, and the result is not a change of the yardstick [by hand].
 
-## 3. Not yet defined or proved
+## 4. Other theorems [Lean]
 
-* The levels over ℝ: `I_h = (1/ζ) ld V_h`, `P`, `V_L` (a second linear system on the
-  situations, from `moveLaw`), `L`, `Q_r`.
-* (H1) to (H4) and (GR) as predicates on an abstract count of hierarchies, with the relation
-  "a model is added to the tree" (ruling 107), and their verdicts for `Hierarchy.count`. None
-  is derived here yet [open]. Expected: (H2) as a cut theorem (the count inside a leaf model is
-  the count of that model with the exit values handed down) [a sketch]; (H3) from the
-  inequality that the note sketches.
-* That hand-overs and moves keep `IsSit`; that `R` is a probability on settled situations when
-  the entry and exit laws are; the variant (C) of the note.
+* `CompoundRec.lean`: the count is the unique solution of its system; `count_hand`, `count_edge`,
+  `count_move`, `count_settle`, `count_handover` (the note's equation).
+* `CompoundGoals.lean`: on one model the count is the sum over the goals,
+  `V_h(x) = ∑_g μ(g)^(1−ζ) C^g_h(x)^ζ`, a goal that ends at a terminal state counting with `V̄_h`
+  there (`count_eq_sum_goals`).
+* `CompoundCut.lean`: the cut theorem `count_leaf` (a leaf model is evaluated alone, with its exit
+  values as continuation counts), `count_enter`, `count_exit`.
+* `CompoundSplit.lean`: `handoverNeutral_iff`: for `ζ > 1` a hand-over is neutral exactly if the
+  volume of the waypoint is split in proportion to the probabilities of the hand-over.
+* `CompoundSplitAct.lean`: the same from the axiom on splitting an action (`AxiomG6ActSplit`): at
+  `θ = 1` the axiom is the neutrality of the proportional split (`actSplit_one_iff_neutral`), for
+  every weight that meets it this split is the only neutral one (`weightNeutral_iff`), and for
+  another `θ` it is not neutral (`actSplit_neutral_iff_theta`).
+* `CompoundSingle.lean`: a hierarchy of one model has the count of that model; for the reading
+  `RoundModel.wayModel` of a Round model this is the weighted count N2-w
+  (`RoundModel.single_count_eq_n2Weight`).
+* `CompoundLow.lean`, `CompoundAct.lean`: the equations of `V_L` and of the values of actions.
+* `CompoundSound.lean`: with sound data every count is at least 1 (`one_le_count`).
 
-## 4. Points for the user's review
+## 5. Not yet defined or proved
 
-The readings 1 to 5 of Section 1, the reading `RoundModel.wayModel` of a Round model, and:
-whether the discount should stay a parameter with the durations in the model (as here), or the
-model should carry discounted probabilities; whether `ways` should list the waypoints (as here,
-so a waypoint of probability 0 is still a goal for `ζ = 0`) or be the support of a law.
+* The compound model as one `WayModel`, and the count of a hierarchy as a sum over goals; Lean has
+  the first in the form of an equation (`count_split`), the second for one model.
+* A rank of the situations derived from the ranks of the models; that hand-overs and moves keep
+  `IsSit`.
+* The variant of the note that counts goals at coarse events only.
+* (GR) with a random refined model as an object, and the limit `C = Γ(α+ζ)/(α^ζ Γ(α))` of many
+  micro-waypoints.
+* That a soft rule can be its own forecast: `π_r` depends on the situation, the law of a move in a
+  model (`moveLaw`) on the state only, so for a model that is entered from two places such a rule
+  may not be expressible [by hand].
+
+## 6. Points for the user's review
+
+The readings 1 to 6 of Section 1, the reading `RoundModel.wayModel`, and:
+
+1. waypoints `(a, x′, s′)` or `(a, s′)`;
+2. `Q_r` with or without the duration of the move;
+3. (H1): drop it, restrict it to stretches of one move, or count goals at coarse events only;
+4. "consistent" with equality of the capabilities or with "at most the sum";
+5. (GR) as an axiom or as a rule for the yardstick of a coarse model;
+6. the discount as a parameter with the durations in the model (as here), or discounted
+   probabilities in the model;
+7. `ways` as a list of waypoints (as here, so a waypoint of probability 0 is a goal for `ζ = 0`) or
+   as the support of a law.

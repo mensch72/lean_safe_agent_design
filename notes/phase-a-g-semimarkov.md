@@ -31,7 +31,7 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | `SMFirstTheoremPMean` (new; false on the Round domain), `…PMeanNonneg`, (C01) variants | proved (wave 11), (C01) not used; the hypotheses of each are met (`exists_axiomsPMean`, `SMPMeanC01.exists_axiomsPMeanC01`) | 3.4 | Y7 |
 | `SMFirstTheoremTEvSC` (new): time weight `[d]` | proved (wave 11), via the fresh realisation per event `SMEvRealisationFresh`; the realisation at every start state `SMEvRealisationClaim` false given Q1 for sequences (`not_smEvRealisationClaim`, wave 11) | 3.5 | Y9 |
 | `SMFirstTheoremTEv` (new), without (T8-SC-Ev) | proved (wave 11), the same proof as the claim above; (T8-SC-Ev) not used | 3.5 | Y9 |
-| T under the instant reading | the readings `AxiomT1Inst` to `AxiomT7Inst` (wave 10); the agreement on step paths `SMInstStepAgreement` proved, with the end weight 1 false (wave 11); the link to plays false with the constancy only, proved with P at the end state (`SMInstPathStepEndClaim`, wave 11; every age is exposed); the first theorem on step plays with the end weight 1 proved (`smFirstTheoremTStepEnd`), with `1/(1 − γ)` [open] (proved if every step play has the duration 0); under the instant readings [open] | 3.6 | Y11 |
+| T under the instant reading | the readings `AxiomT1Inst` to `AxiomT7Inst` (wave 10); the agreement on step paths `SMInstStepAgreement` proved, with the end weight 1 false (wave 11); the link to plays false with the constancy only, proved with P at the end state (`SMInstPathStepEndClaim`, wave 11; every age is exposed); the first theorem on step plays proved with both end weights (`smFirstTheoremTStepEnd`, `smFirstTheoremTStep`), but under its axioms every step play has the duration 0 (wave 12); under the instant readings [open] | 3.6 | Y11 |
 | `SMFirstTheoremLEv` and its five variants (new) | proved (wave 11), via the abstract core `LCore.forms_pos` and the gadget `SMLGadget.realise`; (L4-SC) and (T8-SC) not used; the hypotheses of all six met together (`exists_axiomsLEvAll`) | 3.7 | Y10 |
 | G0: form of the count, `V_θ`; N2 under (CN6) | proved (wave 11) | 4.3 | J5 |
 | G0: REC holds for the Round forms iff `φ ∝ (f − f(0))^ζ` on `[0, γ_C]` and `f ∘ F` is affine on `[f(0), f(γ_C)]`, `γ_C = F(f(1))` | proved (wave 11) | 4.4 | J6 |
@@ -231,7 +231,8 @@ Corrected in wave 11: X8 does not extend (`not_shift_firstTKink`) and the claim 
 ### 3.6 Level T, instant reading
 
 [open] is the first theorem from the instant readings (`SMFirstTheoremTInst`,
-`SMFirstTheoremTInstEnd`); the readings are `AxiomT1Inst` to `AxiomT7Inst` (wave 10), beside
+`SMFirstTheoremTInstEnd`; under their axioms only plays of the duration 0 have an instant path, last
+status of Section 6); the readings are `AxiomT1Inst` to `AxiomT7Inst` (wave 10), beside
 `AxiomR0SplitInst`. On a step path (the state constant between events) the instant sum
 `∫ γ^t 2^(−η P(x_t)) dt` is `(1 − γ)/ln(1/γ)` times the per-event sum with the weights `[d_k]`,
 except at the terminal state, which counts one unit per event and `1/(1 − γ)` units in the
@@ -390,6 +391,14 @@ and `diamondChain`: `stateGoalCountFailsREC`), and REC forces every chance event
 sequence; for `ζ = 1` the mixture is linear and skipping is consistent. This confirms the
 intuition recorded with question B4.
 
+**Status of B4 for any goals (25 December 2026, wave 12, trial).** The claim that REC forces
+every event into the sequence is proved in Lean without a choice of the goals
+(`Trial/Power/CountInfoB4.lean`; the definitions of the second item are for review). A count that
+is N2 on the trees 𝒟₀ and meets (CN1) on 𝒟₁ is N2 on 𝒟₁ (`countGraphOfTree`). A count that may
+read a choice of events, is N2 where every round is chosen and meets REC with one rule for all
+choices, is N2 for every choice (`eventCount_eq_of_rec`). Not excluded: a recursion from chosen
+event to chosen event in place of one from round to round.
+
 ### 5.2 G2: weights on states
 
 **Domain.** As G1, with the weights `w = Ψ/p₀` of the Round model (`weight`, ruling 25).
@@ -465,6 +474,44 @@ Assumption T holds per information state, the recursion is unchanged and the for
 [a sketch]. [open]: whether the waypoints are world states or observed states; (C1) and REC are
 the axioms at risk.
 
+**Status on models (25 December 2026, wave 12, trial).** The models with durations get an
+information map `b_h` for each human and one for the robot; menus, believed behaviour and the
+robot's policy read them (`InfoModel`, `InfoAdm`, `Trial/Power/CountInfo.lean`; the definitions
+are for review). Both readings of the waypoints are stated and proved in Lean.
+
+* *World states.* REC on the world successors, or (C1) at unit waits, together with the agreement
+  with G3 under full information, gives the count of the same model with full information
+  (`infoCount_eq_of_rec`, `infoCount_eq_of_c1`); with the axioms of G3 it is D-t
+  (`firstTheoremCountInfo`), and the axioms can be met together (`forgetInfo_axioms`). So the
+  form is unchanged, and the information enters only through the policies.
+* *Observed states*, at unit waits (`Trial/Power/CountInfoObs.lean`). The goals are the cells of
+  `b_h`, a trajectory goal is a sequence of them, and the count is `Σ (a^k P(g₁ … g_k))^ζ`
+  (`seqCount`). It meets (C1) and is N2 with full information (`seqCount_c1`, `seqCount_full`).
+  For `a, ζ > 0` it meets REC on the world states if and only if `ζ = 1` (`seqCount_rec_iff`),
+  and no count that is N2 with full information meets both (C1) and REC for `ζ ≠ 1`
+  (`obsReadingExponentOne`): two hidden states behind one observation have the same count whether
+  or not the human tells their successors apart, and the sequences differ.
+* *Observed states, (C1) alone.* A count that is N2 with full information and meets (C1) on the
+  observed sequences is `seqCount a ζ` in every admissible situation (`obsReadingC1`,
+  `Trial/Power/CountInfoC1.lean`): the observed sequences are the paths of a tree with full
+  information.
+* *Observed states, REC alone.* A count that is N2 with full information and a function of the
+  pairs (probability, count) of the world successors, as (CN1) asks, is `V(s) = 1 + Σ_c (a P(s →
+  c | aim at the observation of c))^ζ V(c)` over the world successors (`obsReadingBlind`,
+  `Trial/Power/CountInfoBlind.lean`): the paths of world states, although the goals are the
+  observations. This count, `cellCount a ζ` (`Trial/Power/CountInfoCell.lean`), meets both axioms
+  for every `ζ` (`cellCount_full`, `cellCount_rec`), is the only one that does for `a, ζ > 0`
+  (`obsReadingRec`), and for `a > 0` meets (C1) on the observed sequences if and only if `ζ = 1`
+  (`cellCount_c1_iff`).
+* *Observed states, REC on beliefs.* For every `ζ > 0` the same count meets the recursion of N2
+  on the laws `μ` of the hidden state, `V(μ) = 1 + Σ_g (a q(μ, g))^ζ V(μ | g)`, with `q(μ, g)`
+  the probability that `g` is observed next while the human aims at it (`beliefCount_rec`,
+  `Trial/Power/CountInfoBelief.lean`).
+
+So REC on the world states selects the world states as waypoints and (C1) on the observed
+sequences selects the observed states; for `ζ ≠ 1` they exclude each other, and observed states
+as waypoints need REC on beliefs. [open]: observed states with durations.
+
 ### 5.5 G5: continuous time, several robots
 
 A random wait is a chance event followed by sure waits: the capability-based kernel
@@ -509,8 +556,10 @@ of volumes `v₁`, `v₂` with the same consequences, each reached with the prob
 of G2 (`actKernel_unit`); at `θ = 0`, where a human can aim at a copy, the exponent is 1. Which `θ`
 is meant is for the user. On models (trial): the count keeps its value when an action is split, for
 every `θ` and positive aim probabilities, on one state (`actCount_splitAct`,
-`Trial/Power/CountActModel.lean`) and at the first action of the root of a tree
-(`actTreeCount_split`, `Trial/Power/CountActTree.lean`). [open]: the characterisation on models,
+`Trial/Power/CountActModel.lean`) and at any action of a tree (`actTreeCount_of_split`,
+`Trial/Power/CountActLink.lean`). With unit volumes it is `n2Count` on the tree of a Round model
+(`actTreeCount_roundActTree`), for every `θ`; the readings `θ = 1` and `θ = 0` of the split exclude
+each other for `ζ ≠ 0` (`actTreeCount_split_cross`). [open]: the characterisation on models,
 random waits together with weights on actions, the weights on humans at P, several robots (the aim
 probability with several robots, `jointAim`, is a definition for review).
 
@@ -1140,15 +1189,16 @@ instant path is the step path of their event pairs) and the forms on step plays 
 with an instant path, for both end weights (`SMTPSecondFormStep` to `SMTPThirdFormInstEnd`; the
 latter give the former, `smTPStepForms_of_inst`). With the end weight 1 the first theorem on step
 plays follows from the one per event: `SMFirstTheoremTStepEnd`, proved (`smFirstTheoremTStepEnd`).
-With the end weight `1/(1 − γ)`, `SMFirstTheoremTStep` is open. With the parameters of the form with
+With the end weight `1/(1 − γ)`, `SMFirstTheoremTStep` was open (proved in wave 12, last status of
+this section). With the parameters of the form with
 the end weight 1 it holds exactly when every step play has the duration 0 (`SMStepZero`,
 `smTPStepSum_iff`), and under `SMStepZero` it is proved (`SMFirstTheoremTStepZero`,
 `smFirstTheoremTStepZero`); positive durations make the two instant sums differ. Under the instant
 readings, `SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` are
 open. Their hypotheses are those of `SMFirstTheoremTEv` on C, I and P, `AxiomT1Inst` to
 `AxiomT7Inst` without (T4a), and (T8-S). Split exposure no longer blocks these claims: every age
-is exposed and `SMInstPathStepEndClaim` holds. The three still-open first-theorem claims
-(`SMFirstTheoremTStep`, `SMFirstTheoremTInst`, `SMFirstTheoremTInstEnd`) remain in
+is exposed and `SMInstPathStepEndClaim` holds. The open first-theorem claims
+`SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` remain in
 `Trial/Power/SMInstClaims.lean`; the two path claims and their equivalence are in the library.
 
 **Status (21 December 2026, wave 11; S3SH round 8 (a), the I6 closure in the library).**
@@ -1211,6 +1261,25 @@ sequences too (`quasiArithRepSeq_holds`).
   (`SMSplitGoal.gsit`, `Trial/Power/SMSplitGoalSit.lean`) is a strict goal-coupled split, and the
   exposure follows from its weak coverage (`SMSplitGoal.goalSplitCoverage`,
   `Trial/Power/SMSplitGoalGac.lean`).
+
+**Status (25 December 2026, wave 12): the level T under the instant reading speaks of plays of the
+duration 0 only** (`SafeAgents/Power/Axioms/SMInstTZero.lean`, `SMInstTEnd.lean`). The path of P along
+a play (`InstPath`) asks that all admissible splits of waits with unit weights agree, and a split
+(`TimedSit.SplitOf`) leaves the counted humans and their goals free. So under (C2a), (C3-t), (I2a) and
+(P2a) no play of a positive duration has an instant path (`TimedSit.not_instPath_of_pos`): two
+situations that differ in the record only are splits of each other and have different aggregates.
+
+- *Step plays.* `SMFirstTheoremTStep` (end weight `1/(1 − γ)`) is proved (`smFirstTheoremTStep`), only
+  because under its axioms every step play has the duration 0 (`smStepZero_of_axioms`). The
+  hypotheses of `SMFirstTheoremTStepEnd` are the same, so that theorem says nothing about plays of a
+  positive duration either.
+- *All plays with an instant path.* `SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` are open. On
+  the plays that remain the four instant forms are one statement, `T = κ P(end state)` with `κ > 0`
+  (`smTPInstForms_iff`), and the instant axioms say that T is a strictly increasing and continuous
+  function of P at the end state (`axiomT1Inst_iff`, `axiomT2Inst_iff`; the others follow from these).
+- *What would say more.* A split that also carries the counted humans and their goals
+  (`TimedSit.GoalSplitOf`, the two statuses of 24 December). No axiom of the level T is stated with
+  it.
 
 ## 7. Points for the user
 

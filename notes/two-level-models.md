@@ -606,8 +606,9 @@ or mixed); `#print axioms` shows `propext`, `Classical.choice` and `Quot.sound` 
 hypothesis `hnone`, the weight 1 at no wait, is not used), and `macroForm_wf` in
 `Trial/Levels/HierarchyWF.lean`. Beyond this step, exactness through the inputs is proved for every
 policy over the options, not only for one option (`linValueRepl_macro_options`,
-`Trial/Levels/HierarchyOptionsExact.lean`; plan, task 6.2). The two items below are the plan of
-13 December.*
+`Trial/Levels/HierarchyOptionsExact.lean`; plan, task 6.2), and on average over the cells where the
+data differ within a cell (`linValueRepl_macro_mean`, `HierarchyOptionsMean.lean`). The two items
+below are the plan of 13 December.*
 
 - `macroForm_weight`. Not proved. The proof along the definitions needs two inductions on the
   rank that are not written: the landing marginal of `exitDurL` is `exitKernelL` (denotations),

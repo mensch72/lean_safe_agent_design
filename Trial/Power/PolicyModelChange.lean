@@ -21,14 +21,23 @@ capability while the change has not happened, and `(true, g)`, its capability af
   the model `planned g` acts, afterwards `alt g`; the power at a state of the path reads the
   components `(false, g)`.
 * `switchStaged_existsUnique`: the induction has exactly one solution (question D10).
+
+In `Trial/Power/PolicyModelChangeLaws.lean`:
+
 * `switchValue_after`: after the change a component is the capability under the alternative: the
   change happens at most once and for good.
 * `switchValue_never`: with probability 0 of a change the basis is the one without a change.
+
+In `Trial/Power/PolicyModelChangeBinding.lean`:
+
 * `bindingGainsNothing_change`: the candidate theorem, for models before and after the change
   that read the capability components only.
-* `switchValue_adversary_le`: among all alternatives the adversary of the aim gives the least
-  capability; `switchValue_adversary_le_planned`: a possible change to the adversary never raises
-  capability.
+* `switchValue_adversary_le`: if the model before the change reads no metric, the adversary of the
+  aim gives the least capability among all alternatives; `switchValue_adversary_le_planned`: a
+  possible change to the adversary never raises capability.
+
+`Trial/Power/PolicyModelFlagForm.lean` compares this recursion with a form whose states carry the
+flag.
 -/
 
 namespace SafeAgents

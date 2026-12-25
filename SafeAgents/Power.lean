@@ -208,6 +208,10 @@ import SafeAgents.Power.Axioms.CountSMCherry
 import SafeAgents.Power.Axioms.CountSMFold
 import SafeAgents.Power.Axioms.FirstIPRelPar
 import SafeAgents.Power.Axioms.UncondQ1
+import SafeAgents.Power.Axioms.DecisionRuleChain
+import SafeAgents.Power.Axioms.FirstIPRelWait
+import SafeAgents.Power.Axioms.SMInstTEnd
+import SafeAgents.Power.Axioms.P5aExpSatTick
 import SafeAgents.Power.EmbeddingGAC
 import SafeAgents.Power.LPBellman
 import SafeAgents.Power.PolicyModelCompare
@@ -221,3 +225,8 @@ import SafeAgents.Power.LPBellmanLin
 import SafeAgents.Power.RelabelSeq
 import SafeAgents.Power.TrajCountNonneg
 import SafeAgents.Power.TrajCountReach
+import SafeAgents.Power.EmbeddingOcc
+import SafeAgents.Power.EmbeddingPaperSetting
+import SafeAgents.Power.PaperResultsLoss
+import SafeAgents.Power.PaperResultsMenuRound
+import SafeAgents.Power.RelabelWaypoint

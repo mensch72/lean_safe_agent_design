@@ -153,6 +153,9 @@ The example (Section 1.3) is P by the kernel.
 
 ### 1.2 Statements of `Trial/Mind/InferenceOpen.lean`
 
+*Status (25 December 2026): both are settled (Section 10, "Open (S)"); the file has no declaration
+any more.*
+
 | Name | Type, in words | Mark | Rests on |
 |---|---|---|---|
 | `sophFixed_eq_linear` | for **every** rule U: if each memory is the belief given the memory on `withMind G see (U G σ see)` under `mindPolicy G r pol σ` from (x₀, b₀) (`IsBeliefAt … Prod.snd Prod.fst id`), with `G.WF`, σ a policy at the draws, `pol` a policy on the menus and n at least the rank of x₀, then `fixedValue … pol (x₀, b₀) = sophFixed … pol n b₀`. *Corrected in phase 2 (Section 10, correction 1): false as stated; the open file adds the pointwise form of `BelievesSuccessors`* | S | a new statement (value consistency in the path law, ruling 94 (a)); phase 2 tries it by induction on the rank with `linValue_eq` |
@@ -255,7 +258,7 @@ utility goals; the EFE's cost is not linear in the belief, so it is not an insta
 | `sophPolicy_readsMind`, `sophPolicy_isPolicyAtDraws`, `softWith_isPolicy` | every rule | rule's laws on the menus; ex positive |
 | `soph_update` (r's self-model does not matter) | rules that do not read r's part at (G, see) | for `ownInput r dec bayes`: `SeesOwnPlay` (proved); `noUpdate` (trivially); `predictOnly`, `partialBayes λ` read it (by hand) |
 | `sophV_fuel`, `sophPol_consistent` (ruling 94 (b) at a fixed horizon) | rules with `BelievesSuccessors` (pointwise) | `bayes`, `predictOnly`, `partialBayes λ` (proved); fails for `noUpdate` (item 3) and `resetAt b₀` (`Forgetful`) |
-| `sophFixed_eq_linear` (ruling 94 (a) in the path law) | rules whose memories are beliefs given the memory and that believe only successors (Section 10, correction 1) | S for every such rule; S for `ownInput r dec bayes` (via `Filter.exact`, `fwd_factor`); fails for `noUpdate` (item 5) |
+| `sophFixed_eq_linear` (ruling 94 (a) in the path law) | rules whose memories are beliefs given the memory and that believe only successors (Section 10, correction 1) | S for every such rule; S for `ownInput r dec bayes` (via `Filter.exact`, `fwd_factor`); both settled on 25 December 2026 (Section 10); fails for `noUpdate` (item 5) |
 | the example's choice "look, then the door shown" | `bayes` (uniform self-model), `ownInput r dec bayes` | `ownInput r dec predictOnly` prefers looking (3 < 4) without using the bit |
 
 `BelievesSuccessors` and `AgreesAtPositive` are independent: `predictOnly` satisfies the first and
@@ -369,7 +372,8 @@ observation and as the hidden state (descriptive, the analyst's).
   p̃_g for each goal; the definitions already take any mover r).
 - **Task 9.3** (satisficing active inference); the limit of `efeSoftmax` as β grows (the
   reference rule as a limit, ruling 88).
-- **Stage 5**: the filter theorem (task 5.2), on which `sophFixed_eq_linear_bayes` rests; the
+- **Stage 5**: the filter theorem (task 5.2; the proof of `sophFixed_eq_linear_bayes` does without
+  it, Section 10); the
   partially observed decision problem (task 5.3), for which `sophV` is a candidate form.
 - Readings of probability zero beyond the product form (ruling 93: lexicographic beliefs first;
   `lexBayes` is not on `main` yet); continuous states; learning; any change of the core or of
@@ -468,7 +472,12 @@ attempted beyond the statements.
 occupation measure (`InferenceOcc.lean`) and the tower law for posteriors (`InferenceTower.lean`):
 every state that `b₀` lists has a rank at most `n` (`sophFixed_eq_linear_of_rank_le`), or `hU` reads
 the measures (`sophFixed_eq_linear_of_support`), or `b₀` is non-negative
-(`sophFixed_eq_linear_of_nonNeg`). `sophFixed_eq_linear_bayes` stays open.
+(`sophFixed_eq_linear_of_nonNeg`). `sophFixed_eq_linear_bayes` is proved, unchanged, in
+`Trial/Mind/InferenceBayes.lean`, without `Filter.exact` and `fwd_factor`. The same holds for a
+decision rule that reads the action values on the menu only, as a soft rule does
+(`sophV_eq_linear_bayes`, `InferenceRule.lean`), and for plain `bayes` if r's self-model gives a
+weight other than 0 to every action played (`sophFixed_eq_linear_bayes_self`, `InferenceSelf.lean`),
+which is needed (`TwoDoors.fixed_bayes_uncovered`).
 
 **The kernel's numbers against Section 1.3** (all in `Mind.TwoDoors`).
 

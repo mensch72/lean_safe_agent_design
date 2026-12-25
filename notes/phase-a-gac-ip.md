@@ -281,7 +281,8 @@ emptily. The instance (the two members, the matching, the times, and the product
 `coverageDomain`) is checked in Lean (`FindingIPZEmpty`). Also `Real.logb 2 0 = 0`, so the
 paper's own power fails (I7-S) of the general layer at such a pair for `k ≥ 2`.
 
-*Correction* (now the claim `FirstTheoremIPZRel`, open; Section 12): (I7-Z) and (I7-S) of the
+*Correction* (now the claim `FirstTheoremIPZRel`, Section 12, which holds emptily too; the repair
+with content, `FirstTheoremIPZFaithful`, is proved, 25 December 2026): (I7-Z) and (I7-S) of the
 general layer only for `h` relevant at `x₁` and
 `μ h` relevant at `r`, as the SemiMarkov reading `AxiomI7ZSM` asks `h ∈ σ₁.humans`.
 
@@ -688,11 +689,13 @@ under the standing rule of `HANDOVER.md`, Section 7; item 4 by ruling 100.
   `coverageDomain` a relevant human has a goal that contains the state, of capability 1 (`gac` is
   1 in the goal), so its sum is at least `f 1` [by hand]. A conclusion at every positive sum
   would fail [a sketch]: a human that is not relevant can have a sum in `(0, f 1)`, where (I7-Zr)
-  and (I7-Sr) leave `F` free. *Doubt* (24 December 2026) [by hand]: `coverageDomain` asks nothing of
-  the record's own policies (`H.cond`, `H.joint`), so capabilities outside `[0, 1]` seem possible
-  and the statement may be false as it stands. Repairs to consider: the record's policies well
-  formed, as `IsSemiMarkov` asks, or the conclusion only where the capabilities lie in `[0, 1]`;
-  neither is stated in Lean.
+  and (I7-Sr) leave `F` free. *Doubt* (24 December 2026), settled in Lean on 25 December: on
+  `coverageDomain`, which asks nothing of the record's own policies (`H.cond`, `H.joint`), every real
+  number is a capability (`coverageDomain_cap_any`). The claim is proved all the same
+  (`firstTheoremIPZRel`), but it holds emptily, like the repair that asks the laws of the record,
+  `FirstTheoremIPZRelRec`: (I7-Zr) and (I7-Sr) contradict the separable form for the paper's
+  capability (`FindingIPZRelEmpty`, `Trial/Power/Axioms/FirstIPVerdictZEmpty.lean`). The repair with
+  content is in `notes/power-axiomatics.md`, Section 2, at (I7-Zr).
 - *Codes* (item 6): (I7-Zr) for `AxiomI7ZGenRel` and (I7-Sr) for `AxiomI7SGenRel`, in
   `notes/power-axiomatics.md`, Section 2.
 

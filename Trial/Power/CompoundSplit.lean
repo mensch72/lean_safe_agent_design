@@ -39,11 +39,16 @@ namespace SafeAgents
 * `r`: the share of the part (implicit)
 * `hw`: `0 ≤ w`
 * `hq`: `0 ≤ q`
-* `hr`: `0 < r`
+* `hr`: `0 ≤ r`
 
 The result is `termReal ζ (w * r) (q * r) = termReal ζ w q * r`. -/
-theorem termReal_split (ζ : ℝ) {w q r : ℝ} (hw : 0 ≤ w) (hq : 0 ≤ q) (hr : 0 < r) :
+theorem termReal_split (ζ : ℝ) {w q r : ℝ} (hw : 0 ≤ w) (hq : 0 ≤ q) (hr : 0 ≤ r) :
     termReal ζ (w * r) (q * r) = termReal ζ w q * r := by
+  rcases hr.eq_or_lt with h0 | hr
+  · rw [← h0, mul_zero, mul_zero, mul_zero]
+    by_cases hz : ζ = 0
+    · simp [termReal, hz]
+    · simp [termReal, Real.zero_rpow hz]
   unfold termReal
   rw [Real.mul_rpow hw hr.le, Real.mul_rpow hq hr.le]
   have e : r ^ (1 - ζ) * r ^ ζ = r := by
@@ -51,6 +56,42 @@ theorem termReal_split (ζ : ℝ) {w q r : ℝ} (hw : 0 ≤ w) (hq : 0 ≤ q) (h
   calc w ^ (1 - ζ) * r ^ (1 - ζ) * (q ^ ζ * r ^ ζ)
       = w ^ (1 - ζ) * q ^ ζ * (r ^ (1 - ζ) * r ^ ζ) := by ring
     _ = w ^ (1 - ζ) * q ^ ζ * r := by rw [e]
+
+/-- the term `w^(1−ζ) q^ζ` is left alone by a split in proportion, for every real `ζ`.
+
+* `ζ`: the exponent
+
+The result is `TermSplits (termReal ζ)`. -/
+theorem termReal_splits (ζ : ℝ) : TermSplits (termReal ζ) := fun _ _ _ hw hq hr =>
+  termReal_split ζ hw hq hr
+
+/-- the term `w (q/w)^n` of the exact layer is left alone by a split in proportion.
+
+* `K`: the scalars (implicit)
+* `[Field K]`, `[LE K]`: a field with an order relation
+* `n`: the exponent
+
+The result is `TermSplits (powContribution n)`. -/
+theorem powContribution_splits {K : Type} [Field K] [LE K] (n : ℕ) :
+    TermSplits (powContribution (K := K) n) := fun w q r _ _ _ => by
+  by_cases hr : r = 0
+  · simp [powContribution, hr]
+  · simp only [powContribution, mul_div_mul_right q w hr]
+    ring
+
+/-- the two terms agree at a natural exponent and a positive volume.
+
+* `n`: the exponent
+* `w`: the volume (implicit)
+* `hw`: `w` is positive
+* `q`: the discounted probability
+
+The result is `termReal n w q = powContribution n w q`. -/
+theorem termReal_natCast (n : ℕ) {w : ℝ} (hw : 0 < w) (q : ℝ) :
+    termReal n w q = powContribution n w q := by
+  rw [termReal, powContribution, Real.rpow_sub hw, Real.rpow_one, Real.rpow_natCast,
+    Real.rpow_natCast, div_pow]
+  ring
 
 /-- **The term of a waypoint that a hand-over splits**: the part `i` has the volume `w S_i`,
 is reached with `q R_i` and is followed by the count `V_i`.
@@ -78,12 +119,12 @@ is the term of the waypoint times the expected count after the hand-over.
 * `hw`: `0 ≤ w`
 * `hq`: `0 ≤ q`
 * `R`: the probabilities of the outcomes (implicit)
-* `hR`: they are positive on `t`
+* `hR`: they are not negative on `t`
 * `V`: the count after each outcome
 
 The result is `splitTerm t ζ w q R R V = termReal ζ w q * ∑ i ∈ t, R i * V i`. -/
 theorem splitTerm_prop {ι : Type} (t : Finset ι) (ζ : ℝ) {w q : ℝ} (hw : 0 ≤ w) (hq : 0 ≤ q)
-    {R : ι → ℝ} (hR : ∀ i ∈ t, 0 < R i) (V : ι → ℝ) :
+    {R : ι → ℝ} (hR : ∀ i ∈ t, 0 ≤ R i) (V : ι → ℝ) :
     splitTerm t ζ w q R R V = termReal ζ w q * ∑ i ∈ t, R i * V i := by
   unfold splitTerm
   rw [Finset.mul_sum]
