@@ -4756,6 +4756,14 @@ bracketed is γ and μ, not the degrees (question C24, default). Kept inputs are
 C21, default); that replacing them can lower a bound is proved (`Trial/Levels/Bracket*.lean`,
 `Update*.lean`).
 
+**Checkpoint 5 (25 December 2026).** Closed by the main session after a claims audit
+(`checkpoints/CHECKPOINT-5.md`). Frozen: the representation of model codes, a label in the state
+with a map from labels to models, and decision 4, exact beliefs in the finite layer; no result asked
+for a change. Settled with defaults, for objection (ruling 117; `notes/definitions-settled.md`,
+Section 18): references between models are well nested, counted after at least one move (register
+HX-4); a held model is read from its own start state; beliefs after readings of probability zero
+keep the product form (L9), so that the theorems hold for every convention.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

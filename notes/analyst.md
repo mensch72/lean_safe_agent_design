@@ -1,7 +1,8 @@
 # The analyst's model and the AI players' models (plan tasks 8.2 to 8.4)
 
 Status: 25 December 2026. Everything below that names a Lean theorem is proved in `Trial/Analyst/`;
-[by hand] marks what is not. `K` is any linearly ordered field.
+[by hand] marks what is not. `K` is any linearly ordered field in Section 2, any semiring in
+Section 1, and ℚ in the examples.
 
 ## 1. Interpretation maps and exactness
 
@@ -12,10 +13,14 @@ carried, and with the closed dynamics (`InterpMap.Commutes`) if, under given pol
 one move is carried; the first implies the second when the believed policy is the image of the
 policy in force (`InterpMap.CommutesOpen.commutes`).
 
-If the map commutes, these agree at every state: the law of the histories (`Commutes.pathLaw_eq`),
-every linear metric (`Commutes.linValue_eq`), every capability (`Commutes.gac_eq`), the list of the
-capabilities of all goals (`Commutes.capList_eq`), and so every power metric that is a function of
-this list, for example the power count `∑_g v_g^ζ` (`Commutes.capCount_eq`).
+If the map commutes, the law of the histories in the model is the image of that in reality
+(`Commutes.pathLaw_eq`). If also the weights, the contributions, the factors and the values at
+terminal states agree along the map, these agree at every state: every linear metric
+(`Commutes.linValue_eq`), every capability (`Commutes.gac_eq`), the list of the capabilities of all
+goals (`Commutes.capList_eq`), and so every power metric that is a function of this list, for
+example the power count `∑_g v_g^ζ` (`Commutes.capCount_eq`). The goals are sets of states of the
+model, read in reality through the map; a goal that tells apart two states with one image is not
+covered.
 
 This is the lumping relation that the library had: `linSolve_lump` in the core, and the lemmas on
 maps of models that need not be bijections (`moveLaw_toFinsupp_map`, `gac_map`, `seqCap_map`,
@@ -26,14 +31,17 @@ states, and linear metrics without the hypothesis that the ranks agree.
 
 **The number.** Per state, `misPre` is the total variation distance between the image of the law of
 the draws and the model's law; per event type, state and action, `misLand` is the same for the
-landing states. If they are at most `ε₁` and `ε₂` where the policy goes, the law of one move is
-misspecified by at most `ε = ε₁ + ε₂` (`Comparable.near_moveLaw`).
+landing states. Let the believed policy be the image of the policy in force. If at a state the
+first is at most `ε₁`, and the second at most `ε₂` for the actions that the policy may take, the law
+of one move is misspecified there by at most `ε = ε₁ + ε₂` (`Comparable.near_moveLaw`). The bounds
+below ask for this at every state that is not terminal.
 
 **The exact error.** The model's value minus the value of reality solves reality's own linear
 system, with the one-step failure on the model's own values as constant (`linSolve_error`).
 
-**The bounds.** Weights of at most `q` per event, `n` events to go, terminal flags, waypoint flags
-and weights that agree along the map:
+**The bounds.** Both models are well formed, terminal flags, waypoint flags and weights agree along
+the map, the weights lie in `[0, q]` with `q ≤ 1`, the values at terminal states in `[0, 1]`, and
+`n` is the rank of the state, an upper bound for the number of events to go:
 
 * *Capability*: at most `b = q ε ∑_{i<n} (q (1 - ε))^i` (`gac_error_le`, `gac_error_le_move`).
   Attained for every `q`, `ε` and `n` (`chain_error`).
@@ -71,9 +79,9 @@ harmless". The principal of `a` gains from the short cut, the principal of `b` f
 
 * *One function.* `power` takes a model, plans and a state, and gives the power count of `h`.
 * *Two values.* For the same plan (the short cut) at the same state it is 2 in the model of `a`,
-  and 1 in the model of `b` and in reality (`disagree`). The map of `b` commutes (`mapB_commutes`,
-  `power_mapB`); the map of `a` fails at one move, with the number 1 (`mapA_misLand`), and commutes
-  after the message (`mapA_commutes`).
+  and 1 in the model of `b` and in reality, for every exponent `ζ ≥ 1` (`disagree`). The map of `b`
+  commutes (`mapB_commutes`, `power_mapB`); the map of `a` fails at the short cut, with the number 1
+  (`mapA_misLand`), and commutes with the model that `a` has after the message (`mapA_commutes`).
 * *One message.* After "it breaks the bridge" `a` no longer takes the short cut
   (`message_changes`).
 * *Two readings of "do not lower this person's power".* `keep`: no less than after doing nothing;

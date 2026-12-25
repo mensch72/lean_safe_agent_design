@@ -25,11 +25,12 @@ Filters, memories and learning updates are candidates; the note states what hold
 player's own policy under which hypothesis of recall). Choices of representation are working
 defaults, easy to reverse, and are listed in Section 7.
 
-**Status of the claims.** Nothing here is proved. The types of the central definitions were
-checked by a scratch file outside the repository (it compiles against the core and the trial
-files as they are), and four values on the toy model were evaluated by the kernel (Section 2.3).
-Statements marked *expected* are to be proved or refuted in phase 2; statements marked *task 5.2*
-or *task 5.4* stay `sorry` in `Trial/`.
+**Status of the claims (25 December 2026).** Sections 1 to 9 are the specification as it was
+written before the files; *expected*, *task 5.2* and *task 5.4* say what was to be proved then.
+The statements named in Section 1 are proved since, some with other hypotheses than planned (Result
+section, "Differences"), and no file in `Trial/Mind/` has a `sorry`. What Section 3 says about
+`RefersBelow` is superseded by its status paragraph. The four values on the toy model in Section
+2.3 were evaluated in a scratch file outside the repository.
 
 Contents: 1. What the step delivers. 2. Task 2.5: memory and the Bayes filter. 3. Task 2.6:
 model codes. 4. Task 2.10: an embedded AI player. 5. Building blocks, locality, and the tests of
@@ -57,7 +58,7 @@ Three files in the Lake library `Trial`, namespace `SafeAgents.Mind`. None chang
 | `StatePolicy`, `update`, `updateGroup`, `IsPolicyAtDraws` (core) | the decision procedure is a state policy; reopening is `update` |
 | `Profile`, `lift`, `ReadsInfo`, `PerfectRecall`, `NoAbsentMindedness` (core) | apply to a mind only when the memory is in the information states (Section 2.5, route I) |
 | `linValue`, `linValue_eq` (core) | the occupation measure is a linear metric with values in measures, as `nextWaypointAt` is (`Trial/Power/Waypoints.lean`) |
-| `pathLawFrom`, `prefixMass`, `PrefixWeightAgrees` (core) | the posterior is stated against `pathLawFrom`; `PrefixWeightAgrees` is still open (Stage 1) and is a lemma of the filter theorem |
+| `pathLawFrom`, `prefixMass`, `PrefixWeightAgrees` (core) | the posterior is stated against `pathLawFrom`; `PrefixWeightAgrees` is still open (Stage 1); the filter theorems are proved without it |
 | `autoStaged`, `autoValue_eq_pathLaw` (`Trial/Steer/Sequential.lean`) | not reused; cited as the proved precedent of a likelihood by recursion on the rank (Section 5) |
 | `reachableStates`, `mem_reachableStates` (core) | the reachable beliefs and codes are images of this list |
 | `atBelief`, `WithinInfo` (`Trial/Models/Inputs.lean`) | `atBelief` is the mean over a belief; `WithinMem` copies the pattern of `WithinInfo` |
@@ -91,7 +92,7 @@ Three files in the Lake library `Trial`, namespace `SafeAgents.Mind`. None chang
 | `MemTicks G x₀ mem` | a proposition: no history from x₀ has a proper prefix that ends with the same memory | Section 2.4 |
 | `fibre mem j μ` | the measure j restricted to the states with memory μ | |
 | `IsBeliefAt G σ x₀ mem about bel` | for `about : X → Y` and `bel : Mem → FinDist K Y`: for every μ, `bel μ` is a posterior of the image under `about` of `fibre mem (occ G σ x₀) μ` | decision 4 |
-| `fibre_mass_le_one` | under `MemTicks`, well-formedness and legality: the mass of `fibre mem (occ G σ x₀) μ` is the mass of the complete histories that reach the memory μ, so at most 1 | expected |
+| `fibre_mass_le_one` | under `MemTicks`, well-formedness and legality: the mass of `fibre mem (occ G σ x₀) μ` is at most 1 (that it is the mass of the complete histories that reach the memory μ: by hand, from `occ_eq_pathLaw`) | proved |
 | `fwd_eq_fibre` | **the filter theorem, rank form**: under `RecordsView`, `(fwd G σ see (pure x₀) o).toFinsupp = fibre mem (occ G σ x₀) o` | task 5.2 |
 | `withMind G see upd` | `G.augment (fun μ _ _ _ => μ) (fun μ e y a x' => upd μ (see e y a x'))`, a form on `X × Mem` | plan 5.10 |
 | `withMind_memoryOf`, `withMind_rankLaw` | the second component is a memory in the sense of `MemoryOf`; the rank law carries over (`augment_rankLaw`) | expected |
@@ -102,7 +103,7 @@ Three files in the Lake library `Trial`, namespace `SafeAgents.Mind`. None chang
 | `Filter Ω Mem K Y` | a memory with a meaning: `bel : Mem → FinDist K Y` and `upd : Mem → Ω → Mem` | L6 |
 | `Filter.IsBayes` | a proposition: the meaning of the updated memory is a posterior of `bayesStep` applied to the meaning of the memory, for every memory and reading | |
 | `Filter.history` | `Mem = List Ω`, the appending update, `bel = normalise ∘ fwd` | decision 4 |
-| `Filter.exact` | an `IsBayes` filter whose first meaning is the start belief gives `IsBeliefAt` on the form with this memory | task 5.2 |
+| `Filter.exact` | an `IsBayes` filter whose first meaning is the point mass at the start state gives `IsBeliefAt` on the form with this memory, for behaviours that read the world state and not this memory; where r's rule reads its belief, `ownInput_bayes_isBeliefAt` (`InferenceBayes.lean`) takes its place; a prior over start states enters through `withRoot` | proved |
 | `reachableBeliefs`, `mem_reachableBeliefs` | the list `(G.reachableStates x₀).map (bel ∘ mem)`, and its completeness from `mem_reachableStates` | decision 4 |
 | `bayesStepFree`, `fwdFree` | the filter with the own action as an input: where `dec ω` shows an action a of r, `bayesStep` under σ with r's part replaced by the point mass at a | C19 |
 | `fwdFree_update` | `fwdFree` does not depend on r's part of σ, under `SeesOwnPlay` | expected |
@@ -355,14 +356,15 @@ of a count and the posterior of ϑ are to be evaluated by `fwdNormal` and by the
   meaning of c has a reachable state that holds the code c′". Theorems that evaluate inner
   models take a relation `lt` on codes, its well-foundedness, and `RefersBelow lt`; the
   evaluation is `WellFounded.fix` (`evalInner`), with `WellFounded.fix_eq` as its equation. What
-  holds:
-  - if the states of the meanings hold no codes, `Refers` is empty;
+  holds, if references are counted after at least one move (`RefersAfter`, status paragraph below;
+  with `Refers` every code refers to the one held at its own start state):
+  - if the states of the meanings hold no codes, no code refers to any;
   - if the meaning of c contains the learner itself, c refers to `learn c ω`, a code with more
     counts; the relation is then well-founded only if the code also bounds what remains (for
     example a cap on the total count), and the order is by what remains, not by the counts;
-  - a code that refers to itself (`SelfModel`) has no well-founded `lt` with `RefersBelow`
-    (`refers_irrefl_of_wf`); it is the separate fixed-point construction of plan Section 5.11
-    and is not built here.
+  - if a code refers to itself after a move, as in `SelfModel`, the references are not well nested
+    (`selfModel_not_wellNested`); it is the separate fixed-point construction of plan Section 5.11
+    (`CodeFixedPoint.lean`).
 
 *Status (25 December 2026, task 5.4).* `RefersBelow lt` with `lt` well-founded holds only if there
 is no code (`isEmpty_of_refersBelow`, `Trial/Mind/CodeOrder.lean`), so it cannot serve as the
@@ -435,11 +437,10 @@ The responsibility library's measures then apply to `Reality.view` as to every u
 - **L14** (a likelihood on a model whose paths meet again). The quantities that the filter needs
   are the occupation measure and its fibres. They are defined on the reference layer by
   recursion on the rank through `linValue`, which exists; `fwd` is their computing form. The
-  definition of `pathLaw` is not changed for them. What the core lacks for the proofs is
-  agreement between these quantities and `pathLawFrom` (`occ_eq_pathLaw`, `fwd_eq_viewMass`),
-  of the kind of `PrefixWeightAgrees`, which is open since Stage 1; `autoValue_eq_pathLaw` of
-  task 2.2 is a proved statement of this kind. Expected result: the test is met without a second
-  definition of the path law; phase 2 confirms it or refutes it on `Coin` with n = 30.
+  definition of `pathLaw` is not changed for them. The agreement between these quantities and
+  `pathLawFrom` is proved (`occ_eq_pathLaw`, `fwd_eq_viewMass`), without `PrefixWeightAgrees`, a
+  statement of the same kind that is open since Stage 1. The test is met without a second
+  definition of the path law (`Coin` with n = 30; Result section, finding 2).
 - **L1** (measures as components of states). A belief is not stored as a measure: the memory is
   a label with the belief as its meaning (Section 2.4). Expected result: no change of the core;
   the number of labels bounds the number of beliefs from above.
@@ -455,11 +456,12 @@ The responsibility library's measures then apply to `Reality.view` as to every u
 ## 6. Scalars
 
 Definitions and statements are over the generic `K`: a semiring for `bayesStep`, `fwd`,
-`viewMass`, `occ`, `withMind` and the policies; a division ring for `normalise` and
-`predictive`; `[Field K] [LinearOrder K] [IsStrictOrderedRing K]` for the statements that need
-non-negativity (the filter theorems, `normalise_isPosteriorOf`, `fibre_mass_le_one`) and for
-`treeView`. ℚ appears only in the examples evaluated by the kernel (`Coin`, `Forgetful`,
-`Reality`). No logarithm and no real number occurs.
+`viewMass`, `occ`, `withMind` and the policies; an ordered semiring for `occ_eq_pathLaw`,
+`fwd_eq_viewMass` and `fwd_eq_fibre`; a division ring for `normalise` and `predictive`;
+`[Field K] [LinearOrder K] [IsStrictOrderedRing K]` for `Filter.exact`, `fwd_factor`,
+`posterior_update`, `normalise_isPosteriorOf` and `fibre_mass_le_one`, and for `treeView`. ℚ
+appears only in the examples evaluated by the kernel (`Coin`, `Forgetful`, `Reality`). No
+logarithm and no real number occurs in the three files of this step.
 
 ## 7. Open points
 
@@ -534,15 +536,17 @@ a hypothesis under which the options agree.
 
 The proofs of the filter theorems, of `Filter.exact`, `fwd_factor` and `posterior_update` (task
 5.2) and the Markov property of the augmented state as a theorem (task 5.1), all done since (25
-December 2026; Result section, "Each `sorry`"); assistance games and
-the utility label (tasks 2.4 and 5.3); the theorems that evaluate inner models (task 5.4);
+December 2026; Result section, "The statements that stood with `sorry`"); assistance games and
+the utility label (tasks 2.4 and 5.3; `notes/assistance-games.md`); the theorems that evaluate inner
+models (task 5.4; done since, `Trial/Mind/CodeInner.lean`);
 several AI players, messages and information sharing (tasks 5.5 and 8.3; question C20; begun since,
 Result section); capabilities per hypothesis and the model with ϑ integrated out (task 5.6; question
 C18; done since for reach goals, Result section);
 credal filters beyond the prior-by-prior update, and dilation; variational updates; active
-inference and expected free energy (task 2.7); interpretation maps, exactness and
-misspecification (Stage 8); hierarchical meanings of codes (Stage 6); the fixed-point
-construction for a model that contains itself; the measurable layer; the value "at a belief" of
+inference and expected free energy (task 2.7; `notes/active-inference.md`); interpretation maps,
+exactness and misspecification (Stage 8; begun since, `notes/analyst.md`); hierarchical meanings of
+codes (Stage 6); the fixed-point construction for a model that contains itself (built since, for
+finitely many codes, `CodeFixedPoint.lean`); the measurable layer; the value "at a belief" of
 a metric (`notes/model-design.md`, Section 7.3); aspirations across unobserved moves (question
 C32); degrees of responsibility on the tree view of the toy reality; any change of the core,
 including a memory argument of `GameSig` or a recall predicate on memories.
@@ -559,8 +563,8 @@ For the note of Checkpoint 2; each is a statement of this note, to be confirmed 
    (`augmentInfo`), which is a construction above the core (Sections 2.5 and 4.3).
 2. **L14.** The likelihoods of the filter are fibres of the occupation measure, a linear metric
    with values in measures, defined by recursion on the rank with the declarations that exist.
-   No second definition of the path law is expected to be needed; the agreement with
-   `pathLawFrom` is what is missing, and `PrefixWeightAgrees` is still open (Section 5).
+   No second definition of the path law is needed; the agreement with `pathLawFrom` is proved
+   (`occ_eq_pathLaw`), without `PrefixWeightAgrees`, which is still open (Section 5).
 3. **L1.** `bind` lists one entry per path, and `normal` is not canonical across paths; a belief
    in a state is a label, possibly finer than the belief (Section 2.4).
 4. **A belief given the memory is a conditional probability only if the memory ticks**
@@ -581,10 +585,11 @@ For the note of Checkpoint 2; each is a statement of this note, to be confirmed 
 
 ### What compiles
 
-`Trial/Mind/Belief.lean` (2,011 lines), `Trial/Mind/Code.lean` (398) and
-`Trial/Mind/Embedded.lean` (416) pass `scripts/check.sh`; the first two are built as modules.
-No axiom, no edit of the core or of another trial file. Checking the three files takes about
-20 s; every kernel evaluation is in the files.
+At the end of phase 2 (13 December 2026) `Trial/Mind/Belief.lean` (2,011 lines),
+`Trial/Mind/Code.lean` (398) and `Trial/Mind/Embedded.lean` (416) passed `scripts/check.sh`, checked
+in about 20 s. They have grown since, mostly by docstrings, and other files of `Trial/Mind/` are
+built on them (rows in `Trial/README.md`). No axiom, no edit of the core. The kernel evaluations
+named below are in the files, except where the text says that one is not kept.
 
 ### What is proved
 
@@ -614,9 +619,11 @@ The power under uncertainty is the mean, under the AI player's credence, of a me
 computed for each hypothesis (`powerUnderCredence`, `Trial/Mind/HypothesesMean.lean`). If ϑ is
 hidden from the humans too, the same metric is read on a second model (`HiddenStart.form`). For
 goals that are sets of states, that model gives the same capability for one behaviour
-(`gac_hidden`), at most as much for the best behaviour (`hidden_best_le_mean`), and at most as much
-after the count with a natural exponent ζ (`hidden_powerCount_le`); after the logarithm neither
-order holds in general (`Landing.log_both_ways`, `Trial/Mind/HypothesesEx.lean`). For the count as
+(`gac_hidden`) and at most as much for the best behaviour (`hidden_best_le_mean`), if the root move
+is not discounted and either is a waypoint move or no start state lies in the goal. For finitely
+many such goals with one aim each it gives at most as much after the count with a natural exponent ζ
+(`hidden_powerCount_le`); after the logarithm neither order holds in general
+(`Landing.log_both_ways`, `Trial/Mind/HypothesesEx.lean`). For the count as
 a function of given contributions the order holds for every real ζ ≥ 1 (`countReal_mean_le`,
 `HypothesesReal.lean`). Goals that are sequences of waypoints are not done.
 
@@ -633,20 +640,32 @@ sender takes the credence of the true record from 9/20 to 0 (`wrong_model`), and
 data changes two estimates of one person's power, from 33/20 and 29/20 to 43/24 and 17/11, so that
 their distance grows from 1/5 to 65/264 (`sharing_moves_estimates`).
 
-### Each `sorry`
+### The statements that stood with `sorry`
 
-`occ_eq_pathLaw`, `fwd_eq_viewMass`, `fwd_eq_fibre`, `Filter.exact`, `fwd_factor` (task 5.2, as
-planned); `fibre_mass_le_one`, `perfectRecall_of_recordsView` (marked expected; not proved).
-`Code.lean` and `Embedded.lean` have none. Resting on a `sorry`: `posterior_update` (on
-`fwd_factor`), `bayes_pathConsistent` and `resetAt_pathConsistent` (on `fwd_eq_viewMass`).
+None is left. At the end of phase 2 seven statements stood with `sorry`, and three proofs rested on
+them; all ten are proved since 25 December 2026, with the statements unchanged. In all but the last
+row the form is well formed and the policy is a policy at every draw.
 
-*Status (25 December 2026).* None is left: all seven statements and the three that rested on them
-are proved, unchanged, in `Trial/Mind/BeliefOcc.lean` (`fibre_mass_le_one`, `fwd_eq_fibre`),
-`BeliefPath.lean` (`occ_eq_pathLaw`, `fwd_eq_viewMass` and the two `…_pathConsistent`),
-`BeliefExact.lean` (`Filter.exact`, with `Filter.history_exact`), `BeliefFactor.lean` (`fwd_factor`,
-`posterior_update`) and `BeliefRecall.lean` (`perfectRecall_of_recordsView`). The Markov property of
-the state with the memory (task 5.1) is `pathLawHist_withMind` and `pathLawHist_eq_of_memAfter_eq`
-(`BeliefMarkov.lean`), for any semiring of weights and without the rank law.
+| Statement | File in `Trial/Mind/` | Further hypotheses |
+|---|---|---|
+| `occ_eq_pathLaw`, `fwd_eq_viewMass` | `BeliefPath.lean` | none |
+| `bayes_pathConsistent`, `resetAt_pathConsistent` | `BeliefPath.lean` | none (each for the rule that it names) |
+| `fwd_eq_fibre` | `BeliefOcc.lean` | the memory records the view (`RecordsView`) |
+| `fibre_mass_le_one` | `BeliefOcc.lean` | the memory ticks (`MemTicks`) |
+| `Filter.exact` | `BeliefExact.lean` | the filter is `IsBayes`, and its first meaning is the point mass at the start state |
+| `fwd_factor` | `BeliefFactor.lean` | the sensor shows r its own play (`SeesOwnPlay`); the memory is written from the readings (`MemoryOf`); r's policy reads the memory and r's information only; the start belief lies within one memory |
+| `posterior_update` | `BeliefFactor.lean` | those of `fwd_factor` for two policies that differ at r's moves only and both give the readings a mass that is not 0 |
+| `perfectRecall_of_recordsView` | `BeliefRecall.lean` | the memory is the view, shown to r, and `SeesOwnPlay` |
+
+`Filter.history_exact` is the case of `Filter.exact` in which the memory is the list of readings.
+In both the behaviour reads the world state, not the memory. If r's rule reads its belief, the
+belief is still exact: if the sensor shows r its own play and the filter takes the action shown as
+an input (`ownInput_bayes_isBeliefAt`, `InferenceBayes.lean`), or if r's self-model gives weight to
+every action that the rule plays (`bayes_isBeliefAt_of_self`, `InferenceSelf.lean`).
+The Markov property of the state with the memory (task 5.1) is `pathLawHist_withMind` and
+`pathLawHist_eq_of_memAfter_eq` (`BeliefMarkov.lean`), for any semiring of weights and without the
+rank law. Not in the trial: that the belief at r's decision points does not depend on r's own
+policy under the core's `PerfectRecall` alone (Section 2.6, last point).
 
 ### Updating rules (ruling 54; it supersedes Section 7.2 for M1 and M2)
 
@@ -667,7 +686,7 @@ their options are axioms or readings, and the results say which candidates satis
 | `predictOnly` | fails | fails³ | fails | holds | fails |
 | `partialBayes (1/2)` | fails | fails³ | fails | not stated | not stated |
 
-¹ through `fwd_eq_viewMass` (`sorry`). ² for a prior b₀ that is a probability. ³ from
+¹ through `fwd_eq_viewMass` (`BeliefPath.lean`). ² for a prior b₀ that is a probability. ³ from
 `productForm_iff_agreesAtPositive`: for non-negative data the two axioms are equivalent for
 every rule. Failures are counterexamples on `Forgetful`, by the kernel. Also proved:
 `partialBayes 1` and `partialBayes 0` have the denotations of `bayes` and `predictOnly`; the

@@ -2506,7 +2506,7 @@ We distinguish three roles: the analyst (us), AI players and non-AI players (Sec
   equilibrium. Theorems that evaluate inner models assume finite nesting, in the form of a
   well-founded order on codes; a model that contains itself is a separate fixed-point
   construction and is marked as such (Section 5.11, extension point A)
-  (default, to be confirmed; register HX-4).
+  (default, kept at Checkpoint 5; register HX-4).
 
 ### 5.11 Extension points
 
@@ -2527,9 +2527,8 @@ that is evaluated inside an agent's own model, such as expected free energy or a
 estimate of power, is not well-founded in general; Section 5.5 notes the same problem for goals
 whose meaning reads other meanings. A well-founded order on codes is therefore the standing
 hypothesis of theorems that evaluate inner models, and self-reference is a separate fixed-point
-construction, marked as such (default, to be confirmed; register HX-4). The representation of
-codes freezes at Stage 5, where it is first used, and interpretation maps freeze at Stage 8
-(default, to be confirmed; register HX-4).
+construction, marked as such (default, kept at Checkpoint 5; register HX-4). The representation of
+codes froze at Checkpoint 5, and interpretation maps freeze at Stage 8 (default; register HX-4).
 
 **Extension point B: set-valued values.** Feasibility sets solve a set-valued version of the linear
 core, with the policies of non-AI players and of chance folded into c and K at their events. In
@@ -3475,22 +3474,25 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   - Measured in Stage 0: the default build compiles neither GameTheory nor the responsibility
     library when only separate libraries import them. The file format is the subject of L17; the
     figures behind this item are in `notes/gametheory.md` and `notes/responsibility_theory.md`.
-- **L9. Beliefs after events of probability zero** (open). A convention for what an exact belief is
-  after an observation history that had probability zero. This is needed in Stage 5; propose options
-  in Stage 2 and ask the user. The options collected so far: (a) beliefs are defined only on
-  histories of positive probability; (b) a default belief is used; (c) no convention: a predicate
-  "is a posterior" in product form, which needs no division and holds vacuously at probability zero
-  (it determines the belief only at positive mass), with the filter theorem stated as "the filter
-  satisfies the product identity"; (d) a conditional probability system. Two points bear on the
-  choice. By the amendment proposed for decision 4, the exact belief is defined relative to a full
-  policy profile (question C19). And where the main measure of the responsibility library, which
-  needs the probability of reaching each node from the root, is applied to an unfolded model, the
-  library's own convention binds: a node counts as reachable only with positive probability.
-  Decided (ruling 79, Checkpoint 2): L9 stays open until Stage 5, where task 5.2 compares an
-  updating rule with the posterior; the trial files keep option (c) meanwhile. By ruling 54 the
-  options are no choice of how an AI player updates; candidate axioms for readings of
-  probability zero are in `notes/updating-axioms.md`, Section 3, and lexicographic beliefs, related
-  to option (d) (the note's UZ5), are formalised first (ruling 93).
+- **L9. Beliefs after events of probability zero** (settled with a default at Stage 5). A convention
+  for what an exact belief is after an observation history that had probability zero. This is needed
+  in Stage 5; propose options in Stage 2 and ask the user. The options collected so far: (a) beliefs
+  are defined only on histories of positive probability; (b) a default belief is used; (c) no
+  convention: a predicate "is a posterior" in product form, which needs no division and holds
+  vacuously at probability zero (it determines the belief only at positive mass), with the filter
+  theorem stated as "the filter satisfies the product identity"; (d) a conditional probability
+  system. Two points bear on the choice. By the amendment proposed for decision 4, the exact belief
+  is defined relative to a full policy profile (question C19). And where the main measure of the
+  responsibility library, which needs the probability of reaching each node from the root, is
+  applied to an unfolded model, the library's own convention binds: a node counts as reachable only
+  with positive probability. Decided (ruling 79, Checkpoint 2): L9 stays open until Stage 5, where
+  task 5.2 compares an updating rule with the posterior; the trial files keep option (c) meanwhile.
+  By ruling 54 the options are no choice of how an AI player updates; candidate axioms for readings
+  of probability zero are in `notes/updating-axioms.md`, Section 3, and lexicographic beliefs,
+  related to option (d) (the note's UZ5), are formalised first (ruling 93).
+  Settled at Checkpoint 5 (25 December 2026, by the main session, ruling 117; for objection): option
+  (c) stays. Every belief meets the product form at mass 0, so the filter theorem covers every
+  default belief, options (a) and (b) included.
 - **L10. Kinds of movers** (fixed in Stage 0; tested by the trial definitions of Stage 2). Every
   mover has a kind, `Kind` with the cases `player`, `chance` and `ambiguity` (`GameSig.kind : M →
   Kind`); the kind does not separate AI players from non-AI players. The owner of a move is a
@@ -5468,7 +5470,8 @@ refinement belongs to Stage 6 and to extension point A (Section 5.7).
   memory type is defined here; decision rules that update memory are stated on it (Section 5.11)
   (default; question C26). State (25 December 2026, trial): proved for the memory written by an
   update rule (`pathLawHist_withMind`, `pathLawHist_eq_of_memAfter_eq`,
-  `Trial/Mind/BeliefMarkov.lean`).
+  `Trial/Mind/BeliefMarkov.lean`). Not covered: a memory that the AI player writes as a part of its
+  action (`writeMem`, `Trial/Aspiration/Rule.lean`).
 - 5.2 Exact beliefs: the Bayes filter equals the posterior, over the generic field, with the
   convention L9.
   Amendment (approved at Checkpoint 0, 3 December 2026; register ST-14): the exact belief is defined
@@ -5476,10 +5479,16 @@ refinement belongs to Stage 6 and to extension point A (Section 5.7).
   under the hypothesis that the AI player recalls its own play at its decision states
   (question C19).
   State (25 December 2026, trial): the seven statements of task 2.5 are proved, among them the
-  filter theorem (`fwd_eq_fibre`, `fwd_eq_viewMass`), the Bayes filter as the belief given the
-  memory (`Filter.exact`, `Filter.history_exact`) and the independence of the own policy
-  (`fwd_factor`, `posterior_update`; `Trial/Mind/Belief*.lean`). Left: the review of the
-  definitions and the move to the library.
+  filter theorem (`fwd_eq_fibre`, `fwd_eq_viewMass`) and the Bayes filter as the belief given the
+  memory (`Filter.exact`, `Filter.history_exact`; if the AI player's rule reads its belief:
+  `ownInput_bayes_isBeliefAt`, `Trial/Mind/InferenceBayes.lean`). The belief does not depend on the
+  own policy if the sensor shows the AI player each of its own moves, its memory is written from its
+  readings, its policy reads this memory and its information state only, and both policies compared
+  give the readings a probability that is not 0 (`fwd_factor`, `posterior_update`;
+  `Trial/Mind/Belief*.lean`). No statement says what the belief is after readings of probability
+  zero (the product form, option (c) of L9), so they hold for every convention there. Left: the same
+  independence from the core's `PerfectRecall` alone, the review of the definitions and the move to
+  the library.
 - 5.3 Assistance games as partially observed Markov decision processes of the AI player inside the
   framework; one small exact example.
   State (25 December 2026, trial): the posterior rule is exact, also for every rule of the AI player
@@ -5492,6 +5501,16 @@ refinement belongs to Stage 6 and to extension point A (Section 5.7).
   codes; a model that contains itself is a separate, marked fixed-point construction. The
   representation of codes freezes at Checkpoint 5, where it is first used; interpretation maps
   freeze at Stage 8 (default, to be confirmed; register HX-4).
+  State (25 December 2026, trial, for review): in a model with the rank law finitely many beliefs
+  and codes are reachable, for every sensor, updating rule and learning update
+  (`reachable_beliefs`, `reachable_codes`). The hypothesis on codes as first formalised admits no
+  code at all (`isEmpty_of_refersBelow`). With references counted after at least one move
+  (`RefersAfter`, `WellNested`), a quantity that reads the values of inner models has exactly one
+  solution, and every well-founded order that contains the references computes it
+  (`innerValue_existsUnique`, `innerValue_eq_innerBelow`; `Trial/Mind/Code*.lean`). The fixed-point
+  construction is kept apart (`CodeFixedPoint*.lean`). Defaults, for objection (HX-4, ruling 117):
+  this is the standing hypothesis, and a held model is read from its own start state; the other
+  reading stands beside it, and the two can differ (`self_readings_differ`).
 - 5.5 Several AI players with different information and different principals: definitions;
   information sharing by messages; an exact example in which sharing changes estimated power, and
   one with two priors, one information partition and different posteriors, in which two AI players
@@ -5509,15 +5528,21 @@ refinement belongs to Stage 6 and to extension point A (Section 5.7).
   expectation, and capabilities are computed separately for each model hypothesis ϑ. The "shared"
   case of the dynamic-consistency note, in which the human does not know ϑ either, is a second model
   in which ϑ is integrated out, and needs no second metric (default; question C18).
-  State (25 December 2026): both quantities and their order, for reach goals
-  (`Trial/Mind/HypothesesMean.lean`, `HypothesesEx.lean`), after the count also for real exponents
-  ζ ≥ 1 (`HypothesesReal.lean`); goals that are sequences are left.
+  State (25 December 2026, trial, for review): both quantities, for reach goals. They are equal for
+  one behaviour; the second is at most the first for the best behaviour and after the count; after
+  the logarithm neither order holds (`Trial/Mind/HypothesesMean.lean`, `HypothesesEx.lean`). For
+  real exponents ζ ≥ 1 the order after the count is proved for given capabilities, not for the count
+  of a model (`HypothesesReal.lean`). Goals that are sequences are left.
   Open (question C23; register EM-10): whether the EMPO metrics are to be defined on models with
   ambiguity moves. If they are: each metric per resolution of ambiguity, then the infimum and the
   supremum over resolutions. Working default: out of scope until Stage 6.
 
 *Checkpoint 5.* The filter theorem; the assistance-game example; codes work without universe
 problems; a claims audit; a checkpoint note.
+*Checkpoint 5 is complete (25 December 2026; `checkpoints/CHECKPOINT-5.md`).* The three mathematical
+criteria are met in the trial, the example for a world that the AI player sees, the codes with a
+repaired hypothesis on references. This hypothesis (register HX-4) and the reading of beliefs after
+readings of probability zero (L9) are settled with defaults, for objection (ruling 117).
 
 *Pitfalls.* Credal updates can dilate: updating a set of probabilities can make it wider. Wrong
 beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 6).
@@ -5679,9 +5704,10 @@ hidden information resolves such ties. Uniformisation adds waypoints and so chan
   codes froze at Stage 5 (default, to be confirmed; register HX-4).
   State (25 December 2026, trial, for review): exactness is proved for path laws, linear metrics,
   capabilities and the power count; the error of a misspecified model is given exactly for linear
-  metrics and bounded for capabilities and the power count, with examples in which the bounds are
-  attained (`Trial/Analyst/`; `notes/analyst.md`). Open: real exponents, maps on a part of the
-  states, other waiting times.
+  metrics with scalar values and bounded for capabilities and the power count. Examples attain the
+  bound for a capability with any number of events to go, and that for the power count with one
+  (`Trial/Analyst/`; `notes/analyst.md`). Open: real exponents, maps on a part of the states, other
+  waiting times.
 - 8.3 Several AI players with a shared no-disempowerment objective and different principals;
   information sharing; examples. As in task 5.5, the statements of Section 5.10 on teams and on
   strategic communication stay motivation, and the task proves exact examples only

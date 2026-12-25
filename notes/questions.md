@@ -925,6 +925,12 @@ none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
   belief b is the mean of 2^(−L(s)) over s drawn from b, which is not the mean of L. The question
   itself keeps its default (a), and the rest of design principle 4 stays (plan Section 5.1;
   `model-design.md`, Section 7.3).
+- *Status (25 December 2026; task 5.6).* Carried out with the default, for review: (a) is
+  `Mind.powerUnderCredence`, (b) the same metric on the model of `Mind.HiddenStart`. For reach
+  goals the two are equal for one behaviour (`Mind.gac_hidden`); for the best behaviour and for the
+  count of finitely many goals (b) is at most (a) (`Mind.hidden_best_le_mean`,
+  `Mind.hidden_powerCount_le`); after the logarithm neither order holds
+  (`Mind.Landing.log_both_ways`). Tree 3 is not in Lean.
 
 **C19. Exact beliefs and the AI player's own policy.**
 - *Question.* A Bayesian belief depends on the whole policy profile; the AI player's own policy
@@ -938,6 +944,12 @@ none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
   put with the options for L9 at Checkpoint 2.
 - *First needed.* Stage 5 (task 5.2).
 - *Sources.* gt-strands-VQ4, -D6, -D7, -M5.
+- *Status (25 December 2026; task 5.2).* Carried out with (a): beliefs are relative to a full
+  policy, and the filter theorem needs no recall. That the own policy cancels is proved under more
+  than (b): the sensor shows the AI player each of its own moves, and its memory is written from
+  its readings (`Mind.posterior_update`). From recall at its decision states alone nothing is
+  proved. If its rule reads its belief, the belief stays exact when the filter takes the action
+  shown as an input (`Mind.ownInput_bayes_isBeliefAt`).
 
 **C20. Communication between AI players (plan Section 5.10).**
 - *Question.* Are "sharing information cannot hurt a team" and the partition result of Crawford
@@ -951,6 +963,9 @@ none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
   attaches the behavioural assumptions to the two sentences.
 - *First needed.* Stage 5 (task 5.5); Stage 8 (task 8.3).
 - *Sources.* gt-strands-Q1, -VQ2, -D4, -D5; gt-note 12.
+- *Status (25 December 2026; tasks 5.5 and 8.3).* The default is applied. The exact examples exist
+  (`Trial/Mind/ShareAgree.lean`, `ShareEventEx.lean`, `Trial/Analyst/TwoAI.lean`); neither of the
+  two results is stated in Lean.
 
 ### Stage 6 (hierarchies)
 
@@ -1064,6 +1079,10 @@ none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
   Stage 2 should check that (a) can be written against the core.
 - *First needed.* Stage 9 (task 9.2).
 - *Sources.* lit-dima-Q1, -VQ1, -D1, -D2, -M3; brief C33.
+- *Status (25 December 2026; tasks 2.6 and 5.1).* Option (a) can be written against the core
+  (`EventGameForm.writeMem`, `MemRule`; `Trial/Aspiration/Rule.lean`). The Markov property of the
+  state with the memory is proved for a memory that an update rule writes
+  (`Mind.pathLawHist_eq_of_memAfter_eq`), not for one that the rule writes with its action.
 
 **C27. Where must the bound on long-term power hold?**
 - *Question.* A one-sided aspiration gives LP ≥ ℓ in expectation at the state where the
@@ -1164,8 +1183,9 @@ Section 7.2, M1; plan L9).
 - *Options.* (a) beliefs at the player's own decision points only, with no absent-mindedness for
   the pair of label and memory as a hypothesis; (b) the ratio of expected visits; (c) the
   hypothesis that the memory ticks on every statement about beliefs.
-- *Default.* None (rule 36). The trial states everything under the hypothesis `MemTicks`, where
-  the three options agree at the moments that all of them cover.
+- *Default.* None (rule 36). Under the hypothesis `MemTicks` the three options agree at the moments
+  that all of them cover. The trial needs it only for the bound 1 on the mass of a memory
+  (`fibre_mass_le_one`); its theorems on exact beliefs hold without it, in the reading (b).
 - *First needed.* Stage 5.
 - *Sources.* `notes/mind.md`, Sections 2.4 and 7.2.
 - *Withdrawn (13 December 2026; ruling 54).* Updating rules are candidates, studied axiomatically;
@@ -1180,7 +1200,8 @@ M3).
 - *Why it matters.* It fixes what "the AI player's beliefs are exact" means when its model is not
   the analyst's. A question of scope.
 - *Options.* Not listed yet; Stage 8 proposes them.
-- *Default.* None (rule 36). The trial states exactness for one form only.
+- *Default.* None (rule 36). The trial states exactness for one form only; the interpretation maps
+  of `Trial/Analyst/` compare metric values, not beliefs (25 December 2026).
 - *First needed.* Stage 8.
 - *Sources.* `notes/mind.md`, Section 7.2.
 - *Withdrawn (13 December 2026; ruling 54).* Updating rules are candidates, studied axiomatically;
@@ -2074,7 +2095,8 @@ specification of tasks 2.5, 2.6 and 2.10). C37 was added the same day (the speci
 `main` on 19 December 2026, with the port of that task. C38 and C39 were added on 19 December 2026
 (the specification of task 2.7, ported to any updating rule), and C40 the same day (its result).
 
-Class C by stage: Stage 3: 3 (C1 to C3); Stage 4: 16 (C4 to C16, C30, C31, C33); Stages 3 and
+Class C by stage: Stage 2: 1 (C37); Stage 3: 3 (C1 to C3);
+Stage 4: 16 (C4 to C16, C30, C31, C33); Stages 3 and
 4: 1 (C17); Stage 5: 5 (C18 to C20, C34, C35); Stage 6: 4 (C21 to C24); Stage 7: 1 (C25); Stage 8: 1 (C36); Stage 9: 8
 (C26 to C29, C32, C38 to C40).
 

@@ -1346,6 +1346,8 @@ ids and leave the details to the reports.
   freeze point: the representation of codes at Stage 5, where it is first used (principle 3 of
   Section 7.1); interpretation maps at Stage 8.
 - **Edit:** plan:881–888, 1020–1022, 1099, 1102.
+- **Status (25 December 2026):** the default is kept at Checkpoint 5, with references counted after
+  at least one move (`RefersAfter`, `WellNested`); as first formalised the order admitted no code.
 
 ### HX-5. The aspiration rule and memory
 - **Severity / mark:** medium · [default]

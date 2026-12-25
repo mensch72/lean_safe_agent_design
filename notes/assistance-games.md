@@ -15,11 +15,12 @@ assistance game is an object; the AI player's decision rule and its updating rul
 of the AI player (ruling 54), and the note states what holds of the candidates it uses.
 Representation choices are working defaults, easy to reverse (Section 7.3).
 
-**Status of the claims.** Nothing here is compiled or proved. No Lean build was run for this note
-(another build was running); the signatures below were written against the declarations as read
-in the files named, and are unchecked. Statements marked *by hand* were derived on paper;
-*expected* means: to be proved in phase 2; *task 5.2* or *task 5.3* means: stays `sorry` in
-`Trial/`. The words of ruling 83 are used: the SemiMarkov, Tick and Round domains. The results of
+**Status of the claims** (25 December 2026). The note was written on paper before its trial files.
+Every statement that it expects is now proved in `Trial/CIRL/`, except that the joint belief C1b
+follows the tilted rule and respects meanings: that is false (Section 9, finding 7). `Trial/CIRL/`
+has no `sorry`. Section 6.5 lists the statements with their status. The signatures below are those
+of the plan for the trial; the files are the reference. Statements marked *by hand* were derived on
+paper only. The words of ruling 83 are used: the SemiMarkov, Tick and Round domains. The results of
 phase 2 (14 December 2026) are added at the ends of Sections 4.4, 4.5, 5.3, 6.5 and 9, marked
 *phase 2*; there the claims are compiled or checked by the kernel unless marked otherwise.
 
@@ -93,7 +94,8 @@ label in the state: one closed model for each label, the prior outside.
 unchanged at draw and landing, and shown in no information map) to build forms with the
 component, and (c) for the value of a model without the component. A statement relates (a) and
 (c): on `withLabel`, the value at a state with label θ is the value of the closed model of θ
-(`labelValue_withLabel`, expected).
+(`labelValue_withLabel`, proved for commutative scalars, if the model has the rank law and every
+behaviour stays on the menus).
 
 **Reason.** L2 reads components through functions; decision 6 makes the component optional, and
 (c) is the model without it, as in the EMPO paper's record (`cond h θ` is π_H(θ)). A label that
@@ -126,7 +128,7 @@ believed behaviour while h has the utility θ. The family carries no volume, and
 missed is the special case that the plan names (Section 5.5, "a goal is the special case in which
 the utility is the goal reward"): the reach goal g with first-hit semantics is the meaning with
 reward 1 and factor 0 at hits, reward 0 and factor 1 elsewhere, and its value is `gacBelow`, by
-definition (`utilValue_ofReach`, expected by `rfl`). (b) cannot express first-hit goals; (c)
+definition (`utilValue_ofReach`, proved by `rfl`). (b) cannot express first-hit goals; (c)
 leaves the linear core (L14). Labels come before states (decision 10): Γ does not depend on X,
 and a label gets a meaning in each model, so `UtilMeaning` mentions the model's S, X and D. The
 kind of meaning belongs to the goal data of the common module (`notes/what-belongs-where.md`, the
@@ -201,12 +203,15 @@ def cirlStep [Field K] (own : S.M → Bool) (σ : Γ → StatePolicy S X K) (b :
   Mind.normalise (b.reweight (lik own σ m))
 ```
 
-Its exactness, the statement that on `withLabel` with the world sensor (r perceives the world
-move, not the label) the memory updated by `cirlStep` from the prior satisfies `IsUtilBelief`, is
-`cirlStep_exact`, proved since 25 December 2026 (`Trial/CIRL/BeliefPost.lean`). In it r's own moves
-do not read the memory; for the game, where r plays a rule on its memory, the theorem is
-`cirlStep_exact_rule` (same file). The independence of r's own policy is task 2.5's
-`posterior_update` (under `SeesOwnPlay`; proved, `Trial/Mind/BeliefFactor.lean`), not restated.
+Its exactness is `cirlStep_exact`, proved since 25 December 2026 (`Trial/CIRL/BeliefPost.lean`): on
+`withLabel` with the world sensor (r perceives the world move, not the label), with the prior as the
+first memory, the memory updated by `cirlStep` is a posterior, in product form, of the label given
+that memory. The law it refers to is the mean over the prior of the occupation measures from the
+states (x₀, θ); `IsUtilBelief`, which starts at one state, is not the form of the theorem. The prior
+has to be a probability, and r's own moves read neither the memory nor the label; for the game,
+where r plays a rule on its memory, the theorem is `cirlStep_exact_rule` (same file). The
+independence of r's own policy is task 2.5's `posterior_update` (under `SeesOwnPlay` and further
+hypotheses; proved, `Trial/Mind/BeliefFactor.lean`), not restated.
 
 **Reason.** (a) needs no division and no convention at mass 0: where the restricted occupation
 measure has mass 0 every belief satisfies the identity, so nothing is claimed there (ruling 79;
@@ -286,10 +291,10 @@ and (c) exclude laws of other types; (d) makes the discount a parameter of a met
 21 excludes. Whether the human's own discount must be exponential in time is question AG1
 (Section 7.2).
 
-The weights of a meaning are unit weights where the discount is exponential at a rate ω ≥ 0
-(`utilWeight_unitWeight`, expected from `laplaceWeight_unitWeight` and the laws of
-`WaitLaw.discount` in `Trial/Models/Discount.lean`, the latter for clocks and fixed durations
-whose factor is at most 1), so the sub-probability lemmas of the core apply.
+The weights of a meaning are unit weights where the discount is exponential at a rate ω ≥ 0: for
+Mathlib's laws by `utilWeight_unitWeight_laplace`; for `WaitLaw` by `utilWeight_unitWeight`, if the
+model is well-formed, the factor function has values between 0 and 1, and every piece of a wait has
+a factor of at most 1 (both proved). So the sub-probability lemmas of the core apply.
 
 **The value as an expected discounted sum.** Write T_k for the time at which the k-th move of a
 history ends. The value is meant to be the mean of the sum over k of e^(−ωT_k) times the reward
@@ -302,8 +307,9 @@ moves; (2) the mean over the path law of the sum of these products times the rew
 Step (2) is `utilValue_eq_pathLaw` (task 5.2, as `occ_eq_pathLaw` of task 2.5), proved by
 induction on the available path-law fuel. The statement now takes `CommSemiring`: moving utility
 discounts through path-law probabilities is the Fubini step and requires commutativity; the
-trivial semiring needs no separate algebraic argument. The agreement with `pathLawFrom` remains
-the open `PrefixWeightAgrees` kind.
+trivial semiring needs no separate algebraic argument. The path law in it is the core's
+`pathLawFrom`, for a well-formed form and a behaviour that is a policy at every draw; the open
+`PrefixWeightAgrees` is not needed.
 
 ### 3.3 The value of an assistance game, and the tilted belief
 
@@ -320,11 +326,12 @@ behaviour given θ: `G.closeWith H.own π (H.cond A.principal θ)`. With the lab
 `labelValue G 𝒰 labelOf σ` is the linear metric whose weight, reward, factor and final value are
 read from the meaning of the label at the source of each move; on `withLabel` and under the
 state policy `byLabel σ` (the policy of the label of the state), its value at (x, θ) is
-`utilValue G (𝒰.meaning θ) (σ θ) x` (`labelValue_withLabel`, expected), and its mean over the
-prior is `Assist.value` (`value_atPrior`, expected, from `atBelief`). So the two forms of the
+`utilValue G (𝒰.meaning θ) (σ θ) x` (`labelValue_withLabel`, proved), and its mean over the
+prior is `Assist.value` (`value_atPrior`, proved, from `atBelief`). So the two forms of the
 model, with and without the component, have the same value.
 
-**The tilted belief** (by hand). Each label discounts with its own weight (ruling 21). Write
+**The tilted belief** (by hand; proved since in the form of Section 4.2, `beliefValue_eq_mean`).
+Each label discounts with its own weight (ruling 21). Write
 V_θ for the value of θ's meaning under σ θ, b for a law on the labels, and W(b, z) for the mean
 over b of V_θ(z). Expand V_θ by its defining equation; the law of a move under θ is
 R · σ θ(a) · L, where only σ θ depends on θ. Then
@@ -417,12 +424,14 @@ records what can be written, what needs a congruence lemma, and what the kernel 
   the same form under `memPolicy` (the rule at the own moves, σ θ elsewhere). **The reduction**,
   `beliefValue_eq_mean` (proved since 25 December 2026, `Trial/CIRL/BeliefMean.lean`; its general
   form, with a hidden world, is task 5.3's): if the
-  filter follows the tilted update (`IsTilted F`), then at every state z the value of the belief
-  form is the mean of `memValue θ z` over the meaning of the memory; at the start, with the prior
-  as the first meaning, this is `Assist.value` for the rule. It is expected to need only
-  non-negativity: where the meaning is the zero measure both sides are 0 (by hand), so no
-  convention of L9 enters. If its proof exceeds the step, it stays `sorry` and its kernel
-  instances on the example (Section 6.4) stand for it.
+  filter follows the tilted update (`IsTilted F`), then at every state z whose memory has a
+  non-negative meaning the value of the belief form is the mean of `memValue θ z` over the
+  *normalised* meaning of the memory; at the start, with a prior of mass one as the first meaning,
+  this is the mean of the labels' values over the prior, the value of the game for the rule. The
+  theorem asks for the rank law, for behaviours and a rule on the menus, and for non-negative
+  behaviours, laws of draws and landings, discounts and factors; the rule may have any weights.
+  Where the meaning is the zero measure both sides are 0, so no convention of L9 enters. On the
+  example it holds for every number of rounds (`reduction_rounds`, `KitchenBelief.lean`).
 - **P3, the memory written by the AI player's action** (route A, Section 5): the menu of r's
   moves pairs its actions with a list `mems` of beliefs, so beliefs are listed, compared (the
   clause of `WF` that the menu has no repetitions), and are state components after r's moves.
@@ -602,7 +611,7 @@ through `other`; this is recorded, not tested.
 
 The statements of route A that the trial needs: legality of the rule and of the other movers'
 behaviour (`MemRule.OnMenu`, `StatePolicy.OnMenu` on the form that writes memory); the defining
-equation (`MemRule.value_eq`); the agreement of the two routes (`routeA_eq_routeM`, expected:
+equation (`MemRule.value_eq`); the agreement of the two routes (`routeA_eq_routeM`, proved:
 the value of the rule on route A equals that on route M when the belief r writes is the belief
 route M computes); and four statements about the scaled family `Kitchen.many n` for every n,
 which the kernel cannot decide and which have to be proved by hand, so that the count is not
@@ -672,6 +681,9 @@ routes at the start (`routeA_start`).
 | `Trial/CIRL/Utility.lean` | `Trial.Mind.Belief` (which brings `Trial.Models.Inputs`, `Trial.Models.Humans` and `Trial.Aspiration.Rule`), `SafeAgents.Bridges.Mathlib`, `Trial.Models.Discount` | Sections 1 and 3: utility goals, the label, the prior, the values |
 | `Trial/CIRL/Belief.lean` | `Trial.CIRL.Utility` | Sections 2 and 4: the CIRL and tilted updates, the carriers, the belief form, route A |
 | `Trial/CIRL/Kitchen.lean` | `Trial.CIRL.Belief`, `Trial.Mind.Embedded` (for `augmentInfo_wf` and `Resp.occLabels`) | the example, its kernel checks and the counts of Sections 4 and 5 |
+| `BeliefAlg.lean`, `BeliefMean.lean` (same folder; task 5.3) | `Trial.CIRL.Belief` | the algebra of a tilted belief, and the reduction `beliefValue_eq_mean` |
+| `BeliefDefect.lean`, `BeliefPost.lean` (same folder; task 5.3) | `BeliefAlg.lean` | the exactness of the posterior rule: `cirlStep_exact`, `cirlStep_exact_rule` |
+| `KitchenBelief.lean` (same folder; task 5.3) | the files above | both theorems on the example, for every number of rounds |
 
 The Lake library `Trial` picks the files up by its glob; the row in `Trial/README.md` is the main
 session's. Namespace `CIRL` inside `SafeAgents`, the example in its namespace `Kitchen`. No
@@ -816,7 +828,10 @@ either needs `DecidableEq` of the states):
 6. For n = 4 and n = 8: checks 2 and 4 with C1a and C1b, and C0 for n = 4 only (its states are
    the 4^n histories of the rounds); kernel time recorded.
 
-### 6.5 What is proved, and what stays `sorry`
+### 6.5 What is proved
+
+The first table is the expectation of 14 December 2026, before the trial files, with three rows
+brought up to date; the second is the result. No statement of `Trial/CIRL/` is open.
 
 | Statement | File | Status | Used by |
 |---|---|---|---|
@@ -853,8 +868,8 @@ fails is reported with its counterexample, not weakened silently.
 | `jointFilter_isTilted` | false (`jointFilter_not_isTilted`); along the reachable states, kernel (`jointFilter_tilted_reach`) |
 | `RespectsMeaning` | C0, C1a, C2 from `respectsMeaning_of_isTilted`; C1b false (`jointFilter_not_respectsMeaning`) |
 | `memValue_congr`, `beliefValue_congr` | proved, 39 and 67 lines |
-| `beliefValue_eq_mean` | proved since (`BeliefMean.lean`); kernel instances at every state of one round (`reduction_C1a_tilt`, `reduction_C1a_plain`, `reduction_C1b_tilt`) |
-| `tiltMemRule_onMenu`, `routeA_eq_routeM` | proved under `DrawKeeps`, with the clamp onto `mems` (D, D) |
+| `beliefValue_eq_mean` | proved since (`BeliefMean.lean`); at the start of the example for every number of rounds (`reduction_rounds`); kernel instances at every state of one round (`reduction_C1a_tilt`, `reduction_C1a_plain`, `reduction_C1b_tilt`) |
+| `tiltMemRule_onMenu`, `routeA_eq_routeM` | proved, with the clamp onto `mems` (D, D); the second under `DrawKeeps` and if each move of r has one possible landing |
 | the four statements for every n | `cond_onMenu`, `reward_eq_zero` (B), `lik_eq` (corrected), `invM_step` |
 | checks 1 to 6 | 1: `wf`, by hand for every n; 2 to 5: kernel, n = 1; 6: in part, outside the build (Section 4.4) |
 
@@ -1004,8 +1019,8 @@ Both rules are candidate updating rules of the AI player (ruling 54); neither is
   states it reaches (kernel, one round; phase 2: Section 9, finding 7). It goes with **the value
   from the start**: the value of the belief form under the tilted belief is the mean, over the
   meaning of the memory, of the per-label values (`beliefValue_eq_mean`, proved,
-  `Trial/CIRL/BeliefMean.lean`), so a rule that is best for this value at the start stays best later
-  (time-consistent).
+  `Trial/CIRL/BeliefMean.lean`), so a rule that is best for this value at the start stays best at
+  the later states that it reaches (time-consistent; by hand, no theorem).
 - **The posterior rule** `cirlStep` (Section 2): reweight by the likelihood only, then normalise;
   the conditional probability of the label given what r has perceived (`IsUtilBelief`,
   `cirlStep_exact`, `cirlStep_exact_rule`, proved). Its carrier is `postFilter` (a `FinDist` in the

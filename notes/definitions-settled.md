@@ -125,19 +125,27 @@ lists it here.
 | `PerfectGroupRecall` | If the members of a group have the same label at two moves, the group has the same record before both: the labels and actions of its earlier moves. | `PerfectGroupRecallAll` asks this at all histories and is stronger. For one member it is the perfect recall of this player. |
 | `CompleteInformationAtDraws` | At each of their moves the people assessed know the history and the chance draw of the move. | `CompleteInformation` asks for the history only; that is not the library's complete information (`not_CompleteInformationCounts`). |
 
-## 12. Beliefs, and policies written as code
+## 12. Beliefs, assistance games, and models held as codes
 
 | Definition | Meaning | Beside it, or left out |
 |---|---|---|
-| `Filter`, `IsBeliefAt` | A memory with a rule for updating it, and a map from memories to beliefs; the belief at a memory is the posterior given that memory. | At memories of probability 0 the belief is free. |
+| `Filter`, `IsBeliefAt` | A memory with a rule for updating it, and a map from memories to beliefs; the belief at a memory is the posterior given that memory, where every visit to a state with that memory counts. | At memories of probability 0 the belief is free. If a memory can recur along a history (not `MemTicks`), this is a ratio of expected numbers of visits and no conditional probability. |
+| `Mind.Sensor`, `Mind.SeesOwnPlay` | What a player perceives of a move: a function of the event type, the states before and after the move and the action. The second: from a reading the player can tell whether the move was its own, and then its information and its action. | The length of a wait is not perceived, unless the state records it. |
+| `Mind.occ`, `Mind.IsPosteriorOf` | The expected number of visits to each state; a belief is a posterior of a measure if the belief times the total mass gives the measure. | Division by the mass, which is not possible at 0 (plan L9, open). |
+| `Filter.IsBayes`, `UpdateRule` | A filter is exact if every single update is, for every memory and every reading. An updating rule is any function from the model, the assumed behaviour, the sensor, the belief and the reading to the next belief. | Bayes' rule is one updating rule; candidate axioms stand in `notes/updating-axioms.md`. |
+| `UtilMeaning`, `Assist` | What a utility means in a model: a reward for each move, received at its landing, a factor that can end the sum, a final value, and the person's own discount of waits. An assistance game names the person whose utility is unknown and the AI player's prior. | A reward alone; a function of whole histories; the analyst's law of the utility, which can differ from the prior. |
+| `cirlStep`, `tiltStep` | Two updates of the belief about the utility: by the probability of the action seen; or also by the discount and the stopping factor of each utility. | Both, side by side; they agree if all utilities discount and stop alike. |
+| `beliefForm`, `beliefPolicy` | The assistance game with the belief in place of the utility: the others act as the belief predicts, by the mean over the utilities. | |
 | `PlaysLabel` | The others follow the behaviour that belongs to the label (their hidden goal); the robot's own moves do not read the label. | |
 | `ReadsMenu` | A rule reads the values of the actions on its menu only. | |
-| `RefersAfter`, `WellNested` | One program refers to another only after at least one move, and there is no endless chain of such references. | Programs that refer to each other in a circle have a meaning only as a fixed point; such constructions are marked. |
+| `CodeSpec` | A state holds a label, the code; a map gives each code its model. All models of one map share the signature and the type of states. | `CodeSpec.Bundled`, a signature and a type of states for each code; no theorem yet. |
+| `RefersAfter`, `WellNested` | A model refers to a second one if some state that it reaches after at least one move holds the code of the second. Well nested: there is no endless chain of such references. | References counted from the start state on, where every state holds a code: then there is an endless chain as soon as there is a code (`isEmpty_of_refersBelow`). |
+| `InnerMetric`, `innerStep` | A quantity of a model that reads the same quantity of the models held where its moves land, each read from its own start state. For models that refer to each other in a circle this is a fixed-point equation, which may have no solution or many; such constructions are marked. | A held model read from the state that holds it (`CodeSpec.atState`); the values can differ (`self_readings_differ`). |
 | `Mind.powerUnderCredence` | "The power under uncertainty" is the mean, under the AI player's credence, of a metric that is computed for each hypothesis. | The same metric on a model in which the hypothesis is hidden from the humans too (`Mind.HiddenStart.form`). |
 | `Mind.agree_iff_propOn`, `Mind.agree_iff_scaledOn` | "The same belief after every record of positive probability": positive under both priors, or positive under at least one. | The mix of the two readings, which gives a false statement. |
 | `Mind.shownBy` | Sharing as a record that is shown: the receiver sees the record that the sender holds when it shares, so not what the sender learns by the sharing move itself. | `Mind.toldBy`, a message. |
 | `Mind.toldBy`, `Mind.TalksBy` | A message is an action of the sender from its menu. The receiver reads it under its own model of the sender, in which the law of the message depends on the sender's record only. | Neither variant assumes that messages are free of cost or true. |
-| `Mind.MessageOnly` | The message changes nothing in the world but what the receiver knows. | Messages with side effects; there `told_eq_shown` is not claimed. |
+| `Mind.MessageOnly` | Which message is sent changes neither the law of the next state nor what the receiver perceives beside the message. | Messages with side effects; there `told_eq_shown` is not claimed. |
 
 ## 13. Aspirations
 
@@ -215,7 +223,7 @@ The axioms that hold exactly for this metric (`notes/weighted-metric.md`; none i
 | `InterpMap` | Three maps, for states, event types and actions, from reality to a model. Every state of reality has an image; the map may forget and need not reach every state of the model. | Maps on a part of the states only; maps of movers and information states (the believed policy is the image of the policy in force, by denotation). |
 | `InterpMap.CommutesOpen`, `InterpMap.Commutes` | Exactness draw by draw and landing by landing, without policies; and for the law of one move, under given policies. | The first gives the second if the policies correspond. Models with coarser steps are macro models. |
 | `InterpMap.misPre`, `InterpMap.misLand` | Total variation distance between the image of reality's law and the model's law, for the draws and for the landings. | The difference in the integrand at hand, which depends on the goal (`gac_error_le_integrand`). |
-| `InterpMap.Comparable` | Terminal flags, waypoint flags and weights agree along the map, and weights lie in `[0, q]`. | Models with other waiting times. |
+| `InterpMap.Comparable` | Reality and model are well formed, and both policies are legal; terminal flags, waypoint flags and weights agree along the map, and weights lie in `[0, q]` with `q ≤ 1`. | Models with other waiting times. |
 | `TwoAI.keep`, `TwoAI.most` | Two readings of "do not lower this person's power": no less than after doing nothing; no own action leaves more. | Both, side by side; the example separates them. |
 
 ## 18. Open, with the default used
@@ -233,6 +241,9 @@ An open point does not hold up work: the default is used, or the variants stand 
 | Is (GR) an axiom or a rule for the yardstick? | An axiom, with the exact condition as a theorem. |
 | Forms that end in the middle of an event. | Only completed events are steps of a prevention goal. |
 | Responsibility when people outside the group choose at random. | A research question; no definition. |
+| What is an exact belief after readings of probability zero (plan L9)? | Nothing is fixed there: a belief is exact if belief times total mass is the mass, which every belief meets at mass 0. The theorems hold for every convention. |
+| When may a quantity be evaluated inside a model that an AI player holds (register HX-4)? | If the references between such models are well nested, counted after at least one move. Circles are fixed points and marked as such. |
+| From which state is a held model read? | From its own start state. The reading from the state that holds it stands beside it (`CodeSpec.atState`). |
 
 ## 19. Coarse models and their brackets
 
