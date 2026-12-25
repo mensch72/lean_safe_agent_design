@@ -5,10 +5,12 @@ import Trial.Power.Axioms.Parallel
 
 For review (rule 37).  `coverageDomain` asks nothing of the record's policies `H.cond` and
 `H.joint`, under which the capability is evaluated (`HumanModel.aimed`), so capabilities
-outside `[0, 1]` are not excluded there [by hand; no such member is constructed in Lean yet],
-where `IPSeparableGen` says nothing of the inner function.  The repair asks the laws of the
-record (`HumanModel.WF`) in the domain.  Both the claim `FirstTheoremIPZRel` and the repair
-`FirstTheoremIPZRelRec` are open.
+outside `[0, 1]` occur there (`coverageDomain_cap_any`, `FirstIPVerdictZCap.lean`), where
+`IPSeparableGen` says nothing of the inner function.  The repair asks the laws of the record
+(`HumanModel.WF`) in the domain.  Both the claim `FirstTheoremIPZRel` and this repair are proved,
+but hold emptily (`firstTheoremIPZRel`, `firstTheoremIPZRelRec`, `FirstIPVerdictZEmpty.lean`); the
+repair with content is `FirstTheoremIPZFaithful` (`FirstIPVerdictZFaithful.lean`), proved in
+`FirstIPVerdictZMain.lean`.
 -/
 
 namespace SafeAgents
@@ -23,8 +25,8 @@ def coverageRecDomain : GenDomain ℝ := fun _ _ _ W H π =>
   coverageDomain W H π ∧ H.WF W.toEventGameForm GoalSet.toGoalFamily
 
 /-- **`FirstTheoremIPZRel` on the coverage domain with the laws of the record** (a repair
-proposed on 24 December 2026, ruling 112; open): the statement `FirstTheoremIPZRel` with
-`coverageRecDomain` in place of `coverageDomain` throughout.
+proposed on 24 December 2026, ruling 112; it holds emptily, `firstTheoremIPZRelRec`): the
+statement `FirstTheoremIPZRel` with `coverageRecDomain` in place of `coverageDomain` throughout.
 
 The claim has no parameters; inside it, Q3 (`AdditiveOuter`), then for every `I`, every rate
 `ω > 0` and robot discount `dr`, with `C = paperGAC (RuleFamily.paper dr (Discount.ofRate ω))`
