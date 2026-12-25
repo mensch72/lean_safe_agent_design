@@ -9,11 +9,11 @@ But **`exists_rule` does not mean what its name says**: its intended form is fal
   history; neither the family nor its convexity is needed (`exists_rule_of_meets`)
 - disproved: the intended form `ExistsPropagatingRule` (`RulePropagates`), by
   `not_existsPropagatingRule` (`RuleCounter`)
-- proved, new: its repairs `exists_rule_of_sourceDetermined` (**carries the intended meaning**) and
-  `exists_rule_sourceLabel` (`RuleRepair`); `SetSpec.feas_eq_values_markov` (`SetValuedLemma1`)
+- proved, new: its repairs `exists_rule_of_sourceDetermined` (**carries the intended meaning**), the
+  more general `exists_rule_of_sharedDrawsAgree`, and `exists_rule_sourceLabel` (`RuleRepair`);
+  `SetSpec.feas_eq_values_markov` (`SetValuedLemma1`)
 - counter-models, new (`SetValuedCounter`): Lemma 1 fails without `SourceDetermined`
-  (`HiddenCoin.feas_ne_convexHull_pure`) and with a negative factor (`SignedFactor.…`, same name)
-- open: nothing
+  (`HiddenCoin.feas_ne_convexHull_pure`) or with a negative factor (`SignedFactor`).  Open: nothing
 ## New statements that carry meaning (`r : AspRule S X K V Λ`, `P : SetSpec G V`, `F : Family G V`)
 ```lean
 def Reached r P (z₀ z : X × Λ) : Prop :=
@@ -34,12 +34,15 @@ def ExistsPropagatingRule : Prop :=
     (∀ x, Convex K (F.st x)) → (∀ x e y, Convex K (F.pend x e y)) →
     (∀ x e y a, Convex K (F.act x e y a)) → ℰ ⊆ F.st x₀ → ℰ.Nonempty →
     ∃ r : AspRule S X K V (Set V), r.mean = id ∧ r.OnMenu G ∧ r.PropagatesFrom P contV F (x₀, ℰ)
+def SharedDrawsAgree P F : Prop := ∀ x x' p, (G.pre x).Charges p → (G.pre x').Charges p →
+  F.pend x p.1 p.2 = F.pend x' p.1 p.2 ∧ F.act x p.1 p.2 = F.act x' p.1 p.2 ∧
+    ∀ a z, P.cm ⟨x, p.1, p.2, a, z⟩ = P.cm ⟨x', p.1, p.2, a, z⟩ ∧ [the same for P.κ]
 ```
-`exists_rule_of_sourceDetermined`: with `SourceDetermined G` added, one such `r` serves **all** `x` and
-non-empty `ℰ ⊆ F.st x`, also in the strong reading, with `r.value P contV (x, ℰ) ∈ ℰ`; its laws are
-policies at the draws and its updates write at most one point.  `exists_rule_sourceLabel`: the same
-without `SourceDetermined`, for labels `X × Set V`, `r.mean = Prod.snd`.  `feas_eq_values_markov`:
-under Lemma 1's hypotheses `P.feas x` is the set of values of the state policies `τ.IsPolicy G`.
+The repairs add `SourceDetermined G`, or `SharedDrawsAgree P F`, or neither with labels `X × Set V`
+and `r.mean = Prod.snd`.  Then one such `r` serves **all** `x` and non-empty `ℰ ⊆ F.st x`, also in the
+strong reading, with `r.value P contV (x, ℰ) ∈ ℰ`; its laws are policies at the draws and its updates
+write at most one point.  `feas_eq_values_markov`: under Lemma 1's hypotheses `P.feas x` is the set of
+values of the state policies `τ.IsPolicy G`.
 ## Files and checks
 `Trial` is built by globs: no import line, no trial copy to remove; nothing moves to `SafeAgents/`.
 `leancheck` of all 12 files: `rc=0 errors=0 warnings=0`; `lake build`: "completed successfully (18293
@@ -48,11 +51,10 @@ jobs)".  `#print axioms` of all results above: `[propext, Classical.choice, Quot
 1. The counter-model: chance tosses a coin, and the AI player guesses in a pre-event state that hides
    it.  `{1}` must be held after both results, so one law would have to be right twice.  It refutes
    the claim for the largest family (all feasibility sets) and for any law, even off the menu.
-2. So aspiration sets alone are not enough as labels (L6, C26): the form must show the source, or the
-   label must store it; then the rule acts on what the mover may not observe (D11).
-3. For existence, point aspirations suffice; with `SourceDetermined` and `κ ≥ 0` not even memory is
-   needed.  [by hand] For the first repair it should suffice that contributions, factors and family
-   do not read the source at shared draws.
+2. So aspiration sets alone are not enough as labels (L6, C26): the form must show the source, or
+   nothing may depend on it, or the label must store it (the rule may then act on what the mover does
+   not observe, D11).  If `cm` and `κ` do not read the source, `sharedDrawsAgree_feasFamily` applies.
+3. For existence point aspirations suffice; under Lemma 1's hypotheses not even memory is needed.
 ## Proposed rows; next round
 `Trial/README.md`: 0 `sorry`, ten new files.  `notes/aspiration.md`, Sections 4, 5, 7, 9: all proved,
 with points 1 to 3.  `NAMES.md`: `PropagatesFrom`, `PropagatesAt`, `freeValue`.  The task is finished.

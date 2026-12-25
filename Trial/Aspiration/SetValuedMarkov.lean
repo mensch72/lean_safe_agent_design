@@ -328,28 +328,6 @@ theorem setLaw_isPolicy [LinearOrder K] {G : EventGameForm S X K D} {τ : StateP
 
 end SetLaw
 
-/-- in a well-formed form with `SourceDetermined` two states that draw the same pending move are
-equal.
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of `G`
-* `[Field K]`, `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the ordered field of the weights
-* `[WaitWF D]`: the well-formedness of the laws of waiting times
-* `G`: the event game form
-* `hG`: the hypothesis that `G` is well formed
-* `hsrc`: the hypothesis that the pre-event state of a move determines its source
-* `x`, `x'`: the two states
-* `p`: the pending move
-* `hp`, `hp'`: the hypotheses that both draw `p` with non-zero weight
-
-The result is `x = x'`. -/
-theorem source_unique [Field K] [LinearOrder K] [IsStrictOrderedRing K] [WaitWF D]
-    {G : EventGameForm S X K D} (hG : G.WF) (hsrc : SourceDetermined G) {x x' : X} {p : S.E × X}
-    (hp : (G.pre x).Charges p) (hp' : (G.pre x').Charges p) : x = x' := by
-  obtain ⟨m, hm, h1, -, h2⟩ := exists_isMove_of_charges hG hp
-  obtain ⟨m', hm', h1', -, h2'⟩ := exists_isMove_of_charges hG hp'
-  rw [← h1, ← h1']
-  exact hsrc m m' hm hm' (h2.trans h2'.symm)
-
 /-! ### From a randomised state policy to pure ones -/
 
 namespace SetSpec

@@ -16,8 +16,9 @@ Done (compiled, committed):
   (weak reading), `PropagatesAt` (strong reading), and the intended statement
   `ExistsPropagatingRule` (closed `def`).
 - `Trial/Aspiration/RuleCounter.lean` (new): `not_existsPropagatingRule` (the hidden coin).
-- `Trial/Aspiration/RuleRepair.lean` (new): the repairs `exists_rule_of_sourceDetermined` and
-  `exists_rule_sourceLabel`, proved; the rule writes point aspirations only.
+- `Trial/Aspiration/RuleRepair.lean` (new): the repairs `exists_rule_of_sharedDrawsAgree` (general),
+  `exists_rule_of_sourceDetermined` and `exists_rule_sourceLabel`, proved; the rule writes point
+  aspirations only.
 - `Trial/Aspiration/SetValuedMarkov.lean`, `SetValuedJoint.lean` (new), `SetValuedLemma1.lean`:
   `SetSpec.feas_eq_convexHull_pure` (Lemma 1) proved, statement unchanged; on the way
   `SetSpec.feas_eq_values_markov` (one memoryless state policy reaches every feasible value).

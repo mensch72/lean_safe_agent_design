@@ -17,10 +17,10 @@ self-supporting family" means.
   `PropagatesFrom.value_mem`: such a rule fulfils the aspiration at the start.
 * **The intended claim.**  `ExistsPropagatingRule`: the hypotheses of `exists_rule`, with the
   conclusion `PropagatesFrom`.  It is false (`not_existsPropagatingRule` in
-  `Trial/Aspiration/RuleCounter.lean`): the rule's law does not read the source of a move.  Two
+  `Trial/Aspiration/RuleCounter.lean`): the rule's law does not read the source of a move.  The
   repairs are proved in `Trial/Aspiration/RuleRepair.lean`: with `SourceDetermined G`
-  (`exists_rule_of_sourceDetermined`), and with the source stored in the label
-  (`exists_rule_sourceLabel`).
+  (`exists_rule_of_sourceDetermined`; more generally `exists_rule_of_sharedDrawsAgree`), and with
+  the source stored in the label (`exists_rule_sourceLabel`).
 -/
 
 namespace SafeAgents
