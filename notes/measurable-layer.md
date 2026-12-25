@@ -1150,3 +1150,44 @@ qualifications of Section 5.5 (the first is now ruling 87) and these: E5 takes m
 weights; `measurable_cons` and E6 are not proved, so the path law is untested; the race's
 identity with the race of the two rests (`raceKernel_eq_race`) and memorylessness are statements
 only (all but E6 proved since: the status in 11.1).
+
+## 12. Agreement of the power quantities, motion, an example (25 December 2026)
+
+All statements of this section are proved in `Trial/Measurable/`, unless marked.
+
+### 12.1 Agreement
+
+`PowerSpec` lists what the power quantities read besides the model: goals, weights, exponents,
+discounts, behaviours, values at the end. `powerCap`, `countOf`, `indivOf`, `presentOf`, `powerLow`
+and `powerLong` are the same formulas for both kinds of forms (`Agree.lean`). `Agreement` collects
+the equalities; `agreement` proves them for `G` and `G.toKernelForm` with any type of laws,
+`agreement_laws` for the finite family of laws and Mathlib's probability measures
+(`WaitLaw.toProb`).
+`KernelForm.powerLow_eq` is the recursion `V(x) = E[κ (1 − w) 2^(−η P(x)) + w V(x′)]`.
+
+### 12.2 The two kernels and the four properties (`Occupation.lean`)
+
+`Motion` has the event kernel `κ(x; (e, y), τ)` and the occupation kernel `O(x; ds, dz)`; both are 0
+where the play has ended. `Meas`, `Agrees` (for a form: `Occupation.Agrees`, by definition),
+`TimeConsistent`, `NoAccumulation` (for a landing kernel, `P(at least n events by T) → 0`). The
+family
+`M_s` is not a third kernel: time consistency asks that one exists, with its laws at all times
+(`IsFamily`). Rates of at most `Λ` exclude accumulation (`noAccumulation_of_rateLE`).
+
+### 12.3 Flows (`FlowModel.lean`)
+
+A jointly measurable flow, a measurable intensity `≤ Λ`, a law of the type of event, no guards. The
+wait has the survival function `e^(−H(x, t))` with `H` the intensity met so far; `M_s(x; ·)` is the
+point mass at `φ_s x` with this weight. All four properties hold (`WF.properties`). An event comes
+almost surely by hypothesis (`exhaust`); otherwise the wait may be infinite, and property 2 in the
+form of the note fails [by hand].
+
+With guards [not in Lean]: at the first entry `t*` of the flow into a closed set an event is forced,
+the wait is the minimum of `t*` and the wait above, and `M_s = 0` for `s > t*`. Forced events that
+have a least distance `δ` in time are at most `T/δ + 1` in a time `T`.
+
+### 12.4 Example and real time
+
+`WalkForm.lean`, `WalkPower.lean`: a ride on a line with states in `ℝ`, closed expressions for
+capability, count, individual and present power. `LongTerm.lean`: for `ρ = 1` the integral over real
+time of the discounted powerlessness is the sum over the stays (`integral_path`), so `κ = 1/ω`.

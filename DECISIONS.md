@@ -3511,6 +3511,23 @@ This extends rulings 46 and 109 and plan rule 41. A search of the repository on 
 no other recommendation on normative grounds that is still in force; the remaining ones are
 technical, or records of questions that the user has answered.
 
+### Ruling 120. The pool of candidate axioms in Lean, in the reading that fits the note's metrics
+
+Ruled on 25 December 2026. The user asked when the collected candidate axioms will be formalised "in
+a way compatible to the weighted case", and ruled for this work: "when formalizing those axioms,
+prefer readings that are more likely fulfilled by the candidate metrics from the recently published
+note". This is a choice of what is studied (ruling 119), made by the user.
+
+Read as follows.
+* Every axiom that speaks of several humans is stated for populations: players with the number of
+  humans that each stands for.
+* Where the sentence of an axiom allows several readings, the one is formalised that the metrics of
+  the published note are more likely to meet, as long as it is a reading of that sentence and still
+  excludes some metric. The docstring names the reading. If it is proved that a stricter reading
+  fails for these metrics, the docstring says so.
+* The verdicts are proved either way; an axiom that the note's metrics fail in every reading stays
+  in the pool with that verdict.
+
 **Wave 11, S3SE round 9 (22 December 2026): split exposure and the end-state instant-path claim
 proved.** `SafeAgents/Power/Axioms/SMSplitExposure.lean` constructs an admissible unit-weight
 split at any absolute time `T`. It doubles old ranks, gives midpoint states odd intermediate
@@ -4776,6 +4793,19 @@ ruling 90 (c)).** Per choice the expected decline is at most the fixed share
 trade for less than `1/κ` units of assistance does not reach `L_crit`. Over a play the losses add
 up; if some action always keeps the level, the mean margin falls at most geometrically. Two axioms
 more, (K18) and (K19), with a verdict for every version (`notes/constrained-rules.md`).
+
+**Several AI players in one reality (wave 12, S8B, 25 December 2026; plan tasks 8.1 and 8.2).** The
+state holds the memories of all AI players; closing an AI player puts its procedure at its moves and
+changes the policy, not the form; a model is open for an AI player if the policy at its moves is a
+free argument. A model that fits only on a part of the states is wrong about a capability by at most
+the probability that play leaves this part (`notes/analyst.md`, Sections 5 to 9; not yet audited).
+
+**The continuous layer: agreement and the two kernels (wave 12, S7A, 25 December 2026; plan tasks
+7.1 to 7.3 and 7.5).** Every power quantity of a finite model is that of its measurable image. The
+four named properties of the two kernels are propositions on a motion (`Motion`); time consistency
+asks that a family of laws of the state at every time exists, and the model does not store it. Flows
+with a bounded intensity of events and without forced events have all four
+(`notes/measurable-layer.md`, Section 12; not yet audited).
 
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 

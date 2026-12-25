@@ -5216,6 +5216,13 @@ user's choice among the candidates. Until then a formula appears here only as a 
   `Trial/Power/Rand*.lean`). For SemiMarkov models it gives the four levels in recursive form
   (`timeMetricAxioms_semiMarkov`, `SemiMarkovMetric.lean`). Left: landings with infinitely many
   values, recurrence, models that are uncertain among several.
+- 3.13 The pool of candidate axioms (added 25 December 2026, on the user's question; ruling 120).
+  Further axioms from the literature on social choice, on time and risk, on freedom of choice and on
+  information, stated in Lean for players that stand for several humans, each with its verdict for
+  the metric of the published note and, where the proof is short, for other metrics. State: the
+  common setting for adding up over humans, time and chance in three orders, with the proof that the
+  first order is the recursion of the note (`Trial/AxiomPool/Orders.lean`); births and deaths are
+  done (`Trial/Power/Births*.lean`); the other groups follow.
 
 *Checkpoint 3.* Phase A: the Round domain, the abstract objects, the operations and the paper's
 axioms in the library, as reviewed at Checkpoint 2; the necessity results for the levels GAC, IP and
@@ -5657,16 +5664,25 @@ not counts, because it adds waypoints.
   (ruling 34 (1); their form is proposed, `notes/model-design.md`, Section 2.13). Diffusions are
   admitted as assumed kernels from this task on: a model posits κ and O with the named properties
   without constructing them (ruling 34 (3)).
+  State (25 December 2026): the two kernels and the four named properties are propositions in the
+  trial (`Motion`, `Trial/Measurable/Occupation.lean`), with an example that lacks time consistency
+  and one in which events accumulate (`OccupationNot.lean`).
 - 7.2 Agreement: the finite layer is the discrete case of the measurable layer (for real scalars),
   by sums of point masses of the finite denotation with the same laws of the waiting times
   (`notes/measurable-layer.md`, Section 3); a metric's discounted kernels are derived on both
   sides.
+  State (25 December 2026): proved in the trial, for the end, the laws of a move and of a path,
+  linear values, capability, count, individual, present and long-term power (`agreement`,
+  `agreement_laws`, `Trial/Measurable/Agree.lean`).
 - 7.3 Flows (`Models/Flows`): flows with hazard and threshold events (piecewise-deterministic
   processes), the only class that is built for now (ruling 34 (2)); the proposition on flows from
   the trajectory-power note. The task builds the class with players (modes, locally Lipschitz vector
   fields, event intensities, guards, landing kernels) and proves the statement proposed in
   `notes/model-design.md`, Section 2.13: its data give κ and O with the named properties, and no
   accumulation of events holds if no forced event comes within a fixed time after any event.
+  State (25 December 2026): proved in the trial for a measurable flow with a bounded intensity and
+  without guards (`FlowModel.WF.properties`); a continuous example with closed formulas of the power
+  quantities (`Trial/Measurable/Walk*.lean`). Left: guards, vector fields, players.
 - 7.4 Truncation error bounds: geometric tails under a terminal hazard, Poisson tails under a time
   horizon. Both are derived from the bound of the finite layer, which has no intensities: for a
   bounded metric the error of a cut after n events is at most the range times q^(n+1), where q < 1
@@ -5686,6 +5702,10 @@ not counts, because it adds waypoints.
   11; Section 5.3).
 - 7.5 LP in continuous time with ρ = 1 (decision 2): restate the axioms for aggregation over time
   and derive the integral form.
+  State (25 December 2026): along a path on which power is constant between events the integral over
+  real time is the sum over the stays, with the unit `κ = 1/ω` (`integral_path`,
+  `Trial/Measurable/LongTerm.lean`). Left: which axioms on paths force the integral; the mean over
+  random paths.
 - 7.6 Later and optional: the construction of diffusions with state-dependent intensities via
   Feynman–Kac, if the stochastic-calculus libraries allow it; until then they are admitted as
   assumed kernels (task 7.1; ruling 34 (3)). First check what the pinned Mathlib (`v4.36.0`) offers:
@@ -5710,6 +5730,9 @@ hidden information resolves such ties. Uniformisation adds waypoints and so chan
 - 8.1 Reality as the finest level of the analyst's hierarchy, with the AI players' sensors,
   actuators, memories and model codes as state components and their procedures inside the dynamics
   (Section 5.10).
+  State (25 December 2026, trial, for review): a family of AI players in one world, closing and
+  opening them, the law of the world's histories, and one AI player that sees the others as a part
+  of its world (`Trial/Analyst/Several.lean`; `notes/analyst.md`, Section 5).
 - 8.2 Interpretation maps; exactness when they commute with the dynamics; a misspecification bound
   for at least one metric. The representation of interpretation maps freezes at this stage; that of
   codes froze at Stage 5 (default, to be confirmed; register HX-4).
@@ -5717,8 +5740,10 @@ hidden information resolves such ties. Uniformisation adds waypoints and so chan
   capabilities and the power count; the error of a misspecified model is given exactly for linear
   metrics with scalar values and bounded for capabilities and the power count. Examples attain the
   bound for a capability with any number of events to go, and that for the power count with one
-  (`Trial/Analyst/`; `notes/analyst.md`). Open: real exponents, maps on a part of the states, other
-  waiting times.
+  (`Trial/Analyst/`; `notes/analyst.md`). Maps compose and their errors add; a map that fits on a
+  part of the states costs at most the probability of leaving this part; beliefs are exact along a
+  map if the sensor reads only what the model contains; real exponents. Open: weights that differ
+  along the map, a measurable reality.
 - 8.3 Several AI players with a shared no-disempowerment objective and different principals;
   information sharing; examples. As in task 5.5, the statements of Section 5.10 on teams and on
   strategic communication stay motivation, and the task proves exact examples only

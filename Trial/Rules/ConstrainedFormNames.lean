@@ -18,20 +18,20 @@ that breaks only this one. For (D2) there is none:
 
 namespace SafeAgents.Constrained
 
-variable {A : Type}
+variable {A V : Type}
 
 /-- **The ratio of two probabilities depends only on the data of the two actions and on which two
 actions they are.**
 
-* `A`: the actions
+* `A`, `V`: the actions, and the type of the data
 * `R`: the rule
 * `hR`, `h3`, `h4`: it obeys the laws of a rule, (D3) and (D4)
 
 The result is a function `f` of two actions and two data, such that in every menu with `a` and `b`
 the probability of `a` is `f a b` (at the data of `a` and `b`) times the probability of `b`. -/
-theorem exists_pair_ratio {R : DataRule (ℝ × ℝ) A} (hR : R.IsRuleOn Set.univ)
+theorem exists_pair_ratio {R : DataRule V A} (hR : R.IsRuleOn Set.univ)
     (h3 : AxiomD3 Set.univ R) (h4 : AxiomD4 Set.univ R) :
-    ∃ f : A → A → ℝ × ℝ → ℝ × ℝ → ℝ, ∀ (a b : A) (l : List A) (x : A → ℝ × ℝ), a ≠ b →
+    ∃ f : A → A → V → V → ℝ, ∀ (a b : A) (l : List A) (x : A → V), a ≠ b →
       IsMenu Set.univ l x → a ∈ l → b ∈ l →
         actProb R l x a = f a b (x a) (x b) * actProb R l x b := by
   classical
@@ -49,33 +49,31 @@ theorem exists_pair_ratio {R : DataRule (ℝ × ℝ) A} (hR : R.IsRuleOn Set.uni
   rw [← hR.actProb_congr hp hx a, ← hR.actProb_congr hp hx b, div_mul_eq_mul_div,
     eq_div_iff (h3 _ _ hp b hb2).ne', h, mul_comm]
 
-/-- **In the menus of a Pareto monotone rule with (D3) and (D4) the names do not matter.**
+/-- **If actions with the same data are equally probable within every menu, the names do not matter**,
+for a rule with (D3) and (D4) and at least three actions.
 
-* `A`: the actions
+* `A`, `V`: the actions, and the type of the data
 * `R`: the rule
 * `hA`: there are three different actions
-* `hR`, `h3`, `h4`, `h8`: `R` obeys the laws of a rule, (D3), (D4) and (K8) at a given reference
+* `hR`, `h3`, `h4`: `R` obeys the laws of a rule, (D3) and (D4)
+* `heq`: in every menu two actions with the same data have the same probability
 
 The result is (D2). -/
-theorem names_of_rest {R : DataRule (ℝ × ℝ) A} (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z)
+theorem names_of_same {R : DataRule V A} (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z)
     (hR : R.IsRuleOn Set.univ) (h3 : AxiomD3 Set.univ R) (h4 : AxiomD4 Set.univ R)
-    (h8 : ParetoMono R) : AxiomD2 Set.univ R := by
+    (heq : ∀ (l : List A) (x : A → V), IsMenu Set.univ l x → ∀ a ∈ l, ∀ b ∈ l, x a = x b →
+      actProb R l x a = actProb R l x b) : AxiomD2 Set.univ R := by
   classical
   obtain ⟨f, hf⟩ := exists_pair_ratio hR h3 h4
-  -- equal data in one menu: equal probabilities
-  have heq : ∀ (l : List A) (x : A → ℝ × ℝ), IsMenu Set.univ l x → ∀ a ∈ l, ∀ b ∈ l, x a = x b →
-      actProb R l x a = actProb R l x b := fun l x hm a ha b hb e =>
-    le_antisymm (h8 l x hm b hb a ha (by rw [e]) (by rw [e]))
-      (h8 l x hm a ha b hb (by rw [e]) (by rw [e]))
-  have hm3 : ∀ (a b c : A) (x : A → ℝ × ℝ), a ≠ b → a ≠ c → b ≠ c →
+  have hm3 : ∀ (a b c : A) (x : A → V), a ≠ b → a ≠ c → b ≠ c →
       IsMenu Set.univ [a, b, c] x := fun a b c x h1 h2 h3 =>
     ⟨List.cons_ne_nil _ _, by simp [h1, h2, h3], fun _ _ => Set.mem_univ _⟩
   -- replace the second action of a pair
-  have hsnd : ∀ (a b c : A) (y z : ℝ × ℝ), a ≠ b → a ≠ c → f a b y z = f a c y z := by
+  have hsnd : ∀ (a b c : A) (y z : V), a ≠ b → a ≠ c → f a b y z = f a c y z := by
     intro a b c y z hab hac
     by_cases hbc : b = c
     · rw [hbc]
-    let x : A → ℝ × ℝ := fun w => if w = a then y else z
+    let x : A → V := fun w => if w = a then y else z
     have ea : x a = y := ite_eq_left rfl
     have eb : x b = z := ite_eq_right hab.symm
     have ec : x c = z := ite_eq_right hac.symm
@@ -85,11 +83,11 @@ theorem names_of_rest {R : DataRule (ℝ × ℝ) A} (hA : ∃ a b z : A, a ≠ b
     rw [heq _ x hm c (by simp) b (by simp) (by rw [eb, ec]), h1, ea, eb, ec] at h2
     exact mul_right_cancel₀ (h3 _ x hm b (by simp)).ne' h2
   -- replace the first action of a pair
-  have hfst : ∀ (a b c : A) (y z : ℝ × ℝ), a ≠ b → c ≠ b → f a b y z = f c b y z := by
+  have hfst : ∀ (a b c : A) (y z : V), a ≠ b → c ≠ b → f a b y z = f c b y z := by
     intro a b c y z hab hcb
     by_cases hac : a = c
     · rw [hac]
-    let x : A → ℝ × ℝ := fun w => if w = b then z else y
+    let x : A → V := fun w => if w = b then z else y
     have ea : x a = y := ite_eq_right hab
     have eb : x b = z := ite_eq_left rfl
     have ec : x c = y := ite_eq_right hcb
@@ -99,7 +97,7 @@ theorem names_of_rest {R : DataRule (ℝ × ℝ) A} (hA : ∃ a b z : A, a ≠ b
     rw [heq _ x hm c (by simp) a (by simp) (by rw [ea, ec]), h1, ea, eb, ec] at h2
     exact mul_right_cancel₀ (h3 _ x hm b (by simp)).ne' h2
   -- any pair of different actions has the same ratio at the same data
-  have hall : ∀ (a b a' b' : A) (y z : ℝ × ℝ), a ≠ b → a' ≠ b' → f a b y z = f a' b' y z := by
+  have hall : ∀ (a b a' b' : A) (y z : V), a ≠ b → a' ≠ b' → f a b y z = f a' b' y z := by
     intro a b a' b' y z hab hab'
     by_cases h : a' = b
     · subst h
@@ -130,6 +128,21 @@ theorem names_of_rest {R : DataRule (ℝ × ℝ) A} (hA : ∃ a b z : A, a ≠ b
   rw [List.map_congr_left hk, List.sum_map_mul_left, hR.sum_actProb hm, mul_one,
     div_eq_one_iff_eq hpos] at h1
   exact h1
+
+/-- **In the menus of a Pareto monotone rule with (D3) and (D4) the names do not matter.**
+
+* `A`: the actions
+* `R`: the rule
+* `hA`: there are three different actions
+* `hR`, `h3`, `h4`, `h8`: `R` obeys the laws of a rule, (D3), (D4) and (K8) at a given reference
+
+The result is (D2). -/
+theorem names_of_rest {R : DataRule (ℝ × ℝ) A} (hA : ∃ a b z : A, a ≠ b ∧ a ≠ z ∧ b ≠ z)
+    (hR : R.IsRuleOn Set.univ) (h3 : AxiomD3 Set.univ R) (h4 : AxiomD4 Set.univ R)
+    (h8 : ParetoMono R) : AxiomD2 Set.univ R :=
+  names_of_same hA hR h3 h4 fun l x hm a ha b hb e =>
+    le_antisymm (h8 l x hm b hb a ha (by rw [e]) (by rw [e]))
+      (h8 l x hm a ha b hb (by rw [e]) (by rw [e]))
 
 /-- **Six axioms are enough for the form**: (D2) can be left out of the list.
 

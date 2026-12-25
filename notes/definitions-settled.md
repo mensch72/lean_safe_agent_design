@@ -268,3 +268,25 @@ An open point does not hold up work: the default is used, or the variants stand 
 | `reach`, `horizonStep`, `hazardStep` | The probability of at least `n` more events. The time left is part of the state; a hazard of the end acts as an additional discount. | |
 | `PartRates`, `syncStep`, `eulerStep` | Several parts, each with its own clock: during a step the rates stay as they were at its beginning, and each part changes at most once. | |
 | `emptyCount` | A step in which nothing happens is a waypoint. This is a choice of the model, and the results say what follows from it. | Only events are waypoints: then the count does not depend on the grid (`count_without_empty`). |
+
+## 21. Several AI players, maps, and motion
+
+`Trial/Analyst/`, `Trial/Measurable/`; `notes/analyst.md`, `notes/measurable-layer.md`, Section 12.
+
+| Definition | Meaning taken | Other readings |
+|---|---|---|
+| `Minds`, `Minds.close`, `Minds.reopen` | All memories are part of the state. A closed AI player acts by its procedure on its memory; an open one has a free policy at its moves. Closing and opening change the policy, never the model. | A new model without the closed AI player's moves. |
+| `EventGameForm.leave` | The probability that play lands outside a set at least once; an end outside the set counts. | Only landings before the goal count: smaller, with the same proof [by hand]. |
+| `InterpMap.ReadsImage` | The sensor of an AI player reads nothing of reality but what its model contains. | |
+| `Motion.TimeConsistent` | There is a family of laws of the state at every time while no event has come, and starting anew after a cut gives the same law of the event. The family is not part of the model. | The family is a third kernel of the model. |
+| `FlowModel` | Between events the state follows a flow; events come with an intensity that is bounded and depends on the state; no event is forced; an event comes almost surely. | Forced events at the border of a region (guards): not in Lean. |
+
+## 22. The pool of candidate axioms
+
+`Trial/AxiomPool/`; plan task 3.13; ruling 120.
+
+| Definition | Meaning taken | Other readings |
+|---|---|---|
+| `Pool.Course`, `Pool.Prospect` | A course of events is a finite list of stays with durations, the last one for ever; a prospect is a finite probability law of courses. | Streams with equal steps, which are the case of equal durations. |
+| `Pool.LongMetric` | A metric reads a prospect and a population of lives, that is how many humans have which power in which situation, and gives a number in bits. | |
+| `Pool.Exps` | One exponent for each of the three sums, all three on powers in bits; so the three orders agree if all exponents are equal, and on a population with one common life they always agree. | The exponents of the published note: there the one over chance is a factor of the one over time. |

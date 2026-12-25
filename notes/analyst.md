@@ -1,8 +1,9 @@
-# The analyst's model and the AI players' models (plan tasks 8.2 to 8.4)
+# The analyst's model and the AI players' models (plan tasks 8.1 to 8.4)
 
 Status: 25 December 2026. Everything below that names a Lean theorem is proved in `Trial/Analyst/`;
 [by hand] marks what is not. `K` is any linearly ordered field in Section 2, any semiring in
-Section 1, and ℚ in the examples.
+Section 1, and ℚ in the examples;
+real exponents need ℝ. Sections 5 to 9 were added on the same day and are not yet audited.
 
 ## 1. Interpretation maps and exactness
 
@@ -64,11 +65,14 @@ value, and all capabilities are equal: the two landing states are worth the same
 The total variation number bounds the error for all goals at once; the number for the integrand
 depends on the goal and on the model's own values.
 
-**Scope.** `ζ` is a natural number; for real `ζ ≥ 1` the bound `N ζ b` follows from
-`limitI_rpow_sub_le` [by hand]; for `ζ < 1` the count is not Lipschitz at 0, and `N b^ζ` bounds the
-error [by hand]. The maps keep the number of moves; a model with coarser steps needs the macro
-models of `notes/two-level-models.md`. Not covered: weights that differ along the map (a model with
-other waiting times), maps defined on a part of the states only, and a measurable reality.
+**Real exponents** (`RealExp.lean`, over ℝ). If every capability is wrong by at most `b ≤ 1`, the
+count of `N` goals is wrong by at most `N (1 - (1 - b)^ζ) ≤ N ζ b` for `ζ ≥ 1` (`capCountR_sub_le`,
+`capCountR_sub_le_mul`), hence by at most `ζ n q ε` per goal (`capCountR_error_le`), and by at most
+`N b^ζ` for `0 ≤ ζ ≤ 1` (`capCountR_sub_le_of_le_one`).
+
+**Scope.** The maps keep the number of moves; a model with coarser steps needs the macro models of
+`notes/two-level-models.md`. Not covered: weights that differ along the map (a model with other
+waiting times), and a measurable reality.
 
 ## 3. Two AI players
 
@@ -115,3 +119,102 @@ metrics, actual or hypothetical. The results say four things about it.
 
 The example has one message, sent before the only relevant action, and programs that are fixed; it
 says nothing about equilibria or about messages that are sent strategically.
+
+## 5. Several AI players inside one reality
+
+`Several.lean`. A family of AI players (`Minds`) lives in one world: each has a sensor, a memory, an
+update of the memory by its readings, and a procedure, a rule on its memory; a model code may be a
+part of the memory. A table says which AI player, if any, moves for a mover, so no mover is claimed
+twice. All memories are in the state (`Minds.form`). This is the form for one memory with the joint
+sensor and the joint memory, so it is well formed and keeps the rank law if the world does.
+
+* *Closing* a group (`close`) puts the procedures of its members at their moves. Closing first some
+  and then others is closing at once (`close_close`).
+* *Opening*. Closing changes the policy, not the form: the menus stay those of the world
+  (`form_menuAt`). A model is *open* for a group if the policy at its moves is a free argument
+  (`reopen`): one other action, or a hypothetical policy model. Closing the group again gives the
+  closed model back (`close_reopen`).
+* *The law of the world.* The histories of the world have the law that the world alone has under the
+  behaviour in which each closed AI player acts on the memory that its own readings of the history
+  give (`pathLawFrom_close`).
+* *Seen from one AI player*, the others with their memories are a part of the world: a renaming of
+  the states carries the closed reality to the model with this one mind over the world of the
+  others (`split_bijective`, `split_commutesOpen`; `split_commutes` if the AI player moves for one
+  mover only). So the theorems on one memory (`withMind`, `mindPolicy`) apply.
+
+## 6. Several levels
+
+`Compose.lean`. Between reality and the model of an AI player there may be further levels, for
+example a coarse level of the analyst.
+
+* Interpretation maps compose, and the composition commutes if both do (`CommutesOpen.comp`,
+  `Commutes.comp`).
+* The numbers of Section 2 add: those of the composition are at most the sums of those of the two
+  maps (`misPre_comp_le`, `misLand_comp_le`). The tolerances per event add as well (`near_comp`), so
+  the bounds of Section 2 hold through several levels with the sum of the tolerances
+  (`gac_error_le_comp`, `capCount_error_le_comp`). An exact level contributes 0
+  (`Commutes.near_zero`). At one number of events, the bound for the sum of two tolerances is at
+  most the sum of the two bounds (`errBound_add_le`).
+* A lumped level of `Trial/Levels/Hierarchy.lean` is an interpretation map that commutes, if a cell
+  determines draws and landings up to cells, the flags and the waiting times
+  (`lumpMap_commutesOpen`). The macro models of the same file are not covered: one move of theirs
+  stands for several.
+
+## 7. Maps that fit on a part of the states
+
+`Partial.lean`. Let the map commute at the states of a set `U`, with weights and flags that agree
+there; of the other states nothing is known. Let `p` be the probability that play lands outside `U`
+at least once (`leave`, `leave_eq_pathLaw`; a terminal state counts like any other).
+
+* *Capability*: wrong by at most `p` (`gac_error_le_leave`), with weights and terminal values in
+  `[0, 1]`. If the map fits on `U` only up to the tolerance `ε` per event: at most `n ε + p`
+  (`ComparableOn.gac_error_le`).
+* *Linear metric with scalar values*: at most `n η + R p`, if one step of reality on the values of
+  the model fails by at most `η` within `U`, and the values differ by at most `R` outside `U`, for
+  example the range of the metric (`linValue_error_le_leave`).
+* *Power count* of `N` goals: `N (1 - (1 - b)^ζ)`, if each capability is wrong by at most `b`
+  and `b ≤ 1` (`capCount_sub_le`); `p` depends on the policy of each goal, so `b` is the largest.
+
+The example of Section 9 attains the first bound.
+
+## 8. Beliefs
+
+`BeliefImage.lean`. Let the map commute, and let the sensor of the AI player read nothing of reality
+but what the model contains (`ReadsImage`).
+
+* From corresponding priors, after every sequence of readings, the image of the exact posterior in
+  reality is the exact posterior in the model (`Commutes.isPosteriorOf`).
+* For a memory and a question that the model contains, the beliefs attached to the memory are exact
+  in the model if and only if they are exact in reality (`Commutes.isBeliefAt_iff`).
+* So an AI player that filters by Bayes' rule in its own coarser model has exact beliefs in reality
+  about the state of the model that is the case (`CommutesOpen.filter_exact`; the believed
+  behaviour reads the state only, not the memory).
+
+*The hypothesis on the sensor is needed.* In `NoisySensor` the model leaves out the thermometer that
+the sensor reads. The map commutes. After the reading "warm" it is warm with probability 3/4 in
+reality, and no sensor of the model that gives this reading a positive probability yields 3/4
+(`posterior_ne`): in the model a reading is a function of the move, and the error of the thermometer
+is not in it.
+
+## 9. An example for Sections 5 to 7
+
+`SeveralEx.lean`. The AI player `a` clears a path; with probability 1/10 ice is left. The AI player
+`b` may salt it, which removes ice with probability 3/4. Then a person walks and arrives if there is
+no ice. `a` counts moves; `b` remembers whether it has seen ice, and its program salts on this
+memory, or never.
+
+* *Arriving in reality*: 39/40 if `b` salts on its memory, 9/10 if it never salts (`values`).
+* *The model of `a`* has no ice and an idle `b`; it gives 1. It fits where there is no ice and `b`
+  remembers none; play leaves these states with probability 1/10. The bound 1/10 (`errorA`) is
+  attained if `b` never salts; if it salts, the error is 1/40.
+* *The model of `b`* has its own memory, not that of `a`, and ice with probability 1/5; it gives
+  19/20. Its map is the exact renaming of Section 5 followed by a map with the tolerance 1/10 per
+  event, so the bound for three events is 271/1000 (`errorB`); the error is 1/40.
+
+## 10. Open
+
+* Weights that differ along the map, and a measurable reality.
+* For the partial map with a tolerance, the two parts of `n ε + p` are attained separately (the
+  chain of Section 2 to first order, the example of Section 9), not shown to be attained together.
+* The discounted form of `p` (leaving counts less the later it happens) and the form that counts
+  leaving before the goal only are smaller; they follow from the same induction [by hand].
