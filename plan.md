@@ -5343,13 +5343,15 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   done. Decided by ruling 51 (question C30): Propositions 1, 4, 5, 6, 8, 9(b)–(c), 14 and 15,
   Observation 1 and Remark 1 of the note also belong to this task (Proposition 7(b) uses
   Proposition 8(a)).
-  State (25 December 2026, trial): of the 28 statements of task 2.2, 21 are proved as stated and
-  none is disproved: Propositions 2, 7(c), 9(a) and equation (16) in setting (A)
-  (`Trial/Steer/StrategicProps.lean`), Proposition 3(a) to (e) in setting (B)
-  (`Trial/Steer/SequentialProp3.lean`, `SequentialCount.lean`, `SequentialReal.lean`), and the
-  agreement of equation (11) with the exact capability under the hypothesis above
-  (`capExact_eq_capNote`). Open: Propositions 8(a) and 7(b), the agreement with the image in the
-  core, and the characterisation of F.
+  State (25 December 2026, trial): the 28 statements of task 2.2, the narrow scope, are all proved
+  as stated: Propositions 2, 7, 8(a), 9(a) and equation (16) in setting (A)
+  (`Trial/Steer/Strategic*.lean`); in setting (B) Proposition 3(a) to (e), equation (11) as the
+  exact capability under the hypothesis above (`capExact_eq_capNote`), the agreement with the image
+  in the core and the attainment of the optimum (`Trial/Steer/Sequential*.lean`). F is
+  characterised by six axioms over all reals (`fleet_iff`). Open, of the scope of rulings 51 and
+  52: Propositions 1, 4, 5, 6, 8(b), 8(c), 9(b), 9(c), 14 and 15, Observation 1 and Remark 1; the
+  automaton that reads a whole event before it consumes a cell; for F, the independence of the
+  axioms and the case of values at most 0.
 - 4.6 Ambiguity: rectangular ambiguity; the reduction of ambiguity over trajectories to a hidden
   initial ambiguity move, as a theorem about metrics under fixed policies. For responsibility the
   reduction does not preserve every value: not for the responsibility paper's variants 0 and 1,

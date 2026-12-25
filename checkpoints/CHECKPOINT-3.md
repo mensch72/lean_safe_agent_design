@@ -272,5 +272,5 @@ done.
 
 *Stage 4* has begun, in `Trial/`. Proved are the unfolding into trees (4.1), the theorems of the
 responsibility library read on models (4.2), the recall predicates (4.3), the reordering of
-sub-moves for profiles (4.4), and all 28 statements on steerability (4.5). Then follow
-ambiguity (4.6) and groups (4.7). If decision 1 stays open, Stage 4 uses it as a hypothesis.
+sub-moves for profiles (4.4), and the 28 statements on steerability of the narrow scope (4.5). Then
+follow ambiguity (4.6) and groups (4.7). If decision 1 stays open, Stage 4 uses it as a hypothesis.

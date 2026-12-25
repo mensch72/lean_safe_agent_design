@@ -10,12 +10,17 @@ Keep this file current: update it whenever the state changes, and push.
   user: the freeze of decision 1** (Section 4 of the note). Until then decision 1 is a hypothesis
   of Stage 4, and nothing else waits.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
-  economically"): the claims audit of the notes of Phase B and of the checkpoint note; the check of
-  the evidence tags of the published note on the power metric. The helper sessions A and B have
-  finished their lists and are idle.
-- **Next, in this order.** The corrections of the audit. Then, as usage allows: S3TA (level T per
-  instant: `SMFirstTheoremTInst`, `SMFirstTheoremTInstEnd`), S4B part C (values ≤ 0, independence
-  of the axioms), the repaired claims with (I7-Z) and (P8-Z). Without an owner: tasks 3.9, 4.6 to 4.8, 5.5, 5.6, Stage 8.
+  economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a
+  blocker"): the claims audit of the notes of Phase B and of the checkpoint note; the check of
+  the evidence tags of the published note on the power metric; S3TA (level T per instant:
+  `SMFirstTheoremTInst`, `SMFirstTheoremTInstEnd`). The helper sessions A and B have finished
+  their lists and are idle.
+- **Next, in this order.** The corrections of the audit. Then task 4.5 beyond its narrow scope
+  (rulings 51 and 52; briefs in the private file `drafts/briefs-2026-12-24/stage4-steer.md`):
+  S4D (Propositions 4, 5, 6, 8(b), 8(c), 9(b), 9(c), Observation 1, Remark 1), S4E (independence
+  of the six axioms, values ≤ 0, Propositions 1, 14, 15), S4F (prevention goals event by event).
+  Then the repaired claims with (I7-Z) and (P8-Z). Without an owner: tasks 3.9, 4.6 to 4.8, 5.5,
+  5.6, Stage 8. The freeze of decision 1 stays with the user and holds nothing up.
 - **How the work is organised.** All work goes to `main` (ruling 114); the public branch
   `ccr-bf0cd22b-nf1891` is kept at the same commit. Agents work with uncommitted files in the main
   checkout and never commit; the main session collects their files in a second worktree, runs the
