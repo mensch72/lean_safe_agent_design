@@ -1,15 +1,19 @@
 import Trial.Power.Axioms.FirstIPVerdictZProof
 
 /-!
-# Waits inside events: why `ParFaithful` excludes them
+# Why `ParFaithful` asks matched own movers and no waits inside events
 
-The parallel evolution `parA` writes its own laws of waiting times: the difference of the times on a
-move that ends an event, no wait on a move inside an event.  It does not read `hold` of its
-components (`IPZSub.par_eq`).  The condition that the time is in the state (`TimeInState`) fixes
-`hold` on the moves that end an event only.  So a wait inside an event is lost in the product, and
-additivity on static components fails for every individual power of the separable form, although
-all movers are believed and all waits are exact (`FindingIPZWaitInside`).  Hence the field `sub₁` of
-`ParFaithful` (`Trial/Power/Axioms/FirstIPVerdictZFaithful.lean`).
+**Own movers.**  The instance of `FirstIPVerdictZEmpty.lean` lies in `coverageExactDomain` too, so
+the separable form excludes (I7-Zr) and (I7-Sr) there as well (`FindingIPZRelExactEmpty`): exact
+waits do not make the condition `ParFaithful.own` superfluous.
+
+**Waits inside events.**  The parallel evolution `parA` writes its own laws of waiting times: the
+difference of the times on a move that ends an event, no wait on a move inside an event.  It does
+not read `hold` of its components (`IPZSub.par_eq`).  The condition that the time is in the state
+(`TimeInState`) fixes `hold` on the moves that end an event only.  So a wait inside an event is lost
+in the product, and additivity on static components fails for every individual power of the
+separable form, although all movers are believed and all waits are exact (`FindingIPZWaitInside`).
+Hence the field `sub₁` of `ParFaithful` (`Trial/Power/Axioms/FirstIPVerdictZFaithful.lean`).
 -/
 
 namespace SafeAgents
@@ -306,5 +310,37 @@ theorem FindingIPZWaitInside (dr : Discount ℝ) {ω : ℝ} (hω : 0 < ω) (I : 
     hf0 ▸ hm le_rfl (mul_pos he0 he0) (by nlinarith)
   have hp1 : 0 < f 1 := hf0 ▸ hm le_rfl zero_lt_one le_rfl
   exact absurd h01 (hF (mem_Ioi.2 (by linarith)) (mem_Ioi.2 (by linarith)) (by linarith)).ne'
+
+open IPZRel in
+/-- **The separable form for the paper's capability excludes (I7-Zr) and (I7-Sr)** on
+`coverageExactDomain` [proved], by `ipzRel_empty_of_mem`: exact waits do not remove the
+contradiction that an own mover matched with a believed one gives.
+
+* `dr`: the robot's discount
+* `ω`: the rate of the humans (any real number)
+* `I`: the individual power on the general layer
+* `hs`: the separable form of `I` for the paper's capability on `coverageExactDomain`
+
+The result is that (I7-Zr) and (I7-Sr) both fail for `I` on `coverageExactDomain`. -/
+theorem FindingIPZRelExactEmpty (dr : Discount ℝ) (ω : ℝ) (I : IPObject ℝ)
+    (hs : IPSeparableGen (paperGAC (RuleFamily.paper dr (Discount.ofRate ω))) I
+      coverageExactDomain) :
+    ¬ AxiomI7ZGenRel I coverageExactDomain ∧ ¬ AxiomI7SGenRel I coverageExactDomain := by
+  have hE : choice.toEventGameForm.ExactWaits := by
+    intro m _ ps hps q hq
+    have h : ps = [WaitPiece.fixed _] := FinDist.Charges.of_pure hps
+    subst h
+    rw [List.mem_singleton.1 hq]
+    trivial
+  have hC : ∀ o, coverageExactDomain choice (record o [true, false] good) prof := fun o =>
+    ⟨mem choice_wf o _ _ (by simp) (by simp), hE⟩
+  have hT : coverageExactDomain still (record false [true] fun _ => true) prof :=
+    ⟨mem still_wf false _ _ (by simp) (by simp), fun _ h => (still_not_charges h.1).elim⟩
+  have hμ : GameSig.IsMatching sig sig id id := GameSig.IsMatching.id _
+  exact ipzRel_empty_of_mem dr ω I hs hC hT
+    (coverageExactDomain_par hμ (fun _ => rfl) (by intro _; rfl) (eventTimes _) (eventTimes _) hT
+      (hC false))
+    (coverageExactDomain_par hμ (fun _ => rfl) (by intro _; rfl) (eventTimes _) (eventTimes _)
+      (hC false) hT)
 
 end SafeAgents

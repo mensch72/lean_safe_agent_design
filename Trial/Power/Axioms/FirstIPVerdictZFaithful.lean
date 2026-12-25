@@ -129,7 +129,7 @@ def coverageExactDomain : GenDomain ℝ := fun _ _ _ W H π =>
 /-- **The parallel evolution represents its two components faithfully**: what `parA` and the
 product record do not read from a component is fixed by what they read.  Own movers are matched
 with own movers (the product makes a mover own only where it is own in both components;
-`FindingIPZRelRecEmpty`), a move inside an event takes no time (the product writes no wait there;
+`FindingIPZRelExactEmpty`), a move inside an event takes no time (the product writes no wait there;
 `FindingIPZWaitInside`), and every play ends with a waypoint move (after another end the other
 component would never move again [by hand]).
 
