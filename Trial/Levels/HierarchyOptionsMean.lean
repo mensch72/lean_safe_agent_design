@@ -3,10 +3,11 @@ import Trial.Levels.HierarchyOptionsExact
 /-!
 # Trial: the macro model is exact on average for policies over its options (task 6.2, Stage 6)
 
-The second form of exact aggregation of the plan (task 6.2, "under unresolvability the averages
-over cells are exact"), for linear metrics and policies over options.  Where the fine data differ
-within a cell, `InputsAgree` fails and the coarse value is not the fine value at each retained
-state; it is their mean over the cell weights when the options keep the cell weights.
+Task 6.2 names two forms of exact aggregation, stated there for the trajectory count: at every
+state, and for the averages over cells under unresolvability.  This is the second form for linear
+metrics and policies over options.  Where the fine data differ between the retained states of a
+cell, `InputsAgree` fails, and the coarse value need not be the fine value at each of them; it is
+the mean of the fine values over the cell weights when the options keep the cell weights.
 
 * `CellsKept`: an option that starts from the cell weights of a coarse state ends in the cell
   weights of the coarse states that it reaches.  `CellsKept.of_unresolvable`: it holds when the
@@ -22,8 +23,10 @@ section Kept
 variable {S : GameSig} {X K Xc C Bc O : Type} [Semiring K] [DecidableEq C]
 
 /-- **the options keep the cell weights**, for the weights of one linear metric: a named hypothesis,
-weaker than unresolvability at each state and unrelated to agreement within the cell
-(`InputsAgree`).  The cell weight of a coarse state charges only fine states of this coarse state,
+which unresolvability at each state implies (`CellsKept.of_unresolvable`) and which does not imply
+agreement within the cell (`InputsAgree`; `BldgExample.disc_kept`,
+`BldgExample.disc_not_inputsAgree`).
+The cell weight of a coarse state charges only fine states of this coarse state,
 terminal ones exactly if the coarse state is terminal; and for every option, the weighted law of
 the exit state from the cell weight of `xc` is the mixture of the cell weights over the coarse
 images of the exits.
