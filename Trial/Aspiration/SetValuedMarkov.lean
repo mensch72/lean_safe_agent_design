@@ -1,5 +1,5 @@
 import Trial.Aspiration.RuleGuarantee
-import Trial.Aspiration.RulePropagates
+import Trial.Aspiration.RuleRepair
 
 /-!
 # Trial: the value of a state policy, and pure state policies (plan task 9.2)

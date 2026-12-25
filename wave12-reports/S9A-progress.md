@@ -12,16 +12,17 @@ Done (compiled, committed):
   `exists_hist_value_eq`.
 - `Trial/Aspiration/RuleExists.lean`: `exists_rule` proved, statement unchanged.  It is true for an
   unintended reason: labels `Set V` can code the histories (`exists_rule_of_meets`).
-- `Trial/Aspiration/RulePropagates.lean` (new): the intended statement `ExistsPropagatingRule`
-  (closed `def`), the notions `AspRule.Reached`, `KeepsInside`, `PropagatesAt`; the repairs
-  `exists_rule_of_sourceDetermined` and `exists_rule_sourceLabel` proved.
+- `Trial/Aspiration/RulePropagates.lean` (new): the notions `AspRule.Reached`, `PropagatesFrom`
+  (weak reading), `PropagatesAt` (strong reading), and the intended statement
+  `ExistsPropagatingRule` (closed `def`).
 - `Trial/Aspiration/RuleCounter.lean` (new): `not_existsPropagatingRule` (the hidden coin).
-
+- `Trial/Aspiration/RuleRepair.lean` (new): the repairs `exists_rule_of_sourceDetermined` and
+  `exists_rule_sourceLabel`, proved; the rule writes point aspirations only.
 - `Trial/Aspiration/SetValuedMarkov.lean`, `SetValuedJoint.lean` (new), `SetValuedLemma1.lean`:
   `SetSpec.feas_eq_convexHull_pure` (Lemma 1) proved, statement unchanged; on the way
   `SetSpec.feas_eq_values_markov` (one memoryless state policy reaches every feasible value).
+- `Trial/Aspiration/SetValuedCounter.lean` (new): Lemma 1 fails without `SourceDetermined`
+  (`HiddenCoin.feas_ne_convexHull_pure`) and with a negative factor
+  (`SignedFactor.feas_ne_convexHull_pure`).
 
-No `sorry` is left in `Trial/Aspiration/`.
-
-Next step: counter-models for the hypotheses `SourceDetermined` and `0 ≤ κ` of Lemma 1
-(`Trial/Aspiration/SetValuedCounter.lean`); then the report `wave12-reports/S9A-round1.md`.
+No `sorry` is left in `Trial/Aspiration/`.  Next step: the report `wave12-reports/S9A-round1.md`.
