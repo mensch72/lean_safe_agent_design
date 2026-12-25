@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 09:14 UTC)
+## Resume here (25 December 2026, 09:23 UTC)
 
 - **State.** `main` is at merge batch 16 of wave 12 (GATE-OK, standard axioms only). Stage 3 is
   complete: Checkpoint 3, note `checkpoints/CHECKPOINT-3.md`, audited in five passes. Rulings of
@@ -17,14 +17,21 @@ Keep this file current: update it whenever the state changes, and push.
   Propositions 1, 14, 15); S4F (prevention goals read event by event, ruling 52); S10A (rules of
   the robot constrained by long-term power, ruling 118 (e)). The helper sessions A and B have
   finished their lists and are idle.
-- **Next, in this order.** One theorem that forces the complete weighted power metric (goal,
-  action, player and time weights together; brief `weighted-metric.md` in the private folder
-  `drafts/briefs-2026-12-24/`), S4G and S4H (tasks 4.6 and 4.7, brief `stage4-ambiguity.md`
-  there), the repaired claims with (I7-Z) and (P8-Z) (`repair-z.md`), then the audit and the note
-  of Checkpoint 4. Once steerability is finished, a private paper draft on the power metrics
-  (ruling 117). Then tasks 5.5, 5.6, 8.2 to 8.4 (`stage5-8-left.md`). Without an owner: task 3.9.
-  The main session also writes `notes/definitions-settled.md`, the list of definitions whose
-  meaning it has settled, for objection.
+- **Next, in this order.** One list of axioms for the complete weighted power metric (plan task
+  3.12, added on the user's question of about 10:00 UTC; brief `weighted-metric.md` in the private
+  folder `drafts/briefs-2026-12-24/`): agent W-A for the count of goals as soon as a slot is free,
+  then W-B for the levels P and L, then the assembly. Then S4G and S4H (tasks 4.6 and 4.7, brief
+  `stage4-ambiguity.md` there), the repaired claims with (I7-Z) and (P8-Z) (`repair-z.md`), then
+  the audit and the note of Checkpoint 4. Once steerability is finished, a private paper draft on
+  the power metrics (ruling 117). Then tasks 5.5, 5.6, 8.2 to 8.4 (`stage5-8-left.md`). Without an
+  owner: task 3.9. The main session also writes `notes/definitions-settled.md`, the list of
+  definitions whose meaning it has settled, for objection.
+- **Answered to the user (25 December, about 10:00 UTC): is the weighted metric of the published
+  note characterised by formalised axioms?** Not as a whole. Forced: the state weights with path
+  goals (acyclic Round models), the player weights and the time weights (SemiMarkov domain, goals
+  that are sets of states). Open: action weights beyond one term, waits in the count of path goals
+  (the note's count is not the one that a cut of a wait leaves unchanged), the logarithm in I_h for
+  path goals, ρ = 1 in Lean, all levels together, the hierarchy. The web note lists these points.
 - **How the work is organised.** All work goes to `main` (ruling 114); the public branch
   `ccr-bf0cd22b-nf1891` is kept at the same commit. Agents work with uncommitted files in the main
   checkout and never commit; the main session collects their files in a second worktree, runs the

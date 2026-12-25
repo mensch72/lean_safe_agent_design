@@ -3444,12 +3444,14 @@ robot chooses at `s`, so this rule is an equation at `s` as well. First findings
 (by hand and numerically, to be proved):
 1. A solution exists at every state, because the rule is continuous in the one number `L(s)` and
    `L(s)` stays between two bounds (intermediate value theorem). It need not be unique.
-2. *Harm that the robot is certain to do is already part of `L(s)`.* Example, with the discount 1/2
-   per step and `ζ = η = 2`: the robot keeps a door open (three states with the count 4 and the
-   powerlessness 1/4) or locks it (one state with the count 4/3 and the powerlessness 3/4), and the
-   principal wants it locked. With one set of parameters (`w = 1`, `β_A Q_A = 4`, `β_L = 20`, `β = 5`)
-   the probabilities 0.023, 0.422 and 0.982 of locking all solve the equation. In the last case `L`
-   is 0.209 before and 0.208 after locking: hardly a decline.
+2. *Harm that the robot is certain to do is already part of `L(s)`.* Example: the discount 1/2 per
+   step, `ζ = η = 2`, `L = −(1/2) log₂ V_L`. The robot keeps a door open (three states with the
+   count 4 and the powerlessness 1/4) or locks it (one state with the count 4/3 and the
+   powerlessness 3/4), and the principal wants it locked. Ruling 90's rule with natural
+   exponentials, `w = 1`, `β_A (Q_A(lock) − Q_A(keep)) = 4`, `β = 5`, `L_crit = −1`, `h = 1`,
+   `β_L = 20` and the number 1 in the place of `m(s₀)`, so with the penalty `20/(L(s) + 1)`: the
+   probabilities 0.023, 0.422 and 0.982 of locking all solve the equation. In the last case `L` is
+   0.209 before and 0.208 after locking: hardly a decline.
 3. The penalty is scaled by the margin `m(s₀)` at the start state. This depends on all later
    choices, which read the penalty: a circle between states, also in an acyclic world. A fixed
    number in the place of `m(s₀)` removes it.

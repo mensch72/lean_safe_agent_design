@@ -5186,6 +5186,18 @@ user's choice among the candidates. Until then a formula appears here only as a 
   directed information ≤ `KlyubinEmpowerment`) applies to the project's IP. Part (b) starts after
   task 3.8 (h) has begun, with its statements put to the user first (rule 37).
 
+- 3.12 One list of axioms for the complete weighted metric (added 25 December 2026, on the user's
+  question whether the weighted metric of the published note is characterised by formalised axioms;
+  after Checkpoint 3, not a criterion). The parts are characterised on different kinds of models:
+  the state weights of path goals on acyclic Round models, the weights of players and the time
+  weights on the SemiMarkov domain for goals that are sets of states, the action weights for one
+  term of the sum. Wanted is one theorem on the hierarchies of `Trial/Power/Compound.lean`, where
+  the metric is defined: objects that meet one list of axioms are `metricV`, `metricP` and `metricL`
+  for some values of the parameters, and the metric meets the list. Parts: the count, with state and
+  action weights and random waits; the aggregate over players; long-term power by its recursion,
+  where the exponent ρ = 1 has to come out; the assembly. The version of the count that does not
+  change when a wait is cut in two is characterised beside it, with a verdict table.
+
 *Checkpoint 3.* Phase A: the Round domain, the abstract objects, the operations and the paper's
 axioms in the library, as reviewed at Checkpoint 2; the necessity results for the levels GAC, IP and
 PP, each with its domain and its realisation lemmas; question E2 settled by a theorem (an

@@ -72,17 +72,17 @@ fixes its scale, and a form without logarithms on the level of counts.
 | `Q_r` | `metricQ` (`afterLow`) | `2^(−η Q_r) = E[∑ R V_L ∣ a]` |
 | `π_r ∝ 2^(β Q_r)` | `metricPi` (`softRule`) | `π_r ∝ E[∑ R V_L ∣ a]^(−β/η)` (`metricPi_eq`) |
 
-* **Two forms of `Q_r`,** side by side (ruling 118). That of the note reads only what comes after the choice
-  (`afterLow`, `metricQ`): the rule at `s` depends on `V_L` of later situations, not on `P(s)`, and
-  is computed backwards. It counts how long an action takes if the robot chooses at the end of the
-  wait and that time passes in the state after the choice. In a coarse model whose moves have
-  durations that depend on the robot's action, the running action must be a state of its own;
+* **Two forms of `Q_r`,** side by side (ruling 118). That of the note reads only what comes after
+  the choice (`afterLow`, `metricQ`): the rule at `s` depends on `V_L` of later situations, not on
+  `P(s)`, and is computed backwards. It counts how long an action takes if the robot chooses at the
+  end of the wait and that time passes in the state after the choice. In a coarse model whose moves
+  have durations that depend on the robot's action, the running action must be a state of its own;
   otherwise two actions with the same landings are alike, also when one takes ten times as long
   (`afterLow_congr`). The other form counts the move (`actLow`, `metricQMove`, `metricPiMove`);
-  `V_L` is the mean of this one over the robot's rule (`lowCount_mix`), not of the first. Here `P(s)`
-  depends on the rule at `s`, so the rule is an equation, which can have several solutions in an
-  acyclic model (the example of ruling 118, on paper). If all moves have one
-  duration, both order the actions alike (`actLow_of_duration`).
+  `V_L` is the mean of this one over the robot's rule (`lowCount_mix`), not of the first. Here
+  `P(s)` depends on the rule at `s`, so the rule is an equation, which can have several solutions in
+  an acyclic model (the example of ruling 118, on paper). If all moves have one duration, both order
+  the actions alike (`actLow_of_duration`).
 * **Scale.** If `P` has the constant value `c`, also beyond the edge (`V̄_L = 2^(−η c)/ω_r`), then
   `L` is `c` minus `(1/η) log₂(1/ω_r)` (`metricL_const`). With `ω_h ≥ 1` the total `P` is at most
   every `I_h` (`levelP_le`), and it is at least their minimum minus `(1/ξ) log₂ ∑ ω_h`
