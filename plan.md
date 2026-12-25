@@ -3641,8 +3641,9 @@ marked "Open (Stage 1)" or "Open (Stage 2, task …)", with the design's deferra
   `Trial/Resp/Unfold.lean` against the library's own `GTree`, for every model and every linearly
   ordered field, together with the statements on terminal leaves, unary nodes and branches of
   probability zero. The embedding of a tree (`Trial/Resp/Embed.lean`) is well formed; that the
-  round trip is a renaming of the tree under the hypotheses of D7 is stated and open
-  (`roundTrip_renaming`), while their necessity is proved. Degrees agree by the kernel on four
+  round trip is a renaming of the tree under the hypotheses of D7 is proved since 24 December 2026
+  (`roundTrip_renaming`, `Trial/Resp/EmbedRoundTrip.lean`), and so is their necessity.
+  Degrees agree by the kernel on four
   embedded library examples (`Trial/Resp/Examples.lean`). L13, L15 and L16 pass with no change
   to the core or the library.
   Done (task 2.14, 3 December 2026): the data of the bridge type-check against GameTheory at its
@@ -3765,7 +3766,7 @@ module table, extended by the layers of decision 17.
 | `Models/Domains` | Domains (decision 16): classes of event game forms with their goal and policy data, each with the statements that the named operations do not lead out of it; the operations on models that axioms speak about (products, prepending, adding a human, a goal or a final state, splitting and merging) | `Core/Fin`, `Models/Goals`, `Models/Round` (amended by the move of Phase A, 15 December 2026: the operations and the Tick and SemiMarkov types are built on `RoundModel`; `notes/phase-a-move.md`) |
 | `Models/Round` | The Round domain: synchronous rounds of equal length, a state that everyone observes at each step, one robot; the EMPO paper's stochastic game form (terminating) and its interpretation as an event game form | `Core/Fin`, `Models/Goals` (amended 15 December 2026: the order with `Models/Domains` is reversed) |
 | `Axiomatics/` | `Axiomatics/Classical`: established theorems as named hypotheses (rule 8a), each with its source, shared by all strands; the representation results Q1 to Q3 (task 3.8) | Mathlib |
-| `Power` | The power metrics of EMPO (GAC, IP, PP, TP, LP, the trajectory count). `Power/Axioms`: the abstract objects of the levels and of the count; the paper's axioms as predicates on a domain; necessity, independence and impossibility theorems (Phase A of Stage 3). `Power/Metrics`: formulas, as rows of the verdict matrix or as the forms the axioms select, with their sufficiency proofs and consequences (Phase B) | `Power/Axioms`: `Models/`, `Axiomatics/Classical`, and for now `Power/Metrics` (`Power/Axioms/Capability` reads `gac` and `seqCap`, through which weak coverage and the admissible pairs of the Tick and SemiMarkov domains are defined; until those move to `Models/`; no cycle of modules, 15 December 2026); `Power/Metrics`: `Core/Fin`, `Models/`, and `Power/Axioms` from Phase A on |
+| `Power` | The power metrics of EMPO (GAC, IP, PP, TP, LP, the trajectory count). `Power/Axioms`: the abstract objects of the levels and of the count; the paper's axioms as predicates on a domain; necessity, independence and impossibility theorems (Phase A of Stage 3). `Power/Metrics`: formulas, as rows of the verdict matrix or as the forms the axioms select, with their sufficiency proofs and consequences (Phase B). `Power/` itself holds the files of Phase B beside these two folders: the embedding, the trajectory count, the Bellman equation of the level L, relabelling and the policy model | `Power/Axioms`: `Models/`, `Axiomatics/Classical`, and for now `Power/Metrics` (`Power/Axioms/Capability` reads `gac` and `seqCap`, through which weak coverage and the admissible pairs of the Tick and SemiMarkov domains are defined; until those move to `Models/`; no cycle of modules, 15 December 2026); `Power/Metrics`: `Core/Fin`, `Models/`, and `Power/Axioms` from Phase A on |
 | `Steerability` | The same two parts for steerability (Stage 4): `Steerability/Axioms` (for example the characterisation of the fleet aggregate F, question C14), `Steerability/Metrics` | `Models/`, `Axiomatics/Classical` |
 | `CIRL` | Assistance games (CIRL is their technical name), with the same two parts: `CIRL/Axioms`, `CIRL/Metrics` (Stage 5) | `Models/` (with `Models/Agents`), `Axiomatics/Classical` |
 | `ActiveInference` | Expected free energy and the results of Stage 9 on it, with the same two parts; set up when Stage 9 begins | `Models/` (with `Models/Agents` and the views) |
@@ -4316,7 +4317,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   theorems to prove rather than named hypotheses: uniqueness of an additive generator (two variables
   suffice), scaling invariance with factors in (0, b) on [0, a], and the logarithm from multipliers
   whose logarithms generate a dense submonoid. In Phase A they are to replace the present
-  hypotheses.
+  hypotheses. Since 25 December 2026 all five are theorems
+  (`SafeAgents/Axiomatics/ClassicalProofs*.lean`; names under rule 8a, Section 8.1).
   (f) The tests of the core's shape that Section 6.2 assigns to this task: holding times under L4,
   the recursion for ρ = 1 under L5, path-dependent cells under L6, policies under full observation
   and joint goal-conditioned policies under L11, the joint recursion of decision 13 under L12. They
@@ -4362,7 +4364,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   read actions, by an automaton) and L12 (the prevention capability and the worst-path product are
   local) pass without a core change; the strand reads nothing of `Metrics/Goals.lean` (task 2.18;
   since then `Models/Goals.lean` and `Power/Metrics.lean`);
-  the statements of the note are left for task 4.5; questions C30 and C31 have no working default.
+  the statements of the note were left for task 4.5 (21 of 28 proved since 25 December 2026, see
+  there); questions C30 and C31 have no working default.
 - 2.3 Responsibility: the unfolding into the tree type of `responsibility_theory`, from a start
   state and for a given set of opened movers (default; question C5). It assumes the label
   condition, that no label occurs twice among the decision moves of the opened players on a
@@ -4402,17 +4405,18 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   library's own tree type.
   Result (13 December 2026): under L16 (Section 6.2, "Result (task 2.3 …)") and in
   `notes/responsibility-bridge.md`, Section 10; `Trial/Resp/Unfold.lean`, `Embed.lean` (one
-  `sorry`, `roundTrip_renaming`) and `Examples.lean`. Left: the superseded copy `TreeTarget` in
+  `sorry`, `roundTrip_renaming`, proved on 24 December 2026 in `EmbedRoundTrip.lean`) and
+  `Examples.lean`. Left: the superseded copy `TreeTarget` in
   `Trial/CoreSketch/Views.lean`.
 - 2.4 Assistance games: the optional utility label; the AI player's belief as a conditional
   probability; the value as an expected discounted sum. Utility goals are a goal family without a
   volume, the prior over them is a probability that belongs to `CIRL`, and the human's own
   discounting is part of the utility goal (ruling 21).
   Done (14 December 2026; specification and result in `notes/assistance-games.md`; ruling 86):
-  `Trial/CIRL/Utility.lean`, `Belief.lean` and `Kitchen.lean`; two statements are left with
-  `sorry` (`cirlStep_exact` and the reduction of the belief value to the mean value,
-  `beliefValue_eq_mean`, checked by the kernel at the states reached in one round for C1a under
-  both rules and C1b under `tiltRule`). `utilValue_eq_pathLaw` is now proved for `CommSemiring`
+  `Trial/CIRL/Utility.lean`, `Belief.lean` and `Kitchen.lean`; the two statements then left open,
+  `cirlStep_exact` and the reduction of the belief value to the mean value, `beliefValue_eq_mean`,
+  are proved since 25 December 2026 (`BeliefPost.lean`, `BeliefMean.lean`; task 5.3).
+  `utilValue_eq_pathLaw` is proved for `CommSemiring`
   (22 December 2026); its Fubini step requires commutative scalars. The task's halves of the
   tests of L1 and L3 are passed by the bars of ruling 86 (c).
 - 2.5 World-model updating in the sense of belief updating (Section 5.7): an AI player's memory
@@ -4436,8 +4440,10 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   predictive law and the rule as a policy of the form with a mind hold for every rule; a horizon
   that covers the play exists under the new candidate axiom `BelievesSuccessors` (`bayes`,
   `predictOnly`, `partialBayes λ` satisfy it, `resetAt` and `noUpdate` fail it). The linear form
-  of a fixed procedure (`sophFixed_eq_linear`, open) needs that axiom besides memories that are
-  beliefs given the memory: without it the example has 3 against 111/64. The two-doors example
+  of a fixed procedure needs that axiom besides memories that are beliefs given the memory: without
+  it the example has 3 against 111/64. Since 25 December 2026 it is proved with one small further
+  condition, in three variants (`Trial/Mind/InferenceFixed.lean`); without any it is false
+  (`not_sophFixedEqLinear`). The two-doors example
   by the kernel; one number of the specification differs (the classical EFE of "look, open the
   door shown" is 1, not 2: the reading shows the action). Questions C38 to C40 have no working
   default.
@@ -4452,7 +4458,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   at charged draws are, and sound; self-supporting families lie inside them, and the
   reference hulls of any finite list of policies are self-supporting without an assumption of
   nondegeneracy; five statements (Lemma 1 of the aspiration paper, the converse of
-  `mix_subset_convexHull`, the existence of the three propagation steps) are left for task 9.2.
+  `mix_subset_convexHull`, the existence of the three propagation steps) are left for task 9.2;
+  all but Lemma 1 are proved since 24 December 2026 (`Trial/Aspiration/SetValuedSplit.lean`).
   Question C32 (how an aspiration crosses events the AI player does not observe) has no working
   default.
 - 2.9 Hierarchy: a two-level model with a state map, an action refinement into options, and the
@@ -4465,7 +4472,9 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   kernel (one well-formedness evaluation exceeds 15 GB, so the check is split in two); the coarse
   player for two members, realisability readings (j) and (u) separated by the coin example. As
   specified, `macroForm_wf` is false (counterexample `LiveExample.not_wf`, a landing law of mass
-  0); it now has the hypothesis `hlive`. Two `sorry` remain: `macroForm_weight`, `macroForm_wf`.
+  0); it now has the hypothesis `hlive`. Since 25 December 2026 no `sorry` remains:
+  `macroForm_weight` and `macroForm_wf` are proved (`Trial/Levels/HierarchyWeight.lean`,
+  `HierarchyWF.lean`).
 - 2.10 An embedded AI player: a toy reality in which an AI player's sensor reading, memory and model
   code are state components and its decision procedure is plugged in as its policy; reopening its
   choice for a counterfactual.
@@ -4474,21 +4483,21 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   by a belief and its forward update, the posterior as a normalised forward mass, the history filter
   and a grid filter proved Bayes (`gridFilter_isBayes`); after ruling 54 an updating rule is a
   parameter (`UpdateRule`), with the candidates `bayes`, `noUpdate`, `predictOnly`, `resetAt` and
-  `partialBayes`, five candidate axioms and a table of which candidate satisfies which (two
-  entries, `bayes_pathConsistent` and `resetAt_pathConsistent`, rest on the open
-  `fwd_eq_viewMass`; for non-negative data AgreesAtPositive and ProductForm are equivalent). Model
+  `partialBayes`, five candidate axioms and a table of which candidate satisfies which (all
+  entries proved since 25 December 2026; for non-negative data AgreesAtPositive and ProductForm are
+  equivalent). Model
   codes with meanings,
   `Refers` by reachability (a code read at its own start state refers to itself, so every count
   of the urn code does). The embedded player of `Reality`: 1 label at the AI player's move on the
-  route through the mind, 4 on the route through the information. Seven `sorry` remain in
-  `Belief.lean`, five of them planned for task 5.2.
+  route through the mind, 4 on the route through the information. The seven statements that
+  remained open in `Belief.lean` are proved since 25 December 2026 (task 5.2).
 - 2.11 The measurable layer: type signatures of the same core objects with Mathlib's Markov kernels,
   to check early that the two layers can share their vocabulary.
   Done (14 December 2026; specification and result in `notes/measurable-layer.md`; ruling 87):
   `Trial/Measurable/Form.lean`, `Embed.lean` and `Clock.lean` without `sorry`, and
-  `Trial/Measurable/Stated.lean` with ten statements left with `sorry`; the law of the waiting
-  time is one per whole move. The second half of the test of L4 is passed, with the
-  qualifications of ruling 87.
+  `Trial/Measurable/Stated.lean` with ten statements then left with `sorry`, all proved since 25
+  December 2026 (`Trial/Measurable/Proofs*.lean`); the law of the waiting time is one
+  per whole move. The second half of the test of L4 is passed, with the qualifications of ruling 87.
 - 2.12 The design counterexamples over ℚ, *with proofs* (they are cheap; (a) to (c) justify
   decision 1, and (d) bears on decision 13): (a) options do not determine counts: two models
   whose macro processes on the retained states have the same attainable joint laws of return
@@ -4567,7 +4576,8 @@ last, before the checkpoint. Each trial is a step in the sense of Section 8.7.
   Done (12 December 2026; `notes/aspiration.md`): `Trial/Aspiration/Rule.lean`; the form
   augmented by a memory type, the rule with its value and the invariant theorem (the paper's
   Algorithm 1), the history as the label with a meaning map (the test of L6 passes), and the
-  guarantee from a statement left for task 9.2 (`feas_eq_values_hist`; also `exists_rule`); the
+  guarantee from a statement left for task 9.2 (`feas_eq_values_hist`; also `exists_rule`; both
+  proved since, see task 9.2); the
   test of L3 is recorded there (the core's `withMemory` needs a restriction to a set of movers).
 - 2.17 A large model for the table evaluator (L15): a generated grid model with at least 2,000
   reachable states, each move reaching two or three of them. It tests whether the list of states
@@ -4837,13 +4847,19 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   (`not_firstTheoremCountWeightedAx`, `CountWeightedAx.lean`), and with the compatibility at every
   mass it is proved, without (CW4) and (CW6) (`firstTheoremCountWeightedAll`,
   `CountWeightedAll.lean`). G3 is proved on the rule of a state (`firstTheoremCountDuration`,
-  `CountDuration.lean`; SemiMarkov models with durations are not built); G4 is next.
+  `CountDuration.lean`). Result (25 December 2026): G3 is proved on SemiMarkov models with
+  durations, the shape taken as a premise: the count is D-t, and D-t meets the axioms
+  (`firstTheoremCountSMFull`, `dtCount_axioms`, `Trial/Power/CountSM*.lean`), while the per-state
+  count fails the split of a wait and (R0) (`not_perStateCount_split`). The random waits of G5 are
+  settled on the rule of a state (`Trial/Power/CountRand*.lean`), and G6 for the weights of actions
+  on the kernel of one contribution (`Trial/Power/CountAct.lean`); the definitions are for review.
+  Open: G4, and G5 and G6 on models and with several robots.
   (h) Later, not yet scheduled (the user, 3 December 2026): axioms that state properties of IP
   directly, without reference to goals, to find which of them distinguish the power metrics from
-  metrics based on channel capacity, in particular `KlyubinEmpowerment` (`notes/power-axiomatics.md`).
-  The goal-revelation paper (Ruiz-Serra, Gavenčiak and Heitzig 2026) proves a chain from a floor
-  of IP through goal revelation to `KlyubinEmpowerment`, and its Propositions 2 and 3 are test
-  cases for such axioms (`notes/revealing-goals.md`).
+  metrics based on channel capacity, in particular `KlyubinEmpowerment`
+  (`notes/power-axiomatics.md`). The goal-revelation paper (Ruiz-Serra, Gavenčiak and Heitzig 2026)
+  proves a chain from a floor of IP through goal revelation to `KlyubinEmpowerment`, and its
+  Propositions 2 and 3 are test cases for such axioms (`notes/revealing-goals.md`).
 
   *Workflow for characterisations* (provisional, 3 December 2026; modelled on the responsibility
   work, whose prompt log is in private storage; may change). (1) Axioms first: a level's work starts
@@ -4877,7 +4893,12 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   a logarithm, an exponential or affine (functional equations of Cauchy and Pexider type under
   monotonicity); (Q3) composition additivity forces F to be a multiple of log₂. Each
   characterisation is then an algebraic reduction of the level's axioms to the hypotheses of Q1 to
-  Q3. Q1 to Q3 are stated in the trial of task 2.1 (e); the first step of Phase A carries out the
+  Q3. Since 25 December 2026 all of them are proved in the library: Q1 for sequences and for
+  lotteries (`quasiArithRepSeq_holds`, `quasiArithRepLottery_holds`), Q2 for shifts and for factors
+  (`invariantGeneratorShift_holds`, `invariantGeneratorScale_holds`) and Q3
+  (`additiveOuter_holds`). The statements keep them as named arguments; the main theorem of each
+  level without any of them is in `SafeAgents/Power/Axioms/UncondQ1.lean`.
+  Q1 to Q3 are stated in the trial of task 2.1 (e); the first step of Phase A carries out the
   reduction for the first levels of the chain, GAC and then IP. The characterisations have the form
   "the axioms imply the functional form"; the paper does not claim the converse, which the
   sufficiency part adds. No theorem "the metrics satisfy their axioms" is stated without a check of
@@ -5028,6 +5049,9 @@ user's choice among the candidates. Until then a formula appears here only as a 
   policy profiles of the two models correspond at the level of the waypoint chain (one composed
   kernel per event); the correspondence is stated explicitly, and this part of the task has a time
   box.
+  State (24 December 2026): level C and point (a) proved (`SafeAgents/Power/EmbeddingGAC.lean`,
+  `EmbeddingRank.lean`), with the agreement with `paperC` and the paper's acyclic form in
+  `Trial/Power/Embedding.lean`, whose definitions are for review; open: the levels I, P and L.
 - 3.2 GAC as a linear metric. Individual power in its two definitions (Section 5.6): (a) the paper's
   I_h for any goal set, computed pointwise from the GAC values, in the exact layer as the
   count-level quantity Σ_g C^ζ with natural ζ and over ℝ through logarithms; (b) the weighted
@@ -5052,7 +5076,19 @@ user's choice among the candidates. Until then a formula appears here only as a 
   the rescaled quantities carrying a mark. The robot's policy on the rescaled scale is not fixed
   (ruling 71; question B2): the forms (a) to (c) of question B2 are candidates, with candidate
   axioms on decision rules and theorems on which axioms force which form.
+  State (25 December 2026; the definitions in the trial, for review): the Bellman equation for
+  ρ = 1 proved on the Round domain, also for the paper's own objects (`paperLP_bellman`,
+  `notes/phase-b-ip-lp.md`); (a) stated for any goal set (`GoalSet.IsPowerCount`,
+  `GoalSet.IsIndividualPower`); (b) the count, its recursion, the agreement theorem for natural and
+  real exponents and the special case of a tree proved (`notes/phase-b-trajectory-count.md`). Open:
+  LP on the general layer; which of the paper's axioms the count of (b) satisfies; the candidates of
+  ruling 71.
 - 3.3 Invariance of all metrics under relabelling of states, events and goal labels.
+  State (25 December 2026, trial, for review): stated as one candidate axiom per level and proved
+  for all five levels from the axioms that say what each level depends on, on the Round domain
+  (`roundAxiomRelabel_chain`) and the timed part of the SemiMarkov domain (`smAxiomRelabel_chain`),
+  and for the library's forms on the general layer (`paperForms_axiomRelabel`); the count on trees
+  (`roundAxiomRelabelCount_of_axiomCN1`). Files: `Trial/Power/Relabel*.lean`.
 - 3.6 Decision 13: power under a policy model of the AI player that depends on the metrics, actual
   and hypothetical, computed by one backward induction. Two parameters are kept apart: the policy
   model under which power is evaluated, and the policy that generates the path law. Commitments are
@@ -5069,6 +5105,12 @@ user's choice among the candidates. Until then a formula appears here only as a 
   Settled (ruling 74 (c); question E4; register EM-1): the hypothetical policy model "one that might
   turn harmful" is the switching basis of rulings 63 and 69 and is part of the task; the sign-flip
   forms are not defined.
+  State (25 December 2026; trial, for review; `Trial/Power/PolicyModel*.lean`,
+  `notes/phase-b-policy-model.md`): defined and proved for ρ = 1: exactly one solution
+  (`jointStaged_existsUnique`), the candidate theorem (`bindingGainsNothing_of_ignoresMetrics`),
+  its counterexample for the actual policy (`not_bindingGainsNothingActual`), the switching basis
+  and commitments. Open: ρ ≠ 1, AI players that do not observe the state (ruling 65), rules with a
+  memory update.
 - 3.7 Selected results of the paper that are within reach. Start with two. (a) The corollary that
   protects a person's last bit of power (Corollary 1: if k ≤ 2^ξ − 1, reducing one person's power
   from 1 bit to 0 cannot be made up by raising k others' powers from 1 bit each to any values). (b)
@@ -5117,6 +5159,21 @@ task 3.6 with the harmful policy model as the switching basis (ruling 74); one w
 with exact numbers. For the stage: a claims audit, which compares the scope of every claim in the
 stage's documents with the Lean statement cited for it; a checkpoint note. Tasks 3.7, 3.9, 3.10
 and 3.11 are not criteria (for task 3.9: question A2, answered).
+State of the worked example (25 December 2026): `Trial/Examples/PowerRound.lean` and
+`PowerPolicyModel.lean` have two models of the Round domain over ℚ with two humans, one robot and
+three rounds; that they lie in the domain is proved (`model_wf`, `model_inRoundDomain`). On the
+second, `PowerPolicy.lean` proves by the kernel exact numbers for the capability, the individual
+power, the aggregate, the long-term sum and the robot's action values, that the robot's policy
+solves the paper's equation (5) (`policy_solves`), and equation (7) (`bellman_eq7`), all at count
+level (natural exponents, no logarithms, ρ = 1). Still missing: the review of the definitions it
+uses, and the move to `Examples/`. The paper's logarithmic quantities are not in it; whether the
+count level suffices is for the user.
+State of step (g) (25 December 2026): the count is characterised on trees and on acyclic graphs,
+and, with the shape as a premise, with weights and with durations (task 3.8 (g); the definitions
+with durations await review). On B4 the count of goals as states is excluded on acyclic graphs
+unless `ζ = 1` (`stateGoalCountFailsREC`). Not covered: events that a human does not observe (G4),
+and events of different kinds within one model. Whether this suffices to freeze decision 1 is for
+the user.
 
 #### Stage 4: responsibility, steerability, ambiguity and groups
 
@@ -5152,6 +5209,9 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   (`TreeViewLeaves`). Both are to be proved in the trial file of task 2.3 (Open (Stage 2, trial of
   task 2.3)). This task adds the correctness of likelihoods and reach probabilities; for the latter
   the core defines the probability of a history prefix under the path law (L14).
+  Done in the trial (25 December 2026; the definitions for review): the likelihoods agree with the
+  closed model (`like_treeView`, and `range_like_treeView` for the resolutions of ambiguity), and so
+  do the probabilities of reaching each node (`nodeProb_treeView`): `Trial/Resp/Unfold*.lean`.
 - 4.2 Apply existing theorems of `responsibility_theory` to unfolded models directly, without
   re-proving or copying them. Nearly all of them assume the library's well-formedness `GTree.WF`,
   whose structural part is the label condition of task 4.1, not perfect recall
@@ -5169,6 +5229,8 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   defined through the agent's own record of (label, action) pairs, in two named strengths with
   the implication between them (at the agent's decision points, which the compiled sketch states;
   at all histories), and each statement uses the weakest that suffices (default; question D8).
+  Done in the trial (24 December 2026): `Trial/Resp/Recall.lean`, `RecallCheck.lean`, the
+  definitions for review.
 - 4.4 Invariance of the waypoint chain, and of the linear metrics, under reordering hidden sub-moves
   within an event. The statement gives the correspondence of policy profiles explicitly, at the
   level of the waypoint chain (one composed kernel per event), and has a time box; the bridge to
@@ -5180,6 +5242,13 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   the two moves exchanges the values (an inference, not yet a Lean theorem). For responsibility,
   reordering is a property per measure, group and group-information model, to be stated as an axiom
   in the library's own repository, and the order of sub-moves is data of a responsibility model.
+  State (25 December 2026): proved in the trial for profiles (`Trial/Models/Reorder*.lean`, the
+  definitions for review): the waypoint chain is the same under every reordering of the moves of a
+  simultaneous event, for every profile (`GroupEvents.isModelReordering`,
+  `PlayedForm.IsReordering.waypointChain_eq`). For the linear metrics the statement is false as
+  written, since one may pay for a hidden sub-move (`PlayedForm.not_LinValueReorderInvariant`); it
+  holds for those that read the model at its waypoints only, with GAC and the capability of every
+  goal. Open: believed joint policies, chance between sub-moves, the comparison with GameTheory.
   Decided by ruling 53 (questions C6 and C33; register ST-16): by default every decision node of an
   embedded tree is its own event (every move is a waypoint); the modeller may declare a group of
   decisions simultaneous, which makes the group one event. "Within an event" therefore covers a
@@ -5230,6 +5299,13 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   done. Decided by ruling 51 (question C30): Propositions 1, 4, 5, 6, 8, 9(b)–(c), 14 and 15,
   Observation 1 and Remark 1 of the note also belong to this task (Proposition 7(b) uses
   Proposition 8(a)).
+  State (25 December 2026, trial): of the 28 statements of task 2.2, 21 are proved as stated and
+  none is disproved: Propositions 2, 7(c), 9(a) and equation (16) in setting (A)
+  (`Trial/Steer/StrategicProps.lean`), Proposition 3(a) to (e) in setting (B)
+  (`Trial/Steer/SequentialProp3.lean`, `SequentialCount.lean`, `SequentialReal.lean`), and the
+  agreement of equation (11) with the exact capability under the hypothesis above
+  (`capExact_eq_capNote`). Open: Propositions 8(a) and 7(b), the agreement with the image in the
+  core, and the characterisation of F.
 - 4.6 Ambiguity: rectangular ambiguity; the reduction of ambiguity over trajectories to a hidden
   initial ambiguity move, as a theorem about metrics under fixed policies. For responsibility the
   reduction does not preserve every value: not for the responsibility paper's variants 0 and 1,
@@ -5264,15 +5340,27 @@ refinement belongs to Stage 6 and to extension point A (Section 5.7).
 
 - 5.1 The Markov property of the state augmented with memories. The augmentation of a model by a
   memory type is defined here; decision rules that update memory are stated on it (Section 5.11)
-  (default; question C26).
+  (default; question C26). State (25 December 2026, trial): proved for the memory written by an
+  update rule (`pathLawHist_withMind`, `pathLawHist_eq_of_memAfter_eq`,
+  `Trial/Mind/BeliefMarkov.lean`).
 - 5.2 Exact beliefs: the Bayes filter equals the posterior, over the generic field, with the
   convention L9.
   Amendment (approved at Checkpoint 0, 3 December 2026; register ST-14): the exact belief is defined
   relative to a full policy profile; that it does not depend on the AI player's own policy is proved
   under the hypothesis that the AI player recalls its own play at its decision states
   (question C19).
+  State (25 December 2026, trial): the seven statements of task 2.5 are proved, among them the
+  filter theorem (`fwd_eq_fibre`, `fwd_eq_viewMass`), the Bayes filter as the belief given the
+  memory (`Filter.exact`, `Filter.history_exact`) and the independence of the own policy
+  (`fwd_factor`, `posterior_update`; `Trial/Mind/Belief*.lean`). Left: the review of the
+  definitions and the move to the library.
 - 5.3 Assistance games as partially observed Markov decision processes of the AI player inside the
   framework; one small exact example.
+  State (25 December 2026, trial): the posterior rule is exact, also for every rule of the AI player
+  on its memory (`cirlStep_exact`, `cirlStep_exact_rule`), and the value of the belief form under
+  the tilted rule is the mean of the values of the labels (`beliefValue_eq_mean`); both are applied
+  to the kitchen for every number of rounds (`Trial/CIRL/BeliefPost.lean`, `BeliefMean.lean`,
+  `KitchenBelief.lean`). Open: a hidden world state, and optimal rules.
 - 5.4 Model codes (extension point A): a mental state with a code; a learning update; finiteness of
   the set of reachable beliefs. Theorems that evaluate inner models assume a well-founded order on
   codes; a model that contains itself is a separate, marked fixed-point construction. The
@@ -5331,6 +5419,10 @@ beliefs break consistent goal pursuit (for the effect on coarse goals see Stage 
   Proposition 20 (its Assumption A, and no part of a cell is harder to aim at than the cell as a
   whole); where they fail, aggregation can overstate the count, which an acyclic counterexample
   shows (the note's own example is cyclic).
+  State (25 December 2026, trial, for review): the macro model with its inputs is exact for every
+  linear metric and every policy over its options, under hypotheses that no example is checked to
+  meet yet (`linValueRepl_macro_options`, `Trial/Levels/HierarchyOptionsExact.lean`). Open: the
+  exact aggregation of the trajectory count and the one-sided bounds.
 - 6.3 Error bounds for the synchronous discretisation of expected-value metrics, in terms of event
   rates and the step length.
 - 6.4 Brackets for responsibility on macro models. What is bracketed is the likelihood of the
@@ -5470,6 +5562,12 @@ audit; a checkpoint note.
   (default; question C26). All these theorems assume that the AI player's information map determines
   the state; without this hypothesis the state-wise sets are only a bound (default; question D11).
   Soundness of macro aspirations under refinement. No theorem on the cost of computation is planned.
+  State (25 December 2026, trial): completeness for history-dependent policies and the guarantee are
+  proved (`feas_eq_values_hist`, `guarantee`, `Trial/Aspiration/RuleGuarantee.lean`), so are the
+  propagation steps. That a rule with aspiration sets as labels keeps its aspirations inside a
+  self-supporting family is false in general (`not_existsPropagatingRule`) and proved where the
+  pre-event state of a move determines its source or the label stores the source
+  (`Trial/Aspiration/RulePropagates.lean`). Open: Lemma 1 (`SetValuedLemma1.lean`).
 - 9.3 Satisficing active inference (Section 5.11), stated through the statements of task 9.2: for a
   convex set A ⊆ ℝ^d that meets the feasibility set at x₀ there is a policy whose value lies in A.
   Here d = T(|O| − 1) + 1 for T steps and |O| outcomes, or the theorem makes no assumption on the
@@ -5544,7 +5642,14 @@ rules (for example its list of Lean pitfalls) go into a file in `notes/`, not in
    false would make every theorem that uses it vacuous, each statement is checked against its source
    by a second reader before use, and where cheap a known special case or consequence is proved
    from it as a sanity check. `NAMES.md` lists the named hypotheses and the theorems that use them.
-   Replacing them by Lean proofs is the last priority of the project (decision 15). So that a later
+   Replacing them by Lean proofs is the last priority of the project (decision 15). *Status
+   (25 December 2026):* every named hypothesis is proved in Lean (wave 12), with the standard
+   axioms only: `QuasiArithRepSeq` (Q1 for sequences) by `quasiArithRepSeq_holds`,
+   `QuasiArithRepLottery` (Q1 for lotteries) by `quasiArithRepLottery_holds`,
+   `InvariantGeneratorShift` (Q2) by `invariantGeneratorShift_holds` and `AdditiveOuter` (Q3) by
+   `additiveOuter_holds` (`SafeAgents/Axiomatics/ClassicalProofs*.lean`). So a result stated
+   "under Q1", "under Q2" or "under Q3" holds without a condition. The statements keep the
+   arguments; whether these are now removed is for the user. So that a later
    Mathlib theorem can replace a named hypothesis with little work, each one is written as Mathlib
    would most likely state it (the user's decision, 3 December 2026):
    - only Mathlib's types and notions (for example `StrictMonoOn`, `ContinuousOn`, `Set.Icc`,

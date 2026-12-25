@@ -21,8 +21,9 @@ for `FinDist.setSum` and `hullStaged`.
   feasibility sets and the reference hulls of any finite list of policies are self-supporting
   (`feasFamily_selfSupporting`, `refFamily_selfSupporting`, no nondegeneracy);
   `mix_subset_convexHull`.
-* **Statements (`sorry`, task 9.2):** `convexHull_subset_mix`, `SetSpec.feas_eq_convexHull_pure`
-  (the paper's Lemma 1), `SetSpec.exists_drawSplit`, `exists_actSplit`, `exists_landSplit`.
+* **Moved (task 9.2).**  `convexHull_subset_mix`, `SetSpec.exists_drawSplit`, `exists_actSplit`
+  and `exists_landSplit` are proved in `Trial/Aspiration/SetValuedSplit.lean`; the paper's Lemma 1,
+  `SetSpec.feas_eq_convexHull_pure`, is in `Trial/Aspiration/SetValuedLemma1.lean`.
 * **Lists of generators.**  `SetSpec.gens` computes the feasibility sets as lists of generators;
   `gens_meaning` (proved) says that their hulls are `feas`.  Example `Ex`: `gens_s0` and `gens_s1`
   by the kernel, `feas_s0` (a triangle at `s0`, a segment at `s1`).
@@ -1054,26 +1055,9 @@ theorem mix_subset_convexHull [IsStrictOrderedRing K] (menu : List S.A) (Q : S.A
   exact setSum_subset_convex p hp _ (convex_convexHull _ _) Q (fun a ha v hv =>
     subset_convexHull K _ (Set.mem_iUnion₂.2 ⟨a, hpm a ha, hv⟩)) hu
 
-/-- the converse for convex non-empty sets: a convex combination of points of the sets is a law on
-the menu with one point per action, after merging the points that belong to the same action
-(statement; task 9.2).
-
-* `S`, `K`, `V`: the signature, the scalars and the vectors, as in `mix`
-* `[Field K]`, `[LinearOrder K]`, `[AddCommGroup V]`, `[Module K V]`, `[IsStrictOrderedRing K]`: the
-  ordered field of the weights and the vector space of the values
-* `menu`: the menu of actions
-* `Q`: the set at each action
-* `hQ`: the hypothesis that `Q a` is convex and not empty for every `a` of the menu
-
-The result is `convexHull K (⋃ a ∈ menu, Q a) ⊆ mix menu Q`. -/
-theorem convexHull_subset_mix [IsStrictOrderedRing K] (menu : List S.A) (Q : S.A → Set V)
-    (hQ : ∀ a ∈ menu, Convex K (Q a) ∧ (Q a).Nonempty) :
-    convexHull K (⋃ a ∈ menu, Q a) ⊆ mix (K := K) menu Q := by
-  sorry
-
 end Mix
 
-/-! ### Lemma 1 of the paper (statement) -/
+/-! ### Lemma 1 of the paper (definitions) -/
 
 section Lemma1
 
@@ -1101,36 +1085,6 @@ The result is the proposition that `τ` is a policy of `G` and a point mass wher
 not empty. -/
 def PureOn (G : EventGameForm S X K D) (τ : StatePolicy S X K) : Prop :=
   τ.IsPolicy G ∧ ∀ e y, G.menuAt e y ≠ [] → ∃ a, τ e y = FinDist.pure a
-
-/-- **Lemma 1** of the paper (Section 3): the feasibility set is the convex hull of the values of
-the pure Markov policies, for singleton continuation sets, non-negative factors, and pre-event
-states that determine the source (statement; task 9.2).  Without `SourceDetermined` two sources
-that draw the same pending move must share the law of a state policy there.
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of `G`
-* `V`: the vectors of values
-* `[Field K]`, `[LinearOrder K]`, `[AddCommGroup V]`, `[Module K V]`, `[IsStrictOrderedRing K]`: the
-  ordered field of the weights and the vector space of the values
-* `[WaitWF D]`: the well-formedness of the laws of waiting times
-* `G`: the event game form
-* `P`: the data of the recursion
-* `hG`: the hypothesis that `G` is well formed
-* `hσ`: the hypothesis that `P.σ` is a policy at the draws
-* `hκ`: the hypothesis that every factor `P.κ m` is `≥ 0`
-* `contV`: the continuation value at terminal states
-* `hcont`: the hypothesis that the continuation sets are the singletons `{contV x}`
-* `hsrc`: the hypothesis that the pre-event state of a move determines its source
-* `x`: the state
-
-The result is the equality of `P.feas x` with the convex hull of the linear values at `x` under
-`P.σ.updateGroup P.free τ` over the pure state policies `τ` on the menu. -/
-theorem SetSpec.feas_eq_convexHull_pure [IsStrictOrderedRing K] [WaitWF D]
-    {G : EventGameForm S X K D} (P : SetSpec G V) (hG : G.WF) (hσ : P.σ.IsPolicyAtDraws G)
-    (hκ : ∀ m, 0 ≤ P.κ m) (contV : X → V) (hcont : ∀ x, P.cont x = {contV x})
-    (hsrc : SourceDetermined G) (x : X) :
-    P.feas x = convexHull K {u | ∃ τ, PureOn G τ ∧
-      u = (P.lin (P.σ.updateGroup P.free τ) contV).value 0 x} := by
-  sorry
 
 end Lemma1
 
@@ -1212,95 +1166,6 @@ def LandSplit (F : Family G V) (x : X) (e : S.E) (y : X) (a : S.A) (ℰ : Set V)
   (∀ x', (G.land e y a).Charges x' → ℰ' x' ⊆ F.st x' ∧ (ℰ' x').Nonempty) ∧
     (G.land e y a).setSum
       (fun x' => {P.cm ⟨x, e, y, a, x'⟩} + P.κ ⟨x, e, y, a, x'⟩ • ℰ' x') ⊆ ℰ
-
-/-- a draw split exists for every non-empty aspiration inside the set of a state that is not
-terminal (statement; singletons suffice; merging two listed entries of one draw needs convexity).
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of `G`
-* `V`: the vectors of values; the feasibility sets are sets in `V`
-* `[Field K]`, `[LinearOrder K]`, `[AddCommGroup V]`, `[Module K V]`: the ordered field of the
-  weights and the vector space of the values
-* `G`: the event game form
-* `P`: the data of the recursion: free movers, `σ`, `cm`, `κ` and continuation sets
-* `[IsStrictOrderedRing K]`: `K` is an ordered field
-* `[WaitWF D]`: the well-formedness of the laws of waiting times
-* `hG`: the hypothesis that `G` is well formed
-* `F`: the family
-* `hF`: the hypothesis that `F` is self-supporting for `P`
-* `hconv`: the hypothesis that the sets of `F` at pending moves are convex
-* `x`: the state
-* `ht`: the hypothesis that `x` is not terminal
-* `ℰ`: the aspiration
-* `hℰ`: the hypothesis `ℰ ⊆ F.st x`
-* `hne`: the hypothesis that `ℰ` is not empty
-
-The result is aspirations `ℰ'` with `DrawSplit F x ℰ ℰ'`. -/
-theorem exists_drawSplit [IsStrictOrderedRing K] [WaitWF D] (hG : G.WF) {F : Family G V}
-    (hF : P.SelfSupporting F) (hconv : ∀ x e y, Convex K (F.pend x e y)) (x : X)
-    (ht : G.isTerminal x = false) (ℰ : Set V) (hℰ : ℰ ⊆ F.st x) (hne : ℰ.Nonempty) :
-    ∃ ℰ', DrawSplit F x ℰ ℰ' := by
-  sorry
-
-/-- a split of the move exists for every non-empty aspiration inside the set of a pending move
-(statement; at a free mover's move the points of one action are merged by convexity).
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of `G`
-* `V`: the vectors of values; the feasibility sets are sets in `V`
-* `[Field K]`, `[LinearOrder K]`, `[AddCommGroup V]`, `[Module K V]`: the ordered field of the
-  weights and the vector space of the values
-* `G`: the event game form
-* `P`: the data of the recursion: free movers, `σ`, `cm`, `κ` and continuation sets
-* `[IsStrictOrderedRing K]`: `K` is an ordered field
-* `[WaitWF D]`: the well-formedness of the laws of waiting times
-* `hG`: the hypothesis that `G` is well formed
-* `hσ`: the hypothesis that `P.σ` is a policy at the draws
-* `F`: the family
-* `hF`: the hypothesis that `F` is self-supporting for `P`
-* `hconv`: the hypothesis that the sets of `F` at actions are convex
-* `x`: the source state
-* `p`: the draw
-* `hp`: the hypothesis that the draw law at `x` charges `p`
-* `ℰ`: the aspiration of the pending move
-* `hℰ`: the hypothesis `ℰ ⊆ F.pend x p.1 p.2`
-* `hne`: the hypothesis that `ℰ` is not empty
-
-The result is a law `q` and aspirations `ℰ'` with `P.ActSplit F x p.1 p.2 ℰ q ℰ'`. -/
-theorem exists_actSplit [IsStrictOrderedRing K] [WaitWF D] (hG : G.WF) (hσ : P.σ.IsPolicyAtDraws G)
-    {F : Family G V} (hF : P.SelfSupporting F) (hconv : ∀ x e y a, Convex K (F.act x e y a))
-    (x : X) (p : S.E × X) (hp : (G.pre x).Charges p) (ℰ : Set V) (hℰ : ℰ ⊆ F.pend x p.1 p.2)
-    (hne : ℰ.Nonempty) : ∃ q ℰ', P.ActSplit F x p.1 p.2 ℰ q ℰ' := by
-  sorry
-
-/-- a landing split exists for every non-empty aspiration inside the set of a state–action pair
-(statement).
-
-* `S`, `X`, `K`, `D`: the signature, the states, the scalars and the laws of waiting times of `G`
-* `V`: the vectors of values; the feasibility sets are sets in `V`
-* `[Field K]`, `[LinearOrder K]`, `[AddCommGroup V]`, `[Module K V]`: the ordered field of the
-  weights and the vector space of the values
-* `G`: the event game form
-* `P`: the data of the recursion: free movers, `σ`, `cm`, `κ` and continuation sets
-* `[IsStrictOrderedRing K]`: `K` is an ordered field
-* `[WaitWF D]`: the well-formedness of the laws of waiting times
-* `hG`: the hypothesis that `G` is well formed
-* `F`: the family
-* `hF`: the hypothesis that `F` is self-supporting for `P`
-* `hconv`: the hypothesis that the sets of `F` at states are convex
-* `x`: the source state
-* `p`: the draw
-* `hp`: the hypothesis that the draw law at `x` charges `p`
-* `a`: the action
-* `ha`: the hypothesis that `a` is on the menu of `p`
-* `ℰ`: the aspiration of the action
-* `hℰ`: the hypothesis `ℰ ⊆ F.act x p.1 p.2 a`
-* `hne`: the hypothesis that `ℰ` is not empty
-
-The result is aspirations `ℰ'` with `P.LandSplit F x p.1 p.2 a ℰ ℰ'`. -/
-theorem exists_landSplit [IsStrictOrderedRing K] [WaitWF D] (hG : G.WF) {F : Family G V}
-    (hF : P.SelfSupporting F) (hconv : ∀ x, Convex K (F.st x)) (x : X) (p : S.E × X)
-    (hp : (G.pre x).Charges p) (a : S.A) (ha : a ∈ G.menuAt p.1 p.2) (ℰ : Set V)
-    (hℰ : ℰ ⊆ F.act x p.1 p.2 a) (hne : ℰ.Nonempty) : ∃ ℰ', P.LandSplit F x p.1 p.2 a ℰ ℰ' := by
-  sorry
 
 end SetSpec
 

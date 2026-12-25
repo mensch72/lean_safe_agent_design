@@ -15,6 +15,9 @@ hypothesis". Further sources: rulings 38, 46 to 48, 55, 56, 58, 59, 62, 75 and 8
 `TickModel.lean`, `TickReadings.lean`, `TickExamples.lean`, `Trial/Parallel/TickProduct.lean`).
 This note is phase 1. It puts no Lean file into the repository. *14 December 2026*: the user's
 answers to its questions (rulings 84 and 85) are in Section 11, which prevails where it differs.
+*25 December 2026*: what Lean has proved or refuted since, and where the files are now, is in
+Section 11.6. The status marks of Sections 1 to 11.5 are those of 14 December, except where a
+sentence names a later result.
 
 **Method (ruling 46; plan rule 41).** No axiom is required, kept, dropped, wanted or chosen. The
 note states what holds, what fails and what is open, with the example where something fails.
@@ -43,7 +46,8 @@ of the Tick note; (PE1) to (PE3) those of `notes/parallel-evolution.md`. (S1) to
 note's results.
 
 Contents: 1, summary; 2 to 8, points 1 to 7 of the task; 9, open points; 10, findings; 11, the
-answers of 14 December 2026 (rulings 84 and 85) and what they change for phase 2.
+answers of 14 December 2026 (rulings 84 and 85), what they change for phase 2, and (11.6) the state
+in Lean on 25 December 2026.
 
 ---
 
@@ -62,23 +66,24 @@ answers of 14 December 2026 (rulings 84 and 85) and what they change for phase 2
    a clock has no finite product (S2); timed products need a multiplicative factor (S3).
 3. **Closure.** Adding a goal and adding a human keep the clauses and WC as on the Tick domain;
    the delay by any law, the insertion of a copy and the split of a fixed wait at any age are
-   operations of the domain; `parA` is an operation on the timed part only and keeps WC under GP
-   at the fresh start states only.
+   operations of the domain; `parA` is an operation on the timed part only, for a matching with
+   `μ (κ j) = j`, and keeps WC under GP at the fresh start states only, if every play of both
+   components ends with a waypoint move (11.6).
 4. **Inclusions.** `IsTick.toSemiMarkov` drops clauses. `IsRound.toSemiMarkov` and
    `isRound_iff_semiMarkov` hold for every member, with no horizon and no time. Round ⊂ Tick holds
    only for members with a time function (S1), against the wording of ruling 83 (b).
 5. **Ruling 56 with real durations.** "One step later" becomes "a time d later" for every d ≥ 0;
    (C3-t), (M2), (M3) carry over and (M4) holds with real exponents (S4); sure delays of every
-   duration turn the log-periodic family of (I6d) into powers (S5); the state-wise gap of (M6)
-   is gone for clocks (S6). T: on the Round domain the instant reading of ruling 62 is not the
-   paper's (4), and (4) is not invariant under splitting a round (S7); Q2 asks which reading T
-   takes.
+   duration turn the log-periodic family of (I6d) into powers (S5), for an increasing inner
+   function; the state-wise gap of (M6) is gone for clocks (S6). T: on the Round domain the instant
+   reading of ruling 62 is not the paper's (4), and (4) is not invariant under splitting a round
+   (S7); Q2 asks which reading T takes.
 6. **Table** (Section 7): the record, start-state, WC, GP, goal and operation statements carry
    over; the readings that read times carry over on the timed part with times in K; the tick
    sequences, `unit`, `hold_mem`, `delay` with `d : Bool`, `OneUnitAt` and `DecidedPair` need
-   durations 0 or 1; nothing of the Tick files fails on its own terms, but `IsRound.toTick` has no
-   extension to all members, and `parA_pair_ge` needs a multiplicative factor once durations are
-   real.
+   durations 0 or 1; the statements on the product `parA` (rows 19 to 22) fail as stated already on
+   the Tick domain and are corrected (11.6); `IsRound.toTick` has no extension to all members, and
+   `parA_pair_ge` needs a multiplicative factor once durations are real.
 7. **Phase 2**: five files (Section 8), with P for the predicate, the inclusions and the
    operations' definitions, S for closure under `parA`, the capability identities and the
    theorem-like claims, E for the examples (S1), a clock member and the split of a round.
@@ -94,7 +99,7 @@ answers of 14 December 2026 (rulings 84 and 85) and what they change for phase 2
 | `gameWF` | kept | the laws of the form |
 | `dataWF`, `flat`, `listed`, `reach` | kept | the goal data |
 | `robot`, `relevant_eq` | kept | the policy data: one robot, the same counted humans |
-| `unitWeights` | kept | record data; ruling 83 (a) drops only times and durations; Q3 |
+| `unitWeights` | kept; `posWeights` in its place since ruling 85 (b) (11.1) | record data; ruling 83 (a) drops only times and durations; Q3 |
 | `starts` | kept | WC and the readings are asked at start states |
 | `sub` | kept, as `hold m = NoWait.noWait` | sub-moves take no time (ruling 38) |
 | `time`, `events` | dropped, into `Timed` | Section 2.2 |
@@ -265,14 +270,14 @@ class. Q4 asks whether this scope is enough for phase 2.
 
 | Operation | Clauses | WC | Needs | Status |
 |---|---|---|---|---|
-| adding a reach goal | kept | kept | the believed law a policy; volume 1 | Tick: proved |
-| adding a human | kept | kept if the human has it | joint laws, marginals kept | [by hand] |
-| delay by a law `l` | kept | kept | none | [by hand] |
-| inserting a copy, duration 0 | kept | kept | the copy rule | [by hand] |
-| splitting a fixed wait at age a | kept | kept (S9) | timed member, 0 < a < d | [by hand] |
-| `parA` | kept, timed part | at fresh states, GP | both timed; matchings | [by hand] |
-| `parC` | kept | as `parA` | clocks and instants only | [open] |
-| synchronous product | kept | as `parA` | `RoundClauses`, `OwnersMatch` | [by hand] |
+| adding a reach goal | kept | kept | the believed law a policy; volume 1 | proved |
+| adding a human | kept | kept if the human has it | joint laws, marginals kept | proved, on `SemiMarkovModel` |
+| delay by a law `l` | kept | kept | none | proved, on `SemiMarkovModel` |
+| inserting a copy, duration 0 | kept | kept | the copy rule | proved, on `SemiMarkovModel` |
+| splitting a fixed wait at age a | kept | kept (S9) | timed member, 0 < a < d | [by hand]; not in Lean |
+| `parA` | kept, timed part | at fresh states, GP | both timed; matching with `μ (κ j) = j`; for WC, plays end with a waypoint move | proved; false without the last two |
+| `parC` | kept | as `parA` | clocks and instants only | the laws of the form proved if `0 ≤ Λ₁`, false without; the rest [open] |
+| synchronous product | kept | as `parA` | `RoundClauses`, `OwnersMatch` | clauses proved; WC [by hand] |
 
 - **Adding a goal.** `IsTick.addGoal`, `WeakCoverage.addGoal` and `GoalsPersistent.addGoal` are
   proved for the Tick domain [proved in Lean]; adding a goal changes neither the form nor a time,
@@ -293,17 +298,22 @@ class. Q4 asks whether this scope is enough for phase 2.
   split by the cut piece: with probability 1 − e^(−λa) `cut λ a` to the landing, else `fixed a`
   to the new state and the clock again; this needs e^(−λa) in K [by hand]. A general law is
   split with its law given the age (Section 3.3).
-- **`parA`** on the timed part. The hypotheses of `parA_isTick` [stated in Lean]: the matching
-  (`GameSig.IsMatching`), `ParMatched`, the robots and the counted humans matched. The product is
-  timed by `parTime` and `parEventTime`; `parA` puts no wait on sub-moves [read off], so `sub`
-  holds; `gameWF` needs the product's durations not negative, which the Tick note shows at every
-  product state (its Section 2.6) [by hand]; the start states are `parStart`
-  (`parA_startStates` [proved in Lean]). WC: not kept without GP (the example of the Tick note,
-  Section 2.6); under GP kept at `parFreshStart` (`parA_weak_of_persistent` [stated in Lean]); it
-  can fail at pending start states (`TickExample.PendingExample` [evaluated in Lean]). Untimed
-  members have no `parA` product.
-- **`parC`**: the members whose waits are clocks or instants, untimed [open; by hand the clauses
-  are those of `parA` with the race of clocks].
+- **`parA`** on the timed part. The hypotheses of `parA_isTick`: the matching
+  (`GameSig.IsMatching`), `ParMatched`, the robots and the counted humans matched. They do not
+  suffice (`not_parAIsSemiMarkov`: the believed joint policy can leave a menu); with `μ (κ j) = j`
+  for every mover `j` of component 2 the clauses are proved (`parA_isSemiMarkov_of_inverse`). The
+  product is timed by `parTime` and `parEventTime` (`parA_timed`); `parA` puts no wait on sub-moves
+  [read off], so `sub` holds; `gameWF` needs the product's durations not negative, which holds at
+  every product state (`EventGameForm.parA_wf`); the start states are `parStart`
+  (`parA_startStates`). WC: not kept without GP (the example of the Tick note, Section 2.6); under
+  GP kept at `parFreshStart` if every play of both components ends with a waypoint move
+  (`parA_weak_of_persistent_of_waypointEnd'`; false without this condition,
+  `not_parAWeakOfPersistent'`); it can fail at pending start states (`TickExample.PendingExample`
+  [evaluated in Lean]). Untimed members have no `parA` product.
+- **`parC`**: the members whose waits are clocks or instants, untimed. The laws of the product form
+  are proved if the rates of component 1 are not negative, at its instant states too
+  (`parC_wf_of_rate_nonneg`; false without, `not_parCWF`), and so is the rank law (`parC_rankLaw`).
+  `IsSemiMarkov` and WC of the product are not stated in Lean [open].
 
 ---
 
@@ -388,7 +398,9 @@ Q1 asks how the chain is to be read.
   a_(d₁+d₂) = a_(d₁)·a_(d₂); a_0 = 1, and a_d < 1 for d > 0 by the strict part of (C3-t). So
   d ↦ a_d is multiplicative and decreasing, hence a_d = a^d with a = a_1 (Cauchy's equation with
   monotonicity [cited]). It needs events of every duration in the domain (`fixed d`). In Lean
-  `a ^ k.toNat` becomes `Real.rpow a k`.
+  `a ^ k.toNat` becomes `Real.rpow a k`. Proved in Lean with the steps of (C4-t) and (C5a) read at
+  the end of the event (`smFirstTheoremGACEnd`). With the steps read at the start state no object
+  meets (C1c), (C2a) and (C5a) (`not_axiomsC1cC2aC5aSM`), so `SMFirstTheoremGAC` holds emptily.
 - **(C1c) on untimed members.** The law of the hitting time is then not a weighted list (clocks).
   A reading without the time: equal discounted weights E e^(−ωτ_g) for every rate ω ≥ 0, which
   over ℝ determines the law of a time that is not negative (uniqueness of the Laplace transform
@@ -397,13 +409,17 @@ Q1 asks how the chain is to be read.
   the general layer this is (I6-D) (`AxiomI6D` with `WaitsThen x₁ x₂ d`, any real d ≥ 0)
   [read off].
 - **(S5)** [by hand; the scaling theorem cited as in (M8)]. *Sure delays of every duration make
-  (I6d) and (P5d) give powers.* On the Tick domain the sure delays have the factors γ_h and its
-  powers only, and with (A-I) (I6d) leaves the log-periodic family f(x) = x^ζ·Θ(log_γ x) ((M8)).
-  On the timed part the factors e^(−ω_h d) fill (0, 1], so f(cx) = κ(c)·f(x) for every
-  c ∈ (0, 1]; with f(0) = 0 and continuity, f = αx^ζ. The random-wait gadget of (M8) is not
-  needed for (I6a) there: a sure wait d with e^(−ω_h d) = c does it. At level P one delay scales
-  human h by e^(−ω_h d); "every capability of every counted human γ times" needs one rate for all
-  counted humans, as the paper's rule family has.
+  (I6d) and (P5d) give powers, for an increasing f.* On the Tick domain the sure delays have the
+  factors γ_h and its powers only, and with (A-I) (I6d) leaves the log-periodic family
+  f(x) = x^ζ·Θ(log_γ x) ((M8)). On the timed part the factors e^(−ω_h d) fill (0, 1], so
+  f(cx) = κ(c)·f(x) for every c ∈ (0, 1]; with f strictly increasing, f(0) = 0 and continuity,
+  f = αx^ζ. The random-wait gadget of (M8) is not needed for (I6a) there: a sure wait d with
+  e^(−ω_h d) = c does it. At level P one delay scales human h by e^(−ω_h d); "every capability of
+  every counted human γ times" needs one rate for all counted humans, as the paper's rule family
+  has. In Lean, for the level I: the sum form does not ask f increasing, and as stated there the
+  claim is false (`not_findingI6dPowerSM`, with an f that is continuous, 0 at 0 and no power); it is
+  proved for f strictly increasing on [0, 1] (`findingI6dPowerSMMono`; from (I6a),
+  `findingI6aPowerSMMono`).
 
 ### 6.2 Values filling [0, 1]
 
@@ -497,10 +513,12 @@ For a play from s_0 with start states s_0, …, s_n (s_n terminal) at times t_0 
 - WC carries over word for word: `WeakCoverage` reads the weight 1 and the continuation 0 and no
   law of waiting [read off]. So does GP: `Persistent` and `EventPersistent` are on
   `EventGameForm S X K D` [read off].
-- (M5) (WC keeps the paper's metrics finite), (M14) as corrected in the Tick note (Section 8.3,
-  items 2 and 3: WC at `parFreshStart` under GP) and (M16) carry over [by hand]. (M15), (PE1):
-  C^{g¹×g²} = E e^(−ω max(τ₁, τ₂)) ≥ E e^(−ω(τ₁ + τ₂)) = C^{g¹}·C^{g²} on the timed part, with
-  real hitting times and a multiplicative factor (S3) [by hand].
+- (M5) (WC keeps the paper's metrics finite) and (M16) carry over [by hand]. (M14) as corrected in
+  the Tick note (WC at `parFreshStart` under GP) carries over if every play of both components ends
+  with a waypoint move (`parA_weak_of_persistent_of_waypointEnd'`). (M15), (PE1): under the same
+  condition, for persistent goals in the humans' goal sets, C^{g¹×g²} = E e^(−ω max(τ₁, τ₂)) ≥
+  E e^(−ω(τ₁ + τ₂)) = C^{g¹}·C^{g²} on the timed part, with real hitting times and a multiplicative
+  factor (S3) (`parA_pair_ge_of_carrier'`; false without the condition, `not_parAPairGe'`).
 
 ---
 
@@ -586,11 +604,13 @@ Notes.
   `Trial/Parallel/Product.lean`, and `parEventTime` takes times in K [read off].
 - **19, 20.** `parA_isTick`'s conclusion becomes `IsSemiMarkov` with `Timed` of the product; its
   `unit` part is D01. `parA_static_cap` holds for every weight, since a static component cuts no
-  event [by hand].
+  event, for goals of component 1 in the human's goal set (`parA_static_cap_of_carrier'`).
 - **21.** Asks component 1's next event to have duration 1; with any duration d > 0 the
-  statement holds as before, since component 2's event of duration 0 cuts nothing [by hand].
+  statement holds, since component 2's event of duration 0 cuts nothing, for goals in the goal sets
+  and if every play of both components ends with a waypoint move (`parA_decided_cap_of_carrier'`).
 - **22.** With real durations events are cut (S3): the weight needs χ multiplicative on the
-  realised durations and χ(d) ∈ [0, 1]; with it the statement holds [by hand].
+  durations that are not negative and χ(d) ∈ [0, 1]; with it the statement holds under the two
+  conditions of 21 (`parA_pair_ge_of_carrier'`).
 - **23.** Without a time clause the first component's clock is not needed [by hand].
 - **24, 24a.** `TickSit` splits into `SemiMarkovSit` (no time) and `TimedSit` (`t τ : X → K`).
   `Adm` carries over; `par` keeps the gap of Section 10, item 1.
@@ -610,8 +630,12 @@ Notes.
 - **36.** Members of the SemiMarkov domain (Tick ⊂ SemiMarkov); the evaluated numbers stand.
 - **37.** Evaluates the tick reading; under the instant reading the values change (S7).
 
-No statement of the Tick files fails on its own terms: the rows marked D01 hold with their
-integer times and durations, and are re-read or replaced on the SemiMarkov domain.
+The rows marked D01 are stated with integer times and durations, and are re-read or replaced on the
+SemiMarkov domain. False as stated already on the Tick domain are the statements of rows 19 to 22
+but `parA_eventPersistent` (`not_parAIsTick`, `not_parAWeakOfPersistent`, `not_parAStaticCap`,
+`not_parADecidedCap`, `not_parAPairGe`) and, of row 29, the claims `FindingI6nI2aTick` and
+`FindingI6aPowerWC` (`not_FindingI6nI2aTick`, `not_findingI6aPowerWC`); Section 11.6 and the Tick
+note, Section 8.5, have the corrections.
 
 What fails once the hypothesis is dropped, with the example [by hand]:
 
@@ -686,7 +710,9 @@ fixed at the start, as `EventTimes` asks.
 ### 8.3 `Trial/Parallel/SemiMarkovProduct.lean`
 
 Hypotheses as `parA_isTick` (matching, `ParMatched`, robots and counted humans matched), with
-`IsSemiMarkov` and `Timed` of both components in place of `IsTick`; `[LinearOrder K]`.
+`IsSemiMarkov` and `Timed` of both components in place of `IsTick`; `[LinearOrder K]`. The rows
+`parA_isSemiMarkov`, `parA_weak_of_persistent'`, `parA_static_cap'`, `parA_decided_cap'` and
+`parA_pair_ge'` are false as stated (Section 11.6).
 
 | Declaration | Conclusion | |
 |---|---|---|
@@ -891,10 +917,11 @@ record, the finite family for the objects). This section says what changes in Se
   46). Q2's recommendation (a) is withdrawn.
 - **Per event**: T_ev is a function of the event pairs (value of P, duration); `AxiomT1wEv`,
   `AxiomT0wEv`, `AxiomTMergeEv` (the merge of Section 6.3) and (T8) as `AxiomT8wEv`; (M11) as
-  `FindingSplitConflictSM` (with the strict part of (C3-t) the split of a wait changes T_ev).
+  `FindingSplitConflictSM` (with the strict part of (C3-t) the split of a wait raises the capability
+  inside it; that T_ev then changes is [by hand]).
 - **Instant**: T_inst is unchanged by splitting a wait: (R0) for the split at level T,
   `AxiomR0SplitInst`; with the insertion (`AxiomR0SM`) at the levels C, I, P and L. The readings
-  (T2) to (T8) and (L5) on paths of P stay open (Section 6.3).
+  (T2) to (T7) on paths of P are stated since (11.6); (T8) and (L5) stay open (Section 6.3).
 - **L** reads T, so the axioms of L carry the suffix of the reading of T that they read.
 - **The concrete forms** (Section 8.4, the paper's formulas on the general layer, over ℝ):
   `smIP`, `smPP`; `smTPEv`, with the durations read from the laws through a weight δ on laws:
@@ -914,10 +941,11 @@ record, the finite family for the objects). This section says what changes in Se
 - **8.2**: as listed, except: `wait` reads the round state and the landing,
   `wait : RoundState St Ar Ah → St → WaitLaw K`, which holds the state, the robot's action and
   the humans' actions of 8.2's signature; `splitWait`, `splitWait_wf` and `splitWait_weak` are
-  not written (open); `toTick0` (a `TickModel` with the same game) serves `delay_wf` and
-  `insertCopy_wf`. The record of `SemiMarkovModel` gives every human the weight 1, so its image
-  meets `posWeights` with `0 < 1`.
-- **8.3**: as listed, with `posWeights` of the product from the first component.
+  not written (open); `toTick0` (the `TickModel` with the same rounds and every duration 0) serves
+  `delay_wf` and `insertCopy_wf`. The record of `SemiMarkovModel` gives every human the weight 1,
+  so its image meets `posWeights` with `0 < 1`.
+- **8.3**: as listed, with `posWeights` of the product from the first component (five of the rows
+  are false as stated, 11.6).
 - **8.4**: WC on products is asked through the admissibility at given start states
   (`SemiMarkovSit.AdmAt`; `ParAdm` with `parFreshStart`; WC at the start states of the plays from
   the fresh pair for T and L) in place of a field `wc`, as in the fix of Section 10, item 1, in the
@@ -930,8 +958,8 @@ record, the finite family for the objects). This section says what changes in Se
   `smTPEv`, `instCap`, `instP`, `expWeight`, `instTerm`, `smTPInst`, `smLP`. `AxiomC1cLaplace`
   (V) is not stated.
 - **8.5**: `Ungraded` (S1) is proved a member of the Round domain by its clauses, not through the
-  type, whose statement `RoundModel.toGame_isRound` is `sorry`; with `no_time` and
-  `isSemiMarkov` (P).
+  type, whose statement `RoundModel.toGame_isRound` was `sorry` then (proved since,
+  `SafeAgents/Models/RoundImage.lean`); with `no_time` and `isSemiMarkov` (P).
 - **8.5**, further: `Clock` (`isSemiMarkov`, `not_timed`) and `SplitRound` (the four sums and
   the inequality of their ratios, by `decide`) as listed.
 - **New, 8.6** `Trial/Power/RoundCopy.lean` (11.3): the copying, `IsRound.roundCopy_isTick`,
@@ -942,3 +970,46 @@ record, the finite family for the objects). This section says what changes in Se
   `AxiomP8Z`, `AxiomT8w` and `AxiomL5w` ask of the product WC at `parFreshStart` (and, for T and
   L, at the start states of the plays from the fresh pair) in place of WC at every `parStart`
   state, a change of their scope to the products that (M13) uses.
+
+### 11.6 Since (to 25 December 2026)
+
+- *Places.* Under `SafeAgents/Models/`: `Domains/SemiMarkov.lean` (the predicate, `Timed`, the
+  inclusions, `UnitTime`), `Domains/SemiMarkovModel.lean` (the type), `Domains/RoundCopy.lean` (the
+  copying), `Domains/Parallel/Product.lean` (`EventTimes`, `parA`), `Domains/Parallel/Clocks.lean`
+  (`parC`), `World.lean` and `Humans.lean` (the record). Under `SafeAgents/Power/Axioms/`:
+  `Domains.lean` (`SemiMarkovAdm`, `semiMarkovDomain`, WC), `SemiMarkovReadings.lean` (situations
+  and axioms), `RoundCopy.lean` (the capabilities of the copy, `AxiomRoundCopy`), `Parallel.lean`
+  ((I7p), (I7-S), (I7-Z), (P8-Z)), `Weighted.lean`, `LevelCSelectionForms.lean`
+  (`FindingI6aPowerSM`, `FindingI6dPowerSM`). The other claims, the concrete forms, the disproofs
+  on `parA` and `parC` and the examples stay in `Trial/Power/` and `Trial/Parallel/`.
+- *Proved as stated in Section 8*: the rows marked P but the one on the split of a wait, and of the
+  rows marked S `toWorld_isSemiMarkov`, `toWorld_timed`, `addHuman_weak`, `delay_weak`,
+  `delay_cap`, `insertCopy_weak`, `insertCopy_cap`, `parA_timed`, `syncProd_isSemiMarkov`,
+  `FindingC3StatesC1cSM`, `FindingC4aC3tSM`. Not written: the split of a wait as an operation, and
+  a statement that `parC` stays in the domain.
+- *False as stated, each with a disproof and a proved correction* (ruling 112). The statements are
+  now the claims `ParAIsSemiMarkov`, `ParAWeakOfPersistent'`, `ParAStaticCap'`, `ParADecidedCap'`
+  and `ParAPairGe'` of `Trial/Parallel/SemiMarkovProduct.lean`:
+  - `parA_isSemiMarkov` (`not_parAIsSemiMarkov`): `parA_isSemiMarkov_of_inverse` asks also
+    `μ (κ j) = j` for every mover `j` of component 2;
+  - `parA_weak_of_persistent'` (`not_parAWeakOfPersistent'`): a component whose play ends with a
+    move inside an event blocks the product; `parA_weak_of_persistent_of_waypointEnd'` asks that
+    every play of both components ends with a waypoint move;
+  - `parA_static_cap'` (`not_parAStaticCap'`): `parA_static_cap_of_carrier'` asks that the goal of
+    component 1 is in the human's goal set;
+  - `parA_decided_cap'`, `parA_pair_ge'` (`not_parADecidedCap'`, `not_parAPairGe'`):
+    `parA_decided_cap_of_carrier'` and `parA_pair_ge_of_carrier'` ask both conditions, the second
+    one of both goals.
+- *The claims.* `SMFirstTheoremGAC` holds emptily (`smFirstTheoremGAC`), its reading at the state
+  where the event ends is proved (`smFirstTheoremGACEnd`); see (S4). `FindingI6aPowerSM` and
+  `FindingI6dPowerSM` are false (`not_findingI6aPowerSM`, `not_findingI6dPowerSM`), and proved for
+  an inner function strictly increasing on `[0, 1]` (`findingI6aPowerSMMono`,
+  `findingI6dPowerSMMono`); see (S5). `FindingI6nI2aSM` is false (`not_FindingI6nI2aSM`), and proved
+  with realised profiles that contain a capability 0 or with the power form of the capability
+  (`findingI6nI2aSMZero`, `findingI6nI2aSMPow`). At commit f862878 `FindingP5aExpSM`, `SMZ2` and
+  `SMP8Z` had no proof or disproof in Lean.
+- *The examples.* (S1) (`SemiMarkovExample.Ungraded`), the member with a clock and the four sums of
+  (S7), with the inequality of their ratios, are checked in Lean; the instant column of (S7) is not.
+- *The axioms of the levels T and L*: (T2) to (T7) are stated per event (`AxiomT2wEv` to
+  `AxiomT7wEv`, (T4a) as `AxiomT4aEv`) and in the instant reading (`AxiomT2Inst` to `AxiomT7Inst`,
+  `AxiomT4aInst`), in `SafeAgents/Power/Axioms/SMLevelsT.lean`; (T8) and (L5) per event only.

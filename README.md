@@ -12,12 +12,16 @@ theories about AI systems acting among people in one mathematical framework:
 Results that are proved once (backward induction, reduction of a model to a coarser one, updating
 of beliefs) should then serve every strand, and the strands should become combinable.
 
-**Status: Stage 1 (the finite core) is finished up to Checkpoint 1** (`checkpoints/CHECKPOINT-1.md`):
-finite distributions over a generic field, the finite event game form, the rank-based linear
-system with elimination, aggregation and bounds for the event cut, transfer lemmas, and bridges to
-Mathlib's `StdSimplex` and `PMF`. The interface may still change; nothing here should be cited as a
-result yet. Checkpoint 1 is approved (pull request #2), and Stage 2 (trial definitions) has begun.
-The plan (Version 3) puts axioms before formulas: no formula of a power metric is adopted yet.
+**Status: Stage 1 (the finite core) and Stage 2 (trial definitions) are finished, and Stage 3 (the
+power strand) is in progress.** The core interface is frozen at version 0.1
+(`checkpoints/CHECKPOINT-2.md`): finite distributions over a generic field, the finite event game
+form, the rank-based linear system with elimination, aggregation and bounds for the event cut,
+transfer lemmas, and bridges to Mathlib's `StdSimplex` and `PMF`. In Stage 3 the axioms of the
+power metrics are stated, and claims about them are proved or refuted. Some statements take
+classical representation theorems as explicit hypotheses; each of these is now proved in Lean as
+well (`SafeAgents/Axiomatics/ClassicalProofs*.lean`), so no result depends on an unproved one.
+Nothing here should be cited as a result yet. The plan (Version 3) puts axioms before formulas: no
+formula of a power metric is adopted yet.
 
 ## Documents
 
@@ -97,9 +101,9 @@ the default build compiles nothing of it.
 
 See Sections 8 and 9 of `plan.md`. In short: statements over a generic ordered field; ℚ only for
 computed examples and ℝ only where logarithms or real powers are needed, or for the necessity part
-of a characterisation; laws as separate predicates; every claim in a document is a Lean theorem
-cited by name, file and line; single-file checks while editing and one full build per batch of
-edits.
+of a characterisation; laws as separate predicates; every claim in a paper or supplement is a Lean
+theorem cited by name, file and line, and the notes mark what is by hand or open; single-file
+checks while editing and one full build per batch of edits.
 
 ## Licence
 

@@ -604,6 +604,17 @@ does not cover them.
   (Proposition 3, the agreement of the note's recursions with the exact capability, and of the
   image with the type).
 
+*Status (25 December 2026, task 4.5).* Of the 28 statements 21 are proved, unchanged, and none is
+disproved. Part (A), `Trial/Steer/StrategicProps.lean`: Propositions 2(a), 2(b) with the bounds (8),
+7(c), 9(a) and equation (16); open: `prop8a_prod`, `prop7b_transfer`, `prop7b_two`
+(`Strategic.lean`). Part (B), `Trial/Steer/SequentialProp3.lean`, `SequentialCount.lean`,
+`SequentialReal.lean`, `SequentialExact.lean`: Proposition 3(a) to (e), with the lower bound (14) on
+the steerability, R_0 = |G|, and the agreement of the recursions (11) and (12) with the exact
+capability under the hypotheses `SuccIndepRobot` or `RobotDeterministic`; open: the agreement with
+the image in the core and `prevCapOpt_attained` (`SequentialOpen.lean`). `freeRobot K k` never
+satisfies `StratSetting.WF`, so `prop7b_prod` and `prop8a_prod` do not apply to it [by hand: no cell
+holds at an outcome `ω ≥ k`].
+
 Findings for the note of Checkpoint 2, beyond Section 8:
 
 1. Question E13, evaluated by the kernel on a small model: recursion (11) gives 1/4, while the

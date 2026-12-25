@@ -33,6 +33,345 @@ Keep this file current: update it whenever the state changes, and push.
     `Trial/Aspiration/`, `Trial/Mind/InferenceOpen.lean`, `Trial/Measurable/Stated.lean`,
     `Trial/Levels/Hierarchy.lean`, a goal-coupled `SplitOf`, `FirstTheoremIPZRel`, G5 and G6,
     proofs of the named hypotheses Q2 and Q3, the worked example over ℚ, task 3.9.
+- **Usage limits (the binding constraint) and automatic resumption.** Five-hour usage windows so
+  far: launch 10:04 UTC, all stopped 10:13; reset 14:20, all stopped by 14:38; reset 19:20, all
+  stopped at 19:58; reset 00:20 on 25 December, everything resumed at 00:26. The user's
+  instructions: "make sure to always automatically resume all sessions when the limit resets!",
+  "and keep autoresuming"; and when the limit of one model is used up, continue on the other.
+  How: the scheduled task "Wave 12 watchdog" (`trig_015Bnc1RdwxrDKMjox8xkmjx`, hourly at minute
+  26, no end time) wakes this session, which resumes its agents with `SendMessage` (ids: private
+  `drafts/briefs-2026-12-24/agents.txt`); two more scheduled tasks wake helper A at minute 23 and
+  helper B at minute 24 of 00, 05, 10, 15 and 20 UTC. If the reset times drift, the hourly task
+  still reaches everyone. Rules: (1) merge waiting rounds first; (2) an agent whose context has
+  grown beyond about 200 000 tokens is retired after its round, and a fresh agent continues from
+  its report and files, because every call re-reads the context; (3) registers by one agent on a
+  cheaper model; (4) the machine is restarted during the pauses: background scripts die, and the
+  first Lean build afterwards reads from a cold disk.
+  Since 00:41 UTC on 25 December the limit of the stronger model is used up until 30 December,
+  23:00 UTC. As instructed, everything continues on the other model: seven fresh agents took over
+  S3BA, S3BB, S3BD, S3BE, S3TG, S3BH and S3TD from the notes and files on disk (standing brief:
+  private `drafts/briefs-2026-12-24/takeover.md`); the helper sessions run on it, too.
+  All stopped again at 00:50 UTC (the window lasted 24 minutes with 19 agents); reset 05:20.
+  Resumed at 05:25 UTC, the tasks of Checkpoint 3 first: S3BA round 4, S3BB round 3, S3BD, S3BE,
+  S3TG round 2, two claims audits; with them S3BH round 2 and its reviewer, and S3BI. Next, as the
+  budget allows: S3TA, S3TC, S3TD, S3BF, S4B round 2, S4C, S5A, S5B, registers of batches 5 and 6.
+  Helper A: S4A, S4D, Q1 for sequences, then S3TI; helper B: S9A, S9B.
+- **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
+  Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
+  `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
+  - S3TK: the named hypothesis Q3 is proved (`additiveOuter_holds`,
+    `SafeAgents/Axiomatics/ClassicalProofs.lean`); five corollaries `_uncond` without it
+    (`SafeAgents/Power/Axioms/UncondQ3.lean`), Q1 still an argument. Q2 not started.
+  - S3TI: `FirstTheoremIP` is false under the hypotheses `QuasiArithRepSeq` and
+    `InvariantGeneratorScale` (`not_firstTheoremIP'`); `FirstTheoremIP4S` is false outright
+    (`not_firstTheoremIP4S'`; counter-model `paperC (1/2)`;
+    `Trial/Power/Axioms/FirstIPVerdict*.lean`). `FirstTheoremIPZRel` is open; its last step
+    is proved.
+  - S3TF: the goal-coupled split of waits is stated (`Trial/Power/SMSplitGoal.lean`); both
+    verbatim claims are false (a chain with weight 2); two unit-weight repairs are open.
+  - S3TH: G5 proved on the rule of a state (`Trial/Power/CountRand*.lean`): the event rule
+    and the capability rule are characterised, both only at ζ = 1. Models and several robots
+    are open; G6 is next.
+  - S4D: task 4.3 done in the trial (`Trial/Resp/Recall.lean`, `RecallCheck.lean`), with a
+    toy as separating example. Task 4.4 not started.
+  - S4A: `roundTrip_renaming` proved in the namespace `RoundTripProof`
+    (`Trial/Resp/EmbedRoundTrip.lean`); the copy with `sorry` stays in `Trial/Resp/Embed.lean`
+    because `Trial/Resp/Examples.lean` uses it.
+  - S9A: `convexHull_subset_mix` and the three splits proved
+    (`Trial/Aspiration/SetValuedSplit.lean`). Lemma 1, `feas_eq_values_hist`, `exists_rule`
+    are open.
+  - S9B: lemmas on the occupation measure proved (`Trial/Mind/InferenceOcc.lean`). By hand:
+    `sophFixed_eq_linear` fails at n = rank x₀ when b₀ lists cancelling entries; the repair
+    is not yet in Lean.
+  - S7A: four statements of the measurable layer proved (`Trial/Measurable/Proofs*.lean`);
+    six `sorry` are left in `Stated.lean`. Next: `isProbabilityMeasure_moveLaw`.
+  - S6A: `macroForm_weight'` proved (`Trial/Levels/HierarchyWeight.lean`); `macroForm_wf` open.
+  - S3BG: count-level definitions on a Round model (`Trial/Examples/PowerCount.lean`); the
+    worked example over ℚ is not yet in.
+  - Handed back to the helpers (text checks): argument lists in `UncondQ3.lean`,
+    `EmbedRenaming.lean`, `ProofsCons.lean`; one line of 105 characters in
+    `EmbedRenaming.lean`; headers that name files not yet committed. `check_argdocs.py`
+    sees nothing in the new files until `tools/browser/build.py` has been rerun.
+  - **For the user's review (plan rule 37), new trial definitions that carry meaning:**
+    `TimedSit.GoalSplitOf`, `GoalSplitExposes`, `GoalStepExposed`, `GoalInstValue`,
+    `GoalInstPath`, `GoalStepConstant` (`Trial/Power/SMSplitGoal.lean`); `IsWait`, `waitMean`,
+    `eventRule`, `capRule`, `capMeanRule`, `AxiomG5Sure`, `AxiomG5Chance`, `AxiomG5Cap`,
+    `AxiomG5CapZ`, `waitAdd`, `AxiomG5Split` (`Trial/Power/CountRand*.lean`); `groupRecord`,
+    `CompleteInformation`, `PerfectGroupRecall`, `PerfectGroupRecallAll`, `PerfectRecallAll`
+    (`Trial/Resp/Recall.lean`); `countPower`, `countAggregate`, `countLongTerm`
+    (`Trial/Examples/PowerCount.lean`).
+- **Merge batch 2 (24 December, GATE-OK at 19:48 UTC): first rounds of Phase B**, the four
+  tasks that Checkpoint 3 asks for; none of them is complete. Nine files, registers written.
+  - S3BA (task 3.1, embedding): level C proved (`SafeAgents/Power/EmbeddingGAC.lean`): the
+    capability of the embedded model obeys equation (1) of the paper
+    (`RoundModel.embedded_cap_step`), and `paperGAC` on the Round domain has the form of
+    Proposition 1 (`paperGAC_onRound_gacForm`). Open: the rank from acyclicity, agreement
+    with the trial `paperC`, levels I, P and L.
+  - S3BB (task 3.2 (b), trajectory count): lemmas only (`SafeAgents/Power/TrajCountSeq.lean`,
+    `TrajCountPaths.lean`): the sequence capability by its first leg, and `V = 1 + K V` as a
+    sum over paths. The count and the agreement theorem are not yet stated.
+  - S3BC (task 3.2 (a) and level L): the Bellman equation of L for ρ = 1 on the Round domain,
+    for the positive sum and in the paper's form (7) (`SafeAgents/Power/LPBellman.lean`,
+    `RoundModel.lpBellman_paper_form`); count-level individual power in the trial
+    (`Trial/Power/IPPointwise.lean`); note `notes/phase-b-ip-lp.md`. Open: `W = linSolve`,
+    the general layer, the instance for `paperT`/`paperL`, the candidates of ruling 71.
+  - S3BD (task 3.3, relabelling): linear metrics and GAC proved invariant along maps of
+    models (`SafeAgents/Power/RelabelLinear.lean`); the relabelling relation in the trial
+    (`Trial/Power/Relabel.lean`). Open: goal labels, records, world models, `seqCap`, the
+    metrics above GAC.
+  - S3BE (task 3.6, decision 13): three comparison lemmas
+    (`SafeAgents/Power/PolicyModelCompare.lean`, `EventGameForm.Staged.value_rel`). Open: the
+    policy model, the decision and tie rules, uniqueness, the candidate theorem (true by hand
+    only so far), the counterexample on the new definitions.
+  - **For the user's review (plan rule 37):** `listPowSum`, `RoundGACObject.powerCount`
+    (`Trial/Power/IPPointwise.lean`; the same sum as `countPower` of batch 1, to be unified);
+    `GameSig.Relabelling`, `EventGameForm.RelabelledAlong`, `StatePolicy.RelabelledAlong`
+    (`Trial/Power/Relabel.lean`). Readings inside library theorems: γ_h is χ_h(1)
+    (`EmbeddingGAC.lean`); L is read through 2^(−κL) with κ·lamL = 1 (`LPBellman.lean`).
+  - Open housekeeping: the header of `SafeAgents/Power.lean` does not yet describe the Phase B
+    files that sit directly in `SafeAgents/Power/` (the plan's Section 7.3 does since batch 3).
+- **Merge batch 3 (gate passed on 24 December at 19:53 UTC, committed on 25 December after the
+  pause): Q2 proved, step (g) on models, level C of the embedding, the worked example over ℚ.**
+  - S3TK round 2: the named hypothesis Q2, `InvariantGeneratorShift`, is proved
+    (`invariantGeneratorShift_holds`, `SafeAgents/Axiomatics/ClassicalProofsShift.lean`). With Q3
+    (batch 1) only Q1 (`QuasiArithRepSeq`) and the trial variant `InvariantGeneratorScale` have no
+    proof here yet. The statements keep Q1 to Q3 as named arguments (rule 8a).
+  - S3TG round 1 (step (g), item G3 on SemiMarkov models): `firstTheoremCountSMT` and
+    `firstTheoremCountSM` proved (`Trial/Power/CountSM.lean`, `CountSMFirst.lean`; lemmas in
+    `SafeAgents/Power/Axioms/CountSMChain.lean`): the splitting axioms force
+    δ(d) = a^(ζd) and c(d) = (1 − a^(ζd))/(1 − a^ζ), or c(d) = d. Open: G4.
+  - S3TH round 2 (item G6 at the level of the kernel): `actSplit_iff` (which weights the axiom on
+    splitting an action allows) and `actKernel_forced` (the kernel at θ = 1) in
+    `Trial/Power/CountAct.lean`. Whether θ = 1 or θ = 0 is meant is a point for review.
+  - S3BA round 2 (task 3.1): the rank from acyclicity (`SafeAgents/Power/EmbeddingRank.lean`) and
+    the agreement with the trial `paperC` (`paperGAC_onRound_eq_paperC`). Levels I, P, L open.
+  - S3TD round 1: four repaired variants proved, `FindingI6nI2aSMZero`, `FindingI6nI2aTickZero`,
+    `FindingI6nI2aSMPow`, `FindingI6nI2aTickPow`. The originals `FindingI6nI2aSM` and
+    `FindingI6nI2aTick` are false by hand; their disproofs in Lean are still missing.
+  - S3TB round 1: `FindingI6aPowerWCCDtEndMono` proved (`SafeAgents/Power/Axioms/I6aMono*.lean`;
+    its trial file is deleted). That its hypotheses, and those of the two other monotone claims
+    on Tick, can be met was still open then; batch 5 proves it.
+  - S3BG round 1: `Trial/Examples/PowerRound.lean`, a Round model over ℚ with 8 states, 3 rounds
+    and chance moves: 48 exact capability values and exact count-level values of levels I, P, L.
+    Missing for the criterion of Checkpoint 3: `model.WF`, the review of its definitions, the
+    move to `Examples/`.
+  - S7A round 1: seven of the ten statements of `Trial/Measurable/Stated.lean` proved; open are
+    `measurable_linValue`, `pathLaw_toKernelForm`, `WaitLaw.laplaceWeight_toMeasure`.
+  - S3TI and S3TF round 2, not decided: `FirstTheoremIPZRel` (a doubt by hand that it is false as
+    stated); the split variants of `Trial/Power/SMSplitGoalUnit.lean`, `SMSplitGoalSit.lean`.
+  - `Audit/Sketch.lean` now covers every trial module without `sorry` in its imports (84), and
+    `Trial/README.md` agrees with it.
+  - **For the user's review (plan rule 37):** for G3 `SMCountObject`, `CountObject.onSemiMarkov`,
+    `SemiMarkovModel.ofDur`, `DurDomain`, `durDagDomain`, `durDagDomainT`, `durPairs`,
+    `CountRecD`, `AxiomCN1D`, `AxiomG3SplitSM`, `AxiomG3ZeroSM`, `AxiomG3UnitSM`,
+    `AxiomG3CompatSM`, `G3ShapeWith` (which wait a terminal state has; the shape as a premise);
+    for G6 `AxiomG6ActSplit`, `actKernel`; for the embedding `RoundForm.Next`,
+    `RoundForm.Acyclic`, `RoundForm.PaperLaws`; for the split `TimedSit.GoalSplitOfStrict`,
+    `SplitCond` and the predicates built on it (`Trial/Power/SMSplitGoalUnit.lean`); the example's
+    model, policies and exponents (`Trial/Examples/PowerRound.lean`); the reading of
+    `AxiomI6aTick`, which compares any two states with proportional capabilities.
+  - Docstrings to correct in the next batches: `I6VerdictsClaim.lean:12`,
+    `LevelCEndClaims.lean:193` (call a proved claim open); `SMScaledReal`, `TickScaledReal`,
+    `TickPowMono`, `LevelCSelectionForms.lean:317` (name the deleted trial file); the headers of
+    `SMSplitGoalUnit.lean` and `FirstIPVerdictZ.lean`.
+- **Merge batch 4 (25 December, GATE-OK at 00:36 UTC): both parallel claims proved, the
+  trajectory count, the candidate metric in the trial, levels I and P of the embedding.**
+  - S3TE round 1 (task 3.4): `parA_pair_ge_of_carrier` (Tick) and `parA_pair_ge_of_carrier'`
+    (SemiMarkov) proved and moved verbatim to `SafeAgents/Power/Axioms/ParPrime*.lean`; no
+    `sorry` is left in the two trial files of the parallel evolution.
+  - S3BB round 2 (task 3.2 (b)): the weighted trajectory count (`Trial/Power/TrajCount.lean`) and
+    its agreement with the Bellman form for natural ζ ≥ 1
+    (`HumanModel.trajCount_hasIntegral`, `Trial/Power/TrajCountAgree.lean`); note
+    `notes/phase-b-trajectory-count.md`. Open: real ζ > 0, the tree case, the bridge to N2.
+  - S3BH round 1 (the candidate metric on a hierarchy of models, trial definitions for review):
+    `Trial/Power/Compound.lean`; the recursion is well defined and unique (`CompoundRec.lean`),
+    the hand-over equation of the note (`Hierarchy.count_handover`), a hierarchy of one model
+    gives N2-w (`RoundModel.single_count_eq_n2Weight`), the neutral split
+    (`handoverNeutral_iff`, a statement about the term formula, not yet derived from an axiom);
+    note `notes/hierarchy-metric.md`. Not yet stated: the quantities I, P, L, Q_r and the
+    conditions (H1) to (H4), (GR).
+  - S3BA round 3 (task 3.1): levels I and P of the embedding per form
+    (`SafeAgents/Power/EmbeddingIP.lean`). Equation (2) of the paper is covered as a form only,
+    since the library names no general individual power with ζ ≠ 1. Open: level L, the note.
+  - S3TK round 3: the variant `InvariantGeneratorScale` of Q2 proved
+    (`invariantGeneratorScale_holds`, `SafeAgents/Axiomatics/ClassicalProofsScale.lean`) and
+    corollaries without Q2 (`SafeAgents/Power/Axioms/UncondQ2.lean`). **Q1 (`QuasiArithRepSeq`,
+    `QuasiArithRepLottery`) is the only classical hypothesis without a proof here**, and
+    ¬ `FirstTheoremIP` now needs Q1 alone (the corollary follows in the next batch).
+  - S3TF round 3: `SMSplitGoal.aimSitWorld` proved; every variant of the split now follows from
+    the single open claim `GoalSplitCoverage` (`Trial/Power/SMSplitGoalCover.lean`).
+  - S3TH rounds 3 and 4 (item G6 on models): the count with volumes on actions on a one-state
+    model and on whole trees, invariant under the split of the first action for every θ
+    (`Trial/Power/CountActModel.lean`, `CountActTree.lean`).
+  - S3TI round 3: a repaired claim `FirstTheoremIPZRelRec`, stated only.
+  - S4A rounds 1 and 2 (task 4.1): the round trip of the unfolding is proved up to renaming
+    (`roundTrip_renaming`, `Trial/Resp/EmbedRoundTrip.lean`); no `sorry` is left in `Trial/Resp/`.
+  - S4D round 2 (task 4.4): the swap of two adjacent hidden sub-moves
+    (`IsSwapAt.nextWaypointAt_eq`, `Trial/Models/Reorder.lean`). Open: the level of profiles.
+  - S7A round 2 (task 2.11): all ten statements of `Trial/Measurable/Stated.lean` proved.
+  - S3BG round 2 (worked example): `model_wf`, `game_wf` and equation (7) of the paper at all
+    eight states (`Trial/Examples/PowerRoundWF.lean`, `PowerRoundPaper.lean`). Two weaknesses:
+    these results are at ζ = 1, outside the paper's range ζ > 1; and the robot's action never
+    changes the law of the next state, so equation (5) is tested only trivially. Round 3 adds a
+    variant with ζ = 2 in which the robot's action matters.
+  - **For the user's review (plan rule 37):** `WorldModel.posStates`, `HumanModel.aimStep`,
+    `trajStep`, `trajKernel`, `trajCount`, `powContribution`; `WayModel`, `Hierarchy` with
+    `Sit`, `hand`, `settle`, `count`, `IsTree`, `IsSit`, `HandLaw`, `WayLaw`, `single`, and
+    `RoundModel.wayModel`; `ActModel`, `actCount`, `jointAim`, `ActTreeN`, `actTreeCount` (both
+    readings θ = 1 and θ = 0 stand side by side); `coverageRecDomain`; `countAction`,
+    `powerLawWeight` and the example's exponents.
+- **Merge batch 5 (25 December, GATE-OK at 00:48 UTC): equation (7) for the paper's L, the
+  unit-discount variant, witnesses for the monotone findings.**
+  - S3BC round 2 (task 3.2 (a) and level L): the positive sum of L is `linSolve` of the linear
+    core (`RoundModel.lpBellman_eq_linSolve`, `SafeAgents/Power/LPBellmanLin.lean`); equation (7)
+    holds for the trial `paperLP` at ρ = 1 (`paperLP_bellman`, `Trial/Power/LPBellman.lean`); the
+    count of any goal set with volumes as an integral of the contributions μ (C/μ)^z
+    (`GoalSet.IsPowerCount`, `Trial/Power/IPPointwiseGen.lean`), individual power as `lam · ld` of
+    a positive count (`GoalSet.IsIndividualPower`), and the Round domain
+    (`IPPointwiseRound.lean`, `IPPointwiseLog.lean`). Open: volumes with a real exponent ζ; the
+    long-term sum on the general layer (together with task 3.1).
+  - S3TE round 2 (task 3.4, finished): on the unit-discount domain the original pair-capability
+    claim holds (`parAGacPairGeOfWaypointEndOfUnitDiscount`, `Trial/Parallel/UnitDiscount.lean`);
+    the library theorem behind it asks only sub-move discounts of at most 1
+    (`parA_gac_pair_ge_of_waypointEnd_of_subUnit`, `SafeAgents/Power/Axioms/ParUnitCap.lean`).
+  - S3TB round 2 (finished): the hypotheses of the monotone findings can be met on both domains
+    (`I6aMono.exists_tick_hypotheses`, `I6aMono.exists_sm_hypotheses`, `I6aMonoWitness.lean`), and
+    the SemiMarkov counterpart holds from level C alone (`I6aMonoSM.power_of_levelC`).
+  - S3BG round 3 (the worked example of Checkpoint 3): a second model whose robot actions change
+    the law of the next state, at ζ = 2, ξ = η = ρ = β_r = 1, γ_h = γ_r = 1/2 (all in the paper's
+    range); its robot policy solves equation (5) exactly at every state that is not terminal
+    (`PowerPolicy.policy_solves`, `Trial/Examples/PowerPolicy.lean`, `PowerPolicyModel.lean`);
+    equations (1) to (4) and (7) hold with exact rational values at all states. The results of
+    rounds 1 and 2 at ζ = 1 are true but outside the paper's range ζ > 1; the docstrings say so.
+  - S9A round 1: completeness of the guarantee with policies that depend on the history
+    (`feas_eq_values_hist`), `guarantee` (`Trial/Aspiration/RuleGuarantee.lean`), the three split
+    lemmas and `convexHull_subset_mix` (`SetValuedSplit.lean`) proved, statements unchanged. Open:
+    `exists_rule` (`RuleExists.lean`; the rule does not read the source state, the splits do) and
+    `SetSpec.feas_eq_convexHull_pure`.
+  - S6A round 1: `macroForm_wf` and `macroForm_weight` proved under primed names
+    (`Trial/Levels/HierarchyWF.lean`, `HierarchyWeight.lean`); the renaming follows.
+  - The docstrings listed under batch 3 are corrected, and the header of `SafeAgents/Power.lean`
+    describes the files of Phase B.
+  - New tasks since 00:36 UTC: S3BI (candidate axioms on the robot's decision rule, ruling 71) and
+    an independent review of the hierarchy metric's definitions against the published note.
+  - **For the user's review (plan rule 37):** `goalContribution`, `GoalSet.IsPowerCount`,
+    `HumanModel.IsPowerCount`, `GoalSet.IsIndividualPower` (asks a positive count),
+    `RoundModel.longCost`, `RoundModel.actionCost`, `RoundModel.longCostPow`;
+    `EventGameForm.UnitDiscount` (relative to a weight, used in the claim) and
+    `EventGameForm.UnitDiscountAll`.
+- **Merge batch 6 (25 December, GATE-OK at 05:39 UTC): exact beliefs, assistance games, first half
+  of tasks 3.3 and 3.6, Q1 for lotteries.**
+  - Classical theorems (helper A, S3TK round 4): the lottery form of Q1 is proved
+    (`quasiArithRepLottery_holds`, `SafeAgents/Axiomatics/ClassicalProofsLottery.lean`). With Q2
+    and Q3 proved earlier, only `QuasiArithRepSeq` (Q1 for sequences) has no proof; it is being
+    worked on. The statements keep all of them as named arguments (rule 8a).
+  - S3TF (helper A, finished): the split of an event with a record of its goal has weak coverage
+    (`SMSplitGoal.goalSplitCoverage`, `Trial/Power/SMSplitGoalGac.lean`), so all eight repaired
+    claims are theorems without a hypothesis (`SMSplitGoalVerdict.lean`); the two verbatim claims
+    stay false.
+  - S3BD round 2, first part (task 3.3): relabelling of goal labels, aims, records and whole world
+    models (`Trial/Power/RelabelModels.lean`); on the Round domain the invariance of all five
+    levels C, I, P, T, L follows from the form of the first theorem and (I1a), (P1a), (T1a), (L1a)
+    (`roundAxiomRelabel_chain`, `RelabelRoundTL.lean`); the relation is an equivalence
+    (`RelabelRoundClosure.lean`); the count on 𝒟₀ follows from (CN1) (`RelabelRoundCount.lean`).
+  - S3BE round 2, first part (task 3.6): the joint backward induction under two policy models, one
+    for evaluation and one for the path (`Trial/Power/PolicyModelJoint.lean`); binding later
+    choices gains nothing when the evaluation reads capabilities only (`bindingGainsNothing`),
+    also with a policy model that may turn harmful (`bindingGainsNothing_switching`, ruling 74);
+    it is false for the actual policy (`not_bindingGainsNothingActual`, Tree 1 over ℚ: 1237/950
+    against 47/36).
+  - S3TD round 2, first part: `FindingI6nI2aSM` and `FindingI6nI2aTick` are false as stated
+    (`Trial/Power/I6nI2aNot.lean`; the counter-model is the largest entry on a thin family of
+    profiles, `SafeAgents/Power/Axioms/I6nI2aThin.lean`, `I6nI2aThinModel.lean`).
+  - S5A round 1: all seven open statements on exact beliefs are proved, with three dependents, so
+    `Trial/Mind/Belief.lean` has no `sorry` (`Trial/Mind/BeliefOcc.lean`, `BeliefPath.lean`,
+    `BeliefExact.lean`, `BeliefFactor.lean`, `BeliefRecall.lean`, `BeliefMarkov.lean`).
+  - S5B round 1: `beliefValue_eq_mean` and `cirlStep_exact` are proved; the second does not cover
+    the game itself, since its own movers do not read the memory; the variant for every rule of
+    the AI player on its belief is `cirlStep_exact_rule` (`Trial/CIRL/BeliefPost.lean`), with the
+    kitchen example (`KitchenBelief.lean`). `Trial/CIRL/` has no `sorry`.
+  - S4B round 1 (steerability as cells of behaviour): Propositions 2, 7(c), 9(a) and equation (16)
+    proved (`Trial/Steer/StrategicProps.lean`); open: `prop8a_prod`, `prop7b_transfer`,
+    `prop7b_two`. S4C round 1 (steerability as trajectory goals): ten of fourteen statements
+    proved, among them Proposition 3 (a) to (e) at count level (`Trial/Steer/Sequential*.lean`).
+  - S6A round 1 (helper B, finished): `macroForm_wf` and `macroForm_weight` under their own names.
+    S4A round 2 (helper A): the model side of the unfolding (`Trial/Resp/UnfoldClosed.lean`).
+  - **For the user's review (plan rule 37):** `GoalSet.RelabelledAlong`,
+    `HumanModel.RelabelledAlong`, `WorldModel.RelabelledAlong`, `RoundModel.RelabelledAlong`,
+    `RoundRelabelPair` and the candidate axioms `AxiomRelabelC`, `RoundAxiomRelabelC` (…`I`, …`P`,
+    …`T`, …`L`, …`Count`); `DecisionRule`, `TieRule`, `PolicyModel` with its laws, `JointData`,
+    `jointValue`, `PolicyModel.switching`, `PolicyModel.adversary`; `CIRL.PlaysLabel`,
+    `CIRL.cirlPolicy`. A question: `freeRobot K k` never satisfies `StratSetting.WF`, so two
+    propositions of the strategic setting do not apply to it; a repair with weaker hypotheses is
+    planned.
+- **Merge batch 7 (25 December, GATE-OK at 06:10 UTC): every named classical hypothesis is proved;
+  step (g) on models complete; tasks 3.2 (b) and 3.6 nearly complete.**
+  - **Q1 for sequences is proved** (helper A, S3TK round 5: `quasiArithRepSeq_holds`,
+    `SafeAgents/Axiomatics/ClassicalProofsSeq.lean`; Debreu's additive representation). So Q1 in
+    both forms, Q2 and Q3 are theorems. The statements keep them as arguments (rule 8a); the main
+    theorem of each level without hypotheses is in `SafeAgents/Power/Axioms/UncondQ1.lean`
+    (`firstTheoremGAC_uncond`, …, `smFirstTheoremLEv_uncond`), and `FirstTheoremIP`, as the paper
+    claims it, is false outright (`not_firstTheoremIP_uncond`).
+  - Step (g), S3TG round 2: on models with durations the count of G3 is D-t
+    (`firstTheoremCountSMFull`, `Trial/Power/CountSMUnique.lean`); it meets the axioms
+    (`dtCount_axioms`), the per-state count fails the splitting axiom
+    (`not_perStateCount_split`). Open for decision 1: events that are not observed (G4, running).
+  - Task 3.2 (b), S3BB round 3: the weighted trajectory count is the integral of the paper's
+    power count for every real exponent ζ > 0 (`HumanModel.trajCount_isPowerCountReal`), and on a
+    tree with volume 1 it is the count over state goals (`HumanModel.trajCount_tree_real`) with
+    2^(I_h/λ) = V_h (`HumanModel.two_rpow_individualPower_tree`). Open: which of the paper's
+    axioms the count satisfies, and the bridge to the count of step (g) (round 4, running).
+  - Task 3.6, S3BE round 2: a policy model that may turn harmful with a probability per unit of
+    time (`bindingGainsNothing_change`; false under the actual policy,
+    `not_bindingGainsNothingChange`, Tree 1), commitments as a form of their own
+    (`commitmentGainsNothing_form`, `not_commitmentGainsNothingAdversary`), the volume tie rule
+    (`Trial/Power/PolicyModelVolume.lean`). Open: ρ ≠ 1, unobserved states, the agreement of the
+    two forms of the switching basis.
+  - Task 3.3, S3BD round 2: relabelling on the general layer and on the SemiMarkov domain, all
+    five levels (`Trial/Power/RelabelPath.lean`, `RelabelLevels.lean`, `RelabelSM.lean`:
+    `paperForms_axiomRelabel`, `smAxiomRelabel_chain`). Running: the general count.
+  - Helper A: the coverage domain is closed under the parallel product (`coverageDomain_par`);
+    any order of the hidden sub-moves of simultaneous events is a reordering, and the metrics
+    read at waypoints do not change (`Trial/Models/Reorder*.lean`, `GroupEvents.isModelReordering`);
+    the unfolding of a model into a tree carries the likelihoods, and the round trip gives the
+    tree back up to renaming (`Trial/Resp/Unfold*.lean`, `EmbedRoundTrip.lean`).
+  - Helper B: the macro model is exact for policies over its options
+    (`linValueRepl_macro_options`, `Trial/Levels/HierarchyOptionsExact.lean`); `exists_rule` is
+    proved as stated (`Trial/Aspiration/RuleExists.lean`); `sophFixed_eq_linear` is false
+    (`not_sophFixedEqLinear`), with three proved repairs (`Trial/Mind/InferenceFixed.lean`).
+  - Docstrings that the claims audit found outdated are corrected (parts 1 and 2 of the audit:
+    commit `f862878`; part 3 is running).
+  - **For the user's review (plan rule 37):** `SemiMarkovModel.durAt`, `durShapeCount`, `dtCount`,
+    `dtCountOne`, `perStateCount`; `goalContributionReal`, `GoalSet.IsPowerCountReal`,
+    `GoalSet.IsIndividualPowerReal`, `GoalSet.statePoints`, `EventGameForm.IsNextWaypoint`,
+    `WaypointReach`, `WaypointTree`, `HumanModel.OneTargetAt`; `SwitchWeights.perTime`,
+    `switchStaged`, `EventGameForm.withCommitment`, `volumeTie`; `AxiomRelabelI` (…`P`, …`T`,
+    …`L`, …`Count`) and their SemiMarkov forms.
+- **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
+  which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
+
+<!-- wave12-status:start -->
+  Status at 25 December, 06:08 UTC (written by a script from the private progress commits):
+  S3BA: backup 05:58, "S3BA round 4: report complete"
+  S3BB: backup 06:07, "S3BB round 4: refutations of (I1) as printed, (I5), (I7) for t"
+  S3BC: backup 00:33, "S3BC: round 2 report, line length"
+  S3BD: backup 05:57, "S3BD: round 2 closed: import lines of the trial files"
+  S3BE: backup 05:48, "S3BE: round 2 closed: fourteen trial files, note, final report"
+  S3BF: backup 00:44, "S3BF: menu function, rounding, Corollary 1 (work in progress)"
+  S3TA: backup 10:10, "S3TA: start, PROGRESS (wave 12)"
+  S3TB: backup 00:35, "Task S3TB, round 2: report, progress, final backups"
+  S3TC: backup 06:07, "S3TC: the four claims and the eight End claims proved, emptily"
+  S3TD: backup 06:07, "S3TD round 2 (b): Tick part of the P5a claims checks (backup)"
+  S3TE: backup 00:35, "S3TE: round 2 report, 60 lines"
+  S3TG: backup 06:07, "S3TG: G4, the tree of all sequences (draft)"
+  S3BH: backup 06:06, "S3BH: round 2, item (3), (H4), (GR)"
+  S4B: backup 06:07, "S4B round 2: report (items 1 and 2 done)"
+  S4C: backup 00:44, "S4C: items 7 to 10 proved (wip)"
+  S5A: backup 00:44, "S5A: all seven statements proved (BeliefExact, BeliefFactor)"
+  S5B: backup 00:45, "S5B round 1: belief value reduction and exact posterior rule p"
+  S3BI: backup 05:57, "S3BI round 1: report, note, forms (a) to (c), two actions"
+<!-- wave12-status:end -->
+
 - **Helper sessions (new).** Because Lean compute on one machine is the bottleneck, the tasks
   of the second tranche run in helper sessions on machines of their own: brief
   `notes/helper-sessions.md` (rules, groups A and B). Each helper works on a branch

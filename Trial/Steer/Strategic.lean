@@ -21,15 +21,14 @@ the core and in the other trial files.
   `Staged.withChoice`), `prevCap`, `attCap`; the robots' values `steerCount`, `steerR`,
   `attSteerCount`, `attSteer`; `jointCells`, `jointAttSteer`, `unionCells`, `unionSteer`;
   `fleetSteer`, `fleetSteer0`, `fleetAttSteer`; `OpenLoop`; `coalition`; `StratSetting.prod`.
-* **Statements of the narrow scope** (Section 2.3 of the specification).  Proved: the count-level
-  parts of Prop. 7(a) (`prop7a_count`), 7(c) and 9(a) (`deficit_flatten`, `fleet0Count_one`), the
-  first claim of Prop. 7(b) (`prop7b_joint`), the representative merge of Prop. 7(a) over ℝ
-  (`prop7a_real`), Prop. 2(a) at count level (`prop2a_count`), Prop. 2(c) (`prop2c`), and the
-  statements on settings that compose the list statements (`prop7b_prod`, `prop9a_setting`).
-  Left `sorry` (their proofs belong to task 4.5, plan rule 37): `prop2a_real`, `prop2b_count`,
-  `prop2b_real`, `prop2b_bounds_count`, `prop2b_bounds_real`, `eq16_real`, `eq16_count`,
-  `prop8a_prod` (Prop. 8(a), entering only as a lemma of 7(b); question C30), `prop7b_transfer`,
-  `prop7b_two`, `prop7c_real`, `prop7c_sP6`, `prop9a_real`, `prop9a_count`.
+* **Statements of the narrow scope** (Section 2.3 of the specification).  Proved here: the
+  count-level parts of Prop. 7(a) (`prop7a_count`), 7(c) and 9(a) (`deficit_flatten`,
+  `fleet0Count_one`), the first claim of Prop. 7(b) (`prop7b_joint`), the representative merge of
+  Prop. 7(a) over ℝ (`prop7a_real`), Prop. 2(a) at count level (`prop2a_count`), Prop. 2(c)
+  (`prop2c`), and on product fleets `prop7b_prod` from `prop8a_prod`.  Proved in
+  `Trial/Steer/StrategicProps.lean` (task 4.5): Prop. 2(a) over ℝ, 2(b), 7(c), 9(a) and equation
+  (16).  Left `sorry` (their proofs belong to task 4.5, plan rule 37): `prop8a_prod` (Prop. 8(a),
+  entering only as a lemma of 7(b); question C30), `prop7b_transfer`, `prop7b_two`.
 * **Examples over ℚ**, evaluated by the kernel: `StrategicExample`.
 
 Helpers that the specification does not list and that the statements need: `maxD`, `minD` (folds
@@ -844,80 +843,6 @@ theorem prop2a_count (κ : ℕ) (hκ : 1 ≤ κ) (caps : List K) (hc : ∀ x ∈
     rw [hmap]
     simp
 
-/-- **Prop. 2(a) over ℝ.**  `steer ζ′ caps ≤ 0`, with equality iff every capability is 1.
-
-* `ζ'`: the parameter of the functional
-* `hζ`: the hypothesis `0 < ζ′`
-* `caps`: the capabilities
-* `hc`: the hypothesis that every capability lies in `(0, 1]`
-
-The result is `steer ζ′ caps ≤ 0`, with equality iff every capability is 1. -/
-theorem prop2a_real (ζ' : ℝ) (hζ : 0 < ζ') (caps : List ℝ) (hc : ∀ x ∈ caps, 0 < x ∧ x ≤ 1) :
-    steer ζ' caps ≤ 0 ∧ (steer ζ' caps = 0 ↔ ∀ x ∈ caps, x = 1) := by
-  sorry
-
-/-- **Prop. 2(b), count level.**  For natural θ ≥ 1: `prevCount (θκ) ≤ (prevCount κ)^θ`.
-
-* `K`: the scalars, the type of the probabilities and capabilities
-* `[Field K]`: the field operations of the scalars
-* `[LinearOrder K]`: the order of the scalars, which `max` and `min` read
-* `[IsStrictOrderedRing K]`: the scalars form an ordered field
-* `κ`: the natural exponent
-* `θ`: the natural factor
-* `hθ`: the hypothesis `1 ≤ θ`
-* `caps`: the capabilities
-* `hc`: the hypothesis that every capability lies in `(0, 1]`
-
-The result is `prevCount (θκ) caps ≤ (prevCount κ caps)^θ`. -/
-theorem prop2b_count (κ θ : ℕ) (hθ : 1 ≤ θ) (caps : List K) (hc : ∀ x ∈ caps, 0 < x ∧ x ≤ 1) :
-    prevCount (θ * κ) caps ≤ prevCount κ caps ^ θ := by
-  sorry
-
-/-- **Prop. 2(b) over ℝ.**  ζ′ ↦ `steer ζ′ caps` is antitone on (0, ∞).
-
-* `caps`: the capabilities
-* `hc`: the hypothesis that every capability lies in `(0, 1]`
-
-The result is that `ζ′ ↦ steer ζ′ caps` is antitone on `(0, ∞)`. -/
-theorem prop2b_real (caps : List ℝ) (hc : ∀ x ∈ caps, 0 < x ∧ x ≤ 1) :
-    AntitoneOn (fun ζ' => steer ζ' caps) (Set.Ioi 0) := by
-  sorry
-
-/-- **Prop. 2(b), the bounds (8) at count level**, for a non-empty list of n capabilities in
-(0, 1]: `(min)⁻¹^κ ≤ prevCount κ ≤ min(n·(min)⁻¹^κ, (prod)⁻¹^κ)`.
-
-* `K`: the scalars, the type of the probabilities and capabilities
-* `[Field K]`: the field operations of the scalars
-* `[LinearOrder K]`: the order of the scalars, which `max` and `min` read
-* `[IsStrictOrderedRing K]`: the scalars form an ordered field
-* `κ`: the natural exponent
-* `caps`: the capabilities
-* `hne`: the hypothesis `caps ≠ []`
-* `hc`: the hypothesis that every capability lies in `(0, 1]`
-
-The result is the two bounds on `prevCount κ caps` above. -/
-theorem prop2b_bounds_count (κ : ℕ) (caps : List K) (hne : caps ≠ [])
-    (hc : ∀ x ∈ caps, 0 < x ∧ x ≤ 1) :
-    (steerMinCount caps)⁻¹ ^ κ ≤ prevCount κ caps ∧
-      prevCount κ caps
-        ≤ min (caps.length * (steerMinCount caps)⁻¹ ^ κ) ((steerInfCount caps)⁻¹ ^ κ) := by
-  sorry
-
-/-- **Prop. 2(b), the bounds (8) over ℝ**: Σ log₂ x ≤ S ≤ log₂ min and S ≥ log₂ min − ζ′ log₂ n.
-
-* `ζ'`: the parameter of the functional
-* `hζ`: the hypothesis `0 < ζ′`
-* `caps`: the capabilities
-* `hne`: the hypothesis `caps ≠ []`
-* `hc`: the hypothesis that every capability lies in `(0, 1]`
-
-The result is the three bounds on `steer ζ′ caps` above. -/
-theorem prop2b_bounds_real (ζ' : ℝ) (hζ : 0 < ζ') (caps : List ℝ) (hne : caps ≠ [])
-    (hc : ∀ x ∈ caps, 0 < x ∧ x ≤ 1) :
-    steerInf caps ≤ steer ζ' caps ∧ steer ζ' caps ≤ steerMin caps ∧
-      steerMin caps - ζ' * Real.logb 2 caps.length ≤ steer ζ' caps := by
-  sorry
-
 /-- the probability of the complement of an event under a probability.
 
 * `Ω`: the outcomes
@@ -975,36 +900,6 @@ theorem prop2c (s : StratSetting K Str Ω) (hs : s.WF) (i : ℕ) (_hi : OpenLoop
     unfold prob
     rw [mass_filter_not, (hs.law_prob σ hσ).2]
     exact congrArg (1 - ·) (hπ σ hσ)
-
-/-! ### Equation (16) -/
-
-/-- **(16) over ℝ**, for a non-empty list of n reals: min − (log₂ n)/ξ′ ≤ F ≤ min.
-
-* `ξ'`: the parameter of the aggregate
-* `hξ`: the hypothesis `0 < ξ′`
-* `vals`: the robots' values
-* `hne`: the hypothesis `vals ≠ []`
-
-The result is `minD 0 vals − (log₂ n)/ξ′ ≤ fleet ξ′ vals ≤ minD 0 vals`, for `n` the length. -/
-theorem eq16_real (ξ' : ℝ) (hξ : 0 < ξ') (vals : List ℝ) (hne : vals ≠ []) :
-    minD 0 vals - Real.logb 2 vals.length / ξ' ≤ fleet ξ' vals ∧ fleet ξ' vals ≤ minD 0 vals := by
-  sorry
-
-/-- **(16) at count level**: max ≤ Σ ≤ n·max on the positive values c^e.
-
-* `K`: the scalars, the type of the probabilities and capabilities
-* `[Field K]`: the field operations of the scalars
-* `[LinearOrder K]`: the order of the scalars, which `max` and `min` read
-* `[IsStrictOrderedRing K]`: the scalars form an ordered field
-* `e`: the integer exponent
-* `counts`: the values
-* `hc`: the hypothesis that every value is `> 0`
-
-The result is `max c^e ≤ fleetCount e counts ≤ n · max c^e`, for `n` the length. -/
-theorem eq16_count (e : ℤ) (counts : List K) (hc : ∀ c ∈ counts, 0 < c) :
-    maxD 0 (counts.map fun c => c ^ e) ≤ fleetCount e counts ∧
-      fleetCount e counts ≤ counts.length * maxD 0 (counts.map fun c => c ^ e) := by
-  sorry
 
 /-! ### Proposition 7 -/
 
@@ -1198,95 +1093,6 @@ The result is `fleet0Count 1 (1 + D_r)_r = ∑_r D_r`. -/
 theorem fleet0Count_one (Ds : List K) : fleet0Count 1 (Ds.map (1 + ·)) = Ds.sum := by
   simp only [fleet0Count, List.map_map, Function.comp_def, zpow_one, add_sub_cancel_left,
     List.map_id']
-
-/-- **Prop. 7(c) over ℝ.**  For ξ′ = 1/ζ′ and every grouping of the robots into blocks, each
-block one robot with the union of its members' cells, F⁰ is unchanged.
-
-* `Str`, `Ω`: the strategies and the outcomes of `s`
-* `ζ'`: the parameter of the robots' functional
-* `hζ`: the hypothesis `0 < ζ′`
-* `s`: the setting over ℝ
-* `blocks`: the grouping of the robots into blocks
-* `hb`: the hypothesis that the blocks, concatenated, are a permutation of the robots
-* `hcap`: the hypothesis that `q(c) ∈ (0, 1]` for every cell
-
-The result is `fleetSteer0 (1/ζ′) ζ′ (unionMerge s blocks) = fleetSteer0 (1/ζ′) ζ′ s`. -/
-theorem prop7c_real (ζ' : ℝ) (hζ : 0 < ζ') (s : StratSetting ℝ Str Ω)
-    (blocks : List (List (List (Ω → Bool)))) (hb : blocks.flatten.Perm s.robots)
-    (hcap : ∀ c ∈ s.robots.flatten, 0 < s.prevCap c ∧ s.prevCap c ≤ 1) :
-    fleetSteer0 (1 / ζ') ζ' (unionMerge s blocks) = fleetSteer0 (1 / ζ') ζ' s := by
-  sorry
-
-/-- **Prop. 7(c), (sP6) in the reading of Table 1**: on non-positive values, a transfer from a
-more to a less steerable robot with the order kept raises F⁰.
-
-* `ξ'`: the parameter of the aggregate
-* `hξ`: the hypothesis `0 < ξ′`
-* `vals`, `vals'`: the robots' values before and after the transfer
-* `hv`: the hypothesis that every value of `vals` is `≤ 0`
-* `ht`: the hypothesis `Transfer vals vals'`
-
-The result is `fleet0 ξ′ vals < fleet0 ξ′ vals'`. -/
-theorem prop7c_sP6 (ξ' : ℝ) (hξ : 0 < ξ') (vals vals' : List ℝ) (hv : ∀ v ∈ vals, v ≤ 0)
-    (ht : Transfer vals vals') : fleet0 ξ' vals < fleet0 ξ' vals' := by
-  sorry
-
-/-! ### Proposition 9(a) -/
-
-/-- **Prop. 9(a) over ℝ**, on lists of capabilities in (0, 1]: S^∪ = −ζ′ log₂(1 + Σ_r D_r) is
-F⁰ with ξ′ = 1/ζ′, and Σ_r S_r ≤ S^∪ ≤ min_r S_r.
-
-* `ζ'`: the parameter of the functional
-* `hζ`: the hypothesis `0 < ζ′`
-* `rs`: the capabilities grouped by robot
-* `hc`: the hypothesis that every capability lies in `(0, 1]`
-
-The result is the equation and the two bounds above. -/
-theorem prop9a_real (ζ' : ℝ) (hζ : 0 < ζ') (rs : List (List ℝ))
-    (hc : ∀ caps ∈ rs, ∀ x ∈ caps, 0 < x ∧ x ≤ 1) :
-    steer ζ' rs.flatten = fleet0 (1 / ζ') (rs.map (steer ζ')) ∧
-      (rs.map (steer ζ')).sum ≤ steer ζ' rs.flatten ∧
-      (rs ≠ [] → steer ζ' rs.flatten ≤ minD 0 (rs.map (steer ζ'))) := by
-  sorry
-
-/-- **Prop. 9(a) on a setting**: S_R^∪ = F⁰ with ξ′ = 1/ζ′.
-
-* `Str`, `Ω`: the strategies and the outcomes of `s`
-* `ζ'`: the parameter of the functional
-* `hζ`: the hypothesis `0 < ζ′`
-* `s`: the setting over ℝ
-* `hcap`: the hypothesis that `q(c) ∈ (0, 1]` for every cell
-
-The result is `unionSteer ζ′ s = fleetSteer0 (1/ζ′) ζ′ s`. -/
-theorem prop9a_setting (ζ' : ℝ) (hζ : 0 < ζ') (s : StratSetting ℝ Str Ω)
-    (hcap : ∀ c ∈ s.robots.flatten, 0 < s.prevCap c ∧ s.prevCap c ≤ 1) :
-    unionSteer ζ' s = fleetSteer0 (1 / ζ') ζ' s := by
-  have h := (prop9a_real ζ' hζ (s.robots.map fun cells => cells.map s.prevCap) (by
-    intro caps hcaps x hx
-    obtain ⟨cells, hcells, rfl⟩ := List.mem_map.1 hcaps
-    obtain ⟨c, hc, rfl⟩ := List.mem_map.1 hx
-    exact hcap c (List.mem_flatten.2 ⟨cells, hcells, hc⟩))).1
-  rw [← List.map_flatten, List.map_map] at h
-  exact h
-
-/-- **Prop. 9(a) at count level**: the deficit of the union is Σ_r D_r, and for D_r ≥ 0,
-max_r (1 + D_r) ≤ 1 + Σ_r D_r ≤ Π_r (1 + D_r).
-
-* `K`: the scalars, the type of the probabilities and capabilities
-* `[Field K]`: the field operations of the scalars
-* `[LinearOrder K]`: the order of the scalars, which `max` and `min` read
-* `[IsStrictOrderedRing K]`: the scalars form an ordered field
-* `κ`: the natural exponent
-* `rs`: the capabilities grouped by robot
-* `hD`: the hypothesis that every robot's deficit is `≥ 0`
-
-The result is the equation and the two bounds above. -/
-theorem prop9a_count (κ : ℕ) (rs : List (List K)) (hD : ∀ caps ∈ rs, 0 ≤ deficit κ caps) :
-    deficit κ rs.flatten = (rs.map (deficit κ)).sum ∧
-      maxD 0 (rs.map (prevCount κ)) ≤ prevCount κ rs.flatten ∧
-      prevCount κ rs.flatten ≤ (rs.map (prevCount κ)).prod := by
-  refine ⟨deficit_flatten κ rs, ?_⟩
-  sorry
 
 /-! ### Examples over ℚ, evaluated by the kernel -/
 

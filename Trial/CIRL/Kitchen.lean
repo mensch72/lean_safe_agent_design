@@ -1301,9 +1301,9 @@ theorem reduction_of {Mem : Type} [DecidableEq Mem] (F : Mind.Filter (Move sig S
   funext θ
   exact (mem_eq F R hR θ z).symm
 
-/-- **instances of the reduction** (`beliefValue_eq_mean` stays `sorry`): at every state that the
-belief form reaches in one round, for C1a under both rules and for C1b under `tiltRule`; this
-one for C1a under `tiltRule`
+/-- **instances of the reduction** (the general theorem is `beliefValue_eq_mean`, proved in
+`Trial/CIRL/BeliefMean.lean`): at every state that the belief form reaches in one round, for C1a
+under both rules and for C1b under `tiltRule`; this one for C1a under `tiltRule`
 
 The result is `Reduces F1a tiltRule (z1a 1)`, by the kernel. -/
 theorem reduction_C1a_tilt : Reduces F1a tiltRule (z1a 1) :=

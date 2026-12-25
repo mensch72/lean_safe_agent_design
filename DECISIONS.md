@@ -2887,11 +2887,12 @@ stays; the repairs `FindingI6aPowerSMMono`, `FindingI6dPowerSMMono` add
 on both domains (with (CD-t), (CF-t), (CD-tr), at the end of the event) fall to the same
 counter-model where they read the steps at the end of the event: `FindingI6dPowerSMCDtEnd`,
 `…SMCFtEnd` are false, and `FindingI6aPowerSMCDtEnd`, `…SMCFtEnd`, `FindingI6aPowerWC`, `…WCCDtEnd`,
-`…WCCDtrEnd` false given the same premise (`Trial/Power/I6Verdicts.lean`), each with a `…Mono`
-repair beside it; those read at the start of the event hold emptily; `SMZ2`, `TickZ2` and their
-restatements assume (I5a), which the zero power fails, and stay open. Ruling 100 is not reopened:
-the sum forms stay as defined, and the repairs that ask `f` increasing stand beside the claims (the
-method of rulings 107 to 112). Y7 (necessity at level P) is open; the leak does not refute those
+`…WCCDtrEnd` false given the same premise (now `SafeAgents/Power/Axioms/I6VerdictsClaim.lean`), each
+with a `…Mono` repair beside it; those read at the start of the event hold emptily; `SMZ2`, `TickZ2`
+and their restatements assume (I5a), which the zero power fails, and stay open. Ruling 100 is not
+reopened: the sum forms stay as defined, and the repairs that ask `f` increasing stand beside the
+claims (the method of rulings 107 to 112). Y7 (necessity at level P) is open; the leak does not
+refute those
 claims [by hand].
 Wave 11 (S3SE): step (g), G0 on singleton trees, is proved (J5 to J7): the first theorems of the
 count `FirstTheoremCountTree`, `FirstTheoremCountTreeN2`, the compatibility `CountCompatRound` with
@@ -3130,9 +3131,9 @@ difference of the times. So `parA_static_cap(')`, `parA_decided_cap_of_waypointE
 `parA_pair_ge_of_waypointEnd(')` are false; they stand as closed claims with disproofs
 (`Trial/Parallel/OffMenu.lean`). The repairs with the goals in the goal sets,
 `parA_static_cap_of_carrier(')` and `parA_decided_cap_of_carrier(')`, are proved
-(`SafeAgents/Power/Axioms/ParStaticCap.lean`, `ParDecidedCap.lean`); `parA_pair_ge_of_carrier(')`
-is open. Second, `TimeInState` lets a move inside an event keep the time while it has a wait,
-which the race product drops: `parA_gac_decided_of_waypointEnd` is false
+(`SafeAgents/Power/Axioms/ParStaticCap.lean`, `ParDecidedCap.lean`); `parA_pair_ge_of_carrier(')` is
+open (proved in wave 12). Second, `TimeInState` lets a move inside an event keep the time while it
+has a wait, which the race product drops: `parA_gac_decided_of_waypointEnd` is false
 (`Trial/Parallel/SubMoveWait.lean`), repaired by `parA_gac_decided_of_subNoWait` (no wait inside an
 event of component 1; proved, `ParDecidedGac.lean`). Open: `parA_pair_ge_of_carrier(')`,
 `parA_weak_of_persistent_of_waypointEnd(')`, `parA_stateAt_prod_of_waypointEnd`,
@@ -3174,11 +3175,12 @@ are proved with the statements unchanged and moved verbatim to
 reach probability, since by `WaypointBeforeEnd` the next waypoint move hits; an invariant per
 phase (`parSGPosInv`) holds at the fresh start and is kept by some charged move of the product
 (`parSG_par_step`); induction on the rank gives positivity. Still open, with no counter-model:
-`parA_pair_ge_of_carrier(')` (it needs a division-free form of the discounted values, since the
-factor `χ` may be 0), the three `…_of_waypointEnd` of `Trial/Parallel/Relations.lean` (they need
-a coupling of the race product with the pair of independent plays; neither the off-menu nor the
-sub-move-wait counter-model refutes them), `parA_sync_round` and `parA_sync_gac` (they need a
-simulation of joint events through the sub-moves of a round).
+`parA_pair_ge_of_carrier(')` (proved in wave 12; it needs a division-free form of the discounted
+values, since the factor `χ` may be 0), the three `…_of_waypointEnd` of
+`Trial/Parallel/Relations.lean` (they need a coupling of the race product with the pair of
+independent plays; neither the off-menu nor the sub-move-wait counter-model refutes them),
+`parA_sync_round` and `parA_sync_gac` (they need a simulation of joint events through the sub-moves
+of a round).
 
 **Wave 11, S3SE round 7 (18 December 2026): the level L per event is not vacuous; Y11, the step
 paths.** One family of objects meets all hypotheses of the six claims `SMFirstTheoremLEv…`
@@ -3198,7 +3200,7 @@ increasing.** The scaled profiles of `levelCEndGAC 1` are realised on both domai
 (`SMScaled.scaledRealisedSM_levelCEndGAC`, `TickScaled.scaledRealised_levelCEndGAC`): the
 profile is built afresh, on the SemiMarkov domain by a wait with a cut clock whose discount weight
 exceeds 1, on the Tick domain by a gadget over coins. So the conditional refutations of (I6a)
-hold outright (`not_findingI6aPowerSM` and five restatements in `Trial/Power/I6Verdicts.lean`).
+hold outright (`not_findingI6aPowerSM` and five restatements, now in `I6VerdictsClaim.lean`).
 Eight of the nine repairs with `f` strictly increasing on `[0, 1]` are proved, through a scaling
 argument (F2 and F3) on gadgets with a sure or random wait (`SMPowMono*.lean`,
 `TickPowMono.lean`). `FindingI6aPowerWCCDtEndMono` stays open: it does not reduce to
@@ -3232,19 +3234,19 @@ library.** The no-`sorry` closure of the proved I6 claims moved without a change
 and `I6VerdictsClaim.lean`. Seventy-nine declarations were checked verbatim against their trial
 sources; only status comments changed afterwards. The original claims and their eight proved
 monotone repairs are therefore library results beside the disproofs, while
-`FindingI6aPowerWCCDtEndMono` stays open in `Trial/Power/I6Verdicts.lean`. Round 8 (b), that open
+`FindingI6aPowerWCCDtEndMono` stays open in the trial (proved in wave 12). Round 8 (b), that open
 claim, and (c), `SMZ2` and `TickZ2`, remain the next S3SH proof tasks.
 
 **Wave 11, S3SG round 7 (a), migration of 21 December 2026: pair-capability bounds with waypoint
 goal entry.** `parA_pair_ge_of_carrier_of_goalAtWaypoint` and its primed SemiMarkov form are
-proved in `ParPairCap.lean`, beside the still-open `parA_pair_ge_of_carrier(')`. Each repaired
-theorem adds `parSGGoalAtWaypoint` for component 2: `Persistent` alone lets component 2 enter its
-goal by a sub-move while component 1 is already in its goal, where the candidate division-free
-value is not a sub-solution. This is a limitation of that proof route, not a counter-model to the
-original bounds. The value `parSGPrV` uses multipliers rather than division and is proved below
-the pair capability at every phase (`ParPairComp.lean`, `ParPairMoves.lean`, `ParPairV.lean`,
-`ParPairDraws.lean`, `ParPairSteps.lean`, `ParPairRace.lean`). Multiplicativity is localized to an
-additive time domain. On Tick it is the integer-cast domain and the factor is `γ^n`
+proved in `ParPairCap.lean`, beside the still-open `parA_pair_ge_of_carrier(')` (proved in wave 12).
+Each repaired theorem adds `parSGGoalAtWaypoint` for component 2: `Persistent` alone lets component
+2 enter its goal by a sub-move while component 1 is already in its goal, where the candidate
+division-free value is not a sub-solution. This is a limitation of that proof route, not a
+counter-model to the original bounds. The value `parSGPrV` uses multipliers rather than division and
+is proved below the pair capability at every phase (`ParPairComp.lean`, `ParPairMoves.lean`,
+`ParPairV.lean`, `ParPairDraws.lean`, `ParPairSteps.lean`, `ParPairRace.lean`). Multiplicativity is
+localized to an additive time domain. On Tick it is the integer-cast domain and the factor is `γ^n`
 (`parSGTickFactor`); the actual and abstract product weights agree only on the reachable closure,
 where `parA_unit_of_history` bounds every duration by 0 or 1, so a separate reachable induction
 (`parSG_gac_congr_reachable`) is used rather than the false global `parA_isTick`.
@@ -3333,8 +3335,8 @@ is terminal and already in its goal. At rate 1 the discarded sub-move discount i
 `henter` branch and sub-move weights in `[0,1]` are safe; the original assumptions impose no such
 upper bound. The strengthened theorem with no sub-move waits and waypoint goal entry remains
 proved. Round 7 is now fully settled under the current definitions. The counterexample does not
-address a stronger unit-discount domain: `badWait` would be excluded there. Whether `WF` should
-require discounts in `[0,1]` remains a model-design question.
+address a stronger unit-discount domain: `badWait` would be excluded there (the claim is proved on
+it in wave 12). Whether `WF` should require discounts in `[0,1]` remains a model-design question.
 
 ### Ruling 113. Commit and push at least every 15 minutes during work, with HANDOVER current
 
@@ -3390,6 +3392,714 @@ file is below 900 lines. The derived `SplitState` equality instance was replaced
 explicit `.decEq` and instance with the same name and signature; the focused audit now has no
 missing or malformed argument entries.
 
+**Wave 12, S3TK round 1 (24 December 2026): Q3 proved.**
+`SafeAgents/Axiomatics/ClassicalProofs.lean` proves the named hypothesis Q3 as
+`additiveOuter_holds : AdditiveOuter`, through the linearity of a strictly increasing additive
+function on the line (`additive_strictMono_linear`); the multiple of `log₂` is `G e · log 2`. The
+definition stays in `Classical.lean` (rule 8a), and no theorem loses its argument: corollaries
+without it stand beside the originals (ruling 112). `SafeAgents/Power/Axioms/UncondQ3.lean` has
+five: `logMeanForm_uncond`, `logSumForm_uncond`, `weightedForm_uncond`, `separable_of_C01_uncond`
+and `firstTheoremPRoundSum_uncond`; Q1 remains an argument of each, for sequences and, in the first
+four, also for lotteries. Q2 (`InvariantGeneratorShift`, and the trial's `InvariantGeneratorScale`)
+is not started in Lean. For the user: whether theorems should later drop the argument for Q3 or
+keep both forms (default: both).
+
+**Wave 12, S3TI rounds 1 and 2 (24 December 2026): Proposition 2 on the Round domain, both verbatim
+claims disproved.** `Trial/Power/Axioms/FirstIPVerdict.lean` proves `not_firstTheoremIP` from Q1, Q2
+(`InvariantGeneratorScale`) and Q3, and `not_firstTheoremIP4S` from Q3. The hypotheses are needed
+only because each claim is an implication from them. For `FirstTheoremIP` the first part
+(separability) fails for the lexicographic power `lexIP`; for `FirstTheoremIP4S` the second part
+(strict convexity on all of `[0, 1]`) fails for `convexCounterIP`; both are read at the EMPO paper's
+capability `paperC (1/2)`, which meets (C1a) to (C6a), and the forms `…_of` hold for any capability
+that does. With Q3 proved (`FirstIPVerdictUncond.lean`), `not_firstTheoremIP4S'` has no hypothesis
+and `not_firstTheoremIP'` keeps Q1 and Q2. The repairs were proved before: `FirstTheoremIP7S`
+(ruling 97) and `FirstTheoremIP4SRound` (ruling 98). `FirstTheoremIPZRel` stays open and is expected
+to hold [by hand]; `FirstIPVerdictZ.lean` proves its last step (`ipPaperFormGenRel_of_forms`) and
+lists the others: the capabilities of carried goals, the outer function from parallel evolutions
+with static members, and the inner function.
+
+**Wave 12, S3TF round 1 (24 December 2026): a split of waits coupled with the humans' goals.**
+`Trial/Power/SMSplitGoal.lean` states `TimedSit.GoalSplitOf` beside `TimedSit.SplitOf` (ruling 112):
+the split also carries the counted humans, the relevant humans at the old states, the weights, the
+goals with their volumes, and the targets at the old states. The exposure and the instant path are
+read with it. Read verbatim, the two claims `SMGoalSplitExposure` and `SMGoalInstPathStepEndClaim`
+are false: the exposure asks a split with unit weights and the coupling keeps the weights, so the
+counter-model `SMSplitGoal.sit2`, the chain of one link of duration 1 with the weight 2, has no such
+split. The repairs restricted to situations with unit weights, `SMGoalSplitExposureUnit` and
+`SMGoalInstPathStepEndClaimUnit`, are stated and open. For the user: whether the relation should
+also fix the goals at the new states, which it leaves free, and whether the split should be allowed
+other weights than 1 in place of the restriction. The library's `SMSplitExposure`, proved in wave
+11, is not affected.
+
+**Wave 12, S3TH round 1 (24 December 2026): step (g), G5, random waits on the rule of a state.** In
+`Trial/Power/CountRand.lean` a random wait is a finite family of pairs (probability, duration). The
+event rule is the mean of D-t over the wait; the capability rule has the kernel `(q E a^D)^ζ`. With
+the compatibility at sure waits (`AxiomG5Sure`), `AxiomG5Chance` characterises the event rule and
+`AxiomG5Cap` the capability rule, for `0 < a < 1`; the latter forces the immediate term
+`(1 − (E a^D)^ζ)/(1 − a^ζ)`, which the note had left open. The rules agree at `ζ = 1`, and the three
+axioms together force `ζ = 1` (`g5_exponent_one`). The mixed variant `capMeanRule` fails (Cap) for
+`ζ ≠ 1`. `CountRandCap.lean`: (Cap) read through `E a^(ζD)` characterises the event rule, for
+`0 < a < 1` and `ζ > 0`. `CountRandSplit.lean`: both rules meet the split of a random wait, so it
+does not separate them. All theorems are proved; the axioms stand side by side (ruling 109), and
+which of them is the reading of a random wait is for the user. Open: models with random waits, and
+the aim probability `q` under several robots on a model.
+
+**Wave 12, S4D round 1 (24 December 2026): the recall predicates (plan task 4.3).**
+`Trial/Resp/Recall.lean` defines for an event game form, from a start state, `CompleteInformation`
+of a group, `PerfectGroupRecall` at decision points (the strength of the core's `PerfectRecall`),
+and `PerfectGroupRecallAll` and `PerfectRecallAll` at all histories. Proved: all histories imply
+decision points; a group of one member has the recall of that member; complete information implies
+perfect group recall at decision points, and either of these implies no absent-mindedness.
+`RecallCheck.lean` has a Boolean check, sound under the rank law, and the toy as a separating
+example: its human has perfect recall at its decision points, but neither complete information nor
+perfect recall at all histories. Readings for review: a move of the group is any move owned by a
+member, forced moves included; the strength at all histories reads the information map at the
+pre-event state of the next move, whoever moves; a group's records must agree as soon as one member
+cannot tell the two states apart. No bridge to `GTree.PerfectGroupRecall` is stated. Task 4.4 is not
+started.
+
+**Wave 12, S4A (24 December 2026): the round trip gives the tree back up to renaming, proved.**
+`RoundTripProof.roundTrip_renaming` (`Trial/Resp/EmbedRoundTrip.lean`, tools in
+`EmbedRenaming.lean`) proves the open statement of `Trial/Resp/Embed.lean` verbatim: for a tree
+without branches of probability zero and without unary nodes, and every profile, the unfolding of
+its image is a renaming of the tree. The well-formedness of the tree is not used. With
+`roundTrip_needs` the two hypotheses of question D7 are necessary and sufficient. The statement with
+`sorry` stays in `Embed.lean`, since `Trial/Resp/Examples.lean` uses it; replacing it by the theorem
+is left for a later step (done on 25 December).
+
+**Wave 12, S9A round 1 (24 December 2026): the splits of an aspiration exist.**
+`Trial/Aspiration/SetValuedSplit.lean` proves four statements that `SetValued.lean` had left with
+`sorry`, unchanged: `convexHull_subset_mix` (also without a hypothesis on the sets,
+`convexHull_subset_mix_of_any`), `SetSpec.exists_drawSplit`, `SetSpec.exists_actSplit` and
+`SetSpec.exists_landSplit`, by merging the points of the entries that list the same point.
+`SetValued.lean` has no `sorry` left and enters the audit. Lemma 1 of the aspiration paper,
+`SetSpec.feas_eq_convexHull_pure`, moved unchanged to `SetValuedLemma1.lean` and is open, as are
+`feas_eq_values_hist` and `exists_rule` in `Rule.lean`.
+
+**Wave 12, S9A round 1, completed (25 December 2026): the guarantee of the aspiration rule; what
+`exists_rule` says and what it does not.** `feas_eq_values_hist` and `guarantee`
+(`Trial/Aspiration/RuleGuarantee.lean`) and `exists_rule` (`RuleExists.lean`) are proved, statements
+unchanged. The last is true for an unintended reason: it asks only that the value of the rule lies
+in the aspiration, so labels that are sets can code the histories (`exists_rule_of_meets`). The
+intended statement, a rule that keeps its aspirations inside a self-supporting family, is
+`ExistsPropagatingRule` (`RulePropagates.lean`, with `AspRule.Reached`, `AspRule.KeepsInside` and
+the stage-by-stage reading `AspRule.PropagatesAt`), and it is false: `not_existsPropagatingRule`
+(`RuleCounter.lean`; the player guesses a coin whose result the pre-event state does not show, and
+the set-valued recursion chooses separately after each result). Two repairs are proved in the strong
+reading (ruling 112): with the hypothesis that the pre-event state of a move determines its source
+(`exists_rule_of_sourceDetermined`; it holds where every event is drawn at the source itself,
+`sourceDetermined_of_pre_self`), and for every form if the label also stores the source
+(`exists_rule_sourceLabel`; the memory of a rule is not part of the information states, question
+D11). Open: Lemma 1 (`SetValuedLemma1.lean`). For the user: which repair states what the paper
+means, and whether `exists_rule` keeps its name.
+
+**Wave 12, S9B round 1 (24 December 2026): the occupation measure and linear metrics.**
+`Trial/Mind/InferenceOcc.lean` proves general facts for the linear value of a fixed procedure: a
+linear metric with weight 1, factor 1 and continuation 0 is the occupation measure paired with the
+mean contribution of the next move, the flow equation of the occupation measure, its non-negativity
+and its support. The two statements of `InferenceOpen.lean` stay open. A finding [by hand]:
+`sophFixed_eq_linear` as stated fails at the horizon `n = G.rank x₀` if the start memory `b₀` lists
+entries that cancel, because the hypothesis on successors reads the list and the one on beliefs the
+measure; the proposed repair, a bound on the ranks of the states that `b₀` charges, is not yet
+stated in Lean.
+
+**Wave 12, S9B round 1, continued (25 December 2026): `sophFixed_eq_linear` is false; three repairs
+proved.** `not_sophFixedEqLinear` (`Trial/Mind/InferenceCounter.lean`) refutes the closed claim
+`SophFixedEqLinear`, a verbatim copy of the statement in `InferenceOpen.lean`: in the model
+`Phantom` the start memory lists one state with the weights 1 and −1, the two hypotheses on the rule
+hold, and at the horizon of the claim the linear value is 2 and the sophisticated value 7/4. The
+cause is the finding of 24 December: one hypothesis reads the list, the other the measure. The
+repairs stand side by side in `InferenceFixed.lean` (ruling 112), all proved for every updating rule
+whose memories are beliefs given the memory: `sophFixed_eq_linear_of_rank_le` (every state that the
+start memory lists has a rank at most the horizon; the counter-model shows that the bound cannot be
+raised by one), `sophFixed_eq_linear_of_support` ("believes only successors" read on the measures)
+and `sophFixed_eq_linear_of_nonNeg` (a non-negative start memory). So the sophisticated value of a
+fixed procedure is its linear value on the form with a mind under each of them, no longer only by
+hand. Open: `sophFixed_eq_linear_bayes`. For the user: which repair becomes the statement.
+
+**Wave 12, S7A round 1 (24 December 2026): four statements of the measurable layer proved.** Under
+their names and unchanged: `restLaw_expWait` and `raceKernel_eq_race`
+(`Trial/Measurable/ProofsClock.lean`), `measurable_cons` (`ProofsCons.lean`), so that the path law
+of a kernel form is not the junk value 0, and `WaitLaw.isProbabilityMeasure_toMeasure`
+(`ProofsFamily.lean`). They left `Stated.lean`, which has 6 `sorry` instead of 10: the laws of
+probability of the move law, the weighted step law and the path law, the measurability of values,
+the path law of the embedding (E6), and the Laplace weight of the finite family.
+
+**Wave 12, S6A round 1 (24 December 2026): the weighted macro form.**
+`Trial/Levels/HierarchyWeight.lean` proves `macroForm_weight`, a statement that stood with `sorry`
+in `Hierarchy.lean`: for a weight of laws that is multiplicative under concatenation and linear
+under mixtures, and non-negative fine weights and cell weights, the weighted closed kernel of the
+macro form is the mixture of the lumped exit kernels of the weighted fine kernel. The hypothesis
+`hnone` (weight 1 at no wait) is not used. *Completed* (25 December 2026): `macroForm_wf`
+(`Trial/Levels/HierarchyWF.lean`), the well-formedness of the macro form, is proved as well, with
+the hypothesis `hlive` of the statement; both theorems have left `Hierarchy.lean` under their
+original names, and no `sorry` is left in `Trial/Levels/`.
+
+**Wave 12, S3BG round 1 (24 December 2026): count-level quantities on a Round model, for review.**
+`Trial/Examples/PowerCount.lean` defines the quantities of the chain without logarithms, with
+natural exponents and over any field: `countPower` (`X_h`, the sum of the powers of the capabilities
+over the goals), `countAggregate` (`Y`, the sum over the humans of `X_h^(−a)`) and `countLongTerm`
+(`W`, the expected discounted sum of `Y^b`, for `ρ = 1`), with the capability as a parameter.
+Proved: they read the capability at the listed goals only. They are meant for a worked example over
+ℚ (Checkpoint 3), which is not written yet. The logarithmic scales (question B1) are not touched.
+
+**Wave 12, S3BA round 1 (24 December 2026): task 3.1, the embedding theorem at level C.**
+`SafeAgents/Power/EmbeddingGAC.lean` proves that the framework's capability, on the image of a
+well-formed Round model and at the starts of rounds, obeys the EMPO paper's equation (1)
+(`RoundModel.embedded_cap_step`), over every ordered field, with `γ_h` the weight of the duration 1
+and for every weight that is 1 at no wait; at a terminal state the value is 1 in the goal and 0
+outside it. For the paper's object `paperGAC`, restricted to the Round domain, the equation holds
+with `γ_h = χ_h(1)`, one pair of rate and factor for all humans (`paperGAC_onRound_step`), and for
+`0 < χ_h(1) < 1` it has the form of Proposition 1 with `f = id` and `F = γ_h · id`
+(`paperGAC_onRound_gacFormWith`, `paperGAC_onRound_gacForm`). No form is selected. Open: the rank
+from the paper's acyclicity, the agreement with `paperC`, and the levels I, P and L.
+
+**Wave 12, S3BB round 1 (24 December 2026): task 3.2 (b), lemmas for the weighted trajectory
+count.** The count itself is not defined yet. `SafeAgents/Power/TrajCountSeq.lean`: with boundary
+values 0 the capability of a waypoint sequence is, by its first leg, the expectation under the
+kernel to the next waypoint (`EventGameForm.seqCap_cons_zero`), and a product at a one-state cell
+(`EventGameForm.seqCap_cons_point`). `SafeAgents/Power/TrajCountPaths.lean`: for a listed kernel
+that lowers the rank the solution of `V = 1 + K V` is the sum of the path weights
+(`linSolve_one_eq_sum_pathWeight`); `listsUpTo` and `pathWeight` are devices of that proof. Open:
+the count kernel, the count with its recursion, the agreement theorem, its special case on trees,
+and the statement of which axioms the count satisfies.
+
+**Wave 12, S3BC round 1 (24 December 2026): task 3.2, the Bellman equation of level L for `ρ = 1`,
+and part (a).** `SafeAgents/Power/LPBellman.lean` proves on the Round domain, for the positive sum
+`W(s) = E ∑_u γ^u c(s_u)` over every ordered commutative semiring, `W(s) = c(s) + γ E W(s′)`, with
+the second term absent at terminal states (`RoundModel.lpBellman_restLaw`). The paper's recursion
+(7) is a corollary over `ℝ` for the third forms of Propositions 5 and 6 with scale factors `lamT`
+and `lamL`, under `ρ · lamT = 1` and `κ · lamL = 1` (`RoundModel.lpBellman_paper_form`,
+`RoundModel.lpBellman_paper_signed`); this covers the paper's scale and the rescaled one (ruling
+70). `Trial/Power/IPPointwise.lean` states the count-level individual power with a natural exponent
+(`listPowSum`, `RoundGACObject.powerCount`, for review) and proves its laws and those of its scaled
+logarithm. The note is `notes/phase-b-ip-lp.md`. Open: that `W` is the solution `linSolve` of the
+linear core, the general layer, the instance for `paperT` and `paperL`, the candidates of ruling 71,
+and individual power for any goal set.
+
+**Wave 12, S3BD round 1 (24 December 2026): task 3.3, relabelling of signatures, forms and state
+policies.** `SafeAgents/Power/RelabelLinear.lean` proves that the solution of the linear core, the
+law of one move, every linear metric of the core and GAC are carried along maps of event types,
+actions and states that carry the laws up to denotation; the maps need not be bijections
+(`linSolve_map`, `EventGameForm.moveLaw_toFinsupp_map`, `linValue_map`, `gac_map`).
+`Trial/Power/Relabel.lean` states relabelling as a relation along bijections (ruling 107):
+`GameSig.Relabelling`, `EventGameForm.RelabelledAlong`, `StatePolicy.RelabelledAlong`, for review;
+the relations are closed under identity, inverse and composition, and linear metrics and GAC are
+invariant. Choices for review: the weighted lists agree entry by entry, not only in what they
+denote; the rank is carried; menus are carried as lists in their order; the laws of the waits are
+kept; the information states are renamed by a bijection of their own. Open: goal labels, records and
+world models, sequence goals, the capability read from the record, and the metrics above GAC.
+
+**Wave 12, S3BE round 1 (24 December 2026): task 3.6 (decision 13), comparison lemmas.**
+`SafeAgents/Power/PolicyModelCompare.lean`: a mean over least points is at most every mean of a
+larger function (`FinDist.expect_le_of_least`); two staged recursions on one form whose stages carry
+three relations forward have related values, also with different types of values
+(`EventGameForm.Staged.value_rel`); the case of the order is a comparison principle
+(`EventGameForm.Staged.value_le_value`). Open: the definitions of policy model, decision rule and
+tie rule, the uniqueness of the joint backward induction, the candidate theorem and the
+counterexample for the actual policy on those definitions. The candidate theorem is expected to hold
+[by hand] in the form in which power is evaluated under policy models that read the capability
+components only.
+
+**Wave 12, S3TG round 1 (24 December 2026): step (g), G3 on models with durations.**
+`Trial/Power/CountSM.lean` states G3 on SemiMarkov models in which the round from a state takes a
+fixed time (`SemiMarkovModel.ofDur`), in the reading on realised data, on 𝒟₃ (`durDagDomain`) and on
+its part with terminal waits 1 (`durDagDomainT`). `CountSMFirst.lean` proves on either domain: the
+compatibility with G1, the shape `c(d) + δ(d) Σ q^ζ' V` with `δ > 0` monotone or antitone, and the
+split of a wait give N2 with some `a, ζ > 0` at unit waits and the functions of D-t
+(`firstTheoremCountSMT`, `firstTheoremCountSM`); for `a = 1` the first function is `d` if it is
+monotone. The tools are in the library (`CountSMChain.lean`). Open in Lean: that the exponent `ζ'`
+of the shape is the `ζ` of N2, D-t and the per-state count as counts on models, and G4. For the
+user: the wait of a terminal state (which of the two domains is meant), the split read on realised
+data and not as a relation between models (ruling 107), and the shape as a premise.
+
+**Wave 12, S3BA round 2 (24 December 2026): task 3.1, point (a) and the agreement with `paperC`.**
+`Trial/Power/Embedding.lean` states the EMPO paper's condition on the data alone, without a rank:
+`RoundForm.Next`, `RoundForm.Acyclic`, `RoundForm.PaperLaws`, for review. On a finite state space
+a form with these laws has a rank with which it obeys the laws of the Round domain
+(`RoundForm.PaperLaws.exists_rank`), and conversely. The capability does not read the rank
+(`RoundModel.embedded_cap_rank`, `SafeAgents/Power/EmbeddingRank.lean`), since equation (1) has one
+solution. No second structure without a rank is added; acyclicity is asked of all transitions under
+the menus, not only of those a policy charges. `paperGAC` restricted to the Round domain is `paperC`
+with `γ_h = χ_h(1)` (`paperGAC_onRound_eq_paperC`). Open: the levels I, P and L (I and P proved in
+round 3).
+
+**Wave 12, S3TD round 1 (24 December 2026): (I6n) against (I2a), repaired forms proved.** Under
+rulings 108 and 112, (M7) of `notes/tick-domain.md` is proved on the Tick and the SemiMarkov domain
+in two forms: with the three profiles with an entry 0 that its argument reads also assumed realised
+(`findingI6nI2aSMZero`, `findingI6nI2aTickZero`), and for every capability of the power form, with
+no profile assumed (`findingI6nI2aSMPow`, `findingI6nI2aTickPow`). (I1a) and the scaled profiles are
+not needed. The original claims `FindingI6nI2aSM` and `FindingI6nI2aTick` stay open in the trial;
+they are false as stated [by hand] only, by a capability cut down to the few profiles that they
+assume. `FindingP5aExpSM` and `FindingP5aExpWC` are open. For the user: the four new claims, which
+stand in the library with their proofs.
+
+**Wave 12, S3TB round 1 (24 December 2026): `FindingI6aPowerWCCDtEndMono` proved.** The claim moved
+unchanged to `SafeAgents/Power/Axioms/I6aMonoClaim.lean`, and `Trial/Power/I6Verdicts.lean` is
+deleted. (I6a) on states does not ask for a wait, so the scaled profile is realised afresh in a
+gadget with a side branch. On the Tick domain the level C read at the end of the event, the sum form
+with `f` strictly increasing and (I6a) force a power (`I6aMono.power_of_levelC`); (CD-t), Q1 for
+lotteries and `ScaledRealised` are not needed. That some objects meet the hypotheses, here and for
+`FindingI6aPowerWCMono` and `FindingI6aPowerWCCDtrEndMono`, was open in this round and is proved in
+round 2 (25 December 2026, below). For the user: `AxiomI6aTick` compares any two states of a
+situation with proportional capabilities, also where neither is a wait before the other.
+
+**Wave 12, S3TK round 2 (24 December 2026): Q2 for shifts proved.** `invariantGeneratorShift_holds`
+(`SafeAgents/Axiomatics/ClassicalProofsShift.lean`) proves the named hypothesis
+`InvariantGeneratorShift`, whose statement is unchanged; the continuity of `f` is not used. So Q2 in
+this form and Q3 are theorems, Q1 is not, and neither is the trial's `InvariantGeneratorScale`
+(proved in round 3). The statements keep Q2 and Q3 as named arguments. The corollaries without Q3
+are the five of round 1; none without Q2 is written (five in round 3), though the first theorems of
+the level L take it. For the user: whether a variant of Q2 without the continuity should stand
+beside it, and whether both forms of the theorems are kept (default: yes).
+
+**Wave 12, S3TI, a doubt about `FirstTheoremIPZRel` (24 December 2026).** The statement stays open
+and is no longer expected to hold without a change [by hand]: `coverageDomain` asks nothing of the
+record's own policies, so capabilities outside `[0, 1]` seem possible. Repairs to consider: ask that
+these policies are well formed, as `IsSemiMarkov` does, or draw the conclusion only where the
+capabilities lie in `[0, 1]`. Neither is stated in Lean (the first in round 3), and no counter-model
+is written.
+
+**Wave 12, S3TH round 2 (24 December 2026): step (g), G6, the weight of an action.** On the kernel
+of one contribution, `AxiomG6ActSplit θ ζ W` (`Trial/Power/CountAct.lean`, for review) splits an
+action by volume, a copy being reached with the share of its volume to the power `θ`. A weight that
+is not negative meets it exactly if it is `c v^(1 − θζ)` on `(0, 1]` (`actSplit_iff`). At `θ = 1`
+(the tie rule of ruling 64) the axiom is (W2) in the volume, and with (W2) in the mass and the
+normalisation it forces the kernel `(v p / p₀)^(1 − ζ) q^ζ` (`actKernel_forced`; `weightTheorem_two`
+in the library). For the user: `θ = 1` or `θ = 0`, where a human can aim at a copy. Open: models
+with weighted actions, random waits with them, weights on humans at the level P, several robots.
+
+**Wave 12, S3TF round 2 (24 December 2026): the repairs of the goal-coupled split side by side.**
+`Trial/Power/SMSplitGoalUnit.lean` states the readings once for any split condition and adds
+`TimedSit.GoalSplitOfStrict`, in which no goal holds at a new state; six variants of the two claims
+(ruling 112) are stated, and none of them, nor the two of round 1, is decided. `SMSplitGoalSit.lean`
+builds the split with the record of the humans pulled back (`SMSplitGoal.gsit`) and proves that it
+is a strict goal-coupled split. The four variants of the exposure follow from two open claims:
+`SMSplitGoal.AimSitWorld`, which is technical (proved in round 3), and
+`SMSplitGoal.GoalSplitCoverage`, the weak coverage of that split. For the user: no goal at the new
+states, and start states only at the old starts and the midpoints of the waits that are cut.
+
+**Wave 12, S3BG round 1, completed (24 December 2026): the worked example over ℚ.**
+`Trial/Examples/PowerRound.lean` is a model of the Round domain with two humans, one robot, three
+rounds, chance moves and three goals per human. Proved by the kernel: the capability at all 48
+values, read from the library's definition (`cap_val`); `countPower` for `ζ = 1, 2`,
+`countAggregate` and `countLongTerm` for small natural exponents, each at all eight states; and the
+Bellman equation of the positive sum at the first state (`countLongTerm_bellman_s0`). Open: that the
+model has the laws of the Round domain (`model.WF`; proved in round 2). For Checkpoint 3 the example
+is at count level only and stays in the trial until its definitions are reviewed.
+
+**Wave 12, S7A round 1, completed (24 December 2026): seven of ten statements of the measurable
+layer proved.** `Trial/Measurable/ProofsLaws.lean` adds, under their names and unchanged,
+`KernelForm.isProbabilityMeasure_moveLaw`, `KernelForm.stepAt_le_one` and
+`KernelForm.pathLaw_isProb`. `Stated.lean` has 3 `sorry` left (proved in round 2):
+`measurable_linValue`, `pathLaw_toKernelForm` (E6) and `WaitLaw.laplaceWeight_toMeasure`.
+
+**Wave 12, S4D round 2, in progress (24 December 2026): task 4.4, the swap of two sub-moves.**
+`Trial/Models/Reorder.lean` states, as a relation between two models with their policies and weights
+(ruling 107), that two adjacent sub-moves of one event are exchanged at a state, neither mover
+seeing the other's action (`EventGameForm.IsSwapAt`, for review), and proves that the kernel of the
+waypoint chain at that state is the same (`IsSwapAt.nextWaypointAt_eq`). The whole chain, the linear
+metrics and the correspondence of profiles are not in this file. No invariance is claimed for
+responsibility (ruling 53).
+
+**Wave 12, S3TE round 1 (25 December 2026): (PE1) for persistent goals proved on the Tick and the
+SemiMarkov domain.** `parA_pair_ge_of_carrier` (`SafeAgents/Power/Axioms/ParPrimeTick.lean`) and
+`parA_pair_ge_of_carrier'` (`ParPrimeSemiMarkov.lean`) are proved with their statements unchanged
+and have left `Trial/Parallel/`, where no `sorry` is left. If every play of both components ends
+with a waypoint move and the persistent goals lie in the goal sets of a counted human, the
+capability of the pair goal at a fresh state with equal times is at least the product of the
+capabilities. The hypothesis of wave 11 that component 2's goal is entered from outside only by a
+waypoint move (`parSGGoalAtWaypoint`) is not needed: it was used in one case only, where component 1
+is in its goal, and there the value inside component 2's event is at most 1 (`ParPrimeDraws.lean`,
+`ParPrimeCap.lean`). For the user: whether that predicate and the two theorems with it
+(`parA_pair_ge_of_carrier_of_goalAtWaypoint(')`, `ParPairCap.lean`), now special cases, are kept.
+
+**Wave 12, S3TE round 2 (25 December 2026): the original pair-capability claim where no wait has a
+discount above 1.** `ParAGacPairGeOfWaypointEnd` is false (wave 11), by a sub-move whose wait has a
+discount above 1. The variant beside it (ruling 112) assumes for both components that the discount
+of the wait of every move is at most 1 (`EventGameForm.UnitDiscount`, for review) and is proved,
+`parAGacPairGeOfWaypointEndOfUnitDiscount` (`Trial/Parallel/UnitDiscount.lean`). It follows from the
+library theorem `parA_gac_pair_ge_of_waypointEnd_of_subUnit`
+(`SafeAgents/Power/Axioms/ParUnitCap.lean`), which asks the bound at the sub-moves only; the
+capability of a reach goal is monotone in the weights of the moves (`parSG_gac_mono_weight`,
+`ParUnitMono.lean`). The counter-model of the original claim is outside the new domain at rate 1
+(`not_unitDiscount_parOriginalCapCounter`). For the user: whether the domain is meant for one
+discount (`UnitDiscount`, used here) or for the standard discount at every rate
+(`EventGameForm.UnitDiscountAll`); and whether the theorem of `ParRelationsCap.lean` (no waits on
+sub-moves, goals entered at waypoints), now a special case [by hand], is kept.
+
+**Wave 12, S3TK round 3 (25 December 2026): Q2 for factors proved; only Q1 is left.**
+`invariantGeneratorScale_holds` (`SafeAgents/Axiomatics/ClassicalProofsScale.lean`) proves the
+trial's `InvariantGeneratorScale`, its statement unchanged and written out; the continuity of `f` is
+not used. So Q1 (`QuasiArithRepSeq` for lists, `QuasiArithRepLottery` for lotteries) is the only one
+of the representation results without a proof in the library. The statements keep their named
+arguments (rule 8a). `SafeAgents/Power/Axioms/UncondQ2.lean` restates five theorems of the level L
+without Q2; `firstL_generator_uncond` has no named hypothesis left, the other four keep Q1 for
+lotteries. `¬ FirstTheoremIP` needs Q1 only: `not_firstTheoremIP'` still has Q2 as an argument,
+which the new theorem supplies; no corollary without the argument is written. For the user: whether
+the definition `InvariantGeneratorScale` moves from the trial to the library, now that it is a
+theorem.
+
+**Wave 12, S3TI round 3 (25 December 2026): a repair of `FirstTheoremIPZRel`, stated only.**
+`coverageRecDomain` (`Trial/Power/Axioms/FirstIPVerdictZRec.lean`, for review) adds the laws of the
+modeller's record (`HumanModel.WF`) to `coverageDomain`, and `FirstTheoremIPZRelRec` is the
+statement of `FirstTheoremIPZRel` on it (ruling 112). Both statements are open. The doubt about the
+original is not tested in Lean: no member of `coverageDomain` with a capability outside `[0, 1]` is
+built. For the user: `HumanModel.WF` asks more than well-formed policies, namely that the relevant
+humans are believed players and are listed once. Not checked: that the race product of two members
+of the new domain is in it.
+
+**Wave 12, S3TF round 3 (25 December 2026): the repairs of the goal-coupled split follow from one
+open claim.** `Trial/Power/SMSplitGoalCover.lean` proves the technical claim
+`SMSplitGoal.AimSitWorld` (`SMSplitGoal.aimSitWorld`) and, for every class of situations and every
+split condition, that the exposure gives the path claim (`SplitExposureBy.instPathStepEnd`); round 2
+had the converse. So the two repairs of round 1 and the six variants of round 2 all follow from
+`SMSplitGoal.GoalSplitCoverage`, the weak coverage of the strict goal-coupled split (`…_of_cover`).
+That claim is open in Lean and holds [by hand], so none of the eight is decided (all are proved in
+round 4).
+
+**Wave 12, S3TH round 3 (25 December 2026): step (g), G6, volumes of actions on a model of one
+state.** `actCount θ ζ p₀` (`Trial/Power/CountActModel.lean`, for review) is the count at a state
+whose actions have volumes and whose goals, an action and then a state, have discounted aim
+probabilities (`ActModel`). Splitting an action into two copies, each aimed at with the share of its
+volume to the power `θ`, leaves it unchanged for every `θ`, for positive volumes and positive aim
+probabilities of the action that is split (`actCount_splitAct`). `θ = 1`, the tie rule of ruling 64,
+and `θ = 0`, where a human can aim at a copy, stand side by side (ruling 112); none is chosen. With
+several robots the aim probability is the mean over their mixed actions (`jointAim`, for review) and
+lies in `[0, 1]` (`jointAim_mem`); the count does not take it yet.
+
+**Wave 12, S3TH round 4 (25 December 2026): the same on trees.** `actTreeCount θ`
+(`Trial/Power/CountActTree.lean`, for review) is the count on trees of any depth whose actions have
+volumes (`ActTreeN`). A split of the first action of the root leaves it unchanged, again for
+positive aim probabilities (`actTreeCount_split`). A state with one action of volume 1 whose
+successors all have the mass `p₀ ≠ 0` has the count of the rule N2 on its pairs of an aim
+probability and a count (`actTreeCount_unit`). Open: the split of any action at any depth, aim
+probabilities 0, the link to the models of the library, random waits, several robots in the count.
+
+**Wave 12, S3BB round 2 (25 December 2026): task 3.2 (b), the weighted trajectory count on finite
+models.** `HumanModel.trajCount` (`Trial/Power/TrajCount.lean`, for review) is defined by its count
+kernel, which reads the record under Assumption T (ruling 19), and satisfies `V = 1 + K_h V`
+(`HumanModel.trajCount_eq`). The agreement theorem is proved for natural exponents `ζ ≥ 1` over
+every linearly ordered field: with boundary values 0 the count is the integral, over the finest
+trajectory goal set, of the contributions `μ (C/μ)^ζ` of its goals
+(`HumanModel.trajCount_hasIntegral`, `TrajCountAgree.lean`; with volume 1,
+`HumanModel.trajCount_hasIntegral_unweighted`). It asks the rank law and policies on the menus, and
+that the aims of the record are the states. Note: `notes/phase-b-trajectory-count.md`. Open: real
+exponents, the case of all trajectories of a tree, the link to the counts of step (g), and which of
+the paper's axioms the count satisfies. For the user: the contribution of a step as a parameter of
+the count; and that aims are states, so that the count is no `CountObject` of step (g).
+
+**Wave 12, S3BH round 1 (25 December 2026): a candidate metric on a hierarchy of models, trial
+definitions.** `Trial/Power/Compound.lean` renders the public note "A candidate power metric for a
+hierarchy of models" (21 December 2026) up to its count; nothing is adopted (ruling 109). `WayModel`
+is what the count reads of one model, `Hierarchy` a tree of models with entry and exit laws, and
+`Hierarchy.count` the count on the chains of current states. Proved, if hand-overs and moves lower a
+rank: the count is the unique solution of its equations and meets the note's equation
+(`Hierarchy.count_handover`, `CompoundRec.lean`). A hierarchy of one model has the count of that
+model, and with the reading `RoundModel.wayModel` of a Round model it is the weighted count N2-w
+(`RoundModel.single_count_eq_n2Weight`, `CompoundSingle.lean`). For `ζ > 1`, among the splits of a
+waypoint's volume into positive parts that add up to it, a hand-over changes nothing exactly for the
+split in proportion to its probabilities (`handoverNeutral_iff`, `CompoundSplit.lean`); this is a
+statement about the term of a waypoint and is not derived from an axiom on counts. No hierarchy of
+two or more models is built in Lean, so the rank laws are shown to be met for one model only. For
+the user, readings without a ruling: the durations are in the model and the discount is a parameter
+of the metric; the state in which a move lands is part of the waypoint; a hand-over is a step of the
+linear system with the constant 0; the rank of the hierarchy is a datum. Open: the levels above the
+count, the note's axioms (H1) to (H4) and (GR) with their verdicts, a rank derived from the ranks of
+the models. Note: `notes/hierarchy-metric.md`.
+
+**Wave 12, S3BA round 3 (25 December 2026): task 3.1, the levels I and P.**
+`SafeAgents/Power/EmbeddingIP.lean` proves per form that an object of the general layer has the same
+form on the Round domain: the sum form of individual power (`IPObject.onRound_sumForm`), the form of
+the EMPO paper's equation (2) (`IPObject.onRound_paperForm`), and the aggregate over the counted
+humans (`PPObject.onRound_outerSum`). The library's candidates are instances: `smLdSumIP_onRound`,
+and for the level P the log-sum (`smWLogSumPP_onRound`, with `κ = 1` the paper's equation (3)) and
+the log-mean (`smLogMeanPP_onRound`) side by side (ruling 111). No form is selected (ruling 109).
+The general layer names no individual power with an exponent `ζ ≠ 1`, so equation (2) is covered as
+a form only. Open: the level L at `ρ = 1`. Not checked: point (b) of the task for the image of a
+product model, and the continuation values of the sum of the level L.
+
+**Wave 12, S3BC round 2 (25 December 2026): task 3.2, individual power of any goal set, and the
+long-term sum in the linear core.** On the Round domain the positive sum of the level L is the
+solution of the linear core (`RoundModel.lpBellman_eq_linSolve`,
+`SafeAgents/Power/LPBellmanLin.lean`), and equation (7) of the EMPO paper holds for the paper's own
+objects at `ρ = 1` (`paperLP_bellman`, `Trial/Power/LPBellman.lean`; the file also names the sum,
+`RoundModel.longCost`, and the robot's action cost, `RoundModel.actionCost`). For a goal set with
+volumes the count of individual power is the integral of the contributions `μ (C/μ)^z` of its goals,
+a relation that reads the capability at one state only (`GoalSet.IsPowerCount`,
+`Trial/Power/IPPointwiseGen.lean`); for a listed goal set with volume 1 it is the paper's sum. Over
+ℝ individual power is the scaled logarithm of a positive count (`GoalSet.IsIndividualPower`,
+`IPPointwiseLog.lean`). For a general `ρ` there is only a definition, for natural `ρ`
+(`RoundModel.longCostPow`; ruling 41). The definitions are for review. For the user: these
+contributions as the reading of equation (2) for goals with volumes; no value where the count is 0.
+Open: volumes with a real exponent, the sum of the level L on the general layer, the candidate
+decision rules of ruling 71. Note: `notes/phase-b-ip-lp.md`.
+
+**Wave 12, S3BG round 2 (25 December 2026): the worked example has the laws of its domain; the
+paper's quantities without logarithms.** `PowerRound.model_wf` (`Trial/Examples/PowerRoundWF.lean`)
+proves the laws of the Round domain for the model of `PowerRound.lean`, and `PowerRound.game_wf`
+those of its image. For `ζ = ξ = η = 1`, `Trial/Examples/PowerRoundPaper.lean` proves by the kernel
+the EMPO paper's equation (7) without logarithms at all eight states (`paper_eq7`) and, at the first
+state, the robot's action values (`countAction_s0`) and the power-law policy of equation (5) with
+`β_r = 1` (`powerLawWeight_s0`). Two limits: the paper asks `ζ > 1`, so these results at `ζ = 1` lie
+outside its range; and while the humans follow their joint law the robot's action changes the law of
+the next state at no state of this model, so its two actions have the same value and the policy is
+the even mixture. A round with `ζ = 2` follows. For Checkpoint 3 the review of the definitions, now
+with `PowerCount.countAction` and `PowerCount.powerLawWeight`, and the move to `Examples/` remain.
+
+**Wave 12, S3BG round 3 (25 December 2026): the worked example with a robot policy that solves
+equation (5).** `PowerPolicy.model` (`Trial/Examples/PowerPolicyModel.lean`) is the model of
+`PowerRound.lean` with another transition kernel, in which the robot's action changes the law of the
+next state, at `ζ = 2`, `ξ = η = ρ = β_r = 1` and discounts 1/2, all in the paper's range. Proved in
+`Trial/Examples/PowerPolicy.lean`, by the kernel over ℚ: at every state that is not terminal the
+policy `πr` gives each action its power-law weight (5), with `L` and the capabilities taken under
+`πr` itself (`policy_solves`); the action values, the 48 capabilities, the levels I, P and L at all
+eight states, and equation (7) (`bellman_eq7`). Both examples lie in the Round domain
+(`model_inRoundDomain`, `PowerRound.model_inRoundDomain`), from `model.WF` alone. By hand only: the
+backward recursion has no other solution. Not covered: the level T for one trajectory, the
+trajectory count, `ρ ≠ 1`, `β_r ≠ 1` and the logarithmic quantities. For the user: the parameters,
+chosen without a ruling, and the review of the count-level definitions.
+
+**Wave 12, S3TB round 2 (25 December 2026): the monotone findings on (I6a) are not empty; the same
+finding on the SemiMarkov domain from the level C alone.** The hypotheses of
+`FindingI6aPowerWCMono`, `FindingI6aPowerWCCDtEndMono` and `FindingI6aPowerWCCDtrEndMono` on the
+objects and functions are met together (`I6aMono.exists_tick_hypotheses`), and so are those of
+`FindingI6aPowerSMMono`, `FindingI6aPowerSMCDtEndMono` and `FindingI6aPowerSMCFtEndMono`
+(`I6aMono.exists_sm_hypotheses`; `SafeAgents/Power/Axioms/I6aMonoWitness.lean`): by `levelCEndGAC 1`
+with the sum of `α C^n` over the goals, for every `α > 0` and natural `n ≥ 1`. So the conclusion
+`f x = α x^ζ` fixes neither `α` nor `ζ`. On the timed part of the SemiMarkov domain, as on the Tick
+domain in round 1, the level C read at the end of the event, the sum form with `f` strictly
+increasing and (I6a) force a power (`I6aMonoSM.power_of_levelC`, `I6aMonoSM.lean`), with no
+selection axiom and no named hypothesis. The witness `I6aMono.powSumIP` is a device of the proof,
+not a proposed metric. For the user, as in round 1: (I6a) is read on any two states of a situation
+with proportional capabilities; under a reading that asks for a wait between them these proofs do
+not apply.
+
+**Wave 12, S7A round 2 (25 December 2026): all ten statements of the measurable layer proved.** The
+last three are proved under their names, with the statements unchanged:
+`KernelForm.measurable_linValue` (`Trial/Measurable/ProofsValue.lean`; the measurability of the
+policy and the two bounds are not used, `KernelForm.measurable_linValue_of_rank` is without them),
+`EventGameForm.pathLaw_toKernelForm`, E6 (`ProofsPath.lean`), and `WaitLaw.laplaceWeight_toMeasure`
+(`ProofsLaplace.lean`). `Stated.lean` holds only the definitions of the finite family of laws as
+measures and has no `sorry`. For the user: a new name for that file, and whether the unused
+hypotheses leave the first statement.
+
+**Wave 12, S4A, completed (25 December 2026): `roundTrip_renaming` under its final name.** The
+theorem is `roundTrip_renaming` in `Trial/Resp/EmbedRoundTrip.lean`; the copy with `sorry` has left
+`Trial/Resp/Embed.lean`, and `Trial/Resp/Examples.lean` uses the theorem. No `sorry` is left in
+`Trial/Resp/`. Open in task 4.1: that the unfolding keeps likelihoods and the probabilities of
+reaching a node.
+
+**Wave 12, S4D round 2, completed (25 December 2026): what the swap of two sub-moves covers.** The
+relation `EventGameForm.IsSwapAt` is between two models on the same states, each with its own middle
+states; the first of the two sub-moves is hidden and leads to one middle state for each action; of
+the weights only the product must agree; the correspondence of the policies is a hypothesis. Open in
+task 4.4: that hypothesis derived from the two profiles, any number of hidden sub-moves in any
+order, the whole chain, and the linear metrics.
+
+**Wave 12, S3TK round 4 (25 December 2026): Q1 proved; every named hypothesis is a theorem.**
+`quasiArithRepLottery_holds` (`SafeAgents/Axiomatics/ClassicalProofsLottery.lean`) proves Q1 for
+lotteries: each lottery on an interval `[a, b]` is calibrated against the mixtures of its two ends,
+and the scales of two intervals agree. `quasiArithRepSeq_holds` (`ClassicalProofsSeq.lean`, with
+`ClassicalProofsSeqCount.lean`, `ClassicalProofsSeqStep.lean` and `ClassicalProofsSeqLimit.lean`)
+proves Q1 for sequences, Debreu's additive representation for one interval and at least three
+coordinates, by an elementary argument: a third coordinate makes steps of different coordinates
+comparable, small steps are counted, and the counts, divided by that of a fixed interval, converge
+along an ultrafilter to an additive length, as in the construction of Haar measure. Both use
+`exists_outer_of_le_iff` (`ClassicalProofsOuter.lean`). The definition `InvariantGeneratorScale`
+moved from the trial to the library, beside its proof, statement unchanged. By rule 8a the
+statements keep Q1, Q2 and Q3 as arguments; `SafeAgents/Power/Axioms/UncondQ1.lean` has the main
+theorem of each level without any of them: `firstTheoremGAC_uncond` and
+`smFirstTheoremGACEnd_uncond` (C), `firstTheoremIPRound_uncond` (I), `smFirstTheoremPSum_uncond`
+(P), `smFirstTheoremTEv_uncond` (T) and `smFirstTheoremLEv_uncond` (L). `FirstTheoremIP` is false
+without a hypothesis (`not_firstTheoremIP_uncond`, trial). For the user: whether the arguments are
+now removed everywhere, a mechanical change.
+
+**Wave 12, S5A round 1 (25 December 2026): exact beliefs, tasks 5.1 and 5.2.** The seven statements
+that `Trial/Mind/Belief.lean` had left open, and the three that rested on them, are proved with the
+statements unchanged. The filter theorem: the filter from the start state is the fibre of the
+occupation measure at the readings (`fwd_eq_fibre`, `BeliefOcc.lean`) and the mass of the complete
+histories that show the readings (`fwd_eq_viewMass`, `BeliefPath.lean`, with `occ_eq_pathLaw`). A
+Bayes filter is the belief given the memory (`Filter.exact`), so the normalised filter is the
+posterior given the readings (`Filter.history_exact`, `BeliefExact.lean`); only the rank law and a
+policy on the menus are used, and the memory need not tick. Where the sensor shows the AI player its
+own play, its own policy factors out of the filter (`fwd_factor`), so the posterior does not depend
+on it (`posterior_update`, `BeliefFactor.lean`). With the view as the memory the AI player has
+perfect recall (`perfectRecall_of_recordsView`, `BeliefRecall.lean`). New for task 5.1
+(`BeliefMarkov.lean`, `memAfter` and `pathLawHist` for review): two pasts with the same end and the
+same memory leave the same law of the later moves (`pathLawHist_eq_of_memAfter_eq`), over any
+semiring of weights. No `sorry` is left in the files of task 2.5. For the user: the review of the
+definitions of `Belief.lean` before a move to the library, and whether convention L9 is now
+fixed.
+
+**Wave 12, S5B round 1 (25 December 2026): assistance games, task 5.3.** Both statements that
+`Trial/CIRL/Belief.lean` had left open are proved, unchanged. `beliefValue_eq_mean`
+(`BeliefMean.lean`): if the filter follows the tilted rule, the value of the belief form is the mean
+of the values of the labels over the normalised memory, for non-negative data. `cirlStep_exact`
+(`BeliefPost.lean`): under the posterior rule every memory is a posterior of the label given the
+memory. In the second statement the AI player's movers do not read the memory, so it does not cover
+the game; `cirlStep_exact_rule` does, for every rule of the AI player on its memory (`cirlPolicy`),
+and `cirlStep_exact_of` for every policy with `PlaysLabel` (both definitions for review). The
+example of task 5.3 is the kitchen, for every number of rounds and every rule on beliefs
+(`reduction_all`, `reduction_rounds`, `posterior_rounds`, `KitchenBelief.lean`), so a model meets
+the hypotheses. Question AG3 is untouched: the value is carried by the tilted belief, exactness
+holds for the posterior. Memories are compared as lists: two lists of one measure are two memories.
+For the user: whether the plan cites `cirlStep_exact_rule` for the game. Not begun: the best value
+over rules on histories against a backward induction on (state, tilted belief).
+
+**Wave 12, S4B round 1 (25 December 2026): steerability by behaviour cells, 11 of the 14 open
+statements proved.** All as stated, none disproved (`Trial/Steer/StrategicProps.lean`, with the list
+lemmas in `StrategicLists.lean`): Proposition 2(a) over ℝ, 2(b) (S_r falls in ζ′) with the bounds
+(8), equation (16), Propositions 7(c) and 9(a); `prop9a_setting` no longer rests on an open
+statement. Not needed: `1 ≤ θ` in `prop2b_count` (`prevCount_mul_le_pow`). Open in `Strategic.lean`:
+`prop8a_prod`, `prop7b_transfer`, `prop7b_two`. For the user: `freeRobot K k` never satisfies
+`StratSetting.WF`, since no cell holds at an outcome `ω ≥ k` [by hand], so `prop7b_prod` and
+`prop8a_prod` do not apply to it; the proposal is Proposition 8(a) for non-empty strategies,
+non-negative weights and a positive attainment sum [by hand].
+
+**Wave 12, S4C round 1 (25 December 2026): steerability over prevention goals, 10 of the 14 open
+statements proved.** All as stated: Proposition 3(a) to (e) on the layered model at count level
+and over ℝ, so R_e bounds the steerability from below as the note says (`prop3d_real`); R_0 is the
+number of goals (`prevRec_zero_eq_card`); the exact capability satisfies the note's recursions (11)
+and (12) where the successor does not depend on the robot's action or that action is a function of
+the state (`capExact_eq_capNote`, `capExactGreedy_eq_capGreedy`; question C11). Not needed: `q > 0`
+in `prop3b`, and the restriction on the exponent in `N̂_e ≤ R_e` for integer exponents
+(`goalSum_le_prevRec`). The files are `Trial/Steer/SequentialProp3.lean`, `SequentialCount.lean`,
+`SequentialReal.lean` and `SequentialExact.lean`. Open in `SequentialOpen.lean`: the agreement with
+the image in the core and that the optimum is attained; by hand all four look true.
+
+**Wave 12, S3TD round 2 (25 December 2026): `FindingI6nI2aSM` and `FindingI6nI2aTick` are false.**
+`not_FindingI6nI2aSM` and `not_FindingI6nI2aTick` (`Trial/Power/I6nI2aNot.lean`), as expected by
+hand in round 1. The claims say that (I6n), the reading of (I6) in which the scaling acts on the
+entries below 1 only, conflicts with (I2a); their argument reads the profiles `{1, 1, 0}`, `{1, 0,
+0}` and `{1, 0}`, which they do not ask to be realised. In the counter-model
+(`SafeAgents/Power/Axioms/I6nI2aThin.lean`, `I6nI2aThinModel.lean`) the capability agrees with
+`levelCEndGAC 1` where the profile of the human has the shape `{a, b, …, b}` and is 0 elsewhere, and
+the power is the largest capability; it is a device of the proof, not a proposed metric. The two
+repairs of round 1 are proved and are not met by it: the three profiles as hypotheses, or a
+capability of the power form. So the finding (M7) holds in the repaired forms only. In work: the
+claims `FindingP5aExpSM` and `FindingP5aExpWC`.
+
+**Wave 12, S3BD round 2 (25 December 2026): task 3.3, invariance of all levels under relabelling.**
+Invariance is stated as one candidate axiom per level on the abstract objects, for review. At each
+level above C it follows from the level below and the axiom that names what the level depends on
+((I1a), (P1a), (T1a) or (T1-w), (L1a)); at level C from the form of the first theorem (Round) or
+from (C1c) (SemiMarkov). So every object that meets these axioms is invariant, on the Round domain
+(`roundAxiomRelabel_chain`) and on the timed part of the SemiMarkov domain (`smAxiomRelabel_chain`),
+with states, event types, actions, information states and goal labels renamed; on the general layer
+the paper's GAC and the library's forms of the levels I to L are, with no law of the models asked
+(`paperForms_axiomRelabel`). The count on trees with singleton goals is invariant from (CN1). The
+files are `Trial/Power/Relabel*.lean` and `SafeAgents/Power/RelabelSeq.lean`. For the user: the laws
+and lists correspond entry by entry and in order, and the rank is carried; the invariance of the
+rule family is a property of its own (`RuleFamily.RelabelInvariant`); on the Round domain the humans
+are not permuted; on the SemiMarkov domain times are kept, not shifted, and the levels P, T and L
+have unit weights.
+
+**Wave 12, S3BE round 2 (25 December 2026): task 3.6, power under a policy model of the AI
+players.** The definitions of decision 13 are stated for review in `Trial/Power/PolicyModel*.lean`,
+with the note `notes/phase-b-policy-model.md`: a decision rule is a total single-valued map with a
+tie rule (EM-6); a policy model may read the capability components and the aggregate; capability is
+evaluated under one model for each aim, the aggregate under the model that acts on the path. For ρ =
+1 the joint backward induction has exactly one solution (`jointStaged_existsUnique`, question D10).
+The candidate theorem is proved: if the models under which capability is evaluated read no metric,
+or the capability components only, the rule of least aggregate cost does at least as well at every
+state as every other policy model on the path (`bindingGainsNothing`), also with a possible change
+to another policy (`bindingGainsNothing_change`). It is false if capability is evaluated under the
+policy that acts: on Tree 1 a bound policy has the aggregate cost 1237/950, the rule 47/36
+(`not_bindingGainsNothingActual`); likewise with a possible change
+(`not_bindingGainsNothingChange`). A commitment is a status that restricts the menus: it gains
+nothing if capability is evaluated under the same such models, but it can gain under the adversarial
+basis, because it binds the adversary too (`not_commitmentGainsNothingAdversary`). Open: ρ ≠ 1; AI
+players that do not observe the state (ruling 65); rules with a memory update; the agreement of the
+two forms of the switching basis and with `RoundModel.withSwitch`; that uniqueness fails for a
+set-valued rule is [by hand].
+
+**Wave 12, S3BB round 3 (25 December 2026): task 3.2 (b), real exponents, trees and `2^(I_h) =
+V_h`.** The agreement theorem of round 2 holds over ℝ for every real `ζ > 0`
+(`HumanModel.trajCount_isPowerCountReal`, `Trial/Power/TrajCountReal.lean`). The special case of the
+plan is proved as a statement on the state goals `{s}`: where the waypoints form a tree from the
+start, all volumes on it are 1 and Assumption T holds below the start, the integral of `C({s})^ζ`
+over the state goals is the count (`HumanModel.trajCount_tree`, `…_real`). For a scale factor that
+is not 0 the individual power read from the goal set exists and gives `2^(I_h) = V_h`, on such a
+tree for the state goals and on every finite model for the trajectory goals
+(`HumanModel.two_rpow_individualPower_tree`, `…_trajectory`, `Trial/Power/TrajCountPower.lean`).
+Limits: the closed policy is asked to be a policy for the aim of every state, not only for those of
+positive importance; no model that meets all the tree hypotheses together is checked in Lean. Open:
+the link to `n2Count` and `n2WeightCount` of the Round domain, and with it which of the paper's
+axioms the count satisfies.
+
+**Wave 12, S3TG round 2 (25 December 2026): step (g), G3 on models with durations is complete.**
+Under the premises of round 1 (the compatibility with G1, the shape with `δ > 0` monotone or
+antitone, the split of a wait) the exponent of the shape is the `ζ` of N2, and the count is D-t on
+every model with durations and terminal waits 1 (`firstTheoremCountSMFull`,
+`Trial/Power/CountSMUnique.lean`; for `a = 1` the count with `c(d) = d` and `δ = 1`, if `c` is
+monotone). The premises can be met: for `a ≠ 1` D-t meets them, REC with the wait and (R0) on 𝒟₃
+(`dtCount_axioms`, `CountSMReadings.lean`). The per-state count meets the compatibility and the
+shape and fails the split of a wait and (R0) for all `a`, `ζ` (`not_perStateCount_split`,
+`not_perStateCount_zero`). The premises that carry weight are the shape and the monotony of `δ`. The
+counts are definitions for review (`CountSMCounts.lean`). Open in step (g): G4, and G5 and G6 on
+models and with several robots.
+
+**Wave 12, S3TF round 4 (25 December 2026): the repairs of the goal-coupled split hold.** The weak
+coverage `SMSplitGoal.GoalSplitCoverage` is proved (`SMSplitGoal.goalSplitCoverage`,
+`Trial/Power/SMSplitGoalGac.lean`): on the split of the waits a reach goal has at an old state the
+capability that it has in the original, and at the midpoint of a cut move the one at the destination
+of the move. So all eight repairs of rounds 1 and 2 are theorems without a hypothesis
+(`Trial/Power/SMSplitGoalVerdict.lean`): the exposure and the path claim, for unit weights and for
+any weights, with goals allowed at the new states (`TimedSit.GoalSplitOf`) or not
+(`TimedSit.GoalSplitOfStrict`). The two claims read verbatim stay false. For the user: which of the
+two couplings the text uses, and whether unit weights are asked at all; no verdict depends on
+either.
+
+**Wave 12, S4A, the correctness of the unfolding (25 December 2026): task 4.1 proved in the
+trial.** For a well-formed model and a profile of the closed movers that is a policy, the tree
+`treeView` and the closed model have the same probabilities. The closed model resolves ambiguity per
+history, as the responsibility library does (question B6): `pathLawH`, `HistRes` and `closedLike`
+(`Trial/Resp/UnfoldClosed.lean`), for review; for a resolution per state it is the core's path law
+(`closedLike_const`). Proved: the library's likelihood of every outcome set, for every pure profile
+and every group, is the probability in the closed model under the corresponding resolution
+(`like_treeView`); every resolution of the tree corresponds to one of the model
+(`range_like_treeView`), so the library's least and greatest likelihoods over the resolutions are
+those of the closed model; and the probability of reaching a node of the tree is that of the
+histories which begin with one partial history (`nodeProb_treeView`). The label condition is not
+needed for these statements.
+
+**Wave 12, S4D round 3 (25 December 2026): task 4.4, reorderings of hidden sub-moves.** A reordering
+is a finite chain of swaps of two adjacent sub-moves, stated as a relation between models in play
+(`PlayedForm.IsReordering`, `Trial/Models/ReorderClosure.lean`; ruling 107), for review; it is an
+equivalence. Proved: along it the waypoint chain (one composed kernel per event) and the joint law
+of the first waypoints are the same, and for models whose events are simultaneous moves of a group
+every permutation of the order within the events is a reordering, whatever profile is played, if the
+two orders differ at finitely many states (`GroupEvents.isModelReordering`, `ReorderPerm.lean`).
+Finding: the plan's "linear metrics" is too wide. A linear metric of the library may pay for a
+hidden sub-move, and then the order matters (`PlayedForm.not_LinValueReorderInvariant`,
+`ReorderMetrics.lean`). The invariance holds for the linear metrics that read the model at its
+waypoints only (`EventGameForm.waypointValue`), and so for GAC (`PlayedForm.IsReordering.gac_eq`)
+and for the capability of every goal, waypoint sequences included
+(`PlayedForm.IsModelReordering.capability_eq`, `ReorderGoals.lean`). Not covered: chance between two
+sub-moves, believed joint policies. No invariance is claimed for responsibility (ruling 53).
+
+**Wave 12, S6A round 2 (25 December 2026): task 6.2, the macro model is exact for policies over its
+options.** Task 2.9 had the exactness of the macro model for a linear metric with one option used at
+every coarse state (`linValueRepl_macro`). Now a policy over options is allowed: at each coarse
+decision an option is chosen or drawn and followed until its exit. Its behaviour is a policy of a
+fine form in which the choice of the option is a move and the running option a component of the
+state (`EventGameForm.optionForm`, `MacroSpec.behaviour`, `Trial/Levels/HierarchyOptions.lean`), for
+review. Proved: at every retained state the coarse model with the inputs computed from the fine
+model has the value of this behaviour (`linValueRepl_macro_options`, `HierarchyOptionsExact.lean`),
+for every linear metric, under the rank laws of the two forms and the condition that the inputs,
+which are means over a cell, agree with the fine data at each retained state (`InputsAgree`). That a
+model meets these hypotheses is not checked in Lean. Open: the hypotheses on the example
+`BldgExample`; the form in which the option is drawn at the landing, without an extra move; the
+exact aggregation of the trajectory count and the one-sided bounds of the same task.
+
+**Wave 12, S3TI round 4 (25 December 2026): the coverage domain is closed under the parallel
+product.** `coverageDomain_par` (`SafeAgents/Power/Axioms/FirstIPRelPar.lean`): the parallel product
+of two members of `coverageDomain`, with the product record and the product profile, is a member,
+for a matching of the movers and event times of both components. It is a step of the proof of
+`FirstTheoremIPZRel`, which stays open like its repair `FirstTheoremIPZRelRec`; for the domain of
+the repair the closure is not stated, and the laws of the product record need own movers matched
+with own movers (`HumanModel.par_wf`).
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

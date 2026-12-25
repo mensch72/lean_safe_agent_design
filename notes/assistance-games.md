@@ -203,8 +203,10 @@ def cirlStep [Field K] (own : S.M → Bool) (σ : Γ → StatePolicy S X K) (b :
 
 Its exactness, the statement that on `withLabel` with the world sensor (r perceives the world
 move, not the label) the memory updated by `cirlStep` from the prior satisfies `IsUtilBelief`, is
-`cirlStep_exact` (task 5.3). The independence of r's own policy is task 2.5's `posterior_update`
-(under `SeesOwnPlay`), not restated.
+`cirlStep_exact`, proved since 25 December 2026 (`Trial/CIRL/BeliefPost.lean`). In it r's own moves
+do not read the memory; for the game, where r plays a rule on its memory, the theorem is
+`cirlStep_exact_rule` (same file). The independence of r's own policy is task 2.5's
+`posterior_update` (under `SeesOwnPlay`; proved, `Trial/Mind/BeliefFactor.lean`), not restated.
 
 **Reason.** (a) needs no division and no convention at mass 0: where the restricted occupation
 measure has mass 0 every belief satisfies the identity, so nothing is claimed there (ruling 79;
@@ -413,7 +415,8 @@ records what can be written, what needs a congruence lemma, and what the kernel 
   contribution c̄, factor κ̄ and final value of Section 3.3 (`tiltReward`, `tiltFactor`,
   `tiltFinal`). `memValue θ` is `utilValue` of θ's meaning, pulled back along `Move.forget`, on
   the same form under `memPolicy` (the rule at the own moves, σ θ elsewhere). **The reduction**,
-  `beliefValue_eq_mean` (expected; its general form, with a hidden world, is task 5.3's): if the
+  `beliefValue_eq_mean` (proved since 25 December 2026, `Trial/CIRL/BeliefMean.lean`; its general
+  form, with a hidden world, is task 5.3's): if the
   filter follows the tilted update (`IsTilted F`), then at every state z the value of the belief
   form is the mean of `memValue θ z` over the meaning of the memory; at the start, with the prior
   as the first meaning, this is `Assist.value` for the rule. It is expected to need only
@@ -546,9 +549,9 @@ C1b's joint lists on an observed world. The note of Checkpoint 2 should say so.
 **Verdict (phase 2).** L1 holds for task 2.4's setting: none of F1 to F4 is met.
 
 - **F1, not met.** Every statement of Section 6 that the trial needs is written for C1a (and C0)
-  and proved, except the two left `sorry`: `beliefValue_eq_mean`, with kernel instances at every
-  state reachable in one round (C1a under both rules, C1b under `tiltRule`), and `cirlStep_exact`
-  (task 5.3). `utilValue_eq_pathLaw` is now proved for commutative scalars. For C1b `IsTilted` and
+  and proved; the last two, `beliefValue_eq_mean` (with kernel instances at every state reachable
+  in one round, C1a under both rules, C1b under `tiltRule`) and `cirlStep_exact`, since 25 December
+  2026 (task 5.3). `utilValue_eq_pathLaw` is proved for commutative scalars. For C1b `IsTilted` and
   `RespectsMeaning` are false (kernel counterexamples): its update reads the world component of the
   joint list, which its meaning forgets. F1 asks for a failure with C1a and C1b.
 - **F2, not met.** Two congruence lemmas, for one operation (`linValue`), neither needing a law of
@@ -822,12 +825,12 @@ either needs `DecidableEq` of the states):
 | `utilValue_eq_pathLaw` | Utility | proved for `CommSemiring` (task 5.2) | Section 3.2 |
 | `withLabel_hypFixed`, `withLabel_wf` | Utility | expected (`augment_wf`) | Section 1.1 |
 | `labelValue_withLabel`, `value_atPrior` | Utility | expected | Section 3.3 |
-| `cirlStep_exact` | Belief | task 5.3, `sorry` | Section 2 |
+| `cirlStep_exact` | BeliefPost | proved (task 5.3, 25 December 2026) | Section 2 |
 | `beliefForm_wf`, `beliefPolicy_onMenu` | Belief | expected (`augment_wf`) | Section 4.2 |
 | `histFilter_isTilted`, `tiltFilter_isTilted`, `jointFilter_isTilted` | Belief | expected (the last for non-negative data) | L1, F1 |
 | `RespectsMeaning` for C0, C1a, C1b | Belief | expected (reported, not counted) | L1, F2 |
 | `memValue_congr`, `beliefValue_congr` | Belief | expected (induction on the rank) | L1, F2 |
-| `beliefValue_eq_mean` | Belief | expected; else `sorry`, with kernel instances | L1, F1 |
+| `beliefValue_eq_mean` | BeliefMean | proved (25 December 2026), with kernel instances | L1, F1 |
 | `tiltMemRule_onMenu`, `routeA_eq_routeM` | Belief | expected, under `DrawKeeps` | L3 |
 | measFilter's statements | Belief | written; `IsTilted` expected; not evaluated | L1, C2 |
 | the four statements for every n (Section 5.2) | Kitchen | expected, by hand | L3 |
@@ -843,14 +846,14 @@ fails is reported with its counterexample, not weakened silently.
 |---|---|
 | `utilValue_eq`, `utilValue_ofReach`, `utilWeight_unitWeight` | proved (the last with a bound 1 on the discount of the pieces) |
 | `utilValue_eq_pathLaw` | proved for `CommSemiring` (task 5.2) |
-| `cirlStep_exact` | `sorry` (task 5.3) |
+| `cirlStep_exact` | proved since (`BeliefPost.lean`), with `cirlStep_exact_rule` for rules on the memory |
 | `withLabel_hypFixed`, `withLabel_wf`, `labelValue_withLabel`, `value_atPrior` | proved |
 | `beliefForm_wf`, `beliefPolicy_onMenu`, `memPolicy_onMenu` | proved |
 | `histFilter_isTilted`, `tiltFilter_isTilted`, `measFilter_isTilted` | proved |
 | `jointFilter_isTilted` | false (`jointFilter_not_isTilted`); along the reachable states, kernel (`jointFilter_tilted_reach`) |
 | `RespectsMeaning` | C0, C1a, C2 from `respectsMeaning_of_isTilted`; C1b false (`jointFilter_not_respectsMeaning`) |
 | `memValue_congr`, `beliefValue_congr` | proved, 39 and 67 lines |
-| `beliefValue_eq_mean` | `sorry`; kernel instances at every state of one round (`reduction_C1a_tilt`, `reduction_C1a_plain`, `reduction_C1b_tilt`) |
+| `beliefValue_eq_mean` | proved since (`BeliefMean.lean`); kernel instances at every state of one round (`reduction_C1a_tilt`, `reduction_C1a_plain`, `reduction_C1b_tilt`) |
 | `tiltMemRule_onMenu`, `routeA_eq_routeM` | proved under `DrawKeeps`, with the clamp onto `mems` (D, D) |
 | the four statements for every n | `cond_onMenu`, `reward_eq_zero` (B), `lik_eq` (corrected), `invM_step` |
 | checks 1 to 6 | 1: `wf`, by hand for every n; 2 to 5: kernel, n = 1; 6: in part, outside the build (Section 4.4) |
@@ -916,7 +919,8 @@ share, and evaluates the options it can.
 
 ## 8. What is not in this step
 
-The proof of `cirlStep_exact` (task 5.3); the measurable reading of the expected discounted sum
+The proof of `cirlStep_exact` (task 5.3; done on 25 December 2026); the measurable reading of the
+expected discounted sum
 (task 2.11); optimal decision rules and the
 process of the AI player over joint beliefs when part of the world is hidden (task 5.3);
 models of the human's reasoning about the AI player (pedagogic or noisily rational behaviour),
@@ -999,15 +1003,16 @@ Both rules are candidate updating rules of the AI player (ruling 54); neither is
   (`histFilter`, `tiltFilter`, `jointFilter`); C0 and C1a are `IsTilted`, C1b only along the
   states it reaches (kernel, one round; phase 2: Section 9, finding 7). It goes with **the value
   from the start**: the value of the belief form under the tilted belief is the mean, over the
-  meaning of the memory, of the per-label values (`beliefValue_eq_mean`, a statement with kernel
-  instances for one round), so a rule that is best for this value at the start stays best later
+  meaning of the memory, of the per-label values (`beliefValue_eq_mean`, proved,
+  `Trial/CIRL/BeliefMean.lean`), so a rule that is best for this value at the start stays best later
   (time-consistent).
 - **The posterior rule** `cirlStep` (Section 2): reweight by the likelihood only, then normalise;
   the conditional probability of the label given what r has perceived (`IsUtilBelief`,
-  `cirlStep_exact`). Its carrier is `postFilter` (a `FinDist` in the shape of the prior). It goes
-  with **the value from each state**: at a state z with the posterior b, the mean over b of the
-  per-label values from z (`meanValue`). Where the labels discount differently a rule that
-  maximises this at every state is not time-consistent (Section 3.3; the example, Section 6.4).
+  `cirlStep_exact`, `cirlStep_exact_rule`, proved). Its carrier is `postFilter` (a `FinDist` in the
+  shape of the prior). It goes with **the value from each state**: at a state z with the posterior
+  b, the mean over b of the per-label values from z (`meanValue`). Where the labels discount
+  differently a rule that maximises this at every state is not time-consistent (Section 3.3; the
+  example, Section 6.4).
 
 The decision rules of the example are `tiltRule` (reads the tilted belief) and `plainRule` (reads
 the posterior); both are candidates. Which result of plan task 5.3 uses which rule is the plan's

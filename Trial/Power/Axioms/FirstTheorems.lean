@@ -58,9 +58,9 @@ namespace SafeAgents
 separability, (I5) convexity, (I6) the power form, (I7) the logarithm.  The same claim with other
 readings is another statement.
 
-Status (by hand; `notes/phase-a-gac-ip.md`, Section 4; `Findings.lean`): on the Round domain none of
-the four parts is a theorem as it stands; since the three statements it assumes are true (the checks
-of 14 December 2026), it is false.  The capabilities that occur are `[0, γ_C] ∪ {1}` with `γ_C < 1`,
+Status (`notes/phase-a-gac-ip.md`, Section 4; `Findings.lean`): false (`not_firstTheoremIP_uncond`,
+proved in Lean).  On the Round domain the first three of the four parts fail; the fourth holds
+emptily.  The capabilities that occur are `[0, γ_C] ∪ {1}` with `γ_C < 1`,
 and for every `C` with (C1a) to (C6a) the lexicographic power `k(m) + S(m) / (1 + S(m))` of the
 profile `m` (`k(m)` its number of entries 1, `S(m)` the sum of the squares of its other entries)
 satisfies (I1a) to (I6a) and is not separable.  So the first part fails, and with it the second and
