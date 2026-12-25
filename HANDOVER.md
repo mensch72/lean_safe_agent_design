@@ -3,7 +3,7 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 22:47 UTC)
+## Resume here (25 December 2026, 23:03 UTC)
 
 - **State.** `main` is at merge batch 47 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
@@ -24,7 +24,9 @@ Keep this file current: update it whenever the state changes, and push.
   count of goals across a hand-over and the compound hierarchy as a family of models
   (`Trial/Levels/Family{Count,CountValue,Compound,CompoundCount,Data,Examples}*.lean`; folder
   `drafts/task-s6a/`). The main session works on the goal-free axioms for several persons
-  (`notes/goal-free.md`, Section 16) and has brought the private paper draft up to batch 47.
+  (`notes/goal-free.md`, Section 16): five files are written in the main checkout and checked
+  (`Trial/GoalFree/{People,PeopleForm,PeopleMetrics,Veil,CommonLot}.lean`, backup in
+  `drafts/task-klyubin/wip/`); next are power over time, the note and the registers, then batch 48.
 - **Next, in this order.** (1) Review and merge the rounds of S3TJ and S6E (batch 48). (2) The
   goal-free axioms for several persons and over time: power of all and long-term power on outlooks.
   (3) The second round of task 6.6 (entities as players: variant 3 in the second step, variant 0 for
