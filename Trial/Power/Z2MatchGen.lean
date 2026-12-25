@@ -53,8 +53,9 @@ def AxiomP8ZGenFaithful {K : Type} [Field K] [LinearOrder K] (P : PPObject K) (�
 capability, on the coverage domain with the laws of the record and exact waits.  In the pair of the
 proof the first component has the goals `{hit}`, reached surely after one unit of time, and "every
 state"; the second has the goal "every state" and stops inside its event of duration 0, the one
-condition of `ParFaithful` that fails [by hand].  The product stops there too, so its power is 0, as
-that of the second component, while that of the first is `λ ld (e^(−ω ζ) + 1) > 0`.
+condition of `ParFaithful` that fails (`cutPair_parFaithful_except_ends₂`,
+`Trial/Power/Z2MatchGenMore.lean`).  The product stops there too, so its power is 0, as that of the
+second component, while that of the first is `λ ld (e^(−ω ζ) + 1) > 0`.
 
 * `ω`: the rate of discount
 * `lam`, `ζ`: the factor and the exponent (implicit)

@@ -105,7 +105,9 @@ first theorem, is false, and their versions with (CD-tr) follow.
 `findingI6aPowerWCCDtEndMono`). The claims on (I7-Z), (P5a) and (P8-Z) stay open.
 *Status (25 December 2026):* they are proved. The four on (P5a) at the end of the event are proved
 (`Trial/Power/P5aExpClaims.lean`); the eight on (Z2) and (P8-Z) hold only emptily
-(`Trial/Power/Z2EmptyEnd.lean`). So none of the claims of this paragraph is open.
+(`Trial/Power/Z2EmptyEnd.lean`). With (I7-Zm), (P8-Zm) and `f ≥ 0` seven of the eight hold with
+content (`Trial/Power/Z2MatchEnd*.lean`), and the eighth, `TickZ2CDtEndMatch`, is false
+(`not_tickZ2CDtEndMatch`). So none of the claims of this paragraph is open.
 Wave 11 (18 December 2026, S3SF): of the ten statements on the operations,
 `TickModel.delay_sureWait` and `SemiMarkovModel.delay_sureWait` are proved as stated (the clock `hc`
 is not needed). On the old states a delay, a risk of failure and the two copies of `shiftCopy`
@@ -275,9 +277,9 @@ SemiMarkov domain (`SMZ2` had Q3 already), Q1 on the Tick domain (`TickZ2` keeps
 - Tick: `FindingI6aPowerWCCDt`, `TickZ2CDt`, `FindingP5aExpWCCDt`, `TickP8ZCDt`; beside them
   the same with (CD-tr) (ruling 104, Section 7, suffix `CDtr`). As stated they hold emptily
   (`tickZ2CDt`, …); for their versions at the end of the event see the status at the top. Of these
-  `TickZ2CDtEnd` is expected to fail [a sketch]: with `C = ψ(c)`, `I = λ ld ∑ (ψ⁻¹ C)^ζ` meets
-  (I7-Z) at the pairs (the values `c`
-  multiply there), while the conclusion asks `λ' ld ∑ C^ζ'`.
+  the claim `TickZ2CDtEnd` with (I7-Zm) and `f ≥ 0`, `TickZ2CDtEndMatch`, is false
+  (`not_tickZ2CDtEndMatch`): with `C = ψ(c)`, `I = ld ∑ (ψ⁻¹ C)^8` meets its hypotheses (the values
+  `c` multiply at the pairs), while its conclusion would give `C` the power form.
 
 ## 6. Points for the user
 

@@ -589,7 +589,15 @@ import Trial.Power.WholeMetricTop
 import Trial.Power.Z2Empty
 import Trial.Power.Z2EmptyEnd
 import Trial.Power.Z2Match
+import Trial.Power.Z2MatchEnd
+import Trial.Power.Z2MatchEndMap
+import Trial.Power.Z2MatchEndMean
+import Trial.Power.Z2MatchEndModel
+import Trial.Power.Z2MatchEndNot
+import Trial.Power.Z2MatchEndRescale
+import Trial.Power.Z2MatchEndStrict
 import Trial.Power.Z2MatchGen
+import Trial.Power.Z2MatchGenMore
 import Trial.Power.Z2MatchModel
 import Trial.Power.Z2MatchProof
 import Trial.Resp.Apply

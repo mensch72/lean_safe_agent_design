@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 23:13 UTC)
+## Resume here (25 December 2026, 23:19 UTC)
 
-- **State.** `main` is at merge batch 48 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 49 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have a first round; of Stage 4 task
@@ -17,26 +17,23 @@ Keep this file current: update it whenever the state changes, and push.
   humans, in the reading that the note's metrics are more likely to meet), 121 (the comparison with
   metrics of channel capacity), 122 (its entropy-regularised version). No question to the user is
   open that holds work up.
-- **Running**, at most three agents at a time. Two since 22:49 UTC (private briefs `end-claims.md`,
-  `families-2.md`): S3TJ states the eight claims with the steps read at the end of the event with
-  the repaired axioms (I7-Zm), (P8-Zm) and settles them (`Trial/Power/Z2MatchGenMore.lean`,
-  `Z2MatchEnd*.lean`; folder `drafts/task-s3ti/`); S6E works on the second round of task 6.1, the
-  count of goals across a hand-over and the compound hierarchy as a family of models
-  (`Trial/Levels/Family{Count,CountValue,Compound,CompoundCount,Data,Examples}*.lean`; folder
-  `drafts/task-s6a/`). The main session carries the new results into the private paper draft
-  (`drafts/paper-power/`). The helper sessions A and B are idle. After a usage limit the container
-  is new: the hourly scheduled task "Wave 12 watchdog" (minute 3) starts the main session again; it
-  is to follow the minute of the resets if that moves.
-- **Next, in this order.** (1) Review and merge the rounds of S3TJ and S6E (batch 49). (2) The
-  private paper draft: a part on several persons and on power over time without goals. (3) The
-  second round of task 6.6 (entities as players: variant 3 in the second step, variant 0 for any
-  refinement of information). (4) The open points of `notes/constrained-rules.md` and of
+- **Running**, at most three agents at a time. One since 22:49 UTC (private brief `families-2.md`):
+  S6E works on the second round of task 6.1, the count of goals across a hand-over and the compound
+  hierarchy as a family of models (`Trial/Levels/Family{Count,Compound}*.lean`; folder
+  `drafts/task-s6a/`). The main session works on the axioms without goals for infinitely many plans
+  and outcomes (`Trial/GoalFree/`; plan task 3.8 (h)). The private paper draft
+  (`drafts/paper-power/`) holds the results up to batch 48. The helper sessions A and B are idle.
+  After a usage limit the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3)
+  starts the main session again; it is to follow the minute of the resets if that moves.
+- **Next, in this order.** (1) Review and merge the round of S6E (batch 50). (2) Infinitely many
+  plans or outcomes, then random delays of an outcome, without goals (`notes/goal-free.md`, Section
+  17). (3) The second round of task 6.6 (entities as players: variant 3 in the second step, variant
+  0 for any refinement of information). (4) The open points of `notes/constrained-rules.md` and of
   `notes/weighted-metric.md`, Section 8. (5) The rest of task 3.10 (b): the capabilities of
-  `RevealingGoals/` against the project's. (6) Random delays of an outcome, and infinitely many
-  plans or outcomes (`notes/goal-free.md`, Section 17). Without an owner: task 3.9; the open points
-  of the pool (`notes/axiom-pool.md`, Section 9), of `drafts/task-births/REPORT.md` and of S9A; the
-  points under "What is left" in the notes of the Checkpoints 6 to 9. An objection of the user to a
-  row of `notes/definitions-settled.md` reopens its definition (ruling 117).
+  `RevealingGoals/` against the project's. Without an owner: task 3.9; the open points of the pool
+  (`notes/axiom-pool.md`, Section 9), of `drafts/task-births/REPORT.md` and of S9A; the points under
+  "What is left" in the notes of the Checkpoints 6 to 9. An objection of the user to a row of
+  `notes/definitions-settled.md` reopens its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -73,7 +70,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 48 below.
+  of the merge batches 1 to 49 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -826,6 +823,14 @@ Keep this file current: update it whenever the state changes, and push.
   chance for one human and inequality between humans alike excludes "no compensation"
   (`not_veil_of_noComp`); a lot that everybody sees is no gain on average for all if it is none for
   one human (`peoplePower_lotNoGain`). Private: `drafts/task-klyubin/`.
+- **Merge batch 49 (25 December, GATE-OK at 23:19 UTC): the eight claims at the end of the event
+  with (I7-Zm) and (P8-Zm).** `Trial/Power/Z2MatchEnd*.lean`, `Z2MatchGenMore.lean` (S3TJ, reviewed
+  by the main session). Seven of the eight are proved, and for all `λ > 0`, `ζ > 1` a model meets
+  all their hypotheses; `TickZ2CDtEndMatch`, formula (2) from (CD-t) on the Tick domain, is false
+  (`not_tickZ2CDtEndMatch`), and formula (2) holds there for a changed capability
+  (`exists_rescaled_paperForm`). `P = μ I` needs neither the power form nor (I7-Zm)
+  (`linear_of_axiomP8ZMatch_mean`). (P8-Zm) and (P8-Zf) are strictly weaker than (P8-Z). With this
+  no claim of task 3.8 on (Z2) and (P8-Z) is open. Private: `drafts/task-s3ti/`.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

@@ -565,7 +565,11 @@ proved (`Z2Gadget.logPowTick_of_addsAtPairs`). These variants are stated as (I7-
 (`AxiomI7ZMatch`, `AxiomP8ZMatch`, `Trial/Power/Z2Match.lean`); with them the claims are proved, and
 not only emptily (`tickZ2MatchNonneg`, `tickP8ZMatch`; a power that meets all hypotheses:
 `z2MatchNonneg_hypotheses`, `p8ZMatch_hypotheses`). The condition f ≥ 0 on [0, 1] cannot be dropped
-(`not_tickZ2Match`).
+(`not_tickZ2Match`). With the steps read at the end of the event the claims hold with (CD-tr)
+(`tickZ2CDtrEndMatch`, `tickP8ZCDtrEndMatch`). (CD-t) does not give the power form of C there: P =
+μI still follows (`tickP8ZCDtEndMatch`), but formula (2) does not (`not_tickZ2CDtEndMatch`). It
+then holds for a changed capability H(C), with H continuous and strictly increasing
+(`exists_rescaled_paperForm`).
 
 - **(M13)** [proved in Lean: `parA_decided_cap_of_carrier`]. *(PE2) holds on the Tick domain, if
   every play of both components ends with a waypoint move* (without this it fails,
@@ -599,10 +603,11 @@ not only emptily (`tickZ2MatchNonneg`, `tickP8ZMatch`; a power that meets all hy
   The proof uses p < 1 only, so it does not depend on the reading of (C3) for an event of duration
   0 into a goal. The products Z_p stay in the domain under WC: the pair g¹ × (all states of Γ²) has
   the capability C^{g¹} at every state of the product.
-- **(P8-Z)** carries over [by hand]: with one human, I(r²) = λ ld(1 + p^ζ) fills (0, λ) and I(s¹)
-  fills [0, ∞) at the states of the proviso (under WC the whole line), so the function Ψ with
-  P = Ψ(I) is additive and P = μI. Under WC, I takes every real value, so this fixes Ψ on the whole
-  line, where under coverage the values below 0 were not reached.
+- **(P8-Z)** carries over [proved in Lean with (P8-Zm): `linear_of_axiomP8ZMatch`; without the
+  power form of C: `linear_of_axiomP8ZMatch_mean`]: with one human, I(r²) = λ ld(1 + p^ζ) fills (0,
+  λ) and I(s¹) fills [0, ∞) at the states of the proviso (under WC the whole line), so the function
+  Ψ with P = Ψ(I) is additive and P = μI. Under WC, I takes every real value, so this fixes Ψ on
+  the whole line, where under coverage the values below 0 were not reached.
 
 ### 3.7 Goal persistence (ruling 59 (b))
 

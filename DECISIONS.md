@@ -4742,7 +4742,19 @@ on formula (2) are false, by `λ < 0 < ζ < 1` (`not_tickZ2Match`, `not_smZ2Matc
 layer (I7-Z) and (P8-Z) have the same gap: formula (2) with the EMPO paper's capability does not
 meet them (`not_axiomZGen_powIP`, `Z2MatchGen.lean`); the variants there are `AxiomI7ZGenFaithful`
 and, new, `AxiomP8ZGenFaithful`. The variants speak of players for one human each, as (P8-Z) does.
-Open: the eight claims at the end of the event with the variants.
+
+**Wave 12, S3TJ (25 December 2026): the eight claims at the end of the event with (I7-Zm) and
+(P8-Zm).** Seven are proved, and for all `λ > 0`, `ζ > 1` a model meets all their hypotheses
+(`Trial/Power/Z2MatchEnd.lean`, `Z2MatchEndMean.lean`, `Z2MatchEndModel.lean`). Formula (2) from
+(CD-t) on the Tick domain is false (`not_tickZ2CDtEndMatch`): for `C = ψ(E e^(−τ))` with the
+log-periodic `ψ`, `I = ld ∑ (E e^(−τ))^8` meets all hypotheses. Under them formula (2) holds for
+`C` exactly if `C` has the power form (`tickIPPaperForm_iff_tickGACPowForm`), and always for a
+changed capability `H(C)` that has the power form and the factors of `C` at sure waits
+(`exists_rescaled_paperForm`). So on this domain two statements stand side by side: formula (2)
+with (CD-tr), and formula (2) for `H(C)` with (CD-t). (P8-Zm) gives `P = μ I` on the Tick domain
+without the power form, (I7-Zm) or a selection axiom (`linear_of_axiomP8ZMatch_mean`). (P8-Zm) and
+(P8-Zf) are strictly weaker than (P8-Z) (`axiomP8ZMatch_and_not_axiomP8Z_sumOfIP`,
+`exists_axiomP8ZGenFaithful_not_axiomP8ZGen`).
 
 **Wave 12, S10B round 1 (25 December 2026): rulings 90 and 118 on whole models, and the form of the
 rule.** On a whole Round model each of six versions of the reference is followed by exactly one

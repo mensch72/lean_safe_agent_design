@@ -108,6 +108,7 @@ lists it here.
 | (I7-Zr), (I7-Sr) | The axioms on adding a second process are asked only of people who count in both processes. | Asked of everyone, no object meets the hypotheses of the theorem built on them (`FirstTheoremIPZ` holds emptily). |
 | `ParFaithful` | What the joint model does not read from a part is fixed by what it reads. | A named hypothesis. |
 | (I7-Zm), (P8-Zm), `ParMatchAt` | The axioms on adding a process that is decided at once are asked only of pairs of processes in which the capabilities multiply: movers and counted humans are matched, and every play of both ends with a waypoint move. | (I7-Z), (P8-Z) ask it of all pairs; then no power meets them together with (I5a). |
+| `mapGAC`, `TickWaitFactors` | A capability changed by a function: the value `ψ(C)` everywhere, with the discount rule of `C`. The factors by which sure waits multiply a capability, given as a function of their duration. | (CD-t) says that such factors exist; the theorem on a changed capability has to name them, because the changed capability keeps them. |
 | `ExactWaits` | Every wait takes a sure time. | A named hypothesis; random waits are left out there. |
 
 ## 10. The setting of the EMPO paper
