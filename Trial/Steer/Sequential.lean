@@ -21,7 +21,7 @@ the core and in the other trial files.
   `prevCap`, `prevCapOpt` with `prevCap_eq`, `prevCapOpt_eq`, `prevCap_le_prevCapOpt` (proved);
   `prevFamily`, `prevCapRecord`; `goalsUpTo` with `goalsUpTo_length` (proved); `steerCountAt`,
   `steerAt`, `steerGivenAt`, `fleetSteerAt`; `Layered`.  The attainment statement
-  `prevCapOpt_attained` (D11) is in `Trial/Steer/SequentialOpen.lean`, with `sorry`.
+  `prevCapOpt_attained` (D11) is proved in `Trial/Steer/SequentialAttain.lean`.
 * **The note's model as a type** (§3.4).  `LayeredModel` with `WF`, `succ`, `avoid`, `prevCap` (9),
   `IsGreedy`, `sig`, `sigTilde` (10), `capNote` (11), `capGreedy` (12), `capExact`,
   `capExactGreedy`, `SuccIndepRobot`, `RobotDeterministic`, `goalSum`, `prevKernel`, `prevRec`,

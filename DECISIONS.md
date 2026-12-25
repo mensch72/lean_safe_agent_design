@@ -4495,6 +4495,15 @@ the value differs, 13/6 against 8/3 in an example (`not_aggregateOnFlaggedModel`
 (`not_aggregateGivesRhoTwo`). For the user: is the change meant to be on the path of L, too. Open: a
 recursion for `ρ ≠ 1`; policies on information states.
 
+**Wave 12, S4C round 2 (25 December 2026): task 4.5 (B), steerability in the sequential setting,
+complete.** The last statements are proved with their text unchanged, and `SequentialOpen.lean` is
+deleted. On the image of the layered model in the core, the optimal prevention capability is
+`capExact` (`prevCapOpt_toGame`), the greedy family of the note has the value `capExactGreedy`
+(`prevCap_toGame_greedy`), and the product along the worst path agrees (`worstPath_toGame`). The
+optimum is attained by policies that read what the overseer can observe (`prevCapOpt_attained`,
+question D11), by one family for all prevention goals at once (`autoOpt_attained`). With S4B this
+completes the narrow scope of task 4.5: all 28 statements are proved.
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

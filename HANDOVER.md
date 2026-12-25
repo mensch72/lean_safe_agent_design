@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 07:40 UTC)
+## Resume here (25 December 2026, 07:49 UTC)
 
-- **State.** `main` is at merge batch 13 of wave 12 (GATE-OK, standard axioms only). Stage 3 stands
+- **State.** `main` is at merge batch 14 of wave 12 (GATE-OK, standard axioms only). Stage 3 stands
   at Checkpoint 3: the note is `checkpoints/CHECKPOINT-3.md`. **It waits for one decision of the
   user: the freeze of decision 1** (Section 4 of the note). Until then decision 1 is a hypothesis
   of Stage 4, and nothing else waits.
@@ -14,9 +14,8 @@ Keep this file current: update it whenever the state changes, and push.
   the evidence tags of the published note on the power metric. The helper sessions A and B have
   finished their lists and are idle.
 - **Next, in this order.** The corrections of the audit. Then, as usage allows: S3TA (level T per
-  instant: `SMFirstTheoremTInst`, `SMFirstTheoremTInstEnd`), S4C (the four statements left in
-  `Trial/Steer/SequentialOpen.lean`), S4B part C (values ≤ 0, independence of the axioms), the
-  repaired claims with (I7-Z) and (P8-Z). Without an owner: tasks 3.9, 4.6 to 4.8, 5.5, 5.6, Stage 8.
+  instant: `SMFirstTheoremTInst`, `SMFirstTheoremTInstEnd`), S4B part C (values ≤ 0, independence
+  of the axioms), the repaired claims with (I7-Z) and (P8-Z). Without an owner: tasks 3.9, 4.6 to 4.8, 5.5, 5.6, Stage 8.
 - **How the work is organised.** All work goes to `main` (ruling 114); the public branch
   `ccr-bf0cd22b-nf1891` is kept at the same commit. Agents work with uncommitted files in the main
   checkout and never commit; the main session collects their files in a second worktree, runs the
@@ -39,7 +38,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 13 below.
+  of the merge batches 1 to 14 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -502,6 +501,15 @@ Keep this file current: update it whenever the state changes, and push.
   - **For the user's review (plan rule 37):** whether a harmful change is also on the path of L;
     `RoundModel.powerData`, `RoundModel.switchingValue`, `RoundModel.CarriesLevels`,
     `RoundModel.paperIPOf`, `RoundModel.paperPPOf`.
+- **Merge batch 14 (25 December, GATE-OK at 07:49 UTC): task 4.5, steerability, complete in its
+  narrow scope.** S4C, round 2 (`Trial/Steer/Sequential{Image,Worst,Attain}.lean`): the last
+  statements are proved with their text unchanged, so all 28 are. On the image of the layered
+  model in the core the optimal prevention capability is `capExact` (`prevCapOpt_toGame`), the
+  greedy family of the note has the value `capExactGreedy` (`prevCap_toGame_greedy`), and the
+  product along the worst path agrees (`worstPath_toGame`). The optimum is attained by policies
+  that read what the overseer can observe (`prevCapOpt_attained`, question D11), by one family
+  for all prevention goals at once (`autoOpt_attained`). `SequentialOpen.lean` is deleted; the
+  only `sorry` left in the trial is in `GameTheoryBridge.lean` (task 3.9).
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

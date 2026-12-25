@@ -611,7 +611,7 @@ disproved. Part (A), `Trial/Steer/StrategicProps.lean`: Propositions 2(a), 2(b) 
 `SequentialReal.lean`, `SequentialExact.lean`: Proposition 3(a) to (e), with the lower bound (14) on
 the steerability, R_0 = |G|, and the agreement of the recursions (11) and (12) with the exact
 capability under the hypotheses `SuccIndepRobot` or `RobotDeterministic`; open: the agreement with
-the image in the core and `prevCapOpt_attained` (`SequentialOpen.lean`). `freeRobot K k` never
+the image in the core and `prevCapOpt_attained` (both settled since, see below). `freeRobot K k` never
 satisfies `StratSetting.WF`, so `prop7b_prod` and `prop8a_prod` do not apply to it [by hand: no cell
 holds at an outcome `ω ≥ k`].
 
@@ -624,6 +624,12 @@ factor, is characterised by six axioms over all reals (`fleetSumForm_iff`, `flee
 that the six axioms are independent [by hand]; the case of values at most 0, which is that of the
 standard S_r, where the same axioms do not fix F [by hand]. Not yet stated: Propositions 8(b),
 8(c) and the prevention counterparts.
+
+*Status (25 December 2026, part (B) complete).* The agreement with the image in the core is proved
+(`Trial/Steer/SequentialImage.lean`, `SequentialWorst.lean`), and so is `prevCapOpt_attained`
+(`SequentialAttain.lean`): policies that read what the overseer observes attain the optimal
+prevention capability, one family for all goals at once (`autoOpt_attained`). So all 28 statements
+of the narrow scope of task 4.5 are proved.
 
 Findings for the note of Checkpoint 2, beyond Section 8:
 

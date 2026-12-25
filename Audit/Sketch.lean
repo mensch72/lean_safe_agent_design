@@ -323,12 +323,15 @@ import Trial.Resp.UnfoldProfile
 import Trial.Resp.UnfoldReach
 import Trial.Resp.UnfoldRes
 import Trial.Steer.Sequential
+import Trial.Steer.SequentialAttain
 import Trial.Steer.SequentialAux
 import Trial.Steer.SequentialBounds
 import Trial.Steer.SequentialCount
 import Trial.Steer.SequentialExact
+import Trial.Steer.SequentialImage
 import Trial.Steer.SequentialProp3
 import Trial.Steer.SequentialReal
+import Trial.Steer.SequentialWorst
 import Trial.Steer.Strategic
 import Trial.Steer.StrategicFleetAxioms
 import Trial.Steer.StrategicFleetNec
