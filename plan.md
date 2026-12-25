@@ -2701,9 +2701,11 @@ the text before it where the two differ. Rulings cited as "ruling n" are those o
 that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1.6).
 
 1. **Waypoints** (decided). Events are waypoints; sub-moves never are; other agents' events count as
-   waypoints for every human, as in the trajectory-power note. *Freeze postponed at Checkpoint 1
-   (the user, 3 December 2026): to Stage 3, after the count has been characterised from axioms
-   (decision 15); question B4.*
+   waypoints for every human, as in the trajectory-power note. *Frozen at Checkpoint 3 (the user,
+   25 December 2026; ruling 116) for goals whose steps are single states, on the domains on which
+   axioms force it (`checkpoints/CHECKPOINT-3.md`, Section 4); elsewhere a hypothesis that is
+   named where it is used. The freeze had been postponed at Checkpoint 1 until the count has been
+   characterised from axioms (decision 15; question B4).*
 
    Sub-moves are not waypoints, but histories record the actions taken in them, and a goal may refer
    to these actions (decision 10).
@@ -5185,12 +5187,12 @@ and 3.11 are not criteria (for task 3.9: question A2, answered).
 State of Phase B (25 December 2026): tasks 3.1 and 3.3 are proved. Task 3.6 is proved for ρ = 1,
 with the harmful policy model as the switching basis, which agrees with that of the Round domain in
 its form, in the law of a round and in the values (at the level L along the planned path). Task
-3.2 (b) is proved,
-with the verdicts on (I1) to (I7) for the power of the trajectory count (definitions for review);
-LP on the general layer is open. No file of `SafeAgents/Core` has changed since 15 December 2026.
-The definitions that stand in the trial wait for the user's review. The claims audit is done in its
-three parts and the corrections are made; the note of Checkpoint 3 is written
-(`checkpoints/CHECKPOINT-3.md`), with the freeze of decision 1 left to the user.
+3.2 (b) is proved, with the verdicts on (I1) to (I7) for the power of the trajectory count
+(definitions for review); LP on the general layer is open. No file of `SafeAgents/Core` has changed
+since 15 December 2026. The definitions that stand in the trial wait for the user's review. The
+claims audit is done and corrected in four passes, but for `notes/goals.md`; the note of Checkpoint
+3 is written (`checkpoints/CHECKPOINT-3.md`); decision 1 is frozen on the domains that the theorems
+cover (ruling 116).
 State of the worked example (25 December 2026): `Trial/Examples/PowerRound.lean` and
 `PowerPolicyModel.lean` have two models of the Round domain over ℚ with two humans, one robot and
 three rounds; that they lie in the domain is proved (`model_wf`, `model_inRoundDomain`). On the
@@ -5208,7 +5210,7 @@ different kinds within one model are now covered in the trial (`firstTheoremCoun
 `firstTheoremCountKinds`; definitions for review). Not covered: robots that act one after the
 other; kinds together with weights, random waits or partial observation; observed states with
 durations. B4 is answered by theorems on the covered domains (`checkpoints/CHECKPOINT-3.md`,
-Section 4); whether this suffices to freeze decision 1 is for the user.
+Section 4), and decision 1 is frozen there (ruling 116).
 
 #### Stage 4: responsibility, steerability, ambiguity and groups
 

@@ -3369,6 +3369,22 @@ it and what against it, with one recommendation and its reason. As before, quest
 time, in a question box with answer buttons, and only on what is hard to reverse (ruling 112);
 nothing that can go on waits for the answer.
 
+### Ruling 116. Decision 1 is frozen where the count is characterised (question B4)
+
+Ruled on 25 December 2026. Asked which events should count as the steps of a person's goal, as a
+settled part of the library, with the state of the proofs and the pros and cons of three options
+(settle where proved, settle everywhere, leave open), the user chose "Settle where proved
+(Recommended)".
+
+So decision 1 (every event is a waypoint, whoever causes it; sub-moves never are) is frozen for
+goals whose steps are single states, on the domains on which the axioms (CN0) to (CN6) force it:
+trees and acyclic graphs, also with weighted states (library); rounds of fixed lengths; hidden
+states, with the recursion asked of the world states; several kinds of events, each of which counts
+where it occurs alone (trial, with definitions for review). Everywhere else it stays a hypothesis
+that is named where it is used: goals that are sets of states, robots that act one after the other,
+random waits, and what else `checkpoints/CHECKPOINT-3.md`, Section 4, lists as not covered. The
+count on observed states stays a candidate beside it. No Lean file changes.
+
 **Wave 11, S3SE round 9 (22 December 2026): split exposure and the end-state instant-path claim
 proved.** `SafeAgents/Power/Axioms/SMSplitExposure.lean` constructs an admissible unit-weight
 split at any absolute time `T`. It doubles old ranks, gives midpoint states odd intermediate

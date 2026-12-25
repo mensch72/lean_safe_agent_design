@@ -321,7 +321,7 @@ specification that follows from the answers is `model-design.md`.
 - *Status (25 December 2026; step (g) of task 3.8).* Answered by theorems on the covered domains:
   every event enters, and under partial observability the world states are the waypoints if the
   recursion is asked of them (`checkpoints/CHECKPOINT-3.md`, Section 4, which lists what is not
-  covered). The freeze of decision 1 waits for the user.
+  covered). Decision 1 is frozen on these domains (ruling 116).
 
 ### B5. The human model for trajectory goals: an aiming map, or a policy for whole goals?
 
