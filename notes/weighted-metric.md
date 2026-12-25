@@ -40,7 +40,8 @@ The four levels are
 A *power metric on hierarchies* (`HierMetric`) assigns four functions `V`, `I`, `P`, `L` to every
 hierarchy, for every finite type of players. The axioms are read on all hierarchies whose data are
 sound: laws with finite support, no recurrence, positive weights, no negative wait, and counts of at
-least 1 at the edge (`MetricClass`). The long-term power given at the edge is any real number.
+least 1 at the edge (`MetricClass`). The long-term power given at the edge is any real number; the
+end of this section admits `∞` too.
 
 **[Lean]** (`metricAxiomsUnit_iff_unique`) *A power metric meets the axioms of Sections 3 to 6 if
 and only if there is exactly one choice of six numbers `ζ > 0`, `ω_H ≥ 0`, `ξ > 0`, `η > 0`,
@@ -66,6 +67,19 @@ model. There the axioms give the count N2-w with the discount `e^(−ω_H)` per 
 `γ = e^(−ω_r)` and `κ = 1/(1 − γ)` the recursion `2^(−η L(s)) = 2^(−η P(s)) + γ E[2^(−η L(s′))]`,
 the one of the EMPO paper at its exponent `ρ = 1` (`metricAxiomsUnit_round`, `hier_metricL_paper`
 **[Lean]**).
+
+**An edge after which nothing comes.** With `2^(−η L) = 0` at the edge the world ends there, and no
+powerlessness follows. This is the value `L = ∞`. The axioms can be read with it: later values may
+be `∞` in (L1) to (L3), with `∞ + c = ∞`; raising a later value to `∞` raises the long-term power,
+(L4); the other axioms still speak of real later values (`TopAxioms`, `MetricAxiomsTop`). **[Lean]**
+(`metricAxiomsTop_iff_unique`): *these axioms hold exactly for the metric of Section 1 with
+`2^(−η ∞) = 0`, again for exactly one choice of the six numbers.* So `∞` is not a further choice.
+The idea: a chance of ½ for `y`, ¼ for 0 and ¼ for `∞` can be drawn in two ways, and (L2) then fixes
+the value of an even chance of 0 and `∞`: it is `1/η`, half the powerlessness of 0. With real values
+at the edge the long-term power is real, and nothing changes (`MetricAxiomsTop.coe_finite`). Off the
+edge it is `∞` only where every play reaches such an edge without any time passing
+(`topRule_eq_top_iff` **[Lean]**, for one move). Files: `Trial/Power/WholeLowTop*.lean`,
+`WholeMetricTop.lean`.
 
 ## 3. The axioms on the count
 
@@ -223,7 +237,6 @@ measure `∑ ω_h δ_(x_h)`. **[Lean]** for all of the following (`Trial/Power/W
 
 * Models with recurrence, infinitely many players, laws with infinite support, and models that are
   uncertain among several.
-* An edge after which nothing comes, `2^(−η L) = 0`, that is `L = ∞` there.
 * Births and deaths. On a hierarchy every player counts in every situation, and for the same number
   of humans. With a rule that says who is counted where, a group that grows or shrinks would have
   to be split into several players.

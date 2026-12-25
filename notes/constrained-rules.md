@@ -155,6 +155,15 @@ The theorems are `own_meets`, `ownGreatest_meets`, … and `own_fails`, `ownGrea
   version cannot be removed by a clever choice among its solutions.
 * **(K14)** fails for every version of the family that is defined, if there are three actions
   (`family_not_K14`). **[Lean]**
+* **Priority of long-term power with continuity**, at a given target `t`
+  (`ConstrainedPriority.lean`). An action *meets* the target if the long-term power after it is at
+  least `t`. No continuous rule leaves all actions below the target unused wherever some action
+  meets it (`hardPriority_excl`). If the actions that meet it are only more probable than those
+  below it (strict priority), then by continuity all probabilities are equal where all levels equal
+  the target (`strict_cont_uniform`): assistance has no effect there, and under (K7) none above the
+  target (`lexicographic_excl`). Without (K7) it can matter above the target, if its effect fades
+  out towards the target (`gateRule_facts`, `not_literalPriority`). The family has strict priority
+  at its reference exactly if `r ≤ L_crit` (`rule_strict_iff`). **[Lean]**
 
 ## 8. Whole models
 
@@ -251,14 +260,13 @@ is of this form, with `α = w β_A`, `b = B + (1 − w) β_P`, `c = (1 − w) β
 
 ## 10. What is not done yet
 
-* **[open]** Whether the fourteen axioms, without (K15) to (K17), force the form. Expected: no; a
-  rule with `d + d²` in the place of the shortfall `d` breaks (K16), and it is expected to meet the
-  axioms that `stateLevel` meets.
+* The axioms that `stateLevel` meets do not force the form: the rule with `d + d²` in the place of
+  the shortfall `d` meets them and has the form at no reference (`bentRule_levelAxioms`,
+  `not_axiomsForceForm` **[Lean]**). It breaks (K16) **[by hand]**.
 * **[open]** Which axioms on the numbers `α`, `b`, `c` as functions of the margin `r − L_crit` give
   the family, and which axioms on a reference force each version.
-* **[open]** The remaining parts of ruling 90 (c): strict priority of long-term power against
-  continuity, that the trade does not bring long-term power down to `L_crit`, and the bound of
-  the total decline.
+* **[open]** The remaining parts of ruling 90 (c): that the trade does not bring long-term power
+  down to `L_crit`, and the bound of the total decline.
 * **[open]** `startScale`: whether it can have several solutions; existence for `V` one of `own`
   **[by hand]** (Brouwer's theorem, for finitely many states), `ownGreatest` and `ownLeast` (there
   `F` can jump). (K6) and (K11) to (K14) for the start versions.

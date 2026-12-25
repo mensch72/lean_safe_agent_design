@@ -5205,8 +5205,10 @@ user's choice among the candidates. Until then a formula appears here only as a 
   the count, the aggregate and long-term power each axiom is independent of the others, and none of the
   31 axioms can be left out of the complete list (`WholeMetric.exists_onlyBreaks`). Which human
   lives which life does not matter, the numbers of humans of the players included
-  (`MetricAxiomsUnit.lives`, `Trial/Power/WeightedLives*.lean`). Left: the reading of SemiMarkov
-  models as hierarchies; long-term power `∞` at the edge; births and deaths.
+  (`MetricAxiomsUnit.lives`, `Trial/Power/WeightedLives*.lean`). An edge after which nothing comes,
+  long-term power `∞`, is included, with no further number (`metricAxiomsTop_iff_unique`,
+  `Trial/Power/WholeMetricTop.lean`). Left: the reading of SemiMarkov models as hierarchies; births
+  and deaths.
 
 *Checkpoint 3.* Phase A: the Round domain, the abstract objects, the operations and the paper's
 axioms in the library, as reviewed at Checkpoint 2; the necessity results for the levels GAC, IP and

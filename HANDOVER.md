@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 12:31 UTC)
+## Resume here (25 December 2026, 12:45 UTC)
 
-- **State.** `main` is at merge batch 23 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+- **State.** `main` is at merge batch 24 of wave 12 (GATE-OK, standard axioms only). The Stages 3
   and 4 are complete: Checkpoint 3 (`checkpoints/CHECKPOINT-3.md`), audited in five passes, and
   Checkpoint 4 (`checkpoints/CHECKPOINT-4.md`), audited in two; of Stage 4 task 4.2 is done for the
   variants 0 to 4 and 4.4 for metrics that read a model at its waypoints. The definitions are in the
@@ -17,19 +17,22 @@ Keep this file current: update it whenever the state changes, and push.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
   BD (births and deaths: axioms on who is counted, with the numbers of humans, versions and verdict
-  tables, new files `Trial/Power/Births*.lean`, `drafts/task-births/`); P2 (second round of the
-  private paper draft, `drafts/paper-power/`); S10B (a short last round on constrained rules: strict
-  priority of long-term power against continuity, `Trial/Rules/ConstrainedPriority.lean`,
-  `drafts/task-s10b/`). The main session: long-term power `∞` at the edge of a hierarchy
-  (`Trial/Power/WholeLowTop.lean`). The helper sessions A and B are idle. After a usage limit the
-  container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3 since 12:19 UTC, three
-  minutes after the resets at the full hour) starts the main session again; it is to follow the
-  minute of the resets if that moves.
-- **Next, in this order.** The reports of S10B, BD and P2: review, merge, notes. Then tasks 5.5,
-  5.6, 8.2 to 8.4 (`stage5-8-left.md` in the private folder `drafts/briefs-2026-12-24/`). Without an
-  owner: task 3.9; the eight claims at the end of the event with the repaired axioms
-  (`drafts/task-s3ti/REPORT-round1.md`, Section 8). An objection of the user to a row of
-  `notes/definitions-settled.md` reopens its definition (ruling 117).
+  tables, new files `Trial/Power/Births*.lean`, `drafts/task-births/`); S5E (tasks 5.5 and 5.6: AI
+  players that share what they know, uncertainty about the model in the aggregate,
+  `Trial/Mind/Share*.lean`, `Hypotheses*.lean`, `drafts/task-s5e/`); S8A (tasks 8.2 to 8.4:
+  interpretation maps, misspecification, an example with several AI players, `Trial/Analyst/`,
+  `drafts/task-s8a/`). The private paper draft has its second round (`drafts/paper-power/`,
+  `REPORT-round2.md`). The helper sessions A and B are idle. After a usage limit the container is
+  new: the hourly scheduled task "Wave 12 watchdog" (minute 3 since 12:19 UTC, three minutes after
+  the resets at the full hour) starts the main session again; it is to follow the minute of the
+  resets if that moves.
+- **Next, in this order.** The reports of BD, S5E and S8A: review, merge, notes. The reading of
+  SemiMarkov models as hierarchies (plan task 3.12). A third round of the private paper draft
+  (compile, cut). Then the claims audit and the note of Checkpoint 5. Without an owner: task 3.9;
+  the eight claims at the end of the event with the repaired axioms
+  (`drafts/task-s3ti/REPORT-round1.md`, Section 8); the open items of `notes/constrained-rules.md`,
+  Section 10. An objection of the user to a row of `notes/definitions-settled.md` reopens its
+  definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -49,21 +52,23 @@ Keep this file current: update it whenever the state changes, and push.
   each agent keeps `PROGRESS.md`, its reports and copies of its files in `drafts/task-<name>/`.
 - **Questions to the user** (ruling 115, 25 December): "always ask a clear self contained question
   with pros and cons and a recommendation"; one at a time, in a question box.
-- **Usage limits and automatic resumption.** The limit is a window of five hours; resets at 00:20,
-  05:20, 10:20, 15:20 and 20:20 UTC (on 25 December one more at about 07:00). The user's
-  instructions: "make sure to always automatically resume all sessions when the limit resets!",
-  "and keep autoresuming"; if one model's limit is used up, continue on the other (since 00:41 UTC
-  on 25 December; until 30 December, 23:00 UTC). The scheduled task "Wave 12 watchdog"
-  (`trig_015Bnc1RdwxrDKMjox8xkmjx`, hourly at minute 26, no end time) wakes the main session, which
-  resumes its agents; two more scheduled tasks wake helper A at minute 23 and helper B at minute 24
-  of 00, 05, 10, 15 and 20 UTC. An agent whose context has grown beyond about 250 000 tokens is
-  retired after its round, and a fresh one continues from its report. The machine is restarted
-  during the pauses: background scripts die, among them the heartbeat below.
+- **Usage limits and automatic resumption.** The limit is a window of five hours that starts with
+  the first use after a reset; since 25 December, 12:00 UTC, the resets fall on 12:00, 17:00, 22:00
+  UTC and so on, and they can move. The user's instructions: "make sure to always automatically
+  resume all sessions when the limit resets!", "and keep autoresuming", and (25 December, 12:15 UTC)
+  "can you please make sure to always automatically resume? mabye by setting a regular trigger?"; if
+  one model's limit is used up, continue on the other (since 00:41 UTC on 25 December; until 30
+  December, 23:00 UTC). The scheduled task "Wave 12 watchdog" (`trig_015Bnc1RdwxrDKMjox8xkmjx`,
+  hourly at minute 3, no end time) wakes the main session, which resumes its agents and moves the
+  task if the minute of the resets has moved; two more scheduled tasks wake the helper sessions A
+  and B, which are idle. An agent whose context has grown beyond about 250 000 tokens is retired
+  after its round, and a fresh one continues from its report. The machine is restarted during the
+  pauses: background scripts die, among them the heartbeat below.
 - **Wave 12 so far.** Launched on 24 December at 10:04 UTC by the session of waves 1 to 11, which
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 23 below.
+  of the merge batches 1 to 24 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -630,6 +635,15 @@ Keep this file current: update it whenever the state changes, and push.
   (`Constrained.shortfallForm_of_six`). (I7-Z) and (P8-Z) have variants, asked only of products at
   which the capabilities multiply; with them the claims on formula (2) and on `P = μ I` hold with
   content (`tickZ2MatchNonneg`, `smP8ZMatch`).
+- **Merge batch 24 (25 December, GATE-OK at 12:45 UTC): long-term power `∞` at the edge of a
+  hierarchy; strict priority and continuity** (task 3.12, main session; S10B round 2;
+  `Trial/Power/WholeLowTop*.lean`, `WholeMetricTop.lean`, `Trial/Rules/ConstrainedPriority.lean`,
+  `ConstrainedShape.lean`). The list of axioms for the complete weighted metric, read with later
+  values that may be `∞`, holds exactly for the same metric with `2^(−η ∞) = 0` and leaves no
+  further number free (`metricAxiomsTop_iff_unique`). The claim of ruling 90 (c) that strict
+  priority of long-term power and continuity exclude each other is false as printed and true under
+  conditions that are now stated (`notes/constrained-rules.md`, Section 7); the axioms that the
+  version with a given level meets do not force the exponential form.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

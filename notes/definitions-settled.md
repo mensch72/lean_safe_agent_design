@@ -30,6 +30,7 @@ lists it here.
 | `Constrained.Whole`, `.Follows` | A whole Round model with assistance values; a behaviour follows a rule if at every state its choice is one that the rule allows, where the later choices are its own. | The assistance values read the robot's later choices only. |
 | `Constrained.startRef`, `.startScale` | Two ways to read the start state: the reference is the long-term power there; or only the scale of the penalty is, `m₀ = max(L(s₀) − L_crit, m_min)`. | Without the lower bound `m_min` a start below `L_crit` gives a negative penalty. |
 | (K15), (K16), (K17), `Constrained.kinkRule` | A common summand of all assistance values changes nothing; so does a common shift of all levels, if no action lies above the target, or if none lies below it. | On menus with actions on both sides of the target (K16) and (K17) say nothing. |
+| `Constrained.HardPriority`, `.LexPriority`, `.StrictPriority` | Three strengths of "long-term power comes first": actions below the target are not used where some action meets it; the smaller shortfall is more probable; an action that meets the target is more probable than one below it. | Side by side; none is required. |
 
 ## 2. How the AI players behave in a model
 
@@ -166,6 +167,7 @@ The axioms that hold exactly for this metric (`notes/weighted-metric.md`; none i
 | The unit of long-term power | a constant power is its own long-term power (`AxiomSteady`), or up to one constant (`AxiomSteadyUnit`) | |
 | "This axiom does not follow from the others" (`WholeMetric.OnlyBreaks`) | some power metric with (P0) and (L0) meets the other 30 axioms and not the list | (P0) and (L0) themselves are not tested in this way |
 | Which human lives which life (`Lives.AxiomLives`, `Lives.AxiomHumans`) | Only the number of humans who live each life counts; the numbers `ω_h` of the players go with the lives. | the same in each situation, taken alone (`Lives.AxiomMoments`), which asks for more; two players may exchange their lives whatever their numbers (`Lives.AxiomSwapPlayers`), which contradicts "split" (`Lives.not_swapPlayers`) |
+| `WholeLow.TopAxioms`, `MetricAxiomsTop` | The axioms where long-term power may be `∞`, at an edge after which nothing comes. Raising a later value to `∞` raises the long-term power; `∞ + c = ∞`. | Steady state, "more present power is more" and "no compensation" are asked for real later values only; for `∞` the second follows (`topRule_monoPower_top`). |
 
 ## 15. Steerability
 

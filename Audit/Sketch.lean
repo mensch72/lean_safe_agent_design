@@ -338,6 +338,9 @@ import Trial.Power.WholeLowRivalsB
 import Trial.Power.WholeLowRule
 import Trial.Power.WholeLowSat
 import Trial.Power.WholeLowSum
+import Trial.Power.WholeLowTop
+import Trial.Power.WholeLowTopForm
+import Trial.Power.WholeLowTopSat
 import Trial.Power.WholeLowUnit
 import Trial.Power.WholeLowWorst
 import Trial.Power.WholeLowWorstRule
@@ -348,6 +351,7 @@ import Trial.Power.WholeMetricIndep
 import Trial.Power.WholeMetricNumbers
 import Trial.Power.WholeMetricRival
 import Trial.Power.WholeMetricRound
+import Trial.Power.WholeMetricTop
 import Trial.Power.Z2Empty
 import Trial.Power.Z2EmptyEnd
 import Trial.Power.Z2Match
@@ -396,6 +400,8 @@ import Trial.Rules.ConstrainedForm
 import Trial.Rules.ConstrainedFormIndep
 import Trial.Rules.ConstrainedFormNames
 import Trial.Rules.ConstrainedNumbers
+import Trial.Rules.ConstrainedPriority
+import Trial.Rules.ConstrainedShape
 import Trial.Rules.ConstrainedVerdictsFamily
 import Trial.Rules.ConstrainedVerdictsNo
 import Trial.Rules.ConstrainedVerdictsNoFun

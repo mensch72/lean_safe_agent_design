@@ -4708,6 +4708,20 @@ reference six axioms hold exactly for `π(a) ∝ exp(α q − b · shortfall + c
 0`, and none of the six can be left out (`shortfallForm_of_six`, `form_independent`). No version is
 singled out. Open: `notes/constrained-rules.md`, Section 10.
 
+**Wave 12, S10B round 2 (25 December 2026): the claim of ruling 90 (c) on strict priority and
+continuity.** Read literally it is false: a continuous rule can give strict priority to long-term
+power and let assistance matter among the actions that meet the target, if this effect fades out
+towards the target (`Constrained.not_literalPriority`). It is true if assistance matters at the
+target itself (`strictPriority_excl_at`), or anywhere above it for a rule that reads no level above
+the target, (K7) (`lexicographic_excl`); and "no action below the target where one meets it" and
+continuity exclude each other in any case (`hardPriority_excl`). The rules of ruling 90 have strict
+priority exactly if the reference is at most `L_crit` (`rule_strict_iff`). The axioms that the
+version with a given level meets do not force the exponential form (`not_axiomsForceForm`).
+
+**Wave 12, task 3.12 (25 December 2026): long-term power `∞` at the edge.** The list of axioms for
+the complete weighted metric is read with this value too (`MetricAxiomsTop`); it holds exactly for
+the same metric with `2^(−η ∞) = 0`, and no further number is free (`metricAxiomsTop_iff_unique`).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
