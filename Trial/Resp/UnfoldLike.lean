@@ -14,7 +14,8 @@ opened movers and a resolution `ρ` of ambiguity per history (question B6).  Res
   labels of the group, `τ` on the others);
 * `like_treeView`: the same for the view from the start state, for a well-formed model and a
   profile of the closed movers that is a policy.  The rank law is not needed: the tree and the
-  closed model stop together when the fuel is used up.
+  closed model stop together when the fuel is used up;
+* `like_treeView_profile`: the same with one pure profile `κ` for all opened movers.
 -/
 
 namespace SafeAgents.Resp
@@ -75,6 +76,9 @@ variable {Sg : Responsibility.Sig} {O I : Type} [DecidableEq I]
 * `α`: the entries
 * `ag`, `Gr`, `ε`, `[DecidablePred ε]`, `σ`, `τ`: as in the library's `like`
 * `d`, `rd`, `f`, `g`: as in `resGet`
+* `xs`: the list
+* `i`: a position in the list
+* `hi`: the position is in the list
 
 For a position `i` of `xs` (the unnamed arguments) the result is
 `w · like t = (f xs[i]).1 · like (f xs[i]).2 (g xs[i])` for the pair `(w, t)` at `i`. -/
@@ -91,6 +95,12 @@ theorem like_resGet {d : Responsibility.GTree Sg O K} (rd : Responsibility.Res d
 
 * `K`, `Sg`, `O`, `I`, `α`, `ag`, `Gr`, `ε`, `σ`, `τ`: as in `like_resGet`
 * `d`, `rd`, `f`, `g`: as in `resGetA`
+* `[Field K]`: the arithmetic and the order of the weights, and equality tests
+* `[DecidableEq I]`: the equality test of the agents
+* `[DecidablePred ε]`: the decision of the outcome set
+* `xs`: the list
+* `i`: a position in the list
+* `hi`: the position is in the list
 
 For a position `i` of `xs` (the unnamed arguments) the result is
 `like t = like (f xs[i]) (g xs[i])` for the tree `t` at `i`. -/
@@ -107,6 +117,10 @@ over its entries, also when the node was contracted.
 
 * `K`, `Sg`, `O`, `I`, `α`, `ag`, `Gr`, `ε`, `σ`, `τ`: as in `like_resGet`
 * `d`, `rd`, `f`, `g`: as in `resChance`
+* `[Field K]`: the arithmetic and the order of the weights, and equality tests
+* `[DecidableEq I]`: the equality test of the agents
+* `[DecidablePred ε]`: the decision of the outcome set
+* `xs`: the list
 
 For a list `xs` whose weights `(f a).1` sum to 1 (the unnamed arguments) the result is
 `like (mkChance d (xs.map f)) = ∑_{a ∈ xs} (f a).1 · like (f a).2 (g a)`. -/
@@ -129,6 +143,9 @@ theorem like_resChance {d : Responsibility.GTree Sg O K} (rd : Responsibility.Re
 * `K`, `Sg`, `O`, `I`, `α`, `ag`, `Gr`, `ε`, `σ`, `τ`: as in `like_resGet`
 * `d`, `rd`, `f`, `g`: as in `resChance`
 * `xs`, `h`: the list and the proof that it is empty
+* `[Field K]`: the arithmetic and the order of the weights, and equality tests
+* `[DecidableEq I]`: the equality test of the agents
+* `[DecidablePred ε]`: the decision of the outcome set
 
 The result is `like (mkChance d (xs.map f)) = like d rd`. -/
 theorem like_resChance_nil {d : Responsibility.GTree Sg O K} (rd : Responsibility.Res d)
@@ -143,6 +160,10 @@ theorem like_resChance_nil {d : Responsibility.GTree Sg O K} (rd : Responsibilit
 
 * `K`, `Sg`, `O`, `I`, `α`, `ag`, `Gr`, `ε`, `σ`, `τ`: as in `like_resGet`
 * `d`, `rd`, `f`, `g`, `k`: as in `resAmb`
+* `[Field K]`: the arithmetic and the order of the weights, and equality tests
+* `[DecidableEq I]`: the equality test of the agents
+* `[DecidablePred ε]`: the decision of the outcome set
+* `xs`: the list
 
 For a list `xs` that is not empty (the unnamed arguments) the result is
 `like (mkAmbiguity d (xs.map f)) = E_{pointAt xs k} [a ↦ like (f a) (g a)]`. -/
@@ -168,7 +189,11 @@ theorem like_resAmb {d : Responsibility.GTree Sg O K} (rd : Responsibility.Res d
 /-- the likelihood of a tree given by an alternative.
 
 * `K`, `Sg`, `O`, `I`, `ag`, `Gr`, `ε`, `σ`, `τ`: as in `like_resGet`
-* `c`, `inst`, `A`, `B`, `ra`, `rb`: as in `resIte`
+* `c`, `A`, `B`, `ra`, `rb`: as in `resIte`
+* `[Field K]`: the arithmetic and the order of the weights, and equality tests
+* `[DecidableEq I]`: the equality test of the agents
+* `[DecidablePred ε]`: the decision of the outcome set
+* `[Decidable c]`: the decision of `c`
 
 The result is `like (if c then A else B) = if c then like A ra else like B rb`. -/
 theorem like_resIte {c : Prop} [inst : Decidable c] {A B : Responsibility.GTree Sg O K}
@@ -181,7 +206,11 @@ theorem like_resIte {c : Prop} [inst : Decidable c] {A B : Responsibility.GTree 
 /-- the likelihood of a tree given by an alternative whose first tree reads the condition.
 
 * `K`, `Sg`, `O`, `I`, `ag`, `Gr`, `ε`, `σ`, `τ`: as in `like_resGet`
-* `c`, `inst`, `A`, `B`, `ra`, `rb`: as in `resDite`
+* `c`, `A`, `B`, `ra`, `rb`: as in `resDite`
+* `[Field K]`: the arithmetic and the order of the weights, and equality tests
+* `[DecidableEq I]`: the equality test of the agents
+* `[DecidablePred ε]`: the decision of the outcome set
+* `[Decidable c]`: the decision of `c`
 
 The result is `like (if h : c then A h else B) = if h : c then like (A h) (ra h) else
 like B rb`. -/
@@ -200,6 +229,9 @@ the action of the profile in force.
 * `S`, `d`, `rd`, `f`, `g`, `y`, `o`: as in `resDec`
 * `a`: the action of the model
 * `ha`: the hypothesis that `o` is `some a` at the action of the profile in force
+* `[Field K]`: the arithmetic and the order of the weights, and equality tests
+* `[DecidableEq I]`: the equality test of the agents
+* `[DecidablePred ε]`: the decision of the outcome set
 
 The result is `like (the decision node) = like (f a) (g a)`. -/
 theorem like_resDec {S : GameSig} {d : Responsibility.GTree Sg O K} (rd : Responsibility.Res d)
@@ -327,6 +359,9 @@ omit [LinearOrder K] in
 * `F`: the values at the landing states
 * `hF`: the hypothesis that the likelihood after the move to `x'` is `F x'`, for the landing
   states of non-zero weight
+* `[Field K]`, `[DecidableEq K]`, `[DecidableEq X]`: the arithmetic and the order of the weights,
+  and equality tests
+* `[DecidablePred ε]`: the decision of the outcome set
 
 The result is `like (unfoldAfter … a) = E_{land e y a} F`. -/
 theorem like_resAfter {n : ℕ} {h : List (Move S X)} {x : X} {e : S.E} {y : X} {a : S.A}
@@ -357,6 +392,10 @@ The ambiguity of the tree is resolved by `treeRes ρ`, that of the model by `ρ`
 * `hG`: the hypothesis that `G` is well formed (mass one of the draws and the landing laws,
   menus that are not empty; the rank law is not used)
 * `hπ`: the hypothesis that `π` is a policy
+* `n`: the fuel
+* `ρ`: the resolution of ambiguity per history
+* `h`: the history so far
+* `x`: the state
 
 Its unnamed arguments are the fuel `n`, the resolution `ρ` per history, the history `h` before
 the state `x`, and the hypothesis that `occ` contains the label of every decision move on a
@@ -431,6 +470,26 @@ theorem like_treeView (hG : G.WF) (hπ : π.IsPolicy) (x₀ : X) (Gr : Responsib
         (G.rank x₀) [] x₀ :=
   like_unfold G opened π _ Gr ε σ τ hG hπ _ ρ [] x₀ fun h' hh' hn l hl =>
     (mem_occLabels G opened x₀ l).2 ⟨h', hh', hn, hl⟩
+
+/-- the same for one pure profile of all opened movers, whatever the group is.
+
+* `S`, `X`, `K`, `G`, `opened`, `π`, `ε`, `hG`, `hπ`, `x₀`, `Gr`, `ρ`: as in `like_treeView`
+* `κ`: the pure profile of the opened movers
+* `[Field K]`, `[LinearOrder K]`, `[DecidableEq K]`, `[DecidableEq X]`: the arithmetic and the
+  order of the weights, and equality tests
+* `[DecidablePred ε]`: the decision of the outcome set
+
+The result is `like (treeView G opened π x₀) (treeRes … ρ) = closedLike … κ ε ρ (rank x₀) [] x₀`
+for the library's `like` with the profile `κ` for the group and for the others. -/
+theorem like_treeView_profile (hG : G.WF) (hπ : π.IsPolicy) (x₀ : X)
+    (Gr : Responsibility.Group S.M)
+    (κ : Responsibility.Profile (treeSig S (occLabels G opened x₀))) (ρ : HistRes S X) :
+    Responsibility.like (treeOwner S (occLabels G opened x₀)) Gr ε κ κ (treeView G opened π x₀)
+        (treeRes G opened π (occLabels G opened x₀) (G.rank x₀) ρ [] x₀) =
+      closedLike G opened π (occLabels G opened x₀) κ ε ρ (G.rank x₀) [] x₀ := by
+  have h := like_treeView G opened π ε hG hπ x₀ Gr κ κ ρ
+  simp only [ite_self] at h
+  exact h
 
 end Like
 

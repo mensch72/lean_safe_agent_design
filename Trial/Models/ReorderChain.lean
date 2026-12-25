@@ -109,6 +109,7 @@ variable {G G' : EventGameForm S X K} {σ σ' : StatePolicy S X K} {w w' : Move 
 * `n`: the number of waypoints
 * `x`: the start state
 * `hx`: the start state is in `W`
+* `y`: a state
 
 The result is that the law of the `n`-th waypoint charges only states of `W`. -/
 theorem WaypointClosed.support_waypointChain (hW : G.WaypointClosed w σ W) (n : ℕ) {x : X}

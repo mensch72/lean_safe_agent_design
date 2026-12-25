@@ -347,6 +347,51 @@ Keep this file current: update it whenever the state changes, and push.
     `WaypointReach`, `WaypointTree`, `HumanModel.OneTargetAt`; `SwitchWeights.perTime`,
     `switchStaged`, `EventGameForm.withCommitment`, `volumeTie`; `AxiomRelabelI` (…`P`, …`T`,
     …`L`, …`Count`) and their SemiMarkov forms.
+- **Merge batch 8 (25 December, GATE-OK at 06:24 UTC): tasks 3.1 and 3.3 complete, 3.6 but for one
+  corollary; axioms on decision rules; results of the paper in corrected form.**
+  - Task 3.1, S3BA round 4 (complete): the paper's finite acyclic form is the synchronous special
+    case at all levels, with the law of whole paths (`RoundModel.embedded_path_law`), the level L
+    under per-event aggregation (`smEvLP_onRound_occ`, every ρ: `smEvLP_onRound_paper`) and as a
+    time integral with the factor (1 − γ_r)/ω_r (`smEvLP_onRound_integral`); the paper's product
+    data give `PaperSetting` (`RoundModel.toHumanModel_paperSetting_of_product`). Files
+    `SafeAgents/Power/Embedding*.lean`, note `notes/phase-b-embedding.md`.
+  - Task 3.3, S3BD round 2 (complete): invariance under relabelling on the Tick domain too
+    (`tickAxiomRelabel_chain`), of the general count (`HumanModel.RelabelledAlong.trajCount_eq`)
+    and of the counts on weights (`Trial/Power/RelabelCountW.lean`); each model has exactly one
+    relabelled model (`WorldModel.existsUnique_relabelled`); an object that reads names violates
+    the axiom (`not_axiomRelabelC_nameReader`).
+  - Task 3.6, S3BE round 3: the switching basis agrees with `RoundModel.withSwitch` in form and in
+    the law of a round (`RoundModel.withSwitch_toGame`, `RoundModel.withSwitch_lawAfter`), if the
+    flag is drawn once per round; not if it is drawn at every move. Open: the values, ρ ≠ 1.
+  - Ruling 71, S3BI round 1 (`notes/phase-b-decision-rules.md`): seven axioms on the robot's
+    decision rule. With at least three actions they give exactly the Luce form (`luceForm_iff`),
+    the power form (`powerForm_iff`), the exponential form (`expForm_iff`) and the uniform rule
+    (`uniformForm_iff`); with two actions they do not (`not_PowerFormAnyActions`, …). On laws of L
+    two forms remain, told apart by whether β_r carries the unit of L (`policyFormB_family`,
+    `policyFormC_family`); the third form can favour the action with the lower long-term power
+    (`policyFormA_reversal`). Both stay as candidates. Round 2 is running.
+  - Task 3.7, S3BF: Corollary 1 for any initial level, with the exact bound
+    (`Trial/Power/PaperResultsCor1.lean`), and Proposition 7: the best menu size is within 1 of
+    t* = (e^β − 1)/(ζ − 1), but not always the nearest integer (`not_menuNearestInteger`).
+  - S3TA: `SMFirstTheoremTStep` is proved, but only because under its axioms every step play has
+    the duration 0 (`SMInstTZero.lean`): the instant reading of level T says nothing on waits.
+  - Helper A: `FirstTheoremIPZRel` and `FirstTheoremIPZRelRec` hold emptily
+    (`FirstIPVerdictZEmpty.lean`); the repair for components that the product represents
+    faithfully is proved and its hypotheses are met (`firstTheoremIPZFaithful`). So no claim of
+    level I is open. Task 4.2 begun: the axioms of the responsibility library on unfolded models
+    (`Trial/Resp/Apply*.lean`).
+  - Helper B: Lemma 1 of the aspiration paper is proved (`SetSpec.feas_eq_convexHull_pure`), both
+    hypotheses are needed (`SetValuedCounter.lean`); `sophFixed_eq_linear_bayes` is proved, also
+    with a self-model in place of the own action (`InferenceSelf.lean`); the macro model is exact
+    on average (`linValueRepl_macro_mean`).
+  - Claims audit of Checkpoint 3: all three parts done, corrections in eleven documents.
+  - Build tools: Lake writes trace files in place, so the gate and the main checkout must not
+    share them; they are copied now, only `.olean` files are linked. Two declarations of the same
+    name stop the assembly.
+  - **For the user's review (plan rule 37):** `EventGameForm.occSum`; the axioms `AxiomD1` to
+    `AxiomD7`, `DataRule`, `powerLaw`, `expRule`, `policyFormA`, `policyFormB`, `policyFormC`;
+    `EventGameForm.withSwitchFlag`; `TickSit.RelabelledAlong`; `LossNotMadeUp`, `MenuOptimal`;
+    `ParFaithful`, `AxiomI7ZGenFaithful`, `AxiomI7SGenFaithful`, `AxiomI6DGenRel`.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

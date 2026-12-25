@@ -31,7 +31,7 @@ forms" are `GACForm` and `IPLogForm` (`SafeAgents/Power/Axioms/FirstTheorems.lea
 | `SMFirstTheoremPMean` (new; false on the Round domain), `…PMeanNonneg`, (C01) variants | proved (wave 11), (C01) not used; the hypotheses of each are met (`exists_axiomsPMean`, `SMPMeanC01.exists_axiomsPMeanC01`) | 3.4 | Y7 |
 | `SMFirstTheoremTEvSC` (new): time weight `[d]` | proved (wave 11), via the fresh realisation per event `SMEvRealisationFresh`; the realisation at every start state `SMEvRealisationClaim` false given Q1 for sequences (`not_smEvRealisationClaim`, wave 11) | 3.5 | Y9 |
 | `SMFirstTheoremTEv` (new), without (T8-SC-Ev) | proved (wave 11), the same proof as the claim above; (T8-SC-Ev) not used | 3.5 | Y9 |
-| T under the instant reading | the readings `AxiomT1Inst` to `AxiomT7Inst` (wave 10); the agreement on step paths `SMInstStepAgreement` proved, with the end weight 1 false (wave 11); the link to plays false with the constancy only, proved with P at the end state (`SMInstPathStepEndClaim`, wave 11; every age is exposed); the first theorem on step plays with the end weight 1 proved (`smFirstTheoremTStepEnd`), with `1/(1 − γ)` [open] (proved if every step play has the duration 0); under the instant readings [open] | 3.6 | Y11 |
+| T under the instant reading | the readings `AxiomT1Inst` to `AxiomT7Inst` (wave 10); the agreement on step paths `SMInstStepAgreement` proved, with the end weight 1 false (wave 11); the link to plays false with the constancy only, proved with P at the end state (`SMInstPathStepEndClaim`, wave 11; every age is exposed); the first theorem on step plays proved with both end weights (`smFirstTheoremTStepEnd`, `smFirstTheoremTStep`), but under its axioms every step play has the duration 0 (wave 12); under the instant readings [open] | 3.6 | Y11 |
 | `SMFirstTheoremLEv` and its five variants (new) | proved (wave 11), via the abstract core `LCore.forms_pos` and the gadget `SMLGadget.realise`; (L4-SC) and (T8-SC) not used; the hypotheses of all six met together (`exists_axiomsLEvAll`) | 3.7 | Y10 |
 | G0: form of the count, `V_θ`; N2 under (CN6) | proved (wave 11) | 4.3 | J5 |
 | G0: REC holds for the Round forms iff `φ ∝ (f − f(0))^ζ` on `[0, γ_C]` and `f ∘ F` is affine on `[f(0), f(γ_C)]`, `γ_C = F(f(1))` | proved (wave 11) | 4.4 | J6 |
@@ -231,7 +231,8 @@ Corrected in wave 11: X8 does not extend (`not_shift_firstTKink`) and the claim 
 ### 3.6 Level T, instant reading
 
 [open] is the first theorem from the instant readings (`SMFirstTheoremTInst`,
-`SMFirstTheoremTInstEnd`); the readings are `AxiomT1Inst` to `AxiomT7Inst` (wave 10), beside
+`SMFirstTheoremTInstEnd`; under their axioms only plays of the duration 0 have an instant path, last
+status of Section 6); the readings are `AxiomT1Inst` to `AxiomT7Inst` (wave 10), beside
 `AxiomR0SplitInst`. On a step path (the state constant between events) the instant sum
 `∫ γ^t 2^(−η P(x_t)) dt` is `(1 − γ)/ln(1/γ)` times the per-event sum with the weights `[d_k]`,
 except at the terminal state, which counts one unit per event and `1/(1 − γ)` units in the
@@ -1140,15 +1141,16 @@ instant path is the step path of their event pairs) and the forms on step plays 
 with an instant path, for both end weights (`SMTPSecondFormStep` to `SMTPThirdFormInstEnd`; the
 latter give the former, `smTPStepForms_of_inst`). With the end weight 1 the first theorem on step
 plays follows from the one per event: `SMFirstTheoremTStepEnd`, proved (`smFirstTheoremTStepEnd`).
-With the end weight `1/(1 − γ)`, `SMFirstTheoremTStep` is open. With the parameters of the form with
+With the end weight `1/(1 − γ)`, `SMFirstTheoremTStep` was open (proved in wave 12, last status of
+this section). With the parameters of the form with
 the end weight 1 it holds exactly when every step play has the duration 0 (`SMStepZero`,
 `smTPStepSum_iff`), and under `SMStepZero` it is proved (`SMFirstTheoremTStepZero`,
 `smFirstTheoremTStepZero`); positive durations make the two instant sums differ. Under the instant
 readings, `SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` are
 open. Their hypotheses are those of `SMFirstTheoremTEv` on C, I and P, `AxiomT1Inst` to
 `AxiomT7Inst` without (T4a), and (T8-S). Split exposure no longer blocks these claims: every age
-is exposed and `SMInstPathStepEndClaim` holds. The three still-open first-theorem claims
-(`SMFirstTheoremTStep`, `SMFirstTheoremTInst`, `SMFirstTheoremTInstEnd`) remain in
+is exposed and `SMInstPathStepEndClaim` holds. The open first-theorem claims
+`SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` remain in
 `Trial/Power/SMInstClaims.lean`; the two path claims and their equivalence are in the library.
 
 **Status (21 December 2026, wave 11; S3SH round 8 (a), the I6 closure in the library).**
@@ -1211,6 +1213,25 @@ sequences too (`quasiArithRepSeq_holds`).
   (`SMSplitGoal.gsit`, `Trial/Power/SMSplitGoalSit.lean`) is a strict goal-coupled split, and the
   exposure follows from its weak coverage (`SMSplitGoal.goalSplitCoverage`,
   `Trial/Power/SMSplitGoalGac.lean`).
+
+**Status (25 December 2026, wave 12): the level T under the instant reading speaks of plays of the
+duration 0 only** (`SafeAgents/Power/Axioms/SMInstTZero.lean`, `SMInstTEnd.lean`). The path of P along
+a play (`InstPath`) asks that all admissible splits of waits with unit weights agree, and a split
+(`TimedSit.SplitOf`) leaves the counted humans and their goals free. So under (C2a), (C3-t), (I2a) and
+(P2a) no play of a positive duration has an instant path (`TimedSit.not_instPath_of_pos`): two
+situations that differ in the record only are splits of each other and have different aggregates.
+
+- *Step plays.* `SMFirstTheoremTStep` (end weight `1/(1 − γ)`) is proved (`smFirstTheoremTStep`), only
+  because under its axioms every step play has the duration 0 (`smStepZero_of_axioms`). The
+  hypotheses of `SMFirstTheoremTStepEnd` are the same, so that theorem says nothing about plays of a
+  positive duration either.
+- *All plays with an instant path.* `SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd` are open. On
+  the plays that remain the four instant forms are one statement, `T = κ P(end state)` with `κ > 0`
+  (`smTPInstForms_iff`), and the instant axioms say that T is a strictly increasing and continuous
+  function of P at the end state (`axiomT1Inst_iff`, `axiomT2Inst_iff`; the others follow from these).
+- *What would say more.* A split that also carries the counted humans and their goals
+  (`TimedSit.GoalSplitOf`, the two statuses of 24 December). No axiom of the level T is stated with
+  it.
 
 ## 7. Points for the user
 

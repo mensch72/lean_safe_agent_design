@@ -266,6 +266,9 @@ specification that follows from the answers is `model-design.md`.
   the closing remark of its questions.
 - **Answered (13 December 2026; ruling 71).** Not fixed: "don't fix it, rather derive it from
   suitable axioms". The forms are candidates, studied axiomatically.
+- **Findings (25 December 2026; `notes/phase-b-decision-rules.md`), no choice.** Candidate axioms
+  force the forms (b) and (c); between them decides only whether β_r carries the unit of L. The form
+  (a) can favour the action with the lower long-term power where ηρ ≠ 1.
 
 ### B3. Cyclic (stationary) examples: exact reproduction, or an event cut with an error bound?
 

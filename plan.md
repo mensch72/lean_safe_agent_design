@@ -5049,9 +5049,12 @@ user's choice among the candidates. Until then a formula appears here only as a 
   policy profiles of the two models correspond at the level of the waypoint chain (one composed
   kernel per event); the correspondence is stated explicitly, and this part of the task has a time
   box.
-  State (24 December 2026): level C and point (a) proved (`SafeAgents/Power/EmbeddingGAC.lean`,
-  `EmbeddingRank.lean`), with the agreement with `paperC` and the paper's acyclic form in
-  `Trial/Power/Embedding.lean`, whose definitions are for review; open: the levels I, P and L.
+  State (25 December 2026): proved at every level (`SafeAgents/Power/Embedding*.lean`,
+  `notes/phase-b-embedding.md`), with the points (a) to (f): C, I and P; T and L per event, for ρ = 1
+  with the Bellman equation (7); the time integral as κ times the form per event. The paper's acyclic
+  form (`Trial/Power/Embedding.lean`) and the occupation sum over a field
+  (`Trial/Power/EmbeddingOcc.lean`) are definitions for review. Equation (2) with ζ ≠ 1 is covered as
+  a form only. Open: the converse of point (b).
 - 3.2 GAC as a linear metric. Individual power in its two definitions (Section 5.6): (a) the paper's
   I_h for any goal set, computed pointwise from the GAC values, in the exact layer as the
   count-level quantity Σ_g C^ζ with natural ζ and over ℝ through logarithms; (b) the weighted
@@ -5080,15 +5083,19 @@ user's choice among the candidates. Until then a formula appears here only as a 
   ρ = 1 proved on the Round domain, also for the paper's own objects (`paperLP_bellman`,
   `notes/phase-b-ip-lp.md`); (a) stated for any goal set (`GoalSet.IsPowerCount`,
   `GoalSet.IsIndividualPower`); (b) the count, its recursion, the agreement theorem for natural and
-  real exponents and the special case of a tree proved (`notes/phase-b-trajectory-count.md`). Open:
-  LP on the general layer; which of the paper's axioms the count of (b) satisfies; the candidates of
-  ruling 71.
+  real exponents and the special case of a tree proved (`notes/phase-b-trajectory-count.md`), so of
+  (b) only the last sentence is missing: which of the paper's axioms the count satisfies (in work).
+  Ruling 71: the candidate axioms and the forms that they force are proved
+  (`notes/phase-b-decision-rules.md`); they leave the forms (b) and (c) of question B2 side by side,
+  and none is chosen. Open also: LP on the general layer.
 - 3.3 Invariance of all metrics under relabelling of states, events and goal labels.
-  State (25 December 2026, trial, for review): stated as one candidate axiom per level and proved
-  for all five levels from the axioms that say what each level depends on, on the Round domain
-  (`roundAxiomRelabel_chain`) and the timed part of the SemiMarkov domain (`smAxiomRelabel_chain`),
-  and for the library's forms on the general layer (`paperForms_axiomRelabel`); the count on trees
-  (`roundAxiomRelabelCount_of_axiomCN1`). Files: `Trial/Power/Relabel*.lean`.
+  State (25 December 2026): proved, in the trial; the definitions are for review. Invariance is one
+  candidate axiom per level. It is proved for all five levels from the axioms that say what each
+  level depends on, on the Round domain (`roundAxiomRelabel_chain`), the timed part of the
+  SemiMarkov domain (`smAxiomRelabel_chain`) and the Tick domain (`tickAxiomRelabel_chain`), and for
+  the library's forms on the general layer (`paperForms_axiomRelabel`); for the counts on the Round
+  domain, and for the weighted trajectory count on every finite model
+  (`HumanModel.RelabelledAlong.trajCount_eq`). Files: `Trial/Power/Relabel*.lean`.
 - 3.6 Decision 13: power under a policy model of the AI player that depends on the metrics, actual
   and hypothetical, computed by one backward induction. Two parameters are kept apart: the policy
   model under which power is evaluated, and the policy that generates the path law. Commitments are
@@ -5109,8 +5116,10 @@ user's choice among the candidates. Until then a formula appears here only as a 
   `notes/phase-b-policy-model.md`): defined and proved for ρ = 1: exactly one solution
   (`jointStaged_existsUnique`), the candidate theorem (`bindingGainsNothing_of_ignoresMetrics`),
   its counterexample for the actual policy (`not_bindingGainsNothingActual`), the switching basis
-  and commitments. Open: ρ ≠ 1, AI players that do not observe the state (ruling 65), rules with a
-  memory update.
+  and commitments. The switching basis agrees with that of the Round domain,
+  `RoundModel.withSwitch`, in the form and in the laws of a round (`RoundModel.withSwitch_toGame`,
+  `RoundModel.withSwitch_lawAfter`). Open: the corollary for the values, ρ ≠ 1, AI players that do
+  not observe the state (ruling 65), rules with a memory update.
 - 3.7 Selected results of the paper that are within reach. Start with two. (a) The corollary that
   protects a person's last bit of power (Corollary 1: if k ≤ 2^ξ − 1, reducing one person's power
   from 1 bit to 0 cannot be made up by raising k others' powers from 1 bit each to any values). (b)
@@ -5128,6 +5137,11 @@ user's choice among the candidates. Until then a formula appears here only as a 
   individual power (by hand, the bound k ≤ 2^(ξx) − 1; a binary choice and one rescaled unit are the
   cases x = 1/ζ and x = 1); "bit" means a binary choice. The examples of the dynamic-consistency
   note are recomputed with η = 1 on the rescaled scale and stated over ℝ (ruling 73; question C3).
+  State (25 December 2026; the definitions for review): (a) proved for any initial level, on the
+  log-sum and the log-mean form, with the exact bound (`Trial/Power/PaperResultsCor1.lean`). (b) The
+  function of the menu size is studied (`SafeAgents/Power/PaperResultsMenu.lean`); an optimal size
+  is its peak rounded down or up, not always to the nearest integer (`not_menuNearestInteger`).
+  Open: the model of (b).
 - 3.9 Bridges to GameTheory, in the separate bridge library (decision 8; Section 7.3): the path law
   and the expected values at the weight 1 on every move (before the batch: at rate 0) of an embedded
   EMPO model agree with those of its image in GameTheory, with `FOSG.Game` as the target and
@@ -5212,6 +5226,8 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   Done in the trial (25 December 2026; the definitions for review): the likelihoods agree with the
   closed model (`like_treeView`, and `range_like_treeView` for the resolutions of ambiguity), and so
   do the probabilities of reaching each node (`nodeProb_treeView`): `Trial/Resp/Unfold*.lean`.
+  Ambiguity is resolved per history there; with a resolution per state the likelihoods can differ
+  (`not_PerDrawAttains`, question B6), except on tree-shaped models.
 - 4.2 Apply existing theorems of `responsibility_theory` to unfolded models directly, without
   re-proving or copying them. Nearly all of them assume the library's well-formedness `GTree.WF`,
   whose structural part is the label condition of task 4.1, not perfect recall
@@ -5223,6 +5239,10 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   choice is postponed in the library. Working default: the variants 0 to 4 first and the working
   main measure second, with every claim stated per measure; this task is reworded after the user's
   choice.
+  In work (25 December 2026; trial, for review): `Trial/Resp/Apply*.lean` for the variants 0 to 4,
+  among them that a group without an own decision in a play bears no backward responsibility for it
+  (`viewRb_eq_zero_of_no_decision`), and that under the variants 2 and 4 a group can avoid backward
+  responsibility (`avoidable_quwods`, `avoidable_odquwns`).
 - 4.3 The recall predicates, characterised by the information maps together with the histories from
   a start state x₀: no absent-mindedness (the label condition), complete information, and perfect
   group recall, which for a group of one member is the perfect recall of that agent. Recall is
@@ -5248,7 +5268,10 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   `PlayedForm.IsReordering.waypointChain_eq`). For the linear metrics the statement is false as
   written, since one may pay for a hidden sub-move (`PlayedForm.not_LinValueReorderInvariant`); it
   holds for those that read the model at its waypoints only, with GAC and the capability of every
-  goal. Open: believed joint policies, chance between sub-moves, the comparison with GameTheory.
+  goal. A swap of two sub-moves also covers hidden chance moves and correlated joint policies
+  (`EventGameForm.IsHiddenSwapAt`). Open: a permutation of three or more sub-moves in models of
+  another form, that the rounds of the library have the form `GroupEvents`, and the comparison with
+  GameTheory; the time box is used up.
   Decided by ruling 53 (questions C6 and C33; register ST-16): by default every decision node of an
   embedded tree is its own event (every move is a waypoint); the modeller may declare a group of
   decisions simultaneous, which makes the group one event. "Within an event" therefore covers a

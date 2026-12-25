@@ -6,13 +6,13 @@ import Trial.Aspiration.RulePropagates
 The counter-model to `ExistsPropagatingRule` (`Trial/Aspiration/RulePropagates.lean`): chance tosses
 a coin, and the AI player guesses the result in a pre-event state that does not show it.  A right
 guess contributes `1`, a wrong one `-1`.  The set-valued recursion chooses separately after `heads`
-and after `tails`, so `1` is feasible at the start.  A rule that keeps its aspirations inside the
-feasibility sets must hold the aspiration `{1}` after both results, so its label at the guess is
-the same, and one law would have to guess right in both cases.
+and after `tails`, so `1` is feasible at the start.  A rule that propagates the aspiration `{1}`
+inside the feasibility sets must hold it after both results, so its label at the guess is the
+same, and one law would have to guess right in both cases.
 
-* `not_keepsInside`: no rule whose labels are told apart by their meaning keeps the aspiration
-  `{1}` inside the feasibility sets.  The law of the rule is not restricted: it may leave the menu,
-  and its weights need not be a probability.
+* `not_propagatesFrom`: no rule whose labels are told apart by their meaning propagates the
+  aspiration `{1}` inside the feasibility sets.  The law of the rule is not restricted: it may
+  leave the menu, and its weights need not be a probability.
 * `not_existsPropagatingRule`: the claim is false, for the largest self-supporting family.
 -/
 
@@ -200,7 +200,7 @@ the draw means `{1}` too, and the law guesses right in expectation.
 * `Λ`: the labels
 * `r`: the rule
 * `z₀`: the start pair
-* `h`: the hypothesis that the rule keeps its aspirations inside the feasibility sets
+* `h`: the hypothesis that the rule propagates inside the feasibility sets from `z₀` on
 * `x`, `ℓ`: a result of the coin and the label there
 * `hx`: the hypothesis that `x` is `heads` or `tails`
 * `hr`: the hypothesis that `(x, ℓ)` is reached
@@ -209,7 +209,7 @@ the draw means `{1}` too, and the law guesses right in expectation.
 The result is that the label `r.updDraw ℓ x eA guess` means `{1}`, and that the expected
 contribution of the guess under its law is 1. -/
 theorem guess_law {Λ : Type} {r : AspRule sig Coin ℚ ℚ Λ} {z₀ : Coin × Λ}
-    (h : r.KeepsInside spec (fun _ => 0) spec.feasFamily z₀) {x : Coin} {ℓ : Λ}
+    (h : r.PropagatesFrom spec (fun _ => 0) spec.feasFamily z₀) {x : Coin} {ℓ : Λ}
     (hx : x = .heads ∨ x = .tails) (hr : r.Reached spec z₀ (x, ℓ)) (hℓ : r.mean ℓ = {1}) :
     r.mean (r.updDraw ℓ x .eA .guess) = {1} ∧
       ((r.pol (r.updDraw ℓ x .eA .guess) .eA .guess).expect fun a =>
@@ -252,9 +252,9 @@ theorem guess_law {Λ : Type} {r : AspRule sig Coin ℚ ℚ Λ} {z₀ : Coin × 
   rw [hval] at hmem
   exact hmem
 
-/-- **no rule whose labels are told apart by their meaning keeps the aspiration `{1}` inside the
-feasibility sets**: after both results of the coin the label must mean `{1}`, so the label at the
-guess is the same, and one law would have the expected contribution 1 after `heads` and after
+/-- **no rule whose labels are told apart by their meaning propagates the aspiration `{1}` inside
+the feasibility sets**: after both results of the coin the label must mean `{1}`, so the label at
+the guess is the same, and one law would have the expected contribution 1 after `heads` and after
 `tails`, where the contributions are opposite.  Nothing is asked of the law of the rule.
 
 * `Λ`: the labels
@@ -263,10 +263,10 @@ guess is the same, and one law would have the expected contribution 1 after `hea
 * `ℓ₀`: the start label
 * `h₀`: the hypothesis that it means `{1}`
 
-The result is that `r.KeepsInside spec (fun _ => 0) spec.feasFamily (start, ℓ₀)` fails. -/
-theorem not_keepsInside {Λ : Type} (r : AspRule sig Coin ℚ ℚ Λ)
+The result is that `r.PropagatesFrom spec (fun _ => 0) spec.feasFamily (start, ℓ₀)` fails. -/
+theorem not_propagatesFrom {Λ : Type} (r : AspRule sig Coin ℚ ℚ Λ)
     (hr : Function.Injective r.mean) (ℓ₀ : Λ) (h₀ : r.mean ℓ₀ = {1}) :
-    ¬ r.KeepsInside spec (fun _ => 0) spec.feasFamily (.start, ℓ₀) := by
+    ¬ r.PropagatesFrom spec (fun _ => 0) spec.feasFamily (.start, ℓ₀) := by
   intro h
   have hrefl : r.Reached spec (.start, ℓ₀) (.start, ℓ₀) := Relation.ReflTransGen.refl
   have hs := (h _ hrefl).2.2
@@ -336,9 +336,10 @@ end HiddenCoin
 
 /-- **the intended form of `exists_rule` is false**: in the form `HiddenCoin.game`, with the family
 of all the feasibility sets (the largest self-supporting family) and the aspiration `{1}`, no rule
-with aspiration sets as labels keeps its aspirations inside the family.  The cause is that the law
-of a rule reads the label and the pending move but not the source, while the contributions read
-the source; `SourceDetermined` repairs it (`exists_rule_of_sourceDetermined`).
+with aspiration sets as labels propagates inside the family.  The cause is that the law of a rule
+reads the label and the pending move but not the source, while the contributions read the source;
+`SourceDetermined` repairs it (`exists_rule_of_sourceDetermined`), and so does a label that stores
+the source (`exists_rule_sourceLabel`).
 
 No parameters.  The result is the negation of `ExistsPropagatingRule`. -/
 theorem not_existsPropagatingRule : ¬ ExistsPropagatingRule := by
@@ -360,7 +361,7 @@ theorem not_existsPropagatingRule : ¬ ExistsPropagatingRule := by
       HiddenCoin.pol_policy.onMenu)
     hconv hpend hact (Set.singleton_subset_iff.2 HiddenCoin.one_mem_feas_start)
     (Set.singleton_nonempty _)
-  exact HiddenCoin.not_keepsInside r (hr ▸ Function.injective_id) {1} (by rw [hr]; rfl) hk
+  exact HiddenCoin.not_propagatesFrom r (hr ▸ Function.injective_id) {1} (by rw [hr]; rfl) hk
 
 end Aspiration
 

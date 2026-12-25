@@ -13,8 +13,8 @@ and the disproved ones of the same step are in the library, in
   `SafeAgents/Power/Axioms/SMSplitExposure*.lean`: the construction of splits proves exposure,
   and the equivalence `smInstPathStepEndClaim_iff` gives the path claim.
 * `SMFirstTheoremTStep`, the first theorem of the level T on step plays with the end weight
-  `1/(1 − γ)`, open; it holds when every step play has the duration 0
-  (`SMFirstTheoremTStepZero`).
+  `1/(1 − γ)`, moved with its proof to `SafeAgents/Power/Axioms/SMInstTZero.lean`: it holds, but
+  only because under its axioms every step play has the duration 0.
 * `SMFirstTheoremTInst` and `SMFirstTheoremTInstEnd`, the first theorems under the instant
   reading with the end weights `1/(1 − γ)` and 1, open: the library realises instant paths only
   on plays of the duration 0 (`TimedSit.instPath_of_dur_zero`).
@@ -23,30 +23,6 @@ and the disproved ones of the same step are in the library, in
 namespace SafeAgents
 
 open Set
-
-/-- **The first theorem of the level T on step plays, end weight `1/(1 − γ)`** (ruling 112).
-**Status**: [open]. It holds if every step play has the duration 0
-(`SMFirstTheoremTStepZero`), and with the parameters of the form with the end weight 1 only then
-(`smTPStepSum_iff`); positive durations make the two instant sums differ
-(`instSum_lt_instEndSum`), so the end-weight-1 proof does not transfer.
-
-The claim has no parameters. Inside it, the named hypotheses Q1 for sequences and for lotteries
-and Q3 are arguments (rule 8a); for every capability object `C`, individual power object `I`,
-aggregate `P` and trajectory-specific object `T` over ℝ, the hypotheses are those of
-`SMFirstTheoremTEv`.
-
-The result is that proposition: under them, `T` has `SMTPSecondFormStep` or
-`SMTPThirdFormStep`, and `SMTPThirdFormStep` if (T4a) per event holds as well. -/
-def SMFirstTheoremTStep : Prop :=
-  QuasiArithRepSeq → QuasiArithRepLottery → AdditiveOuter →
-  ∀ (C : GACObject ℝ) (I : IPObject ℝ) (P : PPObject ℝ) (T : TPObject ℝ),
-    AxiomC1cSM C → AxiomC2aSM C → AxiomC3tSM C → AxiomC4tSMEnd C → AxiomC5aSMEnd C →
-    AxiomI1aSM C I → AxiomI2aSM C I → AxiomI3aSM C I → AxiomI4bSM C I → AxiomI7SSM I →
-    AxiomP1aSM I P → AxiomP2aSM I P → AxiomP8SSM P → AxiomP3aSM I P → AxiomP4aSM I P →
-    AxiomP5SCSM P →
-    AxiomT1wEv P T → AxiomT0wEv P T → AxiomTMergeEv P T → AxiomT2wEv P T → AxiomT3wEv P T →
-    AxiomT5wEv P T → AxiomT6wEv P T → AxiomT7wEv P T → AxiomT8SEv T →
-    (SMTPSecondFormStep P T ∨ SMTPThirdFormStep P T) ∧ (AxiomT4aEv P T → SMTPThirdFormStep P T)
 
 /-- **The first theorem of the level T under the instant reading, end weight `1/(1 − γ)`**
 (`notes/phase-a-g-semimarkov.md`, Section 3.6; ruling 112). **Status**: [open]. Split exposure

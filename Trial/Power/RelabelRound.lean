@@ -24,7 +24,7 @@ changed (a relation, ruling 107).
   * level I: it follows from level C and neutrality (I1a), `roundAxiomRelabelI_of_axiomI1a`;
     so every form `IPSumForm` has it, `roundAxiomRelabelI_of_ipSumForm`;
   * level P: it follows from level I and anonymity (P1a), `roundAxiomRelabelP_of_axiomP1a`.
-  The levels T and L are stated only.
+  The levels T and L are in `Trial/Power/RelabelRoundTL.lean`.
 
 ## Choices to revisit (for review)
 

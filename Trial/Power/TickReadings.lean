@@ -135,7 +135,8 @@ def TickFirstTheoremGAC : Prop :=
 /-- **(M7): (I6n) conflicts with (I2a) on the Tick domain**, as a claim: with (I1a), (I4b) and
 scaled profiles realised, and the profiles `(1, y, y)` for `y` in `(0, 1)`, `(1, 1, 1)` and
 `(1, 1)` realised, no individual power satisfies (I2a) and (I6n).  The argument of the
-specification is a sketch of the lexicographic form.
+specification is a sketch of the lexicographic form.  False as stated (`not_FindingI6nI2aTick`,
+`Trial/Power/I6nI2aNot.lean`).
 
 The claim has no parameters; inside it, for every capability object `C` and individual power `I`
 on the general layer over ℝ, the hypotheses are (I1a) and (I4b) on the Tick domain

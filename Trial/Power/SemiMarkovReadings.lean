@@ -117,7 +117,8 @@ def SMFirstTheoremGAC : Prop :=
 
 /-! ### Level I -/
 
-/-- **(M7) on the domain**, as a claim: (I6n) conflicts with (I2a).
+/-- **(M7) on the domain**, as a claim: (I6n) conflicts with (I2a).  False as stated
+(`not_FindingI6nI2aSM`, `Trial/Power/I6nI2aNot.lean`).
 
 The claim has no parameters; inside it, for every capability object `C` and individual power `I`
 on the general layer over ℝ, the hypotheses are: (I1a) and (I4b) on the domain (`AxiomI1aSM`,

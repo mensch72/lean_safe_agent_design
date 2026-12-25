@@ -80,6 +80,8 @@ successor chosen by the action.
 * `e`: the event type, not chance (`he`)
 * `k`: the action, a position in `Step.all`
 * `s`: the step at position `k` (`hk`)
+* `he`: `e` is not the chance event
+* `hk`: the step number `k` below the position `x` is `s`
 
 The result is `(embed T ag wp).land e x k = pure (x.snoc s)`. -/
 theorem embed_land_pure {x : Path T} {e : EEv S.Y} {k : ℕ} {s : Step x.subtree}
@@ -128,6 +130,8 @@ theorem embed_land_chn (x : Path T) (k : ℕ) :
 * `e`: the event type, not chance (`he`)
 * `k`: the action, a position in `Step.all`
 * `s`: the step at position `k` (`hk`)
+* `he`: `e` is not the chance event
+* `hk`: the step number `k` below the position `x` is `s`
 
 The result is `((embed T ag wp).land e x k).normal.entries = [(x.snoc s, 1)]`. -/
 theorem embed_land_normal_pure {x : Path T} {e : EEv S.Y} {k : ℕ} {s : Step x.subtree}
@@ -176,6 +180,9 @@ theorem embed_land_normal_chn (x : Path T) (k : ℕ)
 * `e`: the event type of the node's move (`hn`)
 * `k`: the action, on the menu (`hk`)
 * `s`: the step, whose end the landing law charges (`hc`)
+* `hn`: `e` is the event of the node at `x`
+* `hk`: `k` is on the menu
+* `hc`: the landing at the position after `s` has positive weight
 
 The result is `(embed T ag wp).IsMove ⟨x, e, x, k, x.snoc s⟩`. -/
 theorem embed_isMove_step {x : Path T} {e : EEv S.Y} {k : ℕ} (s : Step x.subtree)
@@ -203,6 +210,7 @@ at that position is a renaming of a tree `t` whose root is a decision node with 
 * `hl`: the hypothesis that the label `(dec y, b)` occurs
 * `c`: the successors of the node of the round trip
 * `H`: the renamings, `c i` to the target of step `i` of `Step.all t`
+* `hn`: the root of `t` is a decision node with the label `y`
 
 The result is a renaming from `.decision ⟨(dec y, b), hl⟩ c` to `t.mapO some`. -/
 theorem renaming_dec_of (t : GTree S O K) (y : S.Y) (hn : nodeEv t = some (.dec y))
@@ -231,6 +239,7 @@ omit [DecidableEq K] in
 
 * `Sg`, `O'`, `K`: the tree signature, the outcomes and the scalars
 * `d`: the default tree
+* `[Field K]`: the arithmetic and the order of the weights, and equality tests
 
 The result is `mkChance d [] = d`. -/
 theorem mkChance_nil {Sg : Responsibility.Sig} {O' : Type} (d : GTree Sg O' K) :
@@ -242,6 +251,7 @@ omit [DecidableEq K] in
 * `Sg`, `O'`, `K`: the tree signature, the outcomes and the scalars
 * `d`: the default tree
 * `p`: the entry
+* `[Field K]`: the arithmetic and the order of the weights, and equality tests
 
 The result is `mkChance d [p] = p.2`. -/
 theorem mkChance_one {Sg : Responsibility.Sig} {O' : Type} (d : GTree Sg O' K)
@@ -259,6 +269,8 @@ of the tree, is a renaming of that node.
 * `wp`: the waypoint flag at each position of `T`
 * `h`: the history
 * `x`: its end state (`hx`), a position without a move (`hne`)
+* `hx`: the history `h` ends at `x`
+* `hne`: the node at `x` is a leaf
 
 The result is a renaming from `.outcome h` to `x.subtree.mapO some`. -/
 theorem rt_outcome (h : List (Move (embSig T ag) (Path T))) (x : Path T)
@@ -294,6 +306,9 @@ no branch of probability zero and no unary node.  By recursion on the fuel.
 * `wp`: the waypoint flag at each position of `T`
 * `[LinearOrder K]`, `[IsStrictOrderedRing K]`: the ordered field of the probabilities
 * `π`: the profile (never read)
+* `n`: the fuel
+* `h`: the history so far
+* `x`: the position in the tree
 
 Its arguments after `π` are, in order: the fuel `n`; the history `h`; the position `x`; the
 hypotheses that `h` is a history from the root, that it ends at `x`, that

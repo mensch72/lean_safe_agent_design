@@ -10,11 +10,16 @@ refinement is followed until the exit, and then the next option is chosen.
 
 * **The behaviour itself**: `EventGameForm.optionForm`, the fine form with the choice of an option
   as a move of the deciding player and the running option as a memory component of the state;
-  `MacroSpec.behaviour`, the state policy of that form that a policy over options induces.
-* **Its evaluation by the recursion over exits**: `optionsConst`, `optionsKernel`, `optionsValue`.
+  `MacroSpec.behaviour`, the state policy of that form that a policy over options induces.  Laws:
+  `EventGameForm.optionForm_isMove`, `EventGameForm.optionForm_rankLaw`,
+  `MacroSpec.behaviour_onMenu`.
+* **The value of a run**: `runValue`, `runValue_eq`.
 * **The hypotheses on the inputs**: `InputsAgree`.
-* **The theorem**, `linValueRepl_macro_options` (coarse value with inputs = fine value of the
-  induced behaviour, at every retained state.
+
+The other files: `HierarchyOptionsValue.lean` (the recursion over exits is the value of the
+induced behaviour), `HierarchyOptionsExact.lean` (the exactness theorem),
+`HierarchyOptionsCells.lean` (when the hypotheses hold), `HierarchyOptionsWF.lean` (the fine form
+with options is well-formed, and the induced behaviour is a policy and a profile).
 -/
 
 namespace SafeAgents
@@ -121,8 +126,9 @@ forbids (plan Section 5.8).
 * `G`: the fine form
 * `M`: the data of the elimination, of which the options, the cells, the terminal fine states, the
   deciding player and its information are read (not the refinements)
-* `knows`: the movers who know which option runs (at least those whose policy depends on it,
-  `MacroSpec.behaviour_eq_lift`); the values of a fixed behaviour do not depend on it
+* `knows`: the movers who know which option runs (at least those whose policy depends on it:
+  `MacroSpec.behaviour_eq_lift` in `Trial/Levels/HierarchyOptionsWF.lean`); the values of a fixed
+  behaviour do not depend on it
 
 The result is a form over `optionSig` on the fine states with the memory. -/
 def EventGameForm.optionForm [One K] [NoWait D] (G : EventGameForm S X K D)
@@ -390,25 +396,29 @@ theorem MacroSpec.behaviour_onMenu [Semiring K] [NoWait D] (G : EventGameForm S 
 
 end OptionLaws
 
+/-! ### The hypotheses on the inputs -/
+
 section Exactness
 
-variable {S : GameSig} {X K V Xc C Bc O : Type} [Field K] [DecidableEq C] [DecidableEq Bc]
-  [DecidableEq O] [AddCommMonoid V] [Module K V]
+variable {S : GameSig} {X K V Xc C Bc O : Type} [Semiring K] [DecidableEq C] [AddCommMonoid V]
+  [Module K V]
 
 /-- **the inputs at a coarse state are the data of its retained fine states**, for one linear
 metric and every option: the named hypothesis under which the macro model is exact for the metric.
 The inputs `macroInputs` are means over the cell weights of the coarse state; the property asks
-that at every retained state `y` the mean is the value at `y`.  It holds in particular when the
-cell weight of `p y` is the point mass at `y` (`InputsAgree.of_pure`), and when the data do not
-depend on the state within the cell (exact lumping).
+that at every retained state `y` the mean is the value at `y`.  Three sufficient conditions are
+proved in `Trial/Levels/HierarchyOptionsCells.lean`: the data do not depend on the state within the
+cell (`InputsAgree.of_cells`); the cell weight of `p y` is the point mass at `y`
+(`InputsAgree.of_pure`); the options lump exactly (`InputsAgree.of_lump`).  It is met on an example
+in `Trial/Levels/HierarchyOptionsEx.lean` (`BldgExample.effort_inputsAgree`).
 
 * `S`: the fine signature
 * `X`: the fine states
 * `K`, `V`: the scalars and the values
 * `Xc`, `C`, `Bc`, `O`: the coarse states, the cells that end an option, the coarse information
   states and the options
-* `[Field K]`, `[DecidableEq C]`, `[DecidableEq Bc]`, `[DecidableEq O]`: as in `macroInputs`
-* `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over `K`
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `[DecidableEq C]`: the comparison of the cells
 * `G`: the fine form
 * `M`: the data of the elimination
 * `w`: the weight of each fine move (the metric's discounting)
@@ -421,25 +431,59 @@ The result is a proposition, the conjunction of the five fields. -/
 structure InputsAgree (G : EventGameForm S X K) (M : MacroSpec S X K Xc C Bc O)
     (w : Move S X → K) (cm : Move S X → V) (κ : Move S X → K) (cont : X → V) (ret : X → Prop) :
     Prop where
-  /-- the exits of every option from a retained state are retained -/
+  /-- the exits of every option from a retained state are retained
+
+  * `S`, `X`, `K`, `V`, `Xc`, `C`, `Bc`, `O`, `[Semiring K]`, `[DecidableEq C]`,
+    `[AddCommMonoid V]`, `[Module K V]`, `G`, `M`, `w`, `cm`, `κ`, `cont`, `ret`: as in
+    `InputsAgree`
+  * `self`: the proof that the inputs agree
+  * `y`: the retained state
+  * `o`: the option
+  * `y'`: the exit -/
   exits : ∀ y, ret y → ∀ o ∈ M.opts, ∀ y' ∈ (exitKernel G.rank
     (G.linKernel (M.refine o) fun m => w m * κ m).toKern M.cellOf M.term y).support, ret y'
-  /-- what the metric collects along the stretch of an option has at `y` the mean of the cell -/
+  /-- what the metric collects along the stretch of an option has at `y` the mean of the cell
+
+  * `S`, `X`, `K`, `V`, `Xc`, `C`, `Bc`, `O`, `[Semiring K]`, `[DecidableEq C]`,
+    `[AddCommMonoid V]`, `[Module K V]`, `G`, `M`, `w`, `cm`, `κ`, `cont`, `ret`: as in
+    `InputsAgree`
+  * `self`: the proof that the inputs agree
+  * `y`: the retained state
+  * `o`: the option -/
   const : ∀ y, ret y → G.isTerminal y = false → ∀ o ∈ M.opts,
     (M.μ (M.p y)).expect (fun y' => elimConst G.rank
       (G.linConst (M.refine o) (fun m => w m • cm m) cont)
       (G.linKernel (M.refine o) fun m => w m * κ m).toKern (exitSet M.cellOf M.term y') y')
     = elimConst G.rank (G.linConst (M.refine o) (fun m => w m • cm m) cont)
       (G.linKernel (M.refine o) fun m => w m * κ m).toKern (exitSet M.cellOf M.term y) y
-  /-- the coarse image of the weighted exit law of an option has at `y` the mean of the cell -/
+  /-- the coarse image of the weighted exit law of an option has at `y` the mean of the cell
+
+  * `S`, `X`, `K`, `V`, `Xc`, `C`, `Bc`, `O`, `[Semiring K]`, `[DecidableEq C]`,
+    `[AddCommMonoid V]`, `[Module K V]`, `G`, `M`, `w`, `cm`, `κ`, `cont`, `ret`: as in
+    `InputsAgree`
+  * `self`: the proof that the inputs agree
+  * `y`: the retained state
+  * `o`: the option -/
   kern : ∀ y, ret y → G.isTerminal y = false → ∀ o ∈ M.opts,
     Meas.bind (M.μ (M.p y)).toFinsupp (fun y' => Meas.map M.p (exitKernel G.rank
       (G.linKernel (M.refine o) fun m => w m * κ m).toKern M.cellOf M.term y'))
     = Meas.map M.p (exitKernel G.rank (G.linKernel (M.refine o) fun m => w m * κ m).toKern
       M.cellOf M.term y)
-  /-- the coarse model ends at the image of a retained state exactly if the fine one ends there -/
+  /-- the coarse model ends at the image of a retained state exactly if the fine one ends there
+
+  * `S`, `X`, `K`, `V`, `Xc`, `C`, `Bc`, `O`, `[Semiring K]`, `[DecidableEq C]`,
+    `[AddCommMonoid V]`, `[Module K V]`, `G`, `M`, `w`, `cm`, `κ`, `cont`, `ret`: as in
+    `InputsAgree`
+  * `self`: the proof that the inputs agree
+  * `y`: the retained state -/
   term : ∀ y, ret y → M.termC (M.p y) = G.isTerminal y
-  /-- at a terminal retained state the continuation has the mean of the cell -/
+  /-- at a terminal retained state the continuation has the mean of the cell
+
+  * `S`, `X`, `K`, `V`, `Xc`, `C`, `Bc`, `O`, `[Semiring K]`, `[DecidableEq C]`,
+    `[AddCommMonoid V]`, `[Module K V]`, `G`, `M`, `w`, `cm`, `κ`, `cont`, `ret`: as in
+    `InputsAgree`
+  * `self`: the proof that the inputs agree
+  * `y`: the retained state -/
   bound : ∀ y, ret y → G.isTerminal y = true → (M.μ (M.p y)).expect cont = cont y
 
 end Exactness

@@ -4690,8 +4690,10 @@ Not settled, or not honoured as stated:
       **[checked]**);
     - that the "others" properties of the interpreted record are equivalent to those of the Round
       domain, and that the number of moves that `othersLaw` reads is enough (Sections 6.3, 8.2;
-      **[one route]**);
-    - that the interpreted product is uncorrelated at the draws (Section 3.5; **[checked]**);
+      **[one route]**; one direction proved on 25 December 2026,
+      `RoundModel.toHumanModel_othersIgnoreAim`, the converse open);
+    - that the interpreted product is uncorrelated at the draws (Section 3.5; **[checked]**; proved
+      on 25 December 2026, `RoundForm.embPS_uncorrelatedAtDraws`);
     - the lemmas of the port that ask `IsPolicy` (the law of a move and of a step are probabilities,
       the laws of paths, the bridge to Mathlib), restated with `IsPolicyAtDraws` (**[one route]**);
     - the landing bound with the data of the replacement candidate, under `LandsBelow`

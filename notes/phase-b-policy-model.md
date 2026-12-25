@@ -152,8 +152,38 @@ adversary of each goal; the aggregate at `s0` (`Trial/Power/PolicyModelTree1Chan
 
 This binding gains at 1/100 per period and no longer at 1/10.
 
-`[open]`: that the two forms agree (a form whose states carry the flag), and that the second agrees
-with `RoundModel.withSwitch` of the Round domain.
+**The two forms agree on capability** (`Trial/Power/PolicyModelFlagForm.lean`).
+`EventGameForm.withSwitchFlag G stayP` is the form whose states carry the flag; `stayP` is the
+probability of no change during a move.  Proved:
+
+* `EventGameForm.withSwitchFlag_flag_stays`: the flag, once set, stays;
+* `switchValue_eq_flagForm`: the capability under `PolicyModel.switching` on this form is the
+  component of `switchStaged` with the flag, if the models read the capability components only and
+  the change is independent of the discounting given the move (exact for waits of fixed length).
+
+The aggregates are not compared: on the flagged form the path law contains the changes.
+
+`[open]`: a flagged form for random waits, whose waits would depend on the flag.
+
+**The flagged form agrees with `RoundModel.withSwitch` of the Round domain**, for the forms and for
+the laws of a round (`Trial/Power/PolicyModelRoundSwitch.lean`).  Both constructions
+draw the flag at a landing, after the actions, and take the flag of the start state as given.  The
+Round model draws it once per round, at the landing by chance.  So the variant that fits is
+`roundStay p`: the probability of no change is `1 - p` at that landing and 1 at the sub-moves
+before it, which take no time.
+
+* Proved: `RoundModel.withSwitch_toGame`.  The form of `RoundModel.withSwitch M p` is
+  `M.toGame.withSwitchFlag (roundStay p)` up to a relabelling of the states: equal draws, menus,
+  waits, waypoints and ranks, and every landing has the same law.  The forms are not equal: in the
+  Round model the players observe the flag.
+* Proved: `RoundModel.withSwitch_lawAfter`.  After any list of moves, in particular after a round,
+  the state and the flag have the same law on both, from both flags.
+* Disproved: `SwitchAtEveryMoveAgrees` (`not_switchAtEveryMoveAgrees`), the same claim for a draw at
+  every move.  The smallest example has no humans, one action and one round: for `p = 1/2` the flag
+  is set after the round with probability 3/4 in place of 1/2.
+
+`[open]`: the equality of the values, `switchValue` on `M.toGame` against the capability on
+`RoundModel.withSwitch M p` under `RoundModel.switchPolicy`.
 
 ## 6. Commitments
 
@@ -201,7 +231,10 @@ Task 3.6 and its amendments, sentence by sentence.
    under the switching basis `switchStaged_existsUnique`.
 9. *Ruling 74 (c): the harmful model is the switching basis and part of the task.*  Stated as
    `switchStaged` with `SwitchWeights.perTime`; proved: `switchValue_after`,
-   `bindingGainsNothing_change`, `not_bindingGainsNothingChange` (Section 5).
+   `switchValue_eq_flagForm`, `bindingGainsNothing_change`, `not_bindingGainsNothingChange`.
+   The agreement with `RoundModel.withSwitch` is proved for the forms and the laws of a round
+   (`RoundModel.withSwitch_toGame`, `RoundModel.withSwitch_lawAfter`), and `[open]` for the values
+   (Section 5).
 10. *Ruling 74 (c): the sign-flip forms are not defined.*  None is; there is nothing to prove.
 
 ## 8. Limits and points for review
@@ -219,3 +252,5 @@ Task 3.6 and its amendments, sentence by sentence.
    weight of a change is not negative is a hypothesis of the theorems that need it.
 6. `uniformTie` counts an action that is listed twice twice; the menus of a well-formed form have
    no repetition.
+7. A `DecisionRule` reads the menu and the values of the actions.  An update of the agent's memory,
+   which decision 13 allows where a rule needs it (design principle 8), is `[open]`.
