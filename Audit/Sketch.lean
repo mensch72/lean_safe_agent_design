@@ -139,6 +139,8 @@ import Trial.GoalFree.BitsNeeded
 import Trial.GoalFree.BitsRatio
 import Trial.GoalFree.BitsSpread
 import Trial.GoalFree.Capacity
+import Trial.GoalFree.CommonLot
+import Trial.GoalFree.Complete
 import Trial.GoalFree.Differences
 import Trial.GoalFree.Family
 import Trial.GoalFree.Floor
@@ -161,6 +163,10 @@ import Trial.GoalFree.OrderMeans
 import Trial.GoalFree.Orders
 import Trial.GoalFree.OrdersChoice
 import Trial.GoalFree.Own
+import Trial.GoalFree.People
+import Trial.GoalFree.PeopleForm
+import Trial.GoalFree.PeopleMetrics
+import Trial.GoalFree.PeopleNeeded
 import Trial.GoalFree.PlanCapacity
 import Trial.GoalFree.RegAbove
 import Trial.GoalFree.RegBasics
@@ -189,6 +195,7 @@ import Trial.GoalFree.UniqueForm
 import Trial.GoalFree.UniqueScale
 import Trial.GoalFree.UniqueSteps
 import Trial.GoalFree.UniqueTold
+import Trial.GoalFree.Veil
 import Trial.Groups.GroupInfoEx
 import Trial.Groups.Pooling
 import Trial.Groups.PoolingEx

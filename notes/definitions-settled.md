@@ -396,3 +396,9 @@ Namespace `SafeAgents.GoalFree`, `Trial/GoalFree/`; plan task 3.8 (h), rulings 1
 | `GoalFree.roundsCapacity` | The play goes to its end; the discount applies once in each round to the value that follows. | With the option to stop at every place (`GoalFree.courses`); a discount inside the capabilities. |
 | `GoalFree.pursuit`, `GoalFree.goalInfo` | The goal is drawn first, then a plan, with chances that depend on the goal; the observer sees the outcome and no act that it does not record. | The observer sees the acts too: then each act is a part of the outcome. |
 | `GoalFree.missed` | Every outcome is a goal, drawn in proportion to its weight in the count, and pursued with the plan that is the surest for it. | |
+| `GoalFree.IsPeople`, `GoalFree.alone` | A group is a list of players, each with a number of humans and one situation for all of them; the metric for one person is the value of one human alone. | A metric for one person given beforehand (`WholeAgg.AggAxioms`, on numbers). |
+| `GoalFree.AxiomPeopleAlike` | Everybody has the same further situation, unrelated to the first and for each human on their own. | One further situation that all share. |
+| `GoalFree.AxiomPeopleNoComp` | For some group and some number of humans the value stays bounded, whatever situation the further player has. | For all groups; with the other axioms this follows. |
+| `GoalFree.AxiomVeil` | The shares of the group add up to one human in total, and the one human sees the result of the lot before planning. | The human does not see it (`Pool.Menu.mix`). |
+| `GoalFree.AxiomPeopleLotNoGain` | One lot for all, seen by all before planning. | A lot for each player. |
+| `GoalFree.Future` | The situations of the players in each state are data; nothing says that they fit the states that may follow. | Situations read off one model of all players. |

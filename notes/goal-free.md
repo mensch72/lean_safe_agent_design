@@ -43,6 +43,10 @@ Here the number of options is `2^X` for a metric `X` in bits.
 * The capacity in the paper of Ruiz-Serra, Gavenčiak and Heitzig (2026) on how a person's goal shows
   in what they do is `E` of the whole play (Section 11).
 
+**Several persons, and power over time.** Four more axioms on groups and the known ones on power
+over time single out the complete metric of the published note, still without a goal; and the same
+works with `E^ζ` or with a metric of the family for one person (Section 14).
+
 ## 2. Situations
 
 All metrics are read as functions of a *situation* (`Situation`): what one person can bring about,
@@ -443,7 +447,74 @@ laws of the plans are from each other: with one plan only there is no difference
 1 and `r = 0`, for example, both are 0 for a single plan with a sure outcome, and negative for a
 single plan that leaves the outcome to chance.
 
-## 14. The proofs in brief
+## 14. Several persons, and power over time
+
+So far there was one person. The steps to all persons and to the long run need no goal either
+(`People.lean`, `PeopleForm.lean`, `PeopleMetrics.lean`, `Complete.lean`).
+
+**Groups.** A group is a finite list of players. Each stands for `w > 0` humans, and each of these
+humans is in the same situation `S` (`IsPeople`). A value `Φ` gives a number to each group. Its
+value for one human alone, `alone Φ S = Φ {(1, S)}`, is the metric for one person that belongs to
+it; no other metric is given beforehand.
+
+| Axiom | In words | As a formula |
+|---|---|---|
+| `AxiomPeopleSplit` | A player for `w + w'` humans counts as two players in the same situation, for `w` and for `w'` humans. | `Φ (m + {(w + w', S)}) = Φ (m + {(w, S), (w', S)})` |
+| `AxiomPeopleSeparable` | One and the same further player does not change the comparison of two groups, whatever their sizes. | `Φ (m + {q}) ≤ Φ (m' + {q})` exactly if `Φ m ≤ Φ m'` |
+| `AxiomPeopleAlike` | If afterwards everybody has the same further, unrelated situation `T`, the value rises by the value of `T` for one human alone. | `Φ {(w, S.andThen T)} = Φ {(w, S)} + alone Φ T`, with all players on both sides |
+| `AxiomPeopleNoComp` | No compensation: for some group and some further player, no situation of that player makes up for the rest. | `Φ (m + {(w, S)}) ≤ B` for all `S` |
+
+* **`people_form`.** The first three axioms leave exactly the forms
+  `Φ(m) = −(1/ξ) log₂ ∑ w 2^(−ξ X(S))` with `X = alone Φ` and a number `ξ ≠ 0`, if `X` takes every
+  value from 0 on (the converse is `peoplePower_axioms`). In particular the situation of a player
+  matters only through the metric for one human alone. This is a consequence and not an axiom.
+* **`people_iff`.** With the five axioms of Section 4 for one human alone and with "no
+  compensation", exactly the power `P` of all of the published note remains, `X = power ζ r` and
+  `ξ > 0`. `people_reg_iff` and `people_family_iff` say the same for the lists of `E^ζ` and of the
+  family. The numbers are determined (`people_numbers`, `people_family_numbers`).
+* **`complete_iff`.** Add the axioms on the rule for one move that gives long-term power from
+  present power and later long-term power (`WholeLow.LowAxiomsUnit`; `notes/weighted-metric.md`).
+  They name no goal either. Together the axioms hold exactly for the complete metric of the
+  published note, with one choice of the six numbers `ξ`, `ζ`, `r`, `η`, `ω`, `κ`
+  (`complete_numbers`). `Future.long_eq` has the note's recursion for a whole play.
+* None of the four axioms on groups can be left out (`PeopleNeeded.lean`). The third axiom of
+  Section 4 for one human alone follows from `AxiomPeopleAlike` (`oneAfterOther_of_alike`).
+
+**Chance for one human, and inequality between humans** (`Veil.lean`). Chances and shares are both
+numbers that sum to 1. The axiom `AxiomVeil` treats them alike: a group in which the share `γ_c` of
+one human in total has the situation `S_c` is worth as much as one human before a lot with the
+chances `γ_c` that they will see. This is the idea of a judge who does not know yet which place in
+the group will be theirs.
+
+* **`people_veil_iff`.** The first three axioms on groups, the list of the family (Section 9) for
+  one human alone, and the veil axiom hold together exactly for `(1/β) log₂ ∑ w 2^(β X(S))` with
+  `0 < β ≤ 1`, where `X` is the metric of the family of the same order `β`. For `β = 1`, that is for
+  `X = ζ I_h`, the value is the logarithm of the sum of the counts `2^(ζ I_h)` of all humans.
+* **`not_veil_of_noComp`.** So the veil axiom and "no compensation" exclude each other, for each
+  metric of the family. The reason is the direction of the mean. A lot that is seen gives a mean of
+  the powers of one human of order `β ≥ 0`, at least the mean in bits: before the lot is drawn, one
+  can still plan for each of its results. The power of all is a mean over humans of order `−ξ < 0`,
+  below the mean in bits: what one person can do does not make up for what another one cannot.
+* `not_veil_of_bits`: with the axioms of `E^ζ` for one human alone the veil axiom fails even without
+  "no compensation".
+* `veil_spread`: with the veil axiom, a group in which powers differ is worth at least the mean of
+  the powers in bits, if for one human to draw a lot is no gain on average. `peoplePower_times`: for
+  `k` times as many humans in the same situations the power of all changes by `−(1/ξ) log₂ k`.
+
+**A lot that everybody sees** (`CommonLot.lean`). Each result `c` of a lot, with the chance `γ_c`,
+gives each player `h` a situation `S_{c,h}`.
+
+* **`peoplePower_lotNoGain`.** If for one human to draw a lot is no gain on average, then neither
+  is it for all: the power of all before the draw is at least the mean of its values after the draw.
+  This holds for each `ξ > 0` and each metric of the family. If after a lot one human has the mean
+  of order `β` of the numbers of options, then all have at least that mean (`commonLot_mean`).
+* `lot_for_the_better`: of two players for equally many humans, one will have the better of two
+  situations. As long as the matter is open, a fair lot is worth more than to give the better
+  situation to one of them at once. After the draw no difference is left; so in the long run the lot
+  is worth more if some time passes before it is drawn (`lot_long_lt`). This is the example by which
+  Diamond (1967) argues against a sum of expected utilities (Harsanyi 1955).
+
+## 15. The proofs in brief
 
 **The five axioms leave only `power ζ r`.** `V = 2^(ζ X)` for the count. The proof shows that no
 other `V` is left than `∑_y v_y^(1−ζ) (e^(−r d_y) m_y)^ζ`.
@@ -522,7 +593,7 @@ these laws are a law on the courses. By Gibbs' inequality the entropy of the cou
 cross entropy to that law, and then the bounds of all rounds add up to the value of the play. The
 policy that draws each act in the best way of the recursion attains this value.
 
-## 15. Known quantities
+## 16. Known quantities
 
 * `log₂ ∑_y max_a P(y | a)` is Sibson's mutual information of order infinity between plan and
   outcome, the same for all laws under which every plan can be drawn. It is known as *maximal
@@ -546,7 +617,7 @@ policy that draws each act in the best way of the recursion attains this value.
   have not found a list in the literature that holds exactly for the capacity of a channel, as the
   one of Section 7 does.
 
-## 16. Open
+## 17. Open
 
 * For `β < 0` some metrics meet the five axioms of Section 9 and `AxiomSeenLotMean β`, among them
   the capacities of order `α = 1/(1 − β)` [by hand]; it is open whether there are others.
@@ -554,6 +625,7 @@ policy that draws each act in the best way of the recursion attains this value.
   certain, those of the published note up to the last waypoint of the goal. No theorem links the
   two.
 * Infinitely many plans or outcomes.
-* The step from one person to several: the axioms of the published note on the sum over persons are
-  treated in `notes/weighted-metric.md` and `notes/axiom-pool.md`, for any individual metric in
-  bits.
+* In a situation each outcome comes after one delay. The published note allows a random delay of a
+  waypoint and takes the mean discount. No axiom of this note speaks about that case.
+* Groups whose members change: births and deaths are compared by axioms in `notes/axiom-pool.md`,
+  for any individual metric in bits, and not in the terms of Section 14.

@@ -3,9 +3,9 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 23:03 UTC)
+## Resume here (25 December 2026, 23:13 UTC)
 
-- **State.** `main` is at merge batch 47 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
+- **State.** `main` is at merge batch 48 of wave 12 (GATE-OK, standard axioms only). The Stages 3 to
   5, 7 and 8 have closed checkpoints (`checkpoints/CHECKPOINT-3.md` to `CHECKPOINT-5.md`, `-7`,
   `-8`), and so have the Stages 6 and 9 on their criteria (`CHECKPOINT-6.md`, `-9`; of task 9.2
   set-valued elimination is not stated); the tasks 6.1 and 6.6 have a first round; of Stage 4 task
@@ -23,16 +23,20 @@ Keep this file current: update it whenever the state changes, and push.
   `Z2MatchEnd*.lean`; folder `drafts/task-s3ti/`); S6E works on the second round of task 6.1, the
   count of goals across a hand-over and the compound hierarchy as a family of models
   (`Trial/Levels/Family{Count,CountValue,Compound,CompoundCount,Data,Examples}*.lean`; folder
-  `drafts/task-s6a/`). The main session works on the goal-free axioms for several persons
-  (`notes/goal-free.md`, Section 16): five files are written in the main checkout and checked
-  (`Trial/GoalFree/{People,PeopleForm,PeopleMetrics,Veil,CommonLot}.lean`, backup in
-  `drafts/task-klyubin/wip/`); next are power over time, the note and the registers, then batch 48.
-- **Next, in this order.** (1) Review and merge the rounds of S3TJ and S6E (batch 48). (2) The
-  goal-free axioms for several persons and over time: power of all and long-term power on outlooks.
-  (3) The second round of task 6.6 (entities as players: variant 3 in the second step, variant 0 for
-  any refinement of information). (4) The open points of `notes/constrained-rules.md` and of
+  `drafts/task-s6a/`). The main session carries the new results into the private paper draft
+  (`drafts/paper-power/`). The helper sessions A and B are idle. After a usage limit the container
+  is new: the hourly scheduled task "Wave 12 watchdog" (minute 3) starts the main session again; it
+  is to follow the minute of the resets if that moves.
+- **Next, in this order.** (1) Review and merge the rounds of S3TJ and S6E (batch 49). (2) The
+  private paper draft: a part on several persons and on power over time without goals. (3) The
+  second round of task 6.6 (entities as players: variant 3 in the second step, variant 0 for any
+  refinement of information). (4) The open points of `notes/constrained-rules.md` and of
   `notes/weighted-metric.md`, Section 8. (5) The rest of task 3.10 (b): the capabilities of
-  `RevealingGoals/` against the project's.
+  `RevealingGoals/` against the project's. (6) Random delays of an outcome, and infinitely many
+  plans or outcomes (`notes/goal-free.md`, Section 17). Without an owner: task 3.9; the open points
+  of the pool (`notes/axiom-pool.md`, Section 9), of `drafts/task-births/REPORT.md` and of S9A; the
+  points under "What is left" in the notes of the Checkpoints 6 to 9. An objection of the user to a
+  row of `notes/definitions-settled.md` reopens its definition (ruling 117).
 - **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
   published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
@@ -69,7 +73,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 47 below.
+  of the merge batches 1 to 48 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -814,6 +818,14 @@ Keep this file current: update it whenever the state changes, and push.
   (`RevealingPlay.lean`, `RevealingGame.lean`): the capacity `empow` of the copied goal-revelation
   development is Klyubin's empowerment of the whole play, so its chain of inequalities ends in the
   metrics of this folder. Private: `drafts/task-klyubin/`.
+- **Merge batch 48 (25 December, GATE-OK at 23:13 UTC): several persons and power over time without
+  goals.** `Trial/GoalFree/` (plan task 3.8 (h); `notes/goal-free.md`, Section 14), main session.
+  Four axioms on groups of persons, with the list for one human alone, hold exactly for the power of
+  all of the published note (`people_iff`), none can be left out (`PeopleNeeded.lean`), and with the
+  axioms on power over time exactly for its complete metric (`complete_iff`). An axiom that treats
+  chance for one human and inequality between humans alike excludes "no compensation"
+  (`not_veil_of_noComp`); a lot that everybody sees is no gain on average for all if it is none for
+  one human (`peoplePower_lotNoGain`). Private: `drafts/task-klyubin/`.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

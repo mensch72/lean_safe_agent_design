@@ -4900,10 +4900,17 @@ theorem moves when it is proved, since the library admits no `sorry`. Neither is
   over all worlds with other chances if each bit of change costs `ζ − 1 + 1/β` bits
   (`familyPower_bent`), and the axioms allow no price below `ζ` (`price_iff`). The five common
   axioms, some mean after a seen lot, and no gain on average through such a lot hold exactly for the
-  family with its two ends (`family_iff`, `betweenPower_unique`). Open: infinitely many plans or
-  outcomes. The goal-revelation paper (Ruiz-Serra, Gavenčiak and Heitzig 2026) proves a
-  chain from a floor of IP through goal revelation to `KlyubinEmpowerment`, and its
-  Propositions 2 and 3 are test cases for such axioms (`notes/revealing-goals.md`).
+  family with its two ends (`family_iff`, `betweenPower_unique`). *Several persons and power over
+  time (25 December 2026):* four axioms on groups name no goal either, and neither do the axioms on
+  the rule for one move. Together with the five axioms for one human alone they hold exactly for the
+  complete metric of the published note (`people_iff`, `complete_iff`); the same works with the
+  lists for `E^ζ` and for the family. An axiom that treats chance for one human and inequality
+  between humans alike excludes "no compensation" (`people_veil_iff`, `not_veil_of_noComp`), and a
+  lot that everybody sees is no gain on average for all if it is none for one human
+  (`peoplePower_lotNoGain`). Open: infinitely many plans or outcomes; random delays of an outcome.
+  The goal-revelation paper (Ruiz-Serra, Gavenčiak and Heitzig 2026) proves a chain from a floor of
+  IP through goal revelation to `KlyubinEmpowerment`, and its Propositions 2 and 3 are test cases
+  for such axioms (`notes/revealing-goals.md`).
 
   *Workflow for characterisations* (provisional, 3 December 2026; modelled on the responsibility
   work, whose prompt log is in private storage; may change). (1) Axioms first: a level's work starts

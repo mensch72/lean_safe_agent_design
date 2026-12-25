@@ -5034,6 +5034,16 @@ exactly for the family with its two ends (`family_iff`). The capacity in the Lea
 goal-revelation paper is Klyubin's empowerment of the whole play (`empow_eq_klyubin`); the file with
 this theorem imports the copy `RevealingGoals/`, which stays unchanged.
 
+**Several persons and power over time without goals (wave 12, 25 December 2026; plan task 3.8 (h);
+`notes/goal-free.md`, Section 14).** A value `Φ` of groups, that is of lists of numbers of humans
+and situations, takes the place of a metric for one person together with a rule for adding up. The
+metric for one person is the value of the group that consists of one human alone, so no axiom has to
+connect two metrics. Defaults for objection: in `AxiomVeil` the shares of a group add up to one
+human in total, and for other totals the axioms give the value (`peoplePower_times`); in a play
+(`GoalFree.Future`) the situations of the players in each state are data, and nothing says that they
+fit the states that may follow. The versions with and without "no compensation" stand side by side
+(ruling 118); the note names what each axiom excludes and does not choose (ruling 119).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.
