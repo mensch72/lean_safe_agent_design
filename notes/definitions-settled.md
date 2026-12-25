@@ -331,6 +331,10 @@ An open point does not hold up work: the default is used, or the variants stand 
 | `Pool.AxiomTogether`, `.AxiomAfter`, `.AxiomAnyOrder` | The goals of two games are the pairs of a goal of each game, and to stay is a goal of each; a game that comes later is discounted from its own start. | `Pool.AxiomTogetherTree`, `.AxiomAfterTree`, `.AxiomAnyOrderTree`: the pair is one more game with joint waypoints. |
 | `Pool.AxiomImpatient`, `.AxiomDelayOrder`, `.AxiomCutRound`, `.AxiomWritten` | A wait, or a record of a choice, ends at no waypoint: it is a part of the move that follows. | With a waypoint at its end: `Pool.Tree.pass`, `Pool.AxiomWrittenState`. |
 | `Pool.AxiomMoreRational` | "More rational" means: no goal is attained worse. | Softer and sharper choices with one number `β`: the same for one round (`softMean_mono`), not for several (`softValue_falls`). |
+| `Pool.AxiomChannelRounds` and the eleven other axioms `Pool.Axiom…Rounds` | The change of which the axiom for one round speaks may be made at any places of a game. Landings can lead to the same new landing only if the same game comes after them; after a loss nothing comes any more. | After a loss another game comes: then power can rise. |
+| `Pool.Tree.ways`, `Pool.Tree.sequences`, `Pool.Tree.ends` | "The number of outcomes" of a whole game counts every landing with the way to it; "the number of options" counts the sequences of options of all lengths. | Complete plays only (`Pool.Tree.ends`) and plans: then three axioms fail for the note's metric. |
+| `Pool.AxiomCoalitionWhole`, `Pool.AxiomAnnexWhole` | The power of all humans is meant, each player with the number of humans that it stands for. | The power of one player (`Pool.AxiomCoalition`). |
+| `Pool.Goals.Capable`, `Pool.AxiomProduct`, `Pool.AxiomHalf` | The short list speaks of proper families of goals of which at least one can be attained; "unrelated situations" have the pairs of a goal of each as goals. | Joint waypoints only (`Pool.AxiomProductJoint`): fails for the note's metric. |
 
 ## 23. Active inference and satisficing
 

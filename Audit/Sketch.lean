@@ -46,12 +46,18 @@ import Trial.AxiomPool.ChannelsSplit
 import Trial.AxiomPool.Compare
 import Trial.AxiomPool.FutureLives
 import Trial.AxiomPool.FutureRates
+import Trial.AxiomPool.GeneralRounds
+import Trial.AxiomPool.GeneralRoundsChange
+import Trial.AxiomPool.GeneralRoundsChannels
+import Trial.AxiomPool.GeneralRoundsNumbers
+import Trial.AxiomPool.GeneralRoundsSplit
 import Trial.AxiomPool.KeepOpen
 import Trial.AxiomPool.LaterLives
 import Trial.AxiomPool.Menus
 import Trial.AxiomPool.Newborn
 import Trial.AxiomPool.Options
 import Trial.AxiomPool.OptionsActs
+import Trial.AxiomPool.OptionsActsMore
 import Trial.AxiomPool.OptionsApart
 import Trial.AxiomPool.OptionsChance
 import Trial.AxiomPool.OptionsDifference
@@ -59,6 +65,7 @@ import Trial.AxiomPool.OptionsGoals
 import Trial.AxiomPool.OptionsLemmas
 import Trial.AxiomPool.OptionsNamed
 import Trial.AxiomPool.OptionsNamedMore
+import Trial.AxiomPool.OptionsPrevent
 import Trial.AxiomPool.OptionsRedundant
 import Trial.AxiomPool.OptionsWidths
 import Trial.AxiomPool.Orders
@@ -66,6 +73,7 @@ import Trial.AxiomPool.OrdersCompared
 import Trial.AxiomPool.Others
 import Trial.AxiomPool.OthersGames
 import Trial.AxiomPool.OthersGoals
+import Trial.AxiomPool.OthersJoined
 import Trial.AxiomPool.OverTime
 import Trial.AxiomPool.OwnTrade
 import Trial.AxiomPool.Recursion
@@ -80,6 +88,9 @@ import Trial.AxiomPool.RoundsPlans
 import Trial.AxiomPool.RoundsSeeing
 import Trial.AxiomPool.RoundsTime
 import Trial.AxiomPool.RoundsTogether
+import Trial.AxiomPool.ShortList
+import Trial.AxiomPool.ShortListMenus
+import Trial.AxiomPool.ShortListNeeded
 import Trial.AxiomPool.Stretches
 import Trial.AxiomPool.Trades
 import Trial.AxiomPool.TradesChance

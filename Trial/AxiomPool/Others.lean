@@ -14,9 +14,9 @@ metric reads `D.against b`, with the behaviour that the robot expects of the oth
 | `AxiomSameScope` | holds | fails for "within reach from the chance 1/2 on" |
 | `AxiomOthersLose` | fails | the guaranteed chance meets it |
 | `AxiomUncertain` | holds | fails for the worst own act |
-| `AxiomUncertainPower` | holds for `ζ ≥ 1` | |
+| `AxiomUncertainPower` | holds for `ζ ≥ 1`, and only then (`uncertain_iff`) | |
 | `AxiomAnnex`, `AxiomCoalition` | hold | fail for the worst own act |
-| `AxiomGroupAtMost` | fails (`OthersGames.lean`) | |
+| `AxiomGroupAtMost` | fails for `ζ ≥ 1` (`OthersGames.lean`) | |
 | `AxiomGroupAtLeast` | exactly for two parts of a human (`OthersGames.lean`) | |
 
 * `AxiomRightsOnly`: **what a human has power over follows from the rules of the game**, not from

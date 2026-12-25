@@ -1,39 +1,44 @@
 # The pool of candidate axioms, with numbers of humans
 
 Plan task 3.13, ruling 120. This note lists sentences that one may want a measure of human power to
-meet. Each is stated in Lean for a general class of measures, and it is proved whether the metric of the
-published note meets it, and what other metrics do. **No axiom is required, and no metric is singled
-out**: a characterisation picks a list of axioms, and the reader chooses which (rulings 109, 118, 119).
+meet. Each is stated in Lean for a general class of measures, and it is proved whether the metric of
+the published note meets it, and what other metrics do. **No axiom is required.** The tables of the
+Sections 2 to 8 single out no metric; Section 11 has two short lists of axioms that do, for one
+round. Which axioms to accept is for the reader to say (rulings 109, 118, 119).
 
 Section 9 says what is open.
 
 ## 1. How to read the tables
 
-- **Numbers of humans.** A player of a model may stand for several humans. So a population is a multiset
-  of pairs (number of humans `ω`, life or menu), with positive real numbers; all axioms that add up
-  over humans are stated for these. Those on one human beside others (Section 5) compare the power
-  of single players.
-- **The metric of the note.** The power of one human is `I = (1/ζ) log₂ V` with the count `V` of goals; the
-  power of all is `P = −(1/ξ) log₂ ∑_h ω_h 2^(−ξ I_h)`; long-term power adds up `2^(−η P)` over time and
-  chance, discounted with the rate `r`. In the note `ζ > 1`; `ξ`, `η`, `r` are positive.
-- **Other orders of adding up.** `humansTimeChance` adds up first over the humans, then over time, then
-  over chance, with exponents `ξ`, `η`, `θ`; the note's metric is the case `θ = η`. `timeHumansChance`
-  and `timeChanceHumans` add up over the time of each life first. In the last column of the Sections 2
-  and 3 the entry before a semicolon is for `timeHumansChance`, the one after it for `timeChanceHumans`;
-  a single entry is for both.
-- **Which reading.** Where a sentence allows several readings, the one that the note's metric is more
-  likely to meet comes first, as long as it still excludes some metric (ruling 120). Where a stricter
-  reading was examined too, both are listed. "Better" and "worse" only say that the value of the metric
-  in question is greater or smaller.
-- "iff" means: exactly for these numbers. All verdicts are theorems without `sorry`; the files are in
-  `Trial/AxiomPool/` unless another folder is given. The constants in the rows `AxiomReplication`,
-  `AxiomSureNumber` and `AxiomToggle` are those of the proofs; the statements say that one exists.
+- **Numbers of humans.** A player of a model may stand for several humans. So a population is a
+  multiset of pairs (number of humans `ω`, life or menu), with positive real numbers; all axioms
+  that add up over humans are stated for these. Those on one human beside others (Section 5) compare
+  the power of single players; where players join or are taken over, there is also a version for the
+  power of all humans, with the numbers for which the players stand.
+- **The metric of the note.** The power of one human is `I = (1/ζ) log₂ V` with the count `V` of
+  goals; the power of all is `P = −(1/ξ) log₂ ∑_h ω_h 2^(−ξ I_h)`; long-term power adds up `2^(−η
+  P)` over time and chance, discounted with the rate `r`. In the note `ζ > 1`; `ξ`, `η`, `r` are
+  positive.
+- **Other orders of adding up.** `humansTimeChance` adds up first over the humans, then over time,
+  then over chance, with exponents `ξ`, `η`, `θ`; the note's metric is the case `θ = η`.
+  `timeHumansChance` and `timeChanceHumans` add up over the time of each life first. In the last
+  column of the Sections 2 and 3 the entry before a semicolon is for `timeHumansChance`, the one
+  after it for `timeChanceHumans`; a single entry is for both.
+- **Which reading.** Where a sentence allows several readings, the one that the note's metric is
+  more likely to meet comes first, as long as it still excludes some metric (ruling 120). Where a
+  stricter reading was examined too, both are listed. "Better" and "worse" only say that the value
+  of the metric in question is greater or smaller.
+- "iff" means: exactly for these numbers. All verdicts are theorems without `sorry`; the files are
+  in `Trial/AxiomPool/` unless another folder is given. In the rows `AxiomReplication`,
+  `AxiomSureNumber` and `AxiomToggle` the axiom says that a constant (or a function of the number)
+  exists; which one it is, is a theorem of its own (`orders_replication_by`, `note_sureNumber_eq`,
+  `note_toggle_eq`).
 
 ## 2. Several humans: whose power, and when
 
 `Trades*.lean`, `OwnTrade.lean`, `Transfers*.lean`, `AcrossHumans.lean`, `LaterLives.lean`,
-`Trial/Power/WeightedLives.lean`. A human's own long-term power is the value of the world with this one
-human.
+`Trial/Power/WeightedLives.lean`. A human's own long-term power is the value of the world with this
+one human.
 
 | Axiom | Sentence | The note's metric | The other orders |
 |---|---|---|---|
@@ -100,9 +105,9 @@ common fate is better (iff `η < ξ`), or worse (iff `ξ < η`).
 
 ## 4. Births and deaths: who is counted
 
-`Trial/Power/Births*.lean`, `Newborn.lean`. The columns are four rules for who counts in the sum over the
-humans: all humans of the model (the note), those who are alive at some time, those alive in the
-situation in question, and those alive now.
+`Trial/Power/Births*.lean`, `Newborn.lean`. The columns are four rules for who counts in the sum
+over the humans: all humans of the model (the note), those who are alive at some time, those alive
+in the situation in question, and those alive now.
 
 | Axiom | Sentence | all (the note) | ever alive | alive there | alive now |
 |---|---|---|---|---|---|
@@ -121,9 +126,9 @@ situation in question, and those alive now.
 | `AxiomTradeLater` | A trade that takes later power from humans who are not yet born, and who would then have as much as the traders, is no better than the same trade against the traders' own future. | holds, equal | holds, equal | holds, equal | fails |
 | `AxiomOneLevel c` | Births and deaths have one level: a birth into the power `x`, or to live on with `x` instead of dying, changes nothing exactly if `x = c`, where `c` is the power that is entered for the unborn and the dead. | holds | fails | fails | fails |
 
-For one moment, `Trial/Power/BirthsMoment*.lean` has eleven more axioms (mere addition, repugnant and
-sadistic conclusion, critical levels and others) for the total, the mean, a critical level, and the
-total with the dead and the unborn at a given power.
+For one moment, `Trial/Power/BirthsMoment*.lean` has eleven more axioms (mere addition, repugnant
+and sadistic conclusion, critical levels and others) for the total, the mean, a critical level, and
+the total with the dead and the unborn at a given power.
 
 ## 5. What one human or one group can bring about
 
@@ -139,6 +144,8 @@ believed behaviour of the other.
 | `AxiomUncertain`, `AxiomUncertainPower` | Not to know which of two behaviours the other has does not help: the chance of a goal is at most the average of the two cases, and power at most the greater of the two. | hold, the second iff `ζ ≥ 1` | fails for the worst own act |
 | `AxiomAnnex` | To take over the decision of the other player does not lower power. | holds | fails for the worst own act |
 | `AxiomCoalition` | A group that decides jointly has at least the power of each member, for the same goals. | holds | fails for the worst own act |
+| `AxiomCoalitionWhole` | The same for the power of all humans: a player for `n₁` and one for `n₂` humans become one player for `n₁ + n₂`, who decides on both acts; the power of all does not fall. | holds for all numbers | fails for the sum of the powers of the players |
+| `AxiomAnnexWhole` | If one player takes over the decisions of another, whose humans stay without a choice, the first can act so that the power of all humans does not fall. | fails for all numbers (`ζ ≥ 1`) | holds for the power of the strongest player |
 | `AxiomGroupAtMost` | The power of a group is at most the sum of the powers of its members, each times its number of humans. | fails for all numbers of humans (`ζ ≥ 1`) | |
 | `AxiomGroupAtLeast` | It is at least this sum. | iff the two members stand for at most one human together | |
 | `AxiomNullHuman` | Humans without any choice do not change which of two situations has more power, if the same happens to them in both. | holds | |
@@ -155,8 +162,15 @@ believed behaviour of the other.
 | `AxiomSymmetric` | Two humans in symmetric positions have equal power. | holds | fails for the chance of one named outcome |
 | `AxiomKeepOpen` | Of two actions of the robot, one that keeps at least the same options open for every human at every later time gives at least as much long-term power. | holds | for each order iff the power of a menu grows with the menu; fails for the rise of power over time |
 
-`Volumes.lean`: the note's metric never rises when outcomes pass through a channel and their volumes with
-them, for `ζ ≥ 1` and if nothing comes earlier behind it; for `0 < ζ < 1` it can.
+**Take-overs** (`takeover_iff` in `OthersJoined.lean`). If one player had no choice and another
+decided alone, and then they change places, the power of all humans does not fall if and only if the
+player who loses the decision stands for at most as many humans as the one who gains it. This holds
+for every metric of one player and every `ξ > 0`. The rows on a second player hold for any goals of
+which one is to stay, so also for itineraries and plans over several rounds
+(`goals_annex_coalition`, `goals_average`, `goals_uncertain`).
+
+`Volumes.lean`: the note's metric never rises when outcomes pass through a channel and their volumes
+with them, for `ζ ≥ 1` and if nothing comes earlier behind it; for `0 < ζ < 1` it can.
 
 ## 6. Freedom of choice: the options of one human
 
@@ -199,12 +213,12 @@ for several rounds too where it follows from `AxiomEveryGoal`, on the menu of pl
 | `AxiomChanceInclusion` | If a larger menu gives more power than a part of it, it still does after the same move of chance. | holds | iff (A); if acts keep their names (`AxiomChanceMoreActs`): holds | the number of outcomes that can be made sure |
 | `AxiomChanceFirst` | The same move of chance before two situations does not change which has more power. | holds if the result of the move is a waypoint; else (`AxiomChanceHidden`) iff `ζ = 1` | holds; else fails | the longest play |
 | `AxiomChanceAverage` | On some scale the value before a move of chance is the mean of the values after it, up to a fixed amount and a fixed factor; the results of the move share one volume and take no time. | holds if the result of the move is a waypoint; else (`AxiomChanceLinear`) iff `ζ = 1` | holds; else fails | the longest play |
-| `AxiomFailure` | The same chance of a failure does not change which of two menus gives more power. | holds if the failure is no waypoint; else iff `ζ = 1` (two outcomes) | holds if the failure is no waypoint | the number of outcomes that can be made sure |
+| `AxiomFailure` | The same chance of a failure does not change which of two menus gives more power. | holds if the failure is no waypoint; else iff `ζ = 1` (two landings or more, equally large and near) | the same | the number of outcomes that can be made sure |
 | `AxiomDifference` | Only what the choice changes counts: the greatest minus the least chance of each outcome. | iff there are two outcomes and (A) | fails | holds for `widthPower` |
-| `AxiomPrevention` | The power to attain outcomes and the power to prevent them rank menus alike. | two outcomes: holds; more: fails (equal volumes, no time) | only if `ζ = 1` | |
+| `AxiomPrevention` | The power to attain outcomes and the power to prevent them rank menus alike. | two outcomes: iff `ζ = 1` or both have the same volume, whatever their times (`prevention_two_iff`); three or more: fails, for all volumes and times (`not_prevention_three`) | two landings or more, equally large and near: iff `ζ = 1` | |
 | `AxiomReveals` | The ranking of menus tells the volumes of the goals, up to a common factor. | iff `ζ ≠ 1` | iff `ζ ≠ 1` | `ζ = 1` |
 | `AxiomNeutral` | Outcomes of equal volume and time can swap names. | holds | holds | the chance of one outcome |
-| `AxiomProduct` | The power over two unrelated situations is the sum of the two powers. | holds, if to stay is a goal of each; with joint waypoints only (`AxiomProductJoint`): fails | holds, if to stay is a goal of each | the count itself |
+| `AxiomProduct` | The power over two unrelated situations is the sum of the two powers. | holds, if to stay is a goal of each; with joint waypoints only (`AxiomProductJoint`): fails | the same | the count itself |
 
 "iff (A)" is for two landings or more. The version that counts only what the choice changes,
 `widthPower`, is the metric itself as soon as there are two acts and the goals read the act
@@ -278,17 +292,45 @@ reading the pair is one more game with joint waypoints. Verdicts for `ζ > 0`.
 - **Soft choices.** One who chooses softly attains, over several rounds, some goal worse although
   the choice becomes sharper (`softValue_falls`).
 
+### The axioms of Section 7 for games of several rounds
+
+`GeneralRounds*.lean`. The changes of which Section 7 speaks can be made in any round, also at
+several places of a game. In the first reading, each axiom implies the one for one round.
+
+| Axiom | Sentence | The note's metric | A metric that fails, or another version |
+|---|---|---|---|
+| `AxiomChannelRounds` | If in some rounds the landing passes a channel that nobody steers, power does not rise. Landings can lead to the same new one only if the same game comes after them. | `r ≥ 0`: iff `ζ ≥ 1` | the number of landings within reach in the next round |
+| `AxiomCoarserRounds` | To stop telling apart landings after which the same game comes does not raise power. | `r ≥ 0`: iff `ζ ≥ 1` | |
+| `AxiomLossRounds` | A chance that the landing is lost, and that nothing comes after it, does not raise power. | `r ≥ 0`: iff `ζ ≥ 1` | the number of landings within reach in the next round |
+| `AxiomNoiseRounds` | Noise from a fixed source in the last round, or in a round after which the same game comes in every case, does not raise power. | `r ≥ 0`: iff `ζ ≥ 1` | the number of landings within reach in the next round |
+| `AxiomReliableRounds` | If a lot splits a landing that can be reached into parts that are each worth as much, power falls. | iff `ζ > 1` | the number of landings within reach in the next round |
+| `AxiomUnreachableRounds` | Landings that can never be reached change nothing, whatever game would come after them. | holds | all sets of landings of the next round as goals |
+| `AxiomApartRounds` | If one move chooses among the options of two games with separate landings, the two powers add up, on one scale. | holds: the count above 1 | the chance of the surest landing of the next round |
+| `AxiomProportionRounds` | If in every round the chances change by at most `ε` for each option, power changes by at most a constant times `ε`; the constant depends on the form of the game, not on the chances. | iff `ζ ≥ 1` | |
+| `AxiomSureNumberRounds` | If nothing is random, power tells the number of landings that one can bring about, each counted with the way to it. | holds: `(1/ζ) log₂(1 + n)`; if only complete plays count: fails | the number of options of the next round |
+| `AxiomReachCeilingRounds` | Power is at most that of a choice among as many sure landings as are within reach, each counted with the way to it. | `r ≥ 0`: holds; if only complete plays count: fails | the number of options of the next round |
+| `AxiomOptionCeilingRounds` | … among as many sure landings as there are sequences of options. | `r ≥ 0`: iff `ζ ≥ 1`; if the plans are counted: fails | the number of landings within reach in the next round |
+| `AxiomInfoFloorRounds` | Power is at least the information that the complete play carries about the plan. | iff `ζ ≤ 1` | |
+
+The verdicts "fails" have one example: a person whom nothing can stop passes one landing and then a
+second one. There is one plan and one complete play, but the count is 3; for a choice with one sure
+landing it is 2 (`not_power_ends`).
+
 ## 9. What is open
 
-- The axioms of Section 7 are about one round (`AxiomEndsOnly`: two). A failure holds for whole
-  models too; that an axiom holds is proved for one round only. `AxiomSureNumber`,
-  `AxiomReachCeiling` and `AxiomOptionCeiling`, read with the ends of a game as outcomes, fail for
-  whole models, since stop-overs count too [by hand: one plan that surely passes two waypoints of
-  volume 1 has the count 3, a choice among one sure outcome has 2].
-- A list of axioms that singles out the formula with `AxiomSeparable` is not made.
-- `AxiomPrevention` for unequal volumes or times is not examined; with goals on act and landing it
-  is not shown that `ζ = 1` is enough. `AxiomFailure` with a failure that is a waypoint and
-  `AxiomProductJoint` are examined for goals on the landing only.
+- These axioms of Section 7 are stated for one round only: `AxiomSimulated`, `AxiomCoordinates`,
+  `AxiomLossMean`, `AxiomToggle`, `AxiomSeparable`, `AxiomProfile`, `AxiomAverage`,
+  `AxiomChanceSeen`, `AxiomCounts`, `AxiomGuess`, `AxiomRate` and the second readings
+  `AxiomChannelOnes`, `AxiomCoarserOnes`, `AxiomLossNoGoal` and `AxiomNoiseAny`; `AxiomEndsOnly` is
+  about two rounds. A failure in one round is one for whole models too; that an axiom holds is
+  proved for one round only. (`AxiomStateCopies` is the general form of `AxiomSplit`.)
+- That some metric meets `AxiomSureNumberRounds`, `AxiomReachCeilingRounds` and
+  `AxiomOptionCeilingRounds` with complete plays and plans in the place of landings and sequences
+  is not proved.
+- The short lists of Section 11 are for one human and one round. Whether each axiom is needed is
+  examined there; which of them could be weakened is not.
+- For goals on act and landing `AxiomPrevention` and `AxiomFailure` with a failure that is a
+  waypoint are examined for landings of equal volume that take no time.
 - These axioms of the Sections 2 and 3 are stated for worlds without chance: `AxiomTransferLives`,
   `AxiomCrossNotBetter`, `AxiomCrossWorse`, `AxiomNeutralNoGain`, `AxiomNeutralCostly`,
   `AxiomSmoothing`, `AxiomLaterLife`, `AxiomPrefix`, `AxiomTimes`, `AxiomWeakPast`,
@@ -300,11 +342,11 @@ reading the pair is one more game with joint waypoints. Verdicts for `ζ > 0`.
 For `ξ = η = θ` the three orders are one metric (`Agree.lean`), and it meets every axiom of the
 Sections 2 and 3 whose condition is one on these exponents alone, except those that ask for a strict
 difference: `AxiomTellsTrades`, `AxiomCrossWorse`, `AxiomNeutralCostly`, `AxiomFairCoinBetter` and
-`AxiomWeakPastMore`.
-For `ξ ≠ η` the axioms divide the orders: those that look at each situation (`AxiomMoments`,
-`AxiomPrefix`, `AxiomTimes`, `AxiomSameLater`, `AxiomRecursion`) hold for the note's metric and fail for
-the orders through lives; those that look at each life (`AxiomPareto`, `AxiomUnconcerned`,
-`AxiomOwnTrade`, `AxiomTransferLives`, `AxiomGroups`) do the opposite for `timeChanceHumans`.
+`AxiomWeakPastMore`. For `ξ ≠ η` the axioms divide the orders: those that look at each situation
+(`AxiomMoments`, `AxiomPrefix`, `AxiomTimes`, `AxiomSameLater`, `AxiomRecursion`) hold for the
+note's metric and fail for the orders through lives; those that look at each life (`AxiomPareto`,
+`AxiomUnconcerned`, `AxiomOwnTrade`, `AxiomTransferLives`, `AxiomGroups`) do the opposite for
+`timeChanceHumans`.
 
 **Which order gives more** (`OrdersCompared.lean`). The note's metric never exceeds
 `timeHumansChance` if and only if `η ≤ ξ`, and never falls below it if and only if `ξ ≤ η`; the same
@@ -312,3 +354,46 @@ holds for `timeHumansChance` against `timeChanceHumans` with `θ` in the place o
 `humansTimeChance` with any three exponents, `AxiomCommonFate` holds iff `θ ≤ ξ` and `η ≤ ξ`, and
 `AxiomNoCatastrophe` iff `ξ ≤ θ` and `ξ ≤ η`: the condition on `η` comes from two humans who are
 weak at different times.
+
+## 11. Two short lists that single out the formula for one round
+
+`ShortList.lean`, `ShortListNeeded.lean`, `ShortListMenus.lean`. Volumes and times may differ
+between goals and outcomes, and no continuity is assumed. The complete metric, with several humans,
+time, chance and models of several levels, has its own list of axioms (`notes/weighted-metric.md`).
+
+**For metrics that read goals.** The metric gives a number to a family of goals, each with a volume,
+and a menu. The capability `cap(g)` is the greatest expected degree to which the goal can be
+attained.
+
+| Axiom | Sentence | Without it, for example |
+|---|---|---|
+| `AxiomContributions` | Power is a strictly increasing function of a sum of contributions of the goals. What a goal adds reads its volume and its capability, and grows strictly with the capability from 0. | the greatest capability per volume, in bits |
+| `AxiomProduct` | The power over two unrelated situations, with the pairs of goals as goals, is the sum of the two powers. | `y + sin(2π y)/10`, where `y` is the formula for `ζ = 1` |
+| `AxiomSplitGoals` | A goal that a lot, which nobody influences, divides into two parts counts as before, if the parts share its volume in proportion to their chances. | the formula for `ζ = 2` with all volumes set to 1 |
+| `AxiomHalf` | If every goal can be attained half as well only, power falls by one bit. | twice the formula for `ζ = 1` |
+
+A metric meets these four if and only if it is `(1/ζ) log₂ ∑_g vol(g)^(1−ζ) cap(g)^ζ`, for exactly
+one `ζ > 0`, on all families of which one goal can be attained at all (`shortList_iff`). None of the
+four can be dropped (`shortList_needed`); the last column names a metric that meets the other three.
+With a fifth axiom, `AxiomSureBetter` (one goal gives more power than two goals, each of the same
+volume, that can be attained half as well), it is the formula with `ζ > 1`, the range of the
+published note (`sureBetter_iff`, `shortList_above_one`).
+
+*Several rounds.* If a game of several rounds is read as the choice of a plan, with the itineraries
+as goals, these axioms give the recursion of the note, `V = 1 + ∑_y w(y)^(1−ζ) (d(y) q(y))^ζ V(y)`
+(`shortList_rounds`; the times between the waypoints are fixed there). This reading of the game is
+an assumption of its own.
+
+**For metrics that name no goal.** The metric reads the outcomes, their volumes and discount
+factors, and the menu.
+
+| Axiom | Sentence | Without it, for example |
+|---|---|---|
+| `AxiomOutcomeSum` | Power is a strictly increasing function of a sum of contributions of the outcomes. What an outcome adds reads its volume and the greatest discounted chance to reach it, and grows strictly with this chance from 0. | the greatest discounted chance per volume |
+| `AxiomCommonDelay` | If all outcomes come later by the same time, no comparison of two menus changes. | the count for `ζ = 1` plus the count for `ζ = 2` |
+| `AxiomSplitParts` | A distinction that nobody controls changes nothing: the parts of an outcome share its volume in proportion to their chances (`AxiomSplit`, for parts that can occur). | the sum of the squares of the discounted chances |
+
+A metric meets these three if and only if it is a strictly increasing function of the note's metric
+for one round, for exactly one `ζ > 0` (`menuList_iff`). So they single out how menus are ranked,
+over all sets of outcomes. The scale stays open: no axiom of this list speaks about it. None of the
+three can be dropped (`menuList_needed`).

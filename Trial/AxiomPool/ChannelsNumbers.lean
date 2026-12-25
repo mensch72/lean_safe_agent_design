@@ -132,8 +132,56 @@ def AxiomOptionCeiling (X : MenuMetric) : Prop := ∀ (Ω B : Type) [Fintype Ω]
   [Nonempty B] (w t : Ω → ℝ) (M : Menu Ω), (∀ y, 1 ≤ w y) → (∀ y, 0 < t y ∧ t y ≤ 1) → M.Ok →
     Fintype.card M.Opt ≤ Fintype.card B → X Ω w t M ≤ X B (fun _ => 1) (fun _ => 1) (pickOne B)
 
-/-- **the note's metric tells the number of sure outcomes, and has the ceiling of the outcomes
-within reach**, for every positive `ζ`.
+open Classical in
+/-- the number of outcomes within reach, as a sum.
+
+* `Ω`: the outcomes, finitely many (implicit)
+* `M`: the menu
+
+The result is the equation. -/
+theorem sum_reachable {Ω : Type} [Fintype Ω] (M : Menu Ω) :
+    ∑ y, (if 0 < M.reach y then (1 : ℝ) else 0) = M.reachable.card := by
+  rw [Finset.sum_boole]
+  rfl
+
+/-- **without chance the note's metric is `(1/ζ) log₂ (1 + n)`**, where `n` is the number of
+outcomes within reach, for outcomes of volume 1 that come at once.
+
+* `ζ`: the exponent (implicit), with `hζ`: positive
+* `Ω`: the outcomes, finitely many (implicit)
+* `M`: the menu (implicit), with `hM`: its options are probability laws, `hc`: each fixes the
+  outcome
+
+The result is the equation. -/
+theorem note_sureNumber_eq {ζ : ℝ} (hζ : 0 < ζ) {Ω : Type} [Fintype Ω] {M : Menu Ω} (hM : M.Ok)
+    (hc : M.Certain) : noteMetric ζ Ω (fun _ => 1) (fun _ => 1) M =
+      1 / ζ * Real.logb 2 (1 + M.reachable.card) := by
+  classical
+  show 1 / ζ * Real.logb 2 _ = 1 / ζ * Real.logb 2 (1 + (M.reachable.card : ℝ))
+  rw [goalCount_step ζ _ (fun _ => zero_le_one) hM, ← sum_reachable M]
+  congr 3
+  refine Finset.sum_congr rfl fun y _ => ?_
+  rw [Real.one_rpow, one_mul, one_mul]
+  have hr : M.reach y = 0 ∨ M.reach y = 1 := by
+    obtain ⟨i, hi⟩ := M.exists_reach y
+    obtain ⟨x, hx⟩ := hc i
+    by_cases hxy : x = y
+    · exact Or.inr (by rw [hi, ← hxy, hx])
+    · left
+      rw [hi]
+      have := Finset.sum_erase_add _ (M.law i) (Finset.mem_univ x)
+      rw [(hM i).2, hx] at this
+      have h0 : ∑ z ∈ Finset.univ.erase x, M.law i z = 0 := by linarith
+      exact (Finset.sum_eq_zero_iff_of_nonneg fun z _ => (hM i).1 z).1 h0 y
+        (Finset.mem_erase.2 ⟨Ne.symm hxy, Finset.mem_univ y⟩)
+  rcases hr with h | h
+  · rw [h, Real.zero_rpow hζ.ne']
+    simp
+  · rw [h, Real.one_rpow]
+    simp
+
+/-- **the note's metric tells the number of sure outcomes** (`note_sureNumber_eq`), **and has the
+ceiling of the outcomes within reach**, for every positive `ζ`.
 
 * `ζ`: the exponent, with `hζ`: positive
 
@@ -142,41 +190,16 @@ theorem note_sureNumber {ζ : ℝ} (hζ : 0 < ζ) :
     AxiomSureNumber (noteMetric ζ) ∧ AxiomReachCeiling (noteMetric ζ) := by
   classical
   have h1 : ∀ {Ω : Type} [Fintype Ω] (y : Ω), (0 : ℝ) ≤ 1 := fun _ => zero_le_one
-  have key : ∀ {Ω : Type} [Fintype Ω] (M : Menu Ω),
-      ∑ y, (if 0 < M.reach y then (1 : ℝ) else 0) = M.reachable.card := fun M => by
-    rw [Finset.sum_boole]
-    rfl
   constructor
-  · refine ⟨fun n => 1 / ζ * Real.logb 2 (1 + n), fun a b h => ?_, fun Ω _ M hM hc => ?_⟩
-    · exact mul_lt_mul_of_pos_left ((Real.logb_lt_logb_iff one_lt_two (by positivity)
-        (by positivity)).2 (by gcongr)) (by positivity)
-    · show 1 / ζ * Real.logb 2 _ = 1 / ζ * Real.logb 2 (1 + (M.reachable.card : ℝ))
-      rw [goalCount_step ζ _ h1 hM, ← key M]
-      congr 3
-      refine Finset.sum_congr rfl fun y _ => ?_
-      rw [Real.one_rpow, one_mul, one_mul]
-      have hr : M.reach y = 0 ∨ M.reach y = 1 := by
-        obtain ⟨i, hi⟩ := M.exists_reach y
-        obtain ⟨x, hx⟩ := hc i
-        by_cases hxy : x = y
-        · exact Or.inr (by rw [hi, ← hxy, hx])
-        · left
-          rw [hi]
-          have := Finset.sum_erase_add _ (M.law i) (Finset.mem_univ x)
-          rw [(hM i).2, hx] at this
-          have h0 : ∑ z ∈ Finset.univ.erase x, M.law i z = 0 := by linarith
-          exact (Finset.sum_eq_zero_iff_of_nonneg fun z _ => (hM i).1 z).1 h0 y
-            (Finset.mem_erase.2 ⟨Ne.symm hxy, Finset.mem_univ y⟩)
-      rcases hr with h | h
-      · rw [h, Real.zero_rpow hζ.ne']
-        simp
-      · rw [h, Real.one_rpow]
-        simp
+  · refine ⟨fun n => 1 / ζ * Real.logb 2 (1 + n), fun a b h => ?_,
+      fun Ω _ M hM hc => note_sureNumber_eq hζ hM hc⟩
+    exact mul_lt_mul_of_pos_left ((Real.logb_lt_logb_iff one_lt_two (by positivity)
+      (by positivity)).2 (by gcongr)) (by positivity)
   · intro Ω B _ _ _ t M ht hM hB
     refine (channels_le_iff hζ h1 (fun y => (ht y).1.le) h1 h1 hM (pickOne_ok B).1).2 ?_
     rw [goalCount_step ζ _ (fun y => (ht y).1.le) hM, count_pickOne]
     refine add_le_add le_rfl (le_trans ?_ (Nat.cast_le.2 hB))
-    rw [← key M]
+    rw [← sum_reachable M]
     refine Finset.sum_le_sum fun y _ => ?_
     have hr := Menu.reach_nonneg hM y
     rw [Real.one_rpow, one_mul]
@@ -421,33 +444,53 @@ def AxiomToggleJoint (X : MenuMetric) : Prop := ∃ c : ℝ, ∀ (Ω : Type) [Fi
   (M : Menu Ω), (∀ y, 0 < w y) → (∀ y, 0 < t y ∧ t y ≤ 1) → M.Ok →
     X (Ω × Bool) (fun y => w y.1) (fun y => t y.1) (M.prod (pickOne Bool)) = X Ω w t M + c
 
-/-- **a free binary choice adds the amount `1/ζ`**, for every positive `ζ` and all goals, if the
-goals of the pair are the pairs of goals; the chance of the surest goal stays the same.
+/-- the two goals of the switch are proper, and each is attained for sure by some option.
+
+The result is the pair of the two facts. -/
+theorem onOff_facts : onOff.Ok ∧ ∀ g : Bool, (pickOne Bool).best (onOff.util g) = 1 := by
+  refine ⟨⟨fun _ => one_pos, fun (g : Bool) ω => ?_⟩, fun g => ?_⟩
+  · show (0 : ℝ) ≤ (if ω = g then 1 else 0) ∧ (if ω = g then (1 : ℝ) else 0) ≤ 1
+    split_ifs <;> norm_num
+  · have := (pickOne Bool).best_point zero_le_one g
+    rw [(pickOne_ok Bool).2, one_mul] at this
+    rw [← this]
+    rfl
+
+/-- **a free binary choice adds the amount `1/ζ` to the note's metric**, for all goals, if the goals
+of the pair are the pairs of goals.
+
+* `ζ`: the exponent
+* `Ω`: the outcomes, finitely many (implicit)
+* `G`: the goals (implicit), with `hG`: proper, `hs`: one of them is attained in any case
+* `M`: the menu (implicit), with `hM`: its options are probability laws
+
+The result is the equation. -/
+theorem note_toggle_eq (ζ : ℝ) {Ω : Type} [Fintype Ω] {G : Goals Ω} {M : Menu Ω}
+    (hG : G.Ok) (hs : G.HasSure) (hM : M.Ok) :
+    goalPower ζ (G.times onOff) (M.prod (pickOne Bool)) = goalPower ζ G M + 1 / ζ := by
+  obtain ⟨ho, hb⟩ := onOff_facts
+  have e : goalCount ζ onOff (pickOne Bool) = 2 := by
+    show ∑ g : Bool, (1 : ℝ) ^ (1 - ζ) * (pickOne Bool).best (onOff.util g) ^ ζ = 2
+    simp only [hb, Real.one_rpow, mul_one]
+    norm_num
+  show 1 / ζ * Real.logb 2 (goalCount ζ (G.times onOff) (M.prod (pickOne Bool)))
+    = 1 / ζ * Real.logb 2 (goalCount ζ G M) + 1 / ζ
+  rw [count_times ζ hG ho hM (pickOne_ok Bool).1, e,
+    Real.logb_mul (goalCount_pos ζ hG hs hM).ne' two_ne_zero, Real.logb_self_eq_one one_lt_two]
+  ring
+
+/-- **a free binary choice adds a fixed amount to the note's metric** (`1/ζ`, `note_toggle_eq`), for
+every positive `ζ` and all goals, if the goals of the pair are the pairs of goals; the chance of the
+surest goal stays the same.
 
 * `ζ`: the exponent, with `hζ`: positive
 
 The result is the pair of the two verdicts. -/
 theorem toggle_verdicts {ζ : ℝ} (hζ : 0 < ζ) : AxiomToggle (fun _ _ G M => goalPower ζ G M) ∧
     ¬ AxiomToggle fun _ _ G M => ⨆ g, M.best (G.util g) := by
-  have ho : onOff.Ok := ⟨fun _ => one_pos, fun (g : Bool) ω => by
-    show (0 : ℝ) ≤ (if ω = g then 1 else 0) ∧ (if ω = g then (1 : ℝ) else 0) ≤ 1
-    split_ifs <;> norm_num⟩
-  have hb : ∀ g : Bool, (pickOne Bool).best (onOff.util g) = 1 := fun g => by
-    have := (pickOne Bool).best_point zero_le_one g
-    rw [(pickOne_ok Bool).2, one_mul] at this
-    rw [← this]
-    rfl
+  obtain ⟨ho, hb⟩ := onOff_facts
   constructor
-  · refine ⟨1 / ζ, by positivity, fun Ω _ G M hG hs hM => ?_⟩
-    have e : goalCount ζ onOff (pickOne Bool) = 2 := by
-      show ∑ g : Bool, (1 : ℝ) ^ (1 - ζ) * (pickOne Bool).best (onOff.util g) ^ ζ = 2
-      simp only [hb, Real.one_rpow, mul_one]
-      norm_num
-    show 1 / ζ * Real.logb 2 (goalCount ζ (G.times onOff) (M.prod (pickOne Bool)))
-      = 1 / ζ * Real.logb 2 (goalCount ζ G M) + 1 / ζ
-    rw [count_times ζ hG ho hM (pickOne_ok Bool).1, e,
-      Real.logb_mul (goalCount_pos ζ hG hs hM).ne' two_ne_zero, Real.logb_self_eq_one one_lt_two]
-    ring
+  · exact ⟨1 / ζ, by positivity, fun Ω _ G M hG hs hM => note_toggle_eq ζ hG hs hM⟩
   · rintro ⟨c, hc, H⟩
     have h := H Unit { Goal := Unit, vol := fun _ => 1, util := fun _ _ => 1 } sureUnit
       ⟨fun _ => one_pos, fun _ _ => ⟨zero_le_one, le_rfl⟩⟩ ⟨(), fun _ => rfl⟩ sureUnit_ok

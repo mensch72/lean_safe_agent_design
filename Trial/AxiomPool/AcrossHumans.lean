@@ -317,15 +317,23 @@ theorem overHumans_scale {X : Type} {ξ : ℝ} {k : ℝ} (hk : 0 < k) {n : Popul
   rw [e, levelL_mul ξ hk h1, levelL]
   ring
 
-/-- **All three orders have `AxiomReplication`**, with the constant `1/ξ`, for all numbers.
+/-- **With `k` times as many humans of every kind each of the three orders changes by
+`−(1/ξ) log₂ k`**, for all numbers.
 
 * `p`: the numbers
+* `S`: the situations (implicit)
+* `μ`: the prospect (implicit), with `hμ`: proper
+* `m`: the population (implicit), with `hm`: somebody is there, and the numbers are positive
+* `k`: the factor (implicit), with `hk`: positive
 
-The result is the axiom for the three orders. -/
-theorem orders_replication (p : Exps) : AxiomReplication (humansTimeChance p) ∧
-    AxiomReplication (timeHumansChance p) ∧ AxiomReplication (timeChanceHumans p) := by
-  refine ⟨⟨1 / p.ξ, fun S μ m k hμ hm hk => ?_⟩, ⟨1 / p.ξ, fun S μ m k hμ hm hk => ?_⟩,
-    ⟨1 / p.ξ, fun S μ m k hμ hm hk => ?_⟩⟩
+The result is the equation for each order. -/
+theorem orders_replication_by (p : Exps) {S : Type} {μ : Prospect S} {m : Population (S → ℝ)}
+    {k : ℝ} (hμ : μ.Ok) (hm : Peopled m) (hk : 0 < k) :
+    humansTimeChance p S μ (scale k m) = humansTimeChance p S μ m - 1 / p.ξ * Real.logb 2 k ∧
+      timeHumansChance p S μ (scale k m) = timeHumansChance p S μ m - 1 / p.ξ * Real.logb 2 k ∧
+      timeChanceHumans p S μ (scale k m) =
+        timeChanceHumans p S μ m - 1 / p.ξ * Real.logb 2 k := by
+  refine ⟨?_, ?_, ?_⟩
   · have h1 := fun s => overHumans_scale (ξ := p.ξ) hk hm fun x : S → ℝ => x s
     refine Eq.trans ?_ (overChance_shift p.θ_pos.ne' hμ.prob _ _)
     refine overChance_congr fun c hc => ?_
@@ -335,6 +343,18 @@ theorem orders_replication (p : Exps) : AxiomReplication (humansTimeChance p) �
     exact overChance_congr fun c _ =>
       overHumans_scale (ξ := p.ξ) hk hm fun x : S → ℝ => overTime p.η p.r p.κ x c
   · exact overHumans_scale (ξ := p.ξ) hk hm fun x : S → ℝ => ownPower p μ x
+
+/-- **All three orders have `AxiomReplication`**, with the constant `1/ξ` (`orders_replication_by`),
+for all numbers.
+
+* `p`: the numbers
+
+The result is the axiom for the three orders. -/
+theorem orders_replication (p : Exps) : AxiomReplication (humansTimeChance p) ∧
+    AxiomReplication (timeHumansChance p) ∧ AxiomReplication (timeChanceHumans p) :=
+  ⟨⟨1 / p.ξ, fun _ _ _ _ hμ hm hk => (orders_replication_by p hμ hm hk).1⟩,
+    ⟨1 / p.ξ, fun _ _ _ _ hμ hm hk => (orders_replication_by p hμ hm hk).2.1⟩,
+    ⟨1 / p.ξ, fun _ _ _ _ hμ hm hk => (orders_replication_by p hμ hm hk).2.2⟩⟩
 
 /-- **The metric of the published note**: `AxiomPareto` and `AxiomUnconcerned` hold exactly for
 `ξ = η`, and `AxiomReplication` holds for all its numbers.

@@ -29,8 +29,9 @@ for a number of humans.
   before the branch, in the second by those who are counted at its first situation, where the
   newborn already live.
 * `AxiomLaterLoss`: **a loss of power of humans who are not yet born is a loss now.**
-* `AxiomTradeLater`: a trade that takes the later power of humans who are **not yet born** is no
-  better than the same trade against the own future of equally many traders. The three rules that
+* `AxiomTradeLater`: a trade that takes the later power of humans who are **not yet born**, and who
+  would then have the power of the traders, is no better than the same trade against the own
+  future of equally many traders. The three rules that
   meet it give the two trades the same value (`tradeLater_equal`), because they read only how many
   humans have which power at each moment; so the stricter reading "worse" is met by none of the
   four.

@@ -12,8 +12,9 @@ options move, by the same share and around the same middle.
 
 | Axiom | goals on the landing | goals on act and landing |
 |---|---|---|
-| `AxiomDrawnApart` | holds for every `ζ > 0` | exactly for `ζ > 1`, if there are two landings or
-more |
+| `AxiomDrawnApart` | holds for every `ζ > 0` | exactly for `ζ > 1` |
+
+The second verdict is for two landings or more.
 
 It excludes a human who chooses blindly (`blind_not_drawnApart`), and the number of different
 options.

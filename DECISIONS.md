@@ -4907,6 +4907,26 @@ weaker from `1/ξ` bits on outweighs a loss of the stronger needs that these sta
 Every entry of the catalogue has a fair reading; 25 readings say less than the sentence (one round,
 one moment, or a world without chance) and are to be generalised.
 
+**The pool of candidate axioms: two short lists, and games of several rounds (wave 12, 25 December
+2026; plan task 3.13).** For one human and one round four axioms hold exactly for the note's formula,
+with exactly one `ζ > 0` (`shortList_iff`): the power is an increasing function of a sum of
+contributions of the goals; the power over two unrelated situations is the sum of the two powers; a
+goal divided by a lot into goals that share its volume changes nothing; and to attain every goal
+half as well costs one bit. None of the four can be dropped, a fifth one gives `ζ > 1`, and if a
+game of several rounds is read as the choice of a plan, the recursion of the note follows
+(`shortList_rounds`). Three axioms that name no goal hold exactly for the ranking of menus by the
+note's metric, for exactly one `ζ > 0` (`menuList_iff`), and none can be dropped. No axiom is
+required by this (rulings 109, 118, 119).
+Twelve axioms on channels, loss, noise, separate options, small changes, numbers and information are
+now stated for games of any number of rounds (`Trial/AxiomPool/GeneralRounds*.lean`;
+`notes/axiom-pool.md`, Section 8). The verdicts are those for one round, if every landing counts,
+with the way to it. If only complete plays or plans are counted, three of them fail for the note's
+metric, since a landing on the way is a goal too. Where players join or are taken over, there is a
+version for the power of all humans, with the numbers for which the players stand
+(`OthersJoined.lean`): a coalition never lowers it; for `ζ ≥ 1` a takeover can lower it,
+whatever the numbers of humans. In the simplest case, a change of places, it does so exactly if
+those who lose the decision are more humans.
+
 **Several constraints over a whole play (wave 12, 25 December 2026; rulings 90 (c), 91 and 118).**
 Over `k` choices the expected sum of all shortfalls, each times its factor, is at most `k (α U + log
 N)`, if some action always meets all targets. Long-term power stays above `L_crit` throughout a play

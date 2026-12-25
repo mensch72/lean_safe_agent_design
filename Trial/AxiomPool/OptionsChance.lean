@@ -23,7 +23,7 @@ it (`Menu.mix`), they hold exactly for `ζ = 1`.
 | Axiom | the note's metric | a metric that fails |
 |---|---|---|
 | `AxiomChanceFirst`: the same chance does not change a comparison | holds | the longest play |
-| `AxiomChanceAverage`: the value is the mean of the values | holds | the longest play |
+| `AxiomChanceAverage`: the mean of the values, up to two constants | holds | the longest play |
 | `AxiomChanceHidden`, `AxiomChanceLinear`: the same for `Menu.mix` | exactly if `ζ = 1` | |
 | `AxiomFailure`: the same chance of a failure | holds if the failure is no waypoint | `surely` |
 
