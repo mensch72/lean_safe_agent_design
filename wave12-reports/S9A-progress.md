@@ -17,8 +17,11 @@ Done (compiled, committed):
   `exists_rule_of_sourceDetermined` and `exists_rule_sourceLabel` proved.
 - `Trial/Aspiration/RuleCounter.lean` (new): `not_existsPropagatingRule` (the hidden coin).
 
-Open (statement unchanged, `sorry`):
-- `Trial/Aspiration/SetValuedLemma1.lean`: `SetSpec.feas_eq_convexHull_pure` (Lemma 1).
+- `Trial/Aspiration/SetValuedMarkov.lean`, `SetValuedJoint.lean` (new), `SetValuedLemma1.lean`:
+  `SetSpec.feas_eq_convexHull_pure` (Lemma 1) proved, statement unchanged; on the way
+  `SetSpec.feas_eq_values_markov` (one memoryless state policy reaches every feasible value).
 
-Next step: Lemma 1, by a joint induction over finite families of states with weights; then the
-report `wave12-reports/S9A-round1.md`.
+No `sorry` is left in `Trial/Aspiration/`.
+
+Next step: counter-models for the hypotheses `SourceDetermined` and `0 ≤ κ` of Lemma 1
+(`Trial/Aspiration/SetValuedCounter.lean`); then the report `wave12-reports/S9A-round1.md`.
