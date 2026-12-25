@@ -5207,8 +5207,11 @@ user's choice among the candidates. Until then a formula appears here only as a 
   lives which life does not matter, the numbers of humans of the players included
   (`MetricAxiomsUnit.lives`, `Trial/Power/WeightedLives*.lean`). An edge after which nothing comes,
   long-term power `∞`, is included, with no further number (`metricAxiomsTop_iff_unique`,
-  `Trial/Power/WholeMetricTop.lean`). Left: the reading of SemiMarkov models as hierarchies; births
-  and deaths.
+  `Trial/Power/WholeMetricTop.lean`). Births and deaths: four versions at one moment and three rules
+  over time stand side by side with verdict tables (`Trial/Power/Births*.lean`; the note, Section
+  6). SemiMarkov models are read as hierarchies (`Trial/Power/SemiMarkovWay.lean`). Left: the
+  theorem for waits with any law, exponential clocks included (`RandTime` in
+  `Trial/Power/RandTime.lean` is the type of such waits).
 
 *Checkpoint 3.* Phase A: the Round domain, the abstract objects, the operations and the paper's
 axioms in the library, as reviewed at Checkpoint 2; the necessity results for the levels GAC, IP and
@@ -5494,10 +5497,14 @@ refinement belongs to Stage 6 and to extension point A (Section 5.7).
   assumes a common prior, is cited as the contrast for real scalars. The two statements of
   Section 5.10 on teams and on strategic communication stay motivation, because they presuppose
   optimising players; this task proves exact examples only (default; question C20).
+  State (25 December 2026): agreement after sharing everything is characterised, with the example of
+  two priors (`Trial/Mind/ShareAgree.lean`); sharing as an event and estimated power are left.
 - 5.6 Model uncertainty at the level of LP: the credence over (ϑ, x) enters only the outer
   expectation, and capabilities are computed separately for each model hypothesis ϑ. The "shared"
   case of the dynamic-consistency note, in which the human does not know ϑ either, is a second model
   in which ϑ is integrated out, and needs no second metric (default; question C18).
+  State (25 December 2026): both quantities and their order, for reach goals
+  (`Trial/Mind/HypothesesMean.lean`, `HypothesesEx.lean`); goals that are sequences are left.
   Open (question C23; register EM-10): whether the EMPO metrics are to be defined on models with
   ambiguity moves. If they are: each metric per resolution of ambiguity, then the infimum and the
   supremum over resolutions. Working default: out of scope until Stage 6.

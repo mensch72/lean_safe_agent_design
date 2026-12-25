@@ -206,6 +206,39 @@ measure `∑ ω_h δ_(x_h)`. **[Lean]** for all of the following (`Trial/Power/W
   (`livesFirst_at_iff`), where the two orders agree (`livesFirst_eq_momentsFirst`). This is proved
   for lives over finitely many moments with fixed weights.
 
+**Births and deaths.** Where the number of living humans changes, a metric has to say who is
+counted. Several versions stand side by side with their verdicts; none is singled out. Powers and
+lives are given data here, and everything in this part is proved **[Lean]**
+(`Trial/Power/Births*.lean`; the full tables are in the headers of `BirthsMomentVerdicts.lean` and
+`BirthsTimeVerdicts.lean`).
+
+*At one moment*, for `ξ > 0`, there are four versions: the total `P` of those who live; the mean per
+human; a critical level `c ≥ 0`, `−∑_h ω_h (2^(−ξ I_h) − 2^(−ξ c))`, used as a ranking; and the
+total of all humans who live at some time, with a power `z₀ ≥ 0` for those who do not live now.
+
+* The axioms (P1) to (P5), read for any number of humans, hold for the total only
+  (`WholeAgg.aggAxioms_iff`). Under the total every further human lowers `P`, whatever power this
+  human has (`total_cons_lt`); so every death raises it, as long as somebody else lives.
+* The mean breaks separability, (P2), and only this. A critical level breaks (P3) and (P5). The
+  version for all humans ranks exactly like the critical level `z₀`.
+* Three axioms exclude each other: more power of one player is more; a common shift of all powers
+  changes no comparison; there is a constant critical level (`not_level`).
+* With a critical level, no death raises the value exactly if `c = 0`, and there is no repugnant
+  conclusion above a level `b ≥ 0` exactly if `c > b`.
+
+*Over time*, for `ξ, η > 0`, there are three rules for the sum inside `L`: (A) all humans, (B) those
+who live where the sum is taken, (C) those who live where `L` is evaluated, at all later situations.
+
+| Axiom | (A) | (B) | (C) |
+|---|---|---|---|
+| a human who never lives changes nothing | holds; fails if every player of the model is summed | holds | holds |
+| a human who is dead changes nothing | fails | holds | holds |
+| a human who is not yet born changes nothing | fails | fails | holds |
+| a death that changes nobody's power does not raise `L` before it | holds | fails | holds |
+| a model can be cut where the values for the counted set are given | holds | holds | holds |
+| a model can be cut where the version's own values are given | holds | holds | fails |
+| an earlier and a later evaluation rank two situations alike | holds | holds | fails |
+
 ## 7. Beside it
 
 * *Waits that count.* If a wait may be cut in two in the count as well, a wait of length `d` counts
@@ -237,8 +270,9 @@ measure `∑ ω_h δ_(x_h)`. **[Lean]** for all of the following (`Trial/Power/W
 
 * Models with recurrence, infinitely many players, laws with infinite support, and models that are
   uncertain among several.
-* Births and deaths. On a hierarchy every player counts in every situation, and for the same number
-  of humans. With a rule that says who is counted where, a group that grows or shrinks would have
-  to be split into several players.
+* Births and deaths, beyond Section 6: the mean, the critical level and the rules (A) and (C) are
+  compared, but not characterised by lists of axioms; the powers in the counterexamples are given,
+  not computed from goals. On a hierarchy every player counts in every situation and for the same
+  number of humans, so a group that grows or shrinks has to be split into several players.
 * The robot's rule is not part of the list (`notes/phase-b-decision-rules.md`,
   `notes/constrained-rules.md`).

@@ -536,8 +536,9 @@ The proofs of the filter theorems, of `Filter.exact`, `fwd_factor` and `posterio
 5.2) and the Markov property of the augmented state as a theorem (task 5.1), all done since (25
 December 2026; Result section, "Each `sorry`"); assistance games and
 the utility label (tasks 2.4 and 5.3); the theorems that evaluate inner models (task 5.4);
-several AI players, messages and information sharing (tasks 5.5 and 8.3; question C20);
-capabilities per hypothesis and the model with ϑ integrated out (task 5.6; question C18);
+several AI players, messages and information sharing (tasks 5.5 and 8.3; question C20; begun since,
+Result section); capabilities per hypothesis and the model with ϑ integrated out (task 5.6; question
+C18; done since for reach goals, Result section);
 credal filters beyond the prior-by-prior update, and dilation; variational updates; active
 inference and expected free energy (task 2.7); interpretation maps, exactness and
 misspecification (Stage 8); hierarchical meanings of codes (Stage 6); the fixed-point
@@ -601,6 +602,22 @@ No axiom, no edit of the core or of another trial file. Checking the three files
   `Reality.perceives`.
 - **Kernel:** `Forgetful` (the posterior depends on the own policy); `Coin` and `Reality`
   (below); a check of `gridFilter_isBayes` on three hypotheses and three readings.
+
+*Tasks 5.5 and 5.6 (25 December 2026; trial, for review).* Two AI players use one likelihood and
+share all their data. They hold the same belief about ϑ after every record exactly if their priors
+are proportional on each set of hypotheses that some record leaves possible. "Every record" and
+"proportional" have two exact readings, both proved (`agree_iff_propOn`, `agree_iff_scaledOn`,
+`Trial/Mind/ShareAgree.lean`); a mixed reading is false (`not_AgreeScaledClaim`). A common prior is
+enough and not necessary; with two priors the beliefs can differ although everything is shared
+(`ShareAgreeEx`).
+The power under uncertainty is the mean, under the AI player's credence, of a metric that is
+computed for each hypothesis (`powerUnderCredence`, `Trial/Mind/HypothesesMean.lean`). If ϑ is
+hidden from the humans too, the same metric is read on a second model (`HiddenStart.form`). For
+goals that are sets of states, that model gives the same capability for one behaviour
+(`gac_hidden`), at most as much for the best behaviour (`hidden_best_le_mean`), and at most as much
+after the count with a natural exponent ζ (`hidden_powerCount_le`); after the logarithm neither
+order holds in general (`Landing.log_both_ways`, `Trial/Mind/HypothesesEx.lean`). Not done yet:
+sharing as an event, messages, and an example in which sharing changes estimated power.
 
 ### Each `sorry`
 

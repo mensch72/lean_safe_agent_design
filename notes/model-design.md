@@ -2293,11 +2293,13 @@ That choice is withdrawn: which candidate, if any, is to be used is to be govern
 Four are proposed, as proposals only; none is required (ruling 46): the table says which candidate
 satisfies which. The capability of a human who is not alive follows from (1) with the dead human
 not choosing, since goals can be attained after death (ruling 46).
-**[one route]** for every entry of the table.
+**[one route]** for every entry of the table. Since 25 December 2026 also **[Lean]**, for `ξ, η >
+0`, the linear recursion (ρ = 1) and a cut after one step (`Trial/Power/BirthsTimeVerdicts.lean`,
+with four more axioms; the entry on the dummy human under (A) was corrected then).
 
 | Proposed axiom | (A) | (B) | (C) |
 |---|---|---|---|
-| *Dummy human*: a human who is alive at no state of the model changes no quantity | fails: it adds a term to the sum in (3) | holds | holds |
+| *Dummy human*: a human who is alive at no state of the model changes no quantity | holds as (A) is worded above, since a human who is alive nowhere is not summed; fails if every human of the model is summed, since this adds a term to the sum in (3). In both readings a human who is dead at the evaluation changes `L` | holds | holds |
 | *No gain from a death*: where the other humans do not react to it, the death of a human does not raise L at the states before it | holds, with equality, with the capability of ruling 46: a death that leaves the kernels unchanged changes no term | fails for ηρ > 0: the death removes a positive term from the sum in (3), so P rises after it, y = 2^(−ηP) falls for η > 0, and L before it rises for ρ > 0 (for η < 0 and ρ < 0 likewise); not examined otherwise | holds, with equality, as for (A) |
 | *The unborn do not count*: L(s) does not depend on humans who are not alive at s | fails | fails | holds |
 | *Truncation with the metric's own quantities* (Section 8.7), for ρ = 1 | holds | holds | holds, with the datum that ruling 42 asks for: the continuation value at the cut for the set of humans of the evaluation (the note below the table). With the value that the candidate itself assigns at the cut state, which sums over those alive there, it fails where someone is born or dies between s and the cut |

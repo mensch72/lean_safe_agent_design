@@ -4722,6 +4722,17 @@ version with a given level meets do not force the exponential form (`not_axiomsF
 the complete weighted metric is read with this value too (`MetricAxiomsTop`); it holds exactly for
 the same metric with `2^(−η ∞) = 0`, and no further number is free (`metricAxiomsTop_iff_unique`).
 
+**Wave 12, task 3.12 (25 December 2026): births and deaths.** Four versions of aggregate power at
+one moment and three rules of counting over time are compared by axioms with numbers of humans
+(`Trial/Power/Births*.lean`; `notes/weighted-metric.md`, Section 6). No version is singled out. The
+table of `notes/model-design.md`, Section 6.6, is confirmed except for one entry, which was
+corrected: as (A) is worded there, a human who is alive nowhere changes nothing.
+
+**Wave 12, S5E round 1 (25 December 2026): tasks 5.5 and 5.6.** The statement "two AI players with
+the same data agree exactly if their priors are proportional where a record leaves a choice" is
+proved in two readings and false in a mixed one (`Trial/Mind/ShareAgree.lean`). The two quantities
+of question C18 are two applications of one metric (`Trial/Mind/HypothesesMean.lean`).
+
 ## 6. Re-implementations of the responsibility code (plan rule 28)
 
 Plan rule 28 (Section 8.6): re-implement only what cannot be reused, with a reason here.

@@ -78,6 +78,8 @@ import Trial.Mind.CodeFixedPointModel
 import Trial.Mind.CodeInner
 import Trial.Mind.CodeOrder
 import Trial.Mind.Embedded
+import Trial.Mind.HypothesesEx
+import Trial.Mind.HypothesesMean
 import Trial.Mind.Inference
 import Trial.Mind.InferenceBayes
 import Trial.Mind.InferenceCounter
@@ -87,6 +89,7 @@ import Trial.Mind.InferenceOcc
 import Trial.Mind.InferenceRule
 import Trial.Mind.InferenceSelf
 import Trial.Mind.InferenceTower
+import Trial.Mind.ShareAgree
 import Trial.Models.Discount
 import Trial.Models.GoalExamples
 import Trial.Models.Goals
@@ -140,6 +143,13 @@ import Trial.Power.Axioms.PaperT8b
 import Trial.Power.Axioms.Parallel
 import Trial.Power.Axioms.SumForm
 import Trial.Power.Bases
+import Trial.Power.BirthsMoment
+import Trial.Power.BirthsMomentMean
+import Trial.Power.BirthsMomentTable
+import Trial.Power.BirthsMomentVerdicts
+import Trial.Power.BirthsTime
+import Trial.Power.BirthsTimeHier
+import Trial.Power.BirthsTimeVerdicts
 import Trial.Power.CertEquiv
 import Trial.Power.CertEquivConsistent
 import Trial.Power.CertEquivRule
@@ -243,6 +253,7 @@ import Trial.Power.PolicyModelTree1
 import Trial.Power.PolicyModelTree1Change
 import Trial.Power.PolicyModelTree1Commit
 import Trial.Power.PolicyModelVolume
+import Trial.Power.RandTime
 import Trial.Power.Relabel
 import Trial.Power.RelabelCountW
 import Trial.Power.RelabelLevels
@@ -282,6 +293,7 @@ import Trial.Power.SMSplitGoalVerdict
 import Trial.Power.SemiMarkovExamples
 import Trial.Power.SemiMarkovModel
 import Trial.Power.SemiMarkovReadings
+import Trial.Power.SemiMarkovWay
 import Trial.Power.Shape
 import Trial.Power.TickExamples
 import Trial.Power.TickModel

@@ -133,6 +133,8 @@ lists it here.
 | `PlaysLabel` | The others follow the behaviour that belongs to the label (their hidden goal); the robot's own moves do not read the label. | |
 | `ReadsMenu` | A rule reads the values of the actions on its menu only. | |
 | `RefersAfter`, `WellNested` | One program refers to another only after at least one move, and there is no endless chain of such references. | Programs that refer to each other in a circle have a meaning only as a fixed point; such constructions are marked. |
+| `Mind.powerUnderCredence` | "The power under uncertainty" is the mean, under the AI player's credence, of a metric that is computed for each hypothesis. | The same metric on a model in which the hypothesis is hidden from the humans too (`Mind.HiddenStart.form`). |
+| `Mind.agree_iff_propOn`, `Mind.agree_iff_scaledOn` | "The same belief after every record of positive probability": positive under both priors, or positive under at least one. | The mix of the two readings, which gives a false statement. |
 
 ## 13. Aspirations
 
@@ -168,6 +170,9 @@ The axioms that hold exactly for this metric (`notes/weighted-metric.md`; none i
 | "This axiom does not follow from the others" (`WholeMetric.OnlyBreaks`) | some power metric with (P0) and (L0) meets the other 30 axioms and not the list | (P0) and (L0) themselves are not tested in this way |
 | Which human lives which life (`Lives.AxiomLives`, `Lives.AxiomHumans`) | Only the number of humans who live each life counts; the numbers `ω_h` of the players go with the lives. | the same in each situation, taken alone (`Lives.AxiomMoments`), which asks for more; two players may exchange their lives whatever their numbers (`Lives.AxiomSwapPlayers`), which contradicts "split" (`Lives.not_swapPlayers`) |
 | `WholeLow.TopAxioms`, `MetricAxiomsTop` | The axioms where long-term power may be `∞`, at an edge after which nothing comes. Raising a later value to `∞` raises the long-term power; `∞ + c = ∞`. | Steady state, "more present power is more" and "no compensation" are asked for real later values only; for `∞` the second follows (`topRule_monoPower_top`). |
+| `Births.Life`, `Births.CountRule` | A life has a power in every situation, also before the birth and after the death, and is alive in some of them. Who is counted in the sum over humans is a separate rule: all; those who live where the sum is taken; those who live at the evaluation. | "Alive" as "named by the argument of the evaluation" (`notes/model-design.md`, Section 6.6). |
+| `Births.longLow` | In the tables on births and deaths the last situation of a model lasts for ever, so the value at the edge depends on who is counted. | A value that is given at the edge. |
+| `Births.AxiomNoRepugnant`, `Births.AxiomNoSadistic` | Both name a level `b`, just above which a power is called small, or which separates two kinds of additions. | |
 
 ## 15. Steerability
 
