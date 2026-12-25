@@ -5,8 +5,9 @@ New files `Trial/Examples/PowerPolicyModel.lean` (model, policy, laws) and
 For `Trial.lean`: `import Trial.Examples.PowerPolicyModel`, `import Trial.Examples.PowerPolicy`.
 ## Why
 Two weaknesses of the example of rounds 1 and 2, found when its reports were checked:
-1. `paper_eq7`, `countAction_s0`, `powerLawWeight_s0` are stated at ζ = 1; the paper assumes ζ > 1
-   (`notes/normalisation.md`, Section 1). They are true, but outside the paper's range.
+1. Eleven results (`paper_eq7`, …) are stated at ζ = 1; the paper assumes ζ > 1
+   (`notes/normalisation.md`, Section 1). They are true, but outside its range; their docstrings
+   now say so.
 2. The robot's action never changes the law of the next state under `π⁰_H`, so equation (5) gives
    the even mixture for a trivial reason.
 The new model is `PowerRound.model` with another transition kernel, and nothing else changed;
@@ -52,5 +53,7 @@ The new model is `PowerRound.model` with another transition kernel, and nothing 
 ## What the criterion of Checkpoint 3 still lacks; points for the user
 - The five count-level definitions are still trial definitions (review; bridging to S3BB, S3BC).
 - Not covered: level T as a value per trajectory; the trajectory count `V_h`; ρ ≠ 1; β_r ≠ 1.
+- Why every number is rational: ζ, ξ, η, ρ and β_r are natural numbers and γ_h, γ_r are rational;
+  then (1) to (5) use only field operations. Only the logarithms I, P, L, Q_r leave ℚ.
 - The parameters were chosen without a ruling. Proposed rows: `PowerPolicy.policy_solves`,
   `.bellman_eq7`, `.countAction_all`, `.model_inRoundDomain` | proved (trial).

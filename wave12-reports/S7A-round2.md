@@ -38,7 +38,7 @@ Chains: ProofsLaplace ← ProofsFamily; ProofsValue ← Form; ProofsPath ← Pro
 - `#print axioms` of each of the three: `[propext, Classical.choice, Quot.sound]`.
 ## Points for review
 - `measurable_linValue` holds without three of its hypotheses: the 3 warnings are the unused
-  `hσm`, `hb` and `hc`. The proof uses only the measurability of the rank (from `hd`) and of
+  `hσm`, `hb`, `hc` (since silenced, with the reason in the file). The proof uses only the measurability of the rank (from `hd`) and of
   `w`, `cm`, `κ`, `cont`; neither the bounds `C` nor the s-finite instances are needed.
   The stronger form is `KernelForm.measurable_linValue_of_rank`. Reason: the Bochner integral
   of a measurable function against a kernel is measurable in the source, integrable or not.

@@ -318,7 +318,7 @@ theorem cap_val' :
   cap_val
 
 /-- **Count-level individual power of human 0 for `ζ = 1`**, `X_0(s) = Σ_g C^1`, at the
-eight states (in the order of `allStates`). -/
+eight states (in the order of `allStates`).  `ζ = 1` lies outside the paper's range `ζ > 1`. -/
 theorem countPower_one_h0 :
     allStates.map (countPower model cap 1 0) =
       [28879 / 16000, 389 / 200, 181 / 100, 14 / 5, 8 / 5, 1, 1, 1] := by
@@ -326,7 +326,7 @@ theorem countPower_one_h0 :
   decide +kernel
 
 /-- **Count-level individual power of human 1 for `ζ = 1`**, `X_1(s) = Σ_g C^1`, at the
-eight states (in the order of `allStates`). -/
+eight states (in the order of `allStates`).  `ζ = 1` lies outside the paper's range `ζ > 1`. -/
 theorem countPower_one_h1 :
     allStates.map (countPower model cap 1 1) =
       [1853 / 800, 103 / 40, 47 / 20, 29 / 20, 8 / 5, 1, 1, 1] := by
@@ -350,7 +350,8 @@ theorem countPower_two_h1 :
   decide +kernel
 
 /-- **Count-level aggregate of the level P for `ζ = 1`, `a = 1`**, both humans counted:
-`Y(s) = X_0(s)^(−1) + X_1(s)^(−1)` at the eight states (in the order of `allStates`). -/
+`Y(s) = X_0(s)^(−1) + X_1(s)^(−1)` at the eight states (in the order of `allStates`).
+`ζ = 1` lies outside the paper's range `ζ > 1`. -/
 theorem countAggregate_1_1 :
     allStates.map (countAggregate model cap 1 1 [0, 1]) =
       [52751200 / 53512787, 36160 / 40067, 8320 / 8507, 425 / 406, 5 / 4, 2, 2, 2] := by
@@ -367,7 +368,8 @@ theorem countAggregate_2_1 :
   decide +kernel
 
 /-- **Count-level aggregate of the level P for `ζ = 1`, `a = 2`**, both humans counted:
-`Y(s) = X_0(s)^(−2) + X_1(s)^(−2)` at the eight states (in the order of `allStates`). -/
+`Y(s) = X_0(s)^(−2) + X_1(s)^(−2)` at the eight states (in the order of `allStates`).
+`ζ = 1` lies outside the paper's range `ζ > 1`. -/
 theorem countAggregate_1_2 :
     allStates.map (countAggregate model cap 1 2 [0, 1]) =
       [1412761754240000 / 2863618372507369, 666473600 / 1605364489, 35194400 / 72369049,
@@ -377,7 +379,8 @@ theorem countAggregate_1_2 :
 
 /-- **Count-level long-term aggregate (the positive sum of the level L, `ρ = 1`) for
 `ζ = 1`, `a = 1`, `b = 1`**, both humans counted, the robot's factor 9/10:
-`W(s) = E Σ_u (9/10)^u Y(s_u)^1` at the eight states (in the order of `allStates`). -/
+`W(s) = E Σ_u (9/10)^u Y(s_u)^1` at the eight states (in the order of `allStates`).
+`ζ = 1` lies outside the paper's range `ζ > 1`. -/
 theorem countLongTerm_1_1_1 :
     allStates.map (countLongTerm model πr cap 1 1 1 [0, 1] (9 / 10)) =
       [503690933654091514071529 / 118485947308188205088000, 46575051167 / 13013761600,
@@ -398,7 +401,8 @@ theorem countLongTerm_2_1_1 :
 
 /-- **Count-level long-term aggregate (the positive sum of the level L, `ρ = 1`) for
 `ζ = 1`, `a = 2`, `b = 1`**, both humans counted, the robot's factor 9/10:
-`W(s) = E Σ_u (9/10)^u Y(s_u)^1` at the eight states (in the order of `allStates`). -/
+`W(s) = E Σ_u (9/10)^u Y(s_u)^1` at the eight states (in the order of `allStates`).
+`ζ = 1` lies outside the paper's range `ζ > 1`. -/
 theorem countLongTerm_1_2_1 :
     allStates.map (countLongTerm model πr cap 1 2 1 [0, 1] (9 / 10)) =
       [
@@ -410,7 +414,8 @@ theorem countLongTerm_1_2_1 :
 
 /-- **Count-level long-term aggregate (the positive sum of the level L, `ρ = 1`) for
 `ζ = 1`, `a = 1`, `b = 2`**, both humans counted, the robot's factor 9/10:
-`W(s) = E Σ_u (9/10)^u Y(s_u)^2` at the eight states (in the order of `allStates`). -/
+`W(s) = E Σ_u (9/10)^u Y(s_u)^2` at the eight states (in the order of `allStates`).
+`ζ = 1` lies outside the paper's range `ζ > 1`. -/
 theorem countLongTerm_1_1_2 :
     allStates.map (countLongTerm model πr cap 1 1 2 [0, 1] (9 / 10)) =
       [
@@ -422,7 +427,7 @@ theorem countLongTerm_1_1_2 :
 
 /-- **The Bellman equation of the positive sum at `s0`**, for `ζ = a = b = 1`:
 `W(s0) = Y(s0) + (9/10) E W(s′)`, with `s′` drawn by the step law under `πr` and the joint law
-of the humans. -/
+of the humans.  `ζ = 1` lies outside the paper's range `ζ > 1`. -/
 theorem countLongTerm_bellman_s0 :
     countLongTerm model πr cap 1 1 1 [0, 1] (9 / 10) .s0 =
       countAggregate model cap 1 1 [0, 1] .s0 ^ 1 +
