@@ -5,22 +5,23 @@ Keep this file current: update it whenever the state changes, and push.
 
 ## Resume here (25 December 2026, 07:49 UTC)
 
-- **State.** `main` is at merge batch 14 of wave 12 (GATE-OK, standard axioms only). Stage 3 stands
-  at Checkpoint 3: the note is `checkpoints/CHECKPOINT-3.md`. **It waits for one decision of the
-  user: the freeze of decision 1** (Section 4 of the note). Until then decision 1 is a hypothesis
-  of Stage 4, and nothing else waits.
+- **State.** `main` is at merge batch 14 of wave 12 (GATE-OK, standard axioms only). Stage 3
+  stands at Checkpoint 3: the note is `checkpoints/CHECKPOINT-3.md`, audited and corrected. The
+  user has decided on decision 1 (ruling 116): frozen on the domains on which axioms force it, a
+  hypothesis elsewhere. What Checkpoint 3 still needs is the claims audit of `notes/goals.md`
+  (in work). No question to the user is open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a
-  blocker"): the claims audit of the notes of Phase B and of the checkpoint note; the check of
-  the evidence tags of the published note on the power metric; S3TA (level T per instant:
-  `SMFirstTheoremTInst`, `SMFirstTheoremTInstEnd`). The helper sessions A and B have finished
-  their lists and are idle.
-- **Next, in this order.** The corrections of the audit. Then task 4.5 beyond its narrow scope
-  (rulings 51 and 52; briefs in the private file `drafts/briefs-2026-12-24/stage4-steer.md`):
-  S4D (Propositions 4, 5, 6, 8(b), 8(c), 9(b), 9(c), Observation 1, Remark 1), S4E (independence
-  of the six axioms, values ≤ 0, Propositions 1, 14, 15), S4F (prevention goals event by event).
+  blocker"): AUDIT-5 (claims audit of `notes/goals.md` and `notes/robot-policy-bases.md`); S4D
+  (Propositions 4, 5, 6, 8(b), 8(c), 9(b), 9(c), Observation 1 and Remark 1 of the steerability
+  note); S3TA (level T per instant: `SMFirstTheoremTInst`, `SMFirstTheoremTInstEnd`). The helper
+  sessions A and B have finished their lists and are idle.
+- **Next, in this order.** The corrections of AUDIT-5; the evidence tags of the published note
+  (proposal checked, to be applied). Then task 4.5 beyond its narrow scope (rulings 51 and 52;
+  briefs in the private file `drafts/briefs-2026-12-24/stage4-steer.md`): S4E (independence of
+  the six axioms, values ≤ 0, Propositions 1, 14, 15) and S4F (prevention goals event by event).
   Then the repaired claims with (I7-Z) and (P8-Z). Without an owner: tasks 3.9, 4.6 to 4.8, 5.5,
-  5.6, Stage 8. The freeze of decision 1 stays with the user and holds nothing up.
+  5.6, Stage 8.
 - **How the work is organised.** All work goes to `main` (ruling 114); the public branch
   `ccr-bf0cd22b-nf1891` is kept at the same commit. Agents work with uncommitted files in the main
   checkout and never commit; the main session collects their files in a second worktree, runs the

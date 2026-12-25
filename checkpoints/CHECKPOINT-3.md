@@ -1,7 +1,7 @@
 # Checkpoint 3: EMPO end to end on the finite layer
 
-25 December 2026. *Status: for the user's decision (Section 4). Still in work: the claims audit of
-`notes/goals.md`.*
+25 December 2026. *Status: decision 1 is decided (Section 4; ruling 116). Still in work: the claims
+audit of `notes/goals.md`.*
 
 ## 1. The criteria, one by one
 
@@ -15,8 +15,8 @@ definitions they use await the user's review.
 | Necessity results for GAC, IP and PP, with realisation lemmas | met | below |
 | Question E2 settled by a theorem | met | below |
 | Tasks 3.4 (weights) and 3.5 (goals) | met | `weightTheorem`; `notes/goals.md` |
-| The user's choices recorded | met | `DECISIONS.md`, rulings 97 to 114 |
-| Decision 1: the count characterised, B4 settled by it | met on trees and acyclic graphs, also with weights; trial for lengths, hidden states and kinds of events; the freeze: for the user | Section 4 |
+| The user's choices recorded | met | `DECISIONS.md`, rulings 97 to 116 |
+| Decision 1: the count characterised, B4 settled by it | met on trees and acyclic graphs, also with weights; trial for lengths, hidden states and kinds of events; frozen on these domains (ruling 116) | Section 4 |
 | Task 3.1, the paper's setting as a special case | met | `notes/phase-b-embedding.md` |
 | Task 3.2, individual and long-term power | met (trial) | below |
 | Task 3.3, relabelling | met (trial) | `Trial/Power/Relabel*.lean` |
@@ -185,14 +185,11 @@ waits or partial observation; observed goals with other lengths; random waits an
 actions, beyond the rule of one state; a recursion from one chosen event to the next; the exception
 for terminal hazards.
 
-**The question to you: the freeze.**
-
-* *Freeze for the covered domains* (proposed). Decision 1 then names its domains and its axioms:
-  (CN0) to (CN6), with (CN1) on the world states, and what the table assumes besides. Elsewhere it
-  stays a hypothesis, and the count on observed states stays a candidate beside it.
-* *Freeze as worded.* Decision 1 then also binds where there is no theorem. A later result against
-  it would reopen a frozen decision.
-* *Postpone.* Stage 4 then uses decision 1 as a hypothesis, as Stage 3 did; nothing changes in Lean.
+**Decided: the freeze (ruling 116, 25 December 2026).** Decision 1 is frozen for the covered domains.
+There it holds with its axioms: (CN0) to (CN6), with (CN1) on the world states, and what the table
+assumes besides. Elsewhere it stays a hypothesis that is named where it is used, and the count on
+observed states stays a candidate beside it. The other options were to freeze it as worded, also
+where there is no theorem, and to postpone. Nothing changes in Lean.
 
 ## 5. The changes of the core
 
@@ -221,7 +218,7 @@ which no pass covers; the criterion needs it too.
 
 ## 7. What the user decided since Checkpoint 2, and what is left
 
-**Decided** (rulings 97 to 114 of `DECISIONS.md`):
+**Decided** (rulings 97 to 116 of `DECISIONS.md`):
 
 * *Claims.* They are proved or disproved, not put to you (108); slips are repaired at once (100);
   variants are added without asking, and you are asked where a step is hard to reverse (112).
@@ -237,7 +234,7 @@ which no pass covers; the criterion needs it too.
 
 **Open, for you**, each with what holds if you do not answer:
 
-1. The freeze of decision 1 (Section 4). *Default:* postponed.
+1. (Decided: the freeze of decision 1, Section 4.)
 2. For a human who does not observe everything: (CN1) on the world states, or a count that depends
    only on the sequences of observations (Section 4). *Default:* both counts stay side by side.
 3. The definitions of Section 3. *Default:* they and the theorems on them stay in `Trial/`.
