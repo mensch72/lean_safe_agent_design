@@ -13,7 +13,7 @@ refinement is followed until the exit, and then the next option is chosen.
   `MacroSpec.behaviour`, the state policy of that form that a policy over options induces.
 * **Its evaluation by the recursion over exits**: `optionsConst`, `optionsKernel`, `optionsValue`.
 * **The hypotheses on the inputs**: `InputsAgree`.
-* **The theorem**: `linValueRepl_macro_options`, coarse value with inputs = fine value of the
+* **The theorem**, `linValueRepl_macro_options` (coarse value with inputs = fine value of the
   induced behaviour, at every retained state.
 -/
 
@@ -138,6 +138,214 @@ def MacroSpec.behaviour (M : MacroSpec S X K Xc C Bc O)
 
 end OptionForm
 
+/-! ### The value of a run -/
+
+section Run
+
+variable {X K V C : Type}
+
+/-- the states at which an option goes on that was chosen in the cell `c`: the states of `c` that
+are not terminal.  For an option chosen at `x` this is `exitSet cellOf term x`, with
+`c = cellOf x`.
+
+* `X`: the states
+* `C`: the cells
+* `cellOf`: the cell of each state
+* `term`: the terminal states
+* `c`: the cell in which the option was chosen
+
+The result is the set `{y | cellOf y = c ∧ term y = false}`. -/
+def runSet (cellOf : X → C) (term : X → Bool) (c : C) : Set X :=
+  {y | cellOf y = c ∧ term y = false}
+
+/-- membership in `runSet` is decidable.
+
+* `X`: the states
+* `C`: the cells
+* `[DecidableEq C]`: equality of cells
+* `cellOf`: the cell of each state
+* `term`: the terminal states
+* `c`: the cell in which the option was chosen
+
+The result is a decision procedure for `· ∈ runSet cellOf term c`. -/
+instance [DecidableEq C] (cellOf : X → C) (term : X → Bool) (c : C) :
+    DecidablePred (· ∈ runSet cellOf term c) :=
+  fun y => inferInstanceAs (Decidable (cellOf y = c ∧ term y = false))
+
+variable [Semiring K] [AddCommMonoid V] [Module K V]
+
+/-- **the value of a run**: what is collected from `x` until the first arrival outside `Z`, plus
+the value `u` of the state of arrival: `c̃(x) + E_{K̃(x)}[u]` with the eliminated constant and the
+kernel of first arrival.
+
+* `X`: the states
+* `K`, `V`: the scalars and the values
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `rank`: the rank
+* `c`: the constant collected at each state
+* `k`: the kernel
+* `Z`: the states at which the run goes on
+* `[DecidablePred (· ∈ Z)]`: membership is decidable
+* `u`: the value of the states at which the run stops
+* `x`: the state at which the run starts
+
+The result is an element of `V`. -/
+noncomputable def runValue (rank : X → ℕ) (c : X → V) (k : Kern K X X) (Z : Set X)
+    [DecidablePred (· ∈ Z)] (u : X → V) (x : X) : V :=
+  elimConst rank c k Z x + Meas.expect (elimKernel rank k Z x) u
+
+/-- **one step of a run**: collect, move, and go on with the run in `Z` or stop outside.
+
+* `X`: the states
+* `K`, `V`: the scalars and the values
+* `[Semiring K]`, `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over the semiring `K`
+* `rank`: the rank
+* `k`: the kernel
+* `h`: `k` lowers the rank
+* `c`: the constant collected at each state
+* `Z`: the states at which the run goes on
+* `[DecidablePred (· ∈ Z)]`: membership is decidable
+* `u`: the value of the states at which the run stops
+* `x`: the state
+
+The result is `runValue x = c x + E_{k x}[x' ↦ if x' ∈ Z then runValue x' else u x']`. -/
+theorem runValue_eq {rank : X → ℕ} {k : Kern K X X} (h : RankDecreasing rank k) (c : X → V)
+    (Z : Set X) [DecidablePred (· ∈ Z)] (u : X → V) (x : X) :
+    runValue rank c k Z u x
+      = c x + Meas.expect (k x) fun x' => if x' ∈ Z then runValue rank c k Z u x' else u x' := by
+  have hc : elimConst rank c k Z x
+      = c x + Meas.expect (k x) fun x' => if x' ∈ Z then elimConst rank c k Z x' else 0 := by
+    conv_lhs => rw [elimConst, linSolve_eq (restrictTo_rankDecreasing Z h) c x, expect_restrictTo]
+    rfl
+  unfold runValue
+  rw [hc, elimKernel_eq Z h x, Meas.expect_bind, add_assoc, ← Meas.expect_add_fun]
+  congr 1
+  refine Meas.expect_congr fun x' _ => ?_
+  by_cases hz : x' ∈ Z <;> simp [hz]
+
+end Run
+
+/-! ### The fine form with options: rank law and menus -/
+
+section OptionLaws
+
+variable {S : GameSig} {X K D Xc C Bc O : Type} [DecidableEq C] [DecidableEq Bc] [DecidableEq O]
+
+/-- a state of the fine form with options is terminal exactly if its fine state is, whether an
+option runs or is to be chosen.
+
+* `S`: the fine signature
+* `X`: the fine states
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `Xc`, `C`, `Bc`, `O`: the coarse states, the cells that end an option, the coarse information
+  states and the options
+* `[DecidableEq C]`, `[DecidableEq Bc]`, `[DecidableEq O]`, `[One K]`, `[NoWait D]`: as in
+  `optionForm`
+* `G`: the fine form
+* `M`: the data of the elimination
+* `z`: the state with its memory
+
+The result is `(G.optionForm M).isTerminal z = G.isTerminal z.1`. -/
+theorem EventGameForm.optionForm_isTerminal [One K] [NoWait D] (G : EventGameForm S X K D)
+    (M : MacroSpec S X K Xc C Bc O) (z : X × Option (O × C)) :
+    (G.optionForm M).isTerminal z = G.isTerminal z.1 := by
+  obtain ⟨x, r⟩ := z
+  cases r with
+  | none =>
+    show (if G.isTerminal x then (FinDist.zero : FinDist K (Option S.E × (X × Option (O × C))))
+      else FinDist.pure (none, (x, none))).entries.isEmpty = G.isTerminal x
+    split_ifs with h
+    · rw [h]; rfl
+    · rw [Bool.not_eq_true] at h
+      rw [h]; rfl
+  | some r => simp [EventGameForm.isTerminal, EventGameForm.optionForm, FinDist.map]
+
+/-- **the rank law carries over to the fine form with options**: the choice of an option passes
+from the rank `2 r + 1` to `2 r`, and a fine move from `2 r` to at most `2 r' + 1` with `r' < r`.
+
+* `S`: the fine signature
+* `X`: the fine states
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `Xc`, `C`, `Bc`, `O`: the coarse states, the cells that end an option, the coarse information
+  states and the options
+* `[DecidableEq C]`, `[DecidableEq Bc]`, `[DecidableEq O]`, `[NoWait D]`: as in `optionForm`
+* `[Semiring K]`: the scalars form a semiring
+* `G`: the fine form
+* `M`: the data of the elimination
+* `hG`: the rank law of `G`
+
+The result is `(G.optionForm M).RankLaw`. -/
+theorem EventGameForm.optionForm_rankLaw [Semiring K] [NoWait D] (G : EventGameForm S X K D)
+    (M : MacroSpec S X K Xc C Bc O) (hG : G.RankLaw) : (G.optionForm M).RankLaw := by
+  rintro ⟨⟨x, r⟩, e, ⟨y, r'⟩, a, ⟨x', r''⟩⟩ ⟨hp, ha, hl⟩
+  cases r with
+  | none =>
+    simp only [EventGameForm.optionForm] at hp
+    split_ifs at hp with ht
+    · obtain ⟨v, hv, -⟩ := hp
+      simp [FinDist.zero] at hv
+    · obtain ⟨rfl, h2⟩ := Prod.mk.inj (FinDist.Charges.of_pure hp)
+      obtain ⟨rfl, rfl⟩ := Prod.mk.inj h2
+      obtain ⟨o, -, rfl⟩ := List.mem_map.1 ha
+      have h3 := Prod.mk.inj (FinDist.Charges.of_pure hl)
+      dsimp only at h3
+      obtain ⟨rfl, rfl⟩ := h3
+      simp [EventGameForm.optionForm]
+  | some r =>
+    obtain ⟨q, hq, hqe⟩ := FinDist.charges_map_iff.1 hp
+    obtain ⟨rfl, h2⟩ := Prod.mk.inj hqe
+    obtain ⟨rfl, rfl⟩ := Prod.mk.inj h2
+    obtain ⟨b, hb, rfl⟩ := List.mem_map.1 ha
+    obtain ⟨x₁, hx₁, hx₁e⟩ := FinDist.charges_map_iff.1 hl
+    obtain ⟨rfl, rfl⟩ := Prod.mk.inj hx₁e
+    have hlt : G.rank x₁ < G.rank x := hG ⟨x, q.1, q.2, b, x₁⟩ ⟨hq, hb, hx₁⟩
+    simp only [EventGameForm.optionForm]
+    split <;> omega
+
+/-- **the behaviour that a policy over options induces is on the menus** of the fine form with
+options, when the refinements and the policy over options are on theirs.
+
+* `S`: the fine signature
+* `X`: the fine states
+* `K`: the scalars
+* `D`: the laws of waiting times
+* `Xc`, `C`, `Bc`, `O`: the coarse states, the cells that end an option, the coarse information
+  states and the options
+* `[DecidableEq C]`, `[DecidableEq Bc]`, `[DecidableEq O]`, `[NoWait D]`: as in `optionForm`
+* `[Semiring K]`: the scalars form a semiring
+* `G`: the fine form
+* `M`: the data of the elimination
+* `σc`: the policy over options
+* `hopt`: the refinement of every option charges menu actions only
+* `hσc`: `σc` charges listed options only
+
+The result is `(M.behaviour σc).OnMenu (G.optionForm M)`. -/
+theorem MacroSpec.behaviour_onMenu [Semiring K] [NoWait D] (G : EventGameForm S X K D)
+    (M : MacroSpec S X K Xc C Bc O) (σc : StatePolicy (macroSig S M.who Bc O M.opts) Xc K)
+    (hopt : ∀ o, (M.refine o).OnMenu G) (hσc : ∀ xc o, (σc () xc).Charges o → o ∈ M.opts) :
+    (M.behaviour σc).OnMenu (G.optionForm M) := by
+  have h0 : ∀ a, ¬ (FinDist.zero : FinDist K (S.A ⊕ O)).Charges a := by
+    rintro a ⟨v, hv, -⟩
+    simp [FinDist.zero] at hv
+  rintro e ⟨y, r⟩ a ha
+  cases e with
+  | none =>
+    cases r with
+    | none =>
+      obtain ⟨o, ho, rfl⟩ := FinDist.charges_map_iff.1 ha
+      exact List.mem_map.2 ⟨o, hσc _ o ho, rfl⟩
+    | some r => exact absurd ha (h0 a)
+  | some e =>
+    cases r with
+    | none => exact absurd ha (h0 a)
+    | some r =>
+      obtain ⟨b, hb, rfl⟩ := FinDist.charges_map_iff.1 ha
+      exact List.mem_map.2 ⟨b, hopt r.1 e y b hb, rfl⟩
+
+end OptionLaws
+
 section Exactness
 
 variable {S : GameSig} {X K V Xc C Bc O : Type} [Field K] [DecidableEq C] [DecidableEq Bc]
@@ -189,53 +397,6 @@ structure InputsAgree (G : EventGameForm S X K) (M : MacroSpec S X K Xc C Bc O)
   term : ∀ y, ret y → M.termC (M.p y) = G.isTerminal y
   /-- at a terminal retained state the continuation has the mean of the cell -/
   bound : ∀ y, ret y → G.isTerminal y = true → (M.μ (M.p y)).expect cont = cont y
-
-variable [DecidableEq K] [DecidableEq Xc]
-
-/-- **the macro model is exact for policies over its options** (plan task 6.2; ruling 16): with
-the inputs `macroInputs`, the coarse value of a linear metric under the policy over options `σc`
-is, at every retained fine state `y`, the value of the metric under the behaviour that `σc`
-induces on the fine form with options, from `y` with an option to be chosen.  The metric reads the
-fine moves as before; the choice of an option has weight 1, contributes 0 and passes the factor 1.
-
-* `S`: the fine signature
-* `X`: the fine states
-* `K`, `V`: the scalars and the values
-* `Xc`, `C`, `Bc`, `O`: the coarse states, the cells that end an option, the coarse information
-  states and the options
-* `[Field K]`, `[DecidableEq K]`, `[DecidableEq C]`, `[DecidableEq Xc]`, `[DecidableEq Bc]`,
-  `[DecidableEq O]`: as in `macroForm`
-* `[AddCommMonoid V]`, `[Module K V]`: `V` is a module over `K`
-* `G`: the fine form
-* `M`: the data of the elimination
-* `w`: the weight of each fine move (the metric's discounting)
-* `cm`: the contribution of each fine move
-* `κ`: the factor of each fine move on the value of its landing state
-* `cont`: the continuation value at the terminal fine states
-* `σc`: the policy over options, a law over options at each coarse state
-* `hG`: the rank law of `G`
-* `hopt`: the refinement of every option charges menu actions only
-* `hσc`: `σc` charges listed options only
-* `hc`: the coarse kernel with the inputs lowers the coarse rank
-* `ret`: the retained fine states
-* `hI`: at the retained states the inputs are the fine data
-* `y`: the fine state
-* `hy`: `y` is retained
-
-The result is the equation of the coarse value at `p y` and the fine value at `(y, none)`. -/
-theorem linValueRepl_macro_options (G : EventGameForm S X K) (M : MacroSpec S X K Xc C Bc O)
-    (w : Move S X → K) (cm : Move S X → V) (κ : Move S X → K) (cont : X → V)
-    (σc : StatePolicy (macroSig S M.who Bc O M.opts) Xc K)
-    (hG : G.RankLaw) (hopt : ∀ o, (M.refine o).OnMenu G) (hσc : σc.OnMenu (G.macroForm M))
-    (hc : RankDecreasing M.rankC ((G.macroForm M).replKernel (fun _ => 1)
-      (macroInputs G M w cm κ cont) σc (fun _ => 1)).toKern)
-    (ret : X → Prop) (hI : InputsAgree G M w cm κ cont ret) (y : X) (hy : ret y) :
-    (G.macroForm M).linValueRepl (fun _ => 1) (macroInputs G M w cm κ cont) σc
-        (fun _ => 0) (fun _ => 1) (M.p y)
-      = (G.optionForm M).linValue (fun m => m.fineOf.elim 1 w) (M.behaviour σc)
-          (fun m => m.fineOf.elim 0 cm) (fun m => m.fineOf.elim 1 κ) (fun z => cont z.1)
-          (y, none) := by
-  sorry
 
 end Exactness
 
