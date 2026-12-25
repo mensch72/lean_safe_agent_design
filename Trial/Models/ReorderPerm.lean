@@ -7,8 +7,11 @@ import Trial.Models.ReorderMetrics
 that it contains what the plan means by reordering the hidden sub-moves within an event, for any
 number of sub-moves: in the models of `GroupEvents.game`, whose events are simultaneous moves of a
 group written one after the other, any permutation of the order in which the group of one event
-moves is a reordering, whatever profile is played (`GroupEvents.isModelReordering`).  The members
-of a group may be players and chance.
+moves is a reordering, whatever profile is played (`GroupEvents.isModelReordering`, for orders that
+differ at finitely many states).  The members of a group may be players and chance.  The waypoint
+chain, the linear metrics that read the model at its waypoints only and GAC are the same for any two
+orders, also if they differ at infinitely many states (`GroupEvents.waypointChain_eq`,
+`GroupEvents.waypointValue_eq`, `GroupEvents.gac_eq`).
 
 The states are pairs of a state between events and the record of the sub-moves already made in the
 current event, so the middle states of every order are states of one and the same model.  The
@@ -492,8 +495,67 @@ theorem isModelReordering (h : M.Law ord) {δ : WaitLaw K → K} (hδ : δ WaitL
     · rw [← e3 x hxx]
       exact hT x (by simp [hxx, hx])
 
-/-- **the waypoint chain does not depend on the order in which the hidden moves of a simultaneous
-event are written down**, whatever profile is played
+/-- **the linear metrics that read the model at its waypoints only do not depend on the order in
+which the hidden moves of simultaneous events are written down**, whatever profile is played.  The
+orders may differ at infinitely many states, where `IsReordering`, a finite chain, need not hold:
+the proof changes the order of the event at `z` and goes on by induction on the rank.
+
+* `S`, `X`, `R`, `K`: the signature, the states between events, the records and the scalars
+* `V`, `[AddCommMonoid V]`, `[Module K V]`: the values, a module over `K`
+* `[CommSemiring K]`: weights commute
+* `M`: the model without the orders
+* `ord`, `ord'`: the two orders
+* `h`: the laws of the first order
+* `δ`, `hδ`: a weight function on laws of waiting times, 1 for no wait
+* `hp`: at every state the second order is a permutation of the first
+* `π`, `hπ`: a profile that charges only actions of the menus
+* `r`, `k`, `cont`: the contribution and the factor of a waypoint, the value at terminal states
+* `z`: the state
+
+The result is that the two values at `z` agree. -/
+theorem waypointValue_eq {V : Type} [AddCommMonoid V] [Module K V] (h : M.Law ord)
+    {δ : WaitLaw K → K} (hδ : δ WaitLaw.none = 1) (hp : ∀ x, (ord x).Perm (ord' x))
+    {π : Profile S K} (hπ : π.OnMenu) (r : X × (S.E → Option R) → V)
+    (k : X × (S.E → Option R) → K) (cont : X × (S.E → Option R) → V)
+    (z : X × (S.E → Option R)) :
+    (M.game ord).waypointValue ((M.game ord).weight δ) ((M.game ord).lift π) r k cont z
+      = (M.game ord').waypointValue ((M.game ord').weight δ) ((M.game ord').lift π) r k cont z := by
+  classical
+  obtain ⟨N, hN⟩ : ∃ N, (M.game ord).rank z = N := ⟨_, rfl⟩
+  induction N using Nat.strong_induction_on generalizing ord z with
+  | _ N ih =>
+    obtain ⟨o, ho⟩ : ∃ o, o = Function.update ord z.1 (ord' z.1) := ⟨_, rfl⟩
+    have e2 : o z.1 = ord' z.1 := by rw [ho]; exact Function.update_self ..
+    have e3 : ∀ x, x ≠ z.1 → ord x = o x := fun x hx => by
+      rw [ho]; exact (Function.update_of_ne hx _ _).symm
+    have hp₁ : ∀ x, (ord x).Perm (o x) := fun x => by
+      by_cases hx : x = z.1
+      · rw [hx, e2]; exact hp z.1
+      · rw [← e3 x hx]
+    have hp₂ : ∀ x, (o x).Perm (ord' x) := fun x => (hp₁ x).symm.trans (hp x)
+    have h₂ := h.perm hp₁
+    have hσ : ((M.game o).lift π).OnMenu (M.game o) := fun e _ a ha => hπ e _ a ha
+    have hσ' : ((M.game ord').lift π).OnMenu (M.game ord') := fun e _ a ha => hπ e _ a ha
+    have hs := isSameStepAt (M := M) hp₂ δ π (z := z) (by rw [e2])
+    have hr : (M.game o).rank z = N := by
+      rw [← hN]
+      simp only [game, (hp₁ z.1).countP_eq]
+    refine (((isModelReordering_event h hδ e3 (hp₁ z.1)).isReordering hπ).waypointValue_eq r k cont
+      (x := z) trivial).trans ?_
+    change (M.game o).waypointValue ((M.game o).weight δ) ((M.game o).lift π) r k cont z = _
+    rw [(M.game o).waypointValue_eq h₂.rankLaw _ _ hσ,
+      (M.game ord').waypointValue_eq (h.perm hp).rankLaw _ _ hσ', hs.term]
+    congr 1
+    rw [← FinDist.expect_toFinsupp, ← FinDist.expect_toFinsupp, ← hs.law]
+    apply Meas.expect_congr
+    intro m hm
+    have hmove := (M.game o).moveLawAt_charges hσ (FinDist.charges_of_mem_support hm)
+    have hlt := h₂.rankLaw m hmove.2.1
+    rw [hmove.1, hr] at hlt
+    rw [hs.wp m hm, ih _ hlt h₂ hp₂ _ rfl]
+
+/-- **the next-waypoint kernel, the composed kernel of a simultaneous event, does not depend on the
+order in which its hidden moves are written down**, whatever profile is played
 
 * `S`, `X`, `R`, `K`: the signature, the states between events, the records and the scalars
 * `[CommSemiring K]`: weights commute
@@ -502,21 +564,43 @@ event are written down**, whatever profile is played
 * `h`: the laws of the first order
 * `δ`, `hδ`: a weight function on laws of waiting times, 1 for no wait
 * `hp`: at every state the second order is a permutation of the first
-* `hfin`: they differ at finitely many states
+* `π`, `hπ`: a profile that charges only actions of the menus
+* `z`: the state
+
+The result is that the next-waypoint kernels at `z` agree. -/
+theorem nextWaypointAt_eq (h : M.Law ord) {δ : WaitLaw K → K} (hδ : δ WaitLaw.none = 1)
+    (hp : ∀ x, (ord x).Perm (ord' x)) {π : Profile S K} (hπ : π.OnMenu)
+    (z : X × (S.E → Option R)) :
+    (M.game ord).nextWaypointAt ((M.game ord).weight δ) ((M.game ord).lift π) z
+      = (M.game ord').nextWaypointAt ((M.game ord').weight δ) ((M.game ord').lift π) z := by
+  rw [EventGameForm.nextWaypointAt_eq_waypointValue, EventGameForm.nextWaypointAt_eq_waypointValue]
+  exact waypointValue_eq (V := Meas K (X × (S.E → Option R))) h hδ hp hπ _ _ _ z
+
+/-- **the waypoint chain does not depend on the order in which the hidden moves of simultaneous
+events are written down**, whatever profile is played
+
+* `S`, `X`, `R`, `K`: the signature, the states between events, the records and the scalars
+* `[CommSemiring K]`: weights commute
+* `M`: the model without the orders
+* `ord`, `ord'`: the two orders
+* `h`: the laws of the first order
+* `δ`, `hδ`: a weight function on laws of waiting times, 1 for no wait
+* `hp`: at every state the second order is a permutation of the first
 * `π`, `hπ`: a profile that charges only actions of the menus
 * `n`: the number of waypoints
 * `z`: the start state
 
 The result is that the laws of the `n`-th waypoint from `z` agree. -/
 theorem waypointChain_eq (h : M.Law ord) {δ : WaitLaw K → K} (hδ : δ WaitLaw.none = 1)
-    (hp : ∀ x, (ord x).Perm (ord' x)) (hfin : {x | ord x ≠ ord' x}.Finite) {π : Profile S K}
-    (hπ : π.OnMenu) (n : ℕ) (z : X × (S.E → Option R)) :
+    (hp : ∀ x, (ord x).Perm (ord' x)) {π : Profile S K} (hπ : π.OnMenu) (n : ℕ)
+    (z : X × (S.E → Option R)) :
     (M.game ord).waypointChain ((M.game ord).weight δ) ((M.game ord).lift π) n z
       = (M.game ord').waypointChain ((M.game ord').weight δ) ((M.game ord').lift π) n z :=
-  ((isModelReordering h hδ hp hfin).isReordering hπ).waypointChain_eq n trivial
+  EventGameForm.waypointChain_congr (W := fun _ => True) (fun _ _ _ _ => trivial)
+    (fun y _ => nextWaypointAt_eq h hδ hp hπ y) n trivial
 
-/-- **GAC does not depend on the order in which the hidden moves of a simultaneous event are
-written down**, whatever profile is played
+/-- **the joint law of the first `n` waypoints does not depend on the order in which the hidden
+moves of simultaneous events are written down**, whatever profile is played
 
 * `S`, `X`, `R`, `K`: the signature, the states between events, the records and the scalars
 * `[CommSemiring K]`: weights commute
@@ -525,7 +609,29 @@ written down**, whatever profile is played
 * `h`: the laws of the first order
 * `δ`, `hδ`: a weight function on laws of waiting times, 1 for no wait
 * `hp`: at every state the second order is a permutation of the first
-* `hfin`: they differ at finitely many states
+* `π`, `hπ`: a profile that charges only actions of the menus
+* `n`: the number of waypoints
+* `z`: the start state
+
+The result is that the joint laws of the first `n` waypoints from `z` agree. -/
+theorem waypointPath_eq (h : M.Law ord) {δ : WaitLaw K → K} (hδ : δ WaitLaw.none = 1)
+    (hp : ∀ x, (ord x).Perm (ord' x)) {π : Profile S K} (hπ : π.OnMenu) (n : ℕ)
+    (z : X × (S.E → Option R)) :
+    (M.game ord).waypointPath ((M.game ord).weight δ) ((M.game ord).lift π) n z
+      = (M.game ord').waypointPath ((M.game ord').weight δ) ((M.game ord').lift π) n z :=
+  EventGameForm.waypointPath_congr (W := fun _ => True) (fun _ _ _ _ => trivial)
+    (fun y _ => nextWaypointAt_eq h hδ hp hπ y) n trivial
+
+/-- **GAC does not depend on the order in which the hidden moves of simultaneous events are written
+down**, whatever profile is played
+
+* `S`, `X`, `R`, `K`: the signature, the states between events, the records and the scalars
+* `[CommSemiring K]`: weights commute
+* `M`: the model without the orders
+* `ord`, `ord'`: the two orders
+* `h`: the laws of the first order
+* `δ`, `hδ`: a weight function on laws of waiting times, 1 for no wait
+* `hp`: at every state the second order is a permutation of the first
 * `π`, `hπ`: a profile that charges only actions of the menus
 * `g`: the reach goal, the indicator of its set of states
 * `cont`: the continuation value at terminal states
@@ -533,12 +639,14 @@ written down**, whatever profile is played
 
 The result is that the goal-attainment capabilities at `z` agree. -/
 theorem gac_eq (h : M.Law ord) {δ : WaitLaw K → K} (hδ : δ WaitLaw.none = 1)
-    (hp : ∀ x, (ord x).Perm (ord' x)) (hfin : {x | ord x ≠ ord' x}.Finite) {π : Profile S K}
-    (hπ : π.OnMenu) (g : X × (S.E → Option R) → Bool) (cont : X × (S.E → Option R) → K)
+    (hp : ∀ x, (ord x).Perm (ord' x)) {π : Profile S K} (hπ : π.OnMenu)
+    (g : X × (S.E → Option R) → Bool) (cont : X × (S.E → Option R) → K)
     (z : X × (S.E → Option R)) :
     (M.game ord).gac ((M.game ord).weight δ) ((M.game ord).lift π) g cont z
-      = (M.game ord').gac ((M.game ord').weight δ) ((M.game ord').lift π) g cont z :=
-  ((isModelReordering h hδ hp hfin).isReordering hπ).gac_eq g cont trivial
+      = (M.game ord').gac ((M.game ord').weight δ) ((M.game ord').lift π) g cont z := by
+  unfold EventGameForm.gac
+  rw [EventGameForm.gacBelow_eq_waypointValue, EventGameForm.gacBelow_eq_waypointValue,
+    waypointValue_eq h hδ hp hπ]
 
 end Main
 
