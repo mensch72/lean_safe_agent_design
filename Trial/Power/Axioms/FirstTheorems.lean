@@ -1,5 +1,6 @@
 import SafeAgents.Power.Axioms.FirstIP
 import SafeAgents.Power.Axioms.FirstTheorems
+import SafeAgents.Axiomatics.ClassicalProofsScale
 import Trial.Power.Axioms.Paper
 
 /-!
@@ -9,8 +10,10 @@ import Trial.Power.Axioms.Paper
 Phase A, step 1 (`notes/phase-a-move.md`) moved the definitions and the proved theorems of this
 file, unchanged, to `SafeAgents/Axiomatics/Classical.lean` and
 `SafeAgents/Power/Axioms/FirstTheorems.lean`. What stays here: the claims (`def … : Prop`), which
-move once proved and `InvariantGeneratorScale`, which is stronger than its sources and so not a
-named hypothesis (plan rule 8a). Added on 15 December 2026, for review (rule 37): the statements
+move once proved. `InvariantGeneratorScale` (stronger than its sources, so never a named
+hypothesis, plan rule 8a) is proved and moved to
+`SafeAgents/Axiomatics/ClassicalProofsScale.lean` (`invariantGeneratorScale_holds`, 24 December
+2026). Added on 15 December 2026, for review (rule 37): the statements
 of rulings 97 and 98, `FirstTheoremIP7S` and `FirstTheoremIP4SRound`, with the two definitions
 the second needs, `RealisedCap` and `IPLogFormConvexRealised`.
 
@@ -20,7 +23,9 @@ Everything here is a `def … : Prop`: a statement, neither assumed nor proved.
   `QuasiArithRepLottery` (Q1), `InvariantGeneratorScale` and `InvariantGeneratorShift` (Q2),
   `AdditiveOuter` (Q3).  They are written from the standard statements and from the form in
   which the EMPO paper uses them.  They were checked against their sources on 14 December 2026
-  (plan task 2.1 (e)): all five are true; the corrections the check proposes (uniqueness in Q1,
+  (plan task 2.1 (e)): all five are true (Q2 in both forms and Q3 are now proved in Lean,
+  `SafeAgents/Axiomatics/ClassicalProofs*.lean`); the
+  corrections the check proposes (uniqueness in Q1,
   no `OrdConnected`, restricted forms that the Round domain delivers) are for Phase A.
 * **Forms**: `GACForm` (Proposition 1 of the EMPO paper), `IPSeparable`, `IPConvex`, `IPPower`,
   `IPPaperForm` (the four claims of its Proposition 2), and `IPLogForm`, `IPLogFormConvex` (the
@@ -45,36 +50,6 @@ Everything here is a `def … : Prop`: a statement, neither assumed nor proved.
 
 namespace SafeAgents
 
-/-! ### Q2: invariance forces the generator -/
-
-/-- **Q2, scaling**.  A continuous strictly increasing `f` on `(0, 1]` for which scaling all
-entries by a factor in `(0, 1)` keeps the ordering of the sums `∑ f (xᵢ)` is a power function
-or a logarithm, up to an affine change.
-
-Source: the EMPO paper cites K. W. S. Roberts, "Possibility theorems with interpersonally
-comparable welfare levels", *Review of Economic Studies* 47 (1980); the functional equation is
-of the type `f (c x) = A c · f x + B c`, J. Aczél, *Lectures on Functional Equations and Their
-Applications*, Academic Press, 1966, Section 3.1 (not seen).  Checked (14 December 2026):
-stronger than the results seen (M. Nagumo, "Über eine Klasse der Mittelwerte", *Japanese Journal
-of Mathematics* 7 (1930), §6; G. H. Hardy, J. E. Littlewood, G. Pólya, *Inequalities*, 1934,
-Theorem 84), which assume invariance on (0, ∞) under all factors; true by a direct argument, not
-yet in Lean.
-
-The claim has no parameters; inside it, for every `f : ℝ → ℝ` the hypotheses are: `f` is
-continuous and strictly increasing on `(0, 1]`, and for every `n`, all `x, y ∈ (0, 1]ⁿ` and every
-factor `c ∈ (0, 1)`, `∑ᵢ f(xᵢ) < ∑ᵢ f(yᵢ)` gives `∑ᵢ f(c xᵢ) < ∑ᵢ f(c yᵢ)`.  The conclusion: on
-`(0, 1]`, `f x = a x^r + b`, or `f x = −a x^(−r) + b`, with `a, r > 0`, or `f x = a ln x + b`
-with `a > 0`. -/
-def InvariantGeneratorScale : Prop :=
-  ∀ f : ℝ → ℝ, ContinuousOn f (Set.Ioc 0 1) → StrictMonoOn f (Set.Ioc 0 1) →
-    (∀ (n : ℕ) (x y : Fin n → ℝ) (c : ℝ), (∀ i, x i ∈ Set.Ioc (0 : ℝ) 1) →
-      (∀ i, y i ∈ Set.Ioc (0 : ℝ) 1) → 0 < c → c < 1 →
-      (Finset.univ.sum fun i => f (x i)) < (Finset.univ.sum fun i => f (y i)) →
-      (Finset.univ.sum fun i => f (c * x i)) < (Finset.univ.sum fun i => f (c * y i))) →
-    (∃ a b r : ℝ, 0 < a ∧ 0 < r ∧ ∀ x ∈ Set.Ioc (0 : ℝ) 1, f x = a * x ^ r + b) ∨
-    (∃ a b r : ℝ, 0 < a ∧ 0 < r ∧ ∀ x ∈ Set.Ioc (0 : ℝ) 1, f x = -a * x ^ (-r) + b) ∨
-    (∃ a b : ℝ, 0 < a ∧ ∀ x ∈ Set.Ioc (0 : ℝ) 1, f x = a * Real.log x + b)
-
 /-! ### The forms of individual power (Proposition 2) -/
 
 /-- **Statement of the necessity theorem at the level I, as the EMPO paper claims it**
@@ -96,8 +71,9 @@ separability: (I6a) asks nothing there (`FindingI6aEmpty`), and a counter-model 
 contradict each other (`ConflictI7Coverage`), so that part holds emptily.  The Round candidate for
 the first part, with (I7-S) added, is `FirstTheoremIP7S` (ruling 97).
 
-The claim has no parameters; inside it, the named hypotheses Q1 (`QuasiArithRepSeq`), Q2
-(`InvariantGeneratorScale`) and Q3 (`AdditiveOuter`) come first, then the capability `C` (the
+The claim has no parameters; inside it, the hypotheses Q1 (`QuasiArithRepSeq`), Q2
+(`InvariantGeneratorScale`) and Q3 (`AdditiveOuter`) come first (Q2 and Q3 are theorems:
+`invariantGeneratorScale_holds`, `additiveOuter_holds`), then the capability `C` (the
 level C) and the individual power `I` (the level I) on the Round domain over ℝ, the readings
 (C1a), (C2a), (C3), (C4a), (C5a), (C6a) of the level C and the axioms (I1a) to (I4a).  Its
 conclusion is nested: `IPSeparable`, and with (I5a) `IPConvex`, and with (I6a) further `IPPower`,
@@ -166,8 +142,9 @@ remains, so the statement with `AxiomI6ESure` in place of the disjunction is not
 Proved in Lean as `firstTheoremIP34E` (`Trial/Power/Axioms/FirstIP34E.lean`, step T6), without
 `InvariantGeneratorScale`.
 
-The claim has no parameters; inside it, the named hypotheses Q2 (`InvariantGeneratorScale`) and
-Q3 (`AdditiveOuter`) come first, then the human's discount factor `γh ∈ (0, 1)` of the paper's
+The claim has no parameters; inside it, the hypotheses Q2 (`InvariantGeneratorScale`) and
+Q3 (`AdditiveOuter`) come first (both are theorems: `invariantGeneratorScale_holds`,
+`additiveOuter_holds`), then the human's discount factor `γh ∈ (0, 1)` of the paper's
 capability `paperC γh` and the individual power `I` on the Round domain over ℝ, the separable
 form, (I5a), (I7-S), and the random version of (I6-E) (`AxiomI6ERandom`) or (I-RK) (`AxiomIRK`).
 Its conclusion is the paper's formula (2), `IPPaperForm (paperC γh) I`. -/

@@ -1,9 +1,9 @@
 import SafeAgents.Axiomatics.ClassicalProofsShift
 
 /-!
-# The scaling form of Q2 on `(0, 1]` (the trial claim `InvariantGeneratorScale`)
+# The scaling form of Q2 on `(0, 1]` (`InvariantGeneratorScale`), with its proof
 
-The trial claim `InvariantGeneratorScale` (`Trial/Power/Axioms/FirstTheorems.lean`) is on
+The claim `InvariantGeneratorScale` (moved here from `Trial/Power/Axioms/FirstTheorems.lean`) is on
 `(0, 1]` with factors in `(0, 1)`, so with `x = e^{-s}` it is a statement on the half-line
 `s ≥ 0` with shifts `e > 0`, and `invariantGeneratorShift_holds` (whole line) does not apply
 directly.  This file repeats the chain of `ClassicalProofsShift` on the half-line:
@@ -12,7 +12,7 @@ directly.  This file repeats the chain of `ClassicalProofsShift` on the half-lin
 2. `halfline_two_weights`, `halfline_shift_ratio`: a shift keeps the ratios of differences;
 3. `halfline_cauchy_twisted`: `g (x + y) = g x + g y + k g x g y` on `[0, ∞)`;
 4. `halfline_shift_forms`: the forms on the half-line;
-5. `invariantGeneratorScale_holds`: the statement of `InvariantGeneratorScale`, unfolded.
+5. `InvariantGeneratorScale` and `invariantGeneratorScale_holds : InvariantGeneratorScale`.
 
 Continuity is not used.
 -/
@@ -291,25 +291,43 @@ theorem halfline_shift_forms (ψ : ℝ → ℝ) (hψ : StrictMonoOn ψ (Set.Ici 
     rw [← h x hx, neg_neg, mul_add, inv_mul_cancel_left₀ hk.ne]
     ring
 
-/-- **Q2, scaling, holds**: the statement of the trial claim `InvariantGeneratorScale`
-(`Trial/Power/Axioms/FirstTheorems.lean`), unfolded verbatim (the `def` stays in the trial
-until the main session moves it; `InvariantGeneratorScale` is this proposition by `Iff.rfl`).
-A strictly increasing `f` on `(0, 1]` for which scaling all entries by a factor in `(0, 1)`
-keeps the strict ordering of the sums `∑ f (xᵢ)` is there a power function or a logarithm, up
-to an affine change.
+/-- **Q2, scaling** (moved from `Trial/Power/Axioms/FirstTheorems.lean`, statement unchanged;
+proved below, so it is a theorem and not a named hypothesis).
+A continuous strictly increasing `f` on `(0, 1]` for which scaling all
+entries by a factor in `(0, 1)` keeps the ordering of the sums `∑ f (xᵢ)` is a power function
+or a logarithm, up to an affine change.
 
-No parameters.  The result: for every `f`, continuous and strictly increasing on `(0, 1]` and
-with the scaling hypothesis, on `(0, 1]` either `f x = a x^r + b`, or `f x = -a x^(-r) + b`,
-with `a, r > 0`, or `f x = a ln x + b` with `a > 0`.  Continuity is not used in the proof. -/
-theorem invariantGeneratorScale_holds :
-    ∀ f : ℝ → ℝ, ContinuousOn f (Set.Ioc 0 1) → StrictMonoOn f (Set.Ioc 0 1) →
+Source: the EMPO paper cites K. W. S. Roberts, "Possibility theorems with interpersonally
+comparable welfare levels", *Review of Economic Studies* 47 (1980); the functional equation is
+of the type `f (c x) = A c · f x + B c`, J. Aczél, *Lectures on Functional Equations and Their
+Applications*, Academic Press, 1966, Section 3.1 (not seen).  Checked (14 December 2026):
+stronger than the results seen (M. Nagumo, "Über eine Klasse der Mittelwerte", *Japanese Journal
+of Mathematics* 7 (1930), §6; G. H. Hardy, J. E. Littlewood, G. Pólya, *Inequalities*, 1934,
+Theorem 84), which assume invariance on (0, ∞) under all factors; true by a direct argument:
+proved in Lean, `invariantGeneratorScale_holds` below (the continuity is not used).
+
+The claim has no parameters; inside it, for every `f : ℝ → ℝ` the hypotheses are: `f` is
+continuous and strictly increasing on `(0, 1]`, and for every `n`, all `x, y ∈ (0, 1]ⁿ` and every
+factor `c ∈ (0, 1)`, `∑ᵢ f(xᵢ) < ∑ᵢ f(yᵢ)` gives `∑ᵢ f(c xᵢ) < ∑ᵢ f(c yᵢ)`.  The conclusion: on
+`(0, 1]`, `f x = a x^r + b`, or `f x = −a x^(−r) + b`, with `a, r > 0`, or `f x = a ln x + b`
+with `a > 0`. -/
+def InvariantGeneratorScale : Prop :=
+  ∀ f : ℝ → ℝ, ContinuousOn f (Set.Ioc 0 1) → StrictMonoOn f (Set.Ioc 0 1) →
     (∀ (n : ℕ) (x y : Fin n → ℝ) (c : ℝ), (∀ i, x i ∈ Set.Ioc (0 : ℝ) 1) →
       (∀ i, y i ∈ Set.Ioc (0 : ℝ) 1) → 0 < c → c < 1 →
       (Finset.univ.sum fun i => f (x i)) < (Finset.univ.sum fun i => f (y i)) →
       (Finset.univ.sum fun i => f (c * x i)) < (Finset.univ.sum fun i => f (c * y i))) →
     (∃ a b r : ℝ, 0 < a ∧ 0 < r ∧ ∀ x ∈ Set.Ioc (0 : ℝ) 1, f x = a * x ^ r + b) ∨
     (∃ a b r : ℝ, 0 < a ∧ 0 < r ∧ ∀ x ∈ Set.Ioc (0 : ℝ) 1, f x = -a * x ^ (-r) + b) ∨
-    (∃ a b : ℝ, 0 < a ∧ ∀ x ∈ Set.Ioc (0 : ℝ) 1, f x = a * Real.log x + b) := by
+    (∃ a b : ℝ, 0 < a ∧ ∀ x ∈ Set.Ioc (0 : ℝ) 1, f x = a * Real.log x + b)
+
+/-- **Q2, scaling, holds**: `InvariantGeneratorScale` is a theorem.  A strictly increasing `f`
+on `(0, 1]` for which scaling all entries by a factor in `(0, 1)` keeps the strict ordering of
+the sums `∑ f (xᵢ)` is there a power function or a logarithm, up to an affine change.
+
+No parameters.  The result: the closed statement `InvariantGeneratorScale`.  The continuity of
+`f`, a hypothesis of the statement, is not used in the proof. -/
+theorem invariantGeneratorScale_holds : InvariantGeneratorScale := by
   intro f _ hf H
   have mem : ∀ s : ℝ, 0 ≤ s → Real.exp (-s) ∈ Set.Ioc (0 : ℝ) 1 := fun s hs =>
     ⟨Real.exp_pos _, Real.exp_le_one_iff.mpr (by linarith)⟩
