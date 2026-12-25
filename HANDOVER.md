@@ -308,25 +308,25 @@ Keep this file current: update it whenever the state changes, and push.
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 
 <!-- wave12-status:start -->
-  Status at 25 December, 05:33 UTC (written by a script from the private progress commits):
-  S3BA: backup 05:31, "S3BA round 4: path law of the embedded model (Lean file, work "
-  S3BB: backup 05:32, "S3BB round 3: real exponent, waypoint graph (work in progress)"
+  Status at 25 December, 05:40 UTC (written by a script from the private progress commits):
+  S3BA: backup 05:37, "S3BA round 4: the time integral is kappa times the per-event f"
+  S3BB: backup 05:39, "S3BB round 3: restore the checked TrajCountPower in the backup"
   S3BC: backup 00:33, "S3BC: round 2 report, line length"
-  S3BD: backup 05:33, "S3BD: round 2, general layer levels I to L (checked), SemiMark"
-  S3BE: backup 05:30, "S3BE: round 2, final report; the change per unit of time begun"
+  S3BD: backup 05:38, "S3BD: the kernel to the next waypoint along maps (checked), th"
+  S3BE: backup 05:38, "S3BE: note with the change per unit of time and commitments"
   S3BF: backup 00:44, "S3BF: menu function, rounding, Corollary 1 (work in progress)"
   S3TA: backup 10:10, "S3TA: start, PROGRESS (wave 12)"
   S3TB: backup 00:35, "Task S3TB, round 2: report, progress, final backups"
   S3TC: backup 00:44, "S3TC: point 2 settled by hand (the hypotheses contradict each "
   S3TD: backup 00:37, "S3TD round 2 (a): FindingI6nI2aSM and FindingI6nI2aTick dispro"
   S3TE: backup 00:35, "S3TE: round 2 report, 60 lines"
-  S3TG: backup 05:32, "S3TG: round 2 closed (G3 on models complete), report with the "
-  S3BH: backup 05:31, "S3BH: round 2, levels, powerlessness count, action values (bac"
+  S3TG: backup 05:39, "S3TG: G4, observed states as waypoints (checked)"
+  S3BH: backup 05:39, "S3BH: round 2, item (1) complete: levels, V_L, Q_r, soft rule "
   S4B: backup 00:44, "S4B round 1 done: Propositions 2, 7(c), 9(a) and (16) proved; "
   S4C: backup 00:44, "S4C: items 7 to 10 proved (wip)"
   S5A: backup 00:44, "S5A: all seven statements proved (BeliefExact, BeliefFactor)"
   S5B: backup 00:45, "S5B round 1: belief value reduction and exact posterior rule p"
-  S3BI: backup 05:26, "S3BI: library lemmas, axioms (wip)"
+  S3BI: backup 05:37, "S3BI: T1 to T4 and the family theorem checked"
 <!-- wave12-status:end -->
 
 - **Helper sessions (new).** Because Lean compute on one machine is the bottleneck, the tasks
