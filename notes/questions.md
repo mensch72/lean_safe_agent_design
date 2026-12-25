@@ -378,7 +378,11 @@ specification that follows from the answers is `model-design.md`.
   (`range_like_treeView_treeShaped`, `Trial/Resp/UnfoldCore.lean`). In general they do not: for an
   event that reads the path, a resolution per history can give the likelihood 1 where every
   resolution per state gives 1/2 (`not_PerDrawAttains`, `Trial/Resp/UnfoldPerState.lean`). For an
-  event determined by states the agreement is still to be proved.
+  event determined by states the least probabilities over the two kinds of resolutions agree in the
+  core's model, and so do the greatest: one recursion on the states gives both
+  (`isLeast_worstValue_hist`, `isLeast_worstValue`, `Trial/Ambiguity/WorstCase.lean`, task 4.6;
+  for the greatest change the signs, by hand). The same for the likelihoods of the tree view is not
+  written.
 - **First needed.** Stage 1 (task 1.3); trial file 2.3.
 - **Sources.** rt-core-Q3, -D5; rt-results-Q4, -D7; lit-resp-Q1, -VQ1, -D4; rt-note Q6;
   lit-namdp-D4; brief C7.
@@ -758,6 +762,10 @@ responsibility is assessed?**
   sequential example the robot's action is a function of the state, and there the three readings
   agree.
 - *First needed.* Stage 4 (task 4.5); trial file 2.2 uses the default.
+- *Status (25 December 2026).* Carried out with the default, for review. For the goals of G(s),
+  (11) gives the exact capability under this hypothesis, or if the robot's action is a function of
+  the state (`capExact_eq_capNote`); the image of the model in the core has the exact capability
+  (`prevCapOpt_toGame`).
 - *Sources.* lit-steer-Q1, -VQ1, -D5, -D6, -M1; brief C30.
 
 **C12. Which quantity is "the" steerability over trajectory goals?**
@@ -774,6 +782,9 @@ responsibility is assessed?**
   allow a given goal-conditioned overseer policy as in decision 6, and add M(s) as a second,
   non-linear instance and as the first exact example.
 - *First needed.* Stage 4 (task 4.5).
+- *Status (25 December 2026).* Carried out with the default: Proposition 3 for the recursions (11)
+  and (12) (`prop3a` to `prop3e`, with (c) and (d) at count level and over ℝ), and for goals read
+  event by event (`eventProp3a` to `eventProp3e`); M(s) is `worstPath`.
 - *Sources.* lit-steer-Q2, -VQ2, -D1, -D9, -M2.
 
 **C13. Layered models, and the robot's action in terminal states.**
@@ -787,6 +798,8 @@ responsibility is assessed?**
 - *Options.* (a) layering as a hypothesis; (b) an extension with a counting rule.
 - *Default.* (a), with the horizon shifted by one in the embedding.
 - *First needed.* Stage 4 (task 4.5).
+- *Status (25 December 2026).* Carried out with the default: `Layered` has a layer function of its
+  own beside the core's rank, and the image of the note's model has it (`toGame_layered`).
 - *Sources.* lit-steer-Q3, -VQ3, -D4, -M5.
 
 **C14. The fleet aggregate and the grouping of robots.**
@@ -804,10 +817,12 @@ responsibility is assessed?**
 - *User's decision (3 December 2026).* The note's axiomatic characterisation of F is to be proved as
   well, under decision 15 (sufficiency, independence, necessity; established theorems as named
   hypotheses). The rest of the question stays open.
-- *Status (25 December 2026).* Characterised in both directions: F over all reals (`fleet_iff`), with
-  the independence of its six axioms (`sixAxioms_independent`); F⁰ for values at most 0
-  (`fleet0_iff`); F with weights for the robots and for robots of several kinds
-  (`fleetWeightForm_iff`, `kindForm_iff`). No version is singled out (rulings 109 and 118).
+- *Status (25 December 2026).* Characterised in both directions: F over all reals, up to a positive
+  factor (`fleetSumForm_iff`; with the unit fixed `fleet_iff`), with the independence of its six
+  axioms (`sixAxioms_independent`); F⁰ for values at most 0, with (sP4′) in place of (sP4)
+  (`fleet0_iff`); F with weights for the robots and for robots of several kinds, with (sP8) up to a
+  constant only (`fleetWeightForm_iff`, `kindForm_iff`). No version is singled out (rulings 109 and
+  118).
 - *First needed.* Stage 4 (task 4.5); trial files 2.2 and 2.13 use the default.
 - *Sources.* lit-steer-Q4, -VQ4, -D3, -D7, -M4.
 
@@ -834,6 +849,9 @@ responsibility is assessed?**
 - *Default.* The narrow scope for Checkpoint 4; the links to human power as a later, optional
   task once Stage 3 is done.
 - *First needed.* Stage 4.
+- *Status (25 December 2026).* The narrow scope and the results that question C30 adds are proved in
+  the trial, some with repairs (`notes/steerability.md`, Section 9). Theorem 1 and Propositions 10
+  to 13 are not in Lean.
 - *Sources.* lit-steer-Q7, -VQ7, -D15.
 
 **C30. Results of the steerability note that question C16 does not place** (asked 12 December
@@ -858,8 +876,9 @@ none** (asked 12 December 2026; `notes/steerability.md`, Section 6.2, S2).
 - *Why it matters.* Prevention goals on forms other than the note's layered model.
 - *Options.* (a) the robot's j-th move; (b) the j-th event, all the robot's moves in it outside
   cʲ; (c) one robot move per event as a hypothesis of every statement.
-- *Default.* None (rule 36). The trial defines the automaton by (a) and states everything under
-  (c), where (a) and (b) agree.
+- *Default.* None (rule 36). The trial defines the automaton by (a). Under (c) the options (a) and
+  (b) agree if every move into a terminal state is a waypoint move, and not without this
+  (`eventCapOpt_eq_prevCapOpt`, `not_agreeAllForms`).
 - *First needed.* Stage 4 (task 4.5).
 - *Sources.* `notes/steerability.md`, Section 6.2.
 - *Answered (13 December 2026; ruling 52).* As a trajectory of complements: step j is the j-th
@@ -1866,7 +1885,8 @@ SN:249–251.
   where it takes a₂, b to one where it takes b₂. The goal (a, a₂) has probability ½; equation
   (11) gives ¼. In the second reader's test the equation differed from the probability of the
   event for all 3,600 goals of length 2 or 3. It is exact if the successor does not depend on the
-  robot's current action.
+  robot's current action, and also if the robot's action is a function of the state (both proved:
+  `capExact_eq_capNote`; the example is computed in `Trial/Steer/Sequential.lean`).
 - *Question.* Should the note add this hypothesis to equation (11)?
 - *Default.* C11.
 - *Matters for.* Stage 4. *Sources.* lit-steer-VQ1, -D5; lit-steer Findings, Section 2.6.

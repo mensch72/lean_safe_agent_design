@@ -58,8 +58,8 @@ the note of Checkpoint 2, together with the change that it would need, which wou
 core batch (plan Section 1.6). The tests of this step are those of L6 (prevention goals, which refer
 to actions) and of L12 (the prevention capability and the worst-path product as stage operators).
 Structural lemmas (locality, defining equations, uniqueness) are proved in phase 2. The
-statements of the note are written with `sorry`, and their proofs belong to task 4.5 (plan
-rule 37).
+statements of the note are written with `sorry` in phase 2, and their proofs belong to task 4.5
+(plan rule 37). They are proved since; see Section 9.
 
 ### 1.1 Declarations of `Trial/Steer/Strategic.lean`
 
@@ -104,7 +104,7 @@ other trial files). ℝ is used where logarithms or real powers occur (Section 5
 | `autoValue_eq_pathLaw` | for a family that does not depend on q: the value is the mass of the accepted histories under `G.pathLawFrom` | L6, L14 |
 | `PrevState C` | `Bool × List C`: a flag "the robot's moves of the current event are not counted" and the cells still to be avoided | plan 4.5 ("counted from the next state") |
 | `prevNext r cellOf` | the transition of trajectory prevention goals: a counted move of the robot r with an action in the next cell loses the goal, one outside it removes that cell; a move of the robot while the flag is set changes nothing; a waypoint move clears the flag | §4; D18 |
-| `OneRobotMovePerEvent G r` | a proposition: every event (from a state where an event starts) contains exactly one move of r | Section 3.2 |
+| `OneRobotMovePerEvent G r x₀` | a proposition: every completed event of every history from x₀ contains exactly one move of r | Section 3.2 |
 | `prevCap G r cellOf τ g x`, `prevCapOpt G h r cellOf τ g x` | C^g(x) in K under a given family of policies, and its maximum over the actions of the overseer h at every move of h: the values of `autoStaged` and `autoOpt` at `(true, g)` | (11); plan 4.5 |
 | `prevCap_eq`, `prevCapOpt_eq` | the defining equations (from `Staged.value_eq`) | |
 | `prevCap_le_prevCapOpt` | for every family legal at the draws: the given-policy value is at most the optimum (the state-wise maximum is a ceiling) | D11 |
@@ -124,15 +124,15 @@ other trial files). ℝ is used where logarithms or real powers occur (Section 5
 | `capNote`, `capGreedy` | C^g(s) by the note's recursion (11) and Ĉ^g(s) by (12), by structural recursion on the goal | (11), (12) |
 | `capExact`, `capExactGreedy` | the probability of the goal event in the note's simultaneous step (reading (iii)): for the optimal and for the greedy overseer | C11 |
 | `SuccIndepRobot M`, `RobotDeterministic M` | propositions: the successor does not depend on the robot's current action (as denotations); π_r(s) is a point mass at every s | C11; E13 |
-| `capExact_eq_capNote`, `capExactGreedy_eq_capGreedy` | under either proposition, the exact capabilities satisfy (11) and (12) | C11 |
+| `capExact_eq_capNote`, `capExactGreedy_eq_capGreedy` | under either proposition, the exact capabilities satisfy (11) and (12), for goals of length at most T(s); for the greedy overseer also under q(s, c) > 0 wherever T(s) > 0 | C11 |
 | `goalSum cap e s` | N_e(s) = Σ_{g ∈ G(s)} cap(g, s)^e for an integer e (`zpow`), with N_e for `capNote` and N̂_e for `capGreedy` | §4 |
 | `prevKernel e`, `prevRec e`, `prevRecPair e` | the kernel Σ_c q(s, c)^e σ̃(s, c) on St, R_e by `linSolve` with the rank T, and the pair (R_e, R_0) as one system over the product semiring K × K | (13); plan 5.4 |
-| `prevRec_zero_eq_card` | R_0(s) = |G(s)| | plan 5.4 ("to be proved") |
+| `prevRec_zero_eq_card` | R_0(s) = |G(s)|, for q > 0 | plan 5.4 ("to be proved"; proved since) |
 | `worstPath M` | M(s) by the core's recursion on the rank (`rankFix` with the rank T), with `worstPath_local` (`RankLocal`) | Prop. 3(e) |
 | `prop3a` to `prop3e` | the statements of Proposition 3 | Section 3.5 |
 | `StepState St Ah`, `toGame M` | the states of the image (round states, intermediate states after the overseer's sub-move, one terminal state) and the event game form of a `LayeredModel` | Section 3.1 |
 | `toGame_wf`, `toGame_layered`, `toGame_oneRobotMove`, `toGame_observes` | the image is well-formed, layered with L = T + 1 on round and intermediate states, has one robot move per event, and the overseer's information determines its pre-event state | C11, C13, D11 |
-| `prevCapOpt_toGame`, `prevCap_toGame_greedy` | at round states, the optimum of the image is `capExact`, and the value under the greedy family is `capExactGreedy` | C11 |
+| `prevCapOpt_toGame`, `prevCap_toGame_greedy` | at round states and for goals of length at most T(s), the optimum of the image is `capExact`, and the value under the greedy family is `capExactGreedy` | C11 |
 | `worstPathStaged M`, `worstPathStaged_local`, `worstPath_toGame` | M(s) as a stage operator on the image, with values in `Option C → K`; locality; agreement with `worstPath` at round states | L12 |
 | examples over ℚ | the counterexample of E13 (exact capability 1/2, recursion (11) 1/4), evaluated by the core's table evaluator | E13; L15 |
 
@@ -301,7 +301,7 @@ game. Writing E^g(s) for the capability of g counted from the robot's action at 
 (11) is the recursion with E^(c::g)(s′) replaced by avoid(s′, c)·C^g(s′). The two agree if the
 successor does not depend on the robot's current action (`SuccIndepRobot`; the working default of
 C11). They also agree if π_r(s) is a point mass at every s (`RobotDeterministic`; reading (i), in
-which all readings agree). Without such a hypothesis they differ (E13: 1/2 against 1/4, an
+which all readings agree). Without such a hypothesis they can differ (E13: 1/2 against 1/4, an
 example over ℚ in the file). Agreement of any statement with the note carries one of these
 hypotheses (plan task 4.5).
 
@@ -334,8 +334,10 @@ law of the histories that the automaton accepts. These histories are cylinder se
 
 **Steps.** On the note's model every event contains exactly one robot move, and there "step j" is
 the j-th event after the current one. On a general form an event can contain several robot moves or
-none. The automaton counts the robot's moves. Every statement of this step about a general form
-assumes `OneRobotMovePerEvent`, under which robot moves and events are counted alike. What a step
+none. The automaton counts the robot's moves, and the statements of this step about a general form
+(defining equations, `prevCap_le_prevCapOpt`, `prevCapOpt_attained`, `autoValue_eq_pathLaw`) hold
+for this count without a hypothesis on events. Under `OneRobotMovePerEvent`, which the image
+satisfies (`toGame_oneRobotMove`), robot moves and events are counted alike. What a step
 is without this hypothesis no source decides (Section 6.2, question S2); ruling 52 does: step j is
 the j-th event, and its cells partition the robot's whole behaviour within one event
 (`Trial/Steer/Event*.lean`; status at the end of this note).
@@ -349,9 +351,10 @@ the j-th event, and its cells partition the robot's whole behaviour within one e
   greedy action for the next cell that its current action can still influence, is a family that is
   not constant. No analogue of Assumption T (one target at a time) is assumed for prevention goals;
 - optimal: `prevCapOpt`, with the overseer's act stage replaced by the pointwise maximum over its
-  menu (`withChoice`). `prevCap_le_prevCapOpt` holds without hypothesis: the state-wise value is a
-  ceiling. That the ceiling is attained by policies that read the overseer's information requires
-  the hypothesis of D11, which the image satisfies by construction (`toGame_observes`);
+  menu (`withChoice`). `prevCap_le_prevCapOpt` holds on every well-formed form, without a hypothesis
+  on what the overseer observes: the state-wise value is a ceiling. That the ceiling is attained by
+  policies that read the overseer's information is proved under the hypothesis of D11
+  (`prevCapOpt_attained`), which the image satisfies by construction (`toGame_observes`);
 - q(s, c) is C^[c](s), the goal of length 1.
 
 **Steerability.** S_r(s) is the functional (6) of Section 2.2 applied to the list of C^g(s) for g in
@@ -397,10 +400,10 @@ single actions (D18), and the note's case is `cellOf = id`:
 ### 3.5 Statements of the narrow scope that belong to (B): Proposition 3
 
 They are stated on the type for the note's recursions (11) and (12), under `LayeredModel.WF`,
-`IsGreedy` and q(s, c) > 0 at every s with T(s) > 0 and every listed cell. All are `sorry` in
-phase 2.
+`IsGreedy` and q(s, c) > 0 at every s with T(s) > 0 and every listed cell. All were `sorry` in
+phase 2; for their status see Section 9.
 
-- (a) Ĉ^g(s) ≤ C^g(s) for every goal.
+- (a) Ĉ^g(s) ≤ C^g(s) for every goal g in G(s).
 - (b) If e = 1, or if every σ̃(s, c) is a point mass, then R_e = N̂_e.
 - (c) At count level over K: N̂_e ≤ R_e for integers e ≥ 1 and e ≤ −1. Over ℝ with real exponents
   (`rpow`): N̂_e ≤ R_e for e ≥ 1 and e < 0, and R_e ≤ N̂_e for 0 < e ≤ 1. The case 0 < e < 1 has no
@@ -443,8 +446,8 @@ ruling 40). The strand reads the following:
   `update`, `OnMenu`, `IsPolicyAtDraws`; `pathLawFrom`; `Staged`, `Staged.Local`, `value_eq`,
   `value_unique`, `withChoice`, `withChoice_local`, the table evaluator `Staged.table_eq`;
   `linSolve`, `linSolve_eq`, `RankDecreasing`, `rankFix`, `RankLocal`; the operations of `FinDist`;
-- from the trial files: `GoalFamily` (`Trial/Models/Goals.lean`) and `HumanModel.aimed`
-  (`Trial/Models/Humans.lean`), for the link to the record.
+- from the trial files, since moved to the library: `GoalFamily` (`SafeAgents/Models/GoalSets.lean`)
+  and `HumanModel.aimed` (`SafeAgents/Models/Humans.lean`), for the link to the record.
 
 By the rule of task 2.18, the discounted first-hit probabilities, the sequence capabilities and
 `capability` therefore go to `Power/Metrics` as candidates. One point for the checkpoint: the
@@ -507,13 +510,16 @@ answer or carries a hypothesis under which the options agree.
   steerability, the joint-cell and simultaneous prevention goals, and aggregation without
   anonymity. Under the default they are outside task 4.5. Prop. 8(a) enters this step only as a
   lemma of Prop. 7(b), whose statement uses it. Options: out of the strand; into task 4.5 (all or
-  some); into the later optional task of the wide scope.
+  some); into the later optional task of the wide scope. (Answered since: ruling 51, all into
+  task 4.5; see Section 9.)
 - **S2. What a step is when an event contains several moves of the robot, or none.** The note's
   model has one robot action per step, and no source treats forms in which the robot moves several
   times in one event. Options: (a) count the robot's moves; (b) count events, requiring all the
   robot's moves in event j to lie outside cʲ; (c) keep one robot move per event as a hypothesis of
-  every statement. Phase 2 defines the automaton by (a) and states everything under (c), where
-  (a) and (b) agree, so no statement depends on the answer.
+  every statement. Phase 2 defines the automaton by (a). On well-formed forms (a) and (b) agree
+  under (c) if every move into a terminal state is a waypoint move, and not without this
+  (`eventCapOpt_eq_prevCapOpt`, `not_agreeAllForms`). (Answered since by ruling 52: events are
+  counted, and the cells partition the robot's whole behaviour within one event; Section 9.)
 
 ### 6.3 Choices to revisit (made by this note for the trial; easy to reverse)
 
@@ -659,7 +665,8 @@ the note.
 setting needs its laws only at the outcomes that occur (`StratSetting.WFSupp`), and independence
 only for the cells (`CellsIndep`). Stronger than in the note: 8(c) holds for 0 < ζ′₊ ≤ 1, and S⁺_r ≤
 S⁺_R in all settings for no other ζ′₊ > 0 (`prop8c_iff`); S_R ≥ S_r (`prop9b_all`) and, under
-independence, S^∧_R ≤ ∑ S_r for every ζ′ > 0; 4 and 5 do not need the continuity of φ. Different
+independence, S^∧_R ≤ ∑ S_r (`prop9c_indep`) for every ζ′ > 0, where the capabilities concerned
+are positive; 4 and 5 do not need the continuity of φ. Different
 from the note: in the shared-coin example the joint cells have prevention capability 1, not 1/2
 (`not_SharedCoinAllHalf`); the last claim of Proposition 5 needs the value −∞ (`prop5_no_real`) and
 goal sets that are partitions (`prop5_no_extension`).
@@ -668,8 +675,9 @@ goal sets that are partitions (`prop5_no_extension`).
 `jointAttSteer_discounted` (S⁺_R), `fleetAttSteer_discounted` (F⁺), `steerAtt_discounted` (I_h).
 Unaffected: the bounds of Theorem 1 and the first claim of Corollary 2 are inequalities A + a ≤ B
 between two such values (`steerAtt_discounted_add_le`); equation (16) (`eq16_discounted`);
-Proposition 6(a) (`fleet_shift_lt_iff` with `prop6a`); S⁺_R ≥ S⁺_r (`prop8c_discounted`). For
-undiscounted quantities only: S⁺_r ≥ 0 (`attSteer_discounted_neg`) and S⁺_R ≤ ∑ S⁺_r
+Proposition 6(a) (`fleet_shift_lt_iff` with `prop6a`); S⁺_R ≥ S⁺_r for 0 < ζ′₊ ≤ 1
+(`prop8c_discounted`). For undiscounted quantities only: S⁺_r ≥ 0 (`attSteer_discounted_neg`)
+and S⁺_R ≤ ∑ S⁺_r
 (`prop8b_discounted_fails`). The second claim of Corollary 2 is unaffected, too
 (`sum_discounted_le_joint`). Theorem 1, Corollary 2 and Propositions 10 to 13 themselves are not in
 Lean.

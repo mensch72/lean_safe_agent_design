@@ -22,7 +22,8 @@ into another member's memory.
 ## 2. When pooling adds nothing
 
 **Theorem** (`pooling_adds_nothing_iff`).  Let `G` be a well-formed model and `J` a group.  Every
-pooled strategy of `J` is a tuple of policies, at the draws of the model, exactly if
+pooled strategy of `J` is a tuple of policies, at the draws of the model (from all its states,
+reachable or not), exactly if
 
 > whenever a member `i ∈ J` moves in the same information state at two draws of the same event
 > type, with at least two actions to choose from, every member of `J` is in the same information
@@ -31,9 +32,10 @@ pooled strategy of `J` is a tuple of policies, at the draws of the model, exactl
 In words: whoever has a real choice knows what the others know.
 
 **Theorem** (`exists_tuple_of_settled`).  Let `σ` be a pooled strategy and `P` a set of states that
-`σ` does not leave.  If the condition holds at the draws from `P`, there is a tuple with the path
-law of `σ` from every state in `P`, the policies of all other movers being the same.  So every
-metric that is a function of the path law has the same value.
+`σ` does not leave.  If the condition holds at all draws from `P`, also at those that leave only one
+action (`OwnSettles`), there is a tuple with the path law of `σ` from every state in `P`, the
+policies of all other movers being the same.  So every metric that is a function of the path law
+has the same value there.
 
 This is the statement about messages: whatever the moves of a model are that carry information, only
 what the members know when they move matters.  Nothing is said about costs or truthfulness of
@@ -92,7 +94,7 @@ model of messages.
 
 ## 5. For decision 9
 
-Decision 9 ("information maps per agent; sharing only through explicit message actions") stands the
+Decision 9 (information maps per agent; sharing only through explicit message actions) stands the
 tests of this task: both notions of strategy are definable on the frozen core, their difference is
 characterised, and messages need no new construct.  The group-information model stays a parameter of
 the responsibility measures.

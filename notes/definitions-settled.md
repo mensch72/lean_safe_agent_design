@@ -41,8 +41,11 @@ lists it here.
 
 | Definition | Meaning | Beside it, or left out |
 |---|---|---|
-| `IsHiddenPairAt`, `IsSwapAt`, `IsSwapOn` | Two neighbouring moves within an event may change places if the first is hidden: the second player sees nothing of it, or the two play one joint law. | A relation between models, not a function (ruling 107). |
-| `IsReordering` | A finite chain of such swaps leads from one model to the other. | Infinite chains are left out. |
+| `IsHiddenPairAt`, `IsSwapAt`, `IsSwapOn` | Two neighbouring moves within an event may change places if the first is hidden: the second player sees nothing of it, or the two play one joint law; and both orders lead to the same states with the same probabilities. | A relation between models, not a function (ruling 107). |
+| `IsReordering` | A finite chain of such swaps leads from one model to the other, each with the policies played in it. | Infinite chains are left out. |
+| `IsModelReordering` | The same for the models alone: a finite chain in which any profile on the menus, played in two consecutive models, gives such a step. | One and the same profile is played in both orders. |
+| `GroupEvents` | A model whose events are simultaneous moves of a group: each member moves once and sees only the state before the event, and what it does is recorded until all have moved. | The order in which the moves are written down is an argument. That the rounds of the library have this form is not proved. |
+| `waypointChain` | The probabilities of the n-th waypoint from a start state, with the weights of the moves. | Plays that end before the n-th waypoint are missing from the total. |
 
 ## 4. Options and coarser models
 
@@ -108,9 +111,13 @@ lists it here.
 | Definition | Meaning | Beside it, or left out |
 |---|---|---|
 | `pathLawH`, `HistRes` | Policies and the resolution of ambiguity may read the whole history. | Resolution per state is a special case. |
+| `treeView` | The tree of a model from a start state, in the tree type of the published library: the decisions of the opened players stay open, the others are chance with the probabilities of their policies, and ambiguity is resolved per history. | Moves with a single successor get no node. |
+| `embed` | The other direction: a tree of the library as a model, with one move for each node that is not an outcome, and no waits. The owner of a node sees its label, the ambiguity agent sees the node. | Which moves are waypoints is an argument; the default is every move (ruling 53). |
 | `viewRb`, `viewRf` | Backward and forward responsibility on a model are those of the published library, read on the tree of the model's histories. | No new formula. |
+| `blamedPlays` | The plays for which a group bears a backward responsibility other than 0 under a given measure. | |
 | `NoUncertainty` | The only thing left open is what the opened players choose: the people assessed, and others whose choices are left open. | |
-| `DominantAlong` | At each of its moves, whatever the others do, the group could have played its part of the plan without making the outcome more probable. | Asked along one play, not everywhere. |
+| `DominantAlong` | At each of its decisions in the play, whatever the others do and however ambiguity is resolved, the group could have taken the action of the plan, with suitable later choices, without making the undesired outcome more probable. | Asked along one play, not everywhere. |
+| `PerfectGroupRecall` | If the members of a group have the same label at two moves, the group has the same record before both: the labels and actions of its earlier moves. | `PerfectGroupRecallAll` asks this at all histories and is stronger. For one member it is the perfect recall of this player. |
 | `CompleteInformationAtDraws` | At each of their moves the people assessed know the history and the chance draw of the move. | `CompleteInformation` asks for the history only; that is not the library's complete information (`not_CompleteInformationCounts`). |
 
 ## 12. Beliefs, and policies written as code
@@ -154,6 +161,7 @@ The axioms that hold exactly for this metric (`notes/weighted-metric.md`; none i
 | The unit of the power of one player (`AxiomBits`) | halving a chance costs one bit | |
 | The unit of long-term power | a constant power is its own long-term power (`AxiomSteady`), or up to one constant (`AxiomSteadyUnit`) | |
 | "This axiom does not follow from the others" (`WholeMetric.OnlyBreaks`) | some power metric with (P0) and (L0) meets the other 30 axioms and not the list | (P0) and (L0) themselves are not tested in this way |
+| Which human lives which life (`Lives.AxiomLives`, `Lives.AxiomHumans`) | Only the number of humans who live each life counts; the numbers `ω_h` of the players go with the lives. | the same in each situation, taken alone (`Lives.AxiomMoments`), which asks for more; two players may exchange their lives whatever their numbers (`Lives.AxiomSwapPlayers`), which contradicts "split" (`Lives.not_swapPlayers`) |
 
 ## 15. Steerability
 
@@ -163,11 +171,11 @@ The axioms that hold exactly for this metric (`notes/weighted-metric.md`; none i
 | `FleetZeroForm`, `FleetAddForm`, `fleetW`, `KindForm` | The forms that the axioms leave: F⁰, the plain sum, weights for the robots, a weight for each kind of robot. | Side by side with F. |
 | `AxiomSP8off`, `KindAddOff` | Additivity for one robot up to a constant. | As stated in the note, additivity leaves no weights. |
 | `StratSetting.WFSupp`, `CellsIndep` | The laws of a setting are asked at outcomes that can occur, and independence only for the cells. | Stronger hypotheses, as in the note, imply these. |
-| `Uncompensable` | All robots have the value `x`; the loss of `δ` by one is not made up by any gains of `k` others within a given range. | |
-| `AttCaps`, `AttAxioms`, `PrevAxioms` | The axioms behind the two forms of one robot's steerability. Lists in which every capability is 0 are left out, since no real value is possible there. | |
-| `overseerModel` | The choice of one robot's behaviour as a model of one round, whose goals are the robot's cells and the set of all states. | Without the last goal it lies outside the domain. |
+| `Uncompensable` | All robots have the value `x`; the loss of `δ` by one lowers the aggregate, whatever new values from a given set the `k` others get. | |
+| `AttCaps`, `AttAxioms`, `PrevAxioms` | The axioms behind the two forms of one robot's steerability. Left out, since no real value is possible there: for the attainment form lists in which every capability is 0, for the prevention form lists in which some capability is 0. | |
+| `overseerModel` | The overseer's choice of a strategy as a model of one round: the next state is the outcome, and the goals are the cells of one robot and the set of all states. | Without the last goal it lies outside the domain. |
 | `EventBehaviour`, `EventGoalMet` | A prevention goal is read event by event (ruling 52): the robot's behaviour in an event is the ordered list of its moves there. The event in progress is not counted. | Counting the event in progress; goals by single moves. The recursions and Proposition 3 hold for both starts. |
-| `eventCapOpt` | The best chance of a prevention goal when the overseer may use the robot's earlier moves in the same event. | `ObservesEvents` says when the overseer's information is enough for this. |
+| `eventCapOpt` | The best chance of a prevention goal for an overseer who knows the state, the cells still to be avoided and the robot's earlier moves in the same event. | `ObservesEvents` says when the overseer's information is enough for this. |
 | `IsEventGreedy` | The greedy overseer has one plan for each cell and keeps it until the tested event ends. | The recursion of the note read word for word counts moves twice (`not_literalBound`). |
 
 ## 16. Groups and ambiguity
@@ -178,7 +186,7 @@ The axioms that hold exactly for this metric (`notes/weighted-metric.md`; none i
 | `Groups.OwnSettles`, `Groups.OwnSettlesChoices` | A member's information determines that of the whole group, at the draws from a set of states; in the second version only where the member has at least two actions. | |
 | `Groups.pooledForm` | The model in which every member observes what any member observes. | A message is a move of the model; it has no construct of its own. |
 | What a group cannot tell apart | `ownerInfo` by default, `groupRecall` beside it. | Neither follows from the members' information maps (`notes/groups.md`, Section 4). |
-| `Ambiguity.worstValue` | The worst case with a minimum at each move of the ambiguity agent. | For quantities linear in the path law only. |
+| `Ambiguity.worstValue` | The worst case with a minimum at each move of the ambiguity agent. | For quantities collected move by move only: a contribution of each move, and a factor that is not negative for what comes after it. |
 | `Ambiguity.hiddenForm` | Ambiguity about a whole model: one choice at the start, stored in the state; if the models have the same information maps, no player sees it (`hiddenForm_info`). | The list of models is finite. |
 | `GACObject.IsAdversarialOfPlayers` | The worst behaviour of the AI players, with the ambiguity resolved as the given profile says. | `GACObject.IsAdversarialOf` resolves the ambiguity in the worst way as well. |
 

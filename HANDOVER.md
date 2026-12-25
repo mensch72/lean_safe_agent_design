@@ -3,35 +3,40 @@
 Everything a new session (possibly under another account) needs in order to continue.
 Keep this file current: update it whenever the state changes, and push.
 
-## Resume here (25 December 2026, 11:12 UTC)
+## Resume here (25 December 2026, 12:24 UTC)
 
-- **State.** `main` is at merge batch 21 of wave 12 (GATE-OK, standard axioms only). Stage 3 is
-  complete: Checkpoint 3, note `checkpoints/CHECKPOINT-3.md`, audited in five passes. Of Stage 4 the
-  tasks 4.1 to 4.7 are done in the trial (4.2 for the variants 0 to 4, 4.4 for metrics that read a
-  model at its waypoints); the note of Checkpoint 4 is a draft whose claims audit has its first part
-  done and its second running. Rulings of 25 December: 116 (decision 1), 117 (questions one at a
-  time, only what the main session cannot decide), 118 (no version of the robot's rule is singled
-  out; versions are told apart by axioms), 119 (the code base recommends nothing on normative
-  grounds, at most on technical ones; normative recommendations are reserved for papers). No
-  question to the user is open that holds work up.
+- **State.** `main` is at merge batch 22 of wave 12 (GATE-OK, standard axioms only). The Stages 3
+  and 4 are complete: Checkpoint 3 (`checkpoints/CHECKPOINT-3.md`), audited in five passes, and
+  Checkpoint 4 (`checkpoints/CHECKPOINT-4.md`), audited in two; of Stage 4 task 4.2 is done for the
+  variants 0 to 4 and 4.4 for metrics that read a model at its waypoints. The definitions are in the
+  trial, for review. Rulings of 25 December: 116 (decision 1), 117 (questions one at a time, only
+  what the main session cannot decide), 118 (no version of the robot's rule is singled out; versions
+  are told apart by axioms), 119 (the code base recommends nothing on normative grounds, at most on
+  technical ones; normative recommendations are reserved for papers). No question to the user is
+  open that holds work up.
 - **Running**, at most three agents at a time (the user, 07:02 UTC: "continue, but a bit more
   economically"; about 07:52 UTC: "go on autonomously without stopping unless there's a blocker"):
-  AU5 (rest of the claims audit of the Stage 4 documents, private folder `drafts/audit-4/`); S10B
-  (constrained rules, second round, `Trial/Rules/`, `drafts/task-s10b/`); S3TI (the repaired axioms
-  (I7-Z) and (P8-Z) on products, `drafts/task-s3ti/`). P1 has finished the first round of the
-  private paper draft (`drafts/paper-power/`). The helper sessions A and B are idle.
-- **Next, in this order.** The report of AU5: corrections, then close `checkpoints/CHECKPOINT-4.md`.
-  The reports of S10B and S3TI: review, merge, notes. The second round of the private paper draft by
-  a fresh agent. Then tasks 5.5, 5.6, 8.2 to 8.4 (`stage5-8-left.md` in the private folder
-  `drafts/briefs-2026-12-24/`). Without an owner: task 3.9. An objection of the user to a row of
-  `notes/definitions-settled.md` reopens its definition (ruling 117).
-- **The user's question of 25 December, 09:20 UTC: is the weighted metric of the published note
-  characterised by formalised axioms?** Since batch 20 yes, as a whole: one list of axioms holds
+  S10B (constrained rules, second round, `Trial/Rules/`, `drafts/task-s10b/`); S3TI (the repaired
+  axioms (I7-Z) and (P8-Z) on products, `drafts/task-s3ti/`); CAT (for each of the 137 entries of
+  the private catalogue of candidate axioms: is it in Lean, and does its wording take the numbers of
+  humans along, `drafts/axiom-candidates/`). The helper sessions A and B are idle. After a usage
+  limit the container is new: the hourly scheduled task "Wave 12 watchdog" (minute 3 since 12:19
+  UTC, three minutes after the resets at the full hour) starts the main session again; it is to
+  follow the minute of the resets if that moves.
+- **Next, in this order.** The report of CAT: check it, send the user the new overview. The reports
+  of S10B and S3TI: review, merge, notes. The second round of the private paper draft by a fresh
+  agent. Long-term power `∞` at the edge of a hierarchy (plan task 3.12). Then tasks 5.5, 5.6, 8.2
+  to 8.4 (`stage5-8-left.md` in the private folder `drafts/briefs-2026-12-24/`). Without an owner:
+  task 3.9. An objection of the user to a row of `notes/definitions-settled.md` reopens its
+  definition (ruling 117).
+- **The user's questions of 25 December on the weighted metric.** 09:20 UTC: is the metric of the
+  published note characterised by formalised axioms? Yes, as a whole: one list of 31 axioms holds
   exactly for it, with exactly one choice of its six numbers (`metricAxiomsUnit_iff_unique`,
-  `notes/weighted-metric.md`), on hierarchies without recurrence. Since batch 21 it is also proved
-  that none of the 31 axioms follows from the others. The definitions are trial definitions for
-  review. The axioms leave the six numbers, the weights and `p₀` open. The published note has a
-  section on it.
+  `notes/weighted-metric.md`), on hierarchies without recurrence, and none of the 31 follows from
+  the others. 12:07 UTC: are the candidate axioms of the private catalogue formalised, and do they
+  take into account that players stand for different numbers of humans? Not as such; the catalogue
+  assumes one human for each player and is being corrected, and the two files of batch 22 have the
+  version with numbers for whole lives. The axioms leave the six numbers, the weights and `p₀` open.
 - **How the work is organised.** All work goes to `main` (ruling 114); the public branch
   `ccr-bf0cd22b-nf1891` is kept at the same commit. Agents work with uncommitted files in the main
   checkout and never commit; the main session collects their files in a second worktree, runs the
@@ -56,7 +61,7 @@ Keep this file current: update it whenever the state changes, and push.
   took over from the session of 19 to 22 December at the user's request (state taken over: the
   entry of 22 December below, `72a455a`, 13285 declarations in `SafeAgents`, 3810 in `Trial`).
   Stages 3, 4 and 5 run in parallel (plan Section 7.2). What each task has given is in the entries
-  of the merge batches 1 to 21 below.
+  of the merge batches 1 to 22 below.
 - **Merge batch 1 (24 December, GATE-OK at 19:41 UTC): the helpers' first rounds**, twenty-three
   Lean files taken verbatim from the branches `wave12-a` (to `5b90bc8`) and `wave12-b` (to
   `7a378c8`); registers written (`NAMES.md`, `Trial/README.md`, `DECISIONS.md`, notes, plan).
@@ -605,6 +610,15 @@ Keep this file current: update it whenever the state changes, and push.
   of a move, are not tested in this way. The same batch holds the first part of the claims audit of
   Stage 4: 30 corrections of wording in `checkpoints/CHECKPOINT-4.md`, `notes/steerability.md`,
   `notes/definitions-settled.md`, `plan.md`.
+- **Merge batch 22 (25 December, GATE-OK at 12:24 UTC): it does not matter which human lives which
+  life, with the numbers of humans; Checkpoint 4 is closed** (the main session;
+  `Trial/Power/WeightedLives.lean`, `WeightedLivesOrder.lean`; `notes/weighted-metric.md`, Section
+  6.1). A player stands for several humans, so "it does not matter which human lives which life"
+  means: only the number of humans with each life counts, which is the same as "a player may be
+  split" (`Lives.axiomHumans_iff_split`). The weighted metric has it for whole lives and in each
+  situation (`MetricAxiomsUnit.lives`, `.moments`); two players may exchange their powers exactly if
+  they stand for the same number of humans (`Lives.aggOf_swap_iff`). The rest of the claims audit of
+  Stage 4 is applied (65 pairs of corrections), and `checkpoints/CHECKPOINT-4.md` is complete.
 - **Status block of wave 12** (refreshed about every 14 minutes by `/home/user/bin/w12heartbeat`,
   which commits and pushes this file alone; stop it with `touch /tmp/w12heartbeat.stop`):
 

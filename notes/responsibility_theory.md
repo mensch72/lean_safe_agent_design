@@ -10,12 +10,13 @@ Section 8.6). The recommendations of Section 5 below are kept as written.
 
 **Publication note.** This draft is written so that it can go into the public repository. It
 therefore gives no details of the state of the paper that the library backs and does not
-name the library's export repository. Those details are in the private report `rt-process.md`
+name the library's export repository. Those details are in the R-process
 (its Sections 1.2, 1.7 and 5), which must stay in private storage.
 
 ## 0. Sources, method, conventions
 
-- Inputs: the reports `rt-core.md`, `rt-results.md`, `rt-process.md` in `/home/user/stage0/reports/`.
+- Inputs: three working reports of Stage 0, which are not public. They are cited as R-core,
+  R-results and R-process.
   Each ends with a section "Verification" by an independent checker. No claim of a report was
   refuted; partly confirmed claims are carried here in their corrected form.
 - Own checks: every statement on which a recommendation rests was re-read in the sources
@@ -43,15 +44,15 @@ name the library's export repository. Those details are in the private report `r
 | Lean options | `pp.unicode.fun`, `relaxedAutoImplicit = false`, `maxSynthPendingDepth = 3`; the same three as in the framework | `RT/lakefile.toml:6`–`9`; `FW/lakefile.toml:6`–`9` |
 | Framework and GameTheory | Lean `v4.36.0`, Mathlib tag `v4.36.0` (commit `fc4f59e5` in the framework's manifest) | `FW/lean-toolchain`; `FW/lakefile.toml:14`; `FW/lake-manifest.json`; `GT/lean-toolchain`; `GT/lakefile.lean:42` |
 | Files | 342 `.lean` files under `RT/Responsibility/`; 341 are imported by the root file `RT/Responsibility.lean` (332 import lines); one is not (`Examples/clbodm_GA_Standalone.lean`) | counted; `RT/paper_v2/supplement/S4_repository.tex:13`–`14` |
-| Lines | 125,290 in the 342 built modules (root file included) | my script; same figure from `RT/tools/lean_stats.py` in `rt-results.md` |
+| Lines | 125,290 in the 342 built modules (root file included) | my script; same figure from `RT/tools/lean_stats.py` in R-results |
 | Namespace | every declaration is inside `namespace Responsibility` | `Tree.lean:35`; `InfoModel.lean:24`; `RF.lean:18`, `:62` |
 | Universes | `Type` throughout (`Ix`, `Sig.Y`, `GTree S O K`); only `lmin`/`lmax` are universe polymorphic | `Tree.lean:40`, `:98`, `:131`; `ListMinMax.lean:19` |
 | Module system | none of the 343 files (342 and the root file) starts with `module` | text search |
 | `sorry`, `native_decide`, added axioms | none in `RT/Responsibility/` and the root file | text search; `RT/THEOREMS.md:4`–`8` |
-| Kernel computations | 1,880 occurrences of `decide +kernel` in 152 files; single files need 8 to 12 GB | `rt-results.md` Section 3; `RT/HANDOVER.md:531`, `:652` |
+| Kernel computations | 1,880 occurrences of `decide +kernel` in 152 files; single files need 8 to 12 GB | R-results Section 3; `RT/HANDOVER.md:531`, `:652` |
 | Licence | Apache License 2.0; the file is identical to GameTheory's; no Lean file has a copyright header; the appendix template of the licence is unfilled | `RT/LICENSE` (`:189`); `diff -q` with `GT/LICENSE`; 0 hits for "Copyright" under `RT/Responsibility/` |
 
-Sizes by directory (`RT/tools/lean_stats.py`, reported in `rt-results.md` Section 1 and confirmed by
+Sizes by directory (`RT/tools/lean_stats.py`, reported in R-results Section 1 and confirmed by
 its verification):
 
 | Directory | Files | Lines | Theorems |
@@ -71,7 +72,7 @@ file and the stand-alone example are not needed.
 
 Clash check (fact): the names `lmin`, `lmax`, `pmin`, `pmax`, `rmin`, `rmax`, `cmax`, `likeAt`,
 `GTree`, `InfoModel`, `OwnerMap`, `positionsWithLabel` do not occur as declarations in Mathlib
-`v4.36.0` or in GameTheory, and neither has a namespace `Responsibility` (`rt-core.md` Section 5,
+`v4.36.0` or in GameTheory, and neither has a namespace `Responsibility` (R-core Section 5,
 confirmed; my search for `namespace Responsibility` found nothing). Mathlib has root-level `Group`
 and `Path`, and GameTheory has `GameTheory.Profile` (`GT/GameTheory/Core/Signature.lean:45`). The
 library's `Group`, `Path`, `Event`, `Step`, `Profile`, `Res` (`Tree.lean:118`–`274`) are therefore
@@ -98,7 +99,7 @@ safe only while the namespace `Responsibility` is not opened. That `open Respons
 | `Examples/` (`Fig1`, `Fig1cd`, `Climate`, `Counterexamples`, `Hook`) | 1,163 lines; closures 7, 7, 7, 7, 93 | the H&H figures and the hook tree, with values computed by the kernel | reuse as it is | the plan's own `Examples/` lists "the Heitzig–Hiller figures" (plan l. 1132): they exist here and need not be rebuilt |
 | `Examples/clbodm_GA_Standalone.lean` | outside the build | a self-contained copy of one proof, importing only Mathlib | not needed | as written it declares `inductive GTree (S : Sig) (O : Type)` with constructors of type `GTree S O ℚ` (`:109`–`110`), which is ill-typed; a defect of that file, independent of the Lean version |
 | `PRIMA/` and `PRIMA.lean` | 7 files, 2,774 lines; closure of `PRIMA` 131 | Hiller, Israel and Heitzig (PRIMA 2022): member contributions, aggregation functions, outcome axioms, composite measures (`PRIMA.lean:9`–`16`) | not needed | no stage of the plan uses it. `PRIMA/Agg.lean` (439 lines, imports only Mathlib) is general: aggregation functions on `List K` |
-| `RT/tools/genericK/` | 29 files | scripts that carried out the change from ℚ to `K` in this repository | not needed | repository-specific (`rt-core.md` Section 3, verified) |
+| `RT/tools/genericK/` | 29 files | scripts that carried out the change from ℚ to `K` in this repository | not needed | repository-specific (R-core Section 3, verified) |
 | `RT/tools/browser/`, `check_cites.py`, `check_paper_names.py`, `CheckRat.lean`, `lean_stats.py` | — | tooling | copy the design, not the files | Section 8 |
 
 **Proposal on aliases** (plan item 25, l. 1525–1527). Start with no Lean-level aliases. Framework
@@ -123,7 +124,7 @@ library's own note warns that "an `abbrev` alone may be unfolded in displayed ty
   (`RF.lean:70`–`72`, `:85`–`86`).
 - **`[Archimedean K]`** is used only for the fuzzy maximum of the measure `eodksuw` and for lifting
   refutations of the continuity axioms: 62 occurrences in 4 files, 51 of them in `R/LiftK.lean`
-  (`rt-results.md` Section 2, as corrected by its verification).
+  (R-results Section 2, as corrected by its verification).
 - **Transfer ("cast") scheme.** A ring homomorphism `φ : K →+* L` that is strictly monotone; the
   image tree `GTree.mapP φ t` (`R/CastMap.lean:28`); the relation "`t'` is the `φ`-image of `t`",
   `GTree.SameShape.IsMap φ` (`R/CastTransport.lean:34`); values commute with `φ`: `like_isMap`
@@ -207,7 +208,7 @@ adaptation is made there, these rules of the library apply:
 6. Every claim of the paper stays a Lean theorem, cited by name and checked with
    `tools/check_paper_names.py` and `tools/check_cites.py` (`RT/CLAUDE.md:8`–`9`). Both checks must
    pass afterwards. Baseline on 2 December: 0 problems except two known false positives, and
-   "missing: 0" (`rt-process.md` Section 1.6, re-run by its verification).
+   "missing: 0" (R-process Section 1.6, re-run by its verification).
 7. Branch and commit identity: the hard rule names one working branch and forbids pull requests
    unless asked (`RT/HANDOVER.md:922`–`926`). The head of `main` is a merged pull request of
    8 November (`git log`), which the notes do not record, and `RT/CLAUDE.md:6` points to the state
@@ -226,7 +227,7 @@ adaptation is made there, these rules of the library apply:
 | Three Lean programs in `tools/` must compile under the new version | `tools/browser/Dump.lean` (237 lines), `tools/CheckRat.lean` (52), `tools/lean2py/Lean2Py.lean` (1,203) | **Not established** whether they do |
 | Version text | the appendix states "Lean `v4.35.0-rc3`" and "about 9,300 jobs" | `RT/paper_v2/supplement/S4_repository.tex:113`, `:120` |
 
-Generated artefacts to regenerate after a successful build (`rt-process.md` Section 2.2, confirmed):
+Generated artefacts to regenerate after a successful build (R-process Section 2.2, confirmed):
 
 | Artefact | Generator | Changes when |
 |---|---|---|
@@ -243,11 +244,11 @@ Generated artefacts to regenerate after a successful build (`rt-process.md` Sect
 
 - **Fact.** The Lean sources of `main` (`3b9918d`) are those of the cited state: the later
   commits change no Lean file, no file of `paper_v2/` and no browser data
-  (`rt-process.md`, verification, first row of "Not simply confirmed"; a query of the hosting
+  (R-process, verification, first row of "Not simply confirmed"; a query of the hosting
   service, not repeatable in the local shallow clone). The appendix cites these
   sources by file and line and states the Lean version.
 - **Fact.** One fragile point is known: `tools/browser/build.py` recovers measure names from
-  pretty-printed expressions by regular expressions (`rt-process.md` Section 2.2). A change in
+  pretty-printed expressions by regular expressions (R-process Section 2.2). A change in
   Lean's pretty-printer can change rows of the verdict tables without any mathematical change.
 - **Assessment.** A version change on a separate branch of the library is harmless for the
   paper as long as no export is refreshed. It becomes a cost at the next paper milestone
@@ -303,7 +304,7 @@ when it is required by a root package on `v4.36.0` (the probe used a copy with c
 
 - **C1 Visibility.** The library's working repository and its export repository are private; the
   framework repository is public (`FW/HANDOVER.md:19`–`21`; GitHub query in the verification of
-  `rt-process.md`, row D1). Lake obtains a dependency by cloning it, so a public framework that
+  R-process, row D1). Lake obtains a dependency by cloning it, so a public framework that
   requires a private repository cannot be built by anybody without access (`FW/HANDOVER.md:102`–`103`
   records this as open).
 - **C2 Versions.** Section 4.
@@ -322,7 +323,8 @@ when it is required by a root package on `v4.36.0` (the probe used a copy with c
   bibliographies and working notes (`RT/paper_v2/`, `RT/eap_responsibility.tex`, `RT/*.bib`,
   `RT/HANDOVER.md`). Making it public as it is would publish these and its history.
 - **C6 The paper.** Its code references must not be refreshed by this project
-  (plan l. 1542–1544), and the public repository must not point to the export that the paper refers to (private report `rt-process.md`, Sections 1.4 and 5).
+  (plan l. 1542–1544), and the public repository must not point to the export that the paper refers
+  to (R-process, Sections 1.4 and 5).
 - **C7 Build weight.** Lake compiles the modules of a library only when a target imports them
   (general behaviour of Lake; not tested here). Entry points are light: `Responsibility.RF` has
   closure 6, `Responsibility.Axioms.Axioms` 10, `Responsibility.Results.Convention` 11; the main
@@ -338,10 +340,10 @@ when it is required by a root package on `v4.36.0` (the probe used a copy with c
 | | Option | Change to the library's Lean files | Can outsiders build the framework? | Copies of the code | Remarks |
 |---|---|---|---|---|---|
 | A | Lake dependency on the private working repository at a fixed commit (plan item 24 as written) | none | no | 1 | fails C1. **Not established:** whether Lake can build the rest of a project when one required package cannot be fetched (guess: no) |
-| B | Lake dependency on a **new public export** of the library: its Lean sources, a `lakefile.toml` with the framework's pins, the licence; generated by script from a fixed commit of the working repository; required at a fixed commit | none (pin files only) | yes | 1 live, 1 generated | realises plan item 24. Needs a further public repository and the user's decision to publish the sources now. The library has an export script that can serve as a model (`rt-process.md` Section 1.8); the existing export itself is never used |
+| B | Lake dependency on a **new public export** of the library: its Lean sources, a `lakefile.toml` with the framework's pins, the licence; generated by script from a fixed commit of the working repository; required at a fixed commit | none (pin files only) | yes | 1 live, 1 generated | realises plan item 24. Needs a further public repository and the user's decision to publish the sources now. The library has an export script that can serve as a model (R-process Section 1.8); the existing export itself is never used |
 | C | **Read-only copy** inside the framework repository: directory `Responsibility/` and all module names unchanged, as a second `lean_lib` that is not a default target; refreshed only by a script; source commit recorded; `LICENSE` and `NOTICE` | none, not even import lines | yes | 1 live, 1 copy in the public history | realises plan item 26 without its import changes. Adds up to 125,000 lines (or only the closure in use) to the public history for good; the same decision to publish; a rule "the copy is never edited by hand". Options can be set per library (`leanOptions`, `allowNonModules`; `LeanLibConfig` extends `LeanConfig`, `TC/src/lean/lake/Lake/Config/LeanLibConfig.lean:21`) |
 | D | Code moved into the framework's module hierarchy (plan item 26 as written, e.g. under `SafeAgents/`) | module names change, hence the import lines of 339 files and every cited path; the generated files `LiftK*.lean` lose their generators | yes | 2 diverging | nothing is gained over C |
-| E | Conversion of the library to the module system (on top of B or C) | all 343 files; **guess:** it also changes what importers see, and it moves every cited line unless `module` is put on an existing line | — | — | removes C3. Far more than "only import lines"; a decision for the library, not for this project. `rt-process.md` (verification, missed point 2) |
+| E | Conversion of the library to the module system (on top of B or C) | all 343 files; **guess:** it also changes what importers see, and it moves every cited line unless `module` is put on an existing line | — | — | removes C3. Far more than "only import lines"; a decision for the library, not for this project. R-process (verification, missed point 2) |
 | F | Wait: no file of the public repository imports the library until publication is allowed | none | yes | 1 | no risk; trial task 2.3 and Stage 4 are the first that need the library (plan l. 1232–1234, 1306–1312); Stages 1 and 3 do not |
 
 ### 5.3 Recommendation (proposals)
@@ -466,14 +468,14 @@ nodes) **and which are closed by a behaviour model** (their moves become chance 
 | | Obstacle | Evidence | Handling |
 |---|---|---|---|
 | E1 | **Action sets are tied to labels.** The action type depends on the label only; the plan gives availability per event type and state | `Tree.lean:109`, `:133`; plan l. 1775; H&H require A_v = A_v′ for v ∼ v′ (`RT/eap_responsibility.tex:354`–`356`) | a named predicate on the finite model, "availability is determined by (owner, information state)", as a hypothesis of the view |
-| E2 | **No label twice on a path.** `WF` fails if a player moves twice with the same information state in one history; the plan allows forgetful information maps and names perfect recall where `WF` needs only this weaker condition | `Tree.lean:231`; plan l. 286–287, 740–741, 1311–1312 | a named predicate, hypothesis of the view. Perfect recall of the owner implies it (derivation by the checker of `rt-core.md`; no library lemma states it) |
+| E2 | **No label twice on a path.** `WF` fails if a player moves twice with the same information state in one history; the plan allows forgetful information maps and names perfect recall where `WF` needs only this weaker condition | `Tree.lean:231`; plan l. 286–287, 740–741, 1311–1312 | a named predicate, hypothesis of the view. Perfect recall of the owner implies it (derivation by the checker of R-core; no library lemma states it) |
 | E3 | **Action sets are never empty, and `act` is total** on the label type, also for labels that never occur | `Tree.lean:86`, `:104` | restrict the label type to labels that occur, or give a default shape |
 | E4 | **Enumerations.** Children are indexed by shapes in a fixed order, and `Sig` needs a list of all labels. From `Fintype` or `Finset` data alone the bijections to `Fin n` are noncomputable in Mathlib `v4.36.0`. **Guess:** unfolded examples can then not be evaluated by the kernel (not tested) | `Tree.lean:68`, `:101`–`102`; `Mathlib/Data/Fintype/EquivFin.lean:79`; `Mathlib/Data/Finset/Dedup.lean:169` | the finite layer carries explicit enumerations (lists, `FinEnum`, or linear orders) of states, labels, actions and supports; record under L2 and L3 |
 | E5 | **The order of branches and the label names are encoding choices** | plan rule 3 (l. 1435–1437) | per measure: (Reindex) (`Axioms/Axioms.lean:78`), `RF.IsoInv` (`R/TIsoBase.lean:139`); e.g. `eodpsuw_t_Reindex` (`R/WeightedInv.lean:638`), `clbodm_IsoInv` to `odrsuw_IsoInv` (`R/TreeIso.lean:855`–`873`) |
 | E6 | **Universes.** The library is in `Type`; Appendix A uses `Type*` | `Tree.lean:40`, `:98`, `:131`; plan l. 1766–1774 | only `K` must itself be in `Type`; other types could be replaced by equivalent `Fin n` types at the price of an encoding (correction by the checker). Simplest: finite layer in `Type`, or the view stated for `Type`; record under L2 |
 | E7 | **Decidability.** Labels and agents need decidable equality, `ε` a decision procedure; Appendix A has no such instances | `Tree.lean:99`; `RF.lean:75`–`76` | add the instances to the view's hypotheses |
 | E8 | **Kinds of movers.** Decision, ambiguity and chance are different constructors; Appendix A has one type of movers. The user has since decided that the ambiguity agent of the finite layer is an ordinary mover with finitely many actions, each selecting one distribution | plan l. 1769–1771; `FW/HANDOVER.md:59`–`60` | the finite model needs a field that tells players, chance and the ambiguity agent apart |
-| E9 | **Resolutions per node or per state.** `Res` chooses per history. In the framework the ambiguity agent acts through an information map on states. If two histories reach the same state, the tree has more resolutions than the model, and nested minima and maxima can differ (an example by the checker of `rt-results.md`, row D7; reasoning, no Lean witness) | `Tree.lean:274`–`278`; plan l. 281–285, 438–439 | to decide in Stage 2: history-dependent resolutions in the responsibility metrics, or an information map of the ambiguity agent that separates histories, or an agreement proof for the measure in use |
+| E9 | **Resolutions per node or per state.** `Res` chooses per history. In the framework the ambiguity agent acts through an information map on states. If two histories reach the same state, the tree has more resolutions than the model, and nested minima and maxima can differ (an example found by reasoning in Stage 0; since 25 December 2026 there is a Lean witness for likelihoods, `not_PerDrawAttains` in `Trial/Resp/UnfoldPerState.lean`) | `Tree.lean:274`–`278`; plan l. 281–285, 438–439 | to decide in Stage 2: history-dependent resolutions in the responsibility metrics, or an information map of the ambiguity agent that separates histories, or an agreement proof for the measure in use |
 | E10 | **Pure strategies only; the others are quantified.** The plan makes behavioural strategies primitive and speaks of varying one agent "while the rest stays fixed" | plan l. 278–280, 975–977 | the opened/closed input of 6.2. Closing an outsider by a behaviour model changes the degrees: (OCMci) (`R/OCM.lean:106`) holds for `clbodm` (`R/OCM.lean:415`–`420`) and fails over every ordered field for the other measures examined (`R/OCMVerdicts.lean:256`–`278`), so the worst case over an outsider's pure actions is not an upper bound for a randomising outsider |
 | E11 | **Only event probabilities.** No distribution type. Path weights exist outside the core: `Path.prob`, `Path.reachP` (`R/Weighted.lean:43`, `:51`), `wlike` (`R/ForwardF.lean:53`), `GTree.play` (`R/CalbSeq.lean:831`) | Section 3.1 | state "same path law" (Stage 4.1) as item 7 of 6.2 |
 | E12 | **Successors of probability zero change values.** (IZP) fails for the main measure `eodpsuw_t` over ℚ and over every ordered field; it holds for `odrsuw` and `eodpsuw` | `R/WeightedFail.lean:285`; `R/LiftK.lean:2672`; `R/GapsA1.lean:456`, `:463` | follow the library's convention: list successors of positive probability only and prove `GTree.PosProb`. L1 then needs a computable support |
@@ -505,7 +507,7 @@ is a proposal for plan question 7 (l. 1672); the user chooses.
 | 8 | `odrsuw_OIM`, `eodpsuw_t_OIM` (`R/OIM.lean:599`, `:609`) | splitting an information set of an agent outside the group never lowers the group's backward responsibility | both trees `WF`; a label merge that spares the group's labels | 128 | a one-sided bound under refinement of others' information (Stage 6.4); see E18 for the measures where it fails |
 | 9 | `no_GSM_NSR` (`R/GSMlimit.lean:132`); `GA_diffusion` (`R/Diffusion.lean:79`); `GA_diffusion_throw` (`R/ClaimsDDiffusion.lean:44`) | no responsibility function has the listed axioms together; under the listed axioms group additivity forces the value `≤ 0` (respectively `= 0`) for one of two jointly sufficient agents | axioms of the function only | 47 to 99 | they hold for every `RF K`, need no unfolding, and limit what Stage 4 can ask of any responsibility metric |
 
-Further candidates for later stages (facts from the verification of `rt-results.md`):
+Further candidates for later stages (facts from the verification of R-results):
 
 - Stage 6.6 (entities as players): merging two members of a group leaves `clbodm`, `lbods`,
   `odrsuw`, `eodpsuw`, `eodksuw` unchanged but not the atom closures (`eodpsuw_t_not_IGC_K`,
@@ -518,7 +520,7 @@ Further candidates for later stages (facts from the verification of `rt-results.
 **Which measure first** (proposal; the choice sets the import cost). Trial task 2.3: a variant of
 `RF.lean` (closure 6). Stage 4.2: `odrsuw (ownerInfos K)` (closure 24), for which candidates 3, 4,
 7 and 8 exist over `K`; the paper's main measure `eodpsuw_t K` (closure 91, 495 kernel computations
-in its closure according to `rt-results.md`) once a result specific to it is wanted.
+in its closure according to R-results) once a result specific to it is wanted.
 
 ## 8. Tooling worth copying (g)
 
@@ -532,7 +534,7 @@ in its closure according to `rt-results.md`) once a result specific to it is wan
   lines) snapshots the `.olean` files, runs the dump, and writes `out/data/decls.json`,
   `out/data/src.json` and `out/index.html`; repository URL and branch are hard-coded
   (`build.py:29`–`30`). Cost: "one Lean process, ~3-5 min, ~5 GB RAM" (`RT/tools/browser/README.md:39`).
-  The committed output is about 14 MB for 15,325 declarations (`rt-process.md` Section 3.1).
+  The committed output is about 14 MB for 15,325 declarations (R-process Section 3.1).
   The dump also feeds the verdict tables, the dependency graphs and the statistics.
 - **`RT/tools/check_cites.py`** (88 lines) checks `\leanloc{Name}{File}{Line}` and `\lean{Name}` …
   `\leanfile{File}{Line}`. A citation passes if the cited lines contain a declaration keyword
@@ -542,7 +544,7 @@ in its closure according to `rt-results.md`) once a result specific to it is wan
   `lemma`, `def`, `abbrev` or `noncomputable def` (`:9`), ignores namespaces (`:19`–`20`), and exits
   with code 1 if a name is missing (`:23`).
 - Names cited without a location are checked by neither tool (about 1,080 uses of `\lean{` in the
-  appendix sections against about 555 located citations; `rt-process.md`, verification of D5).
+  appendix sections against about 555 located citations; R-process, verification of D5).
 - **`RT/tools/CheckRat.lean`** (52 lines) lists the theorems whose statement mentions ℚ, split
   into kernel computations and others. **`RT/tools/lean_stats.py`** counts files, lines and
   declarations of the imported modules. **`RT/tools/genlift.py`** generates lifted statements from a
@@ -591,18 +593,18 @@ Covered by the plan already: lessons 1 to 8, 10 to 12, 14 to 16 and 19 of `RT/LE
 | H10 | "Checked mechanically" must mean: full names, the declaration's own line, names without location, non-zero exit code | Section 8.1 | 8.1 rule 7, 8.4 rule 19 |
 | H11 | Citation convention: names everywhere, file and line once per document, at the first occurrence | `RT/paper_v2/supplement/CONVENTIONS.md:24` | 8.1 rule 7 |
 | H12 | Only "n/a", with a reason, may remain unproved in a verdict table | `RT/LESSONS_LEAN.md:65`–`66` | 8.1 |
-| H13 | A rename is one scripted batch: an explicit old-to-new table, a dry run, one build, regeneration, the checks, and every reference outside Lean updated in the same pass; historical records are not rewritten | `RT/LESSONS_LEAN.md:99`–`104`; `rt-process.md` Section 1.5 | 8.6 (rule 27 only records renames; plan 9.3 covers batch and build) |
+| H13 | A rename is one scripted batch: an explicit old-to-new table, a dry run, one build, regeneration, the checks, and every reference outside Lean updated in the same pass; historical records are not rewritten | `RT/LESSONS_LEAN.md:99`–`104`; R-process Section 1.5 | 8.6 (rule 27 only records renames; plan 9.3 covers batch and build) |
 | H14 | Before introducing aliases in bulk, check how the pretty-printer and the browser show them; keep aliases definitionally equal | `RT/HANDOVER.md:383`–`385` | 8.6, item 25 |
 | H15 | Never open the namespace `Responsibility` at file level; use qualified names | Section 2 | 8.6 |
 | H16 | Import single modules of the library, never its root file | Sections 2 and 5 | 8.6, item 24 |
 | H17 | Framework files that import the library are ordinary (non-module) files in a Lake library of their own | Section 5 | 8.6, L8 |
 | H18 | The library is reused as a unit with unchanged module names; a copy is never edited by hand and records its source commit | Section 5 | 8.6, item 26 |
-| H19 | The public repository refers only to public artefacts of the library | private report `rt-process.md` Section 5 | 8.6 |
+| H19 | The public repository refers only to public artefacts of the library | R-process Section 5 | 8.6 |
 | H20 | `LICENSE` in the framework repository now; `NOTICE` when third-party code is copied. Neither exists yet (`git ls-files`), although Apache 2.0 is declared (`FW/HANDOVER.md:50`) | plan task 0.7 (l. 1176–1178) lists neither | 8.5, task 0.7 |
 | H21 | A short `CLAUDE.md` in the framework repository that points to plan Section 8 and to `HANDOVER.md`. The lessons file is meant to be copied "into the next project's `CLAUDE.md`"; the framework has none | `RT/LESSONS_LEAN.md:3`–`4`; `git ls-files` | task 0.7 |
 | H22 | Apply only theorems of the library that are stated for `K`; "generic field" describes its definitions and about 70 % of its theorems | Section 3.1 | Stage 4.2 |
 | H23 | The monthly upgrade cadence binds the framework; the library follows on an upgrade branch and moves its paper branch only at paper milestones. Write an upgrade procedure; the library has none | Section 4.4 | 8.2, rule 13a |
-| H24 | Replace "frozen exports (see its `HANDOVER.md`)" (plan l. 1542–1544): that file has neither the term nor a rule against refreshing. List the protected objects and the prohibitions instead | private report `rt-process.md` Sections 1.4 and 1.7 | 8.6 |
+| H24 | Replace "frozen exports (see its `HANDOVER.md`)" (plan l. 1542–1544): that file has neither the term nor a rule against refreshing. List the protected objects and the prohibitions instead | R-process Sections 1.4 and 1.7 | 8.6 |
 | H25 | Propositions are the reference and Boolean checkers get an agreement lemma (plan rule 2); cite `GTree.WF` with the `wf_*_iff` lemmas, not `GTree.wfB`, as the model | Section 3.1 | 3.2, L1, L7, Appendix A |
 | H26 | Paper-related lessons not yet in the plan: contents of a supplement (repository section; one positive and one negative worked example with code and dependency graph; axioms with a source tag); figures (line styles encode real differences, no red–green contrasts, precise legend); anonymised submissions | `RT/LESSONS_LEAN.md:68`–`87`, `:105`–`112` | 8.4, rule 20 |
 | H27 | The Lean pitfalls collected in the library (for example: `decide` fails with free variables; `decide +kernel` for rational arithmetic) | `RT/HANDOVER.md:969`–`981` | a file in `notes/` |
@@ -634,7 +636,7 @@ Not established in Stage 0 (to test or to look up):
 6. Whether the archived snapshot of the library is published (C9).
 7. For which measures per-history and per-state resolutions give the same values (E9).
 8. Whether any measure other than `clbodm` depends on the order of unobserved moves; a hand
-   computation by the checker of `rt-core.md` says `lbods` does (not a Lean theorem).
+   computation by the checker of R-core says `lbods` does (not a Lean theorem).
 
 ## Appendix. Corrections to `plan.md` that follow from this note
 
@@ -642,20 +644,20 @@ Identifiers refer to the discrepancy tables of the three reports.
 
 | Plan place | Correction | Report id |
 |---|---|---|
-| 5.7 (l. 739–743); 8.6 (l. 1556–1558); Stage 4.1–4.2 | the unfolding exists, and the library's theorems apply, only under E1 and E2; say that `WF` needs "no label twice on a path", not perfect recall | rt-core-D1, D10; rt-results-D3, D4 |
-| Stage 4.1 (l. 1306–1309) | "same path law, outcomes and information structure" does not determine the degrees; add the conventions of E12 and E13 and the opened/closed input (E10); state correctness as in 6.2, item 7 | rt-core-D2, D3 |
-| Stage 4.4 (l. 1314–1315); overview row 4 (l. 1098) | not "every metric" (E17) | rt-results-D1 |
-| 5.2 (l. 513–515); decision 9; Stage 4.7 | wording of group information (E14) | rt-core-D4; rt-results-D6 |
-| 4.3 (l. 281–285); 5.1; Appendix A (l. 1769–1775) | kinds of movers; resolutions per history or per state (E8, E9) | rt-core-D5; rt-results-D7 |
-| L2, L3; Appendix A (l. 1766–1775) | universes, enumerations, decidability (E4, E6, E7) | rt-core-D6, D7; rt-results-D2, D12 |
-| 5.4 (l. 621–623); 5.7 (l. 743–744); Stage 6.4 | brackets bound likelihoods, not degrees (E18) | rt-results-D8 |
-| 8.6 (l. 1553–1555); principle 5 | what "generic-field set-up and transfer lemmas" can be reused (Section 3.2) | rt-core-D8; rt-results-D5 |
-| 3.1 table (l. 126) | the library's definitions are generic; about 70 % of its theorems are | rt-results-D9 |
-| 3.2 (l. 141–142); L1; L7; Appendix A (l. 1764–1765) | cite `GTree.WF`; rule 2 (H25) | rt-core-D11 |
-| 8.6 items 24 and 26; L8 (l. 1047–1053); 7.3 (l. 1125); question 3 | the options of Section 5.2; module system; package name `responsibility` | rt-process-D1, D6; rt-core-D14 |
-| 8.6 first constraint (l. 1537–1544) | one paper, not "papers"; "frozen exports" (H24); the library's own rules are partly out of date (Section 4.2, item 7) | rt-process-D2, D4, D13 |
-| 8.2 rule 13a (l. 1474–1481); task 0.2 (l. 1156–1157) | cadence and wording (Section 4.4) | rt-process-D3, D9 |
-| 8.1 rule 7; 8.4 rules 18 and 19; 9.1 | what the mechanical checks must do; committed browser data (Section 8) | rt-process-D5, D10, D12 |
-| Section 8 as a whole; task 0.7 (l. 1176–1178) | rules H1 to H27; `LICENSE`, `NOTICE`, `CLAUDE.md` | rt-process-D8, D14 |
-| Stage 0.3 list (l. 1160–1162) | add `RF.lean`, `Examples/`, `PRIMA/` | rt-results-D11 |
-| 4.2, 4.4, 5.4 | words and letters with two meanings (E21) | rt-core-D9, D12, D13 |
+| 5.7 (l. 739–743); 8.6 (l. 1556–1558); Stage 4.1–4.2 | the unfolding exists, and the library's theorems apply, only under E1 and E2; say that `WF` needs "no label twice on a path", not perfect recall | R-core-D1, D10; R-results-D3, D4 |
+| Stage 4.1 (l. 1306–1309) | "same path law, outcomes and information structure" does not determine the degrees; add the conventions of E12 and E13 and the opened/closed input (E10); state correctness as in 6.2, item 7 | R-core-D2, D3 |
+| Stage 4.4 (l. 1314–1315); overview row 4 (l. 1098) | not "every metric" (E17) | R-results-D1 |
+| 5.2 (l. 513–515); decision 9; Stage 4.7 | wording of group information (E14) | R-core-D4; R-results-D6 |
+| 4.3 (l. 281–285); 5.1; Appendix A (l. 1769–1775) | kinds of movers; resolutions per history or per state (E8, E9) | R-core-D5; R-results-D7 |
+| L2, L3; Appendix A (l. 1766–1775) | universes, enumerations, decidability (E4, E6, E7) | R-core-D6, D7; R-results-D2, D12 |
+| 5.4 (l. 621–623); 5.7 (l. 743–744); Stage 6.4 | brackets bound likelihoods, not degrees (E18) | R-results-D8 |
+| 8.6 (l. 1553–1555); principle 5 | what "generic-field set-up and transfer lemmas" can be reused (Section 3.2) | R-core-D8; R-results-D5 |
+| 3.1 table (l. 126) | the library's definitions are generic; about 70 % of its theorems are | R-results-D9 |
+| 3.2 (l. 141–142); L1; L7; Appendix A (l. 1764–1765) | cite `GTree.WF`; rule 2 (H25) | R-core-D11 |
+| 8.6 items 24 and 26; L8 (l. 1047–1053); 7.3 (l. 1125); question 3 | the options of Section 5.2; module system; package name `responsibility` | R-process-D1, D6; R-core-D14 |
+| 8.6 first constraint (l. 1537–1544) | one paper, not "papers"; "frozen exports" (H24); the library's own rules are partly out of date (Section 4.2, item 7) | R-process-D2, D4, D13 |
+| 8.2 rule 13a (l. 1474–1481); task 0.2 (l. 1156–1157) | cadence and wording (Section 4.4) | R-process-D3, D9 |
+| 8.1 rule 7; 8.4 rules 18 and 19; 9.1 | what the mechanical checks must do; committed browser data (Section 8) | R-process-D5, D10, D12 |
+| Section 8 as a whole; task 0.7 (l. 1176–1178) | rules H1 to H27; `LICENSE`, `NOTICE`, `CLAUDE.md` | R-process-D8, D14 |
+| Stage 0.3 list (l. 1160–1162) | add `RF.lean`, `Examples/`, `PRIMA/` | R-results-D11 |
+| 4.2, 4.4, 5.4 | words and letters with two meanings (E21) | R-core-D9, D12, D13 |

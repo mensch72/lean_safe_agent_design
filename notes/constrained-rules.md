@@ -14,7 +14,8 @@ power `L`" holds it back. The rule compares the long-term power after an action 
 long-term power at the present state. But `L(s)` depends on how the robot chooses at `s`: the
 capabilities at `s` do, and so does the law of the next state. So the rule is an equation at `s`,
 although the model is acyclic. (The robot's policy at later states is not concerned: the long-term
-power there does not read the choice at `s`, `paperLP_local` **[Lean]**.)
+power there does not read the choice at `s`; for the paper's metric with `ρ = 1` this is
+`paperLP_local` **[Lean]**.)
 
 There are several ways to deal with this. Each is a *version of the reference*.
 
@@ -29,7 +30,9 @@ There are several ways to deal with this. Each is a *version of the reference*.
   `π(a) ∝ exp(w β_A q a − B max(0, t − ℓ a) + (1 − w) β_P ℓ a)`, with the target
   `t = min(r, S)`, `S` a soft maximum of `ℓ`, the weight of assistance
   `w = min(1, max(0, (r − L_crit)/h))` and the penalty `B = β_L m₀ / max(r − L_crit, m_min)`.
-  Written in the changes `ℓ a − r` it is the formula of ruling 90 (`rule90_eq_rule` **[Lean]**).
+  Here `m₀` is a fixed number, in the place of the margin at the start state in ruling 90. With
+  this change the family, written in the changes `ℓ a − r`, is the formula of ruling 90
+  (`rule90_eq_rule` **[Lean]**).
 * **The versions** (`ReferenceVersions.lean`):
 
 | version | the reference `r` |
@@ -60,7 +63,8 @@ first summand, the present term, depends on the choice in a way that is not line
 
 * **The equation has a solution** wherever `Λ` is continuous (`own_exists`); the set of solutions is
   compact, so there are a greatest and a least one (`ownGreatest_exists`, `ownLeast_exists`). With
-  the paper's metric this holds in every model of the Round domain (`round_own_exists`). **[Lean]**
+  the paper's metric with `ρ = 1` a solution exists at every state that is not terminal, in every
+  model of the Round domain (`round_own_exists`). **[Lean]**
 * **A hard constraint can have no solution.** Read "no decline" without softness: the robot uses
   exactly the actions that do not fall below `Λ(π)`, or are best (`HardOwn`). There is a linear `Λ`
   on two actions for which no law `π` does this, whatever the weights of the allowed actions
@@ -105,7 +109,7 @@ type with two different actions.
 | (K2) determined | no | yes | yes | yes | yes | yes | yes |
 | (K3) independent of the choice at `s` | no | no | no | yes | yes | yes | yes |
 | (K4) true level | yes | yes | yes | no | no | no | no |
-| (K5) reads later states only | no | no | no | no | yes | yes | yes |
+| (K5) reads only later states and a level set earlier | no | no | no | no | yes | yes | yes |
 | (K6) continuous | no | no | no | yes | yes | yes | yes |
 | (K7) only assistance counts without a decline, used | yes | yes | yes | yes | yes¹ | yes² | yes |
 | (K7), actual | yes | yes | yes | no | no | no | no |
@@ -120,7 +124,8 @@ type with two different actions.
 | (K14) copies | no | no | no | no | no | no | no |
 
 ¹ With two or more actions some action always lies below the soft maximum, so (K7) holds only
-emptily (`softMaxRef_K7_empty`): the rule trades assistance against long-term power everywhere.
+emptily (`softMaxRef_K7_empty`): wherever assistance counts, the rule trades it against long-term
+power.
 ² (K7) speaks only of menus on which all levels are equal (`softMeanRef_K7_only`).
 
 The theorems are `own_meets`, `ownGreatest_meets`, … and `own_fails`, `ownGreatest_fails`, …
@@ -129,7 +134,8 @@ The theorems are `own_meets`, `ownGreatest_meets`, … and `own_fails`, `ownGrea
   other assistance values a further solution above `L_crit` can arise beside it. Then the greatest
   solution moves to where assistance counts, and the least one stays (`ownGreatest_not_K9`).
 * The exchange rate in (K10): up to the height `M` above `L_crit` at most
-  `β_A max(M, m_min)/(β_L m₀)` bits of shortfall per unit of assistance (`family_K10_used`).
+  `β_A max(M, m_min)/(β_L m₀)` bits of shortfall per unit of assistance (this number is in the
+  proof of `family_K10_used`; the statement says that there is such a rate).
 
 ## 7. Axioms that exclude each other
 
@@ -138,10 +144,11 @@ The theorems are `own_meets`, `ownGreatest_meets`, … and `own_fails`, `ownGrea
   family). In the family this forces `Λ` to be constant on all laws on the menu, at every choice
   point with a reference above `L_crit` (`present_const_of_K3_K4`). So no version meets (K1), (K3)
   and (K4) if there are two actions (`not_K1_K3_K4`). **[Lean]**
-* **(K4) with (K5)**: no version of the family meets both and (K1) (`not_K1_K4_K5`). **[Lean]**
+* **(K4) with (K5)**: no version of the family meets both and (K1), if there are two actions
+  (`not_K1_K4_K5`). **[Lean]**
 * **(K4) with (K6)**: a true level and a continuous selection exclude each other for every version
-  of the family (`not_K4_K6`). **[Lean]** So the jumps of the own version cannot be removed by a
-  clever choice among its solutions.
+  of the family, if there are two actions (`not_K4_K6`). **[Lean]** So the jumps of the own
+  version cannot be removed by a clever choice among its solutions.
 * **(K14)** fails for every version of the family that is defined, if there are three actions
   (`family_not_K14`). **[Lean]**
 
@@ -156,7 +163,8 @@ The theorems are `own_meets`, `ownGreatest_meets`, … and `own_fails`, `ownGrea
 * **[open]** Characterisations: which axioms force the exponential form with a separate shortfall
   term, and which axioms on a reference force each version.
 * **[open]** The remaining parts of ruling 90 (c): strict priority of long-term power against
-  continuity, and the bound of the total decline.
+  continuity, that the trade does not bring long-term power down to `L_crit`, and the bound of
+  the total decline.
 * **[open]** Whether the own version has exactly three solutions in the two examples; only "at
   least three" is proved.
 * The paper's metric is treated for `ρ = 1`. For another `ρ` the recursion of `2^(−L)` is not

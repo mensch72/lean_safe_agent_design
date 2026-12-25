@@ -300,6 +300,8 @@ import Trial.Power.TrajCountRoundPower
 import Trial.Power.TrajCountSmallTrees
 import Trial.Power.TrajCountTree
 import Trial.Power.TrajCountTreeModel
+import Trial.Power.WeightedLives
+import Trial.Power.WeightedLivesOrder
 import Trial.Power.WholeAggCore
 import Trial.Power.WholeAggForm
 import Trial.Power.WholeAggHier

@@ -2767,13 +2767,14 @@ that cite them were recorded with the batch of 9 and 10 December 2026 (Section 1
    on the tuple of their information states, which may be correlated (`InfoPolicy`; Sections 4.3 and
    5.2; `notes/model-design.md`, Section 3.2).
 
-   Open (question C8; register DR-12): the responsibility library, which has pure profiles only,
-   gives the present answer to "still to check". When a decision node of an agent outside the
+   Question C8 (register DR-12), answered with its working default (see "Checked" above): the
+   responsibility library, which has pure profiles only, gives the answer to "still to check". When
+   a decision node of an agent outside the
    assessed group is replaced by a chance node with positive probabilities, the group's backward
    responsibility never rises under strict causation (variant 0 of Heitzig and Hiller), and it can
    rise under every other measure examined, over every ordered field (for example from 1/2 to 3/4).
    The alternatives are to take this as the answer, or to ask for measures with mixed scenarios,
-   which would be new theory for that library (task 4.8); the working default is the first.
+   which would be new theory for that library (task 4.8); the working default, the first, is used.
 4. **Beliefs of AI players in the finite layer** (decided). Exact beliefs; a finite set of priors
    chosen by an initial chance or ambiguity move; memory represented by the observation history or
    by the finite set of reachable beliefs; finite-state controllers only as approximations; under
@@ -5202,8 +5203,10 @@ user's choice among the candidates. Until then a formula appears here only as a 
   on hierarchies meets the list exactly if it is that metric for exactly one choice of its six
   numbers (`metricAxiomsUnit_iff_unique`, `Trial/Power/WholeMetric*.lean`); ρ = 1 comes out. Within
   the count, the aggregate and long-term power each axiom is independent of the others, and none of the
-  31 axioms can be left out of the complete list (`WholeMetric.exists_onlyBreaks`). Left: the reading
-  of SemiMarkov models as hierarchies.
+  31 axioms can be left out of the complete list (`WholeMetric.exists_onlyBreaks`). Which human
+  lives which life does not matter, the numbers of humans of the players included
+  (`MetricAxiomsUnit.lives`, `Trial/Power/WeightedLives*.lean`). Left: the reading of SemiMarkov
+  models as hierarchies; long-term power `∞` at the edge; births and deaths.
 
 *Checkpoint 3.* Phase A: the Round domain, the abstract objects, the operations and the paper's
 axioms in the library, as reviewed at Checkpoint 2; the necessity results for the levels GAC, IP and
@@ -5276,8 +5279,9 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   movers, a profile for the closed movers, the start state) and states the first two results under
   the well-formedness of the model, the condition that the profile is a policy and the label
   condition: the output satisfies `GTree.WF` (`TreeViewWF`), and every leaf is a history from x₀
-  (`TreeViewLeaves`). Both are to be proved in the trial file of task 2.3 (Open (Stage 2, trial of
-  task 2.3)). This task adds the correctness of likelihoods and reach probabilities; for the latter
+  (`TreeViewLeaves`). Both are proved in the trial (`treeView_wf`, `treeView_leaves`,
+  `Trial/Resp/Unfold.lean`). This task adds the correctness of likelihoods and reach
+  probabilities; for the latter
   the core defines the probability of a history prefix under the path law (L14).
   Done in the trial (25 December 2026; the definitions for review): the likelihoods agree with the
   closed model (`like_treeView`, and `range_like_treeView` for the resolutions of ambiguity), and so
@@ -5306,7 +5310,9 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   the implication between them (at the agent's decision points, which the compiled sketch states;
   at all histories), and each statement uses the weakest that suffices (default; question D8).
   Done in the trial (24 December 2026): `Trial/Resp/Recall.lean`, `RecallCheck.lean`, the
-  definitions for review.
+  definitions for review. The complete information that the library's theorems use also fixes the
+  chance draw of the move (`CompleteInformationAtDraws`, `Trial/Resp/ApplyRecall.lean`); the
+  history alone is not enough for them (`not_CompleteInformationCounts`).
 - 4.4 Invariance of the waypoint chain, and of the linear metrics, under reordering hidden sub-moves
   within an event. The statement gives the correspondence of policy profiles explicitly, at the
   level of the waypoint chain (one composed kernel per event), and has a time box; the bridge to
@@ -5348,8 +5354,9 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   as an instance of the linear core, as the pair (R_e, R_0) with R_0 = |G(s)|; and the worst-path
   product M(s), a recursion with minima and products, as a second instance that is not linear. R_e
   is not the steerability: the link to prove is the note's Proposition 3(a)–(e), by which S_r(s) is
-  bounded below through R_e. Hypotheses of (B): layering (the rank falls by one per round, and a
-  state is terminal iff its rank is 0), with the horizon shifted by one, because the note's robot
+  bounded below through R_e. Hypotheses of (B): layering (a layer function falls by one per round,
+  and a state is terminal iff its layer is 0; the core's rank falls at every sub-move and cannot
+  serve), with the horizon shifted by one, because the note's robot
   also acts in terminal states (default; question C13). Capabilities are defined for a given
   goal-conditioned policy of the overseer (linear per goal, as in decision 6) and, separately, as
   optimal values. Theorems on the optimal values assume that the overseer's information map
@@ -5361,7 +5368,8 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   j-th event, delimited by the waypoints that trajectory goals use; the cells cʲ partition the
   robot's whole behaviour within one event (the tuple of its moves in that event, possibly empty),
   and the automaton reads a whole event before it consumes a cell. On forms with one robot move per
-  event the definition agrees with the one by single actions (`OneRobotMovePerEvent` is then a
+  event, if every move into a terminal state is a waypoint move (a condition found in the trial, see
+  below), the definition agrees with the one by single actions (`OneRobotMovePerEvent` is then a
   hypothesis of the agreement, not of the definition); for prevention goals this replaces the fixed
   partition of single actions of question D18.
   Open (question C11; register ST-2): equation (11) of the note is the probability of the goal only
@@ -5383,11 +5391,14 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   (`Trial/Steer/Strategic*.lean`); in setting (B) Proposition 3(a) to (e), equation (11) as the
   exact capability under the hypothesis above (`capExact_eq_capNote`), the agreement with the image
   in the core and the attainment of the optimum (`Trial/Steer/Sequential*.lean`). F is
-  characterised by six axioms over all reals (`fleet_iff`). Of the scope of rulings 51 and 52,
+  characterised by six axioms over all reals, up to a positive factor (`fleetSumForm_iff`; with the
+  unit fixed `fleet_iff`). Of the scope of rulings 51 and 52,
   Propositions 4, 5, 6, 8(b), 8(c), 9(b), 9(c), Observation 1 and Remark 1 are proved too
-  (`Trial/Steer/Strategic*.lean`; `notes/steerability.md`, end), and so are Propositions 1, 14 and
-  15 in both directions, the independence of the six axioms of F, and the forms for values at most 0
-  (F⁰ and the plain sum). The goals of ruling 52, read event by event, with their automaton, optimum
+  (`Trial/Steer/Strategic*.lean`; `notes/steerability.md`, end, with the repairs), and so are
+  Propositions 1, 15 and, with (sP8) up to a constant only, 14 in both directions, the independence
+  of the six axioms of F, and the forms for values at most 0 (F⁰ and the plain sum), with (sP4′) in
+  place of (sP4), since the six axioms do not fix F there. The goals of ruling 52, read event by
+  event, with their automaton, optimum
   and Proposition 3, are in `Trial/Steer/Event*.lean`. They agree with the goals by single actions on
   forms with one robot move per event if every move into a terminal state is a waypoint move, and
   not without this condition (`not_agreeAllForms`). With this the task is done in the scope of
@@ -5398,9 +5409,11 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
   which fail the decision part of its axiom (IAT) on moving ambiguity forward, and not for ambiguity
   that can react to the group's choice.
   State (25 December 2026): done in the trial (`Trial/Ambiguity/`; `notes/ambiguity.md`). For a
-  quantity that is linear in the path law the least value over all resolutions is the recursion with
-  a minimum at each state. The reduction to one hidden choice at the start keeps every metric that is
-  a function of the path law, for sure choices; for linear ones random choices give nothing more. No
+  quantity that is collected move by move (a contribution of each move, and a factor ≥ 0 for what
+  comes after it) the least value over all resolutions is the recursion with a minimum at each
+  state. The reduction to one hidden choice at the start keeps every metric that is
+  a function of the path law, for sure choices; for those that are linear in it random choices give
+  nothing more. No
   policy need be best against ambiguity from all states, and for metrics that count many goals the
   worst case has three versions with different values (examples over ℚ). For responsibility two
   examples show what changes: the variants 0 and 1 if an ambiguity is moved before a choice, variant
@@ -5435,9 +5448,9 @@ question A1, 3 December 2026; register DR-2); the rules for importing it are in 
 *Checkpoint 4.* Tasks 4.1, 4.2, 4.4 and 4.5 done, task 4.4 for the waypoint chain and the linear
 metrics only, and task 4.5 in the scope chosen under question C16; a claims audit; a checkpoint
 note. Bridge theorems are cross-checks and not criteria (question A2, answered).
-*State (25 December 2026; `checkpoints/CHECKPOINT-4.md`, a draft):* the four tasks are proved in the
+*State (25 December 2026; `checkpoints/CHECKPOINT-4.md`):* reached. The four tasks are proved in the
 trial, task 4.2 for the variants 0 to 4 only, and task 4.4 for the linear metrics that read the
-model at its waypoints only (for all linear metrics the claim is false); the claims audit is left.
+model at its waypoints only (for all linear metrics the claim is false); the claims audit is done.
 
 #### Stage 5: beliefs, assistance games and world-model updating
 

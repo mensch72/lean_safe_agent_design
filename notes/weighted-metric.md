@@ -165,6 +165,33 @@ chance before and after a wait are those of Kreps and Porteus (1978) on the time
 uncertainty is resolved. The proof holds for waits in any ordered commutative monoid with a positive
 element, so for real waits and for ticks.
 
+### 6.1 Which human lives which life
+
+A player stands for `ω_h` humans, who act as one and fare alike. "It does not matter which human
+lives which life" is about humans, so it has to take these numbers along. Let a *population* be a
+collection of players, each with its number `ω` and with what its humans have: a power, or a whole
+life, that is the course of a power over all situations. How many humans have which `x` is the
+measure `∑ ω_h δ_(x_h)`. **[Lean]** for all of the following (`Trial/Power/WeightedLives.lean`,
+`WeightedLivesOrder.lean`):
+
+* The value of a population depends only on this measure if and only if it meets "split": a player
+  for `a + b` humans counts as two players, for `a` and for `b` humans, who have the same
+  (`axiomHumans_iff_split`). Then a player for `n` humans counts as `n` players for one human each
+  (`player_eq_humans`).
+* The reading that forgets the numbers, "two players may exchange what they have", contradicts split
+  as soon as it matters, for three humans, whether one or two of them have `y` rather than `x`
+  (`not_swapPlayers`). In the weighted metric two players with different powers may exchange them
+  exactly if they stand for the same number of humans (`aggOf_swap_iff`).
+* Every metric that meets the list of axioms has the axiom for whole lives: in two hierarchies with
+  the same course of events, long-term power is the same if the same number of humans lives each
+  life (`MetricAxiomsUnit.lives`). It even has a stronger one: it is enough that in each situation,
+  taken alone, the same number of humans has each power (`MetricAxiomsUnit.moments`).
+* The stronger one tells two orders of aggregation apart. If each life is aggregated over time first
+  and the humans afterwards, `L′ = −(1/ξ) log₂ ∑_h ω_h 2^(−ξ L_h)`, the axiom for whole lives holds
+  for all `ξ, η > 0` (`livesFirst_humans`), the stronger one exactly for `ξ = η`
+  (`livesFirst_at_iff`), where the two orders agree (`livesFirst_eq_momentsFirst`). This is proved
+  for lives over finitely many moments with fixed weights.
+
 ## 7. Beside it
 
 * *Waits that count.* If a wait may be cut in two in the count as well, a wait of length `d` counts
@@ -197,5 +224,8 @@ element, so for real waits and for ticks.
 * Models with recurrence, infinitely many players, laws with infinite support, and models that are
   uncertain among several.
 * An edge after which nothing comes, `2^(−η L) = 0`, that is `L = ∞` there.
+* Births and deaths. On a hierarchy every player counts in every situation, and for the same number
+  of humans. With a rule that says who is counted where, a group that grows or shrinks would have
+  to be split into several players.
 * The robot's rule is not part of the list (`notes/phase-b-decision-rules.md`,
   `notes/constrained-rules.md`).

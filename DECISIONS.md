@@ -1501,6 +1501,10 @@ definitions agree when each cell of single actions is read as the cell of one-mo
 Applied (13 December 2026): `notes/questions.md` (C31); HANDOVER. Plan task 4.5 (14 December
 2026).
 
+Found in task 4.5 (25 December 2026): on forms with one robot move per event the two definitions
+agree if, in addition, every move into a terminal state is a waypoint move
+(`eventCapOpt_eq_prevCapOpt`); without this they can differ (`not_agreeAllForms`).
+
 ### Ruling 53. In an embedded tree each decision is an event by default (questions C33, C6)
 
 Ruled on 13 December 2026. Asked which of four readings of the default of C6 the flag of an

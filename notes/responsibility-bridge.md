@@ -369,7 +369,8 @@ rewrites, is not in this step (Section 8).
 
 ### 3.6 Remark: embed ∘ unfold
 
-For a model G, embedding the view `treeView G opened π x₀` and unfolding again gives the view back
+For a well-formed model G, a policy π and the label condition of question D8, embedding the view
+`treeView G opened π x₀` and unfolding again gives the view back
 up to renaming. This is `roundTrip_renaming` applied to the view, whose hypotheses are
 `treeView_wf`, `treeView_posProb` and `treeView_noUnary`. The model itself is not recovered. Its
 states, event types, durations, waypoint flags, the closed movers' policies and the nodes that the
@@ -574,6 +575,14 @@ Neither question blocks phase 2. Question Q1 affects three statements, which pha
 
 ## 8. What is not in this step
 
+*State on 25 December 2026 (the states of the tasks are in `plan.md`, Stage 4). Of the points below
+these are done: the correctness of the view (Section 10.3); for task 4.6, that resolutions per state
+and per history agree on tree-shaped models (`range_like_treeView_treeShaped`). Open are, among
+others: a view that starts with a chance or ambiguity move; the round trip without the hypotheses
+of question D7; the general transfer of degrees along `Renaming.toChain`; the library's
+`GTree.PerfectGroupRecall` for a view, derived from the model; the exchange of the two moves of
+`Throw` as a theorem.*
+
 Stage 4, tasks 4.1 to 4.8:
 - **Task 4.1.** The correctness of the view: for every pure profile of the opened movers, the
   tree's likelihood (`like`) of every outcome set and its probabilities of reaching each node
@@ -729,8 +738,8 @@ necessary (`roundTrip_needs`) and sufficient. Since 25 December 2026 the theorem
 `roundTrip_renaming` in `EmbedRoundTrip.lean`, and `Embed.lean` has no `sorry` left. The correctness
 of the unfolding for likelihoods and for the probabilities of reaching a node (plan, task 4.1) is
 proved in `Trial/Resp/UnfoldLike.lean`, `UnfoldAttain.lean` and `UnfoldReach.lean`
-(`like_treeView`, `range_like_treeView`, `nodeProb_treeView`). The text below is the state of
-phase 2.*
+(`like_treeView`, `range_like_treeView`, `nodeProb_treeView`), for a well-formed model and a policy,
+with ambiguity resolved per history. The text below is the state of phase 2.*
 
 One statement of `Embed.lean` is `sorry`. It is stated in full.
 
@@ -778,6 +787,10 @@ rock-throwing tree, so it depends on that statement. No other declaration of `Ex
    `player (rtOwner T ag wp l)`.
 10. **Additions.** `roundTrip_wf`, `DmuNeg.rt_Rb_odquws_outcomes`, `toy_treeView_wf_inst`,
     `embed_waypointBeforeEnd_wpOutcomeChild`, `Throw.allPos_v6`.
+11. **Two more differences** (added on 25 December 2026). `mem_occLabels` speaks of the histories
+    from x₀ with at most `rank x₀` moves; in a well-formed model these are all histories from x₀
+    (`rank_endState_add_length`). The pointwise statement of Section 4.1 is written for `Throw`
+    only.
 
 ### 10.5 Choices to revisit (in addition to Section 7.3)
 
@@ -815,6 +828,6 @@ rock-throwing tree, so it depends on that statement. No other declaration of `Ex
    label were missing from `occLabels` would become a leaf at a state that is not terminal. The
    proof shows through `mem_occLabels` that this case does not occur.
 7. On `DmuNeg.T`, which has unary nodes, variant 3 backward for {i, j} agrees between the round
-   trip and the tree at the four outcome positions. For this tree and this measure the
+   trip and the tree at the four outcome positions. For this tree, this group and this measure the
    contraction leaves the outcome degrees unchanged.
 

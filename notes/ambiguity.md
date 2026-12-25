@@ -13,10 +13,11 @@ least value taken for each goal alone or for all goals together?
 
 ## 1. Choices made anew at each state
 
-Fix the policies of all other movers, and let the quantity be **linear in the path law**: each move
+Fix the policies of all other movers, and let the quantity be **collected move by move**: each move
 `m` contributes `c(m)`, and what comes after it counts with the factor `κ(m) ≥ 0`.  This covers the
 discounted probability to reach a goal and the probability of an event at the end.  Its value under
-a policy is the mean of a total of the history (`expect_pathTotal`).  Let
+a policy is the mean of a total of the history (`expect_pathTotal`), so it is linear in the path
+law; not every mean of a function of the history has this form.  Let
 
     v(x) = E over the draw (e, y) at x of   min over a of q(a)    if the ambiguity agent moves at e,
                                             mean over a of q(a)   otherwise,
@@ -30,27 +31,28 @@ makes a sure choice at every state attains it from all states at once (`exists_w
 and if the ambiguity agent observes the state, this is a policy of it in the sense of the model
 (`exists_worst_profile`).
 
-The statement for resolutions that read only the state has one hypothesis more: `c` and `κ` do not
-depend on the state from which a draw of the ambiguity agent came.  The linearity matters: for
-events that are read off the whole history a resolution that depends on the history can do more
-(`not_PerDrawAttains`, task 4.1).
+The three statements on resolutions that read only the state have one hypothesis more: `c` and `κ`
+do not depend on the state from which a draw of the ambiguity agent came.  The form of the quantity
+matters: for events that are read off the whole history, whose probability is linear in the path
+law too, a resolution that depends on the history can do more (`not_PerDrawAttains`, task 4.1).
 
 ## 2. One unknown fact behind everything
 
 Let `F ϑ`, for `ϑ` in a finite list, be models with the same states and information maps and with
 different laws.  One of them is right, and nobody knows which.  The **modified model**
-(`hiddenForm`) has one ambiguity move, at its start: the ambiguity agent chooses `ϑ`, the choice is
-stored in the state, and no information state shows it (`hiddenForm_info`).  It is well formed if
-the models are (`hiddenForm_wf`).
+(`hiddenForm`) has one ambiguity move more, at its start: the ambiguity agent chooses `ϑ`, the
+choice is stored in the state, and no information state of a player shows it (`hiddenForm_info`).
+It is well formed if the models are and the list is non-empty and without repetitions
+(`hiddenForm_wf`).
 
 * **Theorem** (`hidden_pathLaw_sure`).  For a sure choice of `ϑ`, and policies that do not read `ϑ`,
   the path law is that of `F ϑ`, with the first move in front.  So every metric that is a function
   of the path law, linear or not, has the value that it has in `F ϑ`.
 * **Theorem** (`hidden_expect`).  For a random choice, means are the means of the means in the
   models.
-* **Theorem** (`hidden_isLeast`, `hidden_core_isLeast`).  For one linear quantity the least value
-  over all choices, random or not, is the least value over the models.  To know it, evaluate each
-  model once.
+* **Theorem** (`hidden_isLeast`, `hidden_core_isLeast`).  For the mean of one function of the
+  history (any quantity that is linear in the path law) the least value over all choices, random or
+  not, is the least value over the models.  To know it, evaluate each model once.
 
 So no second kind of ambiguity is needed in the core: Section 1 and Section 2 differ in *where* the
 ambiguity moves are.  They are different models with different values, as the next example shows.
@@ -102,8 +104,9 @@ The library has the same distinction for an adversarial robot: at level C a mini
 ## 5. Responsibility
 
 A measure of responsibility compares what was done with what could have been done, position by
-position.  It is not linear in the path law, so Section 2 says nothing about it.  Two pairs of
-models, computed on the tree views of event game forms (`Trial/Ambiguity/ForwardEx.lean`):
+position.  So it is not a function of the path law of one profile, linear or not, and Section 2 says
+nothing about it.  Two pairs of models, computed on the tree views of event game forms
+(`Trial/Ambiguity/ForwardEx.lean`):
 
 **Moving an ambiguity before a choice.**  An agent chooses; after the first action an ambiguity
 decides whether the outcome is undesired.  Now let the ambiguity come first, hidden from the agent.
@@ -134,9 +137,9 @@ example they are 0 and 1 (`versions_differ`).  Both stand side by side.
 ## 7. For decision 5
 
 Decision 5 (ambiguity as moves of an ambiguity agent; ambiguity over trajectories as one hidden move
-at the start) stands the tests of this task for fixed policies.  Two things do not follow from it
-and are part of the definition of a metric: the version of Section 4, and for responsibility the
-place of the ambiguity move (Section 5).
+at the start) stands the tests of this task for fixed policies.  Two things do not follow from it:
+the version of Section 4, which is part of the definition of a metric, and for responsibility the
+place of the ambiguity move, which is part of the model (Section 5).
 
 ## 8. Left open
 

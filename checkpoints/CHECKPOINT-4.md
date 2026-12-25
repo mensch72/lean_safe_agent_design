@@ -1,8 +1,8 @@
 # Checkpoint 4: responsibility, steerability, ambiguity and groups
 
-25 December 2026. *Status: draft. The four tasks that the plan names as criteria are proved in the
-trial, task 4.2 for the variants 0 to 4 only (Section 8); the claims audit is still to do. Tasks 4.6
-and 4.7 are no criteria; they have tested the two decisions that freeze here (Section 5).*
+25 December 2026. *Status: complete. The four tasks that the plan names as criteria are proved in
+the trial, task 4.2 for the variants 0 to 4 only (Section 8); the claims audit is done (Section 9).
+Tasks 4.6 and 4.7 are no criteria; they have tested the two decisions that freeze here (Section 5).*
 
 ## 1. The criteria, one by one
 
@@ -17,7 +17,7 @@ names main ones that are missing there).
 | 4.2, theorems of that library applied to models | met (trial) for the variants 0 to 4, the first step of the plan's default; for the second, the library's working main measure, no theorem is in the trial (question C4, open) | `Trial/Resp/Apply*.lean` |
 | 4.4, hidden moves within an event in any order | met (trial), in models whose events are simultaneous moves of a group, for the chain of waypoints and the linear metrics that read the model at its waypoints only; for all linear metrics the claim is false (Section 3) | `Trial/Models/Reorder*.lean` |
 | 4.5, steerability, in the scope of rulings 51 and 52 | met (trial) | `Trial/Steer/*.lean`; `notes/steerability.md` |
-| A claims audit; this note | **to do**; draft | Section 8 |
+| A claims audit; this note | met | Section 9 |
 
 Beside the criteria: 4.3, recall, is done in the trial (`Trial/Resp/Recall.lean`); so are 4.6,
 ambiguity (`notes/ambiguity.md`), and 4.7, groups (`notes/groups.md`); 4.8, what changes when others
@@ -145,8 +145,6 @@ without comments and docstrings by `scripts/check_doc_only.py`; none was added o
 
 ## 8. What is left
 
-* The claims audit of `notes/steerability.md`, of the parts on Stage 4 in `plan.md` and
-  `notes/questions.md`, and of this note.
 * The move of the definitions to the library, once no row of `notes/definitions-settled.md` that
   they use is under objection. Not listed there yet, among others: `treeView`, `embed`,
   `blamedPlays`, the recall predicates of task 4.3 and `GroupEvents`.
@@ -158,3 +156,22 @@ without comments and docstrings by `scripts/check_doc_only.py`; none was added o
   1(a), and continuity in both and for F⁰ (`PrevAxioms.sI5'`, `AttAxioms.sI6`, `prev_continuous`,
   `attAxioms_iff_mono`, `fleetZeroOrAdd_iff_increasing`). Not examined: whether the remaining axioms
   of F⁰, and those of Propositions 1 and 14, are independent.
+
+## 9. Claims audit (rule 34)
+
+Two passes compared about 600 claims (an estimate) with the Lean statements cited for them, and the
+119 entries of the verdict table in `notes/constrained-rules.md`. They cover this note, the notes on
+steerability, ambiguity, groups, constrained rules and the bridge to the responsibility library, the
+parts on Stage 4 of `plan.md`, `notes/questions.md` and `notes/definitions-settled.md`, and the
+sentences of `notes/responsibility_theory.md` on the trial.
+
+| Kind of finding | wrong | too strong | hypothesis missing | out of date | unclear or incomplete | status missing, style | all |
+|---|---|---|---|---|---|---|---|
+| Number | 14 | 15 | 30 | 10 | 18 | 4 | 91 |
+
+All corrections are applied. The gravest: the least value over the resolutions of ambiguity was
+claimed for every quantity linear in the path law, and holds for values collected move by move (task
+4.6); two kinds of prevention goals were said to agree with one robot move per event, and need also
+that every move into a terminal state is a waypoint move (ruling 52, question C31). No error was
+found in a Lean statement. Not audited: proofs; the theorems of the responsibility library itself,
+with the verdicts of question C8 that rest on them.
